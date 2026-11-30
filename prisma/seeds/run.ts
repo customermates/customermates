@@ -8,6 +8,7 @@ import {
   seedHostedAiOperatorUserTableFixtures,
   seedLocalHostedAiOperatorAccess,
 } from "./hosted-ai-operator";
+import { seedExampleConnectedApps } from "./connected-apps";
 import { seedIdentity } from "./identity";
 import { initializeOperatorFixtureModels } from "./records";
 import {
@@ -33,6 +34,7 @@ export async function runSyntheticSeed(
   const reset = await resetOutdatedSolutionWorkspaces(context.prisma, plans);
 
   await seedIdentity(context);
+  await seedExampleConnectedApps(context);
   await seedHostedAiOperatorFixtures(context);
   if (options.includeLocalOperatorAccess) await seedLocalHostedAiOperatorAccess(context);
   await seedHostedAiOperatorUserTableFixtures(context, options);

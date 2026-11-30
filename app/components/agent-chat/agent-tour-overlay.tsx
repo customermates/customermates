@@ -120,19 +120,19 @@ export const AgentTourOverlay = observer(function AgentTourOverlay() {
             <PopoverTitle className="sr-only">{copy.title}</PopoverTitle>
 
             <div>
-              <div className="-mt-1 -mr-1 flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
                 <span aria-live="polite" className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
                   {`${active.stepIndex + 1} / ${active.totalSteps}`}
                 </span>
 
                 <Button
                   aria-label={t("AgentChat.tour.skip")}
-                  className="size-7"
-                  size="icon"
+                  className="text-muted-foreground"
+                  size="icon-sm"
                   variant="ghost"
                   onClick={store.end}
                 >
-                  <X />
+                  <X className="size-4" />
                 </Button>
               </div>
 

@@ -79,33 +79,27 @@ export const AutomationDrawerShell = observer(function AutomationDrawerShell({
     <div className="flex shrink-0 items-center gap-2" data-automation-active="">
       <Switch checked={active.checked} disabled={active.disabled} id={activeId} onCheckedChange={active.onChange} />
 
-      <Label className="text-sm" htmlFor={activeId}>
+      <Label className="text-xs font-medium text-foreground" htmlFor={activeId}>
         {active.checked ? t("Automations.builder.active") : t("Automations.builder.paused")}
       </Label>
     </div>
   ) : null;
 
   return (
-    <AppModal
-      focusContentOnOpen
-      actions={actions}
-      controls={activeControl ? { node: activeControl, slots: 2 } : undefined}
-      description={name}
-      size="5xl"
-      store={store}
-      title={title}
-    >
+    <AppModal focusContentOnOpen actions={actions} description={name} size="5xl" store={store} title={title}>
       <AppCard className="relative overflow-hidden" data-automation-drawer={idPrefix}>
-        <AppCardHeader className="pb-4">
-          <h2 className="min-w-0 flex-1 truncate text-x-lg" data-automation-drawer-name="">
+        <AppCardHeader className="pb-2">
+          <h2 className="min-w-0 flex-1 truncate text-lg font-semibold" data-automation-drawer-name="">
             {name}
           </h2>
         </AppCardHeader>
 
         <div
-          className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y bg-muted/40 px-6 py-2 text-xs text-muted-foreground"
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 pb-4 text-xs text-muted-foreground"
           data-automation-drawer-meta=""
         >
+          {activeControl}
+
           <span className="flex min-w-0 items-center gap-1.5">
             {meta.owner ? (
               <Avatar

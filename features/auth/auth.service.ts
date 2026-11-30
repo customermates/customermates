@@ -1,5 +1,6 @@
 import type { EmailService } from "@/features/email/email.service";
 import type { Redirect } from "./auth-outcome";
+import type { McpCodeBinding } from "./mcp-authorization-code";
 
 import React from "react";
 import { APIError } from "better-auth";
@@ -665,6 +666,7 @@ export class AuthService {
     accept: boolean;
     companyId: string | null;
     accountWide: boolean;
+    visitorSessionId?: string | null;
   }): Promise<{ redirectURI: string } | null> {
     const resolved = await this.resolvePendingConsent(args.consentCode);
     if (!resolved) return null;
@@ -693,7 +695,11 @@ export class AuthService {
       data: {
         id: crypto.randomUUID(),
         identifier: mcpAuthorizationCodeWorkspaceIdentifier(code),
-        value: JSON.stringify({ companyId: args.companyId, accountWide: args.accountWide }),
+        value: JSON.stringify({
+          companyId: args.companyId,
+          accountWide: args.accountWide,
+          ...(args.visitorSessionId ? { visitorSessionId: args.visitorSessionId } : {}),
+        }),
         expiresAt: new Date(Date.now() + MCP_CODE_WORKSPACE_TTL_MS),
       },
     });
@@ -710,9 +716,7 @@ export class AuthService {
     return { redirectURI: redirectUrl.toString() };
   }
 
-  async consumeMcpAuthorizationCodeWorkspace(
-    code: string,
-  ): Promise<{ companyId: string | null; accountWide: boolean } | null> {
+  async consumeMcpAuthorizationCodeWorkspace(code: string): Promise<McpCodeBinding | null> {
     const identifier = mcpAuthorizationCodeWorkspaceIdentifier(code);
     const binding = await prisma.authVerification.findFirst({ where: { identifier } });
     if (!binding) return null;

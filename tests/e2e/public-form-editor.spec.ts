@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import type { Client } from "pg";
 
 import { randomUUID } from "node:crypto";
@@ -16,8 +16,19 @@ async function openPublicForm(page: Page) {
   await page.locator("#records-share").click();
   await page.locator("[data-share-public-form]").click();
   const dialog = page.locator("#public-form-dialog");
-  await expect(dialog.locator("#public-form-tab #public-form-title-input")).toBeVisible();
+  await expect(dialog.locator("#public-form-tab #public-form-status")).toBeVisible();
   return dialog;
+}
+
+async function openSetting(dialog: Locator, key: string) {
+  const row = dialog.locator(`#public-form-setting-${key}`);
+  if ((await row.getAttribute("aria-expanded")) !== "true") await row.click();
+  await expect(row).toHaveAttribute("aria-expanded", "true");
+}
+
+async function showView(dialog: Locator, view: "edit" | "preview") {
+  await dialog.locator(`#public-form-view-tab-${view}`).click();
+  await expect(dialog.locator(`#public-form-view-tab-${view}`)).toHaveAttribute("aria-selected", "true");
 }
 
 // A list can require a field only while every one of its records has a value for it, and the workspace of a browser
@@ -71,7 +82,7 @@ async function requireNewTextField(
   await put(true);
 }
 
-test("edits the form in two panes, sees the preview follow every change and is asked before the edits are dropped", async ({
+test("builds a new form in one column, sees the preview follow every change, publishes it and only then gets the link", async ({
   page,
   companyId,
 }) => {
@@ -84,32 +95,39 @@ test("edits the form in two panes, sees the preview follow every change and is a
   const dialog = await openPublicForm(page);
 
   const tab = dialog.locator("#public-form-tab");
-  await expect(tab.locator("[data-form-layout]")).toHaveAttribute("data-form-layout", "wide");
-  const preview = dialog.locator("#public-form-preview");
-  await expect(preview).toBeVisible();
-  await expect(tab.locator("#public-form-title-input")).toBeVisible();
-  await expect(tab.locator("[data-form-preview-frame]")).toBeVisible();
+  await expect(tab.locator("[data-form-layout]")).toHaveAttribute("data-form-layout", "single");
+  await expect(tab.locator("#public-form-status")).toHaveAttribute("data-form-state", "draft");
+  await expect(tab.locator("#public-form-status")).toContainText(builder.notLiveTitle);
+  await expect(tab.locator("#public-form-link")).toHaveCount(0);
+  await expect(tab.locator("#public-form-enabled")).toHaveCount(0);
+  await expect(dialog.locator("#public-form-save")).toHaveText(builder.publish);
+  await expect(dialog.locator("#public-form-save")).toBeEnabled();
 
+  await openSetting(dialog, "page");
   await tab.locator("#public-form-title-input").fill("Talk to us");
-  await expect(preview.locator("#public-form-title")).toHaveText("Talk to us");
   await tab.locator("#public-form-submit-label").fill("Go");
-  await expect(preview.locator("#public-form-submit")).toHaveText("Go");
+  await openSetting(dialog, "consent");
+  await tab.locator("#public-form-consent-enabled").click();
+  await tab.locator("#public-form-privacy-url").fill("https://example.com/privacy");
+  await openSetting(dialog, "success");
+  await tab.locator("#public-form-success-message").fill("We will call you back.");
 
-  await expect(preview.locator("#public-form-consent")).toHaveCount(0);
-  await tab.locator("#public-form-consent-add").click();
+  await showView(dialog, "preview");
+  const preview = dialog.locator("#public-form-preview");
+  await expect(preview.locator("#public-form-title")).toHaveText("Talk to us");
+  await expect(preview.locator("#public-form-submit")).toHaveText("Go");
   await expect(preview.locator("#public-form-consent")).toBeVisible();
   await expect(preview).toContainText(builder.consentDefault);
-  await tab.locator("#public-form-privacy-url").fill("https://example.com/privacy");
-
-  await tab.locator("#public-form-success-message").fill("We will call you back.");
   await expect(dialog.locator("#public-form-preview-tab-done")).toHaveText(builder.sectionPreviewDone);
   await dialog.locator("#public-form-preview-tab-done").click();
   await expect(dialog.locator("#public-form-preview #public-form-sent-message")).toHaveText("We will call you back.");
   await dialog.locator("#public-form-preview-tab-form").click();
   await expect(preview.locator("#public-form-title")).toHaveText("Talk to us");
+  await showView(dialog, "edit");
 
+  await expect(tab.locator("#public-form-setting-next")).toContainText(afterSubmit.title);
+  await openSetting(dialog, "next");
   const chain = tab.locator("#public-form-section-after-submit");
-  await expect(chain.getByRole("heading", { name: afterSubmit.title })).toBeVisible();
   await expect(chain.locator("#public-form-after-submit-chain")).toContainText(
     afterSubmit.createRecord.split("{list}")[0].trim(),
   );
@@ -125,12 +143,16 @@ test("edits the form in two panes, sees the preview follow every change and is a
   await discard.locator("#discard-changes-cancel").click();
   await expect(discard).toHaveCount(0);
   await expect(tab).toBeVisible();
+  await openSetting(dialog, "page");
   await expect(tab.locator("#public-form-title-input")).toHaveValue("Talk to us");
 
   await dialog.locator("#public-form-save").click();
-  await expect(page.locator("[data-sonner-toast]")).toContainText(builder.saved);
+  await expect(page.locator("[data-sonner-toast]")).toContainText(builder.published);
+  await expect(tab.locator("#public-form-status")).toHaveAttribute("data-form-state", "live");
+  await expect(tab.locator("#public-form-published")).toHaveText(builder.publishedNotice);
   await expect(dialog.locator("#public-form-link")).toHaveAttribute("data-value", /\/f\/[0-9a-f]{64}$/u);
   await expect(dialog.locator("#public-form-turn-off")).toHaveCount(0);
+  await openSetting(dialog, "next");
   await expect(dialog.locator("#public-form-add-automation")).toHaveAttribute(
     "href",
     new RegExp(`sourceId=[0-9a-f-]{36}$`, "u"),
@@ -166,13 +188,15 @@ test("says that the list gained a required field, asks before that change or an 
   // A saved form that fits its list shows no notice.
   let dialog = await openFormTab();
   let tab = dialog.locator("#public-form-tab");
+  await openSetting(dialog, "page");
   await tab.locator("#public-form-title-input").fill("Talk to us");
   await dialog.locator("#public-form-save").click();
-  await expect(page.locator("[data-sonner-toast]")).toContainText(builder.saved);
+  await expect(page.locator("[data-sonner-toast]")).toContainText(builder.published);
   await expect(dialog.locator("#public-form-link")).toHaveAttribute("data-value", /\/f\/[0-9a-f]{64}$/u);
   await expect(tab.locator("#public-form-repairs")).toHaveCount(0);
 
   // An incomplete edit cannot be saved, but closing the form still asks first.
+  await openSetting(dialog, "page");
   await tab.locator("#public-form-title-input").fill("");
   await dialog.locator("#public-form-save").click();
   await expect(page.locator("[data-sonner-toast]").filter({ hasText: builder.incomplete })).toBeVisible();
@@ -187,6 +211,7 @@ test("says that the list gained a required field, asks before that change or an 
   await expect(dialog).toHaveCount(0);
   dialog = await openFormTab();
   tab = dialog.locator("#public-form-tab");
+  await openSetting(dialog, "page");
   await expect(tab.locator("#public-form-title-input")).toHaveValue("Talk to us");
 
   // The list gains a required field without a default value after the form was saved.
@@ -206,7 +231,10 @@ test("says that the list gained a required field, asks before that change or an 
   const notice = tab.locator("#public-form-repairs");
   await expect(notice).toContainText(builder.repairsAdded.replace("{fields}", "Budget code"));
   await expect(notice).toContainText(builder.repairsSave);
+  await expect(dialog.locator(`#public-form-fields [data-question="${budgetCode}"]`)).toBeVisible();
+  await showView(dialog, "preview");
   await expect(dialog.locator(`#public-form-preview [data-field-id="${budgetCode}"]`)).toBeVisible();
+  await showView(dialog, "edit");
 
   // The added question is an unsaved change: leaving asks first, and Cancel keeps it.
   await page.keyboard.press("Escape");
@@ -249,9 +277,10 @@ test("switches a form off although its list now requires a field no form can ask
   const openFormTab = () => openPublicForm(page);
 
   let dialog = await openFormTab();
+  await openSetting(dialog, "page");
   await dialog.locator("#public-form-tab #public-form-title-input").fill("Talk to us");
   await dialog.locator("#public-form-save").click();
-  await expect(page.locator("[data-sonner-toast]")).toContainText(builder.saved);
+  await expect(page.locator("[data-sonner-toast]")).toContainText(builder.published);
   await expect.poll(async () => (await storedForm())?.enabled).toBe(true);
   const form = await storedForm();
 

@@ -21,7 +21,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { reportApplicationError } from "@/core/errors/report-application-error";
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { copyToClipboard } from "@/core/utils/clipboard";
 
 import { ShareViewDialog } from "./share-view-dialog";
@@ -39,7 +38,7 @@ function MenuRow({ title, description }: { title: string; description: string })
     <span className="flex min-w-0 flex-col">
       <span>{title}</span>
 
-      <span className="text-xs text-muted-foreground">{description}</span>
+      <span className="truncate text-xs text-muted-foreground">{description}</span>
     </span>
   );
 }
@@ -113,14 +112,12 @@ type Props<E extends HasId> = {
 export const ListShareMenu = observer(function ListShareMenu<E extends HasId>({ store, typeId, listLabel }: Props<E>) {
   const t = useTranslations();
   const pathname = usePathname();
-  const { appMode } = useRootStore();
   const [formOpen, setFormOpen] = useState(false);
   const [shareTarget, setShareTarget] = useState<{ viewId: string; link: string } | null>(null);
   const pendingOverlay = useRef<(() => void) | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const publishable = appMode !== "demo";
   const view = shareableView(store.views, store.activeViewKey);
-  if (!store.isReady || (!publishable && !view)) return null;
+  if (!store.isReady) return null;
 
   const openPendingOverlay = (event: Event) => {
     const open = pendingOverlay.current;
@@ -151,14 +148,12 @@ export const ListShareMenu = observer(function ListShareMenu<E extends HasId>({ 
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end" aria-labelledby="records-share" onCloseAutoFocus={openPendingOverlay}>
-          {publishable ? (
-            <PublicFormItems
-              typeId={typeId}
-              onOpen={() => {
-                pendingOverlay.current = () => setFormOpen(true);
-              }}
-            />
-          ) : null}
+          <PublicFormItems
+            typeId={typeId}
+            onOpen={() => {
+              pendingOverlay.current = () => setFormOpen(true);
+            }}
+          />
 
           <DropdownMenuItem
             data-share-view=""

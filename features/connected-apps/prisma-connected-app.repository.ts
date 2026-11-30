@@ -17,10 +17,11 @@ function deviceOf(metadata: string | null): string | null {
 }
 
 export class PrismaConnectedAppRepo extends TenantRepository implements ConnectedAppRepo {
-  async findGrantsOfLogin(authUserId: string): Promise<ConnectedAppGrant[]> {
+  async findGrantsOfLogin(authUserId: string, visitors?: string[]): Promise<ConnectedAppGrant[]> {
+    const scope = visitors ? { userId: authUserId, visitorSessionId: { in: visitors } } : { userId: authUserId };
     const groups = await this.prisma.oauthAccessToken.groupBy({
       by: ["clientId"],
-      where: { userId: authUserId },
+      where: scope,
       _min: { createdAt: true },
       _max: { updatedAt: true, refreshTokenExpiresAt: true },
     });
@@ -32,7 +33,7 @@ export class PrismaConnectedAppRepo extends TenantRepository implements Connecte
         select: { clientId: true, name: true, metadata: true },
       }),
       this.prisma.oauthAccessToken.findMany({
-        where: { userId: authUserId, companyId: null },
+        where: { ...scope, companyId: null },
         distinct: ["clientId"],
         select: { clientId: true },
       }),

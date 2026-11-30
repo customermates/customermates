@@ -18,7 +18,7 @@ type Props = {
   typeId: string;
 };
 
-export function PublicFormAfterSubmitChain({ chain, listLabel, formId, typeId }: Props) {
+export function useAfterSubmitSteps(chain: AfterSubmitChain, listLabel: string): string[] {
   const t = useTranslations();
   const recipients = chain.recipients;
   const who = recipients
@@ -30,16 +30,23 @@ export function PublicFormAfterSubmitChain({ chain, listLabel, formId, typeId }:
           : []),
       ].join(", ")
     : "";
-  const steps = [
+  return [
     t("PublicForm.afterSubmit.createRecord", { list: listLabel }),
     ...(chain.personListLabel ? [t("PublicForm.afterSubmit.person", { list: chain.personListLabel })] : []),
     ...(recipients && who ? [t("PublicForm.afterSubmit.notify", { who })] : []),
   ];
+}
+
+export function PublicFormAfterSubmitChain({ chain, listLabel, formId, typeId }: Props) {
+  const t = useTranslations();
+  const steps = useAfterSubmitSteps(chain, listLabel);
 
   return (
-    <section className="flex flex-col gap-3" id="public-form-section-after-submit">
-      <h3 className="text-sm font-semibold">{t("PublicForm.afterSubmit.title")}</h3>
-
+    <section
+      aria-label={t("PublicForm.afterSubmit.title")}
+      className="flex flex-col gap-3"
+      id="public-form-section-after-submit"
+    >
       <ol className="flex flex-wrap items-center gap-2" id="public-form-after-submit-chain">
         {steps.map((step, index) => (
           <li key={step} className="flex items-center gap-2">

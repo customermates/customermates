@@ -8,7 +8,6 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { DiscardChangesDialog } from "@/components/modal/confirm-dialog";
-import { useIsWiderThan } from "@/hooks/use-media-query";
 
 import { publicFormTabActions } from "./public-form-actions-adapter";
 import { PublicFormTab } from "./public-form-tab";
@@ -28,7 +27,6 @@ export const PublicFormDialog = observer(function PublicFormDialog({
   onClose,
 }: Props) {
   const t = useTranslations();
-  const wide = useIsWiderThan("lg");
   const store = useMemo(() => new PublicFormTabStore(typeId, publicFormTabActions), [typeId]);
   const [confirming, setConfirming] = useState(false);
   const title = t("PublicForm.dialog.title", { list: listLabel });
@@ -45,7 +43,7 @@ export const PublicFormDialog = observer(function PublicFormDialog({
       open
       titleInContent
       focusReturnTarget={focusReturnTarget}
-      size={wide ? "5xl" : undefined}
+      size="3xl"
       title={title}
       onClose={requestClose}
     >

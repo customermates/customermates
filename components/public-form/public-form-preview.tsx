@@ -21,7 +21,7 @@ export const PublicFormPreview = observer(function PublicFormPreview({ store }: 
       id="public-form-section-preview"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{t("PublicForm.builder.sectionPreview")}</h3>
+        <p className="text-xs text-muted-foreground">{t("PublicForm.builder.previewHint")}</p>
 
         <SegmentedControl<"form" | "done">
           idPrefix="public-form-preview"
@@ -35,20 +35,14 @@ export const PublicFormPreview = observer(function PublicFormPreview({ store }: 
         />
       </div>
 
-      <div
-        className="mx-auto w-full max-w-[23rem] overflow-hidden rounded-[2rem] border-4 border-border bg-background shadow-sm"
-        data-form-preview-frame=""
-        id="public-form-preview"
-      >
-        <div className="max-h-[38rem] overflow-y-auto p-3">
-          <PublicFormView
-            embedded
-            doneMessage={previewMode === "done" ? draft.successMessage : undefined}
-            form={preview}
-            locale={draft.locale || "en"}
-            token=""
-          />
-        </div>
+      <div className="rounded-lg bg-muted p-3 sm:p-6" data-form-preview-frame="" id="public-form-preview">
+        <PublicFormView
+          embedded
+          doneMessage={previewMode === "done" ? draft.successMessage : undefined}
+          form={preview}
+          locale={draft.locale || "en"}
+          token=""
+        />
       </div>
     </section>
   );

@@ -307,7 +307,7 @@ export function buildTeamPlatformFixtures(
     id: fixture("form", 1),
     typeId: dealList,
     name: "Website enquiry",
-    createdById: TEAM_MEMBER_IDS.sofiaRossi,
+    createdById: max,
     createdAt: storyMoment(40),
     config: {
       title: `Tell ${content.companyName} what you need`,

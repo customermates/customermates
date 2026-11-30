@@ -147,12 +147,15 @@ model OauthAccessToken {
   company               Company?         @relation(fields: [companyId], references: [id], onDelete: SetNull)
   /// True only for tokens approved on the account-wide consent; other tokens stay locked to companyId.
   accountWide           Boolean          @default(false)
+  /// Only in the public demo: the browser session that approved this grant, so each visitor sees only their own apps.
+  visitorSessionId      String?
   createdAt             DateTime         @default(now())
   updatedAt             DateTime         @updatedAt
 
   @@index([clientId])
   @@index([userId])
   @@index([companyId])
+  @@index([visitorSessionId])
 }
 
 model OauthConsent {

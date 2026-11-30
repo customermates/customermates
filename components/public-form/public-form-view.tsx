@@ -30,10 +30,27 @@ type Props = {
   locale: string;
   embedded: boolean;
   doneMessage?: string;
+  demo?: boolean;
   onSubmit?: (input: SubmitPublicFormInput) => Promise<PublicFormSubmitResult>;
 };
 
-type Phase = { kind: "editing" } | { kind: "sent"; message: string } | { kind: "blocked" };
+type Phase = { kind: "editing" } | { kind: "sent"; message: string } | { kind: "blocked" } | { kind: "demo" };
+
+function errorTargetId(key: string): string {
+  if (key === "email") return "public-form-email";
+  if (key === "consent") return "public-form-consent";
+  return `public-form-field-${key}`;
+}
+
+function focusAnswer(key: string) {
+  const target = document.getElementById(errorTargetId(key));
+  const focusable =
+    target && target.matches("input, textarea, button, select, [tabindex]")
+      ? target
+      : target?.querySelector<HTMLElement>("input, textarea, button, select, [tabindex]");
+  focusable?.focus();
+  target?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
 
 function leave(redirectUrl: string, embedded: boolean) {
   if (embedded) window.open(redirectUrl, "_top", "noopener");
@@ -75,7 +92,7 @@ function FormCard({ embedded, children }: { embedded: boolean; children: React.R
     <div
       className={cn(
         "flex flex-col gap-6 rounded-2xl border border-border bg-card",
-        embedded ? "p-5" : "p-6 shadow-sm md:p-8",
+        embedded ? "p-5" : "p-5 shadow-sm sm:p-8",
       )}
       data-public-form-card=""
     >
@@ -84,7 +101,7 @@ function FormCard({ embedded, children }: { embedded: boolean; children: React.R
   );
 }
 
-export function PublicFormView({ form, token, locale, embedded, doneMessage, onSubmit }: Props) {
+export function PublicFormView({ form, token, locale, embedded, doneMessage, demo = false, onSubmit }: Props) {
   const t = useTranslations();
   const [values, setValues] = useState<FormValues>(() => initialFormValues(form.fields));
   const [email, setEmail] = useState("");
@@ -95,13 +112,20 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, onS
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
   const [sending, setSending] = useState(false);
 
-  const locked = sending || !onSubmit;
+  const locked = sending || (!onSubmit && !demo);
 
   const submit = async () => {
-    if (!onSubmit || locked) return;
+    if (locked) return;
     const missing = missingFormValues(form, values, { email, consent });
     setErrors(missing);
-    if (Object.keys(missing).length > 0) return;
+    if (Object.keys(missing).length > 0) {
+      focusAnswer(Object.keys(missing)[0]);
+      return;
+    }
+    if (demo || !onSubmit) {
+      setPhase({ kind: "demo" });
+      return;
+    }
 
     setSending(true);
     try {
@@ -118,8 +142,11 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, onS
       if (result.status === "submitted") {
         setPhase({ kind: "sent", message: result.message });
         if (result.redirectUrl) leave(result.redirectUrl, embedded);
-      } else if (result.status === "invalid") setErrors(result.errors);
-      else setPhase({ kind: "blocked" });
+      } else if (result.status === "invalid") {
+        setErrors(result.errors);
+        const first = Object.keys(result.errors)[0];
+        if (first) focusAnswer(first);
+      } else setPhase({ kind: "blocked" });
     } catch {
       setPhase({ kind: "blocked" });
     } finally {
@@ -134,26 +161,57 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, onS
   const logoUrl = form.brand?.logoUrl;
 
   if (shown.kind !== "editing") {
+    const title =
+      shown.kind === "sent"
+        ? t("PublicForm.sentTitle")
+        : shown.kind === "demo"
+          ? t("PublicForm.demoTitle")
+          : t("PublicForm.unavailableTitle");
+    const body =
+      shown.kind === "sent"
+        ? shown.message
+        : shown.kind === "demo"
+          ? t("PublicForm.demoBody")
+          : t("PublicForm.blockedBody");
+    const again = (shown.kind === "sent" && doneMessage === undefined) || shown.kind === "demo";
+
     return (
       <div className={wrapper} data-brand-accent={brandAccent} id="public-form" style={accent}>
         <main className="mx-auto flex w-full max-w-xl flex-col gap-4">
           <FormCard embedded={embedded}>
             {form.workspaceName ? <WorkspaceMark logoUrl={logoUrl} name={form.workspaceName} /> : null}
 
-            <div className="flex flex-col items-start gap-3" role="status">
-              {shown.kind === "sent" ? (
-                <CircleCheck aria-hidden className="size-9 text-success" />
-              ) : (
+            <div className="flex flex-col items-start gap-3" data-public-form-phase={shown.kind} role="status">
+              {shown.kind === "blocked" ? (
                 <TriangleAlert aria-hidden className="size-9 text-muted-foreground" />
+              ) : (
+                <CircleCheck aria-hidden className="size-9 text-success" />
               )}
 
               <h1 className="text-xl font-semibold tracking-tight" id="public-form-sent-title">
-                {shown.kind === "sent" ? t("PublicForm.sentTitle") : t("PublicForm.unavailableTitle")}
+                {title}
               </h1>
 
               <p className="text-sm text-muted-foreground" id="public-form-sent-message">
-                {shown.kind === "sent" ? shown.message : t("PublicForm.blockedBody")}
+                {body}
               </p>
+
+              {again ? (
+                <Button
+                  className="mt-1"
+                  id="public-form-send-another"
+                  type="button"
+                  variant="secondary"
+                  onClick={() => {
+                    setValues(initialFormValues(form.fields));
+                    setConsent(false);
+                    setErrors({});
+                    setPhase({ kind: "editing" });
+                  }}
+                >
+                  {t("PublicForm.sendAnother")}
+                </Button>
+              ) : null}
             </div>
           </FormCard>
 
@@ -162,6 +220,15 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, onS
       </div>
     );
   }
+
+  const errorKeys = Object.keys(errors);
+  const errorLabel = (key: string) =>
+    key === "email"
+      ? (form.person?.emailLabel ?? key)
+      : key === "consent"
+        ? t("PublicForm.privacyNotice")
+        : (form.fields.find((field) => field.fieldId === key)?.label ?? key);
+  const hasRequired = Boolean(form.person) || form.fields.some((field) => field.required);
 
   return (
     <div className={wrapper} data-brand-accent={brandAccent} id="public-form" style={accent}>
@@ -185,9 +252,47 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, onS
               runUserAction(() => submit());
             }}
           >
-            {Object.keys(errors).length > 0 ? (
-              <p className="text-sm text-destructive" id="public-form-error-summary" role="alert">
-                {t("PublicForm.errors.summary")}
+            {errorKeys.length > 0 ? (
+              <div
+                className="flex gap-2.5 rounded-lg bg-destructive/8 p-3 text-destructive-soft-foreground"
+                id="public-form-error-summary"
+                role="alert"
+              >
+                <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
+
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="text-sm font-medium">
+                    {t("PublicForm.errors.summaryCount", { count: errorKeys.length })}
+                  </p>
+
+                  <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                    {errorKeys.map((key) => (
+                      <li key={key}>
+                        <a
+                          className="underline underline-offset-2"
+                          data-error-link={key}
+                          href={`#${errorTargetId(key)}`}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            focusAnswer(key);
+                          }}
+                        >
+                          {errorLabel(key)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+
+            {hasRequired ? (
+              <p className="flex items-center gap-1 text-xs text-muted-foreground" id="public-form-required-legend">
+                <span aria-hidden className="text-destructive">
+                  *
+                </span>
+
+                <span>{t("PublicForm.requiredLegend")}</span>
               </p>
             ) : null}
 
@@ -276,11 +381,11 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, onS
                     onCheckedChange={(checked) => setConsent(checked === true)}
                   />
 
-                  <Label className="flex-wrap leading-snug font-normal" htmlFor="public-form-consent">
-                    {form.consent.text}
+                  <Label className="block leading-snug font-normal" htmlFor="public-form-consent">
+                    {`${form.consent.text} `}
 
                     <a
-                      className="text-primary underline underline-offset-4"
+                      className="whitespace-nowrap text-primary underline underline-offset-4"
                       href={form.consent.privacyUrl}
                       rel="noopener noreferrer"
                       target="_blank"

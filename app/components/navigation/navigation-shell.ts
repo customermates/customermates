@@ -5,7 +5,7 @@ import { isRestrictedAccountState } from "@/features/auth/account-state";
 type NavigationShell = "bare" | "public" | "restricted" | "app";
 
 export function isPublicLinkPathname(pathname: string): boolean {
-  return pathname.startsWith("/p/") || pathname.startsWith("/book/");
+  return pathname.startsWith("/p/") || pathname.startsWith("/book/") || pathname.startsWith("/f/");
 }
 
 export function resolveNavigationShell({

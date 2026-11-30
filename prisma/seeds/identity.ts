@@ -8,6 +8,7 @@ import { SYNTHETIC_AVATAR_URLS } from "./avatars";
 import { SEED_IDS } from "./context";
 import { seedCompanyMembers } from "./members";
 import { reconcileAuthUserId } from "./helpers";
+import { TEAM_SOLUTION_WORKSPACE } from "./solutions/solution-workspaces";
 import { TEAM_WORKSPACE_NAME } from "./solutions/team-workspace";
 import { seedRoles } from "./roles";
 import { SYNTHETIC_SEED_TIMELINE } from "./timeline";
@@ -65,7 +66,7 @@ export async function seedIdentity(context: SeedContext): Promise<void> {
   await prisma.company.upsert({
     where: { id: ids.company },
     update: SYNTHETIC_COMPANY,
-    create: { id: ids.company, ...SYNTHETIC_COMPANY },
+    create: { id: ids.company, slug: TEAM_SOLUTION_WORKSPACE.slug, ...SYNTHETIC_COMPANY },
   });
 
   await seedRoles(context);

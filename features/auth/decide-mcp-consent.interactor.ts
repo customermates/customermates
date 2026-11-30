@@ -13,6 +13,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { fail } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { env } from "@/env";
 import { canConnectMcp, isMcpConsentMemberState } from "./mcp-access";
 
 const Schema = z.object({
@@ -59,8 +60,15 @@ export class DecideMcpConsentInteractor {
         accept,
         companyId: usable.length === 1 ? usable[0].companyId : null,
         accountWide: true,
+        ...(await this.demoVisitor()),
       }),
     };
+  }
+
+  private async demoVisitor(): Promise<{ visitorSessionId?: string }> {
+    if (env.APP_MODE !== "demo") return {};
+    const session = await this.authService.getInteractiveSession();
+    return session ? { visitorSessionId: session.session.id } : {};
   }
 
   private async decideForResourceWorkspace(
@@ -76,6 +84,7 @@ export class DecideMcpConsentInteractor {
         accept,
         companyId: accept ? companyId : null,
         accountWide: false,
+        ...(await this.demoVisitor()),
       }),
     };
   }

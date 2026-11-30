@@ -28,6 +28,7 @@ vi.mock("next-intl/server", () => ({
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
+import { DEMO_EXAMPLE_VISITOR } from "../demo-connected-apps";
 import { DisconnectConnectedAppInteractor } from "../disconnect-connected-app.interactor";
 import { GetConnectedAppsInteractor } from "../get-connected-apps.interactor";
 
@@ -149,6 +150,40 @@ describe("GetConnectedAppsInteractor", () => {
     tenant.user = createMockUserWithPermissions([{ resource: Resource.api, action: Action.create }]);
 
     await expect(list([token()]).interactor.invoke()).rejects.toThrow("readAll on api");
+  });
+
+  it("shows each demo visitor only the apps of their own browser session plus the examples", async () => {
+    const { env } = await import("@/env");
+    const mode = env.APP_MODE;
+    Object.assign(env, { APP_MODE: "demo" });
+    try {
+      const tokens = [
+        token({ clientId: "claude", visitorSessionId: "visitor-a" }),
+        token({ clientId: "chatgpt", visitorSessionId: "visitor-b" }),
+        token({ clientId: "cursor", visitorSessionId: DEMO_EXAMPLE_VISITOR }),
+        token({ clientId: "grok", visitorSessionId: null }),
+      ];
+      const visitor = (sessionId: string) => ({
+        getInteractiveSession: vi.fn().mockResolvedValue({ session: { id: sessionId }, user: OWN }),
+      });
+
+      const first = await list(tokens, visitor("visitor-a")).interactor.invoke();
+      const second = await list(tokens, visitor("visitor-b")).interactor.invoke();
+
+      expect(first.data.map((app) => app.id).sort()).toEqual(["claude", "cursor"]);
+      expect(second.data.map((app) => app.id).sort()).toEqual(["chatgpt", "cursor"]);
+    } finally {
+      Object.assign(env, { APP_MODE: mode });
+    }
+  });
+
+  it("keeps listing every app of the login outside the demo", async () => {
+    const result = await list([
+      token({ clientId: "claude", visitorSessionId: "visitor-a" }),
+      token({ clientId: "chatgpt", visitorSessionId: null }),
+    ]).interactor.invoke();
+
+    expect(result.data.map((app) => app.id).sort()).toEqual(["chatgpt", "claude"]);
   });
 });
 

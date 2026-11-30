@@ -8,6 +8,7 @@ import type { GetPublicFormEditorData, PublicFormEditor } from "./public-form.sc
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { rolePermits } from "@/core/base/permission.service";
+import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
@@ -22,6 +23,7 @@ import { GetPublicFormEditorSchema, PublicFormEditorSchema } from "./public-form
 const FAILURE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DUPLICATE_LIST_LIMIT = 20;
 
+@AllowInDemoMode
 @TenantInteractor()
 export class GetPublicFormEditorInteractor extends AuthenticatedInteractor<GetPublicFormEditorData, PublicFormEditor> {
   constructor(

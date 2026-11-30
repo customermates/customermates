@@ -26,7 +26,7 @@ import { presetId } from "@/features/records/crm-preset";
 import type { PrismaClient } from "@/generated/prisma";
 
 import { SYNTHETIC_PAUSED_WEBHOOK_ID } from "../seeds/webhooks";
-import { TEAM_MEMBER_IDS } from "../seeds/team";
+import { TEAM_MEMBER_IDS, TEAM_MEMBER_ROLES, TEAM_ROLE_IDS } from "../seeds/team";
 import { solutionWorkspacePlans } from "../seeds/solutions/seed-solutions";
 import { buildSolutionRecordData } from "../seeds/solutions/solution-data";
 import {
@@ -201,6 +201,12 @@ describe("platform fixtures of the team workspace", () => {
     expect(fixtures.bookingLinks.filter((link) => !link.enabled).map((link) => link.title)).toEqual([
       "Support check-in",
     ]);
+  });
+
+  it("lets an admin create the enquiry form, so its public link opens", () => {
+    const creator = Object.entries(TEAM_MEMBER_IDS).find(([, memberId]) => memberId === fixtures.form.createdById);
+    expect(creator?.[0]).toBe("maxBergmann");
+    expect(TEAM_MEMBER_ROLES.maxBergmann).toBe(TEAM_ROLE_IDS.admin);
   });
 
   it("keeps a website enquiry form whose submissions are the website deals", () => {

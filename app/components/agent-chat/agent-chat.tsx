@@ -200,15 +200,15 @@ const AgentChatPanel = observer(function AgentChatPanel({
     >
       {fileDrop.dragging && <AgentFileDropOverlay />}
 
-      <div className="flex items-center gap-1 border-b px-3 py-2">
+      <div className="flex items-center gap-2 px-3 py-2">
         {store.isHistoryOpen && (
           <ActionTooltip label={copy.back}>
             <Button
               aria-label={copy.back}
-              className="size-7"
+              className="text-muted-foreground"
               disabled={Boolean(store.historyMutationPending)}
               id="agent-history-back"
-              size="icon"
+              size="icon-sm"
               variant="ghost"
               onClick={store.toggleHistory}
             >
@@ -227,8 +227,8 @@ const AgentChatPanel = observer(function AgentChatPanel({
           <ActionTooltip label={copy.history}>
             <Button
               aria-label={copy.history}
-              className="size-7"
-              size="icon"
+              className="text-muted-foreground"
+              size="icon-sm"
               variant="ghost"
               onClick={store.toggleHistory}
             >
@@ -240,9 +240,9 @@ const AgentChatPanel = observer(function AgentChatPanel({
         <ActionTooltip label={copy.newChat}>
           <Button
             aria-label={copy.newChat}
-            className="size-7"
+            className="text-muted-foreground"
             disabled={store.isWorking || Boolean(store.historyMutationPending)}
-            size="icon"
+            size="icon-sm"
             variant="ghost"
             onClick={store.newConversation}
           >
@@ -253,8 +253,8 @@ const AgentChatPanel = observer(function AgentChatPanel({
         <ActionTooltip label={store.isExpanded ? t("Common.actions.collapse") : t("Common.actions.expand")}>
           <Button
             aria-label={store.isExpanded ? t("Common.actions.collapse") : t("Common.actions.expand")}
-            className="size-8"
-            size="icon"
+            className="text-muted-foreground"
+            size="icon-sm"
             variant="ghost"
             onClick={store.toggleExpanded}
           >
@@ -265,8 +265,8 @@ const AgentChatPanel = observer(function AgentChatPanel({
         <ActionTooltip label={t("Common.actions.close")}>
           <Button
             aria-label={t("Common.actions.close")}
-            className="size-8"
-            size="icon"
+            className="text-muted-foreground"
+            size="icon-sm"
             variant="ghost"
             onClick={store.close}
           >

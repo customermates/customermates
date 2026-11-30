@@ -106,20 +106,20 @@ afterEach(() => {
 });
 
 describe("PublicFormDialog", () => {
-  it("opens the form editor for the list on its own, wide on a wide screen", async () => {
+  it("opens the form editor for the list on its own in one readable column", async () => {
     await renderDialog();
 
     expect(container.querySelector("#form-tab")).not.toBeNull();
     expect((harness.store as Store).typeId).toBe(TYPE_ID);
     expect(container.textContent).toContain('PublicForm.dialog.title:{"list":"Leads"}');
-    expect(size()).toBe("5xl");
+    expect(size()).toBe("3xl");
   });
 
-  it("keeps the default width on a narrow screen", async () => {
+  it("keeps the same width on a narrow screen, where the modal becomes the drawer", async () => {
     harness.wide = false;
     await renderDialog();
 
-    expect(size()).toBe("default");
+    expect(size()).toBe("3xl");
   });
 
   it("closes without asking while nothing was edited", async () => {

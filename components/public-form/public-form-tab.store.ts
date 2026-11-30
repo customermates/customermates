@@ -6,7 +6,7 @@ import type {
   UpsertPublicFormData,
 } from "@/features/public-form/public-form.schema";
 import type { AfterSubmitChain } from "./public-form-after-submit";
-import type { DraftRepairs, DraftTexts, FormDraft } from "./public-form-draft";
+import type { DraftField, DraftRepairs, DraftTexts, FormDraft } from "./public-form-draft";
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 
@@ -27,6 +27,10 @@ export type PublicFormSaveOutcome = { status: "saved" } | { status: "failed"; er
 
 export type PublicFormPreviewMode = "form" | "done";
 
+export type PublicFormBuilderView = "edit" | "preview";
+
+export type PublicFormSettingKey = "page" | "person" | "consent" | "success" | "next";
+
 export class PublicFormTabStore {
   editor: PublicFormEditor | null = null;
   draft: FormDraft | null = null;
@@ -36,6 +40,11 @@ export class PublicFormTabStore {
   loaded = "";
   saving = false;
   previewMode: PublicFormPreviewMode = "form";
+  view: PublicFormBuilderView = "edit";
+  openField: string | null = null;
+  openSetting: PublicFormSettingKey | null = null;
+  embedOpen = false;
+  justPublished = false;
   readonly withUnsavedChangesGuard = true;
   private request = 0;
 
@@ -52,7 +61,15 @@ export class PublicFormTabStore {
       loaded: observable,
       saving: observable,
       previewMode: observable,
+      view: observable,
+      openField: observable,
+      openSetting: observable,
+      embedOpen: observable,
+      justPublished: observable,
       edited: computed,
+      creating: computed,
+      includedFields: computed,
+      availableFields: computed,
       hasUnsavedChanges: computed,
       isLoading: computed,
       config: computed,
@@ -65,7 +82,26 @@ export class PublicFormTabStore {
       addConsentLine: action,
       removeConsentLine: action,
       moveField: action,
+      setView: action,
+      toggleField: action,
+      toggleSetting: action,
+      toggleEmbed: action,
+      includeField: action,
+      removeField: action,
+      moveQuestion: action,
     });
+  }
+
+  get creating(): boolean {
+    return this.editor !== null && this.editor.form === null;
+  }
+
+  get includedFields(): DraftField[] {
+    return this.draft?.fields.filter((field) => field.included) ?? [];
+  }
+
+  get availableFields(): DraftField[] {
+    return this.draft?.fields.filter((field) => !field.included) ?? [];
   }
 
   get edited(): boolean {
@@ -91,7 +127,7 @@ export class PublicFormTabStore {
   }
 
   get canSave(): boolean {
-    return this.edited && (this.config !== null || this.switchesOffOnly) && !this.saving;
+    return (this.edited || this.creating) && (this.config !== null || this.switchesOffOnly) && !this.saving;
   }
 
   get preview(): PublicFormView | null {
@@ -163,6 +199,57 @@ export class PublicFormTabStore {
     this.patch({ fields });
   };
 
+  moveQuestion = (fieldId: string, offset: -1 | 1) => {
+    if (!this.draft) return;
+    const included = this.includedFields;
+    const at = included.findIndex((field) => field.fieldId === fieldId);
+    const neighbour = included[at + offset];
+    if (at < 0 || !neighbour) return;
+    const fields = this.draft.fields;
+    const from = fields.findIndex((field) => field.fieldId === fieldId);
+    const to = fields.findIndex((field) => field.fieldId === neighbour.fieldId);
+    const next = [...fields];
+    [next[from], next[to]] = [next[to], next[from]];
+    this.patch({ fields: next });
+  };
+
+  includeField = (fieldId: string) => {
+    if (!this.draft) return;
+    const fields = this.draft.fields.filter((field) => field.fieldId !== fieldId);
+    const field = this.draft.fields.find((candidate) => candidate.fieldId === fieldId);
+    if (!field) return;
+    const lastIncluded = fields.reduce((last, candidate, index) => (candidate.included ? index : last), -1);
+    fields.splice(lastIncluded + 1, 0, { ...field, included: true });
+    this.patch({ fields });
+    this.openField = fieldId;
+  };
+
+  removeField = (fieldId: string) => {
+    if (!this.draft) return;
+    const mustInclude = this.editor?.fields.find((option) => option.fieldId === fieldId)?.mustInclude === true;
+    if (mustInclude) return;
+    this.patch({
+      fields: this.draft.fields.map((field) => (field.fieldId === fieldId ? { ...field, included: false } : field)),
+    });
+    if (this.openField === fieldId) this.openField = null;
+  };
+
+  setView = (view: PublicFormBuilderView) => {
+    this.view = view;
+  };
+
+  toggleField = (fieldId: string) => {
+    this.openField = this.openField === fieldId ? null : fieldId;
+  };
+
+  toggleSetting = (key: PublicFormSettingKey) => {
+    this.openSetting = this.openSetting === key ? null : key;
+  };
+
+  toggleEmbed = () => {
+    this.embedOpen = !this.embedOpen;
+  };
+
   save = async (): Promise<PublicFormSaveOutcome> => {
     const { editor, draft, config } = this;
     if (!editor || !draft || this.saving) return { status: "skipped" };
@@ -184,6 +271,10 @@ export class PublicFormTabStore {
     try {
       const result = await this.actions.save(input);
       if (!result.ok) return { status: "failed", error: result.error };
+      runInAction(() => {
+        this.justPublished = !editor.form;
+        this.view = "edit";
+      });
     } finally {
       runInAction(() => {
         this.saving = false;

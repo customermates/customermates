@@ -102,6 +102,29 @@ describe("DecideMcpConsentInteractor", () => {
     expect(authService.decideMcpConsent).not.toHaveBeenCalled();
   });
 
+  it("binds an approval in the demo to the visitor's browser session, so other visitors never see the app", async () => {
+    const { env } = await import("@/env");
+    const mode = env.APP_MODE;
+    Object.assign(env, { APP_MODE: "demo" });
+    try {
+      account([workspace(COMPANY_A)]);
+      Object.assign(authService, {
+        getInteractiveSession: vi.fn().mockResolvedValue({ session: { id: "browser-session-1" }, user: sessionUser }),
+      });
+
+      await createInteractor().invoke(consent);
+
+      expect(authService.decideMcpConsent).toHaveBeenCalledWith({
+        ...consent,
+        companyId: COMPANY_A,
+        accountWide: true,
+        visitorSessionId: "browser-session-1",
+      });
+    } finally {
+      Object.assign(env, { APP_MODE: mode });
+    }
+  });
+
   it("records optional terms of an account with workspaces only when they were ticked", async () => {
     account([workspace(COMPANY_A)], false, true);
 
