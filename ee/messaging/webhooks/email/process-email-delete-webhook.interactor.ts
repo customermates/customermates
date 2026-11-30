@@ -122,7 +122,7 @@ export class ProcessEmailDeleteWebhookInteractor {
     if (relocation.status === "unsearchable")
       throw new DeferredWebhookError("relocation cannot be verified during a delete burst");
 
-    const deleted = await this.ingest.deleteMessageUnscoped({
+    const deleted = await this.ingest.hideGoneEmailUnscoped({
       companyId: account.companyId,
       connectedAccountId: account.id,
       unipileMessageId: envelope.payload.email.id,

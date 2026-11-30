@@ -46,7 +46,7 @@ export abstract class MessagingIngestRepo {
     newUnipileMessageId: string;
     folderIds: string[];
   }): Promise<{ id: string } | null>;
-  abstract deleteMessageUnscoped(args: {
+  abstract hideGoneEmailUnscoped(args: {
     companyId: string;
     connectedAccountId: string;
     unipileMessageId: string;
@@ -86,5 +86,5 @@ export abstract class MessagingIngestRepo {
     connectedAccountId: string;
     startedAt: Date;
     sightings: EmailSighting[];
-  }): Promise<{ hidden: number; relocated: number }>;
+  }): Promise<{ hidden: number; relocated: number; restored: number }>;
 }

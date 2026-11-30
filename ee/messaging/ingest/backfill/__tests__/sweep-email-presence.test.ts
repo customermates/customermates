@@ -44,7 +44,7 @@ function build(listFolderEmails: ReturnType<typeof vi.fn>, folderIds: string[]) 
   };
   const ingest = {
     findEmailPresenceHorizonUnscoped: vi.fn().mockResolvedValue(new Date("2025-11-01T00:00:00.000Z")),
-    reconcileEmailPresenceUnscoped: vi.fn().mockResolvedValue({ hidden: 0, relocated: 0 }),
+    reconcileEmailPresenceUnscoped: vi.fn().mockResolvedValue({ hidden: 0, relocated: 0, restored: 0 }),
   };
   const service = {
     listFolders: vi.fn().mockResolvedValue({ data: folderIds.map((id) => ({ id })), total_count: folderIds.length }),
