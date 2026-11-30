@@ -45,6 +45,17 @@ describe("errorFingerprint", () => {
     expect(limited(19, "req-wuuv")).toBe(limited(4, "req-sqef"));
     expect(errorFingerprint(report({ frames: [{ file: "/app/features/other.ts", function: "load" }] }))).not.toBe(base);
   });
+
+  it("groups provider failures that differ only in their Gateway generation", () => {
+    const providerFailure = (generationId: string) =>
+      errorFingerprint(
+        report({
+          name: "FatalError",
+          message: `A provider request failed before complete usage was available (HTTP 400, invalid_request_error, generation ${generationId}).`,
+        }),
+      );
+    expect(providerFailure("gen_01KABCDXYZ")).toBe(providerFailure("gen_01JQRSTUVW"));
+  });
 });
 
 describe("publishServerError", () => {

@@ -1,8 +1,8 @@
 diff --git a/node_modules/@ai-sdk/workflow/dist/index.js b/node_modules/@ai-sdk/workflow/dist/index.js
-index 954fb39..6e05ca1 100644
+index 954fb39..2a2d2d4 100644
 --- a/node_modules/@ai-sdk/workflow/dist/index.js
 +++ b/node_modules/@ai-sdk/workflow/dist/index.js
-@@ -246,253 +246,553 @@ function resolveSerializableTools(tools) {
+@@ -246,253 +246,594 @@ function resolveSerializableTools(tools) {
  }
  
  // src/do-stream-step.ts
@@ -268,7 +268,14 @@ index 954fb39..6e05ca1 100644
 +                        ? parseFloat(retryAfter) * 1000
 +                        : Date.parse(retryAfter) - Date.now();
 +            return Number.isFinite(ms) && ms >= 0 && ms <= 60_000 ? { retryAfterMs: Math.ceil(ms) } : {};
-+        }
+         }
+-        case "tool-result":
+-          if (part.providerExecuted) {
+-            providerExecutedToolResults.set(part.toolCallId, {
+-              toolCallId: part.toolCallId,
+-              toolName: part.toolName,
+-              result: part.output,
+-              isError: false
 +        current = object.cause;
 +    }
 +    return {};
@@ -296,18 +303,56 @@ index 954fb39..6e05ca1 100644
 +            if (!Array.isArray(errors) || errors.length === 0 || errors.length > 16)
 +                return {};
 +            current = errors.at(-1);
-         }
--        case "tool-result":
--          if (part.providerExecuted) {
--            providerExecutedToolResults.set(part.toolCallId, {
--              toolCallId: part.toolCallId,
--              toolName: part.toolName,
--              result: part.output,
--              isError: false
++        }
 +        else
 +            current = object.cause;
 +    }
 +    return {};
++}
++const GATEWAY_FAILURE_ERROR_TYPES = new Set([
++    "authentication_error",
++    "invalid_request_error",
++    "rate_limit_exceeded",
++    "model_not_found",
++    "not_found",
++    "internal_server_error",
++    "failed_dependency",
++    "forbidden",
++    "response_error",
++    "timeout_error",
++]);
++function gatewayFailureDiagnostics(error) {
++    const seen = new Set();
++    let current = error;
++    for (let depth = 0; depth < 8; depth += 1) {
++        const object = gatewayFailureRecord(current);
++        if (!object || seen.has(current))
++            return [];
++        seen.add(current);
++        if (gatewayFailureMarked(current, "vercel.ai.gateway.error")) {
++            return [
++                ...(typeof object.type === "string" && GATEWAY_FAILURE_ERROR_TYPES.has(object.type) ? [object.type] : []),
++                ...(typeof object.generationId === "string" && /^gen_[0-9A-Za-z]{1,64}$/.test(object.generationId)
++                    ? [`generation ${object.generationId}`]
++                    : []),
++            ];
++        }
++        if (gatewayFailureMarked(current, "vercel.ai.error.AI_RetryError")) {
++            const errors = object.errors;
++            if (!Array.isArray(errors) || errors.length === 0 || errors.length > 16)
++                return [];
++            current = errors.at(-1);
++        }
++        else
++            current = object.cause;
++    }
++    return [];
++}
++function gatewayFailureMessage(error, statusCode) {
++    const details = [...(statusCode === undefined ? [] : [`HTTP ${statusCode}`]), ...gatewayFailureDiagnostics(error)];
++    return details.length === 0
++        ? "A provider request failed before complete usage was available."
++        : `A provider request failed before complete usage was available (${details.join(", ")}).`;
 +}
 +function preserveGatewayFailure(error, receipt) {
 +    if (receipt) {
@@ -315,9 +360,7 @@ index 954fb39..6e05ca1 100644
 +        const transport = providerFailure ? gatewayFailureTransportStatus(error) : {};
 +        const message = !providerFailure
 +            ? "A workflow stream could not be completed."
-+            : transport.statusCode === undefined
-+                ? "A provider request failed before complete usage was available."
-+                : `A provider request failed before complete usage was available (HTTP ${transport.statusCode}).`;
++            : gatewayFailureMessage(error, transport.statusCode);
 +        const failure = new Error(message, { cause: { ...receipt, ...transport } });
 +        failure.name = providerFailure ? "AI_WorkflowProviderError" : "AI_WorkflowStreamError";
 +        return failure;
@@ -338,9 +381,7 @@ index 954fb39..6e05ca1 100644
 +                ? errors.map(gatewayFailureAttemptMetadata)
 +                : [null];
 +            const transport = gatewayFailureTransportStatus(current);
-+            const message = transport.statusCode === undefined
-+                ? "A provider request failed before complete usage was available."
-+                : `A provider request failed before complete usage was available (HTTP ${transport.statusCode}).`;
++            const message = gatewayFailureMessage(current, transport.statusCode);
 +            const failure = new Error(message, {
 +                cause: { ...(receipt ?? { kind: "ai-sdk-workflow-provider-error", version: 1, attempts }), ...transport },
              });
@@ -792,7 +833,7 @@ index 954fb39..6e05ca1 100644
  doStreamStep.maxRetries = 0;
  function upsertTextContentPart({
    content,
-@@ -746,6 +1046,29 @@ async function* streamTextIterator({
+@@ -746,6 +1087,29 @@ async function* streamTextIterator({
          runtimeContext: currentRuntimeContext,
          toolsContext: currentToolsContext
        });
@@ -822,7 +863,7 @@ index 954fb39..6e05ca1 100644
        await ((_j = telemetryDispatcher.onLanguageModelCallEnd) == null ? void 0 : _j.call(telemetryDispatcher, {
          callId: step.callId,
          provider: (_g = (_f = step.model) == null ? void 0 : _f.provider) != null ? _g : "unknown",
-@@ -762,9 +1085,10 @@ async function* streamTextIterator({
+@@ -762,9 +1126,10 @@ async function* streamTextIterator({
        lastStep = step;
        lastStepWasToolCalls = false;
        const finishReason = finish == null ? void 0 : finish.finishReason;
@@ -834,7 +875,7 @@ index 954fb39..6e05ca1 100644
          lastStepWasToolCalls = true;
          const assistantContent = getAssistantMessageContent(step);
          const includedToolCallIds = new Set(
-@@ -792,7 +1116,9 @@ async function* streamTextIterator({
+@@ -792,7 +1157,9 @@ async function* streamTextIterator({
            role: "tool",
            content: toolResults
          });
@@ -845,7 +886,7 @@ index 954fb39..6e05ca1 100644
            const stopConditionList = Array.isArray(stopConditions) ? stopConditions : [stopConditions];
            if (stopConditionList.some((test) => test({ steps }))) {
              done = true;
-@@ -934,144 +1260,155 @@ function normalizeStepForTelemetry(step) {
+@@ -934,144 +1301,155 @@ function normalizeStepForTelemetry(step) {
    };
  }
  function buildStepResult(raw, toolCalls, finish, opts) {
@@ -1137,7 +1178,7 @@ index 954fb39..6e05ca1 100644
    const content = [];
    for (const part of step.content) {
 diff --git a/node_modules/@ai-sdk/workflow/src/do-stream-step.ts b/node_modules/@ai-sdk/workflow/src/do-stream-step.ts
-index 1712672..d082d0b 100644
+index 1712672..c3fae96 100644
 --- a/node_modules/@ai-sdk/workflow/src/do-stream-step.ts
 +++ b/node_modules/@ai-sdk/workflow/src/do-stream-step.ts
 @@ -142,6 +142,7 @@ export interface DoStreamStepRawResult {
@@ -1148,7 +1189,7 @@ index 1712672..d082d0b 100644
  }
  
  export type DoStreamStepResult =
-@@ -161,6 +162,219 @@ export type DoStreamStepResult =
+@@ -161,6 +162,259 @@ export type DoStreamStepResult =
        terminalError?: unknown;
      };
  
@@ -1287,15 +1328,57 @@ index 1712672..d082d0b 100644
 +  return {};
 +}
 +
++const GATEWAY_FAILURE_ERROR_TYPES = new Set([
++  "authentication_error",
++  "invalid_request_error",
++  "rate_limit_exceeded",
++  "model_not_found",
++  "not_found",
++  "internal_server_error",
++  "failed_dependency",
++  "forbidden",
++  "response_error",
++  "timeout_error",
++]);
++
++function gatewayFailureDiagnostics(error: unknown): string[] {
++  const seen = new Set<unknown>();
++  let current = error;
++  for (let depth = 0; depth < 8; depth += 1) {
++    const object = gatewayFailureRecord(current);
++    if (!object || seen.has(current)) return [];
++    seen.add(current);
++    if (gatewayFailureMarked(current, "vercel.ai.gateway.error")) {
++      return [
++        ...(typeof object.type === "string" && GATEWAY_FAILURE_ERROR_TYPES.has(object.type) ? [object.type] : []),
++        ...(typeof object.generationId === "string" && /^gen_[0-9A-Za-z]{1,64}$/.test(object.generationId)
++          ? [`generation ${object.generationId}`]
++          : []),
++      ];
++    }
++    if (gatewayFailureMarked(current, "vercel.ai.error.AI_RetryError")) {
++      const errors = object.errors;
++      if (!Array.isArray(errors) || errors.length === 0 || errors.length > 16) return [];
++      current = errors.at(-1);
++    } else current = object.cause;
++  }
++  return [];
++}
++
++function gatewayFailureMessage(error: unknown, statusCode: number | undefined): string {
++  const details = [...(statusCode === undefined ? [] : [`HTTP ${statusCode}`]), ...gatewayFailureDiagnostics(error)];
++  return details.length === 0
++    ? "A provider request failed before complete usage was available."
++    : `A provider request failed before complete usage was available (${details.join(", ")}).`;
++}
++
 +function preserveGatewayFailure(error: unknown, receipt?: JSONObject): unknown {
 +  if (receipt) {
 +    const providerFailure = receipt.providerFailure !== false;
 +    const transport = providerFailure ? gatewayFailureTransportStatus(error) : {};
 +    const message = !providerFailure
 +      ? "A workflow stream could not be completed."
-+      : transport.statusCode === undefined
-+        ? "A provider request failed before complete usage was available."
-+        : `A provider request failed before complete usage was available (HTTP ${transport.statusCode}).`;
++      : gatewayFailureMessage(error, transport.statusCode);
 +    const failure = new Error(message, { cause: { ...receipt, ...transport } });
 +    failure.name = providerFailure ? "AI_WorkflowProviderError" : "AI_WorkflowStreamError";
 +    return failure;
@@ -1318,9 +1401,7 @@ index 1712672..d082d0b 100644
 +          ? errors.map(gatewayFailureAttemptMetadata)
 +          : [null];
 +      const transport = gatewayFailureTransportStatus(current);
-+      const message = transport.statusCode === undefined
-+        ? "A provider request failed before complete usage was available."
-+        : `A provider request failed before complete usage was available (HTTP ${transport.statusCode}).`;
++      const message = gatewayFailureMessage(current, transport.statusCode);
 +      const failure = new Error(message, {
 +        cause: { ...(receipt ?? { kind: "ai-sdk-workflow-provider-error", version: 1, attempts }), ...transport },
 +      });
@@ -1368,7 +1449,7 @@ index 1712672..d082d0b 100644
  export async function doStreamStep(
    conversationPrompt: LanguageModelV4Prompt,
    modelInit: LanguageModel,
-@@ -230,10 +444,13 @@ export async function doStreamStep(
+@@ -230,10 +484,13 @@ export async function doStreamStep(
      maxRetries: options?.maxRetries,
      abortSignal,
    });
@@ -1384,7 +1465,7 @@ index 1712672..d082d0b 100644
            model,
            // streamModelCall expects Prompt (ModelMessage[]) but we pass the
            // pre-converted LanguageModelV4Prompt. standardizePrompt inside
-@@ -257,8 +474,14 @@ export async function doStreamStep(
+@@ -257,8 +514,14 @@ export async function doStreamStep(
            stopSequences: options?.stopSequences,
            seed: options?.seed,
            repairToolCall: options?.repairToolCall,
@@ -1401,7 +1482,7 @@ index 1712672..d082d0b 100644
  
        return stream;
      } catch (error) {
-@@ -266,7 +489,7 @@ export async function doStreamStep(
+@@ -266,7 +529,7 @@ export async function doStreamStep(
          return undefined;
        }
  
@@ -1410,7 +1491,7 @@ index 1712672..d082d0b 100644
      }
    })();
  
-@@ -292,16 +515,30 @@ export async function doStreamStep(
+@@ -292,16 +555,30 @@ export async function doStreamStep(
    let warnings: unknown[] | undefined;
    let terminalError: unknown;
    let hasTerminalError = false;
@@ -1443,7 +1524,7 @@ index 1712672..d082d0b 100644
  
      for await (const part of modelStream) {
        switch (part.type) {
-@@ -418,7 +655,7 @@ export async function doStreamStep(
+@@ -418,7 +695,7 @@ export async function doStreamStep(
              providerExecutedToolResults.set(errorPart.toolCallId, {
                toolCallId: errorPart.toolCallId,
                toolName: errorPart.toolName,
@@ -1452,7 +1533,7 @@ index 1712672..d082d0b 100644
                isError: true,
              });
            }
-@@ -442,27 +679,38 @@ export async function doStreamStep(
+@@ -442,27 +719,38 @@ export async function doStreamStep(
            break;
        }
  
@@ -1509,7 +1590,7 @@ index 1712672..d082d0b 100644
        }
      }
    } catch (error) {
-@@ -470,7 +718,23 @@ export async function doStreamStep(
+@@ -470,7 +758,23 @@ export async function doStreamStep(
        return { aborted: true };
      }
  
@@ -1534,7 +1615,7 @@ index 1712672..d082d0b 100644
    } finally {
      writer?.releaseLock();
    }
-@@ -482,6 +746,14 @@ export async function doStreamStep(
+@@ -482,6 +786,14 @@ export async function doStreamStep(
      return { aborted: true };
    }
  
@@ -1549,7 +1630,7 @@ index 1712672..d082d0b 100644
    return {
      toolCalls,
      finish,
-@@ -490,6 +762,7 @@ export async function doStreamStep(
+@@ -490,6 +802,7 @@ export async function doStreamStep(
        reasoning: reasoningParts,
        responseMetadata,
        warnings,
