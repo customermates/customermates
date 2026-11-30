@@ -11,8 +11,6 @@ export function isDeploymentSkewError(error: unknown): boolean {
   return message.includes("Server Action") && SKEW_MESSAGES.some((m) => message.includes(m));
 }
 
-// The webpack runtime of a tab opened on an earlier deployment loads a chunk of the current one and finds
-// no factory for a module id it expects. Only a TypeError thrown by the runtime itself counts.
 const MISSING_MODULE_MESSAGE =
   /^(Cannot read properties of undefined \(reading 'call'\)|undefined is not an object \(evaluating '[\w$]+\[[\w$]+\]\.call'\)|[\w$]+\[[\w$]+\] is undefined)$/;
 const WEBPACK_RUNTIME = /\/_next\/static\/chunks\/webpack-[0-9a-f]+\.js/;
