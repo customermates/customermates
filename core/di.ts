@@ -1835,7 +1835,12 @@ export const getBackfillEmailsInteractor = () =>
   );
 
 export const getSweepEmailPresenceInteractor = () =>
-  new SweepEmailPresenceInteractor(getConnectedAccountRepo(), getMessagingService(), getMessagingRepo());
+  new SweepEmailPresenceInteractor(
+    getConnectedAccountRepo(),
+    getMessagingService(),
+    getMessagingRepo(),
+    getThreadRecordsRepo(),
+  );
 
 export const getDispatchEmailPresenceSweepsInteractor = () =>
   new DispatchEmailPresenceSweepsInteractor(getConnectedAccountRepo(), getBackgroundTaskService());

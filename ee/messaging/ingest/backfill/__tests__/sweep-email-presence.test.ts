@@ -45,12 +45,15 @@ function build(listFolderEmails: ReturnType<typeof vi.fn>, folderIds: string[]) 
   const ingest = {
     findEmailPresenceHorizonUnscoped: vi.fn().mockResolvedValue(new Date("2025-11-01T00:00:00.000Z")),
     reconcileEmailPresenceUnscoped: vi.fn().mockResolvedValue({ hidden: 0, relocated: 0, restored: 0 }),
+    findSplitEmailThreadsUnscoped: vi.fn().mockResolvedValue([]),
+    mergeEmailThreadUnscoped: vi.fn().mockResolvedValue(true),
   };
   const service = {
     listFolders: vi.fn().mockResolvedValue({ data: folderIds.map((id) => ({ id })), total_count: folderIds.length }),
     listFolderEmails,
   };
-  const interactor = new SweepEmailPresenceInteractor(repo as never, service as never, ingest as never);
+  const links = { moveThreadRecordLinksUnscoped: vi.fn().mockResolvedValue(undefined) };
+  const interactor = new SweepEmailPresenceInteractor(repo as never, service as never, ingest as never, links as never);
 
   return { interactor, repo, ingest, service };
 }

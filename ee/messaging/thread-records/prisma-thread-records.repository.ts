@@ -1,9 +1,28 @@
 import { TenantRepository } from "@/core/base/tenant-repository";
+import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import type { RecordRef } from "@/features/records/record-model.schema";
 import { threadAccessWhere } from "../messaging-access";
+import type { MoveThreadRecordLinksRepo } from "./move-thread-record-links.repo";
 import type { ThreadRecordsRepo } from "./thread-records.repo";
 
-export class PrismaThreadRecordsRepo extends TenantRepository implements ThreadRecordsRepo {
+export class PrismaThreadRecordsRepo extends TenantRepository implements ThreadRecordsRepo, MoveThreadRecordLinksRepo {
+  @BypassTenantGuard
+  async moveThreadRecordLinksUnscoped(args: { companyId: string; fromThreadId: string; toThreadId: string }) {
+    const links = await this.prisma.messagingThreadRecordLink.findMany({
+      where: { companyId: args.companyId, threadId: args.fromThreadId },
+      select: { typeId: true, recordId: true, createdAt: true },
+    });
+    if (links.length === 0) return;
+
+    await this.prisma.messagingThreadRecordLink.createMany({
+      data: links.map((link) => ({ ...link, companyId: args.companyId, threadId: args.toThreadId })),
+      skipDuplicates: true,
+    });
+    await this.prisma.messagingThreadRecordLink.deleteMany({
+      where: { companyId: args.companyId, threadId: args.fromThreadId },
+    });
+  }
+
   async canAccessThread(threadId: string) {
     return Boolean(
       await this.prisma.messagingThread.findFirst({
