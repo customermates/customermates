@@ -287,6 +287,10 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
         'INSERT INTO "workflow"."workflow_runs" ("id", "deployment_id", "status", "name", "input") VALUES ($1, \'synthetic\', \'completed\', \'synthetic\', $2::jsonb)',
         [workflowRunId, JSON.stringify({ companyId })],
       );
+      await client.query('INSERT INTO "workflow"."workflow_snapshots" ("run_id", "data") VALUES ($1, $2)', [
+        workflowRunId,
+        Buffer.from("synthetic"),
+      ]);
     }
     return { accountId, unipileAccountId, workflowRunId: workflow?.installed ? workflowRunId : null };
   }
@@ -344,6 +348,10 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
         owned.workflowRunId,
       ]);
       expect(runs.rowCount).toBe(0);
+      const snapshots = await client.query('SELECT 1 FROM "workflow"."workflow_snapshots" WHERE "run_id" = $1', [
+        owned.workflowRunId,
+      ]);
+      expect(snapshots.rowCount).toBe(0);
     }
     const homeKeys = await client.query('SELECT 1 FROM "Apikey" WHERE "companyId" = $1', [home.companyId]);
     expect(homeKeys.rowCount).toBe(1);
