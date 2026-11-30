@@ -1,5 +1,6 @@
 import type { MessagingService } from "../../messaging.service";
 import type { MessagingIngestRepo } from "../messaging-ingest.repo";
+import type { MoveThreadRecordLinksRepo } from "../../thread-records/move-thread-record-links.repo";
 import type { ConnectedAccount } from "@/generated/prisma";
 import type { BackfillConnectedAccountRepo, EmailPresenceAccount, EmailSighting } from "./backfill.repo";
 import type { PageResult } from "./paginate";
@@ -19,6 +20,7 @@ import {
   UNIPILE_EMAIL_MAX_LIMIT,
 } from "./paginate";
 import { stopWhenAccountGone } from "./account-gone";
+import { mergeSplitEmailThreads } from "./merge-split-email-threads";
 
 const EMAIL_PRESENCE_MAX_PAGES = 2_000;
 const EMAIL_PRESENCE_MARGIN_MS = 24 * 60 * 60 * 1000;
@@ -59,6 +61,7 @@ export class SweepEmailPresenceInteractor {
     private repo: BackfillConnectedAccountRepo,
     private messagingService: MessagingService,
     private ingest: MessagingIngestRepo,
+    private threadRecordLinks: MoveThreadRecordLinksRepo,
   ) {}
 
   @Enforce(Schema)
@@ -138,6 +141,7 @@ export class SweepEmailPresenceInteractor {
     const sightings = await this.repo.listEmailSightingsUnscoped(scope);
     await this.ingest.reconcileEmailPresenceUnscoped({ ...scope, startedAt: new Date(state.startedAt), sightings });
     await this.repo.clearEmailPresenceSweepUnscoped(scope);
+    await mergeSplitEmailThreads(this.ingest, this.threadRecordLinks, scope);
 
     return { nextCursor: null, done: true, complete: true };
   }

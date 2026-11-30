@@ -13,6 +13,7 @@ import { createTestMessagingRepo } from "@/tests/helpers/messaging-repository";
 import { SweepEmailPresenceInteractor } from "../../ingest/backfill/sweep-email-presence.interactor";
 import { PrismaConnectedAccountRepo } from "../../persistence/prisma-connected-account.repository";
 import { PrismaUnipileWebhookRepo } from "../../persistence/prisma-unipile-webhook.repository";
+import { PrismaThreadRecordsRepo } from "../../thread-records/prisma-thread-records.repository";
 import { ProcessEmailDeleteWebhookInteractor } from "../email/process-email-delete-webhook.interactor";
 import { ProcessEmailNewWebhookInteractor } from "../email/process-email-new-webhook.interactor";
 
@@ -168,6 +169,7 @@ describeDatabase("an email the provider reports as deleted, then lists again, ke
       ),
       service as never,
       createTestMessagingRepo(),
+      new PrismaThreadRecordsRepo(),
     );
     let cursor: string | null = null;
     for (;;) {

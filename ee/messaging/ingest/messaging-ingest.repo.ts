@@ -87,4 +87,9 @@ export abstract class MessagingIngestRepo {
     startedAt: Date;
     sightings: EmailSighting[];
   }): Promise<{ hidden: number; relocated: number; restored: number }>;
+  abstract findSplitEmailThreadsUnscoped(args: {
+    companyId: string;
+    connectedAccountId: string;
+  }): Promise<{ sourceId: string; targetId: string }[]>;
+  abstract mergeEmailThreadUnscoped(args: { companyId: string; sourceId: string; targetId: string }): Promise<boolean>;
 }

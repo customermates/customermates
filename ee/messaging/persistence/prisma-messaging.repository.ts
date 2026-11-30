@@ -2464,13 +2464,17 @@ export class PrismaMessagingRepo
       : null;
     const misroutedTarget = settledThread && settledThread.unipileThreadId !== unipileThreadId ? settledThread : null;
     const misroutedUpdate = misroutedTarget !== null;
+    const threadKey =
+      misroutedTarget || !isEmailProvider(safeMessage.provider)
+        ? unipileThreadId
+        : await this.emailThreadKey(connectedAccountId, unipileThreadId);
 
     const thread = misroutedTarget
       ? misroutedTarget
       : await this.upsertChatThreadUnscoped({
           companyId,
           connectedAccountId,
-          unipileThreadId,
+          unipileThreadId: threadKey,
           provider: safeMessage.provider,
           type: threadType,
           subject: safeMessage.subject,
@@ -2525,6 +2529,114 @@ export class PrismaMessagingRepo
         : undefined;
 
     return { isEcho: false as const, message: upserted, ...(inboundSender ? { inboundSender } : {}) };
+  }
+
+  private async emailThreadKey(connectedAccountId: string, unipileThreadId: string): Promise<string> {
+    const thread = await this.prisma.messagingThread.findFirst({
+      where: { connectedAccountId, unipileThreadId },
+      select: { id: true },
+    });
+    if (thread) return unipileThreadId;
+
+    const parent = await this.prisma.messagingMessage.findFirst({
+      where: { connectedAccountId, providerMessageId: unipileThreadId, isDraft: false },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      select: { thread: { select: { unipileThreadId: true } } },
+    });
+
+    return parent?.thread.unipileThreadId ?? unipileThreadId;
+  }
+
+  @BypassTenantGuard
+  async findSplitEmailThreadsUnscoped(args: RepoArgs<MessagingIngestRepo, "findSplitEmailThreadsUnscoped">) {
+    const parents = await this.prisma.messagingMessage.findMany({
+      where: {
+        companyId: args.companyId,
+        connectedAccountId: args.connectedAccountId,
+        isDraft: false,
+        providerMessageId: { not: null },
+      },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      select: { providerMessageId: true, messagingThreadId: true },
+    });
+    const threadOfMessage = new Map<string, string>();
+    for (const parent of parents) {
+      if (parent.providerMessageId && !threadOfMessage.has(parent.providerMessageId))
+        threadOfMessage.set(parent.providerMessageId, parent.messagingThreadId);
+    }
+
+    const threads = await this.prisma.messagingThread.findMany({
+      where: { companyId: args.companyId, connectedAccountId: args.connectedAccountId },
+      select: { id: true, unipileThreadId: true },
+    });
+    const targetOf = new Map<string, string>();
+    for (const thread of threads) {
+      const target = threadOfMessage.get(thread.unipileThreadId);
+      if (target && target !== thread.id) targetOf.set(thread.id, target);
+    }
+
+    const rootOf = (id: string) => {
+      const seen = new Set<string>();
+      let current = id;
+      while (targetOf.has(current) && !seen.has(current)) {
+        seen.add(current);
+        current = targetOf.get(current) as string;
+      }
+      return current;
+    };
+
+    return [...targetOf.keys()]
+      .map((sourceId) => ({ sourceId, targetId: rootOf(sourceId) }))
+      .filter((split) => split.targetId !== split.sourceId);
+  }
+
+  @BypassTenantGuard
+  async mergeEmailThreadUnscoped(args: RepoArgs<MessagingIngestRepo, "mergeEmailThreadUnscoped">) {
+    const { companyId, sourceId, targetId } = args;
+    return this.withCompanyTransaction(companyId, async () => {
+      const [source, target] = await Promise.all([
+        this.prisma.messagingThread.findFirst({
+          where: { id: sourceId, companyId },
+          select: { id: true, state: true, sharedToCrm: true },
+        }),
+        this.prisma.messagingThread.findFirst({ where: { id: targetId, companyId }, select: { id: true } }),
+      ]);
+      if (!source || !target) return false;
+
+      await this.prisma.messagingMessage.updateMany({
+        where: { messagingThreadId: source.id, companyId },
+        data: { messagingThreadId: target.id },
+      });
+      await this.prisma.messagingDraftSend.updateMany({
+        where: { companyId, sentThreadId: source.id },
+        data: { sentThreadId: target.id },
+      });
+
+      const participants = await this.prisma.messagingThreadParticipant.findMany({
+        where: { companyId, messagingThreadId: source.id },
+      });
+      if (participants.length > 0) {
+        await this.prisma.messagingThreadParticipant.createMany({
+          data: participants.map(({ id: _id, createdAt: _createdAt, updatedAt: _updatedAt, ...participant }) => ({
+            ...participant,
+            messagingThreadId: target.id,
+          })),
+          skipDuplicates: true,
+        });
+      }
+
+      await this.prisma.messagingThread.update({
+        where: { id: target.id },
+        data: {
+          ...(source.sharedToCrm ? { sharedToCrm: true } : {}),
+          ...(source.state === MessagingThreadState.unread ? { state: MessagingThreadState.unread } : {}),
+        },
+      });
+      await this.prisma.messagingThread.delete({ where: { id: source.id } });
+      await this.refreshThreadSummary(target.id, companyId);
+
+      return true;
+    });
   }
 
   @BypassTenantGuard
