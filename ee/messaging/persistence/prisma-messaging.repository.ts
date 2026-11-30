@@ -2648,19 +2648,20 @@ export class PrismaMessagingRepo
   }
 
   @BypassTenantGuard
-  async deleteMessageUnscoped(args: RepoArgs<MessagingIngestRepo, "deleteMessageUnscoped">) {
+  async hideGoneEmailUnscoped(args: RepoArgs<MessagingIngestRepo, "hideGoneEmailUnscoped">) {
     const message = await this.prisma.messagingMessage.findFirst({
       where: {
         companyId: args.companyId,
         connectedAccountId: args.connectedAccountId,
         unipileMessageId: args.unipileMessageId,
       },
-      select: { id: true, messagingThreadId: true },
+      select: { id: true, messagingThreadId: true, isHidden: true },
     });
-    if (!message) return null;
+    if (!message || message.isHidden) return null;
 
-    await this.prisma.messagingMessage.deleteMany({
+    await this.prisma.messagingMessage.update({
       where: { id: message.id },
+      data: { folderIds: [], isHidden: true },
     });
 
     return { id: message.id, messagingThreadId: message.messagingThreadId };
@@ -2765,10 +2766,25 @@ export class PrismaMessagingRepo
     };
   }
 
+  private hiddenEmailWhere(args: {
+    companyId: string;
+    connectedAccountId: string;
+    startedAt: Date;
+  }): Prisma.MessagingMessageWhereInput {
+    return {
+      companyId: args.companyId,
+      connectedAccountId: args.connectedAccountId,
+      isDraft: false,
+      isDeleted: false,
+      isHidden: true,
+      updatedAt: { lt: args.startedAt },
+    };
+  }
+
   @BypassTenantGuard
   async findEmailPresenceHorizonUnscoped(args: RepoArgs<MessagingIngestRepo, "findEmailPresenceHorizonUnscoped">) {
     const oldest = await this.prisma.messagingMessage.findFirst({
-      where: this.emailPresenceCandidateWhere(args),
+      where: { OR: [this.emailPresenceCandidateWhere(args), this.hiddenEmailWhere(args)] },
       orderBy: { sentAt: "asc" },
       select: { sentAt: true },
     });
@@ -2796,14 +2812,18 @@ export class PrismaMessagingRepo
       select: { id: true, unipileMessageId: true, providerMessageId: true, folderIds: true },
     });
 
-    const gone: string[] = [];
-    const relocated: { id: string; folderIds: string[] }[] = [];
-    for (const row of candidates) {
+    const observedFolders = (row: { unipileMessageId: string; providerMessageId: string | null }) => {
       const providerId = row.providerMessageId?.trim();
-      const observed = new Set([
+      return new Set([
         ...(byUnipileId.get(row.unipileMessageId) ?? []),
         ...((providerId && byProviderId.get(providerId)) || []),
       ]);
+    };
+
+    const gone: string[] = [];
+    const relocated: { id: string; folderIds: string[] }[] = [];
+    for (const row of candidates) {
+      const observed = observedFolders(row);
       if (observed.size === 0) gone.push(row.id);
       else if (!row.folderIds.some((id) => observed.has(id)))
         relocated.push({ id: row.id, folderIds: [...observed].sort() });
@@ -2833,7 +2853,22 @@ export class PrismaMessagingRepo
       moved += count;
     }
 
-    return { hidden, relocated: moved };
+    const hiddenRows = await this.prisma.messagingMessage.findMany({
+      where: this.hiddenEmailWhere(args),
+      select: { id: true, unipileMessageId: true, providerMessageId: true },
+    });
+    let restored = 0;
+    for (const row of hiddenRows) {
+      const observed = observedFolders(row);
+      if (observed.size === 0) continue;
+      const { count } = await this.prisma.messagingMessage.updateMany({
+        where: { id: row.id, isHidden: true, updatedAt: { lt: args.startedAt } },
+        data: { folderIds: [...observed].sort(), isHidden: false },
+      });
+      restored += count;
+    }
+
+    return { hidden, relocated: moved, restored };
   }
 
   @BypassTenantGuard

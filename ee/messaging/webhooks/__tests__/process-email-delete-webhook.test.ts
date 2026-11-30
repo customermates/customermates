@@ -59,7 +59,7 @@ function build(
       .fn()
       .mockResolvedValue(overrides.existing === undefined ? existingRow : overrides.existing),
     moveEmailMessageUnscoped: vi.fn().mockResolvedValue({ id: "msg-1" }),
-    deleteMessageUnscoped: vi.fn().mockResolvedValue({ id: "msg-1", messagingThreadId: "thread-1" }),
+    hideGoneEmailUnscoped: vi.fn().mockResolvedValue({ id: "msg-1", messagingThreadId: "thread-1" }),
   };
   const accountRepo = {
     findAccountByUnipileIdOrThrowUnscoped: vi.fn().mockResolvedValue(account),
@@ -100,7 +100,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     await interactor.invoke(envelope);
 
     expect(messagingService.listEmails).not.toHaveBeenCalled();
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
   });
 
@@ -118,7 +118,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
       newUnipileMessageId: "NEW_ID_ARCHIVE",
       folderIds: ["F_ARCHIVE"],
     });
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
   });
 
@@ -146,16 +146,16 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     await interactor.invoke(envelope);
 
     expect(ingest.moveEmailMessageUnscoped).not.toHaveBeenCalled();
-    expect(ingest.deleteMessageUnscoped).toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).toHaveBeenCalled();
     expect(eventService.publish).toHaveBeenCalledTimes(1);
   });
 
-  it("deletes and publishes when the email is found nowhere", async () => {
+  it("hides the row and publishes when the email is found nowhere", async () => {
     const { interactor, ingest, eventService } = build();
 
     await interactor.invoke(envelope);
 
-    expect(ingest.deleteMessageUnscoped).toHaveBeenCalledWith({
+    expect(ingest.hideGoneEmailUnscoped).toHaveBeenCalledWith({
       companyId: "co-1",
       connectedAccountId: "acc-1",
       unipileMessageId: "OLD_ID_INBOX",
@@ -179,7 +179,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     expect(messagingService.listEmails).not.toHaveBeenCalled();
     expect(messagingService.listFolderEmails).not.toHaveBeenCalled();
     expect(ingest.moveEmailMessageUnscoped).not.toHaveBeenCalled();
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
 
     vi.useRealTimers();
@@ -187,7 +187,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
 
     expect(messagingService.listEmails).toHaveBeenCalledOnce();
     expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledOnce();
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
   });
 
@@ -201,7 +201,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     await run;
     vi.useRealTimers();
 
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(messagingService.listEmails).not.toHaveBeenCalled();
     expect(messagingService.listFolderEmails).not.toHaveBeenCalled();
   });
@@ -220,7 +220,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
 
     expect(messagingService.listEmails).not.toHaveBeenCalled();
     expect(messagingService.listFolderEmails).not.toHaveBeenCalled();
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
   });
 
@@ -232,7 +232,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     await interactor.invoke(envelope);
 
     expect(messagingService.listEmails).not.toHaveBeenCalled();
-    expect(ingest.deleteMessageUnscoped).toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).toHaveBeenCalled();
   });
 
   it("ignores candidates whose message id does not match", async () => {
@@ -243,7 +243,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     await interactor.invoke(envelope);
 
     expect(ingest.moveEmailMessageUnscoped).not.toHaveBeenCalled();
-    expect(ingest.deleteMessageUnscoped).toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).toHaveBeenCalled();
   });
 
   it("treats a stable-id candidate in a new folder as a move (outlook)", async () => {
@@ -256,11 +256,11 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledWith(
       expect.objectContaining({ newUnipileMessageId: "OLD_ID_INBOX", folderIds: ["F_ARCHIVE"] }),
     );
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
   });
 
-  it("treats a candidate still listed only in the origin folder as deleted", async () => {
+  it("treats a candidate still listed only in the origin folder as gone", async () => {
     const { interactor, ingest, eventService } = build({
       listEmails: () => Promise.resolve({ data: [{ ...relocatedEmail, id: "OLD_ID_INBOX", folders: ["F_INBOX"] }] }),
     });
@@ -268,7 +268,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     await interactor.invoke(envelope);
 
     expect(ingest.moveEmailMessageUnscoped).not.toHaveBeenCalled();
-    expect(ingest.deleteMessageUnscoped).toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).toHaveBeenCalled();
     expect(eventService.publish).toHaveBeenCalledTimes(1);
   });
 
@@ -282,7 +282,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledWith(
       expect.objectContaining({ newUnipileMessageId: "NEW_ID_INBOX", folderIds: ["F_INBOX"] }),
     );
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
   });
 
@@ -306,7 +306,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledWith(
       expect.objectContaining({ newUnipileMessageId: "NEW_ID_INBOX", folderIds: ["F_INBOX"] }),
     );
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
   });
 
   it("keeps INBOX emails a re-ingest re-keyed in place, after the delete burst (forward email over imap)", async () => {
@@ -336,7 +336,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
       await interactor.invoke(retry);
     }
 
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
     expect(
       ingest.moveEmailMessageUnscoped.mock.calls.map(([args]) => [args.newUnipileMessageId, args.folderIds]),
@@ -353,7 +353,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledWith(
       expect.objectContaining({ newUnipileMessageId: `NEW_${folderId}`, folderIds: [folderId] }),
     );
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
   });
 
   it("relocates past a stale origin entry of the old id to its new id", async () => {
@@ -372,7 +372,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledWith(
       expect.objectContaining({ newUnipileMessageId: "NEW_ID_INBOX", folderIds: ["F_INBOX"] }),
     );
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
   });
 
   it("searches instead of deferring again when a deferred delete is retried during a continuing burst", async () => {
@@ -387,10 +387,10 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
     expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledWith(
       expect.objectContaining({ newUnipileMessageId: "NEW_ID_INBOX", folderIds: ["F_INBOX"] }),
     );
-    expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
   });
 
-  it("deletes a retried burst row without an rfc822 message id, like outside a burst", async () => {
+  it("hides a retried burst row without an rfc822 message id, like outside a burst", async () => {
     const { interactor, ingest, eventService } = build({
       existing: { ...existingRow, providerMessageId: null },
       recentDeletes: 50,
@@ -398,7 +398,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
 
     await interactor.invoke({ ...envelope, receivedAt: new Date(Date.now() - 6 * 60_000) });
 
-    expect(ingest.deleteMessageUnscoped).toHaveBeenCalled();
+    expect(ingest.hideGoneEmailUnscoped).toHaveBeenCalled();
     expect(eventService.publish).toHaveBeenCalledTimes(1);
   });
 
@@ -416,7 +416,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
 
       await interactor.invoke(sentEnvelope);
 
-      expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+      expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
       expect(ingest.moveEmailMessageUnscoped).not.toHaveBeenCalled();
       expect(eventService.publish).not.toHaveBeenCalled();
     });
@@ -426,7 +426,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
 
       await interactor.invoke({ ...sentEnvelope, receivedAt: new Date(Date.now() - 6 * 60_000) });
 
-      expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+      expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     });
 
     it("keeps the row instead of deferring when a burst prevents the search", async () => {
@@ -437,7 +437,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
       await expect(done).resolves.toBeUndefined();
       vi.useRealTimers();
 
-      expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+      expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     });
 
     it("searches a wider window around the local send time and re-keys the provider copy", async () => {
@@ -459,7 +459,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
       expect(ingest.moveEmailMessageUnscoped).toHaveBeenCalledWith(
         expect.objectContaining({ newUnipileMessageId: "SENT_COPY_ID", folderIds: ["F_REFERENZ"] }),
       );
-      expect(ingest.deleteMessageUnscoped).not.toHaveBeenCalled();
+      expect(ingest.hideGoneEmailUnscoped).not.toHaveBeenCalled();
     });
 
     it("still deletes an outbound email that was sent from another mail client", async () => {
@@ -467,7 +467,7 @@ describe("ProcessEmailDeleteWebhookInteractor", () => {
 
       await interactor.invoke(sentEnvelope);
 
-      expect(ingest.deleteMessageUnscoped).toHaveBeenCalled();
+      expect(ingest.hideGoneEmailUnscoped).toHaveBeenCalled();
     });
   });
 });

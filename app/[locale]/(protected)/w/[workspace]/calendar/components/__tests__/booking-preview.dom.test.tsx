@@ -192,6 +192,14 @@ describe("PublicBookingView on the live page", () => {
   };
   const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
 
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-10T09:00:00.000Z") });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   async function renderLive(page: PublicBookingPage = LIVE_PAGE) {
     await act(async () => {
       root.render(createElement(PublicBookingView, { page, token: "tok_abcdefghijklmnop" }));

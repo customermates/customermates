@@ -406,6 +406,27 @@ describeDatabase("mail deleted at an IMAP provider leaves the inbox after a pres
     expect(await row(gmailAccountId, "gmail-alert")).toEqual({ folderIds: ["INBOX"], isHidden: false });
   });
 
+  it("brings hidden mail back in the next sweep when a folder lists it, by its id or by its message id", async () => {
+    await drain(provider({ F_INBOX: [], F_SENT: [], F_SIGNALS: [], F_TRASH: [] }));
+    expect(await row(imapAccountId, "signal-kept")).toEqual({ folderIds: [], isHidden: true });
+    expect(await row(imapAccountId, "inbox-kept")).toEqual({ folderIds: [], isHidden: true });
+    await settle();
+
+    await drain(
+      provider({
+        F_INBOX: [],
+        F_SENT: [],
+        F_SIGNALS: [listed("signal-kept")],
+        F_TRASH: [],
+        F_REFERENZ: [listed("inbox-kept-filed", "<inbox-kept@example.invalid>")],
+      }),
+    );
+
+    expect(await row(imapAccountId, "signal-kept")).toEqual({ folderIds: ["F_SIGNALS"], isHidden: false });
+    expect(await row(imapAccountId, "inbox-kept")).toEqual({ folderIds: ["F_REFERENZ"], isHidden: false });
+    expect(await row(imapAccountId, "signal-deleted-recent")).toEqual({ folderIds: [], isHidden: true });
+  });
+
   it("brings a hidden mail back when the provider lists it again", async () => {
     await drain(provider({ F_INBOX: [], F_SENT: [], F_SIGNALS: [], F_TRASH: [] }));
     expect(await row(imapAccountId, "signal-kept")).toEqual({ folderIds: [], isHidden: true });
