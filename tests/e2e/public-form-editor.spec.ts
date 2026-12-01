@@ -355,8 +355,15 @@ test("keeps the long public link on one line in the builder and the share menu, 
   await dialog.locator("#public-form-save").click();
   const toast = page.locator("[data-sonner-toast]").filter({ hasText: builder.published }).last();
   await expect(toast).toBeVisible();
-  const [toastBox, saveBox] = await Promise.all([toast.boundingBox(), dialog.locator("#public-form-save").boundingBox()]);
-  expect(toastBox && saveBox && toastBox.y + toastBox.height <= saveBox.y).toBe(true);
+  await expect
+    .poll(async () => {
+      const [toastBox, saveBox] = await Promise.all([
+        toast.boundingBox(),
+        dialog.locator("#public-form-save").boundingBox(),
+      ]);
+      return Boolean(toastBox && saveBox && toastBox.y + toastBox.height <= saveBox.y);
+    })
+    .toBe(true);
   const link = dialog.locator("#public-form-link");
   const url = (await link.getAttribute("data-value")) ?? "";
   expect(url).toMatch(/\/f\/[0-9a-f]{64}$/u);
