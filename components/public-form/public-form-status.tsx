@@ -122,9 +122,7 @@ export const PublicFormStatus = observer(function PublicFormStatus({ store }: { 
             </div>
           </TooltipTrigger>
 
-          <TooltipContent className="font-mono break-all">
-            {form.url}
-          </TooltipContent>
+          <TooltipContent className="font-mono break-all">{form.url}</TooltipContent>
         </Tooltip>
 
         <div className="grid grid-cols-3 gap-2 sm:flex">
