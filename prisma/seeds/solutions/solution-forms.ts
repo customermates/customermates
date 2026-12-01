@@ -126,11 +126,6 @@ function exampleDomain(companyName: string): string {
   return `${slug || "company"}.example`;
 }
 
-/**
- * The website enquiry form of a demo workspace without the team fixtures: the deals list with the contact linked, in
- * the workspace's language, created by its admin so the public link opens. The team workspace keeps its own form
- * with submissions in the platform fixtures.
- */
 export function buildSolutionExampleForm(
   workspace: SolutionWorkspace,
   content: SolutionContent,
@@ -177,7 +172,6 @@ export function buildSolutionExampleForm(
   };
 }
 
-/** Writes the example form unless the deals list already has another form, and removes retired example forms. */
 export async function seedSolutionExampleForm(
   prisma: PrismaClient,
   workspace: SolutionWorkspace,

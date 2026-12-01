@@ -147,7 +147,7 @@ describe("ListShareMenu public form", () => {
     expect(item("data-share-public-form-link")?.textContent).toContain(form.url);
     const link = item("data-share-public-form-link")?.querySelector<HTMLElement>("[data-share-menu-description]");
     expect(link?.className).toContain("truncate");
-    expect(link?.getAttribute("title")).toBe(form.url);
+    expect(link?.textContent).toBe(form.url);
     expect(container.querySelector('[role="menu"]')?.className).toMatch(/\bw-80\b.*max-w-/u);
 
     await act(async () => {

@@ -38,7 +38,7 @@ function MenuRow({ title, description }: { title: string; description: string })
     <span className="flex min-w-0 flex-1 flex-col">
       <span className="truncate">{title}</span>
 
-      <span className="truncate text-xs text-muted-foreground" data-share-menu-description="" title={description}>
+      <span className="truncate text-xs text-muted-foreground" data-share-menu-description="">
         {description}
       </span>
     </span>

@@ -377,7 +377,7 @@ test("keeps the long public link on one line in the builder and the share menu, 
     await page.setViewportSize({ width, height: 900 });
     await page.locator("#records-share").click();
     const description = page.locator("[data-share-public-form-link] [data-share-menu-description]");
-    await expect(description).toHaveAttribute("title", url);
+    await expect(description).toHaveText(url);
     expect(await fitsOnOneLine(description)).toEqual({ oneLine: true, clipped: true, insideViewport: true });
     const menu = page.getByRole("menu");
     const menuBox = await menu.boundingBox();
@@ -385,7 +385,8 @@ test("keeps the long public link on one line in the builder and the share menu, 
     await page.keyboard.press("Escape");
 
     dialog = await openPublicForm(page);
-    await expect(dialog.locator("#public-form-link")).toHaveAttribute("title", url);
+    await dialog.locator("#public-form-link").hover();
+    await expect(page.getByRole("tooltip").first()).toHaveText(url);
     expect(await fitsOnOneLine(dialog.locator("#public-form-link span"))).toEqual({
       oneLine: true,
       clipped: true,

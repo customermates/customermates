@@ -654,11 +654,11 @@ describe("PublicFormTab status", () => {
     );
   });
 
-  it("shows the long link on one truncated line and keeps the full address in its tooltip", async () => {
+  it("shows the long link on one truncated line without a native title", async () => {
     await renderTab();
 
     const link = field("#public-form-link");
-    expect(link.getAttribute("title")).toBe(savedForm().url);
+    expect(link.hasAttribute("title")).toBe(false);
     expect(link.getAttribute("data-value")).toBe(savedForm().url);
     expect(link.className).toContain("min-w-0");
     expect(link.querySelector("span")?.className).toContain("truncate");

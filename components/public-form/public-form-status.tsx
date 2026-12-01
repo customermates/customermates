@@ -11,6 +11,7 @@ import { CopyableCode } from "@/components/shared/copyable-code";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { copyToClipboard } from "@/core/utils/clipboard";
 import { cn } from "@/core/utils/cn";
@@ -110,14 +111,21 @@ export const PublicFormStatus = observer(function PublicFormStatus({ store }: { 
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center" id="public-form-links">
-        <div
-          className="flex h-8 min-w-0 flex-1 items-center rounded-md border border-input bg-background px-3 font-mono text-xs"
-          data-value={form.url}
-          id="public-form-link"
-          title={form.url}
-        >
-          <span className="truncate">{form.url}</span>
-        </div>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <div
+              className="flex h-8 min-w-0 flex-1 items-center rounded-md border border-input bg-background px-3 font-mono text-xs"
+              data-value={form.url}
+              id="public-form-link"
+            >
+              <span className="truncate">{form.url}</span>
+            </div>
+          </TooltipTrigger>
+
+          <TooltipContent className="font-mono break-all">
+            {form.url}
+          </TooltipContent>
+        </Tooltip>
 
         <div className="grid grid-cols-3 gap-2 sm:flex">
           <Button id="public-form-copy-link" size="sm" type="button" variant="secondary" onClick={copyLink}>

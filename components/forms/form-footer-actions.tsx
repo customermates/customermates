@@ -106,7 +106,6 @@ export const FormFooterActions = observer(
       },
     });
 
-    // A modal's own footer holds its Save button; toasts stay above it instead of covering it.
     useBottomBarClearance(containerRef, isEditable && placement === "card" && Boolean(modalClose));
 
     if (!isEditable) return null;

@@ -113,8 +113,6 @@ export async function seedWebhooks(
     }
   }
 
-  // A seeded delivery's admission key may already be held by another row: a delivery the running app made for the
-  // seeded webhook and event, or a seeded delivery that got another id because the story's event order changed.
   if (deliveries.length > 0)
     await prisma.webhookDelivery.deleteMany({
       where: { companyId, OR: deliveries.map(({ id, admissionKey }) => ({ admissionKey, id: { not: id } })) },

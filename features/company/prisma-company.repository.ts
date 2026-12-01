@@ -464,6 +464,10 @@ export class PrismaCompanyRepo
     if (workflowRunIds.length === 0) return 0;
 
     for (const table of WORKFLOW_RUN_CHILD_TABLES) {
+      const [child] = await this.prisma.$queryRaw<Array<{ installed: boolean }>>`
+        SELECT to_regclass(${`workflow.${table}`}) IS NOT NULL AS installed
+      `;
+      if (!child?.installed) continue;
       await this.prisma.$executeRawUnsafe(
         `DELETE FROM "workflow"."${table}" WHERE "run_id" = ANY($1::text[])`,
         workflowRunIds,

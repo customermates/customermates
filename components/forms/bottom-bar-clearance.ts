@@ -14,7 +14,6 @@ function updateBottomBarClearance() {
   else root.style.removeProperty(UNSAVED_CHANGES_BAR_CLEARANCE);
 }
 
-/** Keeps toasts above a bar or footer that sits in the lower half of the viewport while it is visible. */
 export function useBottomBarClearance(ref: RefObject<HTMLElement | null>, visible = true) {
   useLayoutEffect(() => {
     if (!visible) return;
