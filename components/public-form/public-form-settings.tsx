@@ -6,7 +6,7 @@ import type { PublicFormEditor } from "@/features/public-form/public-form.schema
 import type { FormDraft } from "./public-form-draft";
 import type { PublicFormSettingKey, PublicFormTabStore } from "./public-form-tab.store";
 
-import { ChevronRight, MessageSquare, ShieldCheck, Type, User, Zap } from "lucide-react";
+import { ChevronRight, ShieldCheck, Type, User, Zap } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
@@ -362,6 +362,7 @@ export const PublicFormSettings = observer(function PublicFormSettings({ store }
     chain && chain.rules.length > 0
       ? t("PublicForm.builder.automationCount", { count: chain.rules.length })
       : t("PublicForm.builder.noAutomations");
+  const doneSummary = draft.redirectUrl.trim() ? draft.redirectUrl : draft.successMessage;
 
   return (
     <section aria-labelledby="public-form-settings-title" className="flex flex-col gap-2.5" id="public-form-settings">
@@ -411,31 +412,25 @@ export const PublicFormSettings = observer(function PublicFormSettings({ store }
         </SettingRow>
 
         <SettingRow
-          icon={MessageSquare}
-          setting="success"
+          icon={Zap}
+          setting="after"
           store={store}
-          summary={draft.redirectUrl.trim() ? draft.redirectUrl : draft.successMessage}
-          title={t("PublicForm.builder.sectionSuccess")}
+          summary={[...(chain ? [steps.join(" → "), rulesSummary] : []), doneSummary].filter(Boolean).join(" · ")}
+          title={t("PublicForm.afterSubmit.title")}
         >
-          <SuccessSettings draft={draft} onChange={onChange} />
-        </SettingRow>
+          <div className="flex flex-col gap-5">
+            <SuccessSettings draft={draft} onChange={onChange} />
 
-        {chain ? (
-          <SettingRow
-            icon={Zap}
-            setting="next"
-            store={store}
-            summary={`${steps.join(" → ")} · ${rulesSummary}`}
-            title={t("PublicForm.afterSubmit.title")}
-          >
-            <PublicFormAfterSubmitChain
-              chain={chain}
-              formId={editor.form?.id ?? null}
-              listLabel={editor.typeLabel}
-              typeId={store.typeId}
-            />
-          </SettingRow>
-        ) : null}
+            {chain ? (
+              <PublicFormAfterSubmitChain
+                chain={chain}
+                formId={editor.form?.id ?? null}
+                listLabel={editor.typeLabel}
+                typeId={store.typeId}
+              />
+            ) : null}
+          </div>
+        </SettingRow>
       </ul>
     </section>
   );

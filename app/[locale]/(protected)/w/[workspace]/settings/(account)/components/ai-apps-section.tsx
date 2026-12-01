@@ -48,7 +48,7 @@ export const AiAppsSection = observer(() => {
         ? t("ConnectedApps.disconnectAccountDescription", { name: app.name })
         : t("ConnectedApps.disconnectDescription", { name: app.name }),
       confirmLabel: t("ConnectedAccountsCard.disconnect"),
-      confirmVariant: "destructive",
+      confirmVariant: "default",
       successKey: "ConnectedApps.toastDisconnected",
       onConfirm: () => store.disconnect(app.id),
     });
@@ -97,7 +97,7 @@ export const AiAppsSection = observer(() => {
               </span>
             </span>
 
-            <Button size="sm" variant="ghostDestructive" onClick={() => disconnect(app)}>
+            <Button data-disconnect-app={app.id} size="sm" variant="secondary" onClick={() => disconnect(app)}>
               {t("ConnectedAccountsCard.disconnect")}
             </Button>
           </SettingsPanelRow>

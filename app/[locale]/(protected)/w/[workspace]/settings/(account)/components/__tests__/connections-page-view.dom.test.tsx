@@ -261,6 +261,17 @@ describe("ConnectionsPageView", () => {
     );
   });
 
+  it("shows Disconnect as a neutral button and confirms it without a red button", async () => {
+    await render();
+
+    const button = container.querySelector<HTMLElement>('[data-connected-app="client-claude"] [data-disconnect-app]');
+    expect(button?.dataset.variant).toBe("secondary");
+    expect(button?.className).not.toContain("text-destructive");
+
+    await click(button);
+    expect(harness.showConfirmation).toHaveBeenCalledWith(expect.objectContaining({ confirmVariant: "default" }));
+  });
+
   it("keeps the workspace warning for an app connected to one workspace only", async () => {
     const legacy = { ...APP, accountWide: false };
     harness.rootStore = {

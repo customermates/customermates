@@ -37,13 +37,15 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
   DropdownMenuTrigger: ({ children }: { children: ReactNode }) => children,
   DropdownMenuContent: ({
     children,
+    className,
     onCloseAutoFocus,
   }: {
     children: ReactNode;
+    className?: string;
     onCloseAutoFocus: (event: Event) => void;
   }) => {
     harness.closeMenu = onCloseAutoFocus;
-    return createElement("div", { role: "menu" }, children);
+    return createElement("div", { role: "menu", className }, children);
   },
   DropdownMenuItem: ({
     children,
@@ -143,6 +145,10 @@ describe("ListShareMenu public form", () => {
       'PublicForm.dialog.status:{"state":"off","count":12}',
     );
     expect(item("data-share-public-form-link")?.textContent).toContain(form.url);
+    const link = item("data-share-public-form-link")?.querySelector<HTMLElement>("[data-share-menu-description]");
+    expect(link?.className).toContain("truncate");
+    expect(link?.getAttribute("title")).toBe(form.url);
+    expect(container.querySelector('[role="menu"]')?.className).toMatch(/\bw-80\b.*max-w-/u);
 
     await act(async () => {
       item("data-share-public-form-link")?.click();

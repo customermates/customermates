@@ -1,6 +1,5 @@
 "use client";
 
-import type { RefObject } from "react";
 import type { BaseFormStore } from "@/core/base/base-form.store";
 
 import { useLayoutEffect, useRef } from "react";
@@ -10,20 +9,12 @@ import { useTranslations } from "next-intl";
 import { ShortcutKeys } from "@/components/keyboard/shortcut-keys";
 import { cn } from "@/core/utils/cn";
 
+import { useBottomBarClearance } from "./bottom-bar-clearance";
 import { FormFooterActions } from "./form-footer-actions";
 
 type UnsavedChangesMode = "bar" | "none";
 
 const UNSAVED_CHANGES_BAR_SPACE = "--unsaved-changes-bar-space";
-const UNSAVED_CHANGES_BAR_CLEARANCE = "--unsaved-changes-bar-clearance";
-const bottomBarClearances = new Map<HTMLElement, number>();
-
-function updateBottomBarClearance() {
-  const root = document.documentElement;
-  if (bottomBarClearances.size)
-    root.style.setProperty(UNSAVED_CHANGES_BAR_CLEARANCE, `${Math.max(...bottomBarClearances.values())}px`);
-  else root.style.removeProperty(UNSAVED_CHANGES_BAR_CLEARANCE);
-}
 
 export function unsavedChangesMode({
   creating = false,
@@ -36,32 +27,6 @@ export function unsavedChangesMode({
 }): UnsavedChangesMode {
   if (!editable) return "none";
   return creating || dirty ? "bar" : "none";
-}
-
-export function useBottomBarClearance(ref: RefObject<HTMLElement | null>, visible = true) {
-  useLayoutEffect(() => {
-    if (!visible) return;
-    const bar = ref.current;
-    if (!bar) return;
-    const update = () => {
-      const { top, bottom } = bar.getBoundingClientRect();
-      const clearance = top < window.innerHeight && bottom > window.innerHeight / 2 ? window.innerHeight - top : 0;
-      bottomBarClearances.set(bar, Math.max(0, Math.ceil(clearance)));
-      updateBottomBarClearance();
-    };
-    update();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
-    observer?.observe(bar);
-    window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, true);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update, true);
-      bottomBarClearances.delete(bar);
-      updateBottomBarClearance();
-    };
-  }, [ref, visible]);
 }
 
 type Props = {

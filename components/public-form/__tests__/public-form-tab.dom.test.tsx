@@ -291,7 +291,7 @@ describe("PublicFormTab live preview", () => {
   it("shows the done message of the draft in the preview and goes back to the form", async () => {
     await renderTab();
 
-    openSetting("success");
+    openSetting("after");
     type("#public-form-success-message", "We will call you back.");
     showPreview();
     choose("PublicForm.builder.sectionPreviewDone");
@@ -577,10 +577,10 @@ describe("PublicFormTab after submit", () => {
   it("summarises the chain in its row and links each listening automation and the add link when opened", async () => {
     await renderTab();
 
-    expect(field("#public-form-setting-next").textContent).toContain(
+    expect(field("#public-form-setting-after").textContent).toContain(
       'PublicForm.afterSubmit.createRecord:{"list":"Leads"}',
     );
-    openSetting("next");
+    openSetting("after");
     const chain = field("#public-form-after-submit-chain");
     expect(chain.textContent).toContain('PublicForm.afterSubmit.createRecord:{"list":"Leads"}');
     expect(chain.textContent).toContain('PublicForm.afterSubmit.notify:{"who":"Test User"}');
@@ -597,7 +597,7 @@ describe("PublicFormTab after submit", () => {
 
     openSetting("person");
     click("#public-form-person-enabled");
-    openSetting("next");
+    openSetting("after");
 
     expect(field("#public-form-after-submit-chain").textContent).toContain(
       'PublicForm.afterSubmit.person:{"list":"People"}',
@@ -608,10 +608,59 @@ describe("PublicFormTab after submit", () => {
   it("says that no automation reacts yet and still offers to add one", async () => {
     await renderTab(build(editor({ form: savedForm() }), []));
 
-    expect(field("#public-form-setting-next").textContent).toContain("PublicForm.builder.noAutomations");
-    openSetting("next");
+    expect(field("#public-form-setting-after").textContent).toContain("PublicForm.builder.noAutomations");
+    openSetting("after");
     expect(field("#public-form-after-submit-rules").textContent).toContain("PublicForm.afterSubmit.noRules");
     expect(container.querySelector("[data-after-submit-rule]")).toBeNull();
     expect(container.querySelector("#public-form-add-automation")).not.toBeNull();
+  });
+
+  it("keeps the done message and the chain in one row", async () => {
+    await renderTab();
+
+    const rows = [...container.querySelectorAll("#public-form-settings li > button")].map((row) => row.id);
+    expect(rows).toEqual([
+      "public-form-setting-page",
+      "public-form-setting-person",
+      "public-form-setting-consent",
+      "public-form-setting-after",
+    ]);
+    expect(field("#public-form-setting-after").textContent).toContain("Thanks");
+    openSetting("after");
+    expect(field("#public-form-success-message")).not.toBeNull();
+    expect(field("#public-form-after-submit-chain")).not.toBeNull();
+  });
+});
+
+describe("PublicFormTab status", () => {
+  it("counts the submissions of this form, not of the whole workspace", async () => {
+    const form = savedForm({
+      submissionCount: 3,
+      usage: { submissionsThisMonth: 41, monthlyLimit: null, badge: false },
+    });
+    await renderTab(build(editor({ form })));
+
+    expect(field("#public-form-usage").textContent).toContain('PublicForm.builder.submissions:{"count":3}');
+    expect(field("#public-form-usage").textContent).not.toContain("41");
+  });
+
+  it("names the workspace quota separately on a limited plan", async () => {
+    const form = savedForm({ submissionCount: 3, usage: { submissionsThisMonth: 41, monthlyLimit: 50, badge: true } });
+    await renderTab(build(editor({ form })));
+
+    expect(field("#public-form-usage").textContent).toContain('PublicForm.builder.submissions:{"count":3}');
+    expect(field("#public-form-usage").textContent).toContain(
+      'PublicForm.builder.usageLimited:{"count":41,"limit":50}',
+    );
+  });
+
+  it("shows the long link on one truncated line and keeps the full address in its tooltip", async () => {
+    await renderTab();
+
+    const link = field("#public-form-link");
+    expect(link.getAttribute("title")).toBe(savedForm().url);
+    expect(link.getAttribute("data-value")).toBe(savedForm().url);
+    expect(link.className).toContain("min-w-0");
+    expect(link.querySelector("span")?.className).toContain("truncate");
   });
 });

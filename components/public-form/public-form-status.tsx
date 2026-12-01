@@ -58,10 +58,11 @@ export const PublicFormStatus = observer(function PublicFormStatus({ store }: { 
 
   const state: State = draft.enabled ? "live" : "paused";
   const usage = form.usage;
+  const formSubmissions = t("PublicForm.builder.submissions", { count: form.submissionCount });
   const usageText =
     usage.monthlyLimit === null
-      ? t("PublicForm.builder.usageUnlimited", { count: usage.submissionsThisMonth })
-      : t("PublicForm.builder.usageLimited", { count: usage.submissionsThisMonth, limit: usage.monthlyLimit });
+      ? formSubmissions
+      : `${formSubmissions} · ${t("PublicForm.builder.usageLimited", { count: usage.submissionsThisMonth, limit: usage.monthlyLimit })}`;
 
   const copyLink = () => {
     copyToClipboard(form.url)
@@ -113,6 +114,7 @@ export const PublicFormStatus = observer(function PublicFormStatus({ store }: { 
           className="flex h-8 min-w-0 flex-1 items-center rounded-md border border-input bg-background px-3 font-mono text-xs"
           data-value={form.url}
           id="public-form-link"
+          title={form.url}
         >
           <span className="truncate">{form.url}</span>
         </div>

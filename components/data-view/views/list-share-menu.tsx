@@ -35,10 +35,12 @@ export type PublicFormSummary = { status: "loading" } | { status: "none" } | { s
 
 function MenuRow({ title, description }: { title: string; description: string }) {
   return (
-    <span className="flex min-w-0 flex-col">
-      <span>{title}</span>
+    <span className="flex min-w-0 flex-1 flex-col">
+      <span className="truncate">{title}</span>
 
-      <span className="truncate text-xs text-muted-foreground">{description}</span>
+      <span className="truncate text-xs text-muted-foreground" data-share-menu-description="" title={description}>
+        {description}
+      </span>
     </span>
   );
 }
@@ -147,7 +149,12 @@ export const ListShareMenu = observer(function ListShareMenu<E extends HasId>({ 
           </Button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" aria-labelledby="records-share" onCloseAutoFocus={openPendingOverlay}>
+        <DropdownMenuContent
+          align="end"
+          aria-labelledby="records-share"
+          className="w-80 max-w-[calc(100dvw-2rem)]"
+          onCloseAutoFocus={openPendingOverlay}
+        >
           <PublicFormItems
             typeId={typeId}
             onOpen={() => {

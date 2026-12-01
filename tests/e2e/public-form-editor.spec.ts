@@ -109,7 +109,7 @@ test("builds a new form in one column, sees the preview follow every change, pub
   await openSetting(dialog, "consent");
   await tab.locator("#public-form-consent-enabled").click();
   await tab.locator("#public-form-privacy-url").fill("https://example.com/privacy");
-  await openSetting(dialog, "success");
+  await openSetting(dialog, "after");
   await tab.locator("#public-form-success-message").fill("We will call you back.");
 
   await showView(dialog, "preview");
@@ -125,8 +125,8 @@ test("builds a new form in one column, sees the preview follow every change, pub
   await expect(preview.locator("#public-form-title")).toHaveText("Talk to us");
   await showView(dialog, "edit");
 
-  await expect(tab.locator("#public-form-setting-next")).toContainText(afterSubmit.title);
-  await openSetting(dialog, "next");
+  await expect(tab.locator("#public-form-setting-after")).toContainText(afterSubmit.title);
+  await openSetting(dialog, "after");
   const chain = tab.locator("#public-form-section-after-submit");
   await expect(chain.locator("#public-form-after-submit-chain")).toContainText(
     afterSubmit.createRecord.split("{list}")[0].trim(),
@@ -152,7 +152,7 @@ test("builds a new form in one column, sees the preview follow every change, pub
   await expect(tab.locator("#public-form-published")).toHaveText(builder.publishedNotice);
   await expect(dialog.locator("#public-form-link")).toHaveAttribute("data-value", /\/f\/[0-9a-f]{64}$/u);
   await expect(dialog.locator("#public-form-turn-off")).toHaveCount(0);
-  await openSetting(dialog, "next");
+  await openSetting(dialog, "after");
   await expect(dialog.locator("#public-form-add-automation")).toHaveAttribute(
     "href",
     new RegExp(`sourceId=[0-9a-f-]{36}$`, "u"),
@@ -337,6 +337,64 @@ test("switches a form off although its list now requires a field no form can ask
   await dialog.locator("#public-form-save").click();
   await expect(page.locator("[data-sonner-toast]").filter({ hasText: builder.saved }).last()).toBeVisible();
   await expect.poll(async () => (await storedForm())?.enabled).toBe(false);
+
+  expect(errors).toEqual([]);
+});
+
+test("keeps the long public link on one line in the builder and the share menu, and the toast off the footer, at every width", async ({
+  page,
+  companyId,
+}) => {
+  test.setTimeout(180000);
+  const errors = collectPageErrors(page);
+  const typeId = presetId(companyId, "organization");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+
+  let dialog = await openPublicForm(page);
+  await dialog.locator("#public-form-save").click();
+  const toast = page.locator("[data-sonner-toast]").filter({ hasText: builder.published }).last();
+  await expect(toast).toBeVisible();
+  const [toastBox, saveBox] = await Promise.all([toast.boundingBox(), dialog.locator("#public-form-save").boundingBox()]);
+  expect(toastBox && saveBox && toastBox.y + toastBox.height <= saveBox.y).toBe(true);
+  const link = dialog.locator("#public-form-link");
+  const url = (await link.getAttribute("data-value")) ?? "";
+  expect(url).toMatch(/\/f\/[0-9a-f]{64}$/u);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  const fitsOnOneLine = (locator: Locator) =>
+    locator.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        oneLine: style.whiteSpace === "nowrap" && style.textOverflow === "ellipsis",
+        clipped: element.scrollWidth > element.clientWidth,
+        insideViewport: element.getBoundingClientRect().right <= window.innerWidth,
+      };
+    });
+
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#records-share").click();
+    const description = page.locator("[data-share-public-form-link] [data-share-menu-description]");
+    await expect(description).toHaveAttribute("title", url);
+    expect(await fitsOnOneLine(description)).toEqual({ oneLine: true, clipped: true, insideViewport: true });
+    const menu = page.getByRole("menu");
+    const menuBox = await menu.boundingBox();
+    expect(menuBox && menuBox.x >= 0 && menuBox.x + menuBox.width <= width).toBe(true);
+    await page.keyboard.press("Escape");
+
+    dialog = await openPublicForm(page);
+    await expect(dialog.locator("#public-form-link")).toHaveAttribute("title", url);
+    expect(await fitsOnOneLine(dialog.locator("#public-form-link span"))).toEqual({
+      oneLine: true,
+      clipped: true,
+      insideViewport: true,
+    });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+  }
 
   expect(errors).toEqual([]);
 });

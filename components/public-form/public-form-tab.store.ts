@@ -29,7 +29,7 @@ export type PublicFormPreviewMode = "form" | "done";
 
 export type PublicFormBuilderView = "edit" | "preview";
 
-export type PublicFormSettingKey = "page" | "person" | "consent" | "success" | "next";
+export type PublicFormSettingKey = "page" | "person" | "consent" | "after";
 
 export class PublicFormTabStore {
   editor: PublicFormEditor | null = null;

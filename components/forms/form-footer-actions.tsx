@@ -18,6 +18,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 
+import { useBottomBarClearance } from "./bottom-bar-clearance";
 import { focusFirstInvalidField } from "./focus-first-invalid-field";
 import { useAppForm } from "./form-context";
 import { shortcutScope, useFormFooterKeyboard } from "./use-form-footer-keyboard";
@@ -104,6 +105,9 @@ export const FormFooterActions = observer(
         return true;
       },
     });
+
+    // A modal's own footer holds its Save button; toasts stay above it instead of covering it.
+    useBottomBarClearance(containerRef, isEditable && placement === "card" && Boolean(modalClose));
 
     if (!isEditable) return null;
 

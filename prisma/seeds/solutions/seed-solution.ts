@@ -31,6 +31,7 @@ import { seedSolutionAgentApps } from "./solution-agent-apps";
 import { seedSolutionAgentRunners } from "./solution-agent-runners";
 import { seedSolutionMateChats, seedSolutionPlanner, seedSolutionTrash } from "./solution-extras";
 import { seedSolutionFiles, solutionFileValues } from "./solution-files";
+import { buildSolutionExampleForm, seedSolutionExampleForm } from "./solution-forms";
 import { buildTeamPlatformFixtures, seedSolutionPlatform } from "./solution-platform";
 import { buildSolutionMessaging } from "./solution-messaging";
 import {
@@ -635,6 +636,7 @@ export async function seedSolutionWorkspace(
   await seedSolutionMateChats(prisma, workspace, content);
   if (workspace.team)
     await seedSolutionPlatform(prisma, workspace, buildTeamPlatformFixtures(workspace, content, model, data));
+  else await seedSolutionExampleForm(prisma, workspace, buildSolutionExampleForm(workspace, content, model));
 
   return {
     slug: workspace.slug,
