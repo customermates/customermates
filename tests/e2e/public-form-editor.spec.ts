@@ -390,10 +390,13 @@ test("keeps the long public link on one line in the builder and the share menu, 
     const menuBox = await menu.boundingBox();
     expect(menuBox && menuBox.x >= 0 && menuBox.x + menuBox.width <= width).toBe(true);
     await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
 
     dialog = await openPublicForm(page);
     await dialog.locator("#public-form-link").hover();
     await expect(page.getByRole("tooltip").first()).toHaveText(url);
+    await page.mouse.move(0, 0);
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
     expect(await fitsOnOneLine(dialog.locator("#public-form-link span"))).toEqual({
       oneLine: true,
       clipped: true,
