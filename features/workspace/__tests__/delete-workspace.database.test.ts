@@ -29,7 +29,10 @@ const SERVER_ACTION = { "next-action": "7f00c0ffee", "sec-fetch-mode": "cors", "
 const PAGE_LOAD = { "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" };
 
 const RUN_CHILD_ROWS = [
-  ["workflow_snapshots", 'INSERT INTO "workflow"."workflow_snapshots" ("run_id", "data") VALUES ($1, \'\\x00\'::bytea)'],
+  [
+    "workflow_snapshots",
+    'INSERT INTO "workflow"."workflow_snapshots" ("run_id", "data") VALUES ($1, \'\\x00\'::bytea)',
+  ],
   [
     "workflow_run_delivery_leases",
     'INSERT INTO "workflow"."workflow_run_delivery_leases" ("run_id", "owner_job_id") VALUES ($1, 1)',
