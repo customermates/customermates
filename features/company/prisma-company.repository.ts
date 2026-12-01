@@ -42,14 +42,7 @@ import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { strandsLastPlatformOperator } from "@/features/user/platform-operator-logins";
 
-const WORKFLOW_RUN_CHILD_TABLES = [
-  "workflow_event_slots",
-  "workflow_events",
-  "workflow_hooks",
-  "workflow_steps",
-  "workflow_stream_chunks",
-  "workflow_waits",
-] as const;
+import { WORKFLOW_RUN_CHILD_TABLES } from "./workflow-run-tables";
 
 export class PrismaCompanyRepo
   extends TenantRepository
