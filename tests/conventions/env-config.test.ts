@@ -17,6 +17,9 @@ import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
+const GENERIC_HEADER_SOURCE =
+  '"/:path((?!api/(?:w/[^/]+/)?(?:v1/files/[^/]+/content|messaging/attachments/[^/]+/[^/]+)$).*)"';
+
 const previewEnvironment = {
   NODE_ENV: "production",
   VERCEL: "1",
@@ -195,17 +198,17 @@ describe("environment configuration", () => {
   it("tells browsers not to sniff content types on every route", () => {
     const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
     const fileHeaders = readFileSync(new URL("../../features/record-files/record-file-response.ts", import.meta.url), "utf8");
-    const pageRule = config.slice(config.indexOf('source: "/:path((?!api/v1/files/[^/]+/content$).*)"'));
+    const pageRule = config.slice(config.indexOf(GENERIC_HEADER_SOURCE));
     const pageHeaders = pageRule.slice(0, pageRule.indexOf("},\n      {"));
     expect(pageHeaders).toContain('{ key: "X-Content-Type-Options", value: "nosniff" }');
     expect(fileHeaders).toContain('"x-content-type-options": "nosniff"');
   });
 
-  it("leaves record file content its own policy so inline images stay sandboxed and PDFs keep the viewer", () => {
+  it("leaves record files and message attachments their own policy so inline images stay sandboxed and PDFs keep the viewer", () => {
     const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
     const headers = readFileSync(new URL("../../features/record-files/record-file-response.ts", import.meta.url), "utf8");
     const di = readFileSync(new URL("../../core/di.ts", import.meta.url), "utf8");
-    expect(config).toContain('source: "/:path((?!api/v1/files/[^/]+/content$).*)"');
+    expect(config).toContain(GENERIC_HEADER_SOURCE);
     expect(config).not.toContain('source: "/:path*"');
     expect(headers).toContain(
       'file.inline && file.mimeType !== "application/pdf" ? `sandbox; ${file.frameAncestors}` : file.frameAncestors',

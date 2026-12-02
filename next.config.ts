@@ -164,7 +164,7 @@ const nextConfig: NextConfig = {
   headers() {
     return Promise.resolve([
       {
-        source: "/:path((?!api/v1/files/[^/]+/content$).*)",
+        source: "/:path((?!api/(?:w/[^/]+/)?(?:v1/files/[^/]+/content|messaging/attachments/[^/]+/[^/]+)$).*)",
         headers: [
           { key: "Content-Security-Policy", value: frameAncestorsPolicy(env.APP_MODE) },
           { key: "X-Content-Type-Options", value: "nosniff" },

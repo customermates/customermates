@@ -7,7 +7,8 @@ import { ROUTING_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, readSourceText, walkFiles } from "./walk";
 
-const GENERIC_SOURCE = '"/:path((?!api/v1/files/[^/]+/content$).*)"';
+const GENERIC_SOURCE =
+  '"/:path((?!api/(?:w/[^/]+/)?(?:v1/files/[^/]+/content|messaging/attachments/[^/]+/[^/]+)$).*)"';
 const TOKEN = "a".repeat(64);
 const frame = new RegExp(`^${PUBLIC_FORM_FRAME_SOURCE.replace(/:[a-zA-Z]+/gu, "[^/]+")}$`, "u");
 
@@ -36,7 +37,7 @@ describe("public form frame policy", () => {
 
   it("keeps the generic header rule unchanged and puts the form rule after it so the form rule wins", () => {
     const config = readSourceText(`${REPO_ROOT}/next.config.ts`);
-    const generic = config.indexOf(`source: ${GENERIC_SOURCE}`);
+    const generic = config.indexOf(GENERIC_SOURCE);
     const form = config.indexOf("source: PUBLIC_FORM_FRAME_SOURCE");
 
     expect(generic).toBeGreaterThan(0);
