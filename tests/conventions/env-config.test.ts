@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { isCsrfOriginAllowed } from "next/dist/server/app-render/csrf-protection";
 
 import {
+  fullyQualifiedHostAliases,
   normalizeBaseUrl,
   resolveAppMode,
   resolveAuthAllowedHosts,
@@ -121,6 +123,22 @@ describe("environment configuration", () => {
       ]),
     );
     expect(allowedHosts).not.toContain("*.vercel.app");
+  });
+
+  it("lets Server Actions through from the fully qualified form of an allowed host and nothing else", () => {
+    const allowedOrigins = fullyQualifiedHostAliases([
+      "customermates.com",
+      "*.customermates.com",
+      "localhost:3000",
+      "127.0.0.1:3000",
+      "example.org.",
+    ]);
+
+    expect(allowedOrigins).toEqual(["customermates.com."]);
+    expect(isCsrfOriginAllowed("customermates.com.", [])).toBe(false);
+    expect(isCsrfOriginAllowed("customermates.com.", allowedOrigins)).toBe(true);
+    expect(isCsrfOriginAllowed("evil.com.", allowedOrigins)).toBe(false);
+    expect(isCsrfOriginAllowed("customermates.com.evil.com", allowedOrigins)).toBe(false);
   });
 
   it("keeps live-data credentials ephemeral and restores fail-closed", () => {

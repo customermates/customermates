@@ -180,6 +180,14 @@ export function resolveAuthAllowedHosts(source: Environment, baseUrl: string): s
   return [...hosts];
 }
 
+export function fullyQualifiedHostAliases(hosts: readonly string[]): string[] {
+  return hosts.flatMap((host) => {
+    const { hostname, port } = new URL(`http://${host}`);
+    if (host.includes("*") || hostname.endsWith(".") || !/[a-z]/i.test(hostname) || !hostname.includes(".")) return [];
+    return [`${hostname}.${port ? `:${port}` : ""}`];
+  });
+}
+
 export function resolveRequestOrigin(requestUrl: string, allowedHosts: readonly string[], fallback: string): string {
   const fallbackOrigin = normalizeBaseUrl(fallback);
 
