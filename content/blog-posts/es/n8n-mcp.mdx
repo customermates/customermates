@@ -50,9 +50,9 @@ La tabla separa a quien mantiene la ruta de la persona cuyas credenciales autori
 | MCP Client independiente: workflow normal → servidor MCP externo | n8n | Credencial del servicio externo | Ejecutado aquí: n8n 2.45.5, nodo typeVersion 1.1 |
 | Comunitario `czlonkowski/n8n-mcp`: cliente de programación → servicio MCP aparte | Mantenedores de un proyecto independiente | Depende del despliegue; acceso a la API de n8n si se configura | Fija la versión de ese proyecto por separado |
 
-La [documentación oficial de MCP a nivel de instancia](https://docs.n8n.io/connect/connect-to-n8n-mcp-server/) distingue el acceso a la instancia del Server Trigger de un workflow. Activar MCP no expone todos los workflows. La visibilidad depende del acceso del usuario y de los ajustes de exposición de MCP. Su [referencia de herramientas](https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference/) incluye crear y editar workflows y tablas de datos. Describir el servidor MCP de n8n actual como un servidor que solo ejecuta es incompleto.
+La [documentación oficial de MCP a nivel de instancia](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) distingue el acceso a la instancia del Server Trigger de un workflow. Activar MCP no expone todos los workflows. La visibilidad depende del acceso del usuario y de los ajustes de exposición de MCP. Su [referencia de herramientas](https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference) incluye crear y editar workflows y tablas de datos. Describir el servidor MCP de n8n actual como un servidor que solo ejecuta es incompleto.
 
-La [referencia del MCP Server Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/) describe un punto de entrada de servidor. La [referencia del MCP Client Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) describe las herramientas externas de un agente. La [referencia del MCP Client independiente](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient/) cubre las llamadas explícitas en un workflow normal.
+La [referencia del MCP Server Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) describe un punto de entrada de servidor. La [referencia del MCP Client Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp) describe las herramientas externas de un agente. La [referencia del MCP Client independiente](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient) cubre las llamadas explícitas en un workflow normal.
 
 El [repositorio n8n-mcp](https://github.com/czlonkowski/n8n-mcp), independiente, ofrece ayuda para crear workflows. Es un proyecto aparte, no el nombre de todas las funciones MCP nativas. No necesitas instalarlo para la receta del cliente independiente de abajo.
 
@@ -64,7 +64,7 @@ Es la primera ruta de la tabla: un cliente externo → n8n. Antes de empezar nec
 - **Un usuario de n8n** con acceso a los workflows que quieres usar: el cliente actúa con sus permisos.
 - **Un cliente MCP** que pueda autenticarse por OAuth o con un token de acceso MCP.
 
-Los pasos, según la [documentación oficial de MCP a nivel de instancia](https://docs.n8n.io/connect/connect-to-n8n-mcp-server/):
+Los pasos, según la [documentación oficial de MCP a nivel de instancia](https://docs.n8n.io/connect/connect-to-n8n-mcp-server):
 
 1. **Activa el acceso MCP** en la instancia. En una instalación autoalojada también puedes desactivarlo del todo.
 2. **Conecta el cliente** con OAuth o con un token de acceso MCP, según lo que admita tu cliente. Revisa la documentación de n8n sobre la autenticación recomendada antes de elegir.

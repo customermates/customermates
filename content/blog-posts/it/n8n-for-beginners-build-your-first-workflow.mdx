@@ -68,12 +68,12 @@ Prezzi verificati l’8 ottobre 2026 sulla [pagina dei prezzi di n8n](https://n8
 
 Due differenze cambiano ciò che un principiante può fare:
 
-- **Nodi della community.** n8n Cloud installa solo nodi della community verificati. Quelli non verificati richiedono un’istanza self-hosted, secondo la [documentazione di n8n sui nodi della community](https://docs.n8n.io/integrations/community-nodes/installation/).
+- **Nodi della community.** n8n Cloud installa solo nodi della community verificati. Quelli non verificati richiedono un’istanza self-hosted, secondo la [documentazione di n8n sui nodi della community](https://docs.n8n.io/integrations/community-nodes/installation-and-management).
 - **Licenza.** La Community Edition è pubblicata con la [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), che consente l’uso «per i tuoi scopi aziendali interni o per uso non commerciale o personale». Automatizzare la tua azienda è coperto. Rivendere n8n come servizio ospitato no.
 
 **Scegli Cloud** se vuoi partire oggi e nessuno nel team vuole gestire un server. **Fai self-hosting** se ti servono nodi della community non verificati, vuoi i dati sulla tua infrastruttura o prevedi abbastanza esecuzioni da rendere i limiti più costosi di un piccolo server.
 
-Per provare la Community Edition in locale, Docker è la strada più breve. Questa è una versione minima del comando nella [guida Docker di n8n](https://docs.n8n.io/hosting/installation/docker/):
+Per provare la Community Edition in locale, Docker è la strada più breve. Questa è una versione minima del comando nella [guida Docker di n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
 
 ```bash
 docker volume create n8n_data
@@ -118,7 +118,7 @@ Il workflow riceve un payload JSON, come lo invierebbe il form di un sito web, c
 
 ### URL di test o URL di produzione?
 
-Confondere i due URL è una causa frequente delle domande «il mio webhook non funziona». La [documentazione del nodo Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) di n8n li distingue:
+Confondere i due URL è una causa frequente delle domande «il mio webhook non funziona». La [documentazione del nodo Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook) di n8n li distingue:
 
 | | URL di test | URL di produzione |
 |---|---|---|
@@ -132,7 +132,7 @@ Se una chiamata all’URL di produzione restituisce un errore, controlla prima s
 
 Un workflow pubblicato non avvisa nessuno quando fallisce, a meno che tu dica a n8n dove segnalare i fallimenti. Due impostazioni coprono la maggior parte dei casi.
 
-1. **Un workflow di errore.** Crea un workflow separato che parte dal nodo **Error Trigger** e ti invia un’email con il nome del workflow fallito e il messaggio di errore. Poi apri il workflow originale, vai su **Options > Settings** e scegli il workflow di errore sotto **Error workflow**. La [documentazione sulla gestione degli errori](https://docs.n8n.io/flow-logic/error-handling/) elenca i dati che riceve l’Error Trigger.
+1. **Un workflow di errore.** Crea un workflow separato che parte dal nodo **Error Trigger** e ti invia un’email con il nome del workflow fallito e il messaggio di errore. Poi apri il workflow originale, vai su **Options > Settings** e scegli il workflow di errore sotto **Error workflow**. La [documentazione sulla gestione degli errori](https://docs.n8n.io/build/flow-logic/handle-errors-gracefully) elenca i dati che riceve l’Error Trigger.
 2. **Impostazioni dei nodi.** Ogni nodo ha una scheda delle impostazioni. Per le chiamate ad API esterne, attiva **Retry On Fail**. Per i passaggi che possono fallire senza danni, come un passaggio di log, imposta **On Error** su **Continue**, così il resto dell’esecuzione viene comunque completato.
 
 Già che ci sei, dai dei nomi alle cose. «Richiesta: form del sito al CRM» in un’email di errore ti dice dove guardare. «My workflow 3» no.
@@ -218,6 +218,6 @@ Qualsiasi cosa che segua lo schema «quando succede questo, fai quello» tra sis
 </FaqItem>
 
 <FaqItem question="Dove posso continuare dopo questo tutorial?">
-Il [tutorial sul primo workflow](https://docs.n8n.io/try-it-out/tutorial-first-workflow/) di n8n costruisce un workflow pianificato con un nodo If e le credenziali. La [n8n Academy](https://learn.n8n.io/) ha i corsi Essentials, Integrations e In Practice. Per i workflow CRM, la [pagina di Customermates su n8n](/n8n-crm) mostra come si collegano il CRM e n8n.
+Il [tutorial sul primo workflow](https://docs.n8n.io/build-your-first-workflow) di n8n costruisce un workflow pianificato con un nodo If e le credenziali. La [n8n Academy](https://learn.n8n.io/) ha i corsi Essentials, Integrations e In Practice. Per i workflow CRM, la [pagina di Customermates su n8n](/n8n-crm) mostra come si collegano il CRM e n8n.
 </FaqItem>
 </Faq>

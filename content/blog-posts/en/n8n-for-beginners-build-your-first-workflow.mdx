@@ -68,12 +68,12 @@ Prices checked on 8 October 2026 from [n8n's pricing page](https://n8n.io/pricin
 
 Two differences change what a beginner can do:
 
-- **Community nodes.** n8n Cloud only installs verified community nodes. Unverified ones need a self-hosted instance, according to [n8n's community node docs](https://docs.n8n.io/integrations/community-nodes/installation/).
+- **Community nodes.** n8n Cloud only installs verified community nodes. Unverified ones need a self-hosted instance, according to [n8n's community node docs](https://docs.n8n.io/integrations/community-nodes/installation-and-management).
 - **Licence.** The Community Edition is published under the [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), which allows use "for your own internal business purposes or for non-commercial or personal use". Automating your own company is covered. Reselling n8n as a hosted service is not.
 
 **Choose Cloud** if you want to start today and nobody on the team wants to run a server. **Self-host** if you need unverified community nodes, want the data on your own infrastructure, or expect enough runs that execution caps would cost more than a small server.
 
-To try the Community Edition locally, Docker is the shortest route. This is a minimal version of the command in [n8n's Docker guide](https://docs.n8n.io/hosting/installation/docker/):
+To try the Community Edition locally, Docker is the shortest route. This is a minimal version of the command in [n8n's Docker guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
 
 ```bash
 docker volume create n8n_data
@@ -118,7 +118,7 @@ The workflow receives a JSON payload, as a website form would send it, checks th
 
 ### Test URL or production URL?
 
-Mixing up the two URLs is a frequent cause of "my webhook doesn't work" questions. n8n's [Webhook node documentation](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) separates the two:
+Mixing up the two URLs is a frequent cause of "my webhook doesn't work" questions. n8n's [Webhook node documentation](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook) separates the two:
 
 | | Test URL | Production URL |
 |---|---|---|
@@ -132,7 +132,7 @@ If a call to the production URL returns an error, check first whether the workfl
 
 A published workflow does not notify anyone when it fails unless you tell n8n where to report failures. Two settings cover most cases.
 
-1. **An error workflow.** Create a separate workflow that starts with the **Error Trigger** node and sends you an email with the failed workflow's name and the error message. Then open the original workflow, go to **Options > Settings**, and choose it under **Error workflow**. The [error handling docs](https://docs.n8n.io/flow-logic/error-handling/) list the data the Error Trigger receives.
+1. **An error workflow.** Create a separate workflow that starts with the **Error Trigger** node and sends you an email with the failed workflow's name and the error message. Then open the original workflow, go to **Options > Settings**, and choose it under **Error workflow**. The [error handling docs](https://docs.n8n.io/build/flow-logic/handle-errors-gracefully) list the data the Error Trigger receives.
 2. **Node settings.** Every node has a settings tab. For calls to external APIs, turn on **Retry On Fail**. For steps that may fail without harm, such as a logging step, set **On Error** to **Continue** so the rest of the run still completes.
 
 Name things while you are at it. "Inquiry: website form to CRM" in an error email tells you where to look. "My workflow 3" does not.
@@ -218,6 +218,6 @@ Anything that follows "when this happens, do that" across systems with an API: s
 </FaqItem>
 
 <FaqItem question="Where can I continue after this tutorial?">
-n8n's own [first-workflow tutorial](https://docs.n8n.io/try-it-out/tutorial-first-workflow/) builds a scheduled workflow with an If node and credentials. The [n8n Academy](https://learn.n8n.io/) has the courses Essentials, Integrations and In Practice. For CRM workflows, the [Customermates n8n page](/n8n-crm) shows how the CRM and n8n connect.
+n8n's own [first-workflow tutorial](https://docs.n8n.io/build-your-first-workflow) builds a scheduled workflow with an If node and credentials. The [n8n Academy](https://learn.n8n.io/) has the courses Essentials, Integrations and In Practice. For CRM workflows, the [Customermates n8n page](/n8n-crm) shows how the CRM and n8n connect.
 </FaqItem>
 </Faq>

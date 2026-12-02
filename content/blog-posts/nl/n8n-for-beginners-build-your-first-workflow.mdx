@@ -74,12 +74,12 @@ Prijzen gecontroleerd op 8 oktober 2026 op [de prijspagina van n8n](https://n8n.
 
 Twee verschillen bepalen wat een beginner kan doen:
 
-- **Community nodes.** n8n Cloud installeert alleen geverifieerde community nodes. Niet-geverifieerde nodes vragen om een zelf gehoste instantie, volgens [de documentatie van n8n over community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+- **Community nodes.** n8n Cloud installeert alleen geverifieerde community nodes. Niet-geverifieerde nodes vragen om een zelf gehoste instantie, volgens [de documentatie van n8n over community nodes](https://docs.n8n.io/integrations/community-nodes/installation-and-management).
 - **Licentie.** De Community Edition wordt gepubliceerd onder de [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), die gebruik toestaat "for your own internal business purposes or for non-commercial or personal use". Het automatiseren van je eigen bedrijf valt daaronder. n8n doorverkopen als gehoste dienst niet.
 
 **Kies Cloud** als je vandaag wilt beginnen en niemand in het team een server wil beheren. **Host zelf** als je niet-geverifieerde community nodes nodig hebt, de gegevens op je eigen infrastructuur wilt houden of zoveel runs verwacht dat de execution-limieten meer kosten dan een kleine server.
 
-Om de Community Edition lokaal uit te proberen is Docker de kortste route. Dit is een minimale versie van het commando uit [de Docker-handleiding van n8n](https://docs.n8n.io/hosting/installation/docker/):
+Om de Community Edition lokaal uit te proberen is Docker de kortste route. Dit is een minimale versie van het commando uit [de Docker-handleiding van n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
 
 ```bash
 docker volume create n8n_data
@@ -124,7 +124,7 @@ De workflow ontvangt een JSON-payload, zoals een websiteformulier die zou sturen
 
 ### Test-URL of productie-URL?
 
-Die twee URL's door elkaar halen is een veelvoorkomende oorzaak van de vraag "mijn webhook werkt niet". De [documentatie van de Webhook-node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) van n8n maakt het onderscheid:
+Die twee URL's door elkaar halen is een veelvoorkomende oorzaak van de vraag "mijn webhook werkt niet". De [documentatie van de Webhook-node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook) van n8n maakt het onderscheid:
 
 | | Test-URL | Productie-URL |
 |---|---|---|
@@ -138,7 +138,7 @@ Geeft een aanroep van de productie-URL een foutmelding, controleer dan eerst of 
 
 Een gepubliceerde workflow waarschuwt niemand als hij faalt, tenzij je n8n vertelt waar het fouten moet melden. Twee instellingen dekken de meeste gevallen.
 
-1. **Een foutworkflow.** Maak een aparte workflow die begint met de node **Error Trigger** en je een e-mail stuurt met de naam van de mislukte workflow en de foutmelding. Open daarna de oorspronkelijke workflow, ga naar **Options > Settings** en kies de foutworkflow onder **Error workflow**. De [documentatie over foutafhandeling](https://docs.n8n.io/flow-logic/error-handling/) somt de gegevens op die de Error Trigger ontvangt.
+1. **Een foutworkflow.** Maak een aparte workflow die begint met de node **Error Trigger** en je een e-mail stuurt met de naam van de mislukte workflow en de foutmelding. Open daarna de oorspronkelijke workflow, ga naar **Options > Settings** en kies de foutworkflow onder **Error workflow**. De [documentatie over foutafhandeling](https://docs.n8n.io/build/flow-logic/handle-errors-gracefully) somt de gegevens op die de Error Trigger ontvangt.
 2. **Node-instellingen.** Elke node heeft een tabblad met instellingen. Zet voor aanroepen naar externe API's **Retry On Fail** aan. Zet voor stappen die zonder gevolgen mogen mislukken, zoals een logstap, **On Error** op **Continue**, zodat de rest van de run toch afloopt.
 
 Geef onderweg ook duidelijke namen. "Aanvraag: websiteformulier naar CRM" in een foutmail vertelt je waar je moet zoeken. "My workflow 3" niet.
@@ -250,6 +250,6 @@ Alles wat past bij "als dit gebeurt, doe dan dat" tussen systemen met een API: f
 </FaqItem>
 
 <FaqItem question="Waar kan ik verder na deze tutorial?">
-De eigen [tutorial voor je eerste workflow](https://docs.n8n.io/try-it-out/tutorial-first-workflow/) van n8n bouwt een geplande workflow met een If-node en credentials. De [n8n Academy](https://learn.n8n.io/) heeft de cursussen Essentials, Integrations en In Practice. Voor CRM-workflows laat de [Customermates n8n-pagina](/n8n-crm) zien hoe het CRM en n8n met elkaar verbonden zijn.
+De eigen [tutorial voor je eerste workflow](https://docs.n8n.io/build-your-first-workflow) van n8n bouwt een geplande workflow met een If-node en credentials. De [n8n Academy](https://learn.n8n.io/) heeft de cursussen Essentials, Integrations en In Practice. Voor CRM-workflows laat de [Customermates n8n-pagina](/n8n-crm) zien hoe het CRM en n8n met elkaar verbonden zijn.
 </FaqItem>
 </Faq>
