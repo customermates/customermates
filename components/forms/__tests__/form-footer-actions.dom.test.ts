@@ -101,6 +101,37 @@ afterEach(() => {
 });
 
 describe("FormFooterActions (design rule 31)", () => {
+  const clearance = () => document.documentElement.style.getPropertyValue("--unsaved-changes-bar-clearance");
+
+  function footerAtBottom(host: HTMLElement) {
+    const footer = host.querySelector<HTMLElement>("[data-slot='form-footer-actions']");
+    if (!footer) throw new Error("no footer");
+    const bounds = vi.spyOn(footer, "getBoundingClientRect").mockReturnValue({
+      top: window.innerHeight - 72,
+      bottom: window.innerHeight - 8,
+    } as DOMRect);
+    act(() => {
+      window.dispatchEvent(new Event("resize"));
+    });
+    return bounds;
+  }
+
+  it("keeps toasts above the Save footer of a modal", () => {
+    const host = render(inForm(fakeStore(), createElement(FormFooterActions, { anchorScope: "f" }), vi.fn()));
+    const bounds = footerAtBottom(host);
+    expect(clearance()).toBe("72px");
+    act(() => root?.render(null));
+    expect(clearance()).toBe("");
+    bounds.mockRestore();
+  });
+
+  it("leaves toasts where they are for the footer of a card on a page", () => {
+    const host = render(inForm(fakeStore(), createElement(FormFooterActions, { anchorScope: "f" })));
+    const bounds = footerAtBottom(host);
+    expect(clearance()).toBe("");
+    bounds.mockRestore();
+  });
+
   it("renders no footer for a read-only form", () => {
     const store = fakeStore({ isReadOnly: true, hasUnsavedChanges: true });
     const host = render(inForm(store, createElement(FormFooterActions, { anchorScope: "f" })));

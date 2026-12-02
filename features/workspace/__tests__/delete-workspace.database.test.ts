@@ -28,6 +28,17 @@ const describeDatabase = databaseUrl ? describe : describe.skip;
 const SERVER_ACTION = { "next-action": "7f00c0ffee", "sec-fetch-mode": "cors", "sec-fetch-dest": "empty" };
 const PAGE_LOAD = { "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" };
 
+const RUN_CHILD_ROWS = [
+  [
+    "workflow_snapshots",
+    'INSERT INTO "workflow"."workflow_snapshots" ("run_id", "data") VALUES ($1, \'\\x00\'::bytea)',
+  ],
+  [
+    "workflow_run_delivery_leases",
+    'INSERT INTO "workflow"."workflow_run_delivery_leases" ("run_id", "owner_job_id") VALUES ($1, 1)',
+  ],
+] as const;
+
 type Login = { id: string; email: string; sessionId: string; cookie: string };
 type Subscription = { status: string; lemonSqueezyId?: string | null; plan?: string; currentPeriodEnd?: Date | null };
 
@@ -287,6 +298,14 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
         'INSERT INTO "workflow"."workflow_runs" ("id", "deployment_id", "status", "name", "input") VALUES ($1, \'synthetic\', \'completed\', \'synthetic\', $2::jsonb)',
         [workflowRunId, JSON.stringify({ companyId })],
       );
+      for (const [table, insert] of RUN_CHILD_ROWS) {
+        const [child] = (
+          await client.query<{ installed: boolean }>("SELECT to_regclass($1) IS NOT NULL AS installed", [
+            `workflow.${table}`,
+          ])
+        ).rows;
+        if (child?.installed) await client.query(insert, [workflowRunId]);
+      }
     }
     return { accountId, unipileAccountId, workflowRunId: workflow?.installed ? workflowRunId : null };
   }
@@ -295,6 +314,18 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
     const { MessagingService } = await import("@/ee/messaging/messaging.service");
     return vi.spyOn(MessagingService.prototype, "deleteAccount").mockResolvedValue(undefined);
   }
+
+  it("clears every run-keyed table of the installed workflow store", async () => {
+    const tables = await client.query<{ table: string }>(
+      `SELECT c."table_name" AS "table" FROM "information_schema"."columns" c
+       JOIN "information_schema"."tables" t ON t."table_schema" = c."table_schema" AND t."table_name" = c."table_name"
+       WHERE c."table_schema" = 'workflow' AND c."column_name" = 'run_id' AND t."table_type" = 'BASE TABLE'
+       ORDER BY c."table_name"`,
+    );
+    const { WORKFLOW_RUN_CHILD_TABLES } = await import("@/features/company/workflow-run-tables");
+    const listed = new Set<string>(WORKFLOW_RUN_CHILD_TABLES);
+    expect(tables.rows.map(({ table }) => table).filter((table) => !listed.has(table))).toEqual([]);
+  });
 
   it("deletes everything the workspace owns and moves every member to another workspace", async () => {
     const creator = await createLogin("creator");
@@ -344,6 +375,18 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
         owned.workflowRunId,
       ]);
       expect(runs.rowCount).toBe(0);
+      for (const [table] of RUN_CHILD_ROWS) {
+        const [child] = (
+          await client.query<{ installed: boolean }>("SELECT to_regclass($1) IS NOT NULL AS installed", [
+            `workflow.${table}`,
+          ])
+        ).rows;
+        if (!child?.installed) continue;
+        const rows = await client.query(`SELECT 1 FROM "workflow"."${table}" WHERE "run_id" = $1`, [
+          owned.workflowRunId,
+        ]);
+        expect(rows.rowCount, table).toBe(0);
+      }
     }
     const homeKeys = await client.query('SELECT 1 FROM "Apikey" WHERE "companyId" = $1', [home.companyId]);
     expect(homeKeys.rowCount).toBe(1);

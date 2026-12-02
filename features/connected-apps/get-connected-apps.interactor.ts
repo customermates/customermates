@@ -9,7 +9,10 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 
+import { env } from "@/env";
+
 import { ConnectedAppDtoSchema } from "./connected-app.schema";
+import { demoGrantVisitors } from "./demo-connected-apps";
 
 @AllowInDemoMode
 @TenantInteractor({ resource: Resource.api, read: "all" })
@@ -28,7 +31,8 @@ export class GetConnectedAppsInteractor extends AuthenticatedInteractor<void, Co
     if (!session || session.user.email !== this.user.email) return { ok: true, data: [] };
 
     const now = this.clock();
-    const grants = await this.repo.findGrantsOfLogin(session.user.id);
+    const visitors = env.APP_MODE === "demo" ? demoGrantVisitors(session.session.id) : undefined;
+    const grants = await this.repo.findGrantsOfLogin(session.user.id, visitors);
 
     return {
       ok: true,

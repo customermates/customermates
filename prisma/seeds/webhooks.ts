@@ -113,6 +113,11 @@ export async function seedWebhooks(
     }
   }
 
+  if (deliveries.length > 0) {
+    await prisma.webhookDelivery.deleteMany({
+      where: { companyId, OR: deliveries.map(({ id, admissionKey }) => ({ admissionKey, id: { not: id } })) },
+    });
+  }
   await upsertFixturesById(deliveries, (delivery) =>
     prisma.webhookDelivery.upsert({ where: { id: delivery.id }, update: delivery, create: delivery }),
   );

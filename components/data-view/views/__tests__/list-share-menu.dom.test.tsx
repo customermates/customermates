@@ -7,7 +7,6 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
-  appMode: "cloud",
   loadEditor: vi.fn(),
   copy: vi.fn(),
   closeMenu: null as null | ((event: Event) => void),
@@ -19,7 +18,6 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/records/leads" }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ appMode: harness.appMode }) }));
 vi.mock("@/core/utils/clipboard", () => ({ copyToClipboard: harness.copy }));
 vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: vi.fn() }));
 vi.mock("@/components/public-form/public-form-actions-adapter", () => ({
@@ -39,13 +37,15 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
   DropdownMenuTrigger: ({ children }: { children: ReactNode }) => children,
   DropdownMenuContent: ({
     children,
+    className,
     onCloseAutoFocus,
   }: {
     children: ReactNode;
+    className?: string;
     onCloseAutoFocus: (event: Event) => void;
   }) => {
     harness.closeMenu = onCloseAutoFocus;
-    return createElement("div", { role: "menu" }, children);
+    return createElement("div", { role: "menu", className }, children);
   },
   DropdownMenuItem: ({
     children,
@@ -107,7 +107,6 @@ function choose(attribute: string) {
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   vi.clearAllMocks();
-  harness.appMode = "cloud";
   harness.copy.mockResolvedValue(true);
   harness.loadEditor.mockResolvedValue({ ok: true, data: editor({ form: null }) });
   container = document.createElement("div");
@@ -146,6 +145,10 @@ describe("ListShareMenu public form", () => {
       'PublicForm.dialog.status:{"state":"off","count":12}',
     );
     expect(item("data-share-public-form-link")?.textContent).toContain(form.url);
+    const link = item("data-share-public-form-link")?.querySelector<HTMLElement>("[data-share-menu-description]");
+    expect(link?.className).toContain("truncate");
+    expect(link?.textContent).toBe(form.url);
+    expect(container.querySelector('[role="menu"]')?.className).toMatch(/\bw-80\b.*max-w-/u);
 
     await act(async () => {
       item("data-share-public-form-link")?.click();
@@ -166,13 +169,17 @@ describe("ListShareMenu public form", () => {
     expect(dialog?.textContent).toBe("Leads");
   });
 
-  it("has no public form in the demo", async () => {
-    harness.appMode = "demo";
-    await render();
+  it("offers the public form even while no saved view is open, as in the demo", async () => {
+    const form = savedForm({ enabled: true, submissionCount: 3 });
+    harness.loadEditor.mockResolvedValue({ ok: true, data: editor({ form }) });
+    await render("all");
 
-    expect(item("data-share-public-form")).toBeNull();
-    expect(harness.loadEditor).not.toHaveBeenCalled();
-    expect(item("data-share-view")).not.toBeNull();
+    expect(harness.loadEditor).toHaveBeenCalledWith(TYPE_ID);
+    expect(item("data-share-public-form")?.textContent).toContain('PublicForm.dialog.status:{"state":"on","count":3}');
+    expect(item("data-share-public-form-link")).not.toBeNull();
+
+    choose("data-share-public-form");
+    expect(container.querySelector("#public-form-dialog")).not.toBeNull();
   });
 });
 

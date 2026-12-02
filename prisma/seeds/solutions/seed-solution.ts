@@ -31,6 +31,7 @@ import { seedSolutionAgentApps } from "./solution-agent-apps";
 import { seedSolutionAgentRunners } from "./solution-agent-runners";
 import { seedSolutionMateChats, seedSolutionPlanner, seedSolutionTrash } from "./solution-extras";
 import { seedSolutionFiles, solutionFileValues } from "./solution-files";
+import { buildSolutionExampleForm, seedSolutionExampleForm } from "./solution-forms";
 import { buildTeamPlatformFixtures, seedSolutionPlatform } from "./solution-platform";
 import { buildSolutionMessaging } from "./solution-messaging";
 import {
@@ -71,6 +72,17 @@ export function solutionWorkspaceCreatedAt(workspace: SolutionWorkspace, content
 
 const DAY = 86_400_000;
 
+/**
+ * A new demo workspace gets its catalog slug in the same insert, so its URL works from the moment it exists, also
+ * while the rest of a nightly reseed is still running against the live demo.
+ */
+export function workspaceShellCompanyCreate<T extends object>(
+  workspace: Pick<SolutionWorkspace, "companyId" | "slug">,
+  company: T,
+): T & { id: string; slug: string } {
+  return { id: workspace.companyId, slug: workspace.slug, ...company };
+}
+
 /** Company, admin role, Max's membership and subscription of a workspace without the team fixtures. */
 async function seedWorkspaceShell(context: SeedContext, workspace: SolutionWorkspace, content: SolutionContent) {
   const { prisma } = context;
@@ -85,7 +97,7 @@ async function seedWorkspaceShell(context: SeedContext, workspace: SolutionWorks
   await prisma.company.upsert({
     where: { id: workspace.companyId },
     update: company,
-    create: { id: workspace.companyId, ...company },
+    create: workspaceShellCompanyCreate(workspace, company),
   });
 
   const role = {
@@ -624,6 +636,7 @@ export async function seedSolutionWorkspace(
   await seedSolutionMateChats(prisma, workspace, content);
   if (workspace.team)
     await seedSolutionPlatform(prisma, workspace, buildTeamPlatformFixtures(workspace, content, model, data));
+  else await seedSolutionExampleForm(prisma, workspace, buildSolutionExampleForm(workspace, content, model));
 
   return {
     slug: workspace.slug,

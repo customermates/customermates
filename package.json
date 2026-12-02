@@ -71,7 +71,7 @@
     "@vercel/blob": "^2.8.2",
     "@vercel/kv": "3.0.0",
     "@vercel/oidc": "3.2.0",
-    "@workflow/world-postgres": "5.0.0-beta.36",
+    "@workflow/world-postgres": "5.5.1",
     "@xyflow/react": "^12.12.0",
     "ai": "7.0.94",
     "aws4fetch": "^1.0.20",
@@ -139,7 +139,7 @@
     "topojson-client": "^3.1.0",
     "unpdf": "^1.8.1",
     "vaul": "^1.1.2",
-    "workflow": "5.0.0-beta.44",
+    "workflow": "5.8.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zod": "4.3.6",
     "zod-openapi": "^5.4.5"

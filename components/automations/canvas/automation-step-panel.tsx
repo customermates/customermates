@@ -41,6 +41,7 @@ export function AutomationStepPanel({
 
         <Button
           aria-label={t("Automations.canvas.closeStep")}
+          className="text-muted-foreground"
           size="icon-sm"
           type="button"
           variant="ghost"

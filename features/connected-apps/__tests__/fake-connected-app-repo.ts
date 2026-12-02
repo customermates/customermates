@@ -9,6 +9,7 @@ export type FakeOauthToken = {
   createdAt: Date;
   updatedAt: Date;
   refreshTokenExpiresAt: Date;
+  visitorSessionId?: string | null;
 };
 
 export class FakeConnectedAppRepo implements ConnectedAppRepo {
@@ -19,12 +20,13 @@ export class FakeConnectedAppRepo implements ConnectedAppRepo {
     private readonly names: Record<string, string>,
   ) {}
 
-  findGrantsOfLogin(authUserId: string): Promise<ConnectedAppGrant[]> {
+  findGrantsOfLogin(authUserId: string, visitors?: string[]): Promise<ConnectedAppGrant[]> {
     this.askedFor.push(authUserId);
     getTenantUser();
     const grants = new Map<string, ConnectedAppGrant>();
     for (const token of this.tokens) {
       if (token.userId !== authUserId) continue;
+      if (visitors && !visitors.includes(token.visitorSessionId ?? "")) continue;
 
       const grant = grants.get(token.clientId);
       grants.set(token.clientId, {

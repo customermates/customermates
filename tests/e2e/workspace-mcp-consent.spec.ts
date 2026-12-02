@@ -209,11 +209,14 @@ test("the API keys page lists the member's connected AI app once and disconnecti
     await expect(claude).toContainText(englishMessages.Connections.apps.connected);
     await expect(card).not.toContainText("Colleague Connector");
 
-    await clickHydrated(
-      card.locator(`[data-connected-app="${accountClient}"]`).getByRole("button", { name: "Disconnect", exact: true }),
-    );
+    const disconnect = card
+      .locator(`[data-connected-app="${accountClient}"]`)
+      .getByRole("button", { name: "Disconnect", exact: true });
+    await expect(disconnect).toHaveAttribute("data-variant", "secondary");
+    await clickHydrated(disconnect);
     const confirm = page.getByRole("alertdialog");
     await expect(confirm).toContainText(messages.disconnectTitle);
+    await expect(confirm.locator("#confirm-delete")).toHaveAttribute("data-variant", "default");
     await expect(confirm).toContainText(messages.disconnectAccountDescription.replace("{name}", "ChatGPT"));
     await confirm.locator("#confirm-delete").click();
     await expect(apps).toHaveCount(1);

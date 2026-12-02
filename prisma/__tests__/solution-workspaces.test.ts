@@ -10,7 +10,7 @@ import { SEED_IDS } from "../seeds/context";
 import { messagingUnipileAccountId } from "../seeds/messaging/seed";
 import { solutionContent } from "../seeds/solutions/define-solution";
 import { SOLUTION_DEFINITIONS } from "../seeds/solutions/definitions";
-import { solutionWorkspaceCreatedAt } from "../seeds/solutions/seed-solution";
+import { solutionWorkspaceCreatedAt, workspaceShellCompanyCreate } from "../seeds/solutions/seed-solution";
 import { solutionWorkspacePlan, solutionWorkspaceSlugs } from "../seeds/solutions/seed-solutions";
 import { buildSolutionRecordData } from "../seeds/solutions/solution-data";
 import { buildSolutionMessaging } from "../seeds/solutions/solution-messaging";
@@ -71,6 +71,16 @@ describe("solution demo workspaces", { timeout: 60_000 }, () => {
       roleId: SEED_IDS.secondWorkspaceRole,
     });
     expect(solutionWorkspaceSlugs()).toEqual(SOLUTION_WORKSPACES.map(({ companyId, slug }) => ({ companyId, slug })));
+  });
+
+  it("creates every workspace with its catalog slug, so its URL works while a reseed is still running", () => {
+    for (const workspace of SOLUTION_WORKSPACES) {
+      expect(workspaceShellCompanyCreate(workspace, { name: "Shell" })).toEqual({
+        id: workspace.companyId,
+        slug: workspace.slug,
+        name: "Shell",
+      });
+    }
   });
 
   it.each(SOLUTION_CATALOG.map((solution) => [solution.id] as const))(

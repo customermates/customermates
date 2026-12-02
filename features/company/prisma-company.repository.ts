@@ -42,14 +42,7 @@ import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { strandsLastPlatformOperator } from "@/features/user/platform-operator-logins";
 
-const WORKFLOW_RUN_CHILD_TABLES = [
-  "workflow_event_slots",
-  "workflow_events",
-  "workflow_hooks",
-  "workflow_steps",
-  "workflow_stream_chunks",
-  "workflow_waits",
-] as const;
+import { WORKFLOW_RUN_CHILD_TABLES } from "./workflow-run-tables";
 
 export class PrismaCompanyRepo
   extends TenantRepository
@@ -471,6 +464,10 @@ export class PrismaCompanyRepo
     if (workflowRunIds.length === 0) return 0;
 
     for (const table of WORKFLOW_RUN_CHILD_TABLES) {
+      const [child] = await this.prisma.$queryRaw<Array<{ installed: boolean }>>`
+        SELECT to_regclass(${`workflow.${table}`}) IS NOT NULL AS installed
+      `;
+      if (!child?.installed) continue;
       await this.prisma.$executeRawUnsafe(
         `DELETE FROM "workflow"."${table}" WHERE "run_id" = ANY($1::text[])`,
         workflowRunIds,

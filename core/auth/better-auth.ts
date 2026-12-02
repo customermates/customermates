@@ -33,6 +33,7 @@ import {
 } from "@/features/auth/mcp-authorization-code";
 import { MCP_ENDPOINT_PATH, mcpWorkspaceIdFromResource } from "@/features/auth/mcp-resource";
 import { refusesDisposableEmail } from "@/features/auth/disposable-email";
+import { demoGrantPruneWhere } from "@/features/connected-apps/demo-connected-apps";
 import { DISPOSABLE_EMAIL_CODE, MAGIC_LINK_RATE_LIMITED_CODE } from "@/features/auth/magic-link-limit";
 import {
   EMAIL_CODE_ALLOWED_ATTEMPTS,
@@ -223,7 +224,7 @@ export const auth = betterAuth({
           : grant?.type === "refresh_token"
             ? await prisma.oauthAccessToken.findUnique({
                 where: { refreshToken: grant.refreshToken },
-                select: { companyId: true, accountWide: true },
+                select: { companyId: true, accountWide: true, visitorSessionId: true },
               })
             : null;
 
@@ -245,7 +246,12 @@ export const auth = betterAuth({
         });
       }
 
-      await prisma.oauthAccessToken.update({ where: { accessToken }, data: { companyId, accountWide } });
+      const visitorSessionId = env.APP_MODE === "demo" ? binding.visitorSessionId : null;
+      await prisma.oauthAccessToken.update({
+        where: { accessToken },
+        data: { companyId, accountWide, visitorSessionId },
+      });
+      if (env.APP_MODE === "demo") await prisma.oauthAccessToken.deleteMany({ where: demoGrantPruneWhere(new Date()) });
     }),
   },
 

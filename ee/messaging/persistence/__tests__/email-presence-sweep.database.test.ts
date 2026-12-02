@@ -22,6 +22,7 @@ import { SweepEmailPresenceInteractor } from "../../ingest/backfill/sweep-email-
 import { UnipileRequestError } from "../../unipile-request-error";
 import { PrismaConnectedAccountRepo } from "../prisma-connected-account.repository";
 import { PrismaUnipileWebhookRepo } from "../prisma-unipile-webhook.repository";
+import { PrismaThreadRecordsRepo } from "../../thread-records/prisma-thread-records.repository";
 
 const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
@@ -154,7 +155,12 @@ describeDatabase("mail deleted at an IMAP provider leaves the inbox after a pres
   }
 
   function sweeper(service: ReturnType<typeof provider>) {
-    return new SweepEmailPresenceInteractor(accounts(), service as never, createTestMessagingRepo());
+    return new SweepEmailPresenceInteractor(
+      accounts(),
+      service as never,
+      createTestMessagingRepo(),
+      new PrismaThreadRecordsRepo(),
+    );
   }
 
   async function drain(service: ReturnType<typeof provider>, connectedAccountId = imapAccountId) {

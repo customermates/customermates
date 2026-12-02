@@ -81,7 +81,13 @@ export function mcpAuthorizationCodeWorkspaceIdentifier(code: string): string {
   return `mcp-code-workspace:${code}`;
 }
 
-export type McpCodeBinding = { companyId: string | null; accountWide: boolean };
+export type McpCodeBinding = { companyId: string | null; accountWide: boolean; visitorSessionId: string | null };
+
+function visitorOf(parsed: object): string | null {
+  return "visitorSessionId" in parsed && typeof parsed.visitorSessionId === "string" && parsed.visitorSessionId
+    ? parsed.visitorSessionId
+    : null;
+}
 
 export function parseMcpCodeBinding(raw: string): McpCodeBinding {
   try {
@@ -90,12 +96,13 @@ export function parseMcpCodeBinding(raw: string): McpCodeBinding {
       return {
         companyId: "companyId" in parsed && typeof parsed.companyId === "string" ? parsed.companyId : null,
         accountWide: true,
+        visitorSessionId: visitorOf(parsed),
       };
     }
     if (parsed && typeof parsed === "object" && "companyId" in parsed && typeof parsed.companyId === "string")
-      return { companyId: parsed.companyId, accountWide: false };
+      return { companyId: parsed.companyId, accountWide: false, visitorSessionId: visitorOf(parsed) };
   } catch {
-    return { companyId: raw || null, accountWide: false };
+    return { companyId: raw || null, accountWide: false, visitorSessionId: null };
   }
-  return { companyId: null, accountWide: false };
+  return { companyId: null, accountWide: false, visitorSessionId: null };
 }

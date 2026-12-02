@@ -9,6 +9,7 @@ import { PublicFormUnavailable } from "./public-form-unavailable";
 import { PublicFormView } from "@/components/public-form/public-form-view";
 import { getReadPublicFormInteractor } from "@/core/di";
 import { visitorKey } from "@/core/network/visitor-key";
+import { env } from "@/env";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
 export const dynamic = "force-dynamic";
@@ -34,13 +35,16 @@ export default async function PublicFormPage({ params, searchParams }: Props) {
   if (form.locale && form.locale !== locale)
     redirect(`${buildLocalePath(form.locale, `/f/${token}`)}${embed === "1" ? "?embed=1" : ""}`);
 
+  const demo = env.APP_MODE === "demo";
+
   return (
     <PublicFormView
+      demo={demo}
       embedded={embed === "1"}
       form={form}
       locale={locale}
       token={token}
-      onSubmit={submitPublicFormAction}
+      onSubmit={demo ? undefined : submitPublicFormAction}
     />
   );
 }

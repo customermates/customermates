@@ -127,7 +127,14 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
           onChange={(event) => setQuery(event.target.value)}
         />
 
-        <Button aria-label={t("Common.actions.close")} size="icon-xs" type="button" variant="ghost" onClick={onClose}>
+        <Button
+          aria-label={t("Common.actions.close")}
+          className="text-muted-foreground"
+          size="icon-sm"
+          type="button"
+          variant="ghost"
+          onClick={onClose}
+        >
           <X aria-hidden="true" className="size-4" />
         </Button>
       </div>

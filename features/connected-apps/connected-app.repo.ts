@@ -9,5 +9,5 @@ export type ConnectedAppGrant = {
 };
 
 export abstract class ConnectedAppRepo {
-  abstract findGrantsOfLogin(authUserId: string): Promise<ConnectedAppGrant[]>;
+  abstract findGrantsOfLogin(authUserId: string, visitors?: string[]): Promise<ConnectedAppGrant[]>;
 }

@@ -6,6 +6,7 @@ import type { PublicFormRepo } from "./public-form.repo";
 import type { GetPublicFormData, PublicFormDto } from "./public-form.schema";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
+import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
@@ -16,6 +17,7 @@ import { Resource } from "@/generated/prisma";
 import { readPublicFormUsage, toPublicFormDto } from "./public-form-dto";
 import { GetPublicFormSchema, PublicFormDtoSchema } from "./public-form.schema";
 
+@AllowInDemoMode
 @TenantInteractor({ resource: Resource.publicLinks, manage: "create" })
 export class GetPublicFormInteractor extends AuthenticatedInteractor<GetPublicFormData, PublicFormDto> {
   constructor(

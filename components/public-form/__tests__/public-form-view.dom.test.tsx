@@ -179,3 +179,70 @@ describe("PublicFormView done state", () => {
     expect(container.querySelector<HTMLButtonElement>("#public-form-submit")?.disabled).toBe(true);
   });
 });
+
+describe("PublicFormView answers", () => {
+  async function submit() {
+    await act(async () => {
+      container
+        .querySelector<HTMLFormElement>("form")
+        ?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+  }
+
+  function fill() {
+    const typeInto = (selector: string, value: string) => {
+      const input = container.querySelector<HTMLInputElement>(selector);
+      if (!input) throw new Error(`${selector} did not render.`);
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+      act(() => {
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    };
+    typeInto("#public-form-email", "ada@example.com");
+    typeInto(`#public-form-field-${NAME_FIELD}`, "Ada");
+    act(() => container.querySelector<HTMLInputElement>("#public-form-consent")?.click());
+  }
+
+  it("marks required answers and lists every missing one with a link to its field", async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    const onSubmit = vi.fn();
+    await renderView({ onSubmit });
+    expect(container.querySelector("#public-form-required-legend")?.textContent).toContain("PublicForm.requiredLegend");
+
+    await submit();
+
+    expect(onSubmit).not.toHaveBeenCalled();
+    const summary = container.querySelector("#public-form-error-summary");
+    expect(summary?.textContent).toContain('PublicForm.errors.summaryCount:{"count":3}');
+    expect([...(summary?.querySelectorAll("a") ?? [])].map((link) => link.getAttribute("href"))).toEqual([
+      `#public-form-field-${NAME_FIELD}`,
+      "#public-form-email",
+      "#public-form-consent",
+    ]);
+    expect(document.activeElement?.id).toBe(`public-form-field-${NAME_FIELD}`);
+  });
+
+  it("offers to send another answer after a sent form", async () => {
+    const onSubmit = vi.fn().mockResolvedValue({ status: "submitted", message: "Thanks", redirectUrl: null });
+    await renderView({ onSubmit });
+    fill();
+    await submit();
+
+    act(() => container.querySelector<HTMLButtonElement>("#public-form-send-another")?.click());
+
+    expect(container.querySelector<HTMLInputElement>(`#public-form-field-${NAME_FIELD}`)?.value).toBe("");
+    expect(container.querySelector("#public-form-submit")).not.toBeNull();
+  });
+
+  it("checks the answers in the demo but sends nothing and says so", async () => {
+    await renderView({ demo: true });
+    fill();
+    await submit();
+
+    expect(card()?.querySelector("[data-public-form-phase]")?.getAttribute("data-public-form-phase")).toBe("demo");
+    expect(card()?.querySelector("#public-form-sent-title")?.textContent).toBe("PublicForm.demoTitle");
+    expect(card()?.querySelector("#public-form-sent-message")?.textContent).toBe("PublicForm.demoBody");
+  });
+});

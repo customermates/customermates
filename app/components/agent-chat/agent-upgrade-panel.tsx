@@ -7,7 +7,7 @@ import { X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { assistantSurfaceProps } from "@/components/modal/assistant-surface";
-import { OVERLAY_RAISED_PANEL_LAYER_CLASS } from "@/components/ui/overlay-contract";
+import { OVERLAY_CLOSE_POSITION_CLASS, OVERLAY_RAISED_PANEL_LAYER_CLASS } from "@/components/ui/overlay-contract";
 import { cn } from "@/core/utils/cn";
 import { freeUpgradeHighlights } from "@/app/components/upsell/plan-upsell-highlights";
 import { UpsellHighlights } from "@/app/components/upsell/upsell-highlights";
@@ -45,15 +45,15 @@ export function AgentUpgradePanel({ plan, onClose }: Props) {
     >
       <Button
         aria-label={t("Common.actions.close")}
-        className="absolute top-2 right-2 size-7"
-        size="icon"
+        className={cn("absolute text-muted-foreground", OVERLAY_CLOSE_POSITION_CLASS)}
+        size="icon-sm"
         variant="ghost"
         onClick={onClose}
       >
         <X className="size-4" />
       </Button>
 
-      <span className="flex flex-col gap-1.5 pr-8">
+      <span className="flex flex-col gap-1.5 pr-12">
         <span className="text-xs font-medium text-muted-foreground">
           <UpsellPlanPrice plan={plan} />
         </span>

@@ -86,16 +86,30 @@ describe("MCP authorization code approval", () => {
     expect(parseMcpCodeBinding(JSON.stringify({ companyId: null, accountWide: true }))).toEqual({
       companyId: null,
       accountWide: true,
+      visitorSessionId: null,
     });
     expect(parseMcpCodeBinding(JSON.stringify({ companyId, accountWide: false }))).toEqual({
       companyId,
       accountWide: false,
+      visitorSessionId: null,
     });
-    expect(parseMcpCodeBinding(companyId)).toEqual({ companyId, accountWide: false });
-    expect(parseMcpCodeBinding("")).toEqual({ companyId: null, accountWide: false });
+    expect(parseMcpCodeBinding(companyId)).toEqual({ companyId, accountWide: false, visitorSessionId: null });
+    expect(parseMcpCodeBinding("")).toEqual({ companyId: null, accountWide: false, visitorSessionId: null });
     expect(parseMcpCodeBinding(JSON.stringify({ accountWide: "yes" }))).toEqual({
       companyId: null,
       accountWide: false,
+      visitorSessionId: null,
+    });
+  });
+
+  it("carries the demo visitor's browser session from the consent to the issued token", () => {
+    expect(
+      parseMcpCodeBinding(JSON.stringify({ companyId: null, accountWide: true, visitorSessionId: "session-a" })),
+    ).toEqual({ companyId: null, accountWide: true, visitorSessionId: "session-a" });
+    expect(parseMcpCodeBinding(JSON.stringify({ companyId: "c", accountWide: false, visitorSessionId: 7 }))).toEqual({
+      companyId: "c",
+      accountWide: false,
+      visitorSessionId: null,
     });
   });
 });
