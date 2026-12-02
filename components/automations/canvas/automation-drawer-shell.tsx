@@ -86,7 +86,15 @@ export const AutomationDrawerShell = observer(function AutomationDrawerShell({
   ) : null;
 
   return (
-    <AppModal focusContentOnOpen actions={actions} description={name} size="5xl" store={store} title={title}>
+    <AppModal
+      focusContentOnOpen
+      actions={actions}
+      controls={!wide && activeControl ? { node: activeControl, slots: 2 } : undefined}
+      description={name}
+      size="5xl"
+      store={store}
+      title={title}
+    >
       <AppCard className="relative overflow-hidden" data-automation-drawer={idPrefix}>
         <AppCardHeader className="pb-2">
           <h2 className="min-w-0 flex-1 truncate text-lg font-semibold" data-automation-drawer-name="">
@@ -98,7 +106,7 @@ export const AutomationDrawerShell = observer(function AutomationDrawerShell({
           className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 pb-4 text-xs text-muted-foreground"
           data-automation-drawer-meta=""
         >
-          {activeControl}
+          {wide && activeControl}
 
           <span className="flex min-w-0 items-center gap-1.5">
             {meta.owner ? (
