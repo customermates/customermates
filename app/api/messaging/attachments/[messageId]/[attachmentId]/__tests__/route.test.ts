@@ -78,6 +78,50 @@ describe("attachment download provider failures", () => {
     );
   });
 
+  it.each([
+    ["an SVG image", "evil.svg", "image/svg+xml"],
+    ["an HTML page", "evil.html", "text/html; charset=utf-8"],
+    ["an XHTML page", "evil.xhtml", "application/xhtml+xml"],
+    ["a file with an unreadable type", "evil", "not a type"],
+  ])("downloads %s instead of showing it, so its scripts never run on the app origin", async (_label, name, type) => {
+    attachment.fileName = name;
+    provider.download.mockResolvedValueOnce({ body: new Blob(["<svg onload=alert(1)>"]).stream(), contentType: type });
+
+    const response = await get();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-disposition")).toMatch(/^attachment; /u);
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(response.headers.get("content-security-policy")).not.toContain("sandbox");
+    expect(response.headers.get("content-type")).not.toContain(";");
+  });
+
+  it("shows a raster image inline in a sandbox, and a PDF inline for the browser viewer", async () => {
+    attachment.fileName = "photo.png";
+    provider.download.mockResolvedValueOnce({ body: new Blob(["png"]).stream(), contentType: "image/png" });
+    const image = await get();
+    expect(image.headers.get("content-disposition")).toMatch(/^inline; /u);
+    expect(image.headers.get("content-security-policy")).toMatch(/^sandbox; frame-ancestors /u);
+
+    attachment.fileName = "offer.pdf";
+    provider.download.mockResolvedValueOnce({ body: new Blob(["pdf"]).stream(), contentType: "application/pdf" });
+    const pdf = await get();
+    expect(pdf.headers.get("content-disposition")).toMatch(/^inline; /u);
+    expect(pdf.headers.get("content-security-policy")).toMatch(/^frame-ancestors /u);
+  });
+
+  it("downloads an attachment that has no file name under a neutral one", async () => {
+    attachment.fileName = null as unknown as string;
+    provider.download.mockResolvedValueOnce({ body: new Blob(["x"]).stream(), contentType: "text/html" });
+
+    const response = await get();
+
+    expect(response.headers.get("content-disposition")).toBe(
+      `attachment; filename="attachment"; filename*=UTF-8''attachment`,
+    );
+    attachment.fileName = "offer.pdf";
+  });
+
   it("streams an attachment whose name has a decomposed umlaut, which a plain header cannot carry", async () => {
     attachment.fileName = "De-Minimis-Erklärung-mit-Testat.pdf";
     provider.download.mockResolvedValueOnce({ body: new Blob(["pdf"]).stream(), contentType: null });
