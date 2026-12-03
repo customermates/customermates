@@ -266,6 +266,9 @@ test("switches between the map and the page list with full-page content, and rem
         return (result.rows[0] as { markdown: string } | undefined)?.markdown ?? "";
       })
       .toContain("Read the notes. Twice.");
+    // The save ends with a client-side refresh of the page; reloading during it aborts the reload in Firefox.
+    await expect(page.getByRole("button", { name: englishMessages.Common.actions.save, exact: true })).toHaveCount(0);
+    await page.waitForLoadState("networkidle");
 
     // The choice is the person's own and survives a reload, also for a direct link.
     await page.reload();
