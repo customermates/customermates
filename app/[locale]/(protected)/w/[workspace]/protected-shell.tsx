@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 
@@ -54,7 +54,7 @@ export function ProtectedShell({ children }: { children: React.ReactNode }) {
   const protectedEnhancementsAllowed = useProtectedEnhancementsAllowed();
   const previousPathname = useRef(pathname);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!protectedEnhancementsAllowed || previousPathname.current !== pathname) closeAllModals();
     previousPathname.current = pathname;
   }, [pathname, closeAllModals, protectedEnhancementsAllowed]);
