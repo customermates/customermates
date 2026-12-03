@@ -16,7 +16,7 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  if (env.APP_MODE === "self-hosted") return [];
+  if (env.APP_MODE !== "cloud") return [];
 
   return ROUTING_LOCALES.map((locale) => ({ locale }));
 }
