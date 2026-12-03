@@ -1,3 +1,4 @@
+import { GatewayInvalidRequestError } from "@ai-sdk/gateway";
 import { WorkflowAgent, type ModelCallStreamPart } from "@ai-sdk/workflow";
 import { dehydrateStepError, hydrateStepError } from "@workflow/core/serialization";
 import { APICallError, isStepCount, jsonSchema, tool } from "ai";
@@ -801,6 +802,28 @@ describe("bounded provider failure charge reading", () => {
       expect(readAgentProviderErrorCharge(revived, "vertex")).toEqual({ costMicrocents: 0, measured: true });
     },
   );
+
+  it("names the Gateway error type and generation of a rejected request without its provider text", async () => {
+    const rejection = new GatewayInvalidRequestError({
+      message: "fixture-private-provider-text",
+      statusCode: 400,
+      generationId: "gen_01PUBLICFIXTURE",
+    });
+    const { error } = await rejectedAttempt([rejection]);
+    const revived = (await roundTrip(error)) as Error;
+    expect(revived.message).toBe(
+      "A provider request failed before complete usage was available (HTTP 400, invalid_request_error, generation gen_01PUBLICFIXTURE).",
+    );
+    expect(revived.message).not.toContain("fixture-private");
+    expect(revived.cause).toEqual(expect.objectContaining({ statusCode: 400, attempts: [null] }));
+  });
+
+  it("keeps the plain status message for a rejection that carries no Gateway detail", async () => {
+    const { error } = await rejectedAttempt([apiError(undefined, 400)]);
+    expect(((await roundTrip(error)) as Error).message).toBe(
+      "A provider request failed before complete usage was available (HTTP 400).",
+    );
+  });
 
   it.each([408, 500])("keeps the modelled charge for an unreadable HTTP %i rejection", async (status) => {
     const { error } = await rejectedAttempt([apiError(undefined, status)]);

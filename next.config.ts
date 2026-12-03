@@ -10,7 +10,7 @@ import { createMDX } from "fumadocs-mdx/next";
 import { withWorkflow } from "workflow/next";
 
 import { env } from "@/env";
-import { frameAncestorsPolicy } from "@/core/config/environment";
+import { frameAncestorsPolicy, fullyQualifiedHostAliases } from "@/core/config/environment";
 import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/config/public-form-frame";
 import { permanentAliasRedirects, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
 import { recordFileParserPackages } from "@/features/record-file-index/record-file-parser-packages";
@@ -120,6 +120,7 @@ const nextConfig: NextConfig = {
     turbopackSourceMaps: false,
     serverActions: {
       bodySizeLimit: "25mb",
+      allowedOrigins: fullyQualifiedHostAliases(env.AUTH_ALLOWED_HOSTS),
     },
     // Credential-scoped file content requests bypass body cloning; ordinary request buffering stays bounded.
     proxyClientMaxBodySize: 26 * 1024 * 1024,
