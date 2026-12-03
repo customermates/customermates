@@ -1,4 +1,4 @@
-import { act, createElement } from "react";
+import { act, createElement, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -153,6 +153,27 @@ describe("ProtectedLayout account-state boundary", () => {
     await renderLayout();
     expect(state.closeAllModals).toHaveBeenCalledTimes(2);
   });
+  it("closes the previous page's modals before the new page opens its own, so a deep link's editor stays open", async () => {
+    const events: string[] = [];
+    state.closeAllModals.mockImplementation(() => events.push("close"));
+    function Page() {
+      useEffect(() => {
+        events.push("open");
+      }, []);
+      return "configure-page";
+    }
+    state.protectedEnhancementsAllowed = true;
+    state.pathname = "/records/deals";
+    await renderLayout();
+    state.pathname = "/configure";
+    await act(async () => {
+      root.render(createElement(ProtectedLayout, null, createElement(Page)));
+      await Promise.resolve();
+    });
+
+    expect(events).toEqual(["close", "open"]);
+  });
+
   it("mounts only recovery-safe infrastructure without assistant store access when restricted", async () => {
     state.agentChatEnabled = true;
     state.agentConfigEnabled = true;
