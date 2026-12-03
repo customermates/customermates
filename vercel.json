@@ -49,5 +49,6 @@
     }
   ],
   "ignoreCommand": "node scripts/vercel-ignore-build.mjs",
+  "installCommand": "rm -rf node_modules/@ai-sdk/workflow node_modules/exceljs && yarn install --check-files",
   "regions": ["fra1"]
 }
