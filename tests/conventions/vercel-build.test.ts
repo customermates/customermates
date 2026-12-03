@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -111,6 +111,24 @@ describe("Vercel build safety", () => {
     expect(packageJson.scripts["vercel-preview-build"]).toBeUndefined();
     expect(vercelJson.buildCommand).toBe("yarn vercel-build");
     expect(vercelJson.git?.deploymentEnabled).toBe(true);
+  });
+
+  it("reinstalls every patched package from the registry, so a changed patch never meets an already patched build cache", () => {
+    const vercelJson = JSON.parse(readFileSync(join(REPO_ROOT, "vercel.json"), "utf8"));
+    const patched = readdirSync(join(REPO_ROOT, "patches"))
+      .filter((file) => file.endsWith(".patch"))
+      .map((file) => {
+        const parts = file.replace(/\.patch$/, "").split("+");
+        parts.pop();
+        return parts.join("/");
+      });
+    const [removal, install] = String(vercelJson.installCommand).split(" && ");
+    const removed = (removal ?? "").split(" ");
+
+    expect(patched.length).toBeGreaterThan(0);
+    expect(install).toBe("yarn install --check-files");
+    expect(removed.slice(0, 2)).toEqual(["rm", "-rf"]);
+    expect(removed.slice(2).sort()).toEqual(patched.map((name) => `node_modules/${name}`).sort());
   });
 
   it("pins functions to the region that holds workflow run state", () => {
