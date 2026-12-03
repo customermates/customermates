@@ -68,12 +68,12 @@ Prix vérifiés le 8 octobre 2026 sur la [page de tarifs de n8n](https://n8n.io/
 
 Deux différences changent ce qu’un débutant peut faire :
 
-- **Nœuds communautaires.** n8n Cloud n’installe que des nœuds communautaires vérifiés. Les nœuds non vérifiés exigent une instance auto-hébergée, d’après la [documentation de n8n sur les nœuds communautaires](https://docs.n8n.io/integrations/community-nodes/installation/).
+- **Nœuds communautaires.** n8n Cloud n’installe que des nœuds communautaires vérifiés. Les nœuds non vérifiés exigent une instance auto-hébergée, d’après la [documentation de n8n sur les nœuds communautaires](https://docs.n8n.io/integrations/community-nodes/installation-and-management).
 - **Licence.** L’édition Community est publiée sous la [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), qui autorise l’usage « pour vos propres besoins professionnels internes ou à des fins non commerciales ou personnelles ». L’automatisation de votre propre entreprise est couverte. La revente de n8n comme service hébergé ne l’est pas.
 
 **Choisissez Cloud** si vous voulez démarrer aujourd’hui et que personne dans l’équipe ne veut exploiter un serveur. **Auto-hébergez** si vous avez besoin de nœuds communautaires non vérifiés, si vous voulez les données sur votre propre infrastructure ou si vous prévoyez assez d’exécutions pour que les plafonds coûtent plus cher qu’un petit serveur.
 
-Pour essayer l’édition Community en local, Docker est la voie la plus courte. Voici une version minimale de la commande du [guide Docker de n8n](https://docs.n8n.io/hosting/installation/docker/) :
+Pour essayer l’édition Community en local, Docker est la voie la plus courte. Voici une version minimale de la commande du [guide Docker de n8n](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker) :
 
 ```bash
 docker volume create n8n_data
@@ -118,7 +118,7 @@ Le workflow reçoit une charge JSON, comme l’enverrait un formulaire de site w
 
 ### URL de test ou URL de production ?
 
-Confondre les deux URL est une cause fréquente des questions « mon webhook ne fonctionne pas ». La [documentation du nœud Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) de n8n distingue les deux :
+Confondre les deux URL est une cause fréquente des questions « mon webhook ne fonctionne pas ». La [documentation du nœud Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook) de n8n distingue les deux :
 
 | | URL de test | URL de production |
 |---|---|---|
@@ -132,7 +132,7 @@ Si un appel à l’URL de production renvoie une erreur, vérifiez d’abord que
 
 Un workflow publié ne prévient personne en cas d’échec tant que vous n’indiquez pas à n8n où signaler les échecs. Deux réglages couvrent la plupart des cas.
 
-1. **Un workflow d’erreur.** Créez un workflow distinct qui commence par le nœud **Error Trigger** et vous envoie un e-mail avec le nom du workflow en échec et le message d’erreur. Ouvrez ensuite le workflow d’origine, allez dans **Options > Settings** et choisissez-le sous **Error workflow**. La [documentation sur la gestion des erreurs](https://docs.n8n.io/flow-logic/error-handling/) liste les données que reçoit l’Error Trigger.
+1. **Un workflow d’erreur.** Créez un workflow distinct qui commence par le nœud **Error Trigger** et vous envoie un e-mail avec le nom du workflow en échec et le message d’erreur. Ouvrez ensuite le workflow d’origine, allez dans **Options > Settings** et choisissez-le sous **Error workflow**. La [documentation sur la gestion des erreurs](https://docs.n8n.io/build/flow-logic/handle-errors-gracefully) liste les données que reçoit l’Error Trigger.
 2. **Paramètres des nœuds.** Chaque nœud a un onglet de paramètres. Pour les appels à des API externes, activez **Retry On Fail**. Pour les étapes qui peuvent échouer sans conséquence, comme une étape de journalisation, réglez **On Error** sur **Continue** pour que le reste de l’exécution aille à son terme.
 
 Nommez les choses au passage. « Demande : formulaire du site vers le CRM » dans un e-mail d’erreur vous dit où regarder. « My workflow 3 » non.
@@ -218,6 +218,6 @@ Tout ce qui suit le schéma « quand ceci arrive, faire cela » entre des syst
 </FaqItem>
 
 <FaqItem question="Où poursuivre après ce tutoriel ?">
-Le propre [tutoriel du premier workflow](https://docs.n8n.io/try-it-out/tutorial-first-workflow/) de n8n construit un workflow planifié avec un nœud If et des credentials. L’[n8n Academy](https://learn.n8n.io/) propose les cours Essentials, Integrations et In Practice. Pour les workflows CRM, la [page n8n de Customermates](/n8n-crm) montre comment le CRM et n8n se connectent.
+Le propre [tutoriel du premier workflow](https://docs.n8n.io/build-your-first-workflow) de n8n construit un workflow planifié avec un nœud If et des credentials. L’[n8n Academy](https://learn.n8n.io/) propose les cours Essentials, Integrations et In Practice. Pour les workflows CRM, la [page n8n de Customermates](/n8n-crm) montre comment le CRM et n8n se connectent.
 </FaqItem>
 </Faq>

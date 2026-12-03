@@ -72,12 +72,12 @@ Ceny sprawdzone 8 października 2026 na [stronie z cennikiem n8n](https://n8n.io
 
 Dwie różnice zmieniają to, co może zrobić początkujący:
 
-- **Węzły społeczności.** n8n Cloud instaluje tylko zweryfikowane węzły społeczności. Niezweryfikowane wymagają własnej instancji, według [dokumentacji n8n o węzłach społeczności](https://docs.n8n.io/integrations/community-nodes/installation/).
+- **Węzły społeczności.** n8n Cloud instaluje tylko zweryfikowane węzły społeczności. Niezweryfikowane wymagają własnej instancji, według [dokumentacji n8n o węzłach społeczności](https://docs.n8n.io/integrations/community-nodes/installation-and-management).
 - **Licencja.** Community Edition jest publikowana na [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), która pozwala na użycie „do własnych wewnętrznych celów biznesowych albo do użytku niekomercyjnego lub osobistego”. Automatyzacja własnej firmy jest objęta licencją. Odsprzedawanie n8n jako usługi hostowanej już nie.
 
 **Wybierz Cloud**, jeśli chcesz zacząć dziś i nikt w zespole nie chce utrzymywać serwera. **Postaw własną instancję**, jeśli potrzebujesz niezweryfikowanych węzłów społeczności, chcesz mieć dane na własnej infrastrukturze albo spodziewasz się tylu uruchomień, że limity wykonań kosztowałyby więcej niż mały serwer.
 
-Żeby wypróbować Community Edition lokalnie, najkrócej jest użyć Dockera. To minimalna wersja polecenia z [przewodnika n8n po Dockerze](https://docs.n8n.io/hosting/installation/docker/):
+Żeby wypróbować Community Edition lokalnie, najkrócej jest użyć Dockera. To minimalna wersja polecenia z [przewodnika n8n po Dockerze](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker):
 
 ```bash
 docker volume create n8n_data
@@ -122,7 +122,7 @@ Workflow odbiera ładunek JSON, taki jak wysłałby formularz ze strony, sprawdz
 
 ### Webhook n8n: adres testowy czy produkcyjny?
 
-Pomylenie tych dwóch adresów to częsta przyczyna pytań w stylu „mój n8n webhook nie działa”. [Dokumentacja węzła Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/) w n8n je rozróżnia:
+Pomylenie tych dwóch adresów to częsta przyczyna pytań w stylu „mój n8n webhook nie działa”. [Dokumentacja węzła Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook) w n8n je rozróżnia:
 
 | | Adres testowy | Adres produkcyjny |
 |---|---|---|
@@ -136,7 +136,7 @@ Jeśli wywołanie adresu produkcyjnego zwraca błąd, sprawdź najpierw, czy wor
 
 Opublikowany workflow nikogo nie powiadomi o porażce, dopóki nie powiesz n8n, gdzie zgłaszać błędy. Większość przypadków pokrywają dwa ustawienia.
 
-1. **Workflow błędów.** Utwórz osobny workflow, który zaczyna się od węzła **Error Trigger** i wysyła Ci e-mail z nazwą workflow, który zawiódł, i komunikatem błędu. Potem otwórz oryginalny workflow, przejdź do **Options > Settings** i wybierz go w polu **Error workflow**. [Dokumentacja obsługi błędów](https://docs.n8n.io/flow-logic/error-handling/) wymienia dane, które odbiera Error Trigger.
+1. **Workflow błędów.** Utwórz osobny workflow, który zaczyna się od węzła **Error Trigger** i wysyła Ci e-mail z nazwą workflow, który zawiódł, i komunikatem błędu. Potem otwórz oryginalny workflow, przejdź do **Options > Settings** i wybierz go w polu **Error workflow**. [Dokumentacja obsługi błędów](https://docs.n8n.io/build/flow-logic/handle-errors-gracefully) wymienia dane, które odbiera Error Trigger.
 2. **Ustawienia węzłów.** Każdy węzeł ma kartę ustawień. Przy wywołaniach zewnętrznych API włącz **Retry On Fail**. Dla kroków, które mogą się nie udać bez szkody, jak krok zapisujący log, ustaw **On Error** na **Continue**, żeby reszta uruchomienia i tak się zakończyła.
 
 Przy okazji nadawaj rzeczom nazwy. „Zapytanie: formularz ze strony do CRM” w e-mailu o błędzie mówi, gdzie szukać. „My workflow 3” nie mówi.
@@ -256,6 +256,6 @@ Wszystko, co działa według schematu „gdy to się stanie, zrób tamto” mię
 </FaqItem>
 
 <FaqItem question="Gdzie mogę kontynuować po tym poradniku?">
-[Własny poradnik n8n o pierwszym workflow](https://docs.n8n.io/try-it-out/tutorial-first-workflow/) buduje workflow z harmonogramem, węzłem If i poświadczeniami. [n8n Academy](https://learn.n8n.io/) oferuje kursy Essentials, Integrations i In Practice. Dla workflow z CRM [strona Customermates o n8n](/n8n-crm) pokazuje, jak łączą się CRM i n8n.
+[Własny poradnik n8n o pierwszym workflow](https://docs.n8n.io/build-your-first-workflow) buduje workflow z harmonogramem, węzłem If i poświadczeniami. [n8n Academy](https://learn.n8n.io/) oferuje kursy Essentials, Integrations i In Practice. Dla workflow z CRM [strona Customermates o n8n](/n8n-crm) pokazuje, jak łączą się CRM i n8n.
 </FaqItem>
 </Faq>
