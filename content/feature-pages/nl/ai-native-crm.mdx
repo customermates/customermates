@@ -1,0 +1,95 @@
+---
+title: "AI-native CRM: gebouwd zodat je agents erin werken"
+description: "Een AI-native CRM waarin je eigen AI werkt: Claude, ChatGPT of de ingebouwde assistent lezen en wijzigen records via MCP. [[commercial.trial.days]] dagen proef, geen creditcard."
+featureName: AI-native CRM
+
+relatedHrefs:
+  - /features/claude-crm
+  - /features/knowledge-base
+  - /docs/mcp
+  - /docs/app-assistant
+
+sections:
+  visual:
+    kind: os
+  steps:
+    title: "Van aanmelden tot een agent aan het werk"
+    items:
+      - title: "Start de proefperiode"
+        description: "Meld je aan en geef aan hoeveel mensen de werkruimte gaan gebruiken. De proefperiode duurt [[commercial.trial.days]] dagen op Pro en heeft geen creditcard nodig."
+      - title: "Kies je agent"
+        description: "Chat in de app met de ingebouwde assistent Mate, of voeg Customermates toe aan Claude, ChatGPT of een andere MCP-client met het serveradres https://customermates.com/api/v1/mcp."
+      - title: "Laat hem je CRM opbouwen en bijhouden"
+        description: "Beschrijf wat je verkoopt en hoe je opvolgt. De agent stelt lijsten, velden en een pipeline voor, maakt ze aan zodra je akkoord gaat en leest en werkt daarna de records voor je bij."
+
+hero:
+  title: "Het AI-native CRM waarin je agents werken"
+  description: "Customermates is zo gebouwd dat een AI het CRM-werk kan doen: een klant opzoeken, het laatste gesprek lezen, de deal bijwerken, de volgende taak aanmaken en het antwoord opstellen, met de rechten van de persoon die hem heeft gekoppeld."
+  buttonLeftText: "Start je proefperiode van [[commercial.trial.days]] dagen"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Lees de MCP-gids
+  buttonRightHref: /docs/mcp
+  hint: "✓ Geen creditcard nodig ✓ Werkt met Claude, ChatGPT en andere MCP-clients"
+
+cta:
+  action: "Geef je agent een CRM om in te werken"
+  description: "Start de proefperiode, koppel je AI of open Mate, en laat de werkruimte inrichten. Je keurt het plan goed voordat er iets wordt aangemaakt."
+  buttonLeftText: "Start je proefperiode van [[commercial.trial.days]] dagen"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Lees de MCP-gids
+  buttonRightHref: /docs/mcp
+  hint: "✓ Geen creditcard nodig ✓ Eerste [[commercial.trial.days]] dagen gratis"
+---
+
+Een AI-native CRM is een CRM dat een AI-agent zelf kan bedienen, geen klassiek CRM met een chatvenster erbovenop. In Customermates is elke lijst, elk veld, elke weergave, regel en elk gesprek bereikbaar via één toolinterface. Een agent leest en wijzigt dus dezelfde werkruimte die je team in de browser opent, met dezelfde rollen en rechten.
+
+## Wat een CRM AI-native maakt
+
+De meeste gidsen over dit onderwerp noemen dezelfde vier toetsen. Zo beantwoordt Customermates elk ervan (gecontroleerd in het product op 4 december 2026):
+
+| Toets | Wat het betekent | In Customermates |
+| --- | --- | --- |
+| Toegang voor agents | Een agent kan gegevens lezen en schrijven, niet alleen samenvatten | Een [MCP-server](/docs/mcp) met tools voor records, lijsten, weergaven, bestanden, de kennisbank, de inbox en routines |
+| Een datamodel dat de agent vormgeeft | De agent past lijsten en velden aan je bedrijf aan | Lijsten, velden, relaties en berekeningen zijn configuratie die de agent kan voorstellen en toepassen |
+| Context buiten de records | Antwoorden houden rekening met hoe je bedrijf werkt | Een [kennisbank](/features/knowledge-base) die de agent doorzoekt, plus de e-mail- en chatgesprekken die aan elk record hangen |
+| Controle | Mensen bepalen wat de agent mag | Rollen en rechten per lijst; de ingebouwde assistent vraagt het eerst bij verwijderen, importeren en toegangswijzigingen |
+
+## Een voorbeeld: één klant, drie verzoeken
+
+Neem een voorbeeldwerkruimte van een klein bureau, met Claude gekoppeld en de klant "Novak Studio" vastgelegd. Drie verzoeken laten het principe zien:
+
+1. **"Wat vroeg Novak Studio vorige week, en wat hebben we beloofd?"** Claude vindt de organisatie, leest het gekoppelde e-mailgesprek en de notities bij de deal, en raadpleegt de kennisbankpagina over de retainervoorwaarden van het bureau voordat het antwoordt.
+2. **"Zet hun deal op Offerte verstuurd en plan een opvolging voor donderdag."** Claude wijzigt de fase en zet de datum in het opvolgveld van de deal, als de werkruimte er een heeft. Een lid zonder recht om deals te wijzigen krijgt een weigering in plaats van een wijziging.
+3. **"Schrijf een antwoord met de aangepaste scope."** Claude slaat een concept op in het gesprek. Je opent de inbox, leest het, past het zo nodig aan en verstuurt het zelf.
+
+Dezelfde drie verzoeken werken in Mate, de assistent die in de app is ingebouwd, en in ChatGPT of elke andere client die MCP spreekt.
+
+## Jouw AI of de onze
+
+- **Je eigen AI-client.** Claude, ChatGPT, Cursor, Gemini en andere MCP-clients koppelen met het adres van je werkruimte. Ze gebruiken je eigen AI-aanbieder voor de modelaanroepen, handelen als de persoon die ze heeft gekoppeld en werken op elk abonnement, ook bij zelf hosten. De instructies per client staan in de [gids voor de connector](/docs/connect-custom-connector); de pagina speciaal voor Claude is [CRM voor Claude](/features/claude-crm).
+- **Mate, de ingebouwde assistent.** Mate draait in Customermates Cloud op de betaalde abonnementen en tijdens de proefperiode. Mate wijst je de weg in de app, werkt met veel records tegelijk en voert [routines](/docs/app-routines) volgens schema uit.
+
+## Wat de agent wel en niet doet
+
+**Wel:** records en koppelingen aanmaken en bijwerken, de kennisbank doorzoeken, lijsten en velden inrichten binnen jouw rechten, de inbox sorteren en concepten opslaan zodra een mailbox of LinkedIn gekoppeld is.
+
+**Niet:** rollen omzeilen, lijsten zien die de gekoppelde persoon niet mag zien, of op de achtergrond werken terwijl je AI-client gesloten is. In Mate wachten verwijderingen, imports, toegangswijzigingen en acties die de werkruimte verlaten elke keer op jouw goedkeuring ([wat eerst vraagt](/docs/app-assistant#what-runs-immediately-and-what-asks-first)). Een e-mail of chatbericht versturen hoort daar niet bij, dus vraag om een concept als de tekst nagekeken moet worden. Externe clients krijgen de instructie om te bevestigen voordat ze iets verwijderen of versturen; of ze dat doen, hangt af van de toolrechten die je in die client instelt.
+
+## Wat het kost
+
+De proefperiode duurt [[commercial.trial.days]] dagen op Pro, zonder creditcard. Betaalde abonnementen beginnen bij [[commercial.price.starter.monthly]] per gebruiker per maand, met Mate en MCP-toegang; de inbox voor e-mail en LinkedIn zit in Pro voor [[commercial.price.pro.monthly]]. Het Free-abonnement houdt MCP-toegang voor [[commercial.limit.free.maxMembers]] persoon en [[commercial.limit.free.maxRecords]] records, zonder Mate. Je eigen AI-client rekent zijn gebruik af via je abonnement bij die aanbieder.
+
+<Faq>
+<FaqItem question="Wat is een AI-native CRM?">
+Een CRM dat zo is ontworpen dat een AI-agent de gegevens, de structuur en de gesprekken direct kan lezen en wijzigen, met dezelfde rechten als een mens. In een CRM waar AI later aan is toegevoegd, blijft de AI meestal beperkt tot samenvattingen of suggesties in de eigen interface.
+</FaqItem>
+<FaqItem question="Kan ik Claude of ChatGPT gebruiken in plaats van een ingebouwde assistent?">
+Ja. Customermates draait een MCP-server, dus Claude, ChatGPT en andere MCP-clients koppelen met je werkruimte en werken met je lijsten en records. De ingebouwde assistent Mate is optioneel.
+</FaqItem>
+<FaqItem question="Verstuurt de AI zelf berichten?">
+Mate kan een e-mail of chatbericht versturen als je erom vraagt, zonder aparte goedkeuringsstap. Wil je de tekst eerst nakijken, vraag dan om een concept en verstuur het vanuit de inbox. Verwijderingen, imports en toegangswijzigingen vragen in Mate altijd eerst.
+</FaqItem>
+<FaqItem question="Kan ik een AI-native CRM zelf hosten?">
+De Community Edition van Customermates kun je zelf hosten en bevat de MCP-server, dus je eigen AI-client werkt ermee. Mate en de inbox horen bij Customermates Cloud.
+</FaqItem>
+</Faq>

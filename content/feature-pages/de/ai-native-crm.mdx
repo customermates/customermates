@@ -1,0 +1,95 @@
+---
+title: "KI-CRM, gebaut für KI-Agenten: AI-native CRM"
+description: "Ein KI-CRM, in dem Ihre eigene KI arbeitet: Claude, ChatGPT oder der eingebaute Assistent pflegen Datensätze per MCP. [[commercial.trial.days]] Tage testen, ohne Karte."
+featureName: KI-natives CRM
+
+relatedHrefs:
+  - /features/claude-crm
+  - /features/knowledge-base
+  - /docs/mcp
+  - /docs/app-assistant
+
+sections:
+  visual:
+    kind: os
+  steps:
+    title: "Von der Registrierung zum arbeitenden Agenten"
+    items:
+      - title: "Testphase starten"
+        description: "Registrieren Sie sich und geben Sie an, wie viele Personen den Workspace nutzen werden. Die Testphase läuft [[commercial.trial.days]] Tage im Tarif Pro und braucht keine Kreditkarte."
+      - title: "Agenten wählen"
+        description: "Chatten Sie in der App mit dem eingebauten Assistenten Mate, oder fügen Sie Customermates in Claude, ChatGPT oder einem anderen MCP-Client mit der Serveradresse https://customermates.com/api/v1/mcp hinzu."
+      - title: "CRM aufbauen und pflegen lassen"
+        description: "Beschreiben Sie, was Sie verkaufen und wie Sie nachfassen. Der Agent schlägt Listen, Felder und eine Pipeline vor, legt sie an, sobald Sie zustimmen, und pflegt danach die Datensätze für Sie."
+
+hero:
+  title: "Das KI-CRM, in dem Ihre Agenten arbeiten"
+  description: "Customermates ist so gebaut, dass eine KI die CRM-Arbeit übernehmen kann: Kunden nachschlagen, das letzte Gespräch lesen, den Deal aktualisieren, die nächste Aufgabe anlegen und die Antwort entwerfen, mit den Rechten der Person, die sie verbunden hat."
+  buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Zur MCP-Anleitung
+  buttonRightHref: /docs/mcp
+  hint: "✓ Keine Kreditkarte benötigt ✓ Funktioniert mit Claude, ChatGPT und anderen MCP-Clients"
+
+cta:
+  action: "Geben Sie Ihrem Agenten ein CRM, in dem er arbeiten kann"
+  description: "Starten Sie die Testphase, verbinden Sie Ihre KI oder öffnen Sie Mate, und lassen Sie den Workspace einrichten. Sie stimmen dem Plan zu, bevor etwas angelegt wird."
+  buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Zur MCP-Anleitung
+  buttonRightHref: /docs/mcp
+  hint: "✓ Keine Kreditkarte benötigt ✓ Die ersten [[commercial.trial.days]] Tage kostenlos"
+---
+
+Ein KI-CRM im eigentlichen Sinn ist ein CRM, das ein KI-Agent selbst bedienen kann, nicht ein klassisches CRM mit einem nachträglich eingebauten Chatfenster. In Customermates sind alle Listen, Felder, Ansichten, Regeln und Gespräche über eine einzige Werkzeugschnittstelle erreichbar. Ein Agent liest und ändert also denselben Workspace, den Ihr Team im Browser öffnet, mit denselben Rollen und Rechten.
+
+## Woran Sie ein KI-natives CRM erkennen
+
+Die meisten Ratgeber zum Thema nennen dieselben vier Prüfpunkte. So beantwortet Customermates jeden davon (geprüft am Produkt am 4. Dezember 2026):
+
+| Prüfpunkt | Was er bedeutet | In Customermates |
+| --- | --- | --- |
+| Zugriff für Agenten | Ein Agent kann Daten lesen und schreiben, nicht nur zusammenfassen | Ein [MCP-Server](/docs/mcp) mit Werkzeugen für Datensätze, Listen, Ansichten, Dateien, die Wissensdatenbank, das Postfach und Routinen |
+| Ein Datenmodell, das der Agent formt | Der Agent passt Listen und Felder an Ihr Geschäft an | Listen, Felder, Verknüpfungen und Berechnungen sind Konfiguration, die der Agent vorschlagen und anwenden kann |
+| Kontext über die Datensätze hinaus | Antworten berücksichtigen, wie Ihr Unternehmen arbeitet | Eine [Wissensdatenbank](/features/knowledge-base), die der Agent durchsucht, dazu E-Mail- und Chatverläufe an jedem Datensatz |
+| Kontrolle | Menschen entscheiden, was der Agent darf | Rollen und Rechte pro Liste; der eingebaute Assistent fragt vor Löschungen, Importen und Rechteänderungen |
+
+## Ein Beispiel: ein Kunde, drei Anfragen
+
+Nehmen wir einen Beispiel-Workspace einer kleinen Agentur, in dem Claude verbunden ist und der Kunde „Novak Studio“ angelegt ist. Drei Anfragen zeigen das Prinzip:
+
+1. **„Was wollte Novak Studio letzte Woche, und was haben wir zugesagt?“** Claude findet die Organisation, liest den verknüpften E-Mail-Verlauf und die Notizen zum Deal und prüft die Seite der Wissensdatenbank zu den Retainer-Konditionen der Agentur, bevor es antwortet.
+2. **„Setz ihren Deal auf Angebot verschickt und leg eine Wiedervorlage für Donnerstag an.“** Claude ändert die Phase und trägt das Datum in das Wiedervorlage-Feld des Deals ein, sofern der Workspace eines hat. Wer keine Rechte zum Ändern von Deals hat, bekommt eine Ablehnung statt einer Änderung.
+3. **„Entwirf eine Antwort mit dem überarbeiteten Umfang.“** Claude speichert einen Entwurf im Verlauf. Sie öffnen das Postfach, lesen ihn, passen ihn bei Bedarf an und senden ihn selbst.
+
+Dieselben drei Anfragen funktionieren mit Mate, dem in die App eingebauten Assistenten, und mit ChatGPT oder jedem anderen Client, der MCP spricht.
+
+## Ihre KI oder unsere
+
+- **Ihr eigener KI-Client.** Claude, ChatGPT, Cursor, Gemini und andere MCP-Clients verbinden sich mit der Adresse Ihres Workspace. Sie nutzen Ihren eigenen KI-Anbieter für die Modellaufrufe, handeln als die Person, die sie verbunden hat, und funktionieren in jedem Tarif, auch selbst gehostet. Die Einrichtung pro Client steht in der [Konnektor-Anleitung](/docs/connect-custom-connector); die Seite speziell für Claude ist [CRM für Claude](/features/claude-crm).
+- **Mate, der eingebaute Assistent.** Mate läuft in Customermates Cloud in den bezahlten Tarifen und während der Testphase. Mate führt Sie durch die App, wertet viele Datensätze auf einmal aus und führt [Routinen](/docs/app-routines) nach Zeitplan aus.
+
+## Was der Agent tut und was nicht
+
+**Er tut:** Datensätze und Verknüpfungen anlegen und ändern, die Wissensdatenbank durchsuchen, Listen und Felder im Rahmen Ihrer Rechte einrichten, das Postfach sortieren und Entwürfe speichern, sobald ein Postfach oder LinkedIn verbunden ist.
+
+**Er tut nicht:** Rollen umgehen, Listen sehen, die die verbundene Person nicht sehen darf, oder im Hintergrund arbeiten, während Ihr KI-Client geschlossen ist. In Mate halten Löschungen, Importe, Rechteänderungen und Aktionen, die den Workspace verlassen, jedes Mal für Ihre Freigabe an ([was zuerst fragt](/docs/app-assistant#what-runs-immediately-and-what-asks-first)). Das Senden einer E-Mail oder Chatnachricht gehört nicht dazu; lassen Sie sich einen Entwurf geben, wenn Sie den Wortlaut prüfen wollen. Externe Clients bekommen die Anweisung, vor dem Löschen oder Senden nachzufragen; ob sie das tun, hängt von den Werkzeugrechten ab, die Sie im jeweiligen Client einstellen.
+
+## Was es kostet
+
+Die Testphase läuft [[commercial.trial.days]] Tage im Tarif Pro und braucht keine Kreditkarte. Bezahlte Tarife beginnen bei [[commercial.price.starter.monthly]] pro Person und Monat, mit Mate und MCP-Zugang; das Postfach für E-Mail und LinkedIn gehört zu Pro für [[commercial.price.pro.monthly]]. Der Tarif Free behält den MCP-Zugang für [[commercial.limit.free.maxMembers]] Person und [[commercial.limit.free.maxRecords]] Datensätze, ohne Mate. Ihr eigener KI-Client rechnet seine Nutzung über Ihren Tarif bei diesem Anbieter ab.
+
+<Faq>
+<FaqItem question="Was ist ein KI-natives CRM?">
+Ein CRM, das so gebaut ist, dass ein KI-Agent seine Daten, seine Struktur und seine Gespräche direkt lesen und ändern kann, mit denselben Rechten wie ein Mensch. Bei einem CRM mit nachträglich ergänzten KI-Funktionen bleibt die KI meist auf Zusammenfassungen oder Vorschläge in der eigenen Oberfläche beschränkt.
+</FaqItem>
+<FaqItem question="Kann ich Claude oder ChatGPT statt eines eingebauten Assistenten nutzen?">
+Ja. Customermates betreibt einen MCP-Server, über den sich Claude, ChatGPT und andere MCP-Clients mit Ihrem Workspace verbinden und mit Ihren Listen und Datensätzen arbeiten. Der eingebaute Assistent Mate ist optional.
+</FaqItem>
+<FaqItem question="Verschickt die KI Nachrichten selbstständig?">
+Mate kann eine E-Mail oder Chatnachricht senden, wenn Sie darum bitten, ohne eigenen Freigabeschritt. Wenn Sie den Wortlaut vorher prüfen wollen, lassen Sie einen Entwurf speichern und senden ihn aus dem Postfach. Löschungen, Importe und Rechteänderungen fragen in Mate immer zuerst.
+</FaqItem>
+<FaqItem question="Kann ich ein KI-CRM selbst hosten?">
+Die Community Edition von Customermates lässt sich selbst hosten und enthält den MCP-Server, sodass Ihr eigener KI-Client damit arbeitet. Mate und das Postfach gehören zu Customermates Cloud.
+</FaqItem>
+</Faq>

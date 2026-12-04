@@ -1,0 +1,95 @@
+---
+title: "AI-Native CRM: Built for Agents to Work In"
+description: "An AI-native CRM your own AI works in: Claude, ChatGPT or the built-in assistant read and update records through MCP. [[commercial.trial.days]]-day trial, no card."
+featureName: AI-native CRM
+
+relatedHrefs:
+  - /features/claude-crm
+  - /features/knowledge-base
+  - /docs/mcp
+  - /docs/app-assistant
+
+sections:
+  visual:
+    kind: os
+  steps:
+    title: "From sign-up to an agent at work"
+    items:
+      - title: "Start the trial"
+        description: "Sign up and say how many people will use the workspace. The trial runs [[commercial.trial.days]] days on the Pro plan and needs no card."
+      - title: "Pick your agent"
+        description: "Chat with the built-in assistant Mate in the app, or add Customermates to Claude, ChatGPT or another MCP client with the server address https://customermates.com/api/v1/mcp."
+      - title: "Let it build and run your CRM"
+        description: "Describe what you sell and how you follow up. The agent proposes lists, fields and a pipeline, builds them once you agree, and from then on reads and updates the records for you."
+
+hero:
+  title: "The AI-native CRM your agents work in"
+  description: "Customermates is built so an AI can do the CRM work: look up a client, read the last conversation, update the deal, write the next task and draft the reply, with the permissions of the person who connected it."
+  buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Read the MCP guide
+  buttonRightHref: /docs/mcp
+  hint: "✓ No credit card required ✓ Works with Claude, ChatGPT and other MCP clients"
+
+cta:
+  action: "Give your agent a CRM to work in"
+  description: "Start the trial, connect your AI or open Mate, and let it set up the workspace. You agree to the plan before it builds anything."
+  buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Read the MCP guide
+  buttonRightHref: /docs/mcp
+  hint: "✓ No credit card required ✓ First [[commercial.trial.days]] days free"
+---
+
+An AI-native CRM is one an AI agent can operate itself, not a classic CRM with a chat window added on top. In Customermates every list, field, view, rule and conversation is reachable through one tool interface, so an agent reads and changes the same workspace your team opens in the browser, under the same roles and permissions.
+
+## What makes a CRM AI-native
+
+Most guides on the first page of Google name the same four tests. This is how Customermates answers each one (checked against the product on 4 December 2026):
+
+| Test | What it means | In Customermates |
+| --- | --- | --- |
+| Agent access | An agent can read and write the data, not only summarise it | An [MCP server](/docs/mcp) with tools for records, lists, views, files, the Knowledge Base, the inbox and routines |
+| A data model the agent can shape | The agent adapts lists and fields to the business | Lists, fields, relationships and calculations are configuration the agent can propose and apply |
+| Context beyond records | Answers draw on how the company works | A [Knowledge Base](/features/knowledge-base) the agent searches, plus email and chat threads linked to each record |
+| Control | People decide what the agent may do | Roles and permissions per list; the built-in assistant asks before deletions, imports and access changes |
+
+## A worked setup: one client, three requests
+
+Take an example workspace of a small agency, with Claude connected and the client "Novak Studio" on file. Three requests show the pattern:
+
+1. **"What did Novak Studio ask for last week, and what did we promise?"** Claude finds the organization, reads the linked email thread and the deal notes, and checks the Knowledge Base page on the agency's retainer terms before it answers.
+2. **"Move their deal to Proposal sent and set a follow-up for Thursday."** Claude updates the stage and writes the date into the deal's follow-up field, if the workspace has one. A member without permission to change deals gets a refusal instead of a change.
+3. **"Draft a reply with the revised scope."** Claude saves a draft on the thread. You open the inbox, read it, edit if needed and send it yourself.
+
+The same three requests work in Mate, the assistant built into the app, and in ChatGPT or any other client that speaks MCP.
+
+## Your AI, or ours
+
+- **Your own AI client.** Claude, ChatGPT, Cursor, Gemini and other MCP clients connect with the address of your workspace. They use your own AI provider for model calls, act as the person who connected them, and work on every plan, including self-hosted installs. Setup per client is in the [connector guide](/docs/connect-custom-connector); the Claude-specific page is [CRM for Claude](/features/claude-crm).
+- **Mate, the built-in assistant.** Mate runs inside Customermates Cloud on paid plans and during the trial. It can show you around the app, work across many records at once and run [routines](/docs/app-routines) on a schedule.
+
+## What the agent does and does not do
+
+**It does:** create and update records and links, search the Knowledge Base, configure lists and fields within your permissions, triage the inbox and save drafts once a mailbox or LinkedIn is connected.
+
+**It does not:** work around roles, see lists the connected person may not see, or act in the background while your AI client is closed. In Mate, deletions, imports, access changes and actions that leave the workspace stop for your approval every time ([what asks first](/docs/app-assistant#what-runs-immediately-and-what-asks-first)). Sending an email or chat message is not one of them, so ask for a draft when the wording needs a review. External clients get an instruction to confirm before deleting or sending; whether they ask depends on the tool permissions you set in that client.
+
+## What it costs
+
+The trial runs [[commercial.trial.days]] days on the Pro plan without a credit card. Paid plans start at [[commercial.price.starter.monthly]] per user and month, including Mate and MCP access; the inbox for email and LinkedIn is part of Pro at [[commercial.price.pro.monthly]]. The Free plan keeps MCP access for [[commercial.limit.free.maxMembers]] person and [[commercial.limit.free.maxRecords]] records, without Mate. Your own AI client bills its usage through your plan with that provider.
+
+<Faq>
+<FaqItem question="What is an AI-native CRM?">
+A CRM designed so that an AI agent can read and change its data, structure and conversations directly, under the same permissions as a person. A CRM with AI features added later usually limits the AI to summaries or suggestions inside its own interface.
+</FaqItem>
+<FaqItem question="Can I use Claude or ChatGPT instead of a built-in assistant?">
+Yes. Customermates runs an MCP server, so Claude, ChatGPT and other MCP clients connect to your workspace and work with your lists and records. The built-in assistant Mate is optional.
+</FaqItem>
+<FaqItem question="Does the AI send messages on its own?">
+Mate can send an email or chat message when you ask it to, without a separate approval step. When you want to review the wording first, ask for a draft and send it from the inbox. Deletions, imports and access changes always ask first in Mate.
+</FaqItem>
+<FaqItem question="Can I self-host an AI-native CRM?">
+The Community Edition of Customermates can be self-hosted and includes the MCP server, so your own AI client works with it. Mate and the inbox are part of Customermates Cloud.
+</FaqItem>
+</Faq>
