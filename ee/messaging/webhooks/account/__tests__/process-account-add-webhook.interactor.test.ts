@@ -105,6 +105,47 @@ describe("ProcessAccountAddWebhookInteractor", () => {
     });
   });
 
+  it("creates this workspace's connection from a reconnect of a provider account another workspace holds", async () => {
+    const { interactor, accountRepo, backgroundTaskService } = build();
+    const state = signHostedAuthState(USER.id);
+
+    await interactor.invoke({ type: "account.add", account_id: "acc_new", state, payload: null, onlyIfMissing: true });
+
+    expect(accountRepo.createAccountUnscoped).toHaveBeenCalledWith(
+      expect.objectContaining({ companyId: USER.companyId, userId: USER.id, unipileAccountId: "acc_new" }),
+    );
+    expect(backgroundTaskService.dispatch).toHaveBeenCalledWith("backfill-connected-account", {
+      connectedAccountId: "new-row-id",
+    });
+  });
+
+  it("leaves a reconnect alone when this workspace already holds a live connection", async () => {
+    const { interactor, accountRepo, backgroundTaskService, eventService } = build({
+      findAccountForCompanyByUnipileIdUnscoped: vi.fn().mockResolvedValue({
+        id: "existing-id",
+        companyId: USER.companyId,
+        status: "ok",
+      }),
+    });
+    const state = signHostedAuthState(USER.id);
+
+    await interactor.invoke({ type: "account.add", account_id: "acc_new", state, payload: null, onlyIfMissing: true });
+
+    expect(accountRepo.createAccountUnscoped).not.toHaveBeenCalled();
+    expect(accountRepo.updateAccountUnscoped).not.toHaveBeenCalled();
+    expect(backgroundTaskService.dispatch).not.toHaveBeenCalled();
+    expect(eventService.publish).not.toHaveBeenCalled();
+  });
+
+  it("ignores a reconnect whose state does not verify", async () => {
+    const { interactor, userRepo, accountRepo } = build();
+
+    await interactor.invoke({ type: "account.add", account_id: "acc_new", state: "forged", onlyIfMissing: true });
+
+    expect(userRepo.findUserByIdOrThrowUnscoped).not.toHaveBeenCalled();
+    expect(accountRepo.createAccountUnscoped).not.toHaveBeenCalled();
+  });
+
   it("connects a provider account another workspace already holds as a new connection of this workspace", async () => {
     const { interactor, accountRepo } = build();
     const state = signHostedAuthState(USER.id);
