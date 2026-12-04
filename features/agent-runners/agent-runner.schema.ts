@@ -5,9 +5,38 @@ import { z } from "zod";
 import { zx } from "@/core/validation/validation.utils";
 import {
   AGENT_JOB_FINISH_REASONS,
+  AGENT_JOB_MAX_WALL_MS,
   AGENT_JOB_SUMMARY_MAX_CHARS,
   AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS,
 } from "@/features/agent-jobs/agent-job.schema";
+
+const MINUTE_MS = 60_000;
+
+export const AGENT_RUNNER_JOB_MINUTES = {
+  default: AGENT_JOB_MAX_WALL_MS / MINUTE_MS,
+  min: AGENT_JOB_MAX_WALL_MS / MINUTE_MS,
+  max: 120,
+  choices: [10, 20, 30, 45, 60, 90, 120],
+} as const;
+
+export function agentRunnerJobWallMs(runner: { maxJobMinutes: number }): number {
+  const minutes = Math.min(Math.max(runner.maxJobMinutes, AGENT_RUNNER_JOB_MINUTES.min), AGENT_RUNNER_JOB_MINUTES.max);
+  return minutes * MINUTE_MS;
+}
+
+export function agentRunnerQueueWaitMs(longestJobMinutes: number | undefined, queuedExpiryMs: number): number {
+  const extra = Math.max(0, (longestJobMinutes ?? AGENT_RUNNER_JOB_MINUTES.default) - AGENT_RUNNER_JOB_MINUTES.default);
+  return queuedExpiryMs + Math.min(extra, AGENT_RUNNER_JOB_MINUTES.max) * MINUTE_MS;
+}
+
+export const AgentRunnerJobMinutesSchema = z
+  .number()
+  .int()
+  .min(AGENT_RUNNER_JOB_MINUTES.min)
+  .max(AGENT_RUNNER_JOB_MINUTES.max)
+  .describe(
+    "How long one job on this runner may run, in minutes: from 10, the default, to 120. Applies to jobs the runner confirms from now on.",
+  );
 
 export const AGENT_RUNNER_CLIENT_NAMES = ["claude", "codex", "gemini"] as const;
 export type AgentRunnerClientName = (typeof AGENT_RUNNER_CLIENT_NAMES)[number];
@@ -69,6 +98,7 @@ export const AgentRunnerDtoSchema = z.object({
   name: z.string(),
   machine: z.string().nullable(),
   clients: z.array(AgentRunnerClientSchema),
+  maxJobMinutes: z.number().int(),
   lastSeenAt: z.string().nullable(),
   online: z.boolean(),
   revokedAt: z.string().nullable(),
@@ -80,8 +110,19 @@ export type AgentRunnerDto = Data<typeof AgentRunnerDtoSchema>;
 export const GetAgentRunnersResultSchema = z.object({ runners: z.array(AgentRunnerDtoSchema) });
 export type GetAgentRunnersResult = Data<typeof GetAgentRunnersResultSchema>;
 
-export const CreateAgentRunnerSchema = z.object({ name: zx.nonBlankText(AGENT_RUNNER_LIMITS.nameMaxLength) }).strict();
+export const CreateAgentRunnerSchema = z
+  .object({
+    name: zx.nonBlankText(AGENT_RUNNER_LIMITS.nameMaxLength),
+    maxJobMinutes: AgentRunnerJobMinutesSchema.optional(),
+  })
+  .strict();
 export type CreateAgentRunnerData = Data<typeof CreateAgentRunnerSchema>;
+
+export const UpdateAgentRunnerSchema = z.object({ id: z.uuid(), maxJobMinutes: AgentRunnerJobMinutesSchema }).strict();
+export type UpdateAgentRunnerData = Data<typeof UpdateAgentRunnerSchema>;
+
+export const UpdateAgentRunnerResultSchema = z.object({ runner: AgentRunnerDtoSchema });
+export type UpdateAgentRunnerResult = Data<typeof UpdateAgentRunnerResultSchema>;
 
 export const CreateAgentRunnerResultSchema = z.object({
   runner: AgentRunnerDtoSchema,
@@ -199,7 +240,13 @@ export const AgentJobResultBodySchema = z
   .strict();
 export type AgentJobResultBody = Data<typeof AgentJobResultBodySchema>;
 
-export type AuthenticatedAgentRunner = { id: string; companyId: string; name: string; createdById: string };
+export type AuthenticatedAgentRunner = {
+  id: string;
+  companyId: string;
+  name: string;
+  createdById: string;
+  maxJobMinutes: number;
+};
 
 export class AdmittedAgentRunner {
   constructor(readonly runner: AuthenticatedAgentRunner) {}

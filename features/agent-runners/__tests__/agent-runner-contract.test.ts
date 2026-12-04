@@ -97,7 +97,7 @@ describe("heartbeat", () => {
 
   it("accepts only a runner the admission step produced, never one named in the body", async () => {
     const s = setup();
-    const forged = { id: RUNNER_ID, companyId: COMPANY_ID, name: "x", createdById: OWNER_ID };
+    const forged = { id: RUNNER_ID, companyId: COMPANY_ID, name: "x", createdById: OWNER_ID, maxJobMinutes: 10 };
 
     for (const admission of [{ runner: forged }, forged, undefined, null])
       expect(statusOf(await heartbeat(s).invoke({ clients: [], admission } as never))).toBe(400);
@@ -161,6 +161,17 @@ describe("claiming a job", () => {
     expect(s.jobs.jobs[0]).toMatchObject({ status: "claimed", runnerId: RUNNER_ID, attempts: 1 });
     expect(s.jobs.jobs[0].timeoutAt).toEqual(new Date(NOW.getTime() + AGENT_RUNNER_LIMITS.claimConfirmMs));
     expect(s.runners.touched).toEqual([{ id: RUNNER_ID, at: NOW }]);
+  });
+
+  it("lets the job key live as long as the runner's own time limit", async () => {
+    const s = setup();
+    s.jobs.addJob();
+    const { interactor } = claimer(s);
+
+    expect((await interactor.invoke({ admission: admitted({ maxJobMinutes: 60 }) } as never)).ok).toBe(true);
+    expect(s.credentials.issued[0].expiresAt).toEqual(
+      new Date(NOW.getTime() + AGENT_RUNNER_LIMITS.claimConfirmMs + 60 * 60_000 + AGENT_RUNNER_LIMITS.mcpTokenGraceMs),
+    );
   });
 
   it("never hands a runner the job of another member", async () => {

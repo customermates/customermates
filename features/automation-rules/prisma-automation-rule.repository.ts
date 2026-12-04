@@ -11,6 +11,7 @@ import type {
   AutomationRuleWrite,
   AutomationRunAdmission,
   AutomationRunSettlement,
+  AutomationScheduleAdvance,
   StaleAutomationRuleRun,
   StoredAutomationRule,
   StoredAutomationRuleRun,
@@ -42,6 +43,7 @@ const RULE_SELECT = {
   conditions: true,
   effects: true,
   disabledReason: true,
+  nextFireAt: true,
   lastRunAt: true,
   lastRunStatus: true,
   createdAt: true,
@@ -166,10 +168,14 @@ export class PrismaAutomationRuleRepo
     return saved;
   }
 
-  async setEnabled(id: string, enabled: boolean, disabledReason: string | null) {
+  async setEnabled(id: string, enabled: boolean, disabledReason: string | null, nextFireAt?: Date | null) {
     const result = await this.prisma.automationRule.updateMany({
       where: { id, companyId: this.companyId },
-      data: { enabled, disabledReason: enabled ? null : disabledReason },
+      data: {
+        enabled,
+        disabledReason: enabled ? null : disabledReason,
+        ...(nextFireAt === undefined ? {} : { nextFireAt }),
+      },
     });
     if (result.count !== 1) return null;
     if (enabled) await this.subscriptions.resume(id);
@@ -361,6 +367,30 @@ export class PrismaAutomationRuleRepo
       orderBy: { id: "asc" },
       take: args.limit,
     });
+  }
+
+  @BypassTenantGuard
+  findDueScheduleRulesUnscoped(args: { now: Date; afterId?: string; limit: number }): Promise<StoredAutomationRule[]> {
+    return this.prisma.automationRule.findMany({
+      where: {
+        enabled: true,
+        triggerKind: "schedule",
+        nextFireAt: { lte: args.now },
+        ...(args.afterId ? { id: { gt: args.afterId } } : {}),
+      },
+      select: RULE_SELECT,
+      orderBy: { id: "asc" },
+      take: args.limit,
+    });
+  }
+
+  @BypassTenantGuard
+  async advanceScheduleUnscoped(advance: AutomationScheduleAdvance): Promise<boolean> {
+    const { count } = await this.prisma.automationRule.updateMany({
+      where: { id: advance.ruleId, companyId: advance.companyId, nextFireAt: advance.from },
+      data: { nextFireAt: advance.to },
+    });
+    return count === 1;
   }
 
   @BypassTenantGuard

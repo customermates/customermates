@@ -5,6 +5,12 @@ description: "Liste datée des changements livrés : partage de vues, import CS
 
 Cette page liste les changements livrés, datés et accompagnés de liens vers leur source, du plus récent au plus ancien, et l’historique complet se trouve dans le [dépôt GitHub](https://github.com/customermates/customermates).
 
+## 4 décembre 2026 : automatisations planifiées sur votre propre runner [#2026-12-04-scheduled-automations]
+
+Une automatisation peut démarrer **Selon un planning**, toutes les 15 minutes jusqu’à une fois par mois ou selon une expression cron dans un fuseau horaire, et son étape **Demander à un agent** peut s’exécuter sur Mate, votre propre clé ou votre propre runner. On peut donner à un runner une durée maximale par tâche allant jusqu’à 120 minutes au lieu de 10. Une étape d’agent déclenchée par une date atteinte compte désormais comme déclenchée de l’extérieur quand une étape d’agent déclenchée par un e-mail, un formulaire public ou un webhook entrant a modifié la date ou l’enregistrement en dernier. Voir [automatisations selon un planning](/docs/app-automations#on-a-schedule), [durée maximale d’un runner](/docs/app-runners#time-limit) et [ce qu’une étape d’agent peut faire](/docs/app-agents#what-may-an-agent-step-do).
+
+Livré dans la [pull request 366](https://github.com/customermates/customermates/pull/366).
+
 ## 8 novembre 2026 : partager les vues enregistrées et les tableaux de bord [#2026-11-08-shared-views]
 
 Les vues de liste enregistrées et les vues de tableau de bord peuvent être partagées. Choisissez **Partager…** dans le menu d’une vue pour la montrer à tout l’espace de travail ou à des rôles sélectionnés, ou choisissez **Toute personne disposant du lien** pour publier un lien public en lecture seule qui s’ouvre sans connexion. Chaque personne voit une vue partagée avec ses propres accès, et un lien public ne montre jamais plus que ce que son créateur peut voir lui-même.

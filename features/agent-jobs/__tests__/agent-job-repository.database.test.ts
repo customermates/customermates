@@ -434,13 +434,13 @@ describeDatabase("PrismaAgentJobRepo", () => {
     await age(running.id, { queuedAt: minutesAgo(40), status: "running" });
 
     const expired = await repo().expireQueuedUnscoped({
+      jobIds: [stuckRunner.id, stuckHosted.id, waiting.id, running.id],
       runtimes: ["runner"],
       queuedBefore: minutesAgo(15),
       now,
-      limit: 500,
     });
 
-    expect(expired).toBeGreaterThanOrEqual(1);
+    expect(expired).toBe(1);
     expect(await row(stuckRunner.id)).toMatchObject({ status: "timedOut", error: "queueExpired", finishedAt: now });
     expect(await row(stuckHosted.id)).toMatchObject({ status: "queued", error: null, finishedAt: null });
     expect(await row(waiting.id)).toMatchObject({ status: "queued", finishedAt: null });
@@ -869,8 +869,8 @@ describeDatabase("PrismaAgentJobRepo", () => {
     });
     const mine = stale.filter((job) => [lost.id, lostLonger.id, fresh.id, runnerJob.id, claimed.id].includes(job.id));
     expect(mine).toEqual([
-      { id: lostLonger.id, companyId, ownerUserId: ownerId, runtime: "mate" },
-      { id: lost.id, companyId, ownerUserId: ownerId, runtime: "ownKey" },
+      { id: lostLonger.id, companyId, ownerUserId: ownerId, runtime: "mate", queuedAt: minutesAgo(9) },
+      { id: lost.id, companyId, ownerUserId: ownerId, runtime: "ownKey", queuedAt: minutesAgo(3) },
     ]);
   });
 

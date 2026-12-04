@@ -204,6 +204,7 @@
           "messageReceived": "uma mensagem chega",
           "recordCreated": "um registro é criado",
           "recordUpdated": "um registro é atualizado",
+          "schedule": "chega a hora agendada",
           "webhookReceived": "um webhook é recebido"
         }
       },
@@ -1092,6 +1093,7 @@
       "channelChat": "Chat",
       "channelEmail": "E-mail",
       "choose": "Escolher…",
+      "cronExpression": "Expressão cron",
       "dateField": "Campo de data",
       "days": "Dias",
       "daysFromToday": "Dias a partir de hoje",
@@ -1117,6 +1119,9 @@
       "notificationKind": "Aparece no sino como",
       "operator": "Condição",
       "placeholders": "Em títulos e detalhes, {recordName} é substituído pelo nome do registro e {ruleName} pelo nome desta automação.",
+      "schedule": "Agendamento",
+      "scheduleCustom": "Personalizado (cron)",
+      "scheduleSummary": "{schedule} ({timezone}). Cada execução começa sem registro.",
       "timezone": "Fuso horário",
       "title": "Título",
       "titleEdit": "Editar automação",
@@ -1218,6 +1223,7 @@
       "messageReceived": "Quando chega uma mensagem",
       "recordCreated": "Quando um registro é criado em {list}",
       "recordUpdated": "Quando um registro em {list} é atualizado",
+      "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Quando um webhook de entrada entrega dados"
     },
     "title": "Automações",
@@ -1495,8 +1501,7 @@
       "event": "Num evento",
       "label": "Como começa",
       "replacesEventVersion": "Ao salvar, esta versão substitui a automação iniciada por um evento. Cancelar a mantém como estava.",
-      "schedule": "Com agendamento",
-      "scheduleNeedsMateOnly": "Uma automação agendada só executa o Mate. Remova os outros passos para mudar."
+      "schedule": "Com agendamento"
     },
     "truncated": "Esta lista comporta no máximo {rules} automações e {routines} automações agendadas, e seu espaço de trabalho tem mais. As que não aparecem continuam sendo executadas.",
     "unavailable": {
@@ -6397,6 +6402,11 @@
     "empty": "Ainda não tem nenhum runner. Adicione um para executar as etapas de agente com a sua própria CLI.",
     "installDescription": "Requer Node 24 e Claude Code, Codex ou Gemini CLI, com sessão iniciada nessa máquina.",
     "installTitle": "Executar com Node",
+    "jobMinutes": "Limite de tempo por tarefa",
+    "jobMinutesDescription": "Quanto tempo uma tarefa pode correr antes de o runner a parar, de 10 a 120 minutos. As tarefas que esperam atrás de uma tarefa longa também esperam mais antes de terminar por tempo esgotado.",
+    "jobMinutesFor": "Limite de tempo por tarefa em {name}",
+    "jobMinutesMeta": "até {minutes} min por tarefa",
+    "jobMinutesValue": "{minutes} min",
     "noClients": "Nenhuma CLI encontrada",
     "offline": {
       "body": "As suas tarefas do agente estão à espera e, nos últimos 10 minutos, não se ligou nenhum runner seu que as possa assumir. Inicie o runner ou verifique a máquina onde funciona. Uma tarefa que espera mais de 15 minutos termina por tempo esgotado.",

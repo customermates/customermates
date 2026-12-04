@@ -12,6 +12,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { toast } from "sonner";
 
 import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
+import { FormSelect } from "@/components/forms/form-select";
 import {
   SettingsPanel,
   SettingsPanelLogo,
@@ -27,6 +28,7 @@ import { copyToClipboard } from "@/core/utils/clipboard";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { AGENT_RUNNER_JOB_MINUTES } from "@/features/agent-runners/agent-runner.schema";
 
 import { runnerStartCommand } from "./agent-runner-commands";
 import { startAgentRunnerRefresh } from "./agent-runner-refresh";
@@ -91,6 +93,14 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
     if (status === "offline" && runner.lastSeenAt)
       return t("Runners.offlineSince", { date: intlStore.formatNumericalShortDateTime(new Date(runner.lastSeenAt)) });
     return statusLabels[status];
+  }
+
+  function jobMinuteItems(current: number) {
+    const choices: number[] = [...AGENT_RUNNER_JOB_MINUTES.choices];
+    if (!choices.includes(current)) choices.push(current);
+    return choices
+      .sort((left, right) => left - right)
+      .map((minutes) => ({ value: String(minutes), label: t("Runners.jobMinutesValue", { minutes }) }));
   }
 
   function revoke(runner: ListedAgentRunner) {
@@ -172,8 +182,26 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                     {runner.createdByName ? (
                       <span data-agent-runner-owner="">{`· ${t("Runners.owner")} ${runner.createdByName}`}</span>
                     ) : null}
+
+                    {store.canSetJobMinutes(runner) || status === "revoked" ? null : (
+                      <span data-agent-runner-job-minutes={runner.maxJobMinutes}>
+                        {`· ${t("Runners.jobMinutesMeta", { minutes: runner.maxJobMinutes })}`}
+                      </span>
+                    )}
                   </span>
                 </span>
+
+                {store.canSetJobMinutes(runner) ? (
+                  <FormSelect
+                    ariaLabel={t("Runners.jobMinutesFor", { name: runner.name })}
+                    containerClassName="w-28 shrink-0"
+                    id={`agent-runner-job-minutes-${runner.id}`}
+                    items={jobMinuteItems(runner.maxJobMinutes)}
+                    label={null}
+                    value={String(runner.maxJobMinutes)}
+                    onValueChange={(value) => runUserAction(() => store.setJobMinutes(runner.id, Number(value)))}
+                  />
+                ) : null}
 
                 {status === "revoked" ? null : (
                   <Button size="sm" variant="secondary" onClick={() => runUserAction(copyStartCommand)}>

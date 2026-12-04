@@ -33,6 +33,7 @@ import {
   UnavailableNote,
   ValueInput,
 } from "./automation-builder-fields";
+import { AutomationScheduleFields } from "./automation-schedule-fields";
 
 type Props = {
   trigger: AutomationDraft["trigger"];
@@ -67,7 +68,7 @@ function bookingChangeLabel(t: ReturnType<typeof useTranslations>, change: Draft
 export function AutomationTriggerEditor({ trigger, model, flagged, unavailable, onChange }: Props) {
   const t = useTranslations();
   const choose = t("AutomationRules.builder.choose");
-  const recordKind = trigger.kind !== "messageReceived" && trigger.kind !== "other";
+  const recordKind = trigger.kind !== "messageReceived" && trigger.kind !== "other" && trigger.kind !== "schedule";
   const optionalList = triggerListIsOptional(trigger.kind);
   const triggerFields = (listOf(model, trigger.typeId)?.fields ?? []).filter(
     (field) => trigger.kind !== "dateReached" || DATE_FIELD_TYPES.has(field.valueType),
@@ -82,7 +83,9 @@ export function AutomationTriggerEditor({ trigger, model, flagged, unavailable, 
     <div className="flex flex-col gap-3">
       <UnavailableNote what={unavailable} />
 
-      {trigger.kind === "other" ? (
+      {trigger.kind === "schedule" ? (
+        <AutomationScheduleFields invalid={flagged("trigger")} trigger={trigger} onChange={onChange} />
+      ) : trigger.kind === "other" ? (
         <div className="flex flex-col items-start gap-2">
           <p className="text-sm text-muted-foreground" data-automation-kept="trigger">
             {t("AutomationRules.builder.keptTrigger")}

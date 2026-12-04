@@ -68,9 +68,13 @@ La CLI s’exécute sous le compte qui a démarré le runner. Présenter un text
 
 ## Que devient une tâche ? [#what-happens-to-a-job]
 
-Une tâche attend dans la file jusqu’à ce qu’un runner de son propriétaire la prenne. Une prise en charge que le runner ne confirme pas en une minute, par exemple parce qu’il a été arrêté à ce moment, revient dans la file en quelques minutes. Une tâche qu’aucun runner ne récupère en 15 minutes se termine comme expirée. Une tâche confirmée peut durer un peu moins de dix minutes ; le runner arrête alors la CLI et tout ce qu’elle a lancé, et la tâche se termine comme expirée. Une tâche confirmée n’est jamais exécutée une seconde fois : si le runner disparaît pendant qu’elle s’exécute, la tâche se termine comme expirée quelques minutes après la fin de ses dix minutes. Si la CLI échoue, la tâche se termine comme échouée, avec la raison. Quand un runner est révoqué, ses tâches se terminent comme annulées. Une tâche déjà terminée, expirée ou annulée ne peut plus être modifiée par un rapport tardif d’un runner, et le runner arrête sa CLI quand l’espace de travail le lui indique.
+Une tâche attend dans la file jusqu’à ce qu’un runner de son propriétaire la prenne. Une prise en charge que le runner ne confirme pas en une minute, par exemple parce qu’il a été arrêté à ce moment, revient dans la file en quelques minutes. Une tâche qu’aucun runner ne récupère en 15 minutes se termine comme expirée ; quand l’un de vos runners a une durée maximale supérieure à 10 minutes, une tâche attend d’autant plus longtemps, car le runner peut être occupé par une longue tâche. Une tâche confirmée peut durer un peu moins que la durée maximale du runner qui l’a confirmée, 10 minutes sauf si vous en réglez plus ; le runner arrête alors la CLI et tout ce qu’elle a lancé, et la tâche se termine comme expirée. Une tâche confirmée n’est jamais exécutée une seconde fois : si le runner disparaît pendant qu’elle s’exécute, la tâche se termine comme expirée quelques minutes après la fin de sa durée maximale. Si la CLI échoue, la tâche se termine comme échouée, avec la raison. Quand un runner est révoqué, ses tâches se terminent comme annulées. Une tâche déjà terminée, expirée ou annulée ne peut plus être modifiée par un rapport tardif d’un runner, et le runner arrête sa CLI quand l’espace de travail le lui indique.
 
 Plusieurs runners peuvent travailler dans un même espace de travail. Les tâches d’un membre vont aux runners de ce membre, et chaque tâche à un seul d’entre eux. Une étape d’agent qui nomme un runner attend ce runner.
+
+### Comment donner plus de temps à un runner ? [#time-limit]
+
+Choisissez **Durée maximale par tâche** quand vous ajoutez le runner, ou modifiez-la à côté de votre runner sur la carte **Runners** : de 10 minutes, la valeur par défaut, jusqu’à 120 minutes. La nouvelle durée s’applique aux tâches que le runner confirme à partir de là, et la clé de la tâche reste valable aussi longtemps. Seul le membre qui a ajouté un runner peut en modifier la durée maximale. Un runner traite une tâche à la fois : une longue tâche retarde donc celles qui la suivent. La limite de 25 appels d’outils par tâche reste la même.
 
 ## Comment savoir si un runner est en ligne ? [#is-it-online]
 
@@ -88,7 +92,7 @@ Les runners parlent à l’espace de travail en REST avec `Authorization: Bearer
 
 - `POST /api/v1/runner/heartbeat` signale la machine et les CLI que le runner peut lancer.
 - `POST /api/v1/runner/jobs/claim` attend jusqu’à 25 secondes et répond 200 avec une tâche du membre du runner, son numéro de tentative et ses identifiants MCP, ou 204 si aucune n’est arrivée.
-- `POST /api/v1/runner/jobs/{id}/start` confirme la tentative prise en charge, démarre la tâche et répond combien de secondes elle peut durer.
+- `POST /api/v1/runner/jobs/{id}/start` confirme la tentative prise en charge, démarre la tâche et répond combien de secondes elle peut durer, selon la durée maximale du runner.
 - `POST /api/v1/runner/jobs/{id}/events` ajoute des événements de transcription de cette tentative et répond 409 une fois la tâche close.
 - `POST /api/v1/runner/jobs/{id}/result` signale `succeeded`, `failed` ou `timedOut` pour cette tentative avec la réponse finale et, si la CLI les fournit, les jetons consommés.
 
@@ -107,7 +111,7 @@ Seulement par un prompt que vous avez mis en place. Si un prompt contient du tex
 Non. Un runner n’exécute que les tâches du membre qui l’a ajouté : la machine d’un autre membre ne reçoit donc jamais de clé qui agit en votre nom. Pour exécuter vos étapes d’agent sur un runner, ajoutez le vôtre.
 </FaqItem>
 <FaqItem question="Que se passe-t-il si ma machine est éteinte ?">
-Vos tâches attendent dans la file jusqu’à 15 minutes, puis se terminent comme expirées. Après 10 minutes sans l’un de vos runners, vous recevez une notification.
+Vos tâches attendent dans la file jusqu’à 15 minutes, plus longtemps si l’un de vos runners a une durée maximale supérieure à 10 minutes, puis se terminent comme expirées. Après 10 minutes sans l’un de vos runners, vous recevez une notification.
 </FaqItem>
 <FaqItem question="Puis-je faire tourner le runner sur un serveur ?">
 Oui. Toute machine avec Node 24 ou Docker, une CLI connectée et une connexion à l’adresse de votre Customermates convient, par exemple une machine virtuelle toujours allumée.

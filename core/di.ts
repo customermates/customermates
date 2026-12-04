@@ -3270,7 +3270,12 @@ export const getRunAgentJobInteractor = () =>
   );
 export const getDiscardAgentJobInteractor = () => new DiscardAgentJobInteractor(getAgentJobRepo());
 export const getSweepAgentJobTimeoutsInteractor = () =>
-  new SweepAgentJobTimeoutsInteractor(getAgentJobRepo(), getBackgroundTaskService(), getMateAgentJobCredits());
+  new SweepAgentJobTimeoutsInteractor(
+    getAgentJobRepo(),
+    getBackgroundTaskService(),
+    getMateAgentJobCredits(),
+    getAgentRunnerRepo(),
+  );
 export const getPruneAgentJobsInteractor = () => new PruneAgentJobsInteractor(getAgentJobRepo());
 export const getGetAgentProviderKeysInteractor = () => new GetAgentProviderKeysInteractor(getAgentProviderKeyRepo());
 export const getSaveAgentProviderKeyInteractor = () =>
@@ -3516,6 +3521,7 @@ import { QueuedAgentJobRunnerRepo } from "@/features/agent-runners/queued-agent-
 import { NotifyRunnerOfflineInteractor } from "@/features/agent-runners/notify-runner-offline.interactor";
 import { PrismaAgentRunnerRepo } from "@/features/agent-runners/prisma-agent-runner.repository";
 import { RevokeAgentRunnerInteractor } from "@/features/agent-runners/revoke-agent-runner.interactor";
+import { UpdateAgentRunnerInteractor } from "@/features/agent-runners/update-agent-runner.interactor";
 import { getTranslator } from "@/i18n/get-translator";
 
 const getAgentRunnerRepo = () => new PrismaAgentRunnerRepo();
@@ -3544,6 +3550,7 @@ export const getCreateAgentRunnerInteractor = () =>
   new CreateAgentRunnerInteractor(getAgentRunnerRepo(), getWorkspacePlanService(), { baseUrl: env.BASE_URL });
 export const getRevokeAgentRunnerInteractor = () =>
   new RevokeAgentRunnerInteractor(getAgentRunnerRepo(), getAgentRunnerRevocation());
+export const getUpdateAgentRunnerInteractor = () => new UpdateAgentRunnerInteractor(getAgentRunnerRepo());
 export const getAgentRunnerAdmission = () => new AgentRunnerAdmission(getAgentRunnerAuthenticator());
 export const getStartAgentJobInteractor = () => new StartAgentJobInteractor(getAgentJobRunnerRepo());
 export const getAdmitAgentJobCredentialInteractor = () =>

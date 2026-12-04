@@ -13,6 +13,10 @@ type Translate = ReturnType<typeof useTranslations>;
 
 const PROMPT_PREVIEW_CHARS = 80;
 
+function clockTime(date: Date): string {
+  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+}
+
 export function truncatePrompt(prompt: string): string {
   const text = prompt.replace(/\s+/g, " ").trim();
   return text.length > PROMPT_PREVIEW_CHARS ? `${text.slice(0, PROMPT_PREVIEW_CHARS - 1).trimEnd()}…` : text;
@@ -51,6 +55,11 @@ export function triggerSentence(trigger: DraftTrigger, model: AutomationBuilderM
       return t("AutomationRules.summary.webhookReceived");
     case "bookingChanged":
       return t("AutomationRules.summary.bookingChanged", { change: trigger.change });
+    case "schedule":
+      return t("AutomationRules.summary.schedule", {
+        schedule: describeRoutineSchedule(trigger.cronExpression, t, clockTime),
+        timezone: trigger.timezone || "UTC",
+      });
     default:
       return t("Automations.sentence.otherTrigger");
   }

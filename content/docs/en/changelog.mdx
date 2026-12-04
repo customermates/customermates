@@ -5,6 +5,12 @@ description: "Dated list of what Customermates has shipped: view sharing, CSV an
 
 This page lists dated, shipped changes with links to their source, newest first, and the full history is in the [GitHub repository](https://github.com/customermates/customermates).
 
+## 4 December 2026: Scheduled automations on your own runner [#2026-12-04-scheduled-automations]
+
+An automation can start **On a schedule**, every 15 minutes up to once a month or by a cron expression in a time zone, and its **Ask an agent** step can run on Mate, your own key or your own runner. A runner can be given a time limit per job of up to 120 minutes instead of 10. An agent step started by a reached date now counts as started from outside when an email-started agent step, a public form or an incoming webhook last changed the date or the record. See [automations on a schedule](/docs/app-automations#on-a-schedule), [a runner's time limit](/docs/app-runners#time-limit) and [what an agent step may do](/docs/app-agents#what-may-an-agent-step-do).
+
+Shipped in [pull request 366](https://github.com/customermates/customermates/pull/366).
+
 ## 8 November 2026: Share saved views and dashboards [#2026-11-08-shared-views]
 
 Saved list views and dashboard views can be shared. Choose **Share…** in a view's menu to show it to everyone in the workspace or to selected roles, or choose **Anyone with the link** to publish a read-only public link that opens without signing in. Everyone sees a shared view with their own access, and a public link never shows more than its creator can see.

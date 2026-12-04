@@ -35,7 +35,11 @@ export class CreateAgentRunnerInteractor extends AuthenticatedInteractor<
       return failAuthorization(CustomErrorCode.workspacePlanRequired);
 
     const token = generateAgentRunnerToken();
-    const stored = await this.repo.createRunner({ name: data.name.trim(), tokenHash: hashAgentRunnerToken(token) });
+    const stored = await this.repo.createRunner({
+      name: data.name.trim(),
+      tokenHash: hashAgentRunnerToken(token),
+      maxJobMinutes: data.maxJobMinutes,
+    });
     return {
       ok: true,
       data: { runner: toAgentRunnerDto(stored, this.clock()), token, url: this.settings.baseUrl.replace(/\/$/u, "") },

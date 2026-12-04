@@ -2323,6 +2323,7 @@ enum AutomationTriggerKind {
   formSubmitted
   webhookReceived
   bookingChanged
+  schedule
 }
 
 enum AutomationRunStatus {
@@ -2345,6 +2346,7 @@ model AutomationRule {
   conditions     Json                  @default("[]")
   effects        Json
   disabledReason String?
+  nextFireAt     DateTime?
   lastRunAt      DateTime?
   lastRunStatus  AutomationRunStatus?
   createdAt      DateTime              @default(now())
@@ -2356,6 +2358,7 @@ model AutomationRule {
   @@unique([companyId, id])
   @@index([companyId, enabled, triggerKind, typeId])
   @@index([enabled, triggerKind])
+  @@index([enabled, triggerKind, nextFireAt])
   @@index([ownerUserId])
 }
 
@@ -3177,20 +3180,21 @@ model AgentProviderKey {
 }
 
 model AgentRunner {
-  id          String     @id @default(uuid())
-  companyId   String
-  name        String
-  tokenHash   String     @unique
-  machine     String?
-  clients     Json       @default("[]")
-  lastSeenAt  DateTime?
-  revokedAt   DateTime?
-  createdById String
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  createdBy   User       @relation(fields: [companyId, createdById], references: [companyId, id], onDelete: Cascade)
-  jobs        AgentJob[]
+  id            String     @id @default(uuid())
+  companyId     String
+  name          String
+  tokenHash     String     @unique
+  machine       String?
+  clients       Json       @default("[]")
+  maxJobMinutes Int        @default(10)
+  lastSeenAt    DateTime?
+  revokedAt     DateTime?
+  createdById   String
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  company       Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdBy     User       @relation(fields: [companyId, createdById], references: [companyId, id], onDelete: Cascade)
+  jobs          AgentJob[]
 
   @@unique([companyId, id])
   @@index([companyId, revokedAt])

@@ -6,6 +6,7 @@ export type StoredAgentRunner = {
   name: string;
   machine: string | null;
   clients: unknown;
+  maxJobMinutes: number;
   lastSeenAt: Date | null;
   revokedAt: Date | null;
   createdById: string;
@@ -29,9 +30,17 @@ export type AgentRunnerHeartbeat = { machine: string | undefined; clients: Agent
 
 export type AgentRunnerLiveJob = { id: string; attempts: number };
 
+export type AgentRunnerOwner = { companyId: string; userId: string };
+
+export function agentRunnerOwnerKey(companyId: string, userId: string): string {
+  return `${companyId}:${userId}`;
+}
+
 export abstract class AgentRunnerRepo {
   abstract listRunners(): Promise<StoredAgentRunner[]>;
-  abstract createRunner(data: { name: string; tokenHash: string }): Promise<StoredAgentRunner>;
+  abstract createRunner(data: { name: string; tokenHash: string; maxJobMinutes?: number }): Promise<StoredAgentRunner>;
+  abstract updateRunnerJobMinutes(id: string, maxJobMinutes: number): Promise<StoredAgentRunner | null>;
+  abstract findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[]): Promise<Map<string, number>>;
   abstract findRunner(id: string): Promise<Pick<StoredAgentRunner, "id" | "revokedAt" | "createdById"> | null>;
   abstract revokeRunnerUnscoped(args: { companyId: string; id: string; at: Date }): Promise<boolean>;
   abstract findUnrevokedRunnerIdsOfUnscoped(args: { companyId: string; createdById: string }): Promise<string[]>;

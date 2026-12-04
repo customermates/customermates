@@ -6,6 +6,11 @@ import { AutomationRunStatus, AutomationTriggerKind, Status } from "@/generated/
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { NOTIFICATION_KINDS } from "@/features/notifications/notification.schema";
 import { TimeZoneSchema } from "@/core/utils/time-zone";
+import {
+  MIN_ROUTINE_INTERVAL_MINUTES,
+  parseCronExpression,
+  smallestIntervalMinutes,
+} from "@/ee/routines/routine-schedule";
 import { zx } from "@/core/validation/validation.utils";
 import { RecordFieldAssignmentSchema, RecordScalarSchema } from "@/features/records/record-model.schema";
 
@@ -28,6 +33,7 @@ export const AUTOMATION_TRIGGER_KINDS = [
   "formSubmitted",
   "webhookReceived",
   "bookingChanged",
+  "schedule",
 ] as const;
 export const AutomationTriggerKindSchema = z.enum(AutomationTriggerKind);
 export const AutomationRunStatusSchema = z.enum(AutomationRunStatus);
@@ -141,6 +147,32 @@ export const BookingChangedTriggerSchema = z
   .strict()
   .describe("Fires when the invitee or the host cancelled or rescheduled a booking that created a record.");
 
+export const ScheduleTriggerSchema = z
+  .object({
+    kind: z.literal("schedule"),
+    cronExpression: z
+      .string()
+      .trim()
+      .min(1)
+      .max(120)
+      .describe(
+        `Five-field cron expression (minute hour day-of-month month day-of-week), for example "0 9 * * 1-5" for 09:00 on weekdays. At most every ${MIN_ROUTINE_INTERVAL_MINUTES} minutes.`,
+      ),
+    timezone: TimeZoneSchema.default("UTC").describe("IANA time zone the cron expression is read in."),
+  })
+  .strict()
+  .superRefine((trigger, ctx) => {
+    const issue = (error: CustomErrorCode) =>
+      ctx.addIssue({ code: "custom", path: ["cronExpression"], params: { error } });
+    const parsed = parseCronExpression(trigger.cronExpression);
+    const smallest = parsed.ok ? smallestIntervalMinutes(parsed.cron, new Date(), trigger.timezone ?? "UTC") : null;
+    if (smallest === null) issue(CustomErrorCode.routineScheduleInvalid);
+    else if (smallest < MIN_ROUTINE_INTERVAL_MINUTES) issue(CustomErrorCode.routineScheduleTooFrequent);
+  })
+  .describe(
+    "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it.",
+  );
+
 export const AutomationTriggerSchema = z.discriminatedUnion("kind", [
   RecordCreatedTriggerSchema,
   RecordUpdatedTriggerSchema,
@@ -150,6 +182,7 @@ export const AutomationTriggerSchema = z.discriminatedUnion("kind", [
   FormSubmittedTriggerSchema,
   WebhookReceivedTriggerSchema,
   BookingChangedTriggerSchema,
+  ScheduleTriggerSchema,
 ]);
 export type AutomationTrigger = z.infer<typeof AutomationTriggerSchema>;
 
@@ -349,6 +382,10 @@ export const AutomationRuleDtoSchema = z.object({
   conditions: z.array(AutomationConditionSchema),
   effects: z.array(AutomationEffectSchema),
   disabledReason: z.string().nullable(),
+  nextFireAt: z
+    .string()
+    .nullable()
+    .describe("For a schedule trigger, the time of the coming run while the rule is enabled; null otherwise."),
   lastRunAt: z.string().nullable(),
   lastRunStatus: AutomationRunStatusSchema.nullable(),
   createdAt: z.string(),

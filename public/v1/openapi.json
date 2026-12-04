@@ -114670,7 +114670,7 @@
       "post": {
         "operationId": "startRunnerJob",
         "summary": "Confirm a claimed job and start it",
-        "description": "Tells the server that the runner received the job. The job moves from claimed to running, its key starts to work and its ten minutes begin. The answer gives the time the client may run in seconds, 20 seconds less than the server keeps the job open, so the runner's own timedOut report arrives in time; the runner counts it on a local timer, so a wrong clock on its machine does not matter. Repeating the call for a running attempt answers the time that is left. A job that is not claimed by this runner answers 404; a job that is closed, was claimed again as another attempt, or was not confirmed within confirmWithinSeconds, answers 409. The job's key stops working when the server's time for the job is over.\n\nRequires: a runner token in the Authorization header (`Bearer cmr_...`), shown once when the runner is added under Settings, Agents. The token is checked before the body is read: an unknown token answers 401 and a rate-limited runner 429 without the body being read. Send the body with a Content-Length header: a body without a declared length (a chunked or streamed body) and a body that declares more than 512 KB answer 400 without being read, so no more than 512 KB of a request is ever read. A revoked token, a runner whose member left the workspace or was deactivated, or a workspace that is being deleted, answers 401. A runner whose member the Free plan paused also answers 401, without being revoked: its token works again when the pause ends.",
+        "description": "Tells the server that the runner received the job. The job moves from claimed to running, its key starts to work and the runner's time limit begins (10 minutes unless the member who added the runner set up to 120). The answer gives the time the client may run in seconds, 20 seconds less than the server keeps the job open, so the runner's own timedOut report arrives in time; the runner counts it on a local timer, so a wrong clock on its machine does not matter. Repeating the call for a running attempt answers the time that is left. A job that is not claimed by this runner answers 404; a job that is closed, was claimed again as another attempt, or was not confirmed within confirmWithinSeconds, answers 409. The job's key stops working when the server's time for the job is over.\n\nRequires: a runner token in the Authorization header (`Bearer cmr_...`), shown once when the runner is added under Settings, Agents. The token is checked before the body is read: an unknown token answers 401 and a rate-limited runner 429 without the body being read. Send the body with a Content-Length header: a body without a declared length (a chunked or streamed body) and a body that declares more than 512 KB answer 400 without being read, so no more than 512 KB of a request is ever read. A revoked token, a runner whose member left the workspace or was deactivated, or a workspace that is being deleted, answers 401. A runner whose member the Free plan paused also answers 401, without being revoked: its token works again when the pause ends.",
         "tags": [
           "runner"
         ],
@@ -124347,6 +124347,35 @@
                                 ],
                                 "additionalProperties": false,
                                 "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "schedule"
+                                  },
+                                  "cronExpression": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120,
+                                    "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                                  },
+                                  "timezone": {
+                                    "default": "UTC",
+                                    "description": "IANA time zone the cron expression is read in.",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "cronExpression",
+                                  "timezone"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                               }
                             ],
                             "type": "object"
@@ -125942,6 +125971,17 @@
                               }
                             ]
                           },
+                          "nextFireAt": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "For a schedule trigger, the time of the coming run while the rule is enabled; null otherwise."
+                          },
                           "lastRunAt": {
                             "anyOf": [
                               {
@@ -125986,6 +126026,7 @@
                           "conditions",
                           "effects",
                           "disabledReason",
+                          "nextFireAt",
                           "lastRunAt",
                           "lastRunStatus",
                           "createdAt",
@@ -126856,6 +126897,35 @@
                           ],
                           "additionalProperties": false,
                           "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "schedule"
+                            },
+                            "cronExpression": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                            },
+                            "timezone": {
+                              "default": "UTC",
+                              "description": "IANA time zone the cron expression is read in.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "cronExpression",
+                            "timezone"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                         }
                       ],
                       "type": "object"
@@ -128451,6 +128521,17 @@
                         }
                       ]
                     },
+                    "nextFireAt": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "For a schedule trigger, the time of the coming run while the rule is enabled; null otherwise."
+                    },
                     "lastRunAt": {
                       "anyOf": [
                         {
@@ -128495,6 +128576,7 @@
                     "conditions",
                     "effects",
                     "disabledReason",
+                    "nextFireAt",
                     "lastRunAt",
                     "lastRunStatus",
                     "createdAt",
@@ -128708,7 +128790,8 @@
                               "messageReceived",
                               "formSubmitted",
                               "webhookReceived",
-                              "bookingChanged"
+                              "bookingChanged",
+                              "schedule"
                             ]
                           },
                           "typeId": {
@@ -129399,6 +129482,34 @@
                         ],
                         "additionalProperties": false,
                         "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "schedule"
+                          },
+                          "cronExpression": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                          },
+                          "timezone": {
+                            "default": "UTC",
+                            "description": "IANA time zone the cron expression is read in.",
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "cronExpression"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                       }
                     ],
                     "type": "object"
@@ -130856,6 +130967,35 @@
                           ],
                           "additionalProperties": false,
                           "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "schedule"
+                            },
+                            "cronExpression": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                            },
+                            "timezone": {
+                              "default": "UTC",
+                              "description": "IANA time zone the cron expression is read in.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "cronExpression",
+                            "timezone"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                         }
                       ],
                       "type": "object"
@@ -132451,6 +132591,17 @@
                         }
                       ]
                     },
+                    "nextFireAt": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "For a schedule trigger, the time of the coming run while the rule is enabled; null otherwise."
+                    },
                     "lastRunAt": {
                       "anyOf": [
                         {
@@ -132495,6 +132646,7 @@
                     "conditions",
                     "effects",
                     "disabledReason",
+                    "nextFireAt",
                     "lastRunAt",
                     "lastRunStatus",
                     "createdAt",
@@ -133020,6 +133172,34 @@
                         ],
                         "additionalProperties": false,
                         "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "schedule"
+                          },
+                          "cronExpression": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                          },
+                          "timezone": {
+                            "default": "UTC",
+                            "description": "IANA time zone the cron expression is read in.",
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "cronExpression"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                       }
                     ],
                     "type": "object"
@@ -134480,6 +134660,35 @@
                           ],
                           "additionalProperties": false,
                           "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "schedule"
+                            },
+                            "cronExpression": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                            },
+                            "timezone": {
+                              "default": "UTC",
+                              "description": "IANA time zone the cron expression is read in.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "cronExpression",
+                            "timezone"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                         }
                       ],
                       "type": "object"
@@ -136075,6 +136284,17 @@
                         }
                       ]
                     },
+                    "nextFireAt": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "For a schedule trigger, the time of the coming run while the rule is enabled; null otherwise."
+                    },
                     "lastRunAt": {
                       "anyOf": [
                         {
@@ -136119,6 +136339,7 @@
                     "conditions",
                     "effects",
                     "disabledReason",
+                    "nextFireAt",
                     "lastRunAt",
                     "lastRunStatus",
                     "createdAt",
@@ -136976,6 +137197,35 @@
                           ],
                           "additionalProperties": false,
                           "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "schedule"
+                            },
+                            "cronExpression": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                            },
+                            "timezone": {
+                              "default": "UTC",
+                              "description": "IANA time zone the cron expression is read in.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "cronExpression",
+                            "timezone"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                         }
                       ],
                       "type": "object"
@@ -138571,6 +138821,17 @@
                         }
                       ]
                     },
+                    "nextFireAt": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "For a schedule trigger, the time of the coming run while the rule is enabled; null otherwise."
+                    },
                     "lastRunAt": {
                       "anyOf": [
                         {
@@ -138615,6 +138876,7 @@
                     "conditions",
                     "effects",
                     "disabledReason",
+                    "nextFireAt",
                     "lastRunAt",
                     "lastRunStatus",
                     "createdAt",
@@ -139472,6 +139734,35 @@
                           ],
                           "additionalProperties": false,
                           "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "schedule"
+                            },
+                            "cronExpression": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                            },
+                            "timezone": {
+                              "default": "UTC",
+                              "description": "IANA time zone the cron expression is read in.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "cronExpression",
+                            "timezone"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                         }
                       ],
                       "type": "object"
@@ -141067,6 +141358,17 @@
                         }
                       ]
                     },
+                    "nextFireAt": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "For a schedule trigger, the time of the coming run while the rule is enabled; null otherwise."
+                    },
                     "lastRunAt": {
                       "anyOf": [
                         {
@@ -141111,6 +141413,7 @@
                     "conditions",
                     "effects",
                     "disabledReason",
+                    "nextFireAt",
                     "lastRunAt",
                     "lastRunStatus",
                     "createdAt",
@@ -141785,6 +142088,34 @@
                             ],
                             "additionalProperties": false,
                             "description": "Fires when the invitee or the host cancelled or rescheduled a booking that created a record."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "schedule"
+                              },
+                              "cronExpression": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120,
+                                "description": "Five-field cron expression (minute hour day-of-month month day-of-week), for example \"0 9 * * 1-5\" for 09:00 on weekdays. At most every 15 minutes."
+                              },
+                              "timezone": {
+                                "default": "UTC",
+                                "description": "IANA time zone the cron expression is read in.",
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "cronExpression"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Fires on a schedule, without a record. Each run is trusted: nothing from outside the workspace started it."
                           }
                         ],
                         "type": "object"
@@ -172425,7 +172756,8 @@
                   "messageReceived",
                   "formSubmitted",
                   "webhookReceived",
-                  "bookingChanged"
+                  "bookingChanged",
+                  "schedule"
                 ]
               },
               "firedAt": {

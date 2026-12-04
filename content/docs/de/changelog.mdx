@@ -5,6 +5,12 @@ description: "Datierte Liste ausgelieferter Änderungen: geteilte Ansichten, CSV
 
 Diese Seite listet datierte, ausgelieferte Änderungen mit Links zu ihrer Quelle, die neueste zuerst, und die vollständige Historie steht im [GitHub-Repository](https://github.com/customermates/customermates).
 
+## 4. Dezember 2026: Automatisierungen nach Zeitplan auf Ihrem eigenen Runner [#2026-12-04-scheduled-automations]
+
+Eine Automatisierung kann **Nach Zeitplan** starten, im Takt von 15 Minuten bis zu einmal im Monat oder per Cron-Ausdruck in einer Zeitzone, und ihr Schritt **Agenten fragen** kann auf Mate, Ihrem eigenen Schlüssel oder Ihrem eigenen Runner laufen. Einem Runner lässt sich ein Zeitlimit pro Auftrag von bis zu 120 statt 10 Minuten geben. Ein Agent-Schritt, der durch ein erreichtes Datum gestartet wurde, gilt jetzt als von außen gestartet, wenn ein per E-Mail gestarteter Agent-Schritt, ein öffentliches Formular oder ein eingehender Webhook das Datum oder den Datensatz zuletzt geändert hat. Siehe [Automatisierungen nach Zeitplan](/docs/app-automations#on-a-schedule), [das Zeitlimit eines Runners](/docs/app-runners#time-limit) und [was ein Agent-Schritt darf](/docs/app-agents#what-may-an-agent-step-do).
+
+Quelle: [Pull Request 366](https://github.com/customermates/customermates/pull/366).
+
 ## 8. November 2026: Gespeicherte Ansichten und Dashboards teilen [#2026-11-08-shared-views]
 
 Gespeicherte Listenansichten und Dashboard-Ansichten lassen sich teilen. Wählen Sie im Menü einer Ansicht **Teilen…**, um sie allen im Workspace oder ausgewählten Rollen zu zeigen, oder wählen Sie **Alle mit dem Link**, um einen öffentlichen Link nur zum Lesen zu veröffentlichen, der ohne Anmeldung öffnet. Jede Person sieht eine geteilte Ansicht mit ihrem eigenen Zugriff, und ein öffentlicher Link zeigt nie mehr, als sein Ersteller selbst sehen kann.

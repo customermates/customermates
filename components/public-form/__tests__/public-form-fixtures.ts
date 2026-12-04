@@ -127,6 +127,7 @@ export function rule(overrides: Partial<AutomationRuleDto> = {}): AutomationRule
       },
     ],
     disabledReason: null,
+    nextFireAt: null,
     lastRunAt: null,
     lastRunStatus: null,
     createdAt: "2026-11-12T10:00:00.000Z",

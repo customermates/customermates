@@ -36,7 +36,7 @@ describe("AgentRunnerModalStore", () => {
     store.add();
 
     expect(store.isOpen).toBe(true);
-    expect(store.form).toEqual({ name: "" });
+    expect(store.form).toEqual({ name: "", maxJobMinutes: 10 });
     expect(store.createdToken).toBeNull();
     expect(store.serverUrl).toBeNull();
   });
@@ -49,10 +49,12 @@ describe("AgentRunnerModalStore", () => {
     const store = makeStore();
     store.add();
     store.onChange("name", "Office laptop");
+    store.onChange("maxJobMinutes", 60);
 
     await store.onSubmit();
 
-    expect(actions.createAgentRunnerAction).toHaveBeenCalledWith({ name: "Office laptop" });
+    expect(actions.createAgentRunnerAction).toHaveBeenCalledWith({ name: "Office laptop", maxJobMinutes: 60 });
+    expect(store.form.maxJobMinutes).toBe(10);
     expect(store.createdToken).toBe(TOKEN);
     expect(store.serverUrl).toBe("https://app.example.test");
     expect(store.form.name).toBe("");

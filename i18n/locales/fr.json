@@ -204,6 +204,7 @@
           "messageReceived": "un message arrive",
           "recordCreated": "un enregistrement est créé",
           "recordUpdated": "un enregistrement est modifié",
+          "schedule": "l’heure planifiée arrive",
           "webhookReceived": "un webhook est reçu"
         }
       },
@@ -1092,6 +1093,7 @@
       "channelChat": "Chat",
       "channelEmail": "E-mail",
       "choose": "Choisir…",
+      "cronExpression": "Expression cron",
       "dateField": "Champ de date",
       "days": "Jours",
       "daysFromToday": "Jours à partir d’aujourd’hui",
@@ -1117,6 +1119,9 @@
       "notificationKind": "Apparaît dans la cloche comme",
       "operator": "Condition",
       "placeholders": "Dans les titres et les détails, {recordName} est remplacé par le nom de l’enregistrement et {ruleName} par le nom de cette automatisation.",
+      "schedule": "Planning",
+      "scheduleCustom": "Personnalisé (cron)",
+      "scheduleSummary": "{schedule} ({timezone}). Chaque exécution démarre sans enregistrement.",
       "timezone": "Fuseau horaire",
       "title": "Titre",
       "titleEdit": "Modifier l’automatisation",
@@ -1218,6 +1223,7 @@
       "messageReceived": "Quand un message arrive",
       "recordCreated": "Quand un enregistrement est créé dans {list}",
       "recordUpdated": "Quand un enregistrement de {list} est modifié",
+      "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Quand un webhook entrant livre des données"
     },
     "title": "Automatisations",
@@ -1495,8 +1501,7 @@
       "event": "Sur un événement",
       "label": "Comment elle démarre",
       "replacesEventVersion": "L'enregistrement remplace la version déclenchée par un événement. Annuler la laisse inchangée.",
-      "schedule": "Selon un planning",
-      "scheduleNeedsMateOnly": "Une automatisation planifiée n'exécute que Mate. Retirez les autres étapes pour changer."
+      "schedule": "Selon un planning"
     },
     "truncated": "Cette liste contient au plus {rules} automatisations et {routines} automatisations planifiées, et votre espace de travail en compte davantage. Celles qui ne sont pas affichées continuent de s’exécuter.",
     "unavailable": {
@@ -6397,6 +6402,11 @@
     "empty": "Vous n’avez pas encore de runner. Ajoutez-en un pour exécuter les étapes d’agent avec votre propre CLI.",
     "installDescription": "Nécessite Node 24 et Claude Code, Codex ou Gemini CLI, connecté sur cette machine.",
     "installTitle": "Lancer avec Node",
+    "jobMinutes": "Durée maximale par tâche",
+    "jobMinutesDescription": "Combien de temps une tâche peut tourner avant que le runner l’arrête, de 10 à 120 minutes. Les tâches qui attendent derrière une tâche longue attendent aussi plus longtemps avant de se terminer en délai dépassé.",
+    "jobMinutesFor": "Durée maximale par tâche sur {name}",
+    "jobMinutesMeta": "jusqu’à {minutes} min par tâche",
+    "jobMinutesValue": "{minutes} min",
     "noClients": "Aucune CLI détectée",
     "offline": {
       "body": "Vos tâches d’agent attendent, et aucun de vos runners capables de les prendre ne s’est connecté depuis 10 minutes. Démarrez votre runner ou vérifiez la machine sur laquelle il tourne. Une tâche qui attend plus de 15 minutes se termine en délai dépassé.",

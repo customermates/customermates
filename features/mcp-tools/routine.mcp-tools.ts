@@ -123,6 +123,7 @@ export const manageRoutinesTool = {
   title: "Manage routines",
   description:
     "Reads, creates, changes and removes routines: saved instructions the assistant runs on a schedule or when a CRM event fires. " +
+    "A routine runs on Mate. " +
     "action list returns compact summaries (id, name, owner, trigger, enabled) by default; includePrompts: true returns full configurations including prompts. owner: 'mine' limits results to routines the caller owns; page, pageSize and searchTerm paginate and search. " +
     "action runs returns one routine's run history newest first, paginated by cursor, each with its status, summary, triggerKind and error block reason. " +
     "action create needs name, prompt and triggerKind, plus cronExpression for a schedule, or triggerEvents for an event. Record events (record.created, record.updated, record.deleted) also need recordTrigger for one list or recordSources for several lists; the query filters decide which records fire the routine, and record events can be combined with messaging events in one routine. " +

@@ -42,6 +42,7 @@ const TRIGGER_ICONS: Record<DraftTriggerKind, LucideIcon> = {
   formSubmitted: FileText,
   webhookReceived: Webhook,
   bookingChanged: CalendarDays,
+  schedule: Clock,
   other: Zap,
 };
 
@@ -82,7 +83,11 @@ export function automationItemShape(
     };
   });
   return {
-    start: { icon: TRIGGER_ICONS[draft.trigger.kind], text: triggerSentence(draft.trigger, model, t), schedule: false },
+    start: {
+      icon: TRIGGER_ICONS[draft.trigger.kind],
+      text: triggerSentence(draft.trigger, model, t),
+      schedule: draft.trigger.kind === "schedule",
+    },
     steps: [...conditions, ...effects],
   };
 }

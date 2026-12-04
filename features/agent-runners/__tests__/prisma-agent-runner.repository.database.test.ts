@@ -143,6 +143,55 @@ describeDatabase("PrismaAgentRunnerRepo", { timeout: 60_000 }, () => {
     expect(stored?.revokedAt).toEqual(first);
   });
 
+  it("stores the time limit of a runner, changes it only for a live runner of the acting workspace", async () => {
+    const mine = await workspace();
+    const other = await workspace();
+    const created = await asAdmin(mine, () =>
+      new PrismaAgentRunnerRepo().createRunner({
+        name: "Office laptop",
+        tokenHash: hashAgentRunnerToken(generateAgentRunnerToken()),
+        maxJobMinutes: 45,
+      }),
+    );
+    const plain = await addRunner(mine, null);
+    const revoked = await addRunner(mine, null, true);
+
+    expect(created.maxJobMinutes).toBe(45);
+    const stored = await runWithoutTenant(() => prisma.agentRunner.findUniqueOrThrow({ where: { id: plain.id } }));
+    expect(stored.maxJobMinutes).toBe(10);
+    expect(await asAdmin(other, () => new PrismaAgentRunnerRepo().updateRunnerJobMinutes(plain.id, 60))).toBeNull();
+    expect(await asAdmin(mine, () => new PrismaAgentRunnerRepo().updateRunnerJobMinutes(revoked.id, 60))).toBeNull();
+    expect(await asAdmin(mine, () => new PrismaAgentRunnerRepo().updateRunnerJobMinutes(plain.id, 60))).toMatchObject({
+      id: plain.id,
+      maxJobMinutes: 60,
+    });
+  });
+
+  it("finds the longest time limit among the unrevoked runners of each member asked for", async () => {
+    const w = await workspace();
+    const other = await workspace();
+    const set = (id: string, maxJobMinutes: number) =>
+      runWithoutTenant(() => prisma.agentRunner.update({ where: { id }, data: { maxJobMinutes } }));
+    await set((await addRunner(w, null)).id, 30);
+    await set((await addRunner(w, null)).id, 90);
+    await set((await addRunner(w, null, true)).id, 120);
+    await addRunner(w, null, false, w.member.id);
+    await set((await addRunner(other, null)).id, 60);
+
+    const longest = await new PrismaAgentRunnerRepo().findLongestJobMinutesUnscoped([
+      { companyId: w.companyId, userId: w.admin.id },
+      { companyId: w.companyId, userId: w.member.id },
+    ]);
+
+    expect(longest).toEqual(
+      new Map([
+        [`${w.companyId}:${w.admin.id}`, 90],
+        [`${w.companyId}:${w.member.id}`, 10],
+      ]),
+    );
+    expect(await new PrismaAgentRunnerRepo().findLongestJobMinutesUnscoped([])).toEqual(new Map());
+  });
+
   it("lists the unrevoked runners one member added", async () => {
     const w = await workspace();
     const own = await addRunner(w, null);
@@ -250,7 +299,13 @@ describeDatabase("the jobs a runner may take", { timeout: 60_000 }, () => {
     const memberRunner = await addRunner(w, 1_000, false, w.member.id);
     const job = await queueRunnerJob(w, { ownerUserId: w.member.id });
     const repo = new QueuedAgentJobRunnerRepo(new PrismaAgentJobRepo(), new PrismaAgentRunnerRepo());
-    const asRunner = (id: string, createdById: string) => ({ id, companyId: w.companyId, name: "Runner", createdById });
+    const asRunner = (id: string, createdById: string) => ({
+      id,
+      companyId: w.companyId,
+      name: "Runner",
+      createdById,
+      maxJobMinutes: 10,
+    });
 
     expect(await repo.claimNextForRunner(asRunner(adminRunner.id, w.admin.id))).toBeNull();
     expect(await jobStatus(job.id)).toMatchObject({ status: "queued", runnerId: null });
@@ -273,6 +328,7 @@ describeDatabase("the jobs a runner may take", { timeout: 60_000 }, () => {
       companyId,
       name: "Runner",
       createdById: w.admin.id,
+      maxJobMinutes: 10,
     });
     const claim = await repo.claimNextForRunner(asRunner(runner.id));
     expect(claim).toMatchObject({ id: job.id, attempt: 1 });

@@ -68,9 +68,13 @@ De CLI draait onder het account dat de runner heeft gestart. Een tekst als data 
 
 ## Wat gebeurt er met een taak? [#what-happens-to-a-job]
 
-Een taak wacht in de wachtrij tot een runner van de eigenaar hem oppakt. Een opgepakte taak die de runner niet binnen een minuut bevestigt, bijvoorbeeld omdat hij op dat moment werd gestopt, gaat binnen enkele minuten terug naar de wachtrij. Een taak die geen runner binnen 15 minuten ophaalt, eindigt als verlopen. Een bevestigde taak mag net geen tien minuten lopen; dan stopt de runner de CLI en alles wat die heeft gestart, en eindigt de taak als verlopen. Een bevestigde taak wordt nooit een tweede keer uitgevoerd: verdwijnt de runner terwijl de taak loopt, dan eindigt de taak als verlopen enkele minuten nadat zijn tien minuten voorbij zijn. Faalt de CLI, dan eindigt de taak als mislukt, met de reden. Wordt een runner ingetrokken, dan eindigen zijn taken als geannuleerd. Een taak die al klaar, verlopen of geannuleerd is, kan niet meer worden gewijzigd door een late melding van een runner, en de runner stopt zijn CLI wanneer de werkruimte dat zegt.
+Een taak wacht in de wachtrij tot een runner van de eigenaar hem oppakt. Een opgepakte taak die de runner niet binnen een minuut bevestigt, bijvoorbeeld omdat hij op dat moment werd gestopt, gaat binnen enkele minuten terug naar de wachtrij. Een taak die geen runner binnen 15 minuten ophaalt, eindigt als verlopen; heeft een van je runners een tijdslimiet van meer dan 10 minuten, dan wacht een taak zoveel minuten langer, omdat de runner bezig kan zijn met een lange taak. Een bevestigde taak mag tot net onder de tijdslimiet van de runner die hem bevestigde lopen, 10 minuten tenzij je meer instelt; dan stopt de runner de CLI en alles wat die heeft gestart, en eindigt de taak als verlopen. Een bevestigde taak wordt nooit een tweede keer uitgevoerd: verdwijnt de runner terwijl de taak loopt, dan eindigt de taak als verlopen enkele minuten nadat zijn tijdslimiet is verstreken. Faalt de CLI, dan eindigt de taak als mislukt, met de reden. Wordt een runner ingetrokken, dan eindigen zijn taken als geannuleerd. Een taak die al klaar, verlopen of geannuleerd is, kan niet meer worden gewijzigd door een late melding van een runner, en de runner stopt zijn CLI wanneer de werkruimte dat zegt.
 
 In één werkruimte kunnen meerdere runners werken. De taken van een lid gaan naar de runners van dat lid, en elke taak naar precies één ervan. Een agentstap die een runner noemt, wacht op die runner.
+
+### Hoe geef ik een runner meer tijd? [#time-limit]
+
+Kies **Tijdslimiet per taak** wanneer je de runner toevoegt, of wijzig die naast je runner op de kaart **Runners**: van 10 minuten, de standaardwaarde, tot 120 minuten. De nieuwe limiet geldt voor taken die de runner vanaf dan bevestigt, en de sleutel van de taak blijft zo lang geldig. Alleen het lid dat een runner heeft toegevoegd, kan de limiet ervan wijzigen. Een runner werkt aan één taak tegelijk, dus een lange taak vertraagt de taken erachter. De limiet van 25 toolaanroepen per taak blijft gelijk.
 
 ## Hoe zie ik of een runner online is? [#is-it-online]
 
@@ -88,7 +92,7 @@ Runners praten met de werkruimte via REST met `Authorization: Bearer cmr_...`, h
 
 - `POST /api/v1/runner/heartbeat` meldt de machine en de CLI's die de runner kan starten.
 - `POST /api/v1/runner/jobs/claim` wacht maximaal 25 seconden en antwoordt 200 met een taak van het lid van de runner, het pogingnummer en de MCP-toegang, of 204 als er geen kwam.
-- `POST /api/v1/runner/jobs/{id}/start` bevestigt de opgepakte poging, start de taak en antwoordt hoeveel seconden ze mag lopen.
+- `POST /api/v1/runner/jobs/{id}/start` bevestigt de opgepakte poging, start de taak en antwoordt hoeveel seconden ze mag lopen, volgens de tijdslimiet van de runner.
 - `POST /api/v1/runner/jobs/{id}/events` voegt transcriptgebeurtenissen van die poging toe en antwoordt 409 zodra de taak gesloten is.
 - `POST /api/v1/runner/jobs/{id}/result` meldt `succeeded`, `failed` of `timedOut` voor die poging met het eindantwoord en, als de CLI ze meldt, de verbruikte tokens.
 
@@ -107,7 +111,7 @@ Alleen via een prompt die jij hebt ingesteld. Bevat een prompt tekst van buitens
 Nee. Een runner voert alleen de taken uit van het lid dat hem heeft toegevoegd, dus de machine van een ander lid krijgt nooit een sleutel die als jij handelt. Voeg je eigen runner toe om jouw agentstappen op een runner te laten draaien.
 </FaqItem>
 <FaqItem question="Wat als mijn machine uitstaat?">
-Jouw taken wachten tot 15 minuten in de wachtrij en eindigen dan als verlopen. Na 10 minuten zonder een runner van jou krijg je een melding.
+Jouw taken wachten tot 15 minuten in de wachtrij, langer als een van je runners een tijdslimiet van meer dan 10 minuten heeft, en eindigen dan als verlopen. Na 10 minuten zonder een runner van jou krijg je een melding.
 </FaqItem>
 <FaqItem question="Kan ik de runner op een server draaien?">
 Ja. Elke machine met Node 24 of Docker, één ingelogde CLI en een verbinding met het adres van je Customermates werkt, bijvoorbeeld een virtuele machine die altijd aanstaat.

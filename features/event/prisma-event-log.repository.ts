@@ -16,6 +16,7 @@ import { subjectKindOf } from "./event-envelope";
 import { EVENT_ADMISSION_ABANDONED, wakeEventOutbox } from "./event-outbox.repo";
 
 const ABANDONED_RETRY_AT = new Date("9999-12-31T00:00:00.000Z");
+const RECORD_WRITE_KINDS = ["record.created", "record.updated", "record.restored"] as const;
 
 export class PrismaEventLogRepo
   extends TenantRepository
@@ -180,6 +181,30 @@ export class PrismaEventLogRepo
   @BypassTenantGuard
   findUnscoped(companyId: string, eventId: string): Promise<EventLog | null> {
     return this.prisma.eventLog.findFirst({ where: { companyId, id: eventId } });
+  }
+
+  @BypassTenantGuard
+  async findLatestRecordWritesUnscoped(companyId: string, ref: RecordRef, fieldId: string): Promise<EventLog[]> {
+    const where = {
+      companyId,
+      subjectKind: "record",
+      subjectTypeId: ref.typeId,
+      subjectId: ref.recordId,
+      kind: { in: [...RECORD_WRITE_KINDS] },
+    };
+    const orderBy = [{ createdAt: "desc" as const }, { id: "desc" as const }];
+    const [record, field] = await Promise.all([
+      this.prisma.eventLog.findFirst({ where, orderBy }),
+      this.prisma.eventLog.findFirst({
+        where: {
+          ...where,
+          kind: { in: ["record.created", "record.updated"] },
+          payload: { path: ["changedFieldIds"], array_contains: [fieldId] },
+        },
+        orderBy,
+      }),
+    ]);
+    return [record, field].filter((event): event is EventLog => event !== null);
   }
 
   @BypassTenantGuard

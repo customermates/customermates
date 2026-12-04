@@ -2,13 +2,14 @@ import type {
   AgentRunnerHeartbeat,
   AgentRunnerLiveJob,
   AgentRunnerLookup,
+  AgentRunnerOwner,
   AgentRunnerWaitingOwner,
   StoredAgentRunner,
 } from "../agent-runner.repo";
 
 import { Status } from "@/generated/prisma";
 
-import { AgentRunnerRepo } from "../agent-runner.repo";
+import { AgentRunnerRepo, agentRunnerOwnerKey } from "../agent-runner.repo";
 import { generateAgentRunnerToken, hashAgentRunnerToken } from "../agent-runner-token";
 
 import { COMPANY_ID, OWNER_ID, RUNNER_ID } from "./agent-runner-fixtures";
@@ -32,6 +33,7 @@ export class FakeAgentRunnerRepo extends AgentRunnerRepo {
       name: "Office laptop",
       machine: null,
       clients: [],
+      maxJobMinutes: 10,
       lastSeenAt: null,
       revokedAt: null,
       createdById: OWNER_ID,
@@ -54,12 +56,13 @@ export class FakeAgentRunnerRepo extends AgentRunnerRepo {
     return Promise.resolve([...this.runners.values()].filter((runner) => runner.companyId === COMPANY_ID));
   }
 
-  createRunner(data: { name: string; tokenHash: string }): Promise<StoredAgentRunner> {
+  createRunner(data: { name: string; tokenHash: string; maxJobMinutes?: number }): Promise<StoredAgentRunner> {
     const runner: StoredWithHash = {
       id: RUNNER_ID,
       name: data.name,
       machine: null,
       clients: [],
+      maxJobMinutes: data.maxJobMinutes ?? 10,
       lastSeenAt: null,
       revokedAt: null,
       createdById: OWNER_ID,
@@ -77,6 +80,25 @@ export class FakeAgentRunnerRepo extends AgentRunnerRepo {
     const runner = this.runners.get(id);
     if (!runner || runner.companyId !== COMPANY_ID) return Promise.resolve(null);
     return Promise.resolve({ id: runner.id, revokedAt: runner.revokedAt, createdById: runner.createdById });
+  }
+
+  updateRunnerJobMinutes(id: string, maxJobMinutes: number): Promise<StoredAgentRunner | null> {
+    const runner = this.runners.get(id);
+    if (!runner || runner.companyId !== COMPANY_ID || runner.revokedAt) return Promise.resolve(null);
+    runner.maxJobMinutes = maxJobMinutes;
+    return Promise.resolve(runner);
+  }
+
+  findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[]): Promise<Map<string, number>> {
+    const longest = new Map<string, number>();
+    for (const runner of this.runners.values()) {
+      if (runner.revokedAt) continue;
+      if (!owners.some((owner) => owner.companyId === runner.companyId && owner.userId === runner.createdById))
+        continue;
+      const key = agentRunnerOwnerKey(runner.companyId, runner.createdById);
+      longest.set(key, Math.max(longest.get(key) ?? 0, runner.maxJobMinutes));
+    }
+    return Promise.resolve(longest);
   }
 
   revokeRunnerUnscoped(args: { companyId: string; id: string; at: Date }): Promise<boolean> {

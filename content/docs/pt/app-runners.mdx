@@ -68,9 +68,13 @@ A CLI roda com a conta que iniciou o runner. Apresentar um texto como dado reduz
 
 ## O que acontece com uma tarefa? [#what-happens-to-a-job]
 
-Uma tarefa espera na fila até que um runner do dono dela a pegue. Uma tarefa pega que o runner não confirma em um minuto, por exemplo porque foi parado nesse momento, volta para a fila em poucos minutos. Uma tarefa que nenhum runner busca em 15 minutos termina como expirada. Uma tarefa confirmada pode durar pouco menos de dez minutos; então o runner para a CLI e tudo o que ela iniciou, e a tarefa termina como expirada. Uma tarefa confirmada nunca é executada uma segunda vez: se o runner sumir enquanto a tarefa está em execução, a tarefa termina como expirada poucos minutos depois de passarem os dez minutos dela. Se a CLI falhar, a tarefa termina como com falha, com o motivo. Quando um runner é revogado, as tarefas dele terminam como canceladas. Uma tarefa já concluída, expirada ou cancelada não pode mais ser alterada por um relatório tardio de um runner, e o runner para a sua CLI quando o espaço de trabalho assim indicar.
+Uma tarefa espera na fila até que um runner do dono dela a pegue. Uma tarefa pega que o runner não confirma em um minuto, por exemplo porque foi parado nesse momento, volta para a fila em poucos minutos. Uma tarefa que nenhum runner busca em 15 minutos termina como expirada; quando um dos seus runners tem um limite de tempo acima de 10 minutos, uma tarefa espera esses minutos a mais, porque o runner pode estar ocupado com uma tarefa longa. Uma tarefa confirmada pode durar pouco menos que o limite de tempo do runner que a confirmou, 10 minutos, salvo se você definir mais; então o runner para a CLI e tudo o que ela iniciou, e a tarefa termina como expirada. Uma tarefa confirmada nunca é executada uma segunda vez: se o runner sumir enquanto a tarefa está em execução, a tarefa termina como expirada poucos minutos depois de passar o limite de tempo dela. Se a CLI falhar, a tarefa termina como com falha, com o motivo. Quando um runner é revogado, as tarefas dele terminam como canceladas. Uma tarefa já concluída, expirada ou cancelada não pode mais ser alterada por um relatório tardio de um runner, e o runner para a sua CLI quando o espaço de trabalho assim indicar.
 
 Vários runners podem trabalhar em um espaço de trabalho. As tarefas de um membro vão para os runners desse membro, e cada tarefa para um só deles. Um passo do agente que nomeia um runner espera por esse runner.
+
+### Como dou mais tempo a um runner? [#time-limit]
+
+Escolha **Limite de tempo por tarefa** ao adicionar o runner ou altere-o junto ao seu runner no cartão **Runners**: de 10 minutos, o padrão, até 120 minutos. O novo limite vale para as tarefas que o runner confirmar a partir de então, e a chave da tarefa continua válida por esse tempo. Só o membro que adicionou um runner pode alterar o limite dele. Um runner trabalha em uma tarefa por vez, então uma tarefa longa atrasa as que vêm depois. O limite de 25 chamadas de ferramentas por tarefa continua o mesmo.
 
 ## Como sei se um runner está online? [#is-it-online]
 
@@ -88,7 +92,7 @@ Os runners falam com o espaço de trabalho por REST com `Authorization: Bearer c
 
 - `POST /api/v1/runner/heartbeat` informa a máquina e as CLIs que o runner pode iniciar.
 - `POST /api/v1/runner/jobs/claim` espera até 25 segundos e responde 200 com uma tarefa do membro do runner, o número da tentativa e as credenciais MCP dela, ou 204 se nenhuma chegou.
-- `POST /api/v1/runner/jobs/{id}/start` confirma a tentativa pega, inicia a tarefa e responde por quantos segundos ela pode durar.
+- `POST /api/v1/runner/jobs/{id}/start` confirma a tentativa pega, inicia a tarefa e responde por quantos segundos ela pode durar, conforme o limite de tempo do runner.
 - `POST /api/v1/runner/jobs/{id}/events` acrescenta eventos de transcrição dessa tentativa e responde 409 quando a tarefa está encerrada.
 - `POST /api/v1/runner/jobs/{id}/result` informa `succeeded`, `failed` ou `timedOut` para essa tentativa com a resposta final e, se a CLI os informar, os tokens consumidos.
 
@@ -107,7 +111,7 @@ Só por meio de um prompt que você configurou. Se um prompt carrega texto de pe
 Não. Um runner só executa as tarefas do membro que o adicionou, então a máquina de outro membro nunca recebe uma chave que age como você. Para executar os seus passos do agente em um runner, adicione o seu.
 </FaqItem>
 <FaqItem question="E se a minha máquina estiver desligada?">
-As suas tarefas esperam na fila por até 15 minutos e depois terminam como expiradas. Após 10 minutos sem nenhum runner seu, você recebe uma notificação.
+As suas tarefas esperam na fila por até 15 minutos, mais se um dos seus runners tiver um limite de tempo acima de 10 minutos, e depois terminam como expiradas. Após 10 minutos sem nenhum runner seu, você recebe uma notificação.
 </FaqItem>
 <FaqItem question="Posso executar o runner em um servidor?">
 Sim. Serve qualquer máquina com Node 24 ou Docker, uma CLI com a sessão iniciada e conexão com o endereço do seu Customermates, por exemplo uma máquina virtual sempre ligada.

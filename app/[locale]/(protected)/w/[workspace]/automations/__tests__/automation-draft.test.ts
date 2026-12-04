@@ -145,6 +145,7 @@ function savedRule(overrides: Partial<AutomationRuleDto> = {}): AutomationRuleDt
       },
     ],
     disabledReason: null,
+    nextFireAt: null,
     lastRunAt: null,
     lastRunStatus: null,
     createdAt: "2026-11-12T08:00:00.000Z",
@@ -465,6 +466,7 @@ describe("opening a saved rule", () => {
       { kind: "callWebhook", webhookId: "66666666-6666-4666-8666-666666666666" },
     ],
     disabledReason: null,
+    nextFireAt: null,
     lastRunAt: null,
     lastRunStatus: null,
     createdAt: "2026-11-12T08:00:00.000Z",
@@ -563,6 +565,26 @@ describe("opening a saved rule", () => {
     expect(sentence("cancelled")).toBe("When a booking is cancelled");
     expect(sentence("rescheduled")).toBe("When a booking is rescheduled");
     expect(sentence("any")).toBe("When a booking is cancelled or rescheduled");
+  });
+
+  it("opens and saves a scheduled rule with its runner step, and refuses a schedule that runs too often", () => {
+    const runner = "88888888-8888-4888-8888-888888888888";
+    const schedule = { kind: "schedule" as const, cronExpression: "0 9 * * 1-5", timezone: TZ };
+    const agent = {
+      kind: "agent" as const,
+      runtime: "runner" as const,
+      prompt: "Review the open deals",
+      runnerId: runner,
+    };
+    const opened = ruleToDraft({ ...rule, trigger: schedule, conditions: [], effects: [agent] }, MODEL, "UTC");
+
+    expect(opened.trigger).toMatchObject({ kind: "schedule", cronExpression: "0 9 * * 1-5", timezone: TZ });
+    expect(convert(opened)).toMatchObject({ trigger: schedule, conditions: [], effects: [agent] });
+    expect(draftToUpsert({ ...opened, trigger: { ...opened.trigger, cronExpression: "*/5 * * * *" } }, MODEL).ok).toBe(
+      false,
+    );
+    const t = createTranslator({ locale: "en", messages: EN_MESSAGES });
+    expect(triggerSentence(opened.trigger, MODEL, t as never)).toBe("Weekdays at 09:00 (Europe/Berlin)");
   });
 
   it("opens and saves an agent step with its runtime, model and runner", () => {
@@ -848,6 +870,7 @@ function stored(parts: { trigger?: unknown; conditions?: unknown[]; effects?: un
     conditions: parsed.conditions ?? [],
     effects: parsed.effects,
     disabledReason: null,
+    nextFireAt: null,
     lastRunAt: null,
     lastRunStatus: null,
     createdAt: "2026-11-12T08:00:00.000Z",

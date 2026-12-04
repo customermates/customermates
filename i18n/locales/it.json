@@ -204,6 +204,7 @@
           "messageReceived": "arriva un messaggio",
           "recordCreated": "viene creato un record",
           "recordUpdated": "viene aggiornato un record",
+          "schedule": "arriva l’ora programmata",
           "webhookReceived": "viene ricevuto un webhook"
         }
       },
@@ -1092,6 +1093,7 @@
       "channelChat": "Chat",
       "channelEmail": "Email",
       "choose": "Scegli…",
+      "cronExpression": "Espressione cron",
       "dateField": "Campo data",
       "days": "Giorni",
       "daysFromToday": "Giorni da oggi",
@@ -1117,6 +1119,9 @@
       "notificationKind": "Appare nella campanella come",
       "operator": "Condizione",
       "placeholders": "Nei titoli e nei dettagli {recordName} viene sostituito dal nome del record e {ruleName} dal nome di questa automazione.",
+      "schedule": "Programma",
+      "scheduleCustom": "Personalizzato (cron)",
+      "scheduleSummary": "{schedule} ({timezone}). Ogni esecuzione parte senza record.",
       "timezone": "Fuso orario",
       "title": "Titolo",
       "titleEdit": "Modifica automazione",
@@ -1218,6 +1223,7 @@
       "messageReceived": "Quando arriva un messaggio",
       "recordCreated": "Quando viene creato un record in {list}",
       "recordUpdated": "Quando un record in {list} viene aggiornato",
+      "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Quando un webhook in ingresso consegna dati"
     },
     "title": "Automazioni",
@@ -1495,8 +1501,7 @@
       "event": "A un evento",
       "label": "Come parte",
       "replacesEventVersion": "Salvando, questa versione sostituisce l'automazione avviata da un evento. Annulla la lascia com'era.",
-      "schedule": "Con un programma",
-      "scheduleNeedsMateOnly": "Un'automazione pianificata esegue solo Mate. Rimuovi gli altri passaggi per cambiare."
+      "schedule": "Con un programma"
     },
     "truncated": "Questo elenco contiene al massimo {rules} automazioni e {routines} automazioni pianificate, e il tuo spazio di lavoro ne ha di più. Quelle non elencate continuano a funzionare.",
     "unavailable": {
@@ -6397,6 +6402,11 @@
     "empty": "Non hai ancora un runner. Aggiungine uno per eseguire i passaggi dell’agente con la tua CLI.",
     "installDescription": "Richiede Node 24 e Claude Code, Codex o Gemini CLI, con l’accesso effettuato su quella macchina.",
     "installTitle": "Avvia con Node",
+    "jobMinutes": "Limite di tempo per lavoro",
+    "jobMinutesDescription": "Quanto può durare un lavoro prima che il runner lo fermi, da 10 a 120 minuti. I lavori in attesa dietro un lavoro lungo attendono anche più a lungo prima di terminare per tempo scaduto.",
+    "jobMinutesFor": "Limite di tempo per lavoro su {name}",
+    "jobMinutesMeta": "fino a {minutes} min per lavoro",
+    "jobMinutesValue": "{minutes} min",
     "noClients": "Nessuna CLI trovata",
     "offline": {
       "body": "I tuoi lavori dell’agente sono in attesa e negli ultimi 10 minuti non si è collegato nessun tuo runner che possa prenderli. Avvia il runner o controlla la macchina su cui gira. Un lavoro che attende più di 15 minuti termina per tempo scaduto.",

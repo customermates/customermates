@@ -5,6 +5,12 @@ description: "Lista datada do que o Customermates lançou: compartilhar visualiz
 
 Esta página lista mudanças já lançadas, com data e link para a fonte, da mais recente para a mais antiga; o histórico completo está no [repositório do GitHub](https://github.com/customermates/customermates).
 
+## 4 de dezembro de 2026: automações agendadas no seu próprio runner [#2026-12-04-scheduled-automations]
+
+Uma automação pode começar **Com agendamento**, em intervalos de 15 minutos até uma vez por mês ou por uma expressão cron em um fuso horário, e a etapa **Pedir a um agente** dela pode rodar no Mate, na sua própria chave ou no seu próprio runner. Um runner pode receber um limite de tempo por tarefa de até 120 minutos em vez de 10. Uma etapa de agente iniciada por uma data alcançada passa a contar como iniciada de fora quando uma etapa de agente iniciada por e-mail, um formulário público ou um webhook de entrada alterou por último a data ou o registro. Veja [automações com agendamento](/docs/app-automations#on-a-schedule), [o limite de tempo de um runner](/docs/app-runners#time-limit) e [o que uma etapa de agente pode fazer](/docs/app-agents#what-may-an-agent-step-do).
+
+Lançado no [pull request 366](https://github.com/customermates/customermates/pull/366).
+
 ## 8 de novembro de 2026: compartilhar visualizações salvas e painéis [#2026-11-08-shared-views]
 
 As visualizações salvas de listas e as visualizações do painel podem ser compartilhadas. Escolha **Compartilhar…** no menu de uma visualização para exibi-la a todo o espaço de trabalho ou a funções selecionadas, ou escolha **Qualquer pessoa com o link** para publicar um link público somente leitura, que abre sem login. Cada pessoa vê uma visualização compartilhada com o próprio acesso, e um link público nunca mostra mais do que quem o criou pode ver.

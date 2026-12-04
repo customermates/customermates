@@ -245,17 +245,23 @@ test.describe("routines in the same list", () => {
     await expect(await automationName(onEvent)).toHaveValue("Monday review");
   });
 
-  test("keeps a blank automation on an event once it has a step a schedule cannot run", async ({ page, companyId }) => {
+  test("keeps an automation with steps besides Mate in the builder and schedules it there", async ({
+    page,
+    companyId,
+  }) => {
     await page.goto(companyPath(companyId, "/automations"));
     const builder = await openNewAutomation(page);
     await page.locator("[data-create-palette-blank]").click();
-    await builder.locator('[data-automation-quick-step="setField"]').click();
+    await builder.locator('[data-automation-quick-step="notify"]').click();
     await expect(step(builder, "effect-0")).toBeVisible();
     await step(builder, "trigger").click();
 
-    const start = stepPanel(builder, "trigger").locator("[data-automation-start]");
-    await expect(start.getByRole("tab", { name: "On a schedule", exact: true })).toBeDisabled();
-    await expect(start.locator('[data-automation-start-hint="scheduleNeedsMateOnly"]')).toBeVisible();
+    const panel = stepPanel(builder, "trigger");
+    await panel.locator("[data-automation-start]").getByRole("tab", { name: "On a schedule", exact: true }).click();
+
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await expect(panel.locator('[data-automation-start="schedule"]')).toBeVisible();
+    await expect(panel.locator('[data-automation-schedule="0 9 * * *"]')).toBeVisible();
   });
 
   test("saving without a name closes the open step and shows the flagged name field", async ({ page, companyId }) => {

@@ -242,7 +242,10 @@ describe("an agent step that an incoming message started", () => {
     const runs = {
       findRunUnscoped: vi.fn().mockResolvedValue({ run: { payload: { chain: [], eventId: EVENT } }, rule: null }),
     };
-    const events = { findUnscoped: vi.fn().mockResolvedValue(event) };
+    const events = {
+      findUnscoped: vi.fn().mockResolvedValue(event),
+      findLatestRecordWritesUnscoped: vi.fn().mockResolvedValue([]),
+    };
     const threads = {
       canAccessThread: vi.fn().mockResolvedValue(access),
       listLinks: vi.fn().mockResolvedValue([PERSON]),
@@ -397,6 +400,161 @@ describe("where the event that started an agent step came from", () => {
 
     expect(fromForm.ok && repo.jobs.get(fromForm.jobId)?.promptUntrusted).toBe(true);
     expect(fromMember.ok && repo.jobs.get(fromMember.jobId)?.promptUntrusted).toBe(false);
+  });
+});
+
+describe("an agent step that a reached date started", () => {
+  const FIELD = "22222222-2222-4222-8222-222222222222";
+  const EARLIER_RUN = "00000000-0000-4000-8000-0000000000a2";
+  const EARLIER_EVENT = "77777777-7777-4777-8777-000000000002";
+  const dateRule = {
+    trigger: { kind: "dateReached", typeId: TYPE, fieldId: FIELD, days: 0, direction: "before", atHour: 8 },
+  };
+  const dateRun = (rule: unknown = dateRule, payload: Record<string, unknown> = {}) => ({
+    run: {
+      triggerKind: "dateReached",
+      typeId: TYPE,
+      recordId: RECORD,
+      payload: { chain: [], fireAt: NOW.toISOString(), fieldValue: "x", ...payload },
+    },
+    rule,
+  });
+  const write = (extra: Record<string, unknown> = {}) => ({
+    kind: "record.updated",
+    subjectId: RECORD,
+    payload: { cause: { kind: "mutation" } },
+    via: null,
+    causeId: "11111111-2222-4333-8444-555555555555",
+    ...extra,
+  });
+  const byUntrustedAgent = { cause: { kind: "mutation", routineDepth: 1, untrustedOrigin: true } };
+  const byTrustedAgent = { cause: { kind: "mutation", routineDepth: 1 } };
+
+  function world(
+    writes: Record<string, unknown>[],
+    options: { runs?: Record<string, unknown>; events?: Record<string, Record<string, unknown>> } = {},
+  ) {
+    const runs = {
+      findRunUnscoped: vi.fn((_company: string, runId: string) =>
+        Promise.resolve(runId === RUN ? dateRun() : (options.runs?.[runId] ?? null)),
+      ),
+    };
+    const writesOf: Record<string, Record<string, unknown>[]> = { [RECORD]: writes };
+    const events = {
+      findUnscoped: vi.fn((_company: string, id: string) => Promise.resolve(options.events?.[id] ?? null)),
+      findLatestRecordWritesUnscoped: vi.fn((_company: string, ref: { recordId: string }) =>
+        Promise.resolve(writesOf[ref.recordId] ?? []),
+      ),
+    };
+    const threads = { canAccessThread: vi.fn(), listLinks: vi.fn() };
+    return { runs, events, triggers: new AutomationRunTriggerSource(runs as never, events as never, threads) };
+  }
+  const outside = async (...args: Parameters<typeof world>) =>
+    (await world(...args).triggers.triggerOf({ companyId: COMPANY, runId: RUN })).outside;
+
+  it("reads the last write of the date field and of the record the run is about", async () => {
+    const { triggers, events } = world([write()]);
+
+    expect(await triggers.triggerOf({ companyId: COMPANY, runId: RUN })).toEqual({ outside: false, message: null });
+    expect(events.findLatestRecordWritesUnscoped).toHaveBeenCalledWith(
+      COMPANY,
+      { typeId: TYPE, recordId: RECORD },
+      FIELD,
+    );
+    expect(events.findUnscoped).not.toHaveBeenCalled();
+  });
+
+  it("is outside when an agent run that a message started set the date", async () => {
+    expect(await outside([write({ payload: byUntrustedAgent })])).toBe(true);
+    expect(await outside([write(), write({ payload: byUntrustedAgent })])).toBe(true);
+  });
+
+  it("is outside when a public form or an incoming webhook wrote the date or the record last", async () => {
+    expect(await outside([write({ kind: "record.created", via: { kind: "form", name: "Contact form" } })])).toBe(true);
+    expect(await outside([write({ via: { kind: "incomingWebhook", name: "Shop" } }), write()])).toBe(true);
+  });
+
+  it("follows a date that a rule wrote back to what started that rule", async () => {
+    const byRule = write({ causeId: `rule:${EARLIER_RUN}:0` });
+    const ruleRun = { run: { typeId: TYPE, recordId: RECORD, payload: { eventId: EARLIER_EVENT } }, rule: null };
+    const fromForm = { kind: "form.submitted", subjectId: RECORD, payload: {}, via: null, causeId: null };
+
+    expect(await outside([byRule], { runs: { [EARLIER_RUN]: ruleRun }, events: { [EARLIER_EVENT]: fromForm } })).toBe(
+      true,
+    );
+    expect(await outside([byRule], { runs: { [EARLIER_RUN]: ruleRun }, events: { [EARLIER_EVENT]: write() } })).toBe(
+      false,
+    );
+  });
+
+  it("follows a date that an earlier date-reached run wrote back to who set that date", async () => {
+    const OTHER_RECORD = "44444444-4444-4444-8444-444444444445";
+    const byRule = write({ causeId: `rule:${EARLIER_RUN}:0` });
+    const earlierDateRun = {
+      run: {
+        triggerKind: "dateReached",
+        typeId: TYPE,
+        recordId: OTHER_RECORD,
+        payload: { chain: [], fireAt: NOW.toISOString(), fieldId: FIELD },
+      },
+      rule: null,
+    };
+    const tainted = world([byRule], { runs: { [EARLIER_RUN]: earlierDateRun } });
+    tainted.events.findLatestRecordWritesUnscoped.mockImplementation((_company: string, ref: { recordId: string }) =>
+      Promise.resolve(ref.recordId === OTHER_RECORD ? [write({ payload: byUntrustedAgent })] : [byRule]),
+    );
+
+    expect((await tainted.triggers.triggerOf({ companyId: COMPANY, runId: RUN })).outside).toBe(true);
+  });
+
+  it("stays inside for a date that the owner, a trusted agent run or an API client wrote", async () => {
+    expect(await outside([write()])).toBe(false);
+    expect(await outside([write({ payload: byTrustedAgent })])).toBe(false);
+    expect(await outside([write({ via: { kind: "apiKey", name: "Zapier" } })])).toBe(false);
+    expect(await outside([write({ via: { kind: "oauthApplication", name: "Claude" } })])).toBe(false);
+    expect(await outside([])).toBe(false);
+  });
+
+  it("reads the date field the run was admitted for, even after the rule was changed or deleted", async () => {
+    const OTHER_FIELD = "22222222-2222-4222-8222-222222222223";
+    const { triggers, events, runs } = world([write({ payload: byUntrustedAgent })]);
+    runs.findRunUnscoped.mockResolvedValue(dateRun(null, { fieldId: OTHER_FIELD }));
+
+    expect((await triggers.triggerOf({ companyId: COMPANY, runId: RUN })).outside).toBe(true);
+    expect(events.findLatestRecordWritesUnscoped).toHaveBeenCalledWith(
+      COMPANY,
+      { typeId: TYPE, recordId: RECORD },
+      OTHER_FIELD,
+    );
+  });
+
+  it("looks no further for a run of another trigger kind that has no event", async () => {
+    const { triggers, events, runs } = world([write({ payload: byUntrustedAgent })]);
+    const other = dateRun({ trigger: { kind: "messageReceived", channel: "any" } }, { fieldId: FIELD });
+    runs.findRunUnscoped.mockResolvedValue({ ...other, run: { ...other.run, triggerKind: "messageReceived" } });
+
+    expect((await triggers.triggerOf({ companyId: COMPANY, runId: RUN })).outside).toBe(false);
+    expect(events.findLatestRecordWritesUnscoped).not.toHaveBeenCalled();
+  });
+
+  it("queues the job as untrusted when a message-started run set the date, trusted when the owner did", async () => {
+    const repo = new FakeAgentJobRepo();
+    const source = { availability: vi.fn().mockResolvedValue(availability()) };
+    const enqueue = (writes: Record<string, unknown>[]) =>
+      runWithTenant(mockUser, () =>
+        new EnqueueAgentJobInteractor(
+          repo,
+          source as never,
+          { dispatch: vi.fn() } as never,
+          world(writes).triggers,
+        ).enqueue({ ...fresh(), runtime: "runner" } as never),
+      );
+
+    const fromMessage = await enqueue([write({ payload: byUntrustedAgent })]);
+    const fromOwner = await enqueue([write()]);
+
+    expect(fromMessage.ok && repo.jobs.get(fromMessage.jobId)?.promptUntrusted).toBe(true);
+    expect(fromOwner.ok && repo.jobs.get(fromOwner.jobId)?.promptUntrusted).toBe(false);
   });
 });
 
@@ -845,6 +1003,36 @@ describe("jobs that wait in the queue", () => {
     expect(repo.jobs.get(noRunner.id)).toMatchObject({ status: "timedOut", error: "queueExpired", finishedAt: NOW });
     expect(repo.jobs.get(waiting.id)?.status).toBe("queued");
     expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it("wait longer while their owner has a runner with a longer time limit, by the minutes it adds", async () => {
+    const repo = new FakeAgentJobRepo();
+    const longOwner = repo.add({ runtime: "runner", queuedAt: minutesAgo(60) });
+    const longOwnerPast = repo.add({ runtime: "runner", queuedAt: minutesAgo(66) });
+    const otherOwner = repo.add({ runtime: "runner", ownerUserId: COLLEAGUE, queuedAt: minutesAgo(16) });
+    const findLongestJobMinutesUnscoped = vi.fn((owners: Array<{ companyId: string; userId: string }>) =>
+      Promise.resolve(
+        new Map(owners.filter((owner) => owner.userId === OWNER).map((owner) => [`${owner.companyId}:${OWNER}`, 60])),
+      ),
+    );
+
+    const result = await new SweepAgentJobTimeoutsInteractor(
+      repo,
+      { dispatch: vi.fn() },
+      { settleInterrupted: vi.fn(), closeAbandoned },
+      { findLongestJobMinutesUnscoped },
+    ).invoke({ now: NOW });
+
+    expect(result.agentJobsExpired).toBe(2);
+    expect(repo.jobs.get(longOwner.id)?.status).toBe("queued");
+    expect(repo.jobs.get(longOwnerPast.id)).toMatchObject({ status: "timedOut", error: "queueExpired" });
+    expect(repo.jobs.get(otherOwner.id)).toMatchObject({ status: "timedOut", error: "queueExpired" });
+    expect(findLongestJobMinutesUnscoped).toHaveBeenCalledWith(
+      expect.arrayContaining([
+        { companyId: COMPANY, userId: OWNER },
+        { companyId: COMPANY, userId: COLLEAGUE },
+      ]),
+    );
   });
 
   it("stay queued on Mate and on an own key however long they wait for a free slot, and are dispatched again", async () => {

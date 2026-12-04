@@ -18,6 +18,7 @@ export function toAgentRunnerDto(stored: StoredAgentRunner, now: Date): AgentRun
     name: stored.name,
     machine: stored.machine,
     clients: clients.success ? clients.data : [],
+    maxJobMinutes: stored.maxJobMinutes,
     lastSeenAt: stored.lastSeenAt?.toISOString() ?? null,
     online,
     revokedAt: stored.revokedAt?.toISOString() ?? null,

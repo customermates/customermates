@@ -116,6 +116,7 @@ const BLANK_TRIGGER: DraftTrigger = {
   direction: "before",
   atHour: "8",
   timezone: "UTC",
+  cronExpression: "0 9 * * *",
   kept: null,
 };
 
@@ -193,6 +194,8 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
       offersSchedule: computed,
       hasStepsBesidesMate: computed,
       canSwitchToSchedule: computed,
+      startsOnSchedule: computed,
+      setStart: action,
       patchCondition: action,
       removeCondition: action,
       setEffect: action,
@@ -355,13 +358,36 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
   get hasStepsBesidesMate(): boolean {
     return (
       this.form.conditions.length > 0 ||
-      this.form.effects.some((effect) => (effect.kind === "kept" ? effect.effect.kind : effect.kind) !== "agent")
+      this.form.effects.some((draft) => {
+        const effect = draft.kind === "kept" ? draft.effect : draft;
+        return effect.kind !== "agent" || effect.runtime !== "mate";
+      })
     );
   }
 
   get canSwitchToSchedule(): boolean {
     return this.offersSchedule && !this.hasStepsBesidesMate;
   }
+
+  get startsOnSchedule(): boolean {
+    return this.form.trigger.kind === "schedule";
+  }
+
+  setStart = (start: "event" | "schedule") => {
+    if (start === "schedule" && this.canSwitchToSchedule) this.switchToSchedule();
+    else if (start === "schedule")
+      this.patchTrigger({ kind: "schedule", typeId: "", fieldId: "", fieldIds: [], value: "", kept: null });
+    else {
+      this.patchTrigger({
+        kind: "recordCreated",
+        typeId: this.model?.lists[0]?.id ?? "",
+        fieldId: "",
+        fieldIds: [],
+        value: "",
+        kept: null,
+      });
+    }
+  };
 
   switchToSchedule = () => {
     const handoff = this.onSwitchToSchedule;

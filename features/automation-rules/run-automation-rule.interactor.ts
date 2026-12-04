@@ -135,6 +135,8 @@ export class RunAutomationRuleInteractor extends AuthenticatedInteractor<
       return { status: "skipped", reason: "ruleChanged" };
     const definition = parseRule(rule);
     if (!definition) return { status: "failed", error: "ruleInvalid" };
+    if ((run.triggerKind === "schedule") !== (definition.trigger.kind === "schedule"))
+      return { status: "skipped", reason: "ruleChanged" };
     const recordRef: RecordRef | null =
       run.typeId && run.recordId ? { typeId: run.typeId, recordId: run.recordId } : null;
     const timeZone = automationTimeZone(definition.trigger);

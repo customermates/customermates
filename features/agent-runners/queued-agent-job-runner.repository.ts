@@ -9,10 +9,10 @@ import type {
   AuthenticatedAgentRunner,
 } from "./agent-runner.schema";
 
-import { AGENT_JOB_MAX_WALL_MS, AGENT_JOB_TRANSCRIPT_MAX_EVENTS } from "@/features/agent-jobs/agent-job.schema";
+import { AGENT_JOB_TRANSCRIPT_MAX_EVENTS } from "@/features/agent-jobs/agent-job.schema";
 
 import { AgentJobRunnerRepo } from "./agent-job-runner.repo";
-import { AGENT_RUNNER_LIMITS } from "./agent-runner.schema";
+import { AGENT_RUNNER_LIMITS, agentRunnerJobWallMs } from "./agent-runner.schema";
 
 type Jobs = Pick<
   AgentJobRepo,
@@ -82,7 +82,7 @@ export class QueuedAgentJobRunnerRepo extends AgentJobRunnerRepo {
 
   async start(jobId: string, runner: AuthenticatedAgentRunner, attempt: number): Promise<Date | null> {
     const now = this.clock();
-    const timeoutAt = new Date(now.getTime() + AGENT_JOB_MAX_WALL_MS);
+    const timeoutAt = new Date(now.getTime() + agentRunnerJobWallMs(runner));
     const started = await this.jobs.startUnscoped({ id: jobId, companyId: runner.companyId, attempt, now, timeoutAt });
     return started ? timeoutAt : null;
   }

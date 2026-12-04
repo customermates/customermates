@@ -1,6 +1,6 @@
 import type { WorkspacePlanService } from "@/ee/subscription/workspace-plan.service";
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Action, Resource } from "@/generated/prisma";
 import { createMockUser, createMockUserWithPermissions } from "@/tests/helpers/mock-user";
@@ -32,6 +32,7 @@ import { AGENT_RUNNER_LIMITS } from "../agent-runner.schema";
 import { CreateAgentRunnerInteractor } from "../create-agent-runner.interactor";
 import { GetAgentRunnersInteractor } from "../get-agent-runners.interactor";
 import { RevokeAgentRunnerInteractor } from "../revoke-agent-runner.interactor";
+import { UpdateAgentRunnerInteractor } from "../update-agent-runner.interactor";
 
 import { AgentRunnerRevocation } from "../agent-runner-revocation";
 
@@ -254,6 +255,54 @@ describe("RevokeAgentRunnerInteractor", () => {
     });
 
     expect(result.ok).toBe(false);
+  });
+});
+
+describe("the time limit of a runner", () => {
+  const minutesOf = () => repo.runners.get(RUNNER_ID)?.maxJobMinutes;
+  const OTHER_MEMBER = "99999999-9999-4999-8999-999999999999";
+  const ownId = mockUser.id;
+  let repo: FakeAgentRunnerRepo;
+  beforeEach(() => {
+    repo = new FakeAgentRunnerRepo();
+    mockUser.id = OWNER_ID;
+  });
+  afterEach(() => {
+    mockUser.id = ownId;
+  });
+
+  it("starts at ten minutes and takes a longer limit when the runner is added", async () => {
+    const interactor = () => new CreateAgentRunnerInteractor(repo, plans(), { baseUrl: "https://app.example.test" });
+
+    const plain = await interactor().invoke({ name: "Office laptop" });
+    expect(plain.ok && plain.data.runner.maxJobMinutes).toBe(10);
+    const long = await interactor().invoke({ name: "Office laptop", maxJobMinutes: 90 });
+    expect(long.ok && long.data.runner.maxJobMinutes).toBe(90);
+    for (const maxJobMinutes of [9, 121, 30.5])
+      expect((await interactor().invoke({ name: "Office laptop", maxJobMinutes })).ok).toBe(false);
+  });
+
+  it("lets the member who added the runner change it within 10 to 120 minutes", async () => {
+    repo.addRunner({ createdById: OWNER_ID });
+    const update = (maxJobMinutes: number) =>
+      new UpdateAgentRunnerInteractor(repo, () => NOW).invoke({ id: RUNNER_ID, maxJobMinutes });
+
+    const result = await update(60);
+    expect(result).toMatchObject({ ok: true, data: { runner: { id: RUNNER_ID, maxJobMinutes: 60 } } });
+    expect(minutesOf()).toBe(60);
+    for (const outside of [0, 5, 121, 600]) expect((await update(outside)).ok).toBe(false);
+    expect(minutesOf()).toBe(60);
+  });
+
+  it("refuses another member's runner, even for an admin, and a revoked runner", async () => {
+    repo.addRunner({ createdById: OTHER_MEMBER });
+    const refused = await new UpdateAgentRunnerInteractor(repo, () => NOW).invoke({ id: RUNNER_ID, maxJobMinutes: 60 });
+    expect(errorCode(refused as never)).toBe(CustomErrorCode.agentRunnerNotFound);
+    expect(minutesOf()).toBe(10);
+
+    repo.addRunner({ createdById: OWNER_ID, revokedAt: NOW });
+    const revoked = await new UpdateAgentRunnerInteractor(repo, () => NOW).invoke({ id: RUNNER_ID, maxJobMinutes: 60 });
+    expect(errorCode(revoked as never)).toBe(CustomErrorCode.agentRunnerNotFound);
   });
 });
 
