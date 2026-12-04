@@ -83,6 +83,7 @@ export class SweepAgentJobTimeoutsInteractor {
     if (waiting.length === 0) return 0;
     const longest = await this.runners.findLongestJobMinutesUnscoped(
       waiting.map((job) => ({ companyId: job.companyId, userId: job.ownerUserId })),
+      new Date(now.getTime() - AGENT_RUNNER_LIMITS.offlineAfterMs),
     );
     const due = waiting.filter((job) => {
       const waitMs = agentRunnerQueueWaitMs(

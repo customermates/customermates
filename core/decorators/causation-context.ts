@@ -14,6 +14,11 @@ export function runInCausation<T>(context: CausationContext | null, fn: () => T 
   return causationStorage.run(context, () => Promise.resolve(fn()));
 }
 
+export function routineTurnCausation(turn: { surface?: string; untrustedOrigin?: boolean }): CausationContext | null {
+  if (turn.surface !== "routine") return null;
+  return { routineDepth: 1, ...(turn.untrustedOrigin ? { untrustedOrigin: true } : {}) };
+}
+
 export function currentCausation(): CausationContext | undefined {
   return causationStorage.getStore();
 }

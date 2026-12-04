@@ -21,7 +21,7 @@ import { ClaimAgentJobInteractor } from "../claim-agent-job.interactor";
 import { FinishAgentJobInteractor } from "../finish-agent-job.interactor";
 import { HeartbeatAgentRunnerInteractor } from "../heartbeat-agent-runner.interactor";
 import { StartAgentJobInteractor } from "../start-agent-job.interactor";
-import { AGENT_RUNNER_LIMITS } from "../agent-runner.schema";
+import { AGENT_RUNNER_JOB_MINUTES, AGENT_RUNNER_LIMITS } from "../agent-runner.schema";
 
 import { COMPANY_ID, JOB_ID, OWNER_ID, RUNNER_ID, admitted, codeOf, statusOf } from "./agent-runner-fixtures";
 import { FakeAgentJobCredentials } from "./fake-agent-job-credentials";
@@ -153,7 +153,7 @@ describe("claiming a job", () => {
         expiresAt: new Date(
           NOW.getTime() +
             AGENT_RUNNER_LIMITS.claimConfirmMs +
-            AGENT_JOB_MAX_WALL_MS +
+            AGENT_RUNNER_JOB_MINUTES.max * 60_000 +
             AGENT_RUNNER_LIMITS.mcpTokenGraceMs,
         ),
       },
@@ -163,14 +163,14 @@ describe("claiming a job", () => {
     expect(s.runners.touched).toEqual([{ id: RUNNER_ID, at: NOW }]);
   });
 
-  it("lets the job key live as long as the runner's own time limit", async () => {
+  it("issues a job key that outlives the longest time limit, so raising a runner's limit after the claim cannot cut it", async () => {
     const s = setup();
     s.jobs.addJob();
     const { interactor } = claimer(s);
 
-    expect((await interactor.invoke({ admission: admitted({ maxJobMinutes: 60 }) } as never)).ok).toBe(true);
+    expect((await interactor.invoke({ admission: admitted({ maxJobMinutes: 10 }) } as never)).ok).toBe(true);
     expect(s.credentials.issued[0].expiresAt).toEqual(
-      new Date(NOW.getTime() + AGENT_RUNNER_LIMITS.claimConfirmMs + 60 * 60_000 + AGENT_RUNNER_LIMITS.mcpTokenGraceMs),
+      new Date(NOW.getTime() + AGENT_RUNNER_LIMITS.claimConfirmMs + 120 * 60_000 + AGENT_RUNNER_LIMITS.mcpTokenGraceMs),
     );
   });
 

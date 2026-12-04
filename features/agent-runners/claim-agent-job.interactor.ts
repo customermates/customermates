@@ -16,6 +16,7 @@ import * as ErrorReporter from "@/core/observability/server";
 
 import {
   AGENT_RUNNER_JOB_ERRORS,
+  AGENT_RUNNER_JOB_MINUTES,
   AGENT_RUNNER_LIMITS,
   AgentJobClaimRequestSchema,
   AgentJobClaimResultSchema,
@@ -100,7 +101,9 @@ export class ClaimAgentJobInteractor {
       attempt: claim.attempt,
       runnerId: runner.id,
       expiresAt: new Date(
-        claim.confirmBy.getTime() + agentRunnerJobWallMs(runner) + AGENT_RUNNER_LIMITS.mcpTokenGraceMs,
+        claim.confirmBy.getTime() +
+          agentRunnerJobWallMs({ maxJobMinutes: AGENT_RUNNER_JOB_MINUTES.max }) +
+          AGENT_RUNNER_LIMITS.mcpTokenGraceMs,
       ),
     });
     if (!issued.ok) {

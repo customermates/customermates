@@ -89,10 +89,10 @@ export class FakeAgentRunnerRepo extends AgentRunnerRepo {
     return Promise.resolve(runner);
   }
 
-  findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[]): Promise<Map<string, number>> {
+  findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[], seenSince: Date): Promise<Map<string, number>> {
     const longest = new Map<string, number>();
     for (const runner of this.runners.values()) {
-      if (runner.revokedAt) continue;
+      if (runner.revokedAt || !runner.lastSeenAt || runner.lastSeenAt < seenSince) continue;
       if (!owners.some((owner) => owner.companyId === runner.companyId && owner.userId === runner.createdById))
         continue;
       const key = agentRunnerOwnerKey(runner.companyId, runner.createdById);

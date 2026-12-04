@@ -1025,6 +1025,7 @@ export class PrismaRoutineRepo
         triggerEvent: true,
         triggerEntityId: true,
         triggerPayload: true,
+        untrustedOrigin: true,
         executedByUserId: true,
         routine: { select: ROUTINE_SELECT },
       },
@@ -1294,6 +1295,7 @@ export class PrismaRoutineRepo
     event: string;
     entityId: string | null;
     triggerPayload: unknown;
+    untrustedOrigin: boolean;
     routines: { id: string; ownerUserId: string; updatedAt: Date }[];
     now: Date;
   }): Promise<AdmittedRoutineRun[]> {
@@ -1378,6 +1380,7 @@ export class PrismaRoutineRepo
             triggerEvent: args.event,
             triggerEntityId: args.entityId,
             triggerPayload: (args.triggerPayload ?? Prisma.DbNull) as Prisma.InputJsonValue,
+            untrustedOrigin: args.untrustedOrigin,
             scheduledFor: args.now,
           },
           select: { id: true, executedByUserId: true },

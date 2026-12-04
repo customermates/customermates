@@ -167,21 +167,27 @@ describeDatabase("PrismaAgentRunnerRepo", { timeout: 60_000 }, () => {
     });
   });
 
-  it("finds the longest time limit among the unrevoked runners of each member asked for", async () => {
+  it("finds the longest time limit among the live, unrevoked runners of each member asked for", async () => {
     const w = await workspace();
     const other = await workspace();
     const set = (id: string, maxJobMinutes: number) =>
       runWithoutTenant(() => prisma.agentRunner.update({ where: { id }, data: { maxJobMinutes } }));
-    await set((await addRunner(w, null)).id, 30);
-    await set((await addRunner(w, null)).id, 90);
-    await set((await addRunner(w, null, true)).id, 120);
-    await addRunner(w, null, false, w.member.id);
-    await set((await addRunner(other, null)).id, 60);
+    const minute = 60_000;
+    await set((await addRunner(w, minute)).id, 30);
+    await set((await addRunner(w, minute)).id, 90);
+    await set((await addRunner(w, minute, true)).id, 120);
+    await set((await addRunner(w, 60 * minute)).id, 110);
+    await set((await addRunner(w, null)).id, 100);
+    await addRunner(w, minute, false, w.member.id);
+    await set((await addRunner(other, minute)).id, 60);
 
-    const longest = await new PrismaAgentRunnerRepo().findLongestJobMinutesUnscoped([
-      { companyId: w.companyId, userId: w.admin.id },
-      { companyId: w.companyId, userId: w.member.id },
-    ]);
+    const longest = await new PrismaAgentRunnerRepo().findLongestJobMinutesUnscoped(
+      [
+        { companyId: w.companyId, userId: w.admin.id },
+        { companyId: w.companyId, userId: w.member.id },
+      ],
+      new Date(Date.now() - 10 * minute),
+    );
 
     expect(longest).toEqual(
       new Map([
@@ -189,7 +195,7 @@ describeDatabase("PrismaAgentRunnerRepo", { timeout: 60_000 }, () => {
         [`${w.companyId}:${w.member.id}`, 10],
       ]),
     );
-    expect(await new PrismaAgentRunnerRepo().findLongestJobMinutesUnscoped([])).toEqual(new Map());
+    expect(await new PrismaAgentRunnerRepo().findLongestJobMinutesUnscoped([], new Date())).toEqual(new Map());
   });
 
   it("lists the unrevoked runners one member added", async () => {

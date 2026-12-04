@@ -1085,7 +1085,12 @@ export const getWebhookTransport = () => new WebhookTransport();
 export const getRecordEventSubscriptionRepo = (companyId?: string) =>
   new PrismaRecordEventSubscriptionRepo(getRecordRepo(), getRecordAccessPolicy(), getUserRepo(), companyId);
 export const getRoutineAdmission = () =>
-  new RoutineAdmission(getRoutineRepo(), getBackgroundTaskService(), getRecordRecipientReader());
+  new RoutineAdmission(
+    getRoutineRepo(),
+    getBackgroundTaskService(),
+    getRecordRecipientReader(),
+    getAutomationRunTriggerSource(),
+  );
 export const getWebhookAdmission = () =>
   new WebhookAdmission(
     getRecordRecipientReader(),
@@ -3184,8 +3189,10 @@ const getEnqueueAgentJobInteractor = () =>
     getAgentJobRepo(),
     getAgentRuntimeAvailabilitySource(),
     getBackgroundTaskService(),
-    new AutomationRunTriggerSource(getAutomationRuleRepo(), getEventLogRepo(), getThreadRecordsRepo()),
+    getAutomationRunTriggerSource(),
   );
+const getAutomationRunTriggerSource = () =>
+  new AutomationRunTriggerSource(getAutomationRuleRepo(), getEventLogRepo(), getThreadRecordsRepo());
 const getAutomationEffectRunner = () =>
   new AutomationEffectRunner(
     getRecordAutomationPort(),

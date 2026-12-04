@@ -3723,15 +3723,16 @@
                                           "apiKey",
                                           "oauthApplication",
                                           "form",
-                                          "incomingWebhook"
+                                          "incomingWebhook",
+                                          "bookingLink"
                                         ],
-                                        "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                        "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                       },
                                       "name": {
                                         "type": "string",
                                         "minLength": 1,
                                         "maxLength": 100,
-                                        "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                        "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                       }
                                     },
                                     "required": [
@@ -6230,15 +6231,16 @@
                                           "apiKey",
                                           "oauthApplication",
                                           "form",
-                                          "incomingWebhook"
+                                          "incomingWebhook",
+                                          "bookingLink"
                                         ],
-                                        "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                        "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                       },
                                       "name": {
                                         "type": "string",
                                         "minLength": 1,
                                         "maxLength": 100,
-                                        "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                        "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                       }
                                     },
                                     "required": [
@@ -6585,15 +6587,16 @@
                                           "apiKey",
                                           "oauthApplication",
                                           "form",
-                                          "incomingWebhook"
+                                          "incomingWebhook",
+                                          "bookingLink"
                                         ],
-                                        "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                        "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                       },
                                       "name": {
                                         "type": "string",
                                         "minLength": 1,
                                         "maxLength": 100,
-                                        "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                        "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                       }
                                     },
                                     "required": [
@@ -19206,15 +19209,16 @@
                                                       "apiKey",
                                                       "oauthApplication",
                                                       "form",
-                                                      "incomingWebhook"
+                                                      "incomingWebhook",
+                                                      "bookingLink"
                                                     ],
-                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                   },
                                                   "name": {
                                                     "type": "string",
                                                     "minLength": 1,
                                                     "maxLength": 100,
-                                                    "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                    "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                   }
                                                 },
                                                 "required": [
@@ -21713,15 +21717,16 @@
                                                       "apiKey",
                                                       "oauthApplication",
                                                       "form",
-                                                      "incomingWebhook"
+                                                      "incomingWebhook",
+                                                      "bookingLink"
                                                     ],
-                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                   },
                                                   "name": {
                                                     "type": "string",
                                                     "minLength": 1,
                                                     "maxLength": 100,
-                                                    "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                    "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                   }
                                                 },
                                                 "required": [
@@ -22068,15 +22073,16 @@
                                                       "apiKey",
                                                       "oauthApplication",
                                                       "form",
-                                                      "incomingWebhook"
+                                                      "incomingWebhook",
+                                                      "bookingLink"
                                                     ],
-                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                   },
                                                   "name": {
                                                     "type": "string",
                                                     "minLength": 1,
                                                     "maxLength": 100,
-                                                    "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                    "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                   }
                                                 },
                                                 "required": [
@@ -33192,15 +33198,16 @@
                                                       "apiKey",
                                                       "oauthApplication",
                                                       "form",
-                                                      "incomingWebhook"
+                                                      "incomingWebhook",
+                                                      "bookingLink"
                                                     ],
-                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                   },
                                                   "name": {
                                                     "type": "string",
                                                     "minLength": 1,
                                                     "maxLength": 100,
-                                                    "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                    "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                   }
                                                 },
                                                 "required": [
@@ -35699,15 +35706,16 @@
                                                       "apiKey",
                                                       "oauthApplication",
                                                       "form",
-                                                      "incomingWebhook"
+                                                      "incomingWebhook",
+                                                      "bookingLink"
                                                     ],
-                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                   },
                                                   "name": {
                                                     "type": "string",
                                                     "minLength": 1,
                                                     "maxLength": 100,
-                                                    "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                    "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                   }
                                                 },
                                                 "required": [
@@ -36054,15 +36062,16 @@
                                                       "apiKey",
                                                       "oauthApplication",
                                                       "form",
-                                                      "incomingWebhook"
+                                                      "incomingWebhook",
+                                                      "bookingLink"
                                                     ],
-                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                    "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                   },
                                                   "name": {
                                                     "type": "string",
                                                     "minLength": 1,
                                                     "maxLength": 100,
-                                                    "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                    "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                   }
                                                 },
                                                 "required": [
@@ -88415,15 +88424,16 @@
                                                             "apiKey",
                                                             "oauthApplication",
                                                             "form",
-                                                            "incomingWebhook"
+                                                            "incomingWebhook",
+                                                            "bookingLink"
                                                           ],
-                                                          "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                          "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                         },
                                                         "name": {
                                                           "type": "string",
                                                           "minLength": 1,
                                                           "maxLength": 100,
-                                                          "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                          "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                         }
                                                       },
                                                       "required": [
@@ -90922,15 +90932,16 @@
                                                             "apiKey",
                                                             "oauthApplication",
                                                             "form",
-                                                            "incomingWebhook"
+                                                            "incomingWebhook",
+                                                            "bookingLink"
                                                           ],
-                                                          "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                          "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                         },
                                                         "name": {
                                                           "type": "string",
                                                           "minLength": 1,
                                                           "maxLength": 100,
-                                                          "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                          "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                         }
                                                       },
                                                       "required": [
@@ -91277,15 +91288,16 @@
                                                             "apiKey",
                                                             "oauthApplication",
                                                             "form",
-                                                            "incomingWebhook"
+                                                            "incomingWebhook",
+                                                            "bookingLink"
                                                           ],
-                                                          "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook"
+                                                          "description": "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page"
                                                         },
                                                         "name": {
                                                           "type": "string",
                                                           "minLength": 1,
                                                           "maxLength": 100,
-                                                          "description": "The name of the API key, OAuth application, form or incoming webhook when the change was made"
+                                                          "description": "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made"
                                                         }
                                                       },
                                                       "required": [

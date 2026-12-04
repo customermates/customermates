@@ -2292,6 +2292,7 @@ model RoutineRun {
   triggerEvent      String?
   triggerEntityId   String?
   triggerPayload    Json?
+  untrustedOrigin   Boolean                @default(false)
   scheduledFor      DateTime
   startedAt         DateTime?
   finishedAt        DateTime?

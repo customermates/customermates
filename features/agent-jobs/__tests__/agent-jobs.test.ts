@@ -474,6 +474,14 @@ describe("an agent step that a reached date started", () => {
     expect(await outside([write({ via: { kind: "incomingWebhook", name: "Shop" } }), write()])).toBe(true);
   });
 
+  it("is outside when a visitor booked or moved the meeting on a public booking page", async () => {
+    const booked = write({ kind: "record.created", via: { kind: "bookingLink", name: "Intro call" } });
+    const moved = write({ via: { kind: "bookingLink", name: "Intro call" } });
+
+    expect(await outside([booked])).toBe(true);
+    expect(await outside([write(), moved])).toBe(true);
+  });
+
   it("follows a date that a rule wrote back to what started that rule", async () => {
     const byRule = write({ causeId: `rule:${EARLIER_RUN}:0` });
     const ruleRun = { run: { typeId: TYPE, recordId: RECORD, payload: { eventId: EARLIER_EVENT } }, rule: null };
@@ -1032,6 +1040,7 @@ describe("jobs that wait in the queue", () => {
         { companyId: COMPANY, userId: OWNER },
         { companyId: COMPANY, userId: COLLEAGUE },
       ]),
+      new Date(NOW.getTime() - 10 * 60_000),
     );
   });
 

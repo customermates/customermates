@@ -19,6 +19,8 @@ vi.mock("@/prisma/db", () => MOCK_PRISMA_DB_MODULE);
 
 import type { OpenBooking, OpenBookingLink } from "../public-booking-access";
 
+import { getTenantUser } from "@/core/decorators/tenant-context";
+import { isOutsideRecordWrite } from "@/features/records/record-event-cause";
 import { PUBLIC_BOOKING_UNAVAILABLE } from "../public-booking-access";
 import {
   ANA,
@@ -240,6 +242,18 @@ describe("PublicBookingAccess helpers", () => {
 
     expect(await access.asHost(BO.id, () => Promise.resolve(currentUserId()))).toBe(BO.id);
     expect(await access.asHost("host-gone", () => Promise.resolve("ran"))).toBeNull();
+  });
+
+  it("marks what a visitor of the booking page causes as coming through that page, not from the host", async () => {
+    const { access } = buildAccess({ link: TEAM });
+    const viaOf = () => Promise.resolve(getTenantUser().via ?? null);
+    const page = { kind: "bookingLink", name: "Intro call" };
+
+    expect(await access.open(TOKEN, "visitor", viaOf)).toEqual(page);
+    expect(await access.openBooking(MANAGE_TOKEN, "visitor", viaOf)).toEqual(page);
+    expect(await access.asHost(BO.id, viaOf, access.visitorVia(TEAM))).toEqual(page);
+    expect(await access.asHost(BO.id, viaOf)).toBeNull();
+    expect(isOutsideRecordWrite(page)).toBe(true);
   });
 
   it("names the member locale it was given", () => {

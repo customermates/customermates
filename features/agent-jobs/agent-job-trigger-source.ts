@@ -72,6 +72,10 @@ export class AutomationRunTriggerSource implements AgentJobTriggerSource {
     };
   }
 
+  eventStartedOutside(companyId: string, event: TriggerEvent): Promise<boolean> {
+    return this.startedOutside(companyId, event, 0);
+  }
+
   private async runStartedOutside(
     companyId: string,
     found: FoundRun | null,

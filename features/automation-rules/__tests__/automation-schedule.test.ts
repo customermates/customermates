@@ -118,6 +118,29 @@ describe("the schedule trigger", () => {
     expect(errorOf(rule({ effects: [setStage] })).path).toEqual(["effects"]);
   });
 
+  it("refuses an expression that can never fire", () => {
+    expect(errorOf(ScheduleTriggerSchema.safeParse({ kind: "schedule", cronExpression: "0 9 31 2 *" }))).toEqual({
+      path: ["cronExpression"],
+      error: CustomErrorCode.routineScheduleInvalid,
+    });
+  });
+
+  it("fires once across the daylight-saving changes and skips a local time that does not exist that day", () => {
+    const daily = (cronExpression: string) => ({ cronExpression, timezone: "Europe/Berlin" });
+    const autumnFirst = nextScheduleFireAt(daily("30 2 * * *"), new Date("2026-10-25T00:00:00.000Z"));
+    expect(autumnFirst).toEqual(new Date("2026-10-25T01:30:00.000Z"));
+    expect(nextScheduleFireAt(daily("30 2 * * *"), new Date("2026-10-24T00:30:00.000Z"))).toEqual(autumnFirst);
+    expect(nextScheduleFireAt(daily("30 2 * * *"), autumnFirst ?? new Date())).toEqual(
+      new Date("2026-10-26T01:30:00.000Z"),
+    );
+    expect(nextScheduleFireAt(daily("30 2 * * *"), new Date("2026-03-28T23:00:00.000Z"))).toEqual(
+      new Date("2026-03-30T00:30:00.000Z"),
+    );
+    expect(nextScheduleFireAt(daily("0 9 * * *"), new Date("2026-03-29T06:00:00.000Z"))).toEqual(
+      new Date("2026-03-29T07:00:00.000Z"),
+    );
+  });
+
   it("finds the next time in the rule's time zone", () => {
     expect(nextScheduleFireAt(WEEKDAYS, NOW)).toEqual(new Date("2026-12-07T08:00:00.000Z"));
     expect(nextScheduleFireAt(WEEKDAYS, new Date("2026-12-04T07:00:00.000Z"))).toEqual(

@@ -18,6 +18,7 @@ import type {
 } from "@/generated/prisma";
 
 import { dateOccurrenceKey, eventOccurrenceKey } from "@/features/automation-rules/automation-occurrence";
+import { scheduleOccurrenceKey } from "@/features/automation-rules/automation-schedule";
 import { DEFAULT_WORKING_HOURS } from "@/ee/calendar/working-hours";
 import { presetId } from "@/features/records/crm-preset";
 
@@ -703,6 +704,16 @@ export function buildTeamPlatformFixtures(
     ],
     20,
   );
+  const weeklyReview = {
+    ...rule(
+      10,
+      "Remind me of the weekly pipeline review",
+      { kind: "schedule", cronExpression: "0 8 * * 1", timezone },
+      [notifyOwner("Weekly pipeline review", "ruleAlert", "Go through the open deals and their next steps.")],
+      3,
+    ),
+    enabled: false,
+  };
   const rules = [
     proposalFollowUp,
     closeDateReminder,
@@ -713,6 +724,7 @@ export function buildTeamPlatformFixtures(
     dispatch,
     backupAlerts,
     dealBrief,
+    weeklyReview,
   ];
 
   const runs: PlatformRun[] = [];
@@ -850,6 +862,11 @@ export function buildTeamPlatformFixtures(
       { kind: "callWebhook", status: "skipped", detail: "webhook:disabled" },
     ]);
   }
+
+  const weeklyReviewAt = minutesAfter(weeklyReview.createdAt, 60);
+  run(weeklyReview, weeklyReviewAt, null, "applied", [notified(1)], {
+    occurrenceKey: scheduleOccurrenceKey(weeklyReviewAt),
+  });
 
   const agentJobs: PlatformAgentJob[] = [];
   const briefPrompt = (dealKey: string) =>

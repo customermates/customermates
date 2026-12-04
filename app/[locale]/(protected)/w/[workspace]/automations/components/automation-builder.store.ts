@@ -374,7 +374,8 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
   }
 
   setStart = (start: "event" | "schedule") => {
-    if (start === "schedule" && this.canSwitchToSchedule) this.switchToSchedule();
+    if (start === "schedule" && this.canSwitchToSchedule && this.rule?.trigger.kind !== "schedule")
+      this.switchToSchedule();
     else if (start === "schedule")
       this.patchTrigger({ kind: "schedule", typeId: "", fieldId: "", fieldIds: [], value: "", kept: null });
     else {

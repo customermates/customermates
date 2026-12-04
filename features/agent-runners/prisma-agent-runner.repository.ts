@@ -61,7 +61,7 @@ export class PrismaAgentRunnerRepo extends TenantRepository implements AgentRunn
   }
 
   @BypassTenantGuard
-  async findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[]): Promise<Map<string, number>> {
+  async findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[], seenSince: Date): Promise<Map<string, number>> {
     const longest = new Map<string, number>();
     if (owners.length === 0) return longest;
     const runners = await this.prisma.agentRunner.findMany({
@@ -69,6 +69,7 @@ export class PrismaAgentRunnerRepo extends TenantRepository implements AgentRunn
         companyId: { in: [...new Set(owners.map((owner) => owner.companyId))] },
         createdById: { in: [...new Set(owners.map((owner) => owner.userId))] },
         revokedAt: null,
+        lastSeenAt: { gte: seenSince },
       },
       select: { companyId: true, createdById: true, maxJobMinutes: true },
     });
