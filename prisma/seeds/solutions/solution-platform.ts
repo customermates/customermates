@@ -863,11 +863,6 @@ export function buildTeamPlatformFixtures(
     ]);
   }
 
-  const weeklyReviewAt = minutesAfter(weeklyReview.createdAt, 60);
-  run(weeklyReview, weeklyReviewAt, null, "applied", [notified(1)], {
-    occurrenceKey: scheduleOccurrenceKey(weeklyReviewAt),
-  });
-
   const agentJobs: PlatformAgentJob[] = [];
   const briefPrompt = (dealKey: string) =>
     `Read the deal ${dealName(dealKey)}, its linked contacts, tasks and conversations. Add one dated note to the deal with the current state, what is still open and the next step. Change nothing else and send nothing.`;
@@ -977,6 +972,11 @@ export function buildTeamPlatformFixtures(
     { kind: "setField", status: "applied", recordRef: backupTask },
     notified(1),
   ]);
+
+  const weeklyReviewAt = minutesAfter(weeklyReview.createdAt, 60);
+  run(weeklyReview, weeklyReviewAt, null, "applied", [notified(1)], {
+    occurrenceKey: scheduleOccurrenceKey(weeklyReviewAt),
+  });
 
   notifications.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   notifications.forEach((entry, index) => {
