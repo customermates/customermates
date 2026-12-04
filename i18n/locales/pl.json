@@ -204,6 +204,7 @@
           "messageReceived": "nadejdzie wiadomość",
           "recordCreated": "zostanie utworzony rekord",
           "recordUpdated": "zostanie zaktualizowany rekord",
+          "schedule": "nadejdzie zaplanowany termin",
           "webhookReceived": "zostanie odebrany webhook"
         }
       },
@@ -1092,6 +1093,7 @@
       "channelChat": "Czat",
       "channelEmail": "E-mail",
       "choose": "Wybierz…",
+      "cronExpression": "Wyrażenie cron",
       "dateField": "Pole daty",
       "days": "Dni",
       "daysFromToday": "Dni od dziś",
@@ -1117,6 +1119,9 @@
       "notificationKind": "Pojawia się w dzwonku jako",
       "operator": "Warunek",
       "placeholders": "W tytułach i szczegółach {recordName} zastępuje nazwa rekordu, a {ruleName} nazwa tej automatyzacji.",
+      "schedule": "Harmonogram",
+      "scheduleCustom": "Własny (cron)",
+      "scheduleSummary": "{schedule} ({timezone}). Każde uruchomienie startuje bez rekordu.",
       "timezone": "Strefa czasowa",
       "title": "Tytuł",
       "titleEdit": "Edytuj automatyzację",
@@ -1218,6 +1223,7 @@
       "messageReceived": "Gdy nadejdzie wiadomość",
       "recordCreated": "Gdy w {list} powstanie rekord",
       "recordUpdated": "Gdy rekord w {list} zostanie zmieniony",
+      "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Gdy przychodzący webhook dostarczy dane"
     },
     "title": "Automatyzacje",
@@ -1495,8 +1501,7 @@
       "event": "Po zdarzeniu",
       "label": "Jak się uruchamia",
       "replacesEventVersion": "Zapisanie zastąpi wersję uruchamianą zdarzeniem. Anulowanie pozostawi ją bez zmian.",
-      "schedule": "Według harmonogramu",
-      "scheduleNeedsMateOnly": "Zaplanowana automatyzacja uruchamia tylko Mate. Usuń pozostałe kroki, aby przełączyć."
+      "schedule": "Według harmonogramu"
     },
     "truncated": "Ta lista mieści najwyżej {rules} automatyzacji i {routines} zaplanowanych automatyzacji, a Twój obszar roboczy ma ich więcej. Te, których tu nie ma, nadal działają.",
     "unavailable": {
@@ -6397,6 +6402,11 @@
     "empty": "Nie masz jeszcze żadnego runnera. Dodaj go, aby uruchamiać kroki agenta we własnym CLI.",
     "installDescription": "Wymaga Node 24 oraz Claude Code, Codex lub Gemini CLI, zalogowanego na tej maszynie.",
     "installTitle": "Uruchom z Node",
+    "jobMinutes": "Limit czasu na zadanie",
+    "jobMinutesDescription": "Jak długo jedno zadanie może działać, zanim runner je zatrzyma, od 10 do 120 minut. Zadania czekające za długim zadaniem również czekają dłużej, zanim zakończą się przekroczeniem czasu.",
+    "jobMinutesFor": "Limit czasu na zadanie na {name}",
+    "jobMinutesMeta": "do {minutes} min na zadanie",
+    "jobMinutesValue": "{minutes} min",
     "noClients": "Nie znaleziono CLI",
     "offline": {
       "body": "Twoje zadania agenta czekają, a w ciągu ostatnich 10 minut nie połączył się żaden Twój runner, który mógłby je podjąć. Uruchom runnera lub sprawdź maszynę, na której działa. Zadanie, które czeka dłużej niż 15 minut, kończy się przekroczeniem czasu.",

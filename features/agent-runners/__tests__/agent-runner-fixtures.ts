@@ -50,6 +50,7 @@ export function admitted(overrides: Partial<AuthenticatedAgentRunner> = {}): Adm
     companyId: COMPANY_ID,
     name: "Office laptop",
     createdById: OWNER_ID,
+    maxJobMinutes: 10,
     ...overrides,
   });
 }

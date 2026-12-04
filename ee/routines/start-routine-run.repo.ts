@@ -10,6 +10,7 @@ export abstract class StartRoutineRunRepo {
     triggerEvent: string | null;
     triggerEntityId: string | null;
     triggerPayload: unknown;
+    untrustedOrigin: boolean;
     routine: RoutineDto;
   } | null>;
   abstract claimQueuedRoutineRunForOwnerUnscoped(args: {

@@ -11,6 +11,7 @@ import { captureException } from "@/core/observability/server";
 import { dateReachedCandidateWindow } from "./automation-date";
 import { dueDateOccurrences } from "./automation-occurrence";
 import { AUTOMATION_DATE_LOOKBACK_DAYS, AutomationTriggerSchema } from "./automation-rule.schema";
+import { nextScheduleFireAt, scheduleOccurrenceKey, scheduleOccurrenceMissed } from "./automation-schedule";
 import { AUTOMATION_RUN_STALE_MS, storedRunEffects } from "./run-automation-rule.interactor";
 
 const RULE_PAGE = 500;
@@ -51,13 +52,60 @@ export class SweepAutomationRulesInteractor {
   ) {}
 
   async invoke(now = new Date()): Promise<SweepResult> {
+    const scheduled = await this.admitScheduledRules(now);
     const admitted = await this.admitDateRules(now);
     const stale = await this.recoverStale(now);
     return {
-      automationRulesAdmitted: admitted,
+      automationRulesAdmitted: scheduled + admitted,
       automationRunsRedispatched: stale.redispatched,
       automationRunsAbandoned: stale.abandoned,
     };
+  }
+
+  private async admitScheduledRules(now: Date): Promise<number> {
+    let admitted = 0;
+    let afterId: string | undefined;
+    for (;;) {
+      const rules = await this.repo.findDueScheduleRulesUnscoped({ now, afterId, limit: this.pages.rules });
+      for (const rule of rules) {
+        try {
+          admitted += await this.admitScheduledRule(rule, now);
+        } catch (error) {
+          this.report(error, { companyId: rule.companyId, ruleId: rule.id });
+        }
+      }
+      if (rules.length < this.pages.rules) return admitted;
+      afterId = rules.at(-1)?.id;
+    }
+  }
+
+  private async admitScheduledRule(rule: StoredAutomationRule, now: Date): Promise<number> {
+    const fireAt = rule.nextFireAt;
+    if (!fireAt) return 0;
+    const trigger = AutomationTriggerSchema.safeParse(rule.trigger);
+    const next = trigger.success && trigger.data.kind === "schedule" ? nextScheduleFireAt(trigger.data, now) : null;
+    let runId: string | null = null;
+    if (rule.ownerUserId && next !== null && !scheduleOccurrenceMissed(fireAt, now)) {
+      runId = await this.repo.admitRunUnscoped({
+        companyId: rule.companyId,
+        ruleId: rule.id,
+        occurrenceKey: scheduleOccurrenceKey(fireAt),
+        triggerKind: rule.triggerKind,
+        typeId: null,
+        recordId: null,
+        payload: { chain: [], fireAt: fireAt.toISOString() },
+        depth: 0,
+        scheduledFor: fireAt,
+      });
+    }
+    await this.repo.advanceScheduleUnscoped({ companyId: rule.companyId, ruleId: rule.id, from: fireAt, to: next });
+    if (!runId || !rule.ownerUserId) return 0;
+    await this.background.dispatch("run-automation-rule", {
+      runId,
+      companyId: rule.companyId,
+      ownerUserId: rule.ownerUserId,
+    });
+    return 1;
   }
 
   private async admitDateRules(now: Date): Promise<number> {
@@ -118,7 +166,12 @@ export class SweepAutomationRulesInteractor {
           triggerKind: rule.triggerKind,
           typeId: dateTrigger.typeId,
           recordId: item.recordId,
-          payload: { chain: [], fireAt: item.fireAt.toISOString(), fieldValue: item.fieldValue },
+          payload: {
+            chain: [],
+            fireAt: item.fireAt.toISOString(),
+            fieldId: dateTrigger.fieldId,
+            fieldValue: item.fieldValue,
+          },
           depth: 0,
           scheduledFor: item.fireAt,
         });

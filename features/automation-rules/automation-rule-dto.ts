@@ -27,6 +27,7 @@ export function toAutomationRuleDto(rule: StoredAutomationRule): AutomationRuleD
     conditions: z.array(AutomationConditionSchema).parse(rule.conditions),
     effects: z.array(AutomationEffectSchema).parse(rule.effects),
     disabledReason: rule.disabledReason,
+    nextFireAt: rule.enabled ? (rule.nextFireAt?.toISOString() ?? null) : null,
     lastRunAt: rule.lastRunAt?.toISOString() ?? null,
     lastRunStatus: rule.lastRunStatus,
     createdAt: rule.createdAt.toISOString(),

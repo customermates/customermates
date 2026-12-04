@@ -184,18 +184,21 @@ export class StartRoutineRunInteractor extends AuthenticatedInteractor<StartRout
 
     let sent;
     try {
-      sent = await this.sendAgentMessage.invokeRoutine({
-        conversationId,
-        clientRequestId: run.id,
-        text: composeRoutinePrompt(routine.prompt, {
-          routineName: routine.name,
-          triggerEvent: run.triggerEvent,
-          triggerEntityId: run.triggerEntityId,
-          triggerPayload: trigger.payload,
-          changedFieldLabels: await this.resolveChangedFieldLabels(run.companyId, trigger.payload),
-        }),
-        retry: false,
-      });
+      sent = await this.sendAgentMessage.invokeRoutine(
+        {
+          conversationId,
+          clientRequestId: run.id,
+          text: composeRoutinePrompt(routine.prompt, {
+            routineName: routine.name,
+            triggerEvent: run.triggerEvent,
+            triggerEntityId: run.triggerEntityId,
+            triggerPayload: trigger.payload,
+            changedFieldLabels: await this.resolveChangedFieldLabels(run.companyId, trigger.payload),
+          }),
+          retry: false,
+        },
+        { untrustedOrigin: run.untrustedOrigin },
+      );
     } catch (error) {
       await this.conversations.deleteUnusedAgentConversation(conversationId);
       throw error;

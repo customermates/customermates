@@ -20,6 +20,7 @@ export abstract class TriggerRoutinesRepo {
     event: string;
     entityId: string | null;
     triggerPayload: unknown;
+    untrustedOrigin: boolean;
     routines: { id: string; ownerUserId: string; updatedAt: Date }[];
     now: Date;
   }): Promise<AdmittedRoutineRun[]>;

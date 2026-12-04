@@ -263,14 +263,21 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
     return this.invokeScoped(data, "interactive");
   }
 
-  async invokeRoutine(data: SendAgentMessageData): Validated<SendAgentMessageResult> {
+  async invokeRoutine(
+    data: SendAgentMessageData,
+    origin: { untrustedOrigin?: boolean } = {},
+  ): Validated<SendAgentMessageResult> {
     const denied = await this.entitlements.require("agentChat");
     if (denied) return denied;
 
-    return this.invokeScoped(data, "routine");
+    return this.invokeScoped(data, "routine", origin.untrustedOrigin === true);
   }
 
-  private async invokeScoped(data: SendAgentMessageData, mode: AgentInvocationMode): Validated<SendAgentMessageResult> {
+  private async invokeScoped(
+    data: SendAgentMessageData,
+    mode: AgentInvocationMode,
+    untrustedOrigin = false,
+  ): Validated<SendAgentMessageResult> {
     const user = this.user;
     const now = new Date();
     const model = resolveAgentModel();
@@ -627,6 +634,7 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
         turnBudget: reservation.budget,
         tenant: { userId: user.id, companyId: user.companyId },
         surface,
+        ...(mode === "routine" && untrustedOrigin ? { untrustedOrigin: true } : {}),
         toolsets,
         requestToolsets: [...requestedToolsets],
         ...(schemaDigest ? { schemaDigest } : {}),

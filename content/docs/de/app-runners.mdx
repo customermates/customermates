@@ -68,9 +68,13 @@ Die CLI läuft unter dem Konto, das den Runner gestartet hat. Einen Text als Dat
 
 ## Was passiert mit einem Auftrag? [#what-happens-to-a-job]
 
-Ein Auftrag wartet in der Warteschlange, bis ein Runner der Person, der er gehört, ihn übernimmt. Eine Übernahme, die der Runner nicht innerhalb einer Minute bestätigt, etwa weil er in diesem Moment gestoppt wurde, kehrt innerhalb weniger Minuten in die Warteschlange zurück. Ein Auftrag, den innerhalb von 15 Minuten kein Runner abholt, endet als abgelaufen. Ein bestätigter Auftrag darf knapp zehn Minuten laufen; dann stoppt der Runner die CLI und alles, was sie gestartet hat, und der Auftrag endet als abgelaufen. Ein bestätigter Auftrag läuft nie ein zweites Mal: Verschwindet der Runner, während der Auftrag läuft, endet der Auftrag wenige Minuten nach Ablauf seiner zehn Minuten als abgelaufen. Scheitert die CLI, endet der Auftrag als fehlgeschlagen, mit dem Grund. Wird ein Runner widerrufen, enden seine Aufträge als abgebrochen. Ein Auftrag, der bereits beendet, abgelaufen oder abgebrochen ist, lässt sich durch eine späte Meldung eines Runners nicht mehr ändern, und der Runner stoppt seine CLI, wenn der Workspace es ihm mitteilt.
+Ein Auftrag wartet in der Warteschlange, bis ein Runner der Person, der er gehört, ihn übernimmt. Eine Übernahme, die der Runner nicht innerhalb einer Minute bestätigt, etwa weil er in diesem Moment gestoppt wurde, kehrt innerhalb weniger Minuten in die Warteschlange zurück. Ein Auftrag, den innerhalb von 15 Minuten kein Runner abholt, endet als abgelaufen; hat einer Ihrer Runner ein Zeitlimit über 10 Minuten, wartet ein Auftrag entsprechend viele Minuten länger, weil der Runner mit einem langen Auftrag beschäftigt sein kann. Ein bestätigter Auftrag darf bis knapp unter das Zeitlimit des Runners laufen, der ihn bestätigt hat, also 10 Minuten, wenn Sie nicht mehr einstellen; dann stoppt der Runner die CLI und alles, was sie gestartet hat, und der Auftrag endet als abgelaufen. Ein bestätigter Auftrag läuft nie ein zweites Mal: Verschwindet der Runner, während der Auftrag läuft, endet der Auftrag wenige Minuten nach Ablauf seines Zeitlimits als abgelaufen. Scheitert die CLI, endet der Auftrag als fehlgeschlagen, mit dem Grund. Wird ein Runner widerrufen, enden seine Aufträge als abgebrochen. Ein Auftrag, der bereits beendet, abgelaufen oder abgebrochen ist, lässt sich durch eine späte Meldung eines Runners nicht mehr ändern, und der Runner stoppt seine CLI, wenn der Workspace es ihm mitteilt.
 
 In einem Workspace können mehrere Runner arbeiten. Die Aufträge eines Mitglieds gehen an dessen eigene Runner, und jeder Auftrag an genau einen von ihnen. Ein Agent-Schritt, der einen Runner nennt, wartet auf diesen Runner.
+
+### Wie gebe ich einem Runner mehr Zeit? [#time-limit]
+
+Wählen Sie **Zeitlimit pro Auftrag**, wenn Sie den Runner hinzufügen, oder ändern Sie es beim Runner auf der Karte **Runner**: von 10 Minuten, dem Standard, bis zu 120 Minuten. Das neue Limit gilt für Aufträge, die der Runner ab dann bestätigt, und der Schlüssel des Auftrags bleibt so lange gültig. Nur das Mitglied, das einen Runner hinzugefügt hat, kann sein Limit ändern. Ein Runner bearbeitet jeweils einen Auftrag, ein langer Auftrag verzögert also die Aufträge dahinter. Das Limit von 25 Werkzeugaufrufen pro Auftrag bleibt gleich.
 
 ## Woran sehe ich, ob ein Runner online ist? [#is-it-online]
 
@@ -88,7 +92,7 @@ Runner sprechen den Workspace über REST an, mit `Authorization: Bearer cmr_...`
 
 - `POST /api/v1/runner/heartbeat` meldet den Rechner und die CLIs, die der Runner starten kann.
 - `POST /api/v1/runner/jobs/claim` wartet bis zu 25 Sekunden und antwortet mit 200 und einem Auftrag des Mitglieds des Runners, seiner Versuchsnummer und seinen MCP-Zugangsdaten, oder mit 204, wenn keiner kam.
-- `POST /api/v1/runner/jobs/{id}/start` bestätigt den übernommenen Versuch, startet den Auftrag und antwortet, wie viele Sekunden er laufen darf.
+- `POST /api/v1/runner/jobs/{id}/start` bestätigt den übernommenen Versuch, startet den Auftrag und antwortet, wie viele Sekunden er laufen darf, entsprechend dem Zeitlimit des Runners.
 - `POST /api/v1/runner/jobs/{id}/events` hängt Transkript-Ereignisse dieses Versuchs an und antwortet mit 409, sobald der Auftrag geschlossen ist.
 - `POST /api/v1/runner/jobs/{id}/result` meldet `succeeded`, `failed` oder `timedOut` für diesen Versuch mit der Endantwort und, wenn die CLI sie meldet, der Token-Zahl.
 
@@ -107,7 +111,7 @@ Nur über einen Prompt, den Sie eingerichtet haben. Enthält ein Prompt Text von
 Nein. Ein Runner führt nur die Aufträge des Mitglieds aus, das ihn hinzugefügt hat. Der Rechner eines anderen Mitglieds erhält also nie einen Schlüssel, der als Sie handelt. Damit Ihre Agent-Schritte auf einem Runner laufen, fügen Sie Ihren eigenen hinzu.
 </FaqItem>
 <FaqItem question="Was, wenn mein Rechner ausgeschaltet ist?">
-Ihre Aufträge warten bis zu 15 Minuten in der Warteschlange und enden dann als abgelaufen. Nach 10 Minuten ohne einen Ihrer Runner erhalten Sie eine Benachrichtigung.
+Ihre Aufträge warten bis zu 15 Minuten in der Warteschlange, länger, wenn einer Ihrer Runner ein Zeitlimit über 10 Minuten hat, und enden dann als abgelaufen. Nach 10 Minuten ohne einen Ihrer Runner erhalten Sie eine Benachrichtigung.
 </FaqItem>
 <FaqItem question="Kann ich den Runner auf einem Server laufen lassen?">
 Ja. Jeder Rechner mit Node 24 oder Docker, einer angemeldeten CLI und einer Verbindung zu Ihrer Customermates-Adresse funktioniert, zum Beispiel eine dauerhaft laufende virtuelle Maschine.

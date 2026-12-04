@@ -673,6 +673,7 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
         event: "contact.updated",
         entityId: null,
         triggerPayload: null,
+        untrustedOrigin: false,
         routines: [{ id: otherRoutineId, ownerUserId: ownerId, updatedAt: new Date(0) }],
         now: new Date(),
       }),

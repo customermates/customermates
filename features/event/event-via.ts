@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const EVENT_VIA_KINDS = ["apiKey", "oauthApplication", "form", "incomingWebhook"] as const;
+export const EVENT_VIA_KINDS = ["apiKey", "oauthApplication", "form", "incomingWebhook", "bookingLink"] as const;
 export const EVENT_VIA_NAME_MAX_LENGTH = 100;
 
 export const EventViaSchema = z
@@ -8,13 +8,15 @@ export const EventViaSchema = z
     kind: z
       .enum(EVENT_VIA_KINDS)
       .describe(
-        "What the change came through: an API key, an OAuth application such as an MCP client, a public form or an incoming webhook",
+        "What the change came through: an API key, an OAuth application such as an MCP client, a public form, an incoming webhook or a visitor on a public booking page",
       ),
     name: z
       .string()
       .min(1)
       .max(EVENT_VIA_NAME_MAX_LENGTH)
-      .describe("The name of the API key, OAuth application, form or incoming webhook when the change was made"),
+      .describe(
+        "The name of the API key, OAuth application, form, incoming webhook or booking page when the change was made",
+      ),
   })
   .strict();
 

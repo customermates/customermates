@@ -93,7 +93,7 @@ describe("AgentRunnerAuthenticator", () => {
 
     expect(result).toEqual({
       ok: true,
-      runner: { id: RUNNER_ID, companyId: COMPANY_ID, name: "Office laptop", createdById: OWNER_ID },
+      runner: { id: RUNNER_ID, companyId: COMPANY_ID, name: "Office laptop", createdById: OWNER_ID, maxJobMinutes: 10 },
     });
     expect(revocation.revoked).toEqual([]);
   });
@@ -184,7 +184,13 @@ describe("AgentRunnerAuthenticator", () => {
 });
 
 describe("AgentRunnerAdmission", () => {
-  const RUNNER = { id: RUNNER_ID, companyId: COMPANY_ID, name: "Office laptop", createdById: OWNER_ID };
+  const RUNNER = {
+    id: RUNNER_ID,
+    companyId: COMPANY_ID,
+    name: "Office laptop",
+    createdById: OWNER_ID,
+    maxJobMinutes: 10,
+  };
 
   function admission(outcome: Awaited<ReturnType<AgentRunnerAuthenticator["authenticate"]>>) {
     const authenticate = vi.fn().mockResolvedValue(outcome);

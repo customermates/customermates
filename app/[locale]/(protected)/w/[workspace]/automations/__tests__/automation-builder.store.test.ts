@@ -645,6 +645,43 @@ describe("AutomationBuilderStore", () => {
       expect(store.form.name).toBe("Renamed");
     });
 
+    it("keeps a flow with a runner step as the same rule on a schedule, without a routine", () => {
+      const runner = "88888888-8888-4888-8888-888888888888";
+      const onRunner = { kind: "agent", prompt: "Review the open deals", runtime: "runner", runnerId: runner };
+      const { store, handoff } = openSaved();
+      store.openForRule(CONTEXT, { ...SAVED, effects: [onRunner] } as never, vi.fn());
+
+      store.setStart("schedule");
+
+      expect(handoff).not.toHaveBeenCalled();
+      expect(store.isOpen).toBe(true);
+      expect(store.startsOnSchedule).toBe(true);
+      expect(store.form.id).toBe(RULE);
+      expect(store.form.trigger).toMatchObject({ kind: "schedule", cronExpression: "0 9 * * *" });
+      expect(store.form.effects).toEqual([
+        expect.objectContaining({ kind: "agent", runtime: "runner", runnerId: runner }),
+      ]);
+
+      store.setStart("event");
+      expect(store.form.trigger).toMatchObject({ kind: "recordCreated", typeId: DEALS });
+      expect(store.form.id).toBe(RULE);
+    });
+
+    it("hands a Mate-only flow to a routine, but never a rule that is already scheduled", () => {
+      const { store, handoff } = openSaved();
+      store.setStart("schedule");
+      expect(handoff).toHaveBeenCalledTimes(1);
+
+      const scheduled = { kind: "schedule", cronExpression: "0 9 * * 1", timezone: "Europe/Berlin" };
+      store.openForRule(CONTEXT, { ...MATE_ONLY, trigger: scheduled } as never, vi.fn());
+      store.setStart("event");
+      store.setStart("schedule");
+
+      expect(handoff).toHaveBeenCalledTimes(1);
+      expect(store.isOpen).toBe(true);
+      expect(store.form.trigger.kind).toBe("schedule");
+    });
+
     it("resets a saved automation to its saved state", () => {
       const { store } = openSaved();
       store.setName("Renamed");

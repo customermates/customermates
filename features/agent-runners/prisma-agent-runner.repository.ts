@@ -2,11 +2,13 @@ import type {
   AgentRunnerHeartbeat,
   AgentRunnerLiveJob,
   AgentRunnerLookup,
+  AgentRunnerOwner,
   AgentRunnerRepo,
   AgentRunnerWaitingOwner,
   StoredAgentRunner,
 } from "./agent-runner.repo";
 
+import { agentRunnerOwnerKey } from "./agent-runner.repo";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { AgentRuntime, AgentJobStatus, Status } from "@/generated/prisma";
@@ -16,6 +18,7 @@ const RUNNER_SELECT = {
   name: true,
   machine: true,
   clients: true,
+  maxJobMinutes: true,
   lastSeenAt: true,
   revokedAt: true,
   createdById: true,
@@ -24,9 +27,7 @@ const RUNNER_SELECT = {
 
 const LIVE_STATUSES = [AgentJobStatus.claimed, AgentJobStatus.running];
 
-function ownerKey(companyId: string, userId: string): string {
-  return `${companyId}:${userId}`;
-}
+const ownerKey = agentRunnerOwnerKey;
 
 export class PrismaAgentRunnerRepo extends TenantRepository implements AgentRunnerRepo {
   listRunners(): Promise<StoredAgentRunner[]> {
@@ -37,11 +38,46 @@ export class PrismaAgentRunnerRepo extends TenantRepository implements AgentRunn
     });
   }
 
-  createRunner(data: { name: string; tokenHash: string }): Promise<StoredAgentRunner> {
+  createRunner(data: { name: string; tokenHash: string; maxJobMinutes?: number }): Promise<StoredAgentRunner> {
     return this.prisma.agentRunner.create({
-      data: { companyId: this.companyId, createdById: this.userId, name: data.name, tokenHash: data.tokenHash },
+      data: {
+        companyId: this.companyId,
+        createdById: this.userId,
+        name: data.name,
+        tokenHash: data.tokenHash,
+        ...(data.maxJobMinutes === undefined ? {} : { maxJobMinutes: data.maxJobMinutes }),
+      },
       select: RUNNER_SELECT,
     });
+  }
+
+  async updateRunnerJobMinutes(id: string, maxJobMinutes: number): Promise<StoredAgentRunner | null> {
+    const { count } = await this.prisma.agentRunner.updateMany({
+      where: { id, companyId: this.companyId, revokedAt: null },
+      data: { maxJobMinutes },
+    });
+    if (count === 0) return null;
+    return this.prisma.agentRunner.findFirst({ where: { id, companyId: this.companyId }, select: RUNNER_SELECT });
+  }
+
+  @BypassTenantGuard
+  async findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[], seenSince: Date): Promise<Map<string, number>> {
+    const longest = new Map<string, number>();
+    if (owners.length === 0) return longest;
+    const runners = await this.prisma.agentRunner.findMany({
+      where: {
+        companyId: { in: [...new Set(owners.map((owner) => owner.companyId))] },
+        createdById: { in: [...new Set(owners.map((owner) => owner.userId))] },
+        revokedAt: null,
+        lastSeenAt: { gte: seenSince },
+      },
+      select: { companyId: true, createdById: true, maxJobMinutes: true },
+    });
+    for (const runner of runners) {
+      const key = ownerKey(runner.companyId, runner.createdById);
+      longest.set(key, Math.max(longest.get(key) ?? 0, runner.maxJobMinutes));
+    }
+    return longest;
   }
 
   findRunner(id: string): Promise<Pick<StoredAgentRunner, "id" | "revokedAt" | "createdById"> | null> {

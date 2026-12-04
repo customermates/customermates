@@ -13,13 +13,14 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import * as ErrorReporter from "@/core/observability/server";
-import { AGENT_JOB_MAX_WALL_MS } from "@/features/agent-jobs/agent-job.schema";
 
 import {
   AGENT_RUNNER_JOB_ERRORS,
+  AGENT_RUNNER_JOB_MINUTES,
   AGENT_RUNNER_LIMITS,
   AgentJobClaimRequestSchema,
   AgentJobClaimResultSchema,
+  agentRunnerJobWallMs,
 } from "./agent-runner.schema";
 
 export type AgentRunnerTiming = { now(): number; sleep(ms: number, signal?: AbortSignal): Promise<void> };
@@ -99,7 +100,11 @@ export class ClaimAgentJobInteractor {
       jobId: claim.id,
       attempt: claim.attempt,
       runnerId: runner.id,
-      expiresAt: new Date(claim.confirmBy.getTime() + AGENT_JOB_MAX_WALL_MS + AGENT_RUNNER_LIMITS.mcpTokenGraceMs),
+      expiresAt: new Date(
+        claim.confirmBy.getTime() +
+          agentRunnerJobWallMs({ maxJobMinutes: AGENT_RUNNER_JOB_MINUTES.max }) +
+          AGENT_RUNNER_LIMITS.mcpTokenGraceMs,
+      ),
     });
     if (!issued.ok) {
       await this.jobs.finish(claim.id, runner, claim.attempt, {

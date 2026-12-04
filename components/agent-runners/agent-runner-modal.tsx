@@ -7,12 +7,13 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { FormInput } from "@/components/forms/form-input";
+import { FormSelect } from "@/components/forms/form-select";
 import { AppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppModal } from "@/components/modal";
 import { Alert } from "@/components/shared/alert";
 import { CopyableCode } from "@/components/shared/copyable-code";
-import { AGENT_RUNNER_LIMITS } from "@/features/agent-runners/agent-runner.schema";
+import { AGENT_RUNNER_JOB_MINUTES, AGENT_RUNNER_LIMITS } from "@/features/agent-runners/agent-runner.schema";
 import { useRootStore } from "@/core/stores/root-store.provider";
 
 import { AgentRunnerCommandsView } from "./agent-runner-commands-view";
@@ -22,6 +23,10 @@ export const AgentRunnerModal = observer(() => {
   const { agentRunnerModalStore: store } = useRootStore();
   const { createdToken, serverUrl } = store;
   const title = createdToken ? t("Runners.title") : t("Runners.addTitle");
+  const jobMinuteItems = AGENT_RUNNER_JOB_MINUTES.choices.map((minutes) => ({
+    value: String(minutes),
+    label: t("Runners.jobMinutesValue", { minutes }),
+  }));
 
   return (
     <AppModal size="xl" store={store} title={title}>
@@ -58,6 +63,16 @@ export const AgentRunnerModal = observer(() => {
                   inputId="agent-runner-name"
                   label={t("Common.table.columns.name")}
                   maxLength={AGENT_RUNNER_LIMITS.nameMaxLength}
+                />
+
+                <FormSelect
+                  description={t("Runners.jobMinutesDescription")}
+                  id="maxJobMinutes"
+                  inputId="agent-runner-job-minutes"
+                  items={jobMinuteItems}
+                  label={t("Runners.jobMinutes")}
+                  value={String(store.form.maxJobMinutes ?? AGENT_RUNNER_JOB_MINUTES.default)}
+                  onValueChange={(value) => store.onChange("maxJobMinutes", Number(value))}
                 />
               </div>
             )}

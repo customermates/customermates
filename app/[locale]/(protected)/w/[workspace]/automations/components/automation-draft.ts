@@ -21,8 +21,10 @@ import {
   AUTOMATION_AGENT_PROMPT_MAX_CHARS,
   AUTOMATION_BOOKING_CHANGES,
   AUTOMATION_DATE_OFFSET_MAX_DAYS,
+  ScheduleTriggerSchema,
 } from "@/features/automation-rules/automation-rule.schema";
 import { RECORD_NAME_TOKEN } from "@/features/automation-rules/automation-template";
+import { DEFAULT_ROUTINE_SCHEDULE } from "@/ee/routines/routine-schedule-preset";
 
 export const DRAFT_TRIGGER_KINDS = [
   "recordCreated",
@@ -34,7 +36,7 @@ export const DRAFT_TRIGGER_KINDS = [
   "webhookReceived",
   "bookingChanged",
 ] as const;
-export type DraftTriggerKind = (typeof DRAFT_TRIGGER_KINDS)[number] | "other";
+export type DraftTriggerKind = (typeof DRAFT_TRIGGER_KINDS)[number] | "schedule" | "other";
 
 export const DRAFT_CONDITION_OPERATORS = [
   "equals",
@@ -72,6 +74,7 @@ export type DraftTrigger = {
   direction: "before" | "after";
   atHour: string;
   timezone: string;
+  cronExpression: string;
   kept: AutomationTrigger | null;
 };
 
@@ -157,7 +160,7 @@ export function fieldOfList(model: AutomationBuilderModel, typeId: string, field
 export function draftHasRecord(trigger: DraftTrigger): boolean {
   if (trigger.kind === "other")
     return trigger.kept !== null && "typeId" in trigger.kept && Boolean(trigger.kept.typeId);
-  if (trigger.kind === "messageReceived") return false;
+  if (trigger.kind === "messageReceived" || trigger.kind === "schedule") return false;
   if (triggerListIsOptional(trigger.kind)) return Boolean(trigger.typeId);
   return true;
 }
@@ -275,6 +278,7 @@ export function emptyDraft(
       direction: "before",
       atHour: "8",
       timezone: options.timezone,
+      cronExpression: DEFAULT_ROUTINE_SCHEDULE.expression,
       kept: null,
     },
     conditions: [],
@@ -369,6 +373,14 @@ function triggerShape(
   const { typeId } = draft;
   if (draft.kind === "other") return draft.kept;
   if (draft.kind === "messageReceived") return { kind: "messageReceived", channel: draft.channel };
+  if (draft.kind === "schedule") {
+    const schedule = ScheduleTriggerSchema.safeParse({
+      kind: "schedule",
+      cronExpression: draft.cronExpression,
+      timezone: draft.timezone || "UTC",
+    });
+    return schedule.success ? schedule.data : null;
+  }
   if (draft.kind === "formSubmitted" || draft.kind === "webhookReceived") {
     if (typeId && !listOf(model, typeId)) return null;
     return { kind: draft.kind, ...(typeId ? { typeId } : {}) };
@@ -549,7 +561,7 @@ function keptTriggerUnavailable(trigger: AutomationTrigger, model: AutomationBui
 
 function triggerUnavailable(trigger: DraftTrigger, model: AutomationBuilderModel): DraftUnavailableKind | null {
   if (trigger.kind === "other") return trigger.kept ? keptTriggerUnavailable(trigger.kept, model) : null;
-  if (trigger.kind === "messageReceived" || !trigger.typeId) return null;
+  if (trigger.kind === "messageReceived" || trigger.kind === "schedule" || !trigger.typeId) return null;
   const list = listOf(model, trigger.typeId);
   if (!list) return "list";
   if (trigger.kind === "recordUpdated")
@@ -803,10 +815,12 @@ function triggerToDraft(trigger: AutomationTrigger, model: AutomationBuilderMode
     direction: trigger.kind === "dateReached" ? trigger.direction : base.direction,
     atHour: trigger.kind === "dateReached" ? String(trigger.atHour) : base.atHour,
     timezone: trigger.timezone ?? base.timezone,
+    cronExpression: trigger.kind === "schedule" ? trigger.cronExpression : base.cronExpression,
     kept: null,
   };
   const offered =
-    (DRAFT_TRIGGER_KINDS as readonly string[]).includes(trigger.kind) && !("sourceId" in trigger && trigger.sourceId);
+    (trigger.kind === "schedule" || (DRAFT_TRIGGER_KINDS as readonly string[]).includes(trigger.kind)) &&
+    !("sourceId" in trigger && trigger.sourceId);
   if (offered) {
     if (equal(toTrigger(candidate, model, false), withToday(trigger, candidate.timezone))) return candidate;
     const missing = triggerUnavailable(candidate, model);
@@ -848,6 +862,7 @@ export function seedToDraft(
       conditions: seed.conditions ?? [],
       effects: seed.effects,
       disabledReason: null,
+      nextFireAt: null,
       lastRunAt: null,
       lastRunStatus: null,
       createdAt: "",

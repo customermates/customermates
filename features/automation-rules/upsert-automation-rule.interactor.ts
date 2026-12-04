@@ -1,9 +1,15 @@
+import equal from "fast-deep-equal/es6";
 import { z } from "zod";
 
 import type { Validated } from "@/core/validation/validation.utils";
 import type { AutomationAgentJobQueue, AutomationPlanLimits, AutomationRecordPort } from "./automation-ports";
 import type { AutomationRuleRepo, StoredAutomationRule } from "./automation-rule.repo";
-import type { AutomationEffect, AutomationRuleDto, UpsertAutomationRuleData } from "./automation-rule.schema";
+import type {
+  AutomationEffect,
+  AutomationRuleDto,
+  AutomationTrigger,
+  UpsertAutomationRuleData,
+} from "./automation-rule.schema";
 import type { ResolvedSteps } from "./automation-step-references";
 import type { AgentRuntimeAvailabilitySource } from "./get-agent-runtime-availability.interactor";
 
@@ -27,6 +33,7 @@ import {
   automationRuleFinalStateIssues,
   triggerTypeId,
 } from "./automation-rule.schema";
+import { nextScheduleFireAt } from "./automation-schedule";
 import { needsAgentRuntimes, resolveStepReferences } from "./automation-step-references";
 
 function mergeFinalState(previous: StoredAutomationRule | null, update: UpsertAutomationRuleData) {
@@ -94,6 +101,7 @@ export class UpsertAutomationRuleInteractor extends AuthenticatedInteractor<
         trigger: state.trigger,
         conditions: state.conditions,
         effects: steps.effects,
+        ...this.nextFireAt(previous, state.trigger),
       },
       ruleConditionPlan(state.trigger, state.conditions, model).subscription,
     );
@@ -105,6 +113,15 @@ export class UpsertAutomationRuleInteractor extends AuthenticatedInteractor<
       });
     }
     return { ok: true as const, data: toAutomationRuleDto(saved) };
+  }
+
+  private nextFireAt(previous: StoredAutomationRule | null, trigger: AutomationTrigger): { nextFireAt?: Date | null } {
+    if (trigger.kind !== "schedule") return previous?.nextFireAt ? { nextFireAt: null } : {};
+    const unchanged =
+      previous?.enabled &&
+      previous.nextFireAt &&
+      equal(AutomationTriggerSchema.safeParse(previous.trigger).data, trigger);
+    return unchanged ? {} : { nextFireAt: nextScheduleFireAt(trigger, this.clock()) };
   }
 
   private async resolveSteps(effects: AutomationEffect[]): Promise<ResolvedSteps> {

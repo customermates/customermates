@@ -16,6 +16,7 @@ export type StoredAutomationRule = {
   conditions: Prisma.JsonValue;
   effects: Prisma.JsonValue;
   disabledReason: string | null;
+  nextFireAt: Date | null;
   lastRunAt: Date | null;
   lastRunStatus: AutomationRunStatus | null;
   createdAt: Date;
@@ -53,7 +54,10 @@ export type AutomationRuleWrite = {
   trigger: Prisma.InputJsonValue;
   conditions: Prisma.InputJsonValue;
   effects: Prisma.InputJsonValue;
+  nextFireAt?: Date | null;
 };
+
+export type AutomationScheduleAdvance = { companyId: string; ruleId: string; from: Date; to: Date | null };
 
 export type AutomationRunAdmission = {
   companyId: string;
@@ -104,6 +108,7 @@ export abstract class AutomationRuleRepo {
     id: string,
     enabled: boolean,
     disabledReason: string | null,
+    nextFireAt?: Date | null,
   ): Promise<StoredAutomationRule | null>;
   abstract deleteRule(id: string): Promise<boolean>;
   abstract countActiveRules(excludeId?: string): Promise<number>;
@@ -135,6 +140,12 @@ export abstract class AutomationRuleRepo {
     limits: { companies: number; perCompany: number },
   ): Promise<StaleAutomationRuleRun[]>;
   abstract findDateRulesUnscoped(args: { afterId?: string; limit: number }): Promise<StoredAutomationRule[]>;
+  abstract findDueScheduleRulesUnscoped(args: {
+    now: Date;
+    afterId?: string;
+    limit: number;
+  }): Promise<StoredAutomationRule[]>;
+  abstract advanceScheduleUnscoped(advance: AutomationScheduleAdvance): Promise<boolean>;
   abstract findDateCandidatesCompanyWide(args: {
     companyId: string;
     typeId: string;

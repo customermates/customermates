@@ -68,9 +68,13 @@ La CLI gira con l’account che ha avviato il runner. Presentare un testo come d
 
 ## Che cosa succede a un lavoro? [#what-happens-to-a-job]
 
-Un lavoro aspetta in coda finché un runner del suo proprietario lo prende. Una presa in carico che il runner non conferma entro un minuto, per esempio perché è stato fermato in quel momento, torna in coda entro pochi minuti. Un lavoro che nessun runner ritira entro 15 minuti termina come scaduto. Un lavoro confermato può durare poco meno di dieci minuti; poi il runner ferma la CLI e tutto ciò che ha avviato, e il lavoro termina come scaduto. Un lavoro confermato non viene mai eseguito una seconda volta: se il runner sparisce mentre il lavoro è in corso, il lavoro termina come scaduto pochi minuti dopo la fine dei suoi dieci minuti. Se la CLI fallisce, il lavoro termina come non riuscito, con il motivo. Quando un runner viene revocato, i suoi lavori terminano come annullati. Un lavoro già concluso, scaduto o annullato non può più essere modificato da un rapporto tardivo di un runner, e il runner ferma la sua CLI quando lo spazio di lavoro glielo comunica.
+Un lavoro aspetta in coda finché un runner del suo proprietario lo prende. Una presa in carico che il runner non conferma entro un minuto, per esempio perché è stato fermato in quel momento, torna in coda entro pochi minuti. Un lavoro che nessun runner ritira entro 15 minuti termina come scaduto; quando uno dei tuoi runner ha un limite di tempo superiore a 10 minuti, un lavoro aspetta altrettanti minuti in più, perché il runner potrebbe essere occupato con un lavoro lungo. Un lavoro confermato può durare poco meno del limite di tempo del runner che l’ha confermato, 10 minuti salvo che tu ne imposti di più; poi il runner ferma la CLI e tutto ciò che ha avviato, e il lavoro termina come scaduto. Un lavoro confermato non viene mai eseguito una seconda volta: se il runner sparisce mentre il lavoro è in corso, il lavoro termina come scaduto pochi minuti dopo la fine del suo limite di tempo. Se la CLI fallisce, il lavoro termina come non riuscito, con il motivo. Quando un runner viene revocato, i suoi lavori terminano come annullati. Un lavoro già concluso, scaduto o annullato non può più essere modificato da un rapporto tardivo di un runner, e il runner ferma la sua CLI quando lo spazio di lavoro glielo comunica.
 
 In uno spazio di lavoro possono lavorare più runner. I lavori di un membro vanno ai runner di quel membro, e ogni lavoro a uno solo di essi. Un passaggio dell’agente che indica un runner aspetta quel runner.
+
+### Come do più tempo a un runner? [#time-limit]
+
+Scegli **Limite di tempo per lavoro** quando aggiungi il runner, oppure modificalo accanto al tuo runner nella scheda **Runner**: da 10 minuti, il valore predefinito, fino a 120 minuti. Il nuovo limite vale per i lavori che il runner conferma da quel momento, e la chiave del lavoro resta valida per altrettanto tempo. Solo il membro che ha aggiunto un runner può cambiarne il limite. Un runner lavora a un lavoro alla volta, quindi un lavoro lungo ritarda quelli che lo seguono. Il limite di 25 chiamate agli strumenti per lavoro resta invariato.
 
 ## Come capisco se un runner è online? [#is-it-online]
 
@@ -88,7 +92,7 @@ I runner parlano con lo spazio di lavoro via REST con `Authorization: Bearer cmr
 
 - `POST /api/v1/runner/heartbeat` segnala la macchina e le CLI che il runner può avviare.
 - `POST /api/v1/runner/jobs/claim` attende fino a 25 secondi e risponde 200 con un lavoro del membro del runner, il suo numero di tentativo e le sue credenziali MCP, oppure 204 se non ne è arrivato nessuno.
-- `POST /api/v1/runner/jobs/{id}/start` conferma il tentativo preso in carico, avvia il lavoro e risponde per quanti secondi può durare.
+- `POST /api/v1/runner/jobs/{id}/start` conferma il tentativo preso in carico, avvia il lavoro e risponde per quanti secondi può durare, secondo il limite di tempo del runner.
 - `POST /api/v1/runner/jobs/{id}/events` aggiunge eventi di trascrizione di quel tentativo e risponde 409 quando il lavoro è chiuso.
 - `POST /api/v1/runner/jobs/{id}/result` segnala `succeeded`, `failed` o `timedOut` per quel tentativo con la risposta finale e, se la CLI li riporta, i token consumati.
 
@@ -107,7 +111,7 @@ Solo tramite un prompt che hai impostato. Se un prompt contiene testo di persone
 No. Un runner esegue solo i lavori del membro che lo ha aggiunto: la macchina di un altro membro non riceve quindi mai una chiave che agisce come te. Per eseguire i tuoi passaggi dell’agente su un runner, aggiungi il tuo.
 </FaqItem>
 <FaqItem question="E se la mia macchina è spenta?">
-I tuoi lavori restano in coda fino a 15 minuti e poi terminano come scaduti. Dopo 10 minuti senza uno dei tuoi runner ricevi una notifica.
+I tuoi lavori restano in coda fino a 15 minuti, più a lungo se uno dei tuoi runner ha un limite di tempo superiore a 10 minuti, e poi terminano come scaduti. Dopo 10 minuti senza uno dei tuoi runner ricevi una notifica.
 </FaqItem>
 <FaqItem question="Posso far girare il runner su un server?">
 Sì. Va bene qualsiasi macchina con Node 24 o Docker, una CLI con l’accesso effettuato e una connessione all’indirizzo del tuo Customermates, per esempio una macchina virtuale sempre accesa.

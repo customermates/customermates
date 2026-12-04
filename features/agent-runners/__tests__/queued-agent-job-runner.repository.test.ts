@@ -8,7 +8,13 @@ import { QueuedAgentJobRunnerRepo } from "../queued-agent-job-runner.repository"
 const COMPANY = "00000000-0000-4000-8000-000000000011";
 const MEMBER = "00000000-0000-4000-8000-000000000010";
 const OTHER_MEMBER = "00000000-0000-4000-8000-000000000020";
-const RUNNER = { id: "00000000-0000-4000-8000-0000000000c1", companyId: COMPANY, name: "ws-main", createdById: MEMBER };
+const RUNNER = {
+  id: "00000000-0000-4000-8000-0000000000c1",
+  companyId: COMPANY,
+  name: "ws-main",
+  createdById: MEMBER,
+  maxJobMinutes: 10,
+};
 const OTHER_RUNNER = { ...RUNNER, id: "00000000-0000-4000-8000-0000000000c2", name: "laptop" };
 const FOREIGN_RUNNER = { ...RUNNER, companyId: "00000000-0000-4000-8000-000000000099", name: "elsewhere" };
 const NOW = new Date("2026-11-17T09:00:00.000Z");
@@ -117,6 +123,18 @@ describe("QueuedAgentJobRunnerRepo", () => {
     expect(await repo.start(job.id, RUNNER, 2)).toEqual(new Date(NOW.getTime() + AGENT_JOB_MAX_WALL_MS));
     expect(jobs.jobs.get(job.id)?.status).toBe("running");
     expect(await repo.start(job.id, RUNNER, 2)).toBeNull();
+  });
+
+  it("keeps a job open for the time limit of the runner that confirms it", async () => {
+    const { jobs, repo } = setup();
+    const claimed = () =>
+      jobs.add({ runtime: "runner", status: "claimed", runnerId: RUNNER.id, attempts: 1, timeoutAt: CONFIRM_BY });
+    const minutes = (count: number) => new Date(NOW.getTime() + count * 60_000);
+
+    expect(await repo.start(claimed().id, { ...RUNNER, maxJobMinutes: 60 }, 1)).toEqual(minutes(60));
+    expect(await repo.start(claimed().id, { ...RUNNER, maxJobMinutes: 120 }, 1)).toEqual(minutes(120));
+    expect(await repo.start(claimed().id, { ...RUNNER, maxJobMinutes: 500 }, 1)).toEqual(minutes(120));
+    expect(await repo.start(claimed().id, { ...RUNNER, maxJobMinutes: 1 }, 1)).toEqual(minutes(10));
   });
 
   it("does not start a claimed attempt whose confirmation was due at this moment or earlier", async () => {

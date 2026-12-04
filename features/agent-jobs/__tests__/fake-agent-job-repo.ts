@@ -4,6 +4,7 @@ import type {
   AgentJobFilter,
   AgentJobFinish,
   AgentJobQueueEntry,
+  AgentJobWaitingEntry,
   AgentJobRepo,
   AgentJobRunRule,
   AgentJobSweepOutcome,
@@ -225,12 +226,12 @@ export class FakeAgentJobRepo implements AgentJobRepo {
     runtimes: readonly AgentRuntime[];
     queuedBefore: Date;
     limit: number;
-  }): Promise<AgentJobQueueEntry[]> {
+  }): Promise<AgentJobWaitingEntry[]> {
     const stale = [...this.jobs.values()]
       .filter((job) => job.status === "queued" && args.runtimes.includes(job.runtime))
       .filter((job) => job.queuedAt < args.queuedBefore)
       .slice(0, args.limit)
-      .map(({ id, companyId, ownerUserId, runtime }) => ({ id, companyId, ownerUserId, runtime }));
+      .map(({ id, companyId, ownerUserId, runtime, queuedAt }) => ({ id, companyId, ownerUserId, runtime, queuedAt }));
     return Promise.resolve(stale);
   }
 
@@ -258,15 +259,18 @@ export class FakeAgentJobRepo implements AgentJobRepo {
   }
 
   expireQueuedUnscoped(args: {
+    jobIds: string[];
     runtimes: readonly AgentRuntime[];
     queuedBefore: Date;
     now: Date;
-    limit: number;
   }): Promise<number> {
     return this.close(
-      (job) => job.status === "queued" && args.runtimes.includes(job.runtime) && job.queuedAt < args.queuedBefore,
+      (job) =>
+        args.jobIds.includes(job.id) &&
+        job.status === "queued" &&
+        args.runtimes.includes(job.runtime) &&
+        job.queuedAt < args.queuedBefore,
       { status: "timedOut", error: "queueExpired", finishedAt: args.now },
-      args.limit,
     );
   }
 

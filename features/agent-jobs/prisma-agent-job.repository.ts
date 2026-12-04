@@ -4,6 +4,7 @@ import type {
   AgentJobFilter,
   AgentJobFinish,
   AgentJobQueueEntry,
+  AgentJobWaitingEntry,
   AgentJobRepo,
   AgentJobRunRule,
   AgentJobSweepOutcome,
@@ -341,25 +342,15 @@ export class PrismaAgentJobRepo extends TenantRepository implements AgentJobRepo
 
   @BypassTenantGuard
   async expireQueuedUnscoped(args: {
+    jobIds: string[];
     runtimes: readonly AgentRuntime[];
     queuedBefore: Date;
     now: Date;
-    limit: number;
   }): Promise<number> {
-    const waiting = await this.prisma.agentJob.findMany({
-      where: {
-        status: AgentJobStatus.queued,
-        runtime: { in: [...args.runtimes] },
-        queuedAt: { lt: args.queuedBefore },
-      },
-      select: { id: true },
-      orderBy: { queuedAt: "asc" },
-      take: args.limit,
-    });
-    if (waiting.length === 0) return 0;
+    if (args.jobIds.length === 0) return 0;
     const { count } = await this.prisma.agentJob.updateMany({
       where: {
-        id: { in: waiting.map((job) => job.id) },
+        id: { in: args.jobIds },
         status: AgentJobStatus.queued,
         runtime: { in: [...args.runtimes] },
         queuedAt: { lt: args.queuedBefore },
@@ -437,14 +428,14 @@ export class PrismaAgentJobRepo extends TenantRepository implements AgentJobRepo
     runtimes: readonly AgentRuntime[];
     queuedBefore: Date;
     limit: number;
-  }): Promise<AgentJobQueueEntry[]> {
+  }): Promise<AgentJobWaitingEntry[]> {
     return this.prisma.agentJob.findMany({
       where: {
         status: AgentJobStatus.queued,
         runtime: { in: [...args.runtimes] },
         queuedAt: { lt: args.queuedBefore },
       },
-      select: { id: true, companyId: true, ownerUserId: true, runtime: true },
+      select: { id: true, companyId: true, ownerUserId: true, runtime: true, queuedAt: true },
       orderBy: { queuedAt: "asc" },
       take: args.limit,
     });

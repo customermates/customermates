@@ -6,6 +6,7 @@ import type {
   AutomationRuleWrite,
   AutomationRunAdmission,
   AutomationRunSettlement,
+  AutomationScheduleAdvance,
   StoredAutomationRule,
   StoredAutomationRuleRun,
 } from "../automation-rule.repo";
@@ -35,6 +36,7 @@ export class FakeAutomationRuleRepo extends AutomationRuleRepo {
       typeId: null,
       conditions: [],
       disabledReason: null,
+      nextFireAt: null,
       lastRunAt: null,
       lastRunStatus: null,
       createdAt: new Date("2026-11-01T00:00:00.000Z"),
@@ -75,10 +77,15 @@ export class FakeAutomationRuleRepo extends AutomationRuleRepo {
     return Promise.resolve(stored);
   }
 
-  setEnabled(id: string, enabled: boolean, disabledReason: string | null) {
+  setEnabled(id: string, enabled: boolean, disabledReason: string | null, nextFireAt?: Date | null) {
     const rule = this.rules.get(id);
     if (!rule) return Promise.resolve(null);
-    const updated = { ...rule, enabled, disabledReason: enabled ? null : disabledReason };
+    const updated = {
+      ...rule,
+      enabled,
+      disabledReason: enabled ? null : disabledReason,
+      nextFireAt: nextFireAt === undefined ? rule.nextFireAt : nextFireAt,
+    };
     this.rules.set(id, updated);
     return Promise.resolve(updated);
   }
@@ -239,6 +246,30 @@ export class FakeAutomationRuleRepo extends AutomationRuleRepo {
         .sort((left, right) => left.id.localeCompare(right.id))
         .slice(0, args.limit),
     );
+  }
+
+  findDueScheduleRulesUnscoped(args: { now: Date; afterId?: string; limit: number }) {
+    return Promise.resolve(
+      [...this.rules.values()]
+        .filter(
+          (rule) =>
+            rule.enabled &&
+            rule.triggerKind === "schedule" &&
+            rule.nextFireAt !== null &&
+            rule.nextFireAt <= args.now &&
+            (!args.afterId || rule.id > args.afterId),
+        )
+        .sort((left, right) => left.id.localeCompare(right.id))
+        .slice(0, args.limit),
+    );
+  }
+
+  advanceScheduleUnscoped(advance: AutomationScheduleAdvance) {
+    const rule = this.rules.get(advance.ruleId);
+    if (!rule || rule.companyId !== advance.companyId || rule.nextFireAt?.getTime() !== advance.from.getTime())
+      return Promise.resolve(false);
+    this.rules.set(rule.id, { ...rule, nextFireAt: advance.to });
+    return Promise.resolve(true);
   }
 
   findDateCandidatesCompanyWide(args: { afterRecordId?: string; limit: number }) {

@@ -86,6 +86,8 @@ export type AgentJobQueueEntry = {
   runtime: AgentRuntime;
 };
 
+export type AgentJobWaitingEntry = AgentJobQueueEntry & { queuedAt: Date };
+
 export type AgentJobRunRule = {
   runId: string;
   ruleId: string;
@@ -134,16 +136,16 @@ export abstract class AgentJobRepo {
     runtimes: readonly AgentRuntime[];
     queuedBefore: Date;
     limit: number;
-  }): Promise<AgentJobQueueEntry[]>;
+  }): Promise<AgentJobWaitingEntry[]>;
   abstract findOldestQueuedUnscoped(args: {
     companyId: string;
     runtimes: readonly AgentRuntime[];
   }): Promise<AgentJobQueueEntry | null>;
   abstract expireQueuedUnscoped(args: {
+    jobIds: string[];
     runtimes: readonly AgentRuntime[];
     queuedBefore: Date;
     now: Date;
-    limit: number;
   }): Promise<number>;
   abstract cancelForRunnerUnscoped(args: { companyId: string; runnerId: string; now: Date }): Promise<number>;
   abstract cancelQueuedForRuleUnscoped(args: { companyId: string; ruleId: string; now: Date }): Promise<number>;

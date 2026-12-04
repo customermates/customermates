@@ -1,6 +1,6 @@
 import type { Validated } from "@/core/validation/validation.utils";
 import type { AutomationAgentJobQueue, AutomationPlanLimits } from "./automation-ports";
-import type { AutomationRuleRepo } from "./automation-rule.repo";
+import type { AutomationRuleRepo, StoredAutomationRule } from "./automation-rule.repo";
 import type { AutomationRuleDto, SetAutomationRuleEnabledData } from "./automation-rule.schema";
 
 import { Resource } from "@/generated/prisma";
@@ -11,7 +11,12 @@ import { failAuthorization, failConflict, failNotFound } from "@/core/validation
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { toAutomationRuleDto } from "./automation-rule-dto";
-import { AutomationRuleDtoSchema, SetAutomationRuleEnabledSchema } from "./automation-rule.schema";
+import {
+  AutomationRuleDtoSchema,
+  AutomationTriggerSchema,
+  SetAutomationRuleEnabledSchema,
+} from "./automation-rule.schema";
+import { nextScheduleFireAt } from "./automation-schedule";
 
 @TenantInteractor({ resource: Resource.routines, manage: "update" })
 export class SetAutomationRuleEnabledInteractor extends AuthenticatedInteractor<
@@ -44,10 +49,22 @@ export class SetAutomationRuleEnabledInteractor extends AuthenticatedInteractor<
         });
       }
     }
-    const updated = await this.repo.setEnabled(id, enabled, enabled ? null : "disabledByUser");
+    const updated = await this.repo.setEnabled(
+      id,
+      enabled,
+      enabled ? null : "disabledByUser",
+      ...this.restartedSchedule(rule, enabled),
+    );
     if (!updated) return failNotFound(CustomErrorCode.automationRuleNotFound, ["id"]);
     if (!enabled)
       await this.agentJobs.cancelQueuedForRuleUnscoped({ companyId: this.companyId, ruleId: id, now: this.clock() });
     return { ok: true as const, data: toAutomationRuleDto(updated) };
+  }
+
+  private restartedSchedule(rule: StoredAutomationRule, enabled: boolean): [Date | null] | [] {
+    if (!enabled || rule.enabled) return [];
+    const trigger = AutomationTriggerSchema.safeParse(rule.trigger);
+    if (!trigger.success || trigger.data.kind !== "schedule") return [];
+    return [nextScheduleFireAt(trigger.data, this.clock())];
   }
 }

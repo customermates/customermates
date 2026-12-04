@@ -559,6 +559,7 @@ function startFixtures(
       triggerEvent: null,
       triggerEntityId: null,
       triggerPayload: null,
+      untrustedOrigin: false,
       routine: claimedRoutine,
       ...overrides.run,
     }),
@@ -718,7 +719,9 @@ describe("StartRoutineRunInteractor", () => {
         creditCeilingMicrocents: 10_000_000,
       }),
     );
-    expect(sendAgentMessage.invokeRoutine).toHaveBeenCalledWith(expect.objectContaining({ clientRequestId: RUN_ID }));
+    expect(sendAgentMessage.invokeRoutine).toHaveBeenCalledWith(expect.objectContaining({ clientRequestId: RUN_ID }), {
+      untrustedOrigin: false,
+    });
     expect(conversations.createAndLinkRoutineConversationForRun).toHaveBeenCalledBefore(sendAgentMessage.invokeRoutine);
   });
 
@@ -801,6 +804,7 @@ describe("StartRoutineRunInteractor", () => {
       expect.objectContaining({
         text: expect.stringContaining("Claimed prompt"),
       }),
+      { untrustedOrigin: false },
     );
     expect(sendAgentMessage.invokeRoutine).not.toHaveBeenCalledWith(
       expect.objectContaining({ text: expect.stringContaining("Old prompt") }),

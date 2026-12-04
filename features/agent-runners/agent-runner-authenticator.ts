@@ -52,7 +52,13 @@ export class AgentRunnerAuthenticator {
 
     return {
       ok: true,
-      runner: { id: stored.id, companyId: stored.companyId, name: stored.name, createdById: stored.createdById },
+      runner: {
+        id: stored.id,
+        companyId: stored.companyId,
+        name: stored.name,
+        createdById: stored.createdById,
+        maxJobMinutes: stored.maxJobMinutes,
+      },
     };
   }
 }

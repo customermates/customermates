@@ -68,9 +68,13 @@ The CLI runs as the account that started the runner. Framing a text as data lowe
 
 ## What happens to a job? [#what-happens-to-a-job]
 
-A job waits in the queue until a runner of its owner claims it. A claim that the runner does not confirm within a minute, for example because the runner was stopped at that moment, goes back to the queue within a few minutes. A job that no runner picks up within 15 minutes ends as timed out. A confirmed job may run for just under ten minutes; then the runner stops the CLI and everything the CLI started, and the job ends as timed out. A confirmed job is never run a second time: if the runner goes away while the job runs, the job ends as timed out a few minutes after its ten minutes have passed. If the CLI fails, the job ends as failed with the reason. When a runner is revoked, its jobs end as cancelled. A job that is already finished, timed out or cancelled cannot be changed by a late report from a runner, and the runner stops its CLI when the workspace tells it so.
+A job waits in the queue until a runner of its owner claims it. A claim that the runner does not confirm within a minute, for example because the runner was stopped at that moment, goes back to the queue within a few minutes. A job that no runner picks up within 15 minutes ends as timed out; when one of your runners has a time limit above 10 minutes, a job waits that many minutes longer, because the runner may be busy with a long job. A confirmed job may run until just under the time limit of the runner that confirmed it, 10 minutes unless you set more; then the runner stops the CLI and everything the CLI started, and the job ends as timed out. A confirmed job is never run a second time: if the runner goes away while the job runs, the job ends as timed out a few minutes after its time limit has passed. If the CLI fails, the job ends as failed with the reason. When a runner is revoked, its jobs end as cancelled. A job that is already finished, timed out or cancelled cannot be changed by a late report from a runner, and the runner stops its CLI when the workspace tells it so.
 
 Several runners can work in one workspace. Each member's jobs go to that member's own runners, and each job to exactly one of them. An agent step that names a runner waits for that runner.
+
+### How do I give a runner more time? [#time-limit]
+
+Choose **Time limit per job** when you add the runner, or change it next to your runner on the **Runners** card: from 10 minutes, the default, up to 120 minutes. The new limit applies to jobs the runner confirms from then on, and the job's key stays valid for that long. Only the member who added a runner can change its limit. A runner works on one job at a time, so a long job delays the jobs behind it. The limit of 25 tool calls per job stays the same.
 
 ## How do I know that a runner is online? [#is-it-online]
 
@@ -88,7 +92,7 @@ Runners talk to the workspace over REST with `Authorization: Bearer cmr_...`, th
 
 - `POST /api/v1/runner/heartbeat` reports the machine and the CLIs the runner can start.
 - `POST /api/v1/runner/jobs/claim` waits up to 25 seconds and answers 200 with a job of the runner's member, its attempt number and its MCP credentials, or 204 when none arrived.
-- `POST /api/v1/runner/jobs/{id}/start` confirms the claimed attempt, starts the job and answers how many seconds it may run.
+- `POST /api/v1/runner/jobs/{id}/start` confirms the claimed attempt, starts the job and answers how many seconds it may run, following the runner's time limit.
 - `POST /api/v1/runner/jobs/{id}/events` appends transcript events of that attempt and answers 409 once the job is closed.
 - `POST /api/v1/runner/jobs/{id}/result` reports `succeeded`, `failed` or `timedOut` for that attempt with the final answer and, when the CLI reports them, tokens.
 
@@ -107,7 +111,7 @@ Only through a prompt you set up. If a prompt carries text from outsiders or fro
 No. A runner runs only the jobs of the member who added it, so no other member's machine ever receives a key that acts as you. To run your agent steps on a runner, add your own.
 </FaqItem>
 <FaqItem question="What if my machine is switched off?">
-Your jobs wait in the queue for up to 15 minutes and then end as timed out. After 10 minutes without one of your runners, you get a notification.
+Your jobs wait in the queue for up to 15 minutes, longer when one of your runners has a time limit above 10 minutes, and then end as timed out. After 10 minutes without one of your runners, you get a notification.
 </FaqItem>
 <FaqItem question="Can I run the runner on a server?">
 Yes. Any machine with Node 24 or Docker, one signed-in CLI and a connection to your Customermates address works, for example an always-on virtual machine.

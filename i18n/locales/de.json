@@ -204,6 +204,7 @@
           "messageReceived": "eine Nachricht eintrifft",
           "recordCreated": "ein Datensatz angelegt wird",
           "recordUpdated": "ein Datensatz geändert wird",
+          "schedule": "ein Zeitplan fällig ist",
           "webhookReceived": "ein Webhook eingeht"
         }
       },
@@ -1092,6 +1093,7 @@
       "channelChat": "Chat",
       "channelEmail": "E-Mail",
       "choose": "Auswählen …",
+      "cronExpression": "Cron-Ausdruck",
       "dateField": "Datumsfeld",
       "days": "Tage",
       "daysFromToday": "Tage ab heute",
@@ -1117,6 +1119,9 @@
       "notificationKind": "Erscheint in der Glocke als",
       "operator": "Bedingung",
       "placeholders": "In Titeln und Details wird {recordName} durch den Namen des Datensatzes ersetzt und {ruleName} durch den Namen dieser Automatisierung.",
+      "schedule": "Zeitplan",
+      "scheduleCustom": "Eigener (Cron)",
+      "scheduleSummary": "{schedule} ({timezone}). Jeder Lauf startet ohne Datensatz.",
       "timezone": "Zeitzone",
       "title": "Titel",
       "titleEdit": "Automatisierung bearbeiten",
@@ -1218,6 +1223,7 @@
       "messageReceived": "Wenn eine Nachricht eingeht",
       "recordCreated": "Wenn in {list} ein Datensatz angelegt wird",
       "recordUpdated": "Wenn ein Datensatz in {list} geändert wird",
+      "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Wenn ein eingehender Webhook Daten liefert"
     },
     "title": "Automatisierungen",
@@ -1495,8 +1501,7 @@
       "event": "Bei einem Ereignis",
       "label": "Wie sie startet",
       "replacesEventVersion": "Beim Speichern ersetzt diese Fassung die bisherige, ereignisgesteuerte Automatisierung. Abbrechen lässt sie unverändert.",
-      "schedule": "Nach Zeitplan",
-      "scheduleNeedsMateOnly": "Eine geplante Automatisierung führt nur Mate aus. Entferne die anderen Schritte, um zu wechseln."
+      "schedule": "Nach Zeitplan"
     },
     "truncated": "Diese Liste fasst höchstens {rules} Automatisierungen und {routines} geplante Automatisierungen, und dein Arbeitsbereich hat mehr. Die nicht aufgeführten laufen weiter.",
     "unavailable": {
@@ -6397,6 +6402,11 @@
     "empty": "Du hast noch keinen Runner. Füge einen hinzu, um Agentenschritte mit deiner eigenen CLI auszuführen.",
     "installDescription": "Benötigt Node 24 und Claude Code, Codex oder Gemini CLI, auf diesem Rechner angemeldet.",
     "installTitle": "Mit Node starten",
+    "jobMinutes": "Zeitlimit pro Auftrag",
+    "jobMinutesDescription": "Wie lange ein Auftrag laufen darf, bevor der Runner ihn stoppt, von 10 bis 120 Minuten. Aufträge, die hinter einem langen Auftrag warten, warten auch länger, bevor sie mit Zeitüberschreitung enden.",
+    "jobMinutesFor": "Zeitlimit pro Auftrag auf {name}",
+    "jobMinutesMeta": "bis zu {minutes} Min. pro Auftrag",
+    "jobMinutesValue": "{minutes} Min.",
     "noClients": "Keine CLI gefunden",
     "offline": {
       "body": "Deine Agent-Aufträge warten, und seit 10 Minuten hat sich kein Runner von dir verbunden, der sie übernehmen könnte. Starte deinen Runner oder prüfe den Rechner, auf dem er läuft. Ein Auftrag, der länger als 15 Minuten wartet, endet mit Zeitüberschreitung.",

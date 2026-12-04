@@ -10,14 +10,35 @@ import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { actionData } from "@/core/utils/action-data";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
-import { refreshAgentRunnersAction, revokeAgentRunnerAction } from "./actions";
+import { refreshAgentRunnersAction, revokeAgentRunnerAction, updateAgentRunnerAction } from "./actions";
 
 export class AgentRunnersStore extends BaseDataViewStore<ListedAgentRunner> {
   constructor(rootStore: RootStore) {
     super(rootStore, Resource.api);
 
-    makeObservable(this, { revoke: action, canRevoke: computed, hasLiveRunner: computed });
+    makeObservable(this, {
+      revoke: action,
+      setJobMinutes: action,
+      canRevoke: computed,
+      hasLiveRunner: computed,
+    });
   }
+
+  canSetJobMinutes(runner: Pick<ListedAgentRunner, "createdById" | "revokedAt">): boolean {
+    return runner.revokedAt === null && runner.createdById === this.rootStore.userStore.user?.id && this.canManage;
+  }
+
+  setJobMinutes = (id: string, maxJobMinutes: number): Promise<boolean> =>
+    this.rootStore.loadingOverlayStore.withLoading(async () => {
+      const result = await updateAgentRunnerAction({ id, maxJobMinutes });
+      if (!result.ok) {
+        toastZodErrorTree(result.error);
+        return false;
+      }
+
+      await this.refresh();
+      return true;
+    });
 
   get canRevoke(): boolean {
     return this.rootStore.userStore.can(Resource.api, Action.delete);

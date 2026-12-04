@@ -4,8 +4,10 @@ import type { PublicTenant } from "@/core/network/public-tenant";
 import type { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 import type { AppLocale } from "@/i18n/locale-registry";
+import type { EventVia } from "@/features/event/event-via";
 
 import { admitAll } from "@/core/network/public-access";
+import { eventVia } from "@/features/event/event-via";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { env } from "@/env";
 import { Action, ConnectedAccountStatus, Resource } from "@/generated/prisma";
@@ -55,8 +57,12 @@ export class PublicBookingAccess {
     return admitAll([[this.limiters.perLink, `link:${token}`]]);
   }
 
-  asHost<T>(userId: string, work: () => Promise<T>): Promise<T | null> {
-    return this.tenant.run(userId, work, () => Promise.resolve(null));
+  asHost<T>(userId: string, work: () => Promise<T>, via?: EventVia | null): Promise<T | null> {
+    return this.tenant.run(userId, work, () => Promise.resolve(null), via);
+  }
+
+  visitorVia(link: Pick<BookingLinkLookup, "title">): EventVia | null {
+    return eventVia("bookingLink", link.title);
   }
 
   async open<T>(
@@ -86,6 +92,7 @@ export class PublicBookingAccess {
         return read({ ...link, usableHosts });
       },
       () => Promise.resolve(PUBLIC_BOOKING_UNAVAILABLE),
+      this.visitorVia(link),
     );
   }
 
@@ -113,6 +120,7 @@ export class PublicBookingAccess {
         return read({ booking, link, host: candidate ? await this.usableCalendar(candidate) : null });
       },
       () => Promise.resolve(PUBLIC_BOOKING_UNAVAILABLE),
+      this.visitorVia(link),
     );
   }
 

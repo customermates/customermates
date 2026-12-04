@@ -33,6 +33,7 @@ function runner(overrides: Partial<AgentRunnerDto> = {}): AgentRunnerDto {
     name: "Office laptop",
     machine: null,
     clients: [],
+    maxJobMinutes: 10,
     lastSeenAt: null,
     online: false,
     revokedAt: null,

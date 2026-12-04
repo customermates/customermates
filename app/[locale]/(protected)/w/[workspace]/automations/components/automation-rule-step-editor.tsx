@@ -25,10 +25,9 @@ export const AutomationRuleStepEditor = observer(function AutomationRuleStepEdit
     return (
       <>
         <AutomationStartSwitch
-          disabled={{ schedule: !store.canSwitchToSchedule }}
-          hint={store.offersSchedule && store.hasStepsBesidesMate ? "scheduleNeedsMateOnly" : undefined}
-          value="event"
-          onChange={store.switchToSchedule}
+          disabled={{ event: store.isReadOnly, schedule: store.isReadOnly }}
+          value={store.startsOnSchedule ? "schedule" : "event"}
+          onChange={store.setStart}
         />
 
         <AutomationTriggerEditor

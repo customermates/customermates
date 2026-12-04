@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const harness = vi.hoisted(() => ({
   canManage: true,
   canRevoke: true,
+  ownRunners: false,
   items: [] as unknown[],
   add: vi.fn(),
   setItems: vi.fn(),
@@ -27,6 +28,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     agentRunnersStore: {
       canManage: harness.canManage,
       canRevoke: harness.canRevoke,
+      canSetJobMinutes: (runner: { revokedAt: string | null }) => harness.ownRunners && runner.revokedAt === null,
       hasLiveRunner: true,
       refresh: vi.fn(),
       items: harness.items,
@@ -62,6 +64,7 @@ function runner(overrides: Partial<ListedAgentRunner> = {}): ListedAgentRunner {
     name: "Office laptop",
     machine: "ws-main",
     clients: [{ name: "claude", version: "2.1.318" }],
+    maxJobMinutes: 10,
     lastSeenAt: "2026-11-17T09:00:00.000Z",
     online: true,
     revokedAt: null,
@@ -80,10 +83,25 @@ beforeEach(() => {
   vi.clearAllMocks();
   harness.canManage = true;
   harness.canRevoke = true;
+  harness.ownRunners = false;
   harness.items = [];
 });
 
 describe("AgentRunnersCard", () => {
+  it("shows a colleague's time limit as text and lets the member pick the limit of their own runner", () => {
+    const colleague = render([runner({ maxJobMinutes: 30 })]);
+    expect(colleague).toContain('data-agent-runner-job-minutes="30"');
+    expect(colleague).toContain("Runners.jobMinutesMeta:30");
+    expect(colleague).not.toContain(`id="agent-runner-job-minutes-${RUNNER_ID}"`);
+
+    harness.ownRunners = true;
+    const own = render([runner({ maxJobMinutes: 30 })]);
+    expect(own).toContain(`id="agent-runner-job-minutes-${RUNNER_ID}"`);
+    expect(own).not.toContain("data-agent-runner-job-minutes=");
+    const revoked = render([runner({ maxJobMinutes: 30, revokedAt: "2026-11-17T09:00:00.000Z" })]);
+    expect(revoked).not.toContain("agent-runner-job-minutes");
+  });
+
   it("explains what a runner is and offers to add one when there is none", () => {
     const html = render([]);
 

@@ -204,6 +204,7 @@
           "messageReceived": "a message arrives",
           "recordCreated": "a record is created",
           "recordUpdated": "a record is updated",
+          "schedule": "a schedule is due",
           "webhookReceived": "a webhook is received"
         }
       },
@@ -1092,6 +1093,7 @@
       "channelChat": "Chat",
       "channelEmail": "Email",
       "choose": "Choose…",
+      "cronExpression": "Cron expression",
       "dateField": "Date field",
       "days": "Days",
       "daysFromToday": "Days from today",
@@ -1117,6 +1119,9 @@
       "notificationKind": "Appears in the bell as",
       "operator": "Condition",
       "placeholders": "In titles and details, {recordName} is replaced by the name of the record and {ruleName} by the name of this automation.",
+      "schedule": "Schedule",
+      "scheduleCustom": "Custom (cron)",
+      "scheduleSummary": "{schedule} ({timezone}). Each run starts without a record.",
       "timezone": "Time zone",
       "title": "Title",
       "titleEdit": "Edit automation",
@@ -1218,6 +1223,7 @@
       "messageReceived": "When a message arrives",
       "recordCreated": "When a record is created in {list}",
       "recordUpdated": "When a record in {list} is updated",
+      "schedule": "{schedule} ({timezone})",
       "webhookReceived": "When an incoming webhook delivers data"
     },
     "title": "Automations",
@@ -1495,8 +1501,7 @@
       "event": "On an event",
       "label": "How it starts",
       "replacesEventVersion": "Saving replaces the on-event version of this automation. Cancel keeps it as it was.",
-      "schedule": "On a schedule",
-      "scheduleNeedsMateOnly": "A scheduled automation only runs Mate. Remove the other steps to switch."
+      "schedule": "On a schedule"
     },
     "truncated": "This list holds at most {rules} automations and {routines} scheduled automations, and your workspace has more. The ones not listed still run.",
     "unavailable": {
@@ -6397,6 +6402,11 @@
     "empty": "You have no runner yet. Add one to run agent steps with your own CLI.",
     "installDescription": "Needs Node 24 and one of Claude Code, Codex or Gemini CLI, signed in on that machine.",
     "installTitle": "Run with Node",
+    "jobMinutes": "Time limit per job",
+    "jobMinutesDescription": "How long one job may run before the runner stops it, from 10 to 120 minutes. Jobs that wait behind a long job also wait longer before they end as timed out.",
+    "jobMinutesFor": "Time limit per job on {name}",
+    "jobMinutesMeta": "up to {minutes} min per job",
+    "jobMinutesValue": "{minutes} min",
     "noClients": "No CLI found",
     "offline": {
       "body": "Your agent jobs are waiting, and no runner of yours that could take them has connected in the last 10 minutes. Start your runner or check the machine it runs on. A job that waits longer than 15 minutes ends as timed out.",

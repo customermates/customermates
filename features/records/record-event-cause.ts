@@ -7,7 +7,7 @@ import { z } from "zod";
 
 import { storedEventVia } from "@/features/event/event-via";
 
-const OUTSIDE_VIA_KINDS: readonly EventVia["kind"][] = ["form", "incomingWebhook"];
+const OUTSIDE_VIA_KINDS: readonly EventVia["kind"][] = ["form", "incomingWebhook", "bookingLink"];
 const UntrustedOriginPayloadSchema = z.looseObject({
   cause: z.looseObject({ untrustedOrigin: z.literal(true) }),
 });

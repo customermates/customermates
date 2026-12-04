@@ -204,6 +204,7 @@
           "messageReceived": "een bericht binnenkomt",
           "recordCreated": "een record wordt aangemaakt",
           "recordUpdated": "een record wordt bijgewerkt",
+          "schedule": "een gepland tijdstip is bereikt",
           "webhookReceived": "een webhook binnenkomt"
         }
       },
@@ -1092,6 +1093,7 @@
       "channelChat": "Chat",
       "channelEmail": "E-mail",
       "choose": "Kies…",
+      "cronExpression": "Cron-expressie",
       "dateField": "Datumveld",
       "days": "Dagen",
       "daysFromToday": "Dagen vanaf vandaag",
@@ -1117,6 +1119,9 @@
       "notificationKind": "Verschijnt in de bel als",
       "operator": "Voorwaarde",
       "placeholders": "In titels en details wordt {recordName} vervangen door de naam van het record en {ruleName} door de naam van deze automatisering.",
+      "schedule": "Schema",
+      "scheduleCustom": "Aangepast (cron)",
+      "scheduleSummary": "{schedule} ({timezone}). Elke run start zonder record.",
       "timezone": "Tijdzone",
       "title": "Titel",
       "titleEdit": "Automatisering bewerken",
@@ -1218,6 +1223,7 @@
       "messageReceived": "Wanneer er een bericht binnenkomt",
       "recordCreated": "Wanneer in {list} een record wordt aangemaakt",
       "recordUpdated": "Wanneer een record in {list} wordt bijgewerkt",
+      "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Wanneer een inkomende webhook gegevens aanlevert"
     },
     "title": "Automatiseringen",
@@ -1495,8 +1501,7 @@
       "event": "Bij een gebeurtenis",
       "label": "Hoe het start",
       "replacesEventVersion": "Bij opslaan vervangt deze versie de automatisering die op een gebeurtenis start. Annuleren laat die ongewijzigd.",
-      "schedule": "Volgens schema",
-      "scheduleNeedsMateOnly": "Een geplande automatisering voert alleen Mate uit. Verwijder de andere stappen om te wisselen."
+      "schedule": "Volgens schema"
     },
     "truncated": "Deze lijst bevat hoogstens {rules} automatiseringen en {routines} geplande automatiseringen, en je werkruimte heeft er meer. De niet getoonde blijven gewoon lopen.",
     "unavailable": {
@@ -6397,6 +6402,11 @@
     "empty": "Je hebt nog geen runner. Voeg er een toe om agentstappen met je eigen CLI uit te voeren.",
     "installDescription": "Vereist Node 24 en Claude Code, Codex of Gemini CLI, ingelogd op die machine.",
     "installTitle": "Draaien met Node",
+    "jobMinutes": "Tijdslimiet per taak",
+    "jobMinutesDescription": "Hoe lang één taak mag draaien voordat de runner hem stopt, van 10 tot 120 minuten. Taken die achter een lange taak wachten, wachten ook langer voordat ze met een time-out eindigen.",
+    "jobMinutesFor": "Tijdslimiet per taak op {name}",
+    "jobMinutesMeta": "tot {minutes} min per taak",
+    "jobMinutesValue": "{minutes} min",
     "noClients": "Geen CLI gevonden",
     "offline": {
       "body": "Jouw agenttaken wachten, en de afgelopen 10 minuten heeft zich geen runner van jou verbonden die ze kan oppakken. Start je runner of controleer de machine waarop hij draait. Een taak die langer dan 15 minuten wacht, eindigt met een time-out.",

@@ -913,6 +913,8 @@ export const DYNAMIC_KEY_SITES = [
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-configuration-pane.tsx :: t :: Common.userStatuses.${form.owner.status}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-trigger-fields.tsx :: t :: RoutineSchedulePreset.${value}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-trigger-fields.tsx :: t :: RoutineWeekday.${key}",
+  "app/[locale]/(protected)/w/[workspace]/automations/components/automation-schedule-fields.tsx :: t :: RoutineSchedulePreset.${item}",
+  "app/[locale]/(protected)/w/[workspace]/automations/components/automation-schedule-fields.tsx :: t :: RoutineWeekday.${key}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-run-detail.tsx :: t :: RoutineRunStatus.${run.status}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-run-trigger-card.tsx :: t :: RoutineTriggerKind.${run.triggerKind}",
   "app/[locale]/(protected)/w/[workspace]/routines/components/routine-runs-pane.tsx :: t :: RoutineRunStatus.${run.status}",

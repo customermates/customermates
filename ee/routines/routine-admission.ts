@@ -6,12 +6,22 @@ import { RecordEventPayloadSchema } from "@/features/records/record-event.schema
 import type { RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import type { EventRoutineCandidate, TriggerRoutinesRepo } from "./trigger-routines.repo";
 
+export type RoutineEventOrigin = {
+  eventStartedOutside(companyId: string, event: EventLog): Promise<boolean>;
+};
+
 export class RoutineAdmission implements EventAdmission {
   constructor(
     private readonly routines: TriggerRoutinesRepo,
     private readonly background: BackgroundTaskService,
     private readonly reader: RecordRecipientReader,
+    private readonly origin: RoutineEventOrigin | null = null,
   ) {}
+
+  private async startedOutside(event: EventLog): Promise<boolean> {
+    if (event.kind.startsWith("messaging.")) return true;
+    return (await this.origin?.eventStartedOutside(event.companyId, event)) ?? false;
+  }
 
   async admit(event: EventLog): Promise<void> {
     const subscribed = await this.routines.findEventRoutinesUnscoped(event.companyId, event.kind);
@@ -48,6 +58,7 @@ export class RoutineAdmission implements EventAdmission {
       event: event.kind,
       entityId: event.subjectId,
       triggerPayload,
+      untrustedOrigin: await this.startedOutside(event),
       routines: routines.map((routine) => ({
         id: routine.id,
         ownerUserId: routine.ownerUserId,
