@@ -73,6 +73,7 @@ export class ProcessUnipileWebhookInteractor {
     try {
       for (const target of await this.targets(envelope))
         await handler.invoke({ ...envelope, receivedAt: row.receivedAt, ...target });
+      await this.connectStatedWorkspace(envelope);
       await this.events.markWebhookEventProcessedUnscoped(id);
       return { rateLimited: false };
     } catch (err) {
@@ -121,6 +122,15 @@ export class ProcessUnipileWebhookInteractor {
     const ids = await this.events.listConnectedAccountIdsUnscoped(envelope.account_id);
 
     return ids.length === 0 ? [{}] : ids.map((connectedAccountId) => ({ connectedAccountId }));
+  }
+
+  private async connectStatedWorkspace(envelope: UnipileWebhookEnvelope): Promise<void> {
+    if (envelope.type !== "account.reconnect" || !envelope.account_id) return;
+    const state = envelope.state ?? (envelope.payload as { state?: unknown } | null | undefined)?.state;
+    const add = this.handlers["account.add"];
+    if (typeof state !== "string" || !state || !add) return;
+
+    await add.invoke({ ...envelope, type: "account.add", state, onlyIfMissing: true } as DispatchedEnvelope);
   }
 
   private async markRetryableFailure(args: { id: string; eventType: string; err: unknown }): Promise<void> {

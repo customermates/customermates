@@ -78,6 +78,45 @@ describe("ProcessUnipileWebhookInteractor classification", () => {
     expect(events.markWebhookEventProcessedUnscoped).toHaveBeenCalledTimes(1);
   });
 
+  it("gives the connecting workspace its own connection when a hosted connect comes back as account.reconnect", async () => {
+    const reconnect = { invoke: vi.fn().mockResolvedValue(undefined) };
+    const add = { invoke: vi.fn().mockResolvedValue(undefined) };
+    const { interactor, events } = build(row({ type: "account.reconnect", account_id: "acc_shared", state: "s" }), {
+      "account.reconnect": reconnect,
+      "account.add": add,
+    });
+    events.listConnectedAccountIdsUnscoped.mockResolvedValue(["row-other-workspace"]);
+
+    await invoke(interactor);
+
+    expect(reconnect.invoke.mock.calls.map(([envelope]) => envelope.connectedAccountId)).toEqual([
+      "row-other-workspace",
+    ]);
+    expect(add.invoke).toHaveBeenCalledTimes(1);
+    expect(add.invoke.mock.calls[0]?.[0]).toMatchObject({
+      type: "account.add",
+      account_id: "acc_shared",
+      state: "s",
+      onlyIfMissing: true,
+    });
+    expect(events.markWebhookEventProcessedUnscoped).toHaveBeenCalledWith(EVENT_ID);
+  });
+
+  it("does not hand a provider-side account.reconnect without hosted-auth state to account.add", async () => {
+    const reconnect = { invoke: vi.fn().mockResolvedValue(undefined) };
+    const add = { invoke: vi.fn().mockResolvedValue(undefined) };
+    const { interactor, events } = build(row({ type: "account.reconnect", account_id: "acc_shared" }), {
+      "account.reconnect": reconnect,
+      "account.add": add,
+    });
+    events.listConnectedAccountIdsUnscoped.mockResolvedValue(["row-a"]);
+
+    await invoke(interactor);
+
+    expect(reconnect.invoke).toHaveBeenCalledTimes(1);
+    expect(add.invoke).not.toHaveBeenCalled();
+  });
+
   it("hands account.add to its handler once, without a workspace target", async () => {
     const handler = { invoke: vi.fn().mockResolvedValue(undefined) };
     const { interactor, events } = build(row({ type: "account.add", account_id: "acc_shared", state: "s" }), {
