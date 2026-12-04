@@ -1,0 +1,95 @@
+---
+title: "CRM nativo de IA: hecho para que trabajen tus agentes"
+description: "Un CRM nativo de IA donde trabaja tu propia IA: Claude, ChatGPT o el asistente integrado leen y editan registros por MCP. [[commercial.trial.days]] días gratis, sin tarjeta."
+featureName: CRM nativo de IA
+
+relatedHrefs:
+  - /features/claude-crm
+  - /features/knowledge-base
+  - /docs/mcp
+  - /docs/app-assistant
+
+sections:
+  visual:
+    kind: os
+  steps:
+    title: "Del registro a un agente trabajando"
+    items:
+      - title: "Empieza la prueba"
+        description: "Regístrate e indica cuántas personas usarán el espacio de trabajo. La prueba dura [[commercial.trial.days]] días en el plan Pro y no pide tarjeta."
+      - title: "Elige tu agente"
+        description: "Chatea con el asistente integrado Mate en la app, o añade Customermates a Claude, ChatGPT u otro cliente MCP con la dirección de servidor https://customermates.com/api/v1/mcp."
+      - title: "Deja que construya y lleve tu CRM"
+        description: "Describe qué vendes y cómo haces seguimiento. El agente propone listas, campos y un pipeline, los crea cuando das tu visto bueno y desde entonces lee y actualiza los registros por ti."
+
+hero:
+  title: "El CRM nativo de IA donde trabajan tus agentes"
+  description: "Customermates está hecho para que una IA haga el trabajo del CRM: buscar un cliente, leer la última conversación, actualizar la oportunidad, crear la siguiente tarea y redactar la respuesta, con los permisos de quien la conectó."
+  buttonLeftText: "Empieza tu prueba de [[commercial.trial.days]] días"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Lee la guía de MCP
+  buttonRightHref: /docs/mcp
+  hint: "✓ No hace falta tarjeta de crédito ✓ Funciona con Claude, ChatGPT y otros clientes MCP"
+
+cta:
+  action: "Dale a tu agente un CRM donde trabajar"
+  description: "Empieza la prueba, conecta tu IA o abre Mate, y deja que configure el espacio de trabajo. Apruebas el plan antes de que cree nada."
+  buttonLeftText: "Empieza tu prueba de [[commercial.trial.days]] días"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Lee la guía de MCP
+  buttonRightHref: /docs/mcp
+  hint: "✓ No hace falta tarjeta de crédito ✓ Primeros [[commercial.trial.days]] días gratis"
+---
+
+Un CRM nativo de IA es uno que un agente de IA puede manejar por sí mismo, no un CRM clásico al que se le ha añadido una ventana de chat. En Customermates cada lista, campo, vista, regla y conversación está disponible a través de una sola interfaz de herramientas, así que un agente lee y cambia el mismo espacio de trabajo que tu equipo abre en el navegador, con los mismos roles y permisos.
+
+## Qué hace que un CRM sea nativo de IA
+
+La mayoría de las guías sobre el tema nombran las mismas cuatro pruebas. Así responde Customermates a cada una (comprobado en el producto el 4 de diciembre de 2026):
+
+| Prueba | Qué significa | En Customermates |
+| --- | --- | --- |
+| Acceso para agentes | Un agente puede leer y escribir los datos, no solo resumirlos | Un [servidor MCP](/docs/mcp) con herramientas para registros, listas, vistas, archivos, la base de conocimiento, la bandeja de entrada y las rutinas |
+| Un modelo de datos que el agente moldea | El agente adapta listas y campos a tu negocio | Listas, campos, relaciones y cálculos son configuración que el agente puede proponer y aplicar |
+| Contexto más allá de los registros | Las respuestas tienen en cuenta cómo trabaja tu empresa | Una [base de conocimiento](/features/knowledge-base) que el agente consulta, más los hilos de correo y chat vinculados a cada registro |
+| Control | Las personas deciden qué puede hacer el agente | Roles y permisos por lista; el asistente integrado pregunta antes de borrar, importar o cambiar accesos |
+
+## Un ejemplo: un cliente, tres peticiones
+
+Tomemos un espacio de trabajo de ejemplo de una pequeña agencia, con Claude conectado y el cliente «Novak Studio» registrado. Tres peticiones muestran la idea:
+
+1. **«¿Qué pidió Novak Studio la semana pasada y qué le prometimos?»** Claude encuentra la organización, lee el hilo de correo vinculado y las notas de la oportunidad, y consulta la página de la base de conocimiento sobre las condiciones de la cuota mensual de la agencia antes de responder.
+2. **«Pasa su oportunidad a Propuesta enviada y pon un seguimiento para el jueves.»** Claude cambia la etapa y escribe la fecha en el campo de seguimiento de la oportunidad, si el espacio de trabajo lo tiene. Un miembro sin permiso para cambiar oportunidades recibe un rechazo en lugar de un cambio.
+3. **«Redacta una respuesta con el alcance revisado.»** Claude guarda un borrador en el hilo. Abres la bandeja de entrada, lo lees, lo ajustas si hace falta y lo envías tú.
+
+Las mismas tres peticiones funcionan con Mate, el asistente integrado en la app, y con ChatGPT o cualquier otro cliente que hable MCP.
+
+## Tu IA o la nuestra
+
+- **Tu propio cliente de IA.** Claude, ChatGPT, Cursor, Gemini y otros clientes MCP se conectan con la dirección de tu espacio de trabajo. Usan tu propio proveedor de IA para las llamadas al modelo, actúan como la persona que los conectó y funcionan en todos los planes, también autoalojados. La configuración de cada cliente está en la [guía del conector](/docs/connect-custom-connector); la página específica para Claude es [CRM para Claude](/features/claude-crm).
+- **Mate, el asistente integrado.** Mate funciona en Customermates Cloud en los planes de pago y durante la prueba. Te guía por la app, trabaja con muchos registros a la vez y ejecuta [rutinas](/docs/app-routines) según un horario.
+
+## Qué hace el agente y qué no
+
+**Sí hace:** crear y actualizar registros y vínculos, buscar en la base de conocimiento, configurar listas y campos dentro de tus permisos, ordenar la bandeja de entrada y guardar borradores una vez conectado un buzón o LinkedIn.
+
+**No hace:** saltarse los roles, ver listas que la persona conectada no puede ver ni trabajar en segundo plano mientras tu cliente de IA está cerrado. En Mate, borrados, importaciones, cambios de acceso y acciones que salen del espacio de trabajo esperan tu aprobación cada vez ([qué pide permiso primero](/docs/app-assistant#what-runs-immediately-and-what-asks-first)). Enviar un correo o un mensaje de chat no es una de ellas, así que pide un borrador cuando el texto necesite revisión. Los clientes externos reciben la instrucción de confirmar antes de borrar o enviar; que lo hagan depende de los permisos de herramientas que configures en ese cliente.
+
+## Cuánto cuesta
+
+La prueba dura [[commercial.trial.days]] días en el plan Pro, sin tarjeta de crédito. Los planes de pago empiezan en [[commercial.price.starter.monthly]] por usuario al mes, con Mate y acceso MCP; la bandeja de entrada para correo y LinkedIn forma parte de Pro, a [[commercial.price.pro.monthly]]. El plan Free mantiene el acceso MCP para [[commercial.limit.free.maxMembers]] persona y [[commercial.limit.free.maxRecords]] registros, sin Mate. Tu propio cliente de IA cobra su uso a través de tu plan con ese proveedor.
+
+<Faq>
+<FaqItem question="¿Qué es un CRM nativo de IA?">
+Un CRM diseñado para que un agente de IA lea y cambie directamente sus datos, su estructura y sus conversaciones, con los mismos permisos que una persona. En un CRM al que se le añadió IA después, la IA suele quedarse en resúmenes o sugerencias dentro de su propia interfaz.
+</FaqItem>
+<FaqItem question="¿Puedo usar Claude o ChatGPT en lugar de un asistente integrado?">
+Sí. Customermates ofrece un servidor MCP, así que Claude, ChatGPT y otros clientes MCP se conectan a tu espacio de trabajo y trabajan con tus listas y registros. El asistente integrado Mate es opcional.
+</FaqItem>
+<FaqItem question="¿La IA envía mensajes por su cuenta?">
+Mate puede enviar un correo o un mensaje de chat cuando se lo pides, sin un paso de aprobación aparte. Si quieres revisar el texto antes, pide un borrador y envíalo desde la bandeja de entrada. Borrados, importaciones y cambios de acceso siempre preguntan primero en Mate.
+</FaqItem>
+<FaqItem question="¿Puedo autoalojar un CRM nativo de IA?">
+La Community Edition de Customermates se puede autoalojar e incluye el servidor MCP, así que tu propio cliente de IA funciona con ella. Mate y la bandeja de entrada forman parte de Customermates Cloud.
+</FaqItem>
+</Faq>

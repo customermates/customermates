@@ -1,0 +1,95 @@
+---
+title: "CRM natywny dla AI: zbudowany, by pracowali w nim agenci"
+description: "CRM natywny dla AI, w którym pracuje Twoja AI: Claude, ChatGPT lub wbudowany asystent czytają i edytują rekordy przez MCP. [[commercial.trial.days]] dni próby, bez karty."
+featureName: CRM natywny dla AI
+
+relatedHrefs:
+  - /features/claude-crm
+  - /features/knowledge-base
+  - /docs/mcp
+  - /docs/app-assistant
+
+sections:
+  visual:
+    kind: os
+  steps:
+    title: "Od rejestracji do pracującego agenta"
+    items:
+      - title: "Zacznij okres próbny"
+        description: "Zarejestruj się i podaj, ile osób będzie korzystać z przestrzeni roboczej. Okres próbny trwa [[commercial.trial.days]] dni na planie Pro i nie wymaga karty."
+      - title: "Wybierz agenta"
+        description: "Rozmawiaj z wbudowanym asystentem Mate w aplikacji albo dodaj Customermates do Claude, ChatGPT lub innego klienta MCP, podając adres serwera https://customermates.com/api/v1/mcp."
+      - title: "Pozwól mu zbudować i prowadzić Twój CRM"
+        description: "Opisz, co sprzedajesz i jak wracasz do klientów. Agent proponuje listy, pola i lejek, tworzy je po Twojej zgodzie, a potem czyta i aktualizuje rekordy za Ciebie."
+
+hero:
+  title: "CRM natywny dla AI, w którym pracują Twoi agenci"
+  description: "Customermates jest zbudowany tak, by AI mogła wykonywać pracę w CRM: znaleźć klienta, przeczytać ostatnią rozmowę, zaktualizować szansę sprzedaży, dodać kolejne zadanie i przygotować odpowiedź, z uprawnieniami osoby, która ją podłączyła."
+  buttonLeftText: "Zacznij [[commercial.trial.days]]-dniowy okres próbny"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Przeczytaj przewodnik po MCP
+  buttonRightHref: /docs/mcp
+  hint: "✓ Bez karty kredytowej ✓ Działa z Claude, ChatGPT i innymi klientami MCP"
+
+cta:
+  action: "Daj swojemu agentowi CRM, w którym może pracować"
+  description: "Zacznij okres próbny, podłącz swoją AI albo otwórz Mate i pozwól skonfigurować przestrzeń roboczą. Zatwierdzasz plan, zanim cokolwiek powstanie."
+  buttonLeftText: "Zacznij [[commercial.trial.days]]-dniowy okres próbny"
+  buttonLeftHref: /auth/signup?job=agent
+  buttonRightText: Przeczytaj przewodnik po MCP
+  buttonRightHref: /docs/mcp
+  hint: "✓ Bez karty kredytowej ✓ Pierwsze [[commercial.trial.days]] dni za darmo"
+---
+
+CRM natywny dla AI to taki, którym agent AI może posługiwać się sam, a nie klasyczny CRM z dodanym okienkiem czatu. W Customermates każda lista, pole, widok, reguła i rozmowa jest dostępna przez jeden interfejs narzędzi, więc agent czyta i zmienia tę samą przestrzeń roboczą, którą Twój zespół otwiera w przeglądarce, z tymi samymi rolami i uprawnieniami.
+
+## Co sprawia, że CRM jest natywny dla AI
+
+Większość poradników na ten temat wymienia te same cztery kryteria. Tak odpowiada na nie Customermates (sprawdzone w produkcie 4 grudnia 2026):
+
+| Kryterium | Co oznacza | W Customermates |
+| --- | --- | --- |
+| Dostęp dla agentów | Agent może czytać i zapisywać dane, a nie tylko je streszczać | [Serwer MCP](/docs/mcp) z narzędziami do rekordów, list, widoków, plików, bazy wiedzy, skrzynki odbiorczej i rutyn |
+| Model danych, który agent kształtuje | Agent dopasowuje listy i pola do Twojej firmy | Listy, pola, relacje i obliczenia to konfiguracja, którą agent może zaproponować i zastosować |
+| Kontekst poza rekordami | Odpowiedzi uwzględniają to, jak pracuje Twoja firma | [Baza wiedzy](/features/knowledge-base), którą agent przeszukuje, oraz wątki e-mail i czatu powiązane z każdym rekordem |
+| Kontrola | Ludzie decydują, co agent może robić | Role i uprawnienia dla każdej listy; wbudowany asystent pyta przed usunięciem, importem i zmianą dostępu |
+
+## Przykład: jeden klient, trzy prośby
+
+Weźmy przykładową przestrzeń roboczą małej agencji, z podłączonym Claude i klientem „Novak Studio” w bazie. Trzy prośby pokazują zasadę:
+
+1. **„O co Novak Studio prosiło w zeszłym tygodniu i co obiecaliśmy?”** Claude znajduje organizację, czyta powiązany wątek e-mail i notatki do szansy sprzedaży, a przed odpowiedzią sprawdza stronę bazy wiedzy o warunkach abonamentu agencji.
+2. **„Przenieś ich szansę na etap Oferta wysłana i ustaw przypomnienie na czwartek.”** Claude zmienia etap i wpisuje datę w pole przypomnienia szansy, jeśli przestrzeń robocza je ma. Członek bez prawa do zmiany szans sprzedaży dostaje odmowę zamiast zmiany.
+3. **„Przygotuj odpowiedź z poprawionym zakresem.”** Claude zapisuje szkic w wątku. Otwierasz skrzynkę odbiorczą, czytasz go, w razie potrzeby poprawiasz i wysyłasz sam.
+
+Te same trzy prośby działają w Mate, asystencie wbudowanym w aplikację, oraz w ChatGPT lub dowolnym innym kliencie obsługującym MCP.
+
+## Twoja AI albo nasza
+
+- **Twój własny klient AI.** Claude, ChatGPT, Cursor, Gemini i inni klienci MCP łączą się z adresem Twojej przestrzeni roboczej. Do wywołań modelu używają Twojego dostawcy AI, działają jako osoba, która ich podłączyła, i działają na każdym planie, także przy samodzielnym hostingu. Konfiguracja dla każdego klienta jest w [przewodniku po konektorze](/docs/connect-custom-connector); strona poświęcona Claude to [CRM dla Claude](/features/claude-crm).
+- **Mate, wbudowany asystent.** Mate działa w Customermates Cloud na planach płatnych i w okresie próbnym. Oprowadza po aplikacji, pracuje na wielu rekordach naraz i uruchamia [rutyny](/docs/app-routines) według harmonogramu.
+
+## Co agent robi, a czego nie robi
+
+**Robi:** tworzy i aktualizuje rekordy i powiązania, przeszukuje bazę wiedzy, konfiguruje listy i pola w granicach Twoich uprawnień, porządkuje skrzynkę odbiorczą i zapisuje szkice po podłączeniu skrzynki e-mail lub LinkedIn.
+
+**Nie robi:** nie obchodzi ról, nie widzi list, których podłączona osoba nie może widzieć, i nie pracuje w tle, gdy Twój klient AI jest zamknięty. W Mate usunięcia, importy, zmiany dostępu i działania wychodzące poza przestrzeń roboczą za każdym razem czekają na Twoją zgodę ([co najpierw pyta](/docs/app-assistant#what-runs-immediately-and-what-asks-first)). Wysłanie e-maila lub wiadomości na czacie do nich nie należy, więc poproś o szkic, gdy treść wymaga sprawdzenia. Klienci zewnętrzni dostają instrukcję, by potwierdzać przed usunięciem lub wysłaniem; czy to robią, zależy od uprawnień narzędzi ustawionych w danym kliencie.
+
+## Ile to kosztuje
+
+Okres próbny trwa [[commercial.trial.days]] dni na planie Pro, bez karty kredytowej. Plany płatne zaczynają się od [[commercial.price.starter.monthly]] za użytkownika miesięcznie i obejmują Mate oraz dostęp MCP; skrzynka odbiorcza dla e-maila i LinkedIn należy do planu Pro w cenie [[commercial.price.pro.monthly]]. Plan Free zachowuje dostęp MCP dla [[commercial.limit.free.maxMembers]] osoby i [[commercial.limit.free.maxRecords]] rekordów, bez Mate. Twój klient AI rozlicza własne użycie w ramach Twojego planu u tego dostawcy.
+
+<Faq>
+<FaqItem question="Czym jest CRM natywny dla AI?">
+To CRM zaprojektowany tak, by agent AI mógł bezpośrednio czytać i zmieniać jego dane, strukturę i rozmowy, z takimi samymi uprawnieniami jak człowiek. W CRM, do którego AI dodano później, AI zwykle ogranicza się do podsumowań lub podpowiedzi we własnym interfejsie.
+</FaqItem>
+<FaqItem question="Czy mogę używać Claude lub ChatGPT zamiast wbudowanego asystenta?">
+Tak. Customermates udostępnia serwer MCP, więc Claude, ChatGPT i inni klienci MCP łączą się z Twoją przestrzenią roboczą i pracują na Twoich listach i rekordach. Wbudowany asystent Mate jest opcjonalny.
+</FaqItem>
+<FaqItem question="Czy AI wysyła wiadomości samodzielnie?">
+Mate może wysłać e-mail lub wiadomość na czacie, gdy go o to poprosisz, bez osobnego kroku zatwierdzania. Jeśli chcesz najpierw sprawdzić treść, poproś o szkic i wyślij go ze skrzynki odbiorczej. Usunięcia, importy i zmiany dostępu w Mate zawsze najpierw pytają.
+</FaqItem>
+<FaqItem question="Czy mogę samodzielnie hostować CRM natywny dla AI?">
+Community Edition Customermates można hostować samodzielnie i zawiera serwer MCP, więc Twój klient AI z nią współpracuje. Mate i skrzynka odbiorcza należą do Customermates Cloud.
+</FaqItem>
+</Faq>
