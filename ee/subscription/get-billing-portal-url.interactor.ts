@@ -14,23 +14,11 @@ import type { GetBillingPortalUrlRepo } from "./get-billing-portal-url.repo";
 const Schema = z.object({ target: z.enum(["portal", "changePlan"]).default("portal") });
 export type GetBillingPortalUrlData = Data<typeof Schema>;
 
-/**
- * What the admin gets from Lemon Squeezy:
- * - "portal": the payer's own customer portal (card, invoices, cancelling);
- * - "changePlan": the payer's pre-signed page to switch the subscription to another plan;
- * - "paymentMethod": another admin's card-only page for this subscription;
- * - "payerOnly": another admin asked to change the plan, which only the payer can confirm.
- *
- * Lemon Squeezy's portal links sign in as the paying customer and show all of their purchases and
- * addresses, so they are only handed to the admin whose e-mail is the subscription's payer (#213).
- * Everyone else learns whom to ask instead of landing on a page without explanation.
- */
 export type BillingPortalScope = "portal" | "changePlan" | "paymentMethod" | "payerOnly";
 
 export type BillingPortalLink = {
   url: string | null;
   scope: BillingPortalScope;
-  /** Masked payer e-mail shown to other admins so they know whom to ask. */
   payer: string | null;
 };
 

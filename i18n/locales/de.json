@@ -6609,8 +6609,8 @@
       "title": "Nur Kartendaten"
     },
     "change": {
-      "billingNote": "Upgrade und Downgrade öffnen Lemon Squeezy, wo die Person, die das Abo bezahlt, den neuen Tarif bestätigt. Änderungen gelten sofort und werden anteilig berechnet: Ein Upgrade belastet die Differenz für den Rest des Abrechnungszeitraums, ein Downgrade schreibt sie gut. „{billing}“ öffnet Karte, Rechnungen und Kündigung.",
-      "notActive": "Den Tarif kannst du ändern, solange das Abo aktiv ist. Verwende „{billing}“, um die Karte zu aktualisieren oder das Abo fortzusetzen."
+      "billingNote": "Upgrade und Downgrade öffnen Lemon Squeezy, wo die Person, die das Abo bezahlt, den neuen Tarif bestätigt; Lemon Squeezy wendet ihn sofort an und berechnet ihn anteilig. Mit „{billing}“ verwaltet die Person, die bezahlt, Karte, Rechnungen und Kündigung; andere Admins können dort die Karte aktualisieren.",
+      "notActive": "Den Tarif kannst du ändern, solange das Abo aktiv ist. Die Person, die bezahlt, kann mit „{billing}“ die Karte aktualisieren oder das Abo fortsetzen."
     },
     "currentPeriodEnd": "Ende des aktuellen Abrechnungszeitraums",
     "currentPlan": "Aktueller Tarif",
@@ -6678,7 +6678,7 @@
         "starter": "Dein Workspace und deine eigene KI"
       },
       "unlimitedRoutinesPerUser": "Unbegrenzte geplante Automatisierungen pro Nutzer",
-      "upgradeTo": "Auf {plan} upgraden",
+      "upgradeTo": "Zu {plan} wechseln",
       "yourPlan": "Dein aktueller Tarif"
     },
     "plan": "Tarif",

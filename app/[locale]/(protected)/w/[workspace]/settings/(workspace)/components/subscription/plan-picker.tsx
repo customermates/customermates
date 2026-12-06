@@ -36,7 +36,6 @@ type Props = {
   recommendedPlan?: PurchasablePlanId | null;
   checkoutSeats?: number;
   pausedSeats?: number;
-  /** The paid plan the workspace is on; switches the cards to Upgrade/Downgrade for a running subscription. */
   currentPlan?: PurchasablePlanId;
   id?: string;
 };

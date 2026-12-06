@@ -6609,8 +6609,8 @@
       "title": "Solo datos de la tarjeta"
     },
     "change": {
-      "billingNote": "Mejorar y Bajar abren Lemon Squeezy, donde la persona que paga confirma el nuevo plan. Los cambios se aplican al instante y se prorratean: una mejora cobra la diferencia por el resto del periodo de facturación y una bajada la abona. «{billing}» abre la tarjeta, las facturas y la cancelación.",
-      "notActive": "El plan se puede cambiar mientras la suscripción esté activa. Usa «{billing}» para actualizar la tarjeta o reanudar la suscripción."
+      "billingNote": "Mejorar y Bajar abren Lemon Squeezy, donde la persona que paga confirma el nuevo plan; Lemon Squeezy lo aplica al instante y lo prorratea. Con «{billing}», la persona que paga gestiona la tarjeta, las facturas y la cancelación; los demás administradores pueden actualizar ahí la tarjeta.",
+      "notActive": "El plan se puede cambiar mientras la suscripción esté activa. La persona que paga puede actualizar la tarjeta o reanudar la suscripción con «{billing}»."
     },
     "currentPeriodEnd": "El periodo actual termina el",
     "currentPlan": "Plan actual",

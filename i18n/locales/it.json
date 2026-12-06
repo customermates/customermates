@@ -6609,8 +6609,8 @@
       "title": "Solo dati della carta"
     },
     "change": {
-      "billingNote": "I pulsanti «Passa a» e «Scendi a» aprono Lemon Squeezy, dove la persona che paga conferma il nuovo piano. Le modifiche si applicano subito e sono calcolate pro rata: un upgrade addebita la differenza per il resto del periodo di fatturazione, un downgrade la accredita. «{billing}» apre la carta, le fatture e la disdetta.",
-      "notActive": "Il piano si può cambiare mentre l'abbonamento è attivo. Usa «{billing}» per aggiornare la carta o riprendere l'abbonamento."
+      "billingNote": "I pulsanti «Passa a» e «Scendi a» aprono Lemon Squeezy, dove la persona che paga conferma il nuovo piano; Lemon Squeezy lo applica subito e lo calcola pro rata. Con «{billing}», la persona che paga gestisce la carta, le fatture e la disdetta; gli altri amministratori possono aggiornare lì la carta.",
+      "notActive": "Il piano si può cambiare mentre l'abbonamento è attivo. La persona che paga può aggiornare la carta o riprendere l'abbonamento con «{billing}»."
     },
     "currentPeriodEnd": "Il periodo attuale termina il",
     "currentPlan": "Piano attuale",

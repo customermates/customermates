@@ -6609,8 +6609,8 @@
       "title": "Somente dados do cartão"
     },
     "change": {
-      "billingNote": "Upgrade e Downgrade abrem o Lemon Squeezy, onde a pessoa que paga confirma o novo plano. As alterações valem na hora e são proporcionais: um upgrade cobra a diferença pelo restante do período de cobrança, um downgrade a credita. {billing} abre o cartão, as faturas e o cancelamento.",
-      "notActive": "O plano pode ser alterado enquanto a assinatura estiver ativa. Use {billing} para atualizar o cartão ou retomar a assinatura."
+      "billingNote": "Upgrade e Downgrade abrem o Lemon Squeezy, onde a pessoa que paga confirma o novo plano; o Lemon Squeezy o aplica na hora e o calcula proporcionalmente. Com {billing}, a pessoa que paga gerencia o cartão, as faturas e o cancelamento; os outros administradores podem atualizar o cartão ali.",
+      "notActive": "O plano pode ser alterado enquanto a assinatura estiver ativa. A pessoa que paga pode atualizar o cartão ou retomar a assinatura com {billing}."
     },
     "currentPeriodEnd": "O período atual termina em",
     "currentPlan": "Plano atual",

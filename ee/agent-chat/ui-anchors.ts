@@ -132,7 +132,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "plan-change",
         description:
-          "Plan cards of a paying workspace, the place to upgrade or downgrade: the current plan is marked Current plan and the other cards have Upgrade to … / Downgrade to … buttons that open Lemon Squeezy's change-plan page for this subscription, where the payer picks and confirms the new plan; changes apply at once and are prorated, and the new plan shows on Billing after Lemon Squeezy reports it. Other admins get a note naming the payer to ask. Downgrade cards say which connected accounts the lower plan disconnects (roles with company Manage while the subscription is Active; not on Enterprise)",
+          "Plan cards of a paying workspace, the place to upgrade or downgrade: the current plan is marked Current plan and the other cards have Upgrade to … / Downgrade to … buttons that open Lemon Squeezy's change-plan page for this subscription, where the payer picks and confirms the new plan; Lemon Squeezy applies it at once and prorates it, and the new plan shows on Billing after Lemon Squeezy reports it. Other admins get a note naming the payer to ask. Downgrade cards say which connected accounts the lower plan disconnects and, below Business, that shared accounts become private (roles with company Manage while the subscription is Active; not on Enterprise)",
       },
     ],
   },

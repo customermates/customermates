@@ -1,17 +1,19 @@
 "use client";
 
+import { useEffect } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { useRootStore } from "@/core/stores/root-store.provider";
 
-/** Tells an admin who does not pay the subscription why Lemon Squeezy only offers them the card page. */
 export const BillingNoticeDialog = observer(() => {
   const t = useTranslations();
   const { subscriptionStore } = useRootStore();
   const notice = subscriptionStore.billingNotice;
   const close = () => subscriptionStore.setBillingNotice(null);
+
+  useEffect(() => () => subscriptionStore.setBillingNotice(null), [subscriptionStore]);
 
   if (notice?.kind === "payerOnly") {
     return (

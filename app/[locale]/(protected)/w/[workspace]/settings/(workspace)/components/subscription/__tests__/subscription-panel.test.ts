@@ -99,7 +99,11 @@ describe("SubscriptionPanel read-only fields", () => {
       "Subscription.currentPeriodEnd",
       "Subscription.quantity",
     ]);
-    expect(harness.translationCalls).toContainEqual({ key: "Subscription.fieldHelp.planManage", values: undefined });
+    expect(harness.translationCalls).toContainEqual({
+      key: "Subscription.change.notActive",
+      values: { billing: "Subscription.manageWithLemonSqueezy" },
+    });
+    expect(harness.translationCalls.some(({ key }) => key === "Subscription.fieldHelp.planManage")).toBe(false);
     expect(harness.translationCalls).toContainEqual({
       key: "Subscription.fieldHelp.currentPeriodEndManage",
       values: { billing: "Subscription.manageWithLemonSqueezy" },
@@ -305,6 +309,7 @@ describe("SubscriptionPanel plan selection", () => {
 
     expect(harness.planPickerRenders).toBe(1);
     expect(markup).toContain('id="settings-billing-plan-change"');
+    expect(harness.translationCalls).toContainEqual({ key: "Subscription.fieldHelp.planManage", values: undefined });
     expect(harness.translationCalls).toContainEqual({
       key: "Subscription.change.billingNote",
       values: { billing: "Subscription.manageWithLemonSqueezy" },

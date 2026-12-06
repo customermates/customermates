@@ -6609,8 +6609,8 @@
       "title": "Coordonnées de carte uniquement"
     },
     "change": {
-      "billingNote": "Les boutons « Passer à » et « Rétrograder » ouvrent Lemon Squeezy, où la personne qui paie confirme la nouvelle formule. Les modifications s’appliquent immédiatement et sont calculées au prorata : un passage à une formule supérieure facture la différence pour le reste de la période de facturation, une rétrogradation la crédite. « {billing} » ouvre la carte, les factures et la résiliation.",
-      "notActive": "La formule peut être modifiée tant que l’abonnement est actif. Utilisez « {billing} » pour mettre à jour la carte ou reprendre l’abonnement."
+      "billingNote": "Les boutons « Passer à » et « Rétrograder » ouvrent Lemon Squeezy, où la personne qui paie confirme la nouvelle formule ; Lemon Squeezy l’applique immédiatement, au prorata. Avec « {billing} », la personne qui paie gère la carte, les factures et la résiliation ; les autres administrateurs peuvent y mettre à jour la carte.",
+      "notActive": "La formule peut être modifiée tant que l’abonnement est actif. La personne qui paie peut mettre à jour la carte ou reprendre l’abonnement avec « {billing} »."
     },
     "currentPeriodEnd": "Fin de la période en cours",
     "currentPlan": "Formule actuelle",

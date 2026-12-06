@@ -15,10 +15,6 @@ import {
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
-/**
- * Shown to an admin who does not pay the subscription: "cardOnly" before the card page opens,
- * "payerOnly" instead of Lemon Squeezy's change-plan page, which only the payer can open.
- */
 export type BillingNotice =
   | { kind: "cardOnly"; url: string; payer: string | null }
   | { kind: "payerOnly"; payer: string | null };
@@ -75,7 +71,6 @@ export class SubscriptionStore extends BaseStore {
     });
   };
 
-  /** Opens Lemon Squeezy's change-plan page of a running subscription; the webhook brings the new plan back. */
   handleChangePlan = async (): Promise<void> => {
     await this.rootStore.loadingOverlayStore.withLoading(async () => {
       const res = await getBillingPortalUrlAction({ target: "changePlan" });

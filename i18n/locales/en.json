@@ -6609,8 +6609,8 @@
       "title": "Card details only"
     },
     "change": {
-      "billingNote": "Upgrade and Downgrade open Lemon Squeezy, where the person who pays confirms the new plan. Changes apply right away and are prorated: an upgrade charges the difference for the rest of the billing period, a downgrade credits it. {billing} opens the card, invoices and cancelling.",
-      "notActive": "The plan can be changed while the subscription is active. Use {billing} to update the card or resume the subscription."
+      "billingNote": "Upgrade and Downgrade open Lemon Squeezy, where the person who pays confirms the new plan; Lemon Squeezy applies it right away and prorates it. With {billing}, the person who pays manages the card, invoices and cancelling; other admins can update the card there.",
+      "notActive": "The plan can be changed while the subscription is active. The person who pays can update the card or resume the subscription with {billing}."
     },
     "currentPeriodEnd": "Current period ends",
     "currentPlan": "Current plan",

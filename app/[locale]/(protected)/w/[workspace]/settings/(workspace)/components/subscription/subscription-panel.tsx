@@ -44,7 +44,6 @@ export const SUBSCRIPTION_STATUS_COLOR_MAP: Record<SubscriptionStatus, ChipColor
   [SubscriptionStatus.cancelled]: "secondary",
 };
 
-/** Statuses where Lemon Squeezy still holds the subscription but a plan change waits for the card or a resume. */
 const PAUSED_BILLING: ReadonlySet<SubscriptionStatus> = new Set([
   SubscriptionStatus.pastDue,
   SubscriptionStatus.unPaid,
@@ -81,7 +80,9 @@ export const SubscriptionPanel = observer((props: Props) => {
       : t("Subscription.fieldHelp.planReadOnly")
     : !canManageCompany
       ? t("Subscription.fieldHelp.planReadOnly")
-      : t("Subscription.fieldHelp.planManage");
+      : changeablePlan
+        ? t("Subscription.fieldHelp.planManage")
+        : t("Subscription.change.notActive", { billing: t("Subscription.manageWithLemonSqueezy") });
   const currentPeriodEndHelp = !canManageCompany
     ? t("Subscription.fieldHelp.currentPeriodEndReadOnly")
     : hasBillingPortal
@@ -179,7 +180,9 @@ export const SubscriptionPanel = observer((props: Props) => {
               <PlanPicker
                 checkoutSeats={Math.max(1, seats)}
                 currentPlan={changeablePlan}
+                focusPlan={focusPlan}
                 isLoading={loadingOverlayStore.isLoading}
+                recommendedPlan={recommendedPlan}
                 onSelect={() => runUserAction(() => subscriptionStore.handleChangePlan())}
               />
 

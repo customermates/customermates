@@ -6609,8 +6609,8 @@
       "title": "Alleen kaartgegevens"
     },
     "change": {
-      "billingNote": "Upgraden en Downgraden openen Lemon Squeezy, waar de persoon die betaalt het nieuwe pakket bevestigt. Wijzigingen gaan direct in en worden naar rato berekend: een upgrade brengt het verschil voor de rest van de factuurperiode in rekening, een downgrade crediteert het. {billing} opent de kaart, facturen en opzeggen.",
-      "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. Gebruik {billing} om de kaart bij te werken of het abonnement te hervatten."
+      "billingNote": "Upgraden en Downgraden openen Lemon Squeezy, waar de persoon die betaalt het nieuwe pakket bevestigt; Lemon Squeezy past het direct toe en berekent het naar rato. Met {billing} beheert de persoon die betaalt de kaart, facturen en opzeggen; andere beheerders kunnen daar de kaart bijwerken.",
+      "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. De persoon die betaalt kan de kaart bijwerken of het abonnement hervatten met {billing}."
     },
     "currentPeriodEnd": "Huidige periode eindigt",
     "currentPlan": "Huidig abonnement",

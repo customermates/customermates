@@ -6609,8 +6609,8 @@
       "title": "Tylko dane karty"
     },
     "change": {
-      "billingNote": "Przyciski Ulepsz i Obniż otwierają Lemon Squeezy, gdzie osoba, która płaci, potwierdza nowy plan. Zmiany obowiązują od razu i są naliczane proporcjonalnie: ulepszenie obciąża różnicą za resztę okresu rozliczeniowego, obniżenie zalicza ją jako kredyt. {billing} otwiera kartę, faktury i anulowanie.",
-      "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Użyj {billing}, aby zaktualizować kartę lub wznowić subskrypcję."
+      "billingNote": "Przyciski Ulepsz i Obniż otwierają Lemon Squeezy, gdzie osoba, która płaci, potwierdza nowy plan; Lemon Squeezy stosuje go od razu i nalicza proporcjonalnie. Za pomocą {billing} osoba, która płaci, zarządza kartą, fakturami i anulowaniem; pozostali administratorzy mogą tam zaktualizować kartę.",
+      "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Osoba, która płaci, może zaktualizować kartę lub wznowić subskrypcję za pomocą {billing}."
     },
     "currentPeriodEnd": "Bieżący okres kończy się",
     "currentPlan": "Aktualny plan",

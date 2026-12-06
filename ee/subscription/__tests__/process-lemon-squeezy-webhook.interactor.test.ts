@@ -150,7 +150,7 @@ describe("an event for a subscription a workspace already holds", () => {
     expect(deleteAccountsForPlan.invoke).toHaveBeenCalledExactlyOnceWith({ companyId: "company-1", plan: "starter" });
   });
 
-  it("enforces the paid plan's account caps on the first payment after a trial, and not on later deliveries", async () => {
+  it("enforces the paid plan's account caps on the first payment after a trial and again on later active deliveries", async () => {
     const bound = { ...unbound, status: "trial", lemonSqueezyId: "sub-1" };
     const first = setup({
       workspaces: [bound],
@@ -170,7 +170,39 @@ describe("an event for a subscription a workspace already holds", () => {
 
     await later.interactor.invoke(event("sub-1", null));
 
-    expect(later.deleteAccountsForPlan.invoke).not.toHaveBeenCalled();
+    expect(later.deleteAccountsForPlan.invoke).toHaveBeenCalledExactlyOnceWith({ companyId: "company-1", plan: "pro" });
+  });
+
+  it("enforces the caps on the retry of a downgrade whose first delivery failed after the plan was written", async () => {
+    const downgraded = { ...unbound, status: "active", plan: "starter", lemonSqueezyId: "sub-1" };
+    const { interactor, deleteAccountsForPlan } = setup({
+      workspaces: [downgraded],
+      provider: [providerSubscription("sub-1", "active", "2026-10-01T00:00:00.000000Z")],
+      synced: {
+        companyId: "company-1",
+        changedPlan: null,
+        active: true,
+        becameActive: false,
+        plan: "starter",
+      } as never,
+    });
+
+    await interactor.invoke(event("sub-1", null));
+
+    expect(deleteAccountsForPlan.invoke).toHaveBeenCalledExactlyOnceWith({ companyId: "company-1", plan: "starter" });
+  });
+
+  it("does not enforce caps for an event that leaves the subscription inactive", async () => {
+    const bound = { ...unbound, status: "active", lemonSqueezyId: "sub-1" };
+    const { interactor, deleteAccountsForPlan } = setup({
+      workspaces: [bound],
+      provider: [providerSubscription("sub-1", "past_due", "2026-10-01T00:00:00.000000Z")],
+      synced: { companyId: "company-1", changedPlan: null, active: false, becameActive: false, plan: "pro" } as never,
+    });
+
+    await interactor.invoke(event("sub-1", null));
+
+    expect(deleteAccountsForPlan.invoke).not.toHaveBeenCalled();
   });
 
   it("fails so the provider retries when the binding changed while the event was processed", async () => {
