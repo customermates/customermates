@@ -82,6 +82,14 @@ describe("PlanPicker for a running subscription", () => {
     expect(card(markup, "max")).not.toContain("downgradeUnsharesAccounts");
   });
 
+  it("never marks the current plan as the recommended one", () => {
+    const markup = renderToStaticMarkup(
+      createElement(PlanPicker, { onSelect: vi.fn(), currentPlan: "starter", recommendedPlan: "starter" }),
+    );
+
+    expect(card(markup, "starter")).not.toContain("data-recommended");
+  });
+
   it("says nothing about removals when the workspace fits the lower plan", () => {
     const starter = card(render("pro"), "starter");
 

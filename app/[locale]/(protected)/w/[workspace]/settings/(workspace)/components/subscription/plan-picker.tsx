@@ -101,7 +101,7 @@ export const PlanPicker = observer(function PlanPicker({
         const featured = plan === highlightedPlan;
         const direction = currentPlan ? planChangeDirection(currentPlan, plan) : null;
         const isCurrent = direction === "current";
-        const recommended = plan === recommendedPlan;
+        const recommended = plan === recommendedPlan && !isCurrent;
         const forTeams = plan === TEAM_PLAN_ID;
         const planName = t(`Subscription.planNames.${plan}`);
         const offer = PLAN_CATALOG[plan].offers.monthly;
