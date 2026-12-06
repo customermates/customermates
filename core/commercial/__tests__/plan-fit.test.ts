@@ -5,6 +5,7 @@ import {
   EMPTY_PLAN_FIT_USAGE,
   lostOnFree,
   nextStoragePlan,
+  planChangeDirection,
   planCovers,
   planThatKeepsItRunning,
   recommendedPlan,
@@ -188,5 +189,13 @@ describe("the next plan with more file storage", () => {
     expect(nextStoragePlan("enterprise")).toBeNull();
     expect(nextStoragePlan(null)).toBeNull();
     expect(nextStoragePlan(undefined)).toBeNull();
+  });
+});
+
+describe("the direction of a plan change", () => {
+  it("orders the self-serve plans by price", () => {
+    expect(planChangeDirection("starter", "pro")).toBe("upgrade");
+    expect(planChangeDirection("max", "business")).toBe("downgrade");
+    expect(planChangeDirection("pro", "pro")).toBe("current");
   });
 });

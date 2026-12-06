@@ -87,6 +87,13 @@ export function planCovers(plan: PurchasablePlanId, usage: PlanFitUsage): boolea
   return true;
 }
 
+export type PlanChangeDirection = "upgrade" | "downgrade" | "current";
+
+export function planChangeDirection(from: PurchasablePlanId, to: PurchasablePlanId): PlanChangeDirection {
+  const delta = PURCHASABLE_PLAN_IDS.indexOf(to) - PURCHASABLE_PLAN_IDS.indexOf(from);
+  return delta > 0 ? "upgrade" : delta < 0 ? "downgrade" : "current";
+}
+
 function cheapestCoveringPlan(usage: PlanFitUsage): PurchasablePlanId {
   return (
     PURCHASABLE_PLAN_IDS.find((plan) => planCovers(plan, usage)) ??

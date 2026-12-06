@@ -99,10 +99,7 @@ describe("SubscriptionPanel read-only fields", () => {
       "Subscription.currentPeriodEnd",
       "Subscription.quantity",
     ]);
-    expect(harness.translationCalls).toContainEqual({
-      key: "Subscription.fieldHelp.planManage",
-      values: { billing: "Subscription.manageWithLemonSqueezy" },
-    });
+    expect(harness.translationCalls).toContainEqual({ key: "Subscription.fieldHelp.planManage", values: undefined });
     expect(harness.translationCalls).toContainEqual({
       key: "Subscription.fieldHelp.currentPeriodEndManage",
       values: { billing: "Subscription.manageWithLemonSqueezy" },
@@ -284,6 +281,63 @@ describe("SubscriptionPanel plan selection", () => {
 
     expect(harness.planPickerRenders).toBe(1);
     expect(markup).not.toContain("CheckoutPending.title");
+  });
+
+  const paying = (overrides: Partial<SubscriptionDto> = {}): SubscriptionDto => ({
+    activeUsers: 1,
+    currentPeriodEnd: new Date("2026-12-23T00:00:00.000Z"),
+    hasBillingPortal: true,
+    hasActiveSubscription: true,
+    checkout: "none",
+    onFreePlan: false,
+    pausedMembers: 0,
+    plan: SubscriptionPlan.starter,
+    quantity: 1,
+    status: SubscriptionStatus.active,
+    trialEndDate: null,
+    ...overrides,
+  });
+
+  it("offers a paying workspace's administrator the plans to upgrade or downgrade", () => {
+    const markup = renderToStaticMarkup(
+      createElement(SubscriptionPanel, { initialSubscription: paying(), storage: null }),
+    );
+
+    expect(harness.planPickerRenders).toBe(1);
+    expect(markup).toContain('id="settings-billing-plan-change"');
+    expect(harness.translationCalls).toContainEqual({
+      key: "Subscription.change.billingNote",
+      values: { billing: "Subscription.manageWithLemonSqueezy" },
+    });
+  });
+
+  it("does not offer a plan change while the subscription is past due", () => {
+    const markup = renderToStaticMarkup(
+      createElement(SubscriptionPanel, {
+        initialSubscription: paying({ status: SubscriptionStatus.pastDue }),
+        storage: null,
+      }),
+    );
+
+    expect(harness.planPickerRenders).toBe(0);
+    expect(markup).not.toContain('id="settings-billing-plan-change"');
+    expect(harness.translationCalls).toContainEqual({
+      key: "Subscription.change.notActive",
+      values: { billing: "Subscription.manageWithLemonSqueezy" },
+    });
+  });
+
+  it("never offers a plan change on Enterprise or to a member who cannot manage billing", () => {
+    renderToStaticMarkup(
+      createElement(SubscriptionPanel, {
+        initialSubscription: paying({ plan: SubscriptionPlan.enterprise }),
+        storage: null,
+      }),
+    );
+    harness.userCanManage = false;
+    renderToStaticMarkup(createElement(SubscriptionPanel, { initialSubscription: paying(), storage: null }));
+
+    expect(harness.planPickerRenders).toBe(0);
   });
 
   it("shows neither the plans nor the notice to a member who cannot manage billing", () => {

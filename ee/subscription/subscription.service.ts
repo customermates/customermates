@@ -30,7 +30,11 @@ const ProviderSubscriptionSchema = z.looseObject({
     first_subscription_item: z.looseObject({ quantity: z.number().nullish() }).nullish(),
     user_email: z.string().nullish(),
     urls: z
-      .looseObject({ customer_portal: z.string().nullish(), update_payment_method: z.string().nullish() })
+      .looseObject({
+        customer_portal: z.string().nullish(),
+        customer_portal_update_subscription: z.string().nullish(),
+        update_payment_method: z.string().nullish(),
+      })
       .nullish(),
   }),
 });

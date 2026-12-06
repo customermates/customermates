@@ -6602,6 +6602,16 @@
     }
   },
   "Subscription": {
+    "cardOnly": {
+      "description": "Lemon Squeezy pokazuje faktury i anulowanie tylko osobie, która płaci za tę subskrypcję ({payer}). Tutaj możesz zaktualizować zapisaną kartę. Plan zmienisz za pomocą kart planów na tej stronie.",
+      "descriptionUnknownPayer": "Lemon Squeezy pokazuje faktury i anulowanie tylko osobie, która płaci za tę subskrypcję. Tutaj możesz zaktualizować zapisaną kartę. Plan zmienisz za pomocą kart planów na tej stronie.",
+      "open": "Otwórz stronę karty",
+      "title": "Tylko dane karty"
+    },
+    "change": {
+      "billingNote": "Przyciski Ulepsz i Obniż otwierają Lemon Squeezy, gdzie osoba, która płaci, potwierdza nowy plan. Zmiany obowiązują od razu i są naliczane proporcjonalnie: ulepszenie obciąża różnicą za resztę okresu rozliczeniowego, obniżenie zalicza ją jako kredyt. {billing} otwiera kartę, faktury i anulowanie.",
+      "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Użyj {billing}, aby zaktualizować kartę lub wznowić subskrypcję."
+    },
     "currentPeriodEnd": "Bieżący okres kończy się",
     "currentPlan": "Aktualny plan",
     "fieldHelp": {
@@ -6609,7 +6619,7 @@
       "currentPeriodEndReadOnly": "Ustalane przez bieżący cykl rozliczeniowy. Poproś administratora przestrzeni roboczej o wprowadzenie zmian.",
       "currentPeriodEndUnavailable": "Ustalane przez bieżący cykl rozliczeniowy. Skontaktuj się z pomocą techniczną, aby wprowadzić zmiany.",
       "fileStorage": "Liczą się tu wszystkie pliki w polach plikowych, a usunięte pliki jeszcze przez 30 dni. Każdy aktywny użytkownik zwiększa miejsce w przestrzeni roboczej; po osiągnięciu limitu nowe przesyłanie plików jest odrzucane i nic nie jest usuwane.",
-      "planManage": "Synchronizowane z rozliczeniami. Zmian dokonasz w sekcji {billing}.",
+      "planManage": "Synchronizowane z rozliczeniami. Zmienisz go za pomocą kart planów poniżej.",
       "planPicker": "Wybierz plan poniżej, aby rozpocząć lub zmienić subskrypcję.",
       "planReadOnly": "Synchronizowane z rozliczeniami. Poproś administratora przestrzeni roboczej o wprowadzenie zmian.",
       "quantity": "Synchronizowane z liczbą aktywnych członków przestrzeni roboczej. Administratorzy przestrzeni roboczej mogą aktywować lub dezaktywować członków w sekcji {members}.",
@@ -6621,11 +6631,19 @@
     "fileStorageUsage": "{used} z {limit}",
     "managedExternallyNote": "Ta przestrzeń robocza korzysta z planu Enterprise rozliczanego fakturą. Skontaktuj się ze swoim opiekunem konta, aby wprowadzić zmiany.",
     "manageWithLemonSqueezy": "Zarządzaj w Lemon Squeezy",
+    "payerOnly": {
+      "description": "Plan w Lemon Squeezy może zmienić tylko osoba, która płaci za tę subskrypcję ({payer}). Poproś ją, aby otworzyła Rozliczenia i wybrała tam Ulepsz lub Obniż.",
+      "descriptionUnknownPayer": "Plan w Lemon Squeezy może zmienić tylko osoba, która płaci za tę subskrypcję. Poproś ją, aby otworzyła Rozliczenia i wybrała tam Ulepsz lub Obniż.",
+      "title": "Poproś osobę, która płaci"
+    },
     "picker": {
       "bestForFollowUp": "Najlepszy do follow-upów",
       "choose": "Wybierz {plan}",
       "connectedAccountsPerUser": "{accounts, plural, one {# połączone konto na użytkownika} few {# połączone konta na użytkownika} many {# połączonych kont na użytkownika} other {# połączonego konta na użytkownika}}",
       "creditNote": "Użycie Mate jest pokazywane jako wielokrotność puli planu Starter (Starter 1x, Pro 3x, Business 10x, Max 20x) i odnawia się co miesiąc; niewykorzystane użycie nie przechodzi na kolejny okres. Każde zapytanie liczy się według dokładnego kosztu u dostawcy. Zewnętrzni klienci MCP rozliczają użycie modeli przez Twojego własnego dostawcę AI. Wyszukiwania semantyczne po stronie serwera mogą wliczać się do użycia Mate.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} nie obejmuje połączonych kont, więc wszystkie zostaną odłączone} one {{plan} zachowuje # połączone konto na użytkownika, więc najnowsze ponad ten limit zostaną odłączone} few {{plan} zachowuje # połączone konta na użytkownika, więc najnowsze ponad ten limit zostaną odłączone} many {{plan} zachowuje # połączonych kont na użytkownika, więc najnowsze ponad ten limit zostaną odłączone} other {{plan} zachowuje # połączonego konta na użytkownika, więc najnowsze ponad ten limit zostaną odłączone}}, gdy zmiana zacznie obowiązywać. Administratorzy dostają e-mail z ich listą.",
+      "downgradeTo": "Obniż do {plan}",
+      "downgradeUnsharesAccounts": "W planie {plan} konta udostępnione zespołowi stają się prywatne dla swoich właścicieli.",
       "features": {
         "business": ["Wszystko z planu Pro", "Współdzielone konta i priorytetowe wsparcie"],
         "max": ["Wszystko z planu Business", "Wczesny dostęp do funkcji beta"],
@@ -6659,7 +6677,9 @@
         "pro": "Follow-upy z LinkedIn i e-maila",
         "starter": "Twoja przestrzeń robocza i Twoja własna AI"
       },
-      "unlimitedRoutinesPerUser": "Nielimitowane zaplanowane automatyzacje na użytkownika"
+      "unlimitedRoutinesPerUser": "Nielimitowane zaplanowane automatyzacje na użytkownika",
+      "upgradeTo": "Ulepsz do {plan}",
+      "yourPlan": "Twój obecny plan"
     },
     "plan": "Plan",
     "planNames": {

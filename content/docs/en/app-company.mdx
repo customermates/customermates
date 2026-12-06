@@ -104,7 +104,7 @@ The **Billing** entry in the workspace menu shows the plan with its status, for 
 
 ### Who can manage billing? [#who-can-manage-billing]
 
-On [Billing](app:settings/billing), roles with **Company** **Edit** and the **Admin** role see the plan picker, **Manage with Lemon Squeezy** and **Refresh**. Everyone else sees the values read-only with a hint to ask a workspace administrator. Set the **Company** row in [Roles](app:settings/roles). Only the admin who pays for the workspace gets the full Lemon Squeezy customer portal; see [How do I cancel, change the payment method or get invoices?](#how-do-i-cancel-change-the-payment-method-or-get-invoices).
+On [Billing](app:settings/billing), roles with **Company** **Edit** and the **Admin** role see the plan cards, **Manage with Lemon Squeezy** and **Refresh**. Everyone else sees the values read-only with a hint to ask a workspace administrator. Set the **Company** row in [Roles](app:settings/roles). Only the admin who pays for the workspace gets the full Lemon Squeezy customer portal and can confirm plan changes; see [How do I cancel, change the payment method or get invoices?](#how-do-i-cancel-change-the-payment-method-or-get-invoices).
 
 ### What does each subscription status mean? [#what-does-each-subscription-status-mean]
 
@@ -136,16 +136,20 @@ Every paid plan includes the full CRM, the activity log, the API, the MCP server
 
 Before the first checkout (in practice during the trial), the [plan picker](app:settings/billing?focus=plan-picker) shows cards for **Starter**, **Pro** (**Best for follow-up**), **Business** (**For teams**) and **Max** with price, features, connected accounts, routines and Mate usage per user as a multiple of Starter. Each card has its own button, such as **Choose Pro**, which opens the Lemon Squeezy checkout for as many seats as there are **Active** members; the checkout link expires after 15 minutes. Billing starts at checkout, even with trial days left. After payment you return to Billing: until Lemon Squeezy confirms, for up to 15 minutes, every administrator of the workspace sees "Payment is being processed" instead of the cards, the page updates by itself, and a second checkout is refused. The **I didn't finish paying** link brings the cards back at once; after 15 minutes, once the checkout link has expired, they come back with "Payment not received yet? Contact support" for a day.
 
-After the first checkout the picker does not come back: the admin who pays for the workspace changes the plan with [Manage with Lemon Squeezy](app:settings/billing?focus=manage). Enterprise workspaces never see the picker.
+Once the subscription is **Active**, the [plan cards](app:settings/billing?focus=plan-change) stay on Billing with the current plan marked **Current plan** and a button on every other card, such as **Upgrade to Pro** or **Downgrade to Starter**. The button opens Lemon Squeezy's page for changing the plan of this subscription, where you pick the new plan and confirm it. Changes apply right away and are prorated: an upgrade charges the difference for the rest of the billing period, a downgrade credits it. Lemon Squeezy then reports the new plan to Customermates, and Billing shows it when you come back.
+
+Only the admin who pays for the workspace can confirm a plan change in Lemon Squeezy. Every other administrator who clicks a button such as **Upgrade to Pro** or **Downgrade to Starter** sees **Ask the person who pays**, which names that person (for example j•••@example.com).
+
+A downgrade card says what the lower plan cuts off before you leave: connected accounts beyond its allowance per user are disconnected (see [what happens to connected accounts](#what-happens-to-connected-accounts-when-the-plan-changes)) and, below Business, channels shared with the team become private. Routines and automations keep running. While a subscription is **Past Due** or **Cancelled**, the cards are hidden; update the card or resume the subscription with [Manage with Lemon Squeezy](app:settings/billing?focus=manage) first. Enterprise workspaces never see the cards.
 
 ### How do I cancel, change the payment method or get invoices? [#how-do-i-cancel-change-the-payment-method-or-get-invoices]
 
 Click [Manage with Lemon Squeezy](app:settings/billing?focus=manage). It appears once the workspace has a self-serve subscription (not during a trial before checkout, never on Enterprise) and opens Lemon Squeezy in the same tab. What opens depends on who pays for the workspace:
 
-- The admin who pays, whose Customermates email is the customer email of the workspace's Lemon Squeezy subscription, gets the full customer portal: change the plan, update the payment method, download invoices and cancel.
-- Every other member who can manage billing gets only the payment details page of this workspace's subscription, to update the card and billing details.
+- The admin who pays, whose Customermates email is the customer email of the workspace's Lemon Squeezy subscription, gets the full customer portal: update the payment method, download invoices and cancel.
+- Every other member who can manage billing first sees **Card details only**, which names the person who pays (for example j•••@example.com), and then **Open card page** opens the payment details page of this workspace's subscription, to update the card and billing details. The full portal signs in as the paying customer and shows all of their purchases, so it is not handed to anyone else.
 
-To cancel, change the plan or get invoices, ask the admin who pays to open it. If Lemon Squeezy has no such page for the subscription, Billing shows "The billing portal is not available for this workspace. Contact support to make changes."
+To cancel or get invoices, ask the admin who pays to open it. To change the plan, use the [plan cards](#how-do-i-choose-or-change-a-plan) on Billing. If Lemon Squeezy has no such page for the subscription, Billing shows "The billing portal is not available for this workspace. Contact support to make changes."
 
 Portal changes reach Customermates automatically. If Billing still shows old values, [Refresh](app:settings/billing?focus=refresh) re-reads status, plan, seats and dates ("Subscription refreshed successfully"). A cancellation shows as **Cancelled**, with the same limits as **Past Due**.
 

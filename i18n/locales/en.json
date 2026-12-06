@@ -6602,6 +6602,16 @@
     }
   },
   "Subscription": {
+    "cardOnly": {
+      "description": "Lemon Squeezy shows invoices and cancelling only to the person who pays for this subscription ({payer}). Here you can update the card on file. To change the plan, use the plan cards on this page.",
+      "descriptionUnknownPayer": "Lemon Squeezy shows invoices and cancelling only to the person who pays for this subscription. Here you can update the card on file. To change the plan, use the plan cards on this page.",
+      "open": "Open card page",
+      "title": "Card details only"
+    },
+    "change": {
+      "billingNote": "Upgrade and Downgrade open Lemon Squeezy, where the person who pays confirms the new plan. Changes apply right away and are prorated: an upgrade charges the difference for the rest of the billing period, a downgrade credits it. {billing} opens the card, invoices and cancelling.",
+      "notActive": "The plan can be changed while the subscription is active. Use {billing} to update the card or resume the subscription."
+    },
     "currentPeriodEnd": "Current period ends",
     "currentPlan": "Current plan",
     "fieldHelp": {
@@ -6609,7 +6619,7 @@
       "currentPeriodEndReadOnly": "Set by the current billing cycle. Ask a workspace administrator to make changes.",
       "currentPeriodEndUnavailable": "Set by the current billing cycle. Contact support to make changes.",
       "fileStorage": "All files in file fields count here, removed files for 30 more days. Each active user adds storage to the workspace; at the limit, new uploads are refused and nothing is deleted.",
-      "planManage": "Synced from billing. Use {billing} to make changes.",
+      "planManage": "Synced from billing. Change it with the plan cards below.",
       "planPicker": "Choose a plan below to start or change the subscription.",
       "planReadOnly": "Synced from billing. Ask a workspace administrator to make changes.",
       "quantity": "Synced to the number of active workspace members. Workspace administrators can activate or deactivate members in {members}.",
@@ -6621,11 +6631,19 @@
     "fileStorageUsage": "{used} of {limit}",
     "managedExternallyNote": "This workspace is on an Enterprise plan billed by invoice. Contact your account manager to make changes.",
     "manageWithLemonSqueezy": "Manage with Lemon Squeezy",
+    "payerOnly": {
+      "description": "Only the person who pays for this subscription ({payer}) can change the plan in Lemon Squeezy. Ask them to open Billing and choose Upgrade or Downgrade there.",
+      "descriptionUnknownPayer": "Only the person who pays for this subscription can change the plan in Lemon Squeezy. Ask them to open Billing and choose Upgrade or Downgrade there.",
+      "title": "Ask the person who pays"
+    },
     "picker": {
       "bestForFollowUp": "Best for follow-up",
       "choose": "Choose {plan}",
       "connectedAccountsPerUser": "{accounts, plural, one {# connected account per user} other {# connected accounts per user}}",
       "creditNote": "Mate usage is shown as a multiple of the Starter allowance (Starter 1x, Pro 3x, Business 10x, Max 20x) and refreshes monthly; unused usage does not roll over. Each request counts its exact provider cost. External MCP clients bill model use through your own AI provider. Server-side semantic searches can count toward Mate usage.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} includes no connected accounts, so all of them are disconnected} one {{plan} keeps # connected account per user, so the newest beyond that are disconnected} other {{plan} keeps # connected accounts per user, so the newest beyond that are disconnected}} when the change takes effect. Administrators get an email listing them.",
+      "downgradeTo": "Downgrade to {plan}",
+      "downgradeUnsharesAccounts": "On {plan}, accounts shared with the team become private for their owners.",
       "features": {
         "business": ["Everything in Pro", "Shared accounts and priority support"],
         "max": ["Everything in Business", "Early access to beta features"],
@@ -6659,7 +6677,9 @@
         "pro": "Follow up from LinkedIn and email",
         "starter": "Your workspace and your own AI"
       },
-      "unlimitedRoutinesPerUser": "Unlimited scheduled automations per user"
+      "unlimitedRoutinesPerUser": "Unlimited scheduled automations per user",
+      "upgradeTo": "Upgrade to {plan}",
+      "yourPlan": "Your current plan"
     },
     "plan": "Plan",
     "planNames": {

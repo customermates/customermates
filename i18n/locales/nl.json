@@ -6602,6 +6602,16 @@
     }
   },
   "Subscription": {
+    "cardOnly": {
+      "description": "Lemon Squeezy toont facturen en opzeggen alleen aan de persoon die dit abonnement betaalt ({payer}). Hier kun je de opgeslagen kaart bijwerken. Wissel van pakket met de pakketkaarten op deze pagina.",
+      "descriptionUnknownPayer": "Lemon Squeezy toont facturen en opzeggen alleen aan de persoon die dit abonnement betaalt. Hier kun je de opgeslagen kaart bijwerken. Wissel van pakket met de pakketkaarten op deze pagina.",
+      "open": "Kaartpagina openen",
+      "title": "Alleen kaartgegevens"
+    },
+    "change": {
+      "billingNote": "Upgraden en Downgraden openen Lemon Squeezy, waar de persoon die betaalt het nieuwe pakket bevestigt. Wijzigingen gaan direct in en worden naar rato berekend: een upgrade brengt het verschil voor de rest van de factuurperiode in rekening, een downgrade crediteert het. {billing} opent de kaart, facturen en opzeggen.",
+      "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. Gebruik {billing} om de kaart bij te werken of het abonnement te hervatten."
+    },
     "currentPeriodEnd": "Huidige periode eindigt",
     "currentPlan": "Huidig abonnement",
     "fieldHelp": {
@@ -6609,7 +6619,7 @@
       "currentPeriodEndReadOnly": "Bepaald door de huidige factureringscyclus. Vraag een werkruimtebeheerder om wijzigingen door te voeren.",
       "currentPeriodEndUnavailable": "Bepaald door de huidige factureringscyclus. Neem contact op met support om wijzigingen door te voeren.",
       "fileStorage": "Alle bestanden in bestandsvelden tellen hier mee, verwijderde bestanden nog 30 dagen. Elke actieve gebruiker voegt opslagruimte toe aan de werkruimte; bij de limiet worden nieuwe uploads geweigerd en wordt niets verwijderd.",
-      "planManage": "Gesynchroniseerd vanuit facturering. Gebruik {billing} om wijzigingen door te voeren.",
+      "planManage": "Gesynchroniseerd vanuit facturering. Wijzig het met de pakketkaarten hieronder.",
       "planPicker": "Kies hieronder een abonnement om te starten of van abonnement te wisselen.",
       "planReadOnly": "Gesynchroniseerd vanuit facturering. Vraag een werkruimtebeheerder om wijzigingen door te voeren.",
       "quantity": "Gesynchroniseerd met het aantal actieve werkruimteleden. Werkruimtebeheerders kunnen leden activeren of deactiveren in {members}.",
@@ -6621,11 +6631,19 @@
     "fileStorageUsage": "{used} van {limit}",
     "managedExternallyNote": "Deze werkruimte heeft een Enterprise-abonnement dat per factuur wordt betaald. Neem contact op met je accountmanager om wijzigingen door te voeren.",
     "manageWithLemonSqueezy": "Beheren met Lemon Squeezy",
+    "payerOnly": {
+      "description": "Alleen de persoon die dit abonnement betaalt ({payer}) kan het pakket wijzigen in Lemon Squeezy. Vraag diegene om Facturering te openen en daar Upgraden of Downgraden te kiezen.",
+      "descriptionUnknownPayer": "Alleen de persoon die dit abonnement betaalt kan het pakket wijzigen in Lemon Squeezy. Vraag diegene om Facturering te openen en daar Upgraden of Downgraden te kiezen.",
+      "title": "Vraag het aan de persoon die betaalt"
+    },
     "picker": {
       "bestForFollowUp": "Het beste voor opvolging",
       "choose": "{plan} kiezen",
       "connectedAccountsPerUser": "{accounts, plural, one {# verbonden account per gebruiker} other {# verbonden accounts per gebruiker}}",
       "creditNote": "Mate-gebruik wordt getoond als een veelvoud van het Starter-tegoed (Starter 1x, Pro 3x, Business 10x, Max 20x) en wordt maandelijks vernieuwd; ongebruikt tegoed wordt niet overgedragen. Elk verzoek telt mee met de exacte kosten van de provider. Externe MCP-clients rekenen het modelgebruik af via je eigen AI-provider. Semantische zoekopdrachten aan de serverkant kunnen meetellen voor het Mate-gebruik.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} bevat geen verbonden accounts, dus alle worden losgekoppeld} one {{plan} behoudt # verbonden account per gebruiker, dus de nieuwste daarboven worden losgekoppeld} other {{plan} behoudt # verbonden accounts per gebruiker, dus de nieuwste daarboven worden losgekoppeld}} zodra de wijziging ingaat. Beheerders ontvangen een e-mail met de lijst.",
+      "downgradeTo": "Downgraden naar {plan}",
+      "downgradeUnsharesAccounts": "Bij {plan} worden accounts die met het team zijn gedeeld privé voor hun eigenaren.",
       "features": {
         "business": ["Alles uit Pro", "Gedeelde accounts en prioritaire support"],
         "max": ["Alles uit Business", "Vroege toegang tot bètafuncties"],
@@ -6659,7 +6677,9 @@
         "pro": "Opvolgen vanuit LinkedIn en e-mail",
         "starter": "Jouw werkruimte en je eigen AI"
       },
-      "unlimitedRoutinesPerUser": "Onbeperkt aantal geplande automatiseringen per gebruiker"
+      "unlimitedRoutinesPerUser": "Onbeperkt aantal geplande automatiseringen per gebruiker",
+      "upgradeTo": "Upgraden naar {plan}",
+      "yourPlan": "Je huidige pakket"
     },
     "plan": "Abonnement",
     "planNames": {

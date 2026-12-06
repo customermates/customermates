@@ -24,7 +24,8 @@ import { CHECKOUT_POLL_INTERVAL_MS } from "@/ee/subscription/checkout-state";
 import { PlanSelection } from "./plan-selection";
 import { PlanUsageCard } from "@/app/components/upsell/plan-usage-card";
 import { StorageUpsellNote } from "@/app/components/upsell/storage-upsell-note";
-import { FREE_PLAN_ID } from "@/core/commercial/plan-catalog";
+import { FREE_PLAN_ID, isPurchasablePlanId } from "@/core/commercial/plan-catalog";
+import { PlanPicker } from "./plan-picker";
 
 type Props = {
   initialSubscription: SubscriptionDto | null;
@@ -43,6 +44,13 @@ export const SUBSCRIPTION_STATUS_COLOR_MAP: Record<SubscriptionStatus, ChipColor
   [SubscriptionStatus.cancelled]: "secondary",
 };
 
+/** Statuses where Lemon Squeezy still holds the subscription but a plan change waits for the card or a resume. */
+const PAUSED_BILLING: ReadonlySet<SubscriptionStatus> = new Set([
+  SubscriptionStatus.pastDue,
+  SubscriptionStatus.unPaid,
+  SubscriptionStatus.cancelled,
+]);
+
 export const SubscriptionPanel = observer((props: Props) => {
   const { initialSubscription, storage, usage = null, focusPlan, recommendedPlan = null } = props;
   const t = useTranslations();
@@ -60,6 +68,12 @@ export const SubscriptionPanel = observer((props: Props) => {
   const canManageCompany = userStore.can(Resource.company, Action.update);
   const hasBillingPortal = Boolean(subscription?.hasBillingPortal);
   const checkout = subscription?.checkout ?? "none";
+  const changeablePlan =
+    hasActiveSubscription &&
+    subscription?.status === SubscriptionStatus.active &&
+    isPurchasablePlanId(subscription.plan)
+      ? subscription.plan
+      : null;
   const awaitingPayment = checkout === "pending" && !hasActiveSubscription && canManageCompany;
   const planHelp = !hasActiveSubscription
     ? canManageCompany
@@ -67,7 +81,7 @@ export const SubscriptionPanel = observer((props: Props) => {
       : t("Subscription.fieldHelp.planReadOnly")
     : !canManageCompany
       ? t("Subscription.fieldHelp.planReadOnly")
-      : t("Subscription.fieldHelp.planManage", { billing: t("Subscription.manageWithLemonSqueezy") });
+      : t("Subscription.fieldHelp.planManage");
   const currentPeriodEndHelp = !canManageCompany
     ? t("Subscription.fieldHelp.currentPeriodEndReadOnly")
     : hasBillingPortal
@@ -159,6 +173,28 @@ export const SubscriptionPanel = observer((props: Props) => {
           </div>
 
           {onFreePlan && usage ? <PlanUsageCard usage={usage} /> : null}
+
+          {hasActiveSubscription && canManageCompany && changeablePlan && (
+            <div className="flex w-full flex-col gap-2" id="settings-billing-plan-change">
+              <PlanPicker
+                checkoutSeats={Math.max(1, seats)}
+                currentPlan={changeablePlan}
+                isLoading={loadingOverlayStore.isLoading}
+                onSelect={() => runUserAction(() => subscriptionStore.handleChangePlan())}
+              />
+
+              <p className="text-xs text-muted-foreground">
+                {t("Subscription.change.billingNote", { billing: t("Subscription.manageWithLemonSqueezy") })}
+              </p>
+            </div>
+          )}
+
+          {hasActiveSubscription && canManageCompany && subscription && PAUSED_BILLING.has(subscription.status) && (
+            <Alert
+              description={t("Subscription.change.notActive", { billing: t("Subscription.manageWithLemonSqueezy") })}
+              variant="info"
+            />
+          )}
 
           {!hasActiveSubscription && canManageCompany && (
             <PlanSelection
