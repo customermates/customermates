@@ -17,7 +17,7 @@ How Customermates is deployed, how its databases are provisioned and migrated, h
 | Git state | Vercel result | Data |
 | --- | --- | --- |
 | Push or pull request on a change branch | Persistent preview at its deterministic domain, built only for `feat/seo-daily-*` branches and pull requests with the `preview` label (ignored build step `scripts/vercel-ignore-build.mjs`); every other push is skipped. For a preview, add the `preview` label to the PR (`gh pr edit N --add-label preview`) or run the **Preview deployment** workflow for the branch | Isolated Neon database branch with preview-only credentials; forward-only migration plus convergent synthetic seed on every push, so branch data persists |
-| Further push to that branch | Updated preview, under the same rule | Same branch data. To start clean, delete and recreate the branch; never reset in place |
+| Further push to that branch | Updated preview, under the same rule | Same branch data. To start clean, delete and recreate the branch; never reset in place by hand (a build resets it only after a P3009 failed migration, see below) |
 | Squash merge to `main` | Automatic production deployment only | Production database (never seeded) |
 | Remote branch deleted (automatic after merge) | Deterministic branch domain removed; retained preview deployments remain until deleted or expired | Vercel-managed Neon retains the database branch while any deployment for that Git branch exists; deleting its last deployment removes the database branch |
 
@@ -39,7 +39,7 @@ Post-merge cleanup removes task-owned local worktrees, branches, caches, disposa
 ### Build
 
 - `vercel.json` enables Git deployment, runs `yarn vercel-build` for every environment, pins region `fra1`, declares the cron routes (see Cron in the [architecture page](./architecture.md)) and the Microsoft well-known-file headers. Vercel-side state: project linkage, variable values, domains, team, deployment history.
-- `scripts/vercel-build.sh` runs `prisma migrate deploy` before `yarn build`. Previews then apply the convergent synthetic seed; Production is never seeded. Only the Demo environment resets (`prisma migrate reset --force` and reseed). No build wipes external integration accounts.
+- `scripts/vercel-build.sh` runs `prisma migrate deploy` before `yarn build`. Previews then apply the convergent synthetic seed; Production is never seeded. Only the Demo environment resets on every build (`prisma migrate reset --force` and reseed); a standard Preview is rebuilt from the migrations only when `migrate deploy` fails with P3009 (a failed migration on record). No build wipes external integration accounts.
 - The seed (`prisma/seed.ts`, `prisma/seeds/`) runs its large interactive transactions with `{ maxWait: 60000, timeout: 600000 }`, because Prisma's five-second default expires on Neon during the Demo and Preview seed. Give a new seed transaction the same options.
 - Prisma migrates through `DIRECT_URL` when set, else `DATABASE_URL`. Migrations need a direct (session-mode) endpoint, because Prisma's advisory lock times out over a pooler (P1002). The script exports `DIRECT_URL` from the provisioned unpooled URL (`DATABASE_URL_UNPOOLED`) when unset; the Demo reset aborts before dropping anything without a direct endpoint, other builds warn and proceed. This mapping is the only provider-specific shim; application config stays provider-neutral. `tests/conventions/vercel-build.test.ts` enforces it.
 - The script deepens the shallow Git clone (commit and tree history, no contents) from the public GitHub URL so sitemap `lastmod` dates are real. The log shows `Deepened the Git clone to <n> commits for content dates.` or a warning; a failed fetch costs dates, never the deployment.
@@ -49,7 +49,7 @@ Post-merge cleanup removes task-owned local worktrees, branches, caches, disposa
 
 ### Build machines
 
-The project is fixed to the Standard build machine (4 cores, 8 GB; project setting `resourceConfig.buildMachineType`). Production builds are READY on Standard in about 9 minutes. The team default for new projects is Enhanced and does not affect this project. The deployment API can still override `buildMachine` per deployment. Check the `Build machine configuration: <cores> cores, <memory>` line at the top of the build log. If a build runs out of memory, set `resourceConfig.buildMachineType` back to `enhanced`. Vercel builds skip the type check inside `next build` (`typescript.ignoreBuildErrors` when `VERCEL=1`); CI's `yarn typecheck` is the gate. Build minutes round up per build and multiply by cores, so the cheapest saving is fewer builds.
+The project is fixed to the Standard build machine (4 cores, 8 GB; project setting `resourceConfig.buildMachineType`). Production builds are READY on Standard in about 9 minutes. The deployment API can still override `buildMachine` per deployment. Check the `Build machine configuration: <cores> cores, <memory>` line at the top of the build log. If a build runs out of memory, set `resourceConfig.buildMachineType` back to `enhanced`. Vercel builds skip the type check inside `next build` (`typescript.ignoreBuildErrors` when `VERCEL=1`); CI's `yarn typecheck` is the gate. Build minutes round up per build and multiply by cores, so the cheapest saving is fewer builds.
 
 ### Demo environment
 
@@ -72,7 +72,7 @@ A Vercel custom environment (`demo`, branch matcher `demo/nightly-only`, so a me
 | Local product worktree | 17 (`pgvector/pgvector:0.8.1-pg17-bookworm`) | Synthetic fixtures; a Production copy only for a human-led incident investigation | `yarn db:reset` or `--recreate` only after verifying both URLs name that worktree's loopback database |
 | Full test CI | 17 (same image) | Synthetic, `RUN_DATABASE_TESTS=true` | Destroyed after the run |
 | Self-host compatibility CI | 16 | Migrations and seed only | Destroyed after the run |
-| Preview | Branch of the Preview Neon project | Synthetic; the preview deployment and the change branch's author | Created and removed with the change branch; never reset by a build |
+| Preview | Branch of the Preview Neon project | Synthetic; the preview deployment and the change branch's author | Created and removed with the change branch; a build resets it only after a P3009 failed migration |
 | Production | 17, separate Neon project | Customer data; Production runtime and a human break-glass operator only | Never reset; migrations, backups and restore only |
 | Customer self-hosting | 16 (`postgres:16-alpine`, tracked `docker-compose.yml`) | Installation-owned | Never attach this volume to PostgreSQL 17; a major upgrade needs a dump/restore or `pg_upgrade` runbook |
 
