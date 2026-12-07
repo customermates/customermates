@@ -56,6 +56,7 @@ export function PlanSelection({
         checkoutSeats={checkoutSeats}
         currentFree={currentFree}
         focusPlan={focusPlan}
+        id="settings-billing-plan-picker"
         isLoading={isLoading}
         pausedSeats={pausedSeats}
         recommendedPlan={recommendedPlan}

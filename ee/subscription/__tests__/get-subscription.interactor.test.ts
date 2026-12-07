@@ -21,11 +21,12 @@ vi.mock("next-intl/server", () => ({
 }));
 
 const { GetSubscriptionInteractor } = await import("../get-subscription.interactor");
-const { GetBillingPortalUrlInteractor } = await import("../get-billing-portal-url.interactor");
+const { GetBillingPortalUrlInteractor, maskEmail } = await import("../get-billing-portal-url.interactor");
 const { runWithTenant } = await import("@/core/decorators/tenant-context");
 
 const PORTAL_URL = "https://billing.example/billing?signature=abc";
 const PAYMENT_DETAILS_URL = "https://billing.example/subscription/1/payment-details?signature=def";
+const CHANGE_PLAN_URL = "https://billing.example/subscription/1/update?signature=ghi";
 
 function subscriptionRow(overrides: Record<string, unknown> = {}) {
   return {
@@ -49,7 +50,11 @@ function makeSubscription(overrides: Record<string, unknown> = {}) {
 function providerAttributes(overrides: Record<string, unknown> = {}) {
   return {
     user_email: "payer@example.invalid",
-    urls: { customer_portal: PORTAL_URL, update_payment_method: PAYMENT_DETAILS_URL },
+    urls: {
+      customer_portal: PORTAL_URL,
+      update_payment_method: PAYMENT_DETAILS_URL,
+      customer_portal_update_subscription: CHANGE_PLAN_URL,
+    },
     ...overrides,
   };
 }
@@ -148,7 +153,7 @@ describe("GetBillingPortalUrlInteractor", () => {
     expect(lemonSqueezyService.getSubscriptionOrThrowUnscoped).not.toHaveBeenCalled();
   });
 
-  it("redirects the admin who pays the subscription to their own Lemon Squeezy portal", async () => {
+  it("sends the admin who pays the subscription to their own Lemon Squeezy portal", async () => {
     const { interactor, lemonSqueezyService } = makePortal(
       {},
       providerAttributes({ user_email: billingManager().email }),
@@ -156,16 +161,19 @@ describe("GetBillingPortalUrlInteractor", () => {
 
     const result = await runWithTenant(billingManager(), () => interactor.invoke());
 
-    expect(result).toEqual({ redirect: PORTAL_URL });
+    expect(result).toEqual({ ok: true, data: { url: PORTAL_URL, scope: "portal", payer: null } });
     expect(lemonSqueezyService.getSubscriptionOrThrowUnscoped).toHaveBeenCalledExactlyOnceWith("ls-1");
   });
 
-  it("redirects another admin only to the payment details of this subscription, never to the payer's portal", async () => {
+  it("gives another admin only the payment details of this subscription, with the masked payer to ask", async () => {
     const { interactor, lemonSqueezyService } = makePortal();
 
     const result = await runWithTenant(billingManager(), () => interactor.invoke());
 
-    expect(result).toEqual({ redirect: PAYMENT_DETAILS_URL });
+    expect(result).toEqual({
+      ok: true,
+      data: { url: PAYMENT_DETAILS_URL, scope: "paymentMethod", payer: "p•••@example.invalid" },
+    });
     expect(lemonSqueezyService.getSubscriptionOrThrowUnscoped).toHaveBeenCalledExactlyOnceWith("ls-1");
   });
 
@@ -173,7 +181,9 @@ describe("GetBillingPortalUrlInteractor", () => {
     const payer = { ...billingManager(), email: "Clara.Admin@Example.com" };
     const { interactor } = makePortal({}, providerAttributes({ user_email: " clara.admin@EXAMPLE.com " }));
 
-    await expect(runWithTenant(payer, () => interactor.invoke())).resolves.toEqual({ redirect: PORTAL_URL });
+    await expect(runWithTenant(payer, () => interactor.invoke())).resolves.toMatchObject({
+      data: { url: PORTAL_URL, scope: "portal" },
+    });
   });
 
   it.each([null, undefined, "", "  "])(
@@ -182,7 +192,8 @@ describe("GetBillingPortalUrlInteractor", () => {
       const { interactor } = makePortal({}, providerAttributes({ user_email: payerEmail }));
 
       await expect(runWithTenant(billingManager(), () => interactor.invoke())).resolves.toEqual({
-        redirect: PAYMENT_DETAILS_URL,
+        ok: true,
+        data: { url: PAYMENT_DETAILS_URL, scope: "paymentMethod", payer: null },
       });
     },
   );
@@ -214,7 +225,7 @@ describe("GetBillingPortalUrlInteractor", () => {
       ok: false,
       error: { issues: [{ params: { error: "billingPortalUnavailable" } }] },
     });
-    expect(result).not.toHaveProperty("redirect");
+    expect(result).not.toHaveProperty("data");
   });
 
   it("rejects an enterprise plan before calling the billing provider", async () => {
@@ -245,5 +256,67 @@ describe("GetBillingPortalUrlInteractor", () => {
       ok: false,
       error: { issues: [{ params: { error: "billingPortalUnavailable" } }] },
     });
+  });
+});
+
+describe("GetBillingPortalUrlInteractor for a plan change", () => {
+  it("sends the payer to Lemon Squeezy's change-plan page of this subscription", async () => {
+    const { interactor } = makePortal({}, providerAttributes({ user_email: billingManager().email }));
+
+    const result = await runWithTenant(billingManager(), () => interactor.invoke({ target: "changePlan" }));
+
+    expect(result).toEqual({ ok: true, data: { url: CHANGE_PLAN_URL, scope: "changePlan", payer: null } });
+  });
+
+  it("gives another admin no link, only the masked payer to ask, because the page signs in as the payer", async () => {
+    const { interactor } = makePortal();
+
+    const result = await runWithTenant(billingManager(), () => interactor.invoke({ target: "changePlan" }));
+
+    expect(result).toEqual({ ok: true, data: { url: null, scope: "payerOnly", payer: "p•••@example.invalid" } });
+  });
+
+  it("rejects the payer when Lemon Squeezy returns no change-plan page", async () => {
+    const { interactor } = makePortal(
+      {},
+      providerAttributes({
+        user_email: billingManager().email,
+        urls: { customer_portal: PORTAL_URL, update_payment_method: PAYMENT_DETAILS_URL },
+      }),
+    );
+
+    await expect(
+      runWithTenant(billingManager(), () => interactor.invoke({ target: "changePlan" })),
+    ).resolves.toMatchObject({ ok: false, error: { issues: [{ params: { error: "billingPortalUnavailable" } }] } });
+  });
+
+  it("refuses a member who cannot act on the company, at the decorator", async () => {
+    const { interactor, lemonSqueezyService } = makePortal();
+
+    await expect(runWithTenant(readOnlyMember(), () => interactor.invoke({ target: "changePlan" }))).rejects.toThrow(
+      /update on company/,
+    );
+    expect(lemonSqueezyService.getSubscriptionOrThrowUnscoped).not.toHaveBeenCalled();
+  });
+
+  it("rejects an unknown target", async () => {
+    const { interactor, lemonSqueezyService } = makePortal();
+
+    const result = await runWithTenant(billingManager(), () => interactor.invoke({ target: "cancel" } as never));
+
+    expect(result).toMatchObject({ ok: false });
+    expect(lemonSqueezyService.getSubscriptionOrThrowUnscoped).not.toHaveBeenCalled();
+  });
+});
+
+describe("maskEmail", () => {
+  it.each([
+    ["Clara.Admin@Example.com", "c•••@example.com"],
+    [" x@y.z ", "x•••@y.z"],
+    ["no-at-sign", null],
+    ["@example.com", null],
+    [null, null],
+  ])("masks %j as %j", (email, masked) => {
+    expect(maskEmail(email)).toBe(masked);
   });
 });

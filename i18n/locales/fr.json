@@ -6602,6 +6602,16 @@
     }
   },
   "Subscription": {
+    "cardOnly": {
+      "description": "Lemon Squeezy n’affiche les factures et la résiliation qu’à la personne qui paie cet abonnement ({payer}). Ici, vous pouvez mettre à jour la carte enregistrée. Pour changer de formule, utilisez les cartes de formules sur cette page.",
+      "descriptionUnknownPayer": "Lemon Squeezy n’affiche les factures et la résiliation qu’à la personne qui paie cet abonnement. Ici, vous pouvez mettre à jour la carte enregistrée. Pour changer de formule, utilisez les cartes de formules sur cette page.",
+      "open": "Ouvrir la page de la carte",
+      "title": "Coordonnées de carte uniquement"
+    },
+    "change": {
+      "billingNote": "Les boutons « Passer à » et « Rétrograder » ouvrent Lemon Squeezy, où la personne qui paie confirme la nouvelle formule ; Lemon Squeezy l’applique immédiatement, au prorata. Avec « {billing} », la personne qui paie gère la carte, les factures et la résiliation ; les autres administrateurs peuvent y mettre à jour la carte.",
+      "notActive": "La formule peut être modifiée tant que l’abonnement est actif. La personne qui paie peut mettre à jour la carte ou reprendre l’abonnement avec « {billing} »."
+    },
     "currentPeriodEnd": "Fin de la période en cours",
     "currentPlan": "Formule actuelle",
     "fieldHelp": {
@@ -6609,7 +6619,7 @@
       "currentPeriodEndReadOnly": "Définie par le cycle de facturation actuel. Demandez les modifications à un administrateur de l’espace de travail.",
       "currentPeriodEndUnavailable": "Définie par le cycle de facturation actuel. Contactez l’assistance pour la modifier.",
       "fileStorage": "Tous les fichiers des champs de fichiers comptent ici, les fichiers retirés encore 30 jours. Chaque utilisateur actif ajoute du stockage à l’espace ; à la limite, les nouveaux téléversements sont refusés et rien n’est supprimé.",
-      "planManage": "Synchronisé avec la facturation. Utilisez « {billing} » pour le modifier.",
+      "planManage": "Synchronisé avec la facturation. Modifiez-le avec les cartes de formules ci-dessous.",
       "planPicker": "Choisissez une offre ci-dessous pour démarrer ou modifier l’abonnement.",
       "planReadOnly": "Synchronisé avec la facturation. Demandez les modifications à un administrateur de l’espace de travail.",
       "quantity": "Synchronisé avec le nombre de membres actifs de l’espace de travail. Les administrateurs peuvent activer ou désactiver des membres dans « {members} ».",
@@ -6621,11 +6631,19 @@
     "fileStorageUsage": "{used} sur {limit}",
     "managedExternallyNote": "Cet espace de travail utilise une formule Enterprise réglée sur facture. Contactez votre gestionnaire de compte pour toute modification.",
     "manageWithLemonSqueezy": "Gérer avec Lemon Squeezy",
+    "payerOnly": {
+      "description": "Seule la personne qui paie cet abonnement ({payer}) peut changer de formule dans Lemon Squeezy. Demandez-lui d’ouvrir Facturation et d’y choisir « Passer à » ou « Rétrograder ».",
+      "descriptionUnknownPayer": "Seule la personne qui paie cet abonnement peut changer de formule dans Lemon Squeezy. Demandez-lui d’ouvrir Facturation et d’y choisir « Passer à » ou « Rétrograder ».",
+      "title": "Demandez à la personne qui paie"
+    },
     "picker": {
       "bestForFollowUp": "Idéal pour les relances",
       "choose": "Choisir {plan}",
       "connectedAccountsPerUser": "{accounts, plural, one {# compte connecté par utilisateur} other {# comptes connectés par utilisateur}}",
       "creditNote": "L’usage Mate est exprimé en multiple de l’allocation Starter (Starter 1x, Pro 3x, Business 10x, Max 20x) et se renouvelle chaque mois ; l’usage non consommé n’est pas reporté. Chaque demande compte son coût exact chez le fournisseur. Les clients MCP externes facturent les modèles via votre propre fournisseur d’IA. Les recherches sémantiques côté serveur peuvent compter dans l’usage Mate.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} n’inclut aucun compte connecté, donc tous sont déconnectés} one {{plan} conserve # compte connecté par utilisateur, donc les plus récents au-delà sont déconnectés} other {{plan} conserve # comptes connectés par utilisateur, donc les plus récents au-delà sont déconnectés}} lorsque la modification prend effet. Les administrateurs reçoivent un e-mail qui en donne la liste.",
+      "downgradeTo": "Rétrograder vers {plan}",
+      "downgradeUnsharesAccounts": "Sur {plan}, les comptes partagés avec l’équipe deviennent privés pour leurs propriétaires.",
       "features": {
         "business": ["Tout ce qui est inclus dans Pro", "Comptes partagés et assistance prioritaire"],
         "max": ["Tout ce qui est inclus dans Business", "Accès anticipé aux fonctionnalités bêta"],
@@ -6659,7 +6677,9 @@
         "pro": "Relancez depuis LinkedIn et l’e-mail",
         "starter": "Votre espace de travail et votre propre IA"
       },
-      "unlimitedRoutinesPerUser": "Automatisations planifiées illimitées par utilisateur"
+      "unlimitedRoutinesPerUser": "Automatisations planifiées illimitées par utilisateur",
+      "upgradeTo": "Passer à {plan}",
+      "yourPlan": "Votre formule actuelle"
     },
     "plan": "Formule",
     "planNames": {

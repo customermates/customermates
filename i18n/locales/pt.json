@@ -6602,6 +6602,16 @@
     }
   },
   "Subscription": {
+    "cardOnly": {
+      "description": "O Lemon Squeezy mostra as faturas e o cancelamento apenas para a pessoa que paga esta assinatura ({payer}). Aqui você pode atualizar o cartão cadastrado. Para mudar de plano, use os cartões de planos desta página.",
+      "descriptionUnknownPayer": "O Lemon Squeezy mostra as faturas e o cancelamento apenas para a pessoa que paga esta assinatura. Aqui você pode atualizar o cartão cadastrado. Para mudar de plano, use os cartões de planos desta página.",
+      "open": "Abrir a página do cartão",
+      "title": "Somente dados do cartão"
+    },
+    "change": {
+      "billingNote": "Upgrade e Downgrade abrem o Lemon Squeezy, onde a pessoa que paga confirma o novo plano; o Lemon Squeezy o aplica na hora e o calcula proporcionalmente. Com {billing}, a pessoa que paga gerencia o cartão, as faturas e o cancelamento; os outros administradores podem atualizar o cartão ali.",
+      "notActive": "O plano pode ser alterado enquanto a assinatura estiver ativa. A pessoa que paga pode atualizar o cartão ou retomar a assinatura com {billing}."
+    },
     "currentPeriodEnd": "O período atual termina em",
     "currentPlan": "Plano atual",
     "fieldHelp": {
@@ -6609,7 +6619,7 @@
       "currentPeriodEndReadOnly": "Definido pelo ciclo de faturamento atual. Peça as alterações a um administrador do espaço de trabalho.",
       "currentPeriodEndUnavailable": "Definido pelo ciclo de faturamento atual. Entre em contato com o suporte para fazer alterações.",
       "fileStorage": "Todos os arquivos dos campos de arquivo contam aqui, e os arquivos removidos contam por mais 30 dias. Cada usuário ativo adiciona armazenamento ao espaço de trabalho; no limite, novos uploads são recusados e nada é excluído.",
-      "planManage": "Sincronizado com o faturamento. Use {billing} para fazer alterações.",
+      "planManage": "Sincronizado com o faturamento. Altere-o com os cartões de planos abaixo.",
       "planPicker": "Escolha um plano abaixo para iniciar ou alterar a assinatura.",
       "planReadOnly": "Sincronizado com o faturamento. Peça as alterações a um administrador do espaço de trabalho.",
       "quantity": "Sincronizado com o número de membros ativos do espaço de trabalho. Administradores do espaço de trabalho podem ativar ou desativar membros em {members}.",
@@ -6621,11 +6631,19 @@
     "fileStorageUsage": "{used} de {limit}",
     "managedExternallyNote": "Este espaço de trabalho está em um plano Enterprise faturado por fatura. Entre em contato com seu gerente de conta para fazer alterações.",
     "manageWithLemonSqueezy": "Gerenciar com Lemon Squeezy",
+    "payerOnly": {
+      "description": "Só a pessoa que paga esta assinatura ({payer}) pode alterar o plano no Lemon Squeezy. Peça a ela que abra o Faturamento e escolha lá Upgrade ou Downgrade.",
+      "descriptionUnknownPayer": "Só a pessoa que paga esta assinatura pode alterar o plano no Lemon Squeezy. Peça a ela que abra o Faturamento e escolha lá Upgrade ou Downgrade.",
+      "title": "Peça à pessoa que paga"
+    },
     "picker": {
       "bestForFollowUp": "Ideal para acompanhamento",
       "choose": "Escolher {plan}",
       "connectedAccountsPerUser": "{accounts, plural, one {# conta conectada por usuário} other {# contas conectadas por usuário}}",
       "creditNote": "O uso do Mate é exibido como múltiplo da cota do Starter (Starter 1x, Pro 3x, Business 10x, Max 20x) e é renovado todo mês; o uso não consumido não é acumulado. Cada solicitação conta pelo custo exato do provedor. Clientes MCP externos cobram o uso do modelo por meio do seu próprio provedor de IA. Buscas semânticas no servidor podem contar para o uso do Mate.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {O {plan} não inclui contas conectadas, então todas são desconectadas} one {O {plan} mantém # conta conectada por usuário, então as mais recentes além disso são desconectadas} other {O {plan} mantém # contas conectadas por usuário, então as mais recentes além disso são desconectadas}} quando a alteração entrar em vigor. Os administradores recebem um e-mail com a lista.",
+      "downgradeTo": "Fazer downgrade para {plan}",
+      "downgradeUnsharesAccounts": "No {plan}, as contas compartilhadas com a equipe passam a ser privadas para os respectivos proprietários.",
       "features": {
         "business": ["Tudo do Pro", "Contas compartilhadas e suporte prioritário"],
         "max": ["Tudo do Business", "Acesso antecipado a recursos beta"],
@@ -6659,7 +6677,9 @@
         "pro": "Acompanhe clientes pelo LinkedIn e pelo e-mail",
         "starter": "Seu espaço de trabalho e a sua própria IA"
       },
-      "unlimitedRoutinesPerUser": "Automações agendadas ilimitadas por usuário"
+      "unlimitedRoutinesPerUser": "Automações agendadas ilimitadas por usuário",
+      "upgradeTo": "Fazer upgrade para {plan}",
+      "yourPlan": "Seu plano atual"
     },
     "plan": "Plano",
     "planNames": {

@@ -9,6 +9,7 @@ import { AppChip } from "@/components/chip/app-chip";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/core/utils/cn";
 import { usePlanFit } from "@/app/components/upsell/use-plan-fit";
+import { planChangeDirection } from "@/core/commercial/plan-fit";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import {
   CLOUD_TRIAL,
@@ -35,6 +36,8 @@ type Props = {
   recommendedPlan?: PurchasablePlanId | null;
   checkoutSeats?: number;
   pausedSeats?: number;
+  currentPlan?: PurchasablePlanId;
+  id?: string;
 };
 
 export const PlanPicker = observer(function PlanPicker({
@@ -45,14 +48,17 @@ export const PlanPicker = observer(function PlanPicker({
   recommendedPlan = null,
   checkoutSeats,
   pausedSeats = 0,
+  currentPlan,
+  id,
 }: Props) {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
   const locale = intlStore.resolvedFormattingLanguageTag;
   const focusedPlan = focusPlan ?? recommendedPlan ?? undefined;
-  const highlightedPlan = focusedPlan ?? CLOUD_TRIAL.plan;
+  const highlightedPlan = currentPlan ?? focusedPlan ?? CLOUD_TRIAL.plan;
   const focusedCard = useRef<HTMLDivElement | null>(null);
-  const connectedPerUser = usePlanFit(true)?.maxAccountsPerUser ?? 0;
+  const fit = usePlanFit(true);
+  const connectedPerUser = fit?.maxAccountsPerUser ?? 0;
 
   useEffect(() => {
     if (focusPlan) focusedCard.current?.scrollIntoView?.({ block: "center" });
@@ -63,7 +69,7 @@ export const PlanPicker = observer(function PlanPicker({
   }
 
   return (
-    <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2" id="settings-billing-plan-picker">
+    <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2" id={id}>
       {currentFree ? (
         <div
           className="flex flex-col gap-1 rounded-xl border border-dashed border-border bg-card px-4 py-3 sm:col-span-2"
@@ -93,7 +99,9 @@ export const PlanPicker = observer(function PlanPicker({
 
       {PURCHASABLE_PLAN_IDS.map((plan) => {
         const featured = plan === highlightedPlan;
-        const recommended = plan === recommendedPlan;
+        const direction = currentPlan ? planChangeDirection(currentPlan, plan) : null;
+        const isCurrent = direction === "current";
+        const recommended = plan === recommendedPlan && !isCurrent;
         const forTeams = plan === TEAM_PLAN_ID;
         const planName = t(`Subscription.planNames.${plan}`);
         const offer = PLAN_CATALOG[plan].offers.monthly;
@@ -121,6 +129,7 @@ export const PlanPicker = observer(function PlanPicker({
               "relative flex flex-col gap-3 rounded-xl border bg-card p-4",
               featured ? "border-foreground/80 shadow-sm ring-1 ring-foreground/80" : "border-border",
             )}
+            data-current={isCurrent ? "true" : undefined}
             data-featured={featured ? "true" : undefined}
             data-focused={plan === focusedPlan ? "true" : undefined}
             data-plan={plan}
@@ -139,11 +148,17 @@ export const PlanPicker = observer(function PlanPicker({
               <span className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold">{planName}</span>
 
-                {plan === CLOUD_TRIAL.plan && !recommended && (
-                  <AppChip>{t("Subscription.picker.bestForFollowUp")}</AppChip>
-                )}
+                {isCurrent ? (
+                  <AppChip variant="success">{t("Subscription.currentPlan")}</AppChip>
+                ) : (
+                  <>
+                    {plan === CLOUD_TRIAL.plan && !recommended && !currentPlan && (
+                      <AppChip>{t("Subscription.picker.bestForFollowUp")}</AppChip>
+                    )}
 
-                {forTeams && <AppChip>{t("Subscription.picker.forTeams")}</AppChip>}
+                    {forTeams && <AppChip>{t("Subscription.picker.forTeams")}</AppChip>}
+                  </>
+                )}
               </span>
 
               <span className="text-xs text-muted-foreground">{t(`Subscription.picker.taglines.${plan}`)}</span>
@@ -168,12 +183,19 @@ export const PlanPicker = observer(function PlanPicker({
 
             <Button
               className="w-full"
-              disabled={isLoading}
+              data-direction={direction ?? undefined}
+              disabled={isLoading || isCurrent}
               type="button"
-              variant={featured ? "ink" : "secondary"}
+              variant={featured && !isCurrent ? "ink" : direction === "upgrade" ? "ink" : "secondary"}
               onClick={() => handleSelect(selection)}
             >
-              {t("Subscription.picker.choose", { plan: planName })}
+              {direction === "current"
+                ? t("Subscription.picker.yourPlan")
+                : direction === "upgrade"
+                  ? t("Subscription.picker.upgradeTo", { plan: planName })
+                  : direction === "downgrade"
+                    ? t("Subscription.picker.downgradeTo", { plan: planName })
+                    : t("Subscription.picker.choose", { plan: planName })}
             </Button>
 
             <span className="flex flex-col gap-1.5" role="list">
@@ -186,9 +208,33 @@ export const PlanPicker = observer(function PlanPicker({
               ))}
             </span>
 
-            {typeof accountAllowance === "number" && accountAllowance > 0 && connectedPerUser > accountAllowance ? (
+            {!currentPlan &&
+            typeof accountAllowance === "number" &&
+            accountAllowance > 0 &&
+            connectedPerUser > accountAllowance ? (
               <span className="text-xs text-foreground" data-account-overage="">
                 {t("Subscription.picker.keepsAccounts", { kept: accountAllowance, connected: connectedPerUser })}
+              </span>
+            ) : null}
+
+            {direction === "downgrade" &&
+            typeof accountAllowance === "number" &&
+            (fit?.connectedAccounts ?? 0) > 0 &&
+            connectedPerUser > accountAllowance ? (
+              <span className="text-xs text-foreground" data-downgrade-accounts="">
+                {t("Subscription.picker.downgradeRemovesAccounts", {
+                  plan: planName,
+                  kept: accountAllowance,
+                  connected: connectedPerUser,
+                })}
+              </span>
+            ) : null}
+
+            {direction === "downgrade" &&
+            (fit?.sharedAccounts ?? 0) > 0 &&
+            !PLAN_CATALOG[plan].entitlements.sharedAccounts ? (
+              <span className="text-xs text-foreground" data-downgrade-shared="">
+                {t("Subscription.picker.downgradeUnsharesAccounts", { plan: planName })}
               </span>
             ) : null}
           </div>

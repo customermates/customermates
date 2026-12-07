@@ -323,6 +323,10 @@ test("paying Business for an extra workspace activates only it in the real event
     const coAdminPages = await stubCheckoutPage(coAdmin.page);
     await coAdmin.page.goto(appPath(steuernSlug, "/settings/billing"));
     await clickHydrated(coAdmin.page.locator("#settings-billing-manage"));
+    const cardOnly = coAdmin.page.getByRole("alertdialog", { name: englishMessages.Subscription.cardOnly.title });
+    await expect(cardOnly).toContainText("only to the person who pays");
+    expect(coAdminPages).toEqual([]);
+    await cardOnly.getByRole("button", { name: englishMessages.Subscription.cardOnly.open }).click();
     await expect(coAdmin.page).toHaveURL(paid.attributes.urls.update_payment_method);
     expect(coAdminPages).toEqual([paid.attributes.urls.update_payment_method]);
     expect(coAdmin.errors).toEqual([]);
@@ -523,6 +527,67 @@ test("each paid workspace bills its own seats when members are approved or deact
     lemonSqueezyId: first.id,
     quantity: 1,
   });
+  expect(errors).toEqual([]);
+});
+
+test("a paying administrator changes the plan on Lemon Squeezy's page from the plan cards; another administrator is told whom to ask", async ({
+  page,
+  browser,
+  request,
+  database,
+  workspace,
+}, testInfo) => {
+  test.setTimeout(240_000);
+  const errors = collectPageErrors(page);
+  const payerEmail = await loginEmailOf(database, workspace.authUserId);
+  const paid = startProviderSubscription(workspace.companyId, "starter", 1, { name: "Paying Admin", email: payerEmail });
+  await deliverSubscriptionWebhook(request, "subscription_created", paid);
+  await expectBilling(page, workspace.slug, "Starter", "Active", 1);
+
+  const change = page.locator("#settings-billing-plan-change");
+  await expect(change.locator('[data-plan="starter"][data-current="true"]')).toContainText(
+    englishMessages.Subscription.currentPlan,
+  );
+  await expect(page.locator("#settings-billing-plan-picker")).toHaveCount(0);
+  await expect(page.locator("#settings-billing-manage")).toBeVisible();
+
+  const visited = await stubCheckoutPage(page);
+  await clickHydrated(change.locator('[data-plan="pro"] button[data-direction="upgrade"]'));
+  await expect(page).toHaveURL(paid.attributes.urls.customer_portal_update_subscription);
+  expect(visited).toEqual([paid.attributes.urls.customer_portal_update_subscription]);
+
+  await deliverSubscriptionWebhook(request, "subscription_updated", changeProviderSubscription(paid.id, { plan: "pro" }));
+  await expectBilling(page, workspace.slug, "Pro", "Active", 1);
+  await expect(page.locator('#settings-billing-plan-change [data-plan="pro"][data-current="true"]')).toBeVisible();
+  expect(await subscriptionOf(database, workspace.companyId)).toMatchObject({
+    status: "active",
+    plan: "pro",
+    lemonSqueezyVariantId: localLemonSqueezyVariants.pro,
+  });
+
+  const coAdmin = await secondUser(browser, database, workspace.companyId, testInfo);
+  try {
+    const coAdminPages = await stubCheckoutPage(coAdmin.page);
+    await coAdmin.page.goto(appPath(workspace.slug, "/settings/billing"));
+    await clickHydrated(
+      coAdmin.page.locator('#settings-billing-plan-change [data-plan="starter"] button[data-direction="downgrade"]'),
+    );
+    const ask = coAdmin.page.getByRole("alertdialog", { name: englishMessages.Subscription.payerOnly.title });
+    await expect(ask).toContainText(`${payerEmail[0].toLowerCase()}•••${payerEmail.slice(payerEmail.indexOf("@")).toLowerCase()}`);
+    await ask.getByRole("button", { name: englishMessages.Common.actions.close }).click();
+    await expect(ask).toHaveCount(0);
+    expect(coAdminPages).toEqual([]);
+    expect(coAdmin.errors).toEqual([]);
+  } finally {
+    await coAdmin.close();
+  }
+
+  await deliverSubscriptionWebhook(
+    request,
+    "subscription_updated",
+    changeProviderSubscription(paid.id, { plan: "starter" }),
+  );
+  expect(await subscriptionOf(database, workspace.companyId)).toMatchObject({ status: "active", plan: "starter" });
   expect(errors).toEqual([]);
 });
 

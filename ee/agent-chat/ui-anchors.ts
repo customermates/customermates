@@ -117,7 +117,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "manage",
         description:
-          "Manage with Lemon Squeezy button: the admin who pays opens the billing portal for plan, payment method, invoices, cancel; other admins update this subscription's payment method only (roles with company Manage once the workspace has a Lemon Squeezy subscription; not on Enterprise)",
+          "Manage with Lemon Squeezy button: the admin who pays opens the Lemon Squeezy portal for payment method, invoices and cancelling; other admins get only this subscription's card page, after a note naming the payer (roles with company Manage once the workspace has a Lemon Squeezy subscription; not on Enterprise). To change the plan, point to the plan-change cards instead",
       },
       {
         control: "refresh",
@@ -127,7 +127,12 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "plan-picker",
         description:
-          "Plan cards (Starter, Pro, Business) that start a paid subscription (roles with company Manage, while the workspace has no Lemon Squeezy subscription yet, even if the status chip says Active; not on Enterprise)",
+          "Plan cards (Starter, Pro, Business, Max) that start a paid subscription (roles with company Manage, while the workspace has no Lemon Squeezy subscription yet, even if the status chip says Active; not on Enterprise)",
+      },
+      {
+        control: "plan-change",
+        description:
+          "Plan cards of a paying workspace, the place to upgrade or downgrade: the current plan is marked Current plan and the other cards have Upgrade to … / Downgrade to … buttons that open Lemon Squeezy's change-plan page for this subscription, where the payer picks and confirms the new plan; Lemon Squeezy applies it at once and prorates it, and the new plan shows on Billing after Lemon Squeezy reports it. Other admins get a note naming the payer to ask. Downgrade cards say which connected accounts the lower plan disconnects and, below Business, that shared accounts become private (roles with company Manage while the subscription is Active; not on Enterprise)",
       },
     ],
   },
