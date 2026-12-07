@@ -23,8 +23,8 @@ function postWebhook(page: Page, payload: Record<string, unknown>) {
   });
 }
 
-const hostedState = (userId: string) =>
-  `${userId}.${createHmac("sha256", localWebhookSecret).update(userId).digest("hex")}`;
+const hostedState = (userId: string, secret = localWebhookSecret) =>
+  `${userId}.${createHmac("sha256", secret).update(userId).digest("hex")}`;
 
 test("one mailbox connected in two workspaces receives mail in both and is removed at the provider only with the last one", async ({
   page,
@@ -124,5 +124,90 @@ test("one mailbox connected in two workspaces receives mail in both and is remov
   );
   expect(lastRemoval.status()).toBe(200);
   expect((await accountRows()).rows).toEqual([]);
+  expect(providerRemovals([{ unipileAccountId }])).toEqual([1]);
+});
+
+// The provider answers a hosted connect for credentials it already holds with account.reconnect of the existing
+// provider account, not account.add. Our signed state on that event connects the stated member's workspace.
+test("a hosted connect that comes back as account.reconnect connects only the workspace of an active signed member", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  test.setTimeout(240_000);
+  const second = await addBrowserWorkspace(database, workspace, "Reconnect target workspace");
+  const inactive = await addBrowserWorkspace(database, workspace, "Reconnect inactive member workspace");
+  await database.query('UPDATE "User" SET status=\'inactive\' WHERE id=$1', [inactive.userId]);
+  const unipileAccountId = `e2e_local_imap_${randomUUID()}`;
+  const accountRows = async () =>
+    (
+      await database.query<{ id: string; companyId: string; userId: string; status: string }>(
+        'SELECT id,"companyId","userId",status FROM "ConnectedAccount" WHERE "unipileAccountId"=$1 ORDER BY "createdAt"',
+        [unipileAccountId],
+      )
+    ).rows;
+  const deliver = async (payload: Record<string, unknown>) => {
+    const response = await postWebhook(page, { account_id: unipileAccountId, ...payload });
+    expect(response.status()).toBe(200);
+  };
+  const eventsSettled = () =>
+    expect
+      .poll(
+        async () =>
+          (
+            await database.query<{ processed: boolean; error: string | null }>(
+              `SELECT processed,error FROM "MessagingInboundEvent" WHERE payload->>'account_id'=$1`,
+              [unipileAccountId],
+            )
+          ).rows.filter((row) => !row.processed || row.error !== null).length,
+        { timeout: 30_000 },
+      )
+      .toBe(0);
+
+  await deliver({ type: "account.add", state: hostedState(workspace.userId) });
+  await expect.poll(async () => (await accountRows()).map((row) => row.companyId), { timeout: 30_000 }).toEqual([
+    workspace.companyId,
+  ]);
+
+  const unsigned = { type: "account.reconnect" };
+  const forged = { type: "account.reconnect", state: `${second.userId}.${"0".repeat(64)}` };
+  const foreign = { type: "account.reconnect", state: hostedState(second.userId, "another-environment-secret") };
+  const notActive = { type: "account.reconnect", state: hostedState(inactive.userId) };
+  for (const payload of [unsigned, forged, foreign, notActive]) await deliver(payload);
+  await eventsSettled();
+  expect((await accountRows()).map((row) => row.companyId)).toEqual([workspace.companyId]);
+
+  await deliver({ type: "account.reconnect", payload: { state: hostedState(second.userId) } });
+  await expect
+    .poll(async () => (await accountRows()).map((row) => [row.companyId, row.userId, row.status]), { timeout: 30_000 })
+    .toEqual([
+      [workspace.companyId, workspace.userId, "ok"],
+      [second.companyId, second.userId, "ok"],
+    ]);
+
+  await deliver({ type: "account.reconnect", state: hostedState(second.userId) });
+  await deliver({ type: "account.reconnect", state: hostedState(workspace.userId) });
+  await eventsSettled();
+  expect((await accountRows()).map((row) => row.companyId)).toEqual([workspace.companyId, second.companyId]);
+
+  await setActiveWorkspace(database, workspace, second.companyId);
+  await page.goto(appPath(second.slug, "/settings/connections"));
+  await expect(
+    page.locator("#connections-inbox [data-connected-account]", { hasText: "onboarding-mailbox@example.test" }),
+  ).toHaveAttribute("data-status", "ok", { timeout: 30_000 });
+
+  const [first, other] = await accountRows();
+  if (!first || !other) throw new Error("Both workspaces should hold the mailbox");
+  const firstRemoval = await page.request.delete(
+    appApiPath(workspace.slug, `/api/v1/messaging/connected-accounts/${first.id}`),
+  );
+  expect(firstRemoval.status()).toBe(200);
+  expect((await accountRows()).map((row) => [row.companyId, row.status])).toEqual([[second.companyId, "ok"]]);
+  expect(providerRemovals([{ unipileAccountId }])).toEqual([0]);
+
+  const lastRemoval = await page.request.delete(
+    appApiPath(second.slug, `/api/v1/messaging/connected-accounts/${other.id}`),
+  );
+  expect(lastRemoval.status()).toBe(200);
   expect(providerRemovals([{ unipileAccountId }])).toEqual([1]);
 });
