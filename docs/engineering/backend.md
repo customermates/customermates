@@ -1,0 +1,126 @@
+# Backend engineering
+
+Every product read or write goes through an interactor: a class with an async `invoke()` and constructor-injected repositories or services. Server actions, REST routes, MCP tools, workflows and webhooks only adapt inputs and outputs; they own no domain logic. The convention tests in `tests/conventions/` are the machine-enforced authority (one file per contract, named after it; run `yarn conventions:check`). This page explains what they cannot show. For exact signatures read the source. Architecture overview: [Product architecture and platform map](./architecture.md). UI side: [Frontend engineering and marketing pages](./frontend.md).
+
+## Golden path
+
+Copy `features/webhook/` end to end:
+
+- `upsert-webhook.interactor.ts` and `get-webhooks.interactor.ts` with their Zod schemas;
+- repository ports (`upsert-webhook.repo.ts`, `get-webhooks.repo.ts`) and `prisma-webhook.repository.ts`;
+- `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions.ts`;
+- `app/api/v1/webhooks/route.ts`;
+- `features/mcp-tools/webhook.mcp-tools.ts`.
+
+CRM data is not a feature slice. Every list is configuration of the one record engine in `features/records/`; a new list, field, relationship or calculation is record-model configuration, not a new table, interactor or route. Record reference path: `features/records/mutate-record.interactor.ts`, `app/[locale]/(protected)/w/[workspace]/records/actions.ts`, `app/api/v1/records/mutate/route.ts`, `features/mcp-tools/record-model.mcp-tools.ts`.
+
+No-tenant system example: `features/contact/send-contact-inquiry.interactor.ts`.
+
+## Decorators and validation
+
+| Decorator | Use |
+| --- | --- |
+| `@TenantInteractor(permission?)` | Establishes user, company, RBAC and tenant context |
+| `@SystemInteractor` | Public forms, crons, webhooks, workflow steps |
+| `@OperatorInteractor` | Platform operator console (`ee/operator/`) |
+| `@Validate` | Async Zod parse plus async `superRefine`; required for untrusted MCP, REST and public input |
+| `@Enforce` | Sync parse for trusted internal calls only; skips async refinements and may throw `ZodError` |
+| `@Write` | Mutation sequence: parse, optional existence precheck, transaction, optional output parse |
+
+`@Validate` and `@Write` return `Validated<T>`: input, precheck and expected business failures come back as structured Zod results, `{ ok: false, error: ZodError }`. Callers that do not branch may use `unwrapValidated`. Repositories never create business errors. Interactors called by an `app/api` route or MCP tool never use `@Enforce`, so malformed input there (for example a bad id) is a failure result, not a thrown error. Server actions are outside that guarantee.
+
+Wiki mutation server actions return `{ ok: true, data }` or `{ ok: false, failure }` via `serializeTypedResult`, preserving failure kind and issues. A transaction admission conflict unwinds with a standard `Error` and typed cause, never message matching or a feature-specific subclass.
+
+## Repositories and tenancy
+
+- One Prisma repository owns each model. Queries about a foreign model live on that model's repository and are injected through its port.
+- Prefer native Prisma for scoped reads and conditional mutations. Parameterized SQL is acceptable for weighted multilingual full-text, trigram and vector retrieval, advisory locks, partial-index accrual, unsupported columns and atomic JSON updates; state the reason in the pull request.
+- Method suffixes `OrThrow`, `Unscoped` and `CompanyWide` are enforced contracts.
+- Tenant isolation is enforced by the Prisma client in `prisma/db.ts`. Request handlers get tenant context from `@TenantInteractor`; authenticated workflows from `runAsBackgroundTenant`; anything else enters through `@SystemInteractor`, never a tenant repository directly.
+- The tenant is the workspace of the request (browser URL slug, or the workspace bound to the API key or MCP connection; see Workspaces in the [architecture page](./architecture.md)). One login can hold several workspaces, so never key data by the login alone.
+- Every Prisma call carries a literal top-level `where.companyId`. The guard reads only that column: a scoped fragment nested in `AND` throws at runtime, and an `upsert` needs the company in the compound key or as a sibling and in both `create` and `update`.
+- Workspace-shareable objects (for example dashboard widgets) are owned by one `userId` and scoped by `companyId`. Reads union the caller's rows with workspace-visible rows; writes are owner-only.
+- `next.config.ts` lists `@prisma/client-runtime-utils` in `serverExternalPackages` so all server bundles share Prisma's JSON-null classes; otherwise a null sentinel from another bundle copy becomes `{}` in development. Verify JSON preference writes in both the dev server and a locally served production build. Never weaken output validation to paper over a runtime identity mismatch.
+
+## Error model
+
+- The record detail page (`app/[locale]/(protected)/w/[workspace]/records/[typeId]/[recordId]/page.tsx`) parses both route ids with `RecordRefSchema` and calls `notFound()` for a malformed id. An authorization failure renders the access-denied page, and a record in Trash opens with its Trash banner. REST and MCP keep the validation failure and 400.
+- `core/validation/zod-error-map-server.ts` localizes issues: custom issues via their `Common.errors` code; invalid email as `invalidEmail`, invalid URL as `invalidUrl`, empty-string UUID as `mustNotBeBlank`. Fix a format message by extending this map, not the schema, because schema changes alter the published OpenAPI contract.
+- For new `CustomErrorCode`-backed failures after validation use `fail` or a kind helper from `core/validation/interactor-failure-server.ts`: `failNotFound`, `failConflict`, `failRateLimit`, `failUnavailable`, `failAuthorization`. Existing auth and admin-role paths that build `ZodError`s directly, and entitlement and connected-account allowance denial shapes, are exceptions, not patterns.
+- REST v1 handlers return failures through `interactorFailureResponse` (`core/api/structured-interactor-handler.ts`): authentication 401, authorization 403, not found 404, conflict 409, rate limit 429, unavailable 422, validation 400. Other `app/api` routes use the same helper or `interactorFailureStatus` (`core/validation/validation.utils.ts`). No route hard-codes a failure status. Unstamped issues are classified via the `CustomErrorCode` registry, falling back to validation.
+- Inside `@TenantInteractor` classes, `throw` is limited to invariant `Error`s or caught-value rethrows. `AuthError`, `ForbiddenError` and `DemoModeError` are constructed only by allowlisted access infrastructure.
+- Prisma exceptions stay thrown: HTTP `handleError` maps them, and MCP maps them through the same `prismaClientError` classifier. Unrecognized exceptions are rethrown; the MCP route boundary captures a redacted exception once and returns a generic tool error. `*.mcp-tools.ts` files never emit legacy terminal failures.
+- Do not add a new error taxonomy. Catch and rethrow only for cleanup, classification or retry control. Capture an unexpected exception once at the recovery boundary, never capture and rethrow.
+
+## Adapters
+
+- REST v1 handlers repeat: read input, call one interactor, return or handle error. REST collections use page and page-size pagination as defined in their schemas, not cursors.
+- MCP tools live under `features/mcp-tools/` and are registered in `features/mcp-tools/tool-registry.ts`, which `app/api/v1/mcp/route.ts` serves; the registry is the registration authority. It also decides which tools a server lists (`mcpToolGroupsForAppMode`): `lookup_address` only when `ADDRESS_LOOKUP_URL` is set, and self-hosted mode drops the cloud-only messaging (except `get_activities`), social and routines tools, so the listed count differs per server. Localized MCP docs must match it.
+- Operator billing MCP identity and CSV reconciliation: [Operator billing usage](./operator-billing-usage.md). Preserve the full `companyId` as identity when extending `get_operator_usage`.
+- Agent-facing query surfaces compile validated logical queries inside the interactor layer under normal tenancy and permissions. Raw SQL is never exposed to AI clients.
+- Entitlement denial is returned, not thrown. Self-hosted resolves to the configured entitlement contract.
+- File content goes only through the `FileStorageDriver` port in `core/storage/` (database, S3 or Vercel Blob driver, chosen in `core/di.ts` from `FILE_STORAGE_DRIVER`). Interactors and repositories never call a storage provider directly. Drivers and variables: Record model in the [architecture page](./architecture.md).
+- File text extraction runs in a worker that loads its parser packages (unpdf, mammoth, exceljs, html-to-text) from `node_modules` at run time. On Vercel only the routes listed in `outputFileTracingIncludes` in `next.config.ts` ship them (the workflow route, `/api/agent/files/*/complete` and `/api/v1/files/*/preview`), and a server action runs inside its page's function, so extraction belongs in a listed route or the workflow route, never in a server action. Check `.next/server/app/<route>/route.js.nft.json` after a build.
+- On Next 16, `patchFetch` rebuilds a `Request` that is passed together with an init and drops the middle one, and undici's signal following keeps only a `WeakRef` to each `Request`'s controller, so after garbage collection an abort or timeout signal never arrives. In route handlers call `fetch(url, init)` with the signal inside `init`, never `fetch(request, { signal })`, including inside SDK wrappers.
+
+### REST JSON boundary
+
+A documented `application/json` body is required. A named REST handler parses it once, as a straight-line declaration inside its sole outer error boundary:
+
+```ts
+const data = await request.json().catch(mapRequestJsonError);
+```
+
+The outer `catch` returns `handleError(error)`. A `SyntaxError` becomes `InvalidJsonBodyError` (400); other rejections rethrow to the shared unexpected-error path. The OpenAPI operation declares `requestBody.required: true` and an `application/json` 400 response. If the schema allows an empty object, callers send `{}`. `tests/conventions/rest-openapi-coverage.test.ts` fails closed on any drift.
+
+## Authentication and account state
+
+User-facing behaviour (verification banner, resend, sign-in options) is in the product docs ([User Profile Settings](https://customermates.com/en/docs/app-profile)). Implementation rules:
+
+- Protected routes resolve account state from the stored `AuthUser` row, never the session cookie. An unverified account has full access for 24 hours from creation (`features/auth/email-verification-grace.ts`), then every protected route sends it to the verification page.
+- Until the address is verified, everything the account holds is unproven. A provider may sign in an unverified account only if it vouches for the address: Google may link; Microsoft Entra may not (tenant admins can set any address), so Entra sign-in onto an existing account is refused and the user resets the password. No provider allowlist: the vouch is the gate.
+- Linking a vouching provider to an unverified account revokes its other sign-in methods, all sessions, API keys and connected app tokens (`revokeUnprovenAccess`) and emails the holder what was removed. A password reset on an unverified account revokes the same access but keeps sign-in providers. Verified-account resets follow the standard reset flow.
+- A verification link confirms the address and mints no session, so a leaked link grants no access (link lifetime 24 hours).
+- Sign-up with an existing address redirects only where the destination explains itself (unverified address to verification, invitation to sign-in naming the inviter); otherwise the form says the account exists.
+- Session reads hit the database: the Better Auth cookie cache is enabled only in demo mode (`core/auth/better-auth.ts`). Better Auth rewrites the cookie on every cached read and the navigation shell refreshes on account-state change, which can produce a render loop of about eleven requests per second. After any change to session resolution, count requests on an idle page before trusting it.
+- On public routes reach Better Auth by building a `Request` through `auth.handler`, forwarding cookie, origin and forwarded-IP headers. Direct `auth.api` calls skip rate limiting and origin checks.
+
+### MCP connector consent
+
+`/auth/mcp-consent` and `DecideMcpConsentInteractor` admit `allowed` and `onboarding` (active, registered system-role user); `RouteGuardService.resolveMcpConsentState` still applies legal-update and subscription checks for `onboarding`. A connection is bound to one workspace: the one in its MCP URL (`/api/v1/mcp/w/<workspaceId>`) or the one chosen on the consent screen. Approval stamps the stored authorization code, and a `hooks.before` guard on `/mcp/token` refuses unstamped codes. The library's `/oauth2/consent` is in `disabledPaths`. Consent is bound to auth user, client, workspace, expiry, callback, state and PKCE, and never sets `onboardingWizardCompletedAt`. The MCP endpoint has no onboarding gate.
+
+### Onboarding resume
+
+Registration persists profile and company binding; the wizard persists invitation links, the workspace setup step's completion and wizard completion. The setup step is completed by `CompleteOnboardingSetupStepInteractor` (`features/onboarding-wizard/`), which stamps `onboardingWikiStepCompletedAt`. **Start with an empty workspace** completes the setup step and then the whole wizard in one go. `User.onboardingWizardProgress` stores the Invite or AI step, invitation tab, AI route, connection method, local client and API-key identifiers. The server page restores it once the setup step is complete or the AI setup is unavailable (self-hosted, demo, or a workspace that already has lists); before that the wizard stays on the setup step, and malformed progress falls back to Invite. Saves are serialized, reject stale callers and stop after completion; failures restore saved choices. Restore never resends invitations or recovers key values. Only enabled, unexpired keys owned by the current auth user survive; another user's keys are refused. User-facing flow: [Onboarding Wizard](https://customermates.com/en/docs/app-onboarding).
+
+## AI-managed saved views
+
+`manage_data_views` is one shared MCP tool (built-in assistant and external clients) over the existing personal saved-view engine; there is no separate AI preference model.
+
+- Each record list is its own surface (`records:<typeId>`). Discovery derives its fields, operators, sorting, grouping and view modes from the record model through `RecordViewPolicy`; built-in surfaces derive them from their page repositories. Enum and event values come from the validation registries.
+- The interactor checks page access, entitlements and ownership. Operator-console surfaces are excluded.
+- Updates patch supplied settings and keep omitted ones (including column layout); arrays replace. Callers read fresh state first and send only requested changes.
+- Named views belong to one user. All is the user's surface personalization and cannot be renamed. Deleting a view never deletes records; deletion and selection reset are atomic.
+- View identity validators used in workflow activity metadata stay separate from database-backed schemas so the workflow sandbox never imports the Prisma client.
+- Data-view attachments from the chat composer carry only validated identifiers (surface, view, record, action, optional proposed name), never authorization or settings. The server rejects an attachment that does not match the submitted route target, and hosted tool preparation rejects a mismatched saved-view mutation before approval or persistence. Invalid or duplicate target keys fail closed.
+- Saved-view links in chat come only from validated `manage_data_views` navigation metadata; model-authored saved-view Markdown is reduced to inert text. External MCP clients get explicit view links that apply saved settings without stale URL overrides.
+- `manage_calendar` applies the same pattern to the personal Calendar page (p13n `combined-calendar`): `options` and `read` use `GetPlannerOptionsInteractor`, `update` and `reset` use `SavePlannerInteractor` (a patch under `config`, validated per supplied source through `RecordViewPolicy` and per calendar against the caller's own calendars), and `subscriptions` and `revoke` use `ManageCalendarSubscriptionsInteractor`. Without a saved setup the page derives a default from the readable lists (`defaultPlannerConfig`).
+
+## Record naming
+
+A workspace names its own lists. Each record type carries `label` and `pluralLabel`; fields, options and both ends of a relationship carry their own labels, all edited through the record model. Stable type, field, option and relationship ids survive renaming.
+
+- Route segments (`/w/<slug>/records/<typeId>`), REST and MCP parameters, saved-view surface keys and per-type role grants address types and fields by id, never by label.
+- The demo and seed preset lists come from `features/records/crm-preset.ts` with deterministic per-workspace ids (`presetId`). A new workspace has no preset lists.
+- Built-in table columns resolve labels through `useColumnLabel` and `useCanonicalColumnLabel` (`components/data-view/use-column-label.ts`), never string replacement.
+
+## Coding rules
+
+- Prefer explicit local code over abstractions whose only value is less repetition.
+- Domain logic stays in interactors and repositories; adapters translate only.
+- Inject repositories into interactor constructors, never through helper parameters. One class per file, including abstract ports, dispatchers, listeners and test helpers. Keep constructor signatures and runtime identities; use plain factory test doubles where inheritance is unnecessary.
+- Format only with `eslint --fix` (Prettier via ESLint at `printWidth: 120`); bare `prettier --write` reformats to width 80.
+- Demo mode hides nothing: render every write control; the interactor refuses the write and the client shows a toast. Never gate UI on `appMode === "demo"`.
+- No `console.*` as production observability. Expected outcomes are typed return values or persisted retry state; a handled unexpected failure is captured once with tenant-safe context.
+- Keep user-visible errors localized and actionable. Match the nearest established surface before adding a pattern.
+- When review establishes a durable rule, encode it as a convention test if it can be checked mechanically, then update this page only if the test cannot carry the reason.
