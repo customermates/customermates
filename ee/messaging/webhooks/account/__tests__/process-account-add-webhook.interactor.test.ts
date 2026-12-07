@@ -6,7 +6,7 @@ vi.mock("@/core/observability/server", () => ({ captureException: vi.fn(), captu
 import { ProcessAccountAddWebhookInteractor } from "../process-account-add-webhook.interactor";
 import { signHostedAuthState } from "../../../webhook-signature";
 
-const USER = { id: "user-1", companyId: "company-1" };
+const USER = { id: "user-1", companyId: "company-1", status: "active" };
 const SNAPSHOT = { id: "acc_new", provider: "linkedin", status: "running", name: "Jane Doe" };
 
 function makeAccountRepo(overrides: Partial<Record<string, unknown>> = {}) {
@@ -135,6 +135,18 @@ describe("ProcessAccountAddWebhookInteractor", () => {
     expect(accountRepo.updateAccountUnscoped).not.toHaveBeenCalled();
     expect(backgroundTaskService.dispatch).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
+  });
+
+  it("does not connect a reconnect for a member who is no longer active in the stated workspace", async () => {
+    const { interactor, userRepo, accountRepo, backgroundTaskService } = build();
+    userRepo.findUserByIdOrThrowUnscoped.mockResolvedValue({ ...USER, status: "inactive" });
+    const state = signHostedAuthState(USER.id);
+
+    await interactor.invoke({ type: "account.add", account_id: "acc_new", state, payload: null, onlyIfMissing: true });
+
+    expect(accountRepo.findAccountForCompanyByUnipileIdUnscoped).not.toHaveBeenCalled();
+    expect(accountRepo.createAccountUnscoped).not.toHaveBeenCalled();
+    expect(backgroundTaskService.dispatch).not.toHaveBeenCalled();
   });
 
   it("ignores a reconnect whose state does not verify", async () => {

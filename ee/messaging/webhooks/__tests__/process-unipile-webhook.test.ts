@@ -117,6 +117,22 @@ describe("ProcessUnipileWebhookInteractor classification", () => {
     expect(add.invoke).not.toHaveBeenCalled();
   });
 
+  it("reads the hosted-auth state from the payload of an account.reconnect when it is not at the top level", async () => {
+    const reconnect = { invoke: vi.fn().mockResolvedValue(undefined) };
+    const add = { invoke: vi.fn().mockResolvedValue(undefined) };
+    const { interactor } = build(
+      row({ type: "account.reconnect", account_id: "acc_shared", payload: { state: "s" } }),
+      {
+        "account.reconnect": reconnect,
+        "account.add": add,
+      },
+    );
+
+    await invoke(interactor);
+
+    expect(add.invoke.mock.calls[0]?.[0]).toMatchObject({ type: "account.add", state: "s", onlyIfMissing: true });
+  });
+
   it("hands account.add to its handler once, without a workspace target", async () => {
     const handler = { invoke: vi.fn().mockResolvedValue(undefined) };
     const { interactor, events } = build(row({ type: "account.add", account_id: "acc_shared", state: "s" }), {

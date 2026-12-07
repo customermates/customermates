@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { ConnectedAccountStatus } from "@/generated/prisma";
+import { ConnectedAccountStatus, Status } from "@/generated/prisma";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Enforce } from "@/core/decorators/enforce.decorator";
@@ -45,6 +45,7 @@ export class ProcessAccountAddWebhookInteractor {
     if (!userId) throw new Error("account.add webhook: missing or invalid hosted-auth state");
 
     const user = await this.userRepo.findUserByIdOrThrowUnscoped(userId);
+    if (envelope.onlyIfMissing && user.status !== Status.active) return;
 
     const found = await this.accountRepo.findAccountForCompanyByUnipileIdUnscoped(user.companyId, envelope.account_id);
     if (envelope.onlyIfMissing && found && found.status !== ConnectedAccountStatus.deleted) return;
