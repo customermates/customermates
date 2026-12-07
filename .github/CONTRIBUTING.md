@@ -2,7 +2,7 @@
 
 Thanks for considering contributing to Customermates!
 
-Please make sure to go through the [documentation](https://customermates.com/docs) before.
+Please make sure to go through the [documentation](https://customermates.com/docs) before. How the codebase is structured, built and shipped is described in the [engineering documentation](../docs/engineering/README.md).
 
 ## How to Contribute
 

@@ -1,0 +1,53 @@
+# Verifying a product change
+
+Every pull request is verified with the scripts in `scripts/verify`. They create their own PostgreSQL containers, databases and production builds, never touch another checkout, and end with one summary table. Run them in your own worktree. Every script prints its usage with `--help`. What GitHub CI runs is described under What CI runs in [Making a product change](./making-a-product-change.md).
+
+## Steps
+
+1. In your own worktree, run `yarn verify:fast`.
+2. If it warns that the change touches a risky area (auth, roles and permissions, migrations, sending, billing), or before a release, run `yarn verify:full` before merging.
+3. Read the summary table (see Reading the results): fix every new failure and the cause of every FLAKY test, then rerun the affected step.
+4. Push; GitHub CI (`ci`, which includes the browser suite) runs on the pull request.
+
+## Which tier when
+
+| Change | Run | Expected time |
+| --- | --- | --- |
+| Any pull request | `yarn verify:fast` | about 25 to 35 min (static checks, the Vitest files affected since `origin/main` with database tests, Playwright on Cloud Chromium and self-hosted Chromium, the migration matrix when `prisma/` changed) |
+| Auth, roles and permissions, migrations, sending (Inbox, drafts, Unipile), billing, or before a release | `yarn verify:full` | about 50 min (whole Vitest suite, migration matrix, all five Playwright targets with self-hosted, WebKit and mobile offloaded, live draft-send checks) |
+
+A change that only touches Markdown documentation needs neither tier: CI classifies it as `docs` and runs no application checks.
+
+Options: `--base origin/main`, `--offload [targets]` / `--no-offload`, `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--shards N` (Playwright shards per target).
+
+## Single steps
+
+- `yarn test:shards`: the Vitest suite in parallel shards, each against its own copy of a migrated and seeded database. `--changed origin/main` runs only affected files.
+- `yarn test:e2e:matrix --targets all --offload self-hosted-chromium,cloud-webkit,cloud-mobile`: the Playwright matrix. Targets: `cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`. One production build per mode is reused across browsers and later runs until non-test sources change. Pass spec files after `--` to run a subset, for example `-- tests/e2e/pricing.spec.ts --repeat-each 3`.
+- `yarn test:migrations`: fresh database on PostgreSQL 17 and 16 (migrate, seed twice, `migrate status`, schema diff) and an upgrade from a database migrated and seeded by `origin/main`'s own code.
+- `yarn verify:live`: live draft sends through the Unipile development application (see below).
+
+## Offloading browser targets
+
+Browser suites are heavy. `--offload <targets>` runs those Playwright targets on a separate test machine and copies the reports back; the full tier does this by default. The machine is provided by the maintainers' own tooling (the scripts call its `offload` command), so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
+
+## Reading the results
+
+- **Known-failure baseline:** `tests/e2e/known-failures.json` lists tests known to fail on `main` per target. It is empty: `main` has no known Playwright failures. A failure not in it is a **new failure** and fails the run; nobody reruns `main` to find out whether a failure is pre-existing.
+- **Flaky tests:** Playwright and Vitest retry a failed test once (`CRM_E2E_RETRIES`, `VITEST_RETRY`). A test that passes only on the retry is listed as **FLAKY** in the summary and in CI's job summary; it never disappears silently. Fix flaky tests by waiting for the real condition (hydration, a finished navigation or reload, a response), never with sleeps, forced clicks or weaker assertions.
+- **Browser diagnostics:** every Playwright test also fails on an unexpected page error, app console error or app HTTP error (4xx or 5xx). HTTP errors are read from the response itself, so failed requests are caught in Firefox too, which logs none of them to the console. A test that causes one on purpose declares it as an expected diagnostic (`tests/e2e/browser-diagnostics.ts`); the diagnostics are attached to a failing test.
+- **Now passing:** a baseline entry that passed is listed so it can be removed.
+- Reports, traces and logs: `.runs/verify/<run-id>/` in the worktree; builds and HTML reports under `~/.cache/customermates-verify/`.
+- To regenerate the baseline from a `main` run: `yarn test:e2e:baseline write .runs/verify/<run-id>/outcomes.json` (or download the `known-failures-candidate` artifact of the `main` or nightly E2E workflow). Each new entry needs a reason in the pull request.
+
+## Live draft-send checks (test inboxes only)
+
+`yarn verify:live` reads `UNIPILE_API_KEY`, `UNIPILE_TEST_SENDER_EMAIL`, `UNIPILE_TEST_RECEIVER_EMAIL` and `UNIPILE_TEST_MAIL_PASSWORD` from the environment of the command. It refuses to run unless both fixture addresses match the salted hashes hard-coded in `tests/e2e/live/live-allowlist.mjs`. The guard loaded into the server lets only email sends from the two fixture accounts to those two inboxes leave the machine; every other recipient, account, host and provider write is refused. It runs three checks: a send to another address is refused without contacting the provider, a saved draft is sent once, and an edited draft sends the edited text once. Deliveries are counted read-only over IMAP. Each run sends two real emails between the test inboxes; never point it at anything else. Setting up the development application itself is described in [Messaging and Unipile](./messaging.md).
+
+## What to avoid
+
+- Rerunning `origin/main` to learn which failures are pre-existing: read the baseline comparison instead.
+- Running browser projects one after another, or one Playwright worker per project for the whole suite: use the matrix (parallel shards, balanced by recorded durations).
+- Rerunning flakes by hand: the retry reports them as flaky; fix the cause.
+- Building the same mode several times: the scripts reuse a build while the non-test sources are unchanged.
+- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads self-hosted, WebKit and mobile, so only Cloud Chromium and Cloud Firefox run locally beside Vitest.

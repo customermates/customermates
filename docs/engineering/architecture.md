@@ -1,0 +1,127 @@
+# Product architecture and platform map
+
+Customermates is a Next.js application with one domain layer shared by the UI, REST API, MCP server, workflows and webhooks. The backend is authoritative and every adapter stays thin. The code on `main` is the executable authority; this page is a map into it. Exact versions live in `package.json` and `.nvmrc`. A pull request that changes the architecture updates this page in the same change ([Making a product change](./making-a-product-change.md)).
+
+## Stack
+
+- Next.js 16, React 19, TypeScript, Node 24 (`.nvmrc`), Yarn 1.22.22.
+- PostgreSQL 17 (pgvector image) for production, local worktrees and CI; PostgreSQL 16 for the customer self-hosting artifact (it skips the vector column). Prisma 7, Zod 4.
+- MobX client state, Tailwind CSS 4, shadcn-based components, TipTap 3.
+- Better Auth, the MCP SDK, and the Vercel AI SDK with Vercel AI Gateway for Mate.
+- Vercel Workflow SDK: the Vercel platform adapter in the cloud, `@workflow/world-postgres` with an in-process worker when self-hosted.
+- Native error reporting for browser, server and workflow errors: `application-error` lines in the runtime logs (see [Hosting, database and error monitoring](./hosting-and-deployment.md)). Playwright for the browser suite in `tests/e2e/`.
+
+## Module map
+
+| Path | Responsibility |
+| --- | --- |
+| `core/` | Framework primitives: dependency injection (`core/di.ts`), decorators, validation, errors, API helpers, storage drivers, retrieval, commercial plan catalog, base classes |
+| `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, workspaces in `features/workspace/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
+| `ee/` | Separately licensed enterprise code: subscription, messaging, calendar, hosted assistant (`agent-chat`), AI workspace setup (`workspace-setup`), routines, Knowledge Base crawl and retrieval, operator console, lifecycle, scripts |
+| `app/` | Next.js pages, server actions, REST, MCP, webhooks, cron, messaging adapters |
+| `components/` | Shared UI, forms, data views, editor, design-system composition |
+| `workflows/` | Durable workflow orchestrators and steps |
+| `prisma/` | PostgreSQL schema, migrations, synthetic seed (including one demo workspace per solution in `prisma/seeds/solutions/`) |
+| `tests/conventions/` | Repository-wide architecture and fidelity gates |
+| `tests/e2e/` | Playwright browser journeys against a local production build |
+| `content/` | Public and product docs as MDX, mirrored across content locales; a missing locale is a 404, never fallback prose |
+| `i18n/` | Locale registry and one complete JSON message bundle per routing locale |
+
+## Request path
+
+```text
+UI page / server action / REST / MCP / workflow step / webhook
+                         |
+                    interactor
+                 validation + policy
+                         |
+                 repository or service
+                         |
+                     PostgreSQL
+```
+
+A server page invokes an interactor, passes the result to an observed client component and seeds a MobX store. REST and MCP call the same interactors. Details: [Backend engineering](./backend.md) and [Frontend engineering and marketing pages](./frontend.md).
+
+## Workspaces
+
+One login (`AuthUser`) can belong to several isolated workspaces (`Company`). Each membership is a `User` row with its own role, status and seat. User-facing behaviour: [Multiple Workspaces](https://customermates.com/en/docs/app-workspaces).
+
+- Every workspace has a unique `slug`. Browser URLs are `/w/<slug>/...` (locale prefix first, for example `/en/w/<slug>/records/<typeId>`). REST for a session is `/api/w/<slug>/v1/...`, which the proxy rewrites to `/api/v1/...`. The slug helpers are in `core/navigation/workspace-paths.ts`; reserved slugs and the 40-character limit are in `features/workspace/workspace-slug.ts`.
+- The proxy strips any incoming `x-cm-workspace` header and sets it from the URL, so the header is trusted. `ActiveWorkspaceService` (`features/workspace/active-workspace.service.ts`) resolves the membership for the slug. A slug the login does not belong to raises `WorkspaceChangedError`, which stale tabs show as a reload prompt.
+- API keys and OAuth (MCP) connections belong to exactly one workspace. The per-workspace MCP endpoint is `/api/v1/mcp/w/<workspaceId>`; `/api/v1/mcp` asks the user to choose a workspace on the consent screen.
+- A cloud login can create up to 20 workspaces (`CLOUD_WORKSPACE_CREATION_LIMIT`); only the first gets the trial. Billing, plan, credits, files and Knowledge Base are per workspace.
+
+## Record model
+
+All CRM data runs on one configurable record engine in `features/records/`. No list is built in. On Customermates Cloud the AI workspace setup (`ee/workspace-setup/`) designs the lists through the same configuration path, and self-hosted workspaces create lists in Configure. The contacts, organizations, deals, services and tasks preset (`features/records/crm-preset.ts`) serves the demo and the synthetic seed. Every list uses the same pages, tables, boards, calendars, drawers, interactors and query compiler. Public explanation: [CRM data model](https://customermates.com/en/docs/concepts) and [CRM records, lists and views](https://customermates.com/en/docs/app-records).
+
+- The model (`record-model.schema.ts`) carries a revision and holds record types (lists), fields (input, or calculated as formula, lookup, rollup or snapshot), relationships with cardinality and delete behaviour, access presets and capabilities. Stable ids survive renaming. Definitions and values live in generic tables (`RecordTypeDefinition`, `RecordFieldDefinition`, `RecordRelationshipDefinition`, `CrmRecord`, `RecordValue`, `RecordLink`, `RecordSchemaRevision`).
+- Configuration is previewed, then applied as the same bundle against `expectedRevision` with an idempotency key: the Configure page, the MCP tool `configure_record_model`, and `/api/v1/model/preview` and `/api/v1/model/apply`. A change too large to apply inline runs as a staged `record-operation` workflow that pauses CRM writes and publishes the new revision atomically; `/api/v1/operations` reads, cancels and resumes it.
+- Record writes go through `MutateRecordInteractor` (`RecordWriteService`, `RecordCalculationService`). Reads compile through `record-query.ts` under `RecordAccessPolicy`. Recalculation runs in batches (`record-calculation-batch.ts`).
+- Deleted records, lists, fields, relationships, views, widgets, routines and Knowledge Base pages go to Trash (`features/trash/`) for 30 days. Restores, and the recalculation after deletes and restores, run in bounded background steps: a restore answers `completed` or `pending` with an operation id, plus `blocked` items that stay in Trash.
+- Phone numbers and email addresses are not field types. They are identities of the list's one `channels` field (Contact details), which also matches messages to records.
+- File fields (`features/record-files/`, metadata in `RecordFile`): content goes through a storage driver chosen by `FILE_STORAGE_DRIVER` (`database` by default, `s3`, `vercel-blob`; Production, Preview and Development on Vercel use `vercel-blob`). `features/record-file-index/` extracts text into `RecordFileContent` and `RecordFileChunk` (full text, plus embeddings with credits) through the `index-record-files` workflow; `purge-record-files` and `purge-company-files` delete content. User behaviour and limits: [Record attachments](https://customermates.com/en/docs/app-records#how-do-i-attach-files-to-a-record).
+- File transfers keep admission limits separate from request buffering (`next.config.ts`, `proxy.ts`, `core/storage/`). The ordinary Next proxy buffer is 26 MiB (`proxyClientMaxBodySize`); server actions are limited to 25 MB. PUTs authenticated with a file grant, API key or Bearer credential to `/api/v1/files/<id>/content` (also under `/api/w/<slug>/v1/`) bypass body cloning; session-only requests keep trusted workspace forwarding. Large object-store writes use the returned direct upload target, and the compatibility content route rejects object-store reservations above 25 MiB before reading the body. `FILE_MAX_UPLOAD_BYTES` caps one upload (default 1 GiB).
+- Address fields (`features/addresses/`) are checked against vendored country formats and GeoNames postal codes, loaded per country into global tables by the `load-postal-codes` workflow (`POSTAL_CODE_DATA_URL` sets a mirror or `off`). Optional address search needs a self-hosted Photon service (`ADDRESS_LOOKUP_URL`).
+- The combined calendar (`features/planner/`) reads record dates and connected calendar events, writes only record dates, and serves .ics exports and token-protected subscription feeds (`/api/calendar/subscriptions/<token>`).
+- Routes: `/w/<slug>/records/<typeId>` (list), `.../records/<typeId>/<recordId>` (detail), `/configure`, `/trash`, `/calendar`, `/wiki`, `/inbox`, `/routines`, `/automations`, `/notifications`, `/dashboard`. REST lives under `/api/v1/records`, `/model`, `/operations`, `/trash`, `/files` and `/addresses`.
+
+## Runtime boundaries
+
+- The cloud app runs on Vercel; builds, environments, previews and databases are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
+- Self-hosting uses a two-service Compose definition (`docker-compose.yml`: PostgreSQL 16 and the application image). Workflows run inside the application process (`WORKFLOW_TARGET_WORLD=@workflow/world-postgres`). Plan limits live in `core/commercial/plan-catalog.ts`.
+- The hosted assistant, routines and AI workspace setup: [Mate assistant](./mate-assistant.md). The workspace Knowledge Base: [Knowledge Base and website import](./knowledge-base.md).
+- CI checks: [Making a product change](./making-a-product-change.md) (What CI runs). Local verification: [Verifying a product change](./verifying-a-change.md).
+
+## Background jobs
+
+Background work runs on the Vercel Workflow SDK. The world is resolved at process start: with no `WORKFLOW_TARGET_WORLD`, a deployment carrying `VERCEL_DEPLOYMENT_ID` uses `world-vercel` and steps run through a queue callback to a well-known route. `instrumentation.ts` starts the world only when `WORKFLOW_TARGET_WORLD` is set (self-hosted and local runs); the Compose file has no separate worker service.
+
+Workflow rules:
+
+- A `"use workflow"` function is a deterministic orchestrator in a sandboxed VM. It cannot import database or Node-only modules, report errors or touch a repository. Every side effect goes in a `"use step"` function.
+- Steps and cron routes call `@SystemInteractor` entry points, never repositories. Authenticated workflows enter through `runAsBackgroundTenant`, which restores owner and tenant before admission and permission checks.
+- Dispatch through `core/utils/background-task.service.ts`; its after-commit behaviour stops work reading uncommitted data.
+- Replay loses the original error class prototype. Classify expected failures by a stable serialized message prefix, never `instanceof`.
+- High-throughput ingestion is autocommit on purpose; a transaction around the firehose risks pool exhaustion.
+- Every step is idempotent and moves persisted state forward only: status claims via `updateMany` where the status is still the expected one, plus per-item claims (see `workflows/crawl-wiki-website.ts`). Steps can run twice concurrently, and a late copy can run after later steps.
+- References: `workflows/deliver-webhook.ts` (durable delivery), `workflows/backfill-connected-account.ts` (messaging backfill), `workflows/record-operation.ts` (staged record and configuration operations), `workflows/agent-turn.ts` (assistant turns and routine runs), `workflows/workspace-setup.ts` (AI workspace setup: `prepare-workspace-setup`, `plan-workspace-setup`, `build-workspace-setup`).
+
+Local development:
+
+- Restart the dev server after editing anything under `workflows/` or code its steps import. The bundle is not rebuilt on file change; `Compiled workflows in 0ms` is a cache hit.
+- For live-AI verification set `WORKFLOW_LOCAL_HEADERS_TIMEOUT_MS=300000` and `WORKFLOW_LOCAL_BODY_TIMEOUT_MS=300000` on the server process. The local adapter defaults both to 30 seconds and otherwise redelivers long requests (`Queue delivery failed at the transport ... fetch failed`, then `Re-executing inline steps`), which can exhaust a non-retryable provider step. This affects only local transport.
+- A dev or e2e server that dies or restarts repeatedly with `fatal error: all goroutines are asleep - deadlock!` is showing an orphaned esbuild child, not the cause. Look above it for `Server is approaching the used memory threshold` or `Reached heap limit`, and grep the log for `Re-enqueued active run(s)` and long `workflow/v1/flow` requests. A stuck local workflow run replays on every start and pushes the heap from 2 GB to 6 GB, so move `.next/workflow-data` (git-ignored) aside before raising any heap cap.
+
+## Cron
+
+`vercel.json` schedules seven cron routes, all authenticated with `CRON_SECRET` and environment-aware:
+
+| Route | Schedule | Work | Skips |
+| --- | --- | --- | --- |
+| `/api/cron/lifecycle` | daily 09:00 UTC | Trial and subscription lifecycle, legal-document notices, retention pruning (routine runs, draft sends, Trash, expired record files, Knowledge Base gaps), phone-identity normalization, orphan Unipile account sweep, and the sweep that builds Knowledge Base sections for stale or unindexed pages | Demo, Preview |
+| `/api/cron/billing-usage` | daily 03:30 UTC | One `reconcile-billing-usage` workflow per workspace so the usage ledger catches seat and channel changes no write path recorded (marked estimated); a workspace that still fails after three retries is reported as an application error | Demo, self-hosted, Preview |
+| `/api/cron/email-presence` | daily 02:40 UTC | Dispatches the email-presence sweeps for connected email accounts | Demo, and any deployment without messaging configured |
+| `/api/cron/reprocess-webhook-events` | every 5 min | Reprocesses deferred provider webhook events; keeps a five-minute minimum event age and an email-delete burst safeguard, so a deferred event normally retries within five to ten minutes | Demo |
+| `/api/cron/routines` | every 5 min | Dispatches due scheduled routines, redispatches runs queued longer than two minutes, releases retrieval embedding reservations older than 15 minutes | Demo, self-hosted, Preview |
+| `/api/cron/free-plan` | every 5 min | Syncs the pauses that apply to workspaces on the free plan | Everything except cloud mode; Preview |
+| `/api/cron/record-deliveries` | every 5 min | Dispatches due record-event processing per workspace, due webhook deliveries, claimable record operations and pending record-file indexing | Demo, Preview |
+
+## Platform map
+
+| System | Responsibility | Authority |
+| --- | --- | --- |
+| GitHub | Source, reviews, protected branch flow, Actions, container registry | Repository and organization settings |
+| Vercel | Git-driven previews and production runtime | Project and deployment state |
+| PostgreSQL | Product and workflow persistence | Schema in product code; data per isolated environment |
+| Vercel Runtime Logs | Runtime error evidence (`application-error` reports) and incident detection | Log lines (one day) and error clusters (seven days) |
+
+### Control plane
+
+- Branch protection and rulesets: [Making a product change](./making-a-product-change.md).
+- Dependencies are alerts-only: Dependabot alerts on every repository, no automated dependency pull requests. Maintainers apply upgrades manually.
+- Production database credentials are unavailable to feature code and previews.
+
+### Infrastructure as code
+
+Do not use Terraform. GitHub and Vercel carry little, stable configuration: document the desired state, export current settings where possible and validate via APIs. Reconsider when configuration spans several projects or environments, drift becomes frequent, or repeated setup is needed. Then keep Terraform in a separate private platform repository with encrypted remote state and secret values in the owning platform or secret manager.

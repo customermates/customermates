@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { ConnectedAccountStatus } from "@/generated/prisma";
+import { ConnectedAccountStatus, Status } from "@/generated/prisma";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Enforce } from "@/core/decorators/enforce.decorator";
@@ -23,6 +23,7 @@ const Schema = z.object({
   account_id: z.string(),
   state: z.string().nullish(),
   payload: z.looseObject({ state: z.string().nullish() }).nullish(),
+  onlyIfMissing: z.boolean().optional(),
 });
 type Payload = z.infer<typeof Schema>;
 
@@ -40,11 +41,14 @@ export class ProcessAccountAddWebhookInteractor {
   @Enforce(Schema)
   async invoke(envelope: Payload): Promise<void> {
     const userId = verifyHostedAuthState(envelope.state ?? envelope.payload?.state ?? null);
+    if (!userId && envelope.onlyIfMissing) return;
     if (!userId) throw new Error("account.add webhook: missing or invalid hosted-auth state");
 
     const user = await this.userRepo.findUserByIdOrThrowUnscoped(userId);
+    if (envelope.onlyIfMissing && user.status !== Status.active) return;
 
     const found = await this.accountRepo.findAccountForCompanyByUnipileIdUnscoped(user.companyId, envelope.account_id);
+    if (envelope.onlyIfMissing && found && found.status !== ConnectedAccountStatus.deleted) return;
 
     const checkedAt = new Date();
     const snapshot = await this.messagingService.getAccount(envelope.account_id);
