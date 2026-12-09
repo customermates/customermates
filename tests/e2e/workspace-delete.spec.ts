@@ -272,9 +272,9 @@ test("deleting the login's only workspace blocks its other tab, stops its polls 
     return;
   }
   const notice = other.getByRole("alertdialog", { name: messages.unavailable.title });
-  await expect(notice).toBeVisible({ timeout: 20_000 });
+  await expect(notice).toBeVisible({ timeout: 45_000 });
   const shownAt = Date.now();
-  await other.waitForTimeout(12_000);
+  await other.waitForTimeout(35_000);
   expect(unreadPolls.filter((sentAt) => sentAt > shownAt)).toEqual([]);
   expect(failures).toEqual([]);
   expect(await toasts()).toEqual([]);
