@@ -43,6 +43,7 @@ The image contains Node, the runner and the three CLIs. It has no login: mount t
 | `--setting-sources <list>` | | Claude Code settings to load: `user`, `project`, `local`. Default: `project`, which in the empty job directory loads nothing, so allow rules of your own settings do not apply to jobs. |
 | `--allowed-tools <tools>` | | Extra Claude Code tools to allow, comma separated, for example `Bash(git:*),Read`. |
 | `--allow-shell` | | Let Codex run shell commands in its read-only sandbox. See the limits below. |
+| `--idle-seconds <seconds>` | | How long to wait before asking again when no job is queued, 1 to 300. Default: 20. |
 | | `CUSTOMERMATES_RUNNER_<CLIENT>_BIN` | The path of a CLI that is not on PATH, for example `CUSTOMERMATES_RUNNER_CLAUDE_BIN`. |
 
 Logs go to standard output and never contain the token.
@@ -50,7 +51,7 @@ Logs go to standard output and never contain the token.
 ## What it does
 
 - Every 60 seconds it reports the machine name and the CLIs it can start with their versions: the one named with `--client`, otherwise every CLI that answers `--version` with a version number. The workspace shows the runner as online for two minutes after that.
-- It holds a request open for up to 25 seconds to claim the next queued job of the member who added the runner, and asks again straight away. It never receives a job of another member.
+- It asks for the next queued job of the member who added the runner and gets an answer at once. After a job it asks again straight away; when nothing is queued it waits 20 seconds first (`--idle-seconds`), so a job starts within that time. It never receives a job of another member.
 - It confirms each job to the server before it starts the CLI. The key of a job works only from that confirmation on. A job that is not confirmed within a minute, because the runner stopped or the answer was lost, cannot be confirmed any more: the server refuses a later confirmation with 409, and the job returns to the queue when the workspace's check of overdue jobs runs, every five minutes.
 - For a job it writes a temporary MCP configuration with the workspace address and the job's key, starts the CLI in an empty temporary directory that does not hold that configuration, deletes both afterwards and goes idle.
   - Claude Code: `claude -p --output-format stream-json --verbose --mcp-config <file> --strict-mcp-config --setting-sources project --permission-mode dontAsk --allowedTools mcp__customermates --no-session-persistence`, with the prompt on standard input. Only the MCP server of the job is loaded, and your user settings are not.

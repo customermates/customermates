@@ -38,7 +38,7 @@ describe("runner API client", () => {
     expect(request.body).toEqual({ machine: "ws-main", clients: [{ name: "claude", version: "2.1.0" }] });
   });
 
-  it("returns the claimed job on 200 and no body on 204", async () => {
+  it("returns the claimed job on 200 and no body on 204, and asks the server not to hold the request open", async () => {
     const claimed = {
       job: { id: JOB_ID, attempt: 1, prompt: "p", promptUntrusted: false, confirmWithinSeconds: 60 },
       mcp: { url: "https://app/mcp", token: "t" },
@@ -48,7 +48,7 @@ describe("runner API client", () => {
 
     server.on("/api/v1/runner/jobs/claim", { status: 204 });
     expect(await client().claim()).toEqual({ status: 204, body: null, retryAfterMs: null });
-    expect(server.requests[0].body).toEqual({});
+    expect(server.requests[0].body).toEqual({ waitSeconds: 0 });
   });
 
   it("confirms a job and posts events and the result to the job's own paths, each with the attempt", async () => {

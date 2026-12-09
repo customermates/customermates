@@ -32,6 +32,7 @@ const OPTIONS: RunnerOptions = {
   allowedTools: [],
   allowShell: false,
   heartbeatMs: 60_000,
+  idleMs: 20_000,
   help: false,
 };
 

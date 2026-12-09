@@ -18,6 +18,7 @@ const OPTIONS: RunnerOptions = {
   allowedTools: [],
   allowShell: false,
   heartbeatMs: 60_000,
+  idleMs: 15_000,
   help: false,
 };
 
@@ -99,7 +100,7 @@ describe("the runner loop", () => {
     expect(heartbeat.mock.invocationCallOrder[0]).toBeLessThan(claim.mock.invocationCallOrder[0]);
   });
 
-  it("runs every claimed job with the first client found and asks again straight away", async () => {
+  it("runs every claimed job with the first client found and goes on asking", async () => {
     const { deps, controller, ran, claim } = setup({
       claims: [{ status: 200, body: JOB }, { status: 204 }, { status: 200, body: JOB }],
     });
@@ -210,7 +211,21 @@ describe("the runner loop", () => {
 
     await runDaemon(OPTIONS, deps, controller.signal);
 
-    expect(sleeps.filter((ms) => ms !== OPTIONS.heartbeatMs)).toEqual([1000, 2000, 20_000, 1000]);
+    expect(sleeps.filter((ms) => ms !== OPTIONS.heartbeatMs && ms !== OPTIONS.idleMs)).toEqual([
+      1000, 2000, 20_000, 1000,
+    ]);
+  });
+
+  it("waits the idle time after an empty answer and asks again at once after a job", async () => {
+    const { deps, controller, sleeps, claim } = setup({
+      claims: [{ status: 204 }, { status: 200, body: JOB }, { status: 200, body: JOB }, { status: 204 }],
+    });
+
+    await runDaemon(OPTIONS, deps, controller.signal);
+
+    // One wait per empty answer (the two scripted ones and the one that ends the test), none after the two jobs.
+    expect(sleeps.filter((ms) => ms === OPTIONS.idleMs)).toHaveLength(3);
+    expect(claim).toHaveBeenCalledTimes(5);
   });
 
   it("keeps going when the server cannot be reached and says so", async () => {

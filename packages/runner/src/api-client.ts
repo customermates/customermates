@@ -62,7 +62,8 @@ export function createApiClient(options: ClientOptions): ApiClient {
         REQUEST_TIMEOUT_MS,
         signal,
       ),
-    claim: (signal) => post("jobs/claim", {}, CLAIM_TIMEOUT_MS, signal),
+    // waitSeconds 0: the server answers at once instead of holding the request open, and the runner waits on its side.
+    claim: (signal) => post("jobs/claim", { waitSeconds: 0 }, CLAIM_TIMEOUT_MS, signal),
     start: (jobId, attempt) => post(jobPath(jobId, "start"), { attempt }, REQUEST_TIMEOUT_MS),
     events: (jobId, attempt, events) => post(jobPath(jobId, "events"), { attempt, events }, REQUEST_TIMEOUT_MS),
     result: (jobId, attempt, result) => post(jobPath(jobId, "result"), { attempt, ...result }, REQUEST_TIMEOUT_MS),

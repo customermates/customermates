@@ -87,6 +87,7 @@ async function runOneJob(helperPidFile?: string) {
     allowedTools: [],
     allowShell: false,
     heartbeatMs: 60_000,
+    idleMs: 20_000,
     help: false,
   };
   let claims = 0;
