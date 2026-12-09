@@ -1,6 +1,6 @@
 name: Preview deployment
 
-# Vercel builds a preview only for SEO daily branches and for pull requests with the `preview` label
+# Vercel builds a preview only for pull requests with the `preview` label
 # (scripts/vercel-ignore-build.mjs). A push after the label is set builds on its own; this workflow starts the build
 # when the label is added to a pull request whose last push was skipped, or on demand for any branch.
 # pull_request_target runs this file from main and never checks out the pull request, so the token only reaches the

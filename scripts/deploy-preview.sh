@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Starts a Vercel preview build of one branch (.github/workflows/preview-deploy.yml). Git pushes build previews only
-# for SEO daily branches and pull requests with the `preview` label (scripts/vercel-ignore-build.mjs); this covers a
+# for pull requests with the `preview` label (scripts/vercel-ignore-build.mjs); this covers a
 # label added after the last push and a manual run.
 
 set -euo pipefail

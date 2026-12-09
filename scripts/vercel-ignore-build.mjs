@@ -1,13 +1,14 @@
 // Vercel's ignored build step (vercel.json ignoreCommand): exit 0 skips the deployment, exit 1 builds it.
-// Production and the Demo environment always build. A preview builds only for an SEO daily branch, whose pull
-// request is reviewed on its preview, or for a branch whose open pull request carries the `preview` label. Adding the
-// label later starts the preview through .github/workflows/preview-deploy.yml, because Vercel does not re-run this
-// step on a label change. When GitHub cannot be asked, the preview is skipped and the log says how to start it.
+// Production and the Demo environment always build. A preview builds only for a branch whose open pull request
+// carries the `preview` label. Adding the label later starts the preview through .github/workflows/preview-deploy.yml,
+// because Vercel does not re-run this step on a label change. When GitHub cannot be asked, the preview is skipped and
+// the log says how to start it. SEO daily branches built on every push until 2026-12-09; their pull request is checked
+// by CI (a self-hosted build with a rendered-page crawl), so they follow the label rule like every other branch.
 
 import { pathToFileURL } from "node:url";
 
 export const PREVIEW_LABEL = "preview";
-export const PREVIEW_BRANCH_PREFIXES = ["feat/seo-daily-"];
+export const PREVIEW_BRANCH_PREFIXES = [];
 
 export function decideWithoutLabels(env) {
   if (env.VERCEL_ENV !== "preview") return { build: true, reason: `${env.VERCEL_ENV || "unknown"} deployment` };
