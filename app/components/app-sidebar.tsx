@@ -68,7 +68,7 @@ import { startBackgroundPoll } from "@/core/utils/background-poll";
 import { effectivePlanId, getEntitlements, isSubscriptionUsable } from "@/ee/subscription/entitlements";
 import { MESSAGING_UPSELL_PLAN } from "@/app/components/upsell/plan-upsell-highlights";
 
-const UNREAD_REFRESH_INTERVAL_MS = 10000;
+const UNREAD_REFRESH_INTERVAL_MS = 30_000;
 
 type FullProps = {
   pendingMemberCount: number;
