@@ -1,11 +1,12 @@
 name: Demo reseed
 
 # The demo's dated records (next steps, upcoming meetings, the month heat grid) follow the week of the last seed.
-# Building main into the demo every night resets and seeds its database again. Merges to main do not build the demo,
-# so this run (nightly, or by hand after a change the demo should show) is its only build.
+# Building main into the demo every Monday resets and seeds its database again, at the start of the week its records
+# are dated in. Merges to main do not build the demo, so this run (weekly, or by hand after a change the demo should
+# show) is its only build. It ran every night until 2026-12-09; each run is a full Vercel build.
 on:
   schedule:
-    - cron: "40 3 * * *"
+    - cron: "40 3 * * 1"
   workflow_dispatch:
 
 permissions:

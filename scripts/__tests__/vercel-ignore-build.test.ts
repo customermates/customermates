@@ -45,9 +45,13 @@ describe("vercel ignored build step", () => {
     await expect(decide({ VERCEL_GIT_COMMIT_REF: "fix/x" }, unreachable)).resolves.toMatchObject({ build: true });
   });
 
-  it("builds SEO daily branches without asking GitHub", async () => {
-    await expect(decide(preview("feat/seo-daily-2026-11-01"), unreachable)).resolves.toMatchObject({ build: true });
-    await expect(decide(preview("feat/seo-daily-2026-10-30-audit-fixes"), unreachable)).resolves.toMatchObject({
+  it("builds an SEO daily branch only with the preview label, like every other branch", async () => {
+    const unlabelled = respond([pull("feat/seo-daily-2026-11-01", [])]);
+    await expect(decide(preview("feat/seo-daily-2026-11-01"), unlabelled.fetchImpl)).resolves.toMatchObject({
+      build: false,
+    });
+    const labelled = respond([pull("feat/seo-daily-2026-11-01", ["preview"])]);
+    await expect(decide(preview("feat/seo-daily-2026-11-01"), labelled.fetchImpl)).resolves.toMatchObject({
       build: true,
     });
   });

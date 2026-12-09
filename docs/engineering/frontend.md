@@ -145,7 +145,7 @@ The homepage stills live in `public/captures/{light,dark}/` per asset locale (en
 
 Capture entry points are `scripts/capture-homepage.ts`, `scripts/capture-solutions.ts` (`yarn captures:solutions`) and `scripts/capture-solution-stage.ts` (`yarn captures:solution-stage`). Solution main, navigation and stage images live under `public/captures/solutions/`; `core/solutions/solution-capture-manifest.json`, `solution-capture-provenance.json` and `solution-stage-captures.json` record their integrity and source. Capture complete panels and columns, including phone variants; no crop may cut through text. The saved reply has one violet draft ring.
 
-On desktop, product stages can overlay their capture poster with the public live demo. Inspect the poster and the live iframe separately: a new capture can be correct while the live demo still uses a different seed. The demo is rebuilt from `main` only by the nightly Demo reseed workflow, or by running it by hand; a merge alone does not update the live demo.
+On desktop, product stages can overlay their capture poster with the public live demo. Inspect the poster and the live iframe separately: a new capture can be correct while the live demo still uses a different seed. The demo is rebuilt from `main` only by the weekly Demo reseed workflow (Monday night), or by running it by hand; a merge alone does not update the live demo.
 
 ### Motion
 
