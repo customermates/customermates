@@ -6601,15 +6601,9 @@
     }
   },
   "Subscription": {
-    "cardOnly": {
-      "description": "Lemon Squeezy muestra las facturas y la cancelación solo a la persona que paga esta suscripción ({payer}). Aquí puedes actualizar la tarjeta registrada. Para cambiar de plan, usa las tarjetas de planes de esta página.",
-      "descriptionUnknownPayer": "Lemon Squeezy muestra las facturas y la cancelación solo a la persona que paga esta suscripción. Aquí puedes actualizar la tarjeta registrada. Para cambiar de plan, usa las tarjetas de planes de esta página.",
-      "open": "Abrir la página de la tarjeta",
-      "title": "Solo datos de la tarjeta"
-    },
     "change": {
-      "billingNote": "Mejorar y Bajar abren Lemon Squeezy, donde la persona que paga confirma el nuevo plan; Lemon Squeezy lo aplica al instante y lo prorratea. Con «{billing}», la persona que paga gestiona la tarjeta, las facturas y la cancelación; los demás administradores pueden actualizar ahí la tarjeta.",
-      "notActive": "El plan se puede cambiar mientras la suscripción esté activa. La persona que paga puede actualizar la tarjeta o reanudar la suscripción con «{billing}»."
+      "billingNote": "Mejorar y Bajar abren la página de Lemon Squeezy para esta suscripción, donde eliges y confirmas el nuevo plan; Lemon Squeezy lo aplica al instante y lo prorratea. «{billing}» abre la gestión de la tarjeta, las facturas y la cancelación. Cualquier administrador de este espacio de trabajo puede usar ambos, sin importar con qué dirección de correo se haya pagado.",
+      "notActive": "El plan se puede cambiar mientras la suscripción esté activa. Actualiza la tarjeta o reanuda la suscripción con «{billing}»."
     },
     "currentPeriodEnd": "El periodo actual termina el",
     "currentPlan": "Plan actual",
@@ -6630,11 +6624,6 @@
     "fileStorageUsage": "{used} de {limit}",
     "managedExternallyNote": "El plan Enterprise de este espacio de trabajo se abona mediante factura. Contacta con tu gestor de cuenta para hacer cambios.",
     "manageWithLemonSqueezy": "Gestionar con Lemon Squeezy",
-    "payerOnly": {
-      "description": "Solo la persona que paga esta suscripción ({payer}) puede cambiar el plan en Lemon Squeezy. Pídele que abra Facturación y elija allí Mejorar o Bajar.",
-      "descriptionUnknownPayer": "Solo la persona que paga esta suscripción puede cambiar el plan en Lemon Squeezy. Pídele que abra Facturación y elija allí Mejorar o Bajar.",
-      "title": "Pide a la persona que paga"
-    },
     "picker": {
       "bestForFollowUp": "Ideal para el seguimiento",
       "choose": "Elegir {plan}",

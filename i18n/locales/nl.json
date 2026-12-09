@@ -6601,15 +6601,9 @@
     }
   },
   "Subscription": {
-    "cardOnly": {
-      "description": "Lemon Squeezy toont facturen en opzeggen alleen aan de persoon die dit abonnement betaalt ({payer}). Hier kun je de opgeslagen kaart bijwerken. Wissel van pakket met de pakketkaarten op deze pagina.",
-      "descriptionUnknownPayer": "Lemon Squeezy toont facturen en opzeggen alleen aan de persoon die dit abonnement betaalt. Hier kun je de opgeslagen kaart bijwerken. Wissel van pakket met de pakketkaarten op deze pagina.",
-      "open": "Kaartpagina openen",
-      "title": "Alleen kaartgegevens"
-    },
     "change": {
-      "billingNote": "Upgraden en Downgraden openen Lemon Squeezy, waar de persoon die betaalt het nieuwe pakket bevestigt; Lemon Squeezy past het direct toe en berekent het naar rato. Met {billing} beheert de persoon die betaalt de kaart, facturen en opzeggen; andere beheerders kunnen daar de kaart bijwerken.",
-      "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. De persoon die betaalt kan de kaart bijwerken of het abonnement hervatten met {billing}."
+      "billingNote": "Upgraden en Downgraden openen de Lemon Squeezy-pagina van dit abonnement, waar je het nieuwe pakket kiest en bevestigt; Lemon Squeezy past het direct toe en berekent het naar rato. Via {billing} ga je naar de kaart, de facturen en het opzeggen. Elke beheerder van deze werkruimte kan beide gebruiken, ongeacht met welk e-mailadres is betaald.",
+      "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. Werk de kaart bij of hervat het abonnement met {billing}."
     },
     "currentPeriodEnd": "Huidige periode eindigt",
     "currentPlan": "Huidig abonnement",
@@ -6630,11 +6624,6 @@
     "fileStorageUsage": "{used} van {limit}",
     "managedExternallyNote": "Deze werkruimte heeft een Enterprise-abonnement dat per factuur wordt betaald. Neem contact op met je accountmanager om wijzigingen door te voeren.",
     "manageWithLemonSqueezy": "Beheren met Lemon Squeezy",
-    "payerOnly": {
-      "description": "Alleen de persoon die dit abonnement betaalt ({payer}) kan het pakket wijzigen in Lemon Squeezy. Vraag diegene om Facturering te openen en daar Upgraden of Downgraden te kiezen.",
-      "descriptionUnknownPayer": "Alleen de persoon die dit abonnement betaalt kan het pakket wijzigen in Lemon Squeezy. Vraag diegene om Facturering te openen en daar Upgraden of Downgraden te kiezen.",
-      "title": "Vraag het aan de persoon die betaalt"
-    },
     "picker": {
       "bestForFollowUp": "Het beste voor opvolging",
       "choose": "{plan} kiezen",

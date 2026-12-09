@@ -37,39 +37,14 @@ beforeEach(() => {
 });
 
 describe("handleManageBilling", () => {
-  it("opens the payer's billing portal straight away", async () => {
-    harness.portalUrl.mockResolvedValue({
-      ok: true,
-      data: { url: "https://billing.example/portal/abc", scope: "portal", payer: null },
-    });
+  it("asks for the portal and opens it straight away", async () => {
+    harness.portalUrl.mockResolvedValue({ ok: true, data: { url: "https://billing.example/portal/abc" } });
 
     await store().handleManageBilling();
 
-    expect(harness.assign).toHaveBeenCalledWith("https://billing.example/portal/abc");
+    expect(harness.portalUrl).toHaveBeenCalledExactlyOnceWith({ purpose: "manage" });
+    expect(harness.assign).toHaveBeenCalledExactlyOnceWith("https://billing.example/portal/abc");
     expect(harness.toastZodErrorTree).not.toHaveBeenCalled();
-  });
-
-  it("explains to another admin that only the card page opens, and opens it only on confirmation", async () => {
-    harness.portalUrl.mockResolvedValue({
-      ok: true,
-      data: { url: "https://billing.example/card/abc", scope: "paymentMethod", payer: "p•••@example.invalid" },
-    });
-    const subscriptions = store();
-
-    await subscriptions.handleManageBilling();
-
-    expect(harness.portalUrl).toHaveBeenCalledWith({ target: "portal" });
-    expect(harness.assign).not.toHaveBeenCalled();
-    expect(subscriptions.billingNotice).toEqual({
-      kind: "cardOnly",
-      url: "https://billing.example/card/abc",
-      payer: "p•••@example.invalid",
-    });
-
-    subscriptions.openCardPage();
-
-    expect(harness.assign).toHaveBeenCalledWith("https://billing.example/card/abc");
-    expect(subscriptions.billingNotice).toBeNull();
   });
 
   it("reports the server's reason and stays on the page when no portal is available", async () => {
@@ -84,34 +59,14 @@ describe("handleManageBilling", () => {
 });
 
 describe("handleChangePlan", () => {
-  it("opens the payer's Lemon Squeezy change-plan page", async () => {
-    harness.portalUrl.mockResolvedValue({
-      ok: true,
-      data: { url: "https://billing.example/update/abc", scope: "changePlan", payer: null },
-    });
+  it("asks for the change-plan page and opens it straight away", async () => {
+    harness.portalUrl.mockResolvedValue({ ok: true, data: { url: "https://billing.example/update/abc" } });
 
     await store().handleChangePlan();
 
-    expect(harness.portalUrl).toHaveBeenCalledWith({ target: "changePlan" });
-    expect(harness.assign).toHaveBeenCalledWith("https://billing.example/update/abc");
-  });
-
-  it("tells another admin whom to ask instead of opening a page", async () => {
-    harness.portalUrl.mockResolvedValue({
-      ok: true,
-      data: { url: null, scope: "payerOnly", payer: "p•••@example.invalid" },
-    });
-    const subscriptions = store();
-
-    await subscriptions.handleChangePlan();
-
-    expect(harness.assign).not.toHaveBeenCalled();
-    expect(subscriptions.billingNotice).toEqual({ kind: "payerOnly", payer: "p•••@example.invalid" });
-
-    subscriptions.openCardPage();
-
-    expect(harness.assign).not.toHaveBeenCalled();
-    expect(subscriptions.billingNotice).toBeNull();
+    expect(harness.portalUrl).toHaveBeenCalledExactlyOnceWith({ purpose: "changePlan" });
+    expect(harness.assign).toHaveBeenCalledExactlyOnceWith("https://billing.example/update/abc");
+    expect(harness.toastZodErrorTree).not.toHaveBeenCalled();
   });
 
   it("shows the server's reason when Lemon Squeezy offers no change-plan page", async () => {

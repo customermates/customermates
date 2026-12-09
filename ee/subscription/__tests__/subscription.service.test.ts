@@ -153,9 +153,10 @@ describe("SubscriptionService.getSubscriptionOrThrowUnscoped", () => {
 
     expect(subscription.data.attributes.created_at).toBe("2026-10-16T09:12:34.000000Z");
   });
+});
 
-  it("reads the payer's e-mail and both signed billing links of a real-shaped subscription", async () => {
-    const service = new SubscriptionService(makeRepo() as never);
+describe("SubscriptionService.getBillingPortalUrlOrThrowUnscoped", () => {
+  function realShaped() {
     const attributes = lemonSqueezySubscriptionAttributes({
       subscriptionId: "123456789",
       itemId: 987654321,
@@ -171,13 +172,61 @@ describe("SubscriptionService.getSubscriptionOrThrowUnscoped", () => {
       data: { data: { type: "subscriptions", id: "123456789", attributes } },
     });
 
-    const { user_email: payerEmail, urls } = (await service.getSubscriptionOrThrowUnscoped("123456789")).data
-      .attributes;
+    return attributes;
+  }
 
-    expect(payerEmail).toBe("customer@example.invalid");
-    expect(urls?.customer_portal).toBe(attributes.urls.customer_portal);
-    expect(urls?.update_payment_method).toBe(attributes.urls.update_payment_method);
-    expect(new URL(urls?.update_payment_method ?? "").pathname).toBe("/subscription/123456789/payment-details");
+  it("returns the signed portal of a real-shaped subscription for managing billing", async () => {
+    const service = new SubscriptionService(makeRepo() as never);
+    const attributes = realShaped();
+
+    const url = await service.getBillingPortalUrlOrThrowUnscoped("123456789", "manage");
+
+    expect(mockGetSubscription).toHaveBeenCalledExactlyOnceWith("123456789");
+    expect(url).toBe(attributes.urls.customer_portal);
+    expect(new URL(url ?? "").pathname).toBe("/billing");
+  });
+
+  it("returns the signed change-plan page of that subscription for a plan change", async () => {
+    const service = new SubscriptionService(makeRepo() as never);
+    const attributes = realShaped();
+
+    const url = await service.getBillingPortalUrlOrThrowUnscoped("123456789", "changePlan");
+
+    expect(url).toBe(attributes.urls.customer_portal_update_subscription);
+    expect(url).not.toBe(attributes.urls.customer_portal);
+  });
+
+  it.each(["manage", "changePlan"] as const)(
+    "returns nothing for %s when the provider sends no such page, instead of another page",
+    async (purpose) => {
+      const service = new SubscriptionService(makeRepo() as never);
+      const attributes = realShaped();
+      mockGetSubscription.mockResolvedValue({
+        error: null,
+        data: {
+          data: {
+            type: "subscriptions",
+            id: "123456789",
+            attributes: {
+              ...attributes,
+              urls: {
+                ...attributes.urls,
+                [purpose === "manage" ? "customer_portal" : "customer_portal_update_subscription"]: null,
+              },
+            },
+          },
+        },
+      });
+
+      await expect(service.getBillingPortalUrlOrThrowUnscoped("123456789", purpose)).resolves.toBeNull();
+    },
+  );
+
+  it("throws when the provider cannot be read", async () => {
+    const service = new SubscriptionService(makeRepo() as never);
+    mockGetSubscription.mockResolvedValue({ error: { message: "Not Found" }, data: null });
+
+    await expect(service.getBillingPortalUrlOrThrowUnscoped("123456789", "manage")).rejects.toThrow("Not Found");
   });
 });
 

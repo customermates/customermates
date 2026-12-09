@@ -117,7 +117,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "manage",
         description:
-          "Manage with Lemon Squeezy button: the admin who pays opens the Lemon Squeezy portal for payment method, invoices and cancelling; other admins get only this subscription's card page, after a note naming the payer (roles with company Manage once the workspace has a Lemon Squeezy subscription; not on Enterprise). To change the plan, point to the plan-change cards instead",
+          "Manage with Lemon Squeezy button: opens the Lemon Squeezy portal of this workspace's subscription, already signed in, for payment method, invoices and cancelling; it works for every admin, whichever email address paid (roles with company Manage once the workspace has a Lemon Squeezy subscription; not on Enterprise). To change the plan, point to the plan-change cards instead",
       },
       {
         control: "refresh",
@@ -132,7 +132,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "plan-change",
         description:
-          "Plan cards of a paying workspace, the place to upgrade or downgrade: the current plan is marked Current plan and the other cards have Upgrade to … / Downgrade to … buttons that open Lemon Squeezy's change-plan page for this subscription, where the payer picks and confirms the new plan; Lemon Squeezy applies it at once and prorates it, and the new plan shows on Billing after Lemon Squeezy reports it. Other admins get a note naming the payer to ask. Downgrade cards say which connected accounts the lower plan disconnects and, below Business, that shared accounts become private (roles with company Manage while the subscription is Active; not on Enterprise)",
+          "Plan cards of a paying workspace, the place to upgrade or downgrade: the current plan is marked Current plan and the other cards have Upgrade to … / Downgrade to … buttons that open Lemon Squeezy's change-plan page for this subscription, already signed in, where the admin picks and confirms the new plan; it works for every admin, whichever email address paid, and needs no Lemon Squeezy login. Lemon Squeezy applies it at once and prorates it, and the new plan shows on Billing after Lemon Squeezy reports it. Downgrade cards say which connected accounts the lower plan disconnects and, below Business, that shared accounts become private (roles with company Manage while the subscription is Active; not on Enterprise)",
       },
     ],
   },

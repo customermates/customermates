@@ -86,7 +86,7 @@ export async function getSubscriptionAction() {
   return serializeTypedResult(getGetSubscriptionInteractor().invoke());
 }
 
-export async function getBillingPortalUrlAction(data: GetBillingPortalUrlData = { target: "portal" }) {
+export async function getBillingPortalUrlAction(data: GetBillingPortalUrlData = { purpose: "manage" }) {
   return serializeResult(getGetBillingPortalUrlInteractor().invoke(data));
 }
 

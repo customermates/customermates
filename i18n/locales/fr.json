@@ -6601,15 +6601,9 @@
     }
   },
   "Subscription": {
-    "cardOnly": {
-      "description": "Lemon Squeezy n’affiche les factures et la résiliation qu’à la personne qui paie cet abonnement ({payer}). Ici, vous pouvez mettre à jour la carte enregistrée. Pour changer de formule, utilisez les cartes de formules sur cette page.",
-      "descriptionUnknownPayer": "Lemon Squeezy n’affiche les factures et la résiliation qu’à la personne qui paie cet abonnement. Ici, vous pouvez mettre à jour la carte enregistrée. Pour changer de formule, utilisez les cartes de formules sur cette page.",
-      "open": "Ouvrir la page de la carte",
-      "title": "Coordonnées de carte uniquement"
-    },
     "change": {
-      "billingNote": "Les boutons « Passer à » et « Rétrograder » ouvrent Lemon Squeezy, où la personne qui paie confirme la nouvelle formule ; Lemon Squeezy l’applique immédiatement, au prorata. Avec « {billing} », la personne qui paie gère la carte, les factures et la résiliation ; les autres administrateurs peuvent y mettre à jour la carte.",
-      "notActive": "La formule peut être modifiée tant que l’abonnement est actif. La personne qui paie peut mettre à jour la carte ou reprendre l’abonnement avec « {billing} »."
+      "billingNote": "Les boutons « Passer à » et « Rétrograder » ouvrent la page Lemon Squeezy de cet abonnement, où vous choisissez et confirmez la nouvelle formule ; Lemon Squeezy l’applique immédiatement, au prorata. « {billing} » ouvre la gestion de la carte, des factures et de la résiliation. Tout administrateur de cet espace de travail peut utiliser les deux, quelle que soit l’adresse e-mail avec laquelle l’abonnement a été payé.",
+      "notActive": "La formule peut être modifiée tant que l’abonnement est actif. Mettez à jour la carte ou reprenez l’abonnement avec « {billing} »."
     },
     "currentPeriodEnd": "Fin de la période en cours",
     "currentPlan": "Formule actuelle",
@@ -6630,11 +6624,6 @@
     "fileStorageUsage": "{used} sur {limit}",
     "managedExternallyNote": "Cet espace de travail utilise une formule Enterprise réglée sur facture. Contactez votre gestionnaire de compte pour toute modification.",
     "manageWithLemonSqueezy": "Gérer avec Lemon Squeezy",
-    "payerOnly": {
-      "description": "Seule la personne qui paie cet abonnement ({payer}) peut changer de formule dans Lemon Squeezy. Demandez-lui d’ouvrir Facturation et d’y choisir « Passer à » ou « Rétrograder ».",
-      "descriptionUnknownPayer": "Seule la personne qui paie cet abonnement peut changer de formule dans Lemon Squeezy. Demandez-lui d’ouvrir Facturation et d’y choisir « Passer à » ou « Rétrograder ».",
-      "title": "Demandez à la personne qui paie"
-    },
     "picker": {
       "bestForFollowUp": "Idéal pour les relances",
       "choose": "Choisir {plan}",

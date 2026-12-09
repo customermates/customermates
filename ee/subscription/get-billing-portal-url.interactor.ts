@@ -10,64 +10,32 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { GetBillingPortalUrlRepo } from "./get-billing-portal-url.repo";
+import { BILLING_PORTAL_PURPOSES } from "./billing-portal-purpose";
 
-const Schema = z.object({ target: z.enum(["portal", "changePlan"]).default("portal") });
+const Schema = z.object({ purpose: z.enum(BILLING_PORTAL_PURPOSES).default("manage") });
 export type GetBillingPortalUrlData = Data<typeof Schema>;
-
-export type BillingPortalScope = "portal" | "changePlan" | "paymentMethod" | "payerOnly";
-
-export type BillingPortalLink = {
-  url: string | null;
-  scope: BillingPortalScope;
-  payer: string | null;
-};
-
-function normalized(email: string | null | undefined): string {
-  return email?.trim().toLowerCase() ?? "";
-}
-
-export function maskEmail(email: string | null | undefined): string | null {
-  const value = normalized(email);
-  const at = value.indexOf("@");
-  if (at < 1) return null;
-  return `${value[0]}•••${value.slice(at)}`;
-}
 
 @TenantInteractor({ resource: Resource.company, manage: "update" })
 export class GetBillingPortalUrlInteractor extends UserAccessor {
   constructor(
     private repo: GetBillingPortalUrlRepo,
-    private lemonSqueezyService: SubscriptionService,
+    private billing: Pick<SubscriptionService, "getBillingPortalUrlOrThrowUnscoped">,
   ) {
     super();
   }
 
   @Validate(Schema)
   async invoke(
-    data: GetBillingPortalUrlData = { target: "portal" },
-  ): Promise<{ ok: true; data: BillingPortalLink } | { ok: false; error: z.ZodError }> {
+    data: GetBillingPortalUrlData = { purpose: "manage" },
+  ): Promise<{ ok: true; data: { url: string } } | { ok: false; error: z.ZodError }> {
     const subscription = await this.repo.getSubscriptionOrThrow();
 
     if (subscription.plan === SubscriptionPlan.enterprise || !subscription.lemonSqueezyId)
       return failUnavailable(CustomErrorCode.billingPortalUnavailable);
 
-    const lemonSqueezySubscription = await this.lemonSqueezyService.getSubscriptionOrThrowUnscoped(
-      subscription.lemonSqueezyId,
-    );
-    const { user_email: payerEmail, urls } = lemonSqueezySubscription.data.attributes;
-    const isPayer = normalized(payerEmail) !== "" && normalized(payerEmail) === normalized(this.user.email);
-    const payer = isPayer ? null : maskEmail(payerEmail);
-
-    if (data.target === "changePlan") {
-      if (!isPayer) return { ok: true, data: { url: null, scope: "payerOnly", payer } };
-      const url = urls?.customer_portal_update_subscription;
-      if (!url) return failUnavailable(CustomErrorCode.billingPortalUnavailable);
-      return { ok: true, data: { url, scope: "changePlan", payer } };
-    }
-
-    const url = isPayer ? urls?.customer_portal : urls?.update_payment_method;
+    const url = await this.billing.getBillingPortalUrlOrThrowUnscoped(subscription.lemonSqueezyId, data.purpose);
     if (!url) return failUnavailable(CustomErrorCode.billingPortalUnavailable);
 
-    return { ok: true, data: { url, scope: isPayer ? "portal" : "paymentMethod", payer } };
+    return { ok: true, data: { url } };
   }
 }

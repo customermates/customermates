@@ -10,6 +10,7 @@ import { SubscriptionStatus } from "@/generated/prisma";
 
 import type { SubscriptionPlan } from "@/generated/prisma";
 import type { SubscriptionRepo } from "./subscription.repo";
+import type { BillingPortalPurpose } from "./billing-portal-purpose";
 
 import { z } from "zod";
 
@@ -28,12 +29,10 @@ const ProviderSubscriptionSchema = z.looseObject({
     trial_ends_at: z.string().nullish(),
     variant_id: z.number().nullish(),
     first_subscription_item: z.looseObject({ quantity: z.number().nullish() }).nullish(),
-    user_email: z.string().nullish(),
     urls: z
       .looseObject({
         customer_portal: z.string().nullish(),
         customer_portal_update_subscription: z.string().nullish(),
-        update_payment_method: z.string().nullish(),
       })
       .nullish(),
   }),
@@ -117,6 +116,16 @@ export class SubscriptionService {
     if (result.error) throw new Error(result.error.message || "Failed to get subscription");
 
     return z.looseObject({ data: ProviderSubscriptionSchema }).parse(result.data);
+  }
+
+  async getBillingPortalUrlOrThrowUnscoped(
+    subscriptionId: string,
+    purpose: BillingPortalPurpose,
+  ): Promise<string | null> {
+    const { urls } = (await this.getSubscriptionOrThrowUnscoped(subscriptionId)).data.attributes;
+    const url = purpose === "changePlan" ? urls?.customer_portal_update_subscription : urls?.customer_portal;
+
+    return url || null;
   }
 
   async listStoreSubscriptionsByEmailOrThrowUnscoped(email: string): Promise<LemonSqueezySubscription[]> {

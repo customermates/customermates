@@ -1,6 +1,7 @@
 import type { RootStore } from "@/core/stores/root.store";
 import { BaseStore } from "@/core/base/base.store";
 import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interactor";
+import type { BillingPortalPurpose } from "@/ee/subscription/billing-portal-purpose";
 import type { SelectableOffer } from "./plan-picker";
 
 import { action, makeObservable, observable } from "mobx";
@@ -15,21 +16,13 @@ import {
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
-export type BillingNotice =
-  | { kind: "cardOnly"; url: string; payer: string | null }
-  | { kind: "payerOnly"; payer: string | null };
-
 export class SubscriptionStore extends BaseStore {
   subscription: SubscriptionDto | null = null;
-  billingNotice: BillingNotice | null = null;
 
   constructor(rootStore: RootStore) {
     super(rootStore);
     makeObservable(this, {
       subscription: observable,
-      billingNotice: observable.ref,
-      setBillingNotice: action,
-      openCardPage: action,
       handleSubscribe: action,
       handleChangePlan: action,
       handleAbandon: action,
@@ -41,10 +34,6 @@ export class SubscriptionStore extends BaseStore {
 
   setSubscription = (subscription: SubscriptionDto | null) => {
     this.subscription = subscription;
-  };
-
-  setBillingNotice = (notice: BillingNotice | null) => {
-    this.billingNotice = notice;
   };
 
   reloadSubscription = async (): Promise<void> => {
@@ -71,20 +60,9 @@ export class SubscriptionStore extends BaseStore {
     });
   };
 
-  handleChangePlan = async (): Promise<void> => {
-    await this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await getBillingPortalUrlAction({ target: "changePlan" });
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return;
-      }
-      if (!res.data.url) {
-        this.setBillingNotice({ kind: "payerOnly", payer: res.data.payer });
-        return;
-      }
-      window.location.assign(res.data.url);
-    });
-  };
+  handleChangePlan = (): Promise<void> => this.openBillingPortal("changePlan");
+
+  handleManageBilling = (): Promise<void> => this.openBillingPortal("manage");
 
   handleAbandon = async (): Promise<void> => {
     await this.rootStore.loadingOverlayStore.withLoading(async () => {
@@ -97,28 +75,6 @@ export class SubscriptionStore extends BaseStore {
     });
   };
 
-  handleManageBilling = async (): Promise<void> => {
-    await this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await getBillingPortalUrlAction({ target: "portal" });
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return;
-      }
-      if (!res.data.url) return;
-      if (res.data.scope === "paymentMethod") {
-        this.setBillingNotice({ kind: "cardOnly", url: res.data.url, payer: res.data.payer });
-        return;
-      }
-      window.location.assign(res.data.url);
-    });
-  };
-
-  openCardPage = () => {
-    const notice = this.billingNotice;
-    this.setBillingNotice(null);
-    if (notice?.kind === "cardOnly") window.location.assign(notice.url);
-  };
-
   handleRefresh = async (): Promise<void> => {
     await this.rootStore.loadingOverlayStore.withLoading(async () => {
       const res = await refreshSubscriptionAction();
@@ -129,6 +85,17 @@ export class SubscriptionStore extends BaseStore {
 
       await this.reloadSubscription();
       this.toastSuccess("Subscription.refreshSuccess");
+    });
+  };
+
+  private openBillingPortal = async (purpose: BillingPortalPurpose): Promise<void> => {
+    await this.rootStore.loadingOverlayStore.withLoading(async () => {
+      const res = await getBillingPortalUrlAction({ purpose });
+      if (!res.ok) {
+        toastZodErrorTree(res.error);
+        return;
+      }
+      window.location.assign(res.data.url);
     });
   };
 }
