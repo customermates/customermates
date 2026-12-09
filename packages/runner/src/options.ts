@@ -15,6 +15,7 @@ export type RunnerOptions = {
   allowedTools: string[];
   allowShell: boolean;
   heartbeatMs: number;
+  idleMs: number;
   help: boolean;
 };
 
@@ -44,12 +45,16 @@ export const HELP_TEXT = [
   "  --allowed-tools <tools>    Extra Claude Code tools to allow, comma separated",
   "  --allow-shell              Let Codex run shell commands in its read-only sandbox. They can read",
   "                             every file your account can read",
+  "  --idle-seconds <seconds>   How long to wait before asking again when no job is queued, 1 to 300,",
+  "                             default: 20",
   "  -h, --help                 Show this text",
 ].join("\n");
 
 const DEFAULT_PERMISSION_MODE = "dontAsk";
 const DEFAULT_SETTING_SOURCES = "project";
 const DEFAULT_HEARTBEAT_MS = 60_000;
+const DEFAULT_IDLE_SECONDS = 20;
+const MAX_IDLE_SECONDS = 300;
 const SWITCHES = new Set(["allow-shell"]);
 const KNOWN = new Set([
   "token",
@@ -62,6 +67,7 @@ const KNOWN = new Set([
   "allowed-tools",
   "allow-shell",
   "heartbeat-seconds",
+  "idle-seconds",
 ]);
 
 function readFlags(argv: readonly string[]): { flags: Map<string, string>; help: boolean; error?: string } {
@@ -125,6 +131,9 @@ export function parseOptions(
     return { ok: false, error: `--client must be one of ${CLIENT_NAMES.join(", ")}` };
   if (!Number.isFinite(heartbeatSeconds) || heartbeatSeconds < 1)
     return { ok: false, error: "--heartbeat-seconds must be a number of at least 1" };
+  const idleSeconds = Number(flags.get("idle-seconds") ?? DEFAULT_IDLE_SECONDS);
+  if (!Number.isFinite(idleSeconds) || idleSeconds < 1 || idleSeconds > MAX_IDLE_SECONDS)
+    return { ok: false, error: `--idle-seconds must be a number from 1 to ${MAX_IDLE_SECONDS}` };
 
   const base = {
     url,
@@ -138,6 +147,7 @@ export function parseOptions(
       .filter(Boolean),
     allowShell: flags.get("allow-shell") === "true",
     heartbeatMs: heartbeatSeconds * 1000,
+    idleMs: idleSeconds * 1000,
     help,
   };
   if (help) return { ok: true, options: { ...base, token: "", tokenOnCommandLine: false } };

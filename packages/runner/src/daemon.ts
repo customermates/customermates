@@ -98,6 +98,7 @@ export async function runDaemon(options: RunnerOptions, deps: DaemonDeps, signal
         }
         if (response.status === 204) {
           failures = 0;
+          await deps.sleep(options.idleMs, controller.signal);
           continue;
         }
         failures += 1;

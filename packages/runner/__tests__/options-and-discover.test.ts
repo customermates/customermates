@@ -25,6 +25,7 @@ describe("runner options", () => {
       allowedTools: [],
       allowShell: false,
       heartbeatMs: 60_000,
+      idleMs: 20_000,
     });
   });
 
@@ -94,6 +95,8 @@ describe("runner options", () => {
           "Bash(git:*), Read ,",
           "--heartbeat-seconds",
           "5",
+          "--idle-seconds",
+          "30",
         ],
         {},
       ),
@@ -103,6 +106,7 @@ describe("runner options", () => {
       permissionMode: "acceptEdits",
       allowedTools: ["Bash(git:*)", "Read"],
       heartbeatMs: 5000,
+      idleMs: 30_000,
     });
   });
 
@@ -112,6 +116,8 @@ describe("runner options", () => {
     [["--token", TOKEN, "--url", "not a url"], "valid address"],
     [["--token", TOKEN, "--url", "http://localhost:4000", "--client", "vim"], "--client"],
     [["--token", TOKEN, "--url", "http://localhost:4000", "--heartbeat-seconds", "0"], "--heartbeat-seconds"],
+    [["--token", TOKEN, "--url", "http://localhost:4000", "--idle-seconds", "0"], "--idle-seconds"],
+    [["--token", TOKEN, "--url", "http://localhost:4000", "--idle-seconds", "301"], "--idle-seconds"],
     [["--token", TOKEN, "--url", "http://localhost:4000", "--nope", "1"], "Unknown option --nope"],
     [["--token", TOKEN, "stray"], "Unexpected argument stray"],
     [["--token"], "Missing value for --token"],
