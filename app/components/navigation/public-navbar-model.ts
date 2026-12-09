@@ -102,7 +102,7 @@ export function resolvePublicNavGroups(t: ReturnType<typeof useTranslations>, lo
         },
         {
           icon: Server,
-          href: "/features/open-source-crm",
+          href: "/features/cloud-crm",
           title: t("NavigationBar.public.cloudVsSelfHosted"),
         },
         {

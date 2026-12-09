@@ -120,7 +120,6 @@ const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   "nl:DataView.views.recordCount",
   "nl:DocsSidebar.openapi",
   "nl:NavigationBar.public.linkedinCrm",
-  "nl:NavigationBar.public.openSourceCrm",
   "nl:NavigationBar.public.providerSlack",
   "nl:NavigationBar.public.whatsappCrm",
   "nl:OnboardingPlaybooks.pages.toneOfVoice",

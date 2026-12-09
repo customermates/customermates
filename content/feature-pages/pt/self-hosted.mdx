@@ -34,8 +34,8 @@ acquisition:
     hint: "Quem opera o sistema cuida da infraestrutura, das atualizações, dos backups e dos provedores conectados."
   relatedHrefs:
     - /docs/self-hosting
-    - /blog/open-source-crm
-    - /features/open-source-crm
+    - /features/cloud-crm
+    - /compare/twenty-alternative
     - /features/unified-inbox
   visual:
     id: acquisition.self-hosted.pt
@@ -134,7 +134,7 @@ cta:
 
 O Customermates é um **CRM self hosted** que você pode rodar como dois serviços do Docker Compose: a aplicação e o PostgreSQL 16. Ele serve quando a sua equipe quer operar a infraestrutura do próprio CRM e usar uma edição Community com o código-fonte disponível. Não é a edição self hosted de todos os recursos do Customermates Cloud.
 
-Um CRM self hosted roda em servidores que você controla, em vez de na nuvem do fornecedor: você decide onde ficam a aplicação e o banco de dados e assume as atualizações, os backups e a segurança. Saber se o código é aberto ou apenas disponível é outra questão, sobre direitos de licença, tratada no [guia de CRM de código aberto](/blog/open-source-crm). Esta página trata do lado operacional no Customermates.
+Um CRM self hosted roda em servidores que você controla, em vez de na nuvem do fornecedor: você decide onde ficam a aplicação e o banco de dados e assume as atualizações, os backups e a segurança. Saber se o código é aberto ou apenas disponível é outra questão, sobre direitos de licença, tratada no [guia de CRM de código aberto](/docs/licence). Esta página trata do lado operacional no Customermates.
 
 **Onde entra o follow-up.** O self hosting mantém nos seus servidores os registros de clientes, as datas dos próximos passos, os painéis e o MCP, para que o seu próprio cliente de IA possa lê-los e atualizá-los. Ele não tem a caixa de entrada que coloca as conversas de LinkedIn e e-mail no cliente e não tem o Mate, que escreve os rascunhos de resposta. Se o que você quer do CRM é o follow-up em rascunho nas conversas, comece pelo Customermates Cloud; o self hosting combina mais quando o controle sobre onde os dados rodam pesa mais.
 
@@ -186,7 +186,7 @@ A [caixa de entrada unificada do CRM](/features/unified-inbox) é um recurso da 
 
 O material próprio fora de `ee/` é licenciado sob a Sustainable Use License: você pode usá-lo e modificá-lo para os fins internos da sua empresa ou para uso pessoal e não comercial, e só pode distribuí-lo de graça e sem fins comerciais. Não é permitido revendê-lo nem hospedá-lo para terceiros. Dentro de `ee/`, o material tem a licença comercial de `ee/LICENSE.md`. Leia as duas licenças antes de modificar, redistribuir ou operar o software no seu caso.
 
-Essa distinção importa quando você compara um [CRM open source](/blog/open-source-crm): um repositório público, sozinho, não diz qual código você pode usar e em quais condições, e código-fonte disponível não é a mesma coisa que código aberto. Se você está avaliando outros projetos que dá para hospedar por conta própria, as comparações com [EspoCRM](/compare/espocrm-alternative) e [Twenty](/compare/twenty-alternative) mostram como diferem os limites de implantação e de licença de cada um.
+Essa distinção importa quando você compara um CRM open source: um repositório público, sozinho, não diz qual código você pode usar e em quais condições, e código-fonte disponível não é a mesma coisa que código aberto. Se você está avaliando outros projetos que dá para hospedar por conta própria, as comparações com [EspoCRM](/compare/espocrm-alternative) e [Twenty](/compare/twenty-alternative) mostram como diferem os limites de implantação e de licença de cada um.
 
 ## Que controle o self hosting oferece?
 
@@ -203,7 +203,7 @@ Os serviços conectados continuam sendo limites de tratamento de dados separados
 | você quer que clientes de IA externos usem o MCP | você quer os direitos dos planos da nuvem e as contas conectadas gerenciadas |
 | você vai cuidar de atualizações, backups e recuperação | você prefere uma assinatura com operação gerenciada     |
 
-Se você quer testar o Customermates antes de operar o seu próprio servidor, a página [CRM na nuvem ou self hosted e as alternativas de código aberto](/features/open-source-crm) coloca as duas opções lado a lado, com o teste gratuito na nuvem como o começo mais rápido.
+Se você quer testar o Customermates antes de operar o seu próprio servidor, a página [CRM na nuvem ou self hosted e as alternativas de código aberto](/features/cloud-crm) coloca as duas opções lado a lado, com o teste gratuito na nuvem como o começo mais rápido.
 
 Os registros passam de uma instalação para outra, ou de outro CRM, como planilhas XLSX, um tipo de registro por vez e dentro dos limites de linhas, ou pela API REST, que também pode enviar arquivos para campos de Arquivo. Uma importação de XLSX não leva anexos e não existe transferência completa da conta, então planeje uma mudança maior como um projeto de migração que você valida.
 

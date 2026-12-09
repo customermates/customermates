@@ -16,8 +16,6 @@ const APPROVED_PAGES = [
   "content/for-pages/de/agencies.mdx",
   "content/blog-posts/en/agentic-crm.mdx",
   "content/blog-posts/de/agentic-crm.mdx",
-  "content/blog-posts/en/open-source-crm.mdx",
-  "content/blog-posts/de/open-source-crm.mdx",
 ] as const;
 
 function source(path: string) {

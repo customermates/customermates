@@ -134,7 +134,7 @@ describe("public navigation preferences", () => {
       "/features/follow-up",
       "/features/integrations",
       "/features/knowledge-base",
-      "/features/open-source-crm",
+      "/features/cloud-crm",
       "/features/self-hosted",
       "/features/unified-inbox",
       "/for/professional-services",
@@ -164,7 +164,7 @@ describe("public navigation preferences", () => {
       ["/features/contact-management", Users],
       ["/features/unified-inbox", Inbox],
       ["/features/integrations", Plug],
-      ["/features/open-source-crm", Server],
+      ["/features/cloud-crm", Server],
       ["/features/self-hosted", HardDrive],
       ["/features/all", Boxes],
     ]);

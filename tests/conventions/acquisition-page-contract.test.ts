@@ -16,16 +16,14 @@ import { REPO_ROOT } from "./walk";
 const APPROVED_PAIRS = [
   ["feature-pages", "cloud-crm"],
   ["feature-pages", "linkedin-integration"],
-  ["feature-pages", "open-source-crm"],
   ["feature-pages", "self-hosted"],
   ["feature-pages", "unified-inbox"],
   ["for-pages", "agencies"],
   ["for-pages", "professional-services"],
   ["blog-posts", "agentic-crm"],
-  ["blog-posts", "open-source-crm"],
 ] as const;
 
-const PRODUCT_DEMO_PROOF_SLUGS = new Set(["cloud-crm", "linkedin-integration", "open-source-crm"]);
+const PRODUCT_DEMO_PROOF_SLUGS = new Set(["cloud-crm", "linkedin-integration"]);
 
 type Frontmatter = {
   acquisition?: unknown;
@@ -77,7 +75,7 @@ function readPage(path: string): { body: string; data: Frontmatter } {
 }
 
 describe("approved acquisition page contract", () => {
-  it("binds all nine approved pages in every content locale to rendered page inputs", () => {
+  it("binds all seven approved pages in every content locale to rendered page inputs", () => {
     const problems: string[] = [];
     let count = 0;
 
@@ -193,7 +191,7 @@ describe("approved acquisition page contract", () => {
       }
     }
 
-    expect(APPROVED_PAIRS).toHaveLength(9);
+    expect(APPROVED_PAIRS).toHaveLength(7);
     expect(count).toBe(APPROVED_PAIRS.length * CONTENT_LOCALES.length);
     expect(problems).toEqual([]);
   });

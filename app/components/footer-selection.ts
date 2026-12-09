@@ -1,7 +1,7 @@
 export const FOOTER_COLUMN_SIZE = 6;
 
 export const FOOTER_PREFERRED_SLUGS = {
-  "blog-posts": ["agentic-crm", "open-source-crm", "ai-crm", "best-crm-startups", "crm-examples", "excel-crm-template"],
+  "blog-posts": ["agentic-crm", "ai-crm", "best-crm-startups", "crm-examples", "excel-crm-template", "free-crm"],
   "feature-pages": [
     "self-hosted",
     "unified-inbox",
