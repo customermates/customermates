@@ -5,12 +5,12 @@ import type { z } from "zod";
 import { Resource, SubscriptionPlan } from "@/generated/prisma";
 
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
-import { UserAccessor } from "@/core/base/user-accessor";
+import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 @TenantInteractor({ resource: Resource.company, manage: "update" })
-export class GetBillingPortalUrlInteractor extends UserAccessor {
+export class GetBillingPortalUrlInteractor extends AuthenticatedInteractor<void, { url: string }> {
   constructor(
     private repo: GetBillingPortalUrlRepo,
     private billing: Pick<SubscriptionService, "getBillingPortalUrlOrThrowUnscoped">,

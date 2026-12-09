@@ -6606,11 +6606,11 @@
       "charge": "Lemon Squeezy applique la modification immédiatement. Pour une formule supérieure, la différence pour le reste de la période de facturation est prélevée sur le moyen de paiement enregistré ; pour une formule inférieure, elle est créditée. Facturation affiche la nouvelle formule à votre retour.",
       "notActive": "La formule peut être modifiée tant que l’abonnement est actif. Mettez à jour la carte ou reprenez l’abonnement avec « {billing} ».",
       "open": "Ouvrir Lemon Squeezy",
-      "stepMenu": "Ouvrez le menu à trois points à côté de l’abonnement et choisissez « Update ».",
+      "stepMenu": "À côté de l’abonnement, ouvrez le menu à trois points et choisissez « Update ». Si plusieurs abonnements sont listés, prenez celui dont la formule et la date de renouvellement correspondent à cette page.",
       "stepSave": "Cliquez sur « Save ».",
       "stepVariant": "Sous « Variant », sélectionnez {plan}. Laissez « Quantity » inchangé ; la valeur suit le nombre de membres actifs.",
       "title": "Passer à {plan} dans Lemon Squeezy",
-      "where": "La formule se change sur la page de facturation de Lemon Squeezy pour cet espace de travail. Elle s’ouvre avec la session déjà ouverte, quelle que soit l’adresse e-mail avec laquelle le paiement a été effectué. Sur cette page :"
+      "where": "La formule se change sur la page de facturation de Lemon Squeezy. Elle s’ouvre avec la session déjà ouverte, quelle que soit l’adresse e-mail avec laquelle le paiement a été effectué. Cela se fait en trois étapes."
     },
     "currentPeriodEnd": "Fin de la période en cours",
     "currentPlan": "Formule actuelle",

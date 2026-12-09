@@ -117,7 +117,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "manage",
         description:
-          "Manage with Lemon Squeezy button: opens the Lemon Squeezy portal of this workspace's subscription, already signed in, for payment method, invoices and cancelling; it works for every admin, whichever email address paid (roles with company Manage once the workspace has a Lemon Squeezy subscription; not on Enterprise). To change the plan, point to the plan-change cards instead, which show the steps before opening the same page",
+          "Manage with Lemon Squeezy button: opens the Lemon Squeezy portal of the customer who pays for this workspace, already signed in, for payment method, invoices and cancelling; it works for every admin, whichever email address paid (roles with company Manage once the workspace has a Lemon Squeezy subscription; not on Enterprise). To change the plan, point to the plan-change cards instead, which show the steps before opening the same page",
       },
       {
         control: "refresh",
@@ -132,7 +132,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "plan-change",
         description:
-          "Plan cards of a paying workspace, the place to upgrade or downgrade: the current plan is marked Current plan and the other cards have Upgrade to … / Downgrade to … buttons. A button shows the steps and, with Open Lemon Squeezy, opens Lemon Squeezy's billing page of this workspace's subscription, already signed in; there the admin opens the three-dot menu next to the subscription, chooses Update, selects the plan under Variant and clicks Save, leaving Quantity as it is. It works for every admin, whichever email address paid, and needs no Lemon Squeezy login. Lemon Squeezy applies the change at once, charges the difference for the rest of the billing period for a higher plan or credits it for a lower one, and the new plan shows on Billing after Lemon Squeezy reports it. Downgrade cards say which connected accounts the lower plan disconnects and, below Business, that shared accounts become private (roles with company Manage while the subscription is Active; not on Enterprise)",
+          "Plan cards of a paying workspace, the place to upgrade or downgrade: the current plan is marked Current plan and the other cards have Upgrade to … / Downgrade to … buttons. A button shows the steps and, with Open Lemon Squeezy, opens Lemon Squeezy's billing page, already signed in; there the admin opens the three-dot menu next to the subscription (the one whose plan and renewal date match Billing if several are listed), chooses Update, selects the plan under Variant and clicks Save, leaving Quantity as it is. It works for every admin, whichever email address paid, and needs no Lemon Squeezy login. Lemon Squeezy applies the change at once, charges the difference for the rest of the billing period for a higher plan or credits it for a lower one, and the new plan shows on Billing after Lemon Squeezy reports it. Downgrade cards say which connected accounts the lower plan disconnects and, below Business, that shared accounts become private (roles with company Manage while the subscription is Active; not on Enterprise)",
       },
     ],
   },

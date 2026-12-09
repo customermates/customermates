@@ -47,18 +47,6 @@ describe("handleManageBilling", () => {
     expect(harness.toastZodErrorTree).not.toHaveBeenCalled();
   });
 
-  it("closes the plan-change steps when it opens the portal from them", async () => {
-    harness.portalUrl.mockResolvedValue({ ok: true, data: { url: "https://billing.example/portal/abc" } });
-    const subscriptions = store();
-    subscriptions.setPlanChangeTarget("Pro");
-    expect(subscriptions.planChangeTarget).toBe("Pro");
-
-    await subscriptions.handleManageBilling();
-
-    expect(subscriptions.planChangeTarget).toBeNull();
-    expect(harness.assign).toHaveBeenCalledExactlyOnceWith("https://billing.example/portal/abc");
-  });
-
   it("reports the server's reason and stays on the page when no portal is available", async () => {
     const error = { errors: [], properties: {} };
     harness.portalUrl.mockResolvedValue({ ok: false, error });
@@ -67,22 +55,6 @@ describe("handleManageBilling", () => {
 
     expect(harness.toastZodErrorTree).toHaveBeenCalledWith(error);
     expect(harness.assign).not.toHaveBeenCalled();
-  });
-});
-
-describe("setPlanChangeTarget", () => {
-  it("only remembers the chosen plan and asks the server for nothing until the steps are confirmed", () => {
-    const subscriptions = store();
-
-    subscriptions.setPlanChangeTarget("Business");
-
-    expect(subscriptions.planChangeTarget).toBe("Business");
-    expect(harness.portalUrl).not.toHaveBeenCalled();
-    expect(harness.assign).not.toHaveBeenCalled();
-
-    subscriptions.setPlanChangeTarget(null);
-
-    expect(subscriptions.planChangeTarget).toBeNull();
   });
 });
 

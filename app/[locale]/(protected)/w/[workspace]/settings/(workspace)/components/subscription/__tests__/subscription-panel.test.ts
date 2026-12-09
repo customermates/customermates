@@ -10,6 +10,7 @@ const harness = vi.hoisted(() => ({
   outputs: [] as Array<{ description?: ReactNode; help?: ReactNode; label: string; children: ReactNode }>,
   planPickerRenders: 0,
   planPickerSelect: null as ((offer: { plan: string; cadence: string }, planName: string) => void) | null,
+  planChangeDialog: null as { plan: string | null; onCancel: () => void; onOpen: () => Promise<void> } | null,
   translationCalls: [] as Array<{ key: string; values?: Record<string, string | number> }>,
   userCanManage: true,
 }));
@@ -20,7 +21,7 @@ const subscriptionStore = vi.hoisted(() => ({
   handleAbandon: vi.fn(),
   reloadSubscription: vi.fn(),
   setSubscription: vi.fn(),
-  setPlanChangeTarget: vi.fn(),
+  handleManageBilling: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock("mobx-react-lite", () => ({
@@ -65,6 +66,12 @@ vi.mock("../plan-picker", () => ({
     return null;
   },
 }));
+vi.mock("../plan-change-dialog", () => ({
+  PlanChangeDialog: (props: NonNullable<typeof harness.planChangeDialog>) => {
+    harness.planChangeDialog = props;
+    return null;
+  },
+}));
 
 import { SubscriptionPanel } from "../subscription-panel";
 
@@ -72,7 +79,8 @@ beforeEach(() => {
   harness.outputs.length = 0;
   harness.planPickerRenders = 0;
   harness.planPickerSelect = null;
-  subscriptionStore.setPlanChangeTarget.mockClear();
+  harness.planChangeDialog = null;
+  subscriptionStore.handleManageBilling.mockClear();
   subscriptionStore.handleSubscribe.mockClear();
   harness.translationCalls.length = 0;
   harness.userCanManage = true;
@@ -322,13 +330,34 @@ describe("SubscriptionPanel plan selection", () => {
     });
   });
 
-  it("shows the steps for the chosen plan instead of starting a checkout when a paying workspace picks a plan", () => {
+  it("keeps the steps closed until a card is picked, and a picked card starts no checkout and opens no page", () => {
     renderToStaticMarkup(createElement(SubscriptionPanel, { initialSubscription: paying(), storage: null }));
+
+    expect(harness.planChangeDialog?.plan).toBeNull();
 
     harness.planPickerSelect?.({ plan: "pro", cadence: "monthly" }, "Pro");
 
-    expect(subscriptionStore.setPlanChangeTarget).toHaveBeenCalledExactlyOnceWith("Pro");
     expect(subscriptionStore.handleSubscribe).not.toHaveBeenCalled();
+    expect(subscriptionStore.handleManageBilling).not.toHaveBeenCalled();
+  });
+
+  it("opens the billing portal when the steps are confirmed", async () => {
+    renderToStaticMarkup(createElement(SubscriptionPanel, { initialSubscription: paying(), storage: null }));
+
+    await harness.planChangeDialog?.onOpen();
+
+    expect(subscriptionStore.handleManageBilling).toHaveBeenCalledOnce();
+  });
+
+  it("renders no steps dialog where no plan change is offered", () => {
+    renderToStaticMarkup(
+      createElement(SubscriptionPanel, {
+        initialSubscription: paying({ status: SubscriptionStatus.pastDue }),
+        storage: null,
+      }),
+    );
+
+    expect(harness.planChangeDialog).toBeNull();
   });
 
   it("does not offer a plan change while the subscription is past due", () => {

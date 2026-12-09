@@ -6606,11 +6606,11 @@
       "charge": "Lemon Squeezy past de wijziging direct toe. Bij een hoger pakket wordt het verschil voor de rest van de factureringsperiode afgerekend met de opgeslagen betaalmethode; bij een lager pakket wordt het verschil tegoed geschreven. Facturering toont het nieuwe pakket wanneer je terugkomt.",
       "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. Werk de kaart bij of hervat het abonnement met {billing}.",
       "open": "Lemon Squeezy openen",
-      "stepMenu": "Open naast het abonnement het menu met de drie puntjes en kies “Update”.",
+      "stepMenu": "Open naast het abonnement het menu met de drie puntjes en kies “Update”. Staan er meerdere abonnementen in de lijst, neem dan het abonnement waarvan het pakket en de verlengdatum overeenkomen met deze pagina.",
       "stepSave": "Klik op “Save”.",
       "stepVariant": "Kies onder “Variant” {plan}. Laat “Quantity” ongewijzigd; dit volgt het aantal actieve leden.",
       "title": "Overstappen naar {plan} in Lemon Squeezy",
-      "where": "Het pakket wijzig je op de factureringspagina van Lemon Squeezy voor deze werkruimte. De pagina opent al ingelogd, ongeacht met welk e-mailadres is betaald. Daar:"
+      "where": "Het pakket wijzig je op de factureringspagina van Lemon Squeezy. De pagina opent al ingelogd, ongeacht met welk e-mailadres is betaald. Daar zijn het drie stappen."
     },
     "currentPeriodEnd": "Huidige periode eindigt",
     "currentPlan": "Huidig abonnement",

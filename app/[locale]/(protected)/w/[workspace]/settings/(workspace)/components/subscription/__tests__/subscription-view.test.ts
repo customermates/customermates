@@ -29,7 +29,6 @@ vi.mock("@/app/components/topbar-actions-context", () => ({
 }));
 vi.mock("../subscription-panel", () => ({ SubscriptionPanel: () => null }));
 vi.mock("../subscribe-manage-button", () => ({ SubscribeManageButton: () => null }));
-vi.mock("../plan-change-dialog", () => ({ PlanChangeDialog: () => null }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     subscriptionStore: { subscription: null, handleRefresh: vi.fn() },

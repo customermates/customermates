@@ -6606,11 +6606,11 @@
       "charge": "Lemon Squeezy applies the change right away. For a higher plan it charges the difference for the rest of the billing period to the payment method on file; for a lower plan it credits the difference. Billing shows the new plan when you come back.",
       "notActive": "The plan can be changed while the subscription is active. Update the card or resume the subscription with {billing}.",
       "open": "Open Lemon Squeezy",
-      "stepMenu": "Open the menu with the three dots next to the subscription and choose Update.",
+      "stepMenu": "Next to the subscription, open the menu with the three dots and choose Update. If several subscriptions are listed, take the one whose plan and renewal date match this page.",
       "stepSave": "Click Save.",
       "stepVariant": "Under Variant, select {plan}. Leave Quantity as it is; it follows the number of active members.",
       "title": "Change to {plan} in Lemon Squeezy",
-      "where": "The plan is changed on Lemon Squeezy's billing page for this workspace. It opens signed in, whichever email address paid. There:"
+      "where": "The plan is changed on Lemon Squeezy's billing page. It opens signed in, whichever email address paid. It takes three steps there."
     },
     "currentPeriodEnd": "Current period ends",
     "currentPlan": "Current plan",

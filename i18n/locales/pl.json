@@ -6606,11 +6606,11 @@
       "charge": "Lemon Squeezy stosuje zmianę od razu. Przy wyższym planie obciąża zapisaną metodę płatności różnicą za pozostałą część okresu rozliczeniowego, przy niższym planie zalicza różnicę na Twoją korzyść. Rozliczenia pokazują nowy plan po powrocie.",
       "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Kartę zaktualizujesz lub subskrypcję wznowisz za pomocą {billing}.",
       "open": "Otwórz Lemon Squeezy",
-      "stepMenu": "Otwórz obok subskrypcji menu z trzema kropkami i wybierz „Update”.",
+      "stepMenu": "Obok subskrypcji otwórz menu z trzema kropkami i wybierz „Update”. Jeśli na liście jest kilka subskrypcji, wybierz tę, której plan i data odnowienia zgadzają się z tą stroną.",
       "stepSave": "Kliknij „Save”.",
       "stepVariant": "W polu „Variant” wybierz {plan}. Pozostaw „Quantity” bez zmian; wartość wynika z liczby aktywnych członków.",
       "title": "Zmiana na {plan} w Lemon Squeezy",
-      "where": "Plan zmienisz na stronie rozliczeń Lemon Squeezy dla tej przestrzeni roboczej. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Tam:"
+      "where": "Plan zmienisz na stronie rozliczeń Lemon Squeezy. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Na tej stronie wykonasz trzy kroki."
     },
     "currentPeriodEnd": "Bieżący okres kończy się",
     "currentPlan": "Aktualny plan",

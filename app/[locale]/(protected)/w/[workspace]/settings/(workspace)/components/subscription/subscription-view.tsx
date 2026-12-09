@@ -17,7 +17,6 @@ import { TopBarActionButtons } from "@/components/shared/top-bar-action-buttons"
 
 import { SubscriptionPanel } from "./subscription-panel";
 import { SubscribeManageButton } from "./subscribe-manage-button";
-import { PlanChangeDialog } from "./plan-change-dialog";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 type Props = {
@@ -73,8 +72,6 @@ const SubscriptionViewContent = observer((props: Props) => {
         storage={storage}
         usage={usage}
       />
-
-      <PlanChangeDialog />
     </div>
   );
 });

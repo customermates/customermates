@@ -17,14 +17,11 @@ import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
 export class SubscriptionStore extends BaseStore {
   subscription: SubscriptionDto | null = null;
-  planChangeTarget: string | null = null;
 
   constructor(rootStore: RootStore) {
     super(rootStore);
     makeObservable(this, {
       subscription: observable,
-      planChangeTarget: observable,
-      setPlanChangeTarget: action,
       handleSubscribe: action,
       handleAbandon: action,
       handleManageBilling: action,
@@ -35,10 +32,6 @@ export class SubscriptionStore extends BaseStore {
 
   setSubscription = (subscription: SubscriptionDto | null) => {
     this.subscription = subscription;
-  };
-
-  setPlanChangeTarget = (planName: string | null) => {
-    this.planChangeTarget = planName;
   };
 
   reloadSubscription = async (): Promise<void> => {
@@ -77,7 +70,6 @@ export class SubscriptionStore extends BaseStore {
   };
 
   handleManageBilling = async (): Promise<void> => {
-    this.setPlanChangeTarget(null);
     await this.rootStore.loadingOverlayStore.withLoading(async () => {
       const res = await getBillingPortalUrlAction();
       if (!res.ok) {

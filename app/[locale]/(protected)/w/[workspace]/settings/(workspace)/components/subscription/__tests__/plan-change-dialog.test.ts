@@ -1,10 +1,11 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type DialogProps = {
+  open: boolean;
   title: ReactNode;
   description: ReactNode;
   confirmLabel: ReactNode;
@@ -15,15 +16,6 @@ type DialogProps = {
 
 const harness = vi.hoisted(() => ({ dialog: null as DialogProps | null }));
 
-const subscriptionStore = vi.hoisted(() => ({
-  planChangeTarget: null as string | null,
-  setPlanChangeTarget: vi.fn(),
-  handleManageBilling: vi.fn(),
-}));
-
-vi.mock("mobx-react-lite", () => ({
-  observer: <T extends ComponentType<any>>(component: T) => component,
-}));
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, string>) =>
     values ? `${key}(${Object.values(values).join(",")})` : key,
@@ -31,54 +23,54 @@ vi.mock("next-intl", () => ({
 vi.mock("@/components/modal/confirm-dialog", () => ({
   ConfirmDialog: (props: DialogProps) => {
     harness.dialog = props;
-    return createElement("div", { "data-dialog": "" }, props.title, props.description, props.children);
+    return props.open ? createElement("div", null, props.title, props.description, props.children) : null;
   },
 }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ subscriptionStore }) }));
 
 const { PlanChangeDialog } = await import("../plan-change-dialog");
 
+function render(plan: string | null, onCancel = vi.fn(), onOpen = vi.fn().mockResolvedValue(undefined)) {
+  const markup = renderToStaticMarkup(createElement(PlanChangeDialog, { plan, onCancel, onOpen }));
+  return { markup, onCancel, onOpen };
+}
+
 beforeEach(() => {
-  vi.clearAllMocks();
   harness.dialog = null;
-  subscriptionStore.planChangeTarget = null;
 });
 
 describe("PlanChangeDialog", () => {
-  it("shows nothing until a plan card was clicked", () => {
-    expect(renderToStaticMarkup(createElement(PlanChangeDialog))).toBe("");
-    expect(harness.dialog).toBeNull();
+  it("stays closed until a plan card was clicked", () => {
+    const { markup } = render(null);
+
+    expect(markup).toBe("");
+    expect(harness.dialog?.open).toBe(false);
   });
 
-  it("names the chosen plan and lists the three steps on Lemon Squeezy's page before leaving", () => {
-    subscriptionStore.planChangeTarget = "Pro";
+  it("names the chosen plan and lists the three steps on Lemon Squeezy's page in order", () => {
+    const { markup } = render("Pro");
 
-    const markup = renderToStaticMarkup(createElement(PlanChangeDialog));
-
+    expect(harness.dialog?.open).toBe(true);
     expect(markup).toContain("Subscription.change.title(Pro)");
     expect(markup).toContain("Subscription.change.where");
     expect(markup.match(/<li>/g)).toHaveLength(3);
-    expect(markup.indexOf("Subscription.change.stepMenu")).toBeLessThan(
-      markup.indexOf("Subscription.change.stepVariant(Pro)"),
+    const order = ["stepMenu", "stepVariant(Pro)", "stepSave", "charge"].map((key) =>
+      markup.indexOf(`Subscription.change.${key}`),
     );
-    expect(markup.indexOf("Subscription.change.stepVariant(Pro)")).toBeLessThan(
-      markup.indexOf("Subscription.change.stepSave"),
-    );
-    expect(markup).toContain("Subscription.change.charge");
+    expect(order.every((position) => position >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(harness.dialog?.confirmLabel).toBe("Subscription.change.open");
   });
 
-  it("opens the billing portal on confirmation and nothing on cancel", () => {
-    subscriptionStore.planChangeTarget = "Starter";
-    renderToStaticMarkup(createElement(PlanChangeDialog));
+  it("opens the billing portal only on confirmation", () => {
+    const { onCancel, onOpen } = render("Starter");
 
     harness.dialog?.onCancel();
 
-    expect(subscriptionStore.setPlanChangeTarget).toHaveBeenCalledExactlyOnceWith(null);
-    expect(subscriptionStore.handleManageBilling).not.toHaveBeenCalled();
+    expect(onCancel).toHaveBeenCalledOnce();
+    expect(onOpen).not.toHaveBeenCalled();
 
     void harness.dialog?.onConfirm();
 
-    expect(subscriptionStore.handleManageBilling).toHaveBeenCalledOnce();
+    expect(onOpen).toHaveBeenCalledOnce();
   });
 });

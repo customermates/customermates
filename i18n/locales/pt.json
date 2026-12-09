@@ -6606,11 +6606,11 @@
       "charge": "O Lemon Squeezy aplica a alteração na hora. Em um plano superior, cobra a diferença do restante do período de cobrança na forma de pagamento cadastrada; em um plano inferior, credita a diferença. O Faturamento mostra o novo plano quando você volta.",
       "notActive": "O plano pode ser alterado enquanto a assinatura estiver ativa. Atualize o cartão ou retome a assinatura com {billing}.",
       "open": "Abrir Lemon Squeezy",
-      "stepMenu": "Abra o menu com os três pontos ao lado da assinatura e escolha “Update”.",
+      "stepMenu": "Ao lado da assinatura, abra o menu com os três pontos e escolha “Update”. Se houver várias assinaturas na lista, use a que tiver o plano e a data de renovação iguais aos desta página.",
       "stepSave": "Clique em “Save”.",
       "stepVariant": "Em “Variant”, selecione {plan}. Deixe “Quantity” como está; ele acompanha o número de membros ativos.",
       "title": "Trocar para {plan} no Lemon Squeezy",
-      "where": "O plano é trocado na página de cobrança do Lemon Squeezy para este espaço de trabalho. Ela abre já conectada, não importa com qual endereço de e-mail o pagamento foi feito. Lá:"
+      "where": "O plano é trocado na página de cobrança do Lemon Squeezy. Ela abre já conectada, não importa com qual endereço de e-mail o pagamento foi feito. Lá são três passos."
     },
     "currentPeriodEnd": "O período atual termina em",
     "currentPlan": "Plano atual",
