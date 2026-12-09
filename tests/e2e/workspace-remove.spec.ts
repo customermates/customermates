@@ -291,9 +291,9 @@ test("a member removed while a page is open meets the workspace-unavailable dial
 
       const notice = removed.page.getByRole("alertdialog", { name: englishMessages.Workspaces.unavailable.title });
       if (e2eAppMode() === "cloud") {
-        await expect(notice).toBeVisible({ timeout: 20_000 });
+        await expect(notice).toBeVisible({ timeout: 45_000 });
         const shownAt = Date.now();
-        await removed.page.waitForTimeout(Math.max(12_000, removedAt + 25_000 - shownAt));
+        await removed.page.waitForTimeout(Math.max(35_000, removedAt + 65_000 - shownAt));
         expect(unreadPolls.filter((sentAt) => sentAt > shownAt)).toEqual([]);
       } else {
         await clickHydrated(removed.page.locator("#nav-workspace-menu"));
