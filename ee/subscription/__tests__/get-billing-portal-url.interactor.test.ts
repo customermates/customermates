@@ -86,113 +86,86 @@ const unavailable = { ok: false, error: { issues: [{ params: { error: "billingPo
 
 beforeEach(() => vi.clearAllMocks());
 
-describe("GetBillingPortalUrlInteractor, who may open the provider's pages", () => {
-  const cases = [
+describe("GetBillingPortalUrlInteractor, who may open the billing portal", () => {
+  it.each([
     ["the admin who signed up with the paying address", PAYER_EMAIL],
-    ["an admin who paid under another address than the app login", "tech@workspace.example"],
+    ["the only admin, who paid under another address than the app login", "tech@workspace.example"],
     ["a second admin who never paid", "colleague@workspace.example"],
-  ] as const;
-
-  it.each(cases)("sends %s to the signed change-plan page of this subscription", async (_, email) => {
+  ])("sends %s to the signed store portal of this subscription", async (_, email) => {
     const attributes = providerAttributes();
     const interactor = make({}, attributes);
 
-    const result = await runWithTenant(admin(email), () => interactor.invoke({ purpose: "changePlan" }));
+    const result = await runWithTenant(admin(email), () => interactor.invoke());
 
-    expect(result).toEqual({ ok: true, data: { url: attributes.urls.customer_portal_update_subscription } });
+    expect(result).toEqual({ ok: true, data: { url: attributes.urls.customer_portal } });
     expect(mockGetSubscription).toHaveBeenCalledExactlyOnceWith("123456789");
   });
 
-  it.each(cases)("sends %s to the signed portal for card, invoices and cancelling", async (_, email) => {
-    const attributes = providerAttributes();
-    const interactor = make({}, attributes);
+  it("returns the same portal whatever address the provider holds for the payer", async () => {
+    for (const payerEmail of [PAYER_EMAIL, "tech@workspace.example", ""]) {
+      const attributes = providerAttributes(payerEmail);
+      const interactor = make({}, attributes);
 
-    const result = await runWithTenant(admin(email), () => interactor.invoke({ purpose: "manage" }));
-
-    expect(result).toEqual({ ok: true, data: { url: attributes.urls.customer_portal } });
+      await expect(runWithTenant(admin("tech@workspace.example"), () => interactor.invoke())).resolves.toEqual({
+        ok: true,
+        data: { url: attributes.urls.customer_portal },
+      });
+    }
   });
 
-  it("opens the portal when no purpose is given", async () => {
-    const attributes = providerAttributes();
-    const interactor = make({}, attributes);
-
-    await expect(runWithTenant(admin("tech@workspace.example"), () => interactor.invoke())).resolves.toEqual({
-      ok: true,
-      data: { url: attributes.urls.customer_portal },
-    });
-  });
-
-  it("never returns the payer's address or any other field of the provider's subscription", async () => {
+  it("returns only the link, never the payer's address or another field of the provider's subscription", async () => {
     const interactor = make();
 
-    const result = await runWithTenant(admin("tech@workspace.example"), () =>
-      interactor.invoke({ purpose: "changePlan" }),
-    );
+    const result = await runWithTenant(admin("tech@workspace.example"), () => interactor.invoke());
 
     expect(Object.keys((result as { data: object }).data)).toEqual(["url"]);
     expect(JSON.stringify(result)).not.toContain(PAYER_EMAIL);
   });
 
-  it.each(["manage", "changePlan"] as const)(
-    "refuses a member without the right to manage the company for %s, before the provider is asked",
-    async (purpose) => {
-      const interactor = make();
+  it("refuses a member without the right to manage the company, before the provider is asked", async () => {
+    const interactor = make();
 
-      await expect(runWithTenant(readOnlyMember(), () => interactor.invoke({ purpose }))).rejects.toThrow(
-        /update on company/,
-      );
-      expect(mockGetSubscription).not.toHaveBeenCalled();
-    },
-  );
+    await expect(runWithTenant(readOnlyMember(), () => interactor.invoke())).rejects.toThrow(/update on company/);
+    expect(mockGetSubscription).not.toHaveBeenCalled();
+  });
+
+  it("refuses that member even when their address is the paying address", async () => {
+    const interactor = make();
+    const payerWithoutRight = { ...readOnlyMember(), email: PAYER_EMAIL };
+
+    await expect(runWithTenant(payerWithoutRight, () => interactor.invoke())).rejects.toThrow(/update on company/);
+    expect(mockGetSubscription).not.toHaveBeenCalled();
+  });
 });
 
-describe("GetBillingPortalUrlInteractor, when no page can be opened", () => {
-  it.each(["manage", "changePlan"] as const)(
-    "rejects %s when the provider sends no such page, instead of another page",
-    async (purpose) => {
-      const attributes = providerAttributes();
-      const missing = purpose === "manage" ? "customer_portal" : "customer_portal_update_subscription";
-      const interactor = make({}, { ...attributes, urls: { ...attributes.urls, [missing]: null } });
+describe("GetBillingPortalUrlInteractor, when no portal can be opened", () => {
+  it("rejects when the provider sends no portal, instead of another signed page of the subscription", async () => {
+    const attributes = providerAttributes();
+    const interactor = make({}, { ...attributes, urls: { ...attributes.urls, customer_portal: null } });
 
-      const result = await runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke({ purpose }));
+    const result = await runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke());
 
-      expect(result).toMatchObject(unavailable);
-      expect(result).not.toHaveProperty("data");
-    },
-  );
+    expect(result).toMatchObject(unavailable);
+    expect(result).not.toHaveProperty("data");
+  });
 
   it("rejects when the provider sends no pages at all", async () => {
     const interactor = make({}, { ...providerAttributes(), urls: null });
 
-    await expect(
-      runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke({ purpose: "changePlan" })),
-    ).resolves.toMatchObject(unavailable);
+    await expect(runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke())).resolves.toMatchObject(unavailable);
   });
 
   it("rejects an enterprise plan before calling the billing provider", async () => {
     const interactor = make({ plan: "enterprise" });
 
-    await expect(
-      runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke({ purpose: "changePlan" })),
-    ).resolves.toMatchObject(unavailable);
+    await expect(runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke())).resolves.toMatchObject(unavailable);
     expect(mockGetSubscription).not.toHaveBeenCalled();
   });
 
   it("rejects a workspace without a billing subscription before calling the billing provider", async () => {
     const interactor = make({ lemonSqueezyId: null });
 
-    await expect(
-      runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke({ purpose: "manage" })),
-    ).resolves.toMatchObject(unavailable);
-    expect(mockGetSubscription).not.toHaveBeenCalled();
-  });
-
-  it("rejects an unknown purpose before calling the billing provider", async () => {
-    const interactor = make();
-
-    const result = await runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke({ purpose: "cancel" } as never));
-
-    expect(result).toMatchObject({ ok: false });
+    await expect(runWithTenant(admin(PAYER_EMAIL), () => interactor.invoke())).resolves.toMatchObject(unavailable);
     expect(mockGetSubscription).not.toHaveBeenCalled();
   });
 });

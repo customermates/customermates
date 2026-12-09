@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "Mejorar y Bajar abren la página de Lemon Squeezy para esta suscripción, donde eliges y confirmas el nuevo plan; Lemon Squeezy lo aplica al instante y lo prorratea. «{billing}» abre la gestión de la tarjeta, las facturas y la cancelación. Cualquier administrador de este espacio de trabajo puede usar ambos, sin importar con qué dirección de correo se haya pagado.",
-      "notActive": "El plan se puede cambiar mientras la suscripción esté activa. Actualiza la tarjeta o reanuda la suscripción con «{billing}»."
+      "billingNote": "Mejorar y Bajar muestran los pasos y abren la página de facturación de Lemon Squeezy para esta suscripción, donde cambias el plan. «{billing}» abre la misma página para gestionar la tarjeta, las facturas y la cancelación. Cualquier administrador de este espacio de trabajo puede usar ambos, sin importar con qué dirección de correo se haya pagado.",
+      "charge": "Lemon Squeezy aplica el cambio al instante. En un plan superior, cobra la diferencia del resto del periodo de facturación con el método de pago registrado; en un plan inferior, la acredita. Facturación muestra el nuevo plan cuando vuelves.",
+      "notActive": "El plan se puede cambiar mientras la suscripción esté activa. Actualiza la tarjeta o reanuda la suscripción con «{billing}».",
+      "open": "Abrir Lemon Squeezy",
+      "stepMenu": "Abre el menú con los tres puntos junto a la suscripción y elige «Update».",
+      "stepSave": "Haz clic en «Save».",
+      "stepVariant": "En «Variant», selecciona {plan}. Deja «Quantity» sin cambios; se ajusta al número de miembros activos.",
+      "title": "Cambiar a {plan} en Lemon Squeezy",
+      "where": "El plan se cambia en la página de facturación de Lemon Squeezy para este espacio de trabajo. Se abre con la sesión ya iniciada, sin importar con qué dirección de correo se haya pagado. Allí:"
     },
     "currentPeriodEnd": "El periodo actual termina el",
     "currentPlan": "Plan actual",

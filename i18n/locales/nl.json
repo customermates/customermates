@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "Upgraden en Downgraden openen de Lemon Squeezy-pagina van dit abonnement, waar je het nieuwe pakket kiest en bevestigt; Lemon Squeezy past het direct toe en berekent het naar rato. Via {billing} ga je naar de kaart, de facturen en het opzeggen. Elke beheerder van deze werkruimte kan beide gebruiken, ongeacht met welk e-mailadres is betaald.",
-      "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. Werk de kaart bij of hervat het abonnement met {billing}."
+      "billingNote": "Upgraden en Downgraden tonen de stappen en openen de factureringspagina van Lemon Squeezy voor dit abonnement, waar je het pakket wijzigt. Via {billing} open je dezelfde pagina voor de kaart, de facturen en het opzeggen. Elke beheerder van deze werkruimte kan beide gebruiken, ongeacht met welk e-mailadres is betaald.",
+      "charge": "Lemon Squeezy past de wijziging direct toe. Bij een hoger pakket wordt het verschil voor de rest van de factureringsperiode afgerekend met de opgeslagen betaalmethode; bij een lager pakket wordt het verschil tegoed geschreven. Facturering toont het nieuwe pakket wanneer je terugkomt.",
+      "notActive": "Het pakket kan worden gewijzigd zolang het abonnement actief is. Werk de kaart bij of hervat het abonnement met {billing}.",
+      "open": "Lemon Squeezy openen",
+      "stepMenu": "Open naast het abonnement het menu met de drie puntjes en kies “Update”.",
+      "stepSave": "Klik op “Save”.",
+      "stepVariant": "Kies onder “Variant” {plan}. Laat “Quantity” ongewijzigd; dit volgt het aantal actieve leden.",
+      "title": "Overstappen naar {plan} in Lemon Squeezy",
+      "where": "Het pakket wijzig je op de factureringspagina van Lemon Squeezy voor deze werkruimte. De pagina opent al ingelogd, ongeacht met welk e-mailadres is betaald. Daar:"
     },
     "currentPeriodEnd": "Huidige periode eindigt",
     "currentPlan": "Huidig abonnement",

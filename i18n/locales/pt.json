@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "Upgrade e Downgrade abrem a página do Lemon Squeezy para esta assinatura, onde você escolhe e confirma o novo plano; o Lemon Squeezy o aplica na hora e o calcula proporcionalmente. Com {billing}, você acessa o cartão, as faturas e o cancelamento. Todo administrador deste espaço de trabalho pode usar os dois, não importa com qual endereço de e-mail o pagamento foi feito.",
-      "notActive": "O plano pode ser alterado enquanto a assinatura estiver ativa. Atualize o cartão ou retome a assinatura com {billing}."
+      "billingNote": "Upgrade e Downgrade mostram os passos e abrem a página de cobrança do Lemon Squeezy para esta assinatura, onde você troca o plano. Com {billing}, você acessa a mesma página para o cartão, as faturas e o cancelamento. Todo administrador deste espaço de trabalho pode usar os dois, não importa com qual endereço de e-mail o pagamento foi feito.",
+      "charge": "O Lemon Squeezy aplica a alteração na hora. Em um plano superior, cobra a diferença do restante do período de cobrança na forma de pagamento cadastrada; em um plano inferior, credita a diferença. O Faturamento mostra o novo plano quando você volta.",
+      "notActive": "O plano pode ser alterado enquanto a assinatura estiver ativa. Atualize o cartão ou retome a assinatura com {billing}.",
+      "open": "Abrir Lemon Squeezy",
+      "stepMenu": "Abra o menu com os três pontos ao lado da assinatura e escolha “Update”.",
+      "stepSave": "Clique em “Save”.",
+      "stepVariant": "Em “Variant”, selecione {plan}. Deixe “Quantity” como está; ele acompanha o número de membros ativos.",
+      "title": "Trocar para {plan} no Lemon Squeezy",
+      "where": "O plano é trocado na página de cobrança do Lemon Squeezy para este espaço de trabalho. Ela abre já conectada, não importa com qual endereço de e-mail o pagamento foi feito. Lá:"
     },
     "currentPeriodEnd": "O período atual termina em",
     "currentPlan": "Plano atual",

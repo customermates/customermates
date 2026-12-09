@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "I pulsanti «Passa a» e «Scendi a» aprono la pagina di Lemon Squeezy per questo abbonamento, dove scegli e confermi il nuovo piano; Lemon Squeezy lo applica subito e lo calcola pro rata. «{billing}» apre la gestione di carta, fatture e disdetta. Ogni amministratore di questa area di lavoro può usare entrambi, a prescindere da quale indirizzo e-mail abbia pagato.",
-      "notActive": "Il piano si può cambiare mentre l'abbonamento è attivo. Aggiorna la carta o riprendi l'abbonamento con «{billing}»."
+      "billingNote": "I pulsanti «Passa a» e «Scendi a» mostrano i passaggi e aprono la pagina di fatturazione di Lemon Squeezy per questo abbonamento, dove cambi il piano. «{billing}» apre la stessa pagina per gestire carta, fatture e disdetta. Ogni amministratore di questa area di lavoro può usare entrambi, a prescindere da quale indirizzo e-mail abbia pagato.",
+      "charge": "Lemon Squeezy applica la modifica subito. Per un piano superiore addebita la differenza per il resto del periodo di fatturazione sul metodo di pagamento registrato; per un piano inferiore la accredita. Fatturazione mostra il nuovo piano quando torni.",
+      "notActive": "Il piano si può cambiare mentre l'abbonamento è attivo. Aggiorna la carta o riprendi l'abbonamento con «{billing}».",
+      "open": "Apri Lemon Squeezy",
+      "stepMenu": "Apri il menu con i tre puntini accanto all’abbonamento e scegli «Update».",
+      "stepSave": "Fai clic su «Save».",
+      "stepVariant": "Sotto «Variant» seleziona {plan}. Lascia «Quantity» invariato; segue il numero di membri attivi.",
+      "title": "Passa a {plan} in Lemon Squeezy",
+      "where": "Il piano si cambia sulla pagina di fatturazione di Lemon Squeezy per questa area di lavoro. Si apre con l’accesso già effettuato, a prescindere da quale indirizzo e-mail abbia pagato. Lì:"
     },
     "currentPeriodEnd": "Il periodo attuale termina il",
     "currentPlan": "Piano attuale",

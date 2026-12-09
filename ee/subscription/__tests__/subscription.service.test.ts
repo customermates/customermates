@@ -175,30 +175,22 @@ describe("SubscriptionService.getBillingPortalUrlOrThrowUnscoped", () => {
     return attributes;
   }
 
-  it("returns the signed portal of a real-shaped subscription for managing billing", async () => {
+  it("returns the signed store portal of a real-shaped subscription, not one of its other signed pages", async () => {
     const service = new SubscriptionService(makeRepo() as never);
     const attributes = realShaped();
 
-    const url = await service.getBillingPortalUrlOrThrowUnscoped("123456789", "manage");
+    const url = await service.getBillingPortalUrlOrThrowUnscoped("123456789");
 
     expect(mockGetSubscription).toHaveBeenCalledExactlyOnceWith("123456789");
     expect(url).toBe(attributes.urls.customer_portal);
     expect(new URL(url ?? "").pathname).toBe("/billing");
+    expect(url).not.toBe(attributes.urls.customer_portal_update_subscription);
+    expect(url).not.toBe(attributes.urls.update_payment_method);
   });
 
-  it("returns the signed change-plan page of that subscription for a plan change", async () => {
-    const service = new SubscriptionService(makeRepo() as never);
-    const attributes = realShaped();
-
-    const url = await service.getBillingPortalUrlOrThrowUnscoped("123456789", "changePlan");
-
-    expect(url).toBe(attributes.urls.customer_portal_update_subscription);
-    expect(url).not.toBe(attributes.urls.customer_portal);
-  });
-
-  it.each(["manage", "changePlan"] as const)(
-    "returns nothing for %s when the provider sends no such page, instead of another page",
-    async (purpose) => {
+  it.each([null, undefined, ""])(
+    "returns nothing when the provider sends %j as the portal, instead of another signed page",
+    async (portal) => {
       const service = new SubscriptionService(makeRepo() as never);
       const attributes = realShaped();
       mockGetSubscription.mockResolvedValue({
@@ -207,26 +199,31 @@ describe("SubscriptionService.getBillingPortalUrlOrThrowUnscoped", () => {
           data: {
             type: "subscriptions",
             id: "123456789",
-            attributes: {
-              ...attributes,
-              urls: {
-                ...attributes.urls,
-                [purpose === "manage" ? "customer_portal" : "customer_portal_update_subscription"]: null,
-              },
-            },
+            attributes: { ...attributes, urls: { ...attributes.urls, customer_portal: portal } },
           },
         },
       });
 
-      await expect(service.getBillingPortalUrlOrThrowUnscoped("123456789", purpose)).resolves.toBeNull();
+      await expect(service.getBillingPortalUrlOrThrowUnscoped("123456789")).resolves.toBeNull();
     },
   );
+
+  it("returns nothing when the provider sends no pages at all", async () => {
+    const service = new SubscriptionService(makeRepo() as never);
+    const attributes = realShaped();
+    mockGetSubscription.mockResolvedValue({
+      error: null,
+      data: { data: { type: "subscriptions", id: "123456789", attributes: { ...attributes, urls: null } } },
+    });
+
+    await expect(service.getBillingPortalUrlOrThrowUnscoped("123456789")).resolves.toBeNull();
+  });
 
   it("throws when the provider cannot be read", async () => {
     const service = new SubscriptionService(makeRepo() as never);
     mockGetSubscription.mockResolvedValue({ error: { message: "Not Found" }, data: null });
 
-    await expect(service.getBillingPortalUrlOrThrowUnscoped("123456789", "manage")).rejects.toThrow("Not Found");
+    await expect(service.getBillingPortalUrlOrThrowUnscoped("123456789")).rejects.toThrow("Not Found");
   });
 });
 

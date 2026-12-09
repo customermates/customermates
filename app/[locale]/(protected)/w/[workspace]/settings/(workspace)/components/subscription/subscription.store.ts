@@ -1,7 +1,6 @@
 import type { RootStore } from "@/core/stores/root.store";
 import { BaseStore } from "@/core/base/base.store";
 import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interactor";
-import type { BillingPortalPurpose } from "@/ee/subscription/billing-portal-purpose";
 import type { SelectableOffer } from "./plan-picker";
 
 import { action, makeObservable, observable } from "mobx";
@@ -18,13 +17,15 @@ import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
 export class SubscriptionStore extends BaseStore {
   subscription: SubscriptionDto | null = null;
+  planChangeTarget: string | null = null;
 
   constructor(rootStore: RootStore) {
     super(rootStore);
     makeObservable(this, {
       subscription: observable,
+      planChangeTarget: observable,
+      setPlanChangeTarget: action,
       handleSubscribe: action,
-      handleChangePlan: action,
       handleAbandon: action,
       handleManageBilling: action,
       handleRefresh: action,
@@ -34,6 +35,10 @@ export class SubscriptionStore extends BaseStore {
 
   setSubscription = (subscription: SubscriptionDto | null) => {
     this.subscription = subscription;
+  };
+
+  setPlanChangeTarget = (planName: string | null) => {
+    this.planChangeTarget = planName;
   };
 
   reloadSubscription = async (): Promise<void> => {
@@ -60,10 +65,6 @@ export class SubscriptionStore extends BaseStore {
     });
   };
 
-  handleChangePlan = (): Promise<void> => this.openBillingPortal("changePlan");
-
-  handleManageBilling = (): Promise<void> => this.openBillingPortal("manage");
-
   handleAbandon = async (): Promise<void> => {
     await this.rootStore.loadingOverlayStore.withLoading(async () => {
       const res = await abandonCheckoutAction();
@@ -72,6 +73,18 @@ export class SubscriptionStore extends BaseStore {
         return;
       }
       await this.reloadSubscription();
+    });
+  };
+
+  handleManageBilling = async (): Promise<void> => {
+    this.setPlanChangeTarget(null);
+    await this.rootStore.loadingOverlayStore.withLoading(async () => {
+      const res = await getBillingPortalUrlAction();
+      if (!res.ok) {
+        toastZodErrorTree(res.error);
+        return;
+      }
+      window.location.assign(res.data.url);
     });
   };
 
@@ -85,17 +98,6 @@ export class SubscriptionStore extends BaseStore {
 
       await this.reloadSubscription();
       this.toastSuccess("Subscription.refreshSuccess");
-    });
-  };
-
-  private openBillingPortal = async (purpose: BillingPortalPurpose): Promise<void> => {
-    await this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const res = await getBillingPortalUrlAction({ purpose });
-      if (!res.ok) {
-        toastZodErrorTree(res.error);
-        return;
-      }
-      window.location.assign(res.data.url);
     });
   };
 }

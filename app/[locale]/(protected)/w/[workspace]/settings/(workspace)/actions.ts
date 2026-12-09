@@ -20,7 +20,6 @@ import type { DeleteWebhookData } from "@/features/webhook/delete-webhook.intera
 import type { ResendWebhookDeliveryData } from "@/features/webhook/resend-webhook-delivery.interactor";
 import type { InviteUsersByEmailData } from "@/features/company/invite-users-by-email.interactor";
 import type { CreateCheckoutSessionData } from "@/ee/subscription/create-checkout-session.interactor";
-import type { GetBillingPortalUrlData } from "@/ee/subscription/get-billing-portal-url.interactor";
 import type { GetMemberRemovalData } from "@/features/workspace/get-member-removal.interactor";
 import type { RemoveWorkspaceMemberData } from "@/features/workspace/remove-workspace-member.interactor";
 import type { RenameWorkspaceData } from "@/features/workspace/rename-workspace.interactor";
@@ -86,8 +85,8 @@ export async function getSubscriptionAction() {
   return serializeTypedResult(getGetSubscriptionInteractor().invoke());
 }
 
-export async function getBillingPortalUrlAction(data: GetBillingPortalUrlData = { purpose: "manage" }) {
-  return serializeResult(getGetBillingPortalUrlInteractor().invoke(data));
+export async function getBillingPortalUrlAction() {
+  return serializeResult(getGetBillingPortalUrlInteractor().invoke());
 }
 
 export async function sendFeedbackAction(data: SendFeedbackData) {

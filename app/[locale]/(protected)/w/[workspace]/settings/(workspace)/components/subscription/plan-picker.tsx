@@ -30,7 +30,7 @@ export type SelectableOffer = {
 
 type Props = {
   isLoading?: boolean;
-  onSelect: (offer: SelectableOffer) => void;
+  onSelect: (offer: SelectableOffer, planName: string) => void;
   currentFree?: boolean;
   focusPlan?: PurchasablePlanId;
   recommendedPlan?: PurchasablePlanId | null;
@@ -64,8 +64,8 @@ export const PlanPicker = observer(function PlanPicker({
     if (focusPlan) focusedCard.current?.scrollIntoView?.({ block: "center" });
   }, [focusPlan]);
 
-  function handleSelect(offer: SelectableOffer) {
-    if (!isLoading) onSelect(offer);
+  function handleSelect(offer: SelectableOffer, planName: string) {
+    if (!isLoading) onSelect(offer, planName);
   }
 
   return (
@@ -187,7 +187,7 @@ export const PlanPicker = observer(function PlanPicker({
               disabled={isLoading || isCurrent}
               type="button"
               variant={featured && !isCurrent ? "ink" : direction === "upgrade" ? "ink" : "secondary"}
-              onClick={() => handleSelect(selection)}
+              onClick={() => handleSelect(selection, planName)}
             >
               {direction === "current"
                 ? t("Subscription.picker.yourPlan")

@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "Les boutons « Passer à » et « Rétrograder » ouvrent la page Lemon Squeezy de cet abonnement, où vous choisissez et confirmez la nouvelle formule ; Lemon Squeezy l’applique immédiatement, au prorata. « {billing} » ouvre la gestion de la carte, des factures et de la résiliation. Tout administrateur de cet espace de travail peut utiliser les deux, quelle que soit l’adresse e-mail avec laquelle l’abonnement a été payé.",
-      "notActive": "La formule peut être modifiée tant que l’abonnement est actif. Mettez à jour la carte ou reprenez l’abonnement avec « {billing} »."
+      "billingNote": "Les boutons « Passer à » et « Rétrograder » affichent les étapes et ouvrent la page de facturation de Lemon Squeezy pour cet abonnement, où vous changez de formule. « {billing} » ouvre la même page pour gérer la carte, les factures et la résiliation. Tout administrateur de cet espace de travail peut utiliser les deux, quelle que soit l’adresse e-mail avec laquelle l’abonnement a été payé.",
+      "charge": "Lemon Squeezy applique la modification immédiatement. Pour une formule supérieure, la différence pour le reste de la période de facturation est prélevée sur le moyen de paiement enregistré ; pour une formule inférieure, elle est créditée. Facturation affiche la nouvelle formule à votre retour.",
+      "notActive": "La formule peut être modifiée tant que l’abonnement est actif. Mettez à jour la carte ou reprenez l’abonnement avec « {billing} ».",
+      "open": "Ouvrir Lemon Squeezy",
+      "stepMenu": "Ouvrez le menu à trois points à côté de l’abonnement et choisissez « Update ».",
+      "stepSave": "Cliquez sur « Save ».",
+      "stepVariant": "Sous « Variant », sélectionnez {plan}. Laissez « Quantity » inchangé ; la valeur suit le nombre de membres actifs.",
+      "title": "Passer à {plan} dans Lemon Squeezy",
+      "where": "La formule se change sur la page de facturation de Lemon Squeezy pour cet espace de travail. Elle s’ouvre avec la session déjà ouverte, quelle que soit l’adresse e-mail avec laquelle le paiement a été effectué. Sur cette page :"
     },
     "currentPeriodEnd": "Fin de la période en cours",
     "currentPlan": "Formule actuelle",

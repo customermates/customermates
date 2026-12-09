@@ -183,7 +183,7 @@ export const SubscriptionPanel = observer((props: Props) => {
                 focusPlan={focusPlan}
                 isLoading={loadingOverlayStore.isLoading}
                 recommendedPlan={recommendedPlan}
-                onSelect={() => runUserAction(() => subscriptionStore.handleChangePlan())}
+                onSelect={(_, planName) => subscriptionStore.setPlanChangeTarget(planName)}
               />
 
               <p className="text-xs text-muted-foreground">

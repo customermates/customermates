@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "Przyciski Ulepsz i Obniż otwierają stronę Lemon Squeezy dla tej subskrypcji, na której wybierasz i potwierdzasz nowy plan; Lemon Squeezy stosuje go od razu i nalicza proporcjonalnie. Za pomocą {billing} przejdziesz do zarządzania kartą, fakturami i anulowaniem. Każdy administrator tej przestrzeni roboczej może korzystać z obu, niezależnie od tego, jaki adres e-mail został użyty do płatności.",
-      "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Kartę zaktualizujesz lub subskrypcję wznowisz za pomocą {billing}."
+      "billingNote": "Przyciski Ulepsz i Obniż pokazują kroki i otwierają stronę rozliczeń Lemon Squeezy dla tej subskrypcji, na której zmieniasz plan. Za pomocą {billing} przejdziesz na tę samą stronę, gdzie zarządzasz kartą, fakturami i anulowaniem. Każdy administrator tej przestrzeni roboczej może korzystać z obu, niezależnie od tego, jaki adres e-mail został użyty do płatności.",
+      "charge": "Lemon Squeezy stosuje zmianę od razu. Przy wyższym planie obciąża zapisaną metodę płatności różnicą za pozostałą część okresu rozliczeniowego, przy niższym planie zalicza różnicę na Twoją korzyść. Rozliczenia pokazują nowy plan po powrocie.",
+      "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Kartę zaktualizujesz lub subskrypcję wznowisz za pomocą {billing}.",
+      "open": "Otwórz Lemon Squeezy",
+      "stepMenu": "Otwórz obok subskrypcji menu z trzema kropkami i wybierz „Update”.",
+      "stepSave": "Kliknij „Save”.",
+      "stepVariant": "W polu „Variant” wybierz {plan}. Pozostaw „Quantity” bez zmian; wartość wynika z liczby aktywnych członków.",
+      "title": "Zmiana na {plan} w Lemon Squeezy",
+      "where": "Plan zmienisz na stronie rozliczeń Lemon Squeezy dla tej przestrzeni roboczej. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Tam:"
     },
     "currentPeriodEnd": "Bieżący okres kończy się",
     "currentPlan": "Aktualny plan",

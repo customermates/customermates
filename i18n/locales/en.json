@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "Upgrade and Downgrade open Lemon Squeezy's page for this subscription, where you pick and confirm the new plan; Lemon Squeezy applies it right away and prorates it. {billing} opens the card, invoices and cancelling. Every admin of this workspace can use both, whichever email address paid.",
-      "notActive": "The plan can be changed while the subscription is active. Update the card or resume the subscription with {billing}."
+      "billingNote": "Upgrade and Downgrade show the steps and open Lemon Squeezy's billing page for this subscription, where you change the plan. {billing} opens the same page for the card, invoices and cancelling. Every admin of this workspace can use both, whichever email address paid.",
+      "charge": "Lemon Squeezy applies the change right away. For a higher plan it charges the difference for the rest of the billing period to the payment method on file; for a lower plan it credits the difference. Billing shows the new plan when you come back.",
+      "notActive": "The plan can be changed while the subscription is active. Update the card or resume the subscription with {billing}.",
+      "open": "Open Lemon Squeezy",
+      "stepMenu": "Open the menu with the three dots next to the subscription and choose Update.",
+      "stepSave": "Click Save.",
+      "stepVariant": "Under Variant, select {plan}. Leave Quantity as it is; it follows the number of active members.",
+      "title": "Change to {plan} in Lemon Squeezy",
+      "where": "The plan is changed on Lemon Squeezy's billing page for this workspace. It opens signed in, whichever email address paid. There:"
     },
     "currentPeriodEnd": "Current period ends",
     "currentPlan": "Current plan",

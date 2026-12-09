@@ -6602,8 +6602,15 @@
   },
   "Subscription": {
     "change": {
-      "billingNote": "Upgrade und Downgrade öffnen die Lemon-Squeezy-Seite dieses Abos, auf der du den neuen Tarif wählst und bestätigst; Lemon Squeezy wendet ihn sofort an und berechnet ihn anteilig. „{billing}“ öffnet Karte, Rechnungen und Kündigung. Jeder Admin dieses Workspace kann beides nutzen, egal mit welcher E-Mail-Adresse bezahlt wurde.",
-      "notActive": "Den Tarif kannst du ändern, solange das Abo aktiv ist. Aktualisiere mit „{billing}“ die Karte oder setze das Abo fort."
+      "billingNote": "Upgrade und Downgrade zeigen die Schritte und öffnen die Abrechnungsseite von Lemon Squeezy für dieses Abo, auf der du den Tarif wechselst. „{billing}“ öffnet dieselbe Seite für Karte, Rechnungen und Kündigung. Jeder Admin dieses Workspace kann beides nutzen, egal mit welcher E-Mail-Adresse bezahlt wurde.",
+      "charge": "Lemon Squeezy wendet den Wechsel sofort an. Bei einem höheren Tarif wird die Differenz für den Rest des Abrechnungszeitraums über die hinterlegte Zahlungsmethode berechnet, bei einem niedrigeren gutgeschrieben. Wenn du zurückkommst, zeigt Abrechnung den neuen Tarif.",
+      "notActive": "Den Tarif kannst du ändern, solange das Abo aktiv ist. Aktualisiere mit „{billing}“ die Karte oder setze das Abo fort.",
+      "open": "Lemon Squeezy öffnen",
+      "stepMenu": "Öffne neben dem Abo das Menü mit den drei Punkten und wähle „Update“.",
+      "stepSave": "Klicke auf „Save“.",
+      "stepVariant": "Wähle unter „Variant“ {plan}. Lass „Quantity“ unverändert; die Anzahl richtet sich nach den aktiven Mitgliedern.",
+      "title": "In Lemon Squeezy zu {plan} wechseln",
+      "where": "Den Tarif wechselst du auf der Abrechnungsseite von Lemon Squeezy für diesen Workspace. Sie öffnet sich angemeldet, egal mit welcher E-Mail-Adresse bezahlt wurde. Dort:"
     },
     "currentPeriodEnd": "Ende des aktuellen Abrechnungszeitraums",
     "currentPlan": "Aktueller Tarif",
