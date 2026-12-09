@@ -53,7 +53,7 @@ HTTP supplies method and status semantics, as specified in [RFC 9110](https://ww
 
 The [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) defines `tools/list` for discovering tool names and input schemas, and `tools/call` for invoking a tool. That tells a client how to call a generic record query. It does not reveal which customer-defined list or field is the right one for your workspace.
 
-Customermates separates those questions. `discover_record_types` identifies accessible lists; `get_record_model` supplies their fields, types, relationships and configuration revision. Do not turn a visible label such as “Tasks” into an invented identifier. The [Customermates REST API overview](/features/api) explains the endpoint contract; the [MCP reference](/docs/mcp) describes the tool contract.
+Customermates separates those questions. `discover_record_types` identifies accessible lists; `get_record_model` supplies their fields, types, relationships and configuration revision. Do not turn a visible label such as “Tasks” into an invented identifier. The [Customermates REST API overview](/features/api) explains the endpoint contract; the [MCP reference](/docs/mcp) describes the tool contract, and the [CRM MCP server](/features/claude-crm) page shows what Claude does with it.
 
 The local test recorded `initialize`, `tools/list` and explicit tool calls. No language model selected the tools. The first JSON block is the recorded discovery request; the second shows the SDK arguments for reading the workspace model:
 

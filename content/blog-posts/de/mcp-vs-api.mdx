@@ -53,7 +53,7 @@ Das Model Context Protocol, kurz MCP, standardisiert den Austausch zwischen eine
 
 Die [MCP-Spezifikation für Werkzeuge](https://modelcontextprotocol.io/specification/latest/server/tools) beschreibt `tools/list` zum Abrufen von Werkzeugnamen und Eingabeschemata sowie `tools/call` für den Aufruf. Damit kennt ein Client die Form einer generischen Datensatzabfrage. Welche Ihrer Listen Kunden enthält und welche Felder Pflicht sind, muss er zusätzlich ermitteln.
 
-Bei Customermates liefert `discover_record_types` die zugänglichen Listen. `get_record_model` liefert Felder, Datentypen, Beziehungen und die Konfigurationsrevision. Ein sichtbarer Name wie „Aufgaben“ ersetzt keine ID. Die [REST-API von Customermates](/features/api) und die [MCP-Referenz](/docs/mcp) beschreiben die jeweiligen Verträge.
+Bei Customermates liefert `discover_record_types` die zugänglichen Listen. `get_record_model` liefert Felder, Datentypen, Beziehungen und die Konfigurationsrevision. Ein sichtbarer Name wie „Aufgaben“ ersetzt keine ID. Die [REST-API von Customermates](/features/api) und die [MCP-Referenz](/docs/mcp) beschreiben die jeweiligen Verträge; was Claude damit erledigt, zeigt die Seite zum [CRM-MCP-Server](/features/claude-crm).
 
 Der lokale Test zeichnete `initialize`, `tools/list` und gezielte Werkzeugaufrufe auf. Kein Sprachmodell wählte die Werkzeuge aus. Der erste JSON-Block zeigt die aufgezeichnete Erkennungsanfrage, der zweite die SDK-Argumente zum Lesen des Arbeitsbereichsmodells:
 

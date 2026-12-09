@@ -126,7 +126,7 @@ Before you connect a vendor's server, check three things: whether it is the vend
 
 ## A real business MCP server, end to end
 
-Most explanations stop at a weather tool. Here is what a production server for customer data looks like, using Customermates as the example. All details below come from the public [MCP reference](/docs/mcp).
+Most explanations stop at a weather tool. Here is what a production server for customer data looks like, using Customermates as the example. All details below come from the public [MCP reference](/docs/mcp); what this CRM MCP server does for a sales team is on the [CRM for Claude](/features/claude-crm) page.
 
 **The endpoint.** Customermates runs a remote server at `/api/v1/mcp` on the address you use for the app. One URL covers your whole account, and every tool takes an optional `workspace` argument, so one connection serves all your workspaces. It speaks Streamable HTTP. The endpoint is part of every Cloud plan and of self-hosted installations; when you self-host the Community Edition, it is still a remote server, just on your own infrastructure.
 
