@@ -108,7 +108,7 @@ describe("proxy legacy hub page queries", () => {
   });
 
   it("leaves hub pages without a page query and non-hub pages untouched", async () => {
-    for (const path of ["/en/blog", "/en/blog/page/2", "/en/pricing?page=2", "/en/blog/open-source-crm?page=2"]) {
+    for (const path of ["/en/blog", "/en/blog/page/2", "/en/pricing?page=2", "/en/blog/agentic-crm?page=2"]) {
       const result = await call(path);
       expect(result.status, path).toBe(200);
       expect(result.location, path).toBeNull();
@@ -171,7 +171,7 @@ describe("proxy missing content pages", () => {
 
   it("passes existing content pages and hubs through", async () => {
     for (const path of [
-      "/en/blog/open-source-crm",
+      "/en/blog/agentic-crm",
       "/de/compare/twenty-alternative",
       "/en/features/all",
       "/en/docs/openapi",

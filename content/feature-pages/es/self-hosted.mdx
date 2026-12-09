@@ -34,8 +34,8 @@ acquisition:
     hint: "Quien opera el sistema se encarga de la infraestructura, las actualizaciones, las copias de seguridad y los proveedores conectados."
   relatedHrefs:
     - /docs/self-hosting
-    - /blog/open-source-crm
-    - /features/open-source-crm
+    - /features/cloud-crm
+    - /compare/twenty-alternative
     - /features/unified-inbox
   visual:
     id: acquisition.self-hosted.es
@@ -134,7 +134,7 @@ cta:
 
 Customermates es un **CRM self hosted** que puedes ejecutar como dos servicios de Docker Compose: la aplicación y PostgreSQL 16. Encaja cuando tu equipo quiere operar la infraestructura de su CRM y usar una edición Community con el código fuente disponible. No es la edición autoalojada de todas las funciones de Customermates Cloud.
 
-Un CRM autoalojado funciona en servidores que controlas tú en lugar de en la nube del proveedor: decides dónde viven la aplicación y la base de datos, y te encargas de las actualizaciones, las copias de seguridad y la seguridad. Que el código sea abierto o solo esté disponible es otra cuestión, la de los derechos de licencia, que cubre la [guía de CRM de código abierto](/blog/open-source-crm). Esta página se centra en el lado operativo de Customermates.
+Un CRM autoalojado funciona en servidores que controlas tú en lugar de en la nube del proveedor: decides dónde viven la aplicación y la base de datos, y te encargas de las actualizaciones, las copias de seguridad y la seguridad. Que el código sea abierto o solo esté disponible es otra cuestión, la de los derechos de licencia, que cubre la [guía de CRM de código abierto](/docs/licence). Esta página se centra en el lado operativo de Customermates.
 
 **Dónde encaja el seguimiento.** El autoalojamiento mantiene en tus propios servidores los registros de clientes, las fechas de los siguientes pasos, los paneles y MCP, de modo que tu propio cliente de IA puede leerlos y actualizarlos. No tiene la bandeja de entrada que pone las conversaciones de LinkedIn y email en cada cliente, ni tiene Mate, que redacta las respuestas. Si el motivo por el que quieres el CRM es el seguimiento en borrador de las conversaciones, empieza por Customermates Cloud; el autoalojamiento encaja mejor cuando pesa más el control sobre dónde funcionan los datos.
 
@@ -186,7 +186,7 @@ La [bandeja de entrada unificada del CRM](/features/unified-inbox) es una funci�
 
 El material propio fuera de `ee/` tiene licencia Sustainable Use License: puedes usarlo y modificarlo para los fines internos de tu empresa o para uso personal y no comercial, y solo puedes distribuirlo gratis y sin fines comerciales. No puedes revenderlo ni alojarlo para terceros. Dentro de `ee/`, el material tiene la licencia comercial de `ee/LICENSE.md`. Revisa ambas licencias antes de modificar, redistribuir o usar el software en tu caso.
 
-Esa distinción importa cuando comparas un [CRM de código abierto](/blog/open-source-crm): un repositorio público por sí solo no te dice qué código puedes usar y bajo qué condiciones, y el código fuente disponible no es lo mismo que el código abierto. Si estás valorando otros proyectos que se pueden autoalojar, las comparativas con [EspoCRM](/compare/espocrm-alternative) y [Twenty](/compare/twenty-alternative) muestran en qué se diferencian sus límites de despliegue y de licencia.
+Esa distinción importa cuando comparas un CRM de código abierto: un repositorio público por sí solo no te dice qué código puedes usar y bajo qué condiciones, y el código fuente disponible no es lo mismo que el código abierto. Si estás valorando otros proyectos que se pueden autoalojar, las comparativas con [EspoCRM](/compare/espocrm-alternative) y [Twenty](/compare/twenty-alternative) muestran en qué se diferencian sus límites de despliegue y de licencia.
 
 ## ¿Qué control ofrece un CRM autoalojado?
 
@@ -203,7 +203,7 @@ Los servicios conectados siguen siendo límites de tratamiento aparte. Los prove
 | quieres que clientes de IA externos usen MCP      | quieres las funciones de los planes de la nube y cuentas conectadas gestionadas |
 | te encargarás de las actualizaciones, las copias de seguridad y la recuperación | prefieres una suscripción con operación gestionada |
 
-Si quieres probar Customermates antes de operar tu propio servidor, la página sobre el [CRM en la nube o autoalojado y las alternativas de código abierto](/features/open-source-crm) pone los dos caminos lado a lado, con la prueba gratuita en la nube como arranque más rápido.
+Si quieres probar Customermates antes de operar tu propio servidor, la página sobre el [CRM en la nube o autoalojado y las alternativas de código abierto](/features/cloud-crm) pone los dos caminos lado a lado, con la prueba gratuita en la nube como arranque más rápido.
 
 Los registros se mueven entre instalaciones o desde otro CRM como libros XLSX, un tipo de registro cada vez y dentro de los límites de filas, o mediante la API REST, que también puede subir archivos a los campos de tipo Archivo. Una importación XLSX no incluye archivos adjuntos y no existe una transferencia completa de la cuenta, así que planifica un traslado grande como un proyecto de migración que validas.
 

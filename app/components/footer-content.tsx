@@ -222,12 +222,7 @@ export function FooterContent({ appMode, blogPosts = [], className, featureLinks
               </li>
 
               {blogPosts.map(({ slug, displayName }) => {
-                const label =
-                  slug === "agentic-crm"
-                    ? t("NavigationBar.public.agenticCrm")
-                    : slug === "open-source-crm"
-                      ? t("NavigationBar.public.openSourceCrm")
-                      : displayName;
+                const label = slug === "agentic-crm" ? t("NavigationBar.public.agenticCrm") : displayName;
 
                 return (
                   <li key={slug}>

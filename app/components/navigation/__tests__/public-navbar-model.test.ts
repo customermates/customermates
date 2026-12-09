@@ -187,7 +187,7 @@ describe("resolvePublicNavGroups", () => {
       "/features/contact-management",
       "/features/unified-inbox",
       "/features/integrations",
-      "/features/open-source-crm",
+      "/features/cloud-crm",
       "/features/self-hosted",
       "/features/all",
     ]);

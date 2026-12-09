@@ -369,7 +369,7 @@ describe("internal link targets", () => {
   });
 
   it("prioritizes the approved acquisition pages in their footer columns", () => {
-    expect(FOOTER_PREFERRED_SLUGS["blog-posts"].slice(0, 2)).toEqual(["agentic-crm", "open-source-crm"]);
+    expect(FOOTER_PREFERRED_SLUGS["blog-posts"].slice(0, 2)).toEqual(["agentic-crm", "ai-crm"]);
     expect(FOOTER_PREFERRED_SLUGS["feature-pages"].slice(0, 2)).toEqual(["self-hosted", "unified-inbox"]);
     expect(FOOTER_PREFERRED_SLUGS["for-pages"].slice(0, 2)).toEqual(["professional-services", "agencies"]);
   });

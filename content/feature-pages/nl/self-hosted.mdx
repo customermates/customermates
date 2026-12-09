@@ -34,8 +34,8 @@ acquisition:
     hint: "De beheerder is verantwoordelijk voor infrastructuur, updates, back-ups en gekoppelde aanbieders."
   relatedHrefs:
     - /docs/self-hosting
-    - /blog/open-source-crm
-    - /features/open-source-crm
+    - /features/cloud-crm
+    - /compare/twenty-alternative
     - /features/unified-inbox
   visual:
     id: acquisition.self-hosted.nl
@@ -134,7 +134,7 @@ cta:
 
 Customermates is een **self hosted CRM** dat je als twee Docker Compose-services draait: de applicatie en PostgreSQL 16. Het past bij een team dat de infrastructuur van zijn CRM zelf wil beheren en de gratis Community Edition (source-available, voor intern gebruik) wil gebruiken. Het is niet de self hosted versie van elke functie van Customermates Cloud.
 
-Een self hosted CRM draait op servers die je zelf beheert in plaats van in de cloud van de leverancier. Je CRM zelf hosten betekent dat jij bepaalt waar de applicatie en de database staan, en dat je updates, back-ups en beveiliging op je neemt. Of de code open source is, is een aparte vraag over licentierechten, die de [gids over open-source CRM](/blog/open-source-crm) behandelt. Deze pagina gaat over de praktische kant van Customermates.
+Een self hosted CRM draait op servers die je zelf beheert in plaats van in de cloud van de leverancier. Je CRM zelf hosten betekent dat jij bepaalt waar de applicatie en de database staan, en dat je updates, back-ups en beveiliging op je neemt. Of de code open source is, is een aparte vraag over licentierechten, die de [gids over open-source CRM](/docs/licence) behandelt. Deze pagina gaat over de praktische kant van Customermates.
 
 **Waar follow-up past.** Zelf hosten houdt klantrecords, data van volgende stappen, dashboards en MCP op je eigen servers, zodat je eigen AI-client ze kan lezen en bijwerken. Je krijgt er niet de inbox bij die LinkedIn- en e-mailgesprekken op de klant zet, en ook niet Mate, die de antwoorden voor je opstelt. Is opgestelde follow-up op gesprekken de reden dat je een CRM zoekt, begin dan in Customermates Cloud. Zelf hosten past beter als controle over de plek waar de data draait zwaarder weegt.
 
@@ -198,7 +198,7 @@ De [unified CRM-inbox](/features/unified-inbox) hoort bij de beheerde cloud, van
 
 Materiaal van Customermates zelf buiten `ee/` heeft de Sustainable Use License: je mag het gebruiken en wijzigen voor je eigen bedrijf of voor niet-commercieel en persoonlijk gebruik, en alleen gratis en niet-commercieel verder verspreiden. Binnen `ee/` is het materiaal commercieel gelicentieerd (Customermates Enterprise License). Lees beide licenties voordat je de software aanpast, verspreidt of voor jouw situatie in productie neemt.
 
-Dat onderscheid telt als je een [open-source CRM](/blog/open-source-crm) vergelijkt: een openbare repository vertelt je niet welke code je onder welke voorwaarden mag gebruiken. Weeg je andere projecten die je zelf kunt hosten, dan laten de vergelijkingen met [EspoCRM](/compare/espocrm-alternative) en [Twenty](/compare/twenty-alternative) zien waar hun deployment en licentiegrenzen verschillen.
+Dat onderscheid telt als je een open-source CRM vergelijkt: een openbare repository vertelt je niet welke code je onder welke voorwaarden mag gebruiken. Weeg je andere projecten die je zelf kunt hosten, dan laten de vergelijkingen met [EspoCRM](/compare/espocrm-alternative) en [Twenty](/compare/twenty-alternative) zien waar hun deployment en licentiegrenzen verschillen.
 
 ## Welke controle krijg je door zelf te hosten?
 
@@ -215,7 +215,7 @@ Gekoppelde diensten blijven aparte verwerkingsgrenzen. OAuth-aanbieders, Resend 
 | je externe AI-clients MCP wilt laten gebruiken      | je de rechten van de cloudabonnementen en beheerde accounts wilt    |
 | je updates, back-ups en herstel zelf op je neemt    | je liever een abonnement hebt met beheerde infrastructuur           |
 
-Wil je Customermates proberen voordat je een eigen server draait, dan zet de pagina [open source CRM of source-available: cloud of self hosted](/features/open-source-crm) beide routes naast elkaar, met de gratis cloudproefperiode als snelste start.
+Wil je Customermates proberen voordat je een eigen server draait, dan zet de pagina [open source CRM of source-available: cloud of self hosted](/features/cloud-crm) beide routes naast elkaar, met de gratis cloudproefperiode als snelste start.
 
 Records verhuizen tussen installaties of vanuit een ander CRM als XLSX-werkmappen, per recordtype en binnen de limieten voor het aantal rijen, of via de REST API, waarmee je ook bestanden kunt uploaden naar velden van het type Bestand. Een XLSX-import neemt geen bijlagen mee en een complete accountoverdracht bestaat niet. Behandel een grotere verhuizing dus als een migratieproject dat je valideert.
 

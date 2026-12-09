@@ -30,18 +30,6 @@ type PageDemo = {
 
 const INLINE_PAGE_DEMOS: readonly PageDemo[] = [
   {
-    file: "content/blog-posts/en/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Where Customermates fits",
-    hostedBoundary: true,
-  },
-  {
-    file: "content/blog-posts/de/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Wo Customermates passt",
-    hostedBoundary: true,
-  },
-  {
     file: "content/blog-posts/en/free-crm.mdx",
     path: "/dashboard",
     precedingCopy: "## Where Customermates fits",
@@ -54,21 +42,9 @@ const INLINE_PAGE_DEMOS: readonly PageDemo[] = [
     hostedBoundary: true,
   },
   {
-    file: "content/blog-posts/fr/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Où se situe Customermates",
-    hostedBoundary: true,
-  },
-  {
     file: "content/blog-posts/fr/free-crm.mdx",
     path: "/dashboard",
     precedingCopy: "## Où se place Customermates",
-    hostedBoundary: true,
-  },
-  {
-    file: "content/blog-posts/it/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Dove si colloca Customermates",
     hostedBoundary: true,
   },
   {
@@ -78,21 +54,9 @@ const INLINE_PAGE_DEMOS: readonly PageDemo[] = [
     hostedBoundary: true,
   },
   {
-    file: "content/blog-posts/es/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Dónde encaja Customermates",
-    hostedBoundary: true,
-  },
-  {
     file: "content/blog-posts/es/free-crm.mdx",
     path: "/dashboard",
     precedingCopy: "## Dónde encaja Customermates",
-    hostedBoundary: true,
-  },
-  {
-    file: "content/blog-posts/pt/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Onde o Customermates se encaixa",
     hostedBoundary: true,
   },
   {
@@ -102,21 +66,9 @@ const INLINE_PAGE_DEMOS: readonly PageDemo[] = [
     hostedBoundary: true,
   },
   {
-    file: "content/blog-posts/pl/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Gdzie pasuje Customermates",
-    hostedBoundary: true,
-  },
-  {
     file: "content/blog-posts/pl/free-crm.mdx",
     path: "/dashboard",
     precedingCopy: "## Gdzie pasuje Customermates",
-    hostedBoundary: true,
-  },
-  {
-    file: "content/blog-posts/nl/open-source-crm.mdx",
-    path: "/dashboard",
-    precedingCopy: "## Waar Customermates past",
     hostedBoundary: true,
   },
   {

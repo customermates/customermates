@@ -1,6 +1,6 @@
 ---
-title: "Self-Hosted CRM with Docker and PostgreSQL"
-description: "Run the Customermates CRM application and PostgreSQL on your infrastructure with Docker Compose. Community Edition, MCP, REST and webhooks are included."
+title: "Self-Hosted CRM: Run Customermates or Compare the Options"
+description: "Run Customermates on your own server with Docker and PostgreSQL, or compare self-hosted CRMs by licence. Source-available, free for your own business."
 featureName: Self-Hosted CRM
 
 acquisition:
@@ -8,10 +8,10 @@ acquisition:
   slug: self-hosted
   clusterId: open-source-self-hosted
   role: hub
-  primaryIntent: Self-hosted CRM deployment
+  primaryIntent: Self-hosted CRM deployment, licence and comparison
   metadata:
-    title: "Self-Hosted CRM with Docker and PostgreSQL"
-    description: "Run the Customermates CRM application and PostgreSQL on your infrastructure with Docker Compose. Community Edition, MCP, REST and webhooks are included."
+    title: "Self-Hosted CRM: Run Customermates or Compare the Options"
+    description: "Run Customermates on your own server with Docker and PostgreSQL, or compare self-hosted CRMs by licence. Source-available, free for your own business."
   proof:
     factReferences:
       - product:source-available-community-core
@@ -34,8 +34,8 @@ acquisition:
     hint: "The operator owns infrastructure, updates, backups and connected providers."
   relatedHrefs:
     - /docs/self-hosting
-    - /blog/open-source-crm
-    - /features/open-source-crm
+    - /features/cloud-crm
+    - /compare/twenty-alternative
     - /features/unified-inbox
   visual:
     id: acquisition.self-hosted.en
@@ -88,28 +88,28 @@ sections:
   visual:
     kind: os
   steps:
-    title: "How to evaluate the deployment"
+    title: "How to evaluate a self-hosted CRM"
     items:
-      - title: "Inspect the exact deployment"
-        description: "Read the self-hosting guide and review the current Compose file in the repository."
+      - title: "Read the licence first"
+        description: "Check the licence of the exact code you will run, including any directories under a separate commercial licence."
       - title: "Check the edition boundary"
-        description: "Confirm that the Starter feature set covers the records, views and interfaces your workflow needs."
+        description: "Confirm that the self-hosted feature set covers the records, views and interfaces your workflow needs. For Customermates that is the Starter feature set."
       - title: "Map external services"
         description: "List every email (Resend), OAuth, monitoring, workflow or AI provider you plan to configure and the data each one receives."
       - title: "Design operations"
         description: "Define backups, tested restoration, upgrades, TLS, monitoring and access control for your environment."
       - title: "Test without customer data"
-        description: "Run the complete workflow in a non-production environment before the system handles real records."
+        description: "Run the official deployment of your two or three finalists in a non-production environment before the system handles real records."
   highlights:
     title: "At a glance"
     capture: homepage-configure
     items:
       - title: "Runs on your infrastructure"
         description: "The Customermates application and PostgreSQL 16 run as two services in the tracked Docker Compose deployment."
+      - title: "Source-available licence"
+        description: "Free to self-host for your own business under the Sustainable Use License. You cannot resell it or host it for others."
       - title: "Included product surface"
         description: "Core CRM records, custom fields and views, REST, webhooks and MCP with the Starter feature set."
-      - title: "You operate"
-        description: "Network access, TLS, updates, backups, restore tests, monitoring and every configured external provider."
       - title: "Cloud-only boundary"
         description: "Connected messaging, the unified inbox, connected calendar, hosted Mate and hosted AI credits stay outside self-hosting."
 
@@ -132,16 +132,14 @@ cta:
   hint: "The operator owns infrastructure, updates, backups and connected providers."
 ---
 
-Customermates is a **self-hosted CRM** you can run as two Docker Compose services: the application and PostgreSQL 16. It is a good fit when your team wants to operate its CRM infrastructure and use a source-available Community Edition. It is not the self-hosted edition of every Customermates Cloud feature.
-
-A self-hosted CRM runs on servers you control instead of the vendor's cloud: you decide where the application and database live, and you take on updates, backups and security. Whether the code is open source is a separate question about licence rights: Customermates is source-available under the Sustainable Use License, and the [open-source CRM guide](/blog/open-source-crm) covers the difference. This page covers the operational side for Customermates.
+A **self-hosted CRM** runs on servers you control instead of the vendor's cloud: you decide where the application and database live, and you take on updates, backups and security. Customermates runs as two Docker Compose services, the application and PostgreSQL 16, and is free to self-host for your own business with contacts, deals, custom fields, REST, webhooks and MCP for your own AI client. The self-hosted edition has the Starter feature set: no inbox, no Mate and no AI workspace setup. This page covers what runs, what the licence allows, how other self-hosted CRMs compare and when the managed cloud fits better.
 
 **Where follow-up fits.** Self-hosting keeps client records, next-step dates, dashboards and MCP on your own servers, so your own AI client can read and update them. It does not have the inbox that puts LinkedIn and email conversations on the client, and it does not have Mate, which drafts the replies. If drafted follow-up on conversations is why you want the CRM, start on Customermates Cloud; self-hosting fits better when control over where the data runs matters more.
 
 <ProofRail label="Verified self-hosted CRM facts">
   <ProofItem label="Deployment">Docker Compose</ProofItem>
   <ProofItem label="Database">PostgreSQL 16</ProofItem>
-  <ProofItem label="CRM core">Configurable lists, created in Data model</ProofItem>
+  <ProofItem label="Licence">Sustainable Use License (source-available)</ProofItem>
   <ProofItem label="Interfaces">REST, webhooks and MCP</ProofItem>
   <ProofItem label="Entitlements">Starter baseline</ProofItem>
 </ProofRail>
@@ -150,7 +148,7 @@ A self-hosted CRM runs on servers you control instead of the vendor's cloud: you
 
 The tracked deployment contains:
 
-- the Customermates application image;
+- the Customermates application image, built for `linux/amd64` and `linux/arm64`;
 - a PostgreSQL 16 database;
 - the core records for contacts, organizations, deals, services and tasks, plus any lists you add; and
 - REST, webhooks and [MCP access for external AI clients](/docs/mcp).
@@ -168,49 +166,122 @@ The Compose file does not bundle n8n, an AI model, an email-delivery provider or
 
 ## What is included and excluded?
 
-| Capability                                         | Self-hosted Customermates |
-| -------------------------------------------------- | ------------------------- |
-| Contacts, organizations, deals, services and tasks | Included                  |
-| Custom fields, table and Kanban views              | Included                  |
-| REST API, webhooks and MCP                         | Included                  |
-| Entitlement baseline                               | Starter                   |
-| Hosted Mate assistant and hosted AI credits        | Not included              |
-| Unified inbox and connected messaging accounts     | Not included              |
-| Connected calendars, scheduling and booking pages  | Not included              |
-| Shared connected accounts                          | Not included              |
+| Capability                                         | Self-hosted Customermates           |
+| -------------------------------------------------- | ----------------------------------- |
+| Contacts, organizations, deals, services and tasks | Included                            |
+| Custom fields, table and Kanban views              | Included                            |
+| REST API, webhooks and MCP                         | Included                            |
+| Record import from Excel or CSV, export as XLSX    | Included, one list at a time        |
+| Entitlement baseline                               | Starter                             |
+| Hosted Mate assistant and hosted AI credits        | Not included                        |
+| Unified inbox and connected messaging accounts     | Not included                        |
+| Connected calendars, scheduling and booking pages  | Not included                        |
+| Shared connected accounts                          | Not included                        |
 
 The [unified CRM inbox](/features/unified-inbox) is a managed-cloud feature from Pro upward. Self-hosting remains focused on the CRM's Community Edition and external MCP clients.
 
-## Source-available and commercial code boundaries
+## How to run Customermates self-hosted
 
-First-party material outside `ee/` is licensed under the Sustainable Use License: you may use and modify it for your own internal business purposes or for non-commercial and personal use, and distribute it only free of charge and non-commercially. Material inside `ee/` uses the Customermates Enterprise License. Review `LICENSE.md` and `ee/LICENSE.md` before modifying, redistributing or operating the software for your use case.
+The [self-hosting guide](/docs/self-hosting) walks through it step by step: fetch `docker-compose.yml` and `.env` from the repository with `curl`, fill in the password, secret, `BASE_URL` and email delivery, then run `docker compose up -d`. The image applies pending database migrations on every start.
 
-That distinction matters when comparing an [open-source CRM](/blog/open-source-crm): a public repository alone does not tell you which code you may use under which terms, and Customermates itself is source-available, not open source. If you are weighing other self-hostable projects, the [EspoCRM](/compare/espocrm-alternative) and [Twenty](/compare/twenty-alternative) comparisons show how their deployment and licence boundaries differ.
+A self-hosted instance holds any number of workspaces, counts no seats and bills nothing. In return you own updates, backups, tested restores, TLS and monitoring. A new workspace starts without lists; you create the ones you need under Data model.
+
+## Licence: source-available, free for your own business
+
+Customermates is source-available and self-hostable; it is not open source under an OSI-approved licence, because the Sustainable Use License (fair-code, the model n8n uses too) restricts use. In practice:
+
+- You can read, run and modify the code for your own internal business purposes, or for non-commercial and personal use.
+- You can self-host the free Community Edition, in production too, as long as the cloud-only features stay off.
+- You can distribute the code only free of charge and non-commercially, and you must keep the licence and copyright notices.
+- You cannot resell it, host it as a service for third parties or white-label it. Embedding it in your own product is by agreement, and the Customermates branding stays visible.
+
+First-party code outside `ee/` is under the Sustainable Use License; code in `ee/` uses the Customermates Enterprise License. The exact terms are in [`LICENSE.md`](https://github.com/customermates/customermates/blob/main/LICENSE.md) and [`ee/LICENSE.md`](https://github.com/customermates/customermates/blob/main/ee/LICENSE.md), with a plain-language FAQ in [`LICENSING.md`](https://github.com/customermates/customermates/blob/main/LICENSING.md) and the [licence page in the docs](/docs/licence). Read them before you modify or redistribute the code (licence details checked on 16 November 2026).
+
+## Compare self-hosted CRMs by licence and fit
+
+Searches for the best self-hosted CRM mostly return lists ranked by popularity. A more useful answer sorts the finalists by the licence you get and the team they were built for. Disclosure: Customermates publishes this comparison and is one of the products in it.
+
+### Licences checked in each official repository on 23 November 2026
+
+| Project        | Licence of the self-hosted code                                                      | Self-hosting path                | Built mainly for                                   |
+| -------------- | ------------------------------------------------------------------------------------ | -------------------------------- | -------------------------------------------------- |
+| Customermates  | Sustainable Use License (source-available), `ee/` under a commercial licence        | Docker image plus PostgreSQL 16  | Small teams that follow up on client conversations |
+| SuiteCRM       | AGPLv3                                                                               | Administrator installation guide | Broad sales, marketing and service CRM             |
+| EspoCRM        | AGPLv3                                                                               | Official Docker installation     | Configurable CRM for small and mid-sized teams     |
+| Twenty         | Mostly AGPLv3, files marked Enterprise under a commercial licence, some packages MIT | Docker Compose guide             | Modern, developer-friendly CRM data model          |
+| Odoo Community | LGPLv3                                                                               | Odoo's own installation guides   | CRM as one module of a business suite              |
+| CiviCRM        | AGPLv3                                                                               | Installed into a host CMS        | Nonprofits, members and donors                     |
+
+Read the table as a filter, not a ranking. Every project in it except Customermates uses a licence approved by the [Open Source Initiative](https://opensource.org/osd), so if the licence must be OSI-approved, Customermates drops out. If you need a focused CRM with MCP for your own AI client and can accept a source-available licence, it belongs on the list. The official sources are the [SuiteCRM licensing page](https://docs.suitecrm.com/admin/licensing/), the [EspoCRM repository](https://github.com/espocrm/espocrm), the [Twenty licence](https://github.com/twentyhq/twenty/blob/main/LICENSE) and the [Customermates Compose file](https://github.com/customermates/customermates/blob/main/docker-compose.yml). Side-by-side comparisons cover [SuiteCRM](/compare/suitecrm-alternative), [EspoCRM](/compare/espocrm-alternative), [Twenty](/compare/twenty-alternative) and [Odoo](/compare/odoo).
+
+### What to check before you shortlist
+
+| Criterion        | What to verify                                                                                 |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| Licence boundary | Which code is under which licence, and which obligations apply when you modify or host it?     |
+| Deployment       | Is there a maintained, documented path for the exact edition you need?                         |
+| Operations       | Who owns upgrades, backups, restoration, monitoring, TLS and incident response?                |
+| CRM model        | Does it cover the contacts, organizations, opportunities, services and tasks you actually use? |
+| Interfaces       | Are REST, webhooks or an MCP server available for your workflow?                               |
+| Edition gap      | Which cloud or enterprise capabilities disappear when self-hosting?                            |
+| Migration        | Is there a real import and export path, or must you design one through APIs or the database?   |
+
+A public repository alone does not tell you which code you may use under which terms. Treat any capability that is absent from current official documentation, or from a workflow you have tested yourself, as unknown rather than included.
+
+## Self-hosted CRM with MCP
+
+MCP, the Model Context Protocol, is the open standard that AI clients such as Claude, ChatGPT and Cursor use to call tools in other software. A self-hosted CRM with an MCP server lets your own AI client read and change records on your own server, within the permissions of the account it signs in with, while the model provider stays your choice and your contract.
+
+Self-hosted Customermates includes its MCP server with [[derived.mcp.tools.total]] tools next to REST and webhooks, so the Community Edition works with your own AI client without hosted credits; the [Claude CRM guide](/blog/claude-crm) shows one setup. For the other projects in the table above, check their current documentation for an MCP server or an API your client can call; this page lists none it has not verified.
 
 ## What control does self-hosting provide?
 
-You choose where the application and PostgreSQL run and how you configure network access, backups, retention and updates. That is meaningful infrastructure control, but it is not an automatic compliance, security or air-gap guarantee.
+You choose where the application and PostgreSQL run and how you configure network access, backups, retention and updates. That is meaningful infrastructure control, but it is not an automatic compliance, security or air-gap guarantee. Your team decides who owns:
+
+- application and database updates;
+- backups and tested restoration;
+- network controls, TLS and secrets;
+- monitoring and incident response; and
+- every connected provider and its data flow.
 
 Connected services remain separate processing boundaries. OAuth providers, Resend for email, monitoring, workflow tools and external AI providers receive whatever your configuration sends to them. Error diagnostics remain on your server; operator notifications use the recipient and email provider you configure. This is not a blanket no-telemetry promise.
 
 ## Self-hosted or managed cloud?
 
-| Choose self-hosting when…                   | Choose managed cloud when…                                      |
-| ------------------------------------------- | --------------------------------------------------------------- |
-| your team can operate Docker and PostgreSQL | you want Customermates to operate the application and database  |
-| the Starter feature boundary fits           | you need the unified inbox or connected calendar view           |
-| you want external AI clients to use MCP     | you want cloud plan entitlements and managed connected accounts |
-| you will own updates, backups and recovery  | you prefer a subscription with managed operations               |
+| Question                               | Managed cloud                                                       | Self-hosted                                                 |
+| -------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Who runs the application and database? | Customermates                                                       | Your team, with Docker Compose and PostgreSQL 16            |
+| How do I start?                        | Sign up, try Pro for [[commercial.trial.days]] days, no credit card | Download two files and run `docker compose up -d`           |
+| What does it cost?                     | From [[commercial.price.starter.monthly]] per user per month        | No billing; you carry infrastructure and operating effort   |
+| Feature set                            | By plan                                                             | Starter                                                     |
+| Inbox and connected calendars          | On eligible plans from Pro                                          | Not included                                                |
+| AI                                     | Mate, the built-in assistant, and external MCP clients              | External MCP clients with your own AI provider              |
+| Setup                                  | The AI setup drafts the workspace                                   | A new workspace starts without lists                        |
+| Updates and backups                    | Customermates                                                       | Your team                                                   |
 
-If you want to try Customermates before running your own server, the page on whether Customermates is an [open source CRM, in the cloud or self-hosted](/features/open-source-crm) sets both routes side by side, with the free cloud trial as the fastest start.
+The cloud fits when you want to work with real customers today and do not want to run servers. Its primary production database is configured in AWS Frankfurt; region, providers and safeguards are on the [cloud CRM](/features/cloud-crm) page. Self-hosting fits when your team can run Docker and PostgreSQL and the Starter feature set is enough.
 
-Records move between installations or from another CRM as XLSX workbooks, one record type at a time and within row limits, or through the REST API, which can also upload files to File fields. An XLSX import carries no attachments and there is no complete account transfer, so plan a larger move as a migration project you validate.
+<AcquisitionCallout title="Switching is possible, but not one click" variant="boundary">
+  Records move between cloud and self-hosting, or from another CRM, as XLSX
+  workbooks, one list at a time and within row limits, or through the REST API,
+  which can also upload files to File fields. An XLSX import carries no
+  attachments, there is no whole-account transfer, and a purchased cloud plan
+  unlocks nothing in a self-hosted installation.
+</AcquisitionCallout>
+
+## What Customermates is not built for
+
+Customermates is a focused CRM, not a business suite. There are no quotes or invoices, no sequences or mass email, no telephony or SMS, no native mobile apps and no compliance certification, in the cloud or self-hosted. If you need ERP, accounting or marketing automation in the same system, a larger suite such as Odoo Community fits better.
 
 ## Frequently asked questions
 
 <Faq>
-<FaqItem question="Is Customermates fully open source?">
-No. Customermates is source-available under the Sustainable Use License (fair-code), not open source in the OSI sense. First-party material outside `ee/` uses that licence; material inside `ee/` uses the Customermates Enterprise License. Review both licence files for the exact boundary.
+<FaqItem question="Which self-hosted CRMs use an OSI-approved licence?">
+SuiteCRM, EspoCRM and CiviCRM use the AGPLv3, Odoo Community uses the LGPLv3, and Twenty is mostly AGPLv3 with files marked Enterprise under a commercial licence (repositories checked on 23 November 2026). Customermates can be self-hosted too, but under the source-available Sustainable Use License, which the OSI does not approve.
+</FaqItem>
+
+<FaqItem question="Is self-hosted Customermates free?">
+Yes, for your own business: the Community Edition has no licence fee and bills nothing. You pay for the server, the providers you connect and the time to run it. The managed cloud costs from [[commercial.price.starter.monthly]] per user per month, billed monthly, and the inbox and Mate start on Pro. The [pricing page](/pricing) compares the plans.
 </FaqItem>
 
 <FaqItem question="Does self-hosting include the unified inbox?">
@@ -221,9 +292,12 @@ No. Customermates is source-available under the Sustainable Use License (fair-co
 
 <FaqItem question="Can I use AI with the self-hosted CRM?">
   Yes, through [MCP](/docs/mcp) and an external AI client and provider that you
-  select and fund, for example Claude as described in the [Claude CRM
-  guide](/blog/claude-crm). The cloud-only Mate assistant and hosted AI credits
-  are not part of self-hosting.
+  select and fund, for example Claude. The cloud-only Mate assistant, hosted AI
+  credits and the AI workspace setup are not part of self-hosting.
+</FaqItem>
+
+<FaqItem question="Can I use it for my clients, resell it or host it for others?">
+An agency can use Customermates as its own CRM for its own clients, and consulting, setup, workshops and training for clients are allowed. Deploying an instance for a client and charging for it needs an enterprise licence. Hosting it for third parties, reselling it and white-labelling are not allowed under the Community Edition.
 </FaqItem>
 
 <FaqItem question="Does self-hosting make the CRM GDPR compliant?">
@@ -235,5 +309,9 @@ No. Customermates is source-available under the Sustainable Use License (fair-co
 
 <FaqItem question="What does the official Docker Compose stack contain?">
 It contains the Customermates application and PostgreSQL 16. Email goes out through Resend with your own API key. n8n, AI models, identity providers and monitoring services are separate when you choose to connect them.
+</FaqItem>
+
+<FaqItem question="Can I move from the cloud to self-hosted later?">
+Yes. Records move as XLSX workbooks, one list at a time. For attachments or larger data sets, plan a migration through the REST API. There is no whole-account transfer.
 </FaqItem>
 </Faq>

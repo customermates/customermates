@@ -25,7 +25,6 @@ const EXPLICIT_BLOG_CLUSTERS = [
   "crm-and-erp",
   "crm-erp-integration",
   "free-crm",
-  "open-source-crm",
 ] as const;
 
 const COLLECTIONS = {

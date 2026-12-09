@@ -27,7 +27,7 @@ import { FeatureSteps, LandingHighlights, LandingUseCases, LandingVisual } from 
 import { SolutionLanding } from "../../components/solution-landing";
 
 const DEFAULT_SECTIONS: FeatureSections = { visual: { kind: "film" } };
-const SOURCE_BADGE_SLUGS = new Set(["open-source-crm", "self-hosted"]);
+const SOURCE_BADGE_SLUGS = new Set(["self-hosted"]);
 
 interface Props {
   params: Promise<{

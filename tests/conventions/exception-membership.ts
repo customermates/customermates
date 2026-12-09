@@ -131,8 +131,6 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:NavigationBar.public.linkedinCrm":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:NavigationBar.public.openSourceCrm":
-    "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:NavigationBar.public.providerSlack":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:NavigationBar.public.whatsappCrm":
