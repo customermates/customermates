@@ -98,7 +98,7 @@ Shared routing, layouts, i18n, dependencies, API definitions and all unknown pat
 - A new push to a pull request cancels its superseded runs.
 - `repository-policy` validates the branch name, title, description and commit headers; it runs from the policy repository.
 - `docker-publish.yml` builds the self-hosted `Dockerfile` (amd64 and arm64) on `main` pushes, `v*` tags and manual dispatch, and on pull requests that change `Dockerfile`, `.dockerignore`, the workflow or `yarn.lock` (built, not pushed). `runner-publish.yml` does the same for `packages/runner`.
-- `demo-reseed.yml` builds `main` into the Demo environment every Monday night (a merge does not deploy Demo); run it by hand for an extra rebuild. `preview-deploy.yml`, `preview-domain.yml` and `production-deploy-check.yml` are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
+- `demo-reseed.yml` builds `main` into the Demo environment nightly (a merge does not deploy Demo); run it by hand for an extra rebuild. `preview-deploy.yml`, `preview-domain.yml` and `production-deploy-check.yml` are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
 - Vitest discovers `**/__tests__/**/*.test.ts(x)` and `tests/conventions/*.test.ts`.
 - `yarn test:e2e` runs Playwright directly against one server for manual debugging. For verification use the matrix or the verify tiers.
 

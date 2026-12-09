@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Builds the current main commit into the Demo environment. Its build resets the demo database and seeds it again
-# (scripts/vercel-build.sh), so the demo's dated records start from the current week every Monday. Merges to main no
-# longer build the demo: the Demo environment's branch matcher names a branch nobody pushes, so this weekly or manual
+# (scripts/vercel-build.sh), so the demo's dated records start from the current week every day. Merges to main no
+# longer build the demo: the Demo environment's branch matcher names a branch nobody pushes, so this nightly or manual
 # run is its only build. Vercel runs vercel.json crons for Production deployments only, so the schedule lives in GitHub
 # Actions (.github/workflows/demo-reseed.yml).
 
