@@ -28,14 +28,7 @@ const ProviderSubscriptionSchema = z.looseObject({
     trial_ends_at: z.string().nullish(),
     variant_id: z.number().nullish(),
     first_subscription_item: z.looseObject({ quantity: z.number().nullish() }).nullish(),
-    user_email: z.string().nullish(),
-    urls: z
-      .looseObject({
-        customer_portal: z.string().nullish(),
-        customer_portal_update_subscription: z.string().nullish(),
-        update_payment_method: z.string().nullish(),
-      })
-      .nullish(),
+    urls: z.looseObject({ customer_portal: z.string().nullish() }).nullish(),
   }),
 });
 
@@ -117,6 +110,12 @@ export class SubscriptionService {
     if (result.error) throw new Error(result.error.message || "Failed to get subscription");
 
     return z.looseObject({ data: ProviderSubscriptionSchema }).parse(result.data);
+  }
+
+  async getBillingPortalUrlOrThrowUnscoped(subscriptionId: string): Promise<string | null> {
+    const { urls } = (await this.getSubscriptionOrThrowUnscoped(subscriptionId)).data.attributes;
+
+    return urls?.customer_portal || null;
   }
 
   async listStoreSubscriptionsByEmailOrThrowUnscoped(email: string): Promise<LemonSqueezySubscription[]> {

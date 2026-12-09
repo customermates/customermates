@@ -8,7 +8,7 @@ import type { PurchasablePlanId } from "@/core/commercial/plan-catalog";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Action, Resource, SubscriptionStatus, SubscriptionPlan } from "@/generated/prisma";
 
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -26,6 +26,7 @@ import { PlanUsageCard } from "@/app/components/upsell/plan-usage-card";
 import { StorageUpsellNote } from "@/app/components/upsell/storage-upsell-note";
 import { FREE_PLAN_ID, isPurchasablePlanId } from "@/core/commercial/plan-catalog";
 import { PlanPicker } from "./plan-picker";
+import { PlanChangeDialog } from "./plan-change-dialog";
 
 type Props = {
   initialSubscription: SubscriptionDto | null;
@@ -55,6 +56,7 @@ export const SubscriptionPanel = observer((props: Props) => {
   const t = useTranslations();
   const { subscriptionStore, loadingOverlayStore, userStore } = useRootStore();
   const intlStore = useHydratedIntlStore();
+  const [planChangeTarget, setPlanChangeTarget] = useState<string | null>(null);
 
   useLayoutEffect(() => subscriptionStore.setSubscription(initialSubscription), [initialSubscription]);
 
@@ -183,12 +185,18 @@ export const SubscriptionPanel = observer((props: Props) => {
                 focusPlan={focusPlan}
                 isLoading={loadingOverlayStore.isLoading}
                 recommendedPlan={recommendedPlan}
-                onSelect={() => runUserAction(() => subscriptionStore.handleChangePlan())}
+                onSelect={(_, planName) => setPlanChangeTarget(planName)}
               />
 
               <p className="text-xs text-muted-foreground">
                 {t("Subscription.change.billingNote", { billing: t("Subscription.manageWithLemonSqueezy") })}
               </p>
+
+              <PlanChangeDialog
+                plan={planChangeTarget}
+                onCancel={() => setPlanChangeTarget(null)}
+                onOpen={() => subscriptionStore.handleManageBilling()}
+              />
             </div>
           )}
 

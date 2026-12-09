@@ -6601,15 +6601,16 @@
     }
   },
   "Subscription": {
-    "cardOnly": {
-      "description": "Lemon Squeezy pokazuje faktury i anulowanie tylko osobie, która płaci za tę subskrypcję ({payer}). Tutaj możesz zaktualizować zapisaną kartę. Plan zmienisz za pomocą kart planów na tej stronie.",
-      "descriptionUnknownPayer": "Lemon Squeezy pokazuje faktury i anulowanie tylko osobie, która płaci za tę subskrypcję. Tutaj możesz zaktualizować zapisaną kartę. Plan zmienisz za pomocą kart planów na tej stronie.",
-      "open": "Otwórz stronę karty",
-      "title": "Tylko dane karty"
-    },
     "change": {
-      "billingNote": "Przyciski Ulepsz i Obniż otwierają Lemon Squeezy, gdzie osoba, która płaci, potwierdza nowy plan; Lemon Squeezy stosuje go od razu i nalicza proporcjonalnie. Za pomocą {billing} osoba, która płaci, zarządza kartą, fakturami i anulowaniem; pozostali administratorzy mogą tam zaktualizować kartę.",
-      "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Osoba, która płaci, może zaktualizować kartę lub wznowić subskrypcję za pomocą {billing}."
+      "billingNote": "Przyciski Ulepsz i Obniż pokazują kroki i otwierają stronę rozliczeń Lemon Squeezy dla tej subskrypcji, na której zmieniasz plan. Za pomocą {billing} przejdziesz na tę samą stronę, gdzie zarządzasz kartą, fakturami i anulowaniem. Każdy administrator tej przestrzeni roboczej może korzystać z obu, niezależnie od tego, jaki adres e-mail został użyty do płatności.",
+      "charge": "Lemon Squeezy stosuje zmianę od razu. Przy wyższym planie obciąża zapisaną metodę płatności różnicą za pozostałą część okresu rozliczeniowego, przy niższym planie zalicza różnicę na Twoją korzyść. Rozliczenia pokazują nowy plan po powrocie.",
+      "notActive": "Plan można zmienić, gdy subskrypcja jest aktywna. Kartę zaktualizujesz lub subskrypcję wznowisz za pomocą {billing}.",
+      "open": "Otwórz Lemon Squeezy",
+      "stepMenu": "Obok subskrypcji otwórz menu z trzema kropkami i wybierz „Update”. Jeśli na liście jest kilka subskrypcji, wybierz tę, której plan i data odnowienia zgadzają się z tą stroną.",
+      "stepSave": "Kliknij „Save”.",
+      "stepVariant": "W polu „Variant” wybierz {plan}. Pozostaw „Quantity” bez zmian; wartość wynika z liczby aktywnych członków.",
+      "title": "Zmiana na {plan} w Lemon Squeezy",
+      "where": "Plan zmienisz na stronie rozliczeń Lemon Squeezy. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Na tej stronie wykonasz trzy kroki."
     },
     "currentPeriodEnd": "Bieżący okres kończy się",
     "currentPlan": "Aktualny plan",
@@ -6630,11 +6631,6 @@
     "fileStorageUsage": "{used} z {limit}",
     "managedExternallyNote": "Ta przestrzeń robocza korzysta z planu Enterprise rozliczanego fakturą. Skontaktuj się ze swoim opiekunem konta, aby wprowadzić zmiany.",
     "manageWithLemonSqueezy": "Zarządzaj w Lemon Squeezy",
-    "payerOnly": {
-      "description": "Plan w Lemon Squeezy może zmienić tylko osoba, która płaci za tę subskrypcję ({payer}). Poproś ją, aby otworzyła Rozliczenia i wybrała tam Ulepsz lub Obniż.",
-      "descriptionUnknownPayer": "Plan w Lemon Squeezy może zmienić tylko osoba, która płaci za tę subskrypcję. Poproś ją, aby otworzyła Rozliczenia i wybrała tam Ulepsz lub Obniż.",
-      "title": "Poproś osobę, która płaci"
-    },
     "picker": {
       "bestForFollowUp": "Najlepszy do follow-upów",
       "choose": "Wybierz {plan}",

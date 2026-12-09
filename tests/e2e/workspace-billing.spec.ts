@@ -323,12 +323,8 @@ test("paying Business for an extra workspace activates only it in the real event
     const coAdminPages = await stubCheckoutPage(coAdmin.page);
     await coAdmin.page.goto(appPath(steuernSlug, "/settings/billing"));
     await clickHydrated(coAdmin.page.locator("#settings-billing-manage"));
-    const cardOnly = coAdmin.page.getByRole("alertdialog", { name: englishMessages.Subscription.cardOnly.title });
-    await expect(cardOnly).toContainText("only to the person who pays");
-    expect(coAdminPages).toEqual([]);
-    await cardOnly.getByRole("button", { name: englishMessages.Subscription.cardOnly.open }).click();
-    await expect(coAdmin.page).toHaveURL(paid.attributes.urls.update_payment_method);
-    expect(coAdminPages).toEqual([paid.attributes.urls.update_payment_method]);
+    await expect(coAdmin.page).toHaveURL(paid.attributes.urls.customer_portal);
+    expect(coAdminPages).toEqual([paid.attributes.urls.customer_portal]);
     expect(coAdmin.errors).toEqual([]);
   } finally {
     await coAdmin.close();
@@ -530,7 +526,7 @@ test("each paid workspace bills its own seats when members are approved or deact
   expect(errors).toEqual([]);
 });
 
-test("a paying administrator changes the plan on Lemon Squeezy's page from the plan cards; another administrator is told whom to ask", async ({
+test("an administrator who paid under another address is shown the steps and reaches Lemon Squeezy's billing page from the plan cards, and so does a second administrator", async ({
   page,
   browser,
   request,
@@ -539,8 +535,10 @@ test("a paying administrator changes the plan on Lemon Squeezy's page from the p
 }, testInfo) => {
   test.setTimeout(240_000);
   const errors = collectPageErrors(page);
-  const payerEmail = await loginEmailOf(database, workspace.authUserId);
+  const payerEmail = `accounts-${randomUUID()}@payer.example.test`;
+  expect(await loginEmailOf(database, workspace.authUserId)).not.toBe(payerEmail);
   const paid = startProviderSubscription(workspace.companyId, "starter", 1, { name: "Paying Admin", email: payerEmail });
+  expect(paid.attributes.user_email).toBe(payerEmail);
   await deliverSubscriptionWebhook(request, "subscription_created", paid);
   await expectBilling(page, workspace.slug, "Starter", "Active", 1);
 
@@ -553,8 +551,18 @@ test("a paying administrator changes the plan on Lemon Squeezy's page from the p
 
   const visited = await stubCheckoutPage(page);
   await clickHydrated(change.locator('[data-plan="pro"] button[data-direction="upgrade"]'));
-  await expect(page).toHaveURL(paid.attributes.urls.customer_portal_update_subscription);
-  expect(visited).toEqual([paid.attributes.urls.customer_portal_update_subscription]);
+  const steps = page.getByRole("alertdialog", {
+    name: englishMessages.Subscription.change.title.replace("{plan}", "Pro"),
+  });
+  await expect(steps.getByRole("listitem")).toHaveText([
+    englishMessages.Subscription.change.stepMenu,
+    englishMessages.Subscription.change.stepVariant.replace("{plan}", "Pro"),
+    englishMessages.Subscription.change.stepSave,
+  ]);
+  expect(visited).toEqual([]);
+  await steps.getByRole("button", { name: englishMessages.Subscription.change.open }).click();
+  await expect(page).toHaveURL(paid.attributes.urls.customer_portal);
+  expect(visited).toEqual([paid.attributes.urls.customer_portal]);
 
   await deliverSubscriptionWebhook(request, "subscription_updated", changeProviderSubscription(paid.id, { plan: "pro" }));
   await expectBilling(page, workspace.slug, "Pro", "Active", 1);
@@ -572,11 +580,18 @@ test("a paying administrator changes the plan on Lemon Squeezy's page from the p
     await clickHydrated(
       coAdmin.page.locator('#settings-billing-plan-change [data-plan="starter"] button[data-direction="downgrade"]'),
     );
-    const ask = coAdmin.page.getByRole("alertdialog", { name: englishMessages.Subscription.payerOnly.title });
-    await expect(ask).toContainText(`${payerEmail[0].toLowerCase()}•••${payerEmail.slice(payerEmail.indexOf("@")).toLowerCase()}`);
-    await ask.getByRole("button", { name: englishMessages.Common.actions.close }).click();
-    await expect(ask).toHaveCount(0);
+    const coAdminSteps = coAdmin.page.getByRole("alertdialog", {
+      name: englishMessages.Subscription.change.title.replace("{plan}", "Starter"),
+    });
+    await coAdminSteps.getByRole("button", { name: englishMessages.Common.actions.cancel }).click();
+    await expect(coAdminSteps).toHaveCount(0);
     expect(coAdminPages).toEqual([]);
+    await clickHydrated(
+      coAdmin.page.locator('#settings-billing-plan-change [data-plan="starter"] button[data-direction="downgrade"]'),
+    );
+    await coAdminSteps.getByRole("button", { name: englishMessages.Subscription.change.open }).click();
+    await expect(coAdmin.page).toHaveURL(paid.attributes.urls.customer_portal);
+    expect(coAdminPages).toEqual([paid.attributes.urls.customer_portal]);
     expect(coAdmin.errors).toEqual([]);
   } finally {
     await coAdmin.close();

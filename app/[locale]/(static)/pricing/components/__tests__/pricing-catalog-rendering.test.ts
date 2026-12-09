@@ -217,10 +217,10 @@ describe("catalog-backed pricing rendering", () => {
     ]);
 
     actions[2]?.onClick();
-    expect(onSelect).toHaveBeenCalledWith({
-      plan: "business",
-      cadence: "monthly",
-    });
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith(
+      { plan: "business", cadence: "monthly" },
+      "Subscription.planNames.business",
+    );
   });
 
   it("features the Pro trial plan with the follow-up outcome from the pricing page", () => {
