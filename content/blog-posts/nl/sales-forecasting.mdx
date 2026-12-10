@@ -1,6 +1,6 @@
 ---
 title: "Verkoopprognose maken: methoden, formules en voorbeeld"
-description: "Een verkoopprognose schat de omzet die je team in een periode wint. Gewogen pipeline, winstpercentage en run rate in één rekenvoorbeeld, plus de CRM-velden."
+description: "Een verkoopprognose schat de omzet die je team in een periode wint. Gewogen pipeline, winrate en run rate in één rekenvoorbeeld, plus de CRM-velden."
 
 relatedHrefs:
   - /blog/sales-pipeline
@@ -28,12 +28,12 @@ blogPost:
 
 Een verkoopprognose, ook wel omzetprognose of sales forecast genoemd, is een schatting van hoeveel omzet je team in een toekomstige periode wint, meestal de komende maand of het komende kwartaal, op basis van de deals in je pipeline en je eigen resultaten tot nu toe. Voor een klein B2B-team is de praktische methode een gewogen pipeline: vermenigvuldig het bedrag van elke open deal met de winkans van zijn fase, tel de deals op die in de periode naar verwachting sluiten, en tel daar op wat je al hebt gewonnen.
 
-Deze gids rekent dat uit op acht voorbeelddeals, vergelijkt het resultaat naast een methode op basis van winstpercentage en een methode op basis van run rate, en noemt de velden die een dealrecord nodig heeft, zodat je de prognose in elke spreadsheet kunt nabouwen. Customermates publiceert deze gids; het deel over prognoses in Customermates is als het onze gemarkeerd en zegt eerlijk wat het product niet doet.
+Deze gids rekent dat uit op acht voorbeelddeals, vergelijkt het resultaat naast een methode op basis van winrate en een methode op basis van run rate, en noemt de velden die een dealrecord nodig heeft, zodat je de prognose in elke spreadsheet kunt nabouwen. Customermates publiceert deze gids; het deel over prognoses in Customermates is als het onze gemarkeerd en zegt eerlijk wat het product niet doet.
 
 <ArticleSummary title="In het kort">
   <SummaryItem label="Definitie">Een sales forecast is je beste schatting van de omzet die je in een periode wint. Een target is wat je wilt winnen. Het zijn verschillende getallen.</SummaryItem>
   <SummaryItem label="Kernformule">Gewogen waarde = dealbedrag × faseskans. Prognose = tot nu toe gewonnen + gewogen waarde van de open deals waarvan de verwachte sluitingsdatum in de periode valt.</SummaryItem>
-  <SummaryItem label="Vertrouw nooit op één methode">Bereken de gewogen pipeline, een cijfer op basis van winstpercentage en een cijfer op basis van run rate, publiceer dan een bandbreedte en leg elk verschil ertussen uit.</SummaryItem>
+  <SummaryItem label="Vertrouw nooit op één methode">Bereken de gewogen pipeline, een cijfer op basis van winrate en een cijfer op basis van run rate, publiceer dan een bandbreedte en leg elk verschil ertussen uit.</SummaryItem>
   <SummaryItem label="Velden die elke deal nodig heeft">Bedrag, fase, verwachte sluitingsdatum, eigenaar en, zodra een deal is gesloten, de datum waarop hij is gewonnen of verloren.</SummaryItem>
 </ArticleSummary>
 
@@ -78,7 +78,7 @@ Er bestaat geen standaardlijst van zeven. Het hierboven genoemde leerboek noemt 
   <Step title="Maak de pipeline schoon">Zet elke deal in de fase die hij echt heeft bereikt en sluit deals af die al weken niemand heeft aangeraakt. Vastgelopen deals blazen een prognose ongemerkt op.</Step>
   <Step title="Controleer vier gegevens bij elke open deal">Bedrag, fase, verwachte sluitingsdatum en eigenaar. Een deal waarbij er een ontbreekt, blijft buiten de prognose en komt op een lijst om te herstellen, in plaats van te worden geraden.</Step>
   <Step title="Stel faseskansen vast op basis van je historie">Gebruik je eigen gewonnen en verloren deals. Heb je er nog niet genoeg, begin dan met plaatsvervangers en benoem ze als aannames.</Step>
-  <Step title="Bereken op twee manieren">De gewogen pipeline voor de deals die in de periode vervallen, en een controle op basis van winstpercentage of run rate.</Step>
+  <Step title="Bereken op twee manieren">De gewogen pipeline voor de deals die in de periode vervallen, en een controle op basis van winrate of run rate.</Step>
   <Step title="Publiceer een bandbreedte, geen punt">Geef een ondergrens, een verwachte waarde en een best case, en noem de twee of drie grootste deals die de uitkomst bepalen.</Step>
   <Step title="Vergelijk met het werkelijke resultaat">Leg aan het einde van de periode vast hoe ver de prognose ernaast zat en pas de kansen aan.</Step>
 </Steps>
@@ -130,16 +130,16 @@ Er is geen beste model, alleen het model dat past bij de gegevens die je hebt. D
 |---|---|---|---|
 | Commit (ondergrens) | Tot nu toe gewonnen + deals in de laatste open fase tegen het volle bedrag. Dit is onze eigen definitie, geen standaard | Een fase die betekent dat de koper aan het beslissen is | Negeert alles wat eerder in de pipeline zit |
 | Gewogen pipeline | Tot nu toe gewonnen + bedrag × faseskans, voor deals die in de periode vervallen | Faseskansen en verwachte sluitingsdata | Kansen zijn gissingen tot ze zijn gekalibreerd; een paar grote deals domineren |
-| Winstpercentage × pipeline | Tot nu toe gewonnen + open bedrag dat in de periode vervalt × winstpercentage naar waarde | Ongeveer een jaar aan gewonnen en verloren deals | Behandelt een deal na het eerste gesprek en een deal in onderhandeling gelijk |
+| Winrate × pipeline | Tot nu toe gewonnen + open bedrag dat in de periode vervalt × winrate naar waarde | Ongeveer een jaar aan gewonnen en verloren deals | Behandelt een deal na het eerste gesprek en een deal in onderhandeling gelijk |
 | Historische run rate | Gemiddelde gewonnen waarde van de laatste vier perioden | Vier of meer vergelijkbare perioden | Blind voor de huidige pipeline en voor groei |
 | Statistische modellen (tijdreeksen, regressie) | Door software aangepast aan eerdere resultaten | Veel perioden met een stabiele historie | De meeste kleine teams sluiten te weinig deals om er een aan te passen |
 
-Om de eerste vier op het voorbeeld te vergelijken, voeg je nog twee verzonnen feiten toe. In de afgelopen twaalf maanden won het team 360.000 en verloor het 540.000 naar waarde, een winstpercentage van 360.000 ÷ (360.000 + 540.000) = 40%. In de laatste vier kwartalen won het 78.000, 88.000, 99.000 en 95.000.
+Om de eerste vier op het voorbeeld te vergelijken, voeg je nog twee verzonnen feiten toe. In de afgelopen twaalf maanden won het team 360.000 en verloor het 540.000 naar waarde, een winrate van 360.000 ÷ (360.000 + 540.000) = 40%. In de laatste vier kwartalen won het 78.000, 88.000, 99.000 en 95.000.
 
 | Methode | Berekening | Prognose Q4 | Ten opzichte van het target van 110.000 |
 |---|---|---|---|
 | Commit (ondergrens) | 38.000 + 24.000 + 6.000 | 68.000 | 42.000 te weinig |
-| Winstpercentage × pipeline | 38.000 + 40% × 99.000 | 77.600 | 32.400 te weinig |
+| Winrate × pipeline | 38.000 + 40% × 99.000 | 77.600 | 32.400 te weinig |
 | Historische run rate | (78.000 + 88.000 + 99.000 + 95.000) ÷ 4 | 90.000 | 20.000 te weinig |
 | Gewogen pipeline | 38.000 + 56.400 | 94.400 | 15.600 te weinig |
 | Best case | 38.000 + 99.000 | 137.000 | 27.000 erboven |
@@ -147,10 +147,10 @@ Om de eerste vier op het voorbeeld te vergelijken, voeg je nog twee verzonnen fe
 Drie dingen om eruit af te lezen:
 
 1. **Het gat is echt.** Elk verwacht cijfer ligt onder het target. Als één methode 115.000 zei en de andere 80.000 tot 94.000, zou je die ene methode wantrouwen en niet vieren.
-2. **De methoden verschillen met een reden.** Het vlakke winstpercentage van 40% is een mix over alle deals vanaf het eerste contact, terwijl de open deals hier vooral in een late fase zitten. Het gewogen cijfer impliceert dat 57% van het open bedrag wordt gewonnen (56.400 ÷ 99.000). Of de deals zijn ongewoon ver gevorderd, of de faseskansen zijn te gul. Alleen de vergelijking met echte resultaten, hieronder, vertelt je welke.
+2. **De methoden verschillen met een reden.** De vlakke winrate van 40% is een mix over alle deals vanaf het eerste contact, terwijl de open deals hier vooral in een late fase zitten. Het gewogen cijfer impliceert dat 57% van het open bedrag wordt gewonnen (56.400 ÷ 99.000). Of de deals zijn ongewoon ver gevorderd, of de faseskansen zijn te gul. Alleen de vergelijking met echte resultaten, hieronder, vertelt je welke.
 3. **De run rate negeert de pipeline volledig.** Het is een rationaliteitscontrole, geen prognose. Hier ligt hij tussen de andere cijfers, wat geruststellend is maar niets bewijst.
 
-Met welke je opent, hangt af van je historie. Een team met maar een handvol gesloten deals laat de commit- en gewogen cijfers zien en zegt dat de kansen aannames zijn. Een team met een jaar of meer aan deals opent met een gekalibreerde gewogen pipeline en houdt winstpercentage en run rate als controle. Lopen twee methoden sterk uiteen, zoek dan uit waarom voordat je een getal presenteert.
+Met welke je opent, hangt af van je historie. Een team met maar een handvol gesloten deals laat de commit- en gewogen cijfers zien en zegt dat de kansen aannames zijn. Een team met een jaar of meer aan deals opent met een gekalibreerde gewogen pipeline en houdt winrate en run rate als controle. Lopen twee methoden sterk uiteen, zoek dan uit waarom voordat je een getal presenteert.
 
 ## Wat zijn de vier soorten forecasting?
 
@@ -158,7 +158,7 @@ Bronnen groeperen prognosemethoden verschillend, dus er is geen officiële lijst
 
 1. **Oordeel:** de beslissing van de verkoper of manager over elke deal. Het is de enige optie als je geen historie hebt.
 2. **Op basis van de pipeline:** faseweging en commit, zoals hierboven.
-3. **Historisch:** run rate, winstpercentage en seizoenspatronen uit eerdere perioden.
+3. **Historisch:** run rate, winrate en seizoenspatronen uit eerdere perioden.
 4. **Statistische modellen:** tijdreeks- en regressiemodellen die software aanpast.
 
 Het hoofdstuk van het leerboek over [oordeelsprognoses](https://otexts.com/fpp3/judgmental.html) beschrijft dezelfde indeling in algemene termen: oordeel alleen wanneer er geen gegevens zijn, statistische prognoses bijgesteld door oordeel wanneer die er wel zijn, of beide afzonderlijk gemaakt en gecombineerd. In de praktijk is de bruikbare combinatie voor een klein team een berekend getal plus een toelichting van een manager bij de deals die niet in het rekenwerk passen.
@@ -183,9 +183,9 @@ Elk getal hierboven komt uit een handvol velden. Slaat je CRM ze op als gestruct
 | Gewogen waarde | Berekend | Bedrag × kans ÷ 100 | Nooit met de hand getypt |
 | Verwachte sluitingsdatum | Datum | Plaatst de deal in een periode | Verplicht vanaf de offertefase; verschoven wanneer hij uitloopt |
 | Eigenaar | Persoon | Wie voor de deal verantwoordelijk is; prognose per persoon | Precies één |
-| Gesloten op | Datum | Wanneer een deal is gewonnen of verloren; voedt tot nu toe gewonnen, winstpercentage en run rate | Ingesteld wanneer de fase Gewonnen of Verloren wordt |
-| Verliesreden | Enkele keuze | Laat zien waarom het winstpercentage beweegt | Verplicht bij elke verloren deal |
-| Leadbron | Enkele keuze | Winstpercentage per bron | Optioneel, maar goedkoop vast te leggen bij het aanmaken |
+| Gesloten op | Datum | Wanneer een deal is gewonnen of verloren; voedt tot nu toe gewonnen, winrate en run rate | Ingesteld wanneer de fase Gewonnen of Verloren wordt |
+| Verliesreden | Enkele keuze | Laat zien waarom de winrate beweegt | Verplicht bij elke verloren deal |
+| Leadbron | Enkele keuze | Winrate per bron | Optioneel, maar goedkoop vast te leggen bij het aanmaken |
 | Volgende stap en datum | Tekst en datum | Vindt vastgelopen deals voordat ze het getal opblazen | Een deal zonder volgende stap blijft buiten Commit |
 | Organisatie en contactpersoon | Koppelingen naar andere records | Context, en de gespreksgeschiedenis achter de deal | Koppel elke deal aan beide |
 
@@ -193,16 +193,16 @@ Een optioneel twaalfde veld is een prognosecategorie (Commit, Best case, Pipelin
 
 ## Verkoopprognose maken in Customermates
 
-Dit deel beschrijft ons eigen product. Customermates is een source-available [CRM voor salesteams](/blog/crm-for-sales), gemaakt in Duitsland. Het berekent een gewogen pipeline en toont die in grafieken; het voorspelt niet. Zo richt je het in voor het uitgewerkte voorbeeld.
+Dit deel beschrijft ons eigen product. Customermates is een open-source [CRM voor salesteams](/blog/crm-for-sales), gemaakt in Duitsland. Het berekent een gewogen pipeline en toont die in grafieken; het voorspelt niet. Zo richt je het in voor het uitgewerkte voorbeeld.
 
 <Steps>
   <Step title="Stel de faseskansen in">Open in **Datamodel** de lijst Deals en het veld **Fase**, en stel **Waarschijnlijkheid %** in op elke optie. Een voorbeeldweergave toont het effect op bestaande deals en widgets voordat je opslaat. Gewogen waarde is een berekend veld op deals: **Waarde** × kans ÷ 100. Is je lijst met de hand ingericht, controleer dan of het bestaat en voeg het toe als dat niet zo is. De [kernconcepten](/docs/concepts#how-does-a-weighted-pipeline-work) leggen de berekening uit.</Step>
   <Step title="Voeg de datumvelden toe">Gebruik **Toevoegen › Veld** om een veld van het type Datum "Verwachte sluiting" en een veld van het type Datum "Gesloten op" toe te voegen. Voeg ook een veld van het type Enkele keuze "Verliesreden" toe. Een grafiek kan alleen groeperen en filteren op wat je vastlegt.</Step>
   <Step title="Bouw de widgets van het kwartaal">Kies op het **Dashboard** **Widget toevoegen**: een **Staafdiagram** dat **Gewogen waarde** optelt, gegroepeerd op Fase, gefilterd op Fase is niet Gewonnen of Verloren en Verwachte sluiting tussen de eerste en de laatste dag van het kwartaal; een **Getal**-widget die **Waarde** optelt voor Fase is Gewonnen en Gesloten op in het kwartaal (tot nu toe gewonnen); een **Getal**-widget die **Waarde** van dezelfde open deals optelt (het open bedrag). Een **Vlakdiagram in de tijd** met een maandelijks **Tijdsinterval**, gegroepeerd op Verwachte sluiting, laat zien wanneer de gewogen waarde vervalt.</Step>
-  <Step title="Bewaar een momentopname wanneer je publiceert">Open in de lijst Deals **Meer acties** en kies **Exporteren als Excel (.xlsx)**. De export behoudt je filters en sortering, bevat maximaal 5.000 records en heeft één kolom per veld dat je kunt lezen. Bewaar hem met de datum in de bestandsnaam. Dit is je momentopname voor de toets achteraf en je invoer voor winstpercentage en run rate in een spreadsheet.</Step>
+  <Step title="Bewaar een momentopname wanneer je publiceert">Open in de lijst Deals **Meer acties** en kies **Exporteren als Excel (.xlsx)**. De export behoudt je filters en sortering, bevat maximaal 5.000 records en heeft één kolom per veld dat je kunt lezen. Bewaar hem met de datum in de bestandsnaam. Dit is je momentopname voor de toets achteraf en je invoer voor winrate en run rate in een spreadsheet.</Step>
 </Steps>
 
-Het winstpercentage naar waarde heeft twee totalen uit je gesloten deals nodig: de som van **Waarde** voor Gewonnen en voor Verloren, elk gefilterd op Gesloten op. Je kunt beide aflezen uit **Getal**-widgets. In Customermates Cloud kun je Mate ze ook laten berekenen, wat gehoste AI-tegoeden gebruikt; met je eigen AI-client via de [MCP-server](/docs/mcp) komen de totalen uit de tool `query_crm_measure`. In beide gevallen is het rekenwerk op je gesloten deals, geen voorspelling.
+De winrate naar waarde heeft twee totalen uit je gesloten deals nodig: de som van **Waarde** voor Gewonnen en voor Verloren, elk gefilterd op Gesloten op. Je kunt beide aflezen uit **Getal**-widgets. In Customermates Cloud kun je Mate ze ook laten berekenen, wat gehoste AI-tegoeden gebruikt; met je eigen AI-client via de [MCP-server](/docs/mcp) komen de totalen uit de tool `query_crm_measure`. In beide gevallen is het rekenwerk op je gesloten deals, geen voorspelling.
 
 Een grafiek telt alleen de deals die je rol kan lezen, dus wie de prognose publiceert, heeft leestoegang tot alle deals nodig. De [gids over het dashboard](/docs/app-dashboard) beschrijft elke widgetoptie en de [pagina over CRM-rapportage](/features/reporting) somt de andere rapporten op die een klein team bouwt. De deals zelf staan op het [pipelinebord](/features/pipeline).
 
@@ -232,7 +232,7 @@ Allebei, maar ze beantwoorden een andere vraag. Omzet laat zien hoeveel je verko
 </FaqItem>
 
 <FaqItem question="Hoe kan ik meer omzet creëren?">
-Omzet groeit via vier hendels: meer kansen in je pipeline, een hoger winstpercentage, een hogere gemiddelde dealwaarde en meer herhaalaankopen. Begin bij het knelpunt in je eigen cijfers. De [gids over klantacquisitie](/blog/customer-acquisition) behandelt nieuwe klanten, de [gids over bestaande klanten](/blog/existing-customers) de omzet uit klanten die je al hebt, en de [gids over de sales pipeline](/blog/sales-pipeline) laat zien waar deals blijven hangen.
+Omzet groeit via vier hendels: meer kansen in je pipeline, een hogere winrate, een hogere gemiddelde dealwaarde en meer herhaalaankopen. Begin bij het knelpunt in je eigen cijfers. De [gids over klantacquisitie](/blog/customer-acquisition) behandelt nieuwe klanten, de [gids over bestaande klanten](/blog/existing-customers) de omzet uit klanten die je al hebt, en de [gids over de sales pipeline](/blog/sales-pipeline) laat zien waar deals blijven hangen.
 </FaqItem>
 
 <FaqItem question="Hoe stel ik een prognose op voor mijn boekhouding?">
@@ -240,11 +240,11 @@ Een prognose voor de boekhouding of een lening is een raming van omzet en kosten
 </FaqItem>
 
 <FaqItem question="Hoe bereken je een sales forecast?">
-Vermenigvuldig het bedrag van elke open deal met de kans van zijn fase, tel de gewogen waarden op van de deals die in de periode naar verwachting sluiten en tel de omzet op die je in die periode al hebt gewonnen. Controleer het resultaat met een cijfer op basis van winstpercentage (open bedrag × je winstpercentage naar waarde) en een cijfer op basis van run rate (het gemiddelde van je laatste vier perioden).
+Vermenigvuldig het bedrag van elke open deal met de kans van zijn fase, tel de gewogen waarden op van de deals die in de periode naar verwachting sluiten en tel de omzet op die je in die periode al hebt gewonnen. Controleer het resultaat met een cijfer op basis van winrate (open bedrag × je winrate naar waarde) en een cijfer op basis van run rate (het gemiddelde van je laatste vier perioden).
 </FaqItem>
 
 <FaqItem question="Wat is het beste model voor sales forecasting?">
-Er is er geen die voor elk team past. Een gewogen pipeline werkt voor kleine teams met faseregels en sluitingsdata. Winstpercentage en run rate hebben een historie van gesloten deals nodig. Statistische modellen hebben veel perioden met stabiele resultaten nodig. Bereken er minstens twee en publiceer een bandbreedte.
+Er is er geen die voor elk team past. Een gewogen pipeline werkt voor kleine teams met faseregels en sluitingsdata. Winrate en run rate hebben een historie van gesloten deals nodig. Statistische modellen hebben veel perioden met stabiele resultaten nodig. Bereken er minstens twee en publiceer een bandbreedte.
 </FaqItem>
 
 <FaqItem question="Wat is het verschil tussen een sales forecast en een sales target?">
@@ -260,4 +260,4 @@ Het berekent een gewogen pipeline: dealwaarde maal de kans die je voor de fase i
 </FaqItem>
 </Faq>
 
-Bronnen van derden gecontroleerd op 9 november 2026: Hyndman en Athanasopoulos, *Forecasting: Principles and Practice*, 3e editie, [paragraaf 1.2](https://otexts.com/fpp3/planning.html), [paragraaf 1.6](https://otexts.com/fpp3/basic-steps.html) en [hoofdstuk 6](https://otexts.com/fpp3/judgmental.html). Alle dealbedragen, winstpercentages en kwartaalresultaten in het uitgewerkte voorbeeld zijn verzonnen ter illustratie.
+Bronnen van derden gecontroleerd op 9 november 2026: Hyndman en Athanasopoulos, *Forecasting: Principles and Practice*, 3e editie, [paragraaf 1.2](https://otexts.com/fpp3/planning.html), [paragraaf 1.6](https://otexts.com/fpp3/basic-steps.html) en [hoofdstuk 6](https://otexts.com/fpp3/judgmental.html). Alle dealbedragen, winrates en kwartaalresultaten in het uitgewerkte voorbeeld zijn verzonnen ter illustratie.

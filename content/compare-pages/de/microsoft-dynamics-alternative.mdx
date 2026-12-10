@@ -15,7 +15,7 @@ sections:
       description: "Ab Pro verbinden Sie ein Outlook-Postfach oder Gmail, IMAP, LinkedIn, WhatsApp, Instagram oder Telegram, und der einheitliche Posteingang zeigt jedes Gespräch in einer Liste, verknüpft mit dem Kunden."
     - title: "KI-Entwürfe ohne Tarifsprung"
       description: "In Customermates Cloud gehört Mate zu jedem kostenpflichtigen Tarif, innerhalb eines monatlichen Kontingents gehosteter KI-Credits. Mate entwirft die Antwort, fasst den Verlauf zusammen und aktualisiert den Datensatz."
-    - title: "Einsehbarer Quellcode, mit Wahl beim Hosting"
+    - title: "Open Source, mit Wahl beim Hosting"
       description: "Die Community Edition (Sustainable Use License, kostenlos für das eigene Unternehmen) läuft mit Docker Compose und PostgreSQL 16 auf Ihrem eigenen Server, inklusive REST, Webhooks und MCP. In der Cloud ist die Datenbank in Frankfurt konfiguriert."
   switchSteps: true
 
@@ -91,7 +91,7 @@ comparison:
   - title: Lizenz & Hosting
     features:
       - name: Quellcode-Lizenz
-        source: Sustainable Use License (Quellcode einsehbar); ee/ unter kommerzieller Lizenz
+        source: Open Source unter der Sustainable Use License; ee/ unter kommerzieller Lizenz
         competitor: false
       - name: Betrieb auf eigenen Servern
         source: Docker Compose, Kern-CRM ohne Posteingang und Mate
@@ -168,13 +168,13 @@ Die Tarife enthalten nicht dasselbe:
 
 Ein kleines Team, das Kunden nachfassen will, braucht dafür keine Business-Plattform. Ab Pro behält Customermates Outlook als Postfach, ergänzt LinkedIn, WhatsApp, Instagram und Telegram, und Mate oder Ihr eigener KI-Agent entwirft Antwort und nächsten Schritt. Sie prüfen, bearbeiten und senden.
 
-**Outlook bleibt, das CRM bekommt die Gespräche.** Ab Pro verbinden Sie ein Outlook-Postfach oder Gmail, IMAP, LinkedIn, WhatsApp, Instagram oder Telegram, und der [einheitliche Posteingang](/features/unified-inbox) zeigt alle Gespräche in einer Liste. Sie antworten über den ursprünglichen Kanal. Verknüpfen Sie einen Teilnehmer einmal mit einem Kontakt, erscheint das Gespräch bei diesem Kontakt. Termine aus dem verbundenen Konto sehen Sie nur lesend. Teams ist kein Kanal im Posteingang.
+**Outlook bleibt, das CRM bekommt die Gespräche.** Ab Pro verbinden Sie ein Outlook-Postfach oder Gmail, IMAP, LinkedIn, WhatsApp, Instagram oder Telegram, und der [einheitliche Posteingang](/features/unified-inbox) zeigt alle Gespräche in einer Liste. Sie antworten über den ursprünglichen Kanal. Verknüpfen Sie einen Teilnehmer einmal mit einem Kontakt, erscheint das Gespräch bei diesem Kontakt. Termine können in den verbundenen Microsoft-Kalender gehen; ansonsten sehen Sie dessen Termine nur lesend, und es gibt keine Zwei-Wege-Synchronisation. Teams ist kein Kanal im Posteingang.
 
 **KI, die die CRM-Arbeit erledigt.** In der Customermates Cloud fasst Mate Gespräche zusammen, entwirft Antworten und aktualisiert Datensätze. Mate nutzt gehostete KI-Credits: Jeder bezahlte Tarif enthält ein monatliches Kontingent pro aktivem Nutzer, das auf der [Preisseite](/pricing) steht. Vor jedem Löschen fragt Mate nach Ihrer Freigabe. Bitten Sie Mate dagegen, eine Nachricht zu senden, sendet es ohne weitere Rückfrage; wer erst lesen will, lässt Entwürfe speichern. [Routinen](/docs/app-routines) führen eine gespeicherte Anweisung nach Zeitplan oder bei einer Änderung an einem Datensatz aus, und zwar als ihr Besitzer: [[commercial.entitlement.starter.includedRoutinesPerUser]] pro Nutzer in Starter, [[commercial.entitlement.pro.includedRoutinesPerUser]] in Pro, [[commercial.entitlement.business.includedRoutinesPerUser]] in Business.
 
 Sie nutzen lieber Claude, ChatGPT oder einen anderen Client, den Sie ohnehin bezahlen? Verbinden Sie ihn per API-Schlüssel oder OAuth mit dem [MCP-Server](/docs/mcp). Er bietet [[derived.mcp.tools.total]] Tools in jedem Tarif und bei selbst gehosteten Installationen, und die Modellaufrufe laufen über Ihren eigenen KI-Anbieter.
 
-**Einsehbarer Quellcode, mit Wahl beim Hosting.** Die Community Edition (Sustainable Use License, kostenlos für das eigene Unternehmen) läuft mit Docker Compose und PostgreSQL 16 auf Ihrem eigenen Server, inklusive REST, Webhooks und MCP. Eine [selbst gehostete Installation](/features/self-hosted) hat keinen Posteingang, kein Mate und keine gehosteten Credits. In der Customermates Cloud ist die Datenbank in der AWS-Region Frankfurt konfiguriert, ein [Auftragsverarbeitungsvertrag (AVV)](/dpa) liegt vor, und die [Unterauftragsverarbeiter](/subprocessors), auch aus den USA, sind aufgeführt. Customermates hat keine Compliance-Zertifizierung.
+**Open Source, mit Wahl beim Hosting.** Die Community Edition (Sustainable Use License, kostenlos für das eigene Unternehmen) läuft mit Docker Compose und PostgreSQL 16 auf Ihrem eigenen Server, inklusive REST, Webhooks und MCP. Eine [selbst gehostete Installation](/features/self-hosted) hat keinen Posteingang, kein Mate und keine gehosteten Credits. In der Customermates Cloud ist die Datenbank in der AWS-Region Frankfurt konfiguriert, ein [Auftragsverarbeitungsvertrag (AVV)](/dpa) liegt vor, und die [Unterauftragsverarbeiter](/subprocessors), auch aus den USA, sind aufgeführt. Customermates hat keine Compliance-Zertifizierung.
 
 ## Wann Customermates die falsche Wahl ist
 
@@ -222,7 +222,7 @@ Jeder Partner hat eine eigene Routine in der Customermates Cloud. Sie läuft als
 Diese Liste veröffentlicht Customermates. Tarife und Preise stammen von den Preisseiten der Anbieter, geprüft am 8. Oktober 2026.
 
 - **Salesforce Sales Cloud** kommt Dynamics am nächsten, wenn Sie den Funktionsumfang eines Großunternehmens-CRM brauchen. Es gibt eine kostenlose Suite; die Starter Suite kostet 25 € pro Nutzer und Monat, monatlich oder jährlich bezahlt; Pro Suite für 100 €, Core, Advanced und Max werden jährlich bezahlt. Mehr im [Vergleich mit Salesforce](/compare/salesforce-alternative).
-- **HubSpot Sales Hub** hat einen kostenlosen Tarif für bis zu zwei Nutzer, ohne Kreditkarte. Für Professional und Enterprise fällt ein verpflichtendes einmaliges Onboarding an, laut US-Preisseite 1.500 $ bzw. 3.500 $.
+- **HubSpot Sales Hub** hat einen kostenlosen Tarif für bis zu zwei Nutzer, ohne Kreditkarte. Für Professional und Enterprise fällt ein verpflichtendes einmaliges Onboarding an, laut Onboarding-Seite von HubSpot 2.500 € bzw. 5.000 € (geprüft am 10. Dezember 2026).
 - **Zoho CRM** hat eine kostenlose Edition für bis zu drei Nutzer und vier bezahlte Editionen von Standard bis Ultimate; bei jährlicher Zahlung sparen Sie bis zu 34 %.
 - **Odoo** passt zu Teams, die CRM und Buchhaltung zusammen wollen, ähnlich wie Dynamics mit Business Central. One App Free deckt eine App für unbegrenzt viele Nutzer ab. Standard mit allen Apps kostet 19,90 € pro Nutzer und Monat bei jährlicher Zahlung oder 24,90 € monatlich, Custom ergänzt den Betrieb auf eigenen Servern. Siehe [Odoo im Vergleich mit Customermates](/compare/odoo).
 
@@ -246,7 +246,7 @@ Nein. Dataverse ist die Datenplattform darunter. Dynamics 365 Sales und Customer
 </FaqItem>
 
 <FaqItem question="Funktioniert Customermates mit Outlook und Microsoft 365?">
-Ja, ab Pro. Sie verbinden ein Outlook-Postfach, die Gespräche erscheinen im einheitlichen Posteingang neben Ihren Kontakten, und Termine sehen Sie nur lesend. Customermates synchronisiert keine Outlook-Kontakte, schreibt keine Termine und hat keine Anbindung an Teams. Details stehen auf der Seite zur [Outlook-Integration](/features/outlook-integration).
+Ja, ab Pro. Sie verbinden ein Outlook-Postfach, die Gespräche erscheinen im einheitlichen Posteingang neben Ihren Kontakten, und Termine können in den verbundenen Microsoft-Kalender gehen; ansonsten sehen Sie Termine nur lesend, und es gibt keine Zwei-Wege-Synchronisation. Customermates synchronisiert keine Outlook-Kontakte und hat keine Anbindung an Teams. Details stehen auf der Seite zur [Outlook-Integration](/features/outlook-integration).
 </FaqItem>
 
 <FaqItem question="Bleiben die CRM-Daten in der EU?">

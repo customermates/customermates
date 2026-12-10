@@ -16,12 +16,12 @@ sections:
     items:
       - title: "Décidez ce que signifie une date"
         description: "Les tâches n’ont pas de champ d’échéance. Dans Modèle de données, ajoutez un champ de type Date à Tâches et nommez-le d’après ce que vous voulez dire, comme « Date cible ». Laissez-le de côté si votre équipe travaille à partir d’une liste classée par priorité."
-      - title: "Ajustez le champ Statut"
-        description: "Dans Modèle de données, ouvrez le champ Statut de la liste des tâches et modifiez les options. Une petite équipe n’a souvent besoin que de Ouverte, En attente du client et Terminée. Ajoutez un champ Choix unique Priorité si vous triez par importance plutôt que par date."
+      - title: "Ajoutez un champ Statut"
+        description: "Les tâches n’ont pas de statut intégré. Dans Modèle de données, ajoutez à la liste des tâches un champ Choix unique nommé Statut. Une petite équipe n’a souvent besoin que de Ouverte, En attente du client et Terminée. Ajoutez un champ Choix unique Priorité si vous triez par importance plutôt que par date."
       - title: "Créez les tâches là où naît le travail"
         description: "Cliquez sur Ajouter dans Tâches, ou liez une tâche depuis la page de l’affaire, du contact ou de l’organisation. Assignez-la et liez chaque enregistrement concerné, pour qu’elle apparaisse sur chacun."
       - title: "Enregistrez vos tâches ouvertes"
-        description: "Filtrez Attribué à sur vous-même et Statut sur tout sauf Terminée et Archivée, triez par Date cible croissante et enregistrez le tout comme une vue appelée « Mes tâches ouvertes ». Cette vue reste la vôtre ; pour une liste commune à l’équipe, comme « Tâches de la semaine », partagez une vue avec tout l’espace de travail ou avec des rôles choisis."
+        description: "Filtrez Attribué à sur vous-même et Statut sur tout sauf Terminée, triez par Date cible croissante et enregistrez le tout comme une vue appelée « Mes tâches ouvertes ». Cette vue reste la vôtre ; pour une liste commune à l’équipe, comme « Tâches de la semaine », partagez une vue avec tout l’espace de travail ou avec des rôles choisis."
       - title: "Repérez les affaires sans prochaine étape"
         description: "Dans Affaires, filtrez Tâches sur « n’en a aucun » et excluez vos étapes gagnées et perdues. Enregistrez-le comme « Affaires sans prochaine étape ». Cette liste est la raison de garder les tâches dans le CRM plutôt que dans une application de to-do séparée."
   highlights:
@@ -56,7 +56,7 @@ cta:
   hint: "✓ Sans carte bancaire ✓ Les [[commercial.trial.days]] premiers jours offerts"
 ---
 
-La gestion des tâches CRM, c’est un à-faire qui vit sur la fiche client : « envoyer la proposition révisée » est rattaché à l’affaire et au contact concernés, de sorte que quiconque ouvre l’un ou l’autre voit ce qui est en attente et qui s’en occupe. Dans Customermates, une tâche est un enregistrement dans sa propre liste, Tâches. Elle a un nom, des notes, des utilisateurs assignés, des liens vers des contacts, des organisations, des affaires et des services, et les champs personnalisés que vous ajoutez. C’est tout.
+La gestion des tâches CRM, c’est un à-faire qui vit sur la fiche client : « envoyer la proposition révisée » est rattaché à l’affaire et au contact concernés, de sorte que quiconque ouvre l’un ou l’autre voit ce qui est en attente et qui s’en occupe. Dans Customermates, une tâche est un enregistrement dans une liste que vous créez, en général appelée Tâches ; un nouvel espace de travail commence vide. Elle a un nom, des notes, des utilisateurs assignés, des liens vers des contacts, des organisations, des affaires et des services, et les champs personnalisés que vous ajoutez. C’est tout.
 
 **Ce que cela change pour la relance.** Ce que vous avez promis au téléphone reste dans une tête tant que ce n’est pas une tâche. Une tâche sur l’affaire et sur le contact apparaît sur les deux fiches, et une vue enregistrée des affaires sans aucune tâche liste tous les clients dont personne n’a noté la prochaine étape.
 
@@ -70,7 +70,7 @@ Il n’y a ni échéance intégrée, ni état de retard, ni tâche récurrente, 
 | Assignés | Autant de collègues que vous voulez. Filtrez par **Attribué à** pour voir la charge d’une personne, ou utilisez « n’en a aucun » pour trouver les tâches que personne ne possède. |
 | Liens | Contacts, organisations, affaires et services. Chaque enregistrement lié affiche ses tâches : la page d’une affaire liste donc ce qui reste à faire. |
 | Champs personnalisés | N’importe quel type de champ, comme Date, Choix unique, Nombre, Montant, Texte, Adresse web, Adresse ou Fichier. Ajoutez un champ **Date cible** ou **Priorité** si votre processus en a besoin. |
-| Statut | Pas un champ fixe. Les nouveaux espaces de travail reçoivent un champ Choix unique **Statut** (Ouverte, En cours, Bloquée, En attente, Terminée, Archivée) que vous pouvez modifier. |
+| Statut | Pas intégré. Un nouvel espace de travail commence vide : ajoutez un champ Choix unique **Statut** avec les options dont vous avez besoin, par exemple Ouverte, En attente du client et Terminée. |
 | Board | Regroupez par un champ à choix et faites glisser les cartes entre les colonnes pour changer la valeur. |
 
 Tâches est une liste ordinaire : renommez-la, changez ses champs ou supprimez-la et restaurez-la depuis la corbeille comme n’importe quelle autre. Les personnes qui rejoignent l’espace de travail via son lien d’invitation attendent une approbation dans **Paramètres > Membres**, et le menu de l’espace de travail les compte pour toutes les personnes qui peuvent approuver des membres. Le [guide des enregistrements](/docs/app-records) couvre chaque liste, chaque filtre et chaque commande de board.
@@ -83,7 +83,7 @@ Vous venez d’un tableur ou d’un autre outil ? Les tâches s’importent dep
 
 **Dans Customermates Cloud**, Mate peut créer, assigner et mettre à jour des tâches à partir d’une demande dans le chat, avec des crédits IA hébergés. « Créez une tâche pour Anna : envoyer la proposition révisée à Müller GmbH, et liez-la à l’affaire du contrat récurrent du T4 » suffit. Une [routine](/docs/app-routines) exécute une consigne enregistrée selon un planning ou sur un évènement d’enregistrement, par exemple :
 
-> Chaque lundi à 8:00 : lister mes tâches dont la Date cible est antérieure à aujourd’hui et dont le Statut n’est ni Terminée ni Archivée. Les regrouper par organisation liée et proposer la prochaine action pour chacune. Ne rien modifier ni envoyer.
+> Chaque lundi à 8:00 : lister mes tâches dont la Date cible est antérieure à aujourd’hui et dont le Statut n’est pas Terminée. Les regrouper par organisation liée et proposer la prochaine action pour chacune. Ne rien modifier ni envoyer.
 
 Les routines s’exécutent au nom de leur propriétaire, avec son accès et ses crédits, et vous lisez le résultat dans les détails de l’exécution. Customermates n’envoie aucune notification à la fin d’une exécution : pour un rappel, utilisez donc plutôt une automatisation sur la date. Une autre routine utile réagit lorsqu’une affaire est mise à jour et, si son étape est désormais Gagnée, crée les tâches d’intégration et les lie à l’affaire.
 
