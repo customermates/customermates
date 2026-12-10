@@ -305,17 +305,17 @@ describeDatabase("manage_routines against a real database", { timeout: 120_000 }
     });
   });
 
-  it("creates a live routine when enabled is omitted, which the description warns about", async () => {
+  it("creates a draft routine when enabled is omitted, as the description says", async () => {
     const created = await run({
       action: "create",
-      name: "MCP live probe",
+      name: "MCP draft probe",
       prompt: "Summarise the open pipeline. Change nothing.",
       triggerKind: "schedule",
       cronExpression: "0 10 * * 1",
       timezone: "Europe/Berlin",
     });
 
-    expect(created.structured).toMatchObject({ enabled: true });
+    expect(created.structured).toMatchObject({ enabled: false });
     await run({ action: "delete", id: created.structured.id as string });
   });
 
