@@ -108,7 +108,7 @@ cta:
   hint: "No hace falta tarjeta de crédito. El autoalojamiento se evalúa aparte y usa las funciones de Starter."
 ---
 
-Un **CRM en la nube** (también llamado CRM cloud, CRM basado en la nube o CRM alojado) es un software de relación con los clientes que el proveedor aloja y opera, de modo que tu equipo lo usa en un navegador y no instala, actualiza ni respalda nada por su cuenta. Customermates es uno: un CRM en la nube gestionado, con la base de datos principal configurada en Fráncfort, con el código fuente disponible y una edición Community que también puedes autoalojar con Docker.
+Un **CRM en la nube** (también llamado CRM cloud, CRM basado en la nube o CRM alojado) es un software de relación con los clientes que el proveedor aloja y opera, de modo que tu equipo lo usa en un navegador y no instala, actualiza ni respalda nada por su cuenta. Customermates es uno: un CRM en la nube gestionado, con la base de datos principal configurada en Fráncfort, de código abierto y con una edición Community que también puedes autoalojar con Docker.
 
 **Qué cambia la nube para el seguimiento.** Cuando el CRM funciona en la nube, tus conversaciones de LinkedIn y de correo pueden estar en el registro del cliente y Mate puede preparar desde ahí la respuesta. En Customermates Cloud eso empieza con Pro, y la prueba gratuita dura [[commercial.trial.days]] días en Pro. Un núcleo autoalojado conserva los registros de clientes y MCP, pero no tiene bandeja de entrada ni Mate, así que el seguimiento con borradores es una función de la nube.
 
@@ -156,7 +156,7 @@ Se confunden tres configuraciones. Un CRM en la nube (SaaS) lo opera el proveedo
 | Salida y exportación | Depende de las herramientas de exportación y del contrato del proveedor | Acceso directo a la base de datos | Acceso directo a la base de datos más la exportación del producto |
 | Encaje típico | Equipos sin capacidad de TI que quieren empezar rápido | Organizaciones con normas internas de alojamiento y personal de TI | Equipos que deben o quieren controlar dónde viven los datos y saben operarlo |
 
-El código abierto es una licencia, no un modelo de alojamiento: un CRM de código abierto puede ofrecerse como servicio en la nube o ejecutarlo tú. Customermates no es de código abierto en el sentido de la OSI: tiene el código fuente disponible bajo la Sustainable Use License, con una edición Community gratuita para uso interno. La guía de opciones de CRM de código abierto compara las que se pueden autoalojar, y el [CRM autoalojado con Docker y PostgreSQL](/features/self-hosted) muestra la parte de Customermates.
+El código abierto es una licencia, no un modelo de alojamiento: un CRM de código abierto puede ofrecerse como servicio en la nube o ejecutarlo tú. Customermates es de código abierto bajo la Sustainable Use License, con una edición Community gratuita para uso interno. La guía de opciones de CRM de código abierto compara las que se pueden autoalojar, y el [CRM autoalojado con Docker y PostgreSQL](/features/self-hosted) muestra la parte de Customermates.
 
 Una regla práctica razonable: elige un CRM en la nube, salvo que un requisito concreto apunte a otra cosa, como una política interna de alojamiento o un equipo que ya opera sus propios servidores.
 
@@ -170,7 +170,7 @@ Valora un CRM basado en la nube con estos puntos y prueba el último con datos r
 
 | Comprobación | Pregunta al proveedor | Por qué importa |
 | --- | --- | --- |
-| Ubicación de los datos y DPA | ¿Dónde está la base de datos principal, qué subencargados tocan los datos y forma parte del contrato un contrato de encargado del tratamiento? | Un ajuste de región no es una garantía de residencia. Lo que obliga es el contrato. |
+| Ubicación de los datos y DPA | ¿Dónde está la base de datos principal, qué subencargados tocan los datos y se firma un contrato de encargado del tratamiento? | Un ajuste de región no es una garantía de residencia. Lo que obliga es el contrato. |
 | Exportación y salida | ¿Qué formatos (CSV, JSON, Excel), cuántos registros por exportación y qué pasa con tus datos tras la baja? | Solo puedes dejar un CRM que deja salir tus datos. |
 | API e integraciones | ¿Hay una API REST documentada, hay webhooks y cómo se conectan las herramientas de automatización? | Decide si el CRM puede alimentar tus otros sistemas sin un proyecto del proveedor. |
 | Precio por usuario | ¿Cuánto cuesta al mes por usuario el plan con las funciones que necesitas, cómo se factura y qué cambia en el nivel siguiente? | El precio de entrada rara vez es el del plan que necesitas. El [coste de un CRM](/blog/crm-cost) tiene un ejemplo desarrollado. |
@@ -195,7 +195,7 @@ Con las integraciones pasa algo parecido. Un conector nativo con tu correo o tu 
 
 ## ¿Dónde encaja Customermates? (nuestro producto)
 
-*Transparencia: esta página la publica Customermates.* Customermates es un CRM autoalojable, con el código fuente disponible y nativo de IA hecho en Alemania. Existe en dos formas que comparten el CRM básico pero no tienen las mismas funciones: Customermates Cloud, que opera Customermates, y la edición Community, que operas tú con Docker Compose y PostgreSQL.
+*Transparencia: esta página la publica Customermates.* Customermates es un CRM autoalojable, de código abierto y nativo de IA, hecho en Alemania. Existe en dos formas que comparten el CRM básico pero no tienen las mismas funciones: Customermates Cloud, que opera Customermates, y la edición Community, que operas tú con Docker Compose y PostgreSQL.
 
 ### ¿Customermates Cloud o autoalojado?
 
@@ -262,7 +262,7 @@ La facturación es mensual por usuario, en euros, y no hay precio anual. La prue
 
 ### IA y automatización
 
-Todos los planes de la nube gestionada incluyen una capacidad de Mate y una cuota mensual de créditos de IA alojada, específica de cada plan, por usuario activo. Que Mate esté activo depende de la configuración actual del entorno alojado. Cuando está activo, Mate trabaja dentro del CRM, usa los permisos del usuario actual y aplica controles de confirmación aparte a las acciones sensibles.
+Todos los planes de pago de la nube gestionada incluyen una capacidad de Mate y una cuota mensual de créditos de IA alojada, específica de cada plan, por usuario activo. Que Mate esté activo depende de la configuración actual del entorno alojado. Cuando está activo, Mate trabaja dentro del CRM, usa los permisos del usuario actual y aplica controles de confirmación aparte a las acciones sensibles.
 
 Los clientes de IA externos pueden usar el [servidor MCP de Customermates](/docs/mcp) con un proveedor de modelos y una suscripción que elijas tú, en todos los planes y en las instalaciones autoalojadas. Usan tu proveedor y no los créditos alojados. Para automatizar, los equipos pueden llamar a REST, recibir webhooks, usar MCP o conectar una herramienta de flujos de trabajo que se opere por separado, como n8n. Customermates no incluye ni el entorno de ejecución de n8n ni sus conectores de terceros.
 
@@ -278,7 +278,7 @@ Customermates es deliberadamente acotado. Elige otro producto, o añade uno al l
 - **Previsión predictiva, puntuación de leads o analítica de conversión.** Los paneles, el historial de actividad, las probabilidades de etapa y los valores ponderados de oportunidades o pipeline describen el espacio de trabajo actual. No son previsiones.
 - **Una suite completa de ERP, contabilidad, inventario, atención al cliente o centro de llamadas, ni una migración llave en mano.** Eso requiere otros productos o una integración diseñada con cuidado.
 
-Customermates Cloud encaja con equipos que quieren un CRM gestionado y basado en navegador, con registros y pipelines flexibles, que prefieren interfaces explícitas a una promesa de integración cerrada y que valoran una edición Community con el código fuente disponible que se puede autoalojar por separado.
+Customermates Cloud encaja con equipos que quieren un CRM gestionado y basado en navegador, con registros y pipelines flexibles, que prefieren interfaces explícitas a una promesa de integración cerrada y que valoran una edición Community de código abierto que se puede autoalojar por separado.
 
 ## Preguntas frecuentes
 

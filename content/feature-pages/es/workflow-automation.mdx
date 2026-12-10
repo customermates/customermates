@@ -132,7 +132,7 @@ Las tareas no tienen fecha de vencimiento integrada. Una automatización sobre u
   <Step title="Añade la rutina">Abre **Rutinas**, haz clic en **Añadir** y llámala «Recordatorios de seguimiento».</Step>
   <Step title="Define el disparador">Elige **Según un horario** y después **Se repite**: **Cada día**, 08:00. Para solo los días laborables, pide a Mate que fije un horario personalizado.</Step>
   <Step title="Pega la instrucción">Usa el texto de abajo con los nombres de tus propias etapas y guarda.</Step>
-  <Step title="Pruébala una vez">Haz clic en **Probar disparador**. Es una ejecución real y crea tareas reales, así que revisa después la lista de tareas. **Detalles de la ejecución** muestra como quién actuó la ejecución y la parte de la asignación mensual que usó; el propietario también puede abrir la transcripción completa.</Step>
+  <Step title="Pruébala una vez">Haz clic en **Probar disparador**. Es una ejecución real y crea tareas reales, así que revisa después la lista de tareas. **Detalles de la ejecución** muestra en nombre de quién actuó la ejecución y la parte de la asignación mensual que usó; el propietario también puede abrir la transcripción completa.</Step>
 </Steps>
 
 ```text
@@ -200,7 +200,7 @@ Las llamadas MCP externas funcionan de otra manera. El servidor comprueba la aut
 
 ## ¿Existe un CRM de código abierto con un constructor de flujos de trabajo?
 
-Customermates no es de código abierto en el sentido de la OSI (tiene el código fuente disponible) y sus automatizaciones dentro del CRM siguen una sola cadena, sin ramificaciones ni esperas. Para flujos más grandes, [n8n](https://n8n.io/) cumple ese papel. Lo que importa aquí de él es un constructor visual, JavaScript o Python en cualquier paso y nodos ya hechos para apps como Slack, y se conecta con Customermates mediante webhooks y la API REST. Puedes autoalojar su Community Edition bajo la [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), que permite el uso solo para tus propios fines empresariales internos o para uso no comercial o personal, o suscribirte a n8n Cloud, [con precios según las ejecuciones mensuales de flujos de trabajo](https://n8n.io/pricing/). Customermates no incluye ningún runtime de n8n ni suscripción.
+Customermates es de código abierto, pero sus automatizaciones dentro del CRM siguen una sola cadena, sin ramificaciones ni esperas. Para flujos más grandes, [n8n](https://n8n.io/) cumple ese papel. Lo que importa aquí de él es un constructor visual, JavaScript o Python en cualquier paso y nodos ya hechos para apps como Slack, y se conecta con Customermates mediante webhooks y la API REST. Puedes autoalojar su Community Edition bajo la [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), que permite el uso solo para tus propios fines empresariales internos o para uso no comercial o personal, o suscribirte a n8n Cloud, [con precios según las ejecuciones mensuales de flujos de trabajo](https://n8n.io/pricing/). Customermates no incluye ningún runtime de n8n ni suscripción.
 
 El nodo de la comunidad [customermates/n8n-nodes-crm](https://github.com/customermates/n8n-nodes-crm) ofrece nodos de CRM específicos si los prefieres a los nodos HTTP Request. Usa la versión 2 o posterior: la versión 1.x apunta a endpoints que la API ya no tiene, así que sus flujos de trabajo fallan hasta que actualices.
 
