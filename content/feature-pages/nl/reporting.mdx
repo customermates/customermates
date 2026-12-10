@@ -36,7 +36,7 @@ sections:
       - title: "Abonnementen"
         description: "Dashboards en de gewogen pipeline zitten in elk abonnement, vanaf Starter voor [[commercial.price.starter.monthly]] per gebruiker per maand, en in de zelf gehoste editie."
       - title: "AI"
-        description: "In Customermates Cloud beantwoordt Mate vragen die rekenwerk over veel records vragen, met gehoste AI-credits. Je eigen AI-client leest dezelfde gegevens via MCP."
+        description: "In Customermates Cloud beantwoordt Mate vragen waarvoor rekenwerk over veel records nodig is, met gehoste AI-credits. Je eigen AI-client leest dezelfde gegevens via MCP."
       - title: "Niet inbegrepen"
         description: "Geen conversietracking in de tijd, tijd in fase, doelen, voorspellende prognoses of geplande rapportmails, en geen dashboard dat het hele team samen bewerkt (een gedeeld dashboard is voor collega's alleen-lezen)."
 
@@ -59,9 +59,9 @@ cta:
   hint: "✓ Geen creditcard nodig ✓ De eerste [[commercial.trial.days]] dagen gratis"
 ---
 
-Een sales dashboard in je CRM telt en somt op wat al in je CRM staat, zodat vragen als "wat zit er in de pipeline?" of "welke klanten brachten de meeste omzet?" een antwoord krijgen zonder spreadsheet. In Customermates gebeurt dat op drie plekken: dashboardgrafieken, lijsten gegroepeerd op een veld en de gewogen waarde op elke deal. Alles wat echt rekenwerk vraagt over veel records, zoals een mediane dealgrootte of een ranglijst, gaat naar Mate in Customermates Cloud, naar je eigen AI-client via MCP, of naar Excel na een export.
+Een sales dashboard in je CRM maakt tellingen en totalen van wat al in je CRM staat, zodat vragen als "wat zit er in de pipeline?" of "welke klanten brachten de meeste omzet?" een antwoord krijgen zonder spreadsheet. In Customermates gebeurt dat op drie plekken: dashboardgrafieken, lijsten gegroepeerd op een veld en de gewogen waarde op elke deal. Alles wat echt rekenwerk vraagt over veel records, zoals een mediane dealgrootte of een ranglijst, gaat naar Mate in Customermates Cloud, naar je eigen AI-client via MCP, of naar Excel na een export.
 
-CRM rapportage is hier bewust klein gehouden. Heb je conversietracking in de tijd, tijd in fase, quota of omzetprognoses nodig, dan noemt het onderdeel over de beperkingen tools die dat wel doen.
+CRM-rapportage is hier bewust klein gehouden. Heb je conversietracking in de tijd, tijd in fase, quota of omzetprognoses nodig, dan noemt het onderdeel over de beperkingen tools die dat wel doen.
 
 ## Wat is een sales dashboard en hoe maak je een goed dashboard? [#wat-is-een-sales-dashboard]
 
@@ -93,7 +93,7 @@ Het tweede soort widget, de **Activiteitentijdlijn**, is een feed van recordwijz
 
 ## Rapporten voor een klein team en hoe je elk bouwt
 
-Deze recepten gaan uit van een lijst met deals met een veld Fase met enkele keuze plus twee velden met enkele keuze die je zelf toevoegt: "Leadbron" en "Reden van verlies".
+Deze recepten gaan uit van een dealslijst met een veld Fase van het type Enkele keuze, plus twee velden van hetzelfde type die je zelf toevoegt: "Leadbron" en "Reden van verlies".
 
 | Vraag | Bron | Maat | Groepering | Filters |
 |---|---|---|---|---|
@@ -107,7 +107,7 @@ Deze recepten gaan uit van een lijst met deals met een veld Fase met enkele keuz
 
 Taken hebben geen ingebouwde vervaldatum. Het veld Status in de laatste rij is een veld met enkele keuze dat je aan je takenlijst toevoegt, en je kunt het net als elk ander veld hernoemen, wijzigen of verwijderen.
 
-Twee vragen beantwoord je beter met een lijst dan met een grafiek. **Wie werkt aan welke deals?** Schakel de lijst met deals over op het bord en groepeer op **Toegewezen**: elke persoon krijgt een kolom met het aantal deals en de totalen. **Hoeveel deals openden we per maand?** Groepeer de dealtabel op aanmaakdatum, per maand. Opgeslagen als weergaven blijven ze beide één klik weg, en je kunt ze met het team delen.
+Twee vragen beantwoord je beter met een lijst dan met een grafiek. **Wie werkt aan welke deals?** Schakel de lijst met deals over op het bord en groepeer op **Toegewezen**: elke persoon krijgt een kolom met het aantal deals en de totalen. **Hoeveel deals openden we per maand?** Groepeer de dealtabel op aanmaakdatum, per maand. Opgeslagen als weergaven zijn ze allebei maar één klik verwijderd, en je kunt ze met het team delen.
 
 Een derde vraag gaat over opvolging: **Wat is de volgende stap?** Voeg een widget **Aankomend** toe op een datumveld zoals Volgende stap. Hij toont de records die de komende 14 dagen aan de beurt zijn, met een sectie **Achterstallig** voor eerdere datums, zodat de volgende stappen op je dashboard staan als je inlogt. Filter afgeronde records weg, zodat alleen open records als achterstallig tellen.
 
@@ -140,7 +140,7 @@ Mate gebruikt gehoste AI-credits, per actieve gebruiker per maand inbegrepen in 
 
 ## Wat de rapportage van Customermates niet doet, en wat je dan gebruikt
 
-Customermates publiceert deze pagina. Gegevens van leveranciers: verificatie op 8 oktober 2026 op de eigen pagina's van de leveranciers.
+Customermates publiceert deze pagina. De gegevens van andere leveranciers zijn op 8 oktober 2026 gecontroleerd op hun eigen pagina's.
 
 | Je hebt nodig | In Customermates | Waar je kijkt |
 |---|---|---|
@@ -154,10 +154,10 @@ Exporteer de lijst voor een eenmalige analyse als Excel-werkmap via het menu **M
 
 ## Hoe rapportage samenhangt met Mate, MCP en de API
 
-**Mate (Customermates Cloud).** Mate heeft een analysetool met alleen leesrechten voor vragen die rekenwerk over veel records vragen: een mediaan, een ranglijst, een winstkans of een koppeling tussen deals en organisaties. Het leest de records die jouw rol kan zien, rekent in een geïsoleerde sandbox en wijzigt niets. Elke vraag gebruikt gehoste AI-credits. Een voorbeeld:
+**Mate (Customermates Cloud).** Mate heeft een analysetool met alleen leesrechten voor vragen waarvoor rekenwerk over veel records nodig is: een mediaan, een ranglijst, een winpercentage of een koppeling tussen deals en organisaties. De tool leest de records die jouw rol kan zien, rekent in een geïsoleerde sandbox en wijzigt niets. Elke vraag gebruikt gehoste AI-credits. Een voorbeeld:
 
 ```text
-Wat is voor deals die sinds 1 juli op Gewonnen of Verloren zijn beland de winstkans per leadbron, wat is de mediane waarde van gewonnen deals en welke drie organisaties brachten de meeste gewonnen waarde?
+Wat is voor deals die sinds 1 juli op Gewonnen of Verloren zijn beland het winpercentage per leadbron, wat is de mediane waarde van gewonnen deals en welke drie organisaties brachten de meeste gewonnen waarde?
 ```
 
 Het antwoord is een chatbericht, geen opgeslagen grafiek. Mate kan ook dashboardwidgets voor je maken of wijzigen als je ze beschrijft.
@@ -200,7 +200,7 @@ Je exporteert records, geen grafieken. Elke lijst exporteert naar een Excel-werk
 </FaqItem>
 
 <FaqItem question="Welke rapporten zitten in het Starter-abonnement?">
-Alle grafiekwidgets, de gewogen pipeline, gegroepeerde lijsten, de activiteitentijdlijn van recordwijzigingen en XLSX-export zitten in Starter. Pro voegt berichten en agenda-afspraken aan de tijdlijn toe. De analyse van Mate vraagt Customermates Cloud en gehoste AI-credits, die elk betaald Cloud-abonnement bevat.
+Alle grafiekwidgets, de gewogen pipeline, gegroepeerde lijsten, de activiteitentijdlijn van recordwijzigingen en XLSX-export zitten in Starter. Pro voegt berichten en agenda-afspraken aan de tijdlijn toe. De analyse van Mate vereist Customermates Cloud en gehoste AI-credits, die elk betaald Cloud-abonnement bevat.
 </FaqItem>
 
 <FaqItem question="Kan ik rapporten bouwen met ChatGPT of Claude?">
