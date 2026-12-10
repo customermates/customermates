@@ -22,7 +22,7 @@ sections:
       - title: "Ajuste as listas ao seu negócio"
         description: "Abra Modelo de dados e crie ou renomeie listas em Geral para que usem as palavras da sua equipe; depois edite as opções de etapa e as probabilidades na lista de negócios. Uma consultoria poderia usar Projetos com as etapas Consulta, Escopo, Proposta enviada, Ganho e Perdido."
       - title: "Importe um tipo de registro"
-        description: "Use Mais ações › Adicionar de um arquivo na lista de contatos e associe as colunas da planilha aos campos. O assistente lê arquivos .xlsx, .xls e .csv; salve antes qualquer outro formato de planilha em um deles. Importe as organizações antes dos contatos e dos negócios, para que os vínculos sejam associados pelo nome. Nosso guia do modelo de CRM em Excel mostra um layout de planilha que se associa sem atrito."
+        description: "Use Mais ações › Adicionar de um arquivo na lista de contatos e associe as colunas da planilha aos campos. O assistente lê arquivos .xlsx, .xls e .csv; salve antes qualquer outro formato de planilha em um deles. Importe as organizações antes dos contatos e dos negócios, para que os vínculos sejam associados pelo nome. Nosso guia do modelo de CRM em Excel mostra um layout de planilha que se associa aos campos sem ajustes."
       - title: "Adicione o campo de que você vai sentir falta"
         description: "As tarefas não têm prazo embutido. Se você trabalha com datas de follow-up, adicione um campo de Data como \"Próximo passo\" aos negócios ou às tarefas em Modelo de dados, com Adicionar › Campo, e salve uma visualização ordenada por ele."
       - title: "Convide a equipe"
@@ -103,15 +103,15 @@ Assim, o CRM continua do tamanho do seu trabalho. Quando a equipe cresce ou os c
 | Mais contas conectadas por pessoa, compartilhamento de uma conta conectada inteira com a equipe | Business, [[commercial.price.business.monthly]] por usuário ao mês, [[commercial.entitlement.business.includedAccountsPerUser]] contas conectadas por usuário |
 | Rodar a edição Community no seu próprio servidor | [Hospedagem própria](/features/self-hosted), conjunto de recursos do Starter, sem caixa de entrada e sem Mate |
 
-Uma equipe de três pessoas no Starter paga [[commercial.price.starter.monthly.seats.3]] por mês. A mesma equipe no Pro paga [[commercial.price.pro.monthly.seats.3]] por mês. A cobrança é mensal; todo plano pago da nuvem inclui créditos de IA hospedados mensais por usuário ativo para o Mate, veja os [preços](/pricing). O teste de [[commercial.trial.days]] dias roda no Pro e não exige cartão de crédito.
+Uma equipe de três pessoas no Starter paga [[commercial.price.starter.monthly.seats.3]] por mês. A mesma equipe no Pro paga [[commercial.price.pro.monthly.seats.3]] por mês. A cobrança é mensal; todo plano pago da nuvem inclui créditos mensais de IA hospedada por usuário ativo para o Mate, veja os [preços](/pricing). O teste de [[commercial.trial.days]] dias roda no Pro e não exige cartão de crédito.
 
 ## O que este CRM simples deixa de fora
 
 <AcquisitionCallout title="Confira estes pontos antes de se comprometer" variant="boundary">
-Sem tarefas recorrentes. Sem app para celular; o app web roda no navegador. Sem sequências de e-mail nem envio em massa. Sem construtor visual de fluxos de trabalho embutido.
+Sem tarefas recorrentes. Sem app para celular; o app web roda no navegador. Sem sequências de e-mail nem envio em massa. Sem construtor visual livre de fluxos de trabalho com ramificações.
 </AcquisitionCallout>
 
-A automação existe, mas fica em dois lugares separados. No Customermates Cloud, as [Rotinas](/docs/app-routines) executam uma instrução salva por meio do Mate, em um horário ou quando um registro muda, usando créditos de IA hospedados. Uma rotina roda como o seu dono e vê o que esse dono vê. Para fluxos baseados em regras, você conecta uma instância do n8n que opera ou assina por fora, por meio de webhooks, da API REST ou do nó da comunidade.
+A automação existe, mas fica em três lugares separados. As [Automações](/docs/app-automations) funcionam sem IA, com regras fixas de Quando, Se e Então: elas lembram você antes de uma data, criam uma tarefa de follow-up ou avisam no sino de notificações e por e-mail. No Customermates Cloud, as [Rotinas](/docs/app-routines) executam uma instrução salva por meio do Mate, em um horário ou quando um registro muda, usando créditos de IA hospedada. Uma rotina é executada com a conta de quem a criou e vê o que essa pessoa vê. Para fluxos baseados em regras, você conecta uma instância do n8n que opera ou assina por fora, por meio de webhooks, da API REST ou do nó da comunidade.
 
 Se a sua equipe depende de lembretes por notificação no celular, ou quer um plano gratuito para sempre, uma das ferramentas abaixo provavelmente é um começo melhor.
 
@@ -125,11 +125,11 @@ O Customermates publica esta página. A tabela descreve cada ferramenta pelo que
 | OnePageCRM | Next Actions com notificações de lembrete e apps nativos para Android e iOS em todos os planos, teste de 21 dias | Lembretes de follow-up e um app para celular importam mais |
 | CentralStationCRM | Pacote Starter gratuito para até 3 usuários e 200 contatos; dados de clientes e anexos mantidos na Alemanha pelo fornecedor | Você quer uma ferramenta alemã gratuita e uma base pequena de contatos |
 | HubSpot CRM gratuito | Gratuito, sem prazo de validade, para até dois usuários e 1.000 contatos | Você precisa de um CRM gratuito e talvez compre depois as ferramentas de marketing do HubSpot |
-| Customermates | Código-fonte disponível, configuração do espaço de trabalho com IA na nuvem, caixa de entrada a partir do Pro, Mate na nuvem, MCP para o seu próprio cliente de IA | As conversas com clientes e a ajuda da IA nos registros importam mais para você |
+| Customermates | Código aberto, configuração do espaço de trabalho com IA na nuvem, caixa de entrada a partir do Pro, Mate na nuvem, MCP para o seu próprio cliente de IA | As conversas com clientes e a ajuda da IA nos registros importam mais para você |
 
 ## Como ele se conecta quando você precisa de mais
 
-O começo simples não tranca nada. A API REST está em todos os planos e os webhooks em todos os planos pagos, e o seu próprio cliente de IA (Claude, ChatGPT e outros) pode ler e atualizar registros por meio do [MCP](/docs/mcp). No Customermates Cloud, o Mate prepara resumos e rascunhos de resposta e usa créditos de IA hospedados. O banco de dados da nuvem está configurado na região AWS de Frankfurt; a página de [subprocessadores](/subprocessors) lista os provedores envolvidos, inclusive os dos EUA, e há um [DPA](/dpa) disponível.
+O começo simples não tranca nada. A API REST está em todos os planos e os webhooks em todos os planos pagos, e o seu próprio cliente de IA (Claude, ChatGPT e outros) pode ler e atualizar registros por meio do [MCP](/docs/mcp). No Customermates Cloud, o Mate prepara resumos e rascunhos de resposta e usa créditos de IA hospedada. O banco de dados da nuvem está configurado na região AWS de Frankfurt; a página de [subprocessadores](/subprocessors) lista os provedores envolvidos, inclusive os dos EUA, e há um [DPA](/dpa) disponível.
 
 ## Perguntas frequentes
 
@@ -139,7 +139,7 @@ O mais fácil é aquele cuja estrutura já combina com o seu trabalho. Procure u
 </FaqItem>
 
 <FaqItem question="Existe uma versão gratuita do Customermates?">
-A nuvem tem um plano gratuito para [[commercial.limit.free.maxMembers]] pessoa e [[commercial.limit.free.maxRecords]] registros, sem caixa de entrada, Mate nem rotinas. Ela também tem um teste de [[commercial.trial.days]] dias sem cartão de crédito. A edição Community, com o código-fonte disponível, pode ser hospedada por conta própria para uso interno sem custo de licença, com o conjunto de recursos do Starter e sem caixa de entrada nem Mate. Se você também precisa de hospedagem gratuita, o HubSpot e o CentralStationCRM oferecem planos gratuitos com limites de usuários e de contatos.
+A nuvem tem um plano gratuito para [[commercial.limit.free.maxMembers]] pessoa e [[commercial.limit.free.maxRecords]] registros, sem caixa de entrada, Mate nem rotinas. Ela também tem um teste de [[commercial.trial.days]] dias sem cartão de crédito. A edição Community (Sustainable Use License) pode ser hospedada por conta própria para o seu próprio negócio sem custo de licença, com o conjunto de recursos do Starter e sem caixa de entrada nem Mate. Se você também precisa de hospedagem gratuita, o HubSpot e o CentralStationCRM oferecem planos gratuitos com limites de usuários e de contatos.
 </FaqItem>
 
 <FaqItem question="Posso migrar do Excel para o Customermates?">
@@ -163,7 +163,7 @@ No Customermates, uma equipe de três pessoas paga [[commercial.price.starter.mo
 </FaqItem>
 
 <FaqItem question="Um CRM simples faz sentido para uma pessoa só?">
-Faz, se você tem mais do que um punhado de negócios ou clientes em aberto e perde o fio de com quem falou por último. Um consultor solo no Starter tem o modelo completo de registros e um pipeline. Se você precisa sobretudo de uma lista de contatos, uma planilha ainda pode bastar.
+Faz, se você tem mais do que um punhado de negócios ou clientes em aberto e já não lembra com quem falou por último. Um consultor solo no Starter tem o modelo completo de registros e um pipeline. Se você precisa sobretudo de uma lista de contatos, uma planilha ainda pode bastar.
 </FaqItem>
 
 <FaqItem question="Preciso de conhecimentos técnicos?">
