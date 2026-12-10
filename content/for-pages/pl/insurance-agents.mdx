@@ -20,7 +20,7 @@ hero:
 
 cta:
   action: "Rób follow-up przed każdym odnowieniem"
-  description: "Zaimportuj listę potencjalnych klientów z Excela, dodaj do każdej szansy Datę odnowienia i zapisz widok, który sprawdzasz w każdy poniedziałek. Twój okres próbny trwa [[commercial.trial.days]] dni w planie Pro, bez karty kredytowej, a Twój AMS zostaje zapisem polis, szkód i prowizji."
+  description: "Zaimportuj listę potencjalnych klientów z Excela, dodaj do każdej szansy Datę odnowienia i zapisz widok, który sprawdzasz w każdy poniedziałek. Twój okres próbny trwa [[commercial.trial.days]] dni w planie Pro, bez karty kredytowej, a Twój AMS pozostaje ewidencją polis, szkód i prowizji."
   buttonLeftText: "Zacznij [[commercial.trial.days]]-dniowy okres próbny"
   buttonLeftHref: /auth/signup?job=followup
   buttonRightText: "Poznaj przestrzeń roboczą"
@@ -31,7 +31,7 @@ useCases:
   eyebrow: "Jak możesz z tego korzystać"
   title: "Dla agentów ubezpieczeniowych. Trzy zadania, jedna przestrzeń robocza."
   items:
-    - title: "Bądź przed odnowieniami"
+    - title: "Wyprzedzaj terminy odnowień"
       description: "Dodaj datę odnowienia do każdej szansy sprzedaży i posortuj po niej zapisany widok, żeby zbliżające się przeglądy pojawiały się, zanim nadejdzie termin. Mate może przygotować wiadomość o odnowieniu do Twojego sprawdzenia."
       href: /features/follow-up
       linkLabel: "Zobacz follow-up"
@@ -48,9 +48,9 @@ useCases:
       visual: contacts
 ---
 
-Terminy odnowień nadają rytm pracy agencji, a oferta ubezpieczenia bez odpowiedzi to sprzedaż, która się wymyka. Customermates to CRM ubezpieczenia do sprzedaży i odnowień: stoi obok Twojego systemu do zarządzania agencją (AMS) i trzyma w polu widzenia stronę sprzedażową: potencjalnych klientów, przeglądy odnowień, partnerów polecających i ludzi, którzy do Ciebie piszą. W Customermates Cloud od Pro e-mail i WhatsApp klienta są przy kontakcie, a Mate lub Twój własny agent AI (Claude, ChatGPT albo dowolny klient obsługujący MCP) przygotowuje odpowiedź i kolejny krok, które sprawdzasz, poprawiasz i wysyłasz. Nie zarządza polisami, nie pobiera danych od ubezpieczycieli, nie kalkuluje ofert ani nie uzgadnia prowizji; jeśli chcesz jednego systemu do tego wszystkiego, potrzebujesz AMS lub pakietu dla ubezpieczeń, a tabela niżej wymienia kilka z nich.
+Terminy odnowień nadają rytm pracy agencji, a oferta ubezpieczenia bez odpowiedzi to sprzedaż, która się wymyka. Customermates to CRM ubezpieczenia do sprzedaży i odnowień: stoi obok Twojego systemu do zarządzania agencją (AMS) i trzyma w polu widzenia sprzedażową część pracy: potencjalnych klientów, przeglądy odnowień, partnerów polecających i ludzi, którzy do Ciebie piszą. W Customermates Cloud od Pro e-mail i WhatsApp klienta są przy kontakcie, a Mate lub Twój własny agent AI (Claude, ChatGPT albo dowolny klient obsługujący MCP) przygotowuje odpowiedź i kolejny krok, które sprawdzasz, poprawiasz i wysyłasz. Nie zarządza polisami, nie pobiera danych od ubezpieczycieli, nie kalkuluje ofert ani nie uzgadnia prowizji; jeśli chcesz jednego systemu do tego wszystkiego, potrzebujesz AMS lub pakietu dla ubezpieczeń, a tabela niżej wymienia kilka z nich.
 
-**Krótko:** CRM ubezpieczenia nie jest programem do obsługi polis. To narzędzie do tego, co dzieje się przed polisą i wokół niej: kto zapytał o ofertę, kiedy kończy się ochrona klienta i do kogo trzeba wrócić. Jeśli więcej sprzedajesz, niż obsługujesz, zacznij od CRM; jeśli więcej obsługujesz, niż sprzedajesz, potrzebujesz najpierw programu do obsługi agencji i polis (AMS), a CRM dokłada obok.
+**Krótko:** CRM ubezpieczenia nie jest programem do obsługi polis. To narzędzie do tego, co dzieje się przed polisą i wokół niej: kto zapytał o ofertę, kiedy kończy się ochrona klienta i do kogo trzeba wrócić. Jeśli więcej sprzedajesz, niż obsługujesz, zacznij od CRM; jeśli więcej obsługujesz, niż sprzedajesz, potrzebujesz najpierw programu do obsługi agencji i polis (AMS), a CRM dodajesz obok.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Dla kogo">
@@ -97,7 +97,7 @@ Marka pojazdu albo adres ubezpieczanej nieruchomości mogą być własnymi polam
 
 ## Konfiguracja dla ubezpieczeń w Customermates
 
-Nowa przestrzeń robocza zaczyna się bez list: tworzysz potrzebne listy (kontakty, organizacje, szanse sprzedaży lub własne) w **Modelu danych** albo pozwalasz, by zbudowała je konfiguracja z AI w chmurze. Jeden ze sposobów odwzorowania pięciu list dla agencji; każda nazwa pola poniżej to przykład, który tworzysz samodzielnie.
+Nowa przestrzeń robocza zaczyna się bez list: tworzysz potrzebne listy (kontakty, organizacje, szanse sprzedaży lub własne) w **Modelu danych** albo pozwalasz, by zbudowała je konfiguracja z AI w chmurze. Oto jeden ze sposobów odwzorowania pięciu list dla agencji; każda nazwa pola poniżej to przykład, który tworzysz samodzielnie.
 
 | Typ rekordu | Do czego służy | Przykładowe pola własne |
 |---|---|---|
@@ -126,7 +126,7 @@ Udostępnij **Zatrzymane** całej agencji lub wybranym rolom, aby zespół dopyt
 
 W Customermates Cloud od Pro [ujednolicona skrzynka odbiorcza](/features/unified-inbox) łączy e-maile z Gmaila, Outlooka lub IMAP z WhatsAppem, LinkedInem, Instagramem i Telegramem. Odpowiadasz w oryginalnym kanale, a rozmowa pokazuje się przy kontakcie, którego adres e-mail, numer telefonu lub profil pasuje. Powiązanie rozmowy z szansą sprzedaży to osobny krok, wykonywany przez Ciebie lub Mate. Polisy zostają w Twoim AMS.
 
-Liczba połączonych kont w cenie na użytkownika: Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]]. Agent, który chce mieć w skrzynce pocztę i WhatsAppa, potrzebuje Business. Rozmowy z Twoich własnych kont pozostają prywatne, dopóki nie udostępnisz wątku, albo, w Business i wyżej, całego konta.
+Liczba połączonych kont w cenie na użytkownika: Pro [[commercial.entitlement.pro.includedAccountsPerUser]], Business [[commercial.entitlement.business.includedAccountsPerUser]]. Agent, który chce mieć w skrzynce pocztę i WhatsAppa, potrzebuje planu Business. Rozmowy z Twoich własnych kont pozostają prywatne, dopóki nie udostępnisz wątku albo, w planie Business i wyższych, całego konta.
 
 ### Rutyna odnowień z Mate (Customermates Cloud)
 
@@ -164,7 +164,7 @@ Nie ma natywnego konektora do ubezpieczycieli, kalkulatorów ofert ani żadnego 
 - Bez rejestru polis, pobierania danych od ubezpieczycieli, porównywania składek, e-podpisu, obsługi szkód i uzgadniania prowizji.
 - Zadania nie mają wbudowanego terminu. Użyj pola daty i zapisanego widoku; automatyzacja na tej dacie może Ci przypomnieć.
 - Bez sekwencji e-maili, kampanii odnowieniowych i masowej wysyłki. Follow-up robi się jedna rozmowa po drugiej.
-- Bez telefonii i SMS-ów oraz aplikacji mobilnej.
+- Bez telefonii, SMS-ów i aplikacji mobilnej.
 - Brak uprawnień na poziomie pól. Rola niestandardowa z dostępem do odczytu ustawionym na **Przypisane** ogranicza agenta sprzedaży do jego własnych rekordów. Informacje o zdrowiu i akta szkód trzymaj poza CRM.
 
 Customermates publikuje tę stronę. Dane dostawców, w tym cenę Less Annoying CRM, sprawdzono 8 października 2026 na stronie każdego z nich.
@@ -200,7 +200,7 @@ Każdy płatny plan chmurowy dodaje miesięczne hostowane kredyty AI dla Mate na
 
 ## Dla ubezpieczycieli i MGA zarządzających brokerami
 
-Ta sama konfiguracja działa dla zespołu dystrybucji ubezpieczyciela lub MGA: domy brokerskie jako organizacje, ich producenci i zarządzający jako kontakty, a każde wdrożenie partnera lub wspólna okazja jako szansa sprzedaży. Upoważnienia, dane o produkcji i zestawienia prowizji zostają w systemach głównych. Customermates nie jest platformą polisową, szkodową ani underwritingową.
+Ta sama konfiguracja działa dla zespołu dystrybucji ubezpieczyciela lub MGA: domy brokerskie jako organizacje, ich pośrednicy i właściciele jako kontakty, a każde wdrożenie partnera lub wspólna okazja jako szansa sprzedaży. Pełnomocnictwa, dane o produkcji i zestawienia prowizji zostają w systemach głównych. Customermates nie jest platformą polisową, szkodową ani underwritingową.
 
 ## Najczęściej zadawane pytania
 
