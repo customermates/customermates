@@ -15,7 +15,7 @@ sections:
       description: "Sur la page de tarifs de Salesforce, Digital Channels relève de Service Cloud. Dès Pro, Customermates réunit e-mail, LinkedIn, WhatsApp, Instagram et Telegram dans une boîte de réception, à côté du client."
     - title: "Un brouillon de réponse, pas un module en plus"
       description: "Dans Customermates Cloud, Mate rédige des réponses, résume les fils et met à jour contacts et affaires, avec des crédits IA hébergés. Ou connectez votre propre Claude ou ChatGPT via MCP."
-    - title: "Au mois, avec code source disponible"
+    - title: "Au mois, et open source"
       description: "La facturation est mensuelle, sans engagement annuel, et la Community Edition tourne sur votre propre serveur avec Docker Compose et PostgreSQL 16, API REST, webhooks et MCP compris."
   switchSteps: true
 
@@ -85,7 +85,7 @@ comparison:
   - title: Licence et hébergement
     features:
       - name: Licence
-        source: Source-available (Sustainable Use License)
+        source: Open source (Sustainable Use License)
         competitor: false
       - name: Auto-hébergement
         source: Docker Compose (sans boîte de réception ni Mate)
@@ -107,7 +107,7 @@ cta:
   hint: "✓ Sans carte bancaire ✓ [[commercial.trial.days]] premiers jours gratuits"
 ---
 
-> Une bonne alternative à Salesforce dépend de la partie de Salesforce qui vous manquerait. Si vous comptez sur les prévisions, les devis, les circuits de validation ou les applications AppExchange, restez, ou comparez avec HubSpot et Zoho CRM. Si vous voulez un logiciel que vous pouvez lire et héberger sur votre propre serveur, regardez SuiteCRM et Twenty (open source) ou Customermates (source-available). Si vous êtes un petit cabinet de conseil ou une agence dont les clients écrivent sur WhatsApp et LinkedIn aussi souvent que par e-mail, et que vous préférez payer mois par mois plutôt que signer pour un an, Customermates est conçu pour ce cas. Customermates publie ce comparatif ; chaque information sur Salesforce vient de salesforce.com et a été vérifiée le 8 octobre 2026.
+> Une bonne alternative à Salesforce dépend de la partie de Salesforce qui vous manquerait. Si vous comptez sur les prévisions, les devis, les circuits de validation ou les applications AppExchange, restez, ou comparez avec HubSpot et Zoho CRM. Si vous voulez un logiciel que vous pouvez lire et héberger sur votre propre serveur, regardez SuiteCRM, Twenty ou Customermates, tous trois open source. Si vous êtes un petit cabinet de conseil ou une agence dont les clients écrivent sur WhatsApp et LinkedIn aussi souvent que par e-mail, et que vous préférez payer mois par mois plutôt que signer pour un an, Customermates est conçu pour ce cas. Customermates publie ce comparatif ; chaque information sur Salesforce vient de salesforce.com et a été vérifiée le 8 octobre 2026.
 
 ## Quelle alternative pour quelle raison
 
@@ -177,11 +177,11 @@ Un petit cabinet de conseil ou une petite agence a rarement besoin de toute la p
 
 **Les conversations à côté de l’affaire.** Dès Pro, la [boîte de réception unifiée](/features/unified-inbox) réunit dans une seule liste les boîtes Gmail, Outlook et IMAP, LinkedIn (y compris Sales Navigator et Recruiter), WhatsApp, Instagram et Telegram. Vous liez les personnes d’un fil à des contacts et vous répondez sur le canal d’origine. Un fil reste privé jusqu’à ce que son propriétaire le partage avec le CRM ; partager un compte connecté entier demande Business.
 
-**Une IA qui tient les enregistrements à jour.** Dans Customermates Cloud, Mate résume des fils, rédige des réponses et met à jour les contacts et les affaires, avec des crédits d’IA hébergée. Il demande une nouvelle validation avant les suppressions, mais envoie un message sans en demander quand vous le lui dites : demandez des brouillons quand vous voulez relire d’abord. Les routines exécutent une instruction enregistrée selon un planning ou quand un enregistrement change, en tant que leur propriétaire : [[commercial.entitlement.starter.includedRoutinesPerUser]] par utilisateur avec Starter, [[commercial.entitlement.pro.includedRoutinesPerUser]] avec Pro, [[commercial.entitlement.business.includedRoutinesPerUser]] avec Business.
+**Une IA qui tient les enregistrements à jour.** Dans Customermates Cloud, Mate résume des fils, rédige des réponses et met à jour les contacts et les affaires, avec des crédits d’IA hébergée. Il demande une nouvelle validation avant les suppressions, mais envoie un message sans en demander quand vous le lui dites : demandez des brouillons quand vous voulez relire d’abord. Les routines exécutent une instruction enregistrée selon un planning ou quand un enregistrement change, avec les droits de leur propriétaire : [[commercial.entitlement.starter.includedRoutinesPerUser]] par utilisateur avec Starter, [[commercial.entitlement.pro.includedRoutinesPerUser]] avec Pro, [[commercial.entitlement.business.includedRoutinesPerUser]] avec Business.
 
 Vous payez déjà Claude ou ChatGPT ? Connectez-le plutôt au [serveur MCP](/docs/mcp). Ses appels au modèle passent par votre propre fournisseur d’IA, pas par des crédits hébergés.
 
-**Source-available, avec le choix de l’hébergement.** La Community Edition fonctionne sur votre propre serveur avec Docker Compose et PostgreSQL 16, l’[API REST](/features/api), les webhooks et MCP compris. Une [installation auto-hébergée](/features/self-hosted) n’a ni boîte de réception, ni Mate, ni crédits hébergés. Dans Customermates Cloud, la base de données est configurée dans la région AWS de Francfort, un [accord de traitement des données](/dpa) est disponible, et les [sous-traitants](/subprocessors), fournisseurs américains compris, sont listés.
+**Open source, avec le choix de l’hébergement.** La Community Edition fonctionne sur votre propre serveur avec Docker Compose et PostgreSQL 16, l’[API REST](/features/api), les webhooks et MCP compris. Une [installation auto-hébergée](/features/self-hosted) n’a ni boîte de réception, ni Mate, ni crédits hébergés. Dans Customermates Cloud, la base de données est configurée dans la région AWS de Francfort, un [accord de traitement des données](/dpa) est disponible, et les [sous-traitants](/subprocessors), fournisseurs américains compris, sont listés.
 
 ## Là où Customermates est le mauvais choix
 
@@ -198,7 +198,7 @@ Prenons un cabinet de conseil de cinq personnes. Deux associés gagnent des miss
 
 | Dans Salesforce | Dans Customermates |
 |---|---|
-| Comptes | Organisations, renommées « Comptes » dans les paramètres de l’entreprise |
+| Comptes | Organisations, renommées « Comptes » dans Modèle de données |
 | Contacts et prospects | Contacts, plus un champ à choix unique « Statut du prospect » et une vue enregistrée « Prospects ouverts » |
 | Opportunités | Affaires, renommées « Opportunités » |
 | Étape et probabilité | Le champ d’étape, un choix unique avec une probabilité par option |
@@ -240,7 +240,7 @@ Pour deux utilisateurs, la Free Suite de Salesforce ne coûte rien tant que quel
 </FaqItem>
 
 <FaqItem question="Quelle est une bonne alternative open source à Salesforce ?">
-SuiteCRM a l’ensemble de modules le plus large, marketing, service et devis compris. Twenty convient aux équipes qui veulent leurs propres objets. Customermates démarre sans listes, vous laisse créer celles dont vous avez besoin et se concentre sur les conversations avec les clients et sur l’IA : la Community Edition (source-available) fonctionne avec Docker Compose, et la version cloud ajoute la boîte de réception unifiée et Mate. Le [guide des CRM open source](/features/self-hosted) compare d’autres options.
+SuiteCRM a l’ensemble de modules le plus large, marketing, service et devis compris. Twenty convient aux équipes qui veulent leurs propres objets. Customermates démarre sans listes, vous laisse créer celles dont vous avez besoin et se concentre sur les conversations avec les clients et sur l’IA : la Community Edition (open source) fonctionne avec Docker Compose, et la version cloud ajoute la boîte de réception unifiée et Mate. Le [guide des CRM open source](/features/self-hosted) compare d’autres options.
 </FaqItem>
 
 <FaqItem question="Combien coûte Salesforce par mois ?">
