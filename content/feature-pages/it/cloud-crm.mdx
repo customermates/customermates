@@ -29,7 +29,7 @@ acquisition:
       - claim:no-predictive-sales-analytics
       - claim:no-self-hosted-inbox
   cta:
-    action: "Prova Customermates Cloud sul follow up dei tuoi clienti"
+    action: "Prova Customermates Cloud sul follow-up dei tuoi clienti"
     description: "Avvia la prova Pro di [[commercial.trial.days]] giorni, collega un account e-mail o LinkedIn e verifica se le conversazioni e il passo successivo di ogni cliente sono più facili da seguire di oggi."
     buttonLeftText: "Inizia la tua prova di [[commercial.trial.days]] giorni"
     buttonLeftHref: /auth/signup?job=followup
@@ -99,7 +99,7 @@ hero:
   hint: "Nessuna carta di credito richiesta • Piani mensili • Opzione self-hosted separata"
 
 cta:
-  action: "Prova Customermates Cloud sul follow up dei tuoi clienti"
+  action: "Prova Customermates Cloud sul follow-up dei tuoi clienti"
   description: "Avvia la prova Pro di [[commercial.trial.days]] giorni, collega un account e-mail o LinkedIn e verifica se le conversazioni e il passo successivo di ogni cliente sono più facili da seguire di oggi."
   buttonLeftText: "Inizia la tua prova di [[commercial.trial.days]] giorni"
   buttonLeftHref: /auth/signup?job=followup
@@ -110,7 +110,7 @@ cta:
 
 Un **CRM cloud** (chiamato anche software CRM cloud, CRM online o CRM in hosting) è un software di gestione delle relazioni con i clienti che il fornitore ospita e gestisce, così il tuo team lo usa in un browser e non installa, non aggiorna e non salva nulla da sé. Customermates è un CRM cloud: un CRM gestito il cui database principale è configurato a Francoforte, costruito su una Community Edition che puoi anche installare in autonomia con Docker.
 
-**Cosa cambia il cloud per il follow up.** Quando il CRM gira nel cloud, le tue conversazioni LinkedIn ed e-mail possono stare sulla scheda del cliente e Mate può prepararvi la risposta. Su Customermates Cloud questo parte da Pro, e la prova gratuita dura [[commercial.trial.days]] giorni su Pro. Un nucleo self-hosted mantiene i record dei clienti e MCP ma non ha né posta in arrivo né Mate, quindi il follow up preparato è una funzione del cloud.
+**Cosa cambia il cloud per il follow-up.** Quando il CRM gira nel cloud, le tue conversazioni LinkedIn ed e-mail possono stare sulla scheda del cliente e Mate può prepararvi la risposta. Su Customermates Cloud questo parte da Pro, e la prova gratuita dura [[commercial.trial.days]] giorni su Pro. Un nucleo self-hosted mantiene i record dei clienti e MCP ma non ha né posta in arrivo né Mate, quindi il follow-up preparato è una funzione del cloud.
 
 <ProofRail label="Funzioni verificate di Customermates Cloud">
   <ProofItem label="Record">Elenchi configurabili, creati nel Modello dati</ProofItem>
@@ -152,7 +152,7 @@ Tre configurazioni si confondono. Un CRM cloud (SaaS) è gestito dal fornitore. 
 | Uscita ed esportazione | Dipende dagli strumenti di esportazione e dal contratto del fornitore | Accesso diretto al database | Accesso diretto al database più l’esportazione del prodotto |
 | Adatto tipicamente a | Team senza capacità IT che vogliono partire in fretta | Organizzazioni con regole interne di hosting e personale IT | Team che devono o vogliono controllare dove vivono i dati e sanno gestirli |
 
-L’open source è una licenza, non un modello di hosting: un CRM open source può essere offerto come servizio cloud o gestito da te. La guida alle opzioni di CRM open source confronta quelle che si possono installare in autonomia, e il [CRM self-hosted con Docker e PostgreSQL](/features/self-hosted) mostra il lato Customermates.
+L’open source è una licenza, non un modello di hosting: un CRM open source può essere offerto come servizio cloud o gestito da te. La pagina sul [CRM self-hosted](/features/self-hosted) confronta per licenza quelli che si possono installare in autonomia e mostra come Customermates gira con Docker e PostgreSQL.
 
 Una regola pratica ragionevole: scegli un CRM cloud, a meno che un requisito concreto indichi altro, come una policy interna di hosting o un team che gestisce già i propri server.
 
@@ -178,7 +178,7 @@ Per un confronto con data di dieci strumenti con licenza, hosting, piano gratuit
 
 ## Dove si colloca Customermates? (il nostro prodotto)
 
-*Trasparenza: questa pagina la pubblica Customermates.* Customermates è un CRM source-available e nativo per l’IA sviluppato in Germania. Esiste in due forme che condividono il CRM di base ma non hanno le stesse funzioni: Customermates Cloud, che gestisce Customermates, e la Community Edition (source-available), che gestisci tu con Docker Compose e PostgreSQL.
+*Trasparenza: questa pagina la pubblica Customermates.* Customermates è un CRM open source e nativo per l’IA sviluppato in Germania (Sustainable Use License). Esiste in due forme che condividono il CRM di base ma non hanno le stesse funzioni: Customermates Cloud, che gestisce Customermates, e la Community Edition, che gestisci tu con Docker Compose e PostgreSQL.
 
 ### Customermates Cloud o self-hosted?
 
@@ -245,9 +245,9 @@ La fatturazione è mensile per utente, in euro, e non esiste un prezzo annuale. 
 
 ### IA e automazione
 
-Ogni piano del cloud gestito include una capacità di Mate e una quota mensile di crediti IA ospitati specifica del piano per utente attivo. Se Mate sia attivo dipende dalla configurazione attuale dell’ambiente ospitato. Quando è attivo, Mate lavora dentro il CRM, usa i permessi dell’utente corrente e applica controlli di conferma separati alle azioni sensibili.
+Ogni piano a pagamento del cloud gestito include una capacità di Mate e una quota mensile di crediti IA ospitati specifica del piano per utente attivo. Se Mate sia attivo dipende dalla configurazione attuale dell’ambiente ospitato. Quando è attivo, Mate lavora dentro il CRM, usa i permessi dell’utente corrente e applica controlli di conferma separati alle azioni sensibili.
 
-I client IA esterni possono usare il [server MCP di Customermates](/docs/mcp) con un fornitore di modelli e un abbonamento a tua scelta, in ogni piano e nelle installazioni self-hosted. Usano il tuo fornitore e non i crediti ospitati. Per l’automazione, i team possono chiamare REST, ricevere webhook, usare MCP o collegare uno strumento di workflow gestito separatamente come n8n. Customermates non include né il runtime di n8n né i suoi connettori di terze parti.
+I client IA esterni possono usare il [server MCP di Customermates](/docs/mcp) con un fornitore di modelli e un abbonamento a tua scelta, in ogni piano e nelle installazioni self-hosted. Le chiamate al modello passano dal tuo fornitore e non dai crediti ospitati, anche se la ricerca semantica può comunque usare crediti di Customermates. Per l’automazione, i team possono chiamare REST, ricevere webhook, usare MCP o collegare uno strumento di workflow gestito separatamente come n8n. Customermates non include né il runtime di n8n né i suoi connettori di terze parti.
 
 ## Dove Customermates è la scelta sbagliata?
 
@@ -321,8 +321,8 @@ Customermates Cloud si adatta ai team che vogliono un CRM gestito e basato su br
   Ogni piano cloud a pagamento include una capacità di Mate e una quota mensile
   di IA ospitata per utente attivo. La disponibilità effettiva di Mate dipende
   dalla configurazione attuale dell’ambiente ospitato. I client IA esterni
-  possono usare anche MCP con il proprio fornitore e non consumano la quota
-  ospitata.
+  possono usare anche MCP con il proprio fornitore; le loro chiamate al modello
+  non consumano la quota ospitata, la ricerca semantica invece può farlo.
 </FaqItem>
 
 <FaqItem question="Quale piano include la Posta in arrivo unificata?">
