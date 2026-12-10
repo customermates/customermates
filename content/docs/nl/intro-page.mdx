@@ -44,6 +44,12 @@ Een CRM met configureerbare lijsten, velden, relaties en berekeningen, tabel- en
 
 MCP, OpenAPI en n8n authenticeren met een API-sleutel; MCP-clients zoals Claude en ChatGPT kunnen ook via OAuth verbinden, zonder sleutel. Zie [API-sleutels](/docs/api-keys). Webhooks werken andersom: Customermates stuurt elke bezorging naar jouw URL en ondertekent die, als de webhook een secret heeft, zodat je ontvanger die handtekening of een eigen header controleert die je op de webhook hebt ingesteld.
 
+## MCP-server voor klantgesprekken in de support [#mcp-server-for-customer-support]
+
+Schrijven je klanten je per e-mail, via LinkedIn of een messenger in plaats van via een ticketformulier, dan geeft de MCP-server van Customermates je AI-client het gesprek samen met het klantrecord. Op Customermates Cloud vanaf Pro houdt de [Inbox](/docs/app-inbox) die gesprekken bij het record. Claude, ChatGPT of een andere MCP-client leest de geschiedenis met `get_messaging_threads`, slaat het antwoord op als concept met `save_message_draft` en zet de volgende stap op het record; jij controleert het concept in de inbox en verstuurt het. Mate doet hetzelfde in de app, zonder externe client, op basis van de feiten in je kennisbank. Alle tools staan in de [MCP-toolcatalogus](/docs/mcp#tool-catalog).
+
+Customermates is een CRM om klantgesprekken op te volgen, geen helpdesk. Draait je support op een ticketwachtrij met SLA's, houd daarvoor je helpdesk en gebruik Customermates voor de klantrelatie.
+
 ## Ontwerpaanpak [#design-approach]
 
 Customermates behandelt de AI-client als volwaardige gebruiker. Tools hebben opdrachtgerichte namen, fouten zeggen wat je moet doen, relaties veranderen stapsgewijs en het MCP-oppervlak blijft klein (één endpoint, elke tool standaard aan), zodat ook kleinere modellen er betrouwbaar mee overweg kunnen.

@@ -1,12 +1,12 @@
 ---
 title: "Dokumentacja CRM Customermates"
-description: "Otwartoźródłowy CRM do obsługi klientów: rozmowy przy rekordzie klienta, odpowiedzi szkicowane przez Mate lub agenta AI przez MCP, do sprawdzenia i wysłania."
+description: "CRM z dostępnym kodem źródłowym: rozmowy przy rekordzie klienta, odpowiedzi szkicowane przez Mate lub agenta AI przez MCP, do sprawdzenia i wysłania."
 demo:
   src: https://demo.customermates.com/pl/w/male-firmy/dashboard?agentChat=closed
   title: Demo Customermates
 ---
 
-Customermates to otwartoźródłowy CRM dla małych zespołów pracujących z klientami. W Customermates Cloud od planu Pro łączysz pocztę e-mail i LinkedIn oraz WhatsApp, Instagram, Telegram i Messenger, a rozmowy trafiają do rekordu klienta, gdy dane kontaktowe się zgadzają albo gdy sam je powiążesz. Mate, asystent wbudowany w Customermates Cloud, lub Twój własny agent AI przygotowuje odpowiedź i kolejny krok; Ty je sprawdzasz, poprawiasz i wysyłasz. Claude, ChatGPT, Cursor i każdy inny klient obsługujący Model Context Protocol odczytują i zapisują Twój CRM bezpośrednio przez natywny endpoint MCP, bez kopiowania i wklejania, w każdym planie oraz w instancjach hostowanych samodzielnie.
+Customermates to CRM z dostępnym kodem źródłowym (source-available) dla małych zespołów pracujących z klientami. W Customermates Cloud od planu Pro łączysz pocztę e-mail i LinkedIn oraz WhatsApp, Instagram, Telegram i Messenger, a rozmowy trafiają do rekordu klienta, gdy dane kontaktowe się zgadzają albo gdy sam je powiążesz. Mate, asystent wbudowany w Customermates Cloud, lub Twój własny agent AI przygotowuje odpowiedź i kolejny krok; Ty je sprawdzasz, poprawiasz i wysyłasz. Claude, ChatGPT, Cursor i każdy inny klient obsługujący Model Context Protocol odczytują i zapisują Twój CRM bezpośrednio przez natywny endpoint MCP, bez kopiowania i wklejania, w każdym planie oraz w instancjach hostowanych samodzielnie.
 
 ## Wybierz swojego klienta i zacznij [#pick-your-client-and-start]
 
@@ -43,6 +43,12 @@ CRM z konfigurowalnymi listami, polami, relacjami i obliczeniami, widokami tabel
 | Składać workflow wizualnie, bez kodu | [n8n](/docs/n8n) |
 
 MCP, OpenAPI i n8n uwierzytelniają się kluczem API; klienci MCP, tacy jak Claude i ChatGPT, mogą też łączyć się przez OAuth, bez klucza. Zobacz [Klucze API](/docs/api-keys). Webhooki działają w drugą stronę: Customermates wysyła każdą dostawę na Twój adres URL i, jeśli webhook ma sekret, podpisuje ją, więc Twój odbiorca sprawdza ten podpis albo własny nagłówek ustawiony w webhooku.
+
+## Serwer MCP do rozmów z klientami w obsłudze klienta [#mcp-server-for-customer-support]
+
+Jeśli klienci piszą do Ciebie e-mailem, na LinkedIn albo w komunikatorze, a nie przez formularz zgłoszeń, serwer MCP Customermates daje Twojemu klientowi AI rozmowę razem z rekordem klienta. W Customermates Cloud od planu Pro [Skrzynka odbiorcza](/docs/app-inbox) trzyma te rozmowy przy rekordzie. Claude, ChatGPT lub inny klient MCP czyta historię narzędziem `get_messaging_threads`, zapisuje odpowiedź jako szkic narzędziem `save_message_draft` i wpisuje kolejny krok w rekordzie; Ty sprawdzasz szkic w skrzynce odbiorczej i go wysyłasz. Mate robi to samo w aplikacji, bez zewnętrznego klienta, na podstawie faktów z Twojej Bazy wiedzy. Wszystkie narzędzia są w [katalogu narzędzi MCP](/docs/mcp#tool-catalog).
+
+Customermates to CRM do pilnowania rozmów z klientami, a nie helpdesk. Jeśli Twoja obsługa klienta działa na kolejce zgłoszeń z SLA, zostaw do tego swój helpdesk, a Customermates używaj do relacji z klientem.
 
 ## Założenia projektowe [#design-approach]
 
