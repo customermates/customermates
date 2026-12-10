@@ -30,7 +30,7 @@ Two organization rulesets protect `main` in the product repository, the n8n repo
 | `integrity` | Pull request, squash only, branch current with base, linear history, resolved conversations, `ci` and `repository-policy` passing (both pinned to the GitHub Actions integration), no force push or deletion | None |
 | `approval` | One Code Owner approval; stale approvals dismissed on new commits | Organization administrators and the repository `admin` role, pull-request-only |
 
-- The approval bypass never skips checks, conversations or the up-to-date requirement. Merged branches are deleted automatically, which also removes the preview domain and the branch database. The pull-request title is the squash subject. The product repository has no release tags and no release or integration branch.
+- The approval bypass never skips checks, conversations or the up-to-date requirement. Merged branches are deleted automatically, which also removes the preview domain and the branch database. The pull-request title is the squash subject. The product repository has no release or integration branch; the **Release** workflow tags product changes after the merge (see Releases in [CONTRIBUTING.md](../../.github/CONTRIBUTING.md)).
 - **Code-scanning comments are conversations.** The resolved-conversations rule also counts CodeQL code-scanning comments: fix each finding or dismiss its alert with a reason, then resolve the conversation. An open one blocks the merge.
 - GitHub does not let an author approve their own pull request, so a maintainer who authored a pull request merges it by ticking the approval bypass checkbox in the merge box.
 
@@ -97,7 +97,8 @@ Shared routing, layouts, i18n, dependencies, API definitions and all unknown pat
 - `rendered-hubs` (`.github/workflows/page-shipping-e2e.yml`, part of the `browser` job): builds the app and crawls landing hubs and every sitemap URL. A green `static` beside a red `rendered-hubs` is a real failure (for example an import that exists only in the Node build of a package).
 - A new push to a pull request cancels its superseded runs.
 - `repository-policy` validates the branch name, title, description and commit headers; it runs from the policy repository.
-- `docker-publish.yml` builds the self-hosted `Dockerfile` (amd64 and arm64) on `main` pushes, `v*` tags and manual dispatch, and on pull requests that change `Dockerfile`, `.dockerignore`, the workflow or `yarn.lock` (built, not pushed). `runner-publish.yml` does the same for `packages/runner`.
+- `release.yml` runs on every `main` push: for a product change it creates the next `vX.Y.Z` tag and GitHub release and dispatches `docker-publish.yml` on that tag (`.github/scripts/release-plan.mjs`, tested by `yarn test:ci-plan`).
+- `docker-publish.yml` builds the self-hosted `Dockerfile` (amd64 and arm64) on `main` pushes (image tags `main` and `latest`), `v*` tags (`X.Y.Z` and `X.Y`) and manual dispatch, and on pull requests that change `Dockerfile`, `.dockerignore`, the workflow or `yarn.lock` (built, not pushed). `runner-publish.yml` does the same for `packages/runner`.
 - `demo-reseed.yml` builds `main` into the Demo environment nightly (a merge does not deploy Demo); run it by hand for an extra rebuild. `preview-deploy.yml`, `preview-domain.yml` and `production-deploy-check.yml` are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
 - Vitest discovers `**/__tests__/**/*.test.ts(x)` and `tests/conventions/*.test.ts`.
 - `yarn test:e2e` runs Playwright directly against one server for manual debugging. For verification use the matrix or the verify tiers.
