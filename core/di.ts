@@ -3460,7 +3460,8 @@ import { PruneIncomingWebhookDeliveriesInteractor } from "@/features/incoming-we
 import { ReceiveIncomingWebhookInteractor } from "@/features/incoming-webhook/receive-incoming-webhook.interactor";
 
 const getIncomingWebhookSettings = () => ({ baseUrl: env.BASE_URL, authSecret: env.BETTER_AUTH_SECRET });
-const getIncomingWebhookRepo = () => new PrismaIncomingWebhookRepo(getIncomingWebhookSettings());
+const getIncomingWebhookRepo = () =>
+  new PrismaIncomingWebhookRepo(getIncomingWebhookSettings(), getRecordAccessPolicy());
 const getIncomingWebhookEngine = () =>
   new IncomingWebhookEngine(getRecordRepo(), getQueryRecordsInteractor(), getMutateRecordInteractor());
 

@@ -26,6 +26,11 @@ import { isMatchableField } from "./incoming-webhook-mapping";
 import { IncomingWebhookResultSchema, ManageIncomingWebhookSchema } from "./incoming-webhook.schema";
 
 type Outcome = Validated<IncomingWebhookResult>;
+type Access = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
+
+function mayManage(access: Access, typeId: string): boolean {
+  return Boolean(access.actor && access.allowed(typeId, "create"));
+}
 
 function previewOf(plan: Awaited<ReturnType<IncomingWebhookEngine["plan"]>>): IncomingWebhookPreview {
   if (!plan.ok) {
@@ -90,13 +95,22 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
     return toIncomingWebhookDto(webhook, this.settings);
   }
 
+  private async managed(id: string, read = false): Promise<StoredIncomingWebhook | null> {
+    const [stored, access] = await Promise.all([this.repo.findWebhook(id), this.policy.load()]);
+    if (!stored || !mayManage(access, stored.typeId)) return null;
+    return !read || access.canReadType(stored.typeId) ? stored : null;
+  }
+
   private async list(typeId: string | undefined): Outcome {
-    const items = (await this.repo.listWebhooks(typeId)).flatMap((webhook) => this.dto(webhook) ?? []);
+    const [webhooks, access] = await Promise.all([this.repo.listWebhooks(typeId), this.policy.load()]);
+    const items = webhooks
+      .filter((webhook) => mayManage(access, webhook.typeId))
+      .flatMap((webhook) => this.dto(webhook) ?? []);
     return { ok: true as const, data: { items } };
   }
 
   private async get(id: string): Outcome {
-    const stored = await this.repo.findWebhook(id);
+    const stored = await this.managed(id);
     const webhook = stored ? this.dto(stored) : null;
     if (!webhook) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
     return { ok: true as const, data: { webhook } };
@@ -153,7 +167,7 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
 
   private async update(data: Extract<ManageIncomingWebhookData, { action: "update" }>): Outcome {
     if (!this.permitted(Action.update)) return failAuthorization(CustomErrorCode.permissionDenied);
-    const existing = await this.repo.findWebhook(data.id);
+    const existing = await this.managed(data.id);
     if (!existing) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
     if (data.mapping) {
       const invalid = await this.invalidMapping(existing.typeId, data.mapping);
@@ -173,12 +187,13 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
 
   private async remove(id: string): Outcome {
     if (!this.permitted(Action.delete)) return failAuthorization(CustomErrorCode.permissionDenied);
-    if (!(await this.repo.deleteWebhook(id))) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
+    if (!(await this.managed(id)) || !(await this.repo.deleteWebhook(id)))
+      return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
     return { ok: true as const, data: { deleted: true as const } };
   }
 
   private async test(id: string, payload: unknown): Outcome {
-    const stored = await this.repo.findWebhook(id);
+    const stored = await this.managed(id, true);
     const mapping = stored ? parseIncomingMapping(stored.mapping) : null;
     if (!stored || !mapping) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
     const plan = await this.engine.plan({ typeId: stored.typeId, mapping }, payload ?? stored.samplePayload ?? {});
@@ -186,7 +201,7 @@ export class ManageIncomingWebhookInteractor extends AuthenticatedInteractor<
   }
 
   private async deliveries(id: string, limit: number | undefined): Outcome {
-    if (!(await this.repo.findWebhook(id))) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
+    if (!(await this.managed(id, true))) return failNotFound(CustomErrorCode.incomingWebhookNotFound, ["id"]);
     const rows = await this.repo.listDeliveries(id, limit ?? 25);
     return { ok: true as const, data: { deliveries: rows.map(toIncomingDeliveryDto) } };
   }

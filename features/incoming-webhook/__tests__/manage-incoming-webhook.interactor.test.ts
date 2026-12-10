@@ -128,14 +128,15 @@ function engine(options: { existing?: boolean } = {}) {
 }
 
 const records = (model = createModel()) => ({ getModel: vi.fn(() => Promise.resolve(model)) });
-const policy = (allowed = true) => ({
-  load: () => Promise.resolve({ actor: { id: USER_ID }, allowed: () => allowed, canReadType: () => allowed }),
+const policy = (allowed = true, readable = allowed) => ({
+  load: () => Promise.resolve({ actor: { id: USER_ID }, allowed: () => allowed, canReadType: () => readable }),
 });
 
 function interactor(
   hookRepo = repo(),
   options: {
     allowed?: boolean;
+    readable?: boolean;
     model?: ReturnType<typeof createModel>;
     refusal?: Record<string, unknown> | null;
     existing?: boolean;
@@ -144,7 +145,7 @@ function interactor(
   return new ManageIncomingWebhookInteractor(
     hookRepo as never,
     records(options.model) as never,
-    policy(options.allowed) as never,
+    policy(options.allowed, options.readable) as never,
     engine({ existing: options.existing }),
     { admitWebhooks: vi.fn(() => Promise.resolve(options.refusal ?? null)) } as never,
     settings,
@@ -503,6 +504,41 @@ describe("ManageIncomingWebhookInteractor", () => {
 
       expect(hookRepo.listDeliveries).toHaveBeenCalledWith(HOOK_ID, 25);
       expect(errorCode(missing)).toBe(CustomErrorCode.incomingWebhookNotFound);
+    });
+  });
+
+  describe("a webhook of a list the member may not create records in", () => {
+    it("is left out of the list and treated as missing by every operation on it", async () => {
+      const hookRepo = repo();
+      const denied = interactor(hookRepo, { allowed: false });
+
+      expect(dataOf(await denied.invoke({ action: "list" })).items).toEqual([]);
+      const results = [
+        await denied.invoke({ action: "get", id: HOOK_ID }),
+        await denied.invoke({ action: "update", id: HOOK_ID, signingSecret: null, rotateUrl: true }),
+        await denied.invoke({ action: "delete", id: HOOK_ID }),
+        await denied.invoke({ action: "test", id: HOOK_ID }),
+        await denied.invoke({ action: "deliveries", id: HOOK_ID }),
+      ];
+
+      expect(results.map(errorCode)).toEqual(Array(5).fill(CustomErrorCode.incomingWebhookNotFound));
+      expect(hookRepo.updateWebhook).not.toHaveBeenCalled();
+      expect(hookRepo.deleteWebhook).not.toHaveBeenCalled();
+      expect(hookRepo.listDeliveries).not.toHaveBeenCalled();
+    });
+
+    it("keeps the delivery log and the test preview from a member who may create but not read the list", async () => {
+      const hookRepo = repo();
+      const writeOnly = interactor(hookRepo, { allowed: true, readable: false });
+
+      expect(dataOf(await writeOnly.invoke({ action: "get", id: HOOK_ID })).webhook.id).toBe(HOOK_ID);
+      expect(errorCode(await writeOnly.invoke({ action: "deliveries", id: HOOK_ID }))).toBe(
+        CustomErrorCode.incomingWebhookNotFound,
+      );
+      expect(errorCode(await writeOnly.invoke({ action: "test", id: HOOK_ID }))).toBe(
+        CustomErrorCode.incomingWebhookNotFound,
+      );
+      expect(hookRepo.listDeliveries).not.toHaveBeenCalled();
     });
   });
 });
