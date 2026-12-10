@@ -10,6 +10,7 @@ import type { IncomingWebhookLookup, IncomingWebhookLookupRepo } from "./incomin
 import type { GetIncomingWebhooksRepo } from "./get-incoming-webhooks.repo";
 import type { IncomingWebhookSettings } from "./incoming-webhook-dto";
 import type { GetQueryParams } from "@/core/base/base-get.schema";
+import type { RecordAccessPolicy } from "@/features/records/record-access";
 
 import { QueryRepository } from "@/core/base/query-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
@@ -44,8 +45,23 @@ export class PrismaIncomingWebhookRepo
   extends QueryRepository<Prisma.IncomingWebhookWhereInput>
   implements IncomingWebhookRepo, IncomingWebhookLookupRepo, GetIncomingWebhooksRepo
 {
-  constructor(private readonly settings?: IncomingWebhookSettings) {
+  constructor(
+    private readonly settings?: IncomingWebhookSettings,
+    private readonly access?: Pick<RecordAccessPolicy, "load">,
+  ) {
     super();
+  }
+
+  private async listWhere(): Promise<Prisma.IncomingWebhookWhereInput> {
+    const where = { companyId: this.companyId };
+    if (!this.access) return where;
+    const policy = await this.access.load();
+    if (policy.isAdmin) return where;
+    const types = await this.prisma.incomingWebhook.findMany({ where, select: { typeId: true }, distinct: ["typeId"] });
+    const typeIds = policy.actor
+      ? types.map(({ typeId }) => typeId).filter((typeId) => policy.allowed(typeId, "create"))
+      : [];
+    return { ...where, typeId: { in: typeIds } };
   }
 
   getSearchableFields() {
@@ -72,7 +88,7 @@ export class PrismaIncomingWebhookRepo
     if (!settings) throw new Error("PrismaIncomingWebhookRepo needs settings to list webhooks");
     const rows = await this.list({
       model: "incomingWebhook",
-      baseWhere: { companyId: this.companyId },
+      baseWhere: await this.listWhere(),
       select: WEBHOOK_SELECT,
       params,
       map: (webhook: StoredIncomingWebhook) => toIncomingWebhookDto(webhook, settings),
@@ -81,7 +97,7 @@ export class PrismaIncomingWebhookRepo
   }
 
   async getCount(params: GetQueryParams) {
-    const { where } = await this.buildQueryArgs(params, { companyId: this.companyId });
+    const { where } = await this.buildQueryArgs(params, await this.listWhere());
 
     return this.prisma.incomingWebhook.count({ where });
   }
