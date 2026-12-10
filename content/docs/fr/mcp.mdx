@@ -36,6 +36,16 @@ Le point d’accès et les clés API sont disponibles dans toutes les formules e
 
 Les annuaires peuvent découvrir le serveur sans connexion au CRM à l’adresse `<BASE_URL>/.well-known/mcp/server-card.json`. Ce fichier public et généré contient l’identité du serveur, les exigences d’authentification, les définitions des outils et les métadonnées des prompts. Il ne contient aucun enregistrement d’espace de travail, aucun identifiant ni aucun résultat d’outil. Les outils exigent toujours l’authentification et les autorisations décrites ci-dessus. Une inscription dans un annuaire ne donne pas accès à votre CRM. Les mainteneurs régénèrent le fichier avec `yarn mcp:generate-card` après avoir modifié des définitions d’outils ; le développement, les builds et la CI le régénèrent automatiquement.
 
+## Édition pour les annuaires [#directory-edition]
+
+Un second point d’accès, `<BASE_URL>/api/v1/mcp/directory`, sert une édition plus restreinte du même serveur pour les annuaires de connecteurs comme celui de Claude. La connexion fonctionne de la même façon (OAuth ou clé d’API, avec les mêmes autorisations), et ses métadonnées OAuth sont servies à `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Elle diffère du point d’accès principal sur trois points :
+
+- **Aucun outil de messagerie instantanée ni de réseau social.** `send_chat_message`, les outils de publications et de demandes de mise en relation et ceux de LinkedIn Sales Navigator ne sont pas listés, et `connect_messaging_account` ne connecte que des comptes Gmail (`google`), Outlook et IMAP.
+- **Des e-mails seulement aux personnes que l’espace de travail connaît.** `send_email` n’envoie qu’aux adresses enregistrées comme coordonnées sur une fiche du CRM que l’utilisateur peut lire, ou aux participants du fil auquel il répond, avec au plus 10 destinataires entre À, Cc et Cci. Tout autre e-mail est refusé avant l’envoi ; enregistrez-le comme brouillon avec `save_message_draft` et envoyez-le depuis la boîte de réception.
+- **D’abord un aperçu pour quatre actions.** Créer un webhook ou changer son URL (`manage_webhooks`), publier une vue publiquement (`manage_data_views` publish avec `public: true`) et déconnecter un compte (`manage_connected_accounts` disconnect) renvoient d’abord un aperçu et un `confirmationToken` et ne changent rien. Le même appel avec ce jeton exécute l’action. Le jeton est lié à l’utilisateur, à l’espace de travail et aux arguments exacts, et expire au bout de 15 minutes. L’action demande donc deux appels d’outil : un client qui demande l’accord avant chaque appel le demande deux fois, avec l’aperçu entre les deux ; le serveur lui-même ne demande rien à personne.
+
+Tout le reste fonctionne comme sur le point d’accès principal, et le point d’accès principal, l’assistant intégré et les connecteurs existants ne changent pas. La carte publique de l’édition se trouve à `<BASE_URL>/.well-known/mcp/directory/server-card.json`. L’édition n’existe que sur Customermates Cloud ; une instance auto-hébergée répond `404` à cette adresse.
+
 ## Connecter un client [#connect-a-client]
 
 Pour connecter un client avec une clé API, commencez par [Clés API et connecteurs](app:settings/api-keys). Les clients OAuth peuvent utiliser les guides ci-dessous sans créer de clé.

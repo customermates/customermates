@@ -1,3 +1,18 @@
+export const DIRECTORY_MESSAGING_TOOL_GUIDANCE: Record<string, string> = {
+  get_workspace_context:
+    "Discover accessible record types with discover_record_types and read their current fields and permissions with get_record_model. Match roleId values from list_users against roles. Use a connected email account's id as connectedAccountId for send_email and check its status before sending.",
+  get_messaging_threads:
+    "Follow the options and descriptions in the returned filterableFields when building filters. Take threadId from items[].id. Keep Bcc recipients separate when replying or drafting: never move them into To, Cc or participants. Pass the draftMessageId and draftRevision of a draft message to send_email or discard_message_draft.",
+  send_email:
+    "Show the recipients and the exact text and get approval first; otherwise use save_message_draft. Recipients must be contacts in the workspace or participants of the replied thread, at most 10; for anyone else save a draft for the user to send from the inbox. Take connectedAccountId from get_workspace_context.connectedAccounts[].id (status ok), threadId from get_messaging_threads.items[].id, and draftMessageId and draftRevision from save_message_draft or get_messaging_threads. Never promote Bcc into To or Cc, and never add a sign-off or signature to body. After an unknown outcome check the conversation and the Sent folder; never resend blindly.",
+  save_message_draft:
+    "Use this, never send_email, when asked to draft or when send_email refuses a recipient. Never add a sign-off or signature to body. Attach files through fileIds from file values, a record's files list, or manage_record_files upload without recordId. Find drafts with get_messaging_threads and its draft filter, and keep draftMessageId and draftRevision for send_email or discard_message_draft.",
+  connect_messaging_account:
+    "Call get_workspace_context first to see which accounts are already connected. Only Gmail, Outlook and IMAP email accounts can be connected here. You cannot complete the connection yourself: return the link and tell the user to open it and finish authentication there.",
+  manage_connected_accounts:
+    "Use this when the user wants to change the settings of a connected account. Take id from list. For set_signature send the complete emailSettings object from list with your changes. disconnect returns a preview and a confirmationToken first; show the preview and repeat the identical call with the token only after the user agrees. Connecting a new account is done with connect_messaging_account.",
+};
+
 export const MESSAGING_TOOL_GUIDANCE: Record<string, string> = {
   get_messaging_threads:
     "Follow the options and descriptions in the returned filterableFields when building filters. Take threadId from items[].id. Keep Bcc recipients separate when replying or drafting: never move them into To, Cc or participants. Pass the draftMessageId and draftRevision of a draft message to send_email, send_chat_message or discard_message_draft.",

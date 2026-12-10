@@ -36,6 +36,16 @@ Endpoint i klucze API są dostępne w każdym planie i w instancjach hostowanych
 
 Katalogi mogą wykryć serwer bez połączenia z CRM pod adresem `<BASE_URL>/.well-known/mcp/server-card.json`. Ten publiczny, generowany plik zawiera tożsamość serwera, wymagania uwierzytelniania, definicje narzędzi i metadane promptów. Nie zawiera rekordów przestrzeni roboczej, poświadczeń ani wyników narzędzi. Narzędzia nadal wymagają uwierzytelniania i uprawnień opisanych powyżej. Wpis w katalogu nie daje dostępu do Twojego CRM. Utrzymujący projekt generują plik ponownie poleceniem `yarn mcp:generate-card` po zmianie definicji narzędzi; tworzenie, buildy i CI generują go automatycznie.
 
+## Edycja dla katalogów [#directory-edition]
+
+Drugi endpoint, `<BASE_URL>/api/v1/mcp/directory`, udostępnia węższą edycję tego samego serwera dla katalogów konektorów, takich jak katalog Claude. Logowanie działa tak samo (OAuth lub klucz API, z tymi samymi uprawnieniami), a metadane OAuth są dostępne pod `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Od głównego endpointu różni się w trzech punktach:
+
+- **Bez narzędzi czatu i mediów społecznościowych.** `send_chat_message`, narzędzia do postów i zaproszeń do kontaktów oraz narzędzia LinkedIn Sales Navigator nie są dostępne, a `connect_messaging_account` łączy tylko konta Gmail (`google`), Outlook i IMAP.
+- **E-mail tylko do osób, które workspace już zna.** `send_email` wysyła tylko na adresy zapisane jako dane kontaktowe w rekordzie CRM, który użytkownik może czytać, albo do uczestników wątku, na który odpowiada, łącznie do 10 odbiorców w polach Do, DW i UDW. Każdy inny e-mail jest odrzucany przed wysłaniem; zapisz go jako wersję roboczą przez `save_message_draft` i wyślij ze skrzynki odbiorczej.
+- **Najpierw podgląd przy czterech akcjach.** Utworzenie webhooka lub zmiana jego adresu URL (`manage_webhooks`), publiczne opublikowanie widoku (`manage_data_views` publish z `public: true`) i odłączenie konta (`manage_connected_accounts` disconnect) zwracają najpierw podgląd i `confirmationToken` i niczego nie zmieniają. Dopiero to samo wywołanie z tym tokenem wykonuje akcję. Token jest powiązany z użytkownikiem, workspace’em i dokładnie tymi samymi argumentami i wygasa po 15 minutach. Akcja wymaga więc dwóch wywołań narzędzia: klient, który pyta o zgodę przed każdym wywołaniem, zapyta dwa razy, z podglądem pomiędzy; sam serwer nikogo o nic nie pyta.
+
+Wszystko inne działa jak na głównym endpoincie, a główny endpoint, asystent w aplikacji i istniejące konektory pozostają bez zmian. Publiczna karta edycji jest dostępna pod `<BASE_URL>/.well-known/mcp/directory/server-card.json`. Edycja istnieje tylko w Customermates Cloud; instancja hostowana samodzielnie odpowiada pod tym adresem kodem `404`.
+
 ## Połącz klienta [#connect-a-client]
 
 Aby połączyć klienta kluczem API, zacznij od [Klucze API i konektory](app:settings/api-keys). Klienci OAuth mogą korzystać z poniższych instrukcji bez tworzenia klucza.

@@ -14,6 +14,7 @@ import { frameAncestorsPolicy, fullyQualifiedHostAliases } from "@/core/config/e
 import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/config/public-form-frame";
 import { permanentAliasRedirects, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
 import { recordFileParserPackages } from "@/features/record-file-index/record-file-parser-packages";
+import { MCP_DIRECTORY_ENDPOINT_PATH, MCP_DIRECTORY_ROUTE_PATH } from "@/features/auth/mcp-resource";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -159,6 +160,7 @@ const nextConfig: NextConfig = {
   rewrites() {
     return Promise.resolve([
       { source: "/api/w/:workspace/v1/files/:id/content", destination: "/api/v1/files/:id/content" },
+      { source: MCP_DIRECTORY_ENDPOINT_PATH, destination: MCP_DIRECTORY_ROUTE_PATH },
     ]);
   },
 

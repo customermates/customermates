@@ -182,6 +182,11 @@ function registerAllTools(server: Parameters<Parameters<typeof createMcpHandler>
 
 type McpServer = Parameters<Parameters<typeof createMcpHandler>[0]>[0];
 
+export type McpRouteOptions = {
+  edition?: "directory";
+  resourceMetadataUrl?: (baseUrl: string) => string;
+};
+
 function registerPrompts(server: McpServer, tools: McpTool[]) {
   const names = new Set(tools.map((tool) => tool.name));
   if (!names.has("get_workspace_context") || !names.has("discover_record_types")) return;
@@ -550,7 +555,7 @@ function unknownToolsets(unknown: string[], knownKeys: string[]) {
   );
 }
 
-async function atEndpoint(request: Request, endpoint: string): Promise<Request> {
+export async function atEndpoint(request: Request, endpoint: string): Promise<Request> {
   const url = new URL(request.url);
   url.pathname = endpoint;
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
@@ -569,6 +574,7 @@ export function createMcpRoute(
   endpoint = MCP_ENDPOINT_PATH,
   registerFeatures?: (server: McpServer, tools: McpTool[]) => void,
   operatorTools: McpTool[] = [],
+  options: McpRouteOptions = {},
 ) {
   const knownKeys = Object.keys(toolGroups);
   const toolsets = new Map<string, { tools: McpTool[]; instructions: string }>();
@@ -584,7 +590,7 @@ export function createMcpRoute(
       tools,
       instructions: buildMcpServerInstructions(
         tools.map((tool) => tool.name),
-        { plans: env.APP_MODE !== "self-hosted" },
+        { plans: env.APP_MODE !== "self-hosted", ...(options.edition ? { edition: options.edition } : {}) },
       ),
     };
     toolsets.set(cacheKey, toolset);
@@ -719,7 +725,9 @@ export function createMcpRoute(
   }
 
   return async (request: Request, workspaceId?: string) => {
-    const resourceMetadataUrl = mcpProtectedResourceMetadataUrl(env.BASE_URL, workspaceId);
+    const resourceMetadataUrl = options.resourceMetadataUrl
+      ? options.resourceMetadataUrl(env.BASE_URL)
+      : mcpProtectedResourceMetadataUrl(env.BASE_URL, workspaceId);
     if (!workspaceId) {
       if (!(await isMcpRequestAuthorized(request))) {
         const { apiKey, bearer } = credentialHeaders(request);
