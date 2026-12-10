@@ -18,7 +18,7 @@ import {
   TrashRestoreResultSchema,
 } from "@/features/trash/trash.schema";
 import { MarkedRecordDtoSchema, withUntrustedRecordText } from "./untrusted-record-content";
-import { mcpValidationFailure, runInteractor, toonResult, untrustedToonResult } from "./utils";
+import { mcpMessageFailure, mcpValidationFailure, runInteractor, toonResult, untrustedToonResult } from "./utils";
 
 const ReadTrashSchema = QueryTrashSchema.extend({
   action: z
@@ -52,6 +52,10 @@ const ReadTrashOutputSchema = z
   .strict()
   .describe("list returns items and total; read returns typeId, record, trash and model.");
 
+function missingImpactHashMessage(action: "delete_permanently" | "empty") {
+  return `expectedImpactHash is required for ${action}: call manage_trash with action preview and ${action === "empty" ? "all: true" : "the same itemIds"}, then pass its impactHash.`;
+}
+
 const ManageTrashSchema = z
   .object({
     action: z.enum(["restore", "preview", "delete_permanently", "empty"]),
@@ -61,12 +65,24 @@ const ManageTrashSchema = z
     expectedImpactHash: z
       .string()
       .regex(/^[a-f0-9]{64}$/)
-      .optional(),
+      .optional()
+      .describe(
+        "Required for delete_permanently and empty: the impactHash that preview returned for the same itemIds, or for all: true before empty.",
+      ),
   })
   .strict()
   .describe(
     "restore takes itemIds or the batchId a delete returned; preview takes itemIds or all: true; delete_permanently takes itemIds and the preview's impactHash as expectedImpactHash; empty takes the impactHash of preview with all: true.",
-  );
+  )
+  .superRefine((input, ctx) => {
+    if ((input.action === "delete_permanently" || input.action === "empty") && input.expectedImpactHash === undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["expectedImpactHash"],
+        message: missingImpactHashMessage(input.action),
+      });
+    }
+  });
 type ManageTrashInput = z.infer<typeof ManageTrashSchema>;
 
 export const readTrashTool = {
@@ -103,7 +119,7 @@ export const manageTrashTool = {
   title: "Restore or permanently delete Trash items",
   description:
     "restore brings items back with their values, links and sub-list rows; links to records deleted permanently in the meantime are dropped and counted in droppedLinks. Deleting a field removes saved-view filters, columns, sort or grouping that depend on it, and restoring the field cannot recreate those settings; a field or saved-view restore reports the affected views and counts in droppedViewReferences. blocked lists items that stay in Trash with a reason: their list or parent must be restored first; requiresRestore when a field, relationship or list they need is still in Trash (one request restores lists, fields and relationships together, in any order); nameTaken when another item now uses their name; incompatible when they no longer fit the current data or setup; or routineLimitReached when the routine owner already has the limit of routines their plan includes. A restore that recalculates many records answers pending with an operationId of a background operation; records, views and other items in that request stay in Trash under blocked with operationPending until the operation has completed. " +
-    "preview shows exactly what a permanent deletion removes without changing anything and returns its impactHash. delete_permanently needs delete access to every listed item; empty is for administrators only. Both cannot be undone: they remove the items and erase the deleted records' values from history, keeping only who changed what when.",
+    "preview shows exactly what a permanent deletion removes without changing anything and returns its impactHash; delete_permanently and empty are refused without that impactHash as expectedImpactHash. delete_permanently needs delete access to every listed item; empty is for administrators only. Both cannot be undone: they remove the items and erase the deleted records' values from history, keeping only who changed what when.",
   inputSchema: ManageTrashSchema,
   outputSchema: z
     .object({
@@ -133,20 +149,14 @@ export const manageTrashTool = {
         wrap,
       );
     }
+    const expectedImpactHash = input.expectedImpactHash;
+    if (!expectedImpactHash) return mcpMessageFailure(missingImpactHashMessage(input.action), ["expectedImpactHash"]);
     if (input.action === "delete_permanently") {
       return runInteractor(
-        getDeleteTrashPermanentlyInteractor().invoke({
-          itemIds: input.itemIds ?? [],
-          expectedImpactHash: input.expectedImpactHash ?? "",
-        }),
+        getDeleteTrashPermanentlyInteractor().invoke({ itemIds: input.itemIds ?? [], expectedImpactHash }),
         wrap,
       );
     }
-    return runInteractor(
-      getEmptyTrashInteractor().invoke({
-        expectedImpactHash: input.expectedImpactHash ?? "",
-      }),
-      wrap,
-    );
+    return runInteractor(getEmptyTrashInteractor().invoke({ expectedImpactHash }), wrap);
   },
 };
