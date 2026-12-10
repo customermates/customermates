@@ -1893,6 +1893,7 @@ export const getProcessEmailNewWebhookInteractor = () =>
     getConnectedAccountRepo(),
     getEventService(),
     getProviderAvatarService,
+    getMessagingService(),
   );
 export const getProcessEmailDeleteWebhookInteractor = () =>
   new ProcessEmailDeleteWebhookInteractor(
