@@ -16,12 +16,12 @@ sections:
     items:
       - title: "Klären, was ein Datum bedeutet"
         description: "Aufgaben haben kein Fälligkeitsfeld. Legen Sie unter Datenmodell bei Aufgaben ein Feld vom Typ Datum an und benennen Sie es nach dem, was Sie meinen, etwa „Zieldatum“. Arbeitet Ihr Team eine Liste nach Priorität ab, lassen Sie das Datum weg."
-      - title: "Status-Feld anpassen"
-        description: "Öffnen Sie unter Datenmodell das Feld Status der Liste Aufgaben und bearbeiten Sie die Optionen. Einem kleinen Team reichen oft Offen, Wartet auf Kunde und Erledigt. Eine Einzelauswahl Priorität hilft, wenn Sie nach Wichtigkeit statt nach Datum sortieren."
+      - title: "Status-Feld anlegen"
+        description: "Aufgaben haben keinen eingebauten Status. Legen Sie unter Datenmodell in der Liste Aufgaben eine Einzelauswahl namens Status an. Einem kleinen Team reichen oft Offen, Wartet auf Kunde und Erledigt. Eine Einzelauswahl Priorität hilft, wenn Sie nach Wichtigkeit statt nach Datum sortieren."
       - title: "Aufgaben dort anlegen, wo die Arbeit entsteht"
         description: "Klicken Sie unter Aufgaben auf Hinzufügen oder verknüpfen Sie eine Aufgabe direkt auf der Seite des Deals, Kontakts oder der Organisation. Weisen Sie sie zu und verknüpfen Sie jeden betroffenen Datensatz, damit sie überall erscheint."
       - title: "Offene Aufgaben speichern"
-        description: "Filtern Sie Zugewiesen auf sich selbst und Status auf alles außer Erledigt und Archiviert, sortieren Sie aufsteigend nach Zieldatum und speichern Sie das als Ansicht „Meine offenen Aufgaben“. Die Ansicht gehört Ihnen; für eine gemeinsame Liste des Teams, etwa „Aufgaben dieser Woche“, teilen Sie eine Ansicht mit allen im Workspace oder mit ausgewählten Rollen."
+        description: "Filtern Sie Zugewiesen auf sich selbst und Status auf alles außer Erledigt, sortieren Sie aufsteigend nach Zieldatum und speichern Sie das als Ansicht „Meine offenen Aufgaben“. Die Ansicht gehört Ihnen; für eine gemeinsame Liste des Teams, etwa „Aufgaben dieser Woche“, teilen Sie eine Ansicht mit allen im Workspace oder mit ausgewählten Rollen."
       - title: "Deals ohne nächsten Schritt finden"
         description: "Filtern Sie unter Deals das Feld Aufgaben mit „hat keine“ und schließen Sie gewonnene und verlorene Phasen aus. Speichern Sie die Ansicht als „Deals ohne nächsten Schritt“. Diese Liste ist der eigentliche Grund, Aufgaben im CRM statt in einer separaten To-do-App zu führen."
   highlights:
@@ -56,7 +56,7 @@ cta:
   hint: "✓ Keine Kreditkarte benötigt ✓ Erste [[commercial.trial.days]] Tage kostenlos"
 ---
 
-Aufgabenverwaltung im CRM heißt: Die Aufgabe liegt am Kundendatensatz. „Überarbeitetes Angebot schicken" hängt am Deal und am Ansprechpartner, und wer einen der beiden öffnet, sieht, was offen ist und wer es erledigt. In Customermates sind Aufgaben eine eigene Liste mit Name, Notizen, zugewiesenen Personen, Verknüpfungen zu Kontakten, Organisationen, Deals und Services sowie beliebigen eigenen Feldern. Mehr Felder hat eine Aufgabe nicht.
+Aufgabenverwaltung im CRM heißt: Die Aufgabe liegt am Kundendatensatz. „Überarbeitetes Angebot schicken" hängt am Deal und am Ansprechpartner, und wer einen der beiden öffnet, sieht, was offen ist und wer es erledigt. In Customermates sind Aufgaben eine Liste, die Sie selbst anlegen, meist „Aufgaben“ genannt; ein neuer Workspace startet leer. Eine Aufgabe hat Name, Notizen, zugewiesenen Personen, Verknüpfungen zu Kontakten, Organisationen, Deals und Services sowie beliebigen eigenen Feldern. Mehr Felder hat eine Aufgabe nicht.
 
 **Wo Ihnen das beim Nachfassen hilft.** Was Sie im Gespräch zugesagt haben, steckt in einem Kopf, bis es eine Aufgabe ist. Als Aufgabe am Deal und am Kontakt erscheint es an beiden Datensätzen, und eine gespeicherte Ansicht der Deals ohne jede Aufgabe listet alle Kunden, deren nächsten Schritt niemand festgehalten hat.
 
@@ -70,7 +70,7 @@ Ein eingebautes Fälligkeitsdatum gibt es nicht, ebenso wenig einen Überfällig
 | Zugewiesen | Beliebig viele Personen. Filtern Sie nach **Zugewiesen**, um die Arbeit einer Person zu sehen, oder mit „hat keine", um Aufgaben ohne Zuständigen zu finden. |
 | Verknüpfungen | Kontakte, Organisationen, Deals und Services. Jeder verknüpfte Datensatz zeigt seine Aufgaben, die Deal-Seite listet also, was noch zu tun ist. |
 | Eigene Felder | Jeder Feldtyp, etwa Datum, Einzelauswahl, Zahl, Geldbetrag, Text, Webadresse, Adresse oder Datei. Legen Sie ein **Zieldatum** oder eine **Priorität** an, wenn Ihr Prozess das braucht. |
-| Status | Kein festes Feld. Neue Workspaces erhalten eine Einzelauswahl **Status** (Offen, In Bearbeitung, Blockiert, Pausiert, Erledigt, Archiviert), die Sie anpassen können. |
+| Status | Nicht eingebaut. Ein neuer Workspace startet leer, also legen Sie eine Einzelauswahl **Status** mit den Optionen an, die Sie brauchen, etwa Offen, Wartet auf Kunde und Erledigt. |
 | Board | Gruppieren Sie nach einem Auswahlfeld und ziehen Sie Karten zwischen den Spalten, um den Wert zu ändern. |
 
 Aufgaben ist eine gewöhnliche Liste: Sie können sie umbenennen, ihre Felder ändern oder sie löschen und aus dem Papierkorb wiederherstellen wie jede andere. Wer über den Einladungslink Ihres Workspace beitritt, wartet unter **Einstellungen > Mitglieder** auf die Genehmigung, und das Workspace-Menü zählt diese Personen für alle, die Mitglieder genehmigen dürfen. Die [Anleitung zu Datensätzen](/docs/app-records) beschreibt alle Listen-, Filter- und Board-Funktionen.
@@ -83,7 +83,7 @@ Sie kommen aus Excel oder einem anderen Tool? Aufgaben lassen sich aus einer XLS
 
 **In Customermates Cloud** legt Mate Aufgaben auf Zuruf im Chat an, weist sie zu und aktualisiert sie. Das verbraucht gehostete KI-Credits. Ein Satz wie „Aufgabe für Anna anlegen: überarbeitetes Angebot an die Müller GmbH schicken, mit dem Deal Retainer Q4 verknüpfen" genügt. Eine [Routine](/docs/app-routines) führt eine gespeicherte Anweisung nach Zeitplan oder bei einem Datensatzereignis aus, zum Beispiel:
 
-> Jeden Montag um 8:00 Uhr: meine Aufgaben auflisten, deren Zieldatum vor heute liegt und deren Status nicht Erledigt oder Archiviert ist. Nach verknüpfter Organisation gruppieren und für jede Aufgabe den nächsten Schritt vorschlagen. Nichts ändern und nichts versenden.
+> Jeden Montag um 8:00 Uhr: meine Aufgaben auflisten, deren Zieldatum vor heute liegt und deren Status nicht Erledigt ist. Nach verknüpfter Organisation gruppieren und für jede Aufgabe den nächsten Schritt vorschlagen. Nichts ändern und nichts versenden.
 
 Eine Routine läuft im Namen ihres Eigentümers, mit dessen Rechten und Credits, und das Ergebnis lesen Sie in den Details des Laufs. Eine Benachrichtigung zum Abschluss eines Laufs verschickt Customermates nicht. Für eine Erinnerung nehmen Sie deshalb eine Automatisierung auf dem Datum. Eine zweite nützliche Routine reagiert, wenn ein Deal aktualisiert wird, und legt bei der Phase Gewonnen die Onboarding-Aufgaben an und verknüpft sie mit dem Deal.
 

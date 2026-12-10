@@ -1,6 +1,6 @@
 ---
-title: "CRM auto-hébergé avec Docker et PostgreSQL"
-description: "Exécutez l’application CRM Customermates et PostgreSQL sur votre infrastructure avec Docker Compose. Community Edition, MCP, REST et webhooks inclus."
+title: "CRM auto-hébergé : Customermates ou comparer les options"
+description: "Exécutez Customermates sur votre serveur avec Docker et PostgreSQL, ou comparez les CRM auto-hébergés par licence. Open source, gratuit pour votre entreprise."
 featureName: CRM auto-hébergé
 
 acquisition:
@@ -8,10 +8,10 @@ acquisition:
   slug: self-hosted
   clusterId: open-source-self-hosted
   role: hub
-  primaryIntent: Déploiement d’un CRM auto-hébergé
+  primaryIntent: Déploiement, licence et comparaison d’un CRM auto-hébergé
   metadata:
-    title: "CRM auto-hébergé avec Docker et PostgreSQL"
-    description: "Exécutez l’application CRM Customermates et PostgreSQL sur votre infrastructure avec Docker Compose. Community Edition, MCP, REST et webhooks inclus."
+    title: "CRM auto-hébergé : Customermates ou comparer les options"
+    description: "Exécutez Customermates sur votre serveur avec Docker et PostgreSQL, ou comparez les CRM auto-hébergés par licence. Open source, gratuit pour votre entreprise."
   proof:
     factReferences:
       - product:source-available-community-core
@@ -88,29 +88,29 @@ sections:
   visual:
     kind: os
   steps:
-    title: "Comment évaluer le déploiement"
+    title: "Comment évaluer un CRM auto-hébergé"
     items:
-      - title: "Examinez le déploiement exact"
-        description: "Lisez le guide d’auto-hébergement et examinez le fichier Compose actuel dans le dépôt."
+      - title: "Lisez d’abord la licence"
+        description: "Vérifiez la licence du code exact que vous allez exécuter, y compris les répertoires placés sous une licence commerciale distincte."
       - title: "Vérifiez la limite de l’édition"
-        description: "Confirmez que le jeu de fonctionnalités Starter couvre les enregistrements, les vues et les interfaces dont votre workflow a besoin."
+        description: "Confirmez que le périmètre auto-hébergé couvre les enregistrements, les vues et les interfaces dont votre workflow a besoin. Pour Customermates, c’est le jeu de fonctionnalités Starter."
       - title: "Cartographiez les services externes"
         description: "Listez chaque fournisseur d’e-mail (Resend), OAuth, de supervision, de workflow ou d’IA que vous prévoyez de configurer et les données que chacun reçoit."
       - title: "Concevez l’exploitation"
         description: "Définissez les sauvegardes, la restauration testée, les mises à niveau, le TLS, la supervision et le contrôle d’accès de votre environnement."
       - title: "Testez sans données clients"
-        description: "Exécutez le workflow complet dans un environnement hors production avant que le système traite de vrais enregistrements."
+        description: "Exécutez le déploiement officiel de vos deux ou trois finalistes dans un environnement hors production avant que le système traite de vrais enregistrements."
   highlights:
     title: "En bref"
     capture: homepage-configure
     items:
       - title: "Tourne sur votre infrastructure"
         description: "L’application Customermates et PostgreSQL 16 s’exécutent comme deux services dans le déploiement Docker Compose suivi."
+      - title: "Licence open source"
+        description: "Auto-hébergement gratuit pour votre propre entreprise sous la Sustainable Use License. Vous ne pouvez ni le revendre ni l’héberger pour des tiers."
       - title: "Surface produit incluse"
         description: "Enregistrements CRM de base, champs personnalisés et vues, REST, webhooks et MCP avec le jeu de fonctionnalités Starter."
-      - title: "Vous exploitez"
-        description: "L’accès réseau, le TLS, les mises à jour, les sauvegardes, les tests de restauration, la supervision et chaque fournisseur externe configuré."
-      - title: "Limite réservée au cloud"
+      - title: "Ce qui reste réservé au cloud"
         description: "La messagerie connectée, la boîte de réception unifiée, le calendrier connecté, Mate hébergé et les crédits IA hébergés restent hors de l’auto-hébergement."
 
 hero:
@@ -120,7 +120,7 @@ hero:
   buttonLeftHref: /auth/signup?job=followup
   buttonRightText: "Lire le guide d’installation"
   buttonRightHref: /docs/self-hosting
-  hint: "Source-available • Docker Compose • PostgreSQL 16"
+  hint: "Community Edition • Docker Compose • PostgreSQL 16"
 
 cta:
   action: "Besoin aussi de relancer LinkedIn et l’e-mail ? Essayez d’abord le cloud"
@@ -132,16 +132,14 @@ cta:
   hint: "L’exploitant gère l’infrastructure, les mises à jour, les sauvegardes et les fournisseurs connectés."
 ---
 
-Customermates est un **CRM auto-hébergé** que vous pouvez exécuter sous forme de deux services Docker Compose : l’application et PostgreSQL 16. Il convient quand votre équipe veut exploiter elle-même l’infrastructure de son CRM et utiliser une Community Edition au code source disponible. Ce n’est pas l’édition auto-hébergée de toutes les fonctionnalités de Customermates Cloud.
+Un **CRM auto-hébergé** s’exécute sur des serveurs que vous contrôlez plutôt que dans le cloud de l’éditeur : vous décidez où vivent l’application et la base de données, et vous prenez en charge les mises à jour, les sauvegardes et la sécurité. Customermates tourne sous forme de deux services Docker Compose, l’application et PostgreSQL 16, et s’auto-héberge gratuitement pour votre propre entreprise, avec les contacts, les affaires, les champs personnalisés, REST, les webhooks et MCP pour votre propre client IA. L’édition auto-hébergée offre les fonctionnalités de Starter : pas de boîte de réception, pas de Mate et pas de configuration de l’espace de travail par IA. Cette page explique ce qui tourne, ce que permet la licence, comment se comparent les autres CRM auto-hébergés et quand le cloud géré convient mieux.
 
-Un CRM auto-hébergé s’exécute sur des serveurs que vous contrôlez plutôt que dans le cloud de l’éditeur : vous décidez où vivent l’application et la base de données, et vous prenez en charge les mises à jour, les sauvegardes et la sécurité. Savoir quels droits la licence vous donne est une autre question, traitée dans le [guide du CRM open source et source-available](/docs/licence). Cette page traite du côté opérationnel pour Customermates.
-
-**Où se place la relance.** L’auto-hébergement garde les fiches clients, les dates de prochaine étape, les tableaux de bord et MCP sur vos propres serveurs : votre propre client IA peut les lire et les mettre à jour. Il n’a pas la boîte de réception qui rattache les conversations LinkedIn et e-mail au client, ni Mate qui rédige les réponses. Si ce sont les relances rédigées qui vous intéressent, commencez sur Customermates Cloud ; l’auto-hébergement convient mieux quand le contrôle de l’endroit où tournent les données compte davantage.
+**Où se place la relance.** L’auto-hébergement garde les fiches clients, les dates de prochaine étape, les tableaux de bord et MCP sur vos propres serveurs : votre propre client IA peut les lire et les mettre à jour. Il n’a pas la boîte de réception qui rattache les conversations LinkedIn et e-mail au client, ni Mate qui rédige les réponses. Si ce sont les relances rédigées à partir des conversations qui vous intéressent, commencez sur Customermates Cloud ; l’auto-hébergement convient mieux quand le contrôle de l’endroit où tournent les données compte davantage.
 
 <ProofRail label="Faits vérifiés sur le CRM auto-hébergé">
   <ProofItem label="Déploiement">Docker Compose</ProofItem>
   <ProofItem label="Base de données">PostgreSQL 16</ProofItem>
-  <ProofItem label="Noyau du CRM">Listes configurables, créées dans Modèle de données</ProofItem>
+  <ProofItem label="Licence">Sustainable Use License (open source)</ProofItem>
   <ProofItem label="Interfaces">REST, webhooks et MCP</ProofItem>
   <ProofItem label="Droits">Socle Starter</ProofItem>
 </ProofRail>
@@ -150,7 +148,7 @@ Un CRM auto-hébergé s’exécute sur des serveurs que vous contrôlez plutôt 
 
 Le déploiement suivi contient :
 
-- l’image de l’application Customermates ;
+- l’image de l’application Customermates, construite pour `linux/amd64` et `linux/arm64` ;
 - une base de données PostgreSQL 16 ;
 - les enregistrements de base pour les contacts, les organisations, les affaires, les services et les tâches, plus les listes que vous ajoutez ; et
 - REST, les webhooks et l’[accès MCP pour les clients IA externes](/docs/mcp).
@@ -167,51 +165,125 @@ Le fichier Compose n’inclut ni n8n, ni modèle d’IA, ni fournisseur d’envo
   Cartographiez ces fournisseurs avant de choisir le modèle de déploiement.
 </AcquisitionCallout>
 
-## Ce qui est inclus et ce qui est exclu
+## Qu’est-ce qui est inclus et exclu ?
 
-| Capacité                                           | Customermates auto-hébergé |
-| -------------------------------------------------- | ------------------------- |
-| Contacts, organisations, affaires, services et tâches | Inclus                 |
-| Champs personnalisés, vues tableau et Kanban       | Inclus                    |
-| API REST, webhooks et MCP                          | Inclus                    |
-| Socle de droits                                    | Starter                   |
-| Assistant Mate hébergé et crédits IA hébergés      | Non inclus                |
-| Boîte de réception unifiée et comptes de messagerie connectés | Non inclus     |
-| Agendas connectés, planification et pages de réservation | Non inclus          |
-| Comptes connectés partagés                         | Non inclus                |
+| Capacité                                                      | Customermates auto-hébergé         |
+| ------------------------------------------------------------- | ---------------------------------- |
+| Contacts, organisations, affaires, services et tâches         | Inclus                             |
+| Champs personnalisés, vues tableau et Kanban                  | Inclus                             |
+| API REST, webhooks et MCP                                     | Inclus                             |
+| Import d’enregistrements depuis Excel ou CSV, export en XLSX  | Inclus, une liste à la fois        |
+| Socle de droits                                               | Starter                            |
+| Assistant Mate hébergé et crédits IA hébergés                 | Non inclus                         |
+| Boîte de réception unifiée et comptes de messagerie connectés | Non inclus                         |
+| Agendas connectés, planification et pages de réservation      | Non inclus                         |
+| Comptes connectés partagés                                    | Non inclus                         |
 
 La [boîte de réception unifiée du CRM](/features/unified-inbox) est une fonctionnalité du cloud géré à partir de Pro. L’auto-hébergement reste centré sur la Community Edition du CRM et les clients MCP externes.
 
-## Limites entre la Community Edition et le code commercial
+## Comment exécuter Customermates en auto-hébergement
 
-Le code de Customermates en dehors de `ee/` est sous Sustainable Use License 1.0 : vous pouvez l’utiliser et le modifier pour les besoins internes de votre entreprise ou à des fins non commerciales ou personnelles, et le redistribuer uniquement gratuitement et sans but commercial. Vous ne pouvez pas le revendre ni l’héberger pour des tiers. Le code de `ee/` relève de la Customermates Enterprise License. Examinez `LICENSE.md` et `ee/LICENSE.md` avant de modifier, redistribuer ou exploiter le logiciel pour votre cas d’usage.
+Le [guide d’auto-hébergement](/docs/self-hosting) décrit chaque étape : récupérez `docker-compose.yml` et `.env` dans le dépôt avec `curl`, renseignez le mot de passe, le secret, `BASE_URL` et l’envoi d’e-mails, puis lancez `docker compose up -d`. L’image applique les migrations de base de données en attente à chaque démarrage.
 
-Cette distinction compte quand on compare des CRM open source : un dépôt public ne dit pas à lui seul quel code vous pouvez utiliser sous quelles conditions. Si vous comparez d’autres projets auto-hébergeables, les comparatifs [EspoCRM](/compare/espocrm-alternative) et [Twenty](/compare/twenty-alternative) montrent en quoi leurs limites de déploiement et de licence diffèrent.
+Une instance auto-hébergée accueille autant d’espaces de travail que vous voulez, ne compte aucune licence utilisateur et ne facture rien. En contrepartie, les mises à jour, les sauvegardes, les restaurations testées, le TLS et la supervision vous reviennent. Un nouvel espace de travail commence sans listes ; vous créez celles dont vous avez besoin dans Modèle de données.
+
+## Licence : open source, gratuite pour votre propre entreprise
+
+Customermates est open source et auto-hébergeable sous la Sustainable Use License, qui encadre l’usage. Concrètement :
+
+- Vous pouvez lire, exécuter et modifier le code pour les besoins internes de votre entreprise, ou pour un usage non commercial et personnel.
+- Vous pouvez auto-héberger la Community Edition gratuite, y compris en production, tant que les fonctionnalités réservées au cloud restent désactivées.
+- Vous ne pouvez distribuer le code que gratuitement et sans but commercial, en conservant les mentions de licence et de droit d’auteur.
+- Vous ne pouvez ni le revendre, ni l’héberger comme service pour des tiers, ni le proposer en marque blanche. L’intégration dans votre propre produit passe par un accord, et la marque Customermates reste visible.
+
+Le code propre au projet en dehors de `ee/` est sous Sustainable Use License ; le code de `ee/` relève de la Customermates Enterprise License. Les conditions exactes figurent dans [`LICENSE.md`](https://github.com/customermates/customermates/blob/main/LICENSE.md) et [`ee/LICENSE.md`](https://github.com/customermates/customermates/blob/main/ee/LICENSE.md), avec une FAQ en langage clair dans [`LICENSING.md`](https://github.com/customermates/customermates/blob/main/LICENSING.md) et la [page de licence de la documentation](/docs/licence). Lisez-les avant de modifier ou de redistribuer le code (détails de licence vérifiés le 16 novembre 2026).
+
+## Comparer les CRM auto-hébergés par licence et par usage
+
+Les recherches du meilleur CRM auto-hébergé renvoient surtout des listes classées par popularité. Une réponse plus utile trie les finalistes selon la licence que vous obtenez et l’équipe pour laquelle ils ont été conçus. Transparence : Customermates publie cette comparaison et fait partie des produits comparés.
+
+### Licences vérifiées dans chaque dépôt officiel le 23 novembre 2026
+
+| Projet         | Licence du code auto-hébergé                                                                       | Voie d’auto-hébergement                   | Conçu surtout pour                                       |
+| -------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| Customermates  | Sustainable Use License, `ee/` sous licence commerciale                                            | Image Docker et PostgreSQL 16             | Petites équipes qui relancent leurs conversations client |
+| SuiteCRM       | AGPLv3                                                                                             | Guide d’installation pour administrateurs | CRM large : ventes, marketing et service                 |
+| EspoCRM        | AGPLv3                                                                                             | Installation Docker officielle            | CRM configurable pour petites et moyennes équipes        |
+| Twenty         | Surtout AGPLv3, fichiers marqués Enterprise sous licence commerciale, certains paquets sous MIT    | Guide Docker Compose                      | Modèle de données CRM moderne, pensé pour les développeurs |
+| Odoo Community | LGPLv3                                                                                             | Guides d’installation d’Odoo              | CRM comme module d’une suite de gestion                  |
+| CiviCRM        | AGPLv3                                                                                             | Installé dans un CMS hôte                 | Associations, adhérents et donateurs                     |
+
+Lisez ce tableau comme un filtre, pas comme un classement. SuiteCRM, EspoCRM, Twenty, Odoo Community et CiviCRM utilisent des licences approuvées par l’[Open Source Initiative](https://opensource.org/osd) ; la Sustainable Use License n’en fait pas partie, donc si votre politique interne exige une licence de cette liste, Customermates sort de la sélection. Si vous cherchez un CRM ciblé avec MCP pour votre propre client IA, il a sa place sur la liste. Les sources officielles sont la [page de licence de SuiteCRM](https://docs.suitecrm.com/admin/licensing/), le [dépôt EspoCRM](https://github.com/espocrm/espocrm), la [licence de Twenty](https://github.com/twentyhq/twenty/blob/main/LICENSE) et le [fichier Compose de Customermates](https://github.com/customermates/customermates/blob/main/docker-compose.yml). Des comparatifs détaillés couvrent [SuiteCRM](/compare/suitecrm-alternative), [EspoCRM](/compare/espocrm-alternative), [Twenty](/compare/twenty-alternative) et [Odoo](/compare/odoo).
+
+### Ce qu’il faut vérifier avant la présélection
+
+| Critère              | Ce qu’il faut vérifier                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Limite de licence    | Quel code est sous quelle licence, et quelles obligations s’appliquent quand vous le modifiez ou l’hébergez ? |
+| Déploiement          | Existe-t-il une voie maintenue et documentée pour l’édition exacte dont vous avez besoin ?                    |
+| Exploitation         | Qui gère les mises à niveau, les sauvegardes, la restauration, la supervision, le TLS et les incidents ?      |
+| Modèle CRM           | Couvre-t-il les contacts, organisations, opportunités, services et tâches que vous utilisez vraiment ?        |
+| Interfaces           | REST, des webhooks ou un serveur MCP sont-ils disponibles pour votre workflow ?                               |
+| Écart d’édition      | Quelles capacités cloud ou enterprise disparaissent en auto-hébergement ?                                     |
+| Migration            | Existe-t-il un vrai chemin d’import et d’export, ou devez-vous en concevoir un via les API ou la base ?       |
+
+Un dépôt public ne dit pas à lui seul quel code vous pouvez utiliser sous quelles conditions. Considérez toute capacité absente de la documentation officielle actuelle, ou d’un workflow que vous avez testé vous-même, comme inconnue plutôt qu’incluse.
+
+## CRM auto-hébergé avec MCP
+
+MCP, le Model Context Protocol, est le standard ouvert que des clients IA comme Claude, ChatGPT et Cursor utilisent pour appeler des outils dans d’autres logiciels. Un CRM auto-hébergé doté d’un serveur MCP permet à votre propre client IA de lire et de modifier des enregistrements sur votre propre serveur, dans les limites des droits du compte avec lequel il se connecte, tandis que le fournisseur de modèle reste votre choix et votre contrat.
+
+Customermates auto-hébergé inclut son serveur MCP avec [[derived.mcp.tools.total]] outils, à côté de REST et des webhooks : la Community Edition fonctionne donc avec votre propre client IA sans crédits hébergés ; le [guide du CRM Claude](/blog/claude-crm) montre une configuration. Pour les autres projets du tableau ci-dessus, vérifiez dans leur documentation actuelle s’ils proposent un serveur MCP ou une API que votre client peut appeler ; cette page n’en mentionne aucun qu’elle n’a pas vérifié.
 
 ## Quel contrôle l’auto-hébergement apporte-t-il ?
 
-Vous choisissez où s’exécutent l’application et PostgreSQL et comment vous configurez l’accès réseau, les sauvegardes, la conservation et les mises à jour. C’est un vrai contrôle de l’infrastructure, mais pas une garantie automatique de conformité, de sécurité ou d’isolement réseau.
+Vous choisissez où s’exécutent l’application et PostgreSQL et comment vous configurez l’accès réseau, les sauvegardes, la conservation et les mises à jour. C’est un vrai contrôle de l’infrastructure, mais pas une garantie automatique de conformité, de sécurité ou d’isolement réseau. Votre équipe décide qui prend en charge :
+
+- les mises à jour de l’application et de la base de données ;
+- les sauvegardes et la restauration testée ;
+- les contrôles réseau, le TLS et les secrets ;
+- la supervision et la réponse aux incidents ; et
+- chaque fournisseur connecté et son flux de données.
 
 Les services connectés restent des périmètres de traitement distincts. Les fournisseurs OAuth, Resend pour l’e-mail, la supervision, les outils de workflow et les fournisseurs d’IA externes reçoivent ce que votre configuration leur envoie. Les diagnostics d’erreurs restent sur votre serveur ; les notifications à l’opérateur utilisent le destinataire et le fournisseur d’e-mail que vous configurez. Ce n’est pas une promesse générale d’absence de télémétrie.
 
 ## Auto-hébergement ou cloud géré ?
 
-| Choisissez l’auto-hébergement quand…        | Choisissez le cloud géré quand…                                 |
-| ------------------------------------------- | --------------------------------------------------------------- |
-| votre équipe sait exploiter Docker et PostgreSQL | vous voulez que Customermates exploite l’application et la base de données |
-| le périmètre fonctionnel Starter convient   | vous avez besoin de la boîte de réception unifiée ou de la vue calendrier connecté |
-| vous voulez que des clients IA externes utilisent MCP | vous voulez les droits des formules cloud et des comptes connectés gérés |
-| vous assumerez les mises à jour, les sauvegardes et la reprise | vous préférez un abonnement avec exploitation gérée |
+| Question                                           | Cloud géré                                                                        | Auto-hébergé                                                          |
+| -------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Qui exploite l’application et la base de données ? | Customermates                                                                     | Votre équipe, avec Docker Compose et PostgreSQL 16                    |
+| Comment démarrer ?                                 | Inscrivez-vous, essayez Pro pendant [[commercial.trial.days]] jours, sans carte bancaire | Téléchargez deux fichiers et lancez `docker compose up -d`      |
+| Combien ça coûte ?                                 | À partir de [[commercial.price.starter.monthly]] par utilisateur et par mois      | Aucune facturation ; vous portez l’infrastructure et l’exploitation   |
+| Jeu de fonctionnalités                             | Selon la formule                                                                  | Starter                                                               |
+| Boîte de réception et agendas connectés            | Sur les formules éligibles à partir de Pro                                        | Non inclus                                                            |
+| IA                                                 | Mate, l’assistant intégré, et les clients MCP externes                            | Clients MCP externes avec votre propre fournisseur d’IA               |
+| Mise en place                                      | La configuration par IA prépare l’espace de travail                               | Un nouvel espace de travail commence sans listes                      |
+| Mises à jour et sauvegardes                        | Customermates                                                                     | Votre équipe                                                          |
 
-Si vous voulez essayer Customermates avant d’exploiter votre propre serveur, la page [CRM open source ou source-available : cloud ou auto-hébergé](/features/cloud-crm) présente les deux voies côte à côte, avec l’essai cloud gratuit comme démarrage le plus rapide.
+Le cloud convient quand vous voulez travailler dès aujourd’hui avec de vrais clients sans exploiter de serveurs. Sa base de données de production principale est configurée dans AWS Francfort ; la région, les fournisseurs et les garanties figurent sur la page [CRM cloud](/features/cloud-crm). L’auto-hébergement convient quand votre équipe sait exploiter Docker et PostgreSQL et que les fonctionnalités de Starter suffisent.
 
-Les enregistrements passent d’une installation à l’autre, ou depuis un autre CRM, sous forme de classeurs XLSX, un type d’enregistrement à la fois et dans les limites de lignes, ou via l’API REST, qui peut aussi téléverser des fichiers dans les champs Fichier. Un import XLSX ne transporte aucune pièce jointe et il n’existe pas de transfert complet du compte : prévoyez donc un déménagement plus important comme un projet de migration que vous validez.
+<AcquisitionCallout title="Changer est possible, mais pas en un clic" variant="boundary">
+  Les enregistrements passent entre le cloud et l’auto-hébergement, ou depuis un
+  autre CRM, sous forme de classeurs XLSX, une liste à la fois et dans les
+  limites de lignes, ou via l’API REST, qui peut aussi téléverser des fichiers
+  dans les champs Fichier. Un import XLSX ne transporte aucune pièce jointe, il
+  n’existe pas de transfert complet du compte, et une formule cloud achetée ne
+  débloque rien dans une installation auto-hébergée.
+</AcquisitionCallout>
+
+## Ce pour quoi Customermates n’est pas conçu
+
+Customermates est un CRM ciblé, pas une suite de gestion. Il n’y a ni devis ni factures, ni séquences ni e-mails de masse, ni téléphonie ni SMS, ni applications mobiles natives, ni certification de conformité, dans le cloud comme en auto-hébergement. Si vous avez besoin d’ERP, de comptabilité ou d’automatisation marketing dans le même système, une suite plus large comme Odoo Community convient mieux.
 
 ## Questions fréquentes
 
 <Faq>
-<FaqItem question="Customermates est-il entièrement open source ?">
-Non. Le code est source-available, pas open source au sens de l’OSI. Le code en dehors de `ee/` est sous Sustainable Use License 1.0 (usage interne, non commercial ou personnel ; redistribution gratuite et non commerciale uniquement), et le code de `ee/` relève de la Customermates Enterprise License. Examinez les deux fichiers de licence pour la limite exacte.
+<FaqItem question="Quels CRM auto-hébergés utilisent une licence approuvée par l’OSI ?">
+SuiteCRM, EspoCRM et CiviCRM utilisent l’AGPLv3, Odoo Community la LGPLv3, et Twenty est surtout sous AGPLv3, avec des fichiers marqués Enterprise sous licence commerciale (dépôts vérifiés le 23 novembre 2026). Customermates s’auto-héberge aussi, sous la Sustainable Use License, qui ne figure pas sur la liste de l’OSI.
+</FaqItem>
+
+<FaqItem question="Customermates auto-hébergé est-il gratuit ?">
+Oui, pour votre propre entreprise : la Community Edition n’a pas de frais de licence et ne facture rien. Vous payez le serveur, les fournisseurs que vous connectez et le temps d’exploitation. Le cloud géré coûte à partir de [[commercial.price.starter.monthly]] par utilisateur et par mois, facturé au mois, et la boîte de réception et Mate commencent avec Pro. La [page des tarifs](/pricing) compare les formules.
 </FaqItem>
 
 <FaqItem question="L’auto-hébergement inclut-il la boîte de réception unifiée ?">
@@ -223,9 +295,13 @@ Non. Le code est source-available, pas open source au sens de l’OSI. Le code e
 
 <FaqItem question="Puis-je utiliser l’IA avec le CRM auto-hébergé ?">
   Oui, via [MCP](/docs/mcp) et un client et un fournisseur d’IA externes que
-  vous choisissez et financez, par exemple Claude comme décrit dans le [guide du
-  CRM Claude](/blog/claude-crm). L’assistant Mate, réservé au cloud, et les
-  crédits IA hébergés ne font pas partie de l’auto-hébergement.
+  vous choisissez et financez, par exemple Claude. L’assistant Mate, réservé au
+  cloud, les crédits IA hébergés et la configuration de l’espace de travail par
+  IA ne font pas partie de l’auto-hébergement.
+</FaqItem>
+
+<FaqItem question="Puis-je l’utiliser pour mes clients, le revendre ou l’héberger pour d’autres ?">
+Une agence peut utiliser Customermates comme son propre CRM pour ses propres clients, et le conseil, la mise en place, les ateliers et les formations pour des clients sont autorisés. Déployer une instance pour un client et la facturer demande une licence enterprise. L’héberger pour des tiers, le revendre et le proposer en marque blanche ne sont pas autorisés avec la Community Edition.
 </FaqItem>
 
 <FaqItem question="L’auto-hébergement rend-il le CRM conforme au RGPD ?">
@@ -238,5 +314,9 @@ Non. Le code est source-available, pas open source au sens de l’OSI. Le code e
 
 <FaqItem question="Que contient la pile Docker Compose officielle ?">
 Elle contient l’application Customermates et PostgreSQL 16. L’envoi d’e-mails passe par Resend avec votre propre clé d’API. n8n, les modèles d’IA, les fournisseurs d’identité et les services de supervision sont distincts quand vous choisissez de les connecter.
+</FaqItem>
+
+<FaqItem question="Puis-je passer du cloud à l’auto-hébergement plus tard ?">
+Oui. Les enregistrements passent sous forme de classeurs XLSX, une liste à la fois. Pour les pièces jointes ou les volumes plus importants, prévoyez une migration via l’API REST. Il n’existe pas de transfert complet du compte.
 </FaqItem>
 </Faq>

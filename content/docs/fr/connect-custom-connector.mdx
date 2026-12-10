@@ -3,7 +3,7 @@ title: Connecter Claude et ChatGPT (connecteur personnalisé)
 description: "Ajoutez Customermates à Claude ou ChatGPT comme connecteur MCP personnalisé : connexion OAuth sans clé API, avec repli par en-tête pour ChatGPT."
 ---
 
-Customermates est un CRM source-available et IA native que votre IA pilote directement via MCP. Le connecteur personnalisé est la façon la plus simple de se connecter : collez une URL, connectez-vous à Customermates et approuvez l’accès. Aucune clé API à copier, aucun fichier de configuration à modifier, aucun shim à installer. Vous autorisez une fois, et la connexion persiste.
+Customermates est un CRM open source et IA native que votre IA pilote directement via MCP. Le connecteur personnalisé est la façon la plus simple de se connecter : collez une URL, connectez-vous à Customermates et approuvez l’accès. Aucune clé API à copier, aucun fichier de configuration à modifier, aucun adaptateur à installer. Vous autorisez une fois, et la connexion persiste.
 
 C’est la voie recommandée pour **Claude** (web, bureau et mobile) et **ChatGPT**. Sur une ligne de commande ou un éditeur (Claude Code, Codex, Cursor, Gemini CLI), utilisez plutôt [la méthode par clé API](/docs/connect-cli).
 
@@ -79,7 +79,7 @@ Le connecteur ouvre une fenêtre Customermates :
 
 <Steps>
 <Step title="Se connecter">
-Ou vous êtes déjà connecté.
+Sauf si vous l’êtes déjà.
 </Step>
 <Step title="Lire ce qui est autorisé">
 L’écran de consentement, intitulé **Autoriser … à utiliser votre compte Customermates**, nomme l’application qui se connecte, liste ce qu’elle demande (comme **Confirmer votre identité**, **Lire votre profil de base**, **Lire votre adresse e-mail** et **Rester connecté en votre absence**) et affiche **Destination de la connexion** avec l’hôte auquel l’accès sera envoyé. Il liste aussi les espaces de travail que l’application peut utiliser, chacun avec son nom et votre rôle dans cet espace, et une dernière ligne, **Nouveaux espaces de travail qu’elle crée pour vous**. Il n’y a aucun espace de travail à choisir : la connexion les couvre tous.
@@ -98,7 +98,7 @@ Le connecteur accepte n’importe quel client : l’écran de consentement est 
 ## Combien de temps la connexion reste-t-elle valide ? [#it-syncs-and-stays-connected]
 
 - Ajoutez-la une fois sur Claude web et elle apparaît aussi sur **le bureau et le mobile**. La connexion est liée à votre compte Claude, pas à un appareil.
-- Elle se renouvelle en arrière-plan. Utilisez-la dans n’importe quelle fenêtre de 30 jours et vous ne réautorisez jamais ; restez inactif plus longtemps et vous approuvez à nouveau une fois.
+- Elle se renouvelle en arrière-plan. Tant que vous l’utilisez au moins une fois tous les 30 jours, vous n’avez jamais à l’autoriser de nouveau ; après une inactivité plus longue, vous l’approuvez une nouvelle fois.
 - Chaque appel s’exécute au nom de l’utilisateur Customermates qui a approuvé, avec les permissions de son rôle dans l’espace de travail que l’appel nomme. Les clés API fonctionnent de la même façon : elles héritent des permissions de l’utilisateur propriétaire dans l’espace de travail où elles ont été créées, et il n’y a pas de portée par clé.
 - L’espace de travail est choisi à chaque appel, pas une fois pour toutes. Chaque outil accepte un argument facultatif `workspace`, le slug ou l’id de l’espace de travail. Avec un seul espace de travail que la connexion peut utiliser, un appel sans cet argument utilise celui-là. Avec plusieurs, un appel sans lui est refusé avec la liste de vos espaces de travail et la demande de passer `workspace`, de sorte que rien n’atterrit par défaut dans le mauvais espace de travail. Voir [comment un agent choisit l’espace de travail](/docs/mcp#choosing-the-workspace) et [Espaces de travail](/docs/app-workspaces#which-workspace-do-api-keys-and-connections-use).
 - Si cet utilisateur est réglé sur **Inactif** dans un espace de travail, chaque appel qui le nomme et lit ou modifie des données de l’espace de travail échoue avec « Your user account is inactive. Contact a workspace administrator. » jusqu’à ce qu’un membre ayant **Modifier** sur **Utilisateurs et rôles** le remette sur **Actif**.

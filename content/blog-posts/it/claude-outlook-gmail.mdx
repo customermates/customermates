@@ -29,7 +29,7 @@ blogPost:
 
 Per collegare Claude a Outlook o Gmail la via più semplice sono i connettori di Anthropic per Gmail, Google Calendar e Microsoft 365 (per Outlook anche il componente aggiuntivo Claude for Outlook): Claude legge così la tua casella di posta e scrive risposte, ma non conosce i tuoi clienti. Per questo serve un secondo accesso al tuo CRM, perché casella di posta, calendario e dati dei clienti sono tre autorizzazioni distinte.
 
-Questa guida confronta le strade che esistono al 16 novembre 2026: i connettori e il componente aggiuntivo per Outlook di Anthropic, il server MCP di Gmail di Google, le offerte MCP di Microsoft e i ponti della community. Una tabella mostra cosa vede Claude con ciascuna e chi invia alla fine, e come esempio concreto configura Customermates, un CRM open source che collega la tua casella Gmail o Outlook e dà a Claude la cronologia del cliente tramite [MCP](/docs/mcp). Customermates pubblica questa guida e vi compare come una strada tra le altre. Abbiamo letto le informazioni di Anthropic, Google e Microsoft sulle loro pagine il 16 novembre 2026, i link sono in fondo. I server di Google e Microsoft non li abbiamo eseguiti.
+Questa guida confronta le strade che esistono al 16 novembre 2026: i connettori e il componente aggiuntivo per Outlook di Anthropic, il server MCP di Gmail di Google, le offerte MCP di Microsoft e i ponti della community. Una tabella mostra cosa vede Claude con ciascuna e chi invia alla fine, e come esempio concreto configura Customermates, un [CRM per Claude](/features/claude-crm) open source che collega la tua casella Gmail o Outlook e dà a Claude la cronologia del cliente tramite [MCP](/docs/mcp). Customermates pubblica questa guida e vi compare come una strada tra le altre. Abbiamo letto le informazioni di Anthropic, Google e Microsoft sulle loro pagine il 16 novembre 2026, i link sono in fondo. I server di Google e Microsoft non li abbiamo eseguiti.
 
 <ArticleSummary title="In breve">
   <SummaryItem label="Risposta breve">Per una sola casella di posta bastano i connettori di Anthropic per Gmail e Microsoft 365, e per Outlook anche il componente aggiuntivo Claude for Outlook. Per risposte che conoscono la cronologia del cliente e la trattativa, aggiungi un connettore CRM.</SummaryItem>
@@ -134,7 +134,7 @@ La maggior parte delle domande su «Claude e Outlook» mescola tre accessi. Sepa
 
 Ne segue una regola semplice: dai a ogni accesso solo ciò che serve al compito. Rispondere a un’e-mail di un cliente richiede casella e cronologia del cliente, ma né calendario né diritto di eliminare.
 
-## Come faccio rispondere Claude a un’e-mail di un cliente con la cronologia? Configurazione con Customermates [#customermates-steps]
+## Come faccio a far rispondere Claude a un’e-mail di un cliente con la cronologia? Configurazione con Customermates [#customermates-steps]
 
 Customermates integra Gmail, Outlook o IMAP lato server nella [Posta in arrivo unificata](/features/unified-inbox), collega le conversazioni al contatto tramite l’indirizzo e-mail e include un server MCP remoto che Claude usa come connettore personalizzato. Serve Customermates Cloud con Pro o una prova; Starter e le installazioni self-hosted non hanno la Posta in arrivo. Il tuo ruolo deve avere **Accesso in lettura** **Tutti** su **Messaggi della posta in arrivo** e su **API e webhook**; il ruolo Amministratore ha entrambi. Pro include [[commercial.entitlement.pro.includedAccountsPerUser]] account collegato per utente.
 
@@ -199,7 +199,7 @@ No. Il connettore viene da Anthropic, sta nella directory e può inviare e-mail.
 </FaqItem>
 
 <FaqItem question="Claude può inviare e-mail senza la mia conferma?">
-Non per impostazione predefinita. Con il connettore Gmail Claude chiede prima di ogni invio, risposta e inoltro, e con il connettore Microsoft 365 di un account personale prima di ogni invio o modifica. Quanta richiesta resta lo imposti in Tool permissions, gli Owner su Team ed Enterprise. In Customermates `send_email` invia subito se consenti lo strumento; fai invece salvare una bozza a Claude.
+Non per impostazione predefinita. Con il connettore Gmail Claude chiede prima di ogni invio, risposta e inoltro, e con il connettore Microsoft 365 di un account personale prima di ogni invio o modifica. Quando Claude debba chiedere conferma lo imposti in Tool permissions; su Team ed Enterprise lo decidono gli Owner. In Customermates `send_email` invia subito se consenti lo strumento; fai invece salvare una bozza a Claude.
 </FaqItem>
 
 <FaqItem question="Claude può creare appuntamenti in Outlook o Google Calendar?">
@@ -211,7 +211,7 @@ Il connettore Microsoft 365 accetta account personali (Outlook.com, Hotmail, Liv
 </FaqItem>
 
 <FaqItem question="Mi serve uno sviluppatore?">
-Non per i connettori di Anthropic: segui l’accesso. Il server MCP di Google e Work IQ MCP di Microsoft richiedono progetti cloud, client OAuth e diritti di amministratore, compito per chi gestisce il tenant.
+Non per i connettori di Anthropic: basta seguire la procedura di accesso. Il server MCP di Google e Work IQ MCP di Microsoft richiedono progetti cloud, client OAuth e diritti di amministratore, compito per chi gestisce il tenant.
 </FaqItem>
 </Faq>
 

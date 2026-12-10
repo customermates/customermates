@@ -1,6 +1,6 @@
 ---
-title: "Connecter Claude à Outlook et Gmail : les options"
-description: "Connecter Claude à Outlook et Gmail : connecteurs, serveurs MCP de Google et Microsoft comparés, ce que chacun permet et comment Claude prépare des réponses."
+title: "Connecter Claude à Outlook et Gmail : les options"
+description: "Connecter Claude à Outlook et Gmail : connecteurs, serveurs MCP de Google et Microsoft comparés, ce que chacun permet et comment Claude prépare des réponses."
 
 relatedHrefs:
   - /blog/claude-connectors
@@ -9,7 +9,7 @@ relatedHrefs:
   - /docs/connect-custom-connector
 
 hero:
-  title: "Connecter Claude à Outlook et Gmail : les options qui existent et ce que Claude voit"
+  title: "Connecter Claude à Outlook et Gmail : les options qui existent et ce que Claude voit"
   description: "Quels connecteurs Anthropic propose pour Gmail, Google Calendar et Microsoft 365, ce que le serveur MCP Gmail de Google et Work IQ MCP de Microsoft font aujourd’hui, en quoi la boîte mail, l’agenda et le CRM sont trois accès distincts et comment Claude prépare un brouillon de réponse client avec Customermates."
 
 blogPost:
@@ -110,7 +110,7 @@ Oui, mais aucun ne remplace tout à fait le connecteur. Ce qu’est un serveur M
 
 | Serveur | État selon l’éditeur | Courrier | Condition |
 | --- | --- | --- | --- |
-| Serveur MCP Gmail de Google (`gmailmcp.googleapis.com`) | Developer Preview | Rechercher et lire des fils, libellés, créer et lister des brouillons&nbsp;; aucun outil n’envoie | Membre du Google Workspace Developer Preview Program, projet Google Cloud, client OAuth avec l’option « Use this client for an AI-powered agent », scopes `gmail.readonly` et `gmail.compose` |
+| Serveur MCP Gmail de Google (`gmailmcp.googleapis.com`) | Developer Preview | Rechercher et lire des fils, libellés, créer et lister des brouillons&nbsp;; aucun outil n’envoie | Membre du Google Workspace Developer Preview Program, projet Google Cloud, client OAuth avec l’option « Use this client for an AI-powered agent », scopes `gmail.readonly` et `gmail.compose` |
 | Microsoft MCP Server for Enterprise | Preview | Aucun&nbsp;: seulement des données d’identité et d’annuaire Microsoft Entra, en lecture seule | Un tenant avec Microsoft Entra |
 | Outils Mail de Microsoft (propres à une application) | Preview, compatibilité ascendante uniquement | Créer un brouillon, répondre, envoyer, rechercher, modifier, supprimer | Microsoft déconseille la production et les nouveaux projets |
 | Work IQ MCP | L’outil `retrieve` est en Public Preview | Des chemins comme `/me/messages` lisent le courrier, `/me/sendMail` envoie, des évènements peuvent être créés | Connexion Entra, consentement d’un admin pour toutes les autorisations Work IQ, Global Administrator et forfait de facturation Copilot Studio pour la mise en place |
@@ -149,7 +149,7 @@ Customermates intègre Gmail, Outlook ou IMAP côté serveur dans la [boîte de 
     Dans Claude, ouvrez les **Tool permissions** de Customermates. Les outils de lecture (`get_messaging_threads`, `get_activities`, `search_crm_records`, `read_crm_record`) peuvent passer sur Always allow. Tout le reste reste sur Needs approval, surtout `send_email` et `send_chat_message`, qui envoient aussitôt. Sur Team et Enterprise, un Owner peut mettre des outils sur Blocked.
   </Step>
   <Step title="Faire rédiger une réponse">
-    Écrivez par exemple&nbsp;: « Trouve dans ma boîte de réception le dernier fil avec Sarah Lee. Regarde sur le contact et l’affaire ce que nous avons convenu en dernier et enregistre une réponse comme brouillon. N’envoie rien. » Claude lit le fil avec `get_messaging_threads`, la fiche avec `search_crm_records` et `read_crm_record`, l’historique avec `get_activities` et dépose la réponse avec `save_message_draft`. Chaque espace de travail a ses propres listes et champs&nbsp;: demandez donc à Claude d’appeler d’abord `discover_record_types` et `get_record_model`.
+    Écrivez par exemple&nbsp;: « Trouve dans ma boîte de réception le dernier fil avec Sarah Lee. Regarde sur le contact et l’affaire ce que nous avons convenu en dernier et enregistre une réponse comme brouillon. N’envoie rien. » Claude lit le fil avec `get_messaging_threads`, la fiche avec `search_crm_records` et `read_crm_record`, l’historique avec `get_activities` et dépose la réponse avec `save_message_draft`. Chaque espace de travail a ses propres listes et champs&nbsp;: demandez donc à Claude d’appeler d’abord `discover_record_types` et `get_record_model`.
   </Step>
   <Step title="Relire le brouillon et l’envoyer vous-même">
     Ouvrez la conversation dans la boîte de réception. Le brouillon y attend, vous le modifiez et vous l’envoyez vous-même. Customermates ajoute la signature du compte à l’envoi, Claude n’écrit donc pas de formule de politesse. Si vous n’envoyez rien, le brouillon reste en place.
@@ -182,37 +182,37 @@ Un message entrant est un texte venu d’un inconnu, et Claude le lit. Le guide 
 ## Questions fréquentes
 
 <Faq>
-<FaqItem question="Existe-t-il un connecteur Claude pour Outlook ?">
+<FaqItem question="Existe-t-il un connecteur Claude pour Outlook ?">
 Oui&nbsp;: le connecteur Microsoft 365, qui couvre le courrier et l’agenda Outlook, SharePoint, OneDrive et, sur les comptes professionnels, Teams. Il ne fait que lire par défaut. Sur les comptes professionnels ou scolaires, un admin active les outils d’écriture&nbsp;; sur les comptes personnels, ils sont inclus. Les comptes professionnels ou scolaires demandent aussi le consentement unique d’un administrateur général Microsoft Entra. Pour Outlook, il existe aussi le complément Claude for Outlook.
 </FaqItem>
 
-<FaqItem question="Qu’est-ce que Claude for Outlook ?">
+<FaqItem question="Qu’est-ce que Claude for Outlook ?">
 Un complément d’Anthropic qui place Claude dans Outlook, à côté du message ouvert. Il est en bêta, disponible sur Pro, Max, Team et Enterprise mais pas sur Free, et fonctionne dans Outlook sur le web, dans le nouvel Outlook et Outlook classique pour Windows et dans Outlook pour Mac, avec Microsoft 365 et Exchange Online. Il rédige des réponses sans les envoyer et n’envoie jamais lui-même&nbsp;; les fonctions de boîte mail comme la recherche et le tri demandent le consentement Graph unique d’un administrateur.
 </FaqItem>
 
-<FaqItem question="Existe-t-il un serveur MCP officiel pour Outlook ?">
+<FaqItem question="Existe-t-il un serveur MCP officiel pour Outlook ?">
 Microsoft propose des serveurs MCP, mais pas de serveur Outlook simple pour tous. Le serveur Enterprise ne couvre que les données d’annuaire Entra. Microsoft décrit les outils Mail propres à une application comme réservés à la compatibilité ascendante et renvoie les nouveaux projets vers Work IQ MCP, dont la mise en place demande un Global Administrator et un forfait de facturation dans Copilot Studio.
 </FaqItem>
 
-<FaqItem question="Le serveur MCP Gmail de Google est-il le même que le connecteur Gmail de Claude ?">
+<FaqItem question="Le serveur MCP Gmail de Google est-il le même que le connecteur Gmail de Claude ?">
 Non. Le connecteur vient d’Anthropic, figure dans l’annuaire et peut envoyer des e-mails. Le serveur de Google est une Developer Preview, demande un projet Google Cloud et un client OAuth propre et n’a aucun outil d’envoi.
 </FaqItem>
 
-<FaqItem question="Claude peut-il envoyer des e-mails sans mon accord ?">
+<FaqItem question="Claude peut-il envoyer des e-mails sans mon accord ?">
 Pas par défaut. Avec le connecteur Gmail, Claude demande avant chaque envoi, réponse et transfert, et avec le connecteur Microsoft 365 d’un compte personnel avant chaque envoi ou modification. Le niveau de demande qui reste se règle sous Tool permissions, par les Owners sur Team et Enterprise. Dans Customermates, `send_email` envoie aussitôt si vous autorisez l’outil&nbsp;; faites plutôt enregistrer un brouillon par Claude.
 </FaqItem>
 
-<FaqItem question="Claude peut-il créer des rendez-vous dans Outlook ou Google Calendar ?">
+<FaqItem question="Claude peut-il créer des rendez-vous dans Outlook ou Google Calendar ?">
 Avec les connecteurs d’Anthropic, oui, et sur Microsoft 365 seulement avec les outils d’écriture activés. Customermates, dans Cloud dès Pro, planifie de nouvelles réunions dans un agenda connecté mais ne modifie pas les autres évènements.
 </FaqItem>
 
-<FaqItem question="Cela fonctionne-t-il avec un compte Outlook.com personnel ?">
+<FaqItem question="Cela fonctionne-t-il avec un compte Outlook.com personnel ?">
 Le connecteur Microsoft 365 accepte les comptes personnels (Outlook.com, Hotmail, Live, MSN) sur Free, Pro, Max et Ultra. Sur Team et Enterprise, l’option n’apparaît pas. Si une boîte ne peut pas se connecter par l’option Outlook dans Customermates, Customermates la connecte en IMAP.
 </FaqItem>
 
-<FaqItem question="Ai-je besoin d’un développeur pour cela ?">
+<FaqItem question="Ai-je besoin d’un développeur pour cela ?">
 Pas pour les connecteurs d’Anthropic&nbsp;: vous suivez la connexion. Le serveur MCP de Google et Work IQ MCP de Microsoft demandent des projets cloud, des clients OAuth et des droits d’administrateur, ce qui revient à quelqu’un qui gère le tenant.
 </FaqItem>
 </Faq>
 
-Indications des éditeurs vérifiées le 16 novembre 2026 dans [l’article d’Anthropic sur les connecteurs Google Workspace](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [Connect to Microsoft 365](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365), [la configuration administrateur de Microsoft 365](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector), [le guide d’Anthropic sur les connecteurs personnalisés](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [la page d’Anthropic sur Claude for Outlook](https://claude.com/docs/office-agents/outlook), [le guide de Google sur le serveur MCP Gmail](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server), [la référence MCP de Google pour Gmail](https://developers.google.com/workspace/gmail/api/reference/mcp), [la présentation du MCP Server for Enterprise de Microsoft](https://learn.microsoft.com/en-us/graph/mcp-server/overview), [la référence Mail de Microsoft pour Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-mail-tools), [la présentation de Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [les autorisations de Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/permissions) et [la mise en place de Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq). Les pages d’Anthropic ne portent que la mention « Updated this week », sans date fixe.
+Indications des éditeurs vérifiées le 16 novembre 2026 dans [l’article d’Anthropic sur les connecteurs Google Workspace](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [Connect to Microsoft 365](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365), [la configuration administrateur de Microsoft 365](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector), [le guide d’Anthropic sur les connecteurs personnalisés](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [la page d’Anthropic sur Claude for Outlook](https://claude.com/docs/office-agents/outlook), [le guide de Google sur le serveur MCP Gmail](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server), [la référence MCP de Google pour Gmail](https://developers.google.com/workspace/gmail/api/reference/mcp), [la présentation du MCP Server for Enterprise de Microsoft](https://learn.microsoft.com/en-us/graph/mcp-server/overview), [la référence Mail de Microsoft pour Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-mail-tools), [la présentation de Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [les autorisations de Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/permissions) et [la mise en place de Work IQ](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq). Les pages d’Anthropic ne portent que la mention « Updated this week », sans date fixe.

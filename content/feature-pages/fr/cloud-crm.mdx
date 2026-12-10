@@ -1,6 +1,6 @@
 ---
 title: "CRM cloud : définition, critères et auto-hébergement"
-description: "Un CRM cloud stocke vos données clients dans le cloud : contacts, affaires et échanges chez l’éditeur. Cloud ou auto-hébergé, et comment choisir."
+description: "Un CRM cloud stocke vos données clients dans le cloud : contacts, affaires et échanges chez l’éditeur. Cloud ou auto-hébergé, et comment choisir."
 featureName: CRM cloud
 
 acquisition:
@@ -11,7 +11,7 @@ acquisition:
   primaryIntent: CRM cloud expliqué, cloud ou auto-hébergé, liste de critères de choix
   metadata:
     title: "CRM cloud : définition, critères et auto-hébergement"
-    description: "Un CRM cloud stocke vos données clients dans le cloud : contacts, affaires et échanges chez l’éditeur. Cloud ou auto-hébergé, et comment choisir."
+    description: "Un CRM cloud stocke vos données clients dans le cloud : contacts, affaires et échanges chez l’éditeur. Cloud ou auto-hébergé, et comment choisir."
   proof:
     factReferences:
       - product:core-crm-records
@@ -152,7 +152,7 @@ Trois modes d’exploitation se confondent souvent. Un CRM cloud (SaaS) est expl
 | Sortie et export               | Dépend des outils d’export et du contrat du fournisseur | Accès direct à la base de données                         | Accès direct à la base de données, plus l’export du produit            |
 | Convient typiquement à         | Les équipes sans capacité informatique qui veulent démarrer vite | Les organisations avec des règles d’hébergement internes et du personnel informatique | Les équipes qui veulent ou doivent maîtriser l’emplacement des données et savent l’exploiter |
 
-L’open source est une licence, pas un mode d’exploitation : un CRM open source peut être proposé comme service cloud ou exploité par vous. Le guide CRM open source : comparer les options auto-hébergées compare les systèmes auto-hébergeables, et [CRM auto-hébergé avec Docker et PostgreSQL](/features/self-hosted) présente le côté Customermates.
+L’open source est une licence, pas un mode d’exploitation : un CRM open source peut être proposé comme service cloud ou exploité par vous. La page [CRM auto-hébergé avec Docker et PostgreSQL](/features/self-hosted) montre comment Customermates s’exploite sur vos propres serveurs.
 
 Une règle simple et honnête : choisissez un CRM cloud tant qu’aucune exigence concrète ne pousse ailleurs, par exemple une règle d’hébergement interne ou une équipe qui exploite déjà ses propres serveurs.
 
@@ -178,14 +178,14 @@ Pour une comparaison datée de dix outils avec licence, hébergement, formule gr
 
 ## La place de Customermates (notre produit)
 
-*Transparence : Customermates publie cette page.* Customermates est un CRM source-available et IA native, développé en Allemagne. Il existe sous deux formes qui partagent le CRM de base sans avoir les mêmes fonctions : Customermates Cloud, qu’exploite Customermates, et la Community Edition (source-available), que vous exploitez vous-même avec Docker Compose et PostgreSQL.
+*Transparence : Customermates publie cette page.* Customermates est un CRM open source et IA native, développé en Allemagne (Sustainable Use License). Il existe sous deux formes qui partagent le CRM de base sans avoir les mêmes fonctions : Customermates Cloud, qu’exploite Customermates, et la Community Edition, que vous exploitez vous-même avec Docker Compose et PostgreSQL.
 
 ### Customermates Cloud ou auto-hébergé ?
 
 | Décision                                       | Customermates Cloud                                                   | Cœur auto-hébergé                                      |
 | ---------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------ |
 | Exploitation de l’application et de la base    | Customermates                                                         | Vous ou l’exploitant de votre choix                    |
-| Mises à jour                                   | Customermates                                                         | Vous : sauvegarde, nouvelle image, redémarrage ; une étiquette d’image fixe vous laisse choisir le jour |
+| Mises à jour                                   | Customermates                                                         | Vous : sauvegarde, nouvelle image, redémarrage ; un tag d’image fixe vous laisse choisir le jour |
 | Emplacement des données                        | Base de production principale configurée à AWS Francfort (`eu-central-1`) | Là où vous l’exploitez                            |
 | Enregistrements et vues du CRM                 | Selon la formule cloud                                                | Fonctions de Starter                                   |
 | Boîte de réception unifiée et calendrier connecté | Inclus sur les formules concernées                                 | Non inclus                                             |
@@ -245,15 +245,15 @@ La facturation est mensuelle, par utilisateur et en euros ; il n’existe pas d
 
 ### IA et automatisation
 
-Chaque formule payante du cloud géré comprend un droit à Mate et un forfait mensuel de crédits d’IA hébergés propre à la formule, par utilisateur actif. La disponibilité effective de Mate dépend de la configuration actuelle de l’environnement hébergé. Lorsqu’il est activé, Mate travaille dans le CRM, utilise les permissions de l’utilisateur courant et applique des contrôles de confirmation distincts aux actions sensibles.
+Mate fait partie de chaque formule payante du cloud et de l’essai, avec un forfait mensuel de crédits d’IA hébergés propre à la formule, par utilisateur actif. L’offre Free ne comprend pas Mate. Mate travaille dans le CRM, utilise les permissions de l’utilisateur courant et applique des contrôles de confirmation distincts aux actions sensibles.
 
 Les clients IA externes peuvent utiliser le [serveur MCP de Customermates](/docs/mcp) avec un fournisseur de modèle et un abonnement de votre choix, dans toutes les formules et aussi en auto-hébergement. Ils utilisent votre fournisseur plutôt que les crédits hébergés. Pour l’automatisation, les équipes peuvent appeler REST, recevoir des webhooks, utiliser MCP ou connecter un outil de workflow exploité séparément comme n8n. Customermates n’inclut ni l’environnement d’exécution de n8n, ni ses connecteurs tiers.
 
 ## Quand Customermates n’est-il pas le bon choix ?
 
-Customermates est volontairement étroit. Choisissez un autre produit, ou ajoutez-en un à côté, si vous avez besoin de :
+Le périmètre de Customermates est volontairement restreint. Choisissez un autre produit, ou ajoutez-en un à côté, si vous avez besoin de :
 
-- **Pas d’application mobile native.** Customermates s’utilise dans le navigateur ; si vous avez besoin d’une application pour votre téléphone, choisissez un autre produit.
+- **Une application mobile native.** Customermates s’utilise dans le navigateur ; si vous avez besoin d’une application pour votre téléphone, choisissez un autre produit.
 - **L’authentification unique.** La connexion par SAML ou OIDC avec votre propre fournisseur d’identité n’est implémentée ni dans le cloud ni en auto-hébergement.
 - **Une certification.** L’accord de traitement des données documente des mesures, mais Customermates ne détient et ne revendique aucune certification de sécurité ou de conformité. L’hébergement dans une région de l’UE est un fait d’hébergement, pas une certification.
 - **Devis, facturation, téléphonie ou SMS.** Rien de tout cela n’existe. REST, les webhooks ou n8n peuvent connecter des outils dédiés.
