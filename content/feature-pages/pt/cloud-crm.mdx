@@ -108,7 +108,7 @@ cta:
   hint: "Sem cartão de crédito. A hospedagem própria é avaliada à parte e usa os recursos do Starter."
 ---
 
-Um **CRM cloud** (também chamado de CRM na nuvem, CRM online ou CRM hospedado) é um software de relacionamento com clientes que o fornecedor hospeda e opera, de modo que sua equipe o usa no navegador e não instala, não atualiza nem faz backup de nada por conta própria. O Customermates é um CRM cloud gerenciado, com o banco de dados principal configurado em Frankfurt, com o código-fonte disponível e uma edição Community que você também pode hospedar por conta própria com Docker.
+Um **CRM cloud** (também chamado de CRM na nuvem, CRM online ou CRM hospedado) é um software de relacionamento com clientes que o fornecedor hospeda e opera, de modo que sua equipe o usa no navegador e não instala, não atualiza nem faz backup de nada por conta própria. O Customermates é um CRM cloud gerenciado, com o banco de dados principal configurado em Frankfurt, de código aberto e com uma edição Community que você também pode hospedar por conta própria com Docker.
 
 **O que a nuvem muda no follow-up.** Quando o CRM roda na nuvem, suas conversas de LinkedIn e e-mail podem ficar no registro do cliente e o Mate pode preparar a resposta a partir dali. No Customermates Cloud isso começa no Pro, e o teste gratuito dura [[commercial.trial.days]] dias no Pro. Um núcleo hospedado por conta própria mantém os registros de clientes e o MCP, mas não tem caixa de entrada nem Mate, então o follow-up com rascunho pronto é um recurso da nuvem.
 
@@ -168,7 +168,7 @@ Três modelos costumam ser confundidos. Um CRM cloud (SaaS) é operado pelo forn
 | Saída e exportação | Depende das ferramentas de exportação e do contrato do fornecedor | Acesso direto ao banco de dados | Acesso direto ao banco de dados, mais a exportação do produto |
 | Perfil típico | Equipes sem capacidade de TI que querem começar rápido | Organizações com regras internas de hospedagem e equipe de TI | Equipes que precisam ou querem controlar onde os dados ficam e sabem operá-los |
 
-Código aberto é uma licença, não um modelo de hospedagem: um CRM de código aberto pode ser oferecido como serviço na nuvem ou operado por você. O Customermates não é código aberto no sentido da OSI: tem o código-fonte disponível sob a Sustainable Use License, com uma edição Community gratuita para uso interno. O guia sobre opções de CRM de código aberto compara as que podem ser hospedadas por conta própria, e o [CRM hospedado por conta própria com Docker e PostgreSQL](/features/self-hosted) mostra o lado do Customermates.
+Código aberto é uma licença, não um modelo de hospedagem: um CRM de código aberto pode ser oferecido como serviço na nuvem ou operado por você. O Customermates é de código aberto sob a Sustainable Use License, com uma edição Community gratuita para uso interno. O guia sobre opções de CRM de código aberto compara as que podem ser hospedadas por conta própria, e o [CRM hospedado por conta própria com Docker e PostgreSQL](/features/self-hosted) mostra o lado do Customermates.
 
 Uma regra prática justa: escolha um CRM cloud, a menos que um requisito concreto aponte para outro caminho, como uma política interna de hospedagem ou uma equipe que já opera os próprios servidores.
 
@@ -194,7 +194,7 @@ Para uma comparação datada de dez ferramentas, com licença, hospedagem, plano
 
 ## Onde o Customermates se encaixa? (nosso produto)
 
-*Transparência: o Customermates publica esta página.* O Customermates é um CRM com hospedagem própria, código-fonte disponível e nativo de IA, feito na Alemanha. Ele existe em duas formas que compartilham o CRM básico, mas não têm os mesmos recursos: o Customermates Cloud, que o próprio Customermates opera, e a edição Community, que você opera com Docker Compose e PostgreSQL.
+*Transparência: o Customermates publica esta página.* O Customermates é um CRM de código aberto, com hospedagem própria e nativo de IA, feito na Alemanha (Sustainable Use License). Ele existe em duas formas que compartilham o CRM básico, mas não têm os mesmos recursos: o Customermates Cloud, que o próprio Customermates opera, e a edição Community, que você opera com Docker Compose e PostgreSQL.
 
 ### Customermates Cloud ou hospedado por conta própria?
 
@@ -261,7 +261,7 @@ A cobrança é mensal por usuário, em euros, e não existe preço anual. O test
 
 ### IA e automação
 
-Todo plano da nuvem gerenciada inclui um direito de uso do Mate e uma cota mensal de créditos de IA hospedada, específica do plano, por usuário ativo. Se o Mate está ativo depende da configuração atual do ambiente hospedado. Quando ativo, o Mate trabalha dentro do CRM, usa as permissões do usuário atual e aplica controles de confirmação separados às ações sensíveis.
+O Mate faz parte de todo plano pago da nuvem e do período de teste, com uma cota mensal de créditos de IA hospedada, específica do plano, por usuário ativo. O plano Free não inclui o Mate. O Mate trabalha dentro do CRM, usa as permissões do usuário atual e aplica controles de confirmação separados às ações sensíveis.
 
 Clientes de IA externos podem usar o [servidor MCP do Customermates](/docs/mcp) com um provedor de modelo e uma assinatura à sua escolha, em todos os planos e nas instalações com hospedagem própria. Eles usam o seu provedor, e não os créditos hospedados. Para automação, as equipes podem chamar a REST, receber webhooks, usar o MCP ou conectar uma ferramenta de fluxo de trabalho operada à parte, como o n8n. O Customermates não inclui nem o runtime do n8n nem os conectores de terceiros dele.
 
@@ -277,7 +277,7 @@ O Customermates é deliberadamente enxuto. Escolha outro produto, ou adicione um
 - **Previsão preditiva, pontuação de leads ou análise de conversão.** Painéis, histórico de atividades, probabilidades das etapas e valores ponderados de negócios ou do pipeline descrevem o espaço de trabalho atual. Não são previsões.
 - **Uma suíte completa de ERP, contabilidade, estoque, helpdesk ou call center, nem uma migração pronta.** Isso exige outros produtos ou uma integração desenhada de propósito.
 
-O Customermates Cloud atende equipes que querem um CRM gerenciado e acessado pelo navegador, com registros e pipelines flexíveis, que preferem interfaces explícitas a uma promessa de integração fechada e que valorizam uma edição Community com o código-fonte disponível que também pode ser hospedada por conta própria à parte.
+O Customermates Cloud atende equipes que querem um CRM gerenciado e acessado pelo navegador, com registros e pipelines flexíveis, que preferem interfaces explícitas a uma promessa de integração fechada e que valorizam uma edição Community de código aberto que também pode ser hospedada por conta própria à parte.
 
 ## Perguntas frequentes
 

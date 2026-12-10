@@ -102,7 +102,7 @@ Vier getallen:
 ```
 Open pipeline         =SUMIFS(Deals!D2:D,Deals!E2:E,"<>Gewonnen",Deals!E2:E,"<>Verloren",Deals!A2:A,"<>")
 Gewogen pipeline      =SUMIFS(Deals!G2:G,Deals!E2:E,"<>Gewonnen",Deals!E2:E,"<>Verloren",Deals!A2:A,"<>")
-Winstpercentage       =COUNTIF(Deals!E2:E,"Gewonnen")/MAX(1,COUNTIF(Deals!E2:E,"Gewonnen")+COUNTIF(Deals!E2:E,"Verloren"))
+Winrate               =COUNTIF(Deals!E2:E,"Gewonnen")/MAX(1,COUNTIF(Deals!E2:E,"Gewonnen")+COUNTIF(Deals!E2:E,"Verloren"))
 Verlopen vervolgstappen  =COUNTIFS(Deals!J2:J,"<"&TODAY(),Deals!E2:E,"<>Gewonnen",Deals!E2:E,"<>Verloren")
 ```
 

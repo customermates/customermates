@@ -16,12 +16,12 @@ sections:
     items:
       - title: "Decidi cosa significa una data"
         description: "Le attività non hanno un campo di scadenza. In Modello dati, aggiungi alle Attività un campo di tipo Data e dagli il nome di ciò che intendi, per esempio «Data obiettivo». Lascialo da parte se il tuo team lavora da un elenco in ordine di priorità."
-      - title: "Adatta il campo Stato"
-        description: "In Modello dati, apri il campo Stato dell’elenco Attività e modifica le opzioni. Un team piccolo spesso ha bisogno solo di Aperta, In attesa del cliente e Completata. Aggiungi un campo Scelta singola Priorità se ordini per importanza invece che per data."
+      - title: "Aggiungi un campo Stato"
+        description: "Le attività non hanno uno stato integrato. In Modello dati, aggiungi all’elenco Attività un campo Scelta singola chiamato Stato. Un team piccolo spesso ha bisogno solo di Aperta, In attesa del cliente e Completata. Aggiungi un campo Scelta singola Priorità se ordini per importanza invece che per data."
       - title: "Crea le attività dove nasce il lavoro"
         description: "Clicca su Aggiungi in Attività, oppure collega un’attività dalla pagina della trattativa, del contatto o dell’organizzazione. Assegnala e collega ogni record che la riguarda, così compare su ciascuno."
       - title: "Salva le tue attività aperte"
-        description: "Filtra Assegnato a su te stesso e Stato su tutto tranne Completata e Archiviata, ordina per Data obiettivo in ordine crescente e salva il risultato come vista chiamata «Le mie attività aperte». Resta tua; per un elenco su cui lavora tutto il team, come «Attività della settimana», condividi una vista con tutto lo spazio di lavoro o con ruoli selezionati."
+        description: "Filtra Assegnato a su te stesso e Stato su tutto tranne Completata, ordina per Data obiettivo in ordine crescente e salva il risultato come vista chiamata «Le mie attività aperte». Resta tua; per un elenco su cui lavora tutto il team, come «Attività della settimana», condividi una vista con tutto lo spazio di lavoro o con ruoli selezionati."
       - title: "Individua le trattative senza prossimo passo"
         description: "In Trattative, filtra Attività su «non ne ha nessuno» ed escludi le fasi vinte e perse. Salva la vista come «Trattative senza prossimo passo». Questo elenco è il motivo per tenere le attività nel CRM invece che in un’app di to-do separata."
   highlights:
@@ -56,7 +56,7 @@ cta:
   hint: "✓ Nessuna carta di credito ✓ Primi [[commercial.trial.days]] giorni gratis"
 ---
 
-La gestione attività CRM significa che il to-do vive sul record del cliente: «invia la proposta rivista» è collegata alla trattativa e al contatto a cui si riferisce, così chi apre l’uno o l’altro vede cosa è in sospeso e chi se ne occupa. In Customermates un’attività è un record del suo elenco, Attività. Ha un nome, note, utenti assegnati, collegamenti a contatti, organizzazioni, trattative e servizi, e gli eventuali campi personalizzati che aggiungi. Tutto qui.
+La gestione attività CRM significa che il to-do vive sul record del cliente: «invia la proposta rivista» è collegata alla trattativa e al contatto a cui si riferisce, così chi apre l’uno o l’altro vede cosa è in sospeso e chi se ne occupa. In Customermates un’attività è un record di un elenco che crei tu, di solito chiamato Attività; un nuovo spazio di lavoro parte vuoto. Ha un nome, note, utenti assegnati, collegamenti a contatti, organizzazioni, trattative e servizi, e gli eventuali campi personalizzati che aggiungi. Tutto qui.
 
 **Dove ti aiuta a seguire i clienti.** Ciò che hai promesso in una chiamata resta nella testa di qualcuno finché non diventa un’attività. Come attività sulla trattativa e sul contatto compare su entrambi i record, e una vista salvata delle trattative senza alcuna attività elenca ogni cliente di cui nessuno ha registrato il prossimo passo.
 
@@ -70,7 +70,7 @@ Non ci sono scadenze integrate, stati di ritardo né attività ricorrenti; un pr
 | Assegnazione | Un numero qualsiasi di colleghi. Filtra per **Assegnato a** per vedere il carico di una persona, oppure usa «non ne ha nessuno» per trovare le attività senza responsabile. |
 | Collegamenti | Contatti, organizzazioni, trattative e servizi. Ogni record collegato mostra le sue attività, quindi la pagina di una trattativa elenca ciò che resta da fare. |
 | Campi personalizzati | Qualsiasi tipo di campo, come Data, Scelta singola, Numero, Importo, Testo, Indirizzo web, Indirizzo o File. Aggiungi un campo **Data obiettivo** o **Priorità** se il tuo processo lo richiede. |
-| Stato | Non è un campo fisso. I nuovi spazi di lavoro ricevono un campo Scelta singola **Stato** (Aperta, In corso, Bloccata, In attesa, Completata, Archiviata) che puoi modificare. |
+| Stato | Non è integrato. Un nuovo spazio di lavoro parte vuoto, quindi aggiungi un campo Scelta singola **Stato** con le opzioni che ti servono, ad esempio Aperta, In attesa del cliente e Completata. |
 | Board | Raggruppa per un campo a scelta e trascina le schede tra le colonne per cambiare il valore. |
 
 Attività è un normale elenco: rinominalo, cambia i suoi campi oppure eliminalo e ripristinalo dal Cestino come qualsiasi altro. Le persone che entrano con il link di invito del tuo spazio di lavoro restano in attesa di approvazione in **Impostazioni > Membri**, e il menu dello spazio di lavoro le conta per chiunque possa approvare i membri. La [guida ai record](/docs/app-records) descrive ogni elenco, filtro e comando del board.
@@ -83,7 +83,7 @@ Vieni da un foglio di calcolo o da un altro strumento? Le attività si importano
 
 **In Customermates Cloud**, Mate può creare, assegnare e aggiornare attività a partire da una richiesta in chat, usando crediti IA ospitati. Basta scrivere: «Crea un’attività per Anna: inviare la proposta rivista a Müller GmbH, e collegala alla trattativa del retainer Q4». Una [routine](/docs/app-routines) esegue un’istruzione salvata a intervalli stabiliti o a un evento su un record, per esempio:
 
-> Ogni lunedì alle 8:00: elenca le mie attività con Data obiettivo precedente a oggi e Stato diverso da Completata e Archiviata. Raggruppale per organizzazione collegata e suggerisci la prossima azione per ciascuna. Non modificare né inviare nulla.
+> Ogni lunedì alle 8:00: elenca le mie attività con Data obiettivo precedente a oggi e Stato diverso da Completata. Raggruppale per organizzazione collegata e suggerisci la prossima azione per ciascuna. Non modificare né inviare nulla.
 
 Le routine vengono eseguite come il loro proprietario, con il suo accesso e i suoi crediti, e il risultato lo leggi nei dettagli dell’esecuzione. Customermates non invia alcuna notifica al termine di un’esecuzione, quindi per un promemoria usa invece un’automazione sulla data. Un’altra routine utile reagisce quando una trattativa viene aggiornata e, se la sua fase è ora Vinta, crea le attività di onboarding e le collega alla trattativa.
 

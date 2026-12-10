@@ -16,12 +16,12 @@ sections:
     items:
       - title: "Decide what a date means"
         description: "Tasks have no due date field. In Data model, add a field of type Date to Tasks and name it for what you mean, such as \"Target date\". Leave it out if your team works from a list in priority order."
-      - title: "Adjust the Status field"
-        description: "In Data model, open the Status field on the tasks list and edit the options. A small team often needs only Open, Waiting on client and Done. Add a Priority Single choice field if you sort by importance rather than date."
+      - title: "Add a Status field"
+        description: "Tasks have no built-in status. In Data model, add a Single choice field named Status to the tasks list. A small team often needs only Open, Waiting on client and Done. Add a Priority Single choice field if you sort by importance rather than date."
       - title: "Create tasks where the work comes from"
         description: "Click Add on Tasks, or link a task from the deal, contact or organization page. Assign it and link every record it concerns, so it shows up on each of them."
       - title: "Save your open tasks"
-        description: "Filter Assigned to yourself and Status to everything except Done and Archived, sort by Target date ascending and save it as a view called \"My open tasks\". It stays yours; for a list the whole team works from, such as \"Tasks due this week\", share a view with everyone in the workspace or with selected roles."
+        description: "Filter Assigned to yourself and Status to everything except Done, sort by Target date ascending and save it as a view called \"My open tasks\". It stays yours; for a list the whole team works from, such as \"Tasks due this week\", share a view with everyone in the workspace or with selected roles."
       - title: "Catch deals with no next step"
         description: "On Deals, filter Tasks \"has none\" and exclude your won and lost stages. Save it as \"Deals without a next step\". This list is the reason to keep tasks in the CRM rather than in a separate to-do app."
   highlights:
@@ -56,7 +56,7 @@ cta:
   hint: "✓ No credit card required ✓ First [[commercial.trial.days]] days free"
 ---
 
-CRM task management means the to-do lives on the customer record: "send the revised proposal" is attached to the deal and the contact it concerns, so whoever opens either one sees what is pending and who has it. In Customermates a task is a record in its own list, Tasks. It has a name, notes, assigned users, links to contacts, organizations, deals and services, and any custom fields you add. That is all it has.
+CRM task management means the to-do lives on the customer record: "send the revised proposal" is attached to the deal and the contact it concerns, so whoever opens either one sees what is pending and who has it. In Customermates a task is a record in a list you set up, usually called Tasks; a new workspace starts empty. It has a name, notes, assigned users, links to contacts, organizations, deals and services, and any custom fields you add. That is all it has.
 
 **Where this helps you follow up.** What you promised on a call lives in someone's head until it is a task. As a task on the deal and the contact, it shows on both records, and a saved view of deals with no task at all lists every client whose next step nobody recorded.
 
@@ -70,7 +70,7 @@ There is no built-in due date, no overdue state and no recurring task; a reminde
 | Assigned | Any number of teammates. Filter by **Assigned** to see one person's workload, or use "has none" to find tasks nobody owns. |
 | Links | Contacts, organizations, deals and services. Each linked record shows its tasks, so a deal page lists what still has to happen. |
 | Custom fields | Any field type, such as Date, Single choice, Number, Money, Text, Web address, Address or File. Add a **Target date** or a **Priority** field if your process needs one. |
-| Status | Not a fixed field. New workspaces get a **Status** Single choice field (Open, In Progress, Blocked, On Hold, Done, Archived) that you can edit. |
+| Status | Not built in. A new workspace starts empty, so add a **Status** Single choice field with the options you need, such as Open, Waiting on client and Done. |
 | Board | Group by a choice field and drag cards between columns to change the value. |
 
 Tasks is an ordinary list: rename it, change its fields or delete it and restore it from Trash like any other. People who join through your workspace's invitation link wait for approval in **Settings > Members**, and the workspace menu counts them for everyone who can approve members. The [records guide](/docs/app-records) covers every list, filter and board control.
@@ -83,7 +83,7 @@ Coming from a spreadsheet or another tool? Tasks import from an XLSX workbook or
 
 **In Customermates Cloud**, Mate can create, assign and update tasks from a chat request, using hosted AI credits. "Create a task for Anna to send the revised proposal to Müller GmbH, link it to the Q4 retainer deal" is enough. A [routine](/docs/app-routines) runs a saved instruction on a schedule or on a record event, for example:
 
-> Every Monday at 8:00: list my tasks whose Target date is before today and whose Status is not Done or Archived. Group them by linked organization and suggest the next action for each. Do not change or send anything.
+> Every Monday at 8:00: list my tasks whose Target date is before today and whose Status is not Done. Group them by linked organization and suggest the next action for each. Do not change or send anything.
 
 Routines run as their owner, with that owner's access and credits, and you read the result in the run's details. Customermates sends no notification when a run finishes, so for a reminder, use an automation on the date instead. Another useful routine reacts when a deal is updated and, if its stage is now Won, creates the onboarding tasks and links them to the deal.
 

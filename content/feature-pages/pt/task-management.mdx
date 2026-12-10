@@ -16,12 +16,12 @@ sections:
     items:
       - title: "Decida o que uma data significa"
         description: "As tarefas não têm um campo de prazo. Em Modelo de dados, adicione às Tarefas um campo do tipo Data e dê a ele o nome do que você quer dizer, como \"Data-alvo\". Deixe de fora se a sua equipe trabalha a partir de uma lista em ordem de prioridade."
-      - title: "Ajuste o campo Status"
-        description: "Em Modelo de dados, abra o campo Status da lista de tarefas e edite as opções. Uma equipe pequena muitas vezes só precisa de Aberta, Aguardando o cliente e Concluída. Adicione um campo de Escolha única Prioridade se você ordena por importância em vez de por data."
+      - title: "Adicione um campo Status"
+        description: "As tarefas não têm status embutido. Em Modelo de dados, adicione à lista de tarefas um campo de Escolha única chamado Status. Uma equipe pequena muitas vezes só precisa de Aberta, Aguardando o cliente e Concluída. Adicione um campo de Escolha única Prioridade se você ordena por importância em vez de por data."
       - title: "Crie as tarefas onde o trabalho nasce"
         description: "Clique em Adicionar em Tarefas ou vincule uma tarefa a partir da página do negócio, do contato ou da organização. Atribua a tarefa e vincule cada registro a que ela se refere, para que ela apareça em todos eles."
       - title: "Salve as suas tarefas em aberto"
-        description: "Filtre Atribuído a por você mesmo e Status por tudo, exceto Concluída e Arquivada, ordene por Data-alvo em ordem crescente e salve o resultado como uma visualização chamada \"Minhas tarefas em aberto\". Ela continua sendo sua; para uma lista em que a equipe toda trabalha, como \"Tarefas com prazo nesta semana\", compartilhe uma visualização com todo o espaço de trabalho ou com funções selecionadas."
+        description: "Filtre Atribuído a por você mesmo e Status por tudo, exceto Concluída, ordene por Data-alvo em ordem crescente e salve o resultado como uma visualização chamada \"Minhas tarefas em aberto\". Ela continua sendo sua; para uma lista em que a equipe toda trabalha, como \"Tarefas com prazo nesta semana\", compartilhe uma visualização com todo o espaço de trabalho ou com funções selecionadas."
       - title: "Encontre negócios sem próximo passo"
         description: "Em Negócios, filtre Tarefas por \"não tem nenhum\" e exclua as etapas de ganho e de perda. Salve como \"Negócios sem próximo passo\". Essa lista é o motivo para manter as tarefas no CRM em vez de em um app de to-do separado."
   highlights:
@@ -56,7 +56,7 @@ cta:
   hint: "✓ Sem cartão de crédito ✓ Primeiros [[commercial.trial.days]] dias grátis"
 ---
 
-Gestão de tarefas no CRM significa que o to-do mora no registro do cliente: "enviar a proposta revisada" fica ligada ao negócio e ao contato a que se refere, e quem abre um deles vê o que está pendente e com quem. No Customermates, uma tarefa é um registro na sua própria lista, Tarefas. Ela tem nome, notas, usuários atribuídos, vínculos com contatos, organizações, negócios e serviços e os campos personalizados que você adicionar. É só isso.
+Gestão de tarefas no CRM significa que o to-do mora no registro do cliente: "enviar a proposta revisada" fica ligada ao negócio e ao contato a que se refere, e quem abre um deles vê o que está pendente e com quem. No Customermates, uma tarefa é um registro em uma lista que você cria, normalmente chamada Tarefas; um espaço de trabalho novo começa vazio. Ela tem nome, notas, usuários atribuídos, vínculos com contatos, organizações, negócios e serviços e os campos personalizados que você adicionar. É só isso.
 
 **Onde isso ajuda no follow-up.** O que você prometeu em uma ligação fica na cabeça de alguém até virar tarefa. Como tarefa no negócio e no contato, ela aparece nos dois registros, e uma visualização salva dos negócios sem nenhuma tarefa lista todos os clientes cujo próximo passo ninguém registrou.
 
@@ -70,7 +70,7 @@ Não há prazo embutido, estado de atraso nem tarefa recorrente; um lembrete vem
 | Atribuição | Qualquer número de colegas. Filtre por **Atribuído a** para ver a carga de uma pessoa ou use "não tem nenhum" para achar as tarefas sem dono. |
 | Vínculos | Contatos, organizações, negócios e serviços. Cada registro vinculado mostra as suas tarefas, então a página de um negócio lista o que ainda precisa acontecer. |
 | Campos personalizados | Qualquer tipo de campo, como Data, Escolha única, Número, Dinheiro, Texto, Endereço web, Endereço ou Arquivo. Adicione um campo **Data-alvo** ou **Prioridade** se o seu processo precisar. |
-| Status | Não é um campo fixo. Os novos espaços de trabalho recebem um campo de Escolha única **Status** (Aberta, Em andamento, Bloqueada, Em espera, Concluída, Arquivada) que você pode editar. |
+| Status | Não vem embutido. Um espaço de trabalho novo começa vazio, então adicione um campo de Escolha única **Status** com as opções de que você precisa, por exemplo Aberta, Aguardando o cliente e Concluída. |
 | Quadro | Agrupe por um campo de escolha e arraste os cartões entre as colunas para mudar o valor. |
 
 Tarefas é uma lista comum: renomeie, mude os campos ou exclua e restaure pela Lixeira como qualquer outra. Quem entra pelo link de convite do seu espaço de trabalho fica aguardando aprovação em **Configurações > Membros**, e o menu do espaço de trabalho conta essas pessoas para todos que podem aprovar membros. O [guia de registros](/docs/app-records) cobre todas as listas, filtros e controles de quadro.
@@ -83,7 +83,7 @@ Vem de uma planilha ou de outra ferramenta? As tarefas podem ser importadas de u
 
 **No Customermates Cloud**, o Mate pode criar, atribuir e atualizar tarefas a partir de um pedido no chat, usando créditos de IA hospedados. Basta escrever: "Crie uma tarefa para a Marina enviar a proposta revisada à Construtora Horizonte e vincule-a ao negócio do contrato mensal do 4º trimestre". Uma [rotina](/docs/app-routines) executa uma instrução salva em um horário definido ou quando um registro muda, por exemplo:
 
-> Toda segunda-feira às 8h: liste as minhas tarefas com Data-alvo anterior a hoje e Status diferente de Concluída e Arquivada. Agrupe por organização vinculada e sugira a próxima ação para cada uma. Não altere nem envie nada.
+> Toda segunda-feira às 8h: liste as minhas tarefas com Data-alvo anterior a hoje e Status diferente de Concluída. Agrupe por organização vinculada e sugira a próxima ação para cada uma. Não altere nem envie nada.
 
 As rotinas rodam como o seu dono, com o acesso e os créditos dele, e você lê o resultado nos detalhes da execução. O Customermates não envia nenhuma notificação quando uma execução termina, então, para um lembrete, use uma automação na data. Outra rotina útil reage quando um negócio é atualizado e, se a etapa dele passou a ser Ganho, cria as tarefas de onboarding e as vincula ao negócio.
 
