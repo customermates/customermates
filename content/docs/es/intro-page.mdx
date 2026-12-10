@@ -44,6 +44,12 @@ Un CRM con listas, campos, relaciones y cálculos configurables, vistas de tabla
 
 MCP, OpenAPI y n8n se autentican con una clave de API; los clientes MCP como Claude y ChatGPT también pueden conectarse por OAuth, sin clave. Consulta [Claves de API](/docs/api-keys). Los webhooks funcionan en sentido contrario: Customermates envía cada entrega a tu URL y, si el webhook tiene un secreto, la firma, de modo que tu receptor comprueba esa firma o una cabecera personalizada que hayas definido en el webhook.
 
+## Servidor MCP para las conversaciones de atención al cliente [#mcp-server-for-customer-support]
+
+Si tus clientes te escriben por correo, LinkedIn o mensajería en lugar de un formulario de tickets, el servidor MCP de Customermates le da a tu cliente de IA la conversación junto con el registro del cliente. En Customermates Cloud desde el plan Pro, la [Bandeja de entrada](/docs/app-inbox) guarda esas conversaciones en el registro. Claude, ChatGPT u otro cliente MCP lee el historial con `get_messaging_threads`, guarda la respuesta como borrador con `save_message_draft` y anota el siguiente paso en el registro; tú revisas el borrador en la bandeja de entrada y lo envías. Mate hace lo mismo dentro de la aplicación, sin cliente externo, con los datos de tu base de conocimiento. Todas las herramientas están en el [catálogo de herramientas MCP](/docs/mcp#tool-catalog).
+
+Customermates es un CRM para dar seguimiento a las conversaciones con clientes, no un helpdesk. Si tu soporte funciona con una cola de tickets con SLA, conserva tu helpdesk para eso y usa Customermates para la relación con el cliente.
+
 ## Enfoque de diseño [#design-approach]
 
 Customermates trata al cliente de IA como un usuario de primera clase. Las herramientas tienen nombres en imperativo, los errores indican qué hacer, las relaciones cambian de forma incremental y la superficie MCP se mantiene pequeña (un único endpoint, todas las herramientas activadas por defecto), de modo que incluso los modelos más pequeños se mueven por ella con fiabilidad.
