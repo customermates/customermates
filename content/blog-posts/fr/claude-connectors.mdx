@@ -28,7 +28,7 @@ blogPost:
 
 Les connecteurs Claude sont des modules qui permettent à Claude de lire des données dans une autre application et d’y agir, par exemple dans votre messagerie, votre agenda, vos fichiers ou votre CRM, avec les droits que vous y avez déjà. Vous en choisissez un dans l’annuaire de connecteurs d’Anthropic ou, pour tout service qui propose un [serveur MCP](/blog/what-is-an-mcp-server) distant, vous ajoutez vous-même un connecteur personnalisé avec une URL. Les connecteurs personnalisés fonctionnent sur toutes les formules Claude, et Free en autorise un.
 
-Ce guide explique les deux types, quelles formules peuvent ajouter lequel, ce que six connecteurs utiles pour le travail avec des clients permettent à Claude (vérifié le 12 novembre 2026 dans le centre d’aide d’Anthropic et sur les pages des éditeurs), quels droits régler et comment ajouter un connecteur personnalisé pas à pas. L’exemple suivi est Customermates, le CRM source-available qui publie ce guide, parce qu’il fonctionne comme connecteur personnalisé ; pour d’autres CRM, voyez le [guide Claude et CRM](/blog/claude-crm).
+Ce guide explique les deux types, quelles formules peuvent ajouter lequel, ce que six connecteurs utiles pour le travail avec des clients permettent à Claude (vérifié le 12 novembre 2026 dans le centre d’aide d’Anthropic et sur les pages des éditeurs), quels droits régler et comment ajouter un connecteur personnalisé pas à pas. L’exemple suivi est Customermates, le CRM open source qui publie ce guide, parce qu’il fonctionne comme connecteur personnalisé ; pour d’autres CRM, voyez le [guide Claude et CRM](/blog/claude-crm).
 
 <ArticleSummary title="En bref">
   <SummaryItem label="Réponse courte">Un connecteur donne à Claude des outils dans une autre application. Les connecteurs de l’annuaire sont prêts à l’emploi ; un connecteur personnalisé est n’importe quelle URL de serveur MCP distant que vous ajoutez vous-même.</SummaryItem>
@@ -86,7 +86,7 @@ Le travail avec les clients se passe à quatre endroits : la messagerie, l’ag
 | Google Drive | Chercher et lire Docs, Sheets, Slides, PDF, images et fichiers Office ; seul le texte est extrait | Importer des fichiers, créer des dossiers, partager, déplacer et mettre à la corbeille ; partager, déplacer et supprimer demandent un accord par défaut | Votre compte Google ; même règle pour Team et Enterprise | [Aide d’Anthropic](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [fiche](https://claude.com/marketplace/connectors/google-drive) |
 | Microsoft 365 (Outlook, SharePoint, OneDrive, Teams) | Chercher et analyser e-mails, agenda, documents et discussions | Lecture seule tant que les outils d’écriture ne sont pas activés : pour un compte professionnel ou scolaire, un administrateur les active ; pour un compte personnel, ils sont inclus ; ensuite brouillons, envois et modifications d’agenda, sans pièces jointes | Comptes personnels sur Free, Pro, Max et Ultra ; comptes professionnels ou scolaires sur toutes les formules après un consentement unique d’un administrateur général Microsoft Entra | [Connect to Microsoft 365](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365), [configuration admin](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector) |
 | HubSpot | Contacts, leads, entreprises, transactions, tickets, objets personnalisés, historique d’interactions | Créer et modifier la plupart des fiches CRM et des interactions ; pas de suppression ; modifications en masse limitées à 10 fiches à la fois | Toutes les formules HubSpot ; Claude Pro, Max, Team ou Enterprise ; un Super Admin doit d’abord approuver, sauf si vous l’êtes ou avez l’accès App Marketplace | [Aide de HubSpot](https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude), [fiche](https://claude.com/marketplace/connectors/hubspot) |
-| Customermates (connecteur personnalisé) | Fiches de chaque liste que vous créez (par exemple contacts, organisations, transactions et tâches), leurs notes et fichiers, la base de connaissances ; agendas connectés | Créer, modifier et supprimer des fiches ([[derived.mcp.tools.total]] outils au total). À partir de Pro, aussi les conversations e-mail, LinkedIn et chat, brouillons et envois , plus la planification de réunions et les pages de réservation | Toutes les formules et en auto-hébergement ; Free partage [[commercial.limit.free.apiRequestsPerMinute]] requêtes par minute et [[commercial.limit.free.apiRequestsPerDay]] par jour et par espace de travail | [Guide du connecteur](/docs/connect-custom-connector), [référence MCP](/docs/mcp) |
+| Customermates (connecteur personnalisé) | Fiches de chaque liste que vous créez (par exemple contacts, organisations, affaires et tâches), leurs notes et fichiers, la base de connaissances ; agendas connectés | Créer, modifier et supprimer des fiches ([[derived.mcp.tools.total]] outils au total). À partir de Pro, aussi les conversations e-mail, LinkedIn et chat, brouillons et envois, plus la planification de réunions et les pages de réservation | Toutes les formules et en auto-hébergement ; Free partage [[commercial.limit.free.apiRequestsPerMinute]] requêtes par minute et [[commercial.limit.free.apiRequestsPerDay]] par jour et par espace de travail | [Guide du connecteur](/docs/connect-custom-connector), [référence MCP](/docs/mcp) |
 
 L’annuaire liste aussi, entre autres, Slack, Notion, Asana, Atlassian, Linear, monday.com et Box. Pour Close, Attio, Pipedrive, folk, Breakcold, Zoho CRM, Capsule et Salesforce, le [guide Claude et CRM](/blog/claude-crm) compare ce que le connecteur de chaque CRM laisse modifier à Claude. Si vous voulez seulement rattacher des e-mails Gmail ou Outlook aux fiches clients d’un CRM, voyez plutôt l’[intégration Gmail et CRM](/blog/gmail-crm-integration) et l’[intégration Outlook et CRM](/blog/outlook-crm-integration) au lieu d’un connecteur. Comment relier Claude à la boîte mail, à l’agenda et à l’historique client, et quelles options existent pour Outlook et Gmail, figure dans [Connecter Claude à Outlook et Gmail](/blog/claude-outlook-gmail).
 
@@ -139,7 +139,7 @@ Customermates inclut un serveur MCP distant ; il se connecte donc par la voie d
 Chaque espace de travail définit ses propres listes et champs : demandez donc à Claude d’appeler `discover_record_types` et `get_record_model` avant d’écrire. Trois demandes pour commencer :
 
 1. « Montre-moi les dix derniers contacts que j’ai créés. Y en a-t-il un sans adresse e-mail ? » (lecture)
-2. « Sur la transaction Acme, mets le champ Statut sur Gagné et ajoute dans les notes que le contrat a été signé aujourd’hui. » (modification)
+2. « Sur l’affaire Acme, mets le champ Statut sur Gagné et ajoute dans les notes que le contrat a été signé aujourd’hui. » (modification)
 3. « Quelles conversations clients attendent ma réponse ? Rédige une réponse à la plus ancienne et enregistre-la comme brouillon. » (demande une formule avec messagerie, dans le cloud à partir de Pro)
 
 Un connecteur couvre tous les espaces de travail auxquels vous appartenez ; l’unique connecteur personnalisé de la formule Free suffit donc : Claude nomme l’espace de travail à chaque appel et vous demande lequel vous voulez dire quand vous en avez plusieurs. Pour donner moins d’outils à Claude, ajoutez `?toolsets=records,messaging` à l’URL, comme l’explique la [référence MCP](/docs/mcp#narrowing-with-toolsets). Pour l’essayer avec votre propre compte Claude, [démarrez votre essai de [[commercial.trial.days]] jours](/auth/signup?job=followup). Sans carte bancaire.
@@ -153,14 +153,14 @@ Un connecteur couvre tous les espaces de travail auxquels vous appartenez ; l�
 - **Customermates.** Le serveur demande aux clients de confirmer avant de supprimer ou d’envoyer, mais ne l’impose pas : dès que Claude peut appeler un outil, l’appel s’exécute. Ce qui vous protège, ce sont les Tool permissions dans Claude. Une connexion porte les droits de l’utilisateur qui l’a approuvée, sans périmètre par clé ; pour moins de droits, connectez un utilisateur distinct avec un rôle plus étroit (il occupe une place) ou utilisez `?toolsets=`. L’envoi est immédiat : demandez donc à Claude d’enregistrer un brouillon et envoyez-le vous-même depuis la boîte de réception.
 - **Données.** Avec les connecteurs Google, les données récupérées restent attachées à leur conversation : la supprimer les supprime. Un service connecté traite vos données selon ses propres conditions, qui peuvent, note Anthropic, s’appliquer hors des États-Unis.
 
-Un connecteur donne accès à Claude, mais ne lui dit pas comment le travail se déroule. Pour une routine répétable comme la relance des conversations clients, associez le connecteur à un skill : [Claude Skills pour les relances](/blog/claude-skills-follow-up) explique où les skills fonctionnent et en contient un à télécharger.
+Un connecteur donne accès à Claude, mais ne lui dit pas comment le travail se déroule. Pour une routine répétable comme la relance des conversations clients, associez le connecteur à un skill : [Claude Skills pour les relances](/blog/claude-skills-follow-up) explique où les skills fonctionnent et en contient un à télécharger.
 
 ## Quand un connecteur Claude est-il le mauvais choix ? [#wrong-choice]
 
 - **Une tâche ponctuelle de quelques lignes.** Collez le texte dans la conversation ; il n’y a rien à autoriser.
 - **Des centaines de fiches.** Un connecteur travaille fiche par fiche, et les éditeurs plafonnent les appels en masse (le connecteur HubSpot modifie 10 fiches à la fois). Utilisez plutôt l’import du CRM.
 - **Un serveur que vous ne contrôlez pas ou en qui vous n’avez pas confiance.** Un connecteur personnalisé peut atteindre des services qu’Anthropic n’a pas vérifiés.
-- **Customermates, en particulier.** Il est le mauvais choix si vous vous auto-hébergez ou restez sous Pro et que Claude doit réserver des événements d’agenda (planifier des réunions avec `schedule_meeting` demande Customermates Cloud à partir de Pro : sinon, ajoutez le connecteur Google Calendar ou Microsoft 365), si vous voulez une liaison Slack native (seul n8n atteint Slack), ou si vous avez besoin de téléphonie ou de séquences d’e-mails, qu’il n’a pas. Si votre équipe travaille déjà avec HubSpot et en est satisfaite, utilisez le connecteur de HubSpot.
+- **Customermates, en particulier.** Il est le mauvais choix si vous l’hébergez vous-même ou restez sur une formule inférieure à Pro et que Claude doit réserver des événements d’agenda (planifier des réunions avec `schedule_meeting` demande Customermates Cloud à partir de Pro : sinon, ajoutez le connecteur Google Calendar ou Microsoft 365), si vous voulez une liaison Slack native (seul n8n atteint Slack), ou si vous avez besoin de téléphonie ou de séquences d’e-mails, qu’il n’a pas. Si votre équipe travaille déjà avec HubSpot et en est satisfaite, utilisez le connecteur de HubSpot.
 
 ## Que faire quand un connecteur Claude ne se connecte pas ? [#troubleshooting]
 
@@ -177,31 +177,31 @@ Le [guide du connecteur](/docs/connect-custom-connector#troubleshooting) contien
 ## Questions fréquentes
 
 <Faq>
-<FaqItem question="Existe-t-il une liste des connecteurs Claude ?">
+<FaqItem question="Existe-t-il une liste des connecteurs Claude ?">
 La liste, c’est l’[annuaire de connecteurs](https://claude.com/marketplace/connectors-plugins) d’Anthropic : il affichait plus de 1 100 connecteurs le 12 novembre 2026, filtrables par catégorie et par type (Web, Desktop extension, Interactive). Le tableau ci-dessus en couvre six pour le travail avec des clients, et le [guide Claude et CRM](/blog/claude-crm) couvre les CRM.
 </FaqItem>
 
-<FaqItem question="Existe-t-il un connecteur Claude pour Outlook ?">
+<FaqItem question="Existe-t-il un connecteur Claude pour Outlook ?">
 Oui, avec le connecteur Microsoft 365, qui couvre le courrier et l’agenda Outlook, SharePoint, OneDrive et Teams. Il est en lecture seule tant que les outils d’écriture ne sont pas activés : un administrateur les active pour les comptes professionnels ou scolaires, et les comptes personnels les incluent. Les comptes professionnels ou scolaires demandent aussi le consentement unique d’un administrateur général Microsoft Entra.
 </FaqItem>
 
-<FaqItem question="Les connecteurs Claude peuvent-ils envoyer des e-mails ?">
+<FaqItem question="Les connecteurs Claude peuvent-ils envoyer des e-mails ?">
 Le connecteur Gmail peut envoyer, répondre et transférer des e-mails, et Claude demande votre accord avant chaque action par défaut. Le connecteur Microsoft 365 rédige et envoie une fois les outils d’écriture activés. Pour un connecteur de CRM, vérifiez l’éditeur : Customermates envoie immédiatement si vous autorisez l’outil, enregistrez donc d’abord des brouillons.
 </FaqItem>
 
-<FaqItem question="Puis-je utiliser les connecteurs Claude sur la formule Free ?">
+<FaqItem question="Puis-je utiliser les connecteurs Claude sur la formule Free ?">
 Oui. Les connecteurs web de l’annuaire sont ouverts à tous les utilisateurs, et un compte Free peut ajouter un connecteur personnalisé. Certains demandent plus : celui de HubSpot exige une formule Claude payante.
 </FaqItem>
 
-<FaqItem question="Quelle différence entre un connecteur et un serveur MCP ?">
+<FaqItem question="Quelle différence entre un connecteur et un serveur MCP ?">
 Un serveur MCP est le programme qui propose des outils via le Model Context Protocol ; un connecteur personnalisé est la façon de rattacher un serveur MCP distant à Claude avec une URL. Les connecteurs de l’annuaire sont prêts à l’emploi, et certaines extensions de bureau tournent plutôt dans Claude Desktop. Le protocole est expliqué dans l’[article sur le serveur MCP](/blog/what-is-an-mcp-server), et [MCP contre API](/blog/mcp-vs-api) le compare à une intégration classique.
 </FaqItem>
 
-<FaqItem question="Les connecteurs Claude fonctionnent-ils dans Claude Code ?">
+<FaqItem question="Les connecteurs Claude fonctionnent-ils dans Claude Code ?">
 Claude Code liste les connecteurs de votre compte claude.ai comme serveurs MCP, avec une priorité inférieure à celle des serveurs que vous ajoutez vous-même, et vous pouvez en désactiver un par projet avec `/mcp`. Vous pouvez aussi ajouter un serveur distant directement avec `claude mcp add --transport http`, comme montré plus haut.
 </FaqItem>
 
-<FaqItem question="Les connecteurs Claude sont-ils sûrs ?">
+<FaqItem question="Les connecteurs Claude sont-ils sûrs ?">
 Ils sont aussi sûrs que le serveur qui les porte et les droits que vous donnez. Ne connectez que des serveurs d’organisations en qui vous avez confiance, relisez les demandes d’accord, n’autorisez par défaut que les outils de lecture et rappelez-vous que les données récupérées font partie de la conversation.
 </FaqItem>
 </Faq>
