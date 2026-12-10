@@ -44,6 +44,12 @@ Ein CRM mit konfigurierbaren Listen, Feldern, Beziehungen und Berechnungen, Tabe
 
 MCP, OpenAPI und n8n authentifizieren sich mit einem API-Key; MCP-Clients wie Claude und ChatGPT können sich auch per OAuth ohne Key verbinden. Siehe [API-Keys](/docs/api-keys). Webhooks funktionieren umgekehrt: Customermates sendet jede Zustellung an Ihre URL und signiert sie, wenn der Webhook ein Secret hat; Ihr Empfänger prüft also diese Signatur oder einen eigenen Header, den Sie am Webhook hinterlegen.
 
+## MCP-Server für Kundengespräche im Support [#mcp-server-for-customer-support]
+
+Schreiben Ihre Kunden per E-Mail, LinkedIn oder Messenger statt über ein Ticketformular, gibt der MCP-Server von Customermates Ihrem KI-Client das Gespräch zusammen mit dem Kundendatensatz. In Customermates Cloud ab Pro hält der [Posteingang](/docs/app-inbox) diese Gespräche am Datensatz. Claude, ChatGPT oder ein anderer MCP-Client liest den Verlauf mit `get_messaging_threads`, legt die Antwort mit `save_message_draft` als Entwurf ab und trägt den nächsten Schritt am Datensatz ein; Sie prüfen den Entwurf im Posteingang und senden ihn. Mate erledigt dasselbe in der App ohne externen Client, mit den Fakten aus Ihrer Wissensdatenbank. Alle Tools stehen im [MCP-Tool-Katalog](/docs/mcp#tool-catalog).
+
+Customermates ist ein CRM zum Nachfassen von Kundengesprächen, kein Helpdesk. Läuft Ihr Support über eine Ticket-Warteschlange mit SLAs, behalten Sie dafür Ihr Helpdesk und nutzen Customermates für die Kundenbeziehung.
+
 ## Design-Ansatz [#design-approach]
 
 Customermates behandelt den KI-Client als First-Class-User. Tools sind imperativ benannt, Fehler sagen, was zu tun ist, Beziehungen ändern sich inkrementell, und die MCP-Oberfläche bleibt klein (ein Endpoint, standardmäßig alle Tools aktiv), damit auch kleinere Modelle sie zuverlässig bedienen.
