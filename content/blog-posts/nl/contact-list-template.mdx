@@ -34,7 +34,7 @@ Een contactenlijst in Excel of Google Sheets geeft een klein team één plek voo
 
 Dit zijn onze eigen gratis downloads, zonder aanmelding. Beide gebruiken UTF-8 met een byte-ordermarkering (BOM) en komma's als scheidingsteken. Het zijn gewone gegevens, geen opgemaakte Excel-werkmappen: geen formules, keuzelijsten, herinneringen of automatische synchronisatie. Dit is een zakelijke contactenlijst, geen noodnummerlijst en geen afdrukbaar adresboek. Voor een bredere werkmapstructuur met deals vind je meer in de [gids voor een Excel-CRM-template](/blog/excel-crm-template).
 
-Groeit de klantenlijst uit een spreadsheet, dan vergelijkt onze gids over het kiezen van een [digitale rolodex](/blog/digital-rolodex) telefooncontacten, templates en CRM's.
+Wordt een spreadsheet te klein voor je lijst, dan vergelijkt onze gids over het kiezen van een [digitale rolodex](/blog/digital-rolodex) telefooncontacten, templates en CRM's.
 
 ## Zoek je de contacten op je telefoon, in Google of in Outlook? [#telefoon-google-outlook]
 
@@ -50,7 +50,7 @@ Menunamen veranderen regelmatig, dus zoek naar Exporteren als je het item niet d
 
 ## Welke velden horen in een zakelijke contactenlijst?
 
-Houd één persoon per rij aan. Twee mensen bij hetzelfde bedrijf hebben aparte Contact-ID's nodig; zet niet beide e-mailadressen in één cel.
+Zet één persoon per rij. Twee mensen bij hetzelfde bedrijf hebben aparte Contact-ID's nodig; zet niet beide e-mailadressen in één cel.
 
 | Veld | Zo gebruik je het |
 | --- | --- |
@@ -58,7 +58,7 @@ Houd één persoon per rij aan. Twee mensen bij hetzelfde bedrijf hebben aparte 
 | Naam, Bedrijf | Identificeren de persoon en diens zakelijke context. |
 | E-mail, Telefoon | Bewaar alleen de kanalen die nodig zijn; lege velden zijn toegestaan. |
 | Eigenaar | Eén collega die verantwoordelijk is voor de volgende stap. |
-| Relatie | Een klein gedeeld vocabulaire, zoals Prospect of Klant. |
+| Relatie | Een korte, gedeelde lijst met waarden, zoals Prospect of Klant. |
 | Laatste contact | Werkelijke datum van het laatste gesprek, niet de datum waarop het bestand is gewijzigd. |
 | Volgende stap, Datum volgende stap | Een afgesproken actie en een echte deadline; leeg als die er niet is. |
 | Bron | Waar de gegevens vandaan komen; dit is geen bewijs van toestemming voor marketing. |
@@ -68,7 +68,7 @@ Het voorbeeld laat telefoonnummers bewust leeg. Voeg een adres, een verjaardag o
 
 ## Hoe importeer je de CSV in Excel of Google Sheets?
 
-Gebruik in Excel Gegevens > Uit tekst/CSV in plaats van te vertrouwen op een dubbelklik. Een Nederlandse Excel verwacht standaard een puntkomma als scheidingsteken, dus een CSV met komma's komt bij een dubbelklik vaak in één kolom terecht. Selecteer daarom UTF-8 en kies zelf de komma als scheidingsteken en bekijk daarna het voorbeeld. Stel Contact-ID, E-mail en Telefoon in als tekst voordat je laadt; automatische conversie kan voorloopnullen en internationale nummers beschadigen, bijvoorbeeld bij 06-nummers en nummers met +31. Datums gebruiken JJJJ-MM-DD: controleer hoe ze worden geïnterpreteerd voordat je datumfilters gebruikt. Microsoft legt de beschikbare routes uit in de [handleiding voor het importeren van tekst en CSV](https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files).
+Gebruik in Excel Gegevens > Uit tekst/CSV in plaats van te vertrouwen op een dubbelklik. Een Nederlandse Excel verwacht standaard een puntkomma als scheidingsteken, dus een CSV met komma's komt bij een dubbelklik vaak in één kolom terecht. Selecteer daarom UTF-8, kies zelf de komma als scheidingsteken en bekijk daarna het voorbeeld. Stel Contact-ID, E-mail en Telefoon in als tekst voordat je laadt; automatische conversie kan voorloopnullen en internationale nummers beschadigen, bijvoorbeeld bij 06-nummers en nummers met +31. Datums gebruiken JJJJ-MM-DD: controleer hoe ze worden geïnterpreteerd voordat je datumfilters gebruikt. Microsoft legt de beschikbare routes uit in de [handleiding voor het importeren van tekst en CSV](https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files).
 
 Importeer het bestand in Google Sheets in een nieuw blad (Bestand > Importeren) en controleer de opties voor scheidingsteken en conversie. Controleer of de kopregels in aparte kolommen staan en of namen met accenten goed blijven. Komt alles in één kolom terecht, kies dan expliciet de komma. Sla na het toevoegen van filters of opmaak een Excel-werkmap op of bewaar het eigen Google-blad; een CSV bewaart de opmaak van een werkmap niet. Controleer een latere CSV-export opnieuw, want regionale instellingen kunnen scheidingstekens veranderen.
 
@@ -76,12 +76,12 @@ Verwijder de fictieve voorbeeldrijen voordat je echte mensen toevoegt. Test eers
 
 ## Hoe maken twee collega's van de lijst opvolgacties?
 
-Neem een fictief serviceteam op 6 november 2026. Sam is eigenaar van het verzoek van Alex om een overzicht; Jo is eigenaar van de leveringsvraag van Robin. Het voorbeeld gebruikt de echte data uit het scenario en verdeelt de taken niet kunstmatig over de week.
+Neem een fictief serviceteam op 6 november 2026. Daan is eigenaar van het verzoek van Sanne om een overzicht; Lotte is eigenaar van de leveringsvraag van Thijs. Het voorbeeld gebruikt de echte datums uit het scenario en verdeelt de taken niet kunstmatig over de week.
 
-1. Filter aan het begin van de dag Datum volgende stap op vandaag en eerder. Sam vindt C001, controleert het verzoek en stuurt het overzicht na beoordeling.
-2. Sam zet Laatste contact op 2026-11-06. Heeft Alex geen andere stap afgesproken, dan wist Sam de oude actie en datum in plaats van een deadline te verzinnen. Een apart gekozen follow-up moet een duidelijke reden hebben.
-3. Jo laat C002 op 2026-11-09 staan, omdat dat in dit voorbeeld de afgesproken leveringscontrole is. Een datum in de toekomst is geen bewijs dat het werk klaar is.
-4. Voordat ze het overdragen, controleert iedereen op open acties zonder Eigenaar of datum. Beoordeel dubbele e-mailadressen handmatig voordat je samenvoegt; een gedeelde mailbox kan verschillende mensen vertegenwoordigen.
+1. Filter aan het begin van de dag Datum volgende stap op vandaag en eerder. Daan vindt C001, controleert het verzoek en stuurt het overzicht nadat hij het heeft nagelezen.
+2. Daan zet Laatste contact op 2026-11-06. Heeft Sanne geen andere stap afgesproken, dan wist Daan de oude actie en datum in plaats van een deadline te verzinnen. Een apart gekozen vervolgafspraak moet een duidelijke reden hebben.
+3. Lotte laat C002 op 2026-11-09 staan, omdat dat in dit voorbeeld de afgesproken leveringscontrole is. Een datum in de toekomst is geen bewijs dat het werk klaar is.
+4. Voor de overdracht controleert ieder op open acties zonder Eigenaar of datum. Beoordeel dubbele e-mailadressen handmatig voordat je samenvoegt; een gedeelde mailbox kan verschillende mensen vertegenwoordigen.
 
 Houd één hoofdbestand aan met toegang beperkt tot het team dat het nodig heeft. Meerdere per e-mail verstuurde kopieën maken het lastig om te weten welke volgende stap actueel is. De datumkolom waarschuwt niemand: het team moet deze controle zelf uitvoeren. Het [overzicht van contactbeheer](/features/contact-management) legt het CRM-alternatief uit wanneer het adresboek relatiewerk wordt.
 
@@ -98,15 +98,15 @@ Een lijst blijft alleen bruikbaar als je haar bijhoudt. Vier gewoonten dekken wa
 
 Voor verwerking die onder de AVG valt, beschrijft de Europese Commissie doelbinding, minimale gegevensverwerking, juistheid en opslagbeperking in haar [beginselen voor gegevensbescherming](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en). Kies het doel en de passende rechtsgrond voordat je echte persoonsgegevens gebruikt. Een gedownload sjabloon geeft geen toestemming en ook geen recht om marketing te sturen.
 
-Gebruik de zakelijke gegevens die voor dat doel nodig zijn, beperk het delen, beoordeel verouderde gegevens en verwijder overbodige gegevens, behoudens de geldende bewaarplichten. Vermijd privéopmerkingen of gevoelige persoonsgegevens in vrije tekstcellen. De Controledatum is een prompt voor je eigen beslissing, geen universele wettelijke bewaartermijn. Publiceer het ingevulde bestand niet via een onbeperkte deellink.
+Gebruik de zakelijke gegevens die voor dat doel nodig zijn, beperk het delen, beoordeel verouderde gegevens en verwijder overbodige gegevens, behoudens de geldende bewaarplichten. Vermijd privéopmerkingen of gevoelige persoonsgegevens in vrije tekstcellen. De Controledatum is een geheugensteun voor je eigen beslissing, geen universele wettelijke bewaartermijn. Publiceer het ingevulde bestand niet via een onbeperkte deellink.
 
 ## Wanneer verhuis je de lijst naar Customermates?
 
-Houd de spreadsheet aan als iemand haar betrouwbaar kan bijhouden en de dagelijkse controle werkt. Overweeg een CRM wanneer eigenaarschap wisselt, contactgeschiedenissen of gekoppelde bedrijven lastig bij te houden worden. Customermates accepteert CSV-, XLSX-, XLS- en JSON-imports via de importflow voor recordlijsten. Gebruik de [documentatie over recordimport](/docs/app-records) om de toewijzing en het voorbeeld te controleren voordat je het hele bestand importeert.
+Houd de spreadsheet aan als iemand haar betrouwbaar kan bijhouden en de dagelijkse controle werkt. Overweeg een CRM wanneer eigenaarschap wisselt, contactgeschiedenissen of gekoppelde bedrijven lastig bij te houden worden. Customermates accepteert CSV-, XLSX-, XLS- en JSON-imports via de importfunctie van recordlijsten. Gebruik de [documentatie over recordimport](/docs/app-records) om de toewijzing en het voorbeeld te controleren voordat je het hele bestand importeert.
 
 Maak de doellijst aan of kies er een en wijs de kolommen bewust toe. Namen van eigenaren en bedrijven in deze CSV zijn tekst, niet automatisch gekoppelde teamgenoten of organisaties. Configureer zelf de velden voor de datum van de volgende stap en de keuze voor de relatie; het zijn gewone velden, geen ingebouwde vervaldatums of statussen voor taken. Test twee rijen en bekijk de opgeslagen records voordat je doorgaat. Een bestand importeren is geen live synchronisatie met een spreadsheet.
 
-Wat de overstap toevoegt, is het gesprek. De datum van de volgende stap staat op het klantrecord naast de thread (op Pro LinkedIn en e-mail), je dashboard laat zien wat er aan de beurt is en Mate kan het antwoord voor je opstellen, zodat jij het beoordeelt en verstuurt. Een automatisering op de datum van de volgende stap kan je herinneren, en het dashboard laat de rest zien. Om het met je eigen contacten te proberen, [start je proefperiode van [[commercial.trial.days]] dagen](/auth/signup?job=followup). Zonder creditcard.
+Wat de overstap toevoegt, is het gesprek. De datum van de volgende stap staat op het klantrecord naast het gesprek (vanaf Pro: LinkedIn en e-mail), je dashboard laat zien wat er aan de beurt is en Mate kan het antwoord voor je opstellen, zodat jij het beoordeelt en verstuurt. Een automatisering op de datum van de volgende stap kan je herinneren, en het dashboard laat de rest zien. Om het met je eigen contacten te proberen, [start je proefperiode van [[commercial.trial.days]] dagen](/auth/signup?job=followup). Zonder creditcard.
 
 ## Veelgestelde vragen
 
@@ -134,4 +134,4 @@ Nee. Bron legt vast waar een gegeven vandaan komt, geen toestemming om te advert
 </FaqItem>
 </Faq>
 
-Verificatie van externe richtlijnen op 6 november 2026. Het voorbeeld is fictief; er zijn geen klantgegevens opgenomen.
+Externe richtlijnen gecontroleerd op 6 november 2026. Het voorbeeld is fictief; er zijn geen klantgegevens opgenomen.
