@@ -2131,7 +2131,7 @@
       "trashChanged": "De prullenbak is intussen gewijzigd. Bekijk wat er wordt verwijderd en probeer het opnieuw.",
       "trashItemNotFound": "Dit item staat niet meer in de prullenbak.",
       "unipileAccountRestricted": "De provider heeft dit kanaal beperkt. Opnieuw verbinden lost dat niet op; los de beperking eerst op bij de provider.",
-      "unipileDisconnectedAccount": "Het kanaal is losgekoppeld. De eigenaar moet het opnieuw verbinden onder Kanalen en agenda's voordat het weer kan worden gebruikt.",
+      "unipileDisconnectedAccount": "Het kanaal is losgekoppeld. De eigenaar moet het opnieuw verbinden onder Kanalen & agenda's voordat het weer kan worden gebruikt.",
       "unipileFeatureUnavailable": "Dit is niet beschikbaar op dit kanaal. Opnieuw proberen helpt niet; het team is op de hoogte gebracht.",
       "unipileInvalidRequest": "De provider heeft het verzoek als ongeldig afgewezen. Controleer de identifiers en parameters.",
       "unipileMessagingUnavailable": "E-mail is niet beschikbaar voor dit account. Kies een verbonden e-mailkanaal; toegang tot de agenda staat hier los van.",
@@ -3507,7 +3507,7 @@
     "ariaStartThread": "{provider}-bericht opstellen",
     "ariaUnlink": "{provider} ontkoppelen",
     "compose": {
-      "noAccount": "Er is geen bruikbaar {provider}-account verbonden. Verbind er een onder Instellingen › Kanalen en agenda's."
+      "noAccount": "Er is geen bruikbaar {provider}-account verbonden. Verbind er een onder Instellingen › Kanalen & agenda's."
     },
     "emptyHint": "Nog geen contactgegevens. Telefoonnummers, e-mailadressen en social-mediaprofielen waarmee berichten aan dit record worden gekoppeld.",
     "groups": {

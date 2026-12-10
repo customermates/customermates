@@ -2806,7 +2806,7 @@
         "decisions": {
           "label": "Besluit",
           "pluralLabel": "Besluiten",
-          "description": "De besluitenlijst met een controledatum."
+          "description": "De besluitenlijst met een herzieningsdatum."
         },
         "projects": {
           "label": "Project",
@@ -2836,7 +2836,7 @@
           "options": {
             "planned": "Gepland",
             "active": "Actief",
-            "on_hold": "On hold",
+            "on_hold": "In de wacht",
             "done": "Afgerond"
           }
         },
@@ -2901,7 +2901,7 @@
           "options": {}
         },
         "decisions.review_on": {
-          "label": "Controle op",
+          "label": "Herzien op",
           "options": {}
         },
         "projects.owner": {
@@ -2909,11 +2909,11 @@
           "options": {}
         },
         "projects.start_date": {
-          "label": "Start",
+          "label": "Startdatum",
           "options": {}
         },
         "projects.end_date": {
-          "label": "Einde",
+          "label": "Einddatum",
           "options": {}
         },
         "actions.priority": {
@@ -3004,7 +3004,7 @@
           "name": "Geblokkeerd"
         },
         "overdue_list": {
-          "name": "Achterstallig"
+          "name": "Te laat"
         },
         "meetings_all": {
           "name": "Alle overleggen"
@@ -3018,7 +3018,7 @@
           "title": "Acties per status"
         },
         "overdue_count": {
-          "title": "Achterstallige acties"
+          "title": "Te late acties"
         },
         "blocked_count": {
           "title": "Geblokkeerde acties"
@@ -3095,7 +3095,7 @@
           "description": ""
         },
         "decision_review": {
-          "title": "Beoordeel een besluit op de controledatum",
+          "title": "Herzie een besluit op de herzieningsdatum",
           "description": ""
         },
         "request_form_action": {
@@ -3106,11 +3106,11 @@
       "acceptanceChecks": {
         "status_field": "Elke actie heeft een van de zes statussen.",
         "due_field": "Elke actie heeft een eigenaar en een deadline.",
-        "overdue_widget": "Het dashboard toont hoeveel acties achterstallig zijn."
+        "overdue_widget": "Het dashboard toont hoeveel acties te laat zijn."
       },
       "page": {
-        "metaTitle": "Actiepuntenlijst sjabloon: één eigenaar en een deadline",
-        "metaDescription": "Actiepuntenlijst voor Claude, ChatGPT of Codex: elke afspraak uit een overleg krijgt één eigenaar, een deadline en een wekelijkse controle op wat openstaat.",
+        "metaTitle": "Sjabloon actiepuntenlijst: één eigenaar, één deadline",
+        "metaDescription": "Sjabloon voor actiepunten uit overleggen: plak het in Claude, ChatGPT of Codex en elk actiepunt krijgt één eigenaar, een deadline en een wekelijkse controle.",
         "headline": "Zorg dat afspraken ook gebeuren: een actiepuntenlijst die je AI-agent in je CRM opbouwt",
         "answer": "Een actiepuntenlijst is één lijst met acties, elk met één eigenaar, een deadline en een status, gekoppeld aan het overleg of besluit waaruit ze komen, zodat wat is afgesproken ook echt gebeurt. Plak dit sjabloon in je AI-agent en die bouwt de lijst op in Customermates, met overleggen, besluiten, projecten, een besluitenlijst en een wekelijkse controle op wat openstaat, te laat is of vastloopt. Jij keurt het plan goed voordat er iets wordt gebouwd.",
         "routine": {
@@ -3124,7 +3124,7 @@
         },
         "limits": [
           "Het is geen projectmanagementpakket. Er zijn geen afhankelijkheden tussen taken, geen tijdlijn of Gantt-weergave, geen sprints en geen tijdregistratie. Die taken blijven in je projecttool.",
-          "Het is geen gevalideerd kwaliteitssysteem. Gereguleerde corrigerende acties, bijvoorbeeld bij medische hulpmiddelen of in de luchtvaart, vragen om elektronische handtekeningen en gevalideerde audittrails. Het sjabloon geeft een klein bedrijf overzicht en een effectiviteitscontrole, meer niet.",
+          "Het is geen gevalideerd kwaliteitssysteem. Gereguleerde corrigerende acties, zoals bij medische hulpmiddelen, farma of luchtvaart, vereisen elektronische handtekeningen en gevalideerde audittrails. Het sjabloon geeft een klein bedrijf overzicht en een effectiviteitscontrole, meer niet.",
           "Houd zorgplannen en alle gezondheidsgegevens erbuiten.",
           "Niemand wordt automatisch herinnerd. De wekelijkse controle en het dashboard laten zien wat aan de beurt is; herinneringen komen uit automatiseringsregels en meldingen, of uit een routine die je agent volgens een schema uitvoert, en jij bepaalt welke je aanzet.",
           "Een weergave kan te late en geblokkeerde acties niet tegelijk tonen, daarom heeft het sjabloon voor elk een eigen weergave."
@@ -3136,7 +3136,7 @@
           },
           {
             "question": "Welke statussen moet een actie hebben?",
-            "answer": "Praktijkgidsen gebruiken open, in uitvoering, geblokkeerd, ter beoordeling en afgerond, en sommige voegen geannuleerd toe. Dit sjabloon heeft er zes: open, in uitvoering, geblokkeerd, ter beoordeling, afgerond en geannuleerd. Escaleer bij geblokkeerd, niet bij de deadline: een geblokkeerde actie benoemt wie hem kan losmaken en krijgt een opvolgdatum."
+            "answer": "Praktijkgidsen gebruiken niet gestart, in uitvoering, geblokkeerd, ter beoordeling en afgerond, en sommige voegen geannuleerd toe. Dit sjabloon heeft er zes: open, in uitvoering, geblokkeerd, ter beoordeling, afgerond en geannuleerd. Escaleer bij geblokkeerd, niet bij de deadline: een geblokkeerde actie benoemt wie hem kan losmaken en krijgt een opvolgdatum."
           },
           {
             "question": "Wanneer is een actie echt afgesloten?",

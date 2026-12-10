@@ -6,7 +6,7 @@
   "lists": {
     "people": { "label": "Persoon", "pluralLabel": "Personen", "description": "Teamleden, partners, klanten en leveranciers." },
     "meetings": { "label": "Overleg", "pluralLabel": "Overleggen", "description": "Waar acties en besluiten vandaan komen." },
-    "decisions": { "label": "Besluit", "pluralLabel": "Besluiten", "description": "De besluitenlijst met een controledatum." },
+    "decisions": { "label": "Besluit", "pluralLabel": "Besluiten", "description": "De besluitenlijst met een herzieningsdatum." },
     "projects": { "label": "Project", "pluralLabel": "Projecten", "description": "Het project waartoe een actie behoort." },
     "actions": { "label": "Actie", "pluralLabel": "Acties", "description": "Eén eigenaar en één deadline per actie." }
   },
@@ -17,7 +17,7 @@
     },
     "projects.status": {
       "label": "Status",
-      "options": { "planned": "Gepland", "active": "Actief", "on_hold": "On hold", "done": "Afgerond" }
+      "options": { "planned": "Gepland", "active": "Actief", "on_hold": "In de wacht", "done": "Afgerond" }
     },
     "people.person_role": {
       "label": "Rol",
@@ -36,10 +36,10 @@
     "decisions.decision_text": { "label": "Besluit" },
     "decisions.status": { "label": "Status", "options": { "valid": "Geldig", "superseded": "Vervangen", "revoked": "Ingetrokken" } },
     "decisions.decided_on": { "label": "Besloten op" },
-    "decisions.review_on": { "label": "Controle op" },
+    "decisions.review_on": { "label": "Herzien op" },
     "projects.owner": { "label": "Eigenaar" },
-    "projects.start_date": { "label": "Start" },
-    "projects.end_date": { "label": "Einde" },
+    "projects.start_date": { "label": "Startdatum" },
+    "projects.end_date": { "label": "Einddatum" },
     "actions.priority": { "label": "Prioriteit", "options": { "high": "Hoog", "medium": "Gemiddeld", "low": "Laag" } },
     "actions.kind": {
       "label": "Soort",
@@ -67,13 +67,13 @@
     "actions_all": { "name": "Alle acties" },
     "actions_board": { "name": "Acties per status" },
     "blocked_actions": { "name": "Geblokkeerd" },
-    "overdue_list": { "name": "Achterstallig" },
+    "overdue_list": { "name": "Te laat" },
     "meetings_all": { "name": "Alle overleggen" },
     "decisions_all": { "name": "Besluitenlijst" }
   },
   "widgets": {
     "actions_by_status": { "title": "Acties per status" },
-    "overdue_count": { "title": "Achterstallige acties" },
+    "overdue_count": { "title": "Te late acties" },
     "blocked_count": { "title": "Geblokkeerde acties" },
     "due_soon": { "title": "Deadline nadert" },
     "open_by_owner": { "title": "Open acties per eigenaar" },
@@ -95,17 +95,17 @@
     "follow_up_date": { "title": "Bekijk de actie opnieuw op de opvolgdatum" },
     "effectiveness_check": { "title": "Controleer na 30 dagen de effectiviteit van een corrigerende of preventieve actie" },
     "weekly_action_review": { "title": "Houd elke maandag de wekelijkse actiecontrole" },
-    "decision_review": { "title": "Beoordeel een besluit op de controledatum" },
+    "decision_review": { "title": "Herzie een besluit op de herzieningsdatum" },
     "request_form_action": { "title": "Maak een actie aan uit een verzoek via een formulier" }
   },
   "acceptanceChecks": {
     "status_field": "Elke actie heeft een van de zes statussen.",
     "due_field": "Elke actie heeft een eigenaar en een deadline.",
-    "overdue_widget": "Het dashboard toont hoeveel acties achterstallig zijn."
+    "overdue_widget": "Het dashboard toont hoeveel acties te laat zijn."
   },
   "page": {
-    "metaTitle": "Actiepuntenlijst sjabloon: één eigenaar en een deadline",
-    "metaDescription": "Actiepuntenlijst voor Claude, ChatGPT of Codex: elke afspraak uit een overleg krijgt één eigenaar, een deadline en een wekelijkse controle op wat openstaat.",
+    "metaTitle": "Sjabloon actiepuntenlijst: één eigenaar, één deadline",
+    "metaDescription": "Sjabloon voor actiepunten uit overleggen: plak het in Claude, ChatGPT of Codex en elk actiepunt krijgt één eigenaar, een deadline en een wekelijkse controle.",
     "headline": "Zorg dat afspraken ook gebeuren: een actiepuntenlijst die je AI-agent in je CRM opbouwt",
     "answer": "Een actiepuntenlijst is één lijst met acties, elk met één eigenaar, een deadline en een status, gekoppeld aan het overleg of besluit waaruit ze komen, zodat wat is afgesproken ook echt gebeurt. Plak dit sjabloon in je AI-agent en die bouwt de lijst op in Customermates, met overleggen, besluiten, projecten, een besluitenlijst en een wekelijkse controle op wat openstaat, te laat is of vastloopt. Jij keurt het plan goed voordat er iets wordt gebouwd.",
     "routine": {
@@ -119,7 +119,7 @@
     },
     "limits": [
       "Het is geen projectmanagementpakket. Er zijn geen afhankelijkheden tussen taken, geen tijdlijn of Gantt-weergave, geen sprints en geen tijdregistratie. Die taken blijven in je projecttool.",
-      "Het is geen gevalideerd kwaliteitssysteem. Gereguleerde corrigerende acties, bijvoorbeeld bij medische hulpmiddelen of in de luchtvaart, vragen om elektronische handtekeningen en gevalideerde audittrails. Het sjabloon geeft een klein bedrijf overzicht en een effectiviteitscontrole, meer niet.",
+      "Het is geen gevalideerd kwaliteitssysteem. Gereguleerde corrigerende acties, zoals bij medische hulpmiddelen, farma of luchtvaart, vereisen elektronische handtekeningen en gevalideerde audittrails. Het sjabloon geeft een klein bedrijf overzicht en een effectiviteitscontrole, meer niet.",
       "Houd zorgplannen en alle gezondheidsgegevens erbuiten.",
       "Niemand wordt automatisch herinnerd. De wekelijkse controle en het dashboard laten zien wat aan de beurt is; herinneringen komen uit automatiseringsregels en meldingen, of uit een routine die je agent volgens een schema uitvoert, en jij bepaalt welke je aanzet.",
       "Een weergave kan te late en geblokkeerde acties niet tegelijk tonen, daarom heeft het sjabloon voor elk een eigen weergave."
@@ -131,7 +131,7 @@
       },
       {
         "question": "Welke statussen moet een actie hebben?",
-        "answer": "Praktijkgidsen gebruiken open, in uitvoering, geblokkeerd, ter beoordeling en afgerond, en sommige voegen geannuleerd toe. Dit sjabloon heeft er zes: open, in uitvoering, geblokkeerd, ter beoordeling, afgerond en geannuleerd. Escaleer bij geblokkeerd, niet bij de deadline: een geblokkeerde actie benoemt wie hem kan losmaken en krijgt een opvolgdatum."
+        "answer": "Praktijkgidsen gebruiken niet gestart, in uitvoering, geblokkeerd, ter beoordeling en afgerond, en sommige voegen geannuleerd toe. Dit sjabloon heeft er zes: open, in uitvoering, geblokkeerd, ter beoordeling, afgerond en geannuleerd. Escaleer bij geblokkeerd, niet bij de deadline: een geblokkeerde actie benoemt wie hem kan losmaken en krijgt een opvolgdatum."
       },
       {
         "question": "Wanneer is een actie echt afgesloten?",
