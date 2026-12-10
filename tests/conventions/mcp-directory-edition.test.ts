@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import type { McpTool } from "@/features/mcp-tools/mcp-tool";
 
+import { MCP_DIRECTORY_ENDPOINT_PATH, MCP_DIRECTORY_ROUTE_PATH } from "@/features/auth/mcp-resource";
 import { buildMcpServerCard } from "@/features/mcp-tools/server-card";
 import { MCP_DIRECTORY_LISTING_DESCRIPTION } from "@/features/mcp-tools/server-metadata";
 import {
@@ -64,7 +65,9 @@ describe("MCP directory edition", () => {
   it("serves the public edition URL through a rewrite to a handler outside the versioned REST tree", () => {
     const config = readFileSync(join(REPO_ROOT, "next.config.ts"), "utf8");
 
-    expect(config).toContain("{ source: MCP_DIRECTORY_ENDPOINT_PATH, destination: MCP_DIRECTORY_ROUTE_PATH }");
+    expect(config).toContain(
+      `{ source: "${MCP_DIRECTORY_ENDPOINT_PATH}", destination: "${MCP_DIRECTORY_ROUTE_PATH}" }`,
+    );
     expect(existsSync(join(REPO_ROOT, "app/api/mcp/directory/route.ts"))).toBe(true);
     expect(existsSync(join(REPO_ROOT, "app/api/v1/mcp/directory/route.ts"))).toBe(false);
   });
