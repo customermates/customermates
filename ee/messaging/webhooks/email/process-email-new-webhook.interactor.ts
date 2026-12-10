@@ -101,10 +101,6 @@ export class ProcessEmailNewWebhookInteractor {
     );
   }
 
-  // Some providers announce a new email before its body is synced: the webhook then carries only the
-  // headers and the snippet. Storing that copy would announce the email with its preview alone, and a
-  // later delivery never adds the body to a stored email. The full email is read first; a provider
-  // that is briefly unavailable defers the webhook, so nothing is stored or announced until it answers.
   private async withFullBody(envelope: Payload, email: UnipileEmail): Promise<UnipileEmail> {
     if (envelope.type !== "email.new" || !email.id || hasBody(email) || !this.emails) return email;
 
