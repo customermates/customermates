@@ -36,7 +36,7 @@ landing:
     description: Konfiguracja z AI zadaje kilka pytań i buduje klientów, kontakty, umowy oraz pola, które śledzisz. To przykład zarządzania klientami; poklikaj.
     promptLabel: Twój opis dla Mate
     arrowLabel: stał się tą przestrzenią roboczą
-    prompt: Zaopatrujemy biura w ekspresy do kawy i artykuły do kuchni socjalnych. Zastąp nasz arkusz klientów klientami, kontaktami i umowami według lokalizacji i pokaż nam, z kim dawno nie rozmawialiśmy.
+    prompt: Zaopatrujemy biura w ekspresy do kawy i artykuły do kuchni socjalnych. Zastąp nasz arkusz klientów listami klientów, kontaktów i umów z podziałem na lokalizacje i pokaż nam, z kim dawno nie rozmawialiśmy.
   followUp:
     eyebrow: E-mail od klienta, zapisany
     title: "Klient podaje nowy kontakt. Rekord jest zaktualizowany, odpowiedź przygotowana."
@@ -56,7 +56,7 @@ landing:
         done: Sara Lind dodana jako kontakt. Szkic i następny krok zapisane.
       draft:
         badge: Szkic, czeka na Twoją weryfikację
-        text: Cześć Emmo, dziękuję za informację. Zapisałem Sarę jako waszą osobę do kontaktów w sprawie zakupów i do czwartku wyślę zaktualizowaną umowę z lokalizacją w Leeds. Pozdrawiam, Daniel
+        text: Cześć Emmo, dziękuję za informację. Zapisałem Sarę jako waszą osobę kontaktową ds. zakupów i do czwartku wyślę zaktualizowaną umowę z lokalizacją w Leeds. Pozdrawiam, Daniel
         edit: Edytuj
         send: Wyślij szkic
       today:
@@ -99,7 +99,7 @@ landing:
       - title: Podłącz e-mail lub LinkedIn
         description: Wątki trafiają do klienta, którego adres e-mail lub profil LinkedIn się zgadza. W planie Pro jedno podłączone konto na osobę.
       - title: Niech Mate dba o aktualność
-        description: Poproś Mate albo ustaw rutynę, żeby dodawała nowe kontakty, notatki i następne kroki na podstawie najnowszych rozmów.
+        description: Poproś Mate albo ustaw rutynę, a nowe kontakty, notatki i następne kroki będą dodawane na podstawie najnowszych rozmów.
   plan:
     eyebrow: Cennik
     title: Zacznij od planu Pro. [[commercial.price.pro.monthly]] za osobę miesięcznie.
@@ -122,12 +122,12 @@ cta:
   hint: "✓ Bez karty kredytowej ✓ Pierwsze [[commercial.trial.days]] dni za darmo"
 ---
 
-**Program do zarządzania klientami** pokazuje, kim jest klient, z kim rozmawiasz po jego stronie, co jest otwarte i co dzieje się dalej. Opiera się na oprogramowaniu do zarządzania kontaktami, które trzyma każdą osobę i firmę, z którą pracujesz, w jednym wspólnym miejscu, razem z tym, co się z nimi dzieje, i dokłada do tego szanse sprzedaży, zadania oraz rozmowy. Customermates obejmuje jedno i drugie dla małych zespołów pracujących z klientami. To CRM source-available zbudowany wokół AI, tworzony w Niemczech.
+**Program do zarządzania klientami** pokazuje, kim jest klient, z kim rozmawiasz po jego stronie, co jest otwarte i co dzieje się dalej. Opiera się na oprogramowaniu do zarządzania kontaktami, które trzyma każdą osobę i firmę, z którą pracujesz, w jednym wspólnym miejscu, razem z tym, co się z nimi dzieje, i dokłada do tego szanse sprzedaży, zadania oraz rozmowy. Customermates obejmuje jedno i drugie dla małych zespołów pracujących z klientami. To CRM open source zbudowany wokół AI, tworzony w Niemczech.
 
-**Gdzie to pomaga w follow upie.** Klient ginie wtedy, gdy nikt nie widzi, kto rozmawiał z nim ostatni ani co obiecano. Rekord klienta zawiera osoby, umowy lub szanse sprzedaży oraz, od planu Pro w chmurze, rozmowy e-mail i LinkedIn z nimi, a do tego pole daty następnej akcji. Zapisany widok posortowany według tej daty albo widżet Nadchodzące na pulpicie pokazuje, z kim skontaktować się dalej.
+**Gdzie to pomaga w follow-upie.** Klient ginie wtedy, gdy nikt nie widzi, kto rozmawiał z nim ostatni ani co obiecano. Rekord klienta zawiera osoby, umowy lub szanse sprzedaży oraz, od planu Pro w chmurze, rozmowy e-mail i LinkedIn z nimi, a do tego pole daty następnej akcji. Zapisany widok posortowany według tej daty albo widżet Nadchodzące na pulpicie pokazuje, z kim skontaktować się dalej.
 
 <ArticleSummary title="W skrócie">
-  <SummaryItem label="Każdy plan">Konfigurowalne listy klientów, kontaktów i szans sprzedaży, typowane pola, relacje, filtry, zapisane widoki, które możesz udostępniać, tabela, tablica lub kalendarz, role, import i eksport Excela, REST i MCP, a w planach płatnych także webhooki. Self-hosted też.</SummaryItem>
+  <SummaryItem label="Każdy plan">Konfigurowalne listy klientów, kontaktów i szans sprzedaży, typowane pola, relacje, filtry, zapisane widoki, które możesz udostępniać, tabela, tablica lub kalendarz, role, import i eksport w Excelu, REST i MCP, a w planach płatnych także webhooki. Także w wersji self-hosted.</SummaryItem>
   <SummaryItem label="Pro i wyższe, tylko chmura">Rozmowy e-mail, LinkedIn, WhatsApp, Instagram i Telegram obok osób, których dotyczą.</SummaryItem>
   <SummaryItem label="Czego nie ma">Brak tagów (użyj pola wielokrotnego wyboru), brak cofania importu, brak synchronizacji z książką adresową, brak funkcji scalania.</SummaryItem>
 </ArticleSummary>
@@ -153,7 +153,7 @@ To nie jest narzędzie dla jednej osoby, której wystarczą nazwiska i numery w 
 
 ## Zobacz to w przykładowej przestrzeni roboczej
 
-[Przestrzeń robocza do zarządzania klientami](https://demo.customermates.com/pl/w/zarzadzanie-klientami/dashboard) to przykład z danymi próbnymi, a nie konto klienta. Interfejs i rekordy przykładowe są po polsku. Ma pięć list: Klienci, Kontakty, Umowy, Szanse sprzedaży i Zadania. Każdy klient ma status relacji (Nowa relacja, W rozmowach, Klient, Uśpiony), opiekuna konta i skonfigurowane pole daty następnej akcji. Każda umowa to jedna usługa w jednej lokalizacji z miesięczną opłatą i datą przeglądu, a pole obliczane sumuje roczną wartość klienta z jego umów. Umowy zawierają adres lokalizacji i podpisane porozumienie jako PDF, pulpit pokazuje lokalizacje na mapie i wypisuje przeglądy przypadające w ciągu najbliższych 30 dni, a widok kalendarza pokazuje daty przeglądów miesiąc po miesiącu.
+[Przestrzeń robocza do zarządzania klientami](https://demo.customermates.com/pl/w/zarzadzanie-klientami/dashboard) to przykład z danymi demonstracyjnymi, a nie konto klienta. Interfejs i rekordy przykładowe są po polsku. Ma pięć list: Klienci, Kontakty, Umowy, Szanse sprzedaży i Zadania. Każdy klient ma status relacji (Nowa relacja, W rozmowach, Klient, Uśpiony), opiekuna konta i skonfigurowane pole daty następnej akcji. Każda umowa to jedna usługa w jednej lokalizacji z miesięczną opłatą i datą przeglądu, a pole obliczane sumuje roczną wartość klienta z jego umów. Umowy zawierają adres lokalizacji i podpisane porozumienie jako PDF, pulpit pokazuje lokalizacje na mapie i wypisuje przeglądy przypadające w ciągu najbliższych 30 dni, a widok kalendarza pokazuje daty przeglądów miesiąc po miesiącu.
 
 Otwórz jednego klienta, a zobaczysz jego osoby, umowy, otwarte szanse sprzedaży, zadania i obsługiwane rozmowy powiązanych z nim osób, wszystko na jednym rekordzie. Nic tam nie jest kopiowane do drugiego silosu danych: kontakt w rekordzie klienta to ten sam kontakt, który wyszukujesz, filtrujesz i aktualizujesz.
 
@@ -165,7 +165,7 @@ Rekord klienta zawiera pola, które wybierzesz. Typy pól to Tekst, Tekst sforma
 
 Pole **Dane kontaktowe** zawiera numery telefonów, adresy e-mail oraz tożsamości LinkedIn, Instagram i Telegram, które dopasowują wiadomości do osoby. Pod numer z tego pola można zadzwonić, a ponadto dopasowuje on czaty WhatsApp z tego samego numeru. Jeden adres może należeć do kilku rekordów, na przykład do kontaktu i klienta.
 
-Pole **Adres** zawiera jeden adres pocztowy: Customermates sprawdza go z formatem adresów danego kraju, podpowiada miasto i region dla kodu pocztowego, a po kliknięciu otwiera adres w mapach. Pole **Plik** zawiera dokumenty, takie jak umowy czy oferty, do 20 plików na pole, a tekst tych plików wyszukiwarka znajduje.
+Pole **Adres** zawiera jeden adres pocztowy: Customermates sprawdza jego zgodność z formatem adresów danego kraju, podpowiada miasto i region dla kodu pocztowego, a po kliknięciu otwiera adres w mapach. Pole **Plik** zawiera dokumenty, takie jak umowy czy oferty, do 20 plików na pole, a wyszukiwarka przeszukuje także tekst tych plików.
 
 Notatki są przy każdym rekordzie. Wyszukiwarka globalna (Cmd/Ctrl+K) znajduje rekordy po nazwie i danych kontaktowych; do pozostałych pól docierasz przez filtry.
 
@@ -210,7 +210,7 @@ Obowiązują limity planów. Starter i self-hosted nie mają podłączonych kont
 
 ## AI na rekordach klientów: Mate i MCP
 
-W Customermates Cloud Mate, hostowany asystent, pracuje na rekordach w zwykłym języku w ramach kredytów AI Twojego planu:
+W Customermates Cloud Mate, hostowany asystent, pracuje na rekordach na polecenia w zwykłym języku, w ramach kredytów AI Twojego planu:
 
 ```text
 Utwórz kontakty dla wszystkich osób z tej stopki e-maila i powiąż je z klientem Hartmann Consulting. Najpierw sprawdź, czy któraś z nich już istnieje.
@@ -289,7 +289,7 @@ W Customermates rozliczenie jest miesięczne za użytkownika, nigdy za kontakt: 
 </FaqItem>
 
 <FaqItem question="Czy jest darmowy program do zarządzania klientami?">
-Customermates ma plan Free dla jednej osoby z [[commercial.limit.free.maxRecords]] rekordów. Pola dat, zapisane widoki i pulpit działają tam, więc listę następnych kroków możesz prowadzić za darmo, ale bez skrzynki odbiorczej, Mate i rutyn. Self-hosting Community Edition nie wiąże się z opłatą licencyjną (do użytku wewnętrznego). Inne bezpłatne opcje porównuje [poradnik o darmowym CRM](/blog/free-crm).
+Customermates ma plan Free dla jednej osoby z limitem [[commercial.limit.free.maxRecords]] rekordów. Pola dat, zapisane widoki i pulpit działają tam, więc listę następnych kroków możesz prowadzić za darmo, ale bez skrzynki odbiorczej, Mate i rutyn. Self-hosting Community Edition nie wiąże się z opłatą licencyjną (do użytku wewnętrznego). Inne bezpłatne opcje porównuje [poradnik o darmowym CRM](/blog/free-crm).
 </FaqItem>
 
 <FaqItem question="Jaki jest najprostszy program do zarządzania klientami?">

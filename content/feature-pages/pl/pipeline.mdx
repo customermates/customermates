@@ -22,9 +22,9 @@ sections:
       - title: "Sprawdź jedną transakcję"
         description: "Otwórz kartę, aby zobaczyć powiązaną firmę, kontakty, zadania i notatki."
       - title: "Zapisz kolejne działanie"
-        description: "Wypełnij pole daty, na przykład Następny krok, i dodaj zadanie. Automatyzacja na tej dacie może Ci przypomnieć, a zapisany widok przefiltrowany po minionych datach pokazuje, co zostało w tyle."
+        description: "Wypełnij pole daty, na przykład Następny krok, i dodaj zadanie. Automatyzacja oparta na tej dacie może Ci o tym przypomnieć, a zapisany widok przefiltrowany po minionych datach pokazuje, co się opóźniło."
       - title: "Dopasuj pola i etapy"
-        description: "Dodaj pola, według których sortujesz, takie jak Przewidywane zamknięcie (data) albo Powód przegranej (pojedynczy wybór), i zmieniaj prawdopodobieństwa, gdy zmieni się Twoje doświadczenie."
+        description: "Dodaj pola, według których sortujesz, takie jak Przewidywane zamknięcie (data) albo Powód przegranej (pojedynczy wybór), i koryguj prawdopodobieństwa, gdy doświadczenie podpowie Ci inne wartości."
       - title: "Pozwól, by AI pomagała tam, gdzie jest to dozwolone"
         description: "Poproś Mate w chmurze albo swojego klienta AI przez MCP o zmianę etapu lub o listę transakcji bez następnego kroku."
   highlights:
@@ -32,11 +32,11 @@ sections:
     capture: homepage-pipeline-board
     items:
       - title: "Każdy plan"
-        description: "Tablica szans sprzedaży pogrupowana według etapów, prawdopodobieństwa etapów, wartość i wartość ważona w każdej kolumnie, zapisane widoki do udostępniania, widżety pulpitu, import i eksport Excel, REST i MCP oraz webhooki w planach płatnych. Self-hosting też."
+        description: "Tablica szans sprzedaży pogrupowana według etapów, prawdopodobieństwa etapów, wartość i wartość ważona w każdej kolumnie, zapisane widoki do udostępniania, widżety pulpitu, import i eksport w Excelu, REST i MCP oraz webhooki w planach płatnych. Także przy self-hostingu."
       - title: "Tylko chmura"
         description: "Mate, hostowany asystent, i rutyny w ramach kredytów AI Twojego planu. Wspólna skrzynka odbiorcza od planu Pro."
       - title: "Nie wchodzi w skład"
-        description: "Bez prognoz predykcyjnych, bez analizy szybkości pipeline'u i konwersji między etapami, bez wyróżniania zastygłych transakcji, bez uprawnień na poziomie pola."
+        description: "Bez prognoz predykcyjnych, bez analizy szybkości pipeline'u i konwersji między etapami, bez wyróżniania nieaktywnych transakcji, bez uprawnień na poziomie pola."
 
 hero:
   title: "Pipeline CRM, w którym każda otwarta szansa ma następny krok"
@@ -49,7 +49,7 @@ hero:
 
 cta:
   action: "Umieść otwarte szanse sprzedaży na tablicy, każdą z następnym krokiem"
-  description: "Skonfiguruj etapy, zaimportuj szanse sprzedaży z arkusza Excel i dodaj pole daty Następny krok. Sprawdź w ciągu [[commercial.trial.days]] dni, czy mniej transakcji cichnie. Plany zaczynają się od [[commercial.price.starter.monthly]] za użytkownika miesięcznie, z rozliczeniem miesięcznym."
+  description: "Skonfiguruj etapy, zaimportuj szanse sprzedaży z arkusza Excel i dodaj pole daty Następny krok. Sprawdź w ciągu [[commercial.trial.days]] dni, czy mniej transakcji zamiera bez odzewu. Plany zaczynają się od [[commercial.price.starter.monthly]] za użytkownika miesięcznie, z rozliczeniem miesięcznym."
   buttonLeftText: "Zacznij [[commercial.trial.days]]-dniowy okres próbny"
   buttonLeftHref: /auth/signup?job=followup
   buttonRightText: Poznaj przestrzeń roboczą
@@ -57,18 +57,18 @@ cta:
   hint: "✓ Bez karty kredytowej ✓ Pierwsze [[commercial.trial.days]] dni za darmo"
 ---
 
-Pipeline CRM, czyli lejek sprzedaży w jednym widoku, układa Twoje otwarte szanse sprzedaży na tablicy, po jednej kolumnie na etap. Widzisz, co jest w grze, ile to jest warte i która transakcja potrzebuje następnego kroku. Customermates to oprogramowanie CRM dla małych zespołów sprzedażowych, których transakcje zależą od rozmów: firm doradczych, agencji, firm usługowych i założycieli, którzy sprzedają osobiście. Jest source-available, natywnie oparte na AI i stworzone w Niemczech.
+Pipeline CRM, czyli lejek sprzedaży w jednym widoku, układa Twoje otwarte szanse sprzedaży na tablicy, po jednej kolumnie na etap. Widzisz, co jest w grze, ile to jest warte i która transakcja potrzebuje następnego kroku. Customermates to oprogramowanie CRM dla małych zespołów sprzedażowych, których transakcje zależą od rozmów: firm doradczych, agencji, firm usługowych i założycieli, którzy sprzedają osobiście. Jest open source, natywnie oparte na AI i stworzone w Niemczech.
 
 **Gdzie transakcje utykają.** Transakcja utyka, gdy nikt nie zapisał, co dzieje się dalej. Na karcie widzisz firmę, kontakty, a od planu Pro także rozmowy z nimi, a pole daty, takie jak Następny krok, zamienia follow-up w konkretny zapis. Zapisany widok albo widżet Nadchodzące na pulpicie pokazuje potem transakcje, którym termin właśnie nadchodzi lub już minął.
 
 ## Czym jest pipeline sprzedaży i po co go prowadzić? [#czym-jest-pipeline]
 
-**Pipeline sprzedaży** to widok wszystkich otwartych szans sprzedaży ułożonych według etapu procesu, od pierwszego kontaktu do wygranej lub przegranej. Odpowiada na trzy pytania: ile jest w grze, na jakim etapie stoi każda szansa i co trzeba zrobić dalej. Pipeline CRM to ten sam widok w systemie: tablica z kolumnami według etapów, na której przeciągasz kartę, gdy sprawa idzie dalej. Szerzej o etapach, modelach i budowie od zera pisze tekst [lejek sprzedaży: etapy i budowa w CRM](/blog/sales-pipeline).
+**Pipeline sprzedaży** to widok wszystkich otwartych szans sprzedaży ułożonych według etapu procesu, od pierwszego kontaktu do wygranej lub przegranej. Odpowiada na trzy pytania: ile jest w grze, na jakim etapie stoi każda szansa i co trzeba zrobić dalej. Pipeline CRM to ten sam widok w systemie: tablica z kolumnami według etapów, na której przeciągasz kartę, gdy sprawa idzie dalej. Szerzej o etapach, modelach i budowie od zera piszemy w tekście [lejek sprzedaży: etapy i budowa w CRM](/blog/sales-pipeline).
 
 Prowadzenie go daje trzy rzeczy:
 
 - **Widoczność.** Cały zespół widzi te same transakcje, więc nikt nie musi pytać, kto się czym zajmuje.
-- **Planowanie.** Suma wartości szans, a po przemnożeniu przez prawdopodobieństwo etapu także wartość ważona, pokazuje, ile mniej więcej leży na stole. To pomoc w planowaniu, a nie prognoza; o metodach prognozowania pisze tekst [prognozowanie sprzedaży](/blog/sales-forecasting).
+- **Planowanie.** Suma wartości szans, a po przemnożeniu przez prawdopodobieństwo etapu także wartość ważona, pokazuje, ile mniej więcej leży na stole. To pomoc w planowaniu, a nie prognoza; o metodach prognozowania piszemy w tekście [prognozowanie sprzedaży](/blog/sales-forecasting).
 - **Odpowiedzialność.** Każda szansa ma właściciela i następny krok z datą, więc transakcje nie giną po cichu.
 
 ## Jakie etapy ma pipeline sprzedaży? [#etapy-pipeline]
@@ -99,7 +99,7 @@ Zacznij od trzech liczb, które przeglądasz co tydzień: wartości otwartego pi
 
 Tablica pokazuje każdy etap z jego prawdopodobieństwem. Nagłówek każdej kolumny sumuje wartość i wartość ważoną jej szans sprzedaży. Wartość szansy bierze się z jej pozycji: produktów z listy Produkty, ilość razy cena jednostkowa. Otwórz kartę, a trafisz na szansę sprzedaży z jej firmą, kontaktami, pozycjami, zadaniami i zapisanym następnym krokiem. Oferty leżą przy szansie jako pliki PDF w polu Plik.
 
-Pulpit pokazuje spodziewane zamknięcia miesiąca w widżecie **Przegląd miesiąca**, czyli kalendarzu, który sumuje wartość dzień po dniu, więc widzisz, które tygodnie niosą najwięcej wartości, oraz nanosi firmy na mapę według ich adresu. Widok kalendarza szans sprzedaży pokazuje przewidywane daty zamknięcia według miesięcy, a strona Kalendarz zestawia z nimi wizyty na miejscu z listy zadań.
+Pulpit pokazuje spodziewane zamknięcia miesiąca w widżecie **Przegląd miesiąca**, czyli kalendarzu, który sumuje wartość dzień po dniu, więc widzisz, które tygodnie niosą najwięcej wartości. Pulpit nanosi też firmy na mapę według ich adresu. Widok kalendarza szans sprzedaży pokazuje przewidywane daty zamknięcia według miesięcy, a strona Kalendarz zestawia z nimi wizyty na miejscu z listy zadań.
 
 Twoja przestrzeń robocza nie startuje z tymi listami ani etapami. Nowa przestrzeń robocza zaczyna bez list. W Customermates Cloud konfiguracja przestrzeni roboczej z pomocą AI buduje na podstawie Twojego opisu listy, etapy, pulpit i strony Bazy wiedzy. Uruchamia się raz podczas onboardingu, ogranicza ją pula kredytów konfiguracji i możesz ją pominąć przyciskiem **Zacznij od pustej przestrzeni roboczej**. W innym przypadku osoby z uprawnieniami do modelu danych tworzą listę szans sprzedaży i jej pole etapu w **Model danych**. Przy self-hostingu to jedyna droga.
 
@@ -107,7 +107,7 @@ Twoja przestrzeń robocza nie startuje z tymi listami ani etapami. Nowa przestrz
 
 **Etapy ustalasz sam.** Etap to opcja pojedynczego wyboru, a każda opcja niesie prawdopodobieństwo wygranej od 0 do 100 procent. Zmieniaj nazwy etapów, ustawiaj ich kolejność, dodawaj je lub usuwaj w **Model danych**; podgląd pokazuje wpływ na obliczenia i widżety, zanim zapiszesz. Zmiana nazwy etapu zachowuje go na każdym rekordzie.
 
-**Tablica.** W **Wygląd** wybierz **Tablica** pogrupowaną według etapu. Przeciągnij kartę do innej kolumny, a jej etap się zmieni. Karty pokazują pola, które wybierzesz, takie jak wartość, firma, przypisani użytkownicy czy data następnego kroku. Taki układ w stylu kanban dobrze zna każdy, kto pracował z tablicami zadań.
+**Tablica.** W sekcji **Wygląd** wybierz widok **Tablica** pogrupowany według etapu. Przeciągnij kartę do innej kolumny, a jej etap się zmieni. Karty pokazują pola, które wybierzesz, takie jak wartość, firma, przypisani użytkownicy czy data następnego kroku. Taki układ w stylu kanban dobrze zna każdy, kto pracował z tablicami zadań.
 
 **Nagłówki kolumn liczą za Ciebie.** Każdy nagłówek pokazuje liczbę rekordów i sumy, które wybierzesz, takie jak wartość i wartość ważona. Wartość ważona to wartość szansy sprzedaży razy prawdopodobieństwo jej etapu. Trzy przykładowe szanse:
 
@@ -126,13 +126,13 @@ Ta suma waży Twoje własne liczby. Nie przewiduje przychodów ani dat zamknięc
 
 ## Kontekst klienta obok transakcji
 
-Szansa sprzedaży łączy się z firmą i jej kontaktami, więc ludzie i historia są o jedno kliknięcie dalej. W Customermates Cloud plan Pro i wyższe dodają [wspólną skrzynkę odbiorczą](/features/unified-inbox) dla Gmaila, Outlooka, IMAP, LinkedIn, WhatsApp, Instagrama i Telegramu. Uczestnik rozmowy jest dopasowywany do kontaktu według tożsamości z jego pola Dane kontaktowe. Rozmowa jest łączona z szansą sprzedaży lub firmą tylko wtedy, gdy zrobisz to Ty albo agent, wprost; nic nie trafia do transakcji automatycznie.
+Szansa sprzedaży łączy się z firmą i jej kontaktami, więc ludzie i historia są o jedno kliknięcie dalej. W Customermates Cloud plan Pro i wyższe dodają [wspólną skrzynkę odbiorczą](/features/unified-inbox) dla Gmaila, Outlooka, IMAP, LinkedIn, WhatsApp, Instagrama i Telegramu. Uczestnik rozmowy jest dopasowywany do kontaktu według tożsamości z jego pola Dane kontaktowe. Rozmowa jest łączona z szansą sprzedaży lub firmą tylko wtedy, gdy wprost zrobisz to Ty albo agent; nic nie trafia do transakcji automatycznie.
 
 Limity skrzynki odbiorczej według planu: Starter i self-hosted nie mają połączonych kont komunikacyjnych. Pro obejmuje Twoje własne konta, z [[commercial.entitlement.pro.includedAccountsPerUser]] połączonym kontem na użytkownika w cenie, a do tego wątki udostępniane pojedynczo. Udostępnienie całego konta zespołowi wymaga planu Business, Max lub Enterprise.
 
 ## Jak utrzymać lejek sprzedaży w aktualnym stanie
 
-**Widok zastygłych transakcji.** Przefiltruj szanse sprzedaży po **Zaktualizowano** starszym niż 14 dni, z etapem innym niż Wygrana lub Przegrana, i zapisz widok. Każda edycja liczy się jako aktualizacja, nie tylko zmiana etapu.
+**Widok transakcji bez ruchu.** Przefiltruj szanse sprzedaży po **Zaktualizowano** starszym niż 14 dni, z etapem innym niż Wygrana lub Przegrana, i zapisz widok. Każda edycja liczy się jako aktualizacja, nie tylko zmiana etapu.
 
 **Cotygodniowa rutyna (tylko chmura).** [Rutyna](/docs/app-routines) uruchamia Mate według harmonogramu albo gdy zmieni się rekord, należy do jednego użytkownika i widzi to, co widzi on, w ramach kredytów AI właściciela:
 
@@ -155,10 +155,10 @@ Wszyscy, których rola czyta wszystkie szanse sprzedaży, widzą te same transak
 ## Ograniczenia [#ograniczenia]
 
 <AcquisitionCallout title="Czego pipeline nie robi" variant="boundary">
-  Wartość ważona to Twoja wartość razy Twoje prawdopodobieństwa. Nie ma prognozy predykcyjnej, raportu o czasie w etapie, konwersji między etapami ani szybkości pipeline'u, nie ma też automatycznego wyróżniania zastygłych transakcji. Brak uprawnień na poziomie pola i brak natywnej aplikacji mobilnej.
+  Wartość ważona to Twoja wartość razy Twoje prawdopodobieństwa. Nie ma prognozy predykcyjnej, raportu o czasie w etapie, konwersji między etapami ani szybkości pipeline'u, nie ma też automatycznego wyróżniania nieaktywnych transakcji. Brak uprawnień na poziomie pola i brak natywnej aplikacji mobilnej.
 </AcquisitionCallout>
 
-Metrykę taką jak współczynnik wygranych na osobę Mate w chmurze może policzyć z Twoich rekordów albo eksportujesz listę jako arkusz Excel. Opcje wykresów znajdziesz na stronie o [raportach](/features/reporting).
+Metrykę taką jak współczynnik wygranych na osobę może policzyć z Twoich rekordów Mate w chmurze; możesz też wyeksportować listę jako arkusz Excel. Opcje wykresów znajdziesz na stronie o [raportach](/features/reporting).
 
 ## Więcej niż jeden pipeline
 
@@ -168,13 +168,13 @@ Nie ma osobnego obiektu pipeline. Drugi pipeline to drugie pole pojedynczego wyb
 
 | Twoja sytuacja | Na co spojrzeć |
 |---|---|
-| Zespół outbound o dużym wolumenie, który potrzebuje prognoz i alertów o zastygłych transakcjach | CRM zbudowany z myślą o takiej sprzedaży, na przykład Pipedrive |
+| Zespół outbound o dużym wolumenie, który potrzebuje prognoz i alertów o nieaktywnych transakcjach | CRM zbudowany z myślą o takiej sprzedaży, na przykład Pipedrive |
 | Mały zespół, którego transakcje toczą się w rozmowach przez e-mail, LinkedIn i WhatsApp | Customermates |
 | Jedna osoba z garstką transakcji | Arkusz kalkulacyjny może nadal wystarczyć |
 
 ## Ile to kosztuje
 
-Rozliczenie jest miesięczne, za użytkownika. Starter kosztuje [[commercial.price.starter.monthly]] i obejmuje tablicę, etapy, wartość ważoną oraz pulpity. Pro kosztuje [[commercial.price.pro.monthly]] i dodaje skrzynkę odbiorczą. Business kosztuje [[commercial.price.business.monthly]] i dodaje udostępnianie całego konta skrzynki odbiorczej. Self-hosting Community Edition nie ma opłaty licencyjnej; płacisz za własny serwer. Zobacz [cennik](/pricing).
+Rozliczenie jest miesięczne, za użytkownika. Starter kosztuje [[commercial.price.starter.monthly]] i obejmuje tablicę, etapy, wartość ważoną oraz pulpity. Pro kosztuje [[commercial.price.pro.monthly]] i dodaje skrzynkę odbiorczą. Business kosztuje [[commercial.price.business.monthly]] i dodaje udostępnianie całego konta skrzynki odbiorczej. Self-hosting Community Edition nie wiąże się z opłatą licencyjną przy użyciu we własnej firmie; płacisz za własny serwer. Zobacz [cennik](/pricing).
 
 ## Najczęstsze pytania
 
