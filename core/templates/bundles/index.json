@@ -77,8 +77,8 @@
         "summary": "Zorg dat wat in een overleg is afgesproken ook echt gebeurt. Elke actie krijgt één eigenaar en een deadline, gekoppeld aan het besluit of project waaruit ze komt, met een wekelijkse controle.",
         "publication": "indexed",
         "page": {
-          "metaTitle": "Actiepuntenlijst sjabloon: één eigenaar en een deadline",
-          "metaDescription": "Actiepuntenlijst voor Claude, ChatGPT of Codex: elke afspraak uit een overleg krijgt één eigenaar, een deadline en een wekelijkse controle op wat openstaat."
+          "metaTitle": "Sjabloon actiepuntenlijst: één eigenaar, één deadline",
+          "metaDescription": "Sjabloon voor actiepunten uit overleggen: plak het in Claude, ChatGPT of Codex en elk actiepunt krijgt één eigenaar, een deadline en een wekelijkse controle."
         }
       },
       "pl": {

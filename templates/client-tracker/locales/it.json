@@ -159,7 +159,7 @@
     },
     "inactive_reactivation": {
       "title": "Chiedere se il cliente è ancora interessato",
-      "description": "Novanta giorni dopo il passaggio di un cliente a «Inattivo», un'attività di ricontatto pone la domanda sulla riattivazione."
+      "description": "Novanta giorni dopo il passaggio di un cliente a «Inattivo», un'attività di ricontatto chiede se riprendere il rapporto."
     },
     "enquiry_form_records": {
       "title": "Creare cliente e referente da una richiesta",
@@ -186,7 +186,7 @@
     "metaTitle": "Anagrafica clienti: modello per non perdere un follow-up",
     "metaDescription": "Non perdere più il filo di un cliente. Incolla questo modello in Claude, ChatGPT o Codex: un responsabile e un prossimo passo con scadenza per ogni cliente.",
     "headline": "Sai sempre chi richiamare: l'anagrafica clienti che il tuo agente IA costruisce nel tuo CRM",
-    "answer": "Un'anagrafica clienti è un elenco con una riga per cliente, un responsabile e un prossimo passo con scadenza, così nessun cliente resta in silenzio senza che te ne accorga. Incolla questo modello nel tuo agente IA e costruisce l'elenco in Customermates, con referenti, attività con scadenza, conversazioni collegate e una revisione settimanale. Approvi il piano prima che venga costruito qualcosa.",
+    "answer": "Un'anagrafica clienti è un elenco con una riga per cliente, un responsabile e un prossimo passo con scadenza, così nessun cliente resta in silenzio senza che te ne accorga. Incolla questo modello nel tuo agente IA e l'agente costruisce l'elenco in Customermates, con referenti, attività con scadenza, conversazioni collegate e una revisione settimanale. Approvi il piano prima che venga costruito qualcosa.",
     "routine": {
       "title": "La revisione settimanale dei clienti in 15 minuti",
       "steps": [
@@ -197,10 +197,10 @@
       ]
     },
     "limits": [
-      "Non è uno strumento per fatture, preventivi o rilevazione del tempo. La fatturazione resta nel tuo gestionale; qui c'è al massimo un link e un valore annuo.",
+      "Non è uno strumento per fatture, preventivi o registrazione delle ore. La fatturazione resta nel tuo gestionale; qui ci sono al massimo un link e un valore annuo.",
       "Non conserva i contratti firmati e non è un portale clienti. I clienti non possono accedere per vedere il loro stato.",
       "I promemoria arrivano dalle regole di automazione e dalle notifiche, oppure da una routine che il tuo agente esegue a intervalli regolari. Il modello li propone, tu decidi quali attivare.",
-      "Tieni fuori le pratiche sensibili, come documenti sanitari, legali o terapeutici. Qui resta la relazione, il contenuto della pratica in un sistema fatto per quello.",
+      "Tieni fuori le pratiche sensibili, come documenti sanitari, legali o terapeutici. Qui tieni la relazione; il contenuto della pratica va in un sistema pensato per questo.",
       "È pensato per un team da una a dieci persone. Se alcune colonne devono restare nascoste ai colleghi, mettile in un elenco separato con accessi propri."
     ],
     "faq": [
@@ -214,7 +214,7 @@
       },
       {
         "question": "Per quanto tempo posso conservare i dati dei clienti chiusi?",
-        "answer": "Dipende dal paese e dai dati. Due esempi: l'autorità francese per la protezione dei dati ammette i dati dei clienti usati per la prospezione per la durata del rapporto più tre anni, e il diritto commerciale tedesco impone di conservare sei anni le lettere commerciali e otto anni i documenti contabili. Il modello imposta una data di verifica dei dati per ogni cliente chiuso; adatta il termine al tuo paese e chiedi al tuo consulente. Non è una consulenza legale."
+        "answer": "Dipende dal paese e dai dati. Due esempi: l'autorità francese per la protezione dei dati consente di conservare i dati dei clienti usati a fini di prospezione commerciale per la durata del rapporto più tre anni, e il diritto commerciale tedesco impone di conservare sei anni le lettere commerciali e otto anni i documenti contabili. Il modello imposta una data di verifica dei dati per ogni cliente chiuso; adatta il termine al tuo paese e chiedi al tuo consulente. Non è una consulenza legale."
       },
       {
         "question": "L'agente contatta i miei clienti?",
