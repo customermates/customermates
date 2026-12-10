@@ -88,12 +88,12 @@ Um desconto de 90% é dinheiro de verdade no primeiro ano. O número que decide 
 | Programa | Ano 1 | Ano 2 | Ano 3 | Ano 4 |
 | --- | --- | --- | --- | --- |
 | HubSpot for Startups, nível de 90% | 10% do preço de tabela | 50% do preço de tabela | 75% do preço de tabela | 100% do preço de tabela |
-| HubSpot for Startups, nível de 30% | 70% do preço de tabela | 85% do preço de tabela | 100% do preço de tabela (nenhuma etapa no terceiro ano listada) | 100% do preço de tabela |
+| HubSpot for Startups, nível de 30% | 70% do preço de tabela | 85% do preço de tabela | 100% do preço de tabela (sem desconto listado para o terceiro ano) | 100% do preço de tabela |
 | Programa para startups do Attio (Pro anual) | 20% do preço de tabela | 70% do preço de tabela | 100% do preço de tabela | 100% do preço de tabela |
 
 ### Planilha de custo e risco de saída para três pessoas
 
-Use três licenças pagas por doze meses, sem mudança de licenças nem aumento de preço. São cálculos de assinatura com as tarifas padrão exibidas, antes de impostos, cobranças por uso, extras e trabalho de migração. Dólar e euro ficam separados; nenhuma conversão de moeda é suposta. Cobrança anual e pagamento mensal sob compromisso anual são coisas diferentes: a opção de pagamento mensal de US$ 100 do HubSpot continua comprometendo por um ano.
+Considere três licenças pagas por doze meses, sem mudança no número de licenças nem aumento de preço. São cálculos de assinatura com as tarifas padrão exibidas, antes de impostos, cobranças por uso, extras e trabalho de migração. Dólar e euro ficam separados; não há conversão de moeda implícita. Cobrança anual e pagamento mensal sob compromisso anual são coisas diferentes: a opção de pagamento mensal de US$ 100 do HubSpot continua comprometendo por um ano.
 
 | Plano e fonte | Por licença por mês: cobrança anual / pagamento mensal | Três licenças: assinatura anual / 12 pagamentos mensais | Fim do desconto para startups, supondo a mesma tarifa de tabela |
 | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Teste com um contato, uma organização, um negócio, uma tarefa vinculada e um 
 
 ## Onde o Customermates se encaixa?
 
-*Transparência: o Customermates publica este guia.* O Customermates é um CRM com hospedagem própria, código-fonte disponível e nativo de IA, criado na Alemanha para pequenos times que lidam diretamente com clientes: consultorias, agências e outros negócios de serviços, além de fundadores que vendem por meio de conversas. Contatos, organizações, negócios e tarefas ficam no mesmo espaço de trabalho que as conversas das contas conectadas de e-mail, LinkedIn, WhatsApp, Instagram e Telegram, que se reúnem em uma [caixa de entrada unificada](/features/unified-inbox). A caixa de entrada exige o Pro ou superior; o Starter não tem caixa de entrada.
+*Transparência: o Customermates publica este guia.* O Customermates é um CRM de código aberto e nativo de IA, criado na Alemanha para pequenos times que lidam diretamente com clientes: consultorias, agências e outros negócios de serviços, além de fundadores que vendem por meio de conversas. Contatos, organizações, negócios e tarefas ficam no mesmo espaço de trabalho que as conversas das contas conectadas de e-mail, LinkedIn, WhatsApp, Instagram e Telegram, que se reúnem em uma [caixa de entrada unificada](/features/unified-inbox). A caixa de entrada exige o Pro ou superior; o Starter não tem caixa de entrada.
 
 No Customermates Cloud, o Mate prepara resumos e rascunhos de resposta usando créditos de IA hospedados, e as rotinas executam instruções salvas em horários definidos ou quando um registro muda. Se você prefere usar o Claude, o ChatGPT ou outro cliente, esse cliente funciona com o CRM por [MCP](/docs/mcp), e as chamadas ao modelo passam a rodar no seu próprio provedor de IA. Para uma startup liderada pelos fundadores, o ponto é que nenhuma conversa com um lead ou investidor fique parada: as conversas ficam no contato, um rascunho de resposta e um próximo passo esperam por você para revisar, e quem envia é você.
 
@@ -139,11 +139,11 @@ No Customermates Cloud, o Mate prepara resumos e rascunhos de resposta usando cr
   </Step>
 </Steps>
 
-**Opcional, somente no Customermates Cloud:** uma [rotina](/docs/app-routines) configurada para se repetir **Toda semana**, na segunda-feira às 08:00, pode fazer a revisão para você. Ela usa créditos de IA hospedados da cota do seu dono, e a leitura das conversas exige um plano com caixa de entrada. Exemplo de instrução:
+**Opcional, somente no Customermates Cloud:** uma [rotina](/docs/app-routines) configurada para se repetir **Toda semana**, na segunda-feira às 08:00, pode fazer a revisão para você. Ela usa créditos de IA hospedados da cota de quem é dono da rotina, e a leitura das conversas exige um plano com caixa de entrada. Exemplo de instrução:
 
 > Encontre os negócios em que Tipo de negócio é Investidor e Próximo contato é hoje ou anterior. Para cada um, leia a conversa mais recente com o contato vinculado, acrescente um status de duas linhas às notas do negócio e salve um rascunho de resposta nessa conversa. Não envie nada.
 
-Mantenha a última frase como instrução, não como uma trava técnica de aprovação. O Mate e as rotinas podem enviar e-mails e mensagens de chat imediatamente, sem perguntar. Revise os rascunhos salvos na caixa de entrada antes de enviar; o comportamento de rascunho primeiro depende de você seguir a sua instrução. Cada execução também tem um limite de créditos; uma execução que o atinge para com o status **Parcial**, então mantenha a lista curta. O Starter inclui [[commercial.entitlement.starter.includedRoutinesPerUser]] rotina por usuário e o Pro inclui [[commercial.entitlement.pro.includedRoutinesPerUser]].
+Entenda a última frase como uma instrução, não como uma trava técnica de aprovação. O Mate e as rotinas podem enviar e-mails e mensagens de chat imediatamente, sem perguntar. Revise os rascunhos salvos na caixa de entrada antes de enviar; o comportamento de rascunho primeiro depende de você seguir a sua instrução. Cada execução também tem um limite de créditos; uma execução que o atinge é interrompida com o status **Parcial**, então mantenha a lista curta. O Starter inclui [[commercial.entitlement.starter.includedRoutinesPerUser]] rotina por usuário e o Pro inclui [[commercial.entitlement.pro.includedRoutinesPerUser]].
 
 <AcquisitionCallout title="Quando o Customermates é a escolha errada" variant="boundary">
   O Customermates não tem banco de dados de investidores, análises de deck, cap table nem data room. Não tem sequências de e-mail nem envio em massa, telefonia nem app nativo para celular, e o plano gratuito hospedado para em [[commercial.limit.free.maxMembers]] pessoa. Se você vende por telefone, olhe o Close. Se precisa de sequências, o Pipedrive Growth e o folk Premium as incluem, e o LeadBooster do Pipedrive no Premium e no Ultimate inclui formulários web.
@@ -158,7 +158,7 @@ Mantenha a última frase como instrução, não como uma trava técnica de aprov
 | Cinco pessoas, CRM e MCP sem caixa de entrada | Starter | [[commercial.price.starter.monthly.seats.5]] | [[commercial.price.starter.monthly.seats.5.months.12]] |
 | Cinco pessoas com caixa de entrada | Pro | [[commercial.price.pro.monthly.seats.5]] | [[commercial.price.pro.monthly.seats.5.months.12]] |
 
-Todo plano pago inclui créditos de IA hospedados mensais por usuário ativo; veja os [preços](/pricing). O seu primeiro espaço de trabalho começa com o Pro grátis por [[commercial.trial.days]] dias, sem cartão de crédito, então [comece o seu teste de [[commercial.trial.days]] dias](/auth/signup?job=followup) com um canal e as suas próximas cinco conversas. Se você prefere rodar o software por conta própria, a edição Community pode ser [hospedada por você](/features/self-hosted) com Docker Compose e PostgreSQL e mantém REST, webhooks e MCP. Hospedado por conta própria, não há caixa de entrada, Mate nem créditos hospedados, então os passos da caixa de entrada acima exigem o Customermates Cloud.
+Todo plano pago inclui créditos de IA hospedados mensais por usuário ativo; veja os [preços](/pricing). O seu primeiro espaço de trabalho começa com o Pro grátis por [[commercial.trial.days]] dias, sem cartão de crédito, então [comece o seu teste de [[commercial.trial.days]] dias](/auth/signup?job=followup) com um canal e as suas próximas cinco conversas. Se você prefere rodar o software por conta própria, a edição Community pode ser [hospedada por você](/features/self-hosted) com Docker Compose e PostgreSQL e mantém REST, webhooks e MCP. Na hospedagem própria, não há caixa de entrada, Mate nem créditos hospedados, então os passos da caixa de entrada acima exigem o Customermates Cloud.
 
 Para uma checagem de GDPR: na nuvem, o banco de dados de produção principal está configurado na região AWS de Frankfurt. É uma configuração escolhida, não uma garantia contratual de residência dos dados. Os [suboperadores](/subprocessors), incluindo provedores dos EUA, estão listados publicamente, e há um [acordo de processamento de dados](/dpa) disponível.
 

@@ -36,7 +36,7 @@ sections:
         description: "O texto recuperado ainda precisa ser conferido. Um resultado com aparência relevante não prova que ele responde à pergunta."
 
 hero:
-  title: "Escreva suas regras de follow-up na base de conhecimento. O Mate e o seu agente de IA as usam."
+  title: "Escreva suas regras de follow-up uma vez na base de conhecimento. O Mate e o seu agente de IA as usam."
   description: "Mantenha seu playbook de vendas, seu tom de voz e suas regras de follow-up na Base de conhecimento, ao lado dos registros de clientes. O Mate e os clientes MCP conectados leem as mesmas páginas antes de redigir uma resposta ou sugerir o próximo passo."
   buttonLeftText: "Comece seu teste de [[commercial.trial.days]] dias"
   buttonLeftHref: /auth/signup?job=followup
@@ -54,7 +54,7 @@ cta:
   hint: "✓ Sem cartão de crédito ✓ Primeiros [[commercial.trial.days]] dias grátis"
 ---
 
-Uma base de conhecimento com IA dá a pessoas e agentes uma fonte mantida de fatos e procedimentos da empresa. No Customermates, essas páginas ficam no espaço de trabalho do cliente, de modo que uma pessoa, o Mate ou um cliente MCP externo possam consultar a orientação ao lado do registro do cliente antes de preparar o trabalho.
+Uma base de conhecimento com IA dá a pessoas e agentes uma fonte sempre atualizada de fatos e procedimentos da empresa. No Customermates, essas páginas ficam no espaço de trabalho do cliente, de modo que uma pessoa, o Mate ou um cliente MCP externo possam consultar a orientação ao lado do registro do cliente antes de preparar o trabalho.
 
 **Para o follow-up.** As páginas que mais importam dizem quando uma conversa precisa de resposta, em quanto tempo você responde, como se despede e o que nunca promete por mensagem. Na configuração “Acompanhar conversas com clientes”, o Customermates escreve as páginas Playbook de vendas, Tom de voz e Regras de follow-up a partir de um playbook pronto. O Mate as lê antes de redigir uma resposta ou sugerir um próximo passo, e você as edita como qualquer outra página.
 
@@ -111,11 +111,11 @@ A [documentação da Base de conhecimento](/docs/mcp#shared-workspace-wiki) desc
 
 ## Como pessoas, o Mate e clientes MCP usam a mesma fonte?
 
-Uma pessoa abre a Base de conhecimento do espaço de trabalho. O Mate pode consultar o conhecimento da empresa como parte do trabalho compatível no Customermates Cloud. Um cliente externo se conecta por [MCP e pela API](/features/api), lê o contexto do espaço de trabalho, pesquisa na Base de conhecimento e busca a página ou a seção relevante.
+Uma pessoa abre a Base de conhecimento do espaço de trabalho. O Mate pode consultar o conhecimento da empresa nas tarefas que oferecem suporte a isso no Customermates Cloud. Um cliente externo se conecta por [MCP e pela API](/features/api), lê o contexto do espaço de trabalho, pesquisa na Base de conhecimento e busca a página ou a seção relevante.
 
 A fonte deve ajudar a concluir uma tarefa concreta. Para uma transferência, leia o registro do cliente e o procedimento de transferência, prepare uma tarefa interna, atribua o responsável, vincule-a ao cliente e leia-a de volta. Criar uma tarefa não envia uma mensagem ao cliente nem estabelece um novo compromisso comercial.
 
-A [visão geral das integrações](/features/integrations) separa os clientes externos, a REST, os webhooks e as demais opções de conexão. Guardar o conhecimento da empresa aqui não implica nenhuma sincronização local de Markdown nem conector de unidade compartilhada.
+A [visão geral das integrações](/features/integrations) separa os clientes externos, a API REST, os webhooks e as demais opções de conexão. Guardar o conhecimento da empresa aqui não implica nenhuma sincronização local de Markdown nem conector de unidade compartilhada.
 
 ## O que o nosso exemplo de quatro páginas demonstrou de fato?
 
@@ -137,7 +137,7 @@ Os direitos de leitura e de gestão da Base de conhecimento pertencem às funç�
 
 Os clientes MCP externos agem com as permissões do usuário conectado. As instruções de confirmação do servidor orientam o cliente; elas não criam uma barreira de aprovação imposta pelo servidor para uma chamada de ferramenta que, de resto, está autorizada. O Mate tem a própria política de aprovação no Customermates Cloud.
 
-O Mate hospedado depende do plano de nuvem elegível, do uso disponível e dos controles globais. Os clientes externos usam o próprio provedor de modelo, mas a busca semântica ainda pode contar para o uso do Mate. A hospedagem própria oferece o núcleo Starter e o MCP para clientes externos, com recuperação por palavra-chave e texto completo; não inclui o Mate hospedado nem a busca semântica de IA hospedada por conta própria. Veja [hospedagem própria](/features/self-hosted) e a [documentação do Mate](/docs/app-assistant).
+O Mate hospedado depende do plano de nuvem elegível, do uso disponível e dos controles globais. Os clientes externos usam o próprio provedor de modelo, mas a busca semântica ainda pode contar para o uso do Mate. A hospedagem própria oferece o núcleo Starter e o MCP para clientes externos, com recuperação por palavra-chave e texto completo; não inclui o Mate hospedado nem busca semântica de IA na sua própria instalação. Veja [hospedagem própria](/features/self-hosted) e a [documentação do Mate](/docs/app-assistant).
 
 Arquivos anexados que contêm texto podem fornecer material de busca adicional, onde houver suporte. Documentos digitalizados e imagens não são lidos por OCR. Isso não é uma promessa de indexar toda unidade compartilhada, todo tipo de arquivo ou todo sistema externo.
 
@@ -175,7 +175,7 @@ Sim, os clientes MCP compatíveis podem pesquisar e buscar a Base de conheciment
 Não. A busca pode devolver um resultado relacionado ou com a grafia corrigida que não responde à pergunta. Confira a fonte real e deixe sem resposta os fatos que não têm apoio.
 </FaqItem>
 <FaqItem question="A busca semântica de IA está incluída quando eu hospedo por conta própria?">
-Não. A hospedagem própria oferece o núcleo Starter com recuperação por palavra-chave e texto completo e com clientes MCP externos, sem o Mate hospedado nem a busca semântica de IA hospedada por conta própria.
+Não. A hospedagem própria oferece o núcleo Starter com recuperação por palavra-chave e texto completo e com clientes MCP externos, sem o Mate hospedado nem busca semântica de IA na sua própria instalação.
 </FaqItem>
 <FaqItem question="Posso restringir uma página da Base de conhecimento a um grupo menor?">
 Não há controles de acesso por página. Use as permissões de função do espaço de trabalho e mantenha todo o conteúdo legível da Base de conhecimento adequado a esse público.

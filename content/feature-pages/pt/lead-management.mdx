@@ -17,12 +17,12 @@ sections:
   steps:
     items:
       - title: "Dê aos leads o nome de leads"
-        description: "No Modelo de dados, abra Contatos e renomeie para Leads em Geral, se a sua equipe fala assim. A mudança vale para o espaço de trabalho inteiro."
+        description: "No Modelo de dados, abra Contatos e renomeie para Leads na seção Geral, se a sua equipe fala assim. A mudança vale para o espaço de trabalho inteiro."
       - title: "Adicione dois campos aos contatos"
         description: "Origem (Escolha única: Indicação, Site, LinkedIn, Evento, Parceiro) e Aderência (Escolha única: Forte, Incerta, Fraca). Mantenha poucas opções, para que os filtros continuem úteis."
       - title: "Salve duas visualizações"
         description: "“Novos e sem responsável”: Pipeline de vendas é Novo e Atribuído a está vazio. “Meus leads em aberto”: Atribuído a é você e Pipeline de vendas é Contato, Qualificado ou Em andamento, ordenado por Atualizado em, do mais antigo para o mais recente."
-      - title: "Trabalhe o quadro"
+      - title: "Trabalhe no quadro"
         description: "Mude “Meus leads em aberto” para o quadro, agrupado por Pipeline de vendas, e arraste um cartão quando a conversa avançar."
       - title: "Abra um negócio quando ficar sério"
         description: "Quando um lead pedir uma proposta, crie um negócio, vincule o contato e a organização dele e adicione um item para cada serviço que você venderia. O valor do negócio é a soma dos itens, cada um sendo serviço vezes quantidade."
@@ -31,7 +31,7 @@ sections:
     capture: homepage-pipeline
     items:
       - title: "Todos os planos"
-        description: "Contatos com um campo de etapa já pronto, campos personalizados para origem e aderência, visualizações salvas que você pode compartilhar, em tabela ou quadro, importação do Excel, REST e MCP, mais webhooks nos planos pagos. Hospedado por conta própria incluído."
+        description: "Contatos com um campo de etapa já pronto, campos personalizados para origem e aderência, visualizações salvas que você pode compartilhar, em tabela ou quadro, importação do Excel, REST e MCP, mais webhooks nos planos pagos. Hospedagem própria incluída."
       - title: "Pro e superiores"
         description: "Conversas de e-mail, LinkedIn, WhatsApp, Instagram e Telegram no lead. Só no Customermates Cloud."
       - title: "Não incluído"
@@ -131,7 +131,7 @@ Compartilhe “Novos e sem responsável” com a equipe toda ou com funções se
 
 Um lead e o negócio dele são registros separados. Não há botão de converter: o contato continua na lista, com todo o histórico, e o negócio carrega o dinheiro.
 
-Dê um peso a cada etapa do negócio, por exemplo 10, 20, 40, 60 e 80 por cento para Prospecção até Negociação, 100 para Ganho e 0 para Perdido. Com eles, cada negócio ganha um valor ponderado, e um gráfico do painel que soma **Valor** ou **Valor ponderado** por etapa mostra o pipeline. Esses são pesos fixos de etapa que você define, não uma previsão.
+Dê um peso a cada etapa do negócio, por exemplo 10, 20, 40, 60 e 80 por cento da Prospecção à Negociação, 100 para Ganho e 0 para Perdido. Com eles, cada negócio ganha um valor ponderado, e um gráfico do painel que soma **Valor** ou **Valor ponderado** por etapa mostra o pipeline. Esses são pesos fixos de etapa que você define, não uma previsão.
 
 No painel, um widget de gráfico sobre contatos agrupados por **Origem** mostra quantos leads cada canal trouxe. O mesmo gráfico sobre negócios, com um campo Origem nos negócios e somando **Valor**, mostra quais canais trazem dinheiro. Um gráfico de **Funil** mostra os registros atuais por etapa, o funil de leads, com a conversão de uma etapa para a seguinte; a conversão ao longo do tempo não é acompanhada, então exporte a lista para o Excel se quiser isso.
 
@@ -147,7 +147,7 @@ Uma [rotina](/docs/app-routines) executa sozinha uma instrução salva. Defina o
 Um novo lead acabou de ser criado. Leia o contato e qualquer conversa vinculada. Se Origem estiver vazia e a conversa mostrar de onde a pessoa veio, defina Origem. Defina Aderência como Incerta se estiver vazia. Prepare uma resposta na conversa, mas não a envie. Não altere Atribuído a.
 ```
 
-A rotina roda como o seu dono e vê o que essa pessoa vê. O Mate envia mensagens sem pedir aprovação quando uma instrução manda, então uma rotina que deve apenas preparar rascunhos precisa dizer isso, como esta diz. O Starter inclui [[commercial.entitlement.starter.includedRoutinesPerUser]] rotina por usuário, o Pro [[commercial.entitlement.pro.includedRoutinesPerUser]].
+A rotina é executada com a conta de quem a criou e vê o que essa pessoa vê. O Mate envia mensagens sem pedir aprovação quando uma instrução manda, então uma rotina que deve apenas preparar rascunhos precisa dizer isso, como esta diz. O Starter inclui [[commercial.entitlement.starter.includedRoutinesPerUser]] rotina por usuário, o Pro [[commercial.entitlement.pro.includedRoutinesPerUser]].
 
 Na hospedagem própria, não há Mate. O seu próprio cliente de IA faz a mesma leitura e escrita por meio do MCP, com o custo cobrado pelo seu provedor de IA.
 
@@ -171,7 +171,7 @@ O Customermates publica esta página. Os detalhes dos fornecedores foram verific
 | Leads não qualificados mantidos separados dos negócios, com uma etapa de conversão | Leads Inbox do Pipedrive |
 | Um começo gratuito para até 3 usuários, com formulários web | Edição gratuita do Zoho CRM, com até 5.000 registros |
 | Uma agência de geração de leads que entrega leads aos seus clientes | noCRM, que transfere leads qualificados para os pipelines dos clientes |
-| Uma equipe pequena cujos leads chegam como conversas e que quer IA e código-fonte disponível | Customermates |
+| Uma equipe pequena cujos leads chegam como conversas e que quer IA e um CRM de código aberto que possa hospedar por conta própria | Customermates |
 
 ## Quanto custa
 

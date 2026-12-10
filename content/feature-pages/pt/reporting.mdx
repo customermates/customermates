@@ -26,7 +26,7 @@ sections:
       - title: "Adicione mais três"
         description: "O valor dos negócios ganhos por Origem do lead, o valor dos negócios ganhos por organização e a contagem de negócios perdidos por Motivo da perda. Arraste e redimensione os widgets; o layout é salvo para você."
       - title: "Compartilhe o dashboard com a equipe"
-        description: "Coloque os gráficos em uma visualização de painel com nome, como \"Pipeline semanal\" (Nova visualização, acima dos widgets), depois escolha Compartilhar… no menu dela. Todos no espaço de trabalho, ou os papéis que você escolher, veem os mesmos gráficos, somente para leitura, e cada número é calculado com o acesso de cada pessoa."
+        description: "Coloque os gráficos em uma visualização de painel com nome, como \"Pipeline semanal\" (Nova visualização, acima dos widgets), depois escolha Compartilhar… no menu dela. Todos no espaço de trabalho, ou as funções que você escolher, veem os mesmos gráficos, somente para leitura, e cada número é calculado com o acesso de cada pessoa."
   highlights:
     title: "Resumo"
     capture: homepage-dashboard
@@ -96,7 +96,7 @@ Ao colocar esses gráficos em uma visualização de painel com nome e compartilh
 - **Parta das perguntas, não do visual.** Anote as cinco decisões que o dashboard deve apoiar. Um modelo bonito sem essas respostas não ajuda ninguém.
 - **Use dados que se atualizam sozinhos.** Um dashboard alimentado pelos próprios registros do CRM está sempre atual; um alimentado por planilha envelhece.
 - **Confira o que cada plano inclui e quem pode editar.** Aqui, um painel compartilhado é somente leitura para os colegas, e só o dono altera os widgets.
-- **Veja o que ele não faz.** Previsão preditiva, metas, conversão ao longo do tempo e alertas por e-mail ficam de fora; se são indispensáveis, a tabela de limites mais abaixo aponta ferramentas que os têm.
+- **Veja o que ele não faz.** Previsão preditiva, metas, conversão ao longo do tempo e e-mails de relatório agendados ficam de fora; se são indispensáveis, a tabela de limites mais abaixo aponta ferramentas que os têm.
 - **Cuidado com modelos de interface.** Muitos “modelos de dashboard de CRM” que aparecem em buscas são desenhos de tela para quem desenvolve um CRM, não relatórios com os seus dados.
 
 ## O que um widget de gráfico pode calcular
@@ -111,7 +111,7 @@ Os **Filtros** restringem o que um gráfico conta, usando qualquer campo, inclus
 
 Os **estilos de gráfico** são Número, Gráfico de barras, Barras horizontais, Área ao longo do tempo, Tabela de ranking, Rosca, Funil e Radar. Uma pré-visualização ao vivo mostra o resultado antes de salvar.
 
-O segundo tipo de widget, a **Linha do tempo de atividades**, é um feed com o mais recente primeiro das mudanças nos registros e, no Pro e acima, também de mensagens e eventos de calendário das contas conectadas. Você o filtra por categoria, conta ou registros relacionados, por exemplo "tudo o que aconteceu nos negócios dos meus três maiores clientes".
+O segundo tipo de widget, a **Linha do tempo de atividades**, é um feed das mudanças nos registros, do mais recente para o mais antigo, e, no Pro e acima, também das mensagens e dos eventos de calendário das contas conectadas. Você o filtra por categoria, conta ou registros relacionados, por exemplo "tudo o que aconteceu nos negócios dos meus três maiores clientes".
 
 ## Relatórios de CRM que uma equipe pequena usa, e como montar cada um
 
@@ -140,7 +140,7 @@ Uma terceira é sobre follow-up: **O que vence a seguir?** Adicione um widget **
 | Starter | Widgets de gráfico, linha do tempo de atividades das mudanças nos registros, pipeline ponderado, listas agrupadas, exportação XLSX, REST, MCP | [[commercial.price.starter.monthly]] por usuário por mês |
 | Pro | Starter mais mensagens e eventos de calendário na linha do tempo de atividades, pela caixa de entrada unificada | [[commercial.price.pro.monthly]] por usuário por mês |
 | Business | Pro mais uma linha do tempo de toda a equipe em todos os canais | [[commercial.price.business.monthly]] por usuário por mês |
-| Hospedado por conta própria | Gráficos, pipeline ponderado, exportação, REST e MCP no seu próprio servidor; sem caixa de entrada, Mate nem rotinas | Sem taxa de licença |
+| Hospedagem própria | Gráficos, pipeline ponderado, exportação, REST e MCP no seu próprio servidor; sem caixa de entrada, Mate nem rotinas | Sem taxa de licença |
 
 O Mate usa créditos de IA hospedada, incluídos por usuário ativo e por mês em todos os planos pagos do Cloud; a [página de preços](/pricing) lista os valores. Uma equipe de três pessoas no Starter paga [[commercial.price.starter.monthly.seats.3]] por mês, e uma equipe de cinco pessoas no Pro paga [[commercial.price.pro.monthly.seats.5]]. Não há complemento de relatórios nem cobrança por relatório.
 
@@ -152,7 +152,7 @@ O Customermates publica esta página. Os detalhes dos fornecedores foram verific
 |---|---|---|
 | Previsão de receita além dos pesos das etapas | Não disponível. O pipeline ponderado multiplica o valor de cada negócio pela probabilidade que você definiu para a etapa dele, nada mais. | O [HubSpot Sales Hub](https://www.hubspot.com/pricing/sales) Professional e Enterprise incluem previsão; o [Pipedrive](https://www.pipedrive.com/en/features/insights-and-reports) oferece uma visualização de previsão |
 | Um construtor de relatórios personalizados com taxas de conversão, metas e muitos tipos de relatório | Não disponível. Os gráficos contam e agregam; um gráfico de Funil mostra a conversão etapa a etapa dos registros atuais, mas não há metas nem conversão ao longo do tempo. | HubSpot Sales Hub Professional (relatórios personalizados); Pipedrive Insights (relatórios personalizados, painéis e metas) |
-| O seu próprio BI sobre os dados brutos | Sem conector embutido para uma ferramenta de BI | Hospedado por conta própria: os seus dados ficam no seu próprio PostgreSQL, que o [Metabase](https://www.metabase.com/docs/latest/databases/connecting) suporta; a edição de código aberto dele é gratuita e hospedada por conta própria. Use um usuário de banco de dados somente leitura e espere ajustar as consultas depois de uma atualização, porque as tabelas são o esquema interno do produto. |
+| O seu próprio BI sobre os dados brutos | Sem conector embutido para uma ferramenta de BI | Na hospedagem própria: os seus dados ficam no seu próprio PostgreSQL, que o [Metabase](https://www.metabase.com/docs/latest/databases/connecting) suporta; a edição Open Source dele é gratuita e você mesmo a hospeda. Use um usuário de banco de dados somente leitura e espere ajustar as consultas depois de uma atualização, porque as tabelas são o esquema interno do produto. |
 | Um painel que a equipe toda edita | Não disponível. Um painel compartilhado é somente leitura para os colegas: só o dono altera os widgets, e **Duplicar como nova visualização** dá a cada pessoa uma cópia editável. | |
 | E-mails de relatório agendados | Não embutido | Uma rotina no Customermates Cloud, ou o n8n, ambos descritos abaixo |
 
@@ -160,7 +160,7 @@ Numa análise pontual, exporte a lista como uma pasta de trabalho do Excel pelo 
 
 ## Como os relatórios se conectam ao Mate, ao MCP e à API
 
-**Mate (Customermates Cloud).** O Mate tem uma ferramenta de análise somente leitura para perguntas que exigem aritmética em muitos registros: uma mediana, um ranking, uma taxa de ganho ou um cruzamento entre negócios e organizações. Ele lê os registros que o seu papel pode ver, calcula em uma sandbox isolada e não altera nada. Cada pergunta usa créditos de IA hospedada. Um exemplo:
+**Mate (Customermates Cloud).** O Mate tem uma ferramenta de análise somente leitura para perguntas que exigem aritmética em muitos registros: uma mediana, um ranking, uma taxa de ganho ou um cruzamento entre negócios e organizações. Ele lê os registros que a sua função pode ver, calcula em uma sandbox isolada e não altera nada. Cada pergunta usa créditos de IA hospedada. Um exemplo:
 
 ```text
 Para os negócios que chegaram a Ganho ou Perdido desde 1º de julho: qual é a taxa de ganho por origem do lead, qual é o valor mediano dos negócios ganhos e quais três organizações trouxeram mais valor ganho?
@@ -168,7 +168,7 @@ Para os negócios que chegaram a Ganho ou Perdido desde 1º de julho: qual é a 
 
 A resposta é uma mensagem de chat, não um gráfico salvo. O Mate também pode criar ou alterar widgets de painel para você a partir de uma descrição.
 
-**Rotinas (Customermates Cloud).** Uma rotina executa uma instrução salva em um horário, como "Toda segunda-feira às 8h, resuma o pipeline em aberto por etapa e liste os negócios não atualizados há 30 dias." Ela roda como você, o dono, com o seu acesso e os seus créditos, e o resumo da execução fica nela. No Pro e acima, ela também pode enviar esse resumo por e-mail a partir da sua caixa de correio conectada; o Mate envia sem perguntar de novo, então diga "rascunho" na instrução se quiser lê-lo antes. Veja a [automação de fluxos de trabalho](/features/workflow-automation) para gatilhos e limites.
+**Rotinas (Customermates Cloud).** Uma rotina executa uma instrução salva em um horário, como "Toda segunda-feira às 8h, resuma o pipeline em aberto por etapa e liste os negócios não atualizados há 30 dias." Ela é executada com a sua conta, já que você é o dono, com o seu acesso e os seus créditos, e o resumo da execução fica nela. No Pro e acima, ela também pode enviar esse resumo por e-mail a partir da sua caixa de correio conectada; o Mate envia sem perguntar de novo, então diga "rascunho" na instrução se quiser lê-lo antes. Veja a [automação de fluxos de trabalho](/features/workflow-automation) para gatilhos e limites.
 
 **O seu próprio cliente de IA pelo MCP.** O Claude, o ChatGPT e outros clientes MCP usam [[derived.mcp.tools.total]] ferramentas em todos os planos e na hospedagem própria. Com `query_crm_measure`, um cliente calcula totais em todos os registros correspondentes, então "qual é o nosso pipeline ponderado das organizações na Baviera?" tem uma resposta exata. A [documentação do MCP](/docs/mcp) traz a configuração.
 
@@ -190,7 +190,7 @@ Você monta o seu em minutos a partir dos seus registros: a tabela de receitas e
 </FaqItem>
 
 <FaqItem question="O dashboard envia alertas?">
-Não. O Customermates não envia notificações. O widget **Próximos** mostra no painel o que vence e o que está atrasado, e, se você precisa de um aviso ativo, uma rotina no Customermates Cloud ou o n8n pode ler os dados e enviar o resumo.
+Não. O painel em si não envia alertas. O widget **Próximos** mostra no painel o que vence e o que está atrasado, e, se você precisa de um aviso ativo, uma automação pode lembrar você antes de uma data, e uma rotina no Customermates Cloud ou o n8n pode ler os dados e enviar o resumo.
 </FaqItem>
 
 <FaqItem question="Quais são os relatórios típicos de um CRM?">
@@ -202,7 +202,7 @@ Não no sentido preditivo. Ele calcula um pipeline ponderado: o valor de cada ne
 </FaqItem>
 
 <FaqItem question="Minha equipe pode compartilhar um mesmo painel?">
-Sim. Em uma visualização de painel com nome que você possui, escolha **Compartilhar…** e selecione todos do espaço de trabalho ou papéis específicos. Os colegas veem os mesmos widgets e o mesmo layout, somente para leitura, e cada número é calculado com o acesso de cada pessoa, então duas pessoas podem ver números diferentes no mesmo gráfico. Só você altera os widgets; **Duplicar como nova visualização** dá a um colega uma cópia editável. O painel principal não pode ser compartilhado, então coloque os gráficos em uma visualização com nome. Um único gráfico também pode ser enviado com **Compartilhar como modelo**. Para pessoas de fora do espaço de trabalho, uma visualização de painel pode ser publicada por link público, somente leitura e sem login, se o seu papel puder publicar e o espaço de trabalho permitir.
+Sim. Em uma visualização de painel com nome que você possui, escolha **Compartilhar…** e selecione todos do espaço de trabalho ou funções específicas. Os colegas veem os mesmos widgets e o mesmo layout, somente para leitura, e cada número é calculado com o acesso de cada pessoa, então duas pessoas podem ver números diferentes no mesmo gráfico. Só você altera os widgets; **Duplicar como nova visualização** dá a um colega uma cópia editável. O painel principal não pode ser compartilhado, então coloque os gráficos em uma visualização com nome. Um único gráfico também pode ser enviado com **Compartilhar como modelo**. Para pessoas de fora do espaço de trabalho, uma visualização de painel pode ser publicada por link público, somente leitura e sem login, se a sua função puder publicar e o espaço de trabalho permitir links públicos.
 </FaqItem>
 
 <FaqItem question="Posso exportar os relatórios do CRM para o Excel?">
