@@ -1,5 +1,5 @@
 import { AUTOMATION_TOOL_GUIDANCE } from "./tool-guidance/automation";
-import { MESSAGING_TOOL_GUIDANCE } from "./tool-guidance/messaging";
+import { DIRECTORY_MESSAGING_TOOL_GUIDANCE, MESSAGING_TOOL_GUIDANCE } from "./tool-guidance/messaging";
 import { RECORD_DATA_TOOL_GUIDANCE } from "./tool-guidance/record-data";
 import { RECORDS_TOOL_GUIDANCE } from "./tool-guidance/records";
 import { SOCIAL_TOOL_GUIDANCE } from "./tool-guidance/social";
@@ -14,9 +14,15 @@ export const TOOL_GUIDANCE: Readonly<Record<string, string>> = {
   ...WORKSPACE_TOOL_GUIDANCE,
 };
 
-export function buildToolGuidance(toolNames: Iterable<string>): string {
-  const lines = [...new Set(toolNames)]
-    .filter((name) => TOOL_GUIDANCE[name])
-    .map((name) => `${name}: ${TOOL_GUIDANCE[name]}`);
+export const DIRECTORY_TOOL_GUIDANCE: Readonly<Record<string, string>> = {
+  ...TOOL_GUIDANCE,
+  ...DIRECTORY_MESSAGING_TOOL_GUIDANCE,
+};
+
+export function buildToolGuidance(
+  toolNames: Iterable<string>,
+  guidance: Readonly<Record<string, string>> = TOOL_GUIDANCE,
+): string {
+  const lines = [...new Set(toolNames)].filter((name) => guidance[name]).map((name) => `${name}: ${guidance[name]}`);
   return lines.length ? `Tool guidance.\n${lines.join("\n")}` : "";
 }

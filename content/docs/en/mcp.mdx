@@ -36,6 +36,16 @@ The endpoint and API keys are available on every plan and on self-hosted instanc
 
 Directories can discover the server without a CRM connection at `<BASE_URL>/.well-known/mcp/server-card.json`. This public, generated file contains the server identity, authentication requirements, tool definitions and prompt metadata. It contains no workspace records, credentials or tool results. Tools still require the authentication and permissions described above. A directory listing does not grant access to your CRM. Maintainers regenerate the file with `yarn mcp:generate-card` after changing tool definitions; development, builds and CI regenerate it automatically.
 
+## Directory edition [#directory-edition]
+
+A second endpoint, `<BASE_URL>/api/v1/mcp/directory`, serves a narrower edition of the same server for connector directories such as Claude's. It signs in the same way (OAuth or API key, with the same permissions), and its OAuth metadata is served at `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. It differs from the main endpoint in three ways:
+
+- **No chat or social tools.** `send_chat_message`, the social post and connection tools and the LinkedIn Sales Navigator tools are not listed, and `connect_messaging_account` connects only Gmail (`google`), Outlook and IMAP accounts.
+- **Email only to people the workspace knows.** `send_email` sends only to addresses that are contact details on a CRM record the user can read, or participants of the replied thread, with at most 10 recipients across To, Cc and Bcc. Any other email is refused before it is sent; save it as a draft with `save_message_draft` and send it from the inbox.
+- **Preview first for four actions.** Creating a webhook or changing its URL (`manage_webhooks`), publishing a view publicly (`manage_data_views` publish with `public: true`) and disconnecting an account (`manage_connected_accounts` disconnect) first return a preview and a `confirmationToken` and change nothing. The identical call with that token carries the action out. The token is bound to the user, the workspace and the exact arguments and expires after 15 minutes. The action therefore takes two tool calls, so a client that asks before each tool call asks twice, with the preview in between; the server itself asks no one.
+
+Everything else works as on the main endpoint, and the main endpoint, the in-app assistant and existing connectors are unchanged. The edition's public card is at `<BASE_URL>/.well-known/mcp/directory/server-card.json`. The edition runs on Customermates Cloud only; a self-hosted instance answers `404` at its address.
+
 ## Connect a client
 
 To connect a client with an API key, start at [API keys & connectors](app:settings/api-keys). OAuth clients can use the guides below without creating a key.

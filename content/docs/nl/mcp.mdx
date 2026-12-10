@@ -36,6 +36,16 @@ Het endpoint en API-sleutels zijn beschikbaar in elk abonnement en op zelf gehos
 
 Directory's kunnen de server zonder CRM-koppeling vinden op `<BASE_URL>/.well-known/mcp/server-card.json`. Dit openbare, gegenereerde bestand bevat de identiteit van de server, de authenticatievereisten, de tooldefinities en de metadata van prompts. Het bevat geen records van werkruimtes, geen inloggegevens en geen toolresultaten. Tools vragen nog steeds de hierboven beschreven authenticatie en rechten. Een vermelding in een directory geeft geen toegang tot je CRM. Beheerders genereren het bestand opnieuw met `yarn mcp:generate-card` na wijzigingen in tooldefinities; ontwikkeling, builds en CI genereren het automatisch opnieuw.
 
+## Directory-editie [#directory-edition]
+
+Een tweede endpoint, `<BASE_URL>/api/v1/mcp/directory`, biedt een smallere editie van dezelfde server voor connectordirectory's zoals die van Claude. Inloggen werkt hetzelfde (OAuth of API-sleutel, met dezelfde rechten), en de OAuth-metadata staan op `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Ze verschilt op drie punten van het hoofdendpoint:
+
+- **Geen chat- of socialmediatools.** `send_chat_message`, de tools voor socialmediaberichten en connectieverzoeken en de LinkedIn Sales Navigator-tools staan er niet in, en `connect_messaging_account` koppelt alleen Gmail- (`google`), Outlook- en IMAP-accounts.
+- **E-mail alleen aan mensen die de werkruimte kent.** `send_email` verstuurt alleen naar adressen die als contactgegevens op een CRM-record staan dat de gebruiker mag lezen, of naar deelnemers van de thread waarop wordt gereageerd, met hoogstens 10 ontvangers in Aan, Cc en Bcc samen. Elke andere e-mail wordt vóór verzending geweigerd; sla hem met `save_message_draft` op als concept en verstuur hem vanuit de inbox.
+- **Eerst een voorbeeld bij vier acties.** Een webhook aanmaken of de URL ervan wijzigen (`manage_webhooks`), een weergave openbaar publiceren (`manage_data_views` publish met `public: true`) en een account ontkoppelen (`manage_connected_accounts` disconnect) geven eerst een voorbeeld en een `confirmationToken` terug en veranderen niets. Pas dezelfde aanroep met dat token voert de actie uit. Het token hoort bij dezelfde gebruiker, dezelfde werkruimte en precies dezelfde argumenten en verloopt na 15 minuten. De actie kost dus twee toolaanroepen: een client die vóór elke toolaanroep om toestemming vraagt, vraagt het twee keer, met het voorbeeld ertussen; de server zelf vraagt niemand iets.
+
+Al het andere werkt zoals op het hoofdendpoint, en het hoofdendpoint, de assistent in de app en bestaande connectors blijven ongewijzigd. De openbare kaart van de editie staat op `<BASE_URL>/.well-known/mcp/directory/server-card.json`. De editie bestaat alleen in Customermates Cloud; een zelfgehoste instantie antwoordt op dat adres met `404`.
+
 ## Een client koppelen [#connect-a-client]
 
 Om een client met een API-sleutel te koppelen, begin je bij [API-sleutels & connectoren](app:settings/api-keys). OAuth-clients kunnen de onderstaande gidsen gebruiken zonder een sleutel aan te maken.

@@ -36,6 +36,16 @@ Der Endpoint und API-Keys stehen in jedem Tarif und auf selbst gehosteten Instan
 
 Verzeichnisse können den Server unter `<BASE_URL>/.well-known/mcp/server-card.json` ohne CRM-Verbindung entdecken. Die öffentlich verfügbare, generierte Datei enthält die Server-Identität, Anforderungen an die Authentifizierung, Tool-Definitionen und Prompt-Metadaten. Sie enthält keine Workspace-Datensätze, Zugangsdaten oder Tool-Ergebnisse. Für die Tools gelten weiterhin die oben beschriebenen Anforderungen an Authentifizierung und Rechte. Ein Verzeichniseintrag gewährt keinen Zugriff auf Ihr CRM. Maintainer generieren die Datei nach Änderungen an Tool-Definitionen mit `yarn mcp:generate-card` neu; Entwicklung, Builds und CI führen das automatisch aus.
 
+## Verzeichnis-Edition [#directory-edition]
+
+Ein zweiter Endpoint, `<BASE_URL>/api/v1/mcp/directory`, liefert eine schmalere Edition desselben Servers für Connector-Verzeichnisse wie das von Claude. Die Anmeldung funktioniert genauso (OAuth oder API-Schlüssel, mit denselben Berechtigungen), die OAuth-Metadaten liegen unter `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Vom Haupt-Endpoint unterscheidet sie sich in drei Punkten:
+
+- **Keine Chat- und Social-Tools.** `send_chat_message`, die Tools für Social-Posts und Kontaktanfragen und die Tools für LinkedIn Sales Navigator sind nicht gelistet, und `connect_messaging_account` verbindet nur Gmail- (`google`), Outlook- und IMAP-Konten.
+- **E-Mail nur an Personen, die der Workspace kennt.** `send_email` sendet nur an Adressen, die als Kontaktdaten auf einem CRM-Datensatz stehen, den der Benutzer lesen darf, oder an Teilnehmer des beantworteten Threads, mit höchstens 10 Empfängern in An, Cc und Bcc zusammen. Jede andere E-Mail wird vor dem Versand abgelehnt; speichere sie mit `save_message_draft` als Entwurf und sende sie aus dem Posteingang.
+- **Erst eine Vorschau bei vier Aktionen.** Einen Webhook anlegen oder seine URL ändern (`manage_webhooks`), eine Ansicht öffentlich veröffentlichen (`manage_data_views` publish mit `public: true`) und ein Konto trennen (`manage_connected_accounts` disconnect) liefern zuerst eine Vorschau und ein `confirmationToken` und ändern nichts. Erst derselbe Aufruf mit diesem Token führt die Aktion aus. Das Token gilt nur für denselben Benutzer, denselben Workspace und genau dieselben Argumente und läuft nach 15 Minuten ab. Die Aktion braucht also zwei Tool-Aufrufe; ein Client, der vor jedem Tool-Aufruf nachfragt, fragt deshalb zweimal, mit der Vorschau dazwischen. Der Server selbst fragt niemanden.
+
+Alles andere funktioniert wie am Haupt-Endpoint, und der Haupt-Endpoint, der Assistent in der App und bestehende Connectoren bleiben unverändert. Die öffentliche Karte der Edition liegt unter `<BASE_URL>/.well-known/mcp/directory/server-card.json`. Die Edition gibt es nur in Customermates Cloud; eine selbst gehostete Instanz antwortet an dieser Adresse mit `404`.
+
 ## Client verbinden [#connect-a-client]
 
 Um einen Client mit API-Key zu verbinden, beginnen Sie bei [API-Schlüssel & Konnektoren](app:settings/api-keys). OAuth-Clients können den Anleitungen unten ohne eigenen Key folgen.

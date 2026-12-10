@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const MCP_ENDPOINT_PATH = "/api/v1/mcp";
 
+export const MCP_DIRECTORY_ENDPOINT_PATH = `${MCP_ENDPOINT_PATH}/directory`;
+
 const MCP_WORKSPACE_PATH_PREFIX = `${MCP_ENDPOINT_PATH}/w/`;
 const PROTECTED_RESOURCE_METADATA_PATH = "/.well-known/oauth-protected-resource";
 
@@ -21,6 +23,14 @@ export function mcpWorkspaceUrl(baseUrl: string, companyId: string): string {
 
 export function mcpProtectedResourceMetadataUrl(baseUrl: string, companyId?: string): string {
   return `${baseUrl}${PROTECTED_RESOURCE_METADATA_PATH}${companyId ? mcpWorkspacePath(companyId) : MCP_ENDPOINT_PATH}`;
+}
+
+export function mcpDirectoryResourceUrl(baseUrl: string): string {
+  return `${baseUrl}${MCP_DIRECTORY_ENDPOINT_PATH}`;
+}
+
+export function mcpDirectoryProtectedResourceMetadataUrl(baseUrl: string): string {
+  return `${baseUrl}${PROTECTED_RESOURCE_METADATA_PATH}${MCP_DIRECTORY_ENDPOINT_PATH}`;
 }
 
 export function mcpWorkspaceIdFromResource(resource: unknown, baseUrl: string): string | null {

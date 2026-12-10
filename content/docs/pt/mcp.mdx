@@ -36,6 +36,16 @@ O endpoint e as chaves de API estão disponíveis em todos os planos e em instâ
 
 Diretórios podem descobrir o servidor sem uma conexão com o CRM em `<BASE_URL>/.well-known/mcp/server-card.json`. Esse arquivo público e gerado contém a identidade do servidor, os requisitos de autenticação, as definições das ferramentas e os metadados dos prompts. Ele não contém registros do espaço de trabalho, credenciais nem resultados de ferramentas. As ferramentas continuam exigindo a autenticação e as permissões descritas acima. Constar em um diretório não dá acesso ao seu CRM. Quem mantém o projeto gera o arquivo de novo com `yarn mcp:generate-card` depois de alterar definições de ferramentas; o desenvolvimento, os builds e a CI o geram automaticamente.
 
+## Edição para diretórios [#directory-edition]
+
+Um segundo endpoint, `<BASE_URL>/api/v1/mcp/directory`, oferece uma edição mais restrita do mesmo servidor para diretórios de conectores como o do Claude. O login funciona da mesma forma (OAuth ou chave de API, com as mesmas permissões), e os metadados OAuth ficam em `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Ela difere do endpoint principal em três pontos:
+
+- **Sem ferramentas de chat ou redes sociais.** `send_chat_message`, as ferramentas de publicações e solicitações de conexão e as do LinkedIn Sales Navigator não aparecem, e `connect_messaging_account` conecta apenas contas Gmail (`google`), Outlook e IMAP.
+- **E-mail só para pessoas que o workspace já conhece.** `send_email` envia apenas para endereços cadastrados como dados de contato em um registro do CRM que o usuário pode ler, ou para participantes da conversa respondida, com no máximo 10 destinatários somando Para, Cc e Cco. Qualquer outro e-mail é recusado antes do envio; salve-o como rascunho com `save_message_draft` e envie-o pela caixa de entrada.
+- **Primeiro uma prévia em quatro ações.** Criar um webhook ou mudar sua URL (`manage_webhooks`), publicar uma visualização publicamente (`manage_data_views` publish com `public: true`) e desconectar uma conta (`manage_connected_accounts` disconnect) retornam primeiro uma prévia e um `confirmationToken` e não mudam nada. A mesma chamada com esse token executa a ação. O token fica vinculado ao usuário, ao workspace e aos argumentos exatos e expira após 15 minutos. A ação exige, portanto, duas chamadas de ferramenta: um cliente que pede confirmação antes de cada chamada pergunta duas vezes, com a prévia no meio; o próprio servidor não pergunta nada a ninguém.
+
+Todo o resto funciona como no endpoint principal, e o endpoint principal, o assistente no app e os conectores existentes não mudam. O cartão público da edição fica em `<BASE_URL>/.well-known/mcp/directory/server-card.json`. A edição existe apenas no Customermates Cloud; uma instância auto-hospedada responde `404` nesse endereço.
+
 ## Conectar um cliente [#connect-a-client]
 
 Para conectar um cliente com uma chave de API, comece em [Chaves de API e conectores](app:settings/api-keys). Clientes OAuth podem usar os guias abaixo sem criar uma chave.
