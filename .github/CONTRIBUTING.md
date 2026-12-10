@@ -89,6 +89,18 @@ The organization pull-request template pre-fills them, so open the pull request 
 
 Because every pull request is squash-merged, avoid updating your branch with a merge commit: the generated `Merge branch main into …` header does not satisfy the convention. Rebase onto `main` instead.
 
+### Releases
+
+The pull-request title decides the release. After each merge to `main`, the **Release** workflow tags the merge commit with the next version and publishes a GitHub release with notes built from the merged titles:
+
+- `fix` and `perf` raise the patch version, `feat` the minor version, and a `!` after the type or scope, or a `BREAKING CHANGE:` line, the major version.
+- No release for the scope `seo`, for `build`, `chore`, `ci`, `docs`, `refactor`, `revert`, `style` or `test`, or for a merge that changes only content pages under `content/`.
+- A `Reported-by: <name or @handle>` line in the pull-request description lists the change under **Security** with that credit.
+
+The version lives only in the `vX.Y.Z` tag; no commit is pushed to `main`. The tag builds the image `ghcr.io/customermates/customermates:X.Y.Z` (also `X.Y`), with the version written into the image's `package.json`. Every merge to `main` still publishes `main` and `latest`, so the merge that a release tags has already moved `latest`.
+
+A security fix is prepared in the private fork of its GitHub security advisory, not in a public branch. It becomes public when it is merged and released, and the advisory is published with that release as its patched version.
+
 ### Automatic Validation
 
 Formatting is checked for you: local commit linting enforces the commit header, and the shared `repository-policy` check re-validates the branch name, every commit header, the pull-request title, and the required description sections on each pull request. A pull request cannot merge until that check and the repository CI both pass.
