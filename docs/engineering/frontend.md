@@ -39,7 +39,7 @@ Marketing pages must not load the CRM runtime (`marketing-client-graph.test.ts`;
 
 ## State and forms
 
-- Stores use explicit `makeObservable`, singleton `RootStore` getters, `useRootStore()` and `observer()` (`IntlStore` and onboarding stores use `makeAutoObservable`; follow the local cluster).
+- Stores use explicit `makeObservable`, singleton `RootStore` getters, `useRootStore()` and `observer()`. A class that extends `BaseStore` or one of its subclasses always uses `makeObservable`, because MobX does not allow `makeAutoObservable` in a subclass. Five plain classes that extend nothing use `makeAutoObservable`: `IntlStore`, `OnboardingWizardStore`, `WorkspaceSetupStore`, `AiConnectionStore` and `AgentContextRegistry`.
 - MobX owns shared and domain data and its request lifecycle; `useState` owns ephemeral interaction; visible page state is derived by a pure selector and stored nowhere.
 - Forms use Zod, `BaseFormStore`, `AppForm` and shared `Form*` primitives. Field ids map to store state; labels resolve from `Common.inputs.<id>`. The server schema is the validation authority and failures use shared error handling, not custom toasts. Client checks (like `ThreadComposeStore.validateEmails`) feed a Zod schema to `z.treeifyError`, never a hand-built tree.
 - Declare every optional key in an empty-form constant, including `id: undefined`. `BaseFormStore.onInitOrRefresh` merges rather than replaces, so an omitted key survives from the previous record and turns a create into a silent overwrite.
