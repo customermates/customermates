@@ -103,6 +103,7 @@ export enum CustomErrorCode {
   tooManyRequests = "tooManyRequests",
   invalidEmail = "invalidEmail",
   invalidJsonBody = "invalidJsonBody",
+  untrustedMarkerInInput = "untrustedMarkerInInput",
   salesNavigatorRequiresLinkedin = "salesNavigatorRequiresLinkedin",
   linkedinInboxUnavailable = "linkedinInboxUnavailable",
   socialActionRequiresSocialAccount = "socialActionRequiresSocialAccount",

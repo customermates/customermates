@@ -13,7 +13,12 @@ import {
 } from "@/core/validation/validation.utils";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
-import { neutraliseForgedMarkers, withoutForgedMarkers } from "./untrusted-markers";
+import {
+  MARKER_IN_INPUT_MESSAGE,
+  markerTokenPath,
+  neutraliseForgedMarkers,
+  withoutForgedMarkers,
+} from "./untrusted-markers";
 
 export const VALIDATION_ERROR_PREFIX = "Validation error:";
 
@@ -45,6 +50,7 @@ export type McpTool = {
   description: string;
   annotations?: Record<string, boolean>;
   scope?: "account";
+  acceptsMarkedRecordText?: true;
   inputSchema: z.ZodType;
   outputSchema?: z.ZodType;
   execute: (...args: never[]) => Promise<McpToolResult> | McpToolResult;
@@ -147,7 +153,19 @@ function conformingStructuredContent(
   return structuredContent;
 }
 
+function markerInputRefusal(tool: McpTool, args: unknown[]): McpToolExecutionResult | null {
+  if (tool.annotations?.readOnlyHint === true || tool.acceptsMarkedRecordText) return null;
+  const path = markerTokenPath(args);
+  if (!path) return null;
+  const { failure } = mcpValidationFailure(
+    createZodError(MARKER_IN_INPUT_MESSAGE, path.slice(1), { error: CustomErrorCode.untrustedMarkerInInput }),
+  );
+  return { ok: false, result: `${VALIDATION_ERROR_PREFIX} ${MARKER_IN_INPUT_MESSAGE}`, failure };
+}
+
 export async function executeMcpTool(tool: McpTool, args: unknown[]): Promise<McpToolExecutionResult> {
+  const refusal = markerInputRefusal(tool, args);
+  if (refusal) return refusal;
   try {
     const raw = await (tool.execute as (...values: unknown[]) => Promise<McpToolResult> | McpToolResult)(...args);
     if (typeof raw === "string") {

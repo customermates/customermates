@@ -30,11 +30,8 @@ import type {
 } from "@/features/data-transfer/record-transfer.schema";
 import type { RecordModel } from "@/features/records/record-model.schema";
 import { recordDto } from "@/features/records/record-dto";
-import {
-  containsUntrustedText,
-  untrustedRecordText,
-  untrustedText,
-} from "@/features/mcp-tools/untrusted-record-content";
+import { untrustedRecordText, untrustedText } from "@/features/mcp-tools/untrusted-record-content";
+import { containsMarkerToken, markerTokenPath } from "@/features/mcp-tools/untrusted-markers";
 import { recordRequestHash } from "@/features/records/record-request-hash";
 import { RecordJournal } from "@/features/records/record-journal";
 import { recordCauseBy } from "@/features/records/record-event-cause";
@@ -63,7 +60,7 @@ function isMarkedPlainText(result: MarkedResult): result is MarkedPlainText {
     "kind" in result.value &&
     result.value.kind === "text" &&
     typeof result.value.value === "string" &&
-    containsUntrustedText(result.value.value)
+    containsMarkerToken(result.value.value)
   );
 }
 
@@ -169,6 +166,8 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
         if (!resolved.ok)
           return fail(CustomErrorCode.recordMarkedTextChanged, ["document", "records", ...resolved.path]);
         const document = { ...input.document, records: resolved.rows, unlinks: input.document.unlinks ?? [] };
+        const leftoverMarker = markerTokenPath({ ...document, untrustedTextHandling: undefined });
+        if (leftoverMarker) return fail(CustomErrorCode.untrustedMarkerInInput, ["document", ...leftoverMarker]);
         if (
           document.records.length > RECORD_IMPORT_LIMIT ||
           document.links.length + document.unlinks.length > RECORD_IMPORT_LINK_LIMIT

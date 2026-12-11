@@ -173848,6 +173848,7 @@
                         "tooManyRequests",
                         "invalidEmail",
                         "invalidJsonBody",
+                        "untrustedMarkerInInput",
                         "salesNavigatorRequiresLinkedin",
                         "linkedinInboxUnavailable",
                         "socialActionRequiresSocialAccount",

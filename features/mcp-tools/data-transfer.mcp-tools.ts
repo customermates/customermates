@@ -53,6 +53,7 @@ export const exportCrmRecordsTool = {
 export const importCrmRecordsTool = {
   name: "import_crm_records",
   title: "Import records",
+  acceptsMarkedRecordText: true as const,
   description:
     "Creates or updates many records of one list in one atomic request, the JSON import of the list page and POST /v1/records/import. " +
     "document has the shape the JSON export returns: format customermates-records, version 1, typeId of a top-level list, the current schemaRevision of the list's record model, records, and optional links and unlinks. " +
