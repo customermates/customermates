@@ -1,3 +1,4 @@
+import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockEnv = vi.hoisted(() => ({
@@ -77,9 +78,9 @@ describe("the address header handed to the sign-in library", () => {
     expect(result.get(CLIENT_ADDRESS_HEADER)).toBe("203.0.113.9");
   });
 
-  it("removes a client-sent value when no address is known", () => {
+  it("removes a client-sent value when no address is known", async () => {
     mockEnv.TRUSTED_PROXY_HOPS = 0;
-    const request = withClientAddress(
+    const request = await withClientAddress(
       new Request("http://localhost/api/auth/sign-in/email", {
         method: "POST",
         body: "{}",
@@ -89,6 +90,44 @@ describe("the address header handed to the sign-in library", () => {
 
     expect(request.headers.has(CLIENT_ADDRESS_HEADER)).toBe(false);
     expect(request.method).toBe("POST");
+  });
+
+  it("copies a request whose class is not this runtime's Request, as a production build hands the route", async () => {
+    const body = JSON.stringify({ email: "ada@example.test", password: "secret-password" });
+    const sourceHeaders = new Map([
+      ["content-type", "application/json"],
+      ["cookie", "app.session_token=abc"],
+      ["x-forwarded-for", "198.51.100.1, 203.0.113.9"],
+    ]);
+    const foreign = {
+      url: "https://crm.example.com/api/auth/sign-in/email",
+      method: "POST",
+      headers: {
+        get: (name: string) => sourceHeaders.get(name.toLowerCase()) ?? null,
+        forEach: (callback: (value: string, name: string) => void) =>
+          sourceHeaders.forEach((value, name) => callback(value, name)),
+      } as unknown as Headers,
+      arrayBuffer: () => Promise.resolve(new TextEncoder().encode(body).buffer),
+    };
+
+    const copy = await withClientAddress(foreign);
+
+    expect(copy).toBeInstanceOf(Request);
+    expect(copy.url).toBe(foreign.url);
+    expect(copy.method).toBe("POST");
+    expect(copy.headers.get("cookie")).toBe("app.session_token=abc");
+    expect(copy.headers.get(CLIENT_ADDRESS_HEADER)).toBe("203.0.113.9");
+    expect(await copy.text()).toBe(body);
+  });
+
+  it("copies a read without a body", async () => {
+    const copy = await withClientAddress(
+      new NextRequest("https://crm.example.com/api/auth/get-session", { headers: { cookie: "app.session_token=abc" } }),
+    );
+
+    expect(copy.method).toBe("GET");
+    expect(copy.body).toBeNull();
+    expect(copy.headers.get("cookie")).toBe("app.session_token=abc");
   });
 });
 

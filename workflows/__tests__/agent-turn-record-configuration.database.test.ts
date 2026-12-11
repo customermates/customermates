@@ -4,6 +4,7 @@ import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 import { randomUUID } from "node:crypto";
 
 import { decode } from "@toon-format/toon";
+import { UNTRUSTED_RECORD_TEXT_HANDLING } from "@/features/mcp-tools/untrusted-record-content";
 import { createTranslator } from "next-intl";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -215,7 +216,8 @@ function resultOf(output: unknown) {
   expect(output).toMatchObject({ ok: true });
   const result = output as { ok: boolean; result: string };
   expect(result.result).not.toContain("[truncated:");
-  return decode(result.result);
+  const handling = `${UNTRUSTED_RECORD_TEXT_HANDLING}\n\n`;
+  return decode(result.result.startsWith(handling) ? result.result.slice(handling.length) : result.result);
 }
 
 function configurationResult(output: unknown) {

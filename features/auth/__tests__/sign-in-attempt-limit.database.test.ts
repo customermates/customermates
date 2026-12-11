@@ -67,8 +67,9 @@ async function signInDirectly(email: string, password: string) {
 
 async function signInOverHttp(email: string, password: string, forwardedFor: string) {
   const { POST } = await import("@/app/api/auth/[...all]/route");
+  const { NextRequest } = await import("next/server");
   return POST(
-    new Request(`${ORIGIN}/api/auth/sign-in/email`, {
+    new NextRequest(`${ORIGIN}/api/auth/sign-in/email`, {
       method: "POST",
       headers: { "content-type": "application/json", origin: ORIGIN, "x-forwarded-for": forwardedFor },
       body: JSON.stringify({ email, password, rememberMe: true }),

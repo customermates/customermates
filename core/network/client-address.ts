@@ -34,14 +34,22 @@ export function authIpAddressOptions(): { ipAddressHeaders: string[]; disableIpT
   };
 }
 
-export function withClientAddressHeader(source: Headers): Headers {
-  const headers = new Headers(source);
+export function withClientAddressHeader(source: Pick<Headers, "get" | "forEach">): Headers {
+  const headers = new Headers();
+  source.forEach((value, name) => headers.append(name, value));
   const address = clientAddress(source);
   headers.delete(CLIENT_ADDRESS_HEADER);
   if (address) headers.set(CLIENT_ADDRESS_HEADER, address);
   return headers;
 }
 
-export function withClientAddress(request: Request): Request {
-  return new Request(request, { headers: withClientAddressHeader(request.headers) });
+type IncomingRequest = Pick<Request, "url" | "method" | "headers" | "arrayBuffer">;
+
+export async function withClientAddress(request: IncomingRequest): Promise<Request> {
+  const hasBody = request.method !== "GET" && request.method !== "HEAD";
+  return new Request(request.url, {
+    method: request.method,
+    headers: withClientAddressHeader(request.headers),
+    body: hasBody ? new Uint8Array(await request.arrayBuffer()) : undefined,
+  });
 }
