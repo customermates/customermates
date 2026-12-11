@@ -5,7 +5,7 @@ Next.js App Router pages and external adapters share interactors. Server pages a
 ## Golden references
 
 - Form: `app/[locale]/(entry)/auth/signin/`.
-- Data list: the record list route `app/[locale]/(protected)/w/[workspace]/records/[typeId]/`: `page.tsx`, `loading.tsx` and, in `components/`, `records-page-view.tsx`, `records-page-skeleton.tsx`, `record-table-columns.tsx` (`useRecordTableColumns`) and `records.store.ts`.
+- Data list: the record list route `app/[locale]/(protected)/w/[workspace]/records/[typeId]/`: `page.tsx` and, in `components/`, `records-route-loading.tsx`, `records-page-view.tsx`, `records-page-skeleton.tsx`, `record-table-columns.tsx` (`useRecordTableColumns`) and `records.store.ts`.
 - Detail page: `app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-detail-page.tsx`.
 
 ## App Router
@@ -55,7 +55,9 @@ Every protected resource follows one chain (`page-state-contract.test.ts`):
 2. The nearest `loading.tsx` composes a server-compatible feature skeleton through `PageState`.
 3. The owning `*PageView` reads the store, calls a pure state resolver and renders one exhaustive switch.
 
-Redirect-only entry pages are the exception: unslugged `dashboard/page.tsx` and the two `/open/[area]/[preset]/...` pages have no `loading.tsx`, so their server redirect can answer HTTP 307 before a loading shell commits a 200. Resource pages keep their skeletons. `page-state-contract.test.ts` checks this distinction.
+Redirect-only entry pages are the exception: unslugged `dashboard/page.tsx` and the two `/open/[area]/[preset]/...` pages have no `loading.tsx`, so their server redirect can answer HTTP 307 before a loading shell commits a 200. Resource pages keep their skeletons. `page-state-contract.test.ts` checks this distinction. The public token pages (`f/[token]`, `p/[token]`, `book/[token]`, `book/manage/[token]`) answer an unknown or disabled token with `notFound()` and HTTP 404, and their own `not-found.tsx` shows the existing "not available" card; for that reason `(public)` keeps loaders only under `auth/` and `notification-emails/`. The record list and record pages (`records/[typeId]/page.tsx`, `records/[typeId]/[recordId]/page.tsx`) have no `loading.tsx` either: each first checks that the list or record exists and calls `notFound()` (HTTP 404) when it does not, then renders its skeleton (`RecordsRouteLoading`, `EntityDetailRouteLoading`) as the fallback of its own `Suspense` boundary around the rest of the page.
+
+On a self-hosted instance (`APP_MODE=self-hosted`) `robots.txt` disallows every path and names no sitemap, `/sitemap.xml` answers 404, the root layouts mark every page without its own robots metadata `noindex, nofollow` (`core/seo/edition-robots.ts`), `proxy.ts` adds `X-Robots-Tag: noindex, nofollow` to every response it handles, and sends `/` and `/<locale>` to the sign-in page; marketing and docs pages stay reachable by their own paths. The rendered-page crawl in CI therefore reads the Cloud build.
 
 - Collections distinguish `error | loading | filtered-empty | true-empty | content`. A refresh failure with usable rows stays content. Independent resources keep independent switches (Inbox list and transcript). Submit and delete stay named command states.
 - Feature wrappers bind route semantics (for example `records-page-skeleton.tsx`, `configure-graph-skeleton.tsx`); `SkeletonShape`, `DataViewSkeleton` and family primitives own geometry, motion and accessibility. The same skeleton renders animated while loading and with `animated={false}` behind a true-empty state. There is no central route-to-skeleton registry.

@@ -355,6 +355,13 @@ describeDatabase("record files", () => {
       size: 3000,
       sha256: createHash("sha256").update(bytes).digest("hex"),
     });
+    const replaced = await w.interactors.putByGrant.invoke({
+      fileId: started.fileId,
+      token,
+      body: streamOf(new Uint8Array(randomBytes(3000))),
+    });
+    expect(failure(replaced)).toMatchObject({ code: "recordFileAlreadyUploaded", kind: "conflict" });
+    expect((await w.row(started.fileId))?.sha256).toBe(stored.sha256);
 
     const ref = await w.createDeal([{ fieldId: w.multiple, value: { kind: "file", value: [started.fileId] } }]);
     expect(await w.row(started.fileId)).toMatchObject({ status: "ready", recordId: ref.recordId });
@@ -642,11 +649,16 @@ describeDatabase("record files", () => {
     expect(
       data(await w.as(w.admin, () => w.interactors.rename.invoke({ fileId: file.fileId, name: "Signed.txt" }))).name,
     ).toBe("Signed.txt");
-    for (const name of ["folder/Signed.pdf", "..\\x.pdf", "   ", "\u0000"]) {
+    for (const name of ["folder/Signed.pdf", "..\\x.pdf", "   ", "\u0007"]) {
       expect(
         failure(await w.as(w.admin, () => w.interactors.rename.invoke({ fileId: file.fileId, name }))),
       ).toMatchObject({ code: "recordFileNameInvalid" });
     }
+    expect(
+      failure(
+        await w.as(w.admin, () => w.interactors.rename.invoke({ fileId: file.fileId, name: "Signed\u0000.pdf" })),
+      ),
+    ).toMatchObject({ code: "mustNotContainNullChars", path: ["name"] });
     expect(
       failure(await w.as(w.guest, () => w.interactors.rename.invoke({ fileId: file.fileId, name: "Mine" }))),
     ).toMatchObject({ code: "permissionDenied", kind: "authorization" });
@@ -678,7 +690,8 @@ describeDatabase("record files", () => {
       code: "recordValueInvalid",
       path: ["fieldId"],
     });
-    expect(failure(await start({ name: "folder/\u0000/" }))).toMatchObject({ code: "recordFileNameInvalid" });
+    expect(failure(await start({ name: "folder/\u0007/" }))).toMatchObject({ code: "recordFileNameInvalid" });
+    expect(failure(await start({ name: "file\u0000.pdf" }))).toMatchObject({ code: "mustNotContainNullChars" });
     expect(failure(await start({ size: 64 * 1024 + 1 }))).toMatchObject({
       code: "recordFileTooLarge",
       message: "recordFileTooLarge",
@@ -691,7 +704,7 @@ describeDatabase("record files", () => {
     expect(data(await start({ size: 1000 })).fileId).toBeTruthy();
   });
 
-  it("round-trips file values through a bulk update and leaves the files on their record when an export is copied", async () => {
+  it("round-trips file values through a bulk update and refuses an export copy that names the record's files", async () => {
     const f = await workspace();
     const ref = await f.createDeal();
     const { fileId } = await f.uploaded(16);
@@ -717,8 +730,9 @@ describeDatabase("record files", () => {
     expect((await f.row(fileId))?.recordId).toBe(ref.recordId);
 
     const copy = { typeId: f.typeId, recordId: randomUUID() };
+    const fileIndex = document.records[0].fields.findIndex((field) => field.fieldId === f.multiple);
     expect(
-      data(
+      failure(
         await f.as(f.admin, () =>
           importer.invoke({
             document: { ...document, records: document.records.map((record) => ({ ...record, ref: copy })) },
@@ -727,10 +741,79 @@ describeDatabase("record files", () => {
           }),
         ),
       ),
-    ).toMatchObject({ created: 1 });
-    const copied = await f.as(f.admin, () => f.repo.getRecordCompanyWide(copy));
-    expect(copied?.values.find((value) => value.fieldId === f.multiple)?.state ?? "missing").not.toBe("value");
+    ).toMatchObject({ code: "recordFileUnavailable", path: ["document", "records", 0, "fields", fileIndex, "result"] });
+    expect(await f.as(f.admin, () => f.repo.getRecordCompanyWide(copy))).toBeFalsy();
     expect((await f.row(fileId))?.recordId).toBe(ref.recordId);
+  });
+
+  it("imports a file uploaded for the field on create and refuses an unknown file id at its row", async () => {
+    const f = await workspace();
+    const importer = new ImportRecordsInteractor(f.repo, f.policy, f.writer);
+    const schemaRevision = await f.revision();
+    const importFiles = (fileIds: string[]) => {
+      const ref = { typeId: f.typeId, recordId: randomUUID() };
+      const document = {
+        format: "customermates-records" as const,
+        version: 1 as const,
+        typeId: f.typeId,
+        schemaRevision,
+        records: [
+          {
+            ref,
+            fields: [
+              {
+                fieldId: presetIdOf(f.companyId, "deal.name"),
+                result: { state: "value" as const, value: { kind: "text" as const, value: "Imported deal" } },
+              },
+              {
+                fieldId: f.multiple,
+                result: { state: "value" as const, value: { kind: "file" as const, value: fileIds } },
+              },
+            ],
+          },
+        ],
+        links: [],
+      };
+      return {
+        ref,
+        outcome: f.as(f.admin, () =>
+          importer.invoke({ document, mode: "create", idempotencyKey: randomUUID() } as never),
+        ),
+      };
+    };
+
+    const unknown = importFiles([randomUUID()]);
+    expect(failure(await unknown.outcome)).toMatchObject({
+      code: "recordFileUnavailable",
+      path: ["document", "records", 0, "fields", 1, "result"],
+    });
+    expect(await f.as(f.admin, () => f.repo.getRecordCompanyWide(unknown.ref))).toBeFalsy();
+
+    const { fileId } = await f.uploaded(16);
+    const fresh = importFiles([fileId]);
+    expect(data(await fresh.outcome)).toMatchObject({ created: 1 });
+    expect((await f.row(fileId))?.recordId).toBe(fresh.ref.recordId);
+  });
+
+  it("names the import limits when a document has too many records", async () => {
+    const f = await workspace();
+    const importer = new ImportRecordsInteractor(f.repo, f.policy, f.writer);
+    const document = {
+      format: "customermates-records" as const,
+      version: 1 as const,
+      typeId: f.typeId,
+      schemaRevision: await f.revision(),
+      records: Array.from({ length: 101 }, () => ({ ref: { typeId: f.typeId, recordId: randomUUID() }, fields: [] })),
+      links: [],
+    };
+
+    const refused = await f.as(f.admin, () =>
+      importer.invoke({ document, mode: "create", idempotencyKey: randomUUID() } as never),
+    );
+
+    expect(failure(refused)).toMatchObject({ code: "recordImportTooLarge", path: ["document", "records"] });
+    if (refused.ok) return;
+    expect(refused.error.issues[0]).toMatchObject({ params: expect.objectContaining({ records: 100, links: 500 }) });
   });
 
   it("refuses a file that is already attached to another record", async () => {

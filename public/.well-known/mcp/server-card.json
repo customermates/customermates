@@ -793,11 +793,11 @@
                                         },
                                         "countryCode": {
                                           "default": null,
-                                          "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                          "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                           "anyOf": [
                                             {
                                               "type": "string",
-                                              "pattern": "^[a-z]{2}$"
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -1375,11 +1375,11 @@
                                     },
                                     "countryCode": {
                                       "default": null,
-                                      "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                      "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                       "anyOf": [
                                         {
                                           "type": "string",
-                                          "pattern": "^[a-z]{2}$"
+                                          "pattern": "^[A-Za-z]{2}$"
                                         },
                                         {
                                           "type": "null"
@@ -1991,11 +1991,11 @@
                                         },
                                         "countryCode": {
                                           "default": null,
-                                          "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                          "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                           "anyOf": [
                                             {
                                               "type": "string",
-                                              "pattern": "^[a-z]{2}$"
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -2741,11 +2741,11 @@
                                   },
                                   "countryCode": {
                                     "default": null,
-                                    "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                    "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                     "anyOf": [
                                       {
                                         "type": "string",
-                                        "pattern": "^[a-z]{2}$"
+                                        "pattern": "^[A-Za-z]{2}$"
                                       },
                                       {
                                         "type": "null"
@@ -3176,7 +3176,7 @@
                     "inLastDays",
                     "notInLastDays"
                   ],
-                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                 },
                 "value": {
                   "anyOf": [
@@ -3277,7 +3277,8 @@
                                 "countryCode": {
                                   "anyOf": [
                                     {
-                                      "type": "string"
+                                      "type": "string",
+                                      "pattern": "^[A-Za-z]{2}$"
                                     },
                                     {
                                       "type": "null"
@@ -3439,7 +3440,8 @@
                               "countryCode": {
                                 "anyOf": [
                                   {
-                                    "type": "string"
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z]{2}$"
                                   },
                                   {
                                     "type": "null"
@@ -3590,7 +3592,7 @@
                           "inLastDays",
                           "notInLastDays"
                         ],
-                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                       },
                       "value": {
                         "anyOf": [
@@ -3691,7 +3693,8 @@
                                       "countryCode": {
                                         "anyOf": [
                                           {
-                                            "type": "string"
+                                            "type": "string",
+                                            "pattern": "^[A-Za-z]{2}$"
                                           },
                                           {
                                             "type": "null"
@@ -3853,7 +3856,8 @@
                                     "countryCode": {
                                       "anyOf": [
                                         {
-                                          "type": "string"
+                                          "type": "string",
+                                          "pattern": "^[A-Za-z]{2}$"
                                         },
                                         {
                                           "type": "null"
@@ -4095,6 +4099,12 @@
               "additionalProperties": false
             }
           },
+          "timeZone": {
+            "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
           "page": {
             "default": 1,
             "type": "integer",
@@ -4108,7 +4118,7 @@
             "maximum": 500
           },
           "grouping": {
-            "description": "Group by a field, system column or relationship column. Date buckets use UTC boundaries; weeks start on Sunday. At most 50 value groups and one empty group are supported per query.",
+            "description": "Group by a field, system column or relationship column. Date buckets start at midnight in the query's timeZone (UTC when omitted); weeks start on Sunday. At most 50 value groups and one empty group are supported per query.",
             "type": "object",
             "properties": {
               "field": {
@@ -4644,11 +4654,11 @@
                                               },
                                               "countryCode": {
                                                 "default": null,
-                                                "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                 "anyOf": [
                                                   {
                                                     "type": "string",
-                                                    "pattern": "^[a-z]{2}$"
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -5363,11 +5373,11 @@
                                                     },
                                                     "countryCode": {
                                                       "default": null,
-                                                      "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                      "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                       "anyOf": [
                                                         {
                                                           "type": "string",
-                                                          "pattern": "^[a-z]{2}$"
+                                                          "pattern": "^[A-Za-z]{2}$"
                                                         },
                                                         {
                                                           "type": "null"
@@ -6016,11 +6026,11 @@
                                                     },
                                                     "countryCode": {
                                                       "default": null,
-                                                      "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                      "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                       "anyOf": [
                                                         {
                                                           "type": "string",
-                                                          "pattern": "^[a-z]{2}$"
+                                                          "pattern": "^[A-Za-z]{2}$"
                                                         },
                                                         {
                                                           "type": "null"
@@ -6473,8 +6483,10 @@
             "type": "object",
             "properties": {
               "timeZone": {
+                "description": "Date groups only: the IANA time zone whose midnight starts each date group.",
                 "type": "string",
-                "const": "UTC"
+                "minLength": 1,
+                "maxLength": 64
               },
               "grouping": {
                 "type": "object",
@@ -7051,11 +7063,11 @@
                                               },
                                               "countryCode": {
                                                 "default": null,
-                                                "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                 "anyOf": [
                                                   {
                                                     "type": "string",
-                                                    "pattern": "^[a-z]{2}$"
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -7789,11 +7801,11 @@
                                         },
                                         "countryCode": {
                                           "default": null,
-                                          "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                          "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                           "anyOf": [
                                             {
                                               "type": "string",
-                                              "pattern": "^[a-z]{2}$"
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -8332,11 +8344,11 @@
             "description": "Free text as a person would type it, such as a street with house number and city or a place name."
           },
           "countryCode": {
-            "description": "Only addresses in this country: ISO 3166-1 alpha-2 code in lowercase, such as de.",
+            "description": "Only addresses in this country: ISO 3166-1 alpha-2 code such as de; upper case is accepted.",
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^[a-z]{2}$"
+                "pattern": "^[A-Za-z]{2}$"
               },
               {
                 "type": "null"
@@ -8465,11 +8477,11 @@
                     },
                     "countryCode": {
                       "default": null,
-                      "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                      "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                       "anyOf": [
                         {
                           "type": "string",
-                          "pattern": "^[a-z]{2}$"
+                          "pattern": "^[A-Za-z]{2}$"
                         },
                         {
                           "type": "null"
@@ -8611,7 +8623,7 @@
     {
       "name": "check_address",
       "title": "Check an address",
-      "description": "Checks address parts against the country's format and searches the postal code directory for the postal code. Takes street, line2, postalCode, city, region and countryCode (ISO 3166-1 alpha-2 in lowercase, such as de), each optional. Returns address (the parts as a write stores them: the postal code in the country's format, a region name turned into the country's region code), issues, and postalCode.places: the cities and regions the postal code directory lists for the postal code, most likely first, with postalCode.match exact when the directory knows the code, plus an attribution credit for the places. An issue with severity error means writing this address to a record is refused; a warning does not stop a write. Nothing leaves the server. postalCode.status loading means the country's postal codes are being loaded, which takes about a minute.",
+      "description": "Checks address parts against the country's format and searches the postal code directory for the postal code. Takes street, line2, postalCode, city, region and countryCode (ISO 3166-1 alpha-2 such as de; upper case is accepted), each optional. Returns address (the parts as a write stores them: the postal code in the country's format, a region name turned into the country's region code), issues, and postalCode.places: the cities and regions the postal code directory lists for the postal code, most likely first, with postalCode.match exact when the directory knows the code, plus an attribution credit for the places. An issue with severity error means writing this address to a record is refused; a warning does not stop a write. Nothing leaves the server. postalCode.status loading means the country's postal codes are being loaded, which takes about a minute.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -8677,11 +8689,11 @@
             ]
           },
           "countryCode": {
-            "description": "Only addresses in this country: ISO 3166-1 alpha-2 code in lowercase, such as de.",
+            "description": "Only addresses in this country: ISO 3166-1 alpha-2 code such as de; upper case is accepted.",
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^[a-z]{2}$"
+                "pattern": "^[A-Za-z]{2}$"
               },
               {
                 "type": "null"
@@ -8765,11 +8777,11 @@
               },
               "countryCode": {
                 "default": null,
-                "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                 "anyOf": [
                   {
                     "type": "string",
-                    "pattern": "^[a-z]{2}$"
+                    "pattern": "^[A-Za-z]{2}$"
                   },
                   {
                     "type": "null"
@@ -9584,11 +9596,11 @@
                                         },
                                         "countryCode": {
                                           "default": null,
-                                          "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                          "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                           "anyOf": [
                                             {
                                               "type": "string",
-                                              "pattern": "^[a-z]{2}$"
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -10303,11 +10315,11 @@
                                               },
                                               "countryCode": {
                                                 "default": null,
-                                                "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                 "anyOf": [
                                                   {
                                                     "type": "string",
-                                                    "pattern": "^[a-z]{2}$"
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -10956,11 +10968,11 @@
                                               },
                                               "countryCode": {
                                                 "default": null,
-                                                "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                 "anyOf": [
                                                   {
                                                     "type": "string",
-                                                    "pattern": "^[a-z]{2}$"
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -11617,7 +11629,8 @@
                                         "countryCode": {
                                           "anyOf": [
                                             {
-                                              "type": "string"
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -12901,7 +12914,7 @@
                         "inLastDays",
                         "notInLastDays"
                       ],
-                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                     },
                     "value": {
                       "anyOf": [
@@ -13002,7 +13015,8 @@
                                     "countryCode": {
                                       "anyOf": [
                                         {
-                                          "type": "string"
+                                          "type": "string",
+                                          "pattern": "^[A-Za-z]{2}$"
                                         },
                                         {
                                           "type": "null"
@@ -13164,7 +13178,8 @@
                                   "countryCode": {
                                     "anyOf": [
                                       {
-                                        "type": "string"
+                                        "type": "string",
+                                        "pattern": "^[A-Za-z]{2}$"
                                       },
                                       {
                                         "type": "null"
@@ -13315,7 +13330,7 @@
                               "inLastDays",
                               "notInLastDays"
                             ],
-                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                           },
                           "value": {
                             "anyOf": [
@@ -13416,7 +13431,8 @@
                                           "countryCode": {
                                             "anyOf": [
                                               {
-                                                "type": "string"
+                                                "type": "string",
+                                                "pattern": "^[A-Za-z]{2}$"
                                               },
                                               {
                                                 "type": "null"
@@ -13578,7 +13594,8 @@
                                         "countryCode": {
                                           "anyOf": [
                                             {
-                                              "type": "string"
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -13771,6 +13788,12 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "timeZone": {
+                "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
               }
             },
             "required": [
@@ -13926,7 +13949,7 @@
                                 "inLastDays",
                                 "notInLastDays"
                               ],
-                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                             },
                             "value": {
                               "anyOf": [
@@ -14027,7 +14050,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -14189,7 +14213,8 @@
                                           "countryCode": {
                                             "anyOf": [
                                               {
-                                                "type": "string"
+                                                "type": "string",
+                                                "pattern": "^[A-Za-z]{2}$"
                                               },
                                               {
                                                 "type": "null"
@@ -14392,7 +14417,7 @@
                                       "inLastDays",
                                       "notInLastDays"
                                     ],
-                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                   },
                                   "value": {
                                     "anyOf": [
@@ -14493,7 +14518,8 @@
                                                   "countryCode": {
                                                     "anyOf": [
                                                       {
-                                                        "type": "string"
+                                                        "type": "string",
+                                                        "pattern": "^[A-Za-z]{2}$"
                                                       },
                                                       {
                                                         "type": "null"
@@ -14655,7 +14681,8 @@
                                                 "countryCode": {
                                                   "anyOf": [
                                                     {
-                                                      "type": "string"
+                                                      "type": "string",
+                                                      "pattern": "^[A-Za-z]{2}$"
                                                     },
                                                     {
                                                       "type": "null"
@@ -15220,11 +15247,11 @@
                                   },
                                   "countryCode": {
                                     "default": null,
-                                    "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                    "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                     "anyOf": [
                                       {
                                         "type": "string",
-                                        "pattern": "^[a-z]{2}$"
+                                        "pattern": "^[A-Za-z]{2}$"
                                       },
                                       {
                                         "type": "null"
@@ -15833,11 +15860,11 @@
                                     },
                                     "countryCode": {
                                       "default": null,
-                                      "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                      "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                       "anyOf": [
                                         {
                                           "type": "string",
-                                          "pattern": "^[a-z]{2}$"
+                                          "pattern": "^[A-Za-z]{2}$"
                                         },
                                         {
                                           "type": "null"
@@ -16395,11 +16422,11 @@
                                     },
                                     "countryCode": {
                                       "default": null,
-                                      "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                      "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                       "anyOf": [
                                         {
                                           "type": "string",
-                                          "pattern": "^[a-z]{2}$"
+                                          "pattern": "^[A-Za-z]{2}$"
                                         },
                                         {
                                           "type": "null"
@@ -18059,11 +18086,11 @@
                                                 },
                                                 "countryCode": {
                                                   "default": null,
-                                                  "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                  "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                   "anyOf": [
                                                     {
                                                       "type": "string",
-                                                      "pattern": "^[a-z]{2}$"
+                                                      "pattern": "^[A-Za-z]{2}$"
                                                     },
                                                     {
                                                       "type": "null"
@@ -18778,11 +18805,11 @@
                                                       },
                                                       "countryCode": {
                                                         "default": null,
-                                                        "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                        "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                         "anyOf": [
                                                           {
                                                             "type": "string",
-                                                            "pattern": "^[a-z]{2}$"
+                                                            "pattern": "^[A-Za-z]{2}$"
                                                           },
                                                           {
                                                             "type": "null"
@@ -19431,11 +19458,11 @@
                                                       },
                                                       "countryCode": {
                                                         "default": null,
-                                                        "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                                        "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                                         "anyOf": [
                                                           {
                                                             "type": "string",
-                                                            "pattern": "^[a-z]{2}$"
+                                                            "pattern": "^[A-Za-z]{2}$"
                                                           },
                                                           {
                                                             "type": "null"
@@ -20521,11 +20548,11 @@
                                             },
                                             "countryCode": {
                                               "default": null,
-                                              "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                              "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                               "anyOf": [
                                                 {
                                                   "type": "string",
-                                                  "pattern": "^[a-z]{2}$"
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -21103,11 +21130,11 @@
                                         },
                                         "countryCode": {
                                           "default": null,
-                                          "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                          "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                           "anyOf": [
                                             {
                                               "type": "string",
-                                              "pattern": "^[a-z]{2}$"
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -21719,11 +21746,11 @@
                                             },
                                             "countryCode": {
                                               "default": null,
-                                              "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                              "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                               "anyOf": [
                                                 {
                                                   "type": "string",
-                                                  "pattern": "^[a-z]{2}$"
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -22478,11 +22505,11 @@
                                   },
                                   "countryCode": {
                                     "default": null,
-                                    "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                    "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                     "anyOf": [
                                       {
                                         "type": "string",
-                                        "pattern": "^[a-z]{2}$"
+                                        "pattern": "^[A-Za-z]{2}$"
                                       },
                                       {
                                         "type": "null"
@@ -23255,7 +23282,7 @@
     {
       "name": "export_crm_records",
       "title": "Export records",
-      "description": "Exports one list as a JSON document, the JSON export of the list page and POST /v1/records/export. Takes typeId plus optional search, filters, relatedFilters, relationships and sort, with the filter and sort syntax of the list's record query. Without page, the whole matching set is returned in one response, up to 5000 records, otherwise the request is refused. With page (from 1) and pageSize (up to 500), each response holds that page of top-level records with their sub-list rows and links, plus total and nextPage; the same query and sort give consecutive pages, and nextPage is null after the last page. Returns the schema-aware document that the JSON import accepts: format, version, typeId, schemaRevision, exportedAt, every readable record of the list and its sub-lists with typed values, assignments and channel identities, and the links between them. Restricted values stay restricted. Formatted text arrives as Markdown between untrusted-content markers; the JSON import accepts them back unchanged, and new or changed Formatted text needs documentJson. Excel export is a REST download only (format xlsx). Read-only.",
+      "description": "Exports one list as a JSON document, the JSON export of the list page and POST /v1/records/export. Takes typeId plus optional search, filters, relatedFilters, relationships and sort, with the filter and sort syntax of the list's record query. Without page, the whole matching set is returned in one response, up to 5000 records and 50000 links between them, otherwise the request is refused with recordExportTooLarge. With page (from 1) and pageSize (up to 500), each response holds that page of top-level records with their sub-list rows and links, plus total and nextPage; the same query and sort give consecutive pages, and nextPage is null after the last page. Returns the schema-aware document that the JSON import accepts: format, version, typeId, schemaRevision, exportedAt, every readable record of the list and its sub-lists with typed values, assignments and channel identities, and the links between them. Restricted values stay restricted. Formatted text arrives as Markdown between untrusted-content markers; the JSON import accepts them back unchanged, and new or changed Formatted text needs documentJson. Excel export is a REST download only (format xlsx). Read-only.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -23317,7 +23344,7 @@
                     "inLastDays",
                     "notInLastDays"
                   ],
-                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                 },
                 "value": {
                   "anyOf": [
@@ -23418,7 +23445,8 @@
                                 "countryCode": {
                                   "anyOf": [
                                     {
-                                      "type": "string"
+                                      "type": "string",
+                                      "pattern": "^[A-Za-z]{2}$"
                                     },
                                     {
                                       "type": "null"
@@ -23580,7 +23608,8 @@
                               "countryCode": {
                                 "anyOf": [
                                   {
-                                    "type": "string"
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z]{2}$"
                                   },
                                   {
                                     "type": "null"
@@ -23731,7 +23760,7 @@
                           "inLastDays",
                           "notInLastDays"
                         ],
-                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                       },
                       "value": {
                         "anyOf": [
@@ -23832,7 +23861,8 @@
                                       "countryCode": {
                                         "anyOf": [
                                           {
-                                            "type": "string"
+                                            "type": "string",
+                                            "pattern": "^[A-Za-z]{2}$"
                                           },
                                           {
                                             "type": "null"
@@ -23994,7 +24024,8 @@
                                     "countryCode": {
                                       "anyOf": [
                                         {
-                                          "type": "string"
+                                          "type": "string",
+                                          "pattern": "^[A-Za-z]{2}$"
                                         },
                                         {
                                           "type": "null"
@@ -24407,7 +24438,7 @@
     {
       "name": "import_crm_records",
       "title": "Import records",
-      "description": "Creates or updates many records of one list in one atomic request, the JSON import of the list page and POST /v1/records/import. document has the shape the JSON export returns: format customermates-records, version 1, typeId of a top-level list, the current schemaRevision of the list's record model, records, and optional links and unlinks. At most 100 records and 500 links and unlinks together; a larger document, another schema revision or an invalid row rejects the whole request and nothing is written. Rows are sparse: each needs only ref and the fields to set. An omitted field stays empty on create and unchanged on update; state missing clears it. Optional per row: version (update: the row is refused if the record changed since that version), assignedUserIds (replaces the assignees; omitted keeps them on update and assigns the caller on create) and identities. Calculated fields and file values are ignored on create, so copied files stay on their record. mode create writes new records with the given new UUID recordIds; mode update changes the listed records, matched by ref, so one request can patch different values per record, and skips protected rows that are unchanged. links adds links; unlinks removes them and needs mode update. Changes apply permanently: earlier values stay readable in record history, but nothing restores them automatically. A larger set is imported in consecutive requests of up to 100 rows, each with its own idempotencyKey, with sub-list rows in the same request as their parent row. A JSON export result or page is accepted as-is: its untrustedTextHandling note is ignored, and marked Formatted text is accepted only when it matches the stored value exactly; new or changed Formatted text is sent as documentJson. Sub-list rows need a link to their parent row in the same document. idempotencyKey is meant for retrying the exact same document. Returns created, updated, linked, unlinked and schemaRevision.",
+      "description": "Creates or updates many records of one list in one atomic request, the JSON import of the list page and POST /v1/records/import. document has the shape the JSON export returns: format customermates-records, version 1, typeId of a top-level list, the current schemaRevision of the list's record model, records, and optional links and unlinks. At most 100 records and 500 links and unlinks together; a larger document, another schema revision or an invalid row rejects the whole request and nothing is written. Rows are sparse: each needs only ref and the fields to set. An omitted field stays empty on create and unchanged on update; state missing clears it. Optional per row: version (update: the row is refused if the record changed since that version), assignedUserIds (replaces the assignees; omitted keeps them on update and assigns the caller on create) and identities. Calculated fields are ignored on create. A file value attaches files uploaded for that field that are not yet on another record; an unknown file id or one copied from an exported record rejects the request with recordFileUnavailable at that row, so leave file values out when copying records. mode create writes new records with the given new UUID recordIds; mode update changes the listed records, matched by ref, so one request can patch different values per record, and skips protected rows that are unchanged. links adds links; unlinks removes them and needs mode update. Changes apply permanently: earlier values stay readable in record history, but nothing restores them automatically. A larger set is imported in consecutive requests of up to 100 rows, each with its own idempotencyKey, with sub-list rows in the same request as their parent row. A JSON export result or page is accepted as-is: its untrustedTextHandling note is ignored, and marked Formatted text is accepted only when it matches the stored value exactly; new or changed Formatted text is sent as documentJson. Sub-list rows need a link to their parent row in the same document. idempotencyKey is meant for retrying the exact same document. Returns created, updated, linked, unlinked and schemaRevision.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -24606,7 +24637,8 @@
                                                   "countryCode": {
                                                     "anyOf": [
                                                       {
-                                                        "type": "string"
+                                                        "type": "string",
+                                                        "pattern": "^[A-Za-z]{2}$"
                                                       },
                                                       {
                                                         "type": "null"
@@ -24998,7 +25030,8 @@
                                                         "countryCode": {
                                                           "anyOf": [
                                                             {
-                                                              "type": "string"
+                                                              "type": "string",
+                                                              "pattern": "^[A-Za-z]{2}$"
                                                             },
                                                             {
                                                               "type": "null"
@@ -25324,7 +25357,8 @@
                                                         "countryCode": {
                                                           "anyOf": [
                                                             {
-                                                              "type": "string"
+                                                              "type": "string",
+                                                              "pattern": "^[A-Za-z]{2}$"
                                                             },
                                                             {
                                                               "type": "null"
@@ -26799,7 +26833,8 @@
                                                 "countryCode": {
                                                   "anyOf": [
                                                     {
-                                                      "type": "string"
+                                                      "type": "string",
+                                                      "pattern": "^[A-Za-z]{2}$"
                                                     },
                                                     {
                                                       "type": "null"
@@ -26984,7 +27019,8 @@
                                                               "countryCode": {
                                                                 "anyOf": [
                                                                   {
-                                                                    "type": "string"
+                                                                    "type": "string",
+                                                                    "pattern": "^[A-Za-z]{2}$"
                                                                   },
                                                                   {
                                                                     "type": "null"
@@ -27362,7 +27398,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -27645,7 +27682,8 @@
                                                     "countryCode": {
                                                       "anyOf": [
                                                         {
-                                                          "type": "string"
+                                                          "type": "string",
+                                                          "pattern": "^[A-Za-z]{2}$"
                                                         },
                                                         {
                                                           "type": "null"
@@ -29958,7 +29996,7 @@
             ]
           },
           "viewKey": {
-            "description": "list: optional exact view whose state is needed. Required for update/select/delete/share/publish. __all__ cannot be renamed, deleted, shared or published.",
+            "description": "list: optional exact view whose state is needed. Required for update/select/delete/share/publish. reset: the view whose personal overrides to remove; default __all__. __all__ cannot be renamed, deleted, shared or published.",
             "anyOf": [
               {
                 "type": "string",
@@ -36930,11 +36968,11 @@
                                             },
                                             "countryCode": {
                                               "default": null,
-                                              "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+                                              "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
                                               "anyOf": [
                                                 {
                                                   "type": "string",
-                                                  "pattern": "^[a-z]{2}$"
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -41517,7 +41555,7 @@
                             "inLastDays",
                             "notInLastDays"
                           ],
-                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                         },
                         "value": {
                           "anyOf": [
@@ -41618,7 +41656,8 @@
                                         "countryCode": {
                                           "anyOf": [
                                             {
-                                              "type": "string"
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -41780,7 +41819,8 @@
                                       "countryCode": {
                                         "anyOf": [
                                           {
-                                            "type": "string"
+                                            "type": "string",
+                                            "pattern": "^[A-Za-z]{2}$"
                                           },
                                           {
                                             "type": "null"
@@ -41931,7 +41971,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -42032,7 +42072,8 @@
                                               "countryCode": {
                                                 "anyOf": [
                                                   {
-                                                    "type": "string"
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -42194,7 +42235,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -42387,6 +42429,12 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "timeZone": {
+                    "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
                   }
                 },
                 "required": [
@@ -42542,7 +42590,7 @@
                                     "inLastDays",
                                     "notInLastDays"
                                   ],
-                                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                 },
                                 "value": {
                                   "anyOf": [
@@ -42643,7 +42691,8 @@
                                                 "countryCode": {
                                                   "anyOf": [
                                                     {
-                                                      "type": "string"
+                                                      "type": "string",
+                                                      "pattern": "^[A-Za-z]{2}$"
                                                     },
                                                     {
                                                       "type": "null"
@@ -42805,7 +42854,8 @@
                                               "countryCode": {
                                                 "anyOf": [
                                                   {
-                                                    "type": "string"
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -43008,7 +43058,7 @@
                                           "inLastDays",
                                           "notInLastDays"
                                         ],
-                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                       },
                                       "value": {
                                         "anyOf": [
@@ -43109,7 +43159,8 @@
                                                       "countryCode": {
                                                         "anyOf": [
                                                           {
-                                                            "type": "string"
+                                                            "type": "string",
+                                                            "pattern": "^[A-Za-z]{2}$"
                                                           },
                                                           {
                                                             "type": "null"
@@ -43271,7 +43322,8 @@
                                                     "countryCode": {
                                                       "anyOf": [
                                                         {
-                                                          "type": "string"
+                                                          "type": "string",
+                                                          "pattern": "^[A-Za-z]{2}$"
                                                         },
                                                         {
                                                           "type": "null"
@@ -43920,7 +43972,7 @@
                             "inLastDays",
                             "notInLastDays"
                           ],
-                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                         },
                         "value": {
                           "anyOf": [
@@ -44021,7 +44073,8 @@
                                         "countryCode": {
                                           "anyOf": [
                                             {
-                                              "type": "string"
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -44183,7 +44236,8 @@
                                       "countryCode": {
                                         "anyOf": [
                                           {
-                                            "type": "string"
+                                            "type": "string",
+                                            "pattern": "^[A-Za-z]{2}$"
                                           },
                                           {
                                             "type": "null"
@@ -44334,7 +44388,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -44435,7 +44489,8 @@
                                               "countryCode": {
                                                 "anyOf": [
                                                   {
-                                                    "type": "string"
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -44597,7 +44652,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -44790,6 +44846,12 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "timeZone": {
+                    "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
                   }
                 },
                 "required": [
@@ -44949,7 +45011,7 @@
                             "inLastDays",
                             "notInLastDays"
                           ],
-                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                         },
                         "value": {
                           "anyOf": [
@@ -45050,7 +45112,8 @@
                                         "countryCode": {
                                           "anyOf": [
                                             {
-                                              "type": "string"
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z]{2}$"
                                             },
                                             {
                                               "type": "null"
@@ -45212,7 +45275,8 @@
                                       "countryCode": {
                                         "anyOf": [
                                           {
-                                            "type": "string"
+                                            "type": "string",
+                                            "pattern": "^[A-Za-z]{2}$"
                                           },
                                           {
                                             "type": "null"
@@ -45363,7 +45427,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -45464,7 +45528,8 @@
                                               "countryCode": {
                                                 "anyOf": [
                                                   {
-                                                    "type": "string"
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -45626,7 +45691,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -45819,6 +45885,12 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "timeZone": {
+                    "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
                   }
                 },
                 "required": [
@@ -46240,7 +46312,7 @@
                                 "inLastDays",
                                 "notInLastDays"
                               ],
-                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                             },
                             "value": {
                               "anyOf": [
@@ -46341,7 +46413,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -46503,7 +46576,8 @@
                                           "countryCode": {
                                             "anyOf": [
                                               {
-                                                "type": "string"
+                                                "type": "string",
+                                                "pattern": "^[A-Za-z]{2}$"
                                               },
                                               {
                                                 "type": "null"
@@ -46706,7 +46780,7 @@
                                       "inLastDays",
                                       "notInLastDays"
                                     ],
-                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                   },
                                   "value": {
                                     "anyOf": [
@@ -46807,7 +46881,8 @@
                                                   "countryCode": {
                                                     "anyOf": [
                                                       {
-                                                        "type": "string"
+                                                        "type": "string",
+                                                        "pattern": "^[A-Za-z]{2}$"
                                                       },
                                                       {
                                                         "type": "null"
@@ -46969,7 +47044,8 @@
                                                 "countryCode": {
                                                   "anyOf": [
                                                     {
-                                                      "type": "string"
+                                                      "type": "string",
+                                                      "pattern": "^[A-Za-z]{2}$"
                                                     },
                                                     {
                                                       "type": "null"
@@ -47205,7 +47281,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -47306,7 +47382,8 @@
                                               "countryCode": {
                                                 "anyOf": [
                                                   {
-                                                    "type": "string"
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -47468,7 +47545,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -47671,7 +47749,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -47772,7 +47850,8 @@
                                                     "countryCode": {
                                                       "anyOf": [
                                                         {
-                                                          "type": "string"
+                                                          "type": "string",
+                                                          "pattern": "^[A-Za-z]{2}$"
                                                         },
                                                         {
                                                           "type": "null"
@@ -47934,7 +48013,8 @@
                                                   "countryCode": {
                                                     "anyOf": [
                                                       {
-                                                        "type": "string"
+                                                        "type": "string",
+                                                        "pattern": "^[A-Za-z]{2}$"
                                                       },
                                                       {
                                                         "type": "null"
@@ -48439,7 +48519,8 @@
                               "countryCode": {
                                 "anyOf": [
                                   {
-                                    "type": "string"
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z]{2}$"
                                   },
                                   {
                                     "type": "null"
@@ -48857,7 +48938,8 @@
                             "countryCode": {
                               "anyOf": [
                                 {
-                                  "type": "string"
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{2}$"
                                 },
                                 {
                                   "type": "null"
@@ -49015,7 +49097,8 @@
                               "countryCode": {
                                 "anyOf": [
                                   {
-                                    "type": "string"
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z]{2}$"
                                   },
                                   {
                                     "type": "null"
@@ -49212,7 +49295,8 @@
                                           "countryCode": {
                                             "anyOf": [
                                               {
-                                                "type": "string"
+                                                "type": "string",
+                                                "pattern": "^[A-Za-z]{2}$"
                                               },
                                               {
                                                 "type": "null"
@@ -49464,7 +49548,8 @@
                                           "countryCode": {
                                             "anyOf": [
                                               {
-                                                "type": "string"
+                                                "type": "string",
+                                                "pattern": "^[A-Za-z]{2}$"
                                               },
                                               {
                                                 "type": "null"
@@ -49915,7 +50000,7 @@
                                 "inLastDays",
                                 "notInLastDays"
                               ],
-                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                             },
                             "value": {
                               "anyOf": [
@@ -50016,7 +50101,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -50178,7 +50264,8 @@
                                           "countryCode": {
                                             "anyOf": [
                                               {
-                                                "type": "string"
+                                                "type": "string",
+                                                "pattern": "^[A-Za-z]{2}$"
                                               },
                                               {
                                                 "type": "null"
@@ -50381,7 +50468,7 @@
                                       "inLastDays",
                                       "notInLastDays"
                                     ],
-                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                   },
                                   "value": {
                                     "anyOf": [
@@ -50482,7 +50569,8 @@
                                                   "countryCode": {
                                                     "anyOf": [
                                                       {
-                                                        "type": "string"
+                                                        "type": "string",
+                                                        "pattern": "^[A-Za-z]{2}$"
                                                       },
                                                       {
                                                         "type": "null"
@@ -50644,7 +50732,8 @@
                                                 "countryCode": {
                                                   "anyOf": [
                                                     {
-                                                      "type": "string"
+                                                      "type": "string",
+                                                      "pattern": "^[A-Za-z]{2}$"
                                                     },
                                                     {
                                                       "type": "null"
@@ -50880,7 +50969,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -50981,7 +51070,8 @@
                                               "countryCode": {
                                                 "anyOf": [
                                                   {
-                                                    "type": "string"
+                                                    "type": "string",
+                                                    "pattern": "^[A-Za-z]{2}$"
                                                   },
                                                   {
                                                     "type": "null"
@@ -51143,7 +51233,8 @@
                                             "countryCode": {
                                               "anyOf": [
                                                 {
-                                                  "type": "string"
+                                                  "type": "string",
+                                                  "pattern": "^[A-Za-z]{2}$"
                                                 },
                                                 {
                                                   "type": "null"
@@ -51346,7 +51437,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -51447,7 +51538,8 @@
                                                     "countryCode": {
                                                       "anyOf": [
                                                         {
-                                                          "type": "string"
+                                                          "type": "string",
+                                                          "pattern": "^[A-Za-z]{2}$"
                                                         },
                                                         {
                                                           "type": "null"
@@ -51609,7 +51701,8 @@
                                                   "countryCode": {
                                                     "anyOf": [
                                                       {
-                                                        "type": "string"
+                                                        "type": "string",
+                                                        "pattern": "^[A-Za-z]{2}$"
                                                       },
                                                       {
                                                         "type": "null"

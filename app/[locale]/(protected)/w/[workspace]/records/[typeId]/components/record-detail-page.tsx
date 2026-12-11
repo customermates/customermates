@@ -93,12 +93,16 @@ const RecordDetailPageContent = observer(function RecordDetailPage({
     persistenceScope: root.userStore?.user?.id ?? "anonymous",
   };
   const content = (
-    <RecordEditorContent
-      layout="page"
-      panelLayout={panelLayout}
-      renderEditor={(child) => <RecordEditor store={child} />}
-      store={store}
-    />
+    <>
+      <h1 className="sr-only">{name}</h1>
+
+      <RecordEditorContent
+        layout="page"
+        panelLayout={panelLayout}
+        renderEditor={(child) => <RecordEditor store={child} />}
+        store={store}
+      />
+    </>
   );
   if (!store.trash) return content;
   return (

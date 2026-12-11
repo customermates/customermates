@@ -1,7 +1,7 @@
 import { PUBLIC_DEMO_ORIGIN } from "@/components/marketing/product-demo-src";
 
 import { CAMPAIGN_QUERY_PARAMS, isCampaignValue } from "./campaign-query-params";
-import { SIGNUP_PATH } from "./signup-link";
+import { SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH } from "./signup-link";
 
 const PUBLIC_DEMO_HOST = new URL(PUBLIC_DEMO_ORIGIN).host;
 const CAMPAIGN_KEYS = Object.values(CAMPAIGN_QUERY_PARAMS);
@@ -52,4 +52,30 @@ export function withCampaignParams(
   }
 
   return changed ? target.toString() : href;
+}
+
+export function isSameSiteSignupLink(href: string, pageUrl: string): boolean {
+  try {
+    const page = new URL(pageUrl);
+    const target = new URL(href, page);
+    return target.origin === page.origin && isSignupPath(target.pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function signupLinkFromPage(
+  href: string,
+  pageUrl: string,
+  options: { signupOrigins?: readonly string[] } = {},
+): string {
+  const carried = withCampaignParams(href, pageUrl, options);
+  if (!isSameSiteSignupLink(carried, pageUrl)) return carried;
+
+  const page = new URL(pageUrl);
+  const target = new URL(carried, page);
+  if (isSignupPath(page.pathname) || target.searchParams.has(SIGNUP_FROM_QUERY_PARAM)) return carried;
+
+  target.searchParams.set(SIGNUP_FROM_QUERY_PARAM, page.pathname);
+  return target.toString();
 }

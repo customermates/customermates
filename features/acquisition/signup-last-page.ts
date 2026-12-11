@@ -29,6 +29,12 @@ function withoutOpaqueSegments(pathname: string): string {
     .join("/");
 }
 
+export function signupLastPageFromPath(path: string | null | undefined): string | null {
+  if (!path || !path.startsWith("/") || path.startsWith("//")) return null;
+  const page = withoutOpaqueSegments(path);
+  return isSignupLastPage(page) ? page : null;
+}
+
 export function signupLastPageFromReferer(args: { referer: string | null; baseUrl: string }): string | null {
   const referrer = parseHttpUrl(args.referer);
   if (!isSameSite(referrer, args.baseUrl)) return null;

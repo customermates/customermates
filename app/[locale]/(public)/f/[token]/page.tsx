@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { submitPublicFormAction } from "./actions";
@@ -29,7 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PublicFormPage({ params, searchParams }: Props) {
   const [{ token, locale }, { embed }] = await Promise.all([params, searchParams]);
   const result = await getReadPublicFormInteractor().invoke({ token, visitor: await visitorKey() });
-  if (result.status !== "available") return <PublicFormUnavailable rateLimited={result.status === "rateLimited"} />;
+  if (result.status === "rateLimited") return <PublicFormUnavailable rateLimited />;
+  if (result.status !== "available") notFound();
 
   const { form } = result;
   if (form.locale && form.locale !== locale)

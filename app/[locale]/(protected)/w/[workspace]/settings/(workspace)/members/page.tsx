@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { Resource } from "@/generated/prisma";
 
 import { MembersPageView } from "../components/user/members-page-view";
@@ -22,9 +24,10 @@ export default async function CompanyUsersPage({ searchParams }: Props) {
     unwrapPage(getGetUsersInteractor().invoke(userParams)),
     unwrapPage(getGetRolesInteractor().invoke({ p13nId: SURFACE.roles })),
   ]);
+  const t = await getTranslations();
 
   return (
-    <PageContainer padded={false}>
+    <PageContainer heading={t("SettingsNav.members")} padded={false}>
       <MembersPageView initialRoles={roles} initialUsers={users} />
     </PageContainer>
   );

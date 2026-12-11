@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildMcpServerInstructions,
+  clientConfirmationInstruction,
+  getStartedPrompt,
+  GET_STARTED_PROMPT,
+  MCP_CLIENT_CONFIRMATION_INSTRUCTION,
+} from "../server-instructions";
+import { ALL_MCP_TOOLS, MCP_TOOL_GROUPS, mcpAlwaysOnToolsForAppMode, mcpToolGroupsForAppMode } from "../tool-registry";
+
+function editionSurface(appMode: "cloud" | "self-hosted") {
+  const groups = mcpToolGroupsForAppMode(appMode);
+  const names = [...Object.values(groups).flat(), ...mcpAlwaysOnToolsForAppMode(appMode)].map((tool) => tool.name);
+  const toolsetKeys = Object.keys(groups).filter((key) => groups[key].length > 0);
+  return { names, offered: new Set(names), toolsetKeys };
+}
+
+function mentions(text: string, name: string) {
+  return new RegExp(`\\b${name}\\b`, "u").test(text);
+}
+
+describe("MCP server instructions per edition", () => {
+  it("names no tool a self-hosted server does not offer, in the instructions or the get-started prompt", () => {
+    const { names, offered, toolsetKeys } = editionSurface("self-hosted");
+    const hidden = ALL_MCP_TOOLS.map((tool) => tool.name).filter((name) => !offered.has(name));
+    const instructions = buildMcpServerInstructions(names, { plans: false, offeredToolNames: offered, toolsetKeys });
+    const prompt = getStartedPrompt(offered);
+
+    expect(hidden).toEqual(expect.arrayContaining(["create_workspace", "send_email", "manage_routines"]));
+    expect(hidden.filter((name) => mentions(instructions, name))).toEqual([]);
+    expect(hidden.filter((name) => mentions(prompt, name))).toEqual([]);
+    expect(instructions).not.toMatch(/\bMate\b/u);
+    expect(instructions).not.toContain("connected accounts");
+    expect(instructions).toContain("Every tool except list_workspaces takes an optional workspace argument");
+    expect(instructions).toContain(clientConfirmationInstruction(offered));
+  });
+
+  it("lists only the toolsets that hold a tool on a self-hosted server", () => {
+    const { names, offered, toolsetKeys } = editionSurface("self-hosted");
+    const instructions = buildMcpServerInstructions(names, { offeredToolNames: offered, toolsetKeys });
+    const empty = Object.keys(MCP_TOOL_GROUPS).filter((key) => !toolsetKeys.includes(key));
+
+    expect(empty).toContain("social");
+    const listed = /Toolsets: ([^.]+)\./u.exec(instructions)?.[1].split(", ") ?? [];
+    expect(listed).toEqual(toolsetKeys);
+  });
+
+  it("keeps the complete Cloud instructions and prompt unchanged", () => {
+    const { names, offered, toolsetKeys } = editionSurface("cloud");
+    const instructions = buildMcpServerInstructions(names, { plans: true, offeredToolNames: offered, toolsetKeys });
+
+    expect(clientConfirmationInstruction(offered)).toBe(MCP_CLIENT_CONFIRMATION_INSTRUCTION);
+    expect(getStartedPrompt(offered)).toBe(GET_STARTED_PROMPT);
+    expect(instructions).toContain(MCP_CLIENT_CONFIRMATION_INSTRUCTION);
+    expect(instructions).toContain("ask the user before create_workspace");
+    expect(instructions).toContain("?toolsets=records,messaging");
+  });
+});

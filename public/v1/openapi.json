@@ -9189,7 +9189,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Exports the selected type's filtered and sorted records with their readable embedded descendants from one consistent workspace snapshot. Maximum 5,000 records and 50,000 candidate links; with page and pageSize (up to 500) json returns one page of top-level records with their descendants and links, plus total and nextPage, so larger lists can be exported page by page. format json (default) returns a document with stable type, field, relationship and record IDs, readable outbound links and the current schema revision; restricted values remain marked restricted, and import accepts it. format xlsx returns an Excel workbook with one sheet per exported list: readable fields in field order headed by their labels, then relationship columns with linked record names, assignees, timestamps and a hidden record ID. Dates are spreadsheet dates, numbers and money are numbers with the currency in the header, multiple choice and links are comma-separated names, and formatted text is plain text. A field the caller cannot read on any exported record is left out. Incoming links from records outside the selection are not included.\n\nRequires: read access to the list.",
+        "description": "Exports the selected type's filtered and sorted records with their readable embedded descendants from one consistent workspace snapshot. Maximum 5,000 records and 50,000 candidate links; a larger selection, or one whose records carry more links, is refused with recordExportTooLarge, which names both limits. With page and pageSize (up to 500) json returns one page of top-level records with their descendants and links, plus total and nextPage, so larger lists can be exported page by page. format json (default) returns a document with stable type, field, relationship and record IDs, readable outbound links and the current schema revision; restricted values remain marked restricted, and import accepts it. format xlsx returns an Excel workbook with one sheet per exported list: readable fields in field order headed by their labels, then relationship columns with linked record names, assignees, timestamps and a hidden record ID. Dates are spreadsheet dates, numbers and money are numbers with the currency in the header, multiple choice and links are comma-separated names, and formatted text is plain text. A field the caller cannot read on any exported record is left out. Incoming links from records outside the selection are not included.\n\nRequires: read access to the list.",
         "requestBody": {
           "required": true,
           "content": {
@@ -9251,7 +9251,7 @@
                             "inLastDays",
                             "notInLastDays"
                           ],
-                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                         },
                         "value": {
                           "anyOf": [
@@ -9539,7 +9539,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -11799,7 +11799,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Creates records with their exported IDs or updates matching IDs in one transaction. Embedded descendants are created after their parents, saved-price snapshots are preserved, and readable outbound links are merged. The document must match the current workspace's type IDs and schema revision. Maximum 100 records and 500 links and unlinks per request. Rows are sparse: a row needs only ref and the fields to set; an omitted field stays empty on create and unchanged on update, and state missing clears it. Create rejects existing IDs; update checks the version of a row when given, so one request can patch different values per record, and unlinks (update only) removes links. For more records, send consecutive requests of up to 100 rows with their own idempotency keys. Retries of the identical request use its idempotency key.\n\nRequires: create access to the list in create mode, edit access in update mode.",
+        "description": "Creates records with their exported IDs or updates matching IDs in one transaction. Embedded descendants are created after their parents, saved-price snapshots are preserved, and readable outbound links are merged. The document must match the current workspace's type IDs and schema revision. Maximum 100 records and 500 links and unlinks per request; a larger document is refused with recordImportTooLarge, which names both limits. Rows are sparse: a row needs only ref and the fields to set; an omitted field stays empty on create and unchanged on update, and state missing clears it. A file value lists files uploaded for that field and not attached to another record; any other file id, including one copied from an exported record, is refused with recordFileUnavailable at the row. Create rejects existing IDs; update checks the version of a row when given, so one request can patch different values per record, and unlinks (update only) removes links. For more records, send consecutive requests of up to 100 rows with their own idempotency keys. Retries of the identical request use its idempotency key.\n\nRequires: create access to the list in create mode, edit access in update mode.",
         "requestBody": {
           "required": true,
           "content": {
@@ -13700,7 +13700,7 @@
                                                 "inLastDays",
                                                 "notInLastDays"
                                               ],
-                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                             },
                                             "value": {
                                               "anyOf": [
@@ -14040,7 +14040,7 @@
                                                       "inLastDays",
                                                       "notInLastDays"
                                                     ],
-                                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                                   },
                                                   "value": {
                                                     "anyOf": [
@@ -15434,7 +15434,7 @@
                                                   "inLastDays",
                                                   "notInLastDays"
                                                 ],
-                                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                               },
                                               "value": {
                                                 "anyOf": [
@@ -16202,7 +16202,7 @@
                                                         "inLastDays",
                                                         "notInLastDays"
                                                       ],
-                                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                                     },
                                                     "value": {
                                                       "anyOf": [
@@ -29423,7 +29423,7 @@
                                                   "inLastDays",
                                                   "notInLastDays"
                                                 ],
-                                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                               },
                                               "value": {
                                                 "anyOf": [
@@ -30191,7 +30191,7 @@
                                                         "inLastDays",
                                                         "notInLastDays"
                                                       ],
-                                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                                     },
                                                     "value": {
                                                       "anyOf": [
@@ -49026,7 +49026,7 @@
                             "inLastDays",
                             "notInLastDays"
                           ],
-                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                          "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                         },
                         "value": {
                           "anyOf": [
@@ -49314,7 +49314,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -49693,6 +49693,12 @@
                       "additionalProperties": false
                     }
                   },
+                  "timeZone": {
+                    "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
                   "page": {
                     "default": 1,
                     "type": "integer",
@@ -49706,7 +49712,7 @@
                     "maximum": 500
                   },
                   "grouping": {
-                    "description": "Group by a field, system column or relationship column. Date buckets use UTC boundaries; weeks start on Sunday. At most 50 value groups and one empty group are supported per query.",
+                    "description": "Group by a field, system column or relationship column. Date buckets start at midnight in the query's timeZone (UTC when omitted); weeks start on Sunday. At most 50 value groups and one empty group are supported per query.",
                     "type": "object",
                     "properties": {
                       "field": {
@@ -51470,8 +51476,10 @@
                       "type": "object",
                       "properties": {
                         "timeZone": {
+                          "description": "Date groups only: the IANA time zone whose midnight starts each date group.",
                           "type": "string",
-                          "const": "UTC"
+                          "minLength": 1,
+                          "maxLength": 64
                         },
                         "grouping": {
                           "type": "object",
@@ -55591,7 +55599,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -55931,7 +55939,7 @@
                                               "inLastDays",
                                               "notInLastDays"
                                             ],
-                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                           },
                                           "value": {
                                             "anyOf": [
@@ -61384,8 +61392,7 @@
                     "minLength": 1
                   },
                   "lastName": {
-                    "type": "string",
-                    "minLength": 1
+                    "type": "string"
                   },
                   "status": {
                     "type": "string",
@@ -61462,8 +61469,7 @@
                       "minLength": 1
                     },
                     "lastName": {
-                      "type": "string",
-                      "minLength": 1
+                      "type": "string"
                     },
                     "status": {
                       "type": "string",
@@ -84649,7 +84655,7 @@
                                                         "inLastDays",
                                                         "notInLastDays"
                                                       ],
-                                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                                     },
                                                     "value": {
                                                       "anyOf": [
@@ -85417,7 +85423,7 @@
                                                               "inLastDays",
                                                               "notInLastDays"
                                                             ],
-                                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                                           },
                                                           "value": {
                                                             "anyOf": [
@@ -103116,11 +103122,11 @@
                     ]
                   },
                   "countryCode": {
-                    "description": "Only addresses in this country: ISO 3166-1 alpha-2 code in lowercase, such as de.",
+                    "description": "Only addresses in this country: ISO 3166-1 alpha-2 code such as de; upper case is accepted.",
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[a-z]{2}$"
+                        "pattern": "^[A-Za-z]{2}$"
                       },
                       {
                         "type": "null"
@@ -103449,11 +103455,11 @@
                     "description": "Free text as a person would type it, such as a street with house number and city or a place name."
                   },
                   "countryCode": {
-                    "description": "Only addresses in this country: ISO 3166-1 alpha-2 code in lowercase, such as de.",
+                    "description": "Only addresses in this country: ISO 3166-1 alpha-2 code such as de; upper case is accepted.",
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[a-z]{2}$"
+                        "pattern": "^[A-Za-z]{2}$"
                       },
                       {
                         "type": "null"
@@ -103711,11 +103717,11 @@
                     ]
                   },
                   "countryCode": {
-                    "description": "Only addresses in this country: ISO 3166-1 alpha-2 code in lowercase, such as de.",
+                    "description": "Only addresses in this country: ISO 3166-1 alpha-2 code such as de; upper case is accepted.",
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[a-z]{2}$"
+                        "pattern": "^[A-Za-z]{2}$"
                       },
                       {
                         "type": "null"
@@ -105958,7 +105964,7 @@
       "put": {
         "operationId": "uploadFileContent",
         "summary": "Send the bytes of a pending file",
-        "description": "Files of file fields. Upload in three steps: start an upload, send the bytes to the returned URL, then write the file id into the file field with `/v1/records/mutate` or attach it with `/v1/files/{id}/attach`. To remove a file, write the field's list without its id with `/v1/records/mutate`. Access to a file follows read access to its record and field. The upload URL that `/v1/files/uploads` returns for workspaces that keep files in their database points here and carries a token, so no other credentials are needed. Files stored in S3 or Vercel Blob that exceed 25 MiB must use the returned presigned upload URL; sending them here is refused with recordFileUploadTargetRequired before reading the body. Send exactly the announced number of bytes; a shorter or longer body is refused with recordFileUploadIncomplete. Only the uploader can send the bytes, and only while the file is pending.\n\nRequires: the upload token or the uploader's API key",
+        "description": "Files of file fields. Upload in three steps: start an upload, send the bytes to the returned URL, then write the file id into the file field with `/v1/records/mutate` or attach it with `/v1/files/{id}/attach`. To remove a file, write the field's list without its id with `/v1/records/mutate`. Access to a file follows read access to its record and field. The upload URL that `/v1/files/uploads` returns for workspaces that keep files in their database points here and carries a token, so no other credentials are needed. Files stored in S3 or Vercel Blob that exceed 25 MiB must use the returned presigned upload URL; sending them here is refused with recordFileUploadTargetRequired before reading the body. Send exactly the announced number of bytes; a shorter or longer body is refused with recordFileUploadIncomplete. Only the uploader can send the bytes, and only while the file is pending. The bytes are sent once: after a complete upload, a further PUT answers 409 with recordFileAlreadyUploaded and leaves the stored file unchanged; start a new upload to send other content.\n\nRequires: the upload token or the uploader's API key",
         "tags": [
           "files"
         ],
@@ -119710,7 +119716,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -120050,7 +120056,7 @@
                                               "inLastDays",
                                               "notInLastDays"
                                             ],
-                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                           },
                                           "value": {
                                             "anyOf": [
@@ -120422,7 +120428,7 @@
                                           "inLastDays",
                                           "notInLastDays"
                                         ],
-                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                       },
                                       "value": {
                                         "anyOf": [
@@ -120762,7 +120768,7 @@
                                                 "inLastDays",
                                                 "notInLastDays"
                                               ],
-                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                             },
                                             "value": {
                                               "anyOf": [
@@ -121400,7 +121406,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -121740,7 +121746,7 @@
                                               "inLastDays",
                                               "notInLastDays"
                                             ],
-                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                           },
                                           "value": {
                                             "anyOf": [
@@ -122112,7 +122118,7 @@
                                           "inLastDays",
                                           "notInLastDays"
                                         ],
-                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                       },
                                       "value": {
                                         "anyOf": [
@@ -122452,7 +122458,7 @@
                                                 "inLastDays",
                                                 "notInLastDays"
                                               ],
-                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                             },
                                             "value": {
                                               "anyOf": [
@@ -143491,7 +143497,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -143831,7 +143837,7 @@
                                               "inLastDays",
                                               "notInLastDays"
                                             ],
-                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                           },
                                           "value": {
                                             "anyOf": [
@@ -144204,7 +144210,7 @@
                                           "inLastDays",
                                           "notInLastDays"
                                         ],
-                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                       },
                                       "value": {
                                         "anyOf": [
@@ -144544,7 +144550,7 @@
                                                 "inLastDays",
                                                 "notInLastDays"
                                               ],
-                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                             },
                                             "value": {
                                               "anyOf": [
@@ -145639,7 +145645,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -145979,7 +145985,7 @@
                                               "inLastDays",
                                               "notInLastDays"
                                             ],
-                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                            "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                           },
                                           "value": {
                                             "anyOf": [
@@ -146352,7 +146358,7 @@
                                           "inLastDays",
                                           "notInLastDays"
                                         ],
-                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                       },
                                       "value": {
                                         "anyOf": [
@@ -146692,7 +146698,7 @@
                                                 "inLastDays",
                                                 "notInLastDays"
                                               ],
-                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                             },
                                             "value": {
                                               "anyOf": [
@@ -170820,7 +170826,8 @@
           "countryCode": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z]{2}$"
               },
               {
                 "type": "null"
@@ -170914,7 +170921,7 @@
                     "inLastDays",
                     "notInLastDays"
                   ],
-                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                 },
                 "value": {
                   "anyOf": [
@@ -171202,7 +171209,7 @@
                           "inLastDays",
                           "notInLastDays"
                         ],
-                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                       },
                       "value": {
                         "anyOf": [
@@ -171532,6 +171539,12 @@
               ],
               "additionalProperties": false
             }
+          },
+          "timeZone": {
+            "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
           }
         },
         "required": [
@@ -173427,11 +173440,11 @@
           },
           "countryCode": {
             "default": null,
-            "description": "ISO 3166-1 alpha-2 country code in lowercase, such as de.",
+            "description": "ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case.",
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^[a-z]{2}$"
+                "pattern": "^[A-Za-z]{2}$"
               },
               {
                 "type": "null"
@@ -173761,6 +173774,9 @@
                         "recordRelationConflict",
                         "recordDependencies",
                         "recordCalculationBudget",
+                        "recordImportTooLarge",
+                        "recordExportTooLarge",
+                        "recordFieldRequiredMissingValues",
                         "recordOperationFailed",
                         "recordOperationNotFound",
                         "recordOperationSettled",
@@ -173774,6 +173790,7 @@
                         "recordAddressPostalCodeInvalid",
                         "recordAddressRegionInvalid",
                         "recordFileUnavailable",
+                        "recordFileAlreadyUploaded",
                         "recordFileContentInvalid",
                         "recordFileLinkInvalid",
                         "recordFileNameInvalid",
@@ -173983,6 +174000,7 @@
                         "notificationPauseDateInvalid",
                         "mustNotBeBlank",
                         "mustNotContainNullChars",
+                        "mustNotContainInvalidChars",
                         "duplicateWebhookEvents",
                         "webhookEventsRequired",
                         "duplicateWebhookHeaders",
@@ -174023,6 +174041,7 @@
                         "unipileServiceUnavailable",
                         "unipileFeatureUnavailable",
                         "unipileRequestTimeout",
+                        "unipileReadTimeout",
                         "unipileDisconnectedAccount",
                         "unipileUnknown",
                         "unipileProviderRejected",
@@ -174576,7 +174595,7 @@
                                 "inLastDays",
                                 "notInLastDays"
                               ],
-                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                             },
                             "value": {
                               "anyOf": [
@@ -175344,7 +175363,7 @@
                                       "inLastDays",
                                       "notInLastDays"
                                     ],
-                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                   },
                                   "value": {
                                     "anyOf": [
@@ -176145,7 +176164,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -176913,7 +176932,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -177889,7 +177908,7 @@
                                 "inLastDays",
                                 "notInLastDays"
                               ],
-                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                              "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                             },
                             "value": {
                               "anyOf": [
@@ -178657,7 +178676,7 @@
                                       "inLastDays",
                                       "notInLastDays"
                                     ],
-                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                    "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                   },
                                   "value": {
                                     "anyOf": [
@@ -179458,7 +179477,7 @@
                                   "inLastDays",
                                   "notInLastDays"
                                 ],
-                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                               },
                               "value": {
                                 "anyOf": [
@@ -180226,7 +180245,7 @@
                                         "inLastDays",
                                         "notInLastDays"
                                       ],
-                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                                      "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                                     },
                                     "value": {
                                       "anyOf": [
@@ -183382,7 +183401,7 @@
                     "inLastDays",
                     "notInLastDays"
                   ],
-                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                  "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                 },
                 "value": {
                   "anyOf": [
@@ -184098,7 +184117,7 @@
                           "inLastDays",
                           "notInLastDays"
                         ],
-                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
+                        "description": "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones."
                       },
                       "value": {
                         "anyOf": [
@@ -184857,6 +184876,12 @@
               ],
               "additionalProperties": false
             }
+          },
+          "timeZone": {
+            "description": "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
           }
         },
         "required": [

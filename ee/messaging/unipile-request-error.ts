@@ -9,6 +9,8 @@ function redactUnipileBody(bodyText: string): string {
     .replace(TRAILING_PARTIAL_EMAIL, "[redacted]");
 }
 
+export type UnipileNoResponse = "timeout" | "unreachable";
+
 export class UnipileRequestError extends Error {
   constructor(
     readonly status: number,
@@ -16,6 +18,8 @@ export class UnipileRequestError extends Error {
     readonly bodyText: string,
     readonly retryAfterSeconds: number | null = null,
     readonly url: string | null = null,
+    readonly noResponse: UnipileNoResponse = "timeout",
+    readonly method: string | null = null,
   ) {
     super(`Unipile v2 request failed: ${status} ${redactUnipileBody(bodyText)}`);
     this.name = "UnipileRequestError";

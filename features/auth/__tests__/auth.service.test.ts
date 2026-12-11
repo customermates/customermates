@@ -179,6 +179,7 @@ describe("AuthService", () => {
 
     const message = mocks.send.mock.calls[0][0];
     expect(message.subject).toBe("it:VerifyEmail.subject");
+    expect(message).toMatchObject({ kind: "verification-code", subjectCarriesCode: true });
     expect(message.react.props).not.toHaveProperty("url");
     expect(message.react.props).toMatchObject({
       code: "482913",

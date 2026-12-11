@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { TrashPageView } from "./components/trash-page-view";
 
 import { requireAccess } from "@/features/auth/next/require";
@@ -18,8 +20,9 @@ export default async function TrashPage({ searchParams }: Props) {
   const params = decodeGetParams(await searchParams);
   const query = toTrashQuery(params);
   const initialTrash = toTrashResult(params, query, await unwrapPage(getQueryTrashInteractor().invoke(query)));
+  const t = await getTranslations();
   return (
-    <PageContainer padded={false}>
+    <PageContainer heading={t("NavigationBar.trash")} padded={false}>
       <TrashPageView initialTrash={initialTrash} />
     </PageContainer>
   );

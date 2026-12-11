@@ -16,6 +16,7 @@ import {
   unwoundFailure,
 } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { failureUnwindCause, unwindFailure } from "@/core/validation/failure-unwind";
 import {
   ImportMarkedRecordsSchema,
   ImportRecordsResultSchema,
@@ -74,7 +75,6 @@ function inputAssignments(row: ImportRow, fields: RecordField[], mode: ImportRec
       continue;
     }
     if (field.behavior.kind !== "input") continue;
-    if (field.valueType === "file" && mode === "create") continue;
     if (unreadable) return { ok: false, path: ["fields", index, "result"] };
     assignments.push({
       fieldId: field.id,
@@ -82,6 +82,23 @@ function inputAssignments(row: ImportRow, fields: RecordField[], mode: ImportRec
     });
   }
   return { ok: true, assignments, captured };
+}
+
+function fileFailureAtRow(row: ImportRow, rowIndex: number, assignments: Assignment[]) {
+  return (error: unknown): never => {
+    const cause = failureUnwindCause(error);
+    if (cause?.code !== CustomErrorCode.recordFileUnavailable) throw error;
+    const position = cause.path[2];
+    const fieldId = typeof position === "number" ? assignments[position]?.fieldId : undefined;
+    const fieldIndex = row.fields.findIndex((entry) => entry.fieldId === fieldId);
+    throw unwindFailure(cause.code, cause.failureKind, [
+      "document",
+      "records",
+      rowIndex,
+      "fields",
+      ...(fieldIndex < 0 ? [] : [fieldIndex, "result"]),
+    ]);
+  };
 }
 
 function storedResult(record: StoredRecord, field: RecordField): CalculatedValue {
@@ -128,8 +145,12 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
         if (
           document.records.length > RECORD_IMPORT_LIMIT ||
           document.links.length + document.unlinks.length > RECORD_IMPORT_LINK_LIMIT
-        )
-          return fail(CustomErrorCode.recordCalculationBudget);
+        ) {
+          return fail(CustomErrorCode.recordImportTooLarge, ["document", "records"], {
+            records: RECORD_IMPORT_LIMIT,
+            links: RECORD_IMPORT_LINK_LIMIT,
+          });
+        }
         if (input.mode === "create" && document.unlinks.length)
           return fail(CustomErrorCode.recordRelationConflict, ["document", "unlinks"]);
         const type = model.types.find((candidate) => candidate.id === document.typeId && !candidate.archived);
@@ -233,30 +254,34 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
                 "recordId",
               ]);
             }
-            const write = await writer.apply(
-              {
-                action: "create",
-                typeId: row.ref.typeId,
-                fields: assignments.get(recordKey(row.ref)) ?? [],
-                assignedUserIds: row.assignedUserIds,
-                ...(parent
-                  ? {
-                      links: [{ relationId: parent.relationId, direction: "outgoing" as const, record: parent.target }],
-                    }
-                  : {}),
-                identities: row.identities?.map(({ provider, value, messagingId, displayName, profileUrl }) => ({
-                  provider,
-                  value,
-                  messagingId,
-                  displayName,
-                  profileUrl,
-                })),
-              },
-              model,
-              policy,
-              undefined,
-              { createRecordId: row.ref.recordId, skipCalculations: true },
-            );
+            const write = await writer
+              .apply(
+                {
+                  action: "create",
+                  typeId: row.ref.typeId,
+                  fields: assignments.get(recordKey(row.ref)) ?? [],
+                  assignedUserIds: row.assignedUserIds,
+                  ...(parent
+                    ? {
+                        links: [
+                          { relationId: parent.relationId, direction: "outgoing" as const, record: parent.target },
+                        ],
+                      }
+                    : {}),
+                  identities: row.identities?.map(({ provider, value, messagingId, displayName, profileUrl }) => ({
+                    provider,
+                    value,
+                    messagingId,
+                    displayName,
+                    profileUrl,
+                  })),
+                },
+                model,
+                policy,
+                undefined,
+                { createRecordId: row.ref.recordId, skipCalculations: true },
+              )
+              .catch(fileFailureAtRow(row, document.records.indexOf(row), assignments.get(recordKey(row.ref)) ?? []));
             writes.push(write);
           } else {
             if (!existing || !(await policy.canRead(existing))) return failNotFound(CustomErrorCode.recordNotFound);
@@ -267,26 +292,28 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
               )
             )
               return fail(CustomErrorCode.recordReadOnlyField);
-            const write = await writer.apply(
-              {
-                action: "update",
-                ref: row.ref,
-                expectedVersion: row.version ?? existing.version,
-                fields: assignments.get(recordKey(row.ref)) ?? [],
-                assignedUserIds: row.assignedUserIds,
-                identities: row.identities?.map(({ provider, value, messagingId, displayName, profileUrl }) => ({
-                  provider,
-                  value,
-                  messagingId,
-                  displayName,
-                  profileUrl,
-                })),
-              },
-              model,
-              policy,
-              undefined,
-              { skipCalculations: true },
-            );
+            const write = await writer
+              .apply(
+                {
+                  action: "update",
+                  ref: row.ref,
+                  expectedVersion: row.version ?? existing.version,
+                  fields: assignments.get(recordKey(row.ref)) ?? [],
+                  assignedUserIds: row.assignedUserIds,
+                  identities: row.identities?.map(({ provider, value, messagingId, displayName, profileUrl }) => ({
+                    provider,
+                    value,
+                    messagingId,
+                    displayName,
+                    profileUrl,
+                  })),
+                },
+                model,
+                policy,
+                undefined,
+                { skipCalculations: true },
+              )
+              .catch(fileFailureAtRow(row, document.records.indexOf(row), assignments.get(key) ?? []));
             writes.push(write);
           }
         }

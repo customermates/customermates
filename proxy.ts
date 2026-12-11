@@ -197,7 +197,23 @@ function syncSessionHint(req: NextRequest, response: NextResponse, isAuthenticat
   return response;
 }
 
+export const SELF_HOSTED_ROBOTS_HEADER = "noindex, nofollow";
+
+const SUPPORTED_METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
+
+function methodNotAllowed() {
+  return new NextResponse(null, { status: 405, headers: { allow: SUPPORTED_METHODS.join(", ") } });
+}
+
 export default async function proxy(incoming: NextRequest) {
+  const response = SUPPORTED_METHODS.includes(incoming.method.toUpperCase())
+    ? await routeIncomingRequest(incoming)
+    : methodNotAllowed();
+  if (env.APP_MODE === "self-hosted") response.headers.set("X-Robots-Tag", SELF_HOSTED_ROBOTS_HEADER);
+  return response;
+}
+
+async function routeIncomingRequest(incoming: NextRequest) {
   const req = withTrustedWorkspaceHeader(incoming);
   const pathname = req.nextUrl.pathname;
 
@@ -328,6 +344,11 @@ async function routePageRequest(
     target.search = req.nextUrl.search;
     target.searchParams.delete(DEMO_SIGN_IN_ATTEMPT_PARAM);
     return NextResponse.redirect(target);
+  }
+
+  if (env.APP_MODE === "self-hosted" && isLocaleRootPage) {
+    const appLocale = preferredAppLocale(req) ?? (isAppLocale(currentLocale) ? currentLocale : DEFAULT_LOCALE);
+    return NextResponse.redirect(new URL(buildLocalePath(appLocale, "/auth/signin"), base));
   }
 
   if (isContentPage(req)) {

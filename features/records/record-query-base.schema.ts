@@ -4,6 +4,7 @@ import { RecordScalarSchema, RecordGroupSummaryDefinitionSchema } from "./record
 import { RecordFieldKeySchema, RecordRelationshipSelectionSchema, RecordSortKeySchema } from "./record-column.schema";
 import { RecordPathSelectionSchema } from "./record-relationship-path.schema";
 import { GroupingSchema, GroupPageRequestSchema } from "@/core/base/grouping/grouping.schema";
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 
 const RecordFilterSchema = z
   .object({
@@ -29,7 +30,7 @@ const RecordFilterSchema = z
         "notInLastDays",
       ])
       .describe(
-        "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at UTC midnight that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones.",
+        "For multiple choice fields in, all and notIn take option values and match records holding any, all or none of them. between uses two inclusive date endpoints in values; overlaps takes the same endpoints and also matches a date range that only partly falls between them; a range without an end counts as its start day. inLastDays and notInLastDays use a positive whole day count in value as a decimal without currency. Range contains tests a point; gt/gte test its start, lt/lte its end. Relative windows begin at midnight in the query's timeZone (UTC when omitted) that many days before the query clock: inLastDays includes later dates, notInLastDays matches only earlier ones.",
       ),
     value: RecordScalarSchema.nullable(),
     values: z.array(RecordScalarSchema).max(100).optional(),
@@ -109,12 +110,15 @@ export const RecordQueryBaseSchema = z
       )
       .max(5)
       .default([]),
+    timeZone: TimeZoneSchema.optional().describe(
+      "IANA time zone of the reader, for example Europe/Berlin. Date groups and the relative windows of inLastDays and notInLastDays start at midnight in this zone. Defaults to UTC.",
+    ),
     page: z.number().int().min(1).max(100000).default(1),
     pageSize: z.number().int().min(1).max(500).default(25),
     grouping: GroupingSchema.omit({ summaries: true })
       .optional()
       .describe(
-        "Group by a field, system column or relationship column. Date buckets use UTC boundaries; weeks start on Sunday. At most 50 value groups and one empty group are supported per query.",
+        "Group by a field, system column or relationship column. Date buckets start at midnight in the query's timeZone (UTC when omitted); weeks start on Sunday. At most 50 value groups and one empty group are supported per query.",
       ),
     groupPage: GroupPageRequestSchema.optional().describe(
       "Requires grouping. Defaults to 10 records per group, at most 25 materialized groups and 1000 unique records. A returned group key in only and overrides loads another page; collapsed groups retain counts without loading records.",

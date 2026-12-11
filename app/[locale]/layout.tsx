@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { RootDocument } from "@/app/root-document";
 import { PublicAdAttributionConsentCard } from "@/components/acquisition/public-ad-attribution-consent";
+import { editionRobotsMetadata } from "@/core/seo/edition-robots";
 import { env } from "@/env";
 import { ROUTING_LOCALES, isContentLocale } from "@/i18n/locale-registry";
 import { routing } from "@/i18n/routing";
@@ -23,7 +24,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const editionRobots = editionRobotsMetadata();
 
+  if (editionRobots.robots) return editionRobots;
   if (isContentLocale(locale)) return {};
 
   return { robots: { index: false, follow: true } };

@@ -3,13 +3,11 @@ import { z } from "zod";
 import type { Data } from "@/core/validation/validation.utils";
 
 import { zx } from "@/core/validation/validation.utils";
-import { RecordAddressSchema } from "@/features/records/record-model.schema";
+import { CountryCodeInputSchema, RecordAddressSchema } from "@/features/records/record-model.schema";
 
-const CountryFilterSchema = z
-  .string()
-  .regex(/^[a-z]{2}$/u)
-  .nullish()
-  .describe("Only addresses in this country: ISO 3166-1 alpha-2 code in lowercase, such as de.");
+const CountryFilterSchema = CountryCodeInputSchema.nullish().describe(
+  "Only addresses in this country: ISO 3166-1 alpha-2 code such as de; upper case is accepted.",
+);
 
 export const LookupAddressSchema = z
   .object({

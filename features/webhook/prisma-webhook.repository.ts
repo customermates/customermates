@@ -115,7 +115,7 @@ export class PrismaWebhookRepo
         input.recordOwnerUserId !== undefined) &&
       input.expectedSchemaRevision === undefined
     )
-      throw unwindFailure(CustomErrorCode.recordSchemaChanged, "conflict");
+      throw unwindFailure(CustomErrorCode.mustNotBeBlank, "validation", ["expectedSchemaRevision"]);
     const sources =
       input.recordSources !== undefined
         ? input.recordSources

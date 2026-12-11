@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { Resource } from "@/generated/prisma";
 
 import { RolesPageView } from "../components/role/roles-page-view";
@@ -18,9 +20,10 @@ export default async function CompanyRolesPage({ searchParams }: Props) {
 
   const roleParams = await readSurfaceParams(SURFACE.roles, searchParams);
   const roles = await unwrapPage(getGetRolesInteractor().invoke(roleParams));
+  const t = await getTranslations();
 
   return (
-    <PageContainer padded={false}>
+    <PageContainer heading={t("SettingsNav.roles")} padded={false}>
       <RolesPageView initialRoles={roles} />
     </PageContainer>
   );

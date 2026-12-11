@@ -11947,6 +11947,66 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
     });
   });
 
+  it("starts date groups at midnight in the reader's time zone", async () => {
+    const f = await fixture();
+    const instantId = randomUUID();
+    const ref = await f.create("deal", "Month end in Los Angeles");
+    await f.run(() =>
+      runInTransaction(() =>
+        f.repo.saveModel(
+          {
+            ...f.model,
+            revision: 2,
+            fields: [
+              ...f.model.fields,
+              {
+                id: instantId,
+                typeId: f.id("deal"),
+                label: "Last call",
+                valueType: "dateTime",
+                behavior: { kind: "input" as const },
+                required: false,
+                archived: false,
+                publishedSummary: false,
+                options: [],
+                position: 100,
+              },
+            ],
+          },
+          f.admin.id,
+        ),
+      ),
+    );
+    const now = new Date();
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    const previousMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+    const instant = new Date(monthStart.getTime() + 2 * 60 * 60 * 1000).toISOString();
+    await f.run(() =>
+      runInTransaction(() =>
+        f.repo.setValue(ref, instantId, { state: "value", value: { kind: "dateTime", value: instant } }, 2),
+      ),
+    );
+    const groupOf = async (timeZone?: string) => {
+      const result = await f.run(() =>
+        f.query.invoke(
+          RecordQuerySchema.parse({
+            typeId: f.id("deal"),
+            grouping: { field: instantId, bucket: "month" },
+            ...(timeZone ? { timeZone } : {}),
+          }),
+        ),
+      );
+      if (!result.ok) throw result.error;
+      const group = result.data.grouping?.groups.find((candidate) => candidate.itemIds.includes(ref.recordId));
+      return { timeZone: result.data.grouping?.timeZone, bucketStart: group?.bucketStart };
+    };
+
+    expect(await groupOf()).toEqual({ timeZone: "UTC", bucketStart: monthStart.toISOString() });
+    const losAngeles = await groupOf("America/Los_Angeles");
+    expect(losAngeles.timeZone).toBe("America/Los_Angeles");
+    expect(losAngeles.bucketStart).toMatch(new RegExp(`^${previousMonth}-01T0[78]:00:00\\.000Z$`, "u"));
+  });
+
   it("uses controlled locale ordering before pagination and rejects group requests beyond the declared budget", async () => {
     const f = await fixture();
     const deals: RecordRef[] = [];

@@ -451,6 +451,8 @@ export class AuthService {
     const sent = await this.emailService.send({
       to: args.to,
       subject,
+      kind: "verification-code",
+      subjectCarriesCode: true,
       react: React.createElement(VerifyEmail, {
         locale,
         layoutCopy,

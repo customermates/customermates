@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { NextRequest as NextRequestValue } from "next/server";
 
 const mockEnv = vi.hoisted(() => ({
-  APP_MODE: "self-hosted" as const,
+  APP_MODE: "cloud" as const,
   AUTH_ALLOWED_HOSTS: ["localhost:4000"],
   BASE_URL: "http://localhost:4000",
 }));

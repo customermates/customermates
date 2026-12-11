@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 
 import { PublicBookingUnavailable } from "../../[token]/public-booking-view";
 
@@ -29,5 +30,6 @@ export default async function PublicBookingManagePage({ params }: Props) {
 
   if (result.status === "found") return <PublicBookingManageView booking={result.booking} manageToken={token} />;
 
-  return <PublicBookingUnavailable rateLimited={result.status === "rateLimited"} />;
+  if (result.status === "rateLimited") return <PublicBookingUnavailable rateLimited />;
+  notFound();
 }

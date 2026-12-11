@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type { Validated } from "../validation/validation.utils";
 
 import { getZodParseContext } from "../validation/zod-error-map-server";
+import { WellFormedTextInputSchema } from "../validation/text-input-guard";
 
 export function Validate<T>(schema: z.ZodSchema<T>) {
   return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {
@@ -19,6 +20,10 @@ export function Validate<T>(schema: z.ZodSchema<T>) {
 
 async function validate<T>(schema: z.ZodSchema<T>, data: unknown): Validated<T> {
   const context = await getZodParseContext();
+
+  const guard = WellFormedTextInputSchema.safeParse(data, context);
+  if (!guard.success) return { ok: false, error: guard.error as z.ZodError<T> };
+
   const res = await schema.safeParseAsync(data, context);
 
   if (!res.success) return { ok: false, error: res.error };

@@ -23,6 +23,38 @@ describe("public OAuth discovery documents", () => {
     expect(forwarded.headers.get("accept")).toBe("application/json");
   });
 
+  it("advertise no userinfo or JWKS endpoint, because neither is served", async () => {
+    const metadata = {
+      issuer: "https://customermates.com",
+      authorization_endpoint: "https://customermates.com/api/auth/mcp/authorize",
+      token_endpoint: "https://customermates.com/api/auth/mcp/token",
+      userinfo_endpoint: "https://customermates.com/api/auth/mcp/userinfo",
+      jwks_uri: "https://customermates.com/api/auth/mcp/jwks",
+      registration_endpoint: "https://customermates.com/api/auth/mcp/register",
+    };
+    const handler = vi.fn(() =>
+      Promise.resolve(
+        new Response(JSON.stringify(metadata), {
+          status: 200,
+          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
+        }),
+      ),
+    );
+
+    const response = await publicOAuthMetadata(handler)(new Request(URL_));
+    const body = (await response.json()) as Record<string, unknown>;
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("access-control-allow-origin")).toBe("*");
+    expect(body).not.toHaveProperty("userinfo_endpoint");
+    expect(body).not.toHaveProperty("jwks_uri");
+    expect(body).toMatchObject({
+      authorization_endpoint: metadata.authorization_endpoint,
+      token_endpoint: metadata.token_endpoint,
+      registration_endpoint: metadata.registration_endpoint,
+    });
+  });
+
   it("pass a request without an API key through unchanged", () => {
     const request = new Request(URL_, {
       headers: { accept: "application/json" },
