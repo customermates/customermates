@@ -32,8 +32,9 @@ export class SendContactInquiryInteractor {
     private readonly limiters: ContactInquiryLimiters,
   ) {}
 
-  async invoke(data: SendContactInquiryData, visitor: string): Validated<SendContactInquiryData> {
-    if (!this.limiters.perVisitor.admit(visitor).allowed || !this.limiters.overall.admit(OVERALL_KEY).allowed)
+  async invoke(data: SendContactInquiryData, visitor: string | null): Validated<SendContactInquiryData> {
+    const visitorAllowed = visitor === null || this.limiters.perVisitor.admit(visitor).allowed;
+    if (!visitorAllowed || !this.limiters.overall.admit(OVERALL_KEY).allowed)
       return failRateLimit(CustomErrorCode.tooManyRequests);
 
     return this.send(data);

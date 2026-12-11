@@ -42,7 +42,7 @@ import {
   failureCodeOf,
   signInEmailFromBody,
 } from "@/features/auth/sign-in-attempt-limit";
-import { CLIENT_ADDRESS_HEADER } from "@/core/network/client-address";
+import { authIpAddressOptions } from "@/core/network/client-address";
 import {
   EMAIL_CODE_ALLOWED_ATTEMPTS,
   EMAIL_CODE_EXPIRES_IN_SECONDS,
@@ -138,7 +138,7 @@ export const auth = betterAuth({
   advanced: {
     cookiePrefix: "app",
     useSecureCookies: baseUrlProtocol === "https",
-    ipAddress: { ipAddressHeaders: [CLIENT_ADDRESS_HEADER] },
+    ipAddress: authIpAddressOptions(),
   },
 
   disabledPaths: [MCP_LIBRARY_CONSENT_PATH, MAGIC_LINK_REQUEST_PATH, ...EMAIL_CODE_HTTP_PATHS],

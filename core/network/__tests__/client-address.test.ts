@@ -7,7 +7,13 @@ const mockEnv = vi.hoisted(() => ({
 
 vi.mock("@/env", () => ({ env: mockEnv }));
 
-import { CLIENT_ADDRESS_HEADER, clientAddress, withClientAddress, withClientAddressHeader } from "../client-address";
+import {
+  CLIENT_ADDRESS_HEADER,
+  authIpAddressOptions,
+  clientAddress,
+  withClientAddress,
+  withClientAddressHeader,
+} from "../client-address";
 import { requestAddress } from "../request-address";
 import { resolveTrustedProxyHops } from "@/core/config/environment";
 
@@ -54,9 +60,10 @@ describe("clientAddress", () => {
     expect(clientAddress(headers({ "x-real-ip": "198.51.100.7" }))).toBe("198.51.100.7");
   });
 
-  it("gives every request without a known address the same key instead of none", () => {
-    expect(requestAddress(new Request("http://localhost", { headers: { "x-real-ip": "198.51.100.7" } }))).toBe(
-      "unknown",
+  it("has no address for a request whose address cannot be known, instead of one key shared by everyone", () => {
+    expect(requestAddress(new Request("http://localhost", { headers: { "x-real-ip": "198.51.100.7" } }))).toBeNull();
+    expect(requestAddress(new Request("http://localhost", { headers: { "x-forwarded-for": "203.0.113.9" } }))).toBe(
+      "203.0.113.9",
     );
   });
 });
@@ -82,6 +89,36 @@ describe("the address header handed to the sign-in library", () => {
 
     expect(request.headers.has(CLIENT_ADDRESS_HEADER)).toBe(false);
     expect(request.method).toBe("POST");
+  });
+});
+
+describe("address options for the sign-in library", () => {
+  it("reads only the header the application sets", () => {
+    expect(authIpAddressOptions()).toEqual({ ipAddressHeaders: [CLIENT_ADDRESS_HEADER], disableIpTracking: false });
+  });
+
+  it("turns off its per-address limits when no address can be known, instead of one bucket that anyone can fill for everyone", () => {
+    mockEnv.TRUSTED_PROXY_HOPS = 0;
+
+    expect(authIpAddressOptions().disableIpTracking).toBe(true);
+  });
+
+  it("keeps them on the platform, whatever the setting", () => {
+    mockEnv.TRUSTED_PROXY_HOPS = 0;
+    mockEnv.VERCEL_ENV = "production";
+
+    expect(authIpAddressOptions().disableIpTracking).toBe(false);
+  });
+
+  it("gives behind a proxy that appends to a client-sent header every client its own address", () => {
+    const behindNginx = (forged: string) =>
+      withClientAddressHeader(headers({ "x-forwarded-for": `${forged}, 203.0.113.9` })).get(CLIENT_ADDRESS_HEADER);
+
+    expect(behindNginx("198.51.100.1")).toBe("203.0.113.9");
+    expect(behindNginx("198.51.100.2")).toBe("203.0.113.9");
+    expect(
+      withClientAddressHeader(headers({ "x-forwarded-for": "198.51.100.1, 203.0.113.10" })).get(CLIENT_ADDRESS_HEADER),
+    ).toBe("203.0.113.10");
   });
 });
 

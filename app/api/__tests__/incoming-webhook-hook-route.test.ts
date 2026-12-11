@@ -119,12 +119,10 @@ describe("POST /api/hooks/[token]", () => {
     expect(visitor).not.toContain("203");
   });
 
-  it("passes one shared visitor when no address is known, so the visitor limit still applies", async () => {
+  it("passes no visitor when no address is known, also when the client sends X-Real-IP", async () => {
     await POST(post("{}"), context);
     await POST(post("{}", { "x-real-ip": "198.51.100.7" }), context);
 
-    const [first, second] = receive.mock.calls.map(([input]) => input.visitor as string);
-    expect(first).toMatch(/^[0-9a-f]{32}$/u);
-    expect(second).toBe(first);
+    expect(receive.mock.calls.map(([input]) => input.visitor)).toEqual([null, null]);
   });
 });

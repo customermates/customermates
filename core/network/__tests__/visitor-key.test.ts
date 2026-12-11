@@ -56,11 +56,12 @@ describe("visitorKey", () => {
     expect(await spoofed("198.51.100.1")).toBe(await visitorKey(request({ "x-forwarded-for": "203.0.113.9" })));
   });
 
-  it("puts every visitor without a known address into one shared key, so the limit never disappears", async () => {
-    const unknown = await visitorKey(request({}));
+  it("has no key when the address cannot be known, so one visitor cannot use up a limit shared by everyone", async () => {
+    expect(await visitorKey(request({}))).toBeNull();
+    expect(await visitorKey(request({ "x-real-ip": "198.51.100.7" }))).toBeNull();
+    expect(await visitorKey(request({ "x-vercel-forwarded-for": "198.51.100.1" }))).toBeNull();
 
-    expect(unknown).toMatch(/^[0-9a-f]{32}$/u);
-    expect(await visitorKey(request({ "x-real-ip": "198.51.100.7" }))).toBe(unknown);
-    expect(await visitorKey(request({ "x-vercel-forwarded-for": "198.51.100.1" }))).toBe(unknown);
+    mockEnv.TRUSTED_PROXY_HOPS = 0;
+    expect(await visitorKey(request({ "x-forwarded-for": "203.0.113.9" }))).toBeNull();
   });
 });

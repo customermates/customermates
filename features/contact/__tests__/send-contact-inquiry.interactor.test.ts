@@ -70,6 +70,15 @@ describe("public contact inquiry", () => {
     expect(built.send).toHaveBeenCalledTimes(CONTACT_INQUIRY_LIMITS.overall.capacity);
   });
 
+  it("still applies the overall limit when the visitor's address cannot be known", async () => {
+    for (let count = 0; count < CONTACT_INQUIRY_LIMITS.overall.capacity; count += 1)
+      expect((await built.interactor.invoke(inquiry, null)).ok).toBe(true);
+
+    const refused = await built.interactor.invoke(inquiry, null);
+
+    expect(!refused.ok && interactorFailureStatus(refused.error)).toBe(429);
+  });
+
   it("refuses a name or an address of unbounded length", () => {
     expect(SendContactInquirySchema.safeParse({ ...inquiry, name: "a".repeat(201) }).success).toBe(false);
     expect(SendContactInquirySchema.safeParse({ ...inquiry, email: `${"a".repeat(320)}@example.test` }).success).toBe(

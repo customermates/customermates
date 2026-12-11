@@ -27,6 +27,13 @@ export function clientAddress(headers: HeaderSource): string | null {
   return forwarded.at(-hops) ?? null;
 }
 
+export function authIpAddressOptions(): { ipAddressHeaders: string[]; disableIpTracking: boolean } {
+  return {
+    ipAddressHeaders: [CLIENT_ADDRESS_HEADER],
+    disableIpTracking: !env.VERCEL_ENV && env.TRUSTED_PROXY_HOPS === 0,
+  };
+}
+
 export function withClientAddressHeader(source: Headers): Headers {
   const headers = new Headers(source);
   const address = clientAddress(source);

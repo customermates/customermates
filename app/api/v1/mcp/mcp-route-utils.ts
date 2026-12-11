@@ -621,8 +621,9 @@ export function createMcpRoute(
   const accountToolLimiter = new TokenBucketRateLimiter(ACCOUNT_TOOL_CALLS_PER_MINUTE, 60_000);
 
   function anonymousDiscovery(request: Request) {
-    const admission = discoveryLimiter.admit(requestAddress(request));
-    if (!admission.allowed) return discoveryRateLimited(admission.retryAfterSeconds);
+    const address = requestAddress(request);
+    const admission = address ? discoveryLimiter.admit(address) : null;
+    if (admission && !admission.allowed) return discoveryRateLimited(admission.retryAfterSeconds);
     const toolsets = resolveToolsetKey(request, knownKeys);
     if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
     return handlerFor(toolsets.key, false)(request);

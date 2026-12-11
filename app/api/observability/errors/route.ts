@@ -71,16 +71,18 @@ export async function POST(request: Request): Promise<Response> {
   if (!request.headers.get("content-type")?.startsWith("application/json")) return new Response(null, { status: 415 });
 
   const address = requestAddress(request);
-  const now = Date.now();
-  for (const [key, admission] of admissions) if (admission.until <= now) admissions.delete(key);
-  const admission = admissions.get(address) ?? {
-    until: now + 60_000,
-    count: 0,
-  };
-  if (admission.count >= 10 || (!admissions.has(address) && admissions.size >= 1000))
-    return new Response(null, { status: 429 });
-  admission.count++;
-  admissions.set(address, admission);
+  if (address) {
+    const now = Date.now();
+    for (const [key, admission] of admissions) if (admission.until <= now) admissions.delete(key);
+    const admission = admissions.get(address) ?? {
+      until: now + 60_000,
+      count: 0,
+    };
+    if (admission.count >= 10 || (!admissions.has(address) && admissions.size >= 1000))
+      return new Response(null, { status: 429 });
+    admission.count++;
+    admissions.set(address, admission);
+  }
 
   const reader = request.body?.getReader();
   if (!reader) return new Response(null, { status: 400 });
