@@ -4,6 +4,19 @@ import { env } from "@/env";
 import { errorReportingEnabled } from "@/core/errors/reporting-provider";
 
 export async function register() {
+  if (
+    process.env.NEXT_RUNTIME === "nodejs" &&
+    env.NODE_ENV === "production" &&
+    process.env.NEXT_PHASE !== "phase-production-build"
+  ) {
+    const { productionSecretRefusal } = await import("@/core/config/secret-strength");
+    const refusal = productionSecretRefusal({
+      appMode: env.APP_MODE,
+      authSecret: env.BETTER_AUTH_SECRET,
+      cronSecret: env.CRON_SECRET,
+    });
+    if (refusal) throw new Error(`Customermates does not start: ${refusal}`);
+  }
   if (process.env.NEXT_RUNTIME === "nodejs" && env.NODE_ENV === "production" && errorReportingEnabled()) {
     const reporter = await import("@/core/observability/server");
     const { installProcessErrorHandlers } = await import("@/core/observability/process-errors");

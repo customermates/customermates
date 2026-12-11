@@ -102,14 +102,14 @@ Self-hosting is two files (`docker-compose.yml` and `.env`) plus `docker compose
 mkdir customermates && cd customermates
 curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/docker-compose.yml -o docker-compose.yml
 curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.env.selfhost.template -o .env
-# edit .env with real values
+# set the required values in .env, see below
 docker compose up -d
 ```
 
 Required `.env` values:
 
-- `BETTER_AUTH_SECRET`: long random string (`openssl rand -hex 32`).
-- `POSTGRES_PASSWORD`: change the default.
+- `BETTER_AUTH_SECRET`: empty in the template; set a random string (`openssl rand -hex 32`). It signs sessions and every signed link. Docker Compose does not start without it, and the app does not start with a placeholder or fewer than 32 characters.
+- `POSTGRES_PASSWORD`: empty in the template; set a random string (`openssl rand -hex 32`) before the first start.
 - `BASE_URL`: your public URL (e.g. `https://crm.example.com`).
 - `RESEND_API_KEY` and `RESEND_OPERATOR_EMAIL`: for signup verification, password reset, and invitation emails.
 
