@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { compareWithBaseline, mergeOutcomes, testOutcomes, updateBaseline } from "../lib/e2e-results.mjs";
 import { assignShards } from "../lib/vitest-results.mjs";
+import { e2eEnvironment } from "../lib/app-copy.mjs";
+import { productionSecretRefusal } from "../../../core/config/secret-strength";
 import {
   inboxHash,
   isTestInbox,
@@ -74,6 +76,25 @@ describe("Playwright result baseline", () => {
     expect(replaced.targets["cloud-chromium"].failing).toEqual([]);
     const union = updateBaseline(first, "cloud-chromium", outcomes.slice(0, 1), { union: true });
     expect(union.targets["cloud-chromium"].failing).toEqual(["records.spec.ts › bulk › deletes"]);
+  });
+});
+
+describe("Playwright server environment", () => {
+  it("gives the built server secrets it accepts in both modes, the same for every process of a run", () => {
+    const secret = "synthetic-ci-e2e-auth-secret-0123456789abcdef";
+    for (const mode of ["cloud", "self-hosted"] as const) {
+      const environment = e2eEnvironment(mode, { baseUrl: "http://127.0.0.1:4499", databaseUrl: "unused", secret });
+      expect(
+        productionSecretRefusal({
+          appMode: mode,
+          authSecret: environment.BETTER_AUTH_SECRET,
+          cronSecret: environment.CRON_SECRET,
+        }),
+      ).toBeNull();
+      expect(environment.CRON_SECRET).toBe(
+        e2eEnvironment(mode, { baseUrl: "http://127.0.0.1:4500", databaseUrl: "other", secret }).CRON_SECRET,
+      );
+    }
   });
 });
 
