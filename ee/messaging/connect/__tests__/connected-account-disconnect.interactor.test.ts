@@ -80,6 +80,20 @@ describe("DeleteConnectedAccountInteractor", () => {
     expect(inboundEvents.deleteProviderAccountEventsUnscoped).toHaveBeenCalledExactlyOnceWith("provider-account-1");
   });
 
+  it("completes the disconnect and still removes the provider account when the stored events cannot be deleted", async () => {
+    const failure = new Error("statement timeout");
+    const { interactor, inboundEvents, messagingService } = disconnect(() => Promise.resolve());
+    inboundEvents.deleteProviderAccountEventsUnscoped.mockRejectedValueOnce(failure);
+
+    const result = await interactor.invoke({ id: ACCOUNT_ID });
+
+    expect(result).toEqual({ ok: true, data: { id: ACCOUNT_ID, disconnected: true } });
+    expect(messagingService.deleteAccount).toHaveBeenCalledWith({ accountId: "provider-account-1" });
+    expect(sentry.captureException).toHaveBeenCalledWith(failure, {
+      tags: { kind: "provider-events-removal-deferred" },
+    });
+  });
+
   it("keeps the stored provider events while another workspace still uses the provider account", async () => {
     const { interactor, inboundEvents, messagingService } = disconnect(() => Promise.resolve(), 1);
 
