@@ -78,6 +78,22 @@ describe("public contact inquiry", () => {
     expect(SendContactInquirySchema.safeParse(inquiry).success).toBe(true);
   });
 
+  it.each(["Ada\r\nBcc: someone@example.test", "Ada\nLovelace", "Ada\u0000", "Ada Lovelace"])(
+    "refuses a name with a line break or control character, which would reach the mail subject: %j",
+    async (name) => {
+      expect(SendContactInquirySchema.safeParse({ ...inquiry, name }).success).toBe(false);
+      expect(SendContactInquirySchema.safeParse({ ...inquiry, company: name }).success).toBe(false);
+
+      const refused = await built.interactor.invoke({ ...inquiry, name }, "visitor-a");
+      expect(refused.ok).toBe(false);
+      expect(built.send).not.toHaveBeenCalled();
+    },
+  );
+
+  it("keeps line breaks allowed in the message body", () => {
+    expect(SendContactInquirySchema.safeParse({ ...inquiry, message: "First line\nSecond line" }).success).toBe(true);
+  });
+
   it("does not report an inquiry as sent when the mail provider rejected it", async () => {
     const rejected = build(false);
 
