@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Uzupełnij .env">
-Przed pierwszym startem zastąp wartości zastępcze w `.env`: co najmniej `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (na przykład z `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` i `RESEND_OPERATOR_EMAIL`. Bez działającego `RESEND_API_KEY` nie wychodzi żaden e-mail, więc nikt nie może potwierdzić adresu e-mail, a każde nowe konto jest wstrzymywane po 24 godzinach.
+Przed pierwszym startem zastąp wartości zastępcze w `.env`: co najmniej `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (na przykład z `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` i `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` i `BETTER_AUTH_SECRET` są w szablonie puste: Docker Compose nie wystartuje, dopóki obie nie zostaną ustawione, a aplikacja nie wystartuje z `BETTER_AUTH_SECRET` krótszym niż 32 znaki. Bez działającego `RESEND_API_KEY` nie wychodzi żaden e-mail, więc nikt nie może potwierdzić adresu e-mail, a każde nowe konto jest wstrzymywane po 24 godzinach.
 </Step>
 <Step title="Uruchom">
 ```bash
@@ -65,7 +65,7 @@ Zarejestruj się, wybierz **Utwórz nową przestrzeń roboczą** i przejdź prze
 
 ## Jakie zmienne środowiskowe trafiają do .env? [#env-values]
 
-- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: użytkownik, hasło i nazwa bazy danych (w szablonie: `postgres`, `change-this-password`, `customermates`). Ustaw je przed pierwszym startem. PostgreSQL stosuje je raz, gdy tworzy wolumen bazy danych, więc późniejsza zmiana w `.env` nie zmienia istniejącej bazy, a aplikacja nie może się wtedy połączyć.
+- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: użytkownik, hasło i nazwa bazy danych (w szablonie: `postgres`, puste, `customermates`). Ustaw je przed pierwszym startem. PostgreSQL stosuje je raz, gdy tworzy wolumen bazy danych, więc późniejsza zmiana w `.env` nie zmienia istniejącej bazy, a aplikacja nie może się wtedy połączyć.
 - `BETTER_AUTH_SECRET`: długi losowy ciąg, który podpisuje sesje logowania. Późniejsza zmiana wylogowuje wszystkich, a gdy `SECRET_BOX_KEY` nie jest ustawiona, sprawia też, że zapisanych kluczy dostawców AI nie da się odczytać, więc trzymaj kopię razem z kopiami zapasowymi.
 - `SECRET_BOX_KEY`: opcjonalna, w szablonie zakomentowana; osobny klucz do szyfrowania zapisanych [kluczy dostawców AI](/docs/app-agents#how-do-i-add-a-provider-key): 32 losowe bajty w base64, na przykład z `openssl rand -base64 32`. Bez niej klucz jest wyprowadzany z `BETTER_AUTH_SECRET`. Klucze dostawców zapisane przed jej ustawieniem pozostają czytelne. Jeśli później ją zmienisz lub usuniesz, zapisanych z nią kluczy dostawców nie da się już odczytać: **Testuj** i uruchomienia agentów to zgłaszają, a każdy klucz zapisujesz ponownie w sekcji **Agenty**.
 - `BASE_URL`: dokładny adres, który ludzie otwierają w przeglądarce, zobacz [Na co ustawić BASE_URL?](#base-url).
@@ -109,7 +109,7 @@ crm.example.com {
 }
 ```
 
-Aplikacja bierze schemat i host do swoich linków z `BASE_URL`, więc nagłówki przekazywane dalej, takie jak `X-Forwarded-Proto`, nie są wymagane. Proxy musi przekazać oryginalny nagłówek `Host`, bo aplikacja odrzuca wysyłane formularze, których origin się z nim nie zgadza, w tym logowanie i rejestrację. Caddy i Traefik robią to domyślnie; w nginx dodaj `proxy_set_header Host $host;`. Plik Compose publikuje port aplikacji na wszystkich interfejsach sieciowych; jeśli ma być dostępny tylko dla proxy, zmień mapowanie w `docker-compose.yml` na `"127.0.0.1:${APP_PORT:-4000}:4000"` albo zablokuj port w zaporze.
+Aplikacja bierze schemat i host do swoich linków z `BASE_URL`, więc nagłówki przekazywane dalej, takie jak `X-Forwarded-Proto`, nie są wymagane. Proxy musi przekazać oryginalny nagłówek `Host`, bo aplikacja odrzuca wysyłane formularze, których origin się z nim nie zgadza, w tym logowanie i rejestrację. Caddy i Traefik robią to domyślnie; w nginx dodaj `proxy_set_header Host $host;`. Plik Compose publikuje port aplikacji na wszystkich interfejsach sieciowych; jeśli ma być dostępny tylko dla proxy, zmień mapowanie w `docker-compose.yml` na `"127.0.0.1:${APP_PORT:-4000}:4000"` albo zablokuj port w zaporze. Aplikacja liczy próby logowania i publiczne żądania dla każdego adresu klienta i odczytuje ten adres z ostatniego wpisu `X-Forwarded-For`, który proxy musi dopisać (Caddy i Traefik to robią; w nginx dodaj `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). Gdy przed aplikacją stoi więcej niż jedno proxy, ustaw `TRUSTED_PROXY_HOPS` w `.env` na ich liczbę. Nie pozwalaj klientom łączyć się bezpośrednio z portem aplikacji: klient może wtedy wysłać dowolny przekazany adres, a działają już tylko limity dla konta oraz dla formularza lub linku. Jeśli nie da się tego uniknąć, ustaw `TRUSTED_PROXY_HOPS=0`; wszyscy odwiedzający dzielą wtedy jeden limit.
 
 ## Jak skonfigurować e-mail z Resend i czy mogę użyć SMTP? [#how-do-i-set-up-email-with-resend-and-can-i-use-smtp]
 

@@ -2134,6 +2134,7 @@
       "subjectRequired": "Adicione um assunto.",
       "termsNotAgreed": "Você deve concordar com os termos e condições.",
       "threadNotFound": "ID da conversa não encontrado ou inacessível.",
+      "tooManyRequests": "Muitas solicitações. Tente novamente em alguns minutos.",
       "trashChanged": "A lixeira mudou nesse meio-tempo. Revise o que será excluído e tente novamente.",
       "trashItemNotFound": "Este item não está mais na lixeira.",
       "unipileAccountRestricted": "O provedor restringiu este canal. Reconectar não resolve; resolva primeiro a restrição com o provedor.",

@@ -505,7 +505,10 @@ import { UpsertDataViewInteractor } from "@/features/data-view/upsert-data-view.
 import { GetP13nInteractor } from "@/features/p13n/get-p13n.interactor";
 import { UpsertP13nInteractor } from "@/features/p13n/upsert-p13n.interactor";
 // Feedback interactor
-import { SendContactInquiryInteractor } from "@/features/contact/send-contact-inquiry.interactor";
+import {
+  CONTACT_INQUIRY_LIMITS,
+  SendContactInquiryInteractor,
+} from "@/features/contact/send-contact-inquiry.interactor";
 import { SendFeedbackInteractor } from "@/features/feedback/send-feedback.interactor";
 // API Key interactors
 import { CreateApiKeyInteractor } from "@/features/api-key/create-api-key.interactor";
@@ -2485,7 +2488,15 @@ export const getSendFeedbackInteractor = () => new SendFeedbackInteractor(getFee
 
 // --- Contact ---
 
-export const getSendContactInquiryInteractor = () => new SendContactInquiryInteractor(getEmailService());
+const contactInquiryLimiters = {
+  perVisitor: new TokenBucketRateLimiter(
+    CONTACT_INQUIRY_LIMITS.perVisitor.capacity,
+    CONTACT_INQUIRY_LIMITS.perVisitor.windowMs,
+  ),
+  overall: new TokenBucketRateLimiter(CONTACT_INQUIRY_LIMITS.overall.capacity, CONTACT_INQUIRY_LIMITS.overall.windowMs),
+};
+export const getSendContactInquiryInteractor = () =>
+  new SendContactInquiryInteractor(getEmailService(), contactInquiryLimiters);
 
 // --- API Key ---
 

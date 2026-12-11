@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Vul .env in">
-Vervang vóór de eerste start de plaatshouderwaarden in `.env`: minimaal `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (bijvoorbeeld uit `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` en `RESEND_OPERATOR_EMAIL`. Zonder werkende `RESEND_API_KEY` gaat er geen e-mail uit, dus niemand kan zijn e-mailadres bevestigen en elk nieuw account wordt na 24 uur vastgezet.
+Vervang vóór de eerste start de plaatshouderwaarden in `.env`: minimaal `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (bijvoorbeeld uit `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` en `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` en `BETTER_AUTH_SECRET` zijn leeg in het sjabloon: Docker Compose start pas als beide zijn ingesteld, en de app start niet met een `BETTER_AUTH_SECRET` van minder dan 32 tekens. Zonder werkende `RESEND_API_KEY` gaat er geen e-mail uit, dus niemand kan zijn e-mailadres bevestigen en elk nieuw account wordt na 24 uur vastgezet.
 </Step>
 <Step title="Start">
 ```bash
@@ -65,7 +65,7 @@ Registreer, kies **Een nieuwe werkruimte aanmaken** en doorloop de wizard; je ac
 
 ## Welke omgevingsvariabelen komen in .env? [#env-values]
 
-- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: databasegebruiker, wachtwoord en naam (sjabloon: `postgres`, `change-this-password`, `customermates`). Stel ze in vóór de eerste start. PostgreSQL past ze één keer toe, wanneer het het databasevolume aanmaakt, dus een latere wijziging in `.env` verandert de bestaande database niet, en de app kan dan niet meer verbinden.
+- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: databasegebruiker, wachtwoord en naam (sjabloon: `postgres`, leeg, `customermates`). Stel ze in vóór de eerste start. PostgreSQL past ze één keer toe, wanneer het het databasevolume aanmaakt, dus een latere wijziging in `.env` verandert de bestaande database niet, en de app kan dan niet meer verbinden.
 - `BETTER_AUTH_SECRET`: een lange willekeurige string die inlogsessies ondertekent. Als je hem later wijzigt, worden alle gebruikers uitgelogd en zijn, zolang `SECRET_BOX_KEY` niet is ingesteld, de opgeslagen sleutels van AI-aanbieders niet meer leesbaar, dus bewaar een kopie bij je back-ups.
 - `SECRET_BOX_KEY`: optioneel, in het sjabloon uitgecommentarieerd; een eigen sleutel voor het versleutelen van de opgeslagen [sleutels van AI-aanbieders](/docs/app-agents#how-do-i-add-a-provider-key): 32 willekeurige bytes in base64, bijvoorbeeld uit `openssl rand -base64 32`. Zonder deze sleutel wordt de sleutel afgeleid van `BETTER_AUTH_SECRET`. Sleutels van aanbieders die je hebt opgeslagen voordat je hem instelde, blijven leesbaar. Als je hem later wijzigt of verwijdert, zijn de ermee opgeslagen sleutels van aanbieders niet meer leesbaar: **Testen** en agentuitvoeringen melden dat, en je slaat elke sleutel opnieuw op onder **Agents**.
 - `BASE_URL`: het exacte adres dat mensen in de browser openen, zie [Op welke waarde moet BASE_URL staan?](#base-url).
@@ -109,7 +109,7 @@ crm.example.com {
 }
 ```
 
-De app neemt het schema en de host voor zijn links uit `BASE_URL`, dus doorgestuurde headers zoals `X-Forwarded-Proto` zijn niet vereist. De proxy moet de oorspronkelijke `Host`-header doorgeven, omdat de app formulierverzoeken weigert waarvan de origin er niet mee overeenkomt, ook bij inloggen en aanmelden. Caddy en Traefik doen dit standaard; voeg in nginx `proxy_set_header Host $host;` toe. Het Compose-bestand publiceert de apppoort op alle netwerkinterfaces; als alleen de proxy er bij moet kunnen, wijzig dan de mapping in `docker-compose.yml` naar `"127.0.0.1:${APP_PORT:-4000}:4000"` of blokkeer de poort in je firewall.
+De app neemt het schema en de host voor zijn links uit `BASE_URL`, dus doorgestuurde headers zoals `X-Forwarded-Proto` zijn niet vereist. De proxy moet de oorspronkelijke `Host`-header doorgeven, omdat de app formulierverzoeken weigert waarvan de origin er niet mee overeenkomt, ook bij inloggen en aanmelden. Caddy en Traefik doen dit standaard; voeg in nginx `proxy_set_header Host $host;` toe. Het Compose-bestand publiceert de apppoort op alle netwerkinterfaces; als alleen de proxy er bij moet kunnen, wijzig dan de mapping in `docker-compose.yml` naar `"127.0.0.1:${APP_PORT:-4000}:4000"` of blokkeer de poort in je firewall. De app telt inlogpogingen en openbare verzoeken per clientadres en leest dat adres uit de laatste vermelding van `X-Forwarded-For`, die de proxy moet toevoegen (Caddy en Traefik doen dat; voeg in nginx `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` toe). Staan er meerdere proxy's voor de app, stel dan `TRUSTED_PROXY_HOPS` in `.env` in op hun aantal. Laat clients de apppoort niet rechtstreeks bereiken: een client kan dan elk doorgestuurd adres meesturen, en alleen de limieten per account en per formulier of link gelden dan nog. Kan het niet anders, stel dan `TRUSTED_PROXY_HOPS=0` in; alle bezoekers delen dan één limiet.
 
 ## Hoe stel ik e-mail in met Resend, en kan ik SMTP gebruiken? [#how-do-i-set-up-email-with-resend-and-can-i-use-smtp]
 

@@ -142,9 +142,29 @@ describe("MessageResponse links", () => {
     expect(markup).toContain('href="https://evil.example/company/settings"');
     expect(markup).toContain('href="https://example.net/other"');
     expect(markup).toContain('href="https://example.net/raw"');
-    expect(markup).toContain('src="https://example.net/chart.png"');
     expect(markup).not.toContain('href="/en/');
     expect(markup).not.toContain("data-intl-link");
+  });
+
+  it("never loads an image a reply names, on another host or on this one, and shows its text instead", () => {
+    const markup = renderToStaticMarkup(
+      createElement(
+        MessageResponse,
+        null,
+        [
+          "![Chart](https://example.net/chart.png?d=deal-names)",
+          "![Proto](//example.net/chart.png)",
+          "![Own](/api/v1/files/1/content)",
+          '<img src="https://example.net/raw.png" alt="Raw">',
+          "![Inline](data:image/png;base64,AAAA)",
+        ].join("\n\n"),
+      ),
+    );
+
+    expect(markup).not.toContain("<img");
+    expect(markup).not.toContain("example.net");
+    expect(markup).not.toContain("/api/v1/files");
+    for (const text of ["Chart", "Proto", "Own"]) expect(markup).toContain(text);
   });
 
   it("shows a blocked link or image as its text, with no untranslated marker", () => {

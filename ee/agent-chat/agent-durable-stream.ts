@@ -4,6 +4,7 @@ import type { AgentSurface } from "./agent-surface-policy";
 import type { AgentTurnStopReason, AgentTurnTerminalCode } from "./agent-turn-request";
 import type { AgentActivityStatus } from "./agent-turn-transcript";
 
+import { AgentVisibleTextStreamSanitizer } from "./agent-output-safety";
 import { internalToolIdentity } from "./tool-identity";
 import { isAgentToolCancellation } from "./agent-tool-cancellation";
 import { agentToolProposalHref, agentToolSavedViewHref, agentToolViewProposal } from "./agent-tool-navigation";
@@ -58,7 +59,24 @@ export function unwrapToolOutput(output: unknown) {
 }
 
 export class AgentDurableStreamReader {
-  constructor(private readonly surface: AgentSurface = "chat") {}
+  private sanitizer: AgentVisibleTextStreamSanitizer;
+
+  constructor(
+    private readonly surface: AgentSurface = "chat",
+    private readonly appBaseUrl?: string,
+  ) {
+    this.sanitizer = new AgentVisibleTextStreamSanitizer(appBaseUrl);
+  }
+
+  private visibleDelta(text: string): AgentClientEvent | null {
+    return text ? { type: "delta", payload: { text } } : null;
+  }
+
+  private finishText(): string {
+    const tail = this.sanitizer.finish();
+    this.sanitizer = new AgentVisibleTextStreamSanitizer(this.appBaseUrl);
+    return tail;
+  }
 
   read(chunk: unknown): AgentClientEvent | null {
     if (!chunk || typeof chunk !== "object") return null;
@@ -75,11 +93,16 @@ export class AgentDurableStreamReader {
     if (part.type && (AGENT_CLIENT_PASSTHROUGH_EVENTS as readonly string[]).includes(part.type) && part.payload)
       return { type: part.type, payload: part.payload ?? {} };
 
-    if (part.type === "reset-step") return { type: "stream_step_reset", payload: {} };
+    if (part.type === "reset-step") {
+      this.finishText();
+      return { type: "stream_step_reset", payload: {} };
+    }
 
     if (part.type === "start-step") return { type: "stream_step_start", payload: {} };
 
-    if (part.type === "text-delta" && part.text) return { type: "delta", payload: { text: part.text } };
+    if (part.type === "text-delta" && part.text) return this.visibleDelta(this.sanitizer.push(part.text));
+
+    if (part.type === "text-end") return this.visibleDelta(this.finishText());
 
     if (part.type === "model-call-start") return { type: "progress", payload: { phase: "working" } };
 

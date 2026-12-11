@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Fill in .env">
-Replace the placeholder values in `.env` before the first start: at least `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (for example from `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` and `RESEND_OPERATOR_EMAIL`. Without a working `RESEND_API_KEY`, no email goes out, so nobody can confirm their email address and every new account is held after 24 hours.
+Replace the placeholder values in `.env` before the first start: at least `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (for example from `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` and `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` and `BETTER_AUTH_SECRET` are empty in the template: Docker Compose does not start until both are set, and the app does not start with a `BETTER_AUTH_SECRET` shorter than 32 characters. Without a working `RESEND_API_KEY`, no email goes out, so nobody can confirm their email address and every new account is held after 24 hours.
 </Step>
 <Step title="Start">
 ```bash
@@ -65,7 +65,7 @@ Register, choose **Create a new workspace** and complete the wizard; your accoun
 
 ## Which environment variables go into .env? [#env-values]
 
-- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: database user, password and name (template: `postgres`, `change-this-password`, `customermates`). Set them before the first start. PostgreSQL applies them once, when it creates the database volume, so a later change in `.env` does not change the existing database, and the app can then no longer connect.
+- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: database user, password and name (template: `postgres`, empty, `customermates`). Set them before the first start. PostgreSQL applies them once, when it creates the database volume, so a later change in `.env` does not change the existing database, and the app can then no longer connect.
 - `BETTER_AUTH_SECRET`: a long random string that signs sign-in sessions. Changing it later signs everyone out and, unless `SECRET_BOX_KEY` is set, makes the saved AI provider keys unreadable, so keep a copy with your backups.
 - `SECRET_BOX_KEY`: optional, commented out in the template; its own key for encrypting the saved [AI provider keys](/docs/app-agents#how-do-i-add-a-provider-key): 32 random bytes in base64, for example from `openssl rand -base64 32`. Without it the key is derived from `BETTER_AUTH_SECRET`. Provider keys saved before you set it stay readable. If you change or remove it later, the provider keys saved with it can no longer be read: **Test** and agent runs say so, and you save each key again under **Agents**.
 - `BASE_URL`: the exact address people open in the browser, see [What must BASE_URL be set to?](#base-url).
@@ -109,7 +109,7 @@ crm.example.com {
 }
 ```
 
-The app takes the scheme and host for its links from `BASE_URL`, so forwarded headers such as `X-Forwarded-Proto` are not required. The proxy must pass on the original `Host` header, because the app rejects form submissions whose origin does not match it, including sign-in and sign-up. Caddy and Traefik do this by default; in nginx add `proxy_set_header Host $host;`. The Compose file publishes the app port on all network interfaces; if only the proxy should reach it, change the mapping in `docker-compose.yml` to `"127.0.0.1:${APP_PORT:-4000}:4000"` or block the port in your firewall.
+The app takes the scheme and host for its links from `BASE_URL`, so forwarded headers such as `X-Forwarded-Proto` are not required. The proxy must pass on the original `Host` header, because the app rejects form submissions whose origin does not match it, including sign-in and sign-up. Caddy and Traefik do this by default; in nginx add `proxy_set_header Host $host;`. The Compose file publishes the app port on all network interfaces; if only the proxy should reach it, change the mapping in `docker-compose.yml` to `"127.0.0.1:${APP_PORT:-4000}:4000"` or block the port in your firewall. The app counts sign-in attempts and public requests per client address and reads that address from the last entry of `X-Forwarded-For`, which the proxy must append (Caddy and Traefik do; in nginx add `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). With more than one proxy in front of the app, set `TRUSTED_PROXY_HOPS` in `.env` to their number. Do not let clients reach the app port directly: a client can then send any forwarded address, and only the limits per account and per form or link still hold. If you cannot avoid it, set `TRUSTED_PROXY_HOPS=0`; all visitors then share one limit.
 
 ## How do I set up email with Resend, and can I use SMTP? [#how-do-i-set-up-email-with-resend-and-can-i-use-smtp]
 

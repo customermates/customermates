@@ -2134,6 +2134,7 @@
       "subjectRequired": "Voeg een onderwerp toe.",
       "termsNotAgreed": "Je moet akkoord gaan met de algemene voorwaarden.",
       "threadNotFound": "Gesprek-ID niet gevonden of niet toegankelijk.",
+      "tooManyRequests": "Te veel verzoeken. Probeer het over een paar minuten opnieuw.",
       "trashChanged": "De prullenbak is intussen gewijzigd. Bekijk wat er wordt verwijderd en probeer het opnieuw.",
       "trashItemNotFound": "Dit item staat niet meer in de prullenbak.",
       "unipileAccountRestricted": "De provider heeft dit kanaal beperkt. Opnieuw verbinden lost dat niet op; los de beperking eerst op bij de provider.",

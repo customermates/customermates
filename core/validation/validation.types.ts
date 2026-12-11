@@ -100,6 +100,7 @@ export enum CustomErrorCode {
   botDetected = "botDetected",
   magicLinkRateLimited = "magicLinkRateLimited",
   signInRateLimited = "signInRateLimited",
+  tooManyRequests = "tooManyRequests",
   invalidEmail = "invalidEmail",
   invalidJsonBody = "invalidJsonBody",
   salesNavigatorRequiresLinkedin = "salesNavigatorRequiresLinkedin",

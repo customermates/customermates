@@ -2134,6 +2134,7 @@
       "subjectRequired": "Dodaj temat.",
       "termsNotAgreed": "Musisz zaakceptować regulamin.",
       "threadNotFound": "Nie znaleziono ID wątku lub brak do niego dostępu.",
+      "tooManyRequests": "Zbyt wiele żądań. Spróbuj ponownie za kilka minut.",
       "trashChanged": "Kosz zmienił się w międzyczasie. Sprawdź, co zostanie usunięte, i spróbuj ponownie.",
       "trashItemNotFound": "Tego elementu nie ma już w Koszu.",
       "unipileAccountRestricted": "Dostawca ograniczył ten kanał. Ponowne połączenie tego nie naprawi; najpierw rozwiąż ograniczenie u dostawcy.",

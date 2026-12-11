@@ -2134,6 +2134,7 @@
       "subjectRequired": "Add a subject.",
       "termsNotAgreed": "You must agree to the terms and conditions.",
       "threadNotFound": "Thread ID not found or not accessible.",
+      "tooManyRequests": "Too many requests. Try again in a few minutes.",
       "trashChanged": "Trash changed in the meantime. Review what will be deleted and try again.",
       "trashItemNotFound": "This item is no longer in Trash.",
       "unipileAccountRestricted": "The provider has restricted this channel. Reconnecting won't fix it; resolve the restriction with the provider first.",

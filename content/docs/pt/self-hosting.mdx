@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Preencha o .env">
-Substitua os valores de exemplo no `.env` antes da primeira inicialização: no mínimo `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (por exemplo, gerado com `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` e `RESEND_OPERATOR_EMAIL`. Sem uma `RESEND_API_KEY` funcionando, nenhum e-mail sai, então ninguém consegue confirmar o próprio endereço de e-mail e toda conta nova fica retida após 24 horas.
+Substitua os valores de exemplo no `.env` antes da primeira inicialização: no mínimo `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (por exemplo, gerado com `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` e `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` e `BETTER_AUTH_SECRET` vêm vazias no modelo: o Docker Compose não inicia enquanto as duas não estiverem definidas, e o aplicativo não inicia com uma `BETTER_AUTH_SECRET` com menos de 32 caracteres. Sem uma `RESEND_API_KEY` funcionando, nenhum e-mail sai, então ninguém consegue confirmar o próprio endereço de e-mail e toda conta nova fica retida após 24 horas.
 </Step>
 <Step title="Inicie">
 ```bash
@@ -65,7 +65,7 @@ Cadastre-se, escolha **Criar um novo espaço de trabalho** e conclua o assistent
 
 ## Quais variáveis de ambiente vão no .env? [#env-values]
 
-- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: usuário, senha e nome do banco de dados (modelo: `postgres`, `change-this-password`, `customermates`). Defina-os antes da primeira inicialização. O PostgreSQL os aplica uma única vez, quando cria o volume do banco de dados, então uma mudança posterior no `.env` não altera o banco existente, e o aplicativo deixa de conseguir se conectar.
+- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: usuário, senha e nome do banco de dados (modelo: `postgres`, vazio, `customermates`). Defina-os antes da primeira inicialização. O PostgreSQL os aplica uma única vez, quando cria o volume do banco de dados, então uma mudança posterior no `.env` não altera o banco existente, e o aplicativo deixa de conseguir se conectar.
 - `BETTER_AUTH_SECRET`: uma string aleatória longa que assina as sessões de login. Alterá-la depois desconecta todo mundo e, se `SECRET_BOX_KEY` não estiver definida, torna ilegíveis as chaves de provedor de IA salvas, então guarde uma cópia junto com os seus backups.
 - `SECRET_BOX_KEY`: opcional, comentada no modelo; uma chave própria para criptografar as [chaves de provedor de IA](/docs/app-agents#how-do-i-add-a-provider-key) salvas: 32 bytes aleatórios em base64, por exemplo gerados com `openssl rand -base64 32`. Sem ela, a chave é derivada de `BETTER_AUTH_SECRET`. As chaves de provedor salvas antes de você defini-la continuam legíveis. Se você alterá-la ou removê-la depois, as chaves de provedor salvas com ela não podem mais ser lidas: **Testar** e as execuções de agentes informam isso, e você salva cada chave de novo em **Agentes**.
 - `BASE_URL`: o endereço exato que as pessoas abrem no navegador, veja [Qual deve ser o valor de BASE_URL?](#base-url).
@@ -109,7 +109,7 @@ crm.example.com {
 }
 ```
 
-O aplicativo toma o esquema e o host dos seus links de `BASE_URL`, então cabeçalhos encaminhados como `X-Forwarded-Proto` não são necessários. O proxy precisa repassar o cabeçalho `Host` original, porque o aplicativo rejeita envios de formulário cuja origem não corresponda a ele, inclusive o login e o cadastro. O Caddy e o Traefik fazem isso por padrão; no nginx, acrescente `proxy_set_header Host $host;`. O arquivo Compose publica a porta do aplicativo em todas as interfaces de rede; se só o proxy deve alcançá-la, altere o mapeamento em `docker-compose.yml` para `"127.0.0.1:${APP_PORT:-4000}:4000"` ou bloqueie a porta no firewall.
+O aplicativo toma o esquema e o host dos seus links de `BASE_URL`, então cabeçalhos encaminhados como `X-Forwarded-Proto` não são necessários. O proxy precisa repassar o cabeçalho `Host` original, porque o aplicativo rejeita envios de formulário cuja origem não corresponda a ele, inclusive o login e o cadastro. O Caddy e o Traefik fazem isso por padrão; no nginx, acrescente `proxy_set_header Host $host;`. O arquivo Compose publica a porta do aplicativo em todas as interfaces de rede; se só o proxy deve alcançá-la, altere o mapeamento em `docker-compose.yml` para `"127.0.0.1:${APP_PORT:-4000}:4000"` ou bloqueie a porta no firewall. O aplicativo conta as tentativas de login e as requisições públicas por endereço do cliente e lê esse endereço na última entrada de `X-Forwarded-For`, que o proxy precisa acrescentar (o Caddy e o Traefik fazem isso; no nginx, acrescente `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). Com mais de um proxy na frente do aplicativo, defina `TRUSTED_PROXY_HOPS` no `.env` com a quantidade deles. Não deixe os clientes alcançarem a porta do aplicativo diretamente: um cliente pode então enviar qualquer endereço encaminhado, e só continuam valendo os limites por conta e por formulário ou link. Se não puder evitar, defina `TRUSTED_PROXY_HOPS=0`; todos os visitantes passam então a compartilhar um único limite.
 
 ## Como configuro o e-mail com o Resend, e posso usar SMTP? [#how-do-i-set-up-email-with-resend-and-can-i-use-smtp]
 

@@ -277,10 +277,57 @@ describe("agent durable stream reader", () => {
     expect(AGENT_TRANSCRIPT_FORWARDED_EVENTS).not.toContain("activity_result");
   });
 
-  it("streams assistant text through as deltas", () => {
-    expect(read([{ type: "text-delta", text: "Hello" }, { type: "text-start" }, { type: "text-end" }])).toEqual([
+  it("streams assistant text as deltas once the text segment ends", () => {
+    expect(read([{ type: "text-start" }, { type: "text-delta", text: "Hello" }, { type: "text-end" }])).toEqual([
       { type: "delta", payload: { text: "Hello" } },
     ]);
+  });
+
+  it("applies the reply sanitiser to the live text, so the browser never receives what the saved reply hides", () => {
+    const uuid = "0b9f2c4e-6a1d-4e7b-9c3f-5d8a7e6b4c21";
+    const streamed = read([
+      { type: "text-start" },
+      { type: "text-delta", text: "The record id is " },
+      { type: "text-delta", text: `${uuid}. ` },
+      { type: "text-delta", text: "<page_context>secret route</page_context>Use Authorization: Bearer " },
+      { type: "text-delta", text: "sk-live-0123456789abcdef0123456789abcdef now." },
+      { type: "text-end" },
+    ])
+      .filter((event) => event.type === "delta")
+      .map((event) => (event.payload as { text: string }).text)
+      .join("");
+
+    expect(streamed).toContain("The record id is");
+    expect(streamed).not.toContain(uuid);
+    expect(streamed).not.toContain("page_context");
+    expect(streamed).not.toContain("secret route");
+    expect(streamed).not.toContain("sk-live-0123456789abcdef0123456789abcdef");
+  });
+
+  it("matches the saved reply for the same text", async () => {
+    const { sanitizeAgentVisibleText } = await import("../agent-output-safety");
+    const text = "Open [the list](https://example.com/list) and ask 0b9f2c4e-6a1d-4e7b-9c3f-5d8a7e6b4c21 again.";
+    const streamed = read([
+      { type: "text-start" },
+      ...text.match(/.{1,7}/gsu)!.map((piece) => ({ type: "text-delta", text: piece })),
+      { type: "text-end" },
+    ])
+      .filter((event) => event.type === "delta")
+      .map((event) => (event.payload as { text: string }).text)
+      .join("");
+
+    expect(streamed).toBe(sanitizeAgentVisibleText(text));
+  });
+
+  it("starts a retried step with a fresh sanitiser", () => {
+    const events = read([
+      { type: "text-delta", text: "First try <page_context>" },
+      { type: "reset-step" },
+      { type: "text-delta", text: "Second try." },
+      { type: "text-end" },
+    ]);
+
+    expect(events.at(-1)).toEqual({ type: "delta", payload: { text: "Second try." } });
   });
 
   it("shares one outcome rule with the persisted transcript", () => {

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { RecordRepo } from "./record.repo";
 import type { RecordAccessPolicy } from "./record-access";
-import type { CalculatedValue } from "./record-model.schema";
+import type { CalculatedValue, CalculationExpression, RecordModel } from "./record-model.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
@@ -25,6 +25,28 @@ const PreviewCalculationSchema = z
   })
   .strict();
 export type PreviewCalculationInput = z.infer<typeof PreviewCalculationSchema>;
+
+export function calculationPreviewTypeIds(
+  model: RecordModel,
+  typeId: string,
+  expressions: CalculationExpression[],
+): Set<string> {
+  const fields = new Map(model.fields.map((field) => [field.id, field]));
+  const involved = new Set([typeId]);
+  const followed = new Set<string>();
+  const follow = (expression: CalculationExpression, contextTypeId: string) => {
+    for (const source of calculationSources(expression, contextTypeId, model)) {
+      involved.add(source.typeId);
+      if (!source.fieldId || followed.has(source.fieldId)) continue;
+      followed.add(source.fieldId);
+      const field = fields.get(source.fieldId);
+      if (!field || field.publishedSummary || field.behavior.kind === "input") continue;
+      follow(field.behavior.expression, field.typeId);
+    }
+  };
+  for (const expression of expressions) follow(expression, typeId);
+  return involved;
+}
 
 export type CalculationPreview = {
   examples: Array<{ recordId: string; title: string | null }>;
@@ -53,11 +75,11 @@ export class PreviewCalculationInteractor extends AuthenticatedInteractor<Previe
         const type = model.types.find((candidate) => candidate.id === input.typeId && !candidate.archived);
         if (!type) return failNotFound(CustomErrorCode.recordTypeNotFound);
         const readsFully = (typeId: string) => policy.isAdmin || policy.readScope(typeId) === "all";
-        const involved = [
-          type.id,
-          ...calculationSources(input.expression, type.id, model).map((source) => source.typeId),
-        ];
-        if (!involved.every(readsFully)) {
+        const involved = calculationPreviewTypeIds(model, type.id, [
+          input.expression,
+          ...(type.primaryFieldId ? [{ kind: "field" as const, fieldId: type.primaryFieldId }] : []),
+        ]);
+        if (![...involved].every(readsFully)) {
           return {
             ok: true,
             data: {
