@@ -198,7 +198,7 @@ afterAll(async () => {
   await prisma.$disconnect();
 }, 120000);
 
-describeDatabase("rounding the money calculations of upgraded workspaces", () => {
+describeDatabase("rounding the money calculations of upgraded workspaces", { timeout: 120_000 }, () => {
   it("stores line prices and amounts, deal values and weighted values rounded to the currency", async () => {
     const client = await upgradedDatabase();
     const f = await legacyWorkspace(client);

@@ -22,10 +22,15 @@ No-tenant system example: `features/contact/send-contact-inquiry.interactor.ts`.
 | --- | --- |
 | `@TenantInteractor(permission?)` | Establishes user, company, RBAC and tenant context |
 | `@SystemInteractor` | Public forms, crons, webhooks, workflow steps |
-| `@OperatorInteractor` | Platform operator console (`ee/operator/`) |
+| `@OperatorInteractor` | Platform operator console (`ee/operator/`); requires a fresh interactive operator session |
+| `@OperatorReadInteractor` | Operator reads that an operator API key may also call |
+| `@AllowInDemoMode` | Marks an interactor as callable in demo mode; without it `@TenantInteractor` and `@SystemInteractor` refuse the call there. On reads, never on writes |
 | `@Validate` | Async Zod parse plus async `superRefine`; required for untrusted MCP, REST and public input |
-| `@Enforce` | Sync parse for trusted internal calls only; skips async refinements and may throw `ZodError` |
+| `@ValidateOutput` | Parses the returned data with the DTO schema; a mismatch throws |
+| `@Enforce` | Sync parse for trusted internal calls only; throws on invalid input and cannot run a schema with an async refinement |
+| `@Transaction` | Runs the method in the request transaction (joins an open one), takes the per-workspace advisory lock and rolls back on a failure result |
 | `@Write` | Mutation sequence: parse, optional existence precheck, transaction, optional output parse |
+| `@BypassTenantGuard` | Runs one repository method without tenant context; only on methods whose name carries `Unscoped` |
 
 `@Validate` and `@Write` return `Validated<T>`: input, precheck and expected business failures come back as structured Zod results, `{ ok: false, error: ZodError }`. Callers that do not branch may use `unwrapValidated`. Repositories never create business errors. Interactors called by an `app/api` route or MCP tool never use `@Enforce`, so malformed input there (for example a bad id) is a failure result, not a thrown error. Server actions are outside that guarantee.
 
@@ -54,7 +59,7 @@ Wiki mutation server actions return `{ ok: true, data }` or `{ ok: false, failur
 
 ## Adapters
 
-- REST v1 handlers repeat: read input, call one interactor, return or handle error. REST collections use page and page-size pagination as defined in their schemas, not cursors.
+- REST v1 handlers repeat: read input, call one interactor, return or handle error. REST collections paginate as their schemas define: bounded lists take `page` and `pageSize` and answer `{ total, page, pageSize, items }`; append-only feeds and provider-backed lists (`/v1/records/search`, `/v1/records/activities`, `/v1/rules/runs`, `/v1/routines/runs`, `/v1/messaging/social-posts/search`) take an opaque `cursor` and answer `nextCursor`; `/v1/records/export` answers `nextPage`.
 - MCP tools live under `features/mcp-tools/` and are registered in `features/mcp-tools/tool-registry.ts`, which `app/api/v1/mcp/route.ts` serves; the registry is the registration authority. It also decides which tools a server lists (`mcpToolGroupsForAppMode`): `lookup_address` only when `ADDRESS_LOOKUP_URL` is set, and self-hosted mode drops the cloud-only messaging (except `get_activities`), social and routines tools, so the listed count differs per server. Localized MCP docs must match it.
 - Operator billing MCP identity and CSV reconciliation: [Operator billing usage](./operator-billing-usage.md). Preserve the full `companyId` as identity when extending `get_operator_usage`.
 - Agent-facing query surfaces compile validated logical queries inside the interactor layer under normal tenancy and permissions. Raw SQL is never exposed to AI clients.

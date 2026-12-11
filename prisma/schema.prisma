@@ -548,7 +548,7 @@ model DocsSection {
   @@index([searchVector], type: Gin)
 }
 
-/// Retired by WikiPageSection and never read or written. Kept so the previous deployment works until a later release drops it.
+/// Retired by WikiPageSection and no longer written. Still read by `legacyIndexedWikiPage` (`features/wiki/wiki-index-sql.ts`) to find pages that were indexed before sections existed. Kept until a later release drops it.
 model WikiPageChunk {
   id            String                      @id @default(uuid())
   companyId     String

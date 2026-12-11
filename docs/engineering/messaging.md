@@ -105,6 +105,8 @@ Large attachments use multipart upload; downloads go through an authenticated ap
 
 Never put provider tokens, customer message bodies, webhook samples with personal data or incident payloads in documentation, a repository or an issue. Link the error report's event id or fingerprint and use the product's local fixtures for reproducible tests.
 
+Stored provider events (`MessagingInboundEvent`: every webhook delivery and every unusable backfill item, with its payload) are kept for 30 days, the window in which the reprocessing job may still pick one up (`INBOUND_EVENT_RETENTION_DAYS` and `WEBHOOK_REPROCESS_MAX_AGE_DAYS` in `ee/messaging/webhooks/webhook-event.repo.ts`). The daily lifecycle job deletes older ones (`PruneInboundEventsInteractor`). When a user disconnects an account that no other workspace uses, the events of that provider account are deleted at once (`DeleteConnectedAccountInteractor`). Accounts removed in any other way (plan change, provider removal, workspace deletion) leave their events to the 30-day job.
+
 ## Unipile development verification
 
 Use this when a maintainer names a non-production Unipile application and a bounded account set to set up, test end to end, or clear. The stated scope covers the whole enumerated run (setup, controlled test sends, reversible provider mutations, readback, cleanup). Stop if the scope expands or a step reaches Production, a real recipient or public write, money, or a legal or provider restriction.
