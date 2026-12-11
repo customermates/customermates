@@ -59,8 +59,10 @@ type ColumnSpec = RecordWorkbookColumn & {
   restricted?: (record: RecordDto) => boolean;
 };
 
+const FORMULA_START = /^[=+\-@\t\r]/u;
+
 export function neutralizeFormula(value: string): string {
-  return value.startsWith("=") ? `'${value}` : value;
+  return FORMULA_START.test(value) ? `'${value}` : value;
 }
 
 function text(value: string | null | undefined): RecordWorkbookCell {

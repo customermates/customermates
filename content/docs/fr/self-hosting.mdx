@@ -34,6 +34,8 @@ L’application masque ce qui ne s’applique pas : la barre latérale n’affi
 
 Tout le reste fonctionne comme dans le cloud : listes et vues, import et export Excel, Modèle de données, widgets du tableau de bord, membres et rôles, journal d’activité, REST, webhooks et MCP.
 
+Une instance auto-hébergée reste hors des moteurs de recherche : son `robots.txt` bloque tous les chemins, elle ne sert aucun sitemap, chaque page porte la mention `noindex` et son adresse d’accueil ouvre la page de connexion, tandis que les pages du site et de la documentation restent accessibles à leur propre adresse.
+
 ## Comment installer et auto-héberger Customermates avec Docker Compose ? [#how-do-i-install-customermates-with-docker-compose]
 
 Il vous faut Docker avec Docker Compose v2 ; l’image est construite pour `linux/amd64` et `linux/arm64`. Un nom de domaine n’est nécessaire que pour HTTPS.
@@ -88,7 +90,7 @@ Customermates construit ces adresses à partir de `BASE_URL` :
 - les redirections de connexion, les liens des e-mails d’invitation et autres, et l’adresse OAuth MCP ;
 - sur une page de documentation, l’adresse MCP dans les extraits d’installation et derrière **Copier la configuration MCP**, **Copier la commande MCP**, **Connecter Cursor** et **Connecter VS Code**, ainsi que l’adresse de la page que transmettent **Ouvrir dans ChatGPT** et **Ouvrir dans Claude** ;
 - dans la référence de l’API REST, la **Server URL**, les exemples de code et l’adresse qu’appelle **Send** ;
-- les liens dans `llms.txt` et `llms-full.txt` (pages markdown brutes), les adresses dans `sitemap.xml` et `robots.txt`, et les liens canoniques des pages publiques ;
+- les liens dans `llms.txt` et `llms-full.txt` (pages markdown brutes), et les liens canoniques des pages publiques ; une instance auto-hébergée ne sert aucun `sitemap.xml`, et son `robots.txt` bloque tous les chemins sans nommer d’adresse ;
 - l’`url` que renvoient `search_docs`, `get_docs_page`, `search` et `fetch`, dont l’origine est placée par les agents devant une route de l’application pour construire un lien complet.
 
 Une requête qui arrive sous un autre nom d’hôte, une autre adresse IP ou un autre port reçoit tout de même des adresses qui pointent vers `BASE_URL` : après la connexion, les utilisateurs peuvent atterrir sur la mauvaise adresse, et **Send** dans la référence de l’API REST échoue, car le navigateur ne permet pas à une page ouverte sous une autre adresse d’appeler l’API à `BASE_URL`.
@@ -195,6 +197,14 @@ L’étiquette `latest` est reconstruite à partir de la branche principale à c
 Pour décider du moment des mises à jour, fixez l’image dans `docker-compose.yml` sur une étiquette de build plutôt que `latest`. Chaque image porte aussi l’étiquette `sha-` suivie de l’identifiant court du commit, par exemple `ghcr.io/customermates/customermates:sha-<commit>`.
 
 **Mise à jour depuis une version antérieure au 14 octobre 2026 :** la version qui a rendu les listes, les champs et les calculs configurables convertit les données CRM de chaque espace de travail au premier démarrage de la nouvelle image. Les enregistrements, les valeurs, les liens, les personnes assignées, les pages de la base de connaissances, les membres, les rôles et les clés API sont conservés. Tous les widgets du tableau de bord, les vues enregistrées et les réglages personnels des listes d’enregistrements, la terminologie choisie pour les listes et le journal d’audit sont supprimés : l’historique recommence donc à la mise à jour, et chaque webhook est désactivé jusqu’à ce que vous le réactiviez avec les évènements d’enregistrement qu’il doit envoyer. Avant cette mise à jour, faites la sauvegarde et exécutez l’inventaire en lecture seule des [notes de migration](https://github.com/customermates/customermates/blob/main/prisma/migrations/20261010000000_dynamic_record_model/README.md#before-deploying), par exemple dans `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'`, pour lister les webhooks qu’elle désactive. Si la conversion refuse des données qu’elle ne peut pas convertir, elle ne change rien, l’application ne démarre pas et son journal nomme les champs et le nombre de valeurs refusées : restaurez la sauvegarde, démarrez l’image précédente, corrigez ces enregistrements et mettez à jour de nouveau.
+
+**Mise à jour d’une installation créée avant le 18 juillet 2026 :** son `docker-compose.yml` ne transmet pas encore les réglages qu’attend l’image actuelle. Téléchargez le fichier actuel avec la même commande que lors de l’installation, renommez `RESEND_FROM_EMAIL` en `RESEND_OPERATOR_EMAIL` dans `.env`, puis démarrez avec `--remove-orphans`, qui supprime aussi le conteneur `webhook-worker` que le fichier actuel ne contient plus :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/docker-compose.yml -o docker-compose.yml
+docker compose pull
+docker compose up -d --remove-orphans
+```
 
 Depuis un clone du dépôt, `scripts/selfhost-update.sh` exécute cette mise à jour pour vous : il écrit une sauvegarde dans `backups/`, puis récupère les images et recrée les conteneurs. À côté, `scripts/selfhost-setup.sh` crée `.env` à partir du modèle, vérifie les valeurs requises et démarre l’instance, `scripts/selfhost-restart.sh` recrée le conteneur de l’application pour qu’il prenne en compte les changements de `.env`, et `scripts/selfhost-reset.sh` supprime toutes les données comme `docker compose down -v` une fois que vous avez saisi `RESET`.
 

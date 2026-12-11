@@ -1,10 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { env } from "@/env";
 
+const mockEnv = vi.hoisted(() => ({}) as { APP_MODE: "cloud" | "demo" | "self-hosted" });
+
 vi.mock("@/env", async (importOriginal) => {
   const actual = await importOriginal<{ env: typeof env }>();
-  return { env: { ...actual.env, BASE_URL: "https://crm.example.com" } };
+  return { env: Object.assign(mockEnv, { ...actual.env, BASE_URL: "https://crm.example.com", APP_MODE: "cloud" }) };
 });
 
 vi.mock("@/core/fumadocs/route-source-map", () => {
@@ -21,6 +23,22 @@ import * as route from "../sitemap";
 import { CONTENT_LOCALES, REGISTERED_LOCALES, isContentLocale } from "@/i18n/locale-registry";
 
 describe("sitemap.xml", () => {
+  afterEach(() => {
+    mockEnv.APP_MODE = "cloud";
+  });
+
+  it("answers not found on a self-hosted instance", () => {
+    mockEnv.APP_MODE = "self-hosted";
+
+    expect(() => route.default()).toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+
+  it.each(["cloud", "demo"] as const)("lists the public pages on %s", (mode) => {
+    mockEnv.APP_MODE = mode;
+
+    expect(route.default().length).toBeGreaterThan(0);
+  });
+
   it("renders per request, so a self-hosted image lists its runtime BASE_URL", () => {
     const urls = route
       .default()

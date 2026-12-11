@@ -15,9 +15,13 @@ ENV APP_MODE=self-hosted
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# The runner starts as the node user and reads these files as root-owned copies; a checkout made with a strict umask
+# has them readable by its owner only. node_modules comes from the install above and is readable already.
+RUN find /app -path /app/node_modules -prune -o -exec chmod a+rX {} +
 RUN yarn build
 
 FROM base AS runner
+ENV APP_MODE=self-hosted
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV CHECKPOINT_DISABLE=1
@@ -45,11 +49,17 @@ COPY --from=builder /app/instrumentation.ts ./instrumentation.ts
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/app ./app
-COPY --from=builder /app/.next ./.next
+COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/generated ./generated
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/core/fumadocs ./core/fumadocs
 COPY --from=builder /app/core/templates/bundles ./core/templates/bundles
+RUN chown node:node /app
+USER node
 EXPOSE 4000
-CMD ["sh", "-c", "npx prisma migrate deploy && yarn workflow:setup && exec yarn start"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:4000/api/v1/openapi').then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"]
+# Heap: NODE_HEAP_MB when set, otherwise three quarters of the container's memory limit, so background work fails
+# inside the heap instead of the container being killed; no limit set keeps Node's default.
+CMD ["sh", "-c", "limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max); if [ -z \"${NODE_HEAP_MB:-}\" ] && [ \"$limit\" != max ]; then NODE_HEAP_MB=$((limit * 3 / 4 / 1048576)); fi; if [ -n \"${NODE_HEAP_MB:-}\" ]; then export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=$NODE_HEAP_MB\"; fi; npx prisma migrate deploy && yarn workflow:setup && exec yarn start"]

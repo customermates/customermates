@@ -1,5 +1,7 @@
 import type { WikiGraph } from "@/features/wiki/wiki-graph.schema";
 
+import { getTranslations } from "next-intl/server";
+
 import { Resource } from "@/generated/prisma";
 
 import { PageContainer } from "@/components/shared/page-container";
@@ -43,9 +45,10 @@ export default async function WikiPage({ searchParams }: Props) {
   ]);
   const selectedPage = selectedResult?.ok ? selectedResult.data : null;
   const view = readP13nSettings(WIKI_LAYOUT_P13N_ID, layout?.settings)?.view ?? "map";
+  const t = await getTranslations();
 
   return (
-    <PageContainer padded={false}>
+    <PageContainer heading={t("NavigationBar.wiki")} padded={false}>
       <WikiPageView
         graph={graph}
         initialPage={selectedPage}

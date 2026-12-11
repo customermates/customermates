@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      APP_MODE: self-hosted
+      APP_MODE: cloud
       BASE_URL: http://127.0.0.1:4499
       BETTER_AUTH_SECRET: synthetic-page-shipping-e2e-secret
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/customermates_page_shipping_e2e
@@ -22,15 +22,16 @@ jobs:
         with:
           node-version: 24
       - uses: ./.github/actions/setup
-      - name: Download the self-hosted build shared with the browser suite
+      # Self-hosted instances serve no sitemap and mark every page noindex, so the crawl reads the Cloud build.
+      - name: Download the Cloud build shared with the browser suite
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: build-self-hosted
+          name: build-cloud
       - name: Unpack the production build and write its synthetic environment
         run: |
           tar --zstd -xf build.tar.zst
           rm build.tar.zst
-          node --input-type=module -e "import { writeEnvFile } from './scripts/verify/lib/app-copy.mjs'; writeEnvFile(process.cwd(), 'self-hosted', { databaseUrl: process.env.DATABASE_URL, secret: process.env.BETTER_AUTH_SECRET });"
+          node --input-type=module -e "import { writeEnvFile } from './scripts/verify/lib/app-copy.mjs'; writeEnvFile(process.cwd(), 'cloud', { databaseUrl: process.env.DATABASE_URL, secret: process.env.BETTER_AUTH_SECRET });"
       - name: Crawl rendered landing hubs and every sitemap URL
         shell: bash
         run: |

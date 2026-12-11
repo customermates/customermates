@@ -2,7 +2,8 @@ name: Release
 
 # Every merge to main that is a product change (fix, perf, feat; not scope seo, not content only) gets the next version
 # as a tag and a GitHub release. Nothing is committed to main: the version lives in the tag, and the image workflow
-# writes it into the image's package.json when it builds the tag. The main push itself already moved `latest`.
+# writes it into the image's package.json when it builds the tag. The main push itself already moved `latest`, built
+# with the same version (release-plan.mjs --image-version).
 on:
   push:
     branches: [main]

@@ -8,6 +8,7 @@ import {
   getQueryTrashInteractor,
   getRestoreTrashInteractor,
 } from "@/core/di";
+import { createZodError } from "@/core/validation/validation.utils";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 import {
   QueryTrashSchema,
@@ -69,6 +70,9 @@ const ManageTrashSchema = z
   );
 type ManageTrashInput = z.infer<typeof ManageTrashSchema>;
 
+export const MISSING_IMPACT_HASH_MESSAGE =
+  "expectedImpactHash is required; run preview first and pass its impactHash as expectedImpactHash.";
+
 export const readTrashTool = {
   name: "read_trash",
   title: "Read Trash",
@@ -119,6 +123,8 @@ export const manageTrashTool = {
   },
   execute: (input: ManageTrashInput) => {
     const wrap = (result: unknown) => toonResult({ action: input.action, result });
+    if ((input.action === "delete_permanently" || input.action === "empty") && !input.expectedImpactHash)
+      return mcpValidationFailure(createZodError(MISSING_IMPACT_HASH_MESSAGE, ["expectedImpactHash"]));
     if (input.action === "restore") {
       return runInteractor(
         getRestoreTrashInteractor().invoke(

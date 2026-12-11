@@ -121,7 +121,27 @@ describe("UpsertWebhookSchema", () => {
       UpsertWebhookSchema.safeParse({ url: "https://example.com/webhook", events: ["contact.created"] }).success,
     ).toBe(false);
     expect(
-      UpsertWebhookSchema.safeParse({ url: "https://example.com/webhook", events: ["record.created"] }).success,
+      UpsertWebhookSchema.safeParse({
+        url: "https://example.com/webhook",
+        events: ["record.created"],
+        expectedSchemaRevision: 0,
+      }).success,
+    ).toBe(true);
+  });
+
+  it("names expectedSchemaRevision when a new subscription to record events omits it", () => {
+    const parsed = UpsertWebhookSchema.safeParse({ url: "https://example.com/webhook", events: ["record.created"] });
+
+    expect(parsed.success).toBe(false);
+    expect(parsed.error?.issues).toEqual([
+      expect.objectContaining({
+        path: ["expectedSchemaRevision"],
+        params: expect.objectContaining({ error: CustomErrorCode.mustNotBeBlank }),
+      }),
+    ]);
+    expect(
+      UpsertWebhookSchema.safeParse({ url: "https://example.com/webhook", events: ["messaging.message.received"] })
+        .success,
     ).toBe(true);
   });
 

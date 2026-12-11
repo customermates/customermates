@@ -6,6 +6,7 @@ import {
   resolveFileStorageDriver,
   resolveFileMaxUploadBytes,
   resolveOptionalBigInt,
+  resolveOperatorEmail,
   resolveOptionalHttpUrl,
   resolvePostalCodeDataUrl,
   resolveStrictBoolean,
@@ -57,7 +58,7 @@ export const env = {
   ),
 
   RESEND_API_KEY: process.env.RESEND_API_KEY,
-  RESEND_OPERATOR_EMAIL: process.env.RESEND_OPERATOR_EMAIL as string,
+  RESEND_OPERATOR_EMAIL: resolveOperatorEmail(process.env),
 
   WORKFLOW_TARGET_WORLD: process.env.WORKFLOW_TARGET_WORLD,
   CRON_SECRET: process.env.CRON_SECRET,

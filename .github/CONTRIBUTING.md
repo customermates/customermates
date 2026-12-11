@@ -97,7 +97,7 @@ The pull-request title decides the release. After each merge to `main`, the **Re
 - No release for the scope `seo`, for `build`, `chore`, `ci`, `docs`, `refactor`, `revert`, `style` or `test`, or for a merge that changes only content pages under `content/`.
 - A `Reported-by: <name or @handle>` line in the pull-request description lists the change under **Security** with that credit.
 
-The version lives only in the `vX.Y.Z` tag; no commit is pushed to `main`. The tag builds the image `ghcr.io/customermates/customermates:X.Y.Z` (also `X.Y`), with the version written into the image's `package.json`. Every merge to `main` still publishes `main` and `latest`, so the merge that a release tags has already moved `latest`.
+The version lives only in the `vX.Y.Z` tag; no commit is pushed to `main`. The tag builds the image `ghcr.io/customermates/customermates:X.Y.Z` (also `X.Y`), with the version written into the image's `package.json`. Every merge to `main` still publishes `main` and `latest`, so the merge that a release tags has already moved `latest`. That image carries the version the release gives its commit (or the last release, when the merge makes none), computed by `.github/scripts/release-plan.mjs --image-version`, so `latest` and the release tag report the same version.
 
 A security fix is prepared in the private fork of its GitHub security advisory, not in a public branch. It becomes public when it is merged and released, and the advisory is published with that release as its patched version.
 

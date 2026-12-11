@@ -67,7 +67,7 @@ import {
   SalesSearchParameterPageSchema,
   LinkedinSaveToSalesListResultSchema,
 } from "./sales-navigator/sales-navigator.schema";
-import { EMAIL_LIKE, UnipileRequestError } from "./unipile-request-error";
+import { EMAIL_LIKE, UnipileRequestError, type UnipileNoResponse } from "./unipile-request-error";
 import { multipartRequest } from "./unipile-multipart";
 
 const UNIPILE_BASE_URL = "https://api.unipile.com";
@@ -211,10 +211,22 @@ function endpointHint(url: string | null): string {
   }
 }
 
+const READ_METHODS = new Set(["GET", "HEAD"]);
+
+export function unipileNoResponse(error: unknown): UnipileNoResponse {
+  const name = typeof error === "object" && error !== null && "name" in error ? error.name : null;
+  return name === "TimeoutError" || name === "AbortError" ? "timeout" : "unreachable";
+}
+
 export function unipileErrorCode(err: UnipileRequestError): CustomErrorCode {
   const type = err.errorType ?? "";
 
-  if (err.status === 0) return CustomErrorCode.unipileRequestTimeout;
+  if (err.status === 0) {
+    if (err.noResponse === "unreachable") return CustomErrorCode.unipileServiceUnavailable;
+    return READ_METHODS.has(err.method?.toUpperCase() ?? "")
+      ? CustomErrorCode.unipileReadTimeout
+      : CustomErrorCode.unipileRequestTimeout;
+  }
   if (err.status === 429) return CustomErrorCode.unipileRateLimit;
   if (isUnipileLinkedinProductMissing(err)) return CustomErrorCode.linkedinProductUnavailable;
   if (type.endsWith("/resource_not_found")) return CustomErrorCode.unipileResourceNotFound;
@@ -352,7 +364,7 @@ function multipartOptions(attachments: MessageFile[] | undefined, headers: Recor
 }
 
 async function requestData<T>(
-  call: Promise<{ data?: T; error?: unknown; response: Response }>,
+  call: Promise<{ data?: T; error?: unknown; request?: Request; response: Response }>,
 ): Promise<NonNullable<T>> {
   const result = await call;
 
@@ -366,6 +378,8 @@ async function requestData<T>(
       bodyText,
       result.response ? parseRetryAfter(result.response.headers) : null,
       result.response?.url ?? null,
+      unipileNoResponse(result.error),
+      result.request?.method ?? null,
     );
   }
 
@@ -925,6 +939,9 @@ export class MessagingService {
         errorType,
         bodyText,
         result.response ? parseRetryAfter(result.response.headers) : null,
+        null,
+        unipileNoResponse(result.error),
+        "GET",
       );
     }
 

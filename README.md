@@ -21,7 +21,7 @@
   <a href="#product-film"><img src=".github/media/customermates-film.webp" alt="Customermates: every client conversation in one place. Follow up on every one." width="1200"></a>
 </p>
 
-Customermates helps small teams follow up on every client conversation. LinkedIn and email sit beside each client (on Cloud from Pro also WhatsApp, Instagram and Telegram), and Mate or your own AI agent through MCP drafts each reply and the next step for you to review and send. Underneath is a full CRM for contacts, organizations, deals, services and tasks, with API access, webhooks, n8n automation and MCP.
+Customermates helps small teams follow up on every client conversation. LinkedIn and email sit beside each client (on Cloud from Pro also WhatsApp, Instagram, Telegram and Messenger), and Mate or your own AI agent through MCP drafts each reply and the next step for you to review and send. Underneath is a full CRM for contacts, organizations, deals, services and tasks, with API access, webhooks, n8n automation and MCP.
 
 You can use the managed cloud version or run Customermates yourself in your own infrastructure with Docker Compose.
 
@@ -55,9 +55,9 @@ Docs entry points:
 - Webhooks and event-driven integrations
 - n8n workflows and automation support
 - MCP support for agent tooling and structured tool calling
-- Unified inbox for email, LinkedIn, WhatsApp, Instagram, and Telegram (Cloud, from the Pro plan)
+- Unified inbox for email, LinkedIn, WhatsApp, Instagram, Telegram, and Messenger (Cloud, from the Pro plan)
 - Audit logging
-- Single Sign-On and Whitelabeling on the Enterprise plan (self-hosted Enterprise deployments by agreement)
+- Single sign-on and white-labelling are not built into either edition; both are available as contracted work under an enterprise agreement (see [Compare editions](https://customermates.com/docs/compare-editions))
 - Role-based access control for teams
 - Several isolated workspaces per login, each with its own data model, members, billing, API keys and MCP connections
 - Self-hosted deployment with Docker Compose and PostgreSQL
@@ -76,13 +76,13 @@ Customermates supports both cloud and self-hosted deployment models.
 | EU-hosted | ✅ | wherever you put it |
 | Backups | Automatic daily | You configure |
 | API and integrations | ✅ | ✅ |
-| Unlimited Users | ✅ | ✅ |
-| Unlimited Records | ✅ | ✅ |
+| Users | per plan; the Free plan has a member limit ([plans](https://customermates.com/pricing)) | unlimited |
+| Records | per plan; the Free plan has a record limit ([plans](https://customermates.com/pricing)) | unlimited |
 | Several workspaces per login | ✅ (each with its own plan) | ✅ |
 | n8n and automation workflows | ✅ | ✅ |
 | Unified inbox and calendar sync | from the Pro plan | ❌ (Cloud feature) |
 | Audit log | Included | Included |
-| Enterprise (SSO, Whitelabeling) | Enterprise plan | By agreement |
+| Single sign-on, white-labelling | Not built in; contracted work by agreement | Not built in; contracted work by agreement |
 
 If you want the full decision guide, see the [Self-hosting docs](https://customermates.com/docs/self-hosting).
 
@@ -94,7 +94,7 @@ Self-hosting is two files (`docker-compose.yml` and `.env`) plus `docker compose
 
 - Docker and Docker Compose v2.
 - A domain name if you want TLS (optional for local).
-- ~2 GB RAM and a couple of GB of disk per thousand records.
+- At least 2 GB RAM for the app container (it idles at about 1.4 GB; the image sizes its heap to three quarters of the container's memory limit, or to `NODE_HEAP_MB`), plus the database, and a couple of GB of disk per thousand records.
 
 ### Setup
 

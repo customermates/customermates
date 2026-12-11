@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import type { LocalizedRoute } from "@/core/seo/sitemap";
 
+import { notFound } from "next/navigation";
+
 import { env } from "@/env";
 import { assembleSitemap, latestDate, resolvePageLastModified } from "@/core/seo/sitemap";
 import { hubPageCountForSource, hubPageHref } from "@/core/seo/hub-pagination";
@@ -92,5 +94,7 @@ function collectLocalizedRoutes(): LocalizedRoute[] {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (env.APP_MODE === "self-hosted") notFound();
+
   return assembleSitemap(collectLocalizedRoutes(), env.BASE_URL);
 }

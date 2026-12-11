@@ -13,6 +13,9 @@ const templates = vi.hoisted(() => ({
 vi.mock("@/core/decorators/system-interactor.decorator", () => ({
   SystemInteractor: (target: unknown) => target,
 }));
+vi.mock("@/core/decorators/transaction-runner", () => ({
+  runInTransaction: (fn: () => Promise<unknown>) => fn(),
+}));
 vi.mock("@/components/emails/trial-expired-offer", () => ({ default: templates.offer }));
 vi.mock("@/components/emails/subscription-inactivation-notice", () => ({ default: templates.subscriptionNotice }));
 

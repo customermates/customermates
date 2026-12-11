@@ -224,4 +224,44 @@ describe("mapIncomingPayload", () => {
       { fieldId: NAME_FIELD, value: { kind: "text", value: "first" } },
     ]);
   });
+
+  it.each([[false], ["false"], ["0"], [0]])("stores %j for a boolean field as false", (agree) => {
+    const mapping = createMapping({ fields: [{ path: "agree", fieldId: "00000000-0000-4000-8000-0000000000e4" }] });
+
+    const result = mapIncomingPayload(mapping, { agree }, TYPE_ID, model.fields);
+
+    expect(result.ok && result.fields).toEqual([
+      { fieldId: "00000000-0000-4000-8000-0000000000e4", value: { kind: "boolean", value: false } },
+    ]);
+  });
+
+  it("refuses a boolean value it cannot read instead of storing false", () => {
+    const mapping = createMapping({ fields: [{ path: "agree", fieldId: "00000000-0000-4000-8000-0000000000e4" }] });
+
+    expect(mapIncomingPayload(mapping, { agree: "maybe" }, TYPE_ID, model.fields)).toEqual({
+      ok: false,
+      values: [{ fieldId: "00000000-0000-4000-8000-0000000000e4", path: "agree", value: null, error: "invalid" }],
+    });
+  });
+
+  it.each([[{ first: "Ada" }], [true], [["Ada", { nested: true }]]])(
+    "refuses %j for a text field instead of leaving the field out",
+    (name) => {
+      const mapping = createMapping({ fields: [{ path: "data.name", fieldId: NAME_FIELD }] });
+
+      expect(mapIncomingPayload(mapping, { data: { name } }, TYPE_ID, model.fields)).toEqual({
+        ok: false,
+        values: [{ fieldId: NAME_FIELD, path: "data.name", value: null, error: "invalid" }],
+      });
+    },
+  );
+
+  it("refuses an object for a number field instead of leaving the field out", () => {
+    const mapping = createMapping({ fields: [{ path: "data.size", fieldId: SIZE_FIELD }] });
+
+    expect(mapIncomingPayload(mapping, { data: { size: { amount: 12 } } }, TYPE_ID, model.fields)).toMatchObject({
+      ok: false,
+      values: [{ fieldId: SIZE_FIELD, error: "invalid" }],
+    });
+  });
 });

@@ -343,4 +343,40 @@ describe("AdminUpdateUserDetailsInteractor partial member update", () => {
     ).rejects.toBeInstanceOf(ForbiddenError);
     expect(userRepo.findMemberCompanyWide).not.toHaveBeenCalled();
   });
+
+  it("approves a waiting member whose stored last name is empty, as sign-up stores it", async () => {
+    const { interactor, userRepo } = harness(Status.pendingAuthorization);
+    userRepo.findMemberCompanyWide.mockResolvedValue(
+      createMockUser({
+        id: TARGET_USER_ID,
+        email: TARGET_EMAIL,
+        lastName: "",
+        status: Status.pendingAuthorization,
+        roleId: MEMBER_ROLE.id,
+        role: { ...MEMBER_ROLE },
+      }),
+    );
+
+    const result = await interactor.invoke({ userId: TARGET_USER_ID, status: Status.active, roleId: TARGET_ROLE_ID });
+
+    expect(result).toMatchObject({ ok: true, data: { lastName: "", status: Status.active } });
+    expect(userRepo.adminUpdateDetailsOrThrow).toHaveBeenCalledWith(
+      expect.objectContaining({ lastName: "", status: Status.active }),
+    );
+  });
+
+  it("keeps an empty last name when the members settings dialog sends the stored profile back", async () => {
+    const { interactor } = harness(Status.inactive);
+
+    const result = await interactor.invoke({
+      email: TARGET_EMAIL,
+      firstName: "Team",
+      lastName: "",
+      status: Status.active,
+      avatarUrl: null,
+      roleId: TARGET_ROLE_ID,
+    });
+
+    expect(result).toMatchObject({ ok: true, data: { lastName: "" } });
+  });
 });

@@ -47,7 +47,6 @@ describe("protected resource metadata of a workspace's MCP URL", () => {
     expect(await response.json()).toEqual({
       resource: `http://localhost:4000/api/v1/mcp/w/${WORKSPACE}`,
       authorization_servers: ["http://localhost:4000"],
-      jwks_uri: "http://localhost:4000/api/auth/mcp/jwks",
       scopes_supported: ["openid", "profile", "email", "offline_access"],
       bearer_methods_supported: ["header"],
       resource_signing_alg_values_supported: ["RS256"],

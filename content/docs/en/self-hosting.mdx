@@ -34,6 +34,8 @@ The app hides what does not apply: the sidebar shows no Inbox or Routines, but A
 
 Everything else works as in the cloud: lists and views, Excel import and export, Data model, dashboard widgets, members and roles, the Activity log, REST, webhooks and MCP.
 
+A self-hosted instance stays out of search engines: its `robots.txt` blocks every path, it serves no sitemap, every page is marked `noindex`, and its start address opens the sign-in page, while the website and documentation pages stay reachable at their own addresses.
+
 ## How do I install and self-host Customermates with Docker Compose? [#how-do-i-install-customermates-with-docker-compose]
 
 You need Docker with Docker Compose v2; the image is built for `linux/amd64` and `linux/arm64`. A domain name is needed only for HTTPS.
@@ -88,7 +90,7 @@ Customermates builds these addresses from `BASE_URL`:
 - sign-in redirects, the links in invitation and other emails, and the MCP OAuth address;
 - on a documentation page, the MCP address in the install snippets and behind **Copy MCP Config**, **Copy MCP Command**, **Connect to Cursor** and **Connect to VS Code**, and the page address that **Open in ChatGPT** and **Open in Claude** pass on;
 - in the REST API reference, the **Server URL**, the code samples and the address that **Send** calls;
-- the links in `llms.txt` and `llms-full.txt` (raw markdown pages), the addresses in `sitemap.xml` and `robots.txt`, and the canonical links of the public pages;
+- the links in `llms.txt` and `llms-full.txt` (raw markdown pages) and the canonical links of the public pages; a self-hosted instance serves no `sitemap.xml`, and its `robots.txt` blocks every path without naming an address;
 - the `url` that `search_docs`, `get_docs_page`, `search` and `fetch` return, whose origin agents put in front of an app route to build a full link.
 
 A request that arrives under another host name, IP address or port still gets addresses that point to `BASE_URL`: after signing in, users can land on the wrong address, and **Send** in the REST API reference fails, because the browser does not let a page opened under another address call the API at `BASE_URL`.
@@ -195,6 +197,14 @@ The `latest` tag is rebuilt from the main branch whenever it changes, so every p
 To decide when updates happen, pin the image in `docker-compose.yml` to a build tag instead of `latest`. Every image is also tagged `sha-` followed by the short commit id, for example `ghcr.io/customermates/customermates:sha-<commit>`.
 
 **Updating from a release older than 14 October 2026:** the release that made lists, fields and calculations configurable converts the CRM data of every workspace when the new image first starts. Records, values, links, assignees, Knowledge Base pages, members, roles and API keys are kept. Every dashboard widget, the saved views and personal settings of the record lists, the terminology chosen for the lists and the audit log are removed, so history starts again at the update, and every webhook is turned off until you turn it on again with the record events it should send. Before this update, take the backup and run the read-only inventory from the [migration notes](https://github.com/customermates/customermates/blob/main/prisma/migrations/20261010000000_dynamic_record_model/README.md#before-deploying), for example in `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'`, to list the webhooks it turns off. If the conversion refuses data it cannot convert, it changes nothing, the app does not start and its log names the fields and the number of values it refused: restore the backup, start the previous image, correct those records and update again.
+
+**Updating an installation set up before 18 July 2026:** its `docker-compose.yml` does not yet pass the settings the current image expects. Download the current file with the same command as in the installation, rename `RESEND_FROM_EMAIL` to `RESEND_OPERATOR_EMAIL` in `.env`, then start with `--remove-orphans`, which also removes the `webhook-worker` container the current file no longer has:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/docker-compose.yml -o docker-compose.yml
+docker compose pull
+docker compose up -d --remove-orphans
+```
 
 From a clone of the repository, `scripts/selfhost-update.sh` runs this update for you: it writes a backup to `backups/`, then pulls the images and recreates the containers. Next to it, `scripts/selfhost-setup.sh` creates `.env` from the template, checks the required values and starts the instance, `scripts/selfhost-restart.sh` recreates the app container so it picks up `.env` changes, and `scripts/selfhost-reset.sh` deletes all data like `docker compose down -v` once you type `RESET`.
 

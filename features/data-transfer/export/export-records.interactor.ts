@@ -22,6 +22,7 @@ import { invalidRecordQueryPart } from "@/features/records/record-query-validati
 import { DomainEvent } from "@/features/event/domain-events";
 
 const PAGE_SIZE = 250;
+const EXPORT_LIMITS = { records: RECORD_EXPORT_LIMIT, links: RECORD_EXPORT_LINK_LIMIT };
 
 const RecordExportFormatSchema = z
   .enum(["json", "xlsx"])
@@ -178,12 +179,12 @@ export async function collectRecordExport(
     const result = await repo.query(query, model, access, policy.memberScope);
     total = result.total;
     if (!(await appendPage(type.id, result.records, result.visibleFields)))
-      return fail(CustomErrorCode.recordCalculationBudget);
+      return fail(CustomErrorCode.recordExportTooLarge, [], EXPORT_LIMITS);
   } else {
     for (let page = 1; ; page += 1) {
       const result = await repo.query({ ...query, page }, model, access, policy.memberScope);
       if (result.total > RECORD_EXPORT_LIMIT || !(await appendPage(type.id, result.records, result.visibleFields)))
-        return fail(CustomErrorCode.recordCalculationBudget);
+        return fail(CustomErrorCode.recordExportTooLarge, [], EXPORT_LIMITS);
       if (records.length >= result.total || result.records.length === 0) break;
     }
   }
@@ -229,7 +230,7 @@ export async function collectRecordExport(
               access,
             );
             if (!(await appendPage(childType.id, childRows, visibleFields)))
-              return fail(CustomErrorCode.recordCalculationBudget);
+              return fail(CustomErrorCode.recordExportTooLarge, [], EXPORT_LIMITS);
             if (childRows.length < PAGE_SIZE) break;
             const last = childRows.at(-1);
             if (!last) break;

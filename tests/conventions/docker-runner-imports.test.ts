@@ -94,7 +94,7 @@ function runnerStage(dockerfile: string): string {
 }
 
 function runnerCopies(stage: string): string[] {
-  return [...stage.matchAll(/^COPY\s+--from=builder\s+\/app\/\S+\s+\.\/(\S+)\s*$/gmu)].map((match) =>
+  return [...stage.matchAll(/^COPY\s+--from=builder\s+(?:--chown=\S+\s+)?\/app\/\S+\s+\.\/(\S+)\s*$/gmu)].map((match) =>
     match[1].replace(/\/$/u, ""),
   );
 }
@@ -109,6 +109,68 @@ describe("Docker runner stage", () => {
 
     expect(files.length).toBeGreaterThan(RUNTIME_ENTRIES.length);
     expect(missing).toEqual([]);
+  });
+
+  // The Community image must start as self-hosted on its own. A compose file downloaded before APP_MODE existed passes
+  // no mode, and without this default the updated container failed at start after migrating the database.
+  it("starts as self-hosted when the environment sets no APP_MODE", () => {
+    expect(stage).toMatch(/^ENV\s+APP_MODE=self-hosted\s*$/mu);
+  });
+
+  it("runs the app as the unprivileged node user, after everything it needs is in place", () => {
+    const lines = stage.split("\n").map((line) => line.trim());
+    const user = lines.findIndex((line) => /^USER\s+node$/u.test(line));
+    const lastSetup = lines.reduce((last, line, index) => (/^(COPY|RUN)\s/u.test(line) ? index : last), -1);
+    const command = lines.findIndex((line) => /^CMD\s/u.test(line));
+
+    expect(user).toBeGreaterThan(lastSetup);
+    expect(command).toBeGreaterThan(user);
+    expect(stage).not.toMatch(/^USER\s+(root|0)\s*$/mu);
+  });
+
+  // An image built from a checkout with umask 077 copied prisma.config.ts and the other files as root-owned 0600, and
+  // the container restarted forever with EACCES before the first migration.
+  it("makes the build context readable for the node user before the runner copies it", () => {
+    const [, builder = ""] = source("Dockerfile").split(/^FROM\s+\S+\s+AS\s+builder\s*$/imu);
+    const lines = builder
+      .split(/^FROM\s/imu)[0]
+      .split("\n")
+      .map((line) => line.trim());
+    const context = lines.findIndex((line) => /^COPY\s+\.\s+\.$/u.test(line));
+    const readable = lines.findIndex((line) =>
+      /^RUN\s+find\s+\/app\s+-path\s+\/app\/node_modules\s+-prune\s+-o\s+-exec\s+chmod\s+a\+rX\s+\{\}\s+\+$/u.test(
+        line,
+      ),
+    );
+
+    expect(context).toBeGreaterThanOrEqual(0);
+    expect(readable).toBeGreaterThan(context);
+  });
+
+  it("lets the node user write what the app writes at run time", () => {
+    expect(stage).toMatch(/^COPY\s+--from=builder\s+--chown=node:node\s+\/app\/\.next\s+\.\/\.next\s*$/mu);
+    expect(stage).toMatch(/^RUN\s+chown\s+node:node\s+\/app\s*$/mu);
+  });
+
+  // Without a heap setting Node sizes its heap from the host, so a burst of background work in a container with a
+  // memory limit ended in the container being killed instead of work failing inside the heap.
+  it("sizes the heap from NODE_HEAP_MB or the container's memory limit", () => {
+    const command = /^CMD\s+\[(.+)\]\s*$/mu.exec(stage.slice(stage.lastIndexOf("\nCMD ")))?.[1] ?? "";
+
+    expect(command).toContain("/sys/fs/cgroup/memory.max");
+    expect(command).toContain("NODE_HEAP_MB");
+    expect(command).toContain("--max-old-space-size=$NODE_HEAP_MB");
+    expect(command).toContain("npx prisma migrate deploy && yarn workflow:setup && exec yarn start");
+  });
+
+  it("reports its health from the public OpenAPI route without extra packages", () => {
+    const healthcheck = /^HEALTHCHECK\s[\s\S]*?CMD\s+\[(.+)\]\s*$/mu.exec(stage);
+
+    expect(healthcheck).not.toBeNull();
+    expect(stage).toMatch(/^HEALTHCHECK\s+--interval=\d+s\s+--timeout=\d+s\s+--start-period=\d+s\s+--retries=\d+/mu);
+    expect(healthcheck?.[1]).toContain('"node", "-e"');
+    expect(healthcheck?.[1]).toContain("http://127.0.0.1:4000/api/v1/openapi");
+    expect(stage).toMatch(/^EXPOSE\s+4000\s*$/mu);
   });
 
   // createMDX recompiles core/fumadocs/source.config.ts whenever next.config.ts loads unless its

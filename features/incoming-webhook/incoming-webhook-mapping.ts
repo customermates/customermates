@@ -46,15 +46,32 @@ function scalarText(raw: unknown): string | undefined {
   return undefined;
 }
 
-export function toAnswerValue(field: RecordField, raw: unknown): AnswerValue | undefined {
+const UNCONVERTIBLE = Symbol("unconvertible");
+
+type MappedAnswer = AnswerValue | undefined | typeof UNCONVERTIBLE;
+
+function booleanAnswer(raw: unknown): MappedAnswer {
+  if (typeof raw === "boolean") return raw;
+  const text = scalarText(raw)?.trim().toLowerCase();
+  if (text === "") return "";
+  if (text === "true" || text === "1") return true;
+  if (text === "false" || text === "0") return false;
+  return UNCONVERTIBLE;
+}
+
+export function toAnswerValue(field: RecordField, raw: unknown): MappedAnswer {
   if (raw === null || raw === undefined) return undefined;
-  if (field.valueType === "boolean") return typeof raw === "boolean" ? raw : scalarText(raw);
+  if (field.valueType === "boolean") return booleanAnswer(raw);
   if (Array.isArray(raw)) {
-    const items = raw.flatMap((entry) => scalarText(entry) ?? []);
-    return field.valueType === "select" && field.multiple ? items : (items[0] ?? undefined);
+    const items = raw.filter((entry) => entry !== null).map(scalarText);
+    if (items.some((item) => item === undefined)) return UNCONVERTIBLE;
+    const texts = items as string[];
+    return field.valueType === "select" && field.multiple ? texts : (texts[0] ?? undefined);
   }
-  if (field.valueType === "date") return scalarText(raw)?.slice(0, 10);
-  return scalarText(raw);
+  const text = scalarText(raw);
+  if (text === undefined) return UNCONVERTIBLE;
+  if (field.valueType === "date") return text.slice(0, 10);
+  return text;
 }
 
 function selectIds(field: RecordField, value: AnswerValue | undefined): AnswerValue | undefined {
@@ -86,8 +103,12 @@ export function mapIncomingPayload(
       values.push({ fieldId: entry.fieldId, path: entry.path, value: null, error: "invalid" });
       continue;
     }
-    const raw = selectIds(field, toAnswerValue(field, readJsonPath(payload, entry.path)));
-    const converted = convertField(field, raw);
+    const answer = toAnswerValue(field, readJsonPath(payload, entry.path));
+    if (answer === UNCONVERTIBLE) {
+      values.push({ fieldId: entry.fieldId, path: entry.path, value: null, error: "invalid" });
+      continue;
+    }
+    const converted = convertField(field, selectIds(field, answer));
     if (converted.kind === "skip")
       values.push({ fieldId: entry.fieldId, path: entry.path, value: null, error: field.required ? "required" : null });
     else if (converted.kind === "error")

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { campaignParams, withCampaignParams } from "../campaign-link";
+import { campaignParams, isSameSiteSignupLink, signupLinkFromPage, withCampaignParams } from "../campaign-link";
 
 const PAGE =
   "https://customermates.com/de/lp/crm-system?utm_source=google&utm_medium=cpc&utm_campaign=test&utm_content=test&utm_term=test&gclid=x";
@@ -58,5 +58,38 @@ describe("campaign links", () => {
     const out = new URL(withCampaignParams("/de/auth/signup?utm_source=newsletter", PAGE));
     expect(out.searchParams.get("utm_source")).toBe("newsletter");
     expect(out.searchParams.get("utm_medium")).toBe("cpc");
+  });
+});
+
+describe("signup links from a marketing page", () => {
+  it("carry the five utm values and the landing path, never the click id", () => {
+    const out = new URL(signupLinkFromPage("/de/auth/signup", PAGE));
+
+    expect(out.pathname).toBe("/de/auth/signup");
+    expect(out.searchParams.get("utm_source")).toBe("google");
+    expect(out.searchParams.get("utm_campaign")).toBe("test");
+    expect(out.searchParams.get("from")).toBe("/de/lp/crm-system");
+    expect(out.searchParams.get("gclid")).toBeNull();
+  });
+
+  it("carry the landing path even when the page has no campaign", () => {
+    const out = new URL(signupLinkFromPage("/en/auth/signup", "https://customermates.com/en/features/simple-crm"));
+
+    expect(out.searchParams.get("from")).toBe("/en/features/simple-crm");
+    expect([...out.searchParams.keys()]).toEqual(["from"]);
+  });
+
+  it("keep a landing path the link already names and leave other links alone", () => {
+    expect(new URL(signupLinkFromPage("/de/auth/signup?from=/de/preise", PAGE)).searchParams.get("from")).toBe(
+      "/de/preise",
+    );
+    expect(signupLinkFromPage("/de/pricing", PAGE)).toBe("/de/pricing");
+    expect(signupLinkFromPage("https://example.com/auth/signup", PAGE)).toBe("https://example.com/auth/signup");
+  });
+
+  it("recognise only this site's signup links as client navigations", () => {
+    expect(isSameSiteSignupLink("/de/auth/signup?utm_source=google", PAGE)).toBe(true);
+    expect(isSameSiteSignupLink("https://demo.customermates.com/?utm_source=google", PAGE)).toBe(false);
+    expect(isSameSiteSignupLink("/de/pricing", PAGE)).toBe(false);
   });
 });

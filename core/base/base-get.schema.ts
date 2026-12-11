@@ -10,6 +10,7 @@ import { GroupPageRequestSchema, GroupingSchema } from "@/core/base/grouping/gro
 import { CalendarViewConfigSchema, CalendarWindowSchema } from "@/core/data-view/calendar-view-config.schema";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { zx } from "@/core/validation/validation.utils";
+import { TimeZoneSchema } from "@/core/utils/time-zone";
 
 import type { GroupScope } from "@/core/base/grouping/group-scope";
 
@@ -150,6 +151,7 @@ export const GetQueryParamsSchema = GetQueryParamsApiSchema.extend({
   groupPage: GroupPageRequestSchema.optional(),
   calendar: CalendarViewConfigSchema.nullish(),
   calendarWindow: CalendarWindowSchema.optional(),
+  timeZone: TimeZoneSchema.optional(),
 });
 export type GetQueryParams = Data<typeof GetQueryParamsSchema> & {
   take?: number;

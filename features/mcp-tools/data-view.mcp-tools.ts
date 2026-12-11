@@ -53,7 +53,7 @@ const ManageDataViewsToolSchema = z
       "Required for every action except surfaces. Operator-console surfaces are intentionally unavailable.",
     ),
     viewKey: ViewKeySchema.optional().describe(
-      "list: optional exact view whose state is needed. Required for update/select/delete/share/publish. __all__ cannot be renamed, deleted, shared or published.",
+      "list: optional exact view whose state is needed. Required for update/select/delete/share/publish. reset: the view whose personal overrides to remove; default __all__. __all__ cannot be renamed, deleted, shared or published.",
     ),
     section: DataViewConfigSectionSchema.optional().describe(
       "config only. Defaults to overview; filters, sorting, grouping and appearance return paged field metadata.",

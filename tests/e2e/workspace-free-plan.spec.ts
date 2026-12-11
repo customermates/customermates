@@ -219,7 +219,7 @@ test("webhooks and the n8n trigger are refused on Free with a Starter prompt", a
   const { key } = await mintApiKey(database, workspace, "Free plan webhook gate");
   const refused = await request.post("/api/v1/webhooks", {
     headers: { "x-api-key": key },
-    data: { url: "https://hooks.example.test/customermates", events: ["record.created"] },
+    data: { url: "https://hooks.example.test/customermates", events: ["record.created"], expectedSchemaRevision: 0 },
   });
   expect(refused.status()).toBe(409);
   const body = (await refused.json()) as { error: { issues: Array<{ customCode: string; message: string }> } };

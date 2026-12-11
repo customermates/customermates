@@ -375,6 +375,29 @@ describe("record workbook", () => {
     expect(richTextToPlainText(doc)).toBe("Summary\nFirst line\nsecond\nPoint");
     expect(richTextToPlainText("not json")).toBe("");
     expect(neutralizeFormula("=1+1")).toBe("'=1+1");
-    expect(neutralizeFormula("+1")).toBe("+1");
+  });
+
+  it.each([["+1+1"], ["-1+1"], ["@SUM(1,1)"], ["\t=1+1"], ["\r=1+1"]])(
+    "neutralizes text that a spreadsheet would read as a formula: %j",
+    (value) => {
+      expect(neutralizeFormula(value)).toBe(`'${value}`);
+    },
+  );
+
+  it.each([["Ada"], ["1+1"], ["a=b"], [" =1"], [""]])("leaves ordinary text %j unchanged", (value) => {
+    expect(neutralizeFormula(value)).toBe(value);
+  });
+
+  it("neutralizes a leading minus in text but keeps a negative number a number", () => {
+    const negative = record(103, DEALS, {
+      10: value({ kind: "text", value: "-5 discount" }),
+      12: value({ kind: "decimal", value: "-5", currency: null }),
+    });
+    const [sheet] = recordWorkbookSheets(model, DEALS, [negative], LABELS, canRead);
+    const column = (header: string) => sheet.columns.findIndex((entry) => entry.header === header);
+
+    expect(sheet.rows[0][column("Name")]).toBe("'-5 discount");
+    const quantity = sheet.rows[0][column("Quantity")];
+    expect(typeof quantity === "number" ? quantity : (quantity as { value: unknown } | null)?.value).toBe(-5);
   });
 });
