@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import {
+  PASSWORD_RESET_RATE_LIMITED_CODE,
   PASSWORD_RESET_REQUESTS_PER_HOUR,
   SIGN_IN_FAILURES_PER_WINDOW,
   SIGN_IN_RATE_LIMITED_CODE,
@@ -153,6 +154,43 @@ describeDatabase("sign-in attempt limit against the database", { timeout: 120_00
     });
 
     expect(await failureCode(signInDirectly(email, PASSWORD))).toBeUndefined();
+  });
+
+  it("refuses the sixth password reset request for one email when it runs without a request, as the form does", async () => {
+    const email = `sign-in-limit-${randomUUID()}@example.test`;
+    createdEmails.push(email);
+    const requestReset = async () =>
+      (await auth()).api.requestPasswordReset({ headers: new Headers({ origin: ORIGIN }), body: { email } });
+
+    for (let request = 0; request < PASSWORD_RESET_REQUESTS_PER_HOUR; request += 1)
+      expect(await failureCode(requestReset())).toBeUndefined();
+
+    expect(await failureCode(requestReset())).toBe(PASSWORD_RESET_RATE_LIMITED_CODE);
+  });
+
+  it("refuses the sixth password reset request over HTTP although every request names another address", async () => {
+    const email = `sign-in-limit-${randomUUID()}@example.test`;
+    createdEmails.push(email);
+    const { POST } = await import("@/app/api/auth/[...all]/route");
+    const { NextRequest } = await import("next/server");
+
+    const statuses: number[] = [];
+    for (let request = 0; request <= PASSWORD_RESET_REQUESTS_PER_HOUR; request += 1) {
+      const response = await POST(
+        new NextRequest(`${ORIGIN}/api/auth/request-password-reset`, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            origin: ORIGIN,
+            "x-forwarded-for": `198.51.100.${request + 1}`,
+          },
+          body: JSON.stringify({ email, redirectTo: "/auth/reset-password" }),
+        }),
+      );
+      statuses.push(response.status);
+    }
+
+    expect(statuses).toEqual([...Array.from({ length: PASSWORD_RESET_REQUESTS_PER_HOUR }, () => 200), 429]);
   });
 
   it("allows five password reset requests an hour for one address", async () => {

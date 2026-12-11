@@ -62,6 +62,7 @@ import {
 } from "./magic-link-limit";
 import {
   PASSWORD_RESET_LIMIT_WINDOW_MS,
+  PASSWORD_RESET_RATE_LIMITED_CODE,
   PASSWORD_RESET_REQUESTS_PER_HOUR,
   SIGN_IN_FAILURES_PER_WINDOW,
   SIGN_IN_FAILURE_WINDOW_MS,
@@ -419,12 +420,15 @@ export class AuthService {
   }
 
   async requestPasswordReset(email: string, redirectTo = "/auth/reset-password"): Promise<void> {
-    if (!(await this.recordPasswordResetRequested(email))) return;
-
-    await auth.api.requestPasswordReset({
-      headers: await requestHeaders(),
-      body: { email, redirectTo },
-    });
+    try {
+      await auth.api.requestPasswordReset({
+        headers: await requestHeaders(),
+        body: { email, redirectTo },
+      });
+    } catch (error) {
+      if (error instanceof APIError && error.body?.code === PASSWORD_RESET_RATE_LIMITED_CODE) return;
+      throw error;
+    }
   }
 
   async requestMagicLink(args: {

@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
   sendVerificationOTP: vi.fn(),
   verificationCreate: vi.fn(),
   verificationCount: vi.fn(),
+  requestPasswordReset: vi.fn(),
 }));
 
 vi.mock("next/headers", () => ({
@@ -44,6 +45,7 @@ vi.mock("@/core/auth/better-auth", () => ({
       deleteApiKey: mocks.deleteApiKey,
       verifyEmailOTP: mocks.verifyEmailOTP,
       sendVerificationOTP: mocks.sendVerificationOTP,
+      requestPasswordReset: mocks.requestPasswordReset,
     },
   },
 }));
@@ -238,6 +240,25 @@ describe("AuthService", () => {
     await expect(service.sendVerificationCode("max@example.com")).resolves.toBe("rateLimited");
 
     expect(mocks.sendVerificationOTP).not.toHaveBeenCalled();
+  });
+
+  it("answers a password reset request at the per-email limit like any other, so the form reveals nothing", async () => {
+    mocks.requestPasswordReset.mockRejectedValue(
+      new APIError("TOO_MANY_REQUESTS", { code: "PASSWORD_RESET_RATE_LIMITED", message: "Too many" }),
+    );
+
+    await expect(service.requestPasswordReset("max@example.com")).resolves.toBeUndefined();
+    expect(mocks.requestPasswordReset).toHaveBeenCalledExactlyOnceWith({
+      headers: expect.any(Headers),
+      body: { email: "max@example.com", redirectTo: "/auth/reset-password" },
+    });
+  });
+
+  it("rethrows any other password reset failure", async () => {
+    const failure = new Error("mail provider down");
+    mocks.requestPasswordReset.mockRejectedValue(failure);
+
+    await expect(service.requestPasswordReset("max@example.com")).rejects.toBe(failure);
   });
 
   it("constructs reset email content in the request application locale", async () => {

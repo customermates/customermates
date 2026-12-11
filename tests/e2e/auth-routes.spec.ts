@@ -5,9 +5,12 @@ import { hashPassword } from "better-auth/crypto";
 import { z } from "zod";
 
 import {
+  PASSWORD_RESET_RATE_LIMITED_CODE,
+  PASSWORD_RESET_REQUESTS_PER_HOUR,
   SIGN_IN_FAILED_CODE,
   SIGN_IN_FAILURES_PER_WINDOW,
   SIGN_IN_RATE_LIMITED_CODE,
+  passwordResetRequestedIdentifier,
   signInFailureIdentifier,
 } from "../../features/auth/sign-in-attempt-limit";
 import { expect, test } from "./fixtures";
@@ -114,7 +117,9 @@ test("sign-in, the session read and the password reset answer on the built serve
   const withNewPassword = await authPost(request, "/sign-in/email", { email, password: newPassword });
   expect(withNewPassword.status(), "POST /api/auth/sign-in/email with the new password").toBe(200);
 
-  await database.query('DELETE FROM "AuthVerification" WHERE identifier=$1', [signInFailureIdentifier(email)]);
+  await database.query('DELETE FROM "AuthVerification" WHERE identifier = ANY($1)', [
+    [signInFailureIdentifier(email), passwordResetRequestedIdentifier(email)],
+  ]);
 });
 
 test("failed sign-ins for one account end in 429 although every request names another address", async ({
@@ -133,6 +138,24 @@ test("failed sign-ins for one account end in 429 although every request names an
     expect(await locked.json()).toMatchObject({ code: SIGN_IN_RATE_LIMITED_CODE });
   } finally {
     await database.query('DELETE FROM "AuthVerification" WHERE identifier=$1', [signInFailureIdentifier(email)]);
+  }
+});
+
+test("password reset requests for one email end in 429 although every request names another address", async ({
+  request,
+  database,
+}) => {
+  const email = `auth-routes-${randomUUID()}@example.test`;
+  try {
+    for (let attempt = 1; attempt <= PASSWORD_RESET_REQUESTS_PER_HOUR; attempt += 1) {
+      const response = await authPost(request, "/request-password-reset", { email, redirectTo: "/auth/reset-password" });
+      expect(response.status(), `request ${attempt} on POST /api/auth/request-password-reset`).toBe(200);
+    }
+    const limited = await authPost(request, "/request-password-reset", { email, redirectTo: "/auth/reset-password" });
+    expect(limited.status(), "the request after the limit on POST /api/auth/request-password-reset").toBe(429);
+    expect(await limited.json()).toMatchObject({ code: PASSWORD_RESET_RATE_LIMITED_CODE });
+  } finally {
+    await database.query('DELETE FROM "AuthVerification" WHERE identifier=$1', [passwordResetRequestedIdentifier(email)]);
   }
 });
 

@@ -37,6 +37,8 @@ import { refusesDisposableEmail } from "@/features/auth/disposable-email";
 import { demoGrantPruneWhere } from "@/features/connected-apps/demo-connected-apps";
 import { DISPOSABLE_EMAIL_CODE, MAGIC_LINK_RATE_LIMITED_CODE } from "@/features/auth/magic-link-limit";
 import {
+  PASSWORD_RESET_RATE_LIMITED_CODE,
+  PASSWORD_RESET_REQUEST_PATH,
   SIGN_IN_EMAIL_PATH,
   SIGN_IN_FAILED_CODE,
   SIGN_IN_RATE_LIMITED_CODE,
@@ -171,6 +173,19 @@ export const auth = betterAuth({
           throw new APIError("TOO_MANY_REQUESTS", {
             code: SIGN_IN_RATE_LIMITED_CODE,
             message: "Too many failed sign-in attempts for this email",
+          });
+        }
+        return;
+      }
+
+      if (ctx.path === PASSWORD_RESET_REQUEST_PATH) {
+        const email = signInEmailFromBody(ctx.body);
+        if (!email) return;
+        const { getAuthService } = await import("@/core/di");
+        if (!(await getAuthService().recordPasswordResetRequested(email))) {
+          throw new APIError("TOO_MANY_REQUESTS", {
+            code: PASSWORD_RESET_RATE_LIMITED_CODE,
+            message: "Too many password reset requests for this email",
           });
         }
         return;

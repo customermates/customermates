@@ -12,6 +12,10 @@ export const PASSWORD_RESET_REQUESTS_PER_HOUR = 5;
 
 export const PASSWORD_RESET_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 
+export const PASSWORD_RESET_REQUEST_PATH = "/request-password-reset";
+
+export const PASSWORD_RESET_RATE_LIMITED_CODE = "PASSWORD_RESET_RATE_LIMITED";
+
 export function signInFailureIdentifier(email: string): string {
   return `sign-in-failed:${email.trim().toLowerCase()}`;
 }
