@@ -638,9 +638,11 @@ test("uploads a video over 25 MB, previews and seeks it privately, and falls bac
     headers: { range: "bytes=0-63" },
   });
   expect(range.status()).toBe(206);
+  // Next.js 16.4.5 and later no longer pass a route handler's Content-Length through for a streamed body (the fix for
+  // GHSA-pc58-hwjq-p385), so the partial body is compared byte for byte below; it must also stay uncompressed.
+  expect(range.headers()["content-encoding"]).toBeUndefined();
   expect(range.headers()).toMatchObject({
     "content-type": "video/mp4",
-    "content-length": "64",
     "content-range": `bytes 0-63/${bytes.byteLength}`,
     "accept-ranges": "bytes",
     "cache-control": "private, no-store",
