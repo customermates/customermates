@@ -177,6 +177,7 @@ export class GetRecordPresentationInteractor extends AuthenticatedInteractor<
         query.groupSummaries = state.grouping && groupSummaries.length ? groupSummaries : undefined;
         query.groupPage = state.grouping ? input.params.groupPage : undefined;
         const calendarWindow = input.params.calendarWindow;
+        query.timeZone = input.params.timeZone ?? calendarWindow?.timeZone;
         const calendarFields =
           state.viewMode === ViewMode.calendar && state.calendar && calendarWindow
             ? resolveCalendarFields(type.id, state.calendar, fields)

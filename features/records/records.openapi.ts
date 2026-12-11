@@ -22,6 +22,10 @@ import { ExportRecordsSchema } from "@/features/data-transfer/export/export-reco
 import {
   ImportRecordsSchema,
   ImportRecordsResultSchema,
+  RECORD_EXPORT_LIMIT,
+  RECORD_EXPORT_LINK_LIMIT,
+  RECORD_IMPORT_LIMIT,
+  RECORD_IMPORT_LINK_LIMIT,
   RecordExportSchema,
 } from "@/features/data-transfer/record-transfer.schema";
 import {
@@ -34,6 +38,7 @@ import type { ZodOpenApiOperationObject } from "zod-openapi";
 import { z } from "zod";
 
 import { StructuredApiResponses } from "@/core/api/structured-interactor-handler";
+import { DEFAULT_LOCALE, formattingTagFor } from "@/i18n/locale-registry";
 import { GenericRecordWidgetInputSchema, GenericRecordWidgetDtoSchema } from "@/features/widget/record-widget.schema";
 import { RecordWidgetReadSchema } from "@/features/widget/record-widget.schema";
 import { RecordDtoSchema } from "./record-model.schema";
@@ -417,8 +422,7 @@ export const recordApiPaths = {
         {
           read: true,
           requires: "read access to the list.",
-          description:
-            "Exports the selected type's filtered and sorted records with their readable embedded descendants from one consistent workspace snapshot. Maximum 5,000 records and 50,000 candidate links; with page and pageSize (up to 500) json returns one page of top-level records with their descendants and links, plus total and nextPage, so larger lists can be exported page by page. format json (default) returns a document with stable type, field, relationship and record IDs, readable outbound links and the current schema revision; restricted values remain marked restricted, and import accepts it. format xlsx returns an Excel workbook with one sheet per exported list: readable fields in field order headed by their labels, then relationship columns with linked record names, assignees, timestamps and a hidden record ID. Dates are spreadsheet dates, numbers and money are numbers with the currency in the header, multiple choice and links are comma-separated names, and formatted text is plain text. A field the caller cannot read on any exported record is left out. Incoming links from records outside the selection are not included.",
+          description: `Exports the selected type's filtered and sorted records with their readable embedded descendants from one consistent workspace snapshot. Maximum ${RECORD_EXPORT_LIMIT.toLocaleString(formattingTagFor(DEFAULT_LOCALE))} records and ${RECORD_EXPORT_LINK_LIMIT.toLocaleString(formattingTagFor(DEFAULT_LOCALE))} candidate links; a larger selection, or one whose records carry more links, is refused with recordExportTooLarge, which names both limits. With page and pageSize (up to 500) json returns one page of top-level records with their descendants and links, plus total and nextPage, so larger lists can be exported page by page. format json (default) returns a document with stable type, field, relationship and record IDs, readable outbound links and the current schema revision; restricted values remain marked restricted, and import accepts it. format xlsx returns an Excel workbook with one sheet per exported list: readable fields in field order headed by their labels, then relationship columns with linked record names, assignees, timestamps and a hidden record ID. Dates are spreadsheet dates, numbers and money are numbers with the currency in the header, multiple choice and links are comma-separated names, and formatted text is plain text. A field the caller cannot read on any exported record is left out. Incoming links from records outside the selection are not included.`,
           examples: recordApiExamples.export,
         },
       ),
@@ -432,8 +436,7 @@ export const recordApiPaths = {
       ImportRecordsResultSchema,
       {
         requires: "create access to the list in create mode, edit access in update mode.",
-        description:
-          "Creates records with their exported IDs or updates matching IDs in one transaction. Embedded descendants are created after their parents, saved-price snapshots are preserved, and readable outbound links are merged. The document must match the current workspace's type IDs and schema revision. Maximum 100 records and 500 links and unlinks per request. Rows are sparse: a row needs only ref and the fields to set; an omitted field stays empty on create and unchanged on update, and state missing clears it. Create rejects existing IDs; update checks the version of a row when given, so one request can patch different values per record, and unlinks (update only) removes links. For more records, send consecutive requests of up to 100 rows with their own idempotency keys. Retries of the identical request use its idempotency key.",
+        description: `Creates records with their exported IDs or updates matching IDs in one transaction. Embedded descendants are created after their parents, saved-price snapshots are preserved, and readable outbound links are merged. The document must match the current workspace's type IDs and schema revision. Maximum ${RECORD_IMPORT_LIMIT} records and ${RECORD_IMPORT_LINK_LIMIT} links and unlinks per request; a larger document is refused with recordImportTooLarge, which names both limits. Rows are sparse: a row needs only ref and the fields to set; an omitted field stays empty on create and unchanged on update, and state missing clears it. A file value lists files uploaded for that field and not attached to another record; any other file id, including one copied from an exported record, is refused with recordFileUnavailable at the row. Create rejects existing IDs; update checks the version of a row when given, so one request can patch different values per record, and unlinks (update only) removes links. For more records, send consecutive requests of up to ${RECORD_IMPORT_LIMIT} rows with their own idempotency keys. Retries of the identical request use its idempotency key.`,
       },
     ),
   },

@@ -4,9 +4,10 @@ type Props = {
   className?: string;
   children: React.ReactNode;
   padded?: boolean;
+  heading?: string;
 };
 
-export function PageContainer({ className, children, padded = true }: Props) {
+export function PageContainer({ className, children, padded = true, heading }: Props) {
   return (
     <div
       className={cn(
@@ -16,6 +17,8 @@ export function PageContainer({ className, children, padded = true }: Props) {
       )}
       id="scroll-container"
     >
+      {heading ? <h1 className="sr-only">{heading}</h1> : null}
+
       {children}
     </div>
   );

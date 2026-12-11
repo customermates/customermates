@@ -373,6 +373,7 @@ describeDatabase("Free plan pauses", { timeout: 120_000 }, () => {
     const refused = await getUpsertWebhookInteractor().invoke({
       url: "https://hooks.example.com/customermates",
       events: ["record.created"],
+      expectedSchemaRevision: 1,
     });
     expect(failureCode(refused)).toBe("planWebhooksNotIncluded");
     expect(await getPlanLimitsService().deliversWebhooks(w.companyId)).toBe(false);

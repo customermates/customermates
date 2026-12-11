@@ -13,7 +13,12 @@ export type RecordGroupSummaryResult = z.infer<typeof RecordGroupSummaryResultSc
 
 export const RecordGroupingResultSchema = z
   .object({
-    timeZone: z.literal("UTC").optional(),
+    timeZone: z
+      .string()
+      .min(1)
+      .max(64)
+      .optional()
+      .describe("Date groups only: the IANA time zone whose midnight starts each date group."),
     grouping: GroupingSchema,
     kind: z.enum(["customSingleSelect", "enum", "relation", "dateBucket"]),
     supportsDragWriteBack: z.boolean(),

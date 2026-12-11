@@ -100,6 +100,14 @@ export function planRelease({ previousTag, fallbackVersion, commits, repository 
   return { release: true, version, tag, notes: releaseNotes({ tag, previousTag, changes, repository }) };
 }
 
+// The version an image built from HEAD carries: the tag on HEAD, else the release HEAD is about to get, else the last
+// release. A main push builds its image while the release job may still be creating the tag, so both give one answer.
+export function imageVersion({ previousTag, headTagged, fallbackVersion, plan }) {
+  if (headTagged && previousTag) return previousTag.slice(1);
+  if (plan.release) return plan.version;
+  return previousTag ? previousTag.slice(1) : fallbackVersion;
+}
+
 function line(change) {
   const reference = change.pr ? ` (#${change.pr})` : "";
   const credit = change.reporters.length ? `. Reported by ${change.reporters.join(", ")}.` : "";
@@ -179,4 +187,22 @@ function main() {
   if (output) appendFileSync(output, `release=true\ntag=${plan.tag}\nversion=${plan.version}\nnotes=${notesFile}\n`);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href && process.argv[2] === "--plan") main();
+function printImageVersion() {
+  const repository = process.env.GITHUB_REPOSITORY ?? "";
+  const previousTag = previousReleaseTag();
+  const { version: fallbackVersion } = JSON.parse(git("show", "HEAD:package.json"));
+  const headTagged = Boolean(previousTag) && git("rev-list", "-n", "1", previousTag) === git("rev-parse", "HEAD");
+  const plan = headTagged
+    ? { release: false }
+    : planRelease({
+        previousTag,
+        fallbackVersion,
+        commits: readCommits(previousTag ? `${previousTag}..HEAD` : "HEAD^!", repository),
+        repository,
+      });
+  console.log(imageVersion({ previousTag, headTagged, fallbackVersion, plan }));
+}
+
+const invokedDirectly = import.meta.url === pathToFileURL(process.argv[1] ?? "").href;
+if (invokedDirectly && process.argv[2] === "--plan") main();
+if (invokedDirectly && process.argv[2] === "--image-version") printImageVersion();

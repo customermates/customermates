@@ -57,6 +57,11 @@ const addressText = (max: number) =>
     .refine((text) => !text.includes("\0"));
 const addressPart = (max: number) => addressText(max).nullable().default(null);
 
+export const CountryCodeInputSchema = z
+  .string()
+  .regex(/^[A-Za-z]{2}$/u)
+  .toLowerCase();
+
 export const RecordAddressSchema = z
   .object({
     street: addressPart(200),
@@ -64,12 +69,9 @@ export const RecordAddressSchema = z
     postalCode: addressPart(20),
     city: addressPart(200),
     region: addressPart(200),
-    countryCode: z
-      .string()
-      .regex(/^[a-z]{2}$/)
-      .nullable()
+    countryCode: CountryCodeInputSchema.nullable()
       .default(null)
-      .describe("ISO 3166-1 alpha-2 country code in lowercase, such as de."),
+      .describe("ISO 3166-1 alpha-2 country code, such as de; upper case is accepted and stored in lower case."),
     formatted: addressText(500)
       .default("")
       .describe("One-line address the server formats from the parts; a sent value is replaced."),
@@ -108,7 +110,7 @@ export const RecordAddressPartsInputSchema = z.looseObject({
   postalCode: z.string().nullish(),
   city: z.string().nullish(),
   region: z.string().nullish(),
-  countryCode: z.string().nullish(),
+  countryCode: CountryCodeInputSchema.nullish(),
 });
 
 export const DecimalStringSchema = z

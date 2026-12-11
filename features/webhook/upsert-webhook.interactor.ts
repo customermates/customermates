@@ -21,6 +21,7 @@ import { calculateWebhookChanges, toWebhookEventPayload } from "./webhook-event-
 import { WEBHOOK_BODY_TEMPLATE_MAX_CHARS, isRenderableWebhookBodyTemplate } from "./webhook-body-template";
 
 import { DomainEvent } from "@/features/event/domain-events";
+import { RECORD_EVENT_KINDS } from "@/features/records/record-event.schema";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { type Validated } from "@/core/validation/validation.utils";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -105,6 +106,16 @@ export const UpsertWebhookSchema = z
       ctx.addIssue({ code: "custom", path: ["url"], params: { error: CustomErrorCode.invalidUrl } });
     if (data.events === undefined)
       ctx.addIssue({ code: "custom", path: ["events"], params: { error: CustomErrorCode.webhookEventsRequired } });
+    const subscribesRecordEvents = data.events?.some((event) =>
+      (RECORD_EVENT_KINDS as readonly string[]).includes(event),
+    );
+    if (subscribesRecordEvents && data.expectedSchemaRevision === undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["expectedSchemaRevision"],
+        params: { error: CustomErrorCode.mustNotBeBlank },
+      });
+    }
   });
 export type UpsertWebhookData = Data<typeof UpsertWebhookSchema>;
 

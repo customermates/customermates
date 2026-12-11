@@ -283,6 +283,8 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
       data-configure-page=""
       data-configure-revision={model.revision}
     >
+      {selected ? null : <h1 className="sr-only">{t("RecordModel.configure")}</h1>}
+
       {store.refreshFailed && (
         <div className="px-4 pt-4 md:px-8">
           <Alert description={t("ErrorCard.title")} variant="destructive">

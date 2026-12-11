@@ -118,7 +118,7 @@ describe("file and address scalars", () => {
       expect(RecordScalarSchema.safeParse({ kind: "file", value }).success, JSON.stringify(value)).toBe(false);
   });
 
-  it("fills address defaults, bounds part lengths and only accepts lowercase two-letter countries", () => {
+  it("fills address defaults, bounds part lengths and stores two-letter countries in lower case", () => {
     expect(RecordScalarSchema.parse({ kind: "address", value: { city: "Mannheim" } })).toEqual({
       kind: "address",
       value: {
@@ -133,11 +133,15 @@ describe("file and address scalars", () => {
         verification: { status: "unverified", provider: null, checkedAt: null },
       },
     });
+    expect(RecordScalarSchema.parse({ kind: "address", value: { countryCode: "DE" } })).toEqual({
+      kind: "address",
+      value: expect.objectContaining({ countryCode: "de" }),
+    });
     for (const value of [
       { street: "x".repeat(201) },
       { postalCode: "1".repeat(21) },
-      { countryCode: "DE" },
       { countryCode: "deu" },
+      { countryCode: "d1" },
       { location: { lat: 91, lon: 0 } },
       { unknown: true },
     ])

@@ -82,11 +82,6 @@ function slugCompletions(value: string): string[] {
   return offeredTemplateSlugs().filter((slug) => slug.startsWith(prefix));
 }
 
-function describePromptArgument<T extends z.ZodString | z.ZodOptional<z.ZodString>>(schema: T, description: string): T {
-  const definition: unknown = { ...schema._zod.def, description };
-  return schema.clone(definition as never) as T;
-}
-
 function registerTemplatePrompt(server: McpServer) {
   server.registerPrompt(
     MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.name,
@@ -95,16 +90,15 @@ function registerTemplatePrompt(server: McpServer) {
       description: MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.description,
       argsSchema: {
         template: completable(
-          describePromptArgument(
-            z.string().min(1).max(60),
-            MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[0].description,
-          ),
+          z.string().min(1).max(60).describe(MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[0].description),
           slugCompletions,
         ),
-        workspace: describePromptArgument(
-          z.string().min(1).max(100).optional(),
-          MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[1].description,
-        ),
+        workspace: z
+          .string()
+          .min(1)
+          .max(100)
+          .optional()
+          .describe(MCP_SETUP_FROM_TEMPLATE_PROMPT_INFO.arguments[1].description),
       },
     },
     async ({ template, workspace }) => {

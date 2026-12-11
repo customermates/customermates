@@ -15,7 +15,7 @@ test("isolated content and SEO changes avoid application databases and browsers"
   assert.equal(plan.profile, "marketing");
   for (const flag of ["static", "marketing", "pages", "build"]) assert.equal(plan[flag], true);
   for (const flag of ["unit", "postgres", "e2e"]) assert.equal(plan[flag], false);
-  assert.deepEqual(plan.modes, ["self-hosted"]);
+  assert.deepEqual(plan.modes, ["cloud"]);
   assert.deepEqual(plan.shards, []);
   assert.equal(createPlan({ eventName: "push", files: ["content/blog/en/example.mdx"] }).profile, "marketing");
 });
@@ -97,7 +97,9 @@ test("manual/nightly/unknown events and an empty or unavailable diff select full
     requestedTargets: "cloud-webkit",
   });
   assert.equal(manual.shards.length, 8);
-  assert.deepEqual(manual.modes, ["cloud", "self-hosted"]);
+  // The page crawl runs on the cloud build (self-hosted pages are noindex and send / to sign-in), so a cloud-only
+  // request needs no self-hosted build.
+  assert.deepEqual(manual.modes, ["cloud"]);
   assert.throws(
     () =>
       createPlan({

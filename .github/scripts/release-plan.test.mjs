@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { bumpVersion, classify, isContent, planRelease, reportedBy } from "./release-plan.mjs";
+import { bumpVersion, classify, imageVersion, isContent, planRelease, reportedBy } from "./release-plan.mjs";
 
 const code = ["features/records/record-access.ts"];
 
@@ -96,6 +96,27 @@ test("Reported-by lines put the change under Security with its reporter", () => 
       "**Full changelog:** https://github.com/customermates/customermates/compare/v1.1.1...v1.2.0",
       "",
     ].join("\n"),
+  );
+});
+
+test("an image built from a main push carries the version its release gives the commit, not package.json", () => {
+  const release = planRelease({
+    previousTag: "v1.1.1",
+    fallbackVersion: "1.1.1",
+    commits: [{ subject: "fix: x (#3)", files: code }],
+  });
+  assert.equal(imageVersion({ previousTag: "v1.1.1", headTagged: false, fallbackVersion: "1.1.1", plan: release }), "1.1.2");
+  assert.equal(
+    imageVersion({ previousTag: "v1.1.2", headTagged: true, fallbackVersion: "1.1.1", plan: { release: false } }),
+    "1.1.2",
+  );
+  assert.equal(
+    imageVersion({ previousTag: "v1.1.2", headTagged: false, fallbackVersion: "1.1.1", plan: { release: false } }),
+    "1.1.2",
+  );
+  assert.equal(
+    imageVersion({ previousTag: null, headTagged: false, fallbackVersion: "1.1.1", plan: { release: false } }),
+    "1.1.1",
   );
 });
 

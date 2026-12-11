@@ -1288,7 +1288,7 @@ export class PrismaRecordRepo
     );
     const total = rows[0]?.total ?? 0;
     const grouping = RecordGroupingResultSchema.parse({
-      timeZone: resolved.kind === "dateBucket" ? "UTC" : undefined,
+      timeZone: resolved.kind === "dateBucket" ? (query.timeZone ?? "UTC") : undefined,
       grouping: resolved.grouping,
       kind: resolved.kind,
       columnId: resolved.source.kind === "field" ? resolved.source.field.id : undefined,

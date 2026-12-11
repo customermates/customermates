@@ -5,6 +5,7 @@ import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { pagePath } from "./app-paths";
+import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -160,7 +161,9 @@ test("keeps a booking page whose calendar is gone, shows it as unavailable and l
 
   // A visitor sees the page as unavailable until a calendar is chosen.
   const visitor = await page.context().newPage();
-  await visitor.goto(url);
+  expectNotFoundDocuments(visitor);
+  const unavailable = await visitor.goto(url);
+  expect(unavailable?.status()).toBe(404);
   await expect(visitor.getByText(englishMessages.PublicBooking.unavailable, { exact: true })).toBeVisible();
   await expect(visitor.locator("[data-booking-calendar]")).toHaveCount(0);
 

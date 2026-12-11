@@ -34,6 +34,8 @@ L’app nasconde ciò che non si applica: la barra laterale non mostra Posta in 
 
 Tutto il resto funziona come nel cloud: liste e viste, importazione ed esportazione Excel, Modello dati, widget della dashboard, membri e ruoli, il Registro attività, REST, webhook e MCP.
 
+Un’istanza self-hosted resta fuori dai motori di ricerca: il suo `robots.txt` blocca ogni percorso, non serve alcuna sitemap, ogni pagina è contrassegnata con `noindex` e il suo indirizzo iniziale apre la pagina di accesso, mentre le pagine del sito e della documentazione restano raggiungibili ai propri indirizzi.
+
 ## Come installo Customermates in self-hosting con Docker Compose? [#how-do-i-install-customermates-with-docker-compose]
 
 Serve Docker con Docker Compose v2; l’immagine è costruita per `linux/amd64` e `linux/arm64`. Un nome di dominio serve solo per HTTPS.
@@ -88,7 +90,7 @@ Customermates costruisce questi indirizzi a partire da `BASE_URL`:
 - i reindirizzamenti di accesso, i link nelle e-mail di invito e nelle altre e-mail, e l’indirizzo OAuth di MCP;
 - in una pagina della documentazione, l’indirizzo MCP nei frammenti di installazione e dietro **Copia la configurazione MCP**, **Copia il comando MCP**, **Collega a Cursor** e **Collega a VS Code**, e l’indirizzo della pagina che **Apri in ChatGPT** e **Apri in Claude** trasmettono;
 - nel riferimento dell’API REST, la **Server URL**, gli esempi di codice e l’indirizzo che **Send** chiama;
-- i link in `llms.txt` e `llms-full.txt` (pagine markdown grezze), gli indirizzi in `sitemap.xml` e `robots.txt` e i link canonici delle pagine pubbliche;
+- i link in `llms.txt` e `llms-full.txt` (pagine markdown grezze) e i link canonici delle pagine pubbliche; un’istanza self-hosted non serve alcun `sitemap.xml` e il suo `robots.txt` blocca ogni percorso senza indicare un indirizzo;
 - l’`url` restituito da `search_docs`, `get_docs_page`, `search` e `fetch`, la cui origine gli agenti antepongono a una route dell’app per costruire un link completo.
 
 Una richiesta che arriva con un altro nome host, indirizzo IP o porta riceve comunque indirizzi che puntano a `BASE_URL`: dopo l’accesso, gli utenti possono finire sull’indirizzo sbagliato, e **Send** nel riferimento dell’API REST fallisce, perché il browser non consente a una pagina aperta con un altro indirizzo di chiamare l’API a `BASE_URL`.
@@ -195,6 +197,14 @@ Il tag `latest` viene ricostruito dal ramo main ogni volta che cambia, quindi og
 Per decidere quando avvengono gli aggiornamenti, fissa l’immagine in `docker-compose.yml` a un tag di build anziché a `latest`. Ogni immagine ha anche il tag `sha-` seguito dall’ID breve del commit, per esempio `ghcr.io/customermates/customermates:sha-<commit>`.
 
 **Aggiornamento da una release precedente al 14 ottobre 2026:** la release che ha reso configurabili liste, campi e calcoli converte i dati del CRM di ogni spazio di lavoro al primo avvio della nuova immagine. Record, valori, collegamenti, assegnatari, pagine della Base di conoscenza, membri, ruoli e chiavi API vengono mantenuti. Vengono rimossi ogni widget della dashboard, le viste salvate e le impostazioni personali delle liste di record, la terminologia scelta per le liste e il registro di audit, quindi la cronologia ricomincia dall’aggiornamento, e ogni webhook viene disattivato finché non lo riattivi con gli eventi sui record che deve inviare. Prima di questo aggiornamento, fai il backup ed esegui l’inventario in sola lettura dalle [note di migrazione](https://github.com/customermates/customermates/blob/main/prisma/migrations/20261010000000_dynamic_record_model/README.md#before-deploying), per esempio in `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'`, per elencare i webhook che disattiva. Se la conversione rifiuta dati che non riesce a convertire, non modifica nulla, l’app non si avvia e il suo log indica i campi e il numero di valori rifiutati: ripristina il backup, avvia l’immagine precedente, correggi quei record e aggiorna di nuovo.
+
+**Aggiornamento di un’installazione creata prima del 18 luglio 2026:** il suo `docker-compose.yml` non passa ancora le impostazioni che l’immagine attuale si aspetta. Scarica il file attuale con lo stesso comando dell’installazione, rinomina `RESEND_FROM_EMAIL` in `RESEND_OPERATOR_EMAIL` in `.env` e avvia con `--remove-orphans`, che rimuove anche il container `webhook-worker` che il file attuale non contiene più:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/docker-compose.yml -o docker-compose.yml
+docker compose pull
+docker compose up -d --remove-orphans
+```
 
 Da un clone del repository, `scripts/selfhost-update.sh` esegue questo aggiornamento al posto tuo: scrive un backup in `backups/`, poi scarica le immagini e ricrea i container. Accanto a esso, `scripts/selfhost-setup.sh` crea `.env` dal modello, controlla i valori richiesti e avvia l’istanza, `scripts/selfhost-restart.sh` ricrea il container dell’app perché rilevi le modifiche a `.env`, e `scripts/selfhost-reset.sh` elimina tutti i dati come `docker compose down -v` dopo aver digitato `RESET`.
 

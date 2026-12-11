@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 
 import { PublicDashboardView } from "./public-dashboard-view";
 import { PublicLinkUnavailable } from "./public-link-frame";
@@ -34,5 +35,6 @@ export default async function PublicLinkPage({ params }: Props) {
       <PublicDashboardView dashboard={result.dashboard} token={token} />
     );
   }
-  return <PublicLinkUnavailable rateLimited={result.status === "rateLimited"} />;
+  if (result.status === "rateLimited") return <PublicLinkUnavailable rateLimited />;
+  notFound();
 }

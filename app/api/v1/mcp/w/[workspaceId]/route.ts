@@ -1,5 +1,6 @@
 import { isMcpWorkspaceId } from "@/features/auth/mcp-resource";
 
+import { mcpHead } from "../../mcp-head";
 import { mcpRoute } from "../../mcp-route";
 
 export const maxDuration = 60;
@@ -18,4 +19,4 @@ async function handler(request: Request, { params }: { params: Promise<{ workspa
   return mcpRoute(request, workspaceId);
 }
 
-export { handler as GET, handler as POST, handler as DELETE };
+export { handler as GET, handler as POST, handler as DELETE, mcpHead as HEAD };

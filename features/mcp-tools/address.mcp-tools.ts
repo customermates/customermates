@@ -52,7 +52,7 @@ export const checkAddressTool = {
   name: "check_address",
   title: "Check an address",
   description:
-    "Checks address parts against the country's format and searches the postal code directory for the postal code. Takes street, line2, postalCode, city, region and countryCode (ISO 3166-1 alpha-2 in lowercase, such as de), each optional. " +
+    "Checks address parts against the country's format and searches the postal code directory for the postal code. Takes street, line2, postalCode, city, region and countryCode (ISO 3166-1 alpha-2 such as de; upper case is accepted), each optional. " +
     "Returns address (the parts as a write stores them: the postal code in the country's format, a region name turned into the country's region code), issues, and postalCode.places: the cities and regions the postal code directory lists for the postal code, most likely first, with postalCode.match exact when the directory knows the code, plus an attribution credit for the places. " +
     "An issue with severity error means writing this address to a record is refused; a warning does not stop a write. " +
     "Nothing leaves the server. postalCode.status loading means the country's postal codes are being loaded, which takes about a minute.",

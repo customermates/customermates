@@ -3,7 +3,7 @@ import * as ErrorReporter from "@/core/observability/server";
 
 import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
 import { executeMcpTool, type McpTool } from "@/features/mcp-tools/mcp-tool";
-import { buildMcpServerInstructions, GET_STARTED_PROMPT } from "@/features/mcp-tools/server-instructions";
+import { buildMcpServerInstructions, getStartedPrompt } from "@/features/mcp-tools/server-instructions";
 import { mcpToolsForToolsets } from "@/features/mcp-tools/toolsets";
 import { MCP_GET_STARTED_PROMPT_INFO, MCP_SERVER_INFO } from "@/features/mcp-tools/server-metadata";
 import { env } from "@/env";
@@ -182,7 +182,7 @@ function registerAllTools(server: Parameters<Parameters<typeof createMcpHandler>
 
 type McpServer = Parameters<Parameters<typeof createMcpHandler>[0]>[0];
 
-function registerPrompts(server: McpServer, tools: McpTool[]) {
+function registerPrompts(server: McpServer, tools: McpTool[], offeredToolNames: ReadonlySet<string>) {
   const names = new Set(tools.map((tool) => tool.name));
   if (!names.has("get_workspace_context") || !names.has("discover_record_types")) return;
   server.registerPrompt(
@@ -195,7 +195,7 @@ function registerPrompts(server: McpServer, tools: McpTool[]) {
       messages: [
         {
           role: "user" as const,
-          content: { type: "text" as const, text: GET_STARTED_PROMPT },
+          content: { type: "text" as const, text: getStartedPrompt(offeredToolNames) },
         },
       ],
     }),
@@ -571,6 +571,8 @@ export function createMcpRoute(
   operatorTools: McpTool[] = [],
 ) {
   const knownKeys = Object.keys(toolGroups);
+  const offeredToolNames = new Set([...Object.values(toolGroups).flat(), ...alwaysOn].map((tool) => tool.name));
+  const offeredToolsetKeys = knownKeys.filter((key) => toolGroups[key].length > 0);
   const toolsets = new Map<string, { tools: McpTool[]; instructions: string }>();
 
   function toolsetFor(toolsetKey: string, operator: boolean) {
@@ -584,7 +586,7 @@ export function createMcpRoute(
       tools,
       instructions: buildMcpServerInstructions(
         tools.map((tool) => tool.name),
-        { plans: env.APP_MODE !== "self-hosted" },
+        { plans: env.APP_MODE !== "self-hosted", offeredToolNames, toolsetKeys: offeredToolsetKeys },
       ),
     };
     toolsets.set(cacheKey, toolset);
@@ -596,7 +598,7 @@ export function createMcpRoute(
     return createMcpHandler(
       (server) => {
         registerAllTools(server, tools);
-        registerPrompts(server, tools);
+        registerPrompts(server, tools, offeredToolNames);
         registerFeatures?.(server, tools);
       },
       { serverInfo: MCP_SERVER_INFO, instructions },

@@ -30,7 +30,7 @@ import { createZodError } from "@/core/validation/validation.utils";
 import { isReadOnlyAgentToolCall, requiresApproval } from "@/ee/agent-chat/gated-tools";
 import { internalToolIdentity } from "@/ee/agent-chat/tool-identity";
 import { executeMcpTool, type McpTool } from "../mcp-tool";
-import { readTrashTool } from "../trash.mcp-tools";
+import { manageTrashTool, MISSING_IMPACT_HASH_MESSAGE, readTrashTool } from "../trash.mcp-tools";
 import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "../untrusted-record-content";
 
 const TYPE_ID = "10000000-0000-4000-8000-000000000001";
@@ -210,4 +210,22 @@ describe("read_trash read", () => {
     expect(requiresApproval(internalToolIdentity("read_trash"), readTrashTool, input)).toBe(false);
     expect(isReadOnlyAgentToolCall("read_trash", readTrashTool, input)).toBe(true);
   });
+});
+
+describe("manage_trash without an impact hash", () => {
+  it.each([{ action: "delete_permanently", itemIds: [ITEM_ID] }, { action: "empty" }])(
+    "names the missing expectedImpactHash and where it comes from for $action",
+    async (args) => {
+      const result = await executeMcpTool(manageTrashTool as McpTool, [manageTrashTool.inputSchema.parse(args)]);
+
+      expect(result).toMatchObject({
+        ok: false,
+        failure: {
+          kind: "validation",
+          issues: [expect.objectContaining({ path: ["expectedImpactHash"], message: MISSING_IMPACT_HASH_MESSAGE })],
+        },
+      });
+      expect(MISSING_IMPACT_HASH_MESSAGE).toContain("preview");
+    },
+  );
 });

@@ -29,8 +29,21 @@ const redirectOnlyPages = [
   "w/[workspace]/settings/(account)/channels/page.tsx",
   "w/[workspace]/settings/(account)/api-keys/page.tsx",
 ] as const;
+const inPageLoadingPages = [
+  {
+    page: "w/[workspace]/records/[typeId]/page.tsx",
+    fallback: "RecordsRouteLoading",
+    loader: "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/records-route-loading.tsx",
+  },
+  {
+    page: "w/[workspace]/records/[typeId]/[recordId]/page.tsx",
+    fallback: "EntityDetailRouteLoading",
+    loader: "components/entity-detail/entity-detail-route-loading.tsx",
+  },
+] as const;
 const protectedLoaders = protectedPages
   .filter((page) => !(redirectOnlyPages as readonly string[]).includes(page))
+  .filter((page) => !inPageLoadingPages.some((entry) => entry.page === page))
   .map((page) => join(protectedRoot, dirname(page), "loading.tsx"));
 
 const collectionViews = [
@@ -81,6 +94,26 @@ describe("page-state ownership", () => {
       expect(source, path).toMatch(/PageState|EntityDetailRouteLoading/);
       expect(source, path).toMatch(/Skeleton|EntityDetailRouteLoading/);
       expect(source, path).not.toMatch(/\bfixed\b|\binset-0\b|z-\d+/);
+    }
+  });
+
+  it("answers 404 for an unknown record or list before the page streams its own loading state", () => {
+    for (const { page, fallback, loader } of inPageLoadingPages) {
+      const source = read(join(protectedRoot, page));
+      const beforeSuspense = source.slice(0, source.indexOf("<Suspense"));
+      expect(source, page).toContain("<Suspense");
+      expect(source, page).toContain(`fallback={`);
+      expect(source, page).toContain(`<${fallback}`);
+      expect(beforeSuspense, page).toMatch(/\bnotFound\(\)/);
+      expect(existsSync(resolve(root, loader)), loader).toBe(true);
+      expect(read(loader), loader).toMatch(/PageState|EntityDetailRouteLoading|Skeleton/);
+      let segment = dirname(join(protectedRoot, page));
+      while (segment.startsWith("app")) {
+        const routeLoader = join(segment, "loading.tsx");
+        expect(existsSync(resolve(root, routeLoader)), `${routeLoader} sits above ${page}`).toBe(false);
+        if (segment === "app") break;
+        segment = dirname(segment);
+      }
     }
   });
 
@@ -155,7 +188,11 @@ describe("page-state ownership", () => {
   });
 
   it("keeps the neutral public and internal-test loaders generic", () => {
-    for (const path of ["app/[locale]/(public)/loading.tsx", "app/[locale]/(protected)/w/[workspace]/test/loading.tsx"]) {
+    for (const path of [
+      "app/[locale]/(public)/auth/loading.tsx",
+      "app/[locale]/(public)/notification-emails/loading.tsx",
+      "app/[locale]/(protected)/w/[workspace]/test/loading.tsx",
+    ]) {
       const source = read(path);
       expect(source, path).toContain("GenericPageLoading");
       expect(source, path).not.toMatch(/PageState|PageSkeleton|RouteLoading|<main|\bfixed\b/);
@@ -174,6 +211,23 @@ describe("page-state ownership", () => {
     expect(existsSync(resolve(root, "app/[locale]/loading.tsx")), "app/[locale]/loading.tsx").toBe(false);
     const staticLoaders = filesUnder("app/[locale]/(static)").filter((path) => path.endsWith("loading.tsx"));
     expect(staticLoaders, "loading.tsx under (static)").toEqual([]);
+
+    // An unknown or disabled form, shared link or booking token answers 404, so no loader may sit above those pages.
+    for (const page of [
+      "app/[locale]/(public)/f/[token]/page.tsx",
+      "app/[locale]/(public)/p/[token]/page.tsx",
+      "app/[locale]/(public)/book/[token]/page.tsx",
+      "app/[locale]/(public)/book/manage/[token]/page.tsx",
+    ]) {
+      expect(read(page), page).toMatch(/\bnotFound\(\)/);
+      let segment = dirname(page);
+      while (segment.startsWith("app")) {
+        const loader = join(segment, "loading.tsx");
+        expect(existsSync(resolve(root, loader)), `${loader} sits above ${page}`).toBe(false);
+        if (segment === "app") break;
+        segment = dirname(segment);
+      }
+    }
 
     const guardedLayouts = filesUnder("app")
       .filter((path) => path.endsWith("/layout.tsx"))

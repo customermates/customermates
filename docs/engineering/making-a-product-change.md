@@ -85,7 +85,7 @@ Verify every pull request with [Verifying a product change](./verifying-a-change
 | Profile | Changed paths | Jobs |
 | --- | --- | --- |
 | `docs` | Only Markdown: root `*.md`, `docs/**/*.md`, `.github/**/*.md` | Only `plan` and the `ci` gate |
-| `marketing` | Only isolated public-page inputs: `content/`, `app/[locale]/(static)/`, `components/marketing/` and `components/seo/`, selected `core/seo` and `core/fumadocs` files, sitemap, robots and manifest, public marketing images | `static`, the marketing conventions and unit tests, and one self-hosted build with a rendered-page crawl |
+| `marketing` | Only isolated public-page inputs: `content/`, `app/[locale]/(static)/`, `components/marketing/` and `components/seo/`, selected `core/seo` and `core/fumadocs` files, sitemap, robots and manifest, public marketing images | `static`, the marketing conventions and unit tests, and one Cloud build with a rendered-page crawl (self-hosted instances serve no sitemap) |
 | `full` | Everything else, and any push whose changed files cannot be listed; scheduled and manual runs are always full | Every job below |
 
 Shared routing, layouts, i18n, dependencies, API definitions and all unknown paths deliberately require the full suite. The `ci` job (required) passes only when every job the plan selected has passed.

@@ -7,6 +7,7 @@ import {
   encodeSignupJourneyCookie,
   nextSignupJourney,
   signupJourneyFromRequest,
+  signupRequestFromRequest,
   signupSourceForRegistration,
   signupTemplateForRegistration,
 } from "../signup-source";
@@ -67,6 +68,36 @@ describe("signup journey from the signup request", () => {
       utmMedium: null,
       utmCampaign: null,
     });
+  });
+});
+
+describe("signup request after a client-side navigation", () => {
+  it("takes the landing page from the from parameter instead of the signup page the referer names", () => {
+    const request = signupRequestFromRequest({
+      searchParams: {
+        from: "/de/lp/crm-system",
+        utm_source: "google",
+        utm_medium: "cpc",
+        utm_campaign: "de-kategorie",
+      },
+      referer: `${BASE_URL}/de/auth/signup?from=%2Fde%2Flp%2Fcrm-system`,
+      baseUrl: BASE_URL,
+    });
+
+    expect(request.lastPage).toBe("/de/lp/crm-system");
+    expect(request.landingPath).toBe("/de/lp/crm-system");
+    expect(request.campaign).toMatchObject({ source: "google", medium: "cpc", campaign: "de-kategorie" });
+  });
+
+  it("ignores a from value that is not a same-site path and falls back to the referer", () => {
+    const request = signupRequestFromRequest({
+      searchParams: { from: "//evil.example/path" },
+      referer: `${BASE_URL}/en/pricing`,
+      baseUrl: BASE_URL,
+    });
+
+    expect(request.lastPage).toBe("/en/pricing");
+    expect(request.landingPath).toBe("/en/pricing");
   });
 });
 

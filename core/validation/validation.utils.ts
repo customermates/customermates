@@ -104,6 +104,7 @@ const CONFLICT_FAILURE_CODES = new Set<CustomErrorCode>([
   CustomErrorCode.planSeatSwapUnavailable,
   CustomErrorCode.planMemberLimitReached,
   CustomErrorCode.planRecordLimitReached,
+  CustomErrorCode.recordFileAlreadyUploaded,
   CustomErrorCode.channelAlreadyLinked,
   CustomErrorCode.draftAlreadySent,
   CustomErrorCode.draftChanged,
@@ -139,6 +140,7 @@ const UNAVAILABLE_FAILURE_CODES = new Set<CustomErrorCode>([
   CustomErrorCode.recordTransactionEnded,
   CustomErrorCode.unipileProviderError,
   CustomErrorCode.unipileRequestTimeout,
+  CustomErrorCode.unipileReadTimeout,
   CustomErrorCode.unipileServiceUnavailable,
   CustomErrorCode.unipileSendUnconfirmed,
   CustomErrorCode.unipileSendOutcomeUnknown,
@@ -148,6 +150,7 @@ const RETRYABLE_FAILURE_CODES = new Set<CustomErrorCode>([
   CustomErrorCode.unipileRateLimit,
   CustomErrorCode.unipileProviderError,
   CustomErrorCode.unipileServiceUnavailable,
+  CustomErrorCode.unipileReadTimeout,
 ]);
 
 export function interactorFailureCodes(error: z.ZodError): CustomErrorCode[] {

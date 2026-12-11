@@ -1,10 +1,16 @@
 import type { TrashedRecordInfo } from "@/features/trash/trash.schema";
 
+import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
 import { z } from "zod";
 
-import { getGetPlanUsageInteractor, getGetRecordPresentationInteractor, getQueryTrashInteractor } from "@/core/di";
+import {
+  getGetPlanUsageInteractor,
+  getGetRecordModelInteractor,
+  getGetRecordPresentationInteractor,
+  getQueryTrashInteractor,
+} from "@/core/di";
 import { PlanLimitNotice } from "@/app/components/upsell/plan-limit-notice";
 import { requireAccess } from "@/features/auth/next/require";
 import { readSurfaceParams } from "@/core/data-view/next/read-surface-params";
@@ -14,6 +20,7 @@ import { interactorFailureKind } from "@/core/validation/validation.utils";
 import { PageContainer } from "@/components/shared/page-container";
 import { RecordsPageView } from "./components/records-page-view";
 import { RecordListTrashView } from "./components/record-list-trash-view";
+import { RecordsRouteLoading } from "./components/records-route-loading";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -27,7 +34,9 @@ function withoutView(searchParams: SearchParams): string {
   return encoded ? `?${encoded}` : "";
 }
 
-async function trashedList(typeId: string): Promise<{ label: string; trash: TrashedRecordInfo } | null> {
+type TrashedListInfo = { label: string; trash: TrashedRecordInfo };
+
+async function trashedList(typeId: string): Promise<TrashedListInfo | null> {
   const result = await getQueryTrashInteractor().invoke({ kinds: ["list"], typeIds: [typeId], page: 1, pageSize: 1 });
   const item = result.ok ? result.data.items.find((entry) => entry.targetId === typeId) : undefined;
   if (!item) return null;
@@ -44,6 +53,14 @@ async function trashedList(typeId: string): Promise<{ label: string; trash: Tras
   };
 }
 
+function TrashedList({ typeId, trashed }: { typeId: string; trashed: TrashedListInfo }) {
+  return (
+    <PageContainer padded={false}>
+      <RecordListTrashView key={typeId} label={trashed.label} trash={trashed.trash} />
+    </PageContainer>
+  );
+}
+
 export default async function RecordsPage({
   params,
   searchParams,
@@ -54,18 +71,26 @@ export default async function RecordsPage({
   await requireAccess();
   const { typeId } = await params;
   if (!z.uuid().safeParse(typeId).success) notFound();
+  const listed = await getGetRecordModelInteractor().invoke({ typeIds: [typeId] });
+  if (!listed.ok && interactorFailureKind(listed.error) === "not_found") {
+    const trashed = await trashedList(typeId);
+    if (!trashed) notFound();
+    return <TrashedList trashed={trashed} typeId={typeId} />;
+  }
+  return (
+    <Suspense key={typeId} fallback={<RecordsRouteLoading />}>
+      <RecordsPageContent searchParams={searchParams} typeId={typeId} />
+    </Suspense>
+  );
+}
+
+async function RecordsPageContent({ typeId, searchParams }: { typeId: string; searchParams: Promise<SearchParams> }) {
   const raw = await searchParams;
   const query = await readSurfaceParams(recordSurfaceKey(typeId), raw);
   const outcome = await getGetRecordPresentationInteractor().invoke({ typeId, params: query });
   const trashed =
     !outcome.ok && interactorFailureKind(outcome.error) === "not_found" ? await trashedList(typeId) : null;
-  if (trashed) {
-    return (
-      <PageContainer padded={false}>
-        <RecordListTrashView key={typeId} label={trashed.label} trash={trashed.trash} />
-      </PageContainer>
-    );
-  }
+  if (trashed) return <TrashedList trashed={trashed} typeId={typeId} />;
   const presentation = await unwrapPage(Promise.resolve(outcome));
   if (query.viewId !== undefined && presentation.result.activeViewKey !== query.viewId)
     redirect(await appRedirectHref(`/records/${typeId}${withoutView(raw)}`));

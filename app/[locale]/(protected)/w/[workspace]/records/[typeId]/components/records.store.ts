@@ -187,7 +187,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   };
   protected override extraQueryParams() {
     const window = this.viewMode === ViewMode.calendar ? this.calendarWindow : null;
-    return window ? { calendarWindow: window } : {};
+    return { timeZone: this.calendarTimeZone, ...(window ? { calendarWindow: window } : {}) };
   }
   canMoveCalendarRecord(record: RecordRow) {
     const fields = this.calendarFields;

@@ -9,6 +9,7 @@ import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { postOk } from "./api";
 import { applyPaletteSearch, clearPaletteSearch, openFilterPalette } from "./filter-palette";
 import { anonymous, createView, openShareDialog, rail, readModel, saveRole, teammate } from "./view-sharing-helpers";
+import { expectNotFoundDocuments } from "./browser-diagnostics";
 
 const publicLink = englishMessages.DataView.share.public;
 const publicPage = englishMessages.PublicLink;
@@ -74,6 +75,7 @@ test("publishes a dashboard view by public link for outsiders, read-only, and st
   });
   const member = await teammate(browser, database, companyId, guests.role.id, testInfo);
   const outsider = await anonymous(browser, testInfo);
+  expectNotFoundDocuments(outsider.page);
   try {
     const dashboardPath = companyPath(companyId, "/dashboard");
     await page.goto(dashboardPath);
@@ -153,7 +155,8 @@ test("publishes a dashboard view by public link for outsiders, read-only, and st
     await page.keyboard.press("Escape");
 
     await setPublicLink(page, false);
-    await outsider.page.goto(path);
+    const disabled = await outsider.page.goto(path);
+    expect(disabled?.status()).toBe(404);
     await expect(outsider.page.getByText(publicPage.unavailableTitle, { exact: true })).toBeVisible();
     await expect(outsider.page.getByText("Pipeline count", { exact: true })).toHaveCount(0);
 
@@ -222,6 +225,7 @@ test("publishes a list view by public link with only its visible columns, read-o
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const outsider = await anonymous(browser, testInfo);
+  expectNotFoundDocuments(outsider.page);
   try {
     const model = await readModel(page);
     const type = model.types.find((candidate) => /deal/iu.test(candidate.pluralLabel));

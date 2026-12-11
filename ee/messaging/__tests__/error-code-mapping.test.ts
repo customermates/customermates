@@ -7,12 +7,39 @@ vi.mock("@/env", () => ({ env: { ...MOCK_ENV_MODULE.env, UNIPILE_API_KEY: "test-
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { createZodError, interactorFailureKind } from "@/core/validation/validation.utils";
 
-import { isUnipileDisconnectedAccount, unipileErrorCode } from "../messaging.service";
+import { isUnipileDisconnectedAccount, unipileErrorCode, unipileNoResponse } from "../messaging.service";
 import { UnipileRequestError } from "../unipile-request-error";
 
 describe("a timeout is not a rejection", () => {
   it("maps a client timeout to the timeout code rather than the generic rejection", () => {
     expect(unipileErrorCode(new UnipileRequestError(0, null, ""))).toBe(CustomErrorCode.unipileRequestTimeout);
+  });
+
+  it("reports a provider that could not be reached at all as unavailable, not as a timeout that may have completed", () => {
+    const refused = new UnipileRequestError(
+      0,
+      null,
+      "{}",
+      null,
+      null,
+      unipileNoResponse(new TypeError("fetch failed")),
+    );
+
+    expect(unipileErrorCode(refused)).toBe(CustomErrorCode.unipileServiceUnavailable);
+  });
+
+  it("keeps the possibly-completed timeout for a write that ran out of time", () => {
+    const timeout = Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
+    const write = new UnipileRequestError(0, null, "{}", null, null, unipileNoResponse(timeout), "POST");
+
+    expect(unipileErrorCode(write)).toBe(CustomErrorCode.unipileRequestTimeout);
+  });
+
+  it.each(["GET", "get", "HEAD"])("never tells a read (%s) that ran out of time it may have completed", (method) => {
+    const timeout = Object.assign(new Error("aborted"), { name: "TimeoutError" });
+    const read = new UnipileRequestError(0, null, "{}", null, null, unipileNoResponse(timeout), method);
+
+    expect(unipileErrorCode(read)).toBe(CustomErrorCode.unipileReadTimeout);
   });
 
   it("keeps a real 5xx on service unavailable", () => {
@@ -80,6 +107,8 @@ describe("a provider failure reaches API clients with the kind they branch on", 
     ["a provider rate limit", new UnipileRequestError(429, "provider/rate_limited", ""), "rate_limit"],
     ["a Unipile rate limit", new UnipileRequestError(429, null, ""), "rate_limit"],
     ["a client timeout", new UnipileRequestError(0, null, ""), "unavailable"],
+    ["a read timeout", new UnipileRequestError(0, null, "", null, null, "timeout", "GET"), "unavailable"],
+    ["an unreachable provider", new UnipileRequestError(0, null, "", null, null, "unreachable"), "unavailable"],
     ["a Unipile outage", new UnipileRequestError(503, null, ""), "unavailable"],
     ["a provider outage", new UnipileRequestError(500, "provider/server_error", ""), "unavailable"],
     ["a missing resource", new UnipileRequestError(404, "api/resource_not_found", ""), "not_found"],

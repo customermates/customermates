@@ -319,6 +319,34 @@ describe("saving a step that names a model, a runner or a webhook", () => {
   };
   const ask = (step: Record<string, unknown>) => ({ kind: "agent", prompt: "Summarise it", ...step });
 
+  it("refuses a hosted assistant step on a self-hosted instance at save time with the requires-cloud error", async () => {
+    const saveOn = (appMode: "cloud" | "self-hosted", effects: unknown[]) =>
+      runWithTenant(mockUser, () =>
+        new UpsertAutomationRuleInteractor(
+          repo,
+          recordsPort() as never,
+          unlimited(),
+          null,
+          null,
+          () => new Date(),
+          appMode,
+        ).invoke({ ...reminder, effects } as never),
+      );
+
+    const refused = await saveOn("self-hosted", [notify, ask({ runtime: "mate" })]);
+    expect(refused.ok).toBe(false);
+    if (refused.ok) return;
+    expect(refused.error.issues[0]?.path).toEqual(["effects", "1", "runtime"]);
+    expect((refused.error.issues[0] as { params?: Record<string, unknown> }).params).toMatchObject({
+      error: CustomErrorCode.routinesRequireCloud,
+      kind: "unavailable",
+    });
+    expect(repo.rules.size).toBe(0);
+
+    expect((await saveOn("self-hosted", [notify, ask({ runtime: "ownKey" })])).ok).toBe(true);
+    expect((await saveOn("cloud", [notify, ask({ runtime: "mate" })])).ok).toBe(true);
+  });
+
   it("saves the default model of the only key with an own-key step that names none", async () => {
     const result = await saveSteps([notify, ask({ runtime: "ownKey" })]);
     expect(result.ok).toBe(true);

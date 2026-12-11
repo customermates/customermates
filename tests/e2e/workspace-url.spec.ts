@@ -181,6 +181,20 @@ test("a workspace slug the login is not a member of is not found and does not fa
   expect(errors).toEqual([]);
 });
 
+test("an unknown list or record answers 404 while a known list still opens", async ({ page, workspace }) => {
+  const errors = collectPageErrors(page);
+  expectNotFoundDocuments(page);
+  const organizations = presetId(workspace.companyId, "organization");
+  for (const path of [`/records/${randomUUID()}`, `/records/${organizations}/${randomUUID()}`]) {
+    const response = await page.goto(appPath(workspace.slug, path));
+    expect(response?.status(), path).toBe(404);
+    await expect(page.getByRole("heading", { name: NOT_FOUND, exact: true })).toBeVisible();
+  }
+  const known = await page.goto(organizationList(workspace.slug, workspace.companyId));
+  expect(known?.status()).toBe(200);
+  expect(errors).toEqual([]);
+});
+
 test("a forged workspace request header never selects another workspace", async ({
   context,
   page,

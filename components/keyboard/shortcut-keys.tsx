@@ -23,7 +23,7 @@ export function Kbd({ className, children }: { className?: string; children: Rea
   return (
     <kbd
       className={cn(
-        "pointer-events-none inline-flex h-5 min-w-5 select-none items-center justify-center rounded border border-border bg-muted px-1.5 font-sans text-[11px] font-medium text-muted-foreground",
+        "pointer-events-none inline-flex h-5 min-w-5 select-none items-center justify-center rounded border border-border bg-muted px-1.5 font-sans text-[11px] font-medium text-foreground/70",
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function ShortcutKeys({ id, className }: { id: ShortcutId; className?: st
     <span className={cn("inline-flex shrink-0 items-center gap-1 pointer-coarse:hidden", className)} data-shortcut={id}>
       {shortcutKeyLabels(id, platform).map((label, index) => (
         <Fragment key={index}>
-          {index > 0 && <span className="text-[11px] text-muted-foreground">{t("KeyboardShortcuts.then")}</span>}
+          {index > 0 && <span className="text-[11px] text-foreground/70">{t("KeyboardShortcuts.then")}</span>}
 
           <Kbd>{label}</Kbd>
         </Fragment>
