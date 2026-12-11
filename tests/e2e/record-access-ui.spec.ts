@@ -32,7 +32,7 @@ import {
   deleteFromDrawer,
   deleteSelectedList,
 } from "./configure";
-import { BrowserDiagnostics } from "./browser-diagnostics";
+import { BrowserDiagnostics, expectNotFoundDocuments } from "./browser-diagnostics";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { postOk, readModel as readStoredModel } from "./api";
 import { saveViewChanges } from "./view-changes";
@@ -3930,11 +3930,15 @@ test("names another member in a member field on the record page and shows access
     await expect(page.getByText("Secondary Browser User").first()).toBeVisible();
     await expect(page.getByText(englishMessages.Common.inputs.unavailableSelection)).toHaveCount(0);
 
-    for (const [recordId, title, hidden] of [
-      [other.recordId, englishMessages.AccessDeniedPage.title, englishMessages.NotFoundPage.title],
-      [randomUUID(), englishMessages.NotFoundPage.title, englishMessages.AccessDeniedPage.title],
-    ]) {
-      await member.page.goto(companyPath(companyId, `/records/${dealTypeId}/${recordId}`));
+    // An unknown record answers 404, which the browser reports as a failed document load; a record the member may not
+    // read still opens the access-denied page with 200.
+    expectNotFoundDocuments(member.page);
+    for (const [recordId, title, hidden, status] of [
+      [other.recordId, englishMessages.AccessDeniedPage.title, englishMessages.NotFoundPage.title, 200],
+      [randomUUID(), englishMessages.NotFoundPage.title, englishMessages.AccessDeniedPage.title, 404],
+    ] as const) {
+      const response = await member.page.goto(companyPath(companyId, `/records/${dealTypeId}/${recordId}`));
+      expect(response?.status()).toBe(status);
       await expect(member.page.getByRole("heading", { name: title, exact: true })).toBeVisible();
       const breadcrumb = member.page.getByRole("navigation", { name: "Breadcrumb" });
       await expect(breadcrumb.getByText(title, { exact: true })).toBeVisible();

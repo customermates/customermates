@@ -170,9 +170,31 @@ test("renders every record detail field in the input box and explains calculated
         expect(brightness(fill)).toBeGreaterThan(240);
         expect(brightness(ink)).toBeLessThan(40);
       }
+      // Key text uses a translucent colour in a modern colour space (for example oklab), so compare what is painted:
+      // the tooltip fill, the key's own background and its text, composited on a one-pixel canvas.
       for (const key of await tooltip.locator("kbd").all()) {
-        const keyInk = await key.evaluate((element) => getComputedStyle(element).color);
-        expect(Math.abs(brightness(keyInk) - brightness(fill))).toBeGreaterThan(60);
+        const [keyFill, keyInk] = await key.evaluate((element, tooltipFill) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1;
+          canvas.height = 1;
+          const context = canvas.getContext("2d", { willReadFrequently: true });
+          if (!context) throw new Error("no 2d canvas context");
+          const painted = (colors: string[]) => {
+            context.clearRect(0, 0, 1, 1);
+            for (const color of colors) {
+              context.fillStyle = color;
+              context.fillRect(0, 0, 1, 1);
+            }
+            const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+            return (red + green + blue) / 3;
+          };
+          const style = getComputedStyle(element);
+          return [
+            painted([tooltipFill, style.backgroundColor]),
+            painted([tooltipFill, style.backgroundColor, style.color]),
+          ];
+        }, fill);
+        expect(Math.abs(keyInk - keyFill)).toBeGreaterThan(60);
       }
       await page.screenshot({
         path: testInfo.outputPath(`deal-record-tooltip-${scheme}-${testInfo.project.name}.png`),
