@@ -9,9 +9,24 @@ const state = vi.hoisted(() => ({
     APP_MODE: "self-hosted",
     BETTER_AUTH_SECRET: "",
     CRON_SECRET: undefined as string | undefined,
+    WORKFLOW_TARGET_WORLD: undefined as string | undefined,
+  },
+  world: {
+    start: vi.fn(() => Promise.resolve()),
+    queue: vi.fn(() => Promise.resolve({ messageId: "msg_1" })),
+    createQueueHandler: vi.fn(() => () => Promise.resolve(Response.json({ ok: true }))),
+  },
+  installedWorld: null as null | {
+    createQueueHandler: (prefix: string, handler: unknown) => (request: Request) => Promise<Response>;
   },
 }));
 vi.mock("@/env", () => ({ env: state.env }));
+vi.mock("workflow/runtime", () => ({
+  getWorld: () => Promise.resolve(state.world),
+  setWorld: (world: typeof state.installedWorld) => {
+    state.installedWorld = world;
+  },
+}));
 vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
 vi.mock("@/core/observability/process-errors", () => ({ installProcessErrorHandlers: state.install }));
 
@@ -21,6 +36,9 @@ beforeEach(() => {
   state.env.APP_MODE = "self-hosted";
   state.env.BETTER_AUTH_SECRET = RANDOM_SECRET;
   state.env.CRON_SECRET = undefined;
+  state.env.WORKFLOW_TARGET_WORLD = undefined;
+  state.world.start.mockClear();
+  state.installedWorld = null;
   vi.stubEnv("NEXT_RUNTIME", "nodejs");
   vi.stubEnv("NEXT_PUBLIC_ERROR_REPORTING_PROVIDER", "vercel");
 });
@@ -37,6 +55,28 @@ describe("instrumentation process ownership", () => {
     vi.stubEnv("VERCEL", "");
     await (await import("../instrumentation")).register();
     expect(state.install).toHaveBeenCalledWith(expect.anything(), true);
+  });
+});
+
+describe("instrumentation workflow queue", () => {
+  it("starts the self-hosted world behind the queue key, so an unkeyed queue message is refused", async () => {
+    state.env.WORKFLOW_TARGET_WORLD = "@workflow/world-postgres";
+
+    await (await import("../instrumentation")).register();
+
+    expect(state.world.start).toHaveBeenCalledOnce();
+    const handler = state.installedWorld?.createQueueHandler("__wkf_workflow_", () => Promise.resolve());
+    const response = await handler?.(
+      new Request("http://localhost:4000/.well-known/workflow/v1/flow", { method: "POST", body: "{}" }),
+    );
+    expect(response?.status).toBe(404);
+  });
+
+  it("leaves the platform world alone when no target world is configured", async () => {
+    await (await import("../instrumentation")).register();
+
+    expect(state.installedWorld).toBeNull();
+    expect(state.world.start).not.toHaveBeenCalled();
   });
 });
 

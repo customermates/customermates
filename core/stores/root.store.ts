@@ -50,7 +50,6 @@ import { AutomationsStore } from "@/app/[locale]/(protected)/w/[workspace]/autom
 import { TrashStore } from "@/app/[locale]/(protected)/w/[workspace]/trash/components/trash.store";
 import { NotificationsStore } from "@/app/[locale]/(protected)/w/[workspace]/notifications/components/notifications.store";
 import { SubscriptionExpiredStore } from "@/app/[locale]/(protected)/w/[workspace]/subscription-expired/components/subscription-expired.store";
-import { ErrorTestStore } from "@/app/[locale]/(protected)/w/[workspace]/test/error/error-test.store";
 import { ForgotPasswordStore } from "@/app/[locale]/(public)/auth/forgot-password/forgot-password.store";
 import { McpConsentStore } from "@/app/[locale]/(public)/auth/mcp-consent/mcp-consent.store";
 import { ResetPasswordStore } from "@/app/[locale]/(public)/auth/reset-password/reset-password.store";
@@ -124,7 +123,6 @@ export class RootStore {
   private _onboardingWizardStore?: OnboardingWizardStore;
   private _workspaceSetupStore?: WorkspaceSetupStore;
   private _resetPasswordStore?: ResetPasswordStore;
-  private _errorTestStore?: ErrorTestStore;
   private _wikiPageStore?: WikiPageStore;
   private _signInStore?: SignInStore;
   private _signUpStore?: SignUpStore;
@@ -301,10 +299,6 @@ export class RootStore {
 
   get workspaceSetupStore() {
     return (this._workspaceSetupStore ??= new WorkspaceSetupStore(this));
-  }
-
-  get errorTestStore() {
-    return (this._errorTestStore ??= new ErrorTestStore(this));
   }
 
   get agentChatStore() {

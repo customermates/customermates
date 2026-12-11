@@ -3577,26 +3577,6 @@
     "transportInterrupted": "De verbinding is onderbroken. De wijziging is mogelijk al doorgevoerd, controleer dus de huidige stand voordat je het opnieuw probeert.",
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
   },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Niet-afgevangen browserfouten worden vastgelegd met hun stack en route.",
-      "title": "Aan clientzijde",
-      "triggerClientError": "Niet-afgevangen clientfout veroorzaken"
-    },
-    "serverSideError": {
-      "description": "Serverfouten worden vastgelegd met hun stack, route en de context van de ingelogde werkruimte.",
-      "title": "Serveractie",
-      "triggerServerError": "Fout in serveractie veroorzaken"
-    },
-    "subtitle": "Met opzet dingen kapotmaken, voor de wetenschap!",
-    "title": "Fouten testen",
-    "workflowError": {
-      "description": "Start een workflow op de achtergrond die in een stap een fout veroorzaakt. De fout wordt in productie vastgelegd en in ontwikkeling gelogd.",
-      "dispatched": "Workflow gestart. De fout wordt vastgelegd door de foutrapportage of in het log van de ontwikkelserver.",
-      "title": "Workflow (achtergrondtaak)",
-      "triggerWorkflowError": "Falende workflow starten"
-    }
-  },
   "FAQSection": {
     "contactCta": "Neem contact met ons op →",
     "contactIntro": "Niet gevonden wat je zoekt?",

@@ -3577,26 +3577,6 @@
     "transportInterrupted": "La connessione è stata interrotta. La modifica potrebbe essere già stata applicata. Controlla lo stato attuale prima di riprovare.",
     "unexpectedError": "Si è verificato un errore imprevisto. Riprova."
   },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Gli errori del browser vengono acquisiti con stack e percorso.",
-      "title": "Lato client",
-      "triggerClientError": "Genera un errore client non gestito"
-    },
-    "serverSideError": {
-      "description": "Gli errori del server vengono registrati con stack, percorso e contesto dello spazio di lavoro autenticato.",
-      "title": "Server action",
-      "triggerServerError": "Genera un errore di server action"
-    },
-    "subtitle": "Rompiamo le cose apposta, per la scienza!",
-    "title": "Test degli errori",
-    "workflowError": {
-      "description": "Avvia un workflow in background che genera un errore in un passaggio. L’errore viene acquisito in produzione e registrato in sviluppo.",
-      "dispatched": "Workflow avviato. L’errore viene acquisito dal sistema di segnalazione o nel log del server di sviluppo.",
-      "title": "Workflow (processo in background)",
-      "triggerWorkflowError": "Avvia un workflow che fallisce"
-    }
-  },
   "FAQSection": {
     "contactCta": "Contattaci →",
     "contactIntro": "Non trovi quello che cerchi?",

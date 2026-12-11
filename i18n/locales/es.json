@@ -3577,26 +3577,6 @@
     "transportInterrupted": "La conexión se ha interrumpido. Es posible que el cambio ya se haya aplicado. Comprueba el estado actual antes de volver a intentarlo.",
     "unexpectedError": "Se ha producido un error inesperado. Vuelve a intentarlo."
   },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Los errores del navegador se capturan con su pila y ruta.",
-      "title": "Lado del cliente",
-      "triggerClientError": "Lanzar un error de cliente no capturado"
-    },
-    "serverSideError": {
-      "description": "Los errores del servidor se registran con su pila, ruta y contexto del espacio de trabajo autenticado.",
-      "title": "Server action",
-      "triggerServerError": "Lanzar un error de server action"
-    },
-    "subtitle": "¡Rompemos cosas a propósito, por la ciencia!",
-    "title": "Prueba de errores",
-    "workflowError": {
-      "description": "Inicia un flujo en segundo plano que lanza un error en un paso. El fallo se captura en producción y se registra en desarrollo.",
-      "dispatched": "Flujo iniciado. El fallo se captura mediante el registro de errores o el registro del servidor de desarrollo.",
-      "title": "Workflow (tarea en segundo plano)",
-      "triggerWorkflowError": "Lanzar un workflow que falla"
-    }
-  },
   "FAQSection": {
     "contactCta": "Contáctanos →",
     "contactIntro": "¿No encuentras lo que buscas?",

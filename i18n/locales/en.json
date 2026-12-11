@@ -3577,26 +3577,6 @@
     "transportInterrupted": "The connection was interrupted. The change may already have been applied, so check the current state before trying again.",
     "unexpectedError": "An unexpected error occurred. Please try again."
   },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Uncaught browser errors are captured with their stack and route.",
-      "title": "Client-Side",
-      "triggerClientError": "Throw uncaught client error"
-    },
-    "serverSideError": {
-      "description": "Server errors are captured with their stack, route and authenticated workspace context.",
-      "title": "Server Action",
-      "triggerServerError": "Throw server action error"
-    },
-    "subtitle": "Breaking things on purpose, for science!",
-    "title": "Error Testing",
-    "workflowError": {
-      "description": "Dispatches a background workflow that throws in a step. Its failure is captured in production and logged in development.",
-      "dispatched": "Workflow dispatched. Its failure is captured by error reporting or the development server log.",
-      "title": "Workflow (Background Job)",
-      "triggerWorkflowError": "Dispatch failing workflow"
-    }
-  },
   "FAQSection": {
     "contactCta": "Contact us →",
     "contactIntro": "Can't find what you need?",

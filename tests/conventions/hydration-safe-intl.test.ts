@@ -61,7 +61,7 @@ describe("hydration-safe Intl rendering", () => {
     const files = SCANNED_DIRECTORIES.flatMap((directory) =>
       walkFiles(
         join(REPO_ROOT, directory),
-        (path) => path.endsWith(".tsx") && !path.includes("/__tests__/") && !path.includes("/test/error/"),
+        (path) => path.endsWith(".tsx") && !path.includes("/__tests__/"),
       ),
     );
     const violations = files

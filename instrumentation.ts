@@ -24,8 +24,10 @@ export async function register() {
   }
   if (process.env.NEXT_RUNTIME === "nodejs" && env.WORKFLOW_TARGET_WORLD) {
     try {
-      const { getWorld } = await import("workflow/runtime");
-      const world = await getWorld();
+      const { getWorld, setWorld } = await import("workflow/runtime");
+      const { guardWorkflowQueue, workflowQueueKey } = await import("@/core/security/workflow-queue-guard");
+      const world = guardWorkflowQueue(await getWorld(), workflowQueueKey(env.BETTER_AUTH_SECRET));
+      setWorld(world);
       await world.start?.();
     } catch (error) {
       console.error(

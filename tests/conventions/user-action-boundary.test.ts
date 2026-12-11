@@ -23,10 +23,7 @@ const LIFECYCLE_HANDLER_NAMES = new Set([
   "onSuspend",
   "onWaiting",
 ]);
-const INTENTIONAL_UNHANDLED_USER_ACTIONS = new Set([
-  "app/[locale]/(protected)/w/[workspace]/test/error/error-test-card.tsx:onClick:void errorTestStore.triggerUnexpectedServerError()",
-  "app/[locale]/(protected)/w/[workspace]/test/error/error-test-card.tsx:onClick:void handleWorkflowError()",
-]);
+const INTENTIONAL_UNHANDLED_USER_ACTIONS = new Set<string>();
 
 type Finding = {
   expression: string;

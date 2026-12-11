@@ -3577,26 +3577,6 @@
     "transportInterrupted": "La connexion a été interrompue. La modification a peut-être déjà été appliquée. Vérifiez l’état actuel avant de réessayer.",
     "unexpectedError": "Une erreur inattendue s’est produite. Veuillez réessayer."
   },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Les erreurs du navigateur sont capturées avec leur pile et leur route.",
-      "title": "Côté client",
-      "triggerClientError": "Déclencher une erreur client non interceptée"
-    },
-    "serverSideError": {
-      "description": "Les erreurs serveur sont enregistrées avec leur pile, leur route et le contexte de l’espace de travail authentifié.",
-      "title": "Action serveur",
-      "triggerServerError": "Déclencher une erreur d’action serveur"
-    },
-    "subtitle": "On casse tout exprès, pour la science !",
-    "title": "Test des erreurs",
-    "workflowError": {
-      "description": "Lance un workflow en arrière-plan qui provoque une erreur dans une étape. L’erreur est capturée en production et journalisée en développement.",
-      "dispatched": "Workflow lancé. L’erreur est capturée par le suivi des erreurs ou dans le journal du serveur de développement.",
-      "title": "Workflow (tâche en arrière-plan)",
-      "triggerWorkflowError": "Lancer un workflow en échec"
-    }
-  },
   "FAQSection": {
     "contactCta": "Nous contacter →",
     "contactIntro": "Vous ne trouvez pas ce que vous cherchez ?",

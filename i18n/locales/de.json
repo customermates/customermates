@@ -3577,26 +3577,6 @@
     "transportInterrupted": "Die Verbindung wurde unterbrochen. Die Änderung wurde möglicherweise bereits übernommen. Prüfe den aktuellen Stand, bevor du es erneut versuchst.",
     "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
   },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Nicht abgefangene Browserfehler werden mit Stack und Route erfasst.",
-      "title": "Client-seitig",
-      "triggerClientError": "Unbehandelten Client-Fehler werfen"
-    },
-    "serverSideError": {
-      "description": "Serverfehler werden mit Stack, Route und authentifiziertem Workspace-Kontext erfasst.",
-      "title": "Server-Action",
-      "triggerServerError": "Server-Action-Fehler werfen"
-    },
-    "subtitle": "Absichtlich Dinge kaputt machen, für die Wissenschaft!",
-    "title": "Fehlertest",
-    "workflowError": {
-      "description": "Startet einen Hintergrund-Workflow, der in einem Schritt einen Fehler auslöst. Der Fehler wird in Produktion erfasst und in der Entwicklung protokolliert.",
-      "dispatched": "Workflow gestartet. Der Fehler wird von der Fehlererfassung oder im Entwicklungsserver-Log erfasst.",
-      "title": "Workflow (Hintergrundjob)",
-      "triggerWorkflowError": "Fehlerhaften Workflow auslösen"
-    }
-  },
   "FAQSection": {
     "contactCta": "Kontakt aufnehmen →",
     "contactIntro": "Nichts Passendes gefunden?",

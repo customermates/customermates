@@ -3577,26 +3577,6 @@
     "transportInterrupted": "Połączenie zostało przerwane. Zmiana mogła już zostać zastosowana, więc sprawdź aktualny stan, zanim spróbujesz ponownie.",
     "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
   },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Nieprzechwycone błędy przeglądarki są rejestrowane wraz ze stosem wywołań i trasą.",
-      "title": "Po stronie klienta",
-      "triggerClientError": "Zgłoś nieprzechwycony błąd klienta"
-    },
-    "serverSideError": {
-      "description": "Błędy serwera są rejestrowane wraz ze stosem wywołań, trasą i kontekstem uwierzytelnionej przestrzeni roboczej.",
-      "title": "Akcja serwera",
-      "triggerServerError": "Zgłoś błąd akcji serwera"
-    },
-    "subtitle": "Psujemy rzeczy celowo, dla nauki!",
-    "title": "Testowanie błędów",
-    "workflowError": {
-      "description": "Uruchamia zadanie w tle, które zgłasza błąd w jednym z kroków. Awaria jest rejestrowana w środowisku produkcyjnym i zapisywana w logu w środowisku deweloperskim.",
-      "dispatched": "Zadanie uruchomione. Jego awaria zostanie zarejestrowana przez raportowanie błędów lub w logu serwera deweloperskiego.",
-      "title": "Workflow (zadanie w tle)",
-      "triggerWorkflowError": "Uruchom zadanie z błędem"
-    }
-  },
   "FAQSection": {
     "contactCta": "Skontaktuj się z nami →",
     "contactIntro": "Nie możesz znaleźć tego, czego szukasz?",
