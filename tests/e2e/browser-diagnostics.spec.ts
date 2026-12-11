@@ -31,7 +31,11 @@ test("an expected 404 document and sandboxed requests leave unrelated API and ch
     const response = await page.goto(`/en/diagnostics-probe-missing/${randomUUID()}`);
     expect(response?.status()).toBe(404);
     await page.evaluate(async () => {
-      const api = await fetch("/api/v1/diagnostics-probe-missing", { method: "POST", body: "{}" });
+      const api = await fetch("/api/v1/diagnostics-probe-missing", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: "{}",
+      });
       if (api.status !== 404) throw new Error(`The missing API answered ${api.status}`);
       // WebKit fires no error event for a load the sandbox route aborts, so a load settles on error, load or 10 s.
       const settled = (element: HTMLScriptElement | HTMLImageElement) =>
