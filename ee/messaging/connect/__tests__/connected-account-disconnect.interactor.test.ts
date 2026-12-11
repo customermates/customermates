@@ -42,12 +42,14 @@ function disconnect(providerDelete: () => Promise<void>, otherWorkspaces = 0) {
   };
   const messagingService = { deleteAccount: vi.fn(providerDelete) };
   const eventService = { publish: vi.fn().mockResolvedValue(undefined) };
+  const inboundEvents = { deleteProviderAccountEventsUnscoped: vi.fn().mockResolvedValue(2) };
   const interactor = new DeleteConnectedAccountInteractor(
     repo as never,
     messagingService as never,
     eventService as never,
+    inboundEvents,
   );
-  return { interactor, repo, messagingService, eventService };
+  return { interactor, repo, messagingService, eventService, inboundEvents };
 }
 
 describe("DeleteConnectedAccountInteractor", () => {
@@ -68,6 +70,23 @@ describe("DeleteConnectedAccountInteractor", () => {
     expect(sentry.captureException).toHaveBeenCalledWith(failure, {
       tags: { kind: "unipile-account-removal-deferred" },
     });
+  });
+
+  it("deletes the stored provider events of the account when no other workspace uses it", async () => {
+    const { interactor, inboundEvents } = disconnect(() => Promise.resolve());
+
+    await interactor.invoke({ id: ACCOUNT_ID });
+
+    expect(inboundEvents.deleteProviderAccountEventsUnscoped).toHaveBeenCalledExactlyOnceWith("provider-account-1");
+  });
+
+  it("keeps the stored provider events while another workspace still uses the provider account", async () => {
+    const { interactor, inboundEvents, messagingService } = disconnect(() => Promise.resolve(), 1);
+
+    await interactor.invoke({ id: ACCOUNT_ID });
+
+    expect(inboundEvents.deleteProviderAccountEventsUnscoped).not.toHaveBeenCalled();
+    expect(messagingService.deleteAccount).not.toHaveBeenCalled();
   });
 
   it("removes the provider account right away when the provider answers", async () => {

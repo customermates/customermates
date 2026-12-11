@@ -405,6 +405,7 @@ import { DispatchEmailPresenceSweepsInteractor } from "@/ee/messaging/ingest/dis
 import { ClaimBackfillInteractor } from "@/ee/messaging/ingest/claim-backfill.interactor";
 import { ReleaseBackfillClaimInteractor } from "@/ee/messaging/ingest/release-backfill-claim.interactor";
 import { ReprocessStuckWebhookEventsInteractor } from "@/ee/messaging/ingest/reprocess-stuck-webhook-events.interactor";
+import { PruneInboundEventsInteractor } from "@/ee/messaging/webhooks/prune-inbound-events.interactor";
 import { DiscardDraftInteractor } from "@/ee/messaging/outbound/discard-draft.interactor";
 import { ListReviewDraftsInteractor } from "@/ee/messaging/outbound/list-review-drafts.interactor";
 import { DraftSendGate } from "@/ee/messaging/outbound/draft-send-gate";
@@ -1785,7 +1786,12 @@ export const getGetMyConnectedAccountsContextInteractor = () =>
   new GetMyConnectedAccountsContextInteractor(getConnectedAccountRepo());
 
 export const getDeleteConnectedAccountInteractor = () =>
-  new DeleteConnectedAccountInteractor(getConnectedAccountRepo(), getMessagingService(), getEventService());
+  new DeleteConnectedAccountInteractor(
+    getConnectedAccountRepo(),
+    getMessagingService(),
+    getEventService(),
+    getUnipileWebhookRepo(),
+  );
 
 export const getResyncConnectedAccountInteractor = () =>
   new ResyncConnectedAccountInteractor(
@@ -2239,6 +2245,8 @@ export const getProcessUnipileWebhookInteractor = () => {
 
 export const getReprocessStuckWebhookEventsInteractor = () =>
   new ReprocessStuckWebhookEventsInteractor(getUnipileWebhookRepo(), getProcessUnipileWebhookInteractor());
+
+export const getPruneInboundEventsInteractor = () => new PruneInboundEventsInteractor(getUnipileWebhookRepo());
 
 export const getSendChatMessageInteractor = () =>
   new SendChatMessageInteractor(

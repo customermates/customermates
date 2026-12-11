@@ -100,6 +100,30 @@ export class PrismaUnipileWebhookRepo extends TenantRepository implements Webhoo
   }
 
   @BypassTenantGuard
+  async pruneInboundEventsUnscoped(args: RepoArgs<WebhookEventRepo, "pruneInboundEventsUnscoped">) {
+    const rows = await this.prisma.messagingInboundEvent.findMany({
+      where: { receivedAt: { lt: args.before } },
+      orderBy: { receivedAt: "asc" },
+      take: args.limit,
+      select: { id: true },
+    });
+    if (rows.length === 0) return 0;
+
+    const { count } = await this.prisma.messagingInboundEvent.deleteMany({
+      where: { id: { in: rows.map((row) => row.id) } },
+    });
+    return count;
+  }
+
+  @BypassTenantGuard
+  async deleteProviderAccountEventsUnscoped(unipileAccountId: string) {
+    const { count } = await this.prisma.messagingInboundEvent.deleteMany({
+      where: { source: WEBHOOK_INBOUND_SOURCE, payload: { path: ["account_id"], equals: unipileAccountId } },
+    });
+    return count;
+  }
+
+  @BypassTenantGuard
   async deleteCompanyInboundEventsUnscoped(companyId: string): Promise<void> {
     await this.prisma.messagingInboundEvent.deleteMany({ where: { companyId } });
   }
