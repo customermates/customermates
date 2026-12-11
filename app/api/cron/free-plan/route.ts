@@ -1,13 +1,13 @@
 import { getSyncFreePlanPausesInteractor } from "@/core/di";
+import { cronRequestRefusal } from "@/core/api/cron-authorization";
 import { env } from "@/env";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
 export async function GET(req: Request) {
-  const authorization = req.headers.get("authorization");
-  if (!env.CRON_SECRET || authorization !== `Bearer ${env.CRON_SECRET}`)
-    return new Response("Unauthorized", { status: 401 });
+  const refused = cronRequestRefusal(req);
+  if (refused) return refused;
 
   if (env.APP_MODE !== "cloud") return Response.json({ skipped: env.APP_MODE });
   if (env.VERCEL_ENV === "preview") return Response.json({ skipped: "preview-environment" });
