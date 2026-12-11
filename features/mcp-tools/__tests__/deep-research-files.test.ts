@@ -43,6 +43,7 @@ import { fetchTool, searchTool } from "../deep-research.mcp-tools";
 import { executeMcpTool } from "../mcp-tool";
 import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "../untrusted-record-content";
 
+const marked = (text: string) => `${UNTRUSTED_RECORD_TEXT_OPEN}\n${text}\n${UNTRUSTED_RECORD_TEXT_CLOSE}`;
 const FILE_ID = "20000000-0000-4000-8000-000000000001";
 const ref = { typeId: TOOL_TYPE_ID, recordId: TOOL_RECORD_ID };
 const record = {
@@ -98,13 +99,14 @@ describe("file results in MCP search", () => {
     expect(results.map(({ id }) => id)).toEqual([`file:${FILE_ID}`, `record:${TOOL_TYPE_ID}:${TOOL_RECORD_ID}`]);
     expect(results[0]).toEqual({
       id: `file:${FILE_ID}`,
-      title: "Quarterly.pdf",
+      title: marked("Quarterly.pdf"),
       url: `http://localhost:4105/w/acme/records/${TOOL_TYPE_ID}/${TOOL_RECORD_ID}`,
       snippet: `${UNTRUSTED_RECORD_TEXT_OPEN}\nThe subscription **renews** every twelve months\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
       section: `${UNTRUSTED_RECORD_TEXT_OPEN}\nPage 2\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
       offset: 62,
-      record: { id: `record:${TOOL_TYPE_ID}:${TOOL_RECORD_ID}`, title: "Project Mercury" },
+      record: { id: `record:${TOOL_TYPE_ID}:${TOOL_RECORD_ID}`, title: marked("Project Mercury") },
     });
+    expect(results[1]).toMatchObject({ title: marked("Project Mercury") });
   });
 
   it("merges a file correction into didYouMean and clamps the file query like the record query", async () => {
@@ -156,7 +158,10 @@ describe("file results in MCP search", () => {
       const result = await client.callTool({ name: searchTool.name, arguments: { query: "renewal" } });
       expect(result.isError).not.toBe(true);
       expect(result.structuredContent).toMatchObject({
-        results: [{ id: `file:${FILE_ID}`, record: { title: "Project Mercury" } }, { title: "Project Mercury" }],
+        results: [
+          { id: `file:${FILE_ID}`, record: { title: marked("Project Mercury") } },
+          { title: marked("Project Mercury") },
+        ],
       });
     } finally {
       await Promise.all([client.close(), server.close()]);
@@ -177,7 +182,7 @@ describe("fetching file text", () => {
     };
     expect(output).toMatchObject({
       id: `file:${FILE_ID}`,
-      title: "Quarterly.pdf",
+      title: marked("Quarterly.pdf"),
       url: `http://localhost:4105/w/acme/records/${TOOL_TYPE_ID}/${TOOL_RECORD_ID}`,
       offset: 0,
       totalChars: longText.length,

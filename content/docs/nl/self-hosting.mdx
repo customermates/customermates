@@ -70,6 +70,7 @@ Registreer, kies **Een nieuwe werkruimte aanmaken** en doorloop de wizard; je ac
 - `SECRET_BOX_KEY`: optioneel, in het sjabloon uitgecommentarieerd; een eigen sleutel voor het versleutelen van de opgeslagen [sleutels van AI-aanbieders](/docs/app-agents#how-do-i-add-a-provider-key): 32 willekeurige bytes in base64, bijvoorbeeld uit `openssl rand -base64 32`. Zonder deze sleutel wordt de sleutel afgeleid van `BETTER_AUTH_SECRET`. Sleutels van aanbieders die je hebt opgeslagen voordat je hem instelde, blijven leesbaar. Als je hem later wijzigt of verwijdert, zijn de ermee opgeslagen sleutels van aanbieders niet meer leesbaar: **Testen** en agentuitvoeringen melden dat, en je slaat elke sleutel opnieuw op onder **Agents**.
 - `BASE_URL`: het exacte adres dat mensen in de browser openen, zie [Op welke waarde moet BASE_URL staan?](#base-url).
 - `APP_PORT`: de hostpoort waarop de app wordt gepubliceerd, standaard `4000`.
+- `APP_BIND_ADDRESS`: optioneel, uitgecommentarieerd in het sjabloon; het hostadres waarop de apppoort wordt gepubliceerd. Standaard `127.0.0.1`, zodat alleen een reverse proxy of een browser op dezelfde machine de app bereikt. Stel `0.0.0.0` alleen in als clients de poort zonder proxy moeten bereiken, zie [Hoe zet ik Customermates achter een reverse proxy met HTTPS?](#how-do-i-put-customermates-behind-a-reverse-proxy-with-https).
 - `RESEND_API_KEY`, `RESEND_OPERATOR_EMAIL`: e-mailbezorging; `RESEND_API_KEY` mag niet leeg zijn. Zie [Hoe stel ik e-mail in met Resend, en kan ik SMTP gebruiken?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp).
 - `APP_MODE`: laat hem op `self-hosted` staan; het Compose-bestand stelt deze waarde voor de app zelf in.
 - `WEBHOOK_BLOCK_PRIVATE_DESTINATIONS`: optioneel; stel `true` in om webhookverzoeken naar privé-, loopback- en link-local-adressen te blokkeren. Privébestemmingen zijn standaard toegestaan, zodat webhooks diensten in je netwerk kunnen bereiken. Accepteert alleen `true` of `false`.
@@ -83,7 +84,7 @@ Houd `.env` buiten versiebeheer. Pas wijzigingen toe met `docker compose up -d`.
 
 ## Op welke waarde moet BASE_URL staan? [#base-url]
 
-Stel `BASE_URL` in op precies het adres dat mensen in de browser typen: schema, hostnaam en, tenzij het 80 of 443 is, de poort, zonder pad. Voorbeelden: `https://crm.example.com` of `http://192.168.1.20:4000`. De sjabloonwaarde `http://localhost:4000` werkt alleen op de machine waarop Docker draait. De app weigert te starten als `BASE_URL` een pad, een query of inloggegevens bevat.
+Stel `BASE_URL` in op precies het adres dat mensen in de browser typen: schema, hostnaam en, tenzij het 80 of 443 is, de poort, zonder pad. Voorbeelden: `https://crm.example.com` of `http://192.168.1.20:4000`. De sjabloonwaarde `http://localhost:4000` werkt alleen op de machine waarop Docker draait. Een adres dat andere machines zonder proxy openen, zoals `http://192.168.1.20:4000`, heeft daarnaast `APP_BIND_ADDRESS=0.0.0.0` nodig. De app weigert te starten als `BASE_URL` een pad, een query of inloggegevens bevat.
 
 Customermates bouwt deze adressen op uit `BASE_URL`:
 
@@ -109,7 +110,15 @@ crm.example.com {
 }
 ```
 
-De app neemt het schema en de host voor zijn links uit `BASE_URL`, dus doorgestuurde headers zoals `X-Forwarded-Proto` zijn niet vereist. De proxy moet de oorspronkelijke `Host`-header doorgeven, omdat de app formulierverzoeken weigert waarvan de origin er niet mee overeenkomt, ook bij inloggen en aanmelden. Caddy en Traefik doen dit standaard; voeg in nginx `proxy_set_header Host $host;` toe. Het Compose-bestand publiceert de apppoort op alle netwerkinterfaces; als alleen de proxy er bij moet kunnen, wijzig dan de mapping in `docker-compose.yml` naar `"127.0.0.1:${APP_PORT:-4000}:4000"` of blokkeer de poort in je firewall. De app telt inlogpogingen en openbare verzoeken per clientadres en leest dat adres uit de laatste vermelding van `X-Forwarded-For`, die de proxy moet toevoegen (Caddy en Traefik doen dat; voeg in nginx `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` toe). Staan er meerdere proxy's voor de app, stel dan `TRUSTED_PROXY_HOPS` in `.env` in op hun aantal. Laat clients de apppoort niet rechtstreeks bereiken: een client kan dan elk doorgestuurd adres meesturen, en alleen de limieten per account en per formulier of link gelden dan nog. Kan het niet anders, stel dan `TRUSTED_PROXY_HOPS=0` in; er zijn dan geen limieten per bezoeker, en alleen de limieten per account en per formulier of link gelden.
+De app neemt het schema en de host voor zijn links uit `BASE_URL`, dus doorgestuurde headers zoals `X-Forwarded-Proto` zijn niet vereist. De proxy moet de oorspronkelijke `Host`-header doorgeven, omdat de app formulierverzoeken weigert waarvan de origin er niet mee overeenkomt, ook bij inloggen en aanmelden. Caddy en Traefik doen dit standaard; voeg in nginx `proxy_set_header Host $host;` toe. Het Compose-bestand publiceert de apppoort alleen op `127.0.0.1`: een proxy op dezelfde machine bereikt hem, andere machines niet. Een proxy die in een container draait, bereikt de app in plaats daarvan via een gedeeld Docker-netwerk (`app:4000`). De app telt inlogpogingen en openbare verzoeken per clientadres en leest dat adres uit de laatste vermelding van `X-Forwarded-For`, die de proxy moet toevoegen (Caddy en Traefik doen dat; voeg in nginx `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` toe). Staan er meerdere proxy's voor de app, stel dan `TRUSTED_PROXY_HOPS` in `.env` in op hun aantal.
+
+Moeten clients de apppoort zonder proxy bereiken, stel dan in `.env` `APP_BIND_ADDRESS=0.0.0.0` en `TRUSTED_PROXY_HOPS=0` in. De app kan bezoekers dan niet uit elkaar houden, en deze limieten gelden:
+
+- Er zijn geen limieten per bezoeker.
+- Mislukte inlogpogingen worden alleen per account beperkt: na 10 mislukte pogingen in 15 minuten weigert het account het inloggen tot die periode voorbij is. Wie één wachtwoord op veel accounts probeert, wordt niet afgeremd.
+- De limieten per formulier, link en webhook blijven gelden.
+
+Zonder `TRUSTED_PROXY_HOPS=0` kan een client die de poort rechtstreeks bereikt elk doorgestuurd adres meesturen en zo zijn eigen limiet kiezen.
 
 ## Hoe stel ik e-mail in met Resend, en kan ik SMTP gebruiken? [#how-do-i-set-up-email-with-resend-and-can-i-use-smtp]
 

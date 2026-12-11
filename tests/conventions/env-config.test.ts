@@ -426,6 +426,22 @@ describe("self-hosted configuration", () => {
     }
   });
 
+  it("publishes the app port on loopback unless the operator names another address, and documents the opt-out", () => {
+    const mappings = [...compose.matchAll(/^\s+- "([^"]*):4000"$/gmu)].map((match) => match[1]);
+
+    expect(mappings).toEqual(["${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-4000}"]);
+    expect(templateVariables).toContain("APP_BIND_ADDRESS");
+    expect(activeTemplateVariables).not.toContain("APP_BIND_ADDRESS");
+    expect(readme).toContain("APP_BIND_ADDRESS=0.0.0.0");
+    for (const locale of CONTENT_LOCALES) {
+      const docs = readFileSync(join(REPO_ROOT, "content", "docs", locale, "self-hosting.mdx"), "utf8");
+      expect(docs, `${locale} self-hosting docs`).toContain("- `APP_BIND_ADDRESS`");
+      expect(docs, `${locale} self-hosting docs`).toContain("`APP_BIND_ADDRESS=0.0.0.0` ");
+      expect(docs, `${locale} self-hosting docs`).toContain("`TRUSTED_PROXY_HOPS=0`");
+      expect(docs, `${locale} self-hosting docs`).not.toContain('"127.0.0.1:${APP_PORT:-4000}:4000"');
+    }
+  });
+
   it("requires only variables the template sets during setup", () => {
     const required = /REQUIRED_VARS=\(([^)]*)\)/u.exec(setupScript)?.[1].trim().split(/\s+/u) ?? [];
 

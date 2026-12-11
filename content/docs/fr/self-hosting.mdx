@@ -70,6 +70,7 @@ Inscrivez-vous, choisissez **Créer un nouvel espace de travail** et terminez l�
 - `SECRET_BOX_KEY` : facultatif, commenté dans le modèle ; une clé à part pour chiffrer les [clés de fournisseur d’IA](/docs/app-agents#how-do-i-add-a-provider-key) enregistrées : 32 octets aléatoires en base64, par exemple issus de `openssl rand -base64 32`. Sans elle, la clé est dérivée de `BETTER_AUTH_SECRET`. Les clés de fournisseur enregistrées avant que vous ne la définissiez restent lisibles. Si vous la modifiez ou la retirez plus tard, les clés de fournisseur enregistrées avec elle ne peuvent plus être lues : **Tester** et les exécutions d’agent le signalent, et vous enregistrez de nouveau chaque clé sous **Agents**.
 - `BASE_URL` : l’adresse exacte que les gens ouvrent dans le navigateur, voir [Quelle valeur donner à BASE_URL ?](#base-url).
 - `APP_PORT` : le port de l’hôte sur lequel l’application est publiée, `4000` par défaut.
+- `APP_BIND_ADDRESS` : facultatif, commenté dans le modèle ; l’adresse de l’hôte sur laquelle le port de l’application est publié. Par défaut `127.0.0.1` : seul un proxy inverse ou un navigateur sur la même machine atteint l’application. Ne mettez `0.0.0.0` que si des clients doivent atteindre le port sans proxy, voir [Comment placer Customermates derrière un proxy inverse avec HTTPS ?](#how-do-i-put-customermates-behind-a-reverse-proxy-with-https).
 - `RESEND_API_KEY`, `RESEND_OPERATOR_EMAIL` : envoi d’e-mails ; `RESEND_API_KEY` ne doit pas être vide. Voir [Comment configurer l’e-mail avec Resend, et puis-je utiliser SMTP ?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp).
 - `APP_MODE` : laissez-le à `self-hosted` ; le fichier Compose définit cette valeur pour l’application elle-même.
 - `WEBHOOK_BLOCK_PRIVATE_DESTINATIONS` : facultatif ; définissez `true` pour bloquer les requêtes de webhook vers les adresses privées, de bouclage et lien-local. Les destinations privées sont autorisées par défaut afin que les webhooks puissent atteindre les services de votre réseau. N’accepte que `true` ou `false`.
@@ -83,7 +84,7 @@ Gardez `.env` hors du contrôle de version. Appliquez les changements avec `dock
 
 ## Quelle valeur donner à BASE_URL ? [#base-url]
 
-Donnez à `BASE_URL` exactement l’adresse que les gens saisissent dans le navigateur : schéma, nom d’hôte et, sauf s’il s’agit de 80 ou 443, le port, sans chemin. Exemples : `https://crm.example.com` ou `http://192.168.1.20:4000`. La valeur du modèle, `http://localhost:4000`, ne fonctionne que sur la machine qui exécute Docker. L’application refuse de démarrer si `BASE_URL` contient un chemin, une requête ou des identifiants.
+Donnez à `BASE_URL` exactement l’adresse que les gens saisissent dans le navigateur : schéma, nom d’hôte et, sauf s’il s’agit de 80 ou 443, le port, sans chemin. Exemples : `https://crm.example.com` ou `http://192.168.1.20:4000`. La valeur du modèle, `http://localhost:4000`, ne fonctionne que sur la machine qui exécute Docker. Une adresse que d’autres machines ouvrent sans proxy, comme `http://192.168.1.20:4000`, demande en plus `APP_BIND_ADDRESS=0.0.0.0`. L’application refuse de démarrer si `BASE_URL` contient un chemin, une requête ou des identifiants.
 
 Customermates construit ces adresses à partir de `BASE_URL` :
 
@@ -109,7 +110,15 @@ crm.example.com {
 }
 ```
 
-L’application prend le schéma et l’hôte de ses liens dans `BASE_URL` : les en-têtes transmis comme `X-Forwarded-Proto` ne sont donc pas nécessaires. Le proxy doit transmettre l’en-tête `Host` d’origine, car l’application rejette les envois de formulaires dont l’origine ne correspond pas, y compris la connexion et l’inscription. Caddy et Traefik le font par défaut ; dans nginx, ajoutez `proxy_set_header Host $host;`. Le fichier Compose publie le port de l’application sur toutes les interfaces réseau ; si seul le proxy doit y accéder, changez le mappage dans `docker-compose.yml` en `"127.0.0.1:${APP_PORT:-4000}:4000"` ou bloquez le port dans votre pare-feu. L’application compte les tentatives de connexion et les requêtes publiques par adresse cliente et lit cette adresse dans la dernière entrée de `X-Forwarded-For`, que le proxy doit ajouter (Caddy et Traefik le font, dans nginx ajoutez `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). Avec plusieurs proxys devant l’application, définissez `TRUSTED_PROXY_HOPS` dans `.env` sur leur nombre. Ne laissez pas les clients atteindre directement le port de l’application, car un client peut alors envoyer n’importe quelle adresse transmise et seules les limites par compte et par formulaire ou lien tiennent encore. Si vous ne pouvez pas l’éviter, définissez `TRUSTED_PROXY_HOPS=0`. Il n’y a alors plus de limite par visiteur, et seules les limites par compte et par formulaire ou lien s’appliquent.
+L’application prend le schéma et l’hôte de ses liens dans `BASE_URL` : les en-têtes transmis comme `X-Forwarded-Proto` ne sont donc pas nécessaires. Le proxy doit transmettre l’en-tête `Host` d’origine, car l’application rejette les envois de formulaires dont l’origine ne correspond pas, y compris la connexion et l’inscription. Caddy et Traefik le font par défaut ; dans nginx, ajoutez `proxy_set_header Host $host;`. Le fichier Compose publie le port de l’application sur `127.0.0.1` uniquement : un proxy sur la même machine l’atteint, les autres machines non. Un proxy qui tourne dans un conteneur atteint l’application par un réseau Docker partagé (`app:4000`). L’application compte les tentatives de connexion et les requêtes publiques par adresse cliente et lit cette adresse dans la dernière entrée de `X-Forwarded-For`, que le proxy doit ajouter (Caddy et Traefik le font, dans nginx ajoutez `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). Avec plusieurs proxys devant l’application, définissez `TRUSTED_PROXY_HOPS` dans `.env` sur leur nombre.
+
+Si des clients doivent atteindre le port de l’application sans proxy, définissez `APP_BIND_ADDRESS=0.0.0.0` et `TRUSTED_PROXY_HOPS=0` dans `.env`. L’application ne peut alors plus distinguer les visiteurs, et ces limites s’appliquent :
+
+- Il n’y a plus de limite par visiteur.
+- Les connexions échouées ne sont limitées que par compte : après 10 tentatives échouées en 15 minutes, le compte refuse la connexion jusqu’à la fin de cette période. Quelqu’un qui essaie un même mot de passe sur de nombreux comptes n’est pas freiné.
+- Les limites par formulaire, lien et webhook s’appliquent toujours.
+
+Sans `TRUSTED_PROXY_HOPS=0`, un client qui atteint directement le port peut envoyer n’importe quelle adresse transmise et choisir ainsi sa propre limite.
 
 ## Comment configurer l’e-mail avec Resend, et puis-je utiliser SMTP ? [#how-do-i-set-up-email-with-resend-and-can-i-use-smtp]
 
