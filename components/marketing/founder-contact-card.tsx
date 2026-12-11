@@ -15,7 +15,7 @@ function FounderIdentity({ subtitle }: { subtitle: string }) {
     <div className="flex items-center gap-3">
       <AppImage
         aria-hidden
-        alt="Benjamin Wagner"
+        alt=""
         className="size-9 shrink-0 rounded-lg"
         height={40}
         src="benjamin-wagner.png"

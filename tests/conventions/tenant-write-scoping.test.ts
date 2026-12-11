@@ -27,11 +27,8 @@ const BYPASS_DECORATOR = "BypassTenantGuard";
 
 const GUARD_EXEMPT_MODELS = new Set([
   "authUser",
-  "authAccount",
-  "authSession",
   "authVerification",
   "apikey",
-  "oauthApplication",
   "oauthAccessToken",
   "oauthConsent",
   "company",

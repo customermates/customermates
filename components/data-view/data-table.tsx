@@ -159,18 +159,6 @@ export const DataTable = observer(function DataTable<E extends HasId>({
     getCoreRowModel: getCoreRowModel(),
     manualSorting: true,
     manualPagination: true,
-    onSortingChange: (updater) => {
-      const next = typeof updater === "function" ? updater(sorting) : updater;
-      const first = next[0];
-      store.setQueryOptions({
-        sortDescriptor: first
-          ? {
-              field: first.id,
-              direction: (first.desc ? "desc" : "asc") as Prisma.SortOrder,
-            }
-          : undefined,
-      });
-    },
   });
 
   function renderRow(row: Row<E>): ReactNode {
@@ -314,6 +302,9 @@ export const DataTable = observer(function DataTable<E extends HasId>({
               return (
                 <TableHead
                   key={header.id}
+                  aria-sort={
+                    canSort ? (sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none") : undefined
+                  }
                   className={cn(
                     "relative",
                     columnStyle?.(columnId)?.align === "end" && "text-right [&_button]:ml-auto",
@@ -356,11 +347,11 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                           </span>
 
                           {sorted === "asc" ? (
-                            <ArrowUp className="size-3 shrink-0" />
+                            <ArrowUp aria-hidden className="size-3 shrink-0" />
                           ) : sorted === "desc" ? (
-                            <ArrowDown className="size-3 shrink-0" />
+                            <ArrowDown aria-hidden className="size-3 shrink-0" />
                           ) : (
-                            <ChevronsUpDown className="size-3 shrink-0 opacity-50" />
+                            <ChevronsUpDown aria-hidden className="size-3 shrink-0 opacity-50" />
                           )}
                         </Button>
                       ) : (
