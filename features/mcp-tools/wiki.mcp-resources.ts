@@ -10,6 +10,7 @@ import { appErrorDetailsInCauseChain } from "@/core/errors/app-errors";
 import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
 import { externalizeWikiPageLinks } from "@/features/wiki/wiki-markdown-links";
 import { mcpWorkspaceSlug } from "./mcp-workspace-slug";
+import { withoutForgedMarkers } from "./untrusted-markers";
 
 const RESOURCE_UNAVAILABLE = "Knowledge Base resource is unavailable.";
 
@@ -26,7 +27,7 @@ async function wikiResourceBoundary<T>(read: () => Promise<T | null>): Promise<T
     throw new Error(RESOURCE_UNAVAILABLE);
   }
   if (result === null) throw new Error(RESOURCE_UNAVAILABLE);
-  return result;
+  return withoutForgedMarkers(result);
 }
 
 async function wikiCatalogText(page: number | null) {

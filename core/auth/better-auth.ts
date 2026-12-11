@@ -23,6 +23,7 @@ import {
   MCP_AUTHORIZE_PATH,
   MCP_CONSENT_PAGE_PATH,
   MCP_LIBRARY_CONSENT_PATH,
+  MCP_SESSION_PATH,
   MCP_TOKEN_PATH,
   authorizationCodeFromTokenRequest,
   consentCodeFromAuthorizeRedirect,
@@ -141,7 +142,7 @@ export const auth = betterAuth({
     ipAddress: authIpAddressOptions(),
   },
 
-  disabledPaths: [MCP_LIBRARY_CONSENT_PATH, MAGIC_LINK_REQUEST_PATH, ...EMAIL_CODE_HTTP_PATHS],
+  disabledPaths: [MCP_LIBRARY_CONSENT_PATH, MCP_SESSION_PATH, MAGIC_LINK_REQUEST_PATH, ...EMAIL_CODE_HTTP_PATHS],
 
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
@@ -199,6 +200,23 @@ export const auth = betterAuth({
       }
 
       if (ctx.path !== MCP_TOKEN_PATH) return;
+
+      const refreshGrant = tokenGrantFromRequest(ctx.body);
+      if (refreshGrant?.type === "refresh_token") {
+        const live = await prisma.oauthAccessToken.findUnique({
+          where: { refreshToken: refreshGrant.refreshToken },
+          select: { id: true },
+        });
+        if (live) return;
+        const { getAuthService } = await import("@/core/di");
+        const used = await getAuthService().findUsedMcpRefreshToken(refreshGrant.refreshToken);
+        if (!used) return;
+        await revokeMcpTokenFamily(used.userId, used.clientId);
+        throw new APIError("UNAUTHORIZED", {
+          error: "invalid_grant",
+          error_description: "the refresh token was already used; every token of this connection is revoked",
+        });
+      }
 
       const code = authorizationCodeFromTokenRequest(ctx.body);
       if (code === null) return;
@@ -259,6 +277,13 @@ export const auth = betterAuth({
                 select: { companyId: true, accountWide: true, visitorSessionId: true },
               })
             : null;
+      const previous =
+        grant?.type === "refresh_token"
+          ? await prisma.oauthAccessToken.findUnique({
+              where: { refreshToken: grant.refreshToken },
+              select: { userId: true, clientId: true, refreshTokenExpiresAt: true },
+            })
+          : null;
 
       if (!binding) {
         await prisma.oauthAccessToken.deleteMany({ where: { accessToken } });
@@ -283,6 +308,25 @@ export const auth = betterAuth({
         where: { accessToken },
         data: { companyId, accountWide, visitorSessionId },
       });
+      if (grant?.type === "refresh_token" && previous) {
+        const { count } = await prisma.oauthAccessToken.deleteMany({ where: { refreshToken: grant.refreshToken } });
+        if (previous.userId) {
+          await getAuthService().recordUsedMcpRefreshToken({
+            refreshToken: grant.refreshToken,
+            userId: previous.userId,
+            clientId: previous.clientId,
+            expiresAt: previous.refreshTokenExpiresAt,
+          });
+        }
+        if (count === 0) {
+          if (previous.userId) await revokeMcpTokenFamily(previous.userId, previous.clientId);
+          else await prisma.oauthAccessToken.deleteMany({ where: { accessToken } });
+          throw new APIError("UNAUTHORIZED", {
+            error: "invalid_grant",
+            error_description: "the refresh token was already used; every token of this connection is revoked",
+          });
+        }
+      }
       if (env.APP_MODE === "demo") await prisma.oauthAccessToken.deleteMany({ where: demoGrantPruneWhere(new Date()) });
     }),
   },
@@ -581,6 +625,10 @@ export async function deleteApiKeysForIdentities(identityIds: string[]): Promise
 
 async function revokeOauthTokens(userId: string): Promise<void> {
   await prisma.oauthAccessToken.deleteMany({ where: { userId } });
+}
+
+async function revokeMcpTokenFamily(userId: string, clientId: string): Promise<void> {
+  await prisma.oauthAccessToken.deleteMany({ where: { userId, clientId } });
 }
 
 const ChangedPasswordResultSchema = z.object({ user: z.object({ id: z.string() }) });

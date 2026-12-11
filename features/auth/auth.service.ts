@@ -2,7 +2,10 @@ import type { EmailService } from "@/features/email/email.service";
 import type { Redirect } from "./auth-outcome";
 import type { McpCodeBinding } from "./mcp-authorization-code";
 
+import { createHash } from "node:crypto";
+
 import React from "react";
+import { z } from "zod";
 import { APIError } from "better-auth";
 import { API_KEY_ERROR_CODES } from "@better-auth/api-key";
 import { nanoid } from "nanoid";
@@ -124,6 +127,12 @@ type McpConsentValue = {
 
 const MCP_CODE_WORKSPACE_TTL_MS = 10 * 60 * 1000;
 const MCP_CONFIRMATION_TOKEN_IDENTIFIER = "mcp-directory-confirmation-used";
+
+const UsedMcpRefreshTokenSchema = z.object({ userId: z.string(), clientId: z.string() });
+
+function usedMcpRefreshTokenIdentifier(refreshToken: string): string {
+  return `mcp-refresh-used:${createHash("sha256").update(refreshToken).digest("hex")}`;
+}
 
 async function requestHeaders(): Promise<Headers> {
   return withClientAddressHeader(new Headers(await headers()));
@@ -338,6 +347,32 @@ export class AuthService {
     } catch (error) {
       return this.handleError(error);
     }
+  }
+
+  async recordUsedMcpRefreshToken(args: {
+    refreshToken: string;
+    userId: string;
+    clientId: string;
+    expiresAt: Date;
+  }): Promise<void> {
+    await prisma.authVerification.create({
+      data: {
+        id: crypto.randomUUID(),
+        identifier: usedMcpRefreshTokenIdentifier(args.refreshToken),
+        value: JSON.stringify({ userId: args.userId, clientId: args.clientId }),
+        expiresAt: args.expiresAt,
+      },
+    });
+  }
+
+  async findUsedMcpRefreshToken(refreshToken: string): Promise<{ userId: string; clientId: string } | null> {
+    const row = await prisma.authVerification.findFirst({
+      where: { identifier: usedMcpRefreshTokenIdentifier(refreshToken), expiresAt: { gt: new Date() } },
+      select: { value: true },
+    });
+    if (!row) return null;
+    const parsed = UsedMcpRefreshTokenSchema.safeParse(JSON.parse(row.value));
+    return parsed.success ? parsed.data : null;
   }
 
   async signInAttemptsExhausted(email: string, now = new Date()): Promise<boolean> {
