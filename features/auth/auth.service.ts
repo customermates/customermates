@@ -60,8 +60,11 @@ import {
 import {
   PASSWORD_RESET_LIMIT_WINDOW_MS,
   PASSWORD_RESET_REQUESTS_PER_HOUR,
+  SIGN_IN_FAILURES_PER_WINDOW,
+  SIGN_IN_FAILURE_WINDOW_MS,
   SIGN_IN_RATE_LIMITED_CODE,
   passwordResetRequestedIdentifier,
+  signInFailureIdentifier,
 } from "./sign-in-attempt-limit";
 import { withClientAddressHeader } from "@/core/network/client-address";
 import {
@@ -335,6 +338,33 @@ export class AuthService {
     } catch (error) {
       return this.handleError(error);
     }
+  }
+
+  async signInAttemptsExhausted(email: string, now = new Date()): Promise<boolean> {
+    const failures = await prisma.authVerification.count({
+      where: {
+        identifier: signInFailureIdentifier(email),
+        createdAt: { gt: new Date(now.getTime() - SIGN_IN_FAILURE_WINDOW_MS) },
+      },
+    });
+    return failures >= SIGN_IN_FAILURES_PER_WINDOW;
+  }
+
+  async recordSignInFailure(email: string, now = new Date()): Promise<void> {
+    const identifier = signInFailureIdentifier(email);
+    await prisma.authVerification.deleteMany({ where: { identifier, expiresAt: { lt: now } } });
+    await prisma.authVerification.create({
+      data: {
+        id: crypto.randomUUID(),
+        identifier,
+        value: "",
+        expiresAt: new Date(now.getTime() + SIGN_IN_FAILURE_WINDOW_MS),
+      },
+    });
+  }
+
+  async clearSignInFailures(email: string): Promise<void> {
+    await prisma.authVerification.deleteMany({ where: { identifier: signInFailureIdentifier(email) } });
   }
 
   async recordPasswordResetRequested(email: string, now = new Date()): Promise<boolean> {

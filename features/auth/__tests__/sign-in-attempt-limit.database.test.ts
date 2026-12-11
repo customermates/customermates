@@ -11,6 +11,11 @@ import {
   signInFailureIdentifier,
 } from "@/features/auth/sign-in-attempt-limit";
 
+vi.mock("@/core/di", async () => {
+  const { AuthService } = await import("../auth.service");
+  const service = new AuthService({} as never);
+  return { getAuthService: () => service };
+});
 vi.mock("next-intl/server", () => ({
   getLocale: () => Promise.resolve("en"),
   getTranslations: () => {

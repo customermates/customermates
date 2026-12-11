@@ -173844,6 +173844,8 @@
                         "disposableEmail",
                         "botDetected",
                         "magicLinkRateLimited",
+                        "signInRateLimited",
+                        "tooManyRequests",
                         "invalidEmail",
                         "invalidJsonBody",
                         "salesNavigatorRequiresLinkedin",

@@ -4130,7 +4130,7 @@ describe("routine browse-or-mutate batch safety", () => {
 
     it("leaves a routine run started inside the workspace and a chat turn unchanged", async () => {
       state.runTools = async ({ executeAndCompleteTool }) => {
-        await executeAndCompleteTool(...outward[0]!, "send-1");
+        await executeAndCompleteTool(...outward[0], "send-1");
         return finish();
       };
       await runAgentTurn({ ...payload, surface: "routine" });

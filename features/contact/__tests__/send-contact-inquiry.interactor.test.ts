@@ -27,7 +27,10 @@ function build(sent = true) {
       CONTACT_INQUIRY_LIMITS.perVisitor.capacity,
       CONTACT_INQUIRY_LIMITS.perVisitor.windowMs,
     ),
-    overall: new TokenBucketRateLimiter(CONTACT_INQUIRY_LIMITS.overall.capacity, CONTACT_INQUIRY_LIMITS.overall.windowMs),
+    overall: new TokenBucketRateLimiter(
+      CONTACT_INQUIRY_LIMITS.overall.capacity,
+      CONTACT_INQUIRY_LIMITS.overall.windowMs,
+    ),
   });
   return { interactor, send };
 }

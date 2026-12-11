@@ -42,7 +42,6 @@ import {
   failureCodeOf,
   signInEmailFromBody,
 } from "@/features/auth/sign-in-attempt-limit";
-import { clearSignInFailures, recordSignInFailure, signInAttemptsExhausted } from "@/features/auth/sign-in-attempts";
 import { CLIENT_ADDRESS_HEADER } from "@/core/network/client-address";
 import {
   EMAIL_CODE_ALLOWED_ATTEMPTS,
@@ -165,7 +164,9 @@ export const auth = betterAuth({
 
       if (ctx.path === SIGN_IN_EMAIL_PATH) {
         const email = signInEmailFromBody(ctx.body);
-        if (email && (await signInAttemptsExhausted(email))) {
+        if (!email) return;
+        const { getAuthService } = await import("@/core/di");
+        if (await getAuthService().signInAttemptsExhausted(email)) {
           throw new APIError("TOO_MANY_REQUESTS", {
             code: SIGN_IN_RATE_LIMITED_CODE,
             message: "Too many failed sign-in attempts for this email",
@@ -223,8 +224,9 @@ export const auth = betterAuth({
         const email = signInEmailFromBody(ctx.body);
         if (!email) return;
         const failure = failureCodeOf(ctx.context.returned);
-        if (failure === SIGN_IN_FAILED_CODE) await recordSignInFailure(email);
-        else if (failure === null) await clearSignInFailures(email);
+        const { getAuthService } = await import("@/core/di");
+        if (failure === SIGN_IN_FAILED_CODE) await getAuthService().recordSignInFailure(email);
+        else if (failure === null) await getAuthService().clearSignInFailures(email);
         return;
       }
 

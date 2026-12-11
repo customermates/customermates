@@ -235,9 +235,7 @@ describeDatabase("Calculation preview", { timeout: 240_000 }, () => {
     const { calculationPreviewTypeIds } = await import("../preview-calculation.interactor");
     const model = await runWithTenant(actors.admin, () => repo.getModel());
 
-    const direct = calculationPreviewTypeIds(model, id("deal"), [
-      { kind: "field", fieldId: id("deal.weightedValue") },
-    ]);
+    const direct = calculationPreviewTypeIds(model, id("deal"), [{ kind: "field", fieldId: id("deal.weightedValue") }]);
 
     expect(direct.has(id("deal"))).toBe(true);
     expect(direct.has(id("lineItem"))).toBe(true);

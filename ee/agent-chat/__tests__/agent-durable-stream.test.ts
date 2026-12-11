@@ -309,7 +309,7 @@ describe("agent durable stream reader", () => {
     const text = "Open [the list](https://example.com/list) and ask 0b9f2c4e-6a1d-4e7b-9c3f-5d8a7e6b4c21 again.";
     const streamed = read([
       { type: "text-start" },
-      ...text.match(/.{1,7}/gsu)!.map((piece) => ({ type: "text-delta", text: piece })),
+      ...(text.match(/.{1,7}/gsu) ?? []).map((piece) => ({ type: "text-delta", text: piece })),
       { type: "text-end" },
     ])
       .filter((event) => event.type === "delta")

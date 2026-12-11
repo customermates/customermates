@@ -43,13 +43,8 @@ export function productionSecretRefusal(config: {
   cronSecret: string | undefined;
 }): string | null {
   const auth = secretWeakness(config.authSecret, config.appMode);
-  if (auth) {
-    return refusal(
-      "BETTER_AUTH_SECRET",
-      auth,
-      "Changing it signs every user out and invalidates the links it signed.",
-    );
-  }
+  if (auth)
+    return refusal("BETTER_AUTH_SECRET", auth, "Changing it signs every user out and invalidates the links it signed.");
 
   if (!config.cronSecret?.trim()) return null;
   const cron = secretWeakness(config.cronSecret, config.appMode);

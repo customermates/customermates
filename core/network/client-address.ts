@@ -16,8 +16,11 @@ function forwardedAddresses(headers: HeaderSource): string[] {
 
 export function clientAddress(headers: HeaderSource): string | null {
   const forwarded = forwardedAddresses(headers);
-  if (env.VERCEL_ENV)
-    return headers.get("x-vercel-forwarded-for")?.trim() || headers.get("x-real-ip")?.trim() || forwarded.at(-1) || null;
+  if (env.VERCEL_ENV) {
+    return (
+      headers.get("x-vercel-forwarded-for")?.trim() || headers.get("x-real-ip")?.trim() || forwarded.at(-1) || null
+    );
+  }
 
   const hops = env.TRUSTED_PROXY_HOPS;
   if (hops === 0) return null;

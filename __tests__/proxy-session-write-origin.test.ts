@@ -78,7 +78,7 @@ describe("writes authenticated by the session cookie", () => {
     expect(passed(await send("/api/v1/files/1", "PATCH", own))).toBe(true);
   });
 
-  it.each([{ "x-api-key": "key" }, { authorization: "Bearer token" }, {}])(
+  it.each<Record<string, string>>([{ "x-api-key": "key" }, { authorization: "Bearer token" }, {}])(
     "leaves a request that carries %o instead of only the cookie untouched",
     async (credential) => {
       const response = await send("/api/v1/roles/save", "POST", {
