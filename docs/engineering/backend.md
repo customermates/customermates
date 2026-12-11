@@ -26,8 +26,8 @@ No-tenant system example: `features/contact/send-contact-inquiry.interactor.ts`.
 | `@OperatorReadInteractor` | Operator reads that an operator API key may also call |
 | `@AllowInDemoMode` | Marks an interactor as callable in demo mode; without it `@TenantInteractor` and `@SystemInteractor` refuse the call there. On reads, never on writes |
 | `@Validate` | Async Zod parse plus async `superRefine`; required for untrusted MCP, REST and public input |
-| `@ValidateOutput` | Parses the returned data with the DTO schema and strips unknown keys; a mismatch throws |
-| `@Enforce` | Sync parse for trusted internal calls only; throws `ZodError`, also when the schema has an async refinement |
+| `@ValidateOutput` | Parses the returned data with the DTO schema; a mismatch throws |
+| `@Enforce` | Sync parse for trusted internal calls only; throws on invalid input and cannot run a schema with an async refinement |
 | `@Transaction` | Runs the method in the request transaction (joins an open one), takes the per-workspace advisory lock and rolls back on a failure result |
 | `@Write` | Mutation sequence: parse, optional existence precheck, transaction, optional output parse |
 | `@BypassTenantGuard` | Runs one repository method without tenant context; only on methods whose name carries `Unscoped` |
