@@ -10,6 +10,7 @@ import {
   resolveOptionalHttpUrl,
   resolvePostalCodeDataUrl,
   resolveStrictBoolean,
+  resolveTrustedProxyHops,
 } from "@/core/config/environment";
 
 const BASE_URL = resolveBaseUrl(process.env);
@@ -95,6 +96,8 @@ export const env = {
   UNIPILE_API_KEY: process.env.UNIPILE_API_KEY,
   UNIPILE_WEBHOOK_SECRET: process.env.UNIPILE_WEBHOOK_SECRET,
   UNIPILE_HOSTED_AUTH_DOMAIN: process.env.UNIPILE_HOSTED_AUTH_DOMAIN,
+
+  TRUSTED_PROXY_HOPS: resolveTrustedProxyHops(process.env.TRUSTED_PROXY_HOPS),
 
   FILE_STORAGE_DRIVER: resolveFileStorageDriver(process.env.FILE_STORAGE_DRIVER),
   FILE_MAX_UPLOAD_BYTES: resolveFileMaxUploadBytes(process.env.FILE_MAX_UPLOAD_BYTES),

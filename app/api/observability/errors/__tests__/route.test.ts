@@ -32,7 +32,7 @@ function request(body: unknown = report, origin = "https://preview.example.com")
     headers: {
       origin,
       "content-type": "application/json",
-      "x-real-ip": String(++requests),
+      "x-forwarded-for": String(++requests),
     },
     body: JSON.stringify(body),
   });
@@ -75,7 +75,7 @@ describe("browser error intake", () => {
         host: "preview.example.com",
         origin: "https://preview.example.com",
         "content-type": "application/json",
-        "x-real-ip": String(++requests),
+        "x-forwarded-for": String(++requests),
       },
       body: JSON.stringify(report),
     });

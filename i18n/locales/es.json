@@ -2125,6 +2125,7 @@
       "salesNavigatorRequiresLinkedin": "Sales Navigator requiere una cuenta de LinkedIn conectada, pero esta cuenta es {provider}.",
       "sendEmailTargetRequired": "Selecciona una conversación o una cuenta desde la que enviar.",
       "serviceBusy": "El espacio de trabajo está ocupado con otro cambio, como una importación. Inténtalo de nuevo en un momento.",
+      "signInRateLimited": "Demasiados intentos fallidos de inicio de sesión para este correo. Espera 15 minutos o inicia sesión de otra forma.",
       "socialActionRequiresSocialAccount": "Esta acción requiere una cuenta de LinkedIn o Instagram conectada, pero esta cuenta es {provider}.",
       "socialCompanyPageNotManaged": "La cuenta de LinkedIn conectada no administra esta página de empresa.",
       "socialPostsRequireSocialAccount": "Las publicaciones sociales requieren una cuenta de LinkedIn o Instagram conectada, pero esta cuenta es {provider}.",

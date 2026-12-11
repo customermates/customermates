@@ -2125,6 +2125,7 @@
       "salesNavigatorRequiresLinkedin": "Sales Navigator requires a connected LinkedIn account, but this account is {provider}.",
       "sendEmailTargetRequired": "Select a thread or an account to send from.",
       "serviceBusy": "The workspace is busy with another change, such as an import. Try again in a moment.",
+      "signInRateLimited": "Too many failed sign-in attempts for this email. Wait 15 minutes or sign in another way.",
       "socialActionRequiresSocialAccount": "This action requires a LinkedIn or Instagram connected account, but this account is {provider}.",
       "socialCompanyPageNotManaged": "The connected LinkedIn account does not administer this company page.",
       "socialPostsRequireSocialAccount": "Social posts require a LinkedIn or Instagram connected account, but this account is {provider}.",

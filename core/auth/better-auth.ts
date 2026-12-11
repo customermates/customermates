@@ -36,6 +36,15 @@ import { refusesDisposableEmail } from "@/features/auth/disposable-email";
 import { demoGrantPruneWhere } from "@/features/connected-apps/demo-connected-apps";
 import { DISPOSABLE_EMAIL_CODE, MAGIC_LINK_RATE_LIMITED_CODE } from "@/features/auth/magic-link-limit";
 import {
+  SIGN_IN_EMAIL_PATH,
+  SIGN_IN_FAILED_CODE,
+  SIGN_IN_RATE_LIMITED_CODE,
+  failureCodeOf,
+  signInEmailFromBody,
+} from "@/features/auth/sign-in-attempt-limit";
+import { clearSignInFailures, recordSignInFailure, signInAttemptsExhausted } from "@/features/auth/sign-in-attempts";
+import { CLIENT_ADDRESS_HEADER } from "@/core/network/client-address";
+import {
   EMAIL_CODE_ALLOWED_ATTEMPTS,
   EMAIL_CODE_EXPIRES_IN_SECONDS,
   EMAIL_CODE_LENGTH,
@@ -130,6 +139,7 @@ export const auth = betterAuth({
   advanced: {
     cookiePrefix: "app",
     useSecureCookies: baseUrlProtocol === "https",
+    ipAddress: { ipAddressHeaders: [CLIENT_ADDRESS_HEADER] },
   },
 
   disabledPaths: [MCP_LIBRARY_CONSENT_PATH, MAGIC_LINK_REQUEST_PATH, ...EMAIL_CODE_HTTP_PATHS],
@@ -152,6 +162,17 @@ export const auth = betterAuth({
       }
 
       if (ctx.path === CHANGE_PASSWORD_PATH) return { context: { body: { ...ctx.body, revokeOtherSessions: true } } };
+
+      if (ctx.path === SIGN_IN_EMAIL_PATH) {
+        const email = signInEmailFromBody(ctx.body);
+        if (email && (await signInAttemptsExhausted(email))) {
+          throw new APIError("TOO_MANY_REQUESTS", {
+            code: SIGN_IN_RATE_LIMITED_CODE,
+            message: "Too many failed sign-in attempts for this email",
+          });
+        }
+        return;
+      }
 
       const apiKeyAction = apiKeyRouteAction(ctx.path);
       if (apiKeyAction) {
@@ -195,6 +216,15 @@ export const auth = betterAuth({
       if (ctx.path === CHANGE_PASSWORD_PATH) {
         const userId = changedPasswordUserId(ctx.context.returned);
         if (userId) await revokeOauthTokens(userId);
+        return;
+      }
+
+      if (ctx.path === SIGN_IN_EMAIL_PATH) {
+        const email = signInEmailFromBody(ctx.body);
+        if (!email) return;
+        const failure = failureCodeOf(ctx.context.returned);
+        if (failure === SIGN_IN_FAILED_CODE) await recordSignInFailure(email);
+        else if (failure === null) await clearSignInFailures(email);
         return;
       }
 

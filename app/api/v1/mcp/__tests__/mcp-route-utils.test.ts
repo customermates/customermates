@@ -728,7 +728,7 @@ describe("anonymous MCP discovery", () => {
           headers: {
             "content-type": "application/json",
             accept: "application/json, text/event-stream",
-            "x-real-ip": address,
+            "x-forwarded-for": address,
             ...credential,
           },
           body: JSON.stringify(requestBody("ping", 1)),

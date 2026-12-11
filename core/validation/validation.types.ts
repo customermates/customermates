@@ -99,6 +99,7 @@ export enum CustomErrorCode {
   disposableEmail = "disposableEmail",
   botDetected = "botDetected",
   magicLinkRateLimited = "magicLinkRateLimited",
+  signInRateLimited = "signInRateLimited",
   invalidEmail = "invalidEmail",
   invalidJsonBody = "invalidJsonBody",
   salesNavigatorRequiresLinkedin = "salesNavigatorRequiresLinkedin",

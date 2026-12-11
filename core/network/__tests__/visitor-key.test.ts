@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mockEnv = vi.hoisted(() => ({ VERCEL_ENV: undefined as "production" | "preview" | "development" | undefined }));
+const mockEnv = vi.hoisted(() => ({
+  VERCEL_ENV: undefined as "production" | "preview" | "development" | undefined,
+  TRUSTED_PROXY_HOPS: 1,
+}));
 
 vi.mock("@/env", () => ({ env: mockEnv }));
 
@@ -10,11 +13,12 @@ const request = (headers: Record<string, string>) => ({ headers: new Headers(hea
 
 beforeEach(() => {
   mockEnv.VERCEL_ENV = undefined;
+  mockEnv.TRUSTED_PROXY_HOPS = 1;
 });
 
 describe("visitorKey", () => {
   it("hashes the client address and never returns it in clear", async () => {
-    const key = await visitorKey(request({ "x-real-ip": "203.0.113.9" }));
+    const key = await visitorKey(request({ "x-forwarded-for": "203.0.113.9" }));
 
     expect(key).toMatch(/^[0-9a-f]{32}$/u);
     expect(key).not.toContain("203");
@@ -23,7 +27,15 @@ describe("visitorKey", () => {
   it("takes the last forwarded address, which the proxy added, not the first one the client may have set", async () => {
     const forwarded = await visitorKey(request({ "x-forwarded-for": "198.51.100.1, 203.0.113.9" }));
 
-    expect(forwarded).toBe(await visitorKey(request({ "x-real-ip": "203.0.113.9" })));
+    expect(forwarded).toBe(await visitorKey(request({ "x-forwarded-for": "203.0.113.9" })));
+  });
+
+  it("gives a client that sends a different X-Real-IP with every request the same key", async () => {
+    const spoofed = (address: string) =>
+      visitorKey(request({ "x-real-ip": address, "x-forwarded-for": "203.0.113.9" }));
+
+    expect(await spoofed("198.51.100.1")).toBe(await spoofed("198.51.100.2"));
+    expect(await spoofed("198.51.100.1")).toBe(await visitorKey(request({ "x-forwarded-for": "203.0.113.9" })));
   });
 
   it("prefers the platform header over the others on the platform that sets it", async () => {
@@ -41,11 +53,14 @@ describe("visitorKey", () => {
       visitorKey(request({ "x-vercel-forwarded-for": address, "x-forwarded-for": "203.0.113.9" }));
 
     expect(await spoofed("198.51.100.1")).toBe(await spoofed("198.51.100.2"));
-    expect(await spoofed("198.51.100.1")).toBe(await visitorKey(request({ "x-real-ip": "203.0.113.9" })));
-    expect(await visitorKey(request({ "x-vercel-forwarded-for": "198.51.100.1" }))).toBeNull();
+    expect(await spoofed("198.51.100.1")).toBe(await visitorKey(request({ "x-forwarded-for": "203.0.113.9" })));
   });
 
-  it("is null when no address is known", async () => {
-    expect(await visitorKey(request({}))).toBeNull();
+  it("puts every visitor without a known address into one shared key, so the limit never disappears", async () => {
+    const unknown = await visitorKey(request({}));
+
+    expect(unknown).toMatch(/^[0-9a-f]{32}$/u);
+    expect(await visitorKey(request({ "x-real-ip": "198.51.100.7" }))).toBe(unknown);
+    expect(await visitorKey(request({ "x-vercel-forwarded-for": "198.51.100.1" }))).toBe(unknown);
   });
 });

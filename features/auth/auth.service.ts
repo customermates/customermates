@@ -58,6 +58,13 @@ import {
   magicLinkIssuedIdentifier,
 } from "./magic-link-limit";
 import {
+  PASSWORD_RESET_LIMIT_WINDOW_MS,
+  PASSWORD_RESET_REQUESTS_PER_HOUR,
+  SIGN_IN_RATE_LIMITED_CODE,
+  passwordResetRequestedIdentifier,
+} from "./sign-in-attempt-limit";
+import { withClientAddressHeader } from "@/core/network/client-address";
+import {
   EMAIL_CODE_EXPIRES_IN_MINUTES,
   EMAIL_CODE_LIMIT_WINDOW_MS,
   EMAIL_CODE_SENDS_PER_HOUR,
@@ -114,6 +121,10 @@ type McpConsentValue = {
 
 const MCP_CODE_WORKSPACE_TTL_MS = 10 * 60 * 1000;
 const MCP_CONFIRMATION_TOKEN_IDENTIFIER = "mcp-directory-confirmation-used";
+
+async function requestHeaders(): Promise<Headers> {
+  return withClientAddressHeader(new Headers(await headers()));
+}
 
 export class AuthService {
   constructor(private emailService: EmailService) {}
@@ -290,7 +301,7 @@ export class AuthService {
   }): Promise<AuthResult | Redirect> {
     try {
       const res = await auth.api.signInEmail({
-        headers: await headers(),
+        headers: await requestHeaders(),
         body: {
           email: args.email,
           password: args.password,
@@ -316,7 +327,7 @@ export class AuthService {
   }): Promise<AuthResult> {
     try {
       const res = await auth.api.signUpEmail({
-        headers: await headers(),
+        headers: await requestHeaders(),
         body: args,
       });
 
@@ -326,9 +337,27 @@ export class AuthService {
     }
   }
 
+  async recordPasswordResetRequested(email: string, now = new Date()): Promise<boolean> {
+    const identifier = passwordResetRequestedIdentifier(email);
+    await prisma.authVerification.create({
+      data: {
+        id: crypto.randomUUID(),
+        identifier,
+        value: "",
+        expiresAt: new Date(now.getTime() + PASSWORD_RESET_LIMIT_WINDOW_MS),
+      },
+    });
+    const requested = await prisma.authVerification.count({
+      where: { identifier, createdAt: { gt: new Date(now.getTime() - PASSWORD_RESET_LIMIT_WINDOW_MS) } },
+    });
+    return requested <= PASSWORD_RESET_REQUESTS_PER_HOUR;
+  }
+
   async requestPasswordReset(email: string, redirectTo = "/auth/reset-password"): Promise<void> {
+    if (!(await this.recordPasswordResetRequested(email))) return;
+
     await auth.api.requestPasswordReset({
-      headers: await headers(),
+      headers: await requestHeaders(),
       body: { email, redirectTo },
     });
   }
@@ -340,7 +369,7 @@ export class AuthService {
   }): Promise<{ ok: true } | { ok: false; error: MagicLinkRefusal }> {
     try {
       await auth.api.signInMagicLink({
-        headers: await headers(),
+        headers: await requestHeaders(),
         body: {
           email: args.email,
           name: args.email,
@@ -398,7 +427,7 @@ export class AuthService {
   }
 
   async resetPassword(args: { newPassword: string; token: string }): Promise<void> {
-    await auth.api.resetPassword({ headers: await headers(), body: args });
+    await auth.api.resetPassword({ headers: await requestHeaders(), body: args });
   }
 
   async sendVerificationCode(email: string): Promise<"sent" | "rateLimited"> {
@@ -426,7 +455,7 @@ export class AuthService {
 
   async verifyEmailCode(email: string, code: string): Promise<VerifyEmailCodeResult> {
     try {
-      await auth.api.verifyEmailOTP({ headers: await headers(), body: { email, otp: code } });
+      await auth.api.verifyEmailOTP({ headers: await requestHeaders(), body: { email, otp: code } });
       return { ok: true };
     } catch (error) {
       const failure = error instanceof APIError ? EMAIL_CODE_FAILURES[String(error.body?.code)] : undefined;
@@ -549,7 +578,7 @@ export class AuthService {
 
   async signOut(): Promise<void> {
     try {
-      await auth.api.signOut({ headers: await headers() });
+      await auth.api.signOut({ headers: await requestHeaders() });
     } finally {
       (await cookies()).delete(SESSION_HINT_COOKIE_NAME);
     }
@@ -610,14 +639,14 @@ export class AuthService {
 
     await auth.api.deleteApiKey({
       body: { keyId },
-      headers: await headers(),
+      headers: await requestHeaders(),
     });
     return true;
   }
 
   async listApiKeys(companyId: string) {
     const result = await auth.api.listApiKeys({
-      headers: await headers(),
+      headers: await requestHeaders(),
     });
     const ids = result.apiKeys.map((key) => key.id);
     const bound = ids.length
@@ -757,6 +786,7 @@ export class AuthService {
       PASSWORD_TOO_LONG: CustomErrorCode.passwordInvalid,
       USER_NOT_FOUND: CustomErrorCode.invalidCredentials,
       USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: CustomErrorCode.emailAlreadyExists,
+      [SIGN_IN_RATE_LIMITED_CODE]: CustomErrorCode.signInRateLimited,
       GENERIC: CustomErrorCode.generic,
     };
 

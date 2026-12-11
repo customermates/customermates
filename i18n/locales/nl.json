@@ -2125,6 +2125,7 @@
       "salesNavigatorRequiresLinkedin": "Sales Navigator vereist een verbonden LinkedIn-account, maar dit account is {provider}.",
       "sendEmailTargetRequired": "Selecteer een gesprek of een account om vanuit te verzenden.",
       "serviceBusy": "De werkruimte is bezig met een andere wijziging, zoals een import. Probeer het zo meteen opnieuw.",
+      "signInRateLimited": "Te veel mislukte inlogpogingen voor dit e-mailadres. Wacht 15 minuten of log op een andere manier in.",
       "socialActionRequiresSocialAccount": "Deze actie vereist een verbonden LinkedIn- of Instagram-account, maar dit account is {provider}.",
       "socialCompanyPageNotManaged": "Het verbonden LinkedIn-account beheert deze bedrijfspagina niet.",
       "socialPostsRequireSocialAccount": "Socialmediaberichten vereisen een verbonden LinkedIn- of Instagram-account, maar dit account is {provider}.",

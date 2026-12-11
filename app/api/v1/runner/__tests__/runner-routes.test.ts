@@ -74,7 +74,7 @@ beforeEach(() => {
 
 describe("runner REST routes", () => {
   it("admits the runner with the bearer header, a visitor key and the declared body size", async () => {
-    const headers = { "x-real-ip": "203.0.113.9", "content-length": "14" };
+    const headers = { "x-forwarded-for": "203.0.113.9", "content-length": "14" };
     const response = await postHeartbeat(post("heartbeat", { clients: [] }, headers));
 
     expect(response.status).toBe(200);
