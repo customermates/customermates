@@ -1,17 +1,21 @@
 #!/bin/bash
 
-set -e  # Exit on error
+set -euo pipefail
 
-# Check if company ID is provided as argument
 if [[ $# -ne 1 ]]; then
-  echo "❌ Error: Company ID is required."
+  echo "Error: Company ID is required."
   echo "Usage: $0 <company_id>"
   echo "Example: $0 b7de4dd8-5848-4347-84bc-f613a56f1f8f"
   exit 1
 fi
 
 COMPANY_ID="$1"
-echo "🎯 Cleaning local database to keep only data for company: $COMPANY_ID"
+if [[ ! "$COMPANY_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+  echo "Error: Company ID must be a UUID."
+  exit 1
+fi
+
+npx --no-install tsx scripts/assert-local-database-url.ts
 
 if [[ -f .env ]]; then
   export $(grep -v '^#' .env | xargs)
@@ -20,7 +24,7 @@ else
   exit 1
 fi
 
-if [[ -z "$DATABASE_URL" ]]; then
+if [[ -z "${DATABASE_URL:-}" ]]; then
   echo "Error: DATABASE_URL is not set."
   exit 1
 fi
@@ -30,32 +34,17 @@ if ! command -v psql &> /dev/null; then
   exit 1
 fi
 
-echo "🧹 Cleaning local database..."
+echo "Cleaning the local database to keep only company $COMPANY_ID"
 
-# Get all tables that have a companyId column
-echo "🔍 Discovering tables with companyId column..."
 TABLES_WITH_COMPANY_ID=$(psql "$DATABASE_URL" -t -c "
-  SELECT table_name 
-  FROM information_schema.columns 
-  WHERE column_name = 'companyId' 
+  SELECT table_name
+  FROM information_schema.columns
+  WHERE column_name = 'companyId'
     AND table_schema = 'public'
   ORDER BY table_name;
 " | tr -d ' ')
 
-echo "📋 Found tables with companyId:"
-echo "$TABLES_WITH_COMPANY_ID" | while read -r table; do
-  if [[ -n "$table" ]]; then
-    echo "  - $table"
-  fi
-done
-
-# Disable foreign key constraints using a more effective method
-echo "🔓 Disabling foreign key constraints for force delete..."
-psql "$DATABASE_URL" -c "SET session_replication_role = 'replica';"
-
-# Also disable triggers on all tables to be extra safe
-echo "🔓 Disabling triggers on all tables..."
-psql "$DATABASE_URL" -c "
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
   DO \$\$
   DECLARE
     r RECORD;
@@ -66,25 +55,16 @@ psql "$DATABASE_URL" -c "
   END \$\$;
 "
 
-# Force delete from all tables with companyId (ignoring constraints)
-echo "🗑️  Force deleting data from tables with companyId..."
-echo "$TABLES_WITH_COMPANY_ID" | while read -r table; do
+while read -r table; do
   if [[ -n "$table" ]]; then
-    echo "  Force deleting from $table..."
-    psql "$DATABASE_URL" -c "DELETE FROM \"$table\" WHERE \"companyId\" != '$COMPANY_ID';" || true
+    echo "  Deleting from $table"
+    psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "DELETE FROM \"$table\" WHERE \"companyId\" != '$COMPANY_ID';"
   fi
-done
+done <<< "$TABLES_WITH_COMPANY_ID"
 
-# Delete other companies (this should work now since all related data is gone)
-echo "🗑️  Deleting other companies..."
-psql "$DATABASE_URL" -c "DELETE FROM \"Company\" WHERE \"id\" != '$COMPANY_ID';"
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "DELETE FROM \"Company\" WHERE \"id\" != '$COMPANY_ID';"
 
-# Re-enable triggers and constraints
-echo "🔒 Re-enabling foreign key constraints and triggers..."
-psql "$DATABASE_URL" -c "SET session_replication_role = 'origin';"
-
-# Re-enable triggers on all tables
-psql "$DATABASE_URL" -c "
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
   DO \$\$
   DECLARE
     r RECORD;
@@ -95,10 +75,4 @@ psql "$DATABASE_URL" -c "
   END \$\$;
 "
 
-echo "🔑 Updating all users' oAuthProvider to 'oauth-mock-provider'..."
-psql "$DATABASE_URL" -c "UPDATE \"User\" SET \"oAuthProvider\" = 'oauth-mock-provider';"
-
-echo ""
-echo "✅ Database cleaned successfully!"
-echo "🎯 Contains only data for company: $COMPANY_ID"
-echo "🚀 Database is ready for use!"
+echo "Done. The database contains only company $COMPANY_ID."

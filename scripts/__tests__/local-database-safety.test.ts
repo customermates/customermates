@@ -130,6 +130,20 @@ describe("local database safety", () => {
     ]);
   });
 
+  it("places the same preflight before every delete of the workspace clean-up script and validates its argument", () => {
+    const cleanScript = readFileSync(new URL("../../ee/scripts/clean-local-db.sh", import.meta.url), "utf8");
+    const preflight = cleanScript.indexOf("tsx scripts/assert-local-database-url.ts");
+    const argumentCheck = cleanScript.indexOf("Company ID must be a UUID");
+    const firstStatement = cleanScript.indexOf('psql "$DATABASE_URL"');
+
+    expect(cleanScript).toContain("set -euo pipefail");
+    expect(argumentCheck).toBeGreaterThan(-1);
+    expect(preflight).toBeGreaterThan(argumentCheck);
+    expect(preflight).toBeLessThan(firstStatement);
+    expect(cleanScript).not.toContain("|| true");
+    expect(cleanScript).not.toContain("oAuthProvider");
+  });
+
 describe("operator seed access", () => {
   it("never grants operator access on any Vercel environment, preview included", () => {
     expect(shouldIncludeOperatorSeedAccess({ VERCEL: "1", VERCEL_ENV: "preview" })).toBe(false);
