@@ -17,6 +17,7 @@ import { isStepCount, jsonSchema } from "ai";
 
 import { AgentTurnTranscript } from "@/ee/agent-chat/agent-turn-transcript";
 import { approvalWindowMsForSurface, isUnattendedSurface } from "@/ee/agent-chat/agent-surface-policy";
+import { AGENT_JOB_UNTRUSTED_REFUSAL, isAgentJobOutwardCall } from "@/features/agent-jobs/agent-job-tool-policy";
 import { isAgentTurnTerminalError, type AgentTurnStopReason } from "@/ee/agent-chat/agent-turn-request";
 import {
   agentApprovalHookToken,
@@ -1293,6 +1294,12 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
         }
         executionInput = { url: homepage.url };
       }
+      if (
+        isUnattendedSurface(surface) &&
+        payload.untrustedOrigin === true &&
+        isAgentJobOutwardCall(shell.name, prepared.input)
+      )
+        return { ok: false, result: AGENT_JOB_UNTRUSTED_REFUSAL };
       if (
         isUnattendedSurface(surface) &&
         !readOnly &&
