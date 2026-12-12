@@ -1,6 +1,6 @@
 ---
-title: "CRM-Datenbank: Aufbau, Datenmodell und Pflege"
-description: "Was eine CRM-Datenbank ist, wie HubSpot, Salesforce und Pipedrive ihr Datenmodell ordnen und wie Sie Ihre eigene aufbauen, sauber halten und exportieren."
+title: "CRM-Datenbank: Kundendaten verwalten und sauber halten"
+description: "Kundendaten verwalten in einer CRM-Datenbank: Datenmodell, Aufbau, Import, eine feste Pflegeroutine und Export, mit HubSpot, Salesforce und Pipedrive."
 
 relatedHrefs:
   - /features/contact-management
@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Zurück zum Blog
   by: von Benjamin Wagner
   date: 2026-01-12
-  updated: 2026-11-11
+  updated: 2026-12-12
   tags:
     - CRM-Datenbank
     - Kundendaten
@@ -29,7 +29,7 @@ blogPost:
 
 Eine CRM-Datenbank ist der strukturierte Datenbestand hinter einem CRM (Customer Relationship Management, auf Deutsch Kundenbeziehungsmanagement): ein Datensatz pro Person, einer pro Unternehmen, einer pro Deal, dazu die Verknüpfungen dazwischen und die Historie. Gerade die Verknüpfungen unterscheiden sie von einer Adressliste. Sie öffnen ein Unternehmen und sehen seine Ansprechpartner, die offenen Deals und das letzte Gespräch. Sie öffnen einen Deal und sehen, wer beteiligt ist und was angeboten wurde.
 
-Von Grund auf programmieren müssen Sie so eine Datenbank fast nie. Sie wählen ein CRM, legen fest, welche Datensatztypen und Felder Sie brauchen, bereinigen Ihre vorhandenen Daten und importieren sie in der richtigen Reihenfolge. Dieser Leitfaden behandelt genau diese Planung, zeigt das Datenmodell von vier CRM-Systemen, erklärt, wie Customermates dieselben Listen anlegt, und endet mit einem durchgespielten Beispiel und dem Weg, die Daten wieder herauszubekommen. Customermates veröffentlicht diesen Leitfaden; die Angaben zu anderen Anbietern stammen aus deren eigener Dokumentation, verlinkt am Ende.
+Von Grund auf programmieren müssen Sie so eine Datenbank fast nie. Sie wählen ein CRM, legen fest, welche Datensatztypen und Felder Sie brauchen, bereinigen Ihre vorhandenen Daten und importieren sie in der richtigen Reihenfolge. Danach entscheidet die Pflege: Wer Kundendaten verwalten will, braucht eine feste Zuständigkeit und eine kurze Routine, sonst veraltet der Bestand. Dieser Leitfaden behandelt Planung und Pflege, zeigt das Datenmodell von vier CRM-Systemen, erklärt, wie Customermates dieselben Listen anlegt, und endet mit einem durchgespielten Beispiel und dem Weg, die Daten wieder herauszubekommen. Customermates veröffentlicht diesen Leitfaden; die Angaben zu anderen Anbietern stammen aus deren eigener Dokumentation, verlinkt am Ende.
 
 <ArticleSummary title="Auf einen Blick">
   <SummaryItem label="Was sie ist">Verknüpfte Datensätze zu Personen, Unternehmen, Deals und Aufgaben, mit typisierten Feldern und einer Aktivitätshistorie. Eine Tabelle enthält Zeilen, eine CRM-Datenbank enthält Beziehungen.</SummaryItem>
@@ -171,7 +171,7 @@ Auf den letzten Satz kommt es an. Mate kann Nachrichten senden, wenn eine Anweis
 
 Eine Datenbank zahlt sich aus, wenn jeder Datensatz einen nächsten Schritt hat. In Pro liegen die Verläufe am Kundendatensatz, Mate oder Ihr eigener KI-Client entwirft die Antwort und den nächsten Schritt, und Sie prüfen, bearbeiten und senden. Um das an Ihren eigenen Datensätzen auszuprobieren, [testen Sie [[commercial.trial.days]] Tage kostenlos](/auth/signup?job=followup).
 
-## CRM-Daten bereinigen und pflegen: So bleibt die Datenbank sauber
+## Kundendaten verwalten: So bleibt die CRM-Datenbank sauber
 
 Kontaktdaten veralten, weil Menschen die Stelle wechseln und Firmen fusionieren. Eine kurze, feste Routine zur CRM-Datenpflege mit klarer Zuständigkeit bringt mehr als ein jährliches Aufräumprojekt.
 
@@ -215,6 +215,10 @@ Für Customermates Cloud ist der [Auftragsverarbeitungsvertrag](/dpa) öffentlic
 <Faq>
 <FaqItem question="Was ist eine CRM-Datenbank?">
 Der Datenbestand hinter einem CRM: Datensätze zu Personen, Unternehmen, Deals und Aufgaben, miteinander verknüpft, mit typisierten Feldern und einer Historie aus Änderungen und Gesprächen. Erst Verknüpfungen und Historie machen daraus mehr als eine Adressliste.
+</FaqItem>
+
+<FaqItem question="Wie kann ich Kundendaten effizient verwalten?">
+Mit drei Regeln. Ein Datensatz pro Person und pro Unternehmen, verknüpft statt kopiert, mit einem eindeutigen Merkmal pro Person wie der E-Mail-Adresse, damit keine Dubletten entstehen. Auswahlfelder statt Freitext für alles, wonach Sie filtern, etwa Segment oder Quelle. Und eine Person, die für die Datenpflege zuständig ist, mit einer festen Routine: wöchentlich neue Personen ohne Unternehmen und Deals ohne Phase prüfen, monatlich die Datensätze, die seit 90 Tagen niemand geändert hat. Vor jeder größeren Änderung exportieren Sie jede Liste als Excel oder JSON.
 </FaqItem>
 
 <FaqItem question="Welche Daten speichert eine CRM-Datenbank?">
