@@ -35,7 +35,7 @@ import {
 import { RecordQueryBaseSchema } from "@/features/records/record-query-base.schema";
 import { RecordMeasureSchema, RecordMeasureResultSchema } from "@/features/records/record-measure.schema";
 import { RecordOperationInputSchema, RecordOperationStatusSchema } from "@/features/records/record-operation.schema";
-import { mcpValidationFailure, recordToonResult, runInteractor, toonResult } from "./utils";
+import { mcpMessageFailure, mcpValidationFailure, recordToonResult, runInteractor, toonResult } from "./utils";
 import {
   MarkedRecordOutputSchema,
   MarkedRecordQueryOutputSchema,
@@ -69,6 +69,27 @@ const write = {
   openWorldHint: false,
 };
 const destructive = { ...write, destructiveHint: true };
+
+const PERMANENT_DELETE_IMPACT_HASH_MESSAGE =
+  "expectedImpactHash is required with permanent: true: call preview_crm_deletion with the same expectedRevision and ref with expectedVersion (or targets), then pass its impactHash.";
+
+function permanentDeleteWithoutImpactHash(mutation: z.infer<typeof MutateRecordSchema>["mutation"]) {
+  return (
+    (mutation.action === "delete" || mutation.action === "deleteMany") &&
+    mutation.permanent === true &&
+    mutation.expectedImpactHash === undefined
+  );
+}
+
+const McpMutateRecordSchema = MutateRecordSchema.superRefine((input, ctx) => {
+  if (permanentDeleteWithoutImpactHash(input.mutation)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["mutation", "expectedImpactHash"],
+      message: PERMANENT_DELETE_IMPACT_HASH_MESSAGE,
+    });
+  }
+});
 
 export const resolveRecordIdentifiersV2Tool = {
   name: "resolve_record_identifiers",
@@ -194,11 +215,13 @@ export const mutateRecordV2Tool = {
   name: "mutate_crm_record",
   title: "Change a record or relationship",
   description:
-    "Creates, updates, deletes, links or unlinks records. updateMany applies one shared patch atomically to a typed target array; deleteMany previews and deletes the whole selection atomically. Each target carries its latest version. Writes use field-assignment arrays and stable references. Omitted fields remain unchanged; null explicitly clears an optional input. A full Formatted text replacement writes {kind: 'richText', documentJson: '<ProseMirror document JSON string>'}; Markdown is returned on read but is not accepted for full replacement. A file value lists the ids of uploaded files in order and replaces the files in the field, so the ids to keep are included; an address value sends its parts and is stored unverified unless it is {kind: 'address', candidateToken} from an address lookup. To add Markdown to a Formatted text or single Text field without rewriting it, an update sends { fieldId, append }: the text is added after the current value with a blank line, and an update that only appends cannot conflict with a newer record version. Phone numbers, email addresses and social profiles are the record's identities, sent as mutation.identities (provider and value) on create or update, with fields: [] when nothing else changes; the list replaces the contact details, so the existing ones to keep are included. Calculated fields cannot be written. An idempotency key identifies one exact payload, and a retry of that payload reuses it. A version conflict is rejected with the current version of each target, which is the expectedVersion for a retry. delete and deleteMany move the records, their sub-list rows and cascading records to Trash, where they stay restorable for 30 days; the result carries trashBatchId identifying the whole delete. permanent: true deletes permanently right away (erasure requests) and cannot be undone. The impactHash of a deletion preview, passed as expectedImpactHash, rejects the deletion when its cascading effects changed. Pending operations pause workspace CRM writes and preserve the previous complete state for reads.",
-  inputSchema: MutateRecordSchema,
+    "Creates, updates, deletes, links or unlinks records. updateMany applies one shared patch atomically to a typed target array; deleteMany previews and deletes the whole selection atomically. Each target carries its latest version. Writes use field-assignment arrays and stable references. Omitted fields remain unchanged; null explicitly clears an optional input. A full Formatted text replacement writes {kind: 'richText', documentJson: '<ProseMirror document JSON string>'}; Markdown is returned on read but is not accepted for full replacement. A file value lists the ids of uploaded files in order and replaces the files in the field, so the ids to keep are included; an address value sends its parts and is stored unverified unless it is {kind: 'address', candidateToken} from an address lookup. To add Markdown to a Formatted text or single Text field without rewriting it, an update sends { fieldId, append }: the text is added after the current value with a blank line, and an update that only appends cannot conflict with a newer record version. Phone numbers, email addresses and social profiles are the record's identities, sent as mutation.identities (provider and value) on create or update, with fields: [] when nothing else changes; the list replaces the contact details, so the existing ones to keep are included. Calculated fields cannot be written. An idempotency key identifies one exact payload, and a retry of that payload reuses it. A version conflict is rejected with the current version of each target, which is the expectedVersion for a retry. delete and deleteMany move the records, their sub-list rows and cascading records to Trash, where they stay restorable for 30 days; the result carries trashBatchId identifying the whole delete. permanent: true deletes permanently right away (erasure requests) and cannot be undone, and requires expectedImpactHash: the impactHash of a deletion preview for the same records. The impactHash of a deletion preview, passed as expectedImpactHash, rejects the deletion when its cascading effects changed. Pending operations pause workspace CRM writes and preserve the previous complete state for reads.",
+  inputSchema: McpMutateRecordSchema,
   outputSchema: z.object({ result: RecordOperationResultSchema }).strict(),
   annotations: destructive,
   execute: async (input: z.infer<typeof MutateRecordSchema>) => {
+    if (permanentDeleteWithoutImpactHash(input.mutation))
+      return mcpMessageFailure(PERMANENT_DELETE_IMPACT_HASH_MESSAGE, ["mutation", "expectedImpactHash"]);
     const result = await runInteractor(getMutateRecordInteractor().invoke(input), (data) =>
       toonResult({ result: data }),
     );

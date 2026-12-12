@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "authentication": {
+        "anonymousDiscovery": ["initialize", "tools/list"],
+        "documentation": "https://customermates.com/en/docs/mcp#directory-edition",
+        "methods": ["OAuth", "API key"]
+      },
+      "edition": "Directory edition of the Customermates MCP server: no chat or social tools, email only to contacts and thread participants already in the workspace (at most 10 recipients), and a preview with a confirmation token before a webhook is created or its url changed, a view is published publicly or an account is disconnected.",
+      "licensing": "Customermates is open source: first-party files outside ee/ are under the Sustainable Use License 1.0; files under ee/ use the Customermates Enterprise License 1.1 (see LICENSING.md in the repository).",
+      "scope": "Customermates is an open source CRM: with this connector Claude reads and changes CRM records, searches the company Knowledge Base, sends email from a connected Gmail, Outlook or IMAP account only to contacts and thread participants already in the workspace (at most 10 recipients per email, anything else is saved as a draft), and administers the team, roles, routines and webhooks; it does not send chat messages, publish social posts or send connection requests.",
+      "serverCard": "https://customermates.com/.well-known/mcp/directory/server-card.json"
+    }
+  },
+  "description": "Open source CRM: records, Knowledge Base, and email only to contacts the workspace already knows.",
+  "icons": [
+    {
+      "mimeType": "image/png",
+      "sizes": ["160x160"],
+      "src": "https://customermates.com/images/email/customermates-icon@2x.png"
+    }
+  ],
+  "name": "io.github.benjiwagner/customermates-directory",
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Your Customermates API key, as an alternative to OAuth sign-in.",
+          "isSecret": true,
+          "name": "x-api-key"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://customermates.com/api/v1/mcp/directory"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/customermates/customermates"
+  },
+  "title": "Customermates",
+  "version": "1.1.2",
+  "websiteUrl": "https://customermates.com/en/docs/mcp#directory-edition"
+}

@@ -60,7 +60,10 @@ const ManageRoutinesSchema = z.object({
     .max(ROUTINE_PROMPT_MAX_CHARS)
     .optional()
     .describe("The instructions the assistant receives on every run. Required on create."),
-  enabled: z.boolean().optional().describe("Omitting this on create produces a LIVE routine; false creates a draft."),
+  enabled: z
+    .boolean()
+    .optional()
+    .describe("Omitting this on create saves a draft that does not run; pass enabled true to switch it on."),
   triggerKind: z.enum(["schedule", "event"]).optional().describe("Required on create."),
   cronExpression: z
     .string()
@@ -127,7 +130,7 @@ export const manageRoutinesTool = {
     "action list returns compact summaries (id, name, owner, trigger, enabled) by default; includePrompts: true returns full configurations including prompts. owner: 'mine' limits results to routines the caller owns; page, pageSize and searchTerm paginate and search. " +
     "action runs returns one routine's run history newest first, paginated by cursor, each with its status, summary, triggerKind and error block reason. " +
     "action create needs name, prompt and triggerKind, plus cronExpression for a schedule, or triggerEvents for an event. Record events (record.created, record.updated, record.deleted) also need recordTrigger for one list or recordSources for several lists; the query filters decide which records fire the routine, and record events can be combined with messaging events in one routine. " +
-    "Omitting enabled on create produces a routine that is immediately LIVE and will start running; enabled false creates a draft. " +
+    "Omitting enabled on create saves a draft that does not run; pass enabled true to switch it on, and only when the user asked for a running routine. " +
     "action update changes only the fields supplied, but a change of triggerKind must arrive with that kind's schedule or events or validation fails. " +
     "action pause disables a routine and settles its queued runs to skipped; re-enabling restores the schedule but not those runs. Only an active system administrator may pause. " +
     "action run_now starts a scheduled routine immediately. Manual test runs still have triggerKind schedule. It refuses an event routine, another owner's routine, a disabled routine, paused AI work, an inactive owner or exhausted credits before queuing and reports the reason. " +
@@ -221,7 +224,7 @@ export const manageRoutinesTool = {
           id: params.action === "create" ? undefined : params.id,
           name: params.name,
           prompt: params.prompt,
-          enabled: params.enabled,
+          enabled: params.action === "create" ? (params.enabled ?? false) : params.enabled,
           triggerKind: params.triggerKind,
           cronExpression: params.cronExpression,
           timezone: params.timezone,

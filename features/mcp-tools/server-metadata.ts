@@ -12,6 +12,9 @@ export const MCP_SERVER_INFO = {
   icons: [MCP_SERVER_ICON],
 };
 
+export const MCP_DIRECTORY_LISTING_DESCRIPTION =
+  "Customermates is an open source CRM: with this connector Claude reads and changes CRM records, searches the company Knowledge Base, sends email from a connected Gmail, Outlook or IMAP account only to contacts and thread participants already in the workspace (at most 10 recipients per email, anything else is saved as a draft), and administers the team, roles, routines and webhooks; it does not send chat messages, publish social posts or send connection requests.";
+
 export const MCP_GET_STARTED_PROMPT_INFO = {
   name: "get-started",
   title: "Get started",
