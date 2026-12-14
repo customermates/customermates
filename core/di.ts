@@ -232,6 +232,7 @@ import { NormalizePhoneIdentitiesInteractor } from "@/features/records/normalize
 import { NormalizeCompanyPhoneIdentitiesInteractor } from "@/features/records/normalize-company-phone-identities.interactor";
 import { PurgeCompanyFileObjectsInteractor } from "@/features/record-files/purge-company-file-objects.interactor";
 import { ReadRecordFileInteractor } from "@/features/record-files/read-record-file.interactor";
+import { recordFileChunkWireLength } from "@/features/mcp-tools/record-file-chunk-length";
 import { PrismaRoleRepo } from "@/features/role/prisma-role.repository";
 import { PrismaUserRepo } from "@/features/user/prisma-user.repository";
 import { PrismaWebhookDeliveryRepo } from "@/features/webhook/prisma-webhook-delivery.repository";
@@ -271,7 +272,7 @@ import { RecordAgentConnectedInteractor } from "@/features/onboarding-funnel/rec
 import { RecordAgentFirstCallInteractor } from "@/features/onboarding-funnel/record-agent-first-call.interactor";
 import { RecordDiscoveryAnswerInteractor } from "@/features/onboarding-funnel/record-discovery-answer.interactor";
 import { RecordChannelSkippedInteractor } from "@/features/onboarding-funnel/record-channel-skipped.interactor";
-import { NextAdAttributionCookieRepo } from "@/features/acquisition/next/ad-attribution-cookie";
+import { NextAdAttributionCookieStore } from "@/features/acquisition/next/ad-attribution-cookie";
 import { ReadAdAttributionConsentInteractor } from "@/features/acquisition/read-ad-attribution-consent.interactor";
 import { WithdrawAdAttributionInteractor } from "@/features/acquisition/withdraw-ad-attribution.interactor";
 import { AuthService } from "@/features/auth/auth.service";
@@ -807,7 +808,7 @@ export const getCompleteAgentChatFileUploadInteractor = () =>
     env.FILE_MAX_UPLOAD_BYTES,
   );
 export const getReadRecordFileInteractor = () =>
-  new ReadRecordFileInteractor(getGetRecordFileInteractor(), getRecordFileSearchRepo());
+  new ReadRecordFileInteractor(getGetRecordFileInteractor(), getRecordFileSearchRepo(), recordFileChunkWireLength);
 export const getGetFileStorageUsageInteractor = () => new GetFileStorageUsageInteractor(getRecordFileQuotaService());
 export const getPurgeExpiredRecordFilesInteractor = () =>
   new PurgeExpiredRecordFilesInteractor(getRecordFileRepo(), getBackgroundTaskService());
@@ -1374,18 +1375,18 @@ export const getRegisterOnboardingProfileInteractor = () =>
     getRegisterUserInteractor(),
   );
 
-export const getAdAttributionCookieRepo = () => new NextAdAttributionCookieRepo();
+export const getAdAttributionCookieStore = () => new NextAdAttributionCookieStore();
 
 export const getReadAdAttributionConsentInteractor = () =>
-  new ReadAdAttributionConsentInteractor(getAdAttributionCookieRepo());
+  new ReadAdAttributionConsentInteractor(getAdAttributionCookieStore());
 
 export const getDecideAdAttributionConsentInteractor = () =>
-  new DecideAdAttributionConsentInteractor(getAdAttributionCookieRepo());
+  new DecideAdAttributionConsentInteractor(getAdAttributionCookieStore());
 
-export const getCaptureAdClickInteractor = () => new CaptureAdClickInteractor(getAdAttributionCookieRepo());
+export const getCaptureAdClickInteractor = () => new CaptureAdClickInteractor(getAdAttributionCookieStore());
 
 export const getWithdrawAdAttributionInteractor = () =>
-  new WithdrawAdAttributionInteractor(getRouteGuardService(), getUserRepo(), getAdAttributionCookieRepo());
+  new WithdrawAdAttributionInteractor(getRouteGuardService(), getUserRepo(), getAdAttributionCookieStore());
 
 export const getUpdateUserDetailsInteractor = () =>
   new UpdateUserDetailsInteractor(getUserRepo(), getEventService(), getAuthService());

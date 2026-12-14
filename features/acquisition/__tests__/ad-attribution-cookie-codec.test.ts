@@ -17,12 +17,12 @@ vi.mock("@/env", () => ({
 
 import { decodePublicAdAttributionCookie, encodePublicAdAttributionCookie } from "../ad-attribution-cookie-codec";
 import {
-  NextAdAttributionCookieRepo,
+  NextAdAttributionCookieStore,
   clearRegisteredAdClicksFromCookie,
   readRegistrationAdAttribution,
 } from "../next/ad-attribution-cookie";
 
-const cookieRepo = new NextAdAttributionCookieRepo();
+const cookieRepo = new NextAdAttributionCookieStore();
 const writePublicAdAttributionCookie = (value: PublicAdAttributionCookie) => cookieRepo.writeCookie(value);
 import { PUBLIC_AD_ATTRIBUTION_COOKIE_NAME, type PublicAdAttributionCookie } from "../ad-attribution.schema";
 import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";

@@ -1,14 +1,11 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
 import type { Redirect } from "@/features/auth/auth-outcome";
+import type { CompleteOnboardingWizardRepo } from "./complete-onboarding-wizard.repo";
 
 import { runWithTenant } from "@/core/decorators/tenant-context";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { accountStateRedirect } from "@/features/auth/account-state";
 import { redirectTo } from "@/features/auth/auth-outcome";
-
-export abstract class CompleteOnboardingWizardRepo {
-  abstract markOnboardingWizardCompleted(args: { userId: string }): Promise<void>;
-}
 
 @SystemInteractor
 export class CompleteOnboardingWizardInteractor {

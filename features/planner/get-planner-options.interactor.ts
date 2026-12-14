@@ -1,6 +1,6 @@
 import type { GetRecordModelInteractor } from "@/features/records/get-record-model.interactor";
 import type { RecordModelView } from "@/features/records/record-model.schema";
-import type { GetP13nRepo } from "@/features/p13n/get-p13n.interactor";
+import type { GetP13nRepo } from "@/features/p13n/get-p13n.repo";
 import type { RecordViewPolicy } from "@/features/records/record-view-policy";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 import type { PlannerPersonalEventsRepo, PersonalCalendar } from "./planner.repo";

@@ -1,4 +1,4 @@
-import type { AdAttributionCookieRepo } from "./ad-attribution.repo";
+import type { AdAttributionCookieStore } from "./ad-attribution-cookie-store";
 import type { PublicAdAttributionConsent } from "./ad-attribution.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 
@@ -11,7 +11,7 @@ import { isConsentForNotice } from "./ad-click-retention";
 
 @SystemInteractor
 export class ReadAdAttributionConsentInteractor {
-  constructor(private readonly cookieRepo: AdAttributionCookieRepo) {}
+  constructor(private readonly cookieRepo: AdAttributionCookieStore) {}
 
   @ValidateOutput(PublicAdAttributionConsentSchema.nullable())
   async invoke(): Validated<PublicAdAttributionConsent | null> {

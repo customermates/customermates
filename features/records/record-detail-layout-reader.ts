@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { RecordModel } from "./record-model.schema";
-import type { GetP13nRepo } from "@/features/p13n/get-p13n.interactor";
+import type { GetP13nRepo } from "@/features/p13n/get-p13n.repo";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { RecordDetailLayoutResult } from "./record-detail-layout.schema";
 import { failNotFound } from "@/core/validation/interactor-failure-server";

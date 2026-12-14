@@ -6,8 +6,7 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
-import { boundedRecordFileText } from "@/features/record-file-index/record-file-text-chunk";
-import { untrustedText } from "@/features/mcp-tools/untrusted-record-content";
+import { boundedRecordFileText, type RecordFileTextChunk } from "@/features/record-file-index/record-file-text-chunk";
 import { ReadRecordFileSchema } from "./record-file.schema";
 
 export const RECORD_FILE_READ_MAX_LENGTH = 5_000;
@@ -18,6 +17,7 @@ export class ReadRecordFileInteractor extends AuthenticatedInteractor<ReadRecord
   constructor(
     private files: { invoke(input: RecordFileId): Validated<RecordFileReadResult> },
     private contents: ReadRecordFileContentRepo,
+    private measure: (chunk: RecordFileTextChunk) => number,
   ) {
     super();
   }
@@ -36,7 +36,7 @@ export class ReadRecordFileInteractor extends AuthenticatedInteractor<ReadRecord
           maxLength: RECORD_FILE_READ_MAX_LENGTH,
           outline: false,
           render: (bounded) => bounded,
-          measure: (bounded) => JSON.stringify({ ...bounded, text: untrustedText(bounded.text) }).length,
+          measure: this.measure,
         })
       : null;
     if (!chunk) return { ok: true, data: { ...file.data, textAvailable: false } };

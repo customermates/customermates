@@ -15,7 +15,7 @@ import { requestAddress } from "@/core/network/request-address";
 import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 import { exemptCurrentRequestFromIntegrationLimit } from "@/ee/subscription/integration-request-limiter";
 import { MCP_ENDPOINT_PATH, mcpProtectedResourceMetadataUrl } from "@/features/auth/mcp-resource";
-import { AGENT_RECORD_WRITE_TOOLS } from "@/features/onboarding-funnel/record-agent-connected.interactor";
+import { AGENT_RECORD_WRITE_TOOLS } from "@/features/onboarding-funnel/agent-record-write-tools";
 import { runInCausation } from "@/core/decorators/causation-context";
 import { agentJobToolRefusal } from "@/features/agent-runners/agent-job-tool-gate";
 import {

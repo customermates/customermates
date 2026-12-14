@@ -1,18 +1,17 @@
-import { z as schema } from "zod";
-import type { z } from "zod";
+import { z } from "zod";
 import { PlannerConfigSchema, PlannerQuerySchema } from "./planner.schema";
 
 export const CALENDAR_SUBSCRIPTION_LIMIT = 10;
-export const ManageCalendarSubscriptionsSchema = schema.discriminatedUnion("action", [
-  schema.object({ action: schema.literal("list") }).strict(),
-  schema
+export const ManageCalendarSubscriptionsSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("list") }).strict(),
+  z
     .object({
-      action: schema.literal("create"),
+      action: z.literal("create"),
       config: PlannerConfigSchema,
-      includePersonalEvents: schema.boolean().default(false),
+      includePersonalEvents: z.boolean().default(false),
     })
     .strict(),
-  schema.object({ action: schema.literal("revoke"), id: schema.uuid() }).strict(),
+  z.object({ action: z.literal("revoke"), id: z.uuid() }).strict(),
 ]);
 export type ManageCalendarSubscriptionsInput = z.infer<typeof ManageCalendarSubscriptionsSchema>;
 export type SubscriptionList = {
@@ -21,8 +20,8 @@ export type SubscriptionList = {
 };
 
 export const ExportPlannerSchema = PlannerQuerySchema.extend({
-  includePersonalEvents: schema.boolean().default(false),
+  includePersonalEvents: z.boolean().default(false),
 });
 
-export const ReadCalendarSubscriptionSchema = schema.object({ token: schema.string().regex(/^[\w-]{43}$/u) }).strict();
+export const ReadCalendarSubscriptionSchema = z.object({ token: z.string().regex(/^[\w-]{43}$/u) }).strict();
 export type ReadCalendarSubscription = z.infer<typeof ReadCalendarSubscriptionSchema>;

@@ -58,7 +58,7 @@ function capped(text: string, truncated = false): RecordFileText {
 
 export function decodedRecordFileText(bytes: Uint8Array, maxChars: number): { text: string; truncated: boolean } {
   const limit = maxChars * UTF8_MAX_BYTES_PER_CHAR;
-  const text = new TextDecoder("utf-8").decode(bytes.subarray(0, limit)).replace(/^﻿/u, "");
+  const text = new TextDecoder("utf-8").decode(bytes.subarray(0, limit)).replace(/^\u{FEFF}/u, "");
   return { text, truncated: bytes.byteLength > limit };
 }
 
