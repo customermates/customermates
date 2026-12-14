@@ -1830,6 +1830,20 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
       });
       if (renewedLease.count !== 1) throw new Error("Agent run lease expired before the provider started.");
 
+      const alreadyStarted = await this.prisma.agentTurnRequest.findFirst({
+        where: {
+          id: args.turnRequestId,
+          conversationId: args.conversationId,
+          companyId: args.companyId,
+          userId: args.userId,
+          runId: args.runId,
+          status: "running",
+          providerStartedAt: { not: null },
+        },
+        select: { id: true },
+      });
+      if (alreadyStarted) return true;
+
       const user = await this.findUserForUsageUnscoped(args.userId);
       if (!user || user.companyId !== args.companyId) return false;
       if (!user?.subscription) throw new Error("Agent credit subscription is unavailable at provider start.");
@@ -2039,7 +2053,11 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
         },
         select: this.agentTurnSelect,
       });
-      if (!turn) throw new Error("Agent turn is no longer active.");
+      if (!turn) {
+        const committed = await this.committedAgentTurnOfRun(args);
+        if (committed) return committed;
+        throw new Error("Agent turn is no longer active.");
+      }
       if (Boolean(turn.providerStartedAt) !== Boolean(settlement))
         throw new Error("Agent usage settlement does not match provider-start evidence.");
 
@@ -2174,6 +2192,49 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
         chargedMicrocents: settlement?.chargedMicrocents ?? 0,
       };
     });
+  }
+
+  /**
+   * A redelivered finalize step of the same run finds its turn already completed; it answers what the first delivery
+   * committed instead of failing the turn.
+   */
+  private async committedAgentTurnOfRun(args: {
+    turnRequestId: string;
+    conversationId: string;
+    companyId: string;
+    userId: string;
+    runId: string;
+  }): Promise<FinalizedAgentTurn | null> {
+    const turn = await this.prisma.agentTurnRequest.findFirst({
+      where: {
+        id: args.turnRequestId,
+        conversationId: args.conversationId,
+        companyId: args.companyId,
+        userId: args.userId,
+        runId: args.runId,
+        status: "completed",
+        assistantMessageId: { not: null },
+      },
+      select: { assistantMessageId: true, terminalCode: true, stopReason: true, affectedResources: true },
+    });
+    if (!turn?.assistantMessageId || !turn.terminalCode || !isAgentTurnTerminalCode(turn.terminalCode)) return null;
+    if (!areAgentTurnAffectedResources(turn.affectedResources)) return null;
+    const assistantMessage = await this.prisma.agentMessage.findFirst({
+      where: { id: turn.assistantMessageId, companyId: args.companyId, conversationId: args.conversationId },
+    });
+    if (!assistantMessage) return null;
+    const usage = await this.prisma.agentUsageEvent.findFirst({
+      where: { turnRequestId: args.turnRequestId, companyId: args.companyId, userId: args.userId },
+      select: { costMicrocents: true, chargedMicrocents: true },
+    });
+    return {
+      assistantMessage,
+      terminalCode: turn.terminalCode,
+      stopReason: turn.stopReason,
+      affectedResources: turn.affectedResources,
+      costMicrocents: agentMicrocentsFromStorage(usage?.costMicrocents ?? 0, "Stored AI credit cost"),
+      chargedMicrocents: agentMicrocentsFromStorage(usage?.chargedMicrocents ?? 0, "Stored AI credit charge"),
+    };
   }
 
   @BypassTenantGuard
