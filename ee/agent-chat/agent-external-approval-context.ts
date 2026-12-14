@@ -12,7 +12,6 @@ const VERIFICATION_FAILED =
   "The Assistant could not verify the external target for approval. Refresh the provider data and try again.";
 const MAX_VERIFICATION_PAGES = 3;
 
-
 function requiredString(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value : null;
 }

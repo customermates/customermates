@@ -3,7 +3,7 @@ import type { WikiSourceQa } from "./website-source-extract";
 import { WIKI_SOURCE_MAX_CHARACTERS } from "./website-source-extract";
 
 const FAQ_MAX_CHARACTERS = Math.floor(WIKI_SOURCE_MAX_CHARACTERS / 3);
-const regexLiteral = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+export const regexLiteral = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
 export function wikiSourceMissingFaqs(source: { text: string; qaPairs: readonly WikiSourceQa[] }): WikiSourceQa[] {
   return source.qaPairs.filter(

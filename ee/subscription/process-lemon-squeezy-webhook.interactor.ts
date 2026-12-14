@@ -21,6 +21,7 @@ import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { isCheckoutWorkspaceSignature } from "./checkout-workspace-signature";
 import { hasLiveSubscription } from "./entitlements";
 import { acceptsUnsignedCheckoutClaim } from "./unsigned-checkout-claims";
+import { subscriptionCreatedAt } from "./unrecorded-subscription-check";
 import { isWorkspaceDeleting } from "@/features/workspace/workspace-deletion-marker";
 
 type WorkspaceClaim = { companyId: string; signature: string | null };
@@ -37,12 +38,6 @@ export type LemonSqueezyWebhookOutcome = "applied" | "ignored" | "refused" | "de
 
 const LIVE_PROVIDER_STATUSES = new Set(["active", "on_trial", "past_due"]);
 const PAYMENT_EVENTS = new Set(["subscription_created", "subscription_payment_success"]);
-
-function createdAt(subscription: LemonSqueezySubscription): number {
-  const value = subscription.data.attributes.created_at;
-  const time = value ? new Date(value).getTime() : Number.NaN;
-  return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
-}
 
 function isLive(subscription: LemonSqueezySubscription): boolean {
   return LIVE_PROVIDER_STATUSES.has(subscription.data.attributes.status);
@@ -87,7 +82,7 @@ export class ProcessLemonSqueezyWebhookInteractor {
       this.provider(event.subscriptionId),
       workspace.lemonSqueezyId ? this.provider(workspace.lemonSqueezyId) : null,
     ]);
-    const newer = !current || createdAt(incoming) > createdAt(current);
+    const newer = !current || subscriptionCreatedAt(incoming) > subscriptionCreatedAt(current);
     if (!newer && !isLive(incoming)) return "ignored";
     const live = hasLiveSubscription(workspace);
     if (newer && !live) return this.apply(event, workspace, () => Promise.resolve(incoming));

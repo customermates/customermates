@@ -2,7 +2,7 @@ import type { SubscriptionService } from "./subscription.service";
 import * as ErrorReporter from "@/core/observability/server";
 import type { FreePlanPauseService } from "./free-plan-pause.service";
 import type { DeleteAccountsForPlanInteractor } from "@/ee/messaging/connect/delete-accounts-for-plan.interactor";
-import type { z } from "zod";
+import type { Validated } from "@/core/validation/validation.utils";
 
 import { Resource, SubscriptionPlan } from "@/generated/prisma";
 
@@ -23,7 +23,7 @@ export class RefreshSubscriptionInteractor extends AuthenticatedInteractor<void,
     super();
   }
 
-  async invoke(): Promise<{ ok: true; data: null } | { ok: false; error: z.ZodError }> {
+  async invoke(): Validated<null> {
     const subscription = await this.repo.getSubscriptionOrThrow();
 
     if (subscription.plan === SubscriptionPlan.enterprise) return { ok: true as const, data: null };

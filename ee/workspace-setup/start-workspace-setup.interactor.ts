@@ -11,12 +11,12 @@ import { Resource } from "@/generated/prisma";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
-import { fail, failConflict } from "@/core/validation/interactor-failure-server";
+import { failConflict } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { appLocaleOrDefault, countryCodeFor, localeDefaultCurrency } from "@/i18n/locale-registry";
 
 import { StartWorkspaceSetupSchema } from "./workspace-setup-input.schema";
-import { workspaceSetupUnavailability } from "./workspace-setup-availability";
+import { workspaceSetupRefusal } from "./workspace-setup-availability";
 import { setupTeamSize } from "./workspace-setup-inputs";
 
 const REUSABLE = new Set(["interview", "planning", "planned"]);
@@ -37,9 +37,8 @@ export class StartWorkspaceSetupInteractor extends AuthenticatedInteractor<
 
   @Write({ input: StartWorkspaceSetupSchema, tx: false })
   async invoke(data: StartWorkspaceSetupData): Validated<{ setupId: string }> {
-    if (workspaceSetupUnavailability()) return fail(CustomErrorCode.workspaceSetupUnavailable);
-    const denied = await this.entitlements.require("agentChat");
-    if (denied) return denied;
+    const refused = await workspaceSetupRefusal(this.entitlements);
+    if (refused) return refused;
 
     const templateSlug = data.templateSlug ?? null;
     const existing = await this.repo.findCurrent();

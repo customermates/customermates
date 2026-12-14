@@ -603,7 +603,7 @@ import { NO_WIKI_SYNTHESIS_BRIEF } from "@/ee/wiki-crawl/wiki-synthesis-brief";
 import { WikiSemanticQueryEmbedder } from "@/ee/wiki-retrieval/wiki-query-embedder";
 import { WikiSemanticIndexService } from "@/ee/wiki-retrieval/wiki-semantic-index.service";
 import { WikiSummaryService } from "@/ee/wiki-retrieval/wiki-summary.service";
-import { WikiSemanticIndexDispatcher } from "@/ee/wiki-retrieval/wiki-semantic-index-scheduler";
+import { WikiSemanticIndexDispatcher } from "@/ee/wiki-retrieval/wiki-semantic-index-dispatcher";
 import { WikiSemanticIndexListener } from "@/ee/wiki-retrieval/wiki-semantic-index-listener";
 export const getProviderAvatarService = (companyId: string) => {
   const records = createPrismaRecordRepo(companyId, getBackgroundTaskService());

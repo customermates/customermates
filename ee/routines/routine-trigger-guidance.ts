@@ -2,7 +2,6 @@ import type { RoutineTriggerEvent } from "./routine-trigger-events";
 
 import { ROUTINE_TRIGGER_EVENTS } from "./routine-trigger-events";
 
-
 export const ROUTINE_TRIGGER_GUIDANCE_ACTIONS = [
   "recordCreated",
   "recordUpdated",

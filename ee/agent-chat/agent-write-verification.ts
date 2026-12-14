@@ -22,7 +22,12 @@ export async function verifyAgentRecordUpdate(
   const ref = jsonObjectOrEmpty(mutation.ref);
   if (typeof ref.typeId !== "string" || typeof ref.recordId !== "string") return null;
   const refs = Array.isArray(result.refs) ? result.refs : [];
-  if (!refs.some((candidate) => jsonObjectOrEmpty(candidate).typeId === ref.typeId && jsonObjectOrEmpty(candidate).recordId === ref.recordId))
+  if (
+    !refs.some(
+      (candidate) =>
+        jsonObjectOrEmpty(candidate).typeId === ref.typeId && jsonObjectOrEmpty(candidate).recordId === ref.recordId,
+    )
+  )
     return "The requested record is absent from the completed update result. Verify its current state before reporting success.";
   const fields = Array.isArray(mutation.fields) ? mutation.fields : [];
   const selected = fields.filter((entry) => jsonObjectOrEmpty(jsonObjectOrEmpty(entry).value).kind === "select");

@@ -2,7 +2,7 @@ import type { WikiImportPageRepo, WikiImportProvenance } from "@/features/wiki/w
 import type { WikiCrawlTarget } from "./website-discovery";
 import type { WikiCrawlTargetStatus } from "@/features/wiki/wiki-crawl-progress.schema";
 import type { WikiCrawlRecord, WikiCrawlStatus, WikiSourceRecord } from "./wiki-website-crawl.service";
-import type { WikiWebsiteCrawlRepo } from "@/ee/wiki-crawl/wiki-website-crawl.repo";
+import type { WikiWebsiteCrawlRepo } from "./wiki-website-crawl.repo";
 import type { StartWikiWebsiteCrawlRepo } from "@/features/wiki/start-wiki-website-crawl.repo";
 import type { GetWikiWebsiteCrawlStateRepo } from "@/features/wiki/get-wiki-website-crawl-state.repo";
 import type { WikiWebsiteCrawlCleanupRepo, WikiWebsiteCrawlCleanup } from "./wiki-website-crawl-cleanup.repo";
@@ -211,7 +211,7 @@ export class PrismaWikiWebsiteCrawlRepo
         id,
         companyId: this.companyId,
         OR: [{ workflowRunId: null }, { workflowRunId }],
-        status: { in: ["queued", "discovering", "fetching", "importing", "synthesizing"] },
+        status: { in: [...WIKI_CRAWL_ACTIVE_STATUSES] },
       },
       data: { workflowRunId },
     });

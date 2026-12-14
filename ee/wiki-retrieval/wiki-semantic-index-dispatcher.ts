@@ -1,7 +1,7 @@
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import type { WikiSemanticIndexScheduler } from "@/features/wiki/wiki-semantic-index-scheduler";
 import type { WikiEmbeddingService } from "./wiki-embedding.service";
-import type { WikiSemanticIndexRepo } from "@/ee/wiki-retrieval/wiki-semantic-index.repo";
+import type { WikiSemanticIndexRepo } from "./wiki-semantic-index.repo";
 
 import * as ErrorReporter from "@/core/observability/server";
 

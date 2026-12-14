@@ -13,7 +13,6 @@ export type AgentProviderChargeReading =
   | { outcome: "notBilled" }
   | { outcome: "unreadable"; reason: string };
 
-
 function decimalUsdToMicrocents(value: unknown): number | null {
   if (typeof value !== "string" || !/^\d+(\.\d+)?$/.test(value)) return null;
 

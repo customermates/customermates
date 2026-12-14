@@ -121,6 +121,7 @@ Further rules:
 - `get_docs_page` accepts an optional `anchor`: pass the search result's non-empty anchor as `anchor` and the original question as `query` to read that section deterministically (no retrieval or provider call, no charge). For an empty root anchor omit both to read the whole page. Excerpts keep whole paragraphs, list items and command blocks where they fit.
 - Docs are stored once globally as `DocsSection` rows keyed by the build hash of the docs and REST reference in every content locale. A search never writes a build inline: an unseeded or partially embedded build dispatches the `index-docs-chunks` workflow, which stores full text first, then embeds missing sections reusing vectors by content hash. `yarn docs:index` does the same synchronously; no deploy step is needed. Embedding input format is `docs-embedding-v3`.
 - App search (names of lists, fields and saved views, and command-palette input) uses `SearchCatalogEntry` embeddings built by the `index-search-catalog` workflow.
+- The in-process throttles in front of index dispatch (`search-catalog-index-dispatcher.ts`, `record-file-semantic-index-scheduler.ts`) and the composer rate limit (`compose-rate-limit.ts`) hold per server instance only. They are courtesy throttles that avoid repeat dispatches; credits are the real limit on paid work.
 
 ## Web search
 
