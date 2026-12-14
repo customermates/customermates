@@ -252,7 +252,7 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
         ...(this.hostsChanged ? { hostUserIds: form.assignment === "roundRobin" ? form.hostUserIds : [] } : {}),
       });
       if (!result.ok) {
-        this.setError(result.error as never);
+        this.setError(result.error);
         return;
       }
 

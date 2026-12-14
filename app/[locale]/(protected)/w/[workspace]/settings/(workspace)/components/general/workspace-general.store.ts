@@ -9,7 +9,7 @@ import { BaseFormStore } from "@/core/base/base-form.store";
 
 import { renameWorkspaceAction, saveWorkspaceBrandAction, updateWorkspaceSlugAction } from "../../actions";
 
-export const WORKSPACE_GENERAL_SETTINGS_PATH = "/settings/general";
+const WORKSPACE_GENERAL_SETTINGS_PATH = "/settings/general";
 
 type WorkspaceGeneralForm = { name: string; slug: string; accentColor: string };
 
