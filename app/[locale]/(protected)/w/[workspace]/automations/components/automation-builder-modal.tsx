@@ -111,7 +111,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
 
       {store.composedByMate && (
         <p className="flex items-center gap-2 rounded-md bg-muted p-3 text-sm" role="status">
-          <MateIconaria-hidden="true" className="size-4 shrink-0" />
+          <MateIcon aria-hidden="true" className="size-4 shrink-0" />
 
           {t("Automations.builder.composedNotice")}
         </p>

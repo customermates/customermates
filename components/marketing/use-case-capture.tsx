@@ -121,7 +121,6 @@ function cropSizes(scale: number) {
 
 const CHANNEL_MARKS = { linkedin: Linkedin, whatsapp: Whatsapp } as const;
 
-
 export function conversationChannel({ description, href, title }: Pick<UseCaseItem, "description" | "href" | "title">) {
   const text = `${title} ${description ?? ""} ${href}`.toLowerCase();
 

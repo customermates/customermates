@@ -92,7 +92,7 @@ function ItemMenuItems({ href, menu }: { href?: string; menu?: ReactNode }) {
 
 type ItemActionsProps = Omit<ComponentProps<typeof ContextMenuTrigger>, "asChild" | "children"> & {
   children: ReactElement;
-  label: string;
+  label?: string;
   menu?: ReactNode;
   href?: string;
   longPress?: boolean;

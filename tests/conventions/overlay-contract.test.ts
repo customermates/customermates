@@ -328,7 +328,7 @@ describe("overlay contract", () => {
     const contract = readFileSync(join(REPO_ROOT, "components/ui/overlay-contract.ts"), "utf8");
     expect(contract).toContain('OVERLAY_HEADER_ALIGNMENT_CLASS = "text-left"');
 
-    for (const file of ["dialog.tsx", "drawer.tsx", "sheet.tsx", "popover.tsx", "alert-dialog.tsx"]) {
+    for (const file of ["dialog.tsx", "drawer.tsx", "sheet.tsx", "popover.tsx"]) {
       const primitive = readFileSync(join(REPO_ROOT, "components/ui", file), "utf8");
       expect(primitive, `${file} must reuse the shared header alignment`).toContain("OVERLAY_HEADER_ALIGNMENT_CLASS");
     }

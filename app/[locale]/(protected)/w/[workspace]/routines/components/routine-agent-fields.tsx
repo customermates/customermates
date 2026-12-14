@@ -31,7 +31,7 @@ export const RoutineAgentFields = observer(({ store }: { store: RoutineModalStor
 
         <p className="flex items-center gap-2 text-sm" data-routine-runs-on="">
           <span className="flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <MateIconaria-hidden="true" className="size-3" />
+            <MateIcon aria-hidden="true" className="size-3" />
           </span>
 
           {t("Automations.canvas.runtime.mate")}

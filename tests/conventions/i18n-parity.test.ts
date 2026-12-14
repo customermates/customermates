@@ -40,7 +40,6 @@ const PROTECTED_SOURCE_TERMS = ["open core"];
 
 const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly string[]>> = {
   de: {
-    "HomepagePricing.cloud.tag": ["datenbank-region eu"],
     "LegalDocumentNotice.contractObjection": ["vor ablauf"],
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["bis zum"],
     "LegalUpdateAlert.adminDescription": ["bis zum"],
@@ -48,7 +47,6 @@ const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly str
     "LegalUpdateView.subtitle": ["bis zum"],
   },
   fr: {
-    "HomepagePricing.cloud.tag": ["région ue"],
     "LegalDocumentNotice.contractObjection": ["avant la date limite"],
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["au plus tard"],
     "LegalUpdateAlert.adminDescription": ["au plus tard"],
@@ -56,7 +54,6 @@ const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly str
     "LegalUpdateView.subtitle": ["au plus tard"],
   },
   it: {
-    "HomepagePricing.cloud.tag": ["regione ue"],
     "LegalDocumentNotice.contractObjection": ["prima del termine"],
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["entro il"],
     "LegalUpdateAlert.adminDescription": ["entro il"],
@@ -64,7 +61,6 @@ const REQUIRED_TRANSLATION_FRAGMENTS: Record<string, Record<string, readonly str
     "LegalUpdateView.subtitle": ["entro il"],
   },
   es: {
-    "HomepagePricing.cloud.tag": ["región ue"],
     "LegalDocumentNotice.contractObjection": ["antes de la fecha límite"],
     "LegalDocumentNotice.subprocessorObjectionWithDeadline": ["a más tardar"],
     "LegalUpdateAlert.adminDescription": ["a más tardar"],
@@ -110,8 +106,6 @@ const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   "nl:ConnectedAccountsCard.channels.linkedinRecruiter",
   "nl:ConnectedAccountsCard.channels.linkedinSalesNavigator",
   "nl:ConnectedAccountsCard.emailFontFamilies.monospace",
-  "nl:HomepagePricing.compare.openSource",
-  "nl:HomepagePricing.selfHosted.period",
   "nl:ConnectedAccountsCard.emailLogoPlaceholder",
   "nl:ContactPage.form.founderName",
   "nl:DataView.views.recordCount",
@@ -143,8 +137,6 @@ const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   "pl:OnboardingWizard.ai.choices.claudeDesktop",
   "pl:OnboardingWizard.ai.choices.openai",
   "pl:SourceBadge.label",
-  "pl:HomepagePricing.compare.openSource",
-  "pl:HomepagePricing.selfHosted.period",
   // German dashboards abbreviate quarters with Q, as in English.
   "de:RecordWidgets.quarterLabel",
   // "Configuration" is the French word as well.

@@ -2,7 +2,6 @@ import { type LocaleCode, assetLocaleFor } from "@/i18n/locale-registry";
 
 import { getImageProps } from "next/image";
 
-import { THEME_VARIANTS } from "@/components/marketing/theme-variants";
 import { cn } from "@/core/utils/cn";
 
 import { HOMEPAGE_CAPTURES, type HomepageCaptureName, homepageCaptureSrc } from "./homepage-captures";
@@ -17,6 +16,11 @@ type Props = {
   name: HomepageCaptureName;
   sizes: string;
 };
+
+const THEMES = [
+  { className: "dark:hidden", theme: "light" },
+  { className: "not-dark:hidden", theme: "dark" },
+] as const;
 
 export function HomepageCaptureImage({
   alt,
@@ -33,7 +37,7 @@ export function HomepageCaptureImage({
   const mobileCapture = mobileName ? HOMEPAGE_CAPTURES[mobileName][locale] : undefined;
   const loading = eager ? "eager" : "lazy";
 
-  return THEME_VARIANTS.map(({ className: themeClassName, theme }) => {
+  return THEMES.map(({ className: themeClassName, theme }) => {
     const { props: desktop } = getImageProps({
       alt,
       height: capture.height,

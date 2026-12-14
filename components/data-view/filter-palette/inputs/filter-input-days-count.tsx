@@ -14,7 +14,6 @@ type Props = {
   isValidFilter: boolean;
 };
 
-
 export const FilterInputDaysCount = observer(({ id, isValidFilter }: Props) => {
   const store = useAppForm();
   const t = useTranslations();

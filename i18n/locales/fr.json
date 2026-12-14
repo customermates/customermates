@@ -3679,39 +3679,8 @@
   },
   "HomepagePricing": {
     "cloud": {
-      "badge": "Populaire",
-      "compareText": "Comparer les formules",
-      "ctaText": "Essai gratuit",
-      "featureBusiness": "Business : {accounts, plural, one {# compte par utilisateur} other {# comptes par utilisateur}}, partage de comptes entiers dans la boîte de réception et assistance prioritaire",
-      "featureFree": "Free : essayer seul, {members, plural, one {# personne} other {# personnes}} et {records} enregistrements",
-      "featurePro": "Pro : boîte de réception unifiée, {accounts, plural, one {# compte connecté par utilisateur} other {# comptes connectés par utilisateur}}",
-      "featureStarter": "Starter : le cœur du CRM",
-      "period": "/ utilisateur / mois",
-      "price": "à partir de {price}",
-      "tag": "Géré pour vous ; base de données en région UE. D’autres prestataires peuvent traiter des données ailleurs.",
-      "title": "Cloud"
-    },
-    "compare": {
-      "cancelAnytime": "Résiliable à tout moment",
-      "gdpr": "Base de données en région UE ; sans certification",
-      "noLimits": "Formules transparentes",
-      "openSource": "Source-available"
-    },
-    "eyebrow": "Tarifs",
-    "selfHosted": {
-      "ctaText": "Télécharger",
-      "featureApi": "Interfaces API, MCP et webhooks documentées",
-      "featureCommunity": "Assistance communautaire",
-      "featureN8n": "Interfaces pour une instance n8n distincte",
-      "featureRecords": "Enregistrements CRM principaux",
-      "featureUsers": "Utilisateurs de l’espace de travail",
-      "period": "source-available",
-      "price": "Cœur gratuit",
-      "tag": "Exécutez la Community Edition (source-available) et PostgreSQL sur votre serveur avec Docker Compose, dans le périmètre Starter, sans boîte de réception ni IA hébergée. Les services externes restent distincts.",
-      "title": "Auto-hébergé"
-    },
-    "subtitle": "Des formules transparentes, sans coûts cachés. Auto-hébergez gratuitement la Community Edition pour votre usage interne ; les services externes restent distincts. Ou essayez le Cloud gratuitement, sans carte bancaire.",
-    "title": "Simple, honnête, européen"
+      "ctaText": "Essai gratuit"
+    }
   },
   "HomepageWorkspacePrompt": {
     "live": "Espace en direct, explorez-le",

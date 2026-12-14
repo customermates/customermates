@@ -327,7 +327,9 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
 
         {currentLayout !== "calendar" && <GroupSummaryOptions store={store} />}
 
-        {boardGrouped && hiddenGroups.length > 0 && <HiddenBoardColumns groups={hiddenGroups} idPrefix={idPrefix} store={store} />}
+        {boardGrouped && hiddenGroups.length > 0 && (
+          <HiddenBoardColumns groups={hiddenGroups} idPrefix={idPrefix} store={store} />
+        )}
 
         {sortable.length > 0 && (
           <Section label={t("Common.sort.field")}>

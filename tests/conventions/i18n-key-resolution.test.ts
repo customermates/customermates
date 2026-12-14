@@ -352,21 +352,6 @@ const ERROR_CARD_DYNAMIC_KEYS = [
   "ErrorCard.onboardingSessionExpired",
 ] as const;
 const AUTH_SOCIAL_ERROR_KEYS = socialErrorMessageKeys();
-const HOMEPAGE_PRICING_VARIABLE_KEYS = [
-  "HomepagePricing.cloud.badge",
-  "HomepagePricing.cloud.compareText",
-  "HomepagePricing.cloud.featureBusiness",
-  "HomepagePricing.cloud.featureFree",
-  "HomepagePricing.cloud.featurePro",
-  "HomepagePricing.cloud.featureStarter",
-  "HomepagePricing.cloud.period",
-  "HomepagePricing.selfHosted.featureApi",
-  "HomepagePricing.selfHosted.featureCommunity",
-  "HomepagePricing.selfHosted.featureN8n",
-  "HomepagePricing.selfHosted.featureRecords",
-  "HomepagePricing.selfHosted.featureUsers",
-  "HomepagePricing.selfHosted.period",
-] as const;
 const DEFAULT_DATA_COLUMN_KEYS = [
   "Common.defaultData.contact.columnLabel",
   "Common.defaultData.deal.columnLabel",
@@ -593,19 +578,6 @@ const DYNAMIC_TEMPLATE_CONSUMERS = new Map<string, readonly string[]>([
   ["CommandPalette.synonyms.${*}", STATIC_COMMANDS.map((entry) => `CommandPalette.synonyms.${entry.id}`)],
   ["KeyboardShortcuts.groups.${*}", SHORTCUT_GROUPS.map((group) => `KeyboardShortcuts.groups.${group}`)],
   ["ErrorCard.${*}", ERROR_CARD_DYNAMIC_KEYS],
-  ["HomepagePricing.${*}.${*}", HOMEPAGE_PRICING_VARIABLE_KEYS],
-  ["HomepagePricing.${*}.ctaText", ["HomepagePricing.cloud.ctaText", "HomepagePricing.selfHosted.ctaText"]],
-  ["HomepagePricing.${*}.tag", ["HomepagePricing.cloud.tag", "HomepagePricing.selfHosted.tag"]],
-  ["HomepagePricing.${*}.title", ["HomepagePricing.cloud.title", "HomepagePricing.selfHosted.title"]],
-  [
-    "HomepagePricing.compare.${*}",
-    [
-      "HomepagePricing.compare.cancelAnytime",
-      "HomepagePricing.compare.gdpr",
-      "HomepagePricing.compare.noLimits",
-      "HomepagePricing.compare.openSource",
-    ],
-  ],
   ["Inbox.threadStates.${*}", THREAD_STATE_KEYS],
   ["Inbox.lastMessageDirections.${*}", LAST_MESSAGE_DIRECTION_KEYS],
   ["OnboardingWizard.ai.app.${*}.description", onboardingAppKeys("description")],

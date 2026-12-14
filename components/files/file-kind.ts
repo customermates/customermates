@@ -11,23 +11,21 @@ import {
   Presentation,
 } from "lucide-react";
 
-const FILE_KINDS = [
-  "pdf",
-  "spreadsheet",
-  "csv",
-  "document",
-  "presentation",
-  "json",
-  "markdown",
-  "html",
-  "text",
-  "image",
-  "audio",
-  "video",
-  "archive",
-  "other",
-] as const;
-type FileKind = (typeof FILE_KINDS)[number];
+type FileKind =
+  | "pdf"
+  | "spreadsheet"
+  | "csv"
+  | "document"
+  | "presentation"
+  | "json"
+  | "markdown"
+  | "html"
+  | "text"
+  | "image"
+  | "audio"
+  | "video"
+  | "archive"
+  | "other";
 
 const KIND_BY_MIME_TYPE: Record<string, FileKind> = {
   "application/pdf": "pdf",

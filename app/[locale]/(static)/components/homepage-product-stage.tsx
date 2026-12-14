@@ -35,12 +35,7 @@ import { ProductWindow } from "@/components/marketing/product-window";
 import { useHomepageMotion } from "./homepage-motion";
 import { SolutionStageImage } from "./solution-stage-image";
 import { type ProductStageTab, isSolutionStageTab } from "./solution-stage-tab";
-import {
-  type HomepageStageArea,
-  PRODUCT_DEMO_ANCHOR,
-  STAGE_AREAS,
-  stageAreaFromHash,
-} from "./homepage-stage-areas";
+import { type HomepageStageArea, PRODUCT_DEMO_ANCHOR, STAGE_AREAS, stageAreaFromHash } from "./homepage-stage-areas";
 
 export const PRODUCT_STAGE_INTERVAL_MS = 6_000;
 

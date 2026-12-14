@@ -91,10 +91,7 @@ export async function TemplateDetail({ locale, slug, visibility }: Props) {
   const trialHint = resolveCommercialTokens(t("trialHint"), locale);
 
   return (
-    <div
-      className="flex flex-col items-center justify-center"
-      data-template-page={slug}
-    >
+    <div className="flex flex-col items-center justify-center" data-template-page={slug}>
       <JsonLd
         schema={[
           breadcrumbListSchema([

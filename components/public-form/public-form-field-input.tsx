@@ -58,9 +58,7 @@ function ChoiceControl({ field, value, disabled, onChange, id, invalid, describe
     return (
       <div
         aria-describedby={describedBy}
-        aria-invalid={invalid}
         aria-labelledby={`${id}-label`}
-        aria-required={field.required}
         className="flex flex-col gap-2"
         id={id}
         role="group"

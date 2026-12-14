@@ -14,7 +14,7 @@ type SegmentedControlItem<Value extends string> = {
   disabled?: boolean;
   id?: string;
   controls?: string | false;
-} & ({ invalid?: false; invalidLabel?: undefined } | { invalid: boolean; invalidLabel: string });
+} & ({ invalid?: false; invalidLabel?: undefined } | { invalid?: boolean; invalidLabel: string });
 
 type Props<Value extends string> = {
   value: Value;

@@ -28,7 +28,6 @@ type InputRowKey =
   | "dateBetween"
   | "dateOlderThan";
 
-
 const INPUT_ROWS: { operator: FilterOperatorKey; key: InputRowKey }[] = [
   { operator: OperatorKey.notInLastDays, key: "dateOlderThan" },
   { operator: OperatorKey.contains, key: "dateIncludes" },

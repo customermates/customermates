@@ -288,7 +288,6 @@ describe("PublicFormTabStore draft edits", () => {
     expect(store.draft?.enabled).toBe(false);
     expect(store.edited).toBe(true);
   });
-
 });
 
 describe("PublicFormTabStore consent line", () => {

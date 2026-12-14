@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
-import { cn } from "@/core/utils/cn";
 import { IntlLink } from "@/i18n/navigation";
 
 type TopBarIndicatorButtonProps = Omit<ComponentProps<typeof Button>, "children" | "size" | "variant"> & {
@@ -40,10 +39,11 @@ export function TopBarIndicatorButton({
       {active && (
         <span
           aria-hidden="true"
-          className={cn(
-            "absolute size-2 rounded-full bg-primary",
-            compact ? "right-1.5 top-1.5" : "-right-0.5 -top-0.5",
-          )}
+          className={
+            compact
+              ? "absolute right-1.5 top-1.5 size-2 rounded-full bg-primary"
+              : "absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary"
+          }
         />
       )}
     </Button>

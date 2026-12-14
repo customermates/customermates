@@ -42,8 +42,8 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
       <button
         aria-controls={panelId}
         aria-expanded={open}
-        id={`${panelId}-trigger`}
         className="flex w-full min-w-0 items-center gap-3 px-4 py-2.5 text-left outline-none hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
+        id={`${panelId}-trigger`}
         type="button"
         onClick={() => runUserAction(() => agentRunsStore.toggle(job.id))}
       >
