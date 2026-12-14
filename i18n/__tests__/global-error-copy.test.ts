@@ -6,11 +6,7 @@ import { describe, expect, it } from "vitest";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 import { REPO_ROOT } from "@/tests/conventions/walk";
 
-import {
-  GLOBAL_ERROR_COPY,
-  defaultGlobalErrorFallback,
-  resolveGlobalErrorLocale,
-} from "../global-error-copy";
+import { GLOBAL_ERROR_COPY, defaultGlobalErrorFallback, resolveGlobalErrorLocale } from "../global-error-copy";
 
 type ErrorCardCatalog = {
   ErrorCard: Record<string, string>;

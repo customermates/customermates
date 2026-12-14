@@ -159,9 +159,8 @@ describe("chart colors", () => {
   });
 
   it("keep the semantic accent swatches on the strongest light fill of their hue", () => {
-    for (const color of [ChartColor.success1, ChartColor.warning1]) {
+    for (const color of [ChartColor.success1, ChartColor.warning1])
       expect(resolve(getChartColors()[color], "light")).toBe(ACCENT_SWATCHES[color]);
-    }
   });
 
   it("use no violet in any chart colour", () => {

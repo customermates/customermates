@@ -158,7 +158,9 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
     const summaries = store.grouping?.summaries;
     store.setViewOptions({
       grouping:
-        next === NONE_SELECT_VALUE || !entry ? null : { ...entry.grouping, ...(summaries?.length ? { summaries } : {}) },
+        next === NONE_SELECT_VALUE || !entry
+          ? null
+          : { ...entry.grouping, ...(summaries?.length ? { summaries } : {}) },
     });
   }
 
