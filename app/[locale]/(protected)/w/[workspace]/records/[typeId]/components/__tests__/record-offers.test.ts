@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { automationOffers, canOfferScheduleMeeting } from "../record-offers";
+import { automationOffers, cloudOnly } from "../record-offers";
 
 const TYPE_ID = "10000000-0000-4000-8000-000000000001";
 const OTHER_TYPE_ID = "10000000-0000-4000-8000-000000000002";
@@ -61,13 +61,13 @@ describe("automationOffers", () => {
   });
 });
 
-describe("canOfferScheduleMeeting", () => {
-  it("hides the action on self-hosted, where it only opens a not-available notice", () => {
-    expect(canOfferScheduleMeeting("self-hosted")).toBe(false);
+describe("cloudOnly", () => {
+  it("hides cloud-only actions on self-hosted, where they only open a not-available notice", () => {
+    expect(cloudOnly("self-hosted")).toBe(false);
   });
 
-  it("keeps the action in Cloud and in demo mode", () => {
-    expect(canOfferScheduleMeeting("cloud")).toBe(true);
-    expect(canOfferScheduleMeeting("demo")).toBe(true);
+  it("keeps cloud-only actions in Cloud and in demo mode", () => {
+    expect(cloudOnly("cloud")).toBe(true);
+    expect(cloudOnly("demo")).toBe(true);
   });
 });

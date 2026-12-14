@@ -8,8 +8,6 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { ExternalLink, Send, X } from "lucide-react";
 
-import { Action, Resource } from "@/generated/prisma";
-
 import { AppChip } from "@/components/chip/app-chip";
 import { ContactValue, type ContactClickAction } from "@/components/records/contact-value";
 import { FormControlRow } from "@/components/forms/form-control-row";
@@ -31,6 +29,7 @@ import { cn } from "@/core/utils/cn";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 
 import { ContactComposePopover } from "./contact-compose-popover";
+import { cloudOnly } from "./record-offers";
 
 type Props = {
   label: string;
@@ -62,16 +61,16 @@ export const RecordChannels = observer(
     const canEditChannels = recordChannels.canEdit;
     const canStartThread =
       recordChannels.canCompose() &&
-      userStore.can(Resource.inboxMessages, Action.create) &&
-      rootStore.appMode !== "self-hosted";
+      userStore.can("inboxMessages", "create") &&
+      cloudOnly(rootStore.appMode);
     const identifiers = recordChannels.channels;
     const entries = byChannelGroup(identifiers.map((identifier, index) => ({ ...identifier, index })));
     const inboxHref = recordChannels.inboxHref;
     const canOpenInbox = Boolean(
       inboxHref &&
         identifiers.length > 0 &&
-        rootStore.appMode !== "self-hosted" &&
-        userStore.canAccess(Resource.inboxMessages),
+        cloudOnly(rootStore.appMode) &&
+        userStore.canAccess("inboxMessages"),
     );
 
     useEffect(() => {
@@ -98,8 +97,8 @@ export const RecordChannels = observer(
         isCurrentRecord() &&
         isCurrentCompose() &&
         actorId === userStore.user?.id &&
-        userStore.can(Resource.inboxMessages, Action.create) &&
-        rootStore.appMode !== "self-hosted" &&
+        userStore.can("inboxMessages", "create") &&
+        cloudOnly(rootStore.appMode) &&
         recordChannels.canCompose() &&
         !threadComposeStore.isLoading &&
         recordChannels.channels.some(

@@ -80,7 +80,7 @@ const AddChannelSearchField = observer(
   },
 );
 
-export const RecordChannelPopover = observer(({ editor }: { editor: RecordEditorStore }) => {
+export const RecordChannelPopover = observer(function RecordChannelPopover({ editor }: { editor: RecordEditorStore }) {
   const t = useTranslations();
   const [store] = useState(() => new RecordChannelStore(editor));
 

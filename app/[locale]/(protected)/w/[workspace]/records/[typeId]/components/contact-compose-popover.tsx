@@ -15,7 +15,7 @@ type Props = {
   provider: MessagingProvider;
 };
 
-export const ContactComposePopover = observer(({ provider }: Props) => {
+export const ContactComposePopover = observer(function ContactComposePopover({ provider }: Props) {
   const t = useTranslations();
   const { connectedAccountsStore, subscriptionStore } = useRootStore();
   const subscription = subscriptionStore.subscription;
