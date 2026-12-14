@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "InMail and LinkedIn product options require a LinkedIn account.",
       "linkedinProductUnavailable": "This LinkedIn account does not have that product connected.",
       "magicLinkRateLimited": "Too many sign-in links were requested for this email. Wait an hour or sign in another way.",
+      "mcpRedirectUriUnusable": "The app asked to be sent back to an address Customermates does not accept, so the connection was cancelled. Connect the app again; if this keeps happening, contact the app's developer.",
       "memberReferenceRequired": "Name the member by userId or email.",
       "messageContentRequired": "Add a message or an attachment.",
       "messageNotFound": "This message is no longer available.",
@@ -2036,6 +2037,7 @@
       "operatorTrialEndRequired": "A trial end date cannot be removed, only moved. Clearing it would leave the workspace on a trial that never expires.",
       "operatorUnavailable": "The requested correction is not available for the current account configuration.",
       "passwordInvalid": "Password must be between 8 and 128 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
+      "passwordGuessable": "This password is easy to guess. Choose one that is not a common password and does not contain your email address.",
       "passwordMismatch": "Passwords must match.",
       "permissionDenied": "This action is not available with your current permissions.",
       "planMemberLimitReached": "The Free plan includes {limit, plural, one {one person} other {# people}} per workspace, counting pending join requests. Teams start on Starter ({price} per user per month).",
@@ -2109,6 +2111,7 @@
       "routineEditNotOwner": "Only the automation owner can change its setup or activation.",
       "routineLimitReached": "Your plan includes {limit} scheduled automations per user. Upgrade your plan for a higher allowance.",
       "routineNotFound": "Automation ID not found or not accessible.",
+      "routinesCloudOnly": "Routines are available on Customermates Cloud only. On a self-hosted instance, use automations or connect an AI client through the MCP server.",
       "routineOwnerIneligible": "The automation owner must be an active member of this company.",
       "routineRunCursorInvalid": "That page link for the run history is no longer valid. Reload the history and try again.",
       "routineRunNotOwner": "Only the person who owns this automation can run it, because it spends their AI credits.",
@@ -2269,6 +2272,17 @@
         },
         "relation": {
           "created": "Relation Created"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Billing Usage Viewed"
+        },
+        "users": {
+          "detail": "Member Account Viewed"
+        },
+        "workspace": {
+          "read": "Workspace Viewed"
         }
       },
       "public_link": {
@@ -3458,6 +3472,7 @@
     "imageUrlPrompt": "Enter image URL",
     "italic": "Italic",
     "link": "Link",
+    "loadRemoteImage": "Load image from {host}",
     "noResults": "No results",
     "normalText": "Normal Text",
     "numberedList": "Numbered List",
@@ -3922,7 +3937,7 @@
     "saved": "Incoming webhook saved",
     "security": "Signature check",
     "signatureHeader": "Signature header",
-    "signatureHelp": "With a signing secret, every request must send the hex HMAC-SHA256 of the raw body in this header. Bodies larger than 256 KB are refused.",
+    "signatureHelp": "With a signing secret, every request must send t=…,v1=… in this header: the Unix time in seconds and the hex HMAC-SHA256 of that time, a dot and the raw body. Requests signed more than 5 minutes before or after the server time are refused, and so are bodies larger than 256 KB.",
     "signingSecret": "Signing secret (optional)",
     "test": "Save and test with the sample",
     "url": "Secret address",
@@ -4658,8 +4673,10 @@
     "navigation": "Audit Log",
     "values": {
       "action": {
+        "adConversionExportRead": "Ad conversions exported",
         "adConversionUpload": "Ad conversion upload to Google Ads",
         "auditRead": "Operator audit read",
+        "billingUsageRead": "Billing usage read",
         "candidateRead": "Operator candidate read",
         "companyRead": "Workspace read",
         "creditAdjustmentCreate": "Credit correction recorded",
@@ -4667,6 +4684,7 @@
         "enterpriseAllowanceUpdate": "Enterprise allowance updated",
         "enterpriseFileStorageUpdate": "Enterprise file storage updated",
         "overviewRead": "Hosted-AI overview read",
+        "riskSummaryRead": "Risk summary read",
         "subscriptionSnapshotCorrect": "Workspace subscription corrected",
         "subscriptionTermsUpdate": "Subscription terms updated",
         "userDetailRead": "User detail read",
@@ -4675,6 +4693,8 @@
         "userStatusUpdate": "Account status updated",
         "userSummaryRead": "User summary read",
         "workspaceDelete": "Workspace deleted",
+        "workspaceListRead": "Workspace list read",
+        "workspaceRead": "Workspace details read",
         "workspaceTagsUpdate": "Workspace tags updated"
       },
       "source": {
@@ -6045,6 +6065,7 @@
     "summaryField": "Summary field",
     "systemActors": {
       "messaging": "Messaging sync",
+      "operator": "Customermates staff",
       "other": "System",
       "trash": "Trash cleanup"
     },
@@ -7052,6 +7073,7 @@
   },
   "VerifyEmailCard": {
     "body": "Enter the 6-digit code we emailed to <strong>{email}</strong>. No valid code at hand? Send a new one.",
+    "existingAccountNote": "If this address already has an account, we emailed a sign-in link instead of a code.",
     "invitationFrom": "Invitation from {inviterName}",
     "retiredLink": "Email addresses are now confirmed with a code instead of a link. Send a new code and enter it here.",
     "retiredLinkSignedOut": "Email addresses are now confirmed with a code instead of a link. Sign in, then enter the code we email you.",

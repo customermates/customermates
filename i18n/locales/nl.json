@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "InMail en LinkedIn-productopties vereisen een LinkedIn-account.",
       "linkedinProductUnavailable": "Bij dit LinkedIn-account is dat product niet verbonden.",
       "magicLinkRateLimited": "Er zijn te veel inloglinks aangevraagd voor dit e-mailadres. Wacht een uur of log op een andere manier in.",
+      "mcpRedirectUriUnusable": "De app wil terugkeren naar een adres dat Customermates niet accepteert, daarom is de verbinding geannuleerd. Verbind de app opnieuw; gebeurt dit weer, neem dan contact op met de ontwikkelaar van de app.",
       "memberReferenceRequired": "Noem het lid met userId of e-mailadres.",
       "messageContentRequired": "Voeg een bericht of een bijlage toe.",
       "messageNotFound": "Dit bericht is niet meer beschikbaar.",
@@ -2036,6 +2037,7 @@
       "operatorTrialEndRequired": "Een einddatum van de proefperiode kan niet worden verwijderd, alleen worden verschoven. Als je deze wist, blijft de werkruimte in een proefperiode die nooit verloopt.",
       "operatorUnavailable": "De gevraagde correctie is niet beschikbaar voor de huidige accountconfiguratie.",
       "passwordInvalid": "Het wachtwoord moet tussen 8 en 128 tekens lang zijn en minstens één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten.",
+      "passwordGuessable": "Dit wachtwoord is makkelijk te raden. Kies er een dat geen veelgebruikt wachtwoord is en je e-mailadres niet bevat.",
       "passwordMismatch": "Wachtwoorden moeten overeenkomen.",
       "permissionDenied": "Deze actie is niet beschikbaar met je huidige rechten.",
       "planMemberLimitReached": "Het Free-pakket bevat {limit, plural, one {één persoon} other {# personen}} per werkruimte, inclusief openstaande verzoeken om lid te worden. Teams beginnen bij Starter ({price} per gebruiker per maand).",
@@ -2109,6 +2111,7 @@
       "routineEditNotOwner": "Alleen de eigenaar van de automatisering kan de instelling of activering wijzigen.",
       "routineLimitReached": "Je pakket bevat {limit} geplande automatiseringen per gebruiker. Upgrade je pakket voor een hoger contingent.",
       "routineNotFound": "ID van de automatisering niet gevonden of niet toegankelijk.",
+      "routinesCloudOnly": "Routines zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie automatiseringen of verbind een AI-client via de MCP-server.",
       "routineOwnerIneligible": "De eigenaar van de automatisering moet een actief lid van dit bedrijf zijn.",
       "routineRunCursorInvalid": "Die paginalink voor de uitvoeringsgeschiedenis is niet meer geldig. Laad de geschiedenis opnieuw en probeer het nogmaals.",
       "routineRunNotOwner": "Alleen de persoon die eigenaar van deze automatisering is, kan deze uitvoeren, omdat daarvoor de AI-credits van die persoon worden gebruikt.",
@@ -2269,6 +2272,17 @@
         },
         "relation": {
           "created": "Relatie aangemaakt"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Factureerbaar gebruik bekeken"
+        },
+        "users": {
+          "detail": "Ledenaccount bekeken"
+        },
+        "workspace": {
+          "read": "Werkruimte bekeken"
         }
       },
       "public_link": {
@@ -3458,6 +3472,7 @@
     "imageUrlPrompt": "Voer de afbeeldings-URL in",
     "italic": "Cursief",
     "link": "Link",
+    "loadRemoteImage": "Afbeelding van {host} laden",
     "noResults": "Geen resultaten",
     "normalText": "Gewone tekst",
     "numberedList": "Genummerde lijst",
@@ -3922,7 +3937,7 @@
     "saved": "Inkomende webhook opgeslagen",
     "security": "Handtekeningcontrole",
     "signatureHeader": "Handtekening-header",
-    "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header de hex-HMAC-SHA256 van de ruwe body meesturen. Bodies groter dan 256 KB worden geweigerd.",
+    "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header t=…,v1=… meesturen: de Unix-tijd in seconden en de hex-HMAC-SHA256 van die tijd, een punt en de ruwe body. Verzoeken die meer dan 5 minuten voor of na de servertijd zijn ondertekend, worden geweigerd, net als bodies groter dan 256 KB.",
     "signingSecret": "Ondertekeningsgeheim (optioneel)",
     "test": "Opslaan en testen met het voorbeeld",
     "url": "Geheim adres",
@@ -4658,16 +4673,19 @@
     "navigation": "Auditlog",
     "values": {
       "action": {
-        "adConversionUpload": "Upload van advertentieconversies naar Google Ads",
+        "adConversionExportRead": "Advertentieconversies geëxporteerd",
+        "adConversionUpload":"Upload van advertentieconversies naar Google Ads",
         "auditRead": "Audit door operator ingezien",
-        "candidateRead": "Kandidaat door operator ingezien",
+        "billingUsageRead": "Factureerbaar gebruik ingezien",
+        "candidateRead":"Kandidaat door operator ingezien",
         "companyRead": "Werkruimte ingezien",
         "creditAdjustmentCreate": "Creditcorrectie vastgelegd",
         "creditBalanceReset": "Creditsaldo gereset",
         "enterpriseAllowanceUpdate": "Enterprise-tegoed bijgewerkt",
         "enterpriseFileStorageUpdate": "Enterprise-bestandsopslag bijgewerkt",
         "overviewRead": "Overzicht gehoste AI ingezien",
-        "subscriptionSnapshotCorrect": "Abonnement van werkruimte gecorrigeerd",
+        "riskSummaryRead": "Risico-overzicht ingezien",
+        "subscriptionSnapshotCorrect":"Abonnement van werkruimte gecorrigeerd",
         "subscriptionTermsUpdate": "Abonnementsvoorwaarden bijgewerkt",
         "userDetailRead": "Gebruikersgegevens ingezien",
         "userListRead": "Gebruikerslijst ingezien",
@@ -4675,7 +4693,9 @@
         "userStatusUpdate": "Accountstatus bijgewerkt",
         "userSummaryRead": "Gebruikersoverzicht ingezien",
         "workspaceDelete": "Werkruimte verwijderd",
-        "workspaceTagsUpdate": "Tags van werkruimte bijgewerkt"
+        "workspaceListRead": "Werkruimtelijst ingezien",
+        "workspaceRead": "Werkruimtegegevens ingezien",
+        "workspaceTagsUpdate":"Tags van werkruimte bijgewerkt"
       },
       "source": {
         "operator": "Operator",
@@ -6045,6 +6065,7 @@
     "summaryField": "Samenvattingsveld",
     "systemActors": {
       "messaging": "Berichtensynchronisatie",
+      "operator": "Customermates-team",
       "other": "Systeem",
       "trash": "Prullenbak opschonen"
     },
@@ -7052,6 +7073,7 @@
   },
   "VerifyEmailCard": {
     "body": "Voer de 6-cijferige code in die we naar <strong>{email}</strong> hebben gestuurd. Geen geldige code bij de hand? Vraag een nieuwe aan.",
+    "existingAccountNote": "Heeft dit adres al een account, dan hebben we in plaats van een code een inloglink gestuurd.",
     "invitationFrom": "Uitnodiging van {inviterName}",
     "retiredLink": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Vraag een nieuwe code aan en voer hem hier in.",
     "retiredLinkSignedOut": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Log in en voer daarna de code in die we je sturen.",

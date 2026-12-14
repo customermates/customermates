@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "Le opzioni InMail e prodotto LinkedIn richiedono un account LinkedIn.",
       "linkedinProductUnavailable": "Questo account LinkedIn non ha quel prodotto collegato.",
       "magicLinkRateLimited": "Sono stati richiesti troppi link di accesso per questa e-mail. Attendi un’ora o accedi in un altro modo.",
+      "mcpRedirectUriUnusable": "L’app ha chiesto di tornare a un indirizzo che Customermates non accetta, quindi la connessione è stata annullata. Collega di nuovo l’app; se succede ancora, contatta il suo sviluppatore.",
       "memberReferenceRequired": "Indica il membro con userId o email.",
       "messageContentRequired": "Aggiungi un messaggio o un allegato.",
       "messageNotFound": "Questo messaggio non è più disponibile.",
@@ -2036,6 +2037,7 @@
       "operatorTrialEndRequired": "La data di fine prova non può essere rimossa, solo spostata. Cancellarla lascerebbe l'area di lavoro su una prova che non scade mai.",
       "operatorUnavailable": "La correzione richiesta non è disponibile per la configurazione corrente dell’account.",
       "passwordInvalid": "La password deve contenere tra 8 e 128 caratteri e includere almeno una lettera maiuscola, una minuscola, un numero e un carattere speciale.",
+      "passwordGuessable": "Questa password è facile da indovinare. Scegline una che non sia una password comune e che non contenga il tuo indirizzo email.",
       "passwordMismatch": "Le password devono coincidere.",
       "permissionDenied": "Questa azione non è disponibile con le tue autorizzazioni attuali.",
       "planMemberLimitReached": "Il piano Free include {limit, plural, one {una persona} other {# persone}} per spazio di lavoro, contando le richieste di accesso in sospeso. I team iniziano con Starter ({price} per utente al mese).",
@@ -2109,6 +2111,7 @@
       "routineEditNotOwner": "Solo il proprietario può modificare la configurazione o l’attivazione di questa automazione.",
       "routineLimitReached": "Il tuo piano include {limit} automazioni pianificate per utente. Passa a un piano con un limite più alto.",
       "routineNotFound": "ID dell’automazione non trovato o non accessibile.",
+      "routinesCloudOnly": "Le routine sono disponibili solo su Customermates Cloud. Su un’istanza self-hosted usa le automazioni o collega un client IA tramite il server MCP.",
       "routineOwnerIneligible": "Il proprietario dell’automazione deve essere un membro attivo di questa azienda.",
       "routineRunCursorInvalid": "Questo link di pagina della cronologia delle esecuzioni non è più valido. Ricarica la cronologia e riprova.",
       "routineRunNotOwner": "Solo chi possiede questa automazione può eseguirla, perché consuma i suoi crediti IA.",
@@ -2269,6 +2272,17 @@
         },
         "relation": {
           "created": "Relazione creata"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Utilizzo fatturabile consultato"
+        },
+        "users": {
+          "detail": "Account del membro consultato"
+        },
+        "workspace": {
+          "read": "Spazio di lavoro consultato"
         }
       },
       "public_link": {
@@ -3458,6 +3472,7 @@
     "imageUrlPrompt": "Inserisci l'URL dell'immagine",
     "italic": "Corsivo",
     "link": "Link",
+    "loadRemoteImage": "Carica immagine da {host}",
     "noResults": "Nessun risultato",
     "normalText": "Testo normale",
     "numberedList": "Elenco numerato",
@@ -3922,7 +3937,7 @@
     "saved": "Webhook in entrata salvato",
     "security": "Verifica della firma",
     "signatureHeader": "Header della firma",
-    "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questo header l'HMAC-SHA256 esadecimale del corpo grezzo. I corpi oltre 256 KB vengono rifiutati.",
+    "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questo header t=…,v1=…: l'ora Unix in secondi e l'HMAC-SHA256 esadecimale di quell'ora, un punto e il corpo grezzo. Le richieste firmate più di 5 minuti prima o dopo l'ora del server vengono rifiutate, così come i corpi oltre 256 KB.",
     "signingSecret": "Segreto di firma (facoltativo)",
     "test": "Salva e prova con l'esempio",
     "url": "Indirizzo segreto",
@@ -4658,16 +4673,19 @@
     "navigation": "Registro di audit",
     "values": {
       "action": {
-        "adConversionUpload": "Caricamento delle conversioni pubblicitarie su Google Ads",
+        "adConversionExportRead": "Conversioni pubblicitarie esportate",
+        "adConversionUpload":"Caricamento delle conversioni pubblicitarie su Google Ads",
         "auditRead": "Audit operatore letto",
-        "candidateRead": "Candidato operatore letto",
+        "billingUsageRead": "Utilizzo fatturabile letto",
+        "candidateRead":"Candidato operatore letto",
         "companyRead": "Spazio di lavoro letto",
         "creditAdjustmentCreate": "Correzione di crediti registrata",
         "creditBalanceReset": "Saldo crediti azzerato",
         "enterpriseAllowanceUpdate": "Assegnazione Enterprise aggiornata",
         "enterpriseFileStorageUpdate": "Spazio per i file Enterprise aggiornato",
         "overviewRead": "Panoramica Hosted-AI letta",
-        "subscriptionSnapshotCorrect": "Abbonamento dello spazio di lavoro corretto",
+        "riskSummaryRead": "Riepilogo dei rischi letto",
+        "subscriptionSnapshotCorrect":"Abbonamento dello spazio di lavoro corretto",
         "subscriptionTermsUpdate": "Condizioni di abbonamento aggiornate",
         "userDetailRead": "Dettaglio utente letto",
         "userListRead": "Elenco utenti letto",
@@ -4675,7 +4693,9 @@
         "userStatusUpdate": "Stato account aggiornato",
         "userSummaryRead": "Riepilogo utenti letto",
         "workspaceDelete": "Spazio di lavoro eliminato",
-        "workspaceTagsUpdate": "Etichette dell'area di lavoro aggiornate"
+        "workspaceListRead": "Elenco degli spazi di lavoro letto",
+        "workspaceRead": "Dettagli dello spazio di lavoro letti",
+        "workspaceTagsUpdate":"Etichette dell'area di lavoro aggiornate"
       },
       "source": {
         "operator": "Operatore",
@@ -6045,6 +6065,7 @@
     "summaryField": "Campo del riepilogo",
     "systemActors": {
       "messaging": "Sincronizzazione messaggi",
+      "operator": "Team Customermates",
       "other": "Sistema",
       "trash": "Pulizia del cestino"
     },
@@ -7052,6 +7073,7 @@
   },
   "VerifyEmailCard": {
     "body": "Inserisci il codice a 6 cifre che abbiamo inviato a <strong>{email}</strong>. Non hai un codice valido? Richiedine uno nuovo.",
+    "existingAccountNote": "Se questo indirizzo ha già un account, abbiamo inviato un link di accesso invece di un codice.",
     "invitationFrom": "Invito da {inviterName}",
     "retiredLink": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Richiedi un nuovo codice e inseriscilo qui.",
     "retiredLinkSignedOut": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Accedi e poi inserisci il codice che ti inviamo.",
