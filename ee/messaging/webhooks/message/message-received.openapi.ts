@@ -22,7 +22,7 @@ export const WebhookMessagingMessageReceivedSchema = EventEnvelopeSchema.extend(
 export const webhookMessagingMessageReceivedOperation: ZodOpenApiOperationObject = {
   operationId: "webhookMessagingMessageReceived",
   summary: "Message Received",
-  description: "Sent when a new chat message or email is ingested on a connected account.",
+  description: "Sent when a new chat message is ingested on a connected account.",
   tags: ["webhooks"],
   requestBody: {
     content: {

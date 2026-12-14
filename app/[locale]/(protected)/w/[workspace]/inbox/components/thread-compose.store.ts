@@ -25,6 +25,7 @@ import { defaultEmailSettings } from "@/ee/messaging/email-settings";
 import { composeEmailBodies } from "@/ee/messaging/outbound/email-signature";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { DRAFT_REFUSAL_CODES } from "@/ee/messaging/draft-send";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { formatBytes } from "@/core/utils/format-bytes";
 
@@ -85,16 +86,6 @@ function fileIdsOf(files: readonly DraftFile[]): string[] {
   return files.flatMap((file) => (file.fileId ? [file.fileId] : []));
 }
 
-const DRAFT_REFUSALS = new Set<string>([
-  CustomErrorCode.draftChanged,
-  CustomErrorCode.draftRecipientsChanged,
-  CustomErrorCode.draftSendInProgress,
-  CustomErrorCode.draftSendOutcomeUnknown,
-  CustomErrorCode.draftAlreadySent,
-  CustomErrorCode.draftMessageNotFound,
-  CustomErrorCode.draftTargetMismatch,
-]);
-
 const DRAFT_BINDING_LOST = new Set<string>([
   CustomErrorCode.draftMessageNotFound,
   CustomErrorCode.draftTargetMismatch,
@@ -102,7 +93,7 @@ const DRAFT_BINDING_LOST = new Set<string>([
 ]);
 
 function isDraftRefusal(code: string | undefined): code is CustomErrorCode {
-  return Boolean(code && DRAFT_REFUSALS.has(code));
+  return Boolean(code && DRAFT_REFUSAL_CODES.has(code));
 }
 
 export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {

@@ -169891,7 +169891,7 @@
       "post": {
         "operationId": "webhookMessagingMessageReceived",
         "summary": "Message Received",
-        "description": "Sent when a new chat message or email is ingested on a connected account.",
+        "description": "Sent when a new chat message is ingested on a connected account.",
         "tags": [
           "webhooks"
         ],
@@ -169915,7 +169915,7 @@
       "post": {
         "operationId": "webhookMessagingMessageUpdated",
         "summary": "Message Updated",
-        "description": "Sent when the provider reports an edit or status change for an ingested message.",
+        "description": "Sent when the provider reports an edit of an ingested message.",
         "tags": [
           "webhooks"
         ],
@@ -169963,7 +169963,7 @@
       "post": {
         "operationId": "webhookMessagingMessageReaction",
         "summary": "Message Reaction",
-        "description": "Sent when a reaction is added to or removed from a message.",
+        "description": "Sent when a reaction is added to a message.",
         "tags": [
           "webhooks"
         ],
@@ -170035,7 +170035,7 @@
       "post": {
         "operationId": "webhookMessagingChatUpdated",
         "summary": "Chat Updated",
-        "description": "Sent when a chat thread's provider attributes change (name, mute state, read state).",
+        "description": "Sent when a chat thread's provider attributes change (name, description or type).",
         "tags": [
           "webhooks"
         ],

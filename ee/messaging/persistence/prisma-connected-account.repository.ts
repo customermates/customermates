@@ -30,10 +30,10 @@ import type { FindUsableAccountRepo } from "./find-usable-account.repo";
 import type { FindAccountByUnipileIdUnscopedRepo } from "./find-account-by-unipile-id-unscoped.repo";
 import type { DeleteAccountForBillingRepo } from "../connect/delete-account-for-billing.repo";
 import type { DeleteAccountsForPlanConnectedAccountRepo } from "../connect/delete-accounts-for-plan-connected-account.repo";
-import type { DeleteConnectedAccountsForExpiredTrialsRepo } from "@/ee/lifecycle/delete-connected-accounts-for-expired-trials.interactor";
-import type { DeleteConnectedAccountsForInactiveOwnersRepo } from "@/ee/lifecycle/delete-connected-accounts-for-inactive-owners.interactor";
+import type { DeleteConnectedAccountsForExpiredTrialsRepo } from "@/ee/lifecycle/delete-connected-accounts-for-expired-trials.repo";
+import type { DeleteConnectedAccountsForInactiveOwnersRepo } from "@/ee/lifecycle/delete-connected-accounts-for-inactive-owners.repo";
 import type { LeaveWorkspaceChannelsRepo } from "@/features/workspace/leave-workspace-channels.repo";
-import type { DeleteOrphanedUnipileAccountsRepo } from "@/ee/lifecycle/delete-orphaned-unipile-accounts.interactor";
+import type { DeleteOrphanedUnipileAccountsRepo } from "@/ee/lifecycle/delete-orphaned-unipile-accounts.repo";
 import type { RefreshInboxRepo } from "../inbox/refresh-inbox.repo";
 import type { SetSelectedFoldersRepo } from "../connect/set-selected-folders.repo";
 import type { FindConnectedAccountsByIdsRepo } from "../find-connected-accounts-by-ids.repo";
@@ -435,8 +435,7 @@ export class PrismaConnectedAccountRepo
     const row = await this.prisma.connectedAccount.findFirstOrThrow({
       where: {
         id,
-        companyId: this.companyId,
-        OR: [{ userId: this.userId }, { shared: true }],
+        ...accessibleConnectedAccountWhere(this.companyId, this.userId),
       },
     });
 
@@ -754,8 +753,7 @@ export class PrismaConnectedAccountRepo
 
     const rows = await this.prisma.connectedAccount.findMany({
       where: {
-        companyId: this.companyId,
-        OR: [{ userId: this.userId }, { shared: true }],
+        ...accessibleConnectedAccountWhere(this.companyId, this.userId),
       },
       select: this.dtoSelect,
       orderBy: { createdAt: "desc" },
@@ -851,8 +849,7 @@ export class PrismaConnectedAccountRepo
 
     const rows = await this.prisma.connectedAccount.findMany({
       where: {
-        companyId: this.companyId,
-        OR: [{ userId: this.userId }, { shared: true }],
+        ...accessibleConnectedAccountWhere(this.companyId, this.userId),
       },
       select: { status: true },
     });
@@ -863,8 +860,7 @@ export class PrismaConnectedAccountRepo
   async listAccountsForRefresh() {
     return this.prisma.connectedAccount.findMany({
       where: {
-        companyId: this.companyId,
-        OR: [{ userId: this.userId }, { shared: true }],
+        ...accessibleConnectedAccountWhere(this.companyId, this.userId),
       },
       select: { id: true, userId: true, unipileAccountId: true, status: true },
     });

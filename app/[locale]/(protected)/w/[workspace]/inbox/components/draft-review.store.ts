@@ -8,23 +8,13 @@ import { BaseStore } from "@/core/base/base.store";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { CustomErrorCode } from "@/core/validation/validation.types";
+import { DRAFT_REFUSAL_CODES } from "@/ee/messaging/draft-send";
 import { isDraftThreadId, isEmailProvider } from "@/ee/messaging/provider";
 
 import { countReviewDraftsAction, discardDraftAction, listReviewDraftsAction, saveDraftAction } from "../actions";
 import { isSendableDraft, sendSavedDraft } from "./send-saved-draft";
 
 type ReviewStatus = "idle" | "loading" | "ready" | "error";
-
-const STALE_DRAFT_CODES = new Set<string>([
-  CustomErrorCode.draftChanged,
-  CustomErrorCode.draftRecipientsChanged,
-  CustomErrorCode.draftAlreadySent,
-  CustomErrorCode.draftMessageNotFound,
-  CustomErrorCode.draftTargetMismatch,
-  CustomErrorCode.draftSendInProgress,
-  CustomErrorCode.draftSendOutcomeUnknown,
-]);
 
 export function draftRecipients(item: ReviewDraft): string[] {
   const saved = item.draft.recipients.to.map((recipient) => recipient.identifier).filter(Boolean);
@@ -262,7 +252,7 @@ export class DraftReviewStore extends BaseStore {
       if (!result.ok) {
         const code = "code" in result ? result.code : undefined;
         this.refuse(result);
-        if (code && STALE_DRAFT_CODES.has(code) && generation === this.generation) await this.load();
+        if (code && DRAFT_REFUSAL_CODES.has(code) && generation === this.generation) await this.load();
         return;
       }
       const recorded = Boolean(result.data.message || result.data.messageId) || !isEmailProvider(draft.provider);
