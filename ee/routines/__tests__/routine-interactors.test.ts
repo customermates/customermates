@@ -36,7 +36,7 @@ import { UpsertRoutineInteractor } from "../upsert-routine.interactor";
 import { PruneRoutineRunsInteractor } from "../prune-routine-runs.interactor";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { WebhookEventSchema } from "@/features/webhook/webhook.schema";
-import { RoutineLimitExceededError, type RoutineCountLimit } from "../routine-run-limits";
+import { ROUTINE_RUN_PRUNE_BATCH_LIMIT, RoutineLimitExceededError, type RoutineCountLimit } from "../routine-run-limits";
 import { runWithTenant } from "@/core/decorators/tenant-context";
 import { ForbiddenError } from "@/core/errors/app-errors";
 
@@ -1533,6 +1533,35 @@ describe("PruneRoutineRunsInteractor", () => {
     expect(result).toEqual({ pruned: 2 });
     expect(repo.deleteRoutineRunsUnscoped).toHaveBeenCalledWith(["run-1", "run-2"]);
     expect(repo.findExpiredRoutineRunsUnscoped.mock.calls[0][0]).toEqual(new Date("2026-06-04T00:00:00Z"));
+  });
+
+  it("keeps deleting in batches until no expired run is left, so more than one batch a day still meets the retention", async () => {
+    const batch = (prefix: string, size: number) =>
+      Array.from({ length: size }, (_, index) => ({ id: `${prefix}-${index}`, conversationId: null }));
+    const repo = {
+      findExpiredRoutineRunsUnscoped: vi
+        .fn()
+        .mockResolvedValueOnce(batch("a", ROUTINE_RUN_PRUNE_BATCH_LIMIT))
+        .mockResolvedValueOnce(batch("b", ROUTINE_RUN_PRUNE_BATCH_LIMIT))
+        .mockResolvedValueOnce(batch("c", 3))
+        .mockResolvedValue([]),
+      deleteRoutineRunsUnscoped: vi.fn((ids: string[]) => Promise.resolve(ids.length)),
+    };
+
+    const result = await new PruneRoutineRunsInteractor(repo as never).invoke();
+
+    expect(result).toEqual({ pruned: 2 * ROUTINE_RUN_PRUNE_BATCH_LIMIT + 3 });
+    expect(repo.deleteRoutineRunsUnscoped).toHaveBeenCalledTimes(3);
+  });
+
+  it("stops when a batch deletes nothing, so a run that cannot be deleted does not loop forever", async () => {
+    const repo = {
+      findExpiredRoutineRunsUnscoped: vi.fn().mockResolvedValue([{ id: "stuck", conversationId: null }]),
+      deleteRoutineRunsUnscoped: vi.fn().mockResolvedValue(0),
+    };
+
+    await expect(new PruneRoutineRunsInteractor(repo as never).invoke()).resolves.toEqual({ pruned: 0 });
+    expect(repo.deleteRoutineRunsUnscoped).toHaveBeenCalledOnce();
   });
 
   it("does nothing when no run is old enough", async () => {
