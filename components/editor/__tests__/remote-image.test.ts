@@ -30,8 +30,13 @@ describe("isOwnImageSource", () => {
     "https://crm.example.com.evil.test/a.png",
     "//tracker.example.net/pixel.png",
     "/\\tracker.example.net/pixel.png",
-  ])("treats %s as an outside host", (src) => {
+    "/\t/tracker.example.net/pixel.png",
+    "/\n/tracker.example.net/pixel.png",
+    "\r//tracker.example.net/pixel.png",
+    " \u0000//tracker.example.net/pixel.png",
+  ])("treats %j as an outside host, the way a browser resolves it", (src) => {
     expect(isOwnImageSource(src, ORIGIN)).toBe(false);
+    expect(isOwnImageSource(src, null)).toBe(false);
   });
 
   it("treats absolute addresses as outside hosts while the origin is unknown during a server render", () => {

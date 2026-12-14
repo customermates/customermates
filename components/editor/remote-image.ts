@@ -1,16 +1,18 @@
 const INLINE_SOURCE = /^(?:data|blob):/i;
+const STRIPPED_BY_URL_PARSER = /[\t\n\r]/g;
+const TRIMMED_BY_URL_PARSER = /^[\u0000- ]+|[\u0000- ]+$/g;
+const SERVER_RENDER_ORIGIN = "https://own-origin.invalid";
 
 const loadedRemoteSources = new Set<string>();
 
 export function isOwnImageSource(src: string, origin: string | null): boolean {
-  const source = src.trim();
+  const source = src.replace(STRIPPED_BY_URL_PARSER, "").replace(TRIMMED_BY_URL_PARSER, "");
   if (!source) return true;
   if (INLINE_SOURCE.test(source)) return true;
-  if (source.startsWith("/") && !source.startsWith("//") && !source.startsWith("/\\")) return true;
-  if (!origin) return false;
 
+  const base = origin ?? SERVER_RENDER_ORIGIN;
   try {
-    return new URL(source, origin).origin === origin;
+    return new URL(source, base).origin === new URL(base).origin;
   } catch {
     return false;
   }
