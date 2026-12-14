@@ -36,10 +36,8 @@ function distinguishedInEveryLocale(a: string, b: string, translations: readonly
   );
 }
 
-function enforce(violations: string[], allowlist: Allowlist, exemptions: Allowlist = {}) {
-  const current = violations.filter((violation) => !(violation in exemptions));
-  expect(current.filter((violation) => !(violation in allowlist))).toEqual([]);
-  expect(Object.keys(allowlist).filter((entry) => !current.includes(entry))).toEqual([]);
+function enforce(violations: string[], exemptions: Allowlist = {}) {
+  expect(violations.filter((violation) => !(violation in exemptions))).toEqual([]);
   expect(Object.keys(exemptions).filter((entry) => !violations.includes(entry))).toEqual([]);
 }
 
@@ -76,11 +74,9 @@ const SHARED_ACTION_WORD_EXEMPTIONS: Allowlist = {
     "Mate rejecting a proposed action is its own decision, not the shared footer Cancel; single consumer, so no new Common key",
 };
 
-const SHARED_ACTION_WORD_ALLOWLIST: Allowlist = {};
-
 describe("rules 30 and 58: shared action words come from one key", () => {
   it("labels the shared action words only through their Common.actions key", () => {
-    enforce(sharedActionWordViolations(EN, TRANSLATIONS), SHARED_ACTION_WORD_ALLOWLIST, SHARED_ACTION_WORD_EXEMPTIONS);
+    enforce(sharedActionWordViolations(EN, TRANSLATIONS), SHARED_ACTION_WORD_EXEMPTIONS);
   });
 
   it("recognizes a duplicated action word", () => {
@@ -127,11 +123,9 @@ const GERMAN_TERM_EXEMPTIONS: Allowlist = {
   Number: "the Number field type and the single-number widget display",
 };
 
-const GERMAN_TERM_ALLOWLIST: Allowlist = {};
-
 describe("one German term per concept (owner 2026-10-08)", () => {
   it("translates each short English label with one German label", () => {
-    enforce(divergentGermanLabels(EN, DE, NON_GERMAN_TRANSLATIONS), GERMAN_TERM_ALLOWLIST, GERMAN_TERM_EXEMPTIONS);
+    enforce(divergentGermanLabels(EN, DE, NON_GERMAN_TRANSLATIONS), GERMAN_TERM_EXEMPTIONS);
   });
 
   it("recognizes a concept translated two ways", () => {
@@ -185,11 +179,9 @@ function retiredTermViolations(units: TextUnit[]) {
     .sort();
 }
 
-const RETIRED_TERM_ALLOWLIST: Allowlist = {};
-
 describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs", () => {
   it("names no retired UI place or action in the messages or the product docs", () => {
-    enforce(retiredTermViolations(wordingCorpus()), RETIRED_TERM_ALLOWLIST);
+    enforce(retiredTermViolations(wordingCorpus()));
   });
 
   it("recognizes each retired term in English and German", () => {

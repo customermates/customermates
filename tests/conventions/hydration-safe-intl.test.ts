@@ -4,9 +4,9 @@ import { join, relative } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, UI_DIRECTORIES, walkFiles } from "./walk";
 
-const SCANNED_DIRECTORIES = ["app", "components", "core", "features"];
+const SCANNED_DIRECTORIES = [...UI_DIRECTORIES, "core"];
 const HYDRATION_SENSITIVE_INTL_MEMBER =
   /\.(?:(?:date|dateTime)FormatMap|rendersZonedValues|use12Hour|resolvedFormattingLanguageTag|collator|format(?:Numerical(?:Long|Short)Date(?:Time)?|Descriptive(?:Short|Long)Date(?:Time)?|Time|RelativeTime|Number(?:ForEditing)?))\b/;
 const HYDRATION_BOUNDARY = /\b(?:useHydratedIntlStore|HydrationSafeIntlStore)\b/;

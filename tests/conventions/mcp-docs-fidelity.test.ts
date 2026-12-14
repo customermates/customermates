@@ -8,8 +8,6 @@ import { REPO_ROOT, walkFiles } from "./walk";
 import { TOOL_GUIDANCE } from "@/features/mcp-tools/tool-guidance";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
-const ENFORCED = true;
-
 const CATALOG_TOOL_PATTERN = /^#### `([a-z][a-z0-9_]+)`$/gm;
 const RETIRED_TOOL_NAMES = [
   "append_entity_notes",
@@ -54,7 +52,7 @@ function catalogTableText(locale: string): string {
 }
 
 describe("MCP catalog generation", () => {
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps every checked-in catalog table a fixed point of the generator",
     async () => {
       const { applyCatalogTables } = await import("@/scripts/generate-mcp-catalog");
@@ -73,7 +71,7 @@ describe("MCP catalog generation", () => {
     120_000,
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "has a summary in every locale for every registered tool",
     async () => {
       const { CATALOG_SECTIONS } = await import("@/scripts/generate-mcp-catalog");
@@ -114,12 +112,12 @@ describe("MCP tool description quality", () => {
     return candidate?.shape ?? {};
   };
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("declares an output schema on every tool", async () => {
+  it("declares an output schema on every tool", async () => {
     const missing = (await loadRegistry()).filter((tool) => !tool.outputSchema).map((tool) => tool.name);
     expect(missing).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps every output schema an object so the MCP wire can carry it",
     async () => {
       const { z } = await import("zod");
@@ -132,7 +130,7 @@ describe("MCP tool description quality", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps every output schema serializable for MCP tools/list",
     async () => {
       const { z } = await import("zod");
@@ -149,7 +147,7 @@ describe("MCP tool description quality", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps every description above the floor and every connector stub pointing at the real tool",
     async () => {
       const violations: string[] = [];
@@ -166,7 +164,7 @@ describe("MCP tool description quality", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("explains continuation on every paginated tool", async () => {
+  it("explains continuation on every paginated tool", async () => {
     const violations: string[] = [];
     for (const tool of await loadRegistry()) {
       const argNames = Object.keys(shapeOf(tool.inputSchema));
@@ -179,7 +177,7 @@ describe("MCP tool description quality", () => {
     expect(violations).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "marks destructive and real-send behavior in the description itself",
     async () => {
       const violations: string[] = [];
@@ -205,7 +203,7 @@ describe("MCP tool catalog fidelity", () => {
     }
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("documents every registered tool in both catalogs", () => {
+  it("documents every registered tool in both catalogs", () => {
     const registered = registeredToolNames();
     const missing: string[] = [];
     for (const locale of CATALOG_LOCALES) {
@@ -219,7 +217,7 @@ describe("MCP tool catalog fidelity", () => {
     expect(missing).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("documents no tool that is not registered", () => {
+  it("documents no tool that is not registered", () => {
     const registered = registeredToolNames();
     const stale: string[] = [];
     for (const locale of CATALOG_LOCALES) {
@@ -230,7 +228,7 @@ describe("MCP tool catalog fidelity", () => {
     expect(stale).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "publishes no retired MCP tool name anywhere in product content",
     () => {
       const stale: string[] = [];

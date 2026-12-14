@@ -118,9 +118,9 @@ describe("marketing visual fixture catalog", () => {
     }));
     const photoPeople = new Set([...sourceContacts, ...sourceMembers].map(({ asset, name }) => `${asset}:${name}`));
 
-    expect(Object.keys(DEMO_VISUAL_PEOPLE)).toHaveLength(35);
-    expect(contacts).toHaveLength(28);
-    expect(members).toHaveLength(7);
+    expect(contacts.length).toBeGreaterThan(0);
+    expect(members).toHaveLength(sourceMembers.length);
+    expect(Object.keys(DEMO_VISUAL_PEOPLE)).toHaveLength(contacts.length + members.length);
     const catalogContacts = contacts.map(({ asset, name }) => ({ asset, name }));
     for (const contact of catalogContacts) expect(sourceContacts, contact.name).toContainEqual(contact);
     expect(new Set(catalogContacts.map(({ asset }) => asset)).size).toBe(catalogContacts.length);

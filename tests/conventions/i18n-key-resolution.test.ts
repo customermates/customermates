@@ -787,8 +787,6 @@ const DYNAMIC_SITE_CONSUMERS = new Map<string, readonly string[]>([
   ...AUTOMATION_QUALIFIED_SITES,
 ]);
 
-const ENFORCED = true;
-
 export const DYNAMIC_KEY_SITES = [
   "app/[locale]/(protected)/w/[workspace]/configure/components/type-modal.tsx :: t :: Common.colors.${color}",
   "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Trash.kinds.${kind}",
@@ -1652,11 +1650,11 @@ describe("i18n key resolution", () => {
     expect([...nonliteral]).toEqual([["fixture.ts :: translationRef.current :: variableKey", 1]]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("resolves every static translation key against the catalog", () => {
+  it("resolves every static translation key against the catalog", () => {
     expect(staticViolations, `unresolvable translation keys:\n${staticViolations.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps every nonliteral translation call explicitly registered",
     () => {
       const actual = [...nonliteralSites].sort(([left], [right]) => left.localeCompare(right));
@@ -1665,22 +1663,22 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("registers every dynamic translation key site", () => {
+  it("registers every dynamic translation key site", () => {
     const registered = new Set(DYNAMIC_KEY_SITES);
     const unregistered = [...dynamicSites].filter((site) => !registered.has(site)).sort();
     expect(unregistered, `dynamic key sites missing from DYNAMIC_KEY_SITES:\n${unregistered.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps the dynamic-site registry free of stale entries", () => {
+  it("keeps the dynamic-site registry free of stale entries", () => {
     const stale = DYNAMIC_KEY_SITES.filter((site) => !dynamicSites.has(site));
     expect(stale, `stale DYNAMIC_KEY_SITES entries:\n${stale.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps explicit indirect consumers valid", () => {
+  it("keeps explicit indirect consumers valid", () => {
     expect(indirectViolations, `invalid indirect translation consumers:\n${indirectViolations.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps event translations aligned with domain events", () => {
+  it("keeps event translations aligned with domain events", () => {
     const { leafPaths } = loadCatalogPaths();
     const translatedEvents = [...leafPaths]
       .filter((key) => key.startsWith("Common.events."))
@@ -1690,13 +1688,13 @@ describe("i18n key resolution", () => {
     expect(translatedEvents).toEqual(domainEvents);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps starter type translations aligned with presets", () => {
+  it("keeps starter type translations aligned with presets", () => {
     const { leafPaths } = loadCatalogPaths();
     const translated = [...leafPaths].filter((key) => key.startsWith("RecordModel.starterTypes.")).sort();
     expect(translated).toEqual([...STARTER_TYPE_KEYS].sort());
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps filter-field translations aligned with filter fields",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1705,7 +1703,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps role-resource translations aligned with role resources",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1714,7 +1712,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps display-type translations aligned with display types",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1723,7 +1721,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps aggregation-type translations aligned with widget aggregation types",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1734,7 +1732,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps date-preset translations aligned with rendered presets",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1743,13 +1741,13 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps error translations aligned with error codes", () => {
+  it("keeps error translations aligned with error codes", () => {
     const { leafPaths } = loadCatalogPaths();
     const translatedErrors = [...leafPaths].filter((key) => key.startsWith("Common.errors.")).sort();
     expect(translatedErrors).toEqual([...COMMON_ERROR_KEYS].sort());
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps canonical column translations aligned with rendered columns",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1758,7 +1756,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("maps every catalog leaf to a source consumer", () => {
+  it("maps every catalog leaf to a source consumer", () => {
     const { leafPaths } = loadCatalogPaths();
     const unconsumed = [...leafPaths].filter((key) => !consumerKeys.has(key)).sort();
     expect(unconsumed, `catalog keys without a source consumer:\n${unconsumed.join("\n")}`).toEqual([]);

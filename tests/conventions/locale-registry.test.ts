@@ -29,8 +29,6 @@ import {
   validationTagFor,
 } from "@/i18n/locale-registry";
 
-const ENFORCED = true;
-
 const LOCALE_TAG = /^[a-z]{2}(?:-[A-Za-z0-9]{2,8})*$/;
 
 const LOCALE_PREFIXED_ONLY_SEGMENTS = new Set(["lp"]);
@@ -50,19 +48,19 @@ function localeMessages(locale: string): Record<string, unknown> {
 }
 
 describe("locale registry", () => {
-  it.skipIf(!ENFORCED)("derives the routing set as the union of the app and content sets", () => {
+  it("derives the routing set as the union of the app and content sets", () => {
     expect([...ROUTING_LOCALES].sort()).toEqual([...new Set([...APP_LOCALES, ...CONTENT_LOCALES])].sort());
     for (const locale of APP_LOCALES) expect(isRoutingLocale(locale)).toBe(true);
     for (const locale of CONTENT_LOCALES) expect(isRoutingLocale(locale)).toBe(true);
   });
 
-  it.skipIf(!ENFORCED)("keeps the default locale in both domains", () => {
+  it("keeps the default locale in both domains", () => {
     expect(isAppLocale(DEFAULT_LOCALE)).toBe(true);
     expect(isContentLocale(DEFAULT_LOCALE)).toBe(true);
     expect(isFormattingLocale(DEFAULT_LOCALE)).toBe(true);
   });
 
-  it.skipIf(!ENFORCED)("uses well-formed language tags", () => {
+  it("uses well-formed language tags", () => {
     for (const locale of ROUTING_LOCALES) expect(locale, `${locale} is not a BCP-47 language tag`).toMatch(LOCALE_TAG);
     for (const locale of ROUTING_LOCALES) {
       expect(LOCALE_REGISTRY[locale].formattingTag, `${locale} formattingTag`).toMatch(LOCALE_TAG);
@@ -72,14 +70,14 @@ describe("locale registry", () => {
     }
   });
 
-  it.skipIf(!ENFORCED)("ships a message bundle for every routing locale", () => {
+  it("ships a message bundle for every routing locale", () => {
     const missing = ROUTING_LOCALES.filter(
       (locale) => !existsSync(join(REPO_ROOT, "i18n", "locales", `${locale}.json`)),
     );
     expect(missing, `routing locales without i18n/locales/<locale>.json:\n${missing.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED)("names every routing locale in every bundle's Common.locales", () => {
+  it("names every routing locale in every bundle's Common.locales", () => {
     const problems: string[] = [];
 
     for (const bundleLocale of ROUTING_LOCALES) {
@@ -94,7 +92,7 @@ describe("locale registry", () => {
     expect(problems, `language labels missing:\n${problems.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED)("keeps every app locale representable in the persisted display-language column", () => {
+  it("keeps every app locale representable in the persisted display-language column", () => {
     const enumValues = prismaLocaleEnumValues();
     const missing = APP_LOCALES.filter((locale) => !enumValues.includes(locale));
     expect(
@@ -104,7 +102,7 @@ describe("locale registry", () => {
     expect(enumValues, "the Prisma Locale enum must keep the 'system' member").toContain("system");
   });
 
-  it.skipIf(!ENFORCED)("keeps every formatting locale representable in the persisted formatting column", () => {
+  it("keeps every formatting locale representable in the persisted formatting column", () => {
     const enumValues = prismaLocaleEnumValues();
     const missing = FORMATTING_LOCALES.filter((locale) => !enumValues.includes(locale));
     expect(
@@ -113,7 +111,7 @@ describe("locale registry", () => {
     ).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED)("resolves every app locale's browser and validation adapters", async () => {
+  it("resolves every app locale's browser and validation adapters", async () => {
     for (const locale of APP_LOCALES) {
       expect(appLocaleFromLanguageTag(LOCALE_REGISTRY[locale].formattingTag), `${locale} browser tag`).toBe(locale);
       await expect(
@@ -126,7 +124,7 @@ describe("locale registry", () => {
     expect(routingLocaleFromUrlSegment("EN")).toBe("en");
   });
 
-  it.skipIf(!ENFORCED)("round-trips locale-prefixed paths through buildLocalePath and stripLocalePrefix", () => {
+  it("round-trips locale-prefixed paths through buildLocalePath and stripLocalePrefix", () => {
     const paths = ["/", "/pricing", "/blog/best-crm-software", "/docs/openapi/create-contact", "/auth/signin"];
 
     for (const locale of ROUTING_LOCALES) {
@@ -137,7 +135,7 @@ describe("locale registry", () => {
     }
   });
 
-  it.skipIf(!ENFORCED)("keeps route segments distinguishable from locale prefixes", () => {
+  it("keeps route segments distinguishable from locale prefixes", () => {
     const localeRoot = join(REPO_ROOT, "app", "[locale]");
     const groups = readdirSync(localeRoot, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
@@ -158,7 +156,7 @@ describe("locale registry", () => {
     ).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED)("keeps full content, partial marketing and app locales distinct", () => {
+  it("keeps full content, partial marketing and app locales distinct", () => {
     for (const locale of REGISTERED_LOCALES) {
       const paths = LOCALE_REGISTRY[locale].marketingPaths;
       expect(paths === "all", `${locale}: marketingPaths "all" must match hasPublishedContent`).toBe(
@@ -176,7 +174,7 @@ describe("locale registry", () => {
     );
   });
 
-  it.skipIf(!ENFORCED)("publishes a partial locale only on its explicit marketing paths", () => {
+  it("publishes a partial locale only on its explicit marketing paths", () => {
     for (const locale of PARTIAL_MARKETING_LOCALES) {
       const paths = partialMarketingPaths(locale);
       expect(paths.length).toBeGreaterThan(0);

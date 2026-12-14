@@ -9,8 +9,6 @@ import { unreviewedExceptionAdditions } from "./exception-membership";
 
 import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES } from "@/i18n/locale-registry";
 
-const ENFORCED = true;
-
 const PRODUCT_NAMES = [
   "ChatGPT",
   "Claude",
@@ -34,7 +32,6 @@ const PRODUCT_NAMES = [
 
 const ALLOWED_LOCALIZED_NUMBERS = new Set([
   "fr:ContactPage.description",
-  "fr:HomepagePricing.cloud.featureBusiness",
   // Polish declines the sentence in four plural branches, each carrying the 30 days.
   "pl:AgentChat.activity.consequence.recordsDelete",
 ]);
@@ -372,7 +369,7 @@ describe("i18n parity", () => {
     expect(offenders, `apostrophe-quoted ICU arguments print literally:\n${offenders.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("has every default-locale leaf key in every routing locale", () => {
+  it("has every default-locale leaf key in every routing locale", () => {
     const problems: string[] = [];
     for (const locale of otherRoutingLocales) {
       const leaves = loadLocaleLeaves(locale);
@@ -381,7 +378,7 @@ describe("i18n parity", () => {
     expect(problems, `leaf keys missing from a routing locale:\n${problems.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("has no leaf key outside the default locale catalog", () => {
+  it("has no leaf key outside the default locale catalog", () => {
     const problems: string[] = [];
     for (const locale of otherRoutingLocales) {
       const leaves = loadLocaleLeaves(locale);
@@ -391,7 +388,7 @@ describe("i18n parity", () => {
     expect(problems, `leaf keys missing from the default locale:\n${problems.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("ships exactly one bundle per routing locale", () => {
+  it("ships exactly one bundle per routing locale", () => {
     const onDisk = listBundleLocales();
     const registered: string[] = [...ROUTING_LOCALES].sort();
 
@@ -406,7 +403,7 @@ describe("i18n parity", () => {
     ).toEqual({ unregistered: [], missing: [] });
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("gives every locale the same number of keys", () => {
+  it("gives every locale the same number of keys", () => {
     const counts = Object.fromEntries(
       listBundleLocales().map((locale) => [locale, loadLocaleLeaves(locale).size] as const),
     );
@@ -417,7 +414,7 @@ describe("i18n parity", () => {
     );
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "compiles every message and keeps ICU argument types and branches aligned",
     () => {
       const mismatches: string[] = [];
@@ -449,7 +446,7 @@ describe("i18n parity", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("preserves product names in translated messages", () => {
+  it("preserves product names in translated messages", () => {
     const mismatches: string[] = [];
     for (const locale of otherRoutingLocales) {
       const leaves = loadLocaleLeaves(locale);
@@ -465,7 +462,7 @@ describe("i18n parity", () => {
     expect(mismatches, `product-name translation drift:\n${mismatches.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("preserves protected source terminology", () => {
+  it("preserves protected source terminology", () => {
     const mismatches: string[] = [];
     for (const locale of otherRoutingLocales) {
       const leaves = loadLocaleLeaves(locale);
@@ -481,7 +478,7 @@ describe("i18n parity", () => {
     expect(mismatches, `protected source terminology drift:\n${mismatches.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("preserves meaningful numbers in translated messages", () => {
+  it("preserves meaningful numbers in translated messages", () => {
     const mismatches: string[] = [];
     for (const locale of otherRoutingLocales) {
       const leaves = loadLocaleLeaves(locale);
@@ -500,7 +497,7 @@ describe("i18n parity", () => {
     expect(mismatches, `numeric translation drift:\n${mismatches.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("preserves colon-delimited API tokens", () => {
+  it("preserves colon-delimited API tokens", () => {
     const mismatches: string[] = [];
     for (const locale of otherRoutingLocales) {
       const leaves = loadLocaleLeaves(locale);
@@ -519,7 +516,7 @@ describe("i18n parity", () => {
     expect(mismatches, `colon-delimited API token drift:\n${mismatches.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "requires explicit review for long translations that remain identical to English",
     () => {
       const unreviewed: string[] = [];
@@ -552,7 +549,7 @@ describe("i18n parity", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps Spanish API-key terminology consistent", () => {
+  it("keeps Spanish API-key terminology consistent", () => {
     const leaves = loadLocaleLeaves("es");
     const mismatches: string[] = [];
     for (const [key, referenceValue] of referenceLeaves) {
@@ -563,7 +560,7 @@ describe("i18n parity", () => {
     expect(mismatches, `Spanish API-key terminology drift:\n${mismatches.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("preserves reviewed semantic translation fragments", () => {
+  it("preserves reviewed semantic translation fragments", () => {
     const mismatches: string[] = [];
     for (const [locale, expectations] of Object.entries(REQUIRED_TRANSLATION_FRAGMENTS)) {
       const leaves = loadLocaleLeaves(locale);
@@ -577,7 +574,7 @@ describe("i18n parity", () => {
     expect(mismatches, `reviewed semantic translation drift:\n${mismatches.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("mirrors every content collection across content locales", () => {
+  it("mirrors every content collection across content locales", () => {
     const problems: string[] = [];
     const collections = contentCollections();
 

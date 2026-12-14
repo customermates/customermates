@@ -35,6 +35,8 @@ const MARKETING_ROOTS = [
 
 const NAMESPACE_FROM_LITERAL = /\bt\(\s*"([A-Z][A-Za-z0-9]*)\./gu;
 const NAMESPACE_FROM_TEMPLATE = /\bt\(\s*`([A-Z][A-Za-z0-9]*)\./gu;
+const NAMESPACE_FROM_CLIENT_SCOPE = /\buseTranslations\(\s*["'`]([A-Z][A-Za-z0-9]*)/gu;
+const CLIENT_DIRECTIVE = /^\s*["']use client["']/u;
 
 function marketingSources(): string[] {
   const found: string[] = [];
@@ -55,6 +57,8 @@ function referencedNamespaces(): Set<string> {
     const source = readFileSync(path, "utf8");
     for (const [, namespace] of source.matchAll(NAMESPACE_FROM_LITERAL)) namespaces.add(namespace);
     for (const [, namespace] of source.matchAll(NAMESPACE_FROM_TEMPLATE)) namespaces.add(namespace);
+    if (CLIENT_DIRECTIVE.test(source))
+      for (const [, namespace] of source.matchAll(NAMESPACE_FROM_CLIENT_SCOPE)) namespaces.add(namespace);
   }
   return namespaces;
 }

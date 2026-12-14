@@ -6,8 +6,6 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const BYPASS_DECORATOR = "BypassTenantGuard";
 const SCOPE_SUFFIX = /Unscoped|CompanyWide/;
 const OR_THROW_NAME = /OrThrow(Unscoped|CompanyWide)?$/;
@@ -104,7 +102,7 @@ function bypassOutsideRepositories() {
 }
 
 describe("repository naming conventions", () => {
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "every method named *Unscoped* carries @BypassTenantGuard",
     () => {
       const violations = methods
@@ -115,7 +113,7 @@ describe("repository naming conventions", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "every @BypassTenantGuard method is named *Unscoped* or *CompanyWide*",
     () => {
       const violations = methods
@@ -129,7 +127,7 @@ describe("repository naming conventions", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "every public method with an OrThrow body is named *OrThrow (allowlisted invariant reads excepted)",
     () => {
       const violations = methods
@@ -149,7 +147,7 @@ describe("repository naming conventions", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "@BypassTenantGuard is used only inside *.repository.ts files",
     () => {
       const violations = bypassOutsideRepositories();

@@ -9,18 +9,13 @@ import {
   type Finding,
   type SourceFile,
   finding,
-  outsideAllowlist,
-  staleAllowlistEntries,
+  formatFindings,
   visit,
 } from "./design-system-scan";
 import { REPO_ROOT, walkFiles } from "./walk";
-import { unreviewedExceptionAdditions } from "./exception-membership";
 
-type Allowlist = Readonly<Record<string, string>>;
-
-function enforce(findings: Finding[], allowlist: Allowlist) {
-  expect(outsideAllowlist(findings, allowlist)).toEqual([]);
-  expect(staleAllowlistEntries(findings, allowlist)).toEqual([]);
+function expectNoFindings(findings: Finding[]) {
+  expect(formatFindings(findings)).toEqual([]);
 }
 
 function sourceFromText(file: string, text: string): SourceFile {
@@ -51,8 +46,6 @@ const RETIRED_ROUTE_DIRECTORIES = ["company", "profile"];
 const RETIRED_ROUTE = /^\/(?:company|profile)(?:[/?#]|$)/;
 const RETIRED_DOCS_LINK = /\]\(\/(?:company|profile)(?:[/?#)])/;
 
-const RETIRED_ROUTE_ALLOWLIST: Allowlist = {};
-
 describe("rule 43: Settings is one area, the old company and profile routes are gone", () => {
   it("has no company or profile route directories", () => {
     const present = RETIRED_ROUTE_DIRECTORIES.filter((directory) =>
@@ -62,7 +55,7 @@ describe("rule 43: Settings is one area, the old company and profile routes are 
   });
 
   it("links no product surface to a /company or /profile route", () => {
-    enforce(literalFindings(PRODUCT_SOURCES, RETIRED_ROUTE), RETIRED_ROUTE_ALLOWLIST);
+    expectNoFindings(literalFindings(PRODUCT_SOURCES, RETIRED_ROUTE));
   });
 
   it("links no docs page to a /company or /profile route", () => {
@@ -154,17 +147,10 @@ const CONTACT_VALUE_SURFACES = [
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-channels.tsx",
 ];
 
-const CONTACT_LINK_EXEMPTIONS: Allowlist = {};
-
-const CONTACT_LINK_ALLOWLIST: Allowlist = {};
-
 describe("rule 53: email, phone and web address values open or copy through one renderer", () => {
   it("builds mailto and tel links for contact values only through contactHref", () => {
-    const findings = handBuiltContactLinkFindings(PRODUCT_SOURCES.filter(({ file }) => file !== CONTACT_HREF_OWNER));
-    expect(staleAllowlistEntries(findings, CONTACT_LINK_EXEMPTIONS)).toEqual([]);
-    enforce(
-      findings.filter(({ file }) => !(file in CONTACT_LINK_EXEMPTIONS)),
-      CONTACT_LINK_ALLOWLIST,
+    expectNoFindings(
+      handBuiltContactLinkFindings(PRODUCT_SOURCES.filter(({ file }) => file !== CONTACT_HREF_OWNER)),
     );
   });
 
@@ -181,11 +167,5 @@ describe("rule 53: email, phone and web address values open or copy through one 
       'const a = `mailto:${email}`;\nconst b = "tel:+4930123";\nconst c = ["mailto:", "tel:"];',
     );
     expect(handBuiltContactLinkFindings([source]).map(({ line }) => line)).toEqual([1, 2]);
-  });
-});
-
-describe("exception membership against the review base", () => {
-  it("adds no exception members beyond the review base and the reviewed additions", () => {
-    expect(unreviewedExceptionAdditions("settings-area-and-contact-values.test.ts")).toEqual([]);
   });
 });

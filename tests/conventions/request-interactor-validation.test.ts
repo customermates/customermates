@@ -1,15 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
 const INTERACTOR_ROOTS = ["core", "features", "ee"];
-const DI_GETTER = /export const (get\w+) = \(\) =>\s*new (\w+)\(/g;
 const EXPORTED_CLASS = /export class (\w+)/g;
-const GETTER_CALL = /\b(get\w+Interactor)\(/g;
-const ROUTE_MODULE_PATTERN = /\/route\.ts$/;
+const GETTER_CALL = /\b(get\w+)\(/g;
+const REQUEST_ROOTS = [join("app", "api"), join("features", "mcp-tools")];
 
 function interactorClassFiles(): Map<string, string> {
   const classes = new Map<string, string>();
@@ -24,24 +24,57 @@ function interactorClassFiles(): Map<string, string> {
   return classes;
 }
 
+function constructedClasses(node: ts.Node): string[] {
+  const names: string[] = [];
+  const visit = (child: ts.Node) => {
+    if (ts.isNewExpression(child) && ts.isIdentifier(child.expression)) names.push(child.expression.text);
+    ts.forEachChild(child, visit);
+  };
+  visit(node);
+  return names;
+}
+
+function isExported(statement: ts.Statement) {
+  return ts.canHaveModifiers(statement)
+    ? (ts.getModifiers(statement) ?? []).some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)
+    : false;
+}
+
+function diGetters(source: string): Map<string, string[]> {
+  const file = ts.createSourceFile("core/di.ts", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const getters = new Map<string, string[]>();
+  for (const statement of file.statements) {
+    if (!isExported(statement)) continue;
+    if (ts.isFunctionDeclaration(statement) && statement.name && statement.body)
+      getters.set(statement.name.text, constructedClasses(statement.body));
+    if (ts.isVariableStatement(statement))
+      for (const declaration of statement.declarationList.declarations)
+        if (ts.isIdentifier(declaration.name) && declaration.initializer && ts.isFunctionLike(declaration.initializer))
+          getters.set(declaration.name.text, constructedClasses(declaration.initializer));
+  }
+  return getters;
+}
+
 function enforcingGetters(): Set<string> {
   const classes = interactorClassFiles();
   const getters = new Set<string>();
-  for (const [, getter, className] of readFileSync(join(REPO_ROOT, "core", "di.ts"), "utf8").matchAll(DI_GETTER)) {
-    const file = classes.get(className);
-    if (file && readFileSync(file, "utf8").includes("@Enforce(")) getters.add(getter);
+  for (const [getter, classNames] of diGetters(readFileSync(join(REPO_ROOT, "core", "di.ts"), "utf8"))) {
+    const enforcing = classNames.some((className) => {
+      const file = classes.get(className);
+      return file !== undefined && readFileSync(file, "utf8").includes("@Enforce(");
+    });
+    if (enforcing) getters.add(getter);
   }
   return getters;
 }
 
 function requestEntryPoints(): string[] {
-  return [
-    ...walkFiles(join(REPO_ROOT, "app", "api"), (path) => ROUTE_MODULE_PATTERN.test(path)),
-    ...walkFiles(
-      join(REPO_ROOT, "features", "mcp-tools"),
-      (path) => path.endsWith(".mcp-tools.ts") && !path.includes("/__tests__/"),
+  return REQUEST_ROOTS.flatMap((root) =>
+    walkFiles(
+      join(REPO_ROOT, root),
+      (path) => /\.tsx?$/.test(path) && !path.includes("/__tests__/") && !/\.test\.tsx?$/.test(path),
     ),
-  ];
+  );
 }
 
 describe("request interactor validation", () => {
@@ -59,5 +92,22 @@ describe("request interactor validation", () => {
   it("resolves @Enforce interactors through the container so the check cannot pass vacuously", () => {
     expect(enforcingGetters().size).toBeGreaterThan(0);
     expect(requestEntryPoints().length).toBeGreaterThan(0);
+  });
+
+  it("reads getters with parameters and block bodies from the container", () => {
+    const getters = diGetters(`
+      export const getA = () => new AInteractor(getRepo());
+      export const getB = (admission: Admission = new Group([])) => new BInteractor(admission);
+      export const getC = () => { return new CInteractor(); };
+      export function getD() { return new DInteractor(); }
+      const getHidden = () => new HiddenInteractor();
+    `);
+
+    expect(Object.fromEntries(getters)).toEqual({
+      getA: ["AInteractor"],
+      getB: ["Group", "BInteractor"],
+      getC: ["CInteractor"],
+      getD: ["DInteractor"],
+    });
   });
 });

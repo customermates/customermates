@@ -6,8 +6,6 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const SCANNED_DIRECTORIES = ["app", "components", "features", "ee", "core", "workflows", "i18n", "constants", "hooks"];
 const FILE_ALLOWLIST = new Set(["core/di.ts"]);
 const ALLOWED_DIRECTIVE = /^\s*(eslint-|@ts-|prettier-)/;
@@ -72,7 +70,7 @@ function commentLines() {
 }
 
 describe("no code comments", () => {
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("app code contains no comment lines", () => {
+  it("app code contains no comment lines", () => {
     const violations = commentLines();
 
     expect(violations, violations.join("\n")).toEqual([]);

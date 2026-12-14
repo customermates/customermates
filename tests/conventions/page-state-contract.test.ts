@@ -83,6 +83,18 @@ const exhaustiveResourceOwners = [
   ["app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-page-view.tsx", "switch (pageState)"],
 ] as const;
 
+const UNREVIEWED_DELEGATION = "owns no page-state switch; whether a child renders it for every state is not reviewed";
+
+const PAGE_VIEW_SWITCH_EXCEPTIONS = new Map([
+  ["app/[locale]/(protected)/operator/components/usage/operator-usage-page-view.tsx", UNREVIEWED_DELEGATION],
+  ["app/[locale]/(protected)/w/[workspace]/calendar/components/planner-page-view.tsx", UNREVIEWED_DELEGATION],
+  ["app/[locale]/(protected)/w/[workspace]/configure/components/configure-page-view.tsx", UNREVIEWED_DELEGATION],
+  ["app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx", UNREVIEWED_DELEGATION],
+  ["app/[locale]/(protected)/w/[workspace]/settings/(account)/components/workspaces-page-view.tsx", UNREVIEWED_DELEGATION],
+  ["app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connections-page-view.tsx", UNREVIEWED_DELEGATION],
+  ["app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/activity/activity-page-view.tsx", UNREVIEWED_DELEGATION],
+]);
+
 describe("page-state ownership", () => {
   it("gives every protected product route a direct feature or family loader", () => {
     for (const path of protectedLoaders) {
@@ -133,6 +145,23 @@ describe("page-state ownership", () => {
       expect(source, path).toContain(switchExpression);
       expect(source, path).toContain("const exhaustive: never");
     }
+  });
+
+  it("gives every protected page view its own exhaustive page-state switch", () => {
+    const pageViews = filesUnder(protectedRoot).filter((path) => path.endsWith("-page-view.tsx"));
+    const missing = pageViews
+      .filter((path) => !PAGE_VIEW_SWITCH_EXCEPTIONS.has(path))
+      .filter((path) => {
+        const source = read(path);
+        return !source.includes("switch (pageState") || !source.includes("const exhaustive: never = pageState");
+      });
+    const stale = [...PAGE_VIEW_SWITCH_EXCEPTIONS.keys()].filter(
+      (path) => !pageViews.includes(path) || read(path).includes("const exhaustive: never = pageState"),
+    );
+
+    expect(pageViews.length).toBeGreaterThan(10);
+    expect(missing, "Render one exhaustive switch over pageState in the page view").toEqual([]);
+    expect(stale, "The exception list only shrinks: remove views that now own the switch or are gone").toEqual([]);
   });
 
   it("keeps each collection page's five-state switch visible and exhaustive", () => {

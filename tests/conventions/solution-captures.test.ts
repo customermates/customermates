@@ -18,8 +18,6 @@ import {
 } from "@/core/solutions/solution-captures";
 import { solutionNavRouteForPlanItem } from "@/scripts/lib/solution-nav-routes";
 
-const CAPTURE_RUN_PENDING = false;
-
 function readFacts(src: string) {
   const file = join(REPO_ROOT, "public", src);
   if (!existsSync(file)) return null;
@@ -32,7 +30,7 @@ describe("solution captures", () => {
     const result = checkSolutionCaptureManifest(
       manifest as SolutionCaptureManifest,
       provenance as SolutionCaptureProvenance,
-      { allowPlaceholders: CAPTURE_RUN_PENDING, navRoute: solutionNavRouteForPlanItem, readFile: readFacts },
+      { allowPlaceholders: false, navRoute: solutionNavRouteForPlanItem, readFile: readFacts },
     );
     expect(result.problems, result.problems.join("\n")).toEqual([]);
   });
