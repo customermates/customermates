@@ -344,6 +344,17 @@ describe("hosted-AI control configuration", () => {
   });
 });
 
+describe("on and off switches", () => {
+  const envSource = readFileSync(new URL("../../env.ts", import.meta.url), "utf8");
+
+  it("reads every switch as a strict boolean, so a value of false never switches anything on", () => {
+    expect(envSource).not.toMatch(/Boolean\(\s*process\.env\./u);
+    expect(envSource).toMatch(
+      /AGENT_CHAT_DISABLED: resolveStrictBoolean\(\s*"AGENT_CHAT_DISABLED",\s*process\.env\.AGENT_CHAT_DISABLED,?\s*\)/u,
+    );
+  });
+});
+
 describe("webhook destination configuration", () => {
   const envSource = readFileSync(new URL("../../env.ts", import.meta.url), "utf8");
   const cloudTemplate = readFileSync(new URL("../../.env.cloud.template", import.meta.url), "utf8");

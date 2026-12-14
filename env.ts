@@ -34,7 +34,7 @@ export const env = {
   CI: process.env.CI,
 
   APP_MODE: resolveAppMode(process.env),
-  AGENT_CHAT_DISABLED: Boolean(process.env.AGENT_CHAT_DISABLED),
+  AGENT_CHAT_DISABLED: resolveStrictBoolean("AGENT_CHAT_DISABLED", process.env.AGENT_CHAT_DISABLED),
   AI_GATEWAY_API_KEY: process.env.AI_GATEWAY_API_KEY,
   HOSTED_AI_OPERATOR_CONTROLS_ENABLED: resolveStrictBoolean(
     "HOSTED_AI_OPERATOR_CONTROLS_ENABLED",
