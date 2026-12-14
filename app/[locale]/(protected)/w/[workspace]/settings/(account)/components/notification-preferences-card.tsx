@@ -21,7 +21,7 @@ import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { NOTIFICATION_EMAIL_MODES } from "@/features/notifications/notification.schema";
 
 import { addDaysToIso, dateOfIso, isoDateOf } from "./notification-pause-dates";
-import { setNotificationPauseAction, setNotificationPreferencesAction } from "./notification-preferences-actions";
+import { setNotificationPauseAction, setNotificationPreferencesAction } from "../actions";
 
 type Props = { initial: NotificationPreferencesDto };
 

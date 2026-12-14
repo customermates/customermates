@@ -16,7 +16,7 @@ const translate = vi.hoisted(
 
 vi.mock("next-intl", () => ({ useTranslations: () => translate }));
 vi.mock("sonner", () => ({ toast: { success: harness.success, error: vi.fn() } }));
-vi.mock("../notification-preferences-actions", () => ({
+vi.mock("../../actions", () => ({
   setNotificationPreferencesAction: harness.save,
   setNotificationPauseAction: harness.pause,
 }));

@@ -5,6 +5,10 @@ import type { CreateApiKeyData } from "@/features/api-key/create-api-key.interac
 import type { DeleteApiKeyData } from "@/features/api-key/delete-api-key.interactor";
 
 import type { DisconnectConnectedAppData } from "@/features/connected-apps/connected-app.schema";
+import type {
+  SetNotificationPauseData,
+  SetNotificationPreferencesData,
+} from "@/features/notifications/notification.schema";
 
 import {
   getUpdateUserDetailsInteractor,
@@ -13,6 +17,8 @@ import {
   getDisconnectConnectedAppInteractor,
   getGetApiKeysInteractor,
   getGetConnectedAppsInteractor,
+  getSetNotificationPauseInteractor,
+  getSetNotificationPreferencesInteractor,
 } from "@/core/di";
 import { serializeResult, serializeTypedResult } from "@/core/utils/action-result";
 
@@ -38,4 +44,12 @@ export async function disconnectConnectedAppAction(data: DisconnectConnectedAppD
 
 export async function refreshConnectedAppsAction() {
   return serializeTypedResult(getGetConnectedAppsInteractor().invoke());
+}
+
+export async function setNotificationPreferencesAction(data: SetNotificationPreferencesData) {
+  return serializeResult(getSetNotificationPreferencesInteractor().invoke(data));
+}
+
+export async function setNotificationPauseAction(data: SetNotificationPauseData) {
+  return serializeResult(getSetNotificationPauseInteractor().invoke(data));
 }
