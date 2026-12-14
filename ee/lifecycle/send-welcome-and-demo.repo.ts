@@ -7,4 +7,5 @@ export abstract class SendWelcomeAndDemoActionRepo {
     userIds: string[];
     sentAt: Date;
   }): Promise<boolean>;
+  abstract releaseWelcomeEmailClaimUnscoped(args: { userIds: string[]; sentAt: Date }): Promise<void>;
 }

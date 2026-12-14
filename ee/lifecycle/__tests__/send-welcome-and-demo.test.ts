@@ -14,8 +14,36 @@ describe("SendWelcomeAndDemoInteractor (e2e translation + send)", () => {
     repo = {
       findProspectUsers: vi.fn(),
       claimWelcomeEmailForLoginUnscoped: vi.fn().mockResolvedValue(true),
+      releaseWelcomeEmailClaimUnscoped: vi.fn().mockResolvedValue(undefined),
     };
-    emailService = { send: vi.fn().mockResolvedValue(undefined) };
+    emailService = { send: vi.fn().mockResolvedValue(true) };
+  });
+
+  it.each([
+    ["refuses", () => vi.fn().mockResolvedValue(false)],
+    ["fails", () => vi.fn().mockRejectedValue(new Error("provider timeout"))],
+  ])("releases the claim of every membership when the provider %s, so the next run welcomes the login", async (_how, send) => {
+    const first = createMockUser({ id: "m1", email: "multi@example.com", companyId: "company-1" });
+    const second = createMockUser({ id: "m2", email: "multi@example.com", companyId: "company-2" });
+    repo.findProspectUsers.mockResolvedValue([first, second]);
+
+    const { SendWelcomeAndDemoInteractor } = await import("../send-welcome-and-demo.interactor");
+    await new SendWelcomeAndDemoInteractor(repo, { send: send() } as never).invoke();
+
+    const [claim] = repo.claimWelcomeEmailForLoginUnscoped.mock.calls[0] as [{ sentAt: Date }];
+    expect(repo.releaseWelcomeEmailClaimUnscoped).toHaveBeenCalledExactlyOnceWith({
+      userIds: ["m1", "m2"],
+      sentAt: claim.sentAt,
+    });
+  });
+
+  it("keeps the claim once the provider took the welcome email", async () => {
+    repo.findProspectUsers.mockResolvedValue([createMockUser({ id: "u9" })]);
+
+    const { SendWelcomeAndDemoInteractor } = await import("../send-welcome-and-demo.interactor");
+    await new SendWelcomeAndDemoInteractor(repo, emailService).invoke();
+
+    expect(repo.releaseWelcomeEmailClaimUnscoped).not.toHaveBeenCalled();
   });
 
   it("loads English translations via getTranslator and sends an email with a real subject", async () => {
