@@ -2,7 +2,7 @@
 
 import type { FormEvent, ReactNode } from "react";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
 
@@ -12,6 +12,7 @@ import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
 import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { DATA_VIEW_NAME_MAX_LENGTH } from "@/core/data-view/data-view-limits";
@@ -51,7 +52,7 @@ export function ViewMetaOverlay({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [baseline, setBaseline] = useState({ open, name });
   const [showError, setShowError] = useState(false);
-  const pendingAi = useRef<(() => void) | null>(null);
+  const { defer, onCloseAutoFocus } = useAfterOverlayClose();
   const trimmed = name.trim();
   if (baseline.open !== open) {
     setBaseline({ open, name });
@@ -113,7 +114,7 @@ export function ViewMetaOverlay({
           <AskAiAction
             id="view-editor-ask-ai"
             onClick={() => {
-              pendingAi.current = onAskAi;
+              defer(onAskAi);
               onOpenChange(false);
             }}
           />
@@ -123,13 +124,7 @@ export function ViewMetaOverlay({
       popoverClassName="w-80"
       title={mode === "edit" ? t("DataView.views.editTitle") : t("DataView.views.createTitle")}
       trigger={trigger}
-      onCloseAutoFocus={(event) => {
-        const handoff = pendingAi.current;
-        if (!handoff) return;
-        event.preventDefault();
-        pendingAi.current = null;
-        handoff();
-      }}
+      onCloseAutoFocus={onCloseAutoFocus}
       onOpenChange={onOpenChange}
     >
       <form className="flex flex-col gap-3 p-3" id={FORM_ID} onSubmit={handleSubmit}>
@@ -165,7 +160,7 @@ export function ViewMetaOverlay({
             type="button"
             variant="secondary"
             onClick={() => {
-              pendingAi.current = () => onCreateWithAi({ name: trimmed });
+              defer(() => onCreateWithAi({ name: trimmed }));
               onOpenChange(false);
             }}
           >

@@ -25,6 +25,7 @@ import {
 import { FormSaveMenuItem } from "@/components/forms/form-footer-actions";
 import { OverflowRail } from "@/components/shared/overflow-rail";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
 import { ALL_VIEW_KEY, SURFACE } from "@/core/data-view/data-view-keys";
 import type { FocusKind } from "@/components/focus/focus-href";
 import { useFocusTarget } from "@/components/focus/focus-target";
@@ -93,7 +94,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
   const [meta, setMeta] = useState<ViewMetaDraft | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [shareTarget, setShareTarget] = useState<{ viewId: string; link: string } | null>(null);
-  const pendingOverlay = useRef<(() => void) | null>(null);
+  const { defer, onCloseAutoFocus: openPendingOverlay } = useAfterOverlayClose();
   const owningRail = useRef<{ element: HTMLElement; store: BaseDataViewStore<E> } | null>(null);
   const summaryParts = useRef(new Map<number, string>());
   const ai = useViewAi(store);
@@ -179,26 +180,13 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
     </>
   );
 
-  const openPendingOverlay = (event: Event) => {
-    const open = pendingOverlay.current;
-    if (!open) return;
-    event.preventDefault();
-    pendingOverlay.current = null;
-    open();
-  };
   const linkFor = (view: DataViewChipDto) =>
     viewLink(store.viewPathname ?? pathname, view.id, store.viewPathname ? surfaceKeyOf(store) : undefined);
   const menuCommands: ViewCommands = {
     ...commands,
-    share: (view) => {
-      pendingOverlay.current = () => setShareTarget({ viewId: view.id, link: linkFor(view) });
-    },
-    duplicate: (view) => {
-      pendingOverlay.current = () => commands.duplicate(view);
-    },
-    edit: (view) => {
-      pendingOverlay.current = () => commands.edit(view);
-    },
+    share: (view) => defer(() => setShareTarget({ viewId: view.id, link: linkFor(view) })),
+    duplicate: (view) => defer(() => commands.duplicate(view)),
+    edit: (view) => defer(() => commands.edit(view)),
   };
   const ownerAvatar = (view: DataViewChipDto, className: string) => (
     <Avatar aria-hidden className={className}>
@@ -416,7 +404,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
 
           <Button
             aria-label={t("DataView.share.duplicateToEditLabel", { name: activeView.name })}
-            className={cn("h-7 text-xs", joinsTopBar && "h-7")}
+            className={"h-7 text-xs"}
             id="global-data-views-duplicate-to-edit"
             size="sm"
             variant="secondary"
@@ -457,7 +445,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
                 aria-label={t("DataView.views.aiLabel", { name: activeName })}
                 id="global-data-views-ai"
                 onSelect={() => {
-                  pendingOverlay.current = ai.openCurrent;
+                  defer(ai.openCurrent);
                 }}
               >
                 <MateOrb />
@@ -470,7 +458,7 @@ export const DataViewViewsRail = observer(function DataViewViewsRail<E extends H
               <DropdownMenuItem
                 id="global-data-views-save-as"
                 onSelect={() => {
-                  pendingOverlay.current = openSaveAsView;
+                  defer(openSaveAsView);
                 }}
               >
                 {t("DataView.views.saveAsView")}

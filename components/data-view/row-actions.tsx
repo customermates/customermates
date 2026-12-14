@@ -10,6 +10,7 @@ import { PanelLeftOpen, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ItemActionsTrigger } from "@/components/ui/item-actions";
+import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useDataViewItemLayout } from "@/components/data-view/data-view-item-layout";
 import { cn } from "@/core/utils/cn";
@@ -39,10 +40,8 @@ export const RowActions = observer(function RowActions({
 }) {
   const t = useTranslations();
   const trigger = useRef<HTMLButtonElement>(null);
-  const pending = useRef<{ run: () => void; keepFocus: boolean } | null>(null);
-  const afterClose = (run: () => void, keepFocus = false) => {
-    pending.current = { run, keepFocus };
-  };
+  const { defer, onCloseAutoFocus } = useAfterOverlayClose();
+  const afterClose = (run: () => void, keepFocus = false) => defer(run, { keepFocus });
   const layout = useDataViewItemLayout();
   return (
     <div
@@ -99,13 +98,7 @@ export const RowActions = observer(function RowActions({
             <Button className={TABLE_ROW_ACTIONS_TRIGGER_CLASS} size={null} type="button" variant="secondary" />
           ) : undefined
         }
-        onCloseAutoFocus={(event) => {
-          const action = pending.current;
-          if (!action) return;
-          pending.current = null;
-          if (action.keepFocus) event.preventDefault();
-          action.run();
-        }}
+        onCloseAutoFocus={onCloseAutoFocus}
       />
     </div>
   );

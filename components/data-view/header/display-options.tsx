@@ -6,7 +6,7 @@ import type { DataViewGroup } from "@/core/base/grouping/grouping.schema";
 
 import { ArrowDownAZ, ArrowUpAZ, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { observer } from "mobx-react-lite";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
 import { ViewMode } from "@/core/base/base-query-builder";
 import { useColumnLabel } from "@/components/data-view/use-column-label";
 import { useGroupableFieldLabel } from "@/components/data-view/use-groupable-field-label";
@@ -47,9 +48,11 @@ type Props<E extends HasId> = {
 function HiddenBoardColumns<E extends HasId>({
   store,
   groups,
+  idPrefix,
 }: {
   store: BaseDataViewStore<E>;
   groups: DataViewGroup[];
+  idPrefix: string;
 }) {
   const t = useTranslations();
   const groupLabel = useGroupLabel(store.groupingResult);
@@ -60,11 +63,11 @@ function HiddenBoardColumns<E extends HasId>({
           <Label
             key={group.key}
             className="flex items-center gap-2 rounded-md p-1 text-sm font-normal cursor-pointer hover:bg-accent min-w-0"
-            htmlFor={`hidden-group-${group.key}`}
+            htmlFor={`${idPrefix}hidden-group-${group.key}`}
           >
             <Checkbox
               checked={false}
-              id={`hidden-group-${group.key}`}
+              id={`${idPrefix}hidden-group-${group.key}`}
               onCheckedChange={(checked) => checked === true && store.showGroup(group.key)}
             />
 
@@ -84,15 +87,16 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
   active,
 }: Props<E>) {
   const t = useTranslations();
+  const idPrefix = anchorScope ? `${anchorScope}-` : "";
   const [isOpen, setIsOpen] = useState(false);
   const askAiAction = useAskAiAction();
   const ai = useViewAi(store, {
     registerPageContext: false,
     entry: "appearance",
   });
-  const pendingAi = useRef<(() => void) | null>(null);
+  const { defer, onCloseAutoFocus } = useAfterOverlayClose();
   const save = useViewSaveAction(store, () => {
-    pendingAi.current = store.openSaveAsView;
+    defer(store.openSaveAsView);
     setIsOpen(false);
   });
   const columnLabel = useColumnLabel();
@@ -225,7 +229,7 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
                   askAiAction({
                     anchorId: id ? `${id}-ask-ai` : undefined,
                     onClick: () => {
-                      pendingAi.current = ai.openCurrent;
+                      defer(ai.openCurrent);
                       setIsOpen(false);
                     },
                   }),
@@ -252,13 +256,7 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
       popoverClassName="w-72"
       title={t("Common.ariaLabels.tooltipFields")}
       trigger={trigger}
-      onCloseAutoFocus={(event) => {
-        const handoff = pendingAi.current;
-        if (!handoff) return;
-        event.preventDefault();
-        pendingAi.current = null;
-        handoff();
-      }}
+      onCloseAutoFocus={onCloseAutoFocus}
       onOpenChange={setIsOpen}
     >
       <div className="flex flex-col">
@@ -331,13 +329,13 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
             {boardGrouped && (
               <Label
                 className="mt-1 flex items-center justify-between gap-2 text-sm font-normal"
-                htmlFor="board-hide-empty"
+                htmlFor={`${idPrefix}board-hide-empty`}
               >
                 {t("DataView.hideEmptyColumns")}
 
                 <Switch
                   checked={Boolean(store.grouping?.hideEmpty)}
-                  id="board-hide-empty"
+                  id={`${idPrefix}board-hide-empty`}
                   size="sm"
                   onCheckedChange={(checked) => store.setHideEmptyGroups(checked)}
                 />
@@ -348,7 +346,7 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
 
         {currentLayout !== "calendar" && <GroupSummaryOptions store={store} />}
 
-        {boardGrouped && hiddenGroups.length > 0 && <HiddenBoardColumns groups={hiddenGroups} store={store} />}
+        {boardGrouped && hiddenGroups.length > 0 && <HiddenBoardColumns groups={hiddenGroups} idPrefix={idPrefix} store={store} />}
 
         {sortable.length > 0 && (
           <Section label={t("Common.sort.field")}>

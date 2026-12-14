@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { PublicFormDialog } from "@/components/public-form/public-form-dialog";
 import { publicFormTabActions } from "@/components/public-form/public-form-actions-adapter";
 import { Button } from "@/components/ui/button";
+import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -116,18 +117,10 @@ export const ListShareMenu = observer(function ListShareMenu<E extends HasId>({ 
   const pathname = usePathname();
   const [formOpen, setFormOpen] = useState(false);
   const [shareTarget, setShareTarget] = useState<{ viewId: string; link: string } | null>(null);
-  const pendingOverlay = useRef<(() => void) | null>(null);
+  const { defer, onCloseAutoFocus: openPendingOverlay } = useAfterOverlayClose();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const view = shareableView(store.views, store.activeViewKey);
   if (!store.isReady) return null;
-
-  const openPendingOverlay = (event: Event) => {
-    const open = pendingOverlay.current;
-    if (!open) return;
-    event.preventDefault();
-    pendingOverlay.current = null;
-    open();
-  };
 
   return (
     <>
@@ -158,7 +151,7 @@ export const ListShareMenu = observer(function ListShareMenu<E extends HasId>({ 
           <PublicFormItems
             typeId={typeId}
             onOpen={() => {
-              pendingOverlay.current = () => setFormOpen(true);
+              defer(() => setFormOpen(true));
             }}
           />
 
@@ -172,7 +165,7 @@ export const ListShareMenu = observer(function ListShareMenu<E extends HasId>({ 
                 view.id,
                 store.viewPathname ? surfaceKeyOf(store) : undefined,
               );
-              pendingOverlay.current = () => setShareTarget({ viewId: view.id, link });
+              defer(() => setShareTarget({ viewId: view.id, link }));
             }}
           >
             <Users className="size-4" />

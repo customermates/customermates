@@ -56,7 +56,7 @@ describe("data-view presentation composition", () => {
     expect(withPagination).toContain("content");
     expect(withPagination).toContain("views-rail");
     expect(withPagination.indexOf("views-rail")).toBeLessThan(withPagination.indexOf("content"));
-    expect(withPagination).toContain('style="contain:layout"');
+    expect(withPagination).toContain("contain-[layout]");
     expect(withPagination).toContain("pagination");
     expect(harness.pagination).toHaveBeenCalledOnce();
 
