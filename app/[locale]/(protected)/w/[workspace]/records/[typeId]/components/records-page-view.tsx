@@ -21,7 +21,12 @@ import { DataViewLayout } from "@/components/data-view/data-view-layout";
 import { DataViewToolbar } from "@/components/data-view/data-view-toolbar";
 import { ListShareMenu } from "@/components/data-view/views/list-share-menu";
 import { DataViewEmpty } from "@/components/data-view/data-view-empty";
-import { resolveDataViewPageState, resolveDataViewView } from "@/components/data-view/data-view-state";
+import {
+  resolveDataViewPageState,
+  resolveDataViewView,
+  type DataViewPageState,
+  type DataViewView,
+} from "@/components/data-view/data-view-state";
 import { useDataViewSync } from "@/components/data-view/use-data-view-sync";
 import { PageState } from "@/components/page-state/page-state";
 import { Button } from "@/components/ui/button";
@@ -55,6 +60,21 @@ const END_ALIGNED_TYPES: RecordFieldView["valueType"][] = [
 function recordRowName(store: RecordsStore, record: RecordRow, t: ReturnType<typeof useTranslations>) {
   const title = record.fields.find((field) => field.fieldId === store.type?.primaryFieldId)?.result;
   return recordDisplayName(title, store.type?.label, t);
+}
+
+type RecordsPageState = DataViewPageState | "calendar" | "calendar-loading";
+
+function resolveRecordsPageState({
+  dataState,
+  view,
+  calendarReady,
+}: {
+  dataState: DataViewPageState;
+  view: DataViewView;
+  calendarReady: boolean;
+}): RecordsPageState {
+  if (view !== "calendar" || dataState === "error") return dataState;
+  return calendarReady ? "calendar" : "calendar-loading";
 }
 
 const RecordsPageViewContent = observer(function RecordsPageView({
@@ -217,7 +237,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
     ],
   );
   useSetTopBarActions(toolbar);
-  const pageState = resolveDataViewPageState({
+  const dataState = resolveDataViewPageState({
     explicitlyUnpaginated: false,
     hasActiveQuery: Boolean(store.searchTerm?.trim()) || Boolean(store.filters?.length),
     isGrouped: store.isGrouped,
@@ -226,10 +246,16 @@ const RecordsPageViewContent = observer(function RecordsPageView({
     hasRequiredData: store.hasRequiredData,
     total: store.pagination?.total,
   });
+  const pageState = resolveRecordsPageState({
+    dataState,
+    view,
+    calendarReady: clientReady && store.isReady && (dataState !== "loading" || store.calendarRange !== null),
+  });
   const recordName = useCallback((record: RecordRow) => recordRowName(store, record, t), [store, t]);
   let body: ReactNode;
   switch (pageState) {
     case "loading":
+    case "calendar-loading":
       body = (
         <PageState background={<RecordsPageSkeleton view={view} />} label={t("PageState.loading")} state="loading" />
       );
@@ -284,18 +310,13 @@ const RecordsPageViewContent = observer(function RecordsPageView({
         />
       );
       break;
+    case "calendar":
+      body = <RecordCalendarView recordName={recordName} store={store} onOpenRecord={openRecord} />;
+      break;
     default: {
       const exhaustive: never = pageState;
       body = exhaustive;
     }
-  }
-  if (view === "calendar" && pageState !== "error") {
-    const calendarReady = clientReady && store.isReady && (pageState !== "loading" || store.calendarRange !== null);
-    body = calendarReady ? (
-      <RecordCalendarView recordName={recordName} store={store} onOpenRecord={openRecord} />
-    ) : (
-      <PageState background={<RecordsPageSkeleton view={view} />} label={t("PageState.loading")} state="loading" />
-    );
   }
   return (
     <>
