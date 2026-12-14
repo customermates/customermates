@@ -19,7 +19,6 @@ const PAGE_LABEL_KEYS: Record<string, string> = {
   inbox: "NavigationBar.inbox",
   notifications: "NavigationBar.notifications",
   wiki: "NavigationBar.wiki",
-  routines: "NavigationBar.routines",
   automations: "NavigationBar.automations",
   trash: "NavigationBar.trash",
   settings: "NavigationBar.settings",

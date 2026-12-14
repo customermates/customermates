@@ -10,7 +10,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { ChevronDown } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import {
   SidebarGroup,
@@ -43,7 +43,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { SIDEBAR_SECTION_NAME_MAX } from "@/features/p13n/sidebar-layout.schema";
 
-import { NAV_ITEM_ACTION_PADDING, NavBadge, NavMainParent, NavPlanTag } from "./nav-main";
+import { NAV_ITEM_ACTION_PADDING, NavBadge, NavPlanTag } from "./nav-main";
 import { NavLinkPendingIcon } from "./nav-link-pending-icon";
 import {
   CUSTOM_SECTION_PREFIX,
@@ -68,7 +68,6 @@ type Props = {
   groups: NavGroup[];
   customizable: boolean;
   selectedKey: string | null;
-  pathname: string | null;
   onNavigate: (next: string) => void;
 };
 
@@ -130,9 +129,6 @@ type ItemProps = {
   targets: MoveTarget[];
   isShown: (item: string) => boolean;
   isActive: boolean;
-  open: boolean;
-  pathname: string | null;
-  onOpenChange: (open: boolean) => void;
   onNavigate: (next: string) => void;
   onChange: (next: ResolvedSidebar) => void;
   onNewSection: (item: string) => void;
@@ -226,9 +222,6 @@ function SortableNavItem({
   targets,
   isShown,
   isActive,
-  open,
-  pathname,
-  onOpenChange,
   onNavigate,
   onChange,
   onNewSection,
@@ -263,22 +256,6 @@ function SortableNavItem({
   const action = customizable && (
     <ItemActionsTrigger align="start" modal={false} side="right" tooltip={false} trigger={<SidebarMenuAction />} />
   );
-
-  if (item.items && item.items.length > 0) {
-    return (
-      <NavMainParent
-        action={action}
-        actionsLabel={label}
-        item={item}
-        itemProps={itemProps}
-        menu={menu}
-        open={open}
-        pathname={pathname}
-        onNavigate={onNavigate}
-        onOpenChange={onOpenChange}
-      />
-    );
-  }
 
   return (
     <ItemActions href={item.href} label={label} menu={menu}>
@@ -479,7 +456,7 @@ function runsOf(entries: SidebarEntry[]): Run[] {
   return runs;
 }
 
-export const NavSections = observer(({ groups, customizable, selectedKey, pathname, onNavigate }: Props) => {
+export const NavSections = observer(({ groups, customizable, selectedKey, onNavigate }: Props) => {
   const t = useTranslations();
   const { sidebarLayoutStore } = useRootStore();
   const stored = useResolvedSidebar(groups);
@@ -493,17 +470,6 @@ export const NavSections = observer(({ groups, customizable, selectedKey, pathna
     [groups],
   );
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }));
-
-  const activeParentKey =
-    [...items.values()].find((item) =>
-      (item.items ?? []).some(
-        (sub) => pathname !== null && (pathname === sub.href || pathname.startsWith(sub.href + "/")),
-      ),
-    )?.key ?? null;
-  const [openKey, setOpenKey] = useState<string | null>(activeParentKey);
-  useEffect(() => {
-    if (activeParentKey) setOpenKey(activeParentKey);
-  }, [activeParentKey]);
 
   const isItemShown = (item: string) => items.has(item) && !resolved.hidden.has(item);
   const visibleItemsOf = (ids: string[]) => ids.filter(isItemShown);
@@ -577,14 +543,11 @@ export const NavSections = observer(({ groups, customizable, selectedKey, pathna
         isActive={selectedKey === key}
         isShown={isItemShown}
         item={item}
-        open={openKey === key}
-        pathname={pathname}
         resolved={resolved}
         targets={targets}
         onChange={save}
         onNavigate={onNavigate}
         onNewSection={newSection}
-        onOpenChange={(next) => setOpenKey(next ? key : null)}
       />
     );
   }

@@ -7,8 +7,8 @@ import type { NavSecondaryItem } from "./navigation/nav-secondary";
 import type { SidebarUser } from "./navigation/sidebar-user";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
-import { usePathname as useIntlPathname, useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import {
@@ -136,9 +136,8 @@ const FullAppSidebar = observer(
     restricted,
   }: SidebarContentProps) => {
     const t = useTranslations();
-    const pathname = usePathname();
     const searchParams = useSearchParams();
-    const intlPathname = useIntlPathname();
+    const intlPathname = usePathname();
     const router = useRouter();
     const rootStore = useRootStore();
     const {
@@ -151,12 +150,8 @@ const FullAppSidebar = observer(
       workspacesStore,
     } = rootStore;
     const { messagingThreadsStore, notificationsStore } = rootStore;
-    const isDocsRoute = pathname.split("/")[2] === "docs";
     const inboxVisible =
-      !restricted &&
-      !isDocsRoute &&
-      rootStore.appMode !== "self-hosted" &&
-      sidebarUserCanAccess(user, Resource.inboxMessages);
+      !restricted && rootStore.appMode !== "self-hosted" && sidebarUserCanAccess(user, Resource.inboxMessages);
     const inboxAvailable =
       inboxVisible &&
       subscription !== null &&
@@ -166,7 +161,7 @@ const FullAppSidebar = observer(
       ? (messagingThreadsStore.unreadThreadCount ?? unreadThreadCount)
       : 0;
     const onInbox = intlPathname === "/inbox";
-    const notificationsVisible = !restricted && !isDocsRoute;
+    const notificationsVisible = !restricted;
     const onNotifications = intlPathname === "/notifications";
     const inboxUpsellPlanName = t(`Subscription.planNames.${MESSAGING_UPSELL_PLAN}`);
     const inboxPlanTag =
@@ -370,8 +365,6 @@ const FullAppSidebar = observer(
     function openFeedback(invoker: HTMLElement) {
       closeMobileSidebar(() => sendFeedback(invoker, document.getElementById("sidebar-trigger")));
     }
-
-    if (isDocsRoute && !restricted) return null;
 
     const isCloudHosted = rootStore.appMode !== "self-hosted";
     const assistantRouteSyncStatus = rootStore.agentChatStore.routeSyncStatus;
@@ -621,7 +614,6 @@ const FullAppSidebar = observer(
               <NavSections
                 customizable={!restricted}
                 groups={navGroups}
-                pathname={intlPathname}
                 selectedKey={restricted ? null : selectedKey}
                 onNavigate={(key) => closeMobileSidebar(restricted ? undefined : () => setSelectedKey(key))}
               />

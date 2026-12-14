@@ -5,7 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import type { VisualProviderFixtureId } from "@/components/marketing/visuals/native-fixtures";
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 
-import { ArrowUpRight, ChevronDown, Slack } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
@@ -48,9 +48,7 @@ type PublicNavAgentProvider = Extract<
 
 export type PublicNavMark =
   | { kind: "agent"; provider: PublicNavAgentProvider }
-  | { kind: "automation"; provider: "n8n" }
-  | { kind: "channel"; muted?: boolean; provider: VisualProviderFixtureId }
-  | { kind: "provider"; provider: "slack" };
+  | { kind: "channel"; muted?: boolean; provider: VisualProviderFixtureId };
 
 export type PublicNavSection = {
   id: string;
@@ -60,7 +58,6 @@ export type PublicNavSection = {
 export type PublicNavGroup = {
   activeHref: string;
   columns: 2 | 3;
-  icon: LucideIcon;
   id: string;
   links: PublicNavLink[];
   sections?: PublicNavSection[];
@@ -69,7 +66,6 @@ export type PublicNavGroup = {
 
 type Props = {
   ariaLabel: string;
-  docsLabel?: string;
   groups: PublicNavGroup[];
   onNavigate: () => void;
   pathname: string;
@@ -134,15 +130,6 @@ function PublicNavLinkMark({ mark }: { mark: PublicNavMark }) {
 
   if (mark.kind === "agent") icon = <AiClientLogo className="size-[15px]" provider={mark.provider} />;
 
-  if (mark.kind === "automation") {
-    icon = (
-      // eslint-disable-next-line @next/next/no-img-element -- the allowlisted n8n mark is a bundled local SVG.
-      <img aria-hidden alt="n8n" className="h-3.5 w-5 shrink-0 object-contain" src="/icons/integrations/n8n.svg" />
-    );
-  }
-
-  if (mark.kind === "provider") icon = <Slack aria-hidden className="size-[15px] text-[#4a154b] dark:text-[#e01e5a]" />;
-
   return (
     <span
       className={cn(
@@ -175,15 +162,7 @@ function PublicNavLinkIcon({ icon: LinkIcon }: { icon: LucideIcon }) {
   );
 }
 
-export function PublicNavbarMenu({
-  ariaLabel,
-  docsLabel,
-  groups,
-  onNavigate,
-  pathname,
-  pricingLabel,
-  templatesLabel,
-}: Props) {
+export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pricingLabel, templatesLabel }: Props) {
   const [openGroup, setOpenGroup] = useState("");
   const [previewHref, setPreviewHref] = useState("");
   const hydrated = useSyncExternalStore(subscribeToHydration, clientHydrationSnapshot, serverHydrationSnapshot);
@@ -604,23 +583,6 @@ export function PublicNavbarMenu({
                 {pricingLabel}
               </AppLink>
             </li>
-
-            {docsLabel ? (
-              <li>
-                <AppLink
-                  appearance="unstyled"
-                  aria-current={isCurrentPage(pathname, "/docs") ? "page" : undefined}
-                  className={cn(
-                    "flex h-8 items-center rounded-full px-3 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 hover:bg-foreground/[0.06] hover:text-foreground focus-visible:bg-foreground/[0.06] motion-reduce:transition-none",
-                    isCurrentPage(pathname, "/docs") ? "bg-foreground/[0.07] text-foreground" : "text-subdued",
-                  )}
-                  href="/docs"
-                  onNavigate={navigate}
-                >
-                  {docsLabel}
-                </AppLink>
-              </li>
-            ) : null}
           </ul>
         </PopoverAnchor>
 

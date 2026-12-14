@@ -2,12 +2,10 @@
 
 import { useTranslations } from "next-intl";
 
-import { cn } from "@/core/utils/cn";
-
 type Badge = {
   name: string;
   platform: string;
-  kind: "featured" | "reviews" | "listed";
+  kind: "featured" | "reviews";
   href: string;
   light: string;
   dark: string;
@@ -128,20 +126,20 @@ function BadgeLink({ badge, label, ariaHidden }: BadgeLinkProps) {
       tabIndex={ariaHidden ? -1 : undefined}
       target="_blank"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge images are served by the listing platforms. */}
       <img
         alt={label}
-        className={cn("w-auto dark:hidden", badge.kind === "listed" ? "h-5" : "h-8")}
+        className="h-8 w-auto dark:hidden"
         height={badge.height}
         loading="lazy"
         src={badge.light}
         width={badge.width}
       />
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge images are served by the listing platforms. */}
       <img
         alt={label}
-        className={cn("w-auto not-dark:hidden", badge.kind === "listed" ? "h-5" : "h-8")}
+        className="h-8 w-auto not-dark:hidden"
         height={badge.height}
         loading="lazy"
         src={badge.dark}
@@ -167,9 +165,7 @@ export function FooterBadges() {
                 const label =
                   badge.kind === "reviews"
                     ? t("Footer.reviewsOnPlatform", { platform: badge.platform })
-                    : badge.kind === "listed"
-                      ? t("Footer.listedOnPlatform", { platform: badge.platform })
-                      : t("Footer.featuredOnPlatform", { platform: badge.platform });
+                    : t("Footer.featuredOnPlatform", { platform: badge.platform });
 
                 return (
                   <BadgeLink

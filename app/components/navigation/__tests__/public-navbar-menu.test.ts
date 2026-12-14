@@ -50,7 +50,6 @@ const groups: PublicNavGroup[] = [
   {
     activeHref: "/features",
     columns: 2,
-    icon: Boxes,
     links: [
       {
         icon: Server,
@@ -66,7 +65,6 @@ const groups: PublicNavGroup[] = [
     activeHref: "/for",
     columns: 2,
     id: "solutions",
-    icon: UsersRound,
     links: [
       { href: "/for/agencies", icon: Megaphone, title: "Agencies" },
       { href: "/for", icon: UsersRound, title: "All solutions" },
@@ -87,7 +85,6 @@ const sectionedGroups: PublicNavGroup[] = [
   {
     activeHref: "/for",
     columns: 2,
-    icon: UsersRound,
     id: "solutions",
     links: [
       { href: "/for/smb", icon: UsersRound, preview: preview("smb"), section: "team", title: "Small business" },
@@ -132,7 +129,6 @@ let root: Root | undefined;
 function menu(onNavigate = vi.fn()) {
   return createElement(PublicNavbarMenu, {
     ariaLabel: "Primary navigation",
-    docsLabel: "Documentation",
     groups,
     onNavigate,
     pathname: "/",
@@ -168,7 +164,6 @@ describe("PublicNavbarMenu", () => {
     expect(markup).toContain('href="/for"');
     expect(markup).toContain('href="/for/agencies"');
     expect(markup).toContain('href="/pricing"');
-    expect(markup).toContain('href="/docs"');
     expect(markup.match(/aria-expanded="false"/gu)).toHaveLength(groups.length);
     expect(markup).not.toContain("Platform");
     expect(markup).not.toContain("Teams");
@@ -581,7 +576,6 @@ describe("PublicNavbarMenu", () => {
     const markup = renderToStaticMarkup(
       createElement(PublicNavbarMenu, {
         ariaLabel: "Primary navigation",
-        docsLabel: "Documentation",
         groups,
         onNavigate: vi.fn(),
         pathname: "/features/self-hosted",
@@ -616,24 +610,6 @@ describe("PublicNavbarMenu", () => {
     expect(markup).toMatch(/<a(?=[^>]*aria-current="page")(?=[^>]*href="\/templates")[^>]*>/u);
   });
 
-  it("keeps documentation as one standalone current destination", () => {
-    const markup = renderToStaticMarkup(
-      createElement(PublicNavbarMenu, {
-        ariaLabel: "Primary navigation",
-        docsLabel: "Documentation",
-        groups,
-        onNavigate: vi.fn(),
-        pathname: "/docs",
-        pricingLabel: "Pricing",
-      }),
-    );
-
-    expect(resolveActivePublicNavGroup("/docs", groups)).toBeNull();
-    expect(markup.match(/href="\/docs"/gu)).toHaveLength(1);
-    expect(markup).toMatch(/<a(?=[^>]*aria-current="page")(?=[^>]*href="\/docs")[^>]*>/u);
-    expect(markup.match(/aria-current="page"/gu)).toHaveLength(1);
-  });
-
   it("resolves overlapping routes to one active group and one current link", () => {
     const productGroup = groups[0];
     if (!productGroup) throw new Error("product navigation fixture did not render");
@@ -657,7 +633,6 @@ describe("PublicNavbarMenu", () => {
       {
         activeHref: "/features/integrations",
         columns: 2,
-        icon: Boxes,
         id: "integrations",
         links: [
           {
@@ -678,7 +653,6 @@ describe("PublicNavbarMenu", () => {
       {
         activeHref: "/blog",
         columns: 2,
-        icon: UsersRound,
         id: "resources",
         links: [
           { href: "/docs", icon: FileText, title: "Documentation" },
@@ -697,7 +671,6 @@ describe("PublicNavbarMenu", () => {
     const markup = renderToStaticMarkup(
       createElement(PublicNavbarMenu, {
         ariaLabel: "Primary navigation",
-        docsLabel: "Documentation",
         groups: overlappingGroups,
         onNavigate: vi.fn(),
         pathname: "/features/unified-inbox",

@@ -2,7 +2,7 @@ import type { AccountState } from "@/features/auth/account-state";
 import type { PublicNavGroup } from "./public-navbar-menu";
 import type { useTranslations } from "next-intl";
 
-import { BookOpen, Bot, Boxes, Cable, HardDrive, Inbox, Linkedin, Plug, Server, Users, UsersRound } from "lucide-react";
+import { BookOpen, Bot, Boxes, Cable, HardDrive, Inbox, Linkedin, Plug, Server, Users } from "lucide-react";
 
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 
@@ -74,7 +74,6 @@ export function resolvePublicNavGroups(t: ReturnType<typeof useTranslations>, lo
     {
       activeHref: "/features",
       columns: 3,
-      icon: Boxes,
       id: "product",
       links: [
         {
@@ -121,7 +120,6 @@ export function resolvePublicNavGroups(t: ReturnType<typeof useTranslations>, lo
     {
       activeHref: "/for",
       columns: 2,
-      icon: UsersRound,
       id: "solutions",
       links: solutionNavLinks(t, locale),
       sections: solutionNavSections(t),
@@ -130,7 +128,6 @@ export function resolvePublicNavGroups(t: ReturnType<typeof useTranslations>, lo
     {
       activeHref: "/features/claude-crm",
       columns: 3,
-      icon: Bot,
       id: "ai-agents",
       links: [
         {

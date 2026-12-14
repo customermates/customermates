@@ -21,7 +21,6 @@ import {
   Server,
   Store,
   Users,
-  UsersRound,
 } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
@@ -115,17 +114,11 @@ describe("public navigation preferences", () => {
   });
 
   it("keeps the flat marketing map restrained", () => {
-    const groupShape = publicNavGroups.map((group) => [
-      group.id,
-      group.activeHref,
-      group.columns,
-      group.icon,
-      group.title,
-    ]);
+    const groupShape = publicNavGroups.map((group) => [group.id, group.activeHref, group.columns, group.title]);
     expect(groupShape).toEqual([
-      ["product", "/features", 3, Boxes, "NavigationBar.public.product"],
-      ["solutions", "/for", 2, UsersRound, "NavigationBar.public.solutions"],
-      ["ai-agents", "/features/claude-crm", 3, Bot, "NavigationBar.public.aiAgents"],
+      ["product", "/features", 3, "NavigationBar.public.product"],
+      ["solutions", "/for", 2, "NavigationBar.public.solutions"],
+      ["ai-agents", "/features/claude-crm", 3, "NavigationBar.public.aiAgents"],
     ]);
 
     const hrefs = publicNavGroups.flatMap((group) => group.links.map((link) => link.href));
@@ -144,7 +137,7 @@ describe("public navigation preferences", () => {
     }
 
     for (const group of publicNavGroups) {
-      expect(["activeHref", "columns", "icon", "id", "links", "sections", "title"]).toEqual(
+      expect(["activeHref", "columns", "id", "links", "sections", "title"]).toEqual(
         expect.arrayContaining(Object.keys(group)),
       );
       for (const link of group.links) {
@@ -265,8 +258,6 @@ describe("public navigation preferences", () => {
     expect(menu).not.toContain("GroupIcon");
     expect(menu).toContain("<ProviderMark");
     expect(menu).toContain("<AiClientLogo");
-    expect(menu).toContain("<Slack");
-    expect(menu).toContain("/icons/integrations/n8n.svg");
     expect(menu).toContain("<PublicNavLinkMark mark={link.mark} />");
     expect(menu).toContain("<PublicNavLinkIcon icon={link.icon} />");
     expect(menu).toContain('data-public-nav-icon="true"');
@@ -277,7 +268,6 @@ describe("public navigation preferences", () => {
     expect(menu).toContain('"group/link flex gap-2 rounded-md px-2');
     expect(menu).toContain('linkActive ? "bg-foreground/[0.05] text-foreground" : "text-subdued"');
     expect(menu).not.toContain("mark-glow");
-    expect(menu).toContain('href="/docs"');
 
     // Group summary, the templates link (shown while the hub is public) and pricing.
     expect(mobile.match(/mobileOverviewRowClassName/gu)).toHaveLength(3);
