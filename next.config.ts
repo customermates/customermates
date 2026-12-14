@@ -159,6 +159,7 @@ const nextConfig: NextConfig = {
   rewrites() {
     return Promise.resolve([
       { source: "/api/w/:workspace/v1/files/:id/content", destination: "/api/v1/files/:id/content" },
+      { source: "/api/v1/mcp/directory", destination: "/api/mcp/directory" },
     ]);
   },
 

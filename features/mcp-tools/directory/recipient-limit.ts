@@ -1,0 +1,1 @@
+export const DIRECTORY_EMAIL_RECIPIENT_LIMIT = 10;

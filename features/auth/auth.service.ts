@@ -113,6 +113,7 @@ type McpConsentValue = {
 };
 
 const MCP_CODE_WORKSPACE_TTL_MS = 10 * 60 * 1000;
+const MCP_CONFIRMATION_TOKEN_IDENTIFIER = "mcp-directory-confirmation-used";
 
 export class AuthService {
   constructor(private emailService: EmailService) {}
@@ -661,6 +662,26 @@ export class AuthService {
       where: { id: verification.id },
       data: { value: JSON.stringify(withMcpResourceWorkspace(value, companyId)) },
     });
+  }
+
+  async consumeMcpConfirmationToken(tokenId: string, expiresAt: Date, now = new Date()): Promise<boolean> {
+    await prisma.authVerification.deleteMany({
+      where: { identifier: MCP_CONFIRMATION_TOKEN_IDENTIFIER, expiresAt: { lt: now } },
+    });
+    try {
+      await prisma.authVerification.create({
+        data: {
+          id: `${MCP_CONFIRMATION_TOKEN_IDENTIFIER}:${tokenId}`,
+          identifier: MCP_CONFIRMATION_TOKEN_IDENTIFIER,
+          value: "",
+          expiresAt,
+        },
+      });
+      return true;
+    } catch (error) {
+      if ((error as { code?: unknown } | null)?.code === "P2002") return false;
+      throw error;
+    }
   }
 
   async decideMcpConsent(args: {

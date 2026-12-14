@@ -42,7 +42,7 @@ function withoutRenderedMessage(issue: $ZodIssue): $ZodRawIssue {
   return raw as $ZodRawIssue;
 }
 
-const ManageDataViewsToolSchema = z
+export const ManageDataViewsToolObjectSchema = z
   .object({
     action: z
       .enum(["surfaces", "config", "list", "create", "update", "select", "delete", "reset", "share", "publish"])
@@ -106,19 +106,25 @@ const ManageDataViewsToolSchema = z
       "Create: the initial state. Update: the keys to change relative to the view's current state. Keys equal to the listed value are no-ops, and arrays replace the stored array.",
     ),
   })
-  .strict()
-  .superRefine((data, ctx) => {
-    if (data.action === "delete" && data.name === undefined) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["name"],
-        message: "Delete requires the exact current view name.",
-      });
-    }
-    const parsed = ManageDataViewsSchema.safeParse(data);
-    if (parsed.success) return;
-    for (const issue of parsed.error.issues) ctx.addIssue(withoutRenderedMessage(issue));
-  });
+  .strict();
+
+export function refineManageDataViewsInput(
+  data: z.infer<typeof ManageDataViewsToolObjectSchema>,
+  ctx: z.RefinementCtx,
+): void {
+  if (data.action === "delete" && data.name === undefined) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["name"],
+      message: "Delete requires the exact current view name.",
+    });
+  }
+  const parsed = ManageDataViewsSchema.safeParse(data);
+  if (parsed.success) return;
+  for (const issue of parsed.error.issues) ctx.addIssue(withoutRenderedMessage(issue));
+}
+
+const ManageDataViewsToolSchema = ManageDataViewsToolObjectSchema.superRefine(refineManageDataViewsInput);
 
 export const manageDataViewsTool = {
   name: "manage_data_views",

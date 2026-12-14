@@ -2167,6 +2167,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
           action: "create",
           name: "Large catalog items",
           prompt: "Inspect this record. Do not change it.",
+          enabled: true,
           triggerKind: "event",
           triggerEvents: ["record.created"],
           recordTrigger: {
