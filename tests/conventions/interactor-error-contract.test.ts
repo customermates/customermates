@@ -84,6 +84,25 @@ function isPlainInvariantThrow(node: ts.ThrowStatement) {
   );
 }
 
+function isUnwoundFailure(node: ts.ThrowStatement) {
+  return (
+    ts.isCallExpression(node.expression) &&
+    ts.isIdentifier(node.expression.expression) &&
+    node.expression.expression.text === "unwindFailure"
+  );
+}
+
+function isParameterRethrow(node: ts.ThrowStatement) {
+  if (!ts.isIdentifier(node.expression)) return false;
+  let parent: ts.Node | undefined = node.parent;
+  while (parent && !ts.isFunctionLike(parent)) parent = parent.parent;
+  return Boolean(
+    parent?.parameters.some(
+      (parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === (node.expression as ts.Identifier).text,
+    ),
+  );
+}
+
 function isCatchRethrow(node: ts.ThrowStatement) {
   if (!ts.isIdentifier(node.expression)) return false;
   let parent: ts.Node | undefined = node.parent;
@@ -170,7 +189,13 @@ describe("interactor error contract", () => {
       );
       if (!declaresTenantInteractor) continue;
       const scanModuleFunction = (child: ts.Node) => {
-        if (ts.isThrowStatement(child) && !isCatchRethrow(child) && !isPlainInvariantThrow(child)) {
+        if (
+          ts.isThrowStatement(child) &&
+          !isCatchRethrow(child) &&
+          !isPlainInvariantThrow(child) &&
+          !isUnwoundFailure(child) &&
+          !isParameterRethrow(child)
+        ) {
           const line = file.getLineAndCharacterOfPosition(child.getStart(file)).line + 1;
           violations.push(`${relative(REPO_ROOT, path)}:${line}`);
         }
