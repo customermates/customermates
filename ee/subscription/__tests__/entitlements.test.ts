@@ -102,16 +102,26 @@ describe("isSubscriptionExpired", () => {
 });
 
 describe("isSubscriptionUsable", () => {
+  const usable = (status: SubscriptionStatus, trialEndDate: Date | null, currentPeriodEnd: Date | null = null) =>
+    isSubscriptionUsable({ status, trialEndDate, currentPeriodEnd });
+
   it("is usable while active or on a live/open trial", () => {
-    expect(isSubscriptionUsable({ status: SubscriptionStatus.active, trialEndDate: null })).toBe(true);
-    expect(isSubscriptionUsable({ status: SubscriptionStatus.trial, trialEndDate: FUTURE })).toBe(true);
-    expect(isSubscriptionUsable({ status: SubscriptionStatus.trial, trialEndDate: null })).toBe(true);
+    expect(usable(SubscriptionStatus.active, null)).toBe(true);
+    expect(usable(SubscriptionStatus.trial, FUTURE)).toBe(true);
+    expect(usable(SubscriptionStatus.trial, null)).toBe(true);
+  });
+
+  it("keeps a cancelled subscription usable until the end of the period it paid for", () => {
+    expect(usable(SubscriptionStatus.cancelled, null, FUTURE)).toBe(true);
+    expect(usable(SubscriptionStatus.cancelled, null, PAST)).toBe(false);
+    expect(usable(SubscriptionStatus.cancelled, null, null)).toBe(false);
   });
 
   it("is not usable once the trial lapses or the subscription is unpaid/expired", () => {
-    expect(isSubscriptionUsable({ status: SubscriptionStatus.trial, trialEndDate: PAST })).toBe(false);
-    expect(isSubscriptionUsable({ status: SubscriptionStatus.unPaid, trialEndDate: null })).toBe(false);
-    expect(isSubscriptionUsable({ status: SubscriptionStatus.expired, trialEndDate: null })).toBe(false);
+    expect(usable(SubscriptionStatus.trial, PAST)).toBe(false);
+    expect(usable(SubscriptionStatus.unPaid, null)).toBe(false);
+    expect(usable(SubscriptionStatus.expired, null)).toBe(false);
+    expect(usable(SubscriptionStatus.pastDue, null, FUTURE)).toBe(false);
   });
 });
 

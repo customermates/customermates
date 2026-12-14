@@ -122,6 +122,19 @@ describe("agent credit entitlements", () => {
     });
   });
 
+  it("keeps the paid allowance of a cancelled subscription until its paid period ends", () => {
+    const cancelled = { status: SubscriptionStatus.cancelled } as const;
+
+    expect(entitlement({ ...cancelled, currentPeriodEnd: new Date("2026-08-20T00:00:00.000Z") })).toMatchObject({
+      blockedReason: null,
+      limitMicrocents: entitlement({}).limitMicrocents,
+    });
+    expect(entitlement({ ...cancelled, currentPeriodEnd: new Date("2026-08-01T00:00:00.000Z") }).blockedReason).toBe(
+      "subscription_unavailable",
+    );
+    expect(entitlement({ ...cancelled, currentPeriodEnd: null }).blockedReason).toBe("subscription_unavailable");
+  });
+
   it("fails closed for self-hosted, expired trials, and unusable subscriptions", () => {
     expect(entitlement({ appMode: "self-hosted" }).blockedReason).toBe("self_hosted");
     expect(entitlement({ status: SubscriptionStatus.expired }).blockedReason).toBe("subscription_unavailable");

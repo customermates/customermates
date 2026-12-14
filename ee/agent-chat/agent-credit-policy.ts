@@ -79,6 +79,7 @@ type AgentCreditEntitlementInput = {
   plan: SubscriptionPlan;
   status: SubscriptionStatus;
   trialEndDate: Date | null;
+  currentPeriodEnd?: Date | null;
   creditAnchorAt: Date;
   enterpriseCreditsPerUser: number | null;
   adjustmentMicrocents?: number;
@@ -166,10 +167,21 @@ function adjustedAllowance(baseAllowanceMicrocents: number, adjustmentMicrocents
   return allowance;
 }
 
+function paidPeriodRunning(input: { status: SubscriptionStatus; currentPeriodEnd?: Date | null; now: Date }) {
+  if (input.status === SubscriptionStatus.active) return true;
+  return (
+    input.status === SubscriptionStatus.cancelled &&
+    input.currentPeriodEnd !== null &&
+    input.currentPeriodEnd !== undefined &&
+    input.currentPeriodEnd.getTime() > input.now.getTime()
+  );
+}
+
 export function workspaceAgentCreditRate(input: {
   plan: SubscriptionPlan;
   status: SubscriptionStatus;
   trialEndDate: Date | null;
+  currentPeriodEnd?: Date | null;
   enterpriseCreditsPerUser: number | null;
   now: Date;
 }): number | null {
@@ -177,7 +189,7 @@ export function workspaceAgentCreditRate(input: {
     input.status === SubscriptionStatus.trial &&
     (input.trialEndDate === null || input.trialEndDate.getTime() >= input.now.getTime());
   if (usableTrial) return CLOUD_TRIAL_HOSTED_AI_CREDITS_PER_ACTIVE_USER;
-  if (input.status !== SubscriptionStatus.active) return null;
+  if (!paidPeriodRunning(input)) return null;
 
   return paidPlanAllowance(input.plan, input.enterpriseCreditsPerUser);
 }
@@ -187,6 +199,7 @@ export function agentUsageMultiplier(input: {
   plan: SubscriptionPlan;
   status: SubscriptionStatus;
   trialEndDate: Date | null;
+  currentPeriodEnd?: Date | null;
   now: Date;
 }): number | null {
   if (input.appMode === "self-hosted") return null;
@@ -194,7 +207,7 @@ export function agentUsageMultiplier(input: {
     input.status === SubscriptionStatus.trial &&
     (input.trialEndDate === null || input.trialEndDate.getTime() >= input.now.getTime());
   if (usableTrial) return CLOUD_TRIAL_HOSTED_AI_USAGE_MULTIPLIER;
-  if (input.status !== SubscriptionStatus.active) return null;
+  if (!paidPeriodRunning(input)) return null;
 
   const multiplier = getEntitlements(input.plan).hostedAiUsageMultiplier;
   return typeof multiplier === "number" ? multiplier : null;
@@ -215,7 +228,7 @@ export function resolveAgentCreditEntitlement(input: AgentCreditEntitlementInput
   const usableTrial =
     input.status === SubscriptionStatus.trial &&
     (input.trialEndDate === null || input.trialEndDate.getTime() >= input.now.getTime());
-  const usablePaid = input.status === SubscriptionStatus.active;
+  const usablePaid = paidPeriodRunning(input);
   if (!usableTrial && !usablePaid) {
     return {
       ...period,

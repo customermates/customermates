@@ -2194,10 +2194,6 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
     });
   }
 
-  /**
-   * A redelivered finalize step of the same run finds its turn already completed; it answers what the first delivery
-   * committed instead of failing the turn.
-   */
   private async committedAgentTurnOfRun(args: {
     turnRequestId: string;
     conversationId: string;
@@ -2466,6 +2462,7 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
         plan: subscription.plan,
         status: subscription.status,
         trialEndDate: subscription.trialEndDate,
+        currentPeriodEnd: subscription.currentPeriodEnd,
         creditAnchorAt: anchor,
         enterpriseCreditsPerUser: subscription.enterpriseAgentCreditsPerUser,
         adjustmentMicrocents: adjustmentByUser.get(user.id) ?? 0,

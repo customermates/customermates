@@ -68,8 +68,13 @@ export function isSubscriptionLocked(subscription: PlanSubscription): boolean {
   return isSubscriptionExpired(subscription) && !isOnFreePlan(subscription);
 }
 
-export function isSubscriptionUsable(subscription: { status: SubscriptionStatus; trialEndDate: Date | null }): boolean {
+export function isSubscriptionUsable(
+  subscription: { status: SubscriptionStatus; trialEndDate: Date | null; currentPeriodEnd: Date | null },
+  now: Date = new Date(),
+): boolean {
   if (subscription.status === SubscriptionStatus.active) return true;
+  if (subscription.status === SubscriptionStatus.cancelled)
+    return subscription.currentPeriodEnd !== null && subscription.currentPeriodEnd > now;
 
   return (
     subscription.status === SubscriptionStatus.trial &&
