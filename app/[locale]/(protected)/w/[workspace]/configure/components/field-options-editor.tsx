@@ -3,7 +3,7 @@
 import { literalText, optionAttributeLabel, PROBABILITY_ATTRIBUTE } from "@/features/records/calculation-sentence";
 import type { CSSProperties, ReactNode } from "react";
 import type { DragEndEvent } from "@dnd-kit/core";
-import type { FieldModalStore } from "./field-modal";
+import type { FieldModalStore } from "./field-modal.store";
 import type { OptionAttributeColumn } from "./field-option-columns";
 
 import { useEffect, useId, useRef, useState } from "react";

@@ -796,6 +796,7 @@ export const DYNAMIC_KEY_SITES = [
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: RecordModel.cardinality.${cardinality}",
   "features/records/calculation-sentence.ts :: t :: RecordModel.operators.${operator}",
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: RecordModel.operators.${operator}",
+  "app/[locale]/(protected)/w/[workspace]/configure/components/field-modal.store.ts :: t :: RecordModel.operators.${operator}",
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: RecordModel.types.${valueType}",
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-literal-input.tsx :: t :: RecordModel.${key}",
   'app/[locale]/(protected)/w/[workspace]/configure/components/calculation-literal-input.tsx :: t :: RecordModel.range${end === "start" ? "Start" : "End"}',

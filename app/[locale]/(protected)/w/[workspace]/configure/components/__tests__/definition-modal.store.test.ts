@@ -8,10 +8,10 @@ vi.mock("../../../records/actions", () => ({
   applyRecordConfigurationAction: vi.fn(),
   previewRecordConfigurationAction: vi.fn(),
 }));
-import { FieldModalStore } from "../field-modal";
+import { FieldModalStore } from "../field-modal.store";
 import { applyRecordConfigurationAction, previewRecordConfigurationAction } from "../../../records/actions";
-import { TypeModalStore } from "../type-modal";
-import { RelationshipModalStore } from "../relationship-modal";
+import { TypeModalStore } from "../type-modal.store";
+import { RelationshipModalStore } from "../relationship-modal.store";
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 const company = "6487f9fb-7b10-439a-b783-9d3da8184b14";
