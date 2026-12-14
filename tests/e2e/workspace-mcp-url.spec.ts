@@ -147,7 +147,7 @@ test("the Claude quick connection shows the one account-wide MCP URL", async ({ 
   await clickHydrated(page.locator("#settings-api-keys-generate"));
   const dialog = page.getByRole("dialog");
   await dialog.locator("[data-provider='claude']").click();
-  await dialog.locator("[aria-controls='claude-account-details']").click();
+  await dialog.locator("[data-claude-method='account']").click();
   const details = dialog.locator("#claude-account-details");
 
   await expect(details.locator("pre code")).toHaveText(mcpUrl);
