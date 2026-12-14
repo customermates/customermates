@@ -16,10 +16,14 @@ export function webhookEventData(event: string): WebhookEventData | null {
   return null;
 }
 
+const EVENTS_FROM_ANY_LIST = new Set(["form.submitted", "webhook.received"]);
+
 export function canSubscribeToWebhookEvent(event: string, access: RecordReaderAccess): boolean {
   const data = webhookEventData(event);
   if (data === null) return false;
+  if (data === Resource.inboxMessages) return access.readsAllOfSystem(data);
   if (data !== "records") return access.canReadSystem(data);
+  if (EVENTS_FROM_ANY_LIST.has(event)) return access.readsEveryList || access.readsAllRecordsOfEveryList;
   return access.readsEveryList || access.readableTypeIds.size > 0;
 }
 

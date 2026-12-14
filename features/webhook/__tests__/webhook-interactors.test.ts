@@ -28,19 +28,33 @@ import { WEBHOOK_URL_MAX_CHARS } from "../webhook.schema";
 
 const WEBHOOK_ID = "00000000-0000-4000-8000-000000000001";
 
-function readerOf(readable: { system?: string[]; types?: string[] } | null) {
+function readerOf(
+  readable: {
+    system?: readonly string[];
+    systemOwnOnly?: readonly string[];
+    types?: readonly string[];
+    allRecordsOfEveryList?: boolean;
+  } | null,
+) {
   return {
     readerAccess: vi.fn().mockResolvedValue(
       readable && {
         readsEveryList: false,
-        canReadSystem: (resource: string) => (readable.system ?? []).includes(resource),
+        readsAllRecordsOfEveryList: readable.allRecordsOfEveryList ?? false,
+        canReadSystem: (resource: string) =>
+          [...(readable.system ?? []), ...(readable.systemOwnOnly ?? [])].includes(resource),
+        readsAllOfSystem: (resource: string) => (readable.system ?? []).includes(resource),
         readableTypeIds: new Set(readable.types ?? []),
       },
     ),
   };
 }
 
-const READS_EVERYTHING = readerOf({ system: ["inboxMessages", "routines"], types: ["type-1"] });
+const READS_EVERYTHING = readerOf({
+  system: ["inboxMessages", "routines"],
+  types: ["type-1"],
+  allRecordsOfEveryList: true,
+});
 
 describe("UpsertWebhookSchema", () => {
   it.each([
@@ -461,11 +475,33 @@ describe("UpsertWebhookInteractor (read access to the data the events send)", ()
     expect(repo.upsertWebhookOrThrow).not.toHaveBeenCalled();
   });
 
+  it.each([
+    [
+      "inbox events with read access to their own inbox only",
+      { systemOwnOnly: ["inboxMessages"] },
+      "messaging.message.received",
+    ],
+    ["form submissions with read access to one list only", { types: ["type-1"] }, "form.submitted"],
+    ["incoming webhook calls with read access to one list only", { types: ["type-1"] }, "webhook.received"],
+  ] as const)(
+    "refuses %s, since their payloads come from data the member cannot fully read",
+    async (_label, readable, event) => {
+      const { repo, interactor } = setup(readerOf(readable));
+
+      const result: any = await interactor.invoke({ url: "https://example.com/webhook", events: [event] });
+
+      expectRefused(result, ["events", 0]);
+      expect(repo.upsertWebhookOrThrow).not.toHaveBeenCalled();
+    },
+  );
+
   it("lets a member who reads every list subscribe to record events before any list exists", async () => {
     const reader = readerOf({ types: [] });
     reader.readerAccess.mockResolvedValue({
       readsEveryList: true,
+      readsAllRecordsOfEveryList: true,
       canReadSystem: () => false,
+      readsAllOfSystem: () => false,
       readableTypeIds: new Set<string>(),
     });
     const { repo, interactor } = setup(reader);
@@ -477,11 +513,19 @@ describe("UpsertWebhookInteractor (read access to the data the events send)", ()
   });
 
   it("saves events whose data the member may read", async () => {
-    const { repo, interactor } = setup(readerOf({ system: ["routines"], types: ["type-1"] }));
+    const { repo, interactor } = setup(
+      readerOf({ system: ["routines", "inboxMessages"], types: ["type-1"], allRecordsOfEveryList: true }),
+    );
 
     const result: any = await interactor.invoke({
       url: "https://example.com/webhook",
-      events: ["record.created", "form.submitted", "webhook.received", "automation.rule.fired"],
+      events: [
+        "record.created",
+        "form.submitted",
+        "webhook.received",
+        "automation.rule.fired",
+        "messaging.message.received",
+      ],
     });
 
     expect(result.ok).toBe(true);

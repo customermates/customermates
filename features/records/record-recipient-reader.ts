@@ -17,7 +17,9 @@ import {
 
 export type RecordReaderAccess = {
   readsEveryList: boolean;
+  readsAllRecordsOfEveryList: boolean;
   canReadSystem: (resource: string) => boolean;
+  readsAllOfSystem: (resource: string) => boolean;
   readableTypeIds: ReadonlySet<string>;
 };
 
@@ -39,12 +41,13 @@ export class RecordRecipientReader {
         if (!actor) return null;
         const policy = recordAccessForActor({ actor, model, grants, records, companyId, userId });
         if (!policy.actor) return null;
+        const liveTypes = model.types.filter((type) => !type.archived);
         return {
           readsEveryList: policy.isAdmin,
+          readsAllRecordsOfEveryList: policy.isAdmin || liveTypes.every((type) => policy.readScope(type.id) === "all"),
           canReadSystem: policy.canReadSystem,
-          readableTypeIds: new Set(
-            model.types.filter((type) => !type.archived && policy.canReadType(type.id)).map((type) => type.id),
-          ),
+          readsAllOfSystem: (resource: string) => policy.isAdmin || policy.allowedSystem(resource, "readAll"),
+          readableTypeIds: new Set(liveTypes.filter((type) => policy.canReadType(type.id)).map((type) => type.id)),
         };
       },
       { companyId, readOnly: true },
