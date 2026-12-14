@@ -25,6 +25,9 @@ import { ValidateWebhookIdsInteractor } from "@/core/validation/validators/valid
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { getWebhookRepo } from "@/core/di";
 import { WEBHOOK_URL_MAX_CHARS } from "../webhook.schema";
+import { GetWebhookEventOptionsInteractor } from "../get-webhook-event-options.interactor";
+import { WEBHOOK_EVENTS } from "../webhook-event-registry";
+import { webhookEventData } from "../webhook-event-access";
 
 const WEBHOOK_ID = "00000000-0000-4000-8000-000000000001";
 
@@ -593,5 +596,28 @@ describe("webhook targets stay strict about relative values", () => {
     });
 
     expect(result).toMatchObject({ success: true, data: { url: "https://receiver.example/hook" } });
+  });
+});
+
+describe("GetWebhookEventOptionsInteractor", () => {
+  it("returns every event the member may subscribe to as a validated list", async () => {
+    const result = await new GetWebhookEventOptionsInteractor(READS_EVERYTHING).invoke({});
+
+    expect(result).toEqual({ ok: true, data: [...WEBHOOK_EVENTS] });
+  });
+
+  it("returns only the inbox events to a member who reads the inbox and no list", async () => {
+    const result = await new GetWebhookEventOptionsInteractor(readerOf({ system: ["inboxMessages"] })).invoke({});
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.length).toBeGreaterThan(0);
+    expect(result.data.every((event) => webhookEventData(event) === "inboxMessages")).toBe(true);
+  });
+
+  it("returns no events to a member who is no longer active", async () => {
+    const result = await new GetWebhookEventOptionsInteractor(readerOf(null)).invoke({});
+
+    expect(result).toEqual({ ok: true, data: [] });
   });
 });

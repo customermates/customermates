@@ -14,7 +14,6 @@ import { readableWebhookEvents } from "./webhook-event-access";
 import { WebhookEventSchema } from "./webhook.schema";
 
 const NoInputSchema = z.object({}).strict();
-const OutputSchema = z.array(WebhookEventSchema);
 
 @AllowInDemoMode
 @TenantInteractor({ resource: Resource.api, read: "all" })
@@ -27,7 +26,7 @@ export class GetWebhookEventOptionsInteractor extends AuthenticatedInteractor<
   }
 
   @Validate(NoInputSchema)
-  @ValidateOutput(OutputSchema)
+  @ValidateOutput(WebhookEventSchema)
   async invoke(_data: z.infer<typeof NoInputSchema>): Validated<WebhookEvent[]> {
     const access = await this.access.readerAccess(this.companyId, this.userId);
     return { ok: true as const, data: access ? readableWebhookEvents(access) : [] };
