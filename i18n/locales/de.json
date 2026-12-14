@@ -2036,8 +2036,8 @@
       "operatorCreditPrecision": "Verwende höchstens eine Nachkommastelle für die Credit-Korrektur.",
       "operatorTrialEndRequired": "Ein Testende kann nicht entfernt, sondern nur verschoben werden. Ein Löschen würde den Workspace in einer Testphase belassen, die nie abläuft.",
       "operatorUnavailable": "Die gewünschte Korrektur ist für die aktuelle Kontokonfiguration nicht verfügbar.",
-      "passwordInvalid": "Das Passwort muss zwischen 8 und 128 Zeichen lang sein und mindestens einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten.",
       "passwordGuessable": "Dieses Passwort ist leicht zu erraten. Wähle eines, das kein gängiges Passwort ist und deine E-Mail-Adresse nicht enthält.",
+      "passwordInvalid": "Das Passwort muss zwischen 8 und 128 Zeichen lang sein und mindestens einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten.",
       "passwordMismatch": "Passwörter müssen übereinstimmen.",
       "permissionDenied": "Diese Aktion ist mit deinen aktuellen Berechtigungen nicht verfügbar.",
       "planMemberLimitReached": "Der Free-Tarif umfasst {limit, plural, one {eine Person} other {# Personen}} pro Workspace, offene Beitrittsanfragen eingeschlossen. Teams starten mit Starter ({price} pro Nutzer und Monat).",
@@ -2111,7 +2111,6 @@
       "routineEditNotOwner": "Nur die Eigentümerin oder der Eigentümer kann Einrichtung und Aktivierung dieser Automatisierung ändern.",
       "routineLimitReached": "Dein Tarif enthält {limit} geplante Automatisierungen pro Nutzer. Wechsle deinen Tarif für ein höheres Kontingent.",
       "routineNotFound": "Automatisierungs-ID nicht gefunden oder nicht zugänglich.",
-      "routinesCloudOnly": "Routinen gibt es nur in Customermates Cloud. Nutze auf einer selbst gehosteten Instanz Automatisierungen oder verbinde einen KI-Client über den MCP-Server.",
       "routineOwnerIneligible": "Die Eigentümerin oder der Eigentümer der Automatisierung muss ein aktives Mitglied dieses Unternehmens sein.",
       "routineRunCursorInvalid": "Dieser Link zur Seite des Ausführungsverlaufs ist nicht mehr gültig. Lade den Verlauf neu und versuche es noch einmal.",
       "routineRunNotOwner": "Nur wer diese Automatisierung besitzt, kann sie ausführen, da sie dessen KI-Guthaben verbraucht.",
@@ -2119,6 +2118,7 @@
       "routineScheduleInvalid": "Dieser Zeitplan ist kein gültiger Cron-Ausdruck.",
       "routineScheduleRequired": "Wähle einen Zeitplan oder ein einmaliges Datum für diese Automatisierung.",
       "routineScheduleTooFrequent": "Dieser Zeitplan läuft zu häufig. Geplante Automatisierungen können höchstens alle 15 Minuten laufen.",
+      "routinesCloudOnly": "Routinen gibt es nur in Customermates Cloud. Nutze auf einer selbst gehosteten Instanz Automatisierungen oder verbinde einen KI-Client über den MCP-Server.",
       "routinesRequireCloud": "Geplante Automatisierungen laufen in Customermates Cloud. Eine selbst gehostete Instanz kann sie nicht ausführen.",
       "routinesRequirePlan": "Geplante Automatisierungen sind im Free-Tarif nicht enthalten. Wechsle zu Starter ({price} pro Nutzer und Monat), um sie zu nutzen.",
       "routineTestRequiresEnabled": "Aktiviere die Automatisierung, bevor du sie testest.",
@@ -4674,10 +4674,10 @@
     "values": {
       "action": {
         "adConversionExportRead": "Werbe-Conversions exportiert",
-        "adConversionUpload":"Upload der Werbe-Conversions an Google Ads",
+        "adConversionUpload": "Upload der Werbe-Conversions an Google Ads",
         "auditRead": "Operator-Audit gelesen",
         "billingUsageRead": "Abrechnungsnutzung gelesen",
-        "candidateRead":"Operator-Kandidat gelesen",
+        "candidateRead": "Operator-Kandidat gelesen",
         "companyRead": "Workspace gelesen",
         "creditAdjustmentCreate": "Guthabenkorrektur erfasst",
         "creditBalanceReset": "Guthaben zurückgesetzt",
@@ -4685,7 +4685,7 @@
         "enterpriseFileStorageUpdate": "Enterprise-Dateispeicher aktualisiert",
         "overviewRead": "Hosted-AI-Übersicht gelesen",
         "riskSummaryRead": "Risikoübersicht gelesen",
-        "subscriptionSnapshotCorrect":"Workspace-Abonnement korrigiert",
+        "subscriptionSnapshotCorrect": "Workspace-Abonnement korrigiert",
         "subscriptionTermsUpdate": "Abonnementkonditionen aktualisiert",
         "userDetailRead": "Benutzerdetails gelesen",
         "userListRead": "Benutzerliste gelesen",
@@ -4695,7 +4695,7 @@
         "workspaceDelete": "Workspace gelöscht",
         "workspaceListRead": "Workspace-Liste gelesen",
         "workspaceRead": "Workspace-Details gelesen",
-        "workspaceTagsUpdate":"Workspace-Schlagwörter aktualisiert"
+        "workspaceTagsUpdate": "Workspace-Schlagwörter aktualisiert"
       },
       "source": {
         "operator": "Operator",

@@ -78,7 +78,12 @@ describeDatabase("reactions on a stored message on PostgreSQL", () => {
   });
 
   async function react(entry: MessageReactionEntry) {
-    return repo.mergeMessageReactionUnscoped({ companyId, connectedAccountId: accountId, unipileMessageId, reaction: entry });
+    return repo.mergeMessageReactionUnscoped({
+      companyId,
+      connectedAccountId: accountId,
+      unipileMessageId,
+      reaction: entry,
+    });
   }
 
   async function stored() {

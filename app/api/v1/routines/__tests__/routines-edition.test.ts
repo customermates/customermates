@@ -61,16 +61,19 @@ beforeEach(() => {
 });
 
 describe("routines over REST on a self-hosted instance", () => {
-  it.each(Object.entries(ROUTES))("refuses %s with 404, as routines run on Customermates Cloud only", async (path, handler) => {
-    state.appMode = "self-hosted";
+  it.each(Object.entries(ROUTES))(
+    "refuses %s with 404, as routines run on Customermates Cloud only",
+    async (path, handler) => {
+      state.appMode = "self-hosted";
 
-    const response = await handler(request(path));
+      const response = await handler(request(path));
 
-    expect(response.status).toBe(404);
-    const body = StructuredErrorResponseSchema.parse(await response.json());
-    expect(body.error.issues[0]).toMatchObject({ customCode: CustomErrorCode.routinesCloudOnly });
-    expect(state.invoke).not.toHaveBeenCalled();
-  });
+      expect(response.status).toBe(404);
+      const body = StructuredErrorResponseSchema.parse(await response.json());
+      expect(body.error.issues[0]).toMatchObject({ customCode: CustomErrorCode.routinesCloudOnly });
+      expect(state.invoke).not.toHaveBeenCalled();
+    },
+  );
 
   it("serves routines on Customermates Cloud", async () => {
     state.appMode = "cloud";

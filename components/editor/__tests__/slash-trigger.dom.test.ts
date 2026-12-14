@@ -8,7 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("../editor-floating-menu", () => ({
-  EditorFloatingMenu: ({ children }: { children: ReactNode }) => createElement("div", { "data-slash-menu": "" }, children),
+  EditorFloatingMenu: ({ children }: { children: ReactNode }) =>
+    createElement("div", { "data-slash-menu": "" }, children),
 }));
 
 import { Editor } from "../editor";

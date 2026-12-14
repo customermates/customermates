@@ -16,7 +16,9 @@ describe("the old Routines address", () => {
     expect(routinesRedirectPath({ focus: "routine:8d7a", view: "abc" })).toBe(
       `/automations?focus=routine%3A8d7a&view=abc&${ROUTINES_ONLY}`,
     );
-    expect(routinesRedirectPath({ tag: ["a", "b"], empty: undefined })).toBe(`/automations?tag=a&tag=b&${ROUTINES_ONLY}`);
+    expect(routinesRedirectPath({ tag: ["a", "b"], empty: undefined })).toBe(
+      `/automations?tag=a&tag=b&${ROUTINES_ONLY}`,
+    );
   });
 
   it("does not let a carried kind change where the page now lives", () => {
@@ -24,6 +26,8 @@ describe("the old Routines address", () => {
   });
 
   it("keeps filters an old link already carries", () => {
-    expect(routinesRedirectPath({ filters: "name:contains:digest" })).toBe("/automations?filters=name%3Acontains%3Adigest");
+    expect(routinesRedirectPath({ filters: "name:contains:digest" })).toBe(
+      "/automations?filters=name%3Acontains%3Adigest",
+    );
   });
 });

@@ -34,7 +34,9 @@ describe("guarded account-state route contract", () => {
     const registerInteractor = source("features/user/register/register-user.interactor.ts");
     const registrationBoundary = source("features/user/register/register-onboarding-profile.interactor.ts");
     const completeInteractor = source("features/onboarding-wizard/complete-onboarding-wizard.interactor.ts");
-    const completeWikiStepInteractor = source("features/onboarding-wizard/complete-onboarding-setup-step.interactor.ts");
+    const completeWikiStepInteractor = source(
+      "features/onboarding-wizard/complete-onboarding-setup-step.interactor.ts",
+    );
 
     expect(page).toMatch(/requireAccountState\(\s*\[\s*"unregistered",\s*"onboarding"\s*\](?:\s*,|\s*\))/);
     expect(actions).toMatch(
@@ -129,7 +131,8 @@ describe("guarded account-state route contract", () => {
     expect(consentInteractor).toContain("this.consentAccount.invoke()");
     expect(consentInteractor).toContain("this.routeGuardService.resolveMembershipForConsent(companyId)");
     const mcpAccess = source("features/auth/mcp-access.ts");
-    for (const state of ["unauthenticated", "overdueVerification"]) expect(mcpAccess, state).not.toContain(`"${state}"`);
+    for (const state of ["unauthenticated", "overdueVerification"])
+      expect(mcpAccess, state).not.toContain(`"${state}"`);
     const consentPage = source("app/[locale]/(public)/auth/mcp-consent/page.tsx");
     expect(consentPage).toContain("getRouteGuardService().resolveMcpConsentState(resolution)");
     expect(consentPage).toContain("workspaces.some((workspace) => workspace.unavailableReason === null)");

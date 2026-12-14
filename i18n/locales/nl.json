@@ -2036,8 +2036,8 @@
       "operatorCreditPrecision": "Gebruik maximaal één decimaal voor de creditcorrectie.",
       "operatorTrialEndRequired": "Een einddatum van de proefperiode kan niet worden verwijderd, alleen worden verschoven. Als je deze wist, blijft de werkruimte in een proefperiode die nooit verloopt.",
       "operatorUnavailable": "De gevraagde correctie is niet beschikbaar voor de huidige accountconfiguratie.",
-      "passwordInvalid": "Het wachtwoord moet tussen 8 en 128 tekens lang zijn en minstens één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten.",
       "passwordGuessable": "Dit wachtwoord is makkelijk te raden. Kies er een dat geen veelgebruikt wachtwoord is en je e-mailadres niet bevat.",
+      "passwordInvalid": "Het wachtwoord moet tussen 8 en 128 tekens lang zijn en minstens één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten.",
       "passwordMismatch": "Wachtwoorden moeten overeenkomen.",
       "permissionDenied": "Deze actie is niet beschikbaar met je huidige rechten.",
       "planMemberLimitReached": "Het Free-pakket bevat {limit, plural, one {één persoon} other {# personen}} per werkruimte, inclusief openstaande verzoeken om lid te worden. Teams beginnen bij Starter ({price} per gebruiker per maand).",
@@ -2111,7 +2111,6 @@
       "routineEditNotOwner": "Alleen de eigenaar van de automatisering kan de instelling of activering wijzigen.",
       "routineLimitReached": "Je pakket bevat {limit} geplande automatiseringen per gebruiker. Upgrade je pakket voor een hoger contingent.",
       "routineNotFound": "ID van de automatisering niet gevonden of niet toegankelijk.",
-      "routinesCloudOnly": "Routines zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie automatiseringen of verbind een AI-client via de MCP-server.",
       "routineOwnerIneligible": "De eigenaar van de automatisering moet een actief lid van dit bedrijf zijn.",
       "routineRunCursorInvalid": "Die paginalink voor de uitvoeringsgeschiedenis is niet meer geldig. Laad de geschiedenis opnieuw en probeer het nogmaals.",
       "routineRunNotOwner": "Alleen de persoon die eigenaar van deze automatisering is, kan deze uitvoeren, omdat daarvoor de AI-credits van die persoon worden gebruikt.",
@@ -2119,6 +2118,7 @@
       "routineScheduleInvalid": "Dat schema is geen geldige cron-expressie.",
       "routineScheduleRequired": "Kies een schema of een eenmalige datum voor deze automatisering.",
       "routineScheduleTooFrequent": "Dit schema wordt te vaak uitgevoerd. Geplande automatiseringen kunnen maximaal eenmaal per 15 minuten draaien.",
+      "routinesCloudOnly": "Routines zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie automatiseringen of verbind een AI-client via de MCP-server.",
       "routinesRequireCloud": "Geplande automatiseringen draaien op Customermates Cloud. Een zelf gehoste instantie kan ze niet uitvoeren.",
       "routinesRequirePlan": "Geplande automatiseringen zijn niet inbegrepen in het Free-pakket. Upgrade naar Starter ({price} per gebruiker per maand) om ze te gebruiken.",
       "routineTestRequiresEnabled": "Activeer de automatisering voordat je deze test.",
@@ -4674,10 +4674,10 @@
     "values": {
       "action": {
         "adConversionExportRead": "Advertentieconversies geëxporteerd",
-        "adConversionUpload":"Upload van advertentieconversies naar Google Ads",
+        "adConversionUpload": "Upload van advertentieconversies naar Google Ads",
         "auditRead": "Audit door operator ingezien",
         "billingUsageRead": "Factureerbaar gebruik ingezien",
-        "candidateRead":"Kandidaat door operator ingezien",
+        "candidateRead": "Kandidaat door operator ingezien",
         "companyRead": "Werkruimte ingezien",
         "creditAdjustmentCreate": "Creditcorrectie vastgelegd",
         "creditBalanceReset": "Creditsaldo gereset",
@@ -4685,7 +4685,7 @@
         "enterpriseFileStorageUpdate": "Enterprise-bestandsopslag bijgewerkt",
         "overviewRead": "Overzicht gehoste AI ingezien",
         "riskSummaryRead": "Risico-overzicht ingezien",
-        "subscriptionSnapshotCorrect":"Abonnement van werkruimte gecorrigeerd",
+        "subscriptionSnapshotCorrect": "Abonnement van werkruimte gecorrigeerd",
         "subscriptionTermsUpdate": "Abonnementsvoorwaarden bijgewerkt",
         "userDetailRead": "Gebruikersgegevens ingezien",
         "userListRead": "Gebruikerslijst ingezien",
@@ -4695,7 +4695,7 @@
         "workspaceDelete": "Werkruimte verwijderd",
         "workspaceListRead": "Werkruimtelijst ingezien",
         "workspaceRead": "Werkruimtegegevens ingezien",
-        "workspaceTagsUpdate":"Tags van werkruimte bijgewerkt"
+        "workspaceTagsUpdate": "Tags van werkruimte bijgewerkt"
       },
       "source": {
         "operator": "Operator",

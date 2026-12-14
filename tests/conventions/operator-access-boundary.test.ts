@@ -114,9 +114,7 @@ describe("operator access boundary", () => {
       lines.forEach((line, index) => {
         const declared = /^\s*(?:private\s+)?(?:async\s+)?([A-Za-z0-9_]+Unscoped)\s*[(<]/.exec(line);
         if (!declared) return;
-        const preceding = lines
-          .slice(Math.max(0, index - 4), index)
-          .join("\n");
+        const preceding = lines.slice(Math.max(0, index - 4), index).join("\n");
         expect(preceding, `${path}:${index + 1} ${declared[1]}`).toContain("@BypassTenantGuard");
       });
     }

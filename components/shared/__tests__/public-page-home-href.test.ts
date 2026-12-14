@@ -14,12 +14,12 @@ describe("the home button of an unavailable public form or link", () => {
     expect(publicPageHomeHref("self-hosted")).toBeUndefined();
   });
 
-  it.each(["app/[locale]/(public)/f/[token]/public-form-unavailable.tsx", "app/[locale]/(public)/p/[token]/public-link-frame.tsx"])(
-    "is the target %s uses, with no fixed host of its own",
-    (file) => {
-      const source = readFileSync(new URL(`../../../${file}`, import.meta.url), "utf8");
-      expect(source).toContain("backHref={publicPageHomeHref(appMode)}");
-      expect(source).not.toContain("https://customermates.com");
-    },
-  );
+  it.each([
+    "app/[locale]/(public)/f/[token]/public-form-unavailable.tsx",
+    "app/[locale]/(public)/p/[token]/public-link-frame.tsx",
+  ])("is the target %s uses, with no fixed host of its own", (file) => {
+    const source = readFileSync(new URL(`../../../${file}`, import.meta.url), "utf8");
+    expect(source).toContain("backHref={publicPageHomeHref(appMode)}");
+    expect(source).not.toContain("https://customermates.com");
+  });
 });

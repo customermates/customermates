@@ -2036,8 +2036,8 @@
       "operatorCreditPrecision": "Use no máximo uma casa decimal no ajuste de créditos.",
       "operatorTrialEndRequired": "A data de fim do teste não pode ser removida, apenas alterada. Apagá-la deixaria o espaço de trabalho em um teste que nunca expira.",
       "operatorUnavailable": "A correção solicitada não está disponível para a configuração atual da conta.",
-      "passwordInvalid": "A senha deve ter entre 8 e 128 caracteres e conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.",
       "passwordGuessable": "Esta senha é fácil de adivinhar. Escolha uma que não seja uma senha comum e que não contenha o seu endereço de e-mail.",
+      "passwordInvalid": "A senha deve ter entre 8 e 128 caracteres e conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.",
       "passwordMismatch": "As senhas devem ser iguais.",
       "permissionDenied": "Esta ação não está disponível com suas permissões atuais.",
       "planMemberLimitReached": "O plano Free inclui {limit, plural, one {uma pessoa} other {# pessoas}} por espaço de trabalho, contando as solicitações de entrada pendentes. As equipes começam no Starter ({price} por usuário por mês).",
@@ -2111,7 +2111,6 @@
       "routineEditNotOwner": "Somente o proprietário da automação pode alterar a configuração ou a ativação dela.",
       "routineLimitReached": "Seu plano inclui {limit} automações agendadas por usuário. Faça upgrade do plano para um limite maior.",
       "routineNotFound": "ID da automação não encontrado ou inacessível.",
-      "routinesCloudOnly": "As rotinas estão disponíveis apenas no Customermates Cloud. Em uma instância auto-hospedada, use automações ou conecte um cliente de IA pelo servidor MCP.",
       "routineOwnerIneligible": "O proprietário da automação deve ser um membro ativo desta empresa.",
       "routineRunCursorInvalid": "Esse link de página do histórico de execuções não é mais válido. Recarregue o histórico e tente novamente.",
       "routineRunNotOwner": "Somente quem é dono desta automação pode executá-la, porque ela consome os créditos de IA dessa pessoa.",
@@ -2119,6 +2118,7 @@
       "routineScheduleInvalid": "Esse agendamento não é uma expressão cron válida.",
       "routineScheduleRequired": "Escolha um agendamento ou uma data única para esta automação.",
       "routineScheduleTooFrequent": "Este agendamento roda com frequência demais. As automações agendadas podem rodar no máximo uma vez a cada 15 minutos.",
+      "routinesCloudOnly": "As rotinas estão disponíveis apenas no Customermates Cloud. Em uma instância auto-hospedada, use automações ou conecte um cliente de IA pelo servidor MCP.",
       "routinesRequireCloud": "As automações agendadas rodam no Customermates Cloud. Uma instância auto-hospedada não consegue executá-las.",
       "routinesRequirePlan": "As automações agendadas não estão incluídas no plano Free. Faça upgrade para o Starter ({price} por usuário por mês) para usá-las.",
       "routineTestRequiresEnabled": "Ative a automação antes de testá-la.",
@@ -4674,10 +4674,10 @@
     "values": {
       "action": {
         "adConversionExportRead": "Conversões de anúncios exportadas",
-        "adConversionUpload":"Envio de conversões de anúncios ao Google Ads",
+        "adConversionUpload": "Envio de conversões de anúncios ao Google Ads",
         "auditRead": "Auditoria do operador lida",
         "billingUsageRead": "Uso faturável lido",
-        "candidateRead":"Candidato do operador lido",
+        "candidateRead": "Candidato do operador lido",
         "companyRead": "Espaço de trabalho lido",
         "creditAdjustmentCreate": "Correção de créditos registrada",
         "creditBalanceReset": "Saldo de créditos redefinido",
@@ -4685,7 +4685,7 @@
         "enterpriseFileStorageUpdate": "Armazenamento de arquivos Enterprise atualizado",
         "overviewRead": "Visão geral da IA hospedada lida",
         "riskSummaryRead": "Resumo de riscos lido",
-        "subscriptionSnapshotCorrect":"Assinatura do espaço de trabalho corrigida",
+        "subscriptionSnapshotCorrect": "Assinatura do espaço de trabalho corrigida",
         "subscriptionTermsUpdate": "Condições da assinatura atualizadas",
         "userDetailRead": "Detalhes do usuário lidos",
         "userListRead": "Lista de usuários lida",
@@ -4695,7 +4695,7 @@
         "workspaceDelete": "Espaço de trabalho excluído",
         "workspaceListRead": "Lista de espaços de trabalho lida",
         "workspaceRead": "Detalhes do espaço de trabalho lidos",
-        "workspaceTagsUpdate":"Tags do espaço de trabalho atualizadas"
+        "workspaceTagsUpdate": "Tags do espaço de trabalho atualizadas"
       },
       "source": {
         "operator": "Operador",

@@ -8,9 +8,9 @@ const EVERY_PROVIDER = Object.values(MessagingProvider);
 
 describe("the record activity provider filter", () => {
   it("accepts every provider in one filter", () => {
-    expect(RecordActivityFilterSchema.safeParse({ kind: "provider", operator: "in", values: EVERY_PROVIDER }).success).toBe(
-      true,
-    );
+    expect(
+      RecordActivityFilterSchema.safeParse({ kind: "provider", operator: "in", values: EVERY_PROVIDER }).success,
+    ).toBe(true);
   });
 
   it("accepts every provider as the providers argument", () => {

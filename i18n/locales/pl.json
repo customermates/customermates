@@ -2036,8 +2036,8 @@
       "operatorCreditPrecision": "Użyj w korekcie kredytów najwyżej jednego miejsca po przecinku.",
       "operatorTrialEndRequired": "Daty zakończenia okresu próbnego nie można usunąć, można ją tylko przesunąć. Usunięcie jej zostawiłoby przestrzeń roboczą w okresie próbnym, który nigdy nie wygasa.",
       "operatorUnavailable": "Żądana korekta nie jest dostępna dla bieżącej konfiguracji konta.",
-      "passwordInvalid": "Hasło musi mieć od 8 do 128 znaków i zawierać co najmniej jedną wielką literę, jedną małą literę, jedną cyfrę i jeden znak specjalny.",
       "passwordGuessable": "To hasło łatwo odgadnąć. Wybierz takie, które nie jest popularnym hasłem i nie zawiera Twojego adresu e-mail.",
+      "passwordInvalid": "Hasło musi mieć od 8 do 128 znaków i zawierać co najmniej jedną wielką literę, jedną małą literę, jedną cyfrę i jeden znak specjalny.",
       "passwordMismatch": "Hasła muszą być takie same.",
       "permissionDenied": "Ta czynność nie jest dostępna z Twoimi obecnymi uprawnieniami.",
       "planMemberLimitReached": "Plan Free obejmuje {limit, plural, one {jedną osobę} few {# osoby} many {# osób} other {# osoby}} na przestrzeń roboczą, wliczając oczekujące prośby o dołączenie. Zespoły zaczynają od planu Starter ({price} za użytkownika miesięcznie).",
@@ -2111,7 +2111,6 @@
       "routineEditNotOwner": "Tylko właściciel automatyzacji może zmieniać jej konfigurację lub aktywację.",
       "routineLimitReached": "Limit zaplanowanych automatyzacji w Twoim planie to {limit} na użytkownika. Przejdź na wyższy plan, aby mieć większy limit.",
       "routineNotFound": "Nie znaleziono ID automatyzacji lub brak do niej dostępu.",
-      "routinesCloudOnly": "Rutyny są dostępne tylko w Customermates Cloud. Na instancji self-hosted użyj automatyzacji albo połącz klienta AI przez serwer MCP.",
       "routineOwnerIneligible": "Właściciel automatyzacji musi być aktywnym członkiem tej firmy.",
       "routineRunCursorInvalid": "Ten link do strony historii uruchomień jest już nieważny. Załaduj historię ponownie i spróbuj jeszcze raz.",
       "routineRunNotOwner": "Tylko właściciel tej automatyzacji może ją uruchomić, ponieważ zużywa ona jego kredyty AI.",
@@ -2119,6 +2118,7 @@
       "routineScheduleInvalid": "Ten harmonogram nie jest prawidłowym wyrażeniem cron.",
       "routineScheduleRequired": "Wybierz harmonogram lub jednorazową datę dla tej automatyzacji.",
       "routineScheduleTooFrequent": "Ten harmonogram uruchamia się zbyt często. Zaplanowane automatyzacje mogą działać najwyżej raz na 15 minut.",
+      "routinesCloudOnly": "Rutyny są dostępne tylko w Customermates Cloud. Na instancji self-hosted użyj automatyzacji albo połącz klienta AI przez serwer MCP.",
       "routinesRequireCloud": "Zaplanowane automatyzacje działają w Customermates Cloud. Instancja self-hosted nie może ich uruchamiać.",
       "routinesRequirePlan": "Zaplanowane automatyzacje nie są częścią planu Free. Przejdź na plan Starter ({price} za użytkownika miesięcznie), aby z nich korzystać.",
       "routineTestRequiresEnabled": "Aktywuj automatyzację, zanim ją przetestujesz.",
@@ -4674,10 +4674,10 @@
     "values": {
       "action": {
         "adConversionExportRead": "Eksport konwersji reklamowych",
-        "adConversionUpload":"Wysłanie konwersji reklamowych do Google Ads",
+        "adConversionUpload": "Wysłanie konwersji reklamowych do Google Ads",
         "auditRead": "Odczyt audytu operatora",
         "billingUsageRead": "Odczyt rozliczanego użycia",
-        "candidateRead":"Odczyt kandydata przez operatora",
+        "candidateRead": "Odczyt kandydata przez operatora",
         "companyRead": "Odczyt przestrzeni roboczej",
         "creditAdjustmentCreate": "Zapisano korektę kredytów",
         "creditBalanceReset": "Wyzerowanie salda kredytów",
@@ -4685,7 +4685,7 @@
         "enterpriseFileStorageUpdate": "Zaktualizowano miejsce na pliki Enterprise",
         "overviewRead": "Odczyt przeglądu hostowanego AI",
         "riskSummaryRead": "Odczyt podsumowania ryzyka",
-        "subscriptionSnapshotCorrect":"Skorygowano subskrypcję przestrzeni roboczej",
+        "subscriptionSnapshotCorrect": "Skorygowano subskrypcję przestrzeni roboczej",
         "subscriptionTermsUpdate": "Zaktualizowano warunki subskrypcji",
         "userDetailRead": "Odczyt szczegółów użytkownika",
         "userListRead": "Odczyt listy użytkowników",
@@ -4695,7 +4695,7 @@
         "workspaceDelete": "Usunięto przestrzeń roboczą",
         "workspaceListRead": "Odczyt listy przestrzeni roboczych",
         "workspaceRead": "Odczyt szczegółów przestrzeni roboczej",
-        "workspaceTagsUpdate":"Zaktualizowano tagi przestrzeni roboczej"
+        "workspaceTagsUpdate": "Zaktualizowano tagi przestrzeni roboczej"
       },
       "source": {
         "operator": "Operator",

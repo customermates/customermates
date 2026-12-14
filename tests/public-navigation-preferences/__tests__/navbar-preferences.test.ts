@@ -362,7 +362,9 @@ describe("public navigation preferences", () => {
     expect(menu, "a modified click must still open a new tab").toContain("event.metaKey");
     expect(menu, "the unsaved-changes guard still owns same-tab navigation").toContain("navigationGuard.tryNavigate");
     expect(menu, "the trigger is a globe like the other icon buttons").toContain("<Globe");
-    expect(menu, "the trigger still names the locale it is on").toContain("`${t(\"Common.language\")}: ${currentLocaleLabel}`");
+    expect(menu, "the trigger still names the locale it is on").toContain(
+      '`${t("Common.language")}: ${currentLocaleLabel}`',
+    );
     // Radix Avatar resolves its source with `new Image()` to decide a loading state, so the flags
     // were fetched from flagcdn.com on every marketing page even though the disclosure is closed.
     // A lazy <img> inside a closed <details> is never requested.

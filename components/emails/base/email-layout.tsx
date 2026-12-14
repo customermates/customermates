@@ -134,23 +134,23 @@ export function EmailLayout({
                 </Text>
               </Section>
             ) : (
-            <Section>
-              <Text style={{ margin: 0, fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
-                <span>© {year} Customermates · </span>
+              <Section>
+                <Text style={{ margin: 0, fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
+                  <span>© {year} Customermates · </span>
 
-                <span>{layoutCopy.tagline}</span>
-              </Text>
-
-              {env.NODE_ENV !== "production" || env.APP_MODE !== "self-hosted" ? (
-                <Text style={{ margin: "6px 0 0", fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
-                  <span>Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim, {layoutCopy.country} · </span>
-
-                  <a href="mailto:mail@customermates.com" style={{ color: EMAIL_MUTED, textDecoration: "underline" }}>
-                    mail@customermates.com
-                  </a>
+                  <span>{layoutCopy.tagline}</span>
                 </Text>
-              ) : null}
-            </Section>
+
+                {env.NODE_ENV !== "production" || env.APP_MODE !== "self-hosted" ? (
+                  <Text style={{ margin: "6px 0 0", fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
+                    <span>Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim, {layoutCopy.country} · </span>
+
+                    <a href="mailto:mail@customermates.com" style={{ color: EMAIL_MUTED, textDecoration: "underline" }}>
+                      mail@customermates.com
+                    </a>
+                  </Text>
+                ) : null}
+              </Section>
             )}
           </Container>
         </Body>

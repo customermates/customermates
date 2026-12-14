@@ -73,12 +73,13 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
     for (const [id, owner] of [
       [ownedRoutineId, ownerId],
       [otherRoutineId, otherOwnerId],
-    ])
+    ]) {
       await client.query(
         `INSERT INTO "RecordEventSubscription" ("companyId", id, kind, "ownerUserId", "typeId", events, "changedFieldIds")
          VALUES ($1, $2, 'routine', $3, NULL, ARRAY['record.created'], ARRAY[]::text[])`,
         [companyId, id, owner],
       );
+    }
     await insertRun(queuedRunId, ownedRoutineId, ownerId, "queued");
     await insertRun(runningRunId, ownedRoutineId, ownerId, "running");
     await insertRun(finishedRunId, ownedRoutineId, ownerId, "succeeded");

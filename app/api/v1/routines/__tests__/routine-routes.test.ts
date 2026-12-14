@@ -1,3 +1,5 @@
+import type * as EnvModule from "@/env";
+
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -17,7 +19,7 @@ const interactors = vi.hoisted(() => ({
 }));
 
 vi.mock("@/env", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/env")>();
+  const actual = await importOriginal<typeof EnvModule>();
   return { env: { ...actual.env, APP_MODE: "cloud" } };
 });
 

@@ -1,5 +1,6 @@
 import type { RecordMutation } from "@/features/records/record-query.schema";
 import type { RecordRef, RecordScalar } from "@/features/records/record-model.schema";
+import type * as RecordTransferSchemaModule from "@/features/data-transfer/record-transfer.schema";
 
 import ExcelJS from "exceljs";
 import { PermissionService } from "@/core/base/permission.service";
@@ -21,7 +22,7 @@ vi.mock("@/env", () => ({
 }));
 const exportLimit = vi.hoisted(() => ({ records: null as number | null }));
 vi.mock("@/features/data-transfer/record-transfer.schema", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/features/data-transfer/record-transfer.schema")>();
+  const actual = await importOriginal<typeof RecordTransferSchemaModule>();
   return {
     ...actual,
     get RECORD_EXPORT_LIMIT() {
