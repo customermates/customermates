@@ -190,14 +190,14 @@ describe("legal documents describe only what the product does", () => {
     );
     expect(privacy).toMatch(
       {
-        en: /Reporting is not automatic/i,
-        de: /Rückmeldung erfolgt nicht automatisch/i,
-        fr: /Le retour d’information n’est pas automatique/i,
-        it: /Il ritorno di informazioni non avviene automaticamente/i,
-        es: /La comunicación no es automática/i,
-        pt: /O informe não é automático/i,
-        pl: /Zgłoszenie nie następuje automatycznie/i,
-        nl: /terugmelding gebeurt niet automatisch/i,
+        en: /Reporting is automatic\. After you choose Allow, a daily automated run.*only before the identifier expires and only to the advertising platform that issued the identifier/is,
+        de: /Rückmeldung erfolgt automatisch\. Nach Ihrer Auswahl „Erlauben“ übermittelt ein täglicher automatischer Lauf.*nur vor Ablauf der Kennung und nur an die Werbeplattform, die die Kennung ausgegeben hat/is,
+        fr: /Le retour d’information est automatique\. Après votre choix.*uniquement avant l’expiration de l’identifiant et uniquement à la plateforme publicitaire qui a émis l’identifiant/is,
+        it: /Il ritorno di informazioni avviene automaticamente\. Dopo la scelta.*solo prima della scadenza dell’identificativo e solo alla piattaforma pubblicitaria che ha emesso l’identificativo/is,
+        es: /La comunicación es automática\. Tras tu elección.*solo antes de que caduque el identificador y solo a la plataforma publicitaria que emitió el identificador/is,
+        pt: /O informe é automático\. Após a sua escolha.*apenas antes da expiração do identificador e apenas para a plataforma de publicidade que emitiu o identificador/is,
+        pl: /Zgłoszenie następuje automatycznie\. Po Twoim wyborze.*wyłącznie przed wygaśnięciem identyfikatora i wyłącznie do platformy reklamowej, która wydała identyfikator/is,
+        nl: /terugmelding gebeurt automatisch\. Na je keuze.*alleen vóór het verlopen van de ID en alleen naar het advertentieplatform dat de ID heeft uitgegeven/is,
       }[name],
     );
     expect(privacy).toMatch(/cm_ad_attribution/);
