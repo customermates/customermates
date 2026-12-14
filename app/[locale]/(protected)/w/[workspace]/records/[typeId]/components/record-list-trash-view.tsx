@@ -9,6 +9,7 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { useRouter } from "@/i18n/navigation";
 
 import { RecordTrashBanner } from "./record-trash-banner";
@@ -44,6 +45,4 @@ const RecordListTrashContent = observer(function RecordListTrashContent({ label,
   );
 });
 
-export function RecordListTrashView(props: Props) {
-  return <RecordListTrashContent {...props} />;
-}
+export const RecordListTrashView = serverRenderedClient(RecordListTrashContent);

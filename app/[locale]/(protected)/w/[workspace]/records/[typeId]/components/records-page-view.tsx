@@ -30,15 +30,6 @@ import { RecordsPageSkeleton } from "./records-page-skeleton";
 import { useRecordCardRenderer, useRecordTableColumns } from "./record-table-columns";
 import type { DataTableColumnStyle } from "@/components/data-view/data-table";
 import type { RecordFieldView } from "@/features/records/record-model.schema";
-
-const END_ALIGNED_TYPES: RecordFieldView["valueType"][] = [
-  ...NUMBER_VALUE_TYPES,
-  "date",
-  "dateTime",
-  "dateRange",
-  "dateTimeRange",
-];
-
 import { RowActions } from "@/components/data-view/row-actions";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { useRecordDeletion } from "./use-record-deletion";
@@ -52,6 +43,14 @@ import { RecordMassActions } from "./record-mass-actions";
 import { automationOffers } from "./record-offers";
 import { canStartAutomation } from "@/app/[locale]/(protected)/w/[workspace]/automations/components/automation-prefill";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
+
+const END_ALIGNED_TYPES: RecordFieldView["valueType"][] = [
+  ...NUMBER_VALUE_TYPES,
+  "date",
+  "dateTime",
+  "dateRange",
+  "dateTimeRange",
+];
 
 function recordRowName(store: RecordsStore, record: RecordRow, t: ReturnType<typeof useTranslations>) {
   const title = record.fields.find((field) => field.fieldId === store.type?.primaryFieldId)?.result;
