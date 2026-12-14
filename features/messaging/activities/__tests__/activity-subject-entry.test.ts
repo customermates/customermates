@@ -69,7 +69,7 @@ describe("workspace activity subjects", () => {
   it("names the changed member in the row next to the changed fields, with the admin as the actor", () => {
     const markup = renderRows([audit(DomainEvent.USER_UPDATED, MEMBER)]);
 
-    expect(markup).toContain(">Olivia Owner</h3>");
+    expect(markup).toContain(">Olivia Owner</span>");
     expect(rowSubtitle(markup)).toBe(
       '<span class="font-medium">Invited Member</span><span aria-hidden="true"> · </span>status',
     );

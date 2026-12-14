@@ -15,6 +15,7 @@ import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { cn } from "@/core/utils/cn";
 
 import { ActivityRecordChips } from "./activity-record-chips";
+import { TIMELINE_CONNECTOR_AFTER_CLASS, TIMELINE_CONNECTOR_BEFORE_CLASS } from "./timeline-connector";
 
 const BADGE_BASE =
   "ring-background bg-background absolute -right-px -bottom-px size-3.5 overflow-hidden rounded-full ring-2";
@@ -177,6 +178,9 @@ type TimelineRowProps = {
   onClick?: () => void;
 };
 
+const ROW_CLASS =
+  "group relative flex w-full items-start gap-3 rounded-md p-2 text-left transition-colors focus-visible:outline-none";
+
 export function TimelineRow({
   avatar,
   title,
@@ -189,52 +193,59 @@ export function TimelineRow({
   isLast,
   onClick,
 }: TimelineRowProps) {
-  return (
-    <li className="relative">
-      {!isFirst && <span aria-hidden className="bg-border absolute left-[23.5px] top-0 h-[26px] w-px" />}
+  const content = (
+    <>
+      <div className="relative z-10 mt-0.5 shrink-0">{avatar}</div>
 
-      {!isLast && <span aria-hidden className="bg-border absolute left-[23.5px] top-[26px] bottom-0 w-px" />}
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            <span className="min-w-0 truncate text-sm font-medium">
+              {title}
 
-      <button
-        className={cn(
-          "group relative flex w-full items-start gap-3 rounded-md p-2 text-left transition-colors focus-visible:outline-none",
-          onClick ? "hover:bg-accent/40 focus-visible:bg-accent/40" : "cursor-default",
-        )}
-        type="button"
-        onClick={onClick}
-      >
-        <div className="relative z-10 mt-0.5 shrink-0">{avatar}</div>
+              <TitleSuffix>{titleSuffix}</TitleSuffix>
+            </span>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <div className="flex min-w-0 flex-1 items-center gap-1.5">
-              <h3 className="min-w-0 truncate text-sm font-medium">
-                {title}
-
-                <TitleSuffix>{titleSuffix}</TitleSuffix>
-              </h3>
-
-              {titleIcon}
-            </div>
-
-            <time className="text-muted-foreground shrink-0 whitespace-nowrap text-xs">{time}</time>
+            {titleIcon}
           </div>
 
-          {subtitle && (
-            <p className="text-muted-foreground mt-0.5 line-clamp-2 text-xs">
-              {subject && (
-                <>
-                  <span className="font-medium">{subject}</span>
-
-                  <span aria-hidden> · </span>
-                </>
-              )}
-
-              {subtitle}
-            </p>
-          )}
+          <time className="text-muted-foreground shrink-0 whitespace-nowrap text-xs">{time}</time>
         </div>
-      </button>
+
+        {subtitle && (
+          <p className="text-muted-foreground mt-0.5 line-clamp-2 text-xs">
+            {subject && (
+              <>
+                <span className="font-medium">{subject}</span>
+
+                <span aria-hidden> · </span>
+              </>
+            )}
+
+            {subtitle}
+          </p>
+        )}
+      </div>
+    </>
+  );
+
+  return (
+    <li className="relative">
+      {!isFirst && <span aria-hidden className={TIMELINE_CONNECTOR_BEFORE_CLASS} />}
+
+      {!isLast && <span aria-hidden className={TIMELINE_CONNECTOR_AFTER_CLASS} />}
+
+      {onClick ? (
+        <button
+          className={cn(ROW_CLASS, "hover:bg-accent/40 focus-visible:bg-accent/40")}
+          type="button"
+          onClick={onClick}
+        >
+          {content}
+        </button>
+      ) : (
+        <div className={cn(ROW_CLASS, "cursor-default")}>{content}</div>
+      )}
     </li>
   );
 }

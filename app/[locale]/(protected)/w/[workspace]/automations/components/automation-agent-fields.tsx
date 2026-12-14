@@ -11,12 +11,11 @@ import { ownKeyModelRequired } from "./automation-draft";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/core/utils/cn";
 import { AGENT_RUNTIMES, AUTOMATION_AGENT_PROMPT_MAX_CHARS } from "@/features/automation-rules/automation-rule.schema";
-import { RECORD_NAME_TOKEN } from "@/features/automation-rules/automation-template";
+import { RECORD_NAME_TOKEN, RULE_NAME_TOKEN } from "@/features/automation-rules/automation-template";
 import { IntlLink } from "@/i18n/navigation";
+import { settingsHref } from "@/app/components/navigation/settings-routes";
 
 import { Choose, Labeled } from "./automation-builder-fields";
-
-export const AGENT_SETTINGS_HREF = "/settings/agents";
 
 const DEFAULT_CHOICE = "default";
 const NEXT_KEYS = ["ArrowRight", "ArrowDown"];
@@ -35,7 +34,7 @@ export function AgentSettingsLink({ canOpen }: { canOpen: boolean }) {
   const t = useTranslations();
   if (!canOpen) return <span data-agent-settings-ask="">{t("Automations.agent.askAdmin")}</span>;
   return (
-    <IntlLink className="underline" href={AGENT_SETTINGS_HREF}>
+    <IntlLink className="underline" href={settingsHref("agents")}>
       {t("Automations.agent.openSettings")}
     </IntlLink>
   );
@@ -173,7 +172,7 @@ export function AutomationAgentFields({
       </Labeled>
 
       <p className="text-xs text-muted-foreground">
-        {t("AutomationRules.builder.placeholders", { recordName: RECORD_NAME_TOKEN, ruleName: "{{rule.name}}" })}
+        {t("AutomationRules.builder.placeholders", { recordName: RECORD_NAME_TOKEN, ruleName: RULE_NAME_TOKEN })}
       </p>
     </div>
   );

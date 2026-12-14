@@ -13,6 +13,7 @@ import {
   AUTOMATION_NOTIFY_KINDS,
   AUTOMATION_TEMPLATE_MAX_CHARS,
 } from "@/features/automation-rules/automation-rule.schema";
+import { RECORD_NAME_TOKEN, RULE_NAME_TOKEN } from "@/features/automation-rules/automation-template";
 
 import { fieldOfList, linkRelationsFor, listOf } from "./automation-draft";
 import { Choose, DATE_FIELD_TYPES, FieldRow, Labeled, ValueInput } from "./automation-builder-fields";
@@ -100,7 +101,7 @@ export function NotifyEditor({
       </div>
 
       <p className="text-xs text-muted-foreground">
-        {t("AutomationRules.builder.placeholders", { recordName: "{{record.name}}", ruleName: "{{rule.name}}" })}
+        {t("AutomationRules.builder.placeholders", { recordName: RECORD_NAME_TOKEN, ruleName: RULE_NAME_TOKEN })}
       </p>
     </div>
   );

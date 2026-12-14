@@ -5,6 +5,8 @@ export type AutomationTemplateContext = {
 
 export const RECORD_NAME_TOKEN = "{{record.name}}";
 
+export const RULE_NAME_TOKEN = "{{rule.name}}";
+
 export const AUTOMATION_AGENT_RECORD_VALUE_MAX_CHARS = 200;
 
 const PLACEHOLDER = /\{\{\s*([a-zA-Z]+\.[a-zA-Z]+)\s*\}\}/g;

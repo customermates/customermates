@@ -1,6 +1,8 @@
 import { SkeletonShape as Shape } from "@/components/page-state/skeleton-shape";
 import { cn } from "@/core/utils/cn";
 
+import { INBOX_SPLIT_CLASS_NAME } from "./inbox-geometry";
+
 type Props = { animated?: boolean; view?: "split" | "list" | "transcript" };
 
 const ROWS = Array.from({ length: 10 }, (_, index) => index);
@@ -103,7 +105,7 @@ export function InboxPageSkeleton({ animated = true, view = "split" }: Props) {
     ) : view === "transcript" ? (
       <TranscriptSkeleton animated={animated} />
     ) : (
-      <div className="flex h-full min-h-0 min-w-0 flex-1 lg:grid lg:grid-cols-[380px_1fr]">
+      <div className={cn("flex h-full min-h-0 min-w-0 flex-1", INBOX_SPLIT_CLASS_NAME)}>
         <div className="min-h-0 min-w-0 flex-1 lg:border-r lg:border-border">
           <ListSkeleton animated={animated} />
         </div>

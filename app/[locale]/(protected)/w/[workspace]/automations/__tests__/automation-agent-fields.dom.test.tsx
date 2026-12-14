@@ -37,7 +37,7 @@ vi.mock("@/components/ui/select", () => ({
 import { UpsertAutomationRuleSchema } from "@/features/automation-rules/automation-rule.schema";
 import { AutomationPalette } from "@/components/automations/automation-palette";
 
-import { AGENT_SETTINGS_HREF, AutomationAgentFields } from "../components/automation-agent-fields";
+import { AutomationAgentFields } from "../components/automation-agent-fields";
 import { toAutomationBuilderModel } from "../components/automation-builder-model";
 import { AutomationConditionFields } from "../components/automation-condition-fields";
 import { blankAgentEffect, blankCondition, emptyDraft } from "../components/automation-draft";
@@ -146,8 +146,7 @@ describe("the Ask an agent card", () => {
     const reason = container.querySelector("[data-agent-reason]");
     expect(reason?.getAttribute("data-agent-reason")).toBe("noKey");
     expect(reason?.textContent).toContain("Automations.agent.reason.noKey");
-    expect(reason?.querySelector("a")?.getAttribute("href")).toBe(AGENT_SETTINGS_HREF);
-    expect(AGENT_SETTINGS_HREF).toBe("/settings/agents");
+    expect(reason?.querySelector("a")?.getAttribute("href")).toBe("/settings/agents");
   });
 
   it("says who can set a runtime up, without a link, to a member who cannot open that settings tab", () => {
