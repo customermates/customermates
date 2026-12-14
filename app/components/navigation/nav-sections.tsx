@@ -2,7 +2,7 @@
 
 import type { DragEndEvent, DragOverEvent, DragStartEvent } from "@dnd-kit/core";
 import type { NavGroup, NavItem } from "./nav-main";
-import type { ResolvedSidebar, SidebarContainer, SidebarEntry } from "./sidebar-layout";
+import type { ResolvedSidebar, SidebarContainer } from "./sidebar-layout";
 
 import { closestCenter, DndContext, MouseSensor, useDroppable, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
@@ -47,13 +47,16 @@ import { NAV_ITEM_ACTION_PADDING, NavBadge, NavPlanTag } from "./nav-main";
 import { NavLinkPendingIcon } from "./nav-link-pending-icon";
 import {
   CUSTOM_SECTION_PREFIX,
+  SECTION_KEY_PREFIX,
   addSidebarSection,
   containerOf,
   entryKey,
+  itemDropTarget,
   moveSidebarItem,
   removeSidebarSection,
   renameSidebarSection,
   resolveSidebar,
+  runsOf,
   sectionLabel,
   sectionsOf,
   setSidebarItemHidden,
@@ -70,8 +73,6 @@ type Props = {
   selectedKey: string | null;
   onNavigate: (next: string) => void;
 };
-
-const SECTION_DROP_PREFIX = "section:";
 
 export function useResolvedSidebar(groups: NavGroup[]) {
   const { sidebarLayoutStore } = useRootStore();
@@ -108,7 +109,7 @@ export function createSidebarSection(resolved: ResolvedSidebar, baseName: string
   const id = `${CUSTOM_SECTION_PREFIX}${crypto.randomUUID()}`;
   const container = item ? containerOf(resolved, item) : undefined;
   const after =
-    item && container !== undefined ? (container === null ? item : SECTION_DROP_PREFIX + container) : undefined;
+    item && container !== undefined ? (container === null ? item : SECTION_KEY_PREFIX + container) : undefined;
   const next = addSidebarSection(resolved, id, name, after);
   return { id, resolved: item ? moveSidebarItem(next, item, id) : next };
 }
@@ -354,8 +355,8 @@ function NavSection({
   onDelete,
 }: SectionProps) {
   const t = useTranslations();
-  const droppable = useDroppable({ id: SECTION_DROP_PREFIX + id });
-  const key = SECTION_DROP_PREFIX + id;
+  const droppable = useDroppable({ id: SECTION_KEY_PREFIX + id });
+  const key = SECTION_KEY_PREFIX + id;
   const position = entryPosition(resolved, key, isShown);
 
   return (
@@ -438,24 +439,6 @@ function NavSection({
   );
 }
 
-type Run =
-  | { kind: "items"; key: string; items: string[] }
-  | { kind: "section"; entry: SidebarEntry & { kind: "section" } };
-
-function runsOf(entries: SidebarEntry[]): Run[] {
-  const runs: Run[] = [];
-  for (const entry of entries) {
-    if (entry.kind === "section") {
-      runs.push({ kind: "section", entry });
-      continue;
-    }
-    const last = runs.at(-1);
-    if (last?.kind === "items") last.items.push(entry.id);
-    else runs.push({ kind: "items", key: `items:${entry.id}`, items: [entry.id] });
-  }
-  return runs;
-}
-
 export const NavSections = observer(({ groups, customizable, selectedKey, onNavigate }: Props) => {
   const t = useTranslations();
   const { sidebarLayoutStore } = useRootStore();
@@ -474,8 +457,8 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
   const isItemShown = (item: string) => items.has(item) && !resolved.hidden.has(item);
   const visibleItemsOf = (ids: string[]) => ids.filter(isItemShown);
   const isEntryShown = (key: string) => {
-    if (!key.startsWith(SECTION_DROP_PREFIX)) return isItemShown(key);
-    const section = sectionsOf(resolved).find((candidate) => SECTION_DROP_PREFIX + candidate.id === key);
+    if (!key.startsWith(SECTION_KEY_PREFIX)) return isItemShown(key);
+    const section = sectionsOf(resolved).find((candidate) => SECTION_KEY_PREFIX + candidate.id === key);
     return Boolean(section && visibleItemsOf(section.items).length > 0);
   };
   const targets = moveTargets(groups, resolved, t("SidebarCustomize.topLevel"));
@@ -494,17 +477,8 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
   }
 
   function targetOf(current: ResolvedSidebar, overId: string): { container: SidebarContainer; index?: number } | null {
-    if (overId.startsWith(SECTION_DROP_PREFIX)) return { container: overId.slice(SECTION_DROP_PREFIX.length) };
-    const container = containerOf(current, overId);
-    if (container === undefined) return null;
-    if (container === null)
-      return { container, index: current.entries.findIndex((entry) => entry.kind === "item" && entry.id === overId) };
-    return {
-      container,
-      index: sectionsOf(current)
-        .find((section) => section.id === container)
-        ?.items.indexOf(overId),
-    };
+    if (overId.startsWith(SECTION_KEY_PREFIX)) return { container: overId.slice(SECTION_KEY_PREFIX.length) };
+    return itemDropTarget(current, overId);
   }
 
   function handleDragStart(_event: DragStartEvent) {
@@ -577,7 +551,7 @@ export const NavSections = observer(({ groups, customizable, selectedKey, onNavi
               </SidebarGroup>
             );
           }
-          const section = run.entry;
+          const section = run.section;
           const keys = visibleItemsOf(section.items);
           if (keys.length === 0 && editingSection !== section.id) return null;
           const label = sectionLabel(groups, section);
