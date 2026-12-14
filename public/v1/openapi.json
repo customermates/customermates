@@ -173908,6 +173908,7 @@
                         "wikiNotEmpty",
                         "wikiPagePinned",
                         "wikiGuideExists",
+                        "wikiMarkedText",
                         "wikiWhenToUseRequired",
                         "wikiPageUpdateEmpty",
                         "wikiProcedureNeedsSteps",
