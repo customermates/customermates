@@ -10,7 +10,7 @@ import { recordFileTextFormat } from "@/features/record-file-index/record-file-t
 import type { PrismaClient } from "@/generated/prisma";
 
 import { csvDocument, docxDocument, pdfDocument, xlsxDocument } from "../document-builders";
-import { workspaceFixtureId } from "../helpers";
+import { SEED_TRANSACTION_OPTIONS, workspaceFixtureId } from "../helpers";
 import { storyMoment } from "../timeline";
 import type { FileKind, FileSpec, SolutionContent } from "./define-solution";
 import { solutionMemberId, type SolutionRecordData, type SolutionValueRow } from "./solution-data";
@@ -175,7 +175,7 @@ export async function seedSolutionFiles(
         });
       }
     },
-    { maxWait: 60000, timeout: 600000 },
+    SEED_TRANSACTION_OPTIONS,
   );
   return files.length;
 }

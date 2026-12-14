@@ -4,7 +4,7 @@ import { TRASH_RETENTION_DAYS } from "@/features/trash/trash-retention";
 import { Prisma } from "@/generated/prisma";
 
 import type { SeedContext } from "./context";
-import { fixtureId } from "./helpers";
+import { SEED_TRANSACTION_OPTIONS, fixtureId } from "./helpers";
 import { teamRecord } from "./solutions/team-workspace";
 import { TEAM_MEMBER_IDS } from "./team";
 import { storyMoment } from "./timeline";
@@ -158,6 +158,6 @@ export async function seedTrash(context: SeedContext): Promise<void> {
         ],
       });
     },
-    { maxWait: 60000, timeout: 600000 },
+    SEED_TRANSACTION_OPTIONS,
   );
 }

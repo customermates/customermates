@@ -8,6 +8,7 @@ import { RecordCalculationService, type CalculationRecordRepo } from "@/features
 import { encodeRecordValue, recordJson } from "@/features/records/record-storage";
 import type { SeedContext } from "./context";
 import { SYNTHETIC_CUSTOM_ROLES } from "./roles";
+import { SEED_TRANSACTION_OPTIONS } from "./helpers";
 
 /**
  * The seed builds each demo workspace on its exact record model. A workspace stored on another model (an older seed,
@@ -37,7 +38,7 @@ export async function resetOutdatedSyntheticWorkspace(
       await tx.company.delete({ where: { id: companyId } });
       return true;
     },
-    { maxWait: 60000, timeout: 600000 },
+    SEED_TRANSACTION_OPTIONS,
   );
 }
 
@@ -185,7 +186,7 @@ export async function initializeOperatorFixtureModels(context: SeedContext): Pro
   for (const company of companies) {
     await context.prisma.$transaction(
       (prisma) => initializeRecordModel(prisma, company.id, createCrmPreset(company.id)).then(() => undefined),
-      { maxWait: 60000, timeout: 600000 },
+      SEED_TRANSACTION_OPTIONS,
     );
   }
 }
@@ -310,6 +311,6 @@ export async function calculateSyntheticRecords(prisma: PrismaClient, companyId:
       if (!result.complete) throw new Error("Synthetic calculation exceeded its record budget");
       await buffered.flush();
     },
-    { maxWait: 60000, timeout: 600000 },
+    SEED_TRANSACTION_OPTIONS,
   );
 }

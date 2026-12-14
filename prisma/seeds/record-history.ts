@@ -7,6 +7,7 @@ import type { RecordHistorySnapshot } from "@/features/records/record-event.sche
 import type { EventVia } from "@/features/event/event-via";
 import { decodeRecordValue } from "@/features/records/record-storage";
 import type { Prisma, PrismaClient } from "@/generated/prisma";
+import { SEED_TRANSACTION_OPTIONS } from "./helpers";
 
 const factsByModel = new WeakMap<RecordModel, Map<string, { publications: unknown; dependencyHash: unknown }>>();
 
@@ -254,6 +255,6 @@ export async function writeSyntheticRecordHistory(
           WHERE record."companyId" = ${companyId} AND record."typeId" = row.type_id AND record."id" = row.id`;
       }
     },
-    { maxWait: 60000, timeout: 600000 },
+    SEED_TRANSACTION_OPTIONS,
   );
 }

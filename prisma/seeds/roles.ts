@@ -3,7 +3,7 @@ import { Action, Resource, type Prisma } from "@/generated/prisma";
 import type { SeedContext } from "./context";
 
 import { SEED_IDS } from "./context";
-import { fixtureId } from "./helpers";
+import { SEED_TRANSACTION_OPTIONS, fixtureId } from "./helpers";
 import { TEAM_ROLE_IDS } from "./team";
 import { SYNTHETIC_SEED_TIMELINE } from "./timeline";
 
@@ -263,6 +263,6 @@ export async function seedRoles(context: SeedContext): Promise<void> {
         },
       });
     },
-    { timeout: 60_000 },
+    SEED_TRANSACTION_OPTIONS,
   );
 }

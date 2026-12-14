@@ -7,7 +7,7 @@ import { encodeRecordValue } from "@/features/records/record-storage";
 import { TRASH_RETENTION_DAYS } from "@/features/trash/trash-retention";
 import { Prisma, type PrismaClient } from "@/generated/prisma";
 
-import { workspaceFixtureId } from "../helpers";
+import { SEED_TRANSACTION_OPTIONS, workspaceFixtureId } from "../helpers";
 import { storyMoment } from "../timeline";
 import type { SolutionContent } from "./define-solution";
 import type { SolutionWorkspace } from "./solution-workspaces";
@@ -170,7 +170,7 @@ export async function seedSolutionTrash(
         })),
       });
     },
-    { maxWait: 60000, timeout: 600000 },
+    SEED_TRANSACTION_OPTIONS,
   );
 }
 

@@ -36,6 +36,8 @@ export async function reconcileDomainUserId(
   } else await context.prisma.user.update({ where: { id: existingByEmail.id }, data: { id } });
 }
 
+export const SEED_TRANSACTION_OPTIONS = { maxWait: 60000, timeout: 600000 } as const;
+
 export function fixtureId(group: string, index: number): string {
   return `${group}-0000-4000-8000-${String(index).padStart(12, "0")}`;
 }

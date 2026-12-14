@@ -46,7 +46,7 @@ async function main(): Promise<void> {
   });
 
   try {
-    console.log("Seeding deterministic synthetic fixtures...");
+    console.log("Seeding convergent synthetic fixtures...");
     const started = Date.now();
     const report = await runSyntheticSeed(context, { includeLocalOperatorAccess, signal: stop.signal });
     if (report.reset.length) console.log(`Rebuilt workspaces on an older model: ${report.reset.join(", ")}`);
