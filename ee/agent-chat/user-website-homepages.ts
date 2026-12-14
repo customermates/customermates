@@ -20,6 +20,12 @@ export function userWebsiteHomepages(userTexts: readonly string[]): string[] {
   return [...homepages];
 }
 
+export function websiteImportRefusal(value: string): string {
+  return parsePublicWikiHomepage(value)
+    ? "Import only a website the user wrote in this conversation. Ask the user for the address first. Nothing was started."
+    : "Only a public website can be imported: this address is local, private or not a website address. Ask the user for the address of a public website. Nothing was started.";
+}
+
 export function userWebsiteHomepage(userHomepages: readonly string[], value: string): PublicWikiHomepage | null {
   const homepage = parsePublicWikiHomepage(value);
   if (!homepage) return null;

@@ -63,7 +63,7 @@ import {
   agentWebSourcesFooter,
   collectAgentWebSources,
 } from "@/ee/agent-chat/agent-web-search";
-import { userWebsiteHomepage } from "@/ee/agent-chat/user-website-homepages";
+import { userWebsiteHomepage, websiteImportRefusal } from "@/ee/agent-chat/user-website-homepages";
 import { buildAgentUsageSettlement, usageToTokenCounts } from "@/ee/agent-chat/agent-usage-settlement";
 import { computeCostMicrocents, promptTokensOf } from "@/ee/agent-chat/model-pricing";
 import { agentMicrocentsToCredits } from "@/core/commercial/agent-credits";
@@ -1281,17 +1281,9 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
               "Website import is not available: it needs Knowledge Base create access and an empty Knowledge Base, or a help centre that an earlier import listed. Nothing was started.",
           };
         }
-        const homepage = userWebsiteHomepage(
-          payload.wikiWebsiteSetup.userHomepages,
-          (prepared.input as { url: string }).url,
-        );
-        if (!homepage) {
-          return {
-            ok: false,
-            result:
-              "Import only a website the user wrote in this conversation. Ask the user for the address first. Nothing was started.",
-          };
-        }
+        const requestedUrl = (prepared.input as { url: string }).url;
+        const homepage = userWebsiteHomepage(payload.wikiWebsiteSetup.userHomepages, requestedUrl);
+        if (!homepage) return { ok: false, result: websiteImportRefusal(requestedUrl) };
         executionInput = { url: homepage.url };
       }
       if (

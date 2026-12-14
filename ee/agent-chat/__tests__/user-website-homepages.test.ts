@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { userWebsiteHomepage, userWebsiteHomepages } from "../user-website-homepages";
+import { userWebsiteHomepage, userWebsiteHomepages, websiteImportRefusal } from "../user-website-homepages";
 
 describe("user-supplied website homepages", () => {
   it("extracts canonical homepages from what the user typed", () => {
@@ -32,6 +32,20 @@ describe("user-supplied website homepages", () => {
 
     expect(homepages).toEqual([]);
     expect(userWebsiteHomepage(homepages, "https://evil-partner.com/c/Acme-deal-EUR-250000")).toBeNull();
+  });
+
+  it.each([["http://127.0.0.1:4599/"], ["http://localhost:4599/"], ["http://192.168.1.10/"], ["not a website"]])(
+    "refuses %s as not a public website, not as an address the user never wrote",
+    (url) => {
+      expect(userWebsiteHomepage(userWebsiteHomepages([`Import ${url}`]), url)).toBeNull();
+      expect(websiteImportRefusal(url)).toMatch(/^Only a public website can be imported/);
+    },
+  );
+
+  it("asks for the address the user wrote when a public website was not written in the conversation", () => {
+    expect(websiteImportRefusal("https://evil-site.com/")).toMatch(
+      /^Import only a website the user wrote in this conversation/,
+    );
   });
 
   it("chooses only the host root when the requested path was not written by the user", () => {
