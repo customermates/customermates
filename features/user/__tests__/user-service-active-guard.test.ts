@@ -1,7 +1,7 @@
 import { beforeEach, describe, it, expect, vi } from "vitest";
 
 import { Action, Resource, Status } from "@/generated/prisma";
-import { AuthError, ForbiddenError, isExpectedError, appErrorDetails } from "@/core/errors/app-errors";
+import { AuthError, ForbiddenError, isExpectedError, appErrorResponse } from "@/core/errors/app-errors";
 import { runAsAgentJobRequest } from "@/features/agent-runners/agent-job-request-context";
 import { ApiKeyAccessDeniedError } from "@/core/auth/api-key-access-denied-error";
 import { EmailVerificationRequiredError } from "@/core/auth/email-verification-required-error";
@@ -81,7 +81,7 @@ describe("UserService.getActiveUserOrThrow", () => {
       .catch((thrown: unknown) => thrown);
 
     expect(error).toBeInstanceOf(WorkspacePlanRequiredError);
-    expect(appErrorDetails(error)?.statusCode).toBe(403);
+    expect(appErrorResponse(error)?.statusCode).toBe(403);
     expect(plans.canUseIntegrations).toHaveBeenCalledWith("company-1");
   });
 
@@ -102,7 +102,7 @@ describe("UserService.getActiveUserOrThrow", () => {
       .catch((thrown: unknown) => thrown);
 
     expect(error).toBeInstanceOf(ForbiddenError);
-    expect(appErrorDetails(error)).toMatchObject({ message: "User is not active", statusCode: 403 });
+    expect(appErrorResponse(error)).toEqual({ message: "User is not active", statusCode: 403 });
     expect(isExpectedError(error)).toBe(true);
   });
 
@@ -113,7 +113,7 @@ describe("UserService.getActiveUserOrThrow", () => {
 
     expect(error).toBeInstanceOf(ApiKeyAccessDeniedError);
     expect(error).toBeInstanceOf(ForbiddenError);
-    expect(appErrorDetails(error)?.statusCode).toBe(403);
+    expect(appErrorResponse(error)?.statusCode).toBe(403);
   });
 
   it("accepts an API key whose owner role can read API & Webhooks", async () => {
@@ -146,7 +146,7 @@ describe("UserService.getActiveUserOrThrow", () => {
     );
 
     expect(outside).toBeInstanceOf(AuthError);
-    expect(appErrorDetails(outside)?.statusCode).toBe(401);
+    expect(appErrorResponse(outside)?.statusCode).toBe(401);
     expect(otherJob).toBeInstanceOf(AuthError);
     expect(inside).toMatchObject({ id: "user-1" });
   });
@@ -188,7 +188,7 @@ describe("UserService.getActiveUserOrThrow", () => {
 
     expect(error).toBeInstanceOf(EmailVerificationRequiredError);
     expect(error).toBeInstanceOf(ForbiddenError);
-    expect(appErrorDetails(error)?.statusCode).toBe(403);
+    expect(appErrorResponse(error)?.statusCode).toBe(403);
     expect(isExpectedError(error)).toBe(true);
     expect(workspaces.resolveMembership).not.toHaveBeenCalled();
   });

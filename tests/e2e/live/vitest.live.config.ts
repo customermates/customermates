@@ -11,7 +11,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": root,
-      "@api": path.resolve(root, "app/api"),
       "server-only": path.resolve(root, "tests/helpers/server-only.ts"),
     },
   },

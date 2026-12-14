@@ -119,6 +119,15 @@ describe("request interactor validation", () => {
     expect(requestEntryPoints().length).toBeGreaterThan(0);
   });
 
+  it("resolves every interactor getter an MCP tool calls to an interactor class", () => {
+    const getters = gettersByValidation();
+    const called = requestEntryPoints()
+      .filter((path) => path.endsWith(".mcp-tools.ts"))
+      .flatMap((path) => calledGetters(path).filter((getter) => getter.endsWith("Interactor")));
+    expect(called.length).toBeGreaterThan(0);
+    expect([...new Set(called)].filter((getter) => !getters.has(getter)).sort()).toEqual([]);
+  });
+
   it("reads getters with parameters and block bodies from the container", () => {
     const getters = diGetters(`
       export const getA = () => new AInteractor(getRepo());

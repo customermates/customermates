@@ -175,9 +175,9 @@ describe("WorkspaceGeneralView", () => {
     expect(alert?.contains(reason ?? null)).toBe(true);
     expect(reason?.id).toBe("settings-general-leave-reason");
     expect(trigger?.getAttribute("aria-describedby")).toBe(reason?.id);
-    expect(reason?.classList).toContain("sr-only");
-    expect(reason?.classList).toContain("max-sm:not-sr-only");
-    expect(reason?.classList).toContain("pointer-coarse:not-sr-only");
+    expect(reason?.classList).toContain("hidden");
+    expect(reason?.classList).toContain("max-sm:block");
+    expect(reason?.classList).toContain("pointer-coarse:block");
   });
 
   it("offers leaving to an admin who is not the last one", () => {
@@ -225,8 +225,8 @@ describe("WorkspaceGeneralView", () => {
     expect(trigger?.getAttribute("aria-label")).toBe("Workspaces.delete");
     expect(trigger?.getAttribute("aria-describedby")).toBe("settings-general-delete-reason");
     expect(reason?.textContent).toBe("Workspaces.deleteBlocked.billingActive");
-    expect(reason?.classList).toContain("max-sm:not-sr-only");
-    expect(reason?.classList).toContain("pointer-coarse:not-sr-only");
+    expect(reason?.classList).toContain("max-sm:block");
+    expect(reason?.classList).toContain("pointer-coarse:block");
   });
 
   it("does not offer deleting to a member who is not an admin", () => {

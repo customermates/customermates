@@ -118,7 +118,7 @@ test("every public-page test and the entire convention suite are included withou
     "components/marketing/__tests__/hero.test.tsx",
     "app/[locale]/(static)/__tests__/static-layout.test.ts",
     "app/__tests__/sitemap.test.ts",
-    "app/components/__tests__/footer-content.test.ts",
+    "app/components/footer/__tests__/footer-content.test.ts",
   ])
     assert.equal(isMarketingTest(path), true, path);
   for (const path of [

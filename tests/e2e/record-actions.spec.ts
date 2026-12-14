@@ -149,7 +149,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
   await page.getByRole("option", { name: "None", exact: true }).click();
   await page.keyboard.press("Escape");
   await row.getByRole("button", { name: "Edit Stage", exact: true }).click();
-  await page.getByRole("menuitem", { name: "Qualified", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "Qualified", exact: true }).click();
   await expect(row.getByRole("button", { name: "Edit Stage", exact: true })).toHaveText("Qualified");
   await expect(row.getByRole("button", { name: "Edit Value", exact: true })).toHaveCount(0);
   await expect(drawer).not.toBeVisible();

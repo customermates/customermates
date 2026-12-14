@@ -1337,6 +1337,7 @@ describe("legal update workflow disclosure", () => {
       "features/user/register/register-user.interactor.ts",
       "components/emails/legal-document-notice-contract.tsx",
       "components/emails/legal-document-notice-information.tsx",
+      "components/emails/base/legal-document-notice.tsx",
       "env.ts",
     ];
     const productionFlow = productionPaths.map((path) => readFileSync(join(REPO_ROOT, path), "utf8")).join("\n");

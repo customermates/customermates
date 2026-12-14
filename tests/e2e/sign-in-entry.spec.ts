@@ -3,7 +3,7 @@ import { hashPassword } from "better-auth/crypto";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { appPath, appUrlPattern, companyPath, publicPath, recordRedirects } from "./app-paths";
-import { cloudOnly, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -41,6 +41,7 @@ test("a signed-in visit to the locale root opens the dashboard in that locale wi
   workspace,
 }) => {
   test.skip(e2eAppMode() === "demo", "Demo mode signs every visitor in as the shared demo account");
+  const errors = collectPageErrors(page);
   const redirects = recordRedirects(page);
 
   await page.goto(publicPath("/"));
@@ -51,6 +52,7 @@ test("a signed-in visit to the locale root opens the dashboard in that locale wi
   ).not.toEqual([]);
   expect(redirects).not.toContain("/dashboard");
   expect(redirects).not.toContain(`/w/${workspace.slug}/dashboard`);
+  expect(errors).toEqual([]);
 });
 
 test("signing in from a link to a protected page returns to that page", async ({

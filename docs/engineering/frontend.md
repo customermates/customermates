@@ -70,7 +70,7 @@ On a self-hosted instance (`APP_MODE=self-hosted`) `robots.txt` disallows every 
 - Fill says which plane, border says where it ends, a translucent wash says state. Nothing interactive is darker at rest than the surface beneath it; recession means read-only or disabled. Washes are for state (hover, selection), never resting elevation. Borders do delineation and affordance only; action importance comes from variants (primary, neutral, destructive, ghost).
 - `tailwind-merge` resolves conflicts only within one modifier, so a bare `border` does not override `last:border-b-0`, and overriding a background does not displace `hover:` counterparts.
 - `useMediaQuery` (`hooks/use-media-query.ts`) returns `true` on the server and during hydration, so `useIsMobile()` is `false` in the server render and the desktop layout renders first.
-- Overlays: `components/ui/overlay-contract.md` is the authority. Compose shared wrappers (`AppModal`, `ResponsiveOverlay`, `ConfirmDialog`, the only user of AlertDialog), never raw Radix roots or hand-positioned layers. Runtime containment and focus still need browser evidence.
+- Overlays: `components/ui/overlay-contract.md` is the authority. Compose shared wrappers (`AppModal`, `ResponsiveOverlay`, `ConfirmDialog`, the only product user of AlertDialog; the overlay test gallery also renders it), never raw Radix roots or hand-positioned layers. Runtime containment and focus still need browser evidence.
 
 ## Editor and data views
 

@@ -51,8 +51,7 @@ export function useBookingSlots(read: BookingSlotReader | null, fixed?: BookingS
           state.through = Math.max(state.through, loaded.through);
           setFetched((current) => (fresh ? loaded.slots : [...(current ?? []), ...loaded.slots]));
         }
-      } catch (error) {
-        reportApplicationError(error);
+      } catch {
         setLoadFailed(true);
       } finally {
         state.loading = false;

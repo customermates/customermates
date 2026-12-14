@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
-import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
+import { runUserAction } from "@/core/errors/report-application-error";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { brandStyle } from "@/features/workspace-brand/brand-color";
 
@@ -257,8 +257,7 @@ export function PublicBookingView({
           await reload();
         }
       }
-    } catch (error) {
-      reportApplicationError(error);
+    } catch {
       setProblem("unavailable");
     } finally {
       setSubmitting(false);

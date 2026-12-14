@@ -4,7 +4,6 @@ import { defineConfig } from "vitest/config";
 
 const aliases = {
   "@": path.resolve(__dirname, "."),
-  "@api": path.resolve(__dirname, "./app/api"),
   "server-only": path.resolve(__dirname, "./tests/helpers/server-only.ts"),
 };
 // CI and scripts/verify set VITEST_RETRY=1; the flaky reporter there lists every test that passed only on a retry.
