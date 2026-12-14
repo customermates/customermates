@@ -57,7 +57,15 @@ const WORKSPACE_CHANGED = {
 function makeStore({ isSystemRole = true } = {}) {
   const invalidate = vi.fn(() => Promise.resolve());
   const refreshNavigation = vi.fn(() => Promise.resolve());
-  const deleteConfirmation = { onInitOrRefresh: vi.fn(), open: vi.fn(), form: {} as { successKey?: string } };
+  const form = {} as { successKey?: string };
+  const deleteConfirmation = {
+    onInitOrRefresh: vi.fn(),
+    open: vi.fn(),
+    form,
+    setSuccessKey: (successKey: string) => {
+      form.successKey = successKey;
+    },
+  };
   const store = new TrashStore({
     localeStore: {
       getTranslation: (key: string, values?: Record<string, unknown>) =>
