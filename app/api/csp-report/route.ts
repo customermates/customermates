@@ -68,7 +68,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!admitted(requestAddress(request), now)) return noContent();
 
   const body = await boundedBody(request);
-  if (body === null) return new Response(null, { status: 413 });
+  if (body === null) return noContent();
 
   let payload: unknown;
   try {

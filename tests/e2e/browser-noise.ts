@@ -84,8 +84,14 @@ export function chunkLoadErrorChunk(message: string): string | undefined {
   }
 }
 
+/** The image source policy only reports; Firefox and WebKit still log each image it would block as a console error. */
+const REPORT_ONLY_IMAGE_SOURCE_NOTICE =
+  /^(?:\[JavaScript Error: "Content-Security-Policy: \(Report-Only policy\) [^"]*\(img-src\)[^"]*"[^\]]*\]|\[Report Only\] Refused to load [^\n]*img-src[^\n]*)$/;
+
 export function isAppConsoleError(message: Pick<ConsoleMessage, "type" | "text">): boolean {
-  return message.type() === "error" && message.text() !== WEBKIT_IGNORED_VIEWPORT_KEY;
+  if (message.type() !== "error") return false;
+  const text = message.text();
+  return text !== WEBKIT_IGNORED_VIEWPORT_KEY && !REPORT_ONLY_IMAGE_SOURCE_NOTICE.test(text);
 }
 
 export function isBenignPageError(message: string): boolean {

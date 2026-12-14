@@ -135,11 +135,11 @@ describe("CSP report endpoint", () => {
     );
   });
 
-  it("refuses a body over the size cap, whether declared or streamed, without logging", async () => {
+  it("drops a body over the size cap, whether declared or streamed, with 204 and without logging", async () => {
     const { POST } = await route();
     const oversized = reportUri({ "script-sample": "x".repeat(40_000) });
 
-    expect((await POST(post(oversized, "application/csp-report"))).status).toBe(413);
+    expect((await POST(post(oversized, "application/csp-report"))).status).toBe(204);
     const streamed = new Request("https://app.customermates.com/api/csp-report", {
       method: "POST",
       headers: { "content-type": "application/reports+json", "x-real-ip": "10.1.0.1" },
@@ -151,7 +151,7 @@ describe("CSP report endpoint", () => {
       }),
       duplex: "half",
     } as RequestInit);
-    expect((await POST(streamed)).status).toBe(413);
+    expect((await POST(streamed)).status).toBe(204);
     expect(logRuntimeEvent).not.toHaveBeenCalled();
   });
 
