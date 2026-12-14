@@ -1,29 +1,27 @@
 import type { AgentActivityDescriptor } from "./agent-activity";
 
+import { jsonObjectOrEmpty } from "./agent-json";
+
 type ApprovalTargetRequest = { toolName: string; input: unknown };
 
-function object(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
-
 function requiresResolvedApprovalTarget(request: ApprovalTargetRequest): boolean {
-  const input = object(request.input);
+  const input = jsonObjectOrEmpty(request.input);
   if (request.toolName === "manage_data_views") return input.action === "delete";
   if (request.toolName === "manage_trash") return input.action === "delete_permanently" || input.action === "empty";
   if (request.toolName !== "mutate_crm_record") return false;
-  return ["delete", "deleteMany"].includes(String(object(input.mutation).action));
+  return ["delete", "deleteMany"].includes(String(jsonObjectOrEmpty(input.mutation).action));
 }
 
 function destructiveApprovalTargetKey(request: ApprovalTargetRequest): string | null {
   if (!requiresResolvedApprovalTarget(request)) return null;
-  const input = object(request.input);
+  const input = jsonObjectOrEmpty(request.input);
   if (request.toolName === "manage_trash") {
     const ids = Array.isArray(input.itemIds) ? input.itemIds.filter((id): id is string => typeof id === "string") : [];
     return `${request.toolName}:${String(input.action)}:${ids.sort().join(",")}`;
   }
   if (request.toolName === "manage_data_views")
     return `${request.toolName}:${String(input.surfaceKey)}:${String(input.viewKey)}`;
-  const mutation = object(input.mutation);
+  const mutation = jsonObjectOrEmpty(input.mutation);
   const refs = mutation.action === "deleteMany" ? mutation.targets : [mutation.ref];
   return `${request.toolName}:${String(mutation.action)}:${JSON.stringify(refs)}`;
 }

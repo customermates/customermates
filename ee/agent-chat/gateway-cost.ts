@@ -1,3 +1,5 @@
+import { jsonObject } from "./agent-json";
+
 const MICROCENT_DECIMALS = 8;
 
 export type AgentProviderCharge = {
@@ -11,9 +13,6 @@ export type AgentProviderChargeReading =
   | { outcome: "notBilled" }
   | { outcome: "unreadable"; reason: string };
 
-function record(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 function decimalUsdToMicrocents(value: unknown): number | null {
   if (typeof value !== "string" || !/^\d+(\.\d+)?$/.test(value)) return null;
@@ -35,11 +34,11 @@ function succeededProviderAttempts(routing: Record<string, unknown>): Record<str
 
   const succeeded: Record<string, unknown>[] = [];
   for (const modelAttempt of routing.modelAttempts) {
-    const model = record(modelAttempt);
+    const model = jsonObject(modelAttempt);
     if (!model || !Array.isArray(model.providerAttempts)) return null;
 
     for (const attempt of model.providerAttempts) {
-      const parsed = record(attempt);
+      const parsed = jsonObject(attempt);
       if (!parsed || typeof parsed.success !== "boolean") return null;
       if (parsed.success) succeeded.push(parsed);
     }
@@ -48,16 +47,16 @@ function succeededProviderAttempts(routing: Record<string, unknown>): Record<str
 }
 
 export function readGatewayCostMicrocents(metadata: unknown): number | null {
-  return decimalUsdToMicrocents(record(record(metadata)?.gateway)?.gatewayCost);
+  return decimalUsdToMicrocents(jsonObject(jsonObject(metadata)?.gateway)?.gatewayCost);
 }
 
 export function readAgentProviderCharge(metadata: unknown, expectedProvider: string): AgentProviderChargeReading {
-  const gateway = record(record(metadata)?.gateway);
+  const gateway = jsonObject(jsonObject(metadata)?.gateway);
   if (!gateway) return { outcome: "unreadable", reason: "the gateway reported no cost metadata" };
   if ("serviceTier" in gateway)
     return { outcome: "unreadable", reason: "the gateway reported an unpriced service tier" };
 
-  const routing = record(gateway.routing);
+  const routing = jsonObject(gateway.routing);
   if (!routing) return { outcome: "unreadable", reason: "the gateway reported no routing metadata" };
 
   const attempts = succeededProviderAttempts(routing);

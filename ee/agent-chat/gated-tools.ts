@@ -5,6 +5,7 @@ import { LOAD_TOOLSET_TOOL_NAME } from "./agent-toolset-routing";
 import { agentToolIdentityKey, internalToolIdentity, isInternalToolIdentity } from "./tool-identity";
 import { recordToolRisk } from "./record-tool-risk";
 import { isWikiProposalWrite } from "./agent-wiki-proposal-policy";
+import { jsonObjectOrEmpty } from "./agent-json";
 
 export function isReadOnlyTool(tool: { annotations?: Record<string, boolean> }) {
   return tool.annotations?.readOnlyHint === true;
@@ -126,14 +127,10 @@ export function readOnlyActionsForTool(identity: AgentToolIdentity): readonly st
   return policy && "readOnlyActions" in policy ? (policy.readOnlyActions ?? null) : null;
 }
 
-function inputFields(input: unknown): Record<string, unknown> {
-  return input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
-}
-
 export function isApprovalFreeActionCall(identity: AgentToolIdentity, input: unknown): boolean {
   const policy = policyFor(identity);
   if (!policy || !("approvalFreeActions" in policy)) return false;
-  const fields = inputFields(input);
+  const fields = jsonObjectOrEmpty(input);
   const action = fields.action;
   if (typeof action !== "string" || !policy.approvalFreeActions.includes(action)) return false;
   return !(policy.gatedFields?.[action] ?? []).some((field) => fields[field] !== undefined);

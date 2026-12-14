@@ -1,4 +1,5 @@
-import { AGENT_WEB_SEARCH_TOOL_NAME, record } from "./agent-web-search";
+import { AGENT_WEB_SEARCH_TOOL_NAME } from "./agent-web-search";
+import { jsonObject } from "./agent-json";
 
 export function isAgentWebTool(name: string) {
   return name === AGENT_WEB_SEARCH_TOOL_NAME;
@@ -6,7 +7,7 @@ export function isAgentWebTool(name: string) {
 
 export function agentBatchContainsWebCall(messages: readonly unknown[] = [], toolCallId: string) {
   for (const raw of [...messages].reverse()) {
-    const message = record(raw);
+    const message = jsonObject(raw);
     if (message?.role !== "assistant" || !Array.isArray(message.content)) continue;
     const parts = message.content.map(record);
     if (!parts.some((part) => part?.type === "tool-call" && part.toolCallId === toolCallId)) continue;
@@ -18,7 +19,7 @@ export function agentBatchContainsWebCall(messages: readonly unknown[] = [], too
 }
 
 export function isSuccessfulAgentWebResult(value: unknown): boolean {
-  const result = record(value);
+  const result = jsonObject(value);
   if (!result || result.type === "error-text" || result.type === "error-json") return false;
   if (result.type === "json") return isSuccessfulAgentWebResult(result.value);
   if (result.ok === false || result.error || result.isError === true) return false;

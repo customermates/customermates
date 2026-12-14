@@ -2941,21 +2941,7 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
   }
 
   @BypassTenantGuard
-  async reserveUsageEventUnscoped(
-    event: {
-      id: string;
-      companyId: string;
-      userId: string;
-      sessionId: string;
-      reservedMicrocents: number;
-      planSnapshot: SubscriptionPlan;
-      subscriptionStatusSnapshot: SubscriptionStatus;
-      allowanceMicrocentsSnapshot: number;
-      periodStart: Date;
-      periodEnd: Date;
-    },
-    creditState?: AgentTurnCreditState,
-  ) {
+  async reserveUsageEventUnscoped(event: AgentUsageReservationEvent, creditState?: AgentTurnCreditState) {
     const outcome = await this.reserveUsageEvent(event, creditState);
     if (outcome === "allowance") throw new Error("Agent credit reservation exceeds the current allowance.");
     return outcome === "reserved";

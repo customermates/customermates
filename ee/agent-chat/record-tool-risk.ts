@@ -1,8 +1,6 @@
-export type RecordToolRisk = "read" | "write" | "sensitive";
+import { jsonObjectOrEmpty } from "./agent-json";
 
-function object(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
+export type RecordToolRisk = "read" | "write" | "sensitive";
 
 const READ_TOOLS = new Set([
   "discover_record_types",
@@ -22,9 +20,9 @@ function isNewDefinitionReference(id: unknown): boolean {
 export function recordToolRisk(name: string, input: unknown): RecordToolRisk | null {
   if (READ_TOOLS.has(name)) return "read";
   if (name === "cancel_crm_operation" || name === "resume_crm_operation") return "write";
-  const data = object(input);
+  const data = jsonObjectOrEmpty(input);
   if (name === "mutate_crm_record") {
-    const action = object(data.mutation).action;
+    const action = jsonObjectOrEmpty(data.mutation).action;
     return typeof action === "string" && ["create", "update", "updateMany", "link", "unlink"].includes(action)
       ? "write"
       : "sensitive";
@@ -37,17 +35,17 @@ export function recordToolRisk(name: string, input: unknown): RecordToolRisk | n
   }
   if (name !== "configure_record_model") return null;
   if (data.action === "preview") return "read";
-  const operations = object(data.change).operations;
+  const operations = jsonObjectOrEmpty(data.change).operations;
   if (data.action !== "apply" || !Array.isArray(operations) || operations.length === 0) return "sensitive";
   for (const raw of operations) {
-    const operation = object(raw);
+    const operation = jsonObjectOrEmpty(raw);
     if (operation.operation === "createType") continue;
     if (operation.operation === "putField") {
-      const field = object(operation.field);
+      const field = jsonObjectOrEmpty(operation.field);
       if (field.archived !== true && isNewDefinitionReference(field.id)) continue;
     }
     if (operation.operation === "putRelationship") {
-      const relationship = object(operation.relationship);
+      const relationship = jsonObjectOrEmpty(operation.relationship);
       if (
         relationship.archived !== true &&
         isNewDefinitionReference(relationship.id) &&

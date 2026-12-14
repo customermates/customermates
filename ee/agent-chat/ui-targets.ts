@@ -114,17 +114,10 @@ function formDiscardTarget(page: FormAnchorPage) {
       ...prerequisiteOf(page.opener),
     };
   }
-  if (page.discard === "unsavedChangesBar") {
-    return {
-      id: `${page.scope}-cancel`,
-      description: `Cancel button in the unsaved-changes bar that reverts unsaved changes in the ${page.label}; shown once something changed`,
-      ...prerequisiteOf(page.resetOpener ?? page.opener),
-    };
-  }
   return {
-    id: `${page.scope}-reset`,
-    description: `Reset button that discards unsaved changes in the ${page.label}; shown once something changed`,
-    ...prerequisiteOf(page.resetOpener ?? page.opener),
+    id: `${page.scope}-cancel`,
+    description: `Cancel button in the unsaved-changes bar that reverts unsaved changes in the ${page.label}; shown once something changed`,
+    ...prerequisiteOf(page.opener),
   };
 }
 
@@ -183,7 +176,7 @@ function exactTargetIdSchema(ids: readonly string[], label: string) {
 
 export const UiTargetIdSchema = exactTargetIdSchema(AGENT_UI_TARGET_IDS, "interface");
 
-export const AGENT_NAV_TARGET_IDS = AGENT_UI_TARGETS.filter((target) => target.route.startsWith("/")).map(
+const AGENT_NAV_TARGET_IDS = AGENT_UI_TARGETS.filter((target) => target.route.startsWith("/")).map(
   (target) => target.id,
 ) as [string, ...string[]];
 export const NavigationUiTargetIdSchema = exactTargetIdSchema(AGENT_NAV_TARGET_IDS, "navigation");

@@ -316,9 +316,10 @@ export class AgentUsageService {
       };
     }
 
-    const availableMicrocents = options.creditCeilingMicrocents
-      ? Math.min(state.remainingMicrocents, options.creditCeilingMicrocents)
-      : state.remainingMicrocents;
+    const availableMicrocents =
+      options.creditCeilingMicrocents != null
+        ? Math.min(state.remainingMicrocents, options.creditCeilingMicrocents)
+        : state.remainingMicrocents;
     const budget = resolveAgentTurnBudget({
       model: options.model,
       availableMicrocents,

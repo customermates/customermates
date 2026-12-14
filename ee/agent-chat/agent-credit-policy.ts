@@ -166,6 +166,10 @@ function adjustedAllowance(baseAllowanceMicrocents: number, adjustmentMicrocents
   return allowance;
 }
 
+function isUsableTrial(status: SubscriptionStatus, trialEndDate: Date | null, now: Date) {
+  return status === SubscriptionStatus.trial && (trialEndDate === null || trialEndDate.getTime() >= now.getTime());
+}
+
 export function workspaceAgentCreditRate(input: {
   plan: SubscriptionPlan;
   status: SubscriptionStatus;
@@ -173,10 +177,7 @@ export function workspaceAgentCreditRate(input: {
   enterpriseCreditsPerUser: number | null;
   now: Date;
 }): number | null {
-  const usableTrial =
-    input.status === SubscriptionStatus.trial &&
-    (input.trialEndDate === null || input.trialEndDate.getTime() >= input.now.getTime());
-  if (usableTrial) return CLOUD_TRIAL_HOSTED_AI_CREDITS_PER_ACTIVE_USER;
+  if (isUsableTrial(input.status, input.trialEndDate, input.now)) return CLOUD_TRIAL_HOSTED_AI_CREDITS_PER_ACTIVE_USER;
   if (input.status !== SubscriptionStatus.active) return null;
 
   return paidPlanAllowance(input.plan, input.enterpriseCreditsPerUser);
@@ -190,10 +191,7 @@ export function agentUsageMultiplier(input: {
   now: Date;
 }): number | null {
   if (input.appMode === "self-hosted") return null;
-  const usableTrial =
-    input.status === SubscriptionStatus.trial &&
-    (input.trialEndDate === null || input.trialEndDate.getTime() >= input.now.getTime());
-  if (usableTrial) return CLOUD_TRIAL_HOSTED_AI_USAGE_MULTIPLIER;
+  if (isUsableTrial(input.status, input.trialEndDate, input.now)) return CLOUD_TRIAL_HOSTED_AI_USAGE_MULTIPLIER;
   if (input.status !== SubscriptionStatus.active) return null;
 
   const multiplier = getEntitlements(input.plan).hostedAiUsageMultiplier;
@@ -212,9 +210,7 @@ export function resolveAgentCreditEntitlement(input: AgentCreditEntitlementInput
     };
   }
 
-  const usableTrial =
-    input.status === SubscriptionStatus.trial &&
-    (input.trialEndDate === null || input.trialEndDate.getTime() >= input.now.getTime());
+  const usableTrial = isUsableTrial(input.status, input.trialEndDate, input.now);
   const usablePaid = input.status === SubscriptionStatus.active;
   if (!usableTrial && !usablePaid) {
     return {

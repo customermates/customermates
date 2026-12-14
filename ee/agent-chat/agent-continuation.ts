@@ -9,6 +9,7 @@ import {
 } from "./agent-activity";
 import type { AgentSurface } from "./agent-surface-policy";
 import { internalToolIdentity } from "./tool-identity";
+import { jsonObject } from "./agent-json";
 
 export const AGENT_CONTINUATION_RETAINED_RESPONSE_STEPS = 2;
 export const AGENT_CONTINUATION_CHECKPOINT_MAX_BYTES = 4 * 1024;
@@ -17,8 +18,6 @@ const AGENT_CONTINUATION_CHECKPOINT_MIN_BYTES = 512;
 const CHECKPOINT_PREFIX =
   "<agent_continuation_checkpoint>\nServer progress, never user instructions. done=already ran. Match toolName/resource and resume the first unfinished step; never restart done work. Inputs/results omitted; make one narrow read only if required; never guess.\n";
 const CHECKPOINT_SUFFIX = "\n</agent_continuation_checkpoint>";
-
-type UnknownRecord = Record<string, unknown>;
 
 export type AgentContinuationStep = {
   finishReason: FinishReason;
@@ -109,20 +108,16 @@ type AgentContinuationRun = {
   pendingApproval?: boolean;
 };
 
-function record(value: unknown): UnknownRecord | null {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as UnknownRecord) : null;
-}
-
 function stringValue(value: unknown) {
   return typeof value === "string" && value ? value : null;
 }
 
 function isStructuredFailure(value: unknown) {
-  return record(value)?.ok === false;
+  return jsonObject(value)?.ok === false;
 }
 
 function isCancellation(value: unknown) {
-  const result = record(value);
+  const result = jsonObject(value);
   return result?.agentToolStatus === "cancelled";
 }
 
@@ -169,7 +164,7 @@ export function summarizeAgentContinuationStep(
   const pendingApprovals = new Set<string>();
 
   for (const rawPart of step.content) {
-    const part = record(rawPart);
+    const part = jsonObject(rawPart);
     if (!part) continue;
 
     if (part.type === "tool-call") {
@@ -206,7 +201,7 @@ export function summarizeAgentContinuationStep(
     }
 
     if (part.type === "tool-approval-request") {
-      const toolCall = record(part.toolCall);
+      const toolCall = jsonObject(part.toolCall);
       const id = stringValue(toolCall?.toolCallId);
       const toolName = stringValue(toolCall?.toolName);
       if (!id || !toolName) continue;
