@@ -49,6 +49,12 @@ function extendedInputSchema(tool: McpTool): z.ZodType {
   return tool.inputSchema.safeExtend({ [CONFIRMATION_TOKEN_ARGUMENT]: ConfirmationTokenSchema });
 }
 
+function outputSchemaWithConfirmation(schema: z.ZodType | undefined): z.ZodType | undefined {
+  if (!(schema instanceof z.ZodObject)) return schema;
+  const loose = schema.loose();
+  return schema.description ? loose.describe(schema.description) : loose;
+}
+
 export function withConfirmation<I extends Input>(
   tool: McpTool,
   hold: ConfirmationHold<I>,
@@ -59,6 +65,7 @@ export function withConfirmation<I extends Input>(
     ...tool,
     description: `${tool.description} ${options.description}`,
     inputSchema: options.inputSchema ?? extendedInputSchema(tool),
+    outputSchema: outputSchemaWithConfirmation(tool.outputSchema),
     execute: async (...values: unknown[]): Promise<McpToolResult> => {
       const [raw, ...rest] = values;
       const input = (raw && typeof raw === "object" ? raw : {}) as Input;

@@ -269,13 +269,22 @@ describe("directory edition connect_messaging_account", () => {
   });
 });
 
-async function confirmFlow(
-  tool: { execute: (...args: never[]) => unknown },
-  input: Record<string, unknown>,
-  effect: ReturnType<typeof vi.fn>,
-) {
+type HeldTool = { execute: (...args: never[]) => unknown; outputSchema?: { safeParse: (value: unknown) => unknown } };
+
+function expectPreviewMatchesOutputSchema(tool: HeldTool, structuredContent: Record<string, unknown> | undefined) {
+  const parsed = tool.outputSchema?.safeParse(structuredContent) as
+    | { success: true }
+    | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } }
+    | undefined;
+  const issues =
+    parsed && !parsed.success ? parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`) : [];
+  expect(issues).toEqual([]);
+}
+
+async function confirmFlow(tool: HeldTool, input: Record<string, unknown>, effect: ReturnType<typeof vi.fn>) {
   const preview = await run(tool, input);
   expect(preview.structuredContent).toMatchObject({ confirmationRequired: true, changed: false });
+  expectPreviewMatchesOutputSchema(tool, preview.structuredContent);
   expect(effect).not.toHaveBeenCalled();
   const token = preview.structuredContent?.confirmationToken as string;
   expect(token).toEqual(expect.any(String));
@@ -394,6 +403,7 @@ describe("directory edition manage_data_views", () => {
 
     const preview = await run(directoryManageDataViewsTool, update);
     expect(preview.structuredContent).toMatchObject({ confirmationRequired: true, changed: false });
+    expectPreviewMatchesOutputSchema(directoryManageDataViewsTool, preview.structuredContent);
     expect(spies.manageDataViews).not.toHaveBeenCalledWith(expect.objectContaining({ action: "update" }));
 
     const token = preview.structuredContent?.confirmationToken as string;

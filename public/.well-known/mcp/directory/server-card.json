@@ -38069,7 +38069,7 @@
         "required": [
           "action"
         ],
-        "additionalProperties": false
+        "additionalProperties": {}
       },
       "annotations": {
         "readOnlyHint": false,
