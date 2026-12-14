@@ -33,7 +33,7 @@ Post-merge cleanup removes task-owned local worktrees, branches, caches, disposa
 - Every other branch type serves `<type>-<slug>.customermates.com` (for example `feat/inbox-filters` serves `feat-inbox-filters.customermates.com`).
 - No pull-request comment announces the URL; the branch name is the source. Vercel's `VERCEL_BRANCH_URL` hostname also resolves.
 - `.github/workflows/preview-domain.yml` runs `scripts/manage-preview-domain.sh` from the default branch. On `repository_dispatch: vercel.deployment.success` it assigns the alias only when the deployment is `READY`, belongs to the configured project and repository, and matches the latest commit of a live branch. It ignores production deployments, and on branch deletion it removes only that branch's verified mapping. Non-conventional branch names, punycode labels, reserved sandbox names (`app`, `demo`, `www`) and sandbox labels colliding with a `<type>-` prefix get no domain.
-- Configuration by name: repository variables `PREVIEW_DOMAIN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`; protected environment `preview-domain-control` holding `VERCEL_TOKEN`; Vercel PR and commit comments off; repository dispatch events on.
+- Configuration by name: repository variables `PREVIEW_DOMAIN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`; protected environment `preview-domain-control` holding `VERCEL_TOKEN` (also used by `demo-reseed.yml` and `production-deploy-check.yml`); Vercel PR and commit comments off; repository dispatch events on.
 - Previews have no deployment protection and seeded credentials are compile-time constants, so a seed must never grant privileged access on a preview. Give reviewers access out of band.
 
 ### Build

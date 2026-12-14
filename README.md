@@ -162,7 +162,7 @@ Useful scripts:
 - `yarn db:provision`
 - `yarn db:reset`
 
-For configurable CRM architecture review, isolated databases, production-build browser journeys and SSH verification, see [the browser verification guide](tests/e2e/README.md).
+To verify a change, see [Verifying a product change](docs/engineering/verifying-a-change.md); the browser suite and its helpers are described in [tests/e2e/README.md](tests/e2e/README.md).
 
 ## 📚 Documentation
 

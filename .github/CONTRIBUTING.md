@@ -131,7 +131,7 @@ Outside patches to `ee/` are accepted only under Section 2 of `ee/LICENSE.md` an
 - A bug-fix pull request describes the problem and how to reproduce it, so the problem can be confirmed and tracked. One without a description of the problem is returned.
 - A feature pull request that arrives without a prior discussion is closed with a pointer to the contact options. Talk to us first, through [customermates.com](https://customermates.com).
 - Pull requests must include tests that fail without the change.
-- Keep a pull request to about 1,000 added lines. Split bigger changes.
+- Keep a pull request to about 1,000 added lines. Split bigger changes. This guideline is for outside contributions; maintainers may combine related work in fewer, larger pull requests.
 - Write the description in your own words. AI-assisted work is welcome when you own every line of it and can explain it.
 - A pull request with no real description, and one that only fixes a typo, is closed.
 - Please answer requested changes within 14 days. A pull request with no response or update in that time is closed.

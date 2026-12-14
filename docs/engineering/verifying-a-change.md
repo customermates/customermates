@@ -18,7 +18,7 @@ Every pull request is verified with the scripts in `scripts/verify`. They create
 
 A change that only touches Markdown documentation needs neither tier: CI classifies it as `docs` and runs no application checks.
 
-Options: `--base origin/main`, `--offload [targets]` / `--no-offload`, `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--shards N` (Playwright shards per target).
+Options: `--base origin/main`, `--offload [targets]` / `--no-offload`, `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target).
 
 ## Single steps
 
@@ -40,9 +40,13 @@ Browser suites are heavy. `--offload <targets>` runs those Playwright targets on
 - Reports, traces and logs: `.runs/verify/<run-id>/` in the worktree; builds and HTML reports under `~/.cache/customermates-verify/`.
 - To regenerate the baseline from a `main` run: `yarn test:e2e:baseline write .runs/verify/<run-id>/outcomes.json` (or download the `known-failures-candidate` artifact of the `main` or nightly E2E workflow). Each new entry needs a reason in the pull request.
 
+## Browser tests
+
+The browser suite and its helpers are in `tests/e2e/` ([README](../../tests/e2e/README.md)). Fixtures (`tests/e2e/fixtures.ts`) authenticate synthetic users, invoke production adapters and interactors and verify persistence rather than replacing the CRM with browser mocks. Do not use forced clicks, hidden controls, arbitrary retries, error suppression or weakened persistence assertions to turn a failure green. Find whether a failure comes from the product, a fixture that misses the real path, or a genuine platform constraint, and keep that distinction in the evidence.
+
 ## Live draft-send checks (test inboxes only)
 
-`yarn verify:live` reads `UNIPILE_API_KEY`, `UNIPILE_TEST_SENDER_EMAIL`, `UNIPILE_TEST_RECEIVER_EMAIL` and `UNIPILE_TEST_MAIL_PASSWORD` from the environment of the command. It refuses to run unless both fixture addresses match the salted hashes hard-coded in `tests/e2e/live/live-allowlist.mjs`. The guard loaded into the server lets only email sends from the two fixture accounts to those two inboxes leave the machine; every other recipient, account, host and provider write is refused. It runs three checks: a send to another address is refused without contacting the provider, a saved draft is sent once, and an edited draft sends the edited text once. Deliveries are counted read-only over IMAP. Each run sends two real emails between the test inboxes; never point it at anything else. Setting up the development application itself is described in [Messaging and Unipile](./messaging.md).
+`yarn verify:live` reads `UNIPILE_API_KEY`, `UNIPILE_TEST_SENDER_EMAIL`, `UNIPILE_TEST_RECEIVER_EMAIL` and `UNIPILE_TEST_MAIL_PASSWORD` from the environment of the command; when they are missing, it fetches them itself through the maintainers' own tooling (`scripts/verify/live-checks.mjs`). It refuses to run unless both fixture addresses match the salted hashes hard-coded in `tests/e2e/live/live-allowlist.mjs`. The guard loaded into the server lets only email sends from the two fixture accounts to those two inboxes leave the machine; every other recipient, account, host and provider write is refused. It runs four browser checks (`tests/e2e/live/draft-send.live.ts`): a send to another address is refused without contacting the provider, a saved draft is sent once, an edited draft sends the edited text once, and a PDF draft prepared over MCP arrives with the file intact. Deliveries are counted read-only over IMAP. It then runs a read-only email backfill of the receiver inbox (`email-backfill.live.test.ts`; skip it with `--no-backfill`). Each run sends three real emails between the test inboxes; never point it at anything else. Setting up the development application itself is described in [Messaging and Unipile](./messaging.md).
 
 ## What to avoid
 
