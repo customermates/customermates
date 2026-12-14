@@ -110,14 +110,16 @@ export function NavigationSwitch({
   const identifiedUser = accountAllowed ? appUser : null;
   const [refreshPending, startRefresh] = useTransition();
   const refreshInFlight = useRef(false);
+  const serverRenderedPathname = useRef<string | null>(pathname);
 
   useEffect(() => {
     refreshInFlight.current = refreshPending;
   }, [refreshPending]);
 
   useEffect(() => {
-    if (currentAccountState !== accountState) router.refresh();
-  }, [accountState, currentAccountState, router]);
+    if (serverRenderedPathname.current !== pathname) serverRenderedPathname.current = null;
+    if (serverRenderedPathname.current === null && currentAccountState !== accountState) router.refresh();
+  }, [accountState, currentAccountState, pathname, router]);
 
   useLayoutEffect(() => {
     clearSessionHintDocumentAttribute();

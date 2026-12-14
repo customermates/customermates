@@ -36,6 +36,7 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 vi.mock("@/i18n/navigation", () => ({
+  FallbackWorkspaceSlugProvider: ({ children }: { children: ReactNode }) => children,
   usePathname: () => state.pathname,
   useRouter: () => ({ refresh: state.refresh }),
 }));
@@ -309,6 +310,42 @@ describe("NavigationSwitch account-state refresh", () => {
     });
 
     expect(container.querySelector("[data-locale-preference-sync]") !== null).toBe(expected);
+  });
+
+  it("leaves the account state of a server-rendered path to its page, which may be redirecting away", () => {
+    state.pathname = "/auth/pending";
+
+    act(() => {
+      root.render(jsx(NavigationSwitch, { ...allowedProps(), children: "pending" }));
+    });
+    act(() => {
+      root.render(jsx(NavigationSwitch, { ...allowedProps(), children: "pending again" }));
+    });
+
+    expect(state.refresh).not.toHaveBeenCalled();
+  });
+
+  it("refreshes the account state once a client navigation reaches a path with another blocker", () => {
+    act(() => {
+      root.render(jsx(NavigationSwitch, { ...allowedProps(), children: "dashboard" }));
+    });
+    expect(state.refresh).not.toHaveBeenCalled();
+
+    state.pathname = "/auth/pending";
+    act(() => {
+      root.render(jsx(NavigationSwitch, { ...allowedProps(), children: "pending" }));
+    });
+    expect(state.refresh).toHaveBeenCalledOnce();
+
+    state.pathname = "/dashboard";
+    act(() => {
+      root.render(jsx(NavigationSwitch, { ...allowedProps(), children: "dashboard" }));
+    });
+    state.pathname = "/auth/pending";
+    act(() => {
+      root.render(jsx(NavigationSwitch, { ...allowedProps(), children: "pending" }));
+    });
+    expect(state.refresh).toHaveBeenCalledTimes(2);
   });
 
   it("refreshes when a background tab becomes visible and removes its listener on unmount", async () => {
