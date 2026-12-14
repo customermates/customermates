@@ -37,7 +37,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 }));
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ href, children, ...props }: { href: string; children: ReactNode }) =>
-    createElement("a", { href, ...props }, children),
+    createElement("a", { href, "data-intl-link": "", ...props }, children),
 }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ formattingLocale: "en-GB", formatNumber: String }),
@@ -161,6 +161,7 @@ describe("upcoming calendar widget", () => {
     ]);
     const link = must(host.querySelector<HTMLAnchorElement>('[data-calendar-item="a"] a'));
     expect(link.getAttribute("href")).toBe("/records/deal/a");
+    expect(link.hasAttribute("data-intl-link")).toBe(true);
     spy.open.mockClear();
     const stayOnPage = (event: Event) => event.preventDefault();
     document.addEventListener("click", stayOnPage);
