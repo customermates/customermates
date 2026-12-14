@@ -246,11 +246,7 @@ export const SetupPlanReviewFooter = observer(function SetupPlanReviewFooter() {
               type="button"
               onClick={() => runUserAction(store.replan)}
             >
-              {store.pending === "plan" ? (
-                <ButtonSpinner />
-              ) : (
-                <RotateCcw />
-              )}
+              {store.pending === "plan" ? <ButtonSpinner /> : <RotateCcw />}
 
               {t("WorkspaceSetup.plan.tryAgain")}
             </Button>
@@ -269,9 +265,7 @@ export const SetupPlanReviewFooter = observer(function SetupPlanReviewFooter() {
         type="button"
         onClick={() => runUserAction(store.build)}
       >
-        {store.pending === "build" || stage === "planning" ? (
-          <ButtonSpinner />
-        ) : null}
+        {store.pending === "build" || stage === "planning" ? <ButtonSpinner /> : null}
 
         {t("WorkspaceSetup.plan.build")}
 

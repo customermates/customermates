@@ -15,7 +15,6 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ token: string }> };
 
-
 async function read(token: string) {
   return getReadPublicLinkInteractor().invoke({ token, visitor: await visitorKey() });
 }

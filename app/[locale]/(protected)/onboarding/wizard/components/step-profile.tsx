@@ -92,7 +92,6 @@ export const StepProfile = observer(
       displayLanguageItems.find((item) => item.value === store.form.displayLanguage)?.label ??
       t("Common.locales.system");
 
-
     return (
       <AppForm store={store}>
         <div className="flex flex-col gap-4">

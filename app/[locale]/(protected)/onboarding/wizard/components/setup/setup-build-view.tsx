@@ -98,11 +98,7 @@ export const SetupBuildView = observer(function SetupBuildView() {
                           runUserAction(() => store.retryPhase(phase.key));
                         }}
                       >
-                        {store.pending === "retry" && retrying === phase.key ? (
-                          <ButtonSpinner />
-                        ) : (
-                          <RotateCcw />
-                        )}
+                        {store.pending === "retry" && retrying === phase.key ? <ButtonSpinner /> : <RotateCcw />}
 
                         {t("WorkspaceSetup.build.retry")}
                       </Button>

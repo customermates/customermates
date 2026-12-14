@@ -32,7 +32,6 @@ type Props = {
   workspaces: McpConsentWorkspace[];
 };
 
-
 const ROW_CLASS =
   "grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1 rounded-md border border-input bg-input-background px-3 py-2.5 shadow-xs";
 

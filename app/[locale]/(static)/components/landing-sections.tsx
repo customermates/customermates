@@ -174,7 +174,9 @@ export function LandingSteps({
       <ol className={cn("mx-auto mt-12 grid max-w-[68rem] gap-4", columns)} data-landing-steps="">
         {steps.items.map((step, index) => (
           <li key={step.title} data-reveal className="mk-card p-6 sm:p-7">
-            <span className="text-sm font-medium text-muted-foreground tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+            <span className="text-sm font-medium text-muted-foreground tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+            </span>
 
             <h3 className="mt-6 text-lg font-semibold tracking-tight text-balance text-foreground">{step.title}</h3>
 

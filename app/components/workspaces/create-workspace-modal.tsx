@@ -15,7 +15,6 @@ import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { WORKSPACE_NAME_MAX_LENGTH } from "@/features/workspace/workspace.schema";
 
-
 export const CreateWorkspaceModal = observer(() => {
   const t = useTranslations();
   const { appMode, createWorkspaceModalStore: store } = useRootStore();
