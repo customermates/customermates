@@ -11,6 +11,8 @@ import { resolveSearchReferencesAction } from "@/app/components/global-search/ac
 import type { GetResult } from "@/core/base/base-get.interactor";
 import type { Filter, FilterOption, GetQueryParams } from "@/core/base/base-get.schema";
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
+import type { DataViewPageSize } from "@/core/data-view/data-view-state.schema";
+import { DEFAULT_DATA_VIEW_PAGE_SIZE } from "@/core/data-view/data-view-state.schema";
 import type { RecordRef } from "@/features/records/record-model.schema";
 import { parseRecordReferenceKey, recordReferenceKey } from "@/features/records/record-reference-key";
 import { recordDisplayName } from "@/features/records/record-display-name";
@@ -502,7 +504,7 @@ export function useFilterSelectItems(
             typeId: referenceTypeId,
             search: params.searchTerm,
             page: params.page ?? params.pagination?.page ?? 1,
-            pageSize: params.pageSize ?? params.pagination?.pageSize ?? 25,
+            pageSize: params.pageSize ?? params.pagination?.pageSize ?? DEFAULT_DATA_VIEW_PAGE_SIZE,
           });
           if (notifyIfWorkspaceChanged(result)) throw new WorkspaceChangedError();
           if (!result.ok) throw new Error("Record choices unavailable");
@@ -515,7 +517,7 @@ export function useFilterSelectItems(
             })),
             pagination: {
               page: data.page,
-              pageSize: data.pageSize as 5 | 10 | 25 | 100,
+              pageSize: data.pageSize as DataViewPageSize,
               total: data.total,
               totalPages: Math.max(1, Math.ceil(data.total / data.pageSize)),
             },

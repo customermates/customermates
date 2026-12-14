@@ -33,6 +33,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { CalendarDisplayOptions } from "./calendar-options";
 import { ColumnVisibilityList } from "./column-visibility-list";
 import { GroupSummaryOptions } from "./group-summary-options";
+import { NONE_SELECT_VALUE } from "./none-select-value";
 import { PopoverSection as Section } from "./popover-section";
 
 type Props<E extends HasId> = {
@@ -157,7 +158,7 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
     const summaries = store.grouping?.summaries;
     store.setViewOptions({
       grouping:
-        next === "__none__" || !entry ? null : { ...entry.grouping, ...(summaries?.length ? { summaries } : {}) },
+        next === NONE_SELECT_VALUE || !entry ? null : { ...entry.grouping, ...(summaries?.length ? { summaries } : {}) },
     });
   }
 
@@ -309,13 +310,13 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
 
         {currentLayout !== "calendar" && store.groupableFields.length > 0 && (
           <Section label={t("Common.table.groupBy")}>
-            <Select value={currentGroupingId || "__none__"} onValueChange={handleGroupingChange}>
+            <Select value={currentGroupingId || NONE_SELECT_VALUE} onValueChange={handleGroupingChange}>
               <SelectTrigger aria-label={t("Common.table.groupBy")} className="h-8 w-full" size="sm">
                 <SelectValue />
               </SelectTrigger>
 
               <SelectContent>
-                <SelectItem value="__none__">{t("Common.none")}</SelectItem>
+                <SelectItem value={NONE_SELECT_VALUE}>{t("Common.none")}</SelectItem>
 
                 {store.groupableFields.map((field) => (
                   <SelectItem key={field.id} value={field.id}>

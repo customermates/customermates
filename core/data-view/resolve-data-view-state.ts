@@ -1,16 +1,12 @@
 import type { Filter, SortDescriptor } from "@/core/base/base-get.schema";
 import type { Grouping } from "@/core/base/grouping/grouping.schema";
 import { sameGrouping } from "@/core/base/grouping/grouping.schema";
-import type { DataViewState } from "./data-view-state.schema";
+import type { DataViewPageSize, DataViewState } from "./data-view-state.schema";
 import type { CalendarViewConfig } from "./calendar-view-config.schema";
 
 import { ViewMode } from "@/core/base/base-query-builder";
 
-import { DATA_VIEW_STATE_FIELDS } from "./data-view-state.schema";
-
-const DEFAULT_DATA_VIEW_PAGE_SIZE = 100;
-
-type DataViewPageSize = 5 | 10 | 25 | 100;
+import { DATA_VIEW_STATE_FIELDS, UNCONFIGURED_SURFACE_PAGE_SIZE } from "./data-view-state.schema";
 
 const PARAM_CARRIED_FIELDS = new Set<keyof DataViewState>([
   "filters",
@@ -94,7 +90,7 @@ export function resolveDataViewState({ params, base, defaults }: ResolveDataView
     filters: (out.filters as Filter[] | undefined) ?? [],
     searchTerm: searchTerm === "" ? undefined : searchTerm,
     sortDescriptor: (out.sortDescriptor as SortDescriptor | null | undefined) ?? defaults?.sortDescriptor ?? undefined,
-    pageSize: (out.pageSize as DataViewPageSize | undefined) ?? defaults?.pageSize ?? DEFAULT_DATA_VIEW_PAGE_SIZE,
+    pageSize: (out.pageSize as DataViewPageSize | undefined) ?? defaults?.pageSize ?? UNCONFIGURED_SURFACE_PAGE_SIZE,
     viewMode: (out.viewMode as ViewMode | undefined) ?? ViewMode.table,
     grouping: (out.grouping as Grouping | null | undefined) ?? undefined,
     columnOrder: (out.columnOrder as string[] | undefined) ?? [],
