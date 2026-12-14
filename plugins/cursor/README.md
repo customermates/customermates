@@ -9,11 +9,11 @@ Connects Cursor to [Customermates](https://customermates.com), the source-availa
 
 ## Install
 
-Add the plugin from the Cursor Directory, or copy the `mcpServers` block of `mcp.json` into `~/.cursor/mcp.json` (global) or `<project>/.cursor/mcp.json` (per project). The server uses the same configuration as the Connect to Cursor button in the Customermates docs: Cursor starts the OAuth sign-in on first use, where you sign in to Customermates and approve the connection for one workspace. No key is stored in a file.
+Add the plugin from the Cursor Directory, or copy the `mcpServers` block of `mcp.json` into `~/.cursor/mcp.json` (global) or `<project>/.cursor/mcp.json` (per project). The server uses the same configuration as the Connect to Cursor button in the Customermates docs: Cursor starts the OAuth sign-in on first use, where you sign in to Customermates and approve the connection. It covers your whole account: the agent names the workspace on each call, and may leave it out when you have only one. No key is stored in a file.
 
 ## Use an API key instead
 
-Create a key under Settings, API keys in Customermates (it carries the permissions of the user who creates it), export it as `CUSTOMERMATES_API_KEY` before you start Cursor and use this block:
+Create a key under Settings, API keys in Customermates (it works in the workspace it was created in and carries the permissions of the user who creates it), export it as `CUSTOMERMATES_API_KEY` before you start Cursor and use this block:
 
 ```json
 {

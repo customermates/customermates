@@ -62,7 +62,6 @@ export class EventService extends UserAccessor {
   }
 
   private trace(event: DomainEvent, detail: string) {
-    // eslint-disable-next-line no-console
     if (env.NODE_ENV !== "production") console.log(`[event] ${event} ${detail}`);
   }
 }

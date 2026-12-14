@@ -48,7 +48,7 @@ One login (`AuthUser`) can belong to several isolated workspaces (`Company`). Ea
 
 - Every workspace has a unique `slug`. Browser URLs are `/w/<slug>/...` (locale prefix first, for example `/en/w/<slug>/records/<typeId>`). REST for a session is `/api/w/<slug>/v1/...`, which the proxy rewrites to `/api/v1/...`. The slug helpers are in `core/navigation/workspace-paths.ts`; reserved slugs and the 40-character limit are in `features/workspace/workspace-slug.ts`.
 - The proxy strips any incoming `x-cm-workspace` header and sets it from the URL, so the header is trusted. `ActiveWorkspaceService` (`features/workspace/active-workspace.service.ts`) resolves the membership for the slug. A slug the login does not belong to raises `WorkspaceChangedError`, which stale tabs show as a reload prompt.
-- API keys and OAuth (MCP) connections belong to exactly one workspace. The per-workspace MCP endpoint is `/api/v1/mcp/w/<workspaceId>`; `/api/v1/mcp` asks the user to choose a workspace on the consent screen.
+- An API key belongs to exactly one workspace. An OAuth (MCP) connection made through the per-workspace endpoint `/api/v1/mcp/w/<workspaceId>` is bound to that workspace; one made through `/api/v1/mcp` covers the whole account, and its tools name the workspace per call (`workspace` argument, optional when the login has exactly one usable workspace). Details: MCP connector consent in [Backend engineering](./backend.md).
 - A cloud login can create up to 20 workspaces (`CLOUD_WORKSPACE_CREATION_LIMIT`); only the first gets the trial. Billing, plan, credits, files and Knowledge Base are per workspace.
 
 ## Record model
