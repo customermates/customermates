@@ -12,12 +12,19 @@ import type {
 } from "./automation-rule.schema";
 import type { ResolvedSteps } from "./automation-step-references";
 import type { AgentRuntimeAvailabilitySource } from "./get-agent-runtime-availability.interactor";
+import type { AppMode } from "@/core/config/environment";
 
 import { Resource } from "@/generated/prisma";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
-import { fail, failAuthorization, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
+import {
+  fail,
+  failAuthorization,
+  failConflict,
+  failNotFound,
+  failUnavailable,
+} from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { AUTOMATION_DISABLED_REASON_BY_USER } from "./automation-disabled-reason";
@@ -35,6 +42,10 @@ import {
 } from "./automation-rule.schema";
 import { nextScheduleFireAt } from "./automation-schedule";
 import { needsAgentRuntimes, resolveStepReferences } from "./automation-step-references";
+
+function hostedAgentStepIndex(effects: readonly AutomationEffect[]): number {
+  return effects.findIndex((effect) => effect.kind === "agent" && effect.runtime === "mate");
+}
 
 function mergeFinalState(previous: StoredAutomationRule | null, update: UpsertAutomationRuleData) {
   return {
@@ -58,6 +69,7 @@ export class UpsertAutomationRuleInteractor extends AuthenticatedInteractor<
     private readonly runtimes: AgentRuntimeAvailabilitySource | null = null,
     private readonly agentJobs: AutomationAgentJobQueue | null = null,
     private readonly clock: () => Date = () => new Date(),
+    private readonly appMode: AppMode = "cloud",
   ) {
     super();
   }
@@ -75,6 +87,9 @@ export class UpsertAutomationRuleInteractor extends AuthenticatedInteractor<
     const model = await this.records.model();
     const modelIssue = automationModelIssues(state, model)[0] ?? automationConditionIssues(state, model)[0];
     if (modelIssue) return fail(CustomErrorCode.automationRuleInvalid, modelIssue.split("."));
+    const hostedStep = this.appMode === "self-hosted" ? hostedAgentStepIndex(state.effects) : -1;
+    if (hostedStep >= 0)
+      return failUnavailable(CustomErrorCode.routinesRequireCloud, ["effects", String(hostedStep), "runtime"]);
     const steps = await this.resolveSteps(state.effects);
     if (!steps.ok) return fail(steps.issue.code, steps.issue.path, { reason: steps.issue.reason });
 

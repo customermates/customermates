@@ -104,6 +104,10 @@ export function resolvePostalCodeDataUrl(value: string | undefined): string | nu
   return resolveOptionalHttpUrl("POSTAL_CODE_DATA_URL", normalized) ?? null;
 }
 
+export function resolveOperatorEmail(source: Environment): string {
+  return source.RESEND_OPERATOR_EMAIL?.trim() || source.RESEND_FROM_EMAIL?.trim() || "";
+}
+
 export function resolveAppMode(source: Environment): AppMode {
   const appMode = source.APP_MODE?.trim();
   if (!appMode) throw new Error("APP_MODE must be configured as self-hosted, cloud, or demo");

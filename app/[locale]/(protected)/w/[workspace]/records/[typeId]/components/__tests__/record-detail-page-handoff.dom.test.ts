@@ -105,7 +105,9 @@ function harness() {
       await Promise.resolve();
     });
   const queued = () => root.recordWorkspaceStore.peekDraftHandoff(page.record?.ref).queued;
-  return { root, userStore, page, initial, handOffFromDrawer, container, render, queued };
+  const editorValue = () => container.querySelector("output")?.textContent ?? null;
+  const heading = () => container.querySelector("h1")?.textContent ?? null;
+  return { root, userStore, page, initial, handOffFromDrawer, container, render, queued, editorValue, heading };
 }
 
 function Pending({ promise }: { promise: Promise<null> }) {
@@ -156,7 +158,7 @@ describe("record page draft handoff", () => {
     expect(h.queued()).not.toBeNull();
     await h.render(null);
     await h.render(createElement(RecordDetailPage, { initial: h.page }));
-    expect(h.container.textContent).toBe("Drawer draft");
+    expect(h.editorValue()).toBe("Drawer draft");
     expect(h.queued()).toBeNull();
   });
 
@@ -165,18 +167,19 @@ describe("record page draft handoff", () => {
     h.handOffFromDrawer("Drawer draft");
     const page = createElement(RecordDetailPage, { initial: h.page });
     await h.render(strict ? createElement(StrictMode, null, page) : page);
-    expect(h.container.textContent).toBe("Drawer draft");
+    expect(h.editorValue()).toBe("Drawer draft");
+    expect(h.heading()).toBe("Saved name");
     expect(h.queued()).toBeNull();
     await h.render(null);
     await h.render(createElement(RecordDetailPage, { initial: h.page }));
-    expect(h.container.textContent).toBe("Saved name");
+    expect(h.editorValue()).toBe("Saved name");
   });
 
   it("does not restore a draft queued for another record", async () => {
     const h = harness();
     h.handOffFromDrawer("Other draft", h.initial("10000000-0000-4000-8000-000000000003"));
     await h.render(createElement(RecordDetailPage, { initial: h.page }));
-    expect(h.container.textContent).toBe("Saved name");
+    expect(h.editorValue()).toBe("Saved name");
   });
 
   it("restores a replacement draft queued while the first mount was suspended", async () => {
@@ -196,7 +199,7 @@ describe("record page draft handoff", () => {
       gate.resolve(null);
       await gate.promise;
     });
-    expect(h.container.textContent).toBe("Replacement draft");
+    expect(h.editorValue()).toBe("Replacement draft");
     expect(h.queued()).toBeNull();
   });
 
@@ -207,7 +210,7 @@ describe("record page draft handoff", () => {
       h.userStore.user = { id: "next-actor", companyId };
     });
     await h.render(createElement(RecordDetailPage, { initial: h.page }));
-    expect(h.container.textContent).toBe("Saved name");
+    expect(h.editorValue()).toBe("Saved name");
   });
 
   it("applies a newer server result once and keeps an unsaved draft against it", async () => {
@@ -222,11 +225,11 @@ describe("record page draft handoff", () => {
       record: { ...record(h.page.record?.ref.recordId ?? "", name), version },
     });
     await h.render(createElement(RecordDetailPage, { initial: latest(2, "Server name") }));
-    expect(h.container.textContent).toBe("Server name");
+    expect(h.editorValue()).toBe("Server name");
     expect(store?.record?.version).toBe(2);
     act(() => store?.onChange(`values.${nameId}`, "Page draft"));
     await h.render(createElement(RecordDetailPage, { initial: latest(3, "Newer name") }));
-    expect(h.container.textContent).toBe("Page draft");
+    expect(h.editorValue()).toBe("Page draft");
     expect(store?.record?.version).toBe(2);
     expect(store?.staleChange).toBe(true);
   });

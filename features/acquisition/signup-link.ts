@@ -1,2 +1,3 @@
 export const SIGNUP_PATH = "/auth/signup";
 export const SIGNUP_TEMPLATE_QUERY_PARAM = "template";
+export const SIGNUP_FROM_QUERY_PARAM = "from";

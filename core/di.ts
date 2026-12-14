@@ -3243,6 +3243,8 @@ export const getUpsertAutomationRuleInteractor = () =>
     getAutomationPlanLimits(),
     getAgentRuntimeAvailabilitySource(),
     getAgentJobRepo(),
+    () => new Date(),
+    env.APP_MODE,
   );
 export const getSetAutomationRuleEnabledInteractor = () =>
   new SetAutomationRuleEnabledInteractor(getAutomationRuleRepo(), getAutomationPlanLimits(), getAgentJobRepo());

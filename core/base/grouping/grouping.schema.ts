@@ -78,7 +78,7 @@ export type DataViewGroup = {
 };
 
 export type GroupingResult = {
-  timeZone?: "UTC";
+  timeZone?: string;
   grouping: Grouping;
   kind: GroupingKind;
   supportsDragWriteBack: boolean;

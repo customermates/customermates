@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
@@ -45,14 +45,14 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
   return (
     <ShellHeader actions={override ?? actions} navigationDisabled={navigationDisabled}>
       <Breadcrumb aria-label={t("Common.ariaLabels.breadcrumb")} className="min-w-0">
-        <BreadcrumbList className="flex-nowrap">
+        <BreadcrumbList className="flex-nowrap sm:gap-2">
           {crumbs.map((c, i) => {
             const isLeaf = i === crumbs.length - 1;
             return (
-              <span key={i} className={cn("flex items-center gap-1.5 shrink-0", isLeaf && "min-w-0 shrink")}>
+              <Fragment key={i}>
                 {i > 0 && <BreadcrumbSeparator className="shrink-0" />}
 
-                <BreadcrumbItem className={cn(isLeaf ? "min-w-0" : "shrink-0")}>
+                <BreadcrumbItem className={cn(isLeaf ? "min-w-0 shrink" : "shrink-0")}>
                   {c.href && !isLeaf ? (
                     <BreadcrumbLink asChild>
                       <IntlLink href={c.href}>{c.label}</IntlLink>
@@ -83,7 +83,7 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
                     </BreadcrumbPage>
                   )}
                 </BreadcrumbItem>
-              </span>
+              </Fragment>
             );
           })}
         </BreadcrumbList>

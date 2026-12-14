@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
 import { anonymous } from "./view-sharing-helpers";
+import { e2eAppMode } from "./workspace-switching";
 
 const THEMES = ["light", "dark"] as const;
 
@@ -36,6 +37,8 @@ async function expectPosterOnly(film: Awaited<ReturnType<typeof openHomepage>>, 
 }
 
 test.describe("homepage film", () => {
+  test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
+
   for (const theme of THEMES) {
     test(`shows the ${theme} poster with a play button until playback starts, then the film with native controls`, async ({
       browser,
@@ -133,6 +136,8 @@ test.describe("homepage film", () => {
 });
 
 test.describe("public navbar", () => {
+  test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
+
   test("shows its desktop actions only on pages that offer them", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {

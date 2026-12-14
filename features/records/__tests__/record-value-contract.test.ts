@@ -66,7 +66,7 @@ describe("typed record value boundary", () => {
     { kind: "text", value: "A", companyId: "other" },
     { kind: "file", value: ["not-a-file-id"] },
     { kind: "address", value: "Hauptstraße 5, Mannheim" },
-    { kind: "address", value: { city: "Mannheim", countryCode: "DE" } },
+    { kind: "address", value: { city: "Mannheim", countryCode: "DEU" } },
     { kind: "address", candidateToken: "candidate" },
   ])("rejects mismatched, lossy or cross-kind inputs: %j", (value) => {
     expect(RecordScalarSchema.safeParse(value).success).toBe(false);

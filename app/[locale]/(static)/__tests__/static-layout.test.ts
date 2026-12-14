@@ -18,6 +18,7 @@ vi.mock("next-intl/server", () => ({ setRequestLocale: state.setRequestLocale })
 vi.mock("@/components/acquisition/lemon-squeezy-affiliate-script", () => ({
   LemonSqueezyAffiliateScript: () => jsx("template", { "data-lemon-squeezy-affiliate": "" }),
 }));
+vi.mock("@/components/acquisition/campaign-link-carrier", () => ({ CampaignLinkCarrier: () => null }));
 vi.mock("@/app/components/navigation/marketing-shell", () => ({
   MarketingShell: ({ children, githubStars }: { children: ReactNode; githubStars?: number | null }) =>
     jsx("div", { children, "data-github-stars": String(githubStars) }),

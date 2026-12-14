@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { DashboardPageView } from "./components/dashboard-page-view";
 
 import { PageContainer } from "@/components/shared/page-container";
@@ -19,9 +21,10 @@ export default async function DashboardPage({ searchParams }: Props) {
     unwrapPage(getGetWidgetsInteractor().invoke({ viewId: params.viewId })),
     unwrapPage(getDiscoverRecordTypesInteractor().invoke({ includeEmbedded: true, page: 1, pageSize: 25 })),
   ]);
+  const t = await getTranslations();
 
   return (
-    <PageContainer padded={false}>
+    <PageContainer heading={t("NavigationBar.dashboard")} padded={false}>
       <DashboardPageView dashboard={dashboard} recordTypes={recordTypes} />
     </PageContainer>
   );

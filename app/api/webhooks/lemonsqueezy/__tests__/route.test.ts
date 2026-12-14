@@ -6,7 +6,12 @@ import { createHmac } from "node:crypto";
 const WEBHOOK_SECRET = "test-webhook-secret";
 const SIGNATURE = "a".repeat(64);
 
-vi.mock("@/env", () => ({ env: { LEMONSQUEEZY_WEBHOOK_SECRET: WEBHOOK_SECRET } }));
+const mockEnv = vi.hoisted(() => ({
+  APP_MODE: "cloud" as "cloud" | "demo" | "self-hosted",
+  LEMONSQUEEZY_WEBHOOK_SECRET: "test-webhook-secret" as string | undefined,
+}));
+
+vi.mock("@/env", () => ({ env: mockEnv }));
 
 const mockProcess = vi.fn().mockResolvedValue("applied");
 
@@ -34,9 +39,47 @@ function makeRequest(payload: unknown): NextRequest {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mockEnv.APP_MODE = "cloud";
+  mockEnv.LEMONSQUEEZY_WEBHOOK_SECRET = WEBHOOK_SECRET;
 });
 
 describe("LemonSqueezy webhook route", () => {
+  it.each(["self-hosted", "demo"] as const)("answers 404 on %s without reading the body", async (mode) => {
+    mockEnv.APP_MODE = mode;
+    const text = vi.fn(() => Promise.resolve("{}"));
+    const request = { headers: { get: () => SIGNATURE }, text } as unknown as NextRequest;
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(404);
+    expect(text).not.toHaveBeenCalled();
+    expect(mockProcess).not.toHaveBeenCalled();
+  });
+
+  it("answers 404 without reading the body when no webhook secret is configured", async () => {
+    mockEnv.LEMONSQUEEZY_WEBHOOK_SECRET = undefined;
+    const text = vi.fn(() => Promise.resolve("{}"));
+    const request = { headers: { get: () => SIGNATURE }, text } as unknown as NextRequest;
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(404);
+    expect(text).not.toHaveBeenCalled();
+  });
+
+  it("answers 400 for a correctly signed body that is not JSON", async () => {
+    const body = "{not json";
+    const request = {
+      headers: { get: (key: string) => (key === "x-signature" ? sign(body) : null) },
+      text: () => Promise.resolve(body),
+    } as unknown as NextRequest;
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(400);
+    expect(mockProcess).not.toHaveBeenCalled();
+  });
+
   it("rejects a request without a signature header", async () => {
     const request = { headers: { get: () => null }, text: () => Promise.resolve("{}") } as unknown as NextRequest;
 

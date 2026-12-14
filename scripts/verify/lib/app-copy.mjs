@@ -100,24 +100,91 @@ export function writeEnvFile(directory, mode, { databaseUrl, secret }) {
   writeFileSync(resolve(directory, ".env"), envFile(mode, values), { mode: 0o600 });
 }
 
+const LOCK_OWNER_FILE = "owner.json";
+const OWNERLESS_LOCK_STALE_MS = 45 * 60 * 1000;
+
+/** The kernel's start time of a process (field 22 of /proc/<pid>/stat), or null where /proc is not available. */
+export function processStartTime(pid) {
+  try {
+    const stat = readFileSync(`/proc/${pid}/stat`, "utf8");
+    return stat.slice(stat.lastIndexOf(")") + 2).split(" ")[19] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether the process that took a lock still runs; a reused process id with another start time does not count. */
+export function processIsRunning(pid, startTime) {
+  try {
+    process.kill(pid, 0);
+  } catch (error) {
+    if (error?.code === "ESRCH") return false;
+  }
+  if (startTime === null || startTime === undefined) return true;
+  const current = processStartTime(pid);
+  return current === null || current === startTime;
+}
+
+function readLockOwner(lock) {
+  try {
+    const owner = JSON.parse(readFileSync(resolve(lock, LOCK_OWNER_FILE), "utf8"));
+    return Number.isInteger(owner?.pid) ? { pid: owner.pid, startTime: owner.startTime ?? null } : null;
+  } catch {
+    return null;
+  }
+}
+
+function createLock(lock, owner) {
+  try {
+    mkdirSync(lock);
+  } catch {
+    return false;
+  }
+  writeFileSync(resolve(lock, LOCK_OWNER_FILE), JSON.stringify(owner));
+  return true;
+}
+
+/**
+ * One attempt to take a mkdir lock. The lock records its owner's process id and start time, so a lock left behind by a
+ * run that was killed (for example at the memory limit) is taken over at once. A lock without an owner record (written
+ * by an older script, or created a moment ago) only counts as stale after 45 minutes.
+ */
+export function tryAcquireLock(
+  lock,
+  {
+    pid = process.pid,
+    startTime = processStartTime(process.pid),
+    now = Date.now(),
+    isRunning = processIsRunning,
+  } = {},
+) {
+  if (createLock(lock, { pid, startTime })) return true;
+  const owner = readLockOwner(lock);
+  let stale;
+  if (owner) {
+    stale = !isRunning(owner.pid, owner.startTime);
+  } else {
+    try {
+      stale = now - statSync(lock).mtimeMs > OWNERLESS_LOCK_STALE_MS;
+    } catch {
+      return false;
+    }
+  }
+  if (!stale) return false;
+  const current = readLockOwner(lock);
+  if (owner && (current?.pid !== owner.pid || current?.startTime !== owner.startTime)) return false;
+  rmSync(lock, { recursive: true, force: true });
+  return createLock(lock, { pid, startTime });
+}
+
 /**
  * Serialises preparation of one copy across runs (several agents may verify the same worktree at once): an atomic
- * mkdir lock next to the copy, considered stale after 45 minutes.
+ * mkdir lock next to the copy that a waiting run takes over as soon as its owner process is gone.
  */
 export async function withCopyLock(mode, digest, task) {
   const lock = `${appDirectory(mode, digest)}.lock`;
   mkdirSync(resolve(lock, ".."), { recursive: true });
-  for (;;) {
-    try {
-      mkdirSync(lock);
-      break;
-    } catch {
-      try {
-        if (Date.now() - statSync(lock).mtimeMs > 45 * 60 * 1000) rmSync(lock, { recursive: true, force: true });
-      } catch {}
-      await new Promise((resolveDelay) => setTimeout(resolveDelay, 2000));
-    }
-  }
+  while (!tryAcquireLock(lock)) await new Promise((resolveDelay) => setTimeout(resolveDelay, 2000));
   try {
     return await task();
   } finally {

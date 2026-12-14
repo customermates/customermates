@@ -65,7 +65,8 @@ export class ApplyRecordConfigurationInteractor extends AuthenticatedInteractor<
         if ((await this.records.getState())?.activeOperationId) return failConflict(CustomErrorCode.recordWritePaused);
         const current = await this.records.getModel();
         const prepared = await this.configurations.prepare(input, current, policy);
-        if (!prepared.preview.valid) return invalidConfigurationFailure(prepared.preview.issues);
+        if (!prepared.preview.valid)
+          return invalidConfigurationFailure(prepared.preview.issues, prepared.model, input.operations);
         let data: RecordOperationResult;
         if (background || prepared.preview.execution === "background") {
           const operationId = randomUUID();

@@ -41,7 +41,12 @@ export function staticFileHref(href: string): string | null {
   return STATIC_FILE_PATHNAME.test(target.pathname) ? `${target.pathname}${target.search}${target.hash}` : null;
 }
 
+export function samePageAnchorHref(href: string): string | null {
+  return href.startsWith("#") ? href : null;
+}
+
 export function localizedContentHref(href: string, locale: unknown): string | null {
+  if (samePageAnchorHref(href)) return null;
   const base = "https://internal.invalid";
   const target = new URL(href, base);
   if (target.origin !== base || !isMarketingPathname(target.pathname)) return null;
@@ -127,7 +132,8 @@ export function AppLink(props: Props) {
   const fileHref = typeof internalProps.href === "string" ? staticFileHref(internalProps.href) : null;
   const hardNavigationHref =
     typeof internalProps.href === "string"
-      ? (fileHref ??
+      ? (samePageAnchorHref(internalProps.href) ??
+        fileHref ??
         contentHrefForLocale(internalProps.href, locale) ??
         protectedHrefFromContent(internalProps.href, pathname))
       : null;

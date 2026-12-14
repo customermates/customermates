@@ -217,7 +217,8 @@ function Sidebar({
   }
 
   return (
-    <div
+    <aside
+      aria-label={t("Common.sidebar.title")}
       className="group peer hidden text-sidebar-foreground md:block"
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-side={side}
@@ -259,7 +260,7 @@ function Sidebar({
           {children}
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
 

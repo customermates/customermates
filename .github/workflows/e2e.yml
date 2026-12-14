@@ -1,7 +1,7 @@
 name: E2E
 
 # Called by Tests, so the required `ci` gate also waits for browsers and rendered pages. Isolated marketing changes
-# build self-hosted once and crawl its public pages; shared application changes retain the complete browser matrix.
+# build Cloud once and crawl its public pages; shared application changes retain the complete browser matrix.
 # Each mode is built once and shared by its browser shards and the page crawler.
 # Only failures missing from tests/e2e/known-failures.json fail the `e2e` check; tests that pass on the retry are listed
 # as flaky.

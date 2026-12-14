@@ -6,7 +6,7 @@ export const WORKSPACE_TOOL_GUIDANCE: Record<string, string> = {
   get_workspace_setup_status:
     "Read it after create_workspace started a setup, at most about once a minute; planning and building take a few minutes, and the server moves a setup started by create_workspace from planned to building on its own, so reading only reports progress and nothing waits for it. When status is completed, summarize what Mate built from the phases; when it is failed or the plan has an error, tell the user and offer to build it with the setup-from-template prompt or in the app.",
   get_workspace_context:
-    "Discover accessible record types with discover_record_types and read their current fields and permissions with get_record_model. Match roleId values from list_users against roles. Use a connected account's id as connectedAccountId for send_email and send_chat_message, check its status before sending, and pass only a linkedinProduct listed in that account's linkedinProducts.",
+    "Discover accessible record types with discover_record_types and read their current fields and permissions with get_record_model. Match roleId values from list_users against roles.",
   list_users:
     "Use items[].id as userId for manage_team update_member and as assignedUserIds in record tools; match roleId against get_workspace_context roles[].id for the role name and permissions.",
   manage_data_views:

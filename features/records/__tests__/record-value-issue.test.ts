@@ -75,6 +75,25 @@ describe("record value validation", () => {
     });
   });
 
+  it.each([["2026-11-30T23:30:00-08:00"], ["2026-11-30T23:30:00Z"], ["2026-11-30T00:00:00+02:00"]])(
+    "refuses the timestamp %s for a date-only field instead of storing another day",
+    (value) => {
+      const path = ["mutation", "fields", 0, "value"];
+      expect(unwound(() => normalizeRecordScalar({ kind: "date", value }, field("date"), path))).toMatchObject({
+        code: CustomErrorCode.recordDateInvalid,
+        path,
+      });
+    },
+  );
+
+  it.each([
+    ["2026-11-30", "2026-11-30"],
+    ["2026-11-30T00:00:00Z", "2026-11-30"],
+    ["2026-11-30T00:00:00.000Z", "2026-11-30"],
+  ])("stores %s in a date-only field as the calendar day %s", (value, day) => {
+    expect(normalizeRecordScalar({ kind: "date", value }, field("date"))).toEqual({ kind: "date", value: day });
+  });
+
   it("maps mutation failures to the fields that were sent", () => {
     const errors = recordFieldErrors(
       {

@@ -4,6 +4,7 @@ import type { Browser, BrowserContext, Cookie, Page } from "@playwright/test";
 import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
+import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import { collectPageErrors, expect, test } from "./fixtures";
 import { changeProviderSubscription, deliverSubscriptionWebhook, startProviderSubscription } from "./lemonsqueezy";
 import { localE2eEnvironment } from "./local-environment";
@@ -14,6 +15,7 @@ test.skip(e2eAppMode() !== "cloud", "Ad click attribution exists in the managed 
 
 const COOKIE = "cm_ad_attribution";
 const LANDING = "/en/about";
+const MARKETING_LANDING = "/de/features/simple-crm";
 const SIGNUP_CAMPAIGN = {
   source: "google",
   medium: "cpc",
@@ -64,13 +66,17 @@ async function land(visitor: Visitor, search: string) {
 }
 
 async function signUp(database: Client, visitor: Visitor, workspaceName: string) {
-  const { baseUrl } = localE2eEnvironment();
-  const secret = process.env.BETTER_AUTH_SECRET;
-  if (!secret) throw new Error("A local authentication secret is required");
   await database.query(
     'INSERT INTO "AuthUser" (id,"companyId",email,name,"emailVerified","signupCampaign","updatedAt") VALUES ($1,NULL,$2,\'Ada Visitor\',true,$3,NOW())',
     [visitor.authUserId, visitor.email, JSON.stringify(SIGNUP_CAMPAIGN)],
   );
+  return createWorkspace(database, visitor, workspaceName);
+}
+
+async function createWorkspace(database: Client, visitor: Visitor, workspaceName: string) {
+  const { baseUrl } = localE2eEnvironment();
+  const secret = process.env.BETTER_AUTH_SECRET;
+  if (!secret) throw new Error("A local authentication secret is required");
   const token = randomBytes(32).toString("hex");
   await database.query(
     'INSERT INTO "AuthSession" (id,token,"userId","expiresAt","createdAt","updatedAt") VALUES ($1,$2,$3,NOW()+interval \'1 hour\',NOW(),NOW())',
@@ -253,6 +259,95 @@ test("a consented Google click reaches the signup and the first payment once, an
       const mine = csv.filter((line) => line.startsWith(`${gclid},`));
       expect(mine.map((line) => line.split(",")[1]).sort()).toEqual(["Customermates paid", "Customermates signup"]);
       for (const line of mine) expect(line).toMatch(/,[0-9a-f]{32},Granted,Denied$/);
+    });
+    expect(errors).toEqual([]);
+  } finally {
+    await closeVisitor(database, visitor, companyId);
+  }
+});
+
+test("a consented click on a marketing page keeps its campaign and landing page through a client-side move to the signup", async ({
+  browser,
+  database,
+}) => {
+  test.setTimeout(240_000);
+  const gclid = `Cj0KNAV_${randomUUID().replaceAll("-", "")}`;
+  const utm: [string, string][] = Object.entries(SIGNUP_CAMPAIGN).map(([key, value]) => [`utm_${key}`, value]);
+  const password = "Ad-Visitor-Passw0rd!26";
+  const visitor = await openVisitor(browser);
+  await visitor.page.setViewportSize({ width: 1440, height: 900 });
+  const errors = collectPageErrors(visitor.page);
+  let companyId: string | null = null;
+  try {
+    await test.step("the marketing page asks for consent and keeps the utm values after Allow", async () => {
+      await visitor.page.goto(`${MARKETING_LANDING}?${new URLSearchParams([...utm, ["gclid", gclid]]).toString()}`);
+      const card = visitor.page.getByTestId("ad-attribution-consent-card");
+      await expect(card).toBeVisible();
+      await clickHydrated(
+        card.getByRole("button", { name: germanMessages.AcquisitionConsent.allowAttribution, exact: true }),
+      );
+      await expect(card).not.toBeVisible();
+      await expect
+        .poll(async () => {
+          const cookie = await attributionCookie(visitor.context);
+          return cookie ? verifiedCookiePayload(cookie).clicks : null;
+        })
+        .toEqual([expect.objectContaining({ provider: "google_ads", kind: "gclid", value: gclid })]);
+      const url = new URL(visitor.page.url());
+      for (const [key, value] of utm) expect(url.searchParams.get(key)).toBe(value);
+    });
+
+    await test.step("the trial link in the navigation opens the signup client-side with campaign and landing page", async () => {
+      const documentLoads: string[] = [];
+      visitor.page.on("request", (request) => {
+        if (request.isNavigationRequest() && request.frame() === visitor.page.mainFrame())
+          documentLoads.push(request.url());
+      });
+      const trial = visitor.page.locator("[data-public-scrollport] > header [data-public-nav-trial]");
+      await expectHydrated(trial);
+      await clickHydrated(trial);
+      await expect(visitor.page).toHaveURL(/\/de\/auth\/signup\?/);
+      const url = new URL(visitor.page.url());
+      for (const [key, value] of utm) expect(url.searchParams.get(key)).toBe(value);
+      expect(url.searchParams.get("from")).toBe(MARKETING_LANDING);
+      expect(documentLoads).toEqual([]);
+    });
+
+    await test.step("the email signup stores the campaign and the landing page on the account", async () => {
+      await expectHydrated(visitor.page.locator("#email"));
+      await visitor.page.locator("#email").fill(visitor.email);
+      await visitor.page.locator("#confirmEmail").fill(visitor.email);
+      await visitor.page.locator("#password").fill(password);
+      await visitor.page.locator("#confirmPassword").fill(password);
+      await clickHydrated(
+        visitor.page.getByRole("button", { name: germanMessages.SignUpForm.signUpCta, exact: true }),
+      );
+      await expect
+        .poll(async () => {
+          const { rows } = await database.query<{ signupCampaign: string | null; signupLastPage: string | null }>(
+            'SELECT "signupCampaign","signupLastPage" FROM "AuthUser" WHERE email=$1',
+            [visitor.email],
+          );
+          return rows[0] ?? null;
+        })
+        .toEqual({ signupCampaign: JSON.stringify(SIGNUP_CAMPAIGN), signupLastPage: MARKETING_LANDING });
+      const { rows } = await database.query<{ id: string }>('SELECT id FROM "AuthUser" WHERE email=$1', [
+        visitor.email,
+      ]);
+      visitor.authUserId = rows[0].id;
+      await database.query('UPDATE "AuthUser" SET "emailVerified"=true WHERE id=$1', [visitor.authUserId]);
+    });
+
+    await test.step("the new workspace stores the campaign, the landing page and the attribution row", async () => {
+      companyId = await createWorkspace(database, visitor, `Ad Navigation ${randomUUID().slice(0, 8)}`);
+      const { rows } = await database.query<{ signupLastPage: string | null }>(
+        'SELECT "signupLastPage" FROM "Company" WHERE id=$1',
+        [companyId],
+      );
+      expect(rows).toEqual([{ signupLastPage: MARKETING_LANDING }]);
+      await expect.poll(() => attributionRows(database, companyId as string)).toEqual([
+        { provider: "google_ads", identifierKind: "gclid", identifierValue: gclid },
+      ]);
     });
     expect(errors).toEqual([]);
   } finally {

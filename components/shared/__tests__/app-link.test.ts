@@ -107,6 +107,18 @@ describe("contentHrefForLocale", () => {
     expect(clientNavigation).toContain('data-intl-link="true"');
     expect(clientNavigation).toContain('data-href="/docs"');
   });
+
+  it.each(CONTENT_LOCALES)("keeps a same-page anchor on the page in %s", (locale) => {
+    routeState.locale = locale;
+    routeState.pathname = "/docs/webhooks";
+
+    expect(contentHrefForLocale("#which-events-exist", locale)).toBeNull();
+    expect(fallbackLanguageOfContentHref("#which-events-exist", locale)).toBeNull();
+    const markup = renderToStaticMarkup(createElement(AppLink, { href: "#which-events-exist" }, "catalog"));
+    expect(markup).toContain('href="#which-events-exist"');
+    expect(markup).not.toContain("data-intl-link");
+    expect(markup).not.toContain(`/${locale}#`);
+  });
 });
 
 describe("protectedHrefFromContent", () => {

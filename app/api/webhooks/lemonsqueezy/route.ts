@@ -44,19 +44,30 @@ function parseCreatedAt(value: string | null | undefined): Date | null {
   return date && !Number.isNaN(date.getTime()) ? date : null;
 }
 
+function parsedJson(body: string): { value: unknown } | null {
+  try {
+    return { value: JSON.parse(body) };
+  } catch {
+    return null;
+  }
+}
+
 export async function POST(request: NextRequest) {
+  const secret = env.LEMONSQUEEZY_WEBHOOK_SECRET;
+  if (env.APP_MODE !== "cloud" || !secret) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
   const signature = request.headers.get("x-signature");
   if (!signature) return NextResponse.json({ error: "Missing signature" }, { status: 401 });
 
   const body = await request.text();
 
-  const secret = env.LEMONSQUEEZY_WEBHOOK_SECRET;
-  if (!secret) throw new Error("LEMONSQUEEZY_WEBHOOK_SECRET is not configured");
-
   if (!verifyHmacSha256Hex(secret, body, signature))
     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
 
-  const payload = EventSchema.parse(JSON.parse(body));
+  const json = parsedJson(body);
+  if (!json) return NextResponse.json({ error: "Malformed JSON" }, { status: 400 });
+
+  const payload = EventSchema.parse(json.value);
   const eventName = payload.meta.event_name;
   const customData = payload.meta.custom_data;
   const claim = customData?.company_id

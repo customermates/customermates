@@ -7,7 +7,7 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { streamOfBytes } from "@/core/storage/read-capped-stream";
-import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
+import { fail, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { UploadRecordFileContentSchema } from "./record-file.schema";
 
@@ -32,6 +32,10 @@ export class UploadRecordFileContentInteractor extends AuthenticatedInteractor<
     if (!file || file.status !== "pending" || file.uploadedById !== this.userId) {
       await stream.cancel().catch(() => undefined);
       return failNotFound(CustomErrorCode.recordFileNotFound, ["fileId"]);
+    }
+    if (file.sha256 !== null) {
+      await stream.cancel().catch(() => undefined);
+      return failConflict(CustomErrorCode.recordFileAlreadyUploaded, ["fileId"]);
     }
     if (file.storageDriver !== "database" && file.size > OBJECT_STORAGE_CONTENT_MAX_BYTES) {
       await stream.cancel().catch(() => undefined);

@@ -9,8 +9,10 @@ const mockEnv = vi.hoisted(() => ({
 }));
 const resendSend = vi.hoisted(() => vi.fn());
 const resendConstructor = vi.hoisted(() => vi.fn());
+const captureException = vi.hoisted(() => vi.fn());
 
 vi.mock("@/env", () => ({ env: mockEnv }));
+vi.mock("@/core/observability/server", () => ({ captureException }));
 vi.mock("resend", () => ({
   Resend: class {
     emails = { send: resendSend };
@@ -21,7 +23,7 @@ vi.mock("resend", () => ({
   },
 }));
 
-import { EMAIL_SEND_TIMEOUT_MS, EmailService } from "../email.service";
+import { EMAIL_SEND_TIMEOUT_MS, EmailService, SENDER_NOT_CONFIGURED_MESSAGE } from "../email.service";
 
 const email: Parameters<EmailService["send"]>[0] = {
   to: "recipient@example.com",
@@ -35,6 +37,51 @@ describe("EmailService", () => {
     vi.useRealTimers();
     mockEnv.NODE_ENV = "production";
     mockEnv.RESEND_API_KEY = "test-key";
+    mockEnv.RESEND_OPERATOR_EMAIL = "mail@customermates.com";
+  });
+
+  it("logs the kind and the recipient domain, never the subject, when a mail whose subject carries a code is rejected", async () => {
+    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
+    resendSend.mockResolvedValue({ data: null, error: { name: "validation_error", message: "Invalid sender" } });
+
+    const sent = await new EmailService().send({
+      ...email,
+      subject: "402179 is your Customermates confirmation code",
+      kind: "verification-code",
+      subjectCarriesCode: true,
+    });
+
+    expect(sent).toBe(false);
+    expect(consoleLog).toHaveBeenCalledExactlyOnceWith("[EmailService] Email not sent", {
+      kind: "verification-code",
+      recipientDomain: "example.com",
+      reason: "validation_error: Invalid sender",
+    });
+    expect(captureException).toHaveBeenCalledExactlyOnceWith(expect.any(Error), {
+      extra: { kind: "verification-code", recipientDomain: "example.com" },
+    });
+    expect(JSON.stringify([consoleLog.mock.calls, captureException.mock.calls])).not.toContain("402179");
+    consoleLog.mockRestore();
+  });
+
+  it("does not call the provider without a sender address, reports the missing variable once and fails the send", async () => {
+    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
+    mockEnv.RESEND_OPERATOR_EMAIL = "";
+
+    await expect(new EmailService().send(email)).resolves.toBe(false);
+    await expect(new EmailService().send(email)).resolves.toBe(false);
+
+    expect(resendSend).not.toHaveBeenCalled();
+    expect(SENDER_NOT_CONFIGURED_MESSAGE).toContain("RESEND_OPERATOR_EMAIL");
+    expect(captureException).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ message: SENDER_NOT_CONFIGURED_MESSAGE }),
+    );
+    expect(consoleLog).toHaveBeenCalledWith("[EmailService] Email not sent", {
+      subject: "Legal update",
+      recipientDomain: "example.com",
+      reason: SENDER_NOT_CONFIGURED_MESSAGE,
+    });
+    consoleLog.mockRestore();
   });
 
   it("returns true when the provider accepts the email without exposing provider metadata", async () => {

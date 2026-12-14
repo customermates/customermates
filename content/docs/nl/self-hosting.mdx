@@ -34,6 +34,8 @@ De app verbergt wat niet van toepassing is: de zijbalk toont geen Inbox of Routi
 
 Al het andere werkt zoals in de cloud: lijsten en weergaven, Excel-import en -export, Datamodel, dashboardwidgets, leden en rollen, het Activiteitenlog, REST, webhooks en MCP.
 
+Een zelf gehoste instantie blijft buiten zoekmachines: haar `robots.txt` blokkeert elk pad, ze levert geen sitemap, elke pagina is gemarkeerd met `noindex` en haar startadres opent de aanmeldpagina, terwijl de pagina's van de website en de documentatie op hun eigen adres bereikbaar blijven.
+
 ## Hoe installeer ik Customermates en host ik het zelf met Docker Compose? [#how-do-i-install-customermates-with-docker-compose]
 
 Je hebt Docker met Docker Compose v2 nodig; de image is gebouwd voor `linux/amd64` en `linux/arm64`. Een domeinnaam is alleen nodig voor HTTPS.
@@ -88,7 +90,7 @@ Customermates bouwt deze adressen op uit `BASE_URL`:
 - redirects bij het inloggen, de links in uitnodigingen en andere e-mails, en het MCP-OAuth-adres;
 - op een documentatiepagina het MCP-adres in de installatiefragmenten en achter **MCP-configuratie kopiëren**, **MCP-opdracht kopiëren**, **Verbinden met Cursor** en **Verbinden met VS Code**, en het paginaadres dat **Openen in ChatGPT** en **Openen in Claude** doorgeven;
 - in de REST API-referentie de **Server URL**, de codevoorbeelden en het adres dat **Send** aanroept;
-- de links in `llms.txt` en `llms-full.txt` (ruwe markdownpagina's), de adressen in `sitemap.xml` en `robots.txt`, en de canonieke links van de openbare pagina's;
+- de links in `llms.txt` en `llms-full.txt` (ruwe markdownpagina's) en de canonieke links van de openbare pagina's; een zelf gehoste instantie levert geen `sitemap.xml`, en haar `robots.txt` blokkeert elk pad zonder een adres te noemen;
 - de `url` die `search_docs`, `get_docs_page`, `search` en `fetch` teruggeven, waarvan agents de origin voor een app-route zetten om een volledige link te bouwen.
 
 Een verzoek dat onder een andere hostnaam, een ander IP-adres of een andere poort binnenkomt, krijgt nog steeds adressen die naar `BASE_URL` wijzen: na het inloggen kunnen gebruikers op het verkeerde adres terechtkomen, en **Send** in de REST API-referentie mislukt, omdat de browser niet toestaat dat een pagina die onder een ander adres is geopend de API op `BASE_URL` aanroept.
@@ -195,6 +197,14 @@ De tag `latest` wordt vanuit de hoofdtak opnieuw gebouwd zodra hij verandert, du
 Om te bepalen wanneer updates plaatsvinden, pin je de image in `docker-compose.yml` op een buildtag in plaats van op `latest`. Elke image is ook getagd met `sha-` gevolgd door de korte commit-id, bijvoorbeeld `ghcr.io/customermates/customermates:sha-<commit>`.
 
 **Updaten vanaf een release van vóór 14 oktober 2026:** de release die lijsten, velden en berekeningen configureerbaar maakte, zet de CRM-gegevens van elke werkruimte om wanneer de nieuwe image voor het eerst start. Records, waarden, koppelingen, toegewezen personen, Kennisbank-pagina's, leden, rollen en API-sleutels blijven behouden. Elke dashboardwidget, de opgeslagen weergaven en persoonlijke instellingen van de recordlijsten, de terminologie die voor de lijsten is gekozen en de auditlog worden verwijderd, zodat de geschiedenis opnieuw begint bij de update, en elke webhook wordt uitgezet totdat je hem weer aanzet met de recordgebeurtenissen die hij moet versturen. Maak vóór deze update de back-up en voer de alleen-lezen inventarisatie uit de [migratienotities](https://github.com/customermates/customermates/blob/main/prisma/migrations/20261010000000_dynamic_record_model/README.md#before-deploying) uit, bijvoorbeeld in `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'`, om de webhooks te tonen die hij uitzet. Als de omzetting gegevens weigert die ze niet kan omzetten, verandert ze niets, start de app niet en noemt het log de velden en het aantal waarden dat ze weigerde: herstel de back-up, start de vorige image, corrigeer die records en update opnieuw.
+
+**Een installatie updaten die vóór 18 juli 2026 is opgezet:** haar `docker-compose.yml` geeft de instellingen die de huidige image verwacht nog niet door. Download het huidige bestand met dezelfde opdracht als bij de installatie, hernoem `RESEND_FROM_EMAIL` in `.env` naar `RESEND_OPERATOR_EMAIL` en start met `--remove-orphans`, dat ook de container `webhook-worker` verwijdert die het huidige bestand niet meer bevat:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/docker-compose.yml -o docker-compose.yml
+docker compose pull
+docker compose up -d --remove-orphans
+```
 
 Vanuit een kloon van de repository voert `scripts/selfhost-update.sh` deze update voor je uit: het schrijft een back-up naar `backups/` en haalt daarna de images op en maakt de containers opnieuw aan. Ernaast maakt `scripts/selfhost-setup.sh` `.env` aan uit het sjabloon, controleert de vereiste waarden en start de instantie, maakt `scripts/selfhost-restart.sh` de appcontainer opnieuw aan zodat hij wijzigingen in `.env` oppikt, en verwijdert `scripts/selfhost-reset.sh` alle gegevens zoals `docker compose down -v` zodra je `RESET` typt.
 

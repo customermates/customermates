@@ -7,6 +7,8 @@ import { createZodError, type InteractorFailure, type InteractorFailureKind } fr
 type FailureValues = Record<string, string | number>;
 type FailurePath = Array<string | number>;
 
+const ICU_ARGUMENT = /\{\s*\w+\s*,\s*(?:plural|selectordinal|select|number|date|time)\s*[,}]/u;
+
 async function interactorFailure(
   kind: InteractorFailureKind | null,
   code: CustomErrorCode,
@@ -15,7 +17,8 @@ async function interactorFailure(
 ): Promise<InteractorFailure> {
   const t = await getTranslations("Common.errors");
   let message = t.raw(code) as string;
-  for (const [key, value] of Object.entries(values)) message = message.replaceAll(`{${key}}`, String(value));
+  if (ICU_ARGUMENT.test(message)) message = t(code, values);
+  else for (const [key, value] of Object.entries(values)) message = message.replaceAll(`{${key}}`, String(value));
 
   return { ok: false, error: createZodError(message, path, { ...values, error: code, ...(kind ? { kind } : {}) }) };
 }

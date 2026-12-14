@@ -149,10 +149,25 @@ function scalarParameter(value: RecordScalar): Prisma.Sql {
   }
 }
 
-function temporalFilter(filter: RecordQuery["filters"][number], start: Prisma.Sql, end = start): Prisma.Sql {
+type TemporalZone = { timeZone: string; calendarDate: boolean };
+
+const UTC_INSTANTS: TemporalZone = { timeZone: "UTC", calendarDate: false };
+
+function relativeCutoff(days: string, { timeZone, calendarDate }: TemporalZone): Prisma.Sql {
+  const zone = Prisma.sql`${timeZone}::text`;
+  const localMidnight = Prisma.sql`(date_trunc('day', transaction_timestamp() AT TIME ZONE ${zone}) - ${days}::integer * INTERVAL '1 day')`;
+  return calendarDate ? localMidnight : Prisma.sql`((${localMidnight} AT TIME ZONE ${zone}) AT TIME ZONE 'UTC')`;
+}
+
+function temporalFilter(
+  filter: RecordQuery["filters"][number],
+  start: Prisma.Sql,
+  end = start,
+  zone: TemporalZone = UTC_INSTANTS,
+): Prisma.Sql {
   if (filter.operator === "inLastDays" || filter.operator === "notInLastDays") {
     if (filter.value?.kind !== "decimal") throw new Error("Relative date filter requires a day count");
-    const cutoff = Prisma.sql`date_trunc('day', transaction_timestamp() AT TIME ZONE 'UTC') - ${filter.value.value}::integer * INTERVAL '1 day'`;
+    const cutoff = relativeCutoff(filter.value.value, zone);
     return filter.operator === "inLastDays" ? Prisma.sql`${end} >= ${cutoff}` : Prisma.sql`${end} < ${cutoff}`;
   }
   if (filter.operator === "between" || filter.operator === "overlaps") {
@@ -179,7 +194,12 @@ function temporalFilter(filter: RecordQuery["filters"][number], start: Prisma.Sq
   return Prisma.sql`${expression} ${Prisma.raw(operators[filter.operator as keyof typeof operators])} ${scalarParameter(filter.value)}`;
 }
 
-function systemFilter(companyId: string, filter: RecordQuery["filters"][number], record: Prisma.Sql): Prisma.Sql {
+function systemFilter(
+  companyId: string,
+  filter: RecordQuery["filters"][number],
+  record: Prisma.Sql,
+  timeZone = "UTC",
+): Prisma.Sql {
   const assigned = filter.fieldId === "system:assignedTo";
   const empty = filter.operator === "empty" || filter.operator === "notEmpty";
   if (assigned) {
@@ -199,7 +219,7 @@ function systemFilter(companyId: string, filter: RecordQuery["filters"][number],
   const expression =
     filter.fieldId === "system:createdAt" ? Prisma.sql`${record}."createdAt"` : Prisma.sql`${record}."updatedAt"`;
   if (empty) return filter.operator === "empty" ? Prisma.sql`FALSE` : Prisma.sql`TRUE`;
-  return temporalFilter(filter, expression);
+  return temporalFilter(filter, expression, expression, { timeZone, calendarDate: false });
 }
 
 export function compileRecordQuery(
@@ -322,7 +342,7 @@ export function compileRecordQuery(
   }
   for (const filter of query.filters) {
     if (RecordSystemColumnSchema.safeParse(filter.fieldId).success) {
-      conditions.push(systemFilter(companyId, filter, record));
+      conditions.push(systemFilter(companyId, filter, record, query.timeZone));
       continue;
     }
     const field = fields.get(filter.fieldId);
@@ -354,7 +374,10 @@ export function compileRecordQuery(
         Prisma.sql`(SELECT value.${Prisma.raw(`"${column}"`)} FROM "RecordValue" value WHERE value."companyId" = ${companyId} AND value."typeId" = ${query.typeId} AND value."recordId" = ${record}.id AND value."fieldId" = ${field.id} AND value.state = 'value')`;
       const range = field.valueType === "dateRange" || field.valueType === "dateTimeRange";
       conditions.push(
-        temporalFilter(filter, range ? endpoint("rangeStart") : expression, range ? endpoint("rangeEnd") : expression),
+        temporalFilter(filter, range ? endpoint("rangeStart") : expression, range ? endpoint("rangeEnd") : expression, {
+          timeZone: query.timeZone ?? "UTC",
+          calendarDate: field.valueType === "date" || field.valueType === "dateRange",
+        }),
       );
       continue;
     }
@@ -478,6 +501,7 @@ export function compileRecordQuery(
               filters: filter.filters,
               relationships: filter.relationships,
               search: filter.search,
+              timeZone: query.timeZone,
             }),
             model,
             access,

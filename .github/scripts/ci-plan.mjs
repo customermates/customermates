@@ -64,7 +64,7 @@ export function createPlan({ files = null, eventName, requestedTargets = "all", 
   const modes = [
     ...new Set([
       ...targets.map((target) => (target.startsWith("self-hosted") ? "self-hosted" : "cloud")),
-      ...(pages ? ["self-hosted"] : []),
+      ...(pages ? ["cloud"] : []),
     ]),
   ].sort();
   return {

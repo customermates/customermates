@@ -64,6 +64,7 @@ export function compileRecordGroups(
   let metadata = Prisma.sql`NULL::jsonb`;
   let restricted = Prisma.sql`FALSE`;
   let instant = Prisma.sql`NULL::timestamp`;
+  let calendarDate = false;
   let state = Prisma.sql`'value'::text`;
   if (source.kind === "field") {
     const field = source.field;
@@ -100,6 +101,7 @@ export function compileRecordGroups(
       instant = ["dateRange", "dateTimeRange"].includes(field.valueType)
         ? Prisma.sql`${value}."rangeStart"`
         : Prisma.sql`${value}."instantValue"`;
+      calendarDate = field.valueType === "date" || field.valueType === "dateRange";
     }
   } else if (source.kind === "system" && source.field !== "system:assignedTo")
     instant = source.field === "system:createdAt" ? Prisma.sql`${root}."createdAt"` : Prisma.sql`${root}."updatedAt"`;
@@ -183,10 +185,16 @@ export function compileRecordGroups(
   if (resolved.kind === "dateBucket") {
     const bucket = grouping.bucket ?? "month";
     const count = bucket === "month" ? 12 : 7;
+    const timeZone = Prisma.sql`${query.timeZone ?? "UTC"}::text`;
+    const now = Prisma.sql`(transaction_timestamp() AT TIME ZONE ${timeZone})`;
     const current =
       bucket === "week"
-        ? Prisma.sql`date_trunc('week', transaction_timestamp() AT TIME ZONE 'UTC' + INTERVAL '1 day') - INTERVAL '1 day'`
-        : Prisma.sql`date_trunc(${bucket}, transaction_timestamp() AT TIME ZONE 'UTC')`;
+        ? Prisma.sql`date_trunc('week', ${now} + INTERVAL '1 day') - INTERVAL '1 day'`
+        : Prisma.sql`date_trunc(${bucket}, ${now})`;
+    const startInstant = Prisma.sql`((start AT TIME ZONE ${timeZone}) AT TIME ZONE 'UTC')`;
+    const localInstant = calendarDate
+      ? instant
+      : Prisma.sql`((${instant} AT TIME ZONE 'UTC') AT TIME ZONE ${timeZone})`;
     const interval =
       bucket === "day"
         ? Prisma.sql`INTERVAL '1 day'`
@@ -202,9 +210,9 @@ export function compileRecordGroups(
       UNION ALL SELECT 'earlier', ${count + 1}, NULL, ${current} - ${count - 1} * ${interval}, 'earlier'
     ),`;
     dateSeeds = Prisma.sql`UNION ALL SELECT key, jsonb_strip_nulls(jsonb_build_object('labelKind', 'value', 'isNoValue', FALSE,
-      'bucketStart', to_char(start, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), 'bucketRole', role)), position FROM date_windows`;
-    key = Prisma.sql`(SELECT bucket.key FROM date_windows bucket WHERE (bucket.start IS NULL OR ${instant} >= bucket.start)
-      AND (bucket.finish IS NULL OR ${instant} < bucket.finish) AND ${instant} IS NOT NULL)`;
+      'bucketStart', to_char(${startInstant}, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), 'bucketRole', role)), position FROM date_windows`;
+    key = Prisma.sql`(SELECT bucket.key FROM date_windows bucket WHERE (bucket.start IS NULL OR ${localInstant} >= bucket.start)
+      AND (bucket.finish IS NULL OR ${localInstant} < bucket.finish) AND ${instant} IS NOT NULL)`;
   }
   const actualKey = Prisma.sql`CASE WHEN ${restricted} THEN ${RESTRICTED_GROUP_KEY}
     WHEN ${state} = 'error' THEN ${ERROR_GROUP_KEY} ELSE COALESCE(${key}, ${NO_VALUE_GROUP_KEY}) END`;

@@ -10,6 +10,7 @@ import {
   resolveAppMode,
   resolveAuthAllowedHosts,
   resolveBaseUrl,
+  resolveOperatorEmail,
   resolveOptionalBigInt,
   resolveRequestOrigin,
   resolveStrictBoolean,
@@ -39,6 +40,17 @@ describe("environment configuration", () => {
 
   it.each([undefined, "", " ", "production", "preview"])("rejects the %s application mode", (mode) => {
     expect(() => resolveAppMode({ APP_MODE: mode })).toThrow(/APP_MODE/);
+  });
+
+  it("reads the sender address from RESEND_OPERATOR_EMAIL and falls back to the former RESEND_FROM_EMAIL", () => {
+    expect(
+      resolveOperatorEmail({ RESEND_OPERATOR_EMAIL: "mail@example.com", RESEND_FROM_EMAIL: "old@example.com" }),
+    ).toBe("mail@example.com");
+    expect(resolveOperatorEmail({ RESEND_FROM_EMAIL: " old@example.com " })).toBe("old@example.com");
+    expect(resolveOperatorEmail({ RESEND_OPERATOR_EMAIL: " ", RESEND_FROM_EMAIL: "old@example.com" })).toBe(
+      "old@example.com",
+    );
+    expect(resolveOperatorEmail({})).toBe("");
   });
 
   it("normalizes configured public URLs to origins", () => {
@@ -379,6 +391,18 @@ describe("self-hosted configuration", () => {
       expect(compose, `${name} is offered by .env.selfhost.template`).toMatch(
         new RegExp(`\\$\\{${name}(?::-[^}]*)?\\}|^\\s+${name}:`, "mu"),
       );
+    }
+  });
+
+  // The Postgres workflow world defaults to 50 concurrent steps on a pool of 10 connections; on a small server a
+  // burst of background work (or the open runs resumed after a restart) then exhausted memory.
+  it("limits concurrent background steps and sizes their pool for a small server", () => {
+    expect(compose).toMatch(/^\s+WORKFLOW_POSTGRES_WORKER_CONCURRENCY: \$\{WORKFLOW_POSTGRES_WORKER_CONCURRENCY:-8\}$/mu);
+    expect(compose).toMatch(/^\s+WORKFLOW_POSTGRES_MAX_POOL_SIZE: \$\{WORKFLOW_POSTGRES_MAX_POOL_SIZE:-10\}$/mu);
+    expect(compose).toMatch(/^\s+NODE_HEAP_MB: \$\{NODE_HEAP_MB:-\}$/mu);
+    for (const name of ["WORKFLOW_POSTGRES_WORKER_CONCURRENCY", "WORKFLOW_POSTGRES_MAX_POOL_SIZE", "NODE_HEAP_MB"]) {
+      expect(templateVariables).toContain(name);
+      expect(activeTemplateVariables).not.toContain(name);
     }
   });
 

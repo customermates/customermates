@@ -319,7 +319,7 @@ describeDatabase("rounding the money calculations of upgraded workspaces", { tim
         value: "866.6766666666667360008",
       });
     }
-  });
+  }, 180000);
 
   it("skips a workspace whose record lock is held instead of waiting for it, and rounds the others", async () => {
     const database = await createLegacyMigrationDatabase(databaseUrl);

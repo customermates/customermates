@@ -6,14 +6,14 @@ import {
   SIGNUP_JOB_QUERY_PARAM,
   parseOnboardingJob,
 } from "@/features/onboarding-funnel/onboarding-job";
-import { SignupLastPageSchema, signupLastPageFromReferer } from "./signup-last-page";
+import { SignupLastPageSchema, signupLastPageFromPath, signupLastPageFromReferer } from "./signup-last-page";
 import {
   SignupCampaignSchema,
   encodeSignupCampaign,
   signupCampaignFromRequest,
   type SignupCampaign,
 } from "./signup-campaign";
-import { SIGNUP_PATH, SIGNUP_TEMPLATE_QUERY_PARAM } from "./signup-link";
+import { SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH, SIGNUP_TEMPLATE_QUERY_PARAM } from "./signup-link";
 import {
   CampaignValueSchema,
   type SearchParams,
@@ -106,11 +106,13 @@ export function signupJourneyFromRequest(args: {
 }): SignupJourneyInput {
   const referrer = parseHttpUrl(args.referer);
   const sameSite = isSameSite(referrer, args.baseUrl);
+  const fromPage = signupLastPageFromPath(firstValue(args.searchParams[SIGNUP_FROM_QUERY_PARAM]));
+  const fromPath = fromPage ? LandingPathSchema.safeParse(fromPage).data : undefined;
 
   return {
     job: parseOnboardingJob(args.searchParams[SIGNUP_JOB_QUERY_PARAM]),
     template: parseTemplateChoice(args.searchParams[SIGNUP_TEMPLATE_QUERY_PARAM]),
-    landingPath: sameSite ? landingPath(referrer.pathname) : SIGNUP_PATH,
+    landingPath: fromPath ?? (sameSite ? landingPath(referrer.pathname) : SIGNUP_PATH),
     referrerHost: referrer && !sameSite ? referrerHost(referrer) : null,
     utmSource: campaignValue(args.searchParams[UTM_QUERY_PARAMS.utmSource]),
     utmMedium: campaignValue(args.searchParams[UTM_QUERY_PARAMS.utmMedium]),
@@ -125,7 +127,8 @@ export function signupRequestFromRequest(args: {
 }): SignupRequest {
   return {
     ...signupJourneyFromRequest(args),
-    lastPage: signupLastPageFromReferer(args),
+    lastPage:
+      signupLastPageFromPath(firstValue(args.searchParams[SIGNUP_FROM_QUERY_PARAM])) ?? signupLastPageFromReferer(args),
     campaign: signupCampaignFromRequest(args),
   };
 }

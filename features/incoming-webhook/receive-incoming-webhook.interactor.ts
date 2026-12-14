@@ -10,6 +10,7 @@ import type { IncomingWebhookOutcome, IncomingWebhookReceiveResult } from "./inc
 import { randomUUID } from "node:crypto";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import { findMalformedText, type MalformedText } from "@/core/validation/text-input-guard";
 import { admitAll } from "@/core/network/public-access";
 import * as ErrorReporter from "@/core/observability/server";
 import { DomainEvent } from "@/features/event/domain-events";
@@ -38,6 +39,14 @@ const PAYLOAD_TOO_LARGE: IncomingWebhookReceiveResult = {
   status: 413,
   body: { ok: false, error: "payload_too_large" },
 };
+
+function malformedTextMessage(malformed: MalformedText[]): string {
+  const printable = (part: string | number) => String(part).replaceAll("\u0000", "").toWellFormed();
+  return malformed
+    .map(({ path }) => `${path.map(printable).join(".") || "payload"}:invalid_characters`)
+    .join(", ")
+    .slice(0, 500);
+}
 
 function parseBody(body: string): Parsed {
   try {
@@ -147,6 +156,11 @@ export class ReceiveIncomingWebhookInteractor {
     const parsed = parseBody(new TextDecoder().decode(raw));
     const mapping = parseIncomingMapping(webhook.mapping);
     if (!parsed.ok || !mapping) return this.rejected(webhook, "rejected_payload", 400, "payload_invalid", bytes);
+    const malformed = findMalformedText(parsed.value);
+    if (malformed.length > 0) {
+      await this.log(webhook, "rejected_payload", 400, malformedTextMessage(malformed), bytes, null);
+      return { status: 400, body: { ok: false, error: "payload_invalid" } };
+    }
 
     const plan = await this.engine.plan({ typeId: webhook.typeId, mapping }, parsed.value);
     if (!plan.ok && plan.reason === "unavailable") return this.rejected(webhook, "failed", 404, "list", bytes);

@@ -429,6 +429,47 @@ describe("ReceiveIncomingWebhookInteractor", () => {
     );
   });
 
+  it.each([
+    ["a null character", "Ada\u0000Lovelace"],
+    ["a lone surrogate", "Ada\udc00Lovelace"],
+  ])("refuses a body with %s in a value as rejected_payload without storing it", async (_label, name) => {
+    const { interactor, repo, writer } = setup();
+
+    const result = await interactor.invoke(request({ data: { name, unmapped: { note: name } } }));
+
+    expect(result).toEqual({ status: 400, body: { ok: false, error: "payload_invalid" } });
+    expect(writer.invoke).not.toHaveBeenCalled();
+    expect(repo.recordDelivery).toHaveBeenCalledWith(
+      expect.objectContaining({
+        outcome: "rejected_payload",
+        statusCode: 400,
+        message: "data.name:invalid_characters, data.unmapped.note:invalid_characters",
+        payload: null,
+      }),
+    );
+  });
+
+  it("refuses a boolean value it cannot read as rejected_payload instead of storing false", async () => {
+    const { interactor, repo, writer } = setup({
+      webhook: {
+        mapping: createMapping({
+          fields: [
+            { path: "data.name", fieldId: NAME_FIELD },
+            { path: "data.agree", fieldId: "00000000-0000-4000-8000-0000000000e4" },
+          ],
+        }),
+      },
+    });
+
+    const result = await interactor.invoke(request({ data: { name: "Ada", agree: "maybe" } }));
+
+    expect(result).toEqual({ status: 422, body: { ok: false, error: "payload_invalid" } });
+    expect(writer.invoke).not.toHaveBeenCalled();
+    expect(repo.recordDelivery).toHaveBeenCalledWith(
+      expect.objectContaining({ outcome: "rejected_payload", message: "data.agree:invalid" }),
+    );
+  });
+
   describe("upsert", () => {
     it("updates the record found by the match field", async () => {
       const { interactor, writes, events } = setup({

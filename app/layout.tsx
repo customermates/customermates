@@ -2,9 +2,10 @@ import "@/styles/site";
 
 import type { Metadata, Viewport } from "next";
 
+import { editionRobotsMetadata } from "@/core/seo/edition-robots";
 import { GLOBAL_METADATA } from "@/core/seo/homepage-metadata";
 
-export const metadata: Metadata = GLOBAL_METADATA;
+export const metadata: Metadata = { ...GLOBAL_METADATA, ...editionRobotsMetadata() };
 
 export const viewport: Viewport = {
   width: "device-width",
