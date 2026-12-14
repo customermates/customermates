@@ -12,12 +12,8 @@ import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching
 
 const PASSWORD = "SignupHorse123!";
 const code = englishMessages.EmailCode;
-const confirmEmail = englishMessages.OnboardingWizard.confirmEmail;
 
-async function signUpWithPassword(browser: Browser, testInfo: TestInfo, name: string) {
-  const visitor = await anonymous(browser, testInfo);
-  const { page } = visitor;
-  const email = `${name}-${randomUUID()}@onboarding.test`;
+async function submitPasswordSignUp(page: Page, email: string) {
   await page.goto("/en/auth/signup");
   await expectHydrated(page.locator("#email"));
   await page.locator("#email").fill(email);
@@ -25,14 +21,33 @@ async function signUpWithPassword(browser: Browser, testInfo: TestInfo, name: st
   await page.locator("#password").fill(PASSWORD);
   await page.locator("#confirmPassword").fill(PASSWORD);
   await clickHydrated(page.getByRole("button", { name: englishMessages.SignUpForm.signUpCta, exact: true }));
+  await expect(page).toHaveURL(/\/en\/auth\/verify-email$/, { timeout: 30_000 });
+  await expect(page.locator("#verify-email-code")).toBeVisible();
+  await expect(page.locator("#verify-email-existing-account")).toHaveText(
+    englishMessages.VerifyEmailCard.existingAccountNote,
+  );
+}
+
+async function signUpWithPassword(browser: Browser, testInfo: TestInfo, name: string) {
+  const visitor = await anonymous(browser, testInfo);
+  const email = `${name}-${randomUUID()}@onboarding.test`;
+  await submitPasswordSignUp(visitor.page, email);
+  return { ...visitor, email };
+}
+
+async function hasSession(page: Page) {
+  return (await page.context().cookies()).some((cookie) => cookie.name.endsWith("app.session_token"));
+}
+
+async function continueToTheWizard(page: Page) {
   await expect(page).toHaveURL(/\/en\/onboarding(?:\?.*)?$/, { timeout: 30_000 });
   const choices = page.getByRole("group", { name: englishMessages.OnboardingChoice.optionsLabel, exact: true });
   await clickHydrated(
     choices.getByRole("button", { name: new RegExp(`^${englishMessages.OnboardingChoice.create.title}`) }),
   );
   await expect(page).toHaveURL(/\/en\/onboarding\/wizard(?:\?intent=[\w.-]+)?$/);
-  await expect(page.locator("#onboarding-confirm-email")).toBeVisible();
-  return { ...visitor, email };
+  await expect(page.locator("#firstName")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("#onboarding-confirm-email")).toHaveCount(0);
 }
 
 async function mailedCode(email: string): Promise<string> {
@@ -55,8 +70,7 @@ async function isVerified(database: Client, email: string) {
   return rows[0]?.emailVerified;
 }
 
-async function enterCode(page: Page, value: string) {
-  const field = page.locator("#onboarding-confirm-email-code");
+async function enterCode(page: Page, value: string, field = page.locator("#verify-email-code")) {
   await expectHydrated(field);
   await field.fill(value);
 }
@@ -64,7 +78,7 @@ async function enterCode(page: Page, value: string) {
 test.describe("email confirmation code", () => {
   test.skip(e2eAppMode() !== "cloud", "Password sign-ups confirm their email before onboarding on the cloud");
 
-  test("the code from the mail confirms a password sign-up, a wrong code shows an error, and the page moves on", async ({
+  test("a password sign-up signs in only once the code from the mail is right, and a wrong code shows an error", async ({
     browser,
     database,
   }, testInfo) => {
@@ -72,28 +86,51 @@ test.describe("email confirmation code", () => {
     const owner = await signUpWithPassword(browser, testInfo, "code-owner");
     try {
       const { page } = owner;
+      expect(await hasSession(page)).toBe(false);
       const right = await mailedCode(owner.email);
       const [mail] = sentEmailsTo(owner.email);
       expect(mail.subject).toBe(englishMessages.VerifyEmail.subject.replace("{code}", right));
       expect(mail.html).toContain(right);
       expect(mail.html).not.toMatch(/verify-email\?token=|\/api\/auth\/verify-email/);
-      await expect(page.locator("#onboarding-confirm-email")).toContainText(
-        confirmEmail.body.replace("<strong>{email}</strong>", owner.email),
-      );
+      await expect(page.getByText(owner.email, { exact: true })).toBeVisible();
 
       await enterCode(page, wrongCode(right));
       await expect(page.getByRole("alert").filter({ hasText: code.errors.invalid })).toBeVisible();
-      await expect(page.locator("#onboarding-confirm-email-code")).toHaveAttribute("aria-invalid", "true");
+      await expect(page.locator("#verify-email-code")).toHaveAttribute("aria-invalid", "true");
       expect(await isVerified(database, owner.email)).toBe(false);
+      expect(await hasSession(page)).toBe(false);
       await page.screenshot({ path: testInfo.outputPath("confirm-email-wrong-code.png"), fullPage: true });
 
       await enterCode(page, right);
-      await expect(page.locator("#firstName")).toBeVisible({ timeout: 30_000 });
-      await expect(page.locator("#onboarding-confirm-email")).toHaveCount(0);
+      await continueToTheWizard(page);
       expect(await isVerified(database, owner.email)).toBe(true);
+      expect(await hasSession(page)).toBe(true);
       expect(owner.errors).toEqual([]);
     } finally {
       await owner.close();
+    }
+  });
+
+  test("signing up with a registered address answers like a new sign-up and mails that account a sign-in link", async ({
+    browser,
+  }, testInfo) => {
+    test.setTimeout(120_000);
+    const first = await signUpWithPassword(browser, testInfo, "code-taken");
+    const second = await anonymous(browser, testInfo);
+    try {
+      await mailedCode(first.email);
+      const mailsBefore = sentEmailsTo(first.email).length;
+
+      await submitPasswordSignUp(second.page, first.email);
+      expect(await hasSession(second.page)).toBe(false);
+      await expect(second.page.getByText(first.email, { exact: true })).toBeVisible();
+
+      await expect.poll(() => sentEmailsTo(first.email).length, { timeout: 30_000 }).toBe(mailsBefore + 1);
+      expect(sentEmailsTo(first.email).at(-1)?.subject).toBe(englishMessages.MagicLinkEmail.subject);
+      expect(second.errors).toEqual([]);
+    } finally {
+      await first.close();
+      await second.close();
     }
   });
 
@@ -112,13 +149,13 @@ test.describe("email confirmation code", () => {
       await expect(stranger.page.getByText(englishMessages.VerifyEmailCard.signedOutBody, { exact: true })).toBeVisible();
       await expect(stranger.page.locator("#verify-email-code")).toHaveCount(0);
 
-      await enterCode(otherLogin.page, right);
+      await enterCode(otherLogin.page, right, otherLogin.page.locator("#onboarding-confirm-email-code"));
       await expect(otherLogin.page.getByRole("alert").filter({ hasText: code.errors.invalid })).toBeVisible();
       expect(await isVerified(database, owner.email)).toBe(false);
       expect(await isVerified(database, otherLogin.email)).toBe(false);
 
       await enterCode(owner.page, right);
-      await expect(owner.page.locator("#firstName")).toBeVisible({ timeout: 30_000 });
+      await continueToTheWizard(owner.page);
       expect(await isVerified(database, owner.email)).toBe(true);
       await expect(otherLogin.page.locator("#onboarding-confirm-email")).toBeVisible();
     } finally {

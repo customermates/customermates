@@ -4,8 +4,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { VerifyEmailCodeInteractor } from "../verify-email-code.interactor";
 
-function buildInteractor(session: { email: string; emailVerified?: boolean } | null) {
+function buildInteractor(session: { email: string; emailVerified?: boolean } | null, pendingEmail: string | null = null) {
   const verifyEmailCode = vi.fn().mockResolvedValue({ ok: true });
+  const forgetPendingSignup = vi.fn().mockResolvedValue(undefined);
   const getInteractiveSession = vi
     .fn()
     .mockResolvedValue(
@@ -14,9 +15,11 @@ function buildInteractor(session: { email: string; emailVerified?: boolean } | n
   const interactor = new VerifyEmailCodeInteractor({
     getInteractiveSession,
     verifyEmailCode,
+    forgetPendingSignup,
+    pendingSignupEmail: vi.fn().mockResolvedValue(pendingEmail),
   } as unknown as AuthService);
 
-  return { interactor, verifyEmailCode, getInteractiveSession };
+  return { interactor, verifyEmailCode, getInteractiveSession, forgetPendingSignup };
 }
 
 beforeEach(() => {
@@ -33,11 +36,27 @@ describe("VerifyEmailCodeInteractor", () => {
     expect(verifyEmailCode).toHaveBeenCalledExactlyOnceWith("owner@example.com", "123456");
   });
 
-  it("refuses without a browser session, so a code alone confirms nothing", async () => {
+  it("refuses without a browser session or a pending sign-up, so a code alone confirms nothing", async () => {
     const { interactor, verifyEmailCode } = buildInteractor(null);
 
     await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: false, error: "signedOut" });
     expect(verifyEmailCode).not.toHaveBeenCalled();
+  });
+
+  it("confirms the address this browser signed up with and then forgets the pending sign-up", async () => {
+    const { interactor, verifyEmailCode, forgetPendingSignup } = buildInteractor(null, "new@example.com");
+
+    await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: true });
+    expect(verifyEmailCode).toHaveBeenCalledExactlyOnceWith("new@example.com", "123456");
+    expect(forgetPendingSignup).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the pending sign-up when its code is wrong", async () => {
+    const { interactor, verifyEmailCode, forgetPendingSignup } = buildInteractor(null, "new@example.com");
+    verifyEmailCode.mockResolvedValue({ ok: false, error: "invalid" });
+
+    await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: false, error: "invalid" });
+    expect(forgetPendingSignup).not.toHaveBeenCalled();
   });
 
   it("accepts a pasted code with spaces or dashes", async () => {

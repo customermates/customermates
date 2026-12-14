@@ -42,13 +42,17 @@ import {
 } from "./mcp-authorization-code";
 import { requestedWorkspaceSlug } from "@/core/navigation/workspace-request-header";
 import { SESSION_HINT_COOKIE_NAME } from "./session-hint";
+import { forgetPendingSignup, pendingSignupEmail, rememberPendingSignup } from "./pending-signup";
 import { currentMcpWorkspace } from "./mcp-workspace-context";
+import { isUsableMcpRedirectUri } from "./mcp-redirect-uri";
+import { unwindFailure } from "@/core/validation/failure-unwind";
 import { eventVia, type EventVia } from "@/features/event/event-via";
 import {
   parseAgentJobCredentialMetadata,
   type AgentJobCredentialMarker,
 } from "@/features/agent-runners/agent-job-credential-marker";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { PASSWORD_GUESSABLE_CODE, PASSWORD_INVALID_CODE } from "@/core/auth/password-guard";
 import { env } from "@/env";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { isCompanySignup, type NewWorkspaceSignup } from "@/features/acquisition/new-workspace-signup";
@@ -541,6 +545,30 @@ export class AuthService {
     return authUser !== null && !authUser.emailVerified;
   }
 
+  async authUserExists(authUserId: string): Promise<boolean> {
+    const authUser = await runWithoutTenant(() =>
+      prisma.authUser.findUnique({ where: { id: authUserId }, select: { id: true } }),
+    );
+    return authUser !== null;
+  }
+
+  async sendPendingSignupCode(email: string): Promise<"sent" | "rateLimited"> {
+    if (await this.isEmailPendingVerification(email)) return this.sendVerificationCode(email);
+    return (await this.recordVerificationCodeSent(email)) ? "sent" : "rateLimited";
+  }
+
+  rememberPendingSignup(email: string): Promise<void> {
+    return rememberPendingSignup(email);
+  }
+
+  pendingSignupEmail(): Promise<string | null> {
+    return pendingSignupEmail();
+  }
+
+  forgetPendingSignup(): Promise<void> {
+    return forgetPendingSignup();
+  }
+
   async sendVerificationCodeEmail(args: { to: string; code: string }): Promise<void> {
     const t = await getTranslations();
     const locale = await getRequestAppLocale();
@@ -793,6 +821,11 @@ export class AuthService {
     if (!resolved) return null;
 
     const { verification, value } = resolved;
+    if (!isUsableMcpRedirectUri(value.redirectURI)) {
+      await prisma.authVerification.delete({ where: { id: verification.id } });
+      throw unwindFailure(CustomErrorCode.mcpRedirectUriUnusable);
+    }
+
     const redirectUrl = new URL(value.redirectURI);
     const resourceCompanyId = mcpResourceWorkspaceOf(value);
     const bindable = args.accountWide ? resourceCompanyId === null : args.companyId !== null;
@@ -853,6 +886,8 @@ export class AuthService {
       INVALID_EMAIL_OR_PASSWORD: CustomErrorCode.invalidCredentials,
       PASSWORD_TOO_SHORT: CustomErrorCode.passwordInvalid,
       PASSWORD_TOO_LONG: CustomErrorCode.passwordInvalid,
+      [PASSWORD_INVALID_CODE]: CustomErrorCode.passwordInvalid,
+      [PASSWORD_GUESSABLE_CODE]: CustomErrorCode.passwordGuessable,
       USER_NOT_FOUND: CustomErrorCode.invalidCredentials,
       USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: CustomErrorCode.emailAlreadyExists,
       [SIGN_IN_RATE_LIMITED_CODE]: CustomErrorCode.signInRateLimited,

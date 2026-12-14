@@ -13,7 +13,7 @@ describe("guarded account-state route contract", () => {
   it.each([
     [
       "app/[locale]/(public)/auth/verify-email/page.tsx",
-      /requireAccountState\(\s*activeIntent\s*\?\s*\[\s*"overdueVerification",\s*"unregistered"\s*\]\s*:\s*\[\s*"overdueVerification",\s*"unregistered",\s*"unauthenticated"\s*\]\s*,/,
+      /requireAccountState\(\s*activeIntent\s*&&\s*!pendingEmail\s*\?\s*\[\s*"overdueVerification",\s*"unregistered"\s*\]\s*:\s*\[\s*"overdueVerification",\s*"unregistered",\s*"unauthenticated"\s*\]\s*,/,
     ],
     ["app/[locale]/(public)/auth/pending/page.tsx", /requireAccountState\(\s*"pending"\s*\)/],
     ["app/[locale]/(protected)/onboarding/page.tsx", /requireAccountState\(\s*"unregistered"(?:\s*,|\s*\))/],

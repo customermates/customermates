@@ -102,9 +102,13 @@ describe("onboarding authentication detours", () => {
   });
 
   it("accepts only invitation intent on account signup", async () => {
-    const registerWithEmail = vi.fn().mockResolvedValue({ ok: true });
+    const registerWithEmail = vi.fn().mockResolvedValue({ ok: true, user: { id: "invited-user" } });
     const interactor = new SignUpWithEmailInteractor(
-      { registerWithEmail } as unknown as AuthService,
+      {
+        registerWithEmail,
+        authUserExists: vi.fn().mockResolvedValue(true),
+        rememberPendingSignup: vi.fn().mockResolvedValue(undefined),
+      } as unknown as AuthService,
       onboardingIntentService as never,
     );
     const data = {
@@ -115,7 +119,7 @@ describe("onboarding authentication detours", () => {
     };
 
     await expect(interactor.invoke({ ...data, onboardingIntent: invitation.intent })).resolves.toEqual({
-      redirect: "/auth/invitation?intent=signed.intent",
+      redirect: "/auth/verify-email?intent=signed.intent",
     });
     expect(registerWithEmail).toHaveBeenCalledWith(
       expect.objectContaining({ callbackURL: "/auth/invitation?intent=signed.intent" }),

@@ -2,9 +2,12 @@ import type { AuthService } from "./auth.service";
 import type { Redirect } from "./auth-outcome";
 import type { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
 
+import { APIError } from "better-auth/api";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 
-import { zx, type Data, type Validated } from "@/core/validation/validation.utils";
+import { PASSWORD_GUESSABLE_CODE, PASSWORD_INVALID_CODE } from "@/core/auth/password-guard";
+import { createZodError, zx, type Data, type Validated } from "@/core/validation/validation.utils";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -75,7 +78,20 @@ export class ResetPasswordInteractor {
   private async reset(data: ResetPasswordInvocation): Promise<Awaited<Validated<ResetPasswordData>> | Redirect> {
     try {
       await this.authService.resetPassword({ newPassword: data.password, token: data.token });
-    } catch {
+    } catch (error) {
+      const code = error instanceof APIError ? error.body?.code : undefined;
+      if (code === PASSWORD_GUESSABLE_CODE || code === PASSWORD_INVALID_CODE) {
+        const t = await getTranslations();
+        const guessable = code === PASSWORD_GUESSABLE_CODE;
+        return {
+          ok: false,
+          error: createZodError<ResetPasswordData>(
+            guessable ? t("Common.errors.passwordGuessable") : t("Common.errors.passwordInvalid"),
+            ["password"],
+            { error: guessable ? CustomErrorCode.passwordGuessable : CustomErrorCode.passwordInvalid },
+          ),
+        };
+      }
       return redirectTo(data.errorRedirect);
     }
 

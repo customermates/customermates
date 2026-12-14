@@ -18,10 +18,13 @@ export class VerifyEmailCodeInteractor {
     const code = parsed.success ? emailCodeDigits(parsed.data.code) : "";
 
     const session = await this.authService.getInteractiveSession();
-    if (!session) return { ok: false, error: "signedOut" };
-    if (session.user.emailVerified) return { ok: true };
+    if (session?.user.emailVerified) return { ok: true };
+    const email = session?.user.email ?? (await this.authService.pendingSignupEmail());
+    if (!email) return { ok: false, error: "signedOut" };
     if (!EMAIL_CODE_PATTERN.test(code)) return { ok: false, error: "invalid" };
 
-    return this.authService.verifyEmailCode(session.user.email, code);
+    const result = await this.authService.verifyEmailCode(email, code);
+    if (result.ok && !session) await this.authService.forgetPendingSignup();
+    return result;
   }
 }

@@ -26,17 +26,25 @@ import { SignUpWithEmailInteractor } from "../sign-up-with-email.interactor";
 
 const onboardingIntentService = { resolve: vi.fn() };
 
-function buildInteractor(args: { error?: string; pendingVerification?: boolean }) {
-  const registerWithEmail = vi
-    .fn()
-    .mockResolvedValue(args.error ? { ok: false, error: args.error } : { ok: true, user: { id: "new-user" } });
-  const isEmailPendingVerification = vi.fn().mockResolvedValue(args.pendingVerification ?? false);
+function authServiceMock(args: { error?: string; existing?: boolean } = {}) {
+  return {
+    registerWithEmail: vi
+      .fn()
+      .mockResolvedValue(args.error ? { ok: false, error: args.error } : { ok: true, user: { id: "signed-up-user" } }),
+    authUserExists: vi.fn().mockResolvedValue(!args.existing),
+    requestMagicLink: vi.fn().mockResolvedValue({ ok: true }),
+    rememberPendingSignup: vi.fn().mockResolvedValue(undefined),
+    isEmailPendingVerification: vi.fn(),
+  };
+}
+
+function buildInteractor(args: { error?: string; existing?: boolean } = {}) {
+  const authService = authServiceMock(args);
   const interactor = new SignUpWithEmailInteractor(
-    { registerWithEmail, isEmailPendingVerification } as unknown as AuthService,
+    authService as unknown as AuthService,
     onboardingIntentService as never,
   );
-
-  return { interactor, registerWithEmail, isEmailPendingVerification };
+  return { interactor, ...authService };
 }
 
 const signUpData = {
@@ -52,21 +60,23 @@ beforeEach(() => {
 });
 
 describe("SignUpWithEmailInteractor for a new account", () => {
-  it("registers with the password so better-auth sends the verification email, then opens onboarding", async () => {
-    const { interactor, registerWithEmail } = buildInteractor({});
+  it("registers with the password, so better-auth mails the code, and opens the code page for this browser", async () => {
+    const { interactor, registerWithEmail, rememberPendingSignup, requestMagicLink } = buildInteractor();
 
-    await expect(interactor.invoke(signUpData)).resolves.toEqual({ redirect: "/onboarding" });
+    await expect(interactor.invoke(signUpData)).resolves.toEqual({ redirect: "/auth/verify-email" });
     expect(registerWithEmail).toHaveBeenCalledExactlyOnceWith({
       email: signUpData.email,
       name: signUpData.email,
       password: signUpData.password,
       callbackURL: undefined,
     });
+    expect(rememberPendingSignup).toHaveBeenCalledExactlyOnceWith(signUpData.email);
+    expect(requestMagicLink).not.toHaveBeenCalled();
   });
 
   it("refuses a temporary email address in the cloud before an account exists", async () => {
     appMode.value = "cloud";
-    const { interactor, registerWithEmail } = buildInteractor({});
+    const { interactor, registerWithEmail } = buildInteractor();
 
     const result = await interactor.invoke({
       ...signUpData,
@@ -82,89 +92,92 @@ describe("SignUpWithEmailInteractor for a new account", () => {
   });
 
   it("keeps self-hosted sign-ups open to any address", async () => {
-    const { interactor, registerWithEmail } = buildInteractor({});
+    const { interactor, registerWithEmail } = buildInteractor();
 
     await interactor.invoke({ ...signUpData, email: "trial@mailinator.com", confirmEmail: "trial@mailinator.com" });
 
     expect(registerWithEmail).toHaveBeenCalledOnce();
   });
+
+  it("refuses a password that contains the address", async () => {
+    const { interactor, registerWithEmail } = buildInteractor();
+
+    const result = await interactor.invoke({
+      ...signUpData,
+      password: "Stuck.User@gmail.com1",
+      confirmPassword: "Stuck.User@gmail.com1",
+    });
+
+    expect(result).toMatchObject({ ok: false });
+    expect(registerWithEmail).not.toHaveBeenCalled();
+  });
 });
 
-describe("SignUpWithEmailInteractor when the account already exists", () => {
-  it("sends an unverified account to the verification page instead of a dead-end error", async () => {
-    const { interactor } = buildInteractor({ error: "emailAlreadyExists", pendingVerification: true });
+describe("SignUpWithEmailInteractor when the address already has an account", () => {
+  it("answers exactly as for a new address and mails the owner a sign-in link instead of a code", async () => {
+    const created = buildInteractor();
+    const taken = buildInteractor({ existing: true });
 
-    await expect(interactor.invoke(signUpData)).resolves.toEqual({ redirect: "/auth/verify-email" });
+    const forNew = await created.interactor.invoke(signUpData);
+    const forTaken = await taken.interactor.invoke(signUpData);
+
+    expect(forTaken).toEqual(forNew);
+    expect(taken.rememberPendingSignup).toHaveBeenCalledExactlyOnceWith(signUpData.email);
+    expect(taken.requestMagicLink).toHaveBeenCalledExactlyOnceWith({ email: signUpData.email, callbackURL: undefined });
+    expect(taken.isEmailPendingVerification).not.toHaveBeenCalled();
   });
 
-  it("carries an invitation along to the verification page", async () => {
-    onboardingIntentService.resolve.mockResolvedValue({
-      intent: "signed.intent",
-      status: "valid",
-      type: "invitation",
-    });
-    const { interactor } = buildInteractor({ error: "emailAlreadyExists", pendingVerification: true });
+  it("carries an invitation along to the code page and into the sign-in link", async () => {
+    onboardingIntentService.resolve.mockResolvedValue({ intent: "signed.intent", status: "valid", type: "invitation" });
+    const { interactor, requestMagicLink } = buildInteractor({ existing: true });
 
     await expect(interactor.invoke({ ...signUpData, onboardingIntent: "signed.intent" })).resolves.toEqual({
       redirect: "/auth/verify-email?intent=signed.intent",
     });
+    expect(requestMagicLink).toHaveBeenCalledExactlyOnceWith({
+      email: signUpData.email,
+      callbackURL: "/auth/invitation?intent=signed.intent",
+    });
   });
 
-  it("tells an already verified account that it exists rather than bouncing it somewhere unexplained", async () => {
-    const { interactor } = buildInteractor({ error: "emailAlreadyExists", pendingVerification: false });
+  it("answers the same when the sign-in link cannot be sent", async () => {
+    const { interactor, requestMagicLink } = buildInteractor({ existing: true });
+    requestMagicLink.mockRejectedValue(new Error("mail provider down"));
 
-    const result = await interactor.invoke(signUpData);
-
-    expect(result).toMatchObject({ ok: false });
-    expect(result).not.toHaveProperty("redirect");
-  });
-
-  it("keeps an invitation alive for an invitee who verified before signing up again", async () => {
-    onboardingIntentService.resolve.mockResolvedValue({
-      intent: "signed.intent",
-      status: "valid",
-      type: "invitation",
-    });
-    const { interactor } = buildInteractor({ error: "emailAlreadyExists", pendingVerification: false });
-
-    await expect(interactor.invoke({ ...signUpData, onboardingIntent: "signed.intent" })).resolves.toEqual({
-      redirect: "/auth/signin?intent=signed.intent",
-    });
+    await expect(interactor.invoke(signUpData)).resolves.toEqual({ redirect: "/auth/verify-email" });
   });
 
   it("does not divert any other registration failure", async () => {
-    const { interactor, isEmailPendingVerification } = buildInteractor({ error: "generic" });
+    const { interactor, rememberPendingSignup } = buildInteractor({ error: "generic" });
 
     const result = await interactor.invoke(signUpData);
 
     expect(result).toMatchObject({ ok: false });
-    expect(isEmailPendingVerification).not.toHaveBeenCalled();
+    expect(rememberPendingSignup).not.toHaveBeenCalled();
   });
 });
 
 describe("SignUpWithEmailInteractor and the last page before signup", () => {
-  function withRepo(args: { error?: string; failToRecord?: boolean }) {
+  function withRepo(args: { error?: string; existing?: boolean; failToRecord?: boolean }) {
     const recordSignupAttributionUnscoped = vi
       .fn()
       .mockImplementation(() => (args.failToRecord ? Promise.reject(new Error("down")) : Promise.resolve()));
-    const registerWithEmail = vi
-      .fn()
-      .mockResolvedValue(args.error ? { ok: false, error: args.error } : { ok: true, user: { id: "new-user" } });
+    const authService = authServiceMock(args);
     const interactor = new SignUpWithEmailInteractor(
-      { registerWithEmail, isEmailPendingVerification: vi.fn().mockResolvedValue(false) } as unknown as AuthService,
+      authService as unknown as AuthService,
       onboardingIntentService as never,
       { recordSignupAttributionUnscoped },
     );
-    return { interactor, recordSignupAttributionUnscoped, registerWithEmail };
+    return { interactor, recordSignupAttributionUnscoped, registerWithEmail: authService.registerWithEmail };
   }
 
   it("keeps the page on the new login so the company can take it at creation", async () => {
     const { interactor, recordSignupAttributionUnscoped, registerWithEmail } = withRepo({});
 
     await expect(interactor.invoke({ ...signUpData, signupLastPage: "/en/for/law-firms" })).resolves.toEqual({
-      redirect: "/onboarding",
+      redirect: "/auth/verify-email",
     });
-    expect(recordSignupAttributionUnscoped).toHaveBeenCalledExactlyOnceWith("new-user", {
+    expect(recordSignupAttributionUnscoped).toHaveBeenCalledExactlyOnceWith("signed-up-user", {
       lastPage: "/en/for/law-firms",
       campaign: undefined,
     });
@@ -177,13 +190,13 @@ describe("SignUpWithEmailInteractor and the last page before signup", () => {
 
     await interactor.invoke({ ...signUpData, signupLastPage: "/en/pricing", signupCampaign: campaign });
 
-    expect(recordSignupAttributionUnscoped).toHaveBeenCalledExactlyOnceWith("new-user", {
+    expect(recordSignupAttributionUnscoped).toHaveBeenCalledExactlyOnceWith("signed-up-user", {
       lastPage: "/en/pricing",
       campaign,
     });
   });
 
-  it("records nothing without a page or campaign and nothing when the registration failed", async () => {
+  it("records nothing without a page or campaign, when the registration failed, or for an existing account", async () => {
     const withoutPage = withRepo({});
     await withoutPage.interactor.invoke(signUpData);
     expect(withoutPage.recordSignupAttributionUnscoped).not.toHaveBeenCalled();
@@ -191,6 +204,10 @@ describe("SignUpWithEmailInteractor and the last page before signup", () => {
     const failed = withRepo({ error: "generic" });
     await failed.interactor.invoke({ ...signUpData, signupLastPage: "/en/pricing" });
     expect(failed.recordSignupAttributionUnscoped).not.toHaveBeenCalled();
+
+    const existing = withRepo({ existing: true });
+    await existing.interactor.invoke({ ...signUpData, signupLastPage: "/en/pricing" });
+    expect(existing.recordSignupAttributionUnscoped).not.toHaveBeenCalled();
   });
 
   it("rejects a page that is not a plain same-site path before registering", async () => {
@@ -206,7 +223,7 @@ describe("SignUpWithEmailInteractor and the last page before signup", () => {
     const { interactor } = withRepo({ failToRecord: true });
 
     await expect(interactor.invoke({ ...signUpData, signupLastPage: "/en/pricing" })).resolves.toEqual({
-      redirect: "/onboarding",
+      redirect: "/auth/verify-email",
     });
   });
 });

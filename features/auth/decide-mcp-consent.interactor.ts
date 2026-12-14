@@ -11,7 +11,7 @@ import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator"
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
-import { fail } from "@/core/validation/interactor-failure-server";
+import { fail, unwoundFailure } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { env } from "@/env";
 import { canConnectMcp, isMcpConsentMemberState } from "./mcp-access";
@@ -53,16 +53,13 @@ export class DecideMcpConsentInteractor {
     if (accept && termsOffered && data.acceptTerms === true)
       await this.legal.recordAccountLegalVersionsUnscoped(resolution.sessionUser.id, currentLegalDocumentVersions());
 
-    return {
-      ok: true,
-      data: await this.authService.decideMcpConsent({
-        consentCode: data.consentCode,
-        accept,
-        companyId: usable.length === 1 ? usable[0].companyId : null,
-        accountWide: true,
-        ...(await this.demoVisitor()),
-      }),
-    };
+    return this.decide({
+      consentCode: data.consentCode,
+      accept,
+      companyId: usable.length === 1 ? usable[0].companyId : null,
+      accountWide: true,
+      ...(await this.demoVisitor()),
+    });
   }
 
   private async demoVisitor(): Promise<{ visitorSessionId?: string }> {
@@ -77,15 +74,21 @@ export class DecideMcpConsentInteractor {
   ): Promise<Awaited<Validated<DecideMcpConsentResult>>> {
     const target = data.accept ? await this.routeGuardService.resolveMembershipForConsent(companyId) : null;
     const accept = target !== null && canConnectMcp(target.role);
-    return {
-      ok: true,
-      data: await this.authService.decideMcpConsent({
-        consentCode: data.consentCode,
-        accept,
-        companyId: accept ? companyId : null,
-        accountWide: false,
-        ...(await this.demoVisitor()),
-      }),
-    };
+    return this.decide({
+      consentCode: data.consentCode,
+      accept,
+      companyId: accept ? companyId : null,
+      accountWide: false,
+      ...(await this.demoVisitor()),
+    });
+  }
+
+  private decide(
+    args: Parameters<AuthService["decideMcpConsent"]>[0],
+  ): Promise<Awaited<Validated<DecideMcpConsentResult>>> {
+    return this.authService
+      .decideMcpConsent(args)
+      .then((data) => ({ ok: true as const, data }))
+      .catch(unwoundFailure);
   }
 }

@@ -6,8 +6,9 @@ vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
 
 import { ResendVerificationEmailInteractor } from "../resend-verification-email.interactor";
 
-function buildInteractor(session: { email: string; emailVerified?: boolean } | null) {
+function buildInteractor(session: { email: string; emailVerified?: boolean } | null, pendingEmail: string | null = null) {
   const sendVerificationCode = vi.fn().mockResolvedValue("sent");
+  const sendPendingSignupCode = vi.fn().mockResolvedValue("sent");
   const getInteractiveSession = vi
     .fn()
     .mockResolvedValue(
@@ -16,9 +17,11 @@ function buildInteractor(session: { email: string; emailVerified?: boolean } | n
   const interactor = new ResendVerificationEmailInteractor({
     getInteractiveSession,
     sendVerificationCode,
+    sendPendingSignupCode,
+    pendingSignupEmail: vi.fn().mockResolvedValue(pendingEmail),
   } as unknown as AuthService);
 
-  return { interactor, sendVerificationCode };
+  return { interactor, sendVerificationCode, sendPendingSignupCode };
 }
 
 beforeEach(() => {
@@ -33,11 +36,19 @@ describe("ResendVerificationEmailInteractor", () => {
     expect(sendVerificationCode).toHaveBeenCalledExactlyOnceWith("owner@example.com");
   });
 
-  it("refuses without a browser session, so nobody can trigger mail to an arbitrary address", async () => {
-    const { interactor, sendVerificationCode } = buildInteractor(null);
+  it("refuses without a browser session or a pending sign-up, so nobody can trigger mail to an arbitrary address", async () => {
+    const { interactor, sendVerificationCode, sendPendingSignupCode } = buildInteractor(null);
 
     await expect(interactor.invoke()).resolves.toEqual({ ok: false, error: "signedOut" });
     expect(sendVerificationCode).not.toHaveBeenCalled();
+    expect(sendPendingSignupCode).not.toHaveBeenCalled();
+  });
+
+  it("sends a new code for the address this browser signed up with, before any session exists", async () => {
+    const { interactor, sendPendingSignupCode } = buildInteractor(null, "new@example.com");
+
+    await expect(interactor.invoke()).resolves.toEqual({ ok: true });
+    expect(sendPendingSignupCode).toHaveBeenCalledExactlyOnceWith("new@example.com");
   });
 
   it("sends nothing to an address that is already confirmed", async () => {
