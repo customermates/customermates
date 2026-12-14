@@ -1,6 +1,6 @@
 "use client";
 
-import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { ChipColor } from "@/constants/chip-colors";
 import type { PlannerEntry } from "@/features/planner/planner-entries";
 import type { TimedPlannerPosition } from "@/features/planner/planner-week-layout";
@@ -23,7 +23,7 @@ import {
   CalendarDrag,
   CalendarResizeHandle,
   useCalendarDrag,
-  useCalendarDraggable,
+  useCalendarEntryButton,
 } from "../../records/[typeId]/components/record-calendar-drag";
 
 const HOUR_HEIGHT = 48;
@@ -61,58 +61,36 @@ const ScheduleEntry = observer(function ScheduleEntry({
 }) {
   const t = useTranslations();
   const format = useRecordValueFormat();
-  const drag = useCalendarDrag();
   const { item, start, end, column, columns } = position;
-  const row = store.items.find((candidate) => candidate.id === item.id);
-  const movable = Boolean(row && store.canMoveCalendarRecord(row));
-  const resizable = Boolean(row && movable && store.canResizeCalendarRecord(row));
   const id = `${item.id}:${day}`;
-  const { attributes, listeners, setNodeRef } = useCalendarDraggable({
-    id,
+  const { movable, resizable, pending, setNodeRef, props } = useCalendarEntryButton({
+    store,
     recordId: item.id,
-    edge: "move",
+    id,
     day,
-    disabled: !movable,
+    label: t("DataView.calendar.entryLabel", { name, date }),
+    onOpen: (target) => onOpen(item, target),
   });
-  const dragKeyDown = (listeners as { onKeyDown?: (event: ReactKeyboardEvent<HTMLElement>) => void } | undefined)
-    ?.onKeyDown;
   return (
     <CalendarEntryTooltip date={date} name={name} source={item.sourceLabel}>
       <div
         ref={setNodeRef}
-        {...(movable ? attributes : {})}
-        {...(movable ? listeners : {})}
-        aria-label={t("DataView.calendar.entryLabel", { name, date })}
-        aria-roledescription={movable ? t("DataView.calendar.movableEntry") : undefined}
+        {...props}
         className={cn(
           "group/entry absolute cursor-pointer select-none overflow-hidden rounded-md border border-background px-1.5 py-1 text-left text-xs outline-none hover:brightness-95 focus-visible:z-20 focus-visible:ring-2 focus-visible:ring-ring",
           movable && "touch-manipulation",
-          drag.pending.has(item.id) && "z-20 shadow-md ring-1 ring-ring/40",
+          pending && "z-20 shadow-md ring-1 ring-ring/40",
         )}
         data-calendar-entry={item.id}
         data-calendar-entry-end={item.entry.end}
         data-calendar-entry-start={item.entry.start}
         data-planner-schedule-entry={item.id}
-        role="button"
         style={{
           ...calendarEntryColorStyle(color),
           top: (start / 60) * HOUR_HEIGHT,
           height: Math.max(18, ((end - start) / 60) * HOUR_HEIGHT),
           left: `${(column / columns) * 100}%`,
           width: `${100 / columns}%`,
-        }}
-        tabIndex={0}
-        onClick={(event) => {
-          if (!drag.wasDragged()) onOpen(item, event.currentTarget);
-        }}
-        onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
-          if (event.key === "Enter" || (!movable && event.key === " ")) {
-            event.preventDefault();
-            onOpen(item, event.currentTarget);
-            return;
-          }
-          if (movable) dragKeyDown?.(event);
         }}
       >
         {resizable && item.entry.start === day && (
