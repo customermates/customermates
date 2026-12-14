@@ -5,6 +5,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import type { RecordEditorResult } from "@/features/records/get-record-editor.interactor";
 import type { TrashedRecordInfo } from "@/features/trash/trash.schema";
+import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useRouter } from "@/i18n/navigation";
 import { RecordEditorStore } from "./record-editor.store";
@@ -55,11 +56,12 @@ const RecordDetailPageContent = observer(function RecordDetailPage({
     [root, store, root.userStore.user?.companyId, root.userStore.user?.id],
   );
   useEffect(() => root.recordWorkspaceStore.subscribe(store.refreshRecord), [root, store]);
-  useEffect(() => store.setTrash(trash ?? null), [store, trash]);
+  useApplyOnChange(trash ?? null, store.setTrash);
   useApplyOnChange(initial, store.receiveLatest);
-  const type = store.presentation.model.types.find((type) => type.id === store.presentation.typeId);
-  const title = store.record?.fields.find((field) => field.fieldId === type?.primaryFieldId)?.result;
-  const name = store.record ? recordDisplayName(title, type?.label, t) : (type?.label ?? t("RecordModel.record"));
+  const type = store.type;
+  const name = store.record
+    ? recordDisplayName(store.titleResult, type?.label, t)
+    : (type?.label ?? t("RecordModel.record"));
   const avatar = store.presentation.model.capabilities.find(
     (binding) => binding.kind === "avatar" && binding.typeId === type?.id,
   );
@@ -69,7 +71,7 @@ const RecordDetailPageContent = observer(function RecordDetailPage({
   const pictureUrl = image?.state === "value" && image.value.kind === "text" ? image.value.value : null;
   const recordId = store.record?.ref.recordId;
   useEffect(() => {
-    const key = `records:${initial.typeId}`;
+    const key = recordSurfaceKey(initial.typeId);
     root.layoutStore.setRuntimeIdentity({
       scope: "entity",
       key,

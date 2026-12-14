@@ -10,6 +10,7 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { RecordRef } from "@/features/records/record-model.schema";
 
+import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useApplyOnChange } from "@/hooks/use-apply-on-change";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -78,7 +79,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
     [root, store],
   );
   useEffect(() => {
-    const key = `records:${presentation.typeId}`;
+    const key = recordSurfaceKey(presentation.typeId);
     root.layoutStore.setRuntimeIdentity({
       scope: "entity",
       key,
