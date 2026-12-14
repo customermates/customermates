@@ -74,7 +74,7 @@ export const markdownBaseComponents: Pick<
     </AppLink>
   ),
   blockquote: ({ className, children }) => (
-    <Alert className={cn("text-primary-600 [&_li]:text-primary-600! [&_p]:text-primary-600!", className)}>
+    <Alert className={className}>
       <AlertDescription>{children}</AlertDescription>
     </Alert>
   ),

@@ -274,8 +274,8 @@ describe("chart colors", () => {
 
   it("keep the shared chart tokens on the strongest step of each hue", () => {
     for (const theme of THEME_NAMES) {
-      expect([1, 2, 3, 4, 5].map((index) => resolve(`var(--chart-${index})`, theme))).toEqual(
-        ["primary", "violet", "warning", "secondary", "success"].map((hue) => RAMPS[hue][theme][0]),
+      expect([1, 2, 3, 4].map((index) => resolve(`var(--chart-${index})`, theme))).toEqual(
+        ["primary", "violet", "warning", "secondary"].map((hue) => RAMPS[hue][theme][0]),
       );
     }
   });

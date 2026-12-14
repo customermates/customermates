@@ -314,7 +314,7 @@ const PALETTE_COLOR =
 const LITERAL_COLOR =
   /(?<=^|[[(:,\s=])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?|oklch)\(/;
 
-const COLOR_OWNERS = new Set(["components/ui/button.tsx"]);
+const COLOR_OWNERS = new Set<string>();
 
 const COLOR_EXEMPTIONS: Allowlist = {
   "features/messaging/email-frame.tsx": "styles the sandboxed email document, which cannot read app tokens",

@@ -7,8 +7,6 @@
 :root,
 .light {
   --mk-ink: var(--foreground);
-  --mk-paper: var(--background);
-  --mk-surface: var(--card);
   --mk-muted: var(--muted-foreground);
   --mk-agent: var(--foreground);
 
@@ -34,7 +32,6 @@
   --mk-particle-amber: oklch(0.77 0.16 70);
   --mk-particle-clay: oklch(0.67 0.13 40);
 
-  --mk-radius-xs: 0.375rem;
   --mk-radius-sm: 0.625rem;
   --mk-radius-md: 0.875rem;
   --mk-radius-lg: 1.25rem;
