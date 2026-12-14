@@ -2189,6 +2189,7 @@
       "wikiEditTextAmbiguous": "O texto a substituir aparece mais de uma vez. Inclua mais do texto ao redor para que corresponda a um só lugar.",
       "wikiEditTextNotFound": "O texto a substituir não está na página. Copie-o exatamente de uma leitura recente da página.",
       "wikiGuideExists": "Esta Base de conhecimento já tem um Guia de operação. Atualize o guia existente.",
+      "wikiMarkedText": "O texto de uma página da Base de conhecimento não pode conter as linhas de marcação de conteúdo não confiável que os resultados de ferramentas colocam em volta do texto. Remova essas linhas de marcação e envie apenas o texto da página.",
       "wikiNotEmpty": "Esta ação exige uma Base de conhecimento vazia.",
       "wikiPageConflict": "Esta página da Base de conhecimento mudou depois que você a abriu. Recarregue-a e tente novamente.",
       "wikiPageNotFound": "Página da Base de conhecimento não encontrada ou inacessível.",

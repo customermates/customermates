@@ -2189,6 +2189,7 @@
       "wikiEditTextAmbiguous": "De te vervangen tekst komt meer dan één keer voor. Neem meer omliggende tekst mee zodat hij op één plek past.",
       "wikiEditTextNotFound": "De te vervangen tekst staat niet op de pagina. Kopieer hem precies uit een verse lezing van de pagina.",
       "wikiGuideExists": "Deze kennisbank heeft al een werkhandleiding. Werk in plaats daarvan de bestaande handleiding bij.",
+      "wikiMarkedText": "De tekst van een kennisbankpagina mag de markeringsregels voor onbetrouwbare inhoud niet bevatten die toolresultaten rond tekst plaatsen. Verwijder die markeringsregels en stuur alleen de paginatekst.",
       "wikiNotEmpty": "Deze actie vereist een lege kennisbank.",
       "wikiPageConflict": "Deze kennisbankpagina is gewijzigd nadat je deze opende. Laad de pagina opnieuw en probeer het nogmaals.",
       "wikiPageNotFound": "Kennisbankpagina niet gevonden of niet toegankelijk.",

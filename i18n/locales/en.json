@@ -2189,6 +2189,7 @@
       "wikiEditTextAmbiguous": "The text to replace occurs more than once. Include more of the surrounding text so it matches one place.",
       "wikiEditTextNotFound": "The text to replace was not found on the page. Copy it exactly from a fresh read of the page.",
       "wikiGuideExists": "This Knowledge Base already has an Operating Guide. Update the existing guide instead.",
+      "wikiMarkedText": "Knowledge Base page text cannot contain the untrusted-content marker lines that tool results put around text. Remove those marker lines and send the page text alone.",
       "wikiNotEmpty": "This action requires an empty Knowledge Base.",
       "wikiPageConflict": "This Knowledge Base page changed after you opened it. Reload it and try again.",
       "wikiPageNotFound": "Knowledge Base page not found or not accessible.",

@@ -2,6 +2,11 @@ import { decode } from "@toon-format/toon";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ForbiddenError } from "@/core/errors/app-errors";
+import {
+  UNTRUSTED_RECORD_TEXT_CLOSE,
+  UNTRUSTED_RECORD_TEXT_HANDLING,
+  UNTRUSTED_RECORD_TEXT_OPEN,
+} from "@/features/mcp-tools/untrusted-record-content";
 import { createMockUser } from "@/tests/helpers/mock-user";
 import { createMockDiModule, MOCK_ENV_MODULE, MOCK_ZOD_MODULE } from "@/tests/helpers/interactor-test-setup";
 
@@ -91,6 +96,7 @@ const page = {
   id: PAGE_ID,
   title: "Voice",
   markdown: "",
+  verifiedAt: new Date("2026-09-13T13:00:00Z") as Date | null,
   createdAt: new Date("2026-09-01T12:00:00Z"),
   updatedAt: new Date("2026-09-13T12:00:00Z"),
 };
@@ -314,7 +320,7 @@ describe("managed Wiki retrieval tools", () => {
       ].join("\n");
       calls.get.mockResolvedValue({
         ok: true,
-        data: { ...page, markdown: hostileMarkdown },
+        data: { ...page, markdown: hostileMarkdown, verifiedAt: null },
       });
       calls.update.mockRejectedValue(new ForbiddenError("Wiki Manage denied"));
       const deps = dependencies();
@@ -330,7 +336,10 @@ describe("managed Wiki retrieval tools", () => {
         id: PAGE_ID,
         offset: 0,
       });
-      expect((decode(read.result) as WikiChunk).markdownChunk).toBe(hostileMarkdown);
+      expect(read.result.startsWith(`${UNTRUSTED_RECORD_TEXT_HANDLING}\n\n`)).toBe(true);
+      expect((decode(read.result.slice(UNTRUSTED_RECORD_TEXT_HANDLING.length + 2)) as WikiChunk).markdownChunk).toBe(
+        `${UNTRUSTED_RECORD_TEXT_OPEN}\n${hostileMarkdown}\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
+      );
 
       const deniedUpdate = await execute(tools.manage_wiki_pages, {
         action: "update",

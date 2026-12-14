@@ -2189,6 +2189,7 @@
       "wikiEditTextAmbiguous": "Il testo da sostituire compare più volte. Includi più testo circostante perché corrisponda a un solo punto.",
       "wikiEditTextNotFound": "Il testo da sostituire non si trova nella pagina. Copialo esattamente da una lettura recente della pagina.",
       "wikiGuideExists": "Questa base di conoscenza ha già una guida operativa. Aggiorna la guida esistente.",
+      "wikiMarkedText": "Il testo di una pagina della base di conoscenza non può contenere le righe di marcatura dei contenuti non attendibili che i risultati degli strumenti mettono intorno al testo. Rimuovi queste righe di marcatura e invia solo il testo della pagina.",
       "wikiNotEmpty": "Questa azione richiede una base di conoscenza vuota.",
       "wikiPageConflict": "Questa pagina della base di conoscenza è cambiata dopo che l’hai aperta. Ricaricala e riprova.",
       "wikiPageNotFound": "Pagina della base di conoscenza non trovata o non accessibile.",

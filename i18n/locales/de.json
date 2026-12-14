@@ -2189,6 +2189,7 @@
       "wikiEditTextAmbiguous": "Der zu ersetzende Text kommt mehrfach vor. Nimm mehr vom umgebenden Text dazu, damit er nur auf eine Stelle passt.",
       "wikiEditTextNotFound": "Der zu ersetzende Text steht nicht auf der Seite. Kopiere ihn genau aus einem frischen Abruf der Seite.",
       "wikiGuideExists": "Diese Wissensdatenbank hat bereits einen Betriebsleitfaden. Aktualisiere stattdessen den vorhandenen Leitfaden.",
+      "wikiMarkedText": "Seitentext der Wissensdatenbank darf die Markierungszeilen für nicht vertrauenswürdigen Inhalt nicht enthalten, die Tool-Ergebnisse um Text setzen. Entferne diese Markierungszeilen und sende nur den Seitentext.",
       "wikiNotEmpty": "Diese Aktion erfordert eine leere Wissensdatenbank.",
       "wikiPageConflict": "Diese Wissensdatenbank-Seite wurde geändert, nachdem du sie geöffnet hast. Lade sie neu und versuche es erneut.",
       "wikiPageNotFound": "Wissensdatenbank-Seite nicht gefunden oder nicht zugänglich.",

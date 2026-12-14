@@ -2189,6 +2189,7 @@
       "wikiEditTextAmbiguous": "Le texte à remplacer apparaît plusieurs fois. Ajoutez du texte autour pour qu’il ne corresponde qu’à un seul endroit.",
       "wikiEditTextNotFound": "Le texte à remplacer est introuvable sur la page. Copiez-le exactement depuis une lecture récente de la page.",
       "wikiGuideExists": "Cette base de connaissances a déjà un guide opérationnel. Mettez à jour le guide existant.",
+      "wikiMarkedText": "Le texte d’une page de la base de connaissances ne peut pas contenir les lignes de marquage de contenu non fiable que les résultats d’outils placent autour du texte. Supprimez ces lignes de marquage et envoyez uniquement le texte de la page.",
       "wikiNotEmpty": "Cette action nécessite une base de connaissances vide.",
       "wikiPageConflict": "Cette page de la base de connaissances a été modifiée après son ouverture. Rechargez-la et réessayez.",
       "wikiPageNotFound": "Page de la base de connaissances introuvable ou inaccessible.",

@@ -89,6 +89,7 @@ export class GetWikiCatalogInteractor extends AuthenticatedInteractor<WikiCatalo
       url: wikiPageUrl(env.BASE_URL, slug, page.id),
       markdown,
       nextOffset: markdown.length < page.markdown.length ? markdown.length : null,
+      ...(page.verifiedAt ? { verifiedAt: page.verifiedAt } : {}),
     };
   }
 }

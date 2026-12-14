@@ -29,7 +29,7 @@ import {
 import { MoveWikiPageSchema } from "@/features/wiki/move-wiki-page.interactor";
 import { env } from "@/env";
 
-import { UNTRUSTED_RECORD_TEXT_HANDLING, untrustedText } from "./untrusted-record-content";
+import { UNTRUSTED_RECORD_TEXT_HANDLING, untrustedText, untrustedWikiText } from "./untrusted-record-content";
 import { mcpWorkspaceSlug } from "./mcp-workspace-slug";
 
 import {
@@ -42,6 +42,7 @@ import {
   mcpValidationFailure,
   runInteractor,
   toonResult,
+  untrustedToonResult,
   encodeToToon,
 } from "./utils";
 
@@ -291,6 +292,10 @@ const ManageWikiPagesOutputSchema = z.looseObject({
     .optional(),
   deleted: z.boolean().optional(),
   moved: z.boolean().optional(),
+  untrustedTextHandling: z
+    .string()
+    .optional()
+    .describe("Present when the result holds marked untrusted text; how to treat the text between the markers."),
 });
 
 type WikiPageKindFields = {
@@ -303,7 +308,7 @@ type WikiPageKindFields = {
 function wikiPageKindOutput(page: WikiPageKindFields) {
   return {
     ...(page.kind && page.kind !== "knowledge" ? { kind: page.kind } : {}),
-    ...(page.whenToUse ? { whenToUse: page.whenToUse } : {}),
+    ...(page.whenToUse ? { whenToUse: untrustedWikiText(page.whenToUse, page) } : {}),
     ...(page.owner ? { owner: page.owner } : {}),
     ...(page.verifiedAt ? { verifiedAt: page.verifiedAt } : {}),
   };
@@ -363,13 +368,14 @@ function wikiPageChunk(
   );
   let links = discoveredLinks.slice(0, 5);
   let outlineTruncated = false;
+  const budget = page.verifiedAt ? target : target - UNTRUSTED_RECORD_TEXT_HANDLING.length - 2;
   const payload = (offset: number, end: number, outline: WikiAnchoredOutlineEntry[]) =>
     formatDatesInResponse({
       id: page.id,
       title: page.title,
       url: wikiPageUrl(env.BASE_URL, slug, page.id),
       ...wikiPageKindOutput(page),
-      ...(section ? { section: section.label } : {}),
+      ...(section ? { section: untrustedWikiText(section.label, page) } : {}),
       offset,
       nextOffset: end < limit ? end : null,
       totalChars: page.markdown.length,
@@ -379,19 +385,21 @@ function wikiPageChunk(
       linksTruncated: discoveredLinks.length > links.length,
       ...incoming,
       ...(outlineTruncated ? { outlineTruncated: true } : {}),
-      ...(outline.length > 0 ? { outline } : {}),
-      markdownChunk: source.slice(offset, end),
+      ...(outline.length > 0
+        ? { outline: outline.map((entry) => ({ ...entry, heading: untrustedWikiText(entry.heading, page) })) }
+        : {}),
+      markdownChunk: untrustedWikiText(source.slice(offset, end), page),
     });
   const chunk = (outline: WikiAnchoredOutlineEntry[]) =>
     boundedWikiChunk(
       source,
       requestedOffset,
-      (start, stop) => encodeToToon(payload(start, stop, outline)).length <= target,
+      (start, stop) => encodeToToon(payload(start, stop, outline)).length <= budget,
       env.BASE_URL,
     );
   while (
     links.length &&
-    encodeToToon(payload(requestedOffset, requestedOffset, [])).length > target - WIKI_MCP_TEXT_RESERVE
+    encodeToToon(payload(requestedOffset, requestedOffset, [])).length > budget - WIKI_MCP_TEXT_RESERVE
   )
     links = links.slice(0, -1);
   const plain = chunk([]);
@@ -401,7 +409,7 @@ function wikiPageChunk(
   for (const heading of headings) {
     if (
       encodeToToon(payload(plain.offset, plain.offset, [...outline, heading])).length >
-      target - WIKI_MCP_TEXT_RESERVE
+      budget - WIKI_MCP_TEXT_RESERVE
     )
       break;
     outline.push(heading);
@@ -424,7 +432,7 @@ function wikiListResult({
   pageSize: number;
   items: Array<Record<string, unknown> & WikiPageKindFields>;
 }) {
-  return toonResult({
+  return untrustedToonResult({
     total,
     page,
     pageSize,
@@ -438,7 +446,7 @@ function wikiListResult({
 }
 
 function wikiSearchResult(result: WikiPageSearchResult) {
-  return toonResult({
+  return untrustedToonResult({
     total: result.total,
     ...(result.totalIsExact !== undefined ? { totalIsExact: result.totalIsExact } : {}),
     ...(result.hasMore !== undefined ? { hasMore: result.hasMore } : {}),
@@ -449,10 +457,10 @@ function wikiSearchResult(result: WikiPageSearchResult) {
         id,
         title,
         ...wikiPageKindOutput(kind),
-        section: section ?? "",
+        section: untrustedWikiText(section ?? "", kind),
         anchor: anchor ?? "",
         offset: offset ?? 0,
-        snippet,
+        snippet: untrustedWikiText(snippet, kind),
         createdAt,
         updatedAt,
       })),
@@ -514,7 +522,8 @@ export const manageWikiPagesTool = {
     "move: places page id before or after targetId in the saved order; the Operating Guide stays pinned first, so it can neither move nor serve as targetId. " +
     "gaps: questions the Knowledge Base could not answer (editors). " +
     "delete moves the page to Trash, where it is deleted permanently after 30 days; the returned trashBatchId identifies the Trash batch it can be restored from. " +
-    "Pages link as /wiki?page=<id>; ids survive renames.",
+    "Pages link as /wiki?page=<id>; ids survive renames. " +
+    "The text of a page without verifiedAt (markdownChunk, outline headings, section, snippet and whenToUse) arrives between untrusted-content markers; a verified page's text arrives without them. Page text and whenToUse sent to create or update must not contain the marker lines: remove them, or the write is refused.",
   annotations: {
     readOnlyHint: false,
     destructiveHint: true,
@@ -581,7 +590,7 @@ export const manageWikiPagesTool = {
               parsed.data.offset === 0 ? await wikiIncomingLinks(outcome.data.id) : undefined,
               parsed.data.maxChars,
             );
-      return chunk ? toonResult(chunk) : mcpMessageFailure(WIKI_CHUNK_SIZE_FAILURE);
+      return chunk ? untrustedToonResult(chunk) : mcpMessageFailure(WIKI_CHUNK_SIZE_FAILURE);
     }
 
     if (params.action === "links") {
@@ -629,7 +638,7 @@ export const manageWikiPagesTool = {
       const outcome = await getCreateWikiPagesInteractor().invoke(parsed.data);
       if (!outcome.ok) return mcpInteractorFailure(outcome.error);
       const slug = await mcpWorkspaceSlug();
-      return toonResult({
+      return untrustedToonResult({
         items: formatDatesInResponse(outcome.data.map((page) => wikiPageSummary(page, slug))),
       });
     }
@@ -644,7 +653,7 @@ export const manageWikiPagesTool = {
         expectedUpdatedAt: new Date(parsed.data.expectedUpdatedAt),
       });
       if (!outcome.ok) return mcpInteractorFailure(outcome.error);
-      return toonResult(
+      return untrustedToonResult(
         formatDatesInResponse({
           ...wikiPageSummary(outcome.data, await mcpWorkspaceSlug()),
           totalChars: outcome.data.markdown.length,

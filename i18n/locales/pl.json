@@ -2189,6 +2189,7 @@
       "wikiEditTextAmbiguous": "Tekst do zastąpienia występuje więcej niż raz. Dodaj więcej otaczającego tekstu, aby pasował do jednego miejsca.",
       "wikiEditTextNotFound": "Tekstu do zastąpienia nie ma na stronie. Skopiuj go dokładnie ze świeżego odczytu strony.",
       "wikiGuideExists": "Ta Baza wiedzy ma już Przewodnik operacyjny. Zaktualizuj istniejący przewodnik.",
+      "wikiMarkedText": "Tekst strony Bazy wiedzy nie może zawierać wierszy znaczników niezaufanej treści, które wyniki narzędzi umieszczają wokół tekstu. Usuń te wiersze znaczników i wyślij sam tekst strony.",
       "wikiNotEmpty": "Ta czynność wymaga pustej Bazy wiedzy.",
       "wikiPageConflict": "Ta strona Bazy wiedzy zmieniła się po jej otwarciu. Załaduj ją ponownie i spróbuj jeszcze raz.",
       "wikiPageNotFound": "Nie znaleziono strony Bazy wiedzy lub brak do niej dostępu.",

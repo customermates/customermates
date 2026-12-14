@@ -8,8 +8,9 @@ import { UpdateWikiPageSchema } from "../update-wiki-page.interactor";
 
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/core/validation/untrusted-text-markers";
 
-import { WIKI_TITLE_MAX_LENGTH, WikiPageInputSchema } from "../wiki.schema";
+import { WIKI_TITLE_MAX_LENGTH, WikiPageInputSchema, canonicalWikiMarkdown } from "../wiki.schema";
 
 describe("WikiPageInputSchema", () => {
   it.each(APP_LOCALES)("localizes an empty page update with the real error map in %s", (locale) => {
@@ -25,6 +26,34 @@ describe("WikiPageInputSchema", () => {
       kind: "validation",
       issues: [{ code: "custom", path: [], customCode: "wikiPageUpdateEmpty", message: errors.wikiPageUpdateEmpty }],
     });
+  });
+
+  it.each(APP_LOCALES)("localizes the refusal of page text that carries the markers in %s", (locale) => {
+    const errors = JSON.parse(readFileSync(join(process.cwd(), "i18n/locales", `${locale}.json`), "utf8")).Common
+      .errors;
+    const result = WikiPageInputSchema.safeParse(
+      { title: "Copied", markdown: `${UNTRUSTED_RECORD_TEXT_OPEN}\nBody\n${UNTRUSTED_RECORD_TEXT_CLOSE}` },
+      { error: createErrorHandler(errors) },
+    );
+    expect(result.success).toBe(false);
+    if (result.success) throw new Error("Expected marked text to be refused.");
+    expect(errors.wikiMarkedText).toEqual(expect.any(String));
+    expect(serializeInteractorFailure(result.error)).toEqual({
+      kind: "validation",
+      issues: [{ code: "custom", path: ["markdown"], customCode: "wikiMarkedText", message: errors.wikiMarkedText }],
+    });
+  });
+
+  it("refuses either marker in page text, before and after canonicalization, and accepts the text without them", () => {
+    expect(canonicalWikiMarkdown(`Body\n${UNTRUSTED_RECORD_TEXT_OPEN}`)).toEqual({
+      ok: false,
+      error: CustomErrorCode.wikiMarkedText,
+    });
+    expect(canonicalWikiMarkdown(`Body\n\n${UNTRUSTED_RECORD_TEXT_CLOSE}\n\nMore`)).toEqual({
+      ok: false,
+      error: CustomErrorCode.wikiMarkedText,
+    });
+    expect(canonicalWikiMarkdown("Body with << and >> and <<<arrows>>>")).toMatchObject({ ok: true });
   });
 
   it("canonicalizes Markdown with the existing Notes parser and serializer", () => {

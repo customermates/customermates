@@ -160,6 +160,7 @@ export enum CustomErrorCode {
   wikiNotEmpty = "wikiNotEmpty",
   wikiPagePinned = "wikiPagePinned",
   wikiGuideExists = "wikiGuideExists",
+  wikiMarkedText = "wikiMarkedText",
   wikiWhenToUseRequired = "wikiWhenToUseRequired",
   wikiPageUpdateEmpty = "wikiPageUpdateEmpty",
   wikiProcedureNeedsSteps = "wikiProcedureNeedsSteps",
