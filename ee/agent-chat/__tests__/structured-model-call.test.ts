@@ -13,12 +13,14 @@ import { MockLanguageModelV4 } from "ai/test";
 import { getStructuredCallProviderOptions } from "@/ee/agent-chat/agent-provider-options";
 import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 import { PlanViewsWireSchema } from "@/ee/workspace-setup/workspace-setup-wire";
+import { ComposeModelOutputSchema } from "@/ee/automation-compose/compose-automation.schema";
 
 import {
   STRUCTURED_OUTPUT_MAX_UNION_TYPES,
   generateStructuredObject,
   structuredCallWorstCaseMicrocents,
   structuredOutputUnionTypes,
+  structuredWireSchema,
   readUnconstrainedOutput,
   salvageArrayElements,
 } from "../structured-model-call";
@@ -390,6 +392,53 @@ describe("structured output the provider did not constrain", () => {
       output: null,
       rejection: "The answer was cut off at the output limit; keep it shorter.",
     });
+  });
+
+  it("sends a union-rooted schema with an object root and returns the unwrapped answer", async () => {
+    provider.generate.mockResolvedValue({
+      output: { value: { status: "refused", reason: "unclear" } },
+      usage: { inputTokens: 10, outputTokens: 5 },
+    });
+    const result = await generateStructuredObject({
+      label: "Automation composer",
+      model: AGENT_MODELS.setupDrafting,
+      schema: ComposeModelOutputSchema,
+      system: "system",
+      prompt: "prompt",
+    });
+
+    expect(result.output).toEqual({ status: "refused", reason: "unclear" });
+    const sent = provider.generate.mock.calls[0][0].output;
+    const jsonSchema = (await sent.responseFormat).schema as { type?: string; properties?: Record<string, unknown> };
+    expect(jsonSchema.type).toBe("object");
+    expect(Object.keys(jsonSchema.properties ?? {})).toEqual(["value"]);
+  });
+
+  it("unwraps a union-rooted answer that is recovered from unconstrained text", async () => {
+    rejectWith(
+      new ai.NoObjectGeneratedError({
+        message: "no object",
+        text: JSON.stringify({ value: { status: "refused", reason: "unsupported" } }),
+        response: { id: "r", timestamp: new Date(0), modelId: "m" },
+        usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 },
+        finishReason: "stop",
+      } as never),
+    );
+    const result = await generateStructuredObject({
+      label: "Automation composer",
+      model: AGENT_MODELS.setupDrafting,
+      schema: ComposeModelOutputSchema,
+      system: "system",
+      prompt: "prompt",
+    });
+
+    expect(result.output).toEqual({ status: "refused", reason: "unsupported" });
+  });
+
+  it("sends an object-rooted schema unchanged", () => {
+    const schema = z.object({ title: z.string() });
+    expect(structuredWireSchema(schema).wire).toBe(schema);
+    expect(z.toJSONSchema(structuredWireSchema(ComposeModelOutputSchema).wire, { io: "input" }).type).toBe("object");
   });
 
   it("counts the union-typed nodes that turn off constrained decoding", () => {
