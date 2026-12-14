@@ -38,7 +38,7 @@ vi.mock("@/components/ui/sidebar", () => ({
   SidebarResizeHandle: () => null,
   useSidebar: () => ({ isMobile: false, setOpenMobile: vi.fn() }),
 }));
-vi.mock("@/components/modal", () => ({ AppModal: () => null }));
+vi.mock("@/components/modal/app-modal", () => ({ AppModal: () => null }));
 vi.mock("../navigation/nav-header", () => ({ NavHeader: () => null }));
 vi.mock("../navigation/area-nav", () => ({ AreaNav: () => null }));
 vi.mock("../navigation/nav-sections", () => ({ NavSections: () => null, useResolvedSidebar: () => null }));

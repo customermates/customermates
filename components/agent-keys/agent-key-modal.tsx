@@ -10,7 +10,7 @@ import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { Alert } from "@/components/shared/alert";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import {

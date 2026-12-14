@@ -3,7 +3,7 @@
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { AppForm } from "@/components/forms/form-context";
 import { FormTextarea } from "@/components/forms/form-textarea";
 import { AppCard } from "@/components/card/app-card";

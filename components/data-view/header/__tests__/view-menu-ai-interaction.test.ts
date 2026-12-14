@@ -96,7 +96,7 @@ vi.mock("@/components/data-view/use-filter-field-label", () => ({
 vi.mock("@/components/data-view/filter-palette/filter-palette", () => ({
   FilterPalette: () => null,
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/responsive-overlay", () => ({
   ResponsiveOverlay: ({
     children,
     footer,

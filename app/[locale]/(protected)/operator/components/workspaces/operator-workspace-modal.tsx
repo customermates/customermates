@@ -13,7 +13,7 @@ import { SubscriptionPlan as SubscriptionPlanEnum } from "@/generated/prisma";
 import { MAX_ENTERPRISE_FILE_STORAGE_GB_PER_USER } from "@/ee/operator/operator.schema";
 import { ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER, GIB } from "@/core/commercial/plan-catalog";
 
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppCard } from "@/components/card/app-card";

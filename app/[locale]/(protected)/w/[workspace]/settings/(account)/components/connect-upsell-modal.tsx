@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { Button } from "@/components/ui/button";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { AppLink } from "@/components/shared/app-link";
 import { UpsellCardBody, UpsellCardHeader } from "@/components/shared/upsell-card";
 import { useRootStore } from "@/core/stores/root-store.provider";

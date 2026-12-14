@@ -7,7 +7,7 @@ import { ArrowRight, CalendarIcon, ChevronLeft, KeyRound, Trash2 } from "lucide-
 
 import { AiConnectionFlow } from "@/components/ai-connection/ai-connection-flow";
 import { Button } from "@/components/ui/button";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";

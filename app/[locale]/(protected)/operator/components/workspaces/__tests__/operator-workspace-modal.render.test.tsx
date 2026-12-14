@@ -45,7 +45,7 @@ vi.mock("../../../workspaces/actions", () => ({
   getOperatorBillingUsageAction: () => new Promise(() => {}),
 }));
 vi.mock("../../../actions", () => ({ getOperatorWorkspaceTagsAction: () => new Promise(() => {}) }));
-vi.mock("@/components/modal", () => ({ AppModal: harness.passThrough }));
+vi.mock("@/components/modal/app-modal", () => ({ AppModal: harness.passThrough }));
 vi.mock("@/components/modal/confirm-dialog", () => ({ ConfirmDialog: () => null }));
 vi.mock("@/components/forms/unsaved-changes-bar", () => ({
   UnsavedChangesBar: ({ dirty = true, onSave }: { dirty?: boolean; onSave: () => void }) => (

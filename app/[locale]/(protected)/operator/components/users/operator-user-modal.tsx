@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { CircleSlash, RotateCcw } from "lucide-react";
 
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";

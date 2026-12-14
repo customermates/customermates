@@ -28,10 +28,6 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("leading-none font-semibold", className)} data-slot="card-title" {...props} />;
-}
-
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("px-6", className)} data-slot="card-content" {...props} />;
 }
@@ -42,4 +38,4 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-export { Card, CardHeader, CardFooter, CardTitle, CardContent };
+export { Card, CardHeader, CardFooter, CardContent };

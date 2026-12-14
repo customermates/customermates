@@ -20,7 +20,7 @@ import { isSpreadsheetFileName } from "@/features/data-transfer/import/xlsx/xlsx
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
-import { AppModal, AppModalTitle } from "@/components/modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { importRecordsAction } from "../../actions";
 import { AppCard } from "@/components/card/app-card";

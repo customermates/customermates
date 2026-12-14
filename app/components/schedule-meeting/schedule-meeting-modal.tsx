@@ -19,7 +19,7 @@ import { FormSwitch } from "@/components/forms/form-switch";
 import { FormTextarea } from "@/components/forms/form-textarea";
 import { AppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
-import { AppModal, type AppModalActions } from "@/components/modal";
+import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
 import { MeetingScopeChoice } from "./meeting-scope-choice";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { Alert } from "@/components/shared/alert";

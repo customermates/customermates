@@ -4,7 +4,7 @@ import type {
   AutomationDrawerMeta,
   AutomationRuntimeBadge,
 } from "@/components/automations/canvas/automation-drawer-shell";
-import type { AppModalActions } from "@/components/modal";
+import type { AppModalActions } from "@/components/modal/app-modal";
 import type { AutomationBuilderStore } from "./automation-builder.store";
 
 import { Copy, Trash2 } from "lucide-react";

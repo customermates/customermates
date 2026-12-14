@@ -12,7 +12,6 @@ import { isMovedToTrash } from "@/features/trash/moved-to-trash";
 export interface DeleteConfirmationData {
   title: string;
   message: string;
-  entityName?: string;
   confirmLabel?: string;
   confirmVariant?: "default" | "destructive";
   details?: Array<string | ConfirmationSentence>;

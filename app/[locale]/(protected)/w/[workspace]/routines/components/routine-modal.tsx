@@ -1,7 +1,8 @@
 "use client";
 
 import type { AutomationCanvasActions } from "@/components/automations/canvas/automation-canvas-types";
-import type { AppModalActionProps, AppModalActions } from "@/components/modal";
+import type { AppModalActions } from "@/components/modal/app-modal";
+import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 
 import { Copy, Play, RefreshCw, Trash2 } from "lucide-react";
 import { observer } from "mobx-react-lite";

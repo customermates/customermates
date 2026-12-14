@@ -70,7 +70,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
 vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (action: () => unknown) => action(),
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ children, title }: { children: ReactNode; title: string }) =>
     createElement("section", { "data-modal-title": title }, children),
 }));

@@ -19,7 +19,6 @@ export function useDeleteConfirmation() {
       message: entityName
         ? t("Common.deleteConfirmation.messageWithName", { name: entityName })
         : t("Common.deleteConfirmation.message"),
-      entityName,
       focusAfterConfirm,
       onConfirm,
       onRestored,
@@ -38,7 +37,6 @@ export function useDeleteConfirmation() {
     deleteConfirmationModalStore.onInitOrRefresh({
       title: t("Common.deleteConfirmation.title"),
       message: t("Common.deleteConfirmation.trashMessageWithName", { name: entityName }),
-      entityName,
       focusAfterConfirm,
       onConfirm,
       onRestored,
@@ -46,12 +44,8 @@ export function useDeleteConfirmation() {
     deleteConfirmationModalStore.open();
   }
 
-  function showConfirmation(data: Omit<DeleteConfirmationData, "entityName">) {
-    deleteConfirmationModalStore.onInitOrRefresh({
-      ...data,
-      focusAfterConfirm: data.focusAfterConfirm,
-      entityName: undefined,
-    });
+  function showConfirmation(data: DeleteConfirmationData) {
+    deleteConfirmationModalStore.onInitOrRefresh({ ...data });
     deleteConfirmationModalStore.open();
   }
 

@@ -10,7 +10,7 @@ import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { AppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { FormInput } from "@/components/forms/form-input";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { WORKSPACE_NAME_MAX_LENGTH } from "@/features/workspace/workspace.schema";

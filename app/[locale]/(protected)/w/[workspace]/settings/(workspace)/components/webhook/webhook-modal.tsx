@@ -11,7 +11,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { Alert } from "@/components/shared/alert";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";

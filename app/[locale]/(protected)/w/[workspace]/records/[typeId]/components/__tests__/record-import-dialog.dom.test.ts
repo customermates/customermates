@@ -12,7 +12,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ navigationGuard: {} }) }));
 vi.mock("../../../actions", () => ({ importRecordsAction: (...args: unknown[]) => importMock(...args) }));
 vi.mock("../xlsx-import-ports", () => ({ xlsxImportPorts: () => ({}) }));
-vi.mock("@/components/modal", async () => {
+vi.mock("@/components/modal/app-modal", async () => {
   const React = await import("react");
   return {
     AppModal: ({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) =>

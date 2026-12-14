@@ -19,7 +19,7 @@ import {
 import { MessagingProvider } from "@/generated/prisma";
 
 import { Avatar } from "@/components/ui/avatar";
-import { AppModal, type AppModalActions } from "@/components/modal";
+import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { EmailFrame } from "../email-frame";

@@ -12,7 +12,7 @@ import { useFilterPalette } from "./use-filter-palette";
 import { Button } from "@/components/ui/button";
 import { FilterPalette } from "@/components/data-view/filter-palette/filter-palette";
 import { MAX_APPLIED_FILTERS } from "@/components/data-view/filter-palette/filter-palette.store";
-import { ResponsiveOverlay } from "@/components/modal";
+import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useFilterFieldLabel } from "@/components/data-view/use-filter-field-label";
 
