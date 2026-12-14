@@ -14,6 +14,7 @@ import { baseExtensions } from "./editor-extensions";
 import { headingAnchors } from "./heading-anchor-extension";
 import { findPastedImageUrl } from "./image-extension";
 import { hasMarkdownBlockStructure, parseMarkdownToJSON } from "./editor.utils";
+import { opensSlashMenuAt } from "./slash-trigger";
 
 import { BubbleMenu } from "./bubble-menu";
 import { FormattingToolbar } from "./formatting-toolbar";
@@ -62,6 +63,7 @@ export function Editor({
   const t = useTranslations();
   const [showSlashMenu, setShowSlashMenu] = useState(false);
   const [slashAnchorRect, setSlashAnchorRect] = useState<EditorAnchorRect | null>(null);
+  const [slashTrigger, setSlashTrigger] = useState<number | null>(null);
   const [showBubbleMenu, setShowBubbleMenu] = useState(false);
   const [bubbleAnchorRect, setBubbleAnchorRect] = useState<EditorAnchorRect | null>(null);
   const [showTableMenu, setShowTableMenu] = useState(false);
@@ -150,10 +152,11 @@ export function Editor({
         },
       },
       handleKeyDown: (view, event) => {
-        if (event.key === "/" && !showSlashMenu) {
+        if (event.key === "/" && !showSlashMenu && !event.isComposing && opensSlashMenuAt(view.state)) {
           const { selection } = view.state;
           const coords = view.coordsAtPos(selection.from);
           const position = selection.from;
+          setSlashTrigger(position);
           setSlashAnchorRect({
             top: coords.top,
             left: coords.left,
@@ -164,7 +167,7 @@ export function Editor({
             },
           });
           setShowSlashMenu(true);
-          return true;
+          return false;
         }
 
         if (showSlashMenu && event.key === "Escape") {
@@ -293,7 +296,12 @@ export function Editor({
       )}
 
       {showSlashMenu && !readOnly && (
-        <SlashMenu anchorRect={slashAnchorRect} editor={editor} onClose={() => setShowSlashMenu(false)} />
+        <SlashMenu
+          anchorRect={slashAnchorRect}
+          editor={editor}
+          triggerPosition={slashTrigger}
+          onClose={() => setShowSlashMenu(false)}
+        />
       )}
 
       {toolbar && (!readOnly || onToolbarActivate) && (

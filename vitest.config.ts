@@ -95,6 +95,7 @@ export const domTestFiles = [
   "components/records/__tests__/record-operation-progress.dom.test.ts",
   "components/records/__tests__/record-file-preview.dom.test.ts",
   "components/records/__tests__/contact-value.dom.test.ts",
+  "components/editor/__tests__/slash-trigger.dom.test.ts",
   "core/utils/__tests__/use-is-truncated.test.ts",
   "components/data-view/__tests__/is-interactive-click.test.ts",
   "components/data-view/__tests__/data-table-grouping.test.tsx",
