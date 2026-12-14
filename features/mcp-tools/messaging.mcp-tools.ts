@@ -16,6 +16,7 @@ import {
   untrustedToonResult,
   type McpPageSize,
 } from "./utils";
+import { WRITE } from "./mcp-tool";
 import { untrustedText, withUntrustedRecordText } from "./untrusted-record-content";
 
 import { threadFolder } from "./thread-folder";
@@ -76,7 +77,7 @@ export const manageConversationRecordsTool = {
       result: z.union([ThreadRecordsResultSchema, ThreadRecordMutationResultSchema]),
     })
     .strict(),
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: WRITE,
   execute: (input: z.infer<typeof ManageThreadRecordsSchema>) =>
     input.action === "read"
       ? runInteractor(getReadThreadRecordsInteractor().invoke({ threadId: input.threadId }), (result) =>

@@ -8,6 +8,7 @@ import {
 } from "@/features/role/role-management.schema";
 import type { RoleDto } from "@/features/role/role.schema";
 import { mcpValidationFailure, runInteractor, toonResult } from "./utils";
+import { DESTRUCTIVE } from "./mcp-tool";
 
 const ManageRolesSchema = z
   .object({
@@ -42,7 +43,7 @@ export const manageRolesTool = {
   outputSchema: z.object({
     result: z.union([RoleApiEditorContextSchema, RoleApiMutationResultSchema, z.object({ deletedId: z.uuid() })]),
   }),
-  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: DESTRUCTIVE,
   execute: (input: z.infer<typeof ManageRolesSchema>) => {
     if (input.action === "read") {
       return runInteractor(getGetRoleEditorInteractor().invoke({ id: input.roleId, typeIds: input.typeIds }), (data) =>

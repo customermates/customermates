@@ -48,6 +48,11 @@ export type McpTool = {
   execute: (...args: never[]) => Promise<McpToolResult> | McpToolResult;
 };
 
+export const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+export const WRITE = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+export const DESTRUCTIVE = { ...WRITE, destructiveHint: true };
+export const OUTWARD = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true };
+
 export type McpToolExecutionResult =
   | {
       ok: true;

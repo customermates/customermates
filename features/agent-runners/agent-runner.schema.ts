@@ -9,6 +9,7 @@ import {
   AGENT_JOB_SUMMARY_MAX_CHARS,
   AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS,
 } from "@/features/agent-jobs/agent-job.schema";
+import { hasLoneSurrogate } from "@/features/agent-jobs/agent-job-text";
 
 const MINUTE_MS = 60_000;
 
@@ -73,14 +74,12 @@ export const AGENT_RUNNER_JOB_ERRORS = {
   timedOut: "timedOut",
 } as const;
 
-const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
-
-function storableText(maxLength: number) {
+function storableTextSchema(maxLength: number) {
   return zx
     .nulFreeText()
     .max(maxLength)
     .superRefine((value, ctx) => {
-      if (LONE_SURROGATE.test(value))
+      if (hasLoneSurrogate(value))
         ctx.addIssue({ code: "custom", message: "Text must not contain an unpaired surrogate character" });
     });
 }
@@ -174,22 +173,22 @@ const AttemptSchema = z
 export const AgentJobStartBodySchema = z.object({ attempt: AttemptSchema }).strict();
 
 const EventTimeSchema = z.iso.datetime({ offset: true }).describe("When the client produced the event.");
-const ToolCallIdSchema = storableText(120);
-const ToolNameSchema = storableText(120);
+const ToolCallIdSchema = storableTextSchema(120);
+const ToolNameSchema = storableTextSchema(120);
 
 export const AgentRunnerTranscriptEventSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("message"),
     at: EventTimeSchema,
     role: z.literal("assistant"),
-    text: storableText(AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS),
+    text: storableTextSchema(AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS),
   }),
   z.object({
     type: z.literal("toolCall"),
     at: EventTimeSchema,
     toolCallId: ToolCallIdSchema,
     name: ToolNameSchema,
-    argumentsDigest: storableText(AGENT_JOB_SUMMARY_MAX_CHARS),
+    argumentsDigest: storableTextSchema(AGENT_JOB_SUMMARY_MAX_CHARS),
   }),
   z.object({
     type: z.literal("toolResult"),
@@ -197,13 +196,13 @@ export const AgentRunnerTranscriptEventSchema = z.discriminatedUnion("type", [
     toolCallId: ToolCallIdSchema,
     name: ToolNameSchema,
     ok: z.boolean(),
-    summary: storableText(AGENT_JOB_SUMMARY_MAX_CHARS),
+    summary: storableTextSchema(AGENT_JOB_SUMMARY_MAX_CHARS),
   }),
   z.object({
     type: z.literal("finish"),
     at: EventTimeSchema,
     reason: z.enum(AGENT_JOB_FINISH_REASONS),
-    text: storableText(AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS).optional(),
+    text: storableTextSchema(AGENT_JOB_TRANSCRIPT_TEXT_MAX_CHARS).optional(),
   }),
 ]);
 export type AgentRunnerTranscriptEvent = Data<typeof AgentRunnerTranscriptEventSchema>;
@@ -225,8 +224,8 @@ export const AgentJobResultBodySchema = z
   .object({
     attempt: AttemptSchema,
     status: z.enum(AGENT_RUNNER_OUTCOME_STATUSES).describe("How the run ended."),
-    summary: storableText(AGENT_RUNNER_LIMITS.summaryMaxLength).optional().describe("The client's final answer."),
-    error: storableText(AGENT_RUNNER_LIMITS.errorMaxLength)
+    summary: storableTextSchema(AGENT_RUNNER_LIMITS.summaryMaxLength).optional().describe("The client's final answer."),
+    error: storableTextSchema(AGENT_RUNNER_LIMITS.errorMaxLength)
       .optional()
       .describe(
         "Why a run failed: the code runnerStopped or timedOut, or the client's own message. A message is stored with the job's content, so only the job's owner and workspace admins read it; everyone else sees the code runnerFailed.",
@@ -322,7 +321,7 @@ export type AgentJobEventsResult = Data<typeof AgentJobEventsResultSchema>;
 export const AgentJobFinishResultSchema = z.object({ ok: z.literal(true) });
 export type AgentJobFinishResult = Data<typeof AgentJobFinishResultSchema>;
 
-export type AgentJobClaim = {
+export type ClaimedAgentJob = {
   id: string;
   companyId: string;
   ownerUserId: string;

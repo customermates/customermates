@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { mcpValidationFailure, runInteractor, toonResult } from "./utils";
+import { OUTWARD } from "./mcp-tool";
 
 import {
   getDisablePublicFormInteractor,
@@ -65,7 +66,7 @@ export const manageFormsTool = {
     "action create requires typeId, name and config. action update requires id and replaces config when given. action disable turns the form off at once; the same link works again after update with enabled true. " +
     "Free plan forms accept a monthly number of submissions and show a Made with Customermates badge; paid plans and self-hosted workspaces have neither. A workspace administrator can turn public links and forms off in the workspace settings. " +
     "Each get, create and update result carries url, the public link, and embedSnippet, an iframe to paste into a web page. Visitors see only the questions in config.fields, not other fields of the record.",
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  annotations: OUTWARD,
   inputSchema: ManageFormsSchema,
   outputSchema: ManageFormsOutputSchema,
   execute: async (params: ManageFormsParams) => {

@@ -11,6 +11,7 @@ import {
   toonResult,
   untrustedToonResult,
 } from "./utils";
+import { OUTWARD } from "./mcp-tool";
 import { untrustedText } from "./untrusted-record-content";
 
 import { ListSocialPostsSchema } from "@/ee/messaging/posts/list-social-posts.interactor";
@@ -515,7 +516,7 @@ export const manageSocialRelationsTool = {
     "action invite SENDS A REAL connection request to identifier, a provider person id; a messaging-thread participant identifier is a different identifier type that a profile lookup resolves to a person id. The optional message travels with the request. In the hosted Assistant the person is verified with the provider before the request is sent, and the request is refused when the identifier does not resolve. " +
     "action accept and action cancel take the invitationId of an invitation returned by action list; in the hosted Assistant the invitationId is also checked against the provider's first pages of invitations, and the request is refused when it is not among them. " +
     "Paginates list with cursor or offset plus limit.",
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  annotations: OUTWARD,
   inputSchema: ManageSocialRelationsToolSchema,
   outputSchema: ManageSocialRelationsOutputSchema,
   execute: (params: z.infer<typeof ManageSocialRelationsToolSchema>) => {
@@ -581,7 +582,7 @@ export const publishSocialPostTool = {
     "visibility relations_only limits a LinkedIn post to the account's connections. postAs publishes as a LinkedIn company page the account administers. quotedPostId reposts that LinkedIn post: empty text is a plain repost, text makes it a quote repost. firstComment is posted on the new post right after it is published; when that fails the post stays published and comment_error names the reason. " +
     "Returns id (the post id), share_url, created_at, comment_id, comment_error and repeated. An idempotencyKey makes a retry safe: the same request with the same key returns the first result. " +
     "A failed publish with an unknown outcome may already have gone out.",
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  annotations: OUTWARD,
   inputSchema: PublishSocialPostToolSchema,
   outputSchema: PublishSocialPostResultSchema,
   execute: (params: z.infer<typeof PublishSocialPostToolSchema>) => {
@@ -602,7 +603,7 @@ export const commentOnSocialPostTool = {
     "commentAs comments as a LinkedIn company page the account administers. " +
     "Returns id (the new comment, as listed in a comments result) and repeated. An idempotencyKey makes a retry safe: the same request with the same key returns the first result. " +
     "A failed comment with an unknown outcome may already have gone out.",
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  annotations: OUTWARD,
   inputSchema: CommentOnSocialPostToolSchema,
   outputSchema: CommentOnSocialPostResultSchema,
   execute: (params: z.infer<typeof CommentOnSocialPostToolSchema>) => {

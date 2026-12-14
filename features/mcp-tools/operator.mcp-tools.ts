@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { formatDatesInResponse, runInteractor, toonResult } from "./utils";
+import { READ } from "./mcp-tool";
 
 import { BillingUsageMonthSchema, GetOperatorBillingUsageSchema } from "@/ee/operator/billing-usage.schema";
 import { getGetOperatorBillingUsageInteractor } from "@/core/di";
@@ -41,7 +42,7 @@ export const getOperatorUsageTool = {
     "activation holds firstValue (setupCompletedAt, wizardCompletedAt, agentFirstCallAt, firstChannelConnectedAt, channelSkippedAt (the owner skipped the channel step in onboarding), inviteSentAt (first invitation email), inviteAcceptedAt (first member who joined after the owner), paidAt (first time a Lemon Squeezy subscription became active), firstModelChangeAt, firstRecordCreatedAt; null while not reached; agentFirstCallAt falls back to the first agent record write for workspaces created before first agent requests were recorded), agentLastCallAt (the latest MCP request of any agent, to the hour; reads count, so an agent-only workspace shows here although no member opened the app) and the active workspace definition: active is true when setup is completed (workspace setup or the owner's onboarding wizard), an agent or a channel is connected, and a member or agent changed a record or the data model in days 8 to 14 after creation; activeSince is the date all three held, otherwise notActiveBecause is setupNotCompleted, noAgentOrChannelConnected, secondWeekNotReached or noChangeInSecondWeek. acquisition and activation are null for a deleted workspace. " +
     "coverage.complete is false when the month predates the recorded history (coverage.recordedFrom) or some times are inexact (coverage.inexactTimes, *Exact false); such numbers are incomplete. " +
     "Workspaces deleted after recording started keep their history and carry deletedAt; those deleted before recordingStartedAt are missing. Read-only.",
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: READ,
   inputSchema: GetOperatorUsageSchema,
   outputSchema: GetOperatorUsageOutputSchema,
   execute: (params: z.infer<typeof GetOperatorUsageSchema>) =>

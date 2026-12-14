@@ -155,6 +155,7 @@ export const manageWidgetsTool = {
         .safeParse(params);
       if (!valid.success) return mcpValidationFailure(valid.error);
       const result = await getGetWidgetSummariesInteractor().invoke({ allViews: true });
+      if (!result.ok) return mcpInteractorFailure(result.error);
       const widgets = result.data.items;
       const grids = new Map<string | null, ReturnType<typeof occupiedGrid>>();
       for (const viewId of new Set(widgets.map((widget) => widget.viewId)))

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { recordToonResult, runInteractor, toonResult } from "./utils";
+import { DESTRUCTIVE, READ } from "./mcp-tool";
 
 import { getExportRecordsInteractor, getImportRecordsInteractor } from "@/core/di";
 import { ExportRecordsSchema } from "@/features/data-transfer/export/export-records.interactor";
@@ -43,7 +44,7 @@ export const exportCrmRecordsTool = {
     "Returns the schema-aware document that the JSON import accepts: format, version, typeId, schemaRevision, exportedAt, every readable record of the list and its sub-lists with typed values, assignments and channel identities, and the links between them. " +
     "Restricted values stay restricted. Formatted text arrives as Markdown between untrusted-content markers; the JSON import accepts them back unchanged, and new or changed Formatted text needs documentJson. " +
     "Excel export is a REST download only (format xlsx). Read-only.",
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: READ,
   inputSchema: ExportCrmRecordsSchema,
   outputSchema: ExportCrmRecordsOutputSchema,
   execute: (input: z.infer<typeof ExportCrmRecordsSchema>) =>
@@ -62,7 +63,7 @@ export const importCrmRecordsTool = {
     `A larger set is imported in consecutive requests of up to ${RECORD_IMPORT_LIMIT} rows, each with its own idempotencyKey, with sub-list rows in the same request as their parent row. ` +
     "A JSON export result or page is accepted as-is: its untrustedTextHandling note is ignored, and marked Formatted text is accepted only when it matches the stored value exactly; new or changed Formatted text is sent as documentJson. " +
     "Sub-list rows need a link to their parent row in the same document. idempotencyKey is meant for retrying the exact same document. Returns created, updated, linked, unlinked and schemaRevision.",
-  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: DESTRUCTIVE,
   inputSchema: ImportCrmRecordsSchema,
   outputSchema: ImportRecordsResultSchema,
   execute: (input: ImportCrmRecordsInput) => runInteractor(getImportRecordsInteractor().invoke(input), toonResult),

@@ -12,6 +12,7 @@ import {
   sortDescription,
   toonResult,
 } from "./utils";
+import { READ } from "./mcp-tool";
 
 import { FilterSchema, SortDescriptorSchema } from "@/core/base/base-get.schema";
 import { filterFieldsHint } from "@/core/types/filter-field-value-kind";
@@ -121,6 +122,8 @@ async function workspaceContext(wikiPage: number | null) {
     wikiPage === 1 ? wikiUpkeep() : undefined,
     workspacePlan(),
   ]);
+  if (!userResult.ok) return mcpInteractorFailure(userResult.error);
+  if (!companyResult.ok) return mcpInteractorFailure(companyResult.error);
   if (!rolesResult.ok) return mcpInteractorFailure(rolesResult.error);
   if (!accountsResult.ok) return mcpInteractorFailure(accountsResult.error);
   if (wikiResult && !wikiResult.ok) return mcpInteractorFailure(wikiResult.error);
@@ -164,7 +167,7 @@ export const getWorkspaceContextTool = {
     "A page's owner and verifiedAt (when someone last confirmed it is correct) appear when set. " +
     "For someone who may edit pages, wiki.upkeep on the first page counts what is open, and is omitted when nothing is: openQuestions the Knowledge Base could not answer, orphanPages that no other page links to and pagesWithDeadLinks that link to a page that no longer exists; the two link counts are left out while links of recently changed pages are still being read. " +
     WORKSPACE_CONTEXT_FIELDS_DESCRIPTION,
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: READ,
   inputSchema: z.object({
     wikiPage: mcpPage().describe("Knowledge Base catalog page, ten entries per page (default 1)"),
   }),
@@ -203,7 +206,7 @@ export const listUsersTool = {
     "Returns the workspace members as { id, firstName, lastName, email, roleId, status } per user. " +
     "Optional: searchTerm (matches firstName/lastName), filters, sortDescriptor, page, pageSize. " +
     "Each id is the user id of that member (the userId of a team member update and an assignedUserIds value on records); roleId is the id of a role in the workspace role catalog.",
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: READ,
   inputSchema: ListUsersSchema,
   outputSchema: ListUsersOutputSchema,
   execute: (params: z.infer<typeof ListUsersSchema>) =>

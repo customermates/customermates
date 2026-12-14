@@ -3,10 +3,10 @@ import type { AgentJobCredentials } from "./agent-job-credentials";
 import type { AgentJobRunnerRepo } from "./agent-job-runner.repo";
 import type { AgentRunnerRepo } from "./agent-runner.repo";
 import type {
-  AgentJobClaim,
   AgentJobClaimRequest,
   AgentJobClaimResult,
   AuthenticatedAgentRunner,
+  ClaimedAgentJob,
 } from "./agent-runner.schema";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
@@ -77,7 +77,7 @@ export class ClaimAgentJobInteractor {
 
   private async undelivered(
     runner: AuthenticatedAgentRunner,
-    claim: AgentJobClaim,
+    claim: ClaimedAgentJob,
     keyIssued: boolean,
   ): Promise<{ ok: true; data: null }> {
     await this.jobs.releaseClaim(claim.id, runner, claim.attempt);
@@ -93,7 +93,7 @@ export class ClaimAgentJobInteractor {
     return { ok: true, data: null };
   }
 
-  private async deliver(runner: AuthenticatedAgentRunner, claim: AgentJobClaim): Promise<AgentJobClaimResult | null> {
+  private async deliver(runner: AuthenticatedAgentRunner, claim: ClaimedAgentJob): Promise<AgentJobClaimResult | null> {
     const issued = await this.credentials.issue({
       companyId: claim.companyId,
       ownerUserId: claim.ownerUserId,
