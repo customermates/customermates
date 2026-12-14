@@ -89,7 +89,7 @@ test("the command palette switches to another workspace", async ({ page, databas
   await openSidebar(page);
   await page.locator("#nav-search").click();
   const dialog = page.getByRole("dialog");
-  const searchIds = serverActionIds("app/[locale]/(protected)/w/[workspace]/search/actions.ts", "commandSearchAction");
+  const searchIds = serverActionIds("app/components/global-search/actions.ts", "commandSearchAction");
   const searched = page.waitForResponse((response) => invokesServerAction(response.request(), searchIds));
   await page.locator("#global-search-input input").fill("Switch workspace");
   await searched;

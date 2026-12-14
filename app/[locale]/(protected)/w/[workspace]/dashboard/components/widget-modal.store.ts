@@ -33,7 +33,7 @@ import {
   upsertRecordWidgetAction,
 } from "../actions";
 import { getRecordModelAction } from "../../records/actions";
-import { resolveSearchReferencesAction } from "../../search/actions";
+import { resolveSearchReferencesAction } from "@/app/components/global-search/actions";
 import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { RecordSearchHit } from "@/features/records/record-search.schema";
 import type { RecordWidgetPreview } from "@/features/widget/record-widget-reader";

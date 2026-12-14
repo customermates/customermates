@@ -241,7 +241,7 @@ test.describe("Ask Mate fallback", () => {
         },
       });
     const resolverIds = serverActionIds(
-      "app/[locale]/(protected)/w/[workspace]/search/actions.ts",
+      "app/components/global-search/actions.ts",
       "resolveCommandAction",
     );
     const answers: unknown[] = [
@@ -331,7 +331,7 @@ test("opens a record on Enter for a two-word partial name without calling the re
     },
   });
   const resolverIds = serverActionIds(
-    "app/[locale]/(protected)/w/[workspace]/search/actions.ts",
+    "app/components/global-search/actions.ts",
     "resolveCommandAction",
   );
   let resolverCalls = 0;

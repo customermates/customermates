@@ -7,7 +7,7 @@ import {
   getRecordChoicesAction,
   getRecordNavigationAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
-import { resolveSearchReferencesAction } from "@/app/[locale]/(protected)/w/[workspace]/search/actions";
+import { resolveSearchReferencesAction } from "@/app/components/global-search/actions";
 import type { GetResult } from "@/core/base/base-get.interactor";
 import type { Filter, FilterOption, GetQueryParams } from "@/core/base/base-get.schema";
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
