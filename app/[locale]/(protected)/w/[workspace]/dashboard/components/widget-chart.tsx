@@ -139,14 +139,6 @@ export const WidgetChart = observer(
       useGroupColors || shades
         ? chartData.map((point) => point.color)
         : configuredBarColors.map((color) => chartColors[color]);
-    const commonProps = {
-      currency,
-      chartData,
-      colors,
-      reverseXAxis: displayOptions?.reverseXAxis,
-      reverseYAxis: displayOptions?.reverseYAxis,
-      allowDecimals: !integerValues,
-    };
     const labelChartProps = {
       currency,
       chartData,
@@ -154,6 +146,7 @@ export const WidgetChart = observer(
       reverseXAxis: displayOptions?.reverseXAxis,
       reverseYAxis: displayOptions?.reverseYAxis,
     };
+    const commonProps = { ...labelChartProps, allowDecimals: !integerValues };
 
     switch (displayType) {
       case DisplayType.areaChart:

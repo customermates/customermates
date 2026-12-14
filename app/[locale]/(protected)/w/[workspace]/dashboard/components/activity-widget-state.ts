@@ -3,7 +3,7 @@ import type { ActivityKind } from "@/ee/messaging/activities/activities.schema";
 
 import { isChangeActivityKind } from "@/ee/messaging/activities/activities.schema";
 
-export type ActivityWidgetState =
+type ActivityWidgetState =
   | "content"
   | "error"
   | "loading"

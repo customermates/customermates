@@ -49,7 +49,7 @@ export function mapViewPoints(points: MapWidgetPoint[], colorField: ColorField):
   }));
 }
 
-export type MapLegendEntry = {
+type MapLegendEntry = {
   kind: "option" | "missing" | "mixed";
   id: string | null;
   label: string | null;

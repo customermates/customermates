@@ -22,7 +22,7 @@ import { cn } from "@/core/utils/cn";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { IntlLink } from "@/i18n/navigation";
 
-import { MapWidgetSkeleton } from "./dashboard-page-skeleton";
+import { MapWidgetSkeleton } from "./widget-skeletons";
 import { mapLegend, mapViewPoints } from "./map-widget-view";
 import {
   recordPageHref,

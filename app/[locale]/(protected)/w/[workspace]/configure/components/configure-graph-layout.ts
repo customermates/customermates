@@ -285,7 +285,7 @@ export function configureEdgeGeometry(
 const VIEWPORT_PADDING = 16;
 const VIEWPORT_TOP = 64;
 const HINT_WIDTH = 1024;
-export const CONFIGURE_GRAPH_MIN_ZOOM = 0.1;
+const CONFIGURE_GRAPH_MIN_ZOOM = 0.1;
 export const configureGraphMinimumZoom = (nodeCount: number) =>
   nodeCount > 100 ? 0.001 : nodeCount > 10 ? 0.01 : CONFIGURE_GRAPH_MIN_ZOOM;
 
