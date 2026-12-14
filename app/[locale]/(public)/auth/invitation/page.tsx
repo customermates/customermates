@@ -6,13 +6,13 @@ import { WorkspaceInvitationCard } from "./workspace-invitation-card";
 
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { getListMyWorkspacesInteractor } from "@/core/di";
-import { NOINDEX_METADATA } from "@/core/seo/noindex-metadata";
+import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import { ONBOARDING_INTENT_QUERY_PARAM, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
-export const metadata = NOINDEX_METADATA;
+export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

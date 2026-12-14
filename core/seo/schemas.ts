@@ -1,7 +1,9 @@
 import { env } from "@/env";
 import { COMMERCIAL_OFFERS } from "@/core/commercial/plan-catalog";
+import { BRAND_NAME } from "@/core/seo/branded-title";
+import { ogImagePath } from "@/core/seo/og-image-url";
+import { buildLocalePath } from "@/i18n/locale-registry";
 
-export const ORGANIZATION_NAME = "Customermates";
 export const WEBSITE_ALTERNATE_NAME = "Customermates CRM";
 const ORGANIZATION_LOGO = `${env.BASE_URL}/images/light/customermates-square.svg`;
 const ORGANIZATION_SAME_AS = [
@@ -16,7 +18,7 @@ export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: ORGANIZATION_NAME,
+    name: BRAND_NAME,
     url: env.BASE_URL,
     logo: ORGANIZATION_LOGO,
     sameAs: ORGANIZATION_SAME_AS,
@@ -27,13 +29,13 @@ export function webSiteSchema(params: { locale: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: ORGANIZATION_NAME,
+    name: BRAND_NAME,
     alternateName: WEBSITE_ALTERNATE_NAME,
     url: env.BASE_URL,
     inLanguage: params.locale,
     publisher: {
       "@type": "Organization",
-      name: ORGANIZATION_NAME,
+      name: BRAND_NAME,
       url: env.BASE_URL,
     },
   };
@@ -50,7 +52,7 @@ export function aggregateOfferSchema(params: { locale: string }) {
     highPrice: String(Math.max(...amounts)),
     priceCurrency: COMMERCIAL_OFFERS[0].currency,
     offerCount: String(amounts.length),
-    url: `${env.BASE_URL}/${params.locale}/pricing`,
+    url: `${env.BASE_URL}${buildLocalePath(params.locale, "/pricing")}`,
   };
 }
 
@@ -60,15 +62,15 @@ export function softwareApplicationSchema(params: { description: string; locale:
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: ORGANIZATION_NAME,
-    url: `${env.BASE_URL}/${params.locale}`,
+    name: BRAND_NAME,
+    url: `${env.BASE_URL}${buildLocalePath(params.locale, "/")}`,
     description: params.description,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web, macOS, Windows, Linux",
     ...(offers ? { offers } : {}),
     publisher: {
       "@type": "Organization",
-      name: ORGANIZATION_NAME,
+      name: BRAND_NAME,
       url: env.BASE_URL,
     },
   };
@@ -84,12 +86,8 @@ export function articleSchema(params: {
   locale: string;
   slug: string;
 }) {
-  const url = `${env.BASE_URL}/${params.locale}/blog/${params.slug}`;
-  const ogImageParams = new URLSearchParams({
-    title: params.headline,
-    description: params.description,
-  });
-  const ogImage = `${env.BASE_URL}/og/image.png?${ogImageParams.toString()}`;
+  const url = `${env.BASE_URL}${buildLocalePath(params.locale, `/blog/${params.slug}`)}`;
+  const ogImage = `${env.BASE_URL}${ogImagePath(params.headline, params.description)}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -102,12 +100,12 @@ export function articleSchema(params: {
     author: {
       "@type": "Person",
       name: params.authorName ?? FOUNDER_NAME,
-      url: params.authorUrl ?? `${env.BASE_URL}/${params.locale}/about`,
+      url: params.authorUrl ?? `${env.BASE_URL}${buildLocalePath(params.locale, "/about")}`,
       ...((params.authorName ?? FOUNDER_NAME) === FOUNDER_NAME ? { sameAs: [FOUNDER_URL] } : {}),
     },
     publisher: {
       "@type": "Organization",
-      name: ORGANIZATION_NAME,
+      name: BRAND_NAME,
       logo: {
         "@type": "ImageObject",
         url: ORGANIZATION_LOGO,
@@ -138,16 +136,16 @@ export function webPageSchema(params: {
     description: params.description,
     inLanguage: params.locale,
     ...(params.dateModified ? { dateModified: params.dateModified.toISOString() } : {}),
-    isPartOf: { "@type": "WebSite", name: ORGANIZATION_NAME, url: env.BASE_URL },
+    isPartOf: { "@type": "WebSite", name: BRAND_NAME, url: env.BASE_URL },
     about: {
       "@type": "SoftwareApplication",
-      name: ORGANIZATION_NAME,
-      url: `${env.BASE_URL}/${params.locale}`,
+      name: BRAND_NAME,
+      url: `${env.BASE_URL}${buildLocalePath(params.locale, "/")}`,
       applicationCategory: "BusinessApplication",
     },
     publisher: {
       "@type": "Organization",
-      name: ORGANIZATION_NAME,
+      name: BRAND_NAME,
       url: env.BASE_URL,
       logo: { "@type": "ImageObject", url: ORGANIZATION_LOGO },
     },
@@ -200,14 +198,14 @@ export function founderProfileSchema(locale: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    url: `${env.BASE_URL}/${locale}/about`,
+    url: `${env.BASE_URL}${buildLocalePath(locale, "/about")}`,
     inLanguage: locale,
     mainEntity: {
       "@type": "Person",
       name: FOUNDER_NAME,
       jobTitle: "Founder",
       sameAs: [FOUNDER_URL, "https://github.com/customermates/customermates"],
-      worksFor: { "@type": "Organization", name: ORGANIZATION_NAME, url: env.BASE_URL },
+      worksFor: { "@type": "Organization", name: BRAND_NAME, url: env.BASE_URL },
     },
   };
 }

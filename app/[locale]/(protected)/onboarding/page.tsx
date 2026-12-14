@@ -6,7 +6,7 @@ import { OnboardingChoiceCard } from "./onboarding-choice-card";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { CLOUD_TRIAL } from "@/core/commercial/plan-catalog";
 import { getGetTrialEligibilityInteractor } from "@/core/di";
-import { NOINDEX_METADATA } from "@/core/seo/noindex-metadata";
+import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import { requireAccountState } from "@/features/auth/next/require";
 import {
   ONBOARDING_INTENT_QUERY_PARAM,
@@ -16,7 +16,7 @@ import {
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
-export const metadata = NOINDEX_METADATA;
+export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
