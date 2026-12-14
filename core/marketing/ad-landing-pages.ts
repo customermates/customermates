@@ -1,9 +1,14 @@
+import type { LandingCapture } from "@/core/fumadocs/schemas/landing-sections";
+
 import { PUBLIC_DEMO_ORIGIN } from "@/components/marketing/product-demo-src";
 import { SIGNUP_PATH } from "@/features/acquisition/signup-link";
 import { SIGNUP_JOB_QUERY_PARAM } from "@/features/onboarding-funnel/onboarding-job";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
-export type AdLandingCapture = "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record";
+export type AdLandingCapture = Extract<
+  LandingCapture,
+  "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record"
+>;
 
 export type AdLandingProof = { title: string; text: string };
 
