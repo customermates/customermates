@@ -6,7 +6,7 @@ import { useCallback, useRef } from "react";
 import { FilterTargetPopover } from "@/components/data-view/filter-palette/filter-target-popover";
 import { useViewAi } from "@/components/data-view/views/use-view-ai";
 import { AppModalActionRail } from "@/components/modal/app-modal-action";
-import { useAskAiAction } from "@/components/ui/ask-ai-action";
+import { useAskAiAction } from "@/components/mate/ask-ai-action";
 import { ViewChangesNotice } from "@/components/data-view/views/view-changes-notice";
 import { useRootStore } from "@/core/stores/root-store.provider";
 

@@ -7,7 +7,7 @@ import type { AgentContextAttachment } from "@/ee/agent-chat/agent-context";
 import { agentContextAttachmentKey } from "@/ee/agent-chat/agent-context";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
-import { AskAiAction, useAskAiAction } from "@/components/ui/ask-ai-action";
+import { AskAiAction, useAskAiAction } from "@/components/mate/ask-ai-action";
 import type { AppModalButtonActionProps } from "@/components/modal/app-modal-action";
 
 type Props = {

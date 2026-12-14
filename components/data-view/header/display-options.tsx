@@ -26,7 +26,7 @@ import { type DataViewView, resolveDataViewView } from "@/components/data-view/d
 import { useViewSaveAction } from "@/components/data-view/views/view-changes-notice";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppModalActionRail } from "@/components/modal/app-modal-action";
-import { useAskAiAction } from "@/components/ui/ask-ai-action";
+import { useAskAiAction } from "@/components/mate/ask-ai-action";
 import { MANUAL_ORDER_SORT_KEY } from "@/features/records/record-column.schema";
 import { runUserAction } from "@/core/errors/report-application-error";
 

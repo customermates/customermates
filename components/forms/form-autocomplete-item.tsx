@@ -9,7 +9,7 @@ type Props = {
 };
 
 export function FormAutocompleteItem({ textValue, children }: Props): ReactElement {
-  // eslint-disable-next-line react/no-children-prop
+  // eslint-disable-next-line react/no-children-prop -- textValue and children travel to the inner item as one props object
   return createElement(AutocompleteItemInner, { textValue, children });
 }
 

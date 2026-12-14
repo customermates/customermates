@@ -411,8 +411,9 @@
 
    FILL — three opaque rungs, structure only, never more than three.
      canvas  --sidebar     the app shell behind everything, including the 8px gutter
-     panel   --background  the floating page body
-     raised  --card        card, popover, menu, dialog
+     panel   --background  the floating page body, and every task overlay (modal, confirm
+                           dialog, side sheet, drawer) so that its fields lift off it
+     raised  --card        card, popover, menu
    Light fills retain visible opaque steps. Dark fills are deliberately compressed to
    about 1.03:1 from canvas to page and 1.07:1 from page to card; borders carry the exact
    edge while fill carries only coarse hierarchy. This keeps a long dark page from reading

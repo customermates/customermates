@@ -16,7 +16,7 @@ import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { DATA_VIEW_NAME_MAX_LENGTH } from "@/core/data-view/data-view-limits";
 
-import { AskAiAction } from "@/components/ui/ask-ai-action";
+import { AskAiAction } from "@/components/mate/ask-ai-action";
 
 export type ViewMetaMode = "create" | "duplicate" | "edit";
 
