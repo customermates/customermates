@@ -14,11 +14,11 @@ Every pull request is verified with the scripts in `scripts/verify`. They create
 | Change | Run | Expected time |
 | --- | --- | --- |
 | Any pull request | `yarn verify:fast` | about 25 to 35 min (static checks, the Vitest files affected since `origin/main` with database tests, Playwright on Cloud Chromium and self-hosted Chromium, the migration matrix when `prisma/` changed) |
-| Auth, roles and permissions, migrations, sending (Inbox, drafts, Unipile), billing, or before a release | `yarn verify:full` | about 50 min (whole Vitest suite, migration matrix, all five Playwright targets with self-hosted, WebKit and mobile offloaded, live draft-send checks) |
+| Auth, roles and permissions, migrations, sending (Inbox, drafts, Unipile), billing, or before a release | `yarn verify:full` | about 50 min (whole Vitest suite, migration matrix, all five Playwright targets offloaded, live draft-send checks) |
 
 A change that only touches Markdown documentation needs neither tier: CI classifies it as `docs` and runs no application checks.
 
-Options: `--base origin/main`, `--offload [targets]` / `--no-offload`, `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target).
+Options: `--base origin/main`, `--offload [targets]` / `--no-offload` (run every Playwright target on this machine), `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target).
 
 ## Single steps
 
@@ -29,7 +29,7 @@ Options: `--base origin/main`, `--offload [targets]` / `--no-offload`, `--no-e2e
 
 ## Offloading browser targets
 
-Browser suites are heavy. `--offload <targets>` runs those Playwright targets on a separate test machine and copies the reports back; the full tier does this by default. The machine is provided by the maintainers' own tooling (the scripts call its `offload` command), so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
+Browser suites are heavy. `--offload <targets>` runs those Playwright targets on a separate test machine and copies the reports back, one build mode per offload so a job never builds the self-hosted and the Cloud app at once. The full tier offloads every target by default, so several worktrees verifying at the same time do not load the primary machine; Playwright runs locally only with `--no-offload` (or with targets left out of `--offload`), and a local run gets at most 2 shards per target. The machine is provided by the maintainers' own tooling (the scripts call its `offload` command), so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
 
 ## Reading the results
 
@@ -54,4 +54,4 @@ The browser suite and its helpers are in `tests/e2e/` ([README](../../tests/e2e/
 - Running browser projects one after another, or one Playwright worker per project for the whole suite: use the matrix (parallel shards, balanced by recorded durations).
 - Rerunning flakes by hand: the retry reports them as flaky; fix the cause.
 - Building the same mode several times: the scripts reuse a build while the non-test sources are unchanged.
-- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads self-hosted, WebKit and mobile, so only Cloud Chromium and Cloud Firefox run locally beside Vitest.
+- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads every Playwright target, so only Vitest and the static checks run locally.

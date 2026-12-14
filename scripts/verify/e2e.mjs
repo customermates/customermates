@@ -4,6 +4,7 @@
  * sources are unchanged), one migrated and seeded template database per mode, and shards that run at the same time,
  * each with its own server port and its own copy of the template database. Results are compared with
  * tests/e2e/known-failures.json, so only new failures fail the run; flaky tests (passed on the retry) are listed.
+ * Targets run on this machine get at most 2 shards each; offloaded targets go to the test VM one build mode at a time.
  *
  *   node scripts/verify/e2e.mjs --targets cloud-chromium,self-hosted-chromium [--shards 4] [--parallel 8]
  *   node scripts/verify/e2e.mjs --targets all --offload self-hosted-chromium,cloud-webkit   # those run on ws-test
@@ -20,6 +21,7 @@ import { appDirectory, buildAppCopy, e2eEnvironment, sourceDigest, syncAppCopy, 
 import { prepareDatabase } from "./lib/database.mjs";
 import { defaultParallel, memoryBudgetGb, offloadMemoryStop } from "./lib/memory-budget.mjs";
 import { compareWithBaseline, mergeOutcomes, parseTarget, TARGETS, testOutcomes } from "./lib/e2e-results.mjs";
+import { localShardCount, offloadGroups } from "./lib/playwright-plan.mjs";
 import { dropDatabase, ensureCluster, recreateDatabase } from "./lib/postgres.mjs";
 import { assignShards } from "./lib/vitest-results.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, pool, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
@@ -65,7 +67,8 @@ const memoryGb = memoryBudgetGb({ totalGb: totalmem() / 1024 ** 3 });
 const parallel =
   Number(options.parallel) ||
   defaultParallel({ cores, budgetGb: memoryGb, projects: local.map((target) => parseTarget(target).project) });
-const shardsPerTarget = Number(options.shards) || Math.max(1, Math.floor(parallel / Math.max(1, local.length)));
+const requestedShards = Number(options.shards) || Math.max(1, Math.floor(parallel / Math.max(1, local.length)));
+const shardsPerTarget = options.remote ? requestedShards : localShardCount(requestedShards);
 
 const DURATION_FILES = [resolve(REPO_ROOT, ".runs/verify/e2e-durations.json"), resolve(REPO_ROOT, "tests/e2e/durations.json")];
 
@@ -107,11 +110,20 @@ async function freePort() {
   });
 }
 
-/** Runs the offloaded targets on the test VM through `workspace offload` and copies their reports back. */
+/**
+ * Runs the offloaded targets on the test VM through `workspace offload`, one build mode per offload so a job never
+ * builds two apps within its memory limit, and copies their reports back.
+ */
 async function runOffloaded() {
-  if (offloaded.length === 0) return [];
-  const remoteRunId = `${runId}-remote`;
-  log(`offloading ${offloaded.join(", ")} to the test VM`);
+  const results = [];
+  for (const [index, group] of offloadGroups(offloaded).entries()) results.push(...(await runOffloadedGroup(group, index)));
+  return results;
+}
+
+async function runOffloadedGroup(group, index) {
+  const remoteRunId = `${runId}-r${index}`;
+  const groupDirectory = resolve(directory, `remote-${index}`);
+  log(`offloading ${group.join(", ")} to the test VM`);
   const args = [
     "offload",
     "customermates",
@@ -123,20 +135,21 @@ async function runOffloaded() {
       `export CRM_VERIFY_ENV_TEMPLATE_B64=${readFileSync(resolve(REPO_ROOT, ".env.cloud.template")).toString("base64")}`,
       'stamp="$(sha256sum yarn.lock | cut -c1-16)"',
       'if [ ! -f node_modules/.verify-lock ] || [ "$(cat node_modules/.verify-lock)" != "$stamp" ]; then DATABASE_URL=postgresql://localhost/unused yarn install --frozen-lockfile --prefer-offline >/dev/null && echo "$stamp" > node_modules/.verify-lock; fi',
-      `node scripts/verify/e2e.mjs --remote --targets ${offloaded.join(",")} --run-id ${remoteRunId} --retries ${options.retries} --workers ${options.workers}${options.parallel ? ` --parallel ${parallel}` : ""}${options.shards ? ` --shards ${options.shards}` : ""}${options.rebuild ? " --rebuild" : ""} ${playwrightArgs.length ? `-- ${playwrightArgs.map((arg) => `'${arg.replace(/'/g, "'\\''")}'`).join(" ")}` : ""}`,
+      `node scripts/verify/e2e.mjs --remote --targets ${group.join(",")} --run-id ${remoteRunId} --retries ${options.retries} --workers ${options.workers}${options.parallel ? ` --parallel ${parallel}` : ""}${options.shards ? ` --shards ${options.shards}` : ""}${options.rebuild ? " --rebuild" : ""} ${playwrightArgs.length ? `-- ${playwrightArgs.map((arg) => `'${arg.replace(/'/g, "'\\''")}'`).join(" ")}` : ""}`,
     ].join("\n"),
   ];
-  const result = await run("workspace", args, { log: resolve(directory, "offload.log"), echo: true, prefix: "  [ws-test] " });
+  const offloadLog = resolve(directory, `offload-${index}.log`);
+  const result = await run("workspace", args, { log: offloadLog, echo: true, prefix: "  [ws-test] " });
   const remoteDirectory = `offload/customermates--${REPO_ROOT.split("/").pop()}/.runs/verify/${remoteRunId}/`;
   const host = (await capture("python3", ["-c", "import json,os;print(json.load(open(os.path.expanduser('~/.config/workspace-ops/config.json'))).get('offload_host','ws-test'))"]).catch(() => "ws-test")) || "ws-test";
-  await run("rsync", ["-a", `${host}:${remoteDirectory}`, resolve(directory, "remote/")], { log: resolve(directory, "offload.log") });
-  const summaryFile = resolve(directory, "remote/summary.json");
+  await run("rsync", ["-a", `${host}:${remoteDirectory}`, `${groupDirectory}/`], { log: offloadLog });
+  const summaryFile = resolve(groupDirectory, "summary.json");
   if (!existsSync(summaryFile)) {
-    const output = existsSync(resolve(directory, "offload.log")) ? readFileSync(resolve(directory, "offload.log"), "utf8") : "";
+    const output = existsSync(offloadLog) ? readFileSync(offloadLog, "utf8") : "";
     const error = offloadMemoryStop(output)
       ? "stopped at the test VM's memory limit for one job; rerun with a smaller --parallel"
       : `offload exited ${result.code} without a report`;
-    return offloaded.map((target) => ({ target, error }));
+    return group.map((target) => ({ target, error }));
   }
   return JSON.parse(readFileSync(summaryFile, "utf8")).targets.map((entry) => ({ ...entry, remote: true }));
 }

@@ -6,16 +6,18 @@
  *   yarn verify:fast   static checks, the Vitest files affected by the change (with database tests), Playwright on
  *                      Cloud Chromium and self-hosted Chromium, and the migration matrix when prisma/ changed
  *   yarn verify:full   static checks, the whole Vitest suite, the migration matrix, Playwright on all five targets
- *                      (self-hosted and WebKit/mobile offloaded to ws-test), and the live draft-send checks
+ *                      (all offloaded to ws-test, one build mode per offload), and the live draft-send checks
  *
  * Options: --base origin/main (the change is HEAD and the working tree against its merge base), --offload
- * [targets] / --no-offload, --no-e2e, --no-vitest, --no-static, --live / --no-live, --shards N (Playwright shards per
- * target). Use the full tier for auth, roles and permissions, migrations, sending, billing, and before a release.
+ * [targets] / --no-offload (run Playwright on this machine, at most 2 shards per target), --no-e2e, --no-vitest,
+ * --no-static, --live / --no-live, --shards N (Playwright shards per target). Use the full tier for auth, roles and
+ * permissions, migrations, sending, billing, and before a release.
  */
 import { readFileSync as readSource } from "node:fs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { FAST_TARGETS, FULL_TARGETS, localShardCount, offloadedTargets, offloadGroups } from "./lib/playwright-plan.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readSource(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
@@ -59,7 +61,6 @@ const changed = [
 const risks = [...new Set(changed.flatMap((file) => RISKY.filter(([pattern]) => pattern.test(file)).map(([, area]) => area)))];
 const runMigrations = options.migrations === "" ? full || changed.some((file) => file.startsWith("prisma/")) : options.migrations !== "false";
 const runLive = options.live === "" ? full : options.live !== "false";
-const offloadTargets = options.offload === "false" ? "" : options.offload === "" ? (full ? "self-hosted-chromium,cloud-webkit,cloud-mobile" : "") : options.offload === "true" ? "self-hosted-chromium" : options.offload;
 
 console.log(`verify:${options.tier} on ${(await capture("git", ["rev-parse", "--short", "HEAD"]))}${changed.length ? ` + ${changed.length} changed files since ${options.base}` : ""}`);
 if (!full && risks.length) console.log(`  This change touches ${risks.join(", ")}: run yarn verify:full before merging.`);
@@ -92,16 +93,16 @@ const vitestLane = async () => {
   await stage(full ? "vitest (all)" : "vitest (affected)", "node", ["scripts/verify/vitest.mjs", "--run-id", `${runId}-vitest`, ...(full ? [] : ["--changed", mergeBase])], { echo: true });
 };
 
-const allTargets = full ? ["cloud-chromium", "cloud-firefox", "self-hosted-chromium", "cloud-webkit", "cloud-mobile"] : ["cloud-chromium", "self-hosted-chromium"];
-const offloaded = offloadTargets ? offloadTargets.split(",").filter((target) => allTargets.includes(target)) : [];
+const allTargets = full ? FULL_TARGETS : FAST_TARGETS;
+const offloaded = offloadedTargets({ full, offload: options.offload, targets: allTargets });
 const localTargets = allTargets.filter((target) => !offloaded.includes(target));
 
-function playwrightStage(name, targets, key, extra = []) {
+function playwrightStage(name, targets, key, shards, extra = []) {
   return stage(
     name,
     "node",
     // Short run ids: Playwright's evidence directory name (run id plus target and shard) must stay within 100 characters.
-    ["scripts/verify/e2e.mjs", "--targets", targets.join(","), "--run-id", `${runId}-${key}`, "--shards", options.shards || "4", ...extra],
+    ["scripts/verify/e2e.mjs", "--targets", targets.join(","), "--run-id", `${runId}-${key}`, "--shards", String(shards), ...extra],
     { echo: true },
   );
 }
@@ -109,11 +110,15 @@ function playwrightStage(name, targets, key, extra = []) {
 const e2eLanes = () => {
   if (!options.e2e) return [];
   const lanes = [];
-  if (localTargets.length) {
-    const local = playwrightStage(`playwright ${localTargets.join(" + ")}`, localTargets, "e2e");
-    lanes.push(local);
-  }
-  if (offloaded.length) lanes.push(playwrightStage(`playwright ${offloaded.join(" + ")} (ws-test)`, offloaded, "e2e-vm", ["--offload", offloaded.join(",")]));
+  if (localTargets.length)
+    lanes.push(playwrightStage(`playwright ${localTargets.join(" + ")}`, localTargets, "e2e", localShardCount(Number(options.shards) || 4)));
+  if (offloaded.length)
+    lanes.push(
+      (async () => {
+        for (const [index, group] of offloadGroups(offloaded).entries())
+          await playwrightStage(`playwright ${group.join(" + ")} (ws-test)`, group, `e2e-vm${index}`, Number(options.shards) || 4, ["--offload", group.join(",")]);
+      })(),
+    );
   return lanes;
 };
 
