@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { describe, expect, it } from "vitest";
+import { expect, it } from "vitest";
 import { PrismaClient } from "@/generated/prisma";
-import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
+import { describeDatabase, getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import {
   applyConfigurableRecordsMigration,
   createLegacyMigrationDatabase,
@@ -16,8 +16,7 @@ import { presetId } from "@/features/records/crm-preset";
 import { compareRecordKey } from "@/features/records/record-json";
 
 const database = getLocalDatabaseTestUrl();
-const suite = database ? describe : describe.skip;
-suite("generic synthetic seed convergence", { timeout: 360000 }, () => {
+describeDatabase("generic synthetic seed convergence", { timeout: 360000 }, () => {
   it("seeds twice after the configurable records migration, preserves recreated links and unrelated records, and removes only stale fixtures", async () => {
     const fixture = await createLegacyMigrationDatabase(database);
     let prisma: PrismaClient | undefined;

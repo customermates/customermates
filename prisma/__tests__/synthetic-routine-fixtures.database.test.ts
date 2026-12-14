@@ -9,10 +9,9 @@ import {
 } from "@/ee/routines/routine-schedule";
 import { ROUTINE_TIMEZONE, SYNTHETIC_ROUTINES, solutionSeedRoutines } from "../seeds/routines";
 import { solutionWorkspacePlans } from "../seeds/solutions/seed-solutions";
-import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
+import { getLocalDatabaseTestUrl, itDatabase } from "@/tests/helpers/database-test";
 
 const databaseUrl = getLocalDatabaseTestUrl();
-const itDatabase = databaseUrl ? it : it.skip;
 
 const plans = solutionWorkspacePlans();
 const perWorkspace = plans.map(({ workspace, content }) => ({
