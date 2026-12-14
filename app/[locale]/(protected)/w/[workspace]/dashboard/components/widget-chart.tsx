@@ -14,7 +14,6 @@ import {
   getChartColors,
   getChartMatchedColors,
   getChartRankShades,
-  getChartStrokeColors,
   getChartTextColors,
 } from "@/constants/chart-colors";
 import { widgetDataPointLabel } from "./widget-label";
@@ -107,7 +106,6 @@ export const WidgetChart = observer(
     const chipColor = (color: ChipColor) => (accent ? CHIP_TO_CHART_COLOR[color] : chipChartColor(color));
     const chartColors = getChartColors();
     const chartTextColors = getChartTextColors();
-    const chartStrokeColors = getChartStrokeColors();
     const singleColor = configuredBarColors.length === 1 && !(useGroupColors && data.some((item) => item.optionColor));
     const shades =
       shadeByRank && singleColor && RANK_SHADED_TYPES.has(displayType)
@@ -132,7 +130,7 @@ export const WidgetChart = observer(
         fill: shades?.[index] ?? chartColors[colorKey],
         color: shades?.[index] ?? chartColors[colorKey],
         labelColor: chartTextColors[colorKey],
-        strokeColor: chartStrokeColors[colorKey],
+        strokeColor: chartColors[colorKey],
       };
     });
     const colors =
@@ -156,7 +154,7 @@ export const WidgetChart = observer(
             colors={configuredBarColors.map((color) => chartColors[color])}
             reverseYAxis={false}
             smoothLine={displayOptions?.smoothLine === true}
-            strokeColors={configuredBarColors.map((color) => chartStrokeColors[color])}
+            strokeColors={configuredBarColors.map((color) => chartColors[color])}
           />
         );
       case DisplayType.funnelChart:

@@ -1,12 +1,3 @@
-export const chartAccentSwatches = {
-  primary1: "#2563eb",
-  info1: "#0891c9",
-  violet1: "#0f9488",
-  secondary1: "#e8693c",
-  success1: "#2f9e5f",
-  warning1: "#d99316",
-} as const;
-
 export const colorPalettes = {
   light: {
     default: {

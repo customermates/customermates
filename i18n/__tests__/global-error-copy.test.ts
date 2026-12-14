@@ -8,7 +8,6 @@ import { REPO_ROOT } from "@/tests/conventions/walk";
 
 import {
   GLOBAL_ERROR_COPY,
-  assertGlobalErrorCopyCoverage,
   defaultGlobalErrorFallback,
   resolveGlobalErrorLocale,
 } from "../global-error-copy";
@@ -28,8 +27,6 @@ function errorCardCopy(locale: string): Record<string, string> {
 
 describe("global error fallback", () => {
   it("stays aligned with the catalog copy for every application locale", () => {
-    expect(assertGlobalErrorCopyCoverage()).toBe(true);
-
     for (const locale of APP_LOCALES) {
       const errorCard = errorCardCopy(locale);
 

@@ -473,8 +473,8 @@
   --popover: var(--card);
   --popover-foreground: #000000;
   /* Primary is ink: the contrast pair of the theme, near-black on light and near-white on dark.
-     The product has no accent colour, not even for Mate: Mate surfaces use the same neutral
-     tokens as everything else. Ink on a primary/10 tint reads above 15:1 in both themes, so the
+     The product has no accent colour: Mate surfaces use the same neutral tokens as everything
+     else; only the Mate ring (--mate-ring-*) has colour. Ink on a primary/10 tint reads above 15:1 in both themes, so the
      soft label is the ink itself. */
   --primary: #0a0a0b;
   --primary-foreground: #ffffff;
@@ -507,13 +507,14 @@
   --input: rgb(0 0 0 / 12.9%);
   --input-background: var(--card);
   --ring: #0a0a0b;
-  /* Field option chips are user-chosen data colours and keep their hue; "Blue" is its own token
-     now that the chart palette is neutral. */
+  /* Field option chips are user-chosen data colours and keep their hue; "Blue" is its own token,
+     separate from the chart hues. */
   --chip-blue: #5e4ae3;
   --chip-blue-foreground: #2d236c;
-  /* The chart palette is neutral: single series in ink, several series on a grey ramp
-     (primary, info, violet, secondary are its steps, kept as names for saved widgets).
-     Semantic hues (success, warning, danger) keep their colour. */
+  /* Chart hues: default is a grey ramp; primary (blue), info (cyan), violet (teal) and
+     secondary (orange) are the coloured series hues. The names are stored in saved widgets,
+     so violet keeps its name although its value is teal. Semantic hues (success, warning,
+     danger) carry state. */
   --chart-default-1: #6b6b76;
   --chart-default-2: #a3a3ad;
   --chart-default-3: #d0d0d6;
