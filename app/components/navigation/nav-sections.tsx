@@ -298,7 +298,9 @@ function SortableNavItem({
           >
             <NavLinkPendingIcon icon={item.icon} />
 
-            <span className="min-w-0 truncate">{item.title}</span>
+            <span className="min-w-0 truncate" data-sidebar-item-label="">
+              {item.title}
+            </span>
 
             <NavBadge count={item.badge ?? 0} />
 

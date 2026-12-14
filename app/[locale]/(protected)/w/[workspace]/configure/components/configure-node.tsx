@@ -59,7 +59,12 @@ export function ConfigureNodeHeader({
     <>
       <Icon aria-hidden className="size-4 shrink-0" />
 
-      <span className={cn("min-w-0 flex-1 truncate font-semibold", compact ? "text-sm" : "text-base")}>{name}</span>
+      <span
+        className={cn("min-w-0 flex-1 truncate font-semibold", compact ? "text-sm" : "text-base")}
+        data-configure-node-name=""
+      >
+        {name}
+      </span>
 
       {kind && <span className={cn("shrink-0 text-muted-foreground", compact ? "text-xs" : "text-sm")}>{kind}</span>}
 
@@ -116,7 +121,9 @@ function ConfigureNodeRowContent({ marker, name, detail, kind }: RowContent) {
       </span>
 
       <span className="min-w-0 flex-1 truncate">
-        <span className="font-medium">{name}</span>
+        <span className="font-medium" data-configure-node-row-name="">
+          {name}
+        </span>
 
         {detail && <span className="text-muted-foreground"> {detail}</span>}
       </span>

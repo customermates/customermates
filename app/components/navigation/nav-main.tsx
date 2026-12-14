@@ -101,7 +101,9 @@ export function NavMainParent({
           >
             <Icon icon={item.icon} />
 
-            <span className="min-w-0 truncate">{item.title}</span>
+            <span className="min-w-0 truncate" data-sidebar-item-label="">
+              {item.title}
+            </span>
 
             {!open && <NavBadge count={subBadgeCount} />}
 
