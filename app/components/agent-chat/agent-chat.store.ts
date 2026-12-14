@@ -65,6 +65,7 @@ import { AgentContextRegistry } from "./agent-context-registry";
 import { DataViewProposalSchema } from "@/core/data-view/data-view-proposal.schema";
 import { rememberViewProposal } from "@/core/data-view/view-query-drafts";
 import { actionData, actionDataOrNull } from "@/core/utils/action-data";
+import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
 
 type AgentConversationSnapshot = Extract<Awaited<ReturnType<typeof getAgentConversationAction>>, { ok: true }>["data"];
@@ -159,20 +160,13 @@ type UiCommandName = (typeof UI_COMMAND_NAMES)[number];
 type AgentConfigLoadStatus = "ready" | "disabled" | "retry" | "workspaceChanged";
 
 function agentChatOpenStorageKey(rootStore: RootStore): string | null {
-  const user = rootStore.userStore.user;
-  return user ? `${AGENT_CHAT_OPEN_STORAGE_PREFIX}:${user.companyId}:${user.id}` : null;
+  const scope = actorScope(rootStore.userStore.user);
+  return scope ? `${AGENT_CHAT_OPEN_STORAGE_PREFIX}:${scope}` : null;
 }
 
 function readAgentChatOpenPreference(storageKey: string | null): boolean | null {
-  if (!storageKey || typeof window === "undefined") return null;
-  try {
-    const stored = window.localStorage.getItem(storageKey);
-    if (stored === null) return null;
-    const parsed = JSON.parse(stored);
-    return typeof parsed === "boolean" ? parsed : null;
-  } catch {
-    return null;
-  }
+  const stored = readStoredJson(storageKey);
+  return typeof stored === "boolean" ? stored : null;
 }
 
 function readAgentChatOpenOverride(): boolean | null {
@@ -185,10 +179,7 @@ function readAgentChatOpenOverride(): boolean | null {
 }
 
 function writeAgentChatOpenPreference(storageKey: string | null, isOpen: boolean) {
-  if (!storageKey || typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(storageKey, JSON.stringify(isOpen));
-  } catch {}
+  writeStoredJson(storageKey, isOpen);
 }
 
 async function withDeadline<T>(work: Promise<T>, timeoutMs: number): Promise<T> {

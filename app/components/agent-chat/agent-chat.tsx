@@ -65,7 +65,7 @@ export const AgentChat = observer(function AgentChat() {
     agentUiControlStore.registerNavigate(async (path) => {
       const targetPathname = path.split("?")[0];
       if (pathnameRef.current === path) return "navigated";
-      const accepted = routerRef.current.push(path) as unknown as boolean;
+      const accepted = routerRef.current.push(path);
       if (accepted === false) return "blocked";
       if (pathnameRef.current === targetPathname) return "navigated";
 

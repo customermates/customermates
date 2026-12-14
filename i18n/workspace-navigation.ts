@@ -82,10 +82,10 @@ export function useRouter() {
     };
 
     return {
-      push: ((href: Parameters<typeof baseRouter.push>[0], options?: Parameters<typeof baseRouter.push>[1]) => {
+      push: (href: Parameters<typeof baseRouter.push>[0], options?: Parameters<typeof baseRouter.push>[1]) => {
         const qualified = workspaceHref(href, slug);
         return run(() => navigate(qualified, () => baseRouter.push(qualified, options)));
-      }) as typeof baseRouter.push,
+      },
       replace: ((
         href: Parameters<typeof baseRouter.replace>[0],
         options?: Parameters<typeof baseRouter.replace>[1],

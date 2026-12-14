@@ -8,6 +8,7 @@ import type {
 
 import { action, makeObservable, observable, reaction } from "mobx";
 import { BaseModalStore } from "@/core/base/base-modal.store";
+import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
 import { Debouncer } from "@/core/utils/debounce";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
@@ -38,49 +39,36 @@ export type PaletteLevel =
   | { kind: "link"; relationId: string; direction: "outgoing" | "incoming"; label: string }
   | { kind: "workspaces"; label: string };
 
-function actorScope(root: RootStore) {
-  const user = root.userStore.user;
-  return user ? `${user.companyId}:${user.id}` : null;
+function rootActorScope(root: RootStore) {
+  return actorScope(root.userStore.user);
+}
+
+function scopedKey(prefix: string, scope: string | null) {
+  return scope ? `${prefix}:${scope}` : null;
 }
 
 function storedReferences(scope: string | null): StoredSearchReference[] {
-  if (!scope || typeof window === "undefined") return [];
-  try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(`${PREFIX}:${scope}`) ?? "[]");
-    if (!Array.isArray(parsed)) return [];
-    return parsed.slice(0, RECENT_MAX).flatMap((raw: unknown) => {
-      const result = StoredSearchReferenceSchema.safeParse(raw);
-      return result.success ? [result.data] : [];
-    });
-  } catch {
-    return [];
-  }
+  const parsed = readStoredJson(scopedKey(PREFIX, scope));
+  if (!Array.isArray(parsed)) return [];
+  return parsed.slice(0, RECENT_MAX).flatMap((raw: unknown) => {
+    const result = StoredSearchReferenceSchema.safeParse(raw);
+    return result.success ? [result.data] : [];
+  });
 }
 
 function persist(scope: string | null, refs: RecordRef[]) {
-  if (!scope || typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(`${PREFIX}:${scope}`, JSON.stringify(refs));
-  } catch {}
+  writeStoredJson(scopedKey(PREFIX, scope), refs);
 }
 
 function storedCommandKeys(scope: string | null): string[] {
-  if (!scope || typeof window === "undefined") return [];
-  try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(`${COMMAND_PREFIX}:${scope}`) ?? "[]");
-    return Array.isArray(parsed)
-      ? parsed.filter((key): key is string => typeof key === "string").slice(0, RECENT_COMMANDS_MAX)
-      : [];
-  } catch {
-    return [];
-  }
+  const parsed = readStoredJson(scopedKey(COMMAND_PREFIX, scope));
+  return Array.isArray(parsed)
+    ? parsed.filter((key): key is string => typeof key === "string").slice(0, RECENT_COMMANDS_MAX)
+    : [];
 }
 
 function persistCommandKeys(scope: string | null, keys: string[]) {
-  if (!scope || typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(`${COMMAND_PREFIX}:${scope}`, JSON.stringify(keys));
-  } catch {}
+  writeStoredJson(scopedKey(COMMAND_PREFIX, scope), keys);
 }
 
 type ResolveOutcome =
@@ -111,7 +99,7 @@ export class GlobalSearchModalStore extends BaseModalStore<{ searchTerm: string 
 
   constructor(rootStore: RootStore) {
     super(rootStore, { searchTerm: "" });
-    this.scope = actorScope(rootStore);
+    this.scope = rootActorScope(rootStore);
     makeObservable(this, {
       results: observable.ref,
       semantic: observable.ref,
@@ -138,7 +126,7 @@ export class GlobalSearchModalStore extends BaseModalStore<{ searchTerm: string 
       setIsLoadingMore: action,
     });
     reaction(
-      () => actorScope(rootStore),
+      () => rootActorScope(rootStore),
       (scope) => {
         this.scope = scope;
         this.resetSearch();
