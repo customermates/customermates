@@ -17,9 +17,7 @@ const onboardingSkeleton = readFileSync(
     "[locale]",
     "(protected)",
     "onboarding",
-    "wizard",
-    "components",
-    "onboarding-page-skeleton.tsx",
+    "onboarding-skeleton-surface.tsx",
   ),
   "utf8",
 );

@@ -57,7 +57,6 @@ const reviewedVisibleCopy = (reason: string, sites: readonly string[]) =>
 const ALLOWED_VISIBLE_COPY_SITES = new Map<string, VisibleCopyException>([
   ...reviewedVisibleCopy("Proper names and product brands are locale-invariant.", [
     'components/ai-connection/ai-client-logo.tsx :: jsx-alt :: "Google Gemini"',
-    'app/components/public-navigation/public-navbar-menu.tsx :: jsx-alt :: "n8n"',
     'app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscribe-manage-button.tsx :: jsx-alt :: "Lemon Squeezy"',
     'app/[locale]/(static)/docs/components/docs-sidebar.tsx :: jsx-text :: "Customermates"',
     'app/components/footer/footer-content.tsx :: jsx-text :: "GitHub"',

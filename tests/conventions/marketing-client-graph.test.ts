@@ -175,7 +175,7 @@ describe("marketing client graph", () => {
   });
 
   it("reaches the marketing chrome it is supposed to police", () => {
-    expect(graph.files).toContain(join("app", "components", "public-navbar.tsx"));
+    expect(graph.files).toContain(join("app", "components", "public-navigation", "public-navbar.tsx"));
   });
 
   it.each(FORBIDDEN)("keeps $id out of the browser bundle on marketing pages", ({ id, reason }) => {

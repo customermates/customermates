@@ -1160,6 +1160,34 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   retrySend = async (messageId: string): Promise<void> => {
     const pending = this.pendingDeliveries.get(messageId);
-    if (pending && pending.status !== "sending") await this.deliver(pending);
+    if (pending) {
+      if (pending.status !== "sending") await this.deliver(pending);
+      return;
+    }
+    const message = this.rootStore.messagingThreadDetailStore.messages.find((entry) => entry.id === messageId);
+    if (!message) return;
+    const email = isEmailProvider(message.provider);
+    await this.deliver({
+      message,
+      files: this.pendingAttachments[messageId] ?? [],
+      status: "failed",
+      send: (attachments) =>
+        email
+          ? sendEmailAction({
+              threadId: message.messagingThreadId,
+              to: message.recipients.to.map((recipient) => ({ identifier: recipient.identifier })),
+              cc: message.recipients.cc.length
+                ? message.recipients.cc.map((recipient) => recipient.identifier)
+                : undefined,
+              bcc: message.recipients.bcc.length
+                ? message.recipients.bcc.map((recipient) => recipient.identifier)
+                : undefined,
+              subject: message.subject ?? "",
+              body: message.bodyText ?? "",
+              bodyFormat: "markdown",
+              attachments,
+            })
+          : sendChatMessageAction({ threadId: message.messagingThreadId, text: message.bodyText ?? "", attachments }),
+    });
   };
 }

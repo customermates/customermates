@@ -1133,9 +1133,12 @@ describe("registration legal copy covers the DPA", () => {
       "app/[locale]/(entry)/auth/signin/sign-in-form.tsx",
     ];
 
+    const links = readFileSync(join(REPO_ROOT, "components/shared/legal-document-links.tsx"), "utf8");
+    expect(links).toContain('href="/dpa"');
+
     for (const surface of surfaces) {
       const source = readFileSync(join(REPO_ROOT, surface), "utf8");
-      expect(source, `${surface} does not render the DPA link`).toContain('href="/dpa"');
+      expect(source, `${surface} does not render the DPA link`).toContain("LEGAL_DOCUMENT_LINKS");
     }
   });
 
