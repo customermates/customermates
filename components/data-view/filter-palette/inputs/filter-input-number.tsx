@@ -9,6 +9,8 @@ import { cn } from "@/core/utils/cn";
 import { filterNumberValue } from "@/core/base/filter-value";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
+import { filterInputStateClass } from "./filter-input-state";
+
 type Props = {
   id: string;
   isValidFilter: boolean;
@@ -29,7 +31,7 @@ export const FilterInputNumber = observer(({ id, isValidFilter }: Props) => {
 
   return (
     <Input
-      className={cn("h-full", isValidFilter ? "border-primary bg-primary/10" : "border-input")}
+      className={cn("h-full", filterInputStateClass(isValidFilter))}
       disabled={store?.isDisabled}
       id={id}
       inputMode="decimal"

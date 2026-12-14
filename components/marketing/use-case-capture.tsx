@@ -10,6 +10,7 @@ import {
   homepageCaptureSrc,
 } from "@/app/[locale]/(static)/components/homepage-captures";
 import { Linkedin, Whatsapp } from "@/components/icons/channel-icon";
+import { THEME_VARIANTS } from "@/components/marketing/theme-variants";
 import { ASSET_LOCALES, type AssetLocale, assetLocaleFor, contentLocaleOrDefault } from "@/i18n/locale-registry";
 
 export type UseCaseChannel = "email" | "linkedin" | "whatsapp";
@@ -102,11 +103,6 @@ export const CAPTURED_USE_CASE_CROPS: Record<UseCaseVisual, Record<AssetLocale, 
   team: wholeCapture("homepage-usecase-team"),
 };
 
-const THEMES = [
-  { className: "dark:hidden", theme: "light" },
-  { className: "not-dark:hidden", theme: "dark" },
-] as const;
-
 const SIZES_REM = 17.4;
 const SIZES_LG_VW = 21.5;
 const SIZES_SM_VW = 45;
@@ -170,7 +166,7 @@ export function UseCaseCapture({ channel = "email", kind }: { channel?: UseCaseC
         </div>
 
         <div className="mk-usecase-shot" style={style}>
-          {THEMES.map(({ className, theme }) => {
+          {THEME_VARIANTS.map(({ className, theme }) => {
             const { props } = getImageProps({
               alt: "",
               height: size.height,

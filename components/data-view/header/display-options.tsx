@@ -9,6 +9,7 @@ import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { TopBarIndicatorButton } from "@/components/shared/top-bar-action-buttons";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -176,34 +177,14 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
     store.setViewOptions({ hiddenColumns: Array.from(next) });
   }
 
-  const trigger = compact ? (
-    <Button
-      aria-label={t("Common.ariaLabels.tooltipFields")}
-      className="relative text-muted-foreground"
+  const trigger = (
+    <TopBarIndicatorButton
+      active={Boolean(hasActiveOption)}
+      compact={compact}
+      icon={SlidersHorizontal}
       id={id}
-      size="icon-sm"
-      variant="ghost"
-    >
-      <SlidersHorizontal className="size-3.5" />
-
-      {hasActiveOption && (
-        <span aria-hidden="true" className="absolute right-1.5 top-1.5 size-2 rounded-full bg-primary" />
-      )}
-    </Button>
-  ) : (
-    <Button
-      aria-label={t("Common.ariaLabels.tooltipFields")}
-      className="relative h-8"
-      id={id}
-      size="sm"
-      variant="secondary"
-    >
-      <SlidersHorizontal className="size-3.5" />
-
-      {hasActiveOption && (
-        <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary" />
-      )}
-    </Button>
+      label={t("Common.ariaLabels.tooltipFields")}
+    />
   );
 
   const overlay = (

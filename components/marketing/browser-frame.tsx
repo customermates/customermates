@@ -10,6 +10,7 @@ import { preconnect, prefetchDNS } from "react-dom";
 import { cn } from "@/core/utils/cn";
 
 import { ProductWindow } from "./product-window";
+import { THEME_VARIANTS } from "./theme-variants";
 
 export type BrowserFramePosterImage = {
   height: number;
@@ -30,11 +31,6 @@ type Props = {
   src: string;
   title: string;
 };
-
-const POSTER_THEMES = [
-  { className: "dark:hidden", theme: "light" },
-  { className: "not-dark:hidden", theme: "dark" },
-] as const;
 
 const POSTER_SIZES = "(min-width: 80rem) 72rem, 100vw";
 
@@ -58,7 +54,7 @@ function BrowserFramePosterImages({
         hidden ? "opacity-0" : "opacity-100",
       )}
     >
-      {POSTER_THEMES.map(({ className, theme }) => {
+      {THEME_VARIANTS.map(({ className, theme }) => {
         const image = poster[theme];
         const { props } = getImageProps({
           alt: title,

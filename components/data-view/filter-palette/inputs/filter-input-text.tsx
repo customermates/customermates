@@ -6,6 +6,8 @@ import { useAppForm } from "@/components/forms/form-context";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/core/utils/cn";
 
+import { filterInputStateClass } from "./filter-input-state";
+
 type Props = {
   id: string;
   isValidFilter: boolean;
@@ -17,7 +19,7 @@ export const FilterInputText = observer(({ id, isValidFilter }: Props) => {
 
   return (
     <Input
-      className={cn("h-full", isValidFilter ? "border-primary bg-primary/10" : "border-input")}
+      className={cn("h-full", filterInputStateClass(isValidFilter))}
       disabled={store?.isDisabled}
       id={id}
       value={value}

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { Hero } from "@/core/fumadocs/schemas/common";
 
 import { LandingHero } from "@/components/marketing/landing-hero";
+import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { IntlLink } from "@/i18n/navigation";
 
@@ -56,17 +57,17 @@ export function HubGrid({ groups = [], hero, items, resultsTitle }: Props) {
               {group.title}
             </h2>
 
-            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <MarketingCardGrid>
               <HubGridCards heading={cardHeading} items={group.items} />
-            </ul>
+            </MarketingCardGrid>
           </section>
         ))}
 
         {resultsTitle ? <h2 className="mk-eyebrow mb-4">{resultsTitle}</h2> : null}
 
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" data-hub-results="">
+        <MarketingCardGrid data-hub-results="">
           <HubGridCards heading={cardHeading} items={items} />
-        </ul>
+        </MarketingCardGrid>
       </MarketingSection>
     </div>
   );

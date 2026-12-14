@@ -3,6 +3,7 @@ import type { TemplateLocale, TemplateSpec } from "@/core/templates/template-spe
 import { ChevronRight } from "lucide-react";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 
 export type TemplateStructureLabels = {
   moreFields: (count: number) => string;
@@ -87,11 +88,11 @@ export function TemplateStructure({ labels, spec, text }: Props) {
 
   return (
     <div className="flex w-full flex-col gap-8" data-template-structure="">
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <MarketingCardGrid>
         {spec.lists.map((list) => (
           <ListCard key={list.key} labels={labels} listKey={list.key} spec={spec} text={text} />
         ))}
-      </ul>
+      </MarketingCardGrid>
 
       {spec.stages.length > 0 ? (
         <section aria-label={labels.stages}>

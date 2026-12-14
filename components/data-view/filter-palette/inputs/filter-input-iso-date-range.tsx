@@ -28,6 +28,8 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 
+import { filterInputStateClass } from "./filter-input-state";
+
 type Props = {
   id: string;
   isValidFilter: boolean;
@@ -113,7 +115,7 @@ export const FilterInputIsoDateRange = observer(({ id, isValidFilter, granularit
           className={cn(
             "size-full justify-start text-left font-normal",
             !hasBoth && "text-muted-foreground",
-            isValidFilter ? "border-primary bg-primary/10" : "border-input",
+            filterInputStateClass(isValidFilter),
           )}
           disabled={store?.isDisabled}
           id={id}

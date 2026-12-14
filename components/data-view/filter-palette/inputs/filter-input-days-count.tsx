@@ -7,12 +7,13 @@ import { useAppForm } from "@/components/forms/form-context";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/core/utils/cn";
 
+import { FILTER_DAY_PRESETS, filterInputStateClass } from "./filter-input-state";
+
 type Props = {
   id: string;
   isValidFilter: boolean;
 };
 
-const PRESETS = [7, 30, 90, 365] as const;
 
 export const FilterInputDaysCount = observer(({ id, isValidFilter }: Props) => {
   const store = useAppForm();
@@ -33,7 +34,7 @@ export const FilterInputDaysCount = observer(({ id, isValidFilter }: Props) => {
     <div className="flex flex-col gap-2 min-w-0">
       <div className="relative">
         <Input
-          className={cn("h-full pr-12", isValidFilter ? "border-primary bg-primary/10" : "border-input")}
+          className={cn("h-full pr-12", filterInputStateClass(isValidFilter))}
           disabled={store?.isDisabled}
           id={id}
           inputMode="numeric"
@@ -60,7 +61,7 @@ export const FilterInputDaysCount = observer(({ id, isValidFilter }: Props) => {
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        {PRESETS.map((days) => (
+        {FILTER_DAY_PRESETS.map((days) => (
           <button
             key={days}
             className={cn(

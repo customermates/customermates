@@ -9,6 +9,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useFilterPalette } from "./use-filter-palette";
 
+import { TopBarIndicatorButton } from "@/components/shared/top-bar-action-buttons";
 import { Button } from "@/components/ui/button";
 import { FilterPalette } from "@/components/data-view/filter-palette/filter-palette";
 import { MAX_APPLIED_FILTERS } from "@/components/data-view/filter-palette/filter-palette.store";
@@ -92,38 +93,16 @@ export const FilterTargetPopover = observer(function FilterTargetPopover({
     runUserAction(() => palette.clearFilters());
   }
 
-  const trigger = compact ? (
-    <Button
-      aria-label={t("Common.ariaLabels.tooltipFilters")}
-      className="relative text-muted-foreground"
+  const trigger = (
+    <TopBarIndicatorButton
+      active={activeFilterCount > 0}
+      compact={compact}
       disabled={store.isDisabled}
+      icon={Filter}
       id={id}
-      size="icon-sm"
+      label={t("Common.ariaLabels.tooltipFilters")}
       type="button"
-      variant="ghost"
-    >
-      <Filter className="size-3.5" />
-
-      {activeFilterCount > 0 && (
-        <span aria-hidden="true" className="absolute right-1.5 top-1.5 size-2 rounded-full bg-primary" />
-      )}
-    </Button>
-  ) : (
-    <Button
-      aria-label={t("Common.ariaLabels.tooltipFilters")}
-      className="relative h-8"
-      disabled={store.isDisabled}
-      id={id}
-      size="sm"
-      type="button"
-      variant="secondary"
-    >
-      <Filter className="size-3.5" />
-
-      {activeFilterCount > 0 && (
-        <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary" />
-      )}
-    </Button>
+    />
   );
 
   const footer = (
