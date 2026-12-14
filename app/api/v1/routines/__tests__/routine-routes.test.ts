@@ -16,6 +16,11 @@ const interactors = vi.hoisted(() => ({
   remove: vi.fn(),
 }));
 
+vi.mock("@/env", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/env")>();
+  return { env: { ...actual.env, APP_MODE: "cloud" } };
+});
+
 vi.mock("@/core/di", () => ({
   getGetRoutinesApiInteractor: () => ({ invoke: interactors.list }),
   getGetRoutineByIdInteractor: () => ({ invoke: interactors.read }),

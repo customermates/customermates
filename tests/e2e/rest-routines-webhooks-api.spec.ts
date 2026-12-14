@@ -15,6 +15,7 @@ import {
 import { mintApiKey } from "./api-key";
 import { localE2eEnvironment } from "./local-environment";
 import { test, expect } from "./fixtures";
+import { e2eAppMode } from "./workspace-switching";
 
 type Method = "get" | "post" | "patch";
 
@@ -115,6 +116,13 @@ test("drives routines and webhooks through the public REST API with an API key a
       value: { kind: "text", value: "REST parity" },
     };
 
+    if (e2eAppMode() !== "cloud") {
+      const refused = await call(api, "post", "/v1/routines/list", "/v1/routines/list", 404, {});
+      expect(JSON.stringify(refused)).toContain("routinesCloudOnly");
+      expect(
+        await database.query('SELECT 1 FROM "Routine" WHERE "companyId"=$1', [companyId]),
+      ).toMatchObject({ rowCount: 0 });
+    } else {
     await call(
       anonymous,
       "post",
@@ -324,6 +332,7 @@ test("drives routines and webhooks through the public REST API with an API key a
     await call(api, "post", "/v1/routines/read", "/v1/routines/read", 404, {
       id: messagingRoutine.id,
     });
+    }
 
     const webhook = await call(
       api,
