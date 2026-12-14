@@ -133,6 +133,7 @@ function mockRawQueries(
 describe("PrismaAgentChatRepo tenant boundaries", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    prismaMock.agentTurnRequest.findFirst.mockResolvedValue(null);
     prismaMock.wikiWebsiteCrawl.findFirst.mockResolvedValue(null);
     prismaMock.hostedAiPlatformReservation.findMany.mockResolvedValue([]);
     prismaMock.hostedAiPlatformReservation.findUnique.mockResolvedValue(null);
