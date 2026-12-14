@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { GetWebhookDeliveriesRepo } from "@/features/webhook/get-webhook-deliveries.repo";
 import type { GetWebhookDeliveryByIdRepo } from "./get-webhook-delivery-by-id.repo";
 import type { FindWebhookDeliveriesByIdsRepo } from "./find-webhook-deliveries-by-ids.repo";
-import type { RecordRecipientReader } from "@/features/records/record-recipient-reader";
+import type { RecordReaderAccess, RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import type { WebhookDeliveryAdmissionRepo } from "./webhook-delivery-admission.repo";
 import type { WebhookDeliveryDetachRepo } from "./webhook-delivery-detach.repo";
 import type { WebhookDeliveryQueueRepo, WebhookDeliveryClaim } from "./webhook-delivery-queue.repo";
@@ -19,6 +19,7 @@ import { type GetQueryParams } from "@/core/base/base-get.schema";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { eventEnvelope, type EventEnvelope } from "@/features/event/event-envelope";
+import { canReceiveNonRecordWebhookEvent } from "./webhook-event-access";
 
 const LEASE_MS = 60_000;
 
@@ -76,29 +77,37 @@ export class PrismaWebhookDeliveryRepo
       ...args,
       select: this.baseSelect,
     });
+    const viewer = deliveries.some((delivery) => delivery.eventLog && delivery.eventLog.subjectKind !== "record")
+      ? await this.recordReader.readerAccess(this.companyId, this.userId)
+      : null;
 
-    return Promise.all(deliveries.map((delivery) => this.toVisibleDelivery(delivery)));
+    return Promise.all(deliveries.map((delivery) => this.toVisibleDelivery(delivery, viewer)));
   }
 
-  private async toVisibleDelivery(delivery: {
-    id: string;
-    url: string;
-    event: string;
-    eventLog: EventLog | null;
-    nextAttemptAt: Date | null;
-    statusCode: number | null;
-    responseMessage: string | null;
-    success: boolean;
-    status: WebhookDeliveryStatus;
-    deliveredAt: Date | null;
-    createdAt: Date;
-  }): Promise<WebhookDeliveryDto> {
+  private async toVisibleDelivery(
+    delivery: {
+      id: string;
+      url: string;
+      event: string;
+      eventLog: EventLog | null;
+      nextAttemptAt: Date | null;
+      statusCode: number | null;
+      responseMessage: string | null;
+      success: boolean;
+      status: WebhookDeliveryStatus;
+      deliveredAt: Date | null;
+      createdAt: Date;
+    },
+    viewer: RecordReaderAccess | null,
+  ): Promise<WebhookDeliveryDto> {
     const event = delivery.eventLog;
     const requestBody: EventEnvelope | null = !event
       ? null
       : event.subjectKind === "record"
         ? await this.recordReader.readEvent({ companyId: this.companyId, userId: this.userId, eventId: event.id })
-        : eventEnvelope(event);
+        : viewer && canReceiveNonRecordWebhookEvent(event, viewer)
+          ? eventEnvelope(event)
+          : null;
     return {
       id: delivery.id,
       url: delivery.url,

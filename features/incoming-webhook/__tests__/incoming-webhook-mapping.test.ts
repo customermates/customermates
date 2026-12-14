@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { SIGNED_ID_TOKEN_PATTERN } from "@/core/utils/signed-id";
-import { incomingWebhookSignature, incomingWebhookSignatureValid } from "../incoming-webhook-signature";
 import {
   incomingWebhookIdFromToken,
   incomingWebhookToken,
@@ -55,34 +54,6 @@ describe("incoming webhook token", () => {
     expect(incomingWebhookUrl("https://app.example.com/", HOOK_ID, 1, SECRET)).toBe(
       `https://app.example.com/api/hooks/${incomingWebhookToken(HOOK_ID, 1, SECRET)}`,
     );
-  });
-});
-
-describe("incoming webhook signature", () => {
-  const body = JSON.stringify({ hello: "world" });
-  const signature = incomingWebhookSignature("shared", body);
-
-  it("accepts the hex HMAC-SHA256 of the raw body, with or without a sha256= prefix", () => {
-    expect(incomingWebhookSignatureValid("shared", body, signature)).toBe(true);
-    expect(incomingWebhookSignatureValid("shared", body, `sha256=${signature}`)).toBe(true);
-    expect(incomingWebhookSignatureValid("shared", body, ` SHA256=${signature.toUpperCase()} `)).toBe(true);
-  });
-
-  it("rejects a missing, malformed, foreign or body-mismatching signature", () => {
-    expect(incomingWebhookSignatureValid("shared", body, null)).toBe(false);
-    expect(incomingWebhookSignatureValid("shared", body, "abc")).toBe(false);
-    expect(incomingWebhookSignatureValid("other", body, signature)).toBe(false);
-    expect(incomingWebhookSignatureValid("shared", `${body} `, signature)).toBe(false);
-  });
-
-  it("signs the same bytes whether they arrive as text or as bytes, and not their lossy decoding", () => {
-    const raw = new Uint8Array([0x7b, 0xff, 0x7d]);
-
-    expect(incomingWebhookSignature("shared", new TextEncoder().encode(body))).toBe(signature);
-    expect(incomingWebhookSignatureValid("shared", raw, incomingWebhookSignature("shared", raw))).toBe(true);
-    expect(
-      incomingWebhookSignatureValid("shared", raw, incomingWebhookSignature("shared", new TextDecoder().decode(raw))),
-    ).toBe(false);
   });
 });
 

@@ -6,6 +6,7 @@ const companyActions = vi.hoisted(() => ({
   deleteWebhookAction: vi.fn(),
   upsertWebhookAction: vi.fn(),
   getRecordModelAction: vi.fn(),
+  getWebhookEventOptionsAction: vi.fn(),
 }));
 
 vi.mock("../../../actions", () => companyActions);
@@ -183,6 +184,41 @@ describe("WebhookModalStore delete", () => {
 
 const COMPANY_ID = "30000000-0000-4000-8000-000000000010";
 const model = createCrmPreset(COMPANY_ID);
+
+describe("WebhookModalStore event choices", () => {
+  it("offers no event before the readable events are known", () => {
+    const store = makeStore();
+    store.openWith(NEW_WEBHOOK);
+    expect(store.eventItems).toEqual([]);
+  });
+
+  it("offers only the events whose data the member may read", async () => {
+    const store = makeStore();
+    store.openWith(NEW_WEBHOOK);
+    companyActions.getWebhookEventOptionsAction.mockResolvedValue({
+      ok: true,
+      data: ["record.created", "form.submitted"],
+    });
+    await store.loadEventOptions();
+    expect(store.eventItems.map((item) => item.key)).toEqual(["record.created", "form.submitted"]);
+  });
+
+  it("keeps showing events a saved webhook already has so they can be removed", async () => {
+    const store = makeStore();
+    store.openWith(SAVED_WEBHOOK);
+    companyActions.getWebhookEventOptionsAction.mockResolvedValue({ ok: true, data: ["record.created"] });
+    await store.loadEventOptions();
+    expect(store.eventItems.map((item) => item.key)).toEqual(["record.created", "messaging.message.received"]);
+  });
+
+  it("offers only the saved events when the readable events cannot be loaded", async () => {
+    const store = makeStore();
+    store.openWith(SAVED_WEBHOOK);
+    companyActions.getWebhookEventOptionsAction.mockRejectedValue(new Error("offline"));
+    await store.loadEventOptions();
+    expect(store.eventItems.map((item) => item.key)).toEqual(["messaging.message.received"]);
+  });
+});
 
 describe("WebhookModalStore record triggers", () => {
   it("loads the current schema without erasing a draft and submits the exact definition", async () => {

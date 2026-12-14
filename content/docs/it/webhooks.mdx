@@ -64,7 +64,7 @@ L’accesso dipende dalla riga **API e webhook** di un ruolo in [Ruoli](app:sett
 | **Accesso in lettura** **Tutti** più **Modifica** | Modificare i webhook e vedere i valori salvati di **Segreto** e **Intestazioni personalizzate**. |
 | **Accesso in lettura** **Tutti** più **Elimina** | Eliminare i webhook. |
 
-La stessa riga controlla anche [Chiavi API e connettori](app:settings/api-keys), quindi un ruolo che può creare o eliminare le proprie chiavi API può anche creare o eliminare ogni webhook dello spazio di lavoro. Il ruolo **Amministratore** può fare tutto. I webhook funzionano su ogni piano Cloud a pagamento, durante la prova e in self-hosting, ma non sul piano Free ([dettagli](#webhooks-on-the-free-plan)). Gli stessi permessi valgono per `manage_webhooks` tramite MCP e in Mate, dove eliminare un webhook o reinviare una consegna richiede prima la tua approvazione.
+La stessa riga controlla anche [Chiavi API e connettori](app:settings/api-keys), quindi un ruolo che può creare o eliminare le proprie chiavi API può anche creare o eliminare ogni webhook dello spazio di lavoro. Il ruolo **Amministratore** può fare tutto. I webhook funzionano su ogni piano Cloud a pagamento, durante la prova e in self-hosting, ma non sul piano Free ([dettagli](#webhooks-on-the-free-plan)). Gli stessi permessi valgono per `manage_webhooks` tramite MCP e in Mate, dove eliminare un webhook o reinviare una consegna richiede prima la tua approvazione. Ogni evento richiede anche l'accesso in lettura ai dati che invia: gli eventi dei record, gli invii dei moduli e le chiamate dei webhook in entrata richiedono l'accesso in lettura ad almeno una lista, gli eventi di messaggistica e di prenotazione l'**Accesso in lettura** su **Messaggi della posta in arrivo** e gli eventi delle regole su **Automazioni**, sia per creare un webhook sia per modificarlo, e la finestra offre solo questi eventi.
 
 ## Che aspetto ha il payload? [#what-does-the-payload-look-like]
 
@@ -340,7 +340,38 @@ Per tutti tranne `automation.rule.fired`, `actorId` è `null`. `automation.rule.
 
 Un webhook in entrata permette a un altro sistema di creare o aggiornare record inviando JSON a un indirizzo segreto, per esempio uno strumento di moduli, un fornitore di pagamenti o un workflow n8n. Apri [Webhook in entrata](app:settings/incoming-webhooks) nelle impostazioni, tra Webhook e Log dei webhook, e fai clic su **Aggiungi webhook in entrata**. Scegli la **Lista** i cui record vengono riempiti dall’endpoint, inserisci un **Nome** e incolla un **Corpo di esempio (JSON)**. In **Mappatura dei campi** fai clic su **Aggiungi campo** per ogni valore: il **Percorso JSON** in cui si trova nel corpo, per esempio `data.email` o `items[0].name`, e il **Campo** della lista che lo riceve. **Quando arriva una richiesta** è **Crea sempre un record** oppure **Aggiorna il record corrispondente, altrimenti creane uno**; nel secondo caso scegli in **Trova il record esistente tramite** uno dei campi mappati. **Salva e prova con l'esempio** mostra cosa farebbe una richiesta, creare, aggiornare o rifiutare, senza scrivere nulla. L’**Indirizzo segreto** compare dopo il salvataggio. Termina con `/api/hooks/…` e contiene il proprio segreto: chiunque lo abbia può inviare richieste, e **Sostituisci l'indirizzo segreto** fa smettere di funzionare quello vecchio. Le richieste vengono eseguite con l’accesso del membro che ha creato l’endpoint, e la cronologia delle modifiche di un record indica il webhook in entrata come origine.
 
-Invia un `POST` con un corpo JSON. La risposta è `201` per un record creato e `200` per un record aggiornato, con il suo `recordId`. Per un controllo della firma imposta un **Segreto di firma (facoltativo)** e un **Header della firma** (di default `x-signature`): ogni richiesta deve allora portare in quell’header l’HMAC-SHA256 esadecimale del corpo grezzo, con o senza prefisso `sha256=`, e una firma errata o mancante viene rifiutata con `401`. Un header `Idempotency-Key` di almeno 8 caratteri fa contare una sola volta una richiesta ripetuta. Un corpo oltre 256 KB viene rifiutato con `413`, un corpo che non è JSON valido o non corrisponde ai tipi di campo con `400` o `422`, più di 120 richieste al minuto per un endpoint con `429` e un header `Retry-After`, e una richiesta mentre lo spazio di lavoro è su un piano senza webhook con `403`. **Consegne** elenca ogni richiesta degli ultimi 30 giorni con il suo esito, il record creato o aggiornato e il corpo, così vedi perché una è stata rifiutata. I webhook in entrata seguono la regola dei piani di quelli in uscita, più sotto: su Customermates Cloud partono da Starter, e le installazioni self-hosted non hanno limiti. Gli agenti li gestiscono con lo strumento MCP `manage_incoming_webhooks`, e REST offre gli endpoint sotto `/api/v1/incoming-webhooks/`.
+Invia un `POST` con un corpo JSON. La risposta è `201` per un record creato e `200` per un record aggiornato, con il suo `recordId`. Per un controllo della firma imposta un **Segreto di firma (facoltativo)** e un **Header della firma** (di default `x-signature`): ogni richiesta deve allora portare in quell’header una [firma con marca temporale](#incoming-webhook-signature), e una firma errata, mancante o scaduta viene rifiutata con `401`. Un header `Idempotency-Key` di almeno 8 caratteri fa contare una sola volta una richiesta ripetuta. Un corpo oltre 256 KB viene rifiutato con `413`, un corpo che non è JSON valido o non corrisponde ai tipi di campo con `400` o `422`, più di 120 richieste al minuto per un endpoint con `429` e un header `Retry-After`, e una richiesta mentre lo spazio di lavoro è su un piano senza webhook con `403`. **Consegne** elenca ogni richiesta degli ultimi 30 giorni con il suo esito, il record creato o aggiornato e il corpo, così vedi perché una è stata rifiutata. I webhook in entrata seguono la regola dei piani di quelli in uscita, più sotto: su Customermates Cloud partono da Starter, e le installazioni self-hosted non hanno limiti. Gli agenti li gestiscono con lo strumento MCP `manage_incoming_webhooks`, e REST offre gli endpoint sotto `/api/v1/incoming-webhooks/`.
+
+### Come controlla la firma un webhook in entrata? [#incoming-webhook-signature]
+
+Con un **Segreto di firma**, ogni richiesta deve portare questo valore nell’**Header della firma**:
+
+```
+x-signature: t=1765706400,v1=<hex>
+```
+
+`t` è il momento della firma in secondi Unix. `<hex>` è `HMAC-SHA256(secret, t + "." + rawRequestBody)` in esadecimale minuscolo: la marca temporale, un punto e il corpo grezzo esattamente come viene inviato. Customermates lo confronta in tempo costante. Una richiesta la cui marca temporale si discosta di più di 5 minuti, prima o dopo, dall’orologio del server viene rifiutata con `401` e l’errore `signature_timestamp_out_of_range`, così una richiesta intercettata non può essere inviata di nuovo più tardi; tieni sincronizzato l’orologio del mittente. Una firma errata o mancante viene rifiutata con `401` e l’errore `signature`. Sono accettate più voci `v1=`, per esempio mentre cambi il segreto, e le altre chiavi vengono ignorate.
+
+Esempio Node.js per il mittente:
+
+```ts
+import crypto from "crypto";
+
+function sign(rawBody: string, secret: string) {
+  const t = Math.floor(Date.now() / 1000);
+  const v1 = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  return `t=${t},v1=${v1}`;
+}
+
+const body = JSON.stringify({ data: { email: "ada@example.com" } });
+await fetch(hookUrl, {
+  method: "POST",
+  headers: { "content-type": "application/json", "x-signature": sign(body, secret) },
+  body,
+});
+```
+
+**Deprecato fino al 31 marzo 2027:** il formato precedente senza marca temporale, l’HMAC-SHA256 esadecimale del solo corpo grezzo, con o senza prefisso `sha256=` (`x-signature: sha256=<hex>`), è ancora accettato fino al 31 marzo 2027 (UTC). Una richiesta intercettata firmata così può essere inviata di nuovo, quindi passa i tuoi mittenti al formato qui sopra. Dal 1° aprile 2027 viene rifiutato con `401` e l’errore `signature_timestamp_required`.
 
 ## I webhook funzionano sul piano Free? [#webhooks-on-the-free-plan]
 

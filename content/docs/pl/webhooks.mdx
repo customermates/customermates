@@ -64,7 +64,7 @@ Dostęp wynika z wiersza **API i webhooki** roli w sekcji [Role](app:settings/ro
 | **Dostęp do odczytu** **Wszystkie** plus **Edycja** | Edytować webhooki i widzieć zapisane wartości w polach **Tajny klucz** i **Niestandardowe nagłówki**. |
 | **Dostęp do odczytu** **Wszystkie** plus **Usuń** | Usuwać webhooki. |
 
-Ten sam wiersz steruje też sekcją [Klucze API i konektory](app:settings/api-keys), więc rola, która może tworzyć lub usuwać własne klucze API, może też tworzyć lub usuwać każdy webhook w przestrzeni roboczej. Rola **Administrator** może wszystko. Webhooki działają w każdym płatnym planie Cloud, w okresie próbnym i przy hostowaniu samodzielnym, ale nie w planie Free ([szczegóły](#webhooks-on-the-free-plan)). Te same uprawnienia obowiązują dla `manage_webhooks` przez MCP i w Mate, gdzie usunięcie webhooka lub ponowne wysłanie dostawy najpierw prosi o Twoją zgodę.
+Ten sam wiersz steruje też sekcją [Klucze API i konektory](app:settings/api-keys), więc rola, która może tworzyć lub usuwać własne klucze API, może też tworzyć lub usuwać każdy webhook w przestrzeni roboczej. Rola **Administrator** może wszystko. Webhooki działają w każdym płatnym planie Cloud, w okresie próbnym i przy hostowaniu samodzielnym, ale nie w planie Free ([szczegóły](#webhooks-on-the-free-plan)). Te same uprawnienia obowiązują dla `manage_webhooks` przez MCP i w Mate, gdzie usunięcie webhooka lub ponowne wysłanie dostawy najpierw prosi o Twoją zgodę. Każde zdarzenie wymaga też dostępu do odczytu danych, które wysyła: zdarzenia rekordów, przesłane formularze i wywołania webhooków przychodzących wymagają dostępu do odczytu co najmniej jednej listy, zdarzenia wiadomości i rezerwacji ustawienia **Dostęp do odczytu** w wierszu **Wiadomości w skrzynce odbiorczej**, a zdarzenia reguł w wierszu **Automatyzacje**, zarówno przy tworzeniu, jak i przy zmianie webhooka, a okno oferuje tylko te zdarzenia.
 
 ## Jak wygląda ładunek? [#what-does-the-payload-look-like]
 
@@ -340,7 +340,38 @@ We wszystkich oprócz `automation.rule.fired` `actorId` ma wartość `null`. `au
 
 Przychodzący webhook pozwala innemu systemowi tworzyć lub aktualizować rekordy, wysyłając JSON pod tajny adres, na przykład narzędziu do formularzy, dostawcy płatności albo przepływowi n8n. Otwórz [Przychodzące webhooki](app:settings/incoming-webhooks) w ustawieniach, między Webhookami a Dziennikiem webhooków, i kliknij **Dodaj przychodzący webhook**. W polu **Lista** wybierz listę, której rekordy wypełnia endpoint, w polu **Nazwa** wpisz nazwę i w polu **Przykładowa treść (JSON)** wklej przykład. W sekcji **Mapowanie pól** kliknij **Dodaj pole** dla każdej wartości: **Ścieżka JSON**, pod którą leży w treści żądania, na przykład `data.email` lub `items[0].name`, oraz **Pole** listy, które ją otrzymuje. **Gdy nadejdzie żądanie** to **Zawsze utwórz rekord** albo **Zaktualizuj pasujący rekord, a jeśli go nie ma, utwórz nowy**; w drugim przypadku wybierz w polu **Znajdź istniejący rekord według** jedno ze zmapowanych pól. **Zapisz i przetestuj na przykładzie** pokazuje, co zrobiłoby żądanie, utworzyłoby, zaktualizowało lub odrzuciło, bez zapisywania czegokolwiek. **Tajny adres** pojawia się po zapisaniu. Kończy się na `/api/hooks/…` i zawiera własny sekret, więc każdy, kto go ma, może pod niego wysyłać, a **Zastąp tajny adres** sprawia, że stary przestaje działać. Żądania wykonują się z uprawnieniami członka, który utworzył endpoint, a historia zmian rekordu wskazuje przychodzący webhook jako źródło.
 
-Wyślij `POST` z treścią JSON. Odpowiedź to `201` dla utworzonego rekordu i `200` dla zaktualizowanego, z jego `recordId`. Do sprawdzania podpisu ustaw **Sekret podpisu (opcjonalnie)** i **Nagłówek podpisu** (domyślnie `x-signature`): każde żądanie musi wtedy nieść w tym nagłówku szesnastkowy HMAC-SHA256 surowej treści, z prefiksem `sha256=` lub bez, a błędny lub brakujący podpis jest odrzucany z kodem `401`. Nagłówek `Idempotency-Key` o długości co najmniej 8 znaków sprawia, że powtórzone żądanie liczy się raz. Treść większa niż 256 KB jest odrzucana z kodem `413`, treść, która nie jest poprawnym JSON lub nie pasuje do typów pól, z kodem `400` lub `422`, ponad 120 żądań na minutę do jednego endpointu z kodem `429` i nagłówkiem `Retry-After`, a żądanie w czasie, gdy przestrzeń robocza ma plan bez webhooków, z kodem `403`. **Dostawy** wymienia każde żądanie z ostatnich 30 dni z wynikiem, utworzonym lub zaktualizowanym rekordem i treścią, dzięki czemu widać, dlaczego któreś odrzucono. Przychodzące webhooki podlegają tej samej regule planów co wychodzące, opisanej niżej: w Customermates Cloud zaczynają się od planu Starter, a instalacje hostowane samodzielnie nie mają limitu. Agenci zarządzają nimi narzędziem MCP `manage_incoming_webhooks`, a REST udostępnia endpointy pod `/api/v1/incoming-webhooks/`.
+Wyślij `POST` z treścią JSON. Odpowiedź to `201` dla utworzonego rekordu i `200` dla zaktualizowanego, z jego `recordId`. Do sprawdzania podpisu ustaw **Sekret podpisu (opcjonalnie)** i **Nagłówek podpisu** (domyślnie `x-signature`): każde żądanie musi wtedy nieść w tym nagłówku [podpis ze znacznikiem czasu](#incoming-webhook-signature), a błędny, brakujący lub przeterminowany podpis jest odrzucany z kodem `401`. Nagłówek `Idempotency-Key` o długości co najmniej 8 znaków sprawia, że powtórzone żądanie liczy się raz. Treść większa niż 256 KB jest odrzucana z kodem `413`, treść, która nie jest poprawnym JSON lub nie pasuje do typów pól, z kodem `400` lub `422`, ponad 120 żądań na minutę do jednego endpointu z kodem `429` i nagłówkiem `Retry-After`, a żądanie w czasie, gdy przestrzeń robocza ma plan bez webhooków, z kodem `403`. **Dostawy** wymienia każde żądanie z ostatnich 30 dni z wynikiem, utworzonym lub zaktualizowanym rekordem i treścią, dzięki czemu widać, dlaczego któreś odrzucono. Przychodzące webhooki podlegają tej samej regule planów co wychodzące, opisanej niżej: w Customermates Cloud zaczynają się od planu Starter, a instalacje hostowane samodzielnie nie mają limitu. Agenci zarządzają nimi narzędziem MCP `manage_incoming_webhooks`, a REST udostępnia endpointy pod `/api/v1/incoming-webhooks/`.
+
+### Jak przychodzący webhook sprawdza podpis? [#incoming-webhook-signature]
+
+Przy ustawionym **Sekrecie podpisu** każde żądanie musi nieść tę wartość w **Nagłówku podpisu**:
+
+```
+x-signature: t=1765706400,v1=<hex>
+```
+
+`t` to moment podpisania w sekundach Unix. `<hex>` to `HMAC-SHA256(secret, t + "." + rawRequestBody)` szesnastkowo małymi literami: znacznik czasu, kropka i surowa treść dokładnie w takiej postaci, w jakiej jest wysyłana. Customermates porównuje go w stałym czasie. Żądanie, którego znacznik czasu różni się od zegara serwera o więcej niż 5 minut w przód lub w tył, jest odrzucane z kodem `401` i błędem `signature_timestamp_out_of_range`, więc przechwyconego żądania nie da się później wysłać ponownie; utrzymuj zegar nadawcy zsynchronizowany. Błędny lub brakujący podpis jest odrzucany z kodem `401` i błędem `signature`. Akceptowanych jest kilka wpisów `v1=`, na przykład podczas zmiany sekretu, a pozostałe klucze są ignorowane.
+
+Przykład w Node.js dla nadawcy:
+
+```ts
+import crypto from "crypto";
+
+function sign(rawBody: string, secret: string) {
+  const t = Math.floor(Date.now() / 1000);
+  const v1 = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  return `t=${t},v1=${v1}`;
+}
+
+const body = JSON.stringify({ data: { email: "ada@example.com" } });
+await fetch(hookUrl, {
+  method: "POST",
+  headers: { "content-type": "application/json", "x-signature": sign(body, secret) },
+  body,
+});
+```
+
+**Wycofywany do 31 marca 2027:** starszy format bez znacznika czasu, szesnastkowy HMAC-SHA256 samej surowej treści, z prefiksem `sha256=` lub bez (`x-signature: sha256=<hex>`), jest jeszcze akceptowany do 31 marca 2027 (UTC). Przechwycone żądanie podpisane w ten sposób można wysłać ponownie, dlatego przestaw nadawców na powyższy format. Od 1 kwietnia 2027 jest odrzucany z kodem `401` i błędem `signature_timestamp_required`.
 
 ## Czy webhooki działają w planie Free? [#webhooks-on-the-free-plan]
 

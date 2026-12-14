@@ -9,7 +9,7 @@ import { action, computed, makeObservable, observable, override, runInAction, to
 import { Resource } from "@/generated/prisma";
 import { z } from "zod";
 
-import { deleteWebhookAction, upsertWebhookAction } from "../../actions";
+import { deleteWebhookAction, getWebhookEventOptionsAction, upsertWebhookAction } from "../../actions";
 
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -24,10 +24,6 @@ type WebhookFormData = Omit<UpsertWebhookData, "headers" | "events"> & {
   pausedReason?: WebhookDto["pausedReason"];
 };
 
-/**
- * Every key of the form, so opening a new webhook after another one carries none of the other one's values over:
- * `onInitOrRefresh` merges into the current form.
- */
 export const EMPTY_WEBHOOK_FORM: Required<Pick<WebhookFormData, "url" | "events" | "headers" | "enabled">> &
   WebhookFormData = {
   id: undefined,
@@ -49,6 +45,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   recordModel: RecordModelView | null = null;
   modelLoading = false;
   modelLoadFailed = false;
+  eventOptions: ReadonlyArray<WebhookDto["events"][number]> | null = null;
   private modelRequest = 0;
 
   constructor(rootStore: RootStore) {
@@ -59,6 +56,9 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       recordModel: observable.ref,
       modelLoading: observable,
       modelLoadFailed: observable,
+      eventOptions: observable.ref,
+      eventItems: computed,
+      loadEventOptions: action,
       usesRecordTrigger: computed,
       watchesRecordChanges: computed,
       ownsRecordAccess: computed,
@@ -75,6 +75,24 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       toggleShowSecret: action,
     });
   }
+
+  get eventItems() {
+    const offered = new Set<string>([...(this.eventOptions ?? []), ...(this.form.events ?? [])]);
+    return WebhookEventSchema.options.filter((event) => offered.has(event)).map((event) => ({ key: event }));
+  }
+
+  loadEventOptions = async () => {
+    try {
+      const options = await actionData(getWebhookEventOptionsAction());
+      runInAction(() => {
+        this.eventOptions = options;
+      });
+    } catch {
+      runInAction(() => {
+        this.eventOptions = [];
+      });
+    }
+  };
 
   get usesRecordTrigger() {
     return this.form.events?.some((event) => event.startsWith("record.")) ?? false;

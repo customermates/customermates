@@ -68,6 +68,10 @@ describe("webhook destination validation on save", () => {
       repo as never,
       { publish: vi.fn().mockResolvedValue(undefined) } as never,
       new ValidateWebhookIdsInteractor(getWebhookRepo()),
+      {
+        readerAccess: () =>
+          Promise.resolve({ readsEveryList: true, canReadSystem: () => true, readableTypeIds: new Set<string>() }),
+      },
     );
     return interactor.invoke(input as never) as Promise<{ ok: boolean; error?: { issues: Issue[] } }>;
   }

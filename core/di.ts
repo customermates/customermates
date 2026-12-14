@@ -465,6 +465,7 @@ import { DeleteWebhookInteractor } from "@/features/webhook/delete-webhook.inter
 import { GetWebhookByIdInteractor } from "@/features/webhook/get-webhook-by-id.interactor";
 import { GetWebhookDeliveriesInteractor } from "@/features/webhook/get-webhook-deliveries.interactor";
 import { GetWebhookDeliveriesByWebhookInteractor } from "@/features/webhook/get-webhook-deliveries-by-webhook.interactor";
+import { GetWebhookEventOptionsInteractor } from "@/features/webhook/get-webhook-event-options.interactor";
 import { GetWebhooksInteractor } from "@/features/webhook/get-webhooks.interactor";
 import { ResendWebhookDeliveryInteractor } from "@/features/webhook/resend-webhook-delivery.interactor";
 import { UpsertWebhookInteractor } from "@/features/webhook/upsert-webhook.interactor";
@@ -1738,7 +1739,15 @@ export const getGetWebhooksApiInteractor = () =>
   new GetWebhooksInteractor(getWebhookRepo(), getDataViewStateRepo(), "api", getQueryParamsPrecheck());
 
 export const getUpsertWebhookInteractor = () =>
-  new UpsertWebhookInteractor(getWebhookRepo(), getEventService(), getWebhookIdsValidator(), getPlanLimitsService());
+  new UpsertWebhookInteractor(
+    getWebhookRepo(),
+    getEventService(),
+    getWebhookIdsValidator(),
+    getRecordRecipientReader(),
+    getPlanLimitsService(),
+  );
+export const getGetWebhookEventOptionsInteractor = () =>
+  new GetWebhookEventOptionsInteractor(getRecordRecipientReader());
 
 export const getGetWebhookByIdInteractor = () => new GetWebhookByIdInteractor(getWebhookRepo());
 
@@ -2712,7 +2721,7 @@ export const getGetOperatorConsoleVisibilityInteractor = () =>
   new GetOperatorConsoleVisibilityInteractor(getOperatorAccessService());
 
 export const getGetHostedAiOperatorOverviewInteractor = () =>
-  new GetHostedAiOperatorOverviewInteractor(getOperatorRepo());
+  new GetHostedAiOperatorOverviewInteractor(getOperatorRepo(), getOperatorRepo());
 
 export const getUpdateEnterpriseFileStorageInteractor = () =>
   new UpdateEnterpriseFileStorageInteractor(getOperatorRepo());
@@ -2725,7 +2734,8 @@ export const getDeleteOperatorWorkspaceInteractor = () =>
 export const getUpdateOperatorSubscriptionTermsInteractor = () =>
   new UpdateOperatorSubscriptionTermsInteractor(getOperatorRepo());
 
-export const getGetOperatorWorkspaceStatsInteractor = () => new GetOperatorWorkspaceStatsInteractor(getOperatorRepo());
+export const getGetOperatorWorkspaceStatsInteractor = () =>
+  new GetOperatorWorkspaceStatsInteractor(getOperatorRepo(), getOperatorRepo());
 
 export const getUpdateOperatorWorkspaceTagsInteractor = () =>
   new UpdateOperatorWorkspaceTagsInteractor(getOperatorRepo());
@@ -2735,9 +2745,11 @@ export const getGetOperatorWorkspaceTagsInteractor = () => new GetOperatorWorksp
 export const getCreateAgentCreditAdjustmentInteractor = () =>
   new CreateAgentCreditAdjustmentInteractor(getOperatorRepo());
 
-export const getGetOperatorUserSummaryInteractor = () => new GetOperatorUserSummaryInteractor(getOperatorRepo());
+export const getGetOperatorUserSummaryInteractor = () =>
+  new GetOperatorUserSummaryInteractor(getOperatorRepo(), getOperatorRepo());
 
-export const getGetOperatorUserDetailInteractor = () => new GetOperatorUserDetailInteractor(getOperatorRepo());
+export const getGetOperatorUserDetailInteractor = () =>
+  new GetOperatorUserDetailInteractor(getOperatorRepo(), getOperatorRepo());
 
 export const getUpdateOperatorUserStatusInteractor = () =>
   new UpdateOperatorUserStatusInteractor(getOperatorRepo(), getReleaseOwnerRoutinesInteractor());
@@ -2745,27 +2757,27 @@ export const getUpdateOperatorUserStatusInteractor = () =>
 export const getOperatorUsersRepo = () => new PrismaOperatorUsersRepo(getAgentChatRepo());
 
 export const getGetOperatorUsersInteractor = () =>
-  new GetOperatorUsersInteractor(getOperatorUsersRepo(), getDataViewStateRepo());
+  new GetOperatorUsersInteractor(getOperatorUsersRepo(), getDataViewStateRepo(), getOperatorRepo());
 
 export const getOperatorWorkspacesRepo = () => new PrismaOperatorWorkspacesRepo();
 
 export const getGetOperatorWorkspacesInteractor = () =>
-  new GetOperatorWorkspacesInteractor(getOperatorWorkspacesRepo(), getDataViewStateRepo());
+  new GetOperatorWorkspacesInteractor(getOperatorWorkspacesRepo(), getDataViewStateRepo(), getOperatorRepo());
 
 export const getOperatorAuditRepo = () => new PrismaOperatorAuditRepo();
 
 export const getGetOperatorAuditLogsInteractor = () =>
-  new GetOperatorAuditLogsInteractor(getOperatorAuditRepo(), getDataViewStateRepo());
+  new GetOperatorAuditLogsInteractor(getOperatorAuditRepo(), getDataViewStateRepo(), getOperatorRepo());
 
 export const getOperatorRiskSummaryRepo = () => new PrismaOperatorRiskSummaryRepo();
 
 export const getGetOperatorRiskSummaryInteractor = () =>
-  new GetOperatorRiskSummaryInteractor(getOperatorRiskSummaryRepo());
+  new GetOperatorRiskSummaryInteractor(getOperatorRiskSummaryRepo(), getOperatorRepo());
 
 export const getAdConversionExportRepo = () => new PrismaAdConversionExportRepo();
 
 export const getGetAdConversionExportInteractor = () =>
-  new GetAdConversionExportInteractor(getAdConversionExportRepo());
+  new GetAdConversionExportInteractor(getAdConversionExportRepo(), getOperatorRepo());
 
 export const getAdConversionUploadRepo = () => new PrismaAdConversionUploadRepo();
 
@@ -2787,7 +2799,7 @@ export const getUploadAdConversionsSystemInteractor = () =>
 export const getOperatorBillingUsageRepo = () => new PrismaOperatorBillingUsageRepo();
 
 export const getGetOperatorBillingUsageInteractor = () =>
-  new GetOperatorBillingUsageInteractor(getOperatorBillingUsageRepo());
+  new GetOperatorBillingUsageInteractor(getOperatorBillingUsageRepo(), getOperatorRepo());
 
 export const getUpdateOperatorUserPlatformAccessInteractor = () =>
   new UpdateOperatorUserPlatformAccessInteractor(getOperatorRepo());

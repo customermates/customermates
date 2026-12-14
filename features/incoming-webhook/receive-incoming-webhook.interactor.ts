@@ -17,7 +17,7 @@ import { DomainEvent } from "@/features/event/domain-events";
 import { eventVia } from "@/features/event/event-via";
 
 import { parseIncomingMapping } from "./incoming-webhook-dto";
-import { incomingWebhookSignatureValid } from "./incoming-webhook-signature";
+import { checkIncomingWebhookSignature } from "./incoming-webhook-signature";
 import { incomingWebhookIdFromToken, incomingWebhookTokenValid } from "./incoming-webhook-token";
 import { INCOMING_WEBHOOK_LIMITS } from "./incoming-webhook.schema";
 
@@ -48,6 +48,12 @@ function malformedTextMessage(malformed: MalformedText[]): string {
     .slice(0, 500);
 }
 
+const SIGNATURE_ERRORS = {
+  invalid: "signature",
+  timestamp_out_of_range: "signature_timestamp_out_of_range",
+  timestamp_required: "signature_timestamp_required",
+} as const;
+
 function parseBody(body: string): Parsed {
   try {
     const value: unknown = JSON.parse(body);
@@ -68,6 +74,7 @@ export class ReceiveIncomingWebhookInteractor {
     private plans: Pick<PlanLimitsService, "deliversWebhooks">,
     private limiters: IncomingWebhookLimiters,
     private settings: Settings,
+    private readonly now: () => Date = () => new Date(),
   ) {}
 
   async invoke(request: IncomingWebhookRequest): Promise<IncomingWebhookReceiveResult> {
@@ -150,8 +157,9 @@ export class ReceiveIncomingWebhookInteractor {
       return this.rejected(webhook, "rejected_limit", 413, "payload_too_large", bytes);
     if (webhook.signingSecret) {
       const header = request.header(webhook.signatureHeader);
-      if (!incomingWebhookSignatureValid(webhook.signingSecret, raw, header))
-        return this.rejected(webhook, "rejected_signature", 401, "signature", bytes);
+      const signature = checkIncomingWebhookSignature(webhook.signingSecret, raw, header, this.now());
+      if (signature !== "valid")
+        return this.rejected(webhook, "rejected_signature", 401, SIGNATURE_ERRORS[signature], bytes);
     }
     const parsed = parseBody(new TextDecoder().decode(raw));
     const mapping = parseIncomingMapping(webhook.mapping);

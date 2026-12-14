@@ -12,7 +12,7 @@ import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { DomainEvent } from "@/features/event/domain-events";
 import { IncomingWebhookEngine } from "../incoming-webhook-engine";
-import { incomingWebhookSignature } from "../incoming-webhook-signature";
+import { incomingWebhookBodyOnlySignature, incomingWebhookSignatureHeader } from "../incoming-webhook-signature";
 import { incomingWebhookToken } from "../incoming-webhook-token";
 import { INCOMING_WEBHOOK_LIMITS } from "../incoming-webhook.schema";
 import { ReceiveIncomingWebhookInteractor } from "../receive-incoming-webhook.interactor";
@@ -55,6 +55,7 @@ type Setup = {
   queryMatch?: { ref: { typeId: string; recordId: string }; version: number } | null;
   queryResult?: unknown;
   identityOwner?: { ref: { typeId: string; recordId: string } } | null;
+  clock?: Date;
 };
 
 function setup(options: Setup = {}) {
@@ -132,6 +133,7 @@ function setup(options: Setup = {}) {
     plans as never,
     limiters,
     { authSecret: SECRET },
+    () => options.clock ?? now,
   );
   return { interactor, repo, records, query, writer, writes, events, plans, via };
 }
@@ -223,15 +225,89 @@ describe("ReceiveIncomingWebhookInteractor", () => {
       );
     });
 
-    it("accepts the hex HMAC-SHA256 of the raw body in the configured header", async () => {
+    const nowSeconds = Math.floor(now.getTime() / 1000);
+    const timestamped = (value: string | Uint8Array, signedAt = nowSeconds) => ({
+      "x-hub-signature-256": incomingWebhookSignatureHeader("shared-secret", signedAt, value),
+    });
+    const bodyOnly = (value: string | Uint8Array) => ({
+      "x-hub-signature-256": `sha256=${incomingWebhookBodyOnlySignature("shared-secret", value)}`,
+    });
+
+    it("accepts a timestamped signature of the raw body in the configured header", async () => {
       const { interactor } = setup(signed);
       const body = JSON.stringify(PAYLOAD);
 
-      const result = await interactor.invoke(
-        request(body, { "x-hub-signature-256": `sha256=${incomingWebhookSignature("shared-secret", body)}` }),
-      );
+      const result = await interactor.invoke(request(body, timestamped(body)));
 
       expect(result.status).toBe(201);
+    });
+
+    it("refuses a timestamped signature whose body was changed after signing", async () => {
+      const { interactor, writer } = setup(signed);
+      const body = JSON.stringify(PAYLOAD);
+      const changed = JSON.stringify({ ...PAYLOAD, data: { ...PAYLOAD.data, name: "Mallory" } });
+
+      const result = await interactor.invoke(request(changed, timestamped(body)));
+
+      expect(result).toEqual({ status: 401, body: { ok: false, error: "signature" } });
+      expect(writer.invoke).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["signed more than five minutes ago", -301],
+      ["signed more than five minutes ahead", 301],
+    ])("refuses a correctly signed request %s, so a captured request cannot be sent again", async (_name, offset) => {
+      const { interactor, repo, writer } = setup(signed);
+      const body = JSON.stringify(PAYLOAD);
+
+      const result = await interactor.invoke(request(body, timestamped(body, nowSeconds + offset)));
+
+      expect(result).toEqual({ status: 401, body: { ok: false, error: "signature_timestamp_out_of_range" } });
+      expect(writer.invoke).not.toHaveBeenCalled();
+      expect(repo.recordDelivery).toHaveBeenCalledWith(
+        expect.objectContaining({
+          outcome: "rejected_signature",
+          statusCode: 401,
+          message: "signature_timestamp_out_of_range",
+          payload: null,
+        }),
+      );
+    });
+
+    it("refuses the same signed request once it is older than five minutes", async () => {
+      const body = JSON.stringify(PAYLOAD);
+      const headers = timestamped(body);
+      const first = setup(signed);
+      const later = setup({ ...signed, clock: new Date(now.getTime() + 6 * 60_000) });
+
+      expect((await first.interactor.invoke(request(body, headers))).status).toBe(201);
+      expect(await later.interactor.invoke(request(body, headers))).toEqual({
+        status: 401,
+        body: { ok: false, error: "signature_timestamp_out_of_range" },
+      });
+      expect(later.writer.invoke).not.toHaveBeenCalled();
+    });
+
+    it("still accepts the body-only signature before 1 April 2027", async () => {
+      const { interactor } = setup({ ...signed, clock: new Date("2027-03-31T23:59:59.000Z") });
+      const body = JSON.stringify(PAYLOAD);
+
+      const result = await interactor.invoke(request(body, bodyOnly(body)));
+
+      expect(result.status).toBe(201);
+    });
+
+    it("refuses the body-only signature from 1 April 2027 and asks for a timestamp", async () => {
+      const { interactor, writer, repo } = setup({ ...signed, clock: new Date("2027-04-01T00:00:00.000Z") });
+      const body = JSON.stringify(PAYLOAD);
+
+      const result = await interactor.invoke(request(body, bodyOnly(body)));
+
+      expect(result).toEqual({ status: 401, body: { ok: false, error: "signature_timestamp_required" } });
+      expect(writer.invoke).not.toHaveBeenCalled();
+      expect(repo.recordDelivery).toHaveBeenCalledWith(
+        expect.objectContaining({ outcome: "rejected_signature", message: "signature_timestamp_required" }),
+      );
     });
 
     const json = JSON.stringify({ data: { name: "Ada" } });
@@ -242,9 +318,7 @@ describe("ReceiveIncomingWebhookInteractor", () => {
       ["a byte order mark", bytes([0xef, 0xbb, 0xbf], json)],
       ["a byte that is not valid UTF-8", bytes('{"data":{"name":"Ada ', [0xff], '"}}')],
     ])("verifies the signature over the raw bytes of a body with %s", async (_name, raw) => {
-      const signature = (value: string | Uint8Array) => ({
-        "x-hub-signature-256": `sha256=${incomingWebhookSignature("shared-secret", value)}`,
-      });
+      const signature = (value: string | Uint8Array) => timestamped(value);
       const accepted = setup(signed);
       const refused = setup(signed);
 

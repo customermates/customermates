@@ -2935,23 +2935,27 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
 
   it("lets an update-only API role add record events to its existing webhook", async () => {
     const f = await fixture();
+    await f.run(() =>
+      prisma.recordTypeGrant.create({
+        data: { companyId: f.company.id, roleId: f.memberRole.id, typeId: f.id("deal"), actions: ["readAll"] },
+      }),
+    );
     const grant = async (actions: Array<"create" | "readAll" | "update">) => {
+      const granted = [
+        ...actions.map((action) => ({ resource: "api" as const, action })),
+        { resource: "inboxMessages" as const, action: "readAll" as const },
+      ];
       await f.run(async () => {
         await prisma.rolePermission.deleteMany({ where: { companyId: f.company.id, roleId: f.memberRole.id } });
         await prisma.rolePermission.createMany({
-          data: actions.map((action) => ({
-            companyId: f.company.id,
-            roleId: f.memberRole.id,
-            resource: "api",
-            action,
-          })),
+          data: granted.map((permission) => ({ companyId: f.company.id, roleId: f.memberRole.id, ...permission })),
         });
       });
       return createMockUser({
         ...f.member,
         role: {
           ...f.memberRole,
-          permissions: actions.map((action) => ({ id: randomUUID(), resource: "api", action })),
+          permissions: granted.map((permission) => ({ id: randomUUID(), ...permission })),
         },
       });
     };
@@ -2998,7 +3002,12 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       resource: "api" as const,
       action: action as "create" | "readAll" | "update" | "delete",
     }));
-    await f.run(() => prisma.rolePermission.createMany({ data: permissions }));
+    await f.run(async () => {
+      await prisma.rolePermission.createMany({ data: permissions });
+      await prisma.recordTypeGrant.create({
+        data: { companyId: f.company.id, roleId: f.memberRole.id, typeId: f.id("deal"), actions: ["readAll"] },
+      });
+    });
     const member = createMockUser({
       ...f.member,
       role: { ...f.memberRole, permissions: permissions as never },

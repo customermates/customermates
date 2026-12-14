@@ -46,6 +46,7 @@ import {
   getGetSubscriptionInteractor,
   getGetBillingPortalUrlInteractor,
   getGetWebhooksInteractor,
+  getGetWebhookEventOptionsInteractor,
   getGetWebhookByIdInteractor,
   getUpsertWebhookInteractor,
   getDeleteWebhookInteractor,
@@ -163,6 +164,10 @@ export async function deleteWebhookAction(data: DeleteWebhookData) {
 
 export async function getWebhooksAction(params?: GetQueryParams) {
   return serializeTypedResult(getGetWebhooksInteractor().invoke(params));
+}
+
+export async function getWebhookEventOptionsAction() {
+  return serializeTypedResult(getGetWebhookEventOptionsInteractor().invoke({}));
 }
 
 export async function resolveWebhookOptionsAction(ids: string[]) {
