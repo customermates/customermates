@@ -90,7 +90,7 @@ export const manageIncomingWebhooksTool = {
     "With signingSecret set, every request must carry an HMAC-SHA256 signature of the raw body in signatureHeader. Requests larger than 256 KB or arriving too fast are refused. " +
     "action test shows what a body would write, field by field, without writing anything; action deliveries shows the delivery log with the outcome of each request. " +
     "action update with rotateUrl true replaces the secret address. action delete is IRREVERSIBLE. " +
-    "Records are created as the member who created the endpoint, with the endpoint named as their source. Incoming webhooks need a plan with webhooks on the cloud and work on every self-hosted workspace.",
+    "Records are created as the member who last turned the endpoint on, at first its creator, with the endpoint named as their source. Incoming webhooks need a plan with webhooks on the cloud and work on every self-hosted workspace.",
   annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
   inputSchema: ManageIncomingWebhooksSchema,
   outputSchema: OutputSchema,

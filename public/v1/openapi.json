@@ -110855,7 +110855,7 @@
       "post": {
         "operationId": "createIncomingWebhook",
         "summary": "Create an incoming webhook",
-        "description": "Creates an endpoint that creates or updates records of a list from JSON posted to its secret url (`POST /api/hooks/{token}`). mapping lists JSON paths and the fields they fill; mode upsert updates the record whose match field equals the mapped value. With signingSecret, every request must carry the hex HMAC-SHA256 of the raw body in signatureHeader (default x-signature, an optional sha256= prefix is accepted). Bodies over 256 KB and bursts over the rate limits are refused. An Idempotency-Key request header of at least 8 characters makes a retried request create nothing twice. Records are created as the member who created the endpoint, with the endpoint named as their source.\n\nRequires: read access to the API and webhooks resource, plus the create, update or delete permission for the action; a plan with webhooks on the cloud, no restriction on self-hosted workspaces.",
+        "description": "Creates an endpoint that creates or updates records of a list from JSON posted to its secret url (`POST /api/hooks/{token}`). mapping lists JSON paths and the fields they fill; mode upsert updates the record whose match field equals the mapped value. With signingSecret, every request must carry the hex HMAC-SHA256 of the raw body in signatureHeader (default x-signature, an optional sha256= prefix is accepted). Bodies over 256 KB and bursts over the rate limits are refused. An Idempotency-Key request header of at least 8 characters makes a retried request create nothing twice. Records are created as the member who last turned the endpoint on, at first its creator, with the endpoint named as their source.\n\nRequires: read access to the API and webhooks resource, plus the create, update or delete permission for the action; a plan with webhooks on the cloud, no restriction on self-hosted workspaces.",
         "tags": [
           "incoming-webhooks"
         ],
@@ -144994,7 +144994,7 @@
       "get": {
         "operationId": "listWorkspaceWebhookDeliveries",
         "summary": "List deliveries across all webhooks",
-        "description": "Lists the deliveries of every webhook in the workspace newest first, as the Webhook log page in Settings shows them, with status, response code and the delivered body. searchTerm matches url and event name. The deliveries of a single webhook come from `GET /v1/webhooks/{id}/deliveries`. Requires: read all permission on the API.",
+        "description": "Lists the deliveries of every webhook in the workspace newest first, as the Webhook log page in Settings shows them, with status, response code and the request body: the event envelope as the caller may read it now; a body template and the owner's access at delivery time are not reflected. searchTerm matches url and event name. The deliveries of a single webhook come from `GET /v1/webhooks/{id}/deliveries`. Requires: read all permission on the API.",
         "tags": [
           "webhooks"
         ],
@@ -147282,7 +147282,7 @@
       "get": {
         "operationId": "listWebhookDeliveries",
         "summary": "List a webhook's deliveries",
-        "description": "Lists the deliveries of one webhook newest first, with status, response code and the delivered body. searchTerm matches url and event name. A webhook outside the workspace answers 404. Requires: read all permission on the API.",
+        "description": "Lists the deliveries of one webhook newest first, with status, response code and the request body: the event envelope as the caller may read it now; a body template and the owner's access at delivery time are not reflected. searchTerm matches url and event name. A webhook outside the workspace answers 404. Requires: read all permission on the API.",
         "tags": [
           "webhooks"
         ],
