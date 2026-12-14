@@ -602,7 +602,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
             )}
             id="public-nav-popover"
             portalled={false}
-            role="region"
+            role={openGroup ? "region" : undefined}
             sideOffset={12}
             onCloseAutoFocus={(event) => event.preventDefault()}
             onEscapeKeyDown={(event) => {

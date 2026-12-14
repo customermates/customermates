@@ -84,15 +84,13 @@ export function PublicNavbar({
     return (
       <AppLink aria-label={`${logoAlt} ${homeLabel}`} href="/" onNavigate={closeMenu}>
         <AppImage
-          alt={logoAlt}
+          alt=""
           className="h-[18px] w-auto object-contain select-none"
           height={23}
           loading="eager"
           src="customermates.svg"
           width={229}
         />
-
-        <span className="sr-only">{`${logoAlt} ${homeLabel}`}</span>
       </AppLink>
     );
   }
@@ -296,7 +294,7 @@ export function PublicNavbar({
 
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
-              <Button aria-label={t("Common.sidebar.toggle")} size="icon" variant="ghost">
+              <Button aria-label={t("NavigationBar.public.menu")} size="icon" variant="ghost">
                 <Icon aria-hidden icon={isMenuOpen ? X : Menu} />
               </Button>
             </SheetTrigger>

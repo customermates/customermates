@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FooterBadges } from "./footer-badges";
 import { FooterPrivacyChoices } from "./footer-privacy-choices";
 
+import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { AppImage } from "@/components/shared/app-image";
 import { AppLink } from "@/components/shared/app-link";
@@ -50,7 +51,7 @@ export function FooterContent({ appMode, blogPosts = [], className, featureLinks
             <div className="flex items-center gap-2">
               <a
                 className="inline-flex size-9 items-center justify-center rounded-full border border-border text-subdued transition-colors hover:border-border-strong hover:text-foreground"
-                href="https://github.com/customermates/customermates"
+                href={GITHUB_REPOSITORY_URL}
                 rel="noopener noreferrer"
                 target="_blank"
               >
