@@ -36,9 +36,12 @@ const config = {
 
 const PRODUCTION_LOGO_URL = `${env.BASE_URL}/images/email/customermates-icon@2x.png`;
 
+export type EmailSenderIdentity = { name: string; contactEmail?: string | null };
+
 export type EmailLayoutSharedProps = {
   logoUrl?: string | null;
   brandName?: string;
+  sender?: EmailSenderIdentity;
   locale: AppLocale;
   layoutCopy: EmailLayoutCopy;
 };
@@ -55,6 +58,7 @@ export function EmailLayout({
   title,
   logoUrl = PRODUCTION_LOGO_URL,
   brandName = EMAIL_BRAND,
+  sender,
   locale,
   layoutCopy,
   children,
@@ -110,6 +114,26 @@ export function EmailLayout({
 
             <Hr style={{ margin: "32px 0 20px", border: "none", borderTop: `1px solid ${EMAIL_RULE}` }} />
 
+            {sender ? (
+              <Section data-email-sender="">
+                <Text style={{ margin: 0, fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
+                  <span>{sender.name}</span>
+
+                  {sender.contactEmail ? (
+                    <>
+                      <span> · </span>
+
+                      <a
+                        href={`mailto:${sender.contactEmail}`}
+                        style={{ color: EMAIL_MUTED, textDecoration: "underline" }}
+                      >
+                        {sender.contactEmail}
+                      </a>
+                    </>
+                  ) : null}
+                </Text>
+              </Section>
+            ) : (
             <Section>
               <Text style={{ margin: 0, fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
                 <span>© {year} Customermates · </span>
@@ -127,6 +151,7 @@ export function EmailLayout({
                 </Text>
               ) : null}
             </Section>
+            )}
           </Container>
         </Body>
       </Tailwind>

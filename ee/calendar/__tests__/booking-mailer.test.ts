@@ -161,6 +161,15 @@ describe("BookingMailer", () => {
     expect(mail.text).toContain("Acme");
   });
 
+  it("signs the mail with the workspace and the host's address instead of the operator's imprint", async () => {
+    const mail = await sent({ kind: "confirmed", booking: bookingRow() });
+
+    expect(mail.html).toContain("data-email-sender");
+    expect(mail.text).toContain("Acme · test@example.com");
+    expect(mail.text).not.toContain("Mannheim");
+    expect(mail.text).not.toContain("© ");
+  });
+
   it("shows no logo and the default button for a workspace without branding", async () => {
     const message = await bookingMessage({ kind: "confirmed", booking: bookingRow({ workspaceName: null }) }, BASE_URL);
 
