@@ -27,6 +27,7 @@ jobs:
         (github.event.label.name == 'preview' && github.event.pull_request.head.repo.full_name == github.repository)
       )
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     concurrency:
       group: preview-deploy-${{ github.event.pull_request.head.ref || inputs.branch }}
       cancel-in-progress: false
@@ -34,7 +35,7 @@ jobs:
       name: preview-domain-control
       deployment: false
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
           ref: ${{ github.event.repository.default_branch }}

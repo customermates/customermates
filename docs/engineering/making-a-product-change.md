@@ -90,7 +90,7 @@ Verify every pull request with [Verifying a product change](./verifying-a-change
 
 Shared routing, layouts, i18n, dependencies, API definitions and all unknown paths deliberately require the full suite. The `ci` job (required) passes only when every job the plan selected has passed.
 
-- `static`: regenerates the OpenAPI, raw-docs, MCP server card and template outputs and fails if the tree changed (`public/v1/openapi.json` is served publicly), type-checks, lints with zero warnings, audits the message catalogs across locales (advisory: `scripts/audit-i18n.ts` fails only with `--strict`, which CI does not pass) and tests the CI plan itself.
+- `static`: regenerates the OpenAPI, raw-docs, MCP server card and template outputs and fails if the tree changed (`public/v1/openapi.json` is served publicly), type-checks, lints with zero warnings, prints the advisory message-catalog audit (it fails nothing; `yarn i18n:audit --strict` would fail on today's findings), and tests the CI plan itself and the outbound network guard (`yarn test:network-guard`).
 - `vitest (1/4)` to `vitest (4/4)`: the full Vitest suite in four shards with database tests (`RUN_DATABASE_TESTS=true`) on PostgreSQL 17 with pgvector. A template database is migrated and seeded twice to prove idempotency, and each shard runs against its own copy; files are balanced by `tests/vitest-durations.json`. A failed test is retried once and a test that passes only on the retry is reported as flaky.
 - `self-hosted-postgres-16`: migrations and seed twice on PostgreSQL 16, protecting the customer Compose contract.
 - `browser` (`.github/workflows/e2e.yml`, called by `Tests`, so `ci` also waits for browsers and rendered pages): Playwright against production builds. Each mode is built once and shared by its shards and by the page crawler; each shard has its own server and database; each target runs in eight shards. Pull requests run Cloud Chromium and self-hosted Chromium plus one short Firefox smoke shard. `main`, the nightly run and manual dispatch cover all five targets (`cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`) and publish a `known-failures-candidate` artifact. Only failures missing from `tests/e2e/known-failures.json` fail the check.
@@ -102,6 +102,7 @@ Shared routing, layouts, i18n, dependencies, API definitions and all unknown pat
 - `demo-reseed.yml` builds `main` into the Demo environment nightly (a merge does not deploy Demo); run it by hand for an extra rebuild. `preview-deploy.yml`, `preview-domain.yml` and `production-deploy-check.yml` are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
 - Vitest discovers `**/__tests__/**/*.test.ts(x)` and `tests/conventions/*.test.ts` in the node project. The jsdom project runs only the files listed in `domTestFiles` (`vitest.config.ts`), so a new DOM test is added to that list.
 - `yarn test:e2e` runs Playwright directly against one server for manual debugging. For verification use the matrix or the verify tiers.
+- A new `package.json` script is named `area:verb` (`templates:generate`, `captures:homepage`, `test:durations:refresh`), and every script under `scripts/` that people run by hand gets one.
 
 ### Focused checks while iterating
 

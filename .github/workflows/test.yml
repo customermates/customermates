@@ -108,10 +108,12 @@ jobs:
         run: yarn lint --cache --cache-location .eslintcache --cache-strategy content
         env:
           NODE_OPTIONS: --max-old-space-size=8192
-      - name: Audit the message catalogs across locales
+      - name: Audit the message catalogs across locales (advisory, never fails)
         run: yarn i18n:audit
       - name: Test the CI plan
         run: yarn test:ci-plan
+      - name: Test the outbound network guard
+        run: yarn test:network-guard
 
   marketing:
     name: marketing conventions and unit tests
