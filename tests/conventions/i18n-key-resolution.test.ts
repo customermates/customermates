@@ -1054,7 +1054,7 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["app/components/command-palette/palette-entries.ts :: t :: parent.labelKey", 1],
   ["features/command-palette/search-catalog-corpus.ts :: t :: command.labelKey", 1],
   ["features/command-palette/search-catalog-corpus.ts :: t :: parent.labelKey", 1],
-  ["app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: key", 2],
+  ["app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-inline-field.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/configure/components/field-options-editor.tsx :: t :: key", 2],
   ["core/validation/interactor-failure-server.ts :: t.raw :: code", 1],

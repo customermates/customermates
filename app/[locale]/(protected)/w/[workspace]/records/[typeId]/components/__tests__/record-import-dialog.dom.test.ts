@@ -24,6 +24,8 @@ vi.mock("@/components/modal", async () => {
             children,
           )
         : null,
+    AppModalTitle: ({ children, className }: { children: ReactNode; className?: string }) =>
+      React.createElement("h2", { className }, children),
   };
 });
 import { RecordImportDialog } from "../record-import-dialog";
