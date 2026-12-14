@@ -51,7 +51,6 @@ const SignInFormContent = observer((props: Props) => {
     <AppForm store={signInStore}>
       <AppCard className="max-w-lg">
         <CardHeroHeader
-          alt=""
           subtitle={t.rich("SignInForm.switchToSignUp", {
             registerLink: (chunks) => (
               <AppLink

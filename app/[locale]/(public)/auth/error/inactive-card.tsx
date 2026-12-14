@@ -30,7 +30,6 @@ const InactiveCardContent = observer(() => {
   return (
     <AppCard className="max-w-md">
       <CardHeroHeader
-        alt=""
         subtitle={needsSupport ? t("InactiveCard.supportSubtitle") : t("InactiveCard.subtitle")}
         title={t("InactiveCard.title", { workspace })}
       />

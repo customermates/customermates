@@ -46,7 +46,6 @@ const ResetPasswordFormContent = observer(({ inviterName, onboardingIntent }: Pr
     <AppForm store={resetPasswordStore}>
       <AppCard className="max-w-md">
         <CardHeroHeader
-          alt=""
           subtitle={t.rich("ResetPasswordForm.backToSignIn", {
             backToSignInLink: (chunks) => (
               <AppLink

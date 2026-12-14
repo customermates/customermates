@@ -29,7 +29,7 @@ function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredL
 
   return (
     <AppCard className="max-w-md">
-      <CardHeroHeader alt="" subtitle={t("VerifyEmailCard.subtitle")} title={t("VerifyEmailCard.title")} />
+      <CardHeroHeadersubtitle={t("VerifyEmailCard.subtitle")} title={t("VerifyEmailCard.title")} />
 
       <AppCardBody>
         {inviterName ? (

@@ -144,7 +144,7 @@ export function WorkspaceInvitationCard({
 
   return (
     <AppCard className="max-w-md">
-      <CardHeroHeader alt="" subtitle={t("InvitationCard.joinSubtitle", { email })} title={content.title} />
+      <CardHeroHeadersubtitle={t("InvitationCard.joinSubtitle", { email })} title={content.title} />
 
       <AppCardBody>
         <p className="text-center text-sm font-medium [overflow-wrap:anywhere]">

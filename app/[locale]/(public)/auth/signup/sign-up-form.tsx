@@ -49,7 +49,6 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
     <AppForm store={signUpStore}>
       <AppCard className="max-w-lg">
         <CardHeroHeader
-          alt=""
           subtitle={t.rich("SignUpForm.switchToSignIn", {
             signInLink: (chunks) => (
               <AppLink

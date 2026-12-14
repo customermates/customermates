@@ -26,7 +26,6 @@ function ConfirmEmailCardContent({ email }: Props) {
   return (
     <AppCard className="max-w-lg" id="onboarding-confirm-email">
       <CardHeroHeader
-        alt=""
         subtitle={t.rich("OnboardingWizard.confirmEmail.body", {
           email,
           strong: (chunks) => <strong className="font-medium text-foreground">{chunks}</strong>,
