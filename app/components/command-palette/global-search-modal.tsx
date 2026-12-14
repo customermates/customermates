@@ -2,8 +2,8 @@
 
 import type { RecordSearchHit } from "@/features/records/record-search.schema";
 import type { CommandActionId, CommandEnvironment, CommandIcon } from "@/components/keyboard/command-registry";
-import type { ListGroup } from "./command-palette/command-palette-search";
-import type { PaletteEntry, PaletteRecordContext, PaletteTranslator } from "./command-palette/palette-entries";
+import type { ListGroup } from "./command-palette-search";
+import type { PaletteEntry, PaletteRecordContext, PaletteTranslator } from "./palette-entries";
 import type { ReactNode } from "react";
 
 import { BookOpen, ChevronLeft, CornerDownLeft, Loader2, Search, WandSparkles } from "lucide-react";
@@ -45,7 +45,7 @@ import {
   semanticBestCandidate,
   stableOrder,
   viewsOf,
-} from "./command-palette/command-palette-search";
+} from "./command-palette-search";
 import {
   SEMANTIC_BEST_MATCH_MARGIN,
   SEMANTIC_BEST_MATCH_MIN_SIMILARITY,
@@ -57,10 +57,10 @@ import {
   staticEntries,
   workspaceEntries,
   workspaceSwitchEntries,
-} from "./command-palette/palette-entries";
-import { RecordCommandLevel } from "./command-palette/record-command-level";
-import { WorkspaceCommandLevel } from "./command-palette/workspace-command-level";
-import { useAccountActions } from "./navigation/use-account-actions";
+} from "./palette-entries";
+import { RecordCommandLevel } from "./record-command-level";
+import { WorkspaceCommandLevel } from "./workspace-command-level";
+import { useAccountActions } from "../navigation/use-account-actions";
 
 const SECTION_LIMIT = 8;
 

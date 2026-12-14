@@ -5,7 +5,7 @@ import type { FeatureSections } from "@/core/fumadocs/schemas/landing-sections";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { LandingHero } from "@/components/marketing/landing-hero";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";

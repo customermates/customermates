@@ -7,7 +7,7 @@ import { WorkspaceGeneratorSection } from "../../components/workspace-generator-
 import { LandingHero } from "@/components/marketing/landing-hero";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { ComparisonTable } from "@/components/marketing/comparison-table";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { PageEnding } from "@/components/marketing/page-ending";

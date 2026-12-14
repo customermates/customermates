@@ -57,18 +57,18 @@ const reviewedVisibleCopy = (reason: string, sites: readonly string[]) =>
 const ALLOWED_VISIBLE_COPY_SITES = new Map<string, VisibleCopyException>([
   ...reviewedVisibleCopy("Proper names and product brands are locale-invariant.", [
     'components/ai-connection/ai-client-logo.tsx :: jsx-alt :: "Google Gemini"',
-    'app/components/navigation/public-navbar-menu.tsx :: jsx-alt :: "n8n"',
+    'app/components/public-navigation/public-navbar-menu.tsx :: jsx-alt :: "n8n"',
     'app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscribe-manage-button.tsx :: jsx-alt :: "Lemon Squeezy"',
     'app/[locale]/(static)/blog/[slug]/page.tsx :: jsx-alt :: "Benjamin Wagner"',
     'app/[locale]/(static)/docs/components/docs-sidebar.tsx :: jsx-text :: "Customermates"',
-    'app/components/footer-content.tsx :: jsx-text :: "GitHub"',
-    'app/components/footer-content.tsx :: jsx-text :: "LinkedIn"',
-    'app/components/footer-content.tsx :: jsx-text :: "X (Twitter)"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "GitHub"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "LinkedIn"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "X (Twitter)"',
     'components/emails/base/email-layout.tsx :: jsx-text :: "Customermates ·"',
     'components/marketing/founder-contact-card.tsx :: jsx-text :: "Benjamin Wagner"',
   ]),
   ...reviewedVisibleCopy("Reciprocal directory labels are externally defined and locale-invariant.", [
-    'app/components/footer-content.tsx :: jsx-text :: "Viesearch - The Human-curated Search Engine"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "Viesearch - The Human-curated Search Engine"',
   ]),
   ...reviewedVisibleCopy("The company identity and address are legal contact data, not localized prose.", [
     'components/emails/base/email-layout.tsx :: jsx-text :: "Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim,"',

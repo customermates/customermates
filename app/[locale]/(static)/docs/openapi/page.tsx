@@ -14,7 +14,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppChip } from "@/components/chip/app-chip";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { DEFAULT_LOCALE, stripLocalePrefix } from "@/i18n/locale-registry";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";

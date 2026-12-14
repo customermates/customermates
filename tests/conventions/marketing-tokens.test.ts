@@ -78,7 +78,7 @@ describe("marketing token discipline", () => {
   it("scans only the noindex guide and its isolated visual layer", () => {
     expect(files.length).toBeGreaterThan(10);
     expect(files.map((file) => relative(REPO_ROOT, file))).not.toContain(
-      "app/components/public-navbar.tsx",
+      "app/components/public-navigation/public-navbar.tsx",
     );
   });
 

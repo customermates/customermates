@@ -56,7 +56,7 @@ import { McpConsentStore } from "@/app/[locale]/(public)/auth/mcp-consent/mcp-co
 import { ResetPasswordStore } from "@/app/[locale]/(public)/auth/reset-password/reset-password.store";
 import { SignInStore } from "@/app/[locale]/(entry)/auth/signin/sign-in.store";
 import { SignUpStore } from "@/app/[locale]/(public)/auth/signup/sign-up.store";
-import { GlobalSearchModalStore } from "@/app/components/global-search-modal.store";
+import { GlobalSearchModalStore } from "@/app/components/command-palette/global-search-modal.store";
 import { LayoutStore } from "@/components/layout/layout.store";
 import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirmation-modal.store";
 import { LoadingOverlayStore } from "@/components/shared/loading-overlay.store";

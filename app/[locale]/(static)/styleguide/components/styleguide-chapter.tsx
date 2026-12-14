@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 
 import { getStyleguideChapter, STYLEGUIDE_CHAPTERS, type StyleguideChapterId } from "./styleguide-chapters";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { cn } from "@/core/utils/cn";
 import { IntlLink } from "@/i18n/navigation";

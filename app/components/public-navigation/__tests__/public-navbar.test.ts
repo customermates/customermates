@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import type * as PublicNavbarModelModule from "../navigation/public-navbar-model";
+import type * as PublicNavbarModelModule from "../public-navbar-model";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -36,13 +36,13 @@ vi.mock("@/components/shared/locale-menu", () => ({
 vi.mock("@/components/shared/theme-switcher", () => ({
   ThemeSwitcher: () => createElement("span", { "data-theme-switcher": "" }),
 }));
-vi.mock("../navigation/public-navbar-menu", () => ({
+vi.mock("../public-navbar-menu", () => ({
   isPrimaryPublicNavLink: () => false,
   PublicNavbarMenu: () => null,
 }));
-vi.mock("../navigation/public-navbar-account-menu", () => ({ PublicNavbarAccountMenu: () => null }));
-vi.mock("../navigation/public-navbar-sign-out-button", () => ({ PublicNavbarSignOutButton: () => null }));
-vi.mock("../navigation/public-navbar-model", async (importOriginal) => ({
+vi.mock("../public-navbar-account-menu", () => ({ PublicNavbarAccountMenu: () => null }));
+vi.mock("../public-navbar-sign-out-button", () => ({ PublicNavbarSignOutButton: () => null }));
+vi.mock("../public-navbar-model", async (importOriginal) => ({
   ...(await importOriginal<PublicNavbarModel>()),
   resolvePublicNavGroups: () => [],
 }));

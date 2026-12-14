@@ -7,7 +7,7 @@ import { PricingSection } from "./components/pricing-section";
 import { PricingComparisonTable } from "./components/pricing-comparison-table";
 import { PricingFaqSection } from "./components/pricing-faq-section";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { CTASection } from "@/components/marketing/cta-section";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { PageHero } from "@/components/marketing/page-hero";

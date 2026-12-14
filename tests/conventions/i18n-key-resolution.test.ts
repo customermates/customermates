@@ -1047,7 +1047,7 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ],
   ["ee/command-resolver/resolve-command.interactor.ts :: t :: command.labelKey", 1],
   ["ee/command-resolver/resolve-command.interactor.ts :: t :: parent.labelKey", 1],
-  ["app/components/global-search-modal.tsx :: t :: key", 1],
+  ["app/components/command-palette/global-search-modal.tsx :: t :: key", 1],
   ["app/components/command-palette/palette-entries.ts :: t :: entry.labelKey", 1],
   ["app/components/command-palette/palette-entries.ts :: t :: parent.labelKey", 1],
   ["features/command-palette/search-catalog-corpus.ts :: t :: command.labelKey", 1],

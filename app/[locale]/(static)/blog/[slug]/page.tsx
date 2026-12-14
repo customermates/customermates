@@ -8,7 +8,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { IntlLink } from "@/i18n/navigation";
 import { blogPostsSource, blogSource } from "@/core/fumadocs/source";
 import { blogPostsBodySource } from "@/core/fumadocs/body-sources/blog-posts";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { HeadingText } from "@/components/marketing/heading-text";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { MarketingContainer } from "@/components/marketing/marketing-container";

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { BlogPostCard } from "./blog-post-card";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { CTASection } from "@/components/marketing/cta-section";
 import { HubPagination } from "@/components/marketing/hub-pagination";
 import { PostGridShell } from "@/components/marketing/post-grid-shell";

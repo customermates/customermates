@@ -6,7 +6,7 @@ import { BookOpen, Bot, Boxes, Cable, HardDrive, Inbox, Linkedin, Plug, Server, 
 
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 
-import { solutionNavLinks, solutionNavSections } from "./solution-nav";
+import { solutionNavLinks, solutionNavSections } from "../navigation/solution-nav";
 
 type PublicNavbarCta = {
   href: string;

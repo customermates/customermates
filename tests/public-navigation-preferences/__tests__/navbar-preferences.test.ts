@@ -24,17 +24,17 @@ import {
 } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
-import { resolvePublicNavGroups } from "@/app/components/navigation/public-navbar-model";
+import { resolvePublicNavGroups } from "@/app/components/public-navigation/public-navbar-model";
 import { DEFAULT_LOCALE, PARTIAL_MARKETING_LOCALES, isMarketingPathPublished } from "@/i18n/locale-registry";
 
 const REPO_ROOT = process.cwd();
 
 const HEADER_SHELLS = {
-  navbar: "app/components/public-navbar.tsx",
+  navbar: "app/components/public-navigation/public-navbar.tsx",
   docsTopBar: "app/[locale]/(static)/docs/components/docs-topbar.tsx",
 } as const;
 
-const FOOTER = "app/components/footer-content.tsx";
+const FOOTER = "app/components/footer/footer-content.tsx";
 
 function read(file: string): string {
   return readFileSync(join(REPO_ROOT, file), "utf8");
@@ -221,7 +221,7 @@ describe("public navigation preferences", () => {
 
   it("shares the marketing map between the desktop menu and the mobile sheet", () => {
     const navbar = read(HEADER_SHELLS.navbar);
-    const menu = read("app/components/navigation/public-navbar-menu.tsx");
+    const menu = read("app/components/public-navigation/public-navbar-menu.tsx");
     const mobile = navbar.slice(navbar.indexOf("<SheetContent"), navbar.indexOf("</SheetContent>"));
 
     expect(navbar.match(/publicNavGroups\.map/gu)).toHaveLength(1);
@@ -299,7 +299,7 @@ describe("public navigation preferences", () => {
   });
 
   it("keeps the six official theme-aware Featured On badges and outbound destinations", () => {
-    const badges = read("app/components/footer-badges.tsx");
+    const badges = read("app/components/footer/footer-badges.tsx");
 
     for (const href of [
       "https://www.uneed.best/tool/customermates",

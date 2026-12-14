@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
-import { Footer } from "../../components/footer";
+import { Footer } from "../../components/footer/footer";
 
 import { HomepageHero } from "./components/homepage-hero";
 import { HomepagePlans } from "./components/homepage-plans";

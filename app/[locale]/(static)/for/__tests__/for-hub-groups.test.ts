@@ -34,7 +34,7 @@ vi.mock("@/core/fumadocs/source", async () => {
   };
 });
 
-vi.mock("@/app/components/footer", () => ({ Footer: () => null }));
+vi.mock("@/app/components/footer/footer", () => ({ Footer: () => null }));
 vi.mock("next-intl/server", () => ({ getTranslations: () => Promise.resolve((key: string) => key) }));
 vi.mock("@/core/fumadocs/metadata", () => ({ generateMetadataFromMeta: () => ({}) }));
 

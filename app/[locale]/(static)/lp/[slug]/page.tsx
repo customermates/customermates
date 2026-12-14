@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { AdLandingPageView } from "@/components/marketing/ad-landing-page";
 import { adLandingMetadata } from "@/core/marketing/ad-landing-metadata";
 import {

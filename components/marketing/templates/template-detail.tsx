@@ -3,7 +3,7 @@ import type { TemplateVisibility } from "@/core/templates/template-publication";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { buildProductDemoUrl } from "@/components/marketing/product-demo";
 import { CTASection } from "@/components/marketing/cta-section";
 import { Faq, FaqItem } from "@/components/marketing/faq";

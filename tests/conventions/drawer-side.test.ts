@@ -28,7 +28,7 @@ function sideAttributes(file: string, tagName: string) {
   return found;
 }
 
-const PUBLIC_NAVBAR = "app/components/public-navbar.tsx";
+const PUBLIC_NAVBAR = "app/components/public-navigation/public-navbar.tsx";
 
 const sources = UI_DIRECTORIES.flatMap((folder) =>
   walkFiles(join(REPO_ROOT, folder), (path) => path.endsWith(".tsx")),

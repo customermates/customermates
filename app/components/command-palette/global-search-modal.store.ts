@@ -25,7 +25,7 @@ import type { CommandDocsHit } from "@/features/command-palette/command-search.s
 import type { CommandResolution } from "@/features/command-palette/command-resolve";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { DEFAULT_LOCALE, isAppLocale } from "@/i18n/locale-registry";
-import { parsePaletteQuery } from "./command-palette/command-palette-search";
+import { parsePaletteQuery } from "./command-palette-search";
 
 const PREFIX = "customermates:globalSearch:recent:v3";
 const COMMAND_PREFIX = "customermates:commandPalette:recent:v1";

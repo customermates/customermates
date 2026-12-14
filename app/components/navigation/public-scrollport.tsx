@@ -5,7 +5,7 @@ import type { AppMode } from "@/core/config/environment";
 
 import { useLayoutEffect, useRef } from "react";
 
-import { PublicNavbar } from "../public-navbar";
+import { PublicNavbar } from "../public-navigation/public-navbar";
 
 import { usePathname } from "@/i18n/navigation";
 

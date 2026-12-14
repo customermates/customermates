@@ -25,10 +25,10 @@ import {
 } from "@/components/ui/sheet";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
 import { cn } from "@/core/utils/cn";
-import { resolvePublicNavbarActions, resolvePublicNavGroups } from "./navigation/public-navbar-model";
-import { PublicNavbarAccountMenu } from "./navigation/public-navbar-account-menu";
-import { PublicNavbarSignOutButton } from "./navigation/public-navbar-sign-out-button";
-import { isPrimaryPublicNavLink, PublicNavbarMenu } from "./navigation/public-navbar-menu";
+import { resolvePublicNavbarActions, resolvePublicNavGroups } from "./public-navbar-model";
+import { PublicNavbarAccountMenu } from "./public-navbar-account-menu";
+import { PublicNavbarSignOutButton } from "./public-navbar-sign-out-button";
+import { isPrimaryPublicNavLink, PublicNavbarMenu } from "./public-navbar-menu";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository";

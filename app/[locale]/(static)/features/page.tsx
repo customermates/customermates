@@ -8,7 +8,7 @@ import { FeaturesHero } from "./components/features-hero";
 import { WhyFeaturesSection } from "./components/why-features-section";
 import { SolutionStageSection } from "../components/solution-stage-section";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { CTASection } from "@/components/marketing/cta-section";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";

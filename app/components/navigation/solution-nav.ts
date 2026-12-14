@@ -1,5 +1,5 @@
 import type { useTranslations } from "next-intl";
-import type { PublicNavLink, PublicNavSection } from "./public-navbar-menu";
+import type { PublicNavLink, PublicNavSection } from "../public-navigation/public-navbar-menu";
 
 import {
   BriefcaseBusiness,

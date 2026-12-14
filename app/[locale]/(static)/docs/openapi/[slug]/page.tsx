@@ -11,7 +11,7 @@ import { getApiMDXComponents } from "@/core/fumadocs/api-mdx-components";
 import { PageContainer } from "@/components/shared/page-container";
 import { AppLink } from "@/components/shared/app-link";
 import { AppChip } from "@/components/chip/app-chip";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { contentLocaleOrDefault, formattingTagFor, stripLocalePrefix } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";

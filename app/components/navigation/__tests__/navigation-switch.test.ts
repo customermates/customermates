@@ -72,7 +72,7 @@ vi.mock("@/app/components/app-topbar", () => ({
       "data-operator-console-visible": operatorConsoleVisible,
     }),
 }));
-vi.mock("@/app/components/public-navbar", () => ({
+vi.mock("@/app/components/public-navigation/public-navbar", () => ({
   PublicNavbar: ({ onboardingIntent }: { onboardingIntent?: string }) =>
     jsx("div", {
       "data-onboarding-intent": onboardingIntent,
