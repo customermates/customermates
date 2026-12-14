@@ -156,7 +156,10 @@ describe("a lifecycle email the provider does not take", () => {
     };
     await new SendTrialExtensionOfferInteractor(repo, { send: send() } as never).invoke();
     const [claim] = repo.claimTrialExpiredOfferSent.mock.calls[0] as [{ userId: string; sentAt: Date }];
-    expect(repo.releaseTrialExpiredOfferClaimUnscoped).toHaveBeenCalledExactlyOnceWith({ userId: "member-1", sentAt: claim.sentAt });
+    expect(repo.releaseTrialExpiredOfferClaimUnscoped).toHaveBeenCalledExactlyOnceWith({
+      userId: "member-1",
+      sentAt: claim.sentAt,
+    });
   });
 
   it("keeps the trial offer's sent mark once the provider took the email", async () => {
@@ -165,12 +168,16 @@ describe("a lifecycle email the provider does not take", () => {
       claimTrialExpiredOfferSent: vi.fn().mockResolvedValue(true),
       releaseTrialExpiredOfferClaimUnscoped: vi.fn().mockResolvedValue(undefined),
     };
-    await new SendTrialExtensionOfferInteractor(repo, emailServiceMock() as never).invoke();
+    const emailService = emailServiceMock();
+    await new SendTrialExtensionOfferInteractor(repo, emailService as never).invoke();
     expect(repo.releaseTrialExpiredOfferClaimUnscoped).not.toHaveBeenCalled();
+    expect(emailService.send.mock.calls[0]?.[0]).toMatchObject({ deduplicationKey: "trial-expired-offer/member-1" });
   });
 
   it("deactivates and notifies every later member after one member's notice failed", async () => {
-    const emailService = { send: vi.fn<SendEmail>().mockRejectedValueOnce(new Error("timeout")).mockResolvedValue(true) };
+    const emailService = {
+      send: vi.fn<SendEmail>().mockRejectedValueOnce(new Error("timeout")).mockResolvedValue(true),
+    };
     const collaborators = collaboratorMocks();
     const first = { ...recipient(WORKSPACE), id: "member-1" } as LifecycleRecipient;
     const second = { ...recipient(WORKSPACE), id: "member-2", email: "second@example.com" } as LifecycleRecipient;

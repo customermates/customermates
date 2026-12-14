@@ -46,6 +46,7 @@ export class SendTrialExtensionOfferInteractor {
 
     return this.emailService.send({
       to: user.email,
+      deduplicationKey: `trial-expired-offer/${user.id}`,
       subject,
       react: TrialExpiredOffer({
         locale,

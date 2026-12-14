@@ -48,6 +48,7 @@ export class SendWelcomeAndDemoInteractor {
 
     return this.emailService.send({
       to: user.email,
+      deduplicationKey: `trial-welcome/${user.email.toLowerCase()}`,
       subject: t("subject"),
       react: TrialWelcome({
         locale,
