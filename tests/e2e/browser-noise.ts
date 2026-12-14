@@ -28,7 +28,7 @@ export function cancelledChunk(request: Pick<Request, "url" | "failure">): strin
 
 const ABORTED_PAGE_LOAD = new Set(["Load request cancelled", "NS_BINDING_ABORTED"]);
 const ABORTED_LOAD_REPORT = /^(?:TypeError: Load failed|JSHandle@object)$/;
-const ABORTED_RSC_REPORT = /^Failed to fetch RSC payload for (\S+)\. Falling back to browser navigation\. TypeError: Load failed$/;
+const ABORTED_RSC_REPORT = /^Failed to fetch RSC payload for (\S+)\. Falling back to browser navigation\. (?:TypeError: Load failed|JSHandle@object)$/;
 const ABORTED_FONT_REPORT = /^\[JavaScript Error: "downloadable font: download failed \(.*\): status=2152398850 source: (https?:\/\/[^\s"]+)"\]$/;
 const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
 

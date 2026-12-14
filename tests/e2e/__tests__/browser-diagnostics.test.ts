@@ -472,12 +472,15 @@ describe("browser diagnostics", () => {
     }
   });
 
-  it("forgets Next's report of the same cancelled RSC GET only after a following document loads", () => {
+  it.each([
+    ["WebKit", "TypeError: Load failed", "Load request cancelled"],
+    ["Firefox", "JSHandle@object", "NS_BINDING_ABORTED"],
+  ])("forgets %s's report of the same cancelled RSC GET only after a following document loads", (_engine, logged, errorText) => {
     const browser = fakeBrowser();
     const diagnostics = new BrowserDiagnostics().watch(browser.context);
     const view = diagnostics.view(browser.page);
-    const report = `Failed to fetch RSC payload for ${BASE}/en/auth/pending. Falling back to browser navigation. TypeError: Load failed`;
-    browser.abortedLoad(`${BASE}/en/auth/pending?_rsc=abc`, "Load request cancelled", "fetch", { rsc: true });
+    const report = `Failed to fetch RSC payload for ${BASE}/en/auth/pending. Falling back to browser navigation. ${logged}`;
+    browser.abortedLoad(`${BASE}/en/auth/pending?_rsc=abc`, errorText, "fetch", { rsc: true });
     browser.console(report, `${BASE}/_next/static/chunks/runtime.js`);
     expect(view).toEqual([report]);
     browser.navigation(`${BASE}/en/dashboard`);

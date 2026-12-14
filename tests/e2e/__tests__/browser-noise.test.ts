@@ -61,6 +61,19 @@ describe("browser engine noise filters", () => {
     expect(isAbortedLoadReport({ ...diagnostic, text: diagnostic.text.replace("TypeError: Load failed", "Error: HTTP 500") }, cancelled)).toBe(false);
   });
 
+  it("matches Firefox's RSC cancellation, logged with a bare error object, only to its exact loopback URL", () => {
+    const base = "http://127.0.0.1:4464";
+    const diagnostic = {
+      kind: "console",
+      text: `Failed to fetch RSC payload for ${base}/en/auth/pending. Falling back to browser navigation. JSHandle@object`,
+      source: `${base}/_next/static/chunks/runtime.js`,
+    };
+    expect(isAbortedLoadReport(diagnostic, new Set([`${base}/en/auth/pending?_rsc=abc`]))).toBe(true);
+    expect(isAbortedLoadReport(diagnostic)).toBe(false);
+    expect(isAbortedLoadReport(diagnostic, new Set([`${base}/en/dashboard?_rsc=abc`]))).toBe(false);
+    expect(isAbortedLoadReport({ ...diagnostic, text: `${diagnostic.text} JSHandle@object` }, new Set([`${base}/en/auth/pending?_rsc=abc`]))).toBe(false);
+  });
+
   it("ignores only WebKit's notice about the deliberate interactive-widget viewport key", () => {
     expect(isAppConsoleError(message("error", 'Viewport argument key "interactive-widget" not recognized and ignored.'))).toBe(false);
     expect(isAppConsoleError(message("error", 'Viewport argument key "width" not recognized and ignored.'))).toBe(true);
