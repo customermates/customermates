@@ -37,7 +37,8 @@ export class AcceptLegalDocumentsInteractor extends AuthenticatedInteractor<
       return failAuthorization(CustomErrorCode.permissionDenied);
 
     const records = await this.auditRepo.findLegalEventsUnscoped(this.companyId);
-    if (records.some((record) => isCurrentContractAcceptance(record, this.companyId))) return { ok: true as const, data };
+    if (records.some((record) => isCurrentContractAcceptance(record, this.companyId)))
+      return { ok: true as const, data };
 
     if (!records.some(isCurrentContractNotice)) return failUnavailable(CustomErrorCode.legalNoticeNotDelivered);
 

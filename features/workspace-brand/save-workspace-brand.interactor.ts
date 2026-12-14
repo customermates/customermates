@@ -29,10 +29,11 @@ export class SaveWorkspaceBrandInteractor extends AuthenticatedInteractor<SaveWo
 
     if (typeof data.logo === "string") {
       const bytes = new Uint8Array(Buffer.from(data.logo, "base64"));
-      if (bytes.length > BRAND_LOGO_MAX_BYTES)
+      if (bytes.length > BRAND_LOGO_MAX_BYTES) {
         return fail(CustomErrorCode.recordFileTooLarge, ["logo"], {
           limit: fileSizeLabel(BRAND_LOGO_MAX_BYTES, resolveUserLocale(this.user)),
         });
+      }
       const type = sniffBrandLogoType(bytes);
       if (!type) return fail(CustomErrorCode.recordFileContentInvalid, ["logo"]);
       logo = { bytes, type, key: randomBytes(24).toString("base64url") };
