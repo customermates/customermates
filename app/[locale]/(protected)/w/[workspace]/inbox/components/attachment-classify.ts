@@ -1,14 +1,13 @@
 import type { LucideIcon } from "lucide-react";
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 
-import { classifyAttachment, isMediaKind, type AttachmentKind } from "@/ee/messaging/attachment-kind";
+import { classifyAttachment } from "@/ee/messaging/attachment-kind";
 import { FILE_KIND_ICON, fileKind, fileKindAccentClass, fileTypeLabelKey } from "@/components/files/file-kind";
 import { cn } from "@/core/utils/cn";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
 import { formatBytes, type FormatNumber } from "@/core/utils/format-bytes";
 
-export { classifyAttachment, isMediaKind };
-export type { AttachmentKind };
+export { classifyAttachment };
 
 export type AttachmentMeta = MessagingMessageDto["attachmentsMeta"][number];
 export type InboxT = (key: string, values?: Record<string, string | number>) => string;

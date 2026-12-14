@@ -58,7 +58,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
   const isSending = status === "sending";
   const isFailed = status === "failed";
   const canEditRefused = isFailed && compose.canEditRefused(message.id);
-  const pendingFiles = isDraft ? compose.draftAttachments : (compose.pendingAttachments[message.id] ?? []);
+  const pendingFiles = isDraft ? [] : (compose.pendingAttachments[message.id] ?? []);
 
   if (message.isEvent) {
     return (

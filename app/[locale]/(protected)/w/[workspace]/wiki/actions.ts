@@ -2,7 +2,6 @@
 
 import type { CreateWikiPagesData } from "@/features/wiki/create-wiki-pages.interactor";
 import type { DeleteWikiPageData } from "@/features/wiki/delete-wiki-page.interactor";
-import type { MoveWikiPageData } from "@/features/wiki/move-wiki-page.interactor";
 import type { UpdateWikiPageData } from "@/features/wiki/update-wiki-page.interactor";
 import type { WikiPageListData, WikiPageSearchData } from "@/features/wiki/wiki.schema";
 import type { WikiPageProposalIdData } from "@/features/wiki/wiki-page-proposal.schema";
@@ -21,16 +20,11 @@ import {
   getGetWikiHomepageSetupStateInteractor,
   getSearchWikiPagesInteractor,
   getUpdateWikiPageInteractor,
-  getMoveWikiPageInteractor,
 } from "@/core/di";
 import { serializeResult, serializeTypedResult } from "@/core/utils/action-result";
 
 export async function createWikiPagesAction(data: CreateWikiPagesData) {
   return serializeTypedResult(getCreateWikiPagesInteractor().invoke(data));
-}
-
-export async function moveWikiPageAction(data: MoveWikiPageData) {
-  return serializeResult(getMoveWikiPageInteractor().invoke(data));
 }
 
 export async function updateWikiPageAction(data: UpdateWikiPageData) {

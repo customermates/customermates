@@ -46,7 +46,6 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     },
     threadComposeStore: {
       ...harness,
-      draftAttachments: [],
       pendingAttachments: {},
     },
     threadParticipantsStore: { setOpen: vi.fn() },

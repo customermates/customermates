@@ -102,7 +102,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
   editingDraftRevision: string | null = null;
   draftConflict = false;
   attachments: File[] = [];
-  draftAttachments: File[] = [];
   draftFiles: DraftFile[] = [];
   pendingAttachments: Record<string, File[]> = {};
   newThreadTarget: NewThreadTarget | null = null;
@@ -138,7 +137,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       editingDraftRevision: observable,
       draftConflict: observable,
       attachments: observable,
-      draftAttachments: observable,
       draftFiles: observable.ref,
       pendingAttachments: observable,
       newThreadTarget: observable,
@@ -227,7 +225,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.draftConflict = false;
     this.dismissRefusal();
     this.attachments = [];
-    this.draftAttachments = [];
     this.draftFiles = [];
     this.showCcBcc = false;
     this.onInitOrRefresh({
@@ -362,7 +359,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.draftConflict = false;
     this.dismissRefusal();
     this.attachments = [];
-    this.draftAttachments = [];
     this.draftFiles = [];
     this.newThreadTarget = null;
     this.sourceContextKey = null;
@@ -409,7 +405,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.draftConflict = false;
     this.dismissRefusal();
     this.attachments = [];
-    this.draftAttachments = [];
     this.draftFiles = [];
     this.detachedNewThread = false;
     this.sourceActorId = this.rootStore.userStore?.user?.id ?? null;
@@ -812,7 +807,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.form.cc = [];
       this.form.bcc = [];
       this.attachments = [];
-      this.draftAttachments = [];
       this.draftFiles = [];
       this.editingDraftId = null;
       this.editingDraftRevision = null;
@@ -884,7 +878,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.form.linkedinProduct = "classic";
       this.form.inmailSignature = "";
       this.attachments = [];
-      this.draftAttachments = [];
       this.draftFiles = [];
       this.editingDraftId = null;
       this.editingDraftRevision = null;
@@ -1077,7 +1070,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         if (!threadId) this.form.subject = "";
         this.form.cc = [];
         this.form.bcc = [];
-        this.draftAttachments = [...this.attachments];
         this.attachments = [];
         this.draftFiles = [];
         this.editingDraftId = null;
@@ -1109,7 +1101,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.dismissRefusal();
     runInAction(() => {
       this.fillFromMessage(draft);
-      this.attachments = [...this.draftAttachments];
+      this.attachments = [];
       this.draftFiles = draftFilesOf(draft);
       this.editingDraftId = draft.id;
       this.editingDraftRevision = draft.draftRevision;
@@ -1126,7 +1118,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
     runInAction(() => {
       detail.removeMessageById(messageId);
-      this.draftAttachments = [];
       this.draftFiles = [];
       if (this.editingDraftId === messageId) {
         this.editingDraftId = null;
@@ -1159,34 +1150,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   retrySend = async (messageId: string): Promise<void> => {
     const pending = this.pendingDeliveries.get(messageId);
-    if (pending) {
-      if (pending.status !== "sending") await this.deliver(pending);
-      return;
-    }
-    const message = this.rootStore.messagingThreadDetailStore.messages.find((entry) => entry.id === messageId);
-    if (!message) return;
-    const email = isEmailProvider(message.provider);
-    await this.deliver({
-      message,
-      files: this.pendingAttachments[messageId] ?? [],
-      status: "failed",
-      send: (attachments) =>
-        email
-          ? sendEmailAction({
-              threadId: message.messagingThreadId,
-              to: message.recipients.to.map((recipient) => ({ identifier: recipient.identifier })),
-              cc: message.recipients.cc.length
-                ? message.recipients.cc.map((recipient) => recipient.identifier)
-                : undefined,
-              bcc: message.recipients.bcc.length
-                ? message.recipients.bcc.map((recipient) => recipient.identifier)
-                : undefined,
-              subject: message.subject ?? "",
-              body: message.bodyText ?? "",
-              bodyFormat: "markdown",
-              attachments,
-            })
-          : sendChatMessageAction({ threadId: message.messagingThreadId, text: message.bodyText ?? "", attachments }),
-    });
+    if (pending && pending.status !== "sending") await this.deliver(pending);
   };
 }

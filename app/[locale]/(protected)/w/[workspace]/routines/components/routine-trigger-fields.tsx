@@ -11,6 +11,7 @@ import { AutomationStartSwitch } from "@/components/automations/automation-start
 import { AppChip } from "@/components/chip/app-chip";
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { FormSelect } from "@/components/forms/form-select";
+import { RecordTriggerFields } from "@/components/records/record-trigger-fields";
 import { Button } from "@/components/ui/button";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import {
@@ -21,8 +22,6 @@ import {
 } from "@/ee/routines/routine-schedule-preset";
 import { ROUTINE_TRIGGER_EVENTS } from "@/ee/routines/routine.schema";
 import { eventLabel } from "@/features/event/event-label";
-
-import { RoutineRecordTrigger } from "./routine-record-trigger";
 
 const TRIGGER_EVENT_ITEMS = ROUTINE_TRIGGER_EVENTS.map((event) => ({
   key: event,
@@ -181,7 +180,7 @@ export const RoutineTriggerFields = observer(({ store }: { store: RoutineModalSt
                 ))}
               </div>
             ) : (
-              <RoutineRecordTrigger store={store} />
+              <RecordTriggerFields store={store} />
             ))}
         </div>
       )}
