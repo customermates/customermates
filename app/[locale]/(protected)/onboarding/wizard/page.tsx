@@ -25,10 +25,10 @@ import type { WorkspaceSetupStatusView } from "@/ee/workspace-setup/workspace-se
 import type { OnboardingJobChoiceView } from "@/features/onboarding-funnel/get-onboarding-job-choice.interactor";
 
 import { env } from "@/env";
-import { NOINDEX_METADATA } from "@/core/seo/noindex-metadata";
+import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import { ConfirmEmailCard } from "./components/confirm-email-card";
 
-export const metadata = NOINDEX_METADATA;
+export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 function emailConfirmationRequired(emailVerified: boolean | null): boolean {
   if (emailVerified !== false) return false;

@@ -13,7 +13,7 @@ import { FormFieldHelp } from "@/components/forms/form-field-help";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormTextarea } from "@/components/forms/form-textarea";
-import { AppModal, AppModalTitle } from "@/components/modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import {
   WIKI_OWNER_MAX_LENGTH,
