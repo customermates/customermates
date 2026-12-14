@@ -2,9 +2,7 @@ import { addCalendarDays, calendarWeekdayIndex } from "@/features/record-calenda
 import { zonedDate, zonedInstant } from "@/features/record-calendar/zoned-time";
 
 import { timeOfDayMinutes, workingWindowsOn, type WorkingHours } from "./working-hours";
-
-const MINUTE_MS = 60_000;
-const DAY_MS = 86_400_000;
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 
 export type BusyInterval = { startsAt: Date; endsAt: Date; eventId?: string };
 

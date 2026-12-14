@@ -1,13 +1,10 @@
 import type { OperatorRiskSummaryDto } from "../operator-lists.schema";
 import type { Validated } from "@/core/validation/validation.utils";
+import type { GetOperatorRiskSummaryRepo } from "./get-operator-risk-summary.repo";
 
 import { OperatorInteractor } from "@/core/decorators/operator-interactor.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { OperatorRiskSummaryDtoSchema } from "../operator-lists.schema";
-
-export abstract class GetOperatorRiskSummaryRepo {
-  abstract getRiskSummaryUnscoped(now?: Date): Promise<OperatorRiskSummaryDto>;
-}
 
 @OperatorInteractor
 export class GetOperatorRiskSummaryInteractor {

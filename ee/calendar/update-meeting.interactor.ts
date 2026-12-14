@@ -21,8 +21,7 @@ import { eventWriteFailure } from "./event-write-failure";
 import { meetingTarget, meetingTimingFits } from "./meeting-scope";
 import { toMeeting } from "./meeting-dto";
 import { type Meeting, type UpdateMeetingData, MeetingSchema, UpdateMeetingSchema } from "./meeting.schema";
-
-const MINUTE_MS = 60_000;
+import { MINUTE_MS } from "@/core/utils/date";
 
 @TenantInteractor({ resource: Resource.inboxMessages, manage: "update" })
 export class UpdateMeetingInteractor extends AuthenticatedInteractor<UpdateMeetingData, Meeting> {

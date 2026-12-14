@@ -37,7 +37,7 @@ export class DeleteRoutineInteractor extends AuthenticatedInteractor<DeleteRouti
     if (!this.user.role?.isSystemRole || !(await this.repo.isActiveSystemAdministrator(this.user.id)))
       return failAuthorization(CustomErrorCode.routineAdminRequired);
 
-    const deleted = await this.repo.trashRoutineOrThrow(data.id, new Date());
+    const deleted = await this.repo.trashRoutineUnlessRunningOrThrow(data.id, new Date());
     if (!deleted) return failConflict(CustomErrorCode.routineDeleteHasRunningRun, ["id"]);
 
     const trashBatchId = randomUUID();

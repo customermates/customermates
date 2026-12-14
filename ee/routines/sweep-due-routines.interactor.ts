@@ -1,36 +1,11 @@
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
-import type { RoutineTriggerKind } from "@/generated/prisma";
+import type { SweepDueRoutinesRepo } from "./sweep-due-routines.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 
 const DUE_BATCH_LIMIT = 200;
 const STALE_QUEUED_BATCH_LIMIT = 100;
 const STALE_QUEUED_MIN_AGE_MS = 2 * 60 * 1000;
-
-export abstract class SweepDueRoutinesRepo {
-  abstract findDueRoutinesUnscoped(
-    now: Date,
-    limit: number,
-  ): Promise<
-    {
-      id: string;
-      companyId: string;
-      ownerUserId: string;
-      nextRunAt: Date | null;
-      triggerKind: RoutineTriggerKind;
-    }[]
-  >;
-  abstract claimDueRoutineUnscoped(args: { routineId: string; expectedNextRunAt: Date; now: Date }): Promise<{
-    id: string;
-    companyId: string;
-    executedByUserId: string;
-  } | null>;
-  abstract findStaleQueuedRoutineRunsUnscoped(
-    before: Date,
-    limit: number,
-  ): Promise<{ id: string; companyId: string; executedByUserId: string }[]>;
-  abstract findOwnersWithRunningRunsUnscoped(limit: number): Promise<string[]>;
-}
 
 @SystemInteractor
 export class SweepDueRoutinesInteractor {

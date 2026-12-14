@@ -1,11 +1,10 @@
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { pruneInBatches } from "@/core/utils/prune-in-batches";
+import { DAY_MS } from "@/core/utils/date";
 
 import type { BookingReservationRepo } from "./booking-reservation.repo";
 
 export const BOOKING_RETENTION_DAYS = 90;
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 @SystemInteractor
 export class PruneBookingsInteractor {

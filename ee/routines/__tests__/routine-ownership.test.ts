@@ -285,7 +285,7 @@ describe("routine administration", () => {
   it("allows an admin, but not an ordinary owner or member, to delete a routine", async () => {
     const repo = {
       isActiveSystemAdministrator: vi.fn().mockResolvedValue(true),
-      trashRoutineOrThrow: vi.fn().mockResolvedValue(routine()),
+      trashRoutineUnlessRunningOrThrow: vi.fn().mockResolvedValue(routine()),
     };
     await expect(
       new DeleteRoutineInteractor(repo as never, eventServiceStub().service, trashStub()).invoke({ id: ROUTINE_ID }),
@@ -316,13 +316,13 @@ describe("routine administration", () => {
     expectAuthorizationFailure(memberDenied as never, CustomErrorCode.routineAdminRequired);
     expect(repo.isActiveSystemAdministrator).toHaveBeenCalledTimes(1);
     expect(repo.isActiveSystemAdministrator).toHaveBeenCalledWith("admin-user");
-    expect(repo.trashRoutineOrThrow).toHaveBeenCalledTimes(1);
+    expect(repo.trashRoutineUnlessRunningOrThrow).toHaveBeenCalledTimes(1);
   });
 
   it("rejects an admin delete when the live membership or role no longer authorizes it", async () => {
     const repo = {
       isActiveSystemAdministrator: vi.fn().mockResolvedValue(false),
-      trashRoutineOrThrow: vi.fn(),
+      trashRoutineUnlessRunningOrThrow: vi.fn(),
     };
 
     const result = await new DeleteRoutineInteractor(repo as never, eventServiceStub().service, trashStub()).invoke({
@@ -331,13 +331,13 @@ describe("routine administration", () => {
 
     expectAuthorizationFailure(result as never, CustomErrorCode.routineAdminRequired);
     expect(repo.isActiveSystemAdministrator).toHaveBeenCalledWith("admin-user");
-    expect(repo.trashRoutineOrThrow).not.toHaveBeenCalled();
+    expect(repo.trashRoutineUnlessRunningOrThrow).not.toHaveBeenCalled();
   });
 
   it("keeps a routine while one of its paid runs is still active", async () => {
     const repo = {
       isActiveSystemAdministrator: vi.fn().mockResolvedValue(true),
-      trashRoutineOrThrow: vi.fn().mockResolvedValue(null),
+      trashRoutineUnlessRunningOrThrow: vi.fn().mockResolvedValue(null),
     };
 
     const { publish, service } = eventServiceStub();
@@ -355,7 +355,7 @@ describe("routine administration", () => {
       },
     });
     expect(repo.isActiveSystemAdministrator).toHaveBeenCalledWith("admin-user");
-    expect(repo.trashRoutineOrThrow).toHaveBeenCalledOnce();
-    expect(repo.trashRoutineOrThrow).toHaveBeenCalledWith(ROUTINE_ID, expect.any(Date));
+    expect(repo.trashRoutineUnlessRunningOrThrow).toHaveBeenCalledOnce();
+    expect(repo.trashRoutineUnlessRunningOrThrow).toHaveBeenCalledWith(ROUTINE_ID, expect.any(Date));
   });
 });

@@ -4,11 +4,11 @@ import type { CalendarWindow } from "@/core/data-view/calendar-view-config.schem
 import { rrulestr } from "rrule";
 import { zonedDayStartText, zonedDayEndText, zonedInstant, zonedParts } from "@/features/record-calendar/zoned-time";
 import { isIanaTimeZone } from "@/core/utils/time-zone";
+import { DAY_MS } from "@/core/utils/date";
 import { calendarDateOf } from "@/features/record-calendar/calendar-date";
 
 export type RecurringPlannerEvent = PersonalCalendarEvent & { timezone: string | null };
 
-const DAY_MS = 86_400_000;
 const UTC_VALUE = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/u;
 const LOCAL_VALUE = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/u;
 const DECLARED_ZONE = /;TZID=([^;:]*)/iu;
