@@ -2,19 +2,16 @@
 
 set -euo pipefail
 
+if [ "${1:-}" == "-f" ]; then
+    echo "yarn db:reset -f is retired: a schema push skips the partial indexes, check constraints and SQL functions that exist only in prisma/migrations. Run yarn db:reset without -f." >&2
+    exit 1
+fi
+
 npx --no-install tsx scripts/assert-local-database-url.ts
 
-# Check if -f flag is provided
-if [ "${1:-}" == "-f" ]; then
-    # Force push schema and run seed
-    echo "Force pushing schema and running seed..."
-    npx prisma db push --force-reset
-    HOSTED_AI_LOCAL_OPERATOR_SEED_ENABLED=true npx prisma db seed
-else
-    echo "Resetting the Prisma database..."
-    npx prisma migrate reset --force
-    HOSTED_AI_LOCAL_OPERATOR_SEED_ENABLED=true npx prisma db seed
-fi
+echo "Resetting the Prisma database..."
+npx prisma migrate reset --force
+HOSTED_AI_LOCAL_OPERATOR_SEED_ENABLED=true npx prisma db seed
 
 # The workflow engine (workflow / @workflow/world-postgres + graphile-worker) lives in
 # its own Postgres schemas that Prisma does not manage. `prisma migrate reset` only

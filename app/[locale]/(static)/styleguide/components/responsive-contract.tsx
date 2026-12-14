@@ -35,10 +35,10 @@ const BREAKPOINTS = [
 ];
 
 const TYPE_LADDER = [
-  { at1440: "93.6px", at375: "48px", at768: "49.9px", role: ".text-hero" },
-  { at1440: "74.9px", at375: "40px", at768: "52.9px", role: ".text-display" },
-  { at1440: "48px", at375: "32px", at768: "37.9px", role: ".text-display-sm" },
-  { at1440: "18px", at375: "16px", at768: "18px", role: ".text-lede" },
+  { at1440: "72px", at375: "40px", at768: "54px", role: ".text-hero" },
+  { at1440: "72px", at375: "40px", at768: "54px", role: ".text-display" },
+  { at1440: "48px", at375: "32px", at768: "38.6px", role: ".text-display-sm" },
+  { at1440: "19px", at375: "17px", at768: "17.9px", role: ".text-lede" },
 ];
 
 const COLLAPSE = [

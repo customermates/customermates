@@ -199,7 +199,7 @@ const MOTION_RULES = [
   ["Press", "Buttons scale to 98 per cent for 150ms."],
   [
     "Live stage",
-    "From 40rem, one live demo iframe per tab after hydration with the next tab preloaded; 6s rotation with a progress ring, stopped by any visitor action.",
+    "From 64rem, one live demo iframe per tab after hydration with the next tab preloaded; 6s rotation with a progress ring, stopped by any visitor action.",
   ],
   [
     "Restraint",

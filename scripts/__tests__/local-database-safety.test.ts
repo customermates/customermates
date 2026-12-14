@@ -112,22 +112,17 @@ describe("local database safety", () => {
   it("places the reset safety preflight before every destructive Prisma command", () => {
     const resetScript = readFileSync(new URL("../../ee/scripts/reset-db.sh", import.meta.url), "utf8");
     const preflight = resetScript.indexOf("tsx scripts/assert-local-database-url.ts");
-    const dbPush = resetScript.indexOf("prisma db push");
     const migrateReset = resetScript.indexOf("prisma migrate reset");
 
     expect(preflight).toBeGreaterThan(-1);
-    expect(preflight).toBeLessThan(dbPush);
+    expect(resetScript).not.toContain("prisma db push");
     expect(preflight).toBeLessThan(migrateReset);
 
     const seedCommands = resetScript
       .split("\n")
       .map((line) => line.trim())
       .filter((line) => line.includes("npx prisma db seed"));
-    expect(seedCommands).toHaveLength(2);
-    expect(seedCommands).toEqual([
-      `${LOCAL_OPERATOR_SEED_OPT_IN}=true npx prisma db seed`,
-      `${LOCAL_OPERATOR_SEED_OPT_IN}=true npx prisma db seed`,
-    ]);
+    expect(seedCommands).toEqual([`${LOCAL_OPERATOR_SEED_OPT_IN}=true npx prisma db seed`]);
   });
 
   it("checks the database the clean-up script will really use, before its one all-or-nothing statement", () => {
