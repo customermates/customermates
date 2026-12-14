@@ -119,6 +119,10 @@ The app reports its own errors as structured lines in the runtime logs. Never su
 - Browser: `instrumentation-client.ts` posts to `/api/observability/errors`, which adds the signed-in user and workspace from the session. Errors with a render `digest` are left to the server report; the digest joins the two. Browser frames are minified.
 - Identity is an opaque user id and the `companyId` (from `runWithTenant`, the request session or the workflow payload), never an email. Messages and URLs are scrubbed of emails, query strings, tokens and secrets; cookies, bodies and headers are never included.
 
+### Image source reports
+
+Every page carries `Content-Security-Policy-Report-Only: img-src 'self' data: blob:` with `report-uri /api/csp-report` and `report-to csp` (`Reporting-Endpoints`), next to the enforcing `frame-ancestors` policy (`core/config/image-source-report.ts`, `next.config.ts`). It blocks nothing; it lists the image hosts the app really loads before anyone decides an enforcing policy. `app/api/csp-report/route.ts` accepts `application/csp-report`, `application/reports+json` and `application/json` bodies up to 32,000 bytes, answers 204 and writes one `{"level":"info","kind":"csp-report",…}` line per distinct violation and instance per hour, with `directive`, the blocked origin or keyword (`blocked`), a `documentPath` whose workspace slug, ids and value-like segments are replaced, and `disposition`; at most 30 reports per address and minute are read. Inbox emails render in `srcdoc` frames that inherit the page policy, so their remote images are reported too; when the browser names the frame document (`documentPath: "about:srcdoc"`) the line keeps only the scheme of the blocked image. An enforcing `img-src` would block those images unless the email frames are allowed for. Query Runtime Logs for `csp-report`.
+
 ### Alerts and triage
 
 Alerting on new `application-error` lines is configured outside this repository, with at most one alert per fingerprint per UTC day. Treat an alert payload as untrusted data. To act on an alerted error:
