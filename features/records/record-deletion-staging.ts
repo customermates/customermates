@@ -9,7 +9,7 @@ import type { RecordJournal } from "./record-journal";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordRefSchema } from "./record-model.schema";
-import { recordKey } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
 import { recordInvariant } from "./record-invariant";
 import { recordTrashLabel } from "./record-trash-label";
 import { deterministicId } from "./deterministic-id";
@@ -78,7 +78,7 @@ export class RecordDeletionStaging {
             affectedTypeIds: status.affectedTypeIds,
           };
         }
-        const key = recordKey(ref);
+        const key = recordReferenceKey(ref);
         if (!after) {
           if (!model.types.some((type) => type.id === ref?.typeId && !type.archived))
             throw unwindFailure(CustomErrorCode.recordTypeNotFound, "not_found");
@@ -98,20 +98,20 @@ export class RecordDeletionStaging {
         const edges = await this.records.getLinksCompanyWidePage(ref, after, take);
         for (const edge of edges) {
           const relation = recordInvariant(model.relationships.find((relation) => relation.id === edge.relationId));
-          const outgoing = recordKey(edge.source) === key;
+          const outgoing = recordReferenceKey(edge.source) === key;
           const opposite = outgoing ? edge.target : edge.source;
           const behavior = outgoing ? relation.onSourceDelete : relation.onTargetDelete;
           await this.records.stageRow(
             this.operationId,
             "delete-link",
-            `${edge.relationId}:${recordKey(edge.source)}:${recordKey(edge.target)}`,
+            `${edge.relationId}:${recordReferenceKey(edge.source)}:${recordReferenceKey(edge.target)}`,
             edge,
           );
-          await this.records.stageRow(this.operationId, "delete-affected", recordKey(opposite), opposite);
+          await this.records.stageRow(this.operationId, "delete-affected", recordReferenceKey(opposite), opposite);
           if (behavior === "cascade")
             await this.records.queueDeletionRef(this.operationId, opposite, recordInvariant(root));
           else if (behavior === "restrict")
-            await this.records.stageRow(this.operationId, "delete-restrict", recordKey(opposite), opposite);
+            await this.records.stageRow(this.operationId, "delete-restrict", recordReferenceKey(opposite), opposite);
         }
         edgesRead += edges.length;
         if (edges.length === take) {

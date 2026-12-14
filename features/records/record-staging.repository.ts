@@ -10,7 +10,7 @@ import type { RecordRef } from "./record-model.schema";
 
 import { RecordModelSchema, RecordRefSchema, CalculatedValueSchema } from "./record-model.schema";
 import { encodeRecordValue } from "./record-storage";
-import { recordKey } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
 import { RecordIdentitySchema } from "./record-identity.schema";
 import { identityAssociations, identityKeys } from "./record-identity";
 import { channelClass } from "@/ee/messaging/provider";
@@ -53,7 +53,7 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
     },
   });
   const stageRecord = (row: StoredRecord, deleted = false, trashItemId: string | null = null) =>
-    base.stageRow(operationId, "record", recordKey({ typeId: row.typeId, recordId: row.id }), {
+    base.stageRow(operationId, "record", recordReferenceKey({ typeId: row.typeId, recordId: row.id }), {
       ref: { typeId: row.typeId, recordId: row.id },
       deleted,
       trashItemId,
@@ -76,7 +76,7 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
       return new Map([...fieldIds].map(([typeId, ids]) => [typeId, [...ids]]));
     });
     const fieldIds = await fieldIdsByType;
-    return refs.flatMap((ref) => (fieldIds.get(ref.typeId) ?? []).map((fieldId) => `${recordKey(ref)}:${fieldId}`));
+    return refs.flatMap((ref) => (fieldIds.get(ref.typeId) ?? []).map((fieldId) => `${recordReferenceKey(ref)}:${fieldId}`));
   };
   overrides.saveModel = async (model, _actorId, change) => {
     fieldIdsByType = null;
@@ -86,13 +86,13 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
   overrides.lockRecord = () => Promise.resolve();
   overrides.setGrants = (typeId, grants) => base.stageRow(operationId, "grants", typeId, { typeId, grants });
   overrides.getIdentitiesCompanyWide = async (ref) => {
-    const row = await base.getStageRow(operationId, "identity", recordKey(ref));
+    const row = await base.getStageRow(operationId, "identity", recordReferenceKey(ref));
     return row
       ? z.object({ identities: z.array(RecordIdentitySchema) }).parse(row).identities
       : base.getIdentitiesCompanyWide(ref);
   };
   overrides.getRecordIdentitiesCompanyWide = async (typeId, recordIds) => {
-    const key = (recordId: string) => recordKey({ typeId, recordId });
+    const key = (recordId: string) => recordReferenceKey({ typeId, recordId });
     const stagedRows = new Map(
       (await base.getStageRowsByKeys(operationId, "identity", recordIds.map(key))).map((row) => [
         row.key,
@@ -123,7 +123,7 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
     );
     const identities = identityAssociations(inputs, await staged.getIdentityChannelsCompanyWide(keys));
     await base.stageIdentityChannelsCompanyWide(operationId, identities);
-    await base.stageRow(operationId, "identity", recordKey(ref), { ref, identities });
+    await base.stageRow(operationId, "identity", recordReferenceKey(ref), { ref, identities });
   };
   const mergeStaged = (
     ref: RecordRef,
@@ -176,21 +176,21 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
   overrides.getRecordCompanyWide = async (ref, options = {}) => {
     const [record, overlay, values] = await Promise.all([
       base.getRecordCompanyWide(ref, { includeTrash: true }),
-      base.getStageRow(operationId, "record", recordKey(ref)),
-      base.getStageRowsByPrefix(operationId, "value", `${recordKey(ref)}:`),
+      base.getStageRow(operationId, "record", recordReferenceKey(ref)),
+      base.getStageRowsByPrefix(operationId, "value", `${recordReferenceKey(ref)}:`),
     ]);
     return mergeStaged(ref, record, overlay, values, options);
   };
   overrides.getRecordsCompanyWide = async (refs, options = {}) => {
     if (!refs.length) return [];
-    const unique = [...new Map(refs.map((ref) => [recordKey(ref), ref])).values()];
+    const unique = [...new Map(refs.map((ref) => [recordReferenceKey(ref), ref])).values()];
     const [records, overlays, values] = await Promise.all([
       base.getRecordsCompanyWide(unique, { includeTrash: true }),
-      base.getStageRowsByKeys(operationId, "record", unique.map(recordKey)),
+      base.getStageRowsByKeys(operationId, "record", unique.map(recordReferenceKey)),
       fieldKeys(unique).then((keys) => base.getStageRowsByKeys(operationId, "value", keys)),
     ]);
     const stored = new Map(
-      records.map((record) => [recordKey({ typeId: record.typeId, recordId: record.id }), record]),
+      records.map((record) => [recordReferenceKey({ typeId: record.typeId, recordId: record.id }), record]),
     );
     const overlay = new Map(overlays.map((row) => [row.key, row.payload]));
     const valuesOf = new Map<string, Array<{ payload: Prisma.JsonValue }>>();
@@ -202,9 +202,9 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
       .map((ref) =>
         mergeStaged(
           ref,
-          stored.get(recordKey(ref)) ?? null,
-          overlay.get(recordKey(ref)) ?? null,
-          valuesOf.get(recordKey(ref)) ?? [],
+          stored.get(recordReferenceKey(ref)) ?? null,
+          overlay.get(recordReferenceKey(ref)) ?? null,
+          valuesOf.get(recordReferenceKey(ref)) ?? [],
           options,
         ),
       )
@@ -264,7 +264,7 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
     }
   };
   overrides.setValue = (ref, fieldId, result, revision) =>
-    base.stageRow(operationId, "value", `${recordKey(ref)}:${fieldId}`, {
+    base.stageRow(operationId, "value", `${recordReferenceKey(ref)}:${fieldId}`, {
       ref,
       fieldId,
       result,
@@ -275,12 +275,12 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
       operationId,
       "value",
       values.map(({ ref, fieldId, result, revision }) => ({
-        key: `${recordKey(ref)}:${fieldId}`,
+        key: `${recordReferenceKey(ref)}:${fieldId}`,
         payload: { ref, fieldId, result, revision },
       })),
     );
   overrides.setValueDependencies = (ref, fieldId, sources) =>
-    base.stageRow(operationId, "dependency", `${recordKey(ref)}:${fieldId}`, {
+    base.stageRow(operationId, "dependency", `${recordReferenceKey(ref)}:${fieldId}`, {
       ref,
       fieldId,
       sources,
@@ -290,18 +290,18 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
       operationId,
       "dependency",
       dependencies.map(({ ref, fieldId, sources }) => ({
-        key: `${recordKey(ref)}:${fieldId}`,
+        key: `${recordReferenceKey(ref)}:${fieldId}`,
         payload: { ref, fieldId, sources },
       })),
     );
   overrides.getValueDependencies = async (ref, fieldId) => {
-    const row = await base.getStageRow(operationId, "dependency", `${recordKey(ref)}:${fieldId}`);
+    const row = await base.getStageRow(operationId, "dependency", `${recordReferenceKey(ref)}:${fieldId}`);
     return row
       ? z.object({ sources: z.array(RecordRefSchema) }).parse(row).sources
       : base.getValueDependencies(ref, fieldId);
   };
   overrides.getValueDependenciesManyCompanyWide = async (refs, fieldIds) => {
-    const keys = refs.flatMap((ref) => fieldIds.map((fieldId) => `${recordKey(ref)}:${fieldId}`));
+    const keys = refs.flatMap((ref) => fieldIds.map((fieldId) => `${recordReferenceKey(ref)}:${fieldId}`));
     const stagedRows = new Map(
       (await base.getStageRowsByKeys(operationId, "dependency", keys)).map((row) => [
         row.key,
@@ -311,28 +311,28 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
     const unstaged = await base.getValueDependenciesManyCompanyWide(refs, fieldIds);
     return unstaged.map((entry) => ({
       ...entry,
-      sources: stagedRows.get(`${recordKey(entry.ref)}:${entry.fieldId}`) ?? entry.sources,
+      sources: stagedRows.get(`${recordReferenceKey(entry.ref)}:${entry.fieldId}`) ?? entry.sources,
     }));
   };
   overrides.getRecordDependenciesCompanyWide = async (ref) => {
     const merged = new Map(
       (await base.getRecordDependenciesCompanyWide(ref)).map((entry) => [entry.fieldId, entry.sources]),
     );
-    for (const row of await base.getStageRowsByPrefix(operationId, "dependency", `${recordKey(ref)}:`)) {
+    for (const row of await base.getStageRowsByPrefix(operationId, "dependency", `${recordReferenceKey(ref)}:`)) {
       const entry = z.object({ fieldId: z.uuid(), sources: z.array(RecordRefSchema) }).parse(row.payload);
       merged.set(entry.fieldId, entry.sources);
     }
     return [...merged].map(([fieldId, sources]) => ({ fieldId, sources }));
   };
   overrides.getRecordDependenciesManyCompanyWide = async (refs) => {
-    const unique = [...new Map(refs.map((ref) => [recordKey(ref), ref])).values()];
+    const unique = [...new Map(refs.map((ref) => [recordReferenceKey(ref), ref])).values()];
     const [stored, stagedRows] = await Promise.all([
       base.getRecordDependenciesManyCompanyWide(unique),
       fieldKeys(unique).then((keys) => base.getStageRowsByKeys(operationId, "dependency", keys)),
     ]);
     const merged = new Map(
       stored.map((entry) => [
-        recordKey(entry.ref),
+        recordReferenceKey(entry.ref),
         new Map(entry.dependencies.map((dependency) => [dependency.fieldId, dependency.sources])),
       ]),
     );
@@ -340,11 +340,11 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
       const entry = z
         .object({ ref: RecordRefSchema, fieldId: z.uuid(), sources: z.array(RecordRefSchema) })
         .parse(row.payload);
-      merged.get(recordKey(entry.ref))?.set(entry.fieldId, entry.sources);
+      merged.get(recordReferenceKey(entry.ref))?.set(entry.fieldId, entry.sources);
     }
     return unique.map((ref) => ({
       ref,
-      dependencies: [...(merged.get(recordKey(ref)) ?? [])].map(([fieldId, sources]) => ({ fieldId, sources })),
+      dependencies: [...(merged.get(recordReferenceKey(ref)) ?? [])].map(([fieldId, sources]) => ({ fieldId, sources })),
     }));
   };
   const linkKey = (relationId: string, source: RecordRef, target: RecordRef) =>
@@ -372,13 +372,13 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
     for (const row of await base.getStageRows(operationId, "link")) {
       const link = StagedLinkSchema.parse(row.payload);
       if (link.deleted) edges.delete(row.key);
-      else if (recordKey(link.source) === recordKey(ref) || recordKey(link.target) === recordKey(ref))
+      else if (recordReferenceKey(link.source) === recordReferenceKey(ref) || recordReferenceKey(link.target) === recordReferenceKey(ref))
         edges.set(row.key, link);
     }
     return [...edges.values()].slice(0, take);
   };
   overrides.appendEvent = (ref, actorId, causeId, kind, payload, _beforeDeletion, publish = true, via = null) =>
-    base.stageRow(operationId, "event", `${recordKey(ref)}:${kind}`, {
+    base.stageRow(operationId, "event", `${recordReferenceKey(ref)}:${kind}`, {
       id: randomUUID(),
       ref,
       actorId,
@@ -393,7 +393,7 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
       operationId,
       "event",
       events.map(({ ref, actorId, causeId, via, kind, payload, publish }) => ({
-        key: `${recordKey(ref)}:${kind}`,
+        key: `${recordReferenceKey(ref)}:${kind}`,
         payload: { id: randomUUID(), ref, actorId, causeId, via: via ?? null, kind, payload, publish },
       })),
     );

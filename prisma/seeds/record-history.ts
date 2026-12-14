@@ -1,4 +1,4 @@
-import { calculationDependencyHash } from "@/features/records/configuration.service";
+import { calculationDependencyHash } from "@/features/records/calculation-dependency-hash";
 import { recordChannelsField } from "@/features/records/record-channels";
 import { recordEventChanges, historyPublications } from "@/features/records/record-journal";
 import { compareRecordKey } from "@/features/records/record-json";

@@ -3,6 +3,7 @@ import type { RecordAccessPolicy } from "./record-access";
 import type { RecordSearchHit } from "./record-search.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 import { recordSearchHit } from "./search-records.interactor";
+import { recordReferenceKey } from "./record-reference-key";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
@@ -38,10 +39,9 @@ export class ResolveRecordSearchInteractor extends AuthenticatedInteractor<
           model,
           policy.access(model.types.filter((type) => !type.archived).map((type) => type.id)),
         );
-        const positions = new Map(refs.map((ref, index) => [`${ref.typeId}:${ref.recordId}`, index]));
+        const positions = new Map(refs.map((ref, index) => [recordReferenceKey(ref), index]));
         rows.sort(
-          (a, b) =>
-            (positions.get(`${a.typeId}:${a.recordId}`) ?? 0) - (positions.get(`${b.typeId}:${b.recordId}`) ?? 0),
+          (a, b) => (positions.get(recordReferenceKey(a)) ?? 0) - (positions.get(recordReferenceKey(b)) ?? 0),
         );
         return {
           ok: true as const,

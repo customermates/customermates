@@ -3,8 +3,6 @@ import { recordInvariant } from "./record-invariant";
 
 import { createHash, randomUUID } from "node:crypto";
 
-import Decimal from "decimal.js";
-
 import type { RecordAccessPolicy } from "./record-access";
 import type { RecordRepo, StoredRecord } from "./record.repo";
 import type {
@@ -25,17 +23,18 @@ import type { InteractorFailureKind } from "@/core/validation/validation.utils";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { unwindFailure } from "@/core/validation/failure-unwind";
-import { MAX_RICH_TEXT_JSON_SIZE, validateRichTextDocument } from "@/core/validation/rich-text-document";
+import { MAX_RICH_TEXT_JSON_SIZE } from "@/core/validation/rich-text-document";
 import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
-import { recordValueIssue, recordValueIssueValues } from "./record-model-validation";
+import { normalizeRecordScalar, sameRecordResult } from "./record-value-normalization";
 import { valueResult } from "./calculation";
 import { decodeRecordValue } from "./record-storage";
 import type { CalculationLinkChange, RecordCalculationService } from "./record-calculation.service";
-import { recordKey, SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
+import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
 import type { RecordIdentityInput } from "./record-identity.schema";
 import { identityKeys, normalizedIdentity, normalizedIdentityAssociation } from "./record-identity";
 import { channelClass } from "@/ee/messaging/provider";
-import { canonicalRecordJson, compareRecordKey } from "./record-json";
+import { compareRecordKey } from "./record-json";
 import { recordTrashLabel } from "./record-trash-label";
 import { sameAddressParts, unverifiedRecordAddress } from "./record-address";
 import { AddressCheckService } from "@/features/addresses/address-check.service";
@@ -56,43 +55,6 @@ function reject(
   values?: Record<string, string | number>,
 ): never {
   throw unwindFailure(code, kind, path, values);
-}
-
-const CALENDAR_DAY = /^\d{4}-\d{2}-\d{2}$/u;
-const UTC_MIDNIGHT = /^(\d{4}-\d{2}-\d{2})T00:00(?::00(?:\.0+)?)?Z$/u;
-
-function calendarDay(value: string): string | null {
-  if (CALENDAR_DAY.test(value)) return value;
-  return UTC_MIDNIGHT.exec(value)?.[1] ?? null;
-}
-
-export function normalizeRecordScalar(
-  input: RecordScalar | null,
-  field: RecordField,
-  path: Array<string | number> = [],
-): RecordScalar | null {
-  const required = () =>
-    reject(CustomErrorCode.recordValueRequired, "validation", path, {
-      field: field.label,
-    });
-  if (!input) {
-    if (field.required) required();
-    return null;
-  }
-  const issue = recordValueIssue(input, field);
-  if (issue) reject(issue, "validation", path, recordValueIssueValues(issue, input, field));
-  if (field.required && input.kind === "text" && !input.value.trim()) required();
-  if (input.kind === "date" && field.valueType === "date") {
-    const day = calendarDay(input.value);
-    if (!day) reject(CustomErrorCode.recordDateInvalid, "validation", path);
-    return { kind: "date", value: day };
-  }
-  if (input.kind === "richText") {
-    const document = validateRichTextDocument(input.documentJson);
-    if (!document) reject(CustomErrorCode.notesInvalidFormat, "validation", path);
-    return { kind: "richText", documentJson: JSON.stringify(document) };
-  }
-  return input;
 }
 
 const MAX_TEXT_LENGTH = 100_000;
@@ -163,23 +125,6 @@ function isOrderOnlyUpdate(mutation: Extract<RecordMutation, { action: "update" 
     !mutation.linkChanges?.length &&
     !mutation.captureFieldIds?.length
   );
-}
-
-function comparableResult(result: CalculatedValue): unknown {
-  if (result.state !== "value") return result;
-  const value = result.value;
-  if (value.kind === "decimal") return { ...value, value: new Decimal(value.value).toFixed() };
-  if (value.kind === "richText") {
-    return {
-      kind: value.kind,
-      document: JSON.parse(value.documentJson) as unknown,
-    };
-  }
-  return value;
-}
-
-export function sameRecordResult(left: CalculatedValue, right: CalculatedValue): boolean {
-  return canonicalRecordJson(comparableResult(left)) === canonicalRecordJson(comparableResult(right));
 }
 
 export type RecordWrite = {
@@ -274,14 +219,14 @@ export class RecordWriteService {
     for (const write of writes) {
       const unchanged = new Set(write.unchanged);
       for (const ref of write.refs) {
-        seeds.set(recordKey(ref), ref);
-        if (!unchanged.has(recordKey(ref))) propagating.add(recordKey(ref));
+        seeds.set(recordReferenceKey(ref), ref);
+        if (!unchanged.has(recordReferenceKey(ref))) propagating.add(recordReferenceKey(ref));
       }
       links.push(...write.links);
       for (const capture of write.captures) {
-        const fields = captures.get(recordKey(capture.ref)) ?? new Set<string>();
+        const fields = captures.get(recordReferenceKey(capture.ref)) ?? new Set<string>();
         capture.fieldIds.forEach((id) => fields.add(id));
-        captures.set(recordKey(capture.ref), fields);
+        captures.set(recordReferenceKey(capture.ref), fields);
       }
     }
     const result = await this.calculations.recalculate(model, [...seeds.values()], captures, limit, {
@@ -289,7 +234,7 @@ export class RecordWriteService {
       unchanged: new Set([...seeds.keys()].filter((key) => !propagating.has(key))),
     });
     if (!result.complete) reject(CustomErrorCode.recordCalculationBudget, "conflict");
-    for (const ref of result.changed) if (!seeds.has(recordKey(ref))) await this.records.touch(ref);
+    for (const ref of result.changed) if (!seeds.has(recordReferenceKey(ref))) await this.records.touch(ref);
   }
 
   async planDeletion(
@@ -301,18 +246,18 @@ export class RecordWriteService {
     await this.validateAccess(mutation, policy);
     const targets = mutation.action === "delete" ? [mutation.ref] : mutation.targets.map((target) => target.ref);
     const pending = [...targets];
-    const rootOf = new Map(targets.map((ref) => [recordKey(ref), recordKey(ref)]));
+    const rootOf = new Map(targets.map((ref) => [recordReferenceKey(ref), recordReferenceKey(ref)]));
     const deleted = new Map<string, StoredRecord>();
     const affected = new Map<string, RecordRef>();
     const links = new Map<string, { relationId: string; source: RecordRef; target: RecordRef }>();
     const restrictions = new Set<string>();
     const add = (ref: RecordRef) => {
-      affected.set(recordKey(ref), ref);
+      affected.set(recordReferenceKey(ref), ref);
       if (affected.size > limit) reject(CustomErrorCode.recordCalculationBudget, "conflict");
     };
     while (pending.length) {
       const ref = recordInvariant(pending.pop());
-      const key = recordKey(ref);
+      const key = recordReferenceKey(ref);
       if (deleted.has(key)) continue;
       if (!model.types.some((type) => type.id === ref.typeId && !type.archived))
         reject(CustomErrorCode.recordTypeNotFound, "not_found");
@@ -322,17 +267,17 @@ export class RecordWriteService {
       deleted.set(key, row);
       add(ref);
       for (const edge of await this.records.getLinksCompanyWide(ref, limit * 4 + 1)) {
-        const edgeKey = `${edge.relationId}:${recordKey(edge.source)}:${recordKey(edge.target)}`;
+        const edgeKey = `${edge.relationId}:${recordReferenceKey(edge.source)}:${recordReferenceKey(edge.target)}`;
         links.set(edgeKey, edge);
         if (links.size > limit * 4) reject(CustomErrorCode.recordCalculationBudget, "conflict");
         const relation = recordInvariant(model.relationships.find((relation) => relation.id === edge.relationId));
-        const outgoing = recordKey(edge.source) === key;
+        const outgoing = recordReferenceKey(edge.source) === key;
         const opposite = outgoing ? edge.target : edge.source;
         const behavior = outgoing ? relation.onSourceDelete : relation.onTargetDelete;
         if (behavior === "cascade") {
-          if (!rootOf.has(recordKey(opposite))) rootOf.set(recordKey(opposite), recordInvariant(rootOf.get(key)));
+          if (!rootOf.has(recordReferenceKey(opposite))) rootOf.set(recordReferenceKey(opposite), recordInvariant(rootOf.get(key)));
           pending.push(opposite);
-        } else if (behavior === "restrict") restrictions.add(recordKey(opposite));
+        } else if (behavior === "restrict") restrictions.add(recordReferenceKey(opposite));
         add(opposite);
       }
     }
@@ -456,7 +401,7 @@ export class RecordWriteService {
         : mutation.action === "updateMany" || mutation.action === "deleteMany"
           ? mutation.targets.map((target) => target.ref)
           : [];
-    for (const ref of locked.toSorted((left, right) => compareRecordKey(recordKey(left), recordKey(right))))
+    for (const ref of locked.toSorted((left, right) => compareRecordKey(recordReferenceKey(left), recordReferenceKey(right))))
       await this.records.lockRecord(ref);
     await this.validateAccess(mutation, policy);
     if (mutation.action === "updateMany") {
@@ -480,14 +425,14 @@ export class RecordWriteService {
           limit,
           { skipCalculations: true, skipTouches: true },
         );
-        for (const ref of result.refs) seeds.set(recordKey(ref), ref);
+        for (const ref of result.refs) seeds.set(recordReferenceKey(ref), ref);
         warnings.push(result.warnings);
         const unchanged = new Set(result.unchanged);
-        for (const ref of result.refs) if (!unchanged.has(recordKey(ref))) propagating.add(recordKey(ref));
+        for (const ref of result.refs) if (!unchanged.has(recordReferenceKey(ref))) propagating.add(recordReferenceKey(ref));
         links.push(...result.links);
         for (const fieldId of result.changedFieldIds) changedFields.add(fieldId);
         for (const capture of result.captures) {
-          const key = recordKey(capture.ref);
+          const key = recordReferenceKey(capture.ref);
           const fields = captures.get(key) ?? new Set<string>();
           capture.fieldIds.forEach((id) => fields.add(id));
           captures.set(key, fields);
@@ -501,8 +446,8 @@ export class RecordWriteService {
         });
         if (!result.complete) reject(CustomErrorCode.recordCalculationBudget, "conflict");
         for (const ref of result.changed) {
-          seeds.set(recordKey(ref), ref);
-          propagating.add(recordKey(ref));
+          seeds.set(recordReferenceKey(ref), ref);
+          propagating.add(recordReferenceKey(ref));
         }
         if (seeds.size > limit) reject(CustomErrorCode.recordCalculationBudget, "conflict");
       }
@@ -554,8 +499,8 @@ export class RecordWriteService {
       await this.records.setIdentities(ref, normalized);
     };
     const addSeed = (ref: RecordRef, propagate = true) => {
-      seeds.set(recordKey(ref), ref);
-      if (propagate) propagating.add(recordKey(ref));
+      seeds.set(recordReferenceKey(ref), ref);
+      if (propagate) propagating.add(recordReferenceKey(ref));
       if (seeds.size > limit) reject(CustomErrorCode.recordCalculationBudget, "conflict");
     };
     const type = (id: string) => {
@@ -574,16 +519,16 @@ export class RecordWriteService {
       const relation = model.relationships.find((candidate) => candidate.id === relationId && !candidate.archived);
       if (!relation || relation.sourceTypeId !== source.typeId || relation.targetTypeId !== target.typeId)
         reject(CustomErrorCode.recordRelationConflict, "conflict");
-      if (!fresh.has(recordKey(source))) await editable(source);
+      if (!fresh.has(recordReferenceKey(source))) await editable(source);
       const targetRow = await this.records.getRecordCompanyWide(target);
-      if (!targetRow || (!fresh.has(recordKey(target)) && !(await policy.canRead(targetRow))))
+      if (!targetRow || (!fresh.has(recordReferenceKey(target)) && !(await policy.canRead(targetRow))))
         reject(CustomErrorCode.recordNotFound, "not_found");
       if (type(source.typeId).parentRelationshipId === relationId) {
         if (remove) reject(CustomErrorCode.recordRelationConflict, "conflict");
         await editable(target);
       }
       const existing = await this.records.linkedRecordsCompanyWide(source, relationId, "outgoing", limit + 1);
-      const contains = existing.some((ref) => recordKey(ref) === recordKey(target));
+      const contains = existing.some((ref) => recordReferenceKey(ref) === recordReferenceKey(target));
       if (remove) {
         if (contains) {
           await this.records.unlink(relationId, source, target);
@@ -698,7 +643,7 @@ export class RecordWriteService {
             capture.add(field.id);
         }
       }
-      captures.set(recordKey(ref), capture);
+      captures.set(recordReferenceKey(ref), capture);
     };
 
     if (mutation.action === "create") {
@@ -725,7 +670,7 @@ export class RecordWriteService {
         recordId: options.createRecordId ?? randomUUID(),
       };
       await this.records.create(ref, assignees);
-      fresh.add(recordKey(ref));
+      fresh.add(recordReferenceKey(ref));
       addSeed(ref);
       await assignFields(ref, mutation.fields, true);
       await assignIdentities(ref, mutation.identities);
@@ -792,7 +737,7 @@ export class RecordWriteService {
           mutation.fields.some((assignment) => assignment.fieldId === fieldId)
         )
           reject(CustomErrorCode.recordValueInvalid);
-        recordInvariant(captures.get(recordKey(mutation.ref))).add(fieldId);
+        recordInvariant(captures.get(recordReferenceKey(mutation.ref))).add(fieldId);
       }
       if (mutation.placement) {
         const { groupFieldId, ...placement } = mutation.placement;
@@ -817,7 +762,7 @@ export class RecordWriteService {
         if (!(await this.records.placeRecord(mutation.ref, placement, groupFieldId ?? null)))
           reject(CustomErrorCode.recordNotFound, "not_found", ["placement"]);
       }
-      if (isOrderOnlyUpdate(mutation)) captures.delete(recordKey(mutation.ref));
+      if (isOrderOnlyUpdate(mutation)) captures.delete(recordReferenceKey(mutation.ref));
       else addSeed(mutation.ref, changedFields.size > 0);
     } else if (mutation.action === "delete" || mutation.action === "deleteMany") {
       const plan = await this.planDeletion(mutation, model, policy, limit);

@@ -1,5 +1,6 @@
 import type { CalculatedValue, RecordRef } from "./record-model.schema";
 import { CalculationLoader } from "./record-calculation-loader";
+import { recordReferenceKey } from "./record-reference-key";
 import type { RecordRepo, StoredDependencyWrite, StoredValueWrite, TrashReadOptions } from "./record.repo";
 
 type StoredRow = Awaited<ReturnType<RecordRepo["getRecordCompanyWide"]>>;
@@ -20,8 +21,6 @@ export type CalculationRecordRepo = Pick<
     >
   >;
 
-const key = (ref: RecordRef) => `${ref.typeId}:${ref.recordId}`;
-
 export class CalculationBatch implements CalculationRecordRepo {
   private rows = new Map<string, Promise<StoredRow>>();
   private dependencies = new Map<string, Promise<RecordRef[]>>();
@@ -39,20 +38,20 @@ export class CalculationBatch implements CalculationRecordRepo {
       if (refs.length === 1 || !records.getRecordsCompanyWide)
         return Promise.all(refs.map((ref) => records.getRecordCompanyWide(ref)));
       const found = new Map(
-        (await records.getRecordsCompanyWide(refs)).map((row) => [key({ typeId: row.typeId, recordId: row.id }), row]),
+        (await records.getRecordsCompanyWide(refs)).map((row) => [recordReferenceKey({ typeId: row.typeId, recordId: row.id }), row]),
       );
-      return refs.map((ref) => found.get(key(ref)) ?? null);
+      return refs.map((ref) => found.get(recordReferenceKey(ref)) ?? null);
     });
   }
 
   async getRecordCompanyWide(ref: RecordRef, options?: TrashReadOptions): Promise<StoredRow> {
     if (options?.includeTrash) return this.records.getRecordCompanyWide(ref, options);
-    if (this.written.has(key(ref))) await this.flush();
-    return this.cached(this.rows, key(ref), () => this.queue(this.rowLoader, ref));
+    if (this.written.has(recordReferenceKey(ref))) await this.flush();
+    return this.cached(this.rows, recordReferenceKey(ref), () => this.queue(this.rowLoader, ref));
   }
 
   getValueDependencies(ref: RecordRef, fieldId: string): Promise<RecordRef[]> {
-    return this.cached(this.dependencies, `${key(ref)}:${fieldId}`, () => {
+    return this.cached(this.dependencies, `${recordReferenceKey(ref)}:${fieldId}`, () => {
       let loader = this.dependencyLoaders.get(fieldId);
       if (!loader) {
         const records = this.records;
@@ -61,11 +60,11 @@ export class CalculationBatch implements CalculationRecordRepo {
             return Promise.all(refs.map((owner) => records.getValueDependencies(owner, fieldId)));
           const found = new Map(
             (await records.getValueDependenciesManyCompanyWide(refs, [fieldId])).map((entry) => [
-              key(entry.ref),
+              recordReferenceKey(entry.ref),
               entry.sources,
             ]),
           );
-          return refs.map((owner) => found.get(key(owner)) ?? []);
+          return refs.map((owner) => found.get(recordReferenceKey(owner)) ?? []);
         });
         this.dependencyLoaders.set(fieldId, loader);
       }
@@ -75,7 +74,7 @@ export class CalculationBatch implements CalculationRecordRepo {
 
   linkedRecordsCompanyWide(ref: RecordRef, relationId: string, direction: Direction, take?: number) {
     const group = `${relationId}|${direction}|${take ?? ""}`;
-    return this.cached(this.links, `${key(ref)}|${group}`, () => {
+    return this.cached(this.links, `${recordReferenceKey(ref)}|${group}`, () => {
       let loader = this.linkLoaders.get(group);
       if (!loader) {
         const records = this.records;
@@ -87,11 +86,11 @@ export class CalculationBatch implements CalculationRecordRepo {
           }
           const found = new Map(
             (await records.linkedRecordsManyCompanyWide(refs, relationId, direction, take)).map((entry) => [
-              key(entry.ref),
+              recordReferenceKey(entry.ref),
               entry.linked,
             ]),
           );
-          return refs.map((owner) => found.get(key(owner)) ?? []);
+          return refs.map((owner) => found.get(recordReferenceKey(owner)) ?? []);
         });
         this.linkLoaders.set(group, loader);
       }
@@ -100,16 +99,16 @@ export class CalculationBatch implements CalculationRecordRepo {
   }
 
   setValue(ref: RecordRef, fieldId: string, result: CalculatedValue, revision: number): Promise<void> {
-    const entry = `${key(ref)}:${fieldId}`;
+    const entry = `${recordReferenceKey(ref)}:${fieldId}`;
     this.values.delete(entry);
     this.values.set(entry, { ref, fieldId, result, revision });
-    this.written.add(key(ref));
+    this.written.add(recordReferenceKey(ref));
     return Promise.resolve();
   }
 
   setValueDependencies(ref: RecordRef, fieldId: string, sources: RecordRef[]): Promise<void> {
-    const entry = `${key(ref)}:${fieldId}`;
-    const unique = [...new Map(sources.map((source) => [key(source), source])).values()];
+    const entry = `${recordReferenceKey(ref)}:${fieldId}`;
+    const unique = [...new Map(sources.map((source) => [recordReferenceKey(source), source])).values()];
     this.sources.delete(entry);
     this.sources.set(entry, { ref, fieldId, sources: unique });
     this.dependencies.set(entry, Promise.resolve(unique));

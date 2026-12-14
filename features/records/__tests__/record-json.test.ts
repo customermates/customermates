@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { canonicalRecordJson } from "../record-json";
 import { createCrmPreset, presetId } from "../crm-preset";
 import { RecordModelSchema } from "../record-model.schema";
-import { calculationDependencyHash } from "../configuration.service";
+import { calculationDependencyHash } from "../calculation-dependency-hash";
 import { fieldValueDefinition } from "../record-configuration-values";
 import { recordInvariant } from "../record-invariant";
 

@@ -5,14 +5,14 @@ import type { RecordAccessPolicy } from "./record-access";
 import type { RecordRepo, RecordTrashItem } from "./record.repo";
 import type { RecordModel, RecordRef } from "./record-model.schema";
 import type { RecordJournal } from "./record-journal";
-import { splitRecordCause } from "./record-event-cause";
-import type { RecordEventPayload, RecordOperationCause } from "./record-event.schema";
+import type { RecordOperationCause } from "./record-event.schema";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { RecordCalculationService } from "./record-calculation.service";
 import type { RecordCreationGate } from "./record-write.service";
-import { recordKey, SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
-import { recordInvariant } from "./record-invariant";
+import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
+import { parentRelationIds, purgeRecordTrashItems, subLists } from "./record-trash-purge";
 
 type Policy = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
 type TrashedLink = Awaited<ReturnType<RecordRepo["getTrashedLinksCompanyWide"]>>[number];
@@ -35,35 +35,6 @@ const TrashedRecordPayloadSchema = z.object({ droppedLinks: z.number().int().non
 export function droppedLinksOf(item: RecordTrashItem): number {
   const payload = TrashedRecordPayloadSchema.safeParse(item.payload);
   return payload.success ? payload.data.droppedLinks : 0;
-}
-
-function subLists(model: RecordModel): Array<{ typeId: string; relationId: string }> {
-  return model.types.flatMap((type) =>
-    type.parentRelationshipId ? [{ typeId: type.id, relationId: type.parentRelationshipId }] : [],
-  );
-}
-
-function parentRelationIds(model: RecordModel): string[] {
-  return subLists(model).map((entry) => entry.relationId);
-}
-
-function deletedPermanentlyPayload(
-  ref: RecordRef,
-  model: RecordModel,
-  cause: RecordEventPayload["cause"],
-): RecordEventPayload {
-  return {
-    ref,
-    schemaRevision: model.revision,
-    cause,
-    beforeVersion: null,
-    afterVersion: null,
-    changedFieldIds: [],
-    fields: [],
-    assignments: null,
-    identities: null,
-    links: [],
-  };
 }
 
 export class RecordTrashService {
@@ -105,19 +76,19 @@ export class RecordTrashService {
     for (let moved = true; moved; ) {
       moved = false;
       for (const row of rows) {
-        if (!row.parent || destinations.has(recordKey(row.ref))) continue;
+        if (!row.parent || destinations.has(recordReferenceKey(row.ref))) continue;
         const destination =
           row.parent.trashItemId && row.parent.trashItemId !== item.id
             ? row.parent.trashItemId
-            : destinations.get(recordKey(row.parent.ref));
+            : destinations.get(recordReferenceKey(row.parent.ref));
         if (!destination) continue;
-        destinations.set(recordKey(row.ref), destination);
+        destinations.set(recordReferenceKey(row.ref), destination);
         moved = true;
       }
     }
     for (const destination of new Set(destinations.values())) {
       await records.reassignTrashedRecordsCompanyWide(
-        rows.filter((row) => destinations.get(recordKey(row.ref)) === destination).map((row) => row.ref),
+        rows.filter((row) => destinations.get(recordReferenceKey(row.ref)) === destination).map((row) => row.ref),
         destination,
       );
     }
@@ -181,15 +152,15 @@ export class RecordTrashService {
     const records = journal.repository;
     await journal.prepareRestore(refs);
     await records.restoreRecords(refs);
-    const restored = new Set(refs.map(recordKey));
-    const seeds = new Map(refs.map((ref) => [recordKey(ref), ref]));
+    const restored = new Set(refs.map(recordReferenceKey));
+    const seeds = new Map(refs.map((ref) => [recordReferenceKey(ref), ref]));
     const links = await records.getTrashedLinksCompanyWide(refs, limit * 4 + 1);
     if (links.length > limit * 4) throw unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict");
     const restoring = await this.restorableLinks(records, model, links, restored);
     await journal.restoreLinks(restoring.restored);
     for (const link of restoring.restored) {
-      seeds.set(recordKey(link.source), link.source);
-      seeds.set(recordKey(link.target), link.target);
+      seeds.set(recordReferenceKey(link.source), link.source);
+      seeds.set(recordReferenceKey(link.target), link.target);
       if (seeds.size > limit) throw unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict");
     }
     const droppedLinks = restoring.dropped;
@@ -197,7 +168,7 @@ export class RecordTrashService {
       .withRepository(records)
       .recalculate(model, [...seeds.values()], new Map(), limit);
     if (!recalculated.complete) throw unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict");
-    for (const ref of recalculated.changed) seeds.set(recordKey(ref), ref);
+    for (const ref of recalculated.changed) seeds.set(recordReferenceKey(ref), ref);
     for (const [key, ref] of seeds) if (!restored.has(key)) await records.touch(ref);
     return droppedLinks;
   }
@@ -210,18 +181,18 @@ export class RecordTrashService {
   ): Promise<{ restored: TrashedLink[]; dropped: number }> {
     const endpoints = [
       ...new Map(
-        links.flatMap((link) => [link.source, link.target]).map((ref) => [recordKey(ref), ref] as const),
+        links.flatMap((link) => [link.source, link.target]).map((ref) => [recordReferenceKey(ref), ref] as const),
       ).values(),
-    ].filter((ref) => !restored.has(recordKey(ref)));
+    ].filter((ref) => !restored.has(recordReferenceKey(ref)));
     const live = new Set(restored);
     for (let offset = 0; offset < endpoints.length; offset += 500) {
       for (const row of await records.getRecordsCompanyWide(endpoints.slice(offset, offset + 500)))
-        live.add(recordKey({ typeId: row.typeId, recordId: row.id }));
+        live.add(recordReferenceKey({ typeId: row.typeId, recordId: row.id }));
     }
-    const candidates = links.filter((link) => live.has(recordKey(link.source)) && live.has(recordKey(link.target)));
+    const candidates = links.filter((link) => live.has(recordReferenceKey(link.source)) && live.has(recordReferenceKey(link.target)));
     const taken = new Set<string>();
     const side = (relationId: string, direction: "outgoing" | "incoming", ref: RecordRef) =>
-      `${relationId}|${direction}|${recordKey(ref)}`;
+      `${relationId}|${direction}|${recordReferenceKey(ref)}`;
     const singles = new Map<string, { relationId: string; direction: "outgoing" | "incoming"; refs: RecordRef[] }>();
     for (const link of candidates) {
       const relation = model.relationships.find((candidate) => candidate.id === link.relationId);
@@ -279,31 +250,4 @@ export class RecordTrashService {
   ): Promise<RecordRef[]> {
     return purgeRecordTrashItems(this.records, itemIds, model, actorId, causeId, cause);
   }
-}
-
-export async function purgeRecordTrashItems(
-  records: RecordRepo,
-  itemIds: string[],
-  model: RecordModel,
-  actorId: string | null,
-  causeId: string,
-  operationCause: RecordOperationCause,
-): Promise<RecordRef[]> {
-  const { cause, via } = splitRecordCause(operationCause);
-  const along = await records.getTrashPurgedAlongCompanyWide(itemIds, parentRelationIds(model));
-  if (along.refs.length) await records.reassignTrashedRecordsCompanyWide(along.refs, recordInvariant(itemIds[0]));
-  const refs = await records.purgeTrashItems([...itemIds, ...along.itemIds]);
-  for (const ref of refs) {
-    await records.appendEvent(
-      ref,
-      actorId,
-      causeId,
-      "record.deletedPermanently",
-      deletedPermanentlyPayload(ref, model, cause),
-      false,
-      true,
-      via,
-    );
-  }
-  return refs;
 }

@@ -14,11 +14,12 @@ import { RecordModelSchema, RecordRefSchema } from "./record-model.schema";
 import { ConfigurationChangeSchema } from "./configuration.schema";
 import type { RecordConfigurationService } from "./configuration.service";
 import type { RecordConfigurationWriter } from "./record-configuration-writer";
-import { purgeTrashOfDeletedLists } from "./record-configuration-writer";
+import { purgeTrashOfDeletedLists } from "./record-trash-purge";
 import { MutateRecordSchema } from "./record-query.schema";
 import type { RecordWriteService } from "./record-write.service";
 import type { RecordCalculationService } from "./record-calculation.service";
-import { calculationSources, recordKey } from "./record-calculation.service";
+import { calculationSources } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
 import { createRecordStagingRepo } from "./record-staging.repository";
 import { validateRecordModel } from "./record-model-validation";
 import { deterministicId } from "./deterministic-id";
@@ -167,7 +168,7 @@ export class RecordOperationService extends UserAccessor {
                   request.mutation.action === "delete"
                     ? [request.mutation.ref]
                     : request.mutation.targets.map((target) => target.ref);
-                for (const ref of refs) await this.records.queueDeletionRef(operationId, ref, recordKey(ref));
+                for (const ref of refs) await this.records.queueDeletionRef(operationId, ref, recordReferenceKey(ref));
                 await this.records.updateOperation(operationId, { cursor: { phase: "deletePlan", index: 0 } });
                 return { done: false };
               }
@@ -304,7 +305,7 @@ export class RecordOperationService extends UserAccessor {
               (ref) =>
                 field.behavior.kind !== "snapshot" ||
                 sources.captures.some(
-                  (capture) => recordKey(capture.ref) === recordKey(ref) && capture.fieldIds.includes(field.id),
+                  (capture) => recordReferenceKey(capture.ref) === recordReferenceKey(ref) && capture.fieldIds.includes(field.id),
                 ),
             );
             await calculations.calculateFields(model, calculated, field.id, BACKGROUND_FANOUT_LIMIT);

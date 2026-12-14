@@ -5,8 +5,8 @@ import type { RecordEventPayload, RecordHistoryValue } from "./record-event.sche
 import type { RecordHistoryChangesSchema } from "./record-event.schema";
 import type { z } from "zod";
 
-import { calculationDependencyHash } from "./configuration.service";
-import { recordKey } from "./record-calculation.service";
+import { calculationDependencyHash } from "./calculation-dependency-hash";
+import { recordReferenceKey } from "./record-reference-key";
 
 type Policy = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
 
@@ -22,7 +22,7 @@ export class RecordHistoryReader {
   ): Promise<RecordHistoryChanges> {
     if (!policy.actor || !model.types.some((type) => type.id === payload.ref.typeId && !type.archived)) return null;
     const owner = await this.records.getRecordCompanyWide(payload.ref, {
-      includeTrash: trashed.some((ref) => recordKey(ref) === recordKey(payload.ref)),
+      includeTrash: trashed.some((ref) => recordReferenceKey(ref) === recordReferenceKey(payload.ref)),
     });
     const removedAssignedRecord =
       mode === "delivery" &&
@@ -37,15 +37,15 @@ export class RecordHistoryReader {
     const refs = new Map<string, RecordRef>();
     for (const field of payload.fields) {
       for (const value of [field.before, field.after])
-        for (const source of value?.sources ?? []) refs.set(recordKey(source), source);
+        for (const source of value?.sources ?? []) refs.set(recordReferenceKey(source), source);
     }
-    for (const link of payload.links) for (const ref of [link.source, link.target]) refs.set(recordKey(ref), ref);
+    for (const link of payload.links) for (const ref of [link.source, link.target]) refs.set(recordReferenceKey(ref), ref);
     const accessible = new Set<string>();
     const pending = [...refs.values()];
     for (let index = 0; index < pending.length; index += 100) {
       const rows = await this.records.getRecordsCompanyWide(pending.slice(index, index + 100));
       for (const row of rows)
-        if (await policy.canRead(row)) accessible.add(recordKey({ typeId: row.typeId, recordId: row.id }));
+        if (await policy.canRead(row)) accessible.add(recordReferenceKey({ typeId: row.typeId, recordId: row.id }));
     }
     const publicationValid = (fieldId: string, dependencyHash: string) => {
       const definition = model.fields.find((field) => field.id === fieldId);
@@ -56,7 +56,7 @@ export class RecordHistoryReader {
       const readable =
         policy.isAdmin ||
         (value.publishedSummary && publicationValid(value.fieldId, value.dependencyHash)) ||
-        (value.sources.every((ref) => accessible.has(recordKey(ref))) &&
+        (value.sources.every((ref) => accessible.has(recordReferenceKey(ref))) &&
           value.publications.every((publication) => publicationValid(publication.fieldId, publication.dependencyHash)));
       return {
         fieldId: value.fieldId,
@@ -93,7 +93,7 @@ export class RecordHistoryReader {
         .map(({ stored: _stored, ...field }) => field),
       assignments: payload.assignments,
       identities: payload.identities,
-      links: payload.links.filter((link) => [link.source, link.target].every((ref) => accessible.has(recordKey(ref)))),
+      links: payload.links.filter((link) => [link.source, link.target].every((ref) => accessible.has(recordReferenceKey(ref)))),
       related: [],
     };
   }

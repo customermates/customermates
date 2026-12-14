@@ -3,7 +3,7 @@ import type { RecordModel } from "@/features/records/record-model.schema";
 
 import { describe, expect, it } from "vitest";
 
-import { recordKey } from "@/features/records/record-calculation.service";
+import { recordReferenceKey } from "@/features/records/record-reference-key";
 
 import { linkChanges } from "../link-changes";
 
@@ -50,8 +50,8 @@ const changes = (ref: typeof person) =>
 
 describe("link changes", () => {
   it("names the relationship from the record's side and lists the linked records", () => {
-    const titles = new Map([[recordKey(added), "Follow up"]]);
-    const title = (ref: typeof person) => titles.get(recordKey(ref));
+    const titles = new Map([[recordReferenceKey(added), "Follow up"]]);
+    const title = (ref: typeof person) => titles.get(recordReferenceKey(ref));
     expect(linkChanges(changes(person), model, title)).toEqual([
       {
         label: "Actions",

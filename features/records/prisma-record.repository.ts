@@ -41,6 +41,7 @@ import type {
 } from "./record.repo";
 import { CONFIGURATION_CONSUMER_PAGE } from "./record.repo";
 import { rankBetween, recordManualOrderKey } from "./record-rank";
+import { recordReferenceKey } from "./record-reference-key";
 import type {
   CalculatedValue,
   RecordModel,
@@ -103,10 +104,8 @@ const BULK_READ_CHUNK = 1000;
 const BULK_WRITE_CHUNK = 500;
 const STAGE_KEY_CHUNK = 10000;
 
-const recordKey = (ref: RecordRef) => `${ref.typeId}:${ref.recordId}`;
-
 function uniqueRefs(refs: RecordRef[]): RecordRef[] {
-  return [...new Map(refs.map((ref) => [recordKey(ref), ref])).values()];
+  return [...new Map(refs.map((ref) => [recordReferenceKey(ref), ref])).values()];
 }
 
 export class PrismaRecordRepo
@@ -1850,7 +1849,7 @@ export class PrismaRecordRepo
 
   async setValues(values: StoredValueWrite[]): Promise<void> {
     const companyId = this.companyId;
-    const unique = [...new Map(values.map((entry) => [`${recordKey(entry.ref)}:${entry.fieldId}`, entry])).values()];
+    const unique = [...new Map(values.map((entry) => [`${recordReferenceKey(entry.ref)}:${entry.fieldId}`, entry])).values()];
     for (let offset = 0; offset < unique.length; offset += BULK_WRITE_CHUNK) {
       const rows = unique.slice(offset, offset + BULK_WRITE_CHUNK).map(({ ref, fieldId, result, revision }) => {
         const data = encodeRecordValue(result);
@@ -1905,7 +1904,7 @@ export class PrismaRecordRepo
 
   async setValueDependenciesMany(dependencies: StoredDependencyWrite[]): Promise<void> {
     const unique = [
-      ...new Map(dependencies.map((entry) => [`${recordKey(entry.ref)}:${entry.fieldId}`, entry])).values(),
+      ...new Map(dependencies.map((entry) => [`${recordReferenceKey(entry.ref)}:${entry.fieldId}`, entry])).values(),
     ];
     for (let offset = 0; offset < unique.length; offset += BULK_WRITE_CHUNK) {
       const chunk = unique.slice(offset, offset + BULK_WRITE_CHUNK);
@@ -1999,7 +1998,7 @@ export class PrismaRecordRepo
           AND (dependency."typeId", dependency."recordId") IN (SELECT * FROM unnest(${chunk.map((ref) => ref.typeId)}::text[], ${chunk.map((ref) => ref.recordId)}::text[]))
         ORDER BY dependency."fieldId", dependency."sourceTypeId", dependency."sourceId"`);
       for (const row of rows) {
-        const key = `${row.typeId}:${row.recordId}`;
+        const key = recordReferenceKey(row);
         const fields = found.get(key) ?? new Map<string, RecordRef[]>();
         fields.set(row.fieldId, [
           ...(fields.get(row.fieldId) ?? []),
@@ -2010,7 +2009,7 @@ export class PrismaRecordRepo
     }
     return owners.map((ref) => ({
       ref,
-      dependencies: [...(found.get(recordKey(ref)) ?? new Map<string, RecordRef[]>())].map(([fieldId, sources]) => ({
+      dependencies: [...(found.get(recordReferenceKey(ref)) ?? new Map<string, RecordRef[]>())].map(([fieldId, sources]) => ({
         fieldId,
         sources,
       })),
@@ -2076,7 +2075,7 @@ export class PrismaRecordRepo
   }
 
   async queueDeletionRef(operationId: string, ref: RecordRef, root: string): Promise<void> {
-    const key = `${ref.typeId}:${ref.recordId}`;
+    const key = recordReferenceKey(ref);
     await this.prisma.$executeRaw(Prisma.sql`
       INSERT INTO "RecordStageRow" ("companyId", "operationId", kind, key, payload)
       SELECT ${this.companyId}, ${operationId}, 'delete-pending', ${key}, ${JSON.stringify({ ...ref, root })}::jsonb
@@ -2092,7 +2091,7 @@ export class PrismaRecordRepo
         companyId: this.companyId,
         operationId,
         kind: "delete-pending",
-        key: `${ref.typeId}:${ref.recordId}`,
+        key: recordReferenceKey(ref),
       },
     });
   }
@@ -2509,7 +2508,7 @@ export class PrismaRecordRepo
         found.set(key, [...(found.get(key) ?? []), { typeId: row.typeId, recordId: row.recordId }]);
       }
     }
-    return owners.map((ref) => ({ ref, linked: found.get(`${ref.typeId}:${ref.recordId}`) ?? [] }));
+    return owners.map((ref) => ({ ref, linked: found.get(recordReferenceKey(ref)) ?? [] }));
   }
 
   async linkedStageRecordsManyCompanyWide(

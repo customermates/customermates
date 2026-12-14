@@ -24,7 +24,7 @@ import { failAuthorization, failNotFound, unwoundFailure } from "@/core/validati
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordActivitiesInputSchema, RecordActivitiesResultSchema } from "./record-activities.schema";
 import { RecordEventPayloadSchema } from "@/features/records/record-event.schema";
-import { recordKey } from "@/features/records/record-calculation.service";
+import { recordReferenceKey } from "@/features/records/record-reference-key";
 import { hydrateMessageRecordIdentities } from "../record-message-identities";
 import { toMessagingMessageDto } from "../inbox/inbox.schema";
 import { ACTIVITY_RELATED_RECORD_LIMIT } from "./activity-record-refs";
@@ -195,7 +195,7 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
           changes.links.flatMap((link) => [link.source, link.target]),
         );
         const allRefs = [
-          ...new Map([...[...references.values()].flat(), ...linkedRefs].map((ref) => [recordKey(ref), ref])).values(),
+          ...new Map([...[...references.values()].flat(), ...linkedRefs].map((ref) => [recordReferenceKey(ref), ref])).values(),
         ];
         const labels = new Map<string, ActivityRecordRefDto>();
         for (let offset = 0; offset < allRefs.length; offset += 100) {
@@ -205,7 +205,7 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
             access,
           )) {
             const type = model.types.find((type) => type.id === row.typeId);
-            labels.set(recordKey(row), {
+            labels.set(recordReferenceKey(row), {
               ref: { typeId: row.typeId, recordId: row.recordId },
               label: row.state === "value" && row.title ? row.title : (type?.label ?? ""),
               avatarUrl: row.pictureUrl,
@@ -214,11 +214,11 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
           }
         }
         for (const { changes } of recordChanges)
-          changes.related = linkChanges(changes, model, (ref) => labels.get(recordKey(ref))?.label);
+          changes.related = linkChanges(changes, model, (ref) => labels.get(recordReferenceKey(ref))?.label);
         const context = (kind: string, id: string): ActivityRecordContextDto => {
           const refs = [
             ...new Map(
-              (references.get(`${kind}:${id}`) ?? []).map((ref) => [recordKey(ref), labels.get(recordKey(ref))]),
+              (references.get(`${kind}:${id}`) ?? []).map((ref) => [recordReferenceKey(ref), labels.get(recordReferenceKey(ref))]),
             ).values(),
           ].filter((ref): ref is ActivityRecordRefDto => Boolean(ref));
           return {

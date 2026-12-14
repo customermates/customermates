@@ -1,7 +1,7 @@
 import type { RecordHistoryChanges } from "@/features/records/record-history-reader";
 import type { RecordModel, RecordRef } from "@/features/records/record-model.schema";
 
-import { recordKey } from "@/features/records/record-calculation.service";
+import { recordReferenceKey } from "@/features/records/record-reference-key";
 
 type Changes = NonNullable<RecordHistoryChanges>;
 
@@ -14,7 +14,7 @@ export function linkChanges(
   for (const link of changes.links) {
     const relation = model.relationships.find((candidate) => candidate.id === link.relationId);
     if (!relation) continue;
-    const outgoing = recordKey(link.source) === recordKey(changes.ref);
+    const outgoing = recordReferenceKey(link.source) === recordReferenceKey(changes.ref);
     const other: RecordRef = outgoing ? link.target : link.source;
     const label = outgoing ? relation.sourceLabel : relation.targetLabel;
     const group = groups.get(`${relation.id}:${outgoing}`) ?? { label, before: [], after: [] };

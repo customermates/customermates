@@ -19,17 +19,17 @@ export const ANSWERABLE_VALUE_TYPES = [
   "channels",
 ] as const;
 
-export type AnswerableValueType = (typeof ANSWERABLE_VALUE_TYPES)[number];
+type AnswerableValueType = (typeof ANSWERABLE_VALUE_TYPES)[number];
 
 export type AnswerValue = string | string[] | boolean;
 
 export type AnswerAssignment = { fieldId: string; value: RecordScalarInput };
 
-export type AnswerError = "invalid" | "email";
+type AnswerError = "invalid" | "email";
 
-export type AnswerEntryError = AnswerError | "required";
+type AnswerEntryError = AnswerError | "required";
 
-export type AnswerEntry = { fieldId: string; required: boolean };
+type AnswerEntry ={ fieldId: string; required: boolean };
 
 export type AnswerField = Pick<
   RecordField,
@@ -47,13 +47,13 @@ export type AnswerQuestion = {
   currency: string | null;
 };
 
-export type CoercedAnswer =
+type CoercedAnswer =
   | { kind: "skip" }
   | { kind: "error"; error: AnswerError }
   | { kind: "value"; value: RecordScalar; display: string }
   | { kind: "identity"; identity: RecordIdentityInput; display: string };
 
-export type CoercedAnswers = {
+type CoercedAnswers = {
   errors: Record<string, AnswerEntryError>;
   fields: AnswerAssignment[];
   identities: RecordIdentityInput[];

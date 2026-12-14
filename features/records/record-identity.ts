@@ -14,7 +14,7 @@ type IdentityKeySource = Pick<RecordIdentityInput, "value" | "messagingId"> & {
 
 const LINKEDIN_MEMBER_ID = /^AC[A-Za-z0-9_-]{20,}$/;
 
-export function isLinkedinMemberId(value: string): boolean {
+function isLinkedinMemberId(value: string): boolean {
   return LINKEDIN_MEMBER_ID.test(value);
 }
 

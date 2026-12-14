@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, formattingTagFor } from "@/i18n/locale-registry";
 
-export const DERIVED_VALUE_FRACTION_DIGITS = 2;
+const DERIVED_VALUE_FRACTION_DIGITS = 2;
 
 export function currencyFractionDigits(currency: string): number {
   try {

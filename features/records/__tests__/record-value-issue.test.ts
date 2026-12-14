@@ -6,7 +6,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { failureUnwindCause } from "@/core/validation/failure-unwind";
 import { recordValueIssue } from "../record-model-validation";
 import { recordFieldErrors, recordValuesErrorTree } from "../record-mutation-failure";
-import { normalizeRecordScalar } from "../record-write.service";
+import { normalizeRecordScalar } from "../record-value-normalization";
 
 function field(valueType: RecordField["valueType"], overrides: Partial<RecordField> = {}): RecordField {
   return {

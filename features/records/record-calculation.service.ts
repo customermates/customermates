@@ -17,12 +17,12 @@ import { evaluateCalculation, fieldPrecisionResult, valueResult } from "./calcul
 import { scalarMatchesType, validateRecordModel } from "./record-model-validation";
 import { decodeRecordValue } from "./record-storage";
 import { CalculationBatch } from "./record-calculation-batch";
+import { recordReferenceKey } from "./record-reference-key";
 
 export type { CalculationRecordRepo } from "./record-calculation-batch";
 
 export const SYNCHRONOUS_RECORD_LIMIT = 500;
 const CONCURRENT_RECORDS = 500;
-export const recordKey = (ref: RecordRef) => `${ref.typeId}:${ref.recordId}`;
 
 export function isCalculationBudgetExceeded(error: unknown): boolean {
   const cause = failureUnwindCause(error);
@@ -33,7 +33,7 @@ type PathStep = { relationId: string; direction: "outgoing" | "incoming" };
 type Source = { typeId: string; fieldId: string | null; path: PathStep[] };
 type StoredRow = Awaited<ReturnType<RecordRepo["getRecordCompanyWide"]>>;
 export type CalculationLinkChange = { relationId: string; source: RecordRef; target: RecordRef };
-export type CalculationSeeds = { links?: CalculationLinkChange[]; unchanged?: ReadonlySet<string> };
+type CalculationSeeds = { links?: CalculationLinkChange[]; unchanged?: ReadonlySet<string> };
 
 type StorePlan = {
   ref: RecordRef;
@@ -150,9 +150,9 @@ export class RecordCalculationService {
     if (validation.issues.length) throw new Error("Stored record model must satisfy calculation invariants");
     const fields = new Map(model.fields.map((field) => [field.id, field]));
     const own = new Map(
-      [...seeds, ...links.flatMap((link) => [link.source, link.target])].map((ref) => [recordKey(ref), ref]),
+      [...seeds, ...links.flatMap((link) => [link.source, link.target])].map((ref) => [recordReferenceKey(ref), ref]),
     );
-    const dirty = new Map(seeds.filter((ref) => !unchanged.has(recordKey(ref))).map((ref) => [recordKey(ref), ref]));
+    const dirty = new Map(seeds.filter((ref) => !unchanged.has(recordReferenceKey(ref))).map((ref) => [recordReferenceKey(ref), ref]));
     const changed = new Map<string, RecordRef>();
     const { context, values, row } = this.context(run.records, model, limit);
 
@@ -178,7 +178,7 @@ export class RecordCalculationService {
                 ? Promise.resolve([])
                 : context.related(ref, step.relationId, step.direction === "outgoing" ? "incoming" : "outgoing"),
             (parents) => {
-              for (const parent of parents) next.set(recordKey(parent), parent);
+              for (const parent of parents) next.set(recordReferenceKey(parent), parent);
               if (next.size > limit) exceeded = true;
               return Promise.resolve();
             },
@@ -200,7 +200,7 @@ export class RecordCalculationService {
           if (!start.length) continue;
           const frontier = await reach(start, path);
           if (!frontier) return { complete: false, changed: [] };
-          for (const target of frontier) targets.set(recordKey(target), target);
+          for (const target of frontier) targets.set(recordReferenceKey(target), target);
         }
       }
       if (new Set([...targets.keys(), ...changed.keys()]).size > limit) return { complete: false, changed: [] };
@@ -209,7 +209,7 @@ export class RecordCalculationService {
         async (ref): Promise<StorePlan | null> => {
           const stored = await row(ref);
           if (!stored) return null;
-          if (definition.behavior.kind === "snapshot" && !capture.get(recordKey(ref))?.has(fieldId)) return null;
+          if (definition.behavior.kind === "snapshot" && !capture.get(recordReferenceKey(ref))?.has(fieldId)) return null;
           const result = storedResult(definition, await evaluateCalculation(expression, ref, context));
           const previous = await context.field(ref, fieldId);
           return this.plan(
@@ -227,7 +227,7 @@ export class RecordCalculationService {
           if (!plan) return;
           await this.store(run.records, model, plan);
           if (!plan.changed) return;
-          const key = recordKey(ref);
+          const key = recordReferenceKey(ref);
           values.set(`${key}:${fieldId}`, plan.result);
           dirty.set(key, ref);
           changed.set(key, ref);
@@ -257,13 +257,13 @@ export class RecordCalculationService {
     const values = new Map<string, CalculatedValue>();
     const rows = new Map<string, StoredRow>();
     const row = async (ref: RecordRef) => {
-      const key = recordKey(ref);
+      const key = recordReferenceKey(ref);
       if (!rows.has(key)) rows.set(key, await records.getRecordCompanyWide(ref));
       return rows.get(key) ?? null;
     };
     const context: CalculationContext = {
       field: async (ref, fieldId) => {
-        const key = `${recordKey(ref)}:${fieldId}`;
+        const key = `${recordReferenceKey(ref)}:${fieldId}`;
         if (values.has(key)) return recordInvariant(values.get(key));
         const definition = fields.get(fieldId);
         if (!definition || definition.typeId !== ref.typeId) return { state: "error", code: "dependency_error" };
@@ -311,7 +311,7 @@ export class RecordCalculationService {
   ): Promise<RecordRef[]> {
     const dependencies = new Map<string, RecordRef>();
     const add = (source: RecordRef) => {
-      dependencies.set(recordKey(source), source);
+      dependencies.set(recordReferenceKey(source), source);
       if (dependencies.size > limit) throw unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict");
     };
     const visit = async (node: CalculationExpression, current: RecordRef): Promise<void> => {
@@ -355,7 +355,7 @@ export class RecordCalculationService {
       records.getValueDependencies(ref, fieldId),
       this.trace(records, model, ref, field.behavior.expression, limit),
     ]);
-    const keys = (refs: RecordRef[]) => refs.map(recordKey).sort();
+    const keys = (refs: RecordRef[]) => refs.map(recordReferenceKey).sort();
     const dependenciesChanged = JSON.stringify(keys(previousSources)) !== JSON.stringify(keys(sources));
     const valueChanged = JSON.stringify(previous) !== JSON.stringify(result);
     return {
@@ -396,7 +396,7 @@ export class RecordCalculationService {
     if (!definition || definition.behavior.kind === "input" || definition.archived) return null;
     const rows = new Map<string, Promise<StoredRow>>();
     const read = (source: RecordRef) => {
-      const key = recordKey(source);
+      const key = recordReferenceKey(source);
       if (!rows.has(key)) rows.set(key, records.getRecordCompanyWide(source));
       return recordInvariant(rows.get(key));
     };
