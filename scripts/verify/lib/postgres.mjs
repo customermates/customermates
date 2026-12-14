@@ -143,16 +143,6 @@ export async function dropDatabase(cluster, database) {
   await psql(cluster, `DROP DATABASE IF EXISTS "${database}" WITH (FORCE);`);
 }
 
-export async function listDatabases(cluster, prefix) {
-  const output = await psql(cluster, `SELECT datname FROM pg_database WHERE datname LIKE '${prefix.replace(/[^a-z0-9_]/g, "")}%' ORDER BY 1;`);
-  return output.split("\n").filter(Boolean);
-}
-
 export async function serverVersion(cluster) {
   return psql(cluster, "SHOW server_version;");
-}
-
-export async function removeCluster(major) {
-  const name = containerName(major);
-  if ((await containerState(name)) !== null) await capture("docker", ["rm", "-f", "-v", name]);
 }

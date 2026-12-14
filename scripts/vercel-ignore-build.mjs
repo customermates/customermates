@@ -8,15 +8,12 @@
 import { pathToFileURL } from "node:url";
 
 export const PREVIEW_LABEL = "preview";
-export const PREVIEW_BRANCH_PREFIXES = [];
 
 export function decideWithoutLabels(env) {
   if (env.VERCEL_ENV !== "preview") return { build: true, reason: `${env.VERCEL_ENV || "unknown"} deployment` };
   if (env.VERCEL_TARGET_ENV === "demo") return { build: true, reason: "Demo environment" };
   const branch = env.VERCEL_GIT_COMMIT_REF ?? "";
   if (branch === "main") return { build: true, reason: "main branch" };
-  if (PREVIEW_BRANCH_PREFIXES.some((prefix) => branch.startsWith(prefix)))
-    return { build: true, reason: `preview branch ${branch}` };
   if (!branch || env.VERCEL_GIT_PROVIDER !== "github" || !env.VERCEL_GIT_REPO_OWNER || !env.VERCEL_GIT_REPO_SLUG)
     return { build: false, reason: "preview without a GitHub branch" };
   return null;
