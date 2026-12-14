@@ -7,7 +7,6 @@ import type { AutomationRulePreview, PreviewAutomationRuleData } from "./automat
 
 import { Resource } from "@/generated/prisma";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import { roleReadScope } from "@/core/base/permission.service";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
@@ -16,6 +15,7 @@ import { fail, failNotFound } from "@/core/validation/interactor-failure-server"
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { evaluateConditions } from "./automation-conditions";
+import { canSeeRule } from "./automation-rule-visibility";
 import { dateReachedCandidateWindow } from "./automation-date";
 import { automationConditionIssues, automationModelIssues } from "./automation-model-validation";
 import { dueDateOccurrences } from "./automation-occurrence";
@@ -50,9 +50,7 @@ export class PreviewAutomationRuleInteractor extends AuthenticatedInteractor<
   @ValidateOutput(AutomationRulePreviewSchema)
   async invoke(data: PreviewAutomationRuleData): Validated<AutomationRulePreview> {
     const found = data.id ? await this.repo.findRule(data.id) : null;
-    const visible =
-      found && (roleReadScope(this.user.role, Resource.routines) === "all" || found.ownerUserId === this.user.id);
-    const stored = visible ? found : null;
+    const stored = found && canSeeRule(this.user, found) ? found : null;
     if (data.id && !stored) return failNotFound(CustomErrorCode.automationRuleNotFound, ["id"]);
     const trigger = AutomationTriggerSchema.safeParse(data.rule?.trigger ?? stored?.trigger);
     if (!trigger.success) return fail(CustomErrorCode.automationRuleInvalid, ["trigger"]);

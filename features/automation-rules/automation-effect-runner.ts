@@ -14,8 +14,10 @@ import type {
 import type { AutomationRuleRepo } from "./automation-rule.repo";
 import type { AutomationEffect, AutomationEffectOutcome, AutomationTrigger } from "./automation-rule.schema";
 
+import * as ErrorReporter from "@/core/observability/server";
+
 import { DomainEvent } from "@/features/event/domain-events";
-import { localDay, shiftDay } from "./automation-date";
+import { DAY_MS, localDay, shiftDay } from "./automation-date";
 import { untrustedText } from "@/features/mcp-tools/untrusted-record-content";
 import { automationTimeZone } from "./automation-rule.schema";
 import { renderAutomationAgentPrompt, renderAutomationTemplate } from "./automation-template";
@@ -39,8 +41,6 @@ export type AutomationEffectProgress = {
 };
 
 const NO_PROGRESS: AutomationEffectProgress = { done: [], save: () => Promise.resolve() };
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 function settledOutcomes(
   effects: readonly AutomationEffect[],
@@ -104,7 +104,17 @@ export class AutomationEffectRunner {
       }
       const settled = [...outcomes];
       const outcome = await this.apply(effect, index, context, (claimed) => progress.save([...settled, claimed])).catch(
-        (): AutomationEffectOutcome => ({ kind: effect.kind, status: "failed", detail: "unexpectedError" }),
+        (error: unknown): AutomationEffectOutcome => {
+          ErrorReporter.captureException(error, {
+            tags: {
+              kind: "automation-rule-effect",
+              companyId: context.companyId,
+              ruleId: context.rule.id,
+              runId: context.runId,
+            },
+          });
+          return { kind: effect.kind, status: "failed", detail: "unexpectedError" };
+        },
       );
       outcomes.push(outcome);
       if (outcome.status === "failed") failure = outcome.detail ?? "failed";

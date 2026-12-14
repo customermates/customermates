@@ -5,7 +5,6 @@ import type { AutomationRuleRunPage, GetAutomationRuleRunsData } from "./automat
 
 import { Resource } from "@/generated/prisma";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import { roleReadScope } from "@/core/base/permission.service";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
@@ -15,6 +14,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { decodeAutomationRunCursor, encodeAutomationRunCursor } from "./automation-run-cursor";
 import { toAutomationRuleRunDto } from "./automation-rule-dto";
+import { canSeeRule } from "./automation-rule-visibility";
 import {
   AUTOMATION_RUN_PAGE_SIZE,
   AutomationRuleRunPageSchema,
@@ -38,9 +38,7 @@ export class GetAutomationRuleRunsInteractor extends AuthenticatedInteractor<
   @ValidateOutput(AutomationRuleRunPageSchema)
   async invoke(data: GetAutomationRuleRunsData): Validated<AutomationRuleRunPage> {
     const rule = await this.repo.findRule(data.id);
-    const visible =
-      rule && (roleReadScope(this.user.role, Resource.routines) === "all" || rule.ownerUserId === this.user.id);
-    if (!rule || !visible) return failNotFound(CustomErrorCode.automationRuleNotFound, ["id"]);
+    if (!rule || !canSeeRule(this.user, rule)) return failNotFound(CustomErrorCode.automationRuleNotFound, ["id"]);
     const decoded = decodeAutomationRunCursor(data.cursor);
     if (!decoded.valid) return fail(CustomErrorCode.automationRuleRunCursorInvalid, ["cursor"]);
     const rows = await this.repo.findRuns({

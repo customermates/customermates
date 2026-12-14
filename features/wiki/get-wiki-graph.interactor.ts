@@ -13,29 +13,11 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { isBusyDatabaseError } from "@/core/errors/prisma-client-error";
-import * as ErrorReporter from "@/core/observability/server";
-import { env } from "@/env";
 
 import { WIKI_GRAPH_MAX_NODES, layoutWikiGraph, wikiLinksHash } from "./wiki-graph-layout";
 import { wikiGraphRecordTypes } from "./wiki-graph-records";
 import { GetWikiGraphSchema, WikiGraphSchema } from "./wiki-graph.schema";
-
-export const WIKI_LINK_SYNC_BATCH_PAGES = 100;
-export const WIKI_LINK_SYNC_MAX_BATCHES = 5;
-
-export async function syncWikiLinksBestEffort(repo: WikiGraphRepo, batches: number): Promise<boolean> {
-  let remaining = true;
-  try {
-    for (let batch = 0; batch < batches && remaining; batch += 1) {
-      const result = await repo.syncStaleLinks({ baseUrl: env.BASE_URL, limit: WIKI_LINK_SYNC_BATCH_PAGES });
-      remaining = result.remaining;
-      if (result.busy) break;
-    }
-  } catch (error) {
-    ErrorReporter.captureException(error, { tags: { kind: "wiki-link-sync" } });
-  }
-  return remaining;
-}
+import { syncWikiLinksBestEffort, WIKI_LINK_SYNC_MAX_BATCHES } from "./wiki-link-sync";
 
 @AllowInDemoMode
 @TenantInteractor({ resource: Resource.wiki, read: "all" })

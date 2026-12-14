@@ -4,11 +4,20 @@ import { APP_LOCALES, LOCALE_REGISTRY } from "@/i18n/locale-registry";
 
 import {
   detectedWikiLanguage,
-  dominantWikiLanguage,
+  dominantWikiLanguageFromCounts,
   wikiLanguageConflicts,
   wikiLanguageMatches,
   wikiSourceLanguageMatches,
 } from "../wiki-language";
+
+function dominantWikiLanguage(pages: string[]) {
+  const counts = new Map<string, number>();
+  for (const page of pages) {
+    const language = detectedWikiLanguage(page);
+    if (language) counts.set(language, (counts.get(language) ?? 0) + 1);
+  }
+  return dominantWikiLanguageFromCounts(counts);
+}
 
 const samples = {
   en: "Customers can contact our support team whenever they have questions about their subscription. We explain the available options and provide clear information about the next steps. The customer can request a refund within thirty days after purchasing the annual subscription.",

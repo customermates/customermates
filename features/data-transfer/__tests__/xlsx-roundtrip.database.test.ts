@@ -49,6 +49,7 @@ const { ImportRecordsInteractor } = await import("@/features/data-transfer/impor
 const { ExportRecordWorkbookInteractor } = await import(
   "@/features/data-transfer/export/export-record-workbook.interactor"
 );
+const { requestRecordWorkbookLabels } = await import("@/features/data-transfer/export/record-workbook-labels");
 const { EventService } = await import("@/features/event/event.service");
 const { PrismaEventLogRepo } = await import("@/features/event/prisma-event-log.repository");
 const { createCrmPreset, presetId } = await import("@/features/records/crm-preset");
@@ -216,6 +217,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
         repo,
         policy,
         new EventService([], new PrismaEventLogRepo({ dispatch: () => Promise.resolve() })),
+        requestRecordWorkbookLabels,
       ).invoke({
         typeId: deal,
         filters: [],

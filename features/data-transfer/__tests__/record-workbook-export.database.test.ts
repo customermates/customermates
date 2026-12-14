@@ -38,6 +38,7 @@ const { ExportRecordWorkbookInteractor } = await import(
   "@/features/data-transfer/export/export-record-workbook.interactor"
 );
 const { ExportRecordsInteractor } = await import("@/features/data-transfer/export/export-records.interactor");
+const { requestRecordWorkbookLabels } = await import("@/features/data-transfer/export/record-workbook-labels");
 const { EventService } = await import("@/features/event/event.service");
 const { PrismaEventLogRepo } = await import("@/features/event/prisma-event-log.repository");
 
@@ -86,7 +87,7 @@ async function workspace() {
     new RecordTrashService(repo, new RecordCalculationService(repo)),
   );
   const events = new EventService([], new PrismaEventLogRepo({ dispatch: () => Promise.resolve() }));
-  const exporter = new ExportRecordWorkbookInteractor(repo, policy, events);
+  const exporter = new ExportRecordWorkbookInteractor(repo, policy, events, requestRecordWorkbookLabels);
   const jsonExporter = new ExportRecordsInteractor(repo, policy, events);
   await runWithTenant(admin, () =>
     runInTransaction(() => repo.saveModel(createCrmPreset(seed.company.id), admin.id), { timeout: 30000 }),
