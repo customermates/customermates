@@ -58467,7 +58467,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation, or an administrator when the operation saves profile pictures from a connected provider.",
         "requestBody": {
           "required": true,
           "content": {

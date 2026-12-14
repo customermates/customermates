@@ -623,7 +623,11 @@ export const recordApiPaths = {
       "Resume an interrupted operation",
       RecordOperationInputSchema,
       z.object({ resumed: z.boolean() }),
-      { tag: "operations", requires: "the user who started the operation." },
+      {
+        tag: "operations",
+        requires:
+          "the user who started the operation, or an administrator when the operation saves profile pictures from a connected provider.",
+      },
     ),
   },
 };
