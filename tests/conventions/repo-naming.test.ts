@@ -10,10 +10,6 @@ const BYPASS_DECORATOR = "BypassTenantGuard";
 const SCOPE_SUFFIX = /Unscoped|CompanyWide/;
 const OR_THROW_NAME = /OrThrow(Unscoped|CompanyWide)?$/;
 const NOT_FOUND_MESSAGE = /not found/i;
-const OR_THROW_ALLOWLIST = new Set([
-  "features/user/prisma-user.repository.ts#updateDetails",
-  "features/user/prisma-user.repository.ts#registerExistingCompany",
-]);
 
 type RepoMethod = {
   file: string;
@@ -128,16 +124,10 @@ describe("repository naming conventions", () => {
   );
 
   it(
-    "every public method with an OrThrow body is named *OrThrow (allowlisted invariant reads excepted)",
+    "every public method with an OrThrow body is named *OrThrow",
     () => {
       const violations = methods
-        .filter(
-          (method) =>
-            method.hasOrThrowBody &&
-            !method.isPrivate &&
-            !OR_THROW_NAME.test(method.name) &&
-            !OR_THROW_ALLOWLIST.has(`${method.file}#${method.name}`),
-        )
+        .filter((method) => method.hasOrThrowBody && !method.isPrivate && !OR_THROW_NAME.test(method.name))
         .map(
           (method) =>
             `${method.file}:${method.line} ${method.name} throws on missing rows but is not named *OrThrow`,
@@ -160,12 +150,5 @@ describe("repository naming conventions", () => {
     expect(methods.length).toBeGreaterThan(100);
     expect(methods.some((method) => method.hasBypassDecorator)).toBe(true);
     expect(methods.some((method) => OR_THROW_NAME.test(method.name))).toBe(true);
-  });
-
-  it("keeps the OrThrow allowlist free of stale entries", () => {
-    const known = new Set(methods.map((method) => `${method.file}#${method.name}`));
-    const stale = [...OR_THROW_ALLOWLIST].filter((entry) => !known.has(entry));
-
-    expect(stale, stale.join("\n")).toEqual([]);
   });
 });

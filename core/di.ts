@@ -40,7 +40,7 @@ import { ResolveRecordIdentitiesInteractor } from "@/features/records/resolve-re
 import { StartChatRecordChannelRepo } from "@/features/records/start-chat-record-channel.repository";
 import { SweepRecordDeliveriesInteractor } from "@/features/records/sweep-record-deliveries.interactor";
 import { WebhookAdmission } from "@/features/webhook/webhook-admission";
-import { WebhookTransport } from "@/features/webhook/webhook-transport.service";
+import { WebhookTransportService } from "@/features/webhook/webhook-transport.service";
 import { GetRecordWidgetInteractor } from "@/features/widget/get-record-widget.interactor";
 import { UpsertRecordActivityWidgetInteractor } from "@/features/widget/record-activity-widget.interactor";
 import { RecordActivityWidgetReader } from "@/features/widget/record-activity-widget-reader";
@@ -1088,7 +1088,7 @@ export const getRecordRecipientReader = () =>
 export const getRecordRecipientRepo = () => new PrismaRecordRecipientRepo(getUserRepo());
 export const getWebhookAdmissionRepo = () => new PrismaWebhookAdmissionRepo();
 export const getThreadRecordsRepo = () => new PrismaThreadRecordsRepo();
-export const getWebhookTransport = () => new WebhookTransport();
+export const getWebhookTransport = () => new WebhookTransportService();
 export const getRecordEventSubscriptionRepo = (companyId?: string) =>
   new PrismaRecordEventSubscriptionRepo(getRecordRepo(), getRecordAccessPolicy(), getUserRepo(), companyId);
 export const getRoutineAdmission = () =>

@@ -343,7 +343,7 @@ export class PrismaUserRepo
   }
 
   @Transaction
-  async updateDetails(args: RepoArgs<UpdateUserDetailsRepo, "updateDetails">) {
+  async updateDetailsOrThrow(args: RepoArgs<UpdateUserDetailsRepo, "updateDetailsOrThrow">) {
     const { id: userId, companyId } = this.user;
 
     await this.prisma.user.updateMany({
@@ -532,7 +532,7 @@ export class PrismaUserRepo
   }
 
   @Transaction
-  async registerExistingCompany(args: RepoArgs<RegisterUserRepo, "registerExistingCompany">) {
+  async registerExistingCompanyOrThrow(args: RepoArgs<RegisterUserRepo, "registerExistingCompanyOrThrow">) {
     const existing = await this.prisma.user.findFirst({
       where: { email: args.email, companyId: args.companyId },
       select: { id: true, leftAt: true },

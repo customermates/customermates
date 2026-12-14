@@ -58,7 +58,7 @@ vi.mock("node:https", async (importOriginal) => {
   return { ...actual, request, default: { ...actual, request } };
 });
 
-import { WebhookTransport } from "../webhook-transport.service";
+import { WebhookTransportService } from "../webhook-transport.service";
 
 type Received = { url: string | undefined; host: string | undefined; userAgent?: string };
 
@@ -71,7 +71,7 @@ let received: Received[] = [];
 let slowClosed = false;
 
 function deliver(url: string) {
-  return new WebhookTransport().post({
+  return new WebhookTransportService().post({
     deliveryId: DELIVERY_ID,
     url,
     secret: null,

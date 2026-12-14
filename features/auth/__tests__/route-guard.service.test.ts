@@ -1,7 +1,7 @@
 import type { ActiveWorkspaceService } from "@/features/workspace/active-workspace.service";
 import type { TenantUser } from "@/features/user/user.schema";
 import type { AuthService } from "../auth.service";
-import type { FindUserRepo } from "../../user/user.service";
+import type { FindUserRepo } from "../../user/find-user.repo";
 import type { RouteGuardCompanyRepo } from "../route-guard-company.repo";
 import type { AccessOptions } from "../route-guard.service";
 import type { GetLegalStatusInteractor } from "@/features/legal/get-legal-status.interactor";

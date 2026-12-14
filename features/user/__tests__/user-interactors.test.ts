@@ -73,7 +73,7 @@ describe("RegisterUserInteractor", () => {
       countWorkspacesCreatedSinceUnscoped: vi.fn().mockResolvedValue(0),
       recordAccountLegalVersionsUnscoped: vi.fn().mockResolvedValue(undefined),
       hasLeftMembershipUnscoped: vi.fn().mockResolvedValue(false),
-      registerExistingCompany: vi.fn().mockResolvedValue(mockTenantUser),
+      registerExistingCompanyOrThrow: vi.fn().mockResolvedValue(mockTenantUser),
       takeSignupAttributionUnscoped: vi.fn().mockResolvedValue({ lastPage: null, campaign: null }),
     };
     mockEventService = {
@@ -210,12 +210,12 @@ describe("RegisterUserInteractor", () => {
     vi.clearAllMocks();
     mockRepo.findAuthUserCompanyIdForUpdateUnscoped.mockResolvedValue("existing-company-id");
     mockRepo.findAuthUserCompanyIdUnscoped.mockResolvedValue("existing-company-id");
-    mockRepo.registerExistingCompany.mockResolvedValue(mockTenantUser);
+    mockRepo.registerExistingCompanyOrThrow.mockResolvedValue(mockTenantUser);
     mockEventService.publish.mockResolvedValue(undefined);
     mockAuthService.sendNewUserNotificationEmail.mockResolvedValue(undefined);
     await createInteractor().invoke(data, { adAttribution, target: { type: "existingAuthUserCompanyBinding" } });
 
-    const existingCompanyArgs = mockRepo.registerExistingCompany.mock.calls[0]?.[0];
+    const existingCompanyArgs = mockRepo.registerExistingCompanyOrThrow.mock.calls[0]?.[0];
     expect(existingCompanyArgs).toEqual({ ...data, companyId: "existing-company-id" });
     expect(Object.hasOwn(existingCompanyArgs, "adAttribution")).toBe(false);
   });
@@ -291,7 +291,7 @@ describe("RegisterUserInteractor", () => {
         payload: expect.objectContaining({ isNewCompany: false }),
       }),
     );
-    expect(mockRepo.registerExistingCompany).toHaveBeenCalledWith(
+    expect(mockRepo.registerExistingCompanyOrThrow).toHaveBeenCalledWith(
       expect.objectContaining({
         companyId: "existing-company-id",
         agreeToTerms: false,
@@ -317,7 +317,7 @@ describe("RegisterUserInteractor", () => {
     );
 
     expect("ok" in result && result.ok).toBe(false);
-    expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(mockEventService.publish).not.toHaveBeenCalled();
   });
 
@@ -338,7 +338,7 @@ describe("RegisterUserInteractor", () => {
       { target: { type: "existingAuthUserCompanyBinding" } },
     );
 
-    expect(mockRepo.registerExistingCompany).toHaveBeenCalledWith(
+    expect(mockRepo.registerExistingCompanyOrThrow).toHaveBeenCalledWith(
       expect.objectContaining({
         companyId: "existing-company-id",
         agreeToTerms: true,
@@ -490,7 +490,7 @@ describe("RegisterUserInteractor", () => {
   it("returns the pending destination for an invited user", async () => {
     mockRepo.findAuthUserCompanyIdForUpdateUnscoped.mockResolvedValue("existing-company-id");
     mockRepo.findAuthUserCompanyIdUnscoped.mockResolvedValue("existing-company-id");
-    mockRepo.registerExistingCompany.mockResolvedValue({
+    mockRepo.registerExistingCompanyOrThrow.mockResolvedValue({
       ...mockTenantUser,
       status: "pendingAuthorization",
     });
@@ -523,7 +523,7 @@ describe("RegisterUserInteractor", () => {
       ),
     ).resolves.toEqual({ redirect: "/onboarding" });
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
-    expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(mockEventService.publish).not.toHaveBeenCalled();
     expect(mockAuthService.sendNewUserNotificationEmail).not.toHaveBeenCalled();
   });
@@ -544,7 +544,7 @@ describe("RegisterUserInteractor", () => {
       ),
     ).resolves.toEqual({ redirect: "/auth/signup" });
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
-    expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(mockEventService.publish).not.toHaveBeenCalled();
     expect(mockAuthService.sendNewUserNotificationEmail).not.toHaveBeenCalled();
   });
@@ -569,14 +569,14 @@ describe("RegisterUserInteractor", () => {
       ),
     ).resolves.toEqual({ redirect });
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
-    expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(mockRepo.bindAuthUserToCompanyOrThrowUnscoped).not.toHaveBeenCalled();
     expect(mockEventService.publish).not.toHaveBeenCalled();
   });
 
   it("gives the current invitation precedence over an older live identity binding", async () => {
     mockRepo.findAuthUserCompanyIdForUpdateUnscoped.mockResolvedValue("older-company-id");
-    mockRepo.registerExistingCompany.mockResolvedValue({
+    mockRepo.registerExistingCompanyOrThrow.mockResolvedValue({
       ...mockTenantUser,
       status: "pendingAuthorization",
     });
@@ -592,7 +592,7 @@ describe("RegisterUserInteractor", () => {
       { target: { type: "invitation", companyId: "current-invited-company-id" } },
     );
 
-    expect(mockRepo.registerExistingCompany).toHaveBeenCalledWith(
+    expect(mockRepo.registerExistingCompanyOrThrow).toHaveBeenCalledWith(
       expect.objectContaining({ companyId: "current-invited-company-id" }),
     );
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
@@ -618,7 +618,7 @@ describe("RegisterUserInteractor", () => {
       ),
     ).resolves.toEqual({ redirect: "/auth/error?type=invalidInviteLink" });
     expect(mockRepo.findAuthUserCompanyIdForUpdateUnscoped).not.toHaveBeenCalled();
-    expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(mockRepo.bindAuthUserToCompanyOrThrowUnscoped).not.toHaveBeenCalled();
   });
 
@@ -646,7 +646,7 @@ describe("RegisterUserInteractor", () => {
     ).resolves.toEqual({ redirect: "/auth/signin" });
     expect(mockRepo.findAuthUserCompanyIdForUpdateUnscoped).not.toHaveBeenCalled();
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
-    expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(mockEventService.publish).not.toHaveBeenCalled();
     expect(mockAuthService.sendNewUserNotificationEmail).not.toHaveBeenCalled();
   });
@@ -682,7 +682,7 @@ describe("RegisterUserInteractor", () => {
       ).resolves.toEqual({ redirect: accountStateRedirect(state) ?? "/" });
       expect(mockRepo.findAuthUserCompanyIdForUpdateUnscoped).not.toHaveBeenCalled();
       expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
-      expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+      expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
       expect(mockEventService.publish).not.toHaveBeenCalled();
       expect(mockAuthService.sendNewUserNotificationEmail).not.toHaveBeenCalled();
     },
@@ -965,7 +965,7 @@ describe("RegisterUserInteractor", () => {
     );
 
     expect(mockRepo.countCreatedWorkspacesUnscoped).not.toHaveBeenCalled();
-    expect(mockRepo.registerExistingCompany).toHaveBeenCalledOnce();
+    expect(mockRepo.registerExistingCompanyOrThrow).toHaveBeenCalledOnce();
   });
 
   it("keeps a blank workspace name unnamed", async () => {
@@ -1016,7 +1016,7 @@ describe("RegisterUserInteractor", () => {
       { target: { type: "invitation", companyId: "invited-company-id" } },
     );
 
-    expect(mockRepo.registerExistingCompany.mock.calls[0]?.[0]).not.toHaveProperty("workspaceName");
+    expect(mockRepo.registerExistingCompanyOrThrow.mock.calls[0]?.[0]).not.toHaveProperty("workspaceName");
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
   });
 
@@ -1038,7 +1038,7 @@ describe("RegisterUserInteractor", () => {
       ),
     ).resolves.toEqual({ redirect: "/onboarding" });
     expect(mockRepo.hasLeftMembershipUnscoped).toHaveBeenCalledWith("jane@example.com", "left-company-id");
-    expect(mockRepo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(mockRepo.bindAuthUserToCompanyOrThrowUnscoped).not.toHaveBeenCalled();
   });
 });
@@ -1065,7 +1065,7 @@ describe("UpdateUserDetailsInteractor", () => {
     vi.clearAllMocks();
 
     mockRepo = {
-      updateDetails: vi.fn().mockResolvedValue(profileResult),
+      updateDetailsOrThrow: vi.fn().mockResolvedValue(profileResult),
       applyPersonalProfileToOtherMembershipsUnscoped: vi.fn().mockResolvedValue([]),
     };
     mockEventService = {
@@ -1086,7 +1086,7 @@ describe("UpdateUserDetailsInteractor", () => {
     const saved = await createInteractor().invoke({ firstName: "Janet", avatarUrl: "https://example.com/a.png" });
 
     expect(saved.ok).toBe(true);
-    expect(mockRepo.updateDetails).toHaveBeenCalledOnce();
+    expect(mockRepo.updateDetailsOrThrow).toHaveBeenCalledOnce();
     expect(mockRepo.applyPersonalProfileToOtherMembershipsUnscoped).not.toHaveBeenCalled();
   });
 
@@ -1106,7 +1106,7 @@ describe("UpdateUserDetailsInteractor", () => {
   });
 
   it("applies exactly the submitted personal fields to the login's other memberships", async () => {
-    mockRepo.updateDetails.mockResolvedValue({ ...profileResult, theme: "dark", displayLanguage: "de" });
+    mockRepo.updateDetailsOrThrow.mockResolvedValue({ ...profileResult, theme: "dark", displayLanguage: "de" });
 
     await createInteractor().invoke({ theme: "dark", displayLanguage: "de" } as never);
 
@@ -1118,7 +1118,7 @@ describe("UpdateUserDetailsInteractor", () => {
   });
 
   it("propagates the stored values of every profile field, including a cleared avatar", async () => {
-    mockRepo.updateDetails.mockResolvedValue({ ...profileResult, formattingLocale: "fr", theme: "light" });
+    mockRepo.updateDetailsOrThrow.mockResolvedValue({ ...profileResult, formattingLocale: "fr", theme: "light" });
 
     await createInteractor().invoke({ ...detailsData, formattingLocale: "fr", theme: "light" } as never);
 
@@ -1146,7 +1146,7 @@ describe("UpdateUserDetailsInteractor", () => {
   });
 
   it("records nothing in other workspaces when only preferences change", async () => {
-    mockRepo.updateDetails.mockResolvedValue({ ...profileResult, firstName: "Test", lastName: "User" });
+    mockRepo.updateDetailsOrThrow.mockResolvedValue({ ...profileResult, firstName: "Test", lastName: "User" });
     mockRepo.applyPersonalProfileToOtherMembershipsUnscoped.mockResolvedValue([
       { id: "membership-2", companyId: "company-2", firstName: "Someone", lastName: "Else" },
     ]);
@@ -1175,11 +1175,11 @@ describe("UpdateUserDetailsInteractor", () => {
     );
   });
 
-  it("calls repo.updateDetails", async () => {
+  it("calls repo.updateDetailsOrThrow", async () => {
     const interactor = createInteractor();
     await interactor.invoke(detailsData);
 
-    expect(mockRepo.updateDetails).toHaveBeenCalledTimes(1);
+    expect(mockRepo.updateDetailsOrThrow).toHaveBeenCalledTimes(1);
   });
 
   it("accepts a partial update and publishes the resulting profile", async () => {
@@ -1187,7 +1187,7 @@ describe("UpdateUserDetailsInteractor", () => {
     const result: any = await interactor.invoke({ theme: "dark" } as never);
 
     expect(result.ok).toBe(true);
-    expect(mockRepo.updateDetails).toHaveBeenCalledWith({ theme: "dark" });
+    expect(mockRepo.updateDetailsOrThrow).toHaveBeenCalledWith({ theme: "dark" });
     expect(mockEventService.publish).toHaveBeenCalledWith(
       DomainEvent.USER_UPDATED,
       expect.objectContaining({
@@ -1197,7 +1197,7 @@ describe("UpdateUserDetailsInteractor", () => {
   });
 
   it("publishes nothing when the saved profile keeps its name", async () => {
-    mockRepo.updateDetails.mockResolvedValue({ ...profileResult, firstName: "Test", lastName: "User" });
+    mockRepo.updateDetailsOrThrow.mockResolvedValue({ ...profileResult, firstName: "Test", lastName: "User" });
     const result: any = await createInteractor().invoke({ theme: "dark" } as never);
 
     expect(result.ok).toBe(true);
@@ -1213,7 +1213,7 @@ describe("UpdateUserDetailsInteractor", () => {
   });
 
   it("normalizes retired stored locale values while saving unrelated profile fields", async () => {
-    mockRepo.updateDetails.mockResolvedValue({
+    mockRepo.updateDetailsOrThrow.mockResolvedValue({
       ...profileResult,
       displayLanguage: "retired",
       formattingLocale: "retired",

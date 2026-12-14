@@ -214,7 +214,7 @@ export class RegisterUserInteractor {
     const signupLastPage = attribution.lastPage;
     const signupCampaign = decodeSignupCampaign(attribution.campaign);
     const tenantUser = companyId
-      ? await this.repo.registerExistingCompany({
+      ? await this.repo.registerExistingCompanyOrThrow({
           ...registrationData,
           companyId,
         })

@@ -310,7 +310,7 @@ describeDatabase("leaving a workspace in which the membership is inactive", { ti
     await runWithoutTenant(() =>
       runInTransaction(
         () =>
-          users.registerExistingCompany({
+          users.registerExistingCompanyOrThrow({
             email: fixture.email,
             firstName: "Ben",
             lastName: "Leaver",

@@ -1,5 +1,5 @@
 import type { AuthService } from "./auth.service";
-import type { FindUserRepo } from "../user/user.service";
+import type { FindUserRepo } from "../user/find-user.repo";
 import type { Redirect } from "./auth-outcome";
 import type { TenantUser } from "@/features/user/user.schema";
 import type { GetLegalStatusInteractor, LegalUpdateStatus } from "@/features/legal/get-legal-status.interactor";

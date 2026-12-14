@@ -1,4 +1,4 @@
-import type { GetWebhookDeliveryByIdRepo } from "./get-webhook-delivery-by-id.repo";
+import type { ResendWebhookDeliveryRepo } from "./resend-webhook-delivery.repo";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { ValidateWebhookDeliveryIdsInteractor } from "@/core/validation/validators/validate-webhook-delivery-ids.interactor";
@@ -21,7 +21,7 @@ export type ResendWebhookDeliveryData = z.infer<typeof ResendWebhookDeliverySche
 @TenantInteractor({ resource: Resource.api, manage: "create" })
 export class ResendWebhookDeliveryInteractor extends AuthenticatedInteractor<ResendWebhookDeliveryData, string> {
   constructor(
-    private deliveryRepo: GetWebhookDeliveryByIdRepo,
+    private deliveryRepo: ResendWebhookDeliveryRepo,
     private backgroundTaskService: BackgroundTaskService,
     private validator: ValidateWebhookDeliveryIdsInteractor,
   ) {

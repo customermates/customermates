@@ -1,6 +1,6 @@
 import type { RegistrationAdAttribution } from "@/features/acquisition/ad-attribution.schema";
 import type { RegistrationSignupSource } from "@/features/acquisition/signup-source";
-import type { TenantUser } from "@/features/user/user.service";
+import type { TenantUser } from "@/features/user/user.schema";
 import type { RegisterUserCompanyRepo, WorkspaceSetup } from "./register-user-company.repo";
 import type { RegisterUserData } from "./register-user.interactor";
 import type { OwnerPreferences, RegisterUserRepo } from "./register-user.repo";

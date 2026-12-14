@@ -1228,7 +1228,7 @@ describeDatabase("registration against a real database", () => {
     );
     companyIds.push(admin.companyId);
     const member = await runWithoutTenant(() =>
-      repo.registerExistingCompany({
+      repo.registerExistingCompanyOrThrow({
         email: `legal-member-${suffix}@example.com`,
         firstName: "Legal",
         lastName: "Member",

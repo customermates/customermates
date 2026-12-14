@@ -47,7 +47,6 @@ export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
   "page-state-contract.test.ts": registries("PAGE_VIEW_SWITCH_EXCEPTIONS"),
   "prisma-tenant-fk.test.ts": registries("TENANT_FK_ALLOWLIST", "TENANT_KEY_EXCEPTIONS"),
   "radix-id-references.test.ts": registries("PANELLESS_SEGMENT_ALLOWLIST"),
-  "repo-naming.test.ts": registries("OR_THROW_ALLOWLIST"),
   "rest-openapi-coverage.test.ts": registries("SPEC_EXEMPT_PATHS"),
   "runtime-console.test.ts": registries("ALLOWED_CALLS"),
   "tenant-write-scoping.test.ts": registries("GUARD_EXEMPT_MODELS"),

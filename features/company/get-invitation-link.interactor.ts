@@ -20,7 +20,7 @@ export class GetInvitationLinkInteractor extends AuthenticatedInteractor<Invitat
 
   @Validate(InvitationLinkRequestSchema)
   @ValidateOutput(InvitationLinkSchema)
-  async invoke(_input: InvitationLinkRequest): Validated<InvitationLink> {
+  async invoke(): Validated<InvitationLink> {
     const token = await this.getOrCreateInviteToken.invoke();
     return {
       ok: true as const,

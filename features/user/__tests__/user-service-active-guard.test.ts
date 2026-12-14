@@ -19,7 +19,7 @@ const NO_API_ROLE: TestRole = { isSystemRole: false, permissions: [] };
 const OVERDUE = { emailVerified: false, createdAt: new Date(Date.now() - 25 * 60 * 60 * 1000) };
 
 const plans = { canUseIntegrations: vi.fn() };
-const workspaces = { requireMembership: vi.fn() };
+const workspaces = { resolveMembership: vi.fn() };
 const touchLastActiveUnscoped = vi.fn();
 const getCredentialVia = vi.fn();
 
@@ -67,7 +67,7 @@ function serviceFor(
   plans.canUseIntegrations.mockResolvedValue(options.planUsable ?? true);
   getCredentialVia.mockResolvedValue(options.via ?? null);
 
-  workspaces.requireMembership.mockResolvedValue(user);
+  workspaces.resolveMembership.mockResolvedValue(user);
 
   return new UserService(authService, repo, workspaces as never, plans);
 }
@@ -190,7 +190,7 @@ describe("UserService.getActiveUserOrThrow", () => {
     expect(error).toBeInstanceOf(ForbiddenError);
     expect(appErrorDetails(error)?.statusCode).toBe(403);
     expect(isExpectedError(error)).toBe(true);
-    expect(workspaces.requireMembership).not.toHaveBeenCalled();
+    expect(workspaces.resolveMembership).not.toHaveBeenCalled();
   });
 
   it("lets an account through once it is verified although its cached session still says unverified", async () => {

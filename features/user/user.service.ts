@@ -24,9 +24,6 @@ import { WorkspacePlanRequiredError } from "@/core/auth/workspace-plan-required-
 
 export const LAST_ACTIVE_RESOLUTION_MS = 15 * 60 * 1000;
 
-export type { TenantUser } from "./user.schema";
-export type { FindUserRepo } from "./find-user.repo";
-
 export class UserService {
   constructor(
     private authService: AuthService,
@@ -52,7 +49,7 @@ export class UserService {
     if (mustVerifyEmail({ createdAt: session.user.createdAt, emailVerified: account.emailVerified }))
       throw new EmailVerificationRequiredError();
 
-    const user = await this.workspaces.requireMembership(session);
+    const user = await this.workspaces.resolveMembership(session);
     if (!user) throw new AuthError();
 
     return { session, user };

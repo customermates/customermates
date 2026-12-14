@@ -1,4 +1,4 @@
-export abstract class GetWebhookDeliveryByIdRepo {
+export abstract class ResendWebhookDeliveryRepo {
   abstract createRetryById(
     id: string,
     webhookId?: string,
