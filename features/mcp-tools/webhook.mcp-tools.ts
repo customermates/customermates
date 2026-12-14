@@ -78,12 +78,7 @@ const recordWebhookFields = {
     ),
 };
 
-const CreateWebhookSchema = z.object({
-  ...recordWebhookFields,
-  url: zx.secureUrl().describe("HTTP or HTTPS endpoint that receives event POST requests; no username or password"),
-  description: z.string().optional().describe("Human-readable note about what this webhook does"),
-  events: z.array(WebhookEventSchema).min(1).describe("Event types to subscribe to."),
-  secret: z.string().optional().describe("Shared secret used to sign outgoing requests"),
+const webhookDeliveryShapeFields = {
   headers: z
     .record(z.string(), z.string())
     .nullable()
@@ -98,6 +93,15 @@ const CreateWebhookSchema = z.object({
     .describe(
       "JSON template for the request body, for receivers that need a fixed shape. Use {{event}}, {{id}}, {{timestamp}}, {{companyId}}, {{actorId}} or {{data...}} placeholders such as {{data.record.ref.recordId}} or {{data.entityId}}; substituted values are JSON-escaped and a placeholder must sit inside a JSON string. Must render to a JSON object. update: omit to keep, pass null to clear. Omit to send the default envelope.",
     ),
+};
+
+const CreateWebhookSchema = z.object({
+  ...recordWebhookFields,
+  url: zx.secureUrl().describe("HTTP or HTTPS endpoint that receives event POST requests; no username or password"),
+  description: z.string().optional().describe("Human-readable note about what this webhook does"),
+  events: z.array(WebhookEventSchema).min(1).describe("Event types to subscribe to."),
+  secret: z.string().optional().describe("Shared secret used to sign outgoing requests"),
+  ...webhookDeliveryShapeFields,
   enabled: z.boolean().default(true),
 });
 
@@ -112,20 +116,7 @@ const UpdateWebhookSchema = z.object({
     .nullable()
     .optional()
     .describe("Omit to keep the current secret. Pass null to clear it. Pass a string to set a new one."),
-  headers: z
-    .record(z.string(), z.string())
-    .nullable()
-    .optional()
-    .describe(
-      "Extra HTTP headers sent with every delivery, for receivers that require their own authentication. create: optional object. update: omit to keep the current headers, pass null to clear them, pass an object to replace them. Values are write-only and not returned; get reports headerNames. Content-Type, Host and X-Webhook-Signature cannot be overridden, and a webhook carrying headers must use an HTTPS endpoint.",
-    ),
-  bodyTemplate: z
-    .string()
-    .nullable()
-    .optional()
-    .describe(
-      "JSON template for the request body, for receivers that need a fixed shape. Use {{event}}, {{id}}, {{timestamp}}, {{companyId}}, {{actorId}} or {{data...}} placeholders such as {{data.record.ref.recordId}} or {{data.entityId}}; substituted values are JSON-escaped and a placeholder must sit inside a JSON string. Must render to a JSON object. update: omit to keep, pass null to clear. Omit to send the default envelope.",
-    ),
+  ...webhookDeliveryShapeFields,
   enabled: z.boolean().optional(),
 });
 
@@ -183,20 +174,7 @@ const ManageWebhooksSchema = z.object({
     .describe(
       "Shared secret used to sign outgoing requests. create: optional string. update: omit to keep the current secret, pass null to clear it, pass a string to set a new one.",
     ),
-  headers: z
-    .record(z.string(), z.string())
-    .nullable()
-    .optional()
-    .describe(
-      "Extra HTTP headers sent with every delivery, for receivers that require their own authentication. create: optional object. update: omit to keep the current headers, pass null to clear them, pass an object to replace them. Values are write-only and not returned; get reports headerNames. Content-Type, Host and X-Webhook-Signature cannot be overridden, and a webhook carrying headers must use an HTTPS endpoint.",
-    ),
-  bodyTemplate: z
-    .string()
-    .nullable()
-    .optional()
-    .describe(
-      "JSON template for the request body, for receivers that need a fixed shape. Use {{event}}, {{id}}, {{timestamp}}, {{companyId}}, {{actorId}} or {{data...}} placeholders such as {{data.record.ref.recordId}} or {{data.entityId}}; substituted values are JSON-escaped and a placeholder must sit inside a JSON string. Must render to a JSON object. update: omit to keep, pass null to clear. Omit to send the default envelope.",
-    ),
+  ...webhookDeliveryShapeFields,
   enabled: z.boolean().optional().describe("create (default true) and update."),
   searchTerm: z
     .string()

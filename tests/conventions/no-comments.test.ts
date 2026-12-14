@@ -6,7 +6,18 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
-const SCANNED_DIRECTORIES = ["app", "components", "features", "ee", "core", "workflows", "i18n", "constants", "hooks"];
+const SCANNED_DIRECTORIES = [
+  "app",
+  "components",
+  "features",
+  "ee",
+  "core",
+  "workflows",
+  "i18n",
+  "constants",
+  "hooks",
+  "packages",
+];
 const FILE_ALLOWLIST = new Set(["core/di.ts"]);
 const ALLOWED_DIRECTIVE = /^\s*(eslint-|@ts-|prettier-)/;
 const TRIPLE_SLASH_REFERENCE = /^\/\/\/\s*<reference/;

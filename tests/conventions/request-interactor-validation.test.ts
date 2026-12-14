@@ -10,6 +10,11 @@ const INTERACTOR_ROOTS = ["core", "features", "ee"];
 const EXPORTED_CLASS = /export class (\w+)/g;
 const GETTER_CALL = /\b(get\w+)\(/g;
 const REQUEST_ROOTS = [join("app", "api"), join("features", "mcp-tools")];
+const INVOKE_WITH_INPUT = /async invoke\(\s*[^)\s]/;
+
+type Validation = "validate" | "enforce" | "none" | "noInput";
+
+const VALIDATION_SEVERITY: Readonly<Record<Validation, number>> = { noInput: 0, validate: 1, none: 2, enforce: 3 };
 
 function interactorClassFiles(): Map<string, string> {
   const classes = new Map<string, string>();
@@ -55,15 +60,25 @@ function diGetters(source: string): Map<string, string[]> {
   return getters;
 }
 
-function enforcingGetters(): Set<string> {
+function validation(source: string): Validation {
+  if (source.includes("@Enforce(")) return "enforce";
+  if (source.includes("@Validate(") || source.includes("@Write(")) return "validate";
+  return INVOKE_WITH_INPUT.test(source) ? "none" : "noInput";
+}
+
+function gettersByValidation(): Map<string, Validation> {
   const classes = interactorClassFiles();
-  const getters = new Set<string>();
+  const getters = new Map<string, Validation>();
   for (const [getter, classNames] of diGetters(readFileSync(join(REPO_ROOT, "core", "di.ts"), "utf8"))) {
-    const enforcing = classNames.some((className) => {
+    const validations = classNames.flatMap((className) => {
       const file = classes.get(className);
-      return file !== undefined && readFileSync(file, "utf8").includes("@Enforce(");
+      return file === undefined ? [] : [validation(readFileSync(file, "utf8"))];
     });
-    if (enforcing) getters.add(getter);
+    if (validations.length === 0) continue;
+    getters.set(
+      getter,
+      validations.reduce((worst, next) => (VALIDATION_SEVERITY[next] > VALIDATION_SEVERITY[worst] ? next : worst)),
+    );
   }
   return getters;
 }
@@ -77,20 +92,30 @@ function requestEntryPoints(): string[] {
   );
 }
 
+function calledGetters(path: string): string[] {
+  return [...new Set([...readFileSync(path, "utf8").matchAll(GETTER_CALL)].map(([, getter]) => getter))];
+}
+
 describe("request interactor validation", () => {
-  it("validates caller input with @Validate, so a malformed value is a failure result rather than a thrown ZodError", () => {
-    const enforcing = enforcingGetters();
+  it("never validates request input with @Enforce, and an MCP tool's interactor with input carries @Validate or @Write", () => {
+    const getters = gettersByValidation();
     const violations = requestEntryPoints().flatMap((path) =>
-      [...new Set([...readFileSync(path, "utf8").matchAll(GETTER_CALL)].map(([, getter]) => getter))]
-        .filter((getter) => enforcing.has(getter))
-        .map((getter) => `${relative(REPO_ROOT, path)} calls ${getter}, whose interactor validates with @Enforce`),
+      calledGetters(path).flatMap((getter) => {
+        const entry = getters.get(getter);
+        if (!entry || entry === "validate" || entry === "noInput") return [];
+        if (entry === "none" && !path.endsWith(".mcp-tools.ts")) return [];
+        return [
+          `${relative(REPO_ROOT, path)} calls ${getter}, whose interactor ${entry === "enforce" ? "validates with @Enforce" : "has neither @Validate nor @Write"}`,
+        ];
+      }),
     );
 
     expect(violations).toEqual([]);
   });
 
-  it("resolves @Enforce interactors through the container so the check cannot pass vacuously", () => {
-    expect(enforcingGetters().size).toBeGreaterThan(0);
+  it("resolves interactors through the container so the check cannot pass vacuously", () => {
+    const getters = gettersByValidation();
+    expect([...getters.values()].filter((entry) => entry === "enforce").length).toBeGreaterThan(0);
     expect(requestEntryPoints().length).toBeGreaterThan(0);
   });
 

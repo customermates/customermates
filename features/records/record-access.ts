@@ -1,5 +1,6 @@
 import type { Action, RecordTypeGrant } from "@/generated/prisma";
-import type { RecordActor, RecordActorRepo, RecordRepo, StoredRecord } from "./record.repo";
+import type { RecordActor, RecordRepo, StoredRecord } from "./record.repo";
+import type { RecordActorRepo } from "./record-actor.repo";
 import type { RecordAccessMap, RecordReadScope } from "./record-query.schema";
 
 import type { RecordModel } from "./record-model.schema";

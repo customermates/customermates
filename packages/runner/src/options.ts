@@ -47,6 +47,7 @@ export const HELP_TEXT = [
   "                             every file your account can read",
   "  --idle-seconds <seconds>   How long to wait before asking again when no job is queued, 1 to 300,",
   "                             default: 20",
+  "  --heartbeat-seconds <s>    How often the runner reports that it is online, at least 1, default: 60",
   "  -h, --help                 Show this text",
 ].join("\n");
 

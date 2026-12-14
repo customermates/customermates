@@ -20,6 +20,7 @@ type ClientOptions = { baseUrl: string; token: string; fetch?: typeof fetch; ver
 
 const CLAIM_TIMEOUT_MS = 40_000;
 const REQUEST_TIMEOUT_MS = 30_000;
+const ANSWER_AT_ONCE = { waitSeconds: 0 };
 
 function retryAfterOf(response: Response): number | null {
   const seconds = Number(response.headers.get("retry-after"));
@@ -62,8 +63,7 @@ export function createApiClient(options: ClientOptions): ApiClient {
         REQUEST_TIMEOUT_MS,
         signal,
       ),
-    // waitSeconds 0: the server answers at once instead of holding the request open, and the runner waits on its side.
-    claim: (signal) => post("jobs/claim", { waitSeconds: 0 }, CLAIM_TIMEOUT_MS, signal),
+    claim: (signal) => post("jobs/claim", ANSWER_AT_ONCE, CLAIM_TIMEOUT_MS, signal),
     start: (jobId, attempt) => post(jobPath(jobId, "start"), { attempt }, REQUEST_TIMEOUT_MS),
     events: (jobId, attempt, events) => post(jobPath(jobId, "events"), { attempt, events }, REQUEST_TIMEOUT_MS),
     result: (jobId, attempt, result) => post(jobPath(jobId, "result"), { attempt, ...result }, REQUEST_TIMEOUT_MS),
