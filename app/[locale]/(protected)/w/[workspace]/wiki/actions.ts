@@ -1,6 +1,5 @@
 "use server";
 
-import type { StartWikiHomepageSetupData } from "@/features/wiki/start-wiki-homepage-setup.interactor";
 import type { CreateWikiPagesData } from "@/features/wiki/create-wiki-pages.interactor";
 import type { DeleteWikiPageData } from "@/features/wiki/delete-wiki-page.interactor";
 import type { MoveWikiPageData } from "@/features/wiki/move-wiki-page.interactor";
@@ -12,7 +11,6 @@ import type { GetWikiPageLinksData, PinWikiGraphNodeData } from "@/features/wiki
 import {
   getApproveWikiPageProposalInteractor,
   getCreateWikiPagesInteractor,
-  getGetWikiGraphInteractor,
   getGetWikiPageLinksInteractor,
   getGetWikiPageProposalsInteractor,
   getPinWikiGraphNodeInteractor,
@@ -22,7 +20,6 @@ import {
   getGetWikiPagesInteractor,
   getGetWikiHomepageSetupStateInteractor,
   getSearchWikiPagesInteractor,
-  getStartWikiHomepageSetupInteractor,
   getUpdateWikiPageInteractor,
   getMoveWikiPageInteractor,
 } from "@/core/di";
@@ -60,10 +57,6 @@ export async function searchWikiPagesAction(data: WikiPageSearchData) {
   return serializeResult(getSearchWikiPagesInteractor().invoke(data));
 }
 
-export async function startWikiHomepageSetupAction(data: StartWikiHomepageSetupData) {
-  return serializeResult(getStartWikiHomepageSetupInteractor().invoke(data));
-}
-
 export async function getWikiPageProposalsAction() {
   return serializeTypedResult(getGetWikiPageProposalsInteractor().invoke());
 }
@@ -74,10 +67,6 @@ export async function approveWikiPageProposalAction(data: WikiPageProposalIdData
 
 export async function rejectWikiPageProposalAction(data: WikiPageProposalIdData) {
   return serializeTypedResult(getRejectWikiPageProposalInteractor().invoke(data));
-}
-
-export async function getWikiGraphAction() {
-  return serializeTypedResult(getGetWikiGraphInteractor().invoke({}));
 }
 
 export async function getWikiPageLinksAction(data: GetWikiPageLinksData) {

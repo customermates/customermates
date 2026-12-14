@@ -8,7 +8,7 @@ import { makeObservable } from "mobx";
 import { action, observable } from "mobx";
 import { Action, Resource } from "@/generated/prisma";
 
-import { updatePreferencesAction } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/actions";
+import { updateUserAction } from "../actions";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { normalizeStoredDisplayLanguage, normalizeStoredFormattingLocale } from "@/i18n/user-locale";
 import { appLocaleCookie, displayLanguageNavigationTarget, expiredAppLocaleCookie } from "@/i18n/locale-preference";
@@ -37,7 +37,7 @@ export class UserStore extends BaseStore {
   updateTheme = async (theme: Theme): Promise<void> => {
     if (!this.user) return;
 
-    const res = await updatePreferencesAction({ theme });
+    const res = await updateUserAction({ theme });
     if (!res.ok) {
       toastZodErrorTree(res.error);
       return;
@@ -49,7 +49,7 @@ export class UserStore extends BaseStore {
   updateDisplayLanguage = async (displayLanguage: Locale, pathname: string): Promise<void> => {
     if (!this.user) return;
 
-    const res = await updatePreferencesAction({ displayLanguage });
+    const res = await updateUserAction({ displayLanguage });
     if (!res.ok) {
       toastZodErrorTree(res.error);
       return;

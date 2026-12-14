@@ -28,7 +28,6 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/dashboard/actions", () => ({ updatePreferencesAction: vi.fn() }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions", () => ({
   updateUserAction: harness.updateUserAction,
 }));
