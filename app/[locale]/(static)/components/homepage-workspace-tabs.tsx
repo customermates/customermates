@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { cn } from "@/core/utils/cn";
 
@@ -14,6 +14,7 @@ type Props = {
 
 export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
   const [active, setActive] = useState(0);
+  const baseId = useId();
 
   return (
     <div>
@@ -25,8 +26,10 @@ export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
         {labels.map((name, index) => (
           <button
             key={name}
+            aria-controls={`${baseId}-panel-${index}`}
             aria-selected={index === active}
             className={cn("homepage-tab truncate", index === active && "homepage-tab-active")}
+            id={`${baseId}-tab-${index}`}
             role="tab"
             type="button"
             onClick={() => setActive(index)}
@@ -37,7 +40,13 @@ export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
       </div>
 
       {panels.map((panel, index) => (
-        <div key={labels[index]} hidden={index !== active} role="tabpanel">
+        <div
+          key={labels[index]}
+          aria-labelledby={`${baseId}-tab-${index}`}
+          hidden={index !== active}
+          id={`${baseId}-panel-${index}`}
+          role="tabpanel"
+        >
           {index === active ? panel : null}
         </div>
       ))}

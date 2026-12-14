@@ -51,6 +51,7 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
       <button
         aria-controls={panelId}
         aria-expanded={open}
+        id={`${panelId}-trigger`}
         className="flex w-full min-w-0 items-center gap-3 px-4 py-2.5 text-left outline-none hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
         type="button"
         onClick={() => runUserAction(() => agentRunsStore.toggle(job.id))}
@@ -86,7 +87,7 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
         </span>
       </button>
 
-      <div id={panelId} role="region">
+      <div aria-labelledby={`${panelId}-trigger`} id={panelId} role="region">
         {open && agentRunsStore.loadingDetailId === job.id ? (
           <div className="px-4 pb-3">
             <Spinner aria-label={t("PageState.loading")} size="sm" />

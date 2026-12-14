@@ -40,7 +40,7 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
     const isSelected = method === candidate;
     return (
       <Button
-        aria-controls={`claude-${candidate}-details`}
+        aria-controls={isSelected ? `claude-${candidate}-details` : undefined}
         aria-expanded={isSelected}
         className="relative h-auto min-h-36 w-full flex-col items-start justify-start whitespace-normal rounded-xl p-4 text-left"
         disabled={disabled}

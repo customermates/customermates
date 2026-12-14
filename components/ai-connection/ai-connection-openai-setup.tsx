@@ -47,7 +47,7 @@ export const AiConnectionOpenAiSetup = observer(function AiConnectionOpenAiSetup
           return (
             <Button
               key={candidate}
-              aria-controls={`openai-${candidate}-details`}
+              aria-controls={isSelected ? `openai-${candidate}-details` : undefined}
               aria-expanded={isSelected}
               className="relative h-auto min-h-36 w-full flex-col items-start justify-start whitespace-normal rounded-xl p-4 text-left"
               data-openai-method={candidate}

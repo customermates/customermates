@@ -287,7 +287,7 @@ function KanbanCount({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <ItemCount aria-label={countLabel} count={count} />
+        <ItemCount aria-label={countLabel} count={count} role="img" />
       </TooltipTrigger>
 
       <TooltipContent>{countLabel}</TooltipContent>

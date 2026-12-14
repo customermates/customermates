@@ -68,7 +68,7 @@ function PopoverFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
+function PopoverTitle({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("font-medium", className)} data-slot="popover-title" {...props} />;
 }
 

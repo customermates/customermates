@@ -77,7 +77,7 @@ export function MapControls({ labels, status, canZoomIn, canZoomOut, onZoomIn, o
           className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md border border-border bg-card/90 px-2 py-1 text-xs text-muted-foreground shadow-sm"
           role="status"
         >
-          <Spinner aria-hidden aria-label={labels.loading} className="size-3.5" />
+          <Spinner aria-hidden aria-label={labels.loading} className="size-3.5" role="presentation" />
 
           {labels.loading}
         </div>

@@ -11,12 +11,10 @@ import { useIsWiderThan } from "@/hooks/use-media-query";
 type SegmentedControlItem<Value extends string> = {
   value: Value;
   label: ReactNode;
-  invalid?: boolean;
-  invalidLabel?: string;
   disabled?: boolean;
   id?: string;
   controls?: string | false;
-};
+} & ({ invalid?: false; invalidLabel?: undefined } | { invalid: boolean; invalidLabel: string });
 
 type Props<Value extends string> = {
   value: Value;
