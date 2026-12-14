@@ -216,7 +216,8 @@ describe("manage_trash without an impact hash", () => {
   it.each([{ action: "delete_permanently", itemIds: [ITEM_ID] }, { action: "empty" }])(
     "names the missing expectedImpactHash and where it comes from for $action",
     async (args) => {
-      const result = await executeMcpTool(manageTrashTool as McpTool, [manageTrashTool.inputSchema.parse(args)]);
+      expect(manageTrashTool.inputSchema.safeParse(args).success).toBe(false);
+      const result = await executeMcpTool(manageTrashTool as McpTool, [args]);
 
       expect(result).toMatchObject({
         ok: false,

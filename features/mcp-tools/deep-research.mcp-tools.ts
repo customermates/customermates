@@ -400,7 +400,7 @@ export const searchTool = {
   name: "search",
   title: "Search workspace knowledge",
   description:
-    "Required by ChatGPT company-knowledge and deep-research connectors. Returns relevant Knowledge Base pages, files attached to records, CRM records, and product documentation in one list, without totals or filters. " +
+    "Searches the workspace and returns relevant Knowledge Base pages, files attached to records, CRM records, and product documentation in one list, each with an id to pass to fetch, a title and a URL, without totals or filters. " +
     "Knowledge Base and file results match the query's words in full text and, with AI credits, also by meaning, and carry a snippet with the matched terms in **, the matched section, and its offset, the start of the matched section. " +
     "A file result (file:<uuid>) comes from the extracted text of a file on a record the caller can read and names that record; its snippet arrives between untrusted-content markers. " +
     "A misspelled word that matches no Knowledge Base page or file is corrected from their own words, and didYouMean names the corrected query. " +
@@ -469,7 +469,7 @@ export const fetchTool = {
     "Knowledge Base content is returned in bounded chunks with absolute internal links and a source URL for citations; nextOffset is the offset of the following chunk and is null at the end, and metadata.updatedAt differs from the previous chunk's when the page changed between chunks. The first chunk of a page also names up to five pages that link to it (metadata.incomingWikiLinks, incomingWikiLinksTotal; incomingWikiLinksIncomplete marks a list that is still being read), and metadata.owner and metadata.verifiedAt appear when the page has them: verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. Knowledge Base Read is required for Knowledge Base pages. " +
     "File text arrives in the same bounded chunks between untrusted-content markers and needs read access to the record and field holding the file; metadata names the record and the extraction status, and a file without extractable text returns why. " +
     "An offset starts the chunk at that position, so a search result's offset lands on the matched section; at offset 0 a multi-chunk page or file also returns an outline of its headings with their offsets. " +
-    "Compatible with ChatGPT company knowledge and deep research. " +
+    "A record:<typeId>:<recordId> id returns that CRM record and a doc:<locale>:<slug> id returns that product documentation page. " +
     "Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",
   annotations: {
     readOnlyHint: true,
