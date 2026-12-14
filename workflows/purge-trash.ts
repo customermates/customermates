@@ -24,7 +24,7 @@ export async function purgeTrash(payload: PurgeTrashWorkflowPayload): Promise<vo
       after = batch.next;
     } while (after);
   } catch (error) {
-    await reportFailure("purge-trash", toWorkflowFailure(error));
+    await reportFailure("purge-trash", toWorkflowFailure(error), { companyId: payload.companyId });
     throw error;
   }
 }

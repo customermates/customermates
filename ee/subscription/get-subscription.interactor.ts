@@ -52,7 +52,7 @@ export class GetSubscriptionInteractor extends AuthenticatedInteractor<void, Sub
   constructor(
     private repo: GetSubscriptionRepo,
     private userRepo: CountActiveUsersRepo,
-    private pauses?: Pick<FreePlanMemberRepo, "countPlanPausedMembersUnscoped">,
+    private pauses: Pick<FreePlanMemberRepo, "countPlanPausedMembersUnscoped">,
   ) {
     super();
   }
@@ -65,8 +65,7 @@ export class GetSubscriptionInteractor extends AuthenticatedInteractor<void, Sub
     ]);
 
     const onFreePlan = env.APP_MODE === "cloud" && isOnFreePlan(subscription);
-    const pausedMembers =
-      onFreePlan && this.pauses ? await this.pauses.countPlanPausedMembersUnscoped(this.companyId) : 0;
+    const pausedMembers = onFreePlan ? await this.pauses.countPlanPausedMembersUnscoped(this.companyId) : 0;
 
     return {
       ok: true,

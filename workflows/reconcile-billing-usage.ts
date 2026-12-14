@@ -15,7 +15,7 @@ export async function reconcileBillingUsage(payload: ReconcileBillingUsageWorkfl
   try {
     await reconcileWorkspace(payload);
   } catch (error) {
-    await reportFailure("reconcile-billing-usage", toWorkflowFailure(error));
+    await reportFailure("reconcile-billing-usage", toWorkflowFailure(error), { companyId: payload.companyId });
     throw error;
   }
 }

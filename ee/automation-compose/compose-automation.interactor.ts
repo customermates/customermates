@@ -11,6 +11,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { env } from "@/env";
+import * as ErrorReporter from "@/core/observability/server";
 import { automationModelIssues } from "@/features/automation-rules/automation-model-validation";
 import { automationRuleFinalStateIssues } from "@/features/automation-rules/automation-rule.schema";
 
@@ -64,7 +65,10 @@ export class ComposeAutomationInteractor extends AuthenticatedInteractor<
         prompt: `Sentence:\n"""${data.sentence}"""`,
         schema: ComposeModelOutputSchema,
       })
-      .catch(() => ({ ok: false, reason: "unavailable" }) as const);
+      .catch((error: unknown) => {
+        ErrorReporter.captureException(error, { tags: { kind: "automation-compose-model-call" } });
+        return { ok: false, reason: "unavailable" } as const;
+      });
 
     if (!outcome.ok) return { ok: true as const, data: { status: "refused", reason: outcome.reason } };
     const output = outcome.value;

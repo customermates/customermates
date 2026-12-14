@@ -1,4 +1,5 @@
 import type { WorkflowTenant } from "./workflow-tenant";
+import type { WorkflowId } from "./registry";
 import type { WorkspaceSetupPhase } from "@/ee/workspace-setup/workspace-setup.schema";
 import type { PlanClaim } from "@/ee/workspace-setup/workspace-setup-interview.service";
 import type { SetupPlanPart } from "@/ee/workspace-setup/workspace-setup-planner";
@@ -125,7 +126,7 @@ finishWorkspaceSetupPlanStep.maxRetries = 1;
 buildAgentWorkspaceSetupStep.maxRetries = 1;
 buildWorkspaceSetupPhaseStep.maxRetries = 1;
 
-async function warn(name: string, warnings: string[], tenant?: WorkflowTenant) {
+async function warn(name: WorkflowId, warnings: string[], tenant?: WorkflowTenant) {
   for (const warning of warnings) await reportWarning(name, warning, tenant);
 }
 

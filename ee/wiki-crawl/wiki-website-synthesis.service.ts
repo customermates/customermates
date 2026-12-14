@@ -109,6 +109,10 @@ function languageName(locale: AppLocale) {
   return new Intl.DisplayNames(["en"], { type: "language" }).of(locale) ?? locale;
 }
 
+function failureName(error: unknown) {
+  return error instanceof Error ? error.name : typeof error;
+}
+
 function pageKind(role: WikiSynthesisRole, whenToUse: string): WikiSynthesisCandidate["kind"] {
   if (role === "operating_guide") return "guide";
   return role === "procedure" && whenToUse ? "procedure" : "knowledge";
@@ -507,7 +511,8 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
     let outcome: TopicOutcome;
     try {
       outcome = await this.synthesizeTopic(crawl, topic);
-    } catch {
+    } catch (error) {
+      this.warnings.push(`Website import topic ${index + 1} failed: ${failureName(error)}.`);
       outcome = { kind: "skipped", reason: "error" };
     }
     if (outcome.kind === "skipped" && (topic.addressForm || topic.competitor)) {
@@ -530,6 +535,7 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
       if (saved) return;
     } catch (error) {
       if (error === TOPIC_TAKEN) return;
+      this.warnings.push(`Website import topic ${index + 1} could not be saved: ${failureName(error)}.`);
     }
     await this.repo.settleSynthesisTopic(crawlId, index, { status: "skipped", skipReason: "persistence" });
   }

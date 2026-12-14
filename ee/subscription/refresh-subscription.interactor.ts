@@ -18,7 +18,7 @@ export class RefreshSubscriptionInteractor extends AuthenticatedInteractor<void,
     private repo: RefreshSubscriptionRepo,
     private subscriptionService: SubscriptionService,
     private deleteAccountsForPlan: DeleteAccountsForPlanInteractor,
-    private freePlan?: Pick<FreePlanPauseService, "syncUnscoped">,
+    private freePlan: Pick<FreePlanPauseService, "syncUnscoped">,
   ) {
     super();
   }
@@ -38,7 +38,7 @@ export class RefreshSubscriptionInteractor extends AuthenticatedInteractor<void,
 
     if (synced.changedPlan)
       await this.deleteAccountsForPlan.invoke({ companyId: synced.companyId, plan: synced.changedPlan });
-    await this.freePlan?.syncUnscoped(synced.companyId).catch((error: unknown) => {
+    await this.freePlan.syncUnscoped(synced.companyId).catch((error: unknown) => {
       ErrorReporter.captureException(error, { tags: { kind: "free-plan-pause-sync", companyId: synced.companyId } });
     });
 

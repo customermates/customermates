@@ -56,8 +56,8 @@ export class ProcessLemonSqueezyWebhookInteractor {
     private subscriptionService: SubscriptionService,
     private deleteAccountsForPlan: DeleteAccountsForPlanInteractor,
     private emailService: EmailService,
-    private freePlan?: Pick<FreePlanPauseService, "syncUnscoped">,
-    private funnel?: Pick<OnboardingFunnelRepo, "recordFunnelEventUnscoped">,
+    private freePlan: Pick<FreePlanPauseService, "syncUnscoped">,
+    private funnel: Pick<OnboardingFunnelRepo, "recordFunnelEventUnscoped">,
   ) {}
 
   async invoke(event: LemonSqueezyWebhookEvent): Promise<LemonSqueezyWebhookOutcome> {
@@ -149,14 +149,14 @@ export class ProcessLemonSqueezyWebhookInteractor {
     await announce?.();
     if (synced.active) {
       await this.funnel
-        ?.recordFunnelEventUnscoped({ companyId: synced.companyId, type: "paid", occurredAt: new Date() })
+        .recordFunnelEventUnscoped({ companyId: synced.companyId, type: "paid", occurredAt: new Date() })
         .catch((error: unknown) => {
           ErrorReporter.captureException(error, { tags: { kind: "funnel-paid", companyId: synced.companyId } });
         });
     }
     const planInForce = synced.changedPlan ?? (synced.becameActive ? synced.plan : null);
     if (planInForce) await this.deleteAccountsForPlan.invoke({ companyId: synced.companyId, plan: planInForce });
-    await this.freePlan?.syncUnscoped(synced.companyId).catch((error: unknown) => {
+    await this.freePlan.syncUnscoped(synced.companyId).catch((error: unknown) => {
       ErrorReporter.captureException(error, { tags: { kind: "free-plan-pause-sync", companyId: synced.companyId } });
     });
 
