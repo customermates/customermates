@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { cn } from "@/core/utils/cn";
 
 import { getDocMethod, getDocMethodColor } from "../../docs.utils";
@@ -13,7 +13,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { AppChip } from "@/components/chip/app-chip";
 import { Footer } from "@/app/components/footer/footer";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
-import { contentLocaleOrDefault, formattingTagFor, stripLocalePrefix } from "@/i18n/locale-registry";
+import { formattingTagFor, stripLocalePrefix } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
 import { localizedSlugParams } from "@/core/fumadocs/static-params";
 
@@ -31,13 +31,12 @@ export async function generateMetadata({
 }
 
 export default async function OpenApiDocPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
-  await enableStaticLocale(params);
+  const locale = await enableStaticLocale(params);
 
   const { slug } = await params;
-  const locale = await getLocale();
   const t = await getTranslations();
   const page = apiDocsBodySource.getPage([slug], locale);
-  const collator = new Intl.Collator(formattingTagFor(contentLocaleOrDefault(locale)));
+  const collator = new Intl.Collator(formattingTagFor(locale));
   const apiDocs = [...apiDocsSource.getPages(locale)].sort((a, b) =>
     collator.compare(a.data.title ?? "", b.data.title ?? ""),
   );

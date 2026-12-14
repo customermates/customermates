@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
 
 import { Footer } from "@/app/components/footer/footer";
 import { LandingArticle } from "@/components/marketing/landing-article";
@@ -11,7 +10,6 @@ import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { aboutBodySource } from "@/core/fumadocs/body-sources/about";
 import { founderProfileSchema } from "@/core/seo/schemas";
-import { contentLocaleOrDefault } from "@/i18n/locale-registry";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -20,9 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function AboutPage({ params }: StaticLocaleProps) {
-  await enableStaticLocale(params);
-
-  const locale = contentLocaleOrDefault(await getLocale());
+  const locale = await enableStaticLocale(params);
   const page = aboutBodySource.getPage(["about"], locale);
 
   if (!page) notFound();

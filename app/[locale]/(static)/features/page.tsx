@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
 
 import { BaseFeaturesSection } from "./components/base-features-section";
 import { FeaturesHero } from "./components/features-hero";
@@ -21,9 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function FeaturesPage({ params }: StaticLocaleProps) {
-  await enableStaticLocale(params);
-
-  const locale = await getLocale();
+  const locale = await enableStaticLocale(params);
   const page = featuresSource.getPage(["features"], locale);
 
   if (!page) notFound();

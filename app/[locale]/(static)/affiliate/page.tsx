@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
 
 import { Footer } from "@/app/components/footer/footer";
 import { ComparisonTable } from "@/components/marketing/comparison-table";
@@ -18,9 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function AffiliatePage({ params }: StaticLocaleProps) {
-  await enableStaticLocale(params);
-
-  const locale = await getLocale();
+  const locale = await enableStaticLocale(params);
   const page = affiliateSource.getPage(["affiliate"], locale);
 
   if (!page) notFound();

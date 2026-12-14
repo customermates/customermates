@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { WorkspaceGeneratorSection } from "../../components/workspace-generator-section";
 import { LandingHero } from "@/components/marketing/landing-hero";
@@ -50,9 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CompetitorComparePage({ params }: Props) {
-  await enableStaticLocale(params);
-
-  const locale = await getLocale();
+  const locale = await enableStaticLocale(params);
   const t = await getTranslations("StructuredData.breadcrumb");
   const eyebrows = await compareEyebrows();
   const { competitor } = await params;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { DocsPageHeader } from "../components/docs-page-header";
 import { getDocMethod, getDocMethodColor } from "../docs.utils";
@@ -58,9 +58,7 @@ function renderInlineCode(text: string) {
 }
 
 export default async function OpenApiOverviewPage({ params }: StaticLocaleProps) {
-  await enableStaticLocale(params);
-
-  const locale = await getLocale();
+  const locale = await enableStaticLocale(params);
   const t = await getTranslations();
   const page = apiOverviewSource.getPage(["openapi"], locale);
 

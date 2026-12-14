@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { Button } from "@/components/ui/button";
 import { AppLink } from "@/components/shared/app-link";
@@ -19,7 +20,7 @@ type CardConfig = {
 const CARDS: CardConfig[] = [
   {
     featureKeys: ["featureUsers", "featureRecords", "featureApi", "featureN8n", "featureCommunity"],
-    href: "https://github.com/customermates/customermates",
+    href: GITHUB_REPOSITORY_URL,
     periodKey: "period",
     titleKey: "selfHosted",
   },

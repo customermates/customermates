@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { DocsPageActions } from "../components/docs-page-actions";
 import { DocsPageHeader } from "../components/docs-page-header";
@@ -35,10 +35,9 @@ export async function generateMetadata({
 }
 
 export default async function DocPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
-  await enableStaticLocale(params);
+  const locale = await enableStaticLocale(params);
 
   const { slug } = await params;
-  const locale = await getLocale();
   const page = docsBodySource.getPage([slug], locale);
 
   if (!page) notFound();

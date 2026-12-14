@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { AutomationHero } from "./components/automation-hero";
 import { AutomationDemo } from "./components/automation-demo";
@@ -15,7 +15,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { automationSource } from "@/core/fumadocs/source";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
-import { contentLocaleOrDefault } from "@/i18n/locale-registry";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -24,10 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function AutomationPage({ params }: StaticLocaleProps) {
-  await enableStaticLocale(params);
+  const locale = await enableStaticLocale(params);
 
-  const [rawLocale, t] = await Promise.all([getLocale(), getTranslations("StructuredData.breadcrumb")]);
-  const locale = contentLocaleOrDefault(rawLocale);
+  const t = await getTranslations("StructuredData.breadcrumb");
   const automationPage = automationSource.getPage(["automation"], locale);
 
   if (!automationPage) notFound();

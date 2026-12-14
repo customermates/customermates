@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
+import type { ContentLocale } from "./locale-registry";
+
 import { isContentLocale, isMarketingLocale, isMarketingPathPublished } from "./locale-registry";
 
-export async function enableStaticLocale(params: Promise<{ locale: string }>): Promise<string> {
+export async function enableStaticLocale(params: Promise<{ locale: string }>): Promise<ContentLocale> {
   const { locale } = await params;
   setRequestLocale(locale);
   if (!isContentLocale(locale)) notFound();

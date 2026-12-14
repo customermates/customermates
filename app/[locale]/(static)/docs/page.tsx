@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { DocsPageHeader } from "./components/docs-page-header";
 
@@ -24,9 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function DocsOverviewPage({ params }: StaticLocaleProps) {
-  await enableStaticLocale(params);
-
-  const locale = await getLocale();
+  const locale = await enableStaticLocale(params);
   const page = docsBodySource.getPage(["intro-page"], locale);
 
   if (!page) notFound();

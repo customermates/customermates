@@ -4,6 +4,7 @@ import { getImageProps } from "next/image";
 
 import { cn } from "@/core/utils/cn";
 
+import { CAPTURE_THEMES } from "./capture-themes";
 import { HOMEPAGE_CAPTURES, type HomepageCaptureName, homepageCaptureSrc } from "./homepage-captures";
 
 type Props = {
@@ -16,11 +17,6 @@ type Props = {
   name: HomepageCaptureName;
   sizes: string;
 };
-
-const THEMES = [
-  { className: "dark:hidden", theme: "light" },
-  { className: "not-dark:hidden", theme: "dark" },
-] as const;
 
 export function HomepageCaptureImage({
   alt,
@@ -37,7 +33,7 @@ export function HomepageCaptureImage({
   const mobileCapture = mobileName ? HOMEPAGE_CAPTURES[mobileName][locale] : undefined;
   const loading = eager ? "eager" : "lazy";
 
-  return THEMES.map(({ className: themeClassName, theme }) => {
+  return CAPTURE_THEMES.map(({ className: themeClassName, theme }) => {
     const { props: desktop } = getImageProps({
       alt,
       height: capture.height,
