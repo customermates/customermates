@@ -20,7 +20,7 @@ import { EditorLinkPickerContext } from "@/components/editor/editor-link-picker"
 import { headingAnchorId } from "@/components/editor/heading-anchor-extension";
 import { AppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
-import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { AppModal, AppModalTitle } from "@/components/modal";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { SkeletonShape } from "@/components/page-state/skeleton-shape";
 import { recordTypeIcon } from "@/components/records/record-type-icon";

@@ -306,27 +306,37 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   private validateSend(): boolean {
     if (!this.validateEmails(true)) return false;
-    if (this.isEmail && !this.form.subject.trim()) {
-      this.setError({ errors: [], properties: { subject: { errors: [this.t("Common.errors.subjectRequired")] } } });
-      return false;
-    }
-    if (this.isNewThread && this.isLinkedin && this.form.linkedinProduct !== "classic") {
-      if (!this.form.subject.trim()) {
-        this.setError({
-          errors: [],
-          properties: { subject: { errors: [this.t("Common.errors.inmailSubjectRequired")] } },
-        });
-        return false;
-      }
-      if (this.form.linkedinProduct === "recruiter" && !this.form.inmailSignature.trim()) {
-        this.setError({
-          errors: [],
-          properties: { inmailSignature: { errors: [this.t("Common.errors.inmailSignatureRequired")] } },
-        });
-        return false;
-      }
-    }
-    return true;
+    const isEmail = this.isEmail;
+    const isInmail = this.isNewThread && this.isLinkedin && this.form.linkedinProduct !== "classic";
+    const result = z
+      .object({ subject: z.string(), inmailSignature: z.string(), linkedinProduct: z.string() })
+      .superRefine((value, ctx) => {
+        const subjectMissing = !value.subject.trim();
+        if (isEmail && subjectMissing) {
+          ctx.addIssue({ code: "custom", message: this.t("Common.errors.subjectRequired"), path: ["subject"] });
+          return;
+        }
+        if (!isInmail) return;
+        if (subjectMissing) {
+          ctx.addIssue({ code: "custom", message: this.t("Common.errors.inmailSubjectRequired"), path: ["subject"] });
+          return;
+        }
+        if (value.linkedinProduct === "recruiter" && !value.inmailSignature.trim()) {
+          ctx.addIssue({
+            code: "custom",
+            message: this.t("Common.errors.inmailSignatureRequired"),
+            path: ["inmailSignature"],
+          });
+        }
+      })
+      .safeParse({
+        subject: this.form.subject,
+        inmailSignature: this.form.inmailSignature,
+        linkedinProduct: this.form.linkedinProduct,
+      });
+    if (result.success) return true;
+    this.setError(z.treeifyError(result.error) as $ZodErrorTree<typeof this.form>);
+    return false;
   }
 
   get isEmail(): boolean {

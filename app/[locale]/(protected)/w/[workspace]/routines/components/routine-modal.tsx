@@ -41,7 +41,7 @@ export const RoutineModal = observer(() => {
   const runScrollRef = useRef<HTMLDivElement>(null);
   const [isRefreshPending, startRefreshTransition] = useTransition();
   const isExistingRoutine = Boolean(form.id);
-  const openRun = routineModalStore.openRun_;
+  const openRun = routineModalStore.openedRun;
   const eventTriggered = form.triggerKind === RoutineTriggerKind.event;
   const testTooltip = eventTriggered
     ? t("RoutineDetail.testTriggerEventUnavailable")
