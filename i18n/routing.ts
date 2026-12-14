@@ -5,6 +5,7 @@ import { defineRouting } from "next-intl/routing";
 import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES, stripLocalePrefix } from "./locale-registry";
 
 import { legacyWorkspaceEntryHref, workspacePath, workspaceSlugFromPathname } from "../core/navigation/workspace-paths";
+import { escapeRegExp } from "../core/utils/escape-reg-exp";
 
 export const NOINDEX_PUBLIC_ROUTES = [
   "/auth/signin",
@@ -175,9 +176,7 @@ export function isPublicPage(req: NextRequest) {
 }
 
 export function isPublicPathname(pathname: string) {
-  for (const p of PUBLIC_ROUTES) if (buildLocaleAwareRegex(p).test(pathname)) return true;
-
-  return false;
+  return PUBLIC_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
 }
 
 export function isContentPage(req: NextRequest) {
@@ -185,19 +184,15 @@ export function isContentPage(req: NextRequest) {
 }
 
 export function isContentPathname(pathname: string) {
-  for (const p of CONTENT_ROUTES) if (buildLocaleAwareRegex(p).test(pathname)) return true;
-
-  return false;
+  return CONTENT_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
 }
 
 export function isAdLandingPathname(pathname: string) {
-  return AD_LANDING_ROUTES.some((p) => buildLocaleAwareRegex(p).test(pathname));
+  return AD_LANDING_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
 }
 
 export function isMarketingPathname(pathname: string) {
-  return (
-    isContentPathname(pathname) || SITEMAP_EXTRA_CONTENT_ROUTES.some((p) => buildLocaleAwareRegex(p).test(pathname))
-  );
+  return isContentPathname(pathname) || EXTRA_CONTENT_ROUTE_PATTERNS.some((pattern) => pattern.test(pathname));
 }
 
 export function isProtectedPage(req: NextRequest) {
@@ -212,9 +207,7 @@ export function isProtectedPathname(pathname: string) {
   const unprefixed = stripLocalePrefix(decoded);
   const candidates =
     legacyWorkspaceEntryHref(unprefixed, "") === null ? [decoded] : [decoded, workspacePath("_", unprefixed)];
-  for (const p of PROTECTED_ROUTES) if (candidates.some((path) => buildLocaleAwareRegex(p).test(path))) return true;
-
-  return false;
+  return PROTECTED_ROUTE_PATTERNS.some((pattern) => candidates.some((path) => pattern.test(path)));
 }
 
 function decodePathname(pathname: string): string | null {
@@ -223,10 +216,6 @@ function decodePathname(pathname: string): string | null {
   } catch {
     return null;
   }
-}
-
-export function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function buildLocaleAwareRegex(pathWithLeadingSlash: string): RegExp {
@@ -238,3 +227,13 @@ function buildLocaleAwareRegex(pathWithLeadingSlash: string): RegExp {
 
   return new RegExp(`^${localePrefix}${escaped}/?$`, "i");
 }
+
+const PUBLIC_ROUTE_PATTERNS: readonly RegExp[] = PUBLIC_ROUTES.map(buildLocaleAwareRegex);
+
+const CONTENT_ROUTE_PATTERNS: readonly RegExp[] = CONTENT_ROUTES.map(buildLocaleAwareRegex);
+
+const AD_LANDING_ROUTE_PATTERNS: readonly RegExp[] = AD_LANDING_ROUTES.map(buildLocaleAwareRegex);
+
+const EXTRA_CONTENT_ROUTE_PATTERNS: readonly RegExp[] = SITEMAP_EXTRA_CONTENT_ROUTES.map(buildLocaleAwareRegex);
+
+const PROTECTED_ROUTE_PATTERNS: readonly RegExp[] = PROTECTED_ROUTES.map(buildLocaleAwareRegex);

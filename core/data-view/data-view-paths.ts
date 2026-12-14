@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { SURFACE, type DataViewSurfaceKey, type BuiltinDataViewSurfaceKey } from "./data-view-keys";
+import {
+  SURFACE,
+  recordSurfaceTypeId,
+  type DataViewSurfaceKey,
+  type BuiltinDataViewSurfaceKey,
+} from "./data-view-keys";
 import { settingsHref, WEBHOOK_DELIVERIES_HREF } from "@/app/components/navigation/settings-routes";
 
 export const DATA_VIEW_PATHS: Readonly<Record<BuiltinDataViewSurfaceKey, string | null>> = Object.freeze({
@@ -19,7 +24,8 @@ export const DATA_VIEW_PATHS: Readonly<Record<BuiltinDataViewSurfaceKey, string 
 });
 
 export function dataViewPath(surface: DataViewSurfaceKey): string | null {
-  if (surface.startsWith("records:")) return `/records/${surface.slice(8)}`;
+  const typeId = recordSurfaceTypeId(surface);
+  if (typeId !== null) return `/records/${typeId}`;
   return DATA_VIEW_PATHS[surface as BuiltinDataViewSurfaceKey];
 }
 

@@ -1,7 +1,7 @@
 import { focusHref } from "@/components/focus/focus-href";
 import { TOOLBAR_PAGES_WITH_ADD, TOOLBAR_PAGES_WITHOUT_ADD } from "@/ee/agent-chat/ui-anchors";
 import { AGENT_UI_TARGETS } from "@/ee/agent-chat/ui-targets";
-import { escapeRegExp } from "@/i18n/routing";
+import { escapeRegExp } from "@/core/utils/escape-reg-exp";
 import {
   WORKSPACE_ENTRY_TARGET_PARAM,
   WORKSPACE_LANDING_PATH,

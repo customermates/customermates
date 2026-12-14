@@ -17,6 +17,7 @@ import { stopwords as portugueseStopwords } from "@orama/stopwords/portuguese";
 import { stopwords as dutchStopwords } from "@orama/stopwords/dutch";
 
 import { DEFAULT_LOCALE, LOCALE_REGISTRY, REGISTERED_LOCALES } from "@/i18n/locale-registry";
+import { escapeRegExp } from "@/core/utils/escape-reg-exp";
 import { fold } from "@/core/utils/search-text";
 import { fullTextUnits, fullTextUnitTerms } from "./full-text-query";
 
@@ -66,10 +67,6 @@ export type RetrievalEvidenceMatcher = {
   offsets: (text: string) => number[][];
 };
 
-function escapePattern(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-}
-
 export function createRetrievalEvidenceMatcher(query: string, locale?: LocaleCode): RetrievalEvidenceMatcher {
   const configs: readonly TextSearchConfig[] = [
     ...new Set(REGISTERED_LOCALES.map((code) => LOCALE_REGISTRY[code].textSearchConfig)),
@@ -115,8 +112,8 @@ export function createRetrievalEvidenceMatcher(query: string, locale?: LocaleCod
         (part, index): EvidencePart => ({
           literal: new RegExp(
             unit.substring
-              ? escapePattern(fold(part))
-              : `(?<![\\p{L}\\p{M}\\p{N}_])${escapePattern(fold(part))}${
+              ? escapeRegExp(fold(part))
+              : `(?<![\\p{L}\\p{M}\\p{N}_])${escapeRegExp(fold(part))}${
                   unit.prefix && index === alternative.length - 1 ? "" : "(?![\\p{L}\\p{M}\\p{N}_])"
                 }`,
             "gu",
