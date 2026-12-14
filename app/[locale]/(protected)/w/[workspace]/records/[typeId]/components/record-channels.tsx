@@ -60,17 +60,12 @@ export const RecordChannels = observer(
     const composeOwner = useRef<(() => boolean) | null>(null);
     const canEditChannels = recordChannels.canEdit;
     const canStartThread =
-      recordChannels.canCompose() &&
-      userStore.can("inboxMessages", "create") &&
-      cloudOnly(rootStore.appMode);
+      recordChannels.canCompose() && userStore.can("inboxMessages", "create") && cloudOnly(rootStore.appMode);
     const identifiers = recordChannels.channels;
     const entries = byChannelGroup(identifiers.map((identifier, index) => ({ ...identifier, index })));
     const inboxHref = recordChannels.inboxHref;
     const canOpenInbox = Boolean(
-      inboxHref &&
-        identifiers.length > 0 &&
-        cloudOnly(rootStore.appMode) &&
-        userStore.canAccess("inboxMessages"),
+      inboxHref && identifiers.length > 0 && cloudOnly(rootStore.appMode) && userStore.canAccess("inboxMessages"),
     );
 
     useEffect(() => {

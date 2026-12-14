@@ -557,9 +557,7 @@ export class RecordEditorStore extends BaseModalStore<RecordDraft> {
               typeId: this.presentation.typeId,
               fields: fields.map(({ field, fieldId }) => ({ fieldId, value: this.writeValue(field) })),
               ...identities,
-              ...(!this.type?.embedded
-                ? { assignedUserIds: toJS(this.form.assignedUserIds) }
-                : {}),
+              ...(!this.type?.embedded ? { assignedUserIds: toJS(this.form.assignedUserIds) } : {}),
               links: toJS(this.form.linkChanges)
                 .filter((change) => change.action === "link")
                 .map(({ relationId, direction, record }) => ({

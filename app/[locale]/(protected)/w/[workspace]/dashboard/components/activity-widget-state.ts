@@ -3,14 +3,7 @@ import type { ActivityKind } from "@/ee/messaging/activities/activities.schema";
 
 import { isChangeActivityKind } from "@/ee/messaging/activities/activities.schema";
 
-type ActivityWidgetState =
-  | "content"
-  | "error"
-  | "loading"
-  | "noAccount"
-  | "noActivity"
-  | "noMatches"
-  | "noPermission";
+type ActivityWidgetState = "content" | "error" | "loading" | "noAccount" | "noActivity" | "noMatches" | "noPermission";
 
 type ActivityWidgetStateInput = {
   accountsError: boolean;
