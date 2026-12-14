@@ -244,4 +244,55 @@ describe("change detail", () => {
     expect(restricted).toMatch(new RegExp(`restricted.*${ARROW}.*Visible`));
     expect(restricted).not.toContain("bg-success/10");
   });
+
+  it("renders an image from an outside host in formatted text as a load button, never with its address as source", () => {
+    const remote = "https://tracker.example.net/pixel.png";
+    const uploaded = "/api/v1/files/file-1/content";
+    const withImages = (fieldId: string, text: string) => ({
+      ...richText(fieldId, text),
+      value: {
+        state: "value",
+        value: {
+          kind: "richText",
+          documentJson: JSON.stringify({
+            type: "doc",
+            content: [
+              { type: "paragraph", content: [{ type: "text", text }] },
+              { type: "paragraph", content: [{ type: "image", attrs: { src: remote, alt: "Logo" } }] },
+              { type: "paragraph", content: [{ type: "image", attrs: { src: uploaded, alt: "Upload" } }] },
+            ],
+          }),
+        },
+      },
+    });
+
+    const created = renderToStaticMarkup(
+      createElement(RecordAuditDetail, {
+        entry: {
+          ...BASE,
+          kind: "record",
+          event: "record.created",
+          changes: {
+            ref: { typeId: "type-1", recordId: "record-1" },
+            fields: [{ fieldId: "notes-1", before: null, after: withImages("notes-1", "Pilot") }],
+            assignments: null,
+            identities: null,
+            links: [],
+            related: [],
+          },
+          members: [],
+          lists: {},
+        } as unknown as Extract<ActivityEntryDto, { kind: "record" }>,
+      }),
+    );
+    const diff = renderRecord([
+      { fieldId: "notes-1", before: richText("notes-1", "Pilot"), after: withImages("notes-1", "Pilot") },
+    ]);
+
+    for (const markup of [created, diff]) {
+      expect(markup).not.toContain(remote);
+      expect(markup).toMatch(/<button[^>]*data-remote-image[^>]*>Editor\.loadRemoteImage<\/button>/);
+      expect(markup).toContain(`src="${uploaded}"`);
+    }
+  });
 });

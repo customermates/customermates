@@ -323,6 +323,96 @@ test("keeps a bulk-edited formatted text on Escape and follows links in display 
   expect(errors).toEqual([]);
 });
 
+test("requests an image from an outside host in notes only after the viewer clicks to load it", async ({
+  page,
+  companyId,
+}) => {
+  test.setTimeout(240000);
+  const errors = collectPageErrors(page);
+  const remote = "https://images.example.net/pixel.png?viewer=1";
+  const ownImage = "/icons/integrations/n8n.svg";
+  const remoteRequests: string[] = [];
+  await page.context().route("https://images.example.net/**", (route) => {
+    remoteRequests.push(route.request().url());
+    return route.fulfill({
+      status: 200,
+      contentType: "image/png",
+      body: Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+        "base64",
+      ),
+    });
+  });
+
+  const dealTypeId = presetId(companyId, "deal");
+  await page.goto(pagePath(page, `/records/${dealTypeId}`));
+  const current = await post(page, "/api/v1/model/read", {});
+  const created = await post(page, "/api/v1/records/mutate", {
+    expectedRevision: current.revision,
+    idempotencyKey: randomUUID(),
+    mutation: {
+      action: "create",
+      typeId: dealTypeId,
+      fields: [
+        {
+          fieldId: presetId(companyId, "deal.name"),
+          value: { kind: "text", value: `Images ${randomUUID().slice(0, 6)}` },
+        },
+        {
+          fieldId: presetId(companyId, "deal.notes"),
+          value: {
+            kind: "richText",
+            documentJson: JSON.stringify({
+              type: "doc",
+              content: [
+                {
+                  type: "paragraph",
+                  content: [
+                    { type: "text", text: "Logo: " },
+                    { type: "image", attrs: { src: remote, alt: "Logo" } },
+                  ],
+                },
+                {
+                  type: "paragraph",
+                  content: [{ type: "image", attrs: { src: ownImage, alt: "Own" } }],
+                },
+              ],
+            }),
+          },
+        },
+      ],
+    },
+  });
+  const dealId = created.refs.find(
+    (ref: { typeId: string }) => ref.typeId === dealTypeId,
+  ).recordId;
+
+  await page.goto(pagePath(page, `/records/${dealTypeId}/${dealId}`));
+  const main = page.getByRole("main");
+  const notes = main.getByRole("textbox", { name: "Notes", exact: true });
+  const field = main
+    .locator("[data-formatted-text-field]")
+    .filter({ has: page.locator("[role=textbox][aria-label=Notes]") });
+  await expect(notes).toContainText("Logo:");
+  await expect(notes.locator(`img[src="${ownImage}"]`)).toBeVisible();
+  const load = notes.getByRole("button", {
+    name: "Load image from images.example.net",
+    exact: true,
+  });
+  await expectHydrated(load);
+  await expect(load).toBeVisible();
+  await expect(notes.locator('img[src^="https://images.example.net/"]')).toHaveCount(0);
+  expect(remoteRequests).toEqual([]);
+
+  await load.click();
+  await expect(notes.locator(`img[src="${remote}"]`)).toBeVisible();
+  await expect(load).toHaveCount(0);
+  await expect.poll(() => remoteRequests).toEqual([remote]);
+  await expect(field).toHaveAttribute("data-state", "display");
+  await expect(main.locator("[data-slot='unsaved-changes-bar']")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("shows the formatting toolbar at rest and formats from it without leaving edit mode", async ({
   page,
   database,

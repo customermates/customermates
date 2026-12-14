@@ -10,7 +10,7 @@ import { Markdown } from "tiptap-markdown";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { baseExtensions } from "./editor-extensions";
+import { editorExtensions } from "./editor-extensions";
 import { headingAnchors } from "./heading-anchor-extension";
 import { findPastedImageUrl } from "./image-extension";
 import { hasMarkdownBlockStructure, parseMarkdownToJSON } from "./editor.utils";
@@ -86,7 +86,7 @@ export function Editor({
     immediatelyRender: false,
     editable: !readOnly,
     extensions: [
-      ...baseExtensions,
+      ...editorExtensions((host) => t("Editor.loadRemoteImage", { host })),
       ...(headingIdPrefix ? [headingAnchors(headingIdPrefix)] : []),
       Placeholder.configure({
         placeholder: t("Editor.placeholder"),

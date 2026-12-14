@@ -6,16 +6,20 @@ import { TableKit } from "@tiptap/extension-table";
 
 import { ImageWithLinkFallback } from "./image-extension";
 
-export const baseExtensions = [
-  StarterKit.configure({
-    heading: {
-      levels: [1, 2, 3],
-    },
-  }),
-  TaskList,
-  TaskItem,
-  ImageWithLinkFallback.configure({ inline: true }),
-  TableKit,
-];
+export function editorExtensions(loadRemoteImageLabel?: (host: string) => string) {
+  return [
+    StarterKit.configure({
+      heading: {
+        levels: [1, 2, 3],
+      },
+    }),
+    TaskList,
+    TaskItem,
+    ImageWithLinkFallback.configure({ inline: true, ...(loadRemoteImageLabel ? { loadRemoteImageLabel } : {}) }),
+    TableKit,
+  ];
+}
+
+export const baseExtensions = editorExtensions();
 
 export const editorSchema = getSchema(baseExtensions);

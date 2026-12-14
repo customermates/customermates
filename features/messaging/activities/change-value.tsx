@@ -9,6 +9,7 @@ import { useMemo, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { markdownImageComponents } from "@/components/editor/markdown-image";
 import { RecordValue } from "@/components/records/record-value";
 import { Avatar } from "@/components/ui/avatar";
 import { EmptyValue } from "@/components/shared/empty-value";
@@ -191,7 +192,9 @@ export function ChangeValue({ value }: { value: ChangeValueDescriptor }) {
     case "richText":
       return (
         <div className="prose prose-sm dark:prose-invert max-w-none">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{value.markdown}</ReactMarkdown>
+          <ReactMarkdown components={markdownImageComponents} remarkPlugins={[remarkGfm]}>
+            {value.markdown}
+          </ReactMarkdown>
         </div>
       );
     case "structured":

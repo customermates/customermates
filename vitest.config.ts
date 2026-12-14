@@ -122,6 +122,7 @@ export const domTestFiles = [
   "components/forms/__tests__/selection-command.test.ts",
   "components/editor/__tests__/email-markdown-editor.test.ts",
   "components/editor/__tests__/editor.dom.test.ts",
+  "components/editor/__tests__/markdown-image.dom.test.tsx",
   "components/editor/__tests__/formatted-text-field.dom.test.ts",
   "components/editor/__tests__/editor-menu.dom.test.ts",
   "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/__tests__/record-channels.dom.test.ts",
