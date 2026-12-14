@@ -223,8 +223,24 @@ export function structuredCallWorstCaseMicrocents(
   prompt: string,
   fallbackSchema?: z.ZodType,
 ): number {
-  const longestSystem = fallbackSchema ? schemaPrompt(system, fallbackSchema) : system;
+  const longestSystem = fallbackSchema ? schemaPrompt(system, structuredWireSchema(fallbackSchema).wire) : system;
   return estimatedCharge(model, promptTokens(longestSystem, prompt), model.maxOutputTokens).costMicrocents;
+}
+
+function hasObjectRoot(schema: z.ZodType): boolean {
+  try {
+    return z.toJSONSchema(schema, { io: "input", unrepresentable: "any" }).type === "object";
+  } catch {
+    return true;
+  }
+}
+
+export function structuredWireSchema<T>(schema: z.ZodType<T>): {
+  wire: z.ZodType<unknown>;
+  unwrap: (value: unknown) => T;
+} {
+  if (hasObjectRoot(schema)) return { wire: schema, unwrap: (value) => value as T };
+  return { wire: z.object({ value: schema }), unwrap: (value) => (value as { value: T }).value };
 }
 
 export async function generateStructuredObject<T>(args: {
@@ -244,6 +260,7 @@ export async function generateStructuredObject<T>(args: {
   rejection?: string;
 }> {
   let inputTokens = promptTokens(args.system, args.prompt);
+  const { wire, unwrap } = structuredWireSchema(args.schema);
   try {
     const options = {
       model: args.model.modelId,
@@ -258,12 +275,12 @@ export async function generateStructuredObject<T>(args: {
     let result: { usage: { inputTokens?: number; outputTokens?: number }; providerMetadata?: unknown };
     let output: T;
     try {
-      const constrained = await generateText({ ...options, output: Output.object({ schema: args.schema }) });
+      const constrained = await generateText({ ...options, output: Output.object({ schema: wire }) });
       result = constrained;
-      output = constrained.output;
+      output = unwrap(constrained.output);
     } catch (error) {
       if (!args.retrySchemaCompilation || !schemaCompilationRejected(error)) throw error;
-      const system = schemaPrompt(args.system, args.schema);
+      const system = schemaPrompt(args.system, wire);
       inputTokens = promptTokens(system, args.prompt);
       const unconstrained = await generateText({ ...options, system });
       const invalid = new NoObjectGeneratedError({
@@ -273,10 +290,10 @@ export async function generateStructuredObject<T>(args: {
         usage: unconstrained.usage,
         finishReason: unconstrained.finishReason,
       });
-      const decoded = readUnconstrainedOutput(invalid, args.schema, args.salvageArrays);
+      const decoded = readUnconstrainedOutput(invalid, wire, args.salvageArrays);
       if (!decoded || !("output" in decoded)) throw invalid;
       result = unconstrained;
-      output = decoded.output;
+      output = unwrap(decoded.output);
     }
     const usage = result.usage;
     const reading = readAgentProviderCharge(result.providerMetadata, args.model.servingProvider);
@@ -299,10 +316,10 @@ export async function generateStructuredObject<T>(args: {
     const scope = failureScope(error);
     if (rejectedBeforeGeneration(error)) return { output: null, charge: null, failure, failureScope: scope };
     const usage = NoObjectGeneratedError.isInstance(error) ? error.usage : undefined;
-    const unconstrained = readUnconstrainedOutput(error, args.schema, args.salvageArrays);
+    const unconstrained = readUnconstrainedOutput(error, wire, args.salvageArrays);
     if (unconstrained && "output" in unconstrained) {
       return {
-        output: unconstrained.output,
+        output: unwrap(unconstrained.output),
         charge: estimatedCharge(
           args.model,
           usage?.inputTokens ?? inputTokens,
