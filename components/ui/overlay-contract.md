@@ -1,6 +1,6 @@
 # Overlay contract
 
-Customermates composes its overlays from the shadcn `new-york-v4` primitives in this directory. The wrappers add the repository's mobile viewport, safe-area, collision, scrolling, dismissal, and focus-return contract. Mechanically decidable rules are enforced by [the convention suite](../../tests/conventions/overlay-contract.test.ts); runtime behavior is exercised in the [overlay gallery](<../../app/[locale]/(protected)/w/[workspace]/test/overlays/page.tsx>).
+Customermates composes its overlays from the shadcn-based primitives in this directory (style `new-york` in `components.json`). The wrappers add the repository's mobile viewport, safe-area, collision, scrolling, dismissal, and focus-return contract. Mechanically decidable rules are enforced by [the convention suite](../../tests/conventions/overlay-contract.test.ts); runtime behavior is exercised in the [overlay gallery](<../../app/[locale]/(protected)/w/[workspace]/test/overlays/page.tsx>).
 
 ## Decision matrix
 
@@ -59,4 +59,4 @@ Nested dropdown submenus cannot always fit beside their parent on a small screen
 
 `SelectContent` deliberately defaults to `position="popper"` rather than shadcn's `item-aligned`. Item-aligned does not provide inline-axis collision avoidance or `--radix-select-content-available-width`; Popper keeps the surface inside the viewport gutter. The shared width cap still protects a call site that opts back into item-aligned.
 
-The `/test/overlays` gallery covers long and overflowing content, German copy, long identifiers, nested states, validation, and many-action layouts. Cases are deep-linkable with `?case=&content=&actions=&anchor=&state=&safe=`.
+The `/test/overlays` gallery covers long and overflowing content, German copy, long identifiers, nested states, validation, and many-action layouts. Cases are deep-linkable with `?case=&content=&actions=&anchor=&state=&safe=`; `open=0` starts a case closed, and `matrixRun` and `matrixCell` label a run of the matrix. The repository has no automated runner for the gallery; it is opened by hand.

@@ -69,7 +69,7 @@ All CRM data runs on one configurable record engine in `features/records/`. No l
 ## Runtime boundaries
 
 - The cloud app runs on Vercel; builds, environments, previews and databases are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
-- Self-hosting uses a two-service Compose definition (`docker-compose.yml`: PostgreSQL 16 and the application image). Workflows run inside the application process (`WORKFLOW_TARGET_WORLD=@workflow/world-postgres`). Plan limits live in `core/commercial/plan-catalog.ts`.
+- Self-hosting uses a two-service Compose definition (`docker-compose.yml`: PostgreSQL 16 and the application image). Workflows run inside the application process (`WORKFLOW_TARGET_WORLD=@workflow/world-postgres`). Plan limits live in `core/commercial/plan-catalog.ts`; a self-hosted instance gets the Starter entitlements with unlimited active automation rules, no hosted AI credits and no file storage cap (`getEffectiveEntitlements` in `ee/subscription/entitlements.ts`).
 - The hosted assistant, routines and AI workspace setup: [Mate assistant](./mate-assistant.md). The workspace Knowledge Base: [Knowledge Base and website import](./knowledge-base.md).
 - CI checks: [Making a product change](./making-a-product-change.md) (What CI runs). Local verification: [Verifying a product change](./verifying-a-change.md).
 
@@ -79,7 +79,7 @@ Background work runs on the Vercel Workflow SDK. The world is resolved at proces
 
 Workflow rules:
 
-- A `"use workflow"` function is a deterministic orchestrator in a sandboxed VM. It cannot import database or Node-only modules, report errors or touch a repository. Every side effect goes in a `"use step"` function.
+- A `"use workflow"` function is a deterministic orchestrator in a sandboxed VM. Its body, and the modules it calls outside steps, cannot use database or Node-only modules, report errors or touch a repository; step bodies are stripped from the workflow bundle, so a workflow file may import such modules for its steps. Every side effect goes in a `"use step"` function.
 - Steps and cron routes call `@SystemInteractor` entry points, never repositories. Authenticated workflows enter through `runAsBackgroundTenant`, which restores owner and tenant before admission and permission checks.
 - Dispatch through `core/utils/background-task.service.ts`; its after-commit behaviour stops work reading uncommitted data.
 - Replay loses the original error class prototype. Classify expected failures by a stable serialized message prefix, never `instanceof`.
@@ -99,7 +99,7 @@ Local development:
 
 | Route | Schedule | Work | Skips |
 | --- | --- | --- | --- |
-| `/api/cron/lifecycle` | daily 09:00 UTC | Trial and subscription lifecycle, legal-document notices, retention pruning (routine runs, draft sends, stored provider webhook events, Trash, expired record files, Knowledge Base gaps), phone-identity normalization, orphan Unipile account sweep, and the sweep that builds Knowledge Base sections for stale or unindexed pages | Demo, Preview |
+| `/api/cron/lifecycle` | daily 09:00 UTC | Trial and subscription lifecycle, legal-document notices, ad-attribution expiry, retention pruning (routine runs, automation rule runs, agent jobs, notifications, incoming webhook deliveries, public form submissions, bookings, draft sends, stored provider webhook events, Trash, expired record files, Knowledge Base gaps), the notification digest, phone-identity normalization and the sweep that builds Knowledge Base sections for stale or unindexed pages; in cloud mode then the offline ad-conversion upload and the orphan Unipile account sweep. Outside cloud mode only the retention block runs | Demo, Preview |
 | `/api/cron/billing-usage` | daily 03:30 UTC | One `reconcile-billing-usage` workflow per workspace so the usage ledger catches seat and channel changes no write path recorded (marked estimated); a workspace that still fails after three retries is reported as an application error | Demo, self-hosted, Preview |
 | `/api/cron/email-presence` | daily 02:40 UTC | Dispatches the email-presence sweeps for connected email accounts | Demo, and any deployment without messaging configured |
 | `/api/cron/reprocess-webhook-events` | every 5 min | Reprocesses deferred provider webhook events; keeps a five-minute minimum event age and an email-delete burst safeguard, so a deferred event normally retries within five to ten minutes; then refreshes the status of connected accounts when Unipile is configured | Demo |

@@ -66,7 +66,7 @@ One durable workflow turns a public website into sourced pages with explicit gap
 
 **Discovery.**
 
-- User agent `Customermates/1.0 (+https://customermates.com/docs/app-assistant; website import)`, `robots.txt` per RFC 9309: longest-match rules, `Crawl-delay` capped at 10 s; an unreachable file ends as `unavailable`, a missing file allows, an explicit block ends as `blocked`.
+- User agent `Customermates/1.0 (+https://customermates.com/docs/app-assistant; website import)`, `robots.txt` per RFC 9309: longest-match rules, `Crawl-delay` capped at 10 s; an unreachable file ends as `unavailable`; a missing file (any 4xx) and a `robots.txt` that redirects off the site, exceeds the redirect limit or is not text are treated as no rules and allow; an explicit block ends as `blocked`.
 - Up to 40 same-site pages (`WIKI_CRAWL_MAX_PAGES`) ranked from sitemaps, `llms.txt` and homepage links by quota: help 18; product, about and customers 8; policies 5; pricing 3; other 6; blog fills leftovers.
 - Five overlapping reads per batch, at least one second apart and respecting robots delay, through the pinned-DNS, redirect- and TLS-checked reader (512,000 bytes, 15 s; `ee/wiki-crawl/website-fetch.ts`).
 - Failed secondary pages are skipped; one useful initial page is enough. No saved source ends as `unavailable` with no paid call.

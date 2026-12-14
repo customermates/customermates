@@ -161,6 +161,7 @@ Useful scripts:
 - `yarn openapi:generate`
 - `yarn db:provision`
 - `yarn db:reset`
+- `yarn verify:fast`
 
 To verify a change, see [Verifying a product change](docs/engineering/verifying-a-change.md); the browser suite and its helpers are described in [tests/e2e/README.md](tests/e2e/README.md).
 

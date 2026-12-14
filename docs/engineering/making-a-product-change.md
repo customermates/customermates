@@ -84,13 +84,13 @@ Verify every pull request with [Verifying a product change](./verifying-a-change
 
 | Profile | Changed paths | Jobs |
 | --- | --- | --- |
-| `docs` | Only Markdown: root `*.md`, `docs/**/*.md`, `.github/**/*.md` | Only `plan` and the `ci` gate |
+| `docs` | Only Markdown: root `*.md`, `docs/**/*.md`, `.github/**/*.md` | Only `plan` and the `ci` gate, plus the `plan` and `e2e` gate jobs of the called `E2E` workflow, which select nothing |
 | `marketing` | Only isolated public-page inputs: `content/`, `app/[locale]/(static)/`, `components/marketing/` and `components/seo/`, selected `core/seo` and `core/fumadocs` files, sitemap, robots and manifest, public marketing images | `static`, the marketing conventions and unit tests, and one Cloud build with a rendered-page crawl (self-hosted instances serve no sitemap) |
 | `full` | Everything else, and any push whose changed files cannot be listed; scheduled and manual runs are always full | Every job below |
 
 Shared routing, layouts, i18n, dependencies, API definitions and all unknown paths deliberately require the full suite. The `ci` job (required) passes only when every job the plan selected has passed.
 
-- `static`: regenerates the OpenAPI, raw-docs, MCP server card and template outputs and fails if the tree changed (`public/v1/openapi.json` is served publicly), type-checks, lints with zero warnings, audits the message catalogs across locales and tests the CI plan itself.
+- `static`: regenerates the OpenAPI, raw-docs, MCP server card and template outputs and fails if the tree changed (`public/v1/openapi.json` is served publicly), type-checks, lints with zero warnings, audits the message catalogs across locales (advisory: `scripts/audit-i18n.ts` fails only with `--strict`, which CI does not pass) and tests the CI plan itself.
 - `vitest (1/4)` to `vitest (4/4)`: the full Vitest suite in four shards with database tests (`RUN_DATABASE_TESTS=true`) on PostgreSQL 17 with pgvector. A template database is migrated and seeded twice to prove idempotency, and each shard runs against its own copy; files are balanced by `tests/vitest-durations.json`. A failed test is retried once and a test that passes only on the retry is reported as flaky.
 - `self-hosted-postgres-16`: migrations and seed twice on PostgreSQL 16, protecting the customer Compose contract.
 - `browser` (`.github/workflows/e2e.yml`, called by `Tests`, so `ci` also waits for browsers and rendered pages): Playwright against production builds. Each mode is built once and shared by its shards and by the page crawler; each shard has its own server and database; each target runs in eight shards. Pull requests run Cloud Chromium and self-hosted Chromium plus one short Firefox smoke shard. `main`, the nightly run and manual dispatch cover all five targets (`cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`) and publish a `known-failures-candidate` artifact. Only failures missing from `tests/e2e/known-failures.json` fail the check.

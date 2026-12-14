@@ -154,7 +154,7 @@
         "paths": [
           {
             "importNames": ["useRouter"],
-            "message": "Import useRouter from '@/i18n/navigation' so navigation flows through the unsaved-changes guard. The only exception is components/entity-detail/hooks/use-entity-drawer-stack.ts, which intentionally uses the raw router for drawer-stack query writes that do not change the page.",
+            "message": "Import useRouter from '@/i18n/navigation' so navigation flows through the unsaved-changes guard.",
             "name": "next/navigation"
           },
           {

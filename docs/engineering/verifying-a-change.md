@@ -23,7 +23,7 @@ Options: `--base origin/main`, `--offload [targets]` / `--no-offload`, `--no-e2e
 ## Single steps
 
 - `yarn test:shards`: the Vitest suite in parallel shards, each against its own copy of a migrated and seeded database. `--changed origin/main` runs only affected files.
-- `yarn test:e2e:matrix --targets all --offload self-hosted-chromium,cloud-webkit,cloud-mobile`: the Playwright matrix. Targets: `cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`. One production build per mode is reused across browsers and later runs until non-test sources change. Pass spec files after `--` to run a subset, for example `-- tests/e2e/pricing.spec.ts --repeat-each 3`.
+- `yarn test:e2e:matrix --targets all --offload self-hosted-chromium,cloud-webkit,cloud-mobile`: the Playwright matrix. Targets: `cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`. One production build per mode is reused across browsers and later runs until non-test sources change. Pass spec files after `--` to run a subset, for example `-- tests/e2e/pricing.spec.ts --repeat-each 3`. No target starts a demo-mode server, so `workspace-demo.spec.ts` (which runs only with `APP_MODE=demo`) is skipped in every target.
 - `yarn test:migrations`: fresh database on PostgreSQL 17 and 16 (migrate, seed twice, `migrate status`, schema diff) and an upgrade from a database migrated and seeded by `origin/main`'s own code.
 - `yarn verify:live`: live draft sends through the Unipile development application (see below).
 
