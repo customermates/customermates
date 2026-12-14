@@ -435,6 +435,115 @@ describe("structured output the provider did not constrain", () => {
     expect(result.output).toEqual({ status: "refused", reason: "unsupported" });
   });
 
+  it("refuses an unconstrained answer that leaves out the value wrapper it was asked for", async () => {
+    const unwrapped = JSON.stringify({ status: "refused", reason: "unsupported" });
+    rejectWith(
+      new ai.NoObjectGeneratedError({
+        message: "no object",
+        text: unwrapped,
+        response: { id: "r", timestamp: new Date(0), modelId: "m" },
+        usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 },
+        finishReason: "stop",
+      } as never),
+    );
+    const result = await generateStructuredObject({
+      label: "Automation composer",
+      model: AGENT_MODELS.setupDrafting,
+      schema: ComposeModelOutputSchema,
+      system: "system",
+      prompt: "prompt",
+    });
+
+    expect(result.output).toBeNull();
+    expect(result.rejection).toMatch(/^The answer did not match the required structure: value: /);
+  });
+
+  it("refuses an unwrapped answer after a schema compilation retry, where the prompt names the wrapper", async () => {
+    provider.generate
+      .mockRejectedValueOnce(
+        new ai.APICallError({
+          message: "The compiled grammar is too large, which would cause performance issues.",
+          url: "https://gateway.invalid",
+          requestBodyValues: {},
+          statusCode: 400,
+        }),
+      )
+      .mockResolvedValueOnce({
+        text: JSON.stringify({ status: "refused", reason: "unclear" }),
+        usage: { inputTokens: 5, outputTokens: 5, totalTokens: 10 },
+        response: { id: "r", timestamp: new Date(0), modelId: "m" },
+        finishReason: "stop",
+      });
+    const result = await generateStructuredObject({
+      label: "Automation composer",
+      model: AGENT_MODELS.setupDrafting,
+      schema: ComposeModelOutputSchema,
+      system: "system",
+      prompt: "prompt",
+      retrySchemaCompilation: true,
+    });
+
+    expect(provider.generate.mock.calls[1][0].system).toContain('"required":["value"]');
+    expect(result.output).toBeNull();
+    expect(result.rejection).toMatch(/value/);
+  });
+
+  describe("an array-rooted schema", () => {
+    const schema = z.array(z.object({ name: z.string() }));
+
+    it("is sent wrapped in an object root and its answer comes back as the array", async () => {
+      provider.generate.mockResolvedValue({
+        output: { value: [{ name: "Ada" }, { name: "Linus" }] },
+        usage: { inputTokens: 10, outputTokens: 5 },
+      });
+      const result = await generateStructuredObject({
+        label: "List",
+        model: AGENT_MODELS.setupDrafting,
+        schema,
+        system: "s",
+        prompt: "p",
+      });
+
+      expect(result.output).toEqual([{ name: "Ada" }, { name: "Linus" }]);
+      const sent = provider.generate.mock.calls[0][0].output;
+      const jsonSchema = (await sent.responseFormat).schema as {
+        type?: string;
+        properties?: Record<string, { type?: string }>;
+      };
+      expect(jsonSchema.type).toBe("object");
+      expect(jsonSchema.properties?.value?.type).toBe("array");
+    });
+
+    it("recovers a wrapped array from unconstrained text and refuses a bare array", async () => {
+      const unconstrained = (text: string) =>
+        new ai.NoObjectGeneratedError({
+          message: "no object",
+          text,
+          response: { id: "r", timestamp: new Date(0), modelId: "m" },
+          usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 },
+          finishReason: "stop",
+        } as never);
+      const run = () =>
+        generateStructuredObject({
+          label: "List",
+          model: AGENT_MODELS.setupDrafting,
+          schema,
+          system: "s",
+          prompt: "p",
+        });
+
+      rejectWith(unconstrained(JSON.stringify({ value: [{ name: "Ada" }] })));
+      expect((await run()).output).toEqual([{ name: "Ada" }]);
+
+      rejectWith(unconstrained(JSON.stringify([{ name: "Ada" }])));
+      const bare = await run();
+      expect(bare.output).toBeNull();
+      expect(bare.rejection).toBe(
+        "The answer did not match the required structure: (root): Invalid input: expected object, received array.",
+      );
+    });
+  });
+
   it("sends an object-rooted schema unchanged", () => {
     const schema = z.object({ title: z.string() });
     expect(structuredWireSchema(schema).wire).toBe(schema);
