@@ -228,9 +228,7 @@ export class WikiWebsiteCrawlService extends UserAccessor {
             try {
               source = await this.network.fetchSource(target.url, this.scope(crawl), robots);
             } catch (error) {
-              ErrorReporter.captureException(error, {
-                tags: { kind: "wiki-crawl-fetch-source", companyId: this.companyId },
-              });
+              ErrorReporter.captureException(error, { tags: { kind: "wiki-crawl-fetch-source" } });
               await this.repo.updateTargetStatus(crawlId, target.url, "failed");
               return;
             }

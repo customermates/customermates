@@ -9,7 +9,7 @@ export function agentBatchContainsWebCall(messages: readonly unknown[] = [], too
   for (const raw of [...messages].reverse()) {
     const message = jsonObject(raw);
     if (message?.role !== "assistant" || !Array.isArray(message.content)) continue;
-    const parts = message.content.map(record);
+    const parts = message.content.map(jsonObject);
     if (!parts.some((part) => part?.type === "tool-call" && part.toolCallId === toolCallId)) continue;
     return parts.some(
       (part) => part?.type === "tool-call" && typeof part.toolName === "string" && isAgentWebTool(part.toolName),

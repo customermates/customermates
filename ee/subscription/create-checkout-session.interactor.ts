@@ -45,7 +45,7 @@ export class CreateCheckoutSessionInteractor extends UserAccessor {
     private repo: CreateCheckoutCompanyRepo,
     private userRepo: CountActiveUsersRepo,
     private companyRepo: GetCompanyRepo,
-    private pauses?: Pick<FreePlanMemberRepo, "countPlanPausedMembersUnscoped">,
+    private pauses: Pick<FreePlanMemberRepo, "countPlanPausedMembersUnscoped">,
   ) {
     super();
   }
@@ -74,7 +74,7 @@ export class CreateCheckoutSessionInteractor extends UserAccessor {
     try {
       const [activeUsersCount, pausedMembersCount] = await Promise.all([
         this.userRepo.countActiveUsers(),
-        this.pauses ? this.pauses.countPlanPausedMembersUnscoped(this.companyId) : Promise.resolve(0),
+        this.pauses.countPlanPausedMembersUnscoped(this.companyId),
       ]);
       const workspaceName = (await this.companyRepo.findCompanyOrThrow()).name?.trim();
 

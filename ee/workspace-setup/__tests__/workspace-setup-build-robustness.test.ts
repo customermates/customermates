@@ -111,7 +111,10 @@ async function writtenAnswerPages() {
 function buildService(
   repo: ReturnType<typeof memoryRepo>,
   postalCodes = { lookup: vi.fn(() => Promise.resolve({ status: "unavailable" as const })) },
-  wiki: { readPage?: { invoke: ReturnType<typeof vi.fn> }; updatePage?: { invoke: ReturnType<typeof vi.fn> } } = {},
+  wiki: { readPage: { invoke: ReturnType<typeof vi.fn> }; updatePage: { invoke: ReturnType<typeof vi.fn> } } = {
+    readPage: { invoke: vi.fn(() => Promise.resolve({ ok: false })) },
+    updatePage: { invoke: vi.fn() },
+  },
 ) {
   const models = { generate: vi.fn(), drainWarnings: () => [] };
   const records = {
@@ -135,7 +138,7 @@ function buildService(
     createPages as never,
     unused,
     postalCodes as never,
-    undefined,
+    { invoke: vi.fn(() => Promise.resolve({ ok: true })) } as never,
     wiki.readPage as never,
     wiki.updatePage as never,
   );

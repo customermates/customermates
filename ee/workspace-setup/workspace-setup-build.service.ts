@@ -200,12 +200,10 @@ export class WorkspaceSetupBuildService extends UserAccessor {
     private mutateRecord: Pick<MutateRecordInteractor, "invoke">,
     private createPages: Pick<CreateWikiPagesInteractor, "invoke">,
     private savePlanner: Pick<SavePlannerInteractor, "invoke">,
-    private postalCodes: Pick<PostalCodeService, "lookup"> = {
-      lookup: () => Promise.resolve({ status: "unavailable" }),
-    },
-    private shareView?: Pick<ShareDataViewInteractor, "invoke">,
-    private readPage?: Pick<GetWikiPageInteractor, "invoke">,
-    private updatePage?: Pick<UpdateWikiPageInteractor, "invoke">,
+    private postalCodes: Pick<PostalCodeService, "lookup">,
+    private shareView: Pick<ShareDataViewInteractor, "invoke">,
+    private readPage: Pick<GetWikiPageInteractor, "invoke">,
+    private updatePage: Pick<UpdateWikiPageInteractor, "invoke">,
   ) {
     super();
   }
@@ -481,15 +479,15 @@ export class WorkspaceSetupBuildService extends UserAccessor {
     const pages: SetupLinkedPage[] = [];
     for (const entry of done.pages) {
       if (entry.key === SETUP_ANSWER_GUIDE_KEY || !entry.pageId) continue;
-      const read = this.readPage ? await this.readPage.invoke({ id: entry.pageId }) : null;
-      if (read && !read.ok) continue;
-      if (read) loaded.set(entry.key, read.data);
+      const read = await this.readPage.invoke({ id: entry.pageId });
+      if (!read.ok) continue;
+      loaded.set(entry.key, read.data);
       pages.push({
         key: entry.key,
-        title: read?.data.title ?? entry.title,
+        title: read.data.title,
         pageId: entry.pageId,
         kind: kinds.get(entry.key) ?? null,
-        wikiKind: read?.data.kind ?? "knowledge",
+        wikiKind: read.data.kind,
       });
     }
     const lists = setupBuiltLists(setup.results);
@@ -501,7 +499,7 @@ export class WorkspaceSetupBuildService extends UserAccessor {
       if (guide) await create(SETUP_ANSWER_GUIDE_KEY, guide);
     }
     const guideEntry = done.pages.find(({ key, pageId }) => key === SETUP_ANSWER_GUIDE_KEY && pageId);
-    if (guideEntry?.pageId && this.updatePage) {
+    if (guideEntry?.pageId) {
       const listsByKind = setupPageLists(setup.plan, lists);
       for (const page of pages) {
         const current = loaded.get(page.key);
@@ -685,10 +683,8 @@ export class WorkspaceSetupBuildService extends UserAccessor {
         if (!created.ok) throw phaseFailure(failureOf(created.error));
         id = created.data.id;
       }
-      if (this.shareView) {
-        const shared = await this.shareView.invoke({ id, visibility: "workspace", roleIds: [] });
-        if (!shared.ok) throw phaseFailure(failureOf(shared.error));
-      }
+      const shared = await this.shareView.invoke({ id, visibility: "workspace", roleIds: [] });
+      if (!shared.ok) throw phaseFailure(failureOf(shared.error));
       views.push({
         id,
         listId: draft.surfaceKey.slice("records:".length),
