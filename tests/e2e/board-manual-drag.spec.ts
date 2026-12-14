@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { Locator, Page, TestInfo } from "@playwright/test";
 
 import { pagePath } from "./app-paths";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { secondUser } from "./second-user";
 import { presetId } from "../../features/records/crm-preset";
@@ -49,7 +49,7 @@ test("reorders board cards by dragging within and across columns in manual order
   database,
   companyId,
 }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "Pointer dragging is covered on desktop; touch uses a long press");
+  desktopOnly("Pointer dragging is covered on desktop; touch uses a long press");
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const id = (key: string) => presetId(companyId, key);

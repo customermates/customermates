@@ -5,15 +5,15 @@ import { randomUUID } from "node:crypto";
 
 import { appPath, pagePath } from "./app-paths";
 import { mintApiKey } from "./api-key";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { openItemMenu } from "./item-actions";
 import { openSidebar } from "./sidebar";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
-import { e2eAppMode, setActiveWorkspace, signInLogin } from "./workspace-switching";
+import { setActiveWorkspace, signInLogin } from "./workspace-switching";
 
 import { presetId } from "@/features/records/crm-preset";
 
-test.skip(e2eAppMode() !== "cloud", "The Free plan exists on Customermates Cloud only");
+cloudOnly("The Free plan exists on Customermates Cloud only");
 
 const DAY_MS = 86_400_000;
 

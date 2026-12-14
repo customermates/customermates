@@ -312,7 +312,6 @@ test("opens a record on Enter for a two-word partial name without calling the re
   page,
   companyId,
 }) => {
-  test.setTimeout(120000);
   const id = (key: string) => presetId(companyId, key);
   const model = RecordModelSchema.parse(await api(page, "/api/v1/model/read", {}));
   const suffix = randomUUID().slice(0, 6);

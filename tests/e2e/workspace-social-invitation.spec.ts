@@ -4,16 +4,17 @@ import type { Page } from "@playwright/test";
 import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { collectPageErrors, expect, test } from "./fixtures";
+import { publicPath, publicUrlPattern } from "./app-paths";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { expectedAuthorization, routeSocialProvider } from "./social-sign-in";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { inviteToken, joinFromInvitation } from "./workspace-membership";
-import { activeWorkspaceOf, clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
+import { activeWorkspaceOf, clickHydrated, expectHydrated } from "./workspace-switching";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { localOAuthAuthorizationEndpoints } from "./local-oauth-provider.mjs";
 
-test.skip(e2eAppMode() !== "cloud", "The local OAuth provider stands in for the cloud's Google and Microsoft clients");
+cloudOnly("The local OAuth provider stands in for the cloud's Google and Microsoft clients");
 
 async function continueWithProvider(page: Page, provider: "Google" | "Microsoft") {
   const actions = serverActionIds("app/[locale]/(public)/auth/actions.ts", `continueWith${provider}Action`);
@@ -52,11 +53,11 @@ async function membershipsIn(database: Client, companyId: string, email: string)
 }
 
 async function openInvitationSignedOut(page: Page, token: string, entry: "signin" | "signup") {
-  await page.goto(`/en/invitation/${token}`);
-  await expect(page).toHaveURL(/\/en\/auth\/signup\?intent=/);
+  await page.goto(publicPath(`/invitation/${token}`));
+  await expect(page).toHaveURL(publicUrlPattern("/auth/signup\\?intent="));
   if (entry === "signin") {
     await page.getByRole("link", { name: "Sign in →", exact: true }).click();
-    await expect(page).toHaveURL(/\/en\/auth\/signin\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signin\\?intent="));
   }
 }
 
@@ -93,7 +94,7 @@ test("an existing login signs in with Google from an invitation, lands on the jo
     ).toBeVisible();
     await continueWithProvider(page, "Google");
 
-    await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
     await expect(page.getByRole("heading", { level: 1, name: "Join Hoffmann Consulting", exact: true })).toBeVisible();
     await expect(page.getByText(`Signed in as ${email}`, { exact: false })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("ws-social-join-card.png"), fullPage: true });
@@ -103,7 +104,7 @@ test("an existing login signs in with Google from an invitation, lands on the jo
     ]);
 
     await joinFromInvitation(page);
-    await expect(page).toHaveURL(/\/en\/auth\/pending$/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/pending$"));
     expect(await membershipsIn(database, inviter.companyId, email)).toEqual([
       { status: "pendingAuthorization", roleId: null },
     ]);
@@ -135,7 +136,7 @@ test("a new Google login from an invitation gets the invitation flow and waits f
     await clickHydrated(page.getByRole("tab", { name: englishMessages.AuthMethods.tabs.sso, exact: true }));
     await clickHydrated(page.getByRole("button", { name: "Register with Google", exact: true }));
 
-    await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
     await expect(
       page.getByRole("heading", {
         level: 1,
@@ -153,7 +154,7 @@ test("a new Google login from an invitation gets the invitation flow and waits f
     expect(await membershipsIn(database, inviter.companyId, email)).toEqual([]);
 
     await clickHydrated(page.getByRole("link", { name: englishMessages.InvitationCard.joinAction, exact: true }));
-    await expect(page).toHaveURL(/\/en\/onboarding\/wizard\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/onboarding/wizard\\?intent="));
     await expect(
       page.getByText(
         englishMessages.OnboardingWizard.steps.profile.invitedSubtitleNamed.replace("{workspace}", "Hoffmann Consulting"),
@@ -206,7 +207,7 @@ test("a Google login with another e-mail than the invited person sees whom it is
 
     await openInvitationSignedOut(page, token, "signin");
     await continueWithProvider(page, "Google");
-    await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
     await expect(page.getByRole("heading", { level: 1, name: "Join Hoffmann Consulting", exact: true })).toBeVisible();
     await expect(page.getByText(`Signed in as ${otherEmail}`, { exact: false })).toBeVisible();
     await expect(page.getByText(invitedEmail, { exact: false })).toHaveCount(0);
@@ -214,7 +215,7 @@ test("a Google login with another e-mail than the invited person sees whom it is
     await clickHydrated(
       page.getByRole("button", { name: englishMessages.WorkspaceInvitation.otherAccount, exact: true }),
     );
-    await expect(page).toHaveURL(/\/en\/auth\/signup\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signup\\?intent="));
     expect(await membershipsIn(database, inviter.companyId, otherEmail)).toEqual([]);
     const sessions = await database.query<{ count: number }>(
       'SELECT COUNT(*)::int AS count FROM "AuthSession" WHERE "userId"=$1',
@@ -224,12 +225,12 @@ test("a Google login with another e-mail than the invited person sees whom it is
 
     google.signInAs(providerIdentity(invitedEmail, "Browser Administrator"));
     await page.getByRole("link", { name: "Sign in →", exact: true }).click();
-    await expect(page).toHaveURL(/\/en\/auth\/signin\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signin\\?intent="));
     await continueWithProvider(page, "Google");
-    await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
     await expect(page.getByText(`Signed in as ${invitedEmail}`, { exact: false })).toBeVisible();
     await joinFromInvitation(page);
-    await expect(page).toHaveURL(/\/en\/auth\/pending$/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/pending$"));
     expect(await membershipsIn(database, inviter.companyId, invitedEmail)).toEqual([
       { status: "pendingAuthorization", roleId: null },
     ]);
@@ -260,7 +261,7 @@ test("an existing login signs in with Microsoft from an invitation and joins the
 
     await openInvitationSignedOut(page, token, "signin");
     await continueWithProvider(page, "Microsoft");
-    await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
     await expect(page.getByRole("heading", { level: 1, name: "Join Hoffmann Consulting", exact: true })).toBeVisible();
     expect(microsoft.authorizations).toEqual([
       { ...expectedAuthorization("microsoft", baseUrl), state: expect.any(String) },
@@ -269,7 +270,7 @@ test("an existing login signs in with Microsoft from an invitation and joins the
       { authUserId: workspace.authUserId, providerId: "microsoft", accountId: identity.sub },
     ]);
     await joinFromInvitation(page);
-    await expect(page).toHaveURL(/\/en\/auth\/pending$/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/pending$"));
     expect(await membershipsIn(database, inviter.companyId, email)).toEqual([
       { status: "pendingAuthorization", roleId: null },
     ]);

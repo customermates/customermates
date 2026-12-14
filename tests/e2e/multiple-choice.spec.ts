@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { addFromConfigure, openConfigure, openDrawerTab, saveDrawer } from "./configure";
-import { test, expect } from "./fixtures";
+import { test, expect, desktopOnly } from "./fixtures";
 import { companyPath } from "./app-paths";
 
 
@@ -10,7 +10,7 @@ test("creates a multiple choice field and edits, filters, bulk edits and groups 
   page,
   companyId,
 }, testInfo) => {
-  test.skip(Boolean(test.info().project.use.isMobile), "Bulk edits and in-place cell edits belong to the desktop table; phone rows have neither");
+  desktopOnly("Bulk edits and in-place cell edits belong to the desktop table; phone rows have neither");
   test.setTimeout(300000);
   const typeId = presetId(companyId, "organization");
   const suffix = randomUUID().slice(0, 6);

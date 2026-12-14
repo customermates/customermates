@@ -119,7 +119,7 @@ export async function addBrowserWorkspace(database: Client, workspace: BrowserWo
   return { companyId, userId, slug: fixtureWorkspaceSlug(companyId) };
 }
 
-export async function removeBrowserWorkspace(database: Client, workspace: BrowserWorkspace) {
+export async function removeBrowserWorkspace(database: Client, workspace: { companyId: string; authUserId: string }) {
   await inTransaction(database, async () => {
     const { rows } = await database.query<{ id: string }>(
       'SELECT id FROM "Company" WHERE id=$1 OR "createdByAuthUserId"=$2 ORDER BY id',

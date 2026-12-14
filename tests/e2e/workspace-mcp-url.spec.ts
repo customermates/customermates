@@ -12,7 +12,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { z } from "zod";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath } from "./app-paths";
+import { appPath, publicUrlPattern } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
@@ -110,7 +110,7 @@ async function initialize(mcpUrl: string, credential: Record<string, string>) {
 
 async function approveOnConsentScreen(page: Page, authorizationUrl: URL, workspaceName: string) {
   await page.goto(authorizationUrl.toString());
-  await expect(page).toHaveURL(/\/en\/auth\/mcp-consent\?/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/mcp-consent\\?"));
   await expect(
     page.getByRole("heading", { level: 1, name: `Connect Claude to ${workspaceName}`, exact: true }),
   ).toBeVisible();

@@ -2,8 +2,8 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { companyPath } from "./app-paths";
-import { expect, test } from "./fixtures";
+import { appPath, appUrlPattern, companyPath, publicPath, recordRedirects } from "./app-paths";
+import { cloudOnly, expect, test } from "./fixtures";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -11,8 +11,8 @@ test("the sign-in page is served prerendered, with the form already in the docum
   browser,
   request,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "The self-hosted build renders its pages on first request");
-  const response = await request.get("/en/auth/signin");
+  cloudOnly("The self-hosted build renders its pages on first request");
+  const response = await request.get(publicPath("/auth/signin"));
   expect(response.status()).toBe(200);
   expect(response.headers()["x-nextjs-prerender"]).toMatch(/^1(, 1)*$/);
   const html = await response.text();
@@ -21,7 +21,7 @@ test("the sign-in page is served prerendered, with the form already in the docum
 
   const visitor = await anonymous(browser, testInfo);
   try {
-    await visitor.page.goto("/en/auth/signin");
+    await visitor.page.goto(publicPath("/auth/signin"));
     await expect(visitor.page.locator('[data-sign-in-entry="ready"]')).toBeAttached();
     await expect(visitor.page.locator("#email")).toBeVisible();
     expect(visitor.errors).toEqual([]);
@@ -31,9 +31,26 @@ test("the sign-in page is served prerendered, with the form already in the docum
 });
 
 test("a signed-in visitor who opens the sign-in page is sent on to the app", async ({ page }) => {
-  await page.goto("/en/auth/signin");
+  await page.goto(publicPath("/auth/signin"));
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.locator("#dashboard-add-widget")).toBeVisible();
+});
+
+test("a signed-in visit to the locale root opens the dashboard in that locale without an unlocalized hop", async ({
+  page,
+  workspace,
+}) => {
+  test.skip(e2eAppMode() === "demo", "Demo mode signs every visitor in as the shared demo account");
+  const redirects = recordRedirects(page);
+
+  await page.goto(publicPath("/"));
+
+  await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
+  expect(
+    redirects.filter((path) => path === publicPath("/dashboard") || path === appPath(workspace.slug, "/dashboard")),
+  ).not.toEqual([]);
+  expect(redirects).not.toContain("/dashboard");
+  expect(redirects).not.toContain(`/w/${workspace.slug}/dashboard`);
 });
 
 test("signing in from a link to a protected page returns to that page", async ({

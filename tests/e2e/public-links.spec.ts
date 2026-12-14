@@ -6,6 +6,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { expect, test, collectPageErrors } from "./fixtures";
 import { companyPath } from "./app-paths";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
+import { e2eAppMode } from "./workspace-switching";
 import { postOk } from "./api";
 import { applyPaletteSearch, clearPaletteSearch, openFilterPalette } from "./filter-palette";
 import { anonymous, createView, openShareDialog, rail, readModel, saveRole, teammate } from "./view-sharing-helpers";
@@ -98,7 +99,7 @@ test("publishes a dashboard view by public link for outsiders, read-only, and st
     await expect(outsider.page.locator("#global-data-views")).toHaveCount(0);
     await expect(outsider.page.locator("#dashboard-add-widget")).toHaveCount(0);
     await expect(outsider.page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/u);
-    if (process.env.APP_MODE === "self-hosted") {
+    if (e2eAppMode() === "self-hosted") {
       await expect(outsider.page.locator("#public-link-badge")).toHaveCount(0);
     } else {
       await expect(outsider.page.locator("#public-link-badge")).toHaveAttribute(
@@ -300,7 +301,7 @@ test("publishes a list view by public link with only its visible columns, read-o
     await outsider.page.keyboard.press("Escape");
     await expect(outsider.page.locator("#global-data-views")).toHaveCount(0);
     await expect(outsider.page.locator("header")).toHaveCount(0);
-    if (process.env.APP_MODE === "self-hosted") {
+    if (e2eAppMode() === "self-hosted") {
       await expect(outsider.page.locator("#public-link-badge")).toHaveCount(0);
       await expect(outsider.page.locator("#public-list-export")).toHaveCount(0);
     } else {

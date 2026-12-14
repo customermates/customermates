@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { existsSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
 import { Client } from "pg";
+import { resolveAppMode } from "../../core/config/environment";
 import { localE2eEnvironment } from "./local-environment";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { BrowserDiagnostics } from "./browser-diagnostics";
@@ -125,3 +126,18 @@ export const test = base.extend<Fixtures>({
 });
 export { collectPageErrors } from "./browser-diagnostics";
 export { expect };
+
+/** Skips the current test, describe block or file unless the server runs as the cloud service. */
+export function cloudOnly(reason: string) {
+  test.skip(resolveAppMode(process.env) !== "cloud", reason);
+}
+
+/** Skips the current test on a phone project; call it on the first line of the test. */
+export function desktopOnly(reason: string) {
+  test.skip(Boolean(test.info().project.use.isMobile), reason);
+}
+
+/** Skips the current test unless it runs on a phone project; call it on the first line of the test. */
+export function phoneOnly(reason: string) {
+  test.skip(!test.info().project.use.isMobile, reason);
+}

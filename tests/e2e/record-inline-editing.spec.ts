@@ -3,8 +3,8 @@ import type { Locator, Page } from "@playwright/test";
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { RecordOperationResultSchema } from "../../features/records/record-query.schema";
-import { anyWorkspaceUrlPattern, companyPath, companyUrlPattern, pagePath } from "./app-paths";
-import { expect, test, collectPageErrors } from "./fixtures";
+import { anyWorkspaceUrlPattern, companyPath, companyUrlPattern, pagePath, publicPath } from "./app-paths";
+import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { openItemMenu } from "./item-actions";
 import { openSidebar } from "./sidebar";
@@ -262,7 +262,7 @@ test("edits every field type inline in rows and on board cards, with validation,
   companyId,
   isMobile,
 }, testInfo) => {
-  test.skip(isMobile, "Table cells edit in place on the desktop table; phone rows render no table cells");
+  desktopOnly("Table cells edit in place on the desktop table; phone rows render no table cells");
   test.setTimeout(240000);
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   const typeId = await createLabList(page, presetId(companyId, "contact"));
@@ -527,7 +527,7 @@ test("rows keep the row click on calculated values, toggle in selection mode and
   companyId,
   isMobile,
 }) => {
-  test.skip(isMobile, "Row selection and in-place cell editing belong to the desktop table; phone rows have neither");
+  desktopOnly("Row selection and in-place cell editing belong to the desktop table; phone rows have neither");
   test.setTimeout(180000);
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   const typeId = await createLabList(page, presetId(companyId, "contact"));
@@ -588,7 +588,7 @@ test("grouped tables show a quiet group band that adds into the group and hide t
   companyId,
   isMobile,
 }) => {
-  test.skip(isMobile, "The group band with Add and the hidden grouped column belong to the desktop table");
+  desktopOnly("The group band with Add and the hidden grouped column belong to the desktop table");
   test.setTimeout(180000);
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   const typeId = await createLabList(page, presetId(companyId, "contact"));
@@ -799,7 +799,7 @@ test("edits built-in assignees across table, card, phone and pinned detail contr
       await expect(trigger).toContainText("Browser Administrator");
     }
   }
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   await openSidebar(page);
   await page.locator(`[id="nav-records:${typeId}"]`).click();
   await expect(page).toHaveURL(anyWorkspaceUrlPattern(`/records/${typeId}(\\?|$)`));

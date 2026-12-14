@@ -1,5 +1,5 @@
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appUrlPattern } from "./app-paths";
+import { appUrlPattern, publicPath, publicUrlPattern } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { addBrowserWorkspace } from "./workspace";
 import {
@@ -25,9 +25,9 @@ test("a pending membership waits on its approval screen and leaves the way to th
   const second = await addBrowserWorkspace(database, workspace, "Bergmann Steuern");
   await setMembershipStatus(database, second, "pendingAuthorization");
   await setActiveWorkspace(database, workspace, second.companyId);
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
 
-  await expect(page).toHaveURL(/\/en\/auth\/pending$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/pending$"));
   await expect(page.getByRole("heading", { level: 1, name: englishMessages.PendingCard.title })).toBeVisible();
   await expect(
     page.getByText(englishMessages.PendingCard.subtitle.replace("{workspace}", "Bergmann Steuern"), { exact: true }),
@@ -58,9 +58,9 @@ test("a deactivated membership explains itself and leaves the way to the other w
   const second = await addBrowserWorkspace(database, workspace, "Bergmann Steuern");
   await setMembershipStatus(database, second, "inactive");
   await setActiveWorkspace(database, workspace, second.companyId);
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
 
-  await expect(page).toHaveURL(/\/en\/auth\/error\?type=inactiveUser$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/error\\?type=inactiveUser$"));
   await expect(
     page.getByRole("heading", {
       level: 1,

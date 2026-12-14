@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { appPath } from "./app-paths";
+import { appPath, publicPath } from "./app-paths";
 import { BrowserDiagnostics, expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
@@ -28,7 +28,7 @@ test("an expected 404 document and sandboxed requests leave unrelated API and ch
     const errors = collectPageErrors(page);
     const notFound = expectNotFoundDocuments(page);
 
-    const response = await page.goto(`/en/diagnostics-probe-missing/${randomUUID()}`);
+    const response = await page.goto(publicPath(`/diagnostics-probe-missing/${randomUUID()}`));
     expect(response?.status()).toBe(404);
     await page.evaluate(async () => {
       const api = await fetch("/api/v1/diagnostics-probe-missing", { method: "POST", body: "{}" });
@@ -83,7 +83,7 @@ test("an injected server error fails the test on every browser", async ({ page, 
     return answer.status;
   });
   expect(status).toBe(500);
-  expect((await page.goto("/en/diagnostics-probe-error-page"))?.status()).toBe(500);
+  expect((await page.goto(publicPath("/diagnostics-probe-error-page")))?.status()).toBe(500);
   await expect
     .poll(() => diagnostics.unexpected.map(({ source }) => new URL(source).pathname).sort())
     .toEqual(["/api/v1/diagnostics-probe-error", "/en/diagnostics-probe-error-page"]);

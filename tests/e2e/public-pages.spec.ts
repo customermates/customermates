@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { publicPath } from "./app-paths";
 import { expect, test } from "./fixtures";
 import { anonymous } from "./view-sharing-helpers";
 import { e2eAppMode } from "./workspace-switching";
@@ -15,7 +16,7 @@ async function openHomepage(page: Page, theme: (typeof THEMES)[number], reducedM
       return;
     }
   }, theme);
-  await page.goto("/en");
+  await page.goto(publicPath("/"));
   await expect(page.locator("html")).toHaveClass(theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b)/);
   const film = page.locator("[data-product-film]");
   await film.scrollIntoViewIfNeeded();
@@ -112,7 +113,7 @@ test.describe("homepage film", () => {
     try {
       const { page } = visitor;
       await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
-      await page.goto("/en");
+      await page.goto(publicPath("/"));
       const video = page.locator("[data-product-film] video");
       await page.waitForLoadState("load");
       expect(
@@ -148,24 +149,24 @@ test.describe("public navbar", () => {
       const login = actions.getByRole("link", { name: "Login", exact: true });
       const trial = header.locator("[data-public-nav-trial]");
 
-      await page.goto("/en/auth/signin");
+      await page.goto(publicPath("/auth/signin"));
       await expect(header.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
       await expect(actions).toHaveCount(0);
       await expect(header.getByRole("link", { name: "Login", exact: true })).toHaveCount(0);
       await expect(trial).toHaveCount(0);
 
-      await page.goto("/en");
+      await page.goto(publicPath("/"));
       await expect(actions).toBeVisible();
       await expect(login).toBeVisible();
       await expect(trial).toBeVisible();
       await expect(trial).toHaveText("Start free trial");
 
-      await page.goto("/en/auth/signup");
+      await page.goto(publicPath("/auth/signup"));
       await expect(actions).toBeVisible();
       await expect(login).toBeVisible();
       await expect(trial).toHaveCount(0);
 
-      await page.goto("/en/auth/signin");
+      await page.goto(publicPath("/auth/signin"));
       await expect(actions).toHaveCount(0);
       expect(visitor.errors).toEqual([]);
     } finally {
@@ -178,7 +179,7 @@ test.describe("public navbar", () => {
     try {
       const { page } = visitor;
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto("/en/pricing");
+      await page.goto(publicPath("/pricing"));
       const header = page.locator("[data-public-scrollport] > header");
       await expect(page.locator('[data-pricing-featured="true"]')).toBeVisible();
       await page.locator("[data-public-scrollport]").evaluate((scrollport) => {
@@ -208,7 +209,7 @@ test.describe("pricing comparison table", () => {
     try {
       const { page } = visitor;
       await page.setViewportSize({ width: 1280, height: 800 });
-      await page.goto("/en/pricing");
+      await page.goto(publicPath("/pricing"));
       const featured = page.locator("#compare thead th[data-comparison-featured]");
       await expect(featured).toHaveText("Pro");
 
@@ -230,4 +231,10 @@ test.describe("pricing comparison table", () => {
       await visitor.close();
     }
   });
+});
+
+test("the footer no longer links the Open Source Alternatives listing", async ({ page }) => {
+  await page.goto(publicPath("/contact"));
+  await expect(page.locator("footer")).toBeVisible();
+  await expect(page.locator('a[href^="https://www.opensourcealternatives.to"]')).toHaveCount(0);
 });

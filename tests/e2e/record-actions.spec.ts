@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
 import type { Page } from "@playwright/test";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { openItemMenu } from "./item-actions";
 import { recordItem, openRecordDetails, rowActionLabels } from "./record-rows";
@@ -126,10 +126,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
   companyId,
 }, testInfo) => {
   const errors = collectPageErrors(page);
-  test.skip(
-    Boolean(testInfo.project.use.isMobile),
-    "Table cells edit in place on the desktop table; phone rows render no cells",
-  );
+  desktopOnly("Table cells edit in place on the desktop table; phone rows render no cells");
   test.setTimeout(180000);
   await setListColor(page, presetId(companyId, "organization"), "info");
   const name = `Inline deal ${randomUUID().slice(0, 8)}`;
@@ -220,7 +217,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
 });
 
 test("record tables edit number fields in place without opening the drawer", async ({ page, companyId, isMobile }) => {
-  test.skip(isMobile, "Table cells edit in place on the desktop table; phone rows render no cells");
+  desktopOnly("Table cells edit in place on the desktop table; phone rows render no cells");
   const name = `Inline service ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "service")}`));
   await page.locator("#records-add").click();

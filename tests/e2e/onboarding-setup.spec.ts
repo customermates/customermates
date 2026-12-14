@@ -5,16 +5,16 @@ import type { Client } from "pg";
 import type { BrowserWorkspace } from "./workspace";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { moveWithKeyboard } from "./keyboard-drag";
 import { uniqueWorkspaceName } from "./workspace-names";
-import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
+import { clickHydrated, expectHydrated } from "./workspace-switching";
 import { completeSetupStepInDatabase, openQuestionsOfNewWorkspace } from "./workspace-setup";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { secondUser } from "./second-user";
 import { appPath, appUrlPattern, workspaceSlugOf } from "./app-paths";
 
-test.skip(e2eAppMode() !== "cloud", "The guided workspace setup runs in the cloud only");
+cloudOnly("The guided workspace setup runs in the cloud only");
 
 const wizard = englishMessages.OnboardingWizard;
 const steps = wizard.steps;
@@ -405,7 +405,6 @@ test("a password sign-up confirms the e-mail first with the 6-digit code, and th
   browser,
   database,
 }, testInfo) => {
-  test.setTimeout(120_000);
   const login = await openOnboardingAsNewLogin(browser, database, { emailVerified: false, name: "Confirm Me" });
   const { page } = login;
   const card = page.locator("#onboarding-confirm-email");
@@ -441,7 +440,6 @@ test("the profile asks the team size and, optionally, how the owner found us, wi
   browser,
   database,
 }, testInfo) => {
-  test.setTimeout(120_000);
   const login = await openOnboardingAsNewLogin(browser, database, { emailVerified: true, name: "Profile Owner" });
   const { page } = login;
   await expectHydrated(page.locator("#firstName"));

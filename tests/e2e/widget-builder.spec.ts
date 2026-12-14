@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
-import { expect, test, collectPageErrors } from "./fixtures";
+import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { openFilterPalette } from "./filter-palette";
 import { pagePath } from "./app-paths";
 
@@ -50,7 +50,7 @@ test("starts from a recommended starter, previews it live at dashboard size and 
   companyId,
   isMobile,
 }) => {
-  test.skip(isMobile, "Grid positions are asserted on the desktop grid");
+  desktopOnly("Grid positions are asserted on the desktop grid");
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const dialog = page.getByRole("dialog");
@@ -199,10 +199,7 @@ for (const action of ["outside", "save", "keyboard", "collapse", "cancel"] as co
     companyId,
     isMobile,
   }) => {
-    test.skip(
-      isMobile,
-      "Outside parent actions are available with the desktop palette popover",
-    );
+    desktopOnly("Outside parent actions are available with the desktop palette popover");
     const name = `Pending array ${action}`;
     const filter = {
       fieldId: presetId(companyId, "deal.totalQuantity"),
@@ -284,10 +281,7 @@ for (const valueKind of ["decimal", "dateTime"] as const) {
       companyId,
       isMobile,
     }) => {
-      test.skip(
-        isMobile,
-        "Outside parent actions are available with the desktop palette popover",
-      );
+      desktopOnly("Outside parent actions are available with the desktop palette popover");
       const name = `Rejected array ${valueKind} ${action}`;
       const initial =
         valueKind === "decimal"
@@ -393,7 +387,7 @@ test("previews a full-width number widget as a scaled miniature and keeps the da
   companyId,
   isMobile,
 }) => {
-  test.skip(isMobile, "The editor preview and the grid padding are asserted on the desktop grid");
+  desktopOnly("The editor preview and the grid padding are asserted on the desktop grid");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
   const dialog = page.getByRole("dialog");

@@ -11,7 +11,6 @@ test("a self-hosted owner fills in the profile and lands in the empty workspace 
   browser,
   database,
 }, testInfo) => {
-  test.setTimeout(120_000);
   const login = await openOnboardingAsNewLogin(browser, database, { emailVerified: true, name: "Hosted Owner" });
   const { page } = login;
   await expectHydrated(page.locator("#firstName"));

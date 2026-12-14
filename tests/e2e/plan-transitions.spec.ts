@@ -7,7 +7,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { mintApiKey } from "./api-key";
 import { appPath, appUrlPattern } from "./app-paths";
 import { expectBlockedEmailScripts } from "./browser-diagnostics";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import {
   changeProviderSubscription,
   deliverWebhookBody,
@@ -186,7 +186,7 @@ function channelCard(page: Page, address: string) {
 const ASK_ADMIN = (plan: string) => `Only workspace admins can change the plan. Ask an admin to choose ${plan}.`;
 
 test.describe("plans on Customermates Cloud", () => {
-  test.skip(e2eAppMode() !== "cloud", "Plans, subscriptions and the Free plan exist in the cloud only");
+  cloudOnly("Plans, subscriptions and the Free plan exist in the cloud only");
 
   test("Pro to Starter locks the Inbox and removes the accounts but keeps Mate, routines and webhooks, and Starter to Pro opens the Inbox again", async ({
     page,

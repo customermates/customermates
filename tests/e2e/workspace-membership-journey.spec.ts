@@ -28,7 +28,7 @@ import {
   signInLogin,
   switcherWorkspaces,
 } from "./workspace-switching";
-import { companyPath, companyUrlPattern } from "./app-paths";
+import { companyPath, companyUrlPattern, publicUrlPattern } from "./app-paths";
 
 test.skip(e2eAppMode() === "demo", "Demo mode signs every visitor in as the shared demo account");
 
@@ -38,7 +38,7 @@ async function joinByLink(page: Page, link: string) {
   await page.goto(link);
   await expect(page.getByRole("heading", { level: 1, name: "Join Hoffmann Consulting", exact: true })).toBeVisible();
   await joinFromInvitation(page);
-  await expect(page).toHaveURL(/\/en\/auth\/pending$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/pending$"));
 }
 
 async function switchTo(page: Page, companyId: string, name: string) {

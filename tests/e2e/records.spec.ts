@@ -9,7 +9,7 @@ import {
   saveGeneral,
 } from "./configure";
 import { companyPath, companyUrlPattern } from "./app-paths";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { saveViewChanges } from "./view-changes";
 import { openRecordDetails, recordItem } from "./record-rows";
 import { openFilterPalette } from "./filter-palette";
@@ -279,7 +279,7 @@ test("resizes table columns with keyboard controls, restores saved widths and re
   workspace,
   isMobile,
 }, testInfo) => {
-  test.skip(isMobile, "Column resizing is a desktop table control; phone rows have no columns");
+  desktopOnly("Column resizing is a desktop table control; phone rows have no columns");
   const errors = collectPageErrors(page);
   const typeId = presetId(companyId, "organization");
   const fieldId = presetId(companyId, "organization.name");

@@ -4,11 +4,12 @@ import type { Browser, Page, TestInfo } from "@playwright/test";
 import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { expect, test } from "./fixtures";
+import { publicPath, publicUrlPattern } from "./app-paths";
+import { cloudOnly, expect, test } from "./fixtures";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
-import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
+import { clickHydrated, expectHydrated } from "./workspace-switching";
 
 const PASSWORD = "SignupHorse123!";
 const code = englishMessages.EmailCode;
@@ -18,19 +19,19 @@ async function signUpWithPassword(browser: Browser, testInfo: TestInfo, name: st
   const visitor = await anonymous(browser, testInfo);
   const { page } = visitor;
   const email = `${name}-${randomUUID()}@onboarding.test`;
-  await page.goto("/en/auth/signup");
+  await page.goto(publicPath("/auth/signup"));
   await expectHydrated(page.locator("#email"));
   await page.locator("#email").fill(email);
   await page.locator("#confirmEmail").fill(email);
   await page.locator("#password").fill(PASSWORD);
   await page.locator("#confirmPassword").fill(PASSWORD);
   await clickHydrated(page.getByRole("button", { name: englishMessages.SignUpForm.signUpCta, exact: true }));
-  await expect(page).toHaveURL(/\/en\/onboarding(?:\?.*)?$/, { timeout: 30_000 });
+  await expect(page).toHaveURL(publicUrlPattern("/onboarding(?:\\?.*)?$"),{ timeout: 30_000 });
   const choices = page.getByRole("group", { name: englishMessages.OnboardingChoice.optionsLabel, exact: true });
   await clickHydrated(
     choices.getByRole("button", { name: new RegExp(`^${englishMessages.OnboardingChoice.create.title}`) }),
   );
-  await expect(page).toHaveURL(/\/en\/onboarding\/wizard(?:\?intent=[\w.-]+)?$/);
+  await expect(page).toHaveURL(publicUrlPattern("/onboarding/wizard(?:\\?intent=[\\w.-]+)?$"));
   await expect(page.locator("#onboarding-confirm-email")).toBeVisible();
   return { ...visitor, email };
 }
@@ -62,13 +63,12 @@ async function enterCode(page: Page, value: string) {
 }
 
 test.describe("email confirmation code", () => {
-  test.skip(e2eAppMode() !== "cloud", "Password sign-ups confirm their email before onboarding on the cloud");
+  cloudOnly("Password sign-ups confirm their email before onboarding on the cloud");
 
   test("the code from the mail confirms a password sign-up, a wrong code shows an error, and the page moves on", async ({
     browser,
     database,
   }, testInfo) => {
-    test.setTimeout(120_000);
     const owner = await signUpWithPassword(browser, testInfo, "code-owner");
     try {
       const { page } = owner;
@@ -108,7 +108,7 @@ test.describe("email confirmation code", () => {
     try {
       const right = await mailedCode(owner.email);
 
-      await stranger.page.goto("/en/auth/verify-email");
+      await stranger.page.goto(publicPath("/auth/verify-email"));
       await expect(stranger.page.getByText(englishMessages.VerifyEmailCard.signedOutBody, { exact: true })).toBeVisible();
       await expect(stranger.page.locator("#verify-email-code")).toHaveCount(0);
 
@@ -137,7 +137,7 @@ test("an old confirmation link lands on the email verification page, which asks 
     const { page } = visitor;
     const callbackURL = encodeURIComponent("/auth/verify-email?verified=1");
     await page.goto(`/api/auth/verify-email?token=${randomUUID()}&callbackURL=${callbackURL}`);
-    await expect(page).toHaveURL(/\/en\/auth\/verify-email\?link=retired$/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/verify-email\\?link=retired$"));
     await expect(page.getByText(englishMessages.VerifyEmailCard.retiredLinkSignedOut, { exact: true })).toBeVisible();
     await expect(page.getByText(englishMessages.VerifyEmailCard.signedOutBody, { exact: true })).toBeVisible();
     expect(visitor.errors).toEqual([]);

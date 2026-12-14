@@ -5,11 +5,11 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { z } from "zod";
 
 import { currentLegalDocumentVersions } from "../../constants/legal-documents";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
-import { clickHydrated, e2eAppMode } from "./workspace-switching";
+import { clickHydrated } from "./workspace-switching";
 
-test.skip(e2eAppMode() !== "cloud", "Agents create workspaces on Customermates Cloud only");
+cloudOnly("Agents create workspaces on Customermates Cloud only");
 
 const REDIRECT_URI = "https://connector.example.test/callback";
 
@@ -26,7 +26,6 @@ test("a login's second workspace without a trial names the missing plan for Mate
   database,
   workspace,
 }) => {
-  test.setTimeout(120_000);
   const errors = collectPageErrors(page);
   const { baseUrl } = localE2eEnvironment();
   const clientId = `connector-${randomUUID()}`;

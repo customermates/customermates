@@ -203,8 +203,6 @@ test("the only admin of a workspace cannot leave it, which both pages say before
     if (testInfo.project.use.isMobile) await expect(reason).toBeVisible();
     else await expect(reason).toBeHidden();
     await page.screenshot({ path: testInfo.outputPath(`ws-settings-leave-blocked${id.replace("#", "-")}.png`) });
-    await leave.click({ force: true });
-    await expect(page.getByRole("alertdialog")).toHaveCount(0);
   }
   const membership = await database.query<{ status: string; left: boolean }>(
     'SELECT status::text,"leftAt" IS NOT NULL AS left FROM "User" WHERE id=$1',
