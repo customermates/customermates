@@ -95,11 +95,11 @@ Local development:
 
 ## Cron
 
-`vercel.json` schedules seven cron routes, all authenticated with `CRON_SECRET` and environment-aware:
+`vercel.json` schedules seven cron routes, all authenticated with `CRON_SECRET` through `cronRequestRefusal` (`core/api/cron-authorization.ts`, the first statement of every handler) and environment-aware:
 
 | Route | Schedule | Work | Skips |
 | --- | --- | --- | --- |
-| `/api/cron/lifecycle` | daily 09:00 UTC | Trial and subscription lifecycle, legal-document notices, retention pruning (routine runs, draft sends, Trash, expired record files, Knowledge Base gaps), phone-identity normalization, orphan Unipile account sweep, and the sweep that builds Knowledge Base sections for stale or unindexed pages | Demo, Preview |
+| `/api/cron/lifecycle` | daily 09:00 UTC | Trial and subscription lifecycle, legal-document notices, retention pruning (routine runs, draft sends, stored provider webhook events, Trash, expired record files, Knowledge Base gaps), phone-identity normalization, orphan Unipile account sweep, and the sweep that builds Knowledge Base sections for stale or unindexed pages | Demo, Preview |
 | `/api/cron/billing-usage` | daily 03:30 UTC | One `reconcile-billing-usage` workflow per workspace so the usage ledger catches seat and channel changes no write path recorded (marked estimated); a workspace that still fails after three retries is reported as an application error | Demo, self-hosted, Preview |
 | `/api/cron/email-presence` | daily 02:40 UTC | Dispatches the email-presence sweeps for connected email accounts | Demo, and any deployment without messaging configured |
 | `/api/cron/reprocess-webhook-events` | every 5 min | Reprocesses deferred provider webhook events; keeps a five-minute minimum event age and an email-delete burst safeguard, so a deferred event normally retries within five to ten minutes | Demo |

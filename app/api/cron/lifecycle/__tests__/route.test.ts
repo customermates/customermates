@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const invokes = vi.hoisted(() => Array.from({ length: 23 }, () => vi.fn(() => Promise.resolve())));
+const invokes = vi.hoisted(() => Array.from({ length: 24 }, () => vi.fn(() => Promise.resolve())));
 const sentry = vi.hoisted(() => ({ captureException: vi.fn() }));
 const mockEnv = vi.hoisted(() => ({
   APP_MODE: "cloud" as "cloud" | "demo" | "self-hosted",
@@ -42,13 +42,14 @@ vi.mock("@/core/di", () => ({
   getPruneNotificationsInteractor: () => ({ invoke: invokes[20] }),
   getPruneAgentJobsInteractor: () => ({ invoke: invokes[21] }),
   getUploadAdConversionsSystemInteractor: () => ({ invoke: invokes[22] }),
+  getPruneInboundEventsInteractor: () => ({ invoke: invokes[23] }),
 }));
 
 import { GET } from "../route";
 
 import { UnipileRequestError } from "@/ee/messaging/unipile-request-error";
 
-const RETENTION_STEPS = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+const RETENTION_STEPS = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23];
 const UNIPILE_STEPS = [3, 4, 5];
 const EXPIRE_AD_ATTRIBUTION = 6;
 const UPLOAD_AD_CONVERSIONS = 22;

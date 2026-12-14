@@ -130,6 +130,25 @@ describe("local database safety", () => {
     ]);
   });
 
+  it("checks the database the clean-up script will really use, before its one all-or-nothing statement", () => {
+    const cleanScript = readFileSync(new URL("../../ee/scripts/clean-local-db.sh", import.meta.url), "utf8");
+    const preflight = cleanScript.indexOf("tsx scripts/assert-local-database-url.ts");
+    const argumentCheck = cleanScript.indexOf("Company ID must be a UUID");
+    const environmentLoaded = cleanScript.indexOf("export $(grep -v '^#' .env | xargs)");
+    const statements = [...cleanScript.matchAll(/psql "\$DATABASE_URL"/gu)].map((match) => match.index);
+
+    expect(cleanScript).toContain("set -euo pipefail");
+    expect(argumentCheck).toBeGreaterThan(-1);
+    expect(environmentLoaded).toBeGreaterThan(argumentCheck);
+    expect(preflight).toBeGreaterThan(environmentLoaded);
+    expect(statements).toHaveLength(1);
+    expect(preflight).toBeLessThan(statements[0] as number);
+    expect(cleanScript).toContain("--single-transaction");
+    expect(cleanScript).toContain("-v ON_ERROR_STOP=1");
+    expect(cleanScript).not.toContain("|| true");
+    expect(cleanScript).not.toContain("oAuthProvider");
+  });
+
 describe("operator seed access", () => {
   it("never grants operator access on any Vercel environment, preview included", () => {
     expect(shouldIncludeOperatorSeedAccess({ VERCEL: "1", VERCEL_ENV: "preview" })).toBe(false);

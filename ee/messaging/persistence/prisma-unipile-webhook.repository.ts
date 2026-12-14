@@ -1,4 +1,4 @@
-import type { Prisma } from "@/generated/prisma";
+import { MessagingInboundEventSource, type Prisma } from "@/generated/prisma";
 
 import type { RepoArgs } from "@/core/utils/types";
 import type { WebhookEventRepo } from "../webhooks/webhook-event.repo";
@@ -97,6 +97,35 @@ export class PrismaUnipileWebhookRepo extends TenantRepository implements Webhoo
     });
 
     return rows.map((row) => row.id);
+  }
+
+  @BypassTenantGuard
+  async pruneInboundEventsUnscoped(args: RepoArgs<WebhookEventRepo, "pruneInboundEventsUnscoped">) {
+    const ids: string[] = [];
+    for (const source of Object.values(MessagingInboundEventSource)) {
+      for (const processed of [true, false]) {
+        if (ids.length >= args.limit) break;
+        const rows = await this.prisma.messagingInboundEvent.findMany({
+          where: { source, processed, receivedAt: { lt: args.before } },
+          orderBy: { receivedAt: "asc" },
+          take: args.limit - ids.length,
+          select: { id: true },
+        });
+        ids.push(...rows.map((row) => row.id));
+      }
+    }
+    if (ids.length === 0) return 0;
+
+    const { count } = await this.prisma.messagingInboundEvent.deleteMany({ where: { id: { in: ids } } });
+    return count;
+  }
+
+  @BypassTenantGuard
+  async deleteProviderAccountEventsUnscoped(unipileAccountId: string) {
+    const { count } = await this.prisma.messagingInboundEvent.deleteMany({
+      where: { source: WEBHOOK_INBOUND_SOURCE, payload: { path: ["account_id"], equals: unipileAccountId } },
+    });
+    return count;
   }
 
   @BypassTenantGuard

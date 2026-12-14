@@ -229,7 +229,14 @@ async function runLocal() {
     await dropDatabase(cluster, database).catch(() => undefined);
     rmSync(resolve(setup.copy.directory, ".runs/e2e", database), { recursive: true, force: true });
     log(`${target} shard ${shard}/${shardsPerTarget}: exit ${result.code}, ${outcomes.length} tests in ${formatDuration(seconds(started))}`);
-    return { target, shard, code: result.code, outcomes, seconds: seconds(started), error: existsSync(reportFile) ? undefined : `no report (exit ${result.code}); see ${relative(REPO_ROOT, shardLog)}` };
+    // A report with no test in it and a failed exit means Playwright never got to the tests, for example because the
+    // server did not start; without this the target would read as passed.
+    const error = !existsSync(reportFile)
+      ? `no report (exit ${result.code}); see ${relative(REPO_ROOT, shardLog)}`
+      : result.code !== 0 && outcomes.length === 0
+        ? `exit ${result.code} without running a test; see ${relative(REPO_ROOT, shardLog)}`
+        : undefined;
+    return { target, shard, code: result.code, outcomes, seconds: seconds(started), error };
   }
 
   await Promise.all(prepared.map((entry) => dropDatabase(cluster, entry.template).catch(() => undefined)));

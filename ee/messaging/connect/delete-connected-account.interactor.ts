@@ -13,6 +13,7 @@ import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { DomainEvent } from "@/features/event/domain-events";
 import type { DeleteConnectedAccountRepo } from "./delete-connected-account.repo";
+import type { WebhookEventRepo } from "../webhooks/webhook-event.repo";
 
 const Schema = z.object({ id: z.uuid() }).strict();
 type DeleteConnectedAccountData = Data<typeof Schema>;
@@ -28,6 +29,7 @@ export class DeleteConnectedAccountInteractor extends AuthenticatedInteractor<
     private repo: DeleteConnectedAccountRepo,
     private messagingService: MessagingService,
     private eventService: EventService,
+    private inboundEvents: Pick<WebhookEventRepo, "deleteProviderAccountEventsUnscoped">,
   ) {
     super();
   }
@@ -51,6 +53,9 @@ export class DeleteConnectedAccountInteractor extends AuthenticatedInteractor<
     if (await this.repo.countOtherLiveAccountsForUnipileIdUnscoped(existing.unipileAccountId, existing.id))
       return { ok: true as const, data: { id: existing.id, disconnected: true as const } };
 
+    await this.inboundEvents.deleteProviderAccountEventsUnscoped(existing.unipileAccountId).catch((error: unknown) => {
+      ErrorReporter.captureException(error, { tags: { kind: "provider-events-removal-deferred" } });
+    });
     await this.messagingService.deleteAccount({ accountId: existing.unipileAccountId }).catch((error: unknown) => {
       ErrorReporter.captureException(error, { tags: { kind: "unipile-account-removal-deferred" } });
     });

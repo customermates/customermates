@@ -4,7 +4,6 @@ import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type {
   AutomationRuleIdData,
   GetAutomationRuleRunsData,
-  GetAutomationRulesData,
   PreviewAutomationRuleData,
   SetAutomationRuleEnabledData,
   UpsertAutomationRuleData,
@@ -15,7 +14,6 @@ import {
   getComposeAutomationInteractor,
   getDeleteAutomationRuleInteractor,
   getGetAutomationRuleRunsInteractor,
-  getGetAutomationRulesInteractor,
   getGetAutomationsListInteractor,
   getGetRoutineByIdInteractor,
   getPreviewAutomationRuleInteractor,
@@ -26,10 +24,6 @@ import { serializeResult, serializeTypedResult } from "@/core/utils/action-resul
 
 export async function getAutomationsListAction(params?: GetQueryParams) {
   return serializeTypedResult(getGetAutomationsListInteractor().invoke(params));
-}
-
-export async function getAutomationRulesAction(data: GetAutomationRulesData) {
-  return serializeTypedResult(getGetAutomationRulesInteractor().invoke(data));
 }
 
 export async function upsertAutomationRuleAction(data: UpsertAutomationRuleData) {

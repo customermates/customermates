@@ -18,6 +18,7 @@ import {
   getPruneBookingsInteractor,
   getSendNotificationDigestInteractor,
   getPruneDraftSendsInteractor,
+  getPruneInboundEventsInteractor,
   getPurgeExpiredTrashInteractor,
   getPurgeExpiredRecordFilesInteractor,
   getNormalizePhoneIdentitiesInteractor,
@@ -26,6 +27,7 @@ import {
   getUploadAdConversionsSystemInteractor,
 } from "@/core/di";
 import { isUnipileRateLimit, isUnipileTransientError } from "@/ee/messaging/messaging.service";
+import { cronRequestRefusal } from "@/core/api/cron-authorization";
 import { env } from "@/env";
 
 export const runtime = "nodejs";
@@ -45,6 +47,7 @@ function concurrentSteps(): LifecycleStep[] {
     ["pruneBookings", () => getPruneBookingsInteractor().invoke()],
     ["sendNotificationDigest", () => getSendNotificationDigestInteractor().invoke()],
     ["pruneDraftSends", () => getPruneDraftSendsInteractor().invoke()],
+    ["pruneInboundEvents", () => getPruneInboundEventsInteractor().invoke()],
     ["purgeExpiredTrash", () => getPurgeExpiredTrashInteractor().invoke()],
     ["purgeExpiredRecordFiles", () => getPurgeExpiredRecordFilesInteractor().invoke()],
     ["normalizePhoneIdentities", () => getNormalizePhoneIdentitiesInteractor().invoke()],
@@ -107,9 +110,8 @@ function stepFailureSummary({ name, error }: StepFailure): string {
 }
 
 export async function GET(req: Request) {
-  const authorization = req.headers.get("authorization");
-  if (!env.CRON_SECRET || authorization !== `Bearer ${env.CRON_SECRET}`)
-    return new Response("Unauthorized", { status: 401 });
+  const refused = cronRequestRefusal(req);
+  if (refused) return refused;
 
   if (env.APP_MODE === "demo") return Response.json({ skipped: "demo-mode" });
   if (env.VERCEL_ENV === "preview") return Response.json({ skipped: "preview-environment" });
