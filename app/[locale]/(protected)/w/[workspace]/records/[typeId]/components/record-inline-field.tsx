@@ -500,7 +500,9 @@ const InlineSelect = observer(function InlineSelect({
           {field.options.map((option) => (
             <DropdownMenuItem
               key={option.id}
+              aria-checked={option.id === current}
               data-selected={option.id === current || undefined}
+              role="menuitemradio"
               onSelect={() => {
                 if (option.id !== current) save({ kind: "select", value: option.id });
               }}

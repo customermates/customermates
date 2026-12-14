@@ -33,7 +33,7 @@ export function BlockableWorkspaceReason({ blocker, className, id, slot }: Reaso
 
   return (
     <p
-      className={cn("hidden text-xs text-subdued max-sm:block pointer-coarse:block", className)}
+      className={cn("sr-only text-xs text-subdued max-sm:not-sr-only pointer-coarse:not-sr-only", className)}
       data-slot={`${slot}-reason`}
       id={blockedReasonId(id)}
     >

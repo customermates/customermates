@@ -379,7 +379,7 @@ test("edits every field type inline in rows and on board cards, with validation,
   await expect(row.getByRole("switch", { name: "Edit Done" })).toHaveAttribute("data-state", "checked");
 
   await row.getByRole("button", { name: "Edit Choice", exact: true }).click();
-  await page.getByRole("menuitem", { name: "Beta" }).click();
+  await page.getByRole("menuitemradio", { name: "Beta" }).click();
   await expect(row).toContainText("Beta");
 
   const times = await row.locator("time").count();
