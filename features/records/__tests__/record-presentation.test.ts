@@ -28,7 +28,7 @@ import { FilterOperatorKey as Operator, ViewMode } from "@/core/base/base-query-
 import {
   resolveFilterDateGranularity,
   resolveFilterValueClass,
-} from "@/components/data-view/filter-modal/filter-value-class";
+} from "@/components/data-view/filter-palette/filter-value-class";
 
 const workspace = randomUUID();
 const id = (key: string) => presetId(workspace, key);

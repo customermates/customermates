@@ -12,8 +12,8 @@ import { z } from "zod";
 import {
   type FilterSelectItem,
   useFilterSelectItems,
-} from "@/components/data-view/filter-modal/inputs/use-filter-select-items";
-import { resolveFilterDateGranularity } from "@/components/data-view/filter-modal/filter-value-class";
+} from "@/components/data-view/filter-palette/inputs/use-filter-select-items";
+import { resolveFilterDateGranularity } from "@/components/data-view/filter-palette/filter-value-class";
 import { SelectionValueSkeleton } from "@/components/forms/selection-loading";
 import { FilterOperatorKey, isStandaloneOperator } from "@/core/base/base-query-builder";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -31,7 +31,7 @@ function findLabelForValue(value: string, items: FilterSelectItem[]): string | u
   return items.find((it) => it.value === value || it.key === value)?.textValue;
 }
 
-export type FilterValueText =
+type FilterValueText =
   | { kind: "standalone" }
   | { kind: "loading" }
   | { kind: "unavailable"; text: string }

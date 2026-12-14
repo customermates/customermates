@@ -40,7 +40,7 @@ describe("technical-id loading contract", () => {
     const autocomplete = read("components/forms/form-autocomplete.tsx");
     const select = read("components/forms/form-select.tsx");
     const paletteSelect = read("components/data-view/filter-palette/palette-value-select.tsx");
-    const filterChip = read("components/data-view/filter-modal/filter-chip-display.tsx");
+    const filterChip = read("components/data-view/filter-palette/filter-chip-display.tsx");
 
     for (const source of [autocomplete, select]) {
       expect(source).toContain("SelectionValueSkeleton");
@@ -56,7 +56,7 @@ describe("technical-id loading contract", () => {
   });
 
   it("loads selected labels without exposing their keys and keeps request failures distinct from empty results", () => {
-    const options = read("components/data-view/filter-modal/inputs/use-filter-select-items.tsx");
+    const options = read("components/data-view/filter-palette/inputs/use-filter-select-items.tsx");
     const autocomplete = read("components/forms/form-autocomplete.tsx");
     const paletteSelect = read("components/data-view/filter-palette/palette-value-select.tsx");
 

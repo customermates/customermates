@@ -16,7 +16,7 @@ import { FilterOperatorKey as OperatorKey, isStandaloneOperator } from "@/core/b
 import { cn } from "@/core/utils/cn";
 import { PaletteOperatorMenu } from "@/components/data-view/filter-palette/palette-operator-menu";
 import { hasValidFilterConfiguration } from "@/components/data-view/table-view.utils";
-import { resolveFilterValueClass } from "@/components/data-view/filter-modal/filter-value-class";
+import { resolveFilterValueClass } from "@/components/data-view/filter-palette/filter-value-class";
 import { FilterOptionsProvider } from "@/components/data-view/filter-options-context";
 import type { FilterPaletteStore } from "./filter-palette.store";
 
@@ -24,11 +24,11 @@ import { declaredOperatorsOf, palettePageKind } from "./palette-field-plan";
 import { PaletteRootList } from "./palette-root-list";
 import { PaletteValueDate } from "./palette-value-date";
 import { PaletteValueDateInput } from "./palette-value-date-input";
-import { PaletteValueNumber } from "./palette-value-number";
 import { PaletteValueOperator } from "./palette-value-operator";
 import { PaletteValueSelect } from "./palette-value-select";
-import { PaletteValueText } from "./palette-value-text";
-import { FilterInputValues } from "@/components/data-view/filter-modal/inputs/filter-input-values";
+import { FilterInputNumber } from "./inputs/filter-input-number";
+import { FilterInputText } from "./inputs/filter-input-text";
+import { FilterInputValues } from "./inputs/filter-input-values";
 import { isShortcutPress } from "@/components/keyboard/shortcut-registry";
 
 type Props = {
@@ -147,9 +147,21 @@ export const FilterPalette = observer(function FilterPalette({ store: host, pale
       );
     }
 
-    if (pageKind === "text") return <PaletteValueText isValidFilter={isValidFilter} />;
+    if (pageKind === "text") {
+      return (
+        <div className="p-2">
+          <FilterInputText id="draft.value" isValidFilter={isValidFilter} />
+        </div>
+      );
+    }
 
-    if (pageKind === "number") return <PaletteValueNumber isValidFilter={isValidFilter} />;
+    if (pageKind === "number") {
+      return (
+        <div className="p-2">
+          <FilterInputNumber id="draft.value" isValidFilter={isValidFilter} />
+        </div>
+      );
+    }
 
     if (pageKind === "date") {
       return showDateRows ? (

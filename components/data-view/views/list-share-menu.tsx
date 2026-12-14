@@ -31,7 +31,7 @@ export function shareableView(views: readonly DataViewChipDto[], activeViewKey: 
   return view && !view.sharedBy ? view : null;
 }
 
-export type PublicFormSummary = { status: "loading" } | { status: "none" } | { status: "ready"; form: PublicFormDto };
+type PublicFormSummary = { status: "loading" } | { status: "none" } | { status: "ready"; form: PublicFormDto };
 
 function MenuRow({ title, description }: { title: string; description: string }) {
   return (

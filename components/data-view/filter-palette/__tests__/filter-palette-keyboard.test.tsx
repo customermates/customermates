@@ -49,7 +49,7 @@ vi.mock("@/components/forms/form-context", () => ({
   useAppForm: () => harness.palette.current,
 }));
 
-vi.mock("@/components/data-view/filter-modal/inputs/use-filter-select-items", () => ({
+vi.mock("@/components/data-view/filter-palette/inputs/use-filter-select-items", () => ({
   useFilterSelectItems: () => ({
     getItems: undefined,
     isLoading: false,

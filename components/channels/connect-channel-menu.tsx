@@ -21,7 +21,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 
-export const CONNECT_CHANNEL_OPTIONS: {
+const CONNECT_CHANNEL_OPTIONS: {
   key: ConnectChannel;
   icon: MessagingProvider;
   labelKey: string;

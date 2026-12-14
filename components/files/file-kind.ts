@@ -11,7 +11,7 @@ import {
   Presentation,
 } from "lucide-react";
 
-export const FILE_KINDS = [
+const FILE_KINDS = [
   "pdf",
   "spreadsheet",
   "csv",

@@ -54,7 +54,7 @@ import {
   getOperatorWorkspaceTagsAction,
 } from "@/app/[locale]/(protected)/operator/actions";
 import { useFilterOptions } from "@/components/data-view/filter-options-context";
-import { isCustomField } from "@/components/data-view/table-view.utils";
+import { isCustomField } from "@/core/utils/custom-field";
 import { Avatar } from "@/components/ui/avatar";
 import { recordTypeIcon } from "@/components/records/record-type-icon";
 import { TRASH_KINDS } from "@/features/trash/trash.schema";

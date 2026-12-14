@@ -6,8 +6,8 @@ import type { ColumnPresentation } from "@/core/data-view/column-presentation.sc
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
 
-import { useFilterValueText } from "@/components/data-view/filter-modal/filter-chip-display";
-import { useFilterOperatorLabel } from "@/components/data-view/filter-modal/use-filter-operator-label";
+import { useFilterValueText } from "@/components/data-view/filter-palette/filter-chip-display";
+import { useFilterOperatorLabel } from "@/components/data-view/filter-palette/use-filter-operator-label";
 import { useFilterFieldLabel } from "@/components/data-view/use-filter-field-label";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 
