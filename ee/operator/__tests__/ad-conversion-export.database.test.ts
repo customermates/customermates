@@ -12,6 +12,8 @@ import { googleAdsConversionCsv } from "../ad-conversion-csv";
 import { GetAdConversionExportInteractor } from "../get/get-ad-conversion-export.interactor";
 import { PrismaAdConversionExportRepo } from "../prisma-ad-conversion-export.repository";
 
+const readAudit = { recordReadUnscoped: () => Promise.resolve() };
+
 const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
 
@@ -97,7 +99,7 @@ describeDatabase("ad conversion export against a real database", { timeout: 120_
       conversions: [{ type: "signup", occurredAt: new Date(now.getTime() - 24 * 60 * 60 * 1000) }],
     });
 
-    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo());
+    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo(), readAudit);
     const outcome = await runWithoutTenant(() => interactor.invoke());
     if (!("data" in outcome)) throw new Error("export failed validation");
 
@@ -133,7 +135,7 @@ describeDatabase("ad conversion export against a real database", { timeout: 120_
       conversions: [{ type: "signup", occurredAt: new Date(now.getTime() - 94 * 24 * 60 * 60 * 1000) }],
     });
 
-    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo());
+    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo(), readAudit);
     const outcome = await runWithoutTenant(() => interactor.invoke());
     if (!("data" in outcome)) throw new Error("export failed validation");
 

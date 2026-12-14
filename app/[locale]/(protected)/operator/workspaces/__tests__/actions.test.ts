@@ -17,10 +17,13 @@ vi.mock("@/core/di", async () => {
   return {
     getOperatorAccessService: () => ({ authorizeRead: mocks.authorizeRead }),
     getGetOperatorBillingUsageInteractor: () =>
-      new GetOperatorBillingUsageInteractor({
-        readBillingUsageLedgerUnscoped: mocks.ledgerReads,
-        readWorkspaceMeasurementsUnscoped: () => Promise.resolve(new Map()),
-      }),
+      new GetOperatorBillingUsageInteractor(
+        {
+          readBillingUsageLedgerUnscoped: mocks.ledgerReads,
+          readWorkspaceMeasurementsUnscoped: () => Promise.resolve(new Map()),
+        },
+        { recordReadUnscoped: () => Promise.resolve() },
+      ),
     getDeleteOperatorWorkspaceInteractor: () => ({ invoke: vi.fn() }),
     getUpdateHostedAiEnterpriseAllowanceInteractor: () => ({ invoke: vi.fn() }),
     getUpdateOperatorSubscriptionTermsInteractor: () => ({ invoke: vi.fn() }),

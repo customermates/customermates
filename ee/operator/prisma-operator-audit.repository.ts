@@ -14,7 +14,7 @@ import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 
 import { OPERATOR_AUDIT_SOURCE } from "./operator-lists.schema";
-import { OPERATOR_AUDIT_ACTION } from "./operator.schema";
+import { OPERATOR_READ_ACTIONS } from "./operator.schema";
 import {
   applyGroupScopeAsFilters,
   countOperatorGroups,
@@ -22,16 +22,6 @@ import {
   planOperatorAuditFilters,
   resolveWorkspaceLabels,
 } from "./operator-list-filters";
-
-const OPERATOR_READ_ACTIONS: string[] = [
-  OPERATOR_AUDIT_ACTION.overviewRead,
-  OPERATOR_AUDIT_ACTION.candidateRead,
-  OPERATOR_AUDIT_ACTION.companyRead,
-  OPERATOR_AUDIT_ACTION.auditRead,
-  OPERATOR_AUDIT_ACTION.userListRead,
-  OPERATOR_AUDIT_ACTION.userSummaryRead,
-  OPERATOR_AUDIT_ACTION.userDetailRead,
-];
 
 const AUDIT_MAX_SKIP = 10_000;
 
@@ -96,7 +86,7 @@ export class PrismaOperatorAuditRepo extends QueryRepository implements GetOpera
       ...(plan.workspaceIds ? { targetCompanyId: { in: plan.workspaceIds } } : {}),
       ...(plan.createdAt.length > 0 ? { AND: plan.createdAt.map((createdAt) => ({ createdAt })) } : {}),
       action: {
-        notIn: OPERATOR_READ_ACTIONS,
+        notIn: [...OPERATOR_READ_ACTIONS],
         ...(plan.search ? { contains: plan.search, mode: "insensitive" as const } : {}),
       },
     };

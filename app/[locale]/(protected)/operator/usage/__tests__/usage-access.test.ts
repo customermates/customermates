@@ -21,10 +21,13 @@ vi.mock("@/core/di", async () => {
   return {
     getOperatorAccessService: () => ({ authorizeRead: state.authorizeRead }),
     getGetOperatorBillingUsageInteractor: () =>
-      new GetOperatorBillingUsageInteractor({
-        readBillingUsageLedgerUnscoped: state.ledgerReads,
-        readWorkspaceMeasurementsUnscoped: () => Promise.resolve(new Map()),
-      }),
+      new GetOperatorBillingUsageInteractor(
+        {
+          readBillingUsageLedgerUnscoped: state.ledgerReads,
+          readWorkspaceMeasurementsUnscoped: () => Promise.resolve(new Map()),
+        },
+        { recordReadUnscoped: () => Promise.resolve() },
+      ),
   };
 });
 

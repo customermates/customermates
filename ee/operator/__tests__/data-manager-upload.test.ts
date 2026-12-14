@@ -229,9 +229,10 @@ describe("Data Manager request builder", () => {
   it("uses the same order id as the CSV export so both routes deduplicate against each other", async () => {
     testEnv.value = { BETTER_AUTH_SECRET: "test-secret" };
     const exported = unwrapValidated(
-      new GetAdConversionExportInteractor({
-        listAdConversionCandidatesUnscoped: () => Promise.resolve([row()]),
-      }).invoke(),
+      new GetAdConversionExportInteractor(
+        { listAdConversionCandidatesUnscoped: () => Promise.resolve([row()]) },
+        { recordReadUnscoped: () => Promise.resolve() },
+      ).invoke(),
     );
     const [request] = buildDataManagerIngestRequests(reportableAdConversions([row()], SECRET, NOW), SETTINGS);
     expect(googleAdsConversionCsv(await exported)).toContain(`,${request.body.events[0].transactionId},`);

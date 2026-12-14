@@ -157,7 +157,9 @@ describeDatabase("consented ad click journey against a real database", { timeout
     expect(await conversionsOf(owner.companyId)).toEqual(afterPayment);
 
     const exported = await runWithoutTenant(() =>
-      new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo()).invoke(),
+      new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo(), {
+        recordReadUnscoped: () => Promise.resolve(),
+      }).invoke(),
     );
     if (!exported.ok) throw new Error("the export failed");
     const mine = exported.data.rows.filter((row) => row.identifierValue === gclid);

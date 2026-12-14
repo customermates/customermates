@@ -9,6 +9,11 @@ const read = (path: string) => readFileSync(join(REPO_ROOT, path), "utf8");
 
 const UNDECORATED_ALLOWLIST = new Set(["ee/operator/get/get-operator-console-visibility.interactor.ts"]);
 
+const READS_WITHOUT_WORKSPACE_DATA = new Set([
+  "ee/operator/get/get-operator-console-visibility.interactor.ts",
+  "ee/operator/get/get-operator-workspace-tags.interactor.ts",
+]);
+
 function operatorInteractors() {
   return walkFiles(join(REPO_ROOT, "ee", "operator"), (path) => path.endsWith(".interactor.ts")).map((path) =>
     relative(REPO_ROOT, path),
@@ -34,6 +39,19 @@ describe("operator access boundary", () => {
     for (const path of readable) {
       expect(path, path).toMatch(/^ee\/operator\/get\/get-[a-z-]+\.interactor\.ts$/);
       expect(read(path), path).not.toMatch(/@OperatorInteractor\b|\.(create|update|upsert|delete)[A-Za-z]*\(/);
+    }
+  });
+
+  it("records exactly one read event in every operator read interactor that returns workspace data", () => {
+    const readInteractors = operatorInteractors().filter(
+      (path) => path.startsWith("ee/operator/get/") && !READS_WITHOUT_WORKSPACE_DATA.has(path),
+    );
+
+    expect(readInteractors.length).toBeGreaterThan(0);
+    for (const path of readInteractors) {
+      const source = read(path);
+      expect(source.match(/this\.audit\.recordReadUnscoped\(/g) ?? [], path).toHaveLength(1);
+      expect(source, path).toContain("OperatorReadAuditRepo");
     }
   });
 

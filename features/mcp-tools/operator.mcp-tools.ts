@@ -13,6 +13,15 @@ const GetOperatorUsageSchema = GetOperatorBillingUsageSchema.extend({
     .describe(
       "The workspaces[].companyId of one workspace from the summary, which returns that workspace with per-user and per-channel detail; omit for the summary of every workspace that existed in the month",
     ),
+  reason: z
+    .string()
+    .trim()
+    .min(1)
+    .max(500)
+    .optional()
+    .describe(
+      "Why this usage is read, in one sentence, e.g. 'Monthly invoice for September'. Stored with the audit event of this read; with a companyId the workspace's owner sees it in the workspace's activity log",
+    ),
 });
 
 const GetOperatorUsageOutputSchema = z.looseObject({
@@ -31,7 +40,7 @@ export const getOperatorUsageTool = {
   title: "Get operator billing usage",
   description:
     "Returns billable usage per workspace for one calendar month (UTC), or how many workspaces pay and on which plan and billing; available to platform operators only. " +
-    "Required: month (YYYY-MM). Optional: companyId (one workspace; omit for all). " +
+    "Required: month (YYYY-MM). Optional: reason (why the usage is read) and companyId (one workspace; omit for all). Every read writes one audit event with the operator, the workspace or all workspaces, the reason and the time. " +
     "Each workspace carries companyId (the unique key), workspaceLabel (the workspace name, otherwise the owner email with the first eight characters of companyId, or the short ID when no owner exists) and ownerEmail (the owner: active users first, then system roles, then the oldest; null when no owner exists or the workspace was deleted). " +
     "seats.count counts every user who was active at any time in the month, for the full month; channels.peak is the highest number of messaging channels connected at the same time, reached at channels.peakAt; current holds active seats and connected channels right now. " +
     "subscription holds the workspace's subscription right now, not as it was in the month: plan, status, billing (lemonSqueezy when Lemon Squeezy bills it, manual for contracts billed outside it, such as enterprise), quantity, trialEndDate, currentPeriodEnd, enterpriseAgentCreditsPerUser, trialEnded (true when status is trial and trialEndDate has passed: the status stays trial, the workspace is on the Free plan) and effectivePlan (the plan in force now, free after an ended trial); null for a deleted workspace or one without a subscription. " +

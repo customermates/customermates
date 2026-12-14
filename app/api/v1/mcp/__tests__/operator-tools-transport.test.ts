@@ -2,11 +2,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { OperatorActor } from "@/core/decorators/operator-context";
 import type { BillingUsageLedger } from "@/ee/operator/get/get-operator-billing-usage.repo";
+import type { OperatorReadEvent } from "@/ee/operator/operator-read-audit.repo";
 
 const state = vi.hoisted(() => ({
   integrationActor: vi.fn<() => Promise<OperatorActor | null>>(),
   interactiveActor: vi.fn<() => Promise<OperatorActor | null>>(),
   ledgerReads: vi.fn<() => Promise<BillingUsageLedger>>(),
+  recordRead: vi.fn<(read: OperatorReadEvent) => Promise<void>>(),
 }));
 
 vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
@@ -42,10 +44,13 @@ vi.mock("@/core/di", async () => {
     }),
     getOperatorAccessService: () => accessService,
     getGetOperatorBillingUsageInteractor: () =>
-      new GetOperatorBillingUsageInteractor({
-        readBillingUsageLedgerUnscoped: state.ledgerReads,
-        readWorkspaceMeasurementsUnscoped: () => Promise.resolve(new Map()),
-      }),
+      new GetOperatorBillingUsageInteractor(
+        {
+          readBillingUsageLedgerUnscoped: state.ledgerReads,
+          readWorkspaceMeasurementsUnscoped: () => Promise.resolve(new Map()),
+        },
+        { recordReadUnscoped: state.recordRead },
+      ),
   };
 });
 
@@ -97,7 +102,10 @@ beforeEach(() => {
   state.integrationActor.mockReset().mockResolvedValue(null);
   state.interactiveActor.mockReset().mockResolvedValue(null);
   state.ledgerReads.mockReset().mockResolvedValue({ workspaces: [], intervals: [], recordingStartedAt: null });
+  state.recordRead.mockReset().mockResolvedValue(undefined);
 });
+
+const USAGE_ARGUMENTS = { month: "2026-09", reason: "Monthly invoice for September" };
 
 describe("operator MCP tools", () => {
   it("keeps get_operator_usage out of tools/list for a caller who is not a platform operator", async () => {
@@ -108,7 +116,7 @@ describe("operator MCP tools", () => {
   });
 
   it("refuses a direct call from a non-operator because the tool is not registered for them", async () => {
-    const called = await rpc(handler(), "tools/call", { name: "get_operator_usage", arguments: { month: "2026-09" } });
+    const called = await rpc(handler(), "tools/call", { name: "get_operator_usage", arguments: USAGE_ARGUMENTS });
 
     expect(called.data.result).toMatchObject({
       isError: true,
@@ -123,7 +131,7 @@ describe("operator MCP tools", () => {
 
     expect(await toolNames(route)).toContain("get_operator_usage");
 
-    const called = await rpc(route, "tools/call", { name: "get_operator_usage", arguments: { month: "2026-09" } });
+    const called = await rpc(route, "tools/call", { name: "get_operator_usage", arguments: USAGE_ARGUMENTS });
 
     expect(called.data.result?.isError).toBeUndefined();
     expect(called.data.result?.structuredContent).toMatchObject({ month: "2026-09", workspaces: [] });
@@ -170,7 +178,7 @@ describe("operator MCP tools", () => {
       },
     });
 
-    const called = await rpc(route, "tools/call", { name: "get_operator_usage", arguments: { month: "2026-09" } });
+    const called = await rpc(route, "tools/call", { name: "get_operator_usage", arguments: USAGE_ARGUMENTS });
     const workspaces = (called.data.result?.structuredContent as { workspaces: Record<string, unknown>[] }).workspaces;
     expect(
       workspaces.map(({ companyId, workspaceLabel, ownerEmail }) => ({ companyId, workspaceLabel, ownerEmail })),
@@ -195,13 +203,47 @@ describe("operator MCP tools", () => {
     expect(await toolNames(route)).toContain("get_operator_usage");
 
     state.integrationActor.mockResolvedValueOnce(OPERATOR).mockResolvedValue(null);
-    const called = await rpc(route, "tools/call", { name: "get_operator_usage", arguments: { month: "2026-09" } });
+    const called = await rpc(route, "tools/call", { name: "get_operator_usage", arguments: USAGE_ARGUMENTS });
 
     expect(called.data.result).toMatchObject({
       isError: true,
       _meta: { failure: { kind: "authorization" } },
     });
     expect(state.ledgerReads).not.toHaveBeenCalled();
+  });
+
+  it("still records the read event when an existing caller sends no reason", async () => {
+    state.integrationActor.mockResolvedValue(OPERATOR);
+
+    await rpc(handler(), "tools/call", { name: "get_operator_usage", arguments: { month: "2026-09" } });
+
+    expect(state.recordRead).toHaveBeenCalledOnce();
+    expect(state.recordRead).toHaveBeenCalledWith(expect.objectContaining({ action: "operator.billing_usage.read" }));
+  });
+
+  it("records one read event with the stated reason for every usage call", async () => {
+    state.integrationActor.mockResolvedValue(OPERATOR);
+    const route = handler();
+
+    await rpc(route, "tools/call", { name: "get_operator_usage", arguments: USAGE_ARGUMENTS });
+
+    expect(state.recordRead).toHaveBeenCalledOnce();
+    expect(state.recordRead).toHaveBeenCalledWith({
+      action: "operator.billing_usage.read",
+      targetCompanyId: null,
+      reason: "Monthly invoice for September",
+      metadata: { month: "2026-09" },
+    });
+  });
+
+  it("returns no usage when the read event cannot be written", async () => {
+    state.integrationActor.mockResolvedValue(OPERATOR);
+    state.recordRead.mockRejectedValue(new Error("audit store unavailable"));
+
+    const called = await rpc(handler(), "tools/call", { name: "get_operator_usage", arguments: USAGE_ARGUMENTS });
+
+    expect(called.data.result?.isError).toBe(true);
+    expect(called.data.result?.structuredContent).toBeUndefined();
   });
 
   it("never exposes a write path in the operator toolset", () => {

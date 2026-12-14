@@ -1,5 +1,6 @@
 import type { BillingUsageLedger, GetOperatorBillingUsageRepo } from "./get-operator-billing-usage.repo";
 import type { GetOperatorBillingUsageData, OperatorBillingUsageDto } from "../billing-usage.schema";
+import type { OperatorReadAuditRepo } from "../operator-read-audit.repo";
 import type { Validated } from "@/core/validation/validation.utils";
 
 import { failNotFound } from "@/core/validation/interactor-failure-server";
@@ -11,10 +12,14 @@ import { billingUsageWindow, subscriptionSummary, workspaceBillingUsage, workspa
 import { operatorCollator } from "../operator-collator";
 import { workspaceAcquisition, workspaceActivation } from "../workspace-measurement";
 import { GetOperatorBillingUsageSchema, OperatorBillingUsageDtoSchema } from "../billing-usage.schema";
+import { OPERATOR_AUDIT_ACTION } from "../operator.schema";
 
 @OperatorReadInteractor
 export class GetOperatorBillingUsageInteractor {
-  constructor(private readonly repo: GetOperatorBillingUsageRepo) {}
+  constructor(
+    private readonly repo: GetOperatorBillingUsageRepo,
+    private readonly audit: OperatorReadAuditRepo,
+  ) {}
 
   @Validate(GetOperatorBillingUsageSchema)
   @ValidateOutput(OperatorBillingUsageDtoSchema)
@@ -68,6 +73,13 @@ export class GetOperatorBillingUsageInteractor {
           collator.compare(a.workspaceLabel, b.workspaceLabel) ||
           collator.compare(a.companyId, b.companyId),
       );
+
+    await this.audit.recordReadUnscoped({
+      action: OPERATOR_AUDIT_ACTION.billingUsageRead,
+      targetCompanyId: data.companyId ?? null,
+      reason: data.reason,
+      metadata: { month: window.month },
+    });
 
     return {
       ok: true,

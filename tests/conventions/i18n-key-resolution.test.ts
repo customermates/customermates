@@ -18,7 +18,7 @@ import { ACCOUNT_REMOVAL_REASONS } from "@/ee/messaging/connect/account-removal-
 import { CHANNEL_GROUPS } from "@/ee/messaging/provider";
 import { SignatureTemplate } from "@/ee/messaging/email-settings";
 import { BILLING_SOURCES } from "@/ee/operator/billing-usage.schema";
-import { OPERATOR_AUDIT_ACTION } from "@/ee/operator/operator.schema";
+import { OPERATOR_AUDIT_ACTION, OPERATOR_WORKSPACE_READ_ACTIONS } from "@/ee/operator/operator.schema";
 import { ROUTINE_RUN_REASONS } from "@/ee/routines/routine-run-outcome";
 import { ROUTINE_SCHEDULE_PRESETS } from "@/ee/routines/routine-schedule-preset";
 import { RECORD_PRESET_KEYS } from "@/features/records/workspace-record-preset";
@@ -63,6 +63,7 @@ const ACTIVITY_EVENTS = [
   ...Object.values(DomainEvent),
   ...RecordDeliveryEnvelopeSchema.shape.event.options,
   ...CONFIGURATION_ACTIVITY_EVENTS,
+  ...OPERATOR_WORKSPACE_READ_ACTIONS,
 ];
 const DOMAIN_EVENT_KEYS = ACTIVITY_EVENTS.map((event) => `Common.events.${event}`);
 const LEGACY_EVENT_KEYS = LEGACY_DOMAIN_EVENTS.map((event) => `Common.legacyEvents.${event}`);
