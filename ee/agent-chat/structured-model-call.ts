@@ -227,11 +227,6 @@ export function structuredCallWorstCaseMicrocents(
   return estimatedCharge(model, promptTokens(longestSystem, prompt), model.maxOutputTokens).costMicrocents;
 }
 
-/**
- * Structured output reaches Anthropic models as a tool input schema, which must have an object root; a union, array or
- * scalar root is answered with HTTP 400 ("input_schema.type: Field required") before anything is generated. Such a
- * schema travels wrapped as `{ value }` and the answer is unwrapped again.
- */
 function hasObjectRoot(schema: z.ZodType): boolean {
   try {
     return z.toJSONSchema(schema, { io: "input", unrepresentable: "any" }).type === "object";
