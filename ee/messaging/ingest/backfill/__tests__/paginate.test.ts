@@ -3,7 +3,7 @@ import { MOCK_ENV_MODULE } from "@/tests/helpers/interactor-test-setup";
 
 vi.mock("@/env", () => MOCK_ENV_MODULE);
 
-import { paginateStep, UNIPILE_MAX_LIMIT } from "../paginate";
+import { paginateStep, UNIPILE_EMAIL_MAX_LIMIT, UNIPILE_MAX_LIMIT } from "../paginate";
 import { UnipileRequestError } from "../../../unipile-request-error";
 
 function page(count: number, nextCursor?: string) {
@@ -68,6 +68,29 @@ describe("paginateStep", () => {
 
     expect(result).toEqual({ nextCursor: null, done: true, complete: false });
     expect(fetchPage).toHaveBeenCalledTimes(2);
+  });
+
+  it("also stops cleanly when the email list refuses the offset probe in its own words", async () => {
+    const fetchPage = vi
+      .fn()
+      .mockResolvedValueOnce(page(UNIPILE_EMAIL_MAX_LIMIT))
+      .mockRejectedValueOnce(
+        new UnipileRequestError(
+          400,
+          "api/invalid_parameters",
+          '{"object":"Error","status":400,"type":"api/invalid_parameters","title":"The given parameters in the query or body does not respect the required shape.","detail":"Offset is not supported by this method. Please use cursor instead.","req_id":"req-5c60"}',
+        ),
+      );
+
+    const result = await paginateStep({
+      startCursor: null,
+      limit: UNIPILE_EMAIL_MAX_LIMIT,
+      fetchPage,
+      handleItem: () => Promise.resolve(),
+    });
+
+    expect(fetchPage.mock.calls[1][0]).toEqual({ offset: UNIPILE_EMAIL_MAX_LIMIT });
+    expect(result).toEqual({ nextCursor: null, done: true, complete: false });
   });
 
   it("still surfaces an unrelated bad-request failure", async () => {
