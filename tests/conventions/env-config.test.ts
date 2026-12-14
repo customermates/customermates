@@ -14,6 +14,7 @@ import {
   resolveOptionalBigInt,
   resolveRequestOrigin,
   resolveStrictBoolean,
+  resolveSwitch,
   resolveVercelBranchOrigin,
 } from "@/core/config/environment";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
@@ -227,7 +228,10 @@ describe("environment configuration", () => {
 
   it("tells browsers not to sniff content types on every route", () => {
     const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
-    const fileHeaders = readFileSync(new URL("../../features/record-files/record-file-response.ts", import.meta.url), "utf8");
+    const fileHeaders = readFileSync(
+      new URL("../../features/record-files/record-file-response.ts", import.meta.url),
+      "utf8",
+    );
     const pageRule = config.slice(config.indexOf(GENERIC_HEADER_SOURCE));
     const pageHeaders = pageRule.slice(0, pageRule.indexOf("},\n      {"));
     expect(pageHeaders).toContain('{ key: "X-Content-Type-Options", value: "nosniff" }');
@@ -236,7 +240,10 @@ describe("environment configuration", () => {
 
   it("leaves record files and message attachments their own policy so inline images stay sandboxed and PDFs keep the viewer", () => {
     const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
-    const headers = readFileSync(new URL("../../features/record-files/record-file-response.ts", import.meta.url), "utf8");
+    const headers = readFileSync(
+      new URL("../../features/record-files/record-file-response.ts", import.meta.url),
+      "utf8",
+    );
     const di = readFileSync(new URL("../../core/di.ts", import.meta.url), "utf8");
     expect(config).toContain(GENERIC_HEADER_SOURCE);
     expect(config).not.toContain('source: "/:path*"');
@@ -347,11 +354,18 @@ describe("hosted-AI control configuration", () => {
 describe("on and off switches", () => {
   const envSource = readFileSync(new URL("../../env.ts", import.meta.url), "utf8");
 
-  it("reads every switch as a strict boolean, so a value of false never switches anything on", () => {
+  it("reads every switch as a boolean value, so a value of false never switches anything on", () => {
     expect(envSource).not.toMatch(/Boolean\(\s*process\.env\./u);
     expect(envSource).toMatch(
-      /AGENT_CHAT_DISABLED: resolveStrictBoolean\(\s*"AGENT_CHAT_DISABLED",\s*process\.env\.AGENT_CHAT_DISABLED,?\s*\)/u,
+      /AGENT_CHAT_DISABLED: resolveSwitch\(\s*"AGENT_CHAT_DISABLED",\s*process\.env\.AGENT_CHAT_DISABLED,?\s*\)/u,
     );
+  });
+
+  it("keeps the ways older instances switch the assistant off working", () => {
+    for (const on of ["true", "TRUE", "1", "yes", " On "]) expect(resolveSwitch("AGENT_CHAT_DISABLED", on)).toBe(true);
+    for (const off of [undefined, "", "false", "False", "0", "no", "off"])
+      expect(resolveSwitch("AGENT_CHAT_DISABLED", off)).toBe(false);
+    expect(() => resolveSwitch("AGENT_CHAT_DISABLED", "maybe")).toThrow(/"true" or "false"/);
   });
 });
 
@@ -364,7 +378,9 @@ describe("webhook destination configuration", () => {
   it.each(["WEBHOOK_ALLOW_PRIVATE_DESTINATIONS", "WEBHOOK_BLOCK_PRIVATE_DESTINATIONS"])(
     "parses %s as a strict boolean",
     (name) => {
-      expect(envSource).toMatch(new RegExp(`${name}: resolveStrictBoolean\\(\\s*"${name}",\\s*process\\.env\\.${name},`, "u"));
+      expect(envSource).toMatch(
+        new RegExp(`${name}: resolveStrictBoolean\\(\\s*"${name}",\\s*process\\.env\\.${name},`, "u"),
+      );
     },
   );
 

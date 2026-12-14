@@ -52,6 +52,18 @@ export function resolveStrictBoolean(name: string, value: string | undefined): b
   throw new Error(`${name} must be configured as "true" or "false"`);
 }
 
+const SWITCH_ON = new Set(["true", "1", "yes", "on"]);
+const SWITCH_OFF = new Set(["false", "0", "no", "off"]);
+
+export function resolveSwitch(name: string, value: string | undefined): boolean {
+  const normalized = value?.trim().toLowerCase();
+  if (!normalized) return false;
+  if (SWITCH_ON.has(normalized)) return true;
+  if (SWITCH_OFF.has(normalized)) return false;
+
+  throw new Error(`${name} must be configured as "true" or "false"`);
+}
+
 export function resolveOptionalBigInt(name: string, value: string | undefined): bigint | null {
   const normalized = value?.trim();
   if (!normalized) return null;
