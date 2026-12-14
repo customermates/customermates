@@ -36,8 +36,6 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
       error: observable,
       withUnsavedChangesGuard: observable,
       hasUnsavedChanges: computed,
-      canReadAll: computed,
-      canReadOwn: computed,
       canAccess: computed,
       canManage: computed,
       isReadOnly: computed,
@@ -85,20 +83,6 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
 
     void this.rootStore.userStore.user;
     return this.rootStore.userStore.canAccess(this.resource);
-  }
-
-  get canReadAll(): boolean {
-    if (!this.resource) return true;
-
-    void this.rootStore.userStore.user;
-    return this.rootStore.userStore.can(this.resource, Action.readAll);
-  }
-
-  get canReadOwn(): boolean {
-    if (!this.resource) return true;
-
-    void this.rootStore.userStore.user;
-    return this.rootStore.userStore.can(this.resource, Action.readOwn);
   }
 
   protected get manageAction(): ManageAction {

@@ -160,12 +160,11 @@ export abstract class BaseGetInteractor<T> {
       searchTerm: resolved.searchTerm,
       sortDescriptor,
     };
-    const requested = normaliseGroupingRequest(params, resolved);
     const groupableSpecs = await this.repo.getGroupableFields();
-    const resolvedGrouping = resolveGrouping(requested.grouping, groupableSpecs);
+    const resolvedGrouping = resolveGrouping(resolved.grouping, groupableSpecs);
 
     const { items, total, grouping, groupCounts } = resolvedGrouping
-      ? await this.fetchGrouped(baseQuery, resolvedGrouping, requested.page)
+      ? await this.fetchGrouped(baseQuery, resolvedGrouping, params.groupPage ?? {})
       : await this.fetchFlat(baseQuery, pagination);
 
     return {
@@ -392,13 +391,6 @@ function viewResult(resolved: ResolvedDataViewState, context: ViewContext) {
     allState: context.allState,
     viewPersistable: env.APP_MODE !== "demo",
   };
-}
-
-function normaliseGroupingRequest(
-  params: GetQueryParams,
-  resolved: ResolvedDataViewState,
-): { grouping: Grouping | undefined; page: GroupPageRequest } {
-  return { grouping: resolved.grouping, page: params.groupPage ?? {} };
 }
 
 function itemIds<T>(items: T[]): string[] {

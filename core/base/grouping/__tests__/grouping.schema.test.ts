@@ -8,7 +8,6 @@ import {
   NO_VALUE_GROUP_KEY,
   decodeGroupingToken,
   encodeGroupingToken,
-  groupingForField,
   sameGrouping,
 } from "../grouping.schema";
 
@@ -50,15 +49,6 @@ describe("GroupingSchema", () => {
 describe("grouping constants", () => {
   it("keeps the persisted no-value key stable", () => {
     expect(NO_VALUE_GROUP_KEY).toBe("__empty__");
-  });
-});
-
-describe("groupingForField", () => {
-  it("keeps undefined, null and a field distinct so a param layer can defer or clear", () => {
-    expect(groupingForField(undefined)).toBeUndefined();
-    expect(groupingForField(null)).toBeNull();
-    expect(groupingForField("")).toBeNull();
-    expect(groupingForField(A_COLUMN_ID)).toEqual({ field: A_COLUMN_ID });
   });
 });
 

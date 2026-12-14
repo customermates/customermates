@@ -10,7 +10,6 @@ import {
   WebhookExternalFailure,
   WebhookNonRetryableFailure,
   isExpectedError,
-  appErrorResponse,
   appErrorDetails,
   appErrorDetailsInCauseChain,
 } from "../app-errors";
@@ -182,20 +181,20 @@ describe("isExpectedError", () => {
   });
 });
 
-describe("appErrorResponse", () => {
+describe("appErrorDetails", () => {
   it("maps a real AppError to its message + status", () => {
-    expect(appErrorResponse(new DemoModeError())).toEqual({ message: DEMO_MODE_MESSAGE, statusCode: 403 });
-    expect(appErrorResponse(new AuthError())).toEqual({ message: "Not authenticated", statusCode: 401 });
+    expect(appErrorDetails(new DemoModeError())).toMatchObject({ message: DEMO_MODE_MESSAGE, statusCode: 403 });
+    expect(appErrorDetails(new AuthError())).toMatchObject({ message: "Not authenticated", statusCode: 401 });
   });
 
   it("maps an AppError from a different bundle copy via the Symbol.for brand (prototype instanceof would fail)", () => {
     const brand = Symbol.for("customermates.appError");
     const foreign = { [brand]: true, name: "ForbiddenError", statusCode: 403, message: "Not authorized" };
-    expect(appErrorResponse(foreign)).toEqual({ message: "Not authorized", statusCode: 403 });
+    expect(appErrorDetails(foreign)).toMatchObject({ message: "Not authorized", statusCode: 403 });
   });
 
   it("returns null for non-AppError values", () => {
-    expect(appErrorResponse(new Error("boom"))).toBeNull();
-    expect(appErrorResponse(null)).toBeNull();
+    expect(appErrorDetails(new Error("boom"))).toBeNull();
+    expect(appErrorDetails(null)).toBeNull();
   });
 });
