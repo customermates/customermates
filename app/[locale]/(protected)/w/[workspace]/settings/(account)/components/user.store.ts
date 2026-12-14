@@ -67,6 +67,7 @@ export class UserStore extends BaseStore {
       withWorkspaceHref(pathname, currentWorkspaceSlug()),
     );
     this.rootStore.navigationGuard.tryNavigate(() => {
+      // eslint-disable-next-line no-restricted-syntax -- full reload inside the guard so the new language cookie applies
       window.location.href = target;
     });
   };

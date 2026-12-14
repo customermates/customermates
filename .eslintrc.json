@@ -59,12 +59,6 @@
       }
     },
     {
-      "files": ["components/entity-detail/hooks/use-entity-drawer-stack.ts"],
-      "rules": {
-        "no-restricted-imports": "off"
-      }
-    },
-    {
       "files": [
         "components/modal/app-modal.tsx",
         "components/ui/command.tsx",
@@ -85,17 +79,6 @@
       "files": ["components/shared/app-link.tsx"],
       "rules": {
         "no-restricted-imports": "off"
-      }
-    },
-    {
-      "files": [
-        "components/shared/locale-menu.tsx",
-        "**/settings/(account)/components/user.store.ts",
-        "**/subscription-expired-view.tsx",
-        "**/mcp-consent-card.tsx"
-      ],
-      "rules": {
-        "no-restricted-syntax": "off"
       }
     },
     {
@@ -194,12 +177,7 @@
       }
     ],
     "no-unused-vars": "off",
-    "prettier/prettier": [
-      "warn",
-      {
-        "printWidth": 120
-      }
-    ],
+    "prettier/prettier": "warn",
     "react/jsx-newline": [
       "warn",
       {

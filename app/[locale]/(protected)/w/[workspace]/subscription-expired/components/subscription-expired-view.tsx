@@ -118,6 +118,7 @@ const SubscriptionExpiredViewContent = observer((props: Props) => {
           variant="ghost"
           onClick={() => {
             const supportHref = supportMailHref(t("SubscriptionExpiredView.supportEmailSubject"));
+            // eslint-disable-next-line no-restricted-syntax -- opens a mailto link, not a page navigation
             if (supportHref) window.location.href = supportHref;
           }}
         >

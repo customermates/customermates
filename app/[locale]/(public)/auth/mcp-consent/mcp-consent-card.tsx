@@ -71,6 +71,7 @@ const McpConsentCardContent = observer((props: Props) => {
     if (!redirectURI) return;
 
     navigationGuard.tryNavigate(() => {
+      // eslint-disable-next-line no-restricted-syntax -- external OAuth redirect inside the guard
       window.location.href = redirectURI;
     });
   };

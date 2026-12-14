@@ -3,7 +3,6 @@
   "aliases": {
     "components": "@/components",
     "hooks": "@/hooks",
-    "lib": "@/lib",
     "ui": "@/components/ui",
     "utils": "@/core/utils/cn"
   },

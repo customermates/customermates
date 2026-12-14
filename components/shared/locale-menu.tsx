@@ -85,6 +85,7 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
     if (locale === currentLocale) return;
 
     const navigate = () => {
+      // eslint-disable-next-line no-restricted-syntax -- full reload, wrapped in navigationGuard.tryNavigate below
       window.location.href = destination;
     };
 
