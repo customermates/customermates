@@ -454,7 +454,11 @@ describe("UpsertWebhookInteractor (read access to the data the events send)", ()
   ])("refuses a new webhook for %s", async (_label, events, readable, index) => {
     const { repo, interactor } = setup(readerOf(readable));
 
-    const result = await interactor.invoke({ url: "https://example.com/webhook", events: events as never });
+    const result = await interactor.invoke({
+      url: "https://example.com/webhook",
+      events: events as never,
+      expectedSchemaRevision: 0,
+    });
 
     expectRefused(result, ["events", index]);
     expect(repo.upsertWebhookOrThrow).not.toHaveBeenCalled();
@@ -509,7 +513,11 @@ describe("UpsertWebhookInteractor (read access to the data the events send)", ()
     });
     const { repo, interactor } = setup(reader);
 
-    const result: any = await interactor.invoke({ url: "https://example.com/webhook", events: ["record.created"] });
+    const result: any = await interactor.invoke({
+      url: "https://example.com/webhook",
+      events: ["record.created"],
+      expectedSchemaRevision: 0,
+    });
 
     expect(result.ok).toBe(true);
     expect(repo.upsertWebhookOrThrow).toHaveBeenCalledOnce();
@@ -529,6 +537,7 @@ describe("UpsertWebhookInteractor (read access to the data the events send)", ()
         "automation.rule.fired",
         "messaging.message.received",
       ],
+      expectedSchemaRevision: 0,
     });
 
     expect(result.ok).toBe(true);
