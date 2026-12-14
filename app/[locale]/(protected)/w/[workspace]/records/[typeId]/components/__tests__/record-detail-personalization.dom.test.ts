@@ -154,7 +154,6 @@ function harness(readOnly = false) {
             { store: editor },
             createElement(RecordPageActions, {
               store: editor,
-              formId: "record-form",
               name: "Saved name",
               deletion: { isPreviewing: false, requestDeletion: vi.fn(), requestMany: vi.fn() },
             }),

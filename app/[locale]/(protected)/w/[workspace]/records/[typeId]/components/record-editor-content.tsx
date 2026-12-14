@@ -155,7 +155,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
   if (layout === "page") {
     return (
       <AppForm id={id} store={store}>
-        <RecordPageActions deletion={deletion} formId={id} name={name} store={store} />
+        <RecordPageActions deletion={deletion} name={name} store={store} />
 
         {notices}
 
@@ -185,7 +185,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
             summary={<RecordDetailChipRow joinsTopBar store={store} />}
           />
 
-          <RecordEditorActions formId={id} placement="page" store={store} />
+          <RecordEditorActions formId={id} store={store} />
         </div>
       </AppForm>
     );

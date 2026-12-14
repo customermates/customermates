@@ -25,7 +25,9 @@ type Props = {
   deletion: ReturnType<typeof useRecordDeletion>;
 };
 
-type HeaderActionProps = Omit<Props, "formId"> & {
+type HeaderProps = Omit<Props, "formId">;
+
+type HeaderActionProps = HeaderProps & {
   layout: RecordDetailLayoutState | null;
   onOpenPage?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
@@ -152,25 +154,21 @@ const RecordTopBarActions = observer(function RecordTopBarActions(props: HeaderA
 export const RecordEditorActions = observer(function RecordEditorActions({
   store,
   formId,
-  placement = "drawer",
-}: Pick<Props, "store" | "formId"> & { placement?: "drawer" | "topbar" | "page" }) {
+}: Pick<Props, "store" | "formId">) {
   const saving = store.isLoading || store.isDisabled;
-  if (placement === "topbar") return null;
   return <UnsavedChangesBar creating={store.record === null} formId={formId} saving={saving} store={store} />;
 });
 
-export const RecordPageActions = observer(function RecordPageActions(props: Props) {
-  const { store, formId, name, deletion } = props;
+export const RecordPageActions = observer(function RecordPageActions(props: HeaderProps) {
+  const { store, name, deletion } = props;
   const layout = useRecordDetailLayout();
   const actions = useMemo(
     () => (
       <div data-record-page-actions className="flex items-center gap-1">
         <RecordTopBarActions deletion={deletion} layout={layout} name={name} store={store} />
-
-        <RecordEditorActions formId={formId} placement="topbar" store={store} />
       </div>
     ),
-    [deletion, formId, layout, name, store],
+    [deletion, layout, name, store],
   );
   useSetTopBarActions(actions);
   return null;

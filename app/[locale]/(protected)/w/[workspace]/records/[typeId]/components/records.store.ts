@@ -645,7 +645,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   }
   get canManage() {
     return (
-      this.presentation?.permittedActions.includes("create") || this.presentation?.permittedActions.includes("update")
+      this.presentation.permittedActions.includes("create") || this.presentation.permittedActions.includes("update")
     );
   }
   get canExport() {
@@ -654,7 +654,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     );
   }
   override get canCreate() {
-    return this.presentation?.permittedActions.includes("create") ?? false;
+    return this.presentation.permittedActions.includes("create");
   }
   setPresentation = (presentation: RecordPresentationResult) => {
     if (presentation === this.presentation || presentation.model.revision < this.presentation.model.revision) return;

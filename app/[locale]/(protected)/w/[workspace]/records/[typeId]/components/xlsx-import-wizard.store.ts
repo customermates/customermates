@@ -78,7 +78,7 @@ export class XlsxImportWizardStore {
   total = 0;
   running = false;
   summary: XlsxImportSummary | null = null;
-  failure: string | null = null;
+  failure: "lookup" | null = null;
   private generation = 0;
 
   constructor(

@@ -130,7 +130,7 @@ export function canEditAssignees(records: RecordsStore, record: RecordRow) {
   return records.canUpdateRecord(record) && !records.type?.embedded;
 }
 
-export function isCalculatedField(store: RecordsStore, field: RecordFieldView) {
+export function isCalculatedField(field: RecordFieldView) {
   return !isRecordFieldWritable(field) && field.valueType !== "channels";
 }
 
