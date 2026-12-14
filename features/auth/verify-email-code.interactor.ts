@@ -22,6 +22,7 @@ export class VerifyEmailCodeInteractor {
     const email = session?.user.email ?? (await this.authService.pendingSignupEmail());
     if (!email) return { ok: false, error: "signedOut" };
     if (!EMAIL_CODE_PATTERN.test(code)) return { ok: false, error: "invalid" };
+    if (!session && !(await this.authService.isFreshPendingSignup(email))) return { ok: false, error: "invalid" };
 
     const result = await this.authService.verifyEmailCode(email, code);
     if (result.ok && !session) await this.authService.forgetPendingSignup();

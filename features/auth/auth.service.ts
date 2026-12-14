@@ -42,7 +42,12 @@ import {
 } from "./mcp-authorization-code";
 import { requestedWorkspaceSlug } from "@/core/navigation/workspace-request-header";
 import { SESSION_HINT_COOKIE_NAME } from "./session-hint";
-import { forgetPendingSignup, pendingSignupEmail, rememberPendingSignup } from "./pending-signup";
+import {
+  forgetPendingSignup,
+  PENDING_SIGNUP_MAX_AGE_SECONDS,
+  pendingSignupEmail,
+  rememberPendingSignup,
+} from "./pending-signup";
 import { currentMcpWorkspace } from "./mcp-workspace-context";
 import { isUsableMcpRedirectUri } from "./mcp-redirect-uri";
 import { unwindFailure } from "@/core/validation/failure-unwind";
@@ -327,6 +332,7 @@ export class AuthService {
         },
       });
 
+      await forgetPendingSignup();
       return { ok: true, user: res.user } as const;
     } catch (error) {
       const redirect = this.redirectFromError(error);
@@ -553,8 +559,22 @@ export class AuthService {
   }
 
   async sendPendingSignupCode(email: string): Promise<"sent" | "rateLimited"> {
-    if (await this.isEmailPendingVerification(email)) return this.sendVerificationCode(email);
+    if (await this.isFreshPendingSignup(email)) return this.sendVerificationCode(email);
     return (await this.recordVerificationCodeSent(email)) ? "sent" : "rateLimited";
+  }
+
+  async isFreshPendingSignup(email: string, now = new Date()): Promise<boolean> {
+    const authUser = await runWithoutTenant(() =>
+      prisma.authUser.findFirst({
+        where: {
+          email: email.toLowerCase(),
+          emailVerified: false,
+          createdAt: { gt: new Date(now.getTime() - PENDING_SIGNUP_MAX_AGE_SECONDS * 1000) },
+        },
+        select: { id: true },
+      }),
+    );
+    return authUser !== null;
   }
 
   rememberPendingSignup(email: string): Promise<void> {
@@ -678,6 +698,7 @@ export class AuthService {
       await auth.api.signOut({ headers: await requestHeaders() });
     } finally {
       (await cookies()).delete(SESSION_HINT_COOKIE_NAME);
+      await forgetPendingSignup();
     }
   }
 

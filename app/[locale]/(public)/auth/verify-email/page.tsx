@@ -59,9 +59,9 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
     <CenteredCardPage>
       <VerifyEmailCard
         email={resolution.sessionUser?.email ?? (pendingSignup ? (pendingEmail ?? undefined) : undefined)}
-        pendingSignup={pendingSignup}
         inviterName={invitation?.inviterName}
         onboardingIntent={activeIntent?.intent}
+        pendingSignup={pendingSignup}
         retiredLink={retiredLink}
       />
     </CenteredCardPage>

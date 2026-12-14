@@ -33,9 +33,7 @@ export async function weakPasswordRefusal(source: PasswordSource): Promise<APIEr
   } else if (source.path === "/change-password") {
     password = field(source.body, "newPassword");
     if (password !== undefined) email = await source.sessionEmail();
-  } else {
-    return null;
-  }
+  } else return null;
 
   if (password === undefined) return null;
   const problem = passwordProblem(password, email);

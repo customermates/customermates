@@ -6,7 +6,10 @@ vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
 
 import { ResendVerificationEmailInteractor } from "../resend-verification-email.interactor";
 
-function buildInteractor(session: { email: string; emailVerified?: boolean } | null, pendingEmail: string | null = null) {
+function buildInteractor(
+  session: { email: string; emailVerified?: boolean } | null,
+  pendingEmail: string | null = null,
+) {
   const sendVerificationCode = vi.fn().mockResolvedValue("sent");
   const sendPendingSignupCode = vi.fn().mockResolvedValue("sent");
   const getInteractiveSession = vi

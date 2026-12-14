@@ -7,7 +7,7 @@ import { EMAIL_CODE_EXPIRES_IN_SECONDS } from "./email-code";
 
 export const PENDING_SIGNUP_COOKIE_NAME = "app.pending_signup";
 
-const PENDING_SIGNUP_MAX_AGE_SECONDS = EMAIL_CODE_EXPIRES_IN_SECONDS * 4;
+export const PENDING_SIGNUP_MAX_AGE_SECONDS = EMAIL_CODE_EXPIRES_IN_SECONDS * 4;
 
 export async function rememberPendingSignup(email: string): Promise<void> {
   (await cookies()).set(PENDING_SIGNUP_COOKIE_NAME, email.trim().toLowerCase(), {

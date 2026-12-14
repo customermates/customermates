@@ -4,9 +4,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { VerifyEmailCodeInteractor } from "../verify-email-code.interactor";
 
-function buildInteractor(session: { email: string; emailVerified?: boolean } | null, pendingEmail: string | null = null) {
+function buildInteractor(
+  session: { email: string; emailVerified?: boolean } | null,
+  pendingEmail: string | null = null,
+) {
   const verifyEmailCode = vi.fn().mockResolvedValue({ ok: true });
   const forgetPendingSignup = vi.fn().mockResolvedValue(undefined);
+  const isFreshPendingSignup = vi.fn().mockResolvedValue(true);
   const getInteractiveSession = vi
     .fn()
     .mockResolvedValue(
@@ -17,9 +21,10 @@ function buildInteractor(session: { email: string; emailVerified?: boolean } | n
     verifyEmailCode,
     forgetPendingSignup,
     pendingSignupEmail: vi.fn().mockResolvedValue(pendingEmail),
+    isFreshPendingSignup,
   } as unknown as AuthService);
 
-  return { interactor, verifyEmailCode, getInteractiveSession, forgetPendingSignup };
+  return { interactor, verifyEmailCode, getInteractiveSession, forgetPendingSignup, isFreshPendingSignup };
 }
 
 beforeEach(() => {
@@ -49,6 +54,14 @@ describe("VerifyEmailCodeInteractor", () => {
     await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: true });
     expect(verifyEmailCode).toHaveBeenCalledExactlyOnceWith("new@example.com", "123456");
     expect(forgetPendingSignup).toHaveBeenCalledOnce();
+  });
+
+  it("checks no code for an address whose sign-up is not a fresh one, so older unconfirmed accounts cannot be guessed into", async () => {
+    const { interactor, verifyEmailCode, isFreshPendingSignup } = buildInteractor(null, "older@example.com");
+    isFreshPendingSignup.mockResolvedValue(false);
+
+    await expect(interactor.invoke({ code: "123456" })).resolves.toEqual({ ok: false, error: "invalid" });
+    expect(verifyEmailCode).not.toHaveBeenCalled();
   });
 
   it("keeps the pending sign-up when its code is wrong", async () => {
