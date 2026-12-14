@@ -133,7 +133,7 @@ describe("Google Search ad landing pages", () => {
 
   it("sends both buttons to the cloud workspace signup and the secondary link to the public demo", () => {
     expect(AD_LANDING_SIGNUP_HREF).toBe("/de/auth/signup?job=workspace");
-    expect(new URL(AD_LANDING_DEMO_HREF).host).toBe("demo.customermates.com");
+    expect(AD_LANDING_DEMO_HREF).toBe("https://demo.customermates.com/de/w/kleine-unternehmen/dashboard");
   });
 });
 
