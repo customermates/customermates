@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import type { McpConsentWorkspace } from "@/features/auth/list-mcp-consent-workspaces.interactor";
 
 import { useEffect, useState } from "react";
@@ -17,7 +16,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
-import { AppLink } from "@/components/shared/app-link";
+import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
@@ -33,23 +32,6 @@ type Props = {
   workspaces: McpConsentWorkspace[];
 };
 
-const legalDocumentLinks = {
-  dataPrivacyLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/privacy" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-  dpaLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/dpa" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-  termsOfServiceLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/terms" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-};
 
 const ROW_CLASS =
   "grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1 rounded-md border border-input bg-input-background px-3 py-2.5 shadow-xs";
@@ -246,7 +228,7 @@ const McpConsentCardContent = observer((props: Props) => {
             />
 
             <Label className="text-x-sm font-normal" htmlFor="mcp-consent-terms">
-              <span>{t.rich("OnboardingForm.agreeToTerms", legalDocumentLinks)}</span>
+              <span>{t.rich("OnboardingForm.agreeToTerms", LEGAL_DOCUMENT_LINKS)}</span>
             </Label>
           </div>
         ) : null}

@@ -8,6 +8,7 @@ import { AuthMethodActions, AuthMethodTabs } from "./auth-method-tabs";
 import { SocialErrorToast } from "@/app/[locale]/(public)/auth/social-error-toast";
 
 import { AppLink } from "@/components/shared/app-link";
+import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { FormInput } from "@/components/forms/form-input";
 import { PasswordInput } from "@/components/forms/password-input";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -132,23 +133,7 @@ const SignInFormContent = observer((props: Props) => {
 
             {appMode === "cloud" && !isInvited ? (
               <p className="text-x-xs text-subdued text-center mt-2 max-w-sm">
-                {t.rich("SignInForm.agreeToTerms", {
-                  dataPrivacyLink: (chunks) => (
-                    <AppLink inheritSize appearance="inline" href="/privacy" target="_blank">
-                      {chunks}
-                    </AppLink>
-                  ),
-                  dpaLink: (chunks) => (
-                    <AppLink inheritSize appearance="inline" href="/dpa" target="_blank">
-                      {chunks}
-                    </AppLink>
-                  ),
-                  termsOfServiceLink: (chunks) => (
-                    <AppLink inheritSize appearance="inline" href="/terms" target="_blank">
-                      {chunks}
-                    </AppLink>
-                  ),
-                })}
+                {t.rich("SignInForm.agreeToTerms", LEGAL_DOCUMENT_LINKS)}
               </p>
             ) : null}
           </div>
