@@ -6,7 +6,12 @@ import { EntitlementSubscriptionRepo } from "@/ee/subscription/entitlement-subsc
 
 class StubEntitlementSubscriptionRepo extends EntitlementSubscriptionRepo {
   findSubscription() {
-    return Promise.resolve({ status: SubscriptionStatus.active, trialEndDate: null, plan: SubscriptionPlan.pro });
+    return Promise.resolve({
+      status: SubscriptionStatus.active,
+      trialEndDate: null,
+      currentPeriodEnd: null,
+      plan: SubscriptionPlan.pro,
+    });
   }
 }
 

@@ -100,6 +100,7 @@ type AgentUsageUser = {
     status: SubscriptionStatus;
     plan: SubscriptionPlan;
     trialEndDate: Date | null;
+    currentPeriodEnd: Date | null;
     agentCreditAnchorAt: Date | null;
     enterpriseAgentCreditsPerUser: number | null;
     createdAt: Date;
@@ -2385,6 +2386,7 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
                 status: true,
                 plan: true,
                 trialEndDate: true,
+                currentPeriodEnd: true,
                 agentCreditAnchorAt: true,
                 enterpriseAgentCreditsPerUser: true,
                 createdAt: true,
@@ -2422,6 +2424,7 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
             status: true,
             plan: true,
             trialEndDate: true,
+            currentPeriodEnd: true,
             agentCreditAnchorAt: true,
             enterpriseAgentCreditsPerUser: true,
             createdAt: true,

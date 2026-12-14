@@ -1268,15 +1268,17 @@ describeDatabase("agent credit ledger against a real database", { timeout: 120_0
     const again = await finalize();
     expect(again).toEqual(first);
     await expect(
-      runWithoutTenant(() => repo.finalizeAgentTurnOrThrowUnscoped({
-        ...identity,
-        runId: randomUUID(),
-        parts: [{ type: "text", text: "Search answer" }],
-        terminalCode: "completed",
-        stopReason: null,
-        affectedResources: [],
-        usageSettlement,
-      })),
+      runWithoutTenant(() =>
+        repo.finalizeAgentTurnOrThrowUnscoped({
+          ...identity,
+          runId: randomUUID(),
+          parts: [{ type: "text", text: "Search answer" }],
+          terminalCode: "completed",
+          stopReason: null,
+          affectedResources: [],
+          usageSettlement,
+        }),
+      ),
     ).rejects.toThrow("no longer active");
 
     const [events, usage, replies] = await runWithoutTenant(() =>

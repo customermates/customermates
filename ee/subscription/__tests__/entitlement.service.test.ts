@@ -71,11 +71,21 @@ describe('EntitlementService.require("messaging")', () => {
   });
 
   it("keeps the inbox and Mate of a cancelled subscription until its paid period ends", async () => {
-    const paidUntilNextWeek = makeService({ status: "cancelled", trialEndDate: null, plan: "pro", currentPeriodEnd: ACTIVE_TRIAL });
+    const paidUntilNextWeek = makeService({
+      status: "cancelled",
+      trialEndDate: null,
+      plan: "pro",
+      currentPeriodEnd: ACTIVE_TRIAL,
+    });
     expect(await paidUntilNextWeek.service.require("messaging")).toBeNull();
     expect(await paidUntilNextWeek.service.require("agentChat")).toBeNull();
 
-    const ended = makeService({ status: "cancelled", trialEndDate: null, plan: "pro", currentPeriodEnd: EXPIRED_TRIAL });
+    const ended = makeService({
+      status: "cancelled",
+      trialEndDate: null,
+      plan: "pro",
+      currentPeriodEnd: EXPIRED_TRIAL,
+    });
     expect(denialCode(await ended.service.require("messaging"))).toBe("paidSubscriptionRequired");
     expect(denialCode(await ended.service.require("agentChat"))).toBe("paidSubscriptionRequired");
   });

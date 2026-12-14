@@ -4,7 +4,13 @@ import { SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 
 import { assistantEntryVisible } from "../assistant-entry-visibility";
 
-const active = { status: SubscriptionStatus.active, plan: SubscriptionPlan.pro, trialEndDate: null, onFreePlan: false };
+const active = {
+  status: SubscriptionStatus.active,
+  plan: SubscriptionPlan.pro,
+  trialEndDate: null,
+  currentPeriodEnd: null,
+  onFreePlan: false,
+};
 
 describe("sidebar assistant entry", () => {
   it("reserves the entry before the assistant configuration loads when the plan includes it", () => {
@@ -35,6 +41,7 @@ describe("sidebar assistant entry", () => {
           status: SubscriptionStatus.unPaid,
           plan: SubscriptionPlan.pro,
           trialEndDate: null,
+          currentPeriodEnd: null,
           onFreePlan: false,
         },
       }),
@@ -51,6 +58,7 @@ describe("sidebar assistant entry", () => {
           status: SubscriptionStatus.expired,
           plan: SubscriptionPlan.pro,
           trialEndDate: null,
+          currentPeriodEnd: null,
           onFreePlan: true,
         },
       }),

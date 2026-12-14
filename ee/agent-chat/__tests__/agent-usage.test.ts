@@ -52,6 +52,7 @@ function makeRepo(
     status: SubscriptionStatus.active,
     plan: SubscriptionPlan.pro,
     trialEndDate: null,
+    currentPeriodEnd: null,
     agentCreditAnchorAt: ANCHOR,
     enterpriseAgentCreditsPerUser: null,
     createdAt: ANCHOR,
@@ -142,6 +143,23 @@ describe("AgentUsageService summary", () => {
       usageMultiplier: 3,
       blockedReason: null,
     });
+  });
+
+  it("keeps the Mate allowance of a cancelled subscription until the end of its paid period", async () => {
+    const paid = await new AgentUsageService(
+      makeRepo({
+        subscription: { status: SubscriptionStatus.cancelled, currentPeriodEnd: new Date("2026-08-20T00:00:00.000Z") },
+      }),
+    ).getUsageSummary("user-1", NOW);
+    const ended = await new AgentUsageService(
+      makeRepo({
+        subscription: { status: SubscriptionStatus.cancelled, currentPeriodEnd: new Date("2026-08-01T00:00:00.000Z") },
+      }),
+    ).getUsageSummary("user-1", NOW);
+
+    expect(paid.blockedReason).toBeNull();
+    expect(paid.creditsLimit).toBeGreaterThan(0);
+    expect(ended.blockedReason).toBe("subscription_unavailable");
   });
 
   it("is not exhausted while a fraction of a credit remains", async () => {
