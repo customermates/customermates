@@ -3,7 +3,6 @@ import type { TenantUser } from "@/features/user/user.schema";
 import { randomUUID } from "node:crypto";
 
 import { Client } from "pg";
-import { decode } from "@toon-format/toon";
 import { createTranslator } from "next-intl";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -21,7 +20,7 @@ vi.mock("next-intl/server", () => ({
 
 import { MCP_ALWAYS_ON_TOOLS } from "@/features/mcp-tools/tool-registry";
 import { fetchTool, searchTool } from "@/features/mcp-tools/deep-research.mcp-tools";
-import { mcpToolResultText } from "@/features/mcp-tools/mcp-tool";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/core/validation/untrusted-text-markers";
 import { manageWikiPagesTool } from "@/features/mcp-tools/wiki.mcp-tools";
 
 import { createTestWikiSectionRepo } from "@/tests/helpers/wiki-section-repository";
@@ -252,9 +251,10 @@ describeDatabase("Workspace Wiki search on PostgreSQL", () => {
         }),
       ),
     );
-    expect((decode(mcpToolResultText(got)) as { markdownChunk: string }).markdownChunk).toMatch(
-      /^## Approval matrix\n/,
-    );
+    const marked = (text: string) => `${UNTRUSTED_RECORD_TEXT_OPEN}\n${text}\n${UNTRUSTED_RECORD_TEXT_CLOSE}`;
+    if (typeof got === "string" || !("structuredContent" in got)) throw new Error("Expected Wiki content.");
+    const gotChunk = String((got.structuredContent as { markdownChunk?: unknown }).markdownChunk);
+    expect(gotChunk.startsWith(`${UNTRUSTED_RECORD_TEXT_OPEN}\n## Approval matrix\n`)).toBe(true);
 
     const searched = await runWithTenant(user, () =>
       searchTool.execute({ query: "who approves refunds above 500 EUR" }),
@@ -268,18 +268,20 @@ describeDatabase("Workspace Wiki search on PostgreSQL", () => {
     )[0];
     expect(external).toMatchObject({
       id: `wiki:${pageId}`,
-      section: "Approval matrix",
+      section: marked("Approval matrix"),
     });
     expect(external.offset).toBeGreaterThan(hit.offset ?? 0);
     const fetched = await runWithTenant(user, () => fetchTool.execute({ id: external.id, offset: external.offset }));
     if (!("structuredContent" in fetched)) throw new Error("Expected Wiki content.");
-    expect(fetched.structuredContent.text).toMatch(/^## Approval matrix\n/);
+    expect(
+      String(fetched.structuredContent.text).startsWith(`${UNTRUSTED_RECORD_TEXT_OPEN}\n## Approval matrix\n`),
+    ).toBe(true);
 
     const opened = await runWithTenant(user, () => fetchTool.execute({ id: external.id, offset: 0 }));
     if (!("structuredContent" in opened)) throw new Error("Expected Wiki content.");
     expect((opened.structuredContent as { outline?: unknown }).outline).toEqual([
-      { level: 2, heading: "Timelines", offset: expect.any(Number) },
-      { level: 2, heading: "Approval matrix", offset: external.offset },
+      { level: 2, heading: marked("Timelines"), offset: expect.any(Number) },
+      { level: 2, heading: marked("Approval matrix"), offset: external.offset },
     ]);
   });
 

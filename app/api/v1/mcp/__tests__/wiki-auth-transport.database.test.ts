@@ -5,6 +5,7 @@ import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/core/validation/untrusted-text-markers";
 
 const requestContext = vi.hoisted(() => ({ headers: new Headers() }));
 
@@ -556,7 +557,7 @@ describeDatabase("Workspace Wiki authenticated MCP transport", () => {
     );
     expect(targetResource.data?.result?.contents?.[0]).toMatchObject({
       uri: `customermates://wiki/page/${target.id}`,
-      text: "Escalate uncertain answers to the support lead.",
+      text: `${UNTRUSTED_RECORD_TEXT_OPEN}\nEscalate uncertain answers to the support lead.\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
     });
 
     const foreignSearch = await rpc(
