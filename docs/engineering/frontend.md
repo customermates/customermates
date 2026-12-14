@@ -11,12 +11,12 @@ Next.js App Router pages and external adapters share interactors. Server pages a
 ## App Router
 
 - Root `app/layout.tsx` passes children through. `app/[locale]/layout.tsx` renders the document with the URL locale as `lang`, fonts, providers, and only the marketing namespaces in `i18n/marketing-messages.ts`.
-- `AppShell` (`app/components/navigation/`) loads account state, shell data and the store provider for `(public)` and `(protected)` and provides the full message catalogue there. It reads the `sidebar_state` and `sidebar_width` cookies server-side, so the first render has the user's sidebar. Width parsing and clamping: `components/layout/sidebar-width.ts`; the resize handle: `components/ui/sidebar.tsx`.
+- `AppShell` (`app/components/navigation/`) loads account state, shell data and the store provider and provides the full message catalogue. The `(public)` layout mounts it; `(protected)/layout.tsx` passes children through, and the workspace, `legal-update`, `onboarding` and `operator` layouts mount it through `ProtectedFrame` (`w/[workspace]/protected-frame.tsx`). It reads the `sidebar_state` and `sidebar_width` cookies server-side, so the first render has the user's sidebar. Width parsing and clamping: `components/layout/sidebar-width.ts`; the resize handle: `components/ui/sidebar.tsx`.
 - The `(entry)` group (the sign-in page `auth/signin/`; sign-up lives in `(public)/auth/signup/`) renders in `EntryShell` (`app/[locale]/(entry)/entry-shell.tsx`) with a signed-out store, instead of resolving account state through `AppShell`.
-- Workspace pages live under `app/[locale]/(protected)/w/[workspace]/`: CRM lists at `records/[typeId]/`, record details at `records/[typeId]/[recordId]/`, plus `configure` (the record model graph), `trash`, `calendar`, `inbox`, `wiki`, `routines`, `automations`, `notifications`, `dashboard`, `search` and `settings`. `dashboard` and `onboarding/wizard` also exist without a slug and resolve the last used workspace; a legacy unslugged app path redirects through `/dashboard?open=<path>`. `/open/records/<preset>` redirects a retired starter-list link to the workspace's type id. Slug helpers: `core/navigation/workspace-paths.ts`; use `withWorkspaceHref` or `workspacePath` for in-app links.
+- Workspace pages live under `app/[locale]/(protected)/w/[workspace]/`: CRM lists at `records/[typeId]/`, record details at `records/[typeId]/[recordId]/`, plus `configure` (the record model graph), `trash`, `calendar`, `inbox`, `wiki`, `automations`, `notifications`, `dashboard` and `settings`; `routines` redirects to `automations?kind=routine`, and `search/` holds only the global search's server actions. `dashboard` and `onboarding/wizard` also exist without a slug and resolve the last used workspace; a legacy unslugged app path redirects through `/dashboard?open=<path>`. `/open/records/<preset>` redirects a retired starter-list link to the workspace's type id. Slug helpers: `core/navigation/workspace-paths.ts`; use `withWorkspaceHref` or `workspacePath` for in-app links.
 - `(public)`, `(protected)`, `(static)` and the workspace segment have their own `error.tsx` (`(entry)` falls back to `app/[locale]/error.tsx`); groups that call `notFound()` have their own `not-found.tsx`.
 - A signed-out request for an unknown path gets 404, not sign-in: the proxy redirects only when the path matches `PROTECTED_ROUTES` in `i18n/routing.ts` (kept equal to the route tree by `route-classification.test.ts`).
-- Protected pages call `requireAccess`; route-group names do not enforce access.
+- Protected pages call `requireAccess`; route-group names do not enforce access. A redirect-only entry page whose only job is a fixed `redirect()` (for example `w/[workspace]/routines/page.tsx`) reads no data and does not call `requireAccess`; its target does.
 
 ### Static marketing pages
 
@@ -69,14 +69,14 @@ On a self-hosted instance (`APP_MODE=self-hosted`) `robots.txt` disallows every 
 - Tailwind v4 tokens in `styles/globals.css` are authoritative, with the token scale explained in the comment block there. `cn()` is in `core/utils/cn.ts`; primitives in `components/ui`. Use full class literals so Tailwind can discover them.
 - Fill says which plane, border says where it ends, a translucent wash says state. Nothing interactive is darker at rest than the surface beneath it; recession means read-only or disabled. Washes are for state (hover, selection), never resting elevation. Borders do delineation and affordance only; action importance comes from variants (primary, neutral, destructive, ghost).
 - `tailwind-merge` resolves conflicts only within one modifier, so a bare `border` does not override `last:border-b-0`, and overriding a background does not displace `hover:` counterparts.
-- Overlays: `components/ui/overlay-contract.md` is the authority. Compose shared wrappers (`AppModal`, `ResponsiveOverlay`, AlertDialog), never raw Radix roots or hand-positioned layers. Runtime containment and focus still need browser evidence.
+- Overlays: `components/ui/overlay-contract.md` is the authority. Compose shared wrappers (`AppModal`, `ResponsiveOverlay`, `ConfirmDialog`, the only user of AlertDialog), never raw Radix roots or hand-positioned layers. Runtime containment and focus still need browser evidence.
 
 ## Editor and data views
 
 - Record-list **Add from file** accepts JSON, `.xlsx`, legacy `.xls` and `.csv`. The picker includes filename extensions so an empty or platform-specific MIME type does not hide a supported spreadsheet. `features/data-transfer/import/xlsx/xlsx-workbook.ts` selects the reader from the file contents and feeds the existing preview, mapping and import flow; the spreadsheet limit is 10 MiB and 5,000 nonblank data rows per sheet, with oversized sheets rejected. CSV uses the shared delimiter and encoding reader (including BOM-aware UTF-8/UTF-16 and legacy Mac Roman/Windows-1252 fallback); XLS uses the shared SheetJS reader. `patches/exceljs+4.4.0.patch` resolves XML names by namespace URI in both the Node reader and browser bundle, so valid prefixed XLSX documents parse consistently. Preserve the original paired regression fixtures and their hashes under `tests/fixtures/spreadsheet-import/mac-2026-11-02/`; reader and browser tests cover both forms. Onboarding also accepts XLS through the shared spreadsheet reader. MCP `import_crm_records` remains a structured JSON import, not a file-upload entry point.
 - Record file uploads show the localized percentage as visible text beside an accessible progress bar, with cancellation in `RecordFileInput`. Shared file previews use `components/records/record-file-video-preview.tsx` for browser-supported MP4 and WebM: native controls, metadata preload, inline playback, no autoplay and a download fallback. Playback pauses on close or file change; media arrow keys stay with the player. User behaviour and limits: [Record attachments](https://customermates.com/en/docs/app-records#how-do-i-attach-files-to-a-record).
 - Notes editing shares `components/editor/editor-extensions.ts`; verify Markdown round trips. `setEditable(value, false)` toggles read-only without edit events. Visibility refreshes use `requestRouteRefreshWhenSafe` while dirty or saving.
-- List surfaces extend `BaseDataViewStore`; feature `use*Columns` hooks own columns; `DataViewLayout` owns rails and scroll; `DataViewContent` maps table or board. Board is enabled only when the store supports boards and has groupable fields (`canBoard`).
+- List surfaces extend `BaseDataViewStore`; feature `use*Columns` hooks own columns; `DataViewLayout` owns rails and scroll; `DataViewContent` maps table or board, and below the `sm` breakpoint renders the table as phone rows (`DataPhoneRows`) when the surface supplies a card. Board is enabled only when the store supports boards and has groupable fields (`canBoard`).
 - The saved-view rail (`components/data-view/views/data-view-views-rail.tsx`) is the first child of `DataViewLayout`; with `joinsTopBar` it registers its views with the root `viewPickerStore`, through which the view picker and global search switch views.
 - List state is resolved server side per field from URL params, then the active view or the user's All-tab state, then surface defaults. Every read returns the All-tab state so returning to All is optimistic. Durable changes autosave through one debounced `saveDataViewStateAction`; a GET never writes personalization.
 - The filter popover is a cmdk command palette for list-shaped pages; text, number and date pages render outside `Command` (it swallows Enter, Home, End, arrows).
@@ -85,12 +85,14 @@ On a self-hosted instance (`APP_MODE=self-hosted`) `robots.txt` disallows every 
 
 ## Internationalization
 
-`i18n/locale-registry.ts` is the only place a locale is declared; consumers derive four domains from capability flags.
+`i18n/locale-registry.ts` is the only place a locale is declared; consumers derive these domains from capability flags (plus `ASSET_LOCALES`, below).
 
 | Domain | Meaning | Consumers |
 | --- | --- | --- |
 | `APP_LOCALES` | Display language | Profile language, emails, app copy |
 | `CONTENT_LOCALES` | Has published MDX | Fumadocs, sitemap, hreflang, public language selector, raw docs, MCP docs |
+| `PARTIAL_MARKETING_LOCALES` | Not a content locale; publishes only the marketing paths listed in its `marketingPaths` | `marketingLocalesForPath`, `partialMarketingPaths` |
+| `MARKETING_LOCALES` | Content locales plus partial marketing locales | Sitemap, marketing and template pages |
 | `FORMATTING_LOCALES` | Regional formatting | Dates, times, numbers |
 | `ROUTING_LOCALES` | Union of app and content | URL prefixes, message loading |
 
@@ -120,7 +122,7 @@ Check hydration and layout for relative time, client state and sticky containers
 
 ## Marketing visual system
 
-Authorities in the repository: the noindex style guide (`/styleguide`, `/styleguide/foundations`, `/styleguide/patterns`, `/styleguide/visuals`, source in `app/[locale]/(static)/styleguide/`) for still compositions, and `components/marketing/visuals/` (`visual-contract.ts` for the brief schema and reference-system version, `goldens.ts`, `native-fixtures.ts`) for brand illustrations.
+Authorities in the repository: the noindex style guide (`/styleguide`, `/styleguide/foundations`, `/styleguide/building-blocks`, `/styleguide/patterns`, `/styleguide/visuals`, source in `app/[locale]/(static)/styleguide/`) for still compositions, and `components/marketing/visuals/` (`visual-contract.ts` for the brief schema and reference-system version, `goldens.ts`, `native-fixtures.ts`) for brand illustrations.
 
 Every public-page section has one of three honest visual outcomes:
 
@@ -133,11 +135,11 @@ Every public-page section has one of three honest visual outcomes:
 - A brand illustration may not draw a full app window, navigation, sidebar, paragraph or invented screen, nor import product UI components. A designed composition is never product evidence. References inform focal hierarchy, crop and depth only; never copy wording, marks, colours, fonts, layouts or trade dress.
 - A third-party mark identifies an actor only, never an integration, endorsement or result. Show exactly one named AI provider as the active agent.
 - Review loop: one validated brief per section; `yarn marketing:visual-catalog` lists the approved synthetic fixtures; `yarn marketing:visual-review --input <brief.json>` (or `--golden <pathway> --locale <locale>`) renders light and dark in every placement to a temporary sheet outside `app/` and `public/`.
-- The homepage is the reference adopter; its copy, order, fixtures, geometry and media placement are route-owned, not a template. `BrowserFrame` is a lazy live product embed (`DEMO_RECORD_LIST_PATHS` in `components/marketing/product-demo.tsx`); each new live embed needs its own route-level decision.
+- The homepage is the reference adopter; its copy, order, fixtures, geometry and media placement are route-owned, not a template. `BrowserFrame` is a lazy live product embed (`DEMO_RECORD_LIST_PATHS` in `components/marketing/product-demo-src.ts`, re-exported by `product-demo.tsx`); each new live embed needs its own route-level decision.
 
 The visual guide documents [Profile heroes](https://customermates.com/en/styleguide/visuals#profile-heroes) and [Product stills](https://customermates.com/en/styleguide/visuals#product-stills): device geometry, safe zones, complete UI boundaries, theme tokens and one primary accent. Marketing sections follow the active page theme; there is no inverted contrast band.
 
-The homepage's `#walkthrough-video` section directly follows `#facts` and precedes `#how-it-works`. `HomepageViewportVideo` starts muted when at least 35% visible, pauses outside the public scrollport and resumes on return; it preserves a user's pause and sound choice and respects reduced motion.
+The homepage renders hero, workspace generator, use cases, integrations, follow-up, pillars, the product film (`ProductFilm`, `#film`), proof and partners, plans, FAQ and closing, in the order `homepage-visual-system.test.ts` pins. The film's `HomepageViewportVideo` starts muted when at least 35% visible, pauses outside the public scrollport and resumes on return; it preserves a user's pause and sound choice and respects reduced motion.
 
 ### Product-proof capture
 
