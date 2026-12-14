@@ -60,7 +60,6 @@ export type SolutionSeedCounts = {
   durationMs: number;
 };
 
-
 export const SOLUTION_SUBSCRIPTION = { plan: "pro", quantity: null, status: "active" } as const;
 
 /**

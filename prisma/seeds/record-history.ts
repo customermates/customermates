@@ -239,22 +239,19 @@ export async function writeSyntheticRecordHistory(
       }),
     );
   }
-  await prisma.$transaction(
-    async (tx) => {
-      await tx.eventLog.deleteMany({ where: { companyId, id: { startsWith: `${prefix}-` } } });
-      for (let start = 0; start < memory.events.length; start += 1000)
-        await tx.eventLog.createMany({ data: memory.events.slice(start, start + 1000) });
-      const rows = [...versions.values()];
-      if (rows.length) {
-        const typeIds = rows.map((entry) => entry.typeId);
-        const recordIds = rows.map((entry) => entry.recordId);
-        const counts = rows.map((entry) => entry.version);
-        await tx.$executeRaw`
+  await prisma.$transaction(async (tx) => {
+    await tx.eventLog.deleteMany({ where: { companyId, id: { startsWith: `${prefix}-` } } });
+    for (let start = 0; start < memory.events.length; start += 1000)
+      await tx.eventLog.createMany({ data: memory.events.slice(start, start + 1000) });
+    const rows = [...versions.values()];
+    if (rows.length) {
+      const typeIds = rows.map((entry) => entry.typeId);
+      const recordIds = rows.map((entry) => entry.recordId);
+      const counts = rows.map((entry) => entry.version);
+      await tx.$executeRaw`
           UPDATE "CrmRecord" AS record SET "version" = row.version
           FROM unnest(${typeIds}::text[], ${recordIds}::text[], ${counts}::int[]) AS row(type_id, id, version)
           WHERE record."companyId" = ${companyId} AND record."typeId" = row.type_id AND record."id" = row.id`;
-      }
-    },
-    SEED_TRANSACTION_OPTIONS,
-  );
+    }
+  }, SEED_TRANSACTION_OPTIONS);
 }

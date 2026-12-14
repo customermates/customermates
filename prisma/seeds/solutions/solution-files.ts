@@ -114,68 +114,65 @@ export async function seedSolutionFiles(
     }),
   );
 
-  await prisma.$transaction(
-    async (tx) => {
-      const stale = await tx.recordFile.findMany({
-        where: {
-          companyId,
-          id: { startsWith: `${SOLUTION_FILE_GROUP}-${workspace.tag}-`, notIn: files.map(({ id }) => id) },
-        },
-        select: { id: true, storageKey: true },
-      });
-      await tx.recordFileContent.deleteMany({
-        where: { companyId, fileKey: { in: stale.map(({ storageKey }) => storageKey) } },
-      });
-      await tx.recordFile.deleteMany({ where: { companyId, id: { in: stale.map(({ id }) => id) } } });
+  await prisma.$transaction(async (tx) => {
+    const stale = await tx.recordFile.findMany({
+      where: {
+        companyId,
+        id: { startsWith: `${SOLUTION_FILE_GROUP}-${workspace.tag}-`, notIn: files.map(({ id }) => id) },
+      },
+      select: { id: true, storageKey: true },
+    });
+    await tx.recordFileContent.deleteMany({
+      where: { companyId, fileKey: { in: stale.map(({ storageKey }) => storageKey) } },
+    });
+    await tx.recordFile.deleteMany({ where: { companyId, id: { in: stale.map(({ id }) => id) } } });
 
-      for (const { spec, index, id, bytes, mimeType, text, ref } of files) {
-        const storageKey = solutionFileStorageKey(companyId, id);
-        const uploadedAt = storyMoment(spec.uploadedDaysAgo, 30 + index * 7);
-        const row = {
+    for (const { spec, index, id, bytes, mimeType, text, ref } of files) {
+      const storageKey = solutionFileStorageKey(companyId, id);
+      const uploadedAt = storyMoment(spec.uploadedDaysAgo, 30 + index * 7);
+      const row = {
+        companyId,
+        typeId: ref.typeId,
+        fieldId: presetId(companyId, spec.field),
+        recordId: ref.recordId,
+        storageDriver: "database",
+        storageKey,
+        name: spec.name,
+        mimeType,
+        size: BigInt(bytes.byteLength),
+        sha256: createHash("sha256").update(bytes).digest("hex"),
+        status: "ready" as const,
+        uploadedById: solutionMemberId(workspace, spec.by),
+        extractionStatus: text ? ("done" as const) : ("unsupported" as const),
+        extractedText: text?.status === "done" ? text.text : null,
+        textTruncated: text?.status === "done" ? text.truncated : false,
+        createdAt: uploadedAt,
+        attachedAt: uploadedAt,
+        detachedAt: null,
+        indexedAt: uploadedAt,
+        indexClaimedAt: null,
+        indexAttempts: 0,
+        embeddedModel: null,
+      };
+      await tx.recordFile.upsert({ where: { id }, create: { id, ...row }, update: row });
+      await tx.recordFileContent.deleteMany({ where: { companyId, fileKey: storageKey } });
+      await tx.recordFileContent.create({ data: { fileKey: storageKey, part: 0, companyId, data: bytes } });
+      await tx.recordFileChunk.deleteMany({ where: { companyId, fileId: id } });
+      if (text?.status !== "done") continue;
+      await tx.recordFileChunk.createMany({
+        data: recordFileChunks(spec.name, text.text).map((chunk) => ({
+          id: workspaceFixtureId(SOLUTION_FILE_CHUNK_GROUP, workspace.tag, (index + 1) * 1000 + chunk.ordinal + 1),
           companyId,
-          typeId: ref.typeId,
-          fieldId: presetId(companyId, spec.field),
-          recordId: ref.recordId,
-          storageDriver: "database",
-          storageKey,
-          name: spec.name,
-          mimeType,
-          size: BigInt(bytes.byteLength),
-          sha256: createHash("sha256").update(bytes).digest("hex"),
-          status: "ready" as const,
-          uploadedById: solutionMemberId(workspace, spec.by),
-          extractionStatus: text ? ("done" as const) : ("unsupported" as const),
-          extractedText: text?.status === "done" ? text.text : null,
-          textTruncated: text?.status === "done" ? text.truncated : false,
+          fileId: id,
+          ordinal: chunk.ordinal,
+          offset: chunk.offset,
+          heading: chunk.heading,
+          text: chunk.text,
+          contentHash: chunk.contentHash,
           createdAt: uploadedAt,
-          attachedAt: uploadedAt,
-          detachedAt: null,
-          indexedAt: uploadedAt,
-          indexClaimedAt: null,
-          indexAttempts: 0,
-          embeddedModel: null,
-        };
-        await tx.recordFile.upsert({ where: { id }, create: { id, ...row }, update: row });
-        await tx.recordFileContent.deleteMany({ where: { companyId, fileKey: storageKey } });
-        await tx.recordFileContent.create({ data: { fileKey: storageKey, part: 0, companyId, data: bytes } });
-        await tx.recordFileChunk.deleteMany({ where: { companyId, fileId: id } });
-        if (text?.status !== "done") continue;
-        await tx.recordFileChunk.createMany({
-          data: recordFileChunks(spec.name, text.text).map((chunk) => ({
-            id: workspaceFixtureId(SOLUTION_FILE_CHUNK_GROUP, workspace.tag, (index + 1) * 1000 + chunk.ordinal + 1),
-            companyId,
-            fileId: id,
-            ordinal: chunk.ordinal,
-            offset: chunk.offset,
-            heading: chunk.heading,
-            text: chunk.text,
-            contentHash: chunk.contentHash,
-            createdAt: uploadedAt,
-          })),
-        });
-      }
-    },
-    SEED_TRANSACTION_OPTIONS,
-  );
+        })),
+      });
+    }
+  }, SEED_TRANSACTION_OPTIONS);
   return files.length;
 }
