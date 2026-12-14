@@ -395,7 +395,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   expect(sent.recipients.bcc).toEqual([]);
   expect((await readDrafts()).map((row) => row.id)).toEqual([draft.id]);
   await database.query('UPDATE "MessagingMessage" SET "bodyHtml"=$1 WHERE "companyId"=$2 AND id=$3', [
-    '<html style="color:#102030;background-image:url(https://example.test/root.png)"><head><style>@import url(https://example.test/import.css);@font-face{font-family:Remote;src:url(https://example.test/font.woff2)}.public-layout{color:#102030;padding:4px;background:red url(https://example.test/background.png)}</style></head><body><p class="public-layout">Message only for the second company</p><img alt="Public photo" width="80" height="40" src="https://example.test/photo.png"><svg><rect fill="url(https://example.test/paint.svg#paint) blue" filter="url(https://example.test/filter.svg#filter)"></rect></svg></body></html>',
+    '<html style="color:#102030;background-image:url(https://example.test/root.png)"><head><style>@import url(https://example.test/import.css);@font-face{font-family:Remote;src:url(https://example.test/font.woff2)}.public-layout{color:#102030;padding:4px;background:red url(https://example.test/background.png)}</style></head><body><p class="public-layout">Message only for the second company</p><p><a href="https://example.test/offer">Read the offer</a></p><img alt="Public photo" width="80" height="40" src="https://example.test/photo.png"><svg><rect fill="url(https://example.test/paint.svg#paint) blue" filter="url(https://example.test/filter.svg#filter)"></rect></svg></body></html>',
     companyId,
     sent.id,
   ]);
@@ -407,9 +407,21 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
       .frameLocator('iframe[title="Email content"]')
       .getByText("Message only for the second company", { exact: true }),
   ).toBeVisible();
-  await expect(page.locator('iframe[title="Email content"]')).toHaveAttribute("sandbox", "allow-same-origin");
+  await expect(page.locator('iframe[title="Email content"]')).toHaveAttribute(
+    "sandbox",
+    "allow-same-origin allow-popups allow-popups-to-escape-sandbox",
+  );
   await expect(page.frameLocator('iframe[title="Email content"]').locator("script")).toHaveCount(0);
   const email = page.frameLocator('iframe[title="Email content"]');
+  // A link in the email opens in a new tab; the sandbox keeps scripts off but lets that tab open.
+  await page.context().route("https://example.test/offer", (route) =>
+    route.fulfill({ status: 200, contentType: "text/html", body: "<title>Offer</title>" }),
+  );
+  const opened = page.waitForEvent("popup");
+  await email.getByRole("link", { name: "Read the offer", exact: true }).click();
+  const offer = await opened;
+  await offer.waitForURL("https://example.test/offer");
+  await offer.close();
   await expect(email.locator('img[alt="Public photo"]')).toHaveAttribute("width", "80");
   await expect(email.locator('img[alt="Public photo"]')).not.toHaveAttribute("src");
   await expect(email.locator(".public-layout")).toHaveCSS("color", "rgb(16, 32, 48)");

@@ -180,6 +180,8 @@ describe("email resource policies", () => {
   });
 });
 
+const LINKS_OPEN_NO_SCRIPTS = "allow-same-origin allow-popups allow-popups-to-escape-sandbox";
+
 function render(html: string, showRemoteImages = false, presentation: "email" | "composer" = "email") {
   act(() => root?.render(createElement(EmailFrame, { html, showRemoteImages, presentation })));
   const iframe = container?.querySelector("iframe");
@@ -239,10 +241,26 @@ describe("EmailFrame", () => {
       expect(received.body.querySelector("[style]")?.getAttribute("style")).toBe(
         original.body.querySelector("[style]")?.getAttribute("style"),
       );
-      expect(authored.getAttribute("sandbox")).toBe("allow-same-origin");
+      expect(authored.getAttribute("sandbox")).toBe(LINKS_OPEN_NO_SCRIPTS);
       expect(authored.srcdoc).toContain("img-src data:;");
     }
   });
+  it("opens every link in a new tab without the referrer or a handle back, and an in-page link in place", () => {
+    const iframe = render(
+      '<p><a href="https://example.test/offer" target="_top">Offer</a> <a href="#terms">Terms</a> <a href="mailto:a@example.test" rel="opener">Mail</a></p>',
+    );
+    const frame = new DOMParser().parseFromString(iframe.srcdoc, "text/html");
+    const links = [...frame.body.querySelectorAll("a")].map((link) => [link.target, link.rel]);
+    expect(links).toEqual([
+      ["_blank", "noopener noreferrer"],
+      ["_self", "noopener noreferrer"],
+      ["_blank", "noopener noreferrer"],
+    ]);
+    expect(frame.head.querySelector('meta[name="referrer"]')?.getAttribute("content")).toBe("no-referrer");
+    expect(iframe.getAttribute("sandbox")?.split(" ")).not.toContain("allow-scripts");
+    expect(iframe.getAttribute("sandbox")).toBe(LINKS_OPEN_NO_SCRIPTS);
+  });
+
   it("preserves head styles and body attributes while keeping active content and image requests blocked", () => {
     const html =
       '<html><head><style>.palette{background:#102138;color:#dcecff}</style></head><body style="background:#edf1f5" bgcolor="#edf1f5" text="#203348" onload="alert(1)"><div class="palette">Authored HTML</div><img src="https://example.test/image.png" onerror="alert(1)"><script>alert(1)</script><iframe src="https://example.test"></iframe></body></html>';
@@ -255,7 +273,7 @@ describe("EmailFrame", () => {
     expect(iframe.srcdoc.indexOf("Content-Security-Policy")).toBeLessThan(iframe.srcdoc.indexOf(".palette"));
     expect(iframe.srcdoc).not.toMatch(/<script|<iframe|onload|onerror/);
     expect(iframe.srcdoc).toContain("img-src data:;");
-    expect(iframe.getAttribute("sandbox")).toBe("allow-same-origin");
+    expect(iframe.getAttribute("sandbox")).toBe(LINKS_OPEN_NO_SCRIPTS);
   });
   it.each(['id="authored-head"', 'class="authored-head"', 'data-theme="dark"', 'title="quoted > <head>"'])(
     "enforces frame policies for an attributed head: %s",
@@ -274,7 +292,7 @@ describe("EmailFrame", () => {
         expect(frame.head.querySelectorAll("style")[1]?.textContent).toBe(".palette{color:#123456}");
         expect(frame.head.attributes.length).toBeGreaterThan(0);
         expect(frame.body.textContent).toBe("Authored email");
-        expect(iframe.getAttribute("sandbox")).toBe("allow-same-origin");
+        expect(iframe.getAttribute("sandbox")).toBe(LINKS_OPEN_NO_SCRIPTS);
       }
     },
   );
@@ -293,7 +311,7 @@ describe("EmailFrame", () => {
     expect(iframe.srcdoc).toContain('style="color:#d23128;text-decoration:none"');
     expect(iframe.srcdoc).toContain('href="https://example.com"');
     expect(iframe.srcdoc).toContain("img-src data:;");
-    expect(iframe.getAttribute("sandbox")).toBe("allow-same-origin");
+    expect(iframe.getAttribute("sandbox")).toBe(LINKS_OPEN_NO_SCRIPTS);
   });
 
   it("tracks the application theme for composers and keeps received-email paper unchanged", () => {

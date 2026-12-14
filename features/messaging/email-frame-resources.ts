@@ -497,6 +497,11 @@ export function sanitizeEmailFrameResources(root: HTMLElement, showRemoteImages:
   for (const element of elements("object")) element.removeAttribute("data");
   for (const element of elements("link,meta[http-equiv=refresh]")) element.remove();
   for (const element of elements("base[href]")) element.removeAttribute("href");
+  for (const element of elements("a[href],area[href]")) {
+    const inPage = (element.getAttribute("href") ?? "").trim().startsWith("#");
+    element.setAttribute("target", inPage ? "_self" : "_blank");
+    element.setAttribute("rel", "noopener noreferrer");
+  }
   for (const element of elements("svg image,svg feImage")) {
     imageAttribute(element, "href", policy);
     imageAttribute(element, "xlink:href", policy);
