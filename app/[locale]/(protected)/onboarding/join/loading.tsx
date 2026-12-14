@@ -3,15 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { PageState } from "@/components/page-state/page-state";
 import { SkeletonShape as Shape } from "@/components/page-state/skeleton-shape";
 import { CenteredCardPageSkeleton } from "@/components/shared/centered-card-page-skeleton";
-import { GridPattern } from "@/components/shared/grid-pattern";
+
+import { OnboardingSkeletonSurface } from "../onboarding-skeleton-surface";
 
 function JoinSkeleton() {
   return (
-    <div className="relative size-full min-h-0 bg-background isolate">
-      <GridPattern />
-
-      <div className="relative size-full min-h-0">
-        <CenteredCardPageSkeleton maxWidth="lg">
+    <OnboardingSkeletonSurface className="bg-background">
+      <CenteredCardPageSkeleton maxWidth="lg">
           <div className="flex flex-col items-center gap-2 p-6 pb-0 text-center">
             <Shape animated className="size-12 rounded-lg" />
 
@@ -57,9 +55,8 @@ function JoinSkeleton() {
           <div className="flex w-full p-6 pt-0">
             <Shape animated className="h-9 w-full rounded-md" motionPhase={3} />
           </div>
-        </CenteredCardPageSkeleton>
-      </div>
-    </div>
+      </CenteredCardPageSkeleton>
+    </OnboardingSkeletonSurface>
   );
 }
 

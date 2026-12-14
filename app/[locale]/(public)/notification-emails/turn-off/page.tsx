@@ -9,17 +9,17 @@ import {
 
 import { getSetNotificationKindOffInteractor } from "@/core/di";
 import { absoluteWorkspaceUrl } from "@/core/navigation/workspace-paths";
+import { TOKEN_PAGE_METADATA } from "@/core/seo/noindex-metadata";
 import { env } from "@/env";
 
 export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ token?: string | string[] }> };
 
-const ROBOTS = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
-  return { title: t("Notifications.preferences.title"), robots: ROBOTS, referrer: "no-referrer" };
+  return { title: t("Notifications.preferences.title"), ...TOKEN_PAGE_METADATA };
 }
 
 async function resolveState(token: string | string[] | undefined): Promise<TurnOffNotificationEmailsState> {
