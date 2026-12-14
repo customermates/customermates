@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 import { AUTOMATION_PALETTE_ITEMS } from "@/components/automations/automation-palette";
-import { AutomationAgentIcon } from "@/components/automations/automation-agent-icon";
+import { MateIcon } from "@/components/mate/mate-icon";
 import { describeRoutineSchedule } from "@/ee/routines/routine-schedule-preset";
 import { eventLabel } from "@/features/event/event-label";
 
@@ -52,7 +52,7 @@ export function automationItemShape(
   t: Translate,
   intlStore: Pick<IntlStore, "formatTime">,
 ): AutomationItemShape | null {
-  const agentStep = { key: "agent", icon: AutomationAgentIcon, agent: true };
+  const agentStep = { key: "agent", icon: MateIcon, agent: true };
   if (item.routine) {
     const { routine } = item;
     if (routine.triggerKind === "schedule") {

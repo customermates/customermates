@@ -92,7 +92,6 @@ export async function TemplateDetail({ locale, slug, visibility }: Props) {
   return (
     <div
       className="flex flex-col items-center justify-center"
-      data-marketing-flow="continuous"
       data-template-page={slug}
     >
       <JsonLd

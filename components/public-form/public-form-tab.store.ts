@@ -81,7 +81,6 @@ export class PublicFormTabStore {
       setPreviewMode: action,
       addConsentLine: action,
       removeConsentLine: action,
-      moveField: action,
       setView: action,
       toggleField: action,
       toggleSetting: action,
@@ -188,15 +187,6 @@ export class PublicFormTabStore {
 
   removeConsentLine = () => {
     this.patch({ consentEnabled: false });
-  };
-
-  moveField = (index: number, offset: -1 | 1) => {
-    if (!this.draft) return;
-    const target = index + offset;
-    const fields = [...this.draft.fields];
-    if (index < 0 || index >= fields.length || target < 0 || target >= fields.length) return;
-    [fields[index], fields[target]] = [fields[target], fields[index]];
-    this.patch({ fields });
   };
 
   moveQuestion = (fieldId: string, offset: -1 | 1) => {

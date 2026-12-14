@@ -39,7 +39,6 @@ import {
   type HomepageStageArea,
   PRODUCT_DEMO_ANCHOR,
   STAGE_AREAS,
-  STAGE_OPEN_EVENT,
   stageAreaFromHash,
 } from "./homepage-stage-areas";
 
@@ -313,17 +312,11 @@ export function HomepageProductStage({
       if (area !== undefined) openArea(area);
     }
 
-    function openFromEvent(event: Event) {
-      openArea((event as CustomEvent<HomepageStageArea>).detail);
-    }
-
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
-    window.addEventListener(STAGE_OPEN_EVENT, openFromEvent);
 
     return () => {
       window.removeEventListener("hashchange", openFromHash);
-      window.removeEventListener(STAGE_OPEN_EVENT, openFromEvent);
     };
   }, [tabs]);
 

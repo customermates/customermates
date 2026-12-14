@@ -85,7 +85,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
   const fallbackRelatedHrefs = selectRelatedSlugs(slug, ringSlugs).map((related) => `/blog/${related}`);
 
   return (
-    <div className="relative flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="relative flex flex-col items-center justify-center">
       <JsonLd
         schema={articleSchema({
           authorName: blogPost.author,

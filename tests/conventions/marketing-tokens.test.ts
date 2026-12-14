@@ -158,8 +158,5 @@ describe("style-guide CSS isolation", () => {
     expect(css).toMatch(/\.text-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
     expect(css).toMatch(/\.text-display-sm\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
     expect(css).not.toMatch(/\.text-display,\s*\.text-display-sm,\s*\.text-hero,\s*\.text-display-gradient\s*\{\s*background-image/u);
-    expect(css).toMatch(
-      /\.marketing-section\[data-marketing-divider="explicit"\]\s*\{/u,
-    );
   });
 });

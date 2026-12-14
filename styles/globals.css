@@ -993,10 +993,6 @@ path:focus {
     padding-block: var(--mk-section-space);
   }
 
-  .marketing-section[data-marketing-divider="explicit"] {
-    @apply border-b border-border;
-  }
-
   .marketing-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1013,11 +1009,6 @@ path:focus {
     .marketing-grid {
       --marketing-column-gap: 1.5rem;
     }
-  }
-
-  .marketing-section-flush {
-    @apply w-full;
-    padding-block: var(--mk-section-space);
   }
 
   .marketing-transition {
@@ -1249,28 +1240,6 @@ path:focus {
       0 2px 6px -2px rgb(0 0 0 / 0.4),
       0 36px 96px -32px rgb(0 0 0 / 0.85);
   }
-}
-
-[data-marketing-flow="continuous"] [data-marketing-tone="canvas"] {
-  --section-fade-top: transparent;
-  --section-fade-bottom: transparent;
-
-  background-image:
-    linear-gradient(to bottom, var(--section-fade-top), transparent 7rem),
-    linear-gradient(to top, var(--section-fade-bottom), transparent 7rem);
-}
-
-[data-marketing-flow="continuous"]
-  :not([data-marketing-tone="canvas"])
-  + [data-marketing-tone="canvas"] {
-  --section-fade-top: var(--background);
-}
-
-[data-marketing-flow="continuous"]
-  [data-marketing-tone="canvas"]:has(
-    + :not([data-marketing-tone="canvas"])
-  ) {
-  --section-fade-bottom: var(--background);
 }
 
 .homepage-desk-window {

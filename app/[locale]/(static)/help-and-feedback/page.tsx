@@ -21,7 +21,7 @@ export default async function HelpAndSettingsPage({ params }: StaticLocaleProps)
   if (!page) notFound();
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <PageHero description={page.data.description} showOpenSourceBadge={false} title={page.data.title} />
 
       <FAQSection {...page.data.faq} showHeader={false} />

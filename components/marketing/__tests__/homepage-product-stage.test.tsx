@@ -37,7 +37,6 @@ import {
   LIVE_REVEAL_DELAY_MS,
   PRODUCT_STAGE_INTERVAL_MS,
 } from "@/app/[locale]/(static)/components/homepage-product-stage";
-import { HomepageStageLink } from "@/app/[locale]/(static)/components/homepage-stage-link";
 import { DEMO_RECORD_LIST_PATHS, DEMO_RECORD_TYPE_IDS } from "@/components/marketing/product-demo";
 
 const tabs: HomepageStageTab[] = [
@@ -308,25 +307,13 @@ it("keeps the static captures and never contacts the hosted demo on a self-hoste
   vi.useFakeTimers();
   stubWideViewport(true);
   const host = render(tabs, false);
-  const linkHost = document.createElement("div");
-  document.body.append(linkHost);
-  const linkRoot = createRoot(linkHost);
 
-  act(() =>
-    linkRoot.render(
-      <HomepageStageLink area="routines" label="Try it live">
-        Routines capture
-      </HomepageStageLink>,
-    ),
-  );
-  act(() => linkHost.querySelector<HTMLAnchorElement>("a[data-homepage-stage-link]")?.click());
   act(() => tabButtons(host)[2].click());
 
   expect(selectedLabel(host)).toContain("Pipeline");
   expect(host.querySelector("iframe")).toBeNull();
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("idle");
   expect(resourceHints.preconnect).not.toHaveBeenCalled();
-  act(() => linkRoot.unmount());
 });
 
 it("shows every tab as its own live iframe, keeps rotating and preloads the next area", () => {
@@ -473,35 +460,6 @@ it("drops the live iframes when the viewport narrows to phone width", () => {
 
   expect(host.querySelector("iframe")).toBeNull();
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("idle");
-});
-
-it("opens the area a capture link names, live on a wide viewport", () => {
-  vi.useFakeTimers();
-  stubWideViewport(true);
-  const host = render();
-  const linkHost = document.createElement("div");
-  document.body.append(linkHost);
-  const linkRoot = createRoot(linkHost);
-
-  act(() =>
-    linkRoot.render(
-      <HomepageStageLink area="routines" label="Try it live">
-        Routines capture
-      </HomepageStageLink>,
-    ),
-  );
-  const link = linkHost.querySelector<HTMLAnchorElement>("a[data-homepage-stage-link]");
-  expect(link?.getAttribute("href")).toBe("#product-demo");
-
-  act(() => link?.click());
-
-  expect(selectedLabel(host)).toContain("Routines");
-  expect(activeIframe(host)?.getAttribute("src")).toBe(
-    "https://demo.example/en/w/small-business/routines?agentChat=closed",
-  );
-  advance(PRODUCT_STAGE_INTERVAL_MS * 2);
-  expect(selectedLabel(host)).toContain("Routines");
-  act(() => linkRoot.unmount());
 });
 
 it("opens from a product-demo hash on load and ignores unrelated hashes", () => {

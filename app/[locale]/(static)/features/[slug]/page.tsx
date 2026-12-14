@@ -68,7 +68,7 @@ export default async function FeaturePage({ params }: Props) {
   const updatedAt = <PageUpdatedAt date={resolvePageLastModified(page.data)} locale={locale} />;
 
   return (
-    <div className="relative flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="relative flex flex-col items-center justify-center">
       <JsonLd
         schema={[
           breadcrumbListSchema([

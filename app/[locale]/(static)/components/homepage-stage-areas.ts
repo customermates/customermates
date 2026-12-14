@@ -1,7 +1,5 @@
 export const PRODUCT_DEMO_ANCHOR = "product-demo";
 
-export const STAGE_OPEN_EVENT = "homepage-stage:open";
-
 export const STAGE_AREAS = {
   "homepage-dashboard": "dashboard",
   "homepage-inbox": "inbox",

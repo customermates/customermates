@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BaseFeaturesSection } from "./components/base-features-section";
-import { FeaturesHero } from "./components/features-hero";
 import { WhyFeaturesSection } from "./components/why-features-section";
 import { SolutionStageSection } from "../components/solution-stage-section";
 
 import { Footer } from "@/app/components/footer/footer";
+import { LandingHero } from "@/components/marketing/landing-hero";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { CTASection } from "@/components/marketing/cta-section";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
@@ -31,8 +31,8 @@ export default async function FeaturesPage({ params }: StaticLocaleProps) {
   const why = page.data.why;
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
-      <FeaturesHero {...hero} />
+    <div className="flex flex-col items-center justify-center">
+      <LandingHero hero={hero} />
 
       <ProductFilm />
 

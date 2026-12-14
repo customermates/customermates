@@ -7,12 +7,13 @@ import { Footer } from "../../components/footer/footer";
 
 import { HomepageHero } from "./components/homepage-hero";
 import { HomepagePlans } from "./components/homepage-plans";
-import { HomepageClosing, HomepageFaq } from "./components/homepage-closing";
+import { HomepageClosing } from "./components/homepage-closing";
 import { HomepageIntegrations } from "./components/homepage-integrations";
 import { HomepagePillars } from "./components/homepage-pillars";
 import { HomepageProofPartners } from "./components/homepage-proof-partners";
 import { HomepageFollowUp } from "./components/homepage-follow-up";
 import { HomepageWorkspaceGenerator } from "./components/homepage-workspace-generator";
+import { FAQSection } from "@/components/marketing/faq-section";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { UseCasesSection } from "@/components/marketing/use-cases-section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -63,7 +64,6 @@ export default async function HomePage({ params }: StaticLocaleProps) {
     <div
       className="flex w-full flex-col items-center overflow-x-clip bg-background text-foreground"
       data-homepage="marketing"
-      data-marketing-flow="continuous"
     >
       <JsonLd schema={organizationSchema()} />
 
@@ -99,7 +99,7 @@ export default async function HomePage({ params }: StaticLocaleProps) {
 
       <HomepagePlans plans={plansTeaser} />
 
-      <HomepageFaq {...faq} />
+      <FAQSection faqs={faq.faqs} title={faq.title} />
 
       <HomepageClosing {...cta} eyebrow={closingEyebrow} />
 

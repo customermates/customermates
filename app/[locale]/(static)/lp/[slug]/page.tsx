@@ -34,7 +34,7 @@ export default async function AdLandingPage({ params }: Props) {
   if (locale !== AD_LANDING_LOCALE || !isAdLandingSlug(slug)) notFound();
 
   return (
-    <div className="relative flex flex-col items-center" data-ad-landing={slug} data-marketing-flow="continuous">
+    <div className="relative flex flex-col items-center" data-ad-landing={slug}>
       <AdLandingPageView locale={locale} slug={slug} />
 
       <Footer />

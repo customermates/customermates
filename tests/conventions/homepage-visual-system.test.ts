@@ -80,7 +80,7 @@ describe("homepage visual-system adoption", () => {
       "<ProductFilm",
       "<HomepageProofPartners",
       "<HomepagePlans",
-      "<HomepageFaq",
+      "<FAQSection",
       "<HomepageClosing",
     ];
 
@@ -265,7 +265,6 @@ describe("homepage visual-system adoption", () => {
 
   it("keeps one live workspace in the product stage and links every capture to it", () => {
     const stage = readComponent("homepage-product-stage.tsx");
-    const link = readComponent("homepage-stage-link.tsx");
     const proof = readFileSync(join(REPO_ROOT, "components", "marketing", "product-film.tsx"), "utf8");
     const viewportVideo = readComponent("homepage-viewport-video.tsx");
     const hero = readComponent("homepage-hero.tsx");
@@ -277,9 +276,6 @@ describe("homepage visual-system adoption", () => {
     expect(stage).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
     expect(stage).toContain("agentChat=closed");
     expect(stage).toContain('window.addEventListener("hashchange", openFromHash)');
-    expect(stage).toContain("window.addEventListener(STAGE_OPEN_EVENT, openFromEvent)");
-    expect(link).toContain("href={`#${PRODUCT_DEMO_ANCHOR}`}");
-    expect(link).toContain("window.dispatchEvent(new CustomEvent<HomepageStageArea>(STAGE_OPEN_EVENT");
     expect(proof).not.toMatch(/tone=/u);
     expect(proof.match(/<HomepageViewportVideo\b/gu)).toHaveLength(1);
     expect(proof).not.toMatch(/<iframe\b/u);
@@ -304,11 +300,6 @@ describe("homepage visual-system adoption", () => {
     expect(globalStyles).toContain("animation-timeline: view();");
     expect(globalStyles).toMatch(/@media \(prefers-reduced-motion: no-preference\) \{\s+\[data-reveal\]/u);
     expect(componentSource).not.toMatch(/bg-primary\/20 blur-3xl/u);
-  });
-
-  it("keeps the homepage in one continuous marketing flow", () => {
-    expect(page).toContain('data-marketing-flow="continuous"');
-    expect(globalStyles).toMatch(/\.marketing-section\[data-marketing-divider="explicit"\]\s*\{/u);
   });
 
   it("uses the shared 80rem marketing shell and no inverted band", () => {

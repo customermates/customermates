@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: StaticLocaleProps) {
 
   return (
     <>
-      <div className="flex flex-1 flex-col items-center" data-marketing-flow="continuous">
+      <div className="flex flex-1 flex-col items-center">
         <PageHero
           description={t("ContactPage.description")}
           showOpenSourceBadge={false}

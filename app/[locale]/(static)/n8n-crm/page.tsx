@@ -33,7 +33,7 @@ export default async function AutomationPage({ params }: StaticLocaleProps) {
   const { architecture, hero, benefits, features, faq, cta } = automationPage.data;
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd
         schema={breadcrumbListSchema([
           { name: t("home"), path: `/${locale}` },

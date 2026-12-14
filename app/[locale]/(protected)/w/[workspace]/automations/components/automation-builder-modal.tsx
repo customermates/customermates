@@ -12,7 +12,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { AutomationAgentIcon } from "@/components/automations/automation-agent-icon";
+import { MateIcon } from "@/components/mate/mate-icon";
 import { AutomationCanvas } from "@/components/automations/canvas/automation-canvas";
 import { AutomationDrawerShell } from "@/components/automations/canvas/automation-drawer-shell";
 import { AutomationReplayBanner } from "@/components/automations/canvas/automation-replay-summary";
@@ -111,7 +111,7 @@ export const AutomationBuilderModal = observer(function AutomationBuilderModal({
 
       {store.composedByMate && (
         <p className="flex items-center gap-2 rounded-md bg-muted p-3 text-sm" role="status">
-          <AutomationAgentIcon aria-hidden="true" className="size-4 shrink-0" />
+          <MateIconaria-hidden="true" className="size-4 shrink-0" />
 
           {t("Automations.builder.composedNotice")}
         </p>

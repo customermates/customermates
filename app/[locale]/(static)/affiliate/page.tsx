@@ -23,7 +23,7 @@ export default async function AffiliatePage({ params }: StaticLocaleProps) {
   if (!page) notFound();
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <PageHero {...page.data.hero} showOpenSourceBadge={false} />
 
       <ComparisonTable

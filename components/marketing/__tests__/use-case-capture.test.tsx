@@ -23,7 +23,6 @@ import {
   CONVERSATION_CROPS,
   UseCaseCapture,
   type UseCaseChannel,
-  hasUseCaseCapture,
   conversationChannel,
 } from "../use-case-capture";
 import { UseCasesSection } from "../use-cases-section";
@@ -74,7 +73,6 @@ function visualsUsedInContent() {
 
 describe("UseCaseCapture", () => {
   it("has a product capture for every use-case visual", () => {
-    expect(USE_CASE_VISUALS.filter(hasUseCaseCapture)).toEqual([...USE_CASE_VISUALS]);
     expect(Object.keys(CAPTURED_USE_CASE_CROPS).sort()).toEqual([...USE_CASE_VISUALS].sort());
   });
 
@@ -84,7 +82,7 @@ describe("UseCaseCapture", () => {
     expect([...used.keys()].sort()).toEqual(expect.arrayContaining(["agent", "dashboard", "pipeline", "team"]));
 
     for (const [kind, files] of used)
-      expect(hasUseCaseCapture(kind as UseCaseVisual), `${kind} in ${files[0]}`).toBe(true);
+      expect(Object.hasOwn(CAPTURED_USE_CASE_CROPS, kind), `${kind} in ${files[0]}`).toBe(true);
   });
 
   it("renders a hidden, lazy light and dark capture of the real product in an app window", () => {

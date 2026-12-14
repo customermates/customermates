@@ -6,7 +6,7 @@ import { Clock, Zap } from "lucide-react";
 
 import { RoutineRunStatus, RoutineTriggerKind } from "@/generated/prisma";
 
-import { AutomationAgentIcon } from "@/components/automations/automation-agent-icon";
+import { MateIcon } from "@/components/mate/mate-icon";
 import { describeRoutineSchedule } from "@/ee/routines/routine-schedule-preset";
 import { eventLabel } from "@/features/event/event-label";
 
@@ -70,7 +70,7 @@ export function routineCanvasSteps({
     {
       id: "agent",
       tone: "agent",
-      icon: AutomationAgentIcon,
+      icon: MateIcon,
       label: t("Automations.canvas.agentStep"),
       sentence: truncatePrompt(prompt) || t("Automations.canvas.agentPlaceholder"),
       badge: t("Automations.runsOn.mate"),

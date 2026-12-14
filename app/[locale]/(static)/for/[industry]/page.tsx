@@ -64,7 +64,7 @@ export default async function ForIndustryPage({ params }: Props) {
   const stageSolutionId = solution?.id ?? productDemoForIndustry(industry)?.solutionId;
 
   return (
-    <div className="relative flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="relative flex flex-col items-center justify-center">
       <JsonLd
         schema={[
           breadcrumbListSchema([

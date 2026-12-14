@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 
 import type { Hero } from "@/core/fumadocs/schemas/common";
 
-import { LandingHeroView } from "@/components/marketing/landing-hero";
+import { LandingHero } from "@/components/marketing/landing-hero";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { IntlLink } from "@/i18n/navigation";
 
@@ -46,8 +46,8 @@ export function HubGrid({ groups = [], hero, items, resultsTitle }: Props) {
   const cardHeading = visibleGroups.length > 0 || resultsTitle ? "h3" : "h2";
 
   return (
-    <div className="flex w-full flex-col items-center" data-marketing-flow="continuous">
-      <LandingHeroView hero={hero} />
+    <div className="flex w-full flex-col items-center">
+      <LandingHero hero={hero} />
 
       <MarketingSection className="mk-section-tight pt-6 sm:pt-8">
         {visibleGroups.map((group) => (

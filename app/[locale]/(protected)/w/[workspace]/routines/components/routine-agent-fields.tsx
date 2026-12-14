@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { RoutineTriggerKind } from "@/generated/prisma";
 
-import { AutomationAgentIcon } from "@/components/automations/automation-agent-icon";
+import { MateIcon } from "@/components/mate/mate-icon";
 import { FormTextarea } from "@/components/forms/form-textarea";
 import { Avatar } from "@/components/ui/avatar";
 
@@ -31,7 +31,7 @@ export const RoutineAgentFields = observer(({ store }: { store: RoutineModalStor
 
         <p className="flex items-center gap-2 text-sm" data-routine-runs-on="">
           <span className="flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <AutomationAgentIcon aria-hidden="true" className="size-3" />
+            <MateIconaria-hidden="true" className="size-3" />
           </span>
 
           {t("Automations.canvas.runtime.mate")}

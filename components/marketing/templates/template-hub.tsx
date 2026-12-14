@@ -36,7 +36,7 @@ export async function TemplatesHub({ locale }: { locale: string }) {
   const trialHint = resolveCommercialTokens(t("trialHint"), locale);
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd
         schema={[
           breadcrumbListSchema([

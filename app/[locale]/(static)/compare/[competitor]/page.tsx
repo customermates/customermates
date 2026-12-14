@@ -62,7 +62,7 @@ export default async function CompetitorComparePage({ params }: Props) {
   const components = getMDXComponents();
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd
         schema={[
           breadcrumbListSchema([

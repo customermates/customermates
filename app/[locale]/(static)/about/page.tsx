@@ -26,7 +26,7 @@ export default async function AboutPage({ params }: StaticLocaleProps) {
   const MDX = page.data.body;
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd schema={founderProfileSchema(locale)} />
 
       <PageHero

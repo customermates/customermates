@@ -6,7 +6,7 @@ import { Bell, Filter, ListPlus, Pencil, Search, Webhook, X } from "lucide-react
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { AutomationAgentIcon } from "@/components/automations/automation-agent-icon";
+import { MateIcon } from "@/components/mate/mate-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -28,7 +28,7 @@ export const AUTOMATION_PALETTE_ITEMS: Record<AutomationPaletteKind, { group: Gr
   createRecord: { group: "record", icon: ListPlus },
   notify: { group: "people", icon: Bell },
   callWebhook: { group: "integrations", icon: Webhook },
-  agent: { group: "agent", icon: AutomationAgentIcon },
+  agent: { group: "agent", icon: MateIcon },
 };
 
 const GROUP_ORDER: Group[] = ["condition", "record", "people", "integrations", "agent"];
