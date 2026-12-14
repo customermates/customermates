@@ -40,9 +40,7 @@ export class ResolveRecordSearchInteractor extends AuthenticatedInteractor<
           policy.access(model.types.filter((type) => !type.archived).map((type) => type.id)),
         );
         const positions = new Map(refs.map((ref, index) => [recordReferenceKey(ref), index]));
-        rows.sort(
-          (a, b) => (positions.get(recordReferenceKey(a)) ?? 0) - (positions.get(recordReferenceKey(b)) ?? 0),
-        );
+        rows.sort((a, b) => (positions.get(recordReferenceKey(a)) ?? 0) - (positions.get(recordReferenceKey(b)) ?? 0));
         return {
           ok: true as const,
           data: { results: rows.map((row) => recordSearchHit(row, model, policy.allowed(row.typeId, "update"))) },

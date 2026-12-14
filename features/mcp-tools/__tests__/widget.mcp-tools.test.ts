@@ -575,6 +575,7 @@ describe("manage_widgets update", () => {
 describe("manage_widgets read and delete", () => {
   it("lists and gets mixed widget kinds with reusable activity filters", async () => {
     spies.getWidgets.mockResolvedValue({
+      ok: true,
       data: { items: [chartWidget(), activityWidget({ id: RECORD_ID })] },
     });
     const list = await run({ action: "list" });

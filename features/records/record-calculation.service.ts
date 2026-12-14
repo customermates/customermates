@@ -152,7 +152,9 @@ export class RecordCalculationService {
     const own = new Map(
       [...seeds, ...links.flatMap((link) => [link.source, link.target])].map((ref) => [recordReferenceKey(ref), ref]),
     );
-    const dirty = new Map(seeds.filter((ref) => !unchanged.has(recordReferenceKey(ref))).map((ref) => [recordReferenceKey(ref), ref]));
+    const dirty = new Map(
+      seeds.filter((ref) => !unchanged.has(recordReferenceKey(ref))).map((ref) => [recordReferenceKey(ref), ref]),
+    );
     const changed = new Map<string, RecordRef>();
     const { context, values, row } = this.context(run.records, model, limit);
 
@@ -209,7 +211,8 @@ export class RecordCalculationService {
         async (ref): Promise<StorePlan | null> => {
           const stored = await row(ref);
           if (!stored) return null;
-          if (definition.behavior.kind === "snapshot" && !capture.get(recordReferenceKey(ref))?.has(fieldId)) return null;
+          if (definition.behavior.kind === "snapshot" && !capture.get(recordReferenceKey(ref))?.has(fieldId))
+            return null;
           const result = storedResult(definition, await evaluateCalculation(expression, ref, context));
           const previous = await context.field(ref, fieldId);
           return this.plan(

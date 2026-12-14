@@ -142,7 +142,11 @@ export class RecordIdentityReader {
                 .map((record) => [recordReferenceKey(record.ref), record]),
             );
             const records = [...found.values()].sort((left, right) =>
-              recordReferenceKey(left.ref) < recordReferenceKey(right.ref) ? -1 : recordReferenceKey(left.ref) > recordReferenceKey(right.ref) ? 1 : 0,
+              recordReferenceKey(left.ref) < recordReferenceKey(right.ref)
+                ? -1
+                : recordReferenceKey(left.ref) > recordReferenceKey(right.ref)
+                  ? 1
+                  : 0,
             );
             matches.push({
               ...identifier,

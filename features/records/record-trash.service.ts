@@ -43,7 +43,11 @@ export class RecordTrashService {
     private creations: RecordCreationGate = { admitRecords: () => Promise.resolve(null) },
   ) {}
 
-  async accessible(item: RecordTrashItem, model: RecordModel, policy: RecordAccess): Promise<RecordRestoreBlocker | null> {
+  async accessible(
+    item: RecordTrashItem,
+    model: RecordModel,
+    policy: RecordAccess,
+  ): Promise<RecordRestoreBlocker | null> {
     const type = model.types.find((candidate) => candidate.id === item.typeId);
     if (!type || type.archived) return { itemId: item.id, reason: "listDeleted", typeId: item.typeId };
     const ref = { typeId: item.typeId, recordId: item.targetId };
@@ -188,7 +192,9 @@ export class RecordTrashService {
       for (const row of await records.getRecordsCompanyWide(endpoints.slice(offset, offset + 500)))
         live.add(recordReferenceKey({ typeId: row.typeId, recordId: row.id }));
     }
-    const candidates = links.filter((link) => live.has(recordReferenceKey(link.source)) && live.has(recordReferenceKey(link.target)));
+    const candidates = links.filter(
+      (link) => live.has(recordReferenceKey(link.source)) && live.has(recordReferenceKey(link.target)),
+    );
     const taken = new Set<string>();
     const side = (relationId: string, direction: "outgoing" | "incoming", ref: RecordRef) =>
       `${relationId}|${direction}|${recordReferenceKey(ref)}`;

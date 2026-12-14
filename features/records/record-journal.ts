@@ -77,7 +77,9 @@ function snapshotOf(
               })),
             }
           : {}),
-        sources: (dependencies.get(field.id) ?? []).sort((a, b) => compareRecordKey(recordReferenceKey(a), recordReferenceKey(b))),
+        sources: (dependencies.get(field.id) ?? []).sort((a, b) =>
+          compareRecordKey(recordReferenceKey(a), recordReferenceKey(b)),
+        ),
         publications: historyPublications(field, model),
         dependencyHash: calculationDependencyHash(field, model),
         publishedSummary: field.publishedSummary,
@@ -385,9 +387,13 @@ export class RecordJournal {
     }
     const saved = this.staging
       ? new Map(
-          (await this.staging.base.getStageRowsByKeys(this.staging.operationId, "journal", pending.map(recordReferenceKey))).map(
-            (row) => [row.key, row.payload],
-          ),
+          (
+            await this.staging.base.getStageRowsByKeys(
+              this.staging.operationId,
+              "journal",
+              pending.map(recordReferenceKey),
+            )
+          ).map((row) => [row.key, row.payload]),
         )
       : new Map<string, unknown>();
     const fresh = pending.filter((ref) => !saved.has(recordReferenceKey(ref)));
@@ -503,7 +509,8 @@ export class RecordJournal {
         : await snapshot(this.records, entry.ref, model);
       const event = recordEventChanges(entry, snapshotAfter, model, cause);
       if (!event) continue;
-      if (event.kind === "record.created" && this.restored.has(recordReferenceKey(entry.ref))) event.kind = "record.restored";
+      if (event.kind === "record.created" && this.restored.has(recordReferenceKey(entry.ref)))
+        event.kind = "record.restored";
       if (this.staging && entry.before && snapshotAfter && snapshotAfter.version <= entry.before.version)
         event.payload.afterVersion = entry.before.version + 1;
       events.push({

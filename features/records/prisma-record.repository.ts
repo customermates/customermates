@@ -1827,7 +1827,9 @@ export class PrismaRecordRepo
 
   async setValues(values: StoredValueWrite[]): Promise<void> {
     const companyId = this.companyId;
-    const unique = [...new Map(values.map((entry) => [`${recordReferenceKey(entry.ref)}:${entry.fieldId}`, entry])).values()];
+    const unique = [
+      ...new Map(values.map((entry) => [`${recordReferenceKey(entry.ref)}:${entry.fieldId}`, entry])).values(),
+    ];
     for (let offset = 0; offset < unique.length; offset += BULK_WRITE_CHUNK) {
       const rows = unique.slice(offset, offset + BULK_WRITE_CHUNK).map(({ ref, fieldId, result, revision }) => {
         const data = encodeRecordValue(result);
@@ -1987,10 +1989,12 @@ export class PrismaRecordRepo
     }
     return owners.map((ref) => ({
       ref,
-      dependencies: [...(found.get(recordReferenceKey(ref)) ?? new Map<string, RecordRef[]>())].map(([fieldId, sources]) => ({
-        fieldId,
-        sources,
-      })),
+      dependencies: [...(found.get(recordReferenceKey(ref)) ?? new Map<string, RecordRef[]>())].map(
+        ([fieldId, sources]) => ({
+          fieldId,
+          sources,
+        }),
+      ),
     }));
   }
 

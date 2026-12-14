@@ -38,7 +38,10 @@ export class CalculationBatch implements CalculationRecordRepo {
       if (refs.length === 1 || !records.getRecordsCompanyWide)
         return Promise.all(refs.map((ref) => records.getRecordCompanyWide(ref)));
       const found = new Map(
-        (await records.getRecordsCompanyWide(refs)).map((row) => [recordReferenceKey({ typeId: row.typeId, recordId: row.id }), row]),
+        (await records.getRecordsCompanyWide(refs)).map((row) => [
+          recordReferenceKey({ typeId: row.typeId, recordId: row.id }),
+          row,
+        ]),
       );
       return refs.map((ref) => found.get(recordReferenceKey(ref)) ?? null);
     });

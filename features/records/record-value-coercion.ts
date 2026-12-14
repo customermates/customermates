@@ -29,7 +29,7 @@ type AnswerError = "invalid" | "email";
 
 type AnswerEntryError = AnswerError | "required";
 
-type AnswerEntry ={ fieldId: string; required: boolean };
+type AnswerEntry = { fieldId: string; required: boolean };
 
 export type AnswerField = Pick<
   RecordField,

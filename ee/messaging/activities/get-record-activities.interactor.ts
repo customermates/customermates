@@ -195,7 +195,9 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
           changes.links.flatMap((link) => [link.source, link.target]),
         );
         const allRefs = [
-          ...new Map([...[...references.values()].flat(), ...linkedRefs].map((ref) => [recordReferenceKey(ref), ref])).values(),
+          ...new Map(
+            [...[...references.values()].flat(), ...linkedRefs].map((ref) => [recordReferenceKey(ref), ref]),
+          ).values(),
         ];
         const labels = new Map<string, ActivityRecordRefDto>();
         for (let offset = 0; offset < allRefs.length; offset += 100) {
@@ -218,7 +220,10 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
         const context = (kind: string, id: string): ActivityRecordContextDto => {
           const refs = [
             ...new Map(
-              (references.get(`${kind}:${id}`) ?? []).map((ref) => [recordReferenceKey(ref), labels.get(recordReferenceKey(ref))]),
+              (references.get(`${kind}:${id}`) ?? []).map((ref) => [
+                recordReferenceKey(ref),
+                labels.get(recordReferenceKey(ref)),
+              ]),
             ).values(),
           ].filter((ref): ref is ActivityRecordRefDto => Boolean(ref));
           return {

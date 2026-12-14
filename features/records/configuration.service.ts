@@ -53,10 +53,7 @@ export type PreparedConfiguration = {
   affectedTypeIds: string[];
 };
 
-export function canConfigureRecords(
-  input: ConfigurationChange,
-  policy: RecordAccess,
-): boolean {
+export function canConfigureRecords(input: ConfigurationChange, policy: RecordAccess): boolean {
   return Boolean(
     policy.actor &&
       (policy.canManageSchema ||

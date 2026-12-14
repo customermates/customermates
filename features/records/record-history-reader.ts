@@ -37,7 +37,8 @@ export class RecordHistoryReader {
       for (const value of [field.before, field.after])
         for (const source of value?.sources ?? []) refs.set(recordReferenceKey(source), source);
     }
-    for (const link of payload.links) for (const ref of [link.source, link.target]) refs.set(recordReferenceKey(ref), ref);
+    for (const link of payload.links)
+      for (const ref of [link.source, link.target]) refs.set(recordReferenceKey(ref), ref);
     const accessible = new Set<string>();
     const pending = [...refs.values()];
     for (let index = 0; index < pending.length; index += 100) {
@@ -91,7 +92,9 @@ export class RecordHistoryReader {
         .map(({ stored: _stored, ...field }) => field),
       assignments: payload.assignments,
       identities: payload.identities,
-      links: payload.links.filter((link) => [link.source, link.target].every((ref) => accessible.has(recordReferenceKey(ref)))),
+      links: payload.links.filter((link) =>
+        [link.source, link.target].every((ref) => accessible.has(recordReferenceKey(ref))),
+      ),
       related: [],
     };
   }

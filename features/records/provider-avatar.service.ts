@@ -239,8 +239,10 @@ export class ProviderAvatarService {
           });
           return;
         }
-        for (const ref of new Map(calculated.changed.map((ref) => [recordReferenceKey(ref), ref])).values())
-          if (!targets.some((target) => recordReferenceKey(target.ref) === recordReferenceKey(ref))) await journal.repository.touch(ref);
+        for (const ref of new Map(calculated.changed.map((ref) => [recordReferenceKey(ref), ref])).values()) {
+          if (!targets.some((target) => recordReferenceKey(target.ref) === recordReferenceKey(ref)))
+            await journal.repository.touch(ref);
+        }
         await journal.persist();
         await this.flush(journal, model, operationId);
         await this.publish(operationId, model);

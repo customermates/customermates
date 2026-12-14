@@ -273,7 +273,8 @@ export class RecordWriteService {
         const opposite = outgoing ? edge.target : edge.source;
         const behavior = outgoing ? relation.onSourceDelete : relation.onTargetDelete;
         if (behavior === "cascade") {
-          if (!rootOf.has(recordReferenceKey(opposite))) rootOf.set(recordReferenceKey(opposite), recordInvariant(rootOf.get(key)));
+          if (!rootOf.has(recordReferenceKey(opposite)))
+            rootOf.set(recordReferenceKey(opposite), recordInvariant(rootOf.get(key)));
           pending.push(opposite);
         } else if (behavior === "restrict") restrictions.add(recordReferenceKey(opposite));
         add(opposite);
@@ -399,7 +400,9 @@ export class RecordWriteService {
         : mutation.action === "updateMany" || mutation.action === "deleteMany"
           ? mutation.targets.map((target) => target.ref)
           : [];
-    for (const ref of locked.toSorted((left, right) => compareRecordKey(recordReferenceKey(left), recordReferenceKey(right))))
+    for (const ref of locked.toSorted((left, right) =>
+      compareRecordKey(recordReferenceKey(left), recordReferenceKey(right)),
+    ))
       await this.records.lockRecord(ref);
     await this.validateAccess(mutation, policy);
     if (mutation.action === "updateMany") {
@@ -426,7 +429,8 @@ export class RecordWriteService {
         for (const ref of result.refs) seeds.set(recordReferenceKey(ref), ref);
         warnings.push(result.warnings);
         const unchanged = new Set(result.unchanged);
-        for (const ref of result.refs) if (!unchanged.has(recordReferenceKey(ref))) propagating.add(recordReferenceKey(ref));
+        for (const ref of result.refs)
+          if (!unchanged.has(recordReferenceKey(ref))) propagating.add(recordReferenceKey(ref));
         links.push(...result.links);
         for (const fieldId of result.changedFieldIds) changedFields.add(fieldId);
         for (const capture of result.captures) {

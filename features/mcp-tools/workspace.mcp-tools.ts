@@ -122,8 +122,6 @@ async function workspaceContext(wikiPage: number | null) {
     wikiPage === 1 ? wikiUpkeep() : undefined,
     workspacePlan(),
   ]);
-  if (!userResult.ok) return mcpInteractorFailure(userResult.error);
-  if (!companyResult.ok) return mcpInteractorFailure(companyResult.error);
   if (!rolesResult.ok) return mcpInteractorFailure(rolesResult.error);
   if (!accountsResult.ok) return mcpInteractorFailure(accountsResult.error);
   if (wikiResult && !wikiResult.ok) return mcpInteractorFailure(wikiResult.error);

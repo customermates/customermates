@@ -76,7 +76,9 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
       return new Map([...fieldIds].map(([typeId, ids]) => [typeId, [...ids]]));
     });
     const fieldIds = await fieldIdsByType;
-    return refs.flatMap((ref) => (fieldIds.get(ref.typeId) ?? []).map((fieldId) => `${recordReferenceKey(ref)}:${fieldId}`));
+    return refs.flatMap((ref) =>
+      (fieldIds.get(ref.typeId) ?? []).map((fieldId) => `${recordReferenceKey(ref)}:${fieldId}`),
+    );
   };
   overrides.saveModel = async (model, _actorId, change) => {
     fieldIdsByType = null;
@@ -344,7 +346,10 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
     }
     return unique.map((ref) => ({
       ref,
-      dependencies: [...(merged.get(recordReferenceKey(ref)) ?? [])].map(([fieldId, sources]) => ({ fieldId, sources })),
+      dependencies: [...(merged.get(recordReferenceKey(ref)) ?? [])].map(([fieldId, sources]) => ({
+        fieldId,
+        sources,
+      })),
     }));
   };
   const linkKey = (relationId: string, source: RecordRef, target: RecordRef) =>
@@ -372,7 +377,10 @@ export function createRecordStagingRepo(base: RecordRepo, operationId: string, c
     for (const row of await base.getStageRows(operationId, "link")) {
       const link = StagedLinkSchema.parse(row.payload);
       if (link.deleted) edges.delete(row.key);
-      else if (recordReferenceKey(link.source) === recordReferenceKey(ref) || recordReferenceKey(link.target) === recordReferenceKey(ref))
+      else if (
+        recordReferenceKey(link.source) === recordReferenceKey(ref) ||
+        recordReferenceKey(link.target) === recordReferenceKey(ref)
+      )
         edges.set(row.key, link);
     }
     return [...edges.values()].slice(0, take);

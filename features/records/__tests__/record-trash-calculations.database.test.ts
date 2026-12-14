@@ -370,7 +370,8 @@ async function fixture(companyId?: string) {
               }
               if (property === "setValues") {
                 return (values: Array<{ ref: RecordRef; fieldId: string; result: CalculatedValue }>) => {
-                  for (const value of values) writes.set(`${recordReferenceKey(value.ref)}:${value.fieldId}`, value.result);
+                  for (const value of values)
+                    writes.set(`${recordReferenceKey(value.ref)}:${value.fieldId}`, value.result);
                   return Promise.resolve();
                 };
               }
@@ -382,8 +383,12 @@ async function fixture(companyId?: string) {
               }
               if (property === "setValueDependenciesMany") {
                 return (entries: Array<{ ref: RecordRef; fieldId: string; sources: RecordRef[] }>) => {
-                  for (const entry of entries)
-                    dependencies.set(`${recordReferenceKey(entry.ref)}:${entry.fieldId}`, entry.sources.map(recordReferenceKey).sort());
+                  for (const entry of entries) {
+                    dependencies.set(
+                      `${recordReferenceKey(entry.ref)}:${entry.fieldId}`,
+                      entry.sources.map(recordReferenceKey).sort(),
+                    );
+                  }
                   return Promise.resolve();
                 };
               }

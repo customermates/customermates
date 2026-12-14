@@ -305,7 +305,8 @@ export class RecordOperationService extends UserAccessor {
               (ref) =>
                 field.behavior.kind !== "snapshot" ||
                 sources.captures.some(
-                  (capture) => recordReferenceKey(capture.ref) === recordReferenceKey(ref) && capture.fieldIds.includes(field.id),
+                  (capture) =>
+                    recordReferenceKey(capture.ref) === recordReferenceKey(ref) && capture.fieldIds.includes(field.id),
                 ),
             );
             await calculations.calculateFields(model, calculated, field.id, BACKGROUND_FANOUT_LIMIT);
