@@ -399,7 +399,7 @@ test("requests an image from an outside host in notes only after the viewer clic
     name: "Load image from images.example.net",
     exact: true,
   });
-  await expectHydrated(load);
+  await expectHydrated(field);
   await expect(load).toBeVisible();
   await expect(notes.locator('img[src^="https://images.example.net/"]')).toHaveCount(0);
   expect(remoteRequests).toEqual([]);

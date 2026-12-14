@@ -3757,7 +3757,7 @@ test("enforces partial system manage actions for a restricted member in the API 
       { resource: "company", actions: [] },
       { resource: "api", actions: ["create", "readAll"] },
     ],
-    recordGrants: [],
+    recordGrants: [{ typeId: presetId(companyId, "deal"), actions: ["readAll"] }],
   });
   expect(
     (

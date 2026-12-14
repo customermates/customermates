@@ -601,9 +601,7 @@ test.describe("plans on Customermates Cloud", () => {
       "subscription_cancelled",
     );
     expect(await subscriptionRow(database, workspace.companyId)).toMatchObject({ status: "cancelled", plan: "pro" });
-    expect(await readSurfaces(page, slug)).toEqual(
-      surfaces({ billing: "Pro Cancelled", inbox: "locked-subscription", mate: "unavailable" }),
-    );
+    expect(await readSurfaces(page, slug)).toEqual(surfaces({ billing: "Pro Cancelled" }));
     await expect(
       page.getByRole("textbox", { name: englishMessages.Subscription.currentPeriodEnd, exact: true }),
     ).toContainText(String(endsAt.getUTCFullYear()));

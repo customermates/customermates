@@ -168,9 +168,9 @@ test("the API keys page lists the member's connected AI app once and disconnecti
     );
   const token = (clientId: string, userId: string, issued: string, companyId: string | null = workspace.companyId) =>
     database.query(
-      `INSERT INTO "OauthAccessToken" (id,"accessToken","refreshToken","accessTokenExpiresAt","refreshTokenExpiresAt","clientId","userId",scopes,"companyId","createdAt","updatedAt")
-       VALUES ($1,$2,$3,NOW()+$4::interval+interval '1 hour',NOW()+$4::interval+interval '30 days',$5,$6,'openid offline_access',$7,NOW()+$4::interval,NOW()+$4::interval)`,
-      [randomUUID(), randomUUID(), randomUUID(), issued, clientId, userId, companyId],
+      `INSERT INTO "OauthAccessToken" (id,"accessToken","refreshToken","accessTokenExpiresAt","refreshTokenExpiresAt","clientId","userId",scopes,"companyId","accountWide","createdAt","updatedAt")
+       VALUES ($1,$2,$3,NOW()+$4::interval+interval '1 hour',NOW()+$4::interval+interval '30 days',$5,$6,'openid offline_access',$7,$8,NOW()+$4::interval,NOW()+$4::interval)`,
+      [randomUUID(), randomUUID(), randomUUID(), issued, clientId, userId, companyId, companyId === null],
     );
   const tokensOf = async (clientId: string, userId: string) =>
     (
