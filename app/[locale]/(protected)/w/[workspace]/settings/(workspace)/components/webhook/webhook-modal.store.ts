@@ -24,6 +24,26 @@ type WebhookFormData = Omit<UpsertWebhookData, "headers" | "events"> & {
   pausedReason?: WebhookDto["pausedReason"];
 };
 
+/**
+ * Every key of the form, so opening a new webhook after another one carries none of the other one's values over:
+ * `onInitOrRefresh` merges into the current form.
+ */
+export const EMPTY_WEBHOOK_FORM: Required<Pick<WebhookFormData, "url" | "events" | "headers" | "enabled">> &
+  WebhookFormData = {
+  id: undefined,
+  recordTrigger: null,
+  recordSources: null,
+  recordOwnerUserId: undefined,
+  url: "",
+  description: undefined,
+  events: [],
+  secret: undefined,
+  headers: "",
+  bodyTemplate: undefined,
+  enabled: true,
+  pausedReason: null,
+};
+
 export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   showSecret = false;
   recordModel: RecordModelView | null = null;
@@ -32,19 +52,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   private modelRequest = 0;
 
   constructor(rootStore: RootStore) {
-    super(
-      rootStore,
-      {
-        url: "",
-        description: undefined,
-        events: [],
-        secret: undefined,
-        headers: "",
-        bodyTemplate: undefined,
-        enabled: true,
-      },
-      Resource.api,
-    );
+    super(rootStore, { ...EMPTY_WEBHOOK_FORM, events: [] }, Resource.api);
 
     makeObservable(this, {
       showSecret: observable,
@@ -60,6 +68,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       loadRecordModel: action,
       cancelModelLoad: action,
 
+      add: action,
       delete: action,
       deleteById: action,
       onSubmit: action,
@@ -117,6 +126,10 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
         this.form.recordTrigger = { query: { typeId: type.id, filters: [], relationships: [] }, changedFieldIds: [] };
     }
   }
+
+  add = () => {
+    this.openWith({ ...EMPTY_WEBHOOK_FORM, events: [] });
+  };
 
   cancelModelLoad = () => {
     this.modelRequest += 1;

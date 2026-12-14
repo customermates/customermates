@@ -77,6 +77,39 @@ describe("WebhookModalStore submit", () => {
     expect(store.isOpen).toBe(false);
   });
 
+  it("adds a new webhook after editing one with record sources and a pause without carrying either over", async () => {
+    const store = makeStore();
+    store.openWith({
+      ...SAVED_WEBHOOK,
+      events: ["record.created"],
+      recordSources: [
+        {
+          query: { typeId: presetId(COMPANY_ID, "service"), filters: [], relationships: [] },
+          changedFieldIds: [],
+          events: ["record.created"],
+        },
+      ],
+      recordOwnerUserId: MEMBER_ID,
+      pausedReason: "triggerFieldDeleted",
+    });
+    store.close();
+
+    store.add();
+
+    expect(store.form.id).toBeUndefined();
+    expect(store.form.recordSources).toBeNull();
+    expect(store.form.recordTrigger).toBeNull();
+    expect(store.form.recordOwnerUserId).toBeUndefined();
+    expect(store.form.pausedReason).toBeNull();
+    expect(store.form.secret).toBeUndefined();
+    expect(store.form.url).toBe("");
+    store.onChange("url", "https://hooks.example.com/new");
+    store.onChange("events", ["messaging.message.received"]);
+    await store.onSubmit();
+    expect(submittedPayload()).toMatchObject({ recordSources: null });
+    expect(submittedPayload().id).toBeUndefined();
+  });
+
   it("keeps sending a typed secret and template unchanged", async () => {
     const store = makeStore();
     store.openWith(NEW_WEBHOOK);

@@ -57,22 +57,7 @@ const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebh
     total: webhooksStore.pagination?.total,
   });
   const descriptor = { title: t("WebhooksCard.emptyTitle"), body: t("WebhooksCard.emptyBody") };
-  const handleAdd = useCallback(
-    () =>
-      webhookModalStore.openWith({
-        id: undefined,
-        recordTrigger: null,
-        recordOwnerUserId: undefined,
-        url: "",
-        description: undefined,
-        events: [],
-        secret: undefined,
-        headers: "",
-        bodyTemplate: undefined,
-        enabled: true,
-      }),
-    [webhookModalStore],
-  );
+  const handleAdd = useCallback(() => webhookModalStore.add(), [webhookModalStore]);
   const openWebhook = useCallback(
     (item: (typeof webhooksStore.items)[number]) =>
       webhookModalStore.openWith({
