@@ -121,7 +121,7 @@ describe("GetConnectedAppsInteractor", () => {
     const { interactor, repo } = list([
       token({ userId: OTHER_LOGIN, clientId: "cursor" }),
       token({ companyId: OTHER_COMPANY, clientId: "chatgpt" }),
-      token({ companyId: null, clientId: "grok" }),
+      token({ companyId: COMPANY, accountWide: true, clientId: "grok" }),
       token(),
     ]);
 

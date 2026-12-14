@@ -5,6 +5,7 @@ import { getTenantUser } from "@/core/decorators/tenant-context";
 export type FakeOauthToken = {
   userId: string;
   companyId: string | null;
+  accountWide?: boolean;
   clientId: string;
   createdAt: Date;
   updatedAt: Date;
@@ -33,7 +34,7 @@ export class FakeConnectedAppRepo implements ConnectedAppRepo {
         clientId: token.clientId,
         name: this.names[token.clientId] ?? token.clientId,
         device: null,
-        accountWide: Boolean(grant?.accountWide) || token.companyId === null,
+        accountWide: Boolean(grant?.accountWide) || token.accountWide === true,
         connectedAt: grant && grant.connectedAt < token.createdAt ? grant.connectedAt : token.createdAt,
         lastActiveAt: grant && grant.lastActiveAt > token.updatedAt ? grant.lastActiveAt : token.updatedAt,
         refreshableUntil:
