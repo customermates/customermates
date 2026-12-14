@@ -169,4 +169,16 @@ describe("source-available licence boundary", () => {
     expect(workflow).toMatch(/uses: actions\/github-script@[0-9a-f]{40} #/);
     expect(workflow).not.toContain("contributor-assistant");
   });
+
+  it("gives the CLA workflow no token permission by default and each job only what it needs", () => {
+    const workflow = source(".github/workflows/cla-check.yml");
+    const job = (id: string) => workflow.split(`\n  ${id}:\n`)[1]?.split(/\n {2}[a-z-]+:\n/)[0] ?? "";
+
+    expect(workflow).toMatch(/^permissions: \{\}$/mu);
+    expect(job("sign")).toMatch(/ {4}permissions:\n {6}contents: write\n {4}steps:/u);
+    expect(job("sign")).not.toContain("pull-requests:");
+    expect(job("cla-check")).toMatch(/ {4}permissions:\n {6}contents: read\n {6}pull-requests: write\n {4}steps:/u);
+    expect(job("cla-check")).toContain("needs: sign");
+    expect(job("cla-check")).toContain("name: Verify CLA signatures");
+  });
 });

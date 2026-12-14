@@ -6,24 +6,88 @@ on:
   pull_request_target:
     types: [opened, reopened, synchronize]
 
-permissions:
-  contents: write
-  pull-requests: write
+# No job inherits a token permission; each job names the least it needs.
+permissions: {}
 
 concurrency:
   group: cla-check-${{ github.event.pull_request.number || github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
-  cla-check:
-    name: Verify CLA signatures
+  sign:
+    name: Record a CLA signature
+    # Runs only for the signing sentence on a pull request, and only writes the signatures branch.
     if: >-
-      github.event_name == 'pull_request_target' ||
-      (github.event.issue.pull_request != null &&
-       (github.event.comment.body == 'recheck' ||
-        github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA'))
+      github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request != null &&
+      github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const BRANCH = "cla-signatures";
+            const PATH = "signatures/cla.json";
+            const repo = context.repo;
+            const number = context.payload.issue.number;
+            const login = context.payload.comment.user.login;
+
+            try {
+              await github.rest.git.getRef({ ...repo, ref: `heads/${BRANCH}` });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              const { data: main } = await github.rest.repos.get(repo);
+              const { data: head } = await github.rest.git.getRef({ ...repo, ref: `heads/${main.default_branch}` });
+              await github.rest.git.createRef({ ...repo, ref: `refs/heads/${BRANCH}`, sha: head.object.sha });
+            }
+
+            let signers = [];
+            let sha;
+            try {
+              const { data } = await github.rest.repos.getContent({ ...repo, path: PATH, ref: BRANCH });
+              signers = JSON.parse(Buffer.from(data.content, "base64").toString("utf8")).signedContributors ?? [];
+              sha = data.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            if (signers.some((signer) => signer.name === login)) return;
+
+            signers.push({
+              name: login,
+              id: context.payload.comment.user.id,
+              comment_id: context.payload.comment.id,
+              created_at: new Date().toISOString(),
+              repoId: context.payload.repository.id,
+              pullRequestNo: number,
+            });
+            await github.rest.repos.createOrUpdateFileContents({
+              ...repo,
+              path: PATH,
+              branch: BRANCH,
+              sha,
+              message: `chore(cla): ${login} signed the CLA in #${number}`,
+              content: Buffer.from(`${JSON.stringify({ signedContributors: signers }, null, 2)}\n`).toString("base64"),
+            });
+
+  cla-check:
+    name: Verify CLA signatures
+    needs: sign
+    # Runs after a signature was recorded, and on its own for pull request events and a "recheck" comment.
+    if: >-
+      always() &&
+      needs.sign.result != 'failure' &&
+      (github.event_name == 'pull_request_target' ||
+       (github.event.issue.pull_request != null &&
+        (github.event.comment.body == 'recheck' ||
+         github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
@@ -40,37 +104,11 @@ jobs:
             async function readSignatures() {
               try {
                 const { data } = await github.rest.repos.getContent({ ...repo, path: PATH, ref: BRANCH });
-                return { signers: JSON.parse(Buffer.from(data.content, "base64").toString("utf8")).signedContributors ?? [], sha: data.sha };
+                return JSON.parse(Buffer.from(data.content, "base64").toString("utf8")).signedContributors ?? [];
               } catch (error) {
-                if (error.status === 404) return { signers: [], sha: undefined };
+                if (error.status === 404) return [];
                 throw error;
               }
-            }
-
-            async function ensureBranch() {
-              try {
-                await github.rest.git.getRef({ ...repo, ref: `heads/${BRANCH}` });
-              } catch (error) {
-                if (error.status !== 404) throw error;
-                const { data: main } = await github.rest.repos.get(repo);
-                const { data: head } = await github.rest.git.getRef({ ...repo, ref: `heads/${main.default_branch}` });
-                await github.rest.git.createRef({ ...repo, ref: `refs/heads/${BRANCH}`, sha: head.object.sha });
-              }
-            }
-
-            async function sign(login, id) {
-              await ensureBranch();
-              const { signers, sha } = await readSignatures();
-              if (signers.some((signer) => signer.name === login)) return;
-              signers.push({ name: login, id, comment_id: context.payload.comment.id, created_at: new Date().toISOString(), repoId: context.payload.repository.id, pullRequestNo: number });
-              await github.rest.repos.createOrUpdateFileContents({
-                ...repo,
-                path: PATH,
-                branch: BRANCH,
-                sha,
-                message: `chore(cla): ${login} signed the CLA in #${number}`,
-                content: Buffer.from(`${JSON.stringify({ signedContributors: signers }, null, 2)}\n`).toString("base64"),
-              });
             }
 
             async function upsertComment(body) {
@@ -80,13 +118,9 @@ jobs:
               else await github.rest.issues.createComment({ ...repo, issue_number: number, body: `${MARKER}\n${body}` });
             }
 
-            if (context.eventName === "issue_comment" && context.payload.comment.body === SIGN_SENTENCE)
-              await sign(context.payload.comment.user.login, context.payload.comment.user.id);
-
             const commits = await github.paginate(github.rest.pulls.listCommits, { ...repo, pull_number: number });
             const authors = [...new Set(commits.map((commit) => commit.author?.login ?? commit.commit.author?.name).filter(Boolean))];
-            const { signers } = await readSignatures();
-            const signed = new Set(signers.map((signer) => signer.name));
+            const signed = new Set((await readSignatures()).map((signer) => signer.name));
             const missing = authors.filter((author) => !ALLOWLIST.has(author) && !signed.has(author));
 
             if (missing.length === 0) {
