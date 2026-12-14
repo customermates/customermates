@@ -107,9 +107,6 @@ export const AgentRunnerDtoSchema = z.object({
 });
 export type AgentRunnerDto = Data<typeof AgentRunnerDtoSchema>;
 
-export const GetAgentRunnersResultSchema = z.object({ runners: z.array(AgentRunnerDtoSchema) });
-export type GetAgentRunnersResult = Data<typeof GetAgentRunnersResultSchema>;
-
 export const CreateAgentRunnerSchema = z
   .object({
     name: zx.nonBlankText(AGENT_RUNNER_LIMITS.nameMaxLength),

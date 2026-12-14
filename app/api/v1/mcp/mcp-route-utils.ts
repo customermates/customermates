@@ -352,7 +352,7 @@ type McpRpcCall = { method?: unknown; id?: unknown; params?: unknown };
 
 type McpToolCallTarget = { name: string | null; workspace: string | null };
 
-export type McpToolCallInfo = {
+type McpToolCallInfo = {
   toolCall: boolean;
   singleToolCallId: string | number | null;
   calls: McpToolCallTarget[];
@@ -393,7 +393,7 @@ const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
   "tools/list",
 ]);
 
-export async function isPublicDiscoveryRequest(request: Request): Promise<boolean> {
+async function isPublicDiscoveryRequest(request: Request): Promise<boolean> {
   const messages = await readRpcMessages(request);
   return (
     messages !== null &&

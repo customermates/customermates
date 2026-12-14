@@ -23,7 +23,7 @@ const CONNECTED_ACCOUNT_ACTIONS = [
   "disconnect",
 ] as const;
 
-export const ManageConnectedAccountsSchema = z
+const ManageConnectedAccountsSchema = z
   .object({
     action: z
       .enum(CONNECTED_ACCOUNT_ACTIONS)

@@ -40,7 +40,7 @@ async function workspaceRoutineAllowance(): Promise<number | "unlimited" | null>
   }
 }
 
-export function offeredTemplateSlugs(): TemplateSlug[] {
+function offeredTemplateSlugs(): TemplateSlug[] {
   return listOfferedTemplates({ locale: DEFAULT_LOCALE, deployment: templateDeployment() }).map(
     (listing) => listing.slug,
   );
@@ -51,7 +51,7 @@ function offeredSlug(value: unknown): TemplateSlug {
   return value;
 }
 
-export async function templateResourceContents(slug: TemplateSlug, locale: string) {
+async function templateResourceContents(slug: TemplateSlug, locale: string) {
   const { spec, text } = await loadTemplate(slug, locale);
   const { plan, extras } = compileTemplate(spec, text);
   const automationRules = compileTemplateAutomation(spec, extras.rules);

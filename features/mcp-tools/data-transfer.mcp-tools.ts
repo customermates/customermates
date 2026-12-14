@@ -14,7 +14,7 @@ import {
 } from "@/features/data-transfer/record-transfer.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 
-export const ExportCrmRecordsSchema = ExportRecordsSchema.omit({ format: true }).strict();
+const ExportCrmRecordsSchema = ExportRecordsSchema.omit({ format: true }).strict();
 
 const ExportCrmRecordsOutputSchema = z.looseObject({
   format: z.literal("customermates-records"),
@@ -30,7 +30,7 @@ const ExportCrmRecordsOutputSchema = z.looseObject({
     .describe("Present when the result holds marked untrusted text; how to treat the text between the markers."),
 });
 
-export const ImportCrmRecordsSchema = ImportMarkedRecordsSchema;
+const ImportCrmRecordsSchema = ImportMarkedRecordsSchema;
 type ImportCrmRecordsInput = z.infer<typeof ImportCrmRecordsSchema>;
 
 export const exportCrmRecordsTool = {
