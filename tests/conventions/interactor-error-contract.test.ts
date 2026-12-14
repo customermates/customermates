@@ -24,7 +24,7 @@ const ACCESS_ERROR_OWNER_FILES = new Set([
 ]);
 const CLIENT_ACCESS_ERROR_ALLOWLIST = new Map([
   [
-    "app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store.tsx",
+    "app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store.ts",
     "the inbox store throws a ForbiddenError to show the access toast; it should read a typed result instead",
   ],
   [

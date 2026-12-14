@@ -202,3 +202,10 @@ export function appErrorDetailsInCauseChain(
 ): { code: AppErrorCode; message: string; statusCode: number } | null {
   return findInErrorCauseChain(error, appErrorDetails);
 }
+
+export function appErrorResponse(err: unknown): { message: string; statusCode: number } | null {
+  const details = appErrorDetails(err);
+  if (!details) return null;
+
+  return { message: details.message, statusCode: details.statusCode };
+}

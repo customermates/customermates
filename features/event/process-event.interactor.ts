@@ -8,13 +8,13 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { Enforce } from "@/core/decorators/enforce.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { isBusyDatabaseError } from "@/core/errors/prisma-client-error";
-import { EventAdmissionRacedError } from "./event-admission-raced-error";
 
 const ProcessEventSchema = z.object({ companyId: z.uuid(), eventId: z.uuid() }).strict();
 type ProcessEventInput = z.infer<typeof ProcessEventSchema>;
 type ProcessEventResult = { status: "delivered" | "deferred" | "abandoned" | "not_found" | "busy" };
 
 export const EVENT_ADMISSION_TIMEOUT_MS = 30_000;
+const ADMISSION_RACED = new Error("Another worker settled the event during its admission");
 
 @SystemInteractor
 export class ProcessEventInteractor {
@@ -38,7 +38,7 @@ export class ProcessEventInteractor {
           if (status || !event) return { status: status ?? "not_found" };
           attempt.event = event;
           await this.admission.admit(event);
-          if (!(await this.outbox.markDeliveredUnscoped(event, now))) throw new EventAdmissionRacedError();
+          if (!(await this.outbox.markDeliveredUnscoped(event, now))) throw ADMISSION_RACED;
           return { status: "delivered" } as const;
         },
         {
@@ -58,7 +58,7 @@ export class ProcessEventInteractor {
       }
       const event = attempt.event;
       const abandon = event.attempts + 1 >= EVENT_ADMISSION_MAX_ATTEMPTS;
-      if (!(error instanceof EventAdmissionRacedError)) {
+      if (error !== ADMISSION_RACED) {
         ErrorReporter.captureException(error, {
           level: abandon ? "error" : "warning",
           tags: {

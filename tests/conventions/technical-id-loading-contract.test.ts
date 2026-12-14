@@ -19,7 +19,7 @@ describe("technical-id loading contract", () => {
     expect(topbar).toContain("<Skeleton");
     expect(crumbs).toContain("runtimeIdentity.key === inboxThreadId");
     expect(detail).toContain("layoutStore.setRuntimeIdentity");
-    expect(detail).toContain("const key = `records:${initial.typeId}`");
+    expect(detail).toContain("const key = recordSurfaceKey(initial.typeId)");
   });
 
   it("guards record hydration and refresh against older requests and closing the drawer", () => {

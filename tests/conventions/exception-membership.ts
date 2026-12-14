@@ -249,7 +249,7 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
   "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: components/data-view/row-actions.tsx": DETACHED_PANEL_REASON,
   "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: components/forms/form-control-row.tsx": DETACHED_PANEL_REASON,
   "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: components/ui/sidebar.tsx": DETACHED_PANEL_REASON,
-  "interactor-error-contract.test.ts#CLIENT_ACCESS_ERROR_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store.tsx":
+  "interactor-error-contract.test.ts#CLIENT_ACCESS_ERROR_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store.ts":
     CLIENT_ACCESS_ERROR_FOLLOW_UP,
   "interactor-error-contract.test.ts#CLIENT_ACCESS_ERROR_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts.store.ts":
     CLIENT_ACCESS_ERROR_FOLLOW_UP,
