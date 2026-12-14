@@ -408,14 +408,43 @@ describe("rule 52: key hints only through the shared key caps", () => {
   });
 });
 
-const NATIVE_TITLE_HOSTS = new Set([
-  "Button",
-  "DropdownMenuItem",
-  "CommandItem",
-  "SelectItem",
-  "DropdownMenuSubTrigger",
-  "ClickableChip",
-  "AppChip",
+const TITLE_PROP_COMPONENTS = new Set([
+  "AiConnectionSubstepHeader",
+  "Alert",
+  "AppModal",
+  "AutomationDrawerShell",
+  "Avatar",
+  "CardHeroHeader",
+  "ChoiceCard",
+  "ChooserCard",
+  "ChooserHeading",
+  "CodeBlockAccordion",
+  "CollapsibleSection",
+  "CommandDialog",
+  "ConfigureGroup",
+  "ConfirmDialog",
+  "CreatePalette",
+  "DetailHeader",
+  "ErrorPageView",
+  "LockedFeatureOverlay",
+  "MenuRow",
+  "ModelChangeSheet",
+  "PageState",
+  "PlanBanner",
+  "PlanSidebarCard",
+  "PlanUpsellNotice",
+  "PlannerSidePanel",
+  "ProviderRow",
+  "RecordCardContent",
+  "ResponsiveOverlay",
+  "RowText",
+  "ScopedRecordsSheet",
+  "ScopedRecordsSheetFrame",
+  "SettingRow",
+  "SettingsPanel",
+  "Step",
+  "TimelineRow",
+  "UpsellCardHeader",
 ]);
 const TITLE_EXEMPT_TAGS = new Set(["iframe", "title", "svg"]);
 
@@ -426,8 +455,7 @@ function nativeTitleFindings(sources: SourceFile[]) {
     visit(source.ast, (node) => {
       if (!ts.isJsxOpeningElement(node) && !ts.isJsxSelfClosingElement(node)) return;
       const tag = node.tagName.getText(source.ast);
-      const intrinsic = /^[a-z]/.test(tag) && !tag.includes(".");
-      if (TITLE_EXEMPT_TAGS.has(tag) || (!intrinsic && !NATIVE_TITLE_HOSTS.has(tag))) return;
+      if (TITLE_EXEMPT_TAGS.has(tag) || TITLE_PROP_COMPONENTS.has(tag)) return;
       const title = node.attributes.properties.find(
         (property) => ts.isJsxAttribute(property) && property.name.getText(source.ast) === "title",
       );
