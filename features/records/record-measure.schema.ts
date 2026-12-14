@@ -9,6 +9,7 @@ export const RECORD_MEASURE_DATE_INTERVALS = ["day", "week", "month", "quarter",
 export type RecordMeasureDateInterval = (typeof RECORD_MEASURE_DATE_INTERVALS)[number];
 export const RECORD_MEASURE_DEFAULT_GROUP_LIMIT = 100;
 export const RECORD_MEASURE_MAX_GROUP_LIMIT = 1000;
+export const RECORD_MEASURE_MAX_PATH = 6;
 
 const RecordMeasureGroupFilterSchema = RecordQueryBaseSchema.pick({
   search: true,
@@ -43,7 +44,7 @@ export const RecordMeasureSchema = z
               })
               .strict(),
           )
-          .max(6),
+          .max(RECORD_MEASURE_MAX_PATH),
         fieldId: RecordFieldKeySchema.nullable().describe(
           "A field ID on the terminal type, system:createdAt, system:updatedAt or system:assignedTo, or null to group by each terminal record. Assignee groups use full attribution: a record with several assignees contributes to each.",
         ),

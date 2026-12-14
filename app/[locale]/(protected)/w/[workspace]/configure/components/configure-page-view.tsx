@@ -40,6 +40,7 @@ import { TypeModalStore } from "./type-modal.store";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { useApplyOnChange } from "@/hooks/use-apply-on-change";
 import { actionData } from "@/core/utils/action-data";
+import { isReadableRecordType } from "@/features/records/readable-record-type";
 
 const ConfigureGraph = dynamic(() => import("./configure-graph").then((module) => module.ConfigureGraph), {
   ssr: false,
@@ -104,7 +105,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
             const discovered = await actionData(discoverRecordTypesAction([id]));
             if (!isCurrentSession()) return;
             const created = discovered.types.find((type) => type.id === id);
-            const readable = created?.permittedActions.some((action) => action === "readOwn" || action === "readAll");
+            const readable = created && isReadableRecordType(created);
             router.push(readable ? `/records/${id}` : `/configure?typeId=${id}`);
           }
         },

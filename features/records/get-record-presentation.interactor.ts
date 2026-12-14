@@ -49,7 +49,7 @@ import {
   resolveCalendarFields,
   type CalendarFields,
 } from "@/features/record-calendar/record-calendar-query";
-import { isRecordSortField } from "./record-query-validation";
+import { isRecordSortField } from "./record-columns";
 import type { RecordQueryResult } from "./record-query-result.schema";
 import { RECORD_CONTRIBUTION_FILTER } from "./record-contribution-link";
 

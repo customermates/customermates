@@ -145,7 +145,7 @@ import { PrismaDataViewRepo } from "@/features/data-view/prisma-data-view.reposi
 import { PrismaP13nRepo } from "@/features/p13n/prisma-p13n.repository";
 import { RecordConfigurationService } from "@/features/records/configuration.service";
 import { ConfigureRecordsProviderInteractor } from "@/features/records/configure-records-provider.interactor";
-import { ApplyRecordConfigurationInteractor } from "@/features/records/configure-records.interactor";
+import { ApplyRecordConfigurationInteractor } from "@/features/records/apply-record-configuration.interactor";
 import { RecordConfigurationWriter } from "@/features/records/record-configuration-writer";
 import { WebhookPauseNotifier } from "@/features/webhook/webhook-pause-notifier";
 import { PreviewRecordConfigurationInteractor } from "@/features/records/preview-record-configuration.interactor";
@@ -190,7 +190,7 @@ import { RecordCalculationService } from "@/features/records/record-calculation.
 import { RecordTrashService } from "@/features/records/record-trash.service";
 import { PreviewCalculationInteractor } from "@/features/records/preview-calculation.interactor";
 import { DraftCalculationInteractor } from "@/ee/calculation-draft/draft-calculation.interactor";
-import { SaveRecordDetailLayoutInteractor } from "@/features/records/record-detail-layout.interactor";
+import { SaveRecordDetailLayoutInteractor } from "@/features/records/save-record-detail-layout.interactor";
 import { RecordDetailLayoutReader } from "@/features/records/record-detail-layout-reader";
 import { ReadRecordDetailLayoutInteractor } from "@/features/records/read-record-detail-layout.interactor";
 import { ResumeRecordOperationInteractor } from "@/features/records/resume-record-operation.interactor";

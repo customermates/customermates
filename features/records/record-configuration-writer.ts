@@ -8,7 +8,7 @@ import type { RecordCalculationService } from "./record-calculation.service";
 import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
 import { configurationInputFields, configurationInputValue } from "./record-configuration-values";
 import { purgeTrashOfDeletedLists } from "./record-trash-purge";
-import { RECORD_SYSTEM_ACTOR } from "./record-system-actor";
+import { TRASH_SYSTEM_ACTOR } from "./record-system-actor";
 
 export class RecordConfigurationWriter {
   constructor(
@@ -73,7 +73,7 @@ export class RecordConfigurationWriter {
         throw unwindFailure(CustomErrorCode.recordConfigurationInvalid);
     }
 
-    await this.records.saveModel(prepared.model, userId ?? RECORD_SYSTEM_ACTOR, prepared.change);
+    await this.records.saveModel(prepared.model, userId ?? TRASH_SYSTEM_ACTOR, prepared.change);
     if (prepared.deletion) {
       await purgeTrashOfDeletedLists(this.records, prepared, userId);
       await this.records.deleteDefinitions(prepared.deletion);

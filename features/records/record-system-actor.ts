@@ -1,2 +1,2 @@
-export const RECORD_SYSTEM_ACTOR = "system:trash";
-export const MESSAGING_SYSTEM_ACTOR = "system:messaging";
+export const TRASH_SYSTEM_ACTOR = "system:trash";
+export const PROVIDER_AVATAR_ACTOR = "system:messaging";

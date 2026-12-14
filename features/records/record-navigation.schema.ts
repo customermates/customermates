@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const RecordNavigationSchema = z
+export const RecordNavigationSchema = z
   .object({
     companyId: z.uuid(),
     schemaRevision: z.number().int().nonnegative(),

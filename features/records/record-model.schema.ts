@@ -263,6 +263,32 @@ export const CalculatedValueSchema = z.discriminatedUnion("state", [
 ]);
 export type CalculatedValue = z.infer<typeof CalculatedValueSchema>;
 
+export const CALCULATION_OPERATORS = [
+  "add",
+  "subtract",
+  "multiply",
+  "divide",
+  "equal",
+  "lessThan",
+  "greaterThan",
+  "and",
+  "or",
+  "not",
+  "if",
+  "coalesce",
+  "concat",
+  "lower",
+  "upper",
+  "trim",
+  "daysBetween",
+] as const;
+export type CalculationOperator = (typeof CALCULATION_OPERATORS)[number];
+
+export const CALCULATION_REDUCERS = ["one", "sum", "count", "average", "min", "max"] as const;
+export type CalculationReducer = (typeof CALCULATION_REDUCERS)[number];
+
+export const CALCULATION_MAX_ARGUMENTS = 32;
+
 export type CalculationExpression =
   | { kind: "literal"; value: RecordScalar | null }
   | { kind: "field"; fieldId: string }
@@ -271,29 +297,12 @@ export type CalculationExpression =
       relationId: string;
       direction: "outgoing" | "incoming";
       expression: CalculationExpression;
-      reducer: "one" | "sum" | "count" | "average" | "min" | "max";
+      reducer: CalculationReducer;
     }
   | { kind: "optionAttribute"; fieldId: string; attribute: string }
   | {
       kind: "operation";
-      operator:
-        | "add"
-        | "subtract"
-        | "multiply"
-        | "divide"
-        | "equal"
-        | "lessThan"
-        | "greaterThan"
-        | "and"
-        | "or"
-        | "not"
-        | "if"
-        | "coalesce"
-        | "concat"
-        | "lower"
-        | "upper"
-        | "trim"
-        | "daysBetween";
+      operator: CalculationOperator;
       arguments: CalculationExpression[];
     };
 
@@ -312,7 +321,7 @@ export const CalculationExpressionShapeSchema: z.ZodType<CalculationExpression> 
         relationId: z.uuid(),
         direction: z.enum(["outgoing", "incoming"]),
         expression: CalculationExpressionShapeSchema,
-        reducer: z.enum(["one", "sum", "count", "average", "min", "max"]),
+        reducer: z.enum(CALCULATION_REDUCERS),
       })
       .strict(),
     z
@@ -325,26 +334,8 @@ export const CalculationExpressionShapeSchema: z.ZodType<CalculationExpression> 
     z
       .object({
         kind: z.literal("operation"),
-        operator: z.enum([
-          "add",
-          "subtract",
-          "multiply",
-          "divide",
-          "equal",
-          "lessThan",
-          "greaterThan",
-          "and",
-          "or",
-          "not",
-          "if",
-          "coalesce",
-          "concat",
-          "lower",
-          "upper",
-          "trim",
-          "daysBetween",
-        ]),
-        arguments: z.array(CalculationExpressionShapeSchema).min(1).max(32),
+        operator: z.enum(CALCULATION_OPERATORS),
+        arguments: z.array(CalculationExpressionShapeSchema).min(1).max(CALCULATION_MAX_ARGUMENTS),
       })
       .strict(),
   ]),

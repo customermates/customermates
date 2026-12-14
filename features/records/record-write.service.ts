@@ -3,7 +3,7 @@ import { recordInvariant } from "./record-invariant";
 
 import { createHash, randomUUID } from "node:crypto";
 
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess, RecordAccessPolicy } from "./record-access";
 import type { RecordRepo, StoredRecord } from "./record.repo";
 import type {
   CalculatedValue,
@@ -40,8 +40,6 @@ import { sameAddressParts, unverifiedRecordAddress } from "./record-address";
 import { AddressCheckService } from "@/features/addresses/address-check.service";
 import { isBlockingAddressIssue } from "@/features/addresses/address-check";
 import { addressWarnings, mergeRecordWriteWarnings, type FieldAddressIssues } from "./record-address-warnings";
-
-type Policy = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
 
 export type RecordCreationGate = {
   admitRecords(adding: number): Promise<Record<string, string | number> | null>;
@@ -240,7 +238,7 @@ export class RecordWriteService {
   async planDeletion(
     mutation: Extract<RecordMutation, { action: "delete" | "deleteMany" }>,
     model: RecordModel,
-    policy: Policy,
+    policy: RecordAccess,
     limit = SYNCHRONOUS_RECORD_LIMIT,
   ) {
     await this.validateAccess(mutation, policy);
@@ -296,7 +294,7 @@ export class RecordWriteService {
     return { deleted, affected, links, impactHash, rootOf };
   }
 
-  async validateAccess(mutation: RecordMutation, policy: Policy): Promise<void> {
+  async validateAccess(mutation: RecordMutation, policy: RecordAccess): Promise<void> {
     if (!policy.actor) reject(CustomErrorCode.permissionDenied, "authorization");
     if (mutation.action === "updateMany" || mutation.action === "deleteMany") {
       for (const target of mutation.targets) {
@@ -370,7 +368,7 @@ export class RecordWriteService {
   }
 
   private async requireAssignable(
-    policy: Policy,
+    policy: RecordAccess,
     ids: string[],
     path: Array<string | number>,
     kept: string[] = [],
@@ -384,7 +382,7 @@ export class RecordWriteService {
   async apply(
     mutation: RecordMutation,
     model: RecordModel,
-    policy: Policy,
+    policy: RecordAccess,
     limit = SYNCHRONOUS_RECORD_LIMIT,
     options: {
       skipCalculations?: boolean;

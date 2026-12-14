@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { resolveRecordGrouping } from "../record-grouping";
 import { isRecordMeasureGroupField } from "../record-measure-validation";
-import { isRecordSortField } from "../record-query-validation";
+import { isRecordSortField } from "../record-columns";
 
 const TYPE_ID = "10000000-0000-4000-8000-000000000001";
 

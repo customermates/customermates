@@ -11,7 +11,7 @@ import type { TrashItem, TrashRepo } from "@/features/trash/trash.repo";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { purgeOperationIdOf, TRASH_PURGE_BLOCKED_BY_TRASH } from "@/features/trash/trash-purge-marker";
-import { RECORD_SYSTEM_ACTOR } from "./record-system-actor";
+import { TRASH_SYSTEM_ACTOR } from "./record-system-actor";
 import { RecordJournal } from "./record-journal";
 import { systemRecordAccess } from "./system-record-access";
 
@@ -57,7 +57,7 @@ export class ConfigurationSystemPurge {
     }
     const activeOperationId = (await this.records.getState())?.activeOperationId;
     if (activeOperationId) {
-      if ((await this.records.getOperation(activeOperationId))?.userId === RECORD_SYSTEM_ACTOR) return;
+      if ((await this.records.getOperation(activeOperationId))?.userId === TRASH_SYSTEM_ACTOR) return;
       throw unwindFailure(CustomErrorCode.recordWritePaused, "conflict");
     }
     const current = await this.records.getModel();
@@ -71,7 +71,7 @@ export class ConfigurationSystemPurge {
       const operationId = randomUUID();
       await this.records.createOperation({
         id: operationId,
-        userId: RECORD_SYSTEM_ACTOR,
+        userId: TRASH_SYSTEM_ACTOR,
         kind: "configuration",
         expectedRevision: current.revision,
         request: change,

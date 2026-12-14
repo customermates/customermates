@@ -1,6 +1,6 @@
 import { structuredOperation } from "@/core/openapi/structured-operation";
 
-import { GetModelSchema } from "./configure-records.interactor";
+import { GetModelSchema } from "./get-record-model.interactor";
 import { DiscoverRecordTypesSchema, DiscoveredRecordTypesSchema } from "./discover-record-types.interactor";
 import { RecordModelViewSchema } from "./record-model.schema";
 import { recordApiExamples } from "./records.openapi";

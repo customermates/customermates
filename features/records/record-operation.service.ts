@@ -3,7 +3,7 @@ import { recordInvariant } from "./record-invariant";
 import { z } from "zod";
 
 import type { RecordRepo } from "./record.repo";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess, RecordAccessPolicy } from "./record-access";
 
 import { UserAccessor } from "@/core/base/user-accessor";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
@@ -20,7 +20,7 @@ import type { RecordWriteService } from "./record-write.service";
 import type { RecordCalculationService } from "./record-calculation.service";
 import { calculationSources } from "./record-calculation.service";
 import { recordReferenceKey } from "./record-reference-key";
-import { createRecordStagingRepo } from "./record-staging.repository";
+import { createRecordStagingRepo } from "./record-staging";
 import { validateRecordModel } from "./record-model-validation";
 import { deterministicId } from "./deterministic-id";
 import { RecordJournal } from "./record-journal";
@@ -33,7 +33,7 @@ import { configurationTrashBatchId } from "./configuration-trash-batch";
 import type { RecordModel } from "./record-model.schema";
 import type { WebhookPauseNotifier } from "@/features/webhook/webhook-pause-notifier";
 import { RestoreSummarySchema } from "./record-query.schema";
-import { RECORD_SYSTEM_ACTOR } from "./record-system-actor";
+import { TRASH_SYSTEM_ACTOR } from "./record-system-actor";
 import { systemRecordAccess } from "./system-record-access";
 
 const CursorSchema = z.union([
@@ -92,7 +92,7 @@ export class RecordOperationService extends UserAccessor {
   private get operator(): { companyId: string; userId: string; eventActorId: string | null } {
     return this.systemCompanyId === undefined
       ? { companyId: this.companyId, userId: this.userId, eventActorId: this.userId }
-      : { companyId: this.systemCompanyId, userId: RECORD_SYSTEM_ACTOR, eventActorId: null };
+      : { companyId: this.systemCompanyId, userId: TRASH_SYSTEM_ACTOR, eventActorId: null };
   }
 
   private loadPolicy() {
@@ -490,7 +490,7 @@ export class RecordOperationService extends UserAccessor {
   private async advanceRestore(
     operation: NonNullable<Awaited<ReturnType<RecordRepo["getOperation"]>>>,
     model: RecordModel,
-    policy: Awaited<ReturnType<RecordAccessPolicy["load"]>>,
+    policy: RecordAccess,
   ): Promise<{ done: boolean }> {
     const request = RestoreRequestSchema.parse(operation.request);
     const cursor = RestoreCursorSchema.parse(operation.cursor ?? { phase: "restore", index: 0, started: false });
@@ -556,7 +556,7 @@ export class RecordOperationService extends UserAccessor {
     const refs = await this.records.getTrashedRecordRefsCompanyWide([item.id], RESTORE_PAGE_SIZE);
     const journal = new RecordJournal(this.records, model, BACKGROUND_FANOUT_LIMIT);
     const droppedLinks = await service.restoreRecords(refs, model, journal, BACKGROUND_FANOUT_LIMIT);
-    await journal.flush(model, this.userId, request.idempotencyKey, {
+    await journal.flush(model, this.operator.eventActorId, request.idempotencyKey, {
       kind: "mutation",
       operationId: operation.id,
       ...(request.via ? { via: request.via } : {}),

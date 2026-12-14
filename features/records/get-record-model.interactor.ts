@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import { z } from "zod";
 import type { RecordRepo } from "./record.repo";
 import type { RecordAccessPolicy } from "./record-access";
 import type { RecordModelView } from "./record-model.schema";
@@ -13,7 +13,8 @@ import { failAuthorization, failNotFound } from "@/core/validation/interactor-fa
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { resolveRecordPath } from "./record-relationship-path";
 import { visibleFormulaFields } from "./record-formula-visibility";
-import { GetModelSchema } from "./configure-records.interactor";
+
+export const GetModelSchema = z.object({ typeIds: z.array(z.uuid()).max(100).optional() }).strict();
 
 @AllowInDemoMode
 @TenantInteractor()

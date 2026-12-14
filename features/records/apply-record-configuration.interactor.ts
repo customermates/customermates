@@ -1,8 +1,6 @@
 import type { RecordConfigurationWriter } from "./record-configuration-writer";
 import { randomUUID } from "node:crypto";
 
-import { z } from "zod";
-
 import type { RecordRepo } from "./record.repo";
 import type { RecordAccessPolicy } from "./record-access";
 import type { ConfigurationChange } from "./configuration.schema";
@@ -127,5 +125,3 @@ export class ApplyRecordConfigurationInteractor extends AuthenticatedInteractor<
     ).catch(unwoundFailure);
   }
 }
-
-export const GetModelSchema = z.object({ typeIds: z.array(z.uuid()).max(100).optional() }).strict();

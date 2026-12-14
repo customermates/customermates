@@ -13,7 +13,7 @@ import { failAuthorization, failConflict, unwoundFailure } from "@/core/validati
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { recordInvariant } from "./record-invariant";
 import { RecordSearchSchema } from "./record-search.schema";
-import { CalculatedValueSchema } from "./record-model.schema";
+import { titleResult } from "./record-storage";
 import { SIMILAR_TITLE_MIN_LENGTH } from "./record-search-query";
 
 const QUOTED_PHRASE = /^"(.+)"$/su;
@@ -28,14 +28,7 @@ export function recordSearchHit(row: RecordSearchRow, model: RecordModel, canEdi
   const type = recordInvariant(model.types.find((type) => type.id === row.typeId));
   return {
     ref: { typeId: row.typeId, recordId: row.recordId },
-    title:
-      row.state === "value" && row.title !== null
-        ? { state: "value", value: { kind: "text", value: row.title } }
-        : row.state === "error"
-          ? CalculatedValueSchema.parse({ state: "error", code: row.errorCode })
-          : row.state === "restricted"
-            ? { state: "restricted" }
-            : { state: "missing" },
+    title: titleResult(row),
     typeLabel: type.label,
     typePluralLabel: type.pluralLabel,
     icon: type.icon,

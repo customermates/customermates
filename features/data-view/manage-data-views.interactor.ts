@@ -53,7 +53,7 @@ import type { Resource } from "@/generated/prisma";
 import { Action } from "@/generated/prisma";
 import { DATA_VIEW_SURFACES, type SurfaceDescriptor } from "./data-view-surfaces";
 import { ManageDataViewsResultSchema, ManageDataViewsSchema } from "./manage-data-views.schema";
-import { isRecordSortField } from "@/features/records/record-query-validation";
+import { isRecordSortField } from "@/features/records/record-columns";
 
 type DataViewConfigurationSources = Record<
   Exclude<

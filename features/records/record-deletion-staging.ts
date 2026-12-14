@@ -2,7 +2,7 @@ import { unwindFailure } from "@/core/validation/failure-unwind";
 import { z } from "zod";
 
 import type { RecordRepo } from "./record.repo";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess } from "./record-access";
 import type { RecordModel } from "./record-model.schema";
 import type { RecordMutation } from "./record-query.schema";
 import type { RecordJournal } from "./record-journal";
@@ -31,7 +31,6 @@ const PlannedRecordSchema = z.object({
 const LinkSchema = z.object({ relationId: z.uuid(), source: RecordRefSchema, target: RecordRefSchema });
 type DeletionCursor = z.infer<typeof DeletionCursorSchema>;
 type Cursor = DeletionCursor | { phase: "calculations"; index: number };
-type Policy = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
 
 export class RecordDeletionStaging {
   constructor(
@@ -51,7 +50,7 @@ export class RecordDeletionStaging {
     cursor: DeletionCursor,
     mutation: Extract<RecordMutation, { action: "delete" | "deleteMany" }>,
     model: RecordModel,
-    policy: Policy,
+    policy: RecordAccess,
   ): Promise<{ cursor: Cursor; processed: number; affectedTypeIds?: string[] }> {
     if (cursor.phase === "deletePlan") {
       let ref = cursor.ref;

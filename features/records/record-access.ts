@@ -48,6 +48,8 @@ export class RecordAccessPolicy extends UserAccessor {
   }
 }
 
+export type RecordAccess = ReturnType<typeof recordAccessForActor>;
+
 export function recordAccessForActor({
   actor,
   grants,

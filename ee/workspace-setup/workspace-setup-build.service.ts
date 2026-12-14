@@ -1,4 +1,4 @@
-import type { ApplyRecordConfigurationInteractor } from "@/features/records/configure-records.interactor";
+import type { ApplyRecordConfigurationInteractor } from "@/features/records/apply-record-configuration.interactor";
 import type { PreviewRecordConfigurationInteractor } from "@/features/records/preview-record-configuration.interactor";
 import type { RecordModel, RecordRef } from "@/features/records/record-model.schema";
 import type { RecordRepo } from "@/features/records/record.repo";

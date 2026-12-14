@@ -38,6 +38,7 @@ import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { RecordSearchHit } from "@/features/records/record-search.schema";
 import type { RecordWidgetPreview } from "@/features/widget/record-widget-reader";
 import { RecordMeasureSchema } from "@/features/records/record-measure.schema";
+import { isReadableRecordType } from "@/features/records/readable-record-type";
 import type {
   RecordActivityWidgetForm,
   RecordCalendarWidgetForm,
@@ -421,11 +422,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
 
   get availableKinds() {
     const kinds: WidgetKind[] = [];
-    if (
-      this.recordTypes?.types.some((type) =>
-        type.permittedActions.some((action) => action === "readAll" || action === "readOwn"),
-      )
-    )
+    if (this.recordTypes?.types.some(isReadableRecordType))
       kinds.push(WidgetKind.chart, WidgetKind.calendar, WidgetKind.map);
     if (
       this.recordTypes &&
@@ -679,10 +676,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
 
   private readableTypeIds = () =>
     (this.recordTypes?.types ?? [])
-      .filter(
-        (type) =>
-          !type.embedded && type.permittedActions.some((action) => action === "readAll" || action === "readOwn"),
-      )
+      .filter((type) => !type.embedded && isReadableRecordType(type))
       .map((type) => type.id);
 
   private resetSourceFields = (typeId: string) => {
@@ -769,9 +763,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
         activityQuery: { scope: { typeIds: [], records: [] }, kinds: [...ACTIVITY_KINDS], filters: [] },
       };
     }
-    const type = this.recordTypes?.types.find((type) =>
-      type.permittedActions.some((action) => action === "readAll" || action === "readOwn"),
-    );
+    const type = this.recordTypes?.types.find(isReadableRecordType);
     if (kind === WidgetKind.calendar || kind === WidgetKind.map) {
       const typeId = this.readableTypeIds()[0] ?? type?.id ?? "";
       this.automaticSourceTypeId = typeId;

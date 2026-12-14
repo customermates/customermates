@@ -1,7 +1,7 @@
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess } from "./record-access";
 import type { RecordRepo, RecordTrashItem } from "./record.repo";
 import type { RecordModel, RecordRef } from "./record-model.schema";
 import type { RecordJournal } from "./record-journal";
@@ -14,7 +14,6 @@ import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
 import { recordReferenceKey } from "./record-reference-key";
 import { parentRelationIds, purgeRecordTrashItems, subLists } from "./record-trash-purge";
 
-type Policy = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
 type TrashedLink = Awaited<ReturnType<RecordRepo["getTrashedLinksCompanyWide"]>>[number];
 
 type RecordRestoreBlocker = {
@@ -44,7 +43,7 @@ export class RecordTrashService {
     private creations: RecordCreationGate = { admitRecords: () => Promise.resolve(null) },
   ) {}
 
-  async accessible(item: RecordTrashItem, model: RecordModel, policy: Policy): Promise<RecordRestoreBlocker | null> {
+  async accessible(item: RecordTrashItem, model: RecordModel, policy: RecordAccess): Promise<RecordRestoreBlocker | null> {
     const type = model.types.find((candidate) => candidate.id === item.typeId);
     if (!type || type.archived) return { itemId: item.id, reason: "listDeleted", typeId: item.typeId };
     const ref = { typeId: item.typeId, recordId: item.targetId };
@@ -103,7 +102,7 @@ export class RecordTrashService {
   async restore(
     items: RecordTrashItem[],
     model: RecordModel,
-    policy: Policy,
+    policy: RecordAccess,
     journal: RecordJournal,
     limit = SYNCHRONOUS_RECORD_LIMIT,
   ): Promise<RecordRestoreResult> {

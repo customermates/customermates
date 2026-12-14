@@ -36,6 +36,13 @@ export type RecordColumn<F extends RecordFieldView = RecordField> =
       sortable: boolean;
     };
 
+export function isRecordSortField(field: Pick<RecordField, "multiple" | "valueType">): boolean {
+  return (
+    !["richText", "dateRange", "dateTimeRange", "channels", "file"].includes(field.valueType) &&
+    !(field.valueType === "select" && field.multiple)
+  );
+}
+
 export function defaultHiddenColumns(
   typeId: string,
   fields: Pick<RecordFieldView, "id" | "typeId" | "archived" | "valueType">[],
@@ -65,9 +72,7 @@ export function recordColumns<F extends RecordFieldView = RecordField>(
       kind: "field",
       id: field.id,
       label: field.label,
-      sortable:
-        !["richText", "dateRange", "dateTimeRange", "channels", "file"].includes(field.valueType) &&
-        !(field.valueType === "select" && field.multiple),
+      sortable: isRecordSortField(field),
       field,
     }));
   for (const relation of model.relationships) {

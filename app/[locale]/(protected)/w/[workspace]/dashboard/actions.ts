@@ -30,6 +30,7 @@ import {
   getGetRecordWidgetInteractor,
 } from "@/core/di";
 import { serializeResult, serializeTypedData, serializeTypedResult } from "@/core/utils/action-result";
+import { isReadableRecordType } from "@/features/records/readable-record-type";
 
 export async function deleteWidgetAction(data: DeleteWidgetData) {
   return serializeResult(getDeleteWidgetInteractor().invoke(data));
@@ -68,9 +69,7 @@ export async function discoverWidgetRecordTypesAction(params: { searchTerm?: str
       pageSize: 100,
     }),
     (data) => ({
-      items: data.types.filter((type) =>
-        type.permittedActions.some((action) => action === "readOwn" || action === "readAll"),
-      ),
+      items: data.types.filter(isReadableRecordType),
       total: data.total,
     }),
   );

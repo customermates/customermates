@@ -24,7 +24,7 @@ import {
   DiscoverRecordTypesSchema,
   DiscoveredRecordTypesSchema,
 } from "@/features/records/discover-record-types.interactor";
-import { GetModelSchema } from "@/features/records/configure-records.interactor";
+import { GetModelSchema } from "@/features/records/get-record-model.interactor";
 import { ConfigureRecordsProviderSchema } from "@/features/records/configure-records-provider.interactor";
 import { ConfigurationPreviewSchema } from "@/features/records/configuration.schema";
 import {
@@ -91,7 +91,7 @@ const McpMutateRecordSchema = MutateRecordSchema.superRefine((input, ctx) => {
   }
 });
 
-export const resolveRecordIdentifiersV2Tool = {
+export const resolveRecordIdentifiersTool = {
   name: "resolve_record_identifiers",
   title: "Find records by channel identifiers",
   description:
@@ -103,7 +103,7 @@ export const resolveRecordIdentifiersV2Tool = {
     runInteractor(getResolveRecordIdentitiesInteractor().invoke(input), toonResult),
 };
 
-export const manageRecordDetailLayoutV2Tool = {
+export const manageRecordDetailLayoutTool = {
   name: "manage_record_detail_layout",
   title: "Manage personal record details",
   description:
@@ -133,7 +133,7 @@ function saveRecordDetailLayout(input: z.infer<typeof ManageRecordDetailLayoutSc
   return runInteractor(getSaveRecordDetailLayoutInteractor().invoke(parsed.data), toonResult);
 }
 
-export const discoverRecordTypesV2Tool = {
+export const discoverRecordTypesTool = {
   name: "discover_record_types",
   title: "Discover record types",
   description:
@@ -144,7 +144,7 @@ export const discoverRecordTypesV2Tool = {
   execute: (input: z.infer<typeof DiscoverRecordTypesSchema>) =>
     runInteractor(getDiscoverRecordTypesInteractor().invoke(input), toonResult),
 };
-export const getRecordModelV2Tool = {
+export const getRecordModelTool = {
   name: "get_record_model",
   title: "Read record configuration",
   description:
@@ -155,7 +155,7 @@ export const getRecordModelV2Tool = {
   execute: (input: z.infer<typeof GetModelSchema>) =>
     runInteractor(getGetRecordModelInteractor().invoke(input), toonResult),
 };
-export const configureRecordModelV2Tool = {
+export const configureRecordModelTool = {
   name: "configure_record_model",
   title: "Configure record types and calculations",
   description:
@@ -173,7 +173,7 @@ export const configureRecordModelV2Tool = {
       toonResult({ action: input.action, result }),
     ),
 };
-export const queryRecordsV2Tool = {
+export const queryRecordsTool = {
   name: "query_crm_records",
   title: "Query records",
   description:
@@ -200,7 +200,7 @@ export const queryRecordsV2Tool = {
     };
   },
 };
-export const readRecordV2Tool = {
+export const readRecordTool = {
   name: "read_crm_record",
   title: "Read a record",
   description:
@@ -211,7 +211,7 @@ export const readRecordV2Tool = {
   execute: (input: z.infer<typeof RecordReadSchema>) =>
     runInteractor(getGetRecordInteractor().invoke(input), recordToonResult),
 };
-export const mutateRecordV2Tool = {
+export const mutateRecordTool = {
   name: "mutate_crm_record",
   title: "Change a record or relationship",
   description:
@@ -245,7 +245,7 @@ export const mutateRecordV2Tool = {
     };
   },
 };
-export const previewRecordDeletionV2Tool = {
+export const previewRecordDeletionTool = {
   name: "preview_crm_deletion",
   title: "Preview deletion",
   description:
@@ -259,7 +259,7 @@ export const previewRecordDeletionV2Tool = {
     return runInteractor(getPreviewRecordDeletionInteractor().invoke(parsed.data), toonResult);
   },
 };
-export const queryRecordMeasureV2Tool = {
+export const queryRecordMeasureTool = {
   name: "query_crm_measure",
   title: "Calculate a report measure",
   description:
@@ -270,7 +270,7 @@ export const queryRecordMeasureV2Tool = {
   execute: (input: z.infer<typeof RecordMeasureSchema>) =>
     runInteractor(getQueryRecordMeasureInteractor().invoke(input), toonResult),
 };
-export const readRecordOperationV2Tool = {
+export const readRecordOperationTool = {
   name: "read_crm_operation",
   title: "Read operation progress",
   description:
@@ -281,7 +281,7 @@ export const readRecordOperationV2Tool = {
   execute: (input: z.infer<typeof RecordOperationInputSchema>) =>
     runInteractor(getGetRecordOperationInteractor().invoke(input), toonResult),
 };
-export const cancelRecordOperationV2Tool = {
+export const cancelRecordOperationTool = {
   name: "cancel_crm_operation",
   title: "Cancel a pending operation",
   description:
@@ -292,7 +292,7 @@ export const cancelRecordOperationV2Tool = {
   execute: (input: z.infer<typeof RecordOperationInputSchema>) =>
     runInteractor(getCancelRecordOperationInteractor().invoke(input), toonResult),
 };
-export const resumeRecordOperationV2Tool = {
+export const resumeRecordOperationTool = {
   name: "resume_crm_operation",
   title: "Resume an interrupted operation",
   description:
@@ -304,7 +304,7 @@ export const resumeRecordOperationV2Tool = {
     runInteractor(getResumeRecordOperationInteractor().invoke(input), toonResult),
 };
 
-export const searchRecordsV2Tool = {
+export const searchRecordsTool = {
   name: "search_crm_records",
   title: "Search accessible records",
   description:

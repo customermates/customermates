@@ -3,6 +3,7 @@ import { z } from "zod";
 import { recordChannelsEnabled, recordChannelsField } from "./record-channels";
 import { Prisma } from "@/generated/prisma";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { likePattern } from "@/core/utils/like-pattern";
 
 import type { CalculationExpression, RecordField, RecordModel, RecordScalar } from "./record-model.schema";
 import type { RecordAccessMap, RecordQuery, RecordReadScope } from "./record-query.schema";
@@ -251,7 +252,7 @@ export function compileRecordQuery(
     const searchable = [...fields.values()].filter(
       (field) => ["text", "url", "address"].includes(field.valueType) && inSearch(field),
     );
-    const search = `%${query.search.replace(/[\\%_]/g, "\\$&")}%`;
+    const search = likePattern(query.search, "contains");
     const matches: Prisma.Sql[] = [];
     const searchRecord = Prisma.sql`search_record`;
     const searchRecordSource = Prisma.sql`JOIN LATERAL (
@@ -355,7 +356,7 @@ export function compileRecordQuery(
       if (filter.operator === "empty") conditions.push(Prisma.sql`NOT ${linked(Prisma.empty)}`);
       else if (filter.operator === "notEmpty") conditions.push(linked(Prisma.empty));
       else if ((filter.operator === "contains" || filter.operator === "startsWith") && filter.value?.kind === "text") {
-        const pattern = `${filter.operator === "contains" ? "%" : ""}${filter.value.value.replace(/[\\%_]/g, "\\$&")}%`;
+        const pattern = likePattern(filter.value.value, filter.operator);
         conditions.push(linked(Prisma.sql`AND identity.value ILIKE ${pattern}`));
       } else throw new Error("Contact details query must be validated before compilation");
       continue;
@@ -419,7 +420,7 @@ export function compileRecordQuery(
         continue;
       }
       if (filter.operator === "contains" || filter.operator === "startsWith") {
-        const pattern = `${filter.operator === "contains" ? "%" : ""}${operand.replace(/[\\%_]/g, "\\$&")}%`;
+        const pattern = likePattern(operand, filter.operator);
         conditions.push(
           Prisma.sql`EXISTS (SELECT 1 FROM "RecordValue" value CROSS JOIN LATERAL unnest(value."textListValue") element(text) WHERE value."companyId" = ${companyId} AND value."typeId" = ${query.typeId} AND value."recordId" = ${record}.id AND value."fieldId" = ${field.id} AND value.state = 'value' AND element.text ILIKE ${pattern})`,
         );
@@ -429,7 +430,7 @@ export function compileRecordQuery(
     if (field.valueType === "richText") {
       if (filter.operator !== "contains" || filter.value.kind !== "text")
         throw new Error("Formatted text query must be validated before compilation");
-      const pattern = `%${filter.value.value.replace(/[\\%_]/g, "\\$&")}%`;
+      const pattern = likePattern(filter.value.value, "contains");
       conditions.push(
         Prisma.sql`EXISTS (SELECT 1 FROM "RecordValue" value CROSS JOIN LATERAL ${RICH_TEXT_NODES} WHERE value."companyId" = ${companyId} AND value."typeId" = ${query.typeId} AND value."recordId" = ${record}.id AND value."fieldId" = ${field.id} AND value.state = 'value' AND node.text #>> '{}' ILIKE ${pattern})`,
       );
@@ -437,7 +438,7 @@ export function compileRecordQuery(
     }
     if (filter.operator === "contains" || filter.operator === "startsWith") {
       if (filter.value.kind !== "text") throw new Error("Text query must be validated before compilation");
-      const pattern = `${filter.operator === "contains" ? "%" : ""}${filter.value.value.replace(/[\\%_]/g, "\\$&")}%`;
+      const pattern = likePattern(filter.value.value, filter.operator);
       conditions.push(Prisma.sql`${expression} ILIKE ${pattern}`);
       continue;
     }

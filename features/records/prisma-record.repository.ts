@@ -73,10 +73,10 @@ import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { tenantStorage } from "@/core/decorators/tenant-context";
 import { wakeEventOutbox } from "@/features/event/event-outbox.repo";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
-import { CalculatedValueSchema, RecordModelSchema } from "./record-model.schema";
+import { RecordModelSchema } from "./record-model.schema";
 import { compileRecordQuery, fieldReadPredicate, recordReadPredicate } from "./record-query";
 import { compileRecordMeasure, compileRecordMeasureWithTotal } from "./record-measure";
-import { encodeRecordValue, recordJson } from "./record-storage";
+import { encodeRecordValue, recordJson, titleResult } from "./record-storage";
 import { canonicalRecordJson } from "./record-json";
 import type { RecordIdentity, RecordIdentityInput } from "./record-identity.schema";
 import { RecordIdentitySchema } from "./record-identity.schema";
@@ -1316,7 +1316,7 @@ export class PrismaRecordRepo
   ): Promise<Map<string, Set<string>>> {
     const result = new Map(refs.map((ref) => [ref.recordId, new Set<string>()]));
     if (!refs.length) return result;
-    const typeId = refs[0].typeId;
+    const typeId = recordInvariant(refs.every((ref) => ref.typeId === refs[0].typeId) ? refs[0].typeId : null);
     const fields = model.fields.filter(
       (field) => field.typeId === typeId && !field.archived && (fieldIds === undefined || fieldIds.includes(field.id)),
     );
@@ -1380,20 +1380,9 @@ export class PrismaRecordRepo
           .get(row.ownerId)
           ?.find((summary) => summary.relationId === row.relationId && summary.direction === row.direction),
       );
-      const title: CalculatedValue =
-        row.state === "value" && row.title !== null
-          ? { state: "value", value: { kind: "text", value: row.title } }
-          : row.state === "restricted"
-            ? { state: "restricted" }
-            : row.state === "error"
-              ? CalculatedValueSchema.parse({
-                  state: "error",
-                  code: row.errorCode,
-                })
-              : { state: "missing" };
       summary.records.push({
         ref: { typeId: row.typeId, recordId: row.recordId },
-        title,
+        title: titleResult(row),
         ...(row.pictureUrl ? { pictureUrl: row.pictureUrl } : {}),
       });
       summary.readableCount = row.readableCount;
@@ -1425,20 +1414,9 @@ export class PrismaRecordRepo
     const rows = await this.prisma.$queryRaw<RecordPathRow[]>(sql);
     for (const row of rows) {
       const summary = recordInvariant(summaries.get(row.ownerId)?.find((summary) => summary.pathId === row.pathId));
-      const title: CalculatedValue =
-        row.state === "value" && row.title !== null
-          ? { state: "value", value: { kind: "text", value: row.title } }
-          : row.state === "restricted"
-            ? { state: "restricted" }
-            : row.state === "error"
-              ? CalculatedValueSchema.parse({
-                  state: "error",
-                  code: row.errorCode,
-                })
-              : { state: "missing" };
       summary.records.push({
         ref: { typeId: row.typeId, recordId: row.recordId },
-        title,
+        title: titleResult(row),
         ...(row.pictureUrl ? { pictureUrl: row.pictureUrl } : {}),
       });
       summary.readableCount = row.readableCount;

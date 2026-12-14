@@ -42,7 +42,7 @@ const { RecordTrashService } = await import("../record-trash.service");
 const { GetRecordModelInteractor } = await import("../get-record-model.interactor");
 const { DiscoverRecordTypesInteractor } = await import("../discover-record-types.interactor");
 const { PreviewRecordConfigurationInteractor } = await import("../preview-record-configuration.interactor");
-const { ApplyRecordConfigurationInteractor } = await import("../configure-records.interactor");
+const { ApplyRecordConfigurationInteractor } = await import("../apply-record-configuration.interactor");
 const { createCrmPreset, presetId } = await import("../crm-preset");
 const { createTestRecordRepo } = await import("@/tests/helpers/record-repository");
 

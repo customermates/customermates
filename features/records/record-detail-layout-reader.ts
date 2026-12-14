@@ -9,12 +9,12 @@ import { recordColumns } from "./record-columns";
 import { storedRecordDetailLayout } from "./record-detail-layout";
 import { recordDetailKey } from "./record-detail-layout.schema";
 import { resolveRecordPath } from "./record-relationship-path";
-import type { Policy } from "./record-detail-layout.interactor";
+import type { RecordAccess } from "./record-access";
 
 export class RecordDetailLayoutReader {
   constructor(private personalization: GetP13nRepo) {}
 
-  async read(typeId: string, model: RecordModel, policy: Policy): Validated<RecordDetailLayoutResult> {
+  async read(typeId: string, model: RecordModel, policy: RecordAccess): Validated<RecordDetailLayoutResult> {
     const type = model.types.find((type) => type.id === typeId && !type.archived);
     if (!type || !policy.actor || !policy.canReadType(typeId)) return failNotFound(CustomErrorCode.recordTypeNotFound);
     const relationships = model.relationships.filter(

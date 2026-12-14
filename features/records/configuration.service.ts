@@ -4,7 +4,7 @@ import type { RecordRevisionChange } from "./record-revision.schema";
 import type { ConfigurationChange, ConfigurationPreview } from "./configuration.schema";
 import type { RecordModel } from "./record-model.schema";
 import type { ConfigurationConsumerCleanup, RecordDefinitionDeletion, RecordRepo } from "./record.repo";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess } from "./record-access";
 import type { DroppedViewReferences } from "@/features/trash/trash.schema";
 
 import {
@@ -55,7 +55,7 @@ export type PreparedConfiguration = {
 
 export function canConfigureRecords(
   input: ConfigurationChange,
-  policy: Awaited<ReturnType<RecordAccessPolicy["load"]>>,
+  policy: RecordAccess,
 ): boolean {
   return Boolean(
     policy.actor &&
@@ -73,7 +73,7 @@ export class RecordConfigurationService extends UserAccessor {
   async prepare(
     input: ConfigurationChange,
     current: RecordModel,
-    policy: Awaited<ReturnType<RecordAccessPolicy["load"]>>,
+    policy: RecordAccess,
     stagedModel?: RecordModel,
   ): Promise<PreparedConfiguration> {
     if (!canConfigureRecords(input, policy)) throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");

@@ -1,5 +1,5 @@
 import type { RecordRepo } from "./record.repo";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess } from "./record-access";
 import type { RecordModel, RecordRef } from "./record-model.schema";
 import type { RecordEventPayload, RecordHistoryValue } from "./record-event.schema";
 import type { RecordHistoryChangesSchema } from "./record-event.schema";
@@ -8,15 +8,13 @@ import type { z } from "zod";
 import { calculationDependencyHash } from "./calculation-dependency-hash";
 import { recordReferenceKey } from "./record-reference-key";
 
-type Policy = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
-
 export class RecordHistoryReader {
   constructor(private records: RecordRepo) {}
 
   async redact(
     payload: RecordEventPayload,
     model: RecordModel,
-    policy: Policy,
+    policy: RecordAccess,
     mode: "history" | "delivery" = "history",
     trashed: RecordRef[] = [],
   ): Promise<RecordHistoryChanges> {

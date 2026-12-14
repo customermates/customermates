@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 
 import { generateOpenApiSpec } from "@/core/openapi/openapi-spec";
-import { GetModelSchema } from "@/features/records/configure-records.interactor";
+import { GetModelSchema } from "@/features/records/get-record-model.interactor";
 import { ConfigurationContractSchema } from "@/features/records/configuration.schema";
 import { MutateRecordSchema, RecordQuerySchema } from "@/features/records/record-query.schema";
 import { recordApiExamples, recordApiPaths } from "@/features/records/records.openapi";

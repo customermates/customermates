@@ -2,7 +2,12 @@ import { z } from "zod";
 
 import type { CalculationExpression } from "./record-model.schema";
 
-import { RecordScalarSchema } from "./record-model.schema";
+import {
+  CALCULATION_MAX_ARGUMENTS,
+  CALCULATION_OPERATORS,
+  CALCULATION_REDUCERS,
+  RecordScalarSchema,
+} from "./record-model.schema";
 import { ConfigurationReferenceSchema, configurationSchemaWithExpression } from "./configuration.schema";
 
 const NodeIdSchema = z.string().regex(/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/);
@@ -41,33 +46,15 @@ const CalculationProgramSchema = z
               relationId: ConfigurationReferenceSchema,
               direction: z.enum(["incoming", "outgoing"]),
               expressionNode: NodeIdSchema,
-              reducer: z.enum(["one", "sum", "count", "average", "min", "max"]),
+              reducer: z.enum(CALCULATION_REDUCERS),
             })
             .strict(),
           z
             .object({
               id: NodeIdSchema,
               kind: z.literal("operation"),
-              operator: z.enum([
-                "add",
-                "subtract",
-                "multiply",
-                "divide",
-                "equal",
-                "lessThan",
-                "greaterThan",
-                "and",
-                "or",
-                "not",
-                "if",
-                "coalesce",
-                "concat",
-                "lower",
-                "upper",
-                "trim",
-                "daysBetween",
-              ]),
-              argumentNodes: z.array(NodeIdSchema).min(1).max(32),
+              operator: z.enum(CALCULATION_OPERATORS),
+              argumentNodes: z.array(NodeIdSchema).min(1).max(CALCULATION_MAX_ARGUMENTS),
             })
             .strict(),
         ]),

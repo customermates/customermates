@@ -8,6 +8,7 @@ import { RecordQuerySchema } from "./record-query.schema";
 import { recordFilterOperators } from "./record-filter";
 import { isTemporalRecordType, temporalFilterIsValid } from "./record-temporal-filter";
 import { resolveRecordGrouping } from "./record-grouping";
+import { isRecordSortField } from "./record-columns";
 import { resolveRecordPath } from "./record-relationship-path";
 import { recordMeasureIssue } from "./record-measure-validation";
 
@@ -176,11 +177,4 @@ export function keepValidQueryParts<T extends Partial<QueryParts> & { typeId: st
     relationships: keeps("relationships") ?? [],
     ...(query.relatedFilters ? { relatedFilters: keeps("relatedFilters") } : {}),
   };
-}
-
-export function isRecordSortField(field: Pick<RecordField, "multiple" | "valueType">): boolean {
-  return (
-    !["richText", "dateRange", "dateTimeRange", "channels", "file"].includes(field.valueType) &&
-    !(field.valueType === "select" && field.multiple)
-  );
 }

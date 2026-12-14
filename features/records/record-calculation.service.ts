@@ -394,44 +394,9 @@ export class RecordCalculationService {
   ): Promise<StorePlan | null> {
     const definition = model.fields.find((field) => field.id === fieldId && field.typeId === ref.typeId);
     if (!definition || definition.behavior.kind === "input" || definition.archived) return null;
-    const rows = new Map<string, Promise<StoredRow>>();
-    const read = (source: RecordRef) => {
-      const key = recordReferenceKey(source);
-      if (!rows.has(key)) rows.set(key, records.getRecordCompanyWide(source));
-      return recordInvariant(rows.get(key));
-    };
-    const owner = await read(ref);
+    const { context, row } = this.context(records, model, limit);
+    const owner = await row(ref);
     if (!owner) return null;
-    const context: CalculationContext = {
-      field: async (source, sourceFieldId) => {
-        const field = model.fields.find(
-          (candidate) => candidate.id === sourceFieldId && candidate.typeId === source.typeId,
-        );
-        if (!field) return { state: "error", code: "dependency_error" };
-        const row = await read(source);
-        return decodeRecordValue(
-          row?.values.find((value) => value.fieldId === sourceFieldId),
-          field,
-        );
-      },
-      related: async (source, relationId, direction) => {
-        const refs = await records.linkedRecordsCompanyWide(source, relationId, direction, limit + 1);
-        if (refs.length > limit) throw unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict");
-        return refs;
-      },
-      optionAttribute: async (source, sourceFieldId, attribute) => {
-        const value = await context.field(source, sourceFieldId);
-        if (value.state !== "value") return value;
-        if (value.value.kind !== "select") return { state: "error", code: "type_mismatch" };
-        const selected = value.value.value;
-        return valueResult(
-          model.fields
-            .find((field) => field.id === sourceFieldId)
-            ?.options.find((option) => option.id === selected)
-            ?.attributes.find((item) => item.key === attribute)?.value ?? null,
-        );
-      },
-    };
     const result = storedResult(definition, await evaluateCalculation(definition.behavior.expression, ref, context));
     const previous = await context.field(ref, fieldId);
     return this.plan(

@@ -18,8 +18,6 @@ import {
 } from "./record-detail-layout.schema";
 import { recordRequestHash } from "./record-request-hash";
 
-export type Policy = Awaited<ReturnType<RecordAccessPolicy["load"]>>;
-
 @TenantInteractor()
 export class SaveRecordDetailLayoutInteractor extends AuthenticatedInteractor<
   SaveRecordDetailLayoutInput,

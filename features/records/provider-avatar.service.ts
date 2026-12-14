@@ -14,13 +14,13 @@ import { RecordJournal } from "./record-journal";
 import type { RecordCalculationService } from "./record-calculation.service";
 import { calculationSources, isCalculationBudgetExceeded } from "./record-calculation.service";
 import { recordReferenceKey } from "./record-reference-key";
-import { createRecordStagingRepo } from "./record-staging.repository";
+import { createRecordStagingRepo } from "./record-staging";
 import { decodeRecordValue } from "./record-storage";
 import { validateRecordModel } from "./record-model-validation";
 import { recordChannelsTypeIds, recordProviderAvatarEnabled } from "./record-channels";
-import { MESSAGING_SYSTEM_ACTOR } from "./record-system-actor";
+import { PROVIDER_AVATAR_ACTOR } from "./record-system-actor";
 
-const ACTOR = MESSAGING_SYSTEM_ACTOR;
+const ACTOR = PROVIDER_AVATAR_ACTOR;
 const KIND = "provider-avatar";
 const LIMIT = 1000000;
 const BATCH = 50;
