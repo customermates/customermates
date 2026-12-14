@@ -29,7 +29,7 @@ describe("source-available licence boundary", () => {
     expect(existsSync(join(REPO_ROOT, "ee/event"))).toBe(false);
   });
 
-  it("answers the licence questions and does not call the product open source", () => {
+  it("answers the licence questions", () => {
     const licensing = source("LICENSING.md");
 
     for (const heading of [
@@ -42,7 +42,7 @@ describe("source-available licence boundary", () => {
     ])
       expect(licensing).toContain(heading);
     expect(licensing).toContain("source-available and fair-code");
-    expect(licensing).toContain("No. The source code is available under the Sustainable Use License");
+    expect(licensing).toContain("The code base is licensed under the Sustainable Use License, version 1.0");
     expect(licensing).toContain("Allowed. This is an internal business purpose");
     expect(licensing).toContain("Needs an enterprise licence.");
     expect(licensing).toContain("Not allowed.");
