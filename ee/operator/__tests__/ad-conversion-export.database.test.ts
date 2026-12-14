@@ -5,6 +5,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 vi.mock("@/core/decorators/operator-interactor.decorator", () => ({ OperatorInteractor: () => undefined }));
 vi.mock("@/core/decorators/validate-output.decorator", () => ({ ValidateOutput: () => undefined }));
 
+import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { prisma } from "@/prisma/db";
@@ -60,7 +61,7 @@ async function seedAttributedConversion(args: {
         clickedAt: args.clickedAt,
         capturedAt: args.clickedAt,
         consentedAt: args.clickedAt,
-        consentNoticeVersion: "2026-11-09",
+        consentNoticeVersion: AD_ATTRIBUTION_NOTICE_VERSION,
         expiresAt: new Date(args.clickedAt.getTime() + 89 * 24 * 60 * 60 * 1000),
       },
     });

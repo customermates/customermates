@@ -26,6 +26,7 @@ const harness = vi.hoisted(() => ({
   webhookDeliveryInit: vi.fn(),
   webhookDeliveryOpen: vi.fn(),
   webhookOpen: vi.fn(),
+  webhookAdd: vi.fn(),
 }));
 
 vi.mock("next-intl", () => ({
@@ -228,7 +229,7 @@ function setRoot(key: string, value: Store, extras: Record<string, unknown> = {}
       openForRule: harness.builderRule,
       close: vi.fn(),
     },
-    webhookModalStore: { allows: () => false, openWith: harness.webhookOpen },
+    webhookModalStore: { allows: () => false, openWith: harness.webhookOpen, add: harness.webhookAdd },
     [key]: value,
     ...extras,
   };
@@ -281,19 +282,7 @@ const fixtures: Fixture[] = [
       setRoot("webhooksStore", value);
       return renderToStaticMarkup(createElement(WebhooksPageView, { initialWebhooks: initial as never }));
     },
-    verifyAdd: () =>
-      expect(harness.webhookOpen).toHaveBeenCalledWith({
-        id: undefined,
-        recordTrigger: null,
-        recordOwnerUserId: undefined,
-        url: "",
-        description: undefined,
-        events: [],
-        secret: undefined,
-        headers: "",
-        bodyTemplate: undefined,
-        enabled: true,
-      }),
+    verifyAdd: () => expect(harness.webhookAdd).toHaveBeenCalledOnce(),
     verifyRow: (props) => {
       const item = {
         id: "row",

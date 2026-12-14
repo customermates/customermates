@@ -42,6 +42,8 @@ describe("cloud-only pages on a self-hosted instance", () => {
   it("send Routines to Automations, the page that replaced it and explains itself on self-hosted", async () => {
     const { default: Page } = (await import("../routines/page")) as { default: (props?: unknown) => Promise<unknown> };
 
-    await expect(Page({ searchParams })).rejects.toThrow("NEXT_REDIRECT /de/w/acme/automations?kind=routine");
+    await expect(Page({ searchParams })).rejects.toThrow(
+      "NEXT_REDIRECT /de/w/acme/automations?filters=automationKind%3Ain%3Aroutine",
+    );
   }, 60_000);
 });

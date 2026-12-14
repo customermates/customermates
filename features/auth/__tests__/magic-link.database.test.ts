@@ -189,11 +189,15 @@ describeDatabase("magic link sign-in against the database", { timeout: 120_000 }
       body: JSON.stringify({ email, name: email, password: ATTACKER_PASSWORD }),
     });
     expect(signedUp.status).toBe(200);
-    const attackerCookie = sessionCookie(signedUp);
     const user = await prisma.authUser.findFirst({ where: { email } });
     const userId = user?.id ?? "";
     expect(user?.emailVerified).toBe(false);
-    expect(await sessionUser(attackerCookie)).toBe(userId);
+    expect(await prisma.authSession.count({ where: { userId } })).toBe(0);
+    const earlySignIn = await http("/api/auth/sign-in/email", {
+      method: "POST",
+      body: JSON.stringify({ email, password: ATTACKER_PASSWORD }),
+    });
+    expect(earlySignIn.status).toBe(401);
     const createdAt = new Date();
     await prisma.apikey.create({
       data: { id: randomUUID(), key: `key-${userId}`, referenceId: userId, createdAt, updatedAt: createdAt },
@@ -205,7 +209,6 @@ describeDatabase("magic link sign-in against the database", { timeout: 120_000 }
 
     expect(opened.status).toBe(302);
     expect(await sessionUser(victimCookie)).toBe(userId);
-    expect(await sessionUser(attackerCookie)).toBeNull();
     expect(await prisma.authUser.findUnique({ where: { id: userId } })).toMatchObject({ emailVerified: true });
     expect(await prisma.authAccount.count({ where: { userId, providerId: "credential" } })).toBe(0);
     expect(await prisma.apikey.count({ where: { referenceId: userId } })).toBe(0);

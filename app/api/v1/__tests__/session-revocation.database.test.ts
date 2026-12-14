@@ -23,7 +23,7 @@ vi.mock("next-intl/server", () => ({
   },
 }));
 
-import { POST as listRoutines } from "../routines/list/route";
+import { POST as listWikiPages } from "../wiki/list/route";
 import { POST as createWikiPages } from "../wiki/create/route";
 
 const databaseUrl = getLocalDatabaseTestUrl();
@@ -63,7 +63,7 @@ async function rest(handler: (request: NextRequest) => Promise<Response>, path: 
   return response.status;
 }
 
-const read = (cookie: string) => rest(listRoutines, "routines/list", cookie, {});
+const read = (cookie: string) => rest(listWikiPages, "wiki/list", cookie, { page: 1, pageSize: 25 });
 const write = (cookie: string) =>
   rest(createWikiPages, "wiki/create", cookie, { pages: [{ title: `Replay ${randomUUID()}`, markdown: "Body" }] });
 

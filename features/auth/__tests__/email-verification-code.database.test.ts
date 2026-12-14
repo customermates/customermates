@@ -8,15 +8,27 @@ import {
   EMAIL_CODE_SENDS_PER_HOUR,
   emailCodeSentIdentifier,
 } from "@/features/auth/email-code";
+import { PENDING_SIGNUP_COOKIE_NAME } from "@/features/auth/pending-signup";
 
 const state = vi.hoisted(() => ({
   codes: [] as { to: string; code: string }[],
   requestHeaders: new Headers(),
+  cookies: new Map<string, string>(),
 }));
 
 vi.mock("next/headers", () => ({
   headers: () => Promise.resolve(state.requestHeaders),
-  cookies: () => Promise.resolve({ get: () => undefined, set: () => undefined, delete: () => undefined }),
+  cookies: () =>
+    Promise.resolve({
+      get: (name: string) => (state.cookies.has(name) ? { name, value: state.cookies.get(name) } : undefined),
+      getAll: () => [...state.cookies].map(([name, value]) => ({ name, value })),
+      set: (name: string, value: string) => {
+        state.cookies.set(name, value);
+      },
+      delete: (name: string) => {
+        state.cookies.delete(name);
+      },
+    }),
 }));
 vi.mock("@/core/di", async () => {
   const { AuthService } = await import("../auth.service");
@@ -80,12 +92,6 @@ function sessionCookie(response: Response): string {
   return (response.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
 }
 
-async function sessionUser(cookie: string): Promise<string | null> {
-  const response = await http("/api/auth/get-session", { method: "GET", headers: { cookie } });
-  const body = (await response.json()) as { user?: { id: string } } | null;
-  return body?.user?.id ?? null;
-}
-
 function latestCodeFor(email: string): string {
   const entry = state.codes.filter((sent) => sent.to === email).at(-1);
   if (!entry) throw new Error(`no confirmation code was sent to ${email}`);
@@ -96,12 +102,13 @@ function wrongCodeFor(email: string): string {
   return latestCodeFor(email) === "000000" ? "111111" : "000000";
 }
 
-function inBrowser(cookie?: string) {
-  state.requestHeaders = new Headers(cookie ? { cookie, origin: ORIGIN } : { origin: ORIGIN });
+function inBrowserThatSignedUp(email?: string) {
+  state.cookies = new Map(email ? [[PENDING_SIGNUP_COOKIE_NAME, email]] : []);
+  state.requestHeaders = new Headers({ origin: ORIGIN });
 }
 
-async function enterCode(code: string, cookie?: string) {
-  inBrowser(cookie);
+async function enterCode(code: string, signedUpAs?: string) {
+  inBrowserThatSignedUp(signedUpAs);
   return (await verifyInteractor()).invoke({ code });
 }
 
@@ -114,8 +121,9 @@ async function signUp() {
     body: JSON.stringify({ email, name: email, password: PASSWORD }),
   });
   expect(response.status).toBe(200);
+  expect(sessionCookie(response)).not.toContain("session_token");
   const user = await prisma.authUser.findFirst({ where: { email } });
-  return { email, userId: user?.id ?? "", cookie: sessionCookie(response) };
+  return { email, userId: user?.id ?? "" };
 }
 
 async function emailVerified(userId: string) {
@@ -141,6 +149,7 @@ describeDatabase("email confirmation code against the database", { timeout: 120_
     }
     state.codes = [];
     state.requestHeaders = new Headers();
+    state.cookies = new Map();
   });
 
   it("emails a 6-digit code after a password sign-up and stores only its hash", async () => {
@@ -159,34 +168,50 @@ describeDatabase("email confirmation code against the database", { timeout: 120_
     expect(await emailVerified(account.userId)).toBe(false);
   });
 
-  it("confirms the address in the browser that signed up and keeps its password and session", async () => {
+  it("confirms the address in the browser that signed up, signs it in and keeps its password", async () => {
     const prisma = await db();
     const account = await signUp();
+    expect((await passwordSignIn(account.email)).status).toBe(401);
 
-    await expect(enterCode(latestCodeFor(account.email), account.cookie)).resolves.toEqual({ ok: true });
+    await expect(enterCode(latestCodeFor(account.email), account.email)).resolves.toEqual({ ok: true });
 
     expect(await emailVerified(account.userId)).toBe(true);
-    expect(await sessionUser(account.cookie)).toBe(account.userId);
+    expect(await prisma.authSession.count({ where: { userId: account.userId } })).toBe(1);
+    expect(state.cookies.has(PENDING_SIGNUP_COOKIE_NAME)).toBe(false);
     expect(await prisma.authAccount.count({ where: { userId: account.userId, providerId: "credential" } })).toBe(1);
     expect((await passwordSignIn(account.email)).status).toBe(200);
   });
 
-  it("lets nobody else confirm the account: no session, or another account's session, gets nowhere with the code", async () => {
+  it("lets nobody else confirm the account: no pending sign-up, or another one, gets nowhere with the code", async () => {
     const prisma = await db();
     const owner = await signUp();
     const bystander = await signUp();
     const ownerCode = latestCodeFor(owner.email);
 
     await expect(enterCode(ownerCode)).resolves.toEqual({ ok: false, error: "signedOut" });
-    await expect(enterCode(ownerCode, bystander.cookie)).resolves.toMatchObject({ ok: false });
+    await expect(enterCode(ownerCode, bystander.email)).resolves.toMatchObject({ ok: false });
 
     expect(await emailVerified(owner.userId)).toBe(false);
     expect(await emailVerified(bystander.userId)).toBe(false);
-    expect(await sessionUser(owner.cookie)).toBe(owner.userId);
     expect(await prisma.authAccount.count({ where: { userId: owner.userId, providerId: "credential" } })).toBe(1);
 
-    await expect(enterCode(ownerCode, owner.cookie)).resolves.toEqual({ ok: true });
+    await expect(enterCode(ownerCode, owner.email)).resolves.toEqual({ ok: true });
     expect(await emailVerified(owner.userId)).toBe(true);
+  });
+
+  it("checks no code without a session for an unconfirmed account that is not a fresh sign-up", async () => {
+    const prisma = await db();
+    const account = await signUp();
+    await prisma.authUser.update({
+      where: { id: account.userId },
+      data: { createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000) },
+    });
+
+    await expect(enterCode(latestCodeFor(account.email), account.email)).resolves.toEqual({
+      ok: false,
+      error: "invalid",
+    });
+    expect(await emailVerified(account.userId)).toBe(false);
   });
 
   it(`refuses a wrong code and, after ${EMAIL_CODE_ALLOWED_ATTEMPTS} wrong tries, the right one too`, async () => {
@@ -194,9 +219,9 @@ describeDatabase("email confirmation code against the database", { timeout: 120_
     const wrong = wrongCodeFor(account.email);
 
     for (let attempt = 0; attempt < EMAIL_CODE_ALLOWED_ATTEMPTS; attempt++)
-      await expect(enterCode(wrong, account.cookie)).resolves.toEqual({ ok: false, error: "invalid" });
+      await expect(enterCode(wrong, account.email)).resolves.toEqual({ ok: false, error: "invalid" });
 
-    await expect(enterCode(latestCodeFor(account.email), account.cookie)).resolves.toEqual({
+    await expect(enterCode(latestCodeFor(account.email), account.email)).resolves.toEqual({
       ok: false,
       error: "tooManyAttempts",
     });
@@ -211,7 +236,7 @@ describeDatabase("email confirmation code against the database", { timeout: 120_
       data: { expiresAt: new Date(Date.now() - 1_000) },
     });
 
-    await expect(enterCode(latestCodeFor(account.email), account.cookie)).resolves.toEqual({
+    await expect(enterCode(latestCodeFor(account.email), account.email)).resolves.toEqual({
       ok: false,
       error: "expired",
     });
@@ -226,8 +251,8 @@ describeDatabase("email confirmation code against the database", { timeout: 120_
     const second = latestCodeFor(account.email);
 
     if (first !== second)
-      await expect(enterCode(first, account.cookie)).resolves.toEqual({ ok: false, error: "invalid" });
-    await expect(enterCode(second, account.cookie)).resolves.toEqual({ ok: true });
+      await expect(enterCode(first, account.email)).resolves.toEqual({ ok: false, error: "invalid" });
+    await expect(enterCode(second, account.email)).resolves.toEqual({ ok: true });
   });
 
   it(`sends at most ${EMAIL_CODE_SENDS_PER_HOUR} new codes per address in an hour, keeping the last code valid`, async () => {
@@ -240,13 +265,13 @@ describeDatabase("email confirmation code against the database", { timeout: 120_
 
     await expect(authService.sendVerificationCode(account.email)).resolves.toBe("rateLimited");
     expect(state.codes.filter((sent) => sent.to === account.email)).toHaveLength(EMAIL_CODE_SENDS_PER_HOUR + 1);
-    await expect(enterCode(lastSent, account.cookie)).resolves.toEqual({ ok: true });
+    await expect(enterCode(lastSent, account.email)).resolves.toEqual({ ok: true });
   });
 
   it("closes every raw code endpoint, so codes are only sent and checked through the session-bound server actions", async () => {
     const account = await signUp();
     const code = latestCodeFor(account.email);
-    const headers = { cookie: account.cookie };
+    const headers = {};
     const requests: [string, Record<string, unknown>][] = [
       ["/api/auth/email-otp/verify-email", { email: account.email, otp: code }],
       ["/api/auth/email-otp/check-verification-otp", { email: account.email, otp: code, type: "email-verification" }],
@@ -273,18 +298,12 @@ describeDatabase("email confirmation code against the database", { timeout: 120_
     const token = await createEmailVerificationToken(context.secret, account.email, undefined, 60 * 60);
     const callbackURL = encodeURIComponent("/auth/verify-email?verified=1&intent=signed.intent");
 
-    for (const cookie of [undefined, account.cookie]) {
-      const opened = await http(`/api/auth/verify-email?token=${token}&callbackURL=${callbackURL}`, {
-        method: "GET",
-        headers: cookie ? { cookie } : {},
-      });
+    const opened = await http(`/api/auth/verify-email?token=${token}&callbackURL=${callbackURL}`, { method: "GET" });
 
-      expect(opened.status).toBe(302);
-      expect(opened.headers.get("location")).toBe("/auth/verify-email?link=retired&intent=signed.intent");
-    }
+    expect(opened.status).toBe(302);
+    expect(opened.headers.get("location")).toBe("/auth/verify-email?link=retired&intent=signed.intent");
 
     expect(await emailVerified(account.userId)).toBe(false);
-    expect(await sessionUser(account.cookie)).toBe(account.userId);
     expect(await prisma.authAccount.count({ where: { userId: account.userId, providerId: "credential" } })).toBe(1);
     await expect((await auth()).api.verifyEmail({ query: { token } })).rejects.toMatchObject({
       body: { code: "VERIFICATION_LINK_RETIRED" },

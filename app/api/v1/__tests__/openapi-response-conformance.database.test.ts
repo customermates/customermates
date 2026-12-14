@@ -151,7 +151,8 @@ describeDatabase("public REST responses match public/v1/openapi.json", () => {
       await call("/v1/model/discover", {});
       await call("/v1/model/read", { typeIds: [deal.typeId] });
       await call("/v1/roles/read", {});
-      await call("/v1/routines/list", {});
+      if (app === "cloud") await call("/v1/routines/list", {});
+      else expect((await postAs(w, w.admin, await restRoute("/v1/routines/list"), {})).status).toBe(404);
       await call("/v1/wiki/list", { page: 1, pageSize: 25 });
       await call("/v1/wiki/search", { query: "facts" });
       await call("/v1/wiki/read", { id: page[0].id });
