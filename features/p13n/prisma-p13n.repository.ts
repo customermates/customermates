@@ -5,7 +5,7 @@ import type { ViewMode } from "@/core/base/base-query-builder";
 import type { Grouping } from "@/core/base/grouping/grouping.schema";
 import type { CalendarViewConfig } from "@/core/data-view/calendar-view-config.schema";
 import type { UpsertP13nRepo } from "./upsert-p13n.repo";
-import type { GetP13nRepo } from "./get-p13n.interactor";
+import type { GetP13nRepo } from "./get-p13n.repo";
 import type { RecordPersonalizationRepo } from "./record-personalization.repo";
 import type { SurfaceStateResetRepo } from "./surface-state-reset.repo";
 import type { DataViewState } from "@/core/data-view/data-view-state.schema";
@@ -14,7 +14,7 @@ import type { RecordDetailLayout } from "@/features/records/record-detail-layout
 import { DATA_VIEW_STATE_FIELDS } from "@/core/data-view/data-view-state.schema";
 import { CalendarViewConfigSchema } from "@/core/data-view/calendar-view-config.schema";
 import { readStoredPersonalizationState, writePersonalizationState } from "@/features/data-view/data-view-row-mapping";
-import { Prisma } from "@/generated/prisma";
+import { Prisma, type P13n } from "@/generated/prisma";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { groupingShadowColumnId, readStoredGrouping } from "@/core/base/grouping/stored-grouping";
@@ -87,41 +87,7 @@ export class PrismaP13nRepo
       },
     });
 
-    if (!res) return undefined;
-
-    const {
-      activeViewKey,
-      filters,
-      searchTerm,
-      sortDescriptor,
-      pagination,
-      columnOrder,
-      columnWidths,
-      hiddenColumns,
-      viewMode,
-      grouping,
-      calendar,
-      detailOptions,
-      settings,
-    } = res;
-
-    return {
-      p13nId,
-      activeViewKey: activeViewKey ?? undefined,
-      filters: normalizeStoredFilters(filters),
-      searchTerm: searchTerm ?? undefined,
-      sortDescriptor: (sortDescriptor as SortDescriptor | null) ?? undefined,
-      pagination: normalizeStoredPagination(pagination),
-      columnWidths: (columnWidths as Record<string, number> | null) ?? undefined,
-      columnOrder,
-      hiddenColumns,
-      viewMode: (viewMode as ViewMode | null) ?? undefined,
-      grouping: readStoredGrouping(grouping),
-      calendar: normalizeCalendar(calendar),
-      detailOptions: normalizeDetailOptions(detailOptions),
-      settings: readP13nSettings(p13nId, settings) ?? undefined,
-      ...(Array.isArray(res.viewStateKeys) ? this.explicitViewState(res) : {}),
-    };
+    return res ? this.toEntry(p13nId, res) : undefined;
   }
 
   async clearActiveViewKeyIfMatches({
@@ -213,6 +179,10 @@ export class PrismaP13nRepo
       update: updateData,
     });
 
+    return this.toEntry(p13nId, row);
+  }
+
+  private toEntry(p13nId: string, row: P13n) {
     return {
       p13nId,
       activeViewKey: row.activeViewKey ?? undefined,

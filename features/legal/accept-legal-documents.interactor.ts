@@ -8,12 +8,8 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
 import { DomainEvent } from "@/features/event/domain-events";
-import { hasValidLegalNoticeEffectiveAt } from "./legal-audit.schema";
-import {
-  CONTRACT_LEGAL_DOCUMENTS,
-  currentLegalDocumentVersions,
-  hasCurrentLegalDocumentVersions,
-} from "@/constants/legal-documents";
+import { isCurrentContractAcceptance, isCurrentContractNotice } from "./legal-audit.schema";
+import { currentLegalDocumentVersions } from "@/constants/legal-documents";
 import { env } from "@/env";
 import { failAuthorization, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -41,24 +37,9 @@ export class AcceptLegalDocumentsInteractor extends AuthenticatedInteractor<
       return failAuthorization(CustomErrorCode.permissionDenied);
 
     const records = await this.auditRepo.findLegalEventsUnscoped(this.companyId);
-    const existing = records.find(
-      (record) =>
-        record.event === DomainEvent.LEGAL_DOCUMENTS_ACCEPTED &&
-        record.entityId === this.companyId &&
-        hasCurrentLegalDocumentVersions(record.payload?.versions, CONTRACT_LEGAL_DOCUMENTS),
-    );
-    if (existing) return { ok: true as const, data };
+    if (records.some((record) => isCurrentContractAcceptance(record, this.companyId))) return { ok: true as const, data };
 
-    const currentNotice = records.find(
-      (record) =>
-        record.event === DomainEvent.LEGAL_NOTICE_SENT &&
-        hasValidLegalNoticeEffectiveAt(record.payload) &&
-        hasCurrentLegalDocumentVersions(record.payload?.versions, CONTRACT_LEGAL_DOCUMENTS) &&
-        record.payload?.changedDocuments.some((document) =>
-          CONTRACT_LEGAL_DOCUMENTS.some((contractDocument) => contractDocument === document),
-        ) === true,
-    );
-    if (!currentNotice) return failUnavailable(CustomErrorCode.legalNoticeNotDelivered);
+    if (!records.some(isCurrentContractNotice)) return failUnavailable(CustomErrorCode.legalNoticeNotDelivered);
 
     await this.eventService.publish(DomainEvent.LEGAL_DOCUMENTS_ACCEPTED, {
       entityId: this.companyId,

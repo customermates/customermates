@@ -4888,7 +4888,7 @@
     "emptyBody": "Ajusta la búsqueda o los filtros para ampliar la lista.",
     "emptyTitle": "Ningún espacio coincide con estos filtros",
     "fileStorage": {
-      "description": "El almacenamiento que cada usuario activo añade al almacenamiento de archivos compartido del espacio. Sin valor, cada usuario añade 50 GB.",
+      "description": "El almacenamiento que cada usuario activo añade al almacenamiento de archivos compartido del espacio. Sin valor, cada usuario añade {size} GB.",
       "label": "Almacenamiento de archivos por usuario (GB)",
       "title": "Almacenamiento de archivos Enterprise"
     },

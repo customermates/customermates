@@ -4888,7 +4888,7 @@
     "emptyBody": "Pas de zoekopdracht of de filters aan om de lijst te verbreden.",
     "emptyTitle": "Geen werkruimtes die aan deze filters voldoen",
     "fileStorage": {
-      "description": "De opslag die elke actieve gebruiker toevoegt aan de gedeelde bestandsopslag van de werkruimte. Zonder waarde voegt elke gebruiker 50 GB toe.",
+      "description": "De opslag die elke actieve gebruiker toevoegt aan de gedeelde bestandsopslag van de werkruimte. Zonder waarde voegt elke gebruiker {size} GB toe.",
       "label": "Bestandsopslag per gebruiker (GB)",
       "title": "Enterprise-bestandsopslag"
     },

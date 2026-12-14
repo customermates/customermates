@@ -4888,7 +4888,7 @@
     "emptyBody": "Adjust the search or filters to widen the list.",
     "emptyTitle": "No workspaces match these filters",
     "fileStorage": {
-      "description": "The storage each active user adds to the workspace's shared file storage. Without a value, each user adds 50 GB.",
+      "description": "The storage each active user adds to the workspace's shared file storage. Without a value, each user adds {size} GB.",
       "label": "File storage per user (GB)",
       "title": "Enterprise file storage"
     },

@@ -4888,7 +4888,7 @@
     "emptyBody": "Modifica la ricerca o i filtri per ampliare l’elenco.",
     "emptyTitle": "Nessuna area corrisponde a questi filtri",
     "fileStorage": {
-      "description": "Lo spazio che ogni utente attivo aggiunge allo spazio file condiviso dell’area. Senza un valore, ogni utente aggiunge 50 GB.",
+      "description": "Lo spazio che ogni utente attivo aggiunge allo spazio file condiviso dell’area. Senza un valore, ogni utente aggiunge {size} GB.",
       "label": "Spazio file per utente (GB)",
       "title": "Spazio file Enterprise"
     },

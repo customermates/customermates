@@ -67,358 +67,92 @@ type ConnectedAccountAuditPayload = {
   emailAddress: string | null;
 };
 
+type EventOf<P, Actor = string> = { userId: Actor; companyId: string; entityId: string; payload: P };
+
+type Changes = Record<string, { previous: unknown; current: unknown }>;
+
+type MessagingMessagePayload = {
+  connectedAccountId: string;
+  provider: MessagingProvider;
+  providerMessageId: string;
+  threadId: string;
+};
+
+type MessagingChatPayload = {
+  connectedAccountId: string;
+  provider: MessagingProvider;
+  providerThreadId: string;
+  threadId: string;
+};
+
 export type DomainEventMap = {
-  [DomainEvent.USER_REGISTERED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      email: string;
-      firstName: string;
-      lastName: string;
-      status: Status;
-      avatarUrl: string | null;
-      roleId: string | null;
-      isNewCompany: boolean;
-    };
-  };
-  [DomainEvent.USER_UPDATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      changes: Record<string, { previous: unknown; current: unknown }>;
-    };
-  };
-  [DomainEvent.ROLE_CREATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: RoleDto;
-  };
-  [DomainEvent.ROLE_UPDATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      role: RoleDto;
-      changes: Record<string, { previous: unknown; current: unknown }>;
-    };
-  };
-  [DomainEvent.ROLE_DELETED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: RoleDto;
-  };
-  [DomainEvent.WEBHOOK_CREATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: WebhookEventPayload;
-  };
-  [DomainEvent.WEBHOOK_UPDATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      webhook: WebhookEventPayload;
-      changes: Record<string, { previous: unknown; current: unknown }>;
-    };
-  };
-  [DomainEvent.WEBHOOK_DELETED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: WebhookEventPayload;
-  };
-  [DomainEvent.WIKI_PAGE_CREATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: WikiPageDto;
-  };
-  [DomainEvent.WIKI_PAGE_UPDATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      wikiPage: WikiPageDto;
-      changes: Record<string, { previous: unknown; current: unknown }>;
-    };
-  };
-  [DomainEvent.WIKI_PAGE_DELETED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: WikiPageDto;
-  };
-  [DomainEvent.WIKI_PAGE_RESTORED]: {
-    userId: string | null;
-    companyId: string;
-    entityId: string;
-    payload: { id: string; title: string };
-  };
-  [DomainEvent.WIKI_PAGE_DELETED_PERMANENTLY]: {
-    userId: string | null;
-    companyId: string;
-    entityId: string;
-    payload: { id: string; title: string };
-  };
-  [DomainEvent.ROUTINE_RESTORED]: {
-    userId: string | null;
-    companyId: string;
-    entityId: string;
-    payload: { id: string; name: string };
-  };
-  [DomainEvent.ROUTINE_DELETED_PERMANENTLY]: {
-    userId: string | null;
-    companyId: string;
-    entityId: string;
-    payload: { id: string; name: string };
-  };
-  [DomainEvent.ROUTINE_CREATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: RoutineDto;
-  };
-  [DomainEvent.ROUTINE_UPDATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      routine: RoutineDto;
-      changes: Record<string, { previous: unknown; current: unknown }>;
-    };
-  };
-  [DomainEvent.ROUTINE_DELETED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: RoutineDto;
-  };
-  [DomainEvent.CONNECTED_ACCOUNT_CREATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: ConnectedAccountAuditPayload;
-  };
-  [DomainEvent.CONNECTED_ACCOUNT_DELETED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: ConnectedAccountAuditPayload & {
-      removalReason?: AccountRemovalReason;
-    };
-  };
-  [DomainEvent.CONNECTED_ACCOUNT_UPDATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccount: ConnectedAccountAuditPayload;
-      changes: Record<string, { previous: unknown; current: unknown }>;
-    };
-  };
-  [DomainEvent.CONNECTED_ACCOUNT_RECONNECTED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: ConnectedAccountAuditPayload;
-  };
-  [DomainEvent.CONNECTED_ACCOUNT_RESYNCED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: ConnectedAccountAuditPayload;
-  };
-  [DomainEvent.MESSAGING_MESSAGE_RECEIVED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerMessageId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_MESSAGE_UPDATED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerMessageId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_MESSAGE_DELETED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerMessageId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_MESSAGE_REACTION]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerMessageId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_EMAIL_RECEIVED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerMessageId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_EMAIL_DELETED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerMessageId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_CHAT_UPDATED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerThreadId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_CHAT_DELETED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerThreadId: string;
-      threadId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_CALENDAR_CHANGED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      providerCalendarId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_CALENDAR_EVENT_CHANGED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      providerCalendarId: string;
-      providerEventId: string;
-    };
-  };
-  [DomainEvent.MESSAGING_RELATION_CREATED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: {
-      connectedAccountId: string;
-      provider: MessagingProvider;
-      providerUserId: string;
-    };
-  };
-  [DomainEvent.LEGAL_NOTICE_SENT]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: LegalNoticeAuditPayload;
-  };
-  [DomainEvent.LEGAL_DOCUMENTS_ACCEPTED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: LegalAcceptanceAuditPayload;
-  };
-  [DomainEvent.RECORDS_EXPORTED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: {
-      typeId: string;
-      rowCount: number;
-      truncated: boolean;
-      scope: "selection" | "view";
-    };
-  };
-  [DomainEvent.PUBLIC_LINK_CREATED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: { name: string; viewId: string; expiresAt: string | null };
-  };
-  [DomainEvent.PUBLIC_LINK_REVOKED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: { name: string; viewId: string };
-  };
-  [DomainEvent.PUBLIC_LINKS_ALLOWED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: { activeLinkCount: number };
-  };
-  [DomainEvent.PUBLIC_LINKS_BLOCKED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: { activeLinkCount: number };
-  };
-  [DomainEvent.FORM_SUBMITTED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: FormSubmittedPayload;
-  };
-  [DomainEvent.WEBHOOK_RECEIVED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: WebhookReceivedPayload;
-  };
-  [DomainEvent.BOOKING_CHANGED]: {
-    userId: null;
-    companyId: string;
-    entityId: string;
-    payload: BookingChangedPayload;
-  };
-  [DomainEvent.AUTOMATION_RULE_FIRED]: {
-    userId: string;
-    companyId: string;
-    entityId: string;
-    payload: AutomationRuleFiredPayload;
-  };
+  [DomainEvent.USER_REGISTERED]: EventOf<{
+    email: string;
+    firstName: string;
+    lastName: string;
+    status: Status;
+    avatarUrl: string | null;
+    roleId: string | null;
+    isNewCompany: boolean;
+  }>;
+  [DomainEvent.USER_UPDATED]: EventOf<{ changes: Changes }>;
+  [DomainEvent.ROLE_CREATED]: EventOf<RoleDto>;
+  [DomainEvent.ROLE_UPDATED]: EventOf<{ role: RoleDto; changes: Changes }>;
+  [DomainEvent.ROLE_DELETED]: EventOf<RoleDto>;
+  [DomainEvent.WEBHOOK_CREATED]: EventOf<WebhookEventPayload>;
+  [DomainEvent.WEBHOOK_UPDATED]: EventOf<{ webhook: WebhookEventPayload; changes: Changes }>;
+  [DomainEvent.WEBHOOK_DELETED]: EventOf<WebhookEventPayload>;
+  [DomainEvent.WIKI_PAGE_CREATED]: EventOf<WikiPageDto>;
+  [DomainEvent.WIKI_PAGE_UPDATED]: EventOf<{ wikiPage: WikiPageDto; changes: Changes }>;
+  [DomainEvent.WIKI_PAGE_DELETED]: EventOf<WikiPageDto>;
+  [DomainEvent.WIKI_PAGE_RESTORED]: EventOf<{ id: string; title: string }, string | null>;
+  [DomainEvent.WIKI_PAGE_DELETED_PERMANENTLY]: EventOf<{ id: string; title: string }, string | null>;
+  [DomainEvent.ROUTINE_RESTORED]: EventOf<{ id: string; name: string }, string | null>;
+  [DomainEvent.ROUTINE_DELETED_PERMANENTLY]: EventOf<{ id: string; name: string }, string | null>;
+  [DomainEvent.ROUTINE_CREATED]: EventOf<RoutineDto>;
+  [DomainEvent.ROUTINE_UPDATED]: EventOf<{ routine: RoutineDto; changes: Changes }>;
+  [DomainEvent.ROUTINE_DELETED]: EventOf<RoutineDto>;
+  [DomainEvent.CONNECTED_ACCOUNT_CREATED]: EventOf<ConnectedAccountAuditPayload>;
+  [DomainEvent.CONNECTED_ACCOUNT_DELETED]: EventOf<
+    ConnectedAccountAuditPayload & { removalReason?: AccountRemovalReason }
+  >;
+  [DomainEvent.CONNECTED_ACCOUNT_UPDATED]: EventOf<{
+    connectedAccount: ConnectedAccountAuditPayload;
+    changes: Changes;
+  }>;
+  [DomainEvent.CONNECTED_ACCOUNT_RECONNECTED]: EventOf<ConnectedAccountAuditPayload>;
+  [DomainEvent.CONNECTED_ACCOUNT_RESYNCED]: EventOf<ConnectedAccountAuditPayload>;
+  [DomainEvent.MESSAGING_MESSAGE_RECEIVED]: EventOf<MessagingMessagePayload, null>;
+  [DomainEvent.MESSAGING_MESSAGE_UPDATED]: EventOf<MessagingMessagePayload, null>;
+  [DomainEvent.MESSAGING_MESSAGE_DELETED]: EventOf<MessagingMessagePayload, null>;
+  [DomainEvent.MESSAGING_MESSAGE_REACTION]: EventOf<MessagingMessagePayload, null>;
+  [DomainEvent.MESSAGING_EMAIL_RECEIVED]: EventOf<MessagingMessagePayload, null>;
+  [DomainEvent.MESSAGING_EMAIL_DELETED]: EventOf<MessagingMessagePayload, null>;
+  [DomainEvent.MESSAGING_CHAT_UPDATED]: EventOf<MessagingChatPayload, null>;
+  [DomainEvent.MESSAGING_CHAT_DELETED]: EventOf<MessagingChatPayload, null>;
+  [DomainEvent.MESSAGING_CALENDAR_CHANGED]: EventOf<{ connectedAccountId: string; providerCalendarId: string }, null>;
+  [DomainEvent.MESSAGING_CALENDAR_EVENT_CHANGED]: EventOf<
+    { connectedAccountId: string; providerCalendarId: string; providerEventId: string },
+    null
+  >;
+  [DomainEvent.MESSAGING_RELATION_CREATED]: EventOf<
+    { connectedAccountId: string; provider: MessagingProvider; providerUserId: string },
+    null
+  >;
+  [DomainEvent.LEGAL_NOTICE_SENT]: EventOf<LegalNoticeAuditPayload>;
+  [DomainEvent.LEGAL_DOCUMENTS_ACCEPTED]: EventOf<LegalAcceptanceAuditPayload>;
+  [DomainEvent.RECORDS_EXPORTED]: EventOf<{
+    typeId: string;
+    rowCount: number;
+    truncated: boolean;
+    scope: "selection" | "view";
+  }>;
+  [DomainEvent.PUBLIC_LINK_CREATED]: EventOf<{ name: string; viewId: string; expiresAt: string | null }>;
+  [DomainEvent.PUBLIC_LINK_REVOKED]: EventOf<{ name: string; viewId: string }>;
+  [DomainEvent.PUBLIC_LINKS_ALLOWED]: EventOf<{ activeLinkCount: number }>;
+  [DomainEvent.PUBLIC_LINKS_BLOCKED]: EventOf<{ activeLinkCount: number }>;
+  [DomainEvent.FORM_SUBMITTED]: EventOf<FormSubmittedPayload, null>;
+  [DomainEvent.WEBHOOK_RECEIVED]: EventOf<WebhookReceivedPayload, null>;
+  [DomainEvent.BOOKING_CHANGED]: EventOf<BookingChangedPayload, null>;
+  [DomainEvent.AUTOMATION_RULE_FIRED]: EventOf<AutomationRuleFiredPayload>;
 };

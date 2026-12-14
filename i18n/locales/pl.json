@@ -4888,7 +4888,7 @@
     "emptyBody": "Zmień wyszukiwanie lub filtry, aby poszerzyć listę.",
     "emptyTitle": "Żadna przestrzeń robocza nie pasuje do tych filtrów",
     "fileStorage": {
-      "description": "Miejsce, które każdy aktywny użytkownik dodaje do współdzielonej pamięci plików przestrzeni roboczej. Bez wartości każdy użytkownik dodaje 50 GB.",
+      "description": "Miejsce, które każdy aktywny użytkownik dodaje do współdzielonej pamięci plików przestrzeni roboczej. Bez wartości każdy użytkownik dodaje {size} GB.",
       "label": "Miejsce na pliki na użytkownika (GB)",
       "title": "Miejsce na pliki Enterprise"
     },

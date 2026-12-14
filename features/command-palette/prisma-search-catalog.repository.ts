@@ -6,6 +6,7 @@ import { Prisma } from "@/generated/prisma";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
+import { sectionEmbeddingAvailableSql } from "@/core/retrieval/section-search-sql";
 
 const STATIC_SYNC_LOCK = "SearchCatalogEntry:static";
 const WORKSPACE_SYNC_LOCK = "SearchCatalogEntry:workspace:";
@@ -37,14 +38,7 @@ function textColumns(entries: readonly SearchCatalogText[]) {
 export class PrismaSearchCatalogRepo extends TenantRepository implements SearchCatalogRepo {
   semanticIndexAvailable(): Promise<boolean> {
     embeddingColumn ??= this.prisma
-      .$queryRaw<Array<{ available: boolean }>>(
-        Prisma.sql`
-        SELECT EXISTS (
-          SELECT 1 FROM information_schema.columns
-          WHERE table_schema = current_schema() AND table_name = 'SearchCatalogEntry' AND column_name = 'embedding'
-        ) AS "available"
-      `,
-      )
+      .$queryRaw<Array<{ available: boolean }>>(sectionEmbeddingAvailableSql("SearchCatalogEntry"))
       .then((rows) => rows[0]?.available === true)
       .catch((error: unknown) => {
         embeddingColumn = undefined;

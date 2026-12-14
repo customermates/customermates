@@ -4888,7 +4888,7 @@
     "emptyBody": "Passe Suche oder Filter an, um die Liste zu erweitern.",
     "emptyTitle": "Keine Workspaces passen zu diesen Filtern",
     "fileStorage": {
-      "description": "Der Speicher, den jeder aktive Benutzer zum gemeinsamen Dateispeicher des Workspace beiträgt. Ohne Wert trägt jeder Benutzer 50 GB bei.",
+      "description": "Der Speicher, den jeder aktive Benutzer zum gemeinsamen Dateispeicher des Workspace beiträgt. Ohne Wert trägt jeder Benutzer {size} GB bei.",
       "label": "Dateispeicher pro Benutzer (GB)",
       "title": "Enterprise-Dateispeicher"
     },

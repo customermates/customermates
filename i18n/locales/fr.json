@@ -4888,7 +4888,7 @@
     "emptyBody": "Ajustez la recherche ou les filtres pour élargir la liste.",
     "emptyTitle": "Aucun espace ne correspond à ces filtres",
     "fileStorage": {
-      "description": "Le stockage que chaque utilisateur actif ajoute au stockage de fichiers partagé de l’espace. Sans valeur, chaque utilisateur ajoute 50 Go.",
+      "description": "Le stockage que chaque utilisateur actif ajoute au stockage de fichiers partagé de l’espace. Sans valeur, chaque utilisateur ajoute {size} Go.",
       "label": "Stockage de fichiers par utilisateur (Go)",
       "title": "Stockage de fichiers Enterprise"
     },
