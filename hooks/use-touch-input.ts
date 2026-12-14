@@ -1,3 +1,5 @@
+"use client";
+
 import { useSyncExternalStore } from "react";
 
 const TOUCH_INPUT = "not all and (hover: hover) and (pointer: fine)";

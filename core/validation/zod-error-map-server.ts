@@ -40,12 +40,25 @@ function invalidFormatError(issue: $ZodRawIssue, errors: Record<string, string>)
   return undefined;
 }
 
+function lazyErrorMessages(t: MessageReader): Record<string, string> {
+  const resolved = new Map<string, string>();
+
+  return new Proxy<Record<string, string>>(
+    {},
+    {
+      get: (_, code) => {
+        if (typeof code !== "string") return undefined;
+        if (!resolved.has(code)) resolved.set(code, t.raw(`Common.errors.${code}`) as string);
+        return resolved.get(code);
+      },
+    },
+  );
+}
+
 export async function getZodParseContext(): Promise<ParseContext<$ZodIssue>> {
   const { appLocale, messages: t } = await localization();
 
-  const customErrorTranslations = Object.fromEntries(
-    Object.values(CustomErrorCode).map((code) => [code, t.raw(`Common.errors.${code}`) as string]),
-  );
+  const customErrorTranslations = lazyErrorMessages(t);
 
   const loadLocale = localeLoaders.get(validationTagFor(appLocale));
   if (!loadLocale) throw new Error("Unsupported Zod validation locale");

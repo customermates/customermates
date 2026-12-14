@@ -113,6 +113,17 @@ describe("marketing navigation breakpoint", () => {
     ).not.toBeNull();
     expect(BREAKPOINT_QUERY.nav).toBe(`(min-width: ${declared?.[1].trim()})`);
   });
+
+  it("keeps the sm, md and lg queries on the Tailwind breakpoints", () => {
+    const theme = readFileSync(join(REPO_ROOT, "node_modules", "tailwindcss", "theme.css"), "utf8");
+
+    for (const name of ["sm", "md", "lg"] as const) {
+      const declared = theme.match(new RegExp(`--breakpoint-${name}:\\s*([^;]+);`));
+
+      expect(declared, `tailwindcss/theme.css must declare --breakpoint-${name}`).not.toBeNull();
+      expect(BREAKPOINT_QUERY[name]).toBe(`(min-width: ${declared?.[1].trim()})`);
+    }
+  });
 });
 
 describe("style-guide CSS isolation", () => {
