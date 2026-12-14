@@ -472,10 +472,14 @@ describeDatabase("registration against a real database", () => {
     );
     authUserIds.push(authUserId);
     let registeredWhenSending: boolean | null = null;
+    let finishSending = () => {};
+    const sending = new Promise<void>((resolve) => {
+      finishSending = resolve;
+    });
     const sendNewUserNotificationEmail = vi.fn(async () => {
       registeredWhenSending =
         (await runWithoutTenant(() => prisma.user.count({ where: { email: registrationEmail } }))) === 1;
-      await new Promise((resolve) => setTimeout(resolve, 6000));
+      await sending;
     });
     afterResponseTasks.length = 0;
     const interactor = new RegisterUserInteractor(
@@ -504,12 +508,14 @@ describeDatabase("registration against a real database", () => {
     expect(sendNewUserNotificationEmail).not.toHaveBeenCalled();
     expect(afterResponseTasks).toHaveLength(1);
 
-    void afterResponseTasks[0]();
+    const notified = afterResponseTasks[0]();
     await vi.waitFor(() => expect(registeredWhenSending).toBe(true));
     expect(sendNewUserNotificationEmail).toHaveBeenCalledWith(
       expect.objectContaining({ email: registrationEmail, name: "Slow Mail" }),
     );
-  }, 15_000);
+    finishSending();
+    await notified;
+  });
 
   it("persists an invited cloud user's acknowledgement without company-wide acceptance", async () => {
     const suffix = Date.now();

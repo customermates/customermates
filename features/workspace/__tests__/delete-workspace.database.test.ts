@@ -679,7 +679,7 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
       await webhook.query("BEGIN");
       await webhook.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [doomed.companyId]);
       const pending = remove(creator, doomed.companyId);
-      await new Promise((resolve) => setTimeout(resolve, 750));
+      await waitUntilBlockedBy(webhook);
       await webhook.query(
         'UPDATE "Subscription" SET "status" = \'active\', "lemonSqueezyId" = $2, "currentPeriodEnd" = $3 WHERE "companyId" = $1',
         [doomed.companyId, `ls-race-${randomUUID()}`, new Date(Date.now() + 30 * 86_400_000)],
@@ -692,6 +692,21 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
       await webhook.end();
     }
   });
+
+  async function waitUntilBlockedBy(holder: Client) {
+    const held = await holder.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
+    const pid = held.rows[0]?.pid;
+    await vi.waitFor(
+      async () => {
+        const waiting = await client.query<{ blocked: boolean }>(
+          "SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE $1::int = ANY(pg_blocking_pids(pid))) AS blocked",
+          [pid],
+        );
+        expect(waiting.rows[0]?.blocked).toBe(true);
+      },
+      { timeout: 10_000, interval: 20 },
+    );
+  }
 
   async function deletingAt(companyId: string) {
     const result = await client.query<{ deletingAt: Date | null }>(
@@ -721,7 +736,7 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
       await webhook.query("BEGIN");
       await webhook.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [doomed.companyId]);
       const pending = remove(creator, doomed.companyId);
-      await new Promise((resolve) => setTimeout(resolve, 750));
+      await waitUntilBlockedBy(webhook);
       await webhook.query(
         'UPDATE "Subscription" SET "status" = \'active\', "lemonSqueezyId" = $2, "currentPeriodEnd" = $3 WHERE "companyId" = $1',
         [doomed.companyId, `ls-channel-race-${randomUUID()}`, new Date(Date.now() + 30 * 86_400_000)],
