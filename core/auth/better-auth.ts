@@ -441,8 +441,6 @@ export const auth = betterAuth({
       update: {
         after: async (user, context) => {
           if (context?.path !== MAGIC_LINK_VERIFY_PATH || !user.emailVerified) return;
-          await prisma.authAccount.deleteMany({ where: { userId: user.id, providerId: "credential" } });
-          await prisma.authSession.deleteMany({ where: { userId: user.id } });
           await revokeUnprovenIntegrations(user.id);
         },
       },
