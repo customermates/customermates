@@ -196,12 +196,16 @@ test("the only admin of a workspace cannot leave it, which both pages say before
     await expect(leave).toBeDisabled();
     const blocked = page.getByRole("button", { name: label, exact: true }).and(page.locator("[aria-disabled='true']"));
     await expect(blocked).toBeVisible();
-    await blocked.focus();
-    await expect(page.getByRole("tooltip")).toContainText(englishMessages.Common.errors.workspaceLastAdmin);
     const reason = page.locator(`${id}-reason`);
     await expect(reason).toHaveText(englishMessages.Common.errors.workspaceLastAdmin);
+    // A touch layout prints the reason under the button; the tooltip belongs to keyboard focus (`:focus-visible`),
+    // which a scripted focus in touch emulation matches only sometimes, so the tooltip is checked on desktop layouts.
     if (testInfo.project.use.isMobile) await expect(reason).toBeVisible();
-    else await expect(reason).toBeHidden();
+    else {
+      await expect(reason).toBeHidden();
+      await blocked.focus();
+      await expect(page.getByRole("tooltip")).toContainText(englishMessages.Common.errors.workspaceLastAdmin);
+    }
     await page.screenshot({ path: testInfo.outputPath(`ws-settings-leave-blocked${id.replace("#", "-")}.png`) });
     await leave.click({ force: true });
     await expect(page.getByRole("alertdialog")).toHaveCount(0);

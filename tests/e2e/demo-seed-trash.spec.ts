@@ -116,7 +116,9 @@ test("the seeded Trash lists records, a view and a field that restore and move b
           if (!(await remove.isVisible())) await page.locator("#global-data-views-menu").click();
           await expect(remove).toBeVisible({ timeout: 1000 });
         }).toPass();
-        await remove.click();
+        // The menu gains "Ask Mate" once the assistant's availability arrives, which moves every item down a row;
+        // a tap placed before that lands on "Copy link". Choosing the item by keyboard does not depend on its position.
+        await remove.press("Enter");
         await confirmDeletion(page);
       } else {
         await openConfigure(page, item.typeId);
