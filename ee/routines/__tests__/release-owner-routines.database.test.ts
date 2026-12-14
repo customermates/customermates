@@ -69,6 +69,16 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
 
     await insertRoutine(ownedRoutineId, ownerId);
     await insertRoutine(otherRoutineId, otherOwnerId);
+    await client.query('UPDATE "Routine" SET "pausedByPlanAt" = CURRENT_TIMESTAMP WHERE "id" = $1', [ownedRoutineId]);
+    for (const [id, owner] of [
+      [ownedRoutineId, ownerId],
+      [otherRoutineId, otherOwnerId],
+    ])
+      await client.query(
+        `INSERT INTO "RecordEventSubscription" ("companyId", id, kind, "ownerUserId", "typeId", events, "changedFieldIds")
+         VALUES ($1, $2, 'routine', $3, NULL, ARRAY['record.created'], ARRAY[]::text[])`,
+        [companyId, id, owner],
+      );
     await insertRun(queuedRunId, ownedRoutineId, ownerId, "queued");
     await insertRun(runningRunId, ownedRoutineId, ownerId, "running");
     await insertRun(finishedRunId, ownedRoutineId, ownerId, "succeeded");
@@ -91,6 +101,7 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
   });
 
   afterAll(async () => {
+    await client.query('DELETE FROM "RecordEventSubscription" WHERE "companyId" = $1', [companyId]);
     await client.query('DELETE FROM "AutomationRule" WHERE "companyId" = ANY($1)', [[companyId, foreignCompanyId]]);
     await client.query('DELETE FROM "RoutineRun" WHERE "companyId" = $1', [companyId]);
     await client.query('DELETE FROM "Routine" WHERE "companyId" = $1', [companyId]);
@@ -125,6 +136,19 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
       nextRunAt: null,
       disabledReason: "ownerUnavailable",
     });
+  });
+
+  it("stops the owner's record-event subscriptions and forgets a plan pause, so a plan resume does not restart them", async () => {
+    const { rows } = await client.query<{ id: string; enabled: boolean }>(
+      'SELECT id, enabled FROM "RecordEventSubscription" WHERE "companyId" = $1 ORDER BY id',
+      [companyId],
+    );
+    expect(Object.fromEntries(rows.map((row) => [row.id, row.enabled]))).toEqual({
+      [ownedRoutineId]: false,
+      [otherRoutineId]: true,
+    });
+    const paused = await client.query('SELECT "pausedByPlanAt" FROM "Routine" WHERE "id" = $1', [ownedRoutineId]);
+    expect(paused.rows[0]).toEqual({ pausedByPlanAt: null });
   });
 
   it("blocks the runs that were still queued or running", async () => {
