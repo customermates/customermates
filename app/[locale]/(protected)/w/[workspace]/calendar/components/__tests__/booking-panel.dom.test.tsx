@@ -420,7 +420,6 @@ describe("BookingPanel", () => {
   });
 
   it.each([
-    ["demo", "Booking.demoNote"],
     ["selfHosted", "Booking.selfHostedNote"],
     ["locked", "Booking.panelLocked"],
   ] as const)("says why booking pages are unavailable (%s) and offers no new page", async (reason, note) => {

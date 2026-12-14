@@ -21,7 +21,7 @@ import { cn } from "@/core/utils/cn";
 
 import { WIZARD_FOOTER_CLASS, WIZARD_FOOTER_GROUP_CLASS } from "../wizard-footer";
 import { SetupCustomEntry } from "./setup-choice-chips";
-import { displayedAnswerValue, partVisible } from "./setup-interview-state";
+import { displayedAnswerValue, multipleChoiceAnswer, partVisible } from "./setup-interview-state";
 import { partDescriptor } from "./setup-question-descriptor";
 import { SetupQuestionField } from "./setup-question-field";
 
@@ -131,12 +131,7 @@ const CheckRows = observer(function CheckRows({
     ? options
     : options.filter((option, index) => index < VISIBLE_CHOICES || values.includes(option.id));
   const hidden = options.length - shown.length;
-  const update = (next: { values?: string[]; custom?: string[] }) =>
-    store.setAnswer(part.id, {
-      format: "multipleChoice",
-      values: next.values ?? values,
-      custom: next.custom ?? custom,
-    });
+  const answer = multipleChoiceAnswer(values, custom, (next) => store.setAnswer(part.id, next));
 
   return (
     <div aria-label={descriptor.label} className="flex flex-col gap-2" role="group">
@@ -150,9 +145,7 @@ const CheckRows = observer(function CheckRows({
           label={option.label}
           labelClassName={ROW_CLASS}
           selectionMode="multiple"
-          onCheckedChange={(checked) =>
-            update({ values: checked ? [...values, option.id] : values.filter((id) => id !== option.id) })
-          }
+          onCheckedChange={(checked) => answer.toggle(option.id, checked)}
         />
       ))}
 
@@ -167,7 +160,7 @@ const CheckRows = observer(function CheckRows({
           labelClassName={ROW_CLASS}
           selectionMode="multiple"
           onCheckedChange={(checked) => {
-            if (!checked) update({ custom: custom.filter((candidate) => candidate !== entry) });
+            if (!checked) answer.removeCustom(entry);
           }}
         />
       ))}
@@ -186,14 +179,8 @@ const CheckRows = observer(function CheckRows({
           </Button>
         ) : null}
 
-        {part.allowCustom && custom.length < 10 ? (
-          <SetupCustomEntry
-            disabled={store.isBusy}
-            onAdd={(entry) => {
-              if (!custom.some((candidate) => candidate.toLowerCase() === entry.toLowerCase()))
-                update({ custom: [...custom, entry] });
-            }}
-          />
+        {part.allowCustom && answer.canAddCustom ? (
+          <SetupCustomEntry disabled={store.isBusy} onAdd={answer.addCustom} />
         ) : null}
       </div>
     </div>

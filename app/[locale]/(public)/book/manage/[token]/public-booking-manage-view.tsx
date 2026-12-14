@@ -12,6 +12,7 @@ import {
   readPublicBookingManageSlotsAction,
   reschedulePublicBookingAction,
 } from "../../[token]/actions";
+import { BOOKING_SLOT_DAYS } from "../../[token]/booking-slot-pages";
 import { type BookingSlotReader, BookingSlotPicker, useBookingSlots } from "../../[token]/booking-slot-picker";
 import { BookingSummary, PublicBookingFrame, useBookingWhen } from "../../[token]/public-booking-view";
 
@@ -28,7 +29,6 @@ type Mode = "overview" | "cancel" | "reschedule";
 type Outcome = { kind: "cancelled" } | { kind: "rescheduled"; startsAt: string };
 type Problem = "slotTaken" | "notAllowed" | "unavailable" | "rateLimited";
 
-const SLOT_DAYS = 31;
 const REASON_MAX_CHARS = 500;
 
 export function PublicBookingManageView({
@@ -48,7 +48,7 @@ export function PublicBookingManageView({
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const when = useBookingWhen(timeZone);
   const read = useCallback<BookingSlotReader>(
-    (from) => readPublicBookingManageSlotsAction({ manageToken, days: SLOT_DAYS, ...(from ? { from } : {}) }),
+    (from) => readPublicBookingManageSlotsAction({ manageToken, days: BOOKING_SLOT_DAYS, ...(from ? { from } : {}) }),
     [manageToken],
   );
   const { slots, loadFailed, loadingMore, reload, showMonth } = useBookingSlots(mode === "reschedule" ? read : null);

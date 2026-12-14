@@ -72,13 +72,7 @@ export const BookingPanel = observer(function BookingPanel({ state, onClose }: P
     state.status === "unavailable" ? (
       <Alert
         key="unavailable"
-        description={
-          state.reason === "demo"
-            ? t("Booking.demoNote")
-            : state.reason === "selfHosted"
-              ? t("Booking.selfHostedNote")
-              : t("Booking.panelLocked")
-        }
+        description={state.reason === "selfHosted" ? t("Booking.selfHostedNote") : t("Booking.panelLocked")}
         role="status"
         variant="info"
       />

@@ -29,6 +29,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Toggle } from "@/components/ui/toggle";
 import { getCurrencyLabel } from "@/constants/currencies";
 import { cn } from "@/core/utils/cn";
+import { SETUP_CUSTOM_TEXT_MAX } from "@/features/workspace-setup/setup-answers.schema";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import {
@@ -38,7 +39,19 @@ import {
   SetupCustomEntry,
   SetupRadioChip,
 } from "./setup-choice-chips";
-import { setupOptionIcon, showsAsSegments } from "./setup-option-icons";
+import { multipleChoiceAnswer } from "./setup-interview-state";
+import { setupOptionIcon } from "./setup-option-icons";
+
+const SEGMENT_MAX_OPTIONS = 3;
+const SEGMENT_MAX_LABEL = 32;
+
+function showsAsSegments(options: ReadonlyArray<{ label: string }>): boolean {
+  return (
+    options.length >= 2 &&
+    options.length <= SEGMENT_MAX_OPTIONS &&
+    options.every((option) => option.label.length <= SEGMENT_MAX_LABEL)
+  );
+}
 
 function optionIcon(questionId: string, optionId: string) {
   const Icon = setupOptionIcon(questionId, optionId);
@@ -132,8 +145,7 @@ function MultipleChoiceField({
 }: FieldProps<"multipleChoice"> & { invalid?: boolean }) {
   const values = value?.values ?? [];
   const custom = value?.custom ?? [];
-  const update = (next: { values?: string[]; custom?: string[] }) =>
-    onChange({ format: "multipleChoice", values: next.values ?? values, custom: next.custom ?? custom });
+  const answer = multipleChoiceAnswer(values, custom, onChange);
 
   return (
     <div aria-label={descriptor.label} className="flex flex-wrap items-center gap-2" role="group">
@@ -144,9 +156,7 @@ function MultipleChoiceField({
           disabled={disabled}
           icon={optionIcon(descriptor.id, option.id)}
           invalid={invalid}
-          onCheckedChange={(checked) =>
-            update({ values: checked ? [...values, option.id] : values.filter((id) => id !== option.id) })
-          }
+          onCheckedChange={(checked) => answer.toggle(option.id, checked)}
         >
           {option.label}
         </SetupCheckChip>
@@ -158,21 +168,15 @@ function MultipleChoiceField({
           checked
           disabled={disabled}
           onCheckedChange={(checked) => {
-            if (!checked) update({ custom: custom.filter((candidate) => candidate !== entry) });
+            if (!checked) answer.removeCustom(entry);
           }}
         >
           {entry}
         </SetupCheckChip>
       ))}
 
-      {descriptor.allowCustom && custom.length < 10 ? (
-        <SetupCustomEntry
-          disabled={disabled}
-          onAdd={(entry) => {
-            if (!custom.some((candidate) => candidate.toLowerCase() === entry.toLowerCase()))
-              update({ custom: [...custom, entry] });
-          }}
-        />
+      {descriptor.allowCustom && answer.canAddCustom ? (
+        <SetupCustomEntry disabled={disabled} onAdd={answer.addCustom} />
       ) : null}
     </div>
   );
@@ -215,7 +219,7 @@ function OrderedListRow({
         aria-invalid={invalid && !item.label.trim() ? true : undefined}
         aria-label={t("WorkspaceSetup.interview.entryLabel", { index: index + 1 })}
         disabled={disabled}
-        maxLength={80}
+        maxLength={SETUP_CUSTOM_TEXT_MAX}
         value={item.label}
         onChange={(event) => onChange({ ...item, label: event.target.value })}
       />

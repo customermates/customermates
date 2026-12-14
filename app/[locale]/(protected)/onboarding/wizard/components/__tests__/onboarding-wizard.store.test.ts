@@ -23,7 +23,8 @@ vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationErro
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 vi.mock("@/core/validation/validation.utils", () => ({ serializedFailureErrorTree: vi.fn(() => ({ errors: [] })) }));
 
-import { OnboardingWizardStore, WIZARD_STEPS } from "../onboarding-wizard.store";
+import { OnboardingWizardStore } from "../onboarding-wizard.store";
+import { WIZARD_STEPS } from "../onboarding-wizard-flow";
 import {
   OnboardingWizardProgressSchema,
   readOnboardingWizardProgress,

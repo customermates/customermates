@@ -39,8 +39,8 @@ import {
   useCalendarDraggable,
 } from "../../records/[typeId]/components/record-calendar-drag";
 
-export type PlannerTimelineScale = "day" | "week";
-export type PlannerTimelineGroup = { id: string; label: string; color: ChipColor };
+type PlannerTimelineScale = "day" | "week";
+type PlannerTimelineGroup = { id: string; label: string; color: ChipColor };
 
 const GROUP_WIDTH = 208;
 const DAY_WIDTH = 36;

@@ -17,7 +17,7 @@ import {
 } from "@/features/auth/email-code";
 import { resendVerificationEmailFromAuthAction, verifyEmailCodeAction } from "@/app/[locale]/(public)/auth/actions";
 
-export const EMAIL_CODE_RESEND_SECONDS = 45;
+const EMAIL_CODE_RESEND_SECONDS = 45;
 
 type Props = {
   idPrefix: string;

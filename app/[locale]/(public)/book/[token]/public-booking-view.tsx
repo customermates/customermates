@@ -11,6 +11,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, CalendarCheck, CalendarDays, Clock, Video } from "lucide-react";
 
 import { readPublicBookingSlotsAction, submitPublicBookingAction } from "./actions";
+import { BOOKING_SLOT_DAYS } from "./booking-slot-pages";
 import { type BookingSlotReader, BookingSlotPicker, useBookingSlots } from "./booking-slot-picker";
 
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
@@ -29,8 +30,6 @@ import { brandStyle } from "@/features/workspace-brand/brand-color";
 type Confirmed = Extract<PublicBookingSubmitResult, { status: "booked" }>;
 
 export type PublicBookingPreview = { slots: BookingSlot[]; timeZone: string };
-
-const SLOT_DAYS = 31;
 
 export function PublicBookingFrame({
   children,
@@ -214,7 +213,7 @@ export function PublicBookingView({
   const [visitorTimeZone, setTimeZone] = useState<string | null>(null);
   const timeZone = preview ? preview.timeZone : visitorTimeZone;
   const read = useCallback<BookingSlotReader>(
-    (from) => readPublicBookingSlotsAction({ token, days: SLOT_DAYS, ...(from ? { from } : {}) }),
+    (from) => readPublicBookingSlotsAction({ token, days: BOOKING_SLOT_DAYS, ...(from ? { from } : {}) }),
     [token],
   );
   const { slots, loadFailed, loadingMore, reload, showMonth } = useBookingSlots(readOnly ? null : read, preview?.slots);
