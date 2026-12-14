@@ -2,7 +2,7 @@
 
 import type { SetupQuestionPart } from "@/features/workspace-setup/setup-interview";
 
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -12,6 +12,7 @@ import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { Kbd } from "@/components/keyboard/shortcut-keys";
 import { SelectableCard } from "@/components/forms/selectable-card";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { Label } from "@/components/ui/label";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
@@ -360,7 +361,7 @@ export const SetupQuestionsFooter = observer(function SetupQuestionsFooter() {
             type="button"
             onClick={advance}
           >
-            {store.pending === "save" ? <Loader2 className="animate-spin motion-reduce:animate-none" /> : null}
+            {store.pending === "save" ? <ButtonSpinner /> : null}
 
             {store.isLastQuestion ? t("WorkspaceSetup.interview.showPlan") : t("OnboardingWizard.continue")}
 

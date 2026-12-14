@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, CircleCheck, Loader2 } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { SelectableCard } from "@/components/forms/selectable-card";
@@ -16,6 +16,7 @@ import { SettingsPanelLogo } from "@/components/shared/settings-panel";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
@@ -199,7 +200,7 @@ export const StepChannel = observer(({ email }: { email: string }) => {
           id="onboarding-channel-finishing"
           role="status"
         >
-          <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+          <ButtonSpinner className="size-4 shrink-0" />
 
           {t("OnboardingWizard.channel.finishing")}
         </p>

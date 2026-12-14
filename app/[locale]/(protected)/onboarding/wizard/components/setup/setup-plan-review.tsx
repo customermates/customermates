@@ -2,7 +2,7 @@
 
 import type { WorkspaceSetupFailure } from "@/ee/workspace-setup/workspace-setup.schema";
 
-import { ArrowRight, Loader2, Mail, RotateCcw } from "lucide-react";
+import { ArrowRight, Mail, RotateCcw } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import { MateOrb } from "@/components/mate/mate-orb";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { setupPart } from "@/features/workspace-setup/setup-interview";
@@ -100,7 +101,7 @@ const PlanDrafting = observer(function PlanDrafting() {
 
   return (
     <p className="flex items-center gap-2 text-sm text-muted-foreground" id="setup-plan-drafting" role="status">
-      <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+      <ButtonSpinner className="size-4 shrink-0" />
 
       <span>{`${t("WorkspaceSetup.plan.planningTitle")} · ${remaining}`}</span>
     </p>
@@ -229,7 +230,7 @@ export const SetupPlanReviewFooter = observer(function SetupPlanReviewFooter() {
               type="button"
               onClick={() => runUserAction(wizard.completeSetupStep)}
             >
-              {wizard.isSubmitting ? <Loader2 className="animate-spin motion-reduce:animate-none" /> : null}
+              {wizard.isSubmitting ? <ButtonSpinner /> : null}
 
               {t("WorkspaceSetup.actions.continueAnyway")}
             </Button>
@@ -246,7 +247,7 @@ export const SetupPlanReviewFooter = observer(function SetupPlanReviewFooter() {
               onClick={() => runUserAction(store.replan)}
             >
               {store.pending === "plan" ? (
-                <Loader2 className="animate-spin motion-reduce:animate-none" />
+                <ButtonSpinner />
               ) : (
                 <RotateCcw />
               )}
@@ -269,7 +270,7 @@ export const SetupPlanReviewFooter = observer(function SetupPlanReviewFooter() {
         onClick={() => runUserAction(store.build)}
       >
         {store.pending === "build" || stage === "planning" ? (
-          <Loader2 className="animate-spin motion-reduce:animate-none" />
+          <ButtonSpinner />
         ) : null}
 
         {t("WorkspaceSetup.plan.build")}

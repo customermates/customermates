@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import {
   EMAIL_CODE_EXPIRES_IN_MINUTES,
@@ -161,7 +161,7 @@ export function EmailCodeForm({ idPrefix, email, sendOnMount = false, startWithC
 
       <div className="flex w-full flex-wrap items-center justify-center gap-2 max-sm:flex-col max-sm:items-stretch">
         <Button className="min-h-11" disabled={busy} id={`${idPrefix}-submit`} type="submit">
-          {busy ? <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" /> : null}
+          {busy ? <ButtonSpinner className="size-4" /> : null}
 
           {t("EmailCode.submit")}
         </Button>
@@ -174,7 +174,7 @@ export function EmailCodeForm({ idPrefix, email, sendOnMount = false, startWithC
           variant="ghost"
           onClick={() => runUserAction(send)}
         >
-          {sending ? <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" /> : null}
+          {sending ? <ButtonSpinner className="size-4" /> : null}
 
           {secondsLeft > 0 ? t("EmailCode.resendIn", { seconds: secondsLeft }) : t("EmailCode.resend")}
         </Button>
