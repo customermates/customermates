@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { runUserAction } from "@/core/errors/report-application-error";
+import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { IntlLink } from "@/i18n/navigation";
 
@@ -78,7 +78,8 @@ export function PublicBookingManageView({
         setOutcome({ kind: "cancelled" });
         setMode("overview");
       } else setProblem(result.status);
-    } catch {
+    } catch (error) {
+      reportApplicationError(error);
       setProblem("unavailable");
     } finally {
       setBusy(false);
@@ -102,7 +103,8 @@ export function PublicBookingManageView({
           await reload();
         }
       }
-    } catch {
+    } catch (error) {
+      reportApplicationError(error);
       setProblem("unavailable");
     } finally {
       setBusy(false);
