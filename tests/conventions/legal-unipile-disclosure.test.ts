@@ -1061,7 +1061,7 @@ describe("managed service and independent self-hosting stay separated", () => {
     );
     expect(staticLayout).not.toContain('from "next/script"');
     expect(staticLayout).not.toMatch(/<script\b/);
-    expect(affiliateScript).toContain("scheduleLemonSqueezyAffiliate(window, document)");
+    expect(affiliateScript).toContain("loadLemonSqueezyAffiliateOnReferral(window, document)");
     expect(affiliateLoader).toContain('LEMON_SQUEEZY_AFFILIATE_SCRIPT_SRC = "https://lmsqueezy.com/affiliate.js"');
     expect(affiliateLoader).toContain('LEMON_SQUEEZY_AFFILIATE_STORE = "customermates"');
     expect(affiliateLoader).toContain('LEMON_SQUEEZY_REFERRAL_PARAM = "aff"');

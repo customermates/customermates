@@ -25,8 +25,11 @@ describe("LocaleMenu", () => {
     expect(html).toContain("\u{1F1FA}\u{1F1F8}");
   });
 
-  it("keeps the lazy flag images on cloud", () => {
-    expect(markup("cloud")).toContain('src="https://flagcdn.com/de.svg"');
+  it("keeps the lazy flag images on cloud and serves them from the app's own origin", () => {
+    const html = markup("cloud");
+
+    expect(html).toContain('src="/images/flags/de.svg"');
+    expect(html).not.toMatch(/src="(?:https?:)?\/\//);
   });
 
   it("offers every content locale on every content page and never an unregistered one", () => {

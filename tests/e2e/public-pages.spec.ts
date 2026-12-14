@@ -200,6 +200,73 @@ test.describe("public navbar", () => {
   });
 });
 
+const FORMER_THIRD_PARTY_HOSTS = [
+  "lmsqueezy.com",
+  "flagcdn.com",
+  "uneed.best",
+  "sf-syn.com",
+  "twelve.tools",
+  "wired.business",
+  "open-launch.com",
+];
+
+function isFormerThirdPartyHost(url: string) {
+  const { hostname } = new URL(url);
+  return FORMER_THIRD_PARTY_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`));
+}
+
+test.describe("public page third parties", () => {
+  test("a plain homepage visit requests no affiliate script and no outside badge or flag image", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 1440, height: 900 });
+      const requested: string[] = [];
+      page.on("request", (request) => requested.push(request.url()));
+
+      await page.goto("/en", { waitUntil: "load" });
+      await page.mouse.move(200, 200);
+      await page.mouse.wheel(0, 600);
+      await page.keyboard.press("Shift");
+      await page.locator("[data-public-scrollport]").evaluate((scrollport) => {
+        scrollport.scrollTop = scrollport.scrollHeight;
+      });
+      await page.locator('summary[aria-label^="Language:"]').filter({ visible: true }).first().click();
+      if (process.env.APP_MODE !== "self-hosted") {
+        await expect
+          .poll(() => requested.some((url) => new URL(url).pathname === "/images/flags/de.svg"))
+          .toBe(true);
+      }
+      // The affiliate script used to load on the first interaction or once the page was idle, within four seconds.
+      await page.waitForTimeout(5000);
+
+      expect(requested.filter(isFormerThirdPartyHost)).toEqual([]);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("a visit through an affiliate link requests the affiliate script at once", async ({ browser }, testInfo) => {
+    test.skip(process.env.APP_MODE === "self-hosted", "The affiliate program is part of the cloud service only");
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const requested: string[] = [];
+      page.on("request", (request) => requested.push(request.url()));
+
+      await page.goto("/en?aff=e2e-referral");
+
+      await expect.poll(() => requested.includes("https://lmsqueezy.com/affiliate.js")).toBe(true);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("pricing comparison table", () => {
   test("keeps the featured header cell square and opaque so pinned rows never show past its rounded frame", async ({
     browser,

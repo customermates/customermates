@@ -26,7 +26,15 @@ describe("FooterContent", () => {
     for (const host of BADGE_HOSTS) expect(markup, host).not.toContain(host);
   });
 
-  it("keeps the badges on cloud", () => {
-    expect(footerMarkup("cloud")).toContain("uneed.best");
+  it("keeps the badges on cloud, linking to each directory", () => {
+    expect(footerMarkup("cloud")).toContain('href="https://www.uneed.best/tool/customermates"');
+  });
+
+  it("serves every badge image on cloud from the app's own origin", () => {
+    const markup = footerMarkup("cloud");
+    const sources = [...markup.matchAll(/<img\b[^>]*\bsrc="([^"]*)"/g)].map((match) => match[1]);
+
+    expect(sources.length).toBeGreaterThan(0);
+    for (const src of sources) expect(src, src).toMatch(/^\/images\//);
   });
 });
