@@ -65,6 +65,7 @@ export class UploadRecordFileInteractor extends AuthenticatedInteractor<UploadRe
       pending.storageKey,
       streamOfBytes(bytes),
       pending.size,
+      pending.mimeType,
     );
     if (!written.ok) return fail(CustomErrorCode.recordFileUploadIncomplete, [], { size: pending.size });
     await this.files.markFileUploaded(pending.id, written);

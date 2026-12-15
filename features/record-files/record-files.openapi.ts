@@ -105,7 +105,7 @@ const uploadContentOperation: ZodOpenApiOperationObject = {
 const downloadContentOperation: ZodOpenApiOperationObject = {
   operationId: "downloadFileContent",
   summary: "Download a file",
-  description: `${FILE_CONTRACT} Streams the file with its stored media type. PDFs, PNG, JPEG, GIF and WebP images, and MP4 and WebM videos use inline disposition unless download is 1; every other type downloads. Video codec support depends on the browser. Supports a single byte range. Access is checked on every request, also for a signed downloadUrl.\n\nRequires: read access to the record and the file field, or a valid download token`,
+  description: `${FILE_CONTRACT} Streams the file with its stored media type. PDFs, PNG, JPEG, GIF and WebP images, and MP4 and WebM videos use inline disposition unless download is 1; every other type downloads. Video codec support depends on the browser. Supports a single byte range. With S3 or Vercel Blob storage, a browser session's range request for an MP4 or WebM video is answered with 307 to a presigned storage link valid for 15 minutes; requests with an API key, a bearer token or a token are always served directly. Access is checked on every request, also for a signed downloadUrl.\n\nRequires: read access to the record and the file field, or a valid download token`,
   tags: ["files"],
   security: FILE_SECURITY,
   requestParams: {
@@ -122,6 +122,7 @@ const downloadContentOperation: ZodOpenApiOperationObject = {
       description: "The requested byte range.",
       content: { "application/octet-stream": { schema: BinarySchema } },
     },
+    "307": { description: "A browser session's video range request, sent on to a presigned storage link." },
     "416": { description: "The range starts after the end of the file." },
     ...StructuredApiResponses,
   },

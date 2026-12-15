@@ -10,10 +10,11 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { DownloadRecordFileSchema } from "./record-file.schema";
+import { RECORD_FILE_LINK_SECONDS } from "./record-file-grant";
 import { parseRecordFileRange, recordFileResponseHeaders, recordFileServedInline } from "./record-file-response";
 
 export type RecordFileDownload = {
-  status: 200 | 206 | 416;
+  status: 200 | 206 | 307 | 416;
   headers: Record<string, string>;
   body: ReadableStream<Uint8Array> | null;
 };
@@ -30,10 +31,26 @@ export class DownloadRecordFileInteractor extends AuthenticatedInteractor<Downlo
   }
 
   @Validate(DownloadRecordFileSchema)
-  async invoke({ fileId, range, download }: DownloadRecordFile): Validated<RecordFileDownload> {
+  async invoke({ fileId, range, download, redirectVideoToStorage }: DownloadRecordFile): Validated<RecordFileDownload> {
     const readable = await this.access.readableFile(fileId);
     if (!readable.ok) return readable;
     const file = readable.data;
+    const driver = this.drivers(file.storageDriver);
+    const inline = recordFileServedInline(file.mimeType, download === true);
+    const location =
+      redirectVideoToStorage && range && inline && file.mimeType.startsWith("video/")
+        ? await driver.downloadLink?.({
+            key: file.storageKey,
+            mimeType: file.mimeType,
+            expiresInSeconds: RECORD_FILE_LINK_SECONDS,
+          })
+        : null;
+    if (location) {
+      return {
+        ok: true,
+        data: { status: 307, headers: { location, "cache-control": "private, no-store" }, body: null },
+      };
+    }
     const requested = parseRecordFileRange(range ?? null, file.size);
     if (requested === "unsatisfiable") {
       return {
@@ -45,7 +62,7 @@ export class DownloadRecordFileInteractor extends AuthenticatedInteractor<Downlo
         },
       };
     }
-    const stored = await this.drivers(file.storageDriver).read(file.storageKey, requested ?? undefined);
+    const stored = await driver.read(file.storageKey, requested ?? undefined);
     if (!stored) return failNotFound(CustomErrorCode.recordFileNotFound, ["fileId"]);
     return {
       ok: true,
@@ -55,7 +72,7 @@ export class DownloadRecordFileInteractor extends AuthenticatedInteractor<Downlo
           name: file.name,
           mimeType: file.mimeType,
           size: file.size,
-          inline: recordFileServedInline(file.mimeType, download === true),
+          inline,
           range: requested,
           frameAncestors: this.frameAncestors,
         }),

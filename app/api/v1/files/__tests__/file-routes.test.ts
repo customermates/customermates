@@ -127,8 +127,37 @@ describe("file routes", () => {
     expect(response.headers.get("content-range")).toBe("bytes 0-1/4");
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
     expect(await response.text()).toBe("ab");
-    expect(interactors.readContent).toHaveBeenCalledWith({ fileId: FILE_ID, range: "bytes=0-1", download: true });
+    expect(interactors.readContent).toHaveBeenCalledWith({
+      fileId: FILE_ID,
+      range: "bytes=0-1",
+      download: true,
+      redirectVideoToStorage: true,
+    });
     expect(interactors.readByGrant).not.toHaveBeenCalled();
+  });
+
+  it("passes a browser's redirect to the storage link on and never redirects an API key or bearer request", async () => {
+    const presigned = "https://store.private.blob.vercel-storage.com/company/video?vercel-blob-signature=s";
+    interactors.readContent.mockResolvedValue({
+      ok: true,
+      data: { status: 307, headers: { location: presigned, "cache-control": "private, no-store" }, body: null },
+    });
+    const url = `http://localhost:4105/api/v1/files/${FILE_ID}/content`;
+    const response = await download(new NextRequest(url, { headers: { range: "bytes=0-1" } }), params);
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toBe(presigned);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+
+    const integrations: Array<Record<string, string>> = [
+      { "x-api-key": "key" },
+      { authorization: "Bearer token" },
+      { authorization: "bearer token" },
+    ];
+    for (const headers of integrations) {
+      interactors.readContent.mockClear();
+      await download(new NextRequest(url, { headers: { ...headers, range: "bytes=0-1" } }), params);
+      expect(interactors.readContent).toHaveBeenCalledWith(expect.objectContaining({ redirectVideoToStorage: false }));
+    }
   });
 
   it("uses the signed link instead of the session when a token is present", async () => {
