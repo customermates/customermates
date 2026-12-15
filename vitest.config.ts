@@ -153,7 +153,7 @@ export const domTestFiles = [
   "components/ui/__tests__/sidebar-resize.dom.test.ts",
   "components/shared/__tests__/use-p13n-column-widths.test.ts",
   "components/shared/__tests__/unexpected-error-toaster.test.ts",
-  "core/stores/__tests__/root-store-provider.test.ts",
+  "app/stores/__tests__/root-store-provider.test.ts",
   "core/stores/__tests__/use-hydrated-intl-store.test.ts",
   "features/messaging/__tests__/message-presentation.test.ts",
   "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/__tests__/account-signature-behavior.test.ts",

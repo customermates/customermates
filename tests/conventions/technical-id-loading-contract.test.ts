@@ -23,7 +23,7 @@ describe("technical-id loading contract", () => {
   });
 
   it("guards record hydration and refresh against older requests and closing the drawer", () => {
-    const store = read("core/stores/record-workspace.store.ts");
+    const store = read("app/stores/record-workspace.store.ts");
     const editor = read("app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.store.ts");
     const pending = read("components/records/workspace-record-editor.tsx");
     expect(store).toContain("const opening = ++this.opening");

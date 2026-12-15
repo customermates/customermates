@@ -4,7 +4,7 @@ import type {
   RecordDetailLayoutResult,
   SaveRecordDetailLayoutInput,
 } from "@/features/records/record-detail-layout.schema";
-import { NavigationGuardController } from "../navigation-guard.controller";
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 
 const mocks = vi.hoisted(() => ({
   readRecordDetailLayoutAction: vi.fn(),

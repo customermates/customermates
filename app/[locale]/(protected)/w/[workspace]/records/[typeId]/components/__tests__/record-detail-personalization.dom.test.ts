@@ -11,7 +11,7 @@ import type {
 } from "@/features/records/record-detail-layout.schema";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
-import { RecordDetailLayoutStore } from "@/core/stores/record-detail-layout.store";
+import { RecordDetailLayoutStore } from "@/app/stores/record-detail-layout.store";
 
 const mocks = vi.hoisted(() => ({
   mutateRecordAction: vi.fn(),

@@ -61,7 +61,8 @@ vi.mock("../root.store", () => ({
   },
 }));
 
-import { RootStoreProvider, useRootStore } from "../root-store.provider";
+import { RootStoreProvider } from "../root-store.provider";
+import { useRootStore } from "@/core/stores/root-store.provider";
 
 const mountedRoots: ReactRoot[] = [];
 const mountedContainers: HTMLElement[] = [];

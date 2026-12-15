@@ -16,6 +16,7 @@ function setParams(params: Record<string, string>) {
   for (const listener of mocked.paramListeners) listener();
 }
 const rootStore = {
+  dataViewActions: { saveDataViewStateAction: vi.fn(), selectDataViewAction: vi.fn(() => Promise.resolve()) },
   localeStore: { getTranslation: (key: string) => key },
   recordWorkspaceStore: {
     subscribe: (fn: () => unknown) => {

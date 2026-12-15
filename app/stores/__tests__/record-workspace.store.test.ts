@@ -17,7 +17,7 @@ import { RecordWorkspaceStore } from "../record-workspace.store";
 import { RecordEditorStore } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.store";
 import type { RecordDto } from "@/features/records/record-model.schema";
 import type { RecordEditorResult } from "@/features/records/get-record-editor.interactor";
-import { NavigationGuardController } from "../navigation-guard.controller";
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 
 function fixture() {
   const companyId = randomUUID();

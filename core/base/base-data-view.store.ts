@@ -30,7 +30,6 @@ import { toastZodErrorTree } from "../utils/toast-zod-error-tree";
 import { ViewMode } from "./base-query-builder";
 import { BaseStore } from "./base.store";
 
-import { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction } from "@/app/actions";
 import {
   GROUP_PAGE_SIZE_DEFAULT,
   MAX_AXIS_GROUPS,
@@ -1173,10 +1172,12 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     });
 
     if (this.p13nId && this.viewPersistable) {
-      void selectDataViewAction({
-        surfaceKey: this.p13nId as DataViewSurfaceKey,
-        viewKey: key,
-      }).catch(reportApplicationError);
+      void this.rootStore.dataViewActions
+        .selectDataViewAction({
+          surfaceKey: this.p13nId as DataViewSurfaceKey,
+          viewKey: key,
+        })
+        .catch(reportApplicationError);
     }
 
     const reload = draft ? this.refreshQueryInBackground : this.refreshResolvedInBackground;
@@ -1253,7 +1254,7 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
 
   private saveProposedRename = async (viewKey: string, name: string): Promise<void> => {
     if (!this.p13nId) return;
-    const renamed = await upsertDataViewAction({
+    const renamed = await this.rootStore.dataViewActions.upsertDataViewAction({
       id: viewKey,
       name,
       state: this.viewStateSnapshot({ includeQuery: true }),
@@ -1274,7 +1275,7 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
   private saveProposedView = async (name: string | undefined): Promise<void> => {
     if (!name || !this.p13nId) return;
     const proposedSearch = this.readQueryDraft(this.activeViewKey)?.proposal?.state.searchTerm !== undefined;
-    const created = await upsertDataViewAction({
+    const created = await this.rootStore.dataViewActions.upsertDataViewAction({
       name,
       state: {
         ...this.viewStateSnapshot({ includeQuery: true }),
@@ -1768,7 +1769,8 @@ export abstract class BaseDataViewStore<Entity extends HasId> extends BaseStore 
     const ownsWrite = () => this.canPersistViewState() && (!intent || intent.isCurrent());
     const persist = () => {
       if (!ownsWrite()) return Promise.resolve();
-      return saveDataViewStateAction({ surfaceKey, viewKey, state })
+      return this.rootStore.dataViewActions
+        .saveDataViewStateAction({ surfaceKey, viewKey, state })
         .then((res) => {
           if (!ownsWrite()) return;
           if (!res.ok) {

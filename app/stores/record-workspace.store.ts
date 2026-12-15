@@ -1,6 +1,6 @@
 import { action, makeObservable, observable, reaction, runInAction, toJS } from "mobx";
 import type { RootStore } from "./root.store";
-import type { NavigationGuardState } from "./navigation-guard.controller";
+import type { NavigationGuardState } from "@/core/stores/navigation-guard.controller";
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
 import type { RecordDto, RecordRef, RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordEditorContext } from "@/features/records/get-record-editor.interactor";
@@ -18,7 +18,7 @@ import { RecordDetailLayoutStore, type RecordDetailLayoutNotifications } from ".
 import { toast } from "sonner";
 import { handOffSheet } from "@/components/ui/overlay-contract";
 import { actionData } from "@/core/utils/action-data";
-import type { LinkedRecordsLink } from "@/features/records/linked-records-link";
+import type { LinkedRecordsSelection } from "@/components/records/linked-records-drawer";
 
 type RecordDraftHandoff = {
   presentation: RecordEditorContext;
@@ -28,16 +28,6 @@ type RecordDraftHandoff = {
 };
 
 export type QueuedRecordDraftHandoff = { key: string; actorScope: string | null; draft: RecordDraftHandoff };
-
-export type LinkedRecordsSelection = {
-  source: RecordRef;
-  sourceName: string;
-  link: LinkedRecordsLink;
-  targetTypeId: string;
-  label: string;
-  opener: HTMLElement | null;
-  fallback?: HTMLElement | null;
-};
 
 const recordKey = (ref: RecordRef) => `${ref.typeId}:${ref.recordId}`;
 

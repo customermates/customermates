@@ -96,6 +96,7 @@ function serverEcho(params?: GetQueryParams): GetResult<Item> {
 
 function rootStore(user = { id: "draft-user", companyId: "draft-company" }) {
   return {
+    dataViewActions: { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction },
     loadingOverlayStore: { isLoading: false },
     localeStore: { getTranslation: (key: string) => key },
     userStore: { user },
