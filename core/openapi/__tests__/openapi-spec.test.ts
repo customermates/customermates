@@ -9,6 +9,7 @@ import { GetModelSchema } from "@/features/records/get-record-model.interactor";
 import { ConfigurationContractSchema } from "@/features/records/configuration.schema";
 import { MutateRecordSchema, RecordQuerySchema } from "@/features/records/record-query.schema";
 import { recordApiExamples, recordApiPaths } from "@/features/records/records.openapi";
+import { threadRecordApiPaths } from "@/ee/messaging/thread-records/thread-records.openapi";
 import { RestoreTrashSchema } from "@/features/trash/trash.schema";
 
 type Operation = {
@@ -48,7 +49,8 @@ describe("OpenAPI spec", () => {
   });
 
   it("states the permission every record operation requires", () => {
-    for (const path of Object.keys(recordApiPaths)) expect(post(path).description, path).toMatch(/\n\nRequires: \S/);
+    for (const path of [...Object.keys(threadRecordApiPaths), ...Object.keys(recordApiPaths)])
+      expect(post(path).description, path).toMatch(/\n\nRequires: \S/);
   });
 
   it("documents unexpected errors without a structured body", () => {

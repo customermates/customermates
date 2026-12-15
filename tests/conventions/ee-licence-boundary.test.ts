@@ -27,6 +27,9 @@ const RECORD_HISTORY_FILES = [
   "system-audit-events.ts",
 ];
 const COMPOSITION_ROOT = "core/di.ts";
+const RESPONSE_SCHEMA_EDGES = new Set([
+  "features/activities/activities.schema.ts -> ee/messaging/activities/messaging-activity.schema.ts",
+]);
 const SOURCE_EXTENSIONS = ["", ".ts", ".tsx", "/index.ts", "/index.tsx"];
 
 const toRepoPath = (path: string) => relative(REPO_ROOT, path).split(sep).join("/");
@@ -104,6 +107,7 @@ function enterpriseChain(start: string, clean: Set<string>): string[] | null {
     for (const specifier of runtimeSpecifiers(file)) {
       const target = resolveSource(file, specifier);
       if (!target || target === COMPOSITION_ROOT || seen.has(target)) continue;
+      if (RESPONSE_SCHEMA_EDGES.has(`${file} -> ${target}`)) continue;
       seen.add(target);
       parents.set(target, file);
       queue.push(target);
@@ -115,15 +119,23 @@ function enterpriseChain(start: string, clean: Set<string>): string[] | null {
 
 describe("ee licence boundary", () => {
   it(
-    "keeps the record engine free of run-time imports from ee/",
+    "keeps the record engine and record history free of run-time imports from ee/",
     () => {
-      const direct = sourceFiles(RECORD_ENGINE).flatMap((file) =>
+      const direct = [...sourceFiles(RECORD_ENGINE), ...sourceFiles(RECORD_HISTORY)].flatMap((file) =>
         runtimeSpecifiers(file)
           .map((specifier) => resolveSource(file, specifier))
           .filter((target): target is string => Boolean(target && isEnterprise(target)))
-          .map((target) => `${file} -> ${target}`),
+          .map((target) => `${file} -> ${target}`)
+          .filter((entry) => !RESPONSE_SCHEMA_EDGES.has(entry)),
       );
       expect(direct, "type-only imports from ee/ are allowed; invert run-time ones through a port").toEqual([]);
+      expect(
+        [...RESPONSE_SCHEMA_EDGES].filter((entry) => {
+          const [file, target] = entry.split(" -> ");
+          return !runtimeSpecifiers(file).some((specifier) => resolveSource(file, specifier) === target);
+        }),
+        "remove response schema edges that no longer exist",
+      ).toEqual([]);
     },
     REPO_SCAN_TIMEOUT_MS,
   );
@@ -132,8 +144,7 @@ describe("ee licence boundary", () => {
     "keeps the record engine runnable without ee/ through everything it imports at run time",
     () => {
       const clean = new Set<string>();
-      const chains = sourceFiles(RECORD_ENGINE)
-        .filter((file) => !file.endsWith(".openapi.ts"))
+      const chains = [...sourceFiles(RECORD_ENGINE), ...sourceFiles(RECORD_HISTORY)]
         .flatMap((file) => {
           const chain = enterpriseChain(file, clean);
           return chain ? [chain.join(" -> ")] : [];
