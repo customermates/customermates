@@ -16,8 +16,8 @@ Customermates is a Next.js application with one domain layer shared by the UI, R
 | Path | Responsibility |
 | --- | --- |
 | `core/` | Framework primitives: dependency injection (`core/di.ts`), decorators, validation, errors, API helpers, storage drivers, retrieval, commercial plan catalog, base classes |
-| `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, workspaces in `features/workspace/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
-| `ee/` | Separately licensed enterprise code: subscription, messaging, calendar, hosted assistant (`agent-chat`), AI workspace setup (`workspace-setup`), routines, Knowledge Base crawl and retrieval, operator console, lifecycle, scripts |
+| `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, record history and the activity timeline in `features/activities/`, workspaces in `features/workspace/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
+| `ee/` | Code under the Customermates Enterprise License, a licence boundary (see below): subscription, messaging, calendar, hosted assistant (`agent-chat`), AI workspace setup (`workspace-setup`), routines, Knowledge Base crawl and retrieval, operator console, lifecycle, scripts |
 | `app/` | Next.js pages, server actions, REST, MCP, webhooks, cron, messaging adapters, the client root store (`app/stores/`) |
 | `components/` | Shared UI, forms, data views, editor, design-system composition |
 | `workflows/` | Durable workflow orchestrators and steps |
@@ -39,6 +39,17 @@ Imports point downward: `app` → `components` → `features` and `ee` → `core
 Tests (`__tests__/`, `*.test.ts(x)`), `tests/`, `scripts/`, `prisma/` and root configuration files are outside the rule. `constants/`, `hooks/`, `i18n/` and `packages/` have no layer yet and are not checked; `constants/chart-colors.ts` already imports `features`, so placing them is a later step. Aliased (`@/…`) and relative imports, `export … from`, dynamic `import()` and `import("…")` type references all count.
 
 ESLint enforces the rule with `import/no-restricted-paths`, one override per layer in `.eslintrc.json`. The files that still import upward are listed in the overrides after them; each listing names the edges it still enforces for those files. `tests/conventions/dependency-direction.test.ts` computes the upward imports itself and fails when a file breaks the rule without being listed, when a listed edge no longer exists, and when the list gains an entry that the merge base with `origin/main` does not have. Until the list is on `main`, the merge base has no list to compare with and that last check passes without comparing. The list only shrinks: fix an upward import by moving the code to the layer it belongs to or by passing it in from above, then remove the entry.
+
+## The `ee/` licence boundary
+
+`ee/` is a licence boundary, not a deployment boundary. Files in `ee/` are under the Customermates Enterprise License, everything else under the Sustainable Use License ([LICENSING.md](../../LICENSING.md) decides). Whether code runs in the cloud or on a self-hosted instance says nothing about where it lives: self-hosted builds contain and construct `ee/` too, and open-core code may serve cloud-only behaviour.
+
+- Open-core code must run without `ee/`. `features` → `ee` run-time imports are the edges to reduce; type-only imports carry no run-time dependency and may stay.
+- `ee` may import `features` and `core` freely. When open-core code needs enterprise behaviour, `features` declares a port and `ee` implements it; `core/di.ts` (the composition root) wires the implementation. Example: the activity timeline (`features/activities/`) reads messages, account activity and calendar events through `MessagingActivitySource` and `MessagingActivityIndex` (`features/activities/messaging-activity-source.ts`), implemented in `ee/messaging/activities/`.
+- Code that classifies the record engine's own data belongs to the record engine, even when messaging uses it too: contact-detail providers (`features/records/record-identity-provider.ts`) and identity lookup values (`features/records/identity-lookup.ts`).
+- `tests/conventions/ee-licence-boundary.test.ts` pins the record engine: no file in `features/records/` imports `ee/` at run time, nothing those files import at run time reaches `ee/` (the walk stops at `core/di.ts`; `*.openapi.ts` documentation modules are not followed), and record history lives in `features/activities/`, not in `ee/`.
+
+The cloud/self-hosted switch is `APP_MODE` (`self-hosted`, `cloud` or `demo`, read in `core/config/environment.ts`). Features check it at run time: the entitlement service refuses enterprise features on a self-hosted instance (`ee/subscription/entitlement.service.ts`), `getEffectiveEntitlements` (`ee/subscription/entitlements.ts`) sets the self-hosted plan limits, and the MCP registry drops cloud-only tools (`mcpToolGroupsForAppMode`, [Backend engineering](./backend.md)).
 
 ## Request path
 
