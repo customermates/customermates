@@ -109,7 +109,12 @@ const AGENT_APPROVAL_POLICY: Record<string, AgentApprovalPolicy> = Object.fromEn
 
 export const AGENT_APPROVAL_POLICY_TOOL_NAMES = Object.keys(INTERNAL_APPROVAL_POLICY);
 
-export const AGENT_DESTRUCTIVE_APPROVAL_FREE_TOOL_NAMES = ["discard_message_draft"] as const;
+export const AGENT_DESTRUCTIVE_APPROVAL_FREE_TOOL_NAMES = [
+  "cancel_crm_operation",
+  "discard_message_draft",
+  "send_chat_message",
+  "send_email",
+] as const;
 
 function policyFor(identity: AgentToolIdentity): AgentApprovalPolicy | undefined {
   if (!isInternalToolIdentity(identity)) return undefined;

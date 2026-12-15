@@ -38,11 +38,12 @@ Les annuaires peuvent découvrir le serveur sans connexion au CRM à l’adresse
 
 ## Édition pour les annuaires [#directory-edition]
 
-Un second point d’accès, `<BASE_URL>/api/v1/mcp/directory`, sert une édition plus restreinte du même serveur pour les annuaires de connecteurs comme celui de Claude. La connexion fonctionne de la même façon (OAuth ou clé d’API, avec les mêmes autorisations), et ses métadonnées OAuth sont servies à `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Elle diffère du point d’accès principal sur trois points :
+Un second point d’accès, `<BASE_URL>/api/v1/mcp/directory`, sert une édition plus restreinte du même serveur pour les annuaires de connecteurs comme celui de Claude. La connexion fonctionne de la même façon (OAuth ou clé d’API, avec les mêmes autorisations), et ses métadonnées OAuth sont servies à `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Elle diffère du point d’accès principal sur quatre points :
 
 - **Aucun outil de messagerie instantanée ni de réseau social.** `send_chat_message`, les outils de publications et de demandes de mise en relation et ceux de LinkedIn Sales Navigator ne sont pas listés, et `connect_messaging_account` ne connecte que des comptes Gmail (`google`), Outlook et IMAP.
 - **Des e-mails seulement aux personnes que l’espace de travail connaît.** `send_email` n’envoie qu’aux adresses enregistrées comme coordonnées sur une fiche du CRM que l’utilisateur peut lire, ou aux participants du fil auquel il répond, avec au plus 10 destinataires entre À, Cc et Cci. Tout autre e-mail est refusé avant l’envoi ; enregistrez-le comme brouillon avec `save_message_draft` et envoyez-le depuis la boîte de réception.
 - **D’abord un aperçu pour quatre actions.** Créer un webhook ou changer son URL (`manage_webhooks`), publier une vue publiquement (`manage_data_views` publish avec `public: true`) et déconnecter un compte (`manage_connected_accounts` disconnect) renvoient d’abord un aperçu et un `confirmationToken` et ne changent rien. Le même appel avec ce jeton exécute l’action. Le jeton est lié à l’utilisateur, à l’espace de travail et aux arguments exacts, et expire au bout de 15 minutes. L’action demande donc deux appels d’outil : un client qui demande l’accord avant chaque appel le demande deux fois, avec l’aperçu entre les deux ; le serveur lui-même ne demande rien à personne.
+- **Des forfaits sans incitation à passer à un forfait supérieur.** Les instructions du serveur ne contiennent ni rappel de fin d’essai ni suggestion de mise à niveau, et un appel refusé pour une limite de forfait renvoie vers la page publique des tarifs (`pricingUrl`) au lieu des paramètres de facturation de l’espace de travail.
 
 Tout le reste fonctionne comme sur le point d’accès principal, et le point d’accès principal, l’assistant intégré et les connecteurs existants ne changent pas. La carte publique de l’édition se trouve à `<BASE_URL>/.well-known/mcp/directory/server-card.json`. L’édition n’existe que sur Customermates Cloud ; une instance auto-hébergée répond `404` à cette adresse.
 
@@ -207,7 +208,7 @@ Customermates expose jusqu’à [[derived.mcp.tools.total]] outils MCP, tous act
 {/* mcp-catalog:flags */}
 **Lecture seule :** `discover_record_types`, `get_record_model`, `query_crm_records`, `search_crm_records`, `resolve_record_identifiers`, `lookup_address`, `check_address`, `read_crm_record`, `preview_crm_deletion`, `query_crm_measure`, `read_crm_operation`, `read_trash`, `export_crm_records`, `get_workspace_context`, `list_users`, `list_workspaces`, `get_workspace_setup_status`, `get_messaging_threads`, `get_activities`, `get_calendars`, `get_social_posts`, `get_social_post_engagement`, `get_social_profile`, `linkedin_search_sales_leads`, `linkedin_search_sales_companies`, `linkedin_get_sales_search_parameters`, `search_docs`, `get_docs_page`, `search`, `fetch`
 
-**Peut supprimer des données :** `mutate_crm_record`, `manage_trash`, `import_crm_records`, `manage_data_views`, `manage_calendar`, `manage_wiki_pages`, `discard_message_draft`, `manage_connected_accounts`, `schedule_meeting`, `manage_booking_links`, `configure_record_model`, `manage_widgets`, `manage_routines`, `manage_rules`, `manage_webhooks`, `manage_incoming_webhooks`, `manage_team`, `manage_roles`
+**Irréversible ou supprime des données :** `mutate_crm_record`, `cancel_crm_operation`, `manage_trash`, `import_crm_records`, `manage_record_files`, `manage_data_views`, `manage_calendar`, `manage_forms`, `manage_wiki_pages`, `send_chat_message`, `send_email`, `discard_message_draft`, `manage_connected_accounts`, `schedule_meeting`, `manage_booking_links`, `manage_social_relations`, `publish_social_post`, `comment_on_social_post`, `configure_record_model`, `manage_widgets`, `manage_routines`, `manage_rules`, `manage_webhooks`, `manage_incoming_webhooks`, `manage_team`, `manage_roles`, `request_support`
 {/* /mcp-catalog */}
 
 Le schéma JSON complet de chaque outil est disponible en direct via `POST /api/v1/mcp` avec `method: "tools/list"`.
@@ -275,7 +276,7 @@ Lire un enregistrement par typeId et recordId, avec les valeurs typées, le text
 
 Créer, mettre à jour, supprimer, lier ou délier par une seule opération validée. Fournir expectedRevision et une idempotencyKey ; les mises à jour et les suppressions exigent aussi la version actuelle de l’enregistrement. Utiliser des tableaux typés d’affectation de champs ; `{ fieldId, append }` ajoute du Markdown après une ligne vide à un champ Texte enrichi ou Texte, et une mise à jour qui ne fait qu’ajouter n’entre jamais en conflit avec une version plus récente de l’enregistrement. Les entrées omises restent inchangées ; null efface une entrée facultative. Les champs calculés sont en lecture seule. Prévisualiser d’abord une suppression et passer expectedImpactHash. Les résultats en attente portent un ID d’opération. Delete déplace les enregistrements, leurs lignes de sous-liste et les enregistrements en cascade vers la Corbeille pendant 30 jours et renvoie un trashBatchId pour les restaurer ; permanent: true les supprime définitivement sur-le-champ et exige l’expectedImpactHash de preview_crm_deletion. Le remplacement complet d’un texte enrichi exige `{kind: "richText", documentJson: "<ProseMirror document JSON string>"}` ; le Markdown est renvoyé à la lecture mais n’est pas une entrée de remplacement complet. En cas de conflit de version, relire et réessayer avec l’expectedVersion actuel ; l’erreur MCP inclut les versions actuelles lisibles.
 
-**Peut supprimer des données.** Obligatoire : `expectedRevision`, `idempotencyKey`, `mutation`.
+**Irréversible ou supprime des données.** Obligatoire : `expectedRevision`, `idempotencyKey`, `mutation`.
 
 #### `preview_crm_deletion`
 
@@ -299,7 +300,7 @@ Lire une opération durable par operationId jusqu’à ce qu’elle se termine, 
 
 Annuler une opération avant sa publication et conserver l’état complet précédent du CRM. Les opérations terminées ne peuvent pas être annulées. L’annulation est autorisée côté backend et ne revient pas sur des données déjà publiées.
 
-Obligatoire : `operationId`.
+**Irréversible ou supprime des données.** Obligatoire : `operationId`.
 
 #### `resume_crm_operation`
 
@@ -317,7 +318,7 @@ Lister les éléments supprimés de la Corbeille, du plus récent au plus ancien
 
 Restaurer des éléments de la Corbeille (ou tous les éléments d’une même suppression par son batchId), prévisualiser exactement ce que supprime une suppression définitive, supprimer des éléments définitivement, ou vider la Corbeille en tant qu’administrateur. Supprimer définitivement des éléments exige le droit de suppression sur chacun d’eux. La suppression définitive est irréversible et efface de l’historique les valeurs des enregistrements supprimés. La suppression d’un champ retire des vues enregistrées les filtres, colonnes, tris et regroupements devenus invalides ; son aperçu et son résultat listent les vues et les widgets concernés. Restaurer le champ ne recrée pas ces paramètres. Une restauration ultérieure d’un champ ou d’une vue signale les paramètres de vue retirés dans droppedViewReferences. delete_permanently et empty exigent l’impactHash de la prévisualisation comme expectedImpactHash.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `itemIds`, `batchId`, `all`, `expectedImpactHash`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `itemIds`, `batchId`, `all`, `expectedImpactHash`.
 
 #### `export_crm_records`
 
@@ -329,13 +330,13 @@ Exporter une liste sous forme du document JSON de l’action Exporter en JSON de
 
 Créer ou mettre à jour jusqu’à 100 enregistrements et 500 liaisons ou suppressions de liaison d’une liste en un seul appel atomique (mode create ou update), vérifié par rapport à la révision actuelle du schéma. Les lignes sont partielles : les champs omis restent vides à la création et inchangés à la mise à jour, et le mode update applique des valeurs différentes enregistrement par enregistrement. Une ligne invalide fait rejeter tout le document. Exige un accès en création ou en modification sur la liste.
 
-**Peut supprimer des données.** Obligatoire : `document`, `mode`, `idempotencyKey`.
+**Irréversible ou supprime des données.** Obligatoire : `document`, `mode`, `idempotencyKey`.
 
 #### `manage_record_files`
 
 Téléverser, joindre, renommer et lire des fichiers de champs Fichier. upload prend un contenu base64 jusqu’à 3 Mo et, avec recordId, écrit aussitôt le fichier dans le champ de cet enregistrement, en l’ajoutant ou en remplaçant les fichiers qui s’y trouvent ; create_upload renvoie une URL PUT et des en-têtes pour exactement size octets, valables 15 minutes, après quoi vous écrivez le fileId dans le champ avec attach ou mutate_crm_record. attach écrit un fichier en attente que vous avez téléversé, comme un fichier que l’utilisateur a donné à Mate dans un chat, dans le champ Fichier d’un enregistrement sous forme de mise à jour d’enregistrement (ajout ou remplacement, expectedVersion) ; à partir de là, les règles d’accès de l’enregistrement s’appliquent au fichier. read renvoie les détails du fichier, un lien de téléchargement valable 15 minutes et, une fois extrait, son texte par blocs avec offset et nextOffset. rename donne un nouveau nom à un fichier ; un nom sans extension conserve l’extension actuelle, les dossiers sont refusés, et pour un fichier sur un enregistrement il s’agit d’une mise à jour d’enregistrement qui exige l’accès en modification au champ. Les téléversements comptent dans le stockage de l’espace de travail. search trouve les fichiers que vous pouvez lire par les mots de leur texte et renvoie chacun avec son enregistrement, un extrait et l’offset à partir duquel lire. Pour retirer un fichier, écrire la liste du champ sans son id avec mutate_crm_record.
 
-Obligatoire : `action`. Facultatif : `typeId`, `fieldId`, `name`, `mimeType`, `content`, `size`, `recordId`, `mode`, `expectedVersion`, `fileId`, `offset`, `query`, `limit`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `typeId`, `fieldId`, `name`, `mimeType`, `content`, `size`, `recordId`, `mode`, `expectedVersion`, `fileId`, `offset`, `query`, `limit`.
 {/* /mcp-catalog */}
 
 ### Mise à jour par lot via les identifiants de canal [#batch-identifier-update]
@@ -461,7 +462,7 @@ Lire la configuration par Mate de l’espace de travail, avec `status` (intervie
 
 Découvrir, inspecter, créer, mettre à jour, sélectionner, réinitialiser et supprimer vos vues enregistrées, en partager une en lecture seule avec l’espace de travail ou des rôles choisis, et publier par lien public une vue de tableau de bord ou de liste dont vous êtes l’auteur, ce qui exige l’autorisation Liens publics et des liens publics autorisés dans l’espace de travail. Découvrir d’abord la surfaceKey ; les surfaces génériques d’enregistrements utilisent des ID de type stables. Les mises à jour ne modifient que les paramètres fournis ; un regroupement peut porter jusqu’à 8 synthèses (somme, moyenne, min ou max d’un champ nombre ou montant). Les listes d’enregistrements avec un champ de date proposent aussi la disposition calendrier : viewMode calendar avec la date, la date de fin facultative et les champs de couleur, et le mode mois, semaine ou agenda. La réinitialisation supprime vos personnalisations : la liste affiche tous les champs dans leur ordre configuré sous forme de tableau non regroupé, sans modifier les enregistrements. La suppression d’une vue exige son nom et son ID actuels exacts ; une discordance renvoie une erreur précise, alors qu’un ID inconnu renvoie introuvable. La suppression la déplace vers la Corbeille (une vue de tableau de bord emporte ses widgets), jamais ses enregistrements. Les listes de configurations et de vues sont paginées et consultables.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `surfaceKey`, `viewKey`, `section`, `page`, `pageSize`, `query`, `name`, `fields`, `visibility`, `roleIds`, `public`, `expiresAt`, `state`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `surfaceKey`, `viewKey`, `section`, `page`, `pageSize`, `query`, `name`, `fields`, `visibility`, `roleIds`, `public`, `expiresAt`, `state`.
 
 #### `manage_record_detail_layout`
 
@@ -473,13 +474,13 @@ Obligatoire : `typeId`, `action`. Facultatif : `expectedRevision`, `idempotenc
 
 Lire et modifier votre calendrier personnel : options liste les listes avec des champs de date et vos calendriers connectés, read renvoie la configuration et indique si la valeur par défaut s’applique encore (le premier champ de date simple de chaque liste, sinon sa première période, jusqu’à 12 listes), update prend une config avec seulement les clés à modifier et vérifie chaque liste, champ, filtre et calendrier, et reset revient à la valeur par défaut. subscriptions liste les URL d’abonnement à votre calendrier et revoke en désactive une définitivement par id. Les enregistrements, les évènements de calendrier et les calendriers des autres utilisateurs ne changent jamais.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `config`, `id`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `config`, `id`.
 
 #### `manage_forms`
 
 Un seul outil avec un commutateur `action` : list, get, fields, create, update, disable. Un formulaire est une page publique, avec un code d’intégration iframe, qui permet à n’importe qui d’ajouter une fiche à une liste sans se connecter. `fields` renvoie les champs qu’un formulaire peut utiliser et les listes de personnes dont il peut lier une personne (trouvée ou créée par e-mail, une personne par e-mail) ; lisez-le avant create. create et update prennent toute la définition dans `config` : titre, description, libellé du bouton, champs avec libellé, texte d’aide et caractère obligatoire, texte de consentement avec lien de confidentialité, message de confirmation ou redirection et langue ; update la remplace et disable désactive le lien immédiatement. Une liste a un seul formulaire. Les envois créent la fiche au nom du membre qui a activé le formulaire en dernier, avec le formulaire comme source. L’offre Free limite les envois par mois et affiche un badge. Exige Créer sur Liens publics et les liens publics autorisés dans les paramètres de l’espace de travail.
 
-Obligatoire : `action`. Facultatif : `id`, `typeId`, `name`, `enabled`, `config`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `id`, `typeId`, `name`, `enabled`, `config`.
 {/* /mcp-catalog */}
 
 ### Base de connaissances [#workspace-wiki]
@@ -489,7 +490,7 @@ Obligatoire : `action`. Facultatif : `id`, `typeId`, `name`, `enabled`, `confi
 
 Lister, rechercher, lire, créer, mettre à jour, réordonner (déplacer avant ou après une autre page) ou supprimer (déplacer vers la Corbeille) des pages de la Base de connaissances, chacune étant une page de connaissances, une procédure avec un déclencheur « quand l’utiliser », ou l’unique guide opérationnel. Une mise à jour peut modifier des parties d’une page (rechercher et remplacer, ou une section par son ancre) au lieu de la renvoyer en entier, indiquer qui tient la page à jour et la marquer comme vérifiée. links renvoie les pages qui pointent vers une page et celles vers lesquelles elle pointe, ou, pour toute la Base de connaissances, les pages vers lesquelles aucune autre ne pointe et les pages dont des liens mènent à des pages supprimées. Les mises à jour et les suppressions exigent la dernière valeur updatedAt ; create peut exiger atomiquement une Base de connaissances vide.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `id`, `query`, `offset`, `anchor`, `maxChars`, `page`, `pageSize`, `pages`, `requireEmpty`, `expectedUpdatedAt`, `targetId`, `placement`, `title`, `markdown`, `edits`, `kind`, `whenToUse`, `owner`, `verified`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `id`, `query`, `offset`, `anchor`, `maxChars`, `page`, `pageSize`, `pages`, `requireEmpty`, `expectedUpdatedAt`, `targetId`, `placement`, `title`, `markdown`, `edits`, `kind`, `whenToUse`, `owner`, `verified`.
 {/* /mcp-catalog */}
 
 ### Messagerie [#messaging]
@@ -521,13 +522,13 @@ Trois modes : list: "calendars" (par défaut) liste les calendriers des comptes
 
 Livre immédiatement. Avec threadId, répond dans un chat existant ou envoie le brouillon d’une conversation qui n’existe que sous forme de brouillon ; avec connectedAccountId plus attendeeIdentifiers, en démarre un nouveau (chatName facultatif nomme un groupe). Pour envoyer un brouillon enregistré, passer à la fois draftMessageId et draftRevision ; chaque révision de brouillon n’est envoyée qu’une fois au plus, et répéter l’appel renvoie le premier résultat avec `repeated: true`. Les nouveaux chats LinkedIn utilisent Classic par défaut ; définir linkedinProduct sur sales_navigator ou recruiter pour envoyer un InMail (exige inmailSubject), ou inmail:true pour envoyer un InMail à quelqu’un hors de votre réseau avec Classic.
 
-Obligatoire : `text`. Facultatif : `threadId`, `draftMessageId`, `draftRevision`, `connectedAccountId`, `attendeeIdentifiers`, `chatName`, `linkedinProduct`, `inmail`, `inmailSubject`, `inmailSignature`.
+**Irréversible ou supprime des données.** Obligatoire : `text`. Facultatif : `threadId`, `draftMessageId`, `draftRevision`, `connectedAccountId`, `attendeeIdentifiers`, `chatName`, `linkedinProduct`, `inmail`, `inmailSubject`, `inmailSignature`.
 
 #### `send_email`
 
 Livre immédiatement. Envoyer ou répondre depuis un compte e-mail connecté ; l’envoi d’un brouillon enregistré exige à la fois draftMessageId et draftRevision, et threadId peut être la conversation du brouillon lui-même. Chaque révision de brouillon n’est envoyée qu’une fois au plus : répéter l’appel renvoie le premier résultat avec `repeated: true`, et un brouillon modifié ou dont l’envoi précédent n’a pas pu être confirmé est refusé sans envoi. La signature activée du compte est ajoutée automatiquement : n’écrivez donc jamais de formule de politesse dans le corps.
 
-Obligatoire : `to`, `subject`, `body`. Facultatif : `threadId`, `connectedAccountId`, `cc`, `bcc`, `bodyFormat`, `attachments`, `fileIds`, `draftMessageId`, `draftRevision`.
+**Irréversible ou supprime des données.** Obligatoire : `to`, `subject`, `body`. Facultatif : `threadId`, `connectedAccountId`, `cc`, `bcc`, `bodyFormat`, `attachments`, `fileIds`, `draftMessageId`, `draftRevision`.
 
 #### `save_message_draft`
 
@@ -539,7 +540,7 @@ Obligatoire : `body`. Facultatif : `threadId`, `connectedAccountId`, `recipien
 
 Supprimer la révision exacte du brouillon enregistré à l’aide de l’ID de son message et de son jeton de révision opaque.
 
-**Peut supprimer des données.** Obligatoire : `messageId`, `draftRevision`.
+**Irréversible ou supprime des données.** Obligatoire : `messageId`, `draftRevision`.
 
 #### `update_messaging_thread`
 
@@ -569,19 +570,19 @@ Obligatoire : `channel`.
 
 Lister vos comptes connectés avec leurs dossiers et leurs paramètres d’e-mail, et modifier un compte dont vous êtes propriétaire : choisir les dossiers e-mail synchronisés, définir la signature et l’apparence des e-mails, le partager avec l’espace de travail ou le rendre privé, le resynchroniser ou le déconnecter. La déconnexion est irréversible. Exige Modifier sur Messages de la boîte de réception, et Supprimer pour déconnecter.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `id`, `selectedFolderIds`, `signature`, `settings`, `shared`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `id`, `selectedFolderIds`, `signature`, `settings`, `shared`.
 
 #### `schedule_meeting`
 
 Créer, déplacer et annuler des réunions dans le calendrier Google ou Microsoft connecté de l’appelant et trouver des créneaux libres.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `record`, `id`, `calendarId`, `title`, `description`, `location`, `startsAt`, `durationMinutes`, `endsAt`, `timeZone`, `startDate`, `endDate`, `attendees`, `videoLink`, `sendInvites`, `scope`, `records`, `followUp`, `from`, `days`, `workingHours`, `bufferMinutes`, `comment`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `record`, `id`, `calendarId`, `title`, `description`, `location`, `startsAt`, `durationMinutes`, `endsAt`, `timeZone`, `startDate`, `endDate`, `attendees`, `videoLink`, `sendInvites`, `scope`, `records`, `followUp`, `from`, `days`, `workingHours`, `bufferMinutes`, `comment`.
 
 #### `manage_booking_links`
 
 Lister, créer, modifier et supprimer des pages de réservation publiques qui permettent à chacun de réserver une réunion dans le calendrier de l’appelant.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Publications sociales [#social-posts]
@@ -611,19 +612,19 @@ Un profil de personne ou d’entreprise. Pour une personne, utiliser `profileTyp
 
 Demandes de connexion : lister les invitations (reçues par défaut, ou vos propres invitations envoyées/sortantes via direction), inviter avec `get_social_profile.id` (envoie une vraie demande), accepter ou annuler par invitationId.
 
-Obligatoire : `action`, `connectedAccountId`. Facultatif : `identifier`, `message`, `invitationId`, `direction`, `cursor`, `offset`, `limit`.
+**Irréversible ou supprime des données.** Obligatoire : `action`, `connectedAccountId`. Facultatif : `identifier`, `message`, `invitationId`, `direction`, `cursor`, `offset`, `limit`.
 
 #### `publish_social_post`
 
 Publie une vraie publication depuis un compte LinkedIn ou Instagram connecté, éventuellement avec des fichiers d’un champ Fichier d’un enregistrement (plusieurs images forment un carrousel, sinon une seule vidéo ou un seul document, 25 Mo au plus au total) et un premier commentaire publié juste après. `visibility=relations_only` limite une publication LinkedIn aux relations du compte. Renvoie l’`id` de la publication (utilisable comme `postId` de `get_social_posts`), `share_url`, `created_at` et `comment_id` ; quand le premier commentaire échoue, la publication reste en ligne et `comment_error` en indique la raison. Avec une `idempotencyKey`, répéter l’appel identique renvoie le premier résultat avec `repeated: true`. Sur LinkedIn, `postAs` publie au nom d’une page entreprise que le compte administre (le premier commentaire aussi), et `quotedPostId` republie cette publication : sans texte, c’est un simple repost, avec texte, un repost avec commentaire.
 
-Obligatoire : `connectedAccountId`, `text`. Facultatif : `fileIds`, `visibility`, `firstComment`, `postAs`, `quotedPostId`, `idempotencyKey`.
+**Irréversible ou supprime des données.** Obligatoire : `connectedAccountId`, `text`. Facultatif : `fileIds`, `visibility`, `firstComment`, `postAs`, `quotedPostId`, `idempotencyKey`.
 
 #### `comment_on_social_post`
 
 Publie un vrai commentaire sous une publication LinkedIn ou Instagram depuis un compte connecté, ou avec `replyToCommentId` une réponse à un commentaire de cette publication. Sur LinkedIn, `commentAs` commente au nom d’une page entreprise que le compte administre. Renvoie l’`id` du commentaire. Avec une `idempotencyKey`, répéter l’appel identique renvoie le premier résultat avec `repeated: true`.
 
-Obligatoire : `connectedAccountId`, `postId`, `text`. Facultatif : `replyToCommentId`, `commentAs`, `idempotencyKey`.
+**Irréversible ou supprime des données.** Obligatoire : `connectedAccountId`, `postId`, `text`. Facultatif : `replyToCommentId`, `commentAs`, `idempotencyKey`.
 
 #### `linkedin_search_sales_leads`
 
@@ -726,7 +727,7 @@ Un résultat en attente renvoie un identifiant d’opération. Lisez sa progress
 
 Prévisualiser ou appliquer un lot de configuration typé contenant des types, des champs, des relations, des calculs et des préréglages d’accès. Conserver les mêmes expectedRevision, idempotencyKey et opérations entre l’aperçu et l’application. Les références temporaires $client relient atomiquement les nouvelles définitions. Les calculs utilisent un programme de nœuds borné, jamais du code exécutable. La gestion du schéma est distincte de l’accès aux enregistrements ; les attributions de rôles et les synthèses publiées exigent leur propre autorité. Utiliser delete pour déplacer une liste, un champ ou une relation vers la Corbeille ; l’élément peut être restauré ou supprimé définitivement avec manage_trash. Pour la suppression d’un champ, preview.deletion.cleaned et deletionCleaned dans le résultat de l’application nomment les vues, les dispositions et les widgets modifiés automatiquement ; references liste les ID nouvellement résolus, pas les consommateurs. Le statut d’une opération en attente donne retryAfterMs comme délai minimal avant d’interroger à nouveau.
 
-**Peut supprimer des données.** Obligatoire : `action`, `change`.
+**Irréversible ou supprime des données.** Obligatoire : `action`, `change`.
 {/* /mcp-catalog */}
 
 ### Widgets [#widgets]
@@ -740,7 +741,7 @@ La source fixe la granularité de l’agrégation. Le reporting des affaires com
 
 Lister ou lire des widgets ; créer, mettre à jour ou supprimer des configurations de graphique, d’activité, de calendrier et de carte. Les graphiques utilisent measure et displayOptions ; les chronologies utilisent activityQuery et showFilters ; les widgets de calendrier utilisent calendarQuery (enregistrements à venir avec une section en retard, ou une grille de chaleur mensuelle de comptes ou de sommes quotidiens) et les widgets de carte utilisent mapQuery (enregistrements placés à l’emplacement stocké dans un champ d’adresse, colorés et dimensionnés par des champs), les deux avec showFilters. Toutes les écritures exigent expectedRevision et idempotencyKey, plus expectedVersion pour les mises à jour. Un measure, activityQuery, calendarQuery, mapQuery ou displayOptions fourni remplace cette valeur en entier. Les portées de chronologie et les filtres typés utilisent des références stables d’enregistrement et de type, avec des filtres d’inclusion, d’exclusion, de compte et de conversation. get lit un widget de calendrier pour une autre fenêtre de 42 jours au plus. Les modèles partagés appliquent l’accès aux données de chaque lecteur. Les écritures acceptent un layout facultatif `{x, y, w, h}` sur la grille de 12 colonnes, enregistré dans le même appel ; sans lui, un nouveau widget prend la première place libre et un widget mis à jour reste en place, et les positions qui se chevauchent sont refusées. list renvoie la disposition actuelle de chaque widget. viewId place un widget sur une vue de tableau de bord (une vue enregistrée de la surface dashboard de manage_data_views) ; sans lui, un nouveau widget va sur la vue de tableau de bord courante de l’appelant. Delete déplace la configuration du widget vers la Corbeille, jamais ses enregistrements sources.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `kind`, `id`, `ids`, `name`, `expectedRevision`, `expectedVersion`, `idempotencyKey`, `measure`, `displayOptions`, `isTemplate`, `activityQuery`, `calendarQuery`, `mapQuery`, `showFilters`, `layout`, `window`, `viewId`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `kind`, `id`, `ids`, `name`, `expectedRevision`, `expectedVersion`, `idempotencyKey`, `measure`, `displayOptions`, `isTemplate`, `activityQuery`, `calendarQuery`, `mapQuery`, `showFilters`, `layout`, `window`, `viewId`.
 {/* /mcp-catalog */}
 
 ### Routines [#routines]
@@ -750,13 +751,13 @@ Lister ou lire des widgets ; créer, mettre à jour ou supprimer des configurat
 
 Un seul outil avec un commutateur `action` : list, runs, create, update, pause, run_now, delete. Une routine est un ensemble de consignes enregistrées que l’assistant exécute selon un planning cron ou quand un évènement du CRM se déclenche. Omettre `enabled` à la création enregistre un brouillon qui ne s’exécute pas : passer `enabled: true` pour l’activer ; l’assistant hébergé doit indiquer `enabled` explicitement et rédige un brouillon sauf si l’utilisateur a demandé l’activation. Un changement de `triggerKind` doit arriver avec le planning ou les évènements de ce type. pause désactive la routine et fait passer ses exécutions en file à skipped, ce que la réactivation n’annule pas ; seul un administrateur système actif peut mettre en pause ou supprimer une routine. run_now ne s’applique qu’aux routines planifiées, et seulement à une routine activée dont l’appelant est propriétaire. Il refuse le travail IA en pause, les propriétaires inactifs et les crédits épuisés avant la mise en file. Une pause de la plateforme Customermates renvoie `platformPaused` ; les administrateurs de l’espace de travail ne peuvent pas la lever. Une routine mise en pause par un administrateur de l’espace de travail utilise `adminPaused` ; les exécutions de test manuelles utilisent toujours `triggerKind: schedule`. Les exécutions sont paginées par `cursor` et portent le statut, le résumé, le déclencheur et la raison de blocage du bloc `error`. delete déplace la routine vers la Corbeille, où elle cesse de s’exécuter jusqu’à ce que manage_trash la restaure. list renvoie par défaut des résumés compacts : nom, propriétaire, déclencheur et état activé. Passer includePrompts: true pour obtenir les configurations complètes avec les consignes, ou owner: "mine" pour les routines dont vous êtes propriétaire.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `id`, `cursor`, `page`, `pageSize`, `searchTerm`, `owner`, `includePrompts`, `name`, `prompt`, `enabled`, `triggerKind`, `cronExpression`, `timezone`, `triggerEvents`, `recordTrigger`, `recordSources`, `expectedSchemaRevision`, `debounceSeconds`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `id`, `cursor`, `page`, `pageSize`, `searchTerm`, `owner`, `includePrompts`, `name`, `prompt`, `enabled`, `triggerKind`, `cronExpression`, `timezone`, `triggerEvents`, `recordTrigger`, `recordSources`, `expectedSchemaRevision`, `debounceSeconds`.
 
 #### `manage_rules`
 
 Un seul outil avec un sélecteur `action` : list, get, runs, create, update, enable, disable, delete, preview. Une règle est une automatisation déterministe « quand, si, alors » qui s’exécute sans IA sur tous les forfaits et sur les instances auto-hébergées : un déclencheur (enregistrement créé ou modifié, champ modifié, date atteinte avec un décalage en jours, message reçu, formulaire envoyé, webhook entrant), des conditions facultatives sur l’enregistrement déclencheur et des effets ordonnés (définir un champ, créer un enregistrement comme une action, notifier des membres, appeler un webhook). Une règle s’exécute une fois par enregistrement et par occurrence, en tant que son propriétaire et avec ses droits ; ses propres modifications ne la relancent jamais. Sans `enabled`, create produit une règle ACTIVE, et le forfait limite le nombre de règles actives (`automationRuleLimitReached`). `trigger`, `conditions` et `effects` remplacent leur valeur précédente lors d’un update. Seul le propriétaire peut modifier ou activer une règle ; un administrateur peut aussi la désactiver ou la supprimer. delete supprime définitivement la règle et son historique. preview liste les enregistrements qu’une règle de date toucherait au prochain passage. runs renvoie l’historique avec le résultat de chaque effet. [Automatisations](/docs/app-automations) explique les écrans, les notifications et les limites des forfaits.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `id`, `name`, `enabled`, `trigger`, `conditions`, `effects`, `typeId`, `owner`, `page`, `pageSize`, `cursor`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `id`, `name`, `enabled`, `trigger`, `conditions`, `effects`, `typeId`, `owner`, `page`, `pageSize`, `cursor`.
 {/* /mcp-catalog */}
 
 ### Webhooks [#webhooks]
@@ -766,13 +767,13 @@ Un seul outil avec un sélecteur `action` : list, get, runs, create, update, ena
 
 Un seul outil avec un commutateur `action` : list, get, create, update, delete, plus le journal des livraisons (action list_deliveries, limité à l’url actuelle d’un webhook quand vous passez son `id`) et la nouvelle livraison (action resend_delivery). Les lectures exigent l’accès en lecture Tous sur API et webhooks ; create et resend_delivery exigent Créer, update exige Modifier et delete exige Supprimer sur API et webhooks.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `recordTrigger`, `recordSources`, `recordOwnerUserId`, `expectedSchemaRevision`, `id`, `url`, `description`, `events`, `secret`, `headers`, `bodyTemplate`, `enabled`, `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `recordTrigger`, `recordSources`, `recordOwnerUserId`, `expectedSchemaRevision`, `id`, `url`, `description`, `events`, `secret`, `headers`, `bodyTemplate`, `enabled`, `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
 
 #### `manage_incoming_webhooks`
 
 Un seul outil avec un commutateur `action` : list, get, fields, create, update, delete, test, deliveries. Un webhook entrant donne à une liste une URL secrète qui crée ou met à jour des fiches à partir de JSON envoyé : `mapping` associe des chemins JSON à des champs, et le mode upsert met à jour la fiche dont le champ de rapprochement égale la valeur. Une vérification facultative de signature HMAC-SHA256, une limite de corps de 256 Ko et des limites de débit s’appliquent. `test` montre ce qu’un corps écrirait sans l’écrire, `deliveries` est le journal avec le résultat de chaque requête, et update avec `rotateUrl` remplace l’URL. Les lectures exigent l’accès en lecture Tous sur API et webhooks ; create exige Créer, update Modifier et delete Supprimer sur API et webhooks, et le cloud exige une offre avec webhooks.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `id`, `typeId`, `name`, `mapping`, `enabled`, `signatureHeader`, `signingSecret`, `samplePayload`, `rotateUrl`, `payload`, `limit`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `id`, `typeId`, `name`, `mapping`, `enabled`, `signatureHeader`, `signingSecret`, `samplePayload`, `rotateUrl`, `payload`, `limit`.
 {/* /mcp-catalog */}
 
 ### Administration et équipe [#admin-and-team]
@@ -788,13 +789,13 @@ Facultatif : `firstName`, `lastName`, `avatarUrl`, `theme`, `displayLanguage`, 
 
 Inviter des membres par e-mail (action invite, jusqu’à 20, envoie de vrais e-mails d’invitation), renvoyer le lien d’invitation (invite_link), modifier le rôle et le statut d’un membre (update_member) ou retirer un membre de l’espace de travail (remove_member). Pour update_member et remove_member, identifier le membre par userId ou email ; si vous fournissez les deux, ils doivent correspondre. remove_member met fin à l’accès du membre, révoque ses clés API pour cet espace de travail, y arrête ses connexions MCP, déconnecte les canaux qu’il y a connectés et refuse une demande en attente ; il envoie au membre retiré un vrai e-mail (aucun pour une demande refusée), et ses enregistrements restent. invite et invite_link exigent Créer sur Utilisateurs et rôles ; update_member et remove_member exigent Modifier, comme REST.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `emails`, `userId`, `email`, `roleId`, `status`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `emails`, `userId`, `email`, `roleId`, `status`.
 
 #### `manage_roles`
 
 Lire, créer ou modifier des rôles avec des autorisations système et l’accès à n’importe quel type d’enregistrement configuré. Les autorisations système (ressource plus actions) et les droits sur les enregistrements (typeId plus actions) partagent les actions create, update, delete, readAll et readOwn ; chaque entrée listée remplace ses actions, celles qui sont omises gardent les leurs et une liste vide retire l’accès. Lire d’abord le contexte de l’éditeur, conserver les droits sans rapport et fournir une révision et une clé de nouvelle tentative lors d’un enregistrement ou d’une suppression. La suppression est bloquée pour les rôles attribués et les rôles utilisés par des préréglages d’accès.
 
-**Peut supprimer des données.** Obligatoire : `action`. Facultatif : `roleId`, `typeIds`, `role`, `deletion`.
+**Irréversible ou supprime des données.** Obligatoire : `action`. Facultatif : `roleId`, `typeIds`, `role`, `deletion`.
 {/* /mcp-catalog */}
 
 Aucun outil ne modifie l’abonnement, la formule ou les licences, ne lit les factures ou les données de paiement, ni ne crée ou ne supprime de clés API ; les données `plan`, en lecture seule ([informations de formule](#plan-facts)), décrivent seulement la formule actuelle et renvoient vers la page de facturation. Les rôles se gèrent avec `manage_roles` ou sous [Rôles](app:settings/roles). Les licences facturées suivent le nombre de membres **Actifs** : un changement de statut ou un retrait fait avec `manage_team` modifie donc le nombre de licences exactement comme dans l’application ([comment les licences sont comptées](/docs/app-company#how-are-seats-counted-and-billed)). Gérez l’abonnement sous [Facturation](app:settings/billing) (cloud uniquement) et les clés sous [Clés API et connecteurs](app:settings/api-keys).
@@ -806,7 +807,7 @@ Aucun outil ne modifie l’abonnement, la formule ou les licences, ne lit les fa
 
 Envoyer une demande de support à l’équipe Customermates (objet plus description). L’équipe répond par e-mail. Renvoie seulement que la demande a été acceptée pour envoi.
 
-Obligatoire : `subject`, `body`.
+**Irréversible ou supprime des données.** Obligatoire : `subject`, `body`.
 {/* /mcp-catalog */}
 
 ### Restreindre avec ?toolsets= [#narrowing-with-toolsets]

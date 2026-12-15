@@ -217,7 +217,12 @@ describe("gated-tools", () => {
   });
 
   it("lets a destructiveHint tool run approval-free only by name, so a new one cannot slip through", () => {
-    expect([...AGENT_DESTRUCTIVE_APPROVAL_FREE_TOOL_NAMES]).toEqual(["discard_message_draft"]);
+    expect([...AGENT_DESTRUCTIVE_APPROVAL_FREE_TOOL_NAMES]).toEqual([
+      "cancel_crm_operation",
+      "discard_message_draft",
+      "send_chat_message",
+      "send_email",
+    ]);
 
     const exempt = new Set<string>(AGENT_DESTRUCTIVE_APPROVAL_FREE_TOOL_NAMES);
     for (const tool of ALL_MCP_TOOLS.filter((tool) => tool.annotations?.destructiveHint === true))

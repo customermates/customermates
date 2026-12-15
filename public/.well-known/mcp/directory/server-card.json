@@ -17275,7 +17275,7 @@
     {
       "name": "cancel_crm_operation",
       "title": "Cancel a pending operation",
-      "description": "Cancels a permitted operation before publication and retains the last complete CRM state. Completed operations cannot be cancelled, and cancelling does not roll back published changes. Returns cancelled: true or false. Access is checked by the backend.",
+      "description": "Cancels a permitted operation before publication and retains the last complete CRM state. Cancelling is IRREVERSIBLE: the operation's staged changes are discarded and a cancelled operation cannot be resumed. Completed operations cannot be cancelled, and cancelling does not roll back published changes. Returns cancelled: true or false. Access is checked by the backend.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -17314,7 +17314,7 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false
       }
@@ -26008,7 +26008,7 @@
     {
       "name": "manage_record_files",
       "title": "Upload, attach and read record files",
-      "description": "Uploads files into a file field and reads, renames and searches files. upload sends the content as base64 (at most 3 MB) and, with recordId, writes the file into that record's file field at once; mode append adds it after the existing files (default when the field holds several), replace keeps only the new file (default for single-file fields). Without recordId the file stays pending for 24 hours and reaches a record when its id is written into a file field as part of the field's full list of file ids. create_upload is for larger files and coding agents: it returns a PUT URL with headers that accepts exactly size bytes for 15 minutes, a curl command and the fileId of the pending file. attach writes a pending file into a record's file field: a file attached to a chat message (its fileId is in the message) or an upload without recordId. It is a record update like upload with recordId (mode append or replace, expectedVersion); a file already in that field is returned unchanged, and once attached the record's and field's access rules apply to it. read takes a fileId from a file value, a record's files list or a chat attachment and returns the file's details, a downloadUrl that works for 15 minutes and, once text extraction has run, the file's text in chunks: offset 0 starts the text and each result's nextOffset continues it until it is null. rename gives a file a new name (folders are refused; a name without an extension keeps the current one); for a file in a record's file field it is a record update that needs edit access to the field and shows in the record's activity. search finds files the caller can read by the words in their extracted text and returns each with its record, a snippet and the offset to read from. A file leaves a record when the field's list is written without its id. Uploads count against the workspace storage and the size limit per file. Extracted text and snippets arrive between untrusted-content markers.",
+      "description": "Uploads files into a file field and reads, renames and searches files. upload sends the content as base64 (at most 3 MB) and, with recordId, writes the file into that record's file field at once; mode append adds it after the existing files (default when the field holds several), replace keeps only the new file (default for single-file fields). Without recordId the file stays pending for 24 hours and reaches a record when its id is written into a file field as part of the field's full list of file ids. create_upload is for larger files and coding agents: it returns a PUT URL with headers that accepts exactly size bytes for 15 minutes, a curl command and the fileId of the pending file. attach writes a pending file into a record's file field: a file attached to a chat message (its fileId is in the message) or an upload without recordId. It is a record update like upload with recordId (mode append or replace, expectedVersion); a file already in that field is returned unchanged, and once attached the record's and field's access rules apply to it. read takes a fileId from a file value, a record's files list or a chat attachment and returns the file's details, a downloadUrl that works for 15 minutes and, once text extraction has run, the file's text in chunks: offset 0 starts the text and each result's nextOffset continues it until it is null. rename gives a file a new name (folders are refused; a name without an extension keeps the current one); for a file in a record's file field it is a record update that needs edit access to the field and shows in the record's activity. search finds files the caller can read by the words in their extracted text and returns each with its record, a snippet and the offset to read from. A file leaves a record when the field's list is written without its id, and mode replace removes the field's other files the same way; a file that left its record is deleted permanently after 30 days. Uploads count against the workspace storage and the size limit per file. Extracted text and snippets arrive between untrusted-content markers.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -26330,7 +26330,7 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false
       }
@@ -33469,7 +33469,7 @@
     {
       "name": "manage_forms",
       "title": "Manage public forms",
-      "description": "Publishes and changes public forms that let anyone outside the workspace add a record to a list without signing in. Each list has at most one form. Submissions create a record in that list as the member who last turned the form on, with the form named as its source in the record's activity; a submission from an email address that already has a record in the list creates no second record, and its answers are kept; an optional linked person is found or created by email (one person per email). action fields lists the fields a form can use (input fields of type text, formatted text, number, currency, yes/no, date, single or multiple choice, link and contact details) and the people lists it can link to. action create requires typeId, name and config. action update requires id and replaces config when given. action disable turns the form off at once; the same link works again after update with enabled true. Free plan forms accept a monthly number of submissions and show a Made with Customermates badge; paid plans and self-hosted workspaces have neither. A workspace administrator can turn public links and forms off in the workspace settings. Each get, create and update result carries url, the public link, and embedSnippet, an iframe to paste into a web page. Visitors see only the questions in config.fields, not other fields of the record.",
+      "description": "Publishes and changes public forms that let anyone outside the workspace add a record to a list without signing in. Each list has at most one form. Submissions create a record in that list as the member who last turned the form on, with the form named as its source in the record's activity; a submission from an email address that already has a record in the list creates no second record, and its answers are kept; an optional linked person is found or created by email (one person per email). action fields lists the fields a form can use (input fields of type text, formatted text, number, currency, yes/no, date, single or multiple choice, link and contact details) and the people lists it can link to. action create requires typeId, name and config. action update requires id and replaces config when given; the earlier config is overwritten permanently. action disable turns the form off at once; the same link works again after update with enabled true. Free plan forms accept a monthly number of submissions and show a Made with Customermates badge; paid plans and self-hosted workspaces have neither. A workspace administrator can turn public links and forms off in the workspace settings. Each get, create and update result carries url, the public link, and embedSnippet, an iframe to paste into a web page. Visitors see only the questions in config.fields, not other fields of the record.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -33783,7 +33783,7 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": true
       }
@@ -35855,7 +35855,7 @@
     {
       "name": "send_email",
       "title": "Send email",
-      "description": "Sends a real email from a connected email account. SIDE EFFECT: the email is sent immediately and cannot be recalled. Requires to, subject, body and either threadId (a reply; takes precedence over connectedAccountId, and a draft-only conversation sends its draft) or connectedAccountId (a new email; an account whose status is ok). to takes {identifier} objects; cc and bcc take email strings. At least one recipient is required across these groups; to: [] allows a Cc-only or Bcc-only email, and Bcc recipients are not shown in To or Cc. A saved draft is sent by passing draftMessageId and draftRevision, as returned when the draft was saved or shown in a thread's messages; each revision is sent at most once and a repeated send returns the first result with repeated true. A saved draft sends with its own files; fileIds attaches CRM files to a new email. A refused draft (changed, recipients differ, still sending, outcome unknown, or another version already sent) was not sent. The enabled account signature and appearance are applied automatically, and the signature is appended in addition to anything written in body. Duplicate reply bodies within a minute are rejected. In this connection an email goes only to people the workspace already knows: every To, Cc and Bcc address is a contact detail on a CRM record the caller can read, or a participant of the replied thread, with at most 10 recipients in total. Any other recipient refuses the whole email before it is sent and points to saving a draft for the user to send from the inbox.",
+      "description": "Sends a real email from a connected email account. SIDE EFFECT, IRREVERSIBLE: the email is sent immediately and cannot be recalled. Requires to, subject, body and either threadId (a reply; takes precedence over connectedAccountId, and a draft-only conversation sends its draft) or connectedAccountId (a new email; an account whose status is ok). to takes {identifier} objects; cc and bcc take email strings. At least one recipient is required across these groups; to: [] allows a Cc-only or Bcc-only email, and Bcc recipients are not shown in To or Cc. A saved draft is sent by passing draftMessageId and draftRevision, as returned when the draft was saved or shown in a thread's messages; each revision is sent at most once and a repeated send returns the first result with repeated true. A saved draft sends with its own files; fileIds attaches CRM files to a new email. A refused draft (changed, recipients differ, still sending, outcome unknown, or another version already sent) was not sent. The enabled account signature and appearance are applied automatically, and the signature is appended in addition to anything written in body. Duplicate reply bodies within a minute are rejected. In this connection an email goes only to people the workspace already knows: every To, Cc and Bcc address is a contact detail on a CRM record the caller can read, or a participant of the replied thread, with at most 10 recipients in total. Any other recipient refuses the whole email before it is sent and points to saving a draft for the user to send from the inbox.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -36035,7 +36035,7 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": true
       }
@@ -51382,7 +51382,7 @@
     {
       "name": "request_support",
       "title": "Request support",
-      "description": "Emails a support request with a subject and a full description to the Customermates team. SIDE EFFECT: sends a real email. The Customermates team replies to the email address on the user's account. Returns confirmation only after the email provider accepts the request.",
+      "description": "Emails a support request with a subject and a full description to the Customermates team. SIDE EFFECT, IRREVERSIBLE: sends a real email that cannot be recalled. The Customermates team replies to the email address on the user's account. Returns confirmation only after the email provider accepts the request.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -51430,7 +51430,7 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": true
       }

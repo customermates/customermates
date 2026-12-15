@@ -38,11 +38,12 @@ Directories can discover the server without a CRM connection at `<BASE_URL>/.wel
 
 ## Directory edition [#directory-edition]
 
-A second endpoint, `<BASE_URL>/api/v1/mcp/directory`, serves a narrower edition of the same server for connector directories such as Claude's. It signs in the same way (OAuth or API key, with the same permissions), and its OAuth metadata is served at `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. It differs from the main endpoint in three ways:
+A second endpoint, `<BASE_URL>/api/v1/mcp/directory`, serves a narrower edition of the same server for connector directories such as Claude's. It signs in the same way (OAuth or API key, with the same permissions), and its OAuth metadata is served at `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. It differs from the main endpoint in four ways:
 
 - **No chat or social tools.** `send_chat_message`, the social post and connection tools and the LinkedIn Sales Navigator tools are not listed, and `connect_messaging_account` connects only Gmail (`google`), Outlook and IMAP accounts.
 - **Email only to people the workspace knows.** `send_email` sends only to addresses that are contact details on a CRM record the user can read, or participants of the replied thread, with at most 10 recipients across To, Cc and Bcc. Any other email is refused before it is sent; save it as a draft with `save_message_draft` and send it from the inbox.
 - **Preview first for four actions.** Creating a webhook or changing its URL (`manage_webhooks`), publishing a view publicly (`manage_data_views` publish with `public: true`) and disconnecting an account (`manage_connected_accounts` disconnect) first return a preview and a `confirmationToken` and change nothing. The identical call with that token carries the action out. The token is bound to the user, the workspace and the exact arguments and expires after 15 minutes. The action therefore takes two tool calls, so a client that asks before each tool call asks twice, with the preview in between; the server itself asks no one.
+- **Plans without upgrade prompts.** The server instructions carry no trial reminders or upgrade suggestions, and a call refused for a plan limit links to the public pricing page (`pricingUrl`) instead of the workspace's billing settings.
 
 Everything else works as on the main endpoint, and the main endpoint, the in-app assistant and existing connectors are unchanged. The edition's public card is at `<BASE_URL>/.well-known/mcp/directory/server-card.json`. The edition runs on Customermates Cloud only; a self-hosted instance answers `404` at its address.
 
@@ -207,7 +208,7 @@ Customermates exposes up to [[derived.mcp.tools.total]] MCP tools, all enabled b
 {/* mcp-catalog:flags */}
 **Read-only:** `discover_record_types`, `get_record_model`, `query_crm_records`, `search_crm_records`, `resolve_record_identifiers`, `lookup_address`, `check_address`, `read_crm_record`, `preview_crm_deletion`, `query_crm_measure`, `read_crm_operation`, `read_trash`, `export_crm_records`, `get_workspace_context`, `list_users`, `list_workspaces`, `get_workspace_setup_status`, `get_messaging_threads`, `get_activities`, `get_calendars`, `get_social_posts`, `get_social_post_engagement`, `get_social_profile`, `linkedin_search_sales_leads`, `linkedin_search_sales_companies`, `linkedin_get_sales_search_parameters`, `search_docs`, `get_docs_page`, `search`, `fetch`
 
-**Can delete data:** `mutate_crm_record`, `manage_trash`, `import_crm_records`, `manage_data_views`, `manage_calendar`, `manage_wiki_pages`, `discard_message_draft`, `manage_connected_accounts`, `schedule_meeting`, `manage_booking_links`, `configure_record_model`, `manage_widgets`, `manage_routines`, `manage_rules`, `manage_webhooks`, `manage_incoming_webhooks`, `manage_team`, `manage_roles`
+**Irreversible or deletes data:** `mutate_crm_record`, `cancel_crm_operation`, `manage_trash`, `import_crm_records`, `manage_record_files`, `manage_data_views`, `manage_calendar`, `manage_forms`, `manage_wiki_pages`, `send_chat_message`, `send_email`, `discard_message_draft`, `manage_connected_accounts`, `schedule_meeting`, `manage_booking_links`, `manage_social_relations`, `publish_social_post`, `comment_on_social_post`, `configure_record_model`, `manage_widgets`, `manage_routines`, `manage_rules`, `manage_webhooks`, `manage_incoming_webhooks`, `manage_team`, `manage_roles`, `request_support`
 {/* /mcp-catalog */}
 
 Full JSON Schema for every tool is available live at `POST /api/v1/mcp` with `method: "tools/list"`.
@@ -275,7 +276,7 @@ Read one record by typeId and recordId, including typed values, formatted text, 
 
 Create, update, delete, link or unlink through one validated operation. Supply expectedRevision and an idempotencyKey; updates and deletions also require the current record version. Use typed field-assignment arrays; `{ fieldId, append }` adds markdown after a blank line to a Formatted text or Text field, and an update that only appends never conflicts with a newer record version. Omitted inputs stay unchanged; null clears an optional input. Calculated fields are read-only. Preview a delete first and pass expectedImpactHash. Pending results carry an operation ID. Delete moves records, their sub-list rows and cascading records to Trash for 30 days and returns a trashBatchId for restoring them; permanent: true deletes them permanently right away and requires the expectedImpactHash of preview_crm_deletion. Full Formatted text replacement requires `{kind: "richText", documentJson: "<ProseMirror document JSON string>"}`; Markdown is returned on read but is not a full-replacement input. On a version conflict, read again and retry with the current expectedVersion; the MCP error includes readable current versions.
 
-**Can delete data.** Required: `expectedRevision`, `idempotencyKey`, `mutation`.
+**Irreversible or deletes data.** Required: `expectedRevision`, `idempotencyKey`, `mutation`.
 
 #### `preview_crm_deletion`
 
@@ -299,7 +300,7 @@ Read a durable operation by operationId until it completes, fails or is cancelle
 
 Cancel an operation before publication and keep the previous complete CRM state. Completed operations cannot be cancelled. Cancellation is authorized on the backend and is not a rollback of already published data.
 
-Required: `operationId`.
+**Irreversible or deletes data.** Required: `operationId`.
 
 #### `resume_crm_operation`
 
@@ -317,7 +318,7 @@ List deleted items in Trash, newest first, with who deleted them, when, and the 
 
 Restore Trash items (or every item of one delete by its batchId), preview exactly what a permanent deletion removes, delete items permanently, or empty Trash as an administrator. Deleting items permanently needs delete access to each of them. Permanent deletion cannot be undone and erases the deleted records' values from history. Field deletion removes invalid saved-view filters, columns, sort and grouping; its preview and result list affected views and widgets. Restoring the field does not recreate those settings. A later field or view restore reports removed view settings in droppedViewReferences. delete_permanently and empty require the preview's impactHash as expectedImpactHash.
 
-**Can delete data.** Required: `action`. Optional: `itemIds`, `batchId`, `all`, `expectedImpactHash`.
+**Irreversible or deletes data.** Required: `action`. Optional: `itemIds`, `batchId`, `all`, `expectedImpactHash`.
 
 #### `export_crm_records`
 
@@ -329,13 +330,13 @@ Export one list as the JSON document of the list page's Export as JSON: every re
 
 Create or update up to 100 records and 500 links or unlinks of one list in one atomic call (mode create or update), checked against the current schema revision. Rows are sparse: omitted fields stay empty on create and unchanged on update, and update mode patches different values per record. An invalid row rejects the whole document. Needs create or edit access on the list.
 
-**Can delete data.** Required: `document`, `mode`, `idempotencyKey`.
+**Irreversible or deletes data.** Required: `document`, `mode`, `idempotencyKey`.
 
 #### `manage_record_files`
 
 Upload, attach, rename and read files of file fields. upload takes base64 content of up to 3 MB and, with recordId, writes the file into that record's field at once, appending it or replacing the files there; create_upload returns a PUT URL and headers for exactly size bytes that work for 15 minutes, after which you write the fileId into the field with attach or mutate_crm_record. attach writes a pending file you uploaded, such as a file the user gave Mate in a chat, into a record's file field as a record update (append or replace, expectedVersion); from then on the record's access rules apply to it. read returns the file's details, a download link valid for 15 minutes and, once extracted, its text in chunks with offset and nextOffset. rename gives a file a new name; a name without an extension keeps the current one, folders are refused, and for a file on a record it is a record update that needs edit access to the field. Uploads count against the workspace storage. search finds files you can read by the words in their text and returns each with its record, a snippet and the offset to read from. To remove a file, write the field's list without its id with mutate_crm_record.
 
-Required: `action`. Optional: `typeId`, `fieldId`, `name`, `mimeType`, `content`, `size`, `recordId`, `mode`, `expectedVersion`, `fileId`, `offset`, `query`, `limit`.
+**Irreversible or deletes data.** Required: `action`. Optional: `typeId`, `fieldId`, `name`, `mimeType`, `content`, `size`, `recordId`, `mode`, `expectedVersion`, `fileId`, `offset`, `query`, `limit`.
 {/* /mcp-catalog */}
 
 ### Batch update by channel identifiers [#batch-identifier-update]
@@ -461,7 +462,7 @@ Read the Mate setup of the workspace: `status` (interview, planning, planned, bu
 
 Discover, inspect, create, update, select, reset and delete your saved views, share one read-only with the workspace or selected roles, and publish a dashboard or list view you own by public link, which needs the Public links permission and public links allowed in the workspace. Discover the surfaceKey first; generic record surfaces use stable type IDs. Updates patch only supplied settings; a grouping can carry up to 8 summaries (sum, average, min or max of a number or currency field). Record lists with a date field also offer the calendar layout: viewMode calendar with the date, optional end date and color fields and the month, week or agenda mode. Reset removes your overrides so the list shows every field in its configured order as an ungrouped table, without changing records. Deleting a view requires its exact current name and ID; a mismatch returns a specific error, while an unknown ID returns not found. Deletion moves it to Trash (a dashboard view takes its widgets along), never its records. Configuration and view lists are paginated and searchable.
 
-**Can delete data.** Required: `action`. Optional: `surfaceKey`, `viewKey`, `section`, `page`, `pageSize`, `query`, `name`, `fields`, `visibility`, `roleIds`, `public`, `expiresAt`, `state`.
+**Irreversible or deletes data.** Required: `action`. Optional: `surfaceKey`, `viewKey`, `section`, `page`, `pageSize`, `query`, `name`, `fields`, `visibility`, `roleIds`, `public`, `expiresAt`, `state`.
 
 #### `manage_record_detail_layout`
 
@@ -473,13 +474,13 @@ Required: `typeId`, `action`. Optional: `expectedRevision`, `idempotencyKey`, `l
 
 Read and change your personal calendar: options lists the lists with date fields and your connected calendars, read returns the configuration and whether the default still applies (the first single date field of each list, else its first date range, up to 12 lists), update takes a config with only the keys to change and checks every list, field, filter and calendar, and reset returns to the default. subscriptions lists your calendar subscription URLs and revoke permanently disables one by id. Records, calendar events and other users’ calendars never change.
 
-**Can delete data.** Required: `action`. Optional: `config`, `id`.
+**Irreversible or deletes data.** Required: `action`. Optional: `config`, `id`.
 
 #### `manage_forms`
 
 One tool with an `action` switch: list, get, fields, create, update, disable. A form is a public page, with an iframe embed snippet, that lets anyone add a record to a list without signing in. `fields` returns the fields a form can use and the people lists it can link a person from (found or created by email, one person per email); read it before create. create and update take the whole definition in `config`: title, description, button label, fields with label, help text and required flag, consent text with a privacy link, success message or redirect and language; update replaces it and disable turns the link off at once. A list has one form. Submissions create the record as the member who last turned the form on, with the form named as its source. The Free plan limits submissions per month and shows a badge. Needs the Public links Create permission and public links allowed in the workspace settings.
 
-Required: `action`. Optional: `id`, `typeId`, `name`, `enabled`, `config`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `typeId`, `name`, `enabled`, `config`.
 {/* /mcp-catalog */}
 
 ### Knowledge Base [#workspace-wiki]
@@ -489,7 +490,7 @@ Required: `action`. Optional: `id`, `typeId`, `name`, `enabled`, `config`.
 
 List, search, read, create, update, reorder (move before or after another page) or delete (move to Trash) Knowledge Base pages, each a knowledge page, a procedure with a when-to-use trigger, or the one Operating Guide. An update can change parts of a page (find and replace, or a section by its anchor) instead of resending it, set who keeps the page current and mark it as verified. links returns the pages that link to a page and the pages it links to, or for the whole Knowledge Base the pages no other page links to and the pages with links to deleted pages. Updates and deletes require the latest updatedAt value; create can atomically require an empty Knowledge Base.
 
-**Can delete data.** Required: `action`. Optional: `id`, `query`, `offset`, `anchor`, `maxChars`, `page`, `pageSize`, `pages`, `requireEmpty`, `expectedUpdatedAt`, `targetId`, `placement`, `title`, `markdown`, `edits`, `kind`, `whenToUse`, `owner`, `verified`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `query`, `offset`, `anchor`, `maxChars`, `page`, `pageSize`, `pages`, `requireEmpty`, `expectedUpdatedAt`, `targetId`, `placement`, `title`, `markdown`, `edits`, `kind`, `whenToUse`, `owner`, `verified`.
 {/* /mcp-catalog */}
 
 ### Messaging
@@ -521,13 +522,13 @@ Three modes: list: "calendars" (default) lists the calendars of accessible conne
 
 Delivers immediately. With threadId replies in an existing chat or sends the draft of a conversation that exists only as a draft; with connectedAccountId plus attendeeIdentifiers starts a new one (optional chatName names a group). To send a saved draft, pass both draftMessageId and draftRevision; each draft revision is sent at most once, and repeating the call returns the first result with `repeated: true`. New LinkedIn chats default to Classic; set linkedinProduct to sales_navigator or recruiter to send an InMail (needs inmailSubject), or inmail:true to InMail someone outside your network on Classic.
 
-Required: `text`. Optional: `threadId`, `draftMessageId`, `draftRevision`, `connectedAccountId`, `attendeeIdentifiers`, `chatName`, `linkedinProduct`, `inmail`, `inmailSubject`, `inmailSignature`.
+**Irreversible or deletes data.** Required: `text`. Optional: `threadId`, `draftMessageId`, `draftRevision`, `connectedAccountId`, `attendeeIdentifiers`, `chatName`, `linkedinProduct`, `inmail`, `inmailSubject`, `inmailSignature`.
 
 #### `send_email`
 
 Delivers immediately. Send or reply from a connected email account; sending a saved draft requires both draftMessageId and draftRevision, and threadId may be the draft's own conversation. Each draft revision is sent at most once: repeating the call returns the first result with `repeated: true`, and a draft that changed or whose earlier send could not be confirmed is refused without sending. The account's enabled signature is appended automatically, so never write a sign-off into the body.
 
-Required: `to`, `subject`, `body`. Optional: `threadId`, `connectedAccountId`, `cc`, `bcc`, `bodyFormat`, `attachments`, `fileIds`, `draftMessageId`, `draftRevision`.
+**Irreversible or deletes data.** Required: `to`, `subject`, `body`. Optional: `threadId`, `connectedAccountId`, `cc`, `bcc`, `bodyFormat`, `attachments`, `fileIds`, `draftMessageId`, `draftRevision`.
 
 #### `save_message_draft`
 
@@ -539,7 +540,7 @@ Required: `body`. Optional: `threadId`, `connectedAccountId`, `recipients`, `sub
 
 Delete the exact saved draft revision using its message id and opaque revision token.
 
-**Can delete data.** Required: `messageId`, `draftRevision`.
+**Irreversible or deletes data.** Required: `messageId`, `draftRevision`.
 
 #### `update_messaging_thread`
 
@@ -569,19 +570,19 @@ Required: `channel`.
 
 List your connected accounts with folders and email settings, and change one you own: choose the synced email folders, set the signature and email appearance, share it with the workspace or make it private, resync it, or disconnect it. Disconnecting cannot be undone. Needs Edit on Inbox messages, Delete to disconnect.
 
-**Can delete data.** Required: `action`. Optional: `id`, `selectedFolderIds`, `signature`, `settings`, `shared`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `selectedFolderIds`, `signature`, `settings`, `shared`.
 
 #### `schedule_meeting`
 
 Create, move and cancel meetings in the caller’s connected Google or Microsoft calendar and find free slots.
 
-**Can delete data.** Required: `action`. Optional: `record`, `id`, `calendarId`, `title`, `description`, `location`, `startsAt`, `durationMinutes`, `endsAt`, `timeZone`, `startDate`, `endDate`, `attendees`, `videoLink`, `sendInvites`, `scope`, `records`, `followUp`, `from`, `days`, `workingHours`, `bufferMinutes`, `comment`.
+**Irreversible or deletes data.** Required: `action`. Optional: `record`, `id`, `calendarId`, `title`, `description`, `location`, `startsAt`, `durationMinutes`, `endsAt`, `timeZone`, `startDate`, `endDate`, `attendees`, `videoLink`, `sendInvites`, `scope`, `records`, `followUp`, `from`, `days`, `workingHours`, `bufferMinutes`, `comment`.
 
 #### `manage_booking_links`
 
 List, create, change and delete public booking pages that let anyone book a meeting in the caller’s calendar.
 
-**Can delete data.** Required: `action`. Optional: `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Social posts
@@ -611,19 +612,19 @@ A person or company profile. For a person, use `profileType=person` with `me`, `
 
 Connection requests: list invitations (received by default, or your own sent/outgoing via direction), invite with `get_social_profile.id` (sends a real request), accept, or cancel by invitationId.
 
-Required: `action`, `connectedAccountId`. Optional: `identifier`, `message`, `invitationId`, `direction`, `cursor`, `offset`, `limit`.
+**Irreversible or deletes data.** Required: `action`, `connectedAccountId`. Optional: `identifier`, `message`, `invitationId`, `direction`, `cursor`, `offset`, `limit`.
 
 #### `publish_social_post`
 
 Publishes a real post from a connected LinkedIn or Instagram account, optionally with files from a record's file field (several images form a carousel, otherwise one video or document, together at most 25 MB) and a first comment posted right after. `visibility=relations_only` limits a LinkedIn post to the account's connections. Returns the post `id` (usable as `get_social_posts` `postId`), `share_url`, `created_at` and `comment_id`; when the first comment fails, the post stays published and `comment_error` names the reason. With an `idempotencyKey`, repeating the identical call returns the first result with `repeated: true`. On LinkedIn, `postAs` publishes as a company page the account administers (the first comment is posted as the page too), and `quotedPostId` reposts that post: empty text is a plain repost, text makes it a quote repost.
 
-Required: `connectedAccountId`, `text`. Optional: `fileIds`, `visibility`, `firstComment`, `postAs`, `quotedPostId`, `idempotencyKey`.
+**Irreversible or deletes data.** Required: `connectedAccountId`, `text`. Optional: `fileIds`, `visibility`, `firstComment`, `postAs`, `quotedPostId`, `idempotencyKey`.
 
 #### `comment_on_social_post`
 
 Posts a real comment on a LinkedIn or Instagram post from a connected account, or with `replyToCommentId` a reply to a comment on that post. On LinkedIn, `commentAs` comments as a company page the account administers. Returns the comment `id`. With an `idempotencyKey`, repeating the identical call returns the first result with `repeated: true`.
 
-Required: `connectedAccountId`, `postId`, `text`. Optional: `replyToCommentId`, `commentAs`, `idempotencyKey`.
+**Irreversible or deletes data.** Required: `connectedAccountId`, `postId`, `text`. Optional: `replyToCommentId`, `commentAs`, `idempotencyKey`.
 
 #### `linkedin_search_sales_leads`
 
@@ -726,7 +727,7 @@ A pending result returns an operation id. Read its progress until it completes; 
 
 Preview or apply a typed configuration bundle containing types, fields, relationships, calculations and access presets. Preserve the same expectedRevision, idempotencyKey and operations between preview and apply. Temporary $client references connect new definitions atomically. Calculations use a bounded node program, never executable code. Schema management is separate from record access; role grants and published summaries require their own authority. Use delete to move a list, field or relationship to Trash; restore it or delete it permanently with manage_trash. For field deletion, preview.deletion.cleaned and the apply result's deletionCleaned name the views, layouts and widgets changed automatically; references lists newly resolved IDs, not consumers. A pending operation status gives retryAfterMs as the minimum wait before polling again.
 
-**Can delete data.** Required: `action`, `change`.
+**Irreversible or deletes data.** Required: `action`, `change`.
 {/* /mcp-catalog */}
 
 ### Widgets
@@ -740,7 +741,7 @@ The source sets the aggregation grain. Deal reporting counts each matching deal 
 
 List or read widgets; create, update or delete chart, activity, calendar and map configurations. Charts use measure and displayOptions; timelines use activityQuery and showFilters; calendar widgets use calendarQuery (upcoming records with an overdue section, or a month heat grid of daily counts or sums) and map widgets use mapQuery (records placed at the location stored with an address field, colored and sized by fields), both with showFilters. All require expectedRevision and idempotencyKey for writes, plus expectedVersion for updates. Supplied measure, activityQuery, calendarQuery, mapQuery or displayOptions replaces that complete value. Timeline scopes and typed filters use stable record/type references, with inclusion, exclusion, account and conversation filters. get reads a calendar widget for another window of up to 42 days. Shared templates enforce each reader’s data access. Writes accept an optional layout `{x, y, w, h}` on the 12-column grid that is saved in the same call; without it a new widget takes the first free spot and an updated one stays put, and overlapping positions are refused. list returns each widget’s current layout. viewId places a widget on a dashboard view (a saved view of manage_data_views surface dashboard); without it a new widget goes to the caller’s current dashboard view. Delete moves the widget configuration to Trash, never its source records.
 
-**Can delete data.** Required: `action`. Optional: `kind`, `id`, `ids`, `name`, `expectedRevision`, `expectedVersion`, `idempotencyKey`, `measure`, `displayOptions`, `isTemplate`, `activityQuery`, `calendarQuery`, `mapQuery`, `showFilters`, `layout`, `window`, `viewId`.
+**Irreversible or deletes data.** Required: `action`. Optional: `kind`, `id`, `ids`, `name`, `expectedRevision`, `expectedVersion`, `idempotencyKey`, `measure`, `displayOptions`, `isTemplate`, `activityQuery`, `calendarQuery`, `mapQuery`, `showFilters`, `layout`, `window`, `viewId`.
 {/* /mcp-catalog */}
 
 ### Routines
@@ -750,13 +751,13 @@ List or read widgets; create, update or delete chart, activity, calendar and map
 
 One tool with an `action` switch: list, runs, create, update, pause, run_now, delete. A routine is saved instructions the assistant runs on a cron schedule or when a CRM event fires. Omitting `enabled` on create saves a draft that does not run; pass `enabled: true` to switch it on; the hosted assistant must state `enabled` explicitly and drafts unless the user asked to activate. A change of `triggerKind` must arrive with that kind's schedule or events. pause disables the routine and settles its queued runs to skipped, which re-enabling does not undo; only an active system administrator may pause or delete a routine. run_now applies to scheduled routines only, and only to an enabled routine the caller owns. It refuses paused AI work, inactive owners and exhausted credits before queuing. A Customermates platform pause returns `platformPaused`; workspace admins cannot lift it. A routine paused by a workspace administrator uses `adminPaused`; manual test runs still use `triggerKind: schedule`. Runs are paginated by `cursor` and carry status, summary, trigger and the `error` block reason. delete moves the routine to Trash, where it stops running until manage_trash restores it. list returns compact name, owner, trigger and enabled summaries by default. Pass includePrompts: true for full configurations including prompts, or owner: "mine" for routines you own.
 
-**Can delete data.** Required: `action`. Optional: `id`, `cursor`, `page`, `pageSize`, `searchTerm`, `owner`, `includePrompts`, `name`, `prompt`, `enabled`, `triggerKind`, `cronExpression`, `timezone`, `triggerEvents`, `recordTrigger`, `recordSources`, `expectedSchemaRevision`, `debounceSeconds`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `cursor`, `page`, `pageSize`, `searchTerm`, `owner`, `includePrompts`, `name`, `prompt`, `enabled`, `triggerKind`, `cronExpression`, `timezone`, `triggerEvents`, `recordTrigger`, `recordSources`, `expectedSchemaRevision`, `debounceSeconds`.
 
 #### `manage_rules`
 
 One tool with an `action` switch: list, get, runs, create, update, enable, disable, delete, preview. A rule is a deterministic when-if-then automation that runs without AI on every plan and on self-hosted instances: a trigger (record created or updated, field changed, date reached with an offset in days, message received, form submitted, incoming webhook), optional conditions on the triggering record and ordered effects (set a field, create a record such as an Action, notify members, call a webhook). A rule runs once per record and occurrence as its owner, with the owner's permissions; its own changes never start it again. Omitting `enabled` on create produces a LIVE rule, and the plan limits the number of active rules (`automationRuleLimitReached`). `trigger`, `conditions` and `effects` replace their previous value on update. Only the owner may change or enable a rule; an administrator may also disable or delete one. delete removes the rule and its history permanently. preview lists the records a date-reached rule would hit on its next sweep. runs returns the history with the outcome of every effect. [Automations](/docs/app-automations) explains the screens, the notifications and the plan limits.
 
-**Can delete data.** Required: `action`. Optional: `id`, `name`, `enabled`, `trigger`, `conditions`, `effects`, `typeId`, `owner`, `page`, `pageSize`, `cursor`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `name`, `enabled`, `trigger`, `conditions`, `effects`, `typeId`, `owner`, `page`, `pageSize`, `cursor`.
 {/* /mcp-catalog */}
 
 ### Webhooks
@@ -766,13 +767,13 @@ One tool with an `action` switch: list, get, runs, create, update, enable, disab
 
 One tool with an `action` switch: list, get, create, update, delete, plus the delivery log (action list_deliveries, scoped to one webhook's current url when you pass its `id`) and re-delivery (action resend_delivery). Reads need API & Webhooks read access All; create and resend_delivery need Create, update needs Edit and delete needs Delete on API & Webhooks.
 
-**Can delete data.** Required: `action`. Optional: `recordTrigger`, `recordSources`, `recordOwnerUserId`, `expectedSchemaRevision`, `id`, `url`, `description`, `events`, `secret`, `headers`, `bodyTemplate`, `enabled`, `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
+**Irreversible or deletes data.** Required: `action`. Optional: `recordTrigger`, `recordSources`, `recordOwnerUserId`, `expectedSchemaRevision`, `id`, `url`, `description`, `events`, `secret`, `headers`, `bodyTemplate`, `enabled`, `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
 
 #### `manage_incoming_webhooks`
 
 One tool with an `action` switch: list, get, fields, create, update, delete, test, deliveries. An incoming webhook gives a list a secret URL that creates or updates records from posted JSON: `mapping` maps JSON paths to fields, and mode upsert updates the record whose match field equals the value. An optional HMAC-SHA256 signature check, a 256 KB body limit and rate limits apply. `test` shows what a body would write without writing it, `deliveries` is the log with the outcome of every request, and update with `rotateUrl` replaces the URL. Reads need API & Webhooks read access All; create needs Create, update Edit and delete Delete on API & Webhooks, and the cloud needs a plan with webhooks.
 
-**Can delete data.** Required: `action`. Optional: `id`, `typeId`, `name`, `mapping`, `enabled`, `signatureHeader`, `signingSecret`, `samplePayload`, `rotateUrl`, `payload`, `limit`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `typeId`, `name`, `mapping`, `enabled`, `signatureHeader`, `signingSecret`, `samplePayload`, `rotateUrl`, `payload`, `limit`.
 {/* /mcp-catalog */}
 
 ### Admin and team
@@ -788,13 +789,13 @@ Optional: `firstName`, `lastName`, `avatarUrl`, `theme`, `displayLanguage`, `for
 
 Invite members by email (action invite, up to 20, sends real invitation emails), return the invitation link (invite_link), change a member's role and status (update_member), or remove a member from the workspace (remove_member). For update_member and remove_member, identify the member by userId or email; if you provide both, they must match. remove_member ends the member's access, revokes their API keys for this workspace, stops their MCP connections from working in it, disconnects the channels they connected here and declines a pending request; it sends the removed member a real email (none for a declined request), and their records stay. invite and invite_link need Create on Users & Roles; update_member and remove_member need Edit, like REST.
 
-**Can delete data.** Required: `action`. Optional: `emails`, `userId`, `email`, `roleId`, `status`.
+**Irreversible or deletes data.** Required: `action`. Optional: `emails`, `userId`, `email`, `roleId`, `status`.
 
 #### `manage_roles`
 
 Read, create or edit roles with system permissions and access to any configured record type. System permissions (resource plus actions) and record grants (typeId plus actions) share the actions create, update, delete, readAll and readOwn; each listed entry replaces its actions, omitted ones keep theirs and an empty list removes access. Read the editor context first, preserve unrelated grants, and supply a revision and retry key when saving or deleting. Deletion is blocked for assigned roles and roles used by access presets.
 
-**Can delete data.** Required: `action`. Optional: `roleId`, `typeIds`, `role`, `deletion`.
+**Irreversible or deletes data.** Required: `action`. Optional: `roleId`, `typeIds`, `role`, `deletion`.
 {/* /mcp-catalog */}
 
 No tool changes the subscription, the plan or the seats, reads invoices or payment details, or creates or deletes API keys; the read-only `plan` facts ([plan facts](#plan-facts)) only describe the current plan and link to the Billing page. Roles are managed with `manage_roles` or under [Roles](app:settings/roles). Billed seats follow the number of **Active** members, so a status change or a removal made with `manage_team` changes the seat count just as in the app ([how seats are counted](/docs/app-company#how-are-seats-counted-and-billed)). Manage the subscription under [Billing](app:settings/billing) (cloud only) and keys under [API keys & connectors](app:settings/api-keys).
@@ -806,7 +807,7 @@ No tool changes the subscription, the plan or the seats, reads invoices or payme
 
 Send a support request to the Customermates team (subject plus description). The team replies by email. Returns only that the request was accepted for delivery.
 
-Required: `subject`, `body`.
+**Irreversible or deletes data.** Required: `subject`, `body`.
 {/* /mcp-catalog */}
 
 ### Narrowing with ?toolsets=

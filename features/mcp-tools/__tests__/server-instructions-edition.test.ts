@@ -6,7 +6,10 @@ import {
   getStartedPrompt,
   GET_STARTED_PROMPT,
   MCP_CLIENT_CONFIRMATION_INSTRUCTION,
+  PLAN_UPSELL_INSTRUCTION,
 } from "../server-instructions";
+import { DIRECTORY_PLAN_INSTRUCTION, DIRECTORY_PRICING_URL } from "../directory/plan-refusal";
+import { ALL_DIRECTORY_MCP_TOOLS } from "../directory/directory-edition";
 import { ALL_MCP_TOOLS, MCP_TOOL_GROUPS, mcpAlwaysOnToolsForAppMode, mcpToolGroupsForAppMode } from "../tool-registry";
 
 function editionSurface(appMode: "cloud" | "self-hosted") {
@@ -55,5 +58,21 @@ describe("MCP server instructions per edition", () => {
     expect(instructions).toContain(MCP_CLIENT_CONFIRMATION_INSTRUCTION);
     expect(instructions).toContain("ask the user before create_workspace");
     expect(instructions).toContain("?toolsets=records,messaging");
+    expect(instructions).toContain(PLAN_UPSELL_INSTRUCTION);
+  });
+
+  it("gives the directory edition plan facts without trial reminders, upgrade nudges or the billing link", () => {
+    const names = ALL_DIRECTORY_MCP_TOOLS.map((tool) => tool.name);
+    const instructions = buildMcpServerInstructions(names, {
+      plans: true,
+      offeredToolNames: new Set(names),
+      edition: "directory",
+    });
+    const plans = instructions.split("\n\n").find((paragraph) => paragraph.startsWith("Plans"));
+
+    expect(plans).toBe(DIRECTORY_PLAN_INSTRUCTION);
+    expect(instructions).not.toContain(PLAN_UPSELL_INSTRUCTION);
+    expect(plans).toContain(DIRECTORY_PRICING_URL);
+    expect(plans).not.toMatch(/trialDaysLeft|keepsItRunning|lostOnFree|choosePlanUrl|upgrade|mention it once/u);
   });
 });

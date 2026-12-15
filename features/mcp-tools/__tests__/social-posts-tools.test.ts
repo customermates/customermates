@@ -492,10 +492,10 @@ describe("publish_social_post routing", () => {
   const runPublish = (args: Record<string, unknown>) =>
     publishSocialPostTool.execute(publishSocialPostTool.inputSchema.parse(args));
 
-  it("is an open-world write that never claims to be read-only or idempotent", () => {
+  it("is an irreversible open-world write that never claims to be read-only or idempotent", () => {
     expect(publishSocialPostTool.annotations).toEqual({
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
       idempotentHint: false,
       openWorldHint: true,
     });
@@ -552,10 +552,10 @@ describe("comment_on_social_post routing", () => {
   const runComment = (args: Record<string, unknown>) =>
     commentOnSocialPostTool.execute(commentOnSocialPostTool.inputSchema.parse(args));
 
-  it("is an open-world write that never claims to be read-only or idempotent", () => {
+  it("is an irreversible open-world write that never claims to be read-only or idempotent", () => {
     expect(commentOnSocialPostTool.annotations).toEqual({
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
       idempotentHint: false,
       openWorldHint: true,
     });

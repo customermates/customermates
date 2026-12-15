@@ -15,11 +15,11 @@ export const requestSupportTool = {
   name: "request_support",
   title: "Request support",
   description:
-    "Emails a support request with a subject and a full description to the Customermates team. SIDE EFFECT: sends a real email. " +
+    "Emails a support request with a subject and a full description to the Customermates team. SIDE EFFECT, IRREVERSIBLE: sends a real email that cannot be recalled. " +
     "The Customermates team replies to the email address on the user's account. Returns confirmation only after the email provider accepts the request.",
   annotations: {
     readOnlyHint: false,
-    destructiveHint: false,
+    destructiveHint: true,
     idempotentHint: false,
     openWorldHint: true,
   },
