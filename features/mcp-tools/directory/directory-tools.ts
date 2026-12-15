@@ -25,6 +25,8 @@ import {
   refineManageDataViewsInput,
 } from "../data-view.mcp-tools";
 import { mcpMessageFailure } from "../utils";
+import { dataViewPath } from "@/core/data-view/data-view-paths";
+import type { DataViewSurfaceKey } from "@/core/data-view/data-view-keys";
 import { DIRECTORY_EMAIL_RECIPIENT_LIMIT } from "./recipient-limit";
 import { CONFIRMATION_TOKEN_ARGUMENT, ConfirmationTokenSchema, withConfirmation } from "./confirmed-tool";
 
@@ -206,6 +208,11 @@ async function isPublicView(input: DataViewInput): Promise<boolean> {
 
 const PUBLIC_VIEW_CHANGES = ["update", "reset"];
 
+function heldViewLink(surfaceKey: string | undefined, viewKey: string): string | null {
+  const path = surfaceKey ? dataViewPath(surfaceKey as DataViewSurfaceKey) : null;
+  return path ? `${path}?view=${viewKey}` : null;
+}
+
 export const directoryManageDataViewsTool = withConfirmation<DataViewInput>(
   manageDataViewsTool,
   {
@@ -231,6 +238,7 @@ export const directoryManageDataViewsTool = withConfirmation<DataViewInput>(
     resultFields: (input) => ({
       action: input.action ?? "publish",
       ...(input.surfaceKey ? { surfaceKey: input.surfaceKey } : {}),
+      ...(input.viewKey ? { viewKey: input.viewKey, link: heldViewLink(input.surfaceKey, input.viewKey) } : {}),
     }),
   },
   {
@@ -308,6 +316,7 @@ export const directoryScheduleMeetingTool = withConfirmation<MeetingInput>(
       notContacts: await meetingAttendeesOutsideWorkspace(input),
       meeting: changes(input),
     }),
+    resultFields: (input) => ({ action: input.action ?? "create" }),
   },
   {
     description: `In this connection, create or update that sends an invitation to an address that is not a contact in the workspace is held: ${HELD}`,
@@ -324,6 +333,7 @@ export const directoryManageTeamTool = withConfirmation<TeamInput>(
       effect: "Each address receives a real invitation email from Customermates to join this workspace.",
       emails: input.emails ?? [],
     }),
+    resultFields: () => ({ message: "No invitation was sent yet." }),
   },
   { description: `In this connection, invite is held: ${HELD}` },
 );
