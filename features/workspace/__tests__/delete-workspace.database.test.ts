@@ -68,7 +68,7 @@ describeDatabase("deleting a workspace on PostgreSQL", { timeout: 240_000 }, () 
       LEMONSQUEEZY_VARIANT_ID_BUSINESS: "930003",
       LEMONSQUEEZY_VARIANT_ID_MAX: "930004",
     });
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     secret = (await auth.$context).secret;
   });
 

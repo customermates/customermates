@@ -31,7 +31,7 @@ const describeDatabase = databaseUrl ? describe : describe.skip;
 const PASSWORD = `Replay-${randomUUID()}`;
 
 async function authRequest(path: string, init: { cookie?: string; body?: unknown }) {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const { env } = await import("@/env");
   const origin = new URL(env.BASE_URL).origin;
   return auth.handler(

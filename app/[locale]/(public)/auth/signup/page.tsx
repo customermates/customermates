@@ -9,7 +9,7 @@ import { SignUpForm } from "./sign-up-form";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { requireUnauthenticated } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
-import { enabledSocialProviders } from "@/core/auth/better-auth";
+import { enabledSocialProviders } from "@/features/auth/better-auth";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { ONBOARDING_INTENT_QUERY_PARAM, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";

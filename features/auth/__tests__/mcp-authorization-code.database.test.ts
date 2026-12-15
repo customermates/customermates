@@ -72,7 +72,7 @@ async function seedAuthorizationCode(args: {
 }
 
 async function postToken(fields: Record<string, string>, format: "form" | "json" = "form") {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   return auth.handler(
     new Request("http://localhost:4000/api/auth/mcp/token", {
       method: "POST",
@@ -382,7 +382,7 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
   });
 
   it("does not expose the library consent endpoint that skips account-state checks", async () => {
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
 
     const response = await auth.handler(
       new Request("http://localhost:4000/api/auth/oauth2/consent", {

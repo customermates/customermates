@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("next-intl/server", () => ({ getLocale: () => Promise.resolve("en") }));
-vi.mock("@/core/auth/better-auth", () => ({
+vi.mock("@/features/auth/better-auth", () => ({
   enabledSocialProviders: { google: false, microsoft: false },
 }));
 vi.mock("@/core/fumadocs/metadata", () => ({ generateMetadataFromMeta: vi.fn() }));

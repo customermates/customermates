@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ session: vi.fn(), publish: vi.fn() }));
-vi.mock("@/core/observability/request-context", () => ({
+vi.mock("@/features/auth/request-context", () => ({
   requestErrorContext: state.session,
 }));
 vi.mock("@/core/observability/publish-error", () => ({

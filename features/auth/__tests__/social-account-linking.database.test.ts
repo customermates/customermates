@@ -110,7 +110,7 @@ async function snapshot(userId: string) {
 
 async function linkProvider(args: { email: string; providerSaysVerified: boolean }) {
   const { handleOAuthUserInfo } = await import("better-auth/oauth2");
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const context = await auth.$context;
   const sub = randomUUID();
 
@@ -132,7 +132,7 @@ async function linkProvider(args: { email: string; providerSaysVerified: boolean
 
 async function verifyByLink(email: string) {
   const { createEmailVerificationToken } = await import("better-auth/api");
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const context = await auth.$context;
   const token = await createEmailVerificationToken(context.secret, email, undefined, 60 * 60);
 
@@ -141,7 +141,7 @@ async function verifyByLink(email: string) {
 
 async function resetPassword(userId: string) {
   const prisma = await db();
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const token = randomUUID();
   await prisma.authVerification.create({
     data: {

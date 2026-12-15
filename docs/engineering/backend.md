@@ -98,7 +98,7 @@ User-facing behaviour (verification banner, resend, sign-in options) is in the p
 - Protected routes resolve account state from the stored `AuthUser` row, never the session cookie. An unverified account has full access for 24 hours from creation (`features/auth/email-verification-grace.ts`), then every protected route sends it to the verification page.
 - Until the address is verified, everything the account holds is unproven. A provider may sign in an unverified account only if it vouches for the address: Google may link; Microsoft Entra may not (tenant admins can set any address), so Entra sign-in onto an existing account is refused and the user resets the password. No provider allowlist: the vouch is the gate.
 - Sign-in methods: password, Google, Microsoft (each provider only when configured) and a magic link sent by email (`features/auth/request-magic-link.interactor.ts`, valid 15 minutes, limited per address). A magic link may also create the account.
-- What each proof of the address revokes on an unverified account (`core/auth/better-auth.ts`):
+- What each proof of the address revokes on an unverified account (`features/auth/better-auth.ts`):
 
   | Proof | Revokes | Keeps |
   | --- | --- | --- |
@@ -109,7 +109,7 @@ User-facing behaviour (verification banner, resend, sign-in options) is in the p
   Verified-account resets follow the standard reset flow.
 - The address is verified with a six-digit code sent by email (`features/auth/email-code.ts`): valid 15 minutes, five attempts, at most five sends per hour. The signed-in user enters it, so it mints no session. The former verification link is retired.
 - Sign-up with an existing address redirects only where the destination explains itself (unverified address to verification, invitation to sign-in naming the inviter); otherwise the form says the account exists.
-- Session reads hit the database: the Better Auth cookie cache is enabled only in demo mode (`core/auth/better-auth.ts`). Better Auth rewrites the cookie on every cached read and the navigation shell refreshes on account-state change, which can produce a render loop of about eleven requests per second. After any change to session resolution, count requests on an idle page before trusting it.
+- Session reads hit the database: the Better Auth cookie cache is enabled only in demo mode (`features/auth/better-auth.ts`). Better Auth rewrites the cookie on every cached read and the navigation shell refreshes on account-state change, which can produce a render loop of about eleven requests per second. After any change to session resolution, count requests on an idle page before trusting it.
 - On public routes reach Better Auth by building a `Request` through `auth.handler`, forwarding cookie, origin and forwarded-IP headers. Direct `auth.api` calls skip rate limiting and origin checks.
 
 ### MCP connector consent

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ session: vi.fn(), user: vi.fn() }));
-vi.mock("@/core/auth/better-auth", () => ({
+vi.mock("@/features/auth/better-auth", () => ({
   auth: { api: { getSession: state.session } },
 }));
 vi.mock("@/core/di", () => ({

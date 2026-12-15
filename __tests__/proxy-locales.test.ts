@@ -123,7 +123,7 @@ vi.mock("@/i18n/locale-registry", () => {
 
 vi.mock("@/env", () => ({ env: mockEnv }));
 
-vi.mock("@/core/auth/better-auth", () => ({
+vi.mock("@/features/auth/better-auth", () => ({
   auth: {
     api: { getSession: vi.fn(), signInEmail: vi.fn(), signOut: vi.fn() },
   },

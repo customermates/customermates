@@ -171,7 +171,7 @@ describeDatabase("member-facing server actions in a tab whose workspace is gone"
 
   beforeAll(async () => {
     await client.connect();
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     secret = (await auth.$context).secret;
   });
 

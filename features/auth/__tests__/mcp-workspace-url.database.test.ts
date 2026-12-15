@@ -82,7 +82,7 @@ describeDatabase("per-workspace MCP URLs against the database", { timeout: 180_0
   }
 
   async function auth() {
-    return (await import("@/core/auth/better-auth")).auth;
+    return (await import("@/features/auth/better-auth")).auth;
   }
 
   async function authorize(resource: string | null, options: { prompt?: boolean } = {}) {

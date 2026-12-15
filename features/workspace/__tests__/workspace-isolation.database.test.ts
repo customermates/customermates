@@ -120,7 +120,7 @@ describeDatabase("one login in several isolated workspaces", { timeout: 120_000 
       'INSERT INTO "AuthSession" ("id", "token", "userId", "expiresAt", "updatedAt") VALUES ($1, $2, $3, $4, CURRENT_TIMESTAMP)',
       [sessionId, token, authUserId, new Date(Date.now() + 60 * 60 * 1000)],
     );
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const secret = (await auth.$context).secret;
     const cookie = (await serializeSignedCookie("app.session_token", token, secret)).split(";")[0];
 

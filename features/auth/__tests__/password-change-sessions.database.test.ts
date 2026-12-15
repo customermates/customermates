@@ -18,13 +18,13 @@ async function db() {
 }
 
 async function handler() {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   return auth.handler;
 }
 
 async function seedVerifiedUser() {
   const prisma = await db();
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const context = await auth.$context;
   const id = randomUUID();
   const email = `password-${id}@example.test`;

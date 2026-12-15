@@ -25,7 +25,7 @@ async function seed() {
 }
 
 async function sessionUserOf(key: string): Promise<string | null> {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   try {
     const session = await auth.api.getSession({ headers: new Headers({ "x-api-key": key }) });
     return session?.user.id ?? null;
@@ -43,7 +43,7 @@ afterAll(async () => {
 
 describeDatabase("the API key of a runner job", { timeout: 60_000 }, () => {
   it("is bound to the workspace, expires with the job and authenticates as the owner", async () => {
-    const { issueExpiringApiKey } = await import("@/core/auth/better-auth");
+    const { issueExpiringApiKey } = await import("@/features/auth/better-auth");
     const { prisma } = await db();
     const { authUserId, companyId } = await seed();
     const expiresAt = new Date(Date.now() + 15 * 60_000);
@@ -57,7 +57,7 @@ describeDatabase("the API key of a runner job", { timeout: 60_000 }, () => {
   });
 
   it("carries the marker of its job attempt and still authenticates as the owner", async () => {
-    const { issueExpiringApiKey } = await import("@/core/auth/better-auth");
+    const { issueExpiringApiKey } = await import("@/features/auth/better-auth");
     const { agentJobCredentialMetadata, parseAgentJobCredentialMetadata } = await import(
       "../agent-job-credential-marker"
     );
@@ -88,7 +88,7 @@ describeDatabase("the API key of a runner job", { timeout: 60_000 }, () => {
   });
 
   it("is refused on every HTTP endpoint of the auth library and still resolves a session on the server", async () => {
-    const { auth, issueExpiringApiKey } = await import("@/core/auth/better-auth");
+    const { auth, issueExpiringApiKey } = await import("@/features/auth/better-auth");
     const { agentJobCredentialMetadata } = await import("../agent-job-credential-marker");
     const { env } = await import("@/env");
     const { prisma } = await db();
@@ -132,7 +132,9 @@ describeDatabase("the API key of a runner job", { timeout: 60_000 }, () => {
   });
 
   it("counts tool calls up to the limit and no further, also when they arrive at once", async () => {
-    const { issueExpiringApiKey, countApiKeyRequest, apiKeyRequestsNamed } = await import("@/core/auth/better-auth");
+    const { issueExpiringApiKey, countApiKeyRequest, apiKeyRequestsNamed } = await import(
+      "@/features/auth/better-auth"
+    );
     const { authUserId, companyId } = await seed();
     const issued = await issueExpiringApiKey({
       authUserId,
@@ -153,7 +155,7 @@ describeDatabase("the API key of a runner job", { timeout: 60_000 }, () => {
   });
 
   it("stops working once its expiry has passed", async () => {
-    const { issueExpiringApiKey } = await import("@/core/auth/better-auth");
+    const { issueExpiringApiKey } = await import("@/features/auth/better-auth");
     const { authUserId, companyId } = await seed();
 
     const issued = await issueExpiringApiKey({
@@ -169,7 +171,7 @@ describeDatabase("the API key of a runner job", { timeout: 60_000 }, () => {
   });
 
   it("is revoked by name inside its own workspace and leaves other keys alone", async () => {
-    const { issueExpiringApiKey, revokeApiKeysNamed } = await import("@/core/auth/better-auth");
+    const { issueExpiringApiKey, revokeApiKeysNamed } = await import("@/features/auth/better-auth");
     const { authUserId, companyId } = await seed();
     const other = await seed();
     const expiresAt = new Date(Date.now() + 15 * 60_000);

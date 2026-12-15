@@ -409,7 +409,6 @@
     },
     {
       "files": [
-        "core/auth/better-auth.ts",
         "core/base/grouping/grouping.schema.ts",
         "core/base/query-params-precheck.interactor.ts",
         "core/content/derived-tokens.ts",

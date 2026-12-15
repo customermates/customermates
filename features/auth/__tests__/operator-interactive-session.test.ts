@@ -11,7 +11,7 @@ vi.mock("next/headers", () => ({
 vi.mock("next-intl/server", () => ({
   getTranslations: () => Promise.resolve((key: string) => key),
 }));
-vi.mock("@/core/auth/better-auth", () => ({
+vi.mock("@/features/auth/better-auth", () => ({
   auth: { api: { getSession: state.getSession } },
 }));
 vi.mock("@/prisma/db", () => ({ prisma: {} }));

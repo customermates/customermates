@@ -12,7 +12,7 @@ vi.mock("@/i18n/routing", () => ({
 vi.mock("@/env", () => ({
   env: { APP_MODE: "cloud", AUTH_ALLOWED_HOSTS: ["localhost:4000"], BASE_URL: "http://localhost:4000" },
 }));
-vi.mock("@/core/auth/better-auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
+vi.mock("@/features/auth/better-auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
 
 import proxy from "@/proxy";
 

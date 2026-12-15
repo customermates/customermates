@@ -25,7 +25,7 @@ import {
   revokeApiKeysNamed,
   revokeMembershipCredentials,
   revokeOauthClientTokens,
-} from "@/core/auth/better-auth";
+} from "./better-auth";
 import { getTransactionClient } from "@/core/decorators/transaction-context";
 import { prisma } from "@/prisma/db";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";

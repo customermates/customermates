@@ -254,7 +254,7 @@ describeDatabase("paying for an extra workspace of one login on PostgreSQL", { t
       'INSERT INTO "AuthUser" ("id","name","email","emailVerified","companyId","updatedAt") VALUES ($1,\'Paid Member\',$2,TRUE,$3,CURRENT_TIMESTAMP)',
       [pendingAuthUserId, pendingEmail, companies.paid],
     );
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const secret = (await auth.$context).secret;
     for (const [userId, setCookie] of [
       [authUserId, (value: string) => (cookie = value)],

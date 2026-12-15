@@ -10,7 +10,7 @@ vi.mock("next-intl/server", () => ({
   getLocale: () => Promise.resolve("en"),
   getTranslations: () => Promise.resolve((key: string) => key),
 }));
-vi.mock("@/core/auth/better-auth", () => ({ auth: { api: {} } }));
+vi.mock("@/features/auth/better-auth", () => ({ auth: { api: {} } }));
 vi.mock("@/prisma/db", () => ({
   prisma: {
     apikey: { findUnique: mocks.findApiKey },
