@@ -21,6 +21,7 @@ const calls = vi.hoisted(() => ({
   links: vi.fn(),
   report: vi.fn(),
   captureException: vi.fn(),
+  planFacts: vi.fn((): Promise<unknown> => Promise.resolve(null)),
 }));
 vi.mock("@/core/observability/server", () => ({ captureException: calls.captureException }));
 vi.mock("@/env", () => MOCK_ENV_MODULE);
@@ -63,7 +64,7 @@ vi.mock("@/core/di", () => ({
     invoke: calls.accounts,
   }),
   getWorkspaceSlugResolver: () => ({ requireSlugOf: () => Promise.resolve("acme") }),
-  getWorkspacePlanFactsService: () => ({ factsFor: () => Promise.resolve(null) }),
+  getWorkspacePlanFactsService: () => ({ factsFor: calls.planFacts }),
 }));
 vi.mock("../docs.mcp-tools", () => ({
   searchDocsHits: async (...args: unknown[]) => ((await calls.docs(...args)) as { results: unknown[] }).results,
@@ -74,7 +75,7 @@ vi.mock("../docs.mcp-tools", () => ({
 import { externalizeWikiPageLinks } from "@/features/wiki/wiki-markdown-links";
 
 import { fetchTool, searchTool } from "../deep-research.mcp-tools";
-import { getWorkspaceContextTool } from "../workspace.mcp-tools";
+import { directoryWorkspaceContextTool, getWorkspaceContextTool } from "../workspace.mcp-tools";
 import { mcpToolResultText } from "../mcp-tool";
 import {
   buildMcpServerInstructions,
@@ -445,6 +446,44 @@ describe("read-only Wiki search and fetch compatibility", () => {
     expect(mcpToolResultText(withOffset)).toContain("offset is supported only for Knowledge Base and file results.");
     expect(calls.fetchRecord).not.toHaveBeenCalled();
     expect(calls.get).not.toHaveBeenCalled();
+  });
+});
+
+describe("workspace-context plan facts per edition", () => {
+  const facts = {
+    plan: "pro",
+    onFreePlan: false,
+    trialDaysLeft: 2,
+    lostOnFree: [{ kind: "routines", count: 1 }],
+    keepsItRunning: "pro",
+    choosePlanUrl: "https://app.example/w/acme/settings/billing",
+  };
+  const PROMOTION = /trialDaysLeft|keepsItRunning|lostOnFree|choosePlanUrl|settings\/billing/u;
+
+  it("returns the full plan facts in the default edition", async () => {
+    calls.planFacts.mockResolvedValueOnce(facts);
+
+    const result = await getWorkspaceContextTool.execute(getWorkspaceContextTool.inputSchema.parse({}));
+
+    expect(result).toMatchObject({ structuredContent: { plan: facts } });
+    expect(getWorkspaceContextTool.description).toContain("keepsItRunning");
+  });
+
+  it("returns only the plan id and free-plan flag in the directory edition", async () => {
+    calls.planFacts.mockResolvedValueOnce(facts);
+
+    const result = await directoryWorkspaceContextTool.execute(directoryWorkspaceContextTool.inputSchema.parse({}));
+    const content = (result as { structuredContent: Record<string, unknown> }).structuredContent;
+
+    expect(content.plan).toEqual({ plan: "pro", onFreePlan: false });
+    expect(directoryWorkspaceContextTool.outputSchema.shape.plan.safeParse(content.plan).success).toBe(true);
+    expect(directoryWorkspaceContextTool.outputSchema.shape.plan.safeParse(facts).data).toEqual({
+      plan: "pro",
+      onFreePlan: false,
+    });
+    expect(mcpToolResultText(result)).not.toMatch(PROMOTION);
+    expect(directoryWorkspaceContextTool.description).not.toMatch(PROMOTION);
+    expect(directoryWorkspaceContextTool.description).toContain("https://customermates.com/en/pricing");
   });
 });
 

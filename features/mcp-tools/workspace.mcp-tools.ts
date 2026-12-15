@@ -34,7 +34,13 @@ import * as ErrorReporter from "@/core/observability/server";
 import { resolveActiveTenantUser } from "@/core/decorators/resolve-tenant-user";
 import { WorkspacePlanFactsSchema } from "@/features/workspace/workspace-plan-facts.schema";
 
-import { PLAN_FACTS_DESCRIPTION } from "./account-workspace.mcp-tools";
+import {
+  NEUTRAL_PLAN_FACTS_DESCRIPTION,
+  NeutralPlanFactsSchema,
+  PLAN_FACTS_DESCRIPTION,
+  planFactsFor,
+  type PlanFactsView,
+} from "./account-workspace.mcp-tools";
 
 const WorkspaceContextOutputSchema = z.looseObject({
   user: z.looseObject({}),
@@ -104,7 +110,7 @@ async function workspacePlan() {
   }
 }
 
-async function workspaceContext(wikiPage: number | null) {
+async function workspaceContext(wikiPage: number | null, view: PlanFactsView = "full") {
   const [userResult, companyResult, rolesResult, accountsResult, wikiResult, upkeep, plan] = await Promise.all([
     getGetUserDetailsInteractor().invoke(),
     getGetCompanyInteractor().invoke(),
@@ -129,7 +135,7 @@ async function workspaceContext(wikiPage: number | null) {
     formatDatesInResponse({
       user: userResult.data,
       company: companyResult.data,
-      plan,
+      plan: planFactsFor(plan, view),
       ...(wiki
         ? {
             wiki: {
@@ -170,6 +176,13 @@ export const getWorkspaceContextTool = {
   }),
   outputSchema: WorkspaceContextOutputSchema,
   execute: ({ wikiPage = 1 }: { wikiPage?: number } = {}) => workspaceContext(wikiPage),
+};
+
+export const directoryWorkspaceContextTool = {
+  ...getWorkspaceContextTool,
+  description: getWorkspaceContextTool.description.replace(PLAN_FACTS_DESCRIPTION, NEUTRAL_PLAN_FACTS_DESCRIPTION),
+  outputSchema: WorkspaceContextOutputSchema.extend({ plan: NeutralPlanFactsSchema.nullable() }),
+  execute: ({ wikiPage = 1 }: { wikiPage?: number } = {}) => workspaceContext(wikiPage, "neutral"),
 };
 
 export function hostedWorkspaceContextTool() {

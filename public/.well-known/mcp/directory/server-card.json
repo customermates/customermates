@@ -29322,7 +29322,7 @@
     {
       "name": "get_workspace_context",
       "title": "Get workspace context",
-      "description": "Returns the current user, company (the workspace, with its name; null for an unnamed workspace), plan facts, role catalog with permissions, connected messaging accounts, and the Knowledge Base in one response. The workspace is the one named by the workspace argument, or the account's only usable workspace when the argument is left out; one connection reaches every workspace of the account, each named per request. plan holds the workspace's plan facts on Cloud (null elsewhere): plan is the current plan id, onFreePlan whether it runs on the free plan, trialDaysLeft the days left in the free trial (null when not in a trial), lostOnFree what stops working on the free plan as { kind, count } entries, keepsItRunning the cheapest plan that keeps all of it running (null when nothing would be lost) and choosePlanUrl the absolute link to the workspace's billing settings where a plan is chosen. On the first page wiki.guide is the Operating Guide (nextOffset marks where the full page continues) and wiki.procedures lists procedures with whenToUse. wiki.items are knowledge pages, ten per page in creation order, each with id, title, url, timestamps and a short opening excerpt, not the complete page. wiki.nextPage is the wikiPage value of the following catalog page. wiki is omitted without Knowledge Base Read. A page's owner and verifiedAt (when someone last confirmed it is correct) appear when set. For someone who may edit pages, wiki.upkeep on the first page counts what is open, and is omitted when nothing is: openQuestions the Knowledge Base could not answer, orphanPages that no other page links to and pagesWithDeadLinks that link to a page that no longer exists; the two link counts are left out while links of recently changed pages are still being read. Each role carries its full permission list; without role management only the user's own role is listed, and a user's roleId matches a role id. Each connected account includes { id, provider, status, emailAddress, displayName, shared, isOwner, lastSyncedAt, linkedinProducts }; the id is the connectedAccountId of that account and status is its connection status. lastSyncedAt is the time the account's last history import finished, not the time of its newest message: a message that arrives later leaves it unchanged. For LinkedIn, linkedinProducts lists which products the account can send from (classic, sales_navigator, recruiter).",
+      "description": "Returns the current user, company (the workspace, with its name; null for an unnamed workspace), plan facts, role catalog with permissions, connected messaging accounts, and the Knowledge Base in one response. The workspace is the one named by the workspace argument, or the account's only usable workspace when the argument is left out; one connection reaches every workspace of the account, each named per request. plan holds the workspace's plan on Cloud (null elsewhere): plan is the current plan id and onFreePlan whether it runs on the free plan. What each plan includes is listed at https://customermates.com/en/pricing. On the first page wiki.guide is the Operating Guide (nextOffset marks where the full page continues) and wiki.procedures lists procedures with whenToUse. wiki.items are knowledge pages, ten per page in creation order, each with id, title, url, timestamps and a short opening excerpt, not the complete page. wiki.nextPage is the wikiPage value of the following catalog page. wiki is omitted without Knowledge Base Read. A page's owner and verifiedAt (when someone last confirmed it is correct) appear when set. For someone who may edit pages, wiki.upkeep on the first page counts what is open, and is omitted when nothing is: openQuestions the Knowledge Base could not answer, orphanPages that no other page links to and pagesWithDeadLinks that link to a page that no longer exists; the two link counts are left out while links of recently changed pages are still being read. Each role carries its full permission list; without role management only the user's own role is listed, and a user's roleId matches a role id. Each connected account includes { id, provider, status, emailAddress, displayName, shared, isOwner, lastSyncedAt, linkedinProducts }; the id is the connectedAccountId of that account and status is its connection status. lastSyncedAt is the time the account's last history import finished, not the time of its newest message: a message that arrives later leaves it unchanged. For LinkedIn, linkedinProducts lists which products the account can send from (classic, sales_navigator, recruiter).",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -29395,78 +29395,11 @@
                   },
                   "onFreePlan": {
                     "type": "boolean"
-                  },
-                  "trialDaysLeft": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "lostOnFree": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "kind": {
-                          "type": "string",
-                          "enum": [
-                            "accounts",
-                            "drafts",
-                            "routines",
-                            "rules",
-                            "members",
-                            "forms",
-                            "webhooks",
-                            "mate"
-                          ]
-                        },
-                        "count": {
-                          "type": "integer",
-                          "exclusiveMinimum": 0,
-                          "maximum": 9007199254740991
-                        }
-                      },
-                      "required": [
-                        "kind",
-                        "count"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "keepsItRunning": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "enum": [
-                          "starter",
-                          "pro",
-                          "business",
-                          "max"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "choosePlanUrl": {
-                    "type": "string",
-                    "format": "uri"
                   }
                 },
                 "required": [
                   "plan",
-                  "onFreePlan",
-                  "trialDaysLeft",
-                  "lostOnFree",
-                  "keepsItRunning",
-                  "choosePlanUrl"
+                  "onFreePlan"
                 ],
                 "additionalProperties": false
               },
@@ -51693,7 +51626,7 @@
     {
       "name": "list_workspaces",
       "title": "List workspaces",
-      "description": "Returns every workspace of the signed-in account: name, slug (the value of the workspace argument of the other tools), companyId, the account's role there, setUp (true once the workspace holds records, false while it is still empty; null when it cannot be used), records (the record count), usable with the unavailableReason and a plain unavailableExplanation when the workspace cannot be used through this connection, and plan. plan holds the workspace's plan facts on Cloud (null elsewhere): plan is the current plan id, onFreePlan whether it runs on the free plan, trialDaysLeft the days left in the free trial (null when not in a trial), lostOnFree what stops working on the free plan as { kind, count } entries, keepsItRunning the cheapest plan that keeps all of it running (null when nothing would be lost) and choosePlanUrl the absolute link to the workspace's billing settings where a plan is chosen. canCreateWorkspace tells whether this connection may create another workspace; only the first workspace a login creates starts with the free trial, so a later one cannot be used and Mate cannot build it until a plan is chosen at the choosePlanUrl returned when it is created. With an API key only the key's own workspace is listed.",
+      "description": "Returns every workspace of the signed-in account: name, slug (the value of the workspace argument of the other tools), companyId, the account's role there, setUp (true once the workspace holds records, false while it is still empty; null when it cannot be used), records (the record count), usable with the unavailableReason and a plain unavailableExplanation when the workspace cannot be used through this connection, and plan. plan holds the workspace's plan on Cloud (null elsewhere): plan is the current plan id and onFreePlan whether it runs on the free plan. What each plan includes is listed at https://customermates.com/en/pricing. canCreateWorkspace tells whether this connection may create another workspace; only the first workspace a login creates starts with the free trial, so a later one cannot be used and Mate cannot build it until it has a plan. With an API key only the key's own workspace is listed.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -51802,78 +51735,11 @@
                         },
                         "onFreePlan": {
                           "type": "boolean"
-                        },
-                        "trialDaysLeft": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "lostOnFree": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "kind": {
-                                "type": "string",
-                                "enum": [
-                                  "accounts",
-                                  "drafts",
-                                  "routines",
-                                  "rules",
-                                  "members",
-                                  "forms",
-                                  "webhooks",
-                                  "mate"
-                                ]
-                              },
-                              "count": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
-                              }
-                            },
-                            "required": [
-                              "kind",
-                              "count"
-                            ],
-                            "additionalProperties": false
-                          }
-                        },
-                        "keepsItRunning": {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "enum": [
-                                "starter",
-                                "pro",
-                                "business",
-                                "max"
-                              ]
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "choosePlanUrl": {
-                          "type": "string",
-                          "format": "uri"
                         }
                       },
                       "required": [
                         "plan",
-                        "onFreePlan",
-                        "trialDaysLeft",
-                        "lostOnFree",
-                        "keepsItRunning",
-                        "choosePlanUrl"
+                        "onFreePlan"
                       ],
                       "additionalProperties": false
                     },
@@ -51919,7 +51785,7 @@
     {
       "name": "create_workspace",
       "title": "Create workspace",
-      "description": "Creates a new workspace for the signed-in account, with the account as its administrator, and returns { companyId, slug, trial, choosePlanUrl, setup }. The slug is the value of the workspace argument for work in the new workspace; trial is true when it starts with the free trial (only the first workspace a login creates does). Without a trial the workspace cannot be used until a plan is chosen, and choosePlanUrl is the link where the user chooses it (null with a trial). With a description, Mate plans and builds the whole workspace on the server, the same setup the app's onboarding runs: setup.status planning means it started and the workspace setup status reports its progress; notStarted carries the reason, for example a workspace without a plan or a plan without Mate, and leaves an empty workspace. Without a description the workspace starts empty and setup is null. Cloud only; needs a verified email address and an OAuth connection approved for the whole account, allows at most 3 new workspaces per account in any 24 hours, and follows the terms the account accepted.",
+      "description": "Creates a new workspace for the signed-in account, with the account as its administrator, and returns { companyId, slug, trial, pricingUrl, setup }. The slug is the value of the workspace argument for work in the new workspace; trial is true when it starts with the free trial (only the first workspace a login creates does). Without a trial the workspace cannot be used until it has a plan, and pricingUrl is the public page listing what each plan includes (null with a trial). With a description, Mate plans and builds the whole workspace on the server, the same setup the app's onboarding runs: setup.status planning means it started and the workspace setup status reports its progress; notStarted carries the reason, for example a workspace without a plan or a plan without Mate, and leaves an empty workspace. Without a description the workspace starts empty and setup is null. Cloud only; needs a verified email address and an OAuth connection approved for the whole account, allows at most 3 new workspaces per account in any 24 hours, and follows the terms the account accepted.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -52046,16 +51912,6 @@
           "trial": {
             "type": "boolean"
           },
-          "choosePlanUrl": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "setup": {
             "anyOf": [
               {
@@ -52100,14 +51956,24 @@
                 "type": "null"
               }
             ]
+          },
+          "pricingUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "companyId",
           "slug",
           "trial",
-          "choosePlanUrl",
-          "setup"
+          "setup",
+          "pricingUrl"
         ],
         "additionalProperties": false
       },
