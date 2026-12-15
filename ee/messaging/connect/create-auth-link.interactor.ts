@@ -1,4 +1,5 @@
 import type { MessagingService } from "../messaging.service";
+import { CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT } from "./connected-account-limit";
 import type { Redirect } from "@/features/auth/auth-outcome";
 import type { EntitlementService, EntitlementDenialCode } from "@/ee/subscription/entitlement.service";
 
@@ -62,7 +63,11 @@ export class CreateAuthLinkInteractor extends UserAccessor {
     const denial = await this.checkAllowance();
     if (denial) {
       const t = await getTranslations();
-      return { ok: false, error: createZodError(t(denial.key)), code: denial.code };
+      return {
+        ok: false,
+        error: createZodError(t(denial.key), [], { entitlement: CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT }),
+        code: denial.code,
+      };
     }
 
     const requestOrigin = (await headers()).get("origin") ?? env.BASE_URL;

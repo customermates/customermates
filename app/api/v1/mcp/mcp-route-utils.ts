@@ -8,6 +8,7 @@ import { executeMcpTool, type McpTool } from "@/features/mcp-tools/mcp-tool";
 import { buildMcpServerInstructions, getStartedPrompt } from "@/features/mcp-tools/server-instructions";
 import { mcpToolsForToolsets } from "@/features/mcp-tools/toolsets";
 import {
+  DIRECTORY_PLAN_FAILURE_CODES,
   DIRECTORY_PRICING_URL,
   directoryPlanMessage,
   directoryRateLimitMessage,
@@ -33,7 +34,6 @@ import {
 } from "@/features/agent-runners/agent-job-request-context";
 import type { AgentJobApiKey } from "@/features/auth/auth.service";
 import type { SerializedInteractorFailure } from "@/core/validation/validation.utils";
-import { CustomErrorCode } from "@/core/validation/validation.types";
 import {
   MCP_WORKSPACE_ARGUMENT,
   mcpToolInputSchema,
@@ -77,20 +77,11 @@ function createTextContent(text: string, isError = false) {
 
 const WORKSPACE_ARGUMENT = MCP_WORKSPACE_ARGUMENT;
 
-const PLAN_FAILURE_CODES: ReadonlySet<string> = new Set([
-  CustomErrorCode.planMemberLimitReached,
-  CustomErrorCode.planRecordLimitReached,
-  CustomErrorCode.planWebhooksNotIncluded,
-  CustomErrorCode.routinesRequirePlan,
-  CustomErrorCode.workspacePlanRequired,
-  CustomErrorCode.agentOwnKeyPlanRequired,
-  CustomErrorCode.storageQuotaExceeded,
-]);
-
 function isPlanFailure(failure: SerializedInteractorFailure): boolean {
   return failure.issues.some(
     (issue) =>
-      issue.entitlement !== undefined || (issue.customCode !== undefined && PLAN_FAILURE_CODES.has(issue.customCode)),
+      issue.entitlement !== undefined ||
+      (issue.customCode !== undefined && DIRECTORY_PLAN_FAILURE_CODES.has(issue.customCode)),
   );
 }
 
@@ -122,7 +113,7 @@ function neutralPlanRefusal(failure: SerializedInteractorFailure) {
     const message = directoryPlanMessage(issue);
     return message ? { ...issue, message } : issue;
   });
-  const text = [...new Set(issues.flatMap((issue) => (directoryPlanMessage(issue) ? [issue.message] : [])))].join(" ");
+  const text = [...new Set(issues.map((issue) => issue.message))].join(" ");
   return { text, failure: { ...failure, issues } };
 }
 

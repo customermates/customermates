@@ -1,4 +1,5 @@
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT } from "@/ee/messaging/connect/connected-account-limit";
 
 export const DIRECTORY_PRICING_URL = "https://customermates.com/en/pricing";
 
@@ -14,14 +15,26 @@ const NEUTRAL_PLAN_MESSAGES: Partial<Record<string, string>> = {
     "Running agents on an own AI key is not included in the workspace's current plan.",
   [CustomErrorCode.storageQuotaExceeded]:
     "The workspace has used all the file storage its current plan includes; removing files frees space.",
+  [CustomErrorCode.automationRuleLimitReached]:
+    "The workspace has all the active automations its current plan includes; switching another automation off frees a place.",
+  [CustomErrorCode.routineLimitReached]:
+    "The user has all the scheduled automations the workspace's current plan includes.",
+};
+
+const NEUTRAL_ENTITLEMENT_MESSAGES: Partial<Record<string, string>> = {
+  [CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT]:
+    "The user has connected all the accounts the workspace's current plan includes; disconnecting an account frees a place.",
 };
 
 const NEUTRAL_ENTITLEMENT_MESSAGE = "The workspace's current plan does not include this.";
 
+export const DIRECTORY_PLAN_FAILURE_CODES: ReadonlySet<string> = new Set(Object.keys(NEUTRAL_PLAN_MESSAGES));
+
 export function directoryPlanMessage(issue: { customCode?: string; entitlement?: string }): string | null {
   if (issue.customCode && NEUTRAL_PLAN_MESSAGES[issue.customCode])
     return NEUTRAL_PLAN_MESSAGES[issue.customCode] ?? null;
-  return issue.entitlement !== undefined ? NEUTRAL_ENTITLEMENT_MESSAGE : null;
+  if (issue.entitlement === undefined) return null;
+  return NEUTRAL_ENTITLEMENT_MESSAGES[issue.entitlement] ?? NEUTRAL_ENTITLEMENT_MESSAGE;
 }
 
 export const DIRECTORY_PLAN_INSTRUCTION = `Plans: Customermates is a paid product with a free trial; read plans, limits and prices from the documentation or the pricing page, never from memory. When a request needs something the workspace's plan does not include, or a call is refused for a plan limit, say so plainly, give ${DIRECTORY_PRICING_URL} for what each plan includes and carry on with what the plan allows. Never invent prices, discounts or features.`;
