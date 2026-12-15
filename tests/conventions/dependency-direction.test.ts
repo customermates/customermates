@@ -15,6 +15,7 @@ const FORBIDDEN_SOURCES: Readonly<Record<string, readonly string[]>> = {
   components: ["app"],
   features: ["app", "components"],
   ee: ["app", "components"],
+  workflows: ["app", "components"],
   core: ["app", "components", "features", "ee"],
 };
 

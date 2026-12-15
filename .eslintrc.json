@@ -147,6 +147,29 @@
     },
     {
       "excludedFiles": ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"],
+      "files": ["workflows/**/*.ts", "workflows/**/*.tsx"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "workflows/ must not import from app/. Workflows sit with features and ee (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./workflows"
+              },
+              {
+                "from": "./components",
+                "message": "workflows/ must not import from components/. Workflows sit with features and ee (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./workflows"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "excludedFiles": ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"],
       "files": ["core/**/*.ts", "core/**/*.tsx"],
       "rules": {
         "import/no-restricted-paths": [
