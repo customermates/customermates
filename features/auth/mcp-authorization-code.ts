@@ -1,6 +1,7 @@
 export const MCP_AUTHORIZE_PATH = "/mcp/authorize";
 export const MCP_TOKEN_PATH = "/mcp/token";
 export const MCP_LIBRARY_CONSENT_PATH = "/oauth2/consent";
+export const MCP_SESSION_PATH = "/mcp/get-session";
 export const MCP_CONSENT_PAGE_PATH = "/auth/mcp-consent";
 
 const APPROVAL_FIELD = "customermatesConsentApproved";

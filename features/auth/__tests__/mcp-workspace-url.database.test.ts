@@ -464,10 +464,10 @@ describeDatabase("per-workspace MCP URLs against the database", { timeout: 180_0
     expect(mismatched).toMatchObject({ status: 400, body: { error: "invalid_target" } });
 
     const issued = await exchange(await connect(workspaceUrl("bergmann")), workspaceUrl("bergmann"));
-    const refresh = (resource?: string) =>
+    const refresh = (refreshToken: string | undefined, resource?: string) =>
       token({
         grant_type: "refresh_token",
-        refresh_token: issued.body.refresh_token ?? "",
+        refresh_token: refreshToken ?? "",
         client_id: clientId,
         ...(resource ? { resource } : {}),
       });
@@ -479,16 +479,20 @@ describeDatabase("per-workspace MCP URLs against the database", { timeout: 180_0
         )
       ).rows[0].count;
 
-    const kept = await refresh(workspaceUrl("bergmann"));
-    const plain = await refresh();
+    const kept = await refresh(issued.body.refresh_token, workspaceUrl("bergmann"));
     expect(kept.status).toBe(200);
     expect(await tokenWorkspace(kept.body.access_token)).toBe(companies.bergmann);
+    const plain = await refresh(kept.body.refresh_token);
+    expect(plain.status).toBe(200);
     expect(await tokenWorkspace(plain.body.access_token)).toBe(companies.bergmann);
 
     const tokens = await count();
-    expect(await refresh(workspaceUrl("atlas"))).toMatchObject({ status: 400, body: { error: "invalid_target" } });
+    expect(await refresh(plain.body.refresh_token, workspaceUrl("atlas"))).toMatchObject({
+      status: 400,
+      body: { error: "invalid_target" },
+    });
     expect(await count()).toBe(tokens);
-    expect(await mcp({ authorization: `Bearer ${kept.body.access_token}` }, "bergmann")).toMatchObject({
+    expect(await mcp({ authorization: `Bearer ${plain.body.access_token}` }, "bergmann")).toMatchObject({
       status: 200,
       companyId: companies.bergmann,
     });

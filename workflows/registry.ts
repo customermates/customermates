@@ -19,7 +19,6 @@ import { purgeTrash } from "./purge-trash";
 import { purgeRecordFiles } from "./purge-record-files";
 import { purgeCompanyFiles } from "./purge-company-files";
 import { reconcileBillingUsage } from "./reconcile-billing-usage";
-import { triggerTestError } from "./trigger-test-error";
 import { buildWorkspaceSetup, planWorkspaceSetup } from "./workspace-setup";
 
 export const WORKFLOW_REGISTRY = {
@@ -45,7 +44,6 @@ export const WORKFLOW_REGISTRY = {
   "purge-company-files": purgeCompanyFiles,
   "reconcile-billing-usage": reconcileBillingUsage,
   "sweep-email-presence": sweepEmailPresence,
-  "trigger-test-error": triggerTestError,
   "plan-workspace-setup": planWorkspaceSetup,
   "build-workspace-setup": buildWorkspaceSetup,
 } as const;

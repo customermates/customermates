@@ -133,7 +133,6 @@ export const PROTECTED_ROUTES = [
   "/w/:workspace/settings/webhooks",
   "/w/:workspace/settings/workspaces",
   "/w/:workspace/subscription-expired",
-  "/w/:workspace/test/error",
   "/w/:workspace/test/overlays",
   "/w/:workspace/trash",
   "/w/:workspace/wiki",

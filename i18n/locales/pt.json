@@ -2072,7 +2072,7 @@
       "recordIdempotencyConflict": "Esta chave de solicitação foi usada em outra alteração. Inicie uma nova solicitação.",
       "recordIdUnavailable": "Este ID pertence a um registro anterior. Importe o registro com um novo ID.",
       "recordImportTooLarge": "Uma importação pode conter no máximo {records} registros e {links} vínculos. Divida o documento em várias importações.",
-      "recordMarkedTextChanged": "O texto formatado marcado só pode ser importado sem alterações a partir do registro armazenado; envie texto formatado novo ou alterado como um valor richText com documentJson.",
+      "recordMarkedTextChanged": "Um valor marcado só pode ser importado sem alterações a partir do registro armazenado; envie um valor novo ou alterado sem os marcadores, e o texto formatado como um valor richText com documentJson.",
       "recordMeasureDateIntervalInvalid": "Intervalos de tempo exigem um campo de agrupamento de data, data e hora, criação ou atualização, e um fuso horário exige um intervalo de tempo.",
       "recordMemberInactive": "Este membro está inativo ou não faz parte deste espaço de trabalho. Escolha um membro ativo.",
       "recordNotFound": "Este registro não está disponível.",
@@ -2125,6 +2125,7 @@
       "salesNavigatorRequiresLinkedin": "O Sales Navigator exige uma conta do LinkedIn conectada, mas esta conta é {provider}.",
       "sendEmailTargetRequired": "Selecione uma conversa ou uma conta para enviar.",
       "serviceBusy": "O espaço de trabalho está ocupado com outra alteração, como uma importação. Tente novamente em instantes.",
+      "signInRateLimited": "Houve tentativas de login malsucedidas demais para este e-mail. Aguarde 15 minutos ou entre de outra forma.",
       "socialActionRequiresSocialAccount": "Esta ação exige uma conta conectada do LinkedIn ou do Instagram, mas esta conta é {provider}.",
       "socialCompanyPageNotManaged": "A conta do LinkedIn conectada não administra esta página da empresa.",
       "socialPostsRequireSocialAccount": "Publicações sociais exigem uma conta conectada do LinkedIn ou do Instagram, mas esta conta é {provider}.",
@@ -2133,6 +2134,7 @@
       "subjectRequired": "Adicione um assunto.",
       "termsNotAgreed": "Você deve concordar com os termos e condições.",
       "threadNotFound": "ID da conversa não encontrado ou inacessível.",
+      "tooManyRequests": "Muitas solicitações. Tente novamente em alguns minutos.",
       "trashChanged": "A lixeira mudou nesse meio-tempo. Revise o que será excluído e tente novamente.",
       "trashItemNotFound": "Este item não está mais na lixeira.",
       "unipileAccountRestricted": "O provedor restringiu este canal. Reconectar não resolve; resolva primeiro a restrição com o provedor.",
@@ -2150,6 +2152,7 @@
       "unipileSendUnconfirmed": "O provedor aceitou a mensagem, mas o Customermates não conseguiu registrá-la. Verifique a conversa antes de enviá-la novamente.",
       "unipileServiceUnavailable": "O serviço de mensagens está temporariamente indisponível. Tente novamente em instantes.",
       "unipileUnknown": "Algo deu errado entre o Customermates e o provedor. Tentar novamente sem alterações provavelmente não vai ajudar; entre em contato com o suporte se continuar acontecendo.",
+      "untrustedMarkerInInput": "Este valor contém um marcador de conteúdo não confiável copiado de um resultado de ferramenta. Envie o valor sem os marcadores.",
       "userInactive": "Sua conta de usuário está inativa. Entre em contato com um administrador do espaço de trabalho.",
       "userNotFound": "ID do usuário não encontrado ou inacessível.",
       "userPlatformOperatorStatusForbidden": "Esta é a única conta ativa do último operador de plataforma da Customermates, então ela não pode ser desativada aqui. Entre em contato com o suporte da Customermates.",
@@ -3575,26 +3578,6 @@
     "title": "Bom, que situação constrangedora",
     "transportInterrupted": "A conexão foi interrompida. A alteração pode já ter sido aplicada, então confira o estado atual antes de tentar novamente.",
     "unexpectedError": "Ocorreu um erro inesperado. Tente novamente."
-  },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Erros não tratados no navegador são capturados com a stack e a rota.",
-      "title": "Lado do cliente",
-      "triggerClientError": "Lançar erro não tratado no cliente"
-    },
-    "serverSideError": {
-      "description": "Erros do servidor são capturados com a stack, a rota e o contexto do espaço de trabalho autenticado.",
-      "title": "Server action",
-      "triggerServerError": "Lançar erro em server action"
-    },
-    "subtitle": "Quebrando coisas de propósito, pela ciência!",
-    "title": "Teste de erros",
-    "workflowError": {
-      "description": "Dispara um workflow em segundo plano que gera um erro em uma etapa. A falha é capturada em produção e registrada em log no desenvolvimento.",
-      "dispatched": "Workflow disparado. A falha é capturada pelo relatório de erros ou pelo log do servidor de desenvolvimento.",
-      "title": "Workflow (tarefa em segundo plano)",
-      "triggerWorkflowError": "Disparar workflow com falha"
-    }
   },
   "FAQSection": {
     "contactCta": "Fale conosco →",

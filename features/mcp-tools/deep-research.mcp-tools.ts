@@ -5,7 +5,13 @@ import type { WikiOutlineEntry } from "@/features/wiki/wiki-markdown-sections";
 
 import { customMcpFailure, mcpInteractorFailure, mcpMessageFailure } from "./utils";
 import { getDocsPageRaw, listDocsSlugs, searchDocsHits } from "./docs.mcp-tools";
-import { UNTRUSTED_RECORD_TEXT_HANDLING, untrustedRecordText, untrustedText } from "./untrusted-record-content";
+import {
+  UNTRUSTED_RECORD_TEXT_HANDLING,
+  containsUntrustedText,
+  untrustedRecordText,
+  untrustedText,
+  withUntrustedRecordText,
+} from "./untrusted-record-content";
 import { mcpRecordUrl, mcpWorkspaceSlug } from "./mcp-workspace-slug";
 
 import { env } from "@/env";
@@ -23,7 +29,7 @@ import {
   getSearchExternalizedWikiPagesInteractor,
   getSearchRecordFilesInteractor,
 } from "@/core/di";
-import { RecordRefSchema, type RecordRef } from "@/features/records/record-model.schema";
+import { RecordRefSchema, type CalculatedValue, type RecordRef } from "@/features/records/record-model.schema";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { extractWikiPageLinks, externalizeWikiPageLinks } from "@/features/wiki/wiki-markdown-links";
 import { parseWikiPageReference, wikiPageFetchId, wikiPageUrl } from "@/features/wiki/wiki-links";
@@ -40,6 +46,13 @@ const englishTitleText = (key: string, values?: Record<string, string>) =>
       : key === "RecordModel.record"
         ? "Record"
         : "Calculation error";
+
+function markedRecordTitle(title: CalculatedValue | undefined, typeLabel: string | undefined) {
+  const name = recordDisplayName(title, typeLabel, englishTitleText);
+  return title?.state === "value" && title.value.kind === "text" && title.value.value.trim()
+    ? untrustedText(name)
+    : name;
+}
 
 const WIKI_FETCH_TEXT_TARGET_LENGTH = 5_500;
 const WIKI_SEARCH_QUERY_MAX_LENGTH = 200;
@@ -59,7 +72,11 @@ const SearchOutputSchema = z.object({
       id: z
         .string()
         .describe("Result id: 'wiki:<uuid>', 'file:<uuid>', 'record:<typeId>:<recordId>', or 'doc:<locale>:<slug>'"),
-      title: z.string().describe("Display name of the Knowledge Base page, file, record, or product docs page"),
+      title: z
+        .string()
+        .describe(
+          "Display name of the Knowledge Base page, file, record, or product docs page; a record's or file's between untrusted-content markers",
+        ),
       url: z.string().describe("Canonical app or docs URL; for a file, the record it is attached to"),
       snippet: z
         .string()
@@ -84,7 +101,9 @@ const SearchOutputSchema = z.object({
       record: z
         .object({
           id: z.string().describe("The record the file is attached to, as 'record:<typeId>:<recordId>'"),
-          title: z.string().describe("Display name of that record"),
+          title: z
+            .string()
+            .describe("Display name of that record; a name someone gave it arrives between untrusted-content markers"),
         })
         .optional()
         .describe("For file results: the record the file is attached to"),
@@ -100,7 +119,11 @@ const SearchOutputSchema = z.object({
 
 const FetchOutputSchema = z.object({
   id: z.string().describe("The canonical result id"),
-  title: z.string().describe("Display name of the Knowledge Base page, record, or docs page"),
+  title: z
+    .string()
+    .describe(
+      "Display name of the Knowledge Base page, record, file, or docs page; a record's or file's between untrusted-content markers",
+    ),
   text: z
     .string()
     .describe(
@@ -149,10 +172,9 @@ async function fetchRecord(ref: RecordRef) {
   const record = result.data;
   const type = configuration.data.types.find((item) => item.id === ref.typeId);
   if (!type) return customMcpFailure(CustomErrorCode.recordNotFound);
-  const title = recordDisplayName(
+  const title = markedRecordTitle(
     record.fields.find((field) => field.fieldId === type.primaryFieldId)?.result,
     type.label,
-    englishTitleText,
   );
   const documents: string[] = [];
   const fields = record.fields.map((field) => {
@@ -160,9 +182,11 @@ async function fetchRecord(ref: RecordRef) {
     documents.push(`Field ${field.fieldId}:\n${untrustedRecordText(field.result.value.documentJson)}`);
     return { fieldId: field.fieldId, result: { state: "value", format: "markdown below" } };
   });
+  const values = JSON.stringify(withUntrustedRecordText({ ...record, fields }), null, 2);
   const text = [
-    JSON.stringify({ ...record, fields }, null, 2),
-    ...(documents.length ? [UNTRUSTED_RECORD_TEXT_HANDLING, ...documents] : []),
+    values,
+    ...(documents.length || containsUntrustedText(values) ? [UNTRUSTED_RECORD_TEXT_HANDLING] : []),
+    ...documents,
   ].join("\n\n");
   const output = {
     id: `record:${ref.typeId}:${ref.recordId}`,
@@ -300,7 +324,7 @@ async function fetchFile(fileId: string, requestedOffset: number) {
   const file = result.data;
   const base = {
     id: `file:${file.id}`,
-    title: file.name,
+    title: untrustedText(file.name),
     url: mcpRecordUrl(await mcpWorkspaceSlug(), file.ref.typeId, file.ref.recordId),
     metadata: {
       source: "file",
@@ -349,14 +373,14 @@ async function searchFiles(query: string) {
     const slug = await mcpWorkspaceSlug();
     const results = result.data.items.map((file) => ({
       id: `file:${file.id}`,
-      title: file.name,
+      title: untrustedText(file.name),
       url: mcpRecordUrl(slug, file.record.ref.typeId, file.record.ref.recordId),
       snippet: untrustedText(file.snippet),
       ...(file.section ? { section: untrustedText(file.section) } : {}),
       offset: file.offset,
       record: {
         id: `record:${file.record.ref.typeId}:${file.record.ref.recordId}`,
-        title: recordDisplayName(file.record.title, file.record.typeLabel, englishTitleText),
+        title: markedRecordTitle(file.record.title, file.record.typeLabel),
       },
     }));
     return { results, didYouMean: result.data.didYouMean ?? [] };
@@ -403,6 +427,7 @@ export const searchTool = {
     "Searches the workspace and returns relevant Knowledge Base pages, files attached to records, CRM records, and product documentation in one list, each with an id to pass to fetch, a title and a URL, without totals or filters. " +
     "Knowledge Base and file results match the query's words in full text and, with AI credits, also by meaning, and carry a snippet with the matched terms in **, the matched section, and its offset, the start of the matched section. " +
     "A file result (file:<uuid>) comes from the extracted text of a file on a record the caller can read and names that record; its snippet arrives between untrusted-content markers. " +
+    "Record names and file names are text other people wrote and arrive between untrusted-content markers, also as result titles. " +
     "A misspelled word that matches no Knowledge Base page or file is corrected from their own words, and didYouMean names the corrected query. " +
     "Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",
   annotations: {
@@ -431,7 +456,7 @@ export const searchTool = {
           const slug = await mcpWorkspaceSlug();
           return records.data.results.map((item) => ({
             id: `record:${item.ref.typeId}:${item.ref.recordId}`,
-            title: recordDisplayName(item.title, item.typeLabel, englishTitleText),
+            title: markedRecordTitle(item.title, item.typeLabel),
             url: mcpRecordUrl(slug, item.ref.typeId, item.ref.recordId),
           }));
         })
@@ -468,6 +493,7 @@ export const fetchTool = {
     "Knowledge Base pages can also be read by their exact relative, localized, or same-origin absolute Knowledge Base URL. " +
     "Knowledge Base content is returned in bounded chunks with absolute internal links and a source URL for citations; nextOffset is the offset of the following chunk and is null at the end, and metadata.updatedAt differs from the previous chunk's when the page changed between chunks. The first chunk of a page also names up to five pages that link to it (metadata.incomingWikiLinks, incomingWikiLinksTotal; incomingWikiLinksIncomplete marks a list that is still being read), and metadata.owner and metadata.verifiedAt appear when the page has them: verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. Knowledge Base Read is required for Knowledge Base pages. " +
     "File text arrives in the same bounded chunks between untrusted-content markers and needs read access to the record and field holding the file; metadata names the record and the extraction status, and a file without extractable text returns why. " +
+    "A record's name, its text values and its formatted text, and a file's name, arrive between untrusted-content markers. " +
     "An offset starts the chunk at that position, so a search result's offset lands on the matched section; at offset 0 a multi-chunk page or file also returns an outline of its headings with their offsets. " +
     "A record:<typeId>:<recordId> id returns that CRM record and a doc:<locale>:<slug> id returns that product documentation page. " +
     "Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",

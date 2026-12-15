@@ -23,6 +23,9 @@ vi.mock("@/core/di", async () => {
   const service = new AuthService({} as never);
   return {
     getAuthService: () => ({
+      signInAttemptsExhausted: (email: string) => service.signInAttemptsExhausted(email),
+      recordSignInFailure: (email: string) => service.recordSignInFailure(email),
+      clearSignInFailures: (email: string) => service.clearSignInFailures(email),
       revokeOauthConsents: (userId: string) => service.revokeOauthConsents(userId),
       sendVerificationCodeEmail: (args: { to: string; code: string }) => {
         state.codes.push(args);

@@ -38,7 +38,7 @@ async function confirmLikeAPerson(page: Page) {
 // Booking limits count per visitor address; each journey books as its own visitor.
 async function asOwnVisitor(page: Page) {
   const octet = () => 1 + Math.floor(Math.random() * 250);
-  await page.setExtraHTTPHeaders({ "x-real-ip": `10.${octet()}.${octet()}.${octet()}` });
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.${octet()}.${octet()}.${octet()}` });
 }
 
 async function connectCalendar(database: Client, owner: { companyId: string; userId: string }, email: string) {

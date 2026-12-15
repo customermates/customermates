@@ -112,16 +112,17 @@ describe("POST /api/hooks/[token]", () => {
   });
 
   it("passes the hashed client address as the visitor and never the address itself", async () => {
-    await POST(post("{}", { "x-real-ip": "203.0.113.9" }), context);
+    await POST(post("{}", { "x-forwarded-for": "203.0.113.9" }), context);
 
     const visitor = receive.mock.calls[0][0].visitor as string;
     expect(visitor).toMatch(/^[0-9a-f]{32}$/u);
     expect(visitor).not.toContain("203");
   });
 
-  it("passes no visitor when no address is known", async () => {
+  it("passes no visitor when no address is known, also when the client sends X-Real-IP", async () => {
     await POST(post("{}"), context);
+    await POST(post("{}", { "x-real-ip": "198.51.100.7" }), context);
 
-    expect(receive.mock.calls[0][0].visitor).toBeNull();
+    expect(receive.mock.calls.map(([input]) => input.visitor)).toEqual([null, null]);
   });
 });

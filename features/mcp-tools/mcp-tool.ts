@@ -13,6 +13,13 @@ import {
 } from "@/core/validation/validation.utils";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
+import {
+  MARKER_IN_INPUT_MESSAGE,
+  markerTokenPath,
+  neutraliseForgedMarkers,
+  withoutForgedMarkers,
+} from "./untrusted-markers";
+
 export const VALIDATION_ERROR_PREFIX = "Validation error:";
 
 export function validationError(error: z.ZodError): string {
@@ -43,6 +50,7 @@ export type McpTool = {
   description: string;
   annotations?: Record<string, boolean>;
   scope?: "account";
+  acceptsMarkedRecordText?: true;
   inputSchema: z.ZodType;
   outputSchema?: z.ZodType;
   execute: (...args: never[]) => Promise<McpToolResult> | McpToolResult;
@@ -145,17 +153,31 @@ function conformingStructuredContent(
   return structuredContent;
 }
 
+function markerInputRefusal(tool: McpTool, args: unknown[]): McpToolExecutionResult | null {
+  if (tool.annotations?.readOnlyHint === true || tool.acceptsMarkedRecordText) return null;
+  const path = markerTokenPath(args);
+  if (!path) return null;
+  const { failure } = mcpValidationFailure(
+    createZodError(MARKER_IN_INPUT_MESSAGE, path.slice(1), { error: CustomErrorCode.untrustedMarkerInInput }),
+  );
+  return { ok: false, result: `${VALIDATION_ERROR_PREFIX} ${MARKER_IN_INPUT_MESSAGE}`, failure };
+}
+
 export async function executeMcpTool(tool: McpTool, args: unknown[]): Promise<McpToolExecutionResult> {
+  const refusal = markerInputRefusal(tool, args);
+  if (refusal) return refusal;
   try {
     const raw = await (tool.execute as (...values: unknown[]) => Promise<McpToolResult> | McpToolResult)(...args);
-    if (typeof raw === "string")
-      return raw.startsWith(VALIDATION_ERROR_PREFIX) ? legacyValidationFailure(raw) : { ok: true, result: raw };
+    if (typeof raw === "string") {
+      const text = neutraliseForgedMarkers(raw);
+      return text.startsWith(VALIDATION_ERROR_PREFIX) ? legacyValidationFailure(text) : { ok: true, result: text };
+    }
 
-    if ("failure" in raw) return { ok: false, result: raw.text, failure: raw.failure };
+    if ("failure" in raw) return { ok: false, result: neutraliseForgedMarkers(raw.text), failure: raw.failure };
     return {
       ok: true,
-      result: raw.text,
-      structuredContent: conformingStructuredContent(tool, raw.structuredContent),
+      result: neutraliseForgedMarkers(raw.text),
+      structuredContent: conformingStructuredContent(tool, withoutForgedMarkers(raw.structuredContent)),
     };
   } catch (error) {
     const expected = await expectedMcpToolFailure(error);

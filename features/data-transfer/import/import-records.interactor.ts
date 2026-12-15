@@ -30,7 +30,8 @@ import type {
 } from "@/features/data-transfer/record-transfer.schema";
 import type { RecordModel } from "@/features/records/record-model.schema";
 import { recordDto } from "@/features/records/record-dto";
-import { untrustedRecordText } from "@/features/mcp-tools/untrusted-record-content";
+import { untrustedRecordText, untrustedText } from "@/features/mcp-tools/untrusted-record-content";
+import { containsMarkerToken, markerTokenPath } from "@/features/mcp-tools/untrusted-markers";
 import { recordRequestHash } from "@/features/records/record-request-hash";
 import { RecordJournal } from "@/features/records/record-journal";
 import { recordCauseBy } from "@/features/records/record-event-cause";
@@ -47,6 +48,29 @@ function isMarkedRichText(result: MarkedResult): result is MarkedRichText {
   return (
     result.state === "value" && result.value !== null && typeof result.value === "object" && "markdown" in result.value
   );
+}
+
+type MarkedPlainText = { state: "value"; value: { kind: "text"; value: string } };
+
+function isMarkedPlainText(result: MarkedResult): result is MarkedPlainText {
+  return (
+    result.state === "value" &&
+    result.value !== null &&
+    typeof result.value === "object" &&
+    "kind" in result.value &&
+    result.value.kind === "text" &&
+    typeof result.value.value === "string" &&
+    containsMarkerToken(result.value.value)
+  );
+}
+
+function storedMarkedValue(current: CalculatedValue | undefined, result: MarkedRichText | MarkedPlainText) {
+  if (current?.state !== "value") return null;
+  if (result.value.kind === "text")
+    return current.value.kind === "text" && untrustedText(current.value.value) === result.value.value ? current : null;
+  return current.value.kind === "richText" && untrustedRecordText(current.value.documentJson) === result.value.markdown
+    ? current
+    : null;
 }
 type Assignment = { fieldId: string; value: RecordScalar | null };
 
@@ -142,6 +166,8 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
         if (!resolved.ok)
           return fail(CustomErrorCode.recordMarkedTextChanged, ["document", "records", ...resolved.path]);
         const document = { ...input.document, records: resolved.rows, unlinks: input.document.unlinks ?? [] };
+        const leftoverMarker = markerTokenPath({ ...document, untrustedTextHandling: undefined });
+        if (leftoverMarker) return fail(CustomErrorCode.untrustedMarkerInInput, ["document", ...leftoverMarker]);
         if (
           document.records.length > RECORD_IMPORT_LIMIT ||
           document.links.length + document.unlinks.length > RECORD_IMPORT_LINK_LIMIT
@@ -367,7 +393,7 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
     const resolved: ImportRow[] = [];
     const access = policy.access(model.types.filter((type) => !type.archived).map((type) => type.id));
     for (const [rowIndex, row] of rows.entries()) {
-      const marked = row.fields.some((field) => isMarkedRichText(field.result));
+      const marked = row.fields.some((field) => isMarkedRichText(field.result) || isMarkedPlainText(field.result));
       const existing = marked ? await this.records.getRecordCompanyWide(row.ref) : null;
       const stored =
         existing && (await policy.canRead(existing))
@@ -382,17 +408,12 @@ export class ImportRecordsInteractor extends AuthenticatedInteractor<ImportMarke
           : new Map<string, CalculatedValue>();
       const fields: ImportRow["fields"] = [];
       for (const [fieldIndex, field] of row.fields.entries()) {
-        if (!isMarkedRichText(field.result)) {
+        if (!isMarkedRichText(field.result) && !isMarkedPlainText(field.result)) {
           fields.push({ fieldId: field.fieldId, result: field.result });
           continue;
         }
-        const current = stored.get(field.fieldId);
-        if (
-          current?.state !== "value" ||
-          current.value.kind !== "richText" ||
-          untrustedRecordText(current.value.documentJson) !== field.result.value.markdown
-        )
-          return { ok: false, path: [rowIndex, "fields", fieldIndex, "result", "value"] };
+        const current = storedMarkedValue(stored.get(field.fieldId), field.result);
+        if (!current) return { ok: false, path: [rowIndex, "fields", fieldIndex, "result", "value"] };
         fields.push({ fieldId: field.fieldId, result: current });
       }
       resolved.push({ ...row, fields, relationships: [], relationshipPaths: undefined });

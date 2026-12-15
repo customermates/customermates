@@ -80,6 +80,9 @@ export function e2eEnvironment(mode, { baseUrl, databaseUrl, secret }) {
     DATABASE_URL: databaseUrl,
     DIRECT_URL: databaseUrl,
     BETTER_AUTH_SECRET: secret,
+    // A production server refuses to start with the template's placeholder; derived, so the server and every
+    // Playwright worker that calls /api/cron read the same value.
+    CRON_SECRET: createHash("sha256").update(`customermates-e2e-cron:${secret}`).digest("hex"),
     HOSTED_AI_OPERATOR_CONTROLS_ENABLED: "true",
     HOSTED_AI_PROVIDER_WORK_PAUSED: "true",
     NEXT_PUBLIC_ERROR_REPORTING_PROVIDER: "vercel",

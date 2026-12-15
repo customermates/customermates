@@ -6,8 +6,11 @@ import { z } from "zod";
 import { mintApiKey } from "./api-key";
 import { localE2eEnvironment } from "./local-environment";
 import { presetId } from "../../features/records/crm-preset";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "../../features/mcp-tools/untrusted-markers";
 import { postOk, readModel } from "./api";
 import { expect, test } from "./fixtures";
+
+const marked = (text: string) => `${UNTRUSTED_RECORD_TEXT_OPEN}\n${text}\n${UNTRUSTED_RECORD_TEXT_CLOSE}`;
 
 test("imports sparse rows in batches, patches them per record with links and unlinks, and exports them page by page over the API", async ({
   page,
@@ -226,8 +229,8 @@ test("import_crm_records and export_crm_records accept sparse rows and pages ove
     expect(output.records[0]?.ref.recordId).toBe(recordId);
     expect(output.records[0]?.fields).toEqual(
       expect.arrayContaining([
-        { fieldId: firstName, result: { state: "value", value: { kind: "text", value: "Mcp" } } },
-        { fieldId: lastName, result: { state: "value", value: { kind: "text", value: "Sparse" } } },
+        { fieldId: firstName, result: { state: "value", value: { kind: "text", value: marked("Mcp") } } },
+        { fieldId: lastName, result: { state: "value", value: { kind: "text", value: marked("Sparse") } } },
       ]),
     );
   } finally {

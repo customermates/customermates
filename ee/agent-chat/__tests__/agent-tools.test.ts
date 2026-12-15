@@ -1,9 +1,21 @@
-import { TOOL_TYPE_ID, TOOL_RECORD_ID, TOOL_CREATE_RECORD, TOOL_CREATE_TYPE } from "@/tests/helpers/record-tools";
+import {
+  TOOL_TYPE_ID,
+  TOOL_FIELD_ID,
+  TOOL_RECORD_ID,
+  TOOL_CREATE_RECORD,
+  TOOL_CREATE_TYPE,
+} from "@/tests/helpers/record-tools";
 import { describe, expect, it, vi } from "vitest";
 import { generateText, stepCountIs, tool } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
 import { AppErrorCode, ForbiddenError } from "@/core/errors/app-errors";
+import { CustomErrorCode } from "@/core/validation/validation.types";
+import {
+  MARKER_IN_INPUT_MESSAGE,
+  UNTRUSTED_RECORD_TEXT_CLOSE,
+  UNTRUSTED_RECORD_TEXT_OPEN,
+} from "@/features/mcp-tools/untrusted-markers";
 
 import { TOOL_GUIDANCE } from "@/features/mcp-tools/tool-guidance";
 import { createMockUser } from "@/tests/helpers/mock-user";
@@ -346,6 +358,28 @@ describe("agent tools", () => {
     await ignoringOutcome(tools.query_crm_records.execute({ typeId: TOOL_TYPE_ID }, { toolCallId: "call-read" }));
 
     expect(enrolled).toEqual(["mutate_crm_record:call-write"]);
+  });
+
+  it("refuses a Mate write that copies a marked value from a read, with a message that holds no marker", async () => {
+    const tools = getAgentAiTools(deps()) as unknown as Record<
+      string,
+      { execute: (input: unknown, options: { toolCallId: string }) => Promise<unknown> }
+    >;
+    const markedName = `${UNTRUSTED_RECORD_TEXT_OPEN}\nProject A\n${UNTRUSTED_RECORD_TEXT_CLOSE}`;
+    const input = {
+      ...TOOL_CREATE_RECORD,
+      mutation: {
+        ...TOOL_CREATE_RECORD.mutation,
+        fields: [{ fieldId: TOOL_FIELD_ID, value: { kind: "text", value: markedName } }],
+      },
+    };
+
+    const result = JSON.stringify(await tools.mutate_crm_record.execute(input, { toolCallId: "call-marked" }));
+
+    expect(result).toContain(CustomErrorCode.untrustedMarkerInInput);
+    expect(result).toContain(MARKER_IN_INPUT_MESSAGE);
+    expect(result).not.toContain(UNTRUSTED_RECORD_TEXT_OPEN);
+    expect(result).not.toContain(UNTRUSTED_RECORD_TEXT_CLOSE);
   });
 
   it("runs every tool through the caller's context, so none can execute without an identity", async () => {

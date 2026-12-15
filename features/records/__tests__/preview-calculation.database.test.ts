@@ -199,6 +199,48 @@ describeDatabase("Calculation preview", { timeout: 240_000 }, () => {
     });
   });
 
+  it("returns only a restricted state when a nested calculated field reads a list the schema manager cannot read", async () => {
+    const dealsOnly = new PreviewCalculationInteractor(
+      repo,
+      {
+        load: async () => ({
+          ...(await policy.load()),
+          isAdmin: false,
+          canManageSchema: true,
+          readScope: (typeId: string) => (typeId === id("deal") ? ("all" as const) : ("none" as const)),
+        }),
+      } as never,
+      calculations,
+    );
+
+    const viaRollup = await runWithTenant(actors.admin, () =>
+      dealsOnly.invoke({
+        typeId: id("deal"),
+        expression: { kind: "field", fieldId: id("deal.totalValue") },
+      }),
+    );
+    const viaFormulaOverRollup = await runWithTenant(actors.admin, () =>
+      dealsOnly.invoke({
+        typeId: id("deal"),
+        expression: { kind: "field", fieldId: id("deal.weightedValue") },
+      }),
+    );
+
+    const restricted = { ok: true, data: { examples: [], recordId: null, value: { state: "restricted" } } };
+    expect(viaRollup).toEqual(restricted);
+    expect(viaFormulaOverRollup).toEqual(restricted);
+  });
+
+  it("names every list a calculated field reaches through other calculated fields", async () => {
+    const { calculationPreviewTypeIds } = await import("../preview-calculation.interactor");
+    const model = await runWithTenant(actors.admin, () => repo.getModel());
+
+    const direct = calculationPreviewTypeIds(model, id("deal"), [{ kind: "field", fieldId: id("deal.weightedValue") }]);
+
+    expect(direct.has(id("deal"))).toBe(true);
+    expect(direct.has(id("lineItem"))).toBe(true);
+  });
+
   it("refuses members without Data model edit", async () => {
     const result = await runWithTenant(actors.reader, () =>
       preview.invoke({ typeId: id("contact"), expression: organizations() }),

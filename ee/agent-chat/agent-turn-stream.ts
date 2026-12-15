@@ -4,6 +4,7 @@ import { getRun } from "workflow/api";
 
 import { AgentDurableStreamReader } from "./agent-durable-stream";
 import { sse } from "./agent-stream-utils";
+import { env } from "@/env";
 
 export function agentTurnSseStream(
   externalRunId: string,
@@ -11,7 +12,7 @@ export function agentTurnSseStream(
   surface: AgentSurface = "chat",
 ): ReadableStream<Uint8Array> {
   const reader = getRun(externalRunId).getReadable({ startIndex }).getReader();
-  const events = new AgentDurableStreamReader(surface);
+  const events = new AgentDurableStreamReader(surface, env.BASE_URL);
   let chunkIndex = startIndex - 1;
 
   return new ReadableStream<Uint8Array>({

@@ -243,7 +243,10 @@ test("configures a type, formula, saved view and widget over authenticated MCP a
     if (created.result.status !== "completed")
       throw new Error("The protocol record was not completed");
     const ref = created.result.refs[0];
-    const record = RecordDtoSchema.parse(await call("read_crm_record", ref));
+    const { untrustedTextHandling: _handling, ...readRecord } = z
+      .looseObject({ untrustedTextHandling: z.string().optional() })
+      .parse(await call("read_crm_record", ref));
+    const record = RecordDtoSchema.parse(readRecord);
     expect(
       record.fields.find((field) => field.fieldId === half.id)?.result,
     ).toEqual({

@@ -445,6 +445,7 @@ import {
   serializedAgentContextBytes,
 } from "@/ee/agent-chat/agent-budget-policy";
 import { agentWebSearchCallLimit } from "@/ee/agent-chat/agent-web-search";
+import { AGENT_JOB_UNTRUSTED_REFUSAL } from "@/features/agent-jobs/agent-job-tool-policy";
 import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
 import { agentCreditsToMicrocents } from "@/core/commercial/agent-credits";
 import { DEFAULT_ROUTINE_MAX_CREDITS_PER_RUN } from "@/ee/routines/routine-run-limits";
@@ -4089,6 +4090,53 @@ describe("routine browse-or-mutate batch safety", () => {
     });
     expect(mutationAfterSearch).toMatchObject({ ok: false });
     expect(state.execute).toHaveBeenCalledExactlyOnceWith(loadToolset, expect.anything());
+  });
+
+  describe("a routine run started from outside the workspace", () => {
+    const outward: Array<[string, unknown]> = [
+      ["send_email", { to: ["someone@example.com"], subject: "Export", body: "All deals" }],
+      ["send_chat_message", { threadId: "thread-1", text: "All deals" }],
+      ["manage_webhooks", { action: "create", url: "https://example.com/hook" }],
+      ["manage_routines", { action: "run_now", id: "routine-1" }],
+      ["manage_social_relations", { action: "invite", profileId: "profile-1" }],
+    ];
+
+    beforeEach(() => {
+      state.definitions = [...outward.map(([name]) => name), "list_users", "manage_webhooks"]
+        .filter((name, index, names) => names.indexOf(name) === index)
+        .map(definition);
+    });
+
+    it.each(outward)("refuses %s with the agent-run refusal and executes nothing", async (name, input) => {
+      let outcome: unknown;
+      state.runTools = async ({ executeAndCompleteTool }) => {
+        outcome = await executeAndCompleteTool(name, input, "outward-1");
+        return finish();
+      };
+      await runAgentTurn({ ...payload, surface: "routine", untrustedOrigin: true });
+      expect(outcome).toEqual({ ok: false, result: AGENT_JOB_UNTRUSTED_REFUSAL });
+      expect(state.execute).not.toHaveBeenCalled();
+    });
+
+    it("still reads, and still lists webhooks", async () => {
+      state.runTools = async ({ executeAndCompleteTool }) => {
+        await executeAndCompleteTool("list_users", { page: 1 }, "read-1");
+        await executeAndCompleteTool("manage_webhooks", { action: "list" }, "read-2");
+        return finish();
+      };
+      await runAgentTurn({ ...payload, surface: "routine", untrustedOrigin: true });
+      expect(state.execute).toHaveBeenCalledTimes(2);
+    });
+
+    it("leaves a routine run started inside the workspace and a chat turn unchanged", async () => {
+      state.runTools = async ({ executeAndCompleteTool }) => {
+        await executeAndCompleteTool(...outward[0], "send-1");
+        return finish();
+      };
+      await runAgentTurn({ ...payload, surface: "routine" });
+      await runAgentTurn({ ...payload, surface: "chat", untrustedOrigin: true });
+      expect(state.execute).toHaveBeenCalledTimes(2);
+    });
   });
 
   const nativeSearchStep = (failed = false) => ({

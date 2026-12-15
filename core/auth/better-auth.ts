@@ -23,6 +23,7 @@ import {
   MCP_AUTHORIZE_PATH,
   MCP_CONSENT_PAGE_PATH,
   MCP_LIBRARY_CONSENT_PATH,
+  MCP_SESSION_PATH,
   MCP_TOKEN_PATH,
   authorizationCodeFromTokenRequest,
   consentCodeFromAuthorizeRedirect,
@@ -35,6 +36,16 @@ import { MCP_ENDPOINT_PATH, mcpWorkspaceIdFromResource } from "@/features/auth/m
 import { refusesDisposableEmail } from "@/features/auth/disposable-email";
 import { demoGrantPruneWhere } from "@/features/connected-apps/demo-connected-apps";
 import { DISPOSABLE_EMAIL_CODE, MAGIC_LINK_RATE_LIMITED_CODE } from "@/features/auth/magic-link-limit";
+import {
+  PASSWORD_RESET_RATE_LIMITED_CODE,
+  PASSWORD_RESET_REQUEST_PATH,
+  SIGN_IN_EMAIL_PATH,
+  SIGN_IN_FAILED_CODE,
+  SIGN_IN_RATE_LIMITED_CODE,
+  failureCodeOf,
+  signInEmailFromBody,
+} from "@/features/auth/sign-in-attempt-limit";
+import { authIpAddressOptions } from "@/core/network/client-address";
 import {
   EMAIL_CODE_ALLOWED_ATTEMPTS,
   EMAIL_CODE_EXPIRES_IN_SECONDS,
@@ -130,9 +141,10 @@ export const auth = betterAuth({
   advanced: {
     cookiePrefix: "app",
     useSecureCookies: baseUrlProtocol === "https",
+    ipAddress: authIpAddressOptions(),
   },
 
-  disabledPaths: [MCP_LIBRARY_CONSENT_PATH, MAGIC_LINK_REQUEST_PATH, ...EMAIL_CODE_HTTP_PATHS],
+  disabledPaths: [MCP_LIBRARY_CONSENT_PATH, MCP_SESSION_PATH, MAGIC_LINK_REQUEST_PATH, ...EMAIL_CODE_HTTP_PATHS],
 
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
@@ -152,6 +164,32 @@ export const auth = betterAuth({
       }
 
       if (ctx.path === CHANGE_PASSWORD_PATH) return { context: { body: { ...ctx.body, revokeOtherSessions: true } } };
+
+      if (ctx.path === SIGN_IN_EMAIL_PATH) {
+        const email = signInEmailFromBody(ctx.body);
+        if (!email) return;
+        const { getAuthService } = await import("@/core/di");
+        if (await getAuthService().signInAttemptsExhausted(email)) {
+          throw new APIError("TOO_MANY_REQUESTS", {
+            code: SIGN_IN_RATE_LIMITED_CODE,
+            message: "Too many failed sign-in attempts for this email",
+          });
+        }
+        return;
+      }
+
+      if (ctx.path === PASSWORD_RESET_REQUEST_PATH) {
+        const email = signInEmailFromBody(ctx.body);
+        if (!email) return;
+        const { getAuthService } = await import("@/core/di");
+        if (!(await getAuthService().recordPasswordResetRequested(email))) {
+          throw new APIError("TOO_MANY_REQUESTS", {
+            code: PASSWORD_RESET_RATE_LIMITED_CODE,
+            message: "Too many password reset requests for this email",
+          });
+        }
+        return;
+      }
 
       const apiKeyAction = apiKeyRouteAction(ctx.path);
       if (apiKeyAction) {
@@ -178,6 +216,23 @@ export const auth = betterAuth({
 
       if (ctx.path !== MCP_TOKEN_PATH) return;
 
+      const refreshGrant = tokenGrantFromRequest(ctx.body);
+      if (refreshGrant?.type === "refresh_token") {
+        const live = await prisma.oauthAccessToken.findUnique({
+          where: { refreshToken: refreshGrant.refreshToken },
+          select: { id: true },
+        });
+        if (live) return;
+        const { getAuthService } = await import("@/core/di");
+        const used = await getAuthService().findUsedMcpRefreshToken(refreshGrant.refreshToken);
+        if (!used) return;
+        await revokeMcpTokenFamily(used.userId, used.clientId);
+        throw new APIError("UNAUTHORIZED", {
+          error: "invalid_grant",
+          error_description: "the refresh token was already used; every token of this connection is revoked",
+        });
+      }
+
       const code = authorizationCodeFromTokenRequest(ctx.body);
       if (code === null) return;
 
@@ -195,6 +250,16 @@ export const auth = betterAuth({
       if (ctx.path === CHANGE_PASSWORD_PATH) {
         const userId = changedPasswordUserId(ctx.context.returned);
         if (userId) await revokeOauthTokens(userId);
+        return;
+      }
+
+      if (ctx.path === SIGN_IN_EMAIL_PATH) {
+        const email = signInEmailFromBody(ctx.body);
+        if (!email) return;
+        const failure = failureCodeOf(ctx.context.returned);
+        const { getAuthService } = await import("@/core/di");
+        if (failure === SIGN_IN_FAILED_CODE) await getAuthService().recordSignInFailure(email);
+        else if (failure === null) await getAuthService().clearSignInFailures(email);
         return;
       }
 
@@ -227,6 +292,13 @@ export const auth = betterAuth({
                 select: { companyId: true, accountWide: true, visitorSessionId: true },
               })
             : null;
+      const previous =
+        grant?.type === "refresh_token"
+          ? await prisma.oauthAccessToken.findUnique({
+              where: { refreshToken: grant.refreshToken },
+              select: { userId: true, clientId: true, refreshTokenExpiresAt: true },
+            })
+          : null;
 
       if (!binding) {
         await prisma.oauthAccessToken.deleteMany({ where: { accessToken } });
@@ -251,6 +323,25 @@ export const auth = betterAuth({
         where: { accessToken },
         data: { companyId, accountWide, visitorSessionId },
       });
+      if (grant?.type === "refresh_token" && previous) {
+        const { count } = await prisma.oauthAccessToken.deleteMany({ where: { refreshToken: grant.refreshToken } });
+        if (previous.userId) {
+          await getAuthService().recordUsedMcpRefreshToken({
+            refreshToken: grant.refreshToken,
+            userId: previous.userId,
+            clientId: previous.clientId,
+            expiresAt: previous.refreshTokenExpiresAt,
+          });
+        }
+        if (count === 0) {
+          if (previous.userId) await revokeMcpTokenFamily(previous.userId, previous.clientId);
+          else await prisma.oauthAccessToken.deleteMany({ where: { accessToken } });
+          throw new APIError("UNAUTHORIZED", {
+            error: "invalid_grant",
+            error_description: "the refresh token was already used; every token of this connection is revoked",
+          });
+        }
+      }
       if (env.APP_MODE === "demo") await prisma.oauthAccessToken.deleteMany({ where: demoGrantPruneWhere(new Date()) });
     }),
   },
@@ -549,6 +640,10 @@ export async function deleteApiKeysForIdentities(identityIds: string[]): Promise
 
 async function revokeOauthTokens(userId: string): Promise<void> {
   await prisma.oauthAccessToken.deleteMany({ where: { userId } });
+}
+
+async function revokeMcpTokenFamily(userId: string, clientId: string): Promise<void> {
+  await prisma.oauthAccessToken.deleteMany({ where: { userId, clientId } });
 }
 
 const ChangedPasswordResultSchema = z.object({ user: z.object({ id: z.string() }) });

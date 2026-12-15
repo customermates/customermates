@@ -215,8 +215,78 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
 
     const prisma = await db();
     expect(await prisma.oauthConsent.count({ where: { userId, clientId, consentGiven: true } })).toBe(1);
-    expect(await prisma.oauthAccessToken.count({ where: { userId, clientId } })).toBe(2);
-    expect(await prisma.oauthAccessToken.count({ where: { userId, clientId, companyId: workspaceId } })).toBe(2);
+    expect(await prisma.oauthAccessToken.count({ where: { userId, clientId } })).toBe(1);
+    expect(await prisma.oauthAccessToken.count({ where: { userId, clientId, companyId: workspaceId } })).toBe(1);
+  });
+
+  async function issueTokens(userId: string, clientId: string) {
+    const verifier = randomUUID() + randomUUID();
+    const consentCode = await seedAuthorizationCode({ userId, clientId, verifier, requireConsent: true });
+    const service = await serviceSignedInAs(userId);
+    const decision = await service.decideMcpConsent({
+      consentCode,
+      accept: true,
+      companyId: workspaceId,
+      accountWide: false,
+    });
+    const code = new URL(decision?.redirectURI ?? "").searchParams.get("code") ?? "";
+    const issued = await exchange({ code, clientId, verifier });
+    expect(issued.status).toBe(200);
+    return (await issued.json()) as { access_token: string; refresh_token: string };
+  }
+
+  function refresh(refreshToken: string, clientId: string) {
+    return postToken({ grant_type: "refresh_token", refresh_token: refreshToken, client_id: clientId });
+  }
+
+  it("retires a refresh token and the access token it belonged to once it is used", async () => {
+    const prisma = await db();
+    const userId = await seedUser();
+    const clientId = await seedClient();
+    const first = await issueTokens(userId, clientId);
+
+    const refreshed = await refresh(first.refresh_token, clientId);
+    expect(refreshed.status).toBe(200);
+    const second = (await refreshed.json()) as { access_token: string; refresh_token: string };
+
+    expect(second.refresh_token).not.toBe(first.refresh_token);
+    expect(await prisma.oauthAccessToken.count({ where: { accessToken: first.access_token } })).toBe(0);
+    expect(await prisma.oauthAccessToken.count({ where: { accessToken: second.access_token } })).toBe(1);
+    expect((await refresh(second.refresh_token, clientId)).status).toBe(200);
+  });
+
+  it("revokes every token of the connection when a used refresh token comes back", async () => {
+    const prisma = await db();
+    const userId = await seedUser();
+    const clientId = await seedClient();
+    const otherClientId = await seedClient();
+    const first = await issueTokens(userId, clientId);
+    const unrelated = await issueTokens(userId, otherClientId);
+    const refreshed = (await (await refresh(first.refresh_token, clientId)).json()) as { refresh_token: string };
+
+    const replay = await refresh(first.refresh_token, clientId);
+
+    expect(replay.status).toBe(401);
+    expect(await replay.json()).toMatchObject({ error: "invalid_grant" });
+    expect(await prisma.oauthAccessToken.count({ where: { userId, clientId } })).toBe(0);
+    expect((await refresh(refreshed.refresh_token, clientId)).status).toBe(401);
+    expect(await prisma.oauthAccessToken.count({ where: { accessToken: unrelated.access_token } })).toBe(1);
+  });
+
+  it("does not hand out tokens through the library session endpoint", async () => {
+    const userId = await seedUser();
+    const clientId = await seedClient();
+    const tokens = await issueTokens(userId, clientId);
+    const { auth } = await import("@/core/auth/better-auth");
+
+    const response = await auth.handler(
+      new Request("http://localhost:4000/api/auth/mcp/get-session", {
+        headers: { authorization: `Bearer ${tokens.access_token}` },
+      }),
+    );
+
+    expect(response.status).toBe(404);
+    expect(await response.text()).not.toContain(tokens.refresh_token);
   });
 
   it("binds every issued token to the workspace chosen at consent", async () => {

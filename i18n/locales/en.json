@@ -2072,7 +2072,7 @@
       "recordIdempotencyConflict": "This request key was used for another change. Start a new request.",
       "recordIdUnavailable": "This record ID belongs to an earlier record. Import the record with a new ID.",
       "recordImportTooLarge": "One import can hold at most {records} records and {links} links. Split the document into several imports.",
-      "recordMarkedTextChanged": "Marked Formatted text can only be imported unchanged from the stored record; send new or changed Formatted text as a richText value with documentJson.",
+      "recordMarkedTextChanged": "A marked value can only be imported unchanged from the stored record; send a new or changed value without the markers, Formatted text as a richText value with documentJson.",
       "recordMeasureDateIntervalInvalid": "Time intervals need a date, date-and-time, created or updated grouping field, and a time zone needs a time interval.",
       "recordMemberInactive": "This member is inactive or not part of this workspace. Choose an active member.",
       "recordNotFound": "This record is unavailable.",
@@ -2125,6 +2125,7 @@
       "salesNavigatorRequiresLinkedin": "Sales Navigator requires a connected LinkedIn account, but this account is {provider}.",
       "sendEmailTargetRequired": "Select a thread or an account to send from.",
       "serviceBusy": "The workspace is busy with another change, such as an import. Try again in a moment.",
+      "signInRateLimited": "Too many failed sign-in attempts for this email. Wait 15 minutes or sign in another way.",
       "socialActionRequiresSocialAccount": "This action requires a LinkedIn or Instagram connected account, but this account is {provider}.",
       "socialCompanyPageNotManaged": "The connected LinkedIn account does not administer this company page.",
       "socialPostsRequireSocialAccount": "Social posts require a LinkedIn or Instagram connected account, but this account is {provider}.",
@@ -2133,6 +2134,7 @@
       "subjectRequired": "Add a subject.",
       "termsNotAgreed": "You must agree to the terms and conditions.",
       "threadNotFound": "Thread ID not found or not accessible.",
+      "tooManyRequests": "Too many requests. Try again in a few minutes.",
       "trashChanged": "Trash changed in the meantime. Review what will be deleted and try again.",
       "trashItemNotFound": "This item is no longer in Trash.",
       "unipileAccountRestricted": "The provider has restricted this channel. Reconnecting won't fix it; resolve the restriction with the provider first.",
@@ -2150,6 +2152,7 @@
       "unipileSendUnconfirmed": "The provider accepted the message, but Customermates couldn't record it. Check the conversation before sending it again.",
       "unipileServiceUnavailable": "The messaging service is temporarily unavailable. Please try again shortly.",
       "unipileUnknown": "Something went wrong between Customermates and the provider. Retrying unchanged probably won't help; contact support if it keeps happening.",
+      "untrustedMarkerInInput": "This value contains an untrusted-content marker copied from a tool result. Send the value without the markers.",
       "userInactive": "Your user account is inactive. Contact a workspace administrator.",
       "userNotFound": "User ID not found or not accessible.",
       "userPlatformOperatorStatusForbidden": "This is the only active account of the last Customermates platform operator, so it cannot be deactivated here. Contact Customermates support.",
@@ -3575,26 +3578,6 @@
     "title": "Well, that's awkward",
     "transportInterrupted": "The connection was interrupted. The change may already have been applied, so check the current state before trying again.",
     "unexpectedError": "An unexpected error occurred. Please try again."
-  },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Uncaught browser errors are captured with their stack and route.",
-      "title": "Client-Side",
-      "triggerClientError": "Throw uncaught client error"
-    },
-    "serverSideError": {
-      "description": "Server errors are captured with their stack, route and authenticated workspace context.",
-      "title": "Server Action",
-      "triggerServerError": "Throw server action error"
-    },
-    "subtitle": "Breaking things on purpose, for science!",
-    "title": "Error Testing",
-    "workflowError": {
-      "description": "Dispatches a background workflow that throws in a step. Its failure is captured in production and logged in development.",
-      "dispatched": "Workflow dispatched. Its failure is captured by error reporting or the development server log.",
-      "title": "Workflow (Background Job)",
-      "triggerWorkflowError": "Dispatch failing workflow"
-    }
   },
   "FAQSection": {
     "contactCta": "Contact us →",

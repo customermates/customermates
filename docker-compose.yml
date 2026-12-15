@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env to a random value, for example from openssl rand -hex 32}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres-data:/var/lib/postgresql/data
@@ -21,9 +21,10 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       NODE_ENV: production
       BASE_URL: ${BASE_URL}
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env to a random value, for example from openssl rand -hex 32}
       SECRET_BOX_KEY: ${SECRET_BOX_KEY:-}
       CRON_SECRET: ${CRON_SECRET:-}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-}
       RESEND_OPERATOR_EMAIL: ${RESEND_OPERATOR_EMAIL}
       RESEND_API_KEY: ${RESEND_API_KEY}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
@@ -47,7 +48,9 @@ services:
       WORKFLOW_POSTGRES_MAX_POOL_SIZE: ${WORKFLOW_POSTGRES_MAX_POOL_SIZE:-10}
       NODE_HEAP_MB: ${NODE_HEAP_MB:-}
     ports:
-      - "${APP_PORT:-4000}:4000"
+      # Loopback by default: a reverse proxy on this machine reaches the app, other machines do not. See APP_BIND_ADDRESS
+      # in .env.selfhost.template before publishing the port on another address.
+      - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-4000}:4000"
 
 volumes:
   postgres-data:

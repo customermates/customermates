@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Preencha o .env">
-Substitua os valores de exemplo no `.env` antes da primeira inicialização: no mínimo `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (por exemplo, gerado com `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` e `RESEND_OPERATOR_EMAIL`. Sem uma `RESEND_API_KEY` funcionando, nenhum e-mail sai, então ninguém consegue confirmar o próprio endereço de e-mail e toda conta nova fica retida após 24 horas.
+Substitua os valores de exemplo no `.env` antes da primeira inicialização: no mínimo `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (por exemplo, gerado com `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` e `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` e `BETTER_AUTH_SECRET` vêm vazias no modelo: o Docker Compose não inicia enquanto as duas não estiverem definidas, e o aplicativo não inicia com uma `BETTER_AUTH_SECRET` com menos de 32 caracteres. Sem uma `RESEND_API_KEY` funcionando, nenhum e-mail sai, então ninguém consegue confirmar o próprio endereço de e-mail e toda conta nova fica retida após 24 horas.
 </Step>
 <Step title="Inicie">
 ```bash
@@ -65,11 +65,12 @@ Cadastre-se, escolha **Criar um novo espaço de trabalho** e conclua o assistent
 
 ## Quais variáveis de ambiente vão no .env? [#env-values]
 
-- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: usuário, senha e nome do banco de dados (modelo: `postgres`, `change-this-password`, `customermates`). Defina-os antes da primeira inicialização. O PostgreSQL os aplica uma única vez, quando cria o volume do banco de dados, então uma mudança posterior no `.env` não altera o banco existente, e o aplicativo deixa de conseguir se conectar.
+- `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`: usuário, senha e nome do banco de dados (modelo: `postgres`, vazio, `customermates`). Defina-os antes da primeira inicialização. O PostgreSQL os aplica uma única vez, quando cria o volume do banco de dados, então uma mudança posterior no `.env` não altera o banco existente, e o aplicativo deixa de conseguir se conectar.
 - `BETTER_AUTH_SECRET`: uma string aleatória longa que assina as sessões de login. Alterá-la depois desconecta todo mundo e, se `SECRET_BOX_KEY` não estiver definida, torna ilegíveis as chaves de provedor de IA salvas, então guarde uma cópia junto com os seus backups.
 - `SECRET_BOX_KEY`: opcional, comentada no modelo; uma chave própria para criptografar as [chaves de provedor de IA](/docs/app-agents#how-do-i-add-a-provider-key) salvas: 32 bytes aleatórios em base64, por exemplo gerados com `openssl rand -base64 32`. Sem ela, a chave é derivada de `BETTER_AUTH_SECRET`. As chaves de provedor salvas antes de você defini-la continuam legíveis. Se você alterá-la ou removê-la depois, as chaves de provedor salvas com ela não podem mais ser lidas: **Testar** e as execuções de agentes informam isso, e você salva cada chave de novo em **Agentes**.
 - `BASE_URL`: o endereço exato que as pessoas abrem no navegador, veja [Qual deve ser o valor de BASE_URL?](#base-url).
 - `APP_PORT`: a porta do host em que o aplicativo é publicado, `4000` por padrão.
+- `APP_BIND_ADDRESS`: opcional, comentada no modelo; o endereço do host em que a porta do aplicativo é publicada. Por padrão `127.0.0.1`, de modo que só um proxy reverso ou um navegador na mesma máquina alcança o aplicativo. Defina `0.0.0.0` só se os clientes precisarem alcançar a porta sem proxy, veja [Como coloco o Customermates atrás de um proxy reverso com HTTPS?](#how-do-i-put-customermates-behind-a-reverse-proxy-with-https).
 - `RESEND_API_KEY`, `RESEND_OPERATOR_EMAIL`: envio de e-mail; `RESEND_API_KEY` não pode ficar vazia. Veja [Como configuro o e-mail com o Resend, e posso usar SMTP?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp).
 - `APP_MODE`: deixe em `self-hosted`; o arquivo Compose define esse valor para o próprio aplicativo.
 - `WEBHOOK_BLOCK_PRIVATE_DESTINATIONS`: opcional; defina `true` para bloquear requisições de webhook para endereços privados, de loopback e de link local. Os destinos privados são permitidos por padrão, para que os webhooks alcancem serviços na sua rede. Aceita apenas `true` ou `false`.
@@ -83,7 +84,7 @@ Mantenha o `.env` fora do controle de versão. Aplique as alterações com `dock
 
 ## Qual deve ser o valor de BASE_URL? [#base-url]
 
-Defina `BASE_URL` exatamente como o endereço que as pessoas digitam no navegador: esquema, nome do host e, a menos que seja 80 ou 443, a porta, sem caminho. Exemplos: `https://crm.example.com` ou `http://192.168.1.20:4000`. O valor do modelo, `http://localhost:4000`, só funciona na máquina que roda o Docker. O aplicativo se recusa a iniciar se `BASE_URL` contiver um caminho, uma query ou credenciais.
+Defina `BASE_URL` exatamente como o endereço que as pessoas digitam no navegador: esquema, nome do host e, a menos que seja 80 ou 443, a porta, sem caminho. Exemplos: `https://crm.example.com` ou `http://192.168.1.20:4000`. O valor do modelo, `http://localhost:4000`, só funciona na máquina que roda o Docker. Um endereço que outras máquinas abrem sem proxy, como `http://192.168.1.20:4000`, também precisa de `APP_BIND_ADDRESS=0.0.0.0`. O aplicativo se recusa a iniciar se `BASE_URL` contiver um caminho, uma query ou credenciais.
 
 O Customermates monta estes endereços a partir de `BASE_URL`:
 
@@ -109,7 +110,15 @@ crm.example.com {
 }
 ```
 
-O aplicativo toma o esquema e o host dos seus links de `BASE_URL`, então cabeçalhos encaminhados como `X-Forwarded-Proto` não são necessários. O proxy precisa repassar o cabeçalho `Host` original, porque o aplicativo rejeita envios de formulário cuja origem não corresponda a ele, inclusive o login e o cadastro. O Caddy e o Traefik fazem isso por padrão; no nginx, acrescente `proxy_set_header Host $host;`. O arquivo Compose publica a porta do aplicativo em todas as interfaces de rede; se só o proxy deve alcançá-la, altere o mapeamento em `docker-compose.yml` para `"127.0.0.1:${APP_PORT:-4000}:4000"` ou bloqueie a porta no firewall.
+O aplicativo toma o esquema e o host dos seus links de `BASE_URL`, então cabeçalhos encaminhados como `X-Forwarded-Proto` não são necessários. O proxy precisa repassar o cabeçalho `Host` original, porque o aplicativo rejeita envios de formulário cuja origem não corresponda a ele, inclusive o login e o cadastro. O Caddy e o Traefik fazem isso por padrão; no nginx, acrescente `proxy_set_header Host $host;`. O arquivo Compose publica a porta do aplicativo só em `127.0.0.1`: um proxy na mesma máquina a alcança, as outras máquinas não. Um proxy que roda em um contêiner alcança o aplicativo por uma rede Docker compartilhada (`app:4000`). O aplicativo conta as tentativas de login e as requisições públicas por endereço do cliente e lê esse endereço na última entrada de `X-Forwarded-For`, que o proxy precisa acrescentar (o Caddy e o Traefik fazem isso; no nginx, acrescente `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). Com mais de um proxy na frente do aplicativo, defina `TRUSTED_PROXY_HOPS` no `.env` com a quantidade deles.
+
+Se os clientes precisarem alcançar a porta do aplicativo sem proxy, defina `APP_BIND_ADDRESS=0.0.0.0` e `TRUSTED_PROXY_HOPS=0` no `.env`. O aplicativo deixa então de distinguir os visitantes, e valem estes limites:
+
+- Não há limites por visitante.
+- Logins com falha são limitados só por conta: depois de 10 tentativas com falha em 15 minutos, a conta recusa o login até esse intervalo passar. Quem testa uma mesma senha em muitas contas não é freado.
+- Os limites por formulário, link e webhook continuam valendo.
+
+Sem `TRUSTED_PROXY_HOPS=0`, um cliente que alcança a porta diretamente pode enviar qualquer endereço encaminhado e escolher assim o próprio limite.
 
 ## Como configuro o e-mail com o Resend, e posso usar SMTP? [#how-do-i-set-up-email-with-resend-and-can-i-use-smtp]
 

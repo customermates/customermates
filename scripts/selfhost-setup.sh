@@ -21,12 +21,57 @@ if [ ! -f ".env" ]; then
     exit 1
   fi
   cp ".env.selfhost.template" ".env"
+  chmod 600 ".env"
   echo "Created .env from .env.selfhost.template"
 fi
 
-set -a
-source ".env"
-set +a
+generate_secret() {
+  if command -v openssl >/dev/null 2>&1; then
+    openssl rand -hex 32
+  else
+    head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'
+  fi
+}
+
+set_env_value() {
+  local name="$1" value="$2" rewritten
+  rewritten="$(mktemp)"
+  awk -v name="$name" -v value="$value" '
+    index($0, name "=") == 1 { print name "=" value; next }
+    { print }
+  ' ".env" > "$rewritten"
+  cat "$rewritten" > ".env"
+  rm -f "$rewritten"
+}
+
+load_env() {
+  set -a
+  source ".env"
+  set +a
+}
+
+load_env
+
+for VAR in POSTGRES_PASSWORD BETTER_AUTH_SECRET; do
+  if [ -z "${!VAR:-}" ]; then
+    set_env_value "$VAR" "$(generate_secret)"
+    echo "Generated a random $VAR in .env. Keep a copy of .env with your backups."
+  fi
+done
+
+load_env
+
+if [ "$BETTER_AUTH_SECRET" = "change-this-to-a-long-random-secret" ] || [ "${#BETTER_AUTH_SECRET}" -lt 32 ]; then
+  echo "ERROR: BETTER_AUTH_SECRET in .env is a placeholder or shorter than 32 characters."
+  echo "Replace it with the output of: openssl rand -hex 32"
+  echo "Changing it signs every user out and invalidates the links it signed."
+  exit 1
+fi
+
+if [ "$POSTGRES_PASSWORD" = "change-this-password" ]; then
+  echo "WARNING: POSTGRES_PASSWORD in .env is the placeholder of an older template."
+  echo "Change it inside PostgreSQL first (ALTER USER ... PASSWORD ...), then in .env."
+fi
 
 REQUIRED_VARS=(
   BASE_URL

@@ -18,6 +18,8 @@ import { env } from "./env";
 import { auth } from "./core/auth/better-auth";
 import { resolveRequestOrigin } from "./core/config/environment";
 import { malformedRequestPathResponse } from "./core/api/request-path-error";
+import { sessionWriteRefusal } from "./core/api/session-write-origin";
+import { markerInputRefusal } from "./core/api/untrusted-marker-input";
 import { SYNTHETIC_SEED_USER } from "./core/config/synthetic-seed-user";
 import { legacyHubPageRedirect } from "./core/seo/hub-pagination";
 import { LANDING_HUBS } from "./core/seo/landing-hubs";
@@ -247,7 +249,14 @@ async function routeIncomingRequest(incoming: NextRequest) {
     if (req.nextUrl.searchParams.get("prompt") !== "consent") return NextResponse.redirect(authorizeWithConsent);
   }
 
-  if (isApiRoute) return malformedRequestPathResponse(pathname) ?? forwardApi(req);
+  if (isApiRoute) {
+    return (
+      malformedRequestPathResponse(pathname) ??
+      sessionWriteRefusal(req, pathname, base) ??
+      (await markerInputRefusal(incoming, pathname)) ??
+      forwardApi(req)
+    );
+  }
 
   if (req.method === "OPTIONS") return new NextResponse(null, { status: 204, headers: { allow: PAGE_METHODS } });
 

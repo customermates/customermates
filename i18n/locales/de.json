@@ -2072,7 +2072,7 @@
       "recordIdempotencyConflict": "Dieser Anfrageschlüssel wurde für eine andere Änderung verwendet. Starte eine neue Anfrage.",
       "recordIdUnavailable": "Diese Datensatz-ID gehörte bereits zu einem früheren Datensatz. Importiere den Datensatz mit einer neuen ID.",
       "recordImportTooLarge": "Ein Import kann höchstens {records} Datensätze und {links} Verknüpfungen enthalten. Teile das Dokument auf mehrere Importe auf.",
-      "recordMarkedTextChanged": "Markierter formatierter Text lässt sich nur unverändert aus dem gespeicherten Datensatz importieren; sende neuen oder geänderten formatierten Text als richText-Wert mit documentJson.",
+      "recordMarkedTextChanged": "Ein markierter Wert lässt sich nur unverändert aus dem gespeicherten Datensatz importieren; sende einen neuen oder geänderten Wert ohne die Markierungen, formatierten Text als richText-Wert mit documentJson.",
       "recordMeasureDateIntervalInvalid": "Zeitintervalle brauchen ein Datums-, Datums- und Uhrzeit-, Erstellt- oder Geändert-Feld zum Gruppieren, und eine Zeitzone braucht ein Zeitintervall.",
       "recordMemberInactive": "Dieses Mitglied ist inaktiv oder gehört nicht zu diesem Workspace. Wähle ein aktives Mitglied.",
       "recordNotFound": "Dieser Datensatz ist nicht verfügbar.",
@@ -2125,6 +2125,7 @@
       "salesNavigatorRequiresLinkedin": "Sales Navigator braucht ein verbundenes LinkedIn-Konto, dieses Konto ist aber {provider}.",
       "sendEmailTargetRequired": "Wähle eine Konversation oder ein Konto zum Senden aus.",
       "serviceBusy": "Der Workspace ist gerade mit einer anderen Änderung beschäftigt, etwa einem Import. Versuche es gleich noch einmal.",
+      "signInRateLimited": "Für diese E-Mail-Adresse gab es zu viele fehlgeschlagene Anmeldeversuche. Warte 15 Minuten oder melde dich auf andere Weise an.",
       "socialActionRequiresSocialAccount": "Diese Aktion braucht ein verbundenes LinkedIn- oder Instagram-Konto, dieses Konto ist aber {provider}.",
       "socialCompanyPageNotManaged": "Das verbundene LinkedIn-Konto verwaltet diese Unternehmensseite nicht.",
       "socialPostsRequireSocialAccount": "Für Social-Posts brauchst du ein verbundenes LinkedIn- oder Instagram-Konto, dieses Konto ist aber {provider}.",
@@ -2133,6 +2134,7 @@
       "subjectRequired": "Bitte einen Betreff hinzufügen.",
       "termsNotAgreed": "Du musst den Allgemeinen Geschäftsbedingungen zustimmen.",
       "threadNotFound": "Konversations-ID nicht gefunden oder nicht zugänglich.",
+      "tooManyRequests": "Zu viele Anfragen. Bitte in ein paar Minuten erneut versuchen.",
       "trashChanged": "Der Papierkorb hat sich zwischenzeitlich geändert. Prüfe, was gelöscht wird, und versuche es erneut.",
       "trashItemNotFound": "Dieses Element ist nicht mehr im Papierkorb.",
       "unipileAccountRestricted": "Der Anbieter hat diesen Kanal eingeschränkt. Neu verbinden behebt das nicht; kläre die Einschränkung zuerst mit dem Anbieter.",
@@ -2150,6 +2152,7 @@
       "unipileSendUnconfirmed": "Der Anbieter hat die Nachricht angenommen, aber Customermates konnte sie nicht erfassen. Prüfe die Unterhaltung, bevor du sie erneut sendest.",
       "unipileServiceUnavailable": "Der Messaging-Dienst ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
       "unipileUnknown": "Zwischen Customermates und dem Anbieter ist etwas schiefgelaufen. Unverändert erneut versuchen hilft wahrscheinlich nicht; wende dich an den Support, wenn es wieder passiert.",
+      "untrustedMarkerInInput": "Dieser Wert enthält eine Markierung für nicht vertrauenswürdigen Inhalt, die aus einem Tool-Ergebnis kopiert wurde. Sende den Wert ohne die Markierungen.",
       "userInactive": "Dein Benutzerkonto ist inaktiv. Wende dich an einen Workspace-Administrator.",
       "userNotFound": "Benutzer-ID nicht gefunden oder nicht zugänglich.",
       "userPlatformOperatorStatusForbidden": "Das ist das einzige aktive Konto des letzten Customermates-Plattform-Operators und kann deshalb hier nicht deaktiviert werden. Wende dich an den Customermates-Support.",
@@ -3575,26 +3578,6 @@
     "title": "Das ist jetzt peinlich",
     "transportInterrupted": "Die Verbindung wurde unterbrochen. Die Änderung wurde möglicherweise bereits übernommen. Prüfe den aktuellen Stand, bevor du es erneut versuchst.",
     "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
-  },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Nicht abgefangene Browserfehler werden mit Stack und Route erfasst.",
-      "title": "Client-seitig",
-      "triggerClientError": "Unbehandelten Client-Fehler werfen"
-    },
-    "serverSideError": {
-      "description": "Serverfehler werden mit Stack, Route und authentifiziertem Workspace-Kontext erfasst.",
-      "title": "Server-Action",
-      "triggerServerError": "Server-Action-Fehler werfen"
-    },
-    "subtitle": "Absichtlich Dinge kaputt machen, für die Wissenschaft!",
-    "title": "Fehlertest",
-    "workflowError": {
-      "description": "Startet einen Hintergrund-Workflow, der in einem Schritt einen Fehler auslöst. Der Fehler wird in Produktion erfasst und in der Entwicklung protokolliert.",
-      "dispatched": "Workflow gestartet. Der Fehler wird von der Fehlererfassung oder im Entwicklungsserver-Log erfasst.",
-      "title": "Workflow (Hintergrundjob)",
-      "triggerWorkflowError": "Fehlerhaften Workflow auslösen"
-    }
   },
   "FAQSection": {
     "contactCta": "Kontakt aufnehmen →",

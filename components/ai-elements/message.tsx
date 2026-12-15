@@ -208,7 +208,10 @@ const [hardenPlugin, hardenOptions] = defaultRehypePlugins.harden as Extract<Mes
 
 export const messageHardenRehypePlugins: MessageRehypePlugin[] = [
   rehypeAbsoluteNetworkPathUrls,
-  [hardenPlugin, { ...hardenOptions, linkBlockPolicy: "text-only", imageBlockPolicy: "text-only" }],
+  [
+    hardenPlugin,
+    { ...hardenOptions, allowedImagePrefixes: [], linkBlockPolicy: "text-only", imageBlockPolicy: "text-only" },
+  ],
 ];
 
 const messageRehypePlugins: MessageRehypePlugin[] = [

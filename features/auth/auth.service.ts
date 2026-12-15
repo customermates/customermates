@@ -2,7 +2,10 @@ import type { EmailService } from "@/features/email/email.service";
 import type { Redirect } from "./auth-outcome";
 import type { McpCodeBinding } from "./mcp-authorization-code";
 
+import { createHash } from "node:crypto";
+
 import React from "react";
+import { z } from "zod";
 import { APIError } from "better-auth";
 import { API_KEY_ERROR_CODES } from "@better-auth/api-key";
 import { nanoid } from "nanoid";
@@ -57,6 +60,17 @@ import {
   MAGIC_LINK_REQUESTS_PER_HOUR,
   magicLinkIssuedIdentifier,
 } from "./magic-link-limit";
+import {
+  PASSWORD_RESET_LIMIT_WINDOW_MS,
+  PASSWORD_RESET_RATE_LIMITED_CODE,
+  PASSWORD_RESET_REQUESTS_PER_HOUR,
+  SIGN_IN_FAILURES_PER_WINDOW,
+  SIGN_IN_FAILURE_WINDOW_MS,
+  SIGN_IN_RATE_LIMITED_CODE,
+  passwordResetRequestedIdentifier,
+  signInFailureIdentifier,
+} from "./sign-in-attempt-limit";
+import { withClientAddressHeader } from "@/core/network/client-address";
 import {
   EMAIL_CODE_EXPIRES_IN_MINUTES,
   EMAIL_CODE_LIMIT_WINDOW_MS,
@@ -114,6 +128,16 @@ type McpConsentValue = {
 
 const MCP_CODE_WORKSPACE_TTL_MS = 10 * 60 * 1000;
 const MCP_CONFIRMATION_TOKEN_IDENTIFIER = "mcp-directory-confirmation-used";
+
+const UsedMcpRefreshTokenSchema = z.object({ userId: z.string(), clientId: z.string() });
+
+function usedMcpRefreshTokenIdentifier(refreshToken: string): string {
+  return `mcp-refresh-used:${createHash("sha256").update(refreshToken).digest("hex")}`;
+}
+
+async function requestHeaders(): Promise<Headers> {
+  return withClientAddressHeader(new Headers(await headers()));
+}
 
 export class AuthService {
   constructor(private emailService: EmailService) {}
@@ -290,7 +314,7 @@ export class AuthService {
   }): Promise<AuthResult | Redirect> {
     try {
       const res = await auth.api.signInEmail({
-        headers: await headers(),
+        headers: await requestHeaders(),
         body: {
           email: args.email,
           password: args.password,
@@ -316,7 +340,7 @@ export class AuthService {
   }): Promise<AuthResult> {
     try {
       const res = await auth.api.signUpEmail({
-        headers: await headers(),
+        headers: await requestHeaders(),
         body: args,
       });
 
@@ -326,11 +350,85 @@ export class AuthService {
     }
   }
 
-  async requestPasswordReset(email: string, redirectTo = "/auth/reset-password"): Promise<void> {
-    await auth.api.requestPasswordReset({
-      headers: await headers(),
-      body: { email, redirectTo },
+  async recordUsedMcpRefreshToken(args: {
+    refreshToken: string;
+    userId: string;
+    clientId: string;
+    expiresAt: Date;
+  }): Promise<void> {
+    await prisma.authVerification.create({
+      data: {
+        id: crypto.randomUUID(),
+        identifier: usedMcpRefreshTokenIdentifier(args.refreshToken),
+        value: JSON.stringify({ userId: args.userId, clientId: args.clientId }),
+        expiresAt: args.expiresAt,
+      },
     });
+  }
+
+  async findUsedMcpRefreshToken(refreshToken: string): Promise<{ userId: string; clientId: string } | null> {
+    const row = await prisma.authVerification.findFirst({
+      where: { identifier: usedMcpRefreshTokenIdentifier(refreshToken), expiresAt: { gt: new Date() } },
+      select: { value: true },
+    });
+    if (!row) return null;
+    const parsed = UsedMcpRefreshTokenSchema.safeParse(JSON.parse(row.value));
+    return parsed.success ? parsed.data : null;
+  }
+
+  async signInAttemptsExhausted(email: string, now = new Date()): Promise<boolean> {
+    const failures = await prisma.authVerification.count({
+      where: {
+        identifier: signInFailureIdentifier(email),
+        createdAt: { gt: new Date(now.getTime() - SIGN_IN_FAILURE_WINDOW_MS) },
+      },
+    });
+    return failures >= SIGN_IN_FAILURES_PER_WINDOW;
+  }
+
+  async recordSignInFailure(email: string, now = new Date()): Promise<void> {
+    const identifier = signInFailureIdentifier(email);
+    await prisma.authVerification.deleteMany({ where: { identifier, expiresAt: { lt: now } } });
+    await prisma.authVerification.create({
+      data: {
+        id: crypto.randomUUID(),
+        identifier,
+        value: "",
+        expiresAt: new Date(now.getTime() + SIGN_IN_FAILURE_WINDOW_MS),
+      },
+    });
+  }
+
+  async clearSignInFailures(email: string): Promise<void> {
+    await prisma.authVerification.deleteMany({ where: { identifier: signInFailureIdentifier(email) } });
+  }
+
+  async recordPasswordResetRequested(email: string, now = new Date()): Promise<boolean> {
+    const identifier = passwordResetRequestedIdentifier(email);
+    await prisma.authVerification.create({
+      data: {
+        id: crypto.randomUUID(),
+        identifier,
+        value: "",
+        expiresAt: new Date(now.getTime() + PASSWORD_RESET_LIMIT_WINDOW_MS),
+      },
+    });
+    const requested = await prisma.authVerification.count({
+      where: { identifier, createdAt: { gt: new Date(now.getTime() - PASSWORD_RESET_LIMIT_WINDOW_MS) } },
+    });
+    return requested <= PASSWORD_RESET_REQUESTS_PER_HOUR;
+  }
+
+  async requestPasswordReset(email: string, redirectTo = "/auth/reset-password"): Promise<void> {
+    try {
+      await auth.api.requestPasswordReset({
+        headers: await requestHeaders(),
+        body: { email, redirectTo },
+      });
+    } catch (error) {
+      if (error instanceof APIError && error.body?.code === PASSWORD_RESET_RATE_LIMITED_CODE) return;
+      throw error;
+    }
   }
 
   async requestMagicLink(args: {
@@ -340,7 +438,7 @@ export class AuthService {
   }): Promise<{ ok: true } | { ok: false; error: MagicLinkRefusal }> {
     try {
       await auth.api.signInMagicLink({
-        headers: await headers(),
+        headers: await requestHeaders(),
         body: {
           email: args.email,
           name: args.email,
@@ -398,7 +496,7 @@ export class AuthService {
   }
 
   async resetPassword(args: { newPassword: string; token: string }): Promise<void> {
-    await auth.api.resetPassword({ headers: await headers(), body: args });
+    await auth.api.resetPassword({ headers: await requestHeaders(), body: args });
   }
 
   async sendVerificationCode(email: string): Promise<"sent" | "rateLimited"> {
@@ -426,7 +524,7 @@ export class AuthService {
 
   async verifyEmailCode(email: string, code: string): Promise<VerifyEmailCodeResult> {
     try {
-      await auth.api.verifyEmailOTP({ headers: await headers(), body: { email, otp: code } });
+      await auth.api.verifyEmailOTP({ headers: await requestHeaders(), body: { email, otp: code } });
       return { ok: true };
     } catch (error) {
       const failure = error instanceof APIError ? EMAIL_CODE_FAILURES[String(error.body?.code)] : undefined;
@@ -549,7 +647,7 @@ export class AuthService {
 
   async signOut(): Promise<void> {
     try {
-      await auth.api.signOut({ headers: await headers() });
+      await auth.api.signOut({ headers: await requestHeaders() });
     } finally {
       (await cookies()).delete(SESSION_HINT_COOKIE_NAME);
     }
@@ -610,14 +708,14 @@ export class AuthService {
 
     await auth.api.deleteApiKey({
       body: { keyId },
-      headers: await headers(),
+      headers: await requestHeaders(),
     });
     return true;
   }
 
   async listApiKeys(companyId: string) {
     const result = await auth.api.listApiKeys({
-      headers: await headers(),
+      headers: await requestHeaders(),
     });
     const ids = result.apiKeys.map((key) => key.id);
     const bound = ids.length
@@ -757,6 +855,7 @@ export class AuthService {
       PASSWORD_TOO_LONG: CustomErrorCode.passwordInvalid,
       USER_NOT_FOUND: CustomErrorCode.invalidCredentials,
       USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: CustomErrorCode.emailAlreadyExists,
+      [SIGN_IN_RATE_LIMITED_CODE]: CustomErrorCode.signInRateLimited,
       GENERIC: CustomErrorCode.generic,
     };
 

@@ -78,6 +78,14 @@ export function resolvePositiveInteger(name: string, value: string | undefined, 
   return Number(normalized);
 }
 
+export function resolveTrustedProxyHops(value: string | undefined): number {
+  const normalized = value?.trim();
+  if (!normalized) return 1;
+  if (!/^(0|[1-9]\d?)$/u.test(normalized))
+    throw new Error("TRUSTED_PROXY_HOPS must be configured as a whole number from 0 to 99");
+  return Number(normalized);
+}
+
 export function resolveFileMaxUploadBytes(value: string | undefined): number {
   return resolvePositiveInteger("FILE_MAX_UPLOAD_BYTES", value, 1024 * 1024 * 1024);
 }

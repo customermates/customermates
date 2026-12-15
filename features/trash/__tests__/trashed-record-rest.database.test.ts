@@ -20,6 +20,7 @@ const { TrashedRecordSchema } = await import("../trash.schema");
 const read = await restRoute("/v1/trash/read");
 const { readTrashTool } = await import("@/features/mcp-tools/trash.mcp-tools");
 const { executeMcpTool } = await import("@/features/mcp-tools/mcp-tool");
+const { untrustedText } = await import("@/features/mcp-tools/untrusted-record-content");
 
 type Workspace = Awaited<ReturnType<typeof createRestRouteWorkspace>>;
 
@@ -107,7 +108,7 @@ describeDatabase("trashed record REST route on PostgreSQL", () => {
     const fields = (opened.structuredContent?.record as { fields: Array<{ fieldId: string; result: unknown }> }).fields;
     expect(fields.find((field) => field.fieldId === w.id("deal.name"))?.result).toMatchObject({
       state: "value",
-      value: { kind: "text", value: "Archived over MCP" },
+      value: { kind: "text", value: untrustedText("Archived over MCP") },
     });
 
     const ungranted = await readOverMcp(w, w.member, deal);

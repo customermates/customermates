@@ -2072,7 +2072,7 @@
       "recordIdempotencyConflict": "Ten klucz żądania został użyty przy innej zmianie. Rozpocznij nowe żądanie.",
       "recordIdUnavailable": "Ten ID rekordu należy do wcześniejszego rekordu. Zaimportuj rekord z nowym ID.",
       "recordImportTooLarge": "Jeden import może zawierać najwyżej {records} rekordów i {links} powiązań. Podziel dokument na kilka importów.",
-      "recordMarkedTextChanged": "Oznaczony Tekst sformatowany można zaimportować tylko bez zmian z zapisanego rekordu; nowy lub zmieniony Tekst sformatowany wyślij jako wartość richText z documentJson.",
+      "recordMarkedTextChanged": "Oznaczoną wartość można zaimportować tylko bez zmian z zapisanego rekordu; nową lub zmienioną wartość wyślij bez znaczników, a Tekst sformatowany jako wartość richText z documentJson.",
       "recordMeasureDateIntervalInvalid": "Interwały czasowe wymagają pola grupowania typu data, data i godzina, data utworzenia lub data aktualizacji, a strefa czasowa wymaga interwału czasowego.",
       "recordMemberInactive": "Ten członek jest nieaktywny lub nie należy do tej przestrzeni roboczej. Wybierz aktywnego członka.",
       "recordNotFound": "Ten rekord jest niedostępny.",
@@ -2125,6 +2125,7 @@
       "salesNavigatorRequiresLinkedin": "Sales Navigator wymaga połączonego konta LinkedIn, a to konto to {provider}.",
       "sendEmailTargetRequired": "Wybierz wątek lub konto, z którego chcesz wysłać wiadomość.",
       "serviceBusy": "Przestrzeń robocza jest zajęta inną zmianą, na przykład importem. Spróbuj ponownie za chwilę.",
+      "signInRateLimited": "Zbyt wiele nieudanych prób logowania dla tego adresu e-mail. Odczekaj 15 minut lub zaloguj się w inny sposób.",
       "socialActionRequiresSocialAccount": "Ta czynność wymaga połączonego konta LinkedIn lub Instagram, a to konto to {provider}.",
       "socialCompanyPageNotManaged": "Połączone konto LinkedIn nie administruje tą stroną firmową.",
       "socialPostsRequireSocialAccount": "Posty w mediach społecznościowych wymagają połączonego konta LinkedIn lub Instagram, a to konto to {provider}.",
@@ -2133,6 +2134,7 @@
       "subjectRequired": "Dodaj temat.",
       "termsNotAgreed": "Musisz zaakceptować regulamin.",
       "threadNotFound": "Nie znaleziono ID wątku lub brak do niego dostępu.",
+      "tooManyRequests": "Zbyt wiele żądań. Spróbuj ponownie za kilka minut.",
       "trashChanged": "Kosz zmienił się w międzyczasie. Sprawdź, co zostanie usunięte, i spróbuj ponownie.",
       "trashItemNotFound": "Tego elementu nie ma już w Koszu.",
       "unipileAccountRestricted": "Dostawca ograniczył ten kanał. Ponowne połączenie tego nie naprawi; najpierw rozwiąż ograniczenie u dostawcy.",
@@ -2150,6 +2152,7 @@
       "unipileSendUnconfirmed": "Dostawca przyjął wiadomość, ale Customermates nie mógł jej zapisać. Sprawdź rozmowę, zanim wyślesz ją ponownie.",
       "unipileServiceUnavailable": "Usługa wiadomości jest tymczasowo niedostępna. Spróbuj ponownie za chwilę.",
       "unipileUnknown": "Coś poszło nie tak między Customermates a dostawcą. Ponowna próba bez zmian prawdopodobnie nie pomoże; jeśli problem się powtarza, skontaktuj się z pomocą techniczną.",
+      "untrustedMarkerInInput": "Ta wartość zawiera znacznik niezaufanej treści skopiowany z wyniku narzędzia. Wyślij wartość bez znaczników.",
       "userInactive": "Twoje konto użytkownika jest nieaktywne. Skontaktuj się z administratorem przestrzeni roboczej.",
       "userNotFound": "Nie znaleziono ID użytkownika lub brak do niego dostępu.",
       "userPlatformOperatorStatusForbidden": "To jedyne aktywne konto ostatniego operatora platformy Customermates, więc nie można go tutaj dezaktywować. Skontaktuj się z pomocą techniczną Customermates.",
@@ -3575,26 +3578,6 @@
     "title": "No cóż, to niezręczne",
     "transportInterrupted": "Połączenie zostało przerwane. Zmiana mogła już zostać zastosowana, więc sprawdź aktualny stan, zanim spróbujesz ponownie.",
     "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
-  },
-  "ErrorTestPage": {
-    "clientSideErrors": {
-      "description": "Nieprzechwycone błędy przeglądarki są rejestrowane wraz ze stosem wywołań i trasą.",
-      "title": "Po stronie klienta",
-      "triggerClientError": "Zgłoś nieprzechwycony błąd klienta"
-    },
-    "serverSideError": {
-      "description": "Błędy serwera są rejestrowane wraz ze stosem wywołań, trasą i kontekstem uwierzytelnionej przestrzeni roboczej.",
-      "title": "Akcja serwera",
-      "triggerServerError": "Zgłoś błąd akcji serwera"
-    },
-    "subtitle": "Psujemy rzeczy celowo, dla nauki!",
-    "title": "Testowanie błędów",
-    "workflowError": {
-      "description": "Uruchamia zadanie w tle, które zgłasza błąd w jednym z kroków. Awaria jest rejestrowana w środowisku produkcyjnym i zapisywana w logu w środowisku deweloperskim.",
-      "dispatched": "Zadanie uruchomione. Jego awaria zostanie zarejestrowana przez raportowanie błędów lub w logu serwera deweloperskiego.",
-      "title": "Workflow (zadanie w tle)",
-      "triggerWorkflowError": "Uruchom zadanie z błędem"
-    }
   },
   "FAQSection": {
     "contactCta": "Skontaktuj się z nami →",

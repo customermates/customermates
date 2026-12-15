@@ -102,14 +102,14 @@ Self-hosting is two files (`docker-compose.yml` and `.env`) plus `docker compose
 mkdir customermates && cd customermates
 curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/docker-compose.yml -o docker-compose.yml
 curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.env.selfhost.template -o .env
-# edit .env with real values
+# set the required values in .env, see below
 docker compose up -d
 ```
 
 Required `.env` values:
 
-- `BETTER_AUTH_SECRET`: long random string (`openssl rand -hex 32`).
-- `POSTGRES_PASSWORD`: change the default.
+- `BETTER_AUTH_SECRET`: empty in the template; set a random string (`openssl rand -hex 32`). It signs sessions and every signed link. Docker Compose does not start without it, and the app does not start with a placeholder or fewer than 32 characters.
+- `POSTGRES_PASSWORD`: empty in the template; set a random string (`openssl rand -hex 32`) before the first start.
 - `BASE_URL`: your public URL (e.g. `https://crm.example.com`).
 - `RESEND_API_KEY` and `RESEND_OPERATOR_EMAIL`: for signup verification, password reset, and invitation emails.
 
@@ -127,7 +127,7 @@ docker compose up -d                           # apply .env changes
 docker compose logs -f app                     # logs
 ```
 
-Front the app with a reverse proxy (Caddy, nginx, Traefik) for TLS and set `BASE_URL` to the public `https://` address. Customermates takes the scheme and host for its links from `BASE_URL` and sets secure cookies when it uses `https://`, so `X-Forwarded-Proto` is not required. The proxy must pass on the original `Host` header, because the app rejects form submissions whose origin does not match it, including sign-in and sign-up.
+Front the app with a reverse proxy (Caddy, nginx, Traefik) for TLS and set `BASE_URL` to the public `https://` address. Customermates takes the scheme and host for its links from `BASE_URL` and sets secure cookies when it uses `https://`, so `X-Forwarded-Proto` is not required. The proxy must pass on the original `Host` header, because the app rejects form submissions whose origin does not match it, including sign-in and sign-up. It must also append the client address to `X-Forwarded-For` (Caddy and Traefik do; in nginx add `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`), because the app limits sign-in attempts and public requests per client address; set `TRUSTED_PROXY_HOPS` when more than one proxy is in front. The Compose file publishes the app port on `127.0.0.1` only, so a proxy on the same machine reaches it and other machines do not; a proxy in a container reaches the app over a shared Docker network instead. If clients must reach the port without a proxy, set `APP_BIND_ADDRESS=0.0.0.0` and `TRUSTED_PROXY_HOPS=0`: the app then cannot tell visitors apart, so failed sign-ins are limited per account only and trying one password against many accounts is not slowed down.
 
 More docs:
 

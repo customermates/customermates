@@ -4,4 +4,5 @@ export const BOT_PROTECTED_ROUTES = [
   { path: "/*/auth/forgot-password", method: "POST" },
   { path: "/*/auth/mcp-consent", method: "POST" },
   { path: "/*/onboarding/wizard", method: "POST" },
+  { path: "/*/contact", method: "POST" },
 ];
