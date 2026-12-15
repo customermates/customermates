@@ -228,7 +228,7 @@ test.describe("public page third parties", () => {
 
       await page.goto("/en", { waitUntil: "load" });
       await page.mouse.move(200, 200);
-      await page.mouse.wheel(0, 600);
+      await page.evaluate(() => document.dispatchEvent(new WheelEvent("wheel", { deltaY: 600, bubbles: true })));
       await page.keyboard.press("Shift");
       await page.locator("[data-public-scrollport]").evaluate((scrollport) => {
         scrollport.scrollTop = scrollport.scrollHeight;
