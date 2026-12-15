@@ -125,6 +125,7 @@ export const DownloadRecordFileSchema = z
     fileId: z.uuid(),
     range: z.string().max(200).nullish(),
     download: z.boolean().optional(),
+    redirectVideoToStorage: z.boolean().optional(),
   })
   .strict();
 export type DownloadRecordFile = z.infer<typeof DownloadRecordFileSchema>;

@@ -42,7 +42,7 @@ export class UploadRecordFileContentInteractor extends AuthenticatedInteractor<
       return fail(CustomErrorCode.recordFileUploadTargetRequired, []);
     }
     const driver = this.drivers(file.storageDriver);
-    const written = await driver.writeStream(file.storageKey, stream, file.size);
+    const written = await driver.writeStream(file.storageKey, stream, file.size, file.mimeType);
     if (!written.ok || written.size !== file.size) {
       if (written.ok) await driver.delete([file.storageKey]);
       return fail(CustomErrorCode.recordFileUploadIncomplete, [], { size: file.size });

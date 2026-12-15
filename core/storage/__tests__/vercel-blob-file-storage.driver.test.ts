@@ -106,6 +106,58 @@ describe("vercel blob file storage driver", () => {
     },
   );
 
+  it("offers no GET link for a blob stored with another content type, such as one the app wrote itself", async () => {
+    const blob = client({
+      head: vi.fn<VercelBlobClient["head"]>().mockResolvedValue({
+        size: 64,
+        contentType: "application/octet-stream",
+      } as never),
+    });
+    const driver = new VercelBlobFileStorageDriver(blob);
+
+    expect(
+      await driver.downloadLink({ key: "company/file/abc", mimeType: "video/mp4", expiresInSeconds: 900 }),
+    ).toBeNull();
+    expect(blob.issueSignedToken).not.toHaveBeenCalled();
+  });
+
+  it("presigns a private GET link scoped to the key that reads past the CDN cache", async () => {
+    const blob = client({
+      head: vi.fn<VercelBlobClient["head"]>().mockResolvedValue({ size: 64, contentType: "video/mp4" } as never),
+    });
+    blob.issueSignedToken.mockImplementation((options) =>
+      Promise.resolve({
+        delegationToken: delegationToken({
+          storeId: "store_abc123",
+          pathname: options.pathname,
+          operations: options.operations,
+          validUntil: options.validUntil,
+        }),
+        clientSigningToken: "client-signing-token",
+        validUntil: options.validUntil ?? 0,
+      }),
+    );
+    const driver = new VercelBlobFileStorageDriver(blob);
+
+    const link = new URL(
+      (await driver.downloadLink({ key: "company/file/abc", mimeType: "video/mp4", expiresInSeconds: 900 })) ?? "",
+    );
+
+    const [tokenOptions] = blob.issueSignedToken.mock.calls[0];
+    expect(tokenOptions).toMatchObject({ pathname: "company/file/abc", operations: ["get"] });
+    expect((tokenOptions.validUntil ?? 0) - Date.now()).toBeGreaterThan(890_000);
+    expect((tokenOptions.validUntil ?? 0) - Date.now()).toBeLessThanOrEqual(900_000);
+    expect(blob.presignUrl.mock.calls[0][1]).toMatchObject({
+      operation: "get",
+      pathname: "company/file/abc",
+      access: "private",
+      useCache: false,
+      validUntil: tokenOptions.validUntil,
+    });
+    expect(link.searchParams.get("vercel-blob-signature")).toBeTruthy();
+    expect(link.searchParams.get("cache")).toBe("0");
+  });
+
   it("reports a missing blob as null and passes other failures on", async () => {
     const blob = client({
       head: vi
@@ -174,6 +226,14 @@ describe("vercel blob file storage driver", () => {
     });
     expect(await driver.writeStream("company/file", streamOf(content), 4)).toEqual({ ok: false, reason: "tooLarge" });
     expect(blob.put).toHaveBeenCalledTimes(1);
+    await driver.writeStream("company/video", streamOf(content), 100, "video/mp4");
+    expect(blob.put).toHaveBeenLastCalledWith("company/video", Buffer.from(content), {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "video/mp4",
+    });
+    blob.put.mockClear();
 
     const keys = Array.from({ length: 150 }, (_, index) => `company/file-${index}`);
     await driver.delete([...keys, keys[0]]);

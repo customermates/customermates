@@ -1,4 +1,5 @@
 import type {
+  FileDownloadLinkRequest,
   FileStorageDriver,
   FileUploadRequest,
   FileUploadTarget,
@@ -149,6 +150,15 @@ export class S3FileStorageDriver implements FileStorageDriver {
     };
   }
 
+  async downloadLink({ key, mimeType, expiresInSeconds }: FileDownloadLinkRequest): Promise<string> {
+    const url = this.objectUrl(key);
+    url.searchParams.set("X-Amz-Expires", String(expiresInSeconds));
+    url.searchParams.set("response-cache-control", "private, no-store");
+    url.searchParams.set("response-content-type", mimeType);
+    const signed = await this.signer(url, "GET", {}, { signQuery: true }).sign();
+    return signed.url.toString();
+  }
+
   async head(key: string): Promise<StoredFileHead | null> {
     const response = await this.send(this.objectUrl(key), "HEAD");
     if (response.status === 404) return null;
@@ -180,10 +190,16 @@ export class S3FileStorageDriver implements FileStorageDriver {
     return { stream: response.body, size: size ?? 0, contentType: response.headers.get("content-type") };
   }
 
-  async writeStream(key: string, stream: ReadableStream<Uint8Array>, maxBytes: number): Promise<StoredFileWrite> {
+  async writeStream(
+    key: string,
+    stream: ReadableStream<Uint8Array>,
+    maxBytes: number,
+    contentType?: string,
+  ): Promise<StoredFileWrite> {
     const read = await readCappedStream(stream, maxBytes);
     if (!read.ok) return read;
-    const response = await this.send(this.objectUrl(key), "PUT", { "x-amz-content-sha256": read.sha256 }, read.bytes);
+    const headers = { "x-amz-content-sha256": read.sha256, ...(contentType ? { "content-type": contentType } : {}) };
+    const response = await this.send(this.objectUrl(key), "PUT", headers, read.bytes);
     if (!response.ok) throw new Error(`S3 answered ${response.status} to a PUT request`);
     return { ok: true, size: read.bytes.byteLength, sha256: read.sha256 };
   }

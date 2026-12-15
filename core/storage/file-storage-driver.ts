@@ -17,6 +17,8 @@ export type FileUploadRequest = {
   expiresInSeconds: number;
 };
 
+export type FileDownloadLinkRequest = { key: string; mimeType: string; expiresInSeconds: number };
+
 export type StoredFileHead = { size: number; contentType: string | null };
 
 export type StoredFileRange = { start: number; end?: number };
@@ -32,9 +34,15 @@ export type StoredFileWrite = { ok: true; size: number; sha256: string } | { ok:
 export interface FileStorageDriver {
   readonly name: FileStorageDriverName;
   createUpload(request: FileUploadRequest): Promise<FileUploadTarget>;
+  downloadLink?(request: FileDownloadLinkRequest): Promise<string | null>;
   head(key: string): Promise<StoredFileHead | null>;
   read(key: string, range?: StoredFileRange): Promise<StoredFileRead | null>;
-  writeStream(key: string, stream: ReadableStream<Uint8Array>, maxBytes: number): Promise<StoredFileWrite>;
+  writeStream(
+    key: string,
+    stream: ReadableStream<Uint8Array>,
+    maxBytes: number,
+    contentType?: string,
+  ): Promise<StoredFileWrite>;
   delete(keys: string[]): Promise<void>;
   deletePrefix?(prefix: string): Promise<number>;
 }

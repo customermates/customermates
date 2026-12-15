@@ -105794,7 +105794,7 @@
       "get": {
         "operationId": "downloadFileContent",
         "summary": "Download a file",
-        "description": "Files of file fields. Upload in three steps: start an upload, send the bytes to the returned URL, then write the file id into the file field with `/v1/records/mutate` or attach it with `/v1/files/{id}/attach`. To remove a file, write the field's list without its id with `/v1/records/mutate`. Access to a file follows read access to its record and field. Streams the file with its stored media type. PDFs, PNG, JPEG, GIF and WebP images, and MP4 and WebM videos use inline disposition unless download is 1; every other type downloads. Video codec support depends on the browser. Supports a single byte range. Access is checked on every request, also for a signed downloadUrl.\n\nRequires: read access to the record and the file field, or a valid download token",
+        "description": "Files of file fields. Upload in three steps: start an upload, send the bytes to the returned URL, then write the file id into the file field with `/v1/records/mutate` or attach it with `/v1/files/{id}/attach`. To remove a file, write the field's list without its id with `/v1/records/mutate`. Access to a file follows read access to its record and field. Streams the file with its stored media type. PDFs, PNG, JPEG, GIF and WebP images, and MP4 and WebM videos use inline disposition unless download is 1; every other type downloads. Video codec support depends on the browser. Supports a single byte range. With S3 or Vercel Blob storage, a browser session's range request for an MP4 or WebM video is answered with 307 to a presigned storage link valid for 15 minutes; requests with an API key, a bearer token or a token are always served directly. Access is checked on every request, also for a signed downloadUrl.\n\nRequires: read access to the record and the file field, or a valid download token",
         "tags": [
           "files"
         ],
@@ -105873,6 +105873,9 @@
                 }
               }
             }
+          },
+          "307": {
+            "description": "A browser session's video range request, sent on to a presigned storage link."
           },
           "400": {
             "description": "Bad Request",

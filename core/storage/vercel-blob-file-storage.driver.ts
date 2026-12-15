@@ -1,4 +1,5 @@
 import type {
+  FileDownloadLinkRequest,
   FileStorageDriver,
   FileUploadRequest,
   FileUploadTarget,
@@ -82,6 +83,21 @@ export class VercelBlobFileStorageDriver implements FileStorageDriver {
     };
   }
 
+  async downloadLink({ key, mimeType, expiresInSeconds }: FileDownloadLinkRequest): Promise<string | null> {
+    const stored = await this.head(key);
+    if (stored?.contentType !== mimeType) return null;
+    const validUntil = Date.now() + expiresInSeconds * 1000;
+    const token = await this.blob.issueSignedToken({ pathname: key, operations: ["get"], validUntil });
+    const { presignedUrl } = await this.blob.presignUrl(token, {
+      operation: "get",
+      pathname: key,
+      access: "private",
+      validUntil,
+      useCache: false,
+    });
+    return presignedUrl;
+  }
+
   async head(key: string): Promise<StoredFileHead | null> {
     try {
       const blob = await this.blob.head(key);
@@ -106,14 +122,19 @@ export class VercelBlobFileStorageDriver implements FileStorageDriver {
     }
   }
 
-  async writeStream(key: string, stream: ReadableStream<Uint8Array>, maxBytes: number): Promise<StoredFileWrite> {
+  async writeStream(
+    key: string,
+    stream: ReadableStream<Uint8Array>,
+    maxBytes: number,
+    contentType = "application/octet-stream",
+  ): Promise<StoredFileWrite> {
     const read = await readCappedStream(stream, maxBytes);
     if (!read.ok) return read;
     await this.blob.put(key, Buffer.from(read.bytes), {
       access: "private",
       addRandomSuffix: false,
       allowOverwrite: true,
-      contentType: "application/octet-stream",
+      contentType,
     });
     return { ok: true, size: read.bytes.byteLength, sha256: read.sha256 };
   }

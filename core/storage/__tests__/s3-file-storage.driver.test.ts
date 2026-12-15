@@ -124,6 +124,33 @@ describe("s3 file storage driver requests", () => {
     expect(expected.url.searchParams.get("X-Amz-Signature")).toBe(url.searchParams.get("X-Amz-Signature"));
   });
 
+  it("presigns a GET link for the object that forbids caching and names the content type", async () => {
+    const driver = new S3FileStorageDriver(CONFIG);
+    const link = new URL(
+      await driver.downloadLink({ key: "company/file/abc", mimeType: "video/mp4", expiresInSeconds: 900 }),
+    );
+    expect(link.origin).toBe("https://crm-files.s3.eu-central-1.amazonaws.com");
+    expect(link.pathname).toBe("/company/file/abc");
+    expect(link.searchParams.get("X-Amz-Expires")).toBe("900");
+    expect(link.searchParams.get("X-Amz-SignedHeaders")).toBe("host");
+    expect(link.searchParams.get("response-cache-control")).toBe("private, no-store");
+    expect(link.searchParams.get("response-content-type")).toBe("video/mp4");
+
+    const unsigned = new URL(link);
+    unsigned.searchParams.delete("X-Amz-Signature");
+    const expected = await new AwsV4Signer({
+      url: unsigned.toString(),
+      method: "GET",
+      accessKeyId: CONFIG.accessKeyId,
+      secretAccessKey: CONFIG.secretAccessKey,
+      region: CONFIG.region,
+      service: "s3",
+      signQuery: true,
+      datetime: link.searchParams.get("X-Amz-Date") ?? undefined,
+    }).sign();
+    expect(expected.url.searchParams.get("X-Amz-Signature")).toBe(link.searchParams.get("X-Amz-Signature"));
+  });
+
   it("addresses the bucket in the path when path style is forced", async () => {
     const { requests, fetcher } = recordingFetch(() => new Response(null, { status: 404 }));
     const driver = new S3FileStorageDriver(
@@ -178,6 +205,9 @@ describe("s3 file storage driver requests", () => {
       reason: "tooLarge",
     });
     expect(requests).toHaveLength(1);
+    expect(requests[0].headers.get("content-type")).toBeNull();
+    await driver.writeStream("company/file/video", streamOf(content), 100, "video/mp4");
+    expect(requests[1].headers.get("content-type")).toBe("video/mp4");
   });
 
   it("deletes keys with one DeleteObjects request per thousand keys and fails on reported errors", async () => {
@@ -275,6 +305,22 @@ describeMinio("s3 file storage driver against an S3-compatible server", () => {
       contentType: "application/pdf",
     });
     expect(await bytesOf(await driver.read(key))).toEqual(content);
+    await driver.delete([key]);
+  });
+
+  it("serves a byte range through the presigned GET link with Content-Length and Content-Range", async () => {
+    const key = `contract-${randomUUID()}/${randomUUID()}`;
+    const content = contractBytes(2048);
+    await driver.writeStream(key, streamOf(content), 4096);
+    const link = await driver.downloadLink({ key, mimeType: "video/mp4", expiresInSeconds: 60 });
+
+    const response = await fetch(link, { headers: { range: "bytes=0-63" } });
+
+    expect(response.status).toBe(206);
+    expect(response.headers.get("content-length")).toBe("64");
+    expect(response.headers.get("content-range")).toBe("bytes 0-63/2048");
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(content.subarray(0, 64));
     await driver.delete([key]);
   });
 
