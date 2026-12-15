@@ -30,7 +30,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { accountStatusChipColor, getProviderDisplayLabel } from "./account-status-color";
 import { AccountConnectionDetails } from "./account-connection-details";
 import { connectedAccountActions } from "./connected-account-actions";
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 
 import { AccountFolders } from "./account-folders";
 import { ACCOUNT_EMAIL_FORM_ID, AccountSignature } from "./account-signature";

@@ -21,7 +21,8 @@ import type { NewThreadTarget } from "./thread-compose.store";
 
 import { ThreadTopBar } from "./thread-topbar";
 import { ThreadReplyComposer } from "./thread-reply-composer";
-import { isDraftThreadId, isEmailProvider } from "@/ee/messaging/provider";
+import { isDraftThreadId } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { participantAvatar } from "@/ee/messaging/thread-display";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 

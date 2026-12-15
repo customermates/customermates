@@ -36,7 +36,8 @@ import {
 } from "../draft-thread";
 import { providerSendOutcome } from "../draft-send";
 import { chatSendContentHash } from "../draft-send-copy";
-import { LINKEDIN_PRODUCTS, LINKEDIN_PRODUCT_PRIMARY_INBOX, isHandleProvider, type LinkedinProduct } from "../provider";
+import { LINKEDIN_PRODUCTS, LINKEDIN_PRODUCT_PRIMARY_INBOX, type LinkedinProduct } from "../provider";
+import { isHandleProvider } from "@/features/records/record-identity-provider";
 import { retryAfterPhrase } from "../retry-after.server";
 import { EMPTY_ATTENDEE, buildChatAttendee } from "../unipile.mappers";
 import { UnipileInboxSchema } from "../unipile.schema";
@@ -45,7 +46,7 @@ import { SentMessageResultSchema, toSentMessageResult, type SentMessageResult } 
 
 import type { FindUsableAccountRepo } from "../persistence/find-usable-account.repo";
 import { accountNeedsReconnect } from "../account-health";
-import { identityLookupValue } from "../identity-lookup";
+import { identityLookupValue } from "@/features/records/identity-lookup";
 
 const LinkedinProductSchema = z.enum(LINKEDIN_PRODUCTS);
 

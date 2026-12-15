@@ -26,7 +26,7 @@ import { RecordChannels } from "./record-channels";
 import { EntityDetailField } from "@/components/entity-detail/entity-detail-field";
 import { EntityDetailFieldActions } from "@/components/entity-detail/entity-detail-field-actions";
 import { EntityDetailFieldDragHandle } from "@/components/entity-detail/entity-detail-fields";
-import { CHANNEL_GROUPS, channelGroup, channelLabelKey } from "@/ee/messaging/provider";
+import { CHANNEL_GROUPS, channelGroup, channelLabelKey } from "@/features/records/record-identity-provider";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useClientReady } from "@/hooks/use-client-ready";

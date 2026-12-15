@@ -33,7 +33,7 @@ import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
 import { recordReferenceKey } from "./record-reference-key";
 import type { RecordIdentityInput } from "./record-identity.schema";
 import { identityKeys, normalizedIdentity, normalizedIdentityAssociation } from "./record-identity";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "./record-identity-provider";
 import { compareRecordKey } from "./record-json";
 import { recordTrashLabel } from "./record-trash-label";
 import { sameAddressParts, unverifiedRecordAddress } from "./record-address";

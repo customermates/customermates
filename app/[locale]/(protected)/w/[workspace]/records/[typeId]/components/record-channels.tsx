@@ -19,8 +19,8 @@ import {
   channelGroup,
   channelLabelKey,
   isHandleProvider,
-  messagingProviderFor,
-} from "@/ee/messaging/provider";
+} from "@/features/records/record-identity-provider";
+import { messagingProviderFor } from "@/ee/messaging/provider";
 import { getChannelIcon } from "@/ee/messaging/provider-icon";
 import { channelContact } from "@/ee/messaging/thread-display";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";

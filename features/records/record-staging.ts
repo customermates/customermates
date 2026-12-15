@@ -13,7 +13,7 @@ import { encodeRecordValue } from "./record-storage";
 import { recordReferenceKey } from "./record-reference-key";
 import { RecordIdentitySchema } from "./record-identity.schema";
 import { identityAssociations, identityKeys } from "./record-identity";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "./record-identity-provider";
 
 const StagedRecordSchema = z.object({
   ref: RecordRefSchema,

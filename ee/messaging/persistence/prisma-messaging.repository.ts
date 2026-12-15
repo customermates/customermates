@@ -71,7 +71,7 @@ import {
 import { syncedEmailCopyHash, type SyncedEmailCopy } from "../draft-send-copy";
 import { newDraftThreadProviderId } from "../draft-thread-id";
 import { htmlToPlainText } from "../email-body-text";
-import { identityLookupValue } from "../identity-lookup";
+import { identityLookupValue } from "@/features/records/identity-lookup";
 import {
   accessibleFolderStatesWhere,
   canViewAccountMessages,
@@ -82,7 +82,8 @@ import {
   redactMessageBcc,
   threadAccessWhere,
 } from "../messaging-access";
-import { channelClass, DRAFT_THREAD_PREFIX, isDraftThreadId, isEmailProvider, isHandleProvider } from "../provider";
+import { DRAFT_THREAD_PREFIX, isDraftThreadId } from "../provider";
+import { channelClass, isEmailProvider, isHandleProvider } from "@/features/records/record-identity-provider";
 
 type MappedThreadRow = ReturnType<PrismaMessagingRepo["mapThreadRow"]>;
 type DraftSendCopyRow = Prisma.MessagingMessageGetPayload<{ select: PrismaMessagingRepo["draftSendCopySelect"] }>;

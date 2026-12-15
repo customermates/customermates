@@ -14,7 +14,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Write } from "@/core/decorators/write.decorator";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { normalizeChannelValue } from "@/features/records/channel-value";
-import { getProviderProfileUrl, isHandleProvider } from "../provider";
+import { getProviderProfileUrl } from "../provider";
+import { isHandleProvider } from "@/features/records/record-identity-provider";
 import { retryAfterPhrase } from "../retry-after.server";
 
 const Schema = z.object({

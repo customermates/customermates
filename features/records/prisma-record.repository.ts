@@ -1,7 +1,7 @@
 import { CalendarWidgetQuerySchema } from "@/features/widget/record-calendar-widget.schema";
 import { MapWidgetQuerySchema } from "@/features/widget/record-map-widget.schema";
 import { unwindFailure } from "@/core/validation/failure-unwind";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "./record-identity-provider";
 import { RecordRevisionChangeSchema, type RecordRevisionChange } from "./record-revision.schema";
 import { recordAccessForActor } from "./record-access";
 import { invalidRecordQueryPart } from "./record-query-validation";

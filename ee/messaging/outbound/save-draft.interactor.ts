@@ -16,7 +16,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
-import { isDraftThreadId, isEmailProvider } from "../provider";
+import { isDraftThreadId } from "../provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { resolveStoredEmailSettings } from "../email-settings";
 import { renderEmailMarkdown } from "./render-signature";
 import { draftThreadRecipientSetsMatch, normalizeDraftThreadRecipients } from "../draft-thread";

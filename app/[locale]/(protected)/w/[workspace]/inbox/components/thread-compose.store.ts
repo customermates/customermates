@@ -19,7 +19,8 @@ import {
 } from "../actions";
 
 import { BaseFormStore } from "@/core/base/base-form.store";
-import { isDraftThreadId, isEmailProvider } from "@/ee/messaging/provider";
+import { isDraftThreadId } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { defaultEmailSettings } from "@/ee/messaging/email-settings";
 import { composeEmailBodies } from "@/ee/messaging/outbound/email-signature";

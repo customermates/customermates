@@ -1,6 +1,6 @@
 import type { ConnectedAccountDto } from "@/ee/messaging/messaging.schema";
 
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 
 type ActionAccount = Pick<ConnectedAccountDto, "status" | "connectionDetails" | "isOwner">;
 

@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  byChannelGroup,
-  channelClass,
-  channelGroup,
-  getProviderProfileUrl,
-  messagingProviderFor,
-} from "@/ee/messaging/provider";
+import { byChannelGroup, channelClass, channelGroup } from "../record-identity-provider";
+import { getProviderProfileUrl, messagingProviderFor } from "@/ee/messaging/provider";
 import { inferChannelProviders, normalizeChannelValue } from "../channel-value";
 
 describe("channel values", () => {

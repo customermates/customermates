@@ -15,7 +15,7 @@ import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { AGENT_ACTIVITY_COPY_KINDS, AGENT_APPROVAL_COPY_KINDS } from "@/ee/agent-chat/agent-activity";
 import { ACCOUNT_REMOVAL_REASONS } from "@/ee/messaging/connect/account-removal-reason";
-import { CHANNEL_GROUPS } from "@/ee/messaging/provider";
+import { CHANNEL_GROUPS } from "@/features/records/record-identity-provider";
 import { SignatureTemplate } from "@/ee/messaging/email-settings";
 import { BILLING_SOURCES } from "@/ee/operator/billing-usage.schema";
 import { OPERATOR_AUDIT_ACTION } from "@/ee/operator/operator.schema";

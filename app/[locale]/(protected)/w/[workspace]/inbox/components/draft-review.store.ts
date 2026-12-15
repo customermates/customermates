@@ -9,7 +9,8 @@ import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { DRAFT_REFUSAL_CODES } from "@/ee/messaging/draft-send";
-import { isDraftThreadId, isEmailProvider } from "@/ee/messaging/provider";
+import { isDraftThreadId } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 
 import { countReviewDraftsAction, discardDraftAction, listReviewDraftsAction, saveDraftAction } from "../actions";
 import { isSendableDraft, sendSavedDraft } from "./send-saved-draft";

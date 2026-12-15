@@ -10,7 +10,8 @@ import { ConnectedAccountStatus, MessagingProvider } from "@/generated/prisma";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Enforce } from "@/core/decorators/enforce.decorator";
 
-import { deriveLinkedinProducts, facebookPageInboxIds, isEmailProvider } from "../../provider";
+import { deriveLinkedinProducts, facebookPageInboxIds } from "../../provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { BACKFILL_EMAIL_TIMEOUT_MS } from "./paginate";
 import { isUnipileRateLimit, isUnipileTransientError } from "../../messaging.service";
 import { mapUnipileProvider } from "../../unipile.mappers";

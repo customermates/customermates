@@ -56,7 +56,8 @@ import {
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { accessibleConnectedAccountWhere, messageVisibilityWhere, threadAccessWhere } from "../messaging-access";
-import { accountNeedsAction, isEmailProvider } from "../provider";
+import { accountNeedsAction } from "../provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { emailFolderFilterValue } from "../inbox/messaging-filter-options.schema";
 import { channelChange } from "@/features/billing-usage/billing-usage-changes";
 

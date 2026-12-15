@@ -42,7 +42,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { MessagingProvider } from "@/generated/prisma";
 
 import { env } from "@/env";
-import { isEmailProvider } from "./provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import {
   UnipileAccountSchema,
   UnipileAttachmentSchema,

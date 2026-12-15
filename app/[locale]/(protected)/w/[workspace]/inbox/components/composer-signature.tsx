@@ -3,7 +3,7 @@
 import { observer } from "mobx-react-lite";
 
 import { useRootStore } from "@/core/stores/root-store.provider";
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 
 import { EmailFrame } from "@/features/messaging/email-frame";
 

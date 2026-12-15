@@ -1,4 +1,4 @@
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "@/features/records/record-identity-provider";
 import { presetId } from "@/features/records/crm-preset";
 import { identityKeys, normalizedIdentity } from "@/features/records/record-identity";
 import type { RecordAddress, RecordModel, RecordScalar } from "@/features/records/record-model.schema";

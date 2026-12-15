@@ -11,7 +11,7 @@ import {
   Telegram,
   Whatsapp,
 } from "@/components/icons/channel-icon";
-import { channelLabelKey } from "@/ee/messaging/provider";
+import { channelLabelKey } from "@/features/records/record-identity-provider";
 
 export function getProviderIcon(provider: RecordIdentityProvider) {
   switch (provider) {

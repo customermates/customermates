@@ -3,7 +3,7 @@ import type { StartChatContactChannel, StartChatContactRepo } from "@/ee/messagi
 import type { RecordRepo } from "./record.repo";
 import type { RecordRef } from "./record-model.schema";
 import { TenantRepository } from "@/core/base/tenant-repository";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "./record-identity-provider";
 
 export class StartChatRecordChannelRepo extends TenantRepository implements StartChatContactRepo {
   constructor(private records: RecordRepo) {

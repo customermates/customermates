@@ -1,7 +1,7 @@
 import type { MessagingProvider, RecordIdentityProvider } from "@/generated/prisma";
 import type { ProviderAvatars } from "./inbound-avatar";
 
-import { identityLookupValue } from "../identity-lookup";
+import { identityLookupValue } from "@/features/records/identity-lookup";
 
 export type KnownIdentity = { provider: RecordIdentityProvider; value: string; messagingId?: string | null };
 

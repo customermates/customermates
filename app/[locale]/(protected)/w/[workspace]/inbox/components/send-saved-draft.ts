@@ -1,7 +1,7 @@
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 import type { SendAttachment } from "@/ee/messaging/outbound/send-email.interactor";
 
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 
 import { sendChatMessageAction, sendEmailAction, startChatAction } from "../actions";
 

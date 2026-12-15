@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { Client } from "pg";
 import { afterAll, describe, expect, it } from "vitest";
-import { identityLookupValue } from "@/ee/messaging/identity-lookup";
+import { identityLookupValue } from "@/features/records/identity-lookup";
 import { presetId } from "@/features/records/crm-preset";
 import { historicalRecordModel } from "@/features/records/historical-record-model";
 import { RecordModelSchema } from "@/features/records/record-model.schema";
