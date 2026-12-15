@@ -181,4 +181,21 @@ describe("CSP report endpoint", () => {
 
     expect(logRuntimeEvent).toHaveBeenCalledTimes(30);
   });
+
+  it("counts reports without a known client address together under the same limit", async () => {
+    const { POST } = await route();
+
+    for (let index = 0; index < 31; index++) {
+      const response = await POST(
+        new Request("https://app.customermates.com/api/csp-report", {
+          method: "POST",
+          headers: { "content-type": "application/csp-report" },
+          body: reportUri({ "blocked-uri": `https://anonymous-${index}.example.com/a.png` }),
+        }),
+      );
+      expect(response.status).toBe(204);
+    }
+
+    expect(logRuntimeEvent).toHaveBeenCalledTimes(30);
+  });
 });

@@ -13,6 +13,7 @@ const ADMISSION_WINDOW_MS = 60_000;
 const ADMISSIONS_PER_WINDOW = 30;
 const REPEAT_WINDOW_MS = 60 * 60_000;
 const TRACKED_ENTRIES = 1_000;
+const UNKNOWN_ADDRESS = "unknown";
 
 const admissions = new Map<string, { until: number; count: number }>();
 const logged = new Map<string, number>();
@@ -65,7 +66,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!CSP_REPORT_CONTENT_TYPES.includes(mediaType)) return new Response(null, { status: 415 });
 
   const now = Date.now();
-  if (!admitted(requestAddress(request), now)) return noContent();
+  if (!admitted(requestAddress(request) ?? UNKNOWN_ADDRESS, now)) return noContent();
 
   const body = await boundedBody(request);
   if (body === null) return noContent();
