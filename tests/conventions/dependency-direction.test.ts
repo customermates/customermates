@@ -19,6 +19,11 @@ const FORBIDDEN_SOURCES: Readonly<Record<string, readonly string[]>> = {
   core: ["app", "components", "features", "ee"],
 };
 
+const COMPOSITION_ROOTS: Readonly<Record<string, readonly string[]>> = {
+  "core/di.ts": ["features", "ee"],
+  "core/openapi/openapi-spec.ts": ["features", "ee"],
+};
+
 type Zone = { from: string; target: string; message?: string };
 type RuleSetting = "off" | ["error", { zones: Zone[] }];
 type Override = { excludedFiles?: string[]; files: string[]; rules?: Record<string, unknown> };
@@ -82,7 +87,8 @@ function currentEdges(): Set<string> {
     for (const file of layerFiles(layer))
       for (const specifier of moduleSpecifiers(file)) {
         const source = topLevelOf(file, specifier);
-        if (source && forbidden.includes(source)) edges.add(edge(file, source));
+        if (source && forbidden.includes(source) && !COMPOSITION_ROOTS[file]?.includes(source))
+          edges.add(edge(file, source));
       }
   return edges;
 }
@@ -95,9 +101,14 @@ function zonesOf(setting: RuleSetting): Zone[] {
   return setting === "off" ? [] : setting[1].zones;
 }
 
+function isCompositionRootOverride(override: Override): boolean {
+  return override.files.every((file) => file in COMPOSITION_ROOTS);
+}
+
 function listOverrides(config: EslintConfig): Override[] {
   return (config.overrides ?? []).filter(
-    (override) => ruleSetting(override) !== undefined && !override.files.some(isGlob),
+    (override) =>
+      ruleSetting(override) !== undefined && !override.files.some(isGlob) && !isCompositionRootOverride(override),
   );
 }
 
@@ -142,6 +153,19 @@ describe("dependency direction", () => {
       const zones = zonesOf(ruleSetting(override!)!);
       expect(zones.map(zoneSource)).toEqual([...forbidden]);
       expect(zones.every((zone) => zone.target === `./${layer}`)).toBe(true);
+    }
+  });
+
+  it("names the composition root once and lets it reach only features and ee", () => {
+    const roots = (config.overrides ?? []).filter(
+      (override) => ruleSetting(override) !== undefined && isCompositionRootOverride(override),
+    );
+    expect(roots).toHaveLength(1);
+    expect([...roots[0].files].sort()).toEqual(Object.keys(COMPOSITION_ROOTS).sort());
+    for (const [file, permitted] of Object.entries(COMPOSITION_ROOTS)) {
+      expect(existsSync(join(REPO_ROOT, file)), `${file} no longer exists`).toBe(true);
+      const enforced = zonesOf(ruleSetting(roots[0])!).map(zoneSource);
+      expect(enforced).toEqual(FORBIDDEN_SOURCES[layerOf(file)].filter((source) => !permitted.includes(source)));
     }
   });
 
