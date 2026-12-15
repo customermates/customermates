@@ -283,9 +283,15 @@ test("a consented click on a marketing page keeps its campaign and landing page 
       await visitor.page.goto(`${MARKETING_LANDING}?${new URLSearchParams([...utm, ["gclid", gclid]]).toString()}`);
       const card = visitor.page.getByTestId("ad-attribution-consent-card");
       await expect(card).toBeVisible();
+      const decided = visitor.page.waitForResponse(
+        (response) =>
+          response.request().method() === "POST" && new URL(response.url()).pathname === MARKETING_LANDING,
+        { timeout: 60_000 },
+      );
       await clickHydrated(
         card.getByRole("button", { name: germanMessages.AcquisitionConsent.allowAttribution, exact: true }),
       );
+      expect((await decided).status()).toBe(200);
       await expect(card).not.toBeVisible();
       await expect
         .poll(async () => {
