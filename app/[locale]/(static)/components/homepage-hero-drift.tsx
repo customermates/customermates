@@ -75,6 +75,7 @@ export function HomepageHeroDrift() {
           data-drift={id}
           data-homepage-drift-tile=""
           data-label={label}
+          data-side={path[0] < 50 ? "left" : "right"}
           href={href}
           style={
             {

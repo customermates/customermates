@@ -30,6 +30,7 @@ const PALETTE_TOKENS = ["--mk-particle-teal", "--mk-particle-blue", "--mk-partic
 const INK_TOKEN = "--mk-particle-ink";
 const HERO_AREA_SELECTOR = "[data-homepage-hero], [data-marketing-hero], [data-page-hero]";
 const TILE_SELECTOR = "[data-homepage-drift-tile]";
+const TILES_SHOWN_QUERY = "(min-width: 80rem)";
 // a third quieter than before, so the particles recede behind the claim and lede (owner review 2026-12-15)
 const MARK_ALPHA = { ink: 0.2, accent: 0.44 };
 const SEA_ALPHA = { ink: 0.13, accent: 0.32 };
@@ -109,6 +110,8 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
   const area = canvas.closest<HTMLElement>(HERO_AREA_SELECTOR) ?? canvas.parentElement ?? canvas;
   const drawsMark = canvas.dataset.particleMark !== "off";
   const tiles = Array.from(area.querySelectorAll<HTMLElement>(TILE_SELECTOR));
+  // the tiles are display: none below 80rem (globals.css), so narrower screens skip the per-frame reads
+  const tilesShown = window.matchMedia(TILES_SHOWN_QUERY);
 
   let palette = readPalette(canvas);
   let particles: Particle[] = [];
@@ -185,7 +188,7 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
 
   // centres of the visible drifting app tiles in canvas coordinates; hidden tiles (below 80rem) have no box
   function tileCentres(): { x: number; y: number }[] {
-    if (tiles.length === 0) return [];
+    if (tiles.length === 0 || !tilesShown.matches) return [];
     const box = canvas.getBoundingClientRect();
     const centres: { x: number; y: number }[] = [];
     for (const tile of tiles) {

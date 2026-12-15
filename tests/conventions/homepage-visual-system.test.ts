@@ -229,7 +229,12 @@ describe("homepage visual-system adoption", () => {
     expect(hero.indexOf("<HomepageHeroDrift")).toBeGreaterThan(hero.indexOf("data-homepage-hero-cta"));
     expect(hero).toContain("data-homepage-hero-actions");
     expect(engine).toContain("repelParticle");
-    expect(globalStyles).toMatch(/\.homepage-drift-tile:hover,\s*\.homepage-drift-tile:focus-visible \{[^}]*animation-play-state: paused;/u);
+    expect(globalStyles).toMatch(/\.homepage-drift-tile:hover \{[^}]*animation-play-state: paused;/u);
+    // focus parks the tile at its resting place inside the hero, as reduced motion does
+    expect(globalStyles).toMatch(/\.homepage-drift-tile:focus-visible \{[^}]*left: calc\([^}]*animation: none;/u);
+    // a faded-out tile lets the pointer through; no ambient pulsing (docs/engineering/frontend.md, Motion)
+    expect(globalStyles).toMatch(/@keyframes homepage-drift \{\s*0% \{[^}]*pointer-events: none;/u);
+    expect(globalStyles).not.toContain("homepage-drift-pulse");
     expect(globalStyles).toMatch(/:has\(\[data-homepage-hero-actions\]:focus-within\) \.homepage-hero-field \{\s*opacity: 0\.3;/u);
     for (const mdx of [englishHomepage, germanHomepage]) {
       expect(mdx).toContain('href: "#film"');
