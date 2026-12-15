@@ -1,5 +1,5 @@
 {
-  "$destructiveLabel": "Peut supprimer des données",
+  "$destructiveLabel": "Irréversible ou supprime des données",
   "$labelColon": " :",
   "$noArgumentsLabel": "Aucun argument",
   "$optionalLabel": "Facultatif",

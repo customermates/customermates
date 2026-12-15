@@ -541,7 +541,7 @@ export const sendChatMessageTool = {
   name: "send_chat_message",
   title: "Send chat message",
   description:
-    "Sends a real chat message through a connected chat account (LinkedIn, WhatsApp and other chat providers). SIDE EFFECT: the message is sent immediately and cannot be recalled. " +
+    "Sends a real chat message through a connected chat account (LinkedIn, WhatsApp and other chat providers). SIDE EFFECT, IRREVERSIBLE: the message is sent immediately and cannot be recalled. " +
     "Exactly one mode applies: with threadId, the text is sent into that existing thread; without threadId, a new chat is started, which requires connectedAccountId (a connected account whose status is ok) and attendeeIdentifiers " +
     "(the recipients' provider handles, i.e. the value of a contact's messaging channel), plus an optional chatName to name the group. " +
     "New LinkedIn chats default to the Classic product; linkedinProduct set to sales_navigator or recruiter sends an InMail from that product's inbox " +
@@ -553,7 +553,7 @@ export const sendChatMessageTool = {
     "Sends chat messages only, not email.",
   annotations: {
     readOnlyHint: false,
-    destructiveHint: false,
+    destructiveHint: true,
     idempotentHint: false,
     openWorldHint: true,
   },
@@ -588,7 +588,7 @@ export const sendEmailTool = {
   name: "send_email",
   title: "Send email",
   description:
-    "Sends a real email from a connected email account. SIDE EFFECT: the email is sent immediately and cannot be recalled. " +
+    "Sends a real email from a connected email account. SIDE EFFECT, IRREVERSIBLE: the email is sent immediately and cannot be recalled. " +
     "Requires to, subject, body and either threadId (a reply; takes precedence over connectedAccountId, and a draft-only conversation sends its draft) or connectedAccountId (a new email; an account whose status is ok). " +
     "to takes {identifier} objects; cc and bcc take email strings. At least one recipient is required across these groups; to: [] allows a Cc-only or Bcc-only email, and Bcc recipients are not shown in To or Cc. " +
     "A saved draft is sent by passing draftMessageId and draftRevision, as returned when the draft was saved or shown in a thread's messages; each revision is sent at most once and a repeated send returns the first result with repeated true. " +
@@ -597,7 +597,7 @@ export const sendEmailTool = {
     "The enabled account signature and appearance are applied automatically, and the signature is appended in addition to anything written in body. Duplicate reply bodies within a minute are rejected.",
   annotations: {
     readOnlyHint: false,
-    destructiveHint: false,
+    destructiveHint: true,
     idempotentHint: false,
     openWorldHint: true,
   },

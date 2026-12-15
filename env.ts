@@ -63,6 +63,7 @@ export const env = {
 
   WORKFLOW_TARGET_WORLD: process.env.WORKFLOW_TARGET_WORLD,
   CRON_SECRET: process.env.CRON_SECRET,
+  OPENAI_APPS_CHALLENGE: process.env.OPENAI_APPS_CHALLENGE?.trim() || undefined,
 
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,

@@ -188,6 +188,8 @@ describe("MCP tool description quality", () => {
           violations.push(`${tool.name}: destructiveHint without IRREVERSIBLE/permanently in the description`);
         if (REAL_SEND_TOOLS.has(tool.name) && !/SIDE EFFECT|SENDS? (A )?REAL/.test(tool.description))
           violations.push(`${tool.name}: sends something real but the description carries no SIDE EFFECT marker`);
+        if (REAL_SEND_TOOLS.has(tool.name) && tool.annotations?.destructiveHint !== true)
+          violations.push(`${tool.name}: sends something that cannot be recalled but destructiveHint is not true`);
       }
       expect(violations).toEqual([]);
     },

@@ -38,11 +38,12 @@ Directory's kunnen de server zonder CRM-koppeling vinden op `<BASE_URL>/.well-kn
 
 ## Directory-editie [#directory-edition]
 
-Een tweede endpoint, `<BASE_URL>/api/v1/mcp/directory`, biedt een smallere editie van dezelfde server voor connectordirectory's zoals die van Claude. Inloggen werkt hetzelfde (OAuth of API-sleutel, met dezelfde rechten), en de OAuth-metadata staan op `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Ze verschilt op drie punten van het hoofdendpoint:
+Een tweede endpoint, `<BASE_URL>/api/v1/mcp/directory`, biedt een smallere editie van dezelfde server voor connectordirectory's zoals die van Claude. Inloggen werkt hetzelfde (OAuth of API-sleutel, met dezelfde rechten), en de OAuth-metadata staan op `/.well-known/oauth-protected-resource/api/v1/mcp/directory`. Ze verschilt op vier punten van het hoofdendpoint:
 
 - **Geen chat- of socialmediatools.** `send_chat_message`, de tools voor socialmediaberichten en connectieverzoeken en de LinkedIn Sales Navigator-tools staan er niet in, en `connect_messaging_account` koppelt alleen Gmail- (`google`), Outlook- en IMAP-accounts.
 - **E-mail alleen aan mensen die de werkruimte kent.** `send_email` verstuurt alleen naar adressen die als contactgegevens op een CRM-record staan dat de gebruiker mag lezen, of naar deelnemers van de thread waarop wordt gereageerd, met hoogstens 10 ontvangers in Aan, Cc en Bcc samen. Elke andere e-mail wordt vóór verzending geweigerd; sla hem met `save_message_draft` op als concept en verstuur hem vanuit de inbox.
 - **Eerst een voorbeeld bij vier acties.** Een webhook aanmaken of de URL ervan wijzigen (`manage_webhooks`), een weergave openbaar publiceren (`manage_data_views` publish met `public: true`) en een account ontkoppelen (`manage_connected_accounts` disconnect) geven eerst een voorbeeld en een `confirmationToken` terug en veranderen niets. Pas dezelfde aanroep met dat token voert de actie uit. Het token hoort bij dezelfde gebruiker, dezelfde werkruimte en precies dezelfde argumenten en verloopt na 15 minuten. De actie kost dus twee toolaanroepen: een client die vóór elke toolaanroep om toestemming vraagt, vraagt het twee keer, met het voorbeeld ertussen; de server zelf vraagt niemand iets.
+- **Abonnementen zonder upgradeprompts.** De serverinstructies bevatten geen herinneringen aan het einde van de proefperiode en geen upgradesuggesties, en een aanroep die door een abonnementslimiet wordt geweigerd, verwijst naar de openbare prijspagina (`pricingUrl`) in plaats van naar de factuurinstellingen van de workspace.
 
 Al het andere werkt zoals op het hoofdendpoint, en het hoofdendpoint, de assistent in de app en bestaande connectors blijven ongewijzigd. De openbare kaart van de editie staat op `<BASE_URL>/.well-known/mcp/directory/server-card.json`. De editie bestaat alleen in Customermates Cloud; een zelfgehoste instantie antwoordt op dat adres met `404`.
 
@@ -207,7 +208,7 @@ Customermates biedt tot [[derived.mcp.tools.total]] MCP-tools, standaard allemaa
 {/* mcp-catalog:flags */}
 **Alleen lezen:** `discover_record_types`, `get_record_model`, `query_crm_records`, `search_crm_records`, `resolve_record_identifiers`, `lookup_address`, `check_address`, `read_crm_record`, `preview_crm_deletion`, `query_crm_measure`, `read_crm_operation`, `read_trash`, `export_crm_records`, `get_workspace_context`, `list_users`, `list_workspaces`, `get_workspace_setup_status`, `get_messaging_threads`, `get_activities`, `get_calendars`, `get_social_posts`, `get_social_post_engagement`, `get_social_profile`, `linkedin_search_sales_leads`, `linkedin_search_sales_companies`, `linkedin_get_sales_search_parameters`, `search_docs`, `get_docs_page`, `search`, `fetch`
 
-**Kan gegevens verwijderen:** `mutate_crm_record`, `manage_trash`, `import_crm_records`, `manage_data_views`, `manage_calendar`, `manage_wiki_pages`, `discard_message_draft`, `manage_connected_accounts`, `schedule_meeting`, `manage_booking_links`, `configure_record_model`, `manage_widgets`, `manage_routines`, `manage_rules`, `manage_webhooks`, `manage_incoming_webhooks`, `manage_team`, `manage_roles`
+**Onomkeerbaar of verwijdert gegevens:** `mutate_crm_record`, `cancel_crm_operation`, `manage_trash`, `import_crm_records`, `manage_record_files`, `manage_data_views`, `manage_calendar`, `manage_forms`, `manage_wiki_pages`, `send_chat_message`, `send_email`, `discard_message_draft`, `manage_connected_accounts`, `schedule_meeting`, `manage_booking_links`, `manage_social_relations`, `publish_social_post`, `comment_on_social_post`, `configure_record_model`, `manage_widgets`, `manage_routines`, `manage_rules`, `manage_webhooks`, `manage_incoming_webhooks`, `manage_team`, `manage_roles`, `request_support`
 {/* /mcp-catalog */}
 
 De volledige JSON Schema van elke tool is live beschikbaar via `POST /api/v1/mcp` met `method: "tools/list"`.
@@ -275,7 +276,7 @@ Lees één record met typeId en recordId, inclusief getypeerde waarden, opgemaak
 
 Maak, wijzig, verwijder, koppel of ontkoppel via één gevalideerde bewerking. Geef expectedRevision en een idempotencyKey mee; updates en verwijderingen vragen ook de huidige recordversie. Gebruik getypeerde arrays voor veldtoewijzingen; `{ fieldId, append }` voegt markdown toe na een lege regel aan een veld van het type Opgemaakte tekst of Tekst, en een update die alleen toevoegt, botst nooit met een nieuwere recordversie. Weggelaten invoer blijft ongewijzigd; null wist een optionele invoer. Berekende velden zijn alleen-lezen. Bekijk eerst een voorbeeld van een verwijdering en geef expectedImpactHash mee. Resultaten met de status pending bevatten een bewerkings-ID. Verwijderen verplaatst records, hun sublijstrijen en cascaderende records 30 dagen naar de Prullenbak en geeft een trashBatchId terug om ze te herstellen; permanent: true verwijdert ze meteen definitief en vereist de expectedImpactHash van preview_crm_deletion. Het volledig vervangen van opgemaakte tekst vraagt `{kind: "richText", documentJson: "<ProseMirror document JSON string>"}`; Markdown wordt bij het lezen teruggegeven maar is geen invoer voor volledige vervanging. Lees bij een versieconflict opnieuw en probeer het opnieuw met de huidige expectedVersion; de MCP-fout bevat leesbare huidige versies.
 
-**Kan gegevens verwijderen.** Verplicht: `expectedRevision`, `idempotencyKey`, `mutation`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `expectedRevision`, `idempotencyKey`, `mutation`.
 
 #### `preview_crm_deletion`
 
@@ -299,7 +300,7 @@ Lees een duurzame bewerking met operationId tot die is voltooid, mislukt of gean
 
 Annuleer een bewerking vóór publicatie en behoud de vorige volledige CRM-status. Voltooide bewerkingen kunnen niet worden geannuleerd. Annuleren wordt in de backend geautoriseerd en is geen rollback van al gepubliceerde gegevens.
 
-Verplicht: `operationId`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `operationId`.
 
 #### `resume_crm_operation`
 
@@ -317,7 +318,7 @@ Toon verwijderde items in de Prullenbak, nieuwste eerst, met wie ze verwijderde,
 
 Herstel items uit de Prullenbak (of elk item van één verwijdering met zijn batchId), bekijk vooraf precies wat een definitieve verwijdering wist, verwijder items definitief of leeg de Prullenbak als beheerder. Items definitief verwijderen vraagt verwijderrechten op elk ervan. Definitief verwijderen kan niet ongedaan worden gemaakt en wist de waarden van de verwijderde records uit de geschiedenis. Een veld verwijderen haalt ongeldige filters, kolommen, sortering en groepering uit opgeslagen weergaven; het voorbeeld en het resultaat tonen de betrokken weergaven en widgets. Het veld herstellen maakt die instellingen niet opnieuw aan. Een latere herstelactie van een veld of weergave meldt verwijderde weergave-instellingen in droppedViewReferences. delete_permanently en empty vereisen de impactHash van het voorbeeld als expectedImpactHash.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `itemIds`, `batchId`, `all`, `expectedImpactHash`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `itemIds`, `batchId`, `all`, `expectedImpactHash`.
 
 #### `export_crm_records`
 
@@ -329,13 +330,13 @@ Exporteer één lijst als het JSON-document van Exporteren als JSON op de lijstp
 
 Maak tot 100 records en 500 koppelingen of ontkoppelingen van één lijst aan of werk ze bij in één atomaire aanroep (mode create of update), gecontroleerd tegen de actuele schemarevisie. Rijen mogen onvolledig zijn: weggelaten velden blijven bij aanmaken leeg en bij bijwerken ongewijzigd, en de updatemodus past per record andere waarden aan. Een ongeldige rij weigert het hele document. Vraagt aanmaak- of bewerkrechten op de lijst.
 
-**Kan gegevens verwijderen.** Verplicht: `document`, `mode`, `idempotencyKey`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `document`, `mode`, `idempotencyKey`.
 
 #### `manage_record_files`
 
 Upload, koppel, hernoem en lees bestanden van bestandsvelden. upload neemt base64-inhoud tot 3 MB en schrijft het bestand met recordId meteen in het veld van dat record, door het toe te voegen of de bestanden daar te vervangen; create_upload geeft een PUT-URL en headers voor precies size bytes die 15 minuten werken, waarna je het fileId met attach of mutate_crm_record in het veld schrijft. attach schrijft een wachtend bestand dat je hebt geüpload, zoals een bestand dat de gebruiker in een chat aan Mate gaf, als recordupdate in het bestandsveld van een record (toevoegen of vervangen, expectedVersion); vanaf dat moment gelden de toegangsregels van het record ervoor. read geeft de details van het bestand, een downloadlink die 15 minuten geldig is en, zodra de tekst is uitgelezen, die tekst in stukken met offset en nextOffset. rename geeft een bestand een nieuwe naam; een naam zonder extensie behoudt de huidige, mappen worden geweigerd, en voor een bestand op een record is het een recordupdate die bewerkrechten op het veld vraagt. Uploads tellen mee voor de opslag van de werkruimte. search vindt bestanden die je mag lezen op de woorden in hun tekst en geeft elk terug met zijn record, een fragment en de offset om vanaf te lezen. Om een bestand te verwijderen, schrijf je met mutate_crm_record de lijst van het veld zonder het id van dat bestand.
 
-Verplicht: `action`. Optioneel: `typeId`, `fieldId`, `name`, `mimeType`, `content`, `size`, `recordId`, `mode`, `expectedVersion`, `fileId`, `offset`, `query`, `limit`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `typeId`, `fieldId`, `name`, `mimeType`, `content`, `size`, `recordId`, `mode`, `expectedVersion`, `fileId`, `offset`, `query`, `limit`.
 {/* /mcp-catalog */}
 
 ### Bulkupdate via kanaalidentifiers [#batch-identifier-update]
@@ -461,7 +462,7 @@ Lees de Mate-inrichting van de werkruimte: `status` (interview, planning, planne
 
 Ontdek, bekijk, maak, wijzig, selecteer, reset en verwijder je opgeslagen weergaven, deel er een alleen-lezen met de werkruimte of met geselecteerde rollen, en publiceer een dashboard- of lijstweergave van jou via een openbare link, wat het recht Openbare links vraagt en openbare links die in de werkruimte zijn toegestaan. Ontdek eerst de surfaceKey; generieke recordschermen gebruiken stabiele type-ID's. Updates passen alleen de meegegeven instellingen aan; een groepering kan tot 8 samenvattingen bevatten (som, gemiddelde, minimum of maximum van een getal- of valutaveld). Recordlijsten met een datumveld bieden ook de agenda-indeling: viewMode calendar met het datumveld, een optioneel einddatumveld en kleurveld en de modus maand, week of agenda. Reset verwijdert je overschrijvingen, zodat de lijst elk veld in de geconfigureerde volgorde als ongegroepeerde tabel toont, zonder records te wijzigen. Een weergave verwijderen vraagt de exacte huidige naam en het ID; een afwijking geeft een specifieke fout, een onbekend ID geeft not found. Verwijderen verplaatst de weergave naar de Prullenbak (een dashboardweergave neemt zijn widgets mee), nooit de records. Configuratie en weergavelijsten zijn gepagineerd en doorzoekbaar.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `surfaceKey`, `viewKey`, `section`, `page`, `pageSize`, `query`, `name`, `fields`, `visibility`, `roleIds`, `public`, `expiresAt`, `state`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `surfaceKey`, `viewKey`, `section`, `page`, `pageSize`, `query`, `name`, `fields`, `visibility`, `roleIds`, `public`, `expiresAt`, `state`.
 
 #### `manage_record_detail_layout`
 
@@ -473,13 +474,13 @@ Verplicht: `typeId`, `action`. Optioneel: `expectedRevision`, `idempotencyKey`, 
 
 Lees en wijzig je persoonlijke agenda: options toont de lijsten met datumvelden en je gekoppelde agenda's, read geeft de configuratie en of de standaard nog geldt (het eerste enkele datumveld van elke lijst, anders het eerste datumbereik, tot 12 lijsten), update neemt een config met alleen de sleutels die veranderen en controleert elke lijst, elk veld, elk filter en elke agenda, en reset keert terug naar de standaard. subscriptions toont de abonnements-URL's van je agenda en revoke schakelt er één op id definitief uit. Records, agenda-afspraken en agenda's van andere gebruikers veranderen nooit.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `config`, `id`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `config`, `id`.
 
 #### `manage_forms`
 
 Eén tool met een `action`-schakelaar: list, get, fields, create, update, disable. Een formulier is een openbare pagina, met een iframe-code om in te sluiten, waarmee iedereen zonder in te loggen een record aan een lijst kan toevoegen. `fields` geeft de velden die een formulier kan gebruiken en de lijsten met personen waaruit het een persoon kan koppelen (gevonden of aangemaakt via e-mail, één persoon per e-mailadres); lees het vóór create. create en update nemen de hele definitie in `config`: titel, beschrijving, knoplabel, velden met label, helptekst en verplicht-vlag, toestemmingstekst met privacylink, succesbericht of doorverwijzing en taal; update vervangt haar en disable zet de link meteen uit. Een lijst heeft één formulier. Inzendingen maken het record aan als het lid dat het formulier het laatst aanzette, met het formulier als bron. Het Free-abonnement beperkt de inzendingen per maand en toont een badge. Vraagt Aanmaken op Openbare links en toegestane openbare links in de instellingen van de werkruimte.
 
-Verplicht: `action`. Optioneel: `id`, `typeId`, `name`, `enabled`, `config`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `typeId`, `name`, `enabled`, `config`.
 {/* /mcp-catalog */}
 
 ### Kennisbank [#workspace-wiki]
@@ -489,7 +490,7 @@ Verplicht: `action`. Optioneel: `id`, `typeId`, `name`, `enabled`, `config`.
 
 Toon, zoek, lees, maak, wijzig, orden (verplaats voor of na een andere pagina) of verwijder (verplaats naar de Prullenbak) Kennisbank-pagina's, elk een kennispagina, een procedure met een trigger voor wanneer je die gebruikt, of de ene Werkhandleiding. Een update kan delen van een pagina wijzigen (zoeken en vervangen, of een sectie via het anker) in plaats van de hele pagina opnieuw te sturen, vastleggen wie de pagina actueel houdt en de pagina als gecontroleerd markeren. links geeft de pagina's die naar een pagina verwijzen en de pagina's waarnaar die verwijst, of voor de hele Kennisbank de pagina's waarnaar geen andere pagina verwijst en de pagina's met links naar verwijderde pagina's. Updates en verwijderingen vragen de nieuwste updatedAt-waarde; create kan atomair eisen dat de Kennisbank leeg is.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `id`, `query`, `offset`, `anchor`, `maxChars`, `page`, `pageSize`, `pages`, `requireEmpty`, `expectedUpdatedAt`, `targetId`, `placement`, `title`, `markdown`, `edits`, `kind`, `whenToUse`, `owner`, `verified`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `query`, `offset`, `anchor`, `maxChars`, `page`, `pageSize`, `pages`, `requireEmpty`, `expectedUpdatedAt`, `targetId`, `placement`, `title`, `markdown`, `edits`, `kind`, `whenToUse`, `owner`, `verified`.
 {/* /mcp-catalog */}
 
 ### Berichten [#messaging]
@@ -521,13 +522,13 @@ Drie modi: list: "calendars" (standaard) toont de agenda's van toegankelijke gek
 
 Bezorgt direct. Met threadId antwoordt het in een bestaande chat of verstuurt het het concept van een gesprek dat alleen als concept bestaat; met connectedAccountId plus attendeeIdentifiers start het een nieuwe chat (met optioneel chatName geef je een groep een naam). Om een opgeslagen concept te versturen, geef je draftMessageId en draftRevision allebei mee; elke conceptrevisie wordt hooguit één keer verstuurd en een herhaalde aanroep geeft het eerste resultaat terug met `repeated: true`. Nieuwe LinkedIn-chats gebruiken standaard Classic; stel linkedinProduct in op sales_navigator of recruiter om een InMail te versturen (vraagt inmailSubject), of inmail:true om iemand buiten je netwerk op Classic een InMail te sturen.
 
-Verplicht: `text`. Optioneel: `threadId`, `draftMessageId`, `draftRevision`, `connectedAccountId`, `attendeeIdentifiers`, `chatName`, `linkedinProduct`, `inmail`, `inmailSubject`, `inmailSignature`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `text`. Optioneel: `threadId`, `draftMessageId`, `draftRevision`, `connectedAccountId`, `attendeeIdentifiers`, `chatName`, `linkedinProduct`, `inmail`, `inmailSubject`, `inmailSignature`.
 
 #### `send_email`
 
 Bezorgt direct. Verstuur of antwoord vanaf een gekoppeld e-mailaccount; om een opgeslagen concept te versturen zijn draftMessageId en draftRevision allebei nodig, en threadId mag het eigen gesprek van het concept zijn. Elke conceptrevisie wordt hooguit één keer verstuurd: een herhaalde aanroep geeft het eerste resultaat terug met `repeated: true`, en een concept dat is gewijzigd of waarvan de eerdere verzending niet kon worden bevestigd, wordt geweigerd zonder te versturen. De ingeschakelde handtekening van het account wordt automatisch toegevoegd, dus schrijf nooit een afsluiting in de tekst.
 
-Verplicht: `to`, `subject`, `body`. Optioneel: `threadId`, `connectedAccountId`, `cc`, `bcc`, `bodyFormat`, `attachments`, `fileIds`, `draftMessageId`, `draftRevision`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `to`, `subject`, `body`. Optioneel: `threadId`, `connectedAccountId`, `cc`, `bcc`, `bodyFormat`, `attachments`, `fileIds`, `draftMessageId`, `draftRevision`.
 
 #### `save_message_draft`
 
@@ -539,7 +540,7 @@ Verplicht: `body`. Optioneel: `threadId`, `connectedAccountId`, `recipients`, `s
 
 Verwijder precies de opgeslagen conceptrevisie met het bericht-id en het ondoorzichtige revisietoken.
 
-**Kan gegevens verwijderen.** Verplicht: `messageId`, `draftRevision`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `messageId`, `draftRevision`.
 
 #### `update_messaging_thread`
 
@@ -569,19 +570,19 @@ Verplicht: `channel`.
 
 Toon je gekoppelde accounts met mappen en e-mailinstellingen, en wijzig er een die van jou is: kies de gesynchroniseerde e-mailmappen, stel de handtekening en de e-mailopmaak in, deel het account met de werkruimte of maak het privé, synchroniseer het opnieuw of koppel het los. Loskoppelen kan niet ongedaan worden gemaakt. Vraagt Bewerken op Inboxberichten, Verwijderen om los te koppelen.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `id`, `selectedFolderIds`, `signature`, `settings`, `shared`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `selectedFolderIds`, `signature`, `settings`, `shared`.
 
 #### `schedule_meeting`
 
 Maak, verplaats en annuleer afspraken in de gekoppelde Google- of Microsoft-agenda van de aanroeper en vind vrije tijden.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `record`, `id`, `calendarId`, `title`, `description`, `location`, `startsAt`, `durationMinutes`, `endsAt`, `timeZone`, `startDate`, `endDate`, `attendees`, `videoLink`, `sendInvites`, `scope`, `records`, `followUp`, `from`, `days`, `workingHours`, `bufferMinutes`, `comment`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `record`, `id`, `calendarId`, `title`, `description`, `location`, `startsAt`, `durationMinutes`, `endsAt`, `timeZone`, `startDate`, `endDate`, `attendees`, `videoLink`, `sendInvites`, `scope`, `records`, `followUp`, `from`, `days`, `workingHours`, `bufferMinutes`, `comment`.
 
 #### `manage_booking_links`
 
 Toon, maak, wijzig en verwijder openbare boekingspagina's waarmee iedereen een afspraak in de agenda van de aanroeper kan boeken.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Social posts [#social-posts]
@@ -611,19 +612,19 @@ Een persoons- of bedrijfsprofiel. Gebruik voor een persoon `profileType=person` 
 
 Verbindingsverzoeken: toon uitnodigingen (standaard ontvangen, of je eigen verzonden via direction), nodig uit met `get_social_profile.id` (verstuurt een echt verzoek), accepteer, of annuleer met invitationId.
 
-Verplicht: `action`, `connectedAccountId`. Optioneel: `identifier`, `message`, `invitationId`, `direction`, `cursor`, `offset`, `limit`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`, `connectedAccountId`. Optioneel: `identifier`, `message`, `invitationId`, `direction`, `cursor`, `offset`, `limit`.
 
 #### `publish_social_post`
 
 Publiceert een echte post vanaf een gekoppeld LinkedIn- of Instagram-account, optioneel met bestanden uit een bestandsveld van een record (meerdere afbeeldingen vormen een carrousel, anders één video of document, samen maximaal 25 MB) en een eerste opmerking die direct erna wordt geplaatst. `visibility=relations_only` beperkt een LinkedIn-post tot de connecties van het account. Geeft de `id` van de post terug (bruikbaar als `postId` van `get_social_posts`), `share_url`, `created_at` en `comment_id`; als de eerste opmerking mislukt, blijft de post gepubliceerd en noemt `comment_error` de reden. Met een `idempotencyKey` geeft een identieke herhaalde aanroep het eerste resultaat terug met `repeated: true`. Op LinkedIn publiceert `postAs` als een bedrijfspagina die het account beheert (de eerste opmerking wordt ook als die pagina geplaatst), en `quotedPostId` deelt die post opnieuw: lege tekst is een gewone repost, met tekst wordt het een quote-repost.
 
-Verplicht: `connectedAccountId`, `text`. Optioneel: `fileIds`, `visibility`, `firstComment`, `postAs`, `quotedPostId`, `idempotencyKey`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `connectedAccountId`, `text`. Optioneel: `fileIds`, `visibility`, `firstComment`, `postAs`, `quotedPostId`, `idempotencyKey`.
 
 #### `comment_on_social_post`
 
 Plaatst een echte opmerking op een LinkedIn- of Instagram-post vanaf een gekoppeld account, of met `replyToCommentId` een antwoord op een opmerking bij die post. Op LinkedIn plaatst `commentAs` de opmerking namens een bedrijfspagina die het account beheert. Geeft de `id` van de opmerking terug. Met een `idempotencyKey` geeft een identieke herhaalde aanroep het eerste resultaat terug met `repeated: true`.
 
-Verplicht: `connectedAccountId`, `postId`, `text`. Optioneel: `replyToCommentId`, `commentAs`, `idempotencyKey`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `connectedAccountId`, `postId`, `text`. Optioneel: `replyToCommentId`, `commentAs`, `idempotencyKey`.
 
 #### `linkedin_search_sales_leads`
 
@@ -726,7 +727,7 @@ Een lopend resultaat geeft een bewerkings-id terug. Lees de voortgang tot die kl
 
 Bekijk of pas een getypeerde configuratiebundel toe met typen, velden, relaties, berekeningen en toegangsvoorinstellingen. Houd tussen voorbeeld en toepassen dezelfde expectedRevision, idempotencyKey en operations aan. Tijdelijke $client-verwijzingen koppelen nieuwe definities atomair. Berekeningen gebruiken een begrensd knooppuntprogramma, nooit uitvoerbare code. Schemabeheer staat los van recordtoegang; roltoekenningen en gepubliceerde samenvattingen vragen om hun eigen bevoegdheid. Gebruik delete om een lijst, veld of relatie naar de Prullenbak te verplaatsen; herstel of verwijder definitief met manage_trash. Bij het verwijderen van een veld noemen preview.deletion.cleaned en deletionCleaned van het toepassingsresultaat de weergaven, lay-outs en widgets die automatisch zijn aangepast; references toont nieuw opgeloste ID's, geen gebruikers ervan. Bij de status pending geeft een bewerking retryAfterMs als minimale wachttijd voordat je opnieuw pollt.
 
-**Kan gegevens verwijderen.** Verplicht: `action`, `change`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`, `change`.
 {/* /mcp-catalog */}
 
 ### Widgets [#widgets]
@@ -740,7 +741,7 @@ De bron bepaalt de aggregatiegranulariteit. Dealrapportage telt elke passende de
 
 Toon of lees widgets; maak, wijzig of verwijder configuraties van grafiek-, activiteiten-, agenda- en kaartwidgets. Grafieken gebruiken measure en displayOptions; tijdlijnen gebruiken activityQuery en showFilters; agendawidgets gebruiken calendarQuery (aankomende records met een sectie voor achterstallige items, of een maandraster als heatmap met dagelijkse aantallen of sommen) en kaartwidgets gebruiken mapQuery (records geplaatst op de locatie die in een adresveld is opgeslagen, gekleurd en geschaald op velden), beide met showFilters. Alle vragen bij schrijfacties expectedRevision en idempotencyKey, en bij updates ook expectedVersion. Een meegegeven measure, activityQuery, calendarQuery, mapQuery of displayOptions vervangt die volledige waarde. Tijdlijnbereiken en getypeerde filters gebruiken stabiele record- en typeverwijzingen, met insluit-, uitsluit-, account- en gespreksfilters. get leest een agendawidget voor een ander venster van maximaal 42 dagen. Gedeelde sjablonen handhaven de gegevenstoegang van elke lezer. Schrijfacties accepteren een optionele lay-out `{x, y, w, h}` op het raster van 12 kolommen, die in dezelfde aanroep wordt opgeslagen; zonder lay-out neemt een nieuwe widget de eerste vrije plek in en blijft een bijgewerkte staan, en overlappende posities worden geweigerd. list geeft de huidige lay-out van elke widget terug. viewId plaatst een widget op een dashboardweergave (een opgeslagen weergave van manage_data_views met surface dashboard); zonder viewId komt een nieuwe widget op de huidige dashboardweergave van de aanroeper. Verwijderen verplaatst de widgetconfiguratie naar de Prullenbak, nooit de bronrecords.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `kind`, `id`, `ids`, `name`, `expectedRevision`, `expectedVersion`, `idempotencyKey`, `measure`, `displayOptions`, `isTemplate`, `activityQuery`, `calendarQuery`, `mapQuery`, `showFilters`, `layout`, `window`, `viewId`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `kind`, `id`, `ids`, `name`, `expectedRevision`, `expectedVersion`, `idempotencyKey`, `measure`, `displayOptions`, `isTemplate`, `activityQuery`, `calendarQuery`, `mapQuery`, `showFilters`, `layout`, `window`, `viewId`.
 {/* /mcp-catalog */}
 
 ### Routines [#routines]
@@ -750,13 +751,13 @@ Toon of lees widgets; maak, wijzig of verwijder configuraties van grafiek-, acti
 
 Eén tool met een `action`-schakelaar: list, runs, create, update, pause, run_now, delete. Een routine is opgeslagen instructie die de assistent volgens een cron-schema of bij een CRM-gebeurtenis uitvoert. Als je `enabled` bij create weglaat, wordt een concept opgeslagen dat niet draait; geef `enabled: true` mee om de routine aan te zetten; de gehoste assistent moet `enabled` expliciet vermelden en maakt een concept, tenzij de gebruiker om activering vroeg. Een wijziging van `triggerKind` moet samengaan met het schema of de gebeurtenissen van die soort. pause schakelt de routine uit en zet de wachtende runs op skipped, wat opnieuw inschakelen niet ongedaan maakt; alleen een actieve systeembeheerder mag een routine pauzeren of verwijderen. run_now geldt alleen voor geplande routines en alleen voor een ingeschakelde routine van de aanroeper. Het weigert gepauzeerd AI-werk, inactieve eigenaren en opgebruikte credits voordat er iets in de wachtrij komt. Een pauze door het Customermates-platform geeft `platformPaused` terug; werkruimtebeheerders kunnen die niet opheffen. Een routine die door een werkruimtebeheerder is gepauzeerd gebruikt `adminPaused`; handmatige testruns gebruiken nog steeds `triggerKind: schedule`. Runs worden met `cursor` gepagineerd en bevatten status, samenvatting, trigger en het `error`-blok met de reden. delete verplaatst de routine naar de Prullenbak, waar hij stopt met draaien tot manage_trash hem herstelt. list geeft standaard compacte samenvattingen terug met naam, eigenaar, trigger en enabled. Geef includePrompts: true mee voor volledige configuraties inclusief prompts, of owner: "mine" voor routines van jou.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `id`, `cursor`, `page`, `pageSize`, `searchTerm`, `owner`, `includePrompts`, `name`, `prompt`, `enabled`, `triggerKind`, `cronExpression`, `timezone`, `triggerEvents`, `recordTrigger`, `recordSources`, `expectedSchemaRevision`, `debounceSeconds`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `cursor`, `page`, `pageSize`, `searchTerm`, `owner`, `includePrompts`, `name`, `prompt`, `enabled`, `triggerKind`, `cronExpression`, `timezone`, `triggerEvents`, `recordTrigger`, `recordSources`, `expectedSchemaRevision`, `debounceSeconds`.
 
 #### `manage_rules`
 
 Eén tool met een `action`-schakelaar: list, get, runs, create, update, enable, disable, delete, preview. Een regel is een deterministische wanneer-als-dan-automatisering die zonder AI draait op elk pakket en op zelfgehoste instanties: een trigger (record aangemaakt of bijgewerkt, veld gewijzigd, datum bereikt met een verschuiving in dagen, bericht ontvangen, formulier verstuurd, inkomende webhook), optionele voorwaarden op het record dat de regel startte en geordende acties (een veld instellen, een record aanmaken zoals een actie, leden op de hoogte stellen, een webhook aanroepen). Een regel draait één keer per record en keer, als de eigenaar en met diens rechten; de eigen wijzigingen starten haar nooit opnieuw. Zonder `enabled` maakt create een LIVE regel, en het pakket beperkt het aantal actieve regels (`automationRuleLimitReached`). `trigger`, `conditions` en `effects` vervangen bij update de vorige waarde. Alleen de eigenaar mag een regel wijzigen of aanzetten; een beheerder mag haar ook uitzetten of verwijderen. delete verwijdert de regel en haar geschiedenis definitief. preview toont de records die een datumregel bij de volgende ronde zou raken. runs geeft de geschiedenis met de uitkomst van elke actie. [Automatiseringen](/docs/app-automations) legt de schermen, de meldingen en de pakketlimieten uit.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `id`, `name`, `enabled`, `trigger`, `conditions`, `effects`, `typeId`, `owner`, `page`, `pageSize`, `cursor`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `name`, `enabled`, `trigger`, `conditions`, `effects`, `typeId`, `owner`, `page`, `pageSize`, `cursor`.
 {/* /mcp-catalog */}
 
 ### Webhooks [#webhooks]
@@ -766,13 +767,13 @@ Eén tool met een `action`-schakelaar: list, get, runs, create, update, enable, 
 
 Eén tool met een `action`-schakelaar: list, get, create, update, delete, plus het bezorglog (action list_deliveries, beperkt tot de huidige URL van één webhook als je zijn `id` meegeeft) en opnieuw bezorgen (action resend_delivery). Lezen vraagt Leestoegang Alle op API en webhooks; create en resend_delivery vragen Aanmaken, update vraagt Bewerken en delete vraagt Verwijderen op API en webhooks.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `recordTrigger`, `recordSources`, `recordOwnerUserId`, `expectedSchemaRevision`, `id`, `url`, `description`, `events`, `secret`, `headers`, `bodyTemplate`, `enabled`, `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `recordTrigger`, `recordSources`, `recordOwnerUserId`, `expectedSchemaRevision`, `id`, `url`, `description`, `events`, `secret`, `headers`, `bodyTemplate`, `enabled`, `searchTerm`, `filters`, `sortDescriptor`, `page`, `pageSize`.
 
 #### `manage_incoming_webhooks`
 
 Eén tool met een `action`-schakelaar: list, get, fields, create, update, delete, test, deliveries. Een inkomende webhook geeft een lijst een geheime URL die records aanmaakt of bijwerkt uit verstuurde JSON: `mapping` wijst JSON-paden aan velden toe, en de modus upsert werkt het record bij waarvan het koppelveld gelijk is aan de waarde. Er gelden een optionele HMAC-SHA256-handtekeningcontrole, een body-limiet van 256 KB en limieten op de snelheid. `test` toont wat een body zou schrijven zonder te schrijven, `deliveries` is het logboek met de uitkomst van elk verzoek en update met `rotateUrl` vervangt de URL. Lezen vraagt Leestoegang Alle op API en webhooks; create vraagt Aanmaken, update Bewerken en delete Verwijderen op API en webhooks, en de cloud vraagt een abonnement met webhooks.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `id`, `typeId`, `name`, `mapping`, `enabled`, `signatureHeader`, `signingSecret`, `samplePayload`, `rotateUrl`, `payload`, `limit`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `typeId`, `name`, `mapping`, `enabled`, `signatureHeader`, `signingSecret`, `samplePayload`, `rotateUrl`, `payload`, `limit`.
 {/* /mcp-catalog */}
 
 ### Beheer en team [#admin-and-team]
@@ -788,13 +789,13 @@ Optioneel: `firstName`, `lastName`, `avatarUrl`, `theme`, `displayLanguage`, `fo
 
 Nodig leden per e-mail uit (action invite, tot 20, verstuurt echte uitnodigingsmails), geef de uitnodigingslink terug (invite_link), wijzig de rol en status van een lid (update_member) of verwijder een lid uit de werkruimte (remove_member). Identificeer het lid bij update_member en remove_member met userId of e-mailadres; geef je beide op, dan moeten ze overeenkomen. remove_member beëindigt de toegang van het lid, trekt de API-sleutels van het lid voor deze werkruimte in, laat de MCP-koppelingen van het lid er niet meer werken, koppelt de kanalen los die het lid hier heeft gekoppeld en wijst een openstaand verzoek af; het stuurt het verwijderde lid een echte e-mail (geen bij een afgewezen verzoek), en de records van het lid blijven bestaan. invite en invite_link vragen Aanmaken op Gebruikers & rollen; update_member en remove_member vragen Bewerken, net als REST.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `emails`, `userId`, `email`, `roleId`, `status`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `emails`, `userId`, `email`, `roleId`, `status`.
 
 #### `manage_roles`
 
 Lees, maak of bewerk rollen met systeemrechten en toegang tot elk geconfigureerd recordtype. Systeemrechten (resource plus acties) en recordtoekenningen (typeId plus acties) delen de acties create, update, delete, readAll en readOwn; elke opgegeven vermelding vervangt zijn acties, weggelaten vermeldingen behouden de hunne en een lege lijst verwijdert de toegang. Lees eerst de editorcontext, behoud niet-gerelateerde toekenningen en geef bij opslaan of verwijderen een revisie en een retry-sleutel mee. Verwijderen is geblokkeerd voor toegewezen rollen en voor rollen die door toegangsvoorinstellingen worden gebruikt.
 
-**Kan gegevens verwijderen.** Verplicht: `action`. Optioneel: `roleId`, `typeIds`, `role`, `deletion`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `roleId`, `typeIds`, `role`, `deletion`.
 {/* /mcp-catalog */}
 
 Geen enkele tool wijzigt het abonnement of de plekken, leest facturen of betaalgegevens, of maakt API-sleutels aan of verwijdert ze; de alleen-lezen `plan`-gegevens ([plangegevens](#plan-facts)) beschrijven alleen het huidige plan en verwijzen naar de factureringspagina. Rollen beheer je met `manage_roles` of onder [Rollen](app:settings/roles). Gefactureerde plekken volgen het aantal leden met de status **Actief**, dus een statuswijziging of verwijdering met `manage_team` wijzigt het aantal plekken precies zoals in de app ([hoe plekken worden geteld](/docs/app-company#how-are-seats-counted-and-billed)). Beheer het abonnement onder [Facturering](app:settings/billing) (alleen cloud) en sleutels onder [API-sleutels & connectoren](app:settings/api-keys).
@@ -806,7 +807,7 @@ Geen enkele tool wijzigt het abonnement of de plekken, leest facturen of betaalg
 
 Stuur een supportverzoek naar het Customermates-team (onderwerp plus beschrijving). Het team antwoordt per e-mail. Geeft alleen terug dat het verzoek voor bezorging is geaccepteerd.
 
-Verplicht: `subject`, `body`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `subject`, `body`.
 {/* /mcp-catalog */}
 
 ### Beperken met ?toolsets= [#narrowing-with-toolsets]

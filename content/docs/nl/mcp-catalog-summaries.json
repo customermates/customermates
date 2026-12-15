@@ -1,5 +1,5 @@
 {
-  "$destructiveLabel": "Kan gegevens verwijderen",
+  "$destructiveLabel": "Onomkeerbaar of verwijdert gegevens",
   "$noArgumentsLabel": "Geen argumenten",
   "$optionalLabel": "Optioneel",
   "$readOnlyLabel": "Alleen lezen",
