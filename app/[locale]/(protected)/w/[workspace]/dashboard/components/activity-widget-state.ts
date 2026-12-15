@@ -1,7 +1,7 @@
 import type { ConnectedAccountDto } from "@/ee/messaging/messaging.schema";
-import type { ActivityKind } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityKind } from "@/features/activities/activity-kinds";
 
-import { isChangeActivityKind } from "@/ee/messaging/activities/activities.schema";
+import { isChangeActivityKind } from "@/features/activities/activity-kinds";
 
 type ActivityWidgetState = "content" | "error" | "loading" | "noAccount" | "noActivity" | "noMatches" | "noPermission";
 

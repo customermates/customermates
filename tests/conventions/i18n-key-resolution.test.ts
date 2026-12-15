@@ -27,7 +27,7 @@ import { DomainEvent } from "@/features/event/domain-events";
 import { LEGACY_DOMAIN_EVENTS } from "@/features/event/event-label";
 import { FeedbackType } from "@/features/feedback/send-feedback.schema";
 import { RecordDeliveryEnvelopeSchema } from "@/features/records/record-delivery.schema";
-import { CONFIGURATION_ACTIVITY_EVENTS } from "@/ee/messaging/activities/activities.schema";
+import { CONFIGURATION_ACTIVITY_EVENTS } from "@/features/activities/activities.schema";
 import { FieldBehaviorSchema, RecordValueTypeSchema } from "@/features/records/record-model.schema";
 import { RECORD_MEASURE_DATE_INTERVALS, RecordMeasureSchema } from "@/features/records/record-measure.schema";
 import { WIDGET_DISPLAY_REQUIREMENTS } from "@/features/widget/widget-display-rules";

@@ -1,5 +1,5 @@
 import type { ChipColor } from "@/constants/chip-colors";
-import type { ActivityMemberDto, ActivitySubjectDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityMemberDto, ActivitySubjectDto } from "@/features/activities/activities.schema";
 import type { z } from "zod";
 import type { RecordHistoryDisplayValueSchema } from "@/features/records/record-event.schema";
 import type {

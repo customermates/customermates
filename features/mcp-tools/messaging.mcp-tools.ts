@@ -30,7 +30,7 @@ import { CONNECT_CHANNEL_KEYS } from "@/ee/messaging/connect/connect-channels";
 import {
   RecordActivitiesInputSchema,
   RecordActivityCursorSchema,
-} from "@/ee/messaging/activities/record-activities.schema";
+} from "@/features/activities/record-activities.schema";
 import type { SentMessageResult } from "@/ee/messaging/outbound/sent-message.schema";
 import { SendEmailSchema } from "@/ee/messaging/outbound/send-email.interactor";
 import { BaseSendChatMessageSchema } from "@/ee/messaging/outbound/send-chat-message.interactor";

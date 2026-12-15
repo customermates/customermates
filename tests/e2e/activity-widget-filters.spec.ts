@@ -10,7 +10,7 @@ import {
   RecordOperationResultSchema,
   type RecordMutation,
 } from "../../features/records/record-query.schema";
-import type { RecordActivityQuery } from "../../ee/messaging/activities/record-activities.schema";
+import type { RecordActivityQuery } from "../../features/activities/record-activities.schema";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { test, expect, collectPageErrors } from "./fixtures";
 import { readModel } from "./api";

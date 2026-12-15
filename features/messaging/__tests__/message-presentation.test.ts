@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
-import type { ActivityEntryDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityEntryDto } from "@/features/activities/activities.schema";
 import type { EmailSettings } from "@/ee/messaging/email-settings";
 
 import { act, createElement } from "react";

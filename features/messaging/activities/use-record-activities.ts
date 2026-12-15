@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ActivityEntryDto, ActivityKind } from "@/ee/messaging/activities/activities.schema";
-import type { RecordActivitiesInput, RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
-import { ACTIVITY_KINDS } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityEntryDto } from "@/features/activities/activities.schema";
+import type { ActivityKind } from "@/features/activities/activity-kinds";
+import type { RecordActivitiesInput, RecordActivityQuery } from "@/features/activities/record-activities.schema";
+import { ACTIVITY_KINDS } from "@/features/activities/activity-kinds";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { activityEntryKey } from "./activity-entry-key";

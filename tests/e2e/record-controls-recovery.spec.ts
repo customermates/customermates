@@ -28,7 +28,7 @@ import {
   RecordOperationResultSchema,
   type RecordMutation,
 } from "../../features/records/record-query.schema";
-import type { RecordActivityQuery } from "../../ee/messaging/activities/record-activities.schema";
+import type { RecordActivityQuery } from "../../features/activities/record-activities.schema";
 import { ALL_VIEW_KEY, SURFACE, recordSurfaceKey } from "../../core/data-view/data-view-keys";
 import { getChartRankShades } from "../../constants/chart-colors";
 import { ChartColor } from "../../features/widget/widget-display.schema";

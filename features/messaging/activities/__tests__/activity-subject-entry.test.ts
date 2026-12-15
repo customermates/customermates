@@ -1,4 +1,4 @@
-import type { ActivityEntryDto, ActivitySubjectDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityEntryDto, ActivitySubjectDto } from "@/features/activities/activities.schema";
 import type { AuditChange } from "@/features/event/audit-changes";
 
 import { createElement } from "react";

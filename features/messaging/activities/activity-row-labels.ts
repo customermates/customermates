@@ -1,4 +1,4 @@
-import type { SystemActorProcess } from "@/ee/messaging/activities/activities.schema";
+import type { SystemActorProcess } from "@/features/activities/activities.schema";
 
 const INLINE_FIELD_LIMIT = 3;
 

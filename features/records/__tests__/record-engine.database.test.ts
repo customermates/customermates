@@ -11,7 +11,7 @@ import { omit } from "lodash";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
 import type * as NextServer from "next/server";
-import type { RecordActivitiesInput } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivitiesInput } from "@/features/activities/record-activities.schema";
 import type { ConfigurationChange } from "../configuration.schema";
 import type { RecordEventSubscriptionDefinition } from "../record-event-subscription.schema";
 import type { CalculationExpression, RecordRef, RecordScalar } from "../record-model.schema";
@@ -129,9 +129,14 @@ const { PrismaEventLogRepo } = await import("@/features/event/prisma-event-log.r
 const { runInCausation } = await import("@/core/decorators/causation-context");
 const { RecordIdentityReader, IDENTITY_MATCH_DISPLAY_LIMIT } = await import("../record-identity-reader");
 const { ResolveRecordIdentitiesInteractor } = await import("../resolve-record-identities.interactor");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
-const { GetRecordActivitiesInteractor } = await import("@/ee/messaging/activities/get-record-activities.interactor");
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { PrismaRecordActivitiesRepo } = await import("@/features/activities/prisma-record-activities.repository");
+const { GetRecordActivitiesInteractor } = await import("@/features/activities/get-record-activities.interactor");
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
+const { PrismaMessagingActivitiesRepo } = await import(
+  "@/ee/messaging/activities/prisma-messaging-activities.repository"
+);
+const { MessagingActivitySourceService } = await import("@/ee/messaging/activities/messaging-activity-source.service");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 
 const {
   getGetRecordPresentationInteractor,
@@ -180,7 +185,7 @@ const { RecordWidgetReader } = await import("@/features/widget/record-widget-rea
 
 const { UpsertRecordActivityWidgetInteractor } = await import("@/features/widget/record-activity-widget.interactor");
 const { RecordActivityWidgetReader } = await import("@/features/widget/record-activity-widget-reader");
-const { RecordActivityQuerySchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { RecordActivityQuerySchema } = await import("@/features/activities/record-activities.schema");
 const { createTestWorkspaceRegistration } = await import("@/tests/helpers/workspace-registration");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
@@ -340,12 +345,13 @@ async function fixture() {
     });
   const worker = () => createTestRecordOperationService(repo, policy, configurations, getWebhookPauseNotifier());
   const activities = new GetRecordActivitiesInteractor(
-    new PrismaRecordActivitiesRepo(new PermissionService()),
+    new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex),
     repo,
     policy,
-    new RecordIdentityReader(repo, policy),
     new RecordHistoryReader(repo),
-    { require: () => Promise.resolve(null) },
+    new MessagingActivitySourceService(new PrismaMessagingActivitiesRepo(), new RecordIdentityReader(repo, policy), {
+      require: () => Promise.resolve(null),
+    }),
     { find: () => Promise.resolve(null) },
   );
   const activityWidgets = new PrismaWidgetRepo();

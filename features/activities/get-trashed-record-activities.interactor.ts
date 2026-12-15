@@ -1,6 +1,7 @@
 import type { Validated } from "@/core/validation/validation.utils";
 import type { GetRecordActivitiesInteractor } from "./get-record-activities.interactor";
-import type { RecordActivitiesInput, RecordActivitiesResult } from "./record-activities.schema";
+import type { RecordActivitiesInput } from "./record-activities.schema";
+import type { RecordActivitiesResult } from "./activities.schema";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";

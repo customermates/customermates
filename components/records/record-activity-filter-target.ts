@@ -1,8 +1,8 @@
 import type { Filter, FilterableField } from "@/core/base/base-get.schema";
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
 import type { FilterTarget } from "@/components/data-view/filter-palette/filter-target";
-import type { RecordActivityFilter, RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
-import { RecordActivityFilterSchema } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivityFilter, RecordActivityQuery } from "@/features/activities/record-activities.schema";
+import { RecordActivityFilterSchema } from "@/features/activities/record-activities.schema";
 import { FilterOperatorKey as Op } from "@/core/base/base-query-builder";
 
 type Choice = { id: string; label: string };

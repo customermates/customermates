@@ -31,9 +31,14 @@ const { RecordAccessPolicy } = await import("@/features/records/record-access");
 const { RecordIdentityReader } = await import("@/features/records/record-identity-reader");
 const { RecordHistoryReader } = await import("@/features/records/record-history-reader");
 const { createCrmPreset } = await import("@/features/records/crm-preset");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
-const { GetRecordActivitiesInteractor } = await import("@/ee/messaging/activities/get-record-activities.interactor");
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { PrismaRecordActivitiesRepo } = await import("@/features/activities/prisma-record-activities.repository");
+const { GetRecordActivitiesInteractor } = await import("@/features/activities/get-record-activities.interactor");
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
+const { PrismaMessagingActivitiesRepo } = await import(
+  "@/ee/messaging/activities/prisma-messaging-activities.repository"
+);
+const { MessagingActivitySourceService } = await import("@/ee/messaging/activities/messaging-activity-source.service");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companies: string[] = [];
@@ -117,12 +122,13 @@ describeDatabase("workspace activity subjects", () => {
       repo,
     );
     const activities = new GetRecordActivitiesInteractor(
-      new PrismaRecordActivitiesRepo(new PermissionService()),
+      new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex),
       repo,
       policy,
-      new RecordIdentityReader(repo, policy),
       new RecordHistoryReader(repo),
-      { require: () => Promise.resolve(null) },
+      new MessagingActivitySourceService(new PrismaMessagingActivitiesRepo(), new RecordIdentityReader(repo, policy), {
+        require: () => Promise.resolve(null),
+      }),
       { find: () => Promise.resolve(null) },
     );
 

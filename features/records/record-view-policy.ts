@@ -6,7 +6,7 @@ import type { RecordAccessPolicy } from "./record-access";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordSurfaceKeySchema } from "@/core/data-view/data-view-identity.schema";
 import { isActivitySurface } from "@/core/data-view/data-view-keys";
-import { activityViewStateValid, activityViewFilters } from "@/ee/messaging/activities/record-activity-view";
+import { activityViewStateValid, activityViewFilters } from "@/features/activities/record-activity-view";
 import { liveRecordFilters, recordViewStateIsValid } from "./record-view-state";
 import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 import { recordColumns } from "./record-columns";

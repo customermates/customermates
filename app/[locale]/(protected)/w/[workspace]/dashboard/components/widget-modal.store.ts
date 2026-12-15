@@ -1,6 +1,6 @@
 import type { RootStore } from "@/core/stores/root.store";
-import { ACTIVITY_KINDS } from "@/ee/messaging/activities/activities.schema";
-import { recordActivityFilterCount } from "@/ee/messaging/activities/record-activity-sources";
+import { ACTIVITY_KINDS } from "@/features/activities/activity-kinds";
+import { recordActivityFilterCount } from "@/features/activities/record-activity-sources";
 import type { DiscoveredRecordTypes } from "@/features/records/discover-record-types.interactor";
 import { RecordActivityWidgetInputSchema } from "@/features/widget/record-activity-widget.schema";
 import {

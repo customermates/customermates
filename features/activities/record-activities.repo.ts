@@ -1,12 +1,11 @@
-import type { SystemActorProcess } from "./activities.schema";
+import type { ActivityMemberDto, SystemActorProcess } from "./activities.schema";
 import type { RecordModel, RecordRef } from "@/features/records/record-model.schema";
 import type { RecordAccessMap } from "@/features/records/record-query.schema";
 import type { EventLog } from "@/generated/prisma";
 import type { RecordRevisionChange } from "@/features/records/record-revision.schema";
-import type { MessagingMessage } from "../messaging.schema";
 import type { EventVia } from "@/core/types/event-via";
 import type { RecordActivitiesInput } from "./record-activities.schema";
-import type { ActivityKind, ActivityMemberDto, ActivityThreadRef, ActivityCalendarEvent } from "./activities.schema";
+import type { ActivityKind } from "./activity-kinds";
 import type { RecordActivityIndexRow } from "./record-activity-query";
 
 export type RecordActivityActor = {
@@ -17,7 +16,6 @@ export type RecordActivityActor = {
   system?: SystemActorProcess;
   via?: EventVia;
 };
-type RecordActivityMessage = { message: MessagingMessage; thread: ActivityThreadRef; senderIsMine: boolean };
 export interface RecordActivitiesRepo {
   index(
     input: RecordActivitiesInput,
@@ -39,19 +37,6 @@ export interface RecordActivitiesRepo {
   }>;
   hasHistoryCompanyWide(ref: RecordRef): Promise<boolean>;
   membersCompanyWide(ids: string[]): Promise<ActivityMemberDto[]>;
-  messagesCompanyWide(ids: string[]): Promise<RecordActivityMessage[]>;
-  activitiesCompanyWide(ids: string[]): Promise<
-    Array<{
-      id: string;
-      at: Date;
-      payload: Record<string, unknown>;
-      provider: MessagingMessage["provider"];
-      identifier: string | null;
-    }>
-  >;
-  calendarEventsCompanyWide(
-    ids: string[],
-  ): Promise<Array<{ id: string; at: Date; event: ActivityCalendarEvent; attendeeEmails: string[] }>>;
   relatedRecords(
     index: RecordActivityIndexRow[],
     input: RecordActivitiesInput,

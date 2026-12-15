@@ -1,10 +1,13 @@
 import { Resource } from "@/generated/prisma";
-import { GetRecordActivityPresentationInteractor } from "@/ee/messaging/activities/get-record-activity-presentation.interactor";
+import { GetRecordActivityPresentationInteractor } from "@/features/activities/get-record-activity-presentation.interactor";
 import { SURFACE } from "@/core/data-view/data-view-keys";
-import { GetRecordActivitiesInteractor } from "@/ee/messaging/activities/get-record-activities.interactor";
-import { GetTrashedRecordActivitiesInteractor } from "@/ee/messaging/activities/get-trashed-record-activities.interactor";
+import { GetRecordActivitiesInteractor } from "@/features/activities/get-record-activities.interactor";
+import { GetTrashedRecordActivitiesInteractor } from "@/features/activities/get-trashed-record-activities.interactor";
 import { TrashedRecordAccess } from "@/features/trash/trashed-record-access";
-import { PrismaRecordActivitiesRepo } from "@/ee/messaging/activities/prisma-record-activities.repository";
+import { PrismaRecordActivitiesRepo } from "@/features/activities/prisma-record-activities.repository";
+import { PrismaMessagingActivitiesRepo } from "@/ee/messaging/activities/prisma-messaging-activities.repository";
+import { MessagingActivitySourceService } from "@/ee/messaging/activities/messaging-activity-source.service";
+import { messagingActivityIndex } from "@/ee/messaging/activities/messaging-activity-index";
 import { SearchChannelCandidatesInteractor } from "@/ee/messaging/inbox/search-channel-candidates.interactor";
 import { RoutineAdmission } from "@/ee/routines/routine-admission";
 import { ManageDataViewsInteractor } from "@/features/data-view/manage-data-views.interactor";
@@ -640,7 +643,11 @@ const getRecordRepoOwners = (): RecordRepoOwners => ({
 export const createPrismaRecordRepo = (companyId?: string, background?: Pick<BackgroundTaskService, "dispatch">) =>
   new PrismaRecordRepo(getRecordRepoOwners, companyId, background);
 export const getRecordRepo = () => createPrismaRecordRepo(undefined, getBackgroundTaskService());
-export const getRecordActivitiesRepo = () => new PrismaRecordActivitiesRepo(getPermissionService());
+export const getRecordActivitiesRepo = () =>
+  new PrismaRecordActivitiesRepo(getPermissionService(), messagingActivityIndex);
+export const getMessagingActivitiesRepo = () => new PrismaMessagingActivitiesRepo();
+export const getMessagingActivitySource = () =>
+  new MessagingActivitySourceService(getMessagingActivitiesRepo(), getRecordIdentityReader(), getEntitlementService());
 export const getRecordHistoryReader = () => new RecordHistoryReader(getRecordRepo());
 export const getGetRecordActivityPresentationInteractor = () =>
   new GetRecordActivityPresentationInteractor(
@@ -654,9 +661,8 @@ export const getGetRecordActivitiesInteractor = () =>
     getRecordActivitiesRepo(),
     getRecordRepo(),
     getRecordAccessPolicy(),
-    getRecordIdentityReader(),
     getRecordHistoryReader(),
-    getEntitlementService(),
+    getMessagingActivitySource(),
     getTrashedRecordAccess(),
   );
 export const getTrashedRecordAccess = () =>

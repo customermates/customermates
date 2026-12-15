@@ -1,42 +1,22 @@
 import { z } from "zod";
 
-import { MessagingProvider, MessagingThreadType } from "@/generated/prisma";
-import { CalendarEventSchema } from "@/ee/calendar/calendar.schema";
+import { MessagingProvider } from "@/generated/prisma";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { TIMELINE_KIND_FILTER_VALUES } from "@/core/types/filter-field-value-kind";
 
-import { MessagingMessageDtoSchema } from "../inbox/inbox.schema";
-import { MessagingProviderSchema } from "../messaging.schema";
+import {
+  AccountActivityEntrySchema,
+  CalendarEventActivityEntrySchema,
+  MessageActivityEntrySchema,
+} from "@/ee/messaging/activities/messaging-activity.schema";
 import { AuditChangeSchema } from "@/features/event/audit-changes";
-import { ACTIVITY_RELATED_RECORD_LIMIT } from "./activity-record-refs";
-import { RecordRefSchema } from "@/features/records/record-model.schema";
+import { ActivityRecordContextSchema } from "./activity-record-refs";
+import { ACTIVITY_KINDS } from "./activity-kinds";
+import { RecordActivityCursorSchema } from "./record-activities.schema";
 import { RecordHistoryChangesSchema } from "@/features/records/record-event.schema";
 import { CHIP_COLORS } from "@/constants/chip-colors";
 import { EventViaSchema } from "@/core/types/event-via";
-
-const CalendarEventDtoSchema = CalendarEventSchema.pick({
-  id: true,
-  title: true,
-  description: true,
-  location: true,
-  conferenceUrl: true,
-  allDay: true,
-  status: true,
-  startsAt: true,
-  endsAt: true,
-}).extend({
-  provider: MessagingProviderSchema,
-  organizer: z.object({ email: z.string(), displayName: z.string().nullable() }).nullable(),
-  attendees: z.array(
-    z.object({
-      email: z.string(),
-      displayName: z.string().nullable(),
-      responseStatus: z.string().nullable(),
-    }),
-  ),
-});
-export type ActivityCalendarEvent = z.infer<typeof CalendarEventDtoSchema>;
 
 export const SYSTEM_ACTOR_PROCESSES = ["messaging", "trash", "other"] as const;
 export type SystemActorProcess = (typeof SYSTEM_ACTOR_PROCESSES)[number];
@@ -85,30 +65,6 @@ const ActivityListAppearanceSchema = z.object({
   color: z.enum(CHIP_COLORS).nullable(),
 });
 
-const ActivityThreadRefSchema = z.object({
-  id: z.uuid(),
-  type: z.enum(MessagingThreadType),
-  label: z.string(),
-});
-
-export type ActivityThreadRef = z.infer<typeof ActivityThreadRefSchema>;
-
-const ActivityRecordRefSchema = z.object({
-  ref: RecordRefSchema,
-  label: z.string(),
-  avatarUrl: z.string().nullable(),
-  icon: z.string(),
-});
-export type ActivityRecordRefDto = z.infer<typeof ActivityRecordRefSchema>;
-
-const ActivityRecordContextSchema = z.object({
-  primary: ActivityRecordRefSchema.nullable(),
-  related: z.array(ActivityRecordRefSchema).max(ACTIVITY_RELATED_RECORD_LIMIT),
-  relatedOverflow: z.number().int().min(0),
-});
-
-export type ActivityRecordContextDto = z.infer<typeof ActivityRecordContextSchema>;
-
 export const CONFIGURATION_ACTIVITY_EVENTS = [
   "record_model.initialized",
   "record_model.updated",
@@ -146,40 +102,22 @@ export const ActivityEntryDtoSchema = z.union([
     changes: z.array(AuditChangeSchema),
     records: ActivityRecordContextSchema,
   }),
-  z.object({
-    kind: z.literal("message"),
-    id: z.string(),
-    at: z.date(),
-    message: MessagingMessageDtoSchema,
-    thread: ActivityThreadRefSchema,
-    senderIsMine: z.boolean(),
-    records: ActivityRecordContextSchema,
-  }),
-  z.object({
-    kind: z.literal("activity"),
-    id: z.string(),
-    at: z.date(),
-    payload: z.record(z.string(), z.unknown()),
-    records: ActivityRecordContextSchema,
-  }),
-  z.object({
-    kind: z.literal("calendar_event"),
-    id: z.string(),
-    at: z.date(),
-    event: CalendarEventDtoSchema,
-    records: ActivityRecordContextSchema,
-  }),
+  MessageActivityEntrySchema,
+  AccountActivityEntrySchema,
+  CalendarEventActivityEntrySchema,
 ]);
 
 export type ActivityEntryDto = z.infer<typeof ActivityEntryDtoSchema>;
-export type ActivityKind = ActivityEntryDto["kind"];
 
-export const CHANGE_ACTIVITY_KINDS = ["record", "audit", "configuration"] as const;
-export const ACTIVITY_KINDS = [...CHANGE_ACTIVITY_KINDS, "message", "activity", "calendar_event"] as const;
+export const RecordActivitiesResultSchema = z
+  .object({
+    items: z.array(ActivityEntryDtoSchema),
+    nextCursor: RecordActivityCursorSchema.nullable(),
+    availableSources: z.array(z.enum(ACTIVITY_KINDS)),
+  })
+  .strict();
 
-export function isChangeActivityKind(kind: ActivityKind): kind is (typeof CHANGE_ACTIVITY_KINDS)[number] {
-  return CHANGE_ACTIVITY_KINDS.some((change) => change === kind);
-}
+export type RecordActivitiesResult = z.infer<typeof RecordActivitiesResultSchema>;
 
 const ActivityInOperatorSchema = z.literal(FilterOperatorKey.in).meta({ title: "in" });
 const ActivityNotInOperatorSchema = z.literal(FilterOperatorKey.notIn).meta({ title: "notIn" });

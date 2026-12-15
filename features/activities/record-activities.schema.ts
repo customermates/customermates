@@ -1,7 +1,9 @@
 import { z } from "zod";
+import { MessagingProvider } from "@/generated/prisma";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
-import { ActivityEntryDtoSchema, ACTIVITY_KINDS } from "./activities.schema";
-import { MessagingProviderSchema } from "../messaging.schema";
+import { ACTIVITY_KINDS } from "./activity-kinds";
+
+const MessagingProviderSchema = z.enum(MessagingProvider);
 
 export const RecordActivityCursorSchema = z
   .object({
@@ -79,13 +81,4 @@ export const RecordActivitiesInputSchema = z
 export const RecordActivityQuerySchema = RecordActivitiesInputSchema.omit({ cursor: true, limit: true });
 export type RecordActivityQuery = z.infer<typeof RecordActivityQuerySchema>;
 
-export const RecordActivitiesResultSchema = z
-  .object({
-    items: z.array(ActivityEntryDtoSchema),
-    nextCursor: RecordActivityCursorSchema.nullable(),
-    availableSources: z.array(z.enum(ACTIVITY_KINDS)),
-  })
-  .strict();
-
 export type RecordActivitiesInput = z.infer<typeof RecordActivitiesInputSchema>;
-export type RecordActivitiesResult = z.infer<typeof RecordActivitiesResultSchema>;

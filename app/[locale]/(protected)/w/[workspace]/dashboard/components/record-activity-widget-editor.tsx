@@ -4,9 +4,9 @@ import { useCallback, type ReactNode } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import type { RecordRef } from "@/features/records/record-model.schema";
-import type { RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivityQuery } from "@/features/activities/record-activities.schema";
 import type { WidgetModalStore } from "./widget-modal.store";
-import { RecordActivityQuerySchema } from "@/ee/messaging/activities/record-activities.schema";
+import { RecordActivityQuerySchema } from "@/features/activities/record-activities.schema";
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { FormAutocompleteItem } from "@/components/forms/form-autocomplete-item";
 import { recordDisplayName } from "@/features/records/record-display-name";
@@ -21,7 +21,7 @@ import {
   initialWidgetEditorSegment,
   opensWidgetFilters,
 } from "./widget-editor-layout";
-import { recordActivityFilterCount } from "@/ee/messaging/activities/record-activity-sources";
+import { recordActivityFilterCount } from "@/features/activities/record-activity-sources";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import { WidgetPreviewFrame } from "./widget-preview-frame";
 import { RecordActivityWidgetCard } from "./record-activity-widget-card";

@@ -6,7 +6,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import type { WidgetModalStore } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-modal.store";
 import { isRecordActivityWidgetForm } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-widget-form";
-import { ACTIVITY_KINDS, isChangeActivityKind } from "@/ee/messaging/activities/activities.schema";
+import { ACTIVITY_KINDS, isChangeActivityKind } from "@/features/activities/activity-kinds";
 import { MessagingProviderSchema } from "@/ee/messaging/messaging.schema";
 import { FilterTargetPopover } from "@/components/data-view/filter-palette/filter-target-popover";
 import { FilterPaletteInline } from "@/components/data-view/filter-palette/filter-palette-inline";

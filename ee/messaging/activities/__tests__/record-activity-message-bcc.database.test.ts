@@ -1,4 +1,3 @@
-import { PermissionService } from "@/core/base/permission.service";
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -20,7 +19,9 @@ vi.mock("@/env", () => ({
 const { prisma } = await import("@/prisma/db");
 const { runWithTenant, runWithoutTenant } = await import("@/core/decorators/tenant-context");
 const { getTransactionClient } = await import("@/core/decorators/transaction-context");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
+const { PrismaMessagingActivitiesRepo } = await import(
+  "@/ee/messaging/activities/prisma-messaging-activities.repository"
+);
 
 const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
@@ -78,9 +79,7 @@ async function createOutboundMessage(accountShared: boolean) {
 }
 
 async function readMessage(user: TenantUser, id: string) {
-  const [row] = await runWithTenant(user, () =>
-    new PrismaRecordActivitiesRepo(new PermissionService()).messagesCompanyWide([id]),
-  );
+  const [row] = await runWithTenant(user, () => new PrismaMessagingActivitiesRepo().messagesCompanyWide([id]));
   return row.message as unknown as { recipients: { bcc: unknown[] }; folderIds: string[] };
 }
 

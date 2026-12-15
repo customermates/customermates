@@ -1,4 +1,4 @@
-import { ACTIVITY_KINDS, isChangeActivityKind } from "./activities.schema";
+import { ACTIVITY_KINDS, isChangeActivityKind } from "./activity-kinds";
 import type { RecordActivityQuery } from "./record-activities.schema";
 
 export function recordActivityFilterCount(query: RecordActivityQuery) {

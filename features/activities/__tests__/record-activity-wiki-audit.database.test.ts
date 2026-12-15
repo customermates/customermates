@@ -28,8 +28,9 @@ const { createTestRecordRepo } = await import("@/tests/helpers/record-repository
 const { PrismaUserRepo } = await import("@/features/user/prisma-user.repository");
 const { RecordAccessPolicy } = await import("@/features/records/record-access");
 const { createCrmPreset } = await import("@/features/records/crm-preset");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { PrismaRecordActivitiesRepo } = await import("@/features/activities/prisma-record-activities.repository");
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companies: string[] = [];
@@ -111,7 +112,7 @@ describeDatabase("Knowledge Base audit entries in workspace activity", () => {
             repo,
           ).load();
           const model = await repo.getModel();
-          const activities = new PrismaRecordActivitiesRepo(new PermissionService());
+          const activities = new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex);
           const index = await activities.index(input, model, policy.access(model.types.map((type) => type.id)), [
             "audit",
           ]);

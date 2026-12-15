@@ -1,17 +1,13 @@
 import type { RecordActivitiesRepo } from "./record-activities.repo";
-import type { RecordActivitiesInput, RecordActivitiesResult } from "./record-activities.schema";
+import type { RecordActivitiesInput } from "./record-activities.schema";
 import type { RecordRepo } from "@/features/records/record.repo";
 import type { RecordAccessPolicy } from "@/features/records/record-access";
-import type { RecordIdentityReader } from "@/features/records/record-identity-reader";
 import type { RecordHistoryChanges, RecordHistoryReader } from "@/features/records/record-history-reader";
-import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 import type { Validated } from "@/core/validation/validation.utils";
-import type {
-  ActivityEntryDto,
-  ActivityKind,
-  ActivityRecordRefDto,
-  ActivityRecordContextDto,
-} from "./activities.schema";
+import type { ActivityEntryDto, RecordActivitiesResult } from "./activities.schema";
+import type { ActivityKind } from "./activity-kinds";
+import type { ActivityRecordRefDto, ActivityRecordContextDto } from "./activity-record-refs";
+import type { MessagingActivitySource } from "./messaging-activity-source";
 import type { RecordRef } from "@/features/records/record-model.schema";
 import type { TrashedRecordAccess } from "@/features/trash/trashed-record-access";
 
@@ -22,16 +18,15 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { failAuthorization, failNotFound, unwoundFailure } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { RecordActivitiesInputSchema, RecordActivitiesResultSchema } from "./record-activities.schema";
+import { RecordActivitiesInputSchema } from "./record-activities.schema";
+import { RecordActivitiesResultSchema } from "./activities.schema";
 import { RecordEventPayloadSchema } from "@/features/records/record-event.schema";
 import { recordReferenceKey } from "@/features/records/record-reference-key";
-import { hydrateMessageRecordIdentities } from "../record-message-identities";
-import { toMessagingMessageDto } from "../inbox/inbox.schema";
 import { ACTIVITY_RELATED_RECORD_LIMIT } from "./activity-record-refs";
 import { activitySubject, isSystemActivityAuditEvent, systemActivityChanges } from "./system-audit-events";
 import { configurationActivity } from "./configuration-activity";
 import { linkChanges } from "./link-changes";
-import { CHANGE_ACTIVITY_KINDS } from "./activities.schema";
+import { CHANGE_ACTIVITY_KINDS } from "./activity-kinds";
 
 const sameRef = (left: RecordRef, right: RecordRef) => left.typeId === right.typeId && left.recordId === right.recordId;
 
@@ -45,9 +40,8 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
     private activities: RecordActivitiesRepo,
     private records: RecordRepo,
     private policy: RecordAccessPolicy,
-    private identities: RecordIdentityReader,
     private history: RecordHistoryReader,
-    private entitlements: Pick<EntitlementService, "require">,
+    private messaging: MessagingActivitySource,
     private trash: Pick<TrashedRecordAccess, "find">,
   ) {
     super();
@@ -109,68 +103,22 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
             ),
           );
         }
-        if (policy.canReadSystem("inboxMessages") && !(await this.entitlements.require("messaging")))
-          availableSources.push("message", "activity", "calendar_event");
+        availableSources.push(...(await this.messaging.available(policy)));
         const access = policy.access(model.types.map((type) => type.id));
         const index = await this.activities.index(input, model, access, availableSources, trashed);
         const page = index.slice(0, input.limit);
         const ids = (kind: string) => page.filter((row) => row.kind === kind).map((row) => row.id);
-        const [events, messages, activities, calendar, eventRefs, configurations] = await Promise.all([
+        const [events, messaging, eventRefs, configurations] = await Promise.all([
           this.activities.eventsCompanyWide([...ids("record"), ...ids("audit")]),
-          this.activities.messagesCompanyWide(ids("message")),
-          this.activities.activitiesCompanyWide(ids("activity")),
-          this.activities.calendarEventsCompanyWide(ids("calendar_event")),
+          this.messaging.entries(page, model, access),
           this.activities.relatedRecords(page, input, model, access, trashed),
           this.activities.configurationsCompanyWide(ids("configuration")),
         ]);
-        await hydrateMessageRecordIdentities(
-          messages.map((entry) => entry.message),
-          this.identities,
-        );
-        const identifierMatches = await this.identities.resolve([
-          ...activities.flatMap((activity) =>
-            activity.identifier ? [{ provider: activity.provider, value: activity.identifier }] : [],
-          ),
-          ...calendar.flatMap((event) =>
-            event.attendeeEmails.map((value) => ({
-              provider: event.event.provider,
-              value,
-            })),
-          ),
-        ]);
-        const matches = new Map(
-          identifierMatches.map((match) => [
-            JSON.stringify([match.provider, match.value]),
-            match.records.map((record) => record.ref),
-          ]),
-        );
         const references = new Map<string, RecordRef[]>();
         const add = (kind: string, id: string, refs: RecordRef[]) =>
           references.set(`${kind}:${id}`, [...(references.get(`${kind}:${id}`) ?? []), ...refs]);
         for (const event of eventRefs) add(event.kind, event.id, [event.ref]);
-        for (const { message } of messages) {
-          add(
-            "message",
-            message.id,
-            [message.sender, ...message.recipients.to, ...message.recipients.cc, ...message.recipients.bcc].flatMap(
-              (attendee) => attendee.records.map((record) => record.ref),
-            ),
-          );
-        }
-        for (const activity of activities) {
-          const ref = matches.get(JSON.stringify([activity.provider, activity.identifier]));
-          if (ref) add("activity", activity.id, ref);
-        }
-        for (const event of calendar) {
-          add(
-            "calendar_event",
-            event.id,
-            event.attendeeEmails.flatMap((email) => {
-              const ref = matches.get(JSON.stringify([event.event.provider, email]));
-              return ref ?? [];
-            }),
-          );
-        }
+        for (const entry of messaging) add(entry.kind, entry.id, entry.refs);
         const recordChanges = [];
         for (const event of events.filter((event) => event.subjectKind === "record")) {
           const parsed = RecordEventPayloadSchema.safeParse(event.payload);
@@ -293,35 +241,8 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
             records: context("record", event.id),
           });
         }
-        for (const { message, thread, senderIsMine } of messages) {
-          entries.set(`message:${message.id}`, {
-            kind: "message",
-            id: message.id,
-            at: message.sentAt,
-            message: toMessagingMessageDto(message),
-            thread,
-            senderIsMine,
-            records: context("message", message.id),
-          });
-        }
-        for (const entry of activities) {
-          entries.set(`activity:${entry.id}`, {
-            kind: "activity",
-            id: entry.id,
-            at: entry.at,
-            payload: entry.payload,
-            records: context("activity", entry.id),
-          });
-        }
-        for (const entry of calendar) {
-          entries.set(`calendar_event:${entry.id}`, {
-            kind: "calendar_event",
-            id: entry.id,
-            at: entry.at,
-            event: entry.event,
-            records: context("calendar_event", entry.id),
-          });
-        }
+        for (const entry of messaging)
+          entries.set(`${entry.kind}:${entry.id}`, entry.entry(context(entry.kind, entry.id)));
         const last = page.at(-1);
         return {
           ok: true as const,

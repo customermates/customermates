@@ -6,8 +6,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@/generated/prisma";
 import type { AppPrismaClient } from "@/prisma/db";
 import type { TenantUser } from "@/features/user/user.schema";
-import type { ActivityKind } from "@/ee/messaging/activities/activities.schema";
-import type { RecordActivityIndexRow } from "@/ee/messaging/activities/record-activity-query";
+import type { ActivityKind } from "@/features/activities/activity-kinds";
+import type { RecordActivityIndexRow } from "@/features/activities/record-activity-query";
 
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
@@ -35,9 +35,10 @@ const { PrismaUserRepo } = await import("@/features/user/prisma-user.repository"
 const { RecordAccessPolicy } = await import("@/features/records/record-access");
 const { createCrmPreset, presetId } = await import("@/features/records/crm-preset");
 const { compileRecordActivityIndex, compileRecordActivityScope } = await import(
-  "@/ee/messaging/activities/record-activity-query"
+  "@/features/activities/record-activity-query"
 );
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 
 const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
@@ -220,7 +221,15 @@ async function queryActivity(user: TenantUser) {
     threading: boolean;
   }>(compileRecordActivityScope(workspace.companyId, user.id, input, context.model, context.access));
   const index = await boundedQuery<RecordActivityIndexRow>(
-    compileRecordActivityIndex(workspace.companyId, user.id, input, context.model, context.access, context.available),
+    compileRecordActivityIndex(
+      workspace.companyId,
+      user.id,
+      input,
+      context.model,
+      context.access,
+      context.available,
+      messagingActivityIndex,
+    ),
   );
   expect(new Set(index.map((row) => `${row.kind}:${row.id}`)).size).toBe(index.length);
   expect(index.map((row) => row.id)).not.toContain(foreignMessage.id);

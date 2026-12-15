@@ -91,6 +91,7 @@ import {
 } from "@/ee/messaging/webhooks/relation/relation-created.openapi";
 import { recordWebhookOperations } from "@/features/records/record-webhooks.openapi";
 import { recordApiPaths } from "@/features/records/records.openapi";
+import { threadRecordApiPaths } from "@/ee/messaging/thread-records/thread-records.openapi";
 import { getUserDetailsOperation } from "@/features/user/get/get-user-details.openapi";
 import { getUsersOperation } from "@/features/user/get/get-users.openapi";
 import { memberApiPaths, updateUserProfileOperation } from "@/features/user/upsert/team.openapi";
@@ -148,6 +149,7 @@ export function generateOpenApiSpec() {
       },
     ],
     paths: {
+      ...threadRecordApiPaths,
       ...recordApiPaths,
       ...wikiApiPaths,
       ...memberApiPaths,

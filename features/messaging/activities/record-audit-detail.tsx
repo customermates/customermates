@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { ActivityEntryDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityEntryDto } from "@/features/activities/activities.schema";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";

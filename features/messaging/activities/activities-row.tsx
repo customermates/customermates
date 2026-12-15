@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import type { MessagingProvider } from "@/generated/prisma";
-import type { ActivityRecordContextDto, SystemActorProcess } from "@/ee/messaging/activities/activities.schema";
+import type { SystemActorProcess } from "@/features/activities/activities.schema";
+import type { ActivityRecordContextDto } from "@/features/activities/activity-record-refs";
 
 import { Bot, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";

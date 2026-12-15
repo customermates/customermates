@@ -6,7 +6,7 @@ import { RecordRevisionChangeSchema, type RecordRevisionChange } from "./record-
 import { recordAccessForActor } from "./record-access";
 import { invalidRecordQueryPart } from "./record-query-validation";
 import { RecordEventSubscriptionSchema } from "./record-event-subscription.schema";
-import { RecordActivityQuerySchema } from "@/ee/messaging/activities/record-activities.schema";
+import { RecordActivityQuerySchema } from "@/features/activities/record-activities.schema";
 import {
   compileRecordSearch,
   SIMILAR_TITLE_MIN_WORD_SIMILARITY,

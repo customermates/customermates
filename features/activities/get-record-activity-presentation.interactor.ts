@@ -1,11 +1,10 @@
 import { z } from "zod";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { GetResult } from "@/core/base/base-get.interactor";
-import type { ActivityEntryDto } from "./activities.schema";
+import type { ActivityEntryDto, RecordActivitiesResult } from "./activities.schema";
 import type { DataViewStateRepo } from "@/core/data-view/data-view-state.repo";
 import type { RecordViewPolicy } from "@/features/records/record-view-policy";
 import type { GetRecordActivitiesInteractor } from "./get-record-activities.interactor";
-import type { RecordActivitiesResult } from "./record-activities.schema";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { GetQueryParamsSchema } from "@/core/base/base-get.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
@@ -17,7 +16,7 @@ import { SURFACE } from "@/core/data-view/data-view-keys";
 import { selectActiveViewKey } from "@/core/base/base-get.interactor";
 import { resolveDataViewState } from "@/core/data-view/resolve-data-view-state";
 import { fail } from "@/core/validation/interactor-failure-server";
-import { ACTIVITY_KINDS, CHANGE_ACTIVITY_KINDS } from "./activities.schema";
+import { ACTIVITY_KINDS, CHANGE_ACTIVITY_KINDS } from "./activity-kinds";
 import { activityViewColumns, activityViewFilterableFields, activityViewFilters } from "./record-activity-view";
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
 

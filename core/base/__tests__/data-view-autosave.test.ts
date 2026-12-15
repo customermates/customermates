@@ -34,7 +34,7 @@ import {
   viewQueryDraftOwner,
 } from "@/core/data-view/view-query-drafts";
 import type { DataViewProposal } from "@/core/data-view/data-view-proposal.schema";
-import type { RecordActivityPresentation } from "@/ee/messaging/activities/get-record-activity-presentation.interactor";
+import type { RecordActivityPresentation } from "@/features/activities/get-record-activity-presentation.interactor";
 
 const VIEW_ID = "9d3a4a0e-0e34-4d7f-9f4a-2f7a2c9c1a11";
 

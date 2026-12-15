@@ -18,8 +18,9 @@ const { runWithTenant, runWithoutTenant } = await import("@/core/decorators/tena
 const { runInTransaction } = await import("@/core/decorators/transaction-runner");
 const { createTestRecordRepo } = await import("@/tests/helpers/record-repository");
 const { createCrmPreset, presetId } = await import("@/features/records/crm-preset");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
-const { configurationActivity } = await import("@/ee/messaging/activities/configuration-activity");
+const { PrismaRecordActivitiesRepo } = await import("@/features/activities/prisma-record-activities.repository");
+const { configurationActivity } = await import("@/features/activities/configuration-activity");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companies: string[] = [];
@@ -87,7 +88,9 @@ describeDatabase("configuration history labels", () => {
 
     const loaded = await runWithTenant(admin, () =>
       runInTransaction(() =>
-        new PrismaRecordActivitiesRepo(new PermissionService()).configurationsCompanyWide([String(after.revision)]),
+        new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex).configurationsCompanyWide([
+          String(after.revision),
+        ]),
       ),
     );
 

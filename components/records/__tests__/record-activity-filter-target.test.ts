@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { FilterPaletteStore } from "@/components/data-view/filter-palette/filter-palette.store";
 import type { RootStore } from "@/core/stores/root.store";
 import { FilterOperatorKey as Op } from "@/core/base/base-query-builder";
-import type { RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivityQuery } from "@/features/activities/record-activities.schema";
 import { createRecordActivityFilterTarget } from "../record-activity-filter-target";
 const typeId = "10000000-0000-4000-8000-000000000001";
 const recordId = "10000000-0000-4000-8000-000000000002";

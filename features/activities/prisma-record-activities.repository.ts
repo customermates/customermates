@@ -1,21 +1,18 @@
 import type { PermissionService } from "@/core/base/permission.service";
-import { recordReadPredicate } from "@/features/records/record-query";
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { Action, Prisma, Resource } from "@/generated/prisma";
 import type { RecordActivitiesRepo, RecordActivityActor } from "./record-activities.repo";
 import type { RecordActivitiesInput } from "./record-activities.schema";
 import type { RecordModel } from "@/features/records/record-model.schema";
 import type { RecordAccessMap } from "@/features/records/record-query.schema";
-import type { ActivityKind, ActivityCalendarEvent } from "./activities.schema";
-import type { MessagingMessage } from "../messaging.schema";
+import type { ActivityKind } from "./activity-kinds";
+import type { MessagingActivityIndex } from "./messaging-activity-source";
 import {
   compileRecordActivityIndex,
   compileRecordActivityScope,
   compileRecordHistoryScope,
   type RecordActivityIndexRow,
 } from "./record-activity-query";
-import { formatChannelIdentifier, threadCounterpart } from "../thread-display";
-import { canViewAccountMessages, limitMessageFolderIds, redactMessageBcc } from "../messaging-access";
 import type { RecordRef } from "@/features/records/record-model.schema";
 import { WIKI_PAGE_AUDIT_EVENTS } from "@/features/wiki/wiki-audit-events";
 import { systemActorProcess } from "./system-actor-process";
@@ -25,7 +22,10 @@ import { RecordModelSchema } from "@/features/records/record-model.schema";
 import { historicalRecordModel, historicalRevisionChange } from "@/features/records/historical-record-model";
 
 export class PrismaRecordActivitiesRepo extends TenantRepository implements RecordActivitiesRepo {
-  constructor(private readonly permissions: PermissionService) {
+  constructor(
+    private readonly permissions: PermissionService,
+    private readonly messaging: MessagingActivityIndex,
+  ) {
     super();
   }
 
@@ -44,6 +44,7 @@ export class PrismaRecordActivitiesRepo extends TenantRepository implements Reco
         model,
         access,
         available,
+        this.messaging,
         this.permissions.has(Resource.wiki, Action.readAll),
         trashed,
       ),
@@ -139,66 +140,6 @@ export class PrismaRecordActivitiesRepo extends TenantRepository implements Reco
     return Boolean(event);
   }
 
-  async messagesCompanyWide(ids: string[]) {
-    if (!ids.length) return [];
-    const rows = await this.prisma.messagingMessage.findMany({
-      where: { companyId: this.companyId, id: { in: ids } },
-      include: {
-        thread: { include: { participants: true } },
-        connectedAccount: { select: { userId: true, shared: true, selectedFolderIds: true, foldersSyncedAt: true } },
-      },
-    });
-    return rows.map(({ thread, connectedAccount, ...row }) => {
-      const canView = canViewAccountMessages(connectedAccount, this.userId);
-      const folderStates =
-        connectedAccount.foldersSyncedAt !== null ? [{ visibleSet: connectedAccount.selectedFolderIds }] : [];
-      const [message] = redactMessageBcc(limitMessageFolderIds([row], canView, folderStates), canView);
-      const participant = threadCounterpart(thread.participants);
-      const name =
-        participant?.displayName?.trim() || formatChannelIdentifier(thread.provider, participant?.identifier) || "";
-      const label = thread.type === "single" ? name || thread.subject?.trim() || "" : thread.name?.trim() || name;
-      return {
-        message: message as unknown as MessagingMessage,
-        thread: { id: thread.id, type: thread.type, label },
-        senderIsMine: message.direction === "outbound" && connectedAccount.userId === this.userId,
-      };
-    });
-  }
-
-  async activitiesCompanyWide(ids: string[]) {
-    if (!ids.length) return [];
-    const rows = await this.prisma.accountActivity.findMany({
-      where: { companyId: this.companyId, id: { in: ids } },
-      include: { connectedAccount: { select: { provider: true } } },
-    });
-    return rows.map((row) => ({
-      id: row.id,
-      at: row.occurredAt,
-      payload: row.payload as Record<string, unknown>,
-      provider: row.connectedAccount.provider,
-      identifier: row.identifier,
-    }));
-  }
-
-  async calendarEventsCompanyWide(ids: string[]) {
-    if (!ids.length) return [];
-    const rows = await this.prisma.calendarEvent.findMany({
-      where: { companyId: this.companyId, id: { in: ids } },
-      include: { connectedAccount: { select: { provider: true } } },
-    });
-    return rows.map((row) => ({
-      id: row.id,
-      at: row.startsAt,
-      attendeeEmails: row.attendeeEmails,
-      event: {
-        ...row,
-        provider: row.connectedAccount.provider,
-        attendees: row.attendees ?? [],
-        organizer: row.organizer ?? null,
-      } as unknown as ActivityCalendarEvent,
-    }));
-  }
-
   async relatedRecords(
     index: RecordActivityIndexRow[],
     input: RecordActivitiesInput,
@@ -206,31 +147,17 @@ export class PrismaRecordActivitiesRepo extends TenantRepository implements Reco
     access: RecordAccessMap,
     trashed: RecordRef[] = [],
   ) {
-    const records = index.filter((row) => row.kind === "record");
-    const messageIds = index.filter((row) => row.kind === "message").map((row) => row.id);
-    if (!records.length && !messageIds.length) return [];
+    const recordIds = index.filter((row) => row.kind === "record").map((row) => row.id);
+    if (!recordIds.length) return [];
     const scope = compileRecordActivityScope(this.companyId, this.userId, input, model, access, trashed);
     const history = compileRecordHistoryScope(this.companyId, input, model, access);
-    const recordIds = records.map((row) => row.id);
-    const readableTypes = model.types
-      .filter((type) => !type.archived)
-      .map(
-        (type) =>
-          Prisma.sql`(record."typeId" = ${type.id} AND ${recordReadPredicate(this.companyId, access.get(type.id) ?? { access: "none", userId: this.userId }, Prisma.sql`record`)})`,
-      );
     const rows = await this.prisma.$queryRaw<
       Array<{ id: string; kind: string; typeId: string; recordId: string }>
     >(Prisma.sql`
       WITH activity_scope AS (${scope}), history_scope AS (${history})
       SELECT event.id, 'record'::text AS kind, event."subjectTypeId" AS "typeId", event."subjectId" AS "recordId" FROM "EventLog" event
       JOIN history_scope scope ON scope."typeId" = event."subjectTypeId" AND scope.id = event."subjectId"
-      WHERE event."companyId" = ${this.companyId} AND event."subjectKind" = 'record' AND ${recordIds.length ? Prisma.sql`event.id IN (${Prisma.join(recordIds)})` : Prisma.sql`FALSE`}
-      UNION ALL SELECT message.id, 'message'::text AS kind, association."typeId", association."recordId"
-      FROM "MessagingMessage" message
-      JOIN "MessagingThreadRecordLink" association ON association."companyId" = ${this.companyId} AND association."threadId" = message."messagingThreadId"
-      JOIN "CrmRecord" record ON record."companyId" = ${this.companyId} AND record."typeId" = association."typeId" AND record.id = association."recordId" AND record."deletedAt" IS NULL
-      WHERE message."companyId" = ${this.companyId} AND ${messageIds.length ? Prisma.sql`message.id IN (${Prisma.join(messageIds)})` : Prisma.sql`FALSE`}
-        AND (${readableTypes.length ? Prisma.join(readableTypes, " OR ") : Prisma.sql`FALSE`})
+      WHERE event."companyId" = ${this.companyId} AND event."subjectKind" = 'record' AND event.id IN (${Prisma.join(recordIds)})
     `);
     return rows.map((row) => ({
       id: row.id,
