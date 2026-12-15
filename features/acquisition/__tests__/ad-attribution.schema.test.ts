@@ -24,18 +24,47 @@ describe("ad click normalization", () => {
   });
 
   it.each([
+    [
+      "a Google Ads landing with gclid and gbraid",
+      "?gad_source=1&gad_campaignid=23456789012&gbraid=0AAAAAo-Kx9DzRk2mWqLpTnYb3vU&gclid=Cj0KCQiAx9-LBhCuARIsAD7Fz2eXa_BwE",
+      "gclid",
+      "Cj0KCQiAx9-LBhCuARIsAD7Fz2eXa_BwE",
+    ],
+    ["gclid, gbraid and wbraid", "?wbraid=three&gbraid=two&gclid=one", "gclid", "one"],
+    ["gbraid and wbraid", "?wbraid=three&gbraid=two", "gbraid", "two"],
+  ] as const)("keeps the one Google identifier Google prefers from %s", (_label, search, kind, value) => {
+    expect(normalizeAdClick({ search }, new Date("2026-12-15T06:00:00Z"))).toEqual({
+      provider: "google_ads",
+      kind,
+      value,
+      clickedAt: "2026-12-15T06:00:00.000Z",
+    });
+  });
+
+  it("carries only the preferred Google identifier into same-origin links", () => {
+    const now = new Date("2026-08-31T10:00:00.000Z");
+    expect(
+      preserveAdClickInHref("/en/privacy", { search: "?gbraid=two&gclid=one", pendingAt: now.toISOString() }, now),
+    ).toBe("/en/privacy?gclid=one&cm_ads_pending=1788170400");
+  });
+
+  it.each([
     "?utm_source=google&utm_medium=cpc",
     "?gclid=",
     "?gclid=one&gclid=two",
-    "?gclid=one&wbraid=two",
+    "?gclid=one&gbraid=two&gbraid=three",
+    "?gclid=contains%20space&gbraid=valid",
+    "?gclid=valid&gbraid=contains%20space",
+    "?gclid=valid&gbraid=",
     "?gclid=one&oppref=two",
+    "?gbraid=one&rdt_cid=two",
     "?oppref=one&rdt_cid=two",
     "?li_fat_id=one&li_fat_id=two",
     "?gclid=one&gclid=two&wbraid=three",
     "?gclid=contains%20space",
     "?gclid=contains%C2%A0space",
     "?gclid=contains%E2%80%AEformat",
-  ])("rejects ambiguous or absent click identifiers in %s", (search) => {
+  ])("rejects absent, invalid, repeated or cross-provider click identifiers in %s", (search) => {
     expect(normalizeAdClick({ search })).toBeNull();
   });
 

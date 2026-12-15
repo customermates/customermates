@@ -186,9 +186,27 @@ describeDatabase("consented ad click journey against a real database", { timeout
     expect(await conversionsOf(owner.companyId)).toEqual([]);
   });
 
-  it("writes nothing for a landing that carries two click identifiers", async () => {
+  it("keeps and reports only the gclid of a Google landing that also carries a gbraid", async () => {
+    const gclid = `Cj0KBoth_${randomUUID().slice(0, 8)}`;
+    const gbraid = `0AAABoth${randomUUID().slice(0, 8)}`;
+    const { jar } = await landAndDecide(`?gad_source=1&gbraid=${gbraid}&gclid=${gclid}`, "allow-attribution");
+
+    expect(decodePublicAdAttributionCookie(jar.value, signingSecret)?.clicks).toEqual([
+      expect.objectContaining({ provider: "google_ads", kind: "gclid", value: gclid }),
+    ]);
+    expect(Buffer.from((jar.value ?? "").split(".")[0], "base64url").toString("utf8")).not.toContain(gbraid);
+
+    const owner = await registerFromCookie(jar.value);
+    await becomePaying(owner.companyId, `ls-${randomUUID()}`);
+    expect(await attributionsOf(owner.companyId)).toEqual([
+      expect.objectContaining({ identifierKind: "gclid", identifierValue: gclid }),
+    ]);
+    expect((await conversionsOf(owner.companyId)).map((row) => row.type).sort()).toEqual(["paid", "signup"]);
+  });
+
+  it("writes nothing for a landing that carries click identifiers of two platforms", async () => {
     const { jar } = await landAndDecide(
-      `?gclid=Cj0KTwo_${randomUUID().slice(0, 8)}&gbraid=0AAA${randomUUID().slice(0, 8)}`,
+      `?gclid=Cj0KTwo_${randomUUID().slice(0, 8)}&oppref=opaque-${randomUUID().slice(0, 8)}`,
       "allow-attribution",
     );
 
