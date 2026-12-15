@@ -1,11 +1,3 @@
-import deMessages from "@/i18n/locales/de.json";
-import enMessages from "@/i18n/locales/en.json";
-import frMessages from "@/i18n/locales/fr.json";
-import itMessages from "@/i18n/locales/it.json";
-import esMessages from "@/i18n/locales/es.json";
-import ptMessages from "@/i18n/locales/pt.json";
-import plMessages from "@/i18n/locales/pl.json";
-import nlMessages from "@/i18n/locales/nl.json";
 import {
   MARKETING_LOCALES,
   isMarketingLocale,
@@ -30,47 +22,27 @@ import {
 const TOKEN_PATTERN = /\[\[commercial\.([^\]]+)\]\]/g;
 const MARKETING_LOCALE_PATTERN = new RegExp(`(?:^|[/\\\\])(${MARKETING_LOCALES.join("|")})(?:[/\\\\])`);
 
-const UNLIMITED_LABEL = { translationKey: "Common.unlimited" } as const;
+type AllowanceLabels = { unlimited: string; contract: string };
 
-const CONTRACT_LABEL = { translationKey: "Common.unlimitedByContract" } as const;
-
-const MARKETING_MESSAGES: Record<MarketingLocale, unknown> = {
-  de: deMessages,
-  en: enMessages,
-  fr: frMessages,
-  it: itMessages,
-  es: esMessages,
-  pt: ptMessages,
-  pl: plMessages,
-  nl: nlMessages,
+const COMMERCIAL_ALLOWANCE_LABELS: Record<MarketingLocale, AllowanceLabels> = {
+  de: { unlimited: "unbegrenzt", contract: "individuell" },
+  en: { unlimited: "unlimited", contract: "custom" },
+  fr: { unlimited: "illimité", contract: "sur mesure" },
+  it: { unlimited: "illimitato", contract: "personalizzato" },
+  es: { unlimited: "ilimitado", contract: "personalizado" },
+  pt: { unlimited: "ilimitado", contract: "personalizado" },
+  pl: { unlimited: "bez limitu", contract: "indywidualny" },
+  nl: { unlimited: "onbeperkt", contract: "op maat" },
 };
 
-function catalogText(messages: unknown, key: string): string {
-  const value = key
-    .split(".")
-    .reduce<unknown>(
-      (node, segment) => (node && typeof node === "object" ? (node as Record<string, unknown>)[segment] : undefined),
-      messages,
-    );
-  if (typeof value !== "string") throw new Error(`Missing message ${key}`);
-  return value;
+function allowanceLabels(locale: string): AllowanceLabels {
+  return COMMERCIAL_ALLOWANCE_LABELS[marketingLocaleOrDefault(locale.split("-")[0])];
 }
 
 export function contentLocaleFromPath(filePath: string): MarketingLocale {
   const locale = filePath.match(MARKETING_LOCALE_PATTERN)?.[1];
   if (isMarketingLocale(locale)) return locale;
   throw new Error(`Cannot resolve commercial-token locale from ${filePath}`);
-}
-
-function localizedUnlimited(locale: string): string {
-  return catalogText(
-    MARKETING_MESSAGES[marketingLocaleOrDefault(locale.split("-")[0])],
-    UNLIMITED_LABEL.translationKey,
-  );
-}
-
-function localizedContract(locale: string): string {
-  return catalogText(MARKETING_MESSAGES[marketingLocaleOrDefault(locale.split("-")[0])], CONTRACT_LABEL.translationKey);
 }
 
 function resolvePriceToken(parts: string[], locale: string): string {
@@ -126,7 +98,7 @@ function resolveEntitlementToken(parts: string[], locale: string): string {
     throw new Error(`Invalid commercial entitlement token: ${parts.join(".")}`);
 
   const value = getPlanDefinition(rawPlan).entitlements[entitlement];
-  return value === "unlimited" ? localizedUnlimited(locale) : new Intl.NumberFormat(locale).format(value);
+  return value === "unlimited" ? allowanceLabels(locale).unlimited : new Intl.NumberFormat(locale).format(value);
 }
 
 function resolveStorageToken(parts: string[], locale: string): string {
@@ -134,8 +106,8 @@ function resolveStorageToken(parts: string[], locale: string): string {
   if (parts.length !== 2 || !rawPlan || !isPlanId(rawPlan))
     throw new Error(`Invalid commercial storage token: ${parts.join(".")}`);
   const bytes = getPlanDefinition(rawPlan).entitlements.fileStorageBytesPerActiveUser;
-  if (bytes === "contract") return localizedContract(locale);
-  if (bytes === null) return localizedUnlimited(locale);
+  if (bytes === "contract") return allowanceLabels(locale).contract;
+  if (bytes === null) return allowanceLabels(locale).unlimited;
   return `${new Intl.NumberFormat(locale).format(bytes / GIB)} GB`;
 }
 

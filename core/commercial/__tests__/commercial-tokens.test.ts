@@ -52,6 +52,27 @@ describe("commercial content tokens", () => {
     );
   });
 
+  it.each([
+    ["de", "unbegrenzt", "individuell"],
+    ["en", "unlimited", "custom"],
+    ["fr", "illimité", "sur mesure"],
+    ["it", "illimitato", "personalizzato"],
+    ["es", "ilimitado", "personalizado"],
+    ["pt", "ilimitado", "personalizado"],
+    ["pl", "bez limitu", "indywidualny"],
+    ["nl", "onbeperkt", "op maat"],
+  ])("labels unlimited and contract allowances in %s", (locale, unlimited, contract) => {
+    expect(resolveCommercialTokens("[[commercial.entitlement.enterprise.includedAccountsPerUser]]", locale)).toBe(
+      unlimited,
+    );
+    expect(resolveCommercialTokens("[[commercial.storage.free]]", locale)).toBe(unlimited);
+    expect(resolveCommercialTokens("[[commercial.storage.enterprise]]", `${locale}-XX`)).toBe(contract);
+  });
+
+  it("falls back to English labels for a locale without marketing pages", () => {
+    expect(resolveCommercialTokens("[[commercial.storage.enterprise]]", "ja")).toBe("custom");
+  });
+
   it("resolves nested frontmatter values without mutating non-string fields", () => {
     const publishedAt = new Date("2026-02-12T00:00:00.000Z");
     expect(

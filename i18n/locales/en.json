@@ -2639,8 +2639,6 @@
       "light": "Light",
       "system": "System"
     },
-    "unlimited": "unlimited",
-    "unlimitedByContract": "custom",
     "unnamed": "Unnamed",
     "unsavedChanges": "Unsaved changes",
     "updatedOn": "Updated {date}",
