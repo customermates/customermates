@@ -1,9 +1,9 @@
 import type { AdConversionExportRow } from "./get/get-ad-conversion-export.repo";
-import type { AdProvider } from "@/features/acquisition/ad-provider-registry";
+import type { AdProvider } from "@/core/acquisition/ad-provider-registry";
 
 import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
 import { hmacSha256Hex } from "@/core/utils/hmac";
-import { AD_PROVIDER_ORDER, isAdConversionReportable, isAdProvider } from "@/features/acquisition/ad-provider-registry";
+import { AD_PROVIDER_ORDER, isAdConversionReportable, isAdProvider } from "@/core/acquisition/ad-provider-registry";
 
 export type ReportableAdConversion = AdConversionExportRow & { provider: AdProvider; orderId: string };
 

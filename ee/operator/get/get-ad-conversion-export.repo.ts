@@ -1,4 +1,4 @@
-import type { AdIdentifierKind } from "@/features/acquisition/ad-provider-registry";
+import type { AdIdentifierKind } from "@/core/acquisition/ad-provider-registry";
 import type { ConversionEventType } from "@/generated/prisma";
 
 export type AdConversionExportRow = {

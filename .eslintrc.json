@@ -239,7 +239,6 @@
     },
     {
       "files": [
-        "features/acquisition/campaign-link.ts",
         "features/auth/auth.service.ts",
         "features/command-palette/search-catalog-corpus.ts",
         "features/command-palette/search-command-catalog.interactor.ts",
@@ -365,7 +364,7 @@
       }
     },
     {
-      "files": ["core/fumadocs/mdx-components.tsx", "core/marketing/ad-landing-pages.ts"],
+      "files": ["core/fumadocs/mdx-components.tsx"],
       "rules": {
         "import/no-restricted-paths": [
           "error",
@@ -415,19 +414,15 @@
         "core/base/query-params-precheck.interactor.ts",
         "core/content/derived-tokens.ts",
         "core/data-view/column-presentation.schema.ts",
-        "core/errors/scrub-ad-identifiers.ts",
         "core/fumadocs/mcp-install-snippet.tsx",
         "core/templates/compile-template-support.ts",
         "core/templates/compile-template.ts",
         "core/templates/template-fields.ts",
-        "core/templates/template-page-model.ts",
         "core/templates/template-prompt.ts",
         "core/templates/template-rule-inputs.ts",
         "core/templates/template-setup-plan.ts",
         "core/templates/template-spec.schema.ts",
-        "core/templates/template-validation.ts",
-        "core/types/filter-field-value-kind.ts",
-        "core/validation/validate-event.ts"
+        "core/templates/template-validation.ts"
       ],
       "rules": {
         "import/no-restricted-paths": [

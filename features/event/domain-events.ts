@@ -13,53 +13,9 @@ import type { WikiPageDto } from "@/features/wiki/wiki.schema";
 
 import type { MessagingProvider, Status } from "@/generated/prisma";
 
-export enum DomainEvent {
-  USER_REGISTERED = "user.registered",
-  USER_UPDATED = "user.updated",
-  ROLE_CREATED = "role.created",
-  ROLE_UPDATED = "role.updated",
-  ROLE_DELETED = "role.deleted",
-  WEBHOOK_CREATED = "webhook.created",
-  WEBHOOK_UPDATED = "webhook.updated",
-  WEBHOOK_DELETED = "webhook.deleted",
-  WIKI_PAGE_CREATED = "wiki_page.created",
-  WIKI_PAGE_UPDATED = "wiki_page.updated",
-  WIKI_PAGE_DELETED = "wiki_page.deleted",
-  WIKI_PAGE_RESTORED = "wiki_page.restored",
-  WIKI_PAGE_DELETED_PERMANENTLY = "wiki_page.deletedPermanently",
-  ROUTINE_CREATED = "routine.created",
-  ROUTINE_UPDATED = "routine.updated",
-  ROUTINE_DELETED = "routine.deleted",
-  ROUTINE_RESTORED = "routine.restored",
-  ROUTINE_DELETED_PERMANENTLY = "routine.deletedPermanently",
-  CONNECTED_ACCOUNT_CREATED = "connected_account.created",
-  CONNECTED_ACCOUNT_DELETED = "connected_account.deleted",
-  CONNECTED_ACCOUNT_UPDATED = "connected_account.updated",
-  CONNECTED_ACCOUNT_RECONNECTED = "connected_account.reconnected",
-  CONNECTED_ACCOUNT_RESYNCED = "connected_account.resynced",
-  MESSAGING_MESSAGE_RECEIVED = "messaging.message.received",
-  MESSAGING_MESSAGE_UPDATED = "messaging.message.updated",
-  MESSAGING_MESSAGE_DELETED = "messaging.message.deleted",
-  MESSAGING_MESSAGE_REACTION = "messaging.message.reaction",
-  MESSAGING_EMAIL_RECEIVED = "messaging.email.received",
-  MESSAGING_EMAIL_DELETED = "messaging.email.deleted",
-  MESSAGING_CHAT_UPDATED = "messaging.chat.updated",
-  MESSAGING_CHAT_DELETED = "messaging.chat.deleted",
-  MESSAGING_CALENDAR_CHANGED = "messaging.calendar.changed",
-  MESSAGING_CALENDAR_EVENT_CHANGED = "messaging.calendar_event.changed",
-  MESSAGING_RELATION_CREATED = "messaging.relation.created",
-  LEGAL_NOTICE_SENT = "legal.notice_sent",
-  LEGAL_DOCUMENTS_ACCEPTED = "legal.documents_accepted",
-  RECORDS_EXPORTED = "records.exported",
-  PUBLIC_LINK_CREATED = "public_link.created",
-  PUBLIC_LINK_REVOKED = "public_link.revoked",
-  PUBLIC_LINKS_ALLOWED = "public_link.allowed",
-  PUBLIC_LINKS_BLOCKED = "public_link.blocked",
-  FORM_SUBMITTED = "form.submitted",
-  WEBHOOK_RECEIVED = "webhook.received",
-  BOOKING_CHANGED = "booking.changed",
-  AUTOMATION_RULE_FIRED = "automation.rule.fired",
-}
+import { DomainEvent } from "@/core/types/domain-event";
+
+export { DomainEvent };
 
 type ConnectedAccountAuditPayload = {
   provider: MessagingProvider;

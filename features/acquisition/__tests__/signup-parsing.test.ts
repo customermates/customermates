@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { SIGNUP_PATH, SIGNUP_TEMPLATE_QUERY_PARAM } from "../signup-link";
+import { SIGNUP_PATH, SIGNUP_TEMPLATE_QUERY_PARAM } from "@/core/acquisition/signup-link";
 import { campaignValue, decodeJson, firstValue, isSameSite, parseHttpUrl } from "../signup-parsing";
 
 describe("signup parsing", () => {

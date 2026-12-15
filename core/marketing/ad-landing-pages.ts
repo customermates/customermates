@@ -1,10 +1,9 @@
 import type { LandingCapture } from "@/core/fumadocs/schemas/landing-sections";
 
-import { PUBLIC_DEMO_ORIGIN } from "@/components/marketing/product-demo-src";
+import { SIGNUP_JOB_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
+import { PUBLIC_DEMO_ORIGIN } from "@/core/marketing/public-demo-origin";
 import { workspaceLocalePath } from "@/core/navigation/workspace-paths";
 import { DEMO_DEFAULT_SOLUTION_ID, findSolution } from "@/core/solutions/solution-catalog";
-import { SIGNUP_PATH } from "@/features/acquisition/signup-link";
-import { SIGNUP_JOB_QUERY_PARAM } from "@/features/onboarding-funnel/onboarding-job";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
 export type AdLandingCapture = Extract<

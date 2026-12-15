@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { TEMPLATE_SLUGS, isTemplateSlug } from "@/core/templates/template-slugs";
 
-import { SIGNUP_TEMPLATE_QUERY_PARAM } from "./signup-link";
+import { SIGNUP_TEMPLATE_QUERY_PARAM } from "@/core/acquisition/signup-link";
 import { isSameSite, parseHttpUrl } from "./signup-parsing";
 
 export const SIGNUP_LAST_PAGE_MAX_LENGTH = 512;

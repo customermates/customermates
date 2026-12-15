@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-import { AD_IDENTIFIER_KINDS, AD_PROVIDER_ORDER, type AdIdentifierKind } from "./ad-provider-registry";
+import { AD_IDENTIFIER_KINDS, AD_PROVIDER_ORDER, type AdIdentifierKind } from "@/core/acquisition/ad-provider-registry";
 import {
   AD_IDENTIFIER_VALUE_MAX_LENGTH,
   AD_IDENTIFIER_VALUE_PATTERN,
   AD_SEARCH_MAX_LENGTH,
-} from "./ad-attribution.constants";
+} from "@/core/acquisition/ad-attribution.constants";
 
 export const AdProviderSchema = z.enum(AD_PROVIDER_ORDER);
 export const AdIdentifierKindSchema = z.enum(AD_IDENTIFIER_KINDS as [AdIdentifierKind, ...AdIdentifierKind[]]);
@@ -16,7 +16,7 @@ export {
   PUBLIC_AD_ATTRIBUTION_PENDING_FUTURE_SKEW_SECONDS,
   PUBLIC_AD_ATTRIBUTION_PENDING_MAX_AGE_SECONDS,
   PUBLIC_AD_ATTRIBUTION_PENDING_PARAM,
-} from "./ad-attribution.constants";
+} from "@/core/acquisition/ad-attribution.constants";
 
 const adIdentifierValueSchema = z
   .string()

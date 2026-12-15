@@ -7,8 +7,8 @@ import {
   PUBLIC_AD_ATTRIBUTION_PENDING_FUTURE_SKEW_SECONDS,
   PUBLIC_AD_ATTRIBUTION_PENDING_MAX_AGE_SECONDS,
   PUBLIC_AD_ATTRIBUTION_PENDING_PARAM,
-} from "./ad-attribution.constants";
-import { AD_IDENTIFIER_KINDS, adProviderForIdentifierKind } from "./ad-provider-registry";
+} from "@/core/acquisition/ad-attribution.constants";
+import { AD_IDENTIFIER_KINDS, adProviderForIdentifierKind } from "@/core/acquisition/ad-provider-registry";
 
 const INTERNAL_URL_BASE = "https://internal.invalid";
 

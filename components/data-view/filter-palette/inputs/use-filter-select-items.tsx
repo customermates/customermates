@@ -71,7 +71,7 @@ import { TIMELINE_KIND_VIEW_VALUES } from "@/core/types/filter-field-value-kind"
 import { ACTIVITY_FILTER_VALUE_MAX, ActivityFilterSchema } from "@/ee/messaging/activities/activities.schema";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { OPERATOR_AUDIT_SOURCE } from "@/ee/operator/operator-lists.schema";
-import { AD_PROVIDER_ORDER, adProviderDisplayName } from "@/features/acquisition/ad-provider-registry";
+import { AD_PROVIDER_ORDER, adProviderDisplayName } from "@/core/acquisition/ad-provider-registry";
 import { DomainEvent } from "@/features/event/domain-events";
 import { useActivityQuery } from "@/features/messaging/activities/activity-query-context";
 import { eventLabel } from "@/features/event/event-label";

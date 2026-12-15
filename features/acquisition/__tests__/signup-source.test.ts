@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { SIGNUP_PATH } from "../signup-link";
+import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import {
   choiceOnlyJourney,
   decodeSignupJourneyCookie,

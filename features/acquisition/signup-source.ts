@@ -1,11 +1,7 @@
 import { z } from "zod";
 
 import { TEMPLATE_SLUGS, isTemplateSlug, type TemplateSlug } from "@/core/templates/template-slugs";
-import {
-  OnboardingJobSchema,
-  SIGNUP_JOB_QUERY_PARAM,
-  parseOnboardingJob,
-} from "@/features/onboarding-funnel/onboarding-job";
+import { OnboardingJobSchema, parseOnboardingJob } from "@/features/onboarding-funnel/onboarding-job";
 import { SignupLastPageSchema, signupLastPageFromPath, signupLastPageFromReferer } from "./signup-last-page";
 import {
   SignupCampaignSchema,
@@ -13,7 +9,12 @@ import {
   signupCampaignFromRequest,
   type SignupCampaign,
 } from "./signup-campaign";
-import { SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH, SIGNUP_TEMPLATE_QUERY_PARAM } from "./signup-link";
+import {
+  SIGNUP_FROM_QUERY_PARAM,
+  SIGNUP_JOB_QUERY_PARAM,
+  SIGNUP_PATH,
+  SIGNUP_TEMPLATE_QUERY_PARAM,
+} from "@/core/acquisition/signup-link";
 import {
   CampaignValueSchema,
   type SearchParams,

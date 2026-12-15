@@ -1,5 +1,5 @@
-import { PUBLIC_AD_ATTRIBUTION_PENDING_PARAM } from "@/features/acquisition/ad-attribution.constants";
-import { AD_IDENTIFIER_KINDS } from "@/features/acquisition/ad-provider-registry";
+import { PUBLIC_AD_ATTRIBUTION_PENDING_PARAM } from "@/core/acquisition/ad-attribution.constants";
+import { AD_IDENTIFIER_KINDS } from "@/core/acquisition/ad-provider-registry";
 
 type QueryString = string | Record<string, string> | [string, string][];
 
