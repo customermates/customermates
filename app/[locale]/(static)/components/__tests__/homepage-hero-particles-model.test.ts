@@ -11,6 +11,7 @@ import {
   introProgress,
   MARK_CLEARING_FLOOR,
   placeForIntro,
+  repelParticle,
   scatterForIntro,
   SEA_AREA_PER_PARTICLE,
   SEA_MAX_PARTICLES,
@@ -18,6 +19,8 @@ import {
   seaCount,
   seaTargets,
   thinMarkTargets,
+  TILE_REPEL_FORCE,
+  TILE_REPEL_RADIUS,
   LOGO_CENTER,
   NO_ACCENT,
   OFFSCREEN_POINTER,
@@ -107,7 +110,8 @@ describe("homepage hero particle model", () => {
     expect([particle.x, particle.y, particle.vx, particle.vy]).toEqual([50, 50, 0, 0]);
   });
 
-  it("keeps the text clear: no sea dots in the inner clearing, half of the C stays behind the text", () => {
+  it("keeps the text clear: no sea dots in the inner clearing, only a trace of the C stays behind the text", () => {
+    expect(MARK_CLEARING_FLOOR).toBeLessThanOrEqual(0.15);
     const clearing = { cx: 500, cy: 300, rx: 300, ry: 120 };
     expect(clearingWeight(clearing, 500, 300)).toBe(0);
     expect(clearingWeight(clearing, 500 + 300 * CLEARING_INNER, 300)).toBe(0);
@@ -164,5 +168,22 @@ describe("homepage hero particle model", () => {
     stepParticle(particle, { x: 45, y: 50 }, 0);
 
     expect(particle.vx).toBeGreaterThan(0);
+  });
+
+  it("pushes dots away from a floating app tile, gently and only within its radius", () => {
+    const [near] = createParticles(1, 100, 100, sequence([0.9]));
+    near.x = 50;
+    near.y = 40;
+    repelParticle(near, 50, 50);
+    expect(near.vx).toBeCloseTo(0);
+    expect(near.vy).toBeLessThan(0);
+    expect(Math.abs(near.vy)).toBeLessThanOrEqual(TILE_REPEL_FORCE);
+
+    const [far] = createParticles(1, 100, 100, sequence([0.9]));
+    far.x = 50 + TILE_REPEL_RADIUS;
+    far.y = 50;
+    repelParticle(far, 50, 50);
+    expect(far.vx).toBe(0);
+    expect(far.vy).toBe(0);
   });
 });

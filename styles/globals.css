@@ -1956,23 +1956,39 @@ path:focus {
   pointer-events: none;
   /* quieter field so the claim and lede read easily (owner review 2026-11-23); applies to every page hero */
   opacity: 0.7;
+  transition: opacity 600ms var(--mk-ease);
 }
 
 .dark .homepage-hero-field {
   opacity: 0.45;
 }
 
-/* a calm area in the page colour behind the headline and lede */
+/* while the visitor is on the hero's call to action, the field steps back (owner review 2026-12-15) */
+[data-homepage-section="hero"]:has([data-homepage-hero-actions]:focus-within) .homepage-hero-field {
+  opacity: 0.3;
+}
+
+/* a calm area in the page colour behind the headline and lede, stronger since owner review 2026-12-15 */
 .homepage-hero-field::after {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 40% 34% at 50% 40%,
-    color-mix(in srgb, var(--background) 60%, transparent) 0%,
-    color-mix(in srgb, var(--background) 30%, transparent) 55%,
+    ellipse 44% 36% at 50% 42%,
+    color-mix(in srgb, var(--background) 82%, transparent) 0%,
+    color-mix(in srgb, var(--background) 45%, transparent) 60%,
     transparent 100%
   );
+}
+
+@media (max-width: 40rem) {
+  .homepage-hero-field::after {
+    background: radial-gradient(
+      ellipse 85% 34% at 50% 32%,
+      color-mix(in srgb, var(--background) 75%, transparent) 0%,
+      transparent 100%
+    );
+  }
 }
 
 /* homepage rhythm (owner review 2026-11-24): two full section spaces stacked left 10 to 17rem of empty page between
@@ -2228,10 +2244,11 @@ path:focus {
   }
 }
 
+/* above the content column so the tiles take the pointer; they drift beside it, never over the text */
 .homepage-hero-drift {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 20;
   display: none;
   overflow: hidden;
   pointer-events: none;
@@ -2254,8 +2271,69 @@ path:focus {
   border-radius: var(--mk-radius-pill);
   background: var(--card);
   box-shadow: var(--mk-shadow-sm);
-  animation: homepage-drift var(--drift-seconds) linear infinite;
-  animation-delay: var(--drift-delay);
+  pointer-events: auto;
+  transition: box-shadow 240ms var(--mk-ease);
+  /* the drift plus a slight shared pulse (owner review 2026-12-15) */
+  animation:
+    homepage-drift var(--drift-seconds) linear infinite,
+    homepage-drift-pulse 1.6s ease-in-out infinite;
+  animation-delay: var(--drift-delay), 0s;
+}
+
+/* hover or keyboard focus holds the tile in place, fully visible, lifted, with its label */
+.homepage-drift-tile:hover,
+.homepage-drift-tile:focus-visible {
+  box-shadow: var(--mk-shadow-md);
+  animation-play-state: paused;
+  opacity: 1 !important;
+  scale: 1.08 !important;
+}
+
+.homepage-drift-tile:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.homepage-drift-tile::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--mk-radius-pill);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--mk-ease),
+    translate 240ms var(--mk-ease);
+}
+
+.homepage-drift-tile:hover::after,
+.homepage-drift-tile:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@keyframes homepage-drift-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  12% {
+    scale: 1.035;
+  }
+
+  28% {
+    scale: 1;
+  }
 }
 
 .homepage-drift-tile::before {

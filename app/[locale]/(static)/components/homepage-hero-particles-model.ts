@@ -46,14 +46,19 @@ export const PARTICLE_REPEL_FORCE = 3;
 export const PARTICLE_SPRING = 0.018;
 export const PARTICLE_DAMPING = 0.86;
 export const PARTICLE_MARK_DRIFT = 1.1;
-export const SEA_AREA_PER_PARTICLE = 900;
-export const SEA_MAX_PARTICLES = 2200;
+// the floating app tiles push the particles aside, a softer and smaller push than the pointer's
+export const TILE_REPEL_RADIUS = 72;
+export const TILE_REPEL_FORCE = 0.35;
+// a fifth fewer sea particles than before, so the field recedes behind the claim (owner review 2026-12-15)
+export const SEA_AREA_PER_PARTICLE = 1125;
+export const SEA_MAX_PARTICLES = 1760;
 export const SEA_ACCENT_SHARE = 0.4;
 export const SEA_DRIFT_MIN = 10;
 export const SEA_DRIFT_MAX = 28;
 export const SEA_SPEED = 3.2;
 export const CLEARING_INNER = 0.45;
-export const MARK_CLEARING_FLOOR = 0.55;
+// share of the mark's particles kept at the centre of the text clearing: the C thins out almost fully behind the text
+export const MARK_CLEARING_FLOOR = 0.12;
 export const INTRO_DURATION_MS = 1600;
 export const INTRO_MAX_DELAY_MS = 700;
 export const INTRO_SCATTER_MIN = 80;
@@ -215,6 +220,18 @@ export function placeForIntro(particle: Particle, elapsed: number): void {
   particle.x = particle.ox + (particle.tx - particle.ox) * progress;
   particle.y = particle.oy + (particle.ty - particle.oy) * progress;
   particle.alpha = progress;
+}
+
+export function repelParticle(particle: Particle, x: number, y: number): void {
+  const dx = particle.x - x;
+  const dy = particle.y - y;
+  const distanceSquared = dx * dx + dy * dy;
+  if (distanceSquared >= TILE_REPEL_RADIUS * TILE_REPEL_RADIUS) return;
+
+  const distance = Math.sqrt(distanceSquared) + 0.001;
+  const force = (1 - distance / TILE_REPEL_RADIUS) * TILE_REPEL_FORCE;
+  particle.vx += (dx / distance) * force;
+  particle.vy += (dy / distance) * force;
 }
 
 export function stepParticle(particle: Particle, pointer: ParticlePointer, time: number): void {

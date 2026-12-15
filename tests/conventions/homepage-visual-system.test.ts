@@ -220,6 +220,17 @@ describe("homepage visual-system adoption", () => {
     expect(hero).toContain("<HomepageHeroDrift");
     expect(globalStyles).toMatch(/\.homepage-hero-field \{[^}]*pointer-events: none;/u);
     expect(globalStyles).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.homepage-drift-tile/u);
+    // Owner review 2026-12-15: the tiles are labelled links that pause on hover or focus, come after the call to
+    // action in the tab order, push the particles aside, and the field steps back while the call to action has focus.
+    const drift = readComponent("homepage-hero-drift.tsx");
+    expect(drift).toContain("<AppLink");
+    expect(drift).toContain("aria-label={label}");
+    expect(drift).not.toContain("aria-hidden className=\"homepage-hero-drift\"");
+    expect(hero.indexOf("<HomepageHeroDrift")).toBeGreaterThan(hero.indexOf("data-homepage-hero-cta"));
+    expect(hero).toContain("data-homepage-hero-actions");
+    expect(engine).toContain("repelParticle");
+    expect(globalStyles).toMatch(/\.homepage-drift-tile:hover,\s*\.homepage-drift-tile:focus-visible \{[^}]*animation-play-state: paused;/u);
+    expect(globalStyles).toMatch(/:has\(\[data-homepage-hero-actions\]:focus-within\) \.homepage-hero-field \{\s*opacity: 0\.3;/u);
     for (const mdx of [englishHomepage, germanHomepage]) {
       expect(mdx).toContain('href: "#film"');
       // Owner review 2026-11-23: one plain trial CTA instead of the template picker.

@@ -13,6 +13,7 @@ import {
   offsetTargets,
   PARTICLE_ACCENT_COUNT,
   placeForIntro,
+  repelParticle,
   sampleAlphaPoints,
   sampleStep,
   scatterForIntro,
@@ -28,8 +29,10 @@ export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const PALETTE_TOKENS = ["--mk-particle-teal", "--mk-particle-blue", "--mk-particle-amber", "--mk-particle-clay"];
 const INK_TOKEN = "--mk-particle-ink";
 const HERO_AREA_SELECTOR = "[data-homepage-hero], [data-marketing-hero], [data-page-hero]";
-const MARK_ALPHA = { ink: 0.3, accent: 0.66 };
-const SEA_ALPHA = { ink: 0.2, accent: 0.48 };
+const TILE_SELECTOR = "[data-homepage-drift-tile]";
+// a third quieter than before, so the particles recede behind the claim and lede (owner review 2026-12-15)
+const MARK_ALPHA = { ink: 0.2, accent: 0.44 };
+const SEA_ALPHA = { ink: 0.13, accent: 0.32 };
 const MARK_WIDTH_SCALE = 1.05;
 const MARK_HEIGHT_SCALE = 1.36;
 const MARK_CENTER_Y = 0.56;
@@ -105,6 +108,7 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
   const pointer = { ...OFFSCREEN_POINTER };
   const area = canvas.closest<HTMLElement>(HERO_AREA_SELECTOR) ?? canvas.parentElement ?? canvas;
   const drawsMark = canvas.dataset.particleMark !== "off";
+  const tiles = Array.from(area.querySelectorAll<HTMLElement>(TILE_SELECTOR));
 
   let palette = readPalette(canvas);
   let particles: Particle[] = [];
@@ -179,6 +183,19 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
     context.globalAlpha = 1;
   }
 
+  // centres of the visible drifting app tiles in canvas coordinates; hidden tiles (below 80rem) have no box
+  function tileCentres(): { x: number; y: number }[] {
+    if (tiles.length === 0) return [];
+    const box = canvas.getBoundingClientRect();
+    const centres: { x: number; y: number }[] = [];
+    for (const tile of tiles) {
+      const rect = tile.getBoundingClientRect();
+      if (rect.width === 0) continue;
+      centres.push({ x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top });
+    }
+    return centres;
+  }
+
   function draw(time: number, animate: boolean) {
     context.clearRect(0, 0, width, height);
 
@@ -191,7 +208,13 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
       return;
     }
 
-    if (animate) for (const particle of particles) stepParticle(particle, pointer, time);
+    if (animate) {
+      const centres = tileCentres();
+      for (const particle of particles) {
+        stepParticle(particle, pointer, time);
+        for (const centre of centres) repelParticle(particle, centre.x, centre.y);
+      }
+    }
     drawBatched();
   }
 
