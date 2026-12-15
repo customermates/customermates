@@ -51,6 +51,7 @@ vi.mock("@/core/di", async () => {
 
 import { createMcpRoute } from "../mcp-route-utils";
 import { MCP_OPERATOR_TOOLS } from "@/features/mcp-tools/tool-registry";
+import { mcpToolOutputJsonSchema } from "@/features/mcp-tools/tool-definitions";
 import { listUsersTool } from "@/features/mcp-tools/workspace.mcp-tools";
 
 const OPERATOR: OperatorActor = {
@@ -155,7 +156,8 @@ describe("operator MCP tools", () => {
     const tool = (listed.data.result?.tools as Array<{ name: string; outputSchema?: unknown }>).find(
       (entry) => entry.name === "get_operator_usage",
     );
-    expect(tool?.outputSchema).toMatchObject({
+    expect(tool?.outputSchema).toMatchObject({ properties: { workspaces: { type: "array" } } });
+    expect(mcpToolOutputJsonSchema(MCP_OPERATOR_TOOLS[0])).toMatchObject({
       properties: {
         workspaces: {
           items: {
