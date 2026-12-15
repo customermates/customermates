@@ -56,7 +56,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -195,7 +195,7 @@
             }
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -3262,7 +3262,7 @@
             }
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -6599,7 +6599,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -7368,7 +7368,7 @@
             }
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -7540,7 +7540,7 @@
             "maximum": 10
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -7878,7 +7878,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -8336,7 +8336,7 @@
             }
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -11068,7 +11068,7 @@
             "description": "create requires typeId and fields; update requires ref, expectedVersion and fields, where a field entry is { fieldId, value } or, for Formatted text and Text fields, { fieldId, append } to add text after the current value (an update that only appends cannot conflict with a newer version); an update may carry placement to move the record in the list's manual order; delete requires ref and expectedVersion and moves the record (with its sub-list rows and cascaded records) to Trash, where it stays restorable for 30 days; permanent: true deletes it permanently right away and erases its values from history. link/unlink require relationId, source and target. updateMany/deleteMany require targets with each ref and expectedVersion; updateMany requires fields and applies the same patch to every target atomically; deleteMany moves every target to Trash (permanent: true deletes them permanently). Only the fields of that action are allowed. Phone numbers, email addresses and social profiles are not fields: create and update carry them as identities inside this mutation object (with fields: [] when nothing else changes), and the list replaces the record's contact details, so it includes the ones to keep."
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -11685,7 +11685,7 @@
             "exclusiveMinimum": 0
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -12050,7 +12050,7 @@
             "maximum": 1000
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -14135,7 +14135,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -14742,7 +14742,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -14788,7 +14788,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -14920,7 +14920,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -20091,7 +20091,7 @@
             "pattern": "^[a-f0-9]{64}$"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -20670,7 +20670,7 @@
             "maximum": 500
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -21472,7 +21472,7 @@
             "maxLength": 200
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -22063,7 +22063,7 @@
             "minimum": 1
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -23474,7 +23474,7 @@
             "additionalProperties": false
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -24710,7 +24710,7 @@
             "minimum": 1
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -25220,7 +25220,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -25905,7 +25905,7 @@
             "additionalProperties": false
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -27578,7 +27578,7 @@
             "additionalProperties": false
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -28175,7 +28175,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -28959,7 +28959,7 @@
             "additionalProperties": false
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -29223,7 +29223,7 @@
             "type": "boolean"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -29832,7 +29832,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -30653,7 +30653,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31011,7 +31011,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31124,7 +31124,7 @@
             "maxLength": 998
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31300,7 +31300,7 @@
             "format": "date-time"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31424,7 +31424,7 @@
             }
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31484,7 +31484,7 @@
             "description": "Opaque revision of the draft, as returned when it was saved"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31551,7 +31551,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31613,7 +31613,7 @@
             "description": "Id of the target folder, taken from the thread's folder.moveTargets; a folder name is not accepted"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -31733,7 +31733,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -32452,7 +32452,7 @@
             "description": "Which channel to connect: google (Gmail), outlook, imap (any other email via IMAP/SMTP), whatsapp, linkedin (Classic), linkedin_sales_navigator, linkedin_recruiter, instagram, telegram, facebook (Messenger)."
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -32628,7 +32628,7 @@
             "type": "boolean"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -32894,7 +32894,7 @@
             "maxLength": 1000
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -33468,7 +33468,7 @@
             }
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -34428,7 +34428,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -34539,7 +34539,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -34621,7 +34621,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -34740,7 +34740,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -34862,7 +34862,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -34984,7 +34984,7 @@
             "format": "uuid"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -35562,7 +35562,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -35941,7 +35941,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -36068,7 +36068,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -36176,7 +36176,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -36275,7 +36275,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -36405,7 +36405,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -37245,7 +37245,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -37957,7 +37957,7 @@
             "maximum": 86400
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -39279,7 +39279,7 @@
             "maxLength": 500
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -40017,7 +40017,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -40605,7 +40605,7 @@
             "maximum": 100
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -40790,7 +40790,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -40872,7 +40872,7 @@
             ]
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -41114,7 +41114,7 @@
             "additionalProperties": false
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -41474,7 +41474,7 @@
             "description": "The full question or problem description, including relevant context."
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -41523,7 +41523,7 @@
             "description": "Search terms for workspace Knowledge Base content, file text, CRM record names, and product documentation"
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -41650,7 +41650,7 @@
             "minimum": 0
           },
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
@@ -42195,7 +42195,7 @@
         "type": "object",
         "properties": {
           "workspace": {
-            "description": "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
+            "description": "Workspace slug or id; needed only when the account has several usable workspaces.",
             "type": "string",
             "minLength": 1
           }
