@@ -18,7 +18,7 @@ Customermates is a Next.js application with one domain layer shared by the UI, R
 | `core/` | Framework primitives: dependency injection (`core/di.ts`), decorators, validation, errors, API helpers, storage drivers, retrieval, commercial plan catalog, base classes |
 | `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, workspaces in `features/workspace/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
 | `ee/` | Separately licensed enterprise code: subscription, messaging, calendar, hosted assistant (`agent-chat`), AI workspace setup (`workspace-setup`), routines, Knowledge Base crawl and retrieval, operator console, lifecycle, scripts |
-| `app/` | Next.js pages, server actions, REST, MCP, webhooks, cron, messaging adapters |
+| `app/` | Next.js pages, server actions, REST, MCP, webhooks, cron, messaging adapters, the client root store (`app/stores/`) |
 | `components/` | Shared UI, forms, data views, editor, design-system composition |
 | `workflows/` | Durable workflow orchestrators and steps |
 | `prisma/` | PostgreSQL schema, migrations, synthetic seed (including one demo workspace per solution in `prisma/seeds/solutions/`) |
@@ -26,6 +26,19 @@ Customermates is a Next.js application with one domain layer shared by the UI, R
 | `tests/e2e/` | Playwright browser journeys against a local production build |
 | `content/` | Public and product docs as MDX, mirrored across content locales; a missing locale is a 404, never fallback prose |
 | `i18n/` | Locale registry and one complete JSON message bundle per routing locale |
+
+## Dependency direction
+
+Imports point downward: `app` → `components` → `features` and `ee` → `core`.
+
+- `app` composes everything: routes, server actions, adapters and the client root store. It may import from every layer.
+- `components` is reusable UI. It may import `features`, `ee` and `core`, never `app`.
+- `features` (open core) and `ee` (enterprise) hold the domain. They may import `core` and each other, never `app` or `components`. Their mutual edges and the `ee` licence boundary are a separate rule.
+- `core` holds framework primitives and imports none of the four layers above it. What `core` needs from above is passed in: the client stores reach the composed root store through the `RootStore` interface (`core/stores/root.store.ts`, extended by `app/stores/root.store.ts`), `BaseDataViewStore` calls its view actions through `rootStore.dataViewActions`, and server code receives implementations through `core/di.ts`.
+
+Tests (`__tests__/`, `*.test.ts(x)`), `tests/`, `scripts/`, `prisma/` and root configuration files are outside the rule. Aliased (`@/…`) and relative imports, `export … from` and dynamic `import()` all count.
+
+ESLint enforces the rule with `import/no-restricted-paths`, one override per layer in `.eslintrc.json`. The files that still import upward are listed in the overrides after them; each listing names the edges it still enforces for those files. `tests/conventions/dependency-direction.test.ts` computes the upward imports itself and fails when a file breaks the rule without being listed, when a listed edge no longer exists, and when the list gains an entry that the merge base with `origin/main` does not have. The list only shrinks: fix an upward import by moving the code to the layer it belongs to or by passing it in from above, then remove the entry.
 
 ## Request path
 

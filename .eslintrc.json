@@ -82,6 +82,380 @@
       }
     },
     {
+      "excludedFiles": ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"],
+      "files": ["components/**/*.ts", "components/**/*.tsx"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "components/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./components"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "excludedFiles": ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"],
+      "files": ["features/**/*.ts", "features/**/*.tsx"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "features/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./features"
+              },
+              {
+                "from": "./components",
+                "message": "features/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./features"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "excludedFiles": ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"],
+      "files": ["ee/**/*.ts", "ee/**/*.tsx"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "ee/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./ee"
+              },
+              {
+                "from": "./components",
+                "message": "ee/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./ee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "excludedFiles": ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"],
+      "files": ["core/**/*.ts", "core/**/*.tsx"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "core/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./components",
+                "message": "core/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./features",
+                "message": "core/ must not import from features/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./ee",
+                "message": "core/ must not import from ee/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "components/acquisition/public-ad-attribution-consent.tsx",
+        "components/ai-connection/ai-connection.store.ts",
+        "components/data-view/filter-palette/inputs/use-filter-select-items.tsx",
+        "components/data-view/views/share-view-dialog.tsx",
+        "components/data-view/views/use-view-ai.ts",
+        "components/data-view/views/view-actions.ts",
+        "components/incoming-webhook/incoming-webhooks-page-view.tsx",
+        "components/keyboard/command-registry.ts",
+        "components/marketing/ad-landing-page.tsx",
+        "components/marketing/hero-particle-field.tsx",
+        "components/marketing/product-film.tsx",
+        "components/marketing/templates/template-detail.tsx",
+        "components/marketing/templates/template-hub.tsx",
+        "components/marketing/use-case-capture.tsx",
+        "components/public-form/public-form-actions-adapter.ts",
+        "components/records/record-activity-filters.tsx",
+        "components/records/record-choices.store.ts",
+        "components/records/record-compose-recovery.tsx",
+        "components/records/record-operation-progress.tsx",
+        "components/records/scoped-records-sheet.tsx",
+        "components/records/workspace-record-editor.tsx",
+        "components/shared/p13n-persistence-channel.ts",
+        "components/wiki/wiki-homepage-setup.tsx"
+      ],
+      "rules": {
+        "import/no-restricted-paths": "off"
+      }
+    },
+    {
+      "files": [
+        "features/messaging/activities/record-activity-views.store.ts",
+        "features/messaging/activities/use-record-activities.ts"
+      ],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./components",
+                "message": "features/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./features"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["features/workspace/remove-workspace-member.interactor.ts"],
+      "rules": {
+        "import/no-restricted-paths": "off"
+      }
+    },
+    {
+      "files": [
+        "features/acquisition/campaign-link.ts",
+        "features/auth/auth.service.ts",
+        "features/command-palette/search-catalog-corpus.ts",
+        "features/command-palette/search-command-catalog.interactor.ts",
+        "features/company/invite-users-by-email.interactor.ts",
+        "features/contact/send-contact-inquiry.interactor.ts",
+        "features/data-transfer/spreadsheet/spreadsheet-conversion.ts",
+        "features/docs/app-links.ts",
+        "features/feedback/feedback.creator.ts",
+        "features/mcp-tools/untrusted-record-content.ts",
+        "features/messaging/activities/activities-detail-modal.tsx",
+        "features/messaging/activities/activities-list.tsx",
+        "features/messaging/activities/activities-row.tsx",
+        "features/messaging/activities/activity-record-chips.tsx",
+        "features/messaging/activities/activity-timeline-skeleton.tsx",
+        "features/messaging/activities/audit-detail.tsx",
+        "features/messaging/activities/change-value-descriptor.ts",
+        "features/messaging/activities/change-value.tsx",
+        "features/messaging/activities/notes-diff.tsx",
+        "features/messaging/activities/record-activities-panel.tsx",
+        "features/messaging/activities/record-audit-detail.tsx",
+        "features/messaging/message-body.tsx",
+        "features/notifications/email-notification-mailer.ts",
+        "features/records/record-write.service.ts",
+        "features/wiki/wiki-content.ts",
+        "features/wiki/wiki-link-targets.ts",
+        "features/wiki/wiki-markdown-links.ts",
+        "features/wiki/wiki.schema.ts"
+      ],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "features/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./features"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ee/agent-chat/ui-anchors.ts", "ee/agent-chat/ui-targets.ts"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./components",
+                "message": "ee/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./ee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "ee/calendar/booking-mailer.ts",
+        "ee/command-resolver/resolve-command.interactor.ts",
+        "ee/lifecycle/deactivate-users-after-subscription-grace-period.interactor.ts",
+        "ee/lifecycle/send-legal-document-notices.interactor.ts",
+        "ee/lifecycle/send-trial-extension-offer.interactor.ts",
+        "ee/lifecycle/send-welcome-and-demo.interactor.ts",
+        "ee/messaging/connect/delete-accounts-for-plan.interactor.ts",
+        "ee/messaging/provider-icon.ts",
+        "ee/subscription/process-lemon-squeezy-webhook.interactor.ts",
+        "ee/subscription/sync-free-plan-pauses.interactor.ts",
+        "ee/subscription/unrecorded-subscription-check.ts",
+        "ee/workspace-setup/workspace-setup-wire.ts"
+      ],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "ee/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./ee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "core/fumadocs/docs-code-block.tsx",
+        "core/fumadocs/docs-demo.tsx",
+        "core/fumadocs/markdown-base-components.tsx",
+        "core/fumadocs/schemas/common.ts",
+        "core/fumadocs/status-icon.tsx",
+        "core/validation/rich-text-document.ts"
+      ],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "core/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./features",
+                "message": "core/ must not import from features/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./ee",
+                "message": "core/ must not import from ee/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["core/fumadocs/mdx-components.tsx", "core/marketing/ad-landing-pages.ts"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "core/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./ee",
+                "message": "core/ must not import from ee/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["core/di.ts", "core/openapi/openapi-spec.ts"],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "core/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./components",
+                "message": "core/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "core/auth/better-auth.ts",
+        "core/base/grouping/grouping.schema.ts",
+        "core/base/query-params-precheck.interactor.ts",
+        "core/base/user-accessor.ts",
+        "core/content/derived-tokens.ts",
+        "core/data-view/column-presentation.schema.ts",
+        "core/decorators/background-tenant.ts",
+        "core/decorators/resolve-tenant-user.ts",
+        "core/decorators/tenant-context.ts",
+        "core/errors/scrub-ad-identifiers.ts",
+        "core/fumadocs/mcp-install-snippet.tsx",
+        "core/templates/compile-template-support.ts",
+        "core/templates/compile-template.ts",
+        "core/templates/template-fields.ts",
+        "core/templates/template-page-model.ts",
+        "core/templates/template-prompt.ts",
+        "core/templates/template-rule-inputs.ts",
+        "core/templates/template-setup-plan.ts",
+        "core/templates/template-spec.schema.ts",
+        "core/templates/template-validation.ts",
+        "core/types/filter-field-value-kind.ts",
+        "core/validation/validate-event.ts"
+      ],
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "from": "./app",
+                "message": "core/ must not import from app/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./components",
+                "message": "core/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              },
+              {
+                "from": "./ee",
+                "message": "core/ must not import from ee/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "target": "./core"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["**/*.json", "**/*.jsonc", "**/*.json5"],
       "parser": "jsonc-eslint-parser",
       "plugins": ["jsonc"],
@@ -202,6 +576,11 @@
     "unused-imports/no-unused-vars": "off"
   },
   "settings": {
+    "import/resolver": {
+      "typescript": {
+        "project": "./tsconfig.json"
+      }
+    },
     "react": {
       "version": "detect"
     }
