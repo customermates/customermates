@@ -16,7 +16,13 @@ import { mcpToolResultText } from "@/features/mcp-tools/mcp-tool";
 import { mcpToolInputSchema } from "@/features/mcp-tools/mcp-workspace-argument";
 import { ALL_MCP_TOOLS, mcpAlwaysOnToolsForAppMode } from "@/features/mcp-tools/tool-registry";
 
-import { createWorkspaceTool, getWorkspaceSetupStatusTool, listWorkspacesTool } from "../account-workspace.mcp-tools";
+import {
+  createWorkspaceTool,
+  directoryCreateWorkspaceTool,
+  directoryListWorkspacesTool,
+  getWorkspaceSetupStatusTool,
+  listWorkspacesTool,
+} from "../account-workspace.mcp-tools";
 
 describe("account workspace MCP tools", () => {
   beforeEach(() => {
@@ -288,5 +294,92 @@ describe("account workspace MCP tools", () => {
     expect(result).toMatchObject({
       failure: { issues: [expect.objectContaining({ customCode: CustomErrorCode.workspaceDailyLimitReached })] },
     });
+  });
+});
+
+describe("account workspace MCP tools in the directory edition", () => {
+  const PROMOTION = /trialDaysLeft|keepsItRunning|lostOnFree|choosePlanUrl|settings\/billing/u;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("lists workspaces with the plan id and free-plan flag only", async () => {
+    const plan = {
+      plan: "pro",
+      onFreePlan: false,
+      trialDaysLeft: 2,
+      lostOnFree: [{ kind: "routines", count: 1 }],
+      keepsItRunning: "pro",
+      choosePlanUrl: "https://app.example/w/acme/settings/billing",
+    };
+    const workspace = {
+      name: "Acme",
+      slug: "acme",
+      companyId: "company-a",
+      role: "Admin",
+      isAdmin: true,
+      setUp: true,
+      records: 3,
+      usable: true,
+      unavailableReason: null,
+      unavailableExplanation: null,
+    };
+    calls.list.mockResolvedValue({
+      ok: true,
+      data: { canCreateWorkspace: true, workspaces: [{ ...workspace, plan }] },
+    });
+
+    const result = await directoryListWorkspacesTool.execute();
+
+    const expected = {
+      canCreateWorkspace: true,
+      workspaces: [{ ...workspace, plan: { plan: "pro", onFreePlan: false } }],
+    };
+    expect(result).toEqual({ text: expect.any(String), structuredContent: expected });
+    expect(directoryListWorkspacesTool.outputSchema.safeParse(expected).success).toBe(true);
+    expect(mcpToolResultText(result)).not.toMatch(PROMOTION);
+    expect(directoryListWorkspacesTool.description).not.toMatch(PROMOTION);
+    expect(directoryListWorkspacesTool.description).toContain("https://customermates.com/en/pricing");
+  });
+
+  it("points a second workspace without a plan to the pricing page, not to billing", async () => {
+    calls.create.mockResolvedValue({ ok: true, data: { companyId: "company-n", slug: "second-co", trial: false } });
+    calls.setup.mockResolvedValue({
+      ok: false,
+      error: createZodError("Connecting channels requires an active subscription.", [], {
+        entitlement: "paidSubscriptionRequired",
+      }),
+    });
+
+    const result = await directoryCreateWorkspaceTool.execute(
+      directoryCreateWorkspaceTool.inputSchema.parse({ name: "Second", teamSize: "solo", description: "A bakery." }),
+    );
+
+    const content = directoryCreateWorkspaceTool.outputSchema.parse(
+      (result as { structuredContent: unknown }).structuredContent,
+    );
+    expect(content).toMatchObject({ trial: false, pricingUrl: "https://customermates.com/en/pricing" });
+    expect(content.setup?.reason).toContain("no active plan and no trial, so Mate cannot build it");
+    expect(content.setup?.reason).toContain("What each plan includes: https://customermates.com/en/pricing");
+    expect(mcpToolResultText(result)).not.toMatch(PROMOTION);
+    expect(directoryCreateWorkspaceTool.description).not.toMatch(PROMOTION);
+  });
+
+  it("returns no pricing link for a workspace that starts with the trial", async () => {
+    calls.create.mockResolvedValue({ ok: true, data: { companyId: "company-n", slug: "new-co", trial: true } });
+
+    const result = await directoryCreateWorkspaceTool.execute(
+      directoryCreateWorkspaceTool.inputSchema.parse({ name: "New", teamSize: "solo" }),
+    );
+
+    expect(result).toMatchObject({ structuredContent: { trial: true, pricingUrl: null } });
+    expect(JSON.stringify(result)).not.toContain("choosePlanUrl");
+  });
+
+  it("keeps the default tools' descriptions and outputs", () => {
+    expect(listWorkspacesTool.description).toContain("choosePlanUrl");
+    expect(createWorkspaceTool.description).toContain("choosePlanUrl");
+    expect(Object.keys((createWorkspaceTool.outputSchema as z.ZodObject).shape)).toContain("choosePlanUrl");
   });
 });
