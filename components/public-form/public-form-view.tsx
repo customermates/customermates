@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { runUserAction } from "@/core/errors/report-application-error";
+import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { brandStyle } from "@/features/workspace-brand/brand-color";
 
@@ -147,7 +147,8 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
         const first = Object.keys(result.errors)[0];
         if (first) focusAnswer(first);
       } else setPhase({ kind: "blocked" });
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       setPhase({ kind: "blocked" });
     } finally {
       setSending(false);

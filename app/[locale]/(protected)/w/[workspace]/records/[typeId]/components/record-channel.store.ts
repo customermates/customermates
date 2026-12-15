@@ -4,6 +4,7 @@ import type { RecordIdentityProvider } from "@/generated/prisma";
 import type { RecordEditorStore } from "./record-editor.store";
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { Debouncer, SEARCH_DEBOUNCE_MS } from "@/core/utils/debounce";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -200,6 +201,7 @@ export class RecordChannelStore {
         }
       } catch (error) {
         if (notifyIfWorkspaceChanged(error)) return;
+        captureApplicationError(error);
       }
       if (!this.current(generation, query)) return;
     }

@@ -5,6 +5,7 @@ import type { McpTool } from "@/features/docs/mcp-install-snippet";
 import { makeAutoObservable, runInAction } from "mobx";
 
 import { createApiKeyAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { API_KEY_MAX_EXPIRATION_SECONDS } from "@/features/api-key/api-key-expiration";
 
 export const AI_CONNECTION_PROVIDERS = ["claude", "openai", "cursor", "gemini", "grok", "langdock"] as const;
@@ -263,7 +264,8 @@ export class AiConnectionStore {
         this.credentials = { ...this.credentials, [tool]: credential };
       });
       return { status: "created", credential };
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       if (generation !== this.credentialGeneration) return { status: "ignored" };
       runInAction(() => {
         this.errorTool = tool;

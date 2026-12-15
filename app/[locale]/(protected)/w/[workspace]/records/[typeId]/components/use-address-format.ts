@@ -4,6 +4,8 @@ import type { AddressCountryFormat, AddressFormatSource } from "@/features/addre
 
 import { useEffect, useState } from "react";
 
+import { captureApplicationError } from "@/core/errors/report-application-error";
+
 let loading: Promise<AddressFormatSource> | null = null;
 
 function loadAddressFormats(): Promise<AddressFormatSource> {
@@ -21,12 +23,9 @@ export function useAddressFormat(countryCode: string | null): AddressCountryForm
   const [formatOf, setFormatOf] = useState<AddressFormatSource | null>(null);
   useEffect(() => {
     let active = true;
-    loadAddressFormats().then(
-      (source) => {
-        if (active) setFormatOf(() => source);
-      },
-      () => undefined,
-    );
+    loadAddressFormats().then((source) => {
+      if (active) setFormatOf(() => source);
+    }, captureApplicationError);
     return () => {
       active = false;
     };

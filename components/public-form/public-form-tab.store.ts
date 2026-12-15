@@ -10,6 +10,8 @@ import type { DraftField, DraftRepairs, DraftTexts, FormDraft } from "./public-f
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 
+import { captureApplicationError } from "@/core/errors/report-application-error";
+
 import { afterSubmitChain } from "./public-form-after-submit";
 import { NO_DRAFT_REPAIRS, initialDraft, previewForm, repairDraft, validDraftConfig } from "./public-form-draft";
 
@@ -167,7 +169,8 @@ export class PublicFormTabStore {
     try {
       const result = await this.actions.loadRules();
       return result.ok ? result.data.items : [];
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       return [];
     }
   };

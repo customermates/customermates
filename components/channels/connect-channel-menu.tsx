@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { connectedChannels } from "@/components/keyboard/connect-intent";
 import { useRootStore } from "@/core/stores/root-store.provider";
-import { runUserAction } from "@/core/errors/report-application-error";
+import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 
@@ -120,7 +120,7 @@ export const ConnectChannelButton = observer(
   ({ id, label, channels }: { id: string; label: string; channels?: readonly ConnectChannel[] }) => {
     const { connectedAccountsStore } = useRootStore();
     useEffect(() => {
-      void connectedAccountsStore.ensureLoaded().catch(() => undefined);
+      void connectedAccountsStore.ensureLoaded().catch(captureApplicationError);
     }, [connectedAccountsStore]);
     return (
       <DropdownMenu>

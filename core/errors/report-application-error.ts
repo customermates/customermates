@@ -2,6 +2,7 @@ import type { ExternalToast } from "sonner";
 
 import { captureError } from "./client-reporter";
 import { isReportableError } from "./reportable-error";
+import { isWorkspaceChangedError, isWorkspaceChangedFailure } from "./workspace-changed";
 import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "./workspace-changed-notice";
 
 export { notifyWorkspaceChanged, registerWorkspaceChangedHandler } from "./workspace-changed-notice";
@@ -23,12 +24,22 @@ export function registerApplicationErrorHandler(handler: ApplicationErrorHandler
   };
 }
 
+function captureUnlessDemo(error: unknown): void {
+  if (!isDemoEnvironment() && isReportableError(error)) captureError(error);
+}
+
 export function reportApplicationError(error: unknown, options?: ExternalToast): void {
   if (notifyIfWorkspaceChanged(error) || hasWorkspaceChanged()) return;
 
-  if (!isDemoEnvironment() && isReportableError(error)) captureError(error);
+  captureUnlessDemo(error);
 
   activeHandler?.(error, ...(options ? [options] : []));
+}
+
+export function captureApplicationError(error: unknown): void {
+  if (isWorkspaceChangedError(error) || isWorkspaceChangedFailure(error) || hasWorkspaceChanged()) return;
+
+  captureUnlessDemo(error);
 }
 
 export function runUserAction(action: () => unknown): void {
