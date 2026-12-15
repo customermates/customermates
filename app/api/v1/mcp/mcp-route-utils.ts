@@ -1,5 +1,7 @@
 import { createMcpHandler } from "mcp-handler";
+import { ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import * as ErrorReporter from "@/core/observability/server";
+import { mcpToolDefinitions } from "@/features/mcp-tools/tool-definitions";
 
 import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
 import { executeMcpTool, type McpTool } from "@/features/mcp-tools/mcp-tool";
@@ -208,6 +210,9 @@ function registerAllTools(
       },
     );
   }
+  if (tools.length === 0) return;
+  const definitions = mcpToolDefinitions(tools);
+  server.server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: definitions }));
 }
 
 type McpServer = Parameters<Parameters<typeof createMcpHandler>[0]>[0];
