@@ -21,7 +21,7 @@ import { appDirectory, buildAppCopy, e2eEnvironment, sourceDigest, syncAppCopy, 
 import { prepareDatabase } from "./lib/database.mjs";
 import { defaultParallel, memoryBudgetGb, offloadMemoryStop } from "./lib/memory-budget.mjs";
 import { compareWithBaseline, mergeOutcomes, parseTarget, TARGETS, testOutcomes } from "./lib/e2e-results.mjs";
-import { localShardCount, offloadGroups } from "./lib/playwright-plan.mjs";
+import { offloadGroups, shardsPerTarget as plannedShards } from "./lib/playwright-plan.mjs";
 import { dropDatabase, ensureCluster, recreateDatabase } from "./lib/postgres.mjs";
 import { assignShards } from "./lib/vitest-results.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, pool, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
@@ -68,7 +68,9 @@ const parallel =
   Number(options.parallel) ||
   defaultParallel({ cores, budgetGb: memoryGb, projects: local.map((target) => parseTarget(target).project) });
 const requestedShards = Number(options.shards) || Math.max(1, Math.floor(parallel / Math.max(1, local.length)));
-const shardsPerTarget = options.remote ? requestedShards : localShardCount(requestedShards);
+const shardsPerTarget = plannedShards({ requested: requestedShards, remote: options.remote, ci: Boolean(process.env.CI) });
+if (options.shardIndex && Number(options.shardIndex) > shardsPerTarget)
+  throw new Error(`--shard-index ${options.shardIndex} is beyond the ${shardsPerTarget} shards per target, so it would run no test.`);
 
 const DURATION_FILES = [resolve(REPO_ROOT, ".runs/verify/e2e-durations.json"), resolve(REPO_ROOT, "tests/e2e/durations.json")];
 

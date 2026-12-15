@@ -7,6 +7,7 @@ import {
   localShardCount,
   offloadedTargets,
   offloadGroups,
+  shardsPerTarget,
 } from "../lib/playwright-plan.mjs";
 
 describe("Playwright placement for the verify tiers", () => {
@@ -35,6 +36,12 @@ describe("Playwright placement for the verify tiers", () => {
       ["cloud-chromium", "cloud-firefox", "cloud-webkit", "cloud-mobile"],
       ["self-hosted-chromium"],
     ]);
+  });
+
+  it("keeps the requested shard count in CI and on the test VM, so CI's --shard-index still covers the suite", () => {
+    expect(shardsPerTarget({ requested: 8, remote: false, ci: true })).toBe(8);
+    expect(shardsPerTarget({ requested: 4, remote: true, ci: false })).toBe(4);
+    expect(shardsPerTarget({ requested: 8, remote: false, ci: false })).toBe(2);
   });
 
   it("caps local shards per target at two", () => {
