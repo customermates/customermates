@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ActivityEntryDto, ActivityKind } from "@/ee/messaging/activities/activities.schema";
 import type { RecordActivitiesInput, RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
 import { ACTIVITY_KINDS } from "@/ee/messaging/activities/activities.schema";
-import { getRecordActivitiesAction } from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { activityEntryKey } from "./activity-entry-key";
@@ -13,6 +12,7 @@ export function useRecordActivities(query: RecordActivityQuery) {
   const key = JSON.stringify(query);
   const stableQuery = useMemo(() => JSON.parse(key) as RecordActivityQuery, [key]);
   const root = useRootStore();
+  const { recordActivityActions } = root;
   const [items, setItems] = useState<ActivityEntryDto[]>([]);
   const [available, setAvailable] = useState<ActivityKind[]>([...ACTIVITY_KINDS]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +30,7 @@ export function useRecordActivities(query: RecordActivityQuery) {
       setLoading(true);
       setError(false);
       try {
-        const result = await getRecordActivitiesAction({
+        const result = await recordActivityActions.getRecordActivitiesAction({
           ...stableQuery,
           cursor: older ? cursor.current : null,
           limit: 25,
@@ -60,7 +60,7 @@ export function useRecordActivities(query: RecordActivityQuery) {
         }
       }
     },
-    [stableQuery],
+    [recordActivityActions, stableQuery],
   );
   useEffect(() => {
     void load();

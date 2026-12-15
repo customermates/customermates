@@ -12,11 +12,6 @@ import {
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
 import type { RecordActivitiesInput } from "@/ee/messaging/activities/record-activities.schema";
 import { ALL_VIEW_KEY, SURFACE } from "@/core/data-view/data-view-keys";
-import {
-  getRecordActivityPresentationAction,
-  getRecordActivitiesAction,
-  getTrashedRecordActivitiesAction,
-} from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
 import { activityViewFilters } from "@/ee/messaging/activities/record-activity-view";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { activityEntryKey } from "./activity-entry-key";
@@ -88,7 +83,7 @@ export class RecordActivityViewsStore extends BaseDataViewStore<ActivityEntryDto
   protected override async refreshAction(params?: GetQueryParams) {
     this.generation += 1;
     return actionData(
-      getRecordActivityPresentationAction({
+      this.rootStore.recordActivityActions.getRecordActivityPresentationAction({
         record: this.record,
         params: { ...params, viewId: params?.viewId ?? this.initialView },
         includeTrashed: this.includeTrashed,
@@ -107,6 +102,7 @@ export class RecordActivityViewsStore extends BaseDataViewStore<ActivityEntryDto
         if (!this.disposed) this.restoreQueryDraft();
         return;
       }
+      const { getRecordActivitiesAction, getTrashedRecordActivitiesAction } = this.rootStore.recordActivityActions;
       const read = this.includeTrashed ? getTrashedRecordActivitiesAction : getRecordActivitiesAction;
       const result = await read({
         scope: { records: this.record ? [this.record] : [], typeIds: [] },

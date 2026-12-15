@@ -18,6 +18,10 @@ function setParams(params: Record<string, string>) {
 const rootStore = {
   dataViewActions: { saveDataViewStateAction: vi.fn(), selectDataViewAction: vi.fn(() => Promise.resolve()) },
   localeStore: { getTranslation: (key: string) => key },
+  recordActivityActions: {
+    getRecordActivitiesAction: mocked.action,
+    getRecordActivityPresentationAction: mocked.presentation,
+  },
   recordWorkspaceStore: {
     subscribe: (fn: () => unknown) => {
       mocked.listeners.add(fn);
@@ -50,10 +54,6 @@ vi.mock("@/components/data-view/header/filter-popover", () => ({
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () => (key: string) => key,
-}));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({
-  getRecordActivitiesAction: mocked.action,
-  getRecordActivityPresentationAction: mocked.presentation,
 }));
 vi.mock("@/i18n/navigation", () => ({
   useWorkspaceSlug: () => mocked.slug,

@@ -232,26 +232,6 @@
       }
     },
     {
-      "files": [
-        "features/messaging/activities/record-activity-views.store.ts",
-        "features/messaging/activities/use-record-activities.ts"
-      ],
-      "rules": {
-        "import/no-restricted-paths": [
-          "error",
-          {
-            "zones": [
-              {
-                "from": "./components",
-                "message": "features/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
-                "target": "./features"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
       "files": ["features/workspace/remove-workspace-member.interactor.ts"],
       "rules": {
         "import/no-restricted-paths": "off"

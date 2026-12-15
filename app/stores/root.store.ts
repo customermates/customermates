@@ -77,6 +77,11 @@ import { AgentChatStore } from "@/app/components/agent-chat/agent-chat.store";
 import { AgentUiControlStore } from "@/app/components/agent-chat/ui-control.store";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction } from "@/app/actions";
+import {
+  getRecordActivityPresentationAction,
+  getRecordActivitiesAction,
+  getTrashedRecordActivitiesAction,
+} from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
 
 type ComposedRootStore = RootStore;
 
@@ -89,6 +94,11 @@ export class RootStore {
   private readonly modalStores = new Set<BaseModalStore<any>>();
   public readonly navigationGuard = new NavigationGuardController();
   public readonly dataViewActions = { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction };
+  public readonly recordActivityActions = {
+    getRecordActivitiesAction,
+    getRecordActivityPresentationAction,
+    getTrashedRecordActivitiesAction,
+  };
 
   private _apiKeysStore?: ApiKeysStore;
   private _connectedAppsStore?: ConnectedAppsStore;
