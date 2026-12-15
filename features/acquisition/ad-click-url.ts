@@ -65,15 +65,16 @@ export function normalizeAdClick(input: unknown, clickedAt = new Date()): AdClic
 
   const params = searchParams(search);
   const candidates = AD_IDENTIFIER_KINDS.flatMap((kind) => params.getAll(kind).map((value) => ({ kind, value })));
-  if (candidates.length !== 1) return null;
+  const providers = new Set(candidates.map(({ kind }) => adProviderForIdentifierKind(kind)));
+  const kinds = new Set(candidates.map(({ kind }) => kind));
+  if (providers.size !== 1 || kinds.size !== candidates.length) return null;
+  if (!candidates.every(({ value }) => isAdIdentifierValue(value))) return null;
 
   const candidate = candidates[0];
   if (!candidate) return null;
 
   const provider = adProviderForIdentifierKind(candidate.kind);
   if (!provider) return null;
-
-  if (!isAdIdentifierValue(candidate.value)) return null;
 
   return { provider, kind: candidate.kind, value: candidate.value, clickedAt: clickedAt.toISOString() };
 }
