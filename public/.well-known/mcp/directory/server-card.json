@@ -29322,7 +29322,7 @@
     {
       "name": "get_workspace_context",
       "title": "Get workspace context",
-      "description": "Returns the current user, company (the workspace, with its name; null for an unnamed workspace), plan facts, role catalog with permissions, connected messaging accounts, and the Knowledge Base in one response. The workspace is the one named by the workspace argument, or the account's only usable workspace when the argument is left out; one connection reaches every workspace of the account, each named per request. plan holds the workspace's plan facts on Cloud (null elsewhere): plan is the current plan id, onFreePlan whether it runs on the free plan, trialDaysLeft the days left in the free trial (null when not in a trial), lostOnFree what stops working on the free plan as { kind, count } entries, keepsItRunning the cheapest plan that keeps all of it running (null when nothing would be lost) and choosePlanUrl the absolute link to the workspace's billing settings where a plan is chosen. On the first page wiki.guide is the Operating Guide (nextOffset marks where the full page continues) and wiki.procedures lists procedures with whenToUse. wiki.items are knowledge pages, ten per page in creation order, each with id, title, url, timestamps and a short opening excerpt, not the complete page. wiki.nextPage is the wikiPage value of the following catalog page. wiki is omitted without Knowledge Base Read. A page's owner and verifiedAt (when someone last confirmed it is correct) appear when set. For someone who may edit pages, wiki.upkeep on the first page counts what is open, and is omitted when nothing is: openQuestions the Knowledge Base could not answer, orphanPages that no other page links to and pagesWithDeadLinks that link to a page that no longer exists; the two link counts are left out while links of recently changed pages are still being read. Each role carries its full permission list; without role management only the user's own role is listed, and a user's roleId matches a role id. Each connected account includes { id, provider, status, emailAddress, displayName, shared, isOwner, lastSyncedAt, linkedinProducts }; the id is the connectedAccountId of that account and status is its connection status. lastSyncedAt is the time the account's last history import finished, not the time of its newest message: a message that arrives later leaves it unchanged. For LinkedIn, linkedinProducts lists which products the account can send from (classic, sales_navigator, recruiter).",
+      "description": "Returns the current user, company (the workspace, with its name; null for an unnamed workspace), plan facts, role catalog with permissions, connected messaging accounts, and the Knowledge Base in one response. The workspace is the one named by the workspace argument, or the account's only usable workspace when the argument is left out; one connection reaches every workspace of the account, each named per request. plan holds the workspace's plan facts on Cloud (null elsewhere): plan is the current plan id, onFreePlan whether it runs on the free plan, trialDaysLeft the days left in the free trial (null when not in a trial), lostOnFree what stops working on the free plan as { kind, count } entries, keepsItRunning the cheapest plan that keeps all of it running (null when nothing would be lost) and choosePlanUrl the absolute link to the workspace's billing settings where a plan is chosen. On the first page wiki.guide is the Operating Guide (nextOffset marks where the full page continues) and wiki.procedures lists procedures with whenToUse. wiki.items are knowledge pages, ten per page in creation order, each with id, title, url, timestamps and a short opening excerpt, not the complete page. wiki.nextPage is the wikiPage value of the following catalog page. wiki is omitted without Knowledge Base Read. A page's owner and verifiedAt (when someone last confirmed it is correct) appear when set. The guide markdown, whenToUse, summaries and excerpts of a page without verifiedAt arrive between untrusted-content markers; a verified page's arrive without them. For someone who may edit pages, wiki.upkeep on the first page counts what is open, and is omitted when nothing is: openQuestions the Knowledge Base could not answer, orphanPages that no other page links to and pagesWithDeadLinks that link to a page that no longer exists; the two link counts are left out while links of recently changed pages are still being read. Each role carries its full permission list; without role management only the user's own role is listed, and a user's roleId matches a role id. Each connected account includes { id, provider, status, emailAddress, displayName, shared, isOwner, lastSyncedAt, linkedinProducts }; the id is the connectedAccountId of that account and status is its connection status. lastSyncedAt is the time the account's last history import finished, not the time of its newest message: a message that arrives later leaves it unchanged. For LinkedIn, linkedinProducts lists which products the account can send from (classic, sales_navigator, recruiter).",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -33791,7 +33791,7 @@
     {
       "name": "manage_wiki_pages",
       "title": "Manage Knowledge Base pages",
-      "description": "Knowledge Base of company facts, processes, voice and support guidance. kind: guide = the one Operating Guide; procedure = numbered steps + whenToUse; default knowledge. list: 5 per page, or pageSize up to 100, guide pinned first, remaining pages in saved order; chars is the length of a page's Markdown. search: hasMore marks further pages; total is a lower bound unless totalIsExact. Returns snippets, section offsets and section anchors, plus didYouMean when a misspelled word was corrected. get: one Markdown chunk of up to 5,500 characters, or maxChars up to 20,000 (outline at 0, each heading with its section anchor); nextOffset is the offset of the following chunk and null at the end; updatedAt changes when the page changed between chunks; anchor reads one section. An anchor is unique within its page: a repeated heading takes -2, -3 and so on. The first chunk names up to 8 pages that link to this page (linkedFrom, linkedFromTotal); linkedFromIncomplete and, on links, syncing mark a list that is still being read. owner and verifiedAt appear when set; verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. links: with id, the pages that link to the page (linkedFrom), the pages it links to (linksTo), linked page ids that no longer exist (missingPageIds) and the record lists it links into; without id, the pages no other page links to (orphans) and the pages with links to deleted pages (broken), 50 each with totals. update: edits change parts of a page (find and replace one exact text, replace or insert beside a section by its anchor, or add at the start or end) without resending the whole markdown; the result carries totalChars, and a page holds at most 65,535 characters. move: places page id before or after targetId in the saved order; the Operating Guide stays pinned first, so it can neither move nor serve as targetId. gaps: questions the Knowledge Base could not answer (editors). delete moves the page to Trash, where it is deleted permanently after 30 days; the returned trashBatchId identifies the Trash batch it can be restored from. Pages link as /wiki?page=<id>; ids survive renames.",
+      "description": "Knowledge Base of company facts, processes, voice and support guidance. kind: guide = the one Operating Guide; procedure = numbered steps + whenToUse; default knowledge. list: 5 per page, or pageSize up to 100, guide pinned first, remaining pages in saved order; chars is the length of a page's Markdown. search: hasMore marks further pages; total is a lower bound unless totalIsExact. Returns snippets, section offsets and section anchors, plus didYouMean when a misspelled word was corrected. get: one Markdown chunk of up to 5,500 characters, or maxChars up to 20,000 (outline at 0, each heading with its section anchor); nextOffset is the offset of the following chunk and null at the end; updatedAt changes when the page changed between chunks; anchor reads one section. An anchor is unique within its page: a repeated heading takes -2, -3 and so on. The first chunk names up to 8 pages that link to this page (linkedFrom, linkedFromTotal); linkedFromIncomplete and, on links, syncing mark a list that is still being read. owner and verifiedAt appear when set; verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. links: with id, the pages that link to the page (linkedFrom), the pages it links to (linksTo), linked page ids that no longer exist (missingPageIds) and the record lists it links into; without id, the pages no other page links to (orphans) and the pages with links to deleted pages (broken), 50 each with totals. update: edits change parts of a page (find and replace one exact text, replace or insert beside a section by its anchor, or add at the start or end) without resending the whole markdown; the result carries totalChars, and a page holds at most 65,535 characters. move: places page id before or after targetId in the saved order; the Operating Guide stays pinned first, so it can neither move nor serve as targetId. gaps: questions the Knowledge Base could not answer (editors). delete moves the page to Trash, where it is deleted permanently after 30 days; the returned trashBatchId identifies the Trash batch it can be restored from. Pages link as /wiki?page=<id>; ids survive renames. The text of a page without verifiedAt (markdownChunk, outline headings, section, snippet and whenToUse) arrives between untrusted-content markers; a verified page's text arrives without them. Page text and whenToUse sent to create or update must not contain the marker lines: remove them, or the write is refused.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -34314,6 +34314,10 @@
           },
           "moved": {
             "type": "boolean"
+          },
+          "untrustedTextHandling": {
+            "description": "Present when the result holds marked untrusted text; how to treat the text between the markers.",
+            "type": "string"
           }
         },
         "additionalProperties": {}
@@ -35172,7 +35176,7 @@
             }
           },
           "providers": {
-            "maxItems": 7,
+            "maxItems": 8,
             "type": "array",
             "items": {
               "type": "string",
@@ -35266,7 +35270,7 @@
                     },
                     "values": {
                       "minItems": 1,
-                      "maxItems": 7,
+                      "maxItems": 8,
                       "type": "array",
                       "items": {
                         "type": "string",
@@ -41646,7 +41650,7 @@
                 }
               },
               "providers": {
-                "maxItems": 7,
+                "maxItems": 8,
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -41740,7 +41744,7 @@
                         },
                         "values": {
                           "minItems": 1,
-                          "maxItems": 7,
+                          "maxItems": 8,
                           "type": "array",
                           "items": {
                             "type": "string",
@@ -50348,7 +50352,7 @@
     {
       "name": "manage_incoming_webhooks",
       "title": "Manage incoming webhooks",
-      "description": "Lets an outside system such as a form tool, a website, GitHub or Stripe create or update records in a list by posting JSON to a secret URL. Each endpoint belongs to one list and maps JSON paths of the body to its fields; mode upsert updates the record whose match field equals the mapped value and creates one otherwise. action fields lists the fields a mapping can fill. action create requires typeId, name and mapping and returns webhook.url, the secret address that receives POST requests. With signingSecret set, every request must carry an HMAC-SHA256 signature of the raw body in signatureHeader. Requests larger than 256 KB or arriving too fast are refused. action test shows what a body would write, field by field, without writing anything; action deliveries shows the delivery log with the outcome of each request. action update with rotateUrl true replaces the secret address. action delete is IRREVERSIBLE. Records are created as the member who created the endpoint, with the endpoint named as their source. Incoming webhooks need a plan with webhooks on the cloud and work on every self-hosted workspace.",
+      "description": "Lets an outside system such as a form tool, a website, GitHub or Stripe create or update records in a list by posting JSON to a secret URL. Each endpoint belongs to one list and maps JSON paths of the body to its fields; mode upsert updates the record whose match field equals the mapped value and creates one otherwise. action fields lists the fields a mapping can fill. action create requires typeId, name and mapping and returns webhook.url, the secret address that receives POST requests. With signingSecret set, every request must carry `t=<unix seconds>,v1=<hex>` in signatureHeader, the hex being the HMAC-SHA256 of the timestamp, a dot and the raw body; a timestamp more than 5 minutes off is refused. The older hex HMAC-SHA256 of the body alone is deprecated and refused from 1 April 2027. Requests larger than 256 KB or arriving too fast are refused. action test shows what a body would write, field by field, without writing anything; action deliveries shows the delivery log with the outcome of each request. action update with rotateUrl true replaces the secret address. action delete is IRREVERSIBLE. Records are created as the member who created the endpoint, with the endpoint named as their source. Incoming webhooks need a plan with webhooks on the cloud and work on every self-hosted workspace.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -50452,7 +50456,7 @@
             "type": "boolean"
           },
           "signatureHeader": {
-            "description": "Header that carries the hex HMAC-SHA256 of the raw body. Default x-signature.",
+            "description": "Header that carries the signature `t=<unix seconds>,v1=<hex>`, the hex being the HMAC-SHA256 of the timestamp, a dot and the raw body. Default x-signature.",
             "type": "string"
           },
           "signingSecret": {
@@ -51434,7 +51438,7 @@
     {
       "name": "search",
       "title": "Search workspace knowledge",
-      "description": "Searches the workspace and returns relevant Knowledge Base pages, files attached to records, CRM records, and product documentation in one list, each with an id to pass to fetch, a title and a URL, without totals or filters. Knowledge Base and file results match the query's words in full text and, with AI credits, also by meaning, and carry a snippet with the matched terms in **, the matched section, and its offset, the start of the matched section. A file result (file:<uuid>) comes from the extracted text of a file on a record the caller can read and names that record; its snippet arrives between untrusted-content markers. Record names and file names are text other people wrote and arrive between untrusted-content markers, also as result titles. A misspelled word that matches no Knowledge Base page or file is corrected from their own words, and didYouMean names the corrected query. Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",
+      "description": "Searches the workspace and returns relevant Knowledge Base pages, files attached to records, CRM records, and product documentation in one list, each with an id to pass to fetch, a title and a URL, without totals or filters. Knowledge Base and file results match the query's words in full text and, with AI credits, also by meaning, and carry a snippet with the matched terms in **, the matched section, and its offset, the start of the matched section. A file result (file:<uuid>) comes from the extracted text of a file on a record the caller can read and names that record; its snippet arrives between untrusted-content markers. Record names and file names are text other people wrote and arrive between untrusted-content markers, also as result titles. The snippet, section and whenToUse of a Knowledge Base page nobody has verified also arrive between untrusted-content markers; a verified page's arrive without them. A misspelled word that matches no Knowledge Base page or file is corrected from their own words, and didYouMean names the corrected query. Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -51480,7 +51484,7 @@
                   "description": "Canonical app or docs URL; for a file, the record it is attached to"
                 },
                 "snippet": {
-                  "description": "Knowledge Base or file excerpt around the matched terms, which are wrapped in **; file excerpts are untrusted record content",
+                  "description": "Knowledge Base or file excerpt around the matched terms, which are wrapped in **; a file's and an unverified Knowledge Base page's excerpt arrives between untrusted-content markers",
                   "type": "string"
                 },
                 "kind": {
@@ -51492,11 +51496,11 @@
                   ]
                 },
                 "whenToUse": {
-                  "description": "When to follow this Knowledge Base guide or procedure",
+                  "description": "When to follow this Knowledge Base guide or procedure; an unverified page's between untrusted-content markers",
                   "type": "string"
                 },
                 "section": {
-                  "description": "Heading path of the matched Knowledge Base or file section; a file's between untrusted-content markers",
+                  "description": "Heading path of the matched Knowledge Base or file section; a file's and an unverified Knowledge Base page's between untrusted-content markers",
                   "type": "string"
                 },
                 "offset": {
@@ -51556,7 +51560,7 @@
     {
       "name": "fetch",
       "title": "Read workspace knowledge",
-      "description": "Returns the content behind a result id, including Knowledge Base Markdown for wiki:<uuid> and the extracted text of a file for file:<uuid>. Knowledge Base pages can also be read by their exact relative, localized, or same-origin absolute Knowledge Base URL. Knowledge Base content is returned in bounded chunks with absolute internal links and a source URL for citations; nextOffset is the offset of the following chunk and is null at the end, and metadata.updatedAt differs from the previous chunk's when the page changed between chunks. The first chunk of a page also names up to five pages that link to it (metadata.incomingWikiLinks, incomingWikiLinksTotal; incomingWikiLinksIncomplete marks a list that is still being read), and metadata.owner and metadata.verifiedAt appear when the page has them: verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. Knowledge Base Read is required for Knowledge Base pages. File text arrives in the same bounded chunks between untrusted-content markers and needs read access to the record and field holding the file; metadata names the record and the extraction status, and a file without extractable text returns why. A record's name, its text values and its formatted text, and a file's name, arrive between untrusted-content markers. An offset starts the chunk at that position, so a search result's offset lands on the matched section; at offset 0 a multi-chunk page or file also returns an outline of its headings with their offsets. A record:<typeId>:<recordId> id returns that CRM record and a doc:<locale>:<slug> id returns that product documentation page. Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",
+      "description": "Returns the content behind a result id, including Knowledge Base Markdown for wiki:<uuid> and the extracted text of a file for file:<uuid>. Knowledge Base pages can also be read by their exact relative, localized, or same-origin absolute Knowledge Base URL. Knowledge Base content is returned in bounded chunks with absolute internal links and a source URL for citations; nextOffset is the offset of the following chunk and is null at the end, and metadata.updatedAt differs from the previous chunk's when the page changed between chunks. The first chunk of a page also names up to five pages that link to it (metadata.incomingWikiLinks, incomingWikiLinksTotal; incomingWikiLinksIncomplete marks a list that is still being read), and metadata.owner and metadata.verifiedAt appear when the page has them: verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. The text, outline headings and whenToUse of a page without verifiedAt arrive between untrusted-content markers, with metadata.untrustedTextHandling; a verified page's arrive without them. Knowledge Base Read is required for Knowledge Base pages. File text arrives in the same bounded chunks between untrusted-content markers and needs read access to the record and field holding the file; metadata names the record and the extraction status, and a file without extractable text returns why. A record's name, its text values and its formatted text, and a file's name, arrive between untrusted-content markers. An offset starts the chunk at that position, so a search result's offset lands on the matched section; at offset 0 a multi-chunk page or file also returns an outline of its headings with their offsets. A record:<typeId>:<recordId> id returns that CRM record and a doc:<locale>:<slug> id returns that product documentation page. Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -51601,7 +51605,7 @@
           },
           "text": {
             "type": "string",
-            "description": "Content. Knowledge Base and file results return one bounded chunk, file text between untrusted-content markers; records and product docs return full content"
+            "description": "Content. Knowledge Base and file results return one bounded chunk, file text and the text of an unverified Knowledge Base page between untrusted-content markers; records and product docs return full content"
           },
           "url": {
             "type": "string",
@@ -51647,7 +51651,7 @@
             "type": "boolean"
           },
           "outline": {
-            "description": "At offset 0 of a multi-chunk Knowledge Base page or file: its H1-H3 headings with the offset each starts at; a file's headings sit between untrusted-content markers",
+            "description": "At offset 0 of a multi-chunk Knowledge Base page or file: its H1-H3 headings with the offset each starts at; a file's and an unverified Knowledge Base page's headings sit between untrusted-content markers",
             "type": "array",
             "items": {
               "type": "object",
