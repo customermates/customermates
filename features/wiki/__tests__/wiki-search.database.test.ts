@@ -20,7 +20,7 @@ vi.mock("next-intl/server", () => ({
 
 import { MCP_ALWAYS_ON_TOOLS } from "@/features/mcp-tools/tool-registry";
 import { fetchTool, searchTool } from "@/features/mcp-tools/deep-research.mcp-tools";
-import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/core/validation/untrusted-text-markers";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/features/mcp-tools/untrusted-markers";
 import { manageWikiPagesTool } from "@/features/mcp-tools/wiki.mcp-tools";
 
 import { createTestWikiSectionRepo } from "@/tests/helpers/wiki-section-repository";

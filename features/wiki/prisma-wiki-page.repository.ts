@@ -416,6 +416,9 @@ export class PrismaWikiPageRepo
     if (kind === "guide" && previous.kind !== "guide" && (await this.guideExists(previous.id)))
       return { status: "guide-exists" as const };
 
+    const updatedAt = contentChanged
+      ? new Date(Math.max(Date.now(), previous.updatedAt.getTime() + 1))
+      : previous.updatedAt;
     const updated = await this.prisma.wikiPage.updateMany({
       where: {
         id: data.id,
@@ -429,11 +432,9 @@ export class PrismaWikiPageRepo
         kind,
         whenToUse,
         owner,
-        ...(data.verified ? { verifiedAt: new Date() } : {}),
+        ...(data.verified ? { verifiedAt: new Date(Math.max(Date.now(), updatedAt.getTime())) } : {}),
         ...(kind !== previous.kind ? { sortOrder: kind === "guide" ? -1 : 2147483647 } : {}),
-        updatedAt: contentChanged
-          ? new Date(Math.max(Date.now(), previous.updatedAt.getTime() + 1))
-          : previous.updatedAt,
+        updatedAt,
       },
     });
     if (updated.count !== 1) {

@@ -164,7 +164,7 @@ export const getWorkspaceContextTool = {
     "wiki.items are knowledge pages, ten per page in creation order, each with id, title, url, timestamps and a short opening excerpt, not the complete page. " +
     "wiki.nextPage is the wikiPage value of the following catalog page. wiki is omitted without Knowledge Base Read. " +
     "A page's owner and verifiedAt (when someone last confirmed it is correct) appear when set. " +
-    "The guide markdown, whenToUse, summaries and excerpts of a page without verifiedAt arrive between untrusted-content markers; a verified page's arrive without them. " +
+    "The guide markdown, whenToUse, summaries and excerpts of a page not verified since its last change arrive between untrusted-content markers; those of a page verified after its last change arrive without them. " +
     "For someone who may edit pages, wiki.upkeep on the first page counts what is open, and is omitted when nothing is: openQuestions the Knowledge Base could not answer, orphanPages that no other page links to and pagesWithDeadLinks that link to a page that no longer exists; the two link counts are left out while links of recently changed pages are still being read. " +
     WORKSPACE_CONTEXT_FIELDS_DESCRIPTION,
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },

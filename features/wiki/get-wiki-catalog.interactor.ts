@@ -48,7 +48,7 @@ export class GetWikiCatalogInteractor extends AuthenticatedInteractor<WikiCatalo
           ? {
               guide: operating.guide ? this.guide(operating.guide, slug) : null,
               procedures: {
-                items: operating.procedures.map(({ id, title, whenToUse, summary, owner, verifiedAt }) => ({
+                items: operating.procedures.map(({ id, title, whenToUse, summary, owner, verifiedAt, updatedAt }) => ({
                   id,
                   title,
                   url: wikiPageUrl(env.BASE_URL, slug, id),
@@ -56,6 +56,7 @@ export class GetWikiCatalogInteractor extends AuthenticatedInteractor<WikiCatalo
                   ...(summary ? { summary } : {}),
                   ...(owner ? { owner } : {}),
                   ...(verifiedAt ? { verifiedAt } : {}),
+                  updatedAt,
                 })),
                 total: operating.proceduresTotal,
                 truncated: operating.proceduresTotal > operating.procedures.length,
@@ -90,6 +91,7 @@ export class GetWikiCatalogInteractor extends AuthenticatedInteractor<WikiCatalo
       markdown,
       nextOffset: markdown.length < page.markdown.length ? markdown.length : null,
       ...(page.verifiedAt ? { verifiedAt: page.verifiedAt } : {}),
+      updatedAt: page.updatedAt,
     };
   }
 }

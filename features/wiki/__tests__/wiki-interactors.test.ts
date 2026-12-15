@@ -24,7 +24,7 @@ vi.mock("next-intl/server", () => ({
 
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/core/validation/untrusted-text-markers";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/features/mcp-tools/untrusted-markers";
 import { DomainEvent } from "@/features/event/domain-events";
 
 import { CreateWikiPagesInteractor } from "../create-wiki-pages.interactor";

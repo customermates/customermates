@@ -130,6 +130,7 @@ describe("Workspace Wiki provider context", () => {
         url: "http://localhost:4000/wiki?page=00000000-0000-4000-8000-000000000099",
         markdown: "1. Answer politely.\n2. Cite the Wiki.",
         nextOffset: null,
+        updatedAt: new Date(),
       },
       procedures: {
         items: [
@@ -138,6 +139,7 @@ describe("Workspace Wiki provider context", () => {
             title: "Refunds",
             url: "http://localhost:4000/wiki?page=00000000-0000-4000-8000-000000000100",
             whenToUse: "A customer asks for money back.",
+            updatedAt: new Date(),
           },
         ],
         total: 1,
@@ -426,6 +428,7 @@ it("renders procedure and knowledge cards with whenToUse and the page summary in
           url: "u",
           whenToUse: "A customer asks for money back.",
           summary: "How to issue a refund step by step.",
+          updatedAt: new Date(),
         },
       ],
       total: 1,
@@ -529,6 +532,7 @@ it("keeps a worst-case Operating Guide, procedure index and catalog inside the r
       url: "https://example.com/wiki",
       markdown: guideMarkdown,
       nextOffset: null,
+      updatedAt: new Date(),
     },
     procedures: {
       items: Array.from({ length: 20 }, (_, index) => ({
@@ -536,6 +540,7 @@ it("keeps a worst-case Operating Guide, procedure index and catalog inside the r
         title: `Procedure ${index} ${"漢".repeat(110)}`,
         url: "https://example.com/wiki",
         whenToUse: `Use when ${"a customer asks about refunds 漢 ".repeat(12)}`.slice(0, 300),
+        updatedAt: new Date(),
       })),
       total: 25,
       truncated: true,
@@ -576,6 +581,7 @@ it("emits the reference for a Wiki that holds only a guide or procedures", () =>
           title: "Refunds",
           url: "u",
           whenToUse: "Money back.",
+          updatedAt: new Date(),
         },
       ],
       total: 1,
@@ -610,6 +616,7 @@ describe("Workspace Wiki reference degradation", () => {
         .join("\n")
         .slice(0, 400 + scale * 40),
       nextOffset: null,
+      updatedAt: new Date(),
     },
     procedures: {
       items: Array.from({ length: 20 }, (_, index) => ({
@@ -617,6 +624,7 @@ describe("Workspace Wiki reference degradation", () => {
         title: overrides.procedureTitle ?? `Procedure ${index} ${"P".repeat(Math.min(scale, 60))}`,
         url: "u",
         whenToUse: `Use when ${"a customer asks about refunds ".repeat(1 + Math.floor(scale / 4))}`.slice(0, 300),
+        updatedAt: new Date(),
       })),
       total: 25,
       truncated: true,
@@ -732,6 +740,7 @@ describe("Workspace Wiki reference degradation", () => {
         url: "u",
         markdown: "Be kind.",
         nextOffset: null,
+        updatedAt: new Date(),
       },
       items: [],
       total: 0,

@@ -42,11 +42,19 @@ export function untrustedText<T extends string | null | undefined>(text: T): T {
   return (typeof text === "string" && text.trim() ? wrapUntrusted(text) : text) as T;
 }
 
+export function isCurrentlyVerifiedWikiPage(page: {
+  verifiedAt?: Date | string | null;
+  updatedAt: Date | string;
+}): boolean {
+  if (!page.verifiedAt) return false;
+  return new Date(page.verifiedAt).getTime() >= new Date(page.updatedAt).getTime();
+}
+
 export function untrustedWikiText<T extends string | null | undefined>(
   text: T,
-  page: { verifiedAt?: Date | string | null },
+  page: { verifiedAt?: Date | string | null; updatedAt: Date | string },
 ): T {
-  return page.verifiedAt ? text : untrustedText(text);
+  return isCurrentlyVerifiedWikiPage(page) ? text : untrustedText(text);
 }
 
 export function withUntrustedWikiCatalogText(catalog: WikiCatalog) {
