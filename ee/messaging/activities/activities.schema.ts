@@ -13,7 +13,7 @@ import { ACTIVITY_RELATED_RECORD_LIMIT } from "./activity-record-refs";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 import { RecordHistoryChangesSchema } from "@/features/records/record-event.schema";
 import { CHIP_COLORS } from "@/constants/chip-colors";
-import { EventViaSchema } from "@/features/event/event-via";
+import { EventViaSchema } from "@/core/types/event-via";
 
 const CalendarEventDtoSchema = CalendarEventSchema.pick({
   id: true,

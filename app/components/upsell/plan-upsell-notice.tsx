@@ -10,7 +10,7 @@ import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
 import { IntlLink } from "@/i18n/navigation";
 import { cn } from "@/core/utils/cn";
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 
 import { UpsellPlanPrice } from "./upsell-plan-price";
 import { useCanChangePlan } from "./use-can-change-plan";

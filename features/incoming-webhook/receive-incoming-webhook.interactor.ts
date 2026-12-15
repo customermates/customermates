@@ -14,7 +14,7 @@ import { findMalformedText, type MalformedText } from "@/core/validation/text-in
 import { admitAll } from "@/core/network/public-access";
 import * as ErrorReporter from "@/core/observability/server";
 import { DomainEvent } from "@/features/event/domain-events";
-import { eventVia } from "@/features/event/event-via";
+import { eventVia } from "@/core/types/event-via";
 
 import { parseIncomingMapping } from "./incoming-webhook-dto";
 import { incomingWebhookSignatureValid } from "./incoming-webhook-signature";

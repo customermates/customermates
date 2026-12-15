@@ -18,7 +18,7 @@ import { readOnceInTransaction } from "@/core/decorators/read-once-in-transactio
 import { readStoredState, readStoredPersonalizationState } from "@/features/data-view/data-view-row-mapping";
 import { deletionReference, targetKey, type ConfigurationDeletionRecord } from "./configuration-lifecycle";
 import type { ConfigurationTarget } from "./configuration.schema";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 
 import { randomUUID } from "node:crypto";

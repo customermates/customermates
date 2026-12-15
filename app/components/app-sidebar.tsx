@@ -47,7 +47,7 @@ import { NavBadge } from "./navigation/nav-main";
 import { resolvePlanChip } from "./navigation/plan-subtitle";
 import { OPERATOR_SUBROUTES } from "./navigation/operator-sections";
 import { SETTINGS_SECTIONS, type SettingsSection, visibleSubroutes } from "./navigation/settings-sections";
-import { SETTINGS_ENTRY_HREF, settingsHref } from "./navigation/settings-routes";
+import { SETTINGS_ENTRY_HREF, settingsHref } from "@/core/navigation/settings-routes";
 import { AreaNav, type AreaNavGroup } from "./navigation/area-nav";
 import { NavSections, useResolvedSidebar } from "./navigation/nav-sections";
 import { shortcutDestinations } from "./navigation/shortcut-destinations";

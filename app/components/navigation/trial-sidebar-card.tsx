@@ -20,7 +20,7 @@ import { UpsellPlanPrice } from "@/app/components/upsell/upsell-plan-price";
 import { IntlLink } from "@/i18n/navigation";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
-import { billingHref } from "./settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 
 const DISMISS_EVENT = "customermates:trial-card-dismissed";
 const DISMISS_KEY_PREFIX = "customermates:trial-card-dismissed:";

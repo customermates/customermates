@@ -3,7 +3,7 @@ import type { ShortcutDestinations } from "@/app/components/keyboard-shortcuts/k
 import type { NavGroup } from "./nav-main";
 import type { ResolvedSidebar } from "./sidebar-layout";
 
-import { SETTINGS_ENTRY_HREF } from "./settings-routes";
+import { SETTINGS_ENTRY_HREF } from "@/core/navigation/settings-routes";
 import { LIST_ITEM_PREFIX, sidebarItemOrder } from "./sidebar-layout";
 
 const PAGE_ITEMS: ReadonlyArray<[string, ShortcutDestination]> = [

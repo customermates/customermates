@@ -2,7 +2,7 @@ import type { CalendarWidgetQuery } from "@/features/widget/record-calendar-widg
 import type { MapWidgetQuery } from "@/features/widget/record-map-widget.schema";
 import type { RecordIdentityProvider } from "@/generated/prisma";
 import type { RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 import type { DataViewState } from "@/core/data-view/data-view-state.schema";
 import type {
   Action,

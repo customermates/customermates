@@ -15,7 +15,7 @@ import {
   getSearchRecordsInteractor,
 } from "@/core/di";
 import { serializeResult, settleOutcome } from "@/core/utils/action-result";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 
 export async function globalSearchAction(data: RecordSearch) {
   return serializeResult(getSearchRecordsInteractor().invoke(data));

@@ -23,7 +23,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { AppLink } from "@/components/shared/app-link";
 import { Alert } from "@/components/shared/alert";
 import { roleDisplayName } from "@/features/role/role-display-name";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 

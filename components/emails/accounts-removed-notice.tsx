@@ -5,7 +5,7 @@ import { EmailSection } from "@/components/emails/base/email-section";
 import { EmailText } from "@/components/emails/base/email-text";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
 import { env } from "@/env";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { absoluteWorkspaceUrl } from "@/core/navigation/workspace-paths";
 
 const PREVIEW_CONNECTED_ACCOUNTS_HREF = absoluteWorkspaceUrl(env.BASE_URL, null, "acme", settingsHref("connections"));

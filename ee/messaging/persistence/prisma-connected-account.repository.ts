@@ -36,7 +36,7 @@ import type { LeaveWorkspaceChannelsRepo } from "@/features/workspace/leave-work
 import type { DeleteOrphanedUnipileAccountsRepo } from "@/ee/lifecycle/delete-orphaned-unipile-accounts.repo";
 import type { RefreshInboxRepo } from "../inbox/refresh-inbox.repo";
 import type { SetSelectedFoldersRepo } from "../connect/set-selected-folders.repo";
-import type { FindConnectedAccountsByIdsRepo } from "../find-connected-accounts-by-ids.repo";
+import type { FindConnectedAccountsByIdsRepo } from "@/core/validation/validators/find-connected-accounts-by-ids.repo";
 import type { RepoArgs } from "@/core/utils/types";
 import type { MessagingFilterOptionsRepo } from "../inbox/messaging-filter-options.repo";
 import type { MessagingFilterOptions } from "../inbox/messaging-filter-options.schema";

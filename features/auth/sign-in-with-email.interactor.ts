@@ -1,11 +1,11 @@
 import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { AuthService } from "./auth.service";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 
 import { z } from "zod";
 import { getTranslations } from "next-intl/server";
 
-import { redirectTo, isRedirect } from "./auth-outcome";
+import { redirectTo, isRedirect } from "@/core/auth/auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";

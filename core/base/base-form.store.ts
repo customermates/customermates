@@ -9,7 +9,7 @@ import { cloneDeep } from "lodash";
 import { Action } from "@/generated/prisma";
 
 import type { Resource } from "@/generated/prisma";
-import type { ManageAction } from "@/features/role/resource-access";
+import type { ManageAction } from "@/core/base/resource-access";
 
 import { toastZodErrorTree } from "../utils/toast-zod-error-tree";
 

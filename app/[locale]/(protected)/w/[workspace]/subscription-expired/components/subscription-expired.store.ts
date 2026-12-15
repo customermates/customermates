@@ -10,7 +10,7 @@ import {
   createCheckoutSessionAction,
   getSubscriptionAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { isSubscriptionExpired } from "@/ee/subscription/entitlements";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";

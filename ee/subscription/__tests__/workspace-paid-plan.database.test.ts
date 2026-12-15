@@ -285,7 +285,7 @@ describeDatabase("paying for an extra workspace of one login on PostgreSQL", { t
 
   it("starts the checkout of the extra workspace with its own company id and name and only its active members as seats", async () => {
     const { getCreateCheckoutSessionInteractor } = await import("@/core/di");
-    const { isRedirect } = await import("@/features/auth/auth-outcome");
+    const { isRedirect } = await import("@/core/auth/auth-outcome");
     const { env } = await import("@/env");
     const paid = await client.query<{ slug: string }>('SELECT "slug" FROM "Company" WHERE "id" = $1', [companies.paid]);
     asSession();

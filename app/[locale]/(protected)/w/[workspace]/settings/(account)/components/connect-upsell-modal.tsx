@@ -10,7 +10,7 @@ import { AppModal } from "@/components/modal/app-modal";
 import { AppLink } from "@/components/shared/app-link";
 import { UpsellCardBody, UpsellCardHeader } from "@/components/shared/upsell-card";
 import { useRootStore } from "@/core/stores/root-store.provider";
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { planUpsellHighlights } from "@/app/components/upsell/plan-upsell-highlights";
 import { UpsellHighlights } from "@/app/components/upsell/upsell-highlights";
 import { UpsellInboxPreview } from "@/app/components/upsell/upsell-inbox-preview";

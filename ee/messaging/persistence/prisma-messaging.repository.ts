@@ -20,7 +20,7 @@ import type { AttachmentMeta, IngestMessage, MessagingAttendee, MessagingMessage
 import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type { RepoArgs } from "@/core/utils/types";
 import type { RecordIdentityReference } from "@/features/records/record-identity-reference.schema";
-import type { FindThreadsByIdsRepo } from "../find-threads-by-ids.repo";
+import type { FindThreadsByIdsRepo } from "@/core/validation/validators/find-threads-by-ids.repo";
 import type { GetMessageAttachmentMetaRepo } from "../inbox/get-message-attachment.repo";
 import type { DraftFileRepo } from "../outbound/draft-file.repo";
 import { draftFileIds } from "../outbound/email-file-attachments";

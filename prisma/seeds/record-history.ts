@@ -4,7 +4,7 @@ import { recordEventChanges, historyPublications } from "@/features/records/reco
 import { compareRecordKey } from "@/features/records/record-json";
 import { type RecordModel, type RecordRef, type RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordHistorySnapshot } from "@/features/records/record-event.schema";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 import { decodeRecordValue } from "@/features/records/record-storage";
 import type { Prisma, PrismaClient } from "@/generated/prisma";
 import { SEED_TRANSACTION_OPTIONS } from "./helpers";

@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import type { FindUsersByIdsRepo } from "@/features/user/find-users-by-ids.repo";
+import type { FindUsersByIdsRepo } from "./find-users-by-ids.repo";
 import type { IdEntry } from "./check-ids";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";

@@ -1,5 +1,5 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { CompleteOnboardingSetupStepRepo } from "@/features/onboarding-wizard/complete-onboarding-setup-step.repo";
 import type { OnboardingFunnelRepo } from "./onboarding-funnel.repo";
@@ -11,7 +11,7 @@ import { runWithTenant } from "@/core/decorators/tenant-context";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { accountStateRedirect } from "@/features/auth/account-state";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { OnboardingJobSchema } from "./onboarding-job";
 
 const Schema = z.strictObject({ job: OnboardingJobSchema });

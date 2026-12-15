@@ -1,5 +1,5 @@
 import type { Data } from "@/core/validation/validation.utils";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 
 import { z } from "zod";
 import { Status, Locale, Theme } from "@/generated/prisma";

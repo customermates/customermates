@@ -1,6 +1,6 @@
 import type { FormEvent } from "react";
 import type { RootStore } from "@/core/stores/root.store";
-import type { ManageAction } from "@/features/role/resource-access";
+import type { ManageAction } from "@/core/base/resource-access";
 
 import { action, makeObservable } from "mobx";
 import { Action, Resource } from "@/generated/prisma";

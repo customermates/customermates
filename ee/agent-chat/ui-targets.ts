@@ -10,7 +10,7 @@ import {
   visibleSubroutes,
   type SettingsSection,
 } from "@/app/components/navigation/settings-sections";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 import {
   CONTROL_PAGES,

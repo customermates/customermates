@@ -25,7 +25,7 @@ import { validateRecordModel } from "./record-model-validation";
 import { deterministicId } from "./deterministic-id";
 import { RecordJournal } from "./record-journal";
 import { RecordOperationCauseSchema } from "./record-event.schema";
-import { EventViaSchema } from "@/features/event/event-via";
+import { EventViaSchema } from "@/core/types/event-via";
 import { DeletionCursorSchema, RecordDeletionStaging } from "./record-deletion-staging";
 import type { RecordTrashService } from "./record-trash.service";
 import { droppedLinksOf } from "./record-trash.service";

@@ -19,7 +19,7 @@ import { canViewAccountMessages, limitMessageFolderIds, redactMessageBcc } from 
 import type { RecordRef } from "@/features/records/record-model.schema";
 import { WIKI_PAGE_AUDIT_EVENTS } from "@/features/wiki/wiki-audit-events";
 import { systemActorProcess } from "./system-actor-process";
-import { storedEventVia } from "@/features/event/event-via";
+import { storedEventVia } from "@/core/types/event-via";
 import { RecordRevisionChangeSchema } from "@/features/records/record-revision.schema";
 import { RecordModelSchema } from "@/features/records/record-model.schema";
 import { historicalRecordModel, historicalRevisionChange } from "@/features/records/historical-record-model";

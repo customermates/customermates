@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { IntlLink } from "@/i18n/navigation";
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 import { useCanChangePlan } from "./use-can-change-plan";

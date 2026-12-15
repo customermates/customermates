@@ -1,5 +1,5 @@
 import type { StoredUsers } from "@/core/decorators/background-tenant";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 
 import { runAsStoredUser } from "@/core/decorators/background-tenant";
 

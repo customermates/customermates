@@ -1,5 +1,5 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { OnboardingWizardProgress } from "./onboarding-wizard-progress.schema";
 import type { SaveOnboardingWizardProgressRepo } from "./save-onboarding-wizard-progress.repo";
@@ -12,7 +12,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { failAuthorization } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { accountStateRedirect } from "@/features/auth/account-state";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { OnboardingWizardProgressSchema } from "./onboarding-wizard-progress.schema";
 
 const Schema = z.strictObject({

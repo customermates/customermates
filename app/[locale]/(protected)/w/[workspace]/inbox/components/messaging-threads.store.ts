@@ -14,7 +14,7 @@ import { MESSAGING_RATE_LIMITS_DOCS_PATH } from "./lazy-media";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 function isExpectedInboxRefusal(failure: SerializedInteractorFailure): boolean {
   return (

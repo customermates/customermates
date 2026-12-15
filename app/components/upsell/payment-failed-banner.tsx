@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { SubscriptionStatus } from "@/generated/prisma";
 import { Button } from "@/components/ui/button";
 import { IntlLink } from "@/i18n/navigation";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 import { PlanBanner } from "./plan-banner";
 

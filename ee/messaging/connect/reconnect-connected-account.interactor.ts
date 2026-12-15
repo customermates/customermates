@@ -1,5 +1,5 @@
 import type { MessagingService } from "../messaging.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { Data } from "@/core/validation/validation.utils";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
@@ -14,7 +14,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { resolveRequestOrigin } from "@/core/config/environment";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { signHostedAuthState } from "../webhook-signature";
 import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
 import { retryAfterPhrase } from "../retry-after.server";
@@ -22,7 +22,7 @@ import { isUnipileTransientError, unipileErrorCode } from "../messaging.service"
 import { UnipileRequestError } from "../unipile-request-error";
 import { env } from "@/env";
 import type { ReconnectConnectedAccountRepo } from "./reconnect-connected-account.repo";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { workspaceReturnUrl } from "@/features/workspace/workspace-return-url";
 
 const HOSTED_AUTH_EXPIRY_MINUTES = 30;

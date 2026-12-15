@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { GetWebhookDeliveriesRepo } from "@/features/webhook/get-webhook-deliveries.repo";
 import type { ResendWebhookDeliveryRepo } from "./resend-webhook-delivery.repo";
-import type { FindWebhookDeliveriesByIdsRepo } from "./find-webhook-deliveries-by-ids.repo";
+import type { FindWebhookDeliveriesByIdsRepo } from "@/core/validation/validators/find-webhook-deliveries-by-ids.repo";
 import type { RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import type { WebhookDeliveryAdmissionRepo } from "./webhook-delivery-admission.repo";
 import type { WebhookDeliveryDetachRepo } from "./webhook-delivery-detach.repo";

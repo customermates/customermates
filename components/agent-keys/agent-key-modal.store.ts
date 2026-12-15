@@ -1,7 +1,7 @@
 import type { FormEvent } from "react";
 import type { RootStore } from "@/core/stores/root.store";
 import type { AgentProviderId } from "@/ee/agent-keys/agent-provider-models";
-import type { ManageAction } from "@/features/role/resource-access";
+import type { ManageAction } from "@/core/base/resource-access";
 
 import { action, makeObservable } from "mobx";
 

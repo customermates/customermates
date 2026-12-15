@@ -25,7 +25,7 @@ import { MoveEmailThreadResultSchema, MoveEmailThreadSchema } from "@/ee/messagi
 import { FilterableFieldSchema, GetQueryParamsSchema, SortDescriptorSchema } from "@/core/base/base-get.schema";
 import { filterFieldAgentNote, filterFieldsHint } from "@/core/types/filter-field-value-kind";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 import { CONNECT_CHANNEL_KEYS } from "@/ee/messaging/connect/connect-channels";
 import {
   RecordActivitiesInputSchema,

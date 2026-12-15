@@ -1,5 +1,5 @@
 import type { AuthService } from "./auth.service";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
 import type { RegisterUserRepo } from "@/features/user/register/register-user.repo";
 
@@ -13,7 +13,7 @@ import { SignupLastPageSchema } from "@/features/acquisition/signup-last-page";
 import { EncodedSignupCampaignSchema } from "@/features/acquisition/signup-campaign";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { Validate } from "@/core/decorators/validate.decorator";
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
 import { refusesDisposableEmail } from "./disposable-email";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";

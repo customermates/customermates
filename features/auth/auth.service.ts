@@ -1,5 +1,5 @@
 import type { EmailService } from "@/features/email/email.service";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { McpCodeBinding } from "./mcp-authorization-code";
 
 import React from "react";
@@ -29,7 +29,7 @@ import {
 import { getTransactionClient } from "@/core/decorators/transaction-context";
 import { prisma } from "@/prisma/db";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import {
   approveMcpAuthorizationCodeValue,
   mcpAuthorizationCodeWorkspaceIdentifier,
@@ -40,7 +40,7 @@ import {
 import { requestedWorkspaceSlug } from "@/core/navigation/workspace-request-header";
 import { SESSION_HINT_COOKIE_NAME } from "./session-hint";
 import { currentMcpWorkspace } from "./mcp-workspace-context";
-import { eventVia, type EventVia } from "@/features/event/event-via";
+import { eventVia, type EventVia } from "@/core/types/event-via";
 import {
   parseAgentJobCredentialMetadata,
   type AgentJobCredentialMarker,

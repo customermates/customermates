@@ -1,11 +1,11 @@
 import { currentCausation } from "@/core/decorators/causation-context";
 import type { TenantUser } from "@/features/user/user.schema";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 import type { RecordEventPayload, RecordOperationCause } from "./record-event.schema";
 
 import { z } from "zod";
 
-import { storedEventVia } from "@/features/event/event-via";
+import { storedEventVia } from "@/core/types/event-via";
 
 const OUTSIDE_VIA_KINDS: readonly EventVia["kind"][] = ["form", "incomingWebhook", "bookingLink"];
 const UntrustedOriginPayloadSchema = z.looseObject({

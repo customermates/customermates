@@ -4,10 +4,10 @@ import type { PublicTenant } from "@/core/network/public-tenant";
 import type { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 import type { AppLocale } from "@/i18n/locale-registry";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 
 import { admitAll } from "@/core/network/public-access";
-import { eventVia } from "@/features/event/event-via";
+import { eventVia } from "@/core/types/event-via";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { env } from "@/env";
 import { Action, ConnectedAccountStatus, Resource } from "@/generated/prisma";

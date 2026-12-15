@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 
 import { ApiRateLimitExceededError } from "@/core/auth/api-rate-limit-exceeded-error";
 import { FREE_PLAN_UPGRADE_PLAN } from "@/core/commercial/plan-catalog";
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { workspaceEntryHref } from "@/core/navigation/workspace-paths";
 import { env } from "@/env";
 import { upgradeOfferPrice } from "./plan-upgrade-offer";

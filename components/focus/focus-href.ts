@@ -1,5 +1,5 @@
 import { findAgentUiTarget } from "@/ee/agent-chat/ui-targets";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 const FOCUS_KINDS = [
   "list",

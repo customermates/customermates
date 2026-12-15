@@ -13,7 +13,7 @@ import type { DeleteAccountsForPlanUserRepo } from "@/ee/messaging/connect/delet
 import type { WebhookUserRepo } from "@/ee/messaging/webhooks/account/webhook-user.repo";
 import type { WithdrawAdAttributionRepo } from "@/features/acquisition/withdraw-ad-attribution.repo";
 import type { CompleteOnboardingWizardRepo } from "@/features/onboarding-wizard/complete-onboarding-wizard.repo";
-import type { FindUsersByIdsRepo } from "@/features/user/find-users-by-ids.repo";
+import type { FindUsersByIdsRepo } from "@/core/validation/validators/find-users-by-ids.repo";
 import type { FindUserSummariesRepo } from "@/features/user/find-user-summaries.repo";
 import type { GetUserByIdRepo } from "@/features/user/get/get-user-by-id.repo";
 import type { GetUsersRepo } from "@/features/user/get/get-users.repo";

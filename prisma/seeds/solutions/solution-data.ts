@@ -3,7 +3,7 @@ import { presetId } from "@/features/records/crm-preset";
 import { identityKeys, normalizedIdentity } from "@/features/records/record-identity";
 import type { RecordAddress, RecordModel, RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordIdentityProvider } from "@/generated/prisma";
-import { eventVia, type EventVia } from "@/features/event/event-via";
+import { eventVia, type EventVia } from "@/core/types/event-via";
 
 import { fixtureId, workspaceFixtureId } from "../helpers";
 import { TEAM_MEMBER_IDS } from "../team";

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { Action, Resource } from "@/generated/prisma";
 import { zx } from "@/core/validation/validation.utils";
 import { RolePermissionsDtoSchema } from "./role.schema";
-import { grantableActions, RESOURCE_ACCESS } from "./resource-access";
+import { grantableActions, RESOURCE_ACCESS } from "@/core/base/resource-access";
 
 const uniqueActions = (actions: readonly Action[]) => new Set(actions).size === actions.length;
 

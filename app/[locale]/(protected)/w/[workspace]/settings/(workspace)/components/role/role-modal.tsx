@@ -34,7 +34,7 @@ import {
   RESOURCE_ACCESS,
   type ManageAction,
   type ReadAccess,
-} from "@/features/role/resource-access";
+} from "@/core/base/resource-access";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 
 import { isAutomationsOnlyRow, visibleSystemResources } from "./role-resources";

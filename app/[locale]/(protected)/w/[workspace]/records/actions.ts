@@ -50,7 +50,7 @@ import {
 import { serializeResult, serializeTypedResult, settleActionResult } from "@/core/utils/action-result";
 import { redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
-import { isRedirect, type Redirect } from "@/features/auth/auth-outcome";
+import { isRedirect, type Redirect } from "@/core/auth/auth-outcome";
 import { serializeInteractorFailure, type Validated } from "@/core/validation/validation.utils";
 
 export async function checkRecordIdentityAction(input: CheckRecordIdentityInput) {

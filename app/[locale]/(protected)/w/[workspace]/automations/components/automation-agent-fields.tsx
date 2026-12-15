@@ -13,7 +13,7 @@ import { cn } from "@/core/utils/cn";
 import { AGENT_RUNTIMES, AUTOMATION_AGENT_PROMPT_MAX_CHARS } from "@/features/automation-rules/automation-rule.schema";
 import { RECORD_NAME_TOKEN, RULE_NAME_TOKEN } from "@/features/automation-rules/automation-template";
 import { IntlLink } from "@/i18n/navigation";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 import { Choose, Labeled } from "./automation-builder-fields";
 

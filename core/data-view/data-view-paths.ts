@@ -5,7 +5,7 @@ import {
   type DataViewSurfaceKey,
   type BuiltinDataViewSurfaceKey,
 } from "./data-view-keys";
-import { settingsHref, WEBHOOK_DELIVERIES_HREF } from "@/app/components/navigation/settings-routes";
+import { settingsHref, WEBHOOK_DELIVERIES_HREF } from "@/core/navigation/settings-routes";
 
 export const DATA_VIEW_PATHS: Readonly<Record<BuiltinDataViewSurfaceKey, string | null>> = Object.freeze({
   [SURFACE.users]: settingsHref("members"),
