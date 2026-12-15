@@ -20,7 +20,7 @@ import { API_KEY_NAME_MAX_LENGTH, API_KEY_NAME_MIN_LENGTH } from "@/features/api
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@/core/validation/validation.utils";
 import { apiKeyRouteAction, decideApiKeyRoute } from "@/core/auth/api-key-route-guard";
 import { weakPasswordRefusal } from "@/core/auth/password-guard";
-import { PASSWORD_SIGN_IN_PATH, unverifiedPasswordSignInRefusal } from "@/core/auth/unverified-password-sign-in";
+import { unverifiedPasswordSignInRefusal } from "@/core/auth/unverified-password-sign-in";
 import {
   MCP_AUTHORIZE_PATH,
   MCP_CONSENT_PAGE_PATH,
@@ -162,22 +162,6 @@ export const auth = betterAuth({
         });
       }
 
-      if (ctx.path === PASSWORD_SIGN_IN_PATH) {
-        const unverified = await unverifiedPasswordSignInRefusal({
-          body: ctx.body,
-          findUnverifiedCredential: async (email) => {
-            const user = await prisma.authUser.findFirst({
-              where: { email: { equals: email, mode: "insensitive" }, emailVerified: false },
-              select: { authaccounts: { where: { providerId: "credential" }, select: { password: true } } },
-            });
-            return user ? { passwordHash: user.authaccounts[0]?.password ?? null } : null;
-          },
-          verifyPassword: (hash, password) => ctx.context.password.verify({ hash, password }),
-          hashPassword: (password) => ctx.context.password.hash(password),
-        });
-        if (unverified) throw unverified;
-      }
-
       if (ctx.path === MCP_AUTHORIZE_PATH) {
         const redirectUri = typeof ctx.query?.redirect_uri === "string" ? ctx.query.redirect_uri : null;
         if (redirectUri !== null && !isUsableMcpRedirectUri(redirectUri)) {
@@ -225,6 +209,19 @@ export const auth = betterAuth({
             message: "Too many failed sign-in attempts for this email",
           });
         }
+        const unverified = await unverifiedPasswordSignInRefusal({
+          body: ctx.body,
+          findUnverifiedCredential: async (address) => {
+            const user = await prisma.authUser.findFirst({
+              where: { email: { equals: address, mode: "insensitive" }, emailVerified: false },
+              select: { authaccounts: { where: { providerId: "credential" }, select: { password: true } } },
+            });
+            return user ? { passwordHash: user.authaccounts[0]?.password ?? null } : null;
+          },
+          verifyPassword: (hash, password) => ctx.context.password.verify({ hash, password }),
+          hashPassword: (password) => ctx.context.password.hash(password),
+        });
+        if (unverified) throw unverified;
         return;
       }
 

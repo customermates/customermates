@@ -1,8 +1,6 @@
 import { BASE_ERROR_CODES } from "@better-auth/core/error";
 import { APIError } from "better-auth/api";
 
-export const PASSWORD_SIGN_IN_PATH = "/sign-in/email";
-
 type UnverifiedCredential = { passwordHash: string | null };
 
 type PasswordSignIn = {
