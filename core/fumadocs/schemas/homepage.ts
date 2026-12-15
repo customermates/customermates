@@ -1,3 +1,6 @@
+import type { LandingCapture } from "./landing-sections";
+import type { SolutionId } from "@/core/solutions/solution-catalog";
+
 import { frontmatterSchema } from "fumadocs-mdx/config";
 import { z } from "zod";
 
@@ -35,18 +38,19 @@ export const benefitsSchema = z.object({
 });
 export type Benefits = z.infer<typeof benefitsSchema>;
 
-export const HOMEPAGE_STAGE_CAPTURES = [
-  "homepage-inbox",
-  "homepage-record",
-  "homepage-pipeline",
-  "homepage-dashboard",
-  "homepage-routines",
-  "homepage-configure",
-] as const;
+export type HomepageStageCapture = Extract<
+  LandingCapture,
+  | "homepage-inbox"
+  | "homepage-record"
+  | "homepage-pipeline"
+  | "homepage-dashboard"
+  | "homepage-routines"
+  | "homepage-configure"
+>;
 
 export type HomepageStageTab = {
   alt: string;
-  capture: (typeof HOMEPAGE_STAGE_CAPTURES)[number];
+  capture: HomepageStageCapture;
   caption: string;
   label: string;
 };
@@ -218,7 +222,14 @@ const homepageGeneratorSchema = z.object({
         label: z.string(),
         linkLabel: z.string(),
         prompt: z.string(),
-        solution: z.enum(["consultants", "agencies", "smb", "freelancers", "startups", "linkedin-crm"]),
+        solution: z.enum([
+          "consultants",
+          "agencies",
+          "smb",
+          "freelancers",
+          "startups",
+          "linkedin-crm",
+        ] as const satisfies readonly SolutionId[]),
       }),
     )
     .min(2)

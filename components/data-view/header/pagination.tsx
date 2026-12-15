@@ -1,6 +1,7 @@
 "use client";
 
 import type { BaseDataViewStore, HasId } from "@/core/base/base-data-view.store";
+import type { DataViewPageSize } from "@/core/data-view/data-view-state.schema";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { observer } from "mobx-react-lite";
@@ -9,7 +10,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/core/utils/cn";
-import { DATA_VIEW_PAGE_SIZES } from "@/core/data-view/data-view-state.schema";
+import { DATA_VIEW_PAGE_SIZES, DEFAULT_DATA_VIEW_PAGE_SIZE } from "@/core/data-view/data-view-state.schema";
 import { DATA_VIEW_PAGINATION_RAIL_CLASS_NAME } from "../data-view-geometry";
 
 type Props<E extends HasId> = {
@@ -23,7 +24,7 @@ export const DataViewPagination = observer(function DataViewPagination<E extends
 }: Props<E>) {
   const t = useTranslations();
   const page = store.pagination?.page ?? 1;
-  const pageSize = store.pagination?.pageSize ?? 25;
+  const pageSize = store.pagination?.pageSize ?? DEFAULT_DATA_VIEW_PAGE_SIZE;
   const totalPages = store.pagination?.totalPages ?? 1;
   const total = store.pagination?.total;
 
@@ -47,7 +48,7 @@ export const DataViewPagination = observer(function DataViewPagination<E extends
 
   function setPageSize(next: number) {
     store.setQueryOptions({
-      pagination: { page: 1, pageSize: next as 5 | 10 | 25 | 100 },
+      pagination: { page: 1, pageSize: next as DataViewPageSize },
     });
   }
 

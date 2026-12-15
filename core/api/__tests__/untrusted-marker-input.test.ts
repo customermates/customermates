@@ -7,7 +7,7 @@ import {
   MARKER_IN_INPUT_MESSAGE,
   UNTRUSTED_RECORD_TEXT_CLOSE,
   UNTRUSTED_RECORD_TEXT_OPEN,
-} from "@/features/mcp-tools/untrusted-markers";
+} from "@/core/validation/untrusted-markers";
 import { untrustedText } from "@/features/mcp-tools/untrusted-record-content";
 
 const ORIGIN = "https://crm.example.com";

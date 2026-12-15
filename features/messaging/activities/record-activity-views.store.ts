@@ -2,22 +2,14 @@ import { action, makeObservable, observable, runInAction, toJS } from "mobx";
 import type { RootStore } from "@/core/stores/root.store";
 import type { RecordRef } from "@/features/records/record-model.schema";
 import type { GetQueryParams } from "@/core/base/base-get.schema";
-import type { RecordActivityPresentation } from "@/ee/messaging/activities/get-record-activity-presentation.interactor";
+import type { RecordActivityPresentation } from "@/features/activities/get-record-activity-presentation.interactor";
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
-import {
-  ACTIVITY_KINDS,
-  CHANGE_ACTIVITY_KINDS,
-  type ActivityEntryDto,
-} from "@/ee/messaging/activities/activities.schema";
+import { ACTIVITY_KINDS, CHANGE_ACTIVITY_KINDS } from "@/features/activities/activity-kinds";
+import type { ActivityEntryDto } from "@/features/activities/activities.schema";
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
-import type { RecordActivitiesInput } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivitiesInput } from "@/features/activities/record-activities.schema";
 import { ALL_VIEW_KEY, SURFACE } from "@/core/data-view/data-view-keys";
-import {
-  getRecordActivityPresentationAction,
-  getRecordActivitiesAction,
-  getTrashedRecordActivitiesAction,
-} from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
-import { activityViewFilters } from "@/ee/messaging/activities/record-activity-view";
+import { activityViewFilters } from "@/features/activities/record-activity-view";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { activityEntryKey } from "./activity-entry-key";
 import { actionData } from "@/core/utils/action-data";
@@ -88,7 +80,7 @@ export class RecordActivityViewsStore extends BaseDataViewStore<ActivityEntryDto
   protected override async refreshAction(params?: GetQueryParams) {
     this.generation += 1;
     return actionData(
-      getRecordActivityPresentationAction({
+      this.rootStore.recordActivityActions.getRecordActivityPresentationAction({
         record: this.record,
         params: { ...params, viewId: params?.viewId ?? this.initialView },
         includeTrashed: this.includeTrashed,
@@ -107,6 +99,7 @@ export class RecordActivityViewsStore extends BaseDataViewStore<ActivityEntryDto
         if (!this.disposed) this.restoreQueryDraft();
         return;
       }
+      const { getRecordActivitiesAction, getTrashedRecordActivitiesAction } = this.rootStore.recordActivityActions;
       const read = this.includeTrashed ? getTrashedRecordActivitiesAction : getRecordActivitiesAction;
       const result = await read({
         scope: { records: this.record ? [this.record] : [], typeIds: [] },

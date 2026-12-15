@@ -1,7 +1,7 @@
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
 
 import { htmlToPlainText } from "@/ee/messaging/email-body-text";
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { isUnipileUnsupportedBody } from "@/ee/messaging/thread-display";
 
 type MessagePreview = Pick<MessagingMessageDto, "provider" | "bodyText" | "bodyHtml" | "subject" | "isDeleted">;

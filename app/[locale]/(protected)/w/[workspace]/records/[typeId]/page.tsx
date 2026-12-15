@@ -3,7 +3,7 @@ import type { TrashedRecordInfo } from "@/features/trash/trash.schema";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
-import { z } from "zod";
+import { RecordRefSchema } from "@/features/records/record-model.schema";
 
 import {
   getGetPlanUsageInteractor,
@@ -70,7 +70,7 @@ export default async function RecordsPage({
 }) {
   await requireAccess();
   const { typeId } = await params;
-  if (!z.uuid().safeParse(typeId).success) notFound();
+  if (!RecordRefSchema.shape.typeId.safeParse(typeId).success) notFound();
   const listed = await getGetRecordModelInteractor().invoke({ typeIds: [typeId] });
   if (!listed.ok && interactorFailureKind(listed.error) === "not_found") {
     const trashed = await trashedList(typeId);

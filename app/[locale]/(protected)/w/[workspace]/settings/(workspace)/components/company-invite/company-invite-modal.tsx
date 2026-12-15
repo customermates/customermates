@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
 import { FormLabel } from "@/components/forms/form-label";
 import { CopyableCode } from "@/components/shared/copyable-code";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppCardBody } from "@/components/card/app-card-body";

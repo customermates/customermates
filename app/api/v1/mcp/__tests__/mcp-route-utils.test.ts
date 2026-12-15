@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { createZodError } from "@/core/validation/validation.utils";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { mutateRecordV2Tool } from "@/features/mcp-tools/record-model.mcp-tools";
+import { mutateRecordTool } from "@/features/mcp-tools/record-model.mcp-tools";
 import { mcpInteractorFailure, type McpTool } from "@/features/mcp-tools/mcp-tool";
 import { AppErrorCode, AuthError, ForbiddenError } from "@/core/errors/app-errors";
 import {
@@ -158,7 +158,7 @@ describe("public MCP execution boundary", () => {
 
   it("round-trips structured expected failures and redacts unexpected failures", async () => {
     const handler = createMcpRoute({
-      test: [expectedFailureTool, unexpectedFailureTool, mutateRecordV2Tool],
+      test: [expectedFailureTool, unexpectedFailureTool, mutateRecordTool],
     });
     const initialized = await rpc(handler, requestBody("initialize", 1));
     const sessionId = initialized.response.headers.get("mcp-session-id") ?? undefined;
@@ -169,7 +169,7 @@ describe("public MCP execution boundary", () => {
 
     const listed = await rpc(handler, requestBody("tools/list", 2), sessionId);
     const tools = (listed.data?.result as { tools?: Array<Record<string, unknown>> } | undefined)?.tools ?? [];
-    expect(tools).toEqual(buildMcpServerCard([expectedFailureTool, unexpectedFailureTool, mutateRecordV2Tool]).tools);
+    expect(tools).toEqual(buildMcpServerCard([expectedFailureTool, unexpectedFailureTool, mutateRecordTool]).tools);
     const expectedDefinition = tools.find((tool) => tool.name === "expected_failure");
     expect(expectedDefinition?.outputSchema).toMatchObject({
       type: "object",

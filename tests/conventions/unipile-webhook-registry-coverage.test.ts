@@ -5,8 +5,6 @@ import { join } from "node:path";
 
 import { REPO_ROOT } from "./walk";
 
-const WIRE_ONLY_EVENTS = new Set<string>();
-
 function specTriggerEvents(): Set<string> {
   const source = readFileSync(join(REPO_ROOT, "node_modules/@unipile/sdk/dist/types.gen.d.ts"), "utf8");
   const union = source.match(/trigger_events: Array<([^>]+)>/)?.[1];
@@ -30,15 +28,9 @@ describe("Unipile webhook registry coverage", () => {
     expect(unrouted).toEqual([]);
   });
 
-  it("only routes spec events or documented wire-only events", () => {
+  it("only routes spec events", () => {
     const spec = specTriggerEvents();
-    const unknown = [...registryEvents()].filter((event) => !spec.has(event) && !WIRE_ONLY_EVENTS.has(event));
+    const unknown = [...registryEvents()].filter((event) => !spec.has(event));
     expect(unknown).toEqual([]);
-  });
-
-  it("keeps the wire-only allowlist free of events the spec has adopted", () => {
-    const spec = specTriggerEvents();
-    const adopted = [...WIRE_ONLY_EVENTS].filter((event) => spec.has(event));
-    expect(adopted).toEqual([]);
   });
 });

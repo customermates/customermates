@@ -10,7 +10,7 @@ vi.mock("next-intl/server", () => ({
 }));
 
 import { ResetPasswordInteractor } from "../reset-password.interactor";
-import { isRedirect } from "../auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 
 describe("ResetPasswordInteractor (validation flow)", () => {
   let authService: { resetPassword: ReturnType<typeof vi.fn> };

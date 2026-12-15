@@ -20,7 +20,7 @@ import { isSpreadsheetFileName } from "@/features/data-transfer/import/xlsx/xlsx
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
-import { AppModal } from "@/components/modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { importRecordsAction } from "../../actions";
 import { AppCard } from "@/components/card/app-card";
@@ -201,6 +201,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
 
   return (
     <AppModal
+      titleInContent
       description={model ? t("DataTransfer.xlsxImport.fileHint") : t("DataTransfer.recordImport.fileHint")}
       open={open}
       title={t("DataTransfer.recordImport.title")}
@@ -208,7 +209,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
     >
       <AppCard>
         <AppCardHeader>
-          <h2 className="text-lg font-semibold">{t("DataTransfer.recordImport.title")}</h2>
+          <AppModalTitle className="text-lg font-semibold">{t("DataTransfer.recordImport.title")}</AppModalTitle>
         </AppCardHeader>
 
         <AppCardBody className="space-y-4">

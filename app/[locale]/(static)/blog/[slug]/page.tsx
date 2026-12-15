@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
 import { Calendar, ChevronLeft } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { IntlLink } from "@/i18n/navigation";
 import { blogPostsSource, blogSource } from "@/core/fumadocs/source";
 import { blogPostsBodySource } from "@/core/fumadocs/body-sources/blog-posts";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { HeadingText } from "@/components/marketing/heading-text";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
@@ -22,7 +22,7 @@ import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { ringOrder, selectRelatedSlugs } from "@/core/seo/related-selection";
 import { AppImage } from "@/components/shared/app-image";
 import { articleSchema, breadcrumbListSchema } from "@/core/seo/schemas";
-import { contentLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
+import { formattingTagFor } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
 import { localizedSlugParams } from "@/core/fumadocs/static-params";
 import { resolvePageLastModified } from "@/core/seo/sitemap";
@@ -47,10 +47,9 @@ export async function generateMetadata({
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
-  await enableStaticLocale(params);
+  const locale = await enableStaticLocale(params);
 
-  const [{ slug }, rawLocale, t] = await Promise.all([params, getLocale(), getTranslations()]);
-  const locale = contentLocaleOrDefault(rawLocale);
+  const [{ slug }, t] = await Promise.all([params, getTranslations()]);
   const page = blogPostsBodySource.getPage([slug], locale);
   const blog = blogSource.getPage(["blog"], locale);
 
@@ -86,7 +85,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
   const fallbackRelatedHrefs = selectRelatedSlugs(slug, ringSlugs).map((related) => `/blog/${related}`);
 
   return (
-    <div className="relative flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="relative flex flex-col items-center justify-center">
       <JsonLd
         schema={articleSchema({
           authorName: blogPost.author,
@@ -157,7 +156,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
                     <span className="flex items-center gap-2 whitespace-nowrap">
                       <AppImage
-                        alt="Benjamin Wagner"
+                        alt={t("ContactPage.form.founderName")}
                         className="size-4.5 min-h-4.5 min-w-4.5 shrink-0 rounded-full"
                         height={800}
                         sizes="18px"

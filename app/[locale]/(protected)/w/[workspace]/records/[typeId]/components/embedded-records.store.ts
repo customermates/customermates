@@ -13,6 +13,7 @@ import { action, makeObservable, observable } from "mobx";
 
 import { getP13nAction, upsertP13nAction } from "@/app/actions";
 import { ViewMode } from "@/core/base/base-query-builder";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { WorkspaceChangedError } from "@/core/errors/workspace-changed-error";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -139,8 +140,9 @@ export class EmbeddedRecordsStore extends RecordsStore {
           this.applyColumnChoice(readSublistColumns(result.data?.settings, this.type?.primaryFieldId)?.columns ?? null);
         else if (!notifyIfWorkspaceChanged(result)) this.choiceRequest = null;
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         this.choiceRequest = null;
+        captureApplicationError(error);
       });
     return this.choiceRequest;
   }

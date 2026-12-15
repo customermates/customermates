@@ -7,7 +7,7 @@ import {
   RecordValueTypeSchema,
 } from "./record-model.schema";
 import { RecordIdentitySchema } from "./record-identity.schema";
-import { EventViaSchema } from "@/features/event/event-via";
+import { EventViaSchema } from "@/core/types/event-via";
 
 export const RECORD_EVENT_KINDS = [
   "record.created",

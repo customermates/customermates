@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { env } from "@/env";
-import { brandedTitle } from "@/core/seo/branded-title";
+import { BRAND_NAME, brandedTitle } from "@/core/seo/branded-title";
+import { NOINDEX_FOLLOW_ROBOTS } from "@/core/seo/noindex-metadata";
+import { ogImagePath } from "@/core/seo/og-image-url";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
 export type PageMetadataInput = {
@@ -24,24 +26,20 @@ export function buildPageMetadata({
   type = "website",
 }: PageMetadataInput): Metadata {
   const canonical = `${env.BASE_URL}${buildLocalePath(locale, publicPath)}`;
-  const ogImageParams = new URLSearchParams({ title });
-
-  if (description) ogImageParams.set("description", description);
-
   const image = {
     alt: title,
     height: 630,
-    url: `/og/image.png?${ogImageParams.toString()}`,
+    url: ogImagePath(title, description),
     width: 1200,
   };
 
   const metadata: Metadata = {
     alternates: languages && !noindex ? { canonical, languages } : { canonical },
-    ...(noindex ? { robots: { follow: true, index: false } } : {}),
+    ...(noindex ? { robots: NOINDEX_FOLLOW_ROBOTS } : {}),
     openGraph: {
       description,
       images: [image],
-      siteName: "Customermates",
+      siteName: BRAND_NAME,
       title,
       type,
       url: canonical,

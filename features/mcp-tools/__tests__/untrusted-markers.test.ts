@@ -9,7 +9,7 @@ import {
   markerTokenPath,
   neutraliseForgedMarkers,
   withoutForgedMarkers,
-} from "../untrusted-markers";
+} from "@/core/validation/untrusted-markers";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { untrustedText, withUntrustedRecordText } from "../untrusted-record-content";
 

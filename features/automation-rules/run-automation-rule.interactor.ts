@@ -19,15 +19,13 @@ import { extendAutomationChain } from "./automation-context";
 import { automationModelIssues } from "./automation-model-validation";
 import { currentDateValue } from "./automation-occurrence";
 import { ruleConditionPlan } from "./automation-record-trigger";
+import { AUTOMATION_RUN_STALE_MS, storedRunEffects } from "./automation-run";
 import {
   AutomationConditionSchema,
-  AutomationEffectOutcomeSchema,
   AutomationEffectSchema,
   AutomationTriggerSchema,
   automationTimeZone,
 } from "./automation-rule.schema";
-
-export const AUTOMATION_RUN_STALE_MS = 10 * 60 * 1000;
 
 const Schema = z.object({ runId: z.uuid() }).strict();
 type RunAutomationRuleData = z.infer<typeof Schema>;
@@ -38,13 +36,6 @@ const RunPayloadSchema = z.looseObject({
   fieldValue: z.string().optional(),
   subscriptionRevision: z.number().int().optional(),
 });
-
-const RunProgressSchema = z.looseObject({ effects: z.array(AutomationEffectOutcomeSchema) });
-
-export function storedRunEffects(outcome: unknown): AutomationEffectOutcome[] | null {
-  const progress = RunProgressSchema.safeParse(outcome);
-  return progress.success ? progress.data.effects : null;
-}
 
 function admittedDateChanged(
   trigger: AutomationTrigger,

@@ -15,7 +15,7 @@ import { type WidgetLayoutGeometry, widgetLayoutGeometry } from "@/features/widg
 
 const FALLBACK_GRID_WIDTH = 1120;
 
-export function widgetPixelSize(gridWidth: number, w: number, h: number) {
+function widgetPixelSize(gridWidth: number, w: number, h: number) {
   const cols = GRID_COLS.lg;
   const column = (gridWidth - DASHBOARD_GRID_MARGIN * (cols - 1)) / cols;
   return {

@@ -20,13 +20,17 @@ import { unreviewedExceptionAdditions } from "./exception-membership";
 
 type Allowlist = Readonly<Record<string, string>>;
 
-function sourcesExcept(owners: ReadonlySet<string>, exemptions: Allowlist = {}) {
-  return PRODUCT_SOURCES.filter(({ file }) => !owners.has(file) && !(file in exemptions));
+function sourcesExcept(owners: ReadonlySet<string>) {
+  return PRODUCT_SOURCES.filter(({ file }) => !owners.has(file));
 }
 
 function enforce(findings: Finding[], allowlist: Allowlist) {
   expect(outsideAllowlist(findings, allowlist)).toEqual([]);
   expect(staleAllowlistEntries(findings, allowlist)).toEqual([]);
+}
+
+function expectNoFindings(findings: Finding[]) {
+  expect(formatFindings(findings)).toEqual([]);
 }
 
 function importFindings(sources: SourceFile[], modulePattern: RegExp) {
@@ -37,32 +41,65 @@ function importFindings(sources: SourceFile[], modulePattern: RegExp) {
   );
 }
 
+const PRIMITIVE_PACKAGE = /^(?:radix-ui|@radix-ui\/.+|cmdk|vaul)$/;
+
+function primitiveImports(sources: SourceFile[]) {
+  return sources.flatMap((source) =>
+    source.ast.statements.flatMap((statement) => {
+      if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier)) return [];
+      const specifier = statement.moduleSpecifier.text;
+      if (!PRIMITIVE_PACKAGE.test(specifier)) return [];
+      const bindings = statement.importClause?.namedBindings;
+      const names =
+        bindings && ts.isNamedImports(bindings)
+          ? bindings.elements.map((element) => (element.propertyName ?? element.name).text)
+          : [];
+      return [{ source, specifier, names, position: statement.getStart(source.ast) }];
+    }),
+  );
+}
+
 const TABS_OWNERS = new Set(["components/ui/segmented-control.tsx"]);
 
-const TABS_ALLOWLIST: Allowlist = {};
-
 describe("rule 57: sections and segments instead of tab bars", () => {
-  it("renders the Tabs primitive and the tabbed editor only through the shared segmented control", () => {
-    const sources = sourcesExcept(TABS_OWNERS);
-    enforce(importFindings(sources, /\/components\/(?:ui\/tabs|editor-tabs\/editor-tabs)$/), TABS_ALLOWLIST);
+  it("imports the Radix Tabs primitive only inside the shared segmented control", () => {
+    const findings = primitiveImports(sourcesExcept(TABS_OWNERS))
+      .filter(({ specifier, names }) => specifier === "@radix-ui/react-tabs" || names.includes("Tabs"))
+      .map(({ source, position, specifier }) => finding(source, position, `import Tabs from ${specifier}`));
+
+    expectNoFindings(findings);
+  });
+});
+
+const PRIMITIVE_OWNER_PREFIX = "components/ui/";
+const PRIMITIVE_HELPERS_OUTSIDE_UI = new Set(["VisuallyHidden"]);
+
+const RADIX_PRIMITIVE_ALLOWLIST: Allowlist = {
+  "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-choice-chips.tsx":
+    "onboarding setup chips built on the raw Radix checkbox and radio group",
+};
+
+describe("primitives in components/ui", () => {
+  it("imports radix-ui, cmdk and vaul only inside components/ui, apart from VisuallyHidden", () => {
+    const findings = primitiveImports(PRODUCT_SOURCES.filter(({ file }) => !file.startsWith(PRIMITIVE_OWNER_PREFIX)))
+      .filter(({ names }) => names.length === 0 || names.some((name) => !PRIMITIVE_HELPERS_OUTSIDE_UI.has(name)))
+      .map(({ source, position, specifier, names }) =>
+        finding(source, position, `import { ${names.join(", ")} } from ${specifier}`),
+      );
+
+    enforce(findings, RADIX_PRIMITIVE_ALLOWLIST);
   });
 });
 
 const OVERLAY_PRIMITIVE_OWNER_PREFIXES = ["components/ui/", "components/modal/"];
 
-const OVERLAY_PRIMITIVE_EXEMPTIONS: Allowlist = {};
-
-const OVERLAY_PRIMITIVE_ALLOWLIST: Allowlist = {};
-
 describe("rules 31 and 35: dialogs and drawers through the shared overlay components", () => {
   it("imports the raw dialog, drawer and sheet primitives only inside the shared overlay components", () => {
     const sources = PRODUCT_SOURCES.filter(
-      ({ file }) =>
-        !OVERLAY_PRIMITIVE_OWNER_PREFIXES.some((prefix) => file.startsWith(prefix)) &&
-        !(file in OVERLAY_PRIMITIVE_EXEMPTIONS),
+      ({ file }) => !OVERLAY_PRIMITIVE_OWNER_PREFIXES.some((prefix) => file.startsWith(prefix)),
     );
 
-    enforce(importFindings(sources, /\/components\/ui\/(?:dialog|drawer|sheet)$/), OVERLAY_PRIMITIVE_ALLOWLIST);
+    expectNoFindings(importFindings(sources, /\/components\/ui\/(?:dialog|drawer|sheet)$/));
   });
 });
 
@@ -157,13 +194,9 @@ function destructiveActionFindings(sources: SourceFile[]) {
   return findings;
 }
 
-const DESTRUCTIVE_ALLOWLIST: Allowlist = {};
-
-const DESTRUCTIVE_EXEMPTIONS: Allowlist = {};
-
 describe("rule 54: delete actions use the destructive variant", () => {
   it("marks every delete button, menu item and header action as destructive", () => {
-    enforce(destructiveActionFindings(sourcesExcept(new Set(), DESTRUCTIVE_EXEMPTIONS)), DESTRUCTIVE_ALLOWLIST);
+    expectNoFindings(destructiveActionFindings(PRODUCT_SOURCES));
   });
 });
 
@@ -242,11 +275,9 @@ function topBarFindings(sources: SourceFile[]) {
   return findings;
 }
 
-const TOP_BAR_ALLOWLIST: Allowlist = {};
-
 describe("rules 5, 6 and 58: top-bar actions and view chips through their shared components", () => {
   it("builds every top-bar action node from DataViewToolbar or the shared top-bar action buttons", () => {
-    enforce(topBarFindings(PRODUCT_SOURCES), TOP_BAR_ALLOWLIST);
+    expectNoFindings(topBarFindings(PRODUCT_SOURCES));
   });
 
   it("renders saved-view chips only through the shared views rail", () => {
@@ -256,7 +287,7 @@ describe("rules 5, 6 and 58: top-bar actions and view chips through their shared
       ...patternFindings(sources, /\bVIEW_(?:TAB|TAB_ACTIVE|SURFACE)_CLASS\b|\bdata-view-chip\b/),
     ];
 
-    enforce(findings, {});
+    expectNoFindings(findings);
   });
 });
 
@@ -264,8 +295,6 @@ const VALUE_FORMAT =
   /\bIntl\.(?:DateTimeFormat(?!\(\)\.resolvedOptions)|NumberFormat|RelativeTimeFormat)\b|\.toLocale(?:Date|Time)?String\(|\buseFormatter\(\)|\bformat\.(?:dateTime|number|relativeTime)\(/;
 
 const VALUE_RENDERER_OWNERS = new Set(["components/records/record-value.tsx"]);
-
-const VALUE_RENDERER_ALLOWLIST: Allowlist = {};
 
 function isRenderingSource({ file }: SourceFile) {
   if (file.startsWith("components/ui/")) return false;
@@ -276,7 +305,7 @@ describe("rule 47: one value renderer per data type", () => {
   it("formats dates, numbers and money only inside the shared value renderers", () => {
     const sources = sourcesExcept(VALUE_RENDERER_OWNERS).filter(isRenderingSource);
 
-    enforce(patternFindings(sources, VALUE_FORMAT), VALUE_RENDERER_ALLOWLIST);
+    expectNoFindings(patternFindings(sources, VALUE_FORMAT));
   });
 });
 
@@ -285,13 +314,12 @@ const PALETTE_COLOR =
 const LITERAL_COLOR =
   /(?<=^|[[(:,\s=])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?|oklch)\(/;
 
-const COLOR_OWNERS = new Set(["components/ui/button.tsx"]);
+const COLOR_OWNERS = new Set<string>();
 
 const COLOR_EXEMPTIONS: Allowlist = {
   "features/messaging/email-frame.tsx": "styles the sandboxed email document, which cannot read app tokens",
   "ee/messaging/email-settings.ts": "outgoing email HTML, rendered by mail clients without app tokens",
   "ee/messaging/email-styles.ts": "outgoing email HTML, rendered by mail clients without app tokens",
-  "components/ai-connection/ai-client-logo.tsx": "third-party brand mark in its own brand color",
 };
 
 function isBrowserThemeColor(node: ts.Node) {
@@ -319,19 +347,17 @@ function stringLiteralFindings(
   return findings;
 }
 
-const COLOR_ALLOWLIST: Allowlist = {};
-
 const isStyledByAppTokens = (node: ts.Node) => !isBrowserThemeColor(node);
 
 describe("rule 58: colors only through design tokens", () => {
   it("uses no Tailwind palette colors or literal color values outside the token owners", () => {
-    const sources = sourcesExcept(COLOR_OWNERS, COLOR_EXEMPTIONS);
+    const sources = sourcesExcept(COLOR_OWNERS);
     const findings = [
       ...stringLiteralFindings(sources, PALETTE_COLOR, isStyledByAppTokens),
       ...stringLiteralFindings(sources, LITERAL_COLOR, isStyledByAppTokens),
     ];
 
-    enforce(findings, COLOR_ALLOWLIST);
+    enforce(findings, COLOR_EXEMPTIONS);
   }, 30_000);
 
   it("exempts only the browser theme-color metadata, which cannot read CSS tokens", () => {
@@ -363,37 +389,62 @@ const INLINE_SVG_EXEMPTIONS: Allowlist = {
     "chart preview illustration",
 };
 
-const INLINE_SVG_ALLOWLIST: Allowlist = {};
-
 describe("rule 58: icons from the shared icon set", () => {
   it(`imports icons only from ${ICON_LIBRARY}`, () => {
-    enforce(importFindings(PRODUCT_SOURCES, FOREIGN_ICON_LIBRARY), {});
+    expectNoFindings(importFindings(PRODUCT_SOURCES, FOREIGN_ICON_LIBRARY));
   });
 
   it("draws no inline svg icons on product surfaces", () => {
-    enforce(patternFindings(sourcesExcept(new Set(), INLINE_SVG_EXEMPTIONS), /<svg\b/), INLINE_SVG_ALLOWLIST);
+    enforce(patternFindings(PRODUCT_SOURCES, /<svg\b/), INLINE_SVG_EXEMPTIONS);
   });
 });
 
 const KEY_CAP_OWNERS = new Set(["components/keyboard/shortcut-keys.tsx", "components/keyboard/key-matching.ts"]);
 const RAW_KEY_HINT = /<kbd\b|&#8984;|⌘|\\u2318/;
 
-const KEY_CAP_ALLOWLIST: Allowlist = {};
-
 describe("rule 52: key hints only through the shared key caps", () => {
   it("renders keyboard hints only inside the shared key cap component", () => {
-    enforce(patternFindings(sourcesExcept(KEY_CAP_OWNERS), RAW_KEY_HINT), KEY_CAP_ALLOWLIST);
+    expectNoFindings(patternFindings(sourcesExcept(KEY_CAP_OWNERS), RAW_KEY_HINT));
   });
 });
 
-const NATIVE_TITLE_HOSTS = new Set([
-  "Button",
-  "DropdownMenuItem",
-  "CommandItem",
-  "SelectItem",
-  "DropdownMenuSubTrigger",
-  "ClickableChip",
-  "AppChip",
+const TITLE_PROP_COMPONENTS = new Set([
+  "AiConnectionSubstepHeader",
+  "Alert",
+  "AppModal",
+  "AutomationDrawerShell",
+  "Avatar",
+  "CardHeroHeader",
+  "ChoiceCard",
+  "ChooserCard",
+  "ChooserHeading",
+  "CodeBlockAccordion",
+  "CollapsibleSection",
+  "CommandDialog",
+  "ConfigureGroup",
+  "ConfirmDialog",
+  "CreatePalette",
+  "DetailHeader",
+  "ErrorPageView",
+  "LockedFeatureOverlay",
+  "MenuRow",
+  "ModelChangeSheet",
+  "PageState",
+  "PlanBanner",
+  "PlanSidebarCard",
+  "PlanUpsellNotice",
+  "PlannerSidePanel",
+  "ProviderRow",
+  "RecordCardContent",
+  "ResponsiveOverlay",
+  "RowText",
+  "ScopedRecordsSheet",
+  "ScopedRecordsSheetFrame",
+  "SettingRow",
+  "SettingsPanel",
+  "Step",
+  "TimelineRow",
+  "UpsellCardHeader",
 ]);
 const TITLE_EXEMPT_TAGS = new Set(["iframe", "title", "svg"]);
 
@@ -404,8 +455,7 @@ function nativeTitleFindings(sources: SourceFile[]) {
     visit(source.ast, (node) => {
       if (!ts.isJsxOpeningElement(node) && !ts.isJsxSelfClosingElement(node)) return;
       const tag = node.tagName.getText(source.ast);
-      const intrinsic = /^[a-z]/.test(tag) && !tag.includes(".");
-      if (TITLE_EXEMPT_TAGS.has(tag) || (!intrinsic && !NATIVE_TITLE_HOSTS.has(tag))) return;
+      if (TITLE_EXEMPT_TAGS.has(tag) || TITLE_PROP_COMPONENTS.has(tag)) return;
       const title = node.attributes.properties.find(
         (property) => ts.isJsxAttribute(property) && property.name.getText(source.ast) === "title",
       );
@@ -419,11 +469,9 @@ const NATIVE_TITLE_EXEMPTIONS: Allowlist = {
   "components/shared/locale-menu.tsx": "public website and docs language menu, outside the product UI",
 };
 
-const NATIVE_TITLE_ALLOWLIST: Allowlist = {};
-
 describe("rule 4: tooltips through the app Tooltip, never title attributes", () => {
   it("sets no native title attribute on product elements", () => {
-    enforce(nativeTitleFindings(sourcesExcept(new Set(), NATIVE_TITLE_EXEMPTIONS)), NATIVE_TITLE_ALLOWLIST);
+    enforce(nativeTitleFindings(PRODUCT_SOURCES), NATIVE_TITLE_EXEMPTIONS);
   });
 });
 

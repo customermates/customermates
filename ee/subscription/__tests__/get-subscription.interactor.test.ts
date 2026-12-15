@@ -39,7 +39,9 @@ function makeSubscription(overrides: Record<string, unknown> = {}) {
   const repo = { getSubscriptionOrThrow: vi.fn().mockResolvedValue(subscriptionRow(overrides)) };
   const userRepo = { countActiveUsers: vi.fn().mockResolvedValue(3) };
 
-  return new GetSubscriptionInteractor(repo as never, userRepo as never);
+  const pauses = { countPlanPausedMembersUnscoped: vi.fn().mockResolvedValue(0) };
+
+  return new GetSubscriptionInteractor(repo as never, userRepo as never, pauses);
 }
 
 const readOnlyMember = () => ({

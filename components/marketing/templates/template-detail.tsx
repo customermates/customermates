@@ -3,10 +3,11 @@ import type { TemplateVisibility } from "@/core/templates/template-publication";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { buildProductDemoUrl } from "@/components/marketing/product-demo";
 import { CTASection } from "@/components/marketing/cta-section";
 import { Faq, FaqItem } from "@/components/marketing/faq";
+import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { MarketingHero } from "@/components/marketing/marketing-hero";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";
@@ -90,11 +91,7 @@ export async function TemplateDetail({ locale, slug, visibility }: Props) {
   const trialHint = resolveCommercialTokens(t("trialHint"), locale);
 
   return (
-    <div
-      className="flex flex-col items-center justify-center"
-      data-marketing-flow="continuous"
-      data-template-page={slug}
-    >
+    <div className="flex flex-col items-center justify-center" data-template-page={slug}>
       <JsonLd
         schema={[
           breadcrumbListSchema([
@@ -166,11 +163,11 @@ export async function TemplateDetail({ locale, slug, visibility }: Props) {
 
       {related.length > 0 ? (
         <MarketingSection className="mk-section-tight" headerAlign="start" id="related" title={t("relatedTitle")}>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <MarketingCardGrid>
             {related.map((card) => (
               <TemplateCard key={card.slug} copyLabel={t("copyPrompt")} data={card} worksWith={t("worksWith")} />
             ))}
-          </ul>
+          </MarketingCardGrid>
         </MarketingSection>
       ) : null}
 

@@ -34,4 +34,8 @@ function Spinner({
   );
 }
 
-export { Spinner };
+function ButtonSpinner({ className }: { className?: string }) {
+  return <Loader2Icon aria-hidden="true" className={cn("animate-spin motion-reduce:animate-none", className)} />;
+}
+
+export { ButtonSpinner, Spinner };

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { CHIP_COLORS } from "@/constants/chip-colors";
+import { TRASH_KINDS } from "@/core/types/trash-kinds";
 import { RecordDetailLayoutResultSchema } from "@/features/records/record-detail-layout.schema";
 import {
   RecordDtoSchema,
@@ -9,16 +10,7 @@ import {
   RecordRefSchema,
 } from "@/features/records/record-model.schema";
 
-export const TRASH_KINDS = [
-  "record",
-  "list",
-  "field",
-  "relationship",
-  "view",
-  "widget",
-  "routine",
-  "wikiPage",
-] as const;
+export { TRASH_KINDS };
 const TrashKindSchema = z.enum(TRASH_KINDS);
 export type TrashKind = z.infer<typeof TrashKindSchema>;
 

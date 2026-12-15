@@ -14,7 +14,6 @@
     "noEmit": true,
     "paths": {
       "@/*": ["./*"],
-      "@api/*": ["./app/api/*"],
       "fumadocs-mdx:collections/*": ["./.source/*"]
     },
     "plugins": [

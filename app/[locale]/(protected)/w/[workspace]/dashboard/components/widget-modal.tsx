@@ -16,7 +16,7 @@ import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { FormLabel } from "@/components/forms/form-label";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSwitch } from "@/components/forms/form-switch";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { Button } from "@/components/ui/button";

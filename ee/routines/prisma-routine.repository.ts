@@ -19,7 +19,7 @@ import { encodeRoutineRunCursor, type RoutineRunCursor } from "./routine-run-cur
 import type { RoutineDto, RoutineRunDto } from "./routine.schema";
 import type { RunRoutineNowRepo } from "./run-routine-now.repo";
 import type { StartRoutineRunRepo } from "./start-routine-run.repo";
-import type { SweepDueRoutinesRepo } from "./sweep-due-routines.interactor";
+import type { SweepDueRoutinesRepo } from "./sweep-due-routines.repo";
 import type { AdmittedRoutineRun, TriggerRoutinesRepo } from "./trigger-routines.repo";
 import type { UpsertRoutineRepo } from "./upsert-routine.repo";
 
@@ -63,11 +63,7 @@ import {
   ROUTINE_DISABLED_REASON_PLAN_PAUSED,
 } from "./routine-disabled-reason";
 import { type RoutineEventAccess } from "./routine-event-access";
-import {
-  DEFAULT_ROUTINE_MAX_RUNS_PER_HOUR,
-  RoutineLimitExceededError,
-  type RoutineCountLimit,
-} from "./routine-run-limits";
+import { DEFAULT_ROUTINE_MAX_RUNS_PER_HOUR, type RoutineCountLimit } from "./routine-run-limits";
 import { routineRunStatusFor, summarizeAssistantParts } from "./routine-run-outcome";
 import { DEFAULT_ROUTINE_TIMEZONE, nextCronOccurrence, parseCronExpression } from "./routine-schedule";
 
@@ -667,7 +663,7 @@ export class PrismaRoutineRepo
       routineLimit !== "unlimited" &&
       (await this.prisma.routine.count({ where: { companyId, ownerUserId: userId, deletedAt: null } })) >= routineLimit
     )
-      throw new RoutineLimitExceededError(routineLimit);
+      throw unwindFailure(CustomErrorCode.routineLimitReached, "conflict", [], { limit: routineLimit });
 
     const triggerKind = input.triggerKind as RoutineTriggerKind;
     const scheduled = triggerKind === RoutineTriggerKind.schedule;
@@ -707,7 +703,7 @@ export class PrismaRoutineRepo
   }
 
   @Transaction
-  async trashRoutineOrThrow(id: string, now: Date): Promise<RoutineDto | null> {
+  async trashRoutineUnlessRunningOrThrow(id: string, now: Date): Promise<RoutineDto | null> {
     const routine = await this.getRoutineByIdOrThrow(id);
     const runs = await this.prisma.routineRun.findMany({
       where: { routineId: id, companyId: this.companyId },

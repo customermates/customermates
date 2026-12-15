@@ -75,7 +75,7 @@ export class JoinWorkspaceInteractor {
 
         if (await this.repo.hasLeftMembershipUnscoped(email, intent.companyId))
           await this.authService.revokeMembershipCredentials(session.user.id, intent.companyId);
-        const member = await this.repo.registerExistingCompany({
+        const member = await this.repo.registerExistingCompanyOrThrow({
           email,
           firstName: profile.firstName,
           lastName: profile.lastName,

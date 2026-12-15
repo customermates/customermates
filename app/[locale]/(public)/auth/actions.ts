@@ -27,7 +27,7 @@ import { getLocale } from "next-intl/server";
 
 import { serializeResult } from "@/core/utils/action-result";
 import { refuseBots } from "@/core/security/bot-check";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 import { buildLocalePath } from "@/i18n/locale-registry";
 import { rememberSignupJourney } from "@/features/acquisition/next/signup-journey-cookie";
 import { signupCampaignFromSignupRequest, signupLastPageFromRequest } from "@/features/acquisition/signup-source";

@@ -67,7 +67,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
   }),
 }));
 
-vi.mock("@/components/data-view/filter-modal/inputs/use-filter-select-items", () => ({
+vi.mock("@/components/data-view/filter-palette/inputs/use-filter-select-items", () => ({
   useFilterSelectItems: () => ({
     getItems: undefined,
     isLoading: false,
@@ -101,7 +101,7 @@ vi.mock("@/core/errors/workspace-changed-notice", async () => {
   };
 });
 
-import { FilterChipValue } from "@/components/data-view/filter-modal/filter-chip-display";
+import { FilterChipValue } from "@/components/data-view/filter-palette/filter-chip-display";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 import { FormAutocomplete } from "../form-autocomplete";
 import { FormAutocompleteAvatar } from "../form-autocomplete-avatar";

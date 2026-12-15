@@ -4,16 +4,15 @@ import type { Request } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
 import { presetId } from "../../features/records/crm-preset";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { addBrowserWorkspace } from "./workspace";
-import { e2eAppMode } from "./workspace-switching";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { extractWikiSourceDocument } from "../../ee/wiki-crawl/website-source-extract";
 import { mintApiKey } from "./api-key";
 import { localE2eEnvironment } from "./local-environment";
 import { createConfiguredList, openConfigure, configureTopBar } from "./configure";
 import { restoreFromTrash } from "./trash";
-import { appPath, companyPath, companyUrlPattern, pagePath } from "./app-paths";
+import { appPath, companyPath, companyUrlPattern, pagePath, publicPath } from "./app-paths";
 
 test("resizing one stacked metric persists without moving untouched metrics or writing on responsive reloads", async ({
   page,
@@ -98,11 +97,11 @@ test("an operator deletes an extra workspace while retaining their shared login,
   database,
   workspace,
 }) => {
-  test.skip(e2eAppMode() !== "cloud", "The operator console is cloud only");
+  cloudOnly("The operator console is cloud only");
   const errors = collectPageErrors(page);
   await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
   const extra = await addBrowserWorkspace(database, workspace, "Extra operator workspace");
-  await page.goto("/en/operator/workspaces");
+  await page.goto(publicPath("/operator/workspaces"));
   const row = page.locator(`[data-row-id="${extra.companyId}"]`);
   await row.locator('[data-slot="data-row-open"]').click();
   const dialog = page.getByRole("dialog");

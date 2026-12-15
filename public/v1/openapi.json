@@ -58476,7 +58476,7 @@
             "apiKeyAuth": []
           }
         ],
-        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation.",
+        "description": "Configurable CRM record contract. Record references contain both typeId and recordId. Workspace scope comes from authentication. Decimal values are strings. Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.\n\nRequires: the user who started the operation, or an administrator when the operation saves profile pictures from a connected provider.",
         "requestBody": {
           "required": true,
           "content": {
@@ -110870,7 +110870,7 @@
       "post": {
         "operationId": "createIncomingWebhook",
         "summary": "Create an incoming webhook",
-        "description": "Creates an endpoint that creates or updates records of a list from JSON posted to its secret url (`POST /api/hooks/{token}`). mapping lists JSON paths and the fields they fill; mode upsert updates the record whose match field equals the mapped value. With signingSecret, every request must carry `t=<unix seconds>,v1=<hex>` in signatureHeader (default x-signature), where the hex is the HMAC-SHA256 of the timestamp, a dot and the raw body; a timestamp more than 5 minutes before or after the server time is refused with 401 signature_timestamp_out_of_range. The older hex HMAC-SHA256 of the body alone is deprecated, accepted through 31 March 2027 and refused afterwards with 401 signature_timestamp_required. Bodies over 256 KB and bursts over the rate limits are refused. An Idempotency-Key request header of at least 8 characters makes a retried request create nothing twice. Records are created as the member who created the endpoint, with the endpoint named as their source.\n\nRequires: read access to the API and webhooks resource, plus the create, update or delete permission for the action; a plan with webhooks on the cloud, no restriction on self-hosted workspaces.",
+        "description": "Creates an endpoint that creates or updates records of a list from JSON posted to its secret url (`POST /api/hooks/{token}`). mapping lists JSON paths and the fields they fill; mode upsert updates the record whose match field equals the mapped value. With signingSecret, every request must carry `t=<unix seconds>,v1=<hex>` in signatureHeader (default x-signature), where the hex is the HMAC-SHA256 of the timestamp, a dot and the raw body; a timestamp more than 5 minutes before or after the server time is refused with 401 signature_timestamp_out_of_range. The older hex HMAC-SHA256 of the body alone is deprecated, accepted through 31 March 2027 and refused afterwards with 401 signature_timestamp_required. Bodies over 256 KB and bursts over the rate limits are refused. An Idempotency-Key request header of at least 8 characters makes a retried request create nothing twice. Records are created as the member who last turned the endpoint on, at first its creator, with the endpoint named as their source.\n\nRequires: read access to the API and webhooks resource, plus the create, update or delete permission for the action; a plan with webhooks on the cloud, no restriction on self-hosted workspaces.",
         "tags": [
           "incoming-webhooks"
         ],
@@ -145009,7 +145009,7 @@
       "get": {
         "operationId": "listWorkspaceWebhookDeliveries",
         "summary": "List deliveries across all webhooks",
-        "description": "Lists the deliveries of every webhook in the workspace newest first, as the Webhook log page in Settings shows them, with status, response code and the delivered body. searchTerm matches url and event name. The deliveries of a single webhook come from `GET /v1/webhooks/{id}/deliveries`. Requires: read all permission on the API.",
+        "description": "Lists the deliveries of every webhook in the workspace newest first, as the Webhook log page in Settings shows them, with status, response code and the request body: the event envelope as the caller may read it now; a body template and the owner's access at delivery time are not reflected. searchTerm matches url and event name. The deliveries of a single webhook come from `GET /v1/webhooks/{id}/deliveries`. Requires: read all permission on the API.",
         "tags": [
           "webhooks"
         ],
@@ -147297,7 +147297,7 @@
       "get": {
         "operationId": "listWebhookDeliveries",
         "summary": "List a webhook's deliveries",
-        "description": "Lists the deliveries of one webhook newest first, with status, response code and the delivered body. searchTerm matches url and event name. A webhook outside the workspace answers 404. Requires: read all permission on the API.",
+        "description": "Lists the deliveries of one webhook newest first, with status, response code and the request body: the event envelope as the caller may read it now; a body template and the owner's access at delivery time are not reflected. searchTerm matches url and event name. A webhook outside the workspace answers 404. Requires: read all permission on the API.",
         "tags": [
           "webhooks"
         ],
@@ -169906,7 +169906,7 @@
       "post": {
         "operationId": "webhookMessagingMessageReceived",
         "summary": "Message Received",
-        "description": "Sent when a new chat message or email is ingested on a connected account.",
+        "description": "Sent when a new chat message is ingested on a connected account.",
         "tags": [
           "webhooks"
         ],
@@ -169930,7 +169930,7 @@
       "post": {
         "operationId": "webhookMessagingMessageUpdated",
         "summary": "Message Updated",
-        "description": "Sent when the provider reports an edit or status change for an ingested message.",
+        "description": "Sent when the provider reports an edit of an ingested message.",
         "tags": [
           "webhooks"
         ],
@@ -169978,7 +169978,7 @@
       "post": {
         "operationId": "webhookMessagingMessageReaction",
         "summary": "Message Reaction",
-        "description": "Sent when a reaction is added to or removed from a message.",
+        "description": "Sent when a reaction is added to a message.",
         "tags": [
           "webhooks"
         ],
@@ -170050,7 +170050,7 @@
       "post": {
         "operationId": "webhookMessagingChatUpdated",
         "summary": "Chat Updated",
-        "description": "Sent when a chat thread's provider attributes change (name, mute state, read state).",
+        "description": "Sent when a chat thread's provider attributes change (name, description or type).",
         "tags": [
           "webhooks"
         ],

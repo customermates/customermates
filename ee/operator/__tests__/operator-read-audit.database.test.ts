@@ -48,9 +48,14 @@ const { RecordAccessPolicy } = await import("@/features/records/record-access");
 const { RecordIdentityReader } = await import("@/features/records/record-identity-reader");
 const { RecordHistoryReader } = await import("@/features/records/record-history-reader");
 const { createCrmPreset } = await import("@/features/records/crm-preset");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
-const { GetRecordActivitiesInteractor } = await import("@/ee/messaging/activities/get-record-activities.interactor");
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { PrismaRecordActivitiesRepo } = await import("@/features/activities/prisma-record-activities.repository");
+const { GetRecordActivitiesInteractor } = await import("@/features/activities/get-record-activities.interactor");
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
+const { PrismaMessagingActivitiesRepo } = await import(
+  "@/ee/messaging/activities/prisma-messaging-activities.repository"
+);
+const { MessagingActivitySourceService } = await import("@/ee/messaging/activities/messaging-activity-source.service");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 const { GetOperatorUserDetailInteractor } = await import("../get/get-operator-user-detail.interactor");
 const { GetOperatorWorkspaceStatsInteractor } = await import("../get/get-operator-workspace-stats.interactor");
 const { GetOperatorUserSummaryInteractor } = await import("../get/get-operator-user-summary.interactor");
@@ -205,12 +210,17 @@ describeDatabase("operator reads of workspace data", () => {
       records,
     );
     const activities = new GetRecordActivitiesInteractor(
-      new PrismaRecordActivitiesRepo(new PermissionService()),
+      new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex),
       records,
       policy,
-      new RecordIdentityReader(records, policy),
       new RecordHistoryReader(records),
-      { require: () => Promise.resolve(null) },
+      new MessagingActivitySourceService(
+        new PrismaMessagingActivitiesRepo(),
+        new RecordIdentityReader(records, policy),
+        {
+          require: () => Promise.resolve(null),
+        },
+      ),
       { find: () => Promise.resolve(null) },
     );
 

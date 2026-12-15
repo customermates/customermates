@@ -11,7 +11,8 @@ import { AvatarStack } from "@/components/shared/avatar-stack";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
-import { AppModal, type AppModalActionProps, type AppModalActions } from "@/components/modal";
+import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
+import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 import { AppCard } from "@/components/card/app-card";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -29,7 +30,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { accountStatusChipColor, getProviderDisplayLabel } from "./account-status-color";
 import { AccountConnectionDetails } from "./account-connection-details";
 import { connectedAccountActions } from "./connected-account-actions";
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 
 import { AccountFolders } from "./account-folders";
 import { ACCOUNT_EMAIL_FORM_ID, AccountSignature } from "./account-signature";

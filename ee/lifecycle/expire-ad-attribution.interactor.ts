@@ -1,8 +1,6 @@
-import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
+import type { ExpireAdAttributionRepo } from "./expire-ad-attribution.repo";
 
-export abstract class ExpireAdAttributionRepo {
-  abstract expireAdAttributionUnscoped(now: Date): Promise<number>;
-}
+import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 
 @SystemInteractor
 export class ExpireAdAttributionInteractor {

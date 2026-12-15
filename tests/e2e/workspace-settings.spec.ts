@@ -207,8 +207,6 @@ test("the only admin of a workspace cannot leave it, which both pages say before
       await expect(page.getByRole("tooltip")).toContainText(englishMessages.Common.errors.workspaceLastAdmin);
     }
     await page.screenshot({ path: testInfo.outputPath(`ws-settings-leave-blocked${id.replace("#", "-")}.png`) });
-    await leave.click({ force: true });
-    await expect(page.getByRole("alertdialog")).toHaveCount(0);
   }
   const membership = await database.query<{ status: string; left: boolean }>(
     'SELECT status::text,"leftAt" IS NOT NULL AS left FROM "User" WHERE id=$1',

@@ -10,7 +10,6 @@ import { Archive, History, Loader2, Plus, RotateCcw, Trash2 } from "lucide-react
 
 import { type AgentConversationSummary } from "@/ee/agent-chat/agent-chat.schema";
 
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { Alert } from "@/components/shared/alert";
@@ -21,6 +20,7 @@ import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
 import { OVERLAY_SCROLL_REGION, OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 import { cn } from "@/core/utils/cn";
 
+import { useAgentChatStore } from "./agent-chat-store-context";
 import { chatUiCopy } from "./chat-ui";
 
 function historyLocked(
@@ -62,7 +62,7 @@ function ConversationRow({
 }
 
 export const ConversationHistory = observer(function ConversationHistory() {
-  const { agentChatStore: store } = useRootStore();
+  const store = useAgentChatStore();
   const intlStore = useHydratedIntlStore();
   const t = useTranslations();
   const copy = chatUiCopy(t);
@@ -206,7 +206,7 @@ export const ConversationHistory = observer(function ConversationHistory() {
 });
 
 const ConversationHistoryStatus = observer(function ConversationHistoryStatus() {
-  const { agentChatStore: store } = useRootStore();
+  const store = useAgentChatStore();
   const copy = chatUiCopy(useTranslations());
   if (store.conversationLoadPendingId) {
     return (
@@ -230,7 +230,7 @@ const ConversationHistoryStatus = observer(function ConversationHistoryStatus() 
 });
 
 export const ArchiveUndo = observer(function ArchiveUndo() {
-  const { agentChatStore: store } = useRootStore();
+  const store = useAgentChatStore();
   const copy = chatUiCopy(useTranslations());
   if (!store.lastArchivedConversation) return null;
 
@@ -257,7 +257,7 @@ export const ArchiveUndo = observer(function ArchiveUndo() {
 });
 
 const ArchivedConversationList = observer(function ArchivedConversationList() {
-  const { agentChatStore: store } = useRootStore();
+  const store = useAgentChatStore();
   const copy = chatUiCopy(useTranslations());
   const [deleteCandidate, setDeleteCandidate] = useState<AgentConversationSummary | null>(null);
   const [deletePending, setDeletePending] = useState(false);

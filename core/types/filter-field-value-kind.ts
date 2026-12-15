@@ -1,11 +1,7 @@
-import { AD_PROVIDER_ORDER } from "@/features/acquisition/ad-provider-registry";
+import { AD_PROVIDER_ORDER } from "@/core/acquisition/ad-provider-registry";
 import { FilterFieldKey } from "./filter-field-key";
-import { TRASH_KINDS } from "@/features/trash/trash.schema";
-import {
-  AUTOMATION_LIST_KINDS,
-  AUTOMATION_LIST_STATUSES,
-  AUTOMATION_RUNS_ON,
-} from "@/features/automation-rules/automations-list.schema";
+import { TRASH_KINDS } from "./trash-kinds";
+import { AUTOMATION_LIST_KINDS, AUTOMATION_LIST_STATUSES, AUTOMATION_RUNS_ON } from "./automation-values";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "./filter-field-operators";
 
 import {

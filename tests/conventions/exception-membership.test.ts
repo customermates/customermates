@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { afterEach, describe, expect, it } from "vitest";
 
 import {
@@ -12,15 +15,13 @@ import {
 } from "./exception-membership";
 import { exceptionNamedConstants, registryMembers } from "./exception-registry";
 import { REVIEW_BASE_SHA, readBaseSource, reviewBaseSha } from "./review-base";
-import { REPO_SCAN_TIMEOUT_MS } from "./walk";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
 
-const TEN_REGISTRY_FILES = [
+const SELF_CHECKING_REGISTRY_FILES = [
   "design-system.test.ts",
   "design-unification.test.ts",
   "form-footer-actions.test.ts",
-  "prisma-model-ownership.test.ts",
   "raw-sql-tenancy.test.ts",
-  "settings-area-and-contact-values.test.ts",
   "ui-wording.test.ts",
   "i18n-parity.test.ts",
   "locale-consumer-audit.test.ts",
@@ -177,14 +178,21 @@ describe("exception membership may only shrink (owner 2026-10-08)", () => {
     expect(staleRuleParameterConstants()).toEqual([]);
   });
 
-  it("checks the ten audited registry files", () => {
-    expect(TEN_REGISTRY_FILES.filter((file) => !(file in REGISTRY_FILES))).toEqual([]);
+  it("lets each self-checking registry file check its own membership", () => {
+    expect(SELF_CHECKING_REGISTRY_FILES.filter((file) => !(file in REGISTRY_FILES))).toEqual([]);
+    const withoutCall = SELF_CHECKING_REGISTRY_FILES.filter(
+      (file) =>
+        !readFileSync(join(REPO_ROOT, "tests", "conventions", file), "utf8").includes(
+          `unreviewedExceptionAdditions("${file}")`,
+        ),
+    );
+    expect(withoutCall).toEqual([]);
   });
 
   it(
-    "adds no unreviewed members to the registries outside the ten audited files",
+    "adds no unreviewed members to the registries outside the self-checking files",
     () => {
-      const others = Object.keys(REGISTRY_FILES).filter((file) => !TEN_REGISTRY_FILES.includes(file));
+      const others = Object.keys(REGISTRY_FILES).filter((file) => !SELF_CHECKING_REGISTRY_FILES.includes(file));
       expect(others.flatMap(unreviewedExceptionAdditions)).toEqual([]);
     },
     REPO_SCAN_TIMEOUT_MS,

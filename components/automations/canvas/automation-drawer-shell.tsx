@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { AppModalActions } from "@/components/modal";
+import type { AppModalActions } from "@/components/modal/app-modal";
 import type { BaseModalStore } from "@/core/base/base-modal.store";
 
 import { observer } from "mobx-react-lite";
@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";

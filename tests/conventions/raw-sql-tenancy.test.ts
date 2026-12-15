@@ -162,6 +162,11 @@ describe("raw SQL tenancy", () => {
     REPO_SCAN_TIMEOUT_MS,
   );
 
+  it("keeps every scoped helper in use in its repository", () => {
+    for (const [file, helper] of Object.entries(SCOPED_HELPERS))
+      expect(readSourceText(join(REPO_ROOT, file)), file).toMatch(helper.call);
+  });
+
   it("sees the expected raw SQL surface", () => {
     const models = tenantModels(SCHEMA);
     const calls = inventory();

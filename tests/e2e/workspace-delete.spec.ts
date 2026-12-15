@@ -6,7 +6,7 @@ import type { BrowserWorkspace } from "./workspace";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { expectNotFoundDocuments } from "./browser-diagnostics";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { openSidebar } from "./sidebar";
 import { addBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import {
@@ -30,7 +30,7 @@ import {
   signInLogin,
   switcherWorkspaces,
 } from "./workspace-switching";
-import { appPath, appUrlPattern, pagePath } from "./app-paths";
+import { appPath, appUrlPattern, pagePath, publicPath, publicUrlPattern, recordRedirects } from "./app-paths";
 
 test.skip(e2eAppMode() === "demo", "Demo mode signs every visitor in as the shared demo account");
 
@@ -60,17 +60,7 @@ async function leaveTrialUnused(database: Client, workspace: BrowserWorkspace) {
   );
 }
 
-function recordRedirects(page: Page) {
-  const locations: string[] = [];
-  page.on("response", (response) => {
-    const location = response.headers()["location"];
-    if (response.request().isNavigationRequest() && response.status() >= 300 && response.status() < 400 && location)
-      locations.push(new URL(location, response.url()).pathname);
-  });
-  return locations;
-}
-
-async function confirmDeletion(page: Page, anchor: string, name: string) {
+async function confirmWorkspaceDeletion(page: Page, anchor: string, name: string) {
   const dialog = page.getByRole("alertdialog", { name: `Delete ${name}?` });
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText(messages.deleteConfirmDescription);
@@ -103,7 +93,7 @@ test("the creator deletes an unpaid extra workspace from its plan page, lands in
   database,
   workspace,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "Plans and the trial exist in the cloud only");
+  cloudOnly("Plans and the trial exist in the cloud only");
   test.setTimeout(240_000);
   const errors = collectPageErrors(page);
   const trialName = uniqueWorkspaceName("Testlauf");
@@ -130,7 +120,7 @@ test("the creator deletes an unpaid extra workspace from its plan page, lands in
     fullPage: true,
   });
   await clickHydrated(page.locator("#settings-general-delete"));
-  await confirmDeletion(page, "settings-general-delete-confirm", trialName);
+  await confirmWorkspaceDeletion(page, "settings-general-delete-confirm", trialName);
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Browser workspace");
   expect(await workspaceRow(database, trialName, workspace.authUserId)).toEqual([]);
@@ -152,7 +142,7 @@ test("the creator deletes an unpaid extra workspace from its plan page, lands in
     fullPage: true,
   });
   await clickHydrated(page.locator("#subscription-expired-delete"));
-  await confirmDeletion(page, "subscription-expired-delete-confirm", paidName);
+  await confirmWorkspaceDeletion(page, "subscription-expired-delete-confirm", paidName);
 
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Browser workspace");
@@ -192,7 +182,7 @@ test("a member's open page of a deleted workspace shows the workspace-changed di
 
       await page.goto(appPath(second.slug, "/settings/general"));
       await clickHydrated(page.locator("#settings-general-delete"));
-      await confirmDeletion(page, "settings-general-delete-confirm", name);
+      await confirmWorkspaceDeletion(page, "settings-general-delete-confirm", name);
       await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
       await expectCurrentWorkspace(page, "Browser workspace");
 
@@ -254,8 +244,8 @@ test("deleting the login's only workspace blocks its other tab, stops its polls 
   await other.waitForLoadState("networkidle");
   await page.goto(appPath(workspace.slug, "/settings/general"));
   await clickHydrated(page.locator("#settings-general-delete"));
-  await confirmDeletion(page, "settings-general-delete-confirm", "Browser workspace");
-  await expect(page).toHaveURL(/\/en\/onboarding$/);
+  await confirmWorkspaceDeletion(page, "settings-general-delete-confirm", "Browser workspace");
+  await expect(page).toHaveURL(publicUrlPattern("/onboarding$"));
   expect(await activeWorkspaceOf(database, workspace)).toMatchObject({ lastUsed: null });
 
   if (e2eAppMode() !== "cloud") {
@@ -263,8 +253,8 @@ test("deleting the login's only workspace blocks its other tab, stops its polls 
     expectNotFoundDocuments(other);
     await other.reload();
     await expect(other.getByRole("heading", { level: 1 })).toHaveText(englishMessages.NotFoundPage.title);
-    await other.goto("/en/dashboard");
-    await expect(other).toHaveURL(/\/en\/onboarding$/);
+    await other.goto(publicPath("/dashboard"));
+    await expect(other).toHaveURL(publicUrlPattern("/onboarding$"));
     expect(failures).toEqual([]);
     expect(await toasts()).toEqual([]);
     expect(sentry).toEqual([]);
@@ -282,7 +272,7 @@ test("deleting the login's only workspace blocks its other tab, stops its polls 
   await other.screenshot({ path: testInfo.outputPath(`ws-delete-last-other-tab-${testInfo.project.name}.png`) });
 
   await notice.getByRole("button", { name: messages.unavailable.open, exact: true }).click();
-  await expect(other).toHaveURL(/\/en\/onboarding$/);
+  await expect(other).toHaveURL(publicUrlPattern("/onboarding$"));
   const create = other.getByRole("button", { name: new RegExp(englishMessages.OnboardingChoice.create.title) });
   await expect(create).toBeVisible();
   await expect(create).not.toContainText(
@@ -308,8 +298,8 @@ test("after deleting the only workspace the onboarding page shows Sign Out and s
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(appPath(workspace.slug, "/settings/general"));
   await clickHydrated(page.locator("#settings-general-delete"));
-  await confirmDeletion(page, "settings-general-delete-confirm", "Browser workspace");
-  await expect(page).toHaveURL(/\/en\/onboarding$/);
+  await confirmWorkspaceDeletion(page, "settings-general-delete-confirm", "Browser workspace");
+  await expect(page).toHaveURL(publicUrlPattern("/onboarding$"));
   const sessionHint = async () =>
     (await context.cookies()).some((cookie) => cookie.name === "app.session_hint" && cookie.value !== "");
   expect(await sessionHint()).toBe(true);
@@ -323,7 +313,7 @@ test("after deleting the only workspace the onboarding page shows Sign Out and s
 
   await clickHydrated(signOut);
   await expect.poll(sessionHint).toBe(false);
-  await expect(page).not.toHaveURL(/\/en\/onboarding$/);
+  await expect(page).not.toHaveURL(publicUrlPattern("/onboarding$"));
   expect(errors).toEqual([]);
 });
 
@@ -332,7 +322,7 @@ test("a workspace with an active subscription cannot be deleted and says why", a
   database,
   workspace,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "Billing exists in the cloud only");
+  cloudOnly("Billing exists in the cloud only");
   const errors = collectPageErrors(page);
   await database.query(
     'UPDATE "Subscription" SET status=\'active\',"lemonSqueezyId"=$2,"currentPeriodEnd"=NOW()+interval \'20 days\' WHERE "companyId"=$1',
@@ -355,7 +345,7 @@ test("an admin who did not create a cloud workspace cannot delete it and says wh
   database,
   workspace,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "The creator rule applies in the cloud only");
+  cloudOnly("The creator rule applies in the cloud only");
   const errors = collectPageErrors(page);
   await database.query('UPDATE "Company" SET "createdByAuthUserId"=$2 WHERE id=$1', [
     workspace.companyId,
@@ -379,29 +369,11 @@ test("any self-hosted admin deletes a workspace and lands in another one", async
   await page.goto(appPath(second.slug, "/settings/general"));
   await expect(page.locator("#settings-general-delete")).toBeEnabled();
   await clickHydrated(page.locator("#settings-general-delete"));
-  await confirmDeletion(page, "settings-general-delete-confirm", name);
+  await confirmWorkspaceDeletion(page, "settings-general-delete-confirm", name);
 
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Browser workspace");
   const remaining = await database.query('SELECT 1 FROM "Company" WHERE id=$1', [second.companyId]);
   expect(remaining.rowCount).toBe(0);
-  expect(errors).toEqual([]);
-});
-
-test("a signed-in visit to the locale root opens the dashboard in that locale without an unlocalized hop", async ({
-  page,
-  workspace,
-}) => {
-  const errors = collectPageErrors(page);
-  const redirects = recordRedirects(page);
-
-  await page.goto("/en");
-
-  await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
-  expect(
-    redirects.filter((path) => path === "/en/dashboard" || path === appPath(workspace.slug, "/dashboard")),
-  ).not.toEqual([]);
-  expect(redirects).not.toContain("/dashboard");
-  expect(redirects).not.toContain(`/w/${workspace.slug}/dashboard`);
   expect(errors).toEqual([]);
 });

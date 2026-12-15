@@ -12,9 +12,9 @@ import { buildLocalePath } from "@/i18n/locale-registry";
 import { getGetPlanPauseStateInteractor } from "@/core/di";
 
 import type { ErrorPageKey } from "./error-page-content";
-import { NOINDEX_METADATA } from "@/core/seo/noindex-metadata";
+import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 
-export const metadata = NOINDEX_METADATA;
+export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 const ERROR_KEYS = new Set<ErrorPageKey>([
   "invalidInviteLink",

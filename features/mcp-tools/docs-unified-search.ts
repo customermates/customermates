@@ -1,8 +1,12 @@
 import type { RankableSection, SectionRanker } from "@/core/retrieval/retrieval-context";
 import type { QueryEmbedding, RelevanceFloor, RelevanceVerdict } from "@/core/retrieval/retrieval-pipeline";
 import type { DocsSection } from "./docs-sections";
-import type { DocsSectionRepo } from "@/features/mcp-tools/docs-section.repo";
-import type { DocsScope, DocsSectionRow, DocsStoredBuild } from "./prisma-docs-section.repository";
+import type {
+  DocsScope,
+  DocsSectionRepo,
+  DocsSectionRow,
+  DocsStoredBuild,
+} from "@/features/mcp-tools/docs-section.repo";
 
 import { retrievalExcerpt } from "@/core/retrieval/retrieval-excerpt";
 import { fullTextUnits, fullTextUnitTerms, type FullTextUnit } from "@/core/retrieval/full-text-query";

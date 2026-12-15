@@ -5,9 +5,8 @@ import type { BusyInterval, FreeSlot, FreeSlotRules } from "./free-slots";
 
 import { storedWorkingHours } from "./booking-link-dto";
 import { computeFreeSlots, freeSlotWindow, isFreeSlot } from "./free-slots";
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 
-const MINUTE_MS = 60_000;
-const DAY_MS = 86_400_000;
 const SLOT_LIMIT = 500;
 const BUSY_WINDOW_DAYS = 31;
 

@@ -7,7 +7,7 @@ import { IntlLink } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/shared/alert";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { FREE_PLAN_UPGRADE_PLAN } from "@/core/commercial/plan-catalog";
 

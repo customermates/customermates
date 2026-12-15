@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { MARKER_IN_INPUT_MESSAGE, markerTokenPath } from "@/features/mcp-tools/untrusted-markers";
+import { MARKER_IN_INPUT_MESSAGE, markerTokenPath } from "@/core/validation/untrusted-markers";
 
 const API_ROUTE = /^\/api\/(?:w\/[^/]+\/)?v1\/(.+)$/u;
 

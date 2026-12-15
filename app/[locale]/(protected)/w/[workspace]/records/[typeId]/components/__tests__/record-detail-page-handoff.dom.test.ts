@@ -39,7 +39,7 @@ vi.mock("../record-editor-content", async () => {
   };
 });
 
-import { RecordWorkspaceStore } from "@/core/stores/record-workspace.store";
+import { RecordWorkspaceStore } from "@/app/stores/record-workspace.store";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import { RecordEditorStore } from "../record-editor.store";
 import { RecordDetailPage } from "../record-detail-page";

@@ -12,7 +12,7 @@ import { dateReachedCandidateWindow } from "./automation-date";
 import { dueDateOccurrences } from "./automation-occurrence";
 import { AUTOMATION_DATE_LOOKBACK_DAYS, AutomationTriggerSchema } from "./automation-rule.schema";
 import { nextScheduleFireAt, scheduleOccurrenceKey, scheduleOccurrenceMissed } from "./automation-schedule";
-import { AUTOMATION_RUN_STALE_MS, storedRunEffects } from "./run-automation-rule.interactor";
+import { AUTOMATION_RUN_STALE_MS, storedRunEffects } from "./automation-run";
 
 const RULE_PAGE = 500;
 const CANDIDATE_PAGE = 2000;

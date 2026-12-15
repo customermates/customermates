@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import * as ErrorReporter from "@/core/observability/server";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
@@ -51,7 +52,8 @@ export class CancelAgentTurnInteractor extends AuthenticatedInteractor<CancelAge
     let terminal: boolean;
     try {
       terminal = await this.backgroundTaskService.isWorkflowTerminal(turn.externalRunId);
-    } catch {
+    } catch (error) {
+      ErrorReporter.captureException(error, { tags: { kind: "agent-turn-cancel-status" } });
       return false;
     }
     if (!terminal) return false;

@@ -27,8 +27,7 @@ import {
   RescheduleHostedBookingSchema,
 } from "./booking.schema";
 import { eventWriteFailure } from "./event-write-failure";
-
-const MINUTE_MS = 60_000;
+import { MINUTE_MS } from "@/core/utils/date";
 
 type HostOutcome =
   | { kind: "moved"; move: BookingMove }

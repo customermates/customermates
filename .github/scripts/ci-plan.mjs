@@ -21,7 +21,7 @@ export function pathProfile(path) {
     return "marketing";
   if (/^core\/fumadocs\/(?:metadata|schemas\/[^/]+)\.tsx?$/.test(path)) return "marketing";
   if (/^app\/(?:sitemap|robots|manifest)\.ts$/.test(path)) return "marketing";
-  if (/^app\/components\/footer(?:-badges|-selection)?\.tsx?$/.test(path)) return "marketing";
+  if (/^app\/components\/footer\/footer(?:-badges|-selection)?\.tsx?$/.test(path)) return "marketing";
   if (/^public\/(?:images|marketing|screenshots)\/.*\.(?:avif|gif|ico|jpe?g|png|svg|webm|webp|mp4)$/.test(path))
     return "marketing";
   return "full";
@@ -126,7 +126,7 @@ export function isMarketingTest(path) {
       path,
     ) ||
     path === "app/__tests__/sitemap.test.ts" ||
-    path === "app/components/__tests__/footer-content.test.ts"
+    path === "app/components/footer/__tests__/footer-content.test.ts"
   );
 }
 

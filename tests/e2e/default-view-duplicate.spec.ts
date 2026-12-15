@@ -2,12 +2,12 @@ import type { Page } from "@playwright/test";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { presetId } from "../../features/records/crm-preset";
-import { companyPath } from "./app-paths";
+import { companyPath, publicPath } from "./app-paths";
 import { applyPaletteSearch } from "./filter-palette";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { openViewsMenu, openViewsMenuItem } from "./views-menu";
 import { addBrowserWorkspace } from "./workspace";
-import { e2eAppMode, expectHydrated } from "./workspace-switching";
+import { expectHydrated } from "./workspace-switching";
 
 const views = englishMessages.DataView.views;
 
@@ -108,13 +108,13 @@ test("an operator in several workspaces sees the view they just created in the o
   database,
   workspace,
 }) => {
-  test.skip(e2eAppMode() !== "cloud", "The operator console is cloud only");
+  cloudOnly("The operator console is cloud only");
   const errors = collectPageErrors(page);
   await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
   const busier = await addBrowserWorkspace(database, workspace, "Busier operator workspace");
   await database.query('UPDATE "User" SET "lastActiveAt"=NOW()+interval \'1 day\' WHERE id=$1', [busier.userId]);
 
-  await page.goto("/en/operator/workspaces");
+  await page.goto(publicPath("/operator/workspaces"));
   await expectHydrated(page.locator("#operator-workspaces-filter"));
   await rail(page).getByRole("button", { name: views.createTitle, exact: true }).click();
   await page.getByPlaceholder(views.namePlaceholder).fill("Paying workspaces");

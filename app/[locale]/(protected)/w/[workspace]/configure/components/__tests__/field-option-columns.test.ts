@@ -7,7 +7,7 @@ vi.mock("../../../records/actions", () => ({
   applyRecordConfigurationAction: vi.fn(),
   previewRecordConfigurationAction: vi.fn(),
 }));
-import { FieldModalStore } from "../field-modal";
+import { FieldModalStore } from "../field-modal.store";
 import { moveOption, optionColumnsFromField, optionsWithAttributes } from "../field-option-columns";
 
 const company = "6487f9fb-7b10-439a-b783-9d3da8184b14";

@@ -12,6 +12,7 @@ import type {
 
 import { recordInstantMicros } from "./record-instant";
 import { currencyFractionDigits } from "./derived-value-format";
+import { recordReferenceKey } from "./record-reference-key";
 
 const ExactDecimal = Decimal.clone({
   precision: 160,
@@ -243,7 +244,7 @@ export async function evaluateCalculation(
       return context.optionAttribute(ref, expression.fieldId, expression.attribute);
     case "related": {
       const linked = await context.related(ref, expression.relationId, expression.direction);
-      const unique = [...new Map(linked.map((target) => [`${target.typeId}:${target.recordId}`, target])).values()];
+      const unique = [...new Map(linked.map((target) => [recordReferenceKey(target), target])).values()];
       if (expression.reducer === "count") return decimalResult(unique.length);
       const values = await Promise.all(
         unique.map((target) => evaluateCalculation(expression.expression, target, context)),

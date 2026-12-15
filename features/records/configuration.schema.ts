@@ -1,7 +1,11 @@
 import { z } from "zod";
 import { RecordRelationshipPathSchema, RecordPathStepSchema } from "./record-relationship-path.schema";
 
+import type { CalculationOperator, CalculationReducer } from "./record-model.schema";
 import {
+  CALCULATION_MAX_ARGUMENTS,
+  CALCULATION_OPERATORS,
+  CALCULATION_REDUCERS,
   RecordFieldSchema,
   RecordScalarSchema,
   RecordTypeSchema,
@@ -83,28 +87,11 @@ type ConfigurationExpression =
       relationId: string;
       direction: "outgoing" | "incoming";
       expression: ConfigurationExpression;
-      reducer: "one" | "sum" | "count" | "average" | "min" | "max";
+      reducer: CalculationReducer;
     }
   | {
       kind: "operation";
-      operator:
-        | "add"
-        | "subtract"
-        | "multiply"
-        | "divide"
-        | "equal"
-        | "lessThan"
-        | "greaterThan"
-        | "and"
-        | "or"
-        | "not"
-        | "if"
-        | "coalesce"
-        | "concat"
-        | "lower"
-        | "upper"
-        | "trim"
-        | "daysBetween";
+      operator: CalculationOperator;
       arguments: ConfigurationExpression[];
     };
 export const CalculationExpressionInputSchema: z.ZodType<ConfigurationExpression> = z.lazy(() =>
@@ -134,32 +121,14 @@ export const CalculationExpressionInputSchema: z.ZodType<ConfigurationExpression
         relationId: ConfigurationReferenceSchema,
         direction: z.enum(["outgoing", "incoming"]),
         expression: CalculationExpressionInputSchema,
-        reducer: z.enum(["one", "sum", "count", "average", "min", "max"]),
+        reducer: z.enum(CALCULATION_REDUCERS),
       })
       .strict(),
     z
       .object({
         kind: z.literal("operation"),
-        operator: z.enum([
-          "add",
-          "subtract",
-          "multiply",
-          "divide",
-          "equal",
-          "lessThan",
-          "greaterThan",
-          "and",
-          "or",
-          "not",
-          "if",
-          "coalesce",
-          "concat",
-          "lower",
-          "upper",
-          "trim",
-          "daysBetween",
-        ]),
-        arguments: z.array(CalculationExpressionInputSchema).min(1).max(32),
+        operator: z.enum(CALCULATION_OPERATORS),
+        arguments: z.array(CalculationExpressionInputSchema).min(1).max(CALCULATION_MAX_ARGUMENTS),
       })
       .strict(),
   ]),

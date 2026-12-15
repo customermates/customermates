@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test";
 import type { Client } from "pg";
 
+import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
+
 import {
   DEMO_COMPANY_ID,
   DEMO_SLUG,
@@ -129,14 +131,16 @@ test("an account executive works only their own deals on shared accounts and rea
     await expectReadOnlyConfigure(member.page);
     expect(member.errors).toEqual([]);
 
-    // Another rep's deal stays private: its record page does not show it.
+    // Another rep's deal stays private: its record page shows access denied and not the deal.
     const foreign = await firstRecord(database, "deal", "sofiaRossi");
     const { rows: names } = await database.query<{ name: string }>(
       `SELECT "textValue" AS name FROM "RecordValue" WHERE "companyId"=$1 AND "recordId"=$2 AND "fieldId"=$3`,
       [DEMO_COMPANY_ID, foreign, demoId("deal.name")],
     );
     await member.page.goto(appPath(DEMO_SLUG, `/records/${demoId("deal")}/${foreign}`));
-    await expect(member.page.getByRole("main")).toBeVisible();
+    await expect(
+      member.page.getByRole("heading", { name: englishMessages.AccessDeniedPage.title, exact: true }),
+    ).toBeVisible();
     await expect(member.page.getByText(names[0].name, { exact: true })).toHaveCount(0);
   } finally {
     await member.close();

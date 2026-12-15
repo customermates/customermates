@@ -8,7 +8,7 @@ import type {
   MutateThreadRecordsInput,
 } from "@/ee/messaging/thread-records/thread-records.schema";
 import { readThreadRecordsAction, mutateThreadRecordsAction } from "../actions";
-import { globalSearchAction } from "../../search/actions";
+import { globalSearchAction } from "@/app/components/global-search/actions";
 import { Debouncer } from "@/core/utils/debounce";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { reportApplicationError } from "@/core/errors/report-application-error";

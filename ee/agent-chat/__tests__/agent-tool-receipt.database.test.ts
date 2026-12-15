@@ -48,7 +48,7 @@ vi.mock("@/features/user/user.service", () => ({
 }));
 
 await import("@/core/di");
-const { mutateRecordV2Tool } = await import("@/features/mcp-tools/record-model.mcp-tools");
+const { mutateRecordTool } = await import("@/features/mcp-tools/record-model.mcp-tools");
 const { executeMcpTool } = await import("@/features/mcp-tools/mcp-tool");
 const { prisma } = await import("@/prisma/db");
 const { runWithoutTenant, runWithTenant } = await import("@/core/decorators/tenant-context");
@@ -68,7 +68,7 @@ const tenantUser = createMockUser({ companyId: company, id: user });
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 
 async function createContact(firstName: string) {
-  return executeMcpTool(mutateRecordV2Tool, [
+  return executeMcpTool(mutateRecordTool, [
     {
       expectedRevision: 1,
       idempotencyKey: randomUUID(),

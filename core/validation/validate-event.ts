@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import { DomainEvent } from "@/features/event/domain-events";
+import { DomainEvent } from "@/core/types/domain-event";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 export function validateEvent(value: string | string[], ctx: z.RefinementCtx, fieldPath: (string | number)[]) {

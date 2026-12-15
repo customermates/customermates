@@ -186,7 +186,7 @@ export function MessagesScrollContainer({
           className,
         )}
         role={scrollable && !usesExternalScroll ? "region" : undefined}
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable message region must take keyboard focus so it can be scrolled
         tabIndex={scrollable && !usesExternalScroll ? 0 : undefined}
         onScroll={scrollable && !usesExternalScroll ? handleScroll : undefined}
       >

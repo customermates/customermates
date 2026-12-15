@@ -5,7 +5,7 @@ import { Client } from "pg";
 import { afterAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { configurationActivity } from "@/ee/messaging/activities/configuration-activity";
+import { configurationActivity } from "@/features/activities/configuration-activity";
 import { readStoredPersonalizationState, readStoredState } from "@/features/data-view/data-view-row-mapping";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
 import { historicalRecordModel } from "@/features/records/historical-record-model";

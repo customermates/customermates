@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import type {
   CollisionDetection,
   DragEndEvent,
@@ -12,6 +12,7 @@ import type { CalendarDate } from "@/features/record-calendar/calendar-date";
 import type { CalendarEdge, CalendarEdit } from "@/features/record-calendar/calendar-entries";
 import type { RecordsStore } from "./records.store";
 import type { CalendarItem } from "./record-calendar-layout";
+import type { RecordCalendarViewStore } from "./record-calendar-view";
 
 import {
   DndContext,
@@ -105,6 +106,53 @@ export function useCalendarDraggable({
   disabled,
 }: DragData & { id: string; disabled: boolean }) {
   return useDraggable({ id: `${id}:${edge}`, data: { recordId, edge, day } satisfies DragData, disabled });
+}
+
+type CalendarEntryButtonOptions = {
+  store: Pick<RecordCalendarViewStore, "items" | "canMoveCalendarRecord" | "canResizeCalendarRecord">;
+  recordId: string;
+  id: string;
+  day: CalendarDate;
+  label: string;
+  onOpen: (target: HTMLElement) => void;
+};
+
+export function useCalendarEntryButton({ store, recordId, id, day, label, onOpen }: CalendarEntryButtonOptions) {
+  const t = useTranslations();
+  const drag = useCalendarDrag();
+  const row = store.items.find((candidate) => candidate.id === recordId);
+  const movable = Boolean(row && store.canMoveCalendarRecord(row));
+  const resizable = Boolean(row && movable && store.canResizeCalendarRecord(row));
+  const { attributes, listeners, setNodeRef } = useCalendarDraggable({
+    id,
+    recordId,
+    edge: "move",
+    day,
+    disabled: !movable,
+  });
+  const dragKeyDown = (listeners as { onKeyDown?: (event: ReactKeyboardEvent<HTMLElement>) => void } | undefined)
+    ?.onKeyDown;
+  const props = {
+    ...(movable ? attributes : {}),
+    ...(movable ? listeners : {}),
+    "aria-label": label,
+    "aria-roledescription": movable ? t("DataView.calendar.movableEntry") : undefined,
+    role: "button",
+    tabIndex: 0,
+    onClick: (event: ReactMouseEvent<HTMLElement>) => {
+      if (!drag.wasDragged()) onOpen(event.currentTarget);
+    },
+    onKeyDown: (event: ReactKeyboardEvent<HTMLElement>) => {
+      if (event.target !== event.currentTarget) return;
+      if (event.key === "Enter" || (!movable && event.key === " ")) {
+        event.preventDefault();
+        onOpen(event.currentTarget);
+        return;
+      }
+      if (movable) dragKeyDown?.(event);
+    },
+  };
+  return { movable, resizable, pending: drag.pending.has(recordId), setNodeRef, props };
 }
 
 export function CalendarResizeHandle({

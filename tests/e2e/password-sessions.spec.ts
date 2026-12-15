@@ -4,7 +4,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { companyPath } from "./app-paths";
+import { companyPath, publicPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { clickHydrated, expectHydrated } from "./workspace-switching";
@@ -26,7 +26,7 @@ async function seedPassword(database: import("pg").Client, authUserId: string) {
 async function signInElsewhere(browser: Browser, email: string, password: string) {
   const context = await browser.newContext({ baseURL: localE2eEnvironment().baseUrl });
   const page = await context.newPage();
-  await page.goto("/en/auth/signin");
+  await page.goto(publicPath("/auth/signin"));
   await expectHydrated(page.locator("#email"));
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(password);
@@ -91,7 +91,7 @@ test("resetting the password signs every browser out", async ({ page, browser, d
       [randomUUID(), `reset-password:${token}`, workspace.authUserId],
     );
     const reset = await resetContext.newPage();
-    await reset.goto(`/en/auth/reset-password?token=${token}`);
+    await reset.goto(publicPath(`/auth/reset-password?token=${token}`));
     await expectHydrated(reset.locator("#password"));
     const newPassword = strongPassword();
     await reset.locator("#password").fill(newPassword);
@@ -99,10 +99,6 @@ test("resetting the password signs every browser out", async ({ page, browser, d
     await clickHydrated(reset.getByRole("button", { name: englishMessages.Common.actions.reset, exact: true }));
     await expect.poll(async () => (await database.query('SELECT 1 FROM "AuthVerification" WHERE identifier=$1', [`reset-password:${token}`])).rowCount).toBe(0);
     await expect.poll(async () => (await database.query('SELECT id FROM "AuthSession" WHERE "userId"=$1', [workspace.authUserId])).rowCount).toBe(0);
-
-    await expect
-      .poll(async () => (await database.query('SELECT id FROM "AuthSession" WHERE "userId"=$1', [workspace.authUserId])).rowCount)
-      .toBe(0);
     await expectSignedOut(page, workspace.companyId);
     await expectSignedOut(other, workspace.companyId);
   } finally {

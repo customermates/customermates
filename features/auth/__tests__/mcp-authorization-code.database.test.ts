@@ -73,7 +73,7 @@ async function seedAuthorizationCode(args: {
 }
 
 async function postToken(fields: Record<string, string>, format: "form" | "json" = "form") {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   return auth.handler(
     new Request("http://localhost:4000/api/auth/mcp/token", {
       method: "POST",
@@ -99,7 +99,7 @@ async function exchange(args: { code: string; clientId: string; verifier: string
 }
 
 async function registerClient(body: Record<string, unknown>) {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const response = await auth.handler(
     new Request("http://localhost:4000/api/auth/mcp/register", {
       method: "POST",
@@ -292,7 +292,7 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
     const userId = await seedUser();
     const clientId = await seedClient();
     const tokens = await issueTokens(userId, clientId);
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
 
     const response = await auth.handler(
       new Request("http://localhost:4000/api/auth/mcp/get-session", {
@@ -468,7 +468,7 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
 
   it("refuses to authorize toward a redirect URI registered before the rules, instead of redirecting there", async () => {
     const clientId = await seedClient("/dashboard");
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const query = new URLSearchParams({
       client_id: clientId,
       redirect_uri: "/dashboard",
@@ -555,7 +555,7 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
   );
 
   it("does not expose the library consent endpoint that skips account-state checks", async () => {
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
 
     const response = await auth.handler(
       new Request("http://localhost:4000/api/auth/oauth2/consent", {

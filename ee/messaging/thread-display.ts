@@ -2,7 +2,8 @@ import type { MessagingProvider, MessagingThreadType, RecordIdentityProvider } f
 import type { MessagingAttendee } from "./messaging.schema";
 
 import { parseChannelHandle } from "@/features/records/channel-value";
-import { getProviderProfileUrl, isEmailProvider, isHandleProvider, isPhoneProvider } from "./provider";
+import { getProviderProfileUrl } from "./provider";
+import { isEmailProvider, isHandleProvider, isPhoneProvider } from "@/features/records/record-identity-provider";
 
 function isGroupThread(thread: { type: MessagingThreadType }): boolean {
   return thread.type !== "single";

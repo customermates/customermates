@@ -4,7 +4,7 @@ import type { SignInEntry } from "./sign-in-entry";
 
 import { resolveSignInEntry, searchParamsOf } from "./sign-in-entry";
 
-import { enabledSocialProviders } from "@/core/auth/better-auth";
+import { enabledSocialProviders } from "@/features/auth/better-auth";
 
 const MAX_SEARCH_LENGTH = 8192;
 

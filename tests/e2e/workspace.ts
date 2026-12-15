@@ -126,7 +126,7 @@ const DEADLOCK_DETECTED = "40P01";
  * the test ends. PostgreSQL then may pick this delete as the victim of a deadlock and roll it back; the delete is
  * repeatable, so it runs again.
  */
-export async function removeBrowserWorkspace(database: Client, workspace: BrowserWorkspace) {
+export async function removeBrowserWorkspace(database: Client, workspace: { companyId: string; authUserId: string }) {
   for (let attempt = 1; ; attempt += 1) {
     try {
       return await deleteBrowserWorkspace(database, workspace);
@@ -136,7 +136,7 @@ export async function removeBrowserWorkspace(database: Client, workspace: Browse
   }
 }
 
-async function deleteBrowserWorkspace(database: Client, workspace: BrowserWorkspace) {
+async function deleteBrowserWorkspace(database: Client, workspace: { companyId: string; authUserId: string }) {
   await inTransaction(database, async () => {
     const { rows } = await database.query<{ id: string }>(
       'SELECT id FROM "Company" WHERE id=$1 OR "createdByAuthUserId"=$2 ORDER BY id',

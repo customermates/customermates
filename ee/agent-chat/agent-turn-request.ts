@@ -96,11 +96,3 @@ export function areAgentTurnAffectedResources(value: unknown): value is AgentAct
 export function isAgentTurnTerminalError(code: AgentTurnTerminalCode) {
   return code !== "completed";
 }
-
-export function terminalAgentTurnStatus(args: {
-  canonicalTranscriptPersisted: boolean;
-  providerStarted: boolean;
-}): Exclude<AgentTurnRequestStatus, "running"> {
-  if (args.canonicalTranscriptPersisted) return "completed";
-  return args.providerStarted ? "uncertain" : "failed";
-}

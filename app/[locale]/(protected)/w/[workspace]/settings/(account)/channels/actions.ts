@@ -19,7 +19,7 @@ import {
   serializeTypedResult,
   settleOutcome,
 } from "@/core/utils/action-result";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 
 export async function startConnectAccountAction(channel: ConnectChannel, returnTo?: "settings" | "onboarding") {
   const result = await settleOutcome(getCreateAuthLinkInteractor().invoke({ channel, returnTo }));

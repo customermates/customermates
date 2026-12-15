@@ -1,8 +1,8 @@
 import type {
-  AgentJobClaim,
   AgentJobOutcome,
   AgentRunnerTranscriptEvent,
   AuthenticatedAgentRunner,
+  ClaimedAgentJob,
 } from "./agent-runner.schema";
 
 export type AgentJobRunnerState = { id: string; status: string; attempt: number; timeoutAt: Date | null };
@@ -10,7 +10,7 @@ export type AgentJobRunnerState = { id: string; status: string; attempt: number;
 export type AgentJobCredentialRun = { ruleChain: string[]; promptUntrusted: boolean };
 
 export abstract class AgentJobRunnerRepo {
-  abstract claimNextForRunner(runner: AuthenticatedAgentRunner): Promise<AgentJobClaim | null>;
+  abstract claimNextForRunner(runner: AuthenticatedAgentRunner): Promise<ClaimedAgentJob | null>;
   abstract releaseClaim(jobId: string, runner: AuthenticatedAgentRunner, attempt: number): Promise<boolean>;
   abstract findForRunner(jobId: string, runner: AuthenticatedAgentRunner): Promise<AgentJobRunnerState | null>;
   abstract start(jobId: string, runner: AuthenticatedAgentRunner, attempt: number): Promise<Date | null>;

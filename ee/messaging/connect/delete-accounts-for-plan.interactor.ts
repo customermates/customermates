@@ -17,7 +17,7 @@ import { getEntitlements } from "@/ee/subscription/entitlements";
 import { getTranslator } from "@/i18n/get-translator";
 import { resolveUserLocale } from "@/i18n/user-locale";
 import { env } from "@/env";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { workspaceReturnUrl } from "@/features/workspace/workspace-return-url";
 
 type DeleteAccountsForPlanPayload = { companyId: string; plan: SubscriptionPlan };

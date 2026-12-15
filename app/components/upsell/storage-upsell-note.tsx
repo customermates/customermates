@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { IntlLink } from "@/i18n/navigation";
 import { useRecordFileSize } from "@/components/records/record-file-meta";
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { PLAN_CATALOG } from "@/core/commercial/plan-catalog";
 import { nextStoragePlan } from "@/core/commercial/plan-fit";
 

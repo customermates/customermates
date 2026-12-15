@@ -3,8 +3,8 @@ import { z } from "zod";
 import { DeferredWebhookError } from "@/core/errors/app-errors";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
-import { channelClass } from "@/ee/messaging/provider";
-import { identityLookupValue } from "@/ee/messaging/identity-lookup";
+import { channelClass } from "./record-identity-provider";
+import { identityLookupValue } from "./identity-lookup";
 import type { MessagingProvider } from "@/generated/prisma";
 import type { RecordRepo } from "./record.repo";
 import type { ProviderAvatarRecordRepo } from "./provider-avatar-record.repo";
@@ -12,14 +12,15 @@ import type { RecordModel, RecordRef } from "./record-model.schema";
 import { RecordRefSchema } from "./record-model.schema";
 import { RecordJournal } from "./record-journal";
 import type { RecordCalculationService } from "./record-calculation.service";
-import { calculationSources, isCalculationBudgetExceeded, recordKey } from "./record-calculation.service";
-import { createRecordStagingRepo } from "./record-staging.repository";
+import { calculationSources, isCalculationBudgetExceeded } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
+import { createRecordStagingRepo } from "./record-staging";
 import { decodeRecordValue } from "./record-storage";
 import { validateRecordModel } from "./record-model-validation";
 import { recordChannelsTypeIds, recordProviderAvatarEnabled } from "./record-channels";
-import { MESSAGING_SYSTEM_ACTOR } from "./record-system-actor";
+import { PROVIDER_AVATAR_ACTOR } from "./record-system-actor";
 
-const ACTOR = MESSAGING_SYSTEM_ACTOR;
+const ACTOR = PROVIDER_AVATAR_ACTOR;
 const KIND = "provider-avatar";
 const LIMIT = 1000000;
 const BATCH = 50;
@@ -238,8 +239,10 @@ export class ProviderAvatarService {
           });
           return;
         }
-        for (const ref of new Map(calculated.changed.map((ref) => [recordKey(ref), ref])).values())
-          if (!targets.some((target) => recordKey(target.ref) === recordKey(ref))) await journal.repository.touch(ref);
+        for (const ref of new Map(calculated.changed.map((ref) => [recordReferenceKey(ref), ref])).values()) {
+          if (!targets.some((target) => recordReferenceKey(target.ref) === recordReferenceKey(ref)))
+            await journal.repository.touch(ref);
+        }
         await journal.persist();
         await this.flush(journal, model, operationId);
         await this.publish(operationId, model);

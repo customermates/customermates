@@ -5,7 +5,7 @@ import type * as RecordCalendarWidgetModule from "@/features/widget/record-calen
 import type * as RecordMapWidgetModule from "@/features/widget/record-map-widget.schema";
 import type * as SaveWidgetModule from "@/features/widget/save-widget.interactor";
 import { z, type ZodType } from "zod";
-import { RecordActivityQuerySchema } from "@/ee/messaging/activities/record-activities.schema";
+import { RecordActivityQuerySchema } from "@/features/activities/record-activities.schema";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { decode } from "@toon-format/toon";
 import { createTranslator } from "next-intl";
@@ -575,6 +575,7 @@ describe("manage_widgets update", () => {
 describe("manage_widgets read and delete", () => {
   it("lists and gets mixed widget kinds with reusable activity filters", async () => {
     spies.getWidgets.mockResolvedValue({
+      ok: true,
       data: { items: [chartWidget(), activityWidget({ id: RECORD_ID })] },
     });
     const list = await run({ action: "list" });

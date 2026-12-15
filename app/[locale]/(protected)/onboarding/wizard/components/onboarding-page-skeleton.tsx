@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 
 import { CenteredCardPageSkeleton } from "@/components/shared/centered-card-page-skeleton";
-import { GridPattern } from "@/components/shared/grid-pattern";
 import { SkeletonShape as Shape } from "@/components/page-state/skeleton-shape";
+
+import { OnboardingSkeletonSurface } from "../../onboarding-skeleton-surface";
 
 export function OnboardingPageSkeleton({ animated = true }: { animated?: boolean }) {
   return (
-    <OnboardingSkeletonSurface animated={animated}>
+    <WizardSkeletonSurface animated={animated}>
       <div data-onboarding-profile-skeleton className="flex min-h-0 flex-1 flex-col gap-4 p-6">
         <Shape animated={animated} className="h-1 w-full rounded-full" />
 
@@ -45,21 +46,17 @@ export function OnboardingPageSkeleton({ animated = true }: { animated?: boolean
           />
         </div>
       </div>
-    </OnboardingSkeletonSurface>
+    </WizardSkeletonSurface>
   );
 }
 
-function OnboardingSkeletonSurface({ animated, children }: { animated: boolean; children: ReactNode }) {
+function WizardSkeletonSurface({ animated, children }: { animated: boolean; children: ReactNode }) {
   return (
-    <div className="relative size-full min-h-0 isolate">
-      <GridPattern />
-
-      <div className="relative z-10 size-full min-h-0">
-        <CenteredCardPageSkeleton align="steps" animated={animated} maxWidth="xl">
-          {children}
-        </CenteredCardPageSkeleton>
-      </div>
-    </div>
+    <OnboardingSkeletonSurface contentClassName="z-10">
+      <CenteredCardPageSkeleton align="steps" animated={animated} maxWidth="xl">
+        {children}
+      </CenteredCardPageSkeleton>
+    </OnboardingSkeletonSurface>
   );
 }
 

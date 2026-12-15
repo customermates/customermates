@@ -46,6 +46,7 @@ function store() {
         ],
       },
     },
+    type: { id: "deal", primaryFieldId: FIELD },
     record: { fields: [{ fieldId: FIELD, result: { state: "value", value: { kind: "text", value: NAME } } }] },
     getValue: (id: string) => (id === `values.${FIELD}` ? NAME : undefined),
   } as unknown as RecordEditorStore;

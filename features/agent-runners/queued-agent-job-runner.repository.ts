@@ -3,10 +3,10 @@ import type { AgentJobRepo } from "@/features/agent-jobs/agent-job.repo";
 import type { AgentJobCredentialRun, AgentJobRunnerState } from "./agent-job-runner.repo";
 import type { AgentRunnerRepo } from "./agent-runner.repo";
 import type {
-  AgentJobClaim,
   AgentJobOutcome,
   AgentRunnerTranscriptEvent,
   AuthenticatedAgentRunner,
+  ClaimedAgentJob,
 } from "./agent-runner.schema";
 
 import { AGENT_JOB_TRANSCRIPT_MAX_EVENTS } from "@/features/agent-jobs/agent-job.schema";
@@ -33,7 +33,7 @@ export class QueuedAgentJobRunnerRepo extends AgentJobRunnerRepo {
     super();
   }
 
-  async claimNextForRunner(runner: AuthenticatedAgentRunner): Promise<AgentJobClaim | null> {
+  async claimNextForRunner(runner: AuthenticatedAgentRunner): Promise<ClaimedAgentJob | null> {
     const candidates = await this.runners.findClaimableJobIdsUnscoped({
       companyId: runner.companyId,
       ownerUserId: runner.createdById,

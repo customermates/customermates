@@ -61,7 +61,7 @@ describe("public images", () => {
   });
 
   it("ship every footer badge image it references", () => {
-    const footerBadges = readFileSync(join(REPO_ROOT, "app", "components", "footer-badges.tsx"), "utf8");
+    const footerBadges = readFileSync(join(REPO_ROOT, "app", "components", "footer", "footer-badges.tsx"), "utf8");
     const sources = [...footerBadges.matchAll(/(?:light|dark): "([^"]+)"/g)].map((match) => match[1]);
 
     expect(sources.length).toBeGreaterThanOrEqual(14);

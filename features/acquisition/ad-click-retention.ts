@@ -8,7 +8,7 @@ import type {
 
 import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
 import { RetainedAdClickSchema } from "./ad-attribution.schema";
-import { adClickExpiresAt } from "./ad-provider-registry";
+import { adClickExpiresAt } from "@/core/acquisition/ad-provider-registry";
 
 function retainClick(click: AdClick, now: Date): RetainedAdClick {
   const clickedAt = new Date(click.clickedAt);

@@ -10,6 +10,7 @@ import { test, expect, collectPageErrors } from "./fixtures";
 import { openRecordDetails } from "./record-rows";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { removeBrowserWorkspace } from "./workspace";
+import { e2eAppMode } from "./workspace-switching";
 
 test("explains the contact details type in the field type picker and offers no email or phone type", async ({
   page,
@@ -39,7 +40,7 @@ test("keeps an email address, a phone number and a social profile in contact det
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
   let unavailableLookups = 0;
-  if (process.env.APP_MODE !== "self-hosted") {
+  if (e2eAppMode() !== "self-hosted") {
     await database.query(
       'INSERT INTO "ConnectedAccount" (id,"companyId","userId","unipileAccountId",provider,status,"hasMessaging","updatedAt") VALUES ($1,$2,$3,$4,\'linkedin\',\'ok\',true,NOW())',
       [randomUUID(), companyId, workspace.userId, randomUUID()],
@@ -81,7 +82,7 @@ test("keeps an email address, a phone number and a social profile in contact det
     await expect(add).toHaveValue("");
     await expect(drawer.locator(`[data-record-channel-group="${group}"]`)).toBeVisible();
   }
-  if (process.env.APP_MODE !== "self-hosted") expect(unavailableLookups).toBeGreaterThan(0);
+  if (e2eAppMode() !== "self-hosted") expect(unavailableLookups).toBeGreaterThan(0);
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();
   await expect
@@ -130,7 +131,7 @@ test.describe("on a phone", () => {
     companyId,
     workspace,
   }) => {
-    test.skip(process.env.APP_MODE === "self-hosted", "Messaging is part of the cloud service only");
+    test.skip(e2eAppMode() === "self-hosted", "Messaging is part of the cloud service only");
     test.setTimeout(180000);
     const errors = collectPageErrors(page);
     const accountId = randomUUID();
@@ -245,7 +246,7 @@ upgraded("shows the values of former phone and email fields in contact details",
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const contact = presetId(companyId, "contact");
-  const messaging = process.env.APP_MODE !== "self-hosted";
+  const messaging = e2eAppMode() !== "self-hosted";
   if (messaging) {
     // An email conversation with the former Email field's address, in another case, appears on the record.
     const accountId = randomUUID();

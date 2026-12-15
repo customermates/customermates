@@ -170,7 +170,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
       </MarketingSection>
 
       <MarketingSection
-        description="MarketingHero is the top of the homepage and every landing page: GitHub chip, eyebrow, headline, lede, the two actions and up to two footnote lines. LandingHero builds it from the hero frontmatter of features, comparisons, solutions and hubs; PageHero is left for utility pages such as pricing, contact and about."
+        description="MarketingHero is the top of every landing page (the homepage builds its own hero in homepage-hero.tsx): GitHub chip, eyebrow, headline, lede, the two actions and up to two footnote lines. LandingHero builds it from the hero frontmatter of features, comparisons, solutions and hubs; PageHero is left for utility pages such as pricing, contact and about."
         eyebrow="components/marketing/marketing-hero.tsx"
         id="hero"
         title="Hero. One promise, one action."
@@ -324,14 +324,17 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
       </div>
 
       <MarketingSection
-        description="ProductFilm is the one product film, in one frame: right under the hero on the homepage, every solution page (/for/*), the features page and every comparison. It plays when it scrolls into view and never autoplays sound."
+        description="ProductFilm is the one product film, in one frame: on the homepage after the pillars, and on every solution page (/for/*), the features page and every comparison. It plays when it scrolls into view and never autoplays sound."
         eyebrow="components/marketing/product-film.tsx"
         id="film"
         title="Product film. One film, one frame."
       >
         <ul className="grid gap-4 md:grid-cols-3">
           {[
-            ["Placement", "Directly under the hero, before any other section. Never a second film on the same page."],
+            [
+              "Placement",
+              "Directly under the hero, before any other section; on the homepage after the pillars. Never a second film on the same page.",
+            ],
             ["Frame", "homepage-film-frame around homepage-film, max width 72rem, caption in mk-caption below."],
             ["Copy", "The caption comes from the ProductFilm messages, so every page describes the film the same way."],
           ].map(([name, body]) => (

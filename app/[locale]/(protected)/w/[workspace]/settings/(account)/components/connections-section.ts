@@ -1,4 +1,4 @@
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 export const CONNECTIONS_SECTIONS = ["all", "inbox", "apps", "keys"] as const;
 

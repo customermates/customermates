@@ -2657,8 +2657,6 @@
       "light": "Light",
       "system": "System"
     },
-    "unlimited": "unlimited",
-    "unlimitedByContract": "custom",
     "unnamed": "Unnamed",
     "unsavedChanges": "Unsaved changes",
     "updatedOn": "Updated {date}",
@@ -3636,7 +3634,6 @@
     "helpAndFeedback": "Help",
     "imprint": "Imprint",
     "legal": "Support & legal",
-    "listedOnPlatform": "As seen on {platform}",
     "privacy": "Privacy",
     "privacyChoices": "Privacy choices",
     "product": "Product",
@@ -3679,39 +3676,8 @@
   },
   "HomepagePricing": {
     "cloud": {
-      "badge": "Popular",
-      "compareText": "Compare plans",
-      "ctaText": "Start free trial",
-      "featureBusiness": "Business: {accounts, plural, one {# account per user} other {# accounts per user}}, whole-account inbox sharing & priority support",
-      "featureFree": "Free: try it alone, {members, plural, one {# person} other {# people}} and {records} records",
-      "featurePro": "Pro: unified inbox, {accounts, plural, one {# connected account per user} other {# connected accounts per user}}",
-      "featureStarter": "Starter: the core CRM",
-      "period": "/ user / month",
-      "price": "from {price}",
-      "tag": "Managed for you; database in an EU region. Other providers may process data elsewhere.",
-      "title": "Cloud"
-    },
-    "compare": {
-      "cancelAnytime": "Cancel anytime",
-      "gdpr": "EU database region; no certification claim",
-      "noLimits": "Transparent tiers",
-      "openSource": "Source available"
-    },
-    "eyebrow": "Pricing",
-    "selfHosted": {
-      "ctaText": "Download",
-      "featureApi": "Documented API, MCP & webhook interfaces",
-      "featureCommunity": "Community support",
-      "featureN8n": "Interfaces for a separate n8n instance",
-      "featureRecords": "Core CRM records",
-      "featureUsers": "Workspace users",
-      "period": "Community Edition",
-      "price": "Free",
-      "tag": "Run the source-available Community Edition and PostgreSQL on your server with Docker Compose at Starter scope, free for internal use, without the inbox and hosted AI. External services stay separate.",
-      "title": "Self-Hosted"
-    },
-    "subtitle": "Transparent tiers, no hidden costs. Self-host the free Community Edition for your own business; external services stay separate. Or start a free trial on Cloud, no credit card needed.",
-    "title": "Simple, honest, European"
+      "ctaText": "Start free trial"
+    }
   },
   "HomepageWorkspacePrompt": {
     "live": "Live workspace, click around",
@@ -4213,6 +4179,7 @@
       "jobLinkedin": "Warm LinkedIn relationships",
       "linkedinCrm": "LinkedIn CRM",
       "mcpDocs": "MCP docs",
+      "menu": "Menu",
       "n8n": "n8n automation",
       "openExampleWorkspace": "Open this example workspace",
       "pillarData": "Data",
@@ -4892,7 +4859,7 @@
     "emptyBody": "Adjust the search or filters to widen the list.",
     "emptyTitle": "No workspaces match these filters",
     "fileStorage": {
-      "description": "The storage each active user adds to the workspace's shared file storage. Without a value, each user adds 50 GB.",
+      "description": "The storage each active user adds to the workspace's shared file storage. Without a value, each user adds {size} GB.",
       "label": "File storage per user (GB)",
       "title": "Enterprise file storage"
     },

@@ -45,7 +45,7 @@ async function db() {
 }
 
 async function auth() {
-  return (await import("@/core/auth/better-auth")).auth;
+  return (await import("@/features/auth/better-auth")).auth;
 }
 
 async function requestLink(email: string, callbackURL = "/") {

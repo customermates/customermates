@@ -28,6 +28,20 @@ const TIMEAGO_LOCALES = { de, en, es, fr, it, pt, pl, nl } satisfies Record<AppL
 
 for (const [locale, definition] of Object.entries(TIMEAGO_LOCALES)) register(locale, definition);
 
+const DATE_TIME_FORMATS = {
+  numericalLongDate: { year: "numeric", month: "2-digit", day: "2-digit" },
+  numericalShortDate: { year: "2-digit", month: "2-digit", day: "2-digit" },
+  descriptiveShortDate: { year: "numeric", month: "short", day: "numeric" },
+  descriptiveLongDate: { year: "numeric", month: "long", day: "numeric" },
+  monthYear: { year: "numeric", month: "long" },
+  dayMonth: { month: "short", day: "numeric" },
+  numericalLongDateTime: { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" },
+  numericalShortDateTime: { year: "2-digit", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" },
+  descriptiveShortDateTime: { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" },
+  descriptiveLongDateTime: { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" },
+  time: { hour: "2-digit", minute: "2-digit" },
+} satisfies Record<string, Intl.DateTimeFormatOptions>;
+
 export class IntlStore {
   constructor(private readonly rootStore: RootStore) {
     makeAutoObservable(this);
@@ -138,133 +152,57 @@ export class IntlStore {
     return new Intl.Collator(this.formattingLocale);
   }
 
-  formatNumericalLongDate(date: Date | undefined): string {
+  private formatZoned(date: Date | undefined, options: Intl.DateTimeFormatOptions, timeZone?: string): string {
     if (date === undefined) return "";
     if (!this.clientHydrated) return "";
 
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "numeric" as const,
-      month: "2-digit" as const,
-      day: "2-digit" as const,
-    }).format(date);
+    return new Intl.DateTimeFormat(this.formattingLocale, timeZone ? { ...options, timeZone } : options).format(date);
+  }
+
+  formatNumericalLongDate(date: Date | undefined): string {
+    return this.formatZoned(date, DATE_TIME_FORMATS.numericalLongDate);
   }
 
   formatNumericalShortDate(date: Date | undefined): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "2-digit" as const,
-      month: "2-digit" as const,
-      day: "2-digit" as const,
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.numericalShortDate);
   }
 
   formatDescriptiveShortDate(date: Date | undefined, options?: { timeZone?: string }): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "numeric" as const,
-      month: "short" as const,
-      day: "numeric" as const,
-      ...(options?.timeZone ? { timeZone: options.timeZone } : {}),
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.descriptiveShortDate, options?.timeZone);
   }
 
   formatMonthYear(date: Date | undefined, options?: { timeZone?: string }): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "numeric" as const,
-      month: "long" as const,
-      ...(options?.timeZone ? { timeZone: options.timeZone } : {}),
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.monthYear, options?.timeZone);
   }
 
   formatDayMonth(date: Date | undefined): string {
     if (date === undefined) return "";
 
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      month: "short" as const,
-      day: "numeric" as const,
-    }).format(date);
+    return new Intl.DateTimeFormat(this.formattingLocale, DATE_TIME_FORMATS.dayMonth).format(date);
   }
 
   formatDescriptiveLongDate(date: Date | undefined, options?: { timeZone?: string }): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "numeric" as const,
-      month: "long" as const,
-      day: "numeric" as const,
-      ...(options?.timeZone ? { timeZone: options.timeZone } : {}),
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.descriptiveLongDate, options?.timeZone);
   }
 
   formatNumericalLongDateTime(date: Date | undefined): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "numeric" as const,
-      month: "2-digit" as const,
-      day: "2-digit" as const,
-      hour: "2-digit" as const,
-      minute: "2-digit" as const,
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.numericalLongDateTime);
   }
 
   formatNumericalShortDateTime(date: Date | undefined, options?: { timeZone?: string }): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "2-digit" as const,
-      month: "2-digit" as const,
-      day: "2-digit" as const,
-      hour: "2-digit" as const,
-      minute: "2-digit" as const,
-      ...(options?.timeZone ? { timeZone: options.timeZone } : {}),
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.numericalShortDateTime, options?.timeZone);
   }
 
   formatDescriptiveShortDateTime(date: Date | undefined): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "numeric" as const,
-      month: "short" as const,
-      day: "numeric" as const,
-      hour: "2-digit" as const,
-      minute: "2-digit" as const,
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.descriptiveShortDateTime);
   }
 
   formatDescriptiveLongDateTime(date: Date | undefined): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      year: "numeric" as const,
-      month: "long" as const,
-      day: "numeric" as const,
-      hour: "2-digit" as const,
-      minute: "2-digit" as const,
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.descriptiveLongDateTime);
   }
 
   formatTime(date: Date | undefined): string {
-    if (date === undefined) return "";
-    if (!this.clientHydrated) return "";
-
-    return new Intl.DateTimeFormat(this.formattingLocale, {
-      hour: "2-digit" as const,
-      minute: "2-digit" as const,
-    }).format(date);
+    return this.formatZoned(date, DATE_TIME_FORMATS.time);
   }
 
   formatClockTime(date: Date, timeZone: string): string {

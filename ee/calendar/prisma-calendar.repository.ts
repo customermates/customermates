@@ -1,7 +1,7 @@
 import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type { RepoArgs } from "@/core/utils/types";
 
-import { Prisma } from "@/generated/prisma";
+import { CalendarEventStatus, Prisma } from "@/generated/prisma";
 
 import { QueryRepository } from "@/core/base/query-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
@@ -190,7 +190,10 @@ export class PrismaCalendarRepo
     });
     if (!event) return null;
 
-    await this.prisma.calendarEvent.update({ where: { id: event.id }, data: { status: "cancelled" } });
+    await this.prisma.calendarEvent.update({
+      where: { id: event.id },
+      data: { status: CalendarEventStatus.cancelled },
+    });
 
     return { id: event.id };
   }
@@ -202,7 +205,7 @@ export class PrismaCalendarRepo
         connectedAccountId: args.connectedAccountId,
         masterUnipileEventId: args.masterUnipileEventId,
         unipileEventId: { not: args.exceptUnipileEventId },
-        status: "confirmed",
+        status: CalendarEventStatus.confirmed,
       },
       select: { id: true, startsAt: true },
     });
@@ -233,7 +236,7 @@ export class PrismaCalendarRepo
         connectedAccountId: args.connectedAccountId,
         OR: [{ masterUnipileEventId: args.masterUnipileEventId }, { unipileEventId: args.masterUnipileEventId }],
       },
-      data: { status: "cancelled" },
+      data: { status: CalendarEventStatus.cancelled },
     });
 
     return { count: updated.count };

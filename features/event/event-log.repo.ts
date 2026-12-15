@@ -1,4 +1,4 @@
-import type { EventVia } from "./event-via";
+import type { EventVia } from "@/core/types/event-via";
 
 export type EventLogEntry = {
   kind: string;

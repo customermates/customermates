@@ -4,7 +4,7 @@ import type { HomepageStageTab } from "@/core/fumadocs/schemas/homepage";
 import type { SolutionStageTabId } from "@/core/solutions/solution-catalog";
 import type { AppLocale, ContentLocale } from "@/i18n/locale-registry";
 
-import { type FocusEvent, type KeyboardEvent, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { type FocusEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { preconnect } from "react-dom";
 import {
@@ -23,6 +23,7 @@ import {
   Workflow,
 } from "lucide-react";
 
+import { useMarketingTabs } from "@/components/marketing/use-marketing-tabs";
 import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
@@ -35,13 +36,7 @@ import { ProductWindow } from "@/components/marketing/product-window";
 import { useHomepageMotion } from "./homepage-motion";
 import { SolutionStageImage } from "./solution-stage-image";
 import { type ProductStageTab, isSolutionStageTab } from "./solution-stage-tab";
-import {
-  type HomepageStageArea,
-  PRODUCT_DEMO_ANCHOR,
-  STAGE_AREAS,
-  STAGE_OPEN_EVENT,
-  stageAreaFromHash,
-} from "./homepage-stage-areas";
+import { type HomepageStageArea, PRODUCT_DEMO_ANCHOR, STAGE_AREAS, stageAreaFromHash } from "./homepage-stage-areas";
 
 export const PRODUCT_STAGE_INTERVAL_MS = 6_000;
 
@@ -194,8 +189,7 @@ export function HomepageProductStage({
   const [hovered, setHovered] = useState(false);
   const [loadedTabs, setLoadedTabs] = useState<ReadonlySet<number>>(() => new Set([0, 1]));
   const listRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const baseId = useId();
+  const { baseId, onTabKeyDown, panelId, tabId, tabRef, tabRefs } = useMarketingTabs(tabs.length, select);
   const [liveRequested, setLive] = useState(false);
   const liveViewport = useSyncExternalStore(
     subscribeToLiveStageMedia,
@@ -313,17 +307,11 @@ export function HomepageProductStage({
       if (area !== undefined) openArea(area);
     }
 
-    function openFromEvent(event: Event) {
-      openArea((event as CustomEvent<HomepageStageArea>).detail);
-    }
-
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
-    window.addEventListener(STAGE_OPEN_EVENT, openFromEvent);
 
     return () => {
       window.removeEventListener("hashchange", openFromHash);
-      window.removeEventListener(STAGE_OPEN_EVENT, openFromEvent);
     };
   }, [tabs]);
 
@@ -382,18 +370,6 @@ export function HomepageProductStage({
     setActiveIndex(index);
   }
 
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const offset = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    const next =
-      event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + offset + tabs.length) % tabs.length;
-
-    if (!offset && event.key !== "Home" && event.key !== "End") return;
-
-    event.preventDefault();
-    select(next);
-    tabRefs.current[next]?.focus();
-  }
-
   return (
     <div
       ref={ref}
@@ -429,12 +405,12 @@ export function HomepageProductStage({
               {tabs.map((tab, index) => (
                 <div
                   key={tabKey(tab)}
-                  aria-labelledby={`${baseId}-tab-${index}`}
+                  aria-labelledby={tabId(index)}
                   className={cn(
                     "transition-opacity duration-300 ease-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
                     index === activeIndex ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0",
                   )}
-                  id={`${baseId}-panel-${index}`}
+                  id={panelId(index)}
                   inert={index !== activeIndex}
                   role="tabpanel"
                   tabIndex={index === activeIndex ? 0 : -1}
@@ -523,10 +499,8 @@ export function HomepageProductStage({
           return (
             <button
               key={tabKey(tab)}
-              ref={(element) => {
-                tabRefs.current[index] = element;
-              }}
-              aria-controls={`${baseId}-panel-${index}`}
+              ref={tabRef(index)}
+              aria-controls={panelId(index)}
               aria-selected={isActive}
               className={cn(
                 !hasPhonePoster(tab) && "max-sm:hidden",
@@ -534,7 +508,7 @@ export function HomepageProductStage({
                 isActive && "text-foreground",
               )}
               data-homepage-stage-tab={tabKey(tab)}
-              id={`${baseId}-tab-${index}`}
+              id={tabId(index)}
               role="tab"
               tabIndex={isActive ? 0 : -1}
               type="button"

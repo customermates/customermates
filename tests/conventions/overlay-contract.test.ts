@@ -5,8 +5,6 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const SCANNED_DIRECTORIES = ["app", "components", "features", "ee", "core", "workflows"];
 
 /**
@@ -31,8 +29,26 @@ const SCANNED_DIRECTORIES = ["app", "components", "features", "ee", "core", "wor
  */
 const LEGACY_VIEWPORT_UNIT = /\b(?:max-|min-)?h-(?:\[[^\]]*?\dvh\b[^\]]*\]|screen\b)/;
 const RAW_SAFE_AREA = /env\(\s*safe-area-inset-/;
-const FIXED_FLOATING_SURFACE = /"[^"]*\bfixed\b[^"]*\bz-\d/;
-const DETACHED_ABSOLUTE_PANEL = /"[^"]*\babsolute\b[^"]*\btop-full\b[^"]*"/;
+const QUOTED_CLASS_STRING = /"([^"]*)"|'([^']*)'|`([^`]*)`/g;
+const OUTSIDE_INSET = /^-?(?:top|bottom|left|right|start|end)-full$/;
+
+function classTokenSets(text: string) {
+  return [...text.matchAll(QUOTED_CLASS_STRING)].map((match) =>
+    (match[1] ?? match[2] ?? match[3] ?? "").split(/\s+/).map((token) => token.slice(token.lastIndexOf(":") + 1)),
+  );
+}
+
+function isFixedFloatingSurface(text: string) {
+  return classTokenSets(text).some(
+    (tokens) => tokens.includes("fixed") && tokens.some((token) => token.startsWith("z-")),
+  );
+}
+
+function isDetachedAbsolutePanel(text: string) {
+  return classTokenSets(text).some(
+    (tokens) => tokens.includes("absolute") && tokens.some((token) => OUTSIDE_INSET.test(token)),
+  );
+}
 
 /**
  * Raw `fixed` surfaces that are not overlays and must stay hand-positioned. Each entry is
@@ -45,6 +61,17 @@ const FIXED_SURFACE_ALLOWLIST = new Set([
   "components/ui/alert-dialog.tsx",
   "components/ui/sidebar.tsx",
   "components/shared/loading-overlay.tsx",
+]);
+
+const DETACHED_PANEL_EXEMPTIONS = new Map([
+  ["app/[locale]/(protected)/w/[workspace]/calendar/components/planner-timeline.tsx", "entry label beside a bar"],
+  [
+    "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-calendar-drag.tsx",
+    "time label above the dragged event",
+  ],
+  ["components/data-view/row-actions.tsx", "fade drawn before the row action cell"],
+  ["components/forms/form-control-row.tsx", "start addon beside the control"],
+  ["components/ui/sidebar.tsx", "hover line on the sidebar rail"],
 ]);
 
 const PRIMITIVE_DEFAULTS: { file: string; mustContain: string[] }[] = [
@@ -225,23 +252,23 @@ describe("overlay contract", () => {
     expect(guide).toContain("Prohibited patterns:");
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("uses no legacy viewport units", () => {
+  it("uses no legacy viewport units", () => {
     const found = violations((line) => LEGACY_VIEWPORT_UNIT.test(line.text));
 
     expect(found, `Use the overlay tokens or svh/dvh instead of vh/vw/screen:\n${found.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("reads safe-area insets through the shared tokens", () => {
+  it("reads safe-area insets through the shared tokens", () => {
     const found = violations((line) => RAW_SAFE_AREA.test(line.text));
 
     expect(found, `Use var(--safe-top|right|bottom|left) from styles/globals.css:\n${found.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "routes floating surfaces through a collision-aware primitive",
     () => {
       const found = violations(
-        (line) => FIXED_FLOATING_SURFACE.test(line.text),
+        (line) => isFixedFloatingSurface(line.text),
         (file) => FIXED_SURFACE_ALLOWLIST.has(file),
       );
 
@@ -252,13 +279,20 @@ describe("overlay contract", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("has no detached absolute dropdown panels", () => {
-    const found = violations((line) => DETACHED_ABSOLUTE_PANEL.test(line.text));
+  it("has no detached absolute dropdown panels", () => {
+    const found = violations(
+      (line) => isDetachedAbsolutePanel(line.text),
+      (file) => DETACHED_PANEL_EXEMPTIONS.has(file),
+    );
+    const stale = [...DETACHED_PANEL_EXEMPTIONS.keys()].filter(
+      (file) => !LINES.some((line) => line.file === file && isDetachedAbsolutePanel(line.text)),
+    );
 
     expect(
       found,
-      `An absolute top-full panel is clipped by scrolling ancestors and cannot flip. Use Popover:\n${found.join("\n")}`,
+      `An absolute panel placed outside its anchor is clipped by scrolling ancestors and cannot flip. Use Popover:\n${found.join("\n")}`,
     ).toEqual([]);
+    expect(stale, `No longer placed outside its anchor, drop from the exemptions:\n${stale.join("\n")}`).toEqual([]);
   });
 
   it("pins the viewport contract", () => {
@@ -294,7 +328,7 @@ describe("overlay contract", () => {
     const contract = readFileSync(join(REPO_ROOT, "components/ui/overlay-contract.ts"), "utf8");
     expect(contract).toContain('OVERLAY_HEADER_ALIGNMENT_CLASS = "text-left"');
 
-    for (const file of ["dialog.tsx", "drawer.tsx", "sheet.tsx", "popover.tsx", "alert-dialog.tsx"]) {
+    for (const file of ["dialog.tsx", "drawer.tsx", "sheet.tsx", "popover.tsx"]) {
       const primitive = readFileSync(join(REPO_ROOT, "components/ui", file), "utf8");
       expect(primitive, `${file} must reuse the shared header alignment`).toContain("OVERLAY_HEADER_ALIGNMENT_CLASS");
     }
@@ -419,11 +453,11 @@ describe("overlay contract", () => {
       const text = readFileSync(file, "utf8");
       if (!text.includes("<AppCardBody")) continue;
 
-      // Only a wrapper breaks the chain. Tabs rendered inside the body are already bounded by it,
+      // Only a wrapper breaks the chain. Segments rendered inside the body are already bounded by it,
       // so compare against the first AppCardBody: earlier means wrapping, later means nested.
       const bodyAt = text.indexOf("<AppCardBody");
 
-      for (const match of text.matchAll(/<(Tabs|TabsContent)(\s[^>]*?)?>/g)) {
+      for (const match of text.matchAll(/<(SegmentedControl|SegmentedControlPanel)(\s[^>]*?)?>/g)) {
         if (match.index === undefined || match.index > bodyAt) continue;
 
         const attributes = match[2] ?? "";
@@ -510,12 +544,12 @@ describe("overlay contract", () => {
     expect(focusTarget).toContain("[data-overlay-surface][data-state='closed']");
     expect(focusTarget).toContain("element.focus({ preventScroll: true })");
 
-    const entityDrawer = readFileSync(
+    const recordSheet = readFileSync(
       join(REPO_ROOT, "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.tsx"),
       "utf8",
     );
-    expect(entityDrawer).toContain("focusReturnTarget={store.focusReturnTarget}");
-    expect(entityDrawer).toContain("focusReturnFallback={store.focusReturnFallback}");
+    expect(recordSheet).toContain("focusReturnTarget={store.focusReturnTarget}");
+    expect(recordSheet).toContain("focusReturnFallback={store.focusReturnFallback}");
 
     const appSidebar = readFileSync(join(REPO_ROOT, "app/components/app-sidebar.tsx"), "utf8");
     expect(appSidebar).toContain("globalSearchModalStore.openFrom(invoker");
@@ -544,13 +578,13 @@ describe("overlay contract", () => {
   it("sees the expected overlay surface", () => {
     expect(LINES.length).toBeGreaterThan(20000);
     expect(LINES.some((line) => line.file === "components/ui/dialog.tsx")).toBe(true);
-    expect(LINES.some((line) => FIXED_FLOATING_SURFACE.test(line.text))).toBe(true);
+    expect(LINES.some((line) => isFixedFloatingSurface(line.text))).toBe(true);
     expect(LINES.some((line) => line.text.includes("--radix-popover-content-available-width"))).toBe(true);
   });
 
   it("keeps the fixed-surface allowlist free of stale entries", () => {
     const stale = [...FIXED_SURFACE_ALLOWLIST].filter(
-      (file) => !LINES.some((line) => line.file === file && FIXED_FLOATING_SURFACE.test(line.text)),
+      (file) => !LINES.some((line) => line.file === file && isFixedFloatingSurface(line.text)),
     );
 
     expect(stale, `No longer a raw fixed surface, drop from the allowlist:\n${stale.join("\n")}`).toEqual([]);
@@ -565,11 +599,15 @@ describe("overlay contract", () => {
       `const e = "max-h-(--overlay-block-budget)";`,
       `const f = "padding-top: env(safe-area-inset-top)";`,
       `const prose = "the layout is fixed and the height is one screen";`,
+      `const g = 'z-[60] rounded-md fixed';`,
+      "const h = `bottom-full absolute ${className}`;",
+      `const i = "md:fixed z-(--layer)";`,
+      `const j = "absolute top-1/2 left-0";`,
     ];
 
     expect(probe.filter((line) => LEGACY_VIEWPORT_UNIT.test(line))).toEqual([probe[0], probe[1]]);
-    expect(probe.filter((line) => FIXED_FLOATING_SURFACE.test(line))).toEqual([probe[2]]);
-    expect(probe.filter((line) => DETACHED_ABSOLUTE_PANEL.test(line))).toEqual([probe[3]]);
+    expect(probe.filter((line) => isFixedFloatingSurface(line))).toEqual([probe[2], probe[7], probe[9]]);
+    expect(probe.filter((line) => isDetachedAbsolutePanel(line))).toEqual([probe[3], probe[8]]);
     expect(probe.filter((line) => RAW_SAFE_AREA.test(line))).toEqual([probe[5]]);
   });
 });

@@ -1,9 +1,7 @@
 import type { PlanId } from "@/core/commercial/plan-catalog";
 
-import { CLOUD_TRIAL, GIB } from "@/core/commercial/plan-catalog";
+import { CLOUD_TRIAL, ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER } from "@/core/commercial/plan-catalog";
 import { getEntitlements } from "@/ee/subscription/entitlements";
-
-export const ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER = 50 * GIB;
 
 export type FileStorageQuotaInput = {
   plan: PlanId | null;

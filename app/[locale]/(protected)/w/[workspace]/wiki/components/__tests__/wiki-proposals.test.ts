@@ -23,7 +23,7 @@ vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ formatNumericalShortDateTime: () => "08.10.2026, 09:00" }),
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/app-modal", () => ({
   AppModal: function AppModal({
     actions = [],
     children,

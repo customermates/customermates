@@ -1,9 +1,7 @@
 import { z } from "zod";
 import { WidgetPlacementSchema } from "./widget-grid";
-import {
-  RecordActivityQuerySchema,
-  RecordActivitiesResultSchema,
-} from "@/ee/messaging/activities/record-activities.schema";
+import { RecordActivityQuerySchema } from "@/features/activities/record-activities.schema";
+import { RecordActivitiesResultSchema } from "@/features/activities/activities.schema";
 import { WidgetLayoutSchema } from "./widget-display.schema";
 
 const RecordActivityWidgetFieldsSchema = z

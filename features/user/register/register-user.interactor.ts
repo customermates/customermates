@@ -6,7 +6,7 @@ import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { AuthService } from "@/features/auth/auth.service";
 import type { EventService } from "@/features/event/event.service";
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { WorkspaceRegistrationService } from "./workspace-registration.service";
 import type { OnboardingFunnelRepo } from "@/features/onboarding-funnel/onboarding-funnel.repo";
 
@@ -27,7 +27,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { zx } from "@/core/validation/validation.utils";
 import { accountStateRedirect } from "@/features/auth/account-state";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import {
   RegistrationAdAttributionSchema,
   type RegistrationAdAttribution,
@@ -214,7 +214,7 @@ export class RegisterUserInteractor {
     const signupLastPage = attribution.lastPage;
     const signupCampaign = decodeSignupCampaign(attribution.campaign);
     const tenantUser = companyId
-      ? await this.repo.registerExistingCompany({
+      ? await this.repo.registerExistingCompanyOrThrow({
           ...registrationData,
           companyId,
         })

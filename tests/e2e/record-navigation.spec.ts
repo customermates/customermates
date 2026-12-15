@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 
 import { presetId } from "../../features/records/crm-preset";
 import { addRecordFromPalette, createBlankListFromPalette } from "./add-palette";
-import { companyPath, companyUrlPattern } from "./app-paths";
+import { companyPath, companyUrlPattern, publicPath } from "./app-paths";
 import { followConfigureLink, saveGeneral } from "./configure";
 import { expect, test, collectPageErrors } from "./fixtures";
 import { e2eAppMode } from "./workspace-switching";
@@ -21,7 +21,7 @@ test("sends the removed fixed-entity routes to the pages of their type", async (
     const retiredRecord = await page.request.get(`/en/${path}/${recordId}`, { maxRedirects: 0 });
     expect(retiredRecord.status(), path).toBe(308);
     expect(retiredRecord.headers().location, path).toBe(`/en/open/records/${preset}/${recordId}`);
-    const response = await page.goto(`/en/${path}`);
+    const response = await page.goto(publicPath(path));
     expect(response?.status(), path).toBe(200);
     await expect(page).toHaveURL(companyUrlPattern(companyId, `/records/${presetId(companyId, preset)}$`));
     await expect(page.locator("#records-add")).toBeVisible();

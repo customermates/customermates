@@ -2,8 +2,6 @@ import type { OnboardingFunnelRepo } from "./onboarding-funnel.repo";
 
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 
-export const AGENT_RECORD_WRITE_TOOLS: ReadonlySet<string> = new Set(["mutate_crm_record", "import_crm_records"]);
-
 @TenantInteractor()
 export class RecordAgentConnectedInteractor {
   constructor(private readonly repo: OnboardingFunnelRepo) {}

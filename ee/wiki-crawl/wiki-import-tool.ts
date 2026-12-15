@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getStartWikiHomepageSetupInteractor } from "@/core/di";
 import { WIKI_WEBSITE_IMPORT_TOOL_NAME } from "@/ee/agent-chat/tool-identity";
 import { mcpValidationFailure, runInteractor, toonResult } from "@/features/mcp-tools/utils";
+import { OUTWARD } from "@/features/mcp-tools/mcp-tool";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
 
 const ImportWebsiteSchema = z.object({
@@ -18,7 +19,7 @@ export function importWebsiteTool(locale: string | undefined) {
     title: "Import a website into the Knowledge Base",
     description:
       "Start importing the company website the user named into the Knowledge Base, or a help centre on another site that an earlier import listed. The import runs in the background: it reads the site politely, uses the existing Knowledge Base’s dominant language or the conversation language for an empty Knowledge Base, imports matching help, pricing and policy pages word for word, and writes sourced pages for the other content in that same language. Initial setup also writes the foundation pages and an Operating Guide; help-centre additions create knowledge pages only. Saved pages are immediately available to Mate and connected AI tools.",
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    annotations: OUTWARD,
     inputSchema: ImportWebsiteSchema,
     outputSchema: z.looseObject({}),
     execute: async (params: z.infer<typeof ImportWebsiteSchema>) => {

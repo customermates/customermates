@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { CTASection } from "@/components/marketing/cta-section";
 import { MarketingHero } from "@/components/marketing/marketing-hero";
 import { MarketingSection } from "@/components/marketing/marketing-section";
@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { resolveCommercialTokens } from "@/core/commercial/commercial-tokens";
 import { breadcrumbListSchema, itemListSchema } from "@/core/seo/schemas";
 import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { SIGNUP_PATH } from "@/features/acquisition/signup-link";
+import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { hubVisibility, pageTemplates } from "@/core/templates/template-publication";
 import { TEMPLATES_HUB_PATH, templatePagePath } from "@/core/templates/templates-source";
 
@@ -36,7 +36,7 @@ export async function TemplatesHub({ locale }: { locale: string }) {
   const trialHint = resolveCommercialTokens(t("trialHint"), locale);
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd
         schema={[
           breadcrumbListSchema([

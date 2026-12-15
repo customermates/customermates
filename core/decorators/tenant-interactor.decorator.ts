@@ -1,5 +1,5 @@
 import type { Resource } from "@/generated/prisma";
-import type { ManageActionOf } from "@/features/role/resource-access";
+import type { ManageActionOf } from "@/core/base/resource-access";
 
 import { isAllowedInDemoMode } from "./allow-in-demo-mode.decorator";
 

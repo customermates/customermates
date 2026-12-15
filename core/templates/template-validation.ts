@@ -12,6 +12,7 @@ import { SETUP_PLAN_LIMITS } from "@/features/workspace-setup/setup-plan.schema"
 import { camelFieldRef, camelKey, refList } from "./template-keys";
 import { templateFieldIndex, templateRoleList } from "./template-fields";
 import { resolveTemplateRule } from "./template-rule-variants";
+import { SYSTEM_COLUMN_PATTERN } from "./template-spec.schema";
 
 type Path = (string | number)[];
 type Report = (path: Path, message: string) => void;
@@ -22,7 +23,6 @@ const DATE_TYPES = new Set(["date", "dateTime"]);
 const NUMBER_TYPES = new Set(["number", "currency"]);
 const PLAN_FIELD_SKIPPED = new Set(["file"]);
 const MULTIPLE_TYPES = new Set(["select", "text", "url"]);
-const SYSTEM_COLUMN = /^system:/;
 const CONTACT_TYPES = new Set(["text", "url"]);
 const CONTACT_KEY =
   /(?:^|_)(?:e_?mail|phone|mobile|telephone|fax|linkedin|xing|instagram|facebook|twitter|tiktok|whatsapp|telegram|social|profile)(?:_|$)/u;
@@ -207,7 +207,7 @@ function relationshipIssues(spec: TemplateSpecObject, report: Report) {
 }
 
 function checkRef(index: Index, ref: string, path: Path, report: Report, list?: string): TemplateFieldInfo | null {
-  if (SYSTEM_COLUMN.test(ref)) return null;
+  if (SYSTEM_COLUMN_PATTERN.test(ref)) return null;
   const info = index.get(ref);
   if (!info) report(path, `Unknown field: ${ref}`);
   else if (list && refList(ref) !== list) report(path, `The field is not in the list ${list}: ${ref}`);

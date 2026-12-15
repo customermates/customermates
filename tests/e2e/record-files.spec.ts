@@ -21,6 +21,7 @@ import { appApiPath, companyPath, companySlug } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { openRecordDetails, recordItem } from "./record-rows";
+import { e2eAppMode } from "./workspace-switching";
 
 const NOTES = Buffer.from("Meeting notes\nAgreed on the renewal.\n");
 const OFFER = Buffer.from(
@@ -496,7 +497,7 @@ test("uploads, shows, downloads and removes record files and refuses uploads ove
     (await page.request.get(`/api/v1/files/${notes.id}/content`)).status(),
   ).toBe(404);
 
-  if (process.env.APP_MODE !== "self-hosted") {
+  if (e2eAppMode() !== "self-hosted") {
     await database.query(
       'UPDATE "Subscription" SET plan = \'enterprise\', "enterpriseFileStorageBytesPerUser" = 1024 WHERE "companyId" = $1',
       [companyId],

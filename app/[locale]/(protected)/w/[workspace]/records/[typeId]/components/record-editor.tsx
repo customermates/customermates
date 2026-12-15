@@ -13,7 +13,7 @@ export const RecordEditor = observer(function RecordEditorDrawer({ store }: { st
   const t = useTranslations();
   const root = useRootStore();
   useNavigationGuard(store, store.isOpen);
-  const type = store.presentation.model.types.find((type) => type.id === store.presentation.typeId);
+  const type = store.type;
   function requestClose() {
     const compose = root.threadComposeStore;
     if (compose.sourceContextKey === store.channelComposeKey && compose.isLoading) return;

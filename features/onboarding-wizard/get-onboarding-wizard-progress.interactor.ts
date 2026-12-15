@@ -1,5 +1,5 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { OnboardingWizardProgress } from "./onboarding-wizard-progress.schema";
 import type { GetOnboardingWizardProgressRepo } from "./get-onboarding-wizard-progress.repo";
 
@@ -7,7 +7,7 @@ import { runWithTenant } from "@/core/decorators/tenant-context";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { accountStateRedirect } from "@/features/auth/account-state";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { readOnboardingWizardProgress } from "./onboarding-wizard-progress.schema";
 
 @AllowInDemoMode

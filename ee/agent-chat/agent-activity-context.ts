@@ -2,10 +2,7 @@ import { z } from "zod";
 
 import { sanitizeAgentPlainText } from "./agent-output-safety";
 import { WIKI_WEBSITE_IMPORT_TOOL_NAME } from "./tool-identity";
-
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
+import { jsonObjectOrEmpty } from "./agent-json";
 
 function websiteLabel(value: unknown) {
   if (typeof value !== "string") return undefined;
@@ -52,14 +49,14 @@ function context(values: unknown[]): AgentActivityContext | undefined {
 function namedItems(value: unknown) {
   return Array.isArray(value)
     ? value.slice(0, 100).map((item) => {
-        const data = record(item);
+        const data = jsonObjectOrEmpty(item);
         return data.title ?? data.name;
       })
     : [];
 }
 
 export function agentToolInputContext(toolName: string, input: unknown) {
-  const data = record(input);
+  const data = jsonObjectOrEmpty(input);
   if (toolName === "manage_wiki_pages")
     return context(data.action === "create" ? namedItems(data.pages) : [data.title ?? data.query]);
   if (toolName === WIKI_WEBSITE_IMPORT_TOOL_NAME) return context([websiteLabel(data.url)]);
@@ -82,14 +79,14 @@ const RESULT_CONTEXT_TOOLS = new Set([
 
 export function agentToolOutputContext(toolName: string | undefined, structuredContent: unknown) {
   if (!toolName || !RESULT_CONTEXT_TOOLS.has(toolName)) return undefined;
-  const data = record(structuredContent);
+  const data = jsonObjectOrEmpty(structuredContent);
   return context(data.title || data.name ? [data.title ?? data.name] : namedItems(data.items));
 }
 
 export function readAgentToolResultContext(toolName: string | undefined, output: unknown) {
   if (!toolName || !RESULT_CONTEXT_TOOLS.has(toolName)) return undefined;
-  const envelope = record(output);
-  const result = "value" in envelope ? record(envelope.value) : envelope;
+  const envelope = jsonObjectOrEmpty(output);
+  const result = "value" in envelope ? jsonObjectOrEmpty(envelope.value) : envelope;
   if (result.ok !== true) return undefined;
   const parsed = AgentActivityContextSchema.safeParse(result.activityContext);
   return parsed.success ? parsed.data : undefined;

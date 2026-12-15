@@ -1,7 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { LoaderCircle, Plus } from "lucide-react";
 
@@ -11,6 +11,44 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/compon
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { IntlLink } from "@/i18n/navigation";
+
+type TopBarIndicatorButtonProps = Omit<ComponentProps<typeof Button>, "children" | "size" | "variant"> & {
+  icon: LucideIcon;
+  label: string;
+  compact?: boolean;
+  active: boolean;
+};
+
+export function TopBarIndicatorButton({
+  icon: Icon,
+  label,
+  compact = false,
+  active,
+  ...props
+}: TopBarIndicatorButtonProps) {
+  return (
+    <Button
+      aria-label={label}
+      className={compact ? "relative text-muted-foreground" : "relative h-8"}
+      size={compact ? "icon-sm" : "sm"}
+      variant={compact ? "ghost" : "secondary"}
+      {...props}
+    >
+      <Icon className="size-3.5" />
+
+      {active && (
+        <span
+          aria-hidden="true"
+          className={
+            compact
+              ? "absolute right-1.5 top-1.5 size-2 rounded-full bg-primary"
+              : "absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary"
+          }
+        />
+      )}
+    </Button>
+  );
+}
 
 export function TopBarActionButton({ action }: { action: AppModalActionProps }) {
   const { label, tooltip } = action;

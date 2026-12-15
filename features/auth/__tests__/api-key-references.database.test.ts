@@ -56,7 +56,7 @@ describeDatabase("API key workspace binding against the database", { timeout: 12
   it("binds a key to one workspace only once", async () => {
     const ownerId = await seedAuthUser();
     const otherWorkspaceId = await seedCompany();
-    const { auth, bindApiKeyToCompany } = await import("@/core/auth/better-auth");
+    const { auth, bindApiKeyToCompany } = await import("@/features/auth/better-auth");
     const created = await auth.api.createApiKey({ body: { name: "Agent", userId: ownerId } });
 
     expect(await bindApiKeyToCompany(created.id, ownerId, workspaceId)).toBe(true);

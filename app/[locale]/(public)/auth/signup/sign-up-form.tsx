@@ -8,6 +8,7 @@ import { AuthMethodActions, AuthMethodTabs } from "@/app/[locale]/(entry)/auth/s
 import { SocialErrorToast } from "../social-error-toast";
 
 import { AppLink } from "@/components/shared/app-link";
+import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { PasswordInput } from "@/components/forms/password-input";
@@ -49,7 +50,6 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
     <AppForm store={signUpStore}>
       <AppCard className="max-w-lg">
         <CardHeroHeader
-          alt=""
           subtitle={t.rich("SignUpForm.switchToSignIn", {
             signInLink: (chunks) => (
               <AppLink
@@ -121,23 +121,7 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
 
             {appMode === "cloud" && !isInvited ? (
               <p className="text-x-xs text-subdued text-center mt-2 max-w-sm">
-                {t.rich("SignUpForm.agreeToTerms", {
-                  dataPrivacyLink: (chunks) => (
-                    <AppLink inheritSize appearance="inline" href="/privacy" target="_blank">
-                      {chunks}
-                    </AppLink>
-                  ),
-                  dpaLink: (chunks) => (
-                    <AppLink inheritSize appearance="inline" href="/dpa" target="_blank">
-                      {chunks}
-                    </AppLink>
-                  ),
-                  termsOfServiceLink: (chunks) => (
-                    <AppLink inheritSize appearance="inline" href="/terms" target="_blank">
-                      {chunks}
-                    </AppLink>
-                  ),
-                })}
+                {t.rich("SignUpForm.agreeToTerms", LEGAL_DOCUMENT_LINKS)}
               </p>
             ) : null}
           </div>

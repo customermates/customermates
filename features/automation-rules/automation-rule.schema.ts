@@ -6,6 +6,7 @@ import { AutomationRunStatus, AutomationTriggerKind, Status } from "@/generated/
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { NOTIFICATION_KINDS } from "@/features/notifications/notification.schema";
 import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { AGENT_RUNTIMES } from "@/core/types/automation-values";
 import {
   MIN_ROUTINE_INTERVAL_MINUTES,
   parseCronExpression,
@@ -291,7 +292,7 @@ export const CallWebhookEffectSchema = z
   .strict()
   .describe("Sends the rule payload to one of the workspace's outbound webhooks.");
 
-export const AGENT_RUNTIMES = ["mate", "ownKey", "runner"] as const;
+export { AGENT_RUNTIMES };
 export type AgentRuntimeKind = (typeof AGENT_RUNTIMES)[number];
 
 export const AgentEffectSchema = z

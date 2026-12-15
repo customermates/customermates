@@ -20,7 +20,6 @@ vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh: harness.refre
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/wiki/actions", () => ({
   getWikiHomepageSetupStateAction: harness.getState,
-  startWikiHomepageSetupAction: vi.fn(),
   createWikiPagesAction: vi.fn(),
   deleteWikiPageAction: vi.fn(),
   getWikiPageAction: vi.fn(),

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { LandingHero } from "@/components/marketing/landing-hero";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";
@@ -64,7 +64,7 @@ export default async function ForIndustryPage({ params }: Props) {
   const stageSolutionId = solution?.id ?? productDemoForIndustry(industry)?.solutionId;
 
   return (
-    <div className="relative flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="relative flex flex-col items-center justify-center">
       <JsonLd
         schema={[
           breadcrumbListSchema([

@@ -8,7 +8,7 @@ import { isAwaitingFirstPlan, isSubscriptionLocked } from "@/ee/subscription/ent
 import { checkoutStateOf } from "@/ee/subscription/checkout-state";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { resolveSubscriptionRecoveryPath } from "@/features/auth/subscription-recovery";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { getGetWorkspaceDeletionInteractor, getGetWorkspaceLeaveInteractor } from "@/core/di";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 

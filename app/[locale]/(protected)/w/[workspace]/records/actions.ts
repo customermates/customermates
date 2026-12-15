@@ -8,8 +8,8 @@ import type { RecordChoicesInput } from "@/features/records/get-record-choices.i
 import type { ResetDataViewStateInput } from "@/features/data-view/reset-data-view-state.schema";
 import type { PreviewRecordDeletionInput } from "@/features/records/preview-record-deletion.interactor";
 import type { PreviewCalculationInput } from "@/features/records/preview-calculation.interactor";
-import type { RecordActivitiesInput } from "@/ee/messaging/activities/record-activities.schema";
-import type { RecordActivityPresentationInput } from "@/ee/messaging/activities/get-record-activity-presentation.interactor";
+import type { RecordActivitiesInput } from "@/features/activities/record-activities.schema";
+import type { RecordActivityPresentationInput } from "@/features/activities/get-record-activity-presentation.interactor";
 import type { SaveRecordDetailLayoutInput } from "@/features/records/record-detail-layout.schema";
 import type { CheckRecordIdentityInput } from "@/features/records/check-record-identity.interactor";
 import type { SearchChannelCandidatesData } from "@/ee/messaging/inbox/search-channel-candidates.interactor";
@@ -50,7 +50,7 @@ import {
 import { serializeResult, serializeTypedResult, settleActionResult } from "@/core/utils/action-result";
 import { redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
-import { isRedirect, type Redirect } from "@/features/auth/auth-outcome";
+import { isRedirect, type Redirect } from "@/core/auth/auth-outcome";
 import { serializeInteractorFailure, type Validated } from "@/core/validation/validation.utils";
 
 export async function checkRecordIdentityAction(input: CheckRecordIdentityInput) {

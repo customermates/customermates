@@ -1,10 +1,10 @@
 import type { AuthService } from "./auth.service";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { InviteTokenCookieRepo } from "@/features/company/invite-token-cookie.repo";
 import type { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 
 @SystemInteractor

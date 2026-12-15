@@ -8,15 +8,18 @@ import {
   getChartMatchedColors,
   getChartColors,
   getChartRankShades,
-  getChartStrokeColors,
   getChartTextColors,
   getChartTintColors,
 } from "@/constants/chart-colors";
 import { CHIP_COLORS } from "@/constants/chip-colors";
-import { chartAccentSwatches } from "@/styles/color-palettes";
 import { ChartColor } from "@/features/widget/widget.schema";
 
 type Theme = "light" | "dark";
+
+const ACCENT_SWATCHES: Partial<Record<ChartColor, string>> = {
+  [ChartColor.success1]: "#2f9e5f",
+  [ChartColor.warning1]: "#d99316",
+};
 
 const RAMPS: Record<string, Record<Theme, string[]> & { text: Record<Theme, string> }> = {
   default: {
@@ -108,13 +111,12 @@ const COLORS = Object.values(ChartColor);
 const THEME_NAMES: Theme[] = ["light", "dark"];
 
 describe("chart colors", () => {
-  it("resolve to the categorical fills, strokes and label colors in both themes", () => {
+  it("resolve to the categorical fills and label colors in both themes", () => {
     for (const theme of THEME_NAMES) {
       for (const color of COLORS) {
         const ramp = RAMPS[color.replace(/\d$/, "")];
         const step = Number(color.slice(-1)) - 1;
         expect(resolve(getChartColors()[color], theme)).toBe(ramp[theme][step]);
-        expect(resolve(getChartStrokeColors()[color], theme)).toBe(ramp[theme][step]);
         expect(resolve(getChartTextColors()[color], theme)).toBe(ramp.text[theme]);
       }
     }
@@ -157,11 +159,8 @@ describe("chart colors", () => {
   });
 
   it("keep the semantic accent swatches on the strongest light fill of their hue", () => {
-    for (const color of [ChartColor.success1, ChartColor.warning1]) {
-      expect(resolve(getChartColors()[color], "light")).toBe(
-        chartAccentSwatches[color as keyof typeof chartAccentSwatches],
-      );
-    }
+    for (const color of [ChartColor.success1, ChartColor.warning1])
+      expect(resolve(getChartColors()[color], "light")).toBe(ACCENT_SWATCHES[color]);
   });
 
   it("use no violet in any chart colour", () => {
@@ -274,8 +273,8 @@ describe("chart colors", () => {
 
   it("keep the shared chart tokens on the strongest step of each hue", () => {
     for (const theme of THEME_NAMES) {
-      expect([1, 2, 3, 4, 5].map((index) => resolve(`var(--chart-${index})`, theme))).toEqual(
-        ["primary", "violet", "warning", "secondary", "success"].map((hue) => RAMPS[hue][theme][0]),
+      expect([1, 2, 3, 4].map((index) => resolve(`var(--chart-${index})`, theme))).toEqual(
+        ["primary", "violet", "warning", "secondary"].map((hue) => RAMPS[hue][theme][0]),
       );
     }
   });

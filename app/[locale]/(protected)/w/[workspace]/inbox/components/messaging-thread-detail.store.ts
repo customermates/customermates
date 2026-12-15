@@ -8,7 +8,8 @@ import { action, makeObservable, observable, runInAction } from "mobx";
 import { Action, Resource } from "@/generated/prisma";
 
 import { getMessagingThreadAction, updateThreadAction, resyncThreadAction, moveEmailThreadAction } from "../actions";
-import { isDraftThreadId, isEmailProvider } from "@/ee/messaging/provider";
+import { isDraftThreadId } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { MESSAGING_RATE_LIMITS_DOCS_PATH } from "./lazy-media";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";

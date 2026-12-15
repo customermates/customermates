@@ -1,5 +1,5 @@
 import type { AuthService } from "@/features/auth/auth.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { RegistrationAdAttribution } from "@/features/acquisition/ad-attribution.schema";
 import type { RegistrationSignupSource } from "@/features/acquisition/signup-source";
 import type { TemplateSlug } from "@/core/templates/template-slugs";
@@ -7,7 +7,7 @@ import type { InviteTokenCookieRepo } from "@/features/company/invite-token-cook
 import type { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
 import type { Validated } from "@/core/validation/validation.utils";
 
-import { isRedirect, redirectTo } from "@/features/auth/auth-outcome";
+import { isRedirect, redirectTo } from "@/core/auth/auth-outcome";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import {

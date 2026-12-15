@@ -1,5 +1,5 @@
 import type { RecordRepo } from "@/features/records/record.repo";
-import type { GetRecordActivitiesInteractor } from "@/ee/messaging/activities/get-record-activities.interactor";
+import type { GetRecordActivitiesInteractor } from "@/features/activities/get-record-activities.interactor";
 import type { RecordActivityWidgetDto, StoredRecordActivityWidget } from "./record-activity-widget.schema";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 

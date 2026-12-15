@@ -1,5 +1,7 @@
 import { SkeletonShape as Shape } from "@/components/page-state/skeleton-shape";
 
+import { TIMELINE_CONNECTOR_AFTER_CLASS, TIMELINE_CONNECTOR_BEFORE_CLASS } from "./timeline-connector";
+
 type Props = { animated?: boolean; rows?: number };
 
 export function ActivityTimelineSkeleton({ animated = true, rows = 6 }: Props) {
@@ -15,20 +17,10 @@ export function ActivityTimelineSkeleton({ animated = true, rows = 6 }: Props) {
     >
       {items.map((row) => (
         <div key={row} className="relative flex items-start gap-3 p-2" data-skeleton-group={row % 4}>
-          {row > 0 && (
-            <span
-              aria-hidden
-              className="absolute left-[23.5px] top-0 h-[26px] w-px bg-border"
-              data-skeleton-connector="before"
-            />
-          )}
+          {row > 0 && <span aria-hidden className={TIMELINE_CONNECTOR_BEFORE_CLASS} data-skeleton-connector="before" />}
 
           {row < items.length - 1 && (
-            <span
-              aria-hidden
-              className="absolute left-[23.5px] top-[26px] bottom-0 w-px bg-border"
-              data-skeleton-connector="after"
-            />
+            <span aria-hidden className={TIMELINE_CONNECTOR_AFTER_CLASS} data-skeleton-connector="after" />
           )}
 
           <span data-skeleton-node className="bg-background relative z-10 mt-0.5 size-8 shrink-0 rounded-full">

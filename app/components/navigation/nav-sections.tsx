@@ -2,7 +2,7 @@
 
 import type { DragEndEvent, DragOverEvent, DragStartEvent } from "@dnd-kit/core";
 import type { NavGroup, NavItem } from "./nav-main";
-import type { ResolvedSidebar, SidebarContainer, SidebarEntry } from "./sidebar-layout";
+import type { ResolvedSidebar, SidebarContainer } from "./sidebar-layout";
 
 import { closestCenter, DndContext, MouseSensor, useDroppable, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
@@ -10,7 +10,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { ChevronDown } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import {
   SidebarGroup,
@@ -43,17 +43,20 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { SIDEBAR_SECTION_NAME_MAX } from "@/features/p13n/sidebar-layout.schema";
 
-import { NAV_ITEM_ACTION_PADDING, NavBadge, NavMainParent, NavPlanTag } from "./nav-main";
+import { NAV_ITEM_ACTION_PADDING, NavBadge, NavPlanTag } from "./nav-main";
 import { NavLinkPendingIcon } from "./nav-link-pending-icon";
 import {
   CUSTOM_SECTION_PREFIX,
+  SECTION_KEY_PREFIX,
   addSidebarSection,
   containerOf,
   entryKey,
+  itemDropTarget,
   moveSidebarItem,
   removeSidebarSection,
   renameSidebarSection,
   resolveSidebar,
+  runsOf,
   sectionLabel,
   sectionsOf,
   setSidebarItemHidden,
@@ -68,11 +71,8 @@ type Props = {
   groups: NavGroup[];
   customizable: boolean;
   selectedKey: string | null;
-  pathname: string | null;
   onNavigate: (next: string) => void;
 };
-
-const SECTION_DROP_PREFIX = "section:";
 
 export function useResolvedSidebar(groups: NavGroup[]) {
   const { sidebarLayoutStore } = useRootStore();
@@ -109,7 +109,7 @@ export function createSidebarSection(resolved: ResolvedSidebar, baseName: string
   const id = `${CUSTOM_SECTION_PREFIX}${crypto.randomUUID()}`;
   const container = item ? containerOf(resolved, item) : undefined;
   const after =
-    item && container !== undefined ? (container === null ? item : SECTION_DROP_PREFIX + container) : undefined;
+    item && container !== undefined ? (container === null ? item : SECTION_KEY_PREFIX + container) : undefined;
   const next = addSidebarSection(resolved, id, name, after);
   return { id, resolved: item ? moveSidebarItem(next, item, id) : next };
 }
@@ -130,9 +130,6 @@ type ItemProps = {
   targets: MoveTarget[];
   isShown: (item: string) => boolean;
   isActive: boolean;
-  open: boolean;
-  pathname: string | null;
-  onOpenChange: (open: boolean) => void;
   onNavigate: (next: string) => void;
   onChange: (next: ResolvedSidebar) => void;
   onNewSection: (item: string) => void;
@@ -226,9 +223,6 @@ function SortableNavItem({
   targets,
   isShown,
   isActive,
-  open,
-  pathname,
-  onOpenChange,
   onNavigate,
   onChange,
   onNewSection,
@@ -264,22 +258,6 @@ function SortableNavItem({
     <ItemActionsTrigger align="start" modal={false} side="right" tooltip={false} trigger={<SidebarMenuAction />} />
   );
 
-  if (item.items && item.items.length > 0) {
-    return (
-      <NavMainParent
-        action={action}
-        actionsLabel={label}
-        item={item}
-        itemProps={itemProps}
-        menu={menu}
-        open={open}
-        pathname={pathname}
-        onNavigate={onNavigate}
-        onOpenChange={onOpenChange}
-      />
-    );
-  }
-
   return (
     <ItemActions href={item.href} label={label} menu={menu}>
       <SidebarMenuItem {...itemProps}>
@@ -298,7 +276,9 @@ function SortableNavItem({
           >
             <NavLinkPendingIcon icon={item.icon} />
 
-            <span className="min-w-0 truncate">{item.title}</span>
+            <span className="min-w-0 truncate" data-sidebar-item-label="">
+              {item.title}
+            </span>
 
             <NavBadge count={item.badge ?? 0} />
 
@@ -375,8 +355,8 @@ function NavSection({
   onDelete,
 }: SectionProps) {
   const t = useTranslations();
-  const droppable = useDroppable({ id: SECTION_DROP_PREFIX + id });
-  const key = SECTION_DROP_PREFIX + id;
+  const droppable = useDroppable({ id: SECTION_KEY_PREFIX + id });
+  const key = SECTION_KEY_PREFIX + id;
   const position = entryPosition(resolved, key, isShown);
 
   return (
@@ -459,25 +439,7 @@ function NavSection({
   );
 }
 
-type Run =
-  | { kind: "items"; key: string; items: string[] }
-  | { kind: "section"; entry: SidebarEntry & { kind: "section" } };
-
-function runsOf(entries: SidebarEntry[]): Run[] {
-  const runs: Run[] = [];
-  for (const entry of entries) {
-    if (entry.kind === "section") {
-      runs.push({ kind: "section", entry });
-      continue;
-    }
-    const last = runs.at(-1);
-    if (last?.kind === "items") last.items.push(entry.id);
-    else runs.push({ kind: "items", key: `items:${entry.id}`, items: [entry.id] });
-  }
-  return runs;
-}
-
-export const NavSections = observer(({ groups, customizable, selectedKey, pathname, onNavigate }: Props) => {
+export const NavSections = observer(({ groups, customizable, selectedKey, onNavigate }: Props) => {
   const t = useTranslations();
   const { sidebarLayoutStore } = useRootStore();
   const stored = useResolvedSidebar(groups);
@@ -492,22 +454,11 @@ export const NavSections = observer(({ groups, customizable, selectedKey, pathna
   );
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }));
 
-  const activeParentKey =
-    [...items.values()].find((item) =>
-      (item.items ?? []).some(
-        (sub) => pathname !== null && (pathname === sub.href || pathname.startsWith(sub.href + "/")),
-      ),
-    )?.key ?? null;
-  const [openKey, setOpenKey] = useState<string | null>(activeParentKey);
-  useEffect(() => {
-    if (activeParentKey) setOpenKey(activeParentKey);
-  }, [activeParentKey]);
-
   const isItemShown = (item: string) => items.has(item) && !resolved.hidden.has(item);
   const visibleItemsOf = (ids: string[]) => ids.filter(isItemShown);
   const isEntryShown = (key: string) => {
-    if (!key.startsWith(SECTION_DROP_PREFIX)) return isItemShown(key);
-    const section = sectionsOf(resolved).find((candidate) => SECTION_DROP_PREFIX + candidate.id === key);
+    if (!key.startsWith(SECTION_KEY_PREFIX)) return isItemShown(key);
+    const section = sectionsOf(resolved).find((candidate) => SECTION_KEY_PREFIX + candidate.id === key);
     return Boolean(section && visibleItemsOf(section.items).length > 0);
   };
   const targets = moveTargets(groups, resolved, t("SidebarCustomize.topLevel"));
@@ -526,17 +477,8 @@ export const NavSections = observer(({ groups, customizable, selectedKey, pathna
   }
 
   function targetOf(current: ResolvedSidebar, overId: string): { container: SidebarContainer; index?: number } | null {
-    if (overId.startsWith(SECTION_DROP_PREFIX)) return { container: overId.slice(SECTION_DROP_PREFIX.length) };
-    const container = containerOf(current, overId);
-    if (container === undefined) return null;
-    if (container === null)
-      return { container, index: current.entries.findIndex((entry) => entry.kind === "item" && entry.id === overId) };
-    return {
-      container,
-      index: sectionsOf(current)
-        .find((section) => section.id === container)
-        ?.items.indexOf(overId),
-    };
+    if (overId.startsWith(SECTION_KEY_PREFIX)) return { container: overId.slice(SECTION_KEY_PREFIX.length) };
+    return itemDropTarget(current, overId);
   }
 
   function handleDragStart(_event: DragStartEvent) {
@@ -575,14 +517,11 @@ export const NavSections = observer(({ groups, customizable, selectedKey, pathna
         isActive={selectedKey === key}
         isShown={isItemShown}
         item={item}
-        open={openKey === key}
-        pathname={pathname}
         resolved={resolved}
         targets={targets}
         onChange={save}
         onNavigate={onNavigate}
         onNewSection={newSection}
-        onOpenChange={(next) => setOpenKey(next ? key : null)}
       />
     );
   }
@@ -612,7 +551,7 @@ export const NavSections = observer(({ groups, customizable, selectedKey, pathna
               </SidebarGroup>
             );
           }
-          const section = run.entry;
+          const section = run.section;
           const keys = visibleItemsOf(section.items);
           if (keys.length === 0 && editingSection !== section.id) return null;
           const label = sectionLabel(groups, section);

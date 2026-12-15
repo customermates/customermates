@@ -14,6 +14,7 @@ import type { XlsxFileProblem, XlsxWorkbook } from "@/features/data-transfer/imp
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import {
   autoMapXlsxColumns,
@@ -78,7 +79,7 @@ export class XlsxImportWizardStore {
   total = 0;
   running = false;
   summary: XlsxImportSummary | null = null;
-  failure: string | null = null;
+  failure: "lookup" | null = null;
   private generation = 0;
 
   constructor(
@@ -220,10 +221,10 @@ export class XlsxImportWizardStore {
       this.fileName = name;
       this.loading = true;
     });
-    const result = await readSpreadsheetWorkbook(name, await buffer).catch(() => ({
-      ok: false as const,
-      problem: "unreadable" as const,
-    }));
+    const result = await readSpreadsheetWorkbook(name, await buffer).catch((error: unknown) => {
+      captureApplicationError(error);
+      return { ok: false as const, problem: "unreadable" as const };
+    });
     if (generation !== this.generation) return;
     runInAction(() => {
       this.loading = false;
@@ -336,7 +337,7 @@ export class XlsxImportWizardStore {
       }
       return members;
     } catch (error) {
-      notifyIfWorkspaceChanged(error);
+      if (!notifyIfWorkspaceChanged(error)) captureApplicationError(error);
       return null;
     }
   }

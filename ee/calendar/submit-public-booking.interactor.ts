@@ -33,10 +33,8 @@ import {
 import { orderHostsForBooking } from "./booking-assignment";
 import { bookingInvitation, bookingManageUrl } from "./booking-invitation";
 import { publicQuestions } from "./public-booking-questions";
+import { DAY_MS, HOUR_MS, MINUTE_MS } from "@/core/utils/date";
 
-const MINUTE_MS = 60_000;
-const HOUR_MS = 60 * MINUTE_MS;
-const DAY_MS = 24 * HOUR_MS;
 const OPEN_BOOKINGS_RETRY_SECONDS = 3600;
 const VISITOR_RETRY_SECONDS = 600;
 const LINK_RETRY_SECONDS = 3600;

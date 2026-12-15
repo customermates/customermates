@@ -5,14 +5,14 @@ import { ConnectAgentCard } from "./connect-agent-card";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { agentStartUrl } from "@/core/agent-start/agent-start-guide";
 import { getListMyWorkspacesInteractor } from "@/core/di";
-import { NOINDEX_METADATA } from "@/core/seo/noindex-metadata";
+import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import { env } from "@/env";
 import { buildLocalePath } from "@/i18n/locale-registry";
 import { MCP_ENDPOINT_PATH } from "@/features/auth/mcp-resource";
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 
-export const metadata = NOINDEX_METADATA;
+export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 type Props = {
   params: Promise<{ locale: string }>;

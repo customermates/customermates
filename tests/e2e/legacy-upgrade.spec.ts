@@ -3,7 +3,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { copyGenericWorkspace } from "../helpers/copy-generic-workspace";
 import { applyConfigurableRecordsMigration, createLegacyMigrationDatabase } from "../helpers/legacy-migration-database";
 import { legacyRecordFixture } from "../helpers/legacy-record-fixture";
-import { appPath, appUrlPattern, workspaceSlugOf } from "./app-paths";
+import { appPath, appUrlPattern, publicPath, workspaceSlugOf } from "./app-paths";
 import { test as base, expect, collectPageErrors } from "./fixtures";
 import { removeBrowserWorkspace } from "./workspace";
 import { openRecordDetails, recordRows } from "./record-rows";
@@ -86,7 +86,7 @@ test("opens upgraded records with persisted values, totals and links", async ({
     animations: "disabled",
   });
   const personType = presetId(companyId, "contact");
-  const contacts = await page.goto("/en/contacts");
+  const contacts = await page.goto(publicPath("/contacts"));
   expect(contacts?.status()).toBe(200);
   await expect(page).toHaveURL(appUrlPattern(slug, `/records/${personType}$`));
   await expect(page.locator("header")).toContainText("Contacts");

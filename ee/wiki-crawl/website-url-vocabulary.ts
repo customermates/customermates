@@ -1,6 +1,8 @@
 import type { LocaleCode } from "@/i18n/locale-registry";
 import type { WikiCrawlCategory } from "./website-discovery";
 
+import { regexLiteral } from "./wiki-source-text";
+
 type Vocabulary = Record<LocaleCode, readonly string[]> & { any?: readonly string[] };
 
 const CATEGORY_WORDS: Record<Exclude<WikiCrawlCategory, "other" | "blog">, Vocabulary> = {
@@ -211,7 +213,6 @@ const HELP_SUBDOMAINS: Vocabulary = {
 };
 
 const alternation = (vocabulary: Vocabulary) => Object.values(vocabulary).flat().join("|");
-const escaped = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
 const categoryVocabulary: Record<Exclude<WikiCrawlCategory, "other">, Vocabulary> = {
   ...CATEGORY_WORDS,
@@ -228,7 +229,7 @@ const BLOG_SECTION = new RegExp(`^/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:${alternation(
 const SKIPPED_PATH = new RegExp(`(?:^|/)(?:${alternation(SKIPPED_PATH_WORDS)})(?:/|$)`, "u");
 const SKIPPED_EXTENSION = new RegExp(`\\.(?:${SKIPPED_EXTENSIONS.join("|")})$`, "iu");
 const EXTERNAL_HELP_HOST = new RegExp(
-  `(?:^|\\.)(?:${HOSTED_HELP_DOMAINS.map(escaped).join("|")})$|^(?:${alternation(HELP_SUBDOMAINS)})\\.`,
+  `(?:^|\\.)(?:${HOSTED_HELP_DOMAINS.map(regexLiteral).join("|")})$|^(?:${alternation(HELP_SUBDOMAINS)})\\.`,
   "u",
 );
 

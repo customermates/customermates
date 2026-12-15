@@ -7,7 +7,7 @@ import {
   MARKER_IN_INPUT_MESSAGE,
   UNTRUSTED_RECORD_TEXT_CLOSE,
   UNTRUSTED_RECORD_TEXT_OPEN,
-} from "../../features/mcp-tools/untrusted-markers";
+} from "../../core/validation/untrusted-markers";
 import { readModel } from "./api";
 import { mintApiKey } from "./api-key";
 import { expect, test } from "./fixtures";

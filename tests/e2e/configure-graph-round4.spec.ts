@@ -125,8 +125,11 @@ test("creates a sub-list from the parent's Add menu and groups it with the paren
   const headerBox = await header.boundingBox();
   const dealHeaderBox = await deal.getByRole("button", { name: "Deals", exact: true }).boundingBox();
   expect(headerBox?.height).toBeCloseTo(dealHeaderBox?.height ?? 0, 0);
-  const nameBox = await header.locator(".font-semibold").boundingBox();
-  const fieldNameBox = await node.locator("[data-configure-graph-field] .font-medium").first().boundingBox();
+  const nameBox = await header.locator("[data-configure-node-name]").boundingBox();
+  const fieldNameBox = await node
+    .locator("[data-configure-graph-field] [data-configure-node-row-name]")
+    .first()
+    .boundingBox();
   expect(fieldNameBox?.x).toBeCloseTo(nameBox?.x ?? 0, 0);
   await expect(page.locator("[data-configure-relationship]").first().locator("..")).toHaveCSS("z-index", "auto");
   await explanation.getByRole("link", { name: "Deals", exact: true }).click();

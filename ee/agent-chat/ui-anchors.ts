@@ -1,7 +1,7 @@
 import { Resource } from "@/generated/prisma";
 
 import { SETTINGS_SECTIONS, type SettingsSection } from "@/app/components/navigation/settings-sections";
-import { type SettingsSlug, settingsHref, WEBHOOK_DELIVERIES_HREF } from "@/app/components/navigation/settings-routes";
+import { type SettingsSlug, settingsHref, WEBHOOK_DELIVERIES_HREF } from "@/core/navigation/settings-routes";
 
 export type AnchorPage = {
   scope: string;
@@ -11,8 +11,7 @@ export type AnchorPage = {
 };
 
 export type FormAnchorPage = AnchorPage & {
-  discard: "reset" | "cancel" | "unsavedChangesBar";
-  resetOpener?: string;
+  discard: "cancel" | "unsavedChangesBar";
 };
 
 export type AnchorControl = {
@@ -549,10 +548,6 @@ export const SCOPES_WITHOUT_FILTER = new Set(["settings-roles"]);
 export const TOOLBAR_SCOPES_WITH_ADD = TOOLBAR_PAGES_WITH_ADD.map((page) => page.scope);
 export const TOOLBAR_SCOPES_WITHOUT_ADD = TOOLBAR_PAGES_WITHOUT_ADD.map((page) => page.scope);
 export const FORM_SCOPES = FORM_PAGES.map((page) => page.scope);
-
-export function formDiscardSuffix(page: FormAnchorPage) {
-  return page.discard === "reset" ? "-reset" : "-cancel";
-}
 
 export const NAV_KEYS = [
   ...PRIMARY_NAV_PAGES.map((page) => page.key),

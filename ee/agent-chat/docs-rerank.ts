@@ -16,7 +16,6 @@ import { agentContextFromProviderText } from "./agent-context";
 import { classifyMetered, hostedDocsRerankModel } from "./classifier/metered";
 
 export const DOCS_RERANK_USER_MESSAGE_CHARS = 1_000;
-const DOCS_RERANK_OPTION_CHARS = 800;
 const DOCS_RERANK_NAVIGATION_CHARS = 160;
 export const DOCS_RERANK_NONE = "none";
 
@@ -42,7 +41,7 @@ const RANK_INSTRUCTIONS: Record<RetrievalCorpus, string> = {
 function docsRankExcerpt(
   markdown: string,
   query: string,
-  maxChars = DOCS_RERANK_OPTION_CHARS,
+  maxChars: number,
   ownHeading?: string,
   context: DocsRankEvidenceContext = {},
 ): string {

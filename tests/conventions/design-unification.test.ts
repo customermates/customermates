@@ -7,6 +7,7 @@ import {
   type SourceFile,
   attributesOf,
   finding,
+  formatFindings,
   outsideAllowlist,
   patternFindings,
   staleAllowlistEntries,
@@ -20,6 +21,10 @@ type Allowlist = Readonly<Record<string, string>>;
 function enforce(findings: Finding[], allowlist: Allowlist) {
   expect(outsideAllowlist(findings, allowlist)).toEqual([]);
   expect(staleAllowlistEntries(findings, allowlist)).toEqual([]);
+}
+
+function expectNoFindings(findings: Finding[]) {
+  expect(formatFindings(findings)).toEqual([]);
 }
 
 function sourceFromText(file: string, text: string): SourceFile {
@@ -82,11 +87,9 @@ function accentedListIconFindings(sources: SourceFile[]) {
   return findings;
 }
 
-const LIST_ICON_ALLOWLIST: Allowlist = {};
-
 describe("rule 28: list icons in the plain sidebar style", () => {
   it("never puts a list icon on a primary-colored tile or tints it with the primary color", () => {
-    enforce(accentedListIconFindings(PRODUCT_SOURCES), LIST_ICON_ALLOWLIST);
+    expectNoFindings(accentedListIconFindings(PRODUCT_SOURCES));
   });
 
   it("recognizes a tinted list icon tile", () => {
@@ -115,11 +118,9 @@ function animatedBlurFindings(sources: SourceFile[]) {
   return findings;
 }
 
-const ANIMATED_BLUR_ALLOWLIST: Allowlist = {};
-
 describe("rule 12: overlays never animate a blur", () => {
   it("never combines a blur or backdrop blur with an animation or transition on one element", () => {
-    enforce(animatedBlurFindings(PRODUCT_SOURCES), ANIMATED_BLUR_ALLOWLIST);
+    expectNoFindings(animatedBlurFindings(PRODUCT_SOURCES));
   });
 
   it("recognizes an animated blur and ignores a static one", () => {
@@ -133,11 +134,9 @@ describe("rule 12: overlays never animate a blur", () => {
 
 const LOCAL_FILTER_UI = /\bRecordWidget(?:Field|Related)Filters\b|["'`]RecordWidgets\.(?:add|remove)Filter["'`]/;
 
-const LOCAL_FILTER_UI_ALLOWLIST: Allowlist = {};
-
 describe("rule 32: one filter design everywhere", () => {
   it("builds view, widget, routine and activity filters only with the shared Filters palette", () => {
-    enforce(patternFindings(PRODUCT_SOURCES, LOCAL_FILTER_UI), LOCAL_FILTER_UI_ALLOWLIST);
+    expectNoFindings(patternFindings(PRODUCT_SOURCES, LOCAL_FILTER_UI));
   });
 });
 
@@ -159,11 +158,9 @@ function handBuiltFocusLinkFindings(sources: SourceFile[]) {
   return findings;
 }
 
-const FOCUS_LINK_ALLOWLIST: Allowlist = {};
-
 describe("rule 36: one open-and-highlight mechanism", () => {
   it("builds and reads ?focus= links only through focus-target.ts", () => {
-    enforce(handBuiltFocusLinkFindings(PRODUCT_SOURCES), FOCUS_LINK_ALLOWLIST);
+    expectNoFindings(handBuiltFocusLinkFindings(PRODUCT_SOURCES));
   });
 
   it("recognizes a hand-built focus link in a string and a template", () => {
@@ -203,8 +200,6 @@ function rowMenuItemLabels(source: SourceFile) {
   });
   return labels;
 }
-
-const ROW_MENU_ALLOWLIST: Allowlist = {};
 
 const TABLE_TAG = "DataViewContent";
 
@@ -246,18 +241,13 @@ const TABLE_ROW_MENU_EXEMPTIONS: Allowlist = {
     "internal back-office surface with its own guarded flows, not customer UI",
 };
 
-const TABLE_ROW_MENU_ALLOWLIST: Allowlist = {};
-
 describe("I2 round 3 and rule 59: row click opens, every table has the row menu with Open details and Delete", () => {
   it("builds every table row and card menu with the shared row actions", () => {
-    enforce(ownRowMenuFindings(PRODUCT_SOURCES), ROW_MENU_ALLOWLIST);
+    expectNoFindings(ownRowMenuFindings(PRODUCT_SOURCES));
   });
 
   it("gives every table the shared row menu (rule 59)", () => {
-    const findings = tablesWithoutRowMenuFindings(PRODUCT_SOURCES);
-    expect(staleAllowlistEntries(findings, TABLE_ROW_MENU_EXEMPTIONS)).toEqual([]);
-    const current = findings.filter(({ file }) => !(file in TABLE_ROW_MENU_EXEMPTIONS));
-    enforce(current, TABLE_ROW_MENU_ALLOWLIST);
+    enforce(tablesWithoutRowMenuFindings(PRODUCT_SOURCES), TABLE_ROW_MENU_EXEMPTIONS);
   });
 
   it("offers only Open details and Delete in the shared row menu", () => {
@@ -403,11 +393,9 @@ function inlineHintFindings(sources: SourceFile[]) {
   return findings;
 }
 
-const INLINE_HINT_ALLOWLIST: Allowlist = {};
-
 describe("rule 64: values are the edit target, without reserved hint slots", () => {
   it("keeps pencil and lock hints and reserved hint slots out of rows, cards and value renderers", () => {
-    enforce(inlineHintFindings(PRODUCT_SOURCES), INLINE_HINT_ALLOWLIST);
+    expectNoFindings(inlineHintFindings(PRODUCT_SOURCES));
   });
 
   it("recognizes a pencil hint and a reserved hint slot", () => {

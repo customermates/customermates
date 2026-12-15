@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toggleVariants } from "@/components/ui/toggle";
 import { cn } from "@/core/utils/cn";
+import { SETUP_CUSTOM_TEXT_MAX } from "@/features/workspace-setup/setup-answers.schema";
 
 export const SETUP_CHIP_CLASS =
   "px-3 data-[state=on]:border-primary/25 data-[state=on]:bg-primary/10 data-[state=on]:text-primary-soft-foreground data-[state=on]:hover:bg-primary/15 data-[state=on]:hover:text-primary-soft-foreground";
@@ -104,7 +105,7 @@ type CustomEntryProps = {
   onAdd: (value: string) => void;
 };
 
-export function SetupCustomEntry({ disabled, maxLength = 80, onAdd }: CustomEntryProps) {
+export function SetupCustomEntry({ disabled, maxLength = SETUP_CUSTOM_TEXT_MAX, onAdd }: CustomEntryProps) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");

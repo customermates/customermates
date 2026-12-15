@@ -56,9 +56,3 @@ test("public discovery matches the authenticated MCP definitions without grantin
     await client.close();
   }
 });
-
-test("the footer no longer links the Open Source Alternatives listing", async ({ page }) => {
-  await page.goto("/en/contact");
-  await expect(page.locator("footer")).toBeVisible();
-  await expect(page.locator('a[href^="https://www.opensourcealternatives.to"]')).toHaveCount(0);
-});

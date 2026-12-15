@@ -1,6 +1,6 @@
 import { readAgentToolResultContext, type AgentActivityContext } from "./agent-activity-context";
 import type { AgentActivityDescriptor, AgentActivityResource } from "./agent-activity";
-import type { AgentMessagePart } from "./agent-chat.schema";
+import { hasSuccessfulAgentMutation, type AgentMessagePart } from "./agent-chat.schema";
 
 import { z } from "zod";
 import { AgentVisibleTextStreamSanitizer } from "./agent-output-safety";
@@ -73,9 +73,7 @@ export class AgentTurnTranscript {
   }
 
   get hasSuccessfulMutation() {
-    return this.parts.some(
-      (part) => part.type === "activity" && part.status === "done" && part.activity.risk !== "read",
-    );
+    return hasSuccessfulAgentMutation(this.parts);
   }
 
   appendText(text: string) {

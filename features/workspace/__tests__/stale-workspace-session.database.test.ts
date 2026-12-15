@@ -117,7 +117,7 @@ describeDatabase("browser tabs of a workspace that was left on another device", 
       await runWithTenant(owner, () => initializeStarterRecordModel());
     }
 
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const secret = (await auth.$context).secret;
     for (const session of Object.values(sessions)) {
       const token = randomUUID().replaceAll("-", "");
@@ -299,7 +299,7 @@ describeDatabase("a browser tab whose only workspace ended", { timeout: 120_000 
     const owner = createMockUser({ id: members.admin, companyId, roleId: roles.admin });
     await runWithTenant(owner, () => initializeStarterRecordModel());
 
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const secret = (await auth.$context).secret;
     for (const session of Object.values(sessions)) {
       const token = randomUUID().replaceAll("-", "");

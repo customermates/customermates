@@ -4,7 +4,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { IntlLink } from "@/i18n/navigation";
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { FREE_PLAN_ID } from "@/core/commercial/plan-catalog";
 import { nextStoragePlan } from "@/core/commercial/plan-fit";
 import { CustomErrorCode } from "@/core/validation/validation.types";

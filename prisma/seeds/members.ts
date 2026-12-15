@@ -3,9 +3,9 @@ import type { Prisma, Status } from "@/generated/prisma";
 import { SYNTHETIC_COMPANY_USERS } from "@/core/config/synthetic-seed-user";
 
 import type { SeedContext } from "./context";
-import type { SeedMembershipKey } from "./helpers";
 
 import { SYNTHETIC_AVATAR_URLS } from "./avatars";
+import { reconcileDomainUserId } from "./helpers";
 import { TEAM_MEMBER_IDS, TEAM_MEMBER_JOINED_DAYS_AGO, TEAM_MEMBER_ROLES } from "./team";
 import { storyMoment } from "./timeline";
 
@@ -66,27 +66,6 @@ export const SYNTHETIC_COMPANY_MEMBER_DEFINITIONS = [
   member("lauraFischer", "Laura", "Fischer", "laura.fischer@customermates.com", SYNTHETIC_AVATAR_URLS.lauraFischer),
 ] satisfies readonly SyntheticCompanyMemberDefinition[];
 
-async function reconcileMemberId(
-  context: SeedContext,
-  id: string,
-  { companyId, email }: SeedMembershipKey,
-): Promise<void> {
-  const [existingById, existingByEmail] = await Promise.all([
-    context.prisma.user.findUnique({ where: { id }, select: { id: true } }),
-    context.prisma.user.findUnique({ where: { companyId_email: { companyId, email } }, select: { id: true } }),
-  ]);
-
-  if (!existingByEmail || existingByEmail.id === id) return;
-
-  if (existingById) await context.prisma.user.delete({ where: { id: existingByEmail.id } });
-  else {
-    await context.prisma.user.update({
-      where: { id: existingByEmail.id },
-      data: { id },
-    });
-  }
-}
-
 export async function seedCompanyMembers(context: SeedContext): Promise<void> {
   const keys = Object.keys(TEAM_MEMBER_IDS) as Array<keyof typeof TEAM_MEMBER_IDS>;
   for (const [index, { avatarPath, ...definition }] of SYNTHETIC_COMPANY_MEMBER_DEFINITIONS.entries()) {
@@ -101,7 +80,7 @@ export async function seedCompanyMembers(context: SeedContext): Promise<void> {
       ...timeline,
     } satisfies Prisma.UserUncheckedCreateInput;
 
-    await reconcileMemberId(context, user.id, user);
+    await reconcileDomainUserId(context, user.id, user);
     await context.prisma.user.upsert({
       where: { id: user.id },
       update: user,

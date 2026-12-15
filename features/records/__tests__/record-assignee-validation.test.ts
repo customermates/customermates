@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import type { RecordTypeGrant } from "@/generated/prisma";
-import type { RecordActor, RecordActorRepo, RecordRepo, StoredRecord } from "../record.repo";
+import type { RecordActor, RecordRepo, StoredRecord } from "../record.repo";
+import type { RecordActorRepo } from "../record-actor.repo";
 import type { RecordModel } from "../record-model.schema";
 import type { RecordMutation } from "../record-query.schema";
 import type { RecordCalculationService } from "../record-calculation.service";

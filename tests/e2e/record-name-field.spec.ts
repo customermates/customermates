@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Locator, Page } from "@playwright/test";
 import type { Client } from "pg";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk, readModel } from "./api";
 import { configureDrawer, configureSaveBar, deleteFromDrawer, openConfigure, openConfigureRow, saveGeneral } from "./configure";
 import { openRecordDetails, recordItem } from "./record-rows";
@@ -166,7 +166,7 @@ test("changes the display-name mapping and link color in General and carries the
 });
 
 test("allows hiding and keyboard reordering the name column and persists both through reload", async ({ page, database, companyId, isMobile }) => {
-  test.skip(isMobile, "Column visibility and ordering are verified on the desktop table");
+  desktopOnly("Column visibility and ordering are verified on the desktop table");
   test.setTimeout(180000);
   const { typeId, nameId } = await fixture(page, database, companyId);
   await page.goto(pagePath(page, `/records/${typeId}`));
@@ -206,7 +206,7 @@ test("allows hiding and keyboard reordering the name column and persists both th
 });
 
 test("shows the record name first and as the card and phone heading in saved layouts that omit it", async ({ page, database, companyId, workspace, isMobile }) => {
-  test.skip(isMobile, "Touch renames from the record title; the phone layout is checked by resizing");
+  desktopOnly("Touch renames from the record title; the phone layout is checked by resizing");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
   const { typeId, recordId, nameId, aliasId, stageId } = await fixture(page, database, companyId);

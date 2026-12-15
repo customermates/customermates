@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
@@ -97,11 +98,7 @@ export const SetupBuildView = observer(function SetupBuildView() {
                           runUserAction(() => store.retryPhase(phase.key));
                         }}
                       >
-                        {store.pending === "retry" && retrying === phase.key ? (
-                          <Loader2 className="animate-spin motion-reduce:animate-none" />
-                        ) : (
-                          <RotateCcw />
-                        )}
+                        {store.pending === "retry" && retrying === phase.key ? <ButtonSpinner /> : <RotateCcw />}
 
                         {t("WorkspaceSetup.build.retry")}
                       </Button>
@@ -140,7 +137,7 @@ export const SetupBuildFooter = observer(function SetupBuildFooter() {
         type="button"
         onClick={() => runUserAction(wizard.completeSetupStep)}
       >
-        {wizard.isSubmitting ? <Loader2 className="animate-spin motion-reduce:animate-none" /> : null}
+        {wizard.isSubmitting ? <ButtonSpinner /> : null}
 
         {t("OnboardingWizard.continue")}
 

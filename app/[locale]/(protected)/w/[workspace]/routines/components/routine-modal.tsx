@@ -1,7 +1,8 @@
 "use client";
 
 import type { AutomationCanvasActions } from "@/components/automations/canvas/automation-canvas-types";
-import type { AppModalActionProps, AppModalActions } from "@/components/modal";
+import type { AppModalActions } from "@/components/modal/app-modal";
+import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 
 import { Copy, Play, RefreshCw, Trash2 } from "lucide-react";
 import { observer } from "mobx-react-lite";
@@ -41,7 +42,7 @@ export const RoutineModal = observer(() => {
   const runScrollRef = useRef<HTMLDivElement>(null);
   const [isRefreshPending, startRefreshTransition] = useTransition();
   const isExistingRoutine = Boolean(form.id);
-  const openRun = routineModalStore.openRun_;
+  const openRun = routineModalStore.openedRun;
   const eventTriggered = form.triggerKind === RoutineTriggerKind.event;
   const testTooltip = eventTriggered
     ? t("RoutineDetail.testTriggerEventUnavailable")

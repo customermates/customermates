@@ -4,6 +4,7 @@ import { reaction, toJS } from "mobx";
 
 import { GET_PARAM_KEYS, decodeGetParams, encodeGetParams } from "@/core/utils/get-params";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
+import { DEFAULT_DATA_VIEW_PAGE_SIZE } from "@/core/data-view/data-view-state.schema";
 import { SHARED_VIEW_PARAM, decodeSharedView } from "@/core/data-view/shared-view-link";
 
 const OWNED_KEYS = new Set<string>(GET_PARAM_KEYS);
@@ -125,7 +126,7 @@ export function connectDataViewUrlSync<E extends HasId>(
       groupingKey: store.groupingKey,
       isRefreshing: store.isRefreshing,
       page: store.pagination?.page ?? 1,
-      pageSize: store.pagination?.pageSize ?? 25,
+      pageSize: store.pagination?.pageSize ?? DEFAULT_DATA_VIEW_PAGE_SIZE,
       searchTerm: store.searchTerm,
       sortDescriptor: toJS(store.sortDescriptor),
       viewMode: store.viewMode,

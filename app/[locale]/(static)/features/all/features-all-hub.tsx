@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { HubPagination } from "@/components/marketing/hub-pagination";
 import { HubGrid, type HubGridItem } from "@/components/marketing/hub-grid";
 import { CTASection } from "@/components/marketing/cta-section";
@@ -68,7 +68,7 @@ export async function renderFeaturesAllHub(rawLocale: string, pageNumber: number
     .sort((a, b) => collator.compare(a.name, b.name));
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd
         schema={breadcrumbListSchema([
           { name: t("StructuredData.breadcrumb.home"), path: `/${locale}` },

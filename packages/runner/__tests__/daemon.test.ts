@@ -223,8 +223,8 @@ describe("the runner loop", () => {
 
     await runDaemon(OPTIONS, deps, controller.signal);
 
-    // One wait per empty answer (the two scripted ones and the one that ends the test), none after the two jobs.
-    expect(sleeps.filter((ms) => ms === OPTIONS.idleMs)).toHaveLength(3);
+    const emptyAnswers = 3;
+    expect(sleeps.filter((ms) => ms === OPTIONS.idleMs)).toHaveLength(emptyAnswers);
     expect(claim).toHaveBeenCalledTimes(5);
   });
 

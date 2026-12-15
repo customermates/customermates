@@ -2,7 +2,7 @@ import type { Action, Resource } from "@/generated/prisma";
 
 import { UserAccessor } from "./user-accessor";
 
-import { isImplicitRead } from "@/features/role/resource-access";
+import { isImplicitRead } from "@/core/base/resource-access";
 
 export type PermissionRole = {
   isSystemRole: boolean;

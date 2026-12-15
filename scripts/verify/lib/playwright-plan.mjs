@@ -1,0 +1,41 @@
+import { parseTarget } from "./e2e-results.mjs";
+
+export const FULL_TARGETS = ["cloud-chromium", "cloud-firefox", "self-hosted-chromium", "cloud-webkit", "cloud-mobile"];
+export const FAST_TARGETS = ["cloud-chromium", "self-hosted-chromium"];
+export const LOCAL_SHARD_CAP = 2;
+
+/**
+ * The Playwright targets a verify tier sends to the test VM. The full tier offloads every target by default, so
+ * several worktrees verifying at once never load the primary machine with browsers; `--no-offload` keeps them local
+ * and `--offload a,b` names them. The fast tier stays local unless `--offload` is given (`--offload` alone means
+ * self-hosted Chromium).
+ */
+export function offloadedTargets({ full, offload, targets }) {
+  if (offload === "false") return [];
+  if (offload === "") return full ? [...targets] : [];
+  if (offload === "true") return targets.filter((target) => target === "self-hosted-chromium");
+  return offload.split(",").filter((target) => targets.includes(target));
+}
+
+/** One group per build mode, so a single offload never builds the self-hosted and the Cloud app at once. */
+export function offloadGroups(targets) {
+  const groups = new Map();
+  for (const target of targets) {
+    const { mode } = parseTarget(target);
+    groups.set(mode, [...(groups.get(mode) ?? []), target]);
+  }
+  return [...groups.values()];
+}
+
+/** Shards per target on this machine: at most LOCAL_SHARD_CAP, whatever was asked for or the core count allows. */
+export function localShardCount(requested) {
+  return Math.max(1, Math.min(LOCAL_SHARD_CAP, requested));
+}
+
+/**
+ * Shards per target for one e2e.mjs run. The cap protects a developer's machine only: CI splits the suite across
+ * runners with --shards N --shard-index i, and the test VM sizes its own run, so both keep the requested count.
+ */
+export function shardsPerTarget({ requested, remote, ci }) {
+  return remote || ci ? Math.max(1, requested) : localShardCount(requested);
+}

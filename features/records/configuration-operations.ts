@@ -5,7 +5,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import type { ConfigurationChange } from "./configuration.schema";
 import type { ConfigurationReferences } from "./configuration-references";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess } from "./record-access";
 import type { RecordField, RecordModel } from "./record-model.schema";
 
 import { roleExceedsCaller } from "@/features/role/role-ceiling";
@@ -19,7 +19,7 @@ export type ConfigurationGrants = Array<{
 
 type ConfigurationContext = {
   companyId: () => string;
-  policy: Awaited<ReturnType<RecordAccessPolicy["load"]>>;
+  policy: RecordAccess;
   references: ConfigurationReferences;
   previousGrants: RecordTypeGrant[];
   validRoles: (roleIds: string[]) => Promise<boolean>;

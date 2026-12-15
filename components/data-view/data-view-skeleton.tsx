@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+
 import {
   DATA_KANBAN_CARDS_CLASS_NAME,
   DATA_KANBAN_COLUMN_CLASS_NAME,
@@ -249,4 +251,3 @@ export function DataViewSkeleton({ animated = true, className, spec, ...props }:
     </div>
   );
 }
-import type { ComponentProps } from "react";

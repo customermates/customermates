@@ -73,7 +73,7 @@ describeDatabase("credentials and invitations at the edges of a login's membersh
   }
 
   async function refresh(refreshToken: string) {
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const response = await auth.handler(
       new Request("http://localhost:4000/api/auth/mcp/token", {
         method: "POST",
@@ -183,7 +183,7 @@ describeDatabase("credentials and invitations at the edges of a login's membersh
       'INSERT INTO "AuthSession" ("id","token","userId","expiresAt","activeCompanyId","updatedAt") VALUES ($1,$2,$3,$4,$5,CURRENT_TIMESTAMP)',
       [randomUUID(), token, authUserId, new Date(Date.now() + 60 * 60 * 1000), companies.left],
     );
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     cookie = (await serializeSignedCookie("app.session_token", token, (await auth.$context).secret)).split(";")[0];
   });
 

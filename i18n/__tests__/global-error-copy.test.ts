@@ -6,12 +6,7 @@ import { describe, expect, it } from "vitest";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 import { REPO_ROOT } from "@/tests/conventions/walk";
 
-import {
-  GLOBAL_ERROR_COPY,
-  assertGlobalErrorCopyCoverage,
-  defaultGlobalErrorFallback,
-  resolveGlobalErrorLocale,
-} from "../global-error-copy";
+import { GLOBAL_ERROR_COPY, defaultGlobalErrorFallback, resolveGlobalErrorLocale } from "../global-error-copy";
 
 type ErrorCardCatalog = {
   ErrorCard: Record<string, string>;
@@ -28,8 +23,6 @@ function errorCardCopy(locale: string): Record<string, string> {
 
 describe("global error fallback", () => {
   it("stays aligned with the catalog copy for every application locale", () => {
-    expect(assertGlobalErrorCopyCoverage()).toBe(true);
-
     for (const locale of APP_LOCALES) {
       const errorCard = errorCardCopy(locale);
 

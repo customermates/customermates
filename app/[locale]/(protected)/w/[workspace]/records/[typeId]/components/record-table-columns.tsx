@@ -38,10 +38,6 @@ function recordOpener(record: RecordRow, open: (trigger: HTMLElement) => void): 
   return { href: `/records/${record.ref.typeId}/${record.ref.recordId}`, onOpen: open };
 }
 
-function recordAvatarFieldId(store: RecordsStore) {
-  return store.recordPictureFieldId;
-}
-
 export function useRecordTableColumns(
   store: RecordsStore,
   openRelated: (ref: RecordRef) => void,
@@ -57,7 +53,7 @@ export function useRecordTableColumns(
 ) {
   const t = useTranslations();
   const root = useRootStore();
-  const avatarFieldId = recordAvatarFieldId(store);
+  const avatarFieldId = store.recordPictureFieldId;
   const columnHeaders = store.columnHeaders;
   const untitledHeader = store.type && !store.type.primaryFieldId ? store.type.label : null;
   return useMemo<ColumnDef<RecordRow>[]>(
@@ -84,7 +80,7 @@ export function useRecordTableColumns(
       ...columnHeaders.map(([id, label]): ColumnDef<RecordRow> => {
         const definition = store.recordColumns.find((candidate) => candidate.id === id);
         const calculated =
-          markCalculated && definition?.kind === "field" && isCalculatedField(store, definition.field)
+          markCalculated && definition?.kind === "field" && isCalculatedField(definition.field)
             ? definition.field
             : undefined;
         return {
@@ -189,7 +185,7 @@ export function useRecordTableColumns(
             ) : (
               renderCell(false)
             );
-            return !opener && isCalculatedField(store, column.field) ? (
+            return !opener && isCalculatedField(column.field) ? (
               <RecordCalculatedValue field={column.field} model={store.formulaModel}>
                 {calculated ? <span className="text-muted-foreground">{value}</span> : value}
               </RecordCalculatedValue>
@@ -217,7 +213,7 @@ export function useRecordTableColumns(
 
 export function useRecordCardRenderer(store: RecordsStore, openRelated: (ref: RecordRef) => void) {
   const t = useTranslations();
-  const avatarFieldId = recordAvatarFieldId(store);
+  const avatarFieldId = store.recordPictureFieldId;
   return useCallback(
     (record: RecordRow) => {
       const primary = store.recordColumns.find((column) => column.id === store.type?.primaryFieldId);

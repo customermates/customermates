@@ -3,9 +3,9 @@ import type { Locator, Page, TestInfo } from "@playwright/test";
 
 import { randomUUID } from "node:crypto";
 
-import { e2eAppMode } from "./workspace-switching";
 import { appPath } from "./app-paths";
 import { DEMO_COMPANY_ID, DEMO_MEMBERS, DEMO_SLUG, expect, test } from "./demo-seed";
+import { cloudOnly, desktopOnly } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { readLocalCalendarWrites, seedLocalCalendarEvent } from "./local-calendar-provider.mjs";
 
@@ -181,8 +181,8 @@ class ConnectedCalendar {
 }
 
 function skipOutsideDesktopCloud(testInfo: TestInfo) {
-  test.skip(e2eAppMode() !== "cloud", "Connected calendars are written only in the hosted app.");
-  test.skip(testInfo.project.name === "mobile", "The week view with hours is a desktop layout.");
+  cloudOnly("Connected calendars are written only in the hosted app.");
+  desktopOnly("The week view with hours is a desktop layout.");
   test.setTimeout(180000);
 }
 

@@ -2,14 +2,14 @@ import "server-only";
 
 import type { $ZodErrorTree } from "zod/v4/core";
 import type { Validated } from "../validation/validation.utils";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { InteractorFailure, SerializedInteractorFailure } from "../validation/validation.utils";
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { isRedirect, redirectTo } from "@/features/auth/auth-outcome";
+import { isRedirect, redirectTo } from "@/core/auth/auth-outcome";
 import { isBusyDatabaseError } from "@/core/errors/prisma-client-error";
 import { AppErrorCode, ForbiddenError } from "@/core/errors/app-errors";
 import { EmailVerificationRequiredError } from "@/core/auth/email-verification-required-error";

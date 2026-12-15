@@ -9,7 +9,16 @@ import { z } from "zod";
 import { presetId } from "../../features/records/crm-preset";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { mintApiKey } from "./api-key";
-import { anyWorkspaceUrlPattern, appPath, appUrlPattern, pagePath, slugFromUrl, workspaceSlugOf } from "./app-paths";
+import {
+  anyWorkspaceUrlPattern,
+  appPath,
+  appUrlPattern,
+  pagePath,
+  publicPath,
+  publicUrlPattern,
+  slugFromUrl,
+  workspaceSlugOf,
+} from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, expect, test } from "./fixtures";
 import {
@@ -85,16 +94,16 @@ async function signInFromInvitation(page: Page, database: Client, link: string, 
   const { baseUrl } = localE2eEnvironment();
   await page.context().clearCookies();
   await page.goto(link);
-  await expect(page).toHaveURL(/\/en\/auth\/signup\?intent=/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/signup\\?intent="));
   await page.getByRole("link", { name: "Sign in →", exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/auth\/signin\?intent=/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/signin\\?intent="));
   if (e2eAppMode() === "cloud") {
     const google = await routeSocialProvider(page, "google");
     const sub = String(randomInt(100_000_000, 999_999_999));
     google.signInAs({ sub, email: login.email, name: MEMBER, givenName: "Jonas", familyName: "Keller" });
     await clickHydrated(page.getByRole("tab", { name: englishMessages.AuthMethods.tabs.sso, exact: true }));
     await clickHydrated(page.getByRole("button", { name: "Continue with Google", exact: true }));
-    await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
     expect(google.authorizations).toEqual([{ ...expectedAuthorization("google", baseUrl), state: expect.any(String) }]);
     const linked = await database.query<{ userId: string }>(
       'SELECT "userId" FROM "AuthAccount" WHERE "providerId"=\'google\' AND "accountId"=$1',
@@ -111,7 +120,7 @@ async function signInFromInvitation(page: Page, database: Client, link: string, 
     await page.locator("#email").fill(login.email);
     await page.locator("#password").fill(password);
     await clickHydrated(page.getByRole("button", { name: englishMessages.SignInForm.signInCta, exact: true }));
-    await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
   }
   await expect(page.getByRole("heading", { level: 1, name: `Join ${INVITER}`, exact: true })).toBeVisible();
   await expect(page.getByText(`Signed in as ${login.email}`, { exact: false })).toBeVisible();
@@ -169,7 +178,7 @@ async function joinByLink(page: Page, link: string) {
   await page.goto(link);
   await expect(page.getByRole("heading", { level: 1, name: `Join ${INVITER}`, exact: true })).toBeVisible();
   await joinFromInvitation(page);
-  await expect(page).toHaveURL(/\/en\/auth\/pending$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/pending$"));
 }
 
 async function approve(admin: Page, email: string) {
@@ -257,7 +266,7 @@ test("one person is invited, signs in, pays for a second workspace, keeps every 
       expect(await membership()).toBeNull();
       await shot(page, "signed-in-join-card");
 
-      await page.goto("/en/dashboard");
+      await page.goto(publicPath("/dashboard"));
       await expectCurrentWorkspace(page, "Browser workspace");
       const keller = await createSecondWorkspace(page, request, database, email);
       const kellerSlug = await workspaceSlugOf(database, keller);
@@ -400,7 +409,7 @@ test("one person is invited, signs in, pays for a second workspace, keeps every 
       expect((await apiKeyRequest(playwright, hoffmannKey)).status).toBe(401);
       expect(await apiKeyRequest(playwright, kellerKey)).toEqual({ status: 200, id: kellerMember?.id });
 
-      await page.goto("/en/dashboard");
+      await page.goto(publicPath("/dashboard"));
       await expect(page).toHaveURL(anyWorkspaceUrlPattern("/dashboard$"));
       const currentSlug = slugFromUrl(page.url());
       expect([workspace.slug, kellerSlug]).toContain(currentSlug);

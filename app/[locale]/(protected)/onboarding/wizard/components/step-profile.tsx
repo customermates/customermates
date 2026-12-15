@@ -1,7 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
-
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,7 +9,7 @@ import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { AppForm } from "@/components/forms/form-context";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormInput } from "@/components/forms/form-input";
-import { AppLink } from "@/components/shared/app-link";
+import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -93,24 +91,6 @@ export const StepProfile = observer(
     const languageLabel =
       displayLanguageItems.find((item) => item.value === store.form.displayLanguage)?.label ??
       t("Common.locales.system");
-
-    const legalDocumentLinks = {
-      dataPrivacyLink: (chunks: ReactNode) => (
-        <AppLink inheritSize appearance="inline" href="/privacy" target="_blank">
-          {chunks}
-        </AppLink>
-      ),
-      dpaLink: (chunks: ReactNode) => (
-        <AppLink inheritSize appearance="inline" href="/dpa" target="_blank">
-          {chunks}
-        </AppLink>
-      ),
-      termsOfServiceLink: (chunks: ReactNode) => (
-        <AppLink inheritSize appearance="inline" href="/terms" target="_blank">
-          {chunks}
-        </AppLink>
-      ),
-    };
 
     return (
       <AppForm store={store}>
@@ -232,7 +212,7 @@ export const StepProfile = observer(
               id="agreeToTerms"
               label={t.rich(
                 isInvited ? "OnboardingForm.invitedAgreeToTerms" : "OnboardingForm.agreeToTerms",
-                legalDocumentLinks,
+                LEGAL_DOCUMENT_LINKS,
               )}
             />
           ) : null}

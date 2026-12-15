@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { DocsPageHeader } from "./components/docs-page-header";
 
@@ -13,7 +13,7 @@ import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { docNavI18nKey } from "@/features/docs/docs-nav";
 import { PageContainer } from "@/components/shared/page-container";
 import { Toc } from "@/components/shared/toc";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
@@ -24,9 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function DocsOverviewPage({ params }: StaticLocaleProps) {
-  await enableStaticLocale(params);
-
-  const locale = await getLocale();
+  const locale = await enableStaticLocale(params);
   const page = docsBodySource.getPage(["intro-page"], locale);
 
   if (!page) notFound();

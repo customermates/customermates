@@ -11,7 +11,7 @@ import { Validate } from "@/core/decorators/validate.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { fail, failAuthorization, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "./record-identity-provider";
 import { RecordIdentityInputSchema } from "./record-identity.schema";
 import { identityKeys, normalizedIdentity } from "./record-identity";
 

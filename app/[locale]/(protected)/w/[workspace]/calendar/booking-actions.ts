@@ -2,10 +2,10 @@
 
 import type {
   BookingLinkIdData,
-  CancelHostedBookingInput,
-  HostedBookingSlotsQueryInput,
+  CancelHostedBookingData,
+  HostedBookingSlotsQuery,
   RescheduleHostedBookingData,
-  SaveBookingLinkInput,
+  SaveBookingLinkData,
 } from "@/ee/calendar/booking.schema";
 
 import {
@@ -17,20 +17,20 @@ import {
 } from "@/core/di";
 import { serializeResult } from "@/core/utils/action-result";
 
-export async function saveBookingLinkAction(input: SaveBookingLinkInput) {
-  return serializeResult(getSaveBookingLinkInteractor().invoke(input as never));
+export async function saveBookingLinkAction(input: SaveBookingLinkData) {
+  return serializeResult(getSaveBookingLinkInteractor().invoke(input));
 }
 
 export async function deleteBookingLinkAction(input: BookingLinkIdData) {
   return serializeResult(getDeleteBookingLinkInteractor().invoke(input));
 }
 
-export async function readHostedBookingSlotsAction(input: HostedBookingSlotsQueryInput) {
-  return serializeResult(getGetHostedBookingSlotsInteractor().invoke(input as never));
+export async function readHostedBookingSlotsAction(input: HostedBookingSlotsQuery) {
+  return serializeResult(getGetHostedBookingSlotsInteractor().invoke(input));
 }
 
-export async function cancelHostedBookingAction(input: CancelHostedBookingInput) {
-  return serializeResult(getCancelHostedBookingInteractor().invoke(input as never));
+export async function cancelHostedBookingAction(input: CancelHostedBookingData) {
+  return serializeResult(getCancelHostedBookingInteractor().invoke(input));
 }
 
 export async function rescheduleHostedBookingAction(input: RescheduleHostedBookingData) {

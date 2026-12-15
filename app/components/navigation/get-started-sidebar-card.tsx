@@ -18,7 +18,7 @@ import { refreshConnectedAccountsAction } from "@/app/[locale]/(protected)/w/[wo
 import { cn } from "@/core/utils/cn";
 import { IntlLink } from "@/i18n/navigation";
 
-import { billingHref, settingsHref } from "./settings-routes";
+import { billingHref, settingsHref } from "@/core/navigation/settings-routes";
 
 const DISMISS_KEY_PREFIX = "customermates:get-started-dismissed:";
 

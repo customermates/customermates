@@ -11,7 +11,7 @@ import { MessageText } from "./message-text";
 import { SanitizedHtml } from "@/components/shared/sanitized-html";
 import { cn } from "@/core/utils/cn";
 import { isPlainTextEmailBody, splitQuotedText } from "@/ee/messaging/email-quote";
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { isUnipileUnsupportedBody } from "@/ee/messaging/thread-display";
 
 type Props = {

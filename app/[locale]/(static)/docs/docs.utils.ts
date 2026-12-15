@@ -6,20 +6,9 @@ type DocWithOpenApi = {
 
 export function getDocMethod(doc: DocWithOpenApi): string | undefined {
   const openApi = doc.data._openapi;
-  const isWebhook =
-    openApi && typeof openApi === "object" && openApi !== null && "webhook" in openApi && openApi.webhook === true;
-
-  const methodValue = isWebhook
-    ? "webhook"
-    : openApi &&
-        typeof openApi === "object" &&
-        openApi !== null &&
-        "method" in openApi &&
-        typeof openApi.method === "string"
-      ? openApi.method
-      : undefined;
-
-  return methodValue?.toUpperCase();
+  if (!openApi || typeof openApi !== "object") return undefined;
+  if ("webhook" in openApi && openApi.webhook === true) return "WEBHOOK";
+  return "method" in openApi && typeof openApi.method === "string" ? openApi.method.toUpperCase() : undefined;
 }
 
 export function getDocMethodColor(method: string | undefined) {

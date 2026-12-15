@@ -3,6 +3,8 @@ import type { UnipileCalendarEvent } from "@/ee/messaging/unipile.schema";
 
 import { CalendarEventStatus } from "@/generated/prisma";
 
+import { DAY_MS, HOUR_MS } from "@/core/utils/date";
+
 const CONFERENCE_URL_REGEX =
   /(https:\/\/[^\s<>"]*(?:meet\.google\.com|teams\.microsoft\.com|zoom\.us|whereby\.com)[^\s<>"]*)/i;
 
@@ -20,9 +22,6 @@ function toCalendarDate(time: CalendarTime | null | undefined): Date | null {
   const date = new Date(raw);
   return Number.isNaN(date.getTime()) ? null : date;
 }
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-const HOUR_MS = 60 * 60 * 1000;
 
 type UnipileCalendarAttendee = NonNullable<UnipileCalendarEvent["attendees"]>[number];
 type UnipileCalendarTime = NonNullable<UnipileCalendarEvent["start"]>;

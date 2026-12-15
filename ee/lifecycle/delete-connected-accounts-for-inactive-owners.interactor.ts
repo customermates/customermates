@@ -1,10 +1,7 @@
 import type { DeleteAccountForBillingService } from "@/ee/messaging/connect/delete-account-for-billing.service";
+import type { DeleteConnectedAccountsForInactiveOwnersRepo } from "./delete-connected-accounts-for-inactive-owners.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
-
-export abstract class DeleteConnectedAccountsForInactiveOwnersRepo {
-  abstract findConnectedAccountIdsForInactiveOwnersUnscoped(): Promise<string[]>;
-}
 
 @SystemInteractor
 export class DeleteConnectedAccountsForInactiveOwnersInteractor {

@@ -6,7 +6,7 @@ import type { AutomationDraft, DraftEffect } from "./automation-draft";
 
 import { Bell, Filter, ListPlus, Pencil, Webhook, Zap } from "lucide-react";
 
-import { AutomationAgentIcon } from "@/components/automations/automation-agent-icon";
+import { MateIcon } from "@/components/mate/mate-icon";
 
 import { conditionSentence, effectSentence, triggerSentence } from "./automation-draft-sentence";
 
@@ -19,7 +19,7 @@ const EFFECT_ICONS: Record<EffectKind, LucideIcon> = {
   createRecord: ListPlus,
   notify: Bell,
   callWebhook: Webhook,
-  agent: AutomationAgentIcon,
+  agent: MateIcon,
 };
 
 export function effectKindOf(effect: DraftEffect): EffectKind {

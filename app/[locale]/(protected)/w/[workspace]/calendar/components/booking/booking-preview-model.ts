@@ -4,7 +4,7 @@ import type { BookingLinkForm } from "../../../settings/(account)/components/boo
 
 import { computeFreeSlots, type FreeSlot } from "@/ee/calendar/free-slots";
 
-export const BOOKING_PREVIEW_DAYS = 14;
+const BOOKING_PREVIEW_DAYS = 14;
 const DAY_MS = 86_400_000;
 const PREVIEW_SLOT_LIMIT = 200;
 

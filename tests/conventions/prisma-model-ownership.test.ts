@@ -5,7 +5,6 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, parseSource, readSourceText, walkFiles } from "./walk";
-import { unreviewedExceptionAdditions } from "./exception-membership";
 
 const SCANNED = ["app", "core", "ee", "features", "prisma", "workflows"];
 const EXCLUDED = [join("prisma", "migrations"), join("prisma", "seeds")];
@@ -40,10 +39,10 @@ const OWNERS: Record<string, string> = {
   AgentTurnRequest: "ee/agent-chat/prisma-agent-chat.repository.ts",
   AgentUiCommandResult: "ee/agent-chat/prisma-agent-chat.repository.ts",
   AgentUsageEvent: "ee/agent-chat/prisma-agent-chat.repository.ts",
-  Apikey: "core/auth/better-auth.ts",
+  Apikey: "features/auth/better-auth.ts",
   ApiRateLimitWindow: "ee/subscription/prisma-api-rate-limit.repository.ts",
-  AuthAccount: "core/auth/better-auth.ts",
-  AuthSession: "core/auth/better-auth.ts",
+  AuthAccount: "features/auth/better-auth.ts",
+  AuthSession: "features/auth/better-auth.ts",
   AutomationRule: "features/automation-rules/prisma-automation-rule.repository.ts",
   AutomationRuleRun: "features/automation-rules/prisma-automation-rule.repository.ts",
   AuthUser: "features/user/prisma-user.repository.ts",
@@ -86,7 +85,7 @@ const OWNERS: Record<string, string> = {
   Notification: "features/notifications/prisma-notification.repository.ts",
   NotificationPause: "features/notifications/prisma-notification-pause.repository.ts",
   NotificationPreference: "features/notifications/prisma-notification.repository.ts",
-  OauthAccessToken: "core/auth/better-auth.ts",
+  OauthAccessToken: "features/auth/better-auth.ts",
   OauthConsent: "features/auth/auth.service.ts",
   OperatorAuditEvent: "ee/operator/prisma-operator.repository.ts",
   P13n: "features/p13n/prisma-p13n.repository.ts",
@@ -138,9 +137,6 @@ const OWNERS: Record<string, string> = {
   WikiWebsiteCrawl: "ee/wiki-crawl/prisma-wiki-website-crawl.repository.ts",
   WorkspaceSetup: "ee/workspace-setup/prisma-workspace-setup.repository.ts",
 };
-
-const ALLOWLIST: Record<string, string> = {};
-const ALLOWLIST_CEILING = 0;
 
 type WriteSite = { model: string; file: string; line: number; operation: string };
 
@@ -194,24 +190,16 @@ function writeSites(): WriteSite[] {
 
 describe("Prisma model ownership", () => {
   it(
-    "writes each model only from its owning repository unless an allowlisted exception says why",
+    "writes each model only from its owning repository",
     () => {
       const sites = writeSites();
       const unowned = [...new Set(sites.filter((site) => !OWNERS[site.model]).map((site) => site.model))];
       expect(unowned, "Name the owning repository of every written model in OWNERS").toEqual([]);
 
       const foreign = sites
-        .filter((site) => OWNERS[site.model] !== site.file && !(`${site.model} ${site.file}` in ALLOWLIST))
+        .filter((site) => OWNERS[site.model] !== site.file)
         .map((site) => `${site.file}:${site.line} ${site.operation} ${site.model} (owner ${OWNERS[site.model]})`);
       expect(foreign, "Move the write into the owning repository and inject it through its port").toEqual([]);
-
-      const used = new Set(sites.map((site) => `${site.model} ${site.file}`));
-      const stale = Object.keys(ALLOWLIST).filter((entry) => !used.has(entry));
-      expect(stale, "The allowlist only shrinks: remove entries whose write moved to the owner").toEqual([]);
-      expect(Object.keys(ALLOWLIST).length, "The allowlist only shrinks: lower the ceiling with it").toBeLessThanOrEqual(
-        ALLOWLIST_CEILING,
-      );
-      for (const [entry, reason] of Object.entries(ALLOWLIST)) expect(reason.length, entry).toBeGreaterThan(40);
 
       const known = new Set(models());
       const unknown = Object.keys(OWNERS).filter((model) => !known.has(model));
@@ -225,11 +213,5 @@ describe("Prisma model ownership", () => {
     expect(sites.length).toBeGreaterThan(200);
     expect(sites.some((site) => site.operation.startsWith("raw "))).toBe(true);
     expect(sites.some((site) => site.model === "Widget" && site.file === OWNERS.Widget)).toBe(true);
-  });
-});
-
-describe("exception membership against the review base", () => {
-  it("adds no exception members beyond the review base and the reviewed additions", () => {
-    expect(unreviewedExceptionAdditions("prisma-model-ownership.test.ts")).toEqual([]);
   });
 });

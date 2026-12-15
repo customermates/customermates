@@ -8,8 +8,8 @@ import { action, computed, makeObservable, observable, toJS } from "mobx";
 
 import { hasValidFilterConfiguration } from "@/components/data-view/table-view.utils";
 import { isStandaloneOperator } from "@/core/base/base-query-builder";
-import { nextFilterSelection } from "@/components/data-view/filter-modal/inputs/filter-selection";
-import { shouldPreserveFilterValue } from "@/components/data-view/filter-modal/filter-value-class";
+import { nextFilterSelection } from "@/components/data-view/filter-palette/inputs/filter-selection";
+import { shouldPreserveFilterValue } from "@/components/data-view/filter-palette/filter-value-class";
 import { BaseModalStore } from "@/core/base/base-modal.store";
 
 import { palettePlan, toAppliedFilter } from "./palette-field-plan";

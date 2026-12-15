@@ -15,7 +15,7 @@ import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
-import { syncWikiLinksBestEffort, WIKI_LINK_SYNC_MAX_BATCHES } from "./get-wiki-graph.interactor";
+import { syncWikiLinksBestEffort, WIKI_LINK_SYNC_MAX_BATCHES } from "./wiki-link-sync";
 import { wikiGraphRecordTypes } from "./wiki-graph-records";
 import { GetWikiPageLinksSchema, WikiPageLinksSchema } from "./wiki-graph.schema";
 

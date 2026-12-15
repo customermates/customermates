@@ -8,7 +8,7 @@ import { ContactForm } from "./contact-form";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { PageHero } from "@/components/marketing/page-hero";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: StaticLocaleProps) {
 
   return (
     <>
-      <div className="flex flex-1 flex-col items-center" data-marketing-flow="continuous">
+      <div className="flex flex-1 flex-col items-center">
         <PageHero
           description={t("ContactPage.description")}
           showOpenSourceBadge={false}

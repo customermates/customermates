@@ -7,7 +7,7 @@ import { templateSignupPath } from "@/core/templates/template-page-model";
 import { templateVisibilityBySlug } from "@/core/templates/template-publication";
 import { isTemplateSlug } from "@/core/templates/template-slugs";
 import { templatePagePath } from "@/core/templates/templates-source";
-import { SIGNUP_PATH } from "@/features/acquisition/signup-link";
+import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { formattingTagFor, marketingLocaleOrDefault } from "@/i18n/locale-registry";
 
 import {

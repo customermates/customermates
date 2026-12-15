@@ -1,11 +1,11 @@
 import type { $ZodErrorTree } from "zod/v4/core";
 import type { RootStore } from "@/core/stores/root.store";
 import type { McpTool } from "@/features/docs/mcp-install-snippet";
-import type { AiConnectionSelection } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
 
 import { makeAutoObservable, runInAction } from "mobx";
 
 import { createApiKeyAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { API_KEY_MAX_EXPIRATION_SECONDS } from "@/features/api-key/api-key-expiration";
 
 export const AI_CONNECTION_PROVIDERS = ["claude", "openai", "cursor", "gemini", "grok", "langdock"] as const;
@@ -25,6 +25,18 @@ type AiConnectionRoute =
   | { screen: "other" }
   | { screen: "app"; provider: AiConnectionAppProvider }
   | { screen: "setup"; provider: AiConnectionDirectProvider };
+
+type AiConnectionSelection = {
+  route:
+    | { screen: "providers" | "claude" | "openai" | "other" }
+    | { screen: "app"; provider: "grok" | "langdock" }
+    | { screen: "setup"; provider: "cursor" | "gemini" };
+  selectedProvider: "claude" | "openai" | "cursor" | "gemini" | "grok" | "langdock" | null;
+  claudeMethod: "account" | "local" | null;
+  claudeClient: "claudeCode" | "claudeDesktop" | null;
+  openAiMethod: "chatgpt" | "codex" | null;
+  apiKeyIds: Partial<Record<"claudeCode" | "claudeDesktop" | "codex" | "cursor" | "gemini", string>>;
+};
 
 function isAppProvider(provider: AiConnectionProvider): provider is AiConnectionAppProvider {
   return (AI_CONNECTION_APP_PROVIDERS as readonly string[]).includes(provider);
@@ -252,7 +264,8 @@ export class AiConnectionStore {
         this.credentials = { ...this.credentials, [tool]: credential };
       });
       return { status: "created", credential };
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       if (generation !== this.credentialGeneration) return { status: "ignored" };
       runInAction(() => {
         this.errorTool = tool;

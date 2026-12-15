@@ -203,7 +203,7 @@ describeDatabase("removing a member from a workspace", { timeout: 180_000 }, () 
   }
 
   async function session(loginId: string, activeCompany: string | null) {
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const secret = (await auth.$context).secret;
     const id = randomUUID();
     const token = randomUUID().replaceAll("-", "");

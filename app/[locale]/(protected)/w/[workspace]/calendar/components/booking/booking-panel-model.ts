@@ -4,7 +4,7 @@ import type { BookingSetup } from "@/ee/calendar/booking-setup";
 export const BOOKING_PANEL_PARAM = "panel";
 export const BOOKING_PANEL_VALUE = "booking";
 
-export type BookingPanelUnavailableReason = "demo" | "selfHosted" | "locked";
+export type BookingPanelUnavailableReason = "selfHosted" | "locked";
 
 export type BookingHostCandidate = { userId: string; name: string };
 

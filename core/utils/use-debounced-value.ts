@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 
 import { SEARCH_DEBOUNCE_MS } from "./debounce";

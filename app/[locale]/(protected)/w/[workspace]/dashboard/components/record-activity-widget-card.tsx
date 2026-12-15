@@ -15,12 +15,12 @@ import { Button } from "@/components/ui/button";
 import { ActivitiesList, TimelineNotice } from "@/features/messaging/activities/activities-list";
 import { ActivityTimelineSkeleton } from "@/features/messaging/activities/activity-timeline-skeleton";
 import { useRecordActivities } from "@/features/messaging/activities/use-record-activities";
-import { ACTIVITY_KINDS, isChangeActivityKind } from "@/ee/messaging/activities/activities.schema";
+import { ACTIVITY_KINDS, isChangeActivityKind } from "@/features/activities/activity-kinds";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import {
   requestedRecordActivitySources,
   recordActivityFilterCount,
-} from "@/ee/messaging/activities/record-activity-sources";
+} from "@/features/activities/record-activity-sources";
 import { WIDGET_INTERACTIVE_ATTRIBUTE } from "./widget-interaction";
 import { WIDGET_CARD_BODY_CLASS, WIDGET_CARD_HEADER_CLASS } from "./widget-card-frame";
 import { WidgetSubtitle, WidgetTitle } from "./widget-subtitle";

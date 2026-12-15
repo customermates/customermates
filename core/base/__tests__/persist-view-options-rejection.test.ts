@@ -29,7 +29,10 @@ class TestStore extends BaseDataViewStore<HasId> {
 }
 
 function makeStore() {
-  const rootStore = { localeStore: { getTranslation: (key: string) => key } } as unknown as RootStore;
+  const rootStore = {
+    dataViewActions: { saveDataViewStateAction, selectDataViewAction: vi.fn() },
+    localeStore: { getTranslation: (key: string) => key },
+  } as unknown as RootStore;
   const store = new TestStore(rootStore);
   store.p13nId = SURFACE.routines;
   return store;

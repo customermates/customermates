@@ -6,6 +6,7 @@ import type {
   RecordValueType,
 } from "@/features/records/record-model.schema";
 
+import { CALCULATION_MAX_ARGUMENTS } from "@/features/records/record-model.schema";
 import { calculationResultType } from "@/features/records/record-model-validation";
 import { aggregateOf, hopTargetTypeId, linkedFlow, type LinkedFlow } from "@/features/records/calculation-sentence";
 
@@ -183,7 +184,11 @@ export function addStep(expression: CalculationExpression, operator: Operator): 
 }
 
 export function addInput(expression: CalculationExpression, operator: Operator): CalculationExpression {
-  if (expression.kind === "operation" && isVariadic(expression.operator) && expression.arguments.length < 32)
+  if (
+    expression.kind === "operation" &&
+    isVariadic(expression.operator) &&
+    expression.arguments.length < CALCULATION_MAX_ARGUMENTS
+  )
     return { ...expression, arguments: [...expression.arguments, UNSET] };
   return addStep(expression, operator);
 }
@@ -204,7 +209,7 @@ export function extendStep(
 ): CalculationExpression {
   const step = expressionAt(expression, path);
   if (step?.kind !== "operation") return expression;
-  if (isVariadic(step.operator) && step.arguments.length < 32)
+  if (isVariadic(step.operator) && step.arguments.length < CALCULATION_MAX_ARGUMENTS)
     return replaceExpression(expression, path, { ...step, arguments: [...step.arguments, UNSET] });
   return insertStep(expression, path, operator);
 }

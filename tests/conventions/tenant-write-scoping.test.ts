@@ -6,8 +6,6 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const SCANNED_DIRECTORIES = ["core", "ee", "features", "workflows", "app"];
 const WRITE_OPERATIONS = new Set(["update", "updateMany", "upsert"]);
 
@@ -191,7 +189,7 @@ function writeSites(): WriteSite[] {
 describe("tenant-scoped writes", () => {
   const sites = writeSites();
 
-  it.runIf(ENFORCED)("scopes every tenant-guarded update, updateMany and upsert by companyId in its where", () => {
+  it("scopes every tenant-guarded update, updateMany and upsert by companyId in its where", () => {
     const unscoped = sites
       .filter((site) => !site.scoped && !REACHED_ONLY_FROM_BYPASSED_CALLERS.has(siteKey(site)))
       .map((site) => `${site.file}:${site.line} ${site.operation} in ${site.method}`);

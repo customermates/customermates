@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import type { McpConsentWorkspace } from "@/features/auth/list-mcp-consent-workspaces.interactor";
 
 import { useEffect, useState } from "react";
@@ -17,7 +16,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
-import { AppLink } from "@/components/shared/app-link";
+import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
@@ -31,24 +30,6 @@ type Props = {
   termsOffered: boolean;
   termsRequired: boolean;
   workspaces: McpConsentWorkspace[];
-};
-
-const legalDocumentLinks = {
-  dataPrivacyLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/privacy" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-  dpaLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/dpa" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-  termsOfServiceLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/terms" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
 };
 
 const ROW_CLASS =
@@ -71,6 +52,7 @@ const McpConsentCardContent = observer((props: Props) => {
     if (!redirectURI) return;
 
     navigationGuard.tryNavigate(() => {
+      // eslint-disable-next-line no-restricted-syntax -- external OAuth redirect inside the guard
       window.location.href = redirectURI;
     });
   };
@@ -245,7 +227,7 @@ const McpConsentCardContent = observer((props: Props) => {
             />
 
             <Label className="text-x-sm font-normal" htmlFor="mcp-consent-terms">
-              <span>{t.rich("OnboardingForm.agreeToTerms", legalDocumentLinks)}</span>
+              <span>{t.rich("OnboardingForm.agreeToTerms", LEGAL_DOCUMENT_LINKS)}</span>
             </Label>
           </div>
         ) : null}

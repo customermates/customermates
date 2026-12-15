@@ -15,8 +15,7 @@ import type { PublicBookingAccess } from "./public-booking-access";
 import { type PublicBookingRescheduleResult, ReschedulePublicBookingSchema } from "./booking.schema";
 import { PUBLIC_BOOKING_UNAVAILABLE } from "./public-booking-access";
 import { inviteeMayReschedule } from "./read-public-booking-manage.interactor";
-
-const MINUTE_MS = 60_000;
+import { MINUTE_MS } from "@/core/utils/date";
 
 @SystemInteractor
 export class ReschedulePublicBookingInteractor {

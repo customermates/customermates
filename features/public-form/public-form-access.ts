@@ -6,7 +6,7 @@ import type { PublicFormConfig } from "./public-form.schema";
 
 import { PermissionService } from "@/core/base/permission.service";
 import { admitAll } from "@/core/network/public-access";
-import { eventVia } from "@/features/event/event-via";
+import { eventVia } from "@/core/types/event-via";
 import { Action, Resource } from "@/generated/prisma";
 
 import { publicFormIdFromToken } from "./public-form-token";

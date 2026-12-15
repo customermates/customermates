@@ -1,5 +1,6 @@
 import type { TemplatePublicationOptions } from "./template-publication";
 
+import { latestDate } from "@/core/seo/sitemap";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
 import { pagePublicationOptions } from "./template-deployment";
@@ -24,13 +25,6 @@ export function templatePagePath(slug: string): string {
 function dateOf(value: string): Date | undefined {
   const date = new Date(`${value}T00:00:00Z`);
   return Number.isNaN(date.getTime()) ? undefined : date;
-}
-
-function latest(dates: readonly (Date | undefined)[]): Date | undefined {
-  return dates.reduce<Date | undefined>(
-    (newest, date) => (date && (!newest || date > newest) ? date : newest),
-    undefined,
-  );
 }
 
 export function createTemplatesSources(options: TemplatePublicationOptions = {}) {
@@ -62,7 +56,7 @@ export function createTemplatesSources(options: TemplatePublicationOptions = {})
       return {
         data: {
           description: "",
-          lastModified: latest(pages.getPages(locale).map((page) => page.data.lastModified)),
+          lastModified: latestDate(pages.getPages(locale).map((page) => page.data.lastModified)),
           title: "",
         },
         slugs: ["templates"],

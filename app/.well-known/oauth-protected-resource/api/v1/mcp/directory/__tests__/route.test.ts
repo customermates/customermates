@@ -18,7 +18,7 @@ const metadata = vi.hoisted(() => ({
 const mockEnv = vi.hoisted(() => ({ BASE_URL: "http://localhost:4000", APP_MODE: "cloud" as "cloud" | "self-hosted" }));
 
 vi.mock("better-auth/plugins", () => ({ oAuthProtectedResourceMetadata: () => metadata.handler }));
-vi.mock("@/core/auth/better-auth", () => ({ auth: {} }));
+vi.mock("@/features/auth/better-auth", () => ({ auth: {} }));
 vi.mock("@/env", () => ({ env: mockEnv }));
 
 import { GET } from "../route";

@@ -33,7 +33,7 @@ function actionOf(input: unknown): string | null {
   return typeof action === "string" ? action : null;
 }
 
-export function isAgentJobWikiWrite(name: string, input: unknown): boolean {
+function isAgentJobWikiWrite(name: string, input: unknown): boolean {
   return name === WIKI_TOOL && WIKI_WRITE_ACTIONS.includes(actionOf(input) ?? "");
 }
 

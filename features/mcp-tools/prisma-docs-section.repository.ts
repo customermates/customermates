@@ -1,7 +1,13 @@
 import { DocsSectionRepo } from "./docs-section.repo";
+import type {
+  DocsFullTextRow,
+  DocsPendingPart,
+  DocsScope,
+  DocsSemanticRow,
+  DocsStoredBuild,
+} from "./docs-section.repo";
 import type { DocsCorpus, DocsSectionPart } from "./docs-corpus";
 import type { FullTextUnit } from "@/core/retrieval/full-text-query";
-import type { DocsLocale, DocsSource } from "./docs-manifest";
 import type { SectionCorpusSql } from "@/core/retrieval/section-search-sql";
 
 import { Prisma } from "@/generated/prisma";
@@ -21,24 +27,6 @@ const DOCS_SYNC_TIMEOUT_MS = 120_000;
 const DOCS_SYNC_BATCH = 500;
 const DOCS_BUILD_RETENTION_DAYS = 7;
 const DOCS_ROW_COLUMNS = ["source", "slug", "sectionOrder", "partOrdinal", "anchor"] as const;
-
-export type DocsScope = {
-  buildHash: string;
-  locale: DocsLocale;
-  sources: readonly DocsSource[];
-  slug?: string;
-};
-export type DocsSectionRow = {
-  source: DocsSource;
-  slug: string;
-  sectionOrder: number;
-  partOrdinal: number;
-  anchor: string;
-};
-export type DocsFullTextRow = DocsSectionRow & { coverage: number };
-export type DocsSemanticRow = DocsSectionRow & { similarity: number };
-export type DocsStoredBuild = { buildHash: string; current: boolean };
-export type DocsPendingPart = { contentHash: string };
 
 const syncedBuilds = new Map<string, Promise<void>>();
 const completeBuilds = new Set<string>();

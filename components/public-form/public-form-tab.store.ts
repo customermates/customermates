@@ -10,6 +10,8 @@ import type { DraftField, DraftRepairs, DraftTexts, FormDraft } from "./public-f
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 
+import { captureApplicationError } from "@/core/errors/report-application-error";
+
 import { afterSubmitChain } from "./public-form-after-submit";
 import { NO_DRAFT_REPAIRS, initialDraft, previewForm, repairDraft, validDraftConfig } from "./public-form-draft";
 
@@ -81,7 +83,6 @@ export class PublicFormTabStore {
       setPreviewMode: action,
       addConsentLine: action,
       removeConsentLine: action,
-      moveField: action,
       setView: action,
       toggleField: action,
       toggleSetting: action,
@@ -168,7 +169,8 @@ export class PublicFormTabStore {
     try {
       const result = await this.actions.loadRules();
       return result.ok ? result.data.items : [];
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       return [];
     }
   };
@@ -188,15 +190,6 @@ export class PublicFormTabStore {
 
   removeConsentLine = () => {
     this.patch({ consentEnabled: false });
-  };
-
-  moveField = (index: number, offset: -1 | 1) => {
-    if (!this.draft) return;
-    const target = index + offset;
-    const fields = [...this.draft.fields];
-    if (index < 0 || index >= fields.length || target < 0 || target >= fields.length) return;
-    [fields[index], fields[target]] = [fields[target], fields[index]];
-    this.patch({ fields });
   };
 
   moveQuestion = (fieldId: string, offset: -1 | 1) => {

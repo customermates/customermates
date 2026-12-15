@@ -1,3 +1,5 @@
+import { CLOUD_TRIAL } from "@/core/commercial/plan-catalog";
+
 export const AGENT_START_PATH = "/start.md";
 
 export type AgentStartTemplate = {
@@ -21,7 +23,7 @@ export function agentStartGuide(baseUrl: string, locale: string, templates: read
     "",
     "## 1. Connect and sign up",
     "",
-    `Customermates is an MCP server. Connect it as a remote MCP server with OAuth at \`${base}/api/v1/mcp\`. One connection covers your user's whole Customermates account. On the consent screen your user signs in or creates an account in one step (14-day trial, no credit card) and approves the connection; no workspace is chosen there.`,
+    `Customermates is an MCP server. Connect it as a remote MCP server with OAuth at \`${base}/api/v1/mcp\`. One connection covers your user's whole Customermates account. On the consent screen your user signs in or creates an account in one step (${CLOUD_TRIAL.days}-day trial, no credit card) and approves the connection; no workspace is chosen there.`,
     "",
     "If you cannot add an MCP server yourself, tell your user exactly where to add it in the app they are using you in, then wait until they confirm:",
     "",

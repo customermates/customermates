@@ -15,7 +15,7 @@ import { isRecordFieldWritable } from "../record-input-value";
 import { recordInvariant } from "../record-invariant";
 import { invalidRecordQueryPart } from "../record-query-validation";
 import { RecordQuerySchema } from "../record-query.schema";
-import { createRecordStagingRepo } from "../record-staging.repository";
+import { createRecordStagingRepo } from "../record-staging";
 import { identityKeys } from "../record-identity";
 import type { RecordIdentity } from "../record-identity.schema";
 import type { RecordRepo } from "../record.repo";

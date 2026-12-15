@@ -21,21 +21,20 @@ import {
   Server,
   Store,
   Users,
-  UsersRound,
 } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
-import { resolvePublicNavGroups } from "@/app/components/navigation/public-navbar-model";
+import { resolvePublicNavGroups } from "@/app/components/public-navigation/public-navbar-model";
 import { DEFAULT_LOCALE, PARTIAL_MARKETING_LOCALES, isMarketingPathPublished } from "@/i18n/locale-registry";
 
 const REPO_ROOT = process.cwd();
 
 const HEADER_SHELLS = {
-  navbar: "app/components/public-navbar.tsx",
+  navbar: "app/components/public-navigation/public-navbar.tsx",
   docsTopBar: "app/[locale]/(static)/docs/components/docs-topbar.tsx",
 } as const;
 
-const FOOTER = "app/components/footer-content.tsx";
+const FOOTER = "app/components/footer/footer-content.tsx";
 
 function read(file: string): string {
   return readFileSync(join(REPO_ROOT, file), "utf8");
@@ -115,17 +114,11 @@ describe("public navigation preferences", () => {
   });
 
   it("keeps the flat marketing map restrained", () => {
-    const groupShape = publicNavGroups.map((group) => [
-      group.id,
-      group.activeHref,
-      group.columns,
-      group.icon,
-      group.title,
-    ]);
+    const groupShape = publicNavGroups.map((group) => [group.id, group.activeHref, group.columns, group.title]);
     expect(groupShape).toEqual([
-      ["product", "/features", 3, Boxes, "NavigationBar.public.product"],
-      ["solutions", "/for", 2, UsersRound, "NavigationBar.public.solutions"],
-      ["ai-agents", "/features/claude-crm", 3, Bot, "NavigationBar.public.aiAgents"],
+      ["product", "/features", 3, "NavigationBar.public.product"],
+      ["solutions", "/for", 2, "NavigationBar.public.solutions"],
+      ["ai-agents", "/features/claude-crm", 3, "NavigationBar.public.aiAgents"],
     ]);
 
     const hrefs = publicNavGroups.flatMap((group) => group.links.map((link) => link.href));
@@ -144,7 +137,7 @@ describe("public navigation preferences", () => {
     }
 
     for (const group of publicNavGroups) {
-      expect(["activeHref", "columns", "icon", "id", "links", "sections", "title"]).toEqual(
+      expect(["activeHref", "columns", "id", "links", "sections", "title"]).toEqual(
         expect.arrayContaining(Object.keys(group)),
       );
       for (const link of group.links) {
@@ -228,7 +221,7 @@ describe("public navigation preferences", () => {
 
   it("shares the marketing map between the desktop menu and the mobile sheet", () => {
     const navbar = read(HEADER_SHELLS.navbar);
-    const menu = read("app/components/navigation/public-navbar-menu.tsx");
+    const menu = read("app/components/public-navigation/public-navbar-menu.tsx");
     const mobile = navbar.slice(navbar.indexOf("<SheetContent"), navbar.indexOf("</SheetContent>"));
 
     expect(navbar.match(/publicNavGroups\.map/gu)).toHaveLength(1);
@@ -265,8 +258,6 @@ describe("public navigation preferences", () => {
     expect(menu).not.toContain("GroupIcon");
     expect(menu).toContain("<ProviderMark");
     expect(menu).toContain("<AiClientLogo");
-    expect(menu).toContain("<Slack");
-    expect(menu).toContain("/icons/integrations/n8n.svg");
     expect(menu).toContain("<PublicNavLinkMark mark={link.mark} />");
     expect(menu).toContain("<PublicNavLinkIcon icon={link.icon} />");
     expect(menu).toContain('data-public-nav-icon="true"');
@@ -277,7 +268,6 @@ describe("public navigation preferences", () => {
     expect(menu).toContain('"group/link flex gap-2 rounded-md px-2');
     expect(menu).toContain('linkActive ? "bg-foreground/[0.05] text-foreground" : "text-subdued"');
     expect(menu).not.toContain("mark-glow");
-    expect(menu).toContain('href="/docs"');
 
     // Group summary, the templates link (shown while the hub is public) and pricing.
     expect(mobile.match(/mobileOverviewRowClassName/gu)).toHaveLength(3);
@@ -309,7 +299,7 @@ describe("public navigation preferences", () => {
   });
 
   it("keeps the six official theme-aware Featured On badges and outbound destinations", () => {
-    const badges = read("app/components/footer-badges.tsx");
+    const badges = read("app/components/footer/footer-badges.tsx");
 
     for (const href of [
       "https://www.uneed.best/tool/customermates",

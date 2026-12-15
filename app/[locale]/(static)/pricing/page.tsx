@@ -5,10 +5,10 @@ import { getLocale } from "next-intl/server";
 
 import { PricingSection } from "./components/pricing-section";
 import { PricingComparisonTable } from "./components/pricing-comparison-table";
-import { PricingFaqSection } from "./components/pricing-faq-section";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { CTASection } from "@/components/marketing/cta-section";
+import { FAQSection } from "@/components/marketing/faq-section";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { PageHero } from "@/components/marketing/page-hero";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
@@ -31,7 +31,7 @@ export default async function PricingPage({ params }: StaticLocaleProps) {
   if (!page) notFound();
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd
         schema={softwareApplicationSchema({
           description: page.data.description,
@@ -56,7 +56,7 @@ export default async function PricingPage({ params }: StaticLocaleProps) {
 
       <PricingComparisonTable {...page.data.comparison} locale={locale} />
 
-      <PricingFaqSection {...page.data.faq} />
+      <FAQSection faqs={page.data.faq.faqs} title={page.data.faq.title} />
 
       <CTASection {...page.data.cta} />
 

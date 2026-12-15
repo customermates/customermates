@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
-import { adProviderDisplayName, isAdProvider } from "@/features/acquisition/ad-provider-registry";
+import { adProviderDisplayName, isAdProvider } from "@/core/acquisition/ad-provider-registry";
 import { AppChip } from "@/components/chip/app-chip";
 import { OperatorTagsCell } from "../tags/operator-tags-cell";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";

@@ -62,18 +62,7 @@ export abstract class AgentUsageRepo {
     } | null;
   } | null>;
   abstract reserveUsageEventUnscoped(
-    event: {
-      id: string;
-      companyId: string;
-      userId: string;
-      sessionId: string;
-      reservedMicrocents: number;
-      planSnapshot: SubscriptionPlan;
-      subscriptionStatusSnapshot: SubscriptionStatus;
-      allowanceMicrocentsSnapshot: number;
-      periodStart: Date;
-      periodEnd: Date;
-    },
+    event: AgentUsageReservationEvent,
     creditState?: AgentTurnCreditState,
   ): Promise<boolean>;
   abstract reserveAgentJobUsageEventUnscoped(event: AgentUsageReservationEvent): Promise<AgentUsageReservationOutcome>;

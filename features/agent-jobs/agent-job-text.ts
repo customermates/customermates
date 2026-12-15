@@ -1,5 +1,11 @@
-const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+const LONE_SURROGATE_SOURCE = "[\\uD800-\\uDBFF](?![\\uDC00-\\uDFFF])|(?<![\\uD800-\\uDBFF])[\\uDC00-\\uDFFF]";
+const LONE_SURROGATE = new RegExp(LONE_SURROGATE_SOURCE, "g");
+const ANY_LONE_SURROGATE = new RegExp(LONE_SURROGATE_SOURCE);
 const REPLACEMENT = "�";
+
+export function hasLoneSurrogate(text: string): boolean {
+  return ANY_LONE_SURROGATE.test(text);
+}
 
 function endsInsidePair(text: string): boolean {
   const last = text.charCodeAt(text.length - 1);

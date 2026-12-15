@@ -19,7 +19,7 @@ import { UNIPILE_MAX_LIMIT, paginateStep } from "../ingest/backfill/paginate";
 import { mapParticipantRecord, normalizeChatMessage } from "../chat-normalize";
 import { buildEmailMessage } from "../unipile.mappers";
 import { UnipileMessageSchema, UnipileEmailSchema } from "../unipile.schema";
-import { isEmailProvider } from "../provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { isUnipileRateLimit, isUnipileTransientError, getRetryAfterSeconds } from "../messaging.service";
 import { retryAfterPhrase } from "../retry-after.server";
 import type { ResyncThread, ResyncThreadRepo } from "./resync-thread.repo";

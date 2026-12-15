@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-export const CHART_TICK_COLOR = "var(--muted-foreground)";
-export const CHART_GRID_COLOR = "var(--border)";
+const CHART_TICK_COLOR = "var(--muted-foreground)";
+const CHART_GRID_COLOR = "var(--border)";
 export const CHART_FONT_SIZE = 11;
 export const CHART_MAX_BAR_SIZE = 40;
 
@@ -25,7 +25,7 @@ export const chartGridProps = {
 export const chartBarCursor = { fill: "var(--muted)", fillOpacity: 0.6, radius: 4 } as const;
 export const chartLineCursor = { stroke: "var(--border-strong)", strokeDasharray: "3 3", strokeWidth: 1 } as const;
 
-export function truncateLabel(text: string, maxWidth: number) {
+function truncateLabel(text: string, maxWidth: number) {
   const maxChars = Math.max(1, Math.floor(maxWidth / CHAR_WIDTH));
   if (text.length <= maxChars) return text;
   return `${text.slice(0, Math.max(1, maxChars - 1)).trimEnd()}…`;
@@ -33,7 +33,7 @@ export function truncateLabel(text: string, maxWidth: number) {
 
 const CATEGORY_TICK_ANGLE = 35;
 const CATEGORY_AXIS_HEIGHT = 30;
-export const ANGLED_TICK_MAX_WIDTH = 96;
+const ANGLED_TICK_MAX_WIDTH = 96;
 const ANGLED_TICK_SPACING = Math.ceil(CHART_FONT_SIZE * 1.5);
 
 export function estimateTextWidth(text: string) {

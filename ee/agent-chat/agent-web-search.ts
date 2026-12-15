@@ -3,6 +3,7 @@ import type { AgentSurface } from "./agent-surface-policy";
 import { gateway } from "ai";
 
 import { isUnattendedSurface } from "./agent-surface-policy";
+import { jsonObject } from "./agent-json";
 
 export const AGENT_WEB_SEARCH_TOOL_NAME = "web_search";
 export const AGENT_WEB_SEARCH_DEFAULT_RESULTS = 3;
@@ -27,12 +28,12 @@ export function agentWebSearchCallLimit(surface: AgentSurface): number {
 type AgentWebSearchStep = { content: readonly unknown[]; providerMetadata?: unknown };
 
 function billedAgentWebSearches(step: AgentWebSearchStep): number | null {
-  const billed = record(record(record(step.providerMetadata)?.gateway)?.gatewayToolCalls)?.exa_search;
+  const billed = jsonObject(jsonObject(jsonObject(step.providerMetadata)?.gateway)?.gatewayToolCalls)?.exa_search;
   return typeof billed === "number" && Number.isSafeInteger(billed) && billed >= 0 ? billed : null;
 }
 
 function isProviderWebSearchPart(raw: unknown, type: string) {
-  const part = record(raw);
+  const part = jsonObject(raw);
   return part?.type === type && part.toolName === AGENT_WEB_SEARCH_TOOL_NAME && part.providerExecuted === true;
 }
 
@@ -48,7 +49,7 @@ export function agentWebSearchChargeableCallsInStep(
   const billed = billedAgentWebSearches(step);
   if (billed !== null) return billed;
   return step.content.filter(
-    (raw) => isProviderWebSearchPart(raw, "tool-result") && isSuccessfulResult(record(raw)?.output),
+    (raw) => isProviderWebSearchPart(raw, "tool-result") && isSuccessfulResult(jsonObject(raw)?.output),
   ).length;
 }
 
@@ -76,10 +77,6 @@ export function getAgentWebSearchTool(options: AgentWebSearchOptions = {}) {
   return gateway.tools.exaSearch(agentWebSearchConfig(options));
 }
 
-export function record(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
-
 function canonicalHttpsSource(value: unknown): string | null {
   if (typeof value !== "string" || value.length > AGENT_WEB_SOURCE_MAX_LENGTH) return null;
 
@@ -94,14 +91,14 @@ function canonicalHttpsSource(value: unknown): string | null {
 }
 
 function addOutputSources(value: unknown, sources: Set<string>) {
-  const raw = record(value);
+  const raw = jsonObject(value);
   if (raw?.type !== undefined && raw.type !== "json") return;
-  const output = raw && "value" in raw ? record(raw.value) : raw;
+  const output = raw && "value" in raw ? jsonObject(raw.value) : raw;
   if (!output) return;
   const items = Array.isArray(output.results) ? output.results : Array.isArray(output.sources) ? output.sources : [];
 
   for (const item of items) {
-    const source = record(item);
+    const source = jsonObject(item);
     if (source?.type !== undefined && source.type !== "url") continue;
     const url = canonicalHttpsSource(source?.url);
     if (url) sources.add(url);
@@ -113,11 +110,11 @@ export function collectAgentWebSources(messages: readonly unknown[]): string[] {
   const sources = new Set<string>();
 
   for (const rawMessage of messages) {
-    const message = record(rawMessage);
+    const message = jsonObject(rawMessage);
     if (!message || !Array.isArray(message.content)) continue;
 
     for (const rawPart of message.content) {
-      const part = record(rawPart);
+      const part = jsonObject(rawPart);
       if (!part) continue;
 
       if (part.type === "tool-result" && part.toolName === AGENT_WEB_SEARCH_TOOL_NAME)

@@ -1,9 +1,15 @@
-import { PUBLIC_DEMO_ORIGIN } from "@/components/marketing/product-demo-src";
-import { SIGNUP_PATH } from "@/features/acquisition/signup-link";
-import { SIGNUP_JOB_QUERY_PARAM } from "@/features/onboarding-funnel/onboarding-job";
+import type { LandingCapture } from "@/core/fumadocs/schemas/landing-sections";
+
+import { SIGNUP_JOB_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
+import { PUBLIC_DEMO_ORIGIN } from "@/core/marketing/public-demo-origin";
+import { workspaceLocalePath } from "@/core/navigation/workspace-paths";
+import { DEMO_DEFAULT_SOLUTION_ID, findSolution } from "@/core/solutions/solution-catalog";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
-export type AdLandingCapture = "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record";
+export type AdLandingCapture = Extract<
+  LandingCapture,
+  "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record"
+>;
 
 export type AdLandingProof = { title: string; text: string };
 
@@ -48,7 +54,11 @@ export const AD_LANDING_SIGNUP_HREF = `${buildLocalePath(AD_LANDING_LOCALE, SIGN
 
 export const AD_LANDING_DEMO_LABEL = "Live-Demo ansehen";
 
-export const AD_LANDING_DEMO_HREF = `${PUBLIC_DEMO_ORIGIN}/de/w/kleine-unternehmen/dashboard`;
+export const AD_LANDING_DEMO_HREF = `${PUBLIC_DEMO_ORIGIN}${workspaceLocalePath(
+  AD_LANDING_LOCALE,
+  findSolution(DEMO_DEFAULT_SOLUTION_ID).workspaceSlugs[AD_LANDING_LOCALE],
+  "/dashboard",
+)}`;
 
 export const AD_LANDING_SELF_HOST_LABEL = "Lieber auf dem eigenen Server? Zur Community Edition";
 

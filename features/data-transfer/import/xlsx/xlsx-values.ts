@@ -2,7 +2,7 @@ import type { RecordFieldView, RecordRef, RecordScalar } from "@/features/record
 import type { RecordIdentityInput } from "@/features/records/record-identity.schema";
 import type { XlsxCell } from "./xlsx-workbook";
 
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "@/features/records/record-identity-provider";
 import { inferChannelProviders, normalizeChannelValue } from "@/features/records/channel-value";
 import { scalarMatchesType } from "@/features/records/record-model-validation";
 import {

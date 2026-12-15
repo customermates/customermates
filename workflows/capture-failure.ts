@@ -1,4 +1,5 @@
 import type { WorkflowTenant } from "./workflow-tenant";
+import type { WorkflowId } from "./registry";
 
 import { env } from "@/env";
 import { isExpectedError } from "@/core/errors/app-errors";
@@ -12,9 +13,9 @@ export function toWorkflowFailure(err: unknown): WorkflowFailure {
 }
 
 export async function reportFailure(
-  workflowName: string,
+  workflowName: WorkflowId,
   failure: WorkflowFailure,
-  tenant?: WorkflowTenant,
+  tenant?: WorkflowTenant | Pick<WorkflowTenant, "companyId">,
 ): Promise<void> {
   "use step";
   const error = new Error(failure.message || "Workflow failed");
@@ -33,7 +34,7 @@ export async function reportFailure(
     ErrorReporter.withScope((scope) => {
       scope.setContext("workflow", { workflowName });
       if (tenant) {
-        scope.setUser({ id: tenant.userId });
+        if ("userId" in tenant) scope.setUser({ id: tenant.userId });
         scope.setTag("companyId", tenant.companyId);
       }
       ErrorReporter.captureException(error);
@@ -44,7 +45,7 @@ export async function reportFailure(
 }
 reportFailure.maxRetries = 0;
 
-export async function reportWarning(workflowName: string, message: string, tenant?: WorkflowTenant): Promise<void> {
+export async function reportWarning(workflowName: WorkflowId, message: string, tenant?: WorkflowTenant): Promise<void> {
   "use step";
   if (env.NODE_ENV !== "production" || !errorReportingEnabled()) {
     console.warn(`[workflow:${workflowName}] ${message}`);

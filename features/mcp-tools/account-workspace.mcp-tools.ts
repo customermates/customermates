@@ -5,6 +5,7 @@ import type { McpToolResult } from "./mcp-tool";
 import type { WorkspaceSetupStatusView } from "@/ee/workspace-setup/workspace-setup-status";
 
 import { mcpInteractorFailure, runInteractor, toonResult } from "./utils";
+import { READ } from "./mcp-tool";
 
 import {
   getCreateWorkspaceInteractor,
@@ -85,7 +86,7 @@ export const listWorkspacesTool = {
     LIST_WORKSPACES_FIELDS +
     PLAN_FACTS_DESCRIPTION +
     " canCreateWorkspace tells whether this connection may create another workspace; only the first workspace a login creates starts with the free trial, so a later one cannot be used and Mate cannot build it until a plan is chosen at the choosePlanUrl returned when it is created. With an API key only the key's own workspace is listed.",
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: READ,
   scope: "account" as const,
   inputSchema: z.object({}),
   outputSchema: listWorkspacesOutputSchema(WorkspacePlanFactsSchema),
@@ -285,7 +286,7 @@ export const getWorkspaceSetupStatusTool = {
   description:
     "Reports the Mate setup of the workspace: status interview, planning, planned, building, completed or failed, the plan generation state with its error, the build phases (knowledgeBase, dataModel, views, records, dashboard) with status and error, the current phase, the Knowledge Base pages planned and written, and finishedAt. " +
     "Only reads: a setup that the workspace creation started from a description moves from planned to building on the server by itself as soon as its plan is ready, whether or not anyone reads the status; a setup started in the app waits for the owner to confirm the plan there. status null means no setup ran; available false carries the reason, such as configured for a workspace that already has lists.",
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: READ,
   inputSchema: z.object({}),
   outputSchema: SetupStatusOutputSchema,
   execute: () => runInteractor(getGetWorkspaceSetupStatusInteractor().invoke(), setupStatusResult),

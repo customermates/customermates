@@ -126,7 +126,7 @@ describe("Vercel build safety", () => {
     const removed = (removal ?? "").split(" ");
 
     expect(patched.length).toBeGreaterThan(0);
-    expect(install).toBe("yarn install --check-files");
+    expect(install).toBe("yarn install --frozen-lockfile --check-files");
     expect(removed.slice(0, 2)).toEqual(["rm", "-rf"]);
     expect(removed.slice(2).sort()).toEqual(patched.map((name) => `node_modules/${name}`).sort());
   });

@@ -1,12 +1,12 @@
-import type { EntitlementFeature } from "@/ee/subscription/entitlements";
-import type { EntitlementSubscriptionRepo } from "@/ee/subscription/entitlement-subscription.repo";
+import type { EntitlementFeature } from "./entitlements";
+import type { EntitlementSubscriptionRepo } from "./entitlement-subscription.repo";
 import type { AppLocale } from "@/i18n/locale-registry";
 
 import type { z } from "zod";
 import { getTranslations } from "next-intl/server";
 
 import { createZodError } from "@/core/validation/validation.utils";
-import { effectivePlanId, getEntitlements, isOnFreePlan, isSubscriptionUsable } from "@/ee/subscription/entitlements";
+import { effectivePlanId, getEntitlements, isOnFreePlan, isSubscriptionUsable } from "./entitlements";
 import { getTranslator } from "@/i18n/get-translator";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { env } from "@/env";

@@ -23,7 +23,7 @@ import { env } from "@/env";
 import { demoWorkspacesForUiLocale } from "@/core/solutions/demo-workspace-filter";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { isAgentChatAvailable } from "@/ee/agent-chat/agent-availability";
-import { RootStoreProvider } from "@/core/stores/root-store.provider";
+import { RootStoreProvider } from "@/app/stores/root-store.provider";
 import { DEFAULT_LOCALE, isRoutingLocale } from "@/i18n/locale-registry";
 import { unwrapValidated } from "@/core/validation/validation.utils";
 import { ForbiddenError } from "@/core/errors/app-errors";

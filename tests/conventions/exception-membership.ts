@@ -13,55 +13,23 @@ type Registry = RegistryShape & { name: string; base?: { file: string; name: str
 const registries = (...names: string[]): Registry[] => names.map((name) => ({ name }));
 
 export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
+  "background-tenant-boundary.test.ts": registries("UNAUTHENTICATED_TENANT_EXCEPTIONS"),
   "design-system.test.ts": registries(
-    "TABS_ALLOWLIST",
-    "OVERLAY_PRIMITIVE_EXEMPTIONS",
-    "OVERLAY_PRIMITIVE_ALLOWLIST",
-    "DESTRUCTIVE_ALLOWLIST",
-    "DESTRUCTIVE_EXEMPTIONS",
-    "TOP_BAR_ALLOWLIST",
-    "VALUE_RENDERER_ALLOWLIST",
+    "RADIX_PRIMITIVE_ALLOWLIST",
     "COLOR_EXEMPTIONS",
-    "COLOR_ALLOWLIST",
     "INLINE_SVG_EXEMPTIONS",
-    "INLINE_SVG_ALLOWLIST",
-    "KEY_CAP_ALLOWLIST",
     "NATIVE_TITLE_EXEMPTIONS",
-    "NATIVE_TITLE_ALLOWLIST",
   ),
   "design-unification.test.ts": registries(
-    "LIST_ICON_ALLOWLIST",
-    "ANIMATED_BLUR_ALLOWLIST",
-    "LOCAL_FILTER_UI_ALLOWLIST",
-    "FOCUS_LINK_ALLOWLIST",
-    "ROW_MENU_ALLOWLIST",
     "TABLE_ROW_MENU_EXEMPTIONS",
-    "TABLE_ROW_MENU_ALLOWLIST",
     "NON_STANDARD_CHIP_ALLOWLIST",
-    "INLINE_HINT_ALLOWLIST",
     "HAND_BUILT_REVEAL_ALLOWLIST",
   ),
-  "form-footer-actions.test.ts": registries(
-    "EXEMPT",
-    "NOT_YET_MIGRATED",
-    "SAVE_LIKE_KEY_EXEMPT",
-    "SAVE_LIKE_KEY_NOT_YET_MIGRATED",
-  ),
-  "prisma-model-ownership.test.ts": registries("ALLOWLIST"),
+  "form-footer-actions.test.ts": registries("EXEMPT", "SAVE_LIKE_KEY_EXEMPT"),
   "raw-sql-tenancy.test.ts": registries("ALLOWLIST"),
-  "settings-area-and-contact-values.test.ts": registries(
-    "RETIRED_ROUTE_ALLOWLIST",
-    "CONTACT_LINK_EXEMPTIONS",
-    "CONTACT_LINK_ALLOWLIST",
-  ),
-  "ui-wording.test.ts": registries(
-    "SHARED_ACTION_WORD_EXEMPTIONS",
-    "SHARED_ACTION_WORD_ALLOWLIST",
-    "GERMAN_TERM_EXEMPTIONS",
-    "GERMAN_TERM_ALLOWLIST",
-    "RETIRED_TERM_ALLOWLIST",
-  ),
+  "ui-wording.test.ts": registries("SHARED_ACTION_WORD_EXEMPTIONS", "GERMAN_TERM_EXEMPTIONS"),
   "i18n-parity.test.ts": registries("ALLOWED_LOCALIZED_NUMBERS", "ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS"),
+  "interactor-error-contract.test.ts": registries("CLIENT_ACCESS_ERROR_ALLOWLIST"),
   "locale-consumer-audit.test.ts": registries(
     "ALLOWED",
     "ALLOWED_AMBIENT_FORMATTING_SITES",
@@ -69,13 +37,16 @@ export const REGISTRY_FILES: Readonly<Record<string, readonly Registry[]>> = {
     "ALLOWED_LOCALE_BRANCHING",
     "ALLOWED_LOCALE_KEYED_TABLES",
   ),
+  "di-boundaries.test.ts": registries("STEP_REPOSITORY_ALLOWLIST"),
+  "migration-order.test.ts": registries("SHARED_TIMESTAMP_EXCEPTIONS"),
   "docs-app-links.test.ts": registries("NOT_YET_CONVERTED"),
   "docs-fixed-host.test.ts": registries("ALLOWED"),
   "no-comments.test.ts": registries("FILE_ALLOWLIST"),
   "operator-access-boundary.test.ts": registries("UNDECORATED_ALLOWLIST"),
-  "overlay-contract.test.ts": registries("FIXED_SURFACE_ALLOWLIST"),
-  "prisma-tenant-fk.test.ts": registries("TENANT_FK_ALLOWLIST"),
-  "repo-naming.test.ts": registries("OR_THROW_ALLOWLIST"),
+  "overlay-contract.test.ts": registries("FIXED_SURFACE_ALLOWLIST", "DETACHED_PANEL_EXEMPTIONS"),
+  "page-state-contract.test.ts": registries("PAGE_VIEW_SWITCH_EXCEPTIONS"),
+  "prisma-tenant-fk.test.ts": registries("TENANT_FK_ALLOWLIST", "TENANT_KEY_EXCEPTIONS"),
+  "radix-id-references.test.ts": registries("PANELLESS_SEGMENT_ALLOWLIST"),
   "rest-openapi-coverage.test.ts": registries("SPEC_EXEMPT_PATHS"),
   "runtime-console.test.ts": registries("ALLOWED_CALLS"),
   "tenant-write-scoping.test.ts": registries("GUARD_EXEMPT_MODELS"),
@@ -87,10 +58,24 @@ const RULE_PARAMETER_CONSTANTS: Readonly<Record<string, string>> = {
   "exception-membership.ts#REVIEWED_EXCEPTION_ALLOWLIST":
     "the reviewed-addition ledger of this check; the pipeline allowlist count rejects its growth",
   "no-comments.test.ts#ALLOWED_DIRECTIVE": "applicability: lint, TypeScript and Prettier directives are not comments",
-  "prisma-model-ownership.test.ts#ALLOWLIST_CEILING": "a size ceiling, not a member list",
   "raw-sql-tenancy.test.ts#ALLOWLIST_CEILING": "a size ceiling, not a member list",
   "walk.ts#SKIPPED_DIRECTORIES": "dependencies, build output and run artifacts that are not repository sources",
 };
+
+const RAW_SQL_REASON_IN_TEST = "unresolved C06: the reason is the entry's value in raw-sql-tenancy.test.ts";
+const TENANT_KEY_REASON_IN_TEST = "unresolved C06: the reason is the entry's value in prisma-tenant-fk.test.ts";
+const PAGE_VIEW_SWITCH_FOLLOW_UP =
+  "unresolved C02: a page view without its own page-state switch, found when the list became a glob on 2026-12-14";
+const STEP_REPOSITORY_FOLLOW_UP =
+  "unresolved C06: workflow steps call repository getters directly; wrapping them in @SystemInteractor classes or changing the rule in architecture.md is open";
+const CLIENT_ACCESS_ERROR_FOLLOW_UP =
+  "unresolved C12: a client store throws a server access error to steer a toast; replacing it with a typed result is its own change";
+const DETACHED_PANEL_REASON =
+  "unresolved C01: a label or decoration placed outside its anchor, not a dropdown panel; the class-order-free check of 2026-12-14 found it";
+const SHARED_TIMESTAMP_REASON =
+  "unresolved C06: two applied migrations share a timestamp; the rule of 2026-12-14 stops new pairs, renaming applied ones is not safe";
+const PANELLESS_SEGMENT_FOLLOW_UP =
+  "unresolved C01: setting controls: false removes an aria-controls that screen readers announce, a visible change for its own pull request";
 
 const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: fr:NavigationBar.notifications":
@@ -102,14 +87,6 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: fr:AgentChat.activity.counted.messages":
     "unresolved C09: French spells the plural count of conversations exactly as English does",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:SourceBadge.label":
-    "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pl:HomepagePricing.selfHosted.period":
-    "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:HomepagePricing.selfHosted.period":
-    "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pl:HomepagePricing.compare.openSource":
-    "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:HomepagePricing.compare.openSource":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: nl:Common.filters.palette.appliedCount":
     "unresolved C09: Dutch uses the English loanword or unit (record, filter, tone of voice)",
@@ -181,8 +158,8 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
   "i18n-parity.test.ts#ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS: pt:OnboardingWizard.ai.choices.openai":
     "unresolved C09: product or brand name, URL or person name identical in every language (locale launch)",
-  "design-system.test.ts#COLOR_EXEMPTIONS: components/ai-connection/ai-client-logo.tsx":
-    "unresolved C01: third-party brand mark in its own brand colors",
+  "design-system.test.ts#RADIX_PRIMITIVE_ALLOWLIST: app/[locale]/(protected)/onboarding/wizard/components/setup/setup-choice-chips.tsx":
+    "unresolved C01: onboarding setup chips use the raw Radix checkbox and radio group until they move to components/ui",
   "design-system.test.ts#COLOR_EXEMPTIONS: ee/messaging/email-settings.ts":
     "unresolved C01: email documents render without the app color tokens",
   "design-system.test.ts#COLOR_EXEMPTIONS: ee/messaging/email-styles.ts":
@@ -230,25 +207,70 @@ const REVIEWED_EXCEPTION_ALLOWLIST: Readonly<Record<string, string>> = {
   "form-footer-actions.test.ts#SAVE_LIKE_KEY_EXEMPT: Inbox.compose.updateDraft":
     "unresolved C03: labels a different action than Save",
   "raw-sql-tenancy.test.ts#ALLOWLIST: ee/agent-chat/prisma-agent-chat.repository.ts:PrismaAgentChatRepo.admitsHostedAiGlobalSpend on AgentUsageEvent":
-    "unresolved C06: platform-wide hosted AI spend admission sums every workspace's reservations under the global admission lock",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: ee/agent-chat/prisma-agent-chat.repository.ts:PrismaAgentChatRepo.releaseStaleRetrievalReservations on AgentUsageEvent":
-    "unresolved C06: the stale retrieval sweep releases expired reservations of every workspace when no companyId is given",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: features/company/prisma-company.repository.ts:PrismaCompanyRepo.deleteWorkflowRunsUnscoped on workflow.${table}, workflow.workflow_runs":
-    "unresolved C06: workspace deletion removes workflow engine runs whose input names the deleted companyId",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: ee/operator/prisma-operator.repository.ts:PrismaOperatorRepo.getUserSummaryUnscoped on AuthUser, User":
-    "unresolved C06: operator console platform summary counts verified members across all workspaces",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: ee/operator/prisma-operator.repository.ts:PrismaOperatorRepo.listWorkspaceTagsUnscoped on Company":
-    "unresolved C06: operator console lists the distinct workspace tags of all companies",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: features/records/prisma-record.repository.ts:PrismaRecordRepo.claimDueUnscoped on RecordOperation, RecordSchemaState":
-    "unresolved C06: the record operation sweep leases due operations across workspaces with one FOR UPDATE SKIP LOCKED claim",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: features/user/prisma-user.repository.ts:PrismaUserRepo.findAuthUserCompanyIdForUpdateUnscoped on AuthUser":
-    "unresolved C06: pre-tenant registration locks the signed-in AuthUser row by id to learn which workspace it is bound to",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: prisma/seeds/run.ts:runSyntheticSeed on AgentMessage":
-    "unresolved C06: seed fix-up resets the global AgentMessage sequence to the highest seeded value",
+    RAW_SQL_REASON_IN_TEST,
   "raw-sql-tenancy.test.ts#ALLOWLIST: features/wiki/prisma-wiki-section.repository.ts:PrismaWikiSectionRepo.findCompaniesWithStaleSectionsUnscoped on WikiPage":
-    "unresolved C06: the daily Knowledge Base section sync finds the workspaces with stale sections across all companies",
+    RAW_SQL_REASON_IN_TEST,
   "prisma-tenant-fk.test.ts#TENANT_FK_ALLOWLIST: DocsSection":
     "unresolved C06: DocsSection replaces the reviewed DocsChunk table, the platform-wide docs corpus without companyId",
+  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx":
+    PANELLESS_SEGMENT_FOLLOW_UP,
+  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/notification-preferences-card.tsx":
+    PANELLESS_SEGMENT_FOLLOW_UP,
+  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/components/notifications/notifications-panel.tsx":
+    PANELLESS_SEGMENT_FOLLOW_UP,
+  "radix-id-references.test.ts#PANELLESS_SEGMENT_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-graph-view.tsx":
+    PANELLESS_SEGMENT_FOLLOW_UP,
+  "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: app/[locale]/(protected)/w/[workspace]/calendar/components/planner-timeline.tsx":
+    DETACHED_PANEL_REASON,
+  "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-calendar-drag.tsx":
+    DETACHED_PANEL_REASON,
+  "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: components/data-view/row-actions.tsx": DETACHED_PANEL_REASON,
+  "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: components/forms/form-control-row.tsx": DETACHED_PANEL_REASON,
+  "overlay-contract.test.ts#DETACHED_PANEL_EXEMPTIONS: components/ui/sidebar.tsx": DETACHED_PANEL_REASON,
+  "interactor-error-contract.test.ts#CLIENT_ACCESS_ERROR_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store.ts":
+    CLIENT_ACCESS_ERROR_FOLLOW_UP,
+  "interactor-error-contract.test.ts#CLIENT_ACCESS_ERROR_ALLOWLIST: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts.store.ts":
+    CLIENT_ACCESS_ERROR_FOLLOW_UP,
+  "background-tenant-boundary.test.ts#UNAUTHENTICATED_TENANT_EXCEPTIONS: scripts/record-scale-engine-local.ts":
+    "unresolved C06: a local benchmark script dynamically imports tenant-context; the dynamic-import check of 2026-12-14 found it",
+  "di-boundaries.test.ts#STEP_REPOSITORY_ALLOWLIST: workflows/agent-turn.ts": STEP_REPOSITORY_FOLLOW_UP,
+  "di-boundaries.test.ts#STEP_REPOSITORY_ALLOWLIST: workflows/reconcile-routine-runs.ts": STEP_REPOSITORY_FOLLOW_UP,
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/operator/components/usage/operator-usage-page-view.tsx":
+    PAGE_VIEW_SWITCH_FOLLOW_UP,
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/calendar/components/planner-page-view.tsx":
+    PAGE_VIEW_SWITCH_FOLLOW_UP,
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/configure/components/configure-page-view.tsx":
+    PAGE_VIEW_SWITCH_FOLLOW_UP,
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/notifications/components/notifications-page-view.tsx":
+    PAGE_VIEW_SWITCH_FOLLOW_UP,
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/workspaces-page-view.tsx":
+    PAGE_VIEW_SWITCH_FOLLOW_UP,
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connections-page-view.tsx":
+    PAGE_VIEW_SWITCH_FOLLOW_UP,
+  "page-state-contract.test.ts#PAGE_VIEW_SWITCH_EXCEPTIONS: app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/activity/activity-page-view.tsx":
+    PAGE_VIEW_SWITCH_FOLLOW_UP,
+  "migration-order.test.ts#SHARED_TIMESTAMP_EXCEPTIONS: 20260427000000": SHARED_TIMESTAMP_REASON,
+  "migration-order.test.ts#SHARED_TIMESTAMP_EXCEPTIONS: 20261106120000": SHARED_TIMESTAMP_REASON,
+  "migration-order.test.ts#SHARED_TIMESTAMP_EXCEPTIONS: 20261116120000": SHARED_TIMESTAMP_REASON,
+  "migration-order.test.ts#SHARED_TIMESTAMP_EXCEPTIONS: 20261117120000": SHARED_TIMESTAMP_REASON,
+  "prisma-tenant-fk.test.ts#TENANT_KEY_EXCEPTIONS: AuthUser": TENANT_KEY_REASON_IN_TEST,
+  "prisma-tenant-fk.test.ts#TENANT_KEY_EXCEPTIONS: BillingUsageInterval": TENANT_KEY_REASON_IN_TEST,
+  "prisma-tenant-fk.test.ts#TENANT_KEY_EXCEPTIONS: BillingUsageWorkspace": TENANT_KEY_REASON_IN_TEST,
+  "prisma-tenant-fk.test.ts#TENANT_KEY_EXCEPTIONS: MessagingInboundEvent": TENANT_KEY_REASON_IN_TEST,
   "ui-wording.test.ts#SHARED_ACTION_WORD_EXEMPTIONS: AgentChat.approval.rejectAction":
     "unresolved C08: the cancel-label footer rule reserves Common.actions.cancel for the shared footer",
   "ui-wording.test.ts#GERMAN_TERM_EXEMPTIONS: Cancelled":

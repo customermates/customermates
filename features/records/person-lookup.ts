@@ -7,7 +7,7 @@ export type RecordWriter = { invoke(input: MutateRecordInput): Validated<RecordO
 
 export type PersonLookup = Pick<RecordRepo, "getIdentityOwnersCompanyWide">;
 
-export type PersonLink = { typeId: string; relationshipId: string; nameFieldId: string | null };
+type PersonLink = { typeId: string; relationshipId: string; nameFieldId: string | null };
 
 export type RecordLink = { relationId: string; direction: "outgoing" | "incoming"; record: RecordRef };
 

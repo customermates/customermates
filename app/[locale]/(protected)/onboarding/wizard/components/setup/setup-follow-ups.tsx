@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
@@ -8,6 +8,7 @@ import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-f
 
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
 
@@ -58,7 +59,7 @@ export const SetupFollowUpsFooter = observer(function SetupFollowUpsFooter() {
           else runUserAction(store.confirmFollowUps);
         }}
       >
-        {store.pending === "followUps" ? <Loader2 className="animate-spin motion-reduce:animate-none" /> : null}
+        {store.pending === "followUps" ? <ButtonSpinner /> : null}
 
         {t("OnboardingWizard.continue")}
 

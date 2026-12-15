@@ -35,7 +35,7 @@ const { RecordConfigurationWriter } = await import("../record-configuration-writ
 const { MutateRecordInteractor } = await import("../mutate-record.interactor");
 const { RecordTrashService } = await import("../record-trash.service");
 const { GetRecordInteractor } = await import("../get-record.interactor");
-const { ApplyRecordConfigurationInteractor } = await import("../configure-records.interactor");
+const { ApplyRecordConfigurationInteractor } = await import("../apply-record-configuration.interactor");
 const { createCrmPreset, presetId } = await import("../crm-preset");
 const { createTestRecordOperationService, createTestRecordRepo } = await import("@/tests/helpers/record-repository");
 

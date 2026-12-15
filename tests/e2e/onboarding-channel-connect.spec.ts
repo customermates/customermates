@@ -1,13 +1,13 @@
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { expect, test } from "./fixtures";
+import { cloudOnly, expect, test } from "./fixtures";
 import { localWebhookSecret } from "./local-email-provider.mjs";
 import { localE2eEnvironment } from "./local-environment";
-import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
-import { anyWorkspaceUrlPattern } from "./app-paths";
+import { clickHydrated, expectHydrated } from "./workspace-switching";
+import { anyWorkspaceUrlPattern, publicPath } from "./app-paths";
 
-test.skip(e2eAppMode() !== "cloud", "Channels connect only in the cloud");
+cloudOnly("Channels connect only in the cloud");
 
 const steps = englishMessages.OnboardingWizard.steps;
 
@@ -47,7 +47,7 @@ test("a mailbox connected in the onboarding channel step returns to that step an
     },
   ]);
 
-  await page.goto("/en/onboarding");
+  await page.goto(publicPath("/onboarding"));
   const choices = page.getByRole("group", {
     name: englishMessages.OnboardingChoice.optionsLabel,
     exact: true,

@@ -15,7 +15,7 @@ vi.mock("@/env", () => ({
     BASE_URL: "https://crm.example.com",
   },
 }));
-vi.mock("@/core/auth/better-auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
+vi.mock("@/features/auth/better-auth", () => ({ auth: { api: { getSession: vi.fn() } } }));
 
 import proxy from "@/proxy";
 import {

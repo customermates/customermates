@@ -2657,8 +2657,6 @@
       "light": "Jasny",
       "system": "Systemowy"
     },
-    "unlimited": "bez limitu",
-    "unlimitedByContract": "indywidualny",
     "unnamed": "Bez nazwy",
     "unsavedChanges": "Niezapisane zmiany",
     "updatedOn": "Zaktualizowano {date}",
@@ -3636,7 +3634,6 @@
     "helpAndFeedback": "Pomoc",
     "imprint": "Impressum",
     "legal": "Pomoc i informacje prawne",
-    "listedOnPlatform": "Widziani na {platform}",
     "privacy": "Prywatność",
     "privacyChoices": "Ustawienia prywatności",
     "product": "Produkt",
@@ -3679,39 +3676,8 @@
   },
   "HomepagePricing": {
     "cloud": {
-      "badge": "Popularny",
-      "compareText": "Porównaj plany",
-      "ctaText": "Rozpocznij bezpłatny okres próbny",
-      "featureBusiness": "Business: {accounts, plural, one {# konto na użytkownika} few {# konta na użytkownika} many {# kont na użytkownika} other {# konta na użytkownika}}, udostępnianie skrzynki odbiorczej dla całych kont i priorytetowe wsparcie",
-      "featureFree": "Free: wypróbuj samodzielnie, {members, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}} i {records} rekordów",
-      "featurePro": "Pro: ujednolicona skrzynka odbiorcza, {accounts, plural, one {# połączone konto na użytkownika} few {# połączone konta na użytkownika} many {# połączonych kont na użytkownika} other {# połączonego konta na użytkownika}}",
-      "featureStarter": "Starter: podstawowy CRM",
-      "period": "/ użytkownik / miesiąc",
-      "price": "od {price}",
-      "tag": "Zarządzane za ciebie; baza danych w regionie UE. Inni dostawcy mogą przetwarzać dane gdzie indziej.",
-      "title": "Cloud"
-    },
-    "compare": {
-      "cancelAnytime": "Rezygnacja w dowolnym momencie",
-      "gdpr": "Baza danych w regionie UE; bez deklaracji certyfikacji",
-      "noLimits": "Przejrzyste plany",
-      "openSource": "Source available"
-    },
-    "eyebrow": "Cennik",
-    "selfHosted": {
-      "ctaText": "Pobierz",
-      "featureApi": "Udokumentowane interfejsy API, MCP i webhooków",
-      "featureCommunity": "Wsparcie społeczności",
-      "featureN8n": "Interfejsy dla osobnej instancji n8n",
-      "featureRecords": "Podstawowe rekordy CRM",
-      "featureUsers": "Użytkownicy przestrzeni roboczej",
-      "period": "Community Edition",
-      "price": "Za darmo",
-      "tag": "Uruchom Community Edition (source-available) i PostgreSQL na własnym serwerze przez Docker Compose w zakresie planu Starter, bezpłatnie do użytku wewnętrznego, bez skrzynki odbiorczej i hostowanego AI. Usługi zewnętrzne pozostają osobno.",
-      "title": "Samodzielny hosting"
-    },
-    "subtitle": "Przejrzyste plany, bez ukrytych kosztów. Hostuj bezpłatną Community Edition samodzielnie na własne potrzeby firmy; usługi zewnętrzne pozostają osobno. Albo zacznij bezpłatny okres próbny w Cloud, bez karty kredytowej.",
-    "title": "Prosto, uczciwie, po europejsku"
+      "ctaText": "Rozpocznij bezpłatny okres próbny"
+    }
   },
   "HomepageWorkspacePrompt": {
     "live": "Przestrzeń robocza na żywo, kliknij i sprawdź",
@@ -4213,6 +4179,7 @@
       "jobLinkedin": "Ciepłe relacje na LinkedIn",
       "linkedinCrm": "CRM dla LinkedIn",
       "mcpDocs": "Dokumentacja MCP",
+      "menu": "Menu",
       "n8n": "Automatyzacja n8n",
       "openExampleWorkspace": "Otwórz tę przykładową przestrzeń roboczą",
       "pillarData": "Dane",
@@ -4892,7 +4859,7 @@
     "emptyBody": "Zmień wyszukiwanie lub filtry, aby poszerzyć listę.",
     "emptyTitle": "Żadna przestrzeń robocza nie pasuje do tych filtrów",
     "fileStorage": {
-      "description": "Miejsce, które każdy aktywny użytkownik dodaje do współdzielonej pamięci plików przestrzeni roboczej. Bez wartości każdy użytkownik dodaje 50 GB.",
+      "description": "Miejsce, które każdy aktywny użytkownik dodaje do współdzielonej pamięci plików przestrzeni roboczej. Bez wartości każdy użytkownik dodaje {size} GB.",
       "label": "Miejsce na pliki na użytkownika (GB)",
       "title": "Miejsce na pliki Enterprise"
     },

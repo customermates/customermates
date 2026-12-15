@@ -1,7 +1,7 @@
 import { act, createElement, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { RecordActivitiesResult } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivitiesResult } from "@/features/activities/activities.schema";
 
 const mocked = vi.hoisted(() => ({
   action: vi.fn(),
@@ -16,7 +16,12 @@ function setParams(params: Record<string, string>) {
   for (const listener of mocked.paramListeners) listener();
 }
 const rootStore = {
+  dataViewActions: { saveDataViewStateAction: vi.fn(), selectDataViewAction: vi.fn(() => Promise.resolve()) },
   localeStore: { getTranslation: (key: string) => key },
+  recordActivityActions: {
+    getRecordActivitiesAction: mocked.action,
+    getRecordActivityPresentationAction: mocked.presentation,
+  },
   recordWorkspaceStore: {
     subscribe: (fn: () => unknown) => {
       mocked.listeners.add(fn);
@@ -49,10 +54,6 @@ vi.mock("@/components/data-view/header/filter-popover", () => ({
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () => (key: string) => key,
-}));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({
-  getRecordActivitiesAction: mocked.action,
-  getRecordActivityPresentationAction: mocked.presentation,
 }));
 vi.mock("@/i18n/navigation", () => ({
   useWorkspaceSlug: () => mocked.slug,

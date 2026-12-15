@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import type { Data } from "@/core/validation/validation.utils";
 import type { P13nEntry } from "./prisma-p13n.repository";
+import type { GetP13nRepo } from "./get-p13n.repo";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
@@ -13,10 +14,6 @@ import { P13nEntrySchema } from "./p13n.schema";
 const Schema = z.object({ p13nId: z.string().min(1) });
 
 export type GetP13nData = Data<typeof Schema>;
-
-export abstract class GetP13nRepo {
-  abstract getP13n(p13nId: string): Promise<P13nEntry | undefined>;
-}
 
 @AllowInDemoMode
 @TenantInteractor()

@@ -102,6 +102,8 @@ function setup(options: {
     subscriptionService as never,
     deleteAccountsForPlan as never,
     emailService as never,
+    { syncUnscoped: vi.fn().mockResolvedValue(undefined) },
+    { recordFunnelEventUnscoped: vi.fn().mockResolvedValue(undefined) },
   );
   const mails = () =>
     emailService.send.mock.calls.map(([args]) => ({

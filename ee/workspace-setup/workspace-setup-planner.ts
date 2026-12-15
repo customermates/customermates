@@ -11,6 +11,7 @@ import type { PlanKnowledgeWire, PlanModelWire, PlanViewsWire, PlanWire } from "
 
 import { z } from "zod";
 
+import * as ErrorReporter from "@/core/observability/server";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { SOLUTION_TEMPLATES } from "@/core/solutions/solution-templates";
 import { templateSetupPlan } from "@/core/templates/template-setup-plan";
@@ -368,7 +369,8 @@ export class WorkspaceSetupPlanner extends UserAccessor {
     let prepared;
     try {
       prepared = await this.configurations.prepare(compiled.data, model, await this.policy.load());
-    } catch {
+    } catch (error) {
+      ErrorReporter.captureException(error, { tags: { kind: "workspace-setup-model-prepare" } });
       return [{ path: "recordModel", message: "The record model change is not valid." }];
     }
     const resolver = createSetupResolver(plan, { model: prepared.model, references: prepared.preview.references });

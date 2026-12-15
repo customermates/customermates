@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RootStore } from "@/core/stores/root.store";
 import { observable, runInAction } from "mobx";
 import type { RecordEditorStore } from "../record-editor.store";
-import { RecordDetailLayoutStore } from "@/core/stores/record-detail-layout.store";
+import { RecordDetailLayoutStore } from "@/app/stores/record-detail-layout.store";
 import type { RecordDetailLayoutResult } from "@/features/records/record-detail-layout.schema";
 
 const context = vi.hoisted(() => ({ root: null as unknown as RootStore, composeBody: false }));

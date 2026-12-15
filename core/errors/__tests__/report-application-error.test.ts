@@ -73,3 +73,51 @@ describe("reportApplicationError", () => {
     expect(toast).not.toHaveBeenCalled();
   });
 });
+
+describe("captureApplicationError", () => {
+  it("captures an unexpected error and never shows a toast", async () => {
+    const { errors, showDialog, toast } = await freshModule();
+    const error = new Error("boom");
+
+    errors.captureApplicationError(error);
+
+    expect(harness.captureError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(toast).not.toHaveBeenCalled();
+    expect(showDialog).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["a typed workspace-changed result", { ok: false, failure: { kind: "conflict", issues: [ISSUE] } }],
+    ["a redacted workspace-changed error", Object.assign(new Error("redacted"), { digest: DIGEST })],
+  ])("captures nothing and opens no dialog for %s", async (_shape, failure) => {
+    const { errors, showDialog, toast } = await freshModule();
+
+    errors.captureApplicationError(failure);
+
+    expect(harness.captureError).not.toHaveBeenCalled();
+    expect(showDialog).not.toHaveBeenCalled();
+    expect(toast).not.toHaveBeenCalled();
+    expect(errors.hasWorkspaceChanged()).toBe(false);
+  });
+
+  it("captures nothing once the tab's workspace changed", async () => {
+    const { errors, toast } = await freshModule();
+
+    errors.notifyWorkspaceChanged();
+    errors.captureApplicationError(new Error("late failure"));
+
+    expect(harness.captureError).not.toHaveBeenCalled();
+    expect(toast).not.toHaveBeenCalled();
+  });
+
+  it("captures nothing on a demo host", async () => {
+    const { errors, toast } = await freshModule();
+    vi.stubGlobal("window", { location: { hostname: "demo.example.com" } });
+
+    errors.captureApplicationError(new Error("boom"));
+
+    vi.unstubAllGlobals();
+    expect(harness.captureError).not.toHaveBeenCalled();
+    expect(toast).not.toHaveBeenCalled();
+  });
+});

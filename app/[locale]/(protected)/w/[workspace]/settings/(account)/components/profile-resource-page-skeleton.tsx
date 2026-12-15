@@ -62,10 +62,6 @@ function ProfileResourcePageSkeleton({ animated = true, resource }: Props & { re
   );
 }
 
-export function ApiKeysPageSkeleton(props: Props) {
-  return <ProfileResourcePageSkeleton {...props} resource="api-keys" />;
-}
-
 export function ConnectedAccountsPageSkeleton(props: Props) {
   return <ProfileResourcePageSkeleton {...props} resource="connected-accounts" />;
 }

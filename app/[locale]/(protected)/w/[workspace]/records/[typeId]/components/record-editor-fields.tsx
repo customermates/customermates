@@ -32,8 +32,7 @@ import { cn } from "@/core/utils/cn";
 const DERIVATION_ICONS = { calculation: Sigma, lookup: Link2, saved: Camera } as const;
 
 export function recordNameField(store: RecordEditorStore) {
-  const type = store.presentation.model.types.find((type) => type.id === store.presentation.typeId);
-  return store.presentation.model.fields.find((field) => field.id === type?.primaryFieldId && !field.archived);
+  return store.presentation.model.fields.find((field) => field.id === store.type?.primaryFieldId && !field.archived);
 }
 
 export const RecordNameHeading = observer(function RecordNameHeading({

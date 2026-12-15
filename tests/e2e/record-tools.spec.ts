@@ -452,7 +452,7 @@ test("shows the API key a record was changed through next to the person in its h
     await expect(history.getByRole("button", { name: /via Zapier sync/ })).toHaveCount(2);
     const agent = history.getByRole("button", { name: /via Claude Desktop/ });
     await expect(agent).toHaveCount(1);
-    await expect(agent.locator("h3")).toContainText("via Claude Desktop");
+    await expect(agent).toContainText("via Claude Desktop");
     await history.screenshot({ path: testInfo.outputPath("record-history-via.png"), animations: "disabled" });
 
     await agent.click();

@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useFilterOperatorLabel } from "@/components/data-view/filter-modal/use-filter-operator-label";
+import { useFilterOperatorLabel } from "@/components/data-view/filter-palette/use-filter-operator-label";
 
 type MenuProps = {
   operators: FilterOperatorKey[];

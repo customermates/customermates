@@ -14,13 +14,13 @@ import { REPO_ROOT, walkFiles } from "./walk";
 // every static check green. This test re-derives the set from source so the list cannot drift.
 const MARKETING_ROOTS = [
   join("app", "[locale]", "(static)"),
-  join("app", "components", "public-navbar.tsx"),
-  join("app", "components", "footer.tsx"),
-  join("app", "components", "footer-content.tsx"),
-  join("app", "components", "footer-badges.tsx"),
-  join("app", "components", "navigation", "public-navbar-menu.tsx"),
-  join("app", "components", "navigation", "public-navbar-model.ts"),
-  join("app", "components", "navigation", "public-navbar-sign-out-button.tsx"),
+  join("app", "components", "public-navigation", "public-navbar.tsx"),
+  join("app", "components", "footer", "footer.tsx"),
+  join("app", "components", "footer", "footer-content.tsx"),
+  join("app", "components", "footer", "footer-badges.tsx"),
+  join("app", "components", "public-navigation", "public-navbar-menu.tsx"),
+  join("app", "components", "public-navigation", "public-navbar-model.ts"),
+  join("app", "components", "public-navigation", "public-navbar-sign-out-button.tsx"),
   join("app", "components", "navigation", "public-scrollport.tsx"),
   join("app", "components", "navigation", "marketing-shell.tsx"),
   join("app", "components", "navigation", "docs-shell.tsx"),
@@ -35,6 +35,8 @@ const MARKETING_ROOTS = [
 
 const NAMESPACE_FROM_LITERAL = /\bt\(\s*"([A-Z][A-Za-z0-9]*)\./gu;
 const NAMESPACE_FROM_TEMPLATE = /\bt\(\s*`([A-Z][A-Za-z0-9]*)\./gu;
+const NAMESPACE_FROM_CLIENT_SCOPE = /\buseTranslations\(\s*["'`]([A-Z][A-Za-z0-9]*)/gu;
+const CLIENT_DIRECTIVE = /^\s*["']use client["']/u;
 
 function marketingSources(): string[] {
   const found: string[] = [];
@@ -55,6 +57,8 @@ function referencedNamespaces(): Set<string> {
     const source = readFileSync(path, "utf8");
     for (const [, namespace] of source.matchAll(NAMESPACE_FROM_LITERAL)) namespaces.add(namespace);
     for (const [, namespace] of source.matchAll(NAMESPACE_FROM_TEMPLATE)) namespaces.add(namespace);
+    if (CLIENT_DIRECTIVE.test(source))
+      for (const [, namespace] of source.matchAll(NAMESPACE_FROM_CLIENT_SCOPE)) namespaces.add(namespace);
   }
   return namespaces;
 }

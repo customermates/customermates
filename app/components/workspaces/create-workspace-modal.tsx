@@ -1,7 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
-
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
@@ -12,28 +10,10 @@ import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { AppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { FormInput } from "@/components/forms/form-input";
-import { AppModal } from "@/components/modal";
-import { AppLink } from "@/components/shared/app-link";
+import { AppModal } from "@/components/modal/app-modal";
+import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { WORKSPACE_NAME_MAX_LENGTH } from "@/features/workspace/workspace.schema";
-
-const legalDocumentLinks = {
-  dataPrivacyLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/privacy" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-  dpaLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/dpa" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-  termsOfServiceLink: (chunks: ReactNode) => (
-    <AppLink inheritSize appearance="inline" href="/terms" target="_blank">
-      {chunks}
-    </AppLink>
-  ),
-};
 
 export const CreateWorkspaceModal = observer(() => {
   const t = useTranslations();
@@ -67,7 +47,7 @@ export const CreateWorkspaceModal = observer(() => {
                 required
                 id="agreeToTerms"
                 inputId="create-workspace-terms"
-                label={t.rich("OnboardingForm.agreeToTerms", legalDocumentLinks)}
+                label={t.rich("OnboardingForm.agreeToTerms", LEGAL_DOCUMENT_LINKS)}
               />
             ) : null}
           </AppCardBody>

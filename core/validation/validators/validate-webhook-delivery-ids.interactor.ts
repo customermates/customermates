@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import type { FindWebhookDeliveriesByIdsRepo } from "@/features/webhook/find-webhook-deliveries-by-ids.repo";
+import type { FindWebhookDeliveriesByIdsRepo } from "./find-webhook-deliveries-by-ids.repo";
 import type { IdEntry } from "./check-ids";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";

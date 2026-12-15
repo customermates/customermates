@@ -10,12 +10,12 @@ import { Resource } from "@/generated/prisma";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
-import { fail, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
+import { failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { WORKSPACE_SETUP_PHASES, WORKSPACE_SETUP_PHASE_DEPENDENCIES } from "./workspace-setup.schema";
 import { RetryWorkspaceSetupPhaseSchema } from "./workspace-setup-input.schema";
-import { workspaceSetupUnavailability } from "./workspace-setup-availability";
+import { workspaceSetupRefusal } from "./workspace-setup-availability";
 import { abandonedSetupPatch, emptySetupPhase, setupPhaseOpen, setupPhaseRetryable } from "./workspace-setup-phases";
 
 function dependents(phase: WorkspaceSetupPhase): WorkspaceSetupPhase[] {
@@ -37,9 +37,8 @@ export class RetryWorkspaceSetupPhaseInteractor extends AuthenticatedInteractor<
 
   @Write({ input: RetryWorkspaceSetupPhaseSchema, tx: false })
   async invoke(data: RetryWorkspaceSetupPhaseData): Validated<{ setupId: string }> {
-    if (workspaceSetupUnavailability()) return fail(CustomErrorCode.workspaceSetupUnavailable);
-    const denied = await this.entitlements.require("agentChat");
-    if (denied) return denied;
+    const refused = await workspaceSetupRefusal(this.entitlements);
+    if (refused) return refused;
     const setup = await this.repo.get(data.setupId);
     if (!setup) return failNotFound(CustomErrorCode.workspaceSetupNotFound, ["setupId"]);
     if (!setupPhaseRetryable(setup, data.phase, new Date()))

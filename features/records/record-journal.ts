@@ -12,9 +12,10 @@ import type {
 
 import { RecordJournalEntrySchema } from "./record-event.schema";
 import { compareRecordKey } from "./record-json";
-import { calculationDependencyHash } from "./configuration.service";
+import { calculationDependencyHash } from "./calculation-dependency-hash";
 import { expressionFieldDependencies } from "./record-model-validation";
-import { recordKey, SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
+import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
 import { decodeRecordValue } from "./record-storage";
 import { recordInvariant } from "./record-invariant";
 import { splitRecordCause } from "./record-event-cause";
@@ -76,7 +77,9 @@ function snapshotOf(
               })),
             }
           : {}),
-        sources: (dependencies.get(field.id) ?? []).sort((a, b) => compareRecordKey(recordKey(a), recordKey(b))),
+        sources: (dependencies.get(field.id) ?? []).sort((a, b) =>
+          compareRecordKey(recordReferenceKey(a), recordReferenceKey(b)),
+        ),
         publications: historyPublications(field, model),
         dependencyHash: calculationDependencyHash(field, model),
         publishedSummary: field.publishedSummary,
@@ -128,12 +131,12 @@ async function snapshots(
   const rows = new Map<string, NonNullable<Awaited<ReturnType<RecordRepo["getRecordCompanyWide"]>>>>();
   for (let offset = 0; offset < refs.length; offset += SNAPSHOT_CHUNK) {
     for (const row of await records.getRecordsCompanyWide(refs.slice(offset, offset + SNAPSHOT_CHUNK)))
-      rows.set(recordKey({ typeId: row.typeId, recordId: row.id }), row);
+      rows.set(recordReferenceKey({ typeId: row.typeId, recordId: row.id }), row);
   }
-  const live = refs.filter((ref) => rows.has(recordKey(ref)));
+  const live = refs.filter((ref) => rows.has(recordReferenceKey(ref)));
   const dependencies = new Map(
     (live.length ? await records.getRecordDependenciesManyCompanyWide(live) : []).map((entry) => [
-      recordKey(entry.ref),
+      recordReferenceKey(entry.ref),
       new Map(entry.dependencies.map((dependency) => [dependency.fieldId, dependency.sources])),
     ]),
   );
@@ -146,7 +149,7 @@ async function snapshots(
         typeId,
         recordIds.slice(offset, offset + SNAPSHOT_CHUNK),
       );
-      for (const [recordId, entries] of found) identities.set(recordKey({ typeId, recordId }), entries);
+      for (const [recordId, entries] of found) identities.set(recordReferenceKey({ typeId, recordId }), entries);
     }
   }
   const fileFieldIds = new Set(model.fields.filter((field) => field.valueType === "file").map((field) => field.id));
@@ -166,14 +169,14 @@ async function snapshots(
   }
   const result = new Map<string, RecordHistorySnapshot | null>();
   for (const ref of refs) {
-    const row = rows.get(recordKey(ref));
+    const row = rows.get(recordReferenceKey(ref));
     result.set(
-      recordKey(ref),
+      recordReferenceKey(ref),
       row
         ? snapshotOf(
             row,
-            dependencies.get(recordKey(ref)) ?? new Map(),
-            identities.get(recordKey(ref)) ?? [],
+            dependencies.get(recordReferenceKey(ref)) ?? new Map(),
+            identities.get(recordReferenceKey(ref)) ?? [],
             model,
             fileNames,
           )
@@ -322,7 +325,7 @@ export class RecordJournal {
   }
 
   private markDirty(entry: RecordJournalEntry): void {
-    if (this.staging) this.dirty.add(recordKey(entry.ref));
+    if (this.staging) this.dirty.add(recordReferenceKey(entry.ref));
   }
 
   async persist(): Promise<void> {
@@ -343,7 +346,7 @@ export class RecordJournal {
 
   async prepareRestore(refs: RecordRef[]): Promise<void> {
     await this.captureMany(refs);
-    for (const ref of refs) this.restored.add(recordKey(ref));
+    for (const ref of refs) this.restored.add(recordReferenceKey(ref));
   }
 
   async restoreLinks(links: Array<{ relationId: string; source: RecordRef; target: RecordRef }>): Promise<void> {
@@ -357,7 +360,7 @@ export class RecordJournal {
   }
 
   private async capture(ref: RecordRef): Promise<RecordJournalEntry> {
-    const key = recordKey(ref);
+    const key = recordReferenceKey(ref);
     const existing = this.entries.get(key);
     if (existing) return existing;
     if (this.entries.size >= this.limit) throw unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict");
@@ -375,8 +378,8 @@ export class RecordJournal {
   }
 
   private async captureMany(refs: RecordRef[]): Promise<void> {
-    const pending = [...new Map(refs.map((ref) => [recordKey(ref), ref])).values()].filter(
-      (ref) => !this.entries.has(recordKey(ref)),
+    const pending = [...new Map(refs.map((ref) => [recordReferenceKey(ref), ref])).values()].filter(
+      (ref) => !this.entries.has(recordReferenceKey(ref)),
     );
     if (pending.length <= 1) {
       for (const ref of pending) await this.capture(ref);
@@ -384,15 +387,19 @@ export class RecordJournal {
     }
     const saved = this.staging
       ? new Map(
-          (await this.staging.base.getStageRowsByKeys(this.staging.operationId, "journal", pending.map(recordKey))).map(
-            (row) => [row.key, row.payload],
-          ),
+          (
+            await this.staging.base.getStageRowsByKeys(
+              this.staging.operationId,
+              "journal",
+              pending.map(recordReferenceKey),
+            )
+          ).map((row) => [row.key, row.payload]),
         )
       : new Map<string, unknown>();
-    const fresh = pending.filter((ref) => !saved.has(recordKey(ref)));
+    const fresh = pending.filter((ref) => !saved.has(recordReferenceKey(ref)));
     const before = fresh.length ? await snapshots(this.records, fresh, this.previous) : new Map();
     for (const ref of pending) {
-      const key = recordKey(ref);
+      const key = recordReferenceKey(ref);
       if (this.entries.size >= this.limit) throw unwindFailure(CustomErrorCode.recordCalculationBudget, "conflict");
       const stored = saved.get(key);
       const entry = stored
@@ -413,15 +420,15 @@ export class RecordJournal {
     const before =
       existing ??
       (await this.records.linkedRecordsCompanyWide(source, relationId, "outgoing", this.limit * 4 + 1)).some(
-        (ref) => recordKey(ref) === recordKey(target),
+        (ref) => recordReferenceKey(ref) === recordReferenceKey(target),
       );
     for (const ref of [source, target]) {
       const entry = await this.capture(ref);
       const found = entry.links.find(
         (link) =>
           link.relationId === relationId &&
-          recordKey(link.source) === recordKey(source) &&
-          recordKey(link.target) === recordKey(target),
+          recordReferenceKey(link.source) === recordReferenceKey(source) &&
+          recordReferenceKey(link.target) === recordReferenceKey(target),
       );
       if (found) found.after = after;
       else entry.links.push({ relationId, source, target, before, after });
@@ -445,12 +452,12 @@ export class RecordJournal {
       for (const link of links) await this.linkChange(link.relationId, link.source, link.target, false, true);
     }
     for (const ref of refs) {
-      const entry = this.entries.get(recordKey(ref));
+      const entry = this.entries.get(recordReferenceKey(ref));
       if (!entry) throw new Error("A deletion requires its original record snapshot");
       const event = recordEventChanges(entry, null, model, cause);
       if (!event) continue;
       await this.records.appendEvent(ref, actorId, causeId, event.kind, event.payload, true, true, via);
-      this.emittedDeletions.add(recordKey(ref));
+      this.emittedDeletions.add(recordReferenceKey(ref));
     }
   }
 
@@ -486,7 +493,7 @@ export class RecordJournal {
     operationCause: RecordOperationCause,
   ): Promise<void> {
     const { cause, via } = splitRecordCause(operationCause);
-    const pending = entries.filter((entry) => !this.emittedDeletions.has(recordKey(entry.ref)));
+    const pending = entries.filter((entry) => !this.emittedDeletions.has(recordReferenceKey(entry.ref)));
     const after =
       pending.length > 1
         ? await snapshots(
@@ -498,11 +505,12 @@ export class RecordJournal {
     const events: RecordEventAppend[] = [];
     for (const entry of pending) {
       const snapshotAfter = after
-        ? (after.get(recordKey(entry.ref)) ?? null)
+        ? (after.get(recordReferenceKey(entry.ref)) ?? null)
         : await snapshot(this.records, entry.ref, model);
       const event = recordEventChanges(entry, snapshotAfter, model, cause);
       if (!event) continue;
-      if (event.kind === "record.created" && this.restored.has(recordKey(entry.ref))) event.kind = "record.restored";
+      if (event.kind === "record.created" && this.restored.has(recordReferenceKey(entry.ref)))
+        event.kind = "record.restored";
       if (this.staging && entry.before && snapshotAfter && snapshotAfter.version <= entry.before.version)
         event.payload.afterVersion = entry.before.version + 1;
       events.push({

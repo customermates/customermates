@@ -12,7 +12,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
-import { AppModal, AppModalTitle } from "@/components/modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { usePreviewBlockers } from "./use-preview-blockers";
 
 type SheetStore = BaseModalStore & {

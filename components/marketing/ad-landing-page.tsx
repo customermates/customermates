@@ -32,6 +32,7 @@ import { FAQSection } from "./faq-section";
 import { marketingButtonClassName } from "./marketing-button";
 import { MarketingSection } from "./marketing-section";
 import { ProductWindow } from "./product-window";
+import { THEME_VARIANTS } from "./theme-variants";
 
 const PHONE_CAPTURES = {
   "homepage-dashboard": "homepage-dashboard-mobile",
@@ -39,11 +40,6 @@ const PHONE_CAPTURES = {
   "homepage-pipeline": "homepage-pipeline-mobile",
   "homepage-record": "homepage-record-mobile",
 } as const satisfies Record<AdLandingCapture, HomepageCaptureName>;
-
-const THEMES = [
-  { className: "dark:hidden", theme: "light" },
-  { className: "not-dark:hidden", theme: "dark" },
-] as const;
 
 const DESKTOP_MEDIA = "(min-width: 40rem)";
 
@@ -59,7 +55,7 @@ function captureImage(name: HomepageCaptureName, theme: "dark" | "light", alt: s
 }
 
 function LandingCapture({ alt, capture, slug }: { alt: string; capture: AdLandingCapture; slug: AdLandingSlug }) {
-  return THEMES.map(({ className, theme }) => {
+  return THEME_VARIANTS.map(({ className, theme }) => {
     const desktop = captureImage(capture, theme, alt, "(min-width: 1024px) 40rem, 92vw");
     const phone = captureImage(PHONE_CAPTURES[capture], theme, alt, "20rem");
 

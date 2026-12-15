@@ -2,14 +2,13 @@ import type { SetupExpression, SetupPlan } from "@/features/workspace-setup/setu
 import type { TemplateExpression, TemplateFilter } from "./template-spec.schema";
 
 import { camelFieldRef, camelKey } from "./template-keys";
+import { SYSTEM_COLUMN_PATTERN } from "./template-spec.schema";
 
 type PlanFilter = SetupPlan["dashboard"]["widgets"][number] extends infer Widget
   ? Widget extends { filters: Array<infer Filter> }
     ? Filter
     : never
   : never;
-
-const SYSTEM_COLUMN = /^system:/;
 
 export function needText<T>(record: Readonly<Record<string, T>>, key: string, what: string): T {
   const value = record[key];
@@ -18,7 +17,7 @@ export function needText<T>(record: Readonly<Record<string, T>>, key: string, wh
 }
 
 export function planField(ref: string): string {
-  return SYSTEM_COLUMN.test(ref) ? ref : camelFieldRef(ref);
+  return SYSTEM_COLUMN_PATTERN.test(ref) ? ref : camelFieldRef(ref);
 }
 
 export function planFilters(filters: readonly TemplateFilter[]): PlanFilter[] {

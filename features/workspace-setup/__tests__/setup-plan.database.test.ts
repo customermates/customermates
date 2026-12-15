@@ -33,7 +33,7 @@ const { RecordConfigurationWriter } = await import("@/features/records/record-co
 const { PreviewRecordConfigurationInteractor } = await import(
   "@/features/records/preview-record-configuration.interactor"
 );
-const { ApplyRecordConfigurationInteractor } = await import("@/features/records/configure-records.interactor");
+const { ApplyRecordConfigurationInteractor } = await import("@/features/records/apply-record-configuration.interactor");
 const { recordViewStateIsValid } = await import("@/features/records/record-view-state");
 const { QueryRecordMeasureInteractor } = await import("@/features/records/query-record-measure.interactor");
 const { PrismaWidgetRepo } = await import("@/features/widget/prisma-widget.repository");

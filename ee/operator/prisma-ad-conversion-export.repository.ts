@@ -1,5 +1,5 @@
 import type { AdConversionExportRow, GetAdConversionExportRepo } from "./get/get-ad-conversion-export.repo";
-import type { AdIdentifierKind } from "@/features/acquisition/ad-provider-registry";
+import type { AdIdentifierKind } from "@/core/acquisition/ad-provider-registry";
 
 import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";

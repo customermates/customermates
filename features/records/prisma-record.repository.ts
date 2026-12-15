@@ -1,12 +1,12 @@
 import { CalendarWidgetQuerySchema } from "@/features/widget/record-calendar-widget.schema";
 import { MapWidgetQuerySchema } from "@/features/widget/record-map-widget.schema";
 import { unwindFailure } from "@/core/validation/failure-unwind";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "./record-identity-provider";
 import { RecordRevisionChangeSchema, type RecordRevisionChange } from "./record-revision.schema";
 import { recordAccessForActor } from "./record-access";
 import { invalidRecordQueryPart } from "./record-query-validation";
 import { RecordEventSubscriptionSchema } from "./record-event-subscription.schema";
-import { RecordActivityQuerySchema } from "@/ee/messaging/activities/record-activities.schema";
+import { RecordActivityQuerySchema } from "@/features/activities/record-activities.schema";
 import {
   compileRecordSearch,
   SIMILAR_TITLE_MIN_WORD_SIMILARITY,
@@ -18,7 +18,7 @@ import { readOnceInTransaction } from "@/core/decorators/read-once-in-transactio
 import { readStoredState, readStoredPersonalizationState } from "@/features/data-view/data-view-row-mapping";
 import { deletionReference, targetKey, type ConfigurationDeletionRecord } from "./configuration-lifecycle";
 import type { ConfigurationTarget } from "./configuration.schema";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 
 import { randomUUID } from "node:crypto";
@@ -41,6 +41,7 @@ import type {
 } from "./record.repo";
 import { CONFIGURATION_CONSUMER_PAGE } from "./record.repo";
 import { rankBetween, recordManualOrderKey } from "./record-rank";
+import { recordReferenceKey } from "./record-reference-key";
 import type {
   CalculatedValue,
   RecordModel,
@@ -72,10 +73,10 @@ import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { tenantStorage } from "@/core/decorators/tenant-context";
 import { wakeEventOutbox } from "@/features/event/event-outbox.repo";
 import type { BackgroundTaskService } from "@/core/utils/background-task.service";
-import { CalculatedValueSchema, RecordModelSchema } from "./record-model.schema";
+import { RecordModelSchema } from "./record-model.schema";
 import { compileRecordQuery, fieldReadPredicate, recordReadPredicate } from "./record-query";
 import { compileRecordMeasure, compileRecordMeasureWithTotal } from "./record-measure";
-import { encodeRecordValue, recordJson } from "./record-storage";
+import { encodeRecordValue, recordJson, titleResult } from "./record-storage";
 import { canonicalRecordJson } from "./record-json";
 import type { RecordIdentity, RecordIdentityInput } from "./record-identity.schema";
 import { RecordIdentitySchema } from "./record-identity.schema";
@@ -103,10 +104,8 @@ const BULK_READ_CHUNK = 1000;
 const BULK_WRITE_CHUNK = 500;
 const STAGE_KEY_CHUNK = 10000;
 
-const recordKey = (ref: RecordRef) => `${ref.typeId}:${ref.recordId}`;
-
 function uniqueRefs(refs: RecordRef[]): RecordRef[] {
-  return [...new Map(refs.map((ref) => [recordKey(ref), ref])).values()];
+  return [...new Map(refs.map((ref) => [recordReferenceKey(ref), ref])).values()];
 }
 
 export class PrismaRecordRepo
@@ -1317,7 +1316,7 @@ export class PrismaRecordRepo
   ): Promise<Map<string, Set<string>>> {
     const result = new Map(refs.map((ref) => [ref.recordId, new Set<string>()]));
     if (!refs.length) return result;
-    const typeId = refs[0].typeId;
+    const typeId = recordInvariant(refs.every((ref) => ref.typeId === refs[0].typeId) ? refs[0].typeId : null);
     const fields = model.fields.filter(
       (field) => field.typeId === typeId && !field.archived && (fieldIds === undefined || fieldIds.includes(field.id)),
     );
@@ -1381,20 +1380,9 @@ export class PrismaRecordRepo
           .get(row.ownerId)
           ?.find((summary) => summary.relationId === row.relationId && summary.direction === row.direction),
       );
-      const title: CalculatedValue =
-        row.state === "value" && row.title !== null
-          ? { state: "value", value: { kind: "text", value: row.title } }
-          : row.state === "restricted"
-            ? { state: "restricted" }
-            : row.state === "error"
-              ? CalculatedValueSchema.parse({
-                  state: "error",
-                  code: row.errorCode,
-                })
-              : { state: "missing" };
       summary.records.push({
         ref: { typeId: row.typeId, recordId: row.recordId },
-        title,
+        title: titleResult(row),
         ...(row.pictureUrl ? { pictureUrl: row.pictureUrl } : {}),
       });
       summary.readableCount = row.readableCount;
@@ -1426,20 +1414,9 @@ export class PrismaRecordRepo
     const rows = await this.prisma.$queryRaw<RecordPathRow[]>(sql);
     for (const row of rows) {
       const summary = recordInvariant(summaries.get(row.ownerId)?.find((summary) => summary.pathId === row.pathId));
-      const title: CalculatedValue =
-        row.state === "value" && row.title !== null
-          ? { state: "value", value: { kind: "text", value: row.title } }
-          : row.state === "restricted"
-            ? { state: "restricted" }
-            : row.state === "error"
-              ? CalculatedValueSchema.parse({
-                  state: "error",
-                  code: row.errorCode,
-                })
-              : { state: "missing" };
       summary.records.push({
         ref: { typeId: row.typeId, recordId: row.recordId },
-        title,
+        title: titleResult(row),
         ...(row.pictureUrl ? { pictureUrl: row.pictureUrl } : {}),
       });
       summary.readableCount = row.readableCount;
@@ -1850,7 +1827,9 @@ export class PrismaRecordRepo
 
   async setValues(values: StoredValueWrite[]): Promise<void> {
     const companyId = this.companyId;
-    const unique = [...new Map(values.map((entry) => [`${recordKey(entry.ref)}:${entry.fieldId}`, entry])).values()];
+    const unique = [
+      ...new Map(values.map((entry) => [`${recordReferenceKey(entry.ref)}:${entry.fieldId}`, entry])).values(),
+    ];
     for (let offset = 0; offset < unique.length; offset += BULK_WRITE_CHUNK) {
       const rows = unique.slice(offset, offset + BULK_WRITE_CHUNK).map(({ ref, fieldId, result, revision }) => {
         const data = encodeRecordValue(result);
@@ -1905,7 +1884,7 @@ export class PrismaRecordRepo
 
   async setValueDependenciesMany(dependencies: StoredDependencyWrite[]): Promise<void> {
     const unique = [
-      ...new Map(dependencies.map((entry) => [`${recordKey(entry.ref)}:${entry.fieldId}`, entry])).values(),
+      ...new Map(dependencies.map((entry) => [`${recordReferenceKey(entry.ref)}:${entry.fieldId}`, entry])).values(),
     ];
     for (let offset = 0; offset < unique.length; offset += BULK_WRITE_CHUNK) {
       const chunk = unique.slice(offset, offset + BULK_WRITE_CHUNK);
@@ -1999,7 +1978,7 @@ export class PrismaRecordRepo
           AND (dependency."typeId", dependency."recordId") IN (SELECT * FROM unnest(${chunk.map((ref) => ref.typeId)}::text[], ${chunk.map((ref) => ref.recordId)}::text[]))
         ORDER BY dependency."fieldId", dependency."sourceTypeId", dependency."sourceId"`);
       for (const row of rows) {
-        const key = `${row.typeId}:${row.recordId}`;
+        const key = recordReferenceKey(row);
         const fields = found.get(key) ?? new Map<string, RecordRef[]>();
         fields.set(row.fieldId, [
           ...(fields.get(row.fieldId) ?? []),
@@ -2010,10 +1989,12 @@ export class PrismaRecordRepo
     }
     return owners.map((ref) => ({
       ref,
-      dependencies: [...(found.get(recordKey(ref)) ?? new Map<string, RecordRef[]>())].map(([fieldId, sources]) => ({
-        fieldId,
-        sources,
-      })),
+      dependencies: [...(found.get(recordReferenceKey(ref)) ?? new Map<string, RecordRef[]>())].map(
+        ([fieldId, sources]) => ({
+          fieldId,
+          sources,
+        }),
+      ),
     }));
   }
 
@@ -2076,7 +2057,7 @@ export class PrismaRecordRepo
   }
 
   async queueDeletionRef(operationId: string, ref: RecordRef, root: string): Promise<void> {
-    const key = `${ref.typeId}:${ref.recordId}`;
+    const key = recordReferenceKey(ref);
     await this.prisma.$executeRaw(Prisma.sql`
       INSERT INTO "RecordStageRow" ("companyId", "operationId", kind, key, payload)
       SELECT ${this.companyId}, ${operationId}, 'delete-pending', ${key}, ${JSON.stringify({ ...ref, root })}::jsonb
@@ -2092,7 +2073,7 @@ export class PrismaRecordRepo
         companyId: this.companyId,
         operationId,
         kind: "delete-pending",
-        key: `${ref.typeId}:${ref.recordId}`,
+        key: recordReferenceKey(ref),
       },
     });
   }
@@ -2509,7 +2490,7 @@ export class PrismaRecordRepo
         found.set(key, [...(found.get(key) ?? []), { typeId: row.typeId, recordId: row.recordId }]);
       }
     }
-    return owners.map((ref) => ({ ref, linked: found.get(`${ref.typeId}:${ref.recordId}`) ?? [] }));
+    return owners.map((ref) => ({ ref, linked: found.get(recordReferenceKey(ref)) ?? [] }));
   }
 
   async linkedStageRecordsManyCompanyWide(

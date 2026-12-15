@@ -1,9 +1,9 @@
-import { WikiSearchOrders } from "./wiki-search-orders";
+import { type WikiSearchOrder, WikiSearchOrders } from "./wiki-search-orders";
 import type { SearchWikiPagesRepo, WikiSectionHit, WikiSectionSync } from "./search-wiki-pages.repo";
 import type { WikiQueryEmbedder } from "./wiki-query-embedder";
 import type { WikiSemanticIndexScheduler } from "./wiki-semantic-index-scheduler";
 import type { WikiKnowledgeGapRecorder } from "./wiki-knowledge-gap-recorder";
-import type { QueryVector, RelevanceFloor } from "@/core/retrieval/retrieval-pipeline";
+import type { RelevanceFloor } from "@/core/retrieval/retrieval-pipeline";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { WikiPageDto, WikiPageSearchData, WikiPageSearchResult, WikiSearchResult } from "./wiki.schema";
 
@@ -32,20 +32,6 @@ import { WikiPageSearchResultSchema, WikiPageSearchSchema } from "./wiki.schema"
 const WIKI_RERANK_CANDIDATES = 10;
 const WIKI_SEMANTIC_CANDIDATES = 30;
 const WIKI_SEARCH_ORDER_TTL_MS = 5 * 60 * 1000;
-export const WIKI_SEARCH_ORDER_LIMIT = 500;
-
-export type WikiSearchOrder = {
-  ids: string[];
-  sections: Map<string, string>;
-  exhaustive: boolean;
-  semantic: boolean;
-  abstained: boolean;
-  incomplete: boolean;
-  vector: QueryVector | null;
-  corrected?: string;
-  expiresAt: number;
-};
-
 export const sharedWikiSearchOrders = new WikiSearchOrders();
 
 type WikiSemanticRetrieval = {

@@ -31,7 +31,7 @@ await import("@/core/di");
 await import("@/features/mcp-tools/tool-registry");
 const { createRestRouteWorkspace, postAs, restRoute } = await import("@/tests/helpers/rest-route-workspace");
 const { executeMcpTool } = await import("@/features/mcp-tools/mcp-tool");
-const { configureRecordModelV2Tool, mutateRecordV2Tool, readRecordV2Tool } = await import(
+const { configureRecordModelTool, mutateRecordTool, readRecordTool } = await import(
   "@/features/mcp-tools/record-model.mcp-tools"
 );
 const { getRestoreTrashInteractor } = await import("@/core/di");
@@ -185,7 +185,7 @@ describeDatabase("record API consistency against PostgreSQL", () => {
       const rest = await postAs(w, w.member, readRoute, line);
       expect(rest.status).toBe(200);
       expect(fieldResults(rest.body)).toEqual(fieldIds.map(() => ({ state: "restricted" })));
-      const tool = await w.as(w.member, () => executeMcpTool(readRecordV2Tool as never, [line]));
+      const tool = await w.as(w.member, () => executeMcpTool(readRecordTool as never, [line]));
       expect(tool).toMatchObject({ ok: true });
       expect(JSON.stringify(tool)).not.toContain('"value":"1000"');
       const filtered = await postAs(w, w.member, queryRoute, {
@@ -415,8 +415,8 @@ describeDatabase("record API consistency against PostgreSQL", () => {
       });
       expect(Date.now() - startedAt).toBeLessThan(15_000);
 
-      const input = mutateRecordV2Tool.inputSchema.parse(await create());
-      const tool = await w.as(w.admin, () => executeMcpTool(mutateRecordV2Tool as never, [input]));
+      const input = mutateRecordTool.inputSchema.parse(await create());
+      const tool = await w.as(w.admin, () => executeMcpTool(mutateRecordTool as never, [input]));
       expect(tool).toMatchObject({
         ok: false,
         failure: { kind: "rate_limit" },
@@ -471,8 +471,8 @@ describeDatabase("record API consistency against PostgreSQL", () => {
       status: 400,
       body: { error: invalid },
     });
-    const input = mutateRecordV2Tool.inputSchema.parse(await create());
-    expect(await w.as(w.admin, () => executeMcpTool(mutateRecordV2Tool as never, [input]))).toMatchObject({
+    const input = mutateRecordTool.inputSchema.parse(await create());
+    expect(await w.as(w.admin, () => executeMcpTool(mutateRecordTool as never, [input]))).toMatchObject({
       ok: false,
       failure: invalid,
     });
@@ -560,11 +560,11 @@ describeDatabase("record API consistency against PostgreSQL", () => {
       status: 400,
       body: { error: refused },
     });
-    const input = configureRecordModelV2Tool.inputSchema.parse({
+    const input = configureRecordModelTool.inputSchema.parse({
       action: "apply",
       change: await nest(),
     });
-    expect(await w.as(w.admin, () => executeMcpTool(configureRecordModelV2Tool as never, [input]))).toMatchObject({
+    expect(await w.as(w.admin, () => executeMcpTool(configureRecordModelTool as never, [input]))).toMatchObject({
       ok: false,
       failure: refused,
     });

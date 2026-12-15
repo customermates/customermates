@@ -5,6 +5,7 @@ import type { TemplateCardData } from "./template-card";
 import { Search } from "lucide-react";
 import { useState } from "react";
 
+import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { cn } from "@/core/utils/cn";
 
 import { TemplateCard } from "./template-card";
@@ -75,11 +76,11 @@ export function TemplateGallery({ families, items, labels }: Props) {
       </div>
 
       {shown.length > 0 ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" data-template-results="">
+        <MarketingCardGrid data-template-results="">
           {shown.map((item) => (
             <TemplateCard key={item.slug} copyLabel={labels.copyPrompt} data={item} worksWith={labels.worksWith} />
           ))}
-        </ul>
+        </MarketingCardGrid>
       ) : (
         <p className="py-12 text-center text-sm text-muted-foreground" role="status">
           {labels.noResults}

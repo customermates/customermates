@@ -1230,10 +1230,9 @@ describe("marketing visual boundaries", () => {
       join(REPO_ROOT, "components", "marketing", "visuals", "story-visual.tsx"),
       "utf8",
     );
-    const publicApi = readFileSync(
-      join(REPO_ROOT, "components", "marketing", "visuals", "index.ts"),
-      "utf8",
-    );
+    const publicApi = ["story-visual.tsx", "visual-review-sheet.tsx", "visual-contract.ts"]
+      .map((file) => readFileSync(join(REPO_ROOT, "components", "marketing", "visuals", file), "utf8"))
+      .join("\n");
 
     expect(contract).toContain(
       'VISUAL_PATHWAYS = ["converge", "handoff", "focus"]',

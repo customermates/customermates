@@ -107,7 +107,7 @@ describe("generic dashboard widget UI", () => {
   });
   it("resolves current record and thread labels through their authorized interfaces", () => {
     const activity = component("record-activity-widget-editor.tsx");
-    const items = read("components/data-view/filter-modal/inputs/use-filter-select-items.tsx");
+    const items = read("components/data-view/filter-palette/inputs/use-filter-select-items.tsx");
     expect(component("widget-modal.store.ts")).toContain("resolveSearchReferencesAction({ refs:");
     expect(activity).toContain("getRecordChoicesAction({ typeId");
     expect(items).toContain("getMessagingThreadAction(id)");

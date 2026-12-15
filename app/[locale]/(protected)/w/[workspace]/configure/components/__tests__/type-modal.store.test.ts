@@ -7,7 +7,7 @@ vi.mock("../../../records/actions", () => ({
   applyRecordConfigurationAction: vi.fn(),
   previewRecordConfigurationAction: vi.fn(),
 }));
-import { TypeModalStore } from "../type-modal";
+import { TypeModalStore } from "../type-modal.store";
 const company = "6487f9fb-7b10-439a-b783-9d3da8184b14";
 const id = (key: string) => presetId(company, key);
 const root = { registerModalStore: vi.fn(), localeStore: { locale: "en" } } as unknown as RootStore;

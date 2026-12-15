@@ -4,10 +4,11 @@ import type { BrowserContext, Cookie, Page, TestInfo } from "@playwright/test";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
-import { collectPageErrors, expect, test } from "./fixtures";
+import { publicPath } from "./app-paths";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { removeBrowserWorkspace } from "./workspace";
-import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
+import { clickHydrated, expectHydrated } from "./workspace-switching";
 
 const CAMPAIGN = {
   source: "google",
@@ -131,7 +132,7 @@ test.describe("Google Search ad landing pages", () => {
 });
 
 test.describe("campaign label from an ad landing page", () => {
-  test.skip(e2eAppMode() !== "cloud", "The campaign label and ad attribution exist in the managed cloud only");
+  cloudOnly("The campaign label and ad attribution exist in the managed cloud only");
 
   test("all five utm values and the consented click id reach the new workspace, also via the demo link", async ({
     browser,
@@ -227,7 +228,7 @@ test.describe("campaign label from an ad landing page", () => {
             sameSite: "Lax",
           },
         ]);
-        await page.goto("/en/onboarding");
+        await page.goto(publicPath("/onboarding"));
         const choices = page.getByRole("group", { name: englishMessages.OnboardingChoice.optionsLabel, exact: true });
         await clickHydrated(
           choices.getByRole("button", { name: new RegExp(`^${englishMessages.OnboardingChoice.create.title}`) }),
@@ -267,12 +268,7 @@ test.describe("campaign label from an ad landing page", () => {
     } finally {
       await context.close();
       if (authUserId)
-        await removeBrowserWorkspace(database, {
-          companyId: (companyId ?? randomUUID()) as ReturnType<typeof randomUUID>,
-          authUserId: authUserId as ReturnType<typeof randomUUID>,
-          userId: randomUUID(),
-          slug: "",
-        });
+        await removeBrowserWorkspace(database, { companyId: companyId ?? randomUUID(), authUserId });
     }
   });
 });

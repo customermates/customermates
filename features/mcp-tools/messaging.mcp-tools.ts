@@ -16,6 +16,7 @@ import {
   untrustedToonResult,
   type McpPageSize,
 } from "./utils";
+import { WRITE } from "./mcp-tool";
 import { untrustedText, withUntrustedRecordText } from "./untrusted-record-content";
 
 import { threadFolder } from "./thread-folder";
@@ -24,12 +25,12 @@ import { MoveEmailThreadResultSchema, MoveEmailThreadSchema } from "@/ee/messagi
 import { FilterableFieldSchema, GetQueryParamsSchema, SortDescriptorSchema } from "@/core/base/base-get.schema";
 import { filterFieldAgentNote, filterFieldsHint } from "@/core/types/filter-field-value-kind";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 import { CONNECT_CHANNEL_KEYS } from "@/ee/messaging/connect/connect-channels";
 import {
   RecordActivitiesInputSchema,
   RecordActivityCursorSchema,
-} from "@/ee/messaging/activities/record-activities.schema";
+} from "@/features/activities/record-activities.schema";
 import type { SentMessageResult } from "@/ee/messaging/outbound/sent-message.schema";
 import { SendEmailSchema } from "@/ee/messaging/outbound/send-email.interactor";
 import { BaseSendChatMessageSchema } from "@/ee/messaging/outbound/send-chat-message.interactor";
@@ -76,7 +77,7 @@ export const manageConversationRecordsTool = {
       result: z.union([ThreadRecordsResultSchema, ThreadRecordMutationResultSchema]),
     })
     .strict(),
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: WRITE,
   execute: (input: z.infer<typeof ManageThreadRecordsSchema>) =>
     input.action === "read"
       ? runInteractor(getReadThreadRecordsInteractor().invoke({ threadId: input.threadId }), (result) =>

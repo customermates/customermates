@@ -27,7 +27,11 @@ import { PauseRoutineInteractor } from "../pause-routine.interactor";
 import { createTestAutomationRuleRepo, createTestRoutineRepo } from "@/tests/helpers/record-delivery";
 import { ReconcileRoutineRunsInteractor } from "../reconcile-routine-runs.interactor";
 import { ReleaseOwnerRoutinesInteractor } from "../release-owner-routines.interactor";
-import { RoutineLimitExceededError } from "../routine-run-limits";
+import { CustomErrorCode } from "@/core/validation/validation.types";
+
+const routineLimitReached = (limit: number) => ({
+  cause: { code: CustomErrorCode.routineLimitReached, failureKind: "conflict", values: { limit } },
+});
 
 function eventServiceStub() {
   return { publish: vi.fn().mockResolvedValue(undefined) } as never;
@@ -472,8 +476,7 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
 
       expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
       const rejected = results.find((result): result is PromiseRejectedResult => result.status === "rejected");
-      expect(rejected?.reason).toBeInstanceOf(RoutineLimitExceededError);
-      expect((rejected?.reason as RoutineLimitExceededError | undefined)?.limit).toBe(5);
+      expect(rejected?.reason).toMatchObject(routineLimitReached(5));
       const stored = await client.query<{ count: string }>(
         'SELECT COUNT(*)::TEXT AS "count" FROM "Routine" WHERE "companyId" = $1 AND "ownerUserId" = $2',
         [quotaCompanyId, quotaOwnerId],
@@ -507,9 +510,11 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
     try {
       await createRoutine("First routine");
       const second = await createRoutine("Second routine");
-      await expect(createRoutine("Blocked routine")).rejects.toBeInstanceOf(RoutineLimitExceededError);
+      await expect(createRoutine("Blocked routine")).rejects.toMatchObject(routineLimitReached(2));
 
-      expect(await asOwner(() => createTestRoutineRepo().trashRoutineOrThrow(second.id, new Date()))).not.toBeNull();
+      expect(
+        await asOwner(() => createTestRoutineRepo().trashRoutineUnlessRunningOrThrow(second.id, new Date())),
+      ).not.toBeNull();
       const replacement = await createRoutine("Replacement routine");
 
       expect(replacement.name).toBe("Replacement routine");
@@ -520,7 +525,7 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
         [quotaCompanyId, quotaOwnerId],
       );
       expect(stored.rows[0]).toEqual({ live: "2", trashed: "1" });
-      await expect(createRoutine("Still blocked routine")).rejects.toBeInstanceOf(RoutineLimitExceededError);
+      await expect(createRoutine("Still blocked routine")).rejects.toMatchObject(routineLimitReached(2));
     } finally {
       await client.query('DELETE FROM "Routine" WHERE "companyId" = $1', [quotaCompanyId]);
       await client.query('DELETE FROM "User" WHERE "companyId" = $1', [quotaCompanyId]);
@@ -907,7 +912,7 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
       clientRequestId: protectedRunId,
     });
     const deleted = await runWithTenant(tenant(ownerId), () =>
-      createTestRoutineRepo().trashRoutineOrThrow(protectedRoutineId, new Date()),
+      createTestRoutineRepo().trashRoutineUnlessRunningOrThrow(protectedRoutineId, new Date()),
     );
 
     expect(deleted).toBeNull();
@@ -937,7 +942,7 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
     const usageId = await insertReservedUsage();
 
     const deleted = await runWithTenant(tenant(ownerId), () =>
-      createTestRoutineRepo().trashRoutineOrThrow(protectedRoutineId, new Date()),
+      createTestRoutineRepo().trashRoutineUnlessRunningOrThrow(protectedRoutineId, new Date()),
     );
 
     expect(deleted).toBeNull();
@@ -1339,7 +1344,7 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
     );
 
     const deleted = await runWithTenant(tenant(ownerId), () =>
-      createTestRoutineRepo().trashRoutineOrThrow(deletedRoutineId, new Date()),
+      createTestRoutineRepo().trashRoutineUnlessRunningOrThrow(deletedRoutineId, new Date()),
     );
 
     expect(deleted?.id).toBe(deletedRoutineId);

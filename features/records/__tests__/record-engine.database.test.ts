@@ -11,7 +11,7 @@ import { omit } from "lodash";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
 import type * as NextServer from "next/server";
-import type { RecordActivitiesInput } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivitiesInput } from "@/features/activities/record-activities.schema";
 import type { ConfigurationChange } from "../configuration.schema";
 import type { RecordEventSubscriptionDefinition } from "../record-event-subscription.schema";
 import type { CalculationExpression, RecordRef, RecordScalar } from "../record-model.schema";
@@ -87,7 +87,7 @@ const { QueryRecordsInteractor } = await import("../query-records.interactor");
 const { GetRecordInteractor } = await import("../get-record.interactor");
 const { GetRecordEditorInteractor } = await import("../get-record-editor.interactor");
 const { EmbeddedSublistReader } = await import("../embedded-sublist-reader");
-const { SaveRecordDetailLayoutInteractor } = await import("../record-detail-layout.interactor");
+const { SaveRecordDetailLayoutInteractor } = await import("../save-record-detail-layout.interactor");
 const { RecordDetailLayoutReader } = await import("../record-detail-layout-reader");
 const { ReadRecordDetailLayoutInteractor } = await import("../read-record-detail-layout.interactor");
 const { PrismaP13nRepo } = await import("@/features/p13n/prisma-p13n.repository");
@@ -101,9 +101,10 @@ const { GetRecordChoicesInteractor, RecordChoicesSchema } = await import("../get
 const { RecordMeasureSchema } = await import("../record-measure.schema");
 const { RecordQuerySchema } = await import("../record-query.schema");
 const { RecordScalarSchema } = await import("../record-model.schema");
-const { RecordConfigurationService, calculationDependencyHash } = await import("../configuration.service");
+const { RecordConfigurationService } = await import("../configuration.service");
+const { calculationDependencyHash } = await import("../calculation-dependency-hash");
 const { ConfigureRecordsProviderInteractor } = await import("../configure-records-provider.interactor");
-const { ApplyRecordConfigurationInteractor } = await import("../configure-records.interactor");
+const { ApplyRecordConfigurationInteractor } = await import("../apply-record-configuration.interactor");
 const { PreviewRecordConfigurationInteractor } = await import("../preview-record-configuration.interactor");
 const { RecordConfigurationWriter } = await import("../record-configuration-writer");
 const { createCrmPreset, presetId } = await import("../crm-preset");
@@ -111,7 +112,7 @@ const { RecordEventPayloadSchema } = await import("../record-event.schema");
 const { RecordRevisionChangeSchema } = await import("../record-revision.schema");
 const { RecordHistoryReader } = await import("../record-history-reader");
 const { createTestRecordRecipientReader, createTestRoutineRepo } = await import("@/tests/helpers/record-delivery");
-const { MESSAGING_SYSTEM_ACTOR } = await import("@/features/records/record-system-actor");
+const { PROVIDER_AVATAR_ACTOR } = await import("@/features/records/record-system-actor");
 const { WebhookAdmission } = await import("@/features/webhook/webhook-admission");
 const { PrismaWebhookAdmissionRepo } = await import("@/features/webhook/prisma-webhook-admission.repository");
 const { DeliverWebhookInteractor } = await import("@/features/webhook/deliver-webhook.interactor");
@@ -128,9 +129,14 @@ const { PrismaEventLogRepo } = await import("@/features/event/prisma-event-log.r
 const { runInCausation } = await import("@/core/decorators/causation-context");
 const { RecordIdentityReader, IDENTITY_MATCH_DISPLAY_LIMIT } = await import("../record-identity-reader");
 const { ResolveRecordIdentitiesInteractor } = await import("../resolve-record-identities.interactor");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
-const { GetRecordActivitiesInteractor } = await import("@/ee/messaging/activities/get-record-activities.interactor");
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { PrismaRecordActivitiesRepo } = await import("@/features/activities/prisma-record-activities.repository");
+const { GetRecordActivitiesInteractor } = await import("@/features/activities/get-record-activities.interactor");
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
+const { PrismaMessagingActivitiesRepo } = await import(
+  "@/ee/messaging/activities/prisma-messaging-activities.repository"
+);
+const { MessagingActivitySourceService } = await import("@/ee/messaging/activities/messaging-activity-source.service");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 
 const {
   getGetRecordPresentationInteractor,
@@ -169,7 +175,7 @@ const { SaveWidgetInteractor } = await import("@/features/widget/save-widget.int
 const { UpdateWidgetLayoutsInteractor } = await import("@/features/widget/update-widget-layouts.interactor");
 const { executeMcpTool } = await import("@/features/mcp-tools/mcp-tool");
 const { manageDataViewsTool } = await import("@/features/mcp-tools/data-view.mcp-tools");
-const { manageRecordDetailLayoutV2Tool } = await import("@/features/mcp-tools/record-model.mcp-tools");
+const { manageRecordDetailLayoutTool } = await import("@/features/mcp-tools/record-model.mcp-tools");
 
 const { createTestRecordOperationService, createTestRecordRepo, createTestDataViewRepo } = await import(
   "@/tests/helpers/record-repository"
@@ -179,7 +185,7 @@ const { RecordWidgetReader } = await import("@/features/widget/record-widget-rea
 
 const { UpsertRecordActivityWidgetInteractor } = await import("@/features/widget/record-activity-widget.interactor");
 const { RecordActivityWidgetReader } = await import("@/features/widget/record-activity-widget-reader");
-const { RecordActivityQuerySchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { RecordActivityQuerySchema } = await import("@/features/activities/record-activities.schema");
 const { createTestWorkspaceRegistration } = await import("@/tests/helpers/workspace-registration");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
@@ -339,12 +345,13 @@ async function fixture() {
     });
   const worker = () => createTestRecordOperationService(repo, policy, configurations, getWebhookPauseNotifier());
   const activities = new GetRecordActivitiesInteractor(
-    new PrismaRecordActivitiesRepo(new PermissionService()),
+    new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex),
     repo,
     policy,
-    new RecordIdentityReader(repo, policy),
     new RecordHistoryReader(repo),
-    { require: () => Promise.resolve(null) },
+    new MessagingActivitySourceService(new PrismaMessagingActivitiesRepo(), new RecordIdentityReader(repo, policy), {
+      require: () => Promise.resolve(null),
+    }),
     { find: () => Promise.resolve(null) },
   );
   const activityWidgets = new PrismaWidgetRepo();
@@ -1895,7 +1902,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
     await f.run(() =>
       prisma.eventLog.update({
         where: { companyId: f.company.id, companyId_id: { companyId: f.company.id, id: match.eventId } },
-        data: { actorId: MESSAGING_SYSTEM_ACTOR },
+        data: { actorId: PROVIDER_AVATAR_ACTOR },
       }),
     );
     const envelope = await runWithoutTenant(() =>
@@ -6778,7 +6785,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
   });
 
   it("deletes orphaned identities on direct and staged record deletion and unlinking, but not on type archive", async () => {
-    const { createRecordStagingRepo } = await import("../record-staging.repository");
+    const { createRecordStagingRepo } = await import("../record-staging");
     const f = await fixture();
     const typeId = f.id("contact");
     const created = await f.run(() =>
@@ -7045,7 +7052,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
   });
 
   it("stages shared identities once and publishes both associations together without rewriting registered metadata", async () => {
-    const { createRecordStagingRepo } = await import("../record-staging.repository");
+    const { createRecordStagingRepo } = await import("../record-staging");
     const f = await fixture();
     const first = { typeId: f.id("contact"), recordId: randomUUID() };
     const second = { typeId: first.typeId, recordId: randomUUID() };
@@ -7400,7 +7407,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       idempotencyKey: randomUUID(),
       layout,
     };
-    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutV2Tool, [request]), f.member)).toMatchObject({
+    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutTool, [request]), f.member)).toMatchObject({
       ok: true,
       structuredContent: { hasPersonalization: true, layout },
     });
@@ -7448,7 +7455,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       },
     });
     await f.run(() => runInTransaction(() => f.repo.setGrants(typeId, [])));
-    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutV2Tool, [request]), f.member)).toMatchObject({
+    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutTool, [request]), f.member)).toMatchObject({
       ok: false,
     });
     expect(await f.run(() => f.readLayout.invoke({ typeId }), f.member)).toMatchObject({ ok: false });
@@ -7473,13 +7480,13 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       expectedRevision: 2,
       idempotencyKey: randomUUID(),
     };
-    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutV2Tool, [reset]), f.member)).toMatchObject({
+    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutTool, [reset]), f.member)).toMatchObject({
       ok: false,
     });
     expect(await f.run(() => f.cancel.invoke({ operationId }))).toMatchObject({
       ok: true,
     });
-    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutV2Tool, [reset]), f.member)).toMatchObject({
+    expect(await f.run(() => executeMcpTool(manageRecordDetailLayoutTool, [reset]), f.member)).toMatchObject({
       ok: true,
       structuredContent: { hasPersonalization: false },
     });
@@ -7694,7 +7701,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
   });
 
   it("keeps staged channel edits invisible until atomic publication", async () => {
-    const { createRecordStagingRepo } = await import("../record-staging.repository");
+    const { createRecordStagingRepo } = await import("../record-staging");
     const f = await fixture();
     const ref = { typeId: f.id("contact"), recordId: randomUUID() };
     const operationId = randomUUID();

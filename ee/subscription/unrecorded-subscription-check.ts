@@ -28,7 +28,7 @@ type Mail = Pick<EmailService, "send">;
 
 export const DELETION_ALERT_EVENT = "workspace_deletion";
 
-function createdAt(subscription: LemonSqueezySubscription): number {
+export function subscriptionCreatedAt(subscription: LemonSqueezySubscription): number {
   const value = subscription.data.attributes.created_at;
   const time = value ? new Date(value).getTime() : Number.NaN;
   return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
@@ -83,7 +83,7 @@ export class UnrecordedSubscriptionCheck {
         .filter(
           (subscription) =>
             subscription.data.attributes.status !== "expired" &&
-            createdAt(subscription) >= startedAt &&
+            subscriptionCreatedAt(subscription) >= startedAt &&
             isOurVariant(subscription),
         )
         .map((subscription) => [subscription.data.id, subscription]),
@@ -94,7 +94,7 @@ export class UnrecordedSubscriptionCheck {
       if (!(await this.bindings.findWorkspaceBillingBySubscriptionIdUnscoped(subscription.data.id)))
         unrecorded.push(subscription);
     }
-    return unrecorded.sort((left, right) => createdAt(right) - createdAt(left));
+    return unrecorded.sort((left, right) => subscriptionCreatedAt(right) - subscriptionCreatedAt(left));
   }
 
   private async alert(workspace: UnrecordedSubscriptionWorkspace, unrecorded: LemonSqueezySubscription[]) {

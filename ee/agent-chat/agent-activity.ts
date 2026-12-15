@@ -12,6 +12,7 @@ import { internalToolIdentity, isInternalToolIdentity, WIKI_WEBSITE_IMPORT_TOOL_
 import { sanitizeAgentPlainText } from "./agent-output-safety";
 import { isWikiProposalWrite } from "./agent-wiki-proposal-policy";
 import { ANALYZE_RECORDS_TOOL_NAME, LOAD_TOOLSET_TOOL_NAME } from "./agent-toolset-routing";
+import { jsonObjectOrEmpty } from "./agent-json";
 
 const ViewMutationActionSchema = z.enum(["create", "update", "select", "delete", "reset"]);
 const DataViewNavigationHrefSchema = z
@@ -224,10 +225,6 @@ function descriptor(
     : { kind, resource, risk, affectedResources };
 }
 
-function inputRecord(input: unknown): Record<string, unknown> {
-  return input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
-}
-
 function safeText(value: unknown, max: number) {
   if (typeof value !== "string") return undefined;
   const sanitized = sanitizeAgentPlainText(value).replace(/\s+/g, " ").trim();
@@ -269,14 +266,14 @@ function ruleTitle(value: unknown) {
 }
 
 function ruleActivity(details: Record<string, unknown>): AgentActivityRule {
-  const trigger = inputRecord(details.trigger).kind;
+  const trigger = jsonObjectOrEmpty(details.trigger).kind;
   const effects = Array.isArray(details.effects)
     ? details.effects.slice(0, 4).flatMap((entry) => {
-        const effect = inputRecord(entry);
+        const effect = jsonObjectOrEmpty(entry);
         if (!isRuleEffect(effect.kind)) return [];
         const title =
           effect.kind === "createRecord"
-            ? ruleTitle(inputRecord(effect.title).text)
+            ? ruleTitle(jsonObjectOrEmpty(effect.title).text)
             : effect.kind === "notify"
               ? ruleTitle(effect.title)
               : undefined;
@@ -322,7 +319,7 @@ function describeAgentToolAction(
 
   const toolName = identity.name;
   const resource = TOOL_RESOURCE[toolName];
-  const details = inputRecord(input);
+  const details = jsonObjectOrEmpty(input);
   const recordRisk = recordToolRisk(toolName, input);
   if (recordRisk) {
     if (toolName === "configure_record_model")
@@ -337,7 +334,7 @@ function describeAgentToolAction(
     }
 
     if (toolName === "mutate_crm_record") {
-      const mutation = inputRecord(details.mutation);
+      const mutation = jsonObjectOrEmpty(details.mutation);
       const action = actionValue(mutation);
       const kind =
         action === "create"
@@ -532,7 +529,7 @@ function describeAgentToolAction(
     const action = actionValue(details);
     return descriptor("roles.manage", undefined, multiplexedRisk(toolName, details), [], {
       action: action === "save" ? "role.save" : "role.delete",
-      target: safeText(inputRecord(details.role).name, 240),
+      target: safeText(jsonObjectOrEmpty(details.role).name, 240),
     });
   }
   if (toolName === "manage_team") {

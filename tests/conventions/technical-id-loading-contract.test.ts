@@ -19,11 +19,11 @@ describe("technical-id loading contract", () => {
     expect(topbar).toContain("<Skeleton");
     expect(crumbs).toContain("runtimeIdentity.key === inboxThreadId");
     expect(detail).toContain("layoutStore.setRuntimeIdentity");
-    expect(detail).toContain("const key = `records:${initial.typeId}`");
+    expect(detail).toContain("const key = recordSurfaceKey(initial.typeId)");
   });
 
   it("guards record hydration and refresh against older requests and closing the drawer", () => {
-    const store = read("core/stores/record-workspace.store.ts");
+    const store = read("app/stores/record-workspace.store.ts");
     const editor = read("app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.store.ts");
     const pending = read("components/records/workspace-record-editor.tsx");
     expect(store).toContain("const opening = ++this.opening");
@@ -40,7 +40,7 @@ describe("technical-id loading contract", () => {
     const autocomplete = read("components/forms/form-autocomplete.tsx");
     const select = read("components/forms/form-select.tsx");
     const paletteSelect = read("components/data-view/filter-palette/palette-value-select.tsx");
-    const filterChip = read("components/data-view/filter-modal/filter-chip-display.tsx");
+    const filterChip = read("components/data-view/filter-palette/filter-chip-display.tsx");
 
     for (const source of [autocomplete, select]) {
       expect(source).toContain("SelectionValueSkeleton");
@@ -56,7 +56,7 @@ describe("technical-id loading contract", () => {
   });
 
   it("loads selected labels without exposing their keys and keeps request failures distinct from empty results", () => {
-    const options = read("components/data-view/filter-modal/inputs/use-filter-select-items.tsx");
+    const options = read("components/data-view/filter-palette/inputs/use-filter-select-items.tsx");
     const autocomplete = read("components/forms/form-autocomplete.tsx");
     const paletteSelect = read("components/data-view/filter-palette/palette-value-select.tsx");
 

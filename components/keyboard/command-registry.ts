@@ -37,7 +37,7 @@ import {
 
 import { Action, Resource } from "@/generated/prisma";
 import { SETTINGS_SECTIONS } from "@/app/components/navigation/settings-sections";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 import { AI_CLIENT_COMMAND_ICONS, CHANNEL_COMMAND_ICONS } from "./connect-command-icons";
 import { CONNECT_INTENT_AI_CLIENTS, CONNECT_INTENT_CHANNELS, connectIntentHref } from "./connect-intent";

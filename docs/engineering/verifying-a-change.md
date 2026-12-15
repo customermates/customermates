@@ -14,22 +14,22 @@ Every pull request is verified with the scripts in `scripts/verify`. They create
 | Change | Run | Expected time |
 | --- | --- | --- |
 | Any pull request | `yarn verify:fast` | about 25 to 35 min (static checks, the Vitest files affected since `origin/main` with database tests, Playwright on Cloud Chromium and self-hosted Chromium, the migration matrix when `prisma/` changed) |
-| Auth, roles and permissions, migrations, sending (Inbox, drafts, Unipile), billing, or before a release | `yarn verify:full` | about 50 min (whole Vitest suite, migration matrix, all five Playwright targets with self-hosted, WebKit and mobile offloaded, live draft-send checks) |
+| Auth, roles and permissions, migrations, sending (Inbox, drafts, Unipile), billing, or before a release | `yarn verify:full` | about 50 min (whole Vitest suite, migration matrix, all five Playwright targets offloaded, live draft-send checks) |
 
 A change that only touches Markdown documentation needs neither tier: CI classifies it as `docs` and runs no application checks.
 
-Options: `--base origin/main`, `--offload [targets]` / `--no-offload`, `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--shards N` (Playwright shards per target).
+Options: `--base origin/main`, `--offload [targets]` / `--no-offload` (run every Playwright target on this machine), `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target).
 
 ## Single steps
 
 - `yarn test:shards`: the Vitest suite in parallel shards, each against its own copy of a migrated and seeded database. `--changed origin/main` runs only affected files.
-- `yarn test:e2e:matrix --targets all --offload self-hosted-chromium,cloud-webkit,cloud-mobile`: the Playwright matrix. Targets: `cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`. One production build per mode is reused across browsers and later runs until non-test sources change. Pass spec files after `--` to run a subset, for example `-- tests/e2e/pricing.spec.ts --repeat-each 3`.
+- `yarn test:e2e:matrix --targets all --offload self-hosted-chromium,cloud-webkit,cloud-mobile`: the Playwright matrix. Targets: `cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`. One production build per mode is reused across browsers and later runs until non-test sources change. Pass spec files after `--` to run a subset, for example `-- tests/e2e/pricing.spec.ts --repeat-each 3`. No target starts a demo-mode server, so `workspace-demo.spec.ts` (which runs only with `APP_MODE=demo`) is skipped in every target.
 - `yarn test:migrations`: fresh database on PostgreSQL 17 and 16 (migrate, seed twice, `migrate status`, schema diff) and an upgrade from a database migrated and seeded by `origin/main`'s own code.
 - `yarn verify:live`: live draft sends through the Unipile development application (see below).
 
 ## Offloading browser targets
 
-Browser suites are heavy. `--offload <targets>` runs those Playwright targets on a separate test machine and copies the reports back; the full tier does this by default. The machine is provided by the maintainers' own tooling (the scripts call its `offload` command), so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
+Browser suites are heavy. `--offload <targets>` runs those Playwright targets on a separate test machine and copies the reports back, one build mode per offload so a job never builds the self-hosted and the Cloud app at once. The full tier offloads every target by default, so several worktrees verifying at the same time do not load the primary machine; Playwright runs locally only with `--no-offload` (or with targets left out of `--offload`), and a local run gets at most 2 shards per target. The machine is provided by the maintainers' own tooling (the scripts call its `offload` command), so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
 
 ## Reading the results
 
@@ -40,9 +40,13 @@ Browser suites are heavy. `--offload <targets>` runs those Playwright targets on
 - Reports, traces and logs: `.runs/verify/<run-id>/` in the worktree; builds and HTML reports under `~/.cache/customermates-verify/`.
 - To regenerate the baseline from a `main` run: `yarn test:e2e:baseline write .runs/verify/<run-id>/outcomes.json` (or download the `known-failures-candidate` artifact of the `main` or nightly E2E workflow). Each new entry needs a reason in the pull request.
 
+## Browser tests
+
+The browser suite and its helpers are in `tests/e2e/` ([README](../../tests/e2e/README.md)). Fixtures (`tests/e2e/fixtures.ts`) authenticate synthetic users, invoke production adapters and interactors and verify persistence rather than replacing the CRM with browser mocks. Do not use forced clicks, hidden controls, arbitrary retries, error suppression or weakened persistence assertions to turn a failure green. Find whether a failure comes from the product, a fixture that misses the real path, or a genuine platform constraint, and keep that distinction in the evidence.
+
 ## Live draft-send checks (test inboxes only)
 
-`yarn verify:live` reads `UNIPILE_API_KEY`, `UNIPILE_TEST_SENDER_EMAIL`, `UNIPILE_TEST_RECEIVER_EMAIL` and `UNIPILE_TEST_MAIL_PASSWORD` from the environment of the command. It refuses to run unless both fixture addresses match the salted hashes hard-coded in `tests/e2e/live/live-allowlist.mjs`. The guard loaded into the server lets only email sends from the two fixture accounts to those two inboxes leave the machine; every other recipient, account, host and provider write is refused. It runs three checks: a send to another address is refused without contacting the provider, a saved draft is sent once, and an edited draft sends the edited text once. Deliveries are counted read-only over IMAP. Each run sends two real emails between the test inboxes; never point it at anything else. Setting up the development application itself is described in [Messaging and Unipile](./messaging.md).
+`yarn verify:live` reads `UNIPILE_API_KEY`, `UNIPILE_TEST_SENDER_EMAIL`, `UNIPILE_TEST_RECEIVER_EMAIL` and `UNIPILE_TEST_MAIL_PASSWORD` from the environment of the command; when they are missing, it fetches them itself through the maintainers' own tooling (`scripts/verify/live-checks.mjs`). It refuses to run unless both fixture addresses match the salted hashes hard-coded in `tests/e2e/live/live-allowlist.mjs`. The guard loaded into the server lets only email sends from the two fixture accounts to those two inboxes leave the machine; every other recipient, account, host and provider write is refused. It runs four browser checks (`tests/e2e/live/draft-send.live.ts`): a send to another address is refused without contacting the provider, a saved draft is sent once, an edited draft sends the edited text once, and a PDF draft prepared over MCP arrives with the file intact. Deliveries are counted read-only over IMAP. It then runs a read-only email backfill of the receiver inbox (`email-backfill.live.test.ts`; skip it with `--no-backfill`). Each run sends three real emails between the test inboxes; never point it at anything else. Setting up the development application itself is described in [Messaging and Unipile](./messaging.md).
 
 ## What to avoid
 
@@ -50,4 +54,4 @@ Browser suites are heavy. `--offload <targets>` runs those Playwright targets on
 - Running browser projects one after another, or one Playwright worker per project for the whole suite: use the matrix (parallel shards, balanced by recorded durations).
 - Rerunning flakes by hand: the retry reports them as flaky; fix the cause.
 - Building the same mode several times: the scripts reuse a build while the non-test sources are unchanged.
-- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads self-hosted, WebKit and mobile, so only Cloud Chromium and Cloud Firefox run locally beside Vitest.
+- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads every Playwright target, so only Vitest and the static checks run locally.

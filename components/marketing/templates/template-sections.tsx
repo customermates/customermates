@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { AppLink } from "@/components/shared/app-link";
+import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { Step, Steps } from "@/components/marketing/process-steps";
 import { resolveTemplateRule, templateCountry, templateRuleText } from "@/core/templates/template-rule-variants";
@@ -184,7 +185,7 @@ export async function TemplateKnowledgeSection({ spec, text }: { spec: TemplateS
       id="knowledge"
       title={t("knowledgeTitle")}
     >
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" data-template-pages="">
+      <MarketingCardGrid data-template-pages="">
         {spec.knowledgePages.map((entry) => {
           const copy = text.knowledgePages[entry.key];
           return (
@@ -199,7 +200,7 @@ export async function TemplateKnowledgeSection({ spec, text }: { spec: TemplateS
             </li>
           );
         })}
-      </ul>
+      </MarketingCardGrid>
     </MarketingSection>
   );
 }

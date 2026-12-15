@@ -14,14 +14,13 @@ import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { resolveUserFormattingTag, resolveUserLocale } from "@/i18n/user-locale";
 
+import { DAY_MS } from "./automation-date";
 import { toAutomationRuleDto } from "./automation-rule-dto";
 import {
   AUTOMATION_LIST_RULE_CAP,
   AUTOMATION_LIST_ROUTINE_CAP,
   AUTOMATION_LIST_WINDOW_DAYS,
 } from "./automations-list.schema";
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 const SORT_VALUES: Record<string, (item: AutomationListItemDto) => unknown> = {
   name: (item) => item.name,
@@ -117,7 +116,14 @@ export class AutomationsListComposer extends BaseGetRepo<AutomationListItemDto> 
     super();
   }
 
-  private async load(): Promise<AutomationListItemDto[]> {
+  private loaded: Promise<AutomationListItemDto[]> | null = null;
+
+  private load(): Promise<AutomationListItemDto[]> {
+    this.loaded ??= this.fetch();
+    return this.loaded;
+  }
+
+  private async fetch(): Promise<AutomationListItemDto[]> {
     const since = new Date(this.clock().getTime() - AUTOMATION_LIST_WINDOW_DAYS * DAY_MS);
     const ownRules = this.permissions.readScope(Resource.routines) === "own";
     const [rulePage, routines] = await Promise.all([

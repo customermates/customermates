@@ -22,7 +22,7 @@ export const WebhookMessagingMessageReactionSchema = EventEnvelopeSchema.extend(
 export const webhookMessagingMessageReactionOperation: ZodOpenApiOperationObject = {
   operationId: "webhookMessagingMessageReaction",
   summary: "Message Reaction",
-  description: "Sent when a reaction is added to or removed from a message.",
+  description: "Sent when a reaction is added to a message.",
   tags: ["webhooks"],
   requestBody: {
     content: {

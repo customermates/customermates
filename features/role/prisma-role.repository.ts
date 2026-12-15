@@ -19,7 +19,7 @@ import {
   IMPLICIT_READ_RESOURCES,
   MANAGE_ACTIONS,
   manageImpliesReadAll,
-} from "@/features/role/resource-access";
+} from "@/core/base/resource-access";
 import { Transaction } from "@/core/decorators/transaction.decorator";
 import { type GetQueryParams } from "@/core/base/base-get.schema";
 

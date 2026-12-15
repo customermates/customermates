@@ -1,5 +1,5 @@
 import type { Data } from "@/core/validation/validation.utils";
-import type { EventVia } from "@/features/event/event-via";
+import type { TenantUser } from "@/core/types/tenant-user";
 
 import { z } from "zod";
 import { Status, Locale, Theme } from "@/generated/prisma";
@@ -40,6 +40,6 @@ export const TenantUserSchema = UserDtoSchema.extend({
   onboardingWikiStepCompletedAt: z.date().nullable(),
   role: RoleDtoSchema.nullable(),
   company: z.object({ slug: z.string() }).optional(),
-});
+}) satisfies z.ZodType<Omit<TenantUser, "via">>;
 
-export type TenantUser = Data<typeof TenantUserSchema> & { via?: EventVia | null };
+export type { TenantUser };

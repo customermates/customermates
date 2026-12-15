@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 import type { MessagingMessageDto } from "@/ee/messaging/inbox/inbox.schema";
-import type { ActivityEntryDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityEntryDto } from "@/features/activities/activities.schema";
 import type { EmailSettings } from "@/ee/messaging/email-settings";
 
 import { act, createElement } from "react";
@@ -46,7 +46,6 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     },
     threadComposeStore: {
       ...harness,
-      draftAttachments: [],
       pendingAttachments: {},
     },
     threadParticipantsStore: { setOpen: vi.fn() },
@@ -71,7 +70,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
 vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (action: () => unknown) => action(),
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ children, title }: { children: ReactNode; title: string }) =>
     createElement("section", { "data-modal-title": title }, children),
 }));

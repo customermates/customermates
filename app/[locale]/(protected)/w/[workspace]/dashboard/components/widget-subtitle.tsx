@@ -31,7 +31,7 @@ export function WidgetSubtitle({ text, reserve = false }: { text: string | null;
   );
 }
 
-export function WidgetNotes({ notes }: { notes: string[] }) {
+function WidgetNotes({ notes }: { notes: string[] }) {
   const t = useTranslations();
   if (!notes.length) return null;
   return (

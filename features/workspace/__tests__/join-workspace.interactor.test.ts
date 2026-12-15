@@ -36,7 +36,10 @@ describe("JoinWorkspaceInteractor", () => {
     revokeMembershipCredentials: ReturnType<typeof vi.fn>;
   };
   let memberships: Record<string, ReturnType<typeof vi.fn>>;
-  let repo: { hasLeftMembershipUnscoped: ReturnType<typeof vi.fn>; registerExistingCompany: ReturnType<typeof vi.fn> };
+  let repo: {
+    hasLeftMembershipUnscoped: ReturnType<typeof vi.fn>;
+    registerExistingCompanyOrThrow: ReturnType<typeof vi.fn>;
+  };
   let eventService: { publish: ReturnType<typeof vi.fn> };
 
   function interactor() {
@@ -71,7 +74,7 @@ describe("JoinWorkspaceInteractor", () => {
     };
     repo = {
       hasLeftMembershipUnscoped: vi.fn().mockResolvedValue(false),
-      registerExistingCompany: vi.fn().mockResolvedValue(member),
+      registerExistingCompanyOrThrow: vi.fn().mockResolvedValue(member),
     };
     eventService = { publish: vi.fn().mockResolvedValue(undefined) };
   });
@@ -84,7 +87,7 @@ describe("JoinWorkspaceInteractor", () => {
       expect(interactorFailureCodes(result.error)).toEqual([CustomErrorCode.termsNotAgreed]);
       expect(result.error.issues[0]?.path).toEqual(["agreeToTerms"]);
     }
-    expect(repo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(repo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(memberships.setLastUsedCompanyUnscoped).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
   });
@@ -96,7 +99,7 @@ describe("JoinWorkspaceInteractor", () => {
       ok: true,
       data: { companyId: "company-invited", status: "pendingAuthorization", alreadyMember: false },
     });
-    expect(repo.registerExistingCompany).toHaveBeenCalledWith(
+    expect(repo.registerExistingCompanyOrThrow).toHaveBeenCalledWith(
       expect.objectContaining({ email: "ben@example.com", companyId: "company-invited", agreeToTerms: true }),
     );
     expect(memberships.setLastUsedCompanyUnscoped).toHaveBeenCalledWith("login-1", "company-invited");
@@ -111,7 +114,7 @@ describe("JoinWorkspaceInteractor", () => {
       ok: true,
       data: { companyId: "company-invited", status: "active", alreadyMember: true },
     });
-    expect(repo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(repo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
   });
 
   it("joins a self-hosted workspace without the managed-service terms", async () => {
@@ -120,7 +123,7 @@ describe("JoinWorkspaceInteractor", () => {
     const result = await interactor().invoke({ intent: "signed-intent", agreeToTerms: false });
 
     expect(result.ok).toBe(true);
-    expect(repo.registerExistingCompany).toHaveBeenCalledWith(expect.objectContaining({ agreeToTerms: false }));
+    expect(repo.registerExistingCompanyOrThrow).toHaveBeenCalledWith(expect.objectContaining({ agreeToTerms: false }));
   });
 
   it("answers alreadyMember when a parallel request created the membership while this one waited for the lock", async () => {
@@ -134,7 +137,7 @@ describe("JoinWorkspaceInteractor", () => {
       ok: true,
       data: { companyId: "company-invited", status: "pendingAuthorization", alreadyMember: true },
     });
-    expect(repo.registerExistingCompany).not.toHaveBeenCalled();
+    expect(repo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
     expect(eventService.publish).not.toHaveBeenCalled();
     expect(memberships.setLastUsedCompanyUnscoped).toHaveBeenCalledWith("login-1", "company-invited");
   });
@@ -146,7 +149,7 @@ describe("JoinWorkspaceInteractor", () => {
 
     expect(result.ok).toBe(true);
     expect(authService.revokeMembershipCredentials).toHaveBeenCalledWith("login-1", "company-invited");
-    expect(authService.revokeMembershipCredentials).toHaveBeenCalledBefore(repo.registerExistingCompany);
+    expect(authService.revokeMembershipCredentials).toHaveBeenCalledBefore(repo.registerExistingCompanyOrThrow);
   });
 
   it("revokes nothing when the login never belonged to the workspace", async () => {

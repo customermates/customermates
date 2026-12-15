@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 import { REPO_ROOT, walkFiles } from "@/tests/conventions/walk";
 
-import { CONTROL_PAGES, FORM_PAGES, formDiscardSuffix } from "../ui-anchors";
+import { CONTROL_PAGES, FORM_PAGES } from "../ui-anchors";
 import {
   AGENT_UI_TARGETS,
   NavigationUiTargetIdSchema,
@@ -48,7 +48,7 @@ function rendersLiteralId(source: string, id: string) {
 const controlTargetIds = CONTROL_PAGES.flatMap((page) =>
   page.controls.map((control) => `${page.scope}-${control.control}`),
 );
-const formTargetIds = FORM_PAGES.flatMap((page) => [`${page.scope}-save`, `${page.scope}${formDiscardSuffix(page)}`]);
+const formTargetIds = FORM_PAGES.flatMap((page) => [`${page.scope}-save`, `${page.scope}-cancel`]);
 
 describe("agent interface targets", () => {
   it("accepts only registered interface targets", () => {
@@ -165,11 +165,11 @@ describe("agent interface targets", () => {
   it("points dialog save and cancel or reset at what opens the dialog", () => {
     for (const page of FORM_PAGES) {
       const save = findAgentUiTarget(`${page.scope}-save`);
-      const discard = findAgentUiTarget(`${page.scope}${formDiscardSuffix(page)}`);
+      const discard = findAgentUiTarget(`${page.scope}-cancel`);
       expect(save?.route, page.scope).toBe(page.route);
       expect(discard?.route, page.scope).toBe(page.route);
       expect(save?.prerequisite, page.scope).toBe(page.opener);
-      expect(discard?.prerequisite, page.scope).toBe(page.resetOpener ?? page.opener);
+      expect(discard?.prerequisite, page.scope).toBe(page.opener);
     }
     expect(findAgentUiTarget("role-modal-save")?.prerequisite).toBe("settings-roles-add");
     expect(findAgentUiTarget("webhook-modal-cancel")?.prerequisite).toBe("settings-webhooks-add");

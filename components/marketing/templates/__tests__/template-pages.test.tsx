@@ -39,7 +39,7 @@ vi.mock("@/core/templates/template-index", () => ({
   getTemplateIndexEntry: (slug: string) => (state.index as { slug: string }[]).find((entry) => entry.slug === slug),
 }));
 vi.mock("@/core/templates/template-deployment", () => ({ pagePublicationOptions: () => ({ deployment: "cloud" }) }));
-vi.mock("@/app/components/footer", () => ({ Footer: () => null }));
+vi.mock("@/app/components/footer/footer", () => ({ Footer: () => null }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));

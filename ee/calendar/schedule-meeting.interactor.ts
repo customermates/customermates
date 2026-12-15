@@ -20,8 +20,7 @@ import type { MeetingRecordService } from "./meeting-record.service";
 import { eventWriteFailure } from "./event-write-failure";
 import { toMeeting } from "./meeting-dto";
 import { type Meeting, type ScheduleMeetingData, MeetingSchema, ScheduleMeetingSchema } from "./meeting.schema";
-
-const MINUTE_MS = 60_000;
+import { MINUTE_MS } from "@/core/utils/date";
 
 @TenantInteractor({ resource: Resource.inboxMessages, manage: "create" })
 export class ScheduleMeetingInteractor extends AuthenticatedInteractor<ScheduleMeetingData, Meeting> {

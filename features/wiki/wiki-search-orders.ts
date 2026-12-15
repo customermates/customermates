@@ -1,5 +1,18 @@
-import type { WikiSearchOrder } from "./search-wiki-pages.interactor";
-import { WIKI_SEARCH_ORDER_LIMIT } from "./search-wiki-pages.interactor";
+import type { QueryVector } from "@/core/retrieval/retrieval-pipeline";
+
+export const WIKI_SEARCH_ORDER_LIMIT = 500;
+
+export type WikiSearchOrder = {
+  ids: string[];
+  sections: Map<string, string>;
+  exhaustive: boolean;
+  semantic: boolean;
+  abstained: boolean;
+  incomplete: boolean;
+  vector: QueryVector | null;
+  corrected?: string;
+  expiresAt: number;
+};
 
 export class WikiSearchOrders {
   private orders = new Map<string, WikiSearchOrder>();

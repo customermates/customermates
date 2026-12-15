@@ -7,6 +7,7 @@ import { RecordRelationshipSelectionSchema } from "./record-column.schema";
 import { RecordIdentityInputsSchema } from "./record-identity.schema";
 import { RecordPathSelectionSchema } from "./record-relationship-path.schema";
 import { DeletionCleanupSchema } from "./configuration.schema";
+import { recordReferenceKey } from "./record-reference-key";
 
 export const RecordQuerySchema = RecordQueryBaseSchema.extend({
   contribution: RecordContributionSchema.optional().describe(
@@ -53,7 +54,7 @@ export const RecordMutationTargetsSchema = z
   .min(1)
   .max(100)
   .refine(
-    (targets) => new Set(targets.map(({ ref }) => `${ref.typeId}:${ref.recordId}`)).size === targets.length,
+    (targets) => new Set(targets.map(({ ref }) => recordReferenceKey(ref))).size === targets.length,
     "Each record can appear only once in a bulk mutation",
   );
 

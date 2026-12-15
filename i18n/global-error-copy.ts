@@ -1,12 +1,6 @@
 import type { AppLocale } from "./locale-registry";
 
-import {
-  APP_LOCALES,
-  DEFAULT_LOCALE,
-  appLocaleFromLanguageTag,
-  isAppLocale,
-  routingLocaleFromPathname,
-} from "./locale-registry";
+import { DEFAULT_LOCALE, appLocaleFromLanguageTag, isAppLocale, routingLocaleFromPathname } from "./locale-registry";
 
 export type GlobalErrorCopy = {
   backLabel: string;
@@ -113,8 +107,4 @@ export function globalErrorFallback(): { copy: GlobalErrorCopy; locale: AppLocal
 
 export function defaultGlobalErrorFallback(): { copy: GlobalErrorCopy; locale: AppLocale } {
   return { copy: GLOBAL_ERROR_COPY[DEFAULT_LOCALE], locale: DEFAULT_LOCALE };
-}
-
-export function assertGlobalErrorCopyCoverage(): boolean {
-  return APP_LOCALES.every((locale) => Boolean(GLOBAL_ERROR_COPY[locale]));
 }

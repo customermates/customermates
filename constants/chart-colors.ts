@@ -29,10 +29,6 @@ export function getChartTintColors() {
   return TINT_COLORS;
 }
 
-export function getChartStrokeColors() {
-  return FILL_COLORS;
-}
-
 const CHIP_HUES: Record<ChipColor, Hue> = {
   default: "primary",
   secondary: "default",
@@ -65,17 +61,17 @@ export function getChartRankShades(color: ChartColor, values: number[], neutral:
   });
 }
 
-const NEUTRAL_RAMP: Hue[] = ["primary", "info", "violet", "secondary"];
+const DEFAULT_SERIES_HUES: Hue[] = ["primary", "info", "violet", "secondary"];
 
 const MATCHED_HUES: Record<Hue, Hue[]> = {
-  primary: NEUTRAL_RAMP,
+  primary: DEFAULT_SERIES_HUES,
   info: ["info", "violet", "secondary", "primary"],
   violet: ["violet", "secondary", "primary", "info"],
   secondary: ["secondary", "primary", "info", "violet"],
   success: ["success", "primary", "violet", "secondary"],
   warning: ["warning", "danger", "primary", "violet"],
   danger: ["danger", "warning", "primary", "violet"],
-  default: NEUTRAL_RAMP,
+  default: DEFAULT_SERIES_HUES,
 };
 
 export function getChartMatchedColors(color: ChartColor, values: number[], neutral: boolean[] = []): string[] {

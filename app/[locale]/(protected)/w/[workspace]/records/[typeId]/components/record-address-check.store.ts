@@ -3,6 +3,7 @@ import type { AddressDraftParts } from "@/features/records/record-input-value";
 
 import { action, makeObservable, observable, runInAction } from "mobx";
 
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { Debouncer } from "@/core/utils/debounce";
 import { checkAddressAction } from "../../actions";
@@ -67,6 +68,7 @@ export class RecordAddressCheckStore {
       result = await checkAddressAction(parts);
     } catch (error) {
       if (notifyIfWorkspaceChanged(error)) return;
+      captureApplicationError(error);
     }
     if (notifyIfWorkspaceChanged(result) || generation !== this.generation || !result?.ok) return;
     runInAction(() => {

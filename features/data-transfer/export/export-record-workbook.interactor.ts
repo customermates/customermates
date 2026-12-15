@@ -4,8 +4,7 @@ import type { RecordDto } from "@/features/records/record-model.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { ExportRecordsInput } from "./export-records.interactor";
 import type { EventService } from "@/features/event/event.service";
-
-import { getLocale, getTranslations } from "next-intl/server";
+import type { RecordWorkbookLabelSource } from "./record-workbook-labels";
 
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
@@ -42,13 +41,14 @@ export class ExportRecordWorkbookInteractor extends AuthenticatedInteractor<Expo
     private records: RecordRepo,
     private policy: RecordAccessPolicy,
     private events: EventService,
+    private labels: RecordWorkbookLabelSource,
   ) {
     super();
   }
 
   @Validate(ExportRecordsSchema)
   async invoke(input: ExportRecordsInput): Validated<RecordWorkbookExport> {
-    const [collected, t] = await Promise.all([
+    const [collected, labels] = await Promise.all([
       runInTransaction(
         async () => {
           const [model, policy] = await Promise.all([this.records.getModel(), this.policy.load()]);
@@ -91,25 +91,11 @@ export class ExportRecordWorkbookInteractor extends AuthenticatedInteractor<Expo
         },
         { readOnly: true, timeout: 120_000 },
       ).catch(unwoundFailure),
-      getTranslations(),
+      this.labels(),
     ]);
     if (!collected.ok) return collected;
     const { model, records, typeId, policy } = collected.data;
-    const sheets = recordWorkbookSheets(
-      model,
-      typeId,
-      records,
-      {
-        assignedTo: t("RecordModel.assignedTo"),
-        createdAt: t("RecordModel.createdAt"),
-        updatedAt: t("RecordModel.updatedAt"),
-        rangeStart: t("RecordModel.rangeStart"),
-        rangeEnd: t("RecordModel.rangeEnd"),
-        recordId: t("RecordModel.recordId"),
-        locale: await getLocale(),
-      },
-      policy.canReadType,
-    );
+    const sheets = recordWorkbookSheets(model, typeId, records, labels, policy.canReadType);
     const type = model.types.find((candidate) => candidate.id === typeId);
     const workbook = await writeRecordWorkbook(sheets);
     await this.events.publish(DomainEvent.RECORDS_EXPORTED, recordsExportedEvent(typeId, records.length));

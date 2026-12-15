@@ -1,10 +1,13 @@
 import { Resource } from "@/generated/prisma";
-import { GetRecordActivityPresentationInteractor } from "@/ee/messaging/activities/get-record-activity-presentation.interactor";
+import { GetRecordActivityPresentationInteractor } from "@/features/activities/get-record-activity-presentation.interactor";
 import { SURFACE } from "@/core/data-view/data-view-keys";
-import { GetRecordActivitiesInteractor } from "@/ee/messaging/activities/get-record-activities.interactor";
-import { GetTrashedRecordActivitiesInteractor } from "@/ee/messaging/activities/get-trashed-record-activities.interactor";
+import { GetRecordActivitiesInteractor } from "@/features/activities/get-record-activities.interactor";
+import { GetTrashedRecordActivitiesInteractor } from "@/features/activities/get-trashed-record-activities.interactor";
 import { TrashedRecordAccess } from "@/features/trash/trashed-record-access";
-import { PrismaRecordActivitiesRepo } from "@/ee/messaging/activities/prisma-record-activities.repository";
+import { PrismaRecordActivitiesRepo } from "@/features/activities/prisma-record-activities.repository";
+import { PrismaMessagingActivitiesRepo } from "@/ee/messaging/activities/prisma-messaging-activities.repository";
+import { MessagingActivitySourceService } from "@/ee/messaging/activities/messaging-activity-source.service";
+import { messagingActivityIndex } from "@/ee/messaging/activities/messaging-activity-index";
 import { SearchChannelCandidatesInteractor } from "@/ee/messaging/inbox/search-channel-candidates.interactor";
 import { RoutineAdmission } from "@/ee/routines/routine-admission";
 import { ManageDataViewsInteractor } from "@/features/data-view/manage-data-views.interactor";
@@ -40,7 +43,7 @@ import { ResolveRecordIdentitiesInteractor } from "@/features/records/resolve-re
 import { StartChatRecordChannelRepo } from "@/features/records/start-chat-record-channel.repository";
 import { SweepRecordDeliveriesInteractor } from "@/features/records/sweep-record-deliveries.interactor";
 import { WebhookAdmission } from "@/features/webhook/webhook-admission";
-import { WebhookTransport } from "@/features/webhook/webhook-transport.service";
+import { WebhookTransportService } from "@/features/webhook/webhook-transport.service";
 import { GetRecordWidgetInteractor } from "@/features/widget/get-record-widget.interactor";
 import { UpsertRecordActivityWidgetInteractor } from "@/features/widget/record-activity-widget.interactor";
 import { RecordActivityWidgetReader } from "@/features/widget/record-activity-widget-reader";
@@ -145,7 +148,7 @@ import { PrismaDataViewRepo } from "@/features/data-view/prisma-data-view.reposi
 import { PrismaP13nRepo } from "@/features/p13n/prisma-p13n.repository";
 import { RecordConfigurationService } from "@/features/records/configuration.service";
 import { ConfigureRecordsProviderInteractor } from "@/features/records/configure-records-provider.interactor";
-import { ApplyRecordConfigurationInteractor } from "@/features/records/configure-records.interactor";
+import { ApplyRecordConfigurationInteractor } from "@/features/records/apply-record-configuration.interactor";
 import { RecordConfigurationWriter } from "@/features/records/record-configuration-writer";
 import { WebhookPauseNotifier } from "@/features/webhook/webhook-pause-notifier";
 import { PreviewRecordConfigurationInteractor } from "@/features/records/preview-record-configuration.interactor";
@@ -190,7 +193,7 @@ import { RecordCalculationService } from "@/features/records/record-calculation.
 import { RecordTrashService } from "@/features/records/record-trash.service";
 import { PreviewCalculationInteractor } from "@/features/records/preview-calculation.interactor";
 import { DraftCalculationInteractor } from "@/ee/calculation-draft/draft-calculation.interactor";
-import { SaveRecordDetailLayoutInteractor } from "@/features/records/record-detail-layout.interactor";
+import { SaveRecordDetailLayoutInteractor } from "@/features/records/save-record-detail-layout.interactor";
 import { RecordDetailLayoutReader } from "@/features/records/record-detail-layout-reader";
 import { ReadRecordDetailLayoutInteractor } from "@/features/records/read-record-detail-layout.interactor";
 import { ResumeRecordOperationInteractor } from "@/features/records/resume-record-operation.interactor";
@@ -232,6 +235,7 @@ import { NormalizePhoneIdentitiesInteractor } from "@/features/records/normalize
 import { NormalizeCompanyPhoneIdentitiesInteractor } from "@/features/records/normalize-company-phone-identities.interactor";
 import { PurgeCompanyFileObjectsInteractor } from "@/features/record-files/purge-company-file-objects.interactor";
 import { ReadRecordFileInteractor } from "@/features/record-files/read-record-file.interactor";
+import { recordFileChunkWireLength } from "@/features/mcp-tools/record-file-chunk-length";
 import { PrismaRoleRepo } from "@/features/role/prisma-role.repository";
 import { PrismaUserRepo } from "@/features/user/prisma-user.repository";
 import { PrismaWebhookDeliveryRepo } from "@/features/webhook/prisma-webhook-delivery.repository";
@@ -271,7 +275,7 @@ import { RecordAgentConnectedInteractor } from "@/features/onboarding-funnel/rec
 import { RecordAgentFirstCallInteractor } from "@/features/onboarding-funnel/record-agent-first-call.interactor";
 import { RecordDiscoveryAnswerInteractor } from "@/features/onboarding-funnel/record-discovery-answer.interactor";
 import { RecordChannelSkippedInteractor } from "@/features/onboarding-funnel/record-channel-skipped.interactor";
-import { NextAdAttributionCookieRepo } from "@/features/acquisition/next/ad-attribution-cookie";
+import { NextAdAttributionCookieStore } from "@/features/acquisition/next/ad-attribution-cookie";
 import { ReadAdAttributionConsentInteractor } from "@/features/acquisition/read-ad-attribution-consent.interactor";
 import { WithdrawAdAttributionInteractor } from "@/features/acquisition/withdraw-ad-attribution.interactor";
 import { AuthService } from "@/features/auth/auth.service";
@@ -298,6 +302,7 @@ import { ValidateWebhookIdsInteractor } from "@/core/validation/validators/valid
 import { ValidateWidgetIdsInteractor } from "@/core/validation/validators/validate-widget-ids.interactor";
 import { ExportRecordsInteractor } from "@/features/data-transfer/export/export-records.interactor";
 import { ExportRecordWorkbookInteractor } from "@/features/data-transfer/export/export-record-workbook.interactor";
+import { requestRecordWorkbookLabels } from "@/features/data-transfer/export/record-workbook-labels";
 import { ImportRecordsInteractor } from "@/features/data-transfer/import/import-records.interactor";
 import { ImportSpreadsheetInteractor } from "@/features/data-transfer/spreadsheet/import-spreadsheet.interactor";
 // Organizations interactors
@@ -607,7 +612,7 @@ import { NO_WIKI_SYNTHESIS_BRIEF } from "@/ee/wiki-crawl/wiki-synthesis-brief";
 import { WikiSemanticQueryEmbedder } from "@/ee/wiki-retrieval/wiki-query-embedder";
 import { WikiSemanticIndexService } from "@/ee/wiki-retrieval/wiki-semantic-index.service";
 import { WikiSummaryService } from "@/ee/wiki-retrieval/wiki-summary.service";
-import { WikiSemanticIndexDispatcher } from "@/ee/wiki-retrieval/wiki-semantic-index-scheduler";
+import { WikiSemanticIndexDispatcher } from "@/ee/wiki-retrieval/wiki-semantic-index-dispatcher";
 import { WikiSemanticIndexListener } from "@/ee/wiki-retrieval/wiki-semantic-index-listener";
 export const getProviderAvatarService = (companyId: string) => {
   const records = createPrismaRecordRepo(companyId, getBackgroundTaskService());
@@ -642,7 +647,11 @@ const getRecordRepoOwners = (): RecordRepoOwners => ({
 export const createPrismaRecordRepo = (companyId?: string, background?: Pick<BackgroundTaskService, "dispatch">) =>
   new PrismaRecordRepo(getRecordRepoOwners, companyId, background);
 export const getRecordRepo = () => createPrismaRecordRepo(undefined, getBackgroundTaskService());
-export const getRecordActivitiesRepo = () => new PrismaRecordActivitiesRepo(getPermissionService());
+export const getRecordActivitiesRepo = () =>
+  new PrismaRecordActivitiesRepo(getPermissionService(), messagingActivityIndex);
+export const getMessagingActivitiesRepo = () => new PrismaMessagingActivitiesRepo();
+export const getMessagingActivitySource = () =>
+  new MessagingActivitySourceService(getMessagingActivitiesRepo(), getRecordIdentityReader(), getEntitlementService());
 export const getRecordHistoryReader = () => new RecordHistoryReader(getRecordRepo());
 export const getGetRecordActivityPresentationInteractor = () =>
   new GetRecordActivityPresentationInteractor(
@@ -656,9 +665,8 @@ export const getGetRecordActivitiesInteractor = () =>
     getRecordActivitiesRepo(),
     getRecordRepo(),
     getRecordAccessPolicy(),
-    getRecordIdentityReader(),
     getRecordHistoryReader(),
-    getEntitlementService(),
+    getMessagingActivitySource(),
     getTrashedRecordAccess(),
   );
 export const getTrashedRecordAccess = () =>
@@ -810,7 +818,7 @@ export const getCompleteAgentChatFileUploadInteractor = () =>
     env.FILE_MAX_UPLOAD_BYTES,
   );
 export const getReadRecordFileInteractor = () =>
-  new ReadRecordFileInteractor(getGetRecordFileInteractor(), getRecordFileSearchRepo());
+  new ReadRecordFileInteractor(getGetRecordFileInteractor(), getRecordFileSearchRepo(), recordFileChunkWireLength);
 export const getGetFileStorageUsageInteractor = () => new GetFileStorageUsageInteractor(getRecordFileQuotaService());
 export const getPurgeExpiredRecordFilesInteractor = () =>
   new PurgeExpiredRecordFilesInteractor(getRecordFileRepo(), getBackgroundTaskService());
@@ -840,7 +848,12 @@ export const getQueryRecordsInteractor = () => new QueryRecordsInteractor(getRec
 export const getExportRecordsInteractor = () =>
   new ExportRecordsInteractor(getRecordRepo(), getRecordAccessPolicy(), getEventService());
 export const getExportRecordWorkbookInteractor = () =>
-  new ExportRecordWorkbookInteractor(getRecordRepo(), getRecordAccessPolicy(), getEventService());
+  new ExportRecordWorkbookInteractor(
+    getRecordRepo(),
+    getRecordAccessPolicy(),
+    getEventService(),
+    requestRecordWorkbookLabels,
+  );
 export const getImportRecordsInteractor = () =>
   new ImportRecordsInteractor(getRecordRepo(), getRecordAccessPolicy(), getRecordWriteService());
 export const getImportSpreadsheetInteractor = () =>
@@ -1086,7 +1099,7 @@ export const getRecordRecipientReader = () =>
 export const getRecordRecipientRepo = () => new PrismaRecordRecipientRepo(getUserRepo());
 export const getWebhookAdmissionRepo = () => new PrismaWebhookAdmissionRepo();
 export const getThreadRecordsRepo = () => new PrismaThreadRecordsRepo();
-export const getWebhookTransport = () => new WebhookTransport();
+export const getWebhookTransport = () => new WebhookTransportService();
 export const getRecordEventSubscriptionRepo = (companyId?: string) =>
   new PrismaRecordEventSubscriptionRepo(getRecordRepo(), getRecordAccessPolicy(), getUserRepo(), companyId);
 export const getRoutineAdmission = () =>
@@ -1372,18 +1385,18 @@ export const getRegisterOnboardingProfileInteractor = () =>
     getRegisterUserInteractor(),
   );
 
-export const getAdAttributionCookieRepo = () => new NextAdAttributionCookieRepo();
+export const getAdAttributionCookieStore = () => new NextAdAttributionCookieStore();
 
 export const getReadAdAttributionConsentInteractor = () =>
-  new ReadAdAttributionConsentInteractor(getAdAttributionCookieRepo());
+  new ReadAdAttributionConsentInteractor(getAdAttributionCookieStore());
 
 export const getDecideAdAttributionConsentInteractor = () =>
-  new DecideAdAttributionConsentInteractor(getAdAttributionCookieRepo());
+  new DecideAdAttributionConsentInteractor(getAdAttributionCookieStore());
 
-export const getCaptureAdClickInteractor = () => new CaptureAdClickInteractor(getAdAttributionCookieRepo());
+export const getCaptureAdClickInteractor = () => new CaptureAdClickInteractor(getAdAttributionCookieStore());
 
 export const getWithdrawAdAttributionInteractor = () =>
-  new WithdrawAdAttributionInteractor(getRouteGuardService(), getUserRepo(), getAdAttributionCookieRepo());
+  new WithdrawAdAttributionInteractor(getRouteGuardService(), getUserRepo(), getAdAttributionCookieStore());
 
 export const getUpdateUserDetailsInteractor = () =>
   new UpdateUserDetailsInteractor(getUserRepo(), getEventService(), getAuthService());

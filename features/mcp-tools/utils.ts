@@ -5,12 +5,7 @@ import { getTranslations } from "next-intl/server";
 import type { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
-import {
-  createZodError,
-  interactorFailureKind,
-  type InteractorFailureKind,
-  type InteractorResult,
-} from "@/core/validation/validation.utils";
+import { createZodError, type InteractorFailureKind, type InteractorResult } from "@/core/validation/validation.utils";
 
 import {
   mcpFailureText,
@@ -114,11 +109,6 @@ function customErrorText(kind: InteractorFailureKind, message: string): string {
 
 export function nestedValidationErrorText(error: z.ZodError): string {
   return mcpFailureText(error);
-}
-
-export async function nestedCustomErrorText(code: CustomErrorCode, values?: Record<string, string>): Promise<string> {
-  const message = await translatedErrorMessage(code, values);
-  return customErrorText(interactorFailureKind(createZodError(message, [], { ...values, error: code })), message);
 }
 
 export async function customMcpFailure(

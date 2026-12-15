@@ -1,6 +1,6 @@
 "use client";
 
-import type { FilterSelectItem } from "@/components/data-view/filter-modal/inputs/use-filter-select-items";
+import type { FilterSelectItem } from "@/components/data-view/filter-palette/inputs/use-filter-select-items";
 import type { Filter } from "@/core/base/base-get.schema";
 import type { ColumnPresentation } from "@/core/data-view/column-presentation.schema";
 
@@ -10,8 +10,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
 import { AppChip } from "@/components/chip/app-chip";
-import { filterSelectGroups } from "@/components/data-view/filter-modal/inputs/filter-select-groups";
-import { useFilterSelectItems } from "@/components/data-view/filter-modal/inputs/use-filter-select-items";
+import { filterSelectGroups } from "@/components/data-view/filter-palette/inputs/filter-select-groups";
+import { useFilterSelectItems } from "@/components/data-view/filter-palette/inputs/use-filter-select-items";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
 import { Button } from "@/components/ui/button";
 import { CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";

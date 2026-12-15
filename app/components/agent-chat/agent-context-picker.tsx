@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
-import { globalSearchAction } from "@/app/[locale]/(protected)/w/[workspace]/search/actions";
+import { globalSearchAction } from "@/app/components/global-search/actions";
 import { assistantSurfaceProps } from "@/components/modal/assistant-surface";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
@@ -21,6 +21,7 @@ import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
 import { recordSearchKey } from "@/features/records/record-search.schema";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
+import { actorScope } from "@/core/utils/browser-storage";
 import { cn } from "@/core/utils/cn";
 import { useDebouncedValue } from "@/core/utils/use-debounced-value";
 import {
@@ -72,7 +73,7 @@ export const AgentContextPicker = observer(function AgentContextPicker({
 }) {
   const store = useAgentChatStore();
   const user = useRootStore().userStore.user;
-  const scope = user ? `${user.companyId}:${user.id}` : null;
+  const scope = actorScope(user);
   const request = useRef(0);
   const [loadingMore, setLoadingMore] = useState(false);
   const uiTargets = useAgentChatUiTargets();

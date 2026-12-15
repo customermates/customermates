@@ -22,7 +22,7 @@ export const WebhookMessagingMessageUpdatedSchema = EventEnvelopeSchema.extend({
 export const webhookMessagingMessageUpdatedOperation: ZodOpenApiOperationObject = {
   operationId: "webhookMessagingMessageUpdated",
   summary: "Message Updated",
-  description: "Sent when the provider reports an edit or status change for an ingested message.",
+  description: "Sent when the provider reports an edit of an ingested message.",
   tags: ["webhooks"],
   requestBody: {
     content: {

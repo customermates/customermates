@@ -1,5 +1,4 @@
-import { SIGNUP_PATH } from "@/features/acquisition/signup-link";
-import { SIGNUP_JOB_QUERY_PARAM } from "@/features/onboarding-funnel/onboarding-job";
+import { SIGNUP_JOB_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
 export const CLOUD_ORIGIN = "https://customermates.com";

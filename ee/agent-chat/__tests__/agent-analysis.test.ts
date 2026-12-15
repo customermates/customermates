@@ -17,7 +17,7 @@ vi.mock("@/core/di", () => ({
   getQueryRecordsInteractor: () => ({ invoke: listed.query }),
 }));
 
-import { queryRecordsV2Tool } from "@/features/mcp-tools/record-model.mcp-tools";
+import { queryRecordsTool } from "@/features/mcp-tools/record-model.mcp-tools";
 import { getSocialPostEngagementTool } from "@/features/mcp-tools/social-posts.mcp-tools";
 
 import {
@@ -722,7 +722,7 @@ describe("analyze_records", () => {
         reads: [read("query_crm_records", { typeId })],
         code: "(data) => [data[0].records.length, data[0].total]",
       },
-      deps(queryRecordsV2Tool as McpTool),
+      deps(queryRecordsTool as McpTool),
     );
     expect(outcome).toEqual({
       ok: true,
@@ -820,7 +820,7 @@ describe("analyze_records", () => {
       "  return { unblockedCount, blockedCount, unblockedTotal };",
       "}",
     ].join("\n");
-    await expect(analyzeRecords({ reads, code }, deps(queryRecordsV2Tool as McpTool))).resolves.toEqual({
+    await expect(analyzeRecords({ reads, code }, deps(queryRecordsTool as McpTool))).resolves.toEqual({
       ok: true,
       result: JSON.stringify({
         rowsRead: 94,
@@ -859,7 +859,7 @@ describe("analyze_records", () => {
           reads: [read("query_crm_records", { typeId })],
           code: "(data) => data[0].records.length",
         },
-        deps(queryRecordsV2Tool as McpTool),
+        deps(queryRecordsTool as McpTool),
       ),
     ).resolves.toEqual({
       ok: false,
@@ -1294,7 +1294,7 @@ describe("analyze_records on a read that holds only part of its rows", () => {
           ],
           code: "(data) => data[0].grouping.groups.length",
         },
-        deps(queryRecordsV2Tool as McpTool),
+        deps(queryRecordsTool as McpTool),
       );
     const refused = {
       ok: false,

@@ -28,7 +28,7 @@ function service(overrides: Partial<FindUserRepo> = {}) {
     authService as never,
     repo,
     {
-      requireMembership: () =>
+      resolveMembership: () =>
         (
           repo as unknown as { findCurrentUserOrThrowUnscoped: () => Promise<unknown> }
         ).findCurrentUserOrThrowUnscoped(),

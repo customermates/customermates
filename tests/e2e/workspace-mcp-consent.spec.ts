@@ -5,7 +5,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { z } from "zod";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath } from "./app-paths";
+import { appPath, publicUrlPattern } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { addBrowserWorkspace } from "./workspace";
@@ -64,7 +64,7 @@ test("the MCP consent connects the whole account, lists the workspaces it can us
   );
   try {
     await page.goto(authorize("approve-state"));
-    await expect(page).toHaveURL(/\/en\/auth\/mcp-consent\?/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/mcp-consent\\?"));
     await expect(page.getByRole("heading", { level: 1, name: accountTitle, exact: true })).toBeVisible();
     await expect(page.getByRole("radio")).toHaveCount(0);
     await expect(page.locator("[id^='mcp-consent-workspace-']")).toHaveCount(6);
@@ -154,7 +154,6 @@ test("the API keys page lists the member's connected AI app once and disconnecti
   database,
   workspace,
 }) => {
-  test.setTimeout(120_000);
   const errors = collectPageErrors(page);
   const messages = englishMessages.ConnectedApps;
   const ownClient = `connector-${randomUUID()}`;

@@ -4,15 +4,13 @@ import {
   getListRelationRequestsInteractor,
 } from "@/core/di";
 
+import { jsonObjectOrEmpty } from "./agent-json";
+
 export type AgentApprovalContextResolution = { ok: true; input: unknown } | { ok: false; result: string };
 
 const VERIFICATION_FAILED =
   "The Assistant could not verify the external target for approval. Refresh the provider data and try again.";
 const MAX_VERIFICATION_PAGES = 3;
-
-function inputRecord(input: unknown): Record<string, unknown> {
-  return input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
-}
 
 function requiredString(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value : null;
@@ -157,7 +155,7 @@ export async function resolveAgentApprovalContext(
 ): Promise<AgentApprovalContextResolution> {
   if (toolName !== "manage_social_relations" && toolName !== "linkedin_manage_sales_lists") return { ok: true, input };
 
-  const details = inputRecord(input);
+  const details = jsonObjectOrEmpty(input);
   const connectedAccountId = requiredString(details.connectedAccountId);
   if (!connectedAccountId) return { ok: false, result: VERIFICATION_FAILED };
 

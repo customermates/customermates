@@ -55,14 +55,3 @@ const OPTION_ICONS: Record<string, LucideIcon> = {
 export function setupOptionIcon(questionId: string, optionId: string): LucideIcon | null {
   return OPTION_ICONS[`${questionId}.${optionId}`] ?? null;
 }
-
-const SEGMENT_MAX_OPTIONS = 3;
-const SEGMENT_MAX_LABEL = 32;
-
-export function showsAsSegments(options: ReadonlyArray<{ label: string }>): boolean {
-  return (
-    options.length >= 2 &&
-    options.length <= SEGMENT_MAX_OPTIONS &&
-    options.every((option) => option.label.length <= SEGMENT_MAX_LABEL)
-  );
-}

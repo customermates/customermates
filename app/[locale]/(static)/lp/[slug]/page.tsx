@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { AdLandingPageView } from "@/components/marketing/ad-landing-page";
 import { adLandingMetadata } from "@/core/marketing/ad-landing-metadata";
 import {
@@ -34,7 +34,7 @@ export default async function AdLandingPage({ params }: Props) {
   if (locale !== AD_LANDING_LOCALE || !isAdLandingSlug(slug)) notFound();
 
   return (
-    <div className="relative flex flex-col items-center" data-ad-landing={slug} data-marketing-flow="continuous">
+    <div className="relative flex flex-col items-center" data-ad-landing={slug}>
       <AdLandingPageView locale={locale} slug={slug} />
 
       <Footer />

@@ -1,14 +1,14 @@
 import { createHmac, randomUUID } from "node:crypto";
 import type { Page } from "@playwright/test";
 
-import { expect, test } from "./fixtures";
+import { cloudOnly, expect, test } from "./fixtures";
 import { appApiPath, appPath } from "./app-paths";
 import { localWebhookSecret } from "./local-email-provider.mjs";
 import { providerRemovals } from "./provider-accounts";
 import { addBrowserWorkspace } from "./workspace";
-import { e2eAppMode, setActiveWorkspace } from "./workspace-switching";
+import { setActiveWorkspace } from "./workspace-switching";
 
-test.skip(e2eAppMode() !== "cloud", "Channels connect only in the cloud");
+cloudOnly("Channels connect only in the cloud");
 
 function postWebhook(page: Page, payload: Record<string, unknown>) {
   const body = JSON.stringify(payload);

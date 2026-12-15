@@ -4,16 +4,15 @@ import { HomepageViewportVideo } from "@/app/[locale]/(static)/components/homepa
 
 import { productFilmFor } from "./product-film-assets";
 import { filmPosterImageProps } from "./product-film-poster-blur";
+import { THEME_VARIANTS } from "./theme-variants";
 
 export async function ProductFilm() {
   const [t, locale] = await Promise.all([getTranslations("ProductFilm"), getLocale()]);
   const film = productFilmFor(locale);
-  const posters = [
-    { className: "dark:hidden", src: film.posters.light, theme: "light" as const },
-    { className: "not-dark:hidden", src: film.posters.dark, theme: "dark" as const },
-  ].map((poster) => ({
-    ...poster,
-    props: filmPosterImageProps(poster.src),
+  const posters = THEME_VARIANTS.map(({ className, theme }) => ({
+    className,
+    theme,
+    props: filmPosterImageProps(film.posters[theme]),
   }));
 
   return (

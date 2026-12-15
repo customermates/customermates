@@ -31,12 +31,12 @@ import type {
 import type { RecordModel } from "@/features/records/record-model.schema";
 import { recordDto } from "@/features/records/record-dto";
 import { untrustedRecordText, untrustedText } from "@/features/mcp-tools/untrusted-record-content";
-import { containsMarkerToken, markerTokenPath } from "@/features/mcp-tools/untrusted-markers";
+import { containsMarkerToken, markerTokenPath } from "@/core/validation/untrusted-markers";
 import { recordRequestHash } from "@/features/records/record-request-hash";
 import { RecordJournal } from "@/features/records/record-journal";
 import { recordCauseBy } from "@/features/records/record-event-cause";
 import { decodeRecordValue } from "@/features/records/record-storage";
-import { sameRecordResult } from "@/features/records/record-write.service";
+import { sameRecordResult } from "@/features/records/record-value-normalization";
 import { mergeRecordWriteWarnings } from "@/features/records/record-address-warnings";
 
 type ImportRow = ImportRecordsInput["document"]["records"][number];

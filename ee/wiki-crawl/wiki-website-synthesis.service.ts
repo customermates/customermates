@@ -24,6 +24,7 @@ import { getTranslator } from "@/i18n/get-translator";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
 import { env } from "@/env";
 import { WORKSPACE_SETUP_BUDGETS } from "@/ee/workspace-setup/workspace-setup-spend";
+import { encodePromptJson } from "@/ee/workspace-setup/workspace-setup-prompts";
 
 import { crawlDedupeKey } from "./website-discovery";
 import { wikiSourceHeadings } from "./wiki-source-inventory";
@@ -108,8 +109,8 @@ function languageName(locale: AppLocale) {
   return new Intl.DisplayNames(["en"], { type: "language" }).of(locale) ?? locale;
 }
 
-function encodeJson(value: unknown) {
-  return JSON.stringify(value).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e");
+function failureName(error: unknown) {
+  return error instanceof Error ? error.name : typeof error;
 }
 
 function pageKind(role: WikiSynthesisRole, whenToUse: string): WikiSynthesisCandidate["kind"] {
@@ -311,7 +312,7 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
     const headings = wikiSourceHeadings(sources.list);
     const locale = appLocaleOrDefault(crawl.locale);
     const inventory = sources.list.map((source, index) =>
-      encodeJson({
+      encodePromptJson({
         key: `s${index + 1}`,
         imported: imported.has(source.id),
         url: source.url,
@@ -334,10 +335,10 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
     const prompt = [
       `Knowledge Base language: ${languageName(locale)}.`,
       `Website: ${crawl.homepageUrl}`,
-      existingTitles.length ? `Existing Knowledge Base pages: ${encodeJson(existingTitles.slice(0, 200))}` : "",
+      existingTitles.length ? `Existing Knowledge Base pages: ${encodePromptJson(existingTitles.slice(0, 200))}` : "",
       ...(brief
         ? [
-            `Required pages: ${encodeJson(
+            `Required pages: ${encodePromptJson(
               brief.topics.map(({ key, title, role, outline, competitor }) => ({
                 key,
                 title,
@@ -346,7 +347,7 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
                 ...(competitor ? { competitor } : {}),
               })),
             )}`,
-            `Additional roles: ${encodeJson(brief.extraRoles)}`,
+            `Additional roles: ${encodePromptJson(brief.extraRoles)}`,
           ]
         : []),
       "Inventory, one source per line:",
@@ -510,7 +511,8 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
     let outcome: TopicOutcome;
     try {
       outcome = await this.synthesizeTopic(crawl, topic);
-    } catch {
+    } catch (error) {
+      this.warnings.push(`Website import topic ${index + 1} failed: ${failureName(error)}.`);
       outcome = { kind: "skipped", reason: "error" };
     }
     if (outcome.kind === "skipped" && (topic.addressForm || topic.competitor)) {
@@ -533,6 +535,7 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
       if (saved) return;
     } catch (error) {
       if (error === TOPIC_TAKEN) return;
+      this.warnings.push(`Website import topic ${index + 1} could not be saved: ${failureName(error)}.`);
     }
     await this.repo.settleSynthesisTopic(crawlId, index, { status: "skipped", skipReason: "persistence" });
   }
@@ -557,15 +560,15 @@ export class WikiWebsiteSynthesisService extends UserAccessor {
     const basePrompt = [
       `Knowledge Base language: ${languageName(locale)}.`,
       `Page title: ${topic.title}`,
-      savedPages.length ? `Other Knowledge Base pages: ${encodeJson(savedPages.map(({ title }) => title))}` : "",
-      topic.competitor ? `Competitor: ${encodeJson(topic.competitor)}` : "",
+      savedPages.length ? `Other Knowledge Base pages: ${encodePromptJson(savedPages.map(({ title }) => title))}` : "",
+      topic.competitor ? `Competitor: ${encodePromptJson(topic.competitor)}` : "",
       topic.outline?.length
-        ? `Planned sections: ${encodeJson(topic.outline)}. Use them as section headings where the cited sources support them and turn the rest into gaps.`
+        ? `Planned sections: ${encodePromptJson(topic.outline)}. Use them as section headings where the cited sources support them and turn the rest into gaps.`
         : "",
       "Cited sources:",
       ...cited.map(
         (source) =>
-          `<source key="${keyOf.get(source.id)}" url=${encodeJson(source.url)}>\n${source.text
+          `<source key="${keyOf.get(source.id)}" url=${encodePromptJson(source.url)}>\n${source.text
             .slice(0, perSource)
             .replaceAll("</source", "< /source")}\n</source>`,
       ),

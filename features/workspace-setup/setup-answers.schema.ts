@@ -2,8 +2,11 @@ import { z } from "zod";
 
 import { SETUP_PART_IDS, setupPart } from "./setup-interview";
 
+export const SETUP_CUSTOM_TEXT_MAX = 80;
+export const SETUP_CUSTOM_ANSWERS_MAX = 10;
+
 const ChoiceIdSchema = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,39}$/);
-const CustomTextSchema = z.string().trim().min(1).max(80);
+const CustomTextSchema = z.string().trim().min(1).max(SETUP_CUSTOM_TEXT_MAX);
 
 export const SetupAnswerValueSchema = z.discriminatedUnion("format", [
   z.object({ format: z.literal("singleChoice"), value: ChoiceIdSchema }).strict(),
@@ -11,7 +14,7 @@ export const SetupAnswerValueSchema = z.discriminatedUnion("format", [
     .object({
       format: z.literal("multipleChoice"),
       values: z.array(ChoiceIdSchema).max(20),
-      custom: z.array(CustomTextSchema).max(10),
+      custom: z.array(CustomTextSchema).max(SETUP_CUSTOM_ANSWERS_MAX),
     })
     .strict(),
   z

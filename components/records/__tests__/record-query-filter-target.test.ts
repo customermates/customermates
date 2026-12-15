@@ -1,5 +1,5 @@
 import { palettePlan } from "@/components/data-view/filter-palette/palette-field-plan";
-import { resolveFilterValueClass } from "@/components/data-view/filter-modal/filter-value-class";
+import { resolveFilterValueClass } from "@/components/data-view/filter-palette/filter-value-class";
 import type { RecordField, RecordScalar } from "@/features/records/record-model.schema";
 import { recordInvariant } from "@/features/records/record-invariant";
 import { describe, expect, it } from "vitest";

@@ -1,16 +1,13 @@
-import type { AgentModelEntry } from "@/ee/agent-chat/model-catalog";
-import type { AgentRetrievalCharge } from "@/ee/agent-chat/agent-usage.service";
+import type { AgentModelEntry } from "./model-catalog";
+import type { AgentRetrievalCharge } from "./agent-usage.service";
 
 import { generateText, NoObjectGeneratedError, Output } from "ai";
 import { z } from "zod";
 
-import {
-  AGENT_MIN_BYTES_PER_PROVIDER_TOKEN,
-  AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS,
-} from "@/ee/agent-chat/agent-model";
-import { getStructuredCallProviderOptions } from "@/ee/agent-chat/agent-provider-options";
-import { readAgentProviderCharge } from "@/ee/agent-chat/gateway-cost";
-import { computeCostMicrocents } from "@/ee/agent-chat/model-pricing";
+import { AGENT_MIN_BYTES_PER_PROVIDER_TOKEN, AGENT_PROVIDER_FRAMING_OVERHEAD_TOKENS } from "./agent-model";
+import { getStructuredCallProviderOptions } from "./agent-provider-options";
+import { readAgentProviderCharge } from "./gateway-cost";
+import { computeCostMicrocents } from "./model-pricing";
 
 const TIMEOUT_MS = 90_000;
 
@@ -69,9 +66,9 @@ const PROVIDER_WIDE_REJECTIONS = new Set([
 ]);
 const PROVIDER_WIDE_STATUSES = new Set([401, 403, 404, 429]);
 
-type WikiSynthesisFailureScope = "request" | "provider";
+type StructuredCallFailureScope = "request" | "provider";
 
-function failureScope(error: unknown): WikiSynthesisFailureScope {
+function failureScope(error: unknown): StructuredCallFailureScope {
   if (NoObjectGeneratedError.isInstance(error)) return "request";
   if (!(error instanceof Error)) return "provider";
   if (error.name === "TimeoutError" || error.name === "GatewayInvalidRequestError") return "request";
@@ -256,7 +253,7 @@ export async function generateStructuredObject<T>(args: {
   output: T | null;
   charge: AgentRetrievalCharge | null;
   failure?: string;
-  failureScope?: WikiSynthesisFailureScope;
+  failureScope?: StructuredCallFailureScope;
   rejection?: string;
 }> {
   let inputTokens = promptTokens(args.system, args.prompt);

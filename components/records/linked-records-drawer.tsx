@@ -1,13 +1,23 @@
 "use client";
 
-import type { LinkedRecordsSelection } from "@/core/stores/record-workspace.store";
+import type { RecordRef } from "@/features/records/record-model.schema";
 
 import { useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { ScopedRecordsSheet } from "@/components/records/scoped-records-sheet";
-import { linkedRecordsFilter } from "@/features/records/linked-records-link";
+import { type LinkedRecordsLink, linkedRecordsFilter } from "@/features/records/linked-records-link";
+
+export type LinkedRecordsSelection = {
+  source: RecordRef;
+  sourceName: string;
+  link: LinkedRecordsLink;
+  targetTypeId: string;
+  label: string;
+  opener: HTMLElement | null;
+  fallback?: HTMLElement | null;
+};
 
 export const LinkedRecordsDrawer = observer(function LinkedRecordsDrawer({
   selection,

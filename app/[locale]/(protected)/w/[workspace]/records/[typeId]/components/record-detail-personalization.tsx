@@ -5,7 +5,7 @@ import { observer } from "mobx-react-lite";
 import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RecordEditorStore } from "./record-editor.store";
-import type { RecordDetailLayoutStore } from "@/core/stores/record-detail-layout.store";
+import type { RecordDetailLayoutStore } from "@/app/stores/record-detail-layout.store";
 import type {
   EntityDetailPersonalizationValue,
   EntityDetailPreviewItem,

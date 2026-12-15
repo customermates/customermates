@@ -1,7 +1,7 @@
 import type { FormEvent } from "react";
 import type { RootStore } from "@/core/stores/root.store";
 import type { RoleEditorContext } from "@/features/role/role-management.schema";
-import type { AccessRow } from "@/features/role/resource-access";
+import type { AccessRow } from "@/core/base/resource-access";
 import type { RolePermissionsDto as RoleDto } from "@/features/role/role.schema";
 import { action, computed, makeObservable, observable, runInAction, toJS } from "mobx";
 import { Resource, Action } from "@/generated/prisma";
@@ -12,7 +12,7 @@ import {
   RECORD_TYPE_ACCESS,
   RESOURCE_ACCESS,
   rowActions,
-} from "@/features/role/resource-access";
+} from "@/core/base/resource-access";
 import { deleteRoleAction, upsertRoleAction, getRoleEditorAction } from "../../actions";
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";

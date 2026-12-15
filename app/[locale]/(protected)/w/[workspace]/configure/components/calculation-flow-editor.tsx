@@ -18,7 +18,7 @@ import type {
   RecordScalar,
 } from "@/features/records/record-model.schema";
 import type { CalculationPreview } from "@/features/records/preview-calculation.interactor";
-import type { FieldModalStore } from "./field-modal";
+import type { FieldModalStore } from "./field-modal.store";
 import type { CalculationPickerGroup, CalculationPickerItem, CalculationPickerPage } from "./calculation-picker";
 import type { ExpressionPath, FlowIssue, Operator } from "./calculation-flow";
 
@@ -367,9 +367,6 @@ export const CalculationFlow = observer(function CalculationFlow({ store }: { st
   const change = (next: CalculationExpression) => store.onChange("expression", next);
   const example = useCalculationExample(store);
   const [operatorPicker, setOperatorPicker] = useState<string | null>(null);
-  useEffect(() => {
-    store.issueMessage = (issue) => issueText(issue, (key, values) => t(key, values), operatorLabel);
-  }, [store, t]);
 
   const fieldItems = (
     fieldTypeId: string,

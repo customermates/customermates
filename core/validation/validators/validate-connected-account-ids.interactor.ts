@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import type { FindConnectedAccountsByIdsRepo } from "@/ee/messaging/find-connected-accounts-by-ids.repo";
+import type { FindConnectedAccountsByIdsRepo } from "./find-connected-accounts-by-ids.repo";
 import type { IdEntry } from "./check-ids";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";

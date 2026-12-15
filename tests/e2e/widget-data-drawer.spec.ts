@@ -24,7 +24,6 @@ async function openKpiDrawer(page: Page, database: Database, name: string) {
 }
 
 test("a single-number widget drawer shows the count once and pages 25 records", async ({ page, database, errors }) => {
-  test.setTimeout(120000);
   await page.goto(DASHBOARD);
   const drawer = await openKpiDrawer(page, database, "Open pipeline");
   const summary = (await drawer.locator("[data-linked-records-summary]").textContent()) ?? "";

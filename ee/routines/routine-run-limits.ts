@@ -16,10 +16,3 @@ export const ROUTINE_RUN_RETENTION_DAYS = 90;
 export const ROUTINE_RUN_PRUNE_BATCH_LIMIT = 500;
 
 export type RoutineCountLimit = number | "unlimited";
-
-export class RoutineLimitExceededError extends Error {
-  constructor(public readonly limit: number) {
-    super(`Routine limit of ${limit} reached`);
-    this.name = "RoutineLimitExceededError";
-  }
-}

@@ -69,7 +69,11 @@ export function PublicDashboardView({ dashboard, token }: { dashboard: PublicDas
           {t("PublicLink.empty")}
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:[grid-auto-rows:54px]" id="public-dashboard-widgets">
+        <div
+          className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:[grid-auto-rows:var(--public-widget-row-height)]"
+          id="public-dashboard-widgets"
+          style={{ "--public-widget-row-height": `${WIDGET_GRID_ROW_HEIGHT}px` } as CSSProperties}
+        >
           {dashboard.widgets.map((widget, index) => (
             <div
               key={widget.id}

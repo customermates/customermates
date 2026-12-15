@@ -1,5 +1,5 @@
 import { addFromConfigure, followConfigureLink, saveDrawer } from "./configure";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
 import { openRecordDetails, openRecordLink, recordItem, recordRows } from "./record-rows";
 import { saveViewChanges } from "./view-changes";
@@ -10,10 +10,7 @@ test("edits duplicate embedded items, live and saved prices, and weighted totals
   database,
   companyId,
 }, testInfo) => {
-  test.skip(
-    Boolean(test.info().project.use.isMobile),
-    "The sub-list table with headers, totals and in-place cells is the desktop layout",
-  );
+  desktopOnly("The sub-list table with headers, totals and in-place cells is the desktop layout");
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const dialogs = page.getByRole("dialog");
@@ -273,7 +270,7 @@ test("refreshes the deal from in-place sub-list edits in the drawer and locks th
   page,
   companyId,
 }) => {
-  test.skip(Boolean(test.info().project.use.isMobile), "In-place sub-list cell edits belong to the desktop table");
+  desktopOnly("In-place sub-list cell edits belong to the desktop table");
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const dialogs = page.getByRole("dialog");

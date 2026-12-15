@@ -51,12 +51,17 @@ const { applyConfigurationLifecycle } = await import("../configuration-lifecycle
 const { RecordIdentityReader } = await import("../record-identity-reader");
 const { RecordHistoryReader } = await import("../record-history-reader");
 const { TrashedRecordAccess } = await import("@/features/trash/trashed-record-access");
-const { PrismaRecordActivitiesRepo } = await import("@/ee/messaging/activities/prisma-record-activities.repository");
-const { GetRecordActivitiesInteractor } = await import("@/ee/messaging/activities/get-record-activities.interactor");
-const { GetTrashedRecordActivitiesInteractor } = await import(
-  "@/ee/messaging/activities/get-trashed-record-activities.interactor"
+const { PrismaRecordActivitiesRepo } = await import("@/features/activities/prisma-record-activities.repository");
+const { GetRecordActivitiesInteractor } = await import("@/features/activities/get-record-activities.interactor");
+const { PrismaMessagingActivitiesRepo } = await import(
+  "@/ee/messaging/activities/prisma-messaging-activities.repository"
 );
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { MessagingActivitySourceService } = await import("@/ee/messaging/activities/messaging-activity-source.service");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
+const { GetTrashedRecordActivitiesInteractor } = await import(
+  "@/features/activities/get-trashed-record-activities.interactor"
+);
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
 const { interactorFailureKind } = await import("@/core/validation/validation.utils");
 const { createTestRecordOperationService, createTestRecordRepo } = await import("@/tests/helpers/record-repository");
 
@@ -275,12 +280,15 @@ describeDatabase("record trash", () => {
     const live = await deal("Live pitch");
     await f.remove(trashed, f.member);
     const activities = new GetRecordActivitiesInteractor(
-      new PrismaRecordActivitiesRepo(new PermissionService()),
+      new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex),
       f.repo,
       f.policy,
-      new RecordIdentityReader(f.repo, f.policy),
       new RecordHistoryReader(f.repo),
-      { require: () => Promise.resolve(null) },
+      new MessagingActivitySourceService(
+        new PrismaMessagingActivitiesRepo(),
+        new RecordIdentityReader(f.repo, f.policy),
+        { require: () => Promise.resolve(null) },
+      ),
       new TrashedRecordAccess(f.repo, new PrismaTrashRepo(), [f.handler]),
     );
     const trashedActivities = new GetTrashedRecordActivitiesInteractor(activities);
@@ -625,12 +633,15 @@ describeDatabase("record trash", () => {
     expect((await f.rows(item))?.deletedAt).not.toBeNull();
     expect((await f.rows(deal))?.deletedAt).not.toBeNull();
     const activities = new GetRecordActivitiesInteractor(
-      new PrismaRecordActivitiesRepo(new PermissionService()),
+      new PrismaRecordActivitiesRepo(new PermissionService(), messagingActivityIndex),
       f.repo,
       f.policy,
-      new RecordIdentityReader(f.repo, f.policy),
       new RecordHistoryReader(f.repo),
-      { require: () => Promise.resolve(null) },
+      new MessagingActivitySourceService(
+        new PrismaMessagingActivitiesRepo(),
+        new RecordIdentityReader(f.repo, f.policy),
+        { require: () => Promise.resolve(null) },
+      ),
       new TrashedRecordAccess(f.repo, new PrismaTrashRepo(), [f.handler]),
     );
     const trashed = await runWithTenant(f.member, () =>

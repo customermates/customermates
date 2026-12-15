@@ -9,8 +9,7 @@ import { cn } from "@/core/utils/cn";
 
 import { MarketingSection } from "./marketing-section";
 import { SectionHeader } from "./section-header";
-import { UseCaseCapture, hasUseCaseCapture, conversationChannel } from "./use-case-capture";
-import { UseCaseVisual } from "./use-case-visual";
+import { UseCaseCapture, conversationChannel } from "./use-case-capture";
 
 type Props = {
   useCases: UseCases;
@@ -88,11 +87,7 @@ export function UseCasesSection({ useCases }: Props) {
         {items.map((item) => (
           <li key={item.title} data-reveal className="mk-card mk-card-interactive group overflow-hidden">
             <AppLink appearance="unstyled" className="flex h-full flex-col" href={item.href}>
-              {hasUseCaseCapture(item.visual) ? (
-                <UseCaseCapture channel={conversationChannel(item)} kind={item.visual} />
-              ) : (
-                <UseCaseVisual kind={item.visual} />
-              )}
+              <UseCaseCapture channel={conversationChannel(item)} kind={item.visual} />
 
               {item.agent ? <AgentCardBody item={{ ...item, agent: item.agent }} /> : <DescribedCardBody item={item} />}
             </AppLink>

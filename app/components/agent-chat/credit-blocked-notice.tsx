@@ -7,7 +7,7 @@ import type { AgentUsageView } from "@/ee/agent-chat/agent-usage.service";
 import { useRouter } from "@/i18n/navigation";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { Button } from "@/components/ui/button";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { contactHref } from "@/core/utils/contact-href";
 import { PLAN_CATALOG } from "@/core/commercial/plan-catalog";
 import { nextMateUsagePlan } from "@/app/components/upsell/plan-upsell-highlights";

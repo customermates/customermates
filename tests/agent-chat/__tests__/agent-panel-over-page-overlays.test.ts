@@ -35,13 +35,13 @@ vi.mock("@/app/components/agent-chat/conversation-history", () => ({
   ArchiveUndo: () => null,
   ConversationHistory: () => null,
 }));
-vi.mock("@/app/components/agent-chat/suggested-questions", () => ({ SuggestedQuestions: () => null }));
+vi.mock("@/app/components/agent-chat/suggested-questions", () => ({ AgentStarterActions: () => null }));
 vi.mock("@/app/components/agent-chat/agent-conversation", () => ({
   AgentComposer: () => createElement("textarea", { "aria-label": "Ask", id: "agent-composer" }),
   AgentConversationLog: () => null,
 }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/settings/webhooks" }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/search/actions", () => ({ globalSearchAction: vi.fn() }));
+vi.mock("@/app/components/global-search/actions", () => ({ globalSearchAction: vi.fn() }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({
     formatDayMonth: () => "1 Oct",

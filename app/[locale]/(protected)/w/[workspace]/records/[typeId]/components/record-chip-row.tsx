@@ -18,7 +18,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { OverlayDismissGuardContext, useOwnOverlayDismissGuard } from "@/components/modal/overlay-dismiss-guard";
-import { formattedTextExcerpt, RecordValue } from "@/components/records/record-value";
+import { RecordValue } from "@/components/records/record-value";
+import { formattedTextExcerpt } from "@/features/records/record-presentation";
 import { ITEM_REVEAL_CLASS } from "@/components/ui/item-actions";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";

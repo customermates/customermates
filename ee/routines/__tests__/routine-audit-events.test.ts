@@ -206,7 +206,7 @@ describe("routine audit events", () => {
     const deleted = routine();
     const repo = {
       isActiveSystemAdministrator: vi.fn().mockResolvedValue(true),
-      trashRoutineOrThrow: vi.fn().mockResolvedValue(deleted),
+      trashRoutineUnlessRunningOrThrow: vi.fn().mockResolvedValue(deleted),
     };
     const { publish, service } = eventService();
 

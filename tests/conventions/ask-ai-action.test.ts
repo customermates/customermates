@@ -15,7 +15,7 @@ const OVERLAY_ICON_CONTROL_SURFACES = [
 ];
 
 const ASK_AI_LABEL_OWNERS = [
-  "components/ui/ask-ai-action.tsx",
+  "components/mate/ask-ai-action.tsx",
   "components/data-view/views/data-view-views-rail.tsx",
 ];
 
@@ -60,14 +60,14 @@ describe("Ask AI and overlay header controls (rule 62)", () => {
       .sort();
 
     expect(owners).toEqual([...ASK_AI_LABEL_OWNERS].sort());
-    expect(read("components/ui/ask-ai-action.tsx")).toContain('kind: "assistant"');
+    expect(read("components/mate/ask-ai-action.tsx")).toContain('kind: "assistant"');
     expect(read("components/data-view/views/data-view-views-rail.tsx")).toMatch(
       /<DropdownMenuItem[^>]*id="global-data-views-ai"/,
     );
   });
 
   it("shows Ask AI as an icon with its label only in the tooltip", () => {
-    const action = read("components/ui/ask-ai-action.tsx");
+    const action = read("components/mate/ask-ai-action.tsx");
     expect(action).toContain('<TopBarActionButton action={action} />');
     expect(action).toContain("<AppModalAction {...action} />");
     expect(action).not.toMatch(/<span[^>]*>\s*\{t\("DataView\.views\.askAi"\)\}/);

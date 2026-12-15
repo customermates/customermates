@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 
 import { getStyleguideChapter, STYLEGUIDE_CHAPTERS, type StyleguideChapterId } from "./styleguide-chapters";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { cn } from "@/core/utils/cn";
 import { IntlLink } from "@/i18n/navigation";
@@ -110,7 +110,7 @@ function ChapterIntro({ chapterId }: { chapterId: StyleguideChapterId }) {
 
 export function StyleguideChapter({ chapter, children }: { chapter: StyleguideChapterId; children: React.ReactNode }) {
   return (
-    <div className="flex w-full flex-col items-center" data-marketing-flow="continuous">
+    <div className="flex w-full flex-col items-center">
       <ChapterSwitcher currentChapter={chapter} />
 
       <ChapterIntro chapterId={chapter} />

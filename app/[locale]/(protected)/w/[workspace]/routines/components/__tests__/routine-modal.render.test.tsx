@@ -41,7 +41,7 @@ vi.mock("@/app/components/agent-chat/agent-route-reload", () => ({
 vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({
   useDeleteConfirmation: () => ({ showConfirmation: vi.fn(), showTrashConfirmation: vi.fn() }),
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({
     actions = [],
     controls,
@@ -137,7 +137,7 @@ class TestRoutineStore {
     triggerEvents: [] as string[],
     owner: { firstName: "Max", lastName: "Bergmann", avatarUrl: null, status: "active" },
   };
-  openRun_: { id: string; status: string; createdAt: Date } | null = null;
+  openedRun: { id: string; status: string; createdAt: Date } | null = null;
   hasUnsavedChanges = false;
   isOwner = true;
   isAdmin = false;
@@ -167,7 +167,7 @@ class TestRoutineStore {
     this.selectedStep = step;
   };
   closeRun = () => {
-    this.openRun_ = null;
+    this.openedRun = null;
   };
   runNow = vi.fn();
   duplicate = vi.fn();
@@ -293,7 +293,7 @@ describe("RoutineModal on the automation canvas", () => {
   });
 
   it("replays a selected run on the canvas and returns with Back to editing", () => {
-    harness.store.openRun_ = { id: "run-1", status: "failed", createdAt: new Date() };
+    harness.store.openedRun = { id: "run-1", status: "failed", createdAt: new Date() };
     render();
 
     expect(container.querySelector("[data-routine-layout='run']")).not.toBeNull();
@@ -306,7 +306,7 @@ describe("RoutineModal on the automation canvas", () => {
 
     act(() => container.querySelector<HTMLButtonElement>("[data-automation-replay-back]")?.click());
     render();
-    expect(harness.store.openRun_).toBeNull();
+    expect(harness.store.openedRun).toBeNull();
     expect(container.querySelector("[data-runs-pane]")).not.toBeNull();
     expectUniqueIds();
   });

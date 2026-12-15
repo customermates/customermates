@@ -24,6 +24,7 @@ import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } 
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Spinner } from "@/components/ui/spinner";
 import { CALENDAR_VIEW_MODES } from "@/core/data-view/calendar-view-config.schema";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 import {
@@ -641,7 +642,7 @@ export const RecordCalendarView = observer(function RecordCalendarView({
     if (rangeMatches) return;
     if (heal.current.attempts >= 2) return;
     heal.current.attempts += 1;
-    void store.refreshQuery().catch(() => undefined);
+    void store.refreshQuery().catch(captureApplicationError);
   }, [store, windowKey, rangeMatches, refreshing, store.calendarResultSeq]);
 
   if ((!fields && !store.normalizedCalendarItems) || !calendarWindow) return null;

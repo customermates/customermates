@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { FormInput } from "@/components/forms/form-input";
 import { RECORD_NAME_HEADING_CLASS } from "@/components/records/inline-edit-classes";
 import { cn } from "@/core/utils/cn";
+import { WIKI_TITLE_MAX_LENGTH } from "@/features/wiki/wiki.schema";
 
 type Props = {
   store: WikiPageStore;
@@ -41,7 +42,7 @@ export const WikiPageTitle = observer(function WikiPageTitle({ store, large = fa
         aria-label={t("Wiki.pageTitle")}
         id="title"
         label={null}
-        maxLength={120}
+        maxLength={WIKI_TITLE_MAX_LENGTH}
         placeholder={t("Wiki.untitled")}
       />
     </div>

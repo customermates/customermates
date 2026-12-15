@@ -28,8 +28,6 @@ import { RecordFileChips } from "./record-file-chips";
 
 import { formattedTextExcerpt } from "@/features/records/record-presentation";
 
-export { formattedTextExcerpt } from "@/features/records/record-presentation";
-
 type DecimalFormat = { currency?: string | null; compact?: boolean; maximumFractionDigits?: number };
 
 export function useRecordValueFormat() {

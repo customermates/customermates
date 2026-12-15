@@ -1,6 +1,6 @@
 "use client";
 
-import type { ActivityEntryDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityEntryDto } from "@/features/activities/activities.schema";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
@@ -19,12 +19,12 @@ import {
 import { MessagingProvider } from "@/generated/prisma";
 
 import { Avatar } from "@/components/ui/avatar";
-import { AppModal, type AppModalActions } from "@/components/modal";
+import { AppModal, type AppModalActions } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { EmailFrame } from "../email-frame";
 import { Button } from "@/components/ui/button";
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { participantAvatar, messageSenderName } from "@/ee/messaging/thread-display";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";

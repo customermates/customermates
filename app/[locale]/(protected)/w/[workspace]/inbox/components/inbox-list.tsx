@@ -31,7 +31,7 @@ import { resolveDataViewPageState, type DataViewPageState } from "@/components/d
 import { InboxPageSkeleton } from "./inbox-page-skeleton";
 import { ThreadRow } from "./thread-row";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 type Props = {
   canConnect: boolean;

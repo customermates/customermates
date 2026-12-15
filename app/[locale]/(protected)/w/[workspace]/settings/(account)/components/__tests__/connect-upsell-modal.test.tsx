@@ -29,7 +29,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ resolvedFormattingLanguageTag: "en" }),
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ open, title, children }: { open: boolean; title: string; children: ReactNode }) =>
     open ? (
       <div data-modal-title={title} role="dialog">

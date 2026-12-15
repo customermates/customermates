@@ -9,7 +9,7 @@ import {
   SignatureTemplate,
   defaultEmailSettings,
 } from "@/ee/messaging/email-settings";
-import { identityLookupValue } from "@/ee/messaging/identity-lookup";
+import { identityLookupValue } from "@/features/records/identity-lookup";
 import { composeEmailBodies } from "@/ee/messaging/outbound/email-signature";
 import { renderEmailMarkdown } from "@/ee/messaging/outbound/render-signature";
 

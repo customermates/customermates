@@ -1,9 +1,9 @@
 import type { AgentJobCredentialRun, AgentJobRunnerState } from "../agent-job-runner.repo";
 import type {
-  AgentJobClaim,
   AgentJobOutcome,
   AgentRunnerTranscriptEvent,
   AuthenticatedAgentRunner,
+  ClaimedAgentJob,
 } from "../agent-runner.schema";
 
 import { AgentJobRunnerRepo } from "../agent-job-runner.repo";
@@ -59,7 +59,7 @@ export class FakeAgentJobRunnerRepo extends AgentJobRunnerRepo {
     return job;
   }
 
-  claimNextForRunner(runner: AuthenticatedAgentRunner): Promise<AgentJobClaim | null> {
+  claimNextForRunner(runner: AuthenticatedAgentRunner): Promise<ClaimedAgentJob | null> {
     this.claimPolls += 1;
     const job = this.jobs.find(
       (candidate) =>

@@ -11,7 +11,7 @@ vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
 vi.mock("@/ee/agent-chat/agent-availability", () => ({ isAgentChatAvailable: () => true }));
 
 import { WikiEmbeddingService } from "../wiki-embedding.service";
-import { WikiSemanticIndexDispatcher } from "../wiki-semantic-index-scheduler";
+import { WikiSemanticIndexDispatcher } from "../wiki-semantic-index-dispatcher";
 
 const failingUsage = {
   prepareRetrieval: vi.fn(() => Promise.reject(new Error("Adjusted AI credit allowance is invalid."))),

@@ -7,8 +7,6 @@ import { describe, expect, it } from "vitest";
 import { generateOpenApiSpec } from "@/core/openapi/openapi-spec";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const SPEC_EXEMPT_PATHS = new Set(["/v1/mcp", "/v1/mcp/w/{workspaceId}", "/v1/openapi"]);
 const HTTP_VERBS = new Set(["get", "post", "put", "patch", "delete", "head", "options"]);
 const HTTP_HANDLER_NAMES = new Set(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]);
@@ -37,7 +35,6 @@ const SAFE_REQUEST_METADATA_MEMBERS = new Set([
   "signal",
   "url",
 ]);
-const BODY_REQUIRED_DELETE_PATHS = new Set<string>();
 
 type JsonReader = {
   line: number;
@@ -1363,12 +1360,12 @@ describe("REST route analyzer self-tests", () => {
 });
 
 describe("versioned REST OpenAPI coverage", () => {
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("documents every route handler in the OpenAPI spec", () => {
+  it("documents every route handler in the OpenAPI spec", () => {
     const undocumented = undocumentedRouteViolations(routeOperations(), specOperations());
     expect(undocumented).toEqual([]);
   }, REPO_SCAN_TIMEOUT_MS);
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("has a route handler for every spec operation", () => {
+  it("has a route handler for every spec operation", () => {
     const orphaned = orphanedSpecViolations(routeOperations(), specOperations());
     expect(orphaned).toEqual([]);
   });
@@ -1379,7 +1376,7 @@ describe("versioned REST OpenAPI coverage", () => {
     expect(spec.paths?.["/v1/records/mutate"]).toBeDefined();
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("documents a requestBody for every write-verb operation", () => {
+  it("documents a requestBody for every write-verb operation", () => {
     const spec = generateOpenApiSpec() as {
       paths?: Record<string, Record<string, { requestBody?: unknown }>>;
     };
@@ -1389,11 +1386,6 @@ describe("versioned REST OpenAPI coverage", () => {
         if (BODY_VERBS.has(verb) && operation.requestBody === undefined) {
           missing.push(`${verb} ${path} has no requestBody in generateOpenApiSpec()`);
         }
-      }
-    }
-    for (const path of BODY_REQUIRED_DELETE_PATHS) {
-      if (spec.paths?.[path]?.delete?.requestBody === undefined) {
-        missing.push(`delete ${path} has no requestBody in generateOpenApiSpec()`);
       }
     }
     expect(missing).toEqual([]);
@@ -1417,7 +1409,7 @@ describe("versioned REST OpenAPI coverage", () => {
     expect(violations).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps REST JSON parsing and required OpenAPI bodies aligned",
     () => {
       const violations = jsonContractViolations(routeOperations(), specOperations());

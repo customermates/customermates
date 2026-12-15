@@ -8,6 +8,7 @@ import type { MessagingProvider } from "@/generated/prisma";
 import { action, computed, makeObservable } from "mobx";
 
 import { accountNeedsAction, isUsableSenderFor } from "@/ee/messaging/provider";
+import { TEAM_PLAN_ID } from "@/core/commercial/plan-catalog";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { ForbiddenError } from "@/core/errors/app-errors";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
@@ -178,7 +179,7 @@ export class ConnectedAccountsStore extends BaseDataViewStore<ConnectedAccountDt
       if (res.code === "upgradeToBusinessForMoreAccounts") {
         this.rootStore.connectUpsellModalStore.openWith({
           message: res.error.errors[0] ?? "",
-          plan: "business",
+          plan: TEAM_PLAN_ID,
         });
         return;
       }

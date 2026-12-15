@@ -21,7 +21,8 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Write } from "@/core/decorators/write.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { isDraftThreadId, isEmailProvider } from "../provider";
+import { isDraftThreadId } from "../provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { accountNeedsReconnect } from "../account-health";
 import {
   DraftRevisionSchema,

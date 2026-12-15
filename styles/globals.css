@@ -51,10 +51,6 @@
   --color-primary-soft-foreground: var(--primary-soft-foreground);
   --color-chip-blue: var(--chip-blue);
   --color-chip-blue-foreground: var(--chip-blue-foreground);
-  --color-agent: var(--agent);
-  --color-agent-foreground: var(--agent-foreground);
-  --color-agent-soft: var(--agent-soft);
-  --color-agent-soft-foreground: var(--agent-soft-foreground);
   --color-destructive-soft-foreground: var(--destructive-soft-foreground);
   --color-success-soft-foreground: var(--success-soft-foreground);
   --color-warning-soft-foreground: var(--warning-soft-foreground);
@@ -74,19 +70,13 @@
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
-  --color-info-foreground: var(--info-foreground);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-input-background: var(--input-background);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -111,15 +101,12 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --animate-collapsible-down: collapsible-down 200ms ease-out;
   --animate-collapsible-up: collapsible-up 200ms ease-out;
   --animate-accordion-down: collapsible-down 200ms ease-out;
   --animate-accordion-up: collapsible-up 200ms ease-out;
-  --animate-fade-in: fade-in 300ms ease-out;
   --animate-typing-dot: typing-dot 1.2s ease-in-out infinite;
   --animate-timeline-grow: timeline-grow 300ms cubic-bezier(0.22, 1, 0.36, 1)
     both;
@@ -166,15 +153,6 @@
     opacity: 0.25;
   }
   30% {
-    opacity: 1;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
     opacity: 1;
   }
 }
@@ -433,8 +411,9 @@
 
    FILL — three opaque rungs, structure only, never more than three.
      canvas  --sidebar     the app shell behind everything, including the 8px gutter
-     panel   --background  the floating page body
-     raised  --card        card, popover, menu, dialog
+     panel   --background  the floating page body, and every task overlay (modal, confirm
+                           dialog, side sheet, drawer) so that its fields lift off it
+     raised  --card        card, popover, menu
    Light fills retain visible opaque steps. Dark fills are deliberately compressed to
    about 1.03:1 from canvas to page and 1.07:1 from page to card; borders carry the exact
    edge while fill carries only coarse hierarchy. This keeps a long dark page from reading
@@ -498,19 +477,12 @@
   --popover: var(--card);
   --popover-foreground: #000000;
   /* Primary is ink: the contrast pair of the theme, near-black on light and near-white on dark.
-     The product has no accent colour, not even for Mate: Mate surfaces use the same neutral
-     tokens as everything else. Ink on a primary/10 tint reads above 15:1 in both themes, so the
+     The product has no accent colour: Mate surfaces use the same neutral tokens as everything
+     else; only the Mate ring (--mate-ring-*) has colour. Ink on a primary/10 tint reads above 15:1 in both themes, so the
      soft label is the ink itself. */
   --primary: #0a0a0b;
   --primary-foreground: #ffffff;
   --primary-soft-foreground: #0a0a0b;
-  /* Compatibility fallback for the marketing site (styles/marketing.css, the homepage rules and
-     marketing components still read the --agent names). The owner retired the violet everywhere,
-     so the names point at ink until the marketing branch drops them. Product code never uses them. */
-  --agent: var(--primary);
-  --agent-foreground: var(--primary-foreground);
-  --agent-soft: color-mix(in oklab, var(--foreground) 6%, var(--card));
-  --agent-soft-foreground: var(--primary-soft-foreground);
   /* Labels on a status tint (status/8 to status/12 over the page or a card): every pair reads
      at 5.2:1 or more in light and 8:1 or more in dark. The raw status colors stay for fills,
      icons on neutral ground and meters. */
@@ -533,21 +505,20 @@
   --success: #34c759;
   --success-foreground: #ffffff;
   --warning: #ff9500;
-  --warning-foreground: #ffffff;
   --info: #007aff;
-  --info-foreground: #ffffff;
   --border: rgb(0 0 0 / 7.5%);
   --border-strong: rgb(0 0 0 / 22.3%);
   --input: rgb(0 0 0 / 12.9%);
   --input-background: var(--card);
   --ring: #0a0a0b;
-  /* Field option chips are user-chosen data colours and keep their hue; "Blue" is its own token
-     now that the chart palette is neutral. */
+  /* Field option chips are user-chosen data colours and keep their hue; "Blue" is its own token,
+     separate from the chart hues. */
   --chip-blue: #5e4ae3;
   --chip-blue-foreground: #2d236c;
-  /* The chart palette is neutral: single series in ink, several series on a grey ramp
-     (primary, info, violet, secondary are its steps, kept as names for saved widgets).
-     Semantic hues (success, warning, danger) keep their colour. */
+  /* Chart hues: default is a grey ramp; primary (blue), info (cyan), violet (teal) and
+     secondary (orange) are the coloured series hues. The names are stored in saved widgets,
+     so violet keeps its name although its value is teal. Semantic hues (success, warning,
+     danger) carry state. */
   --chart-default-1: #6b6b76;
   --chart-default-2: #a3a3ad;
   --chart-default-3: #d0d0d6;
@@ -640,7 +611,6 @@
   --chart-2: var(--chart-violet-1);
   --chart-3: var(--chart-warning-1);
   --chart-4: var(--chart-secondary-1);
-  --chart-5: var(--chart-success-1);
 
   --color-fd-background: #fafafa;
   --color-fd-foreground: #000000;
@@ -660,8 +630,6 @@
   --color-fd-ring: #d4d4d8;
   --sidebar: #eeeef0;
   --sidebar-foreground: #0a0a0b;
-  --sidebar-primary: #0a0a0b;
-  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgb(0 0 0 / 5.5%);
   --sidebar-accent-foreground: #0a0a0b;
   --sidebar-border: var(--border);
@@ -697,9 +665,7 @@
   --success: #34d399;
   --success-foreground: #042f2e;
   --warning: #fbbf24;
-  --warning-foreground: #451a03;
   --info: #60a5fa;
-  --info-foreground: #082f49;
   --border: rgb(255 255 255 / 7.5%);
   --border-strong: rgb(255 255 255 / 18.1%);
   --input: rgb(255 255 255 / 11.2%);
@@ -799,7 +765,6 @@
   --chart-2: var(--chart-violet-1);
   --chart-3: var(--chart-warning-1);
   --chart-4: var(--chart-secondary-1);
-  --chart-5: var(--chart-success-1);
 
   --color-fd-background: #0e0e10;
   --color-fd-foreground: #ffffff;
@@ -819,8 +784,6 @@
   --color-fd-ring: #65656b;
   --sidebar: #08080b;
   --sidebar-foreground: #e4e4e7;
-  --sidebar-primary: #fafafa;
-  --sidebar-primary-foreground: #0d0d10;
   --sidebar-accent: rgb(255 255 255 / 5.5%);
   --sidebar-accent-foreground: #fafafa;
   --sidebar-border: var(--border);
@@ -920,28 +883,6 @@
 g:focus,
 path:focus {
   outline: none !important;
-}
-
-@keyframes rotatingAccentIn {
-  0% {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes rotatingAccentOut {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
 }
 
 .recharts-no-focus-outline .recharts-wrapper:focus,
@@ -1053,10 +994,6 @@ path:focus {
     padding-block: var(--mk-section-space);
   }
 
-  .marketing-section[data-marketing-divider="explicit"] {
-    @apply border-b border-border;
-  }
-
   .marketing-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1073,11 +1010,6 @@ path:focus {
     .marketing-grid {
       --marketing-column-gap: 1.5rem;
     }
-  }
-
-  .marketing-section-flush {
-    @apply w-full;
-    padding-block: var(--mk-section-space);
   }
 
   .marketing-transition {
@@ -1153,10 +1085,6 @@ path:focus {
 
   .interactive-surface {
     @apply cursor-pointer no-underline transition-[background-color,box-shadow,transform] hover:bg-accent hover:no-underline active:scale-[0.97] motion-reduce:transition-none;
-  }
-
-  .interactive-surface-elevated {
-    @apply cursor-pointer no-underline transition-[background-color,box-shadow,transform] hover:bg-accent hover:no-underline hover:shadow-md active:scale-[0.97] motion-reduce:transition-none;
   }
 
   .prose
@@ -1313,28 +1241,6 @@ path:focus {
       0 2px 6px -2px rgb(0 0 0 / 0.4),
       0 36px 96px -32px rgb(0 0 0 / 0.85);
   }
-}
-
-[data-marketing-flow="continuous"] [data-marketing-tone="canvas"] {
-  --section-fade-top: transparent;
-  --section-fade-bottom: transparent;
-
-  background-image:
-    linear-gradient(to bottom, var(--section-fade-top), transparent 7rem),
-    linear-gradient(to top, var(--section-fade-bottom), transparent 7rem);
-}
-
-[data-marketing-flow="continuous"]
-  :not([data-marketing-tone="canvas"])
-  + [data-marketing-tone="canvas"] {
-  --section-fade-top: var(--background);
-}
-
-[data-marketing-flow="continuous"]
-  [data-marketing-tone="canvas"]:has(
-    + :not([data-marketing-tone="canvas"])
-  ) {
-  --section-fade-bottom: var(--background);
 }
 
 .homepage-desk-window {
@@ -1630,33 +1536,9 @@ path:focus {
   }
 }
 
-.homepage-desk-stage {
-  border-radius: 1.75rem;
-  padding: 1rem;
-  background:
-    radial-gradient(60% 45% at 50% 0%, rgb(255 255 255 / 0.08), transparent),
-    #0c0c0d;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
-}
-
-@media (min-width: 40rem) {
-  .homepage-desk-stage {
-    padding: 2.5rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  .homepage-desk-stage {
-    padding: 3.5rem 4rem;
-  }
-}
-
 .homepage-desk-stage .homepage-desk-window {
   max-width: 68rem;
   margin: 0 auto;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.1),
-    0 30px 80px -30px rgb(0 0 0 / 0.8);
 }
 
 .homepage-film {
@@ -1678,7 +1560,6 @@ path:focus {
   font-size: 0.875rem;
   color: var(--muted-foreground);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
-  transition: color 150ms ease, box-shadow 150ms ease;
 }
 
 .homepage-tab:hover {
@@ -1700,8 +1581,6 @@ path:focus {
     0 24px 56px -32px rgb(0 0 0 / 0.28);
   transition: box-shadow var(--mk-duration) var(--mk-ease);
 }
-
-
 
 .homepage-spotlight:has([data-composer-state="typing"]) {
   box-shadow:
@@ -1834,18 +1713,6 @@ path:focus {
   background: none;
   box-shadow: none;
   border-radius: 0;
-}
-
-@media (min-width: 40rem) {
-  .homepage-desk-stage {
-    padding: 0;
-  }
-}
-
-@media (min-width: 64rem) {
-  .homepage-desk-stage {
-    padding: 0;
-  }
 }
 
 .homepage-desk-stage .homepage-desk-window {
@@ -2636,27 +2503,6 @@ path:focus {
   box-shadow: var(--mk-shadow-ring);
 }
 
-.homepage-stack-sheet {
-  display: grid;
-  gap: 0.625rem;
-  padding: 0.875rem 1rem;
-  border-radius: var(--mk-radius-md);
-  background: var(--card);
-  box-shadow: var(--mk-shadow-sm);
-}
-
-.homepage-stack-sheet-title {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--foreground);
-}
-
-.homepage-stack-line {
-  font-size: 0.75rem;
-  line-height: 1.125rem;
-  color: var(--mk-muted);
-}
-
 .homepage-stack-tile {
   display: grid;
   place-items: center;
@@ -2779,34 +2625,6 @@ path:focus {
     order: -1;
     font-size: 0.8125rem;
     transform: none;
-  }
-}
-
-@keyframes homepage-os-progress {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .homepage-os:not([data-os-pinned])[data-os-active="agents"] [data-pillar-row="agents"]::after,
-  .homepage-os:not([data-os-pinned])[data-os-active="inbox"] [data-pillar-row="inbox"]::after,
-  .homepage-os:not([data-os-pinned])[data-os-active="data"] [data-pillar-row="data"]::after,
-  .homepage-os:not([data-os-pinned])[data-os-active="knowledge"] [data-pillar-row="knowledge"]::after {
-    content: "";
-    position: absolute;
-    right: 1.25rem;
-    bottom: 0.5rem;
-    left: 3.5rem;
-    height: 2px;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--foreground) 22%, transparent);
-    transform-origin: left;
-    animation: homepage-os-progress 3200ms linear both;
   }
 }
 
@@ -2951,7 +2769,7 @@ path:focus {
   margin-left: -0.3rem;
   border-radius: 999px;
   color: var(--foreground);
-  background: var(--muted);
+  background: linear-gradient(var(--muted), var(--muted)), var(--card);
   box-shadow: 0 0 0 2px var(--card);
 }
 
@@ -3001,10 +2819,6 @@ path:focus {
   line-height: 1.25rem;
   color: var(--foreground);
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.agent-start-chip-prompt {
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -3026,29 +2840,6 @@ path:focus {
 .agent-start-chip-action[data-status="copied"] {
   color: var(--success-foreground, #fff);
   background: var(--success);
-}
-
-.agent-start-chip-compact .agent-start-chip-hint {
-  display: none;
-}
-
-.agent-start-chip-compact .agent-start-chip-button {
-  gap: 0.375rem;
-  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
-  border-radius: 0.5rem;
-}
-
-.agent-start-chip-compact .agent-start-chip-prompt {
-  font-size: 0.6875rem;
-  line-height: 1rem;
-  white-space: nowrap;
-  overflow-wrap: normal;
-}
-
-.agent-start-chip-compact .agent-start-chip-action {
-  height: 1.5rem;
-  padding: 0 0.5rem;
-  border-radius: 0.375rem;
 }
 
 .agent-start-pill {
@@ -3188,10 +2979,6 @@ path:focus {
   color: var(--success-foreground);
   border: 0;
   background: var(--success);
-}
-
-.agent-start-chip-logos > span {
-  background: linear-gradient(var(--muted), var(--muted)), var(--card);
 }
 
 .homepage-hero-agent-pill {

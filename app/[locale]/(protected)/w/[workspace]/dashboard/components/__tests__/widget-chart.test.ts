@@ -49,7 +49,6 @@ vi.mock("@/constants/chart-colors", async (importOriginal) => {
   return {
     ...(await importOriginal<object>()),
     getChartColors: () => palette("fill"),
-    getChartStrokeColors: () => palette("stroke"),
     getChartTextColors: () => palette("text"),
     getChartRankShades: (color: string, values: number[]) => values.map((value) => `shade-${color}-${value}`),
     getChartMatchedColors: (color: string, values: number[]) => values.map((value) => `matched-${color}-${value}`),
@@ -137,7 +136,7 @@ describe("WidgetChart", () => {
       data: [{ labelKind: "literal", label: "January 2026", axisLabel: "Jan 26", missing: true, value: 0 }],
     });
     expect(call.props.colors).toEqual(["fill-danger2", "fill-secondary1"]);
-    expect(call.props.strokeColors).toEqual(["stroke-danger2", "stroke-secondary1"]);
+    expect(call.props.strokeColors).toEqual(["fill-danger2", "fill-secondary1"]);
     expect(call.props.chartData).toMatchObject([{ label: "January 2026", axisLabel: "Jan 26", missing: true }]);
   });
 
@@ -176,7 +175,7 @@ describe("WidgetChart", () => {
         fill: "fill-success1",
         label: "No group",
         labelColor: "text-success1",
-        strokeColor: "stroke-success1",
+        strokeColor: "fill-success1",
         value: 200,
       },
       {
@@ -184,7 +183,7 @@ describe("WidgetChart", () => {
         fill: "fill-secondary1",
         label: "Hardware",
         labelColor: "text-secondary1",
-        strokeColor: "stroke-secondary1",
+        strokeColor: "fill-secondary1",
         value: 100,
       },
     ]);

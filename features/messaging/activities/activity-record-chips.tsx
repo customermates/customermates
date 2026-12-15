@@ -1,6 +1,6 @@
 "use client";
 
-import type { ActivityRecordContextDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityRecordContextDto } from "@/features/activities/activity-record-refs";
 
 import { useTranslations } from "next-intl";
 

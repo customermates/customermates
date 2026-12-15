@@ -1,5 +1,5 @@
 import type { SubscriptionService } from "./subscription.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 
 import { z } from "zod";
 import { headers } from "next/headers";
@@ -13,7 +13,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { UserAccessor } from "@/core/base/user-accessor";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { resolveRequestOrigin } from "@/core/config/environment";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { env } from "@/env";
 import { getCommercialOfferOrThrow, PURCHASABLE_PLAN_IDS } from "@/core/commercial/plan-catalog";
 import { failConflict, failUnavailable } from "@/core/validation/interactor-failure-server";
@@ -23,7 +23,7 @@ import type { FreePlanMemberRepo } from "./free-plan-member.repo";
 import { checkoutExpiresAt, checkoutPendingSince } from "./checkout-state";
 import { hasLiveSubscription, isSubscriptionExpired } from "./entitlements";
 import { signCheckoutWorkspace } from "./checkout-workspace-signature";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { workspaceReturnUrl } from "@/features/workspace/workspace-return-url";
 import { getRequestAppLocale } from "@/i18n/request-app-locale";
 
@@ -45,7 +45,7 @@ export class CreateCheckoutSessionInteractor extends UserAccessor {
     private repo: CreateCheckoutCompanyRepo,
     private userRepo: CountActiveUsersRepo,
     private companyRepo: GetCompanyRepo,
-    private pauses?: Pick<FreePlanMemberRepo, "countPlanPausedMembersUnscoped">,
+    private pauses: Pick<FreePlanMemberRepo, "countPlanPausedMembersUnscoped">,
   ) {
     super();
   }
@@ -74,7 +74,7 @@ export class CreateCheckoutSessionInteractor extends UserAccessor {
     try {
       const [activeUsersCount, pausedMembersCount] = await Promise.all([
         this.userRepo.countActiveUsers(),
-        this.pauses ? this.pauses.countPlanPausedMembersUnscoped(this.companyId) : Promise.resolve(0),
+        this.pauses.countPlanPausedMembersUnscoped(this.companyId),
       ]);
       const workspaceName = (await this.companyRepo.findCompanyOrThrow()).name?.trim();
 

@@ -1,4 +1,4 @@
-import type { GetP13nRepo } from "@/features/p13n/get-p13n.interactor";
+import type { GetP13nRepo } from "@/features/p13n/get-p13n.repo";
 import type { EmbeddedSublistPage } from "./embedded-sublist";
 import type { QueryRecordsInteractor } from "./query-records.interactor";
 import type { RecordModelView, RecordRef } from "./record-model.schema";

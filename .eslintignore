@@ -1,8 +1,4 @@
-.now/*
 *.css
-.changeset
-dist
-esm/*
 public/*
 tests/*
 scripts/*
@@ -13,13 +9,6 @@ coverage
 .next
 .runs
 build
-!.commitlintrc.cjs
-!.lintstagedrc.cjs
-!jest.config.js
-!plopfile.js
-!react-shim.js
-!tsup.config.ts
-prisma/dev.db
 generated
 templates/*
 core/templates/bundles/*

@@ -10,7 +10,7 @@ import { Columns3, RotateCcw } from "lucide-react";
 import { ColumnVisibilityList } from "@/components/data-view/header/column-visibility-list";
 import { PopoverSection } from "@/components/data-view/header/popover-section";
 import { useColumnLabel } from "@/components/data-view/use-column-label";
-import { ResponsiveOverlay } from "@/components/modal";
+import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
 import { AppModalActionRail } from "@/components/modal/app-modal-action";
 import {
   fieldActionButtonClass,

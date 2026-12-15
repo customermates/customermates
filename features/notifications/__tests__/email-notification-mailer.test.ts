@@ -25,6 +25,12 @@ const recipient = (displayLanguage: Locale = Locale.en) => ({
   workspaceName: "Acme",
 });
 
+function unsubscribeClaims(href: string) {
+  const result = verifyNotificationUnsubscribe(SECRET, new URL(href).searchParams.get("token") ?? "", NOW);
+  if (result.status !== "valid") throw new Error(`Unsubscribe token is ${result.status}`);
+  return result;
+}
+
 function notification(overrides: Partial<Parameters<EmailNotificationMailer["sendInstant"]>[1]> = {}) {
   return {
     id: "00000000-0000-4000-8000-0000000000a1",
@@ -132,10 +138,7 @@ describe("the notification email footer", () => {
       "Turn off Due today",
       "Turn off Automation alerts",
     ]);
-    const kinds = props.turnOffLinks.map(
-      (link: { href: string }) =>
-        (verifyNotificationUnsubscribe(SECRET, new URL(link.href).searchParams.get("token") ?? "", NOW) as any).kind,
-    );
+    const kinds = props.turnOffLinks.map((link: { href: string }) => unsubscribeClaims(link.href).kind);
     expect(kinds).toEqual(["dueToday", "ruleAlert"]);
   });
 
@@ -218,11 +221,7 @@ describe("the notification email footer", () => {
       { ruleAlert: changedAt },
     );
 
-    const versions = props.turnOffLinks.map(
-      (link: { href: string }) =>
-        (verifyNotificationUnsubscribe(SECRET, new URL(link.href).searchParams.get("token") ?? "", NOW) as any)
-          .preferenceVersion,
-    );
+    const versions = props.turnOffLinks.map((link: { href: string }) => unsubscribeClaims(link.href).preferenceVersion);
     expect(versions).toEqual([0, changedAt]);
   });
 

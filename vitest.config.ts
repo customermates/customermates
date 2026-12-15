@@ -4,7 +4,6 @@ import { defineConfig } from "vitest/config";
 
 const aliases = {
   "@": path.resolve(__dirname, "."),
-  "@api": path.resolve(__dirname, "./app/api"),
   "server-only": path.resolve(__dirname, "./tests/helpers/server-only.ts"),
 };
 // CI and scripts/verify set VITEST_RETRY=1; the flaky reporter there lists every test that passed only on a retry.
@@ -44,6 +43,7 @@ export const domTestFiles = [
   "app/[locale]/(static)/components/__tests__/homepage-viewport-video.dom.test.tsx",
   "app/[locale]/(static)/components/__tests__/homepage-hero-picker.dom.test.tsx",
   "app/[locale]/(static)/components/__tests__/homepage-hero-particles.dom.test.tsx",
+  "app/[locale]/(static)/components/__tests__/homepage-workspace-tabs.dom.test.tsx",
   "app/**/wiki/components/__tests__/wiki-page-view.test.ts",
   "app/**/wiki/components/__tests__/wiki-page-sheet.test.ts",
   "app/**/wiki/components/__tests__/wiki-page-list.test.ts",
@@ -70,7 +70,7 @@ export const domTestFiles = [
   "app/components/agent-chat/__tests__/agent-tour-overlay-dialog.test.ts",
   "app/components/__tests__/shell-header.test.ts",
   "app/components/navigation/__tests__/navigation-switch.test.ts",
-  "app/components/navigation/__tests__/public-navbar-menu.test.ts",
+  "app/components/public-navigation/__tests__/public-navbar-menu.test.ts",
   "app/components/navigation/__tests__/get-started-sidebar-card.dom.test.tsx",
   "app/components/navigation/__tests__/trial-sidebar-card.dom.test.tsx",
   "app/components/upsell/__tests__/free-plan-prompts.dom.test.tsx",
@@ -108,7 +108,7 @@ export const domTestFiles = [
   "components/data-view/__tests__/data-view-views-rail-interaction.test.ts",
   "components/data-view/header/__tests__/view-menu-ai-interaction.test.ts",
   "components/data-view/__tests__/use-data-view-sync.test.ts",
-  "components/data-view/filter-modal/inputs/__tests__/filter-input-number.test.ts",
+  "components/data-view/filter-palette/inputs/__tests__/filter-input-number.test.ts",
   "components/data-view/filter-palette/__tests__/filter-palette-keyboard.test.tsx",
   "components/data-view/filter-palette/__tests__/filter-palette-pages.test.tsx",
   "components/entity-detail/__tests__/entity-detail-personalization.test.ts",
@@ -155,7 +155,7 @@ export const domTestFiles = [
   "components/ui/__tests__/sidebar-resize.dom.test.ts",
   "components/shared/__tests__/use-p13n-column-widths.test.ts",
   "components/shared/__tests__/unexpected-error-toaster.test.ts",
-  "core/stores/__tests__/root-store-provider.test.ts",
+  "app/stores/__tests__/root-store-provider.test.ts",
   "core/stores/__tests__/use-hydrated-intl-store.test.ts",
   "features/messaging/__tests__/message-presentation.test.ts",
   "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/__tests__/account-signature-behavior.test.ts",
@@ -178,7 +178,7 @@ export const domTestFiles = [
   "app/[locale]/(protected)/w/[workspace]/inbox/components/__tests__/draft-conflict-bar.dom.test.ts",
   "app/[locale]/(protected)/w/[workspace]/inbox/components/__tests__/draft-review-shortcuts.dom.test.ts",
   "app/components/navigation/__tests__/use-marketing-account-state.test.ts",
-  "app/components/navigation/__tests__/use-public-navbar-sign-out.dom.test.ts",
+  "app/components/public-navigation/__tests__/use-public-navbar-sign-out.dom.test.ts",
   "components/ui/__tests__/tooltip.dom.test.ts",
   "components/keyboard/__tests__/key-matching-context.dom.test.ts",
   "app/components/keyboard-shortcuts/__tests__/global-keyboard-shortcuts.dom.test.ts",

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ORGANIZATION_NAME } from "@/core/seo/schemas";
+import { BRAND_NAME } from "@/core/seo/branded-title";
 
 import { MarketingButton } from "./marketing-button";
 import { MarketingSection } from "./marketing-section";
@@ -50,7 +50,7 @@ export function CTASection({
         <div className="relative">
           {image ? <div className="mx-auto mb-6 max-w-32">{image}</div> : null}
 
-          <p className="mk-eyebrow">{eyebrow ?? ORGANIZATION_NAME}</p>
+          <p className="mk-eyebrow">{eyebrow ?? BRAND_NAME}</p>
 
           <h2 className="mk-display mx-auto mt-3 max-w-[40rem]">{action}</h2>
 

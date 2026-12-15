@@ -1,6 +1,6 @@
 "use client";
 
-import type { AgentJobPage, AgentJobStatusValue, AgentJobSummary } from "@/features/agent-jobs/agent-job.schema";
+import type { AgentJobPage, AgentJobSummary } from "@/features/agent-jobs/agent-job.schema";
 
 import { observer } from "mobx-react-lite";
 import { useLayoutEffect, useState } from "react";
@@ -20,18 +20,9 @@ import { IntlLink } from "@/i18n/navigation";
 
 import { AgentJobTranscript } from "./agent-job-transcript";
 import { agentJobErrorLabel, agentJobStatusLabel } from "./agent-job-labels";
+import { agentJobStatusDotClass } from "./agent-job-status-color";
 
 type Props = { page: AgentJobPage; sourceKind?: string; sourceId?: string };
-
-const STATUS_DOT: Record<AgentJobStatusValue, string> = {
-  queued: "bg-muted-foreground",
-  claimed: "bg-info",
-  running: "bg-info",
-  succeeded: "bg-success",
-  failed: "bg-destructive",
-  timedOut: "bg-warning",
-  cancelled: "bg-muted-foreground",
-};
 
 const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
   const t = useTranslations();
@@ -52,10 +43,11 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
         aria-controls={panelId}
         aria-expanded={open}
         className="flex w-full min-w-0 items-center gap-3 px-4 py-2.5 text-left outline-none hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
+        id={`${panelId}-trigger`}
         type="button"
         onClick={() => runUserAction(() => agentRunsStore.toggle(job.id))}
       >
-        <span aria-hidden className={cn("size-2 shrink-0 rounded-full", STATUS_DOT[job.status])} />
+        <span aria-hidden className={cn("size-2 shrink-0 rounded-full", agentJobStatusDotClass(job.status))} />
 
         <span className="sr-only">{agentJobStatusLabel(t, job.status)}</span>
 
@@ -86,7 +78,7 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
         </span>
       </button>
 
-      <div id={panelId} role="region">
+      <div aria-labelledby={`${panelId}-trigger`} id={panelId} role="region">
         {open && agentRunsStore.loadingDetailId === job.id ? (
           <div className="px-4 pb-3">
             <Spinner aria-label={t("PageState.loading")} size="sm" />

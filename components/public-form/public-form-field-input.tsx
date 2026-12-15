@@ -56,7 +56,13 @@ function ChoiceControl({ field, value, disabled, onChange, id, invalid, describe
   if (field.multiple) {
     const selected = Array.isArray(value) ? value : [];
     return (
-      <div aria-describedby={describedBy} className="flex flex-col gap-2" id={id} role="group">
+      <div
+        aria-describedby={describedBy}
+        aria-labelledby={`${id}-label`}
+        className="flex flex-col gap-2"
+        id={id}
+        role="group"
+      >
         {field.options.map((option) => (
           <div key={option.id} className="flex items-center gap-2">
             <Checkbox
@@ -79,6 +85,8 @@ function ChoiceControl({ field, value, disabled, onChange, id, invalid, describe
     <RadioGroup
       aria-describedby={describedBy}
       aria-invalid={invalid}
+      aria-labelledby={`${id}-label`}
+      aria-required={field.required}
       disabled={disabled}
       id={id}
       value={textOf(value)}

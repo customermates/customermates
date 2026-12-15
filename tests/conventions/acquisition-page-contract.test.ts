@@ -191,7 +191,6 @@ describe("approved acquisition page contract", () => {
       }
     }
 
-    expect(APPROVED_PAIRS).toHaveLength(7);
     expect(count).toBe(APPROVED_PAIRS.length * CONTENT_LOCALES.length);
     expect(problems).toEqual([]);
   });

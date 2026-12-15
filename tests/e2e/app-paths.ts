@@ -33,6 +33,14 @@ function normalizedPath(path: string) {
   return path.startsWith("/") || path.startsWith("?") || path.startsWith("#") ? path : `/${path}`;
 }
 
+export function publicPath(path: string, locale = "en") {
+  return `/${locale}${normalizedPath(path)}`;
+}
+
+export function publicUrlPattern(pathRegexSource = "", locale = "en", flags?: string) {
+  return new RegExp(`/${escapeRegExp(locale)}${pathRegexSource}`, flags);
+}
+
 export function appPath(slug: string, path: string, locale = "en") {
   return `/${locale}/w/${slug}${normalizedPath(path)}`;
 }
@@ -94,4 +102,14 @@ export function pageSlug(page: Page) {
 
 export function pagePath(page: Page, path: string, locale = "en") {
   return appPath(pageSlug(page), path, locale);
+}
+
+export function recordRedirects(page: Page) {
+  const locations: string[] = [];
+  page.on("response", (response) => {
+    const location = response.headers()["location"];
+    if (response.request().isNavigationRequest() && response.status() >= 300 && response.status() < 400 && location)
+      locations.push(new URL(location, response.url()).pathname);
+  });
+  return locations;
 }

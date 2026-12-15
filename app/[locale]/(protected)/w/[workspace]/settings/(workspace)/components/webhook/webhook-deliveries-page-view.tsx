@@ -50,7 +50,7 @@ const WebhookDeliveriesPageViewContent = observer(function WebhookDeliveriesPage
         store={webhookDeliveriesStore}
       />
     ),
-    [webhookDeliveriesStore],
+    [t, webhookDeliveriesStore],
   );
   useSetTopBarActions(topBarNode);
   let body: ReactNode;

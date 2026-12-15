@@ -20,7 +20,7 @@ vi.mock("../../actions", () => ({
   getCompanyWidgetsAction: mocks.getCompanyWidgetsAction,
   discoverWidgetRecordTypesAction: vi.fn(),
 }));
-vi.mock("../../../search/actions", () => ({ resolveSearchReferencesAction: vi.fn() }));
+vi.mock("@/app/components/global-search/actions", () => ({ resolveSearchReferencesAction: vi.fn() }));
 vi.mock("@/components/forms/form-autocomplete", () => ({ FormAutocomplete: () => null }));
 vi.mock("@/components/forms/form-autocomplete-item", () => ({ FormAutocompleteItem: () => null }));
 vi.mock("@/components/forms/form-input", () => ({ FormInput: () => null }));

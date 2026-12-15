@@ -1,4 +1,4 @@
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { DiscoveryAnswerRepo } from "./discovery-answer.repo";
@@ -10,7 +10,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { env } from "@/env";
 import { accountStateRedirect } from "@/features/auth/account-state";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { DISCOVERY_DETAIL_MAX_LENGTH, DiscoveryChoiceSchema } from "./discovery-answer";
 
 const Schema = z.strictObject({

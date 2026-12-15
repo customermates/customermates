@@ -3,7 +3,7 @@ import type { CommandActionId, CommandEnvironment, CommandIcon } from "@/compone
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
 import type { CommandCatalog } from "@/features/command-palette/command-catalog.schema";
 import type { RecordFieldView, RecordRelationship } from "@/features/records/record-model.schema";
-import type { PaletteLevel } from "@/app/components/global-search-modal.store";
+import type { PaletteLevel } from "@/app/components/command-palette/global-search-modal.store";
 import type { PaletteCandidate } from "./command-palette-search";
 
 import { ArrowLeftRight, Layers, Link2, ListChecks, Plus, SquarePen, Trash2, UserRoundCheck } from "lucide-react";

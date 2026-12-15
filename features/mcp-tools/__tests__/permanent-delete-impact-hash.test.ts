@@ -22,7 +22,7 @@ vi.mock("@/core/di", () => ({
   getEmptyTrashInteractor: () => ({ invoke: mocks.empty }),
 }));
 
-const { mutateRecordV2Tool } = await import("../record-model.mcp-tools");
+const { mutateRecordTool } = await import("../record-model.mcp-tools");
 const { manageTrashTool } = await import("../trash.mcp-tools");
 const { MutateRecordSchema } = await import("@/features/records/record-query.schema");
 
@@ -95,7 +95,7 @@ describe("mutate_crm_record permanent deletion", () => {
     ["delete", () => ({ action: "delete", ref: ref(), expectedVersion: 1, permanent: true })],
     ["deleteMany", () => ({ action: "deleteMany", targets: [{ ref: ref(), expectedVersion: 1 }], permanent: true })],
   ])("refuses a permanent %s without expectedImpactHash and points to preview_crm_deletion", (_name, mutation) => {
-    const parsed = mutateRecordV2Tool.inputSchema.safeParse(deletion(mutation()));
+    const parsed = mutateRecordTool.inputSchema.safeParse(deletion(mutation()));
     expect(parsed.success).toBe(false);
     expect(issueMessages(parsed)).toContain("expectedImpactHash is required with permanent: true");
     expect(issueMessages(parsed)).toContain("preview_crm_deletion");
@@ -105,19 +105,19 @@ describe("mutate_crm_record permanent deletion", () => {
     const input = MutateRecordSchema.parse(
       deletion({ action: "delete", ref: ref(), expectedVersion: 1, permanent: true }),
     );
-    const result = await mutateRecordV2Tool.execute(input);
+    const result = await mutateRecordTool.execute(input);
     expect(result).toMatchObject({ text: expect.stringContaining("preview_crm_deletion") });
     expect(mocks.mutate).not.toHaveBeenCalled();
   });
 
   it("accepts a permanent delete with the previewed hash and a Trash delete without one", async () => {
-    const permanent = mutateRecordV2Tool.inputSchema.parse(
+    const permanent = mutateRecordTool.inputSchema.parse(
       deletion({ action: "delete", ref: ref(), expectedVersion: 1, permanent: true, expectedImpactHash: HASH }),
     );
-    await mutateRecordV2Tool.execute(permanent);
+    await mutateRecordTool.execute(permanent);
     expect(mocks.mutate).toHaveBeenCalledTimes(1);
     expect(
-      mutateRecordV2Tool.inputSchema.safeParse(deletion({ action: "delete", ref: ref(), expectedVersion: 1 })).success,
+      mutateRecordTool.inputSchema.safeParse(deletion({ action: "delete", ref: ref(), expectedVersion: 1 })).success,
     ).toBe(true);
   });
 
@@ -129,6 +129,6 @@ describe("mutate_crm_record permanent deletion", () => {
   });
 
   it("says in the description that permanent deletes need the preview hash", () => {
-    expect(mutateRecordV2Tool.description).toContain("requires expectedImpactHash");
+    expect(mutateRecordTool.description).toContain("requires expectedImpactHash");
   });
 });

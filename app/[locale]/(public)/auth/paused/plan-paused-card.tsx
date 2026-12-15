@@ -35,7 +35,6 @@ const PlanPausedCardContent = observer(function PlanPausedCard({ ownerName }: Pr
   return (
     <AppCard className="max-w-md" data-testid="plan-paused-card">
       <CardHeroHeader
-        alt=""
         subtitle={
           ownerName ? t("PlanPausedCard.askOwner", { owner: ownerName, plan }) : t("PlanPausedCard.askAdmin", { plan })
         }

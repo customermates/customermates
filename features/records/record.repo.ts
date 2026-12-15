@@ -1,8 +1,8 @@
 import type { CalendarWidgetQuery } from "@/features/widget/record-calendar-widget.schema";
 import type { MapWidgetQuery } from "@/features/widget/record-map-widget.schema";
 import type { RecordIdentityProvider } from "@/generated/prisma";
-import type { RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
-import type { EventVia } from "@/features/event/event-via";
+import type { RecordActivityQuery } from "@/features/activities/record-activities.schema";
+import type { EventVia } from "@/core/types/event-via";
 import type { DataViewState } from "@/core/data-view/data-view-state.schema";
 import type {
   Action,
@@ -36,6 +36,7 @@ import type { RecordEventSubscriptionDefinition } from "./record-event-subscript
 import type { ConfigurationPreview, ConfigurationTarget } from "./configuration.schema";
 import type { ConfigurationDeletionRecord } from "./configuration-lifecycle";
 import type { RecordSubscriptionConfigurationRepo } from "./record-subscription-configuration.repo";
+import type { RecordOperationUpdate } from "./provider-avatar-record.repo";
 import type { RecordWidgetConfigurationRepo } from "@/features/widget/record-widget-configuration.repo";
 import type { RecordViewConfigurationRepo } from "@/features/data-view/record-view-configuration.repo";
 import type { RecordPersonalizationRepo } from "@/features/p13n/record-personalization.repo";
@@ -110,10 +111,6 @@ export type RecordActor = {
     permissions: Array<{ resource: string; action: Action }>;
   } | null;
 };
-export interface RecordActorRepo {
-  getCurrentRecordActorCompanyWide(): Promise<RecordActor | null>;
-  findRecordAssigneesCompanyWide(ids: string[]): Promise<string[]>;
-}
 
 export type StoredValueWrite = { ref: RecordRef; fieldId: string; result: CalculatedValue; revision: number };
 export type StoredDependencyWrite = { ref: RecordRef; fieldId: string; sources: RecordRef[] };
@@ -371,18 +368,7 @@ export interface RecordRepo {
     stagedSchema?: RecordModel;
   }): Promise<RecordOperation>;
   getOperation(id: string): Promise<RecordOperation | null>;
-  updateOperation(
-    id: string,
-    data: {
-      state?: string;
-      processed?: number;
-      total?: number;
-      cursor?: Prisma.InputJsonValue;
-      result?: Prisma.InputJsonValue;
-      errorCode?: string | null;
-      leaseUntil?: Date | null;
-    },
-  ): Promise<void>;
+  updateOperation(id: string, data: RecordOperationUpdate): Promise<void>;
   stageRow(operationId: string, kind: string, key: string, payload: unknown): Promise<void>;
   getStageRows(operationId: string, kind: string): Promise<Array<{ key: string; payload: Prisma.JsonValue }>>;
   getStageRowsPage(

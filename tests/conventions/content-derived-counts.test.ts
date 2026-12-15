@@ -16,7 +16,6 @@ import { WEBHOOK_EVENT_COUNT } from "@/features/webhook/webhook-event-registry";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
-const ENFORCED = true;
 const REGISTRY_FILE = join("features", "mcp-tools", "tool-registry.ts");
 const TOOL_COUNT_CLAIM =
   /\b(\d{1,3})(?:-tool[- ]mcp\b|\s+(?:(?:mcp[- ])?(?:tools|werkzeuge)\b|\[mcp\]\([^)]+\)\s*(?:tools|werkzeuge)\b|\[(?:mcp[- ])?(?:tools|werkzeuge)\]\([^)]+\)))/gi;
@@ -119,7 +118,7 @@ describe("counts stated in content derive from product source", () => {
     expect(violations, violations.join("\n")).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("resolves one MCP tool count from the registry", () => {
+  it("resolves one MCP tool count from the registry", () => {
     const registered = registeredToolNames();
     expect(registered.size).toBeGreaterThan(0);
     expect(registered.size).toBe(ALL_MCP_TOOLS.length);
@@ -133,7 +132,7 @@ describe("counts stated in content derive from product source", () => {
     }
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("states no handwritten MCP tool count", () => {
+  it("states no handwritten MCP tool count", () => {
     const violations = scanContent(
       TOOL_COUNT_CLAIM,
       (match) => `states literal "${match[0].trim()}"; use a derived MCP count token`,
@@ -141,7 +140,7 @@ describe("counts stated in content derive from product source", () => {
     expect(violations, violations.join("\n")).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("states no handwritten toolset count", () => {
+  it("states no handwritten toolset count", () => {
     const violations = scanContent(
       TOOLSET_COUNT_CLAIM,
       (match) => `states literal "${match[0].trim()}"; use the derived MCP toolset token`,
@@ -149,7 +148,7 @@ describe("counts stated in content derive from product source", () => {
     expect(violations, violations.join("\n")).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("states no handwritten webhook event count", () => {
+  it("states no handwritten webhook event count", () => {
     expect(WEBHOOK_EVENT_COUNT).toBeGreaterThan(0);
     const violations = scanContent(
       WEBHOOK_COUNT_CLAIM,

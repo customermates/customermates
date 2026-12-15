@@ -7,15 +7,12 @@ import {
 import { AgentActivityContextSchema } from "./agent-activity-context";
 import { describeAgentTool, type AgentActivityDescriptor } from "./agent-activity";
 import { internalToolIdentity } from "./tool-identity";
+import { jsonObjectOrEmpty } from "./agent-json";
 
 export type ResolvedAgentApprovalTarget = {
   activity: AgentActivityDescriptor;
   names: string[];
 };
-
-function object(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 
 function context(labels: string[], total: number) {
   const limited = labels.filter(Boolean).slice(0, 3);
@@ -31,7 +28,7 @@ export async function resolvedAgentApprovalActivity(
   input: unknown,
 ): Promise<ResolvedAgentApprovalTarget> {
   const activity = describeAgentTool(internalToolIdentity(toolName), input);
-  const data = object(input);
+  const data = jsonObjectOrEmpty(input);
   if (toolName === "manage_data_views" && data.action === "delete") {
     if (typeof data.name !== "string" || typeof data.viewKey !== "string" || typeof data.surfaceKey !== "string")
       return { activity: { ...activity, context: undefined }, names: [] };
@@ -81,11 +78,11 @@ export async function resolvedAgentApprovalActivity(
       : { activity: { ...activity, context: undefined }, names: [] };
   }
   if (toolName === "mutate_crm_record") {
-    const mutation = object(data.mutation);
+    const mutation = jsonObjectOrEmpty(data.mutation);
     if (mutation.action !== "delete" && mutation.action !== "deleteMany") return { activity, names: [] };
     const targets = mutation.action === "deleteMany" ? mutation.targets : [{ ref: mutation.ref }];
     if (!Array.isArray(targets)) return { activity: { ...activity, context: undefined }, names: [] };
-    const refs = targets.map((target) => object(object(target).ref));
+    const refs = targets.map((target) => jsonObjectOrEmpty(jsonObjectOrEmpty(target).ref));
     const typeIds = [...new Set(refs.map((ref) => ref.typeId).filter((id): id is string => typeof id === "string"))];
     const model = await getGetRecordModelInteractor().invoke({ typeIds });
     if (!model.ok) return { activity: { ...activity, context: undefined }, names: [] };

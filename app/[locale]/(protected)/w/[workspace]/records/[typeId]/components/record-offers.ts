@@ -32,6 +32,6 @@ export function automationOffers(input: {
   };
 }
 
-export function canOfferScheduleMeeting(appMode: AppMode): boolean {
+export function cloudOnly(appMode: AppMode): boolean {
   return appMode !== "self-hosted";
 }

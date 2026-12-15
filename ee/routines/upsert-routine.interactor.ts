@@ -1,4 +1,3 @@
-import { failureUnwindCause } from "@/core/validation/failure-unwind";
 import type { UpsertRoutineSubscriptionRepo } from "./upsert-routine-subscription.repo";
 import type { UpsertRoutineRepo } from "./upsert-routine.repo";
 import type { RoutineDto, RoutineValidationData, UpsertRoutineData } from "./routine.schema";
@@ -20,7 +19,6 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Write } from "@/core/decorators/write.decorator";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { runPrecheck } from "@/core/validation/run-precheck";
-import { RoutineLimitExceededError } from "./routine-run-limits";
 import { isRoutineTriggerEvent } from "./routine-trigger-events";
 
 function mergeRoutineFinalState(previous: RoutineDto, update: UpsertRoutineData): RoutineValidationData {
@@ -102,9 +100,7 @@ export class UpsertRoutineInteractor extends AuthenticatedInteractor<UpsertRouti
     try {
       routine = await this.repo.upsertRoutineOrThrow(data, routineLimit);
     } catch (error) {
-      if (failureUnwindCause(error)) return unwoundFailure(error);
-      if (!(error instanceof RoutineLimitExceededError)) throw error;
-      return failConflict(CustomErrorCode.routineLimitReached, [], { limit: error.limit });
+      return unwoundFailure(error);
     }
 
     const eventPromise = previous

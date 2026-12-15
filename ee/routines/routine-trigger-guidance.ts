@@ -2,8 +2,6 @@ import type { RoutineTriggerEvent } from "./routine-trigger-events";
 
 import { ROUTINE_TRIGGER_EVENTS } from "./routine-trigger-events";
 
-type GuidedRoutineTriggerEvent = Exclude<RoutineTriggerEvent, "messaging.email.deleted" | "messaging.chat.deleted">;
-
 export const ROUTINE_TRIGGER_GUIDANCE_ACTIONS = [
   "recordCreated",
   "recordUpdated",
@@ -45,11 +43,11 @@ export const ROUTINE_TRIGGER_GUIDANCE = {
   "messaging.calendar.changed": { action: "calendarChanged" },
   "messaging.calendar_event.changed": { action: "calendarEventChanged" },
   "messaging.relation.created": { action: "relationCreated" },
-} satisfies Record<GuidedRoutineTriggerEvent, RoutineTriggerGuidance>;
+} satisfies Record<RoutineTriggerEvent, RoutineTriggerGuidance>;
 
 export function routineTriggerGuidance(event: string): RoutineTriggerGuidance | null {
   return Object.prototype.hasOwnProperty.call(ROUTINE_TRIGGER_GUIDANCE, event)
-    ? ROUTINE_TRIGGER_GUIDANCE[event as GuidedRoutineTriggerEvent]
+    ? ROUTINE_TRIGGER_GUIDANCE[event as RoutineTriggerEvent]
     : null;
 }
 

@@ -50,6 +50,15 @@ const ICON_TONE: Record<AlertVariant, string> = {
   upsell: "text-foreground",
 };
 
+const LIVE_ROLE: Record<AlertVariant, "alert" | "status" | undefined> = {
+  neutral: undefined,
+  info: undefined,
+  success: "status",
+  warning: "status",
+  destructive: "alert",
+  upsell: undefined,
+};
+
 export const ALERT_ICONS = {
   neutral: Info,
   info: Info,
@@ -93,7 +102,7 @@ export function Alert({
       data-layout={layout ?? "inline"}
       data-slot="alert"
       data-variant={tone}
-      role="alert"
+      role={LIVE_ROLE[tone]}
       {...props}
     >
       {!hideIcon && (

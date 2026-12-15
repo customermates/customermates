@@ -4,7 +4,7 @@ import { Enforce } from "@/core/decorators/enforce.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import type { RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import type { WebhookDeliveryQueueRepo } from "./webhook-delivery-queue.repo";
-import type { WebhookTransport, WebhookTransportResult } from "./webhook-transport.service";
+import type { WebhookTransportResult, WebhookTransportService } from "./webhook-transport.service";
 import { WEBHOOK_PREFLIGHT_FAILURE_STATUS } from "./webhook-transport.service";
 import { eventEnvelope, type EventEnvelope } from "@/features/event/event-envelope";
 import { parseStoredWebhookHeaders } from "./webhook-headers";
@@ -26,7 +26,7 @@ export class DeliverWebhookInteractor {
   constructor(
     private readonly queue: WebhookDeliveryQueueRepo,
     private readonly reader: RecordRecipientReader,
-    private readonly transport: WebhookTransport,
+    private readonly transport: WebhookTransportService,
   ) {}
 
   @Enforce(Schema)

@@ -33,7 +33,7 @@ vi.mock("next-intl/server", () => ({
   getLocale: () => Promise.resolve(mocks.locale),
   getTranslations: () => Promise.resolve((key: string) => `${mocks.locale}:${key}`),
 }));
-vi.mock("@/core/auth/better-auth", () => ({
+vi.mock("@/features/auth/better-auth", () => ({
   bindApiKeyToCompany: mocks.bindApiKeyToCompany,
   auth: {
     api: {

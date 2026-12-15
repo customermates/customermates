@@ -23,9 +23,6 @@ import { parseOnboardingPlaybook, type OnboardingPlaybook } from "@/features/onb
 
 import { persistedWizardStep, wizardBackFloor, wizardSteps, type WizardStep } from "./onboarding-wizard-flow";
 
-export { WIZARD_STEPS, wizardSteps } from "./onboarding-wizard-flow";
-export type { WizardStep } from "./onboarding-wizard-flow";
-
 export type WizardJobChoice = {
   job: WizardJob;
   jobRecorded: boolean;

@@ -15,7 +15,7 @@ export async function purgeCompanyFiles(payload: PurgeCompanyFilesWorkflowPayloa
   try {
     await purgeCompanyFileObjects(payload);
   } catch (error) {
-    await reportFailure("purge-company-files", toWorkflowFailure(error));
+    await reportFailure("purge-company-files", toWorkflowFailure(error), { companyId: payload.companyId });
     throw error;
   }
 }

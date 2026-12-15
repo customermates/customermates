@@ -1,4 +1,4 @@
-import type { TenantUser } from "@/features/user/user.service";
+import type { TenantUser } from "@/features/user/user.schema";
 import { type RegistrationAdAttribution } from "@/features/acquisition/ad-attribution.schema";
 import type { RegisterUserData } from "./register-user.interactor";
 import type { Locale, Theme } from "@/generated/prisma";
@@ -34,5 +34,5 @@ export abstract class RegisterUserRepo {
       preferences?: OwnerPreferences;
     },
   ): Promise<{ user: TenantUser; createdAt: Date }>;
-  abstract registerExistingCompany(args: RegisterUserData & { companyId: string }): Promise<TenantUser>;
+  abstract registerExistingCompanyOrThrow(args: RegisterUserData & { companyId: string }): Promise<TenantUser>;
 }
