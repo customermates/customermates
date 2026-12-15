@@ -478,7 +478,6 @@
     "core/api/__tests__/request-json-error.test.ts": 47,
     "core/api/__tests__/structured-interactor-handler.test.ts": 44,
     "core/auth/__tests__/api-key-route-guard.database.test.ts": 10798,
-    "core/auth/__tests__/better-auth.test.ts": 14,
     "core/base/__tests__/base-data-view-apply-view.test.ts": 59,
     "core/base/__tests__/base-data-view-background-refresh.test.ts": 48,
     "core/base/__tests__/base-data-view-can-export.test.ts": 12,
