@@ -1,6 +1,7 @@
 import { buildToolGuidance, DIRECTORY_TOOL_GUIDANCE } from "./tool-guidance";
 import { MCP_TOOLSET_DISCOVERY_TOOL_NAMES, MCP_TOOLSET_KEYS } from "./toolsets";
 import { DIRECTORY_EMAIL_RECIPIENT_LIMIT } from "./directory/recipient-limit";
+import { DIRECTORY_PLAN_INSTRUCTION } from "./directory/plan-refusal";
 
 export const TOOL_APPROVAL_INSTRUCTION =
   "Approval is requested by calling the tool: the call itself raises whatever confirmation the action needs, and nothing happens until that confirmation is granted. Never ask for permission in a message and then wait for a reply instead of calling the tool.";
@@ -192,7 +193,7 @@ export function buildMcpServerInstructions(
       : []),
     MCP_UNTRUSTED_CONTENT_INSTRUCTION,
     MCP_DATE_INSTRUCTION,
-    ...(options.plans ? [PLAN_UPSELL_INSTRUCTION] : []),
+    ...(options.plans ? [directory ? DIRECTORY_PLAN_INSTRUCTION : PLAN_UPSELL_INSTRUCTION] : []),
   ];
 
   if (names.has("search") && names.has("fetch")) paragraphs.push(PUBLIC_MCP_WIKI_INSTRUCTION);

@@ -512,10 +512,10 @@ export const manageSocialRelationsTool = {
   description:
     "Manages connection requests on a connected LinkedIn or Instagram account. " +
     "action list returns invitations with invitationId, user and message: direction=received (default) lists requests sent to the account owner, direction=sent the owner's pending outgoing requests; user.id is a provider person id that identifies that person in a profile lookup. A request message is written by the sender and arrives between untrusted-content markers. " +
-    "action invite SENDS A REAL connection request to identifier, a provider person id; a messaging-thread participant identifier is a different identifier type that a profile lookup resolves to a person id. The optional message travels with the request. In the hosted Assistant the person is verified with the provider before the request is sent, and the request is refused when the identifier does not resolve. " +
+    "action invite SENDS A REAL connection request to identifier, a provider person id (IRREVERSIBLE: the person is notified at once, and cancel only withdraws a request still pending); a messaging-thread participant identifier is a different identifier type that a profile lookup resolves to a person id. The optional message travels with the request. In the hosted Assistant the person is verified with the provider before the request is sent, and the request is refused when the identifier does not resolve. " +
     "action accept and action cancel take the invitationId of an invitation returned by action list; in the hosted Assistant the invitationId is also checked against the provider's first pages of invitations, and the request is refused when it is not among them. " +
     "Paginates list with cursor or offset plus limit.",
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
   inputSchema: ManageSocialRelationsToolSchema,
   outputSchema: ManageSocialRelationsOutputSchema,
   execute: (params: z.infer<typeof ManageSocialRelationsToolSchema>) => {
@@ -575,13 +575,13 @@ export const publishSocialPostTool = {
   name: "publish_social_post",
   title: "Publish social post",
   description:
-    "Publishes a post from a connected LinkedIn or Instagram account. SIDE EFFECT: publishes a real post that this tool cannot take back. " +
+    "Publishes a post from a connected LinkedIn or Instagram account. SIDE EFFECT, IRREVERSIBLE: publishes a real post that this tool cannot take back. " +
     "connectedAccountId is a connected workspace account with provider linkedin or instagram and status ok, owned by the caller or shared. " +
     "fileIds attach files from the file field of a record readable by the caller: several images become a carousel, otherwise one video or one document. " +
     "visibility relations_only limits a LinkedIn post to the account's connections. postAs publishes as a LinkedIn company page the account administers. quotedPostId reposts that LinkedIn post: empty text is a plain repost, text makes it a quote repost. firstComment is posted on the new post right after it is published; when that fails the post stays published and comment_error names the reason. " +
     "Returns id (the post id), share_url, created_at, comment_id, comment_error and repeated. An idempotencyKey makes a retry safe: the same request with the same key returns the first result. " +
     "A failed publish with an unknown outcome may already have gone out.",
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
   inputSchema: PublishSocialPostToolSchema,
   outputSchema: PublishSocialPostResultSchema,
   execute: (params: z.infer<typeof PublishSocialPostToolSchema>) => {
@@ -597,12 +597,12 @@ export const commentOnSocialPostTool = {
   name: "comment_on_social_post",
   title: "Comment on social post",
   description:
-    "Posts a comment on a post, or a reply to a comment, from a connected LinkedIn or Instagram account. SIDE EFFECT: posts a real public comment that this tool cannot take back. " +
+    "Posts a comment on a post, or a reply to a comment, from a connected LinkedIn or Instagram account. SIDE EFFECT, IRREVERSIBLE: posts a real public comment that this tool cannot take back. " +
     "connectedAccountId is a connected workspace account with provider linkedin or instagram and status ok, owned by the caller or shared; postId is the id of a post as listed in a posts result; replyToCommentId is the id of a comment on the same post as listed in a comments result. " +
     "commentAs comments as a LinkedIn company page the account administers. " +
     "Returns id (the new comment, as listed in a comments result) and repeated. An idempotencyKey makes a retry safe: the same request with the same key returns the first result. " +
     "A failed comment with an unknown outcome may already have gone out.",
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
   inputSchema: CommentOnSocialPostToolSchema,
   outputSchema: CommentOnSocialPostResultSchema,
   execute: (params: z.infer<typeof CommentOnSocialPostToolSchema>) => {

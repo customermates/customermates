@@ -44,6 +44,7 @@ vi.mock("@/core/di", () => ({
 }));
 
 import { executeMcpTool, type McpTool } from "../mcp-tool";
+import { mcpToolDefinition } from "../tool-definitions";
 import { McpPageOutputShape } from "../utils";
 import { listUsersTool } from "../workspace.mcp-tools";
 import { getCalendarsTool, getMessagingThreadsTool, moveEmailThreadTool } from "../messaging.mcp-tools";
@@ -165,14 +166,15 @@ async function sdkOutputViolations(tool: McpTool, args: Record<string, unknown>)
   const published = JSON.parse(
     JSON.stringify(toJsonSchemaCompat(outputSchema, { strictUnions: true, pipeStrategy: "output" })),
   );
-  const client = new AjvJsonSchemaValidator().getValidator(published)(
-    JSON.parse(JSON.stringify(executed.structuredContent)),
-  );
+  const validator = new AjvJsonSchemaValidator();
+  const received = JSON.parse(JSON.stringify(executed.structuredContent));
+  const client = validator.getValidator(published)(received);
+  const advertised = validator.getValidator(mcpToolDefinition(tool).outputSchema ?? {})(received);
 
   return {
     structuredContent: executed.structuredContent,
     server: server.success ? null : getParseErrorMessage(server.error),
-    client: client.valid ? null : client.errorMessage,
+    client: client.valid ? (advertised.valid ? null : advertised.errorMessage) : client.errorMessage,
   };
 }
 

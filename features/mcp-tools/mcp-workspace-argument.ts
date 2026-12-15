@@ -9,9 +9,7 @@ const WorkspaceArgumentSchema = z
   .trim()
   .min(1)
   .optional()
-  .describe(
-    "Slug or id of the workspace to work in. Optional when the account has exactly one usable workspace; required when it has several. An API key always works in its own workspace.",
-  );
+  .describe("Workspace slug or id; needed only when the account has several usable workspaces.");
 
 const inputSchemas = new WeakMap<McpTool, z.ZodType>();
 

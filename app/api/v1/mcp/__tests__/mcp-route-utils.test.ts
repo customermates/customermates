@@ -13,6 +13,7 @@ import {
 import { WorkspacePlanRequiredError } from "@/core/auth/workspace-plan-required-error";
 import { ApiRateLimitExceededError } from "@/core/auth/api-rate-limit-exceeded-error";
 import { MCP_SERVER_INFO } from "@/features/mcp-tools/server-metadata";
+import { CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT } from "@/ee/messaging/connect/connected-account-limit";
 import { buildMcpServerCard } from "@/features/mcp-tools/server-card";
 
 const sentry = vi.hoisted(() => ({ captureException: vi.fn() }));
@@ -457,6 +458,62 @@ describe("public MCP execution boundary", () => {
     });
   });
 
+  it("answers a rate limit of the directory edition without an upgrade offer, pointing to the pricing page", async () => {
+    const handler = createMcpRoute({ test: [expectedFailureTool] }, [], undefined, undefined, [], {
+      edition: "directory",
+    });
+    const upgrade = {
+      plan: "Starter",
+      price: "€12",
+      url: "http://localhost:4105/dashboard?open=%2Fsettings%2Fbilling",
+    };
+    apiKeys.authorize.mockRejectedValueOnce(new ApiRateLimitExceededError("minute", 30, 20, upgrade));
+    apiKeys.authorize.mockRejectedValueOnce(new ApiRateLimitExceededError("day", 200, 3000, upgrade));
+
+    const toolCall = await rpc(handler, {
+      jsonrpc: "2.0",
+      id: 7,
+      method: "tools/call",
+      params: { name: "expected_failure", arguments: {} },
+    });
+    const other = await rpc(handler, requestBody("initialize", 1));
+
+    expect(toolCall.data).toMatchObject({
+      id: 7,
+      result: {
+        isError: true,
+        content: [{ type: "text", text: expect.stringContaining("Retry in 20 seconds.") }],
+        structuredContent: { error: "rate_limited", limit: 30, pricingUrl: "https://customermates.com/en/pricing" },
+      },
+    });
+    expect(other.response.status).toBe(429);
+    expect(other.data).toMatchObject({
+      error: "rate_limited",
+      message: expect.stringContaining("The daily limit resets in about 1 hour."),
+      pricingUrl: "https://customermates.com/en/pricing",
+    });
+    for (const body of [JSON.stringify(toolCall.data), JSON.stringify(other.data)]) {
+      expect(body).not.toMatch(/upgrade|Upgrade|Tell the user|€12|settings%2Fbilling|choosePlanUrl/u);
+      expect(body).toContain("What each plan includes: https://customermates.com/en/pricing");
+    }
+  });
+
+  it("refuses a workspace without a plan in the directory edition with the pricing page instead of billing", async () => {
+    const handler = createMcpRoute({ test: [expectedFailureTool] }, [], undefined, undefined, [], {
+      edition: "directory",
+    });
+    apiKeys.authorize.mockRejectedValueOnce(new WorkspacePlanRequiredError());
+
+    const refused = await rpc(handler, requestBody("initialize", 1));
+
+    expect(refused.response.status).toBe(403);
+    expect(refused.data).toEqual({
+      error: "plan_required",
+      message: expect.stringContaining("no plan yet"),
+      pricingUrl: "https://customermates.com/en/pricing",
+    });
+  });
+
   it("serves the same MCP server at a workspace's URL to a credential of that workspace", async () => {
     const handler = createMcpRoute({ test: [expectedFailureTool] });
 
@@ -781,7 +838,9 @@ describe("account-wide MCP connection", () => {
     inputSchema: z.object({}),
     execute: () =>
       mcpInteractorFailure(
-        createZodError("Record limit reached", [], { error: CustomErrorCode.planRecordLimitReached }),
+        createZodError("Record limit reached. Upgrade to Starter (€12 per user per month) to add more.", [], {
+          error: CustomErrorCode.planRecordLimitReached,
+        }),
       ),
   };
   const call = (name: string, args: Record<string, unknown> = {}, id = 1) => ({
@@ -1037,5 +1096,91 @@ describe("account-wide MCP connection", () => {
       },
     });
     expect(text(result.data)).toContain("Choose a plan: http://localhost:4105/w/acme/settings/billing");
+  });
+
+  it("points a plan-limit failure of the directory edition to the public pricing page, not to billing", async () => {
+    const directory = createMcpRoute({ test: [echoTool, planTool] }, [accountTool], undefined, undefined, [], {
+      edition: "directory",
+    });
+
+    const result = await rpc(directory, call("plan_limited"), undefined, { credential: bearer });
+
+    expect(result.data).toMatchObject({
+      result: { isError: true, _meta: { pricingUrl: "https://customermates.com/en/pricing" } },
+    });
+    expect(JSON.stringify(result.data)).not.toMatch(/choosePlanUrl|settings\/billing|Upgrade|Starter|€12/u);
+    expect(text(result.data)).toBe(
+      "The workspace has reached the number of records its current plan includes; records no longer needed can be moved to Trash.\nWhat each plan includes: https://customermates.com/en/pricing",
+    );
+  });
+
+  it.each([
+    {
+      refusal: "the active automation limit",
+      error: createZodError(
+        "Your plan includes 3 active automations. Upgrade your plan (from €12 per user per month).",
+        [],
+        { error: CustomErrorCode.automationRuleLimitReached },
+      ),
+      neutral:
+        "The workspace has all the active automations its current plan includes; switching another automation off frees a place.",
+    },
+    {
+      refusal: "the scheduled automation limit",
+      error: createZodError("Your plan includes 2 scheduled automations per user. Upgrade your plan.", [], {
+        error: CustomErrorCode.routineLimitReached,
+      }),
+      neutral: "The user has all the scheduled automations the workspace's current plan includes.",
+    },
+    {
+      refusal: "the connected account allowance",
+      error: createZodError(
+        "You've reached your included connected accounts for the Pro plan. Upgrade to Business.",
+        [],
+        { entitlement: CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT },
+      ),
+      neutral:
+        "The user has connected all the accounts the workspace's current plan includes; disconnecting an account frees a place.",
+    },
+  ])("refuses $refusal in the directory edition without an upgrade offer or price", async ({ error, neutral }) => {
+    const limited: McpTool = { ...planTool, execute: () => mcpInteractorFailure(error) };
+    const directory = createMcpRoute({ test: [echoTool, limited] }, [accountTool], undefined, undefined, [], {
+      edition: "directory",
+    });
+
+    const result = await rpc(directory, call("plan_limited"), undefined, { credential: bearer });
+
+    expect(result.data).toMatchObject({
+      result: { isError: true, _meta: { pricingUrl: "https://customermates.com/en/pricing" } },
+    });
+    expect(JSON.stringify(result.data)).not.toMatch(/choosePlanUrl|settings\/billing|Upgrade|Business|€12/u);
+    expect(text(result.data)).toBe(`${neutral}\nWhat each plan includes: https://customermates.com/en/pricing`);
+  });
+
+  it("keeps the other problems of a directory plan refusal in its text", async () => {
+    const mixed: McpTool = {
+      ...planTool,
+      execute: () =>
+        mcpInteractorFailure(
+          new z.ZodError([
+            {
+              code: "custom",
+              path: [],
+              message: "Upgrade to Starter (€12 per user per month) to add more.",
+              params: { error: CustomErrorCode.planRecordLimitReached },
+            },
+            { code: "custom", path: ["name"], message: "Name is required." },
+          ]),
+        ),
+    };
+    const directory = createMcpRoute({ test: [echoTool, mixed] }, [accountTool], undefined, undefined, [], {
+      edition: "directory",
+    });
+
+    const result = await rpc(directory, call("plan_limited"), undefined, { credential: bearer });
+
+    expect(text(result.data)).toContain("Name is required.");
+    expect(text(result.data)).toContain("records its current plan includes");
+    expect(text(result.data)).not.toMatch(/Upgrade|€12/u);
   });
 });

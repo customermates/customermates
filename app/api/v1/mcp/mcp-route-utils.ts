@@ -1,10 +1,18 @@
 import { createMcpHandler } from "mcp-handler";
+import { ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import * as ErrorReporter from "@/core/observability/server";
+import { mcpToolDefinitions } from "@/features/mcp-tools/tool-definitions";
 
 import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
 import { executeMcpTool, type McpTool } from "@/features/mcp-tools/mcp-tool";
 import { buildMcpServerInstructions, getStartedPrompt } from "@/features/mcp-tools/server-instructions";
 import { mcpToolsForToolsets } from "@/features/mcp-tools/toolsets";
+import {
+  DIRECTORY_PLAN_FAILURE_CODES,
+  DIRECTORY_PRICING_URL,
+  directoryPlanMessage,
+  directoryRateLimitMessage,
+} from "@/features/mcp-tools/directory/plan-refusal";
 import { MCP_GET_STARTED_PROMPT_INFO, MCP_SERVER_INFO } from "@/features/mcp-tools/server-metadata";
 import { env } from "@/env";
 import { AppErrorCode, AuthError, ForbiddenError } from "@/core/errors/app-errors";
@@ -26,7 +34,6 @@ import {
 } from "@/features/agent-runners/agent-job-request-context";
 import type { AgentJobApiKey } from "@/features/auth/auth.service";
 import type { SerializedInteractorFailure } from "@/core/validation/validation.utils";
-import { CustomErrorCode } from "@/core/validation/validation.types";
 import {
   MCP_WORKSPACE_ARGUMENT,
   mcpToolInputSchema,
@@ -70,20 +77,11 @@ function createTextContent(text: string, isError = false) {
 
 const WORKSPACE_ARGUMENT = MCP_WORKSPACE_ARGUMENT;
 
-const PLAN_FAILURE_CODES: ReadonlySet<string> = new Set([
-  CustomErrorCode.planMemberLimitReached,
-  CustomErrorCode.planRecordLimitReached,
-  CustomErrorCode.planWebhooksNotIncluded,
-  CustomErrorCode.routinesRequirePlan,
-  CustomErrorCode.workspacePlanRequired,
-  CustomErrorCode.agentOwnKeyPlanRequired,
-  CustomErrorCode.storageQuotaExceeded,
-]);
-
 function isPlanFailure(failure: SerializedInteractorFailure): boolean {
   return failure.issues.some(
     (issue) =>
-      issue.entitlement !== undefined || (issue.customCode !== undefined && PLAN_FAILURE_CODES.has(issue.customCode)),
+      issue.entitlement !== undefined ||
+      (issue.customCode !== undefined && DIRECTORY_PLAN_FAILURE_CODES.has(issue.customCode)),
   );
 }
 
@@ -100,6 +98,27 @@ async function workspaceChoosePlanUrl(request: Request | null): Promise<string |
   } catch {
     return null;
   }
+}
+
+type PlanRefusalLink = { label: string; field: "choosePlanUrl" | "pricingUrl"; url: string };
+
+async function planRefusalLink(request: Request | null, directory: boolean): Promise<PlanRefusalLink | null> {
+  if (directory) return { label: "What each plan includes", field: "pricingUrl", url: DIRECTORY_PRICING_URL };
+  const url = await workspaceChoosePlanUrl(request);
+  return url ? { label: "Choose a plan", field: "choosePlanUrl", url } : null;
+}
+
+function neutralPlanRefusal(failure: SerializedInteractorFailure) {
+  const issues = failure.issues.map((issue) => {
+    const message = directoryPlanMessage(issue);
+    return message ? { ...issue, message } : issue;
+  });
+  const text = [...new Set(issues.map((issue) => issue.message))].join(" ");
+  return { text, failure: { ...failure, issues } };
+}
+
+function planRefusalFields(link: PlanRefusalLink | null): Record<string, string> {
+  return link ? { [link.field]: link.url } : {};
 }
 
 async function recordAgentConnected(toolName: string): Promise<void> {
@@ -132,7 +151,11 @@ async function recordAgentFirstCall(): Promise<void> {
   }
 }
 
-function registerAllTools(server: Parameters<Parameters<typeof createMcpHandler>[0]>[0], tools: McpTool[]) {
+function registerAllTools(
+  server: Parameters<Parameters<typeof createMcpHandler>[0]>[0],
+  tools: McpTool[],
+  directory: boolean,
+) {
   for (const tool of tools) {
     server.registerTool(
       tool.name,
@@ -154,13 +177,13 @@ function registerAllTools(server: Parameters<Parameters<typeof createMcpHandler>
               ? await runInCausation(agentJobRequestCausation(job), () => executeMcpTool(tool, args))
               : await executeMcpTool(tool, args));
           if (!result.ok) {
-            const choosePlanUrl = isPlanFailure(result.failure) ? await workspaceChoosePlanUrl(null) : null;
+            const plan = isPlanFailure(result.failure);
+            const link = plan ? await planRefusalLink(null, directory) : null;
+            const refusal =
+              plan && directory ? neutralPlanRefusal(result.failure) : { text: result.result, failure: result.failure };
             return {
-              ...createTextContent(
-                choosePlanUrl ? `${result.result}\nChoose a plan: ${choosePlanUrl}` : result.result,
-                true,
-              ),
-              _meta: { failure: result.failure, ...(choosePlanUrl ? { choosePlanUrl } : {}) },
+              ...createTextContent(link ? `${refusal.text}\n${link.label}: ${link.url}` : refusal.text, true),
+              _meta: { failure: refusal.failure, ...planRefusalFields(link) },
             };
           }
           await recordAgentConnected(tool.name);
@@ -178,6 +201,9 @@ function registerAllTools(server: Parameters<Parameters<typeof createMcpHandler>
       },
     );
   }
+  if (tools.length === 0) return;
+  const definitions = mcpToolDefinitions(tools);
+  server.server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: definitions }));
 }
 
 type McpServer = Parameters<Parameters<typeof createMcpHandler>[0]>[0];
@@ -338,14 +364,11 @@ function insufficientPermissions() {
   );
 }
 
-function planRequired(message: string, choosePlanUrl: string | null) {
-  return new Response(
-    JSON.stringify({ error: "plan_required", message, ...(choosePlanUrl ? { choosePlanUrl } : {}) }),
-    {
-      status: 403,
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-    },
-  );
+function planRequired(message: string, link: PlanRefusalLink | null) {
+  return new Response(JSON.stringify({ error: "plan_required", message, ...planRefusalFields(link) }), {
+    status: 403,
+    headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
+  });
 }
 
 type McpRpcCall = { method?: unknown; id?: unknown; params?: unknown };
@@ -432,31 +455,44 @@ function rateLimitUpgrade(error: ApiRateLimitExceededError) {
   return { plan: error.upgrade.plan.toLowerCase(), price: error.upgrade.price, url: error.upgrade.url };
 }
 
-function rateLimitedToolResult(error: ApiRateLimitExceededError, id: string | number, choosePlanUrl: string | null) {
+function rateLimitOffer(error: ApiRateLimitExceededError, link: PlanRefusalLink | null, directory: boolean) {
+  return {
+    message: directory ? directoryRateLimitMessage(error.window, error.limit, error.retryAfterSeconds) : error.message,
+    fields: { ...(directory ? {} : { upgrade: rateLimitUpgrade(error) }), ...planRefusalFields(link) },
+  };
+}
+
+function rateLimitedToolResult(
+  error: ApiRateLimitExceededError,
+  id: string | number,
+  link: PlanRefusalLink | null,
+  directory: boolean,
+) {
+  const offer = rateLimitOffer(error, link, directory);
   const structuredContent = {
     error: "rate_limited",
     plan: "free",
     window: error.window,
     limit: error.limit,
     retryAfterSeconds: error.retryAfterSeconds,
-    upgrade: rateLimitUpgrade(error),
-    ...(choosePlanUrl ? { choosePlanUrl } : {}),
+    ...offer.fields,
   };
   return new Response(
-    JSON.stringify({ jsonrpc: "2.0", id, result: { ...createTextContent(error.message, true), structuredContent } }),
+    JSON.stringify({ jsonrpc: "2.0", id, result: { ...createTextContent(offer.message, true), structuredContent } }),
     { status: 200, headers: RATE_LIMIT_HEADERS(error) },
   );
 }
 
-function rateLimited(error: ApiRateLimitExceededError, toolCall: McpToolCallInfo, choosePlanUrl: string | null) {
-  if (toolCall.singleToolCallId !== null) return rateLimitedToolResult(error, toolCall.singleToolCallId, choosePlanUrl);
-  const body = {
-    error: "rate_limited",
-    message: error.message,
-    plan: "free",
-    upgrade: rateLimitUpgrade(error),
-    ...(choosePlanUrl ? { choosePlanUrl } : {}),
-  };
+function rateLimited(
+  error: ApiRateLimitExceededError,
+  toolCall: McpToolCallInfo,
+  link: PlanRefusalLink | null,
+  directory: boolean,
+) {
+  if (toolCall.singleToolCallId !== null)
+    return rateLimitedToolResult(error, toolCall.singleToolCallId, link, directory);
+  const offer = rateLimitOffer(error, link, directory);
+  const body = { error: "rate_limited", message: offer.message, plan: "free", ...offer.fields };
   return new Response(JSON.stringify(body), { status: 429, headers: RATE_LIMIT_HEADERS(error) });
 }
 
@@ -499,6 +535,7 @@ async function mcpAccessRefusal(
   resourceMetadataUrl: string,
   toolCall: McpToolCallInfo,
   request: Request,
+  directory: boolean,
 ): Promise<Response | null> {
   const { getAuthorizeMcpConnectionInteractor } = await import("@/core/di");
   try {
@@ -507,9 +544,9 @@ async function mcpAccessRefusal(
   } catch (error) {
     if (error instanceof AuthError) return unauthorizedChallenge(resourceMetadataUrl);
     if (error instanceof WorkspacePlanRequiredError)
-      return planRequired(error.message, await workspaceChoosePlanUrl(request));
+      return planRequired(error.message, await planRefusalLink(request, directory));
     if (error instanceof ApiRateLimitExceededError)
-      return rateLimited(error, toolCall, await workspaceChoosePlanUrl(request));
+      return rateLimited(error, toolCall, await planRefusalLink(request, directory), directory);
     if (error instanceof ForbiddenError && error.code === AppErrorCode.permissionDenied)
       return insufficientPermissions();
     if (error instanceof EmailVerificationRequiredError) return emailNotVerified(error.message);
@@ -576,6 +613,7 @@ export function createMcpRoute(
   operatorTools: McpTool[] = [],
   options: McpRouteOptions = {},
 ) {
+  const directory = options.edition === "directory";
   const knownKeys = Object.keys(toolGroups);
   const offeredToolNames = new Set([...Object.values(toolGroups).flat(), ...alwaysOn].map((tool) => tool.name));
   const offeredToolsetKeys = knownKeys.filter((key) => toolGroups[key].length > 0);
@@ -608,7 +646,7 @@ export function createMcpRoute(
     const { tools, instructions } = toolsetFor(toolsetKey, operator);
     return createMcpHandler(
       (server) => {
-        registerAllTools(server, tools);
+        registerAllTools(server, tools, directory);
         registerPrompts(server, tools, offeredToolNames);
         registerFeatures?.(server, tools);
       },
@@ -720,7 +758,7 @@ export function createMcpRoute(
     const run = async () => {
       if (!toolCall.toolCall) await exemptCurrentRequestFromIntegrationLimit();
       if (scope.checkAccess) {
-        const refused = await mcpAccessRefusal(resourceMetadataUrl, toolCall, request);
+        const refused = await mcpAccessRefusal(resourceMetadataUrl, toolCall, request, directory);
         if (refused) return refused;
         await recordAgentFirstCall();
       }

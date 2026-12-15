@@ -285,10 +285,10 @@ export const cancelRecordOperationV2Tool = {
   name: "cancel_crm_operation",
   title: "Cancel a pending operation",
   description:
-    "Cancels a permitted operation before publication and retains the last complete CRM state. Completed operations cannot be cancelled, and cancelling does not roll back published changes. Returns cancelled: true or false. Access is checked by the backend.",
+    "Cancels a permitted operation before publication and retains the last complete CRM state. Cancelling is IRREVERSIBLE: the operation's staged changes are discarded and a cancelled operation cannot be resumed. Completed operations cannot be cancelled, and cancelling does not roll back published changes. Returns cancelled: true or false. Access is checked by the backend.",
   inputSchema: RecordOperationInputSchema,
   outputSchema: z.object({ cancelled: z.boolean() }),
-  annotations: write,
+  annotations: destructive,
   execute: (input: z.infer<typeof RecordOperationInputSchema>) =>
     runInteractor(getCancelRecordOperationInteractor().invoke(input), toonResult),
 };

@@ -91,6 +91,30 @@ describe("MCP directory edition", () => {
     expect(offences).toEqual([]);
   });
 
+  it("carries no upgrade prompt or billing link anywhere on the edition's card or instructions", async () => {
+    const tools = await directoryTools();
+    const card = JSON.stringify(buildMcpServerCard(tools, { description: MCP_DIRECTORY_LISTING_DESCRIPTION }));
+    const instructions = buildMcpServerInstructions(
+      tools.map((tool) => tool.name),
+      { edition: "directory", plans: true },
+    );
+    const PROMOTION = /trialDaysLeft|keepsItRunning|lostOnFree|choosePlanUrl|settings\/billing/u;
+
+    expect(card).not.toMatch(PROMOTION);
+    expect(instructions).not.toMatch(PROMOTION);
+    expect(JSON.stringify(buildMcpServerCard(ALL_MCP_TOOLS))).toMatch(/keepsItRunning/u);
+  });
+
+  it("marks irreversible sends, cancellation and overwrites as destructive in both editions", async () => {
+    const destructive = ["send_email", "request_support", "cancel_crm_operation", "manage_record_files", "manage_forms"];
+    for (const tools of [await directoryTools(), ALL_MCP_TOOLS]) {
+      const byName = new Map(tools.map((tool) => [tool.name, tool]));
+      for (const name of destructive) expect(byName.get(name)?.annotations, name).toMatchObject({ destructiveHint: true });
+      for (const name of ["update_my_profile", "update_messaging_thread", "manage_conversation_records"])
+        expect(byName.get(name)?.annotations, name).toMatchObject({ destructiveHint: false });
+    }
+  });
+
   it("tells the edition's client about every held action and promises no gate it lacks", async () => {
     const names = (await directoryTools()).map((tool) => tool.name);
     const instructions = buildMcpServerInstructions(names, { edition: "directory" });

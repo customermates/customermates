@@ -389,7 +389,41 @@ test("No thanks keeps only the preference and the registration writes no attribu
   }
 });
 
-test("a landing with two click identifiers opens no card, sets no cookie and writes nothing", async ({
+test("a Google landing with gclid and gbraid opens the card and Allow keeps only the gclid", async ({ browser, database }) => {
+  test.setTimeout(180_000);
+  const gclid = `Cj0KCQiA_${randomUUID().replaceAll("-", "")}_BwE`;
+  const visitor = await openVisitor(browser);
+  const errors = collectPageErrors(visitor.page);
+  try {
+    await land(
+      visitor,
+      `?gad_source=1&gad_campaignid=23456789012&gbraid=0AAAAAo-${randomUUID().slice(0, 12)}&gclid=${gclid}`,
+    );
+    const card = visitor.page.getByTestId("ad-attribution-consent-card");
+    await expect(card).toBeVisible();
+    await expect(card).toContainText("Google");
+    expect(await attributionCookie(visitor.context)).toBeNull();
+    await expect
+      .poll(() => {
+        const params = new URL(visitor.page.url()).searchParams;
+        return { gclid: params.get("gclid"), gbraid: params.has("gbraid") };
+      })
+      .toEqual({ gclid, gbraid: false });
+
+    await clickHydrated(card.getByRole("button", { name: consent.allowAttribution, exact: true }));
+    await expect(card).not.toBeVisible();
+    const cookie = await attributionCookie(visitor.context);
+    expect(cookie).not.toBeNull();
+    expect(verifiedCookiePayload(cookie as Cookie).clicks).toEqual([
+      expect.objectContaining({ provider: "google_ads", kind: "gclid", value: gclid }),
+    ]);
+    expect(errors).toEqual([]);
+  } finally {
+    await closeVisitor(database, visitor, null);
+  }
+});
+
+test("a landing with click identifiers of two platforms opens no card, sets no cookie and writes nothing", async ({
   browser,
   database,
 }) => {
@@ -400,7 +434,7 @@ test("a landing with two click identifiers opens no card, sets no cookie and wri
     const consentReads = visitor.page.waitForResponse(
       (response) => response.request().method() === "POST" && response.url().includes(LANDING),
     );
-    await land(visitor, `?gclid=Cj0KTWO_${randomUUID().slice(0, 8)}&gbraid=0AAAA${randomUUID().slice(0, 8)}`);
+    await land(visitor, `?gclid=Cj0KTWO_${randomUUID().slice(0, 8)}&oppref=opaque-${randomUUID().slice(0, 8)}`);
     await consentReads;
     await visitor.page.waitForTimeout(1_000);
     await expect(visitor.page.getByTestId("ad-attribution-consent-card")).toHaveCount(0);
