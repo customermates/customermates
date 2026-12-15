@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   assignTargets,
-  CLEARING_FALLOFF,
-  clearingWeight,
+  TEXT_DIM_FALLOFF,
+  textColumnWeight,
   createParticles,
   INTRO_DURATION_MS,
   INTRO_MAX_DELAY_MS,
@@ -113,23 +113,23 @@ describe("homepage hero particle model", () => {
   });
 
   it("keeps every dot and only dims the ones behind the text column, fading back to full over the falloff", () => {
-    const clearing = { bottom: 420, left: 200, right: 800, top: 180 };
-    expect(clearingWeight(clearing, 500, 300)).toBe(0);
-    expect(clearingWeight(clearing, 200 - CLEARING_FALLOFF / 2, 300)).toBeCloseTo(0.5);
-    expect(clearingWeight(clearing, 200 - CLEARING_FALLOFF, 300)).toBe(1);
-    expect(clearingWeight(clearing, 950, 300)).toBe(1);
+    const column = { bottom: 420, left: 200, right: 800, top: 180 };
+    expect(textColumnWeight(column, 500, 300)).toBe(0);
+    expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF / 2, 300)).toBeCloseTo(0.5);
+    expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF, 300)).toBe(1);
+    expect(textColumnWeight(column, 950, 300)).toBe(1);
     // the distance is the larger overshoot on either axis, so a corner ramps like an edge
-    expect(clearingWeight(clearing, 200 - CLEARING_FALLOFF, 180 - 10)).toBe(1);
-    expect(clearingWeight(null, 500, 300)).toBe(1);
+    expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF, 180 - 10)).toBe(1);
+    expect(textColumnWeight(null, 500, 300)).toBe(1);
 
-    expect(textDimFactor(textDimLevel(clearing, 500, 300))).toBeCloseTo(TEXT_DIM);
-    expect(textDimFactor(textDimLevel(clearing, 50, 300))).toBe(1);
-    expect(textDimLevel(clearing, 200 - CLEARING_FALLOFF / 2, 300)).toBe(TEXT_DIM_LEVELS / 2);
+    expect(textDimFactor(textDimLevel(column, 500, 300))).toBeCloseTo(TEXT_DIM);
+    expect(textDimFactor(textDimLevel(column, 50, 300))).toBe(1);
+    expect(textDimLevel(column, 200 - TEXT_DIM_FALLOFF / 2, 300)).toBe(TEXT_DIM_LEVELS / 2);
 
     // the sea fills the whole hero, the centre included
     const sea = seaTargets(1000, 600, 2000, Math.random);
     expect(sea).toHaveLength(2000);
-    expect(sea.filter((target) => clearingWeight(clearing, target.x, target.y) === 0).length).toBeGreaterThan(300);
+    expect(sea.filter((target) => textColumnWeight(column, target.x, target.y) === 0).length).toBeGreaterThan(300);
   });
 
   it("scales the sea with the area and caps it", () => {

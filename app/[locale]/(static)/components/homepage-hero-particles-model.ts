@@ -24,7 +24,7 @@ export type Particle = {
 };
 
 // the text column (badge, claim, lede, actions, assurances) in canvas coordinates, already padded
-export type ParticleClearing = {
+export type TextColumn = {
   bottom: number;
   left: number;
   right: number;
@@ -63,8 +63,8 @@ export const SEA_DRIFT_MAX = 28;
 export const SEA_SPEED = 3.2;
 // The field keeps its full shape through the centre; only the dots behind the text column are dimmed so the text reads
 // easily (owner review 2026-12-15): TEXT_DIM of their alpha inside the padded column, rising to full over
-// CLEARING_FALLOFF outside it. Dims are quantised into TEXT_DIM_LEVELS + 1 steps so the canvas draws in few batches.
-export const CLEARING_FALLOFF = 72;
+// TEXT_DIM_FALLOFF outside it. Dims are quantised into TEXT_DIM_LEVELS + 1 steps so the canvas draws in few batches.
+export const TEXT_DIM_FALLOFF = 72;
 export const TEXT_DIM = 0.45;
 export const TEXT_DIM_LEVELS = 4;
 export const INTRO_DURATION_MS = 1600;
@@ -166,17 +166,17 @@ export function settleParticles(particles: Particle[]): void {
   }
 }
 
-// 0 inside the padded text column, rising linearly to 1 at CLEARING_FALLOFF outside it (larger overshoot of x or y)
-export function clearingWeight(clearing: ParticleClearing | null, x: number, y: number): number {
-  if (!clearing || clearing.right <= clearing.left || clearing.bottom <= clearing.top) return 1;
-  const dx = Math.max(clearing.left - x, 0, x - clearing.right);
-  const dy = Math.max(clearing.top - y, 0, y - clearing.bottom);
-  return Math.min(1, Math.max(dx, dy) / CLEARING_FALLOFF);
+// 0 inside the padded text column, rising linearly to 1 at TEXT_DIM_FALLOFF outside it (larger overshoot of x or y)
+export function textColumnWeight(column: TextColumn | null, x: number, y: number): number {
+  if (!column || column.right <= column.left || column.bottom <= column.top) return 1;
+  const dx = Math.max(column.left - x, 0, x - column.right);
+  const dy = Math.max(column.top - y, 0, y - column.bottom);
+  return Math.min(1, Math.max(dx, dy) / TEXT_DIM_FALLOFF);
 }
 
 // the alpha step of a dot resting at x, y: 0 is TEXT_DIM (behind the text), TEXT_DIM_LEVELS is full
-export function textDimLevel(clearing: ParticleClearing | null, x: number, y: number): number {
-  return Math.round(clearingWeight(clearing, x, y) * TEXT_DIM_LEVELS);
+export function textDimLevel(column: TextColumn | null, x: number, y: number): number {
+  return Math.round(textColumnWeight(column, x, y) * TEXT_DIM_LEVELS);
 }
 
 export function textDimFactor(level: number): number {

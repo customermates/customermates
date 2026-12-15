@@ -1,4 +1,4 @@
-import type { Particle, ParticleClearing } from "./homepage-hero-particles-model";
+import type { Particle, TextColumn } from "./homepage-hero-particles-model";
 
 import {
   assignTargets,
@@ -40,8 +40,8 @@ const MARK_HEIGHT_SCALE = 1.36;
 const MARK_CENTER_Y = 0.56;
 const MARK_MIN_HEIGHT = 480;
 // padding around the text column whose dots are dimmed, in CSS pixels (owner review 2026-12-15)
-const CLEARING_PADDING_X = 24;
-const CLEARING_PADDING_Y = 16;
+const TEXT_COLUMN_PADDING_X = 24;
+const TEXT_COLUMN_PADDING_Y = 16;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 
 type Palette = {
@@ -92,7 +92,7 @@ function logoPoints(size: number, step: number, random: () => number) {
   return sampleAlphaPoints(context.getImageData(0, 0, size, size).data, size, step, random);
 }
 
-function readClearing(area: HTMLElement, canvasRect: DOMRect): ParticleClearing | null {
+function readTextColumn(area: HTMLElement, canvasRect: DOMRect): TextColumn | null {
   const rects = [
     area.querySelector(".homepage-hero-badge"),
     area.querySelector("h1"),
@@ -111,10 +111,10 @@ function readClearing(area: HTMLElement, canvasRect: DOMRect): ParticleClearing 
   const bottom = Math.max(...rects.map((rect) => rect.bottom));
 
   return {
-    bottom: bottom + CLEARING_PADDING_Y - canvasRect.top,
-    left: left - CLEARING_PADDING_X - canvasRect.left,
-    right: right + CLEARING_PADDING_X - canvasRect.left,
-    top: top - CLEARING_PADDING_Y - canvasRect.top,
+    bottom: bottom + TEXT_COLUMN_PADDING_Y - canvasRect.top,
+    left: left - TEXT_COLUMN_PADDING_X - canvasRect.left,
+    right: right + TEXT_COLUMN_PADDING_X - canvasRect.left,
+    top: top - TEXT_COLUMN_PADDING_Y - canvasRect.top,
   };
 }
 
@@ -154,7 +154,7 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const clearing = readClearing(area, rect);
+    const textColumn = readTextColumn(area, rect);
     const size = Math.round(Math.min(width * MARK_WIDTH_SCALE, height * MARK_HEIGHT_SCALE));
     const dx = width / 2 - size * LOGO_CENTER.x;
     const dy = height * MARK_CENTER_Y - size * LOGO_CENTER.y;
@@ -167,7 +167,7 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
     assignTargets(mark, markTargets);
     assignTargets(sea, waterTargets);
     particles = [...sea, ...mark];
-    for (const particle of particles) particle.dim = textDimLevel(clearing, particle.tx, particle.ty);
+    for (const particle of particles) particle.dim = textDimLevel(textColumn, particle.tx, particle.ty);
     batches = batchParticles(particles);
 
     if (introDone || reducedMotion.matches) settleParticles(particles);

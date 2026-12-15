@@ -1954,13 +1954,22 @@ path:focus {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  /* the engine dims the dots behind the text, so the field itself stays clearly visible at the sides
-     (owner review 2026-12-15; was 0.7 and 0.45 since 2026-11-23); applies to every page hero */
-  opacity: 0.9;
+  /* quieter field so the claim and lede read easily (owner review 2026-11-23); applies to every page hero */
+  opacity: 0.7;
   transition: opacity 600ms var(--mk-ease);
 }
 
 .dark .homepage-hero-field {
+  opacity: 0.45;
+}
+
+/* the homepage field is stronger so its sides read clearly and the tiles leave a visible wake; the engine dims the
+   dots behind the text instead (owner review 2026-12-15) */
+[data-homepage-section="hero"] .homepage-hero-field {
+  opacity: 0.9;
+}
+
+.dark [data-homepage-section="hero"] .homepage-hero-field {
   opacity: 0.65;
 }
 
@@ -1969,8 +1978,8 @@ path:focus {
   opacity: 0.3;
 }
 
-/* a calm area in the page colour behind the headline and lede; the engine keeps the text column itself free of
-   particles, so the halo stays soft and does not wash out the C beside the column */
+/* a calm area in the page colour behind the headline and lede; the engine also dims the dots behind the text column,
+   so the halo stays soft and does not wash out the C beside the column */
 .homepage-hero-field::after {
   content: "";
   position: absolute;
@@ -2292,7 +2301,8 @@ path:focus {
   scale: 1.08;
 }
 
-/* the label sits under the tile and runs toward the page edge, never over the claim */
+/* the label sits under the tile and runs into the free space beside it (data-label-toward): outer tiles toward the
+   claim, inner tiles toward the page edge, so it neither leaves the page nor covers the claim */
 .homepage-drift-tile::after {
   content: attr(data-label);
   position: absolute;
@@ -2314,7 +2324,7 @@ path:focus {
     translate 240ms var(--mk-ease);
 }
 
-.homepage-drift-tile[data-side="right"]::after {
+.homepage-drift-tile[data-label-toward="right"]::after {
   right: auto;
   left: 0;
 }

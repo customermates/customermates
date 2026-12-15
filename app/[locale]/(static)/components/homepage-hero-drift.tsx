@@ -15,10 +15,13 @@ type Drift = {
   seconds: number;
   delay: number;
   size: number;
+  labelToward: "left" | "right";
 };
 
-// Each floating app tile is a link to the page about that connection (owner review 2026-12-15): hovering or focusing
-// one pauses its drift, lifts it and shows its label. The tiles only show from 80rem, beside the centred claim.
+// Each floating app tile is a link to the page about that connection (owner review 2026-12-15): hovering one holds it
+// where it is, keyboard focus parks it at its resting place, and both lift it and show its label. The label runs into
+// the free space beside the tile (`labelToward`), so it neither leaves the page nor covers the claim. The tiles only
+// show from 80rem, beside the centred claim.
 export function HomepageHeroDrift() {
   const t = useTranslations();
   const drifts: readonly Drift[] = [
@@ -28,6 +31,7 @@ export function HomepageHeroDrift() {
       href: "/docs/connect-custom-connector#chatgpt",
       id: "chatgpt",
       label: t("NavigationBar.public.providerChatGPT"),
+      labelToward: "left",
       path: [14, 8, 6, 90],
       seconds: 30,
       size: 56,
@@ -38,6 +42,7 @@ export function HomepageHeroDrift() {
       href: "/features/claude-crm",
       id: "claude",
       label: t("NavigationBar.public.claudeCrm"),
+      labelToward: "right",
       path: [2, 60, 11, 118],
       seconds: 32,
       size: 58,
@@ -48,6 +53,7 @@ export function HomepageHeroDrift() {
       href: "/features/linkedin-integration",
       id: "linkedin",
       label: t("NavigationBar.public.linkedinCrm"),
+      labelToward: "right",
       path: [86, 10, 83, 92],
       seconds: 28,
       size: 54,
@@ -58,6 +64,7 @@ export function HomepageHeroDrift() {
       href: "/features/whatsapp-integration",
       id: "whatsapp",
       label: t("NavigationBar.public.whatsappCrm"),
+      labelToward: "left",
       path: [95, 38, 90, 108],
       seconds: 32,
       size: 56,
@@ -66,7 +73,7 @@ export function HomepageHeroDrift() {
 
   return (
     <div className="homepage-hero-drift" data-homepage-hero-drift="">
-      {drifts.map(({ children, delay, href, id, label, path, seconds, size }) => (
+      {drifts.map(({ children, delay, href, id, label, labelToward, path, seconds, size }) => (
         <AppLink
           key={id}
           appearance="unstyled"
@@ -75,7 +82,7 @@ export function HomepageHeroDrift() {
           data-drift={id}
           data-homepage-drift-tile=""
           data-label={label}
-          data-side={path[0] < 50 ? "left" : "right"}
+          data-label-toward={labelToward}
           href={href}
           style={
             {
