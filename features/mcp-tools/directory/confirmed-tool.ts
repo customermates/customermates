@@ -29,7 +29,7 @@ export const ConfirmationTokenSchema = z
 export type ConfirmationHold<I> = {
   holds: (input: I) => boolean | Promise<boolean>;
   preview: (input: I) => Promise<Record<string, unknown>> | Record<string, unknown>;
-  resultFields?: (input: I) => Record<string, unknown>;
+  resultFields?: (input: I) => Promise<Record<string, unknown>> | Record<string, unknown>;
 };
 
 type Input = Record<string, unknown>;
@@ -78,7 +78,7 @@ export function withConfirmation<I extends Input>(
         const preview = await hold.preview(args as I);
         const issued = issueConfirmationToken(env.BETTER_AUTH_SECRET, subject);
         return toonResult({
-          ...(hold.resultFields?.(args as I) ?? {}),
+          ...((await hold.resultFields?.(args as I)) ?? {}),
           confirmationRequired: true,
           changed: false,
           preview,

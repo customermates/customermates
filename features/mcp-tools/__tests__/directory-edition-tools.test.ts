@@ -45,6 +45,7 @@ vi.mock("@/core/di", () => ({
   getGetWebhookByIdInteractor: () => ({ invoke: spies.getWebhook }),
   getDeleteWebhookInteractor: () => ({ invoke: spies.deleteWebhook }),
   getManageDataViewsInteractor: () => ({ invoke: spies.manageDataViews }),
+  getWorkspaceSlugResolver: () => ({ requireSlugOf: () => Promise.resolve("acme") }),
   getGetMyConnectedAccountsInteractor: () => ({ invoke: spies.myAccounts }),
   getDeleteConnectedAccountInteractor: () => ({ invoke: spies.deleteAccount }),
   getUpsertRoutineInteractor: () => ({ invoke: spies.upsertRoutine }),
@@ -378,6 +379,28 @@ describe("directory edition manage_data_views", () => {
     await run(directoryManageDataViewsTool, { ...publish, confirmationToken: token });
 
     expect(spies.manageDataViews).toHaveBeenCalledOnce();
+  });
+
+  it("gives the held preview the same absolute view link a confirmed result carries", async () => {
+    const { absoluteDataViewLink } = await import("../data-view.mcp-tools");
+
+    const preview = await run(directoryManageDataViewsTool, publish);
+
+    const link = preview.structuredContent?.link as string;
+    expect(link).toBe(await absoluteDataViewLink(`/dashboard?view=${publish.viewKey}`));
+    expect(new URL(link).pathname).toMatch(/^\/(?:[a-z]{2}\/)?w\/acme\/dashboard$/u);
+    expect(URL.canParse(link)).toBe(true);
+    expect(new URL(link).searchParams.get("view")).toBe(publish.viewKey);
+  });
+
+  it("does not hold a publish without viewKey and refuses it before anything is published", async () => {
+    const withoutViewKey = { action: "publish", surfaceKey: "dashboard", public: true };
+
+    const result = await run(directoryManageDataViewsTool, withoutViewKey);
+
+    expect(result.structuredContent?.confirmationRequired).toBeUndefined();
+    expect(result.failure).toBeDefined();
+    expect(spies.manageDataViews).not.toHaveBeenCalled();
   });
 
   it("revokes a public link at once", async () => {

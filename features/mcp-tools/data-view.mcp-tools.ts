@@ -30,10 +30,13 @@ function isExternalMcpRequest(transport: unknown): boolean {
   return typeof transport === "object" && transport !== null && "requestId" in transport;
 }
 
+export async function absoluteDataViewLink(link: string): Promise<string> {
+  return new URL(withWorkspaceHref(link, await mcpWorkspaceSlug()), env.BASE_URL).toString();
+}
+
 async function withAbsoluteLink<T extends { link?: string | null }>(result: T): Promise<T> {
   if (!result.link) return result;
-  const link = withWorkspaceHref(result.link, await mcpWorkspaceSlug());
-  return { ...result, link: new URL(link, env.BASE_URL).toString() };
+  return { ...result, link: await absoluteDataViewLink(result.link) };
 }
 
 function withoutRenderedMessage(issue: $ZodIssue): $ZodRawIssue {
