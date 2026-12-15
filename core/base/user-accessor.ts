@@ -1,4 +1,4 @@
-import type { TenantUser } from "@/features/user/user.schema";
+import type { TenantUser } from "@/core/types/tenant-user";
 
 import { isTenantGuardBypassed, getTenantUser } from "../decorators/tenant-context";
 
