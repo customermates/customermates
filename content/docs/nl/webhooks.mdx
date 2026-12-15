@@ -350,7 +350,7 @@ Met een **Ondertekeningsgeheim** moet elk verzoek deze waarde in de **Handtekeni
 x-signature: t=1765706400,v1=<hex>
 ```
 
-`t` is het moment van ondertekenen in Unix-seconden. `<hex>` is `HMAC-SHA256(secret, t + "." + rawRequestBody)` in hex met kleine letters: de tijdstempel, een punt en de ruwe body precies zoals die wordt verstuurd. Customermates vergelijkt hem in constante tijd. Een verzoek waarvan de tijdstempel meer dan 5 minuten voor of na de klok van de server ligt, wordt geweigerd met `401` en de fout `signature_timestamp_out_of_range`, zodat een onderschept verzoek later niet opnieuw kan worden verstuurd; houd de klok van de afzender gesynchroniseerd. Een onjuiste of ontbrekende handtekening wordt geweigerd met `401` en de fout `signature`. Meerdere `v1=`-items worden geaccepteerd, bijvoorbeeld terwijl je het geheim wisselt, en andere sleutels worden genegeerd.
+`t` is het moment van ondertekenen in Unix-seconden. `<hex>` is `HMAC-SHA256(secret, t + "." + rawRequestBody)` in hex met kleine letters: de tijdstempel, een punt en de ruwe body precies zoals die wordt verstuurd. Customermates vergelijkt hem in constante tijd. Een verzoek waarvan de tijdstempel meer dan 5 minuten voor of na de klok van de server ligt, wordt geweigerd met `401` en de fout `signature_timestamp_out_of_range`; houd de klok van de afzender gesynchroniseerd. Een onjuiste of ontbrekende handtekening wordt geweigerd met `401` en de fout `signature`. Meerdere `v1=`-items worden geaccepteerd, bijvoorbeeld terwijl je het geheim wisselt, en andere sleutels worden genegeerd.
 
 Node.js-voorbeeld voor de afzender:
 
@@ -371,7 +371,7 @@ await fetch(hookUrl, {
 });
 ```
 
-**Verouderd tot 31 maart 2027:** het oudere formaat zonder tijdstempel, de hexadecimale HMAC-SHA256 van alleen de ruwe body, met of zonder voorvoegsel `sha256=` (`x-signature: sha256=<hex>`), wordt tot 31 maart 2027 (UTC) nog geaccepteerd. Een onderschept verzoek dat zo is ondertekend, kan opnieuw worden verstuurd, dus zet je afzenders om naar het formaat hierboven. Vanaf 1 april 2027 wordt het geweigerd met `401` en de fout `signature_timestamp_required`.
+**Verouderd tot 31 maart 2027:** het oudere formaat zonder tijdstempel, de hexadecimale HMAC-SHA256 van alleen de ruwe body, met of zonder voorvoegsel `sha256=` (`x-signature: sha256=<hex>`), wordt tot 31 maart 2027 (UTC) nog geaccepteerd. Zet je afzenders om naar het formaat hierboven. Vanaf 1 april 2027 wordt het geweigerd met `401` en de fout `signature_timestamp_required`.
 
 ## Werken webhooks in het Free-abonnement? [#webhooks-on-the-free-plan]
 

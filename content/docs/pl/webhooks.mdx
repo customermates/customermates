@@ -350,7 +350,7 @@ Przy ustawionym **Sekrecie podpisu** każde żądanie musi nieść tę wartość
 x-signature: t=1765706400,v1=<hex>
 ```
 
-`t` to moment podpisania w sekundach Unix. `<hex>` to `HMAC-SHA256(secret, t + "." + rawRequestBody)` szesnastkowo małymi literami: znacznik czasu, kropka i surowa treść dokładnie w takiej postaci, w jakiej jest wysyłana. Customermates porównuje go w stałym czasie. Żądanie, którego znacznik czasu różni się od zegara serwera o więcej niż 5 minut w przód lub w tył, jest odrzucane z kodem `401` i błędem `signature_timestamp_out_of_range`, więc przechwyconego żądania nie da się później wysłać ponownie; utrzymuj zegar nadawcy zsynchronizowany. Błędny lub brakujący podpis jest odrzucany z kodem `401` i błędem `signature`. Akceptowanych jest kilka wpisów `v1=`, na przykład podczas zmiany sekretu, a pozostałe klucze są ignorowane.
+`t` to moment podpisania w sekundach Unix. `<hex>` to `HMAC-SHA256(secret, t + "." + rawRequestBody)` szesnastkowo małymi literami: znacznik czasu, kropka i surowa treść dokładnie w takiej postaci, w jakiej jest wysyłana. Customermates porównuje go w stałym czasie. Żądanie, którego znacznik czasu różni się od zegara serwera o więcej niż 5 minut w przód lub w tył, jest odrzucane z kodem `401` i błędem `signature_timestamp_out_of_range`; utrzymuj zegar nadawcy zsynchronizowany. Błędny lub brakujący podpis jest odrzucany z kodem `401` i błędem `signature`. Akceptowanych jest kilka wpisów `v1=`, na przykład podczas zmiany sekretu, a pozostałe klucze są ignorowane.
 
 Przykład w Node.js dla nadawcy:
 
@@ -371,7 +371,7 @@ await fetch(hookUrl, {
 });
 ```
 
-**Wycofywany do 31 marca 2027:** starszy format bez znacznika czasu, szesnastkowy HMAC-SHA256 samej surowej treści, z prefiksem `sha256=` lub bez (`x-signature: sha256=<hex>`), jest jeszcze akceptowany do 31 marca 2027 (UTC). Przechwycone żądanie podpisane w ten sposób można wysłać ponownie, dlatego przestaw nadawców na powyższy format. Od 1 kwietnia 2027 jest odrzucany z kodem `401` i błędem `signature_timestamp_required`.
+**Wycofywany do 31 marca 2027:** starszy format bez znacznika czasu, szesnastkowy HMAC-SHA256 samej surowej treści, z prefiksem `sha256=` lub bez (`x-signature: sha256=<hex>`), jest jeszcze akceptowany do 31 marca 2027 (UTC). Przestaw nadawców na powyższy format. Od 1 kwietnia 2027 jest odrzucany z kodem `401` i błędem `signature_timestamp_required`.
 
 ## Czy webhooki działają w planie Free? [#webhooks-on-the-free-plan]
 

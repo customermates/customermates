@@ -350,7 +350,7 @@ Avec un **Secret de signature**, chaque requête doit porter cette valeur dans l
 x-signature: t=1765706400,v1=<hex>
 ```
 
-`t` est l’heure de la signature en secondes Unix. `<hex>` est `HMAC-SHA256(secret, t + "." + rawRequestBody)` en hexadécimal minuscule : l’horodatage, un point et le corps brut exactement tel qu’il est envoyé. Customermates le compare en temps constant. Une requête dont l’horodatage s’écarte de plus de 5 minutes, avant ou après, de l’horloge du serveur est refusée avec `401` et l’erreur `signature_timestamp_out_of_range`, si bien qu’une requête interceptée ne peut pas être renvoyée plus tard ; gardez l’horloge de l’expéditeur synchronisée. Une signature fausse ou absente est refusée avec `401` et l’erreur `signature`. Plusieurs entrées `v1=` sont acceptées, par exemple pendant que vous changez le secret, et les autres clés sont ignorées.
+`t` est l’heure de la signature en secondes Unix. `<hex>` est `HMAC-SHA256(secret, t + "." + rawRequestBody)` en hexadécimal minuscule : l’horodatage, un point et le corps brut exactement tel qu’il est envoyé. Customermates le compare en temps constant. Une requête dont l’horodatage s’écarte de plus de 5 minutes, avant ou après, de l’horloge du serveur est refusée avec `401` et l’erreur `signature_timestamp_out_of_range` ; gardez l’horloge de l’expéditeur synchronisée. Une signature fausse ou absente est refusée avec `401` et l’erreur `signature`. Plusieurs entrées `v1=` sont acceptées, par exemple pendant que vous changez le secret, et les autres clés sont ignorées.
 
 Exemple Node.js pour l’expéditeur :
 
@@ -371,7 +371,7 @@ await fetch(hookUrl, {
 });
 ```
 
-**Obsolète jusqu’au 31 mars 2027 :** l’ancien format sans horodatage, le HMAC-SHA256 hexadécimal du seul corps brut, avec ou sans préfixe `sha256=` (`x-signature: sha256=<hex>`), est encore accepté jusqu’au 31 mars 2027 (UTC). Une requête interceptée signée ainsi peut être renvoyée, passez donc vos expéditeurs au format ci-dessus. À partir du 1er avril 2027, il est refusé avec `401` et l’erreur `signature_timestamp_required`.
+**Obsolète jusqu’au 31 mars 2027 :** l’ancien format sans horodatage, le HMAC-SHA256 hexadécimal du seul corps brut, avec ou sans préfixe `sha256=` (`x-signature: sha256=<hex>`), est encore accepté jusqu’au 31 mars 2027 (UTC). Passez vos expéditeurs au format ci-dessus. À partir du 1er avril 2027, il est refusé avec `401` et l’erreur `signature_timestamp_required`.
 
 ## Les webhooks fonctionnent-ils sur la formule Free ? [#webhooks-on-the-free-plan]
 

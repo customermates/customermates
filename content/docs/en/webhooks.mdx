@@ -350,7 +350,7 @@ With a **Signing secret**, every request must carry this value in the **Signatur
 x-signature: t=1765706400,v1=<hex>
 ```
 
-`t` is the time of signing in Unix seconds. `<hex>` is `HMAC-SHA256(secret, t + "." + rawRequestBody)` in lowercase hex: the timestamp, a dot and the raw body exactly as it is sent. Customermates compares it in constant time. A request whose timestamp is more than 5 minutes before or after the server's clock is refused with `401` and the error `signature_timestamp_out_of_range`, so a captured request cannot be sent again later; keep the sender's clock synchronised. A wrong or missing signature is refused with `401` and the error `signature`. Several `v1=` entries are accepted, for example while you change the secret, and other keys are ignored.
+`t` is the time of signing in Unix seconds. `<hex>` is `HMAC-SHA256(secret, t + "." + rawRequestBody)` in lowercase hex: the timestamp, a dot and the raw body exactly as it is sent. Customermates compares it in constant time. A request whose timestamp is more than 5 minutes before or after the server's clock is refused with `401` and the error `signature_timestamp_out_of_range`; keep the sender's clock synchronised. A wrong or missing signature is refused with `401` and the error `signature`. Several `v1=` entries are accepted, for example while you change the secret, and other keys are ignored.
 
 Node.js example for the sender:
 
@@ -371,7 +371,7 @@ await fetch(hookUrl, {
 });
 ```
 
-**Deprecated until 31 March 2027:** the older format without a timestamp, the hex HMAC-SHA256 of the raw body alone with or without a `sha256=` prefix (`x-signature: sha256=<hex>`), is still accepted until 31 March 2027 (UTC). A captured request signed this way can be sent again, so switch your senders to the format above. From 1 April 2027 it is refused with `401` and the error `signature_timestamp_required`.
+**Deprecated until 31 March 2027:** the older format without a timestamp, the hex HMAC-SHA256 of the raw body alone with or without a `sha256=` prefix (`x-signature: sha256=<hex>`), is still accepted until 31 March 2027 (UTC). Switch your senders to the format above. From 1 April 2027 it is refused with `401` and the error `signature_timestamp_required`.
 
 ## Do webhooks work on the Free plan? [#webhooks-on-the-free-plan]
 

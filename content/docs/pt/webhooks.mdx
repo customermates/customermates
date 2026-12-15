@@ -350,7 +350,7 @@ Com um **Segredo de assinatura**, cada solicitação deve levar este valor no **
 x-signature: t=1765706400,v1=<hex>
 ```
 
-`t` é o momento da assinatura em segundos Unix. `<hex>` é `HMAC-SHA256(secret, t + "." + rawRequestBody)` em hexadecimal minúsculo: o carimbo de tempo, um ponto e o corpo bruto exatamente como é enviado. O Customermates o compara em tempo constante. Uma solicitação cujo carimbo de tempo esteja mais de 5 minutos antes ou depois do relógio do servidor é recusada com `401` e o erro `signature_timestamp_out_of_range`, de modo que uma solicitação interceptada não pode ser enviada de novo mais tarde; mantenha o relógio do remetente sincronizado. Uma assinatura errada ou ausente é recusada com `401` e o erro `signature`. Várias entradas `v1=` são aceitas, por exemplo enquanto você troca o segredo, e as outras chaves são ignoradas.
+`t` é o momento da assinatura em segundos Unix. `<hex>` é `HMAC-SHA256(secret, t + "." + rawRequestBody)` em hexadecimal minúsculo: o carimbo de tempo, um ponto e o corpo bruto exatamente como é enviado. O Customermates o compara em tempo constante. Uma solicitação cujo carimbo de tempo esteja mais de 5 minutos antes ou depois do relógio do servidor é recusada com `401` e o erro `signature_timestamp_out_of_range`; mantenha o relógio do remetente sincronizado. Uma assinatura errada ou ausente é recusada com `401` e o erro `signature`. Várias entradas `v1=` são aceitas, por exemplo enquanto você troca o segredo, e as outras chaves são ignoradas.
 
 Exemplo em Node.js para o remetente:
 
@@ -371,7 +371,7 @@ await fetch(hookUrl, {
 });
 ```
 
-**Obsoleto até 31 de março de 2027:** o formato anterior sem carimbo de tempo, o HMAC-SHA256 hexadecimal apenas do corpo bruto, com ou sem o prefixo `sha256=` (`x-signature: sha256=<hex>`), ainda é aceito até 31 de março de 2027 (UTC). Uma solicitação interceptada assinada assim pode ser enviada de novo, então mude seus remetentes para o formato acima. A partir de 1 de abril de 2027, ele é recusado com `401` e o erro `signature_timestamp_required`.
+**Obsoleto até 31 de março de 2027:** o formato anterior sem carimbo de tempo, o HMAC-SHA256 hexadecimal apenas do corpo bruto, com ou sem o prefixo `sha256=` (`x-signature: sha256=<hex>`), ainda é aceito até 31 de março de 2027 (UTC). Mude seus remetentes para o formato acima. A partir de 1 de abril de 2027, ele é recusado com `401` e o erro `signature_timestamp_required`.
 
 ## Os webhooks funcionam no plano Free? [#webhooks-on-the-free-plan]
 

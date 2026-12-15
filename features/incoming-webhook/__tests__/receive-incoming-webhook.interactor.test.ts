@@ -256,7 +256,7 @@ describe("ReceiveIncomingWebhookInteractor", () => {
     it.each([
       ["signed more than five minutes ago", -301],
       ["signed more than five minutes ahead", 301],
-    ])("refuses a correctly signed request %s, so a captured request cannot be sent again", async (_name, offset) => {
+    ])("refuses a correctly signed request %s outside the five-minute window", async (_name, offset) => {
       const { interactor, repo, writer } = setup(signed);
       const body = JSON.stringify(PAYLOAD);
 
