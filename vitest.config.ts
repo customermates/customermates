@@ -43,6 +43,7 @@ export const domTestFiles = [
   "app/[locale]/(static)/components/__tests__/homepage-viewport-video.dom.test.tsx",
   "app/[locale]/(static)/components/__tests__/homepage-hero-picker.dom.test.tsx",
   "app/[locale]/(static)/components/__tests__/homepage-hero-particles.dom.test.tsx",
+  "app/[locale]/(static)/components/__tests__/homepage-workspace-tabs.dom.test.tsx",
   "app/**/wiki/components/__tests__/wiki-page-view.test.ts",
   "app/**/wiki/components/__tests__/wiki-page-sheet.test.ts",
   "app/**/wiki/components/__tests__/wiki-page-list.test.ts",
