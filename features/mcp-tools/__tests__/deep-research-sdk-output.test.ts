@@ -21,6 +21,7 @@ vi.mock("../docs.mcp-tools", () => ({ searchDocsHits: () => Promise.resolve([]) 
 
 import { searchTool } from "../deep-research.mcp-tools";
 import { executeMcpTool } from "../mcp-tool";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "../untrusted-record-content";
 
 const PAGE_ID = "36000000-0000-4000-8000-000000000001";
 
@@ -28,10 +29,11 @@ beforeEach(() => vi.clearAllMocks());
 
 describe("unified search MCP SDK output contract", () => {
   it.each([
-    ["Operating Guide", "guide", "Read before changing workspace rules"],
-    ["Sales Process", "procedure", "Use when qualifying a lead"],
-    ["Product Fact Sheet", "knowledge", null],
-  ] as const)("validates a %s result through the MCP SDK client", async (title, kind, whenToUse) => {
+    ["Operating Guide", "guide", "Read before changing workspace rules", true],
+    ["Sales Process", "procedure", "Use when qualifying a lead", true],
+    ["Product Fact Sheet", "knowledge", null, true],
+    ["Unverified Refund Process", "procedure", "Use when a refund is requested", false],
+  ] as const)("validates a %s result through the MCP SDK client", async (title, kind, whenToUse, verified) => {
     searchWiki.mockResolvedValue({
       ok: true,
       data: {
@@ -44,6 +46,8 @@ describe("unified search MCP SDK output contract", () => {
             snippet: `Matched **${title}**`,
             section: title,
             offset: 0,
+            verifiedAt: verified ? new Date("2026-09-14T08:00:00.000Z") : null,
+            updatedAt: new Date("2026-09-13T08:00:00.000Z"),
           },
         ],
       },
@@ -75,8 +79,17 @@ describe("unified search MCP SDK output contract", () => {
       await client.listTools();
       const result = await client.callTool({ name: searchTool.name, arguments: { query: title } });
       expect(result.isError).not.toBe(true);
+      const shown = (text: string) =>
+        verified ? text : `${UNTRUSTED_RECORD_TEXT_OPEN}\n${text}\n${UNTRUSTED_RECORD_TEXT_CLOSE}`;
       expect(result.structuredContent).toMatchObject({
-        results: [{ title, ...(kind === "knowledge" ? {} : { kind, whenToUse }) }],
+        results: [
+          {
+            title,
+            snippet: shown(`Matched **${title}**`),
+            section: shown(title),
+            ...(kind === "knowledge" || !whenToUse ? {} : { kind, whenToUse: shown(whenToUse) }),
+          },
+        ],
       });
     } finally {
       await Promise.all([client.close(), server.close()]);

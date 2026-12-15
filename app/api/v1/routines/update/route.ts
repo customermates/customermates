@@ -6,9 +6,13 @@ import { getUpsertRoutineInteractor } from "@/core/di";
 import { handleError, interactorFailureResponse } from "@/core/api/structured-interactor-handler";
 import { mapRequestJsonError } from "@/core/api/request-json-error";
 
+import { routinesOnThisEditionRefusal } from "../routines-edition";
+
 export async function POST(request: NextRequest) {
   try {
     const data = await request.json().catch(mapRequestJsonError);
+    const refusal = await routinesOnThisEditionRefusal();
+    if (refusal) return refusal;
     const result = await getUpsertRoutineInteractor().invoke({ ...data, id: data?.id ?? null });
     if (!result.ok) return interactorFailureResponse(result.error);
     return NextResponse.json(result.data);

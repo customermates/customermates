@@ -742,6 +742,7 @@ describe("agent tools", () => {
           url: "https://example.com/wiki",
           markdown: '漢"\\'.repeat(400),
           nextOffset: 1200,
+          updatedAt: new Date(),
         },
         procedures: {
           items: Array.from({ length: 20 }, (_, index) => ({
@@ -749,6 +750,7 @@ describe("agent tools", () => {
             title: "漢".repeat(120),
             url: "https://example.com/wiki",
             whenToUse: '漢"\\'.repeat(100),
+            updatedAt: new Date(),
           })),
           total: 40,
           truncated: true,

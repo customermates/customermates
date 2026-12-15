@@ -14,6 +14,9 @@ vi.mock("@/env", () => MOCK_ENV_MODULE);
 vi.mock("@/core/di", () => createMockDiModule(() => mockUser));
 vi.mock("@/core/validation/zod-error-map-server", () => MOCK_ZOD_MODULE);
 vi.mock("@/prisma/db", () => MOCK_PRISMA_DB_MODULE);
+vi.mock("next-intl/server", () => ({
+  getTranslations: () => Promise.resolve(Object.assign((key: string) => key, { raw: (key: string) => key })),
+}));
 
 import { UpsertWebhookInteractor, UpsertWebhookSchema } from "../upsert-webhook.interactor";
 import { DeleteWebhookInteractor } from "../delete-webhook.interactor";
@@ -22,8 +25,39 @@ import { ValidateWebhookIdsInteractor } from "@/core/validation/validators/valid
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { getWebhookRepo } from "@/core/di";
 import { WEBHOOK_URL_MAX_CHARS } from "../webhook.schema";
+import { GetWebhookEventOptionsInteractor } from "../get-webhook-event-options.interactor";
+import { WEBHOOK_EVENTS } from "../webhook-event-registry";
+import { webhookEventData } from "../webhook-event-access";
 
 const WEBHOOK_ID = "00000000-0000-4000-8000-000000000001";
+
+function readerOf(
+  readable: {
+    system?: readonly string[];
+    systemOwnOnly?: readonly string[];
+    types?: readonly string[];
+    allRecordsOfEveryList?: boolean;
+  } | null,
+) {
+  return {
+    readerAccess: vi.fn().mockResolvedValue(
+      readable && {
+        readsEveryList: false,
+        readsAllRecordsOfEveryList: readable.allRecordsOfEveryList ?? false,
+        canReadSystem: (resource: string) =>
+          [...(readable.system ?? []), ...(readable.systemOwnOnly ?? [])].includes(resource),
+        readsAllOfSystem: (resource: string) => (readable.system ?? []).includes(resource),
+        readableTypeIds: new Set(readable.types ?? []),
+      },
+    ),
+  };
+}
+
+const READS_EVERYTHING = readerOf({
+  system: ["inboxMessages", "routines"],
+  types: ["type-1"],
+  allRecordsOfEveryList: true,
+});
 
 describe("UpsertWebhookSchema", () => {
   it.each([
@@ -188,7 +222,12 @@ describe("UpsertWebhookInteractor (create)", () => {
   });
 
   function createInteractor() {
-    return new UpsertWebhookInteractor(mockRepo, mockEventService, new ValidateWebhookIdsInteractor(getWebhookRepo()));
+    return new UpsertWebhookInteractor(
+      mockRepo,
+      mockEventService,
+      new ValidateWebhookIdsInteractor(getWebhookRepo()),
+      READS_EVERYTHING,
+    );
   }
 
   it("never publishes the secret or header values in the event payload", async () => {
@@ -267,7 +306,12 @@ describe("UpsertWebhookInteractor (update)", () => {
   });
 
   function createInteractor() {
-    return new UpsertWebhookInteractor(mockRepo, mockEventService, new ValidateWebhookIdsInteractor(getWebhookRepo()));
+    return new UpsertWebhookInteractor(
+      mockRepo,
+      mockEventService,
+      new ValidateWebhookIdsInteractor(getWebhookRepo()),
+      READS_EVERYTHING,
+    );
   }
 
   it.each([
@@ -327,6 +371,7 @@ describe("UpsertWebhookInteractor (credential changes)", () => {
       mockRepo as never,
       mockEventService as never,
       new ValidateWebhookIdsInteractor(getWebhookRepo()),
+      READS_EVERYTHING,
     );
 
     await interactor.invoke({ id: WEBHOOK_ID, ...input });
@@ -362,6 +407,141 @@ describe("UpsertWebhookInteractor (credential changes)", () => {
     const payload = await publishedChanges(makeWebhookDto({ ...credentialed }), { enabled: true });
 
     expect(payload.changes).toEqual({});
+  });
+});
+
+describe("UpsertWebhookInteractor (read access to the data the events send)", () => {
+  function setup(reader: ReturnType<typeof readerOf>, stored = makeWebhookDto()) {
+    const repo = {
+      upsertWebhookOrThrow: vi.fn().mockResolvedValue(stored),
+      getWebhookByIdOrThrow: vi.fn().mockResolvedValue(stored),
+      getWebhookById: vi.fn().mockResolvedValue(stored),
+    };
+    const interactor = new UpsertWebhookInteractor(
+      repo as never,
+      { publish: vi.fn().mockResolvedValue(undefined) } as never,
+      new ValidateWebhookIdsInteractor(getWebhookRepo()),
+      reader,
+    );
+    return { repo, interactor };
+  }
+
+  function expectRefused(result: any, path: Array<string | number>) {
+    expect(result.ok).toBe(false);
+    expect(result.error.issues[0]).toMatchObject({
+      path,
+      params: { error: CustomErrorCode.permissionDenied, kind: "authorization" },
+    });
+  }
+
+  it.each([
+    ["messaging events without inbox read access", ["messaging.message.received"], { types: ["type-1"] }, 0],
+    ["booking events without inbox read access", ["booking.changed"], { types: ["type-1"] }, 0],
+    ["rule events without routine read access", ["automation.rule.fired"], { system: ["inboxMessages"] }, 0],
+    [
+      "record events when no list is readable",
+      ["messaging.message.received", "record.created"],
+      { system: ["inboxMessages"] },
+      1,
+    ],
+    ["form submissions when no list is readable", ["form.submitted"], { system: ["inboxMessages", "routines"] }, 0],
+    [
+      "incoming webhook calls when no list is readable",
+      ["webhook.received"],
+      { system: ["inboxMessages", "routines"] },
+      0,
+    ],
+  ])("refuses a new webhook for %s", async (_label, events, readable, index) => {
+    const { repo, interactor } = setup(readerOf(readable));
+
+    const result = await interactor.invoke({
+      url: "https://example.com/webhook",
+      events: events as never,
+      expectedSchemaRevision: 0,
+    });
+
+    expectRefused(result, ["events", index]);
+    expect(repo.upsertWebhookOrThrow).not.toHaveBeenCalled();
+  });
+
+  it("refuses every event when the member is no longer active", async () => {
+    const { repo, interactor } = setup(readerOf(null));
+
+    const result = await interactor.invoke({ url: "https://example.com/webhook", events: ["form.submitted"] });
+
+    expectRefused(result, ["events", 0]);
+    expect(repo.upsertWebhookOrThrow).not.toHaveBeenCalled();
+  });
+
+  it("refuses changing the address of a webhook whose kept events the member may not read", async () => {
+    const { repo, interactor } = setup(readerOf({ types: ["type-1"] }));
+
+    const result = await interactor.invoke({ id: WEBHOOK_ID, url: "https://example.com/elsewhere" });
+
+    expectRefused(result, ["events"]);
+    expect(repo.upsertWebhookOrThrow).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [
+      "inbox events with read access to their own inbox only",
+      { systemOwnOnly: ["inboxMessages"] },
+      "messaging.message.received",
+    ],
+    ["form submissions with read access to one list only", { types: ["type-1"] }, "form.submitted"],
+    ["incoming webhook calls with read access to one list only", { types: ["type-1"] }, "webhook.received"],
+  ] as const)(
+    "refuses %s, since their payloads come from data the member cannot fully read",
+    async (_label, readable, event) => {
+      const { repo, interactor } = setup(readerOf(readable));
+
+      const result: any = await interactor.invoke({ url: "https://example.com/webhook", events: [event] });
+
+      expectRefused(result, ["events", 0]);
+      expect(repo.upsertWebhookOrThrow).not.toHaveBeenCalled();
+    },
+  );
+
+  it("lets a member who reads every list subscribe to record events before any list exists", async () => {
+    const reader = readerOf({ types: [] });
+    reader.readerAccess.mockResolvedValue({
+      readsEveryList: true,
+      readsAllRecordsOfEveryList: true,
+      canReadSystem: () => false,
+      readsAllOfSystem: () => false,
+      readableTypeIds: new Set<string>(),
+    });
+    const { repo, interactor } = setup(reader);
+
+    const result: any = await interactor.invoke({
+      url: "https://example.com/webhook",
+      events: ["record.created"],
+      expectedSchemaRevision: 0,
+    });
+
+    expect(result.ok).toBe(true);
+    expect(repo.upsertWebhookOrThrow).toHaveBeenCalledOnce();
+  });
+
+  it("saves events whose data the member may read", async () => {
+    const { repo, interactor } = setup(
+      readerOf({ system: ["routines", "inboxMessages"], types: ["type-1"], allRecordsOfEveryList: true }),
+    );
+
+    const result: any = await interactor.invoke({
+      url: "https://example.com/webhook",
+      events: [
+        "record.created",
+        "form.submitted",
+        "webhook.received",
+        "automation.rule.fired",
+        "messaging.message.received",
+      ],
+      expectedSchemaRevision: 0,
+    });
+
+    expect(result.ok).toBe(true);
+    expect(repo.upsertWebhookOrThrow).toHaveBeenCalledOnce();
   });
 });
 
@@ -425,5 +605,28 @@ describe("webhook targets stay strict about relative values", () => {
     });
 
     expect(result).toMatchObject({ success: true, data: { url: "https://receiver.example/hook" } });
+  });
+});
+
+describe("GetWebhookEventOptionsInteractor", () => {
+  it("returns every event the member may subscribe to as a validated list", async () => {
+    const result = await new GetWebhookEventOptionsInteractor(READS_EVERYTHING).invoke({});
+
+    expect(result).toEqual({ ok: true, data: [...WEBHOOK_EVENTS] });
+  });
+
+  it("returns only the inbox events to a member who reads the inbox and no list", async () => {
+    const result = await new GetWebhookEventOptionsInteractor(readerOf({ system: ["inboxMessages"] })).invoke({});
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.length).toBeGreaterThan(0);
+    expect(result.data.every((event) => webhookEventData(event) === "inboxMessages")).toBe(true);
+  });
+
+  it("returns no events to a member who is no longer active", async () => {
+    const result = await new GetWebhookEventOptionsInteractor(readerOf(null)).invoke({});
+
+    expect(result).toEqual({ ok: true, data: [] });
   });
 });

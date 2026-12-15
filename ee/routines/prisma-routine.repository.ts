@@ -1214,14 +1214,22 @@ export class PrismaRoutineRepo
   @BypassTenantGuard
   async disableRoutinesForOwnerUnscoped(args: { companyId: string; ownerUserId: string; now: Date }) {
     return this.withCompanyTransaction(args.companyId, async () => {
-      const { count } = await this.prisma.routine.updateMany({
+      const owned = await this.prisma.routine.findMany({
         where: { companyId: args.companyId, ownerUserId: args.ownerUserId },
+        select: { id: true },
+      });
+      if (owned.length === 0) return 0;
+      const ids = owned.map((routine) => routine.id);
+      const { count } = await this.prisma.routine.updateMany({
+        where: { companyId: args.companyId, id: { in: ids } },
         data: {
           enabled: false,
           nextRunAt: null,
           disabledReason: ROUTINE_DISABLED_REASON_OWNER_UNAVAILABLE,
+          pausedByPlanAt: null,
         },
       });
+      await this.subscriptions.pauseUnscoped(args.companyId, ids);
 
       return count;
     });
@@ -1236,10 +1244,11 @@ export class PrismaRoutineRepo
     if (!identity) return;
 
     await this.withCompanyTransaction(identity.companyId, async () => {
-      await this.prisma.routine.updateMany({
+      const { count } = await this.prisma.routine.updateMany({
         where: { id: routineId, companyId: identity.companyId, ownerUserId: executedByUserId },
-        data: { enabled: false, disabledReason: reason, nextRunAt: null },
+        data: { enabled: false, disabledReason: reason, nextRunAt: null, pausedByPlanAt: null },
       });
+      if (count > 0) await this.subscriptions.pauseUnscoped(identity.companyId, [routineId]);
     });
   }
 
@@ -1719,7 +1728,7 @@ export class PrismaRoutineRepo
     const companyId = this.companyId;
     return this.withCompanyTransaction(companyId, async () => {
       const routines = await this.prisma.routine.findMany({
-        where: { companyId, pausedByPlanAt: { not: null } },
+        where: { companyId, pausedByPlanAt: { not: null }, owner: { status: Status.active } },
         select: { id: true, cronExpression: true, timezone: true, triggerKind: true, deletedAt: true },
       });
       for (const routine of routines) {

@@ -12,6 +12,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { SignupLastPageSchema } from "@/features/acquisition/signup-last-page";
 import { EncodedSignupCampaignSchema } from "@/features/acquisition/signup-campaign";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { passwordProblem } from "@/core/validation/password-policy";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { redirectTo } from "./auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
@@ -35,6 +36,14 @@ const Schema = z
         code: "custom",
         params: { error: CustomErrorCode.emailMismatch },
         path: ["confirmEmail"],
+      });
+    }
+
+    if (passwordProblem(data.password) === null && passwordProblem(data.password, data.email) === "guessable") {
+      ctx.addIssue({
+        code: "custom",
+        params: { error: CustomErrorCode.passwordGuessable },
+        path: ["password"],
       });
     }
 
@@ -90,16 +99,6 @@ export class SignUpWithEmailInteractor {
     });
 
     if (!res.ok) {
-      if (res.error === CustomErrorCode.emailAlreadyExists) {
-        const onboardingIntent = onboardingIntentFromPath(data.callbackURL);
-        const hasIntent = onboardingIntent.status === "valid";
-        const awaitsVerification = await this.authService.isEmailPendingVerification(data.email);
-        if (awaitsVerification || hasIntent) {
-          const destination = awaitsVerification ? "/auth/verify-email" : "/auth/signin";
-          return redirectTo(hasIntent ? pathWithOnboardingIntent(destination, onboardingIntent.intent) : destination);
-        }
-      }
-
       const t = await getTranslations();
       const error = createZodError<EmailSignUpData>(t(`Common.errors.${res.error}`));
       return {
@@ -107,16 +106,36 @@ export class SignUpWithEmailInteractor {
         error,
       };
     }
-    if ((data.signupLastPage || data.signupCampaign) && this.signupAttribution) {
-      try {
-        await this.signupAttribution.recordSignupAttributionUnscoped(res.user.id, {
-          lastPage: data.signupLastPage,
-          campaign: data.signupCampaign,
-        });
-      } catch (error) {
-        ErrorReporter.captureException(error);
-      }
+
+    if (await this.authService.authUserExists(res.user.id)) await this.recordAttribution(res.user.id, data);
+    else await this.sendSignInLinkToExistingAccount(data);
+
+    await this.authService.rememberPendingSignup(data.email);
+    const onboardingIntent = onboardingIntentFromPath(data.callbackURL);
+    return redirectTo(
+      onboardingIntent.status === "valid"
+        ? pathWithOnboardingIntent("/auth/verify-email", onboardingIntent.intent)
+        : "/auth/verify-email",
+    );
+  }
+
+  private async recordAttribution(authUserId: string, data: EmailSignUpData) {
+    if ((!data.signupLastPage && !data.signupCampaign) || !this.signupAttribution) return;
+    try {
+      await this.signupAttribution.recordSignupAttributionUnscoped(authUserId, {
+        lastPage: data.signupLastPage,
+        campaign: data.signupCampaign,
+      });
+    } catch (error) {
+      ErrorReporter.captureException(error);
     }
-    return redirectTo(data.callbackURL ?? "/onboarding");
+  }
+
+  private async sendSignInLinkToExistingAccount(data: EmailSignUpData) {
+    try {
+      await this.authService.requestMagicLink({ email: data.email, callbackURL: data.callbackURL });
+    } catch (error) {
+      ErrorReporter.captureException(error);
+    }
   }
 }

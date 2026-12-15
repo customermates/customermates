@@ -17,6 +17,7 @@ Next.js App Router pages and external adapters share interactors. Server pages a
 - `(public)`, `(protected)`, `(static)` and the workspace segment have their own `error.tsx` (`(entry)` falls back to `app/[locale]/error.tsx`); groups that call `notFound()` have their own `not-found.tsx`.
 - A signed-out request for an unknown path gets 404, not sign-in: the proxy redirects only when the path matches `PROTECTED_ROUTES` in `i18n/routing.ts` (kept equal to the route tree by `route-classification.test.ts`).
 - Protected pages call `requireAccess`; route-group names do not enforce access.
+- `NavigationSwitch` derives a blocker state from the path (`account-state-for-path.ts`) and calls `router.refresh()` when it differs from the layout's account state, but only after a client navigation inside the mounted shell. On a server-rendered path the layout and the page resolved the same request, so the page's own guard decides; a refresh there would race the page's streamed redirect, which Firefox aborts, and Next then reloads the old path instead of following the redirect.
 
 ### Static marketing pages
 

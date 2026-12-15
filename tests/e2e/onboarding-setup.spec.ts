@@ -22,6 +22,15 @@ const goal = wizard.goal;
 const setup = englishMessages.WorkspaceSetup;
 const ONBOARDING_CONNECT_KEY = "customermates:onboarding-connect";
 
+/**
+ * Skipping the last step can end in a full load of the dashboard. Firefox then reports the fonts the onboarding page
+ * was still loading as failed; the diagnostics drop that report once the dashboard document has loaded, so the
+ * errors are read only after that.
+ */
+async function dashboardLoaded(page: Page) {
+  await page.waitForLoadState("load");
+}
+
 function heading(page: Page, name: string) {
   return page.getByRole("heading", { level: 1, name, exact: true });
 }
@@ -266,6 +275,7 @@ test("after the build a team is asked to invite, then to connect the inbox, and 
   await expect(heading(page, steps.channel.title)).toBeVisible();
   await clickHydrated(page.locator("#onboarding-channel-skip"));
   await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
+  await dashboardLoaded(page);
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);
   expect(errors).toEqual([]);
 });
@@ -310,6 +320,7 @@ test("starting empty as a team shows the invitations first", async ({ page, data
   await expect(heading(page, steps.channel.title)).toBeVisible();
   await clickHydrated(page.locator("#onboarding-channel-skip"));
   await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
+  await dashboardLoaded(page);
   expect(errors).toEqual([]);
 });
 

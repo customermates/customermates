@@ -39,6 +39,7 @@ const MIN_FRAME_HEIGHT = 96;
 const MIN_THEMED_FRAME_HEIGHT = 32;
 const MAX_FRAME_HEIGHT = 640;
 const ADAPTIVE_SCHEME_META = '<meta name="color-scheme" content="light dark">';
+export const EMAIL_FRAME_SANDBOX = "allow-same-origin allow-popups allow-popups-to-escape-sandbox";
 
 function frameDocumentHeight(iframe: HTMLIFrameElement, minimumHeight: number): number {
   const document = iframe.contentDocument;
@@ -89,7 +90,7 @@ export function EmailFrame({ html, showRemoteImages = false, presentation = "ema
       : "";
     const themeCss = !isComposer && palette ? emailFrameThemeCss(tone, scheme, palette) : "";
     const toneHead = themeCss ? `${tone === "adaptive" ? ADAPTIVE_SCHEME_META : ""}<style>${themeCss}</style>` : "";
-    const headContent = `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><base target="_blank"><style>${FRAME_CSS}</style>${toneHead}${composerCss}${quoteCss}`;
+    const headContent = `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><base target="_blank"><style>${FRAME_CSS}</style>${toneHead}${composerCss}${quoteCss}`;
     const head = sanitizedRoot?.querySelector("head");
     let frameHtml = `<html><head>${headContent}</head><body></body></html>`;
     if (sanitizedRoot && head) {
@@ -131,7 +132,7 @@ export function EmailFrame({ html, showRemoteImages = false, presentation = "ema
       ref={frameRef}
       className={cn("block w-full", onPaper ? "bg-white" : "text-foreground bg-transparent")}
       data-email-tone={isComposer ? undefined : tone}
-      sandbox="allow-same-origin"
+      sandbox={EMAIL_FRAME_SANDBOX}
       srcDoc={srcDoc}
       style={{
         colorScheme: isComposer ? undefined : onPaper ? "light" : scheme,

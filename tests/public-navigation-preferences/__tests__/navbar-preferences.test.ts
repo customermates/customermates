@@ -323,13 +323,13 @@ describe("public navigation preferences", () => {
     }
 
     for (const badgeAsset of [
-      "https://www.uneed.best/POTW1.png",
-      "https://www.uneed.best/POTW1A.png",
-      "https://b.sf-syn.com/badge_img/3954503/light-default?variant_id=sf",
-      "https://twelve.tools/badge2-light.svg",
-      "https://wired.business/badge1-dark.svg",
+      "/images/light/uneed-badge.png",
+      "/images/dark/uneed-badge.png",
+      "/images/light/sourceforge-badge.svg",
+      "/images/light/twelve-tools-badge.svg",
+      "/images/dark/wired-business-badge.svg",
       "/images/light/startup-fame-badge.webp",
-      "https://open-launch.com/api/badge/e6753e76-e978-4100-b29f-a3048622b9a6/featured-dark.svg",
+      "/images/dark/open-launch-badge.svg",
     ]) {
       expect(badges, `${badgeAsset} is missing from the official badge rail`).toContain(badgeAsset);
     }
@@ -362,14 +362,16 @@ describe("public navigation preferences", () => {
     expect(menu, "a modified click must still open a new tab").toContain("event.metaKey");
     expect(menu, "the unsaved-changes guard still owns same-tab navigation").toContain("navigationGuard.tryNavigate");
     expect(menu, "the trigger is a globe like the other icon buttons").toContain("<Globe");
-    expect(menu, "the trigger still names the locale it is on").toContain("`${t(\"Common.language\")}: ${currentLocaleLabel}`");
+    expect(menu, "the trigger still names the locale it is on").toContain(
+      '`${t("Common.language")}: ${currentLocaleLabel}`',
+    );
     // Radix Avatar resolves its source with `new Image()` to decide a loading state, so the flags
     // were fetched from flagcdn.com on every marketing page even though the disclosure is closed.
     // A lazy <img> inside a closed <details> is never requested.
     expect(menu, "the flag must not be fetched until the menu opens").toContain('loading="lazy"');
     expect(menu, "the flag still comes from the locale registry").toContain("flagCodeFor(locale)");
     // The avatar primitive also hid a flag that never loaded. A bare <img> paints the browser's
-    // broken-image glyph instead, whenever a blocker or an outage stops flagcdn.com.
+    // broken-image glyph instead, whenever a flag file fails to load.
     expect(menu, "a flag that fails to load keeps its slot but paints nothing").toContain(
       'event.currentTarget.style.visibility = "hidden"',
     );

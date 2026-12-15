@@ -38,7 +38,7 @@ const CalendarEventDtoSchema = CalendarEventSchema.pick({
 });
 export type ActivityCalendarEvent = z.infer<typeof CalendarEventDtoSchema>;
 
-export const SYSTEM_ACTOR_PROCESSES = ["messaging", "trash", "other"] as const;
+export const SYSTEM_ACTOR_PROCESSES = ["messaging", "trash", "operator", "other"] as const;
 export type SystemActorProcess = (typeof SYSTEM_ACTOR_PROCESSES)[number];
 
 const ActorSchema = z.object({
@@ -50,7 +50,7 @@ const ActorSchema = z.object({
     .enum(SYSTEM_ACTOR_PROCESSES)
     .optional()
     .describe(
-      "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+      "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
     ),
   via: EventViaSchema.optional().describe(
     "Set when the change came through an API key, a connected application such as an AI agent over MCP, a public form or an incoming webhook; names that key, application, form or webhook",

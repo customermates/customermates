@@ -19,6 +19,8 @@ import { API_KEY_MAX_EXPIRATION_DAYS, API_KEY_MIN_EXPIRATION_DAYS } from "@/feat
 import { API_KEY_NAME_MAX_LENGTH, API_KEY_NAME_MIN_LENGTH } from "@/features/api-key/api-key-name";
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@/core/validation/validation.utils";
 import { apiKeyRouteAction, decideApiKeyRoute } from "@/core/auth/api-key-route-guard";
+import { weakPasswordRefusal } from "@/core/auth/password-guard";
+import { unverifiedPasswordSignInRefusal } from "@/core/auth/unverified-password-sign-in";
 import {
   MCP_AUTHORIZE_PATH,
   MCP_CONSENT_PAGE_PATH,
@@ -33,6 +35,11 @@ import {
   tokenGrantFromRequest,
 } from "@/features/auth/mcp-authorization-code";
 import { MCP_ENDPOINT_PATH, mcpWorkspaceIdFromResource } from "@/features/auth/mcp-resource";
+import {
+  MCP_CLIENT_REGISTRATION_PATH,
+  isUsableMcpRedirectUri,
+  mcpClientRegistrationRefusal,
+} from "@/features/auth/mcp-redirect-uri";
 import { refusesDisposableEmail } from "@/features/auth/disposable-email";
 import { demoGrantPruneWhere } from "@/features/connected-apps/demo-connected-apps";
 import { DISPOSABLE_EMAIL_CODE, MAGIC_LINK_RATE_LIMITED_CODE } from "@/features/auth/magic-link-limit";
@@ -155,6 +162,33 @@ export const auth = betterAuth({
         });
       }
 
+      if (ctx.path === MCP_AUTHORIZE_PATH) {
+        const redirectUri = typeof ctx.query?.redirect_uri === "string" ? ctx.query.redirect_uri : null;
+        if (redirectUri !== null && !isUsableMcpRedirectUri(redirectUri)) {
+          throw new APIError("BAD_REQUEST", {
+            error: "invalid_request",
+            error_description: "redirect_uri is not an address this server returns to",
+          });
+        }
+      }
+
+      const weakPassword = await weakPasswordRefusal({
+        path: ctx.path,
+        body: ctx.body,
+        query: ctx.query,
+        emailForResetToken: async (token) => {
+          const verification = await prisma.authVerification.findFirst({
+            where: { identifier: `reset-password:${token}` },
+            select: { value: true },
+          });
+          if (!verification) return null;
+          const user = await prisma.authUser.findUnique({ where: { id: verification.value }, select: { email: true } });
+          return user?.email ?? null;
+        },
+        sessionEmail: async () => (await getSessionFromCtx(ctx))?.user.email ?? null,
+      });
+      if (weakPassword) throw weakPassword;
+
       if (ctx.path === VERIFICATION_LINK_PATH) {
         if (ctx.request) throw ctx.redirect(retiredVerificationLinkLanding(ctx.query?.callbackURL));
         throw new APIError("GONE", {
@@ -175,6 +209,19 @@ export const auth = betterAuth({
             message: "Too many failed sign-in attempts for this email",
           });
         }
+        const unverified = await unverifiedPasswordSignInRefusal({
+          body: ctx.body,
+          findUnverifiedCredential: async (address) => {
+            const user = await prisma.authUser.findFirst({
+              where: { email: { equals: address, mode: "insensitive" }, emailVerified: false },
+              select: { authaccounts: { where: { providerId: "credential" }, select: { password: true } } },
+            });
+            return user ? { passwordHash: user.authaccounts[0]?.password ?? null } : null;
+          },
+          verifyPassword: (hash, password) => ctx.context.password.verify({ hash, password }),
+          hashPassword: (password) => ctx.context.password.hash(password),
+        });
+        if (unverified) throw unverified;
         return;
       }
 
@@ -209,6 +256,17 @@ export const auth = betterAuth({
           throw new APIError("FORBIDDEN", {
             code: "PERMISSION_DENIED",
             message: `Access denied. Required permissions: ${apiKeyAction} on api`,
+          });
+        }
+        return;
+      }
+
+      if (ctx.path === MCP_CLIENT_REGISTRATION_PATH) {
+        const refusal = mcpClientRegistrationRefusal(ctx.body);
+        if (refusal) {
+          throw new APIError("BAD_REQUEST", refusal, {
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store",
           });
         }
         return;
@@ -471,7 +529,7 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
-    autoSignIn: true,
+    autoSignIn: false,
     minPasswordLength: PASSWORD_MIN_LENGTH,
     maxPasswordLength: PASSWORD_MAX_LENGTH,
     revokeSessionsOnPasswordReset: true,
@@ -491,7 +549,7 @@ export const auth = betterAuth({
 
   emailVerification: {
     sendOnSignUp: true,
-    autoSignInAfterVerification: false,
+    autoSignInAfterVerification: true,
   },
 
   socialProviders,

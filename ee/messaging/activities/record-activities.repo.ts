@@ -27,6 +27,9 @@ export interface RecordActivitiesRepo {
     trashed?: RecordRef[],
   ): Promise<RecordActivityIndexRow[]>;
   eventsCompanyWide(ids: string[]): Promise<Array<EventLog & { actor: RecordActivityActor }>>;
+  operatorReadsCompanyWide(
+    ids: string[],
+  ): Promise<Array<{ id: string; action: string; reason: string | null; createdAt: Date; actor: RecordActivityActor }>>;
   configurationsCompanyWide(ids: string[]): Promise<{
     revisions: Array<{
       revision: number;

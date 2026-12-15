@@ -289,7 +289,7 @@ export class PrismaCompanyRepo
   async findSubscription() {
     return this.prisma.subscription.findUnique({
       where: { companyId: this.companyId },
-      select: { status: true, trialEndDate: true, plan: true },
+      select: { status: true, trialEndDate: true, plan: true, currentPeriodEnd: true },
     });
   }
 

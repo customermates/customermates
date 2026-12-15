@@ -1,6 +1,7 @@
 import type { PermissionService } from "@/core/base/permission.service";
 import { recordReadPredicate } from "@/features/records/record-query";
 import { TenantRepository } from "@/core/base/tenant-repository";
+import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { Action, Prisma, Resource } from "@/generated/prisma";
 import type { RecordActivitiesRepo, RecordActivityActor } from "./record-activities.repo";
 import type { RecordActivitiesInput } from "./record-activities.schema";
@@ -19,6 +20,7 @@ import { canViewAccountMessages, limitMessageFolderIds, redactMessageBcc } from 
 import type { RecordRef } from "@/features/records/record-model.schema";
 import { WIKI_PAGE_AUDIT_EVENTS } from "@/features/wiki/wiki-audit-events";
 import { systemActorProcess } from "./system-actor-process";
+import { OPERATOR_WORKSPACE_READ_ACTIONS } from "@/ee/operator/operator.schema";
 import { storedEventVia } from "@/features/event/event-via";
 import { RecordRevisionChangeSchema } from "@/features/records/record-revision.schema";
 import { RecordModelSchema } from "@/features/records/record-model.schema";
@@ -80,6 +82,21 @@ export class PrismaRecordActivitiesRepo extends TenantRepository implements Reco
     return events.map((event) => {
       const via = storedEventVia(event.via);
       return { ...event, actor: { ...actor(event.actorId), ...(via ? { via } : {}) } };
+    });
+  }
+
+  async operatorReadsCompanyWide(ids: string[]) {
+    if (!ids.length) return [];
+    const reads = await this.operatorReadsOfWorkspaceUnscoped(this.companyId, ids);
+    const actor: RecordActivityActor = { firstName: "", lastName: "", email: "", avatarUrl: null, system: "operator" };
+    return reads.map((read) => ({ ...read, actor }));
+  }
+
+  @BypassTenantGuard
+  private operatorReadsOfWorkspaceUnscoped(companyId: string, ids: string[]) {
+    return this.prisma.operatorAuditEvent.findMany({
+      where: { targetCompanyId: companyId, id: { in: ids }, action: { in: [...OPERATOR_WORKSPACE_READ_ACTIONS] } },
+      select: { id: true, action: true, reason: true, createdAt: true },
     });
   }
 

@@ -115,8 +115,9 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
         const index = await this.activities.index(input, model, access, availableSources, trashed);
         const page = index.slice(0, input.limit);
         const ids = (kind: string) => page.filter((row) => row.kind === kind).map((row) => row.id);
-        const [events, messages, activities, calendar, eventRefs, configurations] = await Promise.all([
+        const [events, operatorReads, messages, activities, calendar, eventRefs, configurations] = await Promise.all([
           this.activities.eventsCompanyWide([...ids("record"), ...ids("audit")]),
+          this.activities.operatorReadsCompanyWide(ids("audit")),
           this.activities.messagesCompanyWide(ids("message")),
           this.activities.activitiesCompanyWide(ids("activity")),
           this.activities.calendarEventsCompanyWide(ids("calendar_event")),
@@ -263,6 +264,18 @@ export class GetRecordActivitiesInteractor extends AuthenticatedInteractor<
             changes: systemActivityChanges(event.kind, event.payload, policy.isAdmin),
             subject: activitySubject(event, members),
             records: context("audit", event.id),
+          });
+        }
+        for (const read of operatorReads) {
+          entries.set(`audit:${read.id}`, {
+            kind: "audit",
+            id: read.id,
+            at: read.createdAt,
+            actor: read.actor,
+            event: read.action,
+            changes: read.reason ? [{ field: "reason", snapshot: true, current: read.reason }] : [],
+            subject: null,
+            records: context("audit", read.id),
           });
         }
         for (const { event, changes } of recordChanges) {

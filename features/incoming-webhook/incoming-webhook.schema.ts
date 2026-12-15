@@ -68,7 +68,9 @@ const SignatureHeaderSchema = z
   .trim()
   .toLowerCase()
   .regex(/^[a-z0-9-]{1,64}$/u)
-  .describe("Header that carries the HMAC-SHA256 hex signature of the raw body.");
+  .describe(
+    "Header that carries the signature `t=<unix seconds>,v1=<hex>`, the hex being the HMAC-SHA256 of the timestamp, a dot and the raw body. A timestamp more than 5 minutes off is refused.",
+  );
 
 export const IncomingWebhookDtoSchema = z
   .object({

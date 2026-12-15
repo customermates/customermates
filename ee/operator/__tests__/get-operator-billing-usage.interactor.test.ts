@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { OperatorActor } from "@/core/decorators/operator-context";
 import type { BillingUsageLedger } from "../get/get-operator-billing-usage.repo";
 import type { WorkspaceMeasurementRow } from "../workspace-measurement";
+import type { OperatorReadEvent } from "../operator-read-audit.repo";
 
 const actor: OperatorActor = {
   authUserId: "auth-1",
@@ -22,6 +23,7 @@ vi.mock("next-intl/server", () => ({
 import { SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 import { interactorFailureStatus } from "@/core/validation/validation.utils";
 import { GetOperatorBillingUsageInteractor } from "../get/get-operator-billing-usage.interactor";
+import { OPERATOR_AUDIT_ACTION } from "../operator.schema";
 
 const LIVE = "00000000-0000-4000-8000-000000000031";
 const DELETED_IN_MONTH = "00000000-0000-4000-8000-000000000032";
@@ -116,18 +118,65 @@ function interactor(
   readWorkspaceMeasurementsUnscoped = vi.fn((_workspaces: ReadonlyArray<{ companyId: string; createdAt: Date }>) =>
     Promise.resolve(new Map<string, WorkspaceMeasurementRow>()),
   ),
+  recordReadUnscoped = vi.fn((_read: OperatorReadEvent) => Promise.resolve()),
 ) {
   return {
     read: readBillingUsageLedgerUnscoped,
     readMeasurements: readWorkspaceMeasurementsUnscoped,
-    interactor: new GetOperatorBillingUsageInteractor({
-      readBillingUsageLedgerUnscoped,
-      readWorkspaceMeasurementsUnscoped,
-    }),
+    recordRead: recordReadUnscoped,
+    interactor: new GetOperatorBillingUsageInteractor(
+      { readBillingUsageLedgerUnscoped, readWorkspaceMeasurementsUnscoped },
+      { recordReadUnscoped },
+    ),
   };
 }
 
 describe("GetOperatorBillingUsageInteractor", () => {
+  it("records one read event per call with the workspace, the reason and the month", async () => {
+    const { interactor: subject, recordRead } = interactor();
+
+    const result = await subject.invoke({ month: "2026-09", companyId: LIVE, reason: "  September invoice  " });
+
+    expect(result.ok).toBe(true);
+    expect(recordRead).toHaveBeenCalledTimes(1);
+    expect(recordRead).toHaveBeenCalledWith({
+      action: OPERATOR_AUDIT_ACTION.billingUsageRead,
+      targetCompanyId: LIVE,
+      reason: "September invoice",
+      metadata: { month: "2026-09" },
+    });
+  });
+
+  it("records the summary of every workspace as one read event without a workspace", async () => {
+    const { interactor: subject, recordRead } = interactor();
+
+    await subject.invoke({ month: "2026-09" });
+
+    expect(recordRead).toHaveBeenCalledTimes(1);
+    expect(recordRead.mock.calls[0][0]).toMatchObject({ targetCompanyId: null, reason: undefined });
+  });
+
+  it("returns no usage when the read event cannot be written", async () => {
+    const { interactor: subject } = interactor(
+      undefined,
+      undefined,
+      vi.fn(() => Promise.reject(new Error("audit store unavailable"))),
+    );
+
+    await expect(subject.invoke({ month: "2026-09", companyId: LIVE, reason: "Invoice" })).rejects.toThrow(
+      "audit store unavailable",
+    );
+  });
+
+  it("records nothing when the workspace is not in the ledger", async () => {
+    const { interactor: subject, recordRead } = interactor();
+
+    const result = await subject.invoke({ month: "2026-09", companyId: "00000000-0000-4000-8000-000000000099" });
+
+    expect(result.ok).toBe(false);
+    expect(recordRead).not.toHaveBeenCalled();
+  });
+
   it("summarizes every workspace that existed in the month, including one deleted during it", async () => {
     const { interactor: subject, read } = interactor();
 

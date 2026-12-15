@@ -55,6 +55,7 @@ export abstract class AgentUsageRepo {
       status: SubscriptionStatus;
       plan: SubscriptionPlan;
       trialEndDate: Date | null;
+      currentPeriodEnd: Date | null;
       agentCreditAnchorAt: Date | null;
       enterpriseAgentCreditsPerUser: number | null;
       createdAt: Date;

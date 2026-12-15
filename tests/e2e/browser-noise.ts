@@ -28,7 +28,7 @@ export function cancelledChunk(request: Pick<Request, "url" | "failure">): strin
 
 const ABORTED_PAGE_LOAD = new Set(["Load request cancelled", "NS_BINDING_ABORTED"]);
 const ABORTED_LOAD_REPORT = /^(?:TypeError: Load failed|JSHandle@object)$/;
-const ABORTED_RSC_REPORT = /^Failed to fetch RSC payload for (\S+)\. Falling back to browser navigation\. TypeError: Load failed$/;
+const ABORTED_RSC_REPORT = /^Failed to fetch RSC payload for (\S+)\. Falling back to browser navigation\. (?:TypeError: Load failed|JSHandle@object)$/;
 const ABORTED_FONT_REPORT = /^\[JavaScript Error: "downloadable font: download failed \(.*\): status=2152398850 source: (https?:\/\/[^\s"]+)"\]$/;
 const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
 
@@ -84,8 +84,14 @@ export function chunkLoadErrorChunk(message: string): string | undefined {
   }
 }
 
+/** The image source policy only reports; Firefox and WebKit still log each image it would block as a console error. */
+const REPORT_ONLY_IMAGE_SOURCE_NOTICE =
+  /^(?:\[JavaScript Error: "Content-Security-Policy: \(Report-Only policy\) [^"]*\(img-src\)[^"]*"[^\]]*\]|\[Report Only\] Refused to load [^\n]*img-src[^\n]*)$/;
+
 export function isAppConsoleError(message: Pick<ConsoleMessage, "type" | "text">): boolean {
-  return message.type() === "error" && message.text() !== WEBKIT_IGNORED_VIEWPORT_KEY;
+  if (message.type() !== "error") return false;
+  const text = message.text();
+  return text !== WEBKIT_IGNORED_VIEWPORT_KEY && !REPORT_ONLY_IMAGE_SOURCE_NOTICE.test(text);
 }
 
 export function isBenignPageError(message: string): boolean {

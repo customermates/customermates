@@ -8,6 +8,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { ActivityKind } from "./activities.schema";
 import type { RecordActivitiesInput } from "./record-activities.schema";
 import { systemActivityAuditEvents } from "./system-audit-events";
+import { OPERATOR_WORKSPACE_READ_ACTIONS } from "@/ee/operator/operator.schema";
 
 export type RecordActivityIndexRow = {
   id: string;
@@ -205,6 +206,8 @@ export function compileRecordActivityIndex(
   if (enabled("audit") && workspace) {
     branches.push(Prisma.sql`SELECT event.id, 'audit'::text AS kind, event."createdAt" AS at FROM "EventLog" event
       WHERE event."companyId" = ${companyId} AND event.kind IN (${Prisma.join(systemActivityAuditEvents(canReadWiki))})`);
+    branches.push(Prisma.sql`SELECT operator_read.id, 'audit'::text AS kind, operator_read."createdAt" AS at FROM "OperatorAuditEvent" operator_read
+      WHERE operator_read."targetCompanyId" = ${companyId} AND operator_read.action IN (${Prisma.join([...OPERATOR_WORKSPACE_READ_ACTIONS])})`);
   }
   if (enabled("configuration") && workspace) {
     branches.push(Prisma.sql`SELECT revision.revision::text AS id, 'configuration'::text AS kind, revision."createdAt" AS at

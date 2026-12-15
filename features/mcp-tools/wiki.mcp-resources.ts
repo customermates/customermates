@@ -11,6 +11,12 @@ import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
 import { externalizeWikiPageLinks } from "@/features/wiki/wiki-markdown-links";
 import { mcpWorkspaceSlug } from "./mcp-workspace-slug";
 import { withoutForgedMarkers } from "./untrusted-markers";
+import {
+  UNTRUSTED_RECORD_TEXT_HANDLING,
+  containsUntrustedText,
+  untrustedWikiText,
+  withUntrustedWikiCatalogText,
+} from "./untrusted-record-content";
 
 const RESOURCE_UNAVAILABLE = "Knowledge Base resource is unavailable.";
 
@@ -34,14 +40,19 @@ async function wikiCatalogText(page: number | null) {
   if (page === null) return null;
   const result = await getGetWikiCatalogInteractor().invoke({ page });
   if (!result.ok) return null;
-  return JSON.stringify(result.data);
+  const catalog = withUntrustedWikiCatalogText(result.data);
+  const marked = containsUntrustedText(JSON.stringify(catalog));
+  return JSON.stringify(marked ? { ...catalog, untrustedTextHandling: UNTRUSTED_RECORD_TEXT_HANDLING } : catalog);
 }
 
 async function wikiPageText(id: string | null) {
   if (id === null) return null;
   const result = await getGetWikiPageInteractor().invoke({ id });
   if (!result.ok) return null;
-  return externalizeWikiPageLinks(result.data.markdown, env.BASE_URL, await mcpWorkspaceSlug());
+  return untrustedWikiText(
+    externalizeWikiPageLinks(result.data.markdown, env.BASE_URL, await mcpWorkspaceSlug()),
+    result.data,
+  );
 }
 
 function catalogPage(value: unknown): number | null {
@@ -107,7 +118,8 @@ export function registerWikiMcpResources(server: McpServer) {
     new ResourceTemplate("customermates://wiki/page/{id}", { list: undefined }),
     {
       title: "Knowledge Base page",
-      description: "A permission-checked Knowledge Base page addressed by its stable UUID",
+      description:
+        "A permission-checked Knowledge Base page addressed by its stable UUID; an unverified page's text arrives between untrusted-content markers",
       mimeType: "text/markdown",
     },
     async (uri, variables) => ({

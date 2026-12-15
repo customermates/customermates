@@ -23,7 +23,7 @@ vi.mock("next-intl/server", () => ({
   },
 }));
 
-import { POST as listRoutines } from "../routines/list/route";
+import { POST as listWikiPages } from "../wiki/list/route";
 import { POST as mcp } from "../mcp/route";
 
 const databaseUrl = getLocalDatabaseTestUrl();
@@ -32,8 +32,12 @@ const describeDatabase = databaseUrl ? describe : describe.skip;
 async function listOverRest(credential: Record<string, string>) {
   const headers = new Headers({ "content-type": "application/json", ...credential });
   requestContext.headers = headers;
-  const response = await listRoutines(
-    new NextRequest("http://localhost:4105/api/v1/routines/list", { method: "POST", headers, body: "{}" }),
+  const response = await listWikiPages(
+    new NextRequest("http://localhost:4105/api/v1/wiki/list", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ page: 1, pageSize: 25 }),
+    }),
   );
   return { status: response.status, body: (await response.json()) as Record<string, unknown> };
 }
@@ -126,7 +130,7 @@ describeDatabase("MCP OAuth tokens after the owner's role loses API & Webhooks r
         systemRole: false,
         permissions: [
           ["api", "readAll"],
-          ["routines", "readAll"],
+          ["wiki", "readAll"],
         ],
       },
     ]);
@@ -194,7 +198,7 @@ describeDatabase("API keys after the owner's role loses API & Webhooks read acce
         systemRole: false,
         permissions: [
           ["api", "readAll"],
-          ["routines", "readAll"],
+          ["wiki", "readAll"],
         ],
       },
     ]);

@@ -1,5 +1,6 @@
 import type { RecordMutation } from "@/features/records/record-query.schema";
 import type { RecordRef, RecordScalar } from "@/features/records/record-model.schema";
+import type * as RecordTransferSchemaModule from "@/features/data-transfer/record-transfer.schema";
 
 import ExcelJS from "exceljs";
 import { PermissionService } from "@/core/base/permission.service";
@@ -9,6 +10,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
 import { PrismaBillingUsageRepo } from "@/features/billing-usage/prisma-billing-usage.repository";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 
 vi.mock("@/env", () => ({
   env: {
@@ -18,6 +20,16 @@ vi.mock("@/env", () => ({
     NODE_ENV: "test",
   },
 }));
+const exportLimit = vi.hoisted(() => ({ records: null as number | null }));
+vi.mock("@/features/data-transfer/record-transfer.schema", async (importOriginal) => {
+  const actual = await importOriginal<typeof RecordTransferSchemaModule>();
+  return {
+    ...actual,
+    get RECORD_EXPORT_LIMIT() {
+      return exportLimit.records ?? actual.RECORD_EXPORT_LIMIT;
+    },
+  };
+});
 vi.mock("next-intl/server", () => ({
   getLocale: () => Promise.resolve("en"),
   getTranslations: () => Promise.resolve(Object.assign((key: string) => key, { raw: (key: string) => key })),
@@ -226,6 +238,24 @@ describeDatabase("record workbook export", () => {
       payload: { typeId: f.id("deal"), rowCount: 2, truncated: false, scope: "view" },
     };
     expect(events).toMatchObject([exported, exported]);
+  });
+
+  it("refuses a list above the export limit with a message that names the limits, not a recalculation", async () => {
+    const f = await workspace();
+    await f.create("deal", "First deal");
+    await f.create("deal", "Second deal");
+    exportLimit.records = 1;
+    try {
+      const refused = await f.exportJson(f.id("deal"));
+      expect(refused.ok).toBe(false);
+      if (refused.ok) return;
+      expect(refused.error.issues[0]).toMatchObject({
+        message: "recordExportTooLarge",
+        params: expect.objectContaining({ error: CustomErrorCode.recordExportTooLarge }),
+      });
+    } finally {
+      exportLimit.records = null;
+    }
   });
 
   it("never exports another workspace's records or lists", async () => {

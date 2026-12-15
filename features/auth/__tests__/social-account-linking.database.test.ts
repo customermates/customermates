@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 
@@ -269,5 +269,58 @@ describeDatabase("unverified account access against the database", { timeout: 12
       consents: 1,
       emailVerified: true,
     });
+  });
+
+  it("refuses a password sign-in to an unconfirmed address with the same answer as a wrong password", async () => {
+    const prisma = await db();
+    const { auth } = await import("@/core/auth/better-auth");
+    const context = await auth.$context;
+    const unverified = await seedUser({ emailVerified: false });
+    const verified = await seedUser({ emailVerified: true });
+    const password = "CorrectHorse123!";
+    for (const id of [unverified.id, verified.id]) {
+      await prisma.authAccount.updateMany({
+        where: { userId: id, providerId: "credential" },
+        data: { password: await context.password.hash(password) },
+      });
+    }
+
+    const refused = await auth.api
+      .signInEmail({ body: { email: unverified.email, password } })
+      .catch((error: unknown) => error);
+    const wrong = await auth.api
+      .signInEmail({ body: { email: verified.email, password: "WrongHorse123!" } })
+      .catch((error: unknown) => error);
+
+    expect(refused).toMatchObject({ statusCode: 401, body: { code: "INVALID_EMAIL_OR_PASSWORD" } });
+    expect((refused as { body: unknown }).body).toEqual((wrong as { body: unknown }).body);
+    await expect(auth.api.signInEmail({ body: { email: verified.email, password } })).resolves.toMatchObject({
+      user: { id: verified.id },
+    });
+  });
+
+  it("drops a password set before the address was proven and every session once a sign-in link proves it", async () => {
+    const { auth } = await import("@/core/auth/better-auth");
+    const { AuthService } = await import("@/features/auth/auth.service");
+    let link = "";
+    const send = vi.spyOn(AuthService.prototype, "sendMagicLinkEmail").mockImplementation((args) => {
+      link = args.url;
+      return Promise.resolve();
+    });
+    const seeded = await seedUser({ emailVerified: false });
+    try {
+      await auth.api.signInMagicLink({ body: { email: seeded.email, name: seeded.email }, headers: new Headers() });
+      const token = new URL(link).searchParams.get("token") ?? "";
+
+      await auth.api.magicLinkVerify({ query: { token }, headers: new Headers() }).catch(() => undefined);
+
+      const after = await snapshot(seeded.id);
+      expect(after.emailVerified).toBe(true);
+      expect(after.providers).toEqual(["microsoft"]);
+      expect(after.sessionIds).not.toContain(seeded.sessionId);
+      expect(after).toMatchObject({ apiKeys: 0, tokens: 0, consents: 0 });
+    } finally {
+      send.mockRestore();
+    }
   });
 });

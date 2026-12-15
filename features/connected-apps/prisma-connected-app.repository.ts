@@ -33,7 +33,7 @@ export class PrismaConnectedAppRepo extends TenantRepository implements Connecte
         select: { clientId: true, name: true, metadata: true },
       }),
       this.prisma.oauthAccessToken.findMany({
-        where: { ...scope, companyId: null },
+        where: { ...scope, accountWide: true },
         distinct: ["clientId"],
         select: { clientId: true },
       }),

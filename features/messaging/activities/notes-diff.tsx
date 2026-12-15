@@ -7,6 +7,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
+import { markdownImageComponents } from "@/components/editor/markdown-image";
 import { cn } from "@/core/utils/cn";
 
 const CONTEXT_LINES = 2;
@@ -142,7 +143,9 @@ export function NotesDiff({ previous, current }: Props) {
                 <div className="min-w-0 flex-1">
                   {line.trim() ? (
                     <div className="prose prose-sm dark:prose-invert max-w-none *:my-0">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{line}</ReactMarkdown>
+                      <ReactMarkdown components={markdownImageComponents} remarkPlugins={[remarkGfm]}>
+                        {line}
+                      </ReactMarkdown>
                     </div>
                   ) : (
                     <span className="block">&nbsp;</span>

@@ -48,6 +48,7 @@ async function client(name: string) {
 async function token(args: {
   userId: string;
   companyId: string | null;
+  accountWide?: boolean;
   clientId: string;
   createdAt?: Date;
   refreshTokenExpiresAt?: Date;
@@ -63,6 +64,7 @@ async function token(args: {
       clientId: args.clientId,
       userId: args.userId,
       companyId: args.companyId,
+      accountWide: args.accountWide ?? false,
       scopes: "openid offline_access",
       createdAt,
       updatedAt: createdAt,
@@ -111,8 +113,9 @@ describeDatabase("connected AI apps against the database", { timeout: 120_000 },
     await token({ userId: me.id, companyId: workspace, clientId: chatgpt, createdAt: days(-1) });
     await token({ userId: me.id, companyId: workspace, clientId: stale, createdAt: days(-90) });
     await token({ userId: me.id, companyId: otherWorkspace, clientId: cursor });
-    await token({ userId: me.id, companyId: null, clientId: cursor });
+    await token({ userId: me.id, companyId: workspace, accountWide: true, clientId: cursor });
     await token({ userId: colleague.id, companyId: workspace, clientId: cursor });
+    await token({ userId: me.id, companyId: null, clientId: chatgpt });
 
     const result = await inWorkspace(workspace, me, () =>
       new GetConnectedAppsInteractor(new PrismaConnectedAppRepo(), signedIn(me)).invoke(),
@@ -125,6 +128,7 @@ describeDatabase("connected AI apps against the database", { timeout: 120_000 },
       lastActiveAt: lastRefreshed,
     });
     expect(result.data.find((app) => app.id === cursor)?.accountWide).toBe(true);
+    expect(result.data.find((app) => app.id === chatgpt)?.accountWide).toBe(false);
   });
 
   it("disconnects one app of one member across the account and forgets its consent", async () => {

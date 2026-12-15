@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { emojiFlag } from "@/core/utils/emoji-flag";
+import { flagImageSrc } from "@/core/utils/flag-image";
 
 type Props = {
   countryKey: string;
@@ -23,7 +24,7 @@ export function FormAutocompleteCountryItem({ countryKey, label, size = "md" }: 
           <AvatarImage
             alt={t("Common.imageAlt.countryFlag", { country: label })}
             className="rounded-[inherit] object-cover"
-            src={`https://flagcdn.com/${countryKey.toLowerCase()}.svg`}
+            src={flagImageSrc(countryKey)}
           />
         )}
 

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 
 import { NOT_ACTIVE_REASONS } from "./workspace-activation";
+import { OperatorReadReasonSchema } from "./operator.schema";
 import { PLAN_IDS } from "@/core/commercial/plan-catalog";
 import { SignupCampaignSchema } from "@/features/acquisition/signup-campaign";
 import { TeamSizeSchema } from "@/features/onboarding-funnel/team-size";
@@ -15,6 +16,7 @@ export const GetOperatorBillingUsageSchema = z
   .object({
     month: BillingUsageMonthSchema,
     companyId: z.uuid().optional(),
+    reason: OperatorReadReasonSchema,
   })
   .strict();
 export type GetOperatorBillingUsageData = z.infer<typeof GetOperatorBillingUsageSchema>;

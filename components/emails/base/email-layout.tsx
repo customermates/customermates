@@ -36,9 +36,12 @@ const config = {
 
 const PRODUCTION_LOGO_URL = `${env.BASE_URL}/images/email/customermates-icon@2x.png`;
 
+export type EmailSenderIdentity = { name: string; contactEmail?: string | null };
+
 export type EmailLayoutSharedProps = {
   logoUrl?: string | null;
   brandName?: string;
+  sender?: EmailSenderIdentity;
   locale: AppLocale;
   layoutCopy: EmailLayoutCopy;
 };
@@ -55,6 +58,7 @@ export function EmailLayout({
   title,
   logoUrl = PRODUCTION_LOGO_URL,
   brandName = EMAIL_BRAND,
+  sender,
   locale,
   layoutCopy,
   children,
@@ -110,23 +114,44 @@ export function EmailLayout({
 
             <Hr style={{ margin: "32px 0 20px", border: "none", borderTop: `1px solid ${EMAIL_RULE}` }} />
 
-            <Section>
-              <Text style={{ margin: 0, fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
-                <span>© {year} Customermates · </span>
+            {sender ? (
+              <Section data-email-sender="">
+                <Text style={{ margin: 0, fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
+                  <span>{sender.name}</span>
 
-                <span>{layoutCopy.tagline}</span>
-              </Text>
+                  {sender.contactEmail ? (
+                    <>
+                      <span> · </span>
 
-              {env.NODE_ENV !== "production" || env.APP_MODE !== "self-hosted" ? (
-                <Text style={{ margin: "6px 0 0", fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
-                  <span>Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim, {layoutCopy.country} · </span>
-
-                  <a href="mailto:mail@customermates.com" style={{ color: EMAIL_MUTED, textDecoration: "underline" }}>
-                    mail@customermates.com
-                  </a>
+                      <a
+                        href={`mailto:${sender.contactEmail}`}
+                        style={{ color: EMAIL_MUTED, textDecoration: "underline" }}
+                      >
+                        {sender.contactEmail}
+                      </a>
+                    </>
+                  ) : null}
                 </Text>
-              ) : null}
-            </Section>
+              </Section>
+            ) : (
+              <Section>
+                <Text style={{ margin: 0, fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
+                  <span>© {year} Customermates · </span>
+
+                  <span>{layoutCopy.tagline}</span>
+                </Text>
+
+                {env.NODE_ENV !== "production" || env.APP_MODE !== "self-hosted" ? (
+                  <Text style={{ margin: "6px 0 0", fontSize: "12px", lineHeight: "18px", color: EMAIL_MUTED }}>
+                    <span>Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim, {layoutCopy.country} · </span>
+
+                    <a href="mailto:mail@customermates.com" style={{ color: EMAIL_MUTED, textDecoration: "underline" }}>
+                      mail@customermates.com
+                    </a>
+                  </Text>
+                ) : null}
+              </Section>
+            )}
           </Container>
         </Body>
       </Tailwind>

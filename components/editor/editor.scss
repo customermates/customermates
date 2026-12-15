@@ -232,6 +232,30 @@
     text-decoration: underline;
     word-break: break-all;
   }
+
+  .editor-image-remote {
+    border: 1px dashed var(--border);
+    border-radius: 0.375rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    font-size: 0.875em;
+    padding: 0.25em 0.75em;
+    word-break: break-all;
+
+    &:hover {
+      background-color: var(--muted);
+      color: var(--foreground);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .editor-image.ProseMirror-selectednode .editor-image-remote {
+    outline: 2px solid var(--primary);
+  }
 }
 
 .email-markdown-editor .tiptap {

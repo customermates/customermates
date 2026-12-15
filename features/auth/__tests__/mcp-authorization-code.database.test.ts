@@ -31,11 +31,11 @@ async function seedUser() {
   return id;
 }
 
-async function seedClient() {
+async function seedClient(redirectUrls = REDIRECT_URI) {
   const prisma = await db();
   const clientId = `client-${randomUUID()}`;
   await prisma.oauthApplication.create({
-    data: { id: randomUUID(), name: "Consent client", clientId, redirectUrls: REDIRECT_URI, type: "public" },
+    data: { id: randomUUID(), name: "Consent client", clientId, redirectUrls, type: "public" },
   });
   createdClientIds.push(clientId);
   return clientId;
@@ -47,6 +47,7 @@ async function seedAuthorizationCode(args: {
   verifier: string;
   requireConsent: boolean;
   expiresInMs?: number;
+  redirectURI?: string;
 }) {
   const prisma = await db();
   const code = randomUUID();
@@ -56,7 +57,7 @@ async function seedAuthorizationCode(args: {
       identifier: code,
       value: JSON.stringify({
         clientId: args.clientId,
-        redirectURI: REDIRECT_URI,
+        redirectURI: args.redirectURI ?? REDIRECT_URI,
         scope: ["openid", "offline_access"],
         userId: args.userId,
         authTime: Date.now(),
@@ -95,6 +96,20 @@ async function exchange(args: { code: string; clientId: string; verifier: string
     },
     format,
   );
+}
+
+async function registerClient(body: Record<string, unknown>) {
+  const { auth } = await import("@/core/auth/better-auth");
+  const response = await auth.handler(
+    new Request("http://localhost:4000/api/auth/mcp/register", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token_endpoint_auth_method: "none", ...body }),
+    }),
+  );
+  const json = (await response.json()) as Record<string, unknown>;
+  if (typeof json.client_id === "string") createdClientIds.push(json.client_id);
+  return { status: response.status, json };
 }
 
 async function serviceSignedInAs(userId: string | null) {
@@ -450,6 +465,94 @@ describeDatabase("MCP authorization codes against the database", { timeout: 120_
     expect(callback.searchParams.has("code")).toBe(false);
     expect(await codeExists(consentCode)).toBe(false);
   });
+
+  it("refuses to authorize toward a redirect URI registered before the rules, instead of redirecting there", async () => {
+    const clientId = await seedClient("/dashboard");
+    const { auth } = await import("@/core/auth/better-auth");
+    const query = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: "/dashboard",
+      response_type: "code",
+      code_challenge: "a".repeat(43),
+      code_challenge_method: "S256",
+      state: "s",
+    });
+
+    const response = await auth.handler(
+      new Request(`http://localhost:4000/api/auth/mcp/authorize?${query.toString()}`),
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.headers.get("location")).toBeNull();
+    expect(await response.json()).toMatchObject({ error: "invalid_request" });
+  });
+
+  it("registers a client whose redirect URIs are https, loopback http or the app's own scheme", async () => {
+    const redirectUris = [
+      "https://client.example.test/callback",
+      "http://127.0.0.1:1455/auth/callback",
+      "http://localhost:54545/callback",
+      "http://[::1]:8080/callback",
+      "cursor://anysphere.cursor-mcp/oauth/callback",
+    ];
+
+    const { status, json } = await registerClient({ client_name: "Accepted client", redirect_uris: redirectUris });
+
+    expect(status).toBe(201);
+    const prisma = await db();
+    const stored = await prisma.oauthApplication.findUnique({ where: { clientId: String(json.client_id) } });
+    expect(stored?.redirectUrls).toBe(redirectUris.join(","));
+  });
+
+  it.each([
+    ["a relative path", ["/dashboard"]],
+    ["text that is not a URI", ["not a uri"]],
+    ["a file URL", ["file:///etc/passwd"]],
+    ["a blob URL", ["blob:http://localhost:4000/x"]],
+    ["plain http to a non-loopback host", ["http://evil.example.test/cb"]],
+    ["user credentials before the host", ["https://localhost:4000@evil.example.test/cb"]],
+    ["a fragment", ["https://client.example.test/cb#fragment"]],
+    ["a redirect URI of 20,000 characters", [`https://client.example.test/${"a".repeat(20_000)}`]],
+    ["eleven redirect URIs", Array.from({ length: 11 }, (_, i) => `https://client.example.test/cb/${i}`)],
+  ])("refuses to register a client with %s and stores nothing", async (_label, redirectUris) => {
+    const clientName = `Refused client ${randomUUID()}`;
+
+    const { status, json } = await registerClient({ client_name: clientName, redirect_uris: redirectUris });
+
+    expect(status).toBe(400);
+    expect(json).toMatchObject({ error: "invalid_redirect_uri", error_description: expect.any(String) });
+    expect(json.client_id).toBeUndefined();
+    const prisma = await db();
+    expect(await prisma.oauthApplication.count({ where: { name: clientName } })).toBe(0);
+  });
+
+  it.each([true, false])(
+    "refuses the consent decision of a client registered with an unusable redirect URI and forgets it (accept: %s)",
+    async (accept) => {
+      const userId = await seedUser();
+      const clientId = await seedClient("/dashboard");
+      const consentCode = await seedAuthorizationCode({
+        userId,
+        clientId,
+        verifier: randomUUID(),
+        requireConsent: true,
+        redirectURI: "/dashboard",
+      });
+      const service = await serviceSignedInAs(userId);
+      const { failureUnwindCause } = await import("@/core/validation/failure-unwind");
+
+      const decision = service.decideMcpConsent({ consentCode, accept, companyId: null, accountWide: true });
+      const error = await decision.then(
+        () => null,
+        (reason: unknown) => reason,
+      );
+
+      expect(failureUnwindCause(error)).toMatchObject({ code: "mcpRedirectUriUnusable", failureKind: "validation" });
+      expect(await codeExists(consentCode)).toBe(false);
+      const prisma = await db();
+      expect(await prisma.oauthConsent.count({ where: { userId, clientId } })).toBe(0);
+    },
+  );
 
   it("does not expose the library consent endpoint that skips account-state checks", async () => {
     const { auth } = await import("@/core/auth/better-auth");

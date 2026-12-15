@@ -204,8 +204,12 @@ async function runLocal() {
     const url = await recreateDatabase(cluster, database, setup.template);
     const port = await freePort();
     const shardRunId = `${runId}-${target}-${shard}`;
+    // Self-hosted runs with an address service (record-address.spec.ts serves it from this loopback port), cloud
+    // without one, so both the lookup and the hand-entered address flows run in every full verification.
+    const addressLookup = mode === "self-hosted" ? { ADDRESS_LOOKUP_URL: `http://127.0.0.1:${await freePort()}` } : {};
     const env = cleanEnvironment({
       ...e2eEnvironment(mode, { baseUrl: `http://127.0.0.1:${port}`, databaseUrl: url, secret: setup.copy.secret }),
+      ...addressLookup,
       CRM_E2E_RUN_ID: shardRunId,
       CRM_E2E_RETRIES: options.retries,
       CRM_E2E_WORKERS: options.workers,

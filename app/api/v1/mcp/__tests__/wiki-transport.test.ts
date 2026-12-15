@@ -45,18 +45,24 @@ vi.mock("@/features/mcp-tools/docs.mcp-tools", () => ({
 import { createMcpRoute } from "../mcp-route-utils";
 import { fetchTool, searchTool } from "@/features/mcp-tools/deep-research.mcp-tools";
 import { registerWikiMcpResources } from "@/features/mcp-tools/wiki.mcp-resources";
+import {
+  UNTRUSTED_RECORD_TEXT_CLOSE,
+  UNTRUSTED_RECORD_TEXT_HANDLING,
+  UNTRUSTED_RECORD_TEXT_OPEN,
+} from "@/features/mcp-tools/untrusted-record-content";
 
 const PAGE_ID = "10000000-0000-4000-8000-000000000001";
 const LINKED_ID = "10000000-0000-4000-8000-000000000002";
 const CREATED_AT = new Date("2026-09-20T09:00:00.000Z");
 const UPDATED_AT = new Date("2026-09-20T10:00:00.000Z");
+const VERIFIED_AT = new Date("2026-09-20T11:00:00.000Z");
 const page = {
   id: PAGE_ID,
   title: "Company voice",
   markdown: `Use plain language. Read [Support](/wiki?page=${LINKED_ID}).`,
   kind: "knowledge" as const,
   whenToUse: null,
-
+  verifiedAt: VERIFIED_AT as Date | null,
   createdAt: CREATED_AT,
   updatedAt: UPDATED_AT,
 };
@@ -73,6 +79,7 @@ const catalog = {
       title: page.title,
       excerpt: "Use plain language.",
       url: `http://localhost:4105/w/acme/wiki?page=${PAGE_ID}`,
+      verifiedAt: VERIFIED_AT,
       createdAt: CREATED_AT,
       updatedAt: UPDATED_AT,
     },
@@ -154,6 +161,7 @@ beforeEach(() => {
           title: page.title,
           snippet: "**plain** language",
           offset: 0,
+          verifiedAt: VERIFIED_AT,
           createdAt: CREATED_AT,
           updatedAt: UPDATED_AT,
         },
@@ -227,7 +235,39 @@ describe("Wiki MCP transport", () => {
     );
     const pageContent = (pageRead.data?.result as { contents: Array<{ text: string }> }).contents[0];
     expect(pageContent?.text).toContain(`http://localhost:4105/w/acme/wiki?page=${LINKED_ID}`);
+    expect(pageContent?.text).not.toContain(UNTRUSTED_RECORD_TEXT_OPEN);
     expect(calls.get).toHaveBeenCalledWith({ id: PAGE_ID });
+  });
+
+  it("marks the text of unverified pages in the catalog and page resources", async () => {
+    calls.get.mockResolvedValue({ ok: true, data: { ...page, verifiedAt: null } });
+    calls.catalog.mockResolvedValue({
+      ok: true,
+      data: { ...catalog, items: [{ ...catalog.items[0], verifiedAt: undefined }] },
+    });
+    const { handler, sessionId } = await initializedHandler();
+
+    const catalogRead = await rpc(
+      handler,
+      requestBody("resources/read", 2, { uri: "customermates://wiki/catalog?page=1" }),
+      sessionId,
+    );
+    const catalogContent = JSON.parse(
+      (catalogRead.data?.result as { contents: Array<{ text: string }> }).contents[0]?.text ?? "{}",
+    ) as { items: Array<{ excerpt: string }>; untrustedTextHandling?: string };
+    expect(catalogContent.items[0]?.excerpt).toBe(
+      `${UNTRUSTED_RECORD_TEXT_OPEN}\nUse plain language.\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
+    );
+    expect(catalogContent.untrustedTextHandling).toBe(UNTRUSTED_RECORD_TEXT_HANDLING);
+
+    const pageRead = await rpc(
+      handler,
+      requestBody("resources/read", 3, { uri: `customermates://wiki/page/${PAGE_ID}` }),
+      sessionId,
+    );
+    const pageText = (pageRead.data?.result as { contents: Array<{ text: string }> }).contents[0]?.text ?? "";
+    expect(pageText.startsWith(`${UNTRUSTED_RECORD_TEXT_OPEN}\nUse plain language.`)).toBe(true);
+    expect(pageText.endsWith(`\n${UNTRUSTED_RECORD_TEXT_CLOSE}`)).toBe(true);
   });
 
   it("supports the standard search → fetch → linked fetch journey over HTTP", async () => {

@@ -1019,6 +1019,14 @@ export class PrismaUserRepo
     return welcomedEarlier === 0;
   }
 
+  @BypassTenantGuard
+  async releaseWelcomeEmailClaimUnscoped(args: { userIds: string[]; sentAt: Date }) {
+    await this.prisma.user.updateMany({
+      where: { id: { in: args.userIds }, welcomeEmailSentAt: args.sentAt },
+      data: { welcomeEmailSentAt: null },
+    });
+  }
+
   async claimTrialExpiredOfferSent(args: { userId: string; sentAt: Date }) {
     const { userId, sentAt } = args;
     const result = await this.prisma.user.updateMany({
@@ -1027,6 +1035,14 @@ export class PrismaUserRepo
     });
 
     return result.count > 0;
+  }
+
+  @BypassTenantGuard
+  async releaseTrialExpiredOfferClaimUnscoped(args: { userId: string; sentAt: Date }) {
+    await this.prisma.user.updateMany({
+      where: { id: args.userId, trialExpiredOfferSentAt: args.sentAt },
+      data: { trialExpiredOfferSentAt: null },
+    });
   }
 
   @Transaction

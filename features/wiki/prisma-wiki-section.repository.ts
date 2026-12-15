@@ -356,6 +356,7 @@ export class PrismaWikiSectionRepo
         markdown: true,
         kind: true,
         whenToUse: true,
+        verifiedAt: true,
         createdAt: true,
         updatedAt: true,
       },

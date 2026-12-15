@@ -20,7 +20,7 @@ const LEGAL_COPY_MESSAGES = [
 
 const REMOVED_SUBJECTS = ["newsletter", "zoom", "supabase", "komoot"];
 
-const EXTERNAL_IMAGE_HOSTS = [
+const RETIRED_IMAGE_HOSTS = [
   "flagcdn.com",
   "uneed.best",
   "b.sf-syn.com",
@@ -190,14 +190,14 @@ describe("legal documents describe only what the product does", () => {
     );
     expect(privacy).toMatch(
       {
-        en: /Reporting is not automatic/i,
-        de: /Rückmeldung erfolgt nicht automatisch/i,
-        fr: /Le retour d’information n’est pas automatique/i,
-        it: /Il ritorno di informazioni non avviene automaticamente/i,
-        es: /La comunicación no es automática/i,
-        pt: /O informe não é automático/i,
-        pl: /Zgłoszenie nie następuje automatycznie/i,
-        nl: /terugmelding gebeurt niet automatisch/i,
+        en: /Reporting is automatic\. After you choose Allow, a daily automated run.*only before the identifier expires and only to the advertising platform that issued the identifier/is,
+        de: /Rückmeldung erfolgt automatisch\. Nach Ihrer Auswahl „Erlauben“ übermittelt ein täglicher automatischer Lauf.*nur vor Ablauf der Kennung und nur an die Werbeplattform, die die Kennung ausgegeben hat/is,
+        fr: /Le retour d’information est automatique\. Après votre choix.*uniquement avant l’expiration de l’identifiant et uniquement à la plateforme publicitaire qui a émis l’identifiant/is,
+        it: /Il ritorno di informazioni avviene automaticamente\. Dopo la scelta.*solo prima della scadenza dell’identificativo e solo alla piattaforma pubblicitaria che ha emesso l’identificativo/is,
+        es: /La comunicación es automática\. Tras tu elección.*solo antes de que caduque el identificador y solo a la plataforma publicitaria que emitió el identificador/is,
+        pt: /O informe é automático\. Após a sua escolha.*apenas antes da expiração do identificador e apenas para a plataforma de publicidade que emitiu o identificador/is,
+        pl: /Zgłoszenie następuje automatycznie\. Po Twoim wyborze.*wyłącznie przed wygaśnięciem identyfikatora i wyłącznie do platformy reklamowej, która wydała identyfikator/is,
+        nl: /terugmelding gebeurt automatisch\. Na je keuze.*alleen vóór het verlopen van de ID en alleen naar het advertentieplatform dat de ID heeft uitgegeven/is,
       }[name],
     );
     expect(privacy).toMatch(/cm_ad_attribution/);
@@ -268,27 +268,11 @@ describe("legal documents describe only what the product does", () => {
     );
   });
 
-  it.each(CONTENT_LOCALES)("privacy and subprocessors (%s) disclose every external image host", (name) => {
-    const privacy = legal(name, "privacy");
-    const subprocessors = legal(name, "subprocessors");
-
-    for (const host of EXTERNAL_IMAGE_HOSTS) {
-      expect(privacy, `${name}/privacy is missing ${host}`).toContain(host);
-      expect(subprocessors, `${name}/subprocessors is missing ${host}`).toContain(host);
+  it.each(CONTENT_LOCALES)("privacy and subprocessors (%s) name no retired external image host", (name) => {
+    for (const host of RETIRED_IMAGE_HOSTS) {
+      expect(legal(name, "privacy"), `${name}/privacy still names ${host}`).not.toContain(host);
+      expect(legal(name, "subprocessors"), `${name}/subprocessors still names ${host}`).not.toContain(host);
     }
-
-    expect(privacy).toMatch(
-      {
-        en: /IP address.*image URL.*browser.*referr/i,
-        de: /IP-Adresse.*Bild-URL.*Browser.*verweis/i,
-        fr: /adresse IP.*URL de l’image.*navigateur.*référent/i,
-        it: /indirizzo IP.*URL dell’immagine.*browser.*referrer/i,
-        es: /dirección IP.*URL de la imagen.*navegador.*referrer/i,
-        pt: /endereço IP.*URL da imagem.*navegador.*referrer/i,
-        pl: /adres IP.*adres URL.*obrazu.*przeglądarki.*referrer/i,
-        nl: /IP-adres.*afbeeldings-URL.*browser.*referrer/i,
-      }[name],
-    );
   });
 
   it.each(CONTENT_LOCALES)("legal documents (%s) cover the implemented Unipile social and sales scope", (name) => {
@@ -920,7 +904,7 @@ describe("managed service and independent self-hosting stay separated", () => {
         nl: /toewijzen van aangebrachte bezoeken en aankopen.*toekennen van commissies/is,
       }[name],
     );
-    expect(text).toMatch(
+    expect(text).not.toMatch(
       {
         en: /ordinary network-request data.*without an affiliate code/is,
         de: /Netzwerk-Anfragedaten.*ohne Affiliate-Code/is,
@@ -932,6 +916,19 @@ describe("managed service and independent self-hosting stay separated", () => {
         nl: /gewone netwerkverzoekgegevens.*ook zonder affiliatecode/is,
       }[name],
     );
+    const referralOnly = {
+      en: /only on a visit through an affiliate link/i,
+      de: /nur bei einem Besuch über einen Affiliate-Link/i,
+      fr: /uniquement lors d’une visite par un lien d’affiliation/i,
+      it: /solo durante una visita tramite un link di affiliazione/i,
+      es: /una visita a través de un enlace de afiliado/i,
+      pt: /em uma visita por meio de um link de afiliado/i,
+      pl: /podczas wizyty przez link (?:afiliacyjny|partnerski)/i,
+      nl: /bij een bezoek via een affiliatelink/i,
+    }[name];
+    expect(legal(name, "privacy")).toMatch(referralOnly);
+    expect(legal(name, "subprocessors")).toMatch(referralOnly);
+    expect(affiliate(name)).toMatch(referralOnly);
     expect(legal(name, "privacy")).toMatch(
       /§ 25(?:\(1\)| Abs\. 1| al\. 1|, comma 1,|, apartado 1,|, nº 1, da| ust\. 1| lid 1) TDDDG/,
     );
@@ -1061,7 +1058,7 @@ describe("managed service and independent self-hosting stay separated", () => {
     );
     expect(staticLayout).not.toContain('from "next/script"');
     expect(staticLayout).not.toMatch(/<script\b/);
-    expect(affiliateScript).toContain("scheduleLemonSqueezyAffiliate(window, document)");
+    expect(affiliateScript).toContain("loadLemonSqueezyAffiliateOnReferral(window, document)");
     expect(affiliateLoader).toContain('LEMON_SQUEEZY_AFFILIATE_SCRIPT_SRC = "https://lmsqueezy.com/affiliate.js"');
     expect(affiliateLoader).toContain('LEMON_SQUEEZY_AFFILIATE_STORE = "customermates"');
     expect(affiliateLoader).toContain('LEMON_SQUEEZY_REFERRAL_PARAM = "aff"');

@@ -20,6 +20,7 @@ const Schema = z.object({
   type: z.enum(["message.new", "message.update"]),
   account_id: z.string(),
   connectedAccountId: z.uuid().optional(),
+  receivedAt: z.date().optional(),
   payload: UnipileMessageSchema,
 });
 type Payload = z.infer<typeof Schema>;
@@ -56,6 +57,12 @@ export class ProcessMessageNewWebhookInteractor {
     });
     await synchronizeInboundAvatar(this.avatars, account.companyId, result);
     if (result.isEcho || result.isDuplicate) return;
+
+    const storedBeforeThisWebhook =
+      envelope.type === "message.new" &&
+      envelope.receivedAt !== undefined &&
+      result.message.createdAt < envelope.receivedAt;
+    if (storedBeforeThisWebhook) return;
 
     await this.eventService.publish(
       envelope.type === "message.update"

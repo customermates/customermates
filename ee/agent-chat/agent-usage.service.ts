@@ -213,6 +213,7 @@ export class AgentUsageService {
       plan: subscription.plan,
       status: subscription.status,
       trialEndDate: subscription.trialEndDate,
+      currentPeriodEnd: subscription.currentPeriodEnd,
       creditAnchorAt: subscription.agentCreditAnchorAt ?? subscription.createdAt,
       enterpriseCreditsPerUser: subscription.enterpriseAgentCreditsPerUser,
       activeSeatAt: user.agentCreditActivatedAt,

@@ -15,7 +15,12 @@ import { serializeInteractorFailure } from "@/core/validation/validation.utils";
 const ACTIVE_TRIAL = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 const EXPIRED_TRIAL = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-function makeService(subscription: { status: string; trialEndDate: Date | null; plan: string }) {
+function makeService(subscription: {
+  status: string;
+  trialEndDate: Date | null;
+  plan: string;
+  currentPeriodEnd?: Date | null;
+}) {
   const findSubscription = vi.fn().mockResolvedValue(subscription);
   return {
     service: new EntitlementService({ findSubscription } as never),
@@ -63,6 +68,26 @@ describe('EntitlementService.require("messaging")', () => {
       plan: "pro",
     });
     expect(await service.require("messaging")).toBeNull();
+  });
+
+  it("keeps the inbox and Mate of a cancelled subscription until its paid period ends", async () => {
+    const paidUntilNextWeek = makeService({
+      status: "cancelled",
+      trialEndDate: null,
+      plan: "pro",
+      currentPeriodEnd: ACTIVE_TRIAL,
+    });
+    expect(await paidUntilNextWeek.service.require("messaging")).toBeNull();
+    expect(await paidUntilNextWeek.service.require("agentChat")).toBeNull();
+
+    const ended = makeService({
+      status: "cancelled",
+      trialEndDate: null,
+      plan: "pro",
+      currentPeriodEnd: EXPIRED_TRIAL,
+    });
+    expect(denialCode(await ended.service.require("messaging"))).toBe("paidSubscriptionRequired");
+    expect(denialCode(await ended.service.require("agentChat"))).toBe("paidSubscriptionRequired");
   });
 
   it("denies an unusable subscription with paidSubscriptionRequired", async () => {

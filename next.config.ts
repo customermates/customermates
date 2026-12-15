@@ -12,6 +12,7 @@ import { withWorkflow } from "workflow/next";
 import { env } from "@/env";
 import { frameAncestorsPolicy, fullyQualifiedHostAliases } from "@/core/config/environment";
 import { PUBLIC_FORM_FRAME_POLICY, PUBLIC_FORM_FRAME_SOURCE } from "@/core/config/public-form-frame";
+import { IMAGE_SOURCE_REPORT_HEADERS } from "@/core/config/image-source-report";
 import { permanentAliasRedirects, retiredAppRouteRedirects } from "@/core/seo/route-aliases";
 import { recordFileParserPackages } from "@/features/record-file-index/record-file-parser-packages";
 
@@ -170,6 +171,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Content-Security-Policy", value: frameAncestorsPolicy(env.APP_MODE) },
           { key: "X-Content-Type-Options", value: "nosniff" },
+          ...IMAGE_SOURCE_REPORT_HEADERS,
         ],
       },
       {

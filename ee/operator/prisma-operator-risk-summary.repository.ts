@@ -1,5 +1,5 @@
 import type { OperatorRiskSummaryDto } from "./operator-lists.schema";
-import type { GetOperatorRiskSummaryRepo } from "./get/get-operator-risk-summary.interactor";
+import type { GetOperatorRiskSummaryRepo } from "./get/get-operator-risk-summary.repo";
 
 import { ConversionEventType, SubscriptionStatus as SubscriptionStatusEnum } from "@/generated/prisma";
 

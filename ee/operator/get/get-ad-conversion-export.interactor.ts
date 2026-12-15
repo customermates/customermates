@@ -1,5 +1,6 @@
 import type { AdConversionExportDto } from "../operator-lists.schema";
 import type { GetAdConversionExportRepo } from "./get-ad-conversion-export.repo";
+import type { OperatorReadAuditRepo } from "../operator-read-audit.repo";
 import type { Validated } from "@/core/validation/validation.utils";
 
 import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
@@ -9,12 +10,16 @@ import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 import { failUnavailable } from "@/core/validation/interactor-failure-server";
 import { env } from "@/env";
 import { AdConversionExportDtoSchema } from "../operator-lists.schema";
+import { OPERATOR_AUDIT_ACTION } from "../operator.schema";
 import { googleAdsConversionCsv, isGoogleAdsCsvRow, isGoogleAdsRowWithoutCsvColumn } from "../ad-conversion-csv";
 import { adConversionReferenceSecret, reportableAdConversions } from "../ad-conversion-reporting";
 
 @OperatorInteractor
 export class GetAdConversionExportInteractor {
-  constructor(private readonly repo: GetAdConversionExportRepo) {}
+  constructor(
+    private readonly repo: GetAdConversionExportRepo,
+    private readonly audit: OperatorReadAuditRepo,
+  ) {}
 
   @ValidateOutput(AdConversionExportDtoSchema)
   async invoke(): Validated<AdConversionExportDto> {
@@ -34,6 +39,11 @@ export class GetAdConversionExportInteractor {
       adUserData: "Granted" as const,
       adPersonalization: "Denied" as const,
     }));
+
+    await this.audit.recordReadUnscoped({
+      action: OPERATOR_AUDIT_ACTION.adConversionExportRead,
+      metadata: { rowCount: rows.length },
+    });
 
     return {
       ok: true,

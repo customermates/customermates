@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigationGuard } from "@/core/stores/navigation-guard.context";
 import { cn } from "@/core/utils/cn";
 import { emojiFlag } from "@/core/utils/emoji-flag";
+import { flagImageSrc } from "@/core/utils/flag-image";
 import {
   buildLocalePath,
   flagCodeFor,
@@ -175,7 +176,7 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
                   className="size-5 shrink-0 rounded-full object-cover"
                   height={20}
                   loading="lazy"
-                  src={`https://flagcdn.com/${flagCodeFor(locale).toLowerCase()}.svg`}
+                  src={flagImageSrc(flagCodeFor(locale))}
                   width={20}
                   onError={(event) => {
                     event.currentTarget.style.visibility = "hidden";

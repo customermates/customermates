@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "Opcje InMail i produktów LinkedIn wymagają konta LinkedIn.",
       "linkedinProductUnavailable": "To konto LinkedIn nie ma podłączonego tego produktu.",
       "magicLinkRateLimited": "Dla tego adresu e-mail zażądano zbyt wielu linków do logowania. Odczekaj godzinę lub zaloguj się w inny sposób.",
+      "mcpRedirectUriUnusable": "Aplikacja chce wrócić pod adres, którego Customermates nie akceptuje, więc połączenie zostało anulowane. Połącz aplikację ponownie; jeśli problem się powtórzy, skontaktuj się z jej twórcą.",
       "memberReferenceRequired": "Wskaż członka przez userId lub e-mail.",
       "messageContentRequired": "Dodaj wiadomość lub załącznik.",
       "messageNotFound": "Ta wiadomość nie jest już dostępna.",
@@ -2035,6 +2036,7 @@
       "operatorCreditPrecision": "Użyj w korekcie kredytów najwyżej jednego miejsca po przecinku.",
       "operatorTrialEndRequired": "Daty zakończenia okresu próbnego nie można usunąć, można ją tylko przesunąć. Usunięcie jej zostawiłoby przestrzeń roboczą w okresie próbnym, który nigdy nie wygasa.",
       "operatorUnavailable": "Żądana korekta nie jest dostępna dla bieżącej konfiguracji konta.",
+      "passwordGuessable": "To hasło łatwo odgadnąć. Wybierz takie, które nie jest popularnym hasłem i nie zawiera Twojego adresu e-mail.",
       "passwordInvalid": "Hasło musi mieć od 8 do 128 znaków i zawierać co najmniej jedną wielką literę, jedną małą literę, jedną cyfrę i jeden znak specjalny.",
       "passwordMismatch": "Hasła muszą być takie same.",
       "permissionDenied": "Ta czynność nie jest dostępna z Twoimi obecnymi uprawnieniami.",
@@ -2116,6 +2118,7 @@
       "routineScheduleInvalid": "Ten harmonogram nie jest prawidłowym wyrażeniem cron.",
       "routineScheduleRequired": "Wybierz harmonogram lub jednorazową datę dla tej automatyzacji.",
       "routineScheduleTooFrequent": "Ten harmonogram uruchamia się zbyt często. Zaplanowane automatyzacje mogą działać najwyżej raz na 15 minut.",
+      "routinesCloudOnly": "Rutyny są dostępne tylko w Customermates Cloud. Na instancji self-hosted użyj automatyzacji albo połącz klienta AI przez serwer MCP.",
       "routinesRequireCloud": "Zaplanowane automatyzacje działają w Customermates Cloud. Instancja self-hosted nie może ich uruchamiać.",
       "routinesRequirePlan": "Zaplanowane automatyzacje nie są częścią planu Free. Przejdź na plan Starter ({price} za użytkownika miesięcznie), aby z nich korzystać.",
       "routineTestRequiresEnabled": "Aktywuj automatyzację, zanim ją przetestujesz.",
@@ -2186,6 +2189,7 @@
       "wikiEditTextAmbiguous": "Tekst do zastąpienia występuje więcej niż raz. Dodaj więcej otaczającego tekstu, aby pasował do jednego miejsca.",
       "wikiEditTextNotFound": "Tekstu do zastąpienia nie ma na stronie. Skopiuj go dokładnie ze świeżego odczytu strony.",
       "wikiGuideExists": "Ta Baza wiedzy ma już Przewodnik operacyjny. Zaktualizuj istniejący przewodnik.",
+      "wikiMarkedText": "Tekst strony Bazy wiedzy nie może zawierać wierszy znaczników niezaufanej treści, które wyniki narzędzi umieszczają wokół tekstu. Usuń te wiersze znaczników i wyślij sam tekst strony.",
       "wikiNotEmpty": "Ta czynność wymaga pustej Bazy wiedzy.",
       "wikiPageConflict": "Ta strona Bazy wiedzy zmieniła się po jej otwarciu. Załaduj ją ponownie i spróbuj jeszcze raz.",
       "wikiPageNotFound": "Nie znaleziono strony Bazy wiedzy lub brak do niej dostępu.",
@@ -2269,6 +2273,17 @@
         },
         "relation": {
           "created": "Powiązanie utworzone"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Wyświetlono rozliczane użycie"
+        },
+        "users": {
+          "detail": "Wyświetlono konto członka"
+        },
+        "workspace": {
+          "read": "Wyświetlono przestrzeń roboczą"
         }
       },
       "public_link": {
@@ -3458,6 +3473,7 @@
     "imageUrlPrompt": "Wpisz adres URL obrazu",
     "italic": "Kursywa",
     "link": "Link",
+    "loadRemoteImage": "Wczytaj obraz z {host}",
     "noResults": "Brak wyników",
     "normalText": "Zwykły tekst",
     "numberedList": "Lista numerowana",
@@ -3922,7 +3938,7 @@
     "saved": "Przychodzący webhook zapisany",
     "security": "Weryfikacja podpisu",
     "signatureHeader": "Nagłówek podpisu",
-    "signatureHelp": "Przy ustawionym sekrecie podpisu każde żądanie musi przesłać w tym nagłówku szesnastkowy HMAC-SHA256 surowej treści. Treści powyżej 256 KB są odrzucane.",
+    "signatureHelp": "Przy ustawionym sekrecie podpisu każde żądanie musi przesłać w tym nagłówku t=…,v1=…: czas Unix w sekundach i szesnastkowy HMAC-SHA256 z tego czasu, kropki i surowej treści. Żądania podpisane ponad 5 minut przed lub po czasie serwera są odrzucane, podobnie jak treści powyżej 256 KB.",
     "signingSecret": "Sekret podpisu (opcjonalnie)",
     "test": "Zapisz i przetestuj na przykładzie",
     "url": "Tajny adres",
@@ -4658,8 +4674,10 @@
     "navigation": "Dziennik audytu",
     "values": {
       "action": {
+        "adConversionExportRead": "Eksport konwersji reklamowych",
         "adConversionUpload": "Wysłanie konwersji reklamowych do Google Ads",
         "auditRead": "Odczyt audytu operatora",
+        "billingUsageRead": "Odczyt rozliczanego użycia",
         "candidateRead": "Odczyt kandydata przez operatora",
         "companyRead": "Odczyt przestrzeni roboczej",
         "creditAdjustmentCreate": "Zapisano korektę kredytów",
@@ -4667,6 +4685,7 @@
         "enterpriseAllowanceUpdate": "Zaktualizowano limit Enterprise",
         "enterpriseFileStorageUpdate": "Zaktualizowano miejsce na pliki Enterprise",
         "overviewRead": "Odczyt przeglądu hostowanego AI",
+        "riskSummaryRead": "Odczyt podsumowania ryzyka",
         "subscriptionSnapshotCorrect": "Skorygowano subskrypcję przestrzeni roboczej",
         "subscriptionTermsUpdate": "Zaktualizowano warunki subskrypcji",
         "userDetailRead": "Odczyt szczegółów użytkownika",
@@ -4675,6 +4694,8 @@
         "userStatusUpdate": "Zaktualizowano status konta",
         "userSummaryRead": "Odczyt podsumowania użytkownika",
         "workspaceDelete": "Usunięto przestrzeń roboczą",
+        "workspaceListRead": "Odczyt listy przestrzeni roboczych",
+        "workspaceRead": "Odczyt szczegółów przestrzeni roboczej",
         "workspaceTagsUpdate": "Zaktualizowano tagi przestrzeni roboczej"
       },
       "source": {
@@ -6045,6 +6066,7 @@
     "summaryField": "Pole podsumowania",
     "systemActors": {
       "messaging": "Synchronizacja wiadomości",
+      "operator": "Zespół Customermates",
       "other": "System",
       "trash": "Czyszczenie Kosza"
     },
@@ -7052,6 +7074,7 @@
   },
   "VerifyEmailCard": {
     "body": "Wpisz 6-cyfrowy kod, który wysłaliśmy na <strong>{email}</strong>. Nie masz ważnego kodu? Wyślij nowy.",
+    "existingAccountNote": "Jeśli ten adres ma już konto, zamiast kodu wysłaliśmy link do logowania.",
     "invitationFrom": "Zaproszenie od {inviterName}",
     "retiredLink": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Wyślij nowy kod i wpisz go tutaj.",
     "retiredLinkSignedOut": "Adresy e-mail potwierdza się teraz kodem zamiast linkiem. Zaloguj się, a potem wpisz kod, który ci wyślemy.",

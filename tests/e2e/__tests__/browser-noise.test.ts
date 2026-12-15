@@ -61,11 +61,52 @@ describe("browser engine noise filters", () => {
     expect(isAbortedLoadReport({ ...diagnostic, text: diagnostic.text.replace("TypeError: Load failed", "Error: HTTP 500") }, cancelled)).toBe(false);
   });
 
+  it("matches Firefox's RSC cancellation, logged with a bare error object, only to its exact loopback URL", () => {
+    const base = "http://127.0.0.1:4464";
+    const diagnostic = {
+      kind: "console",
+      text: `Failed to fetch RSC payload for ${base}/en/auth/pending. Falling back to browser navigation. JSHandle@object`,
+      source: `${base}/_next/static/chunks/runtime.js`,
+    };
+    expect(isAbortedLoadReport(diagnostic, new Set([`${base}/en/auth/pending?_rsc=abc`]))).toBe(true);
+    expect(isAbortedLoadReport(diagnostic)).toBe(false);
+    expect(isAbortedLoadReport(diagnostic, new Set([`${base}/en/dashboard?_rsc=abc`]))).toBe(false);
+    expect(isAbortedLoadReport({ ...diagnostic, text: `${diagnostic.text} JSHandle@object` }, new Set([`${base}/en/auth/pending?_rsc=abc`]))).toBe(false);
+  });
+
   it("ignores only WebKit's notice about the deliberate interactive-widget viewport key", () => {
     expect(isAppConsoleError(message("error", 'Viewport argument key "interactive-widget" not recognized and ignored.'))).toBe(false);
     expect(isAppConsoleError(message("error", 'Viewport argument key "width" not recognized and ignored.'))).toBe(true);
     expect(isAppConsoleError(message("error", "Hydration failed"))).toBe(true);
     expect(isAppConsoleError(message("warning", "Hydration failed"))).toBe(false);
+  });
+
+  it("ignores the report-only image source notices and keeps enforced policy violations", () => {
+    const firefox =
+      "[JavaScript Error: \"Content-Security-Policy: (Report-Only policy) The page’s settings would block the loading of a resource (img-src) at https://customermates.com/demo/avatars/people/team--max-bergmann.jpg because it violates the following directive: “img-src 'self' data: blob:”\" {file: \"http://127.0.0.1:38563/_next/static/chunks/39102-87984fcf10d26438.js\" line: 1}]";
+    const webkit =
+      "[Report Only] Refused to load https://customermates.com/demo/avatars/people/a.jpg because it does not appear in the img-src directive of the Content Security Policy.";
+    const chromium =
+      "[Report Only] Refused to load the image 'https://customermates.com/demo/avatars/people/a.jpg' because it violates the following Content Security Policy directive: \"img-src 'self' data: blob:\".";
+
+    expect(isAppConsoleError(message("error", firefox))).toBe(false);
+    expect(isAppConsoleError(message("error", webkit))).toBe(false);
+    expect(isAppConsoleError(message("error", chromium))).toBe(false);
+    expect(
+      isAppConsoleError(
+        message("error", firefox.replace("(Report-Only policy) ", "").replace("would block", "blocked")),
+      ),
+    ).toBe(true);
+    expect(
+      isAppConsoleError(
+        message("error", "[Report Only] Refused to load the script 'https://evil.example/x.js' because it violates the following Content Security Policy directive: \"script-src 'self'\"."),
+      ),
+    ).toBe(true);
+    expect(
+      isAppConsoleError(
+        message("error", "Refused to load the image 'https://example.test/a.png' because it violates the following Content Security Policy directive: \"img-src 'self'\"."),
+      ),
+    ).toBe(true);
   });
 
   it("ignores only cancelled loopback page fetches and the ResizeObserver notice", () => {

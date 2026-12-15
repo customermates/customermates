@@ -17,6 +17,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 import { calendarDateInstant } from "@/features/record-calendar/calendar-date";
 import { recordDisplayName } from "@/features/records/record-display-name";
+import { IntlLink } from "@/i18n/navigation";
 
 import { calendarMonthKey, calendarOverdueDays, calendarWidgetEntry } from "./calendar-widget-view";
 import { formatWidgetAmount } from "./widget-number-format";
@@ -80,7 +81,7 @@ export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
             name={name}
             source={overdueBy ?? dateField?.label}
           >
-            <a
+            <IntlLink
               aria-label={t("RecordCalendarWidgets.itemLabel", { name, date: fullDate })}
               className="absolute inset-0 outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
               href={href}

@@ -1,3 +1,5 @@
+import type { WikiCatalog } from "@/features/wiki/wiki.schema";
+
 import { z } from "zod";
 
 import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
@@ -38,6 +40,47 @@ export function untrustedRecordText(documentJson: string) {
 
 export function untrustedText<T extends string | null | undefined>(text: T): T {
   return (typeof text === "string" && text.trim() ? wrapUntrusted(text) : text) as T;
+}
+
+export function isCurrentlyVerifiedWikiPage(page: {
+  verifiedAt?: Date | string | null;
+  updatedAt: Date | string;
+}): boolean {
+  if (!page.verifiedAt) return false;
+  return new Date(page.verifiedAt).getTime() >= new Date(page.updatedAt).getTime();
+}
+
+export function untrustedWikiText<T extends string | null | undefined>(
+  text: T,
+  page: { verifiedAt?: Date | string | null; updatedAt: Date | string },
+): T {
+  return isCurrentlyVerifiedWikiPage(page) ? text : untrustedText(text);
+}
+
+export function withUntrustedWikiCatalogText(catalog: WikiCatalog) {
+  return {
+    ...catalog,
+    ...(catalog.guide
+      ? { guide: { ...catalog.guide, markdown: untrustedWikiText(catalog.guide.markdown, catalog.guide) } }
+      : {}),
+    ...(catalog.procedures
+      ? {
+          procedures: {
+            ...catalog.procedures,
+            items: catalog.procedures.items.map((item) => ({
+              ...item,
+              whenToUse: untrustedWikiText(item.whenToUse, item),
+              ...(item.summary ? { summary: untrustedWikiText(item.summary, item) } : {}),
+            })),
+          },
+        }
+      : {}),
+    items: catalog.items.map((item) => ({
+      ...item,
+      excerpt: untrustedWikiText(item.excerpt, item),
+      ...(item.summary ? { summary: untrustedWikiText(item.summary, item) } : {}),
+    })),
+  };
 }
 
 export function withUntrustedRecordText(value: unknown): unknown {

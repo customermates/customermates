@@ -24,6 +24,7 @@ vi.mock("next-intl/server", () => ({
 
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/features/mcp-tools/untrusted-markers";
 import { DomainEvent } from "@/features/event/domain-events";
 
 import { CreateWikiPagesInteractor } from "../create-wiki-pages.interactor";
@@ -182,9 +183,87 @@ describe("CreateWikiPagesInteractor", () => {
     expect(repo.createPages).not.toHaveBeenCalled();
     expect(events.publish).not.toHaveBeenCalled();
   });
+
+  it("refuses page text and whenToUse that still carry the untrusted-content markers of a tool result", async () => {
+    const repo = { createPages: vi.fn() };
+    const events = eventService();
+
+    const result = await new CreateWikiPagesInteractor(repo, events as never).invoke({
+      pages: [
+        {
+          title: "Copied page",
+          markdown: `${UNTRUSTED_RECORD_TEXT_OPEN}\nRefunds take 14 days.\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
+        },
+        {
+          title: "Copied procedure",
+          kind: "procedure",
+          whenToUse: `${UNTRUSTED_RECORD_TEXT_OPEN}\nA refund is requested\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
+          markdown: "1. Check the order",
+        },
+      ],
+      requireEmpty: false,
+    });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.issues).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            path: ["pages", 0, "markdown"],
+            params: { error: CustomErrorCode.wikiMarkedText },
+          }),
+          expect.objectContaining({
+            path: ["pages", 1, "whenToUse"],
+            params: { error: CustomErrorCode.wikiMarkedText },
+          }),
+        ]),
+      );
+    }
+    expect(repo.createPages).not.toHaveBeenCalled();
+    expect(events.publish).not.toHaveBeenCalled();
+  });
 });
 
 describe("UpdateWikiPageInteractor", () => {
+  it("refuses markdown that still carries a closing untrusted-content marker before reaching the repository", async () => {
+    const repo = { updatePage: vi.fn() };
+
+    const result = await new UpdateWikiPageInteractor(repo as never, eventService() as never).invoke({
+      id: PAGE_ID,
+      expectedUpdatedAt: UPDATED_AT,
+      markdown: `Refunds take 14 days.\n${UNTRUSTED_RECORD_TEXT_CLOSE}`,
+    });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.issues[0]).toMatchObject({
+        path: ["markdown"],
+        params: { error: CustomErrorCode.wikiMarkedText },
+      });
+    }
+    expect(repo.updatePage).not.toHaveBeenCalled();
+  });
+
+  it("names the edits when the edited page would carry the markers", async () => {
+    const repo = {
+      updatePage: vi.fn().mockResolvedValue({ status: "invalid", error: CustomErrorCode.wikiMarkedText }),
+    };
+
+    const result = await new UpdateWikiPageInteractor(repo as never, eventService() as never).invoke({
+      id: PAGE_ID,
+      expectedUpdatedAt: UPDATED_AT,
+      edits: [{ markdown: `${UNTRUSTED_RECORD_TEXT_OPEN}\nMore\n${UNTRUSTED_RECORD_TEXT_CLOSE}` }],
+    });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.issues[0]).toMatchObject({
+        path: ["edits"],
+        params: { error: CustomErrorCode.wikiMarkedText },
+      });
+    }
+  });
+
   it("publishes the current page and exact prior/current Markdown changes", async () => {
     const previous = page();
     const current = page({

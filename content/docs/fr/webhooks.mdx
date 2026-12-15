@@ -64,7 +64,7 @@ L’accès vient de la ligne **API et webhooks** d’un rôle dans [Rôles](app:
 | **Accès en lecture** **Tous** plus **Modifier** | Modifier des webhooks et voir les valeurs enregistrées de **Secret** et d’**En-têtes personnalisés**. |
 | **Accès en lecture** **Tous** plus **Supprimer** | Supprimer des webhooks. |
 
-La même ligne contrôle aussi les [Clés API et connecteurs](app:settings/api-keys) : un rôle qui peut créer ou supprimer ses propres clés API peut donc aussi créer ou supprimer tous les webhooks de l’espace de travail. Le rôle **Administrateur** peut tout faire. Les webhooks fonctionnent sur chaque offre Cloud payante, pendant l’essai et en auto-hébergement, mais pas sur la formule Free ([détails](#webhooks-on-the-free-plan)). Les mêmes droits s’appliquent à `manage_webhooks` par MCP et dans Mate, où supprimer un webhook ou renvoyer une livraison demande d’abord votre validation.
+La même ligne contrôle aussi les [Clés API et connecteurs](app:settings/api-keys) : un rôle qui peut créer ou supprimer ses propres clés API peut donc aussi créer ou supprimer tous les webhooks de l’espace de travail. Le rôle **Administrateur** peut tout faire. Les webhooks fonctionnent sur chaque offre Cloud payante, pendant l’essai et en auto-hébergement, mais pas sur la formule Free ([détails](#webhooks-on-the-free-plan)). Les mêmes droits s’appliquent à `manage_webhooks` par MCP et dans Mate, où supprimer un webhook ou renvoyer une livraison demande d’abord votre validation. Chaque événement demande aussi un accès en lecture aux données qu’il envoie : les événements de fiches, les envois de formulaires et les appels de webhooks entrants demandent un accès en lecture à au moins une liste, les événements de messagerie et de réservation un **Accès en lecture** sur **Messages de la boîte de réception** et les événements de règles sur **Automatisations**, pour créer un webhook comme pour le modifier, et la boîte de dialogue ne propose que ces événements.
 
 ## À quoi ressemble la charge utile ? [#what-does-the-payload-look-like]
 
@@ -340,7 +340,38 @@ Pour tous sauf `automation.rule.fired`, `actorId` vaut `null`. `automation.rule.
 
 Un webhook entrant permet à un autre système de créer ou de mettre à jour des fiches en envoyant du JSON à une adresse secrète, par exemple un outil de formulaires, un prestataire de paiement ou un workflow n8n. Ouvrez [Webhooks entrants](app:settings/incoming-webhooks) dans les paramètres, entre Webhooks et Journal des webhooks, et cliquez sur **Ajouter un webhook entrant**. Choisissez la **Liste** dont le point d’accès remplit les fiches, saisissez un **Nom** et collez un **Exemple de corps (JSON)**. Sous **Correspondance des champs**, cliquez sur **Ajouter un champ** pour chaque valeur : le **Chemin JSON** où elle se trouve dans le corps, par exemple `data.email` ou `items[0].name`, et le **Champ** de la liste qui la reçoit. **À l’arrivée d’une requête** vaut soit **Toujours créer une fiche**, soit **Mettre à jour la fiche correspondante, sinon en créer une** ; dans le second cas, choisissez sous **Retrouver la fiche existante par** l’un des champs associés. **Enregistrer et tester avec l’exemple** montre ce qu’une requête ferait, créer, mettre à jour ou refuser, sans rien écrire. L’**Adresse secrète** apparaît après l’enregistrement. Elle se termine par `/api/hooks/…` et porte son propre secret : quiconque la possède peut y envoyer des requêtes, et **Remplacer l’adresse secrète** rend l’ancienne inutilisable. Les requêtes s’exécutent avec les accès du membre qui a créé le point d’accès, et l’historique des modifications d’une fiche indique le webhook entrant comme source.
 
-Envoyez un `POST` avec un corps JSON. La réponse est `201` pour une fiche créée et `200` pour une fiche mise à jour, avec son `recordId`. Pour vérifier une signature, définissez un **Secret de signature** et un **En-tête de signature** (`x-signature` par défaut) : chaque requête doit alors porter dans cet en-tête le HMAC-SHA256 hexadécimal du corps brut, avec ou sans préfixe `sha256=`, et une signature fausse ou absente est refusée avec `401`. Un en-tête `Idempotency-Key` d’au moins 8 caractères fait qu’une requête répétée ne compte qu’une fois. Un corps de plus de 256 Ko est refusé avec `413`, un corps qui n’est pas du JSON valide ou ne correspond pas aux types de champs avec `400` ou `422`, plus de 120 requêtes par minute pour un point d’accès avec `429` et un en-tête `Retry-After`, et une requête pendant que l’espace de travail est sur une formule sans webhooks avec `403`. **Livraisons** liste chaque requête des 30 derniers jours avec son résultat, la fiche créée ou mise à jour et le corps, pour que vous voyiez pourquoi l’une a été refusée. Les webhooks entrants suivent la règle de formule des webhooks sortants, plus bas : sur Customermates Cloud, ils commencent avec Starter, et les installations auto-hébergées n’ont aucune limite. Les agents les gèrent avec l’outil MCP `manage_incoming_webhooks`, et REST propose les points d’accès sous `/api/v1/incoming-webhooks/`.
+Envoyez un `POST` avec un corps JSON. La réponse est `201` pour une fiche créée et `200` pour une fiche mise à jour, avec son `recordId`. Pour vérifier une signature, définissez un **Secret de signature** et un **En-tête de signature** (`x-signature` par défaut) : chaque requête doit alors porter dans cet en-tête une [signature horodatée](#incoming-webhook-signature), et une signature fausse, absente ou périmée est refusée avec `401`. Un en-tête `Idempotency-Key` d’au moins 8 caractères fait qu’une requête répétée ne compte qu’une fois. Un corps de plus de 256 Ko est refusé avec `413`, un corps qui n’est pas du JSON valide ou ne correspond pas aux types de champs avec `400` ou `422`, plus de 120 requêtes par minute pour un point d’accès avec `429` et un en-tête `Retry-After`, et une requête pendant que l’espace de travail est sur une formule sans webhooks avec `403`. **Livraisons** liste chaque requête des 30 derniers jours avec son résultat, la fiche créée ou mise à jour et le corps, pour que vous voyiez pourquoi l’une a été refusée. Les webhooks entrants suivent la règle de formule des webhooks sortants, plus bas : sur Customermates Cloud, ils commencent avec Starter, et les installations auto-hébergées n’ont aucune limite. Les agents les gèrent avec l’outil MCP `manage_incoming_webhooks`, et REST propose les points d’accès sous `/api/v1/incoming-webhooks/`.
+
+### Comment un webhook entrant vérifie-t-il la signature ? [#incoming-webhook-signature]
+
+Avec un **Secret de signature**, chaque requête doit porter cette valeur dans l’**En-tête de signature** :
+
+```
+x-signature: t=1765706400,v1=<hex>
+```
+
+`t` est l’heure de la signature en secondes Unix. `<hex>` est `HMAC-SHA256(secret, t + "." + rawRequestBody)` en hexadécimal minuscule : l’horodatage, un point et le corps brut exactement tel qu’il est envoyé. Customermates le compare en temps constant. Une requête dont l’horodatage s’écarte de plus de 5 minutes, avant ou après, de l’horloge du serveur est refusée avec `401` et l’erreur `signature_timestamp_out_of_range` ; gardez l’horloge de l’expéditeur synchronisée. Une signature fausse ou absente est refusée avec `401` et l’erreur `signature`. Plusieurs entrées `v1=` sont acceptées, par exemple pendant que vous changez le secret, et les autres clés sont ignorées.
+
+Exemple Node.js pour l’expéditeur :
+
+```ts
+import crypto from "crypto";
+
+function sign(rawBody: string, secret: string) {
+  const t = Math.floor(Date.now() / 1000);
+  const v1 = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  return `t=${t},v1=${v1}`;
+}
+
+const body = JSON.stringify({ data: { email: "ada@example.com" } });
+await fetch(hookUrl, {
+  method: "POST",
+  headers: { "content-type": "application/json", "x-signature": sign(body, secret) },
+  body,
+});
+```
+
+**Obsolète jusqu’au 31 mars 2027 :** l’ancien format sans horodatage, le HMAC-SHA256 hexadécimal du seul corps brut, avec ou sans préfixe `sha256=` (`x-signature: sha256=<hex>`), est encore accepté jusqu’au 31 mars 2027 (UTC). Passez vos expéditeurs au format ci-dessus. À partir du 1er avril 2027, il est refusé avec `401` et l’erreur `signature_timestamp_required`.
 
 ## Les webhooks fonctionnent-ils sur la formule Free ? [#webhooks-on-the-free-plan]
 

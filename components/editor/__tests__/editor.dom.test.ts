@@ -5,10 +5,11 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => key,
+  useTranslations: () => (key: string, values?: { host?: string }) => (values?.host ? `${key} ${values.host}` : key),
 }));
 
 import { Editor } from "../editor";
+import { forgetLoadedRemoteImages } from "../remote-image";
 
 const roots = new Set<Root>();
 
@@ -87,4 +88,72 @@ describe("Editor", () => {
     );
     expect(JSON.stringify(onChange.mock.calls[0][0])).toContain("New notes");
   });
+});
+
+describe("Editor images", () => {
+  afterEach(() => forgetLoadedRemoteImages());
+
+  const imageDocument = (src: string) => ({
+    type: "doc",
+    content: [{ type: "paragraph", content: [{ type: "image", attrs: { src, alt: "Logo" } }] }],
+  });
+
+  function mount() {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    roots.add(root);
+    return { container, root };
+  }
+
+  it.each([
+    { mode: "read-only", readOnly: true },
+    { mode: "editable", readOnly: false },
+  ])("requests an image from an outside host only after a click in $mode mode", async ({ readOnly }) => {
+    const src = "https://tracker.example.net/pixel.png?viewer=1";
+    const { container, root } = mount();
+    const onChange = vi.fn();
+    await renderEditor(root, imageDocument(src), onChange, readOnly);
+
+    expect(container.querySelector(".editor-image img")).toBeNull();
+    expect(container.innerHTML).not.toContain("tracker.example.net/pixel.png");
+    const button = container.querySelector<HTMLButtonElement>("button[data-remote-image]");
+    expect(button?.type).toBe("button");
+    expect(button?.textContent).toBe("Editor.loadRemoteImage tracker.example.net");
+
+    await act(async () => {
+      button?.click();
+      await Promise.resolve();
+    });
+
+    expect(container.querySelector(".editor-image img")?.getAttribute("src")).toBe(src);
+    expect(container.querySelector(".editor-image img")?.getAttribute("alt")).toBe("Logo");
+    expect(container.querySelector("button[data-remote-image]")).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps an image loaded after the viewer chose it when the note is shown again", async () => {
+    const src = "https://tracker.example.net/pixel.png";
+    const first = mount();
+    await renderEditor(first.root, imageDocument(src), vi.fn(), true);
+    await act(async () => {
+      first.container.querySelector<HTMLButtonElement>("button[data-remote-image]")?.click();
+      await Promise.resolve();
+    });
+
+    const second = mount();
+    await renderEditor(second.root, imageDocument(src), vi.fn(), true);
+    expect(second.container.querySelector(".editor-image img")?.getAttribute("src")).toBe(src);
+  });
+
+  it.each(["/api/v1/files/file-1/content", `${window.location.origin}/api/w/acme/v1/files/file-1/content`])(
+    "shows the uploaded image %s right away",
+    async (src) => {
+      const { container, root } = mount();
+      await renderEditor(root, imageDocument(src), vi.fn(), true);
+
+      expect(container.querySelector(".editor-image img")?.getAttribute("src")).toBe(src);
+      expect(container.querySelector("button[data-remote-image]")).toBeNull();
+    },
+  );
 });

@@ -13,6 +13,8 @@ const OptionalReasonSchema = z
   .max(500)
   .transform((value) => (value.length > 0 ? value : undefined))
   .optional();
+
+export const OperatorReadReasonSchema = OptionalReasonSchema;
 const OperationIdSchema = z.uuid();
 
 export const UpdateHostedAiEnterpriseAllowanceSchema = z
@@ -65,7 +67,7 @@ export const CreateAgentCreditAdjustmentSchema = z
     params: { error: CustomErrorCode.operatorCreditPeriodInvalid },
   });
 
-export const GetOperatorUserDetailSchema = z.object({ userId: z.uuid() }).strict();
+export const GetOperatorUserDetailSchema = z.object({ userId: z.uuid(), reason: OptionalReasonSchema }).strict();
 
 export const UpdateOperatorUserStatusSchema = z
   .object({
@@ -111,7 +113,7 @@ export const UpdateOperatorSubscriptionTermsSchema = z
   })
   .strict();
 
-export const GetOperatorWorkspaceStatsSchema = z.object({ companyId: z.uuid() }).strict();
+export const GetOperatorWorkspaceStatsSchema = z.object({ companyId: z.uuid(), reason: OptionalReasonSchema }).strict();
 
 const WORKSPACE_TAG_MAX_LENGTH = 60;
 const WORKSPACE_TAG_MAX_COUNT = 25;
@@ -346,4 +348,32 @@ export const OPERATOR_AUDIT_ACTION = {
   subscriptionTermsUpdate: "operator.subscription_terms.update",
   workspaceTagsUpdate: "operator.workspace_tags.update",
   adConversionUpload: "operator.ad_conversions.upload",
+  workspaceListRead: "operator.workspaces.list",
+  workspaceRead: "operator.workspace.read",
+  billingUsageRead: "operator.billing_usage.read",
+  riskSummaryRead: "operator.risk_summary.read",
+  adConversionExportRead: "operator.ad_conversions.export",
 } as const;
+
+export const OPERATOR_READ_ACTIONS = [
+  OPERATOR_AUDIT_ACTION.overviewRead,
+  OPERATOR_AUDIT_ACTION.candidateRead,
+  OPERATOR_AUDIT_ACTION.companyRead,
+  OPERATOR_AUDIT_ACTION.auditRead,
+  OPERATOR_AUDIT_ACTION.userListRead,
+  OPERATOR_AUDIT_ACTION.userSummaryRead,
+  OPERATOR_AUDIT_ACTION.userDetailRead,
+  OPERATOR_AUDIT_ACTION.workspaceListRead,
+  OPERATOR_AUDIT_ACTION.workspaceRead,
+  OPERATOR_AUDIT_ACTION.billingUsageRead,
+  OPERATOR_AUDIT_ACTION.riskSummaryRead,
+  OPERATOR_AUDIT_ACTION.adConversionExportRead,
+] as const;
+
+export const OPERATOR_WORKSPACE_READ_ACTIONS = [
+  OPERATOR_AUDIT_ACTION.userDetailRead,
+  OPERATOR_AUDIT_ACTION.workspaceRead,
+  OPERATOR_AUDIT_ACTION.billingUsageRead,
+] as const;
+
+export type OperatorReadAction = (typeof OPERATOR_READ_ACTIONS)[number];

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   requireAccountState: vi.fn(),
   resolveOnboardingIntent: vi.fn(),
+  pendingSignupEmail: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -16,6 +17,7 @@ vi.mock("@/features/company/next/onboarding-intent", () => ({
   resolveOnboardingIntent: mocks.resolveOnboardingIntent,
 }));
 vi.mock("@/components/shared/centered-card-page", () => ({ CenteredCardPage: "centered-card-page" }));
+vi.mock("@/features/auth/pending-signup", () => ({ pendingSignupEmail: mocks.pendingSignupEmail }));
 vi.mock("../verify-email-card", () => ({ VerifyEmailCard: "verify-email-card" }));
 
 import VerifyEmailPage from "../page";
@@ -23,6 +25,31 @@ import VerifyEmailPage from "../page";
 describe("VerifyEmailPage onboarding intent", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.pendingSignupEmail.mockResolvedValue(null);
+  });
+
+  it("offers the code field to the signed-out browser that just signed up, with or without an invitation", async () => {
+    mocks.pendingSignupEmail.mockResolvedValue("new@example.com");
+    mocks.resolveOnboardingIntent.mockResolvedValue({
+      companyId: "company-a",
+      expiresAt: new Date("2099-01-01T00:00:00.000Z"),
+      intent: "signed.intent",
+      inviterName: "Invite Admin",
+      source: "explicit",
+      status: "valid",
+      token: "invite-a",
+      type: "invitation",
+    });
+    mocks.requireAccountState.mockResolvedValue({ state: "unauthenticated" });
+
+    const page = await VerifyEmailPage({ searchParams: Promise.resolve({ intent: "signed.intent" }) });
+
+    expect(mocks.requireAccountState).toHaveBeenCalledWith(
+      ["overdueVerification", "unregistered", "unauthenticated"],
+      "/",
+      expect.anything(),
+    );
+    expect(page.props.children.props).toMatchObject({ email: "new@example.com", pendingSignup: true });
   });
 
   it("preserves an invitation when the session expires before the page loads", async () => {
@@ -125,6 +152,7 @@ describe("VerifyEmailPage onboarding intent", () => {
       email: undefined,
       inviterName: undefined,
       onboardingIntent: undefined,
+      pendingSignup: false,
       retiredLink: false,
     });
   });

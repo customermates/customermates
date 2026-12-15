@@ -5,12 +5,15 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 vi.mock("@/core/decorators/operator-interactor.decorator", () => ({ OperatorInteractor: () => undefined }));
 vi.mock("@/core/decorators/validate-output.decorator", () => ({ ValidateOutput: () => undefined }));
 
+import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { prisma } from "@/prisma/db";
 import { googleAdsConversionCsv } from "../ad-conversion-csv";
 import { GetAdConversionExportInteractor } from "../get/get-ad-conversion-export.interactor";
 import { PrismaAdConversionExportRepo } from "../prisma-ad-conversion-export.repository";
+
+const readAudit = { recordReadUnscoped: () => Promise.resolve() };
 
 const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
@@ -58,7 +61,7 @@ async function seedAttributedConversion(args: {
         clickedAt: args.clickedAt,
         capturedAt: args.clickedAt,
         consentedAt: args.clickedAt,
-        consentNoticeVersion: "2026-11-09",
+        consentNoticeVersion: AD_ATTRIBUTION_NOTICE_VERSION,
         expiresAt: new Date(args.clickedAt.getTime() + 89 * 24 * 60 * 60 * 1000),
       },
     });
@@ -97,7 +100,7 @@ describeDatabase("ad conversion export against a real database", { timeout: 120_
       conversions: [{ type: "signup", occurredAt: new Date(now.getTime() - 24 * 60 * 60 * 1000) }],
     });
 
-    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo());
+    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo(), readAudit);
     const outcome = await runWithoutTenant(() => interactor.invoke());
     if (!("data" in outcome)) throw new Error("export failed validation");
 
@@ -133,7 +136,7 @@ describeDatabase("ad conversion export against a real database", { timeout: 120_
       conversions: [{ type: "signup", occurredAt: new Date(now.getTime() - 94 * 24 * 60 * 60 * 1000) }],
     });
 
-    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo());
+    const interactor = new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo(), readAudit);
     const outcome = await runWithoutTenant(() => interactor.invoke());
     if (!("data" in outcome)) throw new Error("export failed validation");
 

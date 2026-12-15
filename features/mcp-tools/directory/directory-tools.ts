@@ -20,6 +20,7 @@ import { manageRulesTool } from "../rule.mcp-tools";
 import { scheduleMeetingTool } from "../calendar-write.mcp-tools";
 import { manageTeamTool } from "../admin.mcp-tools";
 import {
+  absoluteDataViewLink,
   manageDataViewsTool,
   ManageDataViewsToolObjectSchema,
   refineManageDataViewsInput,
@@ -208,16 +209,16 @@ async function isPublicView(input: DataViewInput): Promise<boolean> {
 
 const PUBLIC_VIEW_CHANGES = ["update", "reset"];
 
-function heldViewLink(surfaceKey: string | undefined, viewKey: string): string | null {
+async function heldViewLink(surfaceKey: string | undefined, viewKey: string): Promise<string | null> {
   const path = surfaceKey ? dataViewPath(surfaceKey as DataViewSurfaceKey) : null;
-  return path ? `${path}?view=${viewKey}` : null;
+  return path ? absoluteDataViewLink(`${path}?view=${encodeURIComponent(viewKey)}`) : null;
 }
 
 export const directoryManageDataViewsTool = withConfirmation<DataViewInput>(
   manageDataViewsTool,
   {
     holds: async (input) =>
-      (input.action === "publish" && input.public === true) ||
+      (input.action === "publish" && input.public === true && Boolean(input.surfaceKey && input.viewKey)) ||
       (PUBLIC_VIEW_CHANGES.includes(input.action ?? "") && (await isPublicView(input))),
     preview: (input) =>
       input.action === "publish"
@@ -235,10 +236,10 @@ export const directoryManageDataViewsTool = withConfirmation<DataViewInput>(
             viewKey: input.viewKey ?? null,
             changes: changes(input),
           },
-    resultFields: (input) => ({
+    resultFields: async (input) => ({
       action: input.action ?? "publish",
       ...(input.surfaceKey ? { surfaceKey: input.surfaceKey } : {}),
-      ...(input.viewKey ? { viewKey: input.viewKey, link: heldViewLink(input.surfaceKey, input.viewKey) } : {}),
+      ...(input.viewKey ? { viewKey: input.viewKey, link: await heldViewLink(input.surfaceKey, input.viewKey) } : {}),
     }),
   },
   {

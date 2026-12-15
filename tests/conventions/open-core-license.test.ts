@@ -18,7 +18,9 @@ describe("source-available licence boundary", () => {
     expect(rootLicense).toContain("## Sustainable Use License");
     expect(rootLicense).toContain("Version 1.0");
     expect(rootLicense).toContain("Benjamin Wagner, doing business as Customermates");
-    expect(rootLicense).toContain("Source code files under the `ee/` directory are NOT licensed under the Sustainable Use License.");
+    expect(rootLicense).toContain(
+      "Source code files under the `ee/` directory are NOT licensed under the Sustainable Use License.",
+    );
     expect(rootLicense).toContain("`ee/LICENSE.md`");
     expect(rootLicense).toContain("All third party components incorporated into the Customermates Software");
     expect(rootLicense).toContain("Compiled and object-code artifacts remain subject");
@@ -57,9 +59,13 @@ describe("source-available licence boundary", () => {
     expect(commercialLicense).toContain("Version 1.1, 16 November 2026");
     expect(commercialLicense).toContain("## 2. Development and Testing");
     expect(commercialLicense).toContain("requires a valid Commercial Agreement corresponding to your usage");
-    expect(commercialLicense).toContain("A modification or patch may be used, copied, modified, displayed, distributed");
+    expect(commercialLicense).toContain(
+      "A modification or patch may be used, copied, modified, displayed, distributed",
+    );
     expect(commercialLicense).toContain("it is forbidden to copy, merge, publish, distribute, sublicense, and/or sell");
-    expect(commercialLicense).toContain("those\ncomponents are licensed under the original license provided by the owner");
+    expect(commercialLicense).toContain(
+      "those\ncomponents are licensed under the original license provided by the owner",
+    );
     expect(commercialLicense).toContain("Any person or organisation may copy, install, and run");
     expect(commercialLicense).toContain("APP_MODE=self-hosted");
     expect(commercialLicense).toContain(
@@ -168,5 +174,17 @@ describe("source-available licence boundary", () => {
     expect(workflow).toContain('const BRANCH = "cla-signatures";');
     expect(workflow).toMatch(/uses: actions\/github-script@[0-9a-f]{40} #/);
     expect(workflow).not.toContain("contributor-assistant");
+  });
+
+  it("gives the CLA workflow no token permission by default and each job only what it needs", () => {
+    const workflow = source(".github/workflows/cla-check.yml");
+    const job = (id: string) => workflow.split(`\n  ${id}:\n`)[1]?.split(/\n {2}[a-z-]+:\n/)[0] ?? "";
+
+    expect(workflow).toMatch(/^permissions: \{\}$/mu);
+    expect(job("sign")).toMatch(/ {4}permissions:\n {6}contents: write\n {4}steps:/u);
+    expect(job("sign")).not.toContain("pull-requests:");
+    expect(job("cla-check")).toMatch(/ {4}permissions:\n {6}contents: read\n {6}pull-requests: write\n {4}steps:/u);
+    expect(job("cla-check")).toContain("needs: sign");
+    expect(job("cla-check")).toContain("name: Verify CLA signatures");
   });
 });

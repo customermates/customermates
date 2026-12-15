@@ -5,7 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import type { MessagingProvider } from "@/generated/prisma";
 import type { ActivityRecordContextDto, SystemActorProcess } from "@/ee/messaging/activities/activities.schema";
 
-import { Bot, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Bot, Pencil, Plus, RefreshCw, ShieldCheck, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Avatar } from "@/components/ui/avatar";
@@ -44,6 +44,7 @@ export function TypeBadge({ icon: IconCmp, tone, label }: { icon: LucideIcon; to
 const SYSTEM_ACTOR_ICONS: Record<SystemActorProcess, LucideIcon> = {
   messaging: RefreshCw,
   trash: Trash2,
+  operator: ShieldCheck,
   other: Bot,
 };
 
@@ -249,6 +250,7 @@ export function useSystemActorLabel(): (process: SystemActorProcess) => string {
   const labels: Record<SystemActorProcess, string> = {
     messaging: t("RecordModel.systemActors.messaging"),
     trash: t("RecordModel.systemActors.trash"),
+    operator: t("RecordModel.systemActors.operator"),
     other: t("RecordModel.systemActors.other"),
   };
   return (process) => labels[process];

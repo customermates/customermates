@@ -24,7 +24,7 @@ export const RecordActivityFilterSchema = z.discriminatedUnion("kind", [
     .object({
       kind: z.literal("provider"),
       operator: SelectionOperatorSchema,
-      values: z.array(MessagingProviderSchema).min(1).max(7),
+      values: z.array(MessagingProviderSchema).min(1).max(MessagingProviderSchema.options.length),
     })
     .strict(),
   z
@@ -66,7 +66,7 @@ export const RecordActivitiesInputSchema = z
       .min(1)
       .max(ACTIVITY_KINDS.length)
       .default([...ACTIVITY_KINDS]),
-    providers: z.array(MessagingProviderSchema).max(7).optional(),
+    providers: z.array(MessagingProviderSchema).max(MessagingProviderSchema.options.length).optional(),
     threadIds: z.array(z.uuid()).max(50).optional(),
     after: z.iso.datetime().optional(),
     before: z.iso.datetime().optional(),

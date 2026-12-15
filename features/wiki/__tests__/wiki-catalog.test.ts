@@ -136,6 +136,7 @@ describe("GetWikiCatalogInteractor", () => {
           title: "Refunds",
           url: `http://localhost:4000/w/acme/wiki?page=${id}`,
           whenToUse: "Use when a customer wants money back.",
+          updatedAt: page.updatedAt,
         },
       ],
       total: 21,

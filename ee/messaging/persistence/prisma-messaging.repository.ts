@@ -16,6 +16,8 @@ import {
 } from "@/generated/prisma";
 
 import type { AttachmentMeta, IngestMessage, MessagingAttendee, MessagingMessage } from "../messaging.schema";
+import { MessageReactionEntrySchema } from "../messaging.schema";
+import { mergeMessageReaction } from "../message-reactions";
 
 import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type { RepoArgs } from "@/core/utils/types";
@@ -2740,23 +2742,24 @@ export class PrismaMessagingRepo
   }
 
   @BypassTenantGuard
-  async updateMessageReactionsUnscoped(args: RepoArgs<MessagingIngestRepo, "updateMessageReactionsUnscoped">) {
-    const message = await this.prisma.messagingMessage.findFirst({
-      where: {
-        companyId: args.companyId,
-        connectedAccountId: args.connectedAccountId,
-        unipileMessageId: args.unipileMessageId,
-      },
-      select: { id: true, messagingThreadId: true },
-    });
-    if (!message) return null;
+  async mergeMessageReactionUnscoped(args: RepoArgs<MessagingIngestRepo, "mergeMessageReactionUnscoped">) {
+    return this.withCompanyTransaction(args.companyId, async () => {
+      const [message] = await this.prisma.$queryRaw<
+        Array<{ id: string; messagingThreadId: string; reactions: unknown }>
+      >`SELECT "id", "messagingThreadId", "reactions" FROM "MessagingMessage"
+        WHERE "companyId" = ${args.companyId} AND "connectedAccountId" = ${args.connectedAccountId}
+          AND "unipileMessageId" = ${args.unipileMessageId}
+        LIMIT 1 FOR UPDATE`;
+      if (!message) return null;
 
-    await this.prisma.messagingMessage.update({
-      where: { id: message.id },
-      data: { reactions: args.reactions },
-    });
+      const stored = MessageReactionEntrySchema.array().safeParse(message.reactions ?? []);
+      await this.prisma.messagingMessage.update({
+        where: { id: message.id },
+        data: { reactions: mergeMessageReaction(stored.success ? stored.data : [], args.reaction) },
+      });
 
-    return { id: message.id, messagingThreadId: message.messagingThreadId };
+      return { id: message.id, messagingThreadId: message.messagingThreadId };
+    });
   }
 
   @BypassTenantGuard

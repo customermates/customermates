@@ -64,7 +64,7 @@ Den Zugriff legt die Zeile **API & Webhooks** einer Rolle unter [Rollen](app:set
 | **Lesen** **Alle** plus **Bearbeiten** | Webhooks bearbeiten und gespeicherte Werte von **Secret** und **Eigene Header** sehen. |
 | **Lesen** **Alle** plus **Löschen** | Webhooks löschen. |
 
-Dieselbe Zeile steuert auch [API-Schlüssel & Konnektoren](app:settings/api-keys). Eine Rolle, die eigene API-Keys anlegen oder löschen darf, darf also auch jeden Webhook im Workspace anlegen oder löschen. Die Rolle **Admin** darf alles. Webhooks funktionieren in jedem bezahlten Cloud-Tarif, während der Testphase und selbstgehostet, nicht aber im Free-Tarif ([Details](#webhooks-on-the-free-plan)). Dieselben Berechtigungen gelten für `manage_webhooks` über MCP und in Mate; dort fragt das Löschen eines Webhooks oder das erneute Senden einer Zustellung vorher nach Ihrer Freigabe.
+Dieselbe Zeile steuert auch [API-Schlüssel & Konnektoren](app:settings/api-keys). Eine Rolle, die eigene API-Keys anlegen oder löschen darf, darf also auch jeden Webhook im Workspace anlegen oder löschen. Die Rolle **Admin** darf alles. Webhooks funktionieren in jedem bezahlten Cloud-Tarif, während der Testphase und selbstgehostet, nicht aber im Free-Tarif ([Details](#webhooks-on-the-free-plan)). Dieselben Berechtigungen gelten für `manage_webhooks` über MCP und in Mate; dort fragt das Löschen eines Webhooks oder das erneute Senden einer Zustellung vorher nach Ihrer Freigabe. Jedes Ereignis braucht außerdem Lesezugriff auf die Daten, die es sendet: Datensatz-Ereignisse, Formulareinsendungen und Aufrufe eingehender Webhooks brauchen Lesezugriff auf mindestens eine Liste, Messaging- und Buchungsereignisse **Lesen** bei **Inbox-Nachrichten** und Regel-Ereignisse **Lesen** bei **Automatisierungen**, sowohl zum Anlegen als auch zum Ändern eines Webhooks, und der Dialog bietet nur diese Ereignisse an.
 
 ## Wie sieht der Payload aus? [#what-does-the-payload-look-like]
 
@@ -342,7 +342,38 @@ Bei allen außer `automation.rule.fired` ist `actorId` `null`. `automation.rule.
 
 Ein eingehender Webhook lässt ein anderes System Datensätze anlegen oder aktualisieren, indem es JSON an eine geheime Adresse sendet, zum Beispiel ein Formular-Tool, ein Zahlungsanbieter oder ein n8n-Workflow. Öffnen Sie [Eingehende Webhooks](app:settings/incoming-webhooks) in den Einstellungen, zwischen Webhooks und Webhook-Protokoll, und klicken Sie auf **Eingehenden Webhook hinzufügen**. Wählen Sie die **Liste**, deren Datensätze der Endpunkt füllt, geben Sie einen **Namen** ein und fügen Sie einen **Beispiel-Body (JSON)** ein. Unter **Feldzuordnung** klicken Sie für jeden Wert auf **Feld hinzufügen**: der **JSON-Pfad**, an dem er im Body steht, etwa `data.email` oder `items[0].name`, und das **Feld** der Liste, das ihn erhält. **Wenn eine Anfrage eintrifft** ist entweder **Immer einen Datensatz anlegen** oder **Passenden Datensatz aktualisieren, sonst einen anlegen**; bei der zweiten Variante wählen Sie unter **Vorhandenen Datensatz finden über** eines der zugeordneten Felder. **Speichern und mit dem Beispiel testen** zeigt, was eine Anfrage tun würde, anlegen, aktualisieren oder ablehnen, ohne etwas zu schreiben. Die **Geheime Adresse** erscheint nach dem Speichern. Sie endet auf `/api/hooks/…` und enthält ihr eigenes Geheimnis, daher kann jede Person, die sie hat, daran senden, und **Geheime Adresse ersetzen** lässt die alte nicht mehr funktionieren. Anfragen laufen mit den Zugriffsrechten des Mitglieds, das den Endpunkt angelegt hat, und der Änderungsverlauf eines Datensatzes nennt den eingehenden Webhook als Quelle.
 
-Senden Sie einen `POST` mit JSON-Body. Die Antwort ist `201` für einen angelegten und `200` für einen aktualisierten Datensatz, mit dessen `recordId`. Für eine Signaturprüfung legen Sie ein **Signaturgeheimnis** und einen **Signatur-Header** fest (Standard ist `x-signature`): Jede Anfrage muss dann das Hex-HMAC-SHA256 des rohen Bodys in diesem Header tragen, mit oder ohne Präfix `sha256=`, und eine falsche oder fehlende Signatur wird mit `401` abgelehnt. Ein Header `Idempotency-Key` mit mindestens 8 Zeichen sorgt dafür, dass eine wiederholte Anfrage nur einmal zählt. Ein Body über 256 KB wird mit `413` abgelehnt, ein Body, der kein gültiges JSON ist oder nicht zu den Feldtypen passt, mit `400` oder `422`, mehr als 120 Anfragen pro Minute für einen Endpunkt mit `429` und einem Header `Retry-After`, und eine Anfrage, während der Workspace einen Tarif ohne Webhooks hat, mit `403`. **Zustellungen** listet jede Anfrage der letzten 30 Tage mit Ergebnis, dem angelegten oder aktualisierten Datensatz und dem Body, sodass Sie sehen, warum eine abgelehnt wurde. Eingehende Webhooks folgen der Tarifregel der ausgehenden weiter unten: In Customermates Cloud gibt es sie ab Starter, selbst gehostete Installationen haben keine Grenze. Agenten verwalten sie mit dem MCP-Tool `manage_incoming_webhooks`, und REST bietet die Endpunkte unter `/api/v1/incoming-webhooks/`.
+Senden Sie einen `POST` mit JSON-Body. Die Antwort ist `201` für einen angelegten und `200` für einen aktualisierten Datensatz, mit dessen `recordId`. Für eine Signaturprüfung legen Sie ein **Signaturgeheimnis** und einen **Signatur-Header** fest (Standard ist `x-signature`): Jede Anfrage muss dann eine [Signatur mit Zeitstempel](#incoming-webhook-signature) in diesem Header tragen, und eine falsche, fehlende oder veraltete Signatur wird mit `401` abgelehnt. Ein Header `Idempotency-Key` mit mindestens 8 Zeichen sorgt dafür, dass eine wiederholte Anfrage nur einmal zählt. Ein Body über 256 KB wird mit `413` abgelehnt, ein Body, der kein gültiges JSON ist oder nicht zu den Feldtypen passt, mit `400` oder `422`, mehr als 120 Anfragen pro Minute für einen Endpunkt mit `429` und einem Header `Retry-After`, und eine Anfrage, während der Workspace einen Tarif ohne Webhooks hat, mit `403`. **Zustellungen** listet jede Anfrage der letzten 30 Tage mit Ergebnis, dem angelegten oder aktualisierten Datensatz und dem Body, sodass Sie sehen, warum eine abgelehnt wurde. Eingehende Webhooks folgen der Tarifregel der ausgehenden weiter unten: In Customermates Cloud gibt es sie ab Starter, selbst gehostete Installationen haben keine Grenze. Agenten verwalten sie mit dem MCP-Tool `manage_incoming_webhooks`, und REST bietet die Endpunkte unter `/api/v1/incoming-webhooks/`.
+
+### Wie prüft ein eingehender Webhook die Signatur? [#incoming-webhook-signature]
+
+Mit einem **Signaturgeheimnis** muss jede Anfrage diesen Wert im **Signatur-Header** tragen:
+
+```
+x-signature: t=1765706400,v1=<hex>
+```
+
+`t` ist der Zeitpunkt der Signatur in Unix-Sekunden. `<hex>` ist `HMAC-SHA256(secret, t + "." + rawRequestBody)` als Lowercase-Hex: der Zeitstempel, ein Punkt und der rohe Body genau so, wie er gesendet wird. Customermates vergleicht den Wert in konstanter Zeit. Eine Anfrage, deren Zeitstempel mehr als 5 Minuten vor oder nach der Serveruhr liegt, wird mit `401` und dem Fehler `signature_timestamp_out_of_range` abgelehnt; halten Sie die Uhr des Absenders synchron. Eine falsche oder fehlende Signatur wird mit `401` und dem Fehler `signature` abgelehnt. Mehrere `v1=`-Einträge werden akzeptiert, etwa während Sie das Geheimnis wechseln, und andere Schlüssel werden ignoriert.
+
+Node.js-Beispiel für den Absender:
+
+```ts
+import crypto from "crypto";
+
+function sign(rawBody: string, secret: string) {
+  const t = Math.floor(Date.now() / 1000);
+  const v1 = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  return `t=${t},v1=${v1}`;
+}
+
+const body = JSON.stringify({ data: { email: "ada@example.com" } });
+await fetch(hookUrl, {
+  method: "POST",
+  headers: { "content-type": "application/json", "x-signature": sign(body, secret) },
+  body,
+});
+```
+
+**Veraltet bis 31. März 2027:** Das ältere Format ohne Zeitstempel, das Hex-HMAC-SHA256 nur des rohen Bodys mit oder ohne Präfix `sha256=` (`x-signature: sha256=<hex>`), wird bis zum 31. März 2027 (UTC) noch akzeptiert. Stellen Sie Ihre Absender auf das Format oben um. Ab dem 1. April 2027 wird es mit `401` und dem Fehler `signature_timestamp_required` abgelehnt.
 
 ## Funktionieren Webhooks im Free-Tarif? [#webhooks-on-the-free-plan]
 

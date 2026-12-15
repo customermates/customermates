@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "As opções de InMail e de produtos do LinkedIn exigem uma conta do LinkedIn.",
       "linkedinProductUnavailable": "Esta conta do LinkedIn não tem esse produto conectado.",
       "magicLinkRateLimited": "Foram solicitados links de login demais para este e-mail. Aguarde uma hora ou entre de outra forma.",
+      "mcpRedirectUriUnusable": "O aplicativo pediu para voltar a um endereço que o Customermates não aceita, então a conexão foi cancelada. Conecte o aplicativo novamente; se isso continuar acontecendo, fale com o desenvolvedor dele.",
       "memberReferenceRequired": "Indique o membro por userId ou email.",
       "messageContentRequired": "Adicione uma mensagem ou um anexo.",
       "messageNotFound": "Esta mensagem não está mais disponível.",
@@ -2035,6 +2036,7 @@
       "operatorCreditPrecision": "Use no máximo uma casa decimal no ajuste de créditos.",
       "operatorTrialEndRequired": "A data de fim do teste não pode ser removida, apenas alterada. Apagá-la deixaria o espaço de trabalho em um teste que nunca expira.",
       "operatorUnavailable": "A correção solicitada não está disponível para a configuração atual da conta.",
+      "passwordGuessable": "Esta senha é fácil de adivinhar. Escolha uma que não seja uma senha comum e que não contenha o seu endereço de e-mail.",
       "passwordInvalid": "A senha deve ter entre 8 e 128 caracteres e conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.",
       "passwordMismatch": "As senhas devem ser iguais.",
       "permissionDenied": "Esta ação não está disponível com suas permissões atuais.",
@@ -2116,6 +2118,7 @@
       "routineScheduleInvalid": "Esse agendamento não é uma expressão cron válida.",
       "routineScheduleRequired": "Escolha um agendamento ou uma data única para esta automação.",
       "routineScheduleTooFrequent": "Este agendamento roda com frequência demais. As automações agendadas podem rodar no máximo uma vez a cada 15 minutos.",
+      "routinesCloudOnly": "As rotinas estão disponíveis apenas no Customermates Cloud. Em uma instância auto-hospedada, use automações ou conecte um cliente de IA pelo servidor MCP.",
       "routinesRequireCloud": "As automações agendadas rodam no Customermates Cloud. Uma instância auto-hospedada não consegue executá-las.",
       "routinesRequirePlan": "As automações agendadas não estão incluídas no plano Free. Faça upgrade para o Starter ({price} por usuário por mês) para usá-las.",
       "routineTestRequiresEnabled": "Ative a automação antes de testá-la.",
@@ -2186,6 +2189,7 @@
       "wikiEditTextAmbiguous": "O texto a substituir aparece mais de uma vez. Inclua mais do texto ao redor para que corresponda a um só lugar.",
       "wikiEditTextNotFound": "O texto a substituir não está na página. Copie-o exatamente de uma leitura recente da página.",
       "wikiGuideExists": "Esta Base de conhecimento já tem um Guia de operação. Atualize o guia existente.",
+      "wikiMarkedText": "O texto de uma página da Base de conhecimento não pode conter as linhas de marcação de conteúdo não confiável que os resultados de ferramentas colocam em volta do texto. Remova essas linhas de marcação e envie apenas o texto da página.",
       "wikiNotEmpty": "Esta ação exige uma Base de conhecimento vazia.",
       "wikiPageConflict": "Esta página da Base de conhecimento mudou depois que você a abriu. Recarregue-a e tente novamente.",
       "wikiPageNotFound": "Página da Base de conhecimento não encontrada ou inacessível.",
@@ -2269,6 +2273,17 @@
         },
         "relation": {
           "created": "Relação criada"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Uso faturável consultado"
+        },
+        "users": {
+          "detail": "Conta de membro consultada"
+        },
+        "workspace": {
+          "read": "Espaço de trabalho consultado"
         }
       },
       "public_link": {
@@ -3458,6 +3473,7 @@
     "imageUrlPrompt": "Insira a URL da imagem",
     "italic": "Itálico",
     "link": "Link",
+    "loadRemoteImage": "Carregar imagem de {host}",
     "noResults": "Nenhum resultado",
     "normalText": "Texto normal",
     "numberedList": "Lista numerada",
@@ -3922,7 +3938,7 @@
     "saved": "Webhook de entrada salvo",
     "security": "Verificação de assinatura",
     "signatureHeader": "Cabeçalho de assinatura",
-    "signatureHelp": "Com um segredo de assinatura, cada solicitação deve enviar neste cabeçalho o HMAC-SHA256 hexadecimal do corpo bruto. Corpos acima de 256 KB são recusados.",
+    "signatureHelp": "Com um segredo de assinatura, cada solicitação deve enviar neste cabeçalho t=…,v1=…: a hora Unix em segundos e o HMAC-SHA256 hexadecimal dessa hora, de um ponto e do corpo bruto. Solicitações assinadas mais de 5 minutos antes ou depois da hora do servidor são recusadas, assim como corpos acima de 256 KB.",
     "signingSecret": "Segredo de assinatura (opcional)",
     "test": "Salvar e testar com o exemplo",
     "url": "Endereço secreto",
@@ -4658,8 +4674,10 @@
     "navigation": "Log de auditoria",
     "values": {
       "action": {
+        "adConversionExportRead": "Conversões de anúncios exportadas",
         "adConversionUpload": "Envio de conversões de anúncios ao Google Ads",
         "auditRead": "Auditoria do operador lida",
+        "billingUsageRead": "Uso faturável lido",
         "candidateRead": "Candidato do operador lido",
         "companyRead": "Espaço de trabalho lido",
         "creditAdjustmentCreate": "Correção de créditos registrada",
@@ -4667,6 +4685,7 @@
         "enterpriseAllowanceUpdate": "Cota Enterprise atualizada",
         "enterpriseFileStorageUpdate": "Armazenamento de arquivos Enterprise atualizado",
         "overviewRead": "Visão geral da IA hospedada lida",
+        "riskSummaryRead": "Resumo de riscos lido",
         "subscriptionSnapshotCorrect": "Assinatura do espaço de trabalho corrigida",
         "subscriptionTermsUpdate": "Condições da assinatura atualizadas",
         "userDetailRead": "Detalhes do usuário lidos",
@@ -4675,6 +4694,8 @@
         "userStatusUpdate": "Status da conta atualizado",
         "userSummaryRead": "Resumo de usuários lido",
         "workspaceDelete": "Espaço de trabalho excluído",
+        "workspaceListRead": "Lista de espaços de trabalho lida",
+        "workspaceRead": "Detalhes do espaço de trabalho lidos",
         "workspaceTagsUpdate": "Tags do espaço de trabalho atualizadas"
       },
       "source": {
@@ -6045,6 +6066,7 @@
     "summaryField": "Campo de resumo",
     "systemActors": {
       "messaging": "Sincronização de mensagens",
+      "operator": "Equipe Customermates",
       "other": "Sistema",
       "trash": "Limpeza da Lixeira"
     },
@@ -7052,6 +7074,7 @@
   },
   "VerifyEmailCard": {
     "body": "Digite o código de 6 dígitos que enviamos para <strong>{email}</strong>. Não tem um código válido? Envie um novo.",
+    "existingAccountNote": "Se este endereço já tiver uma conta, enviamos um link de acesso em vez de um código.",
     "invitationFrom": "Convite de {inviterName}",
     "retiredLink": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Envie um novo código e digite-o aqui.",
     "retiredLinkSignedOut": "Agora os endereços de e-mail são confirmados com um código em vez de um link. Faça login e digite o código que enviaremos.",

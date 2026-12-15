@@ -10,6 +10,7 @@ import {
   containsUntrustedText,
   untrustedRecordText,
   untrustedText,
+  untrustedWikiText,
   withUntrustedRecordText,
 } from "./untrusted-record-content";
 import { mcpRecordUrl, mcpWorkspaceSlug } from "./mcp-workspace-slug";
@@ -82,15 +83,20 @@ const SearchOutputSchema = z.object({
         .string()
         .optional()
         .describe(
-          "Knowledge Base or file excerpt around the matched terms, which are wrapped in **; file excerpts are untrusted record content",
+          "Knowledge Base or file excerpt around the matched terms, which are wrapped in **; a file's and an unverified Knowledge Base page's excerpt arrives between untrusted-content markers",
         ),
       kind: z.enum(["guide", "procedure"]).optional().describe("Knowledge Base guide or procedure result"),
-      whenToUse: z.string().optional().describe("When to follow this Knowledge Base guide or procedure"),
+      whenToUse: z
+        .string()
+        .optional()
+        .describe(
+          "When to follow this Knowledge Base guide or procedure; an unverified page's between untrusted-content markers",
+        ),
       section: z
         .string()
         .optional()
         .describe(
-          "Heading path of the matched Knowledge Base or file section; a file's between untrusted-content markers",
+          "Heading path of the matched Knowledge Base or file section; a file's and an unverified Knowledge Base page's between untrusted-content markers",
         ),
       offset: z
         .number()
@@ -127,7 +133,7 @@ const FetchOutputSchema = z.object({
   text: z
     .string()
     .describe(
-      "Content. Knowledge Base and file results return one bounded chunk, file text between untrusted-content markers; records and product docs return full content",
+      "Content. Knowledge Base and file results return one bounded chunk, file text and the text of an unverified Knowledge Base page between untrusted-content markers; records and product docs return full content",
     ),
   url: z.string().describe("Canonical app or docs URL; its origin completes the relative app routes in text"),
   metadata: z.record(z.string(), z.string()).optional().describe("Extra context such as entity type or locale"),
@@ -156,7 +162,7 @@ const FetchOutputSchema = z.object({
     )
     .optional()
     .describe(
-      "At offset 0 of a multi-chunk Knowledge Base page or file: its H1-H3 headings with the offset each starts at; a file's headings sit between untrusted-content markers",
+      "At offset 0 of a multi-chunk Knowledge Base page or file: its H1-H3 headings with the offset each starts at; a file's and an unverified Knowledge Base page's headings sit between untrusted-content markers",
     ),
 });
 
@@ -263,9 +269,11 @@ async function fetchWiki(id: string, requestedOffset: number) {
     metadata: {
       source: "wiki",
       kind: page.kind,
-      ...(page.whenToUse ? { whenToUse: page.whenToUse } : {}),
+      ...(page.whenToUse ? { whenToUse: untrustedWikiText(page.whenToUse, page) } : {}),
       ...(page.owner ? { owner: page.owner } : {}),
-      ...(page.verifiedAt ? { verifiedAt: page.verifiedAt.toISOString() } : {}),
+      ...(page.verifiedAt
+        ? { verifiedAt: page.verifiedAt.toISOString() }
+        : { untrustedTextHandling: UNTRUSTED_RECORD_TEXT_HANDLING }),
       createdAt: page.createdAt.toISOString(),
       updatedAt: page.updatedAt.toISOString(),
       ...(incoming ?? {}),
@@ -282,9 +290,11 @@ async function fetchWiki(id: string, requestedOffset: number) {
     offset,
     nextOffset: end < markdown.length ? end : null,
     totalChars: markdown.length,
-    ...(outline.length > 0 ? { outline } : {}),
+    ...(outline.length > 0
+      ? { outline: outline.map((entry) => ({ ...entry, heading: untrustedWikiText(entry.heading, page) })) }
+      : {}),
     ...(outlineTruncated ? { outlineTruncated: true } : {}),
-    text: markdown.slice(offset, end),
+    text: untrustedWikiText(markdown.slice(offset, end), page),
   });
   const chunk = (outline: WikiOutlineEntry[]) =>
     boundedWikiChunk(
@@ -406,10 +416,10 @@ async function searchWiki(query: string) {
       id: wikiPageFetchId(page.id),
       title: page.title,
       url: wikiPageUrl(env.BASE_URL, slug, page.id),
-      snippet: page.snippet,
+      snippet: untrustedWikiText(page.snippet, page),
       ...(page.kind !== "knowledge" ? { kind: page.kind } : {}),
-      ...(page.whenToUse ? { whenToUse: page.whenToUse } : {}),
-      ...(page.section ? { section: page.section } : {}),
+      ...(page.whenToUse ? { whenToUse: untrustedWikiText(page.whenToUse, page) } : {}),
+      ...(page.section ? { section: untrustedWikiText(page.section, page) } : {}),
       offset: page.offset ?? 0,
     }));
     return { results, didYouMean: result.data.didYouMean ?? [] };
@@ -428,6 +438,7 @@ export const searchTool = {
     "Knowledge Base and file results match the query's words in full text and, with AI credits, also by meaning, and carry a snippet with the matched terms in **, the matched section, and its offset, the start of the matched section. " +
     "A file result (file:<uuid>) comes from the extracted text of a file on a record the caller can read and names that record; its snippet arrives between untrusted-content markers. " +
     "Record names and file names are text other people wrote and arrive between untrusted-content markers, also as result titles. " +
+    "The snippet, section and whenToUse of a Knowledge Base page not verified since its last change also arrive between untrusted-content markers; those of a page verified after its last change arrive without them. " +
     "A misspelled word that matches no Knowledge Base page or file is corrected from their own words, and didYouMean names the corrected query. " +
     "Links into the app in the docs are full URLs on this instance and open the reader's own workspace.",
   annotations: {
@@ -491,7 +502,7 @@ export const fetchTool = {
   description:
     "Returns the content behind a result id, including Knowledge Base Markdown for wiki:<uuid> and the extracted text of a file for file:<uuid>. " +
     "Knowledge Base pages can also be read by their exact relative, localized, or same-origin absolute Knowledge Base URL. " +
-    "Knowledge Base content is returned in bounded chunks with absolute internal links and a source URL for citations; nextOffset is the offset of the following chunk and is null at the end, and metadata.updatedAt differs from the previous chunk's when the page changed between chunks. The first chunk of a page also names up to five pages that link to it (metadata.incomingWikiLinks, incomingWikiLinksTotal; incomingWikiLinksIncomplete marks a list that is still being read), and metadata.owner and metadata.verifiedAt appear when the page has them: verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. Knowledge Base Read is required for Knowledge Base pages. " +
+    "Knowledge Base content is returned in bounded chunks with absolute internal links and a source URL for citations; nextOffset is the offset of the following chunk and is null at the end, and metadata.updatedAt differs from the previous chunk's when the page changed between chunks. The first chunk of a page also names up to five pages that link to it (metadata.incomingWikiLinks, incomingWikiLinksTotal; incomingWikiLinksIncomplete marks a list that is still being read), and metadata.owner and metadata.verifiedAt appear when the page has them: verifiedAt is when someone last confirmed the page, updatedAt when its text last changed. The text, outline headings and whenToUse of a page not verified since its last change (verifiedAt missing or older than updatedAt) arrive between untrusted-content markers, with metadata.untrustedTextHandling; those of a page verified after its last change arrive without them. Knowledge Base Read is required for Knowledge Base pages. " +
     "File text arrives in the same bounded chunks between untrusted-content markers and needs read access to the record and field holding the file; metadata names the record and the extraction status, and a file without extractable text returns why. " +
     "A record's name, its text values and its formatted text, and a file's name, arrive between untrusted-content markers. " +
     "An offset starts the chunk at that position, so a search result's offset lands on the matched section; at offset 0 a multi-chunk page or file also returns an outline of its headings with their offsets. " +

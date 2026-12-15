@@ -1,4 +1,5 @@
-import { failConflict, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { failAuthorization, failConflict, unwoundFailure } from "@/core/validation/interactor-failure-server";
+import { canSubscribeToWebhookEvent, type WebhookMemberAccessReader } from "./webhook-event-access";
 import { UNLIMITED_PLAN_LIMITS, type PlanLimitsService } from "@/ee/subscription/plan-limits.service";
 import type { UpsertWebhookRepo } from "./upsert-webhook.repo";
 import {
@@ -125,6 +126,7 @@ export class UpsertWebhookInteractor extends AuthenticatedInteractor<UpsertWebho
     private repo: UpsertWebhookRepo,
     private eventService: EventService,
     private validator: ValidateWebhookIdsInteractor,
+    private access: WebhookMemberAccessReader,
     private plans: Pick<PlanLimitsService, "admitWebhooks"> = UNLIMITED_PLAN_LIMITS,
   ) {
     super();
@@ -141,6 +143,8 @@ export class UpsertWebhookInteractor extends AuthenticatedInteractor<UpsertWebho
       if (refused) return failConflict(CustomErrorCode.planWebhooksNotIncluded, [], refused);
     }
     const previousWebhook = data.id ? await this.repo.getWebhookByIdOrThrow(data.id) : undefined;
+    const unreadable = await this.unreadableEventPath(data.events ?? previousWebhook?.events ?? [], !data.events);
+    if (unreadable) return failAuthorization(CustomErrorCode.permissionDenied, unreadable);
 
     let webhook: WebhookDto;
     try {
@@ -168,6 +172,14 @@ export class UpsertWebhookInteractor extends AuthenticatedInteractor<UpsertWebho
     }
 
     return { ok: true as const, data: webhook };
+  }
+
+  private async unreadableEventPath(events: readonly string[], kept: boolean): Promise<Array<string | number> | null> {
+    if (!events.length) return null;
+    const access = await this.access.readerAccess(this.companyId, this.userId);
+    const index = events.findIndex((event) => !access || !canSubscribeToWebhookEvent(event, access));
+    if (index < 0) return null;
+    return kept ? ["events"] : ["events", index];
   }
 
   private async precheck(data: UpsertWebhookData, ctx: zType.RefinementCtx) {

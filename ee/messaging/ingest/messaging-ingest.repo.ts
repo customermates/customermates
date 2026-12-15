@@ -29,11 +29,11 @@ export abstract class MessagingIngestRepo {
     connectedAccountId: string;
     unipileThreadId: string;
   }): Promise<Date | null>;
-  abstract updateMessageReactionsUnscoped(args: {
+  abstract mergeMessageReactionUnscoped(args: {
     companyId: string;
     connectedAccountId: string;
     unipileMessageId: string;
-    reactions: MessageReactionEntry[];
+    reaction: MessageReactionEntry;
   }): Promise<{ id: string; messagingThreadId: string } | null>;
   abstract findMessageByUnipileIdUnscoped(args: {
     connectedAccountId: string;

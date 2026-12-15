@@ -1,3 +1,5 @@
+import type * as EnvModule from "@/env";
+
 import { randomUUID } from "node:crypto";
 
 import { NextRequest } from "next/server";
@@ -21,6 +23,11 @@ vi.mock("next-intl/server", () => ({
     return Promise.resolve(Object.assign(translate, { raw: translate }));
   },
 }));
+
+vi.mock("@/env", async (importOriginal) => {
+  const actual = await importOriginal<typeof EnvModule>();
+  return { env: { ...actual.env, APP_MODE: "cloud" } };
+});
 
 import { POST as list } from "../list/route";
 import { POST as read } from "../read/route";

@@ -6,6 +6,7 @@ import {
   UNTRUSTED_RECORD_TEXT_HANDLING,
   UNTRUSTED_RECORD_TEXT_OPEN,
   untrustedText,
+  untrustedWikiText,
   withUntrustedRecordText,
 } from "../untrusted-record-content";
 import { recordToonResult } from "../utils";
@@ -24,6 +25,27 @@ const record = {
     { fieldId: "name", result: { state: "value", value: { kind: "text", value: "Nova" } } },
   ],
 };
+
+describe("knowledge base page text", () => {
+  const updatedAt = new Date("2026-12-15T10:00:00.000Z");
+
+  it.each([
+    ["never verified", null, true],
+    ["verified before its last change", new Date("2026-12-15T09:59:59.999Z"), true],
+    ["verified at its last change", updatedAt, false],
+    ["verified after its last change", new Date("2026-12-15T10:00:01.000Z"), false],
+  ] as const)("marks the text of a page %s only when it was not verified since", (_label, verifiedAt, marked) => {
+    const text = untrustedWikiText("Refunds take five days.", { verifiedAt, updatedAt });
+
+    expect(text.startsWith(`${UNTRUSTED_RECORD_TEXT_OPEN}\n`)).toBe(marked);
+  });
+
+  it("compares dates sent as strings the same way", () => {
+    expect(
+      untrustedWikiText("Text", { verifiedAt: "2026-12-15T09:00:00.000Z", updatedAt: "2026-12-15T10:00:00.000Z" }),
+    ).toContain(UNTRUSTED_RECORD_TEXT_OPEN);
+  });
+});
 
 describe("untrusted record text", () => {
   it("wraps every formatted-text value as marked markdown and every plain text value in markers", () => {

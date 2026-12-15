@@ -64,7 +64,7 @@ Access comes from the **API & Webhooks** row of a role in [Roles](app:settings/r
 | **Read access** **All** plus **Edit** | Edit webhooks and see saved **Secret** and **Custom headers** values. |
 | **Read access** **All** plus **Delete** | Delete webhooks. |
 
-The same row also controls [API keys & connectors](app:settings/api-keys), so a role that may create or delete its own API keys may also create or delete every webhook in the workspace. The **Admin** role can do everything. Webhooks work on every paid Cloud plan, during the trial and when self-hosted, but not on the Free plan ([details](#webhooks-on-the-free-plan)). The same permissions apply to `manage_webhooks` through MCP and in Mate, where deleting a webhook or resending a delivery asks for your approval first.
+The same row also controls [API keys & connectors](app:settings/api-keys), so a role that may create or delete its own API keys may also create or delete every webhook in the workspace. The **Admin** role can do everything. Webhooks work on every paid Cloud plan, during the trial and when self-hosted, but not on the Free plan ([details](#webhooks-on-the-free-plan)). The same permissions apply to `manage_webhooks` through MCP and in Mate, where deleting a webhook or resending a delivery asks for your approval first. Each event also needs read access to the data it sends: record events, form submissions and incoming webhook calls need read access to at least one list, messaging and booking events need **Read access** on **Inbox messages**, and rule events need it on **Automations**, both to create a webhook and to change one, and the dialog offers only those events.
 
 ## What does the payload look like? [#what-does-the-payload-look-like]
 
@@ -340,7 +340,38 @@ For all of them except `automation.rule.fired`, `actorId` is `null`. `automation
 
 An incoming webhook lets another system create or update records by posting JSON to a secret address, for example a form tool, a payment provider or an n8n workflow. Open [Incoming webhooks](app:settings/incoming-webhooks) in Settings, between Webhooks and Webhook log, and click **Add incoming webhook**. Choose the **List** whose records the endpoint fills, enter a **Name**, and paste a **Sample body (JSON)**. Under **Field mapping**, **Add field** for each value: the **JSON path** where it sits in the body, such as `data.email` or `items[0].name`, and the **Field** of the list that receives it. **When a request arrives** is either **Always create a record** or **Update the matching record, or create one**; for the second, choose **Find the existing record by**, one of the mapped fields. **Save and test with the sample** shows what a request would do, create, update or refuse, without writing anything. The **Secret address** appears after you save. It ends in `/api/hooks/…` and carries its own secret, so anyone who has it can post to it, and **Replace the secret address** makes the old one stop working. Requests run with the access of the member who created the endpoint, and the change history of a record names the incoming webhook as its source.
 
-Send a `POST` with a JSON body. The answer is `201` for a created and `200` for an updated record, with its `recordId`. For a signature check, set a **Signing secret** and a **Signature header** (the default is `x-signature`): every request must then carry the hex HMAC-SHA256 of the raw body in that header, with or without a `sha256=` prefix, and a wrong or missing signature is refused with `401`. An `Idempotency-Key` header of at least 8 characters makes a repeated request count once. A body over 256 KB is refused with `413`, a body that is not valid JSON or does not fit the field types with `400` or `422`, more than 120 requests per minute for one endpoint with `429` and a `Retry-After` header, and a request while the workspace is on a plan without webhooks with `403`. **Deliveries** lists every request of the last 30 days with its outcome, the record it created or updated and the body, so you can see why one was refused. Incoming webhooks follow the plan rule of outgoing ones below: on Customermates Cloud they start on Starter, and self-hosted installs have no limit. Agents manage them with the MCP tool `manage_incoming_webhooks`, and REST has the endpoints under `/api/v1/incoming-webhooks/`.
+Send a `POST` with a JSON body. The answer is `201` for a created and `200` for an updated record, with its `recordId`. For a signature check, set a **Signing secret** and a **Signature header** (the default is `x-signature`): every request must then carry a [timestamped signature](#incoming-webhook-signature) in that header, and a wrong, missing or outdated signature is refused with `401`. An `Idempotency-Key` header of at least 8 characters makes a repeated request count once. A body over 256 KB is refused with `413`, a body that is not valid JSON or does not fit the field types with `400` or `422`, more than 120 requests per minute for one endpoint with `429` and a `Retry-After` header, and a request while the workspace is on a plan without webhooks with `403`. **Deliveries** lists every request of the last 30 days with its outcome, the record it created or updated and the body, so you can see why one was refused. Incoming webhooks follow the plan rule of outgoing ones below: on Customermates Cloud they start on Starter, and self-hosted installs have no limit. Agents manage them with the MCP tool `manage_incoming_webhooks`, and REST has the endpoints under `/api/v1/incoming-webhooks/`.
+
+### How does an incoming webhook check the signature? [#incoming-webhook-signature]
+
+With a **Signing secret**, every request must carry this value in the **Signature header**:
+
+```
+x-signature: t=1765706400,v1=<hex>
+```
+
+`t` is the time of signing in Unix seconds. `<hex>` is `HMAC-SHA256(secret, t + "." + rawRequestBody)` in lowercase hex: the timestamp, a dot and the raw body exactly as it is sent. Customermates compares it in constant time. A request whose timestamp is more than 5 minutes before or after the server's clock is refused with `401` and the error `signature_timestamp_out_of_range`; keep the sender's clock synchronised. A wrong or missing signature is refused with `401` and the error `signature`. Several `v1=` entries are accepted, for example while you change the secret, and other keys are ignored.
+
+Node.js example for the sender:
+
+```ts
+import crypto from "crypto";
+
+function sign(rawBody: string, secret: string) {
+  const t = Math.floor(Date.now() / 1000);
+  const v1 = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  return `t=${t},v1=${v1}`;
+}
+
+const body = JSON.stringify({ data: { email: "ada@example.com" } });
+await fetch(hookUrl, {
+  method: "POST",
+  headers: { "content-type": "application/json", "x-signature": sign(body, secret) },
+  body,
+});
+```
+
+**Deprecated until 31 March 2027:** the older format without a timestamp, the hex HMAC-SHA256 of the raw body alone with or without a `sha256=` prefix (`x-signature: sha256=<hex>`), is still accepted until 31 March 2027 (UTC). Switch your senders to the format above. From 1 April 2027 it is refused with `401` and the error `signature_timestamp_required`.
 
 ## Do webhooks work on the Free plan? [#webhooks-on-the-free-plan]
 

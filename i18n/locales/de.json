@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "InMail- und LinkedIn-Produktoptionen brauchen ein LinkedIn-Konto.",
       "linkedinProductUnavailable": "Dieses LinkedIn-Konto hat dieses Produkt nicht verbunden.",
       "magicLinkRateLimited": "Für diese E-Mail-Adresse wurden zu viele Anmeldelinks angefordert. Warte eine Stunde oder melde dich auf andere Weise an.",
+      "mcpRedirectUriUnusable": "Die App möchte an eine Adresse zurückgeleitet werden, die Customermates nicht akzeptiert, daher wurde die Verbindung abgebrochen. Verbinde die App erneut; tritt das wieder auf, wende dich an den Entwickler der App.",
       "memberReferenceRequired": "Gib das Mitglied mit userId oder email an.",
       "messageContentRequired": "Bitte eine Nachricht oder einen Anhang hinzufügen.",
       "messageNotFound": "Diese Nachricht ist nicht mehr verfügbar.",
@@ -2035,6 +2036,7 @@
       "operatorCreditPrecision": "Verwende höchstens eine Nachkommastelle für die Credit-Korrektur.",
       "operatorTrialEndRequired": "Ein Testende kann nicht entfernt, sondern nur verschoben werden. Ein Löschen würde den Workspace in einer Testphase belassen, die nie abläuft.",
       "operatorUnavailable": "Die gewünschte Korrektur ist für die aktuelle Kontokonfiguration nicht verfügbar.",
+      "passwordGuessable": "Dieses Passwort ist leicht zu erraten. Wähle eines, das kein gängiges Passwort ist und deine E-Mail-Adresse nicht enthält.",
       "passwordInvalid": "Das Passwort muss zwischen 8 und 128 Zeichen lang sein und mindestens einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten.",
       "passwordMismatch": "Passwörter müssen übereinstimmen.",
       "permissionDenied": "Diese Aktion ist mit deinen aktuellen Berechtigungen nicht verfügbar.",
@@ -2116,6 +2118,7 @@
       "routineScheduleInvalid": "Dieser Zeitplan ist kein gültiger Cron-Ausdruck.",
       "routineScheduleRequired": "Wähle einen Zeitplan oder ein einmaliges Datum für diese Automatisierung.",
       "routineScheduleTooFrequent": "Dieser Zeitplan läuft zu häufig. Geplante Automatisierungen können höchstens alle 15 Minuten laufen.",
+      "routinesCloudOnly": "Routinen gibt es nur in Customermates Cloud. Nutze auf einer selbst gehosteten Instanz Automatisierungen oder verbinde einen KI-Client über den MCP-Server.",
       "routinesRequireCloud": "Geplante Automatisierungen laufen in Customermates Cloud. Eine selbst gehostete Instanz kann sie nicht ausführen.",
       "routinesRequirePlan": "Geplante Automatisierungen sind im Free-Tarif nicht enthalten. Wechsle zu Starter ({price} pro Nutzer und Monat), um sie zu nutzen.",
       "routineTestRequiresEnabled": "Aktiviere die Automatisierung, bevor du sie testest.",
@@ -2186,6 +2189,7 @@
       "wikiEditTextAmbiguous": "Der zu ersetzende Text kommt mehrfach vor. Nimm mehr vom umgebenden Text dazu, damit er nur auf eine Stelle passt.",
       "wikiEditTextNotFound": "Der zu ersetzende Text steht nicht auf der Seite. Kopiere ihn genau aus einem frischen Abruf der Seite.",
       "wikiGuideExists": "Diese Wissensdatenbank hat bereits einen Betriebsleitfaden. Aktualisiere stattdessen den vorhandenen Leitfaden.",
+      "wikiMarkedText": "Seitentext der Wissensdatenbank darf die Markierungszeilen für nicht vertrauenswürdigen Inhalt nicht enthalten, die Tool-Ergebnisse um Text setzen. Entferne diese Markierungszeilen und sende nur den Seitentext.",
       "wikiNotEmpty": "Diese Aktion erfordert eine leere Wissensdatenbank.",
       "wikiPageConflict": "Diese Wissensdatenbank-Seite wurde geändert, nachdem du sie geöffnet hast. Lade sie neu und versuche es erneut.",
       "wikiPageNotFound": "Wissensdatenbank-Seite nicht gefunden oder nicht zugänglich.",
@@ -2269,6 +2273,17 @@
         },
         "relation": {
           "created": "Kontaktanfrage angenommen"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Abrechnungsnutzung eingesehen"
+        },
+        "users": {
+          "detail": "Mitgliedskonto eingesehen"
+        },
+        "workspace": {
+          "read": "Workspace eingesehen"
         }
       },
       "public_link": {
@@ -3458,6 +3473,7 @@
     "imageUrlPrompt": "Bild-URL eingeben",
     "italic": "Kursiv",
     "link": "Link",
+    "loadRemoteImage": "Bild von {host} laden",
     "noResults": "Keine Ergebnisse",
     "normalText": "Normaler Text",
     "numberedList": "Nummerierte Liste",
@@ -3922,7 +3938,7 @@
     "saved": "Eingehender Webhook gespeichert",
     "security": "Signaturprüfung",
     "signatureHeader": "Signatur-Header",
-    "signatureHelp": "Mit einem Signaturgeheimnis muss jede Anfrage den Hex-HMAC-SHA256 des rohen Bodys in diesem Header senden. Bodys über 256 KB werden abgelehnt.",
+    "signatureHelp": "Mit einem Signaturgeheimnis muss jede Anfrage t=…,v1=… in diesem Header senden: die Unix-Zeit in Sekunden und den Hex-HMAC-SHA256 aus dieser Zeit, einem Punkt und dem rohen Body. Anfragen, die mehr als 5 Minuten vor oder nach der Serverzeit signiert wurden, werden abgelehnt, ebenso Bodys über 256 KB.",
     "signingSecret": "Signaturgeheimnis (optional)",
     "test": "Speichern und mit dem Beispiel testen",
     "url": "Geheime Adresse",
@@ -4658,8 +4674,10 @@
     "navigation": "Audit-Log",
     "values": {
       "action": {
+        "adConversionExportRead": "Werbe-Conversions exportiert",
         "adConversionUpload": "Upload der Werbe-Conversions an Google Ads",
         "auditRead": "Operator-Audit gelesen",
+        "billingUsageRead": "Abrechnungsnutzung gelesen",
         "candidateRead": "Operator-Kandidat gelesen",
         "companyRead": "Workspace gelesen",
         "creditAdjustmentCreate": "Guthabenkorrektur erfasst",
@@ -4667,6 +4685,7 @@
         "enterpriseAllowanceUpdate": "Enterprise-Kontingent aktualisiert",
         "enterpriseFileStorageUpdate": "Enterprise-Dateispeicher aktualisiert",
         "overviewRead": "Hosted-AI-Übersicht gelesen",
+        "riskSummaryRead": "Risikoübersicht gelesen",
         "subscriptionSnapshotCorrect": "Workspace-Abonnement korrigiert",
         "subscriptionTermsUpdate": "Abonnementkonditionen aktualisiert",
         "userDetailRead": "Benutzerdetails gelesen",
@@ -4675,6 +4694,8 @@
         "userStatusUpdate": "Kontostatus aktualisiert",
         "userSummaryRead": "Benutzerübersicht gelesen",
         "workspaceDelete": "Workspace gelöscht",
+        "workspaceListRead": "Workspace-Liste gelesen",
+        "workspaceRead": "Workspace-Details gelesen",
         "workspaceTagsUpdate": "Workspace-Schlagwörter aktualisiert"
       },
       "source": {
@@ -6045,6 +6066,7 @@
     "summaryField": "Feld für die Übersicht",
     "systemActors": {
       "messaging": "Nachrichten-Synchronisierung",
+      "operator": "Customermates-Team",
       "other": "System",
       "trash": "Papierkorb-Bereinigung"
     },
@@ -7052,6 +7074,7 @@
   },
   "VerifyEmailCard": {
     "body": "Gib den 6-stelligen Code ein, den wir an <strong>{email}</strong> geschickt haben. Kein gültiger Code zur Hand? Fordere einen neuen an.",
+    "existingAccountNote": "Hat diese Adresse schon ein Konto, haben wir statt eines Codes einen Anmeldelink geschickt.",
     "invitationFrom": "Einladung von {inviterName}",
     "retiredLink": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Fordere einen neuen Code an und gib ihn hier ein.",
     "retiredLinkSignedOut": "E-Mail-Adressen werden jetzt mit einem Code statt mit einem Link bestätigt. Melde dich an und gib dann den Code ein, den wir dir schicken.",

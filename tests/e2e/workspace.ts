@@ -119,7 +119,24 @@ export async function addBrowserWorkspace(database: Client, workspace: BrowserWo
   return { companyId, userId, slug: fixtureWorkspaceSlug(companyId) };
 }
 
+const DEADLOCK_DETECTED = "40P01";
+
+/**
+ * Background work the test started (a file preview, a webhook delivery) can still be writing the workspace's rows when
+ * the test ends. PostgreSQL then may pick this delete as the victim of a deadlock and roll it back; the delete is
+ * repeatable, so it runs again.
+ */
 export async function removeBrowserWorkspace(database: Client, workspace: BrowserWorkspace) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await deleteBrowserWorkspace(database, workspace);
+    } catch (error) {
+      if (attempt >= 3 || (error as { code?: string }).code !== DEADLOCK_DETECTED) throw error;
+    }
+  }
+}
+
+async function deleteBrowserWorkspace(database: Client, workspace: BrowserWorkspace) {
   await inTransaction(database, async () => {
     const { rows } = await database.query<{ id: string }>(
       'SELECT id FROM "Company" WHERE id=$1 OR "createdByAuthUserId"=$2 ORDER BY id',

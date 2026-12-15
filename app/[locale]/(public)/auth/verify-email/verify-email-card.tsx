@@ -20,9 +20,10 @@ type Props = {
   inviterName?: string;
   onboardingIntent?: string;
   retiredLink?: boolean;
+  pendingSignup?: boolean;
 };
 
-function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredLink }: Props) {
+function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredLink, pendingSignup }: Props) {
   const t = useTranslations();
   const router = useRouter();
   const signInHref = onboardingIntent ? pathWithOnboardingIntent("/auth/signin", onboardingIntent) : "/auth/signin";
@@ -62,6 +63,12 @@ function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredL
                 strong: (chunks) => <strong className="font-medium text-foreground">{chunks}</strong>,
               })}
             </p>
+
+            {pendingSignup ? (
+              <p className="text-x-sm text-center text-muted-foreground" id="verify-email-existing-account">
+                {t("VerifyEmailCard.existingAccountNote")}
+              </p>
+            ) : null}
 
             <EmailCodeForm email={email} idPrefix="verify-email" onVerified={() => window.location.reload()} />
           </>

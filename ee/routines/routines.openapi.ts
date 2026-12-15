@@ -94,7 +94,7 @@ function routineOperation(args: {
   return {
     operationId: args.operationId,
     summary: args.summary,
-    description: `${args.description} Requires: ${args.permission}.`,
+    description: `${args.description} Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: ${args.permission}.`,
     tags: ["routines"],
     security: [{ apiKeyAuth: [] }],
     requestBody: {

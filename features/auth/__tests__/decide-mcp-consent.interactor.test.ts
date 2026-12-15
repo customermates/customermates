@@ -9,7 +9,8 @@ vi.mock("next-intl/server", () => ({
 }));
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { interactorFailureCodes } from "@/core/validation/validation.utils";
+import { interactorFailureCodes, interactorFailureStatus } from "@/core/validation/validation.utils";
+import { unwindFailure } from "@/core/validation/failure-unwind";
 import { currentLegalDocumentVersions } from "@/constants/legal-documents";
 
 import { DecideMcpConsentInteractor } from "../decide-mcp-consent.interactor";
@@ -161,6 +162,27 @@ describe("DecideMcpConsentInteractor", () => {
       companyId: null,
       accountWide: true,
     });
+  });
+
+  it.each([true, false])(
+    "refuses the decision with a client error when the client's redirect URI cannot be used (accept: %s)",
+    async (accept) => {
+      authService.decideMcpConsent.mockRejectedValue(unwindFailure(CustomErrorCode.mcpRedirectUriUnusable));
+
+      const result = await createInteractor().invoke({ ...consent, accept });
+
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(interactorFailureCodes(result.error)).toEqual([CustomErrorCode.mcpRedirectUriUnusable]);
+        expect(interactorFailureStatus(result.error)).toBe(400);
+      }
+    },
+  );
+
+  it("still throws an unexpected error from the decision", async () => {
+    authService.decideMcpConsent.mockRejectedValue(new Error("database down"));
+
+    await expect(createInteractor().invoke(consent)).rejects.toThrow("database down");
   });
 
   it.each(ACCOUNT_STATES.filter((state) => ["unauthenticated", "overdueVerification"].includes(state)))(

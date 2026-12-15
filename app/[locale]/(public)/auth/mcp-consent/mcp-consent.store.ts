@@ -7,6 +7,7 @@ import { decideMcpConsentAction } from "../actions";
 
 import { BaseStore } from "@/core/base/base.store";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
+import { CustomErrorCode } from "@/core/validation/validation.types";
 
 type ConsentOptions = { fixedWorkspace: boolean; termsOffered?: boolean; termsRequired: boolean };
 
@@ -78,7 +79,11 @@ export class McpConsentStore extends BaseStore {
     if (result?.ok && result.data?.redirectURI) return result.data.redirectURI;
     if (notifyIfWorkspaceChanged(result)) return null;
 
-    this.toastError("McpConsentCard.error");
+    this.toastError(
+      result && !result.ok && result.code === CustomErrorCode.mcpRedirectUriUnusable
+        ? "Common.errors.mcpRedirectUriUnusable"
+        : "McpConsentCard.error",
+    );
     runInAction(() => {
       this.isSubmitting = false;
     });

@@ -3377,7 +3377,7 @@
                     }
                   },
                   "providers": {
-                    "maxItems": 7,
+                    "maxItems": 8,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -3471,7 +3471,7 @@
                             },
                             "values": {
                               "minItems": 1,
-                              "maxItems": 7,
+                              "maxItems": 8,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -3705,11 +3705,12 @@
                                     "type": "string"
                                   },
                                   "system": {
-                                    "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                    "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                     "type": "string",
                                     "enum": [
                                       "messaging",
                                       "trash",
+                                      "operator",
                                       "other"
                                     ]
                                   },
@@ -6213,11 +6214,12 @@
                                     "type": "string"
                                   },
                                   "system": {
-                                    "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                    "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                     "type": "string",
                                     "enum": [
                                       "messaging",
                                       "trash",
+                                      "operator",
                                       "other"
                                     ]
                                   },
@@ -6569,11 +6571,12 @@
                                     "type": "string"
                                   },
                                   "system": {
-                                    "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                    "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                     "type": "string",
                                     "enum": [
                                       "messaging",
                                       "trash",
+                                      "operator",
                                       "other"
                                     ]
                                   },
@@ -14598,7 +14601,7 @@
                             }
                           },
                           "providers": {
-                            "maxItems": 7,
+                            "maxItems": 8,
                             "type": "array",
                             "items": {
                               "type": "string",
@@ -14692,7 +14695,7 @@
                                     },
                                     "values": {
                                       "minItems": 1,
-                                      "maxItems": 7,
+                                      "maxItems": 8,
                                       "type": "array",
                                       "items": {
                                         "type": "string",
@@ -18679,7 +18682,7 @@
                               }
                             },
                             "providers": {
-                              "maxItems": 7,
+                              "maxItems": 8,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -18773,7 +18776,7 @@
                                       },
                                       "values": {
                                         "minItems": 1,
-                                        "maxItems": 7,
+                                        "maxItems": 8,
                                         "type": "array",
                                         "items": {
                                           "type": "string",
@@ -19191,11 +19194,12 @@
                                                 "type": "string"
                                               },
                                               "system": {
-                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                 "type": "string",
                                                 "enum": [
                                                   "messaging",
                                                   "trash",
+                                                  "operator",
                                                   "other"
                                                 ]
                                               },
@@ -21699,11 +21703,12 @@
                                                 "type": "string"
                                               },
                                               "system": {
-                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                 "type": "string",
                                                 "enum": [
                                                   "messaging",
                                                   "trash",
+                                                  "operator",
                                                   "other"
                                                 ]
                                               },
@@ -22055,11 +22060,12 @@
                                                 "type": "string"
                                               },
                                               "system": {
-                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                 "type": "string",
                                                 "enum": [
                                                   "messaging",
                                                   "trash",
+                                                  "operator",
                                                   "other"
                                                 ]
                                               },
@@ -32668,7 +32674,7 @@
                               }
                             },
                             "providers": {
-                              "maxItems": 7,
+                              "maxItems": 8,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -32762,7 +32768,7 @@
                                       },
                                       "values": {
                                         "minItems": 1,
-                                        "maxItems": 7,
+                                        "maxItems": 8,
                                         "type": "array",
                                         "items": {
                                           "type": "string",
@@ -33180,11 +33186,12 @@
                                                 "type": "string"
                                               },
                                               "system": {
-                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                 "type": "string",
                                                 "enum": [
                                                   "messaging",
                                                   "trash",
+                                                  "operator",
                                                   "other"
                                                 ]
                                               },
@@ -35688,11 +35695,12 @@
                                                 "type": "string"
                                               },
                                               "system": {
-                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                 "type": "string",
                                                 "enum": [
                                                   "messaging",
                                                   "trash",
+                                                  "operator",
                                                   "other"
                                                 ]
                                               },
@@ -36044,11 +36052,12 @@
                                                 "type": "string"
                                               },
                                               "system": {
-                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                 "type": "string",
                                                 "enum": [
                                                   "messaging",
                                                   "trash",
+                                                  "operator",
                                                   "other"
                                                 ]
                                               },
@@ -87900,7 +87909,7 @@
                                     }
                                   },
                                   "providers": {
-                                    "maxItems": 7,
+                                    "maxItems": 8,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -87994,7 +88003,7 @@
                                             },
                                             "values": {
                                               "minItems": 1,
-                                              "maxItems": 7,
+                                              "maxItems": 8,
                                               "type": "array",
                                               "items": {
                                                 "type": "string",
@@ -88412,11 +88421,12 @@
                                                       "type": "string"
                                                     },
                                                     "system": {
-                                                      "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                      "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                       "type": "string",
                                                       "enum": [
                                                         "messaging",
                                                         "trash",
+                                                        "operator",
                                                         "other"
                                                       ]
                                                     },
@@ -90920,11 +90930,12 @@
                                                       "type": "string"
                                                     },
                                                     "system": {
-                                                      "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                      "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                       "type": "string",
                                                       "enum": [
                                                         "messaging",
                                                         "trash",
+                                                        "operator",
                                                         "other"
                                                       ]
                                                     },
@@ -91276,11 +91287,12 @@
                                                       "type": "string"
                                                     },
                                                     "system": {
-                                                      "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process",
+                                                      "description": "Set when an automatic process made the change instead of a person: messaging sync, Trash cleanup or another process. operator marks a read of this workspace's data by Customermates staff; the entry's changes carry the stated reason",
                                                       "type": "string",
                                                       "enum": [
                                                         "messaging",
                                                         "trash",
+                                                        "operator",
                                                         "other"
                                                       ]
                                                     },
@@ -110858,7 +110870,7 @@
       "post": {
         "operationId": "createIncomingWebhook",
         "summary": "Create an incoming webhook",
-        "description": "Creates an endpoint that creates or updates records of a list from JSON posted to its secret url (`POST /api/hooks/{token}`). mapping lists JSON paths and the fields they fill; mode upsert updates the record whose match field equals the mapped value. With signingSecret, every request must carry the hex HMAC-SHA256 of the raw body in signatureHeader (default x-signature, an optional sha256= prefix is accepted). Bodies over 256 KB and bursts over the rate limits are refused. An Idempotency-Key request header of at least 8 characters makes a retried request create nothing twice. Records are created as the member who created the endpoint, with the endpoint named as their source.\n\nRequires: read access to the API and webhooks resource, plus the create, update or delete permission for the action; a plan with webhooks on the cloud, no restriction on self-hosted workspaces.",
+        "description": "Creates an endpoint that creates or updates records of a list from JSON posted to its secret url (`POST /api/hooks/{token}`). mapping lists JSON paths and the fields they fill; mode upsert updates the record whose match field equals the mapped value. With signingSecret, every request must carry `t=<unix seconds>,v1=<hex>` in signatureHeader (default x-signature), where the hex is the HMAC-SHA256 of the timestamp, a dot and the raw body; a timestamp more than 5 minutes before or after the server time is refused with 401 signature_timestamp_out_of_range. The older hex HMAC-SHA256 of the body alone is deprecated, accepted through 31 March 2027 and refused afterwards with 401 signature_timestamp_required. Bodies over 256 KB and bursts over the rate limits are refused. An Idempotency-Key request header of at least 8 characters makes a retried request create nothing twice. Records are created as the member who created the endpoint, with the endpoint named as their source.\n\nRequires: read access to the API and webhooks resource, plus the create, update or delete permission for the action; a plan with webhooks on the cloud, no restriction on self-hosted workspaces.",
         "tags": [
           "incoming-webhooks"
         ],
@@ -110964,7 +110976,7 @@
                   "signatureHeader": {
                     "type": "string",
                     "pattern": "^[a-z0-9-]{1,64}$",
-                    "description": "Header that carries the HMAC-SHA256 hex signature of the raw body."
+                    "description": "Header that carries the signature `t=<unix seconds>,v1=<hex>`, the hex being the HMAC-SHA256 of the timestamp, a dot and the raw body. A timestamp more than 5 minutes off is refused."
                   },
                   "signingSecret": {
                     "type": "string",
@@ -111698,7 +111710,7 @@
                   "signatureHeader": {
                     "type": "string",
                     "pattern": "^[a-z0-9-]{1,64}$",
-                    "description": "Header that carries the HMAC-SHA256 hex signature of the raw body."
+                    "description": "Header that carries the signature `t=<unix seconds>,v1=<hex>`, the hex being the HMAC-SHA256 of the timestamp, a dot and the raw body. A timestamp more than 5 minutes off is refused."
                   },
                   "signingSecret": {
                     "anyOf": [
@@ -118336,7 +118348,7 @@
       "post": {
         "operationId": "listRoutines",
         "summary": "List routines",
-        "description": "Lists the workspace's routines newest first, each with its prompt, trigger and last run. Supports searchTerm against the name, filters on ownerUserId, createdAt and updatedAt, sortDescriptor and pagination. Send an empty object for the first page. Requires: read permission on routines.",
+        "description": "Lists the workspace's routines newest first, each with its prompt, trigger and last run. Supports searchTerm against the name, filters on ownerUserId, createdAt and updatedAt, sortDescriptor and pagination. Send an empty object for the first page. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: read permission on routines.",
         "tags": [
           "routines"
         ],
@@ -118910,7 +118922,7 @@
       "post": {
         "operationId": "readRoutine",
         "summary": "Read a routine",
-        "description": "Returns one routine with its full configuration. An id outside the workspace or the caller's access answers 404. Requires: read permission on routines.",
+        "description": "Returns one routine with its full configuration. An id outside the workspace or the caller's access answers 404. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: read permission on routines.",
         "tags": [
           "routines"
         ],
@@ -119088,7 +119100,7 @@
       "post": {
         "operationId": "listRoutineRuns",
         "summary": "List a routine's runs",
-        "description": "Returns one routine's run history newest first, each with its status, trigger, summary and charged credits. Pass nextCursor from the previous page as cursor to continue; a null nextCursor ends the history. An id outside the workspace or the caller's access answers 404. Requires: read permission on routines.",
+        "description": "Returns one routine's run history newest first, each with its status, trigger, summary and charged credits. Pass nextCursor from the previous page as cursor to continue; a null nextCursor ends the history. An id outside the workspace or the caller's access answers 404. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: read permission on routines.",
         "tags": [
           "routines"
         ],
@@ -119557,7 +119569,7 @@
       "post": {
         "operationId": "createRoutine",
         "summary": "Create a routine",
-        "description": "Creates a routine owned by the caller. The example fires on new records of one type whose field matches recordTrigger.query.filters; filters on record.created and record.updated match the resulting record and are rechecked at admission, and the owner's current access is always rechecked. Creation may be refused when the owner has used the plan's per-user routine allowance (409). Requires: create permission on routines.",
+        "description": "Creates a routine owned by the caller. The example fires on new records of one type whose field matches recordTrigger.query.filters; filters on record.created and record.updated match the resulting record and are rechecked at admission, and the owner's current access is always rechecked. Creation may be refused when the owner has used the plan's per-user routine allowance (409). Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: create permission on routines.",
         "tags": [
           "routines"
         ],
@@ -121260,7 +121272,7 @@
       "post": {
         "operationId": "updateRoutine",
         "summary": "Update a routine",
-        "description": "Changes the supplied fields of a routine the caller owns and leaves the rest unchanged. The example moves a routine to a weekday schedule. Requires: update permission on routines.",
+        "description": "Changes the supplied fields of a routine the caller owns and leaves the rest unchanged. The example moves a routine to a weekday schedule. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: update permission on routines.",
         "tags": [
           "routines"
         ],
@@ -122935,7 +122947,7 @@
       "post": {
         "operationId": "pauseRoutine",
         "summary": "Pause a routine",
-        "description": "Disables a routine and settles its queued runs as skipped. Resuming restores the schedule but never those runs. Only an active system administrator may pause. Requires: delete permission on routines and the system administrator role.",
+        "description": "Disables a routine and settles its queued runs as skipped. Resuming restores the schedule but never those runs. Only an active system administrator may pause. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: delete permission on routines and the system administrator role.",
         "tags": [
           "routines"
         ],
@@ -123113,7 +123125,7 @@
       "post": {
         "operationId": "resumeRoutine",
         "summary": "Resume a routine",
-        "description": "Re-enables a paused or draft routine the caller owns, which is the same change as update with enabled true. A routine whose owner is deactivated cannot be resumed. Requires: update permission on routines.",
+        "description": "Re-enables a paused or draft routine the caller owns, which is the same change as update with enabled true. A routine whose owner is deactivated cannot be resumed. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: update permission on routines.",
         "tags": [
           "routines"
         ],
@@ -123292,7 +123304,7 @@
       "post": {
         "operationId": "runRoutine",
         "summary": "Run a routine now",
-        "description": "Starts an enabled schedule routine the caller owns immediately and returns the id of the queued run. Manual test runs use triggerKind schedule. Event routines, disabled routines and inactive owners answer 409; another owner's routine answers 403. Paused AI work answers 422 and exhausted credits answer 429 before a run is queued. Run history includes the error block reason when a queued run cannot start. Requires: update permission on routines.",
+        "description": "Starts an enabled schedule routine the caller owns immediately and returns the id of the queued run. Manual test runs use triggerKind schedule. Event routines, disabled routines and inactive owners answer 409; another owner's routine answers 403. Paused AI work answers 422 and exhausted credits answer 429 before a run is queued. Run history includes the error block reason when a queued run cannot start. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: update permission on routines.",
         "tags": [
           "routines"
         ],
@@ -123428,7 +123440,7 @@
       "post": {
         "operationId": "deleteRoutine",
         "summary": "Delete a routine",
-        "description": "Moves a routine to Trash, where it stops running. Restore it through the trash API with the returned trashBatchId; only permanent deletion removes its history. A routine with a running run answers 409. Only an active system administrator may delete. Requires: delete permission on routines and the system administrator role.",
+        "description": "Moves a routine to Trash, where it stops running. Restore it through the trash API with the returned trashBatchId; only permanent deletion removes its history. A routine with a running run answers 409. Only an active system administrator may delete. Routines run on Customermates Cloud only; a self-hosted instance answers 404 with routinesCloudOnly. Requires: delete permission on routines and the system administrator role.",
         "tags": [
           "routines"
         ],
@@ -173822,11 +173834,13 @@
                         "apiKeyMaxExpiration",
                         "apiKeyNameLength",
                         "apiKeyNotFound",
+                        "mcpRedirectUriUnusable",
                         "emailMismatch",
                         "enterpriseCheckoutUnavailable",
                         "billingPortalUnavailable",
                         "passwordMismatch",
                         "passwordInvalid",
+                        "passwordGuessable",
                         "dataViewNotFound",
                         "dataViewNameMismatch",
                         "dataViewAllNameImmutable",
@@ -173908,6 +173922,7 @@
                         "wikiNotEmpty",
                         "wikiPagePinned",
                         "wikiGuideExists",
+                        "wikiMarkedText",
                         "wikiWhenToUseRequired",
                         "wikiPageUpdateEmpty",
                         "wikiProcedureNeedsSteps",
@@ -173950,6 +173965,7 @@
                         "connectedAccountEmailChangeRequired",
                         "roleNotFound",
                         "routineNotFound",
+                        "routinesCloudOnly",
                         "roleAssignedCannotDelete",
                         "roleNameTaken",
                         "roleSelfEditForbidden",

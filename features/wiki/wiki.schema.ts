@@ -5,6 +5,7 @@ import { z } from "zod";
 import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { containsMarkerToken } from "@/features/mcp-tools/untrusted-markers";
 import { zx } from "@/core/validation/validation.utils";
 
 export const WIKI_TITLE_MAX_LENGTH = 120;
@@ -35,17 +36,23 @@ export function wikiPageKindIssue(page: {
   return null;
 }
 
-export function canonicalWikiMarkdown(
-  markdown: string,
-):
+export function canonicalWikiMarkdown(markdown: string):
   | { ok: true; markdown: string }
-  | { ok: false; error: CustomErrorCode.notesExceedsMaxLength | CustomErrorCode.notesInvalidFormat } {
+  | {
+      ok: false;
+      error:
+        | CustomErrorCode.notesExceedsMaxLength
+        | CustomErrorCode.notesInvalidFormat
+        | CustomErrorCode.wikiMarkedText;
+    } {
+  if (containsMarkerToken(markdown)) return { ok: false, error: CustomErrorCode.wikiMarkedText };
   if (markdown.length > MAX_RICH_TEXT_MARKDOWN_LENGTH)
     return { ok: false, error: CustomErrorCode.notesExceedsMaxLength };
   try {
     const canonical = serializeJSONToMarkdown(parseMarkdownToJSON(markdown));
     if (canonical.length > MAX_RICH_TEXT_MARKDOWN_LENGTH)
       return { ok: false, error: CustomErrorCode.notesExceedsMaxLength };
+    if (containsMarkerToken(canonical)) return { ok: false, error: CustomErrorCode.wikiMarkedText };
     return { ok: true, markdown: canonical };
   } catch {
     return { ok: false, error: CustomErrorCode.notesInvalidFormat };
@@ -106,6 +113,8 @@ const WikiCatalogGuideSchema = z.object({
   url: z.string(),
   markdown: z.string(),
   nextOffset: z.number().int().min(0).nullable(),
+  verifiedAt: z.date().optional(),
+  updatedAt: z.date(),
 });
 const WikiCatalogProcedureSchema = z.object({
   id: z.uuid(),
@@ -115,6 +124,7 @@ const WikiCatalogProcedureSchema = z.object({
   summary: z.string().max(160).optional(),
   owner: z.string().optional(),
   verifiedAt: z.date().optional(),
+  updatedAt: z.date(),
 });
 export const WikiCatalogSchema = z.object({
   guide: WikiCatalogGuideSchema.nullable().optional(),
@@ -143,7 +153,12 @@ export type WikiSearchResult = Data<typeof WikiSearchResultSchema>;
 
 export const WikiTitleSchema = zx.nonBlankText(WIKI_TITLE_MAX_LENGTH).transform((title) => title.trim());
 
-export const WikiWhenToUseSchema = zx.nonBlankText(WIKI_WHEN_TO_USE_MAX_LENGTH).transform((value) => value.trim());
+export const WikiWhenToUseSchema = zx
+  .nonBlankText(WIKI_WHEN_TO_USE_MAX_LENGTH)
+  .transform((value) => value.trim())
+  .superRefine((value, ctx) => {
+    if (containsMarkerToken(value)) ctx.addIssue({ code: "custom", params: { error: CustomErrorCode.wikiMarkedText } });
+  });
 
 export const WikiPageInputSchema = z
   .object({

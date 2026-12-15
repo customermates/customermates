@@ -100,6 +100,7 @@ type AgentUsageUser = {
     status: SubscriptionStatus;
     plan: SubscriptionPlan;
     trialEndDate: Date | null;
+    currentPeriodEnd: Date | null;
     agentCreditAnchorAt: Date | null;
     enterpriseAgentCreditsPerUser: number | null;
     createdAt: Date;
@@ -1837,6 +1838,20 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
       const entitlement = await this.resolveCurrentAgentCreditEntitlement(user, startedAt);
       if (!entitlement) throw new Error("Agent credit entitlement is unavailable at provider start.");
       if (entitlement.blockedReason) throw new Error(`Agent credits are blocked: ${entitlement.blockedReason}.`);
+
+      const alreadyStarted = await this.prisma.agentTurnRequest.findFirst({
+        where: {
+          id: args.turnRequestId,
+          conversationId: args.conversationId,
+          companyId: args.companyId,
+          userId: args.userId,
+          runId: args.runId,
+          status: "running",
+          providerStartedAt: { not: null },
+        },
+        select: { id: true },
+      });
+      if (alreadyStarted) return true;
       const reservation = await this.prisma.agentUsageEvent.findFirst({
         where: {
           turnRequestId: args.turnRequestId,
@@ -2039,7 +2054,11 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
         },
         select: this.agentTurnSelect,
       });
-      if (!turn) throw new Error("Agent turn is no longer active.");
+      if (!turn) {
+        const committed = await this.committedAgentTurnOfRun(args);
+        if (committed) return committed;
+        throw new Error("Agent turn is no longer active.");
+      }
       if (Boolean(turn.providerStartedAt) !== Boolean(settlement))
         throw new Error("Agent usage settlement does not match provider-start evidence.");
 
@@ -2174,6 +2193,45 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
         chargedMicrocents: settlement?.chargedMicrocents ?? 0,
       };
     });
+  }
+
+  private async committedAgentTurnOfRun(args: {
+    turnRequestId: string;
+    conversationId: string;
+    companyId: string;
+    userId: string;
+    runId: string;
+  }): Promise<FinalizedAgentTurn | null> {
+    const turn = await this.prisma.agentTurnRequest.findFirst({
+      where: {
+        id: args.turnRequestId,
+        conversationId: args.conversationId,
+        companyId: args.companyId,
+        userId: args.userId,
+        runId: args.runId,
+        status: "completed",
+        assistantMessageId: { not: null },
+      },
+      select: { assistantMessageId: true, terminalCode: true, stopReason: true, affectedResources: true },
+    });
+    if (!turn?.assistantMessageId || !turn.terminalCode || !isAgentTurnTerminalCode(turn.terminalCode)) return null;
+    if (!areAgentTurnAffectedResources(turn.affectedResources)) return null;
+    const assistantMessage = await this.prisma.agentMessage.findFirst({
+      where: { id: turn.assistantMessageId, companyId: args.companyId, conversationId: args.conversationId },
+    });
+    if (!assistantMessage) return null;
+    const usage = await this.prisma.agentUsageEvent.findFirst({
+      where: { turnRequestId: args.turnRequestId, companyId: args.companyId, userId: args.userId },
+      select: { costMicrocents: true, chargedMicrocents: true },
+    });
+    return {
+      assistantMessage,
+      terminalCode: turn.terminalCode,
+      stopReason: turn.stopReason,
+      affectedResources: turn.affectedResources,
+      costMicrocents: agentMicrocentsFromStorage(usage?.costMicrocents ?? 0, "Stored AI credit cost"),
+      chargedMicrocents: agentMicrocentsFromStorage(usage?.chargedMicrocents ?? 0, "Stored AI credit charge"),
+    };
   }
 
   @BypassTenantGuard
@@ -2328,6 +2386,7 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
                 status: true,
                 plan: true,
                 trialEndDate: true,
+                currentPeriodEnd: true,
                 agentCreditAnchorAt: true,
                 enterpriseAgentCreditsPerUser: true,
                 createdAt: true,
@@ -2365,6 +2424,7 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
             status: true,
             plan: true,
             trialEndDate: true,
+            currentPeriodEnd: true,
             agentCreditAnchorAt: true,
             enterpriseAgentCreditsPerUser: true,
             createdAt: true,
@@ -2405,6 +2465,7 @@ export class PrismaAgentChatRepo extends TenantRepository implements AgentUsageR
         plan: subscription.plan,
         status: subscription.status,
         trialEndDate: subscription.trialEndDate,
+        currentPeriodEnd: subscription.currentPeriodEnd,
         creditAnchorAt: anchor,
         enterpriseCreditsPerUser: subscription.enterpriseAgentCreditsPerUser,
         adjustmentMicrocents: adjustmentByUser.get(user.id) ?? 0,

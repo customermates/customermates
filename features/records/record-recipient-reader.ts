@@ -15,11 +15,44 @@ import {
   type RecordEventSubscriptionKind,
 } from "./record-event-subscription.schema";
 
+export type RecordReaderAccess = {
+  readsEveryList: boolean;
+  readsAllRecordsOfEveryList: boolean;
+  canReadSystem: (resource: string) => boolean;
+  readsAllOfSystem: (resource: string) => boolean;
+  readableTypeIds: ReadonlySet<string>;
+};
+
 export class RecordRecipientReader {
   constructor(
     private readonly recordsForCompany: (companyId: string) => RecordRepo,
     private readonly recipients: RecordRecipientRepo,
   ) {}
+
+  readerAccess(companyId: string, userId: string): Promise<RecordReaderAccess | null> {
+    return runInTransaction(
+      async () => {
+        const records = this.recordsForCompany(companyId);
+        const [actor, model, grants] = await Promise.all([
+          this.recipients.findRecipientActorUnscoped(companyId, userId),
+          records.getModel(),
+          records.getGrants(),
+        ]);
+        if (!actor) return null;
+        const policy = recordAccessForActor({ actor, model, grants, records, companyId, userId });
+        if (!policy.actor) return null;
+        const liveTypes = model.types.filter((type) => !type.archived);
+        return {
+          readsEveryList: policy.isAdmin,
+          readsAllRecordsOfEveryList: policy.isAdmin || liveTypes.every((type) => policy.readScope(type.id) === "all"),
+          canReadSystem: policy.canReadSystem,
+          readsAllOfSystem: (resource: string) => policy.isAdmin || policy.allowedSystem(resource, "readAll"),
+          readableTypeIds: new Set(liveTypes.filter((type) => policy.canReadType(type.id)).map((type) => type.id)),
+        };
+      },
+      { companyId, readOnly: true },
+    );
+  }
 
   findEventMatches(
     event: Pick<EventLog, "companyId" | "id">,

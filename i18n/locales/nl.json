@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "InMail en LinkedIn-productopties vereisen een LinkedIn-account.",
       "linkedinProductUnavailable": "Bij dit LinkedIn-account is dat product niet verbonden.",
       "magicLinkRateLimited": "Er zijn te veel inloglinks aangevraagd voor dit e-mailadres. Wacht een uur of log op een andere manier in.",
+      "mcpRedirectUriUnusable": "De app wil terugkeren naar een adres dat Customermates niet accepteert, daarom is de verbinding geannuleerd. Verbind de app opnieuw; gebeurt dit weer, neem dan contact op met de ontwikkelaar van de app.",
       "memberReferenceRequired": "Noem het lid met userId of e-mailadres.",
       "messageContentRequired": "Voeg een bericht of een bijlage toe.",
       "messageNotFound": "Dit bericht is niet meer beschikbaar.",
@@ -2035,6 +2036,7 @@
       "operatorCreditPrecision": "Gebruik maximaal één decimaal voor de creditcorrectie.",
       "operatorTrialEndRequired": "Een einddatum van de proefperiode kan niet worden verwijderd, alleen worden verschoven. Als je deze wist, blijft de werkruimte in een proefperiode die nooit verloopt.",
       "operatorUnavailable": "De gevraagde correctie is niet beschikbaar voor de huidige accountconfiguratie.",
+      "passwordGuessable": "Dit wachtwoord is makkelijk te raden. Kies er een dat geen veelgebruikt wachtwoord is en je e-mailadres niet bevat.",
       "passwordInvalid": "Het wachtwoord moet tussen 8 en 128 tekens lang zijn en minstens één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten.",
       "passwordMismatch": "Wachtwoorden moeten overeenkomen.",
       "permissionDenied": "Deze actie is niet beschikbaar met je huidige rechten.",
@@ -2116,6 +2118,7 @@
       "routineScheduleInvalid": "Dat schema is geen geldige cron-expressie.",
       "routineScheduleRequired": "Kies een schema of een eenmalige datum voor deze automatisering.",
       "routineScheduleTooFrequent": "Dit schema wordt te vaak uitgevoerd. Geplande automatiseringen kunnen maximaal eenmaal per 15 minuten draaien.",
+      "routinesCloudOnly": "Routines zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie automatiseringen of verbind een AI-client via de MCP-server.",
       "routinesRequireCloud": "Geplande automatiseringen draaien op Customermates Cloud. Een zelf gehoste instantie kan ze niet uitvoeren.",
       "routinesRequirePlan": "Geplande automatiseringen zijn niet inbegrepen in het Free-pakket. Upgrade naar Starter ({price} per gebruiker per maand) om ze te gebruiken.",
       "routineTestRequiresEnabled": "Activeer de automatisering voordat je deze test.",
@@ -2186,6 +2189,7 @@
       "wikiEditTextAmbiguous": "De te vervangen tekst komt meer dan één keer voor. Neem meer omliggende tekst mee zodat hij op één plek past.",
       "wikiEditTextNotFound": "De te vervangen tekst staat niet op de pagina. Kopieer hem precies uit een verse lezing van de pagina.",
       "wikiGuideExists": "Deze kennisbank heeft al een werkhandleiding. Werk in plaats daarvan de bestaande handleiding bij.",
+      "wikiMarkedText": "De tekst van een kennisbankpagina mag de markeringsregels voor onbetrouwbare inhoud niet bevatten die toolresultaten rond tekst plaatsen. Verwijder die markeringsregels en stuur alleen de paginatekst.",
       "wikiNotEmpty": "Deze actie vereist een lege kennisbank.",
       "wikiPageConflict": "Deze kennisbankpagina is gewijzigd nadat je deze opende. Laad de pagina opnieuw en probeer het nogmaals.",
       "wikiPageNotFound": "Kennisbankpagina niet gevonden of niet toegankelijk.",
@@ -2269,6 +2273,17 @@
         },
         "relation": {
           "created": "Relatie aangemaakt"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Factureerbaar gebruik bekeken"
+        },
+        "users": {
+          "detail": "Ledenaccount bekeken"
+        },
+        "workspace": {
+          "read": "Werkruimte bekeken"
         }
       },
       "public_link": {
@@ -3458,6 +3473,7 @@
     "imageUrlPrompt": "Voer de afbeeldings-URL in",
     "italic": "Cursief",
     "link": "Link",
+    "loadRemoteImage": "Afbeelding van {host} laden",
     "noResults": "Geen resultaten",
     "normalText": "Gewone tekst",
     "numberedList": "Genummerde lijst",
@@ -3922,7 +3938,7 @@
     "saved": "Inkomende webhook opgeslagen",
     "security": "Handtekeningcontrole",
     "signatureHeader": "Handtekening-header",
-    "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header de hex-HMAC-SHA256 van de ruwe body meesturen. Bodies groter dan 256 KB worden geweigerd.",
+    "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header t=…,v1=… meesturen: de Unix-tijd in seconden en de hex-HMAC-SHA256 van die tijd, een punt en de ruwe body. Verzoeken die meer dan 5 minuten voor of na de servertijd zijn ondertekend, worden geweigerd, net als bodies groter dan 256 KB.",
     "signingSecret": "Ondertekeningsgeheim (optioneel)",
     "test": "Opslaan en testen met het voorbeeld",
     "url": "Geheim adres",
@@ -4658,8 +4674,10 @@
     "navigation": "Auditlog",
     "values": {
       "action": {
+        "adConversionExportRead": "Advertentieconversies geëxporteerd",
         "adConversionUpload": "Upload van advertentieconversies naar Google Ads",
         "auditRead": "Audit door operator ingezien",
+        "billingUsageRead": "Factureerbaar gebruik ingezien",
         "candidateRead": "Kandidaat door operator ingezien",
         "companyRead": "Werkruimte ingezien",
         "creditAdjustmentCreate": "Creditcorrectie vastgelegd",
@@ -4667,6 +4685,7 @@
         "enterpriseAllowanceUpdate": "Enterprise-tegoed bijgewerkt",
         "enterpriseFileStorageUpdate": "Enterprise-bestandsopslag bijgewerkt",
         "overviewRead": "Overzicht gehoste AI ingezien",
+        "riskSummaryRead": "Risico-overzicht ingezien",
         "subscriptionSnapshotCorrect": "Abonnement van werkruimte gecorrigeerd",
         "subscriptionTermsUpdate": "Abonnementsvoorwaarden bijgewerkt",
         "userDetailRead": "Gebruikersgegevens ingezien",
@@ -4675,6 +4694,8 @@
         "userStatusUpdate": "Accountstatus bijgewerkt",
         "userSummaryRead": "Gebruikersoverzicht ingezien",
         "workspaceDelete": "Werkruimte verwijderd",
+        "workspaceListRead": "Werkruimtelijst ingezien",
+        "workspaceRead": "Werkruimtegegevens ingezien",
         "workspaceTagsUpdate": "Tags van werkruimte bijgewerkt"
       },
       "source": {
@@ -6045,6 +6066,7 @@
     "summaryField": "Samenvattingsveld",
     "systemActors": {
       "messaging": "Berichtensynchronisatie",
+      "operator": "Customermates-team",
       "other": "Systeem",
       "trash": "Prullenbak opschonen"
     },
@@ -7052,6 +7074,7 @@
   },
   "VerifyEmailCard": {
     "body": "Voer de 6-cijferige code in die we naar <strong>{email}</strong> hebben gestuurd. Geen geldige code bij de hand? Vraag een nieuwe aan.",
+    "existingAccountNote": "Heeft dit adres al een account, dan hebben we in plaats van een code een inloglink gestuurd.",
     "invitationFrom": "Uitnodiging van {inviterName}",
     "retiredLink": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Vraag een nieuwe code aan en voer hem hier in.",
     "retiredLinkSignedOut": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Log in en voer daarna de code in die we je sturen.",

@@ -357,9 +357,9 @@ const COPY = {
       ],
     },
     standardDisclosure:
-      "Demo pública y ya preparada del producto, con datos de ejemplo sintéticos en inglés; no muestra cuentas ni datos de clientes. Si Mate está activo en este entorno de demo, su ventana empieza cerrada para que el CRM se vea bien.",
+      "Demo pública y ya preparada del producto, con datos de ejemplo sintéticos; no muestra cuentas ni datos de clientes. Si Mate está activo en este entorno de demo, su ventana empieza cerrada para que el CRM se vea bien.",
     hostedDisclosure:
-      "Demo pública y ya preparada de la versión en la nube de Customermates, con datos de ejemplo sintéticos en inglés; no muestra cuentas ni datos de clientes. Si Mate está activo en este entorno de demo, su ventana empieza cerrada. La demo muestra la interfaz de la nube gestionada, no una instalación autoalojada.",
+      "Demo pública y ya preparada de la versión en la nube de Customermates, con datos de ejemplo sintéticos; no muestra cuentas ni datos de clientes. Si Mate está activo en este entorno de demo, su ventana empieza cerrada. La demo muestra la interfaz de la nube gestionada, no una instalación autoalojada.",
     titles: {
       "/dashboard": "Panel de Customermates con datos de ejemplo sintéticos",
       [DEMO_RECORD_LIST_PATHS.contacts]: "Lista de contactos de Customermates con datos de ejemplo sintéticos",
@@ -425,9 +425,9 @@ const COPY = {
       ],
     },
     standardDisclosure:
-      "Demo pública e já preenchida do produto, com dados de exemplo sintéticos em inglês; não mostra contas nem dados de clientes. Se o Mate estiver ativo neste ambiente de demo, a janela dele começa fechada para deixar o CRM bem visível.",
+      "Demo pública e já preenchida do produto, com dados de exemplo sintéticos; não mostra contas nem dados de clientes. Se o Mate estiver ativo neste ambiente de demo, a janela dele começa fechada para deixar o CRM bem visível.",
     hostedDisclosure:
-      "Demo pública e já preenchida da versão em nuvem do Customermates, com dados de exemplo sintéticos em inglês; não mostra contas nem dados de clientes. Se o Mate estiver ativo neste ambiente de demo, a janela dele começa fechada. A demo mostra a interface da nuvem gerenciada, não uma instalação auto-hospedada.",
+      "Demo pública e já preenchida da versão em nuvem do Customermates, com dados de exemplo sintéticos; não mostra contas nem dados de clientes. Se o Mate estiver ativo neste ambiente de demo, a janela dele começa fechada. A demo mostra a interface da nuvem gerenciada, não uma instalação auto-hospedada.",
     titles: {
       "/dashboard": "Painel do Customermates com dados de exemplo sintéticos",
       [DEMO_RECORD_LIST_PATHS.contacts]: "Lista de contatos do Customermates com dados de exemplo sintéticos",
@@ -488,9 +488,9 @@ const COPY = {
       ],
     },
     standardDisclosure:
-      "Publiczne, gotowe demo produktu z syntetycznymi danymi przykładowymi w języku angielskim; nie pokazuje kont ani danych klientów. Jeśli Mate jest aktywny w tym środowisku demo, jego okno jest na początku zamknięte, aby CRM był dobrze widoczny.",
+      "Publiczne, gotowe demo produktu z syntetycznymi danymi przykładowymi; nie pokazuje kont ani danych klientów. Jeśli Mate jest aktywny w tym środowisku demo, jego okno jest na początku zamknięte, aby CRM był dobrze widoczny.",
     hostedDisclosure:
-      "Publiczne, gotowe demo wersji chmurowej Customermates z syntetycznymi danymi przykładowymi w języku angielskim; nie pokazuje kont ani danych klientów. Jeśli Mate jest aktywny w tym środowisku demo, jego okno jest na początku zamknięte. Demo pokazuje interfejs zarządzanej chmury, a nie instalację self-hosted.",
+      "Publiczne, gotowe demo wersji chmurowej Customermates z syntetycznymi danymi przykładowymi; nie pokazuje kont ani danych klientów. Jeśli Mate jest aktywny w tym środowisku demo, jego okno jest na początku zamknięte. Demo pokazuje interfejs zarządzanej chmury, a nie instalację self-hosted.",
     titles: {
       "/dashboard": "Pulpit Customermates z syntetycznymi danymi przykładowymi",
       [DEMO_RECORD_LIST_PATHS.contacts]: "Lista kontaktów Customermates z syntetycznymi danymi przykładowymi",
@@ -547,9 +547,9 @@ const COPY = {
       ],
     },
     standardDisclosure:
-      "Openbare, ingevulde demo van het product met synthetische Engelstalige voorbeelddata; er worden geen accounts of klantgegevens getoond. Als Mate in deze demo-omgeving actief is, blijft het venster eerst gesloten zodat het CRM goed zichtbaar is.",
+      "Openbare, ingevulde demo van het product met synthetische voorbeelddata; er worden geen accounts of klantgegevens getoond. Als Mate in deze demo-omgeving actief is, blijft het venster eerst gesloten zodat het CRM goed zichtbaar is.",
     hostedDisclosure:
-      "Openbare, ingevulde demo van de cloudversie van Customermates met synthetische Engelstalige voorbeelddata; er worden geen accounts of klantgegevens getoond. Als Mate in deze demo-omgeving actief is, blijft het venster eerst gesloten. De demo toont de interface van de beheerde cloud, geen self-hosted installatie.",
+      "Openbare, ingevulde demo van de cloudversie van Customermates met synthetische voorbeelddata; er worden geen accounts of klantgegevens getoond. Als Mate in deze demo-omgeving actief is, blijft het venster eerst gesloten. De demo toont de interface van de beheerde cloud, geen self-hosted installatie.",
     titles: {
       "/dashboard": "Dashboard van Customermates met synthetische voorbeelddata",
       [DEMO_RECORD_LIST_PATHS.contacts]: "Lijst met contactpersonen van Customermates met synthetische voorbeelddata",

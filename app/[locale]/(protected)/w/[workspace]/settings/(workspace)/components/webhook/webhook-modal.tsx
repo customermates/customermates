@@ -23,15 +23,12 @@ import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { useRootStore } from "@/core/stores/root-store.provider";
-import { WebhookEventSchema } from "@/features/webhook/webhook.schema";
 import { AppChip } from "@/components/chip/app-chip";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { Action } from "@/generated/prisma";
 import { eventLabel } from "@/features/event/event-label";
 import { actionData } from "@/core/utils/action-data";
-
-const WEBHOOK_EVENT_ITEMS = WebhookEventSchema.options.map((event) => ({ key: event }));
 
 const HEADERS_PLACEHOLDER = "Authorization: Bearer your-token";
 const BODY_TEMPLATE_PLACEHOLDER = '{"text": "{{event}} ({{id}})"}';
@@ -44,6 +41,7 @@ export const WebhookModal = observer(() => {
   useEffect(() => {
     if (!webhookModalStore.isOpen) return;
     void webhookModalStore.loadRecordModel().catch(() => undefined);
+    void webhookModalStore.loadEventOptions().catch(() => undefined);
     return webhookModalStore.cancelModelLoad;
   }, [webhookModalStore, webhookModalStore.isOpen]);
 
@@ -94,7 +92,7 @@ export const WebhookModal = observer(() => {
               required
               id="events"
               inputId="webhook-modal-events"
-              items={WEBHOOK_EVENT_ITEMS}
+              items={webhookModalStore.eventItems}
               renderValue={(items) => items.map((item) => <AppChip key={item.key}>{eventLabel(t, item.key)}</AppChip>)}
               selectionMode="multiple"
             >

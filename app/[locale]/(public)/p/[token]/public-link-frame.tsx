@@ -6,9 +6,8 @@ import { useTranslations } from "next-intl";
 
 import { ErrorPageView } from "@/components/shared/error-page-view";
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
+import { publicPageHomeHref } from "@/components/shared/public-page-home-href";
 import { useRootStore } from "@/core/stores/root-store.provider";
-
-const HOME_URL = "https://customermates.com";
 
 type Props = {
   kind: "dashboard" | "list";
@@ -74,9 +73,10 @@ export function PublicLinkFrame({ kind, name, workspaceName, expiresAt, children
 
 export function PublicLinkUnavailable({ rateLimited }: { rateLimited: boolean }) {
   const t = useTranslations();
+  const { appMode } = useRootStore();
   return (
     <ErrorPageView
-      backHref={HOME_URL}
+      backHref={publicPageHomeHref(appMode)}
       backLabel={t("PublicLink.toHome")}
       body={rateLimited ? t("PublicLink.rateLimitedBody") : t("PublicLink.unavailableBody")}
       subtitle={rateLimited ? t("PublicLink.rateLimitedSubtitle") : t("PublicLink.unavailableSubtitle")}

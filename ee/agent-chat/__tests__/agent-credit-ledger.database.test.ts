@@ -1227,7 +1227,8 @@ describeDatabase("agent credit ledger against a real database", { timeout: 120_0
       companyId,
       userId,
     };
-    await runWithoutTenant(() => repo.markAgentTurnProviderStartedUnscoped(identity));
+    await expect(runWithoutTenant(() => repo.markAgentTurnProviderStartedUnscoped(identity))).resolves.toBe(true);
+    await expect(runWithoutTenant(() => repo.markAgentTurnProviderStartedUnscoped(identity))).resolves.toBe(true);
     const reserved = await runWithoutTenant(() =>
       prisma.agentUsageEvent.findFirstOrThrow({
         where: { turnRequestId, companyId, userId, state: "reserved" },
@@ -1263,8 +1264,22 @@ describeDatabase("agent credit ledger against a real database", { timeout: 120_0
           usageSettlement,
         }),
       );
-    await finalize();
-    await expect(finalize()).rejects.toThrow("no longer active");
+    const first = await finalize();
+    const again = await finalize();
+    expect(again).toEqual(first);
+    await expect(
+      runWithoutTenant(() =>
+        repo.finalizeAgentTurnOrThrowUnscoped({
+          ...identity,
+          runId: randomUUID(),
+          parts: [{ type: "text", text: "Search answer" }],
+          terminalCode: "completed",
+          stopReason: null,
+          affectedResources: [],
+          usageSettlement,
+        }),
+      ),
+    ).rejects.toThrow("no longer active");
 
     const [events, usage, replies] = await runWithoutTenant(() =>
       Promise.all([

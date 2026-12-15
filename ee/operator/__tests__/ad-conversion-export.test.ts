@@ -29,9 +29,10 @@ function row(overrides: Partial<AdConversionExportRow> = {}): AdConversionExport
 }
 
 function exportFor(rows: AdConversionExportRow[]) {
-  const interactor = new GetAdConversionExportInteractor({
-    listAdConversionCandidatesUnscoped: () => Promise.resolve(rows),
-  });
+  const interactor = new GetAdConversionExportInteractor(
+    { listAdConversionCandidatesUnscoped: () => Promise.resolve(rows) },
+    { recordReadUnscoped: () => Promise.resolve() },
+  );
   return unwrapValidated(interactor.invoke());
 }
 

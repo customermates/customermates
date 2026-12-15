@@ -2017,6 +2017,7 @@
       "linkedinProductRequiresLinkedin": "InMail and LinkedIn product options require a LinkedIn account.",
       "linkedinProductUnavailable": "This LinkedIn account does not have that product connected.",
       "magicLinkRateLimited": "Too many sign-in links were requested for this email. Wait an hour or sign in another way.",
+      "mcpRedirectUriUnusable": "The app asked to be sent back to an address Customermates does not accept, so the connection was cancelled. Connect the app again; if this keeps happening, contact the app's developer.",
       "memberReferenceRequired": "Name the member by userId or email.",
       "messageContentRequired": "Add a message or an attachment.",
       "messageNotFound": "This message is no longer available.",
@@ -2035,6 +2036,7 @@
       "operatorCreditPrecision": "Use at most one decimal place for the credit adjustment.",
       "operatorTrialEndRequired": "A trial end date cannot be removed, only moved. Clearing it would leave the workspace on a trial that never expires.",
       "operatorUnavailable": "The requested correction is not available for the current account configuration.",
+      "passwordGuessable": "This password is easy to guess. Choose one that is not a common password and does not contain your email address.",
       "passwordInvalid": "Password must be between 8 and 128 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
       "passwordMismatch": "Passwords must match.",
       "permissionDenied": "This action is not available with your current permissions.",
@@ -2116,6 +2118,7 @@
       "routineScheduleInvalid": "That schedule is not a valid cron expression.",
       "routineScheduleRequired": "Choose a schedule or a one-off date for this automation.",
       "routineScheduleTooFrequent": "This schedule runs too often. Scheduled automations can run at most once every 15 minutes.",
+      "routinesCloudOnly": "Routines are available on Customermates Cloud only. On a self-hosted instance, use automations or connect an AI client through the MCP server.",
       "routinesRequireCloud": "Scheduled automations run on Customermates Cloud. A self-hosted instance cannot run them.",
       "routinesRequirePlan": "Scheduled automations are not included in the Free plan. Upgrade to Starter ({price} per user per month) to use them.",
       "routineTestRequiresEnabled": "Activate the automation before testing it.",
@@ -2186,6 +2189,7 @@
       "wikiEditTextAmbiguous": "The text to replace occurs more than once. Include more of the surrounding text so it matches one place.",
       "wikiEditTextNotFound": "The text to replace was not found on the page. Copy it exactly from a fresh read of the page.",
       "wikiGuideExists": "This Knowledge Base already has an Operating Guide. Update the existing guide instead.",
+      "wikiMarkedText": "Knowledge Base page text cannot contain the untrusted-content marker lines that tool results put around text. Remove those marker lines and send the page text alone.",
       "wikiNotEmpty": "This action requires an empty Knowledge Base.",
       "wikiPageConflict": "This Knowledge Base page changed after you opened it. Reload it and try again.",
       "wikiPageNotFound": "Knowledge Base page not found or not accessible.",
@@ -2269,6 +2273,17 @@
         },
         "relation": {
           "created": "Relation Created"
+        }
+      },
+      "operator": {
+        "billing_usage": {
+          "read": "Billing Usage Viewed"
+        },
+        "users": {
+          "detail": "Member Account Viewed"
+        },
+        "workspace": {
+          "read": "Workspace Viewed"
         }
       },
       "public_link": {
@@ -3458,6 +3473,7 @@
     "imageUrlPrompt": "Enter image URL",
     "italic": "Italic",
     "link": "Link",
+    "loadRemoteImage": "Load image from {host}",
     "noResults": "No results",
     "normalText": "Normal Text",
     "numberedList": "Numbered List",
@@ -3922,7 +3938,7 @@
     "saved": "Incoming webhook saved",
     "security": "Signature check",
     "signatureHeader": "Signature header",
-    "signatureHelp": "With a signing secret, every request must send the hex HMAC-SHA256 of the raw body in this header. Bodies larger than 256 KB are refused.",
+    "signatureHelp": "With a signing secret, every request must send t=…,v1=… in this header: the Unix time in seconds and the hex HMAC-SHA256 of that time, a dot and the raw body. Requests signed more than 5 minutes before or after the server time are refused, and so are bodies larger than 256 KB.",
     "signingSecret": "Signing secret (optional)",
     "test": "Save and test with the sample",
     "url": "Secret address",
@@ -4658,8 +4674,10 @@
     "navigation": "Audit Log",
     "values": {
       "action": {
+        "adConversionExportRead": "Ad conversions exported",
         "adConversionUpload": "Ad conversion upload to Google Ads",
         "auditRead": "Operator audit read",
+        "billingUsageRead": "Billing usage read",
         "candidateRead": "Operator candidate read",
         "companyRead": "Workspace read",
         "creditAdjustmentCreate": "Credit correction recorded",
@@ -4667,6 +4685,7 @@
         "enterpriseAllowanceUpdate": "Enterprise allowance updated",
         "enterpriseFileStorageUpdate": "Enterprise file storage updated",
         "overviewRead": "Hosted-AI overview read",
+        "riskSummaryRead": "Risk summary read",
         "subscriptionSnapshotCorrect": "Workspace subscription corrected",
         "subscriptionTermsUpdate": "Subscription terms updated",
         "userDetailRead": "User detail read",
@@ -4675,6 +4694,8 @@
         "userStatusUpdate": "Account status updated",
         "userSummaryRead": "User summary read",
         "workspaceDelete": "Workspace deleted",
+        "workspaceListRead": "Workspace list read",
+        "workspaceRead": "Workspace details read",
         "workspaceTagsUpdate": "Workspace tags updated"
       },
       "source": {
@@ -6045,6 +6066,7 @@
     "summaryField": "Summary field",
     "systemActors": {
       "messaging": "Messaging sync",
+      "operator": "Customermates staff",
       "other": "System",
       "trash": "Trash cleanup"
     },
@@ -7052,6 +7074,7 @@
   },
   "VerifyEmailCard": {
     "body": "Enter the 6-digit code we emailed to <strong>{email}</strong>. No valid code at hand? Send a new one.",
+    "existingAccountNote": "If this address already has an account, we emailed a sign-in link instead of a code.",
     "invitationFrom": "Invitation from {inviterName}",
     "retiredLink": "Email addresses are now confirmed with a code instead of a link. Send a new code and enter it here.",
     "retiredLinkSignedOut": "Email addresses are now confirmed with a code instead of a link. Sign in, then enter the code we email you.",

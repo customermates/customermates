@@ -6,7 +6,7 @@ type AssistantEntryState = {
   agentChatEnabled: boolean;
   restricted: boolean;
   configEnabled: boolean | null;
-  subscription: Pick<SubscriptionDto, "status" | "plan" | "trialEndDate" | "onFreePlan"> | null;
+  subscription: Pick<SubscriptionDto, "status" | "plan" | "trialEndDate" | "currentPeriodEnd" | "onFreePlan"> | null;
 };
 
 export function assistantEntryVisible({

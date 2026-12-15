@@ -29,6 +29,7 @@ import { cn } from "@/core/utils/cn";
 
 import { EditorFloatingMenu } from "./editor-floating-menu";
 import { EditorLinkPickerContext, insertEditorLink } from "./editor-link-picker";
+import { removeSlashTrigger } from "./slash-trigger";
 
 type UrlCommandKey = "image" | "link";
 
@@ -42,10 +43,11 @@ type SlashCommand = {
 type Props = {
   editor: Editor;
   anchorRect: EditorAnchorRect | null;
+  triggerPosition?: number | null;
   onClose: () => void;
 };
 
-export function SlashMenu({ editor, anchorRect, onClose }: Props) {
+export function SlashMenu({ editor, anchorRect, triggerPosition = null, onClose }: Props) {
   const t = useTranslations();
   const [urlCommand, setUrlCommand] = useState<UrlCommandKey | null>(null);
   const [url, setUrl] = useState("");
@@ -56,6 +58,7 @@ export function SlashMenu({ editor, anchorRect, onClose }: Props) {
   function applyUrlCommand() {
     if (!trimmedUrl || !editor.isEditable) return;
 
+    removeSlashTrigger(editor, triggerPosition);
     const chain = editor.chain().focus();
 
     if (urlCommand === "image") chain.setImage({ src: trimmedUrl }).run();
@@ -73,7 +76,10 @@ export function SlashMenu({ editor, anchorRect, onClose }: Props) {
   }
 
   const commands = useMemo((): SlashCommand[] => {
-    const chain = () => editor.chain().focus();
+    const chain = () => {
+      removeSlashTrigger(editor, triggerPosition);
+      return editor.chain().focus();
+    };
 
     return [
       {
@@ -155,7 +161,7 @@ export function SlashMenu({ editor, anchorRect, onClose }: Props) {
         run: () => setUrlCommand("link"),
       },
     ];
-  }, [editor, t]);
+  }, [editor, t, triggerPosition]);
 
   return (
     <EditorFloatingMenu
@@ -212,6 +218,7 @@ export function SlashMenu({ editor, anchorRect, onClose }: Props) {
             <div className="mt-2 border-t border-border pt-2">
               <LinkPicker
                 onSelect={(link) => {
+                  removeSlashTrigger(editor, triggerPosition);
                   insertEditorLink(editor, link);
                   onClose();
                 }}

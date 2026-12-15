@@ -5,6 +5,7 @@ import { z } from "zod";
 import { isWorkspaceChangedCode, markWorkspaceChanged } from "@/core/errors/workspace-changed";
 
 import { CustomErrorCode } from "./validation.types";
+import { passwordProblem } from "./password-policy";
 
 export type Data<T> = T extends z.ZodSchema<infer U> ? U : never;
 
@@ -317,23 +318,16 @@ function nulFreeText() {
   });
 }
 
-export const PASSWORD_MIN_LENGTH = 8;
-export const PASSWORD_MAX_LENGTH = 128;
+export { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "./password-policy";
 
 function passwordSchema() {
   return z.string().superRefine((password, ctx) => {
-    const hasAllowedLength = password.length >= PASSWORD_MIN_LENGTH && password.length <= PASSWORD_MAX_LENGTH;
-    const hasUppercase = /[A-Z]/.test(password);
-    const hasLowercase = /[a-z]/.test(password);
-    const hasNumber = /\d/.test(password);
-    const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
-
-    if (!hasAllowedLength || !hasUppercase || !hasLowercase || !hasNumber || !hasSpecialChar) {
-      ctx.addIssue({
-        code: "custom",
-        params: { error: CustomErrorCode.passwordInvalid },
-      });
-    }
+    const problem = passwordProblem(password);
+    if (!problem) return;
+    ctx.addIssue({
+      code: "custom",
+      params: { error: problem === "invalid" ? CustomErrorCode.passwordInvalid : CustomErrorCode.passwordGuessable },
+    });
   });
 }
 

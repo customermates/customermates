@@ -251,7 +251,7 @@ describe("shared message presentation", () => {
       }),
     );
     const frame = container.querySelector("iframe");
-    expect(frame?.getAttribute("sandbox")).toBe("allow-same-origin");
+    expect(frame?.getAttribute("sandbox")).toBe("allow-same-origin allow-popups allow-popups-to-escape-sandbox");
     expect(frame?.getAttribute("srcdoc")).toContain("img-src data:;");
     expect(frame?.getAttribute("srcdoc")).toContain("<p>Hello</p>");
     expect(frame?.getAttribute("srcdoc")).not.toContain("<script>");

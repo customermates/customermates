@@ -14,6 +14,7 @@ import {
 import { resolveOnboardingIntent } from "@/features/company/next/onboarding-intent";
 import { buildLocalePath } from "@/i18n/locale-registry";
 import { RETIRED_VERIFICATION_LINK_PARAM, RETIRED_VERIFICATION_LINK_VALUE } from "@/features/auth/email-code";
+import { pendingSignupEmail } from "@/features/auth/pending-signup";
 
 export const metadata = NOINDEX_METADATA;
 
@@ -27,8 +28,11 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
   const locale = await getLocale();
 
   const activeIntent = onboardingIntent.status === "valid" ? onboardingIntent : null;
+  const pendingEmail = await pendingSignupEmail();
   const resolution = await requireAccountState(
-    activeIntent ? ["overdueVerification", "unregistered"] : ["overdueVerification", "unregistered", "unauthenticated"],
+    activeIntent && !pendingEmail
+      ? ["overdueVerification", "unregistered"]
+      : ["overdueVerification", "unregistered", "unauthenticated"],
     "/",
     activeIntent ? onboardingIntentAuthRedirects(activeIntent.intent) : undefined,
   );
@@ -49,13 +53,15 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
   }
 
   const retiredLink = params[RETIRED_VERIFICATION_LINK_PARAM] === RETIRED_VERIFICATION_LINK_VALUE;
+  const pendingSignup = resolution.state === "unauthenticated" && pendingEmail !== null;
 
   return (
     <CenteredCardPage>
       <VerifyEmailCard
-        email={resolution.sessionUser?.email}
+        email={resolution.sessionUser?.email ?? (pendingSignup ? (pendingEmail ?? undefined) : undefined)}
         inviterName={invitation?.inviterName}
         onboardingIntent={activeIntent?.intent}
+        pendingSignup={pendingSignup}
         retiredLink={retiredLink}
       />
     </CenteredCardPage>

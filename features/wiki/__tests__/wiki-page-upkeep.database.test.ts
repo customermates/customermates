@@ -26,6 +26,7 @@ import { GetWikiPageInteractor } from "../get-wiki-page.interactor";
 import { GetWikiPagesInteractor } from "../get-wiki-pages.interactor";
 import { PrismaWikiPageRepo } from "../prisma-wiki-page.repository";
 import { UpdateWikiPageInteractor } from "../update-wiki-page.interactor";
+import { isCurrentlyVerifiedWikiPage } from "@/features/mcp-tools/untrusted-record-content";
 
 const databaseUrl = getLocalDatabaseTestUrl();
 const describeDatabase = databaseUrl ? describe : describe.skip;
@@ -256,6 +257,9 @@ describeDatabase("Knowledge Base page upkeep on PostgreSQL", () => {
     );
     expect(both.updatedAt.getTime()).toBeGreaterThan(edited.updatedAt.getTime());
     expect(both.verifiedAt?.getTime()).toBeGreaterThanOrEqual(verified.verifiedAt?.getTime() ?? 0);
+    expect(isCurrentlyVerifiedWikiPage(verified)).toBe(true);
+    expect(isCurrentlyVerifiedWikiPage(edited)).toBe(false);
+    expect(isCurrentlyVerifiedWikiPage(both)).toBe(true);
   });
 
   it("reports no change when an owner is set to what it already is", async () => {

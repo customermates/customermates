@@ -1,3 +1,5 @@
+import type * as EnvModule from "@/env";
+
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,6 +17,11 @@ const interactors = vi.hoisted(() => ({
   run: vi.fn(),
   remove: vi.fn(),
 }));
+
+vi.mock("@/env", async (importOriginal) => {
+  const actual = await importOriginal<typeof EnvModule>();
+  return { env: { ...actual.env, APP_MODE: "cloud" } };
+});
 
 vi.mock("@/core/di", () => ({
   getGetRoutinesApiInteractor: () => ({ invoke: interactors.list }),

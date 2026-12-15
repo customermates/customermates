@@ -1,4 +1,6 @@
-import Image from "@tiptap/extension-image";
+import Image, { type ImageOptions } from "@tiptap/extension-image";
+
+import { currentOrigin, rememberLoadedRemoteImage, remoteImageHost, shouldLoadImageSource } from "./remote-image";
 
 export const IMAGE_URL_PATTERN = /^https?:\/\/\S+$/i;
 
@@ -29,8 +31,21 @@ export function findPastedImageUrl(clipboard: DataTransfer | null): string | nul
   return null;
 }
 
-export const ImageWithLinkFallback = Image.extend({
+type ImageWithLinkFallbackOptions = ImageOptions & {
+  loadRemoteImageLabel: (host: string) => string;
+};
+
+export const ImageWithLinkFallback = Image.extend<ImageWithLinkFallbackOptions>({
+  addOptions() {
+    return {
+      ...(this.parent?.() as ImageOptions),
+      loadRemoteImageLabel: (host: string) => host,
+    };
+  },
+
   addNodeView() {
+    const { loadRemoteImageLabel } = this.options;
+
     return ({ node }) => {
       const src = (node.attrs.src as string) || "";
       const alt = (node.attrs.alt as string) || "";
@@ -39,34 +54,56 @@ export const ImageWithLinkFallback = Image.extend({
       const dom = document.createElement("span");
       dom.className = "editor-image";
 
-      const image = document.createElement("img");
-      image.src = src;
-      if (alt) image.alt = alt;
-      if (title) image.title = title;
+      if (shouldLoadImageSource(src, currentOrigin())) {
+        dom.appendChild(createImage(dom, src, alt, title));
+        return { dom };
+      }
 
-      image.addEventListener("error", () => {
-        const label = alt || src;
-
-        if (!isSafeLinkHref(src)) {
-          const inert = document.createElement("span");
-          inert.className = "editor-image-fallback";
-          inert.textContent = label;
-          dom.replaceChildren(inert);
-          return;
-        }
-
-        const fallback = document.createElement("a");
-        fallback.className = "editor-image-fallback";
-        fallback.href = src;
-        fallback.rel = "noreferrer noopener";
-        fallback.target = "_blank";
-        fallback.textContent = label;
-        dom.replaceChildren(fallback);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "editor-image-remote";
+      button.dataset.remoteImage = "";
+      button.textContent = loadRemoteImageLabel(remoteImageHost(src));
+      if (alt) button.title = alt;
+      button.addEventListener("click", () => {
+        rememberLoadedRemoteImage(src);
+        dom.replaceChildren(createImage(dom, src, alt, title));
       });
+      dom.appendChild(button);
 
-      dom.appendChild(image);
-
-      return { dom };
+      return {
+        dom,
+        stopEvent: (event: Event) => event.target instanceof Node && button.contains(event.target),
+      };
     };
   },
 });
+
+function createImage(dom: HTMLElement, src: string, alt: string, title: string): HTMLImageElement {
+  const image = document.createElement("img");
+  image.src = src;
+  if (alt) image.alt = alt;
+  if (title) image.title = title;
+
+  image.addEventListener("error", () => {
+    const label = alt || src;
+
+    if (!isSafeLinkHref(src)) {
+      const inert = document.createElement("span");
+      inert.className = "editor-image-fallback";
+      inert.textContent = label;
+      dom.replaceChildren(inert);
+      return;
+    }
+
+    const fallback = document.createElement("a");
+    fallback.className = "editor-image-fallback";
+    fallback.href = src;
+    fallback.rel = "noreferrer noopener";
+    fallback.target = "_blank";
+    fallback.textContent = label;
+    dom.replaceChildren(fallback);
+  });
+
+  return image;
+}

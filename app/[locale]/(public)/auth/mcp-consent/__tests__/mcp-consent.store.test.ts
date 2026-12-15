@@ -58,6 +58,20 @@ describe("McpConsentStore", () => {
     expect(toast.error).toHaveBeenCalledWith("McpConsentCard.error", expect.any(Object));
   });
 
+  it("tells the user the app's return address is not accepted instead of asking them to try again", async () => {
+    authActions.decideMcpConsentAction.mockResolvedValue({
+      ok: false,
+      error: { errors: ["unusable"] },
+      code: "mcpRedirectUriUnusable",
+    });
+    const store = new McpConsentStore(rootStore);
+
+    await expect(store.decide("consent-code", true)).resolves.toBeNull();
+
+    expect(store.isSubmitting).toBe(false);
+    expect(toast.error).toHaveBeenCalledWith("Common.errors.mcpRedirectUriUnusable", expect.any(Object));
+  });
+
   it.each([
     ["one workspace", [crm], true],
     ["two workspaces", [crm, taxes], true],

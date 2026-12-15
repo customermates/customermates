@@ -5,6 +5,7 @@ import { StructuredErrorResponseSchema } from "@/core/api/structured-interactor-
 import { ForbiddenError } from "@/core/errors/app-errors";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { createZodError } from "@/core/validation/validation.utils";
+import { UpsertAutomationRuleSchema } from "@/features/automation-rules/automation-rule.schema";
 
 const interactors = vi.hoisted(() => ({
   list: vi.fn(),
@@ -84,6 +85,17 @@ describe("automation rule REST routes", () => {
 
     expect(interactors.upsert).toHaveBeenCalledExactlyOnceWith({ id: ID, name: "Renamed" });
     expect(response.status).toBe(200);
+  });
+
+  it("sends an update without an id as an empty rule id, which validation refuses, instead of a create", async () => {
+    const body = { name: "Follow up", trigger: { kind: "messageReceived" }, effects: [] };
+    interactors.upsert.mockResolvedValue({ ok: false, error: createZodError("Invalid UUID", ["id"]) });
+
+    const response = await update(request("update", body));
+
+    expect(interactors.upsert).toHaveBeenCalledExactlyOnceWith({ ...body, id: "" });
+    expect(response.status).toBe(400);
+    expect(UpsertAutomationRuleSchema.safeParse({ ...body, id: "" }).error?.issues[0]?.path).toEqual(["id"]);
   });
 
   it("switches a rule on and off through one interactor, whatever the body says about enabled", async () => {

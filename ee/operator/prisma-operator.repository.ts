@@ -28,6 +28,7 @@ import {
 
 import { normalizeOperatorEmail } from "./operator-access.service";
 import type { OperatorRefusal, OperatorRepo } from "./operator.repo";
+import type { OperatorReadAuditRepo, OperatorReadEvent } from "./operator-read-audit.repo";
 import {
   AD_CONVERSION_UPLOAD_CRON_ACTOR,
   type AdConversionUploadAudit,
@@ -207,7 +208,10 @@ function toUsageTotals(input: {
   };
 }
 
-export class PrismaOperatorRepo extends TenantRepository implements OperatorRepo, AdConversionUploadAuditRepo {
+export class PrismaOperatorRepo
+  extends TenantRepository
+  implements OperatorRepo, AdConversionUploadAuditRepo, OperatorReadAuditRepo
+{
   constructor(
     private readonly agentRepo: AgentUsageRepo,
     private readonly owners: OperatorWriteOwners,
@@ -232,6 +236,19 @@ export class PrismaOperatorRepo extends TenantRepository implements OperatorRepo
         reason: args.reason ?? null,
         metadata: args.metadata,
       },
+    });
+  }
+
+  @BypassTenantGuard
+  async recordReadUnscoped(read: OperatorReadEvent): Promise<void> {
+    const actor = getOperatorActor();
+    await this.createAudit({
+      action: read.action,
+      actorUserId: actor.userId,
+      targetCompanyId: read.targetCompanyId,
+      targetUserId: read.targetUserId,
+      reason: read.reason,
+      metadata: { ...read.metadata, actorAuthUserId: actor.authUserId },
     });
   }
 

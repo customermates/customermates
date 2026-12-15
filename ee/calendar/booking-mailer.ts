@@ -160,6 +160,7 @@ export async function bookingMessage(mail: BookingMail, baseUrl: string): Promis
       layoutCopy: await getEmailLayoutCopy(locale),
       logoUrl: absoluteLogo(baseUrl, booking.brand?.logoKey),
       ...(workspace ? { brandName: workspace } : {}),
+      sender: { name: workspace || host, contactEmail: booking.hostEmail || null },
       subject,
       title,
       greeting: name ? t("greeting", { name }) : t("greetingNoName"),

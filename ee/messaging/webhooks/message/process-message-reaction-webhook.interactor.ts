@@ -44,20 +44,18 @@ export class ProcessMessageReactionWebhookInteractor {
     if (!account || account.status === ConnectedAccountStatus.deleted) return;
 
     const { message_id, reaction } = envelope.payload;
-    const reactions: MessageReactionEntry[] = [
-      {
-        value: reaction.value,
-        attendeeId: reaction.sender?.id ?? "",
-        attendeeDisplayName: reaction.sender?.display_name ?? null,
-        isSelf: reaction.is_sender === true,
-      },
-    ];
+    const entry: MessageReactionEntry = {
+      value: reaction.value,
+      attendeeId: reaction.sender?.id ?? "",
+      attendeeDisplayName: reaction.sender?.display_name ?? null,
+      isSelf: reaction.is_sender === true,
+    };
 
-    const updated = await this.ingest.updateMessageReactionsUnscoped({
+    const updated = await this.ingest.mergeMessageReactionUnscoped({
       companyId: account.companyId,
       connectedAccountId: account.id,
       unipileMessageId: message_id,
-      reactions,
+      reaction: entry,
     });
     if (!updated) return;
 
