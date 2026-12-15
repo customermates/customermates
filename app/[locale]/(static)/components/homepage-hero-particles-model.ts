@@ -7,6 +7,7 @@ export type Particle = {
   accent: number;
   alpha: number;
   delay: number;
+  dim: number;
   drift: number;
   ox: number;
   oy: number;
@@ -22,11 +23,12 @@ export type Particle = {
   y: number;
 };
 
+// the text column (badge, claim, lede, actions, assurances) in canvas coordinates, already padded
 export type ParticleClearing = {
-  cx: number;
-  cy: number;
-  rx: number;
-  ry: number;
+  bottom: number;
+  left: number;
+  right: number;
+  top: number;
 };
 
 export type ParticlePointer = {
@@ -46,19 +48,24 @@ export const PARTICLE_REPEL_FORCE = 3;
 export const PARTICLE_SPRING = 0.018;
 export const PARTICLE_DAMPING = 0.86;
 export const PARTICLE_MARK_DRIFT = 1.1;
-// the floating app tiles push the particles aside, a softer and smaller push than the pointer's
-export const TILE_REPEL_RADIUS = 72;
-export const TILE_REPEL_FORCE = 0.35;
-// a fifth fewer sea particles than before, so the field recedes behind the claim (owner review 2026-12-15)
-export const SEA_AREA_PER_PARTICLE = 1125;
-export const SEA_MAX_PARTICLES = 1760;
+// the floating app tiles push the particles aside and leave a visible wake that closes in about a second
+// (owner review 2026-12-15, same tuning on every site's hero)
+export const TILE_REPEL_RADIUS = 150;
+export const TILE_REPEL_FORCE = 1.2;
+// a tile that is fading in or out does not push particles
+export const TILE_REPEL_MIN_OPACITY = 0.2;
+export const SEA_AREA_PER_PARTICLE = 900;
+export const SEA_MAX_PARTICLES = 2200;
 export const SEA_ACCENT_SHARE = 0.4;
 export const SEA_DRIFT_MIN = 10;
 export const SEA_DRIFT_MAX = 28;
 export const SEA_SPEED = 3.2;
-export const CLEARING_INNER = 0.45;
-// share of the mark's particles kept at the centre of the text clearing: the C thins out almost fully behind the text
-export const MARK_CLEARING_FLOOR = 0.12;
+// The field keeps its full shape through the centre; only the dots behind the text column are dimmed so the text reads
+// easily (owner review 2026-12-15): TEXT_DIM of their alpha inside the padded column, rising to full over
+// CLEARING_FALLOFF outside it. Dims are quantised into TEXT_DIM_LEVELS + 1 steps so the canvas draws in few batches.
+export const CLEARING_FALLOFF = 72;
+export const TEXT_DIM = 0.45;
+export const TEXT_DIM_LEVELS = 4;
 export const INTRO_DURATION_MS = 1600;
 export const INTRO_MAX_DELAY_MS = 700;
 export const INTRO_SCATTER_MIN = 80;
@@ -120,6 +127,7 @@ export function createParticles(
       accent: random() < accentShare ? index % PARTICLE_ACCENT_COUNT : NO_ACCENT,
       alpha: 1,
       delay: 0,
+      dim: TEXT_DIM_LEVELS,
       drift: sea ? SEA_DRIFT_MIN + random() * (SEA_DRIFT_MAX - SEA_DRIFT_MIN) : PARTICLE_MARK_DRIFT,
       ox: x,
       oy: y,
@@ -157,42 +165,29 @@ export function settleParticles(particles: Particle[]): void {
   }
 }
 
+// 0 inside the padded text column, rising linearly to 1 at CLEARING_FALLOFF outside it (larger overshoot of x or y)
 export function clearingWeight(clearing: ParticleClearing | null, x: number, y: number): number {
-  if (!clearing || clearing.rx <= 0 || clearing.ry <= 0) return 1;
-  const distance = Math.hypot((x - clearing.cx) / clearing.rx, (y - clearing.cy) / clearing.ry);
-  if (distance >= 1) return 1;
-  return Math.max(0, (distance - CLEARING_INNER) / (1 - CLEARING_INNER));
+  if (!clearing || clearing.right <= clearing.left || clearing.bottom <= clearing.top) return 1;
+  const dx = Math.max(clearing.left - x, 0, x - clearing.right);
+  const dy = Math.max(clearing.top - y, 0, y - clearing.bottom);
+  return Math.min(1, Math.max(dx, dy) / CLEARING_FALLOFF);
 }
 
-export function thinMarkTargets(
-  targets: readonly ParticleTarget[],
-  clearing: ParticleClearing | null,
-  random: () => number,
-): ParticleTarget[] {
-  return targets.filter(
-    (target) =>
-      random() < MARK_CLEARING_FLOOR + (1 - MARK_CLEARING_FLOOR) * clearingWeight(clearing, target.x, target.y),
-  );
+// the alpha step of a dot resting at x, y: 0 is TEXT_DIM (behind the text), TEXT_DIM_LEVELS is full
+export function textDimLevel(clearing: ParticleClearing | null, x: number, y: number): number {
+  return Math.round(clearingWeight(clearing, x, y) * TEXT_DIM_LEVELS);
+}
+
+export function textDimFactor(level: number): number {
+  return TEXT_DIM + ((1 - TEXT_DIM) * level) / TEXT_DIM_LEVELS;
 }
 
 export function seaCount(width: number, height: number): number {
   return Math.min(SEA_MAX_PARTICLES, Math.round((width * height) / SEA_AREA_PER_PARTICLE));
 }
 
-export function seaTargets(
-  width: number,
-  height: number,
-  count: number,
-  clearing: ParticleClearing | null,
-  random: () => number,
-): ParticleTarget[] {
-  const targets: ParticleTarget[] = [];
-  for (let attempt = 0; targets.length < count && attempt < count * 20; attempt += 1) {
-    const x = random() * width;
-    const y = random() * height;
-    if (random() < clearingWeight(clearing, x, y)) targets.push({ x, y });
-  }
-  return targets;
+export function seaTargets(width: number, height: number, count: number, random: () => number): ParticleTarget[] {
+  return Array.from({ length: count }, () => ({ x: random() * width, y: random() * height }));
 }
 
 export function scatterForIntro(particles: Particle[], random: () => number): void {

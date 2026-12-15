@@ -2,14 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   assignTargets,
-  CLEARING_INNER,
+  CLEARING_FALLOFF,
   clearingWeight,
   createParticles,
   INTRO_DURATION_MS,
   INTRO_MAX_DELAY_MS,
   INTRO_SCATTER_MIN,
   introProgress,
-  MARK_CLEARING_FLOOR,
   placeForIntro,
   repelParticle,
   scatterForIntro,
@@ -18,7 +17,10 @@ import {
   SEA_SPEED,
   seaCount,
   seaTargets,
-  thinMarkTargets,
+  TEXT_DIM,
+  TEXT_DIM_LEVELS,
+  textDimFactor,
+  textDimLevel,
   TILE_REPEL_FORCE,
   TILE_REPEL_RADIUS,
   LOGO_CENTER,
@@ -110,22 +112,24 @@ describe("homepage hero particle model", () => {
     expect([particle.x, particle.y, particle.vx, particle.vy]).toEqual([50, 50, 0, 0]);
   });
 
-  it("keeps the text clear: no sea dots in the inner clearing, only a trace of the C stays behind the text", () => {
-    expect(MARK_CLEARING_FLOOR).toBeLessThanOrEqual(0.15);
-    const clearing = { cx: 500, cy: 300, rx: 300, ry: 120 };
+  it("keeps every dot and only dims the ones behind the text column, fading back to full over the falloff", () => {
+    const clearing = { bottom: 420, left: 200, right: 800, top: 180 };
     expect(clearingWeight(clearing, 500, 300)).toBe(0);
-    expect(clearingWeight(clearing, 500 + 300 * CLEARING_INNER, 300)).toBe(0);
-    expect(clearingWeight(clearing, 900, 300)).toBe(1);
+    expect(clearingWeight(clearing, 200 - CLEARING_FALLOFF / 2, 300)).toBeCloseTo(0.5);
+    expect(clearingWeight(clearing, 200 - CLEARING_FALLOFF, 300)).toBe(1);
+    expect(clearingWeight(clearing, 950, 300)).toBe(1);
+    // the distance is the larger overshoot on either axis, so a corner ramps like an edge
+    expect(clearingWeight(clearing, 200 - CLEARING_FALLOFF, 180 - 10)).toBe(1);
     expect(clearingWeight(null, 500, 300)).toBe(1);
 
-    const sea = seaTargets(1000, 600, 2000, clearing, Math.random);
-    expect(sea.length).toBeGreaterThan(1500);
-    expect(sea.filter((target) => clearingWeight(clearing, target.x, target.y) === 0)).toEqual([]);
+    expect(textDimFactor(textDimLevel(clearing, 500, 300))).toBeCloseTo(TEXT_DIM);
+    expect(textDimFactor(textDimLevel(clearing, 50, 300))).toBe(1);
+    expect(textDimLevel(clearing, 200 - CLEARING_FALLOFF / 2, 300)).toBe(TEXT_DIM_LEVELS / 2);
 
-    const centre = Array.from({ length: 4000 }, () => ({ x: 500, y: 300 }));
-    const kept = thinMarkTargets(centre, clearing, Math.random).length / centre.length;
-    expect(kept).toBeGreaterThan(MARK_CLEARING_FLOOR - 0.05);
-    expect(kept).toBeLessThan(MARK_CLEARING_FLOOR + 0.05);
+    // the sea fills the whole hero, the centre included
+    const sea = seaTargets(1000, 600, 2000, Math.random);
+    expect(sea).toHaveLength(2000);
+    expect(sea.filter((target) => clearingWeight(clearing, target.x, target.y) === 0).length).toBeGreaterThan(300);
   });
 
   it("scales the sea with the area and caps it", () => {

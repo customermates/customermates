@@ -1968,27 +1968,18 @@ path:focus {
   opacity: 0.3;
 }
 
-/* a calm area in the page colour behind the headline and lede, stronger since owner review 2026-12-15 */
+/* a calm area in the page colour behind the headline and lede; the engine keeps the text column itself free of
+   particles, so the halo stays soft and does not wash out the C beside the column */
 .homepage-hero-field::after {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 44% 36% at 50% 42%,
-    color-mix(in srgb, var(--background) 82%, transparent) 0%,
-    color-mix(in srgb, var(--background) 45%, transparent) 60%,
+    ellipse 40% 34% at 50% 40%,
+    color-mix(in srgb, var(--background) 60%, transparent) 0%,
+    color-mix(in srgb, var(--background) 30%, transparent) 55%,
     transparent 100%
   );
-}
-
-@media (max-width: 40rem) {
-  .homepage-hero-field::after {
-    background: radial-gradient(
-      ellipse 85% 34% at 50% 32%,
-      color-mix(in srgb, var(--background) 75%, transparent) 0%,
-      transparent 100%
-    );
-  }
 }
 
 /* homepage rhythm (owner review 2026-11-24): two full section spaces stacked left 10 to 17rem of empty page between

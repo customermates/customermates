@@ -21,7 +21,9 @@ import {
   seaTargets,
   settleParticles,
   stepParticle,
-  thinMarkTargets,
+  textDimFactor,
+  textDimLevel,
+  TILE_REPEL_MIN_OPACITY,
 } from "./homepage-hero-particles-model";
 
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -31,15 +33,15 @@ const INK_TOKEN = "--mk-particle-ink";
 const HERO_AREA_SELECTOR = "[data-homepage-hero], [data-marketing-hero], [data-page-hero]";
 const TILE_SELECTOR = "[data-homepage-drift-tile]";
 const TILES_SHOWN_QUERY = "(min-width: 80rem)";
-// a third quieter than before, so the particles recede behind the claim and lede (owner review 2026-12-15)
-const MARK_ALPHA = { ink: 0.2, accent: 0.44 };
-const SEA_ALPHA = { ink: 0.13, accent: 0.32 };
+const MARK_ALPHA = { ink: 0.3, accent: 0.66 };
+const SEA_ALPHA = { ink: 0.2, accent: 0.48 };
 const MARK_WIDTH_SCALE = 1.05;
 const MARK_HEIGHT_SCALE = 1.36;
 const MARK_CENTER_Y = 0.56;
 const MARK_MIN_HEIGHT = 480;
-const CLEARING_PADDING_X = 1.15;
-const CLEARING_PADDING_Y = 1.15;
+// padding around the text column whose dots are dimmed, in CSS pixels (owner review 2026-12-15)
+const CLEARING_PADDING_X = 24;
+const CLEARING_PADDING_Y = 16;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 
 type Palette = {
@@ -59,7 +61,22 @@ function colorIndex(particle: Particle): number {
 
 function baseAlpha(particle: Particle): number {
   const alphas = particle.sea ? SEA_ALPHA : MARK_ALPHA;
-  return particle.accent === NO_ACCENT ? alphas.ink : alphas.accent;
+  return (particle.accent === NO_ACCENT ? alphas.ink : alphas.accent) * textDimFactor(particle.dim);
+}
+
+type Batch = { alpha: number; color: number; particles: Particle[] };
+
+// one batch per colour, kind and text-dim step, so a frame sets fillStyle and globalAlpha only a few dozen times
+function batchParticles(particles: readonly Particle[]): Batch[] {
+  const batches = new Map<string, Batch>();
+  for (const particle of particles) {
+    const color = colorIndex(particle);
+    const key = `${color}:${particle.sea ? 1 : 0}:${particle.dim}`;
+    const batch = batches.get(key) ?? { alpha: baseAlpha(particle), color, particles: [] };
+    batch.particles.push(particle);
+    batches.set(key, batch);
+  }
+  return [...batches.values()].sort((a, b) => a.color - b.color);
 }
 
 function logoPoints(size: number, step: number, random: () => number) {
@@ -77,8 +94,10 @@ function logoPoints(size: number, step: number, random: () => number) {
 
 function readClearing(area: HTMLElement, canvasRect: DOMRect): ParticleClearing | null {
   const rects = [
+    area.querySelector(".homepage-hero-badge"),
     area.querySelector("h1"),
     area.querySelector(".mk-lede"),
+    area.querySelector("[data-homepage-hero-actions]"),
     area.querySelector("[data-homepage-assurances]"),
   ]
     .filter((element): element is Element => element !== null)
@@ -92,10 +111,10 @@ function readClearing(area: HTMLElement, canvasRect: DOMRect): ParticleClearing 
   const bottom = Math.max(...rects.map((rect) => rect.bottom));
 
   return {
-    cx: (left + right) / 2 - canvasRect.left,
-    cy: (top + bottom) / 2 - canvasRect.top,
-    rx: ((right - left) / 2) * CLEARING_PADDING_X,
-    ry: ((bottom - top) / 2) * CLEARING_PADDING_Y,
+    bottom: bottom + CLEARING_PADDING_Y - canvasRect.top,
+    left: left - CLEARING_PADDING_X - canvasRect.left,
+    right: right + CLEARING_PADDING_X - canvasRect.left,
+    top: top - CLEARING_PADDING_Y - canvasRect.top,
   };
 }
 
@@ -115,6 +134,7 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
 
   let palette = readPalette(canvas);
   let particles: Particle[] = [];
+  let batches: Batch[] = [];
   let width = 0;
   let height = 0;
   let frame = 0;
@@ -139,16 +159,16 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
     const dx = width / 2 - size * LOGO_CENTER.x;
     const dy = height * MARK_CENTER_Y - size * LOGO_CENTER.y;
     const markTargets =
-      drawsMark && height >= MARK_MIN_HEIGHT
-        ? thinMarkTargets(offsetTargets(logoPoints(size, sampleStep(size), random), dx, dy), clearing, random)
-        : [];
-    const waterTargets = seaTargets(width, height, seaCount(width, height), clearing, random);
+      drawsMark && height >= MARK_MIN_HEIGHT ? offsetTargets(logoPoints(size, sampleStep(size), random), dx, dy) : [];
+    const waterTargets = seaTargets(width, height, seaCount(width, height), random);
 
     const mark = createParticles(markTargets.length, width, height, random);
     const sea = createParticles(waterTargets.length, width, height, random, true);
     assignTargets(mark, markTargets);
     assignTargets(sea, waterTargets);
     particles = [...sea, ...mark];
+    for (const particle of particles) particle.dim = textDimLevel(clearing, particle.tx, particle.ty);
+    batches = batchParticles(particles);
 
     if (introDone || reducedMotion.matches) settleParticles(particles);
     else scatterForIntro(particles, random);
@@ -157,22 +177,11 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
   }
 
   function drawBatched() {
-    palette.colors.forEach((color, index) => {
-      context.fillStyle = color;
-      for (const sea of [true, false]) {
-        context.globalAlpha = sea
-          ? index === 0
-            ? SEA_ALPHA.ink
-            : SEA_ALPHA.accent
-          : index === 0
-            ? MARK_ALPHA.ink
-            : MARK_ALPHA.accent;
-        for (const particle of particles) {
-          if (particle.sea === sea && colorIndex(particle) === index)
-            context.fillRect(particle.x, particle.y, particle.size, particle.size);
-        }
-      }
-    });
+    for (const batch of batches) {
+      context.fillStyle = palette.colors[batch.color];
+      context.globalAlpha = batch.alpha;
+      for (const particle of batch.particles) context.fillRect(particle.x, particle.y, particle.size, particle.size);
+    }
     context.globalAlpha = 1;
   }
 
@@ -193,7 +202,7 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
     const centres: { x: number; y: number }[] = [];
     for (const tile of tiles) {
       const rect = tile.getBoundingClientRect();
-      if (rect.width === 0) continue;
+      if (rect.width === 0 || Number(getComputedStyle(tile).opacity) < TILE_REPEL_MIN_OPACITY) continue;
       centres.push({ x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top });
     }
     return centres;
