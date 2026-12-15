@@ -54,8 +54,9 @@ export const TILE_REPEL_RADIUS = 150;
 export const TILE_REPEL_FORCE = 1.2;
 // a tile that is fading in or out does not push particles
 export const TILE_REPEL_MIN_OPACITY = 0.2;
-export const SEA_AREA_PER_PARTICLE = 900;
-export const SEA_MAX_PARTICLES = 2200;
+// a denser sea, so the sides read clearly and a drifting tile leaves a visible wake (owner review 2026-12-15)
+export const SEA_AREA_PER_PARTICLE = 600;
+export const SEA_MAX_PARTICLES = 3300;
 export const SEA_ACCENT_SHARE = 0.4;
 export const SEA_DRIFT_MIN = 10;
 export const SEA_DRIFT_MAX = 28;

@@ -1954,13 +1954,14 @@ path:focus {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  /* quieter field so the claim and lede read easily (owner review 2026-11-23); applies to every page hero */
-  opacity: 0.7;
+  /* the engine dims the dots behind the text, so the field itself stays clearly visible at the sides
+     (owner review 2026-12-15; was 0.7 and 0.45 since 2026-11-23); applies to every page hero */
+  opacity: 0.9;
   transition: opacity 600ms var(--mk-ease);
 }
 
 .dark .homepage-hero-field {
-  opacity: 0.45;
+  opacity: 0.65;
 }
 
 /* while the visitor is on the hero's call to action, the field steps back (owner review 2026-12-15) */
