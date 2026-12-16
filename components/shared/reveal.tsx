@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 type Props = {
@@ -16,8 +16,10 @@ const OPEN = { height: "auto", opacity: 1 } as const;
 
 export function Reveal({ children, className, duration = 0.25, show }: Props) {
   const [opened, setOpened] = useState(show);
+  const shown = useRef(show);
 
   useEffect(() => {
+    shown.current = show;
     if (!show) setOpened(false);
   }, [show]);
 
@@ -32,7 +34,12 @@ export function Reveal({ children, className, duration = 0.25, show }: Props) {
           initial={{ height: 0, opacity: 0 }}
           transition={{ duration }}
           onAnimationComplete={(definition) => {
-            if (typeof definition === "object" && "opacity" in definition && definition.opacity === OPEN.opacity)
+            if (
+              shown.current &&
+              typeof definition === "object" &&
+              "opacity" in definition &&
+              definition.opacity === OPEN.opacity
+            )
               setOpened(true);
           }}
         >
