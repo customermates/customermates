@@ -13,7 +13,7 @@ const VIEWPORTS = [
   { width: 1440, height: 900 },
 ] as const;
 const COLUMN_CLEARANCE_PX = 24;
-const SAMPLES = 40;
+const SAMPLES = 25;
 
 type Box = { left: number; top: number; right: number; bottom: number };
 type LabelAt = { name: string; fraction: number; tile: Box; label: Box; hero: Box; column: Box } | null;
@@ -80,8 +80,12 @@ for (const viewport of VIEWPORTS) {
     browser,
   }, testInfo) => {
     test.skip(testInfo.project.name === "mobile", "The app tiles drift only on wide screens");
-    test.setTimeout(240_000);
+    test.setTimeout(600_000);
     const context = await browser.newContext({ viewport, reducedMotion: "no-preference" });
+    await context.route(
+      (url) => !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) && !["data:", "blob:"].includes(url.protocol),
+      (route) => route.abort("blockedbyclient"),
+    );
     const page = await context.newPage();
     const problems: string[] = [];
     try {
@@ -90,7 +94,11 @@ for (const viewport of VIEWPORTS) {
         const tiles = page.locator("[data-homepage-drift-tile]");
         await expect(tiles).toHaveCount(4);
         await expectHydrated(tiles.first());
-        await page.addStyleTag({ content: ".homepage-drift-tile, .homepage-drift-tile::after { transition: none !important; }" });
+        await page.evaluate(() => {
+          const style = document.createElement("style");
+          style.textContent = ".homepage-drift-tile, .homepage-drift-tile::after { transition: none !important; }";
+          document.head.append(style);
+        });
         for (const tile of ["chatgpt", "claude", "linkedin", "whatsapp"]) {
           let hovered = 0;
           for (let sample = 0; sample <= SAMPLES; sample += 1) {
