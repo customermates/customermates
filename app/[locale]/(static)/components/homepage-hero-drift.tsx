@@ -1,60 +1,85 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { useTranslations } from "next-intl";
+
 import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
 import { Linkedin, Whatsapp } from "@/components/icons/channel-icon";
+import { AppLink } from "@/components/shared/app-link";
 
 type Drift = {
   children: ReactNode;
+  href: string;
   id: string;
+  label: string;
   path: readonly [x0: number, y0: number, x1: number, y1: number];
   seconds: number;
   delay: number;
   size: number;
+  labelToward: "left" | "right";
 };
 
-const DRIFTS: readonly Drift[] = [
-  {
-    children: <AiClientLogo className="size-[44%]" provider="chatgpt" />,
-    delay: -8,
-    id: "chatgpt",
-    path: [14, 8, 6, 90],
-    seconds: 30,
-    size: 56,
-  },
-  {
-    children: <AiClientLogo className="size-[44%]" provider="claude" />,
-    delay: -2,
-    id: "claude",
-    path: [2, 60, 11, 118],
-    seconds: 32,
-    size: 58,
-  },
-  {
-    children: <Linkedin className="size-[44%]" size={24} />,
-    delay: -3,
-    id: "linkedin",
-    path: [86, 10, 83, 92],
-    seconds: 28,
-    size: 54,
-  },
-  {
-    children: <Whatsapp className="size-[44%]" size={24} />,
-    delay: -16,
-    id: "whatsapp",
-    path: [95, 38, 90, 108],
-    seconds: 32,
-    size: 56,
-  },
-];
-
 export function HomepageHeroDrift() {
+  const t = useTranslations();
+  const drifts: readonly Drift[] = [
+    {
+      children: <AiClientLogo className="size-[44%]" provider="chatgpt" />,
+      delay: -8,
+      href: "/docs/connect-custom-connector#chatgpt",
+      id: "chatgpt",
+      label: t("NavigationBar.public.providerChatGPT"),
+      labelToward: "left",
+      path: [14, 8, 6, 90],
+      seconds: 30,
+      size: 56,
+    },
+    {
+      children: <AiClientLogo className="size-[44%]" provider="claude" />,
+      delay: -2,
+      href: "/features/claude-crm",
+      id: "claude",
+      label: t("NavigationBar.public.claudeCrm"),
+      labelToward: "right",
+      path: [2, 60, 11, 118],
+      seconds: 32,
+      size: 58,
+    },
+    {
+      children: <Linkedin aria-hidden className="size-[44%]" size={24} />,
+      delay: -3,
+      href: "/features/linkedin-integration",
+      id: "linkedin",
+      label: t("NavigationBar.public.linkedinCrm"),
+      labelToward: "right",
+      path: [86, 10, 83, 92],
+      seconds: 28,
+      size: 54,
+    },
+    {
+      children: <Whatsapp aria-hidden className="size-[44%]" size={24} />,
+      delay: -16,
+      href: "/features/whatsapp-integration",
+      id: "whatsapp",
+      label: t("NavigationBar.public.whatsappCrm"),
+      labelToward: "left",
+      path: [95, 38, 90, 108],
+      seconds: 32,
+      size: 56,
+    },
+  ];
+
   return (
-    <div aria-hidden className="homepage-hero-drift" data-homepage-hero-drift="">
-      {DRIFTS.map(({ children, delay, id, path, seconds, size }) => (
-        <span
+    <div className="homepage-hero-drift" data-homepage-hero-drift="">
+      {drifts.map(({ children, delay, href, id, label, labelToward, path, seconds, size }) => (
+        <AppLink
           key={id}
+          appearance="unstyled"
+          aria-label={label}
           className="homepage-drift-tile"
           data-drift={id}
+          data-homepage-drift-tile=""
+          data-label={label}
+          data-label-toward={labelToward}
+          href={href}
           style={
             {
               "--drift-delay": `${delay}s`,
@@ -68,7 +93,7 @@ export function HomepageHeroDrift() {
           }
         >
           {children}
-        </span>
+        </AppLink>
       ))}
     </div>
   );

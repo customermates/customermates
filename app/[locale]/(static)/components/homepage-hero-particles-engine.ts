@@ -1,4 +1,4 @@
-import type { Particle, ParticleClearing } from "./homepage-hero-particles-model";
+import type { Particle, TextColumn } from "./homepage-hero-particles-model";
 
 import {
   assignTargets,
@@ -13,6 +13,7 @@ import {
   offsetTargets,
   PARTICLE_ACCENT_COUNT,
   placeForIntro,
+  repelParticle,
   sampleAlphaPoints,
   sampleStep,
   scatterForIntro,
@@ -20,7 +21,9 @@ import {
   seaTargets,
   settleParticles,
   stepParticle,
-  thinMarkTargets,
+  textDimFactor,
+  textDimLevel,
+  TILE_REPEL_MIN_OPACITY,
 } from "./homepage-hero-particles-model";
 
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -28,14 +31,16 @@ export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const PALETTE_TOKENS = ["--mk-particle-teal", "--mk-particle-blue", "--mk-particle-amber", "--mk-particle-clay"];
 const INK_TOKEN = "--mk-particle-ink";
 const HERO_AREA_SELECTOR = "[data-homepage-hero], [data-marketing-hero], [data-page-hero]";
+const TILE_SELECTOR = "[data-homepage-drift-tile]";
+const TILES_SHOWN_QUERY = "(min-width: 80rem)";
 const MARK_ALPHA = { ink: 0.3, accent: 0.66 };
 const SEA_ALPHA = { ink: 0.2, accent: 0.48 };
 const MARK_WIDTH_SCALE = 1.05;
 const MARK_HEIGHT_SCALE = 1.36;
 const MARK_CENTER_Y = 0.56;
 const MARK_MIN_HEIGHT = 480;
-const CLEARING_PADDING_X = 1.15;
-const CLEARING_PADDING_Y = 1.15;
+const TEXT_COLUMN_PADDING_X = 24;
+const TEXT_COLUMN_PADDING_Y = 16;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 
 type Palette = {
@@ -55,7 +60,21 @@ function colorIndex(particle: Particle): number {
 
 function baseAlpha(particle: Particle): number {
   const alphas = particle.sea ? SEA_ALPHA : MARK_ALPHA;
-  return particle.accent === NO_ACCENT ? alphas.ink : alphas.accent;
+  return (particle.accent === NO_ACCENT ? alphas.ink : alphas.accent) * textDimFactor(particle.dim);
+}
+
+type Batch = { alpha: number; color: number; particles: Particle[] };
+
+function batchParticles(particles: readonly Particle[]): Batch[] {
+  const batches = new Map<string, Batch>();
+  for (const particle of particles) {
+    const color = colorIndex(particle);
+    const key = `${color}:${particle.sea ? 1 : 0}:${particle.dim}`;
+    const batch = batches.get(key) ?? { alpha: baseAlpha(particle), color, particles: [] };
+    batch.particles.push(particle);
+    batches.set(key, batch);
+  }
+  return [...batches.values()].sort((a, b) => a.color - b.color);
 }
 
 function logoPoints(size: number, step: number, random: () => number) {
@@ -71,10 +90,12 @@ function logoPoints(size: number, step: number, random: () => number) {
   return sampleAlphaPoints(context.getImageData(0, 0, size, size).data, size, step, random);
 }
 
-function readClearing(area: HTMLElement, canvasRect: DOMRect): ParticleClearing | null {
+function readTextColumn(area: HTMLElement, canvasRect: DOMRect): TextColumn | null {
   const rects = [
+    area.querySelector(".homepage-hero-badge"),
     area.querySelector("h1"),
     area.querySelector(".mk-lede"),
+    area.querySelector("[data-homepage-hero-actions]"),
     area.querySelector("[data-homepage-assurances]"),
   ]
     .filter((element): element is Element => element !== null)
@@ -88,10 +109,10 @@ function readClearing(area: HTMLElement, canvasRect: DOMRect): ParticleClearing 
   const bottom = Math.max(...rects.map((rect) => rect.bottom));
 
   return {
-    cx: (left + right) / 2 - canvasRect.left,
-    cy: (top + bottom) / 2 - canvasRect.top,
-    rx: ((right - left) / 2) * CLEARING_PADDING_X,
-    ry: ((bottom - top) / 2) * CLEARING_PADDING_Y,
+    bottom: bottom + TEXT_COLUMN_PADDING_Y - canvasRect.top,
+    left: left - TEXT_COLUMN_PADDING_X - canvasRect.left,
+    right: right + TEXT_COLUMN_PADDING_X - canvasRect.left,
+    top: top - TEXT_COLUMN_PADDING_Y - canvasRect.top,
   };
 }
 
@@ -105,9 +126,12 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
   const pointer = { ...OFFSCREEN_POINTER };
   const area = canvas.closest<HTMLElement>(HERO_AREA_SELECTOR) ?? canvas.parentElement ?? canvas;
   const drawsMark = canvas.dataset.particleMark !== "off";
+  const tiles = Array.from(area.querySelectorAll<HTMLElement>(TILE_SELECTOR));
+  const tilesShown = window.matchMedia(TILES_SHOWN_QUERY);
 
   let palette = readPalette(canvas);
   let particles: Particle[] = [];
+  let batches: Batch[] = [];
   let width = 0;
   let height = 0;
   let frame = 0;
@@ -127,21 +151,21 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const clearing = readClearing(area, rect);
+    const textColumn = readTextColumn(area, rect);
     const size = Math.round(Math.min(width * MARK_WIDTH_SCALE, height * MARK_HEIGHT_SCALE));
     const dx = width / 2 - size * LOGO_CENTER.x;
     const dy = height * MARK_CENTER_Y - size * LOGO_CENTER.y;
     const markTargets =
-      drawsMark && height >= MARK_MIN_HEIGHT
-        ? thinMarkTargets(offsetTargets(logoPoints(size, sampleStep(size), random), dx, dy), clearing, random)
-        : [];
-    const waterTargets = seaTargets(width, height, seaCount(width, height), clearing, random);
+      drawsMark && height >= MARK_MIN_HEIGHT ? offsetTargets(logoPoints(size, sampleStep(size), random), dx, dy) : [];
+    const waterTargets = seaTargets(width, height, seaCount(width, height), random);
 
     const mark = createParticles(markTargets.length, width, height, random);
     const sea = createParticles(waterTargets.length, width, height, random, true);
     assignTargets(mark, markTargets);
     assignTargets(sea, waterTargets);
     particles = [...sea, ...mark];
+    for (const particle of particles) particle.dim = textDimLevel(textColumn, particle.tx, particle.ty);
+    batches = batchParticles(particles);
 
     if (introDone || reducedMotion.matches) settleParticles(particles);
     else scatterForIntro(particles, random);
@@ -150,22 +174,11 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
   }
 
   function drawBatched() {
-    palette.colors.forEach((color, index) => {
-      context.fillStyle = color;
-      for (const sea of [true, false]) {
-        context.globalAlpha = sea
-          ? index === 0
-            ? SEA_ALPHA.ink
-            : SEA_ALPHA.accent
-          : index === 0
-            ? MARK_ALPHA.ink
-            : MARK_ALPHA.accent;
-        for (const particle of particles) {
-          if (particle.sea === sea && colorIndex(particle) === index)
-            context.fillRect(particle.x, particle.y, particle.size, particle.size);
-        }
-      }
-    });
+    for (const batch of batches) {
+      context.fillStyle = palette.colors[batch.color];
+      context.globalAlpha = batch.alpha;
+      for (const particle of batch.particles) context.fillRect(particle.x, particle.y, particle.size, particle.size);
+    }
     context.globalAlpha = 1;
   }
 
@@ -177,6 +190,18 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
       context.fillRect(particle.x, particle.y, particle.size, particle.size);
     }
     context.globalAlpha = 1;
+  }
+
+  function tileCentres(): { x: number; y: number }[] {
+    if (tiles.length === 0 || !tilesShown.matches) return [];
+    const box = canvas.getBoundingClientRect();
+    const centres: { x: number; y: number }[] = [];
+    for (const tile of tiles) {
+      const rect = tile.getBoundingClientRect();
+      if (rect.width === 0 || Number(getComputedStyle(tile).opacity) < TILE_REPEL_MIN_OPACITY) continue;
+      centres.push({ x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top });
+    }
+    return centres;
   }
 
   function draw(time: number, animate: boolean) {
@@ -191,7 +216,13 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
       return;
     }
 
-    if (animate) for (const particle of particles) stepParticle(particle, pointer, time);
+    if (animate) {
+      const centres = tileCentres();
+      for (const particle of particles) {
+        stepParticle(particle, pointer, time);
+        for (const centre of centres) repelParticle(particle, centre.x, centre.y);
+      }
+    }
     drawBatched();
   }
 

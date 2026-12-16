@@ -1956,13 +1956,30 @@ path:focus {
   pointer-events: none;
   /* quieter field so the claim and lede read easily (owner review 2026-11-23); applies to every page hero */
   opacity: 0.7;
+  transition: opacity 600ms var(--mk-ease);
 }
 
 .dark .homepage-hero-field {
   opacity: 0.45;
 }
 
-/* a calm area in the page colour behind the headline and lede */
+/* the homepage field is stronger so its sides read clearly and the tiles leave a visible wake; the engine dims the
+   dots behind the text instead (owner review 2026-12-15) */
+[data-homepage-section="hero"] .homepage-hero-field {
+  opacity: 0.9;
+}
+
+.dark [data-homepage-section="hero"] .homepage-hero-field {
+  opacity: 0.65;
+}
+
+/* while the visitor is on the hero's call to action, the field steps back (owner review 2026-12-15) */
+[data-homepage-section="hero"]:has([data-homepage-hero-actions]:focus-within) .homepage-hero-field {
+  opacity: 0.3;
+}
+
+/* a calm area in the page colour behind the headline and lede; the engine also dims the dots behind the text column,
+   so the halo stays soft and does not wash out the C beside the column */
 .homepage-hero-field::after {
   content: "";
   position: absolute;
@@ -2228,10 +2245,11 @@ path:focus {
   }
 }
 
+/* above the content column so the tiles take the pointer; they drift beside it, never over the text */
 .homepage-hero-drift {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 20;
   display: none;
   overflow: hidden;
   pointer-events: none;
@@ -2254,8 +2272,67 @@ path:focus {
   border-radius: var(--mk-radius-pill);
   background: var(--card);
   box-shadow: var(--mk-shadow-sm);
+  pointer-events: auto;
+  transition:
+    box-shadow 240ms var(--mk-ease),
+    scale 240ms var(--mk-ease);
   animation: homepage-drift var(--drift-seconds) linear infinite;
   animation-delay: var(--drift-delay);
+}
+
+/* the pointer holds a tile where it is, upright, fully visible, lifted, with its label */
+.homepage-drift-tile:hover {
+  box-shadow: var(--mk-shadow-md);
+  animation-play-state: paused;
+  opacity: 1 !important;
+  transform: none !important;
+  scale: 1.08;
+}
+
+/* keyboard focus moves a tile to its resting place inside the hero (the reduced-motion position), so focus never
+   lands on a tile that has drifted out of view */
+.homepage-drift-tile:focus-visible {
+  top: calc((var(--drift-y0) + var(--drift-y1)) / 2.6);
+  left: calc((var(--drift-x0) + var(--drift-x1)) / 2);
+  box-shadow: var(--mk-shadow-md);
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  animation: none;
+  scale: 1.08;
+}
+
+/* the label sits under the tile and runs into the free space beside it (data-label-toward): outer tiles toward the
+   claim, inner tiles toward the page edge, so it neither leaves the page nor covers the claim */
+.homepage-drift-tile::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  translate: 0 4px;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--mk-radius-pill);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--mk-ease),
+    translate 240ms var(--mk-ease);
+}
+
+.homepage-drift-tile[data-label-toward="right"]::after {
+  right: auto;
+  left: 0;
+}
+
+.homepage-drift-tile:hover::after,
+.homepage-drift-tile:focus-visible::after {
+  opacity: 1;
+  translate: 0 0;
 }
 
 .homepage-drift-tile::before {
@@ -2287,23 +2364,28 @@ path:focus {
   color: var(--foreground);
 }
 
+/* while a tile is mostly faded out (opacity under one half) it lets the pointer through, so no invisible tile is hovered
+   or clicked */
 @keyframes homepage-drift {
   0% {
     left: var(--drift-x0);
     top: var(--drift-y0);
     opacity: 0;
+    pointer-events: none;
     transform: rotate(-8deg);
   }
 
   12%,
   88% {
     opacity: 1;
+    pointer-events: auto;
   }
 
   100% {
     left: var(--drift-x1);
     top: var(--drift-y1);
     opacity: 0;
+    pointer-events: none;
     transform: rotate(10deg);
   }
 }

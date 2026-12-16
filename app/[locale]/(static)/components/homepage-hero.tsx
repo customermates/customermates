@@ -34,8 +34,6 @@ export function HomepageHero({ heroSection }: Props) {
         <HomepageHeroParticles className="block size-full" />
       </div>
 
-      <HomepageHeroDrift />
-
       <MarketingContainer className="relative pt-14 pb-12 sm:pt-20 sm:pb-14 lg:pt-24 lg:pb-16">
         <div className="mk-enter relative z-10 mx-auto flex max-w-[50rem] flex-col items-center text-center">
           <p data-plain className="homepage-hero-badge">
@@ -46,7 +44,7 @@ export function HomepageHero({ heroSection }: Props) {
 
           <p className="mk-lede homepage-hero-lede mt-5">{subtitle}</p>
 
-          <div className="mt-7 w-full">
+          <div className="mt-7 w-full" data-homepage-hero-actions="">
             {picker ? (
               <HomepageHeroPicker
                 choices={picker.choices.map((choice) => ({
@@ -92,6 +90,8 @@ export function HomepageHero({ heroSection }: Props) {
           </ul>
         </div>
       </MarketingContainer>
+
+      <HomepageHeroDrift />
     </section>
   );
 }

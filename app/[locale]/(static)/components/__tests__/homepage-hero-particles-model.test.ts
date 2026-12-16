@@ -2,22 +2,27 @@ import { describe, expect, it } from "vitest";
 
 import {
   assignTargets,
-  CLEARING_INNER,
-  clearingWeight,
+  TEXT_DIM_FALLOFF,
+  textColumnWeight,
   createParticles,
   INTRO_DURATION_MS,
   INTRO_MAX_DELAY_MS,
   INTRO_SCATTER_MIN,
   introProgress,
-  MARK_CLEARING_FLOOR,
   placeForIntro,
+  repelParticle,
   scatterForIntro,
   SEA_AREA_PER_PARTICLE,
   SEA_MAX_PARTICLES,
   SEA_SPEED,
   seaCount,
   seaTargets,
-  thinMarkTargets,
+  TEXT_DIM,
+  TEXT_DIM_LEVELS,
+  textDimFactor,
+  textDimLevel,
+  TILE_REPEL_FORCE,
+  TILE_REPEL_RADIUS,
   LOGO_CENTER,
   NO_ACCENT,
   OFFSCREEN_POINTER,
@@ -107,21 +112,22 @@ describe("homepage hero particle model", () => {
     expect([particle.x, particle.y, particle.vx, particle.vy]).toEqual([50, 50, 0, 0]);
   });
 
-  it("keeps the text clear: no sea dots in the inner clearing, half of the C stays behind the text", () => {
-    const clearing = { cx: 500, cy: 300, rx: 300, ry: 120 };
-    expect(clearingWeight(clearing, 500, 300)).toBe(0);
-    expect(clearingWeight(clearing, 500 + 300 * CLEARING_INNER, 300)).toBe(0);
-    expect(clearingWeight(clearing, 900, 300)).toBe(1);
-    expect(clearingWeight(null, 500, 300)).toBe(1);
+  it("keeps every dot and only dims the ones behind the text column, fading back to full over the falloff", () => {
+    const column = { bottom: 420, left: 200, right: 800, top: 180 };
+    expect(textColumnWeight(column, 500, 300)).toBe(0);
+    expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF / 2, 300)).toBeCloseTo(0.5);
+    expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF, 300)).toBe(1);
+    expect(textColumnWeight(column, 950, 300)).toBe(1);
+    expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF, 180 - 10)).toBe(1);
+    expect(textColumnWeight(null, 500, 300)).toBe(1);
 
-    const sea = seaTargets(1000, 600, 2000, clearing, Math.random);
-    expect(sea.length).toBeGreaterThan(1500);
-    expect(sea.filter((target) => clearingWeight(clearing, target.x, target.y) === 0)).toEqual([]);
+    expect(textDimFactor(textDimLevel(column, 500, 300))).toBeCloseTo(TEXT_DIM);
+    expect(textDimFactor(textDimLevel(column, 50, 300))).toBe(1);
+    expect(textDimLevel(column, 200 - TEXT_DIM_FALLOFF / 2, 300)).toBe(TEXT_DIM_LEVELS / 2);
 
-    const centre = Array.from({ length: 4000 }, () => ({ x: 500, y: 300 }));
-    const kept = thinMarkTargets(centre, clearing, Math.random).length / centre.length;
-    expect(kept).toBeGreaterThan(MARK_CLEARING_FLOOR - 0.05);
-    expect(kept).toBeLessThan(MARK_CLEARING_FLOOR + 0.05);
+    const sea = seaTargets(1000, 600, 2000, Math.random);
+    expect(sea).toHaveLength(2000);
+    expect(sea.filter((target) => textColumnWeight(column, target.x, target.y) === 0).length).toBeGreaterThan(300);
   });
 
   it("scales the sea with the area and caps it", () => {
@@ -164,5 +170,22 @@ describe("homepage hero particle model", () => {
     stepParticle(particle, { x: 45, y: 50 }, 0);
 
     expect(particle.vx).toBeGreaterThan(0);
+  });
+
+  it("pushes dots away from a floating app tile, gently and only within its radius", () => {
+    const [near] = createParticles(1, 100, 100, sequence([0.9]));
+    near.x = 50;
+    near.y = 40;
+    repelParticle(near, 50, 50);
+    expect(near.vx).toBeCloseTo(0);
+    expect(near.vy).toBeLessThan(0);
+    expect(Math.abs(near.vy)).toBeLessThanOrEqual(TILE_REPEL_FORCE);
+
+    const [far] = createParticles(1, 100, 100, sequence([0.9]));
+    far.x = 50 + TILE_REPEL_RADIUS;
+    far.y = 50;
+    repelParticle(far, 50, 50);
+    expect(far.vx).toBe(0);
+    expect(far.vy).toBe(0);
   });
 });
