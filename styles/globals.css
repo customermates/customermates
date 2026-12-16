@@ -2276,6 +2276,10 @@ path:focus {
   transition:
     box-shadow 240ms var(--mk-ease),
     scale 240ms var(--mk-ease);
+  --drift-resting-progress: calc(
+    ((var(--drift-y0-share) + var(--drift-y1-share)) / 2.6 - var(--drift-y0-share)) /
+      (var(--drift-y1-share) - var(--drift-y0-share))
+  );
   animation: homepage-drift var(--drift-seconds) linear infinite;
   animation-delay: var(--drift-delay);
 }
@@ -2294,6 +2298,7 @@ path:focus {
 .homepage-drift-tile:focus-visible {
   top: calc((var(--drift-y0) + var(--drift-y1)) / 2.6);
   left: calc((var(--drift-x0) + var(--drift-x1)) / 2);
+  --drift-progress: var(--drift-resting-progress);
   box-shadow: var(--mk-shadow-md);
   outline: 2px solid var(--ring);
   outline-offset: 3px;
@@ -2346,7 +2351,7 @@ path:focus {
     --drift-label-below: calc(100% + 0.5rem);
     --drift-label-above: calc(-0.5rem - 1.75rem);
     --drift-tile-top: calc(
-      (var(--drift-y0-share) + (var(--drift-y1-share) - var(--drift-y0-share)) * var(--drift-progress)) * 1cqh
+      (var(--drift-y0-share) + (var(--drift-y1-share) - var(--drift-y0-share)) * var(--drift-progress, 0)) * 1cqh
     );
     --drift-label-reach: calc(var(--drift-size) * 1.04 + 0.5rem + 1.75rem + 8px);
     top: clamp(
@@ -2432,6 +2437,7 @@ path:focus {
   .homepage-drift-tile {
     top: calc((var(--drift-y0) + var(--drift-y1)) / 2.6);
     left: calc((var(--drift-x0) + var(--drift-x1)) / 2);
+    --drift-progress: var(--drift-resting-progress);
     animation: none;
   }
 }

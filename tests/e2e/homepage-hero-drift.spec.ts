@@ -92,7 +92,7 @@ for (const viewport of VIEWPORTS) {
         for (const tile of ["chatgpt", "claude", "linkedin", "whatsapp"]) {
           let hovered = 0;
           for (let sample = 0; sample <= SAMPLES; sample += 1) {
-            const at = await hoveredLabel(page, tile, sample / SAMPLES);
+            const at = await hoveredLabel(page, tile, Math.min(sample / SAMPLES, 0.999));
             if (!at) continue;
             hovered += 1;
             const where = `${locale} ${tile} at ${Math.round(at.fraction * 100)}% of its drift`;
@@ -100,14 +100,10 @@ for (const viewport of VIEWPORTS) {
               problems.push(`${where}: label ${Math.round(at.label.top)}-${Math.round(at.label.bottom)} leaves the hero ${Math.round(at.hero.top)}-${Math.round(at.hero.bottom)}`);
             if (at.label.left < at.hero.left || at.label.right > at.hero.right)
               problems.push(`${where}: label ${Math.round(at.label.left)}-${Math.round(at.label.right)} leaves the page`);
-            const gapTo = (box: Box) =>
-              box.right <= at.column.left
-                ? at.column.left - box.right
-                : box.left >= at.column.right
-                  ? box.left - at.column.right
-                  : -1;
-            const labelGap = gapTo(at.label);
-            if (labelGap < Math.min(COLUMN_CLEARANCE_PX, gapTo(at.tile)))
+            const leftOfColumn = at.tile.right <= at.column.left;
+            const reachesTowardColumn = leftOfColumn ? at.label.right > at.tile.right : at.label.left < at.tile.left;
+            const labelGap = leftOfColumn ? at.column.left - at.label.right : at.label.left - at.column.right;
+            if (reachesTowardColumn && labelGap < COLUMN_CLEARANCE_PX)
               problems.push(`${where}: label is ${Math.round(labelGap)}px from the headline column`);
           }
           expect(hovered, `${locale} ${tile} can be hovered during its drift`).toBeGreaterThan(SAMPLES / 2);
