@@ -4743,7 +4743,7 @@
       "uploadSubmitted": "Konwersje przyjęte przez Google do przetworzenia: {count}. Sprawdź import w Google Ads później.",
       "uploadUnavailable": "Nie udało się połączyć z Google w celu przesłania. Nic nie zostało wysłane; spróbuj ponownie później.",
       "uploadValidated": "Tylko walidacja: Google sprawdził konwersje ({count}) i nie zaimportował żadnej.",
-      "withoutColumnCount": "Konwersje Google pominięte w tym pliku: {count}. Ich kliknięcie miało identyfikator gbraid lub wbraid, a szablon przesyłania Google nie ma dla niego kolumny. Wyślij do Google Ads zgłasza je."
+      "withoutColumnCount": "Konwersje Google pominięte w tym pliku: {count}. Ich kliknięcie miało identyfikator gbraid lub wbraid, a szablon przesyłania Google nie ma dla niego kolumny. Przycisk „Wyślij do Google Ads” je przesyła."
     },
     "growth": {
       "description": "W tym czasie nowe przestrzenie robocze: {workspaces}",
@@ -7110,7 +7110,7 @@
     "disabled": "Wyłączony",
     "enabled": "Włączony",
     "headersDescription": "Opcjonalne nagłówki wysyłane z każdą dostawą, po jednym w wierszu w formacie Nazwa: wartość. Używaj ich dla odbiorców wymagających własnego uwierzytelniania. Nagłówka Content-Type i nagłówka podpisu nie można nadpisać.",
-    "ownerHelp": "Ten webhook należy do członka, który go utworzył. Każde doręczenie podlega bieżącemu dostępowi tego członka, a webhook zostaje wstrzymany, gdy opuści on przestrzeń roboczą lub straci dostęp.",
+    "ownerHelp": "Każdy webhook ma właściciela, początkowo członka, który go utworzył. Każde doręczenie podlega bieżącemu dostępowi właściciela, a webhook zostaje wstrzymany, gdy właściciel opuści przestrzeń roboczą lub straci dostęp.",
     "paused": "Wstrzymany",
     "pausedOwnerAccessLost": "Ten webhook został wstrzymany, ponieważ jego właściciel nie może już odczytać danych jednego z jego zdarzeń. Włącz go ponownie, aby go przejąć: doręczenia będą wtedy podlegać Twojemu dostępowi.",
     "pausedOwnerInactive": "Ten webhook został wstrzymany, ponieważ jego właściciel nie jest już aktywnym członkiem tej przestrzeni roboczej. Włącz go ponownie, aby go przejąć: doręczenia będą wtedy podlegać Twojemu dostępowi.",

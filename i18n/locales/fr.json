@@ -4743,7 +4743,7 @@
       "uploadSubmitted": "Google a reçu {count} conversions pour traitement. Vérifiez l’import plus tard dans Google Ads.",
       "uploadUnavailable": "Google n’a pas pu être joint pour l’envoi. Rien n’a été envoyé ; réessayez plus tard.",
       "uploadValidated": "Validation seule : Google a vérifié {count} conversions et n’en a importé aucune.",
-      "withoutColumnCount": "Conversions Google absentes de ce fichier : {count}. Leur clic portait un identifiant gbraid ou wbraid, pour lequel le modèle d’import de Google n’a pas de colonne. Envoyer à Google Ads les transmet."
+      "withoutColumnCount": "Conversions Google absentes de ce fichier : {count}. Leur clic portait un identifiant gbraid ou wbraid, pour lequel le modèle d’import de Google n’a pas de colonne. « Envoyer à Google Ads » les transmet."
     },
     "growth": {
       "description": "Avec {workspaces} nouveaux espaces",
@@ -7110,7 +7110,7 @@
     "disabled": "Désactivé",
     "enabled": "Activé",
     "headersDescription": "En-têtes facultatifs envoyés à chaque livraison, un par ligne sous la forme Nom : valeur. Utilisez-les pour les destinataires exigeant leur propre authentification. Content-Type et l’en-tête de signature ne peuvent pas être remplacés.",
-    "ownerHelp": "Ce webhook appartient au membre qui l’a créé. Chaque envoi suit l’accès actuel de ce membre, et le webhook est mis en pause lorsqu’il quitte l’espace de travail ou perd l’accès.",
+    "ownerHelp": "Chaque webhook a un propriétaire, au départ le membre qui l’a créé. Chaque envoi suit l’accès actuel du propriétaire, et le webhook est mis en pause lorsque le propriétaire quitte l’espace de travail ou perd l’accès.",
     "paused": "En pause",
     "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses événements. Réactivez-le pour le reprendre : les envois suivront alors votre accès.",
     "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail. Réactivez-le pour le reprendre : les envois suivront alors votre accès.",

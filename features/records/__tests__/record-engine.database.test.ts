@@ -2224,6 +2224,119 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
     expect(dispatch).toHaveBeenCalledOnce();
   });
 
+  it("pauses a record webhook whose owner left and lets a member with webhook rights take it over", async () => {
+    const f = await fixture();
+    const { leaver, taker } = await runWithoutTenant(async () => {
+      const integrators = await prisma.userRole.create({ data: { companyId: f.company.id, name: "Integrator" } });
+      for (const action of ["readAll", "create", "update"] as const) {
+        await prisma.rolePermission.create({
+          data: { companyId: f.company.id, roleId: integrators.id, resource: "api", action },
+        });
+      }
+      const user = (roleId: string, firstName: string) =>
+        prisma.user.create({
+          data: {
+            companyId: f.company.id,
+            roleId,
+            firstName,
+            lastName: "Test",
+            email: `${randomUUID()}@example.test`,
+            status: "active",
+          },
+        });
+      return { leaver: await user(f.role.id, "Leaving admin"), taker: await user(integrators.id, "Integrator") };
+    });
+    await f.run(() =>
+      runInTransaction(() =>
+        f.repo.setGrants(f.id("service"), [
+          {
+            roleId: taker.roleId as string,
+            actions: ["readAll"],
+          },
+        ]),
+      ),
+    );
+    const leavingAdmin = createMockUser({ ...leaver, role: { ...f.role, permissions: [] } } as never);
+    const integrator = createMockUser({
+      ...taker,
+      role: {
+        id: taker.roleId,
+        companyId: f.company.id,
+        name: "Integrator",
+        isSystemRole: false,
+        permissions: (["readAll", "create", "update"] as const).map((action, index) => ({
+          id: `p-${index}`,
+          resource: "api",
+          action,
+        })),
+      },
+    } as never);
+    const hook = await f.run(
+      () =>
+        getUpsertWebhookInteractor().invoke({
+          url: "https://receiver.example.test/taken-over",
+          events: ["record.created"],
+          expectedSchemaRevision: 1,
+          recordTrigger: {
+            query: { typeId: f.id("service"), filters: [], relationships: [] },
+            changedFieldIds: [],
+          },
+        }),
+      leavingAdmin,
+    );
+    if (!hook.ok) throw new Error("Webhook fixture failed");
+    expect(hook.data).toMatchObject({ ownerUserId: leaver.id, recordOwnerUserId: leaver.id });
+
+    await runWithoutTenant(() =>
+      prisma.user.update({ where: { id: leaver.id }, data: { status: "inactive", leftAt: new Date() } }),
+    );
+    expect(await runWithoutTenant(() => createTestWebhookOwnerGuard().review(f.company.id))).toEqual([hook.data.id]);
+    const paused = await runWithoutTenant(() => prisma.webhook.findUniqueOrThrow({ where: { id: hook.data.id } }));
+    expect(paused).toMatchObject({ enabled: false, pausedReason: "ownerInactive" });
+
+    const resumed = await f.run(
+      () => getUpsertWebhookInteractor().invoke({ id: hook.data.id, enabled: true }),
+      integrator,
+    );
+    expect(resumed.ok && resumed.data).toMatchObject({
+      enabled: true,
+      pausedReason: null,
+      ownerUserId: taker.id,
+      recordOwnerUserId: taker.id,
+    });
+    expect(await runWithoutTenant(() => createTestWebhookOwnerGuard().review(f.company.id))).toEqual([]);
+  });
+
+  it("leaves a webhook running when it was taken over after its owner check", async () => {
+    const f = await fixture();
+    const webhook = await runWithoutTenant(() =>
+      prisma.webhook.create({
+        data: {
+          companyId: f.company.id,
+          ownerUserId: f.member.id,
+          url: "https://receiver.example.test/stale",
+          events: ["messaging.message.received"],
+        },
+      }),
+    );
+    await runWithoutTenant(() =>
+      prisma.webhook.update({ where: { id: webhook.id }, data: { ownerUserId: f.admin.id } }),
+    );
+
+    expect(
+      await runWithoutTenant(() =>
+        createTestWebhookOwnerGuard().pause(
+          f.company.id,
+          [{ id: webhook.id, ownerUserId: f.member.id }],
+          "ownerInactive",
+        ),
+      ),
+    ).toEqual([]);
+    expect(await runWithoutTenant(() => prisma.webhook.findUniqueOrThrow({ where: { id: webhook.id } }))).toMatchObject(
+      { enabled: true, pausedReason: null },
+    );
+  });
+
   it("durably admits a record webhook once and rechecks its owner's access before a retry", async () => {
     const f = await fixture();
     await f.run(() =>

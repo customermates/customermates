@@ -4743,7 +4743,7 @@
       "uploadSubmitted": "Google heeft {count} conversies ontvangen om te verwerken. Controleer de import later in Google Ads.",
       "uploadUnavailable": "Google was niet bereikbaar voor de upload. Er is niets verstuurd; probeer het later opnieuw.",
       "uploadValidated": "Alleen validatie: Google heeft {count} conversies gecontroleerd en er geen geïmporteerd.",
-      "withoutColumnCount": "Google-conversies die in dit bestand zijn weggelaten: {count}. Hun klik bevatte een gbraid- of wbraid-ID, waarvoor het uploadsjabloon van Google geen kolom heeft. Naar Google Ads sturen meldt ze."
+      "withoutColumnCount": "Google-conversies die in dit bestand zijn weggelaten: {count}. Hun klik bevatte een gbraid- of wbraid-ID, waarvoor het uploadsjabloon van Google geen kolom heeft. ‘Naar Google Ads sturen’ meldt ze."
     },
     "growth": {
       "description": "Naast {workspaces} nieuwe werkruimtes",
@@ -7110,7 +7110,7 @@
     "disabled": "Uitgeschakeld",
     "enabled": "Ingeschakeld",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
-    "ownerHelp": "Deze webhook is van het lid dat hem heeft gemaakt. Elke levering volgt de huidige toegang van dat lid, en de webhook pauzeert wanneer het lid de workspace verlaat of de toegang verliest.",
+    "ownerHelp": "Elke webhook heeft een eigenaar, eerst het lid dat hem heeft gemaakt. Elke levering volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de workspace verlaat of de toegang verliest.",
     "paused": "Gepauzeerd",
     "pausedOwnerAccessLost": "Deze webhook is gepauzeerd omdat de eigenaar de gegevens van een van zijn gebeurtenissen niet meer kan lezen. Zet hem weer aan om hem over te nemen: leveringen volgen dan jouw toegang.",
     "pausedOwnerInactive": "Deze webhook is gepauzeerd omdat de eigenaar geen actief lid van deze workspace meer is. Zet hem weer aan om hem over te nemen: leveringen volgen dan jouw toegang.",

@@ -465,7 +465,7 @@ test("a consented Google landing with only a wbraid is attributed to the signup 
       const href = (await download.getAttribute("href")) as string;
       expect(decodeURIComponent(href)).not.toContain(wbraid);
       await expect(page.getByText(/^Google conversions left out of this file: \d+\./)).toContainText(
-        "Send to Google Ads reports them.",
+        "“Send to Google Ads” reports them.",
       );
     });
     expect(errors).toEqual([]);

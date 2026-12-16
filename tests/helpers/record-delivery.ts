@@ -23,7 +23,7 @@ export const createTestRecordRecipientReader = () =>
 /** The owner check of webhook deliveries against the database; pauses are written but announce nothing. */
 export const createTestWebhookOwnerGuard = (notify: (ids: string[]) => Promise<void> = () => Promise.resolve()) =>
   new WebhookOwnerGuard(createTestRecordRecipientReader(), new PrismaWebhookAdmissionRepo(), () => ({ notify }));
-export const createTestRoutineRepo =(access?: RoutineEventAccess): PrismaRoutineRepo => {
+export const createTestRoutineRepo = (access?: RoutineEventAccess): PrismaRoutineRepo => {
   const routines: PrismaRoutineRepo = new PrismaRoutineRepo(
     access ?? new PrismaRoutineEventAccess(createTestRecordRecipientReader()),
     createTestRecordEventSubscriptionRepo(),

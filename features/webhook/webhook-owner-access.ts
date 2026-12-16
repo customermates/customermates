@@ -4,12 +4,28 @@ import type { WebhookOwnerPauseReason } from "./webhook.schema";
 
 import { canSubscribeToWebhookEvent, webhookEventData } from "./webhook-event-access";
 
-export type WebhookOwnerState = { id: string; ownerUserId: string | null; events: readonly string[] };
+export type WebhookOwnerState = {
+  id: string;
+  ownerUserId: string | null;
+  /** The record access owner of the webhook's record subscription, when it has one. */
+  recordOwnerUserId: string | null;
+  events: readonly string[];
+};
+
+/** A webhook as its owner check saw it: a pause applies only while the webhook still has that owner. */
+export type CheckedWebhookOwner = { id: string; ownerUserId: string | null };
 
 export abstract class WebhookOwnerPauseRepo {
   abstract findEnabledWebhookOwnersUnscoped(companyId: string): Promise<WebhookOwnerState[]>;
-  /** Pauses the enabled webhooks among `ids` and their record subscriptions; returns the ids it paused. */
-  abstract pauseForOwnerUnscoped(companyId: string, ids: string[], reason: WebhookOwnerPauseReason): Promise<string[]>;
+  /**
+   * Pauses those of `webhooks` that are still enabled and still have the owner that was checked, together with their
+   * record subscriptions; returns the ids it paused.
+   */
+  abstract pauseForOwnerUnscoped(
+    companyId: string,
+    webhooks: CheckedWebhookOwner[],
+    reason: WebhookOwnerPauseReason,
+  ): Promise<string[]>;
 }
 
 export type WebhookPauseNotice = { notify(ids: string[]): Promise<void> };
@@ -41,28 +57,37 @@ export class WebhookOwnerGuard {
     return ownerUserId ? this.access.readerAccess(companyId, ownerUserId) : null;
   }
 
-  async pause(companyId: string, ids: string[], reason: WebhookOwnerPauseReason): Promise<string[]> {
-    const paused = await this.repo.pauseForOwnerUnscoped(companyId, ids, reason);
+  async pause(companyId: string, webhooks: CheckedWebhookOwner[], reason: WebhookOwnerPauseReason): Promise<string[]> {
+    const paused = await this.repo.pauseForOwnerUnscoped(companyId, webhooks, reason);
     if (paused.length) await this.notices(companyId).notify(paused);
     return paused;
   }
 
-  /** Pauses every enabled webhook of the workspace whose owner can no longer receive its events. */
+  /**
+   * Pauses every enabled webhook of the workspace whose owner can no longer receive its events, or whose record access
+   * owner is no longer an active member.
+   */
   async review(companyId: string): Promise<string[]> {
     const webhooks = await this.repo.findEnabledWebhookOwnersUnscoped(companyId);
-    const accessByOwner = new Map<string | null, Promise<RecordReaderAccess | null>>();
-    const byReason = new Map<WebhookOwnerPauseReason, string[]>();
-    for (const webhook of webhooks) {
-      let access = accessByOwner.get(webhook.ownerUserId);
+    const accessByMember = new Map<string | null, Promise<RecordReaderAccess | null>>();
+    const accessOf = (userId: string | null) => {
+      let access = accessByMember.get(userId);
       if (!access) {
-        access = this.ownerAccess(companyId, webhook.ownerUserId);
-        accessByOwner.set(webhook.ownerUserId, access);
+        access = this.ownerAccess(companyId, userId);
+        accessByMember.set(userId, access);
       }
-      const reason = webhookOwnerPauseReason(webhook.events, await access);
-      if (reason) byReason.set(reason, [...(byReason.get(reason) ?? []), webhook.id]);
+      return access;
+    };
+    const byReason = new Map<WebhookOwnerPauseReason, CheckedWebhookOwner[]>();
+    for (const webhook of webhooks) {
+      const reason =
+        webhookOwnerPauseReason(webhook.events, await accessOf(webhook.ownerUserId)) ??
+        (webhook.recordOwnerUserId && !(await accessOf(webhook.recordOwnerUserId)) ? "ownerInactive" : null);
+      if (reason)
+        byReason.set(reason, [...(byReason.get(reason) ?? []), { id: webhook.id, ownerUserId: webhook.ownerUserId }]);
     }
     const paused: string[] = [];
-    for (const [reason, ids] of byReason) paused.push(...(await this.pause(companyId, ids, reason)));
+    for (const [reason, checked] of byReason) paused.push(...(await this.pause(companyId, checked, reason)));
     return paused;
   }
 }

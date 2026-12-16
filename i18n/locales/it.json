@@ -4743,7 +4743,7 @@
       "uploadSubmitted": "Google ha ricevuto {count} conversioni da elaborare. Controlla l'importazione più tardi in Google Ads.",
       "uploadUnavailable": "Non è stato possibile raggiungere Google per il caricamento. Non è stato inviato nulla; riprova più tardi.",
       "uploadValidated": "Solo verifica: Google ha controllato {count} conversioni e non ne ha importata nessuna.",
-      "withoutColumnCount": "Conversioni Google escluse da questo file: {count}. Il loro clic portava un identificatore gbraid o wbraid, per cui il modello di caricamento di Google non ha una colonna. Invia a Google Ads le segnala."
+      "withoutColumnCount": "Conversioni Google escluse da questo file: {count}. Il loro clic portava un identificatore gbraid o wbraid, per cui il modello di caricamento di Google non ha una colonna. «Invia a Google Ads» le trasmette."
     },
     "growth": {
       "description": "Insieme a {workspaces} nuovi spazi di lavoro",
@@ -7110,7 +7110,7 @@
     "disabled": "Disattivato",
     "enabled": "Attivato",
     "headersDescription": "Intestazioni facoltative inviate a ogni consegna, una per riga come Nome: valore. Usale per destinatari che richiedono la propria autenticazione. Content-Type e l'intestazione della firma non possono essere sovrascritti.",
-    "ownerHelp": "Questo webhook appartiene al membro che lo ha creato. Ogni consegna segue l’accesso attuale di quel membro, e il webhook va in pausa quando lascia lo spazio di lavoro o perde l’accesso.",
+    "ownerHelp": "Ogni webhook ha un proprietario, all’inizio il membro che lo ha creato. Ogni consegna segue l’accesso attuale del proprietario, e il webhook va in pausa quando il proprietario lascia lo spazio di lavoro o perde l’accesso.",
     "paused": "In pausa",
     "pausedOwnerAccessLost": "Questo webhook è stato messo in pausa perché il suo proprietario non può più leggere i dati di uno dei suoi eventi. Riattivalo per prenderlo in carico: le consegne seguiranno allora il tuo accesso.",
     "pausedOwnerInactive": "Questo webhook è stato messo in pausa perché il suo proprietario non è più un membro attivo di questo spazio di lavoro. Riattivalo per prenderlo in carico: le consegne seguiranno allora il tuo accesso.",

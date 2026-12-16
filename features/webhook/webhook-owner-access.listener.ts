@@ -2,6 +2,8 @@ import type { DomainEventHandlers } from "@/features/event/domain-event.listener
 import type { WebhookOwnerGuard } from "./webhook-owner-access";
 
 import * as ErrorReporter from "@/core/observability/server";
+import { afterCommit } from "@/core/decorators/after-commit";
+import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { DomainEvent } from "@/features/event/domain-events";
 import { DomainEventListener } from "@/features/event/domain-event.listener";
 
@@ -16,17 +18,19 @@ export class WebhookOwnerAccessListener extends DomainEventListener {
   constructor(private readonly owners: Pick<WebhookOwnerGuard, "review">) {
     super();
 
-    const review = async ({ companyId }: { companyId: string }) => {
-      try {
-        await this.owners.review(companyId);
-      } catch (error) {
-        // The member or role change itself must not fail because of this review; the next delivery checks again.
-        ErrorReporter.captureException(error, {
-          level: "warning",
-          tags: { companyId, outcome: "webhook_owner_review" },
-        });
-      }
-    };
+    // The review runs after the member or role change has committed, in its own transaction, so it never joins (and
+    // can never abort) the change it follows. If it fails, the next delivery checks the owner's access again.
+    const review = ({ companyId }: { companyId: string }) =>
+      afterCommit(async () => {
+        try {
+          await runInTransaction(() => this.owners.review(companyId), { companyId });
+        } catch (error) {
+          ErrorReporter.captureException(error, {
+            level: "warning",
+            tags: { companyId, outcome: "webhook_owner_review" },
+          });
+        }
+      });
     this.handlers = {
       [DomainEvent.USER_UPDATED]: review,
       [DomainEvent.ROLE_UPDATED]: review,

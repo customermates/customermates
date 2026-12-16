@@ -29,7 +29,7 @@ export const WEBHOOK_OWNER_PAUSE_MESSAGES: Record<WebhookOwnerPauseReason, strin
   ownerAccessLost: "Webhook paused: its owner can no longer read one of its events",
 };
 
-type OwnerPause = { pause: WebhookOwnerPauseReason; webhookId: string };
+type OwnerPause = { pause: WebhookOwnerPauseReason; webhookId: string; ownerUserId: string | null };
 type PreparedDelivery = OwnerPause | Parameters<WebhookTransport["post"]>[0] | null;
 
 @SystemInteractor
@@ -68,19 +68,27 @@ export class DeliverWebhookInteractor {
           !webhook.events.includes(delivery.event)
         )
           return null;
+        const owner = { webhookId: webhook.id, ownerUserId: webhook.ownerUserId };
         const ownerAccess = await this.owners.ownerAccess(input.companyId, webhook.ownerUserId);
         const ownerReason = webhookOwnerPauseReason(webhook.events, ownerAccess);
-        if (ownerReason || !ownerAccess) return { pause: ownerReason ?? "ownerInactive", webhookId: webhook.id };
+        if (ownerReason || !ownerAccess) return { pause: ownerReason ?? "ownerInactive", ...owner };
         if (event.subjectKind !== "record" && !canReceiveNonRecordWebhookEvent(event, ownerAccess)) return null;
         let requestBody: EventEnvelope | null = eventEnvelope(event);
         if (event.subjectKind === "record") {
           if (!subscription || !subscription.enabled || subscription.revision !== delivery.subscriptionRevision)
             return null;
-          if (
-            subscription.ownerUserId !== webhook.ownerUserId &&
-            !(await this.owners.ownerAccess(input.companyId, subscription.ownerUserId))
-          )
-            return { pause: "ownerInactive", webhookId: webhook.id };
+          if (subscription.ownerUserId !== webhook.ownerUserId) {
+            // An administrator chose another record access owner: that member must still be active, and the webhook's
+            // own owner must be able to read the record as well.
+            if (!(await this.owners.ownerAccess(input.companyId, subscription.ownerUserId)))
+              return { pause: "ownerInactive", ...owner };
+            const ownerReads = await this.reader.readEvent({
+              companyId: input.companyId,
+              userId: webhook.ownerUserId as string,
+              eventId: event.id,
+            });
+            if (!ownerReads) return null;
+          }
           requestBody = await this.reader.readEvent({
             companyId: input.companyId,
             userId: subscription.ownerUserId,
@@ -131,7 +139,10 @@ export class DeliverWebhookInteractor {
   }
 
   private async pauseForOwner(companyId: string, owner: OwnerPause): Promise<WebhookTransportResult> {
-    await runInTransaction(() => this.owners.pause(companyId, [owner.webhookId], owner.pause), { companyId });
+    await runInTransaction(
+      () => this.owners.pause(companyId, [{ id: owner.webhookId, ownerUserId: owner.ownerUserId }], owner.pause),
+      { companyId },
+    );
     return {
       success: false,
       statusCode: WEBHOOK_PREFLIGHT_FAILURE_STATUS,

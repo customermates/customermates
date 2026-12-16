@@ -137,10 +137,10 @@ export class PrismaWebhookRepo
     );
     if (previous?.pausedReason === "triggerFieldDeleted" && webhook.enabled && !filtered)
       throw unwindFailure(CustomErrorCode.webhookTriggerRequired);
-    // Turning an owner-paused webhook back on hands it to the caller; a record owner that was the old owner follows.
+    // Turning an owner-paused webhook back on hands it to the caller, record access included, unless the request names
+    // another record access owner (which only an administrator may).
     const takesOver = previous ? this.takesOverOwnership(previous, input) : false;
-    const keptRecordOwner =
-      takesOver && previous?.recordOwnerUserId === previous?.ownerUserId ? undefined : previous?.recordOwnerUserId;
+    const keptRecordOwner = takesOver ? undefined : previous?.recordOwnerUserId;
     await this.subscriptions.save(
       {
         id: webhook.id,
@@ -239,7 +239,9 @@ export class PrismaWebhookRepo
     const { companyId } = this.user;
     const { id, ...webhookData } = args;
     const previous = id ? await this.storedWebhookOrThrow(id) : undefined;
-    await this.assertWriter(previous ? "update" : "create", previous?.recordOwnerUserId);
+    // A takeover makes the caller the record access owner, so the previous one does not restrict who may do it.
+    const takesOver = previous ? this.takesOverOwnership(previous, webhookData) : false;
+    await this.assertWriter(previous ? "update" : "create", takesOver ? null : previous?.recordOwnerUserId);
 
     if (id) {
       await this.prisma.webhook.findFirstOrThrow({ where: { id, companyId } });
@@ -255,7 +257,7 @@ export class PrismaWebhookRepo
           bodyTemplate: webhookData.bodyTemplate,
           enabled: webhookData.enabled,
           ...(previous?.pausedReason && webhookData.enabled ? { pausedReason: null } : {}),
-          ...(previous && this.takesOverOwnership(previous, webhookData) ? { ownerUserId: this.userId } : {}),
+          ...(takesOver ? { ownerUserId: this.userId } : {}),
         },
       });
 
