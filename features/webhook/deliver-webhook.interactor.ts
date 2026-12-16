@@ -78,8 +78,6 @@ export class DeliverWebhookInteractor {
           if (!subscription || !subscription.enabled || subscription.revision !== delivery.subscriptionRevision)
             return null;
           if (subscription.ownerUserId !== webhook.ownerUserId) {
-            // An administrator chose another record access owner: that member must still be active, and the webhook's
-            // own owner must be able to read the record as well.
             if (!(await this.owners.ownerAccess(input.companyId, subscription.ownerUserId)))
               return { pause: "ownerInactive", ...owner };
             const ownerReads = await this.reader.readEvent({

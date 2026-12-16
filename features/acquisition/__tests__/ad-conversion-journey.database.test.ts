@@ -131,7 +131,6 @@ const attributionsOf = (companyId: string) =>
 
 type SentEvent = { destinationReferences: string[]; adIdentifiers: Record<string, string>; transactionId: string };
 
-/** Runs the real upload and ledger against the database for the given workspaces only, with Google replaced. */
 async function uploadFor(companyIdsToUpload: string[]) {
   const sent: SentEvent[] = [];
   const exports = new PrismaAdConversionExportRepo();

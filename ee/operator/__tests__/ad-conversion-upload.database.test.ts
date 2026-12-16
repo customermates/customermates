@@ -70,7 +70,6 @@ async function upload(ingest: boolean, transport: ReturnType<typeof recordingTra
   const exports = new PrismaAdConversionExportRepo();
   const interactor = new UploadAdConversionsInteractor(
     new AdConversionUploader(
-      // Only this file's workspaces: other database tests attribute conversions of their own in the same database.
       {
         listAdConversionCandidatesUnscoped: async (version: string) =>
           (await exports.listAdConversionCandidatesUnscoped(version)).filter((row) =>

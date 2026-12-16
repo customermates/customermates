@@ -1091,7 +1091,7 @@ export const getWebhookAdmissionRepo = () => new PrismaWebhookAdmissionRepo();
 export const getWebhookOwnerGuard = (): WebhookOwnerGuard =>
   new WebhookOwnerGuard(
     getRecordRecipientReader(),
-    getWebhookAdmissionRepo(),
+    getWebhookRepo(),
     (companyId): WebhookPauseNotice => getWebhookPauseNotifier(companyId),
   );
 export const getWebhookOwnerAccessListener = (): WebhookOwnerAccessListener =>

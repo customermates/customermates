@@ -19,7 +19,6 @@ export type DataManagerDestination = {
   productDestinationId: string;
 };
 
-/** The Google click identifiers the Data Manager API accepts; each event carries exactly one of them. */
 export const DATA_MANAGER_IDENTIFIER_KINDS = ["gclid", "gbraid", "wbraid"] as const;
 type DataManagerIdentifierKind = (typeof DATA_MANAGER_IDENTIFIER_KINDS)[number];
 type DataManagerAdIdentifiers = {

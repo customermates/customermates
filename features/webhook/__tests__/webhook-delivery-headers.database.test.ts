@@ -79,7 +79,6 @@ async function seedEvent(companyId: string): Promise<string> {
   return event.id;
 }
 
-/** Every webhook has an owner whose access its deliveries follow; here an administrator of the seeded workspace. */
 async function seedOwner(companyId: string): Promise<string> {
   const role = await prisma.userRole.create({ data: { companyId, name: "Admin", isSystemRole: true } });
   const owner = await prisma.user.create({

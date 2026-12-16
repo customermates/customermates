@@ -143129,6 +143129,7 @@
                       "recordTrigger": null,
                       "recordSources": null,
                       "recordOwnerUserId": null,
+                      "ownerUserId": "2b1a0f9e-8d7c-4b6a-9e5d-4c3b2a1f0e9d",
                       "createdAt": "2026-10-12T08:00:00.000Z",
                       "updatedAt": "2026-10-12T08:00:00.000Z",
                       "hasSecret": true,
@@ -147076,6 +147077,7 @@
                   "recordTrigger": null,
                   "recordSources": null,
                   "recordOwnerUserId": null,
+                  "ownerUserId": "2b1a0f9e-8d7c-4b6a-9e5d-4c3b2a1f0e9d",
                   "createdAt": "2026-10-12T08:00:00.000Z",
                   "updatedAt": "2026-10-12T08:00:00.000Z",
                   "hasSecret": true,
@@ -177859,13 +177861,28 @@
             "type": "boolean"
           },
           "pausedReason": {
-            "description": "Why the webhook was paused automatically, for example its only trigger field was deleted.",
+            "description": "Why the webhook was paused automatically: triggerFieldDeleted (its only trigger field was deleted), ownerInactive (its owner is no longer an active member) or ownerAccessLost (its owner can no longer read one of its events). Turning it back on makes the member who does so its owner.",
             "anyOf": [
               {
                 "type": "string",
                 "enum": [
-                  "triggerFieldDeleted"
+                  "triggerFieldDeleted",
+                  "ownerInactive",
+                  "ownerAccessLost"
                 ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ownerUserId": {
+            "description": "The member who owns the webhook, by default its creator. Every delivery follows this member's current access.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               {
                 "type": "null"
