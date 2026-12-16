@@ -7,6 +7,7 @@ import {
   localShardCount,
   offloadedTargets,
   offloadGroups,
+  shardIndexProblem,
   shardsPerTarget,
 } from "../lib/playwright-plan.mjs";
 
@@ -42,6 +43,23 @@ describe("Playwright placement for the verify tiers", () => {
     expect(shardsPerTarget({ requested: 8, remote: false, ci: true })).toBe(8);
     expect(shardsPerTarget({ requested: 4, remote: true, ci: false })).toBe(4);
     expect(shardsPerTarget({ requested: 8, remote: false, ci: false })).toBe(2);
+  });
+
+  it("checks --shard-index against the test VM's count for offloaded targets and the local count for local ones", () => {
+    const offloadedOnly = { requested: 4, ci: false, local: false, offloaded: true };
+    expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "4" })).toBeNull();
+    expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "5" })).toContain(
+      "beyond the 4 shards per target on the test VM",
+    );
+
+    const localOnly = { requested: 4, ci: false, local: true, offloaded: false };
+    expect(shardIndexProblem({ ...localOnly, shardIndex: "2" })).toBeNull();
+    expect(shardIndexProblem({ ...localOnly, shardIndex: "3" })).toContain("beyond the 2 shards per target here");
+
+    expect(shardIndexProblem({ ...localOnly, ci: true, shardIndex: "4" })).toBeNull();
+    expect(shardIndexProblem({ ...localOnly, offloaded: true, shardIndex: "4" })).toContain("here");
+    expect(shardIndexProblem({ ...localOnly, shardIndex: "" })).toBeNull();
+    expect(shardIndexProblem({ ...localOnly, shardIndex: "0" })).toContain("not a shard number");
   });
 
   it("caps local shards per target at two", () => {

@@ -39,3 +39,21 @@ export function localShardCount(requested) {
 export function shardsPerTarget({ requested, remote, ci }) {
   return remote || ci ? Math.max(1, requested) : localShardCount(requested);
 }
+
+/**
+ * Why --shard-index would run no test, or null when it is fine. Targets that run here are checked against the local
+ * count; offloaded targets run on the test VM with the requested count, so they are checked against that.
+ */
+export function shardIndexProblem({ shardIndex, requested, ci, local, offloaded }) {
+  if (!shardIndex) return null;
+  const index = Number(shardIndex);
+  if (!Number.isInteger(index) || index < 1) return `--shard-index ${shardIndex} is not a shard number.`;
+  const counts = [
+    ...(local ? [{ count: shardsPerTarget({ requested, remote: false, ci }), where: "here" }] : []),
+    ...(offloaded ? [{ count: shardsPerTarget({ requested, remote: true, ci }), where: "on the test VM" }] : []),
+  ];
+  const short = counts.find(({ count }) => index > count);
+  return short
+    ? `--shard-index ${shardIndex} is beyond the ${short.count} shards per target ${short.where}, so it would run no test.`
+    : null;
+}
