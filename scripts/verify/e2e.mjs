@@ -72,6 +72,7 @@ const shardsPerTarget = plannedShards({ requested: requestedShards, remote: opti
 const shardIndexError = shardIndexProblem({
   shardIndex: options.shardIndex,
   requested: requestedShards,
+  remote: options.remote,
   ci: Boolean(process.env.CI),
   local: local.length > 0,
   offloaded: offloaded.length > 0,

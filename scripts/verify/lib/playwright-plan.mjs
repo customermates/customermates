@@ -41,15 +41,16 @@ export function shardsPerTarget({ requested, remote, ci }) {
 }
 
 /**
- * Why --shard-index would run no test, or null when it is fine. Targets that run here are checked against the local
- * count; offloaded targets run on the test VM with the requested count, so they are checked against that.
+ * Why --shard-index would run no test, or null when it is fine. Targets that run in this process are checked against
+ * this process's count (capped on a developer's machine, not on the test VM or in CI); offloaded targets run on the
+ * test VM with the requested count, so they are checked against that.
  */
-export function shardIndexProblem({ shardIndex, requested, ci, local, offloaded }) {
+export function shardIndexProblem({ shardIndex, requested, remote, ci, local, offloaded }) {
   if (!shardIndex) return null;
   const index = Number(shardIndex);
   if (!Number.isInteger(index) || index < 1) return `--shard-index ${shardIndex} is not a shard number.`;
   const counts = [
-    ...(local ? [{ count: shardsPerTarget({ requested, remote: false, ci }), where: "here" }] : []),
+    ...(local ? [{ count: shardsPerTarget({ requested, remote, ci }), where: "here" }] : []),
     ...(offloaded ? [{ count: shardsPerTarget({ requested, remote: true, ci }), where: "on the test VM" }] : []),
   ];
   const short = counts.find(({ count }) => index > count);
