@@ -52,6 +52,12 @@ Through MCP, record subscriptions in `manage_webhooks` also need `expectedSchema
 }
 ```
 
+## Who owns a webhook? [#webhook-owner]
+
+Every webhook has an owner: the member who created it. Each delivery follows the owner's current access, checked again before every attempt, including retries and resends, so an event the owner can no longer read is not sent. When the owner leaves the workspace, is deactivated or loses read access to one of the webhook's events, Customermates pauses the webhook: its **Status** shows **Paused**, the dialog explains why, and the delivery that found it fails with status 422 and a message naming the reason. Turning a paused webhook back on makes you its owner, so its deliveries follow your access from then on; for record events, the **Record access owner** moves to you as well when it was the previous owner. Webhooks that existed before owners were introduced belong to the workspace's first administrator.
+
+Through MCP and REST, `ownerUserId` names the owner, and `pausedReason` is `ownerInactive` or `ownerAccessLost` for such a pause.
+
 ## Who can see and change webhooks? [#who-can-see-and-change-webhooks]
 
 Access comes from the **API & Webhooks** row of a role in [Roles](app:settings/roles).

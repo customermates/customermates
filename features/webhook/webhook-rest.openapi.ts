@@ -24,6 +24,7 @@ const exampleWebhook = {
   recordTrigger: null,
   recordSources: null,
   recordOwnerUserId: null,
+  ownerUserId: "2b1a0f9e-8d7c-4b6a-9e5d-4c3b2a1f0e9d",
   createdAt: "2026-10-12T08:00:00.000Z",
   updatedAt: "2026-10-12T08:00:00.000Z",
   hasSecret: true,

@@ -423,6 +423,57 @@ test("a Google landing with gclid and gbraid opens the card and Allow keeps only
   }
 });
 
+test("a consented Google landing with only a wbraid is attributed to the signup and the export marks it for the upload", async ({
+  browser,
+  page,
+  database,
+  workspace,
+}) => {
+  test.setTimeout(240_000);
+  const wbraid = `0AAAAAo-${randomUUID().replaceAll("-", "")}`;
+  const visitor = await openVisitor(browser);
+  const errors = collectPageErrors(visitor.page);
+  let companyId: string | null = null;
+  try {
+    await test.step("the landing with only a wbraid opens the card and Allow keeps the wbraid", async () => {
+      await land(visitor, `?gad_source=1&wbraid=${wbraid}`);
+      const card = visitor.page.getByTestId("ad-attribution-consent-card");
+      await expect(card).toBeVisible();
+      await expect(card).toContainText("Google");
+      await clickHydrated(card.getByRole("button", { name: consent.allowAttribution, exact: true }));
+      await expect(card).not.toBeVisible();
+      const cookie = await attributionCookie(visitor.context);
+      expect(verifiedCookiePayload(cookie as Cookie).clicks).toEqual([
+        expect.objectContaining({ provider: "google_ads", kind: "wbraid", value: wbraid }),
+      ]);
+    });
+
+    await test.step("the new workspace keeps the wbraid and writes the signup conversion", async () => {
+      companyId = await signUp(database, visitor, `Ad wbraid ${randomUUID().slice(0, 8)}`);
+      await expect.poll(() => attributionRows(database, companyId as string)).toEqual([
+        { provider: "google_ads", identifierKind: "wbraid", identifierValue: wbraid },
+      ]);
+      expect(await conversionTypes(database, companyId)).toEqual(["signup"]);
+    });
+
+    await test.step("the operator export counts it outside the CSV and points to the upload", async () => {
+      await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
+      await page.goto("/en/operator/overview");
+      await clickHydrated(page.getByRole("button", { name: "Generate conversion export", exact: true }));
+      const download = page.getByRole("link", { name: "Google Ads CSV", exact: true });
+      await expect(download).toBeVisible();
+      const href = (await download.getAttribute("href")) as string;
+      expect(decodeURIComponent(href)).not.toContain(wbraid);
+      await expect(page.getByText(/^Google conversions left out of this file: \d+\./)).toContainText(
+        "Send to Google Ads reports them.",
+      );
+    });
+    expect(errors).toEqual([]);
+  } finally {
+    await closeVisitor(database, visitor, companyId);
+  }
+});
+
 test("a landing with click identifiers of two platforms opens no card, sets no cookie and writes nothing", async ({
   browser,
   database,

@@ -3,8 +3,17 @@ import { randomUUID } from "node:crypto";
 import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { getGetWebhookDeliveriesInteractor, getUpsertWebhookInteractor } from "@/core/di";
-import { runWithTenant } from "@/core/decorators/tenant-context";
+import {
+  getEventService,
+  getGetWebhookDeliveriesInteractor,
+  getRecordRecipientReader,
+  getUpsertWebhookInteractor,
+  getWebhookDeliveryRepo,
+  getWebhookOwnerGuard,
+} from "@/core/di";
+import { runWithTenant, runWithoutTenant } from "@/core/decorators/tenant-context";
+import { DomainEvent } from "@/features/event/domain-events";
+import { DeliverWebhookInteractor, WEBHOOK_OWNER_PAUSE_MESSAGES } from "../deliver-webhook.interactor";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { interactorFailureCodes, interactorFailureKind } from "@/core/validation/validation.utils";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
@@ -28,6 +37,12 @@ describeDatabase("outgoing webhooks need read access to the data their events se
   const apiOnlyRoleId = randomUUID();
   const inboxUserId = randomUUID();
   const apiOnlyUserId = randomUUID();
+  const ownerRoleId = randomUUID();
+  const ownerUserId = randomUUID();
+  const leaverRoleId = randomUUID();
+  const leaverUserId = randomUUID();
+  const reviewedRoleId = randomUUID();
+  const reviewedUserId = randomUUID();
   const eventId = randomUUID();
   const API_PERMISSIONS = [
     { resource: "api", action: "readAll" },
@@ -53,6 +68,41 @@ describeDatabase("outgoing webhooks need read access to the data their events se
 
   const inboxUser = tenantUser(inboxUserId, inboxRoleId, INBOX_PERMISSIONS);
   const apiOnlyUser = tenantUser(apiOnlyUserId, apiOnlyRoleId, API_PERMISSIONS);
+  const ownerUser = tenantUser(ownerUserId, ownerRoleId, INBOX_PERMISSIONS);
+  const leaverUser = tenantUser(leaverUserId, leaverRoleId, INBOX_PERMISSIONS);
+  const reviewedUser = tenantUser(reviewedUserId, reviewedRoleId, INBOX_PERMISSIONS);
+
+  const post = vi.fn(() => Promise.resolve({ success: true, statusCode: 200, responseMessage: "OK" }));
+  const deliverWebhook = new DeliverWebhookInteractor(
+    getWebhookDeliveryRepo(),
+    getRecordRecipientReader(),
+    { post },
+    getWebhookOwnerGuard(),
+  );
+
+  async function queueDelivery(webhookId: string, url: string) {
+    const deliveryId = randomUUID();
+    await client.query(
+      `INSERT INTO "WebhookDelivery" ("id", "url", "companyId", "event", "requestBody", "webhookId", "eventId")
+       VALUES ($1, $2, $3, $4, '{}'::jsonb, $5, $6)`,
+      [deliveryId, url, companyId, EVENT, webhookId, eventId],
+    );
+    return runWithoutTenant(() => deliverWebhook.invoke({ companyId, deliveryId }));
+  }
+
+  async function storedWebhook(webhookId: string) {
+    const result = await client.query<{ enabled: boolean; pausedReason: string | null; ownerUserId: string | null }>(
+      'SELECT "enabled", "pausedReason", "ownerUserId" FROM "Webhook" WHERE "id" = $1',
+      [webhookId],
+    );
+    return result.rows[0];
+  }
+
+  async function createAs(user: typeof inboxUser, url: string) {
+    const created = await runWithTenant(user, () => getUpsertWebhookInteractor().invoke({ url, events: [EVENT] }));
+    if (!created.ok) throw new Error("the webhook could not be created");
+    return created.data;
+  }
 
   beforeAll(async () => {
     await client.connect();
@@ -60,6 +110,9 @@ describeDatabase("outgoing webhooks need read access to the data their events se
     for (const [id, name] of [
       [inboxRoleId, "Inbox reader"],
       [apiOnlyRoleId, "API only"],
+      [ownerRoleId, "Webhook owner"],
+      [leaverRoleId, "Leaving member"],
+      [reviewedRoleId, "Reviewed member"],
     ] as const) {
       await client.query(
         `INSERT INTO "UserRole" ("id", "name", "companyId", "updatedAt") VALUES ($1, $2, $3, CURRENT_TIMESTAMP)`,
@@ -69,6 +122,9 @@ describeDatabase("outgoing webhooks need read access to the data their events se
     for (const [roleId, permissions] of [
       [inboxRoleId, INBOX_PERMISSIONS],
       [apiOnlyRoleId, API_PERMISSIONS],
+      [ownerRoleId, INBOX_PERMISSIONS],
+      [leaverRoleId, INBOX_PERMISSIONS],
+      [reviewedRoleId, INBOX_PERMISSIONS],
     ] as const) {
       for (const { resource, action } of permissions) {
         await client.query(
@@ -81,6 +137,9 @@ describeDatabase("outgoing webhooks need read access to the data their events se
     for (const [id, roleId] of [
       [inboxUserId, inboxRoleId],
       [apiOnlyUserId, apiOnlyRoleId],
+      [ownerUserId, ownerRoleId],
+      [leaverUserId, leaverRoleId],
+      [reviewedUserId, reviewedRoleId],
     ] as const) {
       await client.query(
         `INSERT INTO "User" ("id", "email", "firstName", "lastName", "companyId", "roleId", "status", "updatedAt")
@@ -160,5 +219,71 @@ describeDatabase("outgoing webhooks need read access to the data their events se
 
     expect(await bodyFor(inboxUser)).toMatchObject({ event: EVENT, data: PAYLOAD });
     expect(await bodyFor(apiOnlyUser)).toBeNull();
+  });
+
+  it("gives a new webhook its creator as owner and delivers with the owner's current access", async () => {
+    post.mockClear();
+    const url = "https://hooks.example.com/owned";
+    const webhook = await createAs(ownerUser, url);
+    expect(webhook.ownerUserId).toBe(ownerUserId);
+
+    expect(await queueDelivery(webhook.id, url)).toMatchObject({ status: "success" });
+    expect(post).toHaveBeenCalledTimes(1);
+
+    await client.query(`DELETE FROM "RolePermission" WHERE "roleId" = $1 AND "resource" = 'inboxMessages'`, [
+      ownerRoleId,
+    ]);
+
+    expect(await queueDelivery(webhook.id, url)).toMatchObject({
+      status: "failed",
+      statusCode: 422,
+      responseMessage: WEBHOOK_OWNER_PAUSE_MESSAGES.ownerAccessLost,
+    });
+    expect(post).toHaveBeenCalledTimes(1);
+    expect(await storedWebhook(webhook.id)).toEqual({
+      enabled: false,
+      pausedReason: "ownerAccessLost",
+      ownerUserId,
+    });
+
+    const resumed = await runWithTenant(inboxUser, () =>
+      getUpsertWebhookInteractor().invoke({ id: webhook.id, enabled: true }),
+    );
+    expect(resumed.ok && resumed.data).toMatchObject({ enabled: true, pausedReason: null, ownerUserId: inboxUserId });
+    expect(await queueDelivery(webhook.id, url)).toMatchObject({ status: "success" });
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("pauses a webhook whose owner left the workspace at its next delivery", async () => {
+    post.mockClear();
+    const url = "https://hooks.example.com/left";
+    const webhook = await createAs(leaverUser, url);
+    await client.query(`UPDATE "User" SET "status" = 'inactive'::"Status", "leftAt" = NOW() WHERE "id" = $1`, [
+      leaverUserId,
+    ]);
+
+    expect(await queueDelivery(webhook.id, url)).toMatchObject({
+      status: "failed",
+      statusCode: 422,
+      responseMessage: WEBHOOK_OWNER_PAUSE_MESSAGES.ownerInactive,
+    });
+    expect(post).not.toHaveBeenCalled();
+    expect(await storedWebhook(webhook.id)).toMatchObject({ enabled: false, pausedReason: "ownerInactive" });
+  });
+
+  it("pauses the webhooks of a member at once when the member is deactivated", async () => {
+    const webhook = await createAs(reviewedUser, "https://hooks.example.com/reviewed");
+    const kept = await createAs(inboxUser, "https://hooks.example.com/still-owned");
+    await client.query(`UPDATE "User" SET "status" = 'inactive'::"Status" WHERE "id" = $1`, [reviewedUserId]);
+
+    await runWithTenant(inboxUser, () =>
+      getEventService().publish(DomainEvent.USER_UPDATED, {
+        entityId: reviewedUserId,
+        payload: { changes: { status: { previous: "active", current: "inactive" } } },
+      }),
+    );
+
+    expect(await storedWebhook(webhook.id)).toMatchObject({ enabled: false, pausedReason: "ownerInactive" });
+    expect(await storedWebhook(kept.id)).toMatchObject({ enabled: true, pausedReason: null });
   });
 });

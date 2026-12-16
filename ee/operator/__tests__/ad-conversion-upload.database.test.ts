@@ -67,9 +67,16 @@ const SUBMITTED: DataManagerIngestOutcome = { result: "submitted", httpStatus: 2
 
 async function upload(ingest: boolean, transport: ReturnType<typeof recordingTransport>) {
   testEnv.value = configured(ingest);
+  const exports = new PrismaAdConversionExportRepo();
   const interactor = new UploadAdConversionsInteractor(
     new AdConversionUploader(
-      new PrismaAdConversionExportRepo(),
+      // Only this file's workspaces: other database tests attribute conversions of their own in the same database.
+      {
+        listAdConversionCandidatesUnscoped: async (version: string) =>
+          (await exports.listAdConversionCandidatesUnscoped(version)).filter((row) =>
+            companyIds.includes(row.companyId),
+          ),
+      },
       new PrismaAdConversionUploadRepo(),
       transport,
       new PrismaOperatorRepo({} as never, {} as never),
@@ -80,7 +87,9 @@ async function upload(ingest: boolean, transport: ReturnType<typeof recordingTra
 
 function gclidsSent(transport: ReturnType<typeof recordingTransport>, gclid: string) {
   return transport.bodies.flatMap((body) =>
-    body.events.filter((event) => event.adIdentifiers.gclid === gclid).map((event) => event.destinationReferences[0]),
+    body.events
+      .filter((event) => "gclid" in event.adIdentifiers && event.adIdentifiers.gclid === gclid)
+      .map((event) => event.destinationReferences[0]),
   );
 }
 

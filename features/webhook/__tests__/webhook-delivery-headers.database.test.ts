@@ -22,10 +22,13 @@ const { createTestRecordRecipientReader } = await import("@/tests/helpers/record
 const { WebhookTransport } = await import("../webhook-transport.service");
 const { PrismaWebhookDeliveryRepo } = await import("@/features/webhook/prisma-webhook-delivery.repository");
 
+const { createTestWebhookOwnerGuard } = await import("@/tests/helpers/record-delivery");
+
 const deliverWebhook = new DeliverWebhookInteractor(
   new PrismaWebhookDeliveryRepo(createTestRecordRecipientReader()),
   createTestRecordRecipientReader(),
   new WebhookTransport(),
+  createTestWebhookOwnerGuard(),
 );
 
 type CapturedRequest = { headers: Record<string, string | string[] | undefined>; rawBody: string };
@@ -76,6 +79,22 @@ async function seedEvent(companyId: string): Promise<string> {
   return event.id;
 }
 
+/** Every webhook has an owner whose access its deliveries follow; here an administrator of the seeded workspace. */
+async function seedOwner(companyId: string): Promise<string> {
+  const role = await prisma.userRole.create({ data: { companyId, name: "Admin", isSystemRole: true } });
+  const owner = await prisma.user.create({
+    data: {
+      companyId,
+      roleId: role.id,
+      email: `owner-${randomUUID()}@example.invalid`,
+      firstName: "Webhook",
+      lastName: "Owner",
+      status: "active",
+    },
+  });
+  return owner.id;
+}
+
 function signature(body: string): string {
   return createHmac("sha256", SECRET).update(body).digest("hex");
 }
@@ -98,6 +117,7 @@ async function seedWebhook(args: {
     const webhook = await prisma.webhook.create({
       data: {
         companyId,
+        ownerUserId: await seedOwner(companyId),
         url,
         events: [EVENT],
         secret: args.secret === undefined ? SECRET : args.secret,
@@ -149,6 +169,8 @@ describeDatabase("outbound webhook custom headers and body template", () => {
       await prisma.webhookDelivery.deleteMany({ where: { companyId: { in: companyIds } } });
       await prisma.eventLog.deleteMany({ where: { companyId: { in: companyIds } } });
       await prisma.webhook.deleteMany({ where: { companyId: { in: companyIds } } });
+      await prisma.user.deleteMany({ where: { companyId: { in: companyIds } } });
+      await prisma.userRole.deleteMany({ where: { companyId: { in: companyIds } } });
       await prisma.company.deleteMany({ where: { id: { in: companyIds } } });
     });
     await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -272,6 +294,7 @@ describeDatabase("outbound webhook custom headers and body template", () => {
       const webhook = await prisma.webhook.create({
         data: {
           companyId,
+          ownerUserId: await seedOwner(companyId),
           url,
           events: [EVENT],
           secret: SECRET,

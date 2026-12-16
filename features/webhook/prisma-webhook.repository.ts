@@ -25,7 +25,7 @@ import { type GetQueryParams } from "@/core/base/base-get.schema";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { parseStoredWebhookHeaders } from "./webhook-headers";
-import { WEBHOOK_MASKED_VALUE } from "./webhook.schema";
+import { WEBHOOK_MASKED_VALUE, isWebhookOwnerPauseReason } from "./webhook.schema";
 
 export class PrismaWebhookRepo
   extends QueryRepository<Prisma.WebhookWhereInput>
@@ -135,13 +135,17 @@ export class PrismaWebhookRepo
         trigger?.query.relationships?.length ||
         trigger?.query.relatedFilters?.length,
     );
-    if (previous?.pausedReason && webhook.enabled && !filtered)
+    if (previous?.pausedReason === "triggerFieldDeleted" && webhook.enabled && !filtered)
       throw unwindFailure(CustomErrorCode.webhookTriggerRequired);
+    // Turning an owner-paused webhook back on hands it to the caller; a record owner that was the old owner follows.
+    const takesOver = previous ? this.takesOverOwnership(previous, input) : false;
+    const keptRecordOwner =
+      takesOver && previous?.recordOwnerUserId === previous?.ownerUserId ? undefined : previous?.recordOwnerUserId;
     await this.subscriptions.save(
       {
         id: webhook.id,
         kind: "webhook",
-        ownerUserId: input.recordOwnerUserId ?? previous?.recordOwnerUserId ?? this.userId,
+        ownerUserId: input.recordOwnerUserId ?? keptRecordOwner ?? this.userId,
         typeId: trigger?.query.typeId ?? null,
         query: trigger?.query ?? null,
         sources: sources ?? null,
@@ -152,6 +156,13 @@ export class PrismaWebhookRepo
       previous ? "update" : "create",
       input.expectedSchemaRevision,
     );
+  }
+
+  private takesOverOwnership(
+    previous: WebhookDto,
+    input: Pick<RepoArgs<UpsertWebhookRepo, "upsertWebhookOrThrow">, "enabled">,
+  ): boolean {
+    return isWebhookOwnerPauseReason(previous.pausedReason) && input.enabled === true;
   }
 
   private get baseSelect() {
@@ -165,6 +176,7 @@ export class PrismaWebhookRepo
       bodyTemplate: true,
       enabled: true,
       pausedReason: true,
+      ownerUserId: true,
       createdAt: true,
       updatedAt: true,
     } as const;
@@ -243,6 +255,7 @@ export class PrismaWebhookRepo
           bodyTemplate: webhookData.bodyTemplate,
           enabled: webhookData.enabled,
           ...(previous?.pausedReason && webhookData.enabled ? { pausedReason: null } : {}),
+          ...(previous && this.takesOverOwnership(previous, webhookData) ? { ownerUserId: this.userId } : {}),
         },
       });
 
@@ -260,6 +273,7 @@ export class PrismaWebhookRepo
         headers: webhookData.headers ?? Prisma.DbNull,
         bodyTemplate: webhookData.bodyTemplate ?? null,
         enabled: webhookData.enabled ?? true,
+        ownerUserId: this.userId,
       },
       select: { id: true },
     });

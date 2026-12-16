@@ -80,6 +80,14 @@ export const WebhookModal = observer(() => {
               />
             )}
 
+            {webhookModalStore.form.pausedReason === "ownerInactive" && (
+              <Alert data-webhook-paused="" description={t("WebhookModal.pausedOwnerInactive")} variant="warning" />
+            )}
+
+            {webhookModalStore.form.pausedReason === "ownerAccessLost" && (
+              <Alert data-webhook-paused="" description={t("WebhookModal.pausedOwnerAccessLost")} variant="warning" />
+            )}
+
             <div className="space-y-1.5">
               <FormInput required id="url" inputId="webhook-modal-url" type="url" />
 
@@ -185,7 +193,11 @@ export const WebhookModal = observer(() => {
               <p className="text-subdued text-xs">{t("WebhookModal.bodyTemplateDescription")}</p>
             </div>
 
-            <FormCheckbox id="enabled" inputId="webhook-modal-enabled" label={t("WebhookModal.enabled")} />
+            <div className="space-y-1.5">
+              <FormCheckbox id="enabled" inputId="webhook-modal-enabled" label={t("WebhookModal.enabled")} />
+
+              <p className="text-subdued text-xs">{t("WebhookModal.ownerHelp")}</p>
+            </div>
           </AppCardBody>
 
           <UnsavedChangesBar

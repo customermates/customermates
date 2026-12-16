@@ -8,6 +8,9 @@ import type { WebhookTransport, WebhookTransportResult } from "./webhook-transpo
 import { WEBHOOK_PREFLIGHT_FAILURE_STATUS } from "./webhook-transport.service";
 import { eventEnvelope, type EventEnvelope } from "@/features/event/event-envelope";
 import { parseStoredWebhookHeaders } from "./webhook-headers";
+import { canReceiveNonRecordWebhookEvent } from "./webhook-event-access";
+import { webhookOwnerPauseReason, type WebhookOwnerGuard } from "./webhook-owner-access";
+import type { WebhookOwnerPauseReason } from "./webhook.schema";
 
 const Schema = z.object({ deliveryId: z.uuid(), companyId: z.uuid() });
 export type DeliverWebhookPayload = z.infer<typeof Schema>;
@@ -21,12 +24,21 @@ const RETRYABLE_4XX = new Set([408, 425, 429]);
 const MAX_ATTEMPTS = 10;
 const FIRST_RETRY_MS = 10_000;
 
+export const WEBHOOK_OWNER_PAUSE_MESSAGES: Record<WebhookOwnerPauseReason, string> = {
+  ownerInactive: "Webhook paused: its owner is no longer an active member",
+  ownerAccessLost: "Webhook paused: its owner can no longer read one of its events",
+};
+
+type OwnerPause = { pause: WebhookOwnerPauseReason; webhookId: string };
+type PreparedDelivery = OwnerPause | Parameters<WebhookTransport["post"]>[0] | null;
+
 @SystemInteractor
 export class DeliverWebhookInteractor {
   constructor(
     private readonly queue: WebhookDeliveryQueueRepo,
     private readonly reader: RecordRecipientReader,
     private readonly transport: WebhookTransport,
+    private readonly owners: WebhookOwnerGuard,
   ) {}
 
   @Enforce(Schema)
@@ -44,7 +56,7 @@ export class DeliverWebhookInteractor {
       };
     }
     const prepared = await runInTransaction(
-      async () => {
+      async (): Promise<PreparedDelivery> => {
         const state = await this.queue.contextUnscoped(input.companyId, input.deliveryId, claim.token);
         if (!state) return null;
         const { delivery, webhook, event, subscription } = state;
@@ -56,10 +68,19 @@ export class DeliverWebhookInteractor {
           !webhook.events.includes(delivery.event)
         )
           return null;
+        const ownerAccess = await this.owners.ownerAccess(input.companyId, webhook.ownerUserId);
+        const ownerReason = webhookOwnerPauseReason(webhook.events, ownerAccess);
+        if (ownerReason || !ownerAccess) return { pause: ownerReason ?? "ownerInactive", webhookId: webhook.id };
+        if (event.subjectKind !== "record" && !canReceiveNonRecordWebhookEvent(event, ownerAccess)) return null;
         let requestBody: EventEnvelope | null = eventEnvelope(event);
         if (event.subjectKind === "record") {
           if (!subscription || !subscription.enabled || subscription.revision !== delivery.subscriptionRevision)
             return null;
+          if (
+            subscription.ownerUserId !== webhook.ownerUserId &&
+            !(await this.owners.ownerAccess(input.companyId, subscription.ownerUserId))
+          )
+            return { pause: "ownerInactive", webhookId: webhook.id };
           requestBody = await this.reader.readEvent({
             companyId: input.companyId,
             userId: subscription.ownerUserId,
@@ -79,13 +100,15 @@ export class DeliverWebhookInteractor {
       },
       { companyId: input.companyId, readOnly: true, timeout: 30000 },
     );
-    const result: WebhookTransportResult = prepared
-      ? await this.transport.post(prepared)
-      : {
+    const result: WebhookTransportResult = !prepared
+      ? {
           success: false,
           statusCode: WEBHOOK_PREFLIGHT_FAILURE_STATUS,
           responseMessage: "Webhook configuration or current record access is unavailable",
-        };
+        }
+      : "pause" in prepared
+        ? await this.pauseForOwner(input.companyId, prepared)
+        : await this.transport.post(prepared);
     const retryable = result.statusCode === null || result.statusCode >= 500 || RETRYABLE_4XX.has(result.statusCode);
     const nextAttemptAt =
       !result.success && retryable && claim.attempts < MAX_ATTEMPTS
@@ -104,6 +127,15 @@ export class DeliverWebhookInteractor {
       statusCode: result.statusCode,
       responseMessage: result.responseMessage,
       ...(nextAttemptAt ? { nextAttemptAt: nextAttemptAt.toISOString() } : {}),
+    };
+  }
+
+  private async pauseForOwner(companyId: string, owner: OwnerPause): Promise<WebhookTransportResult> {
+    await runInTransaction(() => this.owners.pause(companyId, [owner.webhookId], owner.pause), { companyId });
+    return {
+      success: false,
+      statusCode: WEBHOOK_PREFLIGHT_FAILURE_STATUS,
+      responseMessage: WEBHOOK_OWNER_PAUSE_MESSAGES[owner.pause],
     };
   }
 }

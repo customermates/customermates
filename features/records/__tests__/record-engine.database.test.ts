@@ -110,7 +110,9 @@ const { createCrmPreset, presetId } = await import("../crm-preset");
 const { RecordEventPayloadSchema } = await import("../record-event.schema");
 const { RecordRevisionChangeSchema } = await import("../record-revision.schema");
 const { RecordHistoryReader } = await import("../record-history-reader");
-const { createTestRecordRecipientReader, createTestRoutineRepo } = await import("@/tests/helpers/record-delivery");
+const { createTestRecordRecipientReader, createTestRoutineRepo, createTestWebhookOwnerGuard } = await import(
+  "@/tests/helpers/record-delivery"
+);
 const { MESSAGING_SYSTEM_ACTOR } = await import("@/features/records/record-system-actor");
 const { WebhookAdmission } = await import("@/features/webhook/webhook-admission");
 const { PrismaWebhookAdmissionRepo } = await import("@/features/webhook/prisma-webhook-admission.repository");
@@ -2282,6 +2284,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       new PrismaWebhookDeliveryRepo(createTestRecordRecipientReader()),
       reader,
       { post },
+      createTestWebhookOwnerGuard(),
     );
     expect(
       await deliver.invoke({
@@ -2440,6 +2443,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
         {
           post,
         },
+        createTestWebhookOwnerGuard(),
       ).invoke({ companyId: f.company.id, deliveryId: response.data }),
     ).toMatchObject({ status: "success" });
     expect(post).toHaveBeenCalledWith(expect.objectContaining({ requestBody: body }));
@@ -2544,6 +2548,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
         {
           post,
         },
+        createTestWebhookOwnerGuard(),
       ).invoke({ companyId: f.company.id, deliveryId: retry.id }),
     ).toMatchObject({ status: "failed", statusCode: 422 });
     expect(post).not.toHaveBeenCalled();
@@ -2641,6 +2646,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       new PrismaWebhookDeliveryRepo(createTestRecordRecipientReader()),
       reader,
       { post },
+      createTestWebhookOwnerGuard(),
     );
     expect(
       await deliver.invoke({
@@ -17166,6 +17172,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
       new PrismaWebhookDeliveryRepo(createTestRecordRecipientReader()),
       reader,
       { post },
+      createTestWebhookOwnerGuard(),
     );
     expect(await deliver.invoke({ deliveryId: delivery.id, companyId: f.company.id })).toMatchObject({
       status: "success",
