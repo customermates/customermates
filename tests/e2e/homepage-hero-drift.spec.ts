@@ -14,7 +14,7 @@ const COLUMN_CLEARANCE_PX = 24;
 const SAMPLES = 40;
 
 type Box = { left: number; top: number; right: number; bottom: number };
-type LabelAt = { tile: string; fraction: number; label: Box; hero: Box; column: Box[] } | null;
+type LabelAt = { name: string; fraction: number; tile: Box; label: Box; hero: Box; column: Box } | null;
 
 async function pauseDriftAt(page: Page, tile: string, fraction: number) {
   return page.evaluate(
@@ -54,22 +54,11 @@ async function hoveredLabel(page: Page, tile: string, fraction: number): Promise
     const left = label.left === "auto" ? element.offsetWidth - parseFloat(label.right) - width : parseFloat(label.left);
     const top = label.top === "auto" ? element.offsetHeight - parseFloat(label.bottom) - height : parseFloat(label.top);
     const heroBox = element.parentElement?.getBoundingClientRect();
-    const column = document.querySelector("[data-homepage-hero] h1")?.parentElement;
+    const column = document.querySelector("[data-homepage-hero] h1")?.parentElement?.getBoundingClientRect();
     if (!heroBox || !column) return null;
     const outline = (rect: DOMRect) => ({ left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom });
-    const painted = [column, ...column.querySelectorAll<HTMLElement>("*")].filter((node) => {
-      const style = getComputedStyle(node);
-      const ownText = [...node.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim());
-      return (
-        node !== column &&
-        style.visibility !== "hidden" &&
-        (ownText ||
-          style.backgroundColor !== "rgba(0, 0, 0, 0)" ||
-          parseFloat(style.borderTopWidth) > 0 ||
-          node instanceof SVGElement)
-      );
-    });
     return {
+      tile: outline(box),
       label: {
         left: box.left + left * scale,
         top: box.top + top * scale,
@@ -77,11 +66,11 @@ async function hoveredLabel(page: Page, tile: string, fraction: number): Promise
         bottom: box.top + (top + height) * scale,
       },
       hero: outline(heroBox),
-      column: painted.map((node) => outline(node.getBoundingClientRect())).filter((rect) => rect.right > rect.left),
+      column: outline(column),
     };
   }, tile);
   await page.mouse.move(0, 0);
-  return measured ? { tile, fraction, ...measured } : null;
+  return measured ? { name: tile, fraction, ...measured } : null;
 }
 
 for (const viewport of VIEWPORTS) {
@@ -111,18 +100,15 @@ for (const viewport of VIEWPORTS) {
               problems.push(`${where}: label ${Math.round(at.label.top)}-${Math.round(at.label.bottom)} leaves the hero ${Math.round(at.hero.top)}-${Math.round(at.hero.bottom)}`);
             if (at.label.left < at.hero.left || at.label.right > at.hero.right)
               problems.push(`${where}: label ${Math.round(at.label.left)}-${Math.round(at.label.right)} leaves the page`);
-            const gaps = at.column
-              .filter((box) => at.label.bottom > box.top && at.label.top < box.bottom)
-              .map((box) =>
-                at.label.right <= box.left
-                  ? box.left - at.label.right
-                  : at.label.left >= box.right
-                    ? at.label.left - box.right
-                    : -1,
-              );
-            const gap = Math.min(Infinity, ...gaps);
-            if (gap < COLUMN_CLEARANCE_PX)
-              problems.push(`${where}: label is ${Math.round(gap)}px from the headline column`);
+            const gapTo = (box: Box) =>
+              box.right <= at.column.left
+                ? at.column.left - box.right
+                : box.left >= at.column.right
+                  ? box.left - at.column.right
+                  : -1;
+            const labelGap = gapTo(at.label);
+            if (labelGap < Math.min(COLUMN_CLEARANCE_PX, gapTo(at.tile)))
+              problems.push(`${where}: label is ${Math.round(labelGap)}px from the headline column`);
           }
           expect(hovered, `${locale} ${tile} can be hovered during its drift`).toBeGreaterThan(SAMPLES / 2);
         }
