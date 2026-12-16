@@ -7,6 +7,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { expect, test } from "./fixtures";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
 import { sentEmailsTo } from "./transactional-mail";
+import { submitSignUpForm } from "./sign-up-form";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -15,12 +16,7 @@ const code = englishMessages.EmailCode;
 
 async function submitPasswordSignUp(page: Page, email: string) {
   await page.goto("/en/auth/signup");
-  await expectHydrated(page.locator("#email"));
-  await page.locator("#email").fill(email);
-  await page.locator("#confirmEmail").fill(email);
-  await page.locator("#password").fill(PASSWORD);
-  await page.locator("#confirmPassword").fill(PASSWORD);
-  await clickHydrated(page.getByRole("button", { name: englishMessages.SignUpForm.signUpCta, exact: true }));
+  await submitSignUpForm(page, { email, password: PASSWORD, cta: englishMessages.SignUpForm.signUpCta });
   await expect(page).toHaveURL(/\/en\/auth\/verify-email$/, { timeout: 30_000 });
   await expect(page.locator("#verify-email-code")).toBeVisible();
   await expect(page.locator("#verify-email-existing-account")).toHaveText(

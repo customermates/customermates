@@ -9,6 +9,7 @@ import { collectPageErrors, expect, test } from "./fixtures";
 import { changeProviderSubscription, deliverSubscriptionWebhook, startProviderSubscription } from "./lemonsqueezy";
 import { localE2eEnvironment } from "./local-environment";
 import { removeBrowserWorkspace } from "./workspace";
+import { submitSignUpForm } from "./sign-up-form";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
 test.skip(e2eAppMode() !== "cloud", "Ad click attribution exists in the managed cloud only");
@@ -320,14 +321,11 @@ test("a consented click on a marketing page keeps its campaign and landing page 
     });
 
     await test.step("the email signup stores the campaign and the landing page on the account", async () => {
-      await expectHydrated(visitor.page.locator("#email"));
-      await visitor.page.locator("#email").fill(visitor.email);
-      await visitor.page.locator("#confirmEmail").fill(visitor.email);
-      await visitor.page.locator("#password").fill(password);
-      await visitor.page.locator("#confirmPassword").fill(password);
-      await clickHydrated(
-        visitor.page.getByRole("button", { name: germanMessages.SignUpForm.signUpCta, exact: true }),
-      );
+      await submitSignUpForm(visitor.page, {
+        email: visitor.email,
+        password,
+        cta: germanMessages.SignUpForm.signUpCta,
+      });
       await expect
         .poll(async () => {
           const { rows } = await database.query<{ signupCampaign: string | null; signupLastPage: string | null }>(
