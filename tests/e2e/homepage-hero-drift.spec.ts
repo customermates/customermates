@@ -1,11 +1,13 @@
 import type { Page } from "@playwright/test";
 
+import { marketingLocalesForPath } from "../../i18n/locale-registry";
+
 import { expect, test } from "./fixtures";
 import { e2eAppMode, expectHydrated } from "./workspace-switching";
 
 test.skip(e2eAppMode() !== "cloud", "The marketing homepage exists in the managed cloud only");
 
-const LOCALES = ["en", "de", "es", "fr", "it", "nl", "pl", "pt"] as const;
+const LOCALES = marketingLocalesForPath("/");
 const VIEWPORTS = [
   { width: 1280, height: 800 },
   { width: 1440, height: 900 },
