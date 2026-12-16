@@ -91,7 +91,6 @@ export function HomepageHero({ heroSection }: Props) {
         </div>
       </MarketingContainer>
 
-      {/* after the claim and its actions, so keyboard focus reaches the main call to action first */}
       <HomepageHeroDrift />
     </section>
   );

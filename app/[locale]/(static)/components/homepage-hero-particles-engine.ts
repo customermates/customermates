@@ -39,7 +39,6 @@ const MARK_WIDTH_SCALE = 1.05;
 const MARK_HEIGHT_SCALE = 1.36;
 const MARK_CENTER_Y = 0.56;
 const MARK_MIN_HEIGHT = 480;
-// padding around the text column whose dots are dimmed, in CSS pixels (owner review 2026-12-15)
 const TEXT_COLUMN_PADDING_X = 24;
 const TEXT_COLUMN_PADDING_Y = 16;
 const MAX_DEVICE_PIXEL_RATIO = 2;
@@ -66,7 +65,6 @@ function baseAlpha(particle: Particle): number {
 
 type Batch = { alpha: number; color: number; particles: Particle[] };
 
-// one batch per colour, kind and text-dim step, so a frame sets fillStyle and globalAlpha only a few dozen times
 function batchParticles(particles: readonly Particle[]): Batch[] {
   const batches = new Map<string, Batch>();
   for (const particle of particles) {
@@ -129,7 +127,6 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
   const area = canvas.closest<HTMLElement>(HERO_AREA_SELECTOR) ?? canvas.parentElement ?? canvas;
   const drawsMark = canvas.dataset.particleMark !== "off";
   const tiles = Array.from(area.querySelectorAll<HTMLElement>(TILE_SELECTOR));
-  // the tiles are display: none below 80rem (globals.css), so narrower screens skip the per-frame reads
   const tilesShown = window.matchMedia(TILES_SHOWN_QUERY);
 
   let palette = readPalette(canvas);
@@ -195,7 +192,6 @@ export function startHeroParticles(canvas: HTMLCanvasElement): () => void {
     context.globalAlpha = 1;
   }
 
-  // centres of the visible drifting app tiles in canvas coordinates; hidden tiles (below 80rem) have no box
   function tileCentres(): { x: number; y: number }[] {
     if (tiles.length === 0 || !tilesShown.matches) return [];
     const box = canvas.getBoundingClientRect();

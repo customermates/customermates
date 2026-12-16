@@ -18,10 +18,6 @@ type Drift = {
   labelToward: "left" | "right";
 };
 
-// Each floating app tile is a link to the page about that connection (owner review 2026-12-15): hovering one holds it
-// where it is, keyboard focus parks it at its resting place, and both lift it and show its label. The label runs into
-// the free space beside the tile (`labelToward`), so it neither leaves the page nor covers the claim. The tiles only
-// show from 80rem, beside the centred claim.
 export function HomepageHeroDrift() {
   const t = useTranslations();
   const drifts: readonly Drift[] = [

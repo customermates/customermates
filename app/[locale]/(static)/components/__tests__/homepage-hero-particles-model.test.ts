@@ -118,7 +118,6 @@ describe("homepage hero particle model", () => {
     expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF / 2, 300)).toBeCloseTo(0.5);
     expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF, 300)).toBe(1);
     expect(textColumnWeight(column, 950, 300)).toBe(1);
-    // the distance is the larger overshoot on either axis, so a corner ramps like an edge
     expect(textColumnWeight(column, 200 - TEXT_DIM_FALLOFF, 180 - 10)).toBe(1);
     expect(textColumnWeight(null, 500, 300)).toBe(1);
 
@@ -126,7 +125,6 @@ describe("homepage hero particle model", () => {
     expect(textDimFactor(textDimLevel(column, 50, 300))).toBe(1);
     expect(textDimLevel(column, 200 - TEXT_DIM_FALLOFF / 2, 300)).toBe(TEXT_DIM_LEVELS / 2);
 
-    // the sea fills the whole hero, the centre included
     const sea = seaTargets(1000, 600, 2000, Math.random);
     expect(sea).toHaveLength(2000);
     expect(sea.filter((target) => textColumnWeight(column, target.x, target.y) === 0).length).toBeGreaterThan(300);
