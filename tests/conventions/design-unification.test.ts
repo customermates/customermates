@@ -15,6 +15,7 @@ import {
   visit,
 } from "./design-system-scan";
 import { unreviewedExceptionAdditions } from "./exception-membership";
+import { REPO_SCAN_TIMEOUT_MS } from "./walk";
 
 type Allowlist = Readonly<Record<string, string>>;
 
@@ -453,7 +454,11 @@ describe("rule 19: one reveal-on-hover utility", () => {
 });
 
 describe("exception membership against the review base", () => {
-  it("adds no exception members beyond the review base and the reviewed additions", () => {
-    expect(unreviewedExceptionAdditions("design-unification.test.ts")).toEqual([]);
-  });
+  it(
+    "adds no exception members beyond the review base and the reviewed additions",
+    () => {
+      expect(unreviewedExceptionAdditions("design-unification.test.ts")).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
 });

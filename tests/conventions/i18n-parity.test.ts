@@ -4,7 +4,7 @@ import { basename, join, relative } from "node:path";
 import { IntlMessageFormat } from "intl-messageformat";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, walkFiles } from "./walk";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 import { unreviewedExceptionAdditions } from "./exception-membership";
 
 import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES } from "@/i18n/locale-registry";
@@ -611,7 +611,11 @@ describe("locale-invariant message templates", () => {
 });
 
 describe("exception membership against the review base", () => {
-  it("adds no exception members beyond the review base and the reviewed additions", () => {
-    expect(unreviewedExceptionAdditions("i18n-parity.test.ts")).toEqual([]);
-  });
+  it(
+    "adds no exception members beyond the review base and the reviewed additions",
+    () => {
+      expect(unreviewedExceptionAdditions("i18n-parity.test.ts")).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
 });

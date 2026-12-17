@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { type RegistryShape, exceptionNamedConstants, registryMembers } from "./exception-registry";
@@ -303,19 +304,87 @@ const git = (...args: string[]) =>
     stdio: ["ignore", "pipe", "pipe"],
   });
 
-const movesByBase = new Map<string, [string, string][]>();
+type Move = [to: string, from: string];
 
-function verifiedMoves(): [string, string][] {
-  const base = reviewBaseSha();
-  const cached = movesByBase.get(base);
-  if (cached) return cached;
-  const moves = git("diff", "-M", "-l0", "--name-status", base)
+const RENAME_SCAN_DIRECTORY = join(REPO_ROOT, ".runs", "conventions");
+const RENAME_SCAN_LOCK_STALE_MS = 120_000;
+const RENAME_SCAN_POLL_MS = 50;
+const RENAME_SCAN_KEEP_MS = 24 * 60 * 60 * 1000;
+
+const movesByBase = new Map<string, Move[]>();
+
+function scanMoves(base: string): Move[] {
+  return git("diff", "-M", "-l0", "--name-status", base)
     .split("\n")
     .filter((line) => line.startsWith("R"))
-    .map((line): [string, string] => {
+    .map((line): Move => {
       const [, from, to] = line.split("\t");
       return [to, from];
     });
+}
+
+function readMoves(file: string): Move[] | undefined {
+  try {
+    return JSON.parse(readFileSync(file, "utf8")) as Move[];
+  } catch {
+    return undefined;
+  }
+}
+
+function isStaleLock(lock: string): boolean {
+  try {
+    return Date.now() - statSync(lock).mtimeMs > RENAME_SCAN_LOCK_STALE_MS;
+  } catch {
+    return false;
+  }
+}
+
+function pruneOldScans(current: string) {
+  for (const name of readdirSync(RENAME_SCAN_DIRECTORY)) {
+    const path = join(RENAME_SCAN_DIRECTORY, name);
+    const modified = statSync(path, { throwIfNoEntry: false })?.mtimeMs;
+    if (path !== current && name.startsWith("renames-") && modified && Date.now() - modified > RENAME_SCAN_KEEP_MS)
+      rmSync(path, { recursive: true, force: true });
+  }
+}
+
+function sharedMoves(base: string): Move[] {
+  const key = createHash("sha256")
+    .update(base)
+    .update(git("rev-parse", "HEAD"))
+    .update(git("diff", "--no-renames", "--binary", "HEAD"))
+    .digest("hex");
+  const file = join(RENAME_SCAN_DIRECTORY, `renames-${key}.json`);
+  const lock = `${file}.lock`;
+  mkdirSync(RENAME_SCAN_DIRECTORY, { recursive: true });
+  for (;;) {
+    const cached = readMoves(file);
+    if (cached) return cached;
+    try {
+      mkdirSync(lock);
+    } catch {
+      if (isStaleLock(lock)) rmSync(lock, { recursive: true, force: true });
+      else Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, RENAME_SCAN_POLL_MS);
+      continue;
+    }
+    try {
+      const moves = scanMoves(base);
+      const written = `${file}.${process.pid}`;
+      writeFileSync(written, JSON.stringify(moves));
+      renameSync(written, file);
+      pruneOldScans(file);
+      return moves;
+    } finally {
+      rmSync(lock, { recursive: true, force: true });
+    }
+  }
+}
+
+function verifiedMoves(): Move[] {
+  const base = reviewBaseSha();
+  const cached = movesByBase.get(base);
+  if (cached) return cached;
+  const moves = sharedMoves(base);
   movesByBase.set(base, moves);
   return moves;
 }

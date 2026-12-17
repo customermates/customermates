@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   REGISTRY_FILES,
@@ -16,6 +16,17 @@ import {
 import { exceptionNamedConstants, registryMembers } from "./exception-registry";
 import { REVIEW_BASE_SHA, readBaseSource, reviewBaseSha } from "./review-base";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
+
+const gitRuns = vi.hoisted(() => [] as string[][]);
+
+vi.mock("node:child_process", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("node:child_process")>();
+  const execFileSync = (...args: Parameters<typeof actual.execFileSync>) => {
+    gitRuns.push([...(args[1] ?? [])]);
+    return actual.execFileSync(...args);
+  };
+  return { ...actual, execFileSync };
+});
 
 const SELF_CHECKING_REGISTRY_FILES = [
   "design-system.test.ts",
@@ -141,12 +152,31 @@ describe("exception membership compares the head against the review base", () =>
     );
   });
 
-  it("accepts a member whose path moved in a git rename, but not a changed site at the moved path", () => {
-    const from = "app/[locale]/(protected)/profile/components/profile-settings-form.tsx";
-    const to = "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings-form.tsx";
-    expect(membershipAdditions([`${to} :: site`], [`${from} :: site`])).toEqual([]);
-    expect(membershipAdditions([`${to} :: other site`], [`${from} :: site`])).toEqual([`${to} :: other site`]);
-  });
+  it(
+    "accepts a member whose path moved in a git rename, but not a changed site at the moved path",
+    () => {
+      const from = "app/[locale]/(protected)/profile/components/profile-settings-form.tsx";
+      const to = "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings-form.tsx";
+      expect(membershipAdditions([`${to} :: site`], [`${from} :: site`])).toEqual([]);
+      expect(membershipAdditions([`${to} :: other site`], [`${from} :: site`])).toEqual([`${to} :: other site`]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
+
+  it(
+    "scans git renames once and shares the result with the exception checks of other test files",
+    async () => {
+      const scans = () => gitRuns.filter((args) => args.includes("-M")).length;
+      const before = scans();
+      for (const member of ["first test file", "second test file"]) {
+        vi.resetModules();
+        const fresh = await import("./exception-membership");
+        expect(fresh.membershipAdditions([member], [])).toEqual([member]);
+      }
+      expect(scans() - before).toBeLessThanOrEqual(1);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
 });
 
 describe("the review base must be available", () => {
