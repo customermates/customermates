@@ -137,15 +137,21 @@ jobs:
           sudo apt-get update -qq
           install || { sleep 20; sudo apt-get update -qq; install; }
       - name: Run the shard
+        id: run
         env:
           CI: "true"
           TARGET: ${{ matrix.target }}
           SHARDS: ${{ matrix.shards }}
           SHARD: ${{ matrix.shard }}
           FILES: ${{ matrix.files }}
+        # Exit 1 is a complete shard with new failures, which the e2e job compares with the baseline and reports (a
+        # crash also exits 1 but leaves no outcomes.json, which the e2e job counts as a missing shard). Any other
+        # status (2: the shard is incomplete) fails this job after its results are uploaded.
         run: |
           read -ra files <<< "$FILES"
-          node scripts/verify/e2e.mjs --prebuilt --targets "$TARGET" --shards "$SHARDS" --shard-index "$SHARD" --retries 1 --run-id ci ${files[@]+-- "${files[@]}"} || true
+          status=0
+          node scripts/verify/e2e.mjs --prebuilt --targets "$TARGET" --shards "$SHARDS" --shard-index "$SHARD" --retries 1 --run-id ci ${files[@]+-- "${files[@]}"} || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
       - name: Keep the shard results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -158,6 +164,13 @@ jobs:
             .runs/e2e/*/artifacts/**/trace.zip
           retention-days: 7
           if-no-files-found: ignore
+      - name: Fail an incomplete shard
+        if: steps.run.outputs.status != '0' && steps.run.outputs.status != '1'
+        env:
+          STATUS: ${{ steps.run.outputs.status }}
+        run: |
+          echo "::error::The shard exited $STATUS: it did not run to the end (see its log and the uploaded results)."
+          exit 1
 
   pages:
     needs: [plan, build]

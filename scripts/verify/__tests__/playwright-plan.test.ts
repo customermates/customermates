@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  emptyShardProblem,
   FAST_TARGETS,
   FULL_TARGETS,
   LOCAL_SHARD_CAP,
   localShardCount,
   offloadedTargets,
   offloadGroups,
+  runnerArgumentsProblem,
   shardIndexProblem,
   shardsPerTarget,
   VERIFY_OPTIONS,
@@ -86,6 +88,29 @@ describe("Playwright placement for the verify tiers", () => {
       live: true,
     });
     expect(planFor("--offload=self-hosted-chromium", "--no-offload")).toMatchObject({ offloaded: [] });
+  });
+
+  it("rejects --targets, --offload and --shards that cannot run as given", () => {
+    const valid = { targets: "cloud-chromium,self-hosted-chromium", offload: "", shards: "" };
+    expect(runnerArgumentsProblem(valid)).toBeNull();
+    expect(runnerArgumentsProblem({ ...valid, targets: "all", offload: "cloud-webkit,cloud-mobile", shards: "8" })).toBeNull();
+
+    expect(runnerArgumentsProblem({ ...valid, targets: "," })).toContain("empty entry");
+    expect(runnerArgumentsProblem({ ...valid, targets: "" })).toContain("empty entry");
+    expect(runnerArgumentsProblem({ ...valid, targets: "cloud-chromium," })).toContain("empty entry");
+    expect(runnerArgumentsProblem({ ...valid, targets: "cloud-chromium,cloud-chromium" })).toContain("more than once");
+    expect(runnerArgumentsProblem({ ...valid, targets: "cloud-edge" })).toContain("Unknown E2E target cloud-edge");
+    expect(runnerArgumentsProblem({ ...valid, offload: "cloud-webkit" })).toContain("not one of --targets");
+    expect(runnerArgumentsProblem({ ...valid, offload: "true" })).toContain("--offload needs the targets");
+    for (const shards of ["0", "-2", "1.5", "two", "true"])
+      expect(runnerArgumentsProblem({ ...valid, shards })).toContain("not a whole number of at least 1");
+  });
+
+  it("rejects a --shard-index whose shard has no spec file", () => {
+    expect(emptyShardProblem({ target: "cloud-chromium", shardIndex: "190", files: [] })).toContain("would run no test");
+    expect(emptyShardProblem({ target: "cloud-chromium", shardIndex: "3", files: ["tests/e2e/a.spec.ts"] })).toBeNull();
+    expect(emptyShardProblem({ target: "cloud-chromium", shardIndex: "3", files: null })).toBeNull();
+    expect(emptyShardProblem({ target: "cloud-chromium", shardIndex: "", files: [] })).toBeNull();
   });
 
   it("caps local shards per target at two", () => {

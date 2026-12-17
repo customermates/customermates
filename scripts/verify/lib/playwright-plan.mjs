@@ -1,4 +1,4 @@
-import { parseTarget } from "./e2e-results.mjs";
+import { parseTarget, TARGETS } from "./e2e-results.mjs";
 
 export const FULL_TARGETS = ["cloud-chromium", "cloud-firefox", "self-hosted-chromium", "cloud-webkit", "cloud-mobile"];
 export const FAST_TARGETS = ["cloud-chromium", "self-hosted-chromium"];
@@ -41,6 +41,39 @@ export function verifyPlan({ tier, offload, live }) {
     local: targets.filter((target) => !offloaded.includes(target)),
     live: live === "" ? full : live !== "false",
   };
+}
+
+/** The targets of e2e.mjs's --targets: "all" or a comma-separated list. */
+export function targetList(value) {
+  return value === "all" ? [...TARGETS] : value.split(",").map((target) => target.trim());
+}
+
+/**
+ * Why e2e.mjs's --targets, --offload or --shards cannot run as given, or null. Each target must be known and named
+ * once (a repeated target would share its databases and report paths), --offload may only name targets of the run,
+ * and --shards must be a whole number of at least 1.
+ */
+export function runnerArgumentsProblem({ targets, offload, shards }) {
+  const list = targetList(targets);
+  if (list.some((target) => !target)) return `--targets "${targets}" has an empty entry; name each target once, comma-separated.`;
+  const unknown = list.find((target) => !TARGETS.includes(target));
+  if (unknown) return `Unknown E2E target ${unknown}; expected one of ${TARGETS.join(", ")}.`;
+  const repeated = list.find((target, index) => list.indexOf(target) !== index);
+  if (repeated) return `--targets names ${repeated} more than once; each target runs once.`;
+  if (offload === "true") return "--offload needs the targets to run on the test VM, for example --offload cloud-webkit.";
+  const stray = offload ? offload.split(",").find((target) => !list.includes(target.trim())) : undefined;
+  if (stray !== undefined) return `--offload ${offload} names ${stray || "an empty entry"}, which is not one of --targets ${targets}.`;
+  if (shards !== "" && !/^[1-9]\d*$/.test(shards)) return `--shards ${shards} is not a whole number of at least 1.`;
+  return null;
+}
+
+/**
+ * Why --shard-index would run no test of a target although it is within the shard count, or null: the recorded
+ * durations can leave a shard without spec files when there are more shards than files. `files` is that shard's
+ * list, or null when Playwright's own --shard splits the tests.
+ */
+export function emptyShardProblem({ target, shardIndex, files }) {
+  return shardIndex && files?.length === 0 ? `--shard-index ${shardIndex} has no spec file of ${target}, so it would run no test.` : null;
 }
 
 /** One group per build mode, so a single offload never builds the self-hosted and the Cloud app at once. */
