@@ -14,6 +14,12 @@ const translate = vi.hoisted(
   () => (key: string, values?: Record<string, string>) => (values ? `${key}:${Object.values(values).join(",")}` : key),
 );
 
+// The local calendar date, so the mocked formatter shows the same day in every time zone the tests run in.
+const localIsoDate = vi.hoisted(
+  () => (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`,
+);
+
 vi.mock("next-intl", () => ({ useTranslations: () => translate }));
 vi.mock("sonner", () => ({ toast: { success: harness.success, error: vi.fn() } }));
 vi.mock("../../actions", () => ({
@@ -22,7 +28,7 @@ vi.mock("../../actions", () => ({
 }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({ formatDescriptiveLongDate: (date: Date) => date.toISOString().slice(0, 10) }),
+  useHydratedIntlStore: () => ({ formatDescriptiveLongDate: localIsoDate }),
 }));
 vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
   ...(await importOriginal()),
@@ -213,9 +219,7 @@ describe("NotificationPreferencesCard", () => {
     expect(picker.textContent).toBe("2999-01-01");
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    expect(picker.dataset.min).toBe(
-      `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`,
-    );
+    expect(picker.dataset.min).toBe(localIsoDate(tomorrow));
     await act(async () => {
       picker.click();
       await Promise.resolve();
