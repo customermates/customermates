@@ -386,6 +386,33 @@ describe("AgentUsageService admission and ledger", () => {
     expect(admission.reservation).toBeNull();
   });
 
+  it("refuses a turn under an explicit zero credit ceiling as exhausted credits while the allowance has headroom", async () => {
+    const service = new AgentUsageService(makeRepo({ usedMicrocents: 100 * CREDIT }));
+
+    const admission = await service.prepareTurn("user-1", NOW, { model: MODEL, creditCeilingMicrocents: 0 });
+
+    expect(admission.summary.creditsRemaining).toBe(200);
+    expect(admission.summary.blockedReason).toBe("credits_exhausted");
+    expect(admission.reservation).toBeNull();
+  });
+
+  it("reserves against the remaining allowance under a null credit ceiling, as without a ceiling", async () => {
+    const unbounded = await new AgentUsageService(makeRepo({ usedMicrocents: 100 * CREDIT })).prepareTurn(
+      "user-1",
+      NOW,
+      { model: MODEL },
+    );
+    const admission = await new AgentUsageService(makeRepo({ usedMicrocents: 100 * CREDIT })).prepareTurn(
+      "user-1",
+      NOW,
+      { model: MODEL, creditCeilingMicrocents: null },
+    );
+
+    expect(unbounded.reservation?.reservedMicrocents).toBeGreaterThan(0);
+    expect(admission.summary).toEqual(unbounded.summary);
+    expect(admission.reservation).toEqual(unbounded.reservation);
+  });
+
   it("hands a job the ledger's own answer to its reservation and lists the reservations jobs left behind", async () => {
     const repo = makeRepo({ usedMicrocents: 100 * CREDIT });
     const service = new AgentUsageService(repo);
