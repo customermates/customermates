@@ -96,7 +96,7 @@ test("a calendar view moves a deal to another day by dragging and back with the 
   page,
   database,
   errors,
-}, testInfo) => {
+}) => {
   desktopOnly("Phones show the agenda, which has no drag and drop");
   test.setTimeout(180000);
   await openCalendar(page);
@@ -187,7 +187,7 @@ async function shownEntries(page: Page) {
   return [...new Set(ids)].sort();
 }
 
-test("a calendar view keeps its entries after the user returns from another tab", async ({ page, errors }, testInfo) => {
+test("a calendar view keeps its entries after the user returns from another tab", async ({ page, errors }) => {
   desktopOnly("Phones show the agenda");
   await openCalendar(page);
   await expect(page.locator("[data-calendar-entry]").first()).toBeVisible();

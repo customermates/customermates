@@ -1,5 +1,5 @@
 import type { Client } from "pg";
-import type { Locator, Page, TestInfo } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { randomUUID } from "node:crypto";
 
@@ -180,7 +180,7 @@ class ConnectedCalendar {
   }
 }
 
-function skipOutsideDesktopCloud(testInfo: TestInfo) {
+function skipOutsideDesktopCloud() {
   cloudOnly("Connected calendars are written only in the hosted app.");
   desktopOnly("The week view with hours is a desktop layout.");
   test.setTimeout(180000);
@@ -200,7 +200,7 @@ test("a meeting opens for editing and is cancelled from the header action after 
   database,
   errors,
 }, testInfo) => {
-  skipOutsideDesktopCloud(testInfo);
+  skipOutsideDesktopCloud();
   const calendar = new ConnectedCalendar(database);
   const unipileEventId = eventId();
   try {
@@ -248,7 +248,7 @@ test("dragging a meeting with attendees asks whether to notify them, and one wit
   database,
   errors,
 }, testInfo) => {
-  skipOutsideDesktopCloud(testInfo);
+  skipOutsideDesktopCloud();
   const calendar = new ConnectedCalendar(database);
   const withGuests = eventId();
   const alone = eventId();
@@ -327,7 +327,7 @@ test("an all-day event moves by whole days and opens with its days but no time",
   database,
   errors,
 }, testInfo) => {
-  skipOutsideDesktopCloud(testInfo);
+  skipOutsideDesktopCloud();
   const calendar = new ConnectedCalendar(database);
   const unipileEventId = eventId();
   const day = today();
@@ -383,7 +383,7 @@ test("an occurrence of a repeating meeting changes alone or with the whole serie
   database,
   errors,
 }, testInfo) => {
-  skipOutsideDesktopCloud(testInfo);
+  skipOutsideDesktopCloud();
   const calendar = new ConnectedCalendar(database);
   const master = eventId();
   const first = eventId();

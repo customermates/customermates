@@ -110,7 +110,6 @@ test("calendar drags resize a range from either edge and move a timed entry in 1
   database,
   companyId,
   workspace,
-  isMobile,
 }) => {
   desktopOnly("Phones show the agenda, which has no drag and drop");
   test.setTimeout(240000);
@@ -196,7 +195,6 @@ test("double-clicking an hour creates a record with that time in the date-time p
   database,
   companyId,
   workspace,
-  isMobile,
 }) => {
   desktopOnly("Phones show the agenda without the hourly week");
   test.setTimeout(240000);

@@ -260,7 +260,6 @@ test("record drawer takes focus without a browser outline while controls keep th
 test("edits every field type inline in rows and on board cards, with validation, cancel and calculated tooltips", async ({
   page,
   companyId,
-  isMobile,
 }, testInfo) => {
   desktopOnly("Table cells edit in place on the desktop table; phone rows render no table cells");
   test.setTimeout(240000);
@@ -525,7 +524,6 @@ test("board cards show one chip row with icons, hide empty and grouped values an
 test("rows keep the row click on calculated values, toggle in selection mode and edit multi-value links from blank space", async ({
   page,
   companyId,
-  isMobile,
 }) => {
   desktopOnly("Row selection and in-place cell editing belong to the desktop table; phone rows have neither");
   test.setTimeout(180000);
@@ -586,7 +584,6 @@ test("rows keep the row click on calculated values, toggle in selection mode and
 test("grouped tables show a quiet group band that adds into the group and hide the grouped column", async ({
   page,
   companyId,
-  isMobile,
 }) => {
   desktopOnly("The group band with Add and the hidden grouped column belong to the desktop table");
   test.setTimeout(180000);

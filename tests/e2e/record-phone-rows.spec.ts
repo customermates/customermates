@@ -85,7 +85,6 @@ test("sub-list phone rows open the record on tap", async ({ page, companyId }) =
 test("the row's More actions trigger sits on a solid surface on keyboard focus and on hover", async ({
   page,
   companyId,
-  isMobile,
 }) => {
   desktopOnly("Touch shows no More actions trigger; a long press on the row opens the same menu");
   test.setTimeout(180000);

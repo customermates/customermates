@@ -43,7 +43,7 @@ test("global shortcuts, G navigation, the shortcuts dialog and the single-key pr
   page,
   database,
   workspace,
-}, testInfo) => {
+}) => {
   desktopOnly("Desktop keyboard journey");
   const errors = collectPageErrors(page);
   await page.clock.install();
@@ -204,7 +204,7 @@ test("global shortcuts, G navigation, the shortcuts dialog and the single-key pr
   expect(errors).toEqual([]);
 });
 
-test("Cmd/Ctrl+\\ toggles the sidebar and the sidebar trigger tooltip names it", async ({ page, slug }, testInfo) => {
+test("Cmd/Ctrl+\\ toggles the sidebar and the sidebar trigger tooltip names it", async ({ page, slug }) => {
   desktopOnly("Desktop keyboard journey");
   await openApp(page, appPath(slug, "/dashboard"));
   const mod = await modifierKey(page);
@@ -218,7 +218,7 @@ test("Cmd/Ctrl+\\ toggles the sidebar and the sidebar trigger tooltip names it",
   await expect(sidebar).toHaveAttribute("data-state", "expanded");
 });
 
-test("touch layouts show no key hints and keys do not break the page", async ({ page, slug }, testInfo) => {
+test("touch layouts show no key hints and keys do not break the page", async ({ page, slug }) => {
   phoneOnly("Touch journey");
   const errors = collectPageErrors(page);
   await openApp(page, appPath(slug, "/dashboard"));

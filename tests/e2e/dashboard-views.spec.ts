@@ -294,7 +294,7 @@ test("names the widgets of a view that is not shown and renames it from its chip
   expect(errors).toEqual([]);
 });
 
-test("remembers the selected dashboard view when coming back from another page", async ({ page, isMobile }) => {
+test("remembers the selected dashboard view when coming back from another page", async ({ page }) => {
   desktopOnly("The phone layout opens pages from the menu sheet, covered by the navigation tests");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);

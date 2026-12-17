@@ -48,7 +48,6 @@ test("starts from a recommended starter, previews it live at dashboard size and 
   page,
   database,
   companyId,
-  isMobile,
 }) => {
   desktopOnly("Grid positions are asserted on the desktop grid");
   test.setTimeout(240000);
@@ -197,7 +196,6 @@ for (const action of ["outside", "save", "keyboard", "collapse", "cancel"] as co
     page,
     database,
     companyId,
-    isMobile,
   }) => {
     desktopOnly("Outside parent actions are available with the desktop palette popover");
     const name = `Pending array ${action}`;
@@ -279,7 +277,6 @@ for (const valueKind of ["decimal", "dateTime"] as const) {
       page,
       database,
       companyId,
-      isMobile,
     }) => {
       desktopOnly("Outside parent actions are available with the desktop palette popover");
       const name = `Rejected array ${valueKind} ${action}`;
@@ -385,7 +382,6 @@ test("previews a full-width number widget as a scaled miniature and keeps the da
   page,
   database,
   companyId,
-  isMobile,
 }) => {
   desktopOnly("The editor preview and the grid padding are asserted on the desktop grid");
   test.setTimeout(180000);

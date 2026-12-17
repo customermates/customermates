@@ -27,7 +27,6 @@ test("opens the Knowledge Base as a map and a page in the side sheet records ope
   playwright,
   database,
   workspace,
-  isMobile,
 }) => {
   desktopOnly("The map is a desktop view; a phone opens the page list.");
   const { baseUrl } = localE2eEnvironment();
@@ -189,7 +188,6 @@ test("switches between the map and the page list with full-page content, and rem
   playwright,
   database,
   workspace,
-  isMobile,
 }) => {
   desktopOnly("A phone always opens the page list; the switch is a desktop control.");
   const { baseUrl } = localE2eEnvironment();

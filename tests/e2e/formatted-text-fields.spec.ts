@@ -195,7 +195,6 @@ test("edits two formatted text fields inline in the overview, collapses long tex
 test("keeps a bulk-edited formatted text on Escape and follows links in display mode", async ({
   page,
   companyId,
-  isMobile,
 }) => {
   desktopOnly("Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
   test.setTimeout(240000);

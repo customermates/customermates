@@ -412,7 +412,6 @@ test("fills a widened relationship column with chips before the remaining count"
   page,
   database,
   companyId,
-  isMobile,
 }, testInfo) => {
   desktopOnly("Column widths apply to the desktop table");
   const id = (key: string) => presetId(companyId, key);

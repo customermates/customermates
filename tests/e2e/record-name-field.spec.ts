@@ -165,7 +165,7 @@ test("changes the display-name mapping and link color in General and carries the
   expect(errors).toEqual([]);
 });
 
-test("allows hiding and keyboard reordering the name column and persists both through reload", async ({ page, database, companyId, isMobile }) => {
+test("allows hiding and keyboard reordering the name column and persists both through reload", async ({ page, database, companyId }) => {
   desktopOnly("Column visibility and ordering are verified on the desktop table");
   test.setTimeout(180000);
   const { typeId, nameId } = await fixture(page, database, companyId);
@@ -205,7 +205,7 @@ test("allows hiding and keyboard reordering the name column and persists both th
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
-test("shows the record name first and as the card and phone heading in saved layouts that omit it", async ({ page, database, companyId, workspace, isMobile }) => {
+test("shows the record name first and as the card and phone heading in saved layouts that omit it", async ({ page, database, companyId, workspace }) => {
   desktopOnly("Touch renames from the record title; the phone layout is checked by resizing");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);

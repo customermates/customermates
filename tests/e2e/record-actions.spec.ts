@@ -124,7 +124,7 @@ test("relationship inputs keep linked chips and the record search inside one fie
 test("record tables edit cells in place, open linked chips and offer row actions", async ({
   page,
   companyId,
-}, testInfo) => {
+}) => {
   const errors = collectPageErrors(page);
   desktopOnly("Table cells edit in place on the desktop table; phone rows render no cells");
   test.setTimeout(180000);
@@ -216,7 +216,7 @@ test("record tables edit cells in place, open linked chips and offer row actions
   expect(errors).toEqual([]);
 });
 
-test("record tables edit number fields in place without opening the drawer", async ({ page, companyId, isMobile }) => {
+test("record tables edit number fields in place without opening the drawer", async ({ page, companyId }) => {
   desktopOnly("Table cells edit in place on the desktop table; phone rows render no cells");
   const name = `Inline service ${randomUUID().slice(0, 8)}`;
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "service")}`));

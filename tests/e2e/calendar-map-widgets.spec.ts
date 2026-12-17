@@ -157,7 +157,7 @@ test("the widget builder creates a map widget and an upcoming calendar widget", 
   page,
   database,
   errors,
-}, testInfo) => {
+}) => {
   desktopOnly("The builder's phone layout is covered by the widget control specs");
   test.setTimeout(180000);
   const names = [`Map from the builder ${Date.now()}`, `Upcoming from the builder ${Date.now()}`];

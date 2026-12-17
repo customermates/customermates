@@ -113,7 +113,7 @@ test("G then W opens the other workspaces in search, which also suggests switchi
   page,
   database,
   workspace,
-}, testInfo) => {
+}) => {
   desktopOnly("Desktop keyboard journey");
   const errors = collectPageErrors(page);
   const second = await addBrowserWorkspace(database, workspace, "Bergmann Steuern");
