@@ -127,7 +127,6 @@ function hasPhonePoster(tab: ProductStageTab) {
   return !isSolutionStageTab(tab) || tab.phonePoster !== undefined;
 }
 
-// Tabs without a phone poster are hidden below the sm breakpoint (max-sm:hidden on the tab button).
 function tabVisibility(tabs: ProductStageTab[], phone: boolean) {
   return (index: number) => !phone || hasPhonePoster(tabs[index]);
 }

@@ -8,7 +8,6 @@ type TabVisibility = (index: number) => boolean;
 
 const everyTab: TabVisibility = () => true;
 
-// Arrow keys, Home and End move among the visible tabs only; a tab hidden at the current breakpoint is skipped.
 export function marketingTabTarget(
   key: string,
   index: number,

@@ -36,7 +36,6 @@ function message(id: string): RecordActivityMessage {
 
 const messageIds = Array.from({ length: MESSAGES }, (_, index) => `message-${index}`);
 
-// Links arrive interleaved across messages, the way one query over many messages returns them.
 const links = Array.from({ length: LINKS_PER_MESSAGE }, (_, round) =>
   messageIds.map((id, index) => ({ id, ref: ref(round * MESSAGES + index) })),
 ).flat();

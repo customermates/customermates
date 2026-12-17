@@ -53,7 +53,6 @@ function solutionTab(id: "dashboard" | "engagements" | "knowledge" | "agents", p
   };
 }
 
-// The knowledge and agents tabs have no phone poster, so their buttons are hidden below the sm breakpoint.
 const tabs = [
   solutionTab("dashboard", true),
   solutionTab("knowledge", false),

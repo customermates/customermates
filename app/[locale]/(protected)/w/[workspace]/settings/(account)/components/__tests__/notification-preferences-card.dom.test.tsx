@@ -14,7 +14,6 @@ const translate = vi.hoisted(
   () => (key: string, values?: Record<string, string>) => (values ? `${key}:${Object.values(values).join(",")}` : key),
 );
 
-// The local calendar date, so the mocked formatter shows the same day in every time zone the tests run in.
 const localIsoDate = vi.hoisted(
   () => (date: Date) =>
     `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`,
