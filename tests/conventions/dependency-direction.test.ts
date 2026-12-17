@@ -1,11 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { join, posix, relative, sep } from "node:path";
 
-import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, parseSource, readSourceText, walkFiles } from "./walk";
+import { type ModuleGraph, fixtureGraph, moduleReferences, repositoryGraph } from "./module-graph";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RULE = "import/no-restricted-paths";
 const ESLINT_CONFIG = ".eslintrc.json";
@@ -45,53 +45,27 @@ function layerFiles(layer: string): string[] {
     .sort();
 }
 
-function moduleSpecifiers(file: string): string[] {
-  const source = parseSource(file, readSourceText(join(REPO_ROOT, file)));
-  const found: string[] = [];
-  const visit = (node: ts.Node) => {
-    if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteralLike(node.moduleSpecifier)
-    )
-      found.push(node.moduleSpecifier.text);
-    else if (
-      ts.isCallExpression(node) &&
-      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
-      node.arguments[0] &&
-      ts.isStringLiteralLike(node.arguments[0])
-    )
-      found.push(node.arguments[0].text);
-    else if (
-      ts.isImportTypeNode(node) &&
-      ts.isLiteralTypeNode(node.argument) &&
-      ts.isStringLiteralLike(node.argument.literal)
-    )
-      found.push(node.argument.literal.text);
-    ts.forEachChild(node, visit);
-  };
-  visit(source);
-  return found;
+function targetOf(graph: ModuleGraph, file: string, specifier: string): string | undefined {
+  const resolved = graph.resolve(file, specifier);
+  if (resolved) return resolved;
+  if (specifier.startsWith("@/")) return specifier.slice(2);
+  if (specifier.startsWith(".")) return posix.join(posix.dirname(file), specifier);
+  return graph.exists(specifier) ? specifier : undefined;
 }
 
-function topLevelOf(file: string, specifier: string): string | undefined {
-  if (specifier.startsWith("@/")) return specifier.slice(2).split("/")[0];
-  if (!specifier.startsWith(".")) return undefined;
-  const target = relative(REPO_ROOT, resolve(REPO_ROOT, dirname(file), specifier));
-  return target.startsWith("..") ? undefined : target.split(sep)[0];
-}
-
-function currentEdges(): Set<string> {
+function layerEdges(graph: ModuleGraph, filesOf: (layer: string) => readonly string[]): Set<string> {
   const edges = new Set<string>();
   for (const [layer, forbidden] of Object.entries(FORBIDDEN_SOURCES))
-    for (const file of layerFiles(layer))
-      for (const specifier of moduleSpecifiers(file)) {
-        const source = topLevelOf(file, specifier);
+    for (const file of filesOf(layer))
+      for (const { specifier } of moduleReferences(graph.source(file))) {
+        const source = targetOf(graph, file, specifier)?.split("/")[0];
         if (source && forbidden.includes(source) && !COMPOSITION_ROOTS[file]?.includes(source))
           edges.add(edge(file, source));
       }
   return edges;
 }
+
+const currentEdges = () => layerEdges(repositoryGraph(), layerFiles);
 
 function ruleSetting(override: Override): RuleSetting | undefined {
   return override.rules?.[RULE] as RuleSetting | undefined;
@@ -140,6 +114,51 @@ function mergeBaseConfig(): EslintConfig {
 }
 
 const config = readConfig(readFileSync(join(REPO_ROOT, ESLINT_CONFIG), "utf8"));
+
+describe("dependency direction resolves modules like TypeScript", () => {
+  const edgesOf = (files: Record<string, string>) =>
+    [
+      ...layerEdges(fixtureGraph(files), (layer) => Object.keys(files).filter((file) => layerOf(file) === layer)),
+    ].sort();
+
+  it("finds upward imports through the alias, baseUrl, relative paths, dynamic import, require and type imports", () => {
+    expect(
+      edgesOf({
+        "features/records/engine.ts": "export const engine = 1;\n",
+        "ee/messaging/provider.ts": "export const provider = 1;\n",
+        "components/ui/button.tsx": "export const Button = 1;\n",
+        "app/globals.css": "",
+        "core/base-url.ts": 'export { engine } from "features/records/engine";\n',
+        "core/alias.ts": "import { provider } from '@/ee/messaging/provider';\nprovider;\n",
+        "core/relative.ts": 'export * from "../components/ui/button";\n',
+        "core/dynamic.ts": 'export const load = () => import("app/globals.css");\n',
+        "core/required.ts": 'export const engine = require("@/features/records/engine");\n',
+        "core/typed.ts": 'export type Engine = import("ee/messaging/provider").Provider;\n',
+        "components/ui/styles.ts": 'import "@/app/globals.css";\n',
+        "features/records/allowed.ts": 'export { provider } from "ee/messaging/provider";\n',
+      }),
+    ).toEqual([
+      "components/ui/styles.ts -> app",
+      "core/alias.ts -> ee",
+      "core/base-url.ts -> features",
+      "core/dynamic.ts -> app",
+      "core/relative.ts -> components",
+      "core/required.ts -> features",
+      "core/typed.ts -> ee",
+    ]);
+  });
+
+  it("lets the composition root reach features and ee only", () => {
+    const [root] = Object.keys(COMPOSITION_ROOTS);
+    expect(
+      edgesOf({
+        "features/records/engine.ts": "export const engine = 1;\n",
+        "app/page.tsx": "export const page = 1;\n",
+        [root]: 'export { engine } from "features/records/engine";\nexport { page } from "app/page";\n',
+      }),
+    ).toEqual([`${root} -> app`]);
+  });
+});
 
 describe("dependency direction", () => {
   it("enforces every forbidden edge per layer in ESLint, outside tests", () => {
