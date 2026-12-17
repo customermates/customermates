@@ -9,7 +9,12 @@ import {
   offloadGroups,
   shardIndexProblem,
   shardsPerTarget,
+  VERIFY_OPTIONS,
+  verifyPlan,
 } from "../lib/playwright-plan.mjs";
+import { parseArguments } from "../lib/process.mjs";
+
+const planFor = (...argv: string[]) => verifyPlan(parseArguments(argv, VERIFY_OPTIONS));
 
 describe("Playwright placement for the verify tiers", () => {
   it("offloads every target of the full tier by default", () => {
@@ -64,6 +69,23 @@ describe("Playwright placement for the verify tiers", () => {
     expect(shardIndexProblem({ ...localOnly, offloaded: true, shardIndex: "4" })).toContain("here");
     expect(shardIndexProblem({ ...localOnly, shardIndex: "" })).toBeNull();
     expect(shardIndexProblem({ ...localOnly, shardIndex: "0" })).toContain("not a shard number");
+  });
+
+  it("honours --no-live before or after a bare --offload and accepts --offload as the last flag", () => {
+    for (const argv of [
+      ["--tier", "full", "--offload", "--no-live"],
+      ["--tier", "full", "--no-live", "--offload"],
+    ]) {
+      expect(planFor(...argv)).toMatchObject({ full: true, offloaded: FULL_TARGETS, local: [], live: false });
+    }
+    expect(planFor("--offload", "--no-live")).toMatchObject({ offloaded: ["self-hosted-chromium"], live: false });
+    expect(planFor("--no-live", "--offload")).toMatchObject({ offloaded: ["self-hosted-chromium"], live: false });
+    expect(planFor("--tier", "full")).toMatchObject({ offloaded: FULL_TARGETS, live: true });
+    expect(planFor("--tier", "full", "--offload", "cloud-webkit", "--live")).toMatchObject({
+      offloaded: ["cloud-webkit"],
+      live: true,
+    });
+    expect(planFor("--offload=self-hosted-chromium", "--no-offload")).toMatchObject({ offloaded: [] });
   });
 
   it("caps local shards per target at two", () => {

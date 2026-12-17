@@ -17,7 +17,7 @@ import { readFileSync as readSource } from "node:fs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { FAST_TARGETS, FULL_TARGETS, localShardCount, offloadedTargets, offloadGroups } from "./lib/playwright-plan.mjs";
+import { localShardCount, offloadGroups, VERIFY_OPTIONS, verifyPlan } from "./lib/playwright-plan.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readSource(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
@@ -32,18 +32,8 @@ const RISKY = [
   [/(billing|lemonsqueezy|subscription|entitlement|pricing)/i, "billing"],
 ];
 
-const options = parseArguments(process.argv.slice(2), {
-  tier: "fast",
-  base: "origin/main",
-  offload: "",
-  e2e: true,
-  vitest: true,
-  static: true,
-  live: "",
-  migrations: "",
-  shards: "",
-});
-const full = options.tier === "full";
+const options = parseArguments(process.argv.slice(2), VERIFY_OPTIONS);
+const { full, offloaded, local: localTargets, live: runLive } = verifyPlan(options);
 const startedAt = Date.now();
 const runId = `${options.tier}-${new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14)}`;
 const directory = resolve(REPO_ROOT, ".runs/verify", runId);
@@ -60,7 +50,6 @@ const changed = [
 ];
 const risks = [...new Set(changed.flatMap((file) => RISKY.filter(([pattern]) => pattern.test(file)).map(([, area]) => area)))];
 const runMigrations = options.migrations === "" ? full || changed.some((file) => file.startsWith("prisma/")) : options.migrations !== "false";
-const runLive = options.live === "" ? full : options.live !== "false";
 
 console.log(`verify:${options.tier} on ${(await capture("git", ["rev-parse", "--short", "HEAD"]))}${changed.length ? ` + ${changed.length} changed files since ${options.base}` : ""}`);
 if (!full && risks.length) console.log(`  This change touches ${risks.join(", ")}: run yarn verify:full before merging.`);
@@ -92,10 +81,6 @@ const vitestLane = async () => {
   if (!options.vitest) return;
   await stage(full ? "vitest (all)" : "vitest (affected)", "node", ["scripts/verify/vitest.mjs", "--run-id", `${runId}-vitest`, ...(full ? [] : ["--changed", mergeBase])], { echo: true });
 };
-
-const allTargets = full ? FULL_TARGETS : FAST_TARGETS;
-const offloaded = offloadedTargets({ full, offload: options.offload, targets: allTargets });
-const localTargets = allTargets.filter((target) => !offloaded.includes(target));
 
 function playwrightStage(name, targets, key, shards, extra = []) {
   return stage(

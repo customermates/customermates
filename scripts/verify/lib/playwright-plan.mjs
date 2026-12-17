@@ -7,14 +7,40 @@ export const LOCAL_SHARD_CAP = 2;
 /**
  * The Playwright targets a verify tier sends to the test VM. The full tier offloads every target by default, so
  * several worktrees verifying at once never load the primary machine with browsers; `--no-offload` keeps them local
- * and `--offload a,b` names them. The fast tier stays local unless `--offload` is given (`--offload` alone means
- * self-hosted Chromium).
+ * and `--offload a,b` names them (`--offload` alone keeps every target offloaded). The fast tier stays local unless
+ * `--offload` is given (`--offload` alone means self-hosted Chromium).
  */
 export function offloadedTargets({ full, offload, targets }) {
   if (offload === "false") return [];
-  if (offload === "") return full ? [...targets] : [];
+  if (offload === "" || (full && offload === "true")) return full ? [...targets] : [];
   if (offload === "true") return targets.filter((target) => target === "self-hosted-chromium");
   return offload.split(",").filter((target) => targets.includes(target));
+}
+
+/** verify.mjs's options and their defaults; "" lets the tier decide. */
+export const VERIFY_OPTIONS = {
+  tier: "fast",
+  base: "origin/main",
+  offload: "",
+  e2e: true,
+  vitest: true,
+  static: true,
+  live: "",
+  migrations: "",
+  shards: "",
+};
+
+/** What a verify tier runs from its parsed options: the offloaded and local Playwright targets and the live checks. */
+export function verifyPlan({ tier, offload, live }) {
+  const full = tier === "full";
+  const targets = full ? FULL_TARGETS : FAST_TARGETS;
+  const offloaded = offloadedTargets({ full, offload, targets });
+  return {
+    full,
+    offloaded,
+    local: targets.filter((target) => !offloaded.includes(target)),
+    live: live === "" ? full : live !== "false",
+  };
 }
 
 /** One group per build mode, so a single offload never builds the self-hosted and the Cloud app at once. */

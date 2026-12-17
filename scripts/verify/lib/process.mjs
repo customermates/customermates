@@ -121,6 +121,10 @@ export function table(rows, columns) {
   return [line(columns), `|${widths.map((width) => "-".repeat(width + 2)).join("|")}|`, ...rows.map((row) => line(columns.map((column) => row[column])))].join("\n");
 }
 
+/**
+ * Parses `--name value`, `--name=value`, boolean `--flag` and `--no-flag`. A flag with a value takes the next token
+ * only when it is not another flag, so `--offload --no-live` keeps both; given alone, its value is "true".
+ */
 export function parseArguments(argv, defaults) {
   const options = { ...defaults, _: [] };
   for (let index = 0; index < argv.length; index++) {
@@ -137,7 +141,9 @@ export function parseArguments(argv, defaults) {
       continue;
     }
     if (typeof defaults[name] === "boolean") options[name] = inline === undefined ? true : inline !== "false";
-    else options[name] = inline ?? argv[++index];
+    else if (inline !== undefined) options[name] = inline;
+    else if (index + 1 < argv.length && !argv[index + 1].startsWith("--")) options[name] = argv[++index];
+    else options[name] = "true";
   }
   return options;
 }
