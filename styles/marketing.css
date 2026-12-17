@@ -514,35 +514,6 @@ button.mk-chip:hover,
   }
 }
 
-/* Use-case tiles. A small product-styled vignette on a quiet wash: hairline windows, skeleton lines, ink for
-   the one active row. No text, so nothing in a tile can make a claim; the card copy carries the meaning. */
-
-.mk-usecase-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 12rem;
-  overflow: hidden;
-  background:
-    radial-gradient(70% 80% at 50% 0%, color-mix(in oklab, var(--card) 85%, transparent), transparent 75%),
-    var(--mk-wash);
-  box-shadow: inset 0 -1px 0 var(--mk-hairline);
-}
-
-.mk-usecase-stage > * {
-  transition: transform var(--mk-duration-slow) var(--mk-ease-emphasized);
-}
-
-.group:hover .mk-usecase-stage > * {
-  transform: translateY(-3px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .group:hover .mk-usecase-stage > * {
-    transform: none;
-  }
-}
-
 /* Use-case crops. A tight crop of the real product, in a hairline app window that runs off the right and bottom of the
    card and fades into the card colour. Everything scales with the card width (container units), so every card keeps
    the same frame offset, the same angle of exit and the same fade length at any breakpoint. */

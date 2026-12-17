@@ -38,12 +38,6 @@ export function classifyAttachment(att: ClassifiableAttachment): AttachmentKind 
   return "file";
 }
 
-export function isMediaKind(kind: AttachmentKind): boolean {
-  return (
-    kind === "image" || kind === "gif" || kind === "video" || kind === "voice" || kind === "audio" || kind === "sticker"
-  );
-}
-
 export const PREVIEW_KIND_LABEL: Record<PreviewKind, string> = {
   image: "Inbox.previewPhoto",
   gif: "Inbox.previewGif",

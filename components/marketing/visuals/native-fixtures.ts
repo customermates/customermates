@@ -103,12 +103,6 @@ export const VISUAL_DEAL_BOARD_FIXTURES = {
   }
 >;
 
-export const VISUAL_RECORD_ASSIGNEE_FIXTURES = Object.fromEntries(
-  Object.entries(VISUAL_RECORD_FIXTURES).map(([record, { assignee }]) => [record, assignee]),
-) as {
-  [Record in keyof typeof VISUAL_RECORD_FIXTURES]: (typeof VISUAL_RECORD_FIXTURES)[Record]["assignee"];
-};
-
 export const VISUAL_PROVIDER_PERSON_PAIRINGS: Partial<
   Record<keyof typeof VISUAL_PROVIDER_FIXTURES, readonly (keyof typeof VISUAL_PERSON_FIXTURES)[]>
 > = {

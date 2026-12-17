@@ -355,7 +355,6 @@ export const VisualBriefSchema = BaseVisualBriefSchema.superRefine((brief, conte
 export type VisualBrief = z.infer<typeof VisualBriefSchema>;
 export type BrandIllustrationBrief = Extract<VisualBrief, { kind: "brand-illustration" }>;
 export type ProductProofBrief = Extract<VisualBrief, { kind: "product-proof" }>;
-export type NoVisualBrief = Extract<VisualBrief, { kind: "none" }>;
 
 export function visualSourceChecksum(headline: string, body: string) {
   const source = `${headline}\u001f${body}`;
