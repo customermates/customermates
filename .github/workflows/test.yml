@@ -124,6 +124,7 @@ jobs:
     timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/unused
+      CONVENTION_MERGE_BASE: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -155,6 +156,7 @@ jobs:
     env:
       VERIFY_POSTGRES_URL: "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
       DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+      CONVENTION_MERGE_BASE: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:

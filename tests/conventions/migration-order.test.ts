@@ -1,9 +1,10 @@
+import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
-import { listBaseFiles } from "./review-base";
+import { REVIEW_BASE_SHA, listMergeBaseFiles, mergeBaseSha } from "./review-base";
 import { REPO_ROOT } from "./walk";
 
 const MIGRATIONS = join("prisma", "migrations");
@@ -35,9 +36,32 @@ function foldersBeforeBase(current: readonly string[], base: readonly string[]):
   return folders(current).filter((name) => !known.has(name) && name < latestBase);
 }
 
+function baseFolders(): string[] {
+  return listMergeBaseFiles(MIGRATIONS).map((path) => path.slice(MIGRATIONS.length + 1).split("/")[0]);
+}
+
 const currentFolders = readdirSync(join(REPO_ROOT, MIGRATIONS), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
+
+describe("migration order base", () => {
+  const supplied = process.env.CONVENTION_MERGE_BASE;
+  afterEach(() => {
+    if (supplied === undefined) delete process.env.CONVENTION_MERGE_BASE;
+    else process.env.CONVENTION_MERGE_BASE = supplied;
+  });
+
+  it("is the merge base of HEAD with origin/main unless CI supplies one", () => {
+    delete process.env.CONVENTION_MERGE_BASE;
+    const mergeBase = execFileSync("git", ["merge-base", "HEAD", "origin/main"], { cwd: REPO_ROOT, encoding: "utf8" });
+    expect(mergeBaseSha()).toBe(mergeBase.trim());
+
+    process.env.CONVENTION_MERGE_BASE = REVIEW_BASE_SHA;
+    expect(mergeBaseSha()).toBe(REVIEW_BASE_SHA);
+    process.env.CONVENTION_MERGE_BASE = "main";
+    expect(() => mergeBaseSha()).toThrow(/full 40-character commit sha/);
+  });
+});
 
 describe("migration order", () => {
   it("recognizes a shared timestamp and a folder that sorts before the base", () => {
@@ -56,11 +80,17 @@ describe("migration order", () => {
     expect(stale, "the exception list only shrinks: remove timestamps that are no longer shared").toEqual([]);
   });
 
-  it("sorts every new migration folder after every folder on the review base", () => {
-    const base = listBaseFiles(MIGRATIONS).map((path) => path.slice(MIGRATIONS.length + 1).split("/")[0]);
+  it("rejects a new folder dated before the latest migration on the merge base", () => {
+    const base = baseFolders();
+    const latest = TIMESTAMP_PREFIX.exec(folders(base).at(-1)!)![1];
+    const probe = `${Number(latest) - 1}_probe`;
 
+    expect(foldersBeforeBase([...currentFolders, probe], base)).toEqual([probe]);
+  });
+
+  it("sorts every new migration folder after every folder on the merge base with origin/main", () => {
     expect(
-      foldersBeforeBase(currentFolders, base),
+      foldersBeforeBase(currentFolders, baseFolders()),
       "a fresh database applies migrations in name order while production applied them in merge order; give the folder a current timestamp",
     ).toEqual([]);
   });
