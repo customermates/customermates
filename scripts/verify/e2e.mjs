@@ -15,7 +15,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { cpus, totalmem } from "node:os";
 import { relative, resolve } from "node:path";
@@ -34,6 +34,7 @@ import {
 } from "./lib/playwright-plan.mjs";
 import { dropDatabase, ensureCluster, recreateDatabase } from "./lib/postgres.mjs";
 import { assignShards } from "./lib/vitest-results.mjs";
+import { e2eSpecFiles } from "./lib/e2e-specs.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, pool, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readFileSync(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
@@ -100,14 +101,8 @@ function durations() {
   return {};
 }
 
-function specFiles() {
-  return readdirSync(resolve(REPO_ROOT, "tests/e2e"))
-    .filter((file) => file.endsWith(".spec.ts"))
-    .sort();
-}
-
 const scheduledDurations = durations();
-const scheduledSpecs = specFiles();
+const scheduledSpecs = e2eSpecFiles();
 for (const target of options.shardIndex ? local : []) {
   const emptyShard = emptyShardProblem({ target, shardIndex: options.shardIndex, files: shardFiles(target, Number(options.shardIndex)) });
   if (emptyShard) throw new Error(emptyShard);
