@@ -164,6 +164,20 @@ describe("source-available licence boundary", () => {
     expect(existsSync(join(REPO_ROOT, "THIRD_PARTY_LICENSES.md"))).toBe(true);
   });
 
+  it("lists in each image the third-party packages installed for that image's platform", () => {
+    const dockerfile = source("Dockerfile");
+    const builder = dockerfile.slice(
+      dockerfile.indexOf("FROM base AS builder"),
+      dockerfile.indexOf("FROM base AS runner"),
+    );
+    const workflow = source(".github/workflows/docker-publish.yml");
+    const buildJob = workflow.slice(workflow.indexOf("\n  build:\n"), workflow.indexOf("\n  merge:\n"));
+
+    expect(builder).toContain("COPY --from=deps /app/node_modules ./node_modules");
+    expect(builder).toContain("RUN node scripts/licenses/third-party-licenses.mjs\n");
+    expect(buildJob).not.toContain("third-party-licenses");
+  });
+
   it("binds the CLA check to the pull request and comment events with a pinned GitHub-owned action and a signatures branch", () => {
     const workflow = source(".github/workflows/cla-check.yml");
 

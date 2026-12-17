@@ -11,6 +11,8 @@ const SMOKE_SPECS = ["browser-diagnostics", "route-refresh", "record-drawer-back
 // Only isolated public-page inputs qualify. Shared routing, layouts, i18n, dependencies, API definitions, and all
 // unknown paths deliberately require the full suite. In particular, core/seo/route-aliases.ts is used by the proxy.
 export function pathProfile(path) {
+  // THIRD_PARTY_LICENSES.md is generated from the installed packages; the static job proves it matches them.
+  if (path === "THIRD_PARTY_LICENSES.md") return "full";
   if (/^(?:[^/]+\.md|(?:docs|\.github)\/.*\.md)$/.test(path)) return "docs";
   if (/^(?:content\/|app\/\[locale\]\/\(static\)\/|components\/(?:marketing|seo)\/)/.test(path)) return "marketing";
   if (
