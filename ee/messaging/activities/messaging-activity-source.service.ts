@@ -58,8 +58,8 @@ export class MessagingActivitySourceService implements MessagingActivitySource {
         match.records.map((record) => record.ref),
       ]),
     );
-    const linked = (id: string): RecordRef[] =>
-      messageRecords.filter((record) => record.id === id).map((record) => record.ref);
+    const linksByMessage = Map.groupBy(messageRecords, (record) => record.id);
+    const linked = (id: string): RecordRef[] => linksByMessage.get(id)?.map((record) => record.ref) ?? [];
     return [
       ...messages.map(({ message, thread, senderIsMine }) => ({
         kind: "message" as const,
