@@ -4485,7 +4485,6 @@
       "providers": {
         "ariaLabel": "Clientes de IA"
       },
-      "savedKey": "Você já criou uma chave de API para esta configuração. Você pode concluir a configuração inicial. Se precisar do valor da chave novamente, crie uma nova.",
       "screen": {
         "back": "Todos os clientes de IA",
         "claude": {

@@ -93,7 +93,6 @@ export const AiConnectionOpenAiSetup = observer(function AiConnectionOpenAiSetup
             baseUrl={baseUrl}
             expiresAt={store.apiKeyExpiresAt}
             hasError={store.hasError}
-            hasSavedApiKey={store.hasSavedApiKey}
             isCreating={store.isCreating || disabled}
             resultHeadingRef={resultHeadingRef}
             tool="codex"

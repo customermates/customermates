@@ -209,7 +209,6 @@ export const AiConnectionFlow = observer(
             baseUrl={baseUrl}
             expiresAt={store.apiKeyExpiresAt}
             hasError={store.hasError}
-            hasSavedApiKey={store.hasSavedApiKey}
             isCreating={interactionDisabled}
             resultHeadingRef={resultHeadingRef}
             tool={store.selectedTool}

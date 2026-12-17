@@ -26,18 +26,6 @@ type AiConnectionRoute =
   | { screen: "app"; provider: AiConnectionAppProvider }
   | { screen: "setup"; provider: AiConnectionDirectProvider };
 
-type AiConnectionSelection = {
-  route:
-    | { screen: "providers" | "claude" | "openai" | "other" }
-    | { screen: "app"; provider: "grok" | "langdock" }
-    | { screen: "setup"; provider: "cursor" | "gemini" };
-  selectedProvider: "claude" | "openai" | "cursor" | "gemini" | "grok" | "langdock" | null;
-  claudeMethod: "account" | "local" | null;
-  claudeClient: "claudeCode" | "claudeDesktop" | null;
-  openAiMethod: "chatgpt" | "codex" | null;
-  apiKeyIds: Partial<Record<"claudeCode" | "claudeDesktop" | "codex" | "cursor" | "gemini", string>>;
-};
-
 function isAppProvider(provider: AiConnectionProvider): provider is AiConnectionAppProvider {
   return (AI_CONNECTION_APP_PROVIDERS as readonly string[]).includes(provider);
 }
@@ -74,7 +62,6 @@ export class AiConnectionStore {
   claudeClient: AiConnectionClaudeClient | null = null;
   openAiMethod: AiConnectionOpenAiMethod | null = null;
   credentials: Partial<Record<McpTool, AiConnectionCredential>> = {};
-  savedApiKeyIds: AiConnectionSelection["apiKeyIds"] = {};
   pendingTool: McpTool | null = null;
   errorTool: McpTool | null = null;
   private credentialGeneration = 0;
@@ -123,46 +110,8 @@ export class AiConnectionStore {
   get canFinish(): boolean {
     if (this.isCreating) return false;
     if (this.connectorProvider || this.route.screen === "other" || this.route.screen === "app") return true;
-    return this.selectedTool !== null && (this.credential !== null || this.hasSavedApiKey);
+    return this.credential !== null;
   }
-
-  get hasSavedApiKey(): boolean {
-    return this.selectedTool !== null && Boolean(this.savedApiKeyIds[this.selectedTool]);
-  }
-
-  get selection(): AiConnectionSelection {
-    return {
-      route: { ...this.route },
-      selectedProvider: this.selectedProvider,
-      claudeMethod: this.claudeMethod,
-      claudeClient: this.claudeClient,
-      openAiMethod: this.openAiMethod,
-      apiKeyIds: {
-        ...this.savedApiKeyIds,
-        ...Object.fromEntries(Object.entries(this.credentials).map(([tool, credential]) => [tool, credential.id])),
-      },
-    };
-  }
-
-  restoreSelection = (selection: AiConnectionSelection) => {
-    this.route = selection.route;
-    this.selectedProvider = selection.selectedProvider;
-    this.claudeMethod = selection.claudeMethod;
-    this.claudeClient = selection.claudeClient;
-    this.openAiMethod = selection.openAiMethod;
-    this.savedApiKeyIds = selection.apiKeyIds;
-  };
-
-  forgetApiKeyIds = (ids: string[]) => {
-    if (!ids.length) return;
-    const forgotten = new Set(ids);
-    this.savedApiKeyIds = Object.fromEntries(
-      Object.entries(this.savedApiKeyIds).filter(([, id]) => !forgotten.has(id)),
-    ) as AiConnectionSelection["apiKeyIds"];
-    this.credentials = Object.fromEntries(
-      Object.entries(this.credentials).filter(([, credential]) => !forgotten.has(credential.id)),
-    ) as AiConnectionStore["credentials"];
-  };
 
   reset = (force = false) => {
     if (this.isCreating && !force) return;
@@ -175,7 +124,6 @@ export class AiConnectionStore {
     this.claudeClient = null;
     this.openAiMethod = null;
     this.credentials = {};
-    this.savedApiKeyIds = {};
     this.errorTool = null;
   };
 

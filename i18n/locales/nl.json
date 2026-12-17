@@ -4485,7 +4485,6 @@
       "providers": {
         "ariaLabel": "AI-clients"
       },
-      "savedKey": "Je hebt al een API-sleutel gemaakt voor deze installatie. Je kunt de onboarding afronden. Heb je de sleutelwaarde opnieuw nodig, maak dan een nieuwe sleutel.",
       "screen": {
         "back": "Alle AI-clients",
         "claude": {

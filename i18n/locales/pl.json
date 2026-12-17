@@ -4485,7 +4485,6 @@
       "providers": {
         "ariaLabel": "Klienty AI"
       },
-      "savedKey": "Klucz API do tej konfiguracji został już utworzony. Możesz zakończyć wdrożenie. Jeśli potrzebujesz ponownie wartości klucza, utwórz nowy klucz.",
       "screen": {
         "back": "Wszystkie klienty AI",
         "claude": {

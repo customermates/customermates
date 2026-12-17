@@ -142,7 +142,6 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
               baseUrl={baseUrl}
               expiresAt={store.apiKeyExpiresAt}
               hasError={store.hasError}
-              hasSavedApiKey={store.hasSavedApiKey}
               isCreating={store.isCreating || disabled}
               resultHeadingRef={resultHeadingRef}
               tool={store.claudeClient}
