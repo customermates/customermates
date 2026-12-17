@@ -21,4 +21,21 @@ describe("marketingTabTarget", () => {
   it("ignores every key without tabs", () => {
     expect(marketingTabTarget("ArrowRight", 0, 0)).toBeNull();
   });
+
+  const visible = (index: number) => index === 0 || index === 2;
+
+  it.each([
+    ["ArrowRight", 0, 2],
+    ["ArrowRight", 2, 0],
+    ["ArrowLeft", 0, 2],
+    ["ArrowLeft", 2, 0],
+    ["Home", 2, 0],
+    ["End", 0, 2],
+  ])("moves %s from tab %i to visible tab %i, skipping the hidden tabs 1 and 3", (key, index, target) => {
+    expect(marketingTabTarget(key, index, 4, visible)).toBe(target);
+  });
+
+  it("finds no target when every tab is hidden", () => {
+    expect(marketingTabTarget("ArrowRight", 0, 4, () => false)).toBeNull();
+  });
 });

@@ -23,7 +23,7 @@ import {
   Workflow,
 } from "lucide-react";
 
-import { useMarketingTabs } from "@/components/marketing/use-marketing-tabs";
+import { marketingTabTarget, useMarketingTabs } from "@/components/marketing/use-marketing-tabs";
 import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
@@ -97,19 +97,21 @@ const LIVE_STAGE_MEDIA = "(min-width: 64rem)";
 
 const PHONE_MEDIA = "(max-width: 39.99rem)";
 
-function subscribeToLiveStageMedia(onChange: () => void) {
-  const media = window.matchMedia?.(LIVE_STAGE_MEDIA);
-  media?.addEventListener?.("change", onChange);
-  return () => media?.removeEventListener?.("change", onChange);
+function mediaQueryStore(query: string) {
+  return {
+    getServerSnapshot: () => false,
+    getSnapshot: () => window.matchMedia?.(query).matches ?? false,
+    subscribe: (onChange: () => void) => {
+      const media = window.matchMedia?.(query);
+      media?.addEventListener?.("change", onChange);
+      return () => media?.removeEventListener?.("change", onChange);
+    },
+  };
 }
 
-function getLiveStageMediaSnapshot() {
-  return window.matchMedia?.(LIVE_STAGE_MEDIA).matches ?? false;
-}
+const liveStageMedia = mediaQueryStore(LIVE_STAGE_MEDIA);
 
-function getServerLiveStageMediaSnapshot() {
-  return false;
-}
+const phoneMedia = mediaQueryStore(PHONE_MEDIA);
 
 export const LIVE_REVEAL_DELAY_MS = 500;
 
@@ -125,15 +127,13 @@ function hasPhonePoster(tab: ProductStageTab) {
   return !isSolutionStageTab(tab) || tab.phonePoster !== undefined;
 }
 
-function nextTabIndex(tabs: ProductStageTab[], index: number) {
-  const phone = typeof window !== "undefined" && (window.matchMedia?.(PHONE_MEDIA).matches ?? false);
+// Tabs without a phone poster are hidden below the sm breakpoint (max-sm:hidden on the tab button).
+function tabVisibility(tabs: ProductStageTab[], phone: boolean) {
+  return (index: number) => !phone || hasPhonePoster(tabs[index]);
+}
 
-  for (let step = 1; step <= tabs.length; step += 1) {
-    const candidate = (index + step) % tabs.length;
-    if (!phone || hasPhonePoster(tabs[candidate])) return candidate;
-  }
-
-  return (index + 1) % tabs.length;
+function nextTabIndex(tabs: ProductStageTab[], index: number, phone: boolean) {
+  return marketingTabTarget("ArrowRight", index, tabs.length, tabVisibility(tabs, phone)) ?? (index + 1) % tabs.length;
 }
 
 const STAGE_MAX_TILT_DEG = 12;
@@ -189,12 +189,14 @@ export function HomepageProductStage({
   const [hovered, setHovered] = useState(false);
   const [loadedTabs, setLoadedTabs] = useState<ReadonlySet<number>>(() => new Set([0, 1]));
   const listRef = useRef<HTMLDivElement>(null);
-  const { baseId, onTabKeyDown, panelId, tabId, tabRef, tabRefs } = useMarketingTabs(tabs.length, select);
+  const phone = useSyncExternalStore(phoneMedia.subscribe, phoneMedia.getSnapshot, phoneMedia.getServerSnapshot);
+  const tabVisible = tabVisibility(tabs, phone);
+  const { baseId, onTabKeyDown, panelId, tabId, tabRef, tabRefs } = useMarketingTabs(tabs.length, select, tabVisible);
   const [liveRequested, setLive] = useState(false);
   const liveViewport = useSyncExternalStore(
-    subscribeToLiveStageMedia,
-    getLiveStageMediaSnapshot,
-    getServerLiveStageMediaSnapshot,
+    liveStageMedia.subscribe,
+    liveStageMedia.getSnapshot,
+    liveStageMedia.getServerSnapshot,
   );
   const liveAllowed = embed && liveViewport;
   const live = liveRequested && liveAllowed;
@@ -268,12 +270,20 @@ export function HomepageProductStage({
     if (!autoAdvance) return;
 
     const timer = window.setTimeout(
-      () => setActiveIndex((index) => nextTabIndex(tabs, index)),
+      () => setActiveIndex((index) => nextTabIndex(tabs, index, phone)),
       PRODUCT_STAGE_INTERVAL_MS,
     );
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, autoAdvance, tabs.length]);
+  }, [activeIndex, autoAdvance, phone, tabs.length]);
+
+  useEffect(() => {
+    const visible = tabVisibility(tabs, phone);
+    if (visible(activeIndex)) return;
+
+    const shown = marketingTabTarget("ArrowRight", activeIndex, tabs.length, visible);
+    if (shown !== null) setActiveIndex(shown);
+  }, [activeIndex, phone, tabs]);
 
   useEffect(() => {
     const upcoming = (activeIndex + 1) % tabs.length;
