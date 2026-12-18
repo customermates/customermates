@@ -31,6 +31,7 @@ export async function loadBookingPanel(options: Pick<PlannerOptions, "personalAv
     setup: bookingSetup(model, meeting, brand.accentColor || brand.logoUrl ? brand : null),
     busyTimeIncomplete: links.busyTimeIncomplete,
     hostCandidates: links.hostCandidates,
+    calendarChoices: links.calendarChoices,
     upcoming: upcoming.items,
     readOnly,
   };

@@ -1,7 +1,12 @@
 "use client";
 
 import type { FormEvent } from "react";
-import type { PublicBookingPage, PublicBookingSubmitResult } from "@/ee/calendar/booking.schema";
+import type {
+  BookingIdentity,
+  BookingVideoShown,
+  PublicBookingPage,
+  PublicBookingSubmitResult,
+} from "@/ee/calendar/booking.schema";
 import type { FormValue } from "@/components/public-form/public-form-state";
 import type { WorkspaceBrand } from "@/features/workspace-brand/workspace-brand.schema";
 import type { BookingSlot } from "./booking-slot-pages";
@@ -11,19 +16,25 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, CalendarCheck, CalendarDays, Clock, Video } from "lucide-react";
 
 import { readPublicBookingSlotsAction, submitPublicBookingAction } from "./actions";
+import { BookingIdentityHeader, useVideoLabel } from "./booking-identity";
 import { BOOKING_SLOT_DAYS } from "./booking-slot-pages";
-import { type BookingSlotReader, BookingSlotPicker, useBookingSlots } from "./booking-slot-picker";
+import {
+  type BookingSlotReader,
+  BookingSlotPicker,
+  BookingSlotsSkeleton,
+  useBookingSlots,
+} from "./booking-slot-picker";
 
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
 import { PublicFormFieldInput } from "@/components/public-form/public-form-field-input";
 import { Alert } from "@/components/shared/alert";
-import { BrandLogo } from "@/components/shared/brand-logo";
-import { Avatar } from "@/components/ui/avatar";
+import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { cn } from "@/core/utils/cn";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { brandStyle } from "@/features/workspace-brand/brand-color";
 
@@ -44,38 +55,39 @@ export function PublicBookingFrame({
 }) {
   const t = useTranslations();
   const accent = brandStyle(brand?.accentColor);
-
-  return (
+  const body = (
     <div
-      className={
-        preview
-          ? "@container/booking w-full bg-background"
-          : "@container/booking flex min-h-full w-full flex-col items-center gap-4 bg-muted/40 px-4 py-6 md:py-12"
-      }
+      className="@container/booking flex w-full flex-col items-center gap-4"
       data-booking-preview={preview ? "" : undefined}
       data-brand-accent={accent ? brand?.accentColor : undefined}
       id={preview ? undefined : "public-booking"}
       style={accent}
     >
       <main
-        className={
+        className={cn(
+          "w-full shrink-0 overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm",
           aside
-            ? "grid w-full max-w-4xl overflow-hidden rounded-xl border bg-background shadow-sm @3xl/booking:grid-cols-[17rem_1fr]"
-            : "w-full max-w-xl overflow-hidden rounded-xl border bg-background shadow-sm"
-        }
+            ? "grid max-w-md @2xl/booking:max-w-3xl @4xl/booking:max-w-5xl @4xl/booking:grid-cols-[17rem_minmax(0,1fr)]"
+            : "max-w-xl",
+        )}
+        data-booking-card=""
       >
         {aside ? (
-          <aside className="flex flex-col gap-3 border-b p-5 @3xl/booking:border-b-0 @3xl/booking:border-r @3xl/booking:p-6">
+          <aside className="flex min-w-0 flex-col gap-3 border-b p-5 @2xl/booking:p-6 @4xl/booking:border-r @4xl/booking:border-b-0">
             {aside}
           </aside>
         ) : null}
 
-        <div className="flex min-w-0 flex-col gap-5 p-5 @3xl/booking:p-6">{children}</div>
+        <div className="flex min-w-0 flex-col gap-5 p-5 @2xl/booking:p-6">{children}</div>
       </main>
 
       {preview ? null : <MadeWithBadge id="public-booking-badge" label={t("PublicLink.upsell.badge")} spot="booking" />}
     </div>
   );
+
+  if (preview) return <div className="w-full bg-background p-3">{body}</div>;
+
+  return <CenteredCardPage>{body}</CenteredCardPage>;
 }
 
 export function useBookingWhen(timeZone: string | null) {
@@ -91,72 +103,62 @@ export function useBookingWhen(timeZone: string | null) {
 }
 
 export function BookingSummary({
-  hostName,
-  workspaceName,
-  team = false,
+  identity,
   title,
   durationMinutes,
-  withVideo = false,
+  showDuration = true,
+  video = null,
   when,
   description,
-  logoUrl = null,
 }: {
-  hostName: string;
-  workspaceName: string | null;
-  team?: boolean;
+  identity: BookingIdentity;
   title: string;
   durationMinutes: number;
-  withVideo?: boolean;
+  showDuration?: boolean;
+  video?: BookingVideoShown;
   when?: string | null;
   description?: string | null;
-  logoUrl?: string | null;
 }) {
   const t = useTranslations();
-  const who = team ? (workspaceName ?? hostName) : hostName;
+  const videoLabel = useVideoLabel()(video);
 
   return (
     <>
-      <div className={logoUrl ? "flex items-center gap-2" : "flex items-start gap-2"}>
-        {logoUrl ? (
-          <BrandLogo name={workspaceName ?? who} src={logoUrl} />
-        ) : (
-          <Avatar className="mt-0.5 shrink-0" name={who} size="sm" />
-        )}
+      <BookingIdentityHeader identity={identity} />
 
-        <p className="min-w-0 text-sm text-muted-foreground">
-          {!team && workspaceName ? `${hostName} · ${workspaceName}` : who}
-        </p>
-      </div>
-
-      <h1 className="text-xl font-semibold tracking-tight" id="public-booking-title">
+      <h1 className="text-xl font-semibold tracking-tight text-balance" id="public-booking-title">
         {title}
       </h1>
 
-      <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
-        <li className="flex items-center gap-2">
-          <Clock aria-hidden className="size-4 shrink-0" />
+      {showDuration || videoLabel || when ? (
+        <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+          {showDuration ? (
+            <li className="flex items-center gap-2" data-booking-duration="">
+              <Clock aria-hidden className="size-4 shrink-0" />
 
-          {t("PublicBooking.minutes", { minutes: durationMinutes })}
-        </li>
+              {t("PublicBooking.minutes", { minutes: durationMinutes })}
+            </li>
+          ) : null}
 
-        {withVideo ? (
-          <li className="flex items-center gap-2">
-            <Video aria-hidden className="size-4 shrink-0" />
+          {videoLabel ? (
+            <li className="flex items-center gap-2" data-booking-video={video ?? ""}>
+              <Video aria-hidden className="size-4 shrink-0" />
 
-            {t("PublicBooking.video")}
-          </li>
-        ) : null}
+              {videoLabel}
+            </li>
+          ) : null}
 
-        {when ? (
-          <li className="flex items-start gap-2 text-foreground" data-booking-when="">
-            <CalendarDays aria-hidden className="mt-0.5 size-4 shrink-0" />
+          {when ? (
+            <li className="flex items-start gap-2 font-medium text-foreground" data-booking-when="">
+              <CalendarDays aria-hidden className="mt-0.5 size-4 shrink-0" />
 
-            {when}
-          </li>
-        ) : null}
-      </ul>
+              {when}
+            </li>
+          ) : null}
+        </ul>
+      ) : null}
 
-      {description ? <p className="whitespace-pre-line text-sm">{description}</p> : null}
+      {description ? <p className="text-sm whitespace-pre-line">{description}</p> : null}
     </>
   );
 }
@@ -211,12 +213,15 @@ export function PublicBookingView({
   const t = useTranslations();
   const readOnly = preview !== undefined;
   const [visitorTimeZone, setTimeZone] = useState<string | null>(null);
-  const timeZone = preview ? preview.timeZone : visitorTimeZone;
+  const timeZone = visitorTimeZone ?? preview?.timeZone ?? null;
   const read = useCallback<BookingSlotReader>(
     (from) => readPublicBookingSlotsAction({ token, days: BOOKING_SLOT_DAYS, ...(from ? { from } : {}) }),
     [token],
   );
-  const { slots, loadFailed, loadingMore, reload, showMonth } = useBookingSlots(readOnly ? null : read, preview?.slots);
+  const { slots, loadFailed, loadingMore, complete, reload, showMonth } = useBookingSlots(
+    readOnly ? null : read,
+    preview?.slots,
+  );
   const [slot, setSlot] = useState<BookingSlot | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -228,7 +233,9 @@ export function PublicBookingView({
   const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
   const when = useBookingWhen(timeZone);
 
-  useEffect(() => setTimeZone(browserTimeZone()), []);
+  useEffect(() => {
+    if (!readOnly) setTimeZone(browserTimeZone());
+  }, [readOnly]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -267,20 +274,12 @@ export function PublicBookingView({
   if (confirmed) {
     return (
       <PublicBookingFrame brand={page.brand}>
-        <div className="flex flex-col gap-4" data-booking-confirmed="">
-          {page.brand?.logoUrl ? (
-            <div className="flex items-center gap-2">
-              <BrandLogo name={page.workspaceName ?? page.hostName} src={page.brand.logoUrl} />
+        <div className="flex flex-col gap-5" data-booking-confirmed="">
+          <BookingIdentityHeader identity={page.identity} />
 
-              {page.workspaceName ? (
-                <p className="min-w-0 text-sm text-muted-foreground">{page.workspaceName}</p>
-              ) : null}
-            </div>
-          ) : null}
+          <div className="flex flex-col gap-2">
+            <CalendarCheck aria-hidden className="size-8 text-success" />
 
-          <CalendarCheck aria-hidden className="size-8 text-success" />
-
-          <div className="flex flex-col gap-1">
             <h1 className="text-xl font-semibold tracking-tight">{t("PublicBooking.confirmedTitle")}</h1>
 
             <p className="text-sm text-muted-foreground">
@@ -288,17 +287,19 @@ export function PublicBookingView({
             </p>
           </div>
 
-          <dl className="flex flex-col gap-1 rounded-lg border p-4 text-sm">
+          <dl className="flex flex-col gap-1 rounded-lg border bg-muted/40 p-4 text-sm">
             <dt className="font-medium">{confirmed.title}</dt>
 
-            <dd className="text-muted-foreground">{when(confirmed.startsAt)}</dd>
+            <dd className="text-foreground">{when(confirmed.startsAt)}</dd>
+
+            {timeZone ? <dd className="text-xs text-muted-foreground">{timeZone.replace(/_/gu, " ")}</dd> : null}
 
             <dd className="text-muted-foreground">{t("PublicBooking.with", { host: confirmed.hostName })}</dd>
 
             {confirmed.conferenceUrl ? (
-              <dd>
+              <dd className="pt-1">
                 <a
-                  className="text-primary underline"
+                  className="text-primary underline underline-offset-4"
                   href={confirmed.conferenceUrl}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -311,7 +312,7 @@ export function PublicBookingView({
 
           {confirmed.manageUrl ? (
             <div>
-              <Button asChild size="sm" variant="secondary">
+              <Button asChild className="h-11 sm:h-9" variant="secondary">
                 <a data-booking-manage-link="" href={confirmed.manageUrl}>
                   {t("PublicBooking.manage")}
                 </a>
@@ -329,19 +330,28 @@ export function PublicBookingView({
         <BookingSummary
           description={page.description}
           durationMinutes={page.durationMinutes}
-          hostName={page.hostName}
-          logoUrl={page.brand?.logoUrl}
-          team={page.team}
+          identity={page.identity}
+          showDuration={page.showDuration}
           title={page.title}
+          video={page.video}
           when={slot ? when(slot.startsAt) : null}
-          withVideo={page.withVideo}
-          workspaceName={page.workspaceName}
         />
       }
       brand={page.brand}
       preview={readOnly}
     >
-      {loadFailed ? <Alert description={t("PublicBooking.loadFailed")} role="alert" variant="destructive" /> : null}
+      {loadFailed ? (
+        <Alert
+          action={
+            <Button size="sm" variant="secondary" onClick={() => runUserAction(reload)}>
+              {t("PublicBooking.retry")}
+            </Button>
+          }
+          description={t("PublicBooking.loadFailed")}
+          role="alert"
+          variant="destructive"
+        />
+      ) : null}
 
       {problem ? (
         <Alert
@@ -357,26 +367,26 @@ export function PublicBookingView({
         />
       ) : null}
 
-      {slots === null && !loadFailed ? (
-        <div className="flex justify-center py-8">
-          <Spinner aria-label={t("Loading.text")} className="size-5" />
-        </div>
-      ) : null}
+      {(slots === null || !timeZone) && !loadFailed ? <BookingSlotsSkeleton /> : null}
 
-      {slots && !slots.length && !loadFailed ? (
-        <p className="text-sm text-muted-foreground">{t("PublicBooking.noSlots")}</p>
+      {slots && !slots.length && !loadFailed && !loadingMore ? (
+        <p className="text-sm text-muted-foreground" data-booking-no-slots="">
+          {t("PublicBooking.noSlots")}
+        </p>
       ) : null}
 
       {slots?.length && timeZone ? (
         <div className={slot ? "hidden" : undefined}>
           <BookingSlotPicker
-            horizonDays={page.horizonDays}
+            complete={complete}
+            horizonEndsAt={page.horizonEndsAt}
             loadingMore={loadingMore}
             selected={slot}
             slots={slots}
             timeZone={timeZone}
             onMonth={showMonth}
             onSelect={setSlot}
+            onTimeZone={setTimeZone}
           />
         </div>
       ) : null}
@@ -394,6 +404,7 @@ export function PublicBookingView({
               required
               aria-invalid={invalid.includes("name")}
               autoComplete="name"
+              className="h-11 @2xl/booking:h-9"
               disabled={readOnly}
               id="booking-name"
               maxLength={200}
@@ -413,6 +424,7 @@ export function PublicBookingView({
               required
               aria-invalid={invalid.includes("email")}
               autoComplete="email"
+              className="h-11 @2xl/booking:h-9"
               disabled={readOnly}
               id="booking-email"
               maxLength={320}
@@ -447,11 +459,11 @@ export function PublicBookingView({
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-col-reverse gap-2 @md/booking:flex-row @md/booking:items-center @md/booking:justify-end">
             <Button
+              className="h-11 @2xl/booking:h-9"
               data-booking-back=""
               disabled={submitting}
-              type="button"
               variant="ghost"
               onClick={() => setSlot(null)}
             >
@@ -460,7 +472,7 @@ export function PublicBookingView({
               {t("Common.actions.back")}
             </Button>
 
-            <Button disabled={submitting || readOnly} type="submit">
+            <Button className="h-11 @2xl/booking:h-9" disabled={submitting || readOnly} type="submit">
               {submitting ? <Spinner aria-label={t("Loading.text")} className="size-4" /> : null}
 
               {t("PublicBooking.confirm")}

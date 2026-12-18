@@ -319,13 +319,41 @@ describe("BookingPanel", () => {
     expect(harness.refresh).not.toHaveBeenCalled();
   });
 
-  it("hands the setup, the refresh, the hosts and the read-only flag to the booking modal", async () => {
+  it("hands the setup, the refresh, the hosts, the read-only flag and the calendar choices to the booking modal", async () => {
     await renderPanel(ready());
-    expect(harness.modal.configure).toHaveBeenCalledWith(READY_SETUP, expect.any(Function), undefined, false);
+    expect(harness.modal.configure).toHaveBeenCalledWith(
+      READY_SETUP,
+      expect.any(Function),
+      undefined,
+      false,
+      undefined,
+    );
 
     const hostCandidates = [{ userId: "40000000-0000-4000-8000-000000000001", name: "Ana Host" }];
-    await renderPanel({ status: "ready", links: [MINE], setup: READY_SETUP, hostCandidates, readOnly: true });
-    expect(harness.modal.configure).toHaveBeenLastCalledWith(READY_SETUP, expect.any(Function), hostCandidates, true);
+    const calendarChoices = [
+      {
+        id: "10000000-0000-4000-8000-000000000002",
+        name: "Kalenderwochen",
+        accountLabel: null,
+        hostUserId: "40000000-0000-4000-8000-000000000001",
+        hostName: "Ana Host",
+      },
+    ];
+    await renderPanel({
+      status: "ready",
+      links: [MINE],
+      setup: READY_SETUP,
+      hostCandidates,
+      calendarChoices,
+      readOnly: true,
+    });
+    expect(harness.modal.configure).toHaveBeenLastCalledWith(
+      READY_SETUP,
+      expect.any(Function),
+      hostCandidates,
+      true,
+      calendarChoices,
+    );
   });
 
   it("lists upcoming bookings grouped by day with today and tomorrow named, and the host on team pages", async () => {

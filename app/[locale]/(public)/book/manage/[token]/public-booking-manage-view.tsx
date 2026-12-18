@@ -13,7 +13,12 @@ import {
   reschedulePublicBookingAction,
 } from "../../[token]/actions";
 import { BOOKING_SLOT_DAYS } from "../../[token]/booking-slot-pages";
-import { type BookingSlotReader, BookingSlotPicker, useBookingSlots } from "../../[token]/booking-slot-picker";
+import {
+  type BookingSlotReader,
+  BookingSlotPicker,
+  BookingSlotsSkeleton,
+  useBookingSlots,
+} from "../../[token]/booking-slot-picker";
 import { BookingSummary, PublicBookingFrame, useBookingWhen } from "../../[token]/public-booking-view";
 
 import { Alert } from "@/components/shared/alert";
@@ -26,10 +31,15 @@ import { browserTimeZone } from "@/core/utils/time-zone";
 import { IntlLink } from "@/i18n/navigation";
 
 type Mode = "overview" | "cancel" | "reschedule";
-type Outcome = { kind: "cancelled" } | { kind: "rescheduled"; startsAt: string };
+type Outcome = { kind: "cancelled" } | { kind: "rescheduled" };
 type Problem = "slotTaken" | "notAllowed" | "unavailable" | "rateLimited";
 
 const REASON_MAX_CHARS = 500;
+const TOUCH = "h-11 @2xl/booking:h-9";
+
+export function managedStartsAt(stored: string, moved: string | null): string {
+  return moved ?? stored;
+}
 
 export function PublicBookingManageView({
   booking,
@@ -46,25 +56,27 @@ export function PublicBookingManageView({
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [movedStartsAt, setMovedStartsAt] = useState<string | null>(null);
   const when = useBookingWhen(timeZone);
   const read = useCallback<BookingSlotReader>(
     (from) => readPublicBookingManageSlotsAction({ manageToken, days: BOOKING_SLOT_DAYS, ...(from ? { from } : {}) }),
     [manageToken],
   );
-  const { slots, loadFailed, loadingMore, reload, showMonth } = useBookingSlots(mode === "reschedule" ? read : null);
+  const { slots, loadFailed, loadingMore, complete, reload, showMonth } = useBookingSlots(
+    mode === "reschedule" ? read : null,
+  );
 
   useEffect(() => setTimeZone(browserTimeZone()), []);
 
-  const startsAt = outcome?.kind === "rescheduled" ? outcome.startsAt : booking.startsAt;
+  const startsAt = managedStartsAt(booking.startsAt, movedStartsAt);
   const state = outcome?.kind === "cancelled" ? "cancelled" : booking.state;
   const summary = (
     <BookingSummary
       durationMinutes={booking.durationMinutes}
-      hostName={booking.hostName}
-      logoUrl={booking.brand?.logoUrl}
+      identity={booking.identity}
+      showDuration={booking.showDuration}
       title={booking.title}
       when={timeZone ? when(mode === "reschedule" && slot ? slot.startsAt : startsAt) : null}
-      workspaceName={booking.workspaceName}
     />
   );
 
@@ -92,7 +104,8 @@ export function PublicBookingManageView({
     try {
       const result = await reschedulePublicBookingAction({ manageToken, startsAt: slot.startsAt, timeZone });
       if (result.status === "rescheduled") {
-        setOutcome({ kind: "rescheduled", startsAt: result.startsAt });
+        setMovedStartsAt(result.startsAt);
+        setOutcome({ kind: "rescheduled" });
         setSlot(null);
         setMode("overview");
       } else {
@@ -134,30 +147,29 @@ export function PublicBookingManageView({
 
         {problemAlert}
 
-        {slots === null && !loadFailed ? (
-          <div className="flex justify-center py-8">
-            <Spinner aria-label={t("Loading.text")} className="size-5" />
-          </div>
-        ) : null}
+        {(slots === null || !timeZone) && !loadFailed ? <BookingSlotsSkeleton /> : null}
 
-        {slots && !slots.length && !loadFailed ? (
+        {slots && !slots.length && !loadFailed && !loadingMore ? (
           <p className="text-sm text-muted-foreground">{t("PublicBooking.noOtherSlots")}</p>
         ) : null}
 
         {slots?.length && timeZone ? (
           <BookingSlotPicker
-            horizonDays={booking.horizonDays}
+            complete={complete}
+            horizonEndsAt={booking.horizonEndsAt}
             loadingMore={loadingMore}
             selected={slot}
             slots={slots}
             timeZone={timeZone}
             onMonth={showMonth}
             onSelect={setSlot}
+            onTimeZone={setTimeZone}
           />
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-end gap-2">
+        <div className="flex flex-col-reverse gap-2 @md/booking:flex-row @md/booking:items-center @md/booking:justify-end">
           <Button
+            className={TOUCH}
             disabled={busy}
             type="button"
             variant="ghost"
@@ -173,6 +185,7 @@ export function PublicBookingManageView({
           </Button>
 
           <Button
+            className={TOUCH}
             data-booking-reschedule-confirm=""
             disabled={busy || !slot}
             type="button"
@@ -245,12 +258,19 @@ export function PublicBookingManageView({
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              <Button disabled={busy} type="button" variant="ghost" onClick={() => setMode("overview")}>
+            <div className="flex flex-col-reverse gap-2 @md/booking:flex-row @md/booking:items-center @md/booking:justify-end">
+              <Button
+                className={TOUCH}
+                disabled={busy}
+                type="button"
+                variant="ghost"
+                onClick={() => setMode("overview")}
+              >
                 {t("PublicBooking.keep")}
               </Button>
 
               <Button
+                className={TOUCH}
                 data-booking-cancel-confirm=""
                 disabled={busy}
                 type="button"
@@ -266,21 +286,27 @@ export function PublicBookingManageView({
         ) : null}
 
         {mode === "overview" ? (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-2 @md/booking:flex-row @md/booking:flex-wrap @md/booking:items-center">
             {state === "upcoming" && booking.canReschedule ? (
-              <Button data-booking-reschedule="" type="button" onClick={() => setMode("reschedule")}>
+              <Button className={TOUCH} data-booking-reschedule="" type="button" onClick={() => setMode("reschedule")}>
                 {t("PublicBooking.reschedule")}
               </Button>
             ) : null}
 
             {state === "upcoming" && booking.canCancel ? (
-              <Button data-booking-cancel="" type="button" variant="secondary" onClick={() => setMode("cancel")}>
+              <Button
+                className={TOUCH}
+                data-booking-cancel=""
+                type="button"
+                variant="secondary"
+                onClick={() => setMode("cancel")}
+              >
                 {t("PublicBooking.cancel")}
               </Button>
             ) : null}
 
             {state !== "upcoming" && booking.bookAgainToken ? (
-              <Button asChild variant="secondary">
+              <Button asChild className={TOUCH} variant="secondary">
                 <IntlLink href={`/book/${booking.bookAgainToken}`}>{t("PublicBooking.bookAgain")}</IntlLink>
               </Button>
             ) : null}

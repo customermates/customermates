@@ -1,10 +1,17 @@
 import type { FormEvent } from "react";
 import type { RootStore } from "@/core/stores/root.store";
-import type { BookingAssignmentKind, BookingLinkDto, BookingQuestion } from "@/ee/calendar/booking.schema";
+import type {
+  BookingAssignmentKind,
+  BookingConflictCalendar,
+  BookingImageShownKind,
+  BookingLinkDto,
+  BookingNameShownKind,
+  BookingQuestion,
+} from "@/ee/calendar/booking.schema";
 import type { BookingSetup } from "@/ee/calendar/booking-setup";
 import type { WorkingHours, WorkingWeekday } from "@/ee/calendar/working-hours";
 
-import { action, makeObservable, observable, override } from "mobx";
+import { action, computed, makeObservable, observable, override } from "mobx";
 
 import { Resource } from "@/generated/prisma";
 
@@ -36,9 +43,25 @@ export type BookingLinkForm = {
   assignment: BookingAssignmentKind;
   hostUserIds: string[];
   inviteeChanges: boolean;
+  nameShown: BookingNameShownKind;
+  customName: string;
+  imageShown: BookingImageShownKind;
+  imagePreviewUrl: string;
+  imageUpload: string;
+  showDuration: boolean;
+  showVideo: boolean;
+  accentColor: string;
+  bookableFrom: string;
+  bookableUntil: string;
+  blockedDates: string[];
+  excludedCalendarIds: string[];
 };
 
+export const REMOVE_IMAGE = "remove";
+
 export type BookingHostOption = { userId: string; name: string };
+
+export type BookingCalendarChoice = Omit<BookingConflictCalendar, "checked">;
 
 const EMPTY_SETUP: BookingSetup = { calendars: [], lists: [], relationships: [], blockedReason: null };
 
@@ -65,6 +88,66 @@ function emptyForm(setup: BookingSetup): BookingLinkForm {
     assignment: "single",
     hostUserIds: [],
     inviteeChanges: true,
+    ...APPEARANCE_DEFAULTS,
+  };
+}
+
+const APPEARANCE_DEFAULTS = {
+  nameShown: "hostAndWorkspace",
+  customName: "",
+  imageShown: "workspaceLogo",
+  imagePreviewUrl: "",
+  imageUpload: "",
+  showDuration: true,
+  showVideo: true,
+  accentColor: "",
+  bookableFrom: "",
+  bookableUntil: "",
+  blockedDates: [],
+  excludedCalendarIds: [],
+} satisfies Partial<BookingLinkForm>;
+
+function pageOwnerId(link: BookingLinkDto): string | null {
+  const further = new Set(link.hosts.map((host) => host.userId));
+
+  return link.conflictCalendars.find((calendar) => !further.has(calendar.hostUserId))?.hostUserId ?? null;
+}
+
+function linkForm(link: BookingLinkDto): BookingLinkForm {
+  return {
+    id: link.id,
+    title: link.title,
+    description: link.description ?? "",
+    calendarId: link.calendarId ?? "",
+    durationMinutes: link.durationMinutes,
+    bufferMinutes: link.bufferMinutes,
+    minNoticeMinutes: link.minNoticeMinutes,
+    horizonDays: link.horizonDays,
+    timeZone: link.timeZone,
+    workingHours: structuredClone(link.workingHours),
+    withVideo: link.withVideo,
+    personTypeId: link.personTypeId ?? "",
+    personRelationshipId: link.personRelationshipId ?? "",
+    recordTypeId: link.recordTypeId ?? "",
+    startFieldId: link.startFieldId ?? "",
+    questions: structuredClone(link.questions),
+    successMessage: link.successMessage ?? "",
+    enabled: link.enabled,
+    assignment: link.assignment,
+    hostUserIds: link.hosts.map((host) => host.userId),
+    inviteeChanges: link.inviteeChanges,
+    nameShown: link.nameShown,
+    customName: link.customName ?? "",
+    imageShown: link.imageShown,
+    imagePreviewUrl: link.imageUrl ?? "",
+    imageUpload: "",
+    showDuration: link.showDuration,
+    showVideo: link.showVideo,
+    accentColor: link.accentColor ?? "",
+    bookableFrom: link.bookableFrom ?? "",
+    bookableUntil: link.bookableUntil ?? "",
+    blockedDates: [...link.blockedDates],
+    excludedCalendarIds: [...link.excludedCalendarIds],
   };
 }
 
@@ -73,27 +156,39 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
   onSaved: (() => void) | null = null;
   calendarMissing = false;
   hostOptions: BookingHostOption[] = [];
+  calendarChoices: BookingCalendarChoice[] = [];
   viewOnly = false;
 
   constructor(rootStore: RootStore) {
     super(rootStore, emptyForm(EMPTY_SETUP), Resource.inboxMessages);
 
-    makeObservable(this, {
+    makeObservable<BookingLinkModalStore, "storedCalendars" | "ownerId">(this, {
       setup: observable.ref,
       hostOptions: observable.ref,
+      calendarChoices: observable.ref,
+      storedCalendars: observable.ref,
+      ownerId: observable,
       calendarMissing: observable,
       viewOnly: observable,
       isReadOnly: override,
+      conflictCalendarGroups: computed,
       configure: action,
       start: action,
     });
   }
 
-  configure = (setup: BookingSetup, onSaved: () => void, hostOptions: BookingHostOption[] = [], viewOnly = false) => {
+  configure = (
+    setup: BookingSetup,
+    onSaved: () => void,
+    hostOptions: BookingHostOption[] = [],
+    viewOnly = false,
+    calendarChoices: BookingCalendarChoice[] = [],
+  ) => {
     this.setup = setup;
     this.onSaved = onSaved;
     this.hostOptions = hostOptions;
     this.viewOnly = viewOnly;
+    this.calendarChoices = calendarChoices;
   };
 
   override get isReadOnly(): boolean {
@@ -142,35 +237,57 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
   start = (link?: BookingLinkDto, invoker?: HTMLElement | null) => {
     this.calendarMissing = link ? link.calendarId === null : false;
     this.storedHosts = link ? link.hosts.map(({ userId, name }) => ({ userId, name })) : [];
-    this.onInitOrRefresh(
-      link
-        ? {
-            id: link.id,
-            title: link.title,
-            description: link.description ?? "",
-            calendarId: link.calendarId ?? "",
-            durationMinutes: link.durationMinutes,
-            bufferMinutes: link.bufferMinutes,
-            minNoticeMinutes: link.minNoticeMinutes,
-            horizonDays: link.horizonDays,
-            timeZone: link.timeZone,
-            workingHours: structuredClone(link.workingHours),
-            withVideo: link.withVideo,
-            personTypeId: link.personTypeId ?? "",
-            personRelationshipId: link.personRelationshipId ?? "",
-            recordTypeId: link.recordTypeId ?? "",
-            startFieldId: link.startFieldId ?? "",
-            questions: structuredClone(link.questions),
-            successMessage: link.successMessage ?? "",
-            enabled: link.enabled,
-            assignment: link.assignment,
-            hostUserIds: link.hosts.map((host) => host.userId),
-            inviteeChanges: link.inviteeChanges,
-          }
-        : emptyForm(this.setup),
-    );
+    this.storedCalendars = link ? link.conflictCalendars.map(({ checked: _checked, ...calendar }) => calendar) : [];
+    this.ownerId = (link ? pageOwnerId(link) : null) ?? this.rootStore.userStore.user?.id ?? null;
+    this.onInitOrRefresh(link ? linkForm(link) : emptyForm(this.setup));
     if (invoker) this.openFrom(invoker);
     else this.open();
+  };
+
+  private ownerId: string | null = null;
+
+  private storedCalendars: BookingCalendarChoice[] = [];
+
+  get conflictCalendarGroups(): Array<{ hostUserId: string; hostName: string; calendars: BookingCalendarChoice[] }> {
+    const owner = this.ownerId ?? this.rootStore.userStore.user?.id ?? "";
+    const hostIds = [owner, ...(this.form.assignment === "roundRobin" ? this.form.hostUserIds : [])];
+    const known = new Map<string, BookingCalendarChoice>();
+    for (const calendar of [...this.storedCalendars, ...this.calendarChoices]) known.set(calendar.id, calendar);
+    const groups = hostIds.map((hostUserId) => {
+      const calendars = [...known.values()].filter((calendar) => calendar.hostUserId === hostUserId);
+      return { hostUserId, hostName: calendars[0]?.hostName ?? "", calendars };
+    });
+
+    return groups.filter((group) => group.calendars.length > 0);
+  }
+
+  toggleConflictCalendar = (calendarId: string, checked: boolean) => {
+    const without = this.form.excludedCalendarIds.filter((id) => id !== calendarId);
+    this.onChange("excludedCalendarIds", checked ? without : [...without, calendarId]);
+  };
+
+  addBlockedDate = (date: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/u.test(date) || this.form.blockedDates.includes(date)) return;
+    this.onChange("blockedDates", [...this.form.blockedDates, date].sort());
+  };
+
+  removeBlockedDate = (date: string) => {
+    this.onChange(
+      "blockedDates",
+      this.form.blockedDates.filter((item) => item !== date),
+    );
+  };
+
+  setImage = (base64: string, previewUrl: string) => {
+    this.onChange("imageUpload", base64);
+    this.onChange("imagePreviewUrl", previewUrl);
+    this.onChange("imageShown", "uploaded");
+  };
+
+  removeImage = () => {
+    this.onChange("imageUpload", REMOVE_IMAGE);
+    this.onChange("imagePreviewUrl", "");
+    if (this.form.imageShown === "uploaded") this.onChange("imageShown", "workspaceLogo");
   };
 
   private chooseRelationship = () => {
@@ -250,6 +367,17 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
         assignment: form.assignment,
         inviteeChanges: form.inviteeChanges,
         ...(this.hostsChanged ? { hostUserIds: form.assignment === "roundRobin" ? form.hostUserIds : [] } : {}),
+        nameShown: form.nameShown,
+        customName: form.customName.trim() || null,
+        imageShown: form.imageShown,
+        ...(form.imageUpload ? { image: form.imageUpload === REMOVE_IMAGE ? null : form.imageUpload } : {}),
+        showDuration: form.showDuration,
+        showVideo: form.showVideo,
+        accentColor: form.accentColor.trim().toLowerCase() || null,
+        bookableFrom: form.bookableFrom || null,
+        bookableUntil: form.bookableUntil || null,
+        blockedDates: form.blockedDates,
+        excludedCalendarIds: form.excludedCalendarIds,
       });
       if (!result.ok) {
         this.setError(result.error);
