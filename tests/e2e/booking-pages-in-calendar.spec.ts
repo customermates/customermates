@@ -79,15 +79,21 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   expect(stored.rows).toEqual([{ title: "Intro call", enabled: true, userId: workspace.userId }]);
 
   // A saved switch refreshes the page's server data. A reload that starts while that request is open makes Firefox
-  // abort both, so the reload below waits until the refresh has arrived.
+  // abort both, so the reload below waits for the refresh that the switch started (not the one still running from
+  // saving the new page) and for its body. A refresh stream that a later refresh replaced never reports its end, so
+  // the wait for the body gives up after a few seconds; by then the reload is safe.
+  const clicked = Date.now();
   const refreshed = page.waitForResponse(
     (response) =>
-      response.request().headers()["rsc"] === "1" && new URL(response.url()).pathname === new URL(page.url()).pathname,
+      response.request().headers()["rsc"] === "1" &&
+      response.request().timing().startTime >= clicked &&
+      new URL(response.url()).pathname === new URL(page.url()).pathname,
   );
   await row.getByRole("switch").click();
   await expect(row.getByRole("switch")).not.toBeChecked();
   await expect(row).toContainText(booking.paused);
-  await (await refreshed).finished();
+  const refresh = await refreshed;
+  await Promise.race([refresh.finished(), new Promise((resolve) => setTimeout(resolve, 5_000))]);
   await expect
     .poll(
       async () =>
