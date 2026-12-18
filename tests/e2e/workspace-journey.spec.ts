@@ -152,6 +152,7 @@ async function createSecondWorkspace(page: Page, request: APIRequestContext, dat
       plan: "business",
       lemonSqueezyId: paid.id,
     });
+    await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
   }
   await finishOnboarding(page, SECOND);
   // A self-hosted workspace opens empty (no Mate build), so the journey gives it the starter lists it works with.
