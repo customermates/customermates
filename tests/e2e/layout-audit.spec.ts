@@ -218,6 +218,20 @@ test.describe("layout audit", () => {
         await create.click();
         const dialog = page.getByRole("dialog").filter({ hasNot: page.locator("[data-booking-panel]") });
         await expect(dialog.locator("#title")).toBeVisible();
+        await dialog.evaluate((element) =>
+          Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+        );
+        await expect
+          .poll(() =>
+            dialog.evaluate((element) => {
+              let opacity = 1;
+              for (let node: Element | null = element; node; node = node.parentElement)
+                opacity *= Number(getComputedStyle(node).opacity);
+              const transform = getComputedStyle(element).transform;
+              return opacity === 1 && (transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)");
+            }),
+          )
+          .toBe(true);
         const overflow = await sidewaysOverflow(page);
         if (overflow.scroll > 0 || overflow.wide.length)
           problems.push(
@@ -227,6 +241,13 @@ test.describe("layout audit", () => {
         const output = testInfo.outputPath(file);
         await page.screenshot({ path: output });
         await testInfo.attach(file, { path: output, contentType: "image/png" });
+
+        await dialog.locator("#booking-bookable-from").scrollIntoViewIfNeeded();
+        await expect(dialog.locator("#booking-blocked-date")).toBeVisible();
+        const availability = `booking-editor-availability-${viewport.width}x${viewport.height}-${colorScheme}.png`;
+        const availabilityOutput = testInfo.outputPath(availability);
+        await page.screenshot({ path: availabilityOutput });
+        await testInfo.attach(availability, { path: availabilityOutput, contentType: "image/png" });
       }
     }
 

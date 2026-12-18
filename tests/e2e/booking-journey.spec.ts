@@ -513,6 +513,17 @@ test("a round robin page books the free host with the fewest upcoming bookings",
   expect(errors).toEqual([]);
 });
 
+// Opens the app's date picker and walks its months to the given YYYY-MM-DD day.
+async function pickDate(page: Page, trigger: Locator, iso: string) {
+  await trigger.click();
+  const popover = page.locator('[data-slot="popover-content"]').filter({ has: page.locator("button[data-day]") });
+  const day = popover.locator(`button[data-day="${iso}"]`);
+  for (let step = 0; step < 60 && !(await day.isVisible()); step += 1)
+    await popover.locator("button.rdp-button_next").click();
+  await day.click();
+  await expect(popover).toHaveCount(0);
+}
+
 async function slotStarts(page: Page) {
   await expect(page.locator("[data-booking-slots] button").first()).toBeVisible();
   return page
@@ -721,8 +732,11 @@ test("a page's appearance and availability set in the editor show on the public 
   await dialog.locator("#customName").fill("Acme Studio");
   await dialog.locator("#booking-show-duration").click();
   await expect(dialog.locator("[data-booking-preview-pane] [data-booking-name]")).toHaveText("Acme Studio");
-  await dialog.locator("#booking-blocked-date").fill(nextDay);
-  await dialog.getByRole("button", { name: englishMessages.Booking.availability.blockedAdd, exact: true }).click();
+  await pickDate(page, dialog.locator("#booking-blocked-date"), nextDay);
+  const until = new Date(Date.parse(`${firstDay}T00:00:00.000Z`) + 40 * 86_400_000).toISOString().slice(0, 10);
+  await pickDate(page, dialog.locator("#booking-bookable-until"), until);
+  await expect(dialog.locator("#booking-bookable-until")).not.toContainText("/");
+  await expect(dialog.locator("#booking-bookable-until")).toContainText(until.slice(0, 4));
   await expect(dialog.locator(`[data-blocked-date="${nextDay}"]`)).toBeVisible();
   const weekNumbersBox = dialog.locator(`[data-conflict-calendar="${weekNumbers}"]`);
   await expect(weekNumbersBox).toBeChecked();
@@ -737,8 +751,9 @@ test("a page's appearance and availability set in the editor show on the public 
     showDuration: boolean;
     blockedDates: string[];
     excludedCalendarIds: string[];
+    bookableUntil: string;
   }>(
-    'SELECT "nameShown","customName","showDuration","blockedDates","excludedCalendarIds" FROM "BookingLink" WHERE id=$1',
+    'SELECT "nameShown","customName","showDuration","blockedDates","excludedCalendarIds","bookableUntil" FROM "BookingLink" WHERE id=$1',
     [link.id],
   );
   expect(stored.rows[0]).toEqual({
@@ -747,6 +762,7 @@ test("a page's appearance and availability set in the editor show on the public 
     showDuration: false,
     blockedDates: [nextDay],
     excludedCalendarIds: [weekNumbers],
+    bookableUntil: until,
   });
 
   await visitor.reload();

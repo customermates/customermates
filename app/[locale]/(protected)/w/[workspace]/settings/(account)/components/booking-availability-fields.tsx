@@ -1,18 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { Plus, X } from "lucide-react";
+import { X } from "lucide-react";
 
-import { FormInput } from "@/components/forms/form-input";
-import { Button } from "@/components/ui/button";
+import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
 import { Checkbox } from "@/components/ui/checkbox";
 import { IconButton } from "@/components/ui/icon-button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+
+function closePicker() {
+  return undefined;
+}
 
 function calendarDay(date: string): Date {
   const [year, month, day] = date.split("-").map(Number);
@@ -27,29 +27,29 @@ export const BookingAvailabilityFields = observer(function BookingAvailabilityFi
   const store = useRootStore().bookingLinkModalStore;
   const { form } = store;
   const locked = store.isReadOnly;
-  const [blocked, setBlocked] = useState("");
   const groups = store.conflictCalendarGroups;
   const datesInvalid = Boolean(form.bookableFrom && form.bookableUntil && form.bookableFrom > form.bookableUntil);
 
   return (
     <div className="flex flex-col gap-4" data-booking-availability="">
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormInput
+        <FormIsoDatePicker
+          dateOnly
+          displayFormat="descriptiveShort"
           id="bookableFrom"
           inputId="booking-bookable-from"
           label={t("Booking.availability.from")}
-          max={form.bookableUntil || undefined}
-          type="date"
+          onPicked={closePicker}
         />
 
-        <FormInput
-          aria-describedby={datesInvalid ? "booking-bookable-error" : undefined}
-          aria-invalid={datesInvalid}
+        <FormIsoDatePicker
+          dateOnly
+          displayFormat="descriptiveShort"
           id="bookableUntil"
           inputId="booking-bookable-until"
           label={t("Booking.availability.until")}
           min={form.bookableFrom || undefined}
-          type="date"
+          onPicked={closePicker}
         />
       </div>
 
@@ -62,38 +62,21 @@ export const BookingAvailabilityFields = observer(function BookingAvailabilityFi
       )}
 
       <div className="flex flex-col gap-2" data-booking-blocked-dates="">
-        <Label htmlFor="booking-blocked-date">{t("Booking.availability.blocked")}</Label>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Input
-            className="w-44"
-            disabled={locked}
-            id="booking-blocked-date"
-            type="date"
-            value={blocked}
-            onChange={(event) => setBlocked(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key !== "Enter") return;
-              event.preventDefault();
-              store.addBlockedDate(blocked);
-              setBlocked("");
-            }}
-          />
-
-          <Button
-            disabled={locked || !blocked}
-            size="sm"
-            variant="secondary"
-            onClick={() => {
-              store.addBlockedDate(blocked);
-              setBlocked("");
-            }}
-          >
-            <Plus aria-hidden className="size-4" />
-
-            {t("Booking.availability.blockedAdd")}
-          </Button>
-        </div>
+        <FormIsoDatePicker
+          dateOnly
+          clearable={false}
+          containerClassName="w-full sm:w-64"
+          displayFormat="descriptiveShort"
+          id="blockedDatePicker"
+          inputId="booking-blocked-date"
+          label={t("Booking.availability.blocked")}
+          placeholder={t("Booking.availability.blockedAdd")}
+          value=""
+          onPicked={closePicker}
+          onValueChange={(value) => {
+            if (value) store.addBlockedDate(value);
+          }}
+        />
 
         {form.blockedDates.length ? (
           <ul className="flex flex-wrap gap-1.5">
