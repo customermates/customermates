@@ -142,6 +142,7 @@ export const domTestFiles = [
   "app/**/settings/**/__tests__/notification-preferences-card.dom.test.tsx",
   "app/**/settings/**/__tests__/notification-notice-toast.dom.test.ts",
   "app/**/settings/**/__tests__/connections-page-view.dom.test.tsx",
+  "app/**/settings/**/__tests__/account-signature.dom.test.tsx",
   "components/agent-keys/__tests__/agents-page-view.dom.test.tsx",
   "components/mate/__tests__/mate-orb.dom.test.tsx",
   "components/wiki/__tests__/wiki-refresh-safety.test.ts",

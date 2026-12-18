@@ -4,7 +4,7 @@ import type { ConnectedAccountDto } from "@/ee/messaging/messaging.schema";
 import type { AccountSignatureStore } from "./account-signature.store";
 import type { EmailMarkdownEditorHandle } from "@/components/editor/email-markdown-editor";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
@@ -41,9 +41,9 @@ const FieldError = observer(({ id }: { id: string }) => {
 export const AccountSignature = observer(({ account, store }: Props) => {
   const t = useTranslations();
   const signatureEditorRef = useRef<EmailMarkdownEditorHandle>(null);
-  useState(() => {
+  useLayoutEffect(() => {
     if (store.accountId !== account.id) store.hydrate(account);
-  });
+  }, [account, store]);
   const { form, isDisabled } = store;
   const settings = form.settings;
   const previewMarkdown = `${t("ConnectedAccountsCard.emailPreviewSample")}\n\n[${t("ConnectedAccountsCard.emailPreviewLink")}](https://example.com)`;
