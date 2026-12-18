@@ -287,8 +287,7 @@ test("paying Business for an extra workspace activates only it in the real event
 
   await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
   await page.screenshot({ path: testInfo.outputPath("ws-billing-onboarding.png"), fullPage: true });
-  await finishOnboarding(page);
-  await expectCurrentWorkspace(page, steuernName);
+  await finishOnboarding(page, steuernName);
   await page.screenshot({ path: testInfo.outputPath("ws-billing-dashboard.png"), fullPage: true });
   await page.goto(appPath(steuernSlug, "/subscription-expired"));
   await expect(page).toHaveURL(appUrlPattern(steuernSlug, "/settings/billing$"));

@@ -153,8 +153,7 @@ async function createSecondWorkspace(page: Page, request: APIRequestContext, dat
       lemonSqueezyId: paid.id,
     });
   }
-  await finishOnboarding(page);
-  await expectCurrentWorkspace(page, SECOND);
+  await finishOnboarding(page, SECOND);
   // A self-hosted workspace opens empty (no Mate build), so the journey gives it the starter lists it works with.
   const lists = await database.query('SELECT 1 FROM "RecordTypeDefinition" WHERE "companyId"=$1 LIMIT 1', [companyId]);
   if (lists.rowCount === 0) {
