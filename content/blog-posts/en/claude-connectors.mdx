@@ -1,6 +1,6 @@
 ---
 title: "Claude Connectors: What They Are, Plans and Custom Setup"
-description: "Claude connectors explained: directory vs custom, which plans allow them, tool permissions and a source-checked table for email, calendar, files and CRM."
+description: "Claude connectors explained: the best ones for email, calendar, files and CRM in a source-checked table, directory vs custom, plans and permissions."
 
 relatedHrefs:
   - /blog/claude-crm
@@ -17,6 +17,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2026-11-12
+  updated: 2026-12-18
   tags:
     - Claude connectors
     - MCP
@@ -28,7 +29,7 @@ blogPost:
 
 Claude connectors are add-ons that let Claude read data in another app and act there, such as in your email, calendar, files or CRM, with the permissions you already have in that app. You choose one from Anthropic's connectors directory or, for any service that offers a remote [MCP server](/blog/what-is-an-mcp-server), add it yourself as a custom connector with a URL. Custom connectors work on every Claude plan, and Free allows one.
 
-This guide explains the two kinds, which plans can add which, what six connectors for client work let Claude do (checked on 12 November 2026 against Anthropic's help center and the vendors' own pages), the permissions to set, and how to add a custom connector step by step. The worked example is Customermates, the source-available CRM that publishes this guide, because it works as a custom connector; for other CRMs see the [Claude CRM guide](/blog/claude-crm).
+This guide explains the two kinds, which plans can add which, what six connectors for client work let Claude do (checked on 12 November 2026 against Anthropic's help center and the vendors' own pages), the permissions to set, and how to add a custom connector step by step. The worked example is Customermates, the open source CRM that publishes this guide, because it works as a custom connector; for other CRMs see the [Claude CRM guide](/blog/claude-crm).
 
 <ArticleSummary title="At a glance">
   <SummaryItem label="Short answer">A connector gives Claude tools in another app. Directory connectors are ready-made; a custom connector is any remote MCP server URL that you add yourself.</SummaryItem>
@@ -75,9 +76,9 @@ Every plan can use connectors. What changes is who adds them (Anthropic help cen
 
 On Team and Enterprise, enabling a connector for the organization makes it available but grants nobody access: every member signs in to the app themselves. Individual connectors add their own conditions. HubSpot's help article requires a paid Claude plan (Pro, Max, Team or Enterprise), and the Microsoft 365 connector takes personal accounts only on Free, Pro, Max and Ultra. Read the connector's own page before you plan a rollout.
 
-## Which Claude connectors are useful for client work? [#client-work-connectors]
+## Which are the best Claude connectors for client work? [#client-work-connectors]
 
-Client work lives in four places: the inbox, the calendar, shared files and the CRM. This table shows what Anthropic and each vendor document for a connector in each place, checked on 12 November 2026 against the pages linked in the last column. We read the pages and did not run every connector, so a row shows what is documented, not a measurement.
+The best Claude connectors for client work are the ones for the four places it lives: the inbox, the calendar, shared files and the CRM. No connector is best in general; pick the one for the app your clients' history is already in. This table shows what Anthropic and each vendor document for a connector in each place, checked on 12 November 2026 against the pages linked in the last column. We read the pages and did not run every connector, so a row shows what is documented, not a measurement.
 
 | Connector | What Claude can read | What Claude can change or send | Account and plan | Sources |
 | --- | --- | --- | --- | --- |
@@ -179,6 +180,10 @@ The [connector guide](/docs/connect-custom-connector#troubleshooting) has the fu
 <Faq>
 <FaqItem question="Is there a list of Claude connectors?">
 Anthropic's [connectors directory](https://claude.com/marketplace/connectors-plugins) is the list: it showed more than 1,100 connectors on 12 November 2026, filterable by category and by type (Web, Desktop extension, Interactive). The table above covers six for client work, and the [Claude CRM guide](/blog/claude-crm) covers CRMs.
+</FaqItem>
+
+<FaqItem question="What are the best Claude connectors?">
+That depends on where your work lives. For client work, start with your mail (Gmail or Microsoft 365), Google Calendar, Google Drive and the connector of your CRM; Gmail, Google Calendar, Google Drive, Microsoft 365 and HubSpot carry Anthropic's "Anthropic verified" label in the directory. The [table above](#client-work-connectors) shows what each one can read and change, and when a connector is the wrong choice is [covered below](#wrong-choice).
 </FaqItem>
 
 <FaqItem question="Is there a Claude connector for Outlook?">
