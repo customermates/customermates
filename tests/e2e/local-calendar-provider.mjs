@@ -118,7 +118,34 @@ function followSeries(accountId, calendarId, master, body, previous) {
   }
 }
 
+// The live busy check before a booking lists the events of a calendar between two instants.
+function listEvents(request, accountId, calendarId) {
+  const url = new URL(request.url);
+  const start = Date.parse(url.searchParams.get("start") ?? "");
+  const end = Date.parse(url.searchParams.get("end") ?? "");
+  const found = new Map();
+  for (const [key, event] of events) if (key.startsWith(`${accountId}:${calendarId}:`)) found.set(key, event);
+  const directory = providerDirectory();
+  if (directory) {
+    const prefix = `${accountId}__${calendarId}__`;
+    for (const name of readdirSync(calendarDirectory(directory))) {
+      if (!name.startsWith(prefix)) continue;
+      const key = name.slice(0, -".json".length).replaceAll("__", ":");
+      found.set(key, load(key));
+    }
+  }
+  const data = [...found.values()].filter(
+    (event) =>
+      event &&
+      !event.is_cancelled &&
+      (Number.isNaN(start) || instant(event.start) >= start) &&
+      (Number.isNaN(end) || instant(event.end) <= end),
+  );
+  return Response.json({ object: "CalendarEventList", data, next_cursor: null });
+}
+
 async function handle(request, accountId, calendarId, eventId, cancel) {
+  if (!eventId && request.method === "GET") return listEvents(request, accountId, calendarId);
   const key = `${accountId}:${calendarId}:${eventId}`;
   if (!eventId && request.method === "POST") {
     const body = await request.json();
