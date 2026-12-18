@@ -50,8 +50,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
 import { FormIsoDateRangePicker } from "@/components/forms/form-iso-date-range-picker";
-import { FilterInputIsoDate } from "@/components/data-view/filter-modal/inputs/filter-input-iso-date";
-import { FilterInputIsoDateRange } from "@/components/data-view/filter-modal/inputs/filter-input-iso-date-range";
+import { FilterInputIsoDate } from "@/components/data-view/filter-palette/inputs/filter-input-iso-date";
+import { FilterInputIsoDateRange } from "@/components/data-view/filter-palette/inputs/filter-input-iso-date-range";
 import { LinkPopover } from "@/components/editor/link-popover";
 
 const EVENTS = [

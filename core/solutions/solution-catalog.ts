@@ -14,16 +14,19 @@ export type SolutionDataLocale = AssetLocale;
 
 export type SolutionGroup = "team" | "workflow";
 
-export type SolutionId =
-  | "smb"
-  | "consultants"
-  | "agencies"
-  | "freelancers"
-  | "startups"
-  | "client-management"
-  | "sales-pipeline"
-  | "linkedin-crm"
-  | "whatsapp-crm";
+export const SOLUTION_IDS = [
+  "agencies",
+  "client-management",
+  "consultants",
+  "freelancers",
+  "linkedin-crm",
+  "sales-pipeline",
+  "smb",
+  "startups",
+  "whatsapp-crm",
+] as const;
+
+export type SolutionId = (typeof SOLUTION_IDS)[number];
 
 export type SolutionPublicLocale = MarketingLocale;
 

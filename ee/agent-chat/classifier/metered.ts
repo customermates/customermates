@@ -6,6 +6,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 import { env } from "@/env";
 
+import { AGENT_CONTEXT_BYTES_PER_TOKEN } from "../agent-model";
 import { computeCostMicrocents, type TokenCounts } from "../model-pricing";
 
 import { classifyAttempt } from "./index";
@@ -20,8 +21,6 @@ export type ClassifierCharge = {
   measured: boolean;
   answered: boolean;
 };
-
-const ESTIMATE_BYTES_PER_TOKEN = 3;
 
 const collector = new AsyncLocalStorage<ClassifierCharge[]>();
 
@@ -38,7 +37,7 @@ export function hostedDocsRerankModel(): ClassifierModel | null {
 }
 
 function estimatedTokens(text: string) {
-  return Math.ceil(Buffer.byteLength(text, "utf8") / ESTIMATE_BYTES_PER_TOKEN);
+  return Math.ceil(Buffer.byteLength(text, "utf8") / AGENT_CONTEXT_BYTES_PER_TOKEN);
 }
 
 export function estimateClassifierCostMicrocents(spec: ClassifierSpec, state: ClassifierState): number {

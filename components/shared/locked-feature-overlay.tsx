@@ -17,7 +17,7 @@ type Props = {
 export function LockedFeatureOverlay({ title, description, action, children, eyebrow, preview, highlights }: Props) {
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div aria-hidden className="pointer-events-none flex min-h-0 flex-1 flex-col select-none">
+      <div aria-hidden inert className="pointer-events-none flex min-h-0 flex-1 flex-col select-none">
         {children}
       </div>
 

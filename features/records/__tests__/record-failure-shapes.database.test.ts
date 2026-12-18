@@ -24,7 +24,7 @@ await import("@/core/di");
 await import("@/features/mcp-tools/tool-registry");
 const { createRestRouteWorkspace, postAs, restRoute } = await import("@/tests/helpers/rest-route-workspace");
 const { executeMcpTool } = await import("@/features/mcp-tools/mcp-tool");
-const { mutateRecordV2Tool, readRecordV2Tool } = await import("@/features/mcp-tools/record-model.mcp-tools");
+const { mutateRecordTool, readRecordTool } = await import("@/features/mcp-tools/record-model.mcp-tools");
 const { manageRolesTool } = await import("@/features/mcp-tools/role.mcp-tools");
 const { RecordCalculationService } = await import("../record-calculation.service");
 const { createCrmPreset } = await import("../crm-preset");
@@ -83,7 +83,7 @@ async function expectRest(
 async function expectMcp(
   w: Workspace,
   user: Workspace["admin"],
-  tool: typeof mutateRecordV2Tool | typeof readRecordV2Tool | typeof manageRolesTool,
+  tool: typeof mutateRecordTool | typeof readRecordTool | typeof manageRolesTool,
   input: unknown,
   expected: ReturnType<typeof failure>,
 ) {
@@ -115,7 +115,7 @@ describeDatabase("record write failure shapes across REST, MCP and UI", () => {
     });
     const denied = failure("authorization", "permissionDenied");
     await expectRest(w, w.member, mutateRoute, await create({ kind: "text", value: "Denied" }), denied);
-    await expectMcp(w, w.member, mutateRecordV2Tool, await create({ kind: "text", value: "Denied" }), denied);
+    await expectMcp(w, w.member, mutateRecordTool, await create({ kind: "text", value: "Denied" }), denied);
     expect(
       await w.as(w.member, async () =>
         recordActions.mutateRecordAction((await create({ kind: "text", value: "Denied" })) as never),
@@ -134,7 +134,7 @@ describeDatabase("record write failure shapes across REST, MCP and UI", () => {
     });
     const notFound = failure("not_found", "recordNotFound");
     await expectRest(w, w.admin, mutateRoute, await missing(), notFound);
-    await expectMcp(w, w.admin, mutateRecordV2Tool, await missing(), notFound);
+    await expectMcp(w, w.admin, mutateRecordTool, await missing(), notFound);
     expect(await w.as(w.admin, async () => recordActions.mutateRecordAction((await missing()) as never))).toMatchObject(
       { ok: false, failure: notFound },
     );
@@ -146,7 +146,7 @@ describeDatabase("record write failure shapes across REST, MCP and UI", () => {
       messages.Common.errors.recordValueRequired.replace("{field}", "Name"),
     );
     await expectRest(w, w.admin, mutateRoute, await create({ kind: "text", value: "   " }), invalid);
-    await expectMcp(w, w.admin, mutateRecordV2Tool, await create({ kind: "text", value: "   " }), invalid);
+    await expectMcp(w, w.admin, mutateRecordTool, await create({ kind: "text", value: "   " }), invalid);
     expect(
       await w.as(w.admin, async () =>
         recordActions.mutateRecordAction((await create({ kind: "text", value: "   " })) as never),
@@ -167,7 +167,7 @@ describeDatabase("record write failure shapes across REST, MCP and UI", () => {
     });
     const invalidUrl = failure("validation", "invalidUrl", ["mutation", "fields", 1, "value"]);
     await expectRest(w, w.admin, mutateRoute, await contact("not a url"), invalidUrl);
-    await expectMcp(w, w.admin, mutateRecordV2Tool, await contact("not a url"), invalidUrl);
+    await expectMcp(w, w.admin, mutateRecordTool, await contact("not a url"), invalidUrl);
     expect(
       await w.as(w.admin, async () => recordActions.mutateRecordAction((await contact("not a url")) as never)),
     ).toMatchObject({ ok: false, failure: invalidUrl });
@@ -179,7 +179,7 @@ describeDatabase("record write failure shapes across REST, MCP and UI", () => {
     await w.grant("deal", ["readOwn"]);
     const denied = failure("authorization", "permissionDenied");
     await expectRest(w, w.member, readRoute, deal, denied);
-    await expectMcp(w, w.member, readRecordV2Tool, deal, denied);
+    await expectMcp(w, w.member, readRecordTool, deal, denied);
     expect(await w.as(w.member, () => recordActions.getRecordEditorAction(deal))).toMatchObject({
       ok: false,
       code: "permissionDenied",
@@ -188,7 +188,7 @@ describeDatabase("record write failure shapes across REST, MCP and UI", () => {
     const missing = { typeId: deal.typeId, recordId: randomUUID() };
     const notFound = failure("not_found", "recordNotFound");
     await expectRest(w, w.member, readRoute, missing, notFound);
-    await expectMcp(w, w.member, readRecordV2Tool, missing, notFound);
+    await expectMcp(w, w.member, readRecordTool, missing, notFound);
     expect(await w.as(w.member, () => recordActions.getRecordEditorAction(missing))).toMatchObject({
       ok: false,
       code: "recordNotFound",

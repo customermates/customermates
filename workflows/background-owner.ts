@@ -4,6 +4,7 @@ import { runAsBackgroundTenant } from "@/core/decorators/background-tenant";
 import { AppErrorCode, appErrorDetailsInCauseChain } from "@/core/errors/app-errors";
 
 import { GONE } from "./owner-gone";
+
 function ownerGone(error: unknown): boolean {
   if (appErrorDetailsInCauseChain(error)?.code === AppErrorCode.inactiveUser) return true;
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025";

@@ -1,14 +1,14 @@
 import type { FindUserRepo } from "../user/find-user.repo";
 import type { AuthService } from "./auth.service";
 import type { Data, Validated } from "@/core/validation/validation.utils";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 
 import { z } from "zod";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { runAfterResponse } from "@/core/utils/after-response";
 import { Validate } from "@/core/decorators/validate.decorator";
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
 import { SignupLastPageSchema } from "@/features/acquisition/signup-last-page";
 import { EncodedSignupCampaignSchema } from "@/features/acquisition/signup-campaign";

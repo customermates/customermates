@@ -14,7 +14,7 @@ export type WebhookTransportResult = { success: boolean; statusCode: number | nu
 export const WEBHOOK_PREFLIGHT_FAILURE_STATUS = 422;
 const HTTP_TIMEOUT_MS = 5000;
 
-export class WebhookTransport {
+export class WebhookTransportService {
   async post(input: {
     deliveryId: string;
     url: string;

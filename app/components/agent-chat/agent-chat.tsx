@@ -27,7 +27,7 @@ import { AgentComposer, AgentConversationLog } from "./agent-conversation";
 import { AgentFileDropOverlay } from "./agent-composer-uploads";
 import { AgentProgressStatus, AgentStatusAnnouncer } from "./agent-status-announcer";
 import { ArchiveUndo, ConversationHistory } from "./conversation-history";
-import { SuggestedQuestions } from "./suggested-questions";
+import { AgentStarterActions } from "./suggested-questions";
 import { AgentRouteReloadBridge } from "./agent-route-reload";
 import { useAgentChatConfig } from "./use-agent-chat-config";
 import { AgentUpgradePanel } from "./agent-upgrade-panel";
@@ -298,7 +298,7 @@ const AgentChatPanel = observer(function AgentChatPanel({
             </div>
           </article>
 
-          {!blocked && <SuggestedQuestions />}
+          {!blocked && <AgentStarterActions />}
 
           <p className="text-xs text-muted-foreground">{t("AgentChat.greeting.support")}</p>
         </div>

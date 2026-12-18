@@ -2,7 +2,7 @@ import type { SubscriptionService } from "./subscription.service";
 import * as ErrorReporter from "@/core/observability/server";
 import type { FreePlanPauseService } from "./free-plan-pause.service";
 import type { DeleteAccountsForPlanInteractor } from "@/ee/messaging/connect/delete-accounts-for-plan.interactor";
-import type { z } from "zod";
+import type { Validated } from "@/core/validation/validation.utils";
 
 import { Resource, SubscriptionPlan } from "@/generated/prisma";
 
@@ -18,12 +18,12 @@ export class RefreshSubscriptionInteractor extends AuthenticatedInteractor<void,
     private repo: RefreshSubscriptionRepo,
     private subscriptionService: SubscriptionService,
     private deleteAccountsForPlan: DeleteAccountsForPlanInteractor,
-    private freePlan?: Pick<FreePlanPauseService, "syncUnscoped">,
+    private freePlan: Pick<FreePlanPauseService, "syncUnscoped">,
   ) {
     super();
   }
 
-  async invoke(): Promise<{ ok: true; data: null } | { ok: false; error: z.ZodError }> {
+  async invoke(): Validated<null> {
     const subscription = await this.repo.getSubscriptionOrThrow();
 
     if (subscription.plan === SubscriptionPlan.enterprise) return { ok: true as const, data: null };
@@ -38,7 +38,7 @@ export class RefreshSubscriptionInteractor extends AuthenticatedInteractor<void,
 
     if (synced.changedPlan)
       await this.deleteAccountsForPlan.invoke({ companyId: synced.companyId, plan: synced.changedPlan });
-    await this.freePlan?.syncUnscoped(synced.companyId).catch((error: unknown) => {
+    await this.freePlan.syncUnscoped(synced.companyId).catch((error: unknown) => {
       ErrorReporter.captureException(error, { tags: { kind: "free-plan-pause-sync", companyId: synced.companyId } });
     });
 

@@ -20,6 +20,8 @@ export class SearchCatalogIndexDispatcher extends UserAccessor implements Search
     const key = `${this.companyId}\u0000${fingerprint}`;
     const now = Date.now();
     if (now - (lastDispatch.get(key) ?? 0) < SEARCH_CATALOG_REDISPATCH_MS) return;
+    for (const [entry, dispatchedAt] of lastDispatch)
+      if (now - dispatchedAt >= SEARCH_CATALOG_REDISPATCH_MS) lastDispatch.delete(entry);
     lastDispatch.set(key, now);
     try {
       await this.backgroundTaskService.dispatch("index-search-catalog", { userId: this.userId });

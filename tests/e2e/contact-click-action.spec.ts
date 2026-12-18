@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
 import { addFromConfigure, openConfigure, saveDrawer } from "./configure";
-import { test, expect } from "./fixtures";
+import { test, expect, desktopOnly } from "./fixtures";
 import { postOk, readModel } from "./api";
 import { companyPath, pagePath } from "./app-paths";
 
@@ -10,7 +10,7 @@ test("copies contact details, opens links and edits them from empty cell space",
   context,
   companyId,
 }, testInfo) => {
-  test.skip(Boolean(test.info().project.use.isMobile), "Editing from empty cell space belongs to the desktop table cells; phone rows have no cells");
+  desktopOnly("Editing from empty cell space belongs to the desktop table cells; phone rows have no cells");
   test.setTimeout(300000);
   if (testInfo.project.name === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const typeId = presetId(companyId, "organization");

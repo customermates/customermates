@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk, readModel } from "./api";
 import { presetId } from "../../features/records/crm-preset";
 import { linkedRecordNames, linkedRecordOpeners, openRecordDetails } from "./record-rows";
@@ -412,9 +412,8 @@ test("fills a widened relationship column with chips before the remaining count"
   page,
   database,
   companyId,
-  isMobile,
 }, testInfo) => {
-  test.skip(isMobile, "Column widths apply to the desktop table");
+  desktopOnly("Column widths apply to the desktop table");
   const id = (key: string) => presetId(companyId, key);
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto(pagePath(page, `/records/${id("organization")}`));

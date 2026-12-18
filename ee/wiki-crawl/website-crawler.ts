@@ -17,16 +17,15 @@ import {
   WIKI_CRAWL_USER_AGENT,
 } from "./website-discovery";
 import { extractWikiSourceDocument } from "./website-source-extract";
+import type { WikiCrawlScope } from "./website-crawl-scope";
+import { isWikiCrawlTargetInScope } from "./website-crawl-scope";
+import { WikiCrawlRobots } from "./wiki-crawl-robots";
 
 const MAX_SITEMAP_FETCHES = 6;
 const MAX_PENDING_HOSTS = 3;
 const PAGE_TYPES = ["text/html", "application/xhtml+xml", "text/plain", "text/markdown"] as const;
 const XML_TYPES = ["application/xml", "text/xml", "application/rss+xml"] as const;
 const TEXT_TYPES = ["text/plain", "text/markdown"] as const;
-
-import type { WikiCrawlScope } from "./website-crawl-scope";
-import { isWikiCrawlTargetInScope } from "./website-crawl-scope";
-import { WikiCrawlRobots } from "./wiki-crawl-robots";
 
 type WikiCrawlDiscovery =
   | { status: "blocked" }

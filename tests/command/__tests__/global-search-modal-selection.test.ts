@@ -54,7 +54,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
   }),
 }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: harness.push }), usePathname: () => "/dashboard" }));
-import { GlobalSearchModal } from "@/app/components/global-search-modal";
+import { GlobalSearchModal } from "@/app/components/command-palette/global-search-modal";
 
 const ALEXEJ = recordSearchHit("contact", "10000000-0000-4000-8000-000000000001", "Alexej Sofr");
 const AMIR = recordSearchHit("contact", "10000000-0000-4000-8000-000000000002", "Amir Haddad");

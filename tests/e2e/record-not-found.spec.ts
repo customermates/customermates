@@ -44,7 +44,6 @@ test("shows the not-found page for an unknown or foreign list instead of the err
   page,
   companyId,
 }) => {
-  test.setTimeout(120000);
   const errors = allowNotFoundDocuments(page);
 
   for (const typeId of [randomUUID(), presetId(randomUUID(), "deal")]) {
@@ -65,7 +64,6 @@ test("falls back to the All view and drops an unknown or foreign view id from th
   page,
   companyId,
 }) => {
-  test.setTimeout(120000);
   const errors = allowNotFoundDocuments(page);
   const dealTypeId = presetId(companyId, "deal");
   const contactTypeId = presetId(companyId, "contact");

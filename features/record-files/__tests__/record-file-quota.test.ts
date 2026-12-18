@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER,
-  exceedsFileStorageQuota,
-  fileStorageLimitBytes,
-} from "../record-file-quota";
+import { exceedsFileStorageQuota, fileStorageLimitBytes } from "../record-file-quota";
 import { RecordFileQuotaService } from "../record-file-quota.service";
 import { resolveFileMaxUploadBytes } from "@/core/config/environment";
 import { fileSizeLabel } from "@/core/utils/format-bytes";
+import { ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER } from "@/core/commercial/plan-catalog";
 import { decodeRecordFileContent } from "../record-file-content";
 
 const GIB = 1024 ** 3;

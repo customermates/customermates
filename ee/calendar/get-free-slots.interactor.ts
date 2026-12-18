@@ -13,8 +13,8 @@ import type { BusyTimeReader } from "./busy-time.reader";
 import { computeFreeSlots } from "./free-slots";
 import { type FreeSlots, type FreeSlotsQuery, FreeSlotsQuerySchema, FreeSlotsSchema } from "./meeting.schema";
 import { DEFAULT_WORKING_HOURS } from "./working-hours";
+import { DAY_MS } from "@/core/utils/date";
 
-const DAY_MS = 86_400_000;
 const SLOT_STEP_MINUTES = 30;
 const SLOT_LIMIT = 300;
 

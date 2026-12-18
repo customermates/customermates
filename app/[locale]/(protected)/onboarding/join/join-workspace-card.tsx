@@ -35,7 +35,6 @@ export function JoinWorkspaceCard({ email }: Props) {
   return (
     <AppCard className="max-w-lg">
       <CardHeroHeader
-        alt=""
         subtitle={<span className="[overflow-wrap:anywhere]">{t("JoinWorkspace.subtitle", { email })}</span>}
         title={t("JoinWorkspace.title")}
       />

@@ -32,7 +32,7 @@ export const RecordDetailOverview = observer(function RecordDetailOverview({
     (items: EntityDetailPreviewItem[]) => setPreviewFieldValue("system:assignedTo", items),
     [setPreviewFieldValue],
   );
-  const type = store.presentation.model.types.find((type) => type.id === store.presentation.typeId);
+  const type = store.type;
   const fields = recordColumns(store.presentation.typeId, store.presentation.model).flatMap((column) => {
     let content: ReactNode;
     if (column.kind === "field") {

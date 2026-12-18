@@ -66,8 +66,6 @@ const REPOSITORY_MODEL: Record<string, string> = {
   "features/incoming-webhook/prisma-incoming-webhook.repository.ts": "IncomingWebhook",
 };
 
-const COMPUTED_SORT_REPOSITORIES: string[] = [];
-
 const MCP_SORT_CLAIMS: Array<{ file: string; claim: string; fields: string[]; repository: string }> = [
   {
     file: "features/mcp-tools/workspace.mcp-tools.ts",
@@ -297,7 +295,7 @@ describe("every sort option a surface offers is one its repository applies", () 
 
   it("keeps the generic activity timeline in stable newest-first order", () => {
     expect(read("features/mcp-tools/messaging.mcp-tools.ts")).toContain("Results are newest first");
-    expect(read("ee/messaging/activities/record-activity-query.ts")).toContain(
+    expect(read("features/activities/record-activity-query.ts")).toContain(
       "ORDER BY at DESC, kind DESC, id DESC",
     );
   });
@@ -372,7 +370,7 @@ describe("every built-in sort orders the way custom columns and group headers do
       .map((path) => relative(REPO_ROOT, path))
       .filter((path) => !path.includes("__tests__") && read(path).includes("getSortableFields() {"));
 
-    expect(declaring.sort()).toEqual([...Object.keys(REPOSITORY_MODEL), ...COMPUTED_SORT_REPOSITORIES].sort());
+    expect(declaring.sort()).toEqual(Object.keys(REPOSITORY_MODEL).sort());
   });
 
   it.each(Object.entries(REPOSITORY_MODEL))(

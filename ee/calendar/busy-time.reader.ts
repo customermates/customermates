@@ -2,14 +2,13 @@ import type { CalendarWindow } from "@/core/data-view/calendar-view-config.schem
 import type { PersonalCalendarEvent } from "@/features/planner/planner.repo";
 
 import { isIanaTimeZone } from "@/core/utils/time-zone";
+import { DAY_MS } from "@/core/utils/date";
 import { addCalendarDays } from "@/features/record-calendar/calendar-date";
 import { zonedDate, zonedDayStart } from "@/features/record-calendar/zoned-time";
 
 import type { BusyInterval } from "./free-slots";
 
 export const FREE_TRANSPARENCY = "transparent";
-
-const DAY_MS = 86_400_000;
 
 export type BusyCalendarEvent = Pick<
   PersonalCalendarEvent,

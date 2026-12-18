@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { GetWebhookDeliveriesRepo } from "@/features/webhook/get-webhook-deliveries.repo";
-import type { GetWebhookDeliveryByIdRepo } from "./get-webhook-delivery-by-id.repo";
-import type { FindWebhookDeliveriesByIdsRepo } from "./find-webhook-deliveries-by-ids.repo";
+import type { ResendWebhookDeliveryRepo } from "./resend-webhook-delivery.repo";
+import type { FindWebhookDeliveriesByIdsRepo } from "@/core/validation/validators/find-webhook-deliveries-by-ids.repo";
 import type { RecordReaderAccess, RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import type { WebhookDeliveryAdmissionRepo } from "./webhook-delivery-admission.repo";
 import type { WebhookDeliveryDetachRepo } from "./webhook-delivery-detach.repo";
@@ -27,7 +27,7 @@ export class PrismaWebhookDeliveryRepo
   extends QueryRepository<Prisma.WebhookDeliveryWhereInput>
   implements
     GetWebhookDeliveriesRepo,
-    GetWebhookDeliveryByIdRepo,
+    ResendWebhookDeliveryRepo,
     FindWebhookDeliveriesByIdsRepo,
     WebhookDeliveryAdmissionRepo,
     WebhookDeliveryDetachRepo,
@@ -129,7 +129,7 @@ export class PrismaWebhookDeliveryRepo
     return this.prisma.webhookDelivery.count({ where });
   }
 
-  async createRetryById(id: string, webhookId?: string): ReturnType<GetWebhookDeliveryByIdRepo["createRetryById"]> {
+  async createRetryById(id: string, webhookId?: string): ReturnType<ResendWebhookDeliveryRepo["createRetryById"]> {
     const { companyId } = this.user;
     const original = await this.prisma.webhookDelivery.findFirst({
       where: { id, companyId, ...(webhookId ? { webhookId } : {}) },

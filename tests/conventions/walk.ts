@@ -9,6 +9,8 @@ const GENERATED_DIRECTORIES = [join("app", ".well-known", "workflow")];
 
 export const REPO_SCAN_TIMEOUT_MS = 60_000;
 
+export const UI_DIRECTORIES = ["app", "components", "features", "ee"];
+
 const listedFiles = new Map<string, string[]>();
 const fileTexts = new Map<string, string>();
 const parsedSources = new Map<string, ts.SourceFile>();

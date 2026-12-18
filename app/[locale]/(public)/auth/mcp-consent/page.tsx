@@ -9,9 +9,9 @@ import { accountStateRedirect } from "@/features/auth/account-state";
 import { MCP_CONSENT_MEMBER_STATES } from "@/features/auth/mcp-access";
 import { buildLocalePath } from "@/i18n/locale-registry";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
-import { NOINDEX_METADATA } from "@/core/seo/noindex-metadata";
+import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 
-export const metadata = NOINDEX_METADATA;
+export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

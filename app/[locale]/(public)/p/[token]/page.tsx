@@ -9,12 +9,11 @@ import { PublicListView } from "./public-list-view";
 
 import { getReadPublicLinkInteractor } from "@/core/di";
 import { visitorKey } from "@/core/network/visitor-key";
+import { TOKEN_PAGE_METADATA } from "@/core/seo/noindex-metadata";
 
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ token: string }> };
-
-const ROBOTS = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
 
 async function read(token: string) {
   return getReadPublicLinkInteractor().invoke({ token, visitor: await visitorKey() });
@@ -22,7 +21,7 @@ async function read(token: string) {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
-  return { title: t("PublicLink.pageTitle"), robots: ROBOTS, referrer: "no-referrer" };
+  return { title: t("PublicLink.pageTitle"), ...TOKEN_PAGE_METADATA };
 }
 
 export default async function PublicLinkPage({ params }: Props) {

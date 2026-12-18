@@ -4,7 +4,7 @@ import type { AgentJobRequest } from "./agent-job-request-context";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 
-export type AgentJobCredentialAdmission = AgentJobCredentialMarker & { keyId: string; companyId: string | null };
+type AgentJobCredentialAdmission = AgentJobCredentialMarker & { keyId: string; companyId: string | null };
 
 @SystemInteractor
 export class AdmitAgentJobCredentialInteractor {

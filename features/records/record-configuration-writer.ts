@@ -7,25 +7,8 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import type { RecordCalculationService } from "./record-calculation.service";
 import { SYNCHRONOUS_RECORD_LIMIT } from "./record-calculation.service";
 import { configurationInputFields, configurationInputValue } from "./record-configuration-values";
-import { purgeRecordTrashItems } from "./record-trash.service";
-import { RECORD_SYSTEM_ACTOR } from "./record-system-actor";
-
-export async function purgeTrashOfDeletedLists(
-  records: RecordRepo,
-  prepared: PreparedConfiguration,
-  userId: string | null,
-) {
-  if (!prepared.deletion?.typeIds.length) return;
-  const items = await records.getRecordTrashItemsCompanyWide({ typeIds: prepared.deletion.typeIds });
-  await purgeRecordTrashItems(
-    records,
-    items.map((item) => item.id),
-    prepared.model,
-    userId,
-    prepared.change.causeId,
-    { kind: "configuration" },
-  );
-}
+import { purgeTrashOfDeletedLists } from "./record-trash-purge";
+import { TRASH_SYSTEM_ACTOR } from "./record-system-actor";
 
 export class RecordConfigurationWriter {
   constructor(
@@ -90,7 +73,7 @@ export class RecordConfigurationWriter {
         throw unwindFailure(CustomErrorCode.recordConfigurationInvalid);
     }
 
-    await this.records.saveModel(prepared.model, userId ?? RECORD_SYSTEM_ACTOR, prepared.change);
+    await this.records.saveModel(prepared.model, userId ?? TRASH_SYSTEM_ACTOR, prepared.change);
     if (prepared.deletion) {
       await purgeTrashOfDeletedLists(this.records, prepared, userId);
       await this.records.deleteDefinitions(prepared.deletion);

@@ -16,9 +16,9 @@ Customermates is a Next.js application with one domain layer shared by the UI, R
 | Path | Responsibility |
 | --- | --- |
 | `core/` | Framework primitives: dependency injection (`core/di.ts`), decorators, validation, errors, API helpers, storage drivers, retrieval, commercial plan catalog, base classes |
-| `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, workspaces in `features/workspace/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
-| `ee/` | Separately licensed enterprise code: subscription, messaging, calendar, hosted assistant (`agent-chat`), AI workspace setup (`workspace-setup`), routines, Knowledge Base crawl and retrieval, operator console, lifecycle, scripts |
-| `app/` | Next.js pages, server actions, REST, MCP, webhooks, cron, messaging adapters |
+| `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, record history and the server side of the activity timeline in `features/activities/`, its UI still in `features/messaging/activities/`, workspaces in `features/workspace/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
+| `ee/` | Code under the Customermates Enterprise License, a licence boundary (see below): subscription, messaging, calendar, hosted assistant (`agent-chat`), AI workspace setup (`workspace-setup`), routines, Knowledge Base crawl and retrieval, operator console, lifecycle, scripts |
+| `app/` | Next.js pages, server actions, REST, MCP, webhooks, cron, messaging adapters, the client root store (`app/stores/`) |
 | `components/` | Shared UI, forms, data views, editor, design-system composition |
 | `workflows/` | Durable workflow orchestrators and steps |
 | `prisma/` | PostgreSQL schema, migrations, synthetic seed (including one demo workspace per solution in `prisma/seeds/solutions/`) |
@@ -26,6 +26,30 @@ Customermates is a Next.js application with one domain layer shared by the UI, R
 | `tests/e2e/` | Playwright browser journeys against a local production build |
 | `content/` | Public and product docs as MDX, mirrored across content locales; a missing locale is a 404, never fallback prose |
 | `i18n/` | Locale registry and one complete JSON message bundle per routing locale |
+
+## Dependency direction
+
+Imports point downward: `app` → `components` → `features` and `ee` → `core`.
+
+- `app` composes everything: routes, server actions, adapters and the client root store. It may import from every layer.
+- `components` is reusable UI. It may import `features`, `ee` and `core`, never `app`.
+- `features` (open core) and `ee` (enterprise) hold the domain. They may import `core` and each other, never `app` or `components`. Their mutual edges and the `ee` licence boundary are a separate rule. `workflows` sits with them under the same rule.
+- `core` holds framework primitives and imports none of the four layers above it. What `core` needs from above is passed in: the client stores reach the composed root store through the `RootStore` interface (`core/stores/root.store.ts`, extended by `app/stores/root.store.ts`), `BaseDataViewStore` calls its view actions through `rootStore.dataViewActions`, and the record activity store and hook in `features/messaging/activities` call theirs through `rootStore.recordActivityActions`. The one named exception is the server composition root: `core/di.ts`, which wires the implementations, and `core/openapi/openapi-spec.ts`, which assembles the REST document, may import `features` and `ee`. Every layer reads the container, so moving it above `core` would turn each of those reads into an upward import; `app` and `components` stay forbidden for both files.
+
+Tests (`__tests__/`, `*.test.ts(x)`), `tests/`, `scripts/`, `prisma/` and root configuration files are outside the rule. `constants/`, `hooks/`, `i18n/` and `packages/` have no layer yet and are not checked; `constants/chart-colors.ts` already imports `features`, so placing them is a later step. Aliased (`@/…`) and relative imports, `export … from`, dynamic `import()` and `import("…")` type references all count.
+
+ESLint enforces the rule with `import/no-restricted-paths`, one override per layer in `.eslintrc.json`. The files that still import upward are listed in the overrides after them; each listing names the edges it still enforces for those files. `tests/conventions/dependency-direction.test.ts` computes the upward imports itself and fails when a file breaks the rule without being listed, when a listed edge no longer exists, and when the list gains an entry that the merge base with `origin/main` does not have. Until the list is on `main`, the merge base has no list to compare with and that last check passes without comparing. The list only shrinks: fix an upward import by moving the code to the layer it belongs to or by passing it in from above, then remove the entry.
+
+## The `ee/` licence boundary
+
+`ee/` is a licence boundary, not a deployment boundary. Files in `ee/` are under the Customermates Enterprise License, everything else under the Sustainable Use License ([LICENSING.md](../../LICENSING.md) decides). Whether code runs in the cloud or on a self-hosted instance says nothing about where it lives: self-hosted builds contain and construct `ee/` too, and open-core code may serve cloud-only behaviour.
+
+- The goal is open-core code that runs without `ee/`. `features` → `ee` run-time imports are the edges to reduce; type-only imports carry no run-time dependency and may stay. Today the record engine reaches `ee/` only through the composition root, which the interactor decorators load, and through the timeline's response schema below.
+- `ee` may import `features` and `core` freely. When open-core code needs enterprise behaviour, `features` declares a port and `ee` implements it; `core/di.ts` (the composition root) wires the implementation. Example: the activity timeline (`features/activities/`) reads messages, account activity and calendar events through `MessagingActivitySource` and `MessagingActivityIndex` (`features/activities/messaging-activity-source.ts`), implemented in `ee/messaging/activities/`.
+- Code that classifies the record engine's own data belongs to the record engine, even when messaging uses it too: contact-detail providers (`features/records/record-identity-provider.ts`) and identity lookup values (`features/records/identity-lookup.ts`).
+- `tests/conventions/ee-licence-boundary.test.ts` pins the record engine and record history: no file in `features/records/` or `features/activities/` imports `ee/` at run time, and nothing those files import at run time reaches `ee/`. The walk stops at `core/di.ts` and at one named edge: the timeline's entry schema (`features/activities/activities.schema.ts`) includes the message and calendar entry schemas from `ee/messaging/activities/messaging-activity.schema.ts`, so the timeline's response shape still needs `ee/`. Record history lives in `features/activities/`, not in `ee/`.
+
+The cloud/self-hosted switch is `APP_MODE` (`self-hosted`, `cloud` or `demo`, read in `core/config/environment.ts`). Features check it at run time: the entitlement service refuses enterprise features on a self-hosted instance (`ee/subscription/entitlement.service.ts`), `getEffectiveEntitlements` (`ee/subscription/entitlements.ts`) sets the self-hosted plan limits, and the MCP registry drops cloud-only tools (`mcpToolGroupsForAppMode`, [Backend engineering](./backend.md)).
 
 ## Request path
 
@@ -48,7 +72,7 @@ One login (`AuthUser`) can belong to several isolated workspaces (`Company`). Ea
 
 - Every workspace has a unique `slug`. Browser URLs are `/w/<slug>/...` (locale prefix first, for example `/en/w/<slug>/records/<typeId>`). REST for a session is `/api/w/<slug>/v1/...`, which the proxy rewrites to `/api/v1/...`. The slug helpers are in `core/navigation/workspace-paths.ts`; reserved slugs and the 40-character limit are in `features/workspace/workspace-slug.ts`.
 - The proxy strips any incoming `x-cm-workspace` header and sets it from the URL, so the header is trusted. `ActiveWorkspaceService` (`features/workspace/active-workspace.service.ts`) resolves the membership for the slug. A slug the login does not belong to raises `WorkspaceChangedError`, which stale tabs show as a reload prompt.
-- API keys and OAuth (MCP) connections belong to exactly one workspace. The per-workspace MCP endpoint is `/api/v1/mcp/w/<workspaceId>`; `/api/v1/mcp` asks the user to choose a workspace on the consent screen.
+- An API key belongs to exactly one workspace. An OAuth (MCP) connection made through the per-workspace endpoint `/api/v1/mcp/w/<workspaceId>` is bound to that workspace; one made through `/api/v1/mcp` covers the whole account, and its tools name the workspace per call (`workspace` argument, optional when the login has exactly one usable workspace). Details: MCP connector consent in [Backend engineering](./backend.md).
 - A cloud login can create up to 20 workspaces (`CLOUD_WORKSPACE_CREATION_LIMIT`); only the first gets the trial. Billing, plan, credits, files and Knowledge Base are per workspace.
 
 ## Record model
@@ -60,7 +84,7 @@ All CRM data runs on one configurable record engine in `features/records/`. No l
 - Record writes go through `MutateRecordInteractor` (`RecordWriteService`, `RecordCalculationService`). Reads compile through `record-query.ts` under `RecordAccessPolicy`. Recalculation runs in batches (`record-calculation-batch.ts`).
 - Deleted records, lists, fields, relationships, views, widgets, routines and Knowledge Base pages go to Trash (`features/trash/`) for 30 days. Restores, and the recalculation after deletes and restores, run in bounded background steps: a restore answers `completed` or `pending` with an operation id, plus `blocked` items that stay in Trash.
 - Phone numbers and email addresses are not field types. They are identities of the list's one `channels` field (Contact details), which also matches messages to records.
-- File fields (`features/record-files/`, metadata in `RecordFile`): content goes through a storage driver chosen by `FILE_STORAGE_DRIVER` (`database` by default, `s3`, `vercel-blob`; Production, Preview and Development on Vercel use `vercel-blob`). `features/record-file-index/` extracts text into `RecordFileContent` and `RecordFileChunk` (full text, plus embeddings with credits) through the `index-record-files` workflow; `purge-record-files` and `purge-company-files` delete content. User behaviour and limits: [Record attachments](https://customermates.com/en/docs/app-records#how-do-i-attach-files-to-a-record).
+- File fields (`features/record-files/`, metadata in `RecordFile`): content goes through a storage driver chosen by `FILE_STORAGE_DRIVER` (`database` by default, `s3`, `vercel-blob`; Production, Preview and Development on Vercel use `vercel-blob`). With the `database` driver the content itself is stored in `RecordFileContent` parts. `features/record-file-index/` extracts text into `RecordFile.extractedText` and `RecordFileChunk` (full text, plus embeddings with credits) through the `index-record-files` workflow; `purge-record-files` and `purge-company-files` delete content. User behaviour and limits: [Record attachments](https://customermates.com/en/docs/app-records#how-do-i-attach-files-to-a-record).
 - File transfers keep admission limits separate from request buffering (`next.config.ts`, `proxy.ts`, `core/storage/`). The ordinary Next proxy buffer is 26 MiB (`proxyClientMaxBodySize`); server actions are limited to 25 MB. PUTs authenticated with a file grant, API key or Bearer credential to `/api/v1/files/<id>/content` (also under `/api/w/<slug>/v1/`) bypass body cloning; session-only requests keep trusted workspace forwarding. Large object-store writes use the returned direct upload target, and the compatibility content route rejects object-store reservations above 25 MiB before reading the body. `FILE_MAX_UPLOAD_BYTES` caps one upload (default 1 GiB).
 - Address fields (`features/addresses/`) are checked against vendored country formats and GeoNames postal codes, loaded per country into global tables by the `load-postal-codes` workflow (`POSTAL_CODE_DATA_URL` sets a mirror or `off`). Optional address search needs a self-hosted Photon service (`ADDRESS_LOOKUP_URL`).
 - The combined calendar (`features/planner/`) reads record dates and connected calendar events, writes only record dates, and serves .ics exports and token-protected subscription feeds (`/api/calendar/subscriptions/<token>`).
@@ -69,7 +93,7 @@ All CRM data runs on one configurable record engine in `features/records/`. No l
 ## Runtime boundaries
 
 - The cloud app runs on Vercel; builds, environments, previews and databases are described in [Hosting, database and error monitoring](./hosting-and-deployment.md).
-- Self-hosting uses a two-service Compose definition (`docker-compose.yml`: PostgreSQL 16 and the application image). Workflows run inside the application process (`WORKFLOW_TARGET_WORLD=@workflow/world-postgres`). Plan limits live in `core/commercial/plan-catalog.ts`.
+- Self-hosting uses a two-service Compose definition (`docker-compose.yml`: PostgreSQL 16 and the application image). Workflows run inside the application process (`WORKFLOW_TARGET_WORLD=@workflow/world-postgres`). Plan limits live in `core/commercial/plan-catalog.ts`; a self-hosted instance gets the Starter entitlements with unlimited active automation rules, no hosted AI credits and no file storage cap (`getEffectiveEntitlements` in `ee/subscription/entitlements.ts`).
 - The hosted assistant, routines and AI workspace setup: [Mate assistant](./mate-assistant.md). The workspace Knowledge Base: [Knowledge Base and website import](./knowledge-base.md).
 - CI checks: [Making a product change](./making-a-product-change.md) (What CI runs). Local verification: [Verifying a product change](./verifying-a-change.md).
 
@@ -79,7 +103,7 @@ Background work runs on the Vercel Workflow SDK. The world is resolved at proces
 
 Workflow rules:
 
-- A `"use workflow"` function is a deterministic orchestrator in a sandboxed VM. It cannot import database or Node-only modules, report errors or touch a repository. Every side effect goes in a `"use step"` function.
+- A `"use workflow"` function is a deterministic orchestrator in a sandboxed VM. Its body, and the modules it calls outside steps, cannot use database or Node-only modules, report errors or touch a repository; step bodies are stripped from the workflow bundle, so a workflow file may import such modules for its steps. Every side effect goes in a `"use step"` function.
 - Steps and cron routes call `@SystemInteractor` entry points, never repositories. Authenticated workflows enter through `runAsBackgroundTenant`, which restores owner and tenant before admission and permission checks.
 - Dispatch through `core/utils/background-task.service.ts`; its after-commit behaviour stops work reading uncommitted data.
 - Replay loses the original error class prototype. Classify expected failures by a stable serialized message prefix, never `instanceof`.
@@ -99,13 +123,13 @@ Local development:
 
 | Route | Schedule | Work | Skips |
 | --- | --- | --- | --- |
-| `/api/cron/lifecycle` | daily 09:00 UTC | Trial and subscription lifecycle, legal-document notices, retention pruning (routine runs, draft sends, stored provider webhook events, Trash, expired record files, Knowledge Base gaps), phone-identity normalization, orphan Unipile account sweep, and the sweep that builds Knowledge Base sections for stale or unindexed pages | Demo, Preview |
+| `/api/cron/lifecycle` | daily 09:00 UTC | Trial and subscription lifecycle, legal-document notices, ad-attribution expiry, retention pruning (routine runs, automation rule runs, agent jobs, notifications, incoming webhook deliveries, public form submissions, bookings, draft sends, stored provider webhook events, Trash, expired record files, Knowledge Base gaps), the notification digest, phone-identity normalization and the sweep that builds Knowledge Base sections for stale or unindexed pages; in cloud mode then the offline ad-conversion upload and the orphan Unipile account sweep. Outside cloud mode only the retention block runs | Demo, Preview |
 | `/api/cron/billing-usage` | daily 03:30 UTC | One `reconcile-billing-usage` workflow per workspace so the usage ledger catches seat and channel changes no write path recorded (marked estimated); a workspace that still fails after three retries is reported as an application error | Demo, self-hosted, Preview |
 | `/api/cron/email-presence` | daily 02:40 UTC | Dispatches the email-presence sweeps for connected email accounts | Demo, and any deployment without messaging configured |
-| `/api/cron/reprocess-webhook-events` | every 5 min | Reprocesses deferred provider webhook events; keeps a five-minute minimum event age and an email-delete burst safeguard, so a deferred event normally retries within five to ten minutes | Demo |
+| `/api/cron/reprocess-webhook-events` | every 5 min | Reprocesses deferred provider webhook events; keeps a five-minute minimum event age and an email-delete burst safeguard, so a deferred event normally retries within five to ten minutes; then refreshes the status of connected accounts when Unipile is configured | Demo |
 | `/api/cron/routines` | every 5 min | Dispatches due scheduled routines, redispatches runs queued longer than two minutes, releases retrieval embedding reservations older than 15 minutes | Demo, self-hosted, Preview |
 | `/api/cron/free-plan` | every 5 min | Syncs the pauses that apply to workspaces on the free plan | Everything except cloud mode; Preview |
-| `/api/cron/record-deliveries` | every 5 min | Dispatches due record-event processing per workspace, due webhook deliveries, claimable record operations and pending record-file indexing | Demo, Preview |
+| `/api/cron/record-deliveries` | every 5 min | Dispatches due record-event processing per workspace, due webhook deliveries, claimable record operations and pending record-file indexing; also sweeps due automation rules, times out agent jobs and notifies about offline runners, sends the instant-notification fallback and, in cloud mode, booking reminders | Demo, Preview |
 
 ## Platform map
 

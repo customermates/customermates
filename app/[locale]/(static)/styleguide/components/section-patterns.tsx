@@ -313,7 +313,7 @@ export function SectionPatterns() {
         name="Proof rail"
         when="A small set of independently verified facts"
       >
-        <MarketingSection divider flush className="border-y border-border py-0">
+        <MarketingSection className="border-y border-border py-0">
           <div className="grid grid-cols-2 lg:grid-cols-5">
             {METRICS.map((metric, index) => (
               <div
@@ -383,7 +383,7 @@ export function SectionPatterns() {
         name="Channel strip"
         when="A set of marks that only needs to be recognised"
       >
-        <MarketingSection flush>
+        <MarketingSection>
           <div className="flex flex-col items-center gap-8 border-y border-border py-14">
             <p className="text-meta">Channels a connected account can carry</p>
 
@@ -435,7 +435,7 @@ export function SectionPatterns() {
         name="Pull quote"
         when="One sentence that carries a section on its own"
       >
-        <MarketingSection flush>
+        <MarketingSection>
           <figure className="mx-auto flex max-w-3xl flex-col items-center border-y border-border py-16 text-center">
             <blockquote className="m-0">
               <p className="text-display-sm m-0">A wash carries state, never resting elevation.</p>
@@ -449,7 +449,7 @@ export function SectionPatterns() {
       </PatternBlock>
 
       <PatternBlock columns="full container width" id="S-10" name="Product proof" when="A real capture is the argument">
-        <MarketingSection flush>
+        <MarketingSection>
           <ProductWindow>
             <PatternMediaSlot
               aspect="16:9"
@@ -462,7 +462,7 @@ export function SectionPatterns() {
       </PatternBlock>
 
       <PatternBlock columns="stacked, measure capped" id="S-11" name="Closing panel" when="The last thing on the page">
-        <MarketingSection flush>
+        <MarketingSection>
           <div
             data-reveal
             className="relative isolate overflow-hidden rounded-card border border-border bg-sidebar px-6 py-14 text-center sm:px-10 sm:py-16"

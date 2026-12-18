@@ -77,7 +77,7 @@ export async function withRecordFiles<T extends RecordDto>(
   });
 }
 
-export async function withMemberUsers<T extends RecordDto>(
+async function withMemberUsers<T extends RecordDto>(
   records: T[],
   repo: Pick<RecordRepo, "getMembersCompanyWide">,
   memberScope: RecordReadScope,

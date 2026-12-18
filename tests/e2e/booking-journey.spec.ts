@@ -5,7 +5,7 @@ import type { Locator, Page } from "@playwright/test";
 import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath } from "./app-paths";
+import { appPath, publicPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { openItemMenu } from "./item-actions";
 import { emailLanguage, emailLinks, emailText, sentEmailsTo } from "./transactional-mail";
@@ -102,13 +102,12 @@ test("a visitor books a time, moves it and cancels it through the private link",
   database,
   workspace,
 }) => {
-  test.setTimeout(120000);
   const errors = collectPageErrors(page);
   await asOwnVisitor(page);
   const calendarId = await connectCalendar(database, workspace, "owner@synthetic.test");
   const link = await addBookingPage(database, workspace, calendarId);
 
-  await page.goto(`/en/book/${link.token}`);
+  await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Intro call");
   await expect(page.locator("#public-booking-badge")).toBeVisible();
   const firstTime = page.locator("[data-booking-slots] button").first();
@@ -177,7 +176,7 @@ test("a visitor books a time, moves it and cancels it through the private link",
 
 async function bookAs(page: Page, token: string, name: string, email: string) {
   await asOwnVisitor(page);
-  await page.goto(`/en/book/${token}`);
+  await page.goto(publicPath(`/book/${token}`));
   await clickHydrated(page.locator("[data-booking-slots] button").first());
   await page.locator("#booking-name").fill(name);
   await page.locator("#booking-email").fill(email);
@@ -349,7 +348,6 @@ test("a logo and an accent colour set under Branding show on the workspace's boo
   database,
   workspace,
 }) => {
-  test.setTimeout(120000);
   const errors = collectPageErrors(page);
   await asOwnVisitor(page);
   const calendarId = await connectCalendar(database, workspace, "owner@synthetic.test");
@@ -402,7 +400,7 @@ test("a logo and an accent colour set under Branding show on the workspace's boo
   const stored = await brandOf();
   expect(stored).toMatchObject({ accentColor: "#0f62fe", logoType: "image/png" });
 
-  await page.goto(`/en/book/${link.token}`);
+  await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Branded call");
   await expect(page.locator("#public-booking")).toHaveAttribute("data-brand-accent", "#0f62fe");
   const logo = page.locator("#public-booking aside img[data-brand-logo]");
@@ -444,7 +442,7 @@ test("a logo and an accent colour set under Branding show on the workspace's boo
   await expect(unsavedChanges).toHaveCount(0);
   expect(await brandOf()).toMatchObject({ accentColor: null, logoType: null, logoKey: null });
 
-  await page.goto(`/en/book/${link.token}`);
+  await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Branded call");
   await expect(page.locator("#public-booking img[data-brand-logo]")).toHaveCount(0);
   expect(await page.locator("#public-booking").getAttribute("data-brand-accent")).toBeNull();
@@ -456,7 +454,6 @@ test("a round robin page books the free host with the fewest upcoming bookings",
   database,
   workspace,
 }) => {
-  test.setTimeout(120000);
   const errors = collectPageErrors(page);
   await asOwnVisitor(page);
   const ownerCalendar = await connectCalendar(database, workspace, "owner@synthetic.test");
@@ -488,7 +485,7 @@ test("a round robin page books the free host with the fewest upcoming bookings",
     ],
   );
 
-  await page.goto(`/en/book/${link.token}`);
+  await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Team demo");
   await clickHydrated(page.locator("[data-booking-slots] button").first());
   await page.locator("#booking-name").fill("Rob Round");

@@ -8,12 +8,12 @@ import { makeObservable } from "mobx";
 import { action, observable } from "mobx";
 import { Action, Resource } from "@/generated/prisma";
 
-import { updatePreferencesAction } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/actions";
+import { updateUserAction } from "../actions";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { normalizeStoredDisplayLanguage, normalizeStoredFormattingLocale } from "@/i18n/user-locale";
 import { appLocaleCookie, displayLanguageNavigationTarget, expiredAppLocaleCookie } from "@/i18n/locale-preference";
 import { forgetOtherViewQueryDrafts, viewQueryDraftOwner } from "@/core/data-view/view-query-drafts";
-import { isImplicitRead } from "@/features/role/resource-access";
+import { isImplicitRead } from "@/core/base/resource-access";
 import { currentWorkspaceSlug } from "@/core/navigation/workspace-api-url";
 import { withWorkspaceHref } from "@/core/navigation/workspace-paths";
 
@@ -37,7 +37,7 @@ export class UserStore extends BaseStore {
   updateTheme = async (theme: Theme): Promise<void> => {
     if (!this.user) return;
 
-    const res = await updatePreferencesAction({ theme });
+    const res = await updateUserAction({ theme });
     if (!res.ok) {
       toastZodErrorTree(res.error);
       return;
@@ -49,7 +49,7 @@ export class UserStore extends BaseStore {
   updateDisplayLanguage = async (displayLanguage: Locale, pathname: string): Promise<void> => {
     if (!this.user) return;
 
-    const res = await updatePreferencesAction({ displayLanguage });
+    const res = await updateUserAction({ displayLanguage });
     if (!res.ok) {
       toastZodErrorTree(res.error);
       return;
@@ -67,6 +67,7 @@ export class UserStore extends BaseStore {
       withWorkspaceHref(pathname, currentWorkspaceSlug()),
     );
     this.rootStore.navigationGuard.tryNavigate(() => {
+      // eslint-disable-next-line no-restricted-syntax -- full reload inside the guard so the new language cookie applies
       window.location.href = target;
     });
   };

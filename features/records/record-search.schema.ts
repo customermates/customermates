@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CalculatedValueSchema, RecordDateTimeSchema, RecordRefSchema } from "./record-model.schema";
+import { recordReferenceKey } from "./record-reference-key";
 
 const RecordSearchCursorSchema = z
   .object({
@@ -51,7 +52,7 @@ export const RecordSearchResultSchema = z
 export type RecordSearchResult = z.infer<typeof RecordSearchResultSchema>;
 
 export function recordSearchKey(item: Pick<RecordSearchHit, "ref">) {
-  return `${item.ref.typeId}:${item.ref.recordId}`;
+  return recordReferenceKey(item.ref);
 }
 
 export const StoredSearchReferenceSchema = RecordRefSchema;

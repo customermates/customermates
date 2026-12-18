@@ -101,7 +101,7 @@ test("renders change values with the shared value renderers on every activity su
   const { detail: userEntry, ...userEntryOpened } = await openEntry(page, feed, /User Updated .*Invited Member/);
   await expect(chip(userEntry, "Waiting for approval")).toHaveAttribute("data-variant", "warning");
   await expect(chip(userEntry, "Active")).toHaveAttribute("data-variant", "success");
-  await expect(userEntry.locator("svg.lucide-arrow-right")).not.toHaveCount(0);
+  await expect(userEntry.locator("[data-change-arrow]")).not.toHaveCount(0);
   await expect(userEntry.getByRole("button", { name: "Invited Member", exact: true })).toBeVisible();
   await userEntry.screenshot({ path: testInfo.outputPath("user-updated.png"), animations: "disabled" });
   await closeEntry(page, userEntryOpened);
@@ -113,7 +113,7 @@ test("renders change values with the shared value renderers on every activity su
 
   const { detail: createdWebhook, ...createdWebhookOpened } = await openEntry(page, feed, /Webhook Created/);
   await expect(chip(createdWebhook, "Record created")).toBeVisible();
-  await expect(createdWebhook.locator("svg.lucide-arrow-right")).toHaveCount(0);
+  await expect(createdWebhook.locator("[data-change-arrow]")).toHaveCount(0);
   await expect(createdWebhook.locator("[data-empty-value]")).toHaveCount(0);
   await expect(createdWebhook.getByText("—", { exact: true })).toHaveCount(0);
   await closeEntry(page, createdWebhookOpened);

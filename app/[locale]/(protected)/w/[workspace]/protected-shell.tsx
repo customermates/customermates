@@ -14,7 +14,7 @@ import { ApiKeyModal } from "./settings/(account)/components/api-key-modal";
 import { ConnectUpsellModal } from "./settings/(account)/components/connect-upsell-modal";
 
 import { Toaster } from "@/components/ui/sonner";
-import { GlobalSearchModal } from "@/app/components/global-search-modal";
+import { GlobalSearchModal } from "@/app/components/command-palette/global-search-modal";
 import { AgentChat } from "@/app/components/agent-chat/agent-chat";
 import { LoadingOverlay } from "@/components/shared/loading-overlay";
 import { DeleteConfirmationModal } from "@/components/modal/delete-confirmation-modal";

@@ -2,7 +2,7 @@ import type { SubscriptionStatus } from "@/generated/prisma";
 import type { PlanId, PurchasablePlanId } from "./plan-catalog";
 import type { FreeLoss, PlanFitUsage } from "./plan-fit";
 
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { absoluteWorkspaceUrl } from "@/core/navigation/workspace-paths";
 
 import { lostOnFree, planThatKeepsItRunning, trialDaysLeft } from "./plan-fit";

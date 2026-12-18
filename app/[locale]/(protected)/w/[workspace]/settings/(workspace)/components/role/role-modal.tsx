@@ -15,7 +15,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { Alert } from "@/components/shared/alert";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
@@ -34,7 +34,7 @@ import {
   RESOURCE_ACCESS,
   type ManageAction,
   type ReadAccess,
-} from "@/features/role/resource-access";
+} from "@/core/base/resource-access";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 
 import { isAutomationsOnlyRow, visibleSystemResources } from "./role-resources";

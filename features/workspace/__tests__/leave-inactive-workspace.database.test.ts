@@ -158,7 +158,7 @@ describeDatabase("leaving a workspace in which the membership is inactive", { ti
       'INSERT INTO "AuthSession" ("id", "token", "userId", "expiresAt", "updatedAt") VALUES ($1, $2, $3, $4, CURRENT_TIMESTAMP)',
       [randomUUID(), token, authUserId, new Date(Date.now() + 60 * 60 * 1000)],
     );
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const secret = (await auth.$context).secret;
     const cookie = (await serializeSignedCookie("app.session_token", token, secret)).split(";")[0];
 
@@ -310,7 +310,7 @@ describeDatabase("leaving a workspace in which the membership is inactive", { ti
     await runWithoutTenant(() =>
       runInTransaction(
         () =>
-          users.registerExistingCompany({
+          users.registerExistingCompanyOrThrow({
             email: fixture.email,
             firstName: "Ben",
             lastName: "Leaver",

@@ -194,7 +194,7 @@ describe("the notice above a list that was cut short", () => {
 
     const notice = container.querySelector("[data-automations-truncated]");
     expect(notice?.textContent).toContain("Automations.truncated");
-    expect(notice?.querySelector('[role="alert"]')).not.toBeNull();
+    expect(notice?.querySelector('[data-slot="alert"]')).not.toBeNull();
   });
 
   it("stays away for a complete list", () => {

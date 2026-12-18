@@ -18,6 +18,8 @@ COPY . .
 # The runner starts as the node user and reads these files as root-owned copies; a checkout made with a strict umask
 # has them readable by its owner only. node_modules comes from the install above and is readable already.
 RUN find /app -path /app/node_modules -prune -o -exec chmod a+rX {} +
+# The image ships the packages installed for its own platform, so its licence inventory is generated from them here.
+RUN node scripts/licenses/third-party-licenses.mjs
 RUN yarn build
 
 FROM base AS runner

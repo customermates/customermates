@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { companyPath, companyUrlPattern } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { createView, openShareDialog, rail, teammate } from "./view-sharing-helpers";
 import { e2eAppMode } from "./workspace-switching";
@@ -182,8 +182,7 @@ test("the calendar's date sources offer connecting Google or Microsoft calendars
   page,
   companyId,
 }) => {
-  test.skip(e2eAppMode() !== "cloud", "Connected calendars are part of the cloud service");
-  test.setTimeout(120000);
+  cloudOnly("Connected calendars are part of the cloud service");
   await page.goto(companyPath(companyId, "/calendar"));
   await page.getByRole("button", { name: englishMessages.Planner.sources, exact: true }).first().click();
   const connectCalendar = page.locator("#planner-connect-calendar");

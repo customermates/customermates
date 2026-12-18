@@ -2,7 +2,7 @@ import type { RuntimeIdentity } from "@/components/layout/layout.store";
 
 import { OPERATOR_SUBROUTES } from "./navigation/operator-sections";
 import { SETTINGS_SECTIONS, settingsSectionOf } from "./navigation/settings-sections";
-import { SETTINGS_ENTRY_HREF } from "./navigation/settings-routes";
+import { SETTINGS_ENTRY_HREF } from "@/core/navigation/settings-routes";
 
 type AppTopbarCrumb = {
   label: string;
@@ -19,7 +19,6 @@ const PAGE_LABEL_KEYS: Record<string, string> = {
   inbox: "NavigationBar.inbox",
   notifications: "NavigationBar.notifications",
   wiki: "NavigationBar.wiki",
-  routines: "NavigationBar.routines",
   automations: "NavigationBar.automations",
   trash: "NavigationBar.trash",
   settings: "NavigationBar.settings",

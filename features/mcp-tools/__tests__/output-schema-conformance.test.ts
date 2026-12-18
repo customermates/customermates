@@ -50,7 +50,7 @@ import { listUsersTool } from "../workspace.mcp-tools";
 import { getCalendarsTool, getMessagingThreadsTool, moveEmailThreadTool } from "../messaging.mcp-tools";
 import { manageRoutinesTool } from "../routine.mcp-tools";
 import { manageWebhooksTool } from "../webhook.mcp-tools";
-import { queryRecordMeasureV2Tool, resolveRecordIdentifiersV2Tool } from "../record-model.mcp-tools";
+import { queryRecordMeasureTool, resolveRecordIdentifiersTool } from "../record-model.mcp-tools";
 import { RECORDS_TOOL_GUIDANCE } from "../tool-guidance/records";
 
 const ada = "00000000-0000-4000-8000-00000000000a";
@@ -257,7 +257,7 @@ describe("tool results pass the MCP SDK output validation on the server and in t
         matches: identifiers.map((identifier) => ({ ...identifier, records: [reference] })),
       },
     });
-    const outcome = await sdkOutputViolations(resolveRecordIdentifiersV2Tool as McpTool, { identifiers });
+    const outcome = await sdkOutputViolations(resolveRecordIdentifiersTool as McpTool, { identifiers });
     expect({ server: outcome.server, client: outcome.client }).toEqual({ server: null, client: null });
     expect(outcome.structuredContent).toMatchObject({
       schemaRevision: 7,
@@ -267,14 +267,14 @@ describe("tool results pass the MCP SDK output validation on the server and in t
       ok: true,
       data: { matches: [{ ...identifiers[0], records: [participant.records[0]] }] },
     });
-    const unversioned = await sdkOutputViolations(resolveRecordIdentifiersV2Tool as McpTool, { identifiers });
+    const unversioned = await sdkOutputViolations(resolveRecordIdentifiersTool as McpTool, { identifiers });
     expect(unversioned.server).not.toBeNull();
     expect(unversioned.client).not.toBeNull();
-    expect(resolveRecordIdentifiersV2Tool.description).toMatch(/updateMany/);
+    expect(resolveRecordIdentifiersTool.description).toMatch(/updateMany/);
     expect(RECORDS_TOOL_GUIDANCE.resolve_record_identifiers).toMatch(/deduplicate by ref/);
     expect(RECORDS_TOOL_GUIDANCE.resolve_record_identifiers).toMatch(/updateMany/);
     expect(() =>
-      resolveRecordIdentifiersV2Tool.inputSchema.parse({
+      resolveRecordIdentifiersTool.inputSchema.parse({
         identifiers: Array.from({ length: 1001 }, () => identifiers[0]),
       }),
     ).toThrow();
@@ -316,7 +316,7 @@ describe("tool results pass the MCP SDK output validation on the server and in t
       groupBy: { path: [], fieldId, dateInterval: "week", timeZone: "Europe/Berlin" },
       groupLimit: 1000,
     };
-    const outcome = await sdkOutputViolations(queryRecordMeasureV2Tool as McpTool, input);
+    const outcome = await sdkOutputViolations(queryRecordMeasureTool as McpTool, input);
     expect({ server: outcome.server, client: outcome.client }).toEqual({ server: null, client: null });
     expect(spies.queryMeasure).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -340,19 +340,19 @@ describe("tool results pass the MCP SDK output validation on the server and in t
         ],
       },
     });
-    const assignees = await sdkOutputViolations(queryRecordMeasureV2Tool as McpTool, {
+    const assignees = await sdkOutputViolations(queryRecordMeasureTool as McpTool, {
       ...input,
       groupBy: { path: [], fieldId: "system:assignedTo" },
     });
     expect({ server: assignees.server, client: assignees.client }).toEqual({ server: null, client: null });
     expect(() =>
-      queryRecordMeasureV2Tool.inputSchema.parse({
+      queryRecordMeasureTool.inputSchema.parse({
         ...input,
         groupBy: { ...input.groupBy, dateInterval: "fortnight" },
       }),
     ).toThrow();
     expect(() =>
-      queryRecordMeasureV2Tool.inputSchema.parse({ ...input, groupBy: { ...input.groupBy, timeZone: "+02:00" } }),
+      queryRecordMeasureTool.inputSchema.parse({ ...input, groupBy: { ...input.groupBy, timeZone: "+02:00" } }),
     ).toThrow();
   });
 

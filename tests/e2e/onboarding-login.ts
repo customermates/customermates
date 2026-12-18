@@ -4,6 +4,7 @@ import type { Browser } from "@playwright/test";
 import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
+import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { clickHydrated } from "./workspace-switching";
@@ -39,11 +40,11 @@ export async function openOnboardingAsNewLogin(
       sameSite: "Lax",
     },
   ]);
-  await page.goto("/en/onboarding");
+  await page.goto(publicPath("/onboarding"));
   const choices = page.getByRole("group", { name: englishMessages.OnboardingChoice.optionsLabel, exact: true });
   await clickHydrated(
     choices.getByRole("button", { name: new RegExp(`^${englishMessages.OnboardingChoice.create.title}`) }),
   );
-  await expect(page).toHaveURL(/\/en\/onboarding\/wizard(?:\?intent=[\w.-]+)?$/);
+  await expect(page).toHaveURL(publicUrlPattern("/onboarding/wizard(?:\\?intent=[\\w.-]+)?$"));
   return { context, page, authUserId, email };
 }

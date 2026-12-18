@@ -19,12 +19,14 @@ import {
 } from "../actions";
 
 import { BaseFormStore } from "@/core/base/base-form.store";
-import { isDraftThreadId, isEmailProvider } from "@/ee/messaging/provider";
+import { isDraftThreadId } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { defaultEmailSettings } from "@/ee/messaging/email-settings";
 import { composeEmailBodies } from "@/ee/messaging/outbound/email-signature";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { DRAFT_REFUSAL_CODES } from "@/ee/messaging/draft-send";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { formatBytes } from "@/core/utils/format-bytes";
 
@@ -85,16 +87,6 @@ function fileIdsOf(files: readonly DraftFile[]): string[] {
   return files.flatMap((file) => (file.fileId ? [file.fileId] : []));
 }
 
-const DRAFT_REFUSALS = new Set<string>([
-  CustomErrorCode.draftChanged,
-  CustomErrorCode.draftRecipientsChanged,
-  CustomErrorCode.draftSendInProgress,
-  CustomErrorCode.draftSendOutcomeUnknown,
-  CustomErrorCode.draftAlreadySent,
-  CustomErrorCode.draftMessageNotFound,
-  CustomErrorCode.draftTargetMismatch,
-]);
-
 const DRAFT_BINDING_LOST = new Set<string>([
   CustomErrorCode.draftMessageNotFound,
   CustomErrorCode.draftTargetMismatch,
@@ -102,7 +94,7 @@ const DRAFT_BINDING_LOST = new Set<string>([
 ]);
 
 function isDraftRefusal(code: string | undefined): code is CustomErrorCode {
-  return Boolean(code && DRAFT_REFUSALS.has(code));
+  return Boolean(code && DRAFT_REFUSAL_CODES.has(code));
 }
 
 export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
@@ -111,7 +103,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
   editingDraftRevision: string | null = null;
   draftConflict = false;
   attachments: File[] = [];
-  draftAttachments: File[] = [];
   draftFiles: DraftFile[] = [];
   pendingAttachments: Record<string, File[]> = {};
   newThreadTarget: NewThreadTarget | null = null;
@@ -147,7 +138,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       editingDraftRevision: observable,
       draftConflict: observable,
       attachments: observable,
-      draftAttachments: observable,
       draftFiles: observable.ref,
       pendingAttachments: observable,
       newThreadTarget: observable,
@@ -236,7 +226,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.draftConflict = false;
     this.dismissRefusal();
     this.attachments = [];
-    this.draftAttachments = [];
     this.draftFiles = [];
     this.showCcBcc = false;
     this.onInitOrRefresh({
@@ -318,27 +307,37 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   private validateSend(): boolean {
     if (!this.validateEmails(true)) return false;
-    if (this.isEmail && !this.form.subject.trim()) {
-      this.setError({ errors: [], properties: { subject: { errors: [this.t("Common.errors.subjectRequired")] } } });
-      return false;
-    }
-    if (this.isNewThread && this.isLinkedin && this.form.linkedinProduct !== "classic") {
-      if (!this.form.subject.trim()) {
-        this.setError({
-          errors: [],
-          properties: { subject: { errors: [this.t("Common.errors.inmailSubjectRequired")] } },
-        });
-        return false;
-      }
-      if (this.form.linkedinProduct === "recruiter" && !this.form.inmailSignature.trim()) {
-        this.setError({
-          errors: [],
-          properties: { inmailSignature: { errors: [this.t("Common.errors.inmailSignatureRequired")] } },
-        });
-        return false;
-      }
-    }
-    return true;
+    const isEmail = this.isEmail;
+    const isInmail = this.isNewThread && this.isLinkedin && this.form.linkedinProduct !== "classic";
+    const result = z
+      .object({ subject: z.string(), inmailSignature: z.string(), linkedinProduct: z.string() })
+      .superRefine((value, ctx) => {
+        const subjectMissing = !value.subject.trim();
+        if (isEmail && subjectMissing) {
+          ctx.addIssue({ code: "custom", message: this.t("Common.errors.subjectRequired"), path: ["subject"] });
+          return;
+        }
+        if (!isInmail) return;
+        if (subjectMissing) {
+          ctx.addIssue({ code: "custom", message: this.t("Common.errors.inmailSubjectRequired"), path: ["subject"] });
+          return;
+        }
+        if (value.linkedinProduct === "recruiter" && !value.inmailSignature.trim()) {
+          ctx.addIssue({
+            code: "custom",
+            message: this.t("Common.errors.inmailSignatureRequired"),
+            path: ["inmailSignature"],
+          });
+        }
+      })
+      .safeParse({
+        subject: this.form.subject,
+        inmailSignature: this.form.inmailSignature,
+        linkedinProduct: this.form.linkedinProduct,
+      });
+    if (result.success) return true;
+    this.setError(z.treeifyError(result.error) as $ZodErrorTree<typeof this.form>);
+    return false;
   }
 
   get isEmail(): boolean {
@@ -371,7 +370,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.draftConflict = false;
     this.dismissRefusal();
     this.attachments = [];
-    this.draftAttachments = [];
     this.draftFiles = [];
     this.newThreadTarget = null;
     this.sourceContextKey = null;
@@ -418,7 +416,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.draftConflict = false;
     this.dismissRefusal();
     this.attachments = [];
-    this.draftAttachments = [];
     this.draftFiles = [];
     this.detachedNewThread = false;
     this.sourceActorId = this.rootStore.userStore?.user?.id ?? null;
@@ -821,7 +818,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.form.cc = [];
       this.form.bcc = [];
       this.attachments = [];
-      this.draftAttachments = [];
       this.draftFiles = [];
       this.editingDraftId = null;
       this.editingDraftRevision = null;
@@ -893,7 +889,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.form.linkedinProduct = "classic";
       this.form.inmailSignature = "";
       this.attachments = [];
-      this.draftAttachments = [];
       this.draftFiles = [];
       this.editingDraftId = null;
       this.editingDraftRevision = null;
@@ -1086,7 +1081,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         if (!threadId) this.form.subject = "";
         this.form.cc = [];
         this.form.bcc = [];
-        this.draftAttachments = [...this.attachments];
         this.attachments = [];
         this.draftFiles = [];
         this.editingDraftId = null;
@@ -1118,7 +1112,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.dismissRefusal();
     runInAction(() => {
       this.fillFromMessage(draft);
-      this.attachments = [...this.draftAttachments];
+      this.attachments = [];
       this.draftFiles = draftFilesOf(draft);
       this.editingDraftId = draft.id;
       this.editingDraftRevision = draft.draftRevision;
@@ -1135,7 +1129,6 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
     runInAction(() => {
       detail.removeMessageById(messageId);
-      this.draftAttachments = [];
       this.draftFiles = [];
       if (this.editingDraftId === messageId) {
         this.editingDraftId = null;

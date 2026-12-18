@@ -2,6 +2,8 @@ import type { PublicBookingSlotsResult } from "@/ee/calendar/booking.schema";
 
 export type BookingSlot = { startsAt: string; endsAt: string };
 
+export const BOOKING_SLOT_DAYS = 31;
+
 export type BookingSlotLoad =
   | { status: "loaded"; slots: BookingSlot[]; nextFrom: string | null; through: number }
   | { status: "failed" };

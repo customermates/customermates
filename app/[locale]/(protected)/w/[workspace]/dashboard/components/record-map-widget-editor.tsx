@@ -19,7 +19,7 @@ import {
   widgetColorFieldsOf,
   widgetNumberFieldsOf,
 } from "./calendar-map-widget-fields";
-import { MapWidgetSkeleton } from "./dashboard-page-skeleton";
+import { MapWidgetSkeleton } from "./widget-skeletons";
 import { RecordMapWidgetCard } from "./record-map-widget-card";
 import { isRecordMapWidgetForm } from "./record-widget-form";
 import {

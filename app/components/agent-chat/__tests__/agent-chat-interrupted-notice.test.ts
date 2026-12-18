@@ -49,7 +49,7 @@ describe("Interrupted agent turn notice", () => {
       }),
     );
 
-    expect(markup).toContain('role="alert"');
+    expect(markup).toContain('role="status"');
     expect(markup).toContain('data-testid="agent-turn-interrupted"');
     expect(markup).not.toContain("AgentChat.ui.turnInterrupted");
     expect(markup).not.toContain("<button");

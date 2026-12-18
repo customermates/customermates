@@ -8,7 +8,7 @@ import { UpdateWikiPageSchema } from "../update-wiki-page.interactor";
 
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/features/mcp-tools/untrusted-markers";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "@/core/validation/untrusted-markers";
 
 import { WIKI_TITLE_MAX_LENGTH, WikiPageInputSchema, canonicalWikiMarkdown } from "../wiki.schema";
 

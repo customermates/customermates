@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { RecordOperationResultSchema } from "../../features/records/record-query.schema";
 import { companyPath } from "./app-paths";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { applyPaletteSearch, clearPaletteSearch } from "./filter-palette";
 import { presetId } from "../../features/records/crm-preset";
@@ -13,7 +13,7 @@ test("selects records, bulk-edits exact decimals, previews cascades, and deletes
   database,
   companyId,
 }, testInfo) => {
-  test.skip(Boolean(test.info().project.use.isMobile), "Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
+  desktopOnly("Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
   const typeId = presetId(companyId, "service");
   const priceId = presetId(companyId, "service.amount");
   const errors = collectPageErrors(page);
@@ -82,7 +82,7 @@ test("shows a conflict and leaves every selected record unchanged when another t
   database,
   companyId,
 }) => {
-  test.skip(Boolean(test.info().project.use.isMobile), "Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
+  desktopOnly("Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
   const typeId = presetId(companyId, "service");
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   const dialog = page.getByRole("dialog");
@@ -148,7 +148,7 @@ test("retains off-view selections, keeps visible rows, clears selection and clea
   companyId,
   workspace,
 }, testInfo) => {
-  test.skip(Boolean(test.info().project.use.isMobile), "Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
+  desktopOnly("Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
   test.setTimeout(180000);
   const typeId = presetId(companyId, "service");
   const nameId = presetId(companyId, "service.name");

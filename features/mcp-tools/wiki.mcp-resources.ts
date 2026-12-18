@@ -10,7 +10,7 @@ import { appErrorDetailsInCauseChain } from "@/core/errors/app-errors";
 import { redactUnexpectedError } from "@/core/errors/redact-unexpected-error";
 import { externalizeWikiPageLinks } from "@/features/wiki/wiki-markdown-links";
 import { mcpWorkspaceSlug } from "./mcp-workspace-slug";
-import { withoutForgedMarkers } from "./untrusted-markers";
+import { withoutForgedMarkers } from "@/core/validation/untrusted-markers";
 import {
   UNTRUSTED_RECORD_TEXT_HANDLING,
   containsUntrustedText,

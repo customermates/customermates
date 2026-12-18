@@ -6,8 +6,9 @@ import { z } from "zod";
 import { mintApiKey } from "./api-key";
 import { localE2eEnvironment } from "./local-environment";
 import { presetId } from "../../features/records/crm-preset";
-import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "../../features/mcp-tools/untrusted-markers";
+import { UNTRUSTED_RECORD_TEXT_CLOSE, UNTRUSTED_RECORD_TEXT_OPEN } from "../../core/validation/untrusted-markers";
 import { postOk, readModel } from "./api";
+import { publicPath } from "./app-paths";
 import { expect, test } from "./fixtures";
 
 const marked = (text: string) => `${UNTRUSTED_RECORD_TEXT_OPEN}\n${text}\n${UNTRUSTED_RECORD_TEXT_CLOSE}`;
@@ -18,7 +19,7 @@ test("imports sparse rows in batches, patches them per record with links and unl
   companyId,
 }) => {
   test.setTimeout(180000);
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   const model = await readModel(database, companyId);
   const contactType = presetId(companyId, "contact");
   const organizationType = presetId(companyId, "organization");
@@ -168,7 +169,7 @@ test("import_crm_records and export_crm_records accept sparse rows and pages ove
   workspace,
   companyId,
 }) => {
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   const model = await readModel(database, companyId);
   const contactType = presetId(companyId, "contact");
   const firstName = presetId(companyId, "contact.firstName");

@@ -13,6 +13,7 @@ import {
   TEAM_WORKSPACE_SLUG,
   appPath,
   appUrlPattern,
+  publicPath,
 } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { test as seededTest } from "./demo-seed";
@@ -209,7 +210,7 @@ test("a forged workspace request header never selects another workspace", async 
 
   await page.goto(appPath(workspace.slug, "/dashboard"));
   await expectCurrentWorkspace(page, "Browser workspace");
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Browser workspace");
 
@@ -273,14 +274,14 @@ test("the generic dashboard entry opens the workspace used last", async ({ page,
   await page.goto(appPath(second.slug, "/dashboard"));
   await expectCurrentWorkspace(page, "Last used workspace");
   await expect.poll(async () => (await activeWorkspaceOf(database, workspace)).lastUsed).toBe(second.companyId);
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   await expect(page).toHaveURL(appUrlPattern(second.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Last used workspace");
 
   await page.goto(appPath(workspace.slug, "/settings/profile"));
   await expect.poll(async () => (await activeWorkspaceOf(database, workspace)).lastUsed).toBe(workspace.companyId);
   await page.waitForLoadState("networkidle");
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Browser workspace");
   expect(errors).toEqual([]);

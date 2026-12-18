@@ -10,7 +10,7 @@ import type {
   RecordType,
 } from "@/features/records/record-model.schema";
 import type { RecordRelationshipPath } from "@/features/records/record-relationship-path.schema";
-import type { TypeModalStore } from "./type-modal";
+import type { TypeModalStore } from "./type-modal.store";
 
 import { useId } from "react";
 import { observer } from "mobx-react-lite";

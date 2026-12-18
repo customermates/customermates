@@ -25,7 +25,7 @@ vi.mock("@/core/utils/use-copy-to-clipboard", () => ({
   useCopyToClipboard: () => harness.copy,
 }));
 
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ children }: { children: ReactNode }) => createElement("div", null, children),
 }));
 

@@ -7,7 +7,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
-import { useFilterOperatorLabel } from "@/components/data-view/filter-modal/use-filter-operator-label";
+import { useFilterOperatorLabel } from "@/components/data-view/filter-palette/use-filter-operator-label";
 
 type Props = {
   operators: FilterOperatorKey[];

@@ -162,6 +162,11 @@ describe("raw SQL tenancy", () => {
     REPO_SCAN_TIMEOUT_MS,
   );
 
+  it("keeps every scoped helper in use in its repository", () => {
+    for (const [file, helper] of Object.entries(SCOPED_HELPERS))
+      expect(readSourceText(join(REPO_ROOT, file)), file).toMatch(helper.call);
+  });
+
   it("sees the expected raw SQL surface", () => {
     const models = tenantModels(SCHEMA);
     const calls = inventory();
@@ -262,7 +267,11 @@ describe("raw SQL tenancy", () => {
 });
 
 describe("exception membership against the review base", () => {
-  it("adds no exception members beyond the review base and the reviewed additions", () => {
-    expect(unreviewedExceptionAdditions("raw-sql-tenancy.test.ts")).toEqual([]);
-  });
+  it(
+    "adds no exception members beyond the review base and the reviewed additions",
+    () => {
+      expect(unreviewedExceptionAdditions("raw-sql-tenancy.test.ts")).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
 });

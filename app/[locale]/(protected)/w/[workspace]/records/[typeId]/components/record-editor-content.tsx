@@ -132,10 +132,11 @@ const RecordEditorBody = observer(function RecordEditorBody({
     });
     store.setWithUnsavedChangesGuard(true);
   };
-  const type = store.presentation.model.types.find((type) => type.id === store.presentation.typeId);
+  const type = store.type;
 
-  const title = store.record?.fields.find((field) => field.fieldId === type?.primaryFieldId)?.result;
-  const name = store.record ? recordDisplayName(title, type?.label, t) : (type?.label ?? t("RecordModel.record"));
+  const name = store.record
+    ? recordDisplayName(store.titleResult, type?.label, t)
+    : (type?.label ?? t("RecordModel.record"));
   const newName = t("RecordModel.newRecord", { type: type?.label ?? t("RecordModel.record") });
   const notices = (
     <>
@@ -155,7 +156,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
   if (layout === "page") {
     return (
       <AppForm id={id} store={store}>
-        <RecordPageActions deletion={deletion} formId={id} name={name} store={store} />
+        <RecordPageActions deletion={deletion} name={name} store={store} />
 
         {notices}
 
@@ -185,7 +186,7 @@ const RecordEditorBody = observer(function RecordEditorBody({
             summary={<RecordDetailChipRow joinsTopBar store={store} />}
           />
 
-          <RecordEditorActions formId={id} placement="page" store={store} />
+          <RecordEditorActions formId={id} store={store} />
         </div>
       </AppForm>
     );

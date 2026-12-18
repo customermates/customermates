@@ -10,7 +10,7 @@ import type { EventService } from "@/features/event/event.service";
 import type { MessagingService } from "../../messaging.service";
 
 import { DomainEvent } from "@/features/event/domain-events";
-import { isEmailProvider } from "../../provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { verifyHostedAuthState } from "../../webhook-signature";
 import { mapUnipileProvider } from "../../unipile.mappers";
 import { deriveAccountConnection } from "../../account-connection";

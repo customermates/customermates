@@ -748,7 +748,7 @@ function uiTools(deps: AgentToolDeps): ToolSet {
   };
 }
 
-function isDeepResearchTool(name: string) {
+function isAlwaysOnMcpTool(name: string) {
   return MCP_ALWAYS_ON_TOOLS.some((mcp) => mcp.name === name);
 }
 
@@ -800,7 +800,7 @@ function loadToolsetTool() {
 
 function hostedMcpTools() {
   return ALL_MCP_TOOLS.filter(
-    (mcp) => mcp.name !== "request_support" && mcp.name !== "lookup_address" && !isDeepResearchTool(mcp.name),
+    (mcp) => mcp.name !== "request_support" && mcp.name !== "lookup_address" && !isAlwaysOnMcpTool(mcp.name),
   ).map((mcp) => (mcp.name === "get_workspace_context" ? hostedWorkspaceContextTool() : mcp));
 }
 

@@ -10,7 +10,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 
-import { syncWikiLinksBestEffort, WIKI_LINK_SYNC_MAX_BATCHES } from "./get-wiki-graph.interactor";
+import { syncWikiLinksBestEffort, WIKI_LINK_SYNC_MAX_BATCHES } from "./wiki-link-sync";
 import { GetWikiLinkReportSchema, WIKI_LINK_REPORT_LIMIT, WikiLinkReportSchema } from "./wiki-graph.schema";
 
 @AllowInDemoMode

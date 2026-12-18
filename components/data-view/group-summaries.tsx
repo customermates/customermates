@@ -70,6 +70,7 @@ export const GroupSummaries = observer(function GroupSummaries({
               summaries[0].result.state === "error" && "text-destructive",
             )}
             data-group-total=""
+            role="img"
           >
             {first.content}
           </span>
@@ -98,6 +99,7 @@ export const GroupSummaries = observer(function GroupSummaries({
               <span
                 aria-label={`${label}: ${spoken}`}
                 className={cn("min-w-0 truncate", summary.result.state === "error" && "text-destructive")}
+                role="img"
               >
                 {content}
               </span>

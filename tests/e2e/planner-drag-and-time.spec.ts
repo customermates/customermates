@@ -7,7 +7,7 @@ import { addCalendarDays, startOfCalendarWeek } from "../../features/record-cale
 import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 
 test.use({ timezoneId: "UTC" });
 
@@ -110,9 +110,8 @@ test("calendar drags resize a range from either edge and move a timed entry in 1
   database,
   companyId,
   workspace,
-  isMobile,
 }) => {
-  test.skip(isMobile, "Phones show the agenda, which has no drag and drop");
+  desktopOnly("Phones show the agenda, which has no drag and drop");
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const today = new Date().toISOString().slice(0, 10);
@@ -196,9 +195,8 @@ test("double-clicking an hour creates a record with that time in the date-time p
   database,
   companyId,
   workspace,
-  isMobile,
 }) => {
-  test.skip(isMobile, "Phones show the agenda without the hourly week");
+  desktopOnly("Phones show the agenda without the hourly week");
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const today = new Date().toISOString().slice(0, 10);

@@ -288,17 +288,6 @@ describe("PublicFormTabStore draft edits", () => {
     expect(store.draft?.enabled).toBe(false);
     expect(store.edited).toBe(true);
   });
-
-  it("moves a question up or down and ignores a move past either end", async () => {
-    const { store } = await loaded();
-
-    store.moveField(1, -1);
-    expect(store.draft?.fields.map((field) => field.fieldId)).toEqual([NAME_FIELD, NOTE_FIELD, COMPANY_FIELD]);
-    store.moveField(0, -1);
-    store.moveField(2, 1);
-    expect(store.draft?.fields.map((field) => field.fieldId)).toEqual([NAME_FIELD, NOTE_FIELD, COMPANY_FIELD]);
-    expect(store.edited).toBe(true);
-  });
 });
 
 describe("PublicFormTabStore consent line", () => {

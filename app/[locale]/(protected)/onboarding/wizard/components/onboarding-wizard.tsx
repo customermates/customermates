@@ -2,8 +2,8 @@
 
 import type { OnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
 import type { WorkspaceSetupStatusView } from "@/ee/workspace-setup/workspace-setup-status";
-import type { WizardJobChoice, WizardStep } from "./onboarding-wizard.store";
-import type { WizardFlowContext } from "./onboarding-wizard-flow";
+import type { WizardJobChoice } from "./onboarding-wizard.store";
+import type { WizardFlowContext, WizardStep } from "./onboarding-wizard-flow";
 import type { OnboardingJobChoiceView } from "@/features/onboarding-funnel/get-onboarding-job-choice.interactor";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -31,8 +31,6 @@ import { StepFinish } from "./step-finish";
 import { StepSetup, StepSetupFooter, useHydratedSetupStore } from "./setup/step-setup";
 import { useSetupHeading } from "./setup/use-setup-heading";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
-
-export { resolveWizardResume } from "./onboarding-wizard-flow";
 
 type Props = {
   profileCompleted: boolean;

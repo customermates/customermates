@@ -5,9 +5,9 @@ import type { Client as Database } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { lemonSqueezyTimestamp } from "../helpers/lemonsqueezy-subscription";
-import { appPath, appUrlPattern, slugFromUrl } from "./app-paths";
+import { appPath, appUrlPattern, publicPath, slugFromUrl } from "./app-paths";
 import { mintApiKey } from "./api-key";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import {
   changeProviderSubscription,
   checkoutsFor,
@@ -30,13 +30,12 @@ import { choosePlan, createApiKeyInSettings, createWorkspaceFromSettings, finish
 import {
   addAdministrator,
   clickHydrated,
-  e2eAppMode,
   expectCurrentWorkspace,
   setActiveWorkspace,
   switchFromBlockedPage,
 } from "./workspace-switching";
 
-test.skip(e2eAppMode() !== "cloud", "Plans, checkout and the trial exist in the cloud only");
+cloudOnly("Plans, checkout and the trial exist in the cloud only");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -674,7 +673,7 @@ test("a lapsed paid workspace keeps its integrations through the grace, asks to 
     }),
   );
   expect((await subscriptionOf(database, second.companyId)).status).toBe("active");
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   await expect(page).toHaveURL(appUrlPattern(second.slug, "/dashboard$"));
   await expectCurrentWorkspace(page, "Bergmann Steuern");
   expect(await subscriptionOf(database, workspace.companyId)).toMatchObject({ status: "active", lemonSqueezyId: null });

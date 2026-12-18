@@ -15,7 +15,7 @@ import {
 import { APP_LOCALE_COOKIE_NAME, CONTENT_LOCALE_COOKIE_NAME } from "./i18n/locale-preference";
 import { appRouting, contentRouting, isContentPage, isProtectedPage, isPublicPage } from "./i18n/routing";
 import { env } from "./env";
-import { auth } from "./core/auth/better-auth";
+import { auth } from "./features/auth/better-auth";
 import { resolveRequestOrigin } from "./core/config/environment";
 import { malformedRequestPathResponse } from "./core/api/request-path-error";
 import { sessionWriteRefusal } from "./core/api/session-write-origin";

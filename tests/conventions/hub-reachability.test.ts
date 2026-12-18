@@ -108,12 +108,12 @@ vi.mock("next/navigation", () => ({
     throw new Error(`unexpected redirect to ${href}`);
   },
 }));
-vi.mock("@/app/components/footer", () => ({ Footer: () => null }));
+vi.mock("@/app/components/footer/footer", () => ({ Footer: () => null }));
 vi.mock("@/components/marketing/cta-section", () => ({
   CTASection: () => null,
 }));
 vi.mock("@/components/marketing/landing-hero", () => ({
-  LandingHeroView: ({ hero }: { hero: { title: string } }) => createElement("h1", null, hero.title),
+  LandingHero: ({ hero }: { hero: { title: string } }) => createElement("h1", null, hero.title),
 }));
 vi.mock("@/components/seo/json-ld", () => ({ JsonLd: () => null }));
 vi.mock("@/components/marketing/hub-grid", async () => {
@@ -136,7 +136,7 @@ vi.mock("@/app/[locale]/(static)/blog/blog-post-card", async () => {
 });
 
 import { HubPagination } from "@/components/marketing/hub-pagination";
-import { FOOTER_RENDERED_COLLECTION_SIZE, selectFooterSlugs } from "@/app/components/footer-selection";
+import { FOOTER_RENDERED_COLLECTION_SIZE, selectFooterSlugs } from "@/app/components/footer/footer-selection";
 import {
   HUB_PAGE_SEGMENT,
   hubPageCount,

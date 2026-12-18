@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "customermates:inline-edit-hint-shown";
-export const INLINE_EDIT_HINT_LIMIT = 3;
+const INLINE_EDIT_HINT_LIMIT = 3;
 
 function readCount(): number {
   try {

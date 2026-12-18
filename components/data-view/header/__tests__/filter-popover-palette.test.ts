@@ -26,7 +26,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     recordWorkspaceStore: { navigation: null },
   }),
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/responsive-overlay", () => ({
   ResponsiveOverlay: ({
     children,
     footer,

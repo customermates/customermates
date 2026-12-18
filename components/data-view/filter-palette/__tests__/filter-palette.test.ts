@@ -46,7 +46,7 @@ vi.mock("@/components/forms/form-context", () => ({
 }));
 
 import { Command } from "@/components/ui/command";
-import { ACTIVITY_FILTER_VALUE_MAX } from "@/ee/messaging/activities/activities.schema";
+import { ACTIVITY_FILTER_VALUE_MAX } from "@/features/activities/activities.schema";
 import { TIMELINE_KIND_VIEW_VALUES } from "@/core/types/filter-field-value-kind";
 import { ActivityQueryProvider } from "@/features/messaging/activities/activity-query-context";
 import { FilterPalette } from "../filter-palette";

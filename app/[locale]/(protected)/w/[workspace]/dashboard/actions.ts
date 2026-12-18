@@ -7,7 +7,6 @@ import type { RecordMapWidgetInput } from "@/features/widget/record-map-widget.s
 import type { CalendarWidgetQuery, CalendarWidgetWindow } from "@/features/widget/record-calendar-widget.schema";
 import type { MapWidgetQuery } from "@/features/widget/record-map-widget.schema";
 
-import type { UpdateUserDetailsData } from "@/features/user/upsert/update-user-details.interactor";
 import type { DeleteWidgetData } from "@/features/widget/delete-widget.interactor";
 import type { GetWidgetByIdData } from "@/features/widget/get-widget-by-id.interactor";
 import type { RecordWidgetInput } from "@/features/widget/record-widget.schema";
@@ -21,7 +20,6 @@ import {
   getGetWidgetsInteractor,
   getGetWidgetSummariesInteractor,
   getPreviewRecordWidgetInteractor,
-  getUpdateUserDetailsInteractor,
   getUpdateWidgetLayoutsInteractor,
   getUpsertRecordActivityWidgetInteractor,
   getUpsertRecordWidgetInteractor,
@@ -32,6 +30,7 @@ import {
   getGetRecordWidgetInteractor,
 } from "@/core/di";
 import { serializeResult, serializeTypedData, serializeTypedResult } from "@/core/utils/action-result";
+import { isReadableRecordType } from "@/features/records/readable-record-type";
 
 export async function deleteWidgetAction(data: DeleteWidgetData) {
   return serializeResult(getDeleteWidgetInteractor().invoke(data));
@@ -57,10 +56,6 @@ export async function getWidgetSummariesAction(viewId?: string) {
   return serializeTypedResult(getGetWidgetSummariesInteractor().invoke({ viewId }));
 }
 
-export async function updatePreferencesAction(data: UpdateUserDetailsData) {
-  return serializeResult(getUpdateUserDetailsInteractor().invoke(data));
-}
-
 export async function upsertRecordWidgetAction(input: RecordWidgetInput) {
   return serializeResult(getUpsertRecordWidgetInteractor().invoke(input));
 }
@@ -74,9 +69,7 @@ export async function discoverWidgetRecordTypesAction(params: { searchTerm?: str
       pageSize: 100,
     }),
     (data) => ({
-      items: data.types.filter((type) =>
-        type.permittedActions.some((action) => action === "readOwn" || action === "readAll"),
-      ),
+      items: data.types.filter(isReadableRecordType),
       total: data.total,
     }),
   );

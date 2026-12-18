@@ -61,7 +61,7 @@ vi.mock("../settings/(account)/components/connect-upsell-modal", () => ({
   ConnectUpsellModal: () => "upsell-modal",
 }));
 vi.mock("@/components/ui/sonner", () => ({ Toaster: () => "toaster" }));
-vi.mock("@/app/components/global-search-modal", () => ({
+vi.mock("@/app/components/command-palette/global-search-modal", () => ({
   GlobalSearchModal: () => "global-search-modal",
 }));
 vi.mock("@/components/records/workspace-record-editor", () => ({

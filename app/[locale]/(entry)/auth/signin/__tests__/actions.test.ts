@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 const providers = vi.hoisted(() => ({ google: false, microsoft: false }));
 
-vi.mock("@/core/auth/better-auth", () => ({ enabledSocialProviders: providers }));
+vi.mock("@/features/auth/better-auth", () => ({ enabledSocialProviders: providers }));
 vi.mock("../sign-in-entry", () => ({
   resolveSignInEntry: () => Promise.resolve({ callbackURL: "/en/dashboard" }),
   searchParamsOf: () => ({}),

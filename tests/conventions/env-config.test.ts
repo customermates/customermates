@@ -254,7 +254,7 @@ describe("environment configuration", () => {
   });
 
   it("uses the Better Auth host allowlist and dedicated OAuth proxy secret", () => {
-    const authConfig = readFileSync(new URL("../../core/auth/better-auth.ts", import.meta.url), "utf8");
+    const authConfig = readFileSync(new URL("../../features/auth/better-auth.ts", import.meta.url), "utf8");
     const invitationRoute = readFileSync(
       new URL("../../app/[locale]/(public)/invitation/[token]/route.ts", import.meta.url),
       "utf8",

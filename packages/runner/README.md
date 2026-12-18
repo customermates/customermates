@@ -44,6 +44,7 @@ The image contains Node, the runner and the three CLIs. It has no login: mount t
 | `--allowed-tools <tools>` | | Extra Claude Code tools to allow, comma separated, for example `Bash(git:*),Read`. |
 | `--allow-shell` | | Let Codex run shell commands in its read-only sandbox. See the limits below. |
 | `--idle-seconds <seconds>` | | How long to wait before asking again when no job is queued, 1 to 300. Default: 20. |
+| `--heartbeat-seconds <seconds>` | | How often the runner reports that it is online, at least 1. Default: 60. |
 | | `CUSTOMERMATES_RUNNER_<CLIENT>_BIN` | The path of a CLI that is not on PATH, for example `CUSTOMERMATES_RUNNER_CLAUDE_BIN`. |
 
 Logs go to standard output and never contain the token.

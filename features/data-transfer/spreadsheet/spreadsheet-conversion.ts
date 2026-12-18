@@ -15,7 +15,7 @@ import type {
 
 import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
 import { normalizePhoneNumber } from "@/core/utils/phone-number";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "@/features/records/record-identity-provider";
 import { RECORD_IMPORT_LIMIT, RECORD_IMPORT_LINK_LIMIT } from "@/features/data-transfer/record-transfer.schema";
 import { addressFromImportText } from "@/features/addresses/address-text";
 import { RecordScalarSchema } from "@/features/records/record-model.schema";

@@ -1110,7 +1110,6 @@ describe("ThreadComposeStore background delivery", () => {
       detail.thread.unipileThreadId = cold ? "draft_synthetic" : "provider-thread";
       store.initialize({ provider: MessagingProvider.google, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
       store.onChange("body", "Unrelated unsent reply");
-      store.draftAttachments = [{ name: "unrelated.txt", size: 5 } as File];
       const originalForm = { ...store.form };
 
       const sending = store.sendDraft(draft);

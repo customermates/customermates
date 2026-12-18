@@ -18,7 +18,7 @@ describe("long translated labels keep their meaning in narrow slots", () => {
   });
 
   it("wraps the search footer hints as whole units and never inside a hint label", () => {
-    const source = read("app/components/global-search-modal.tsx");
+    const source = read("app/components/command-palette/global-search-modal.tsx");
     expect(source).toMatch(/flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t/);
     expect(source).toMatch(/function Hint\([^)]*\) \{\s*return \(\s*<div className="[^"]*whitespace-nowrap[^"]*">/);
   });

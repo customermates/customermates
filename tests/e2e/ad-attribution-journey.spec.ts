@@ -5,13 +5,14 @@ import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
-import { collectPageErrors, expect, test } from "./fixtures";
+import { publicPath, publicUrlPattern } from "./app-paths";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { changeProviderSubscription, deliverSubscriptionWebhook, startProviderSubscription } from "./lemonsqueezy";
 import { localE2eEnvironment } from "./local-environment";
 import { removeBrowserWorkspace } from "./workspace";
-import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
+import { clickHydrated, expectHydrated } from "./workspace-switching";
 
-test.skip(e2eAppMode() !== "cloud", "Ad click attribution exists in the managed cloud only");
+cloudOnly("Ad click attribution exists in the managed cloud only");
 
 const COOKIE = "cm_ad_attribution";
 const LANDING = "/en/about";
@@ -92,12 +93,12 @@ async function createWorkspace(database: Client, visitor: Visitor, workspaceName
     },
   ]);
   const page = visitor.page;
-  await page.goto("/en/onboarding");
+  await page.goto(publicPath("/onboarding"));
   const choices = page.getByRole("group", { name: englishMessages.OnboardingChoice.optionsLabel, exact: true });
   await clickHydrated(
     choices.getByRole("button", { name: new RegExp(`^${englishMessages.OnboardingChoice.create.title}`) }),
   );
-  await expect(page).toHaveURL(/\/en\/onboarding\/wizard(?:\?intent=[\w.-]+)?$/);
+  await expect(page).toHaveURL(publicUrlPattern("/onboarding/wizard(?:\\?intent=[\\w.-]+)?$"));
   await expectHydrated(page.locator("#firstName"));
   await page.locator("#firstName").fill("Ada");
   await page.locator("#lastName").fill("Visitor");
@@ -156,12 +157,7 @@ async function conversionTypes(database: Client, companyId: string) {
 
 async function closeVisitor(database: Client, visitor: Visitor, companyId: string | null) {
   await visitor.context.close();
-  await removeBrowserWorkspace(database, {
-    companyId: (companyId ?? randomUUID()) as ReturnType<typeof randomUUID>,
-    authUserId: visitor.authUserId as ReturnType<typeof randomUUID>,
-    userId: randomUUID(),
-    slug: "",
-  });
+  await removeBrowserWorkspace(database, { companyId: companyId ?? randomUUID(), authUserId: visitor.authUserId });
 }
 
 test("a consented Google click reaches the signup and the first payment once, and the export lists both", async ({
@@ -248,7 +244,7 @@ test("a consented Google click reaches the signup and the first payment once, an
 
     await test.step("the operator export lists the signup and the paid row for the gclid", async () => {
       await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
-      await page.goto("/en/operator/overview");
+      await page.goto(publicPath("/operator/overview"));
       const generate = page.getByRole("button", { name: "Generate conversion export", exact: true });
       await clickHydrated(generate);
       const download = page.getByRole("link", { name: "Google Ads CSV", exact: true });

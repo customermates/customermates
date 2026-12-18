@@ -2,8 +2,6 @@ import type { Filter } from "@/core/base/base-get.schema";
 
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
 
-export { isCustomField } from "@/core/utils/custom-field";
-
 import { isStandaloneOperator } from "@/core/base/base-query-builder";
 
 export function hasValidFilterConfiguration(filter: Filter) {

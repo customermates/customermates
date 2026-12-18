@@ -78,7 +78,6 @@ const { pricingComparisonPresentation } = await import("../pricing-comparison-ta
 const { PlanPicker } = await import(
   "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/plan-picker"
 );
-const { HomepagePricing } = await import("@/app/[locale]/(static)/components/homepage-pricing");
 
 type PlanAction = { onClick: () => void; type?: string; variant?: string; children?: ReactNode };
 
@@ -128,11 +127,6 @@ describe("catalog-backed pricing rendering", () => {
       displayPrice: "€145",
       priceSubtext: "/month total for 5 users",
     });
-  });
-
-  it("renders the homepage cloud price from the same catalog", async () => {
-    const html = renderToStaticMarkup(await HomepagePricing());
-    expect(html).toContain("from €12");
   });
 
   it("renders comparison prices and account allowances from the catalog", () => {

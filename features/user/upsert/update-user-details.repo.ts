@@ -8,7 +8,7 @@ type OtherMembershipProfile = {
 };
 
 export abstract class UpdateUserDetailsRepo {
-  abstract updateDetails(args: UpdateUserDetailsData): Promise<StoredUserProfileData>;
+  abstract updateDetailsOrThrow(args: UpdateUserDetailsData): Promise<StoredUserProfileData>;
   abstract applyPersonalProfileToOtherMembershipsUnscoped(args: {
     email: string;
     exceptUserId: string;

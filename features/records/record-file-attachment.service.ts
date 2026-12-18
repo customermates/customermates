@@ -6,9 +6,9 @@ import type { BackgroundTaskService } from "@/core/utils/background-task.service
 import { UserAccessor } from "@/core/base/user-accessor";
 import { tenantStorage } from "@/core/decorators/tenant-context";
 
-export type RecordFileVerification = { drivers: FileStorageDrivers; maxBytes: number };
+type RecordFileVerification = { drivers: FileStorageDrivers; maxBytes: number };
 
-export type RecordFileAttachment = { ref: RecordRef; fieldId: string; fileIds: string[]; previousFileIds: string[] };
+type RecordFileAttachment = { ref: RecordRef; fieldId: string; fileIds: string[]; previousFileIds: string[] };
 
 export class RecordFileAttachmentService extends UserAccessor {
   constructor(

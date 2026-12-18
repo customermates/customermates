@@ -19,13 +19,13 @@ vi.mock("@/env", () => ({ env: deliveryEnv }));
 const { prisma } = await import("@/prisma/db");
 const { DeliverWebhookInteractor } = await import("../deliver-webhook.interactor");
 const { createTestRecordRecipientReader } = await import("@/tests/helpers/record-delivery");
-const { WebhookTransport } = await import("../webhook-transport.service");
+const { WebhookTransportService } = await import("../webhook-transport.service");
 const { PrismaWebhookDeliveryRepo } = await import("@/features/webhook/prisma-webhook-delivery.repository");
 
 const deliverWebhook = new DeliverWebhookInteractor(
   new PrismaWebhookDeliveryRepo(createTestRecordRecipientReader()),
   createTestRecordRecipientReader(),
-  new WebhookTransport(),
+  new WebhookTransportService(),
 );
 
 type CapturedRequest = { headers: Record<string, string | string[] | undefined>; rawBody: string };

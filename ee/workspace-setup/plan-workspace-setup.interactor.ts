@@ -10,11 +10,11 @@ import { Resource } from "@/generated/prisma";
 import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Write } from "@/core/decorators/write.decorator";
-import { fail, failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
+import { failConflict, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import { WorkspaceSetupIdSchema } from "./workspace-setup-input.schema";
-import { workspaceSetupUnavailability } from "./workspace-setup-availability";
+import { workspaceSetupRefusal } from "./workspace-setup-availability";
 import { setupPlanStalled } from "./workspace-setup-interview.service";
 
 @TenantInteractor({ resource: Resource.dataModel, manage: "update" })
@@ -32,9 +32,8 @@ export class PlanWorkspaceSetupInteractor extends AuthenticatedInteractor<
 
   @Write({ input: WorkspaceSetupIdSchema, tx: false })
   async invoke(data: WorkspaceSetupIdData): Validated<{ planRevision: number }> {
-    if (workspaceSetupUnavailability()) return fail(CustomErrorCode.workspaceSetupUnavailable);
-    const denied = await this.entitlements.require("agentChat");
-    if (denied) return denied;
+    const refused = await workspaceSetupRefusal(this.entitlements);
+    if (refused) return refused;
     const previous: { setup?: WorkspaceSetupRecord } = {};
     const queued = await this.repo.mutate(data.setupId, (setup) => {
       if (setup.status !== "interview" && setup.status !== "planned" && !setupPlanStalled(setup, new Date()))

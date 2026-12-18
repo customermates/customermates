@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ForbiddenError } from "@/core/errors/app-errors";
-import { RESOURCE_ACCESS } from "@/features/role/resource-access";
+import { RESOURCE_ACCESS } from "@/core/base/resource-access";
 
 const activeUser = vi.fn();
 

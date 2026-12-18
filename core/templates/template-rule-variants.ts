@@ -2,13 +2,13 @@ import type { TemplateLocale, TemplateRule } from "./template-spec.schema";
 
 import { countryCodeFor } from "@/i18n/locale-registry";
 
-const COUNTRY_CODE = /^[A-Z]{2}$/;
+import { COUNTRY_PATTERN } from "./template-spec.schema";
 
 type RuleCopy = TemplateLocale["rules"][string];
 
 export function templateCountry(locale: string, country?: string | null): string {
   const requested = country?.trim().toUpperCase() ?? "";
-  return COUNTRY_CODE.test(requested) ? requested : countryCodeFor(locale);
+  return COUNTRY_PATTERN.test(requested) ? requested : countryCodeFor(locale);
 }
 
 export function resolveTemplateRule(rule: TemplateRule, country: string): TemplateRule {

@@ -44,7 +44,7 @@ type RecordWorkbookColumn = { header: string; numFmt?: string; hidden?: boolean 
 
 type RecordWorkbookSheet = { name: string; columns: RecordWorkbookColumn[]; rows: RecordWorkbookCell[][] };
 
-type RecordWorkbookLabels = {
+export type RecordWorkbookLabels = {
   assignedTo: string;
   createdAt: string;
   updatedAt: string;

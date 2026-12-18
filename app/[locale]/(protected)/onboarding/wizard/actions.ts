@@ -21,7 +21,7 @@ import {
   getSelectOnboardingJobInteractor,
 } from "@/core/di";
 import { serializeResult, serializeTypedResult, settleActionResult } from "@/core/utils/action-result";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 import { refuseBots } from "@/core/security/bot-check";
 import {
   clearRegisteredAdClicksFromCookie,

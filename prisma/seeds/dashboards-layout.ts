@@ -1,4 +1,4 @@
-import type { RecordActivityQuery } from "@/ee/messaging/activities/record-activities.schema";
+import type { RecordActivityQuery } from "@/features/activities/record-activities.schema";
 import type { RecordMeasure } from "@/features/records/record-measure.schema";
 import type { WidgetLayout, ChartColor } from "@/features/widget/widget-display.schema";
 import type { CalendarWidgetQuery } from "@/features/widget/record-calendar-widget.schema";

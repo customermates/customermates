@@ -1,6 +1,6 @@
 import type { MessagingService } from "../messaging.service";
 import { CONNECTED_ACCOUNT_LIMIT_ENTITLEMENT } from "./connected-account-limit";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { EntitlementService, EntitlementDenialCode } from "@/ee/subscription/entitlement.service";
 
 import { headers } from "next/headers";
@@ -17,7 +17,7 @@ import { createZodError } from "@/core/validation/validation.utils";
 import { resolveRequestOrigin } from "@/core/config/environment";
 import { getEntitlements } from "@/ee/subscription/entitlements";
 import { trialAccountAllowance } from "@/ee/subscription/trial-account-allowance";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { env } from "@/env";
 
 import { fail } from "@/core/validation/interactor-failure-server";
@@ -28,7 +28,7 @@ import { signHostedAuthState } from "../webhook-signature";
 import { CONNECT_CHANNELS, CONNECT_CHANNEL_KEYS, ONBOARDING_CHANNEL_RETURN_PARAM } from "./connect-channels";
 import type { CreateHostedAuthLinkRepo } from "./create-hosted-auth-link.repo";
 import type { CreateAuthLinkSubscriptionRepo } from "./create-auth-link-subscription.repo";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { workspaceReturnUrl } from "@/features/workspace/workspace-return-url";
 
 const HOSTED_AUTH_EXPIRY_MINUTES = 30;

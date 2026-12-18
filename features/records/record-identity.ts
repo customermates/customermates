@@ -1,7 +1,7 @@
 import { unwindFailure } from "@/core/validation/failure-unwind";
 import { randomUUID } from "node:crypto";
 
-import { channelClass, isDeterministicProvider } from "@/ee/messaging/provider";
+import { channelClass, isDeterministicProvider } from "./record-identity-provider";
 import { normalizeChannelValue } from "@/features/records/channel-value";
 import type { RecordIdentity, RecordIdentityInput } from "./record-identity.schema";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -14,7 +14,7 @@ type IdentityKeySource = Pick<RecordIdentityInput, "value" | "messagingId"> & {
 
 const LINKEDIN_MEMBER_ID = /^AC[A-Za-z0-9_-]{20,}$/;
 
-export function isLinkedinMemberId(value: string): boolean {
+function isLinkedinMemberId(value: string): boolean {
   return LINKEDIN_MEMBER_ID.test(value);
 }
 

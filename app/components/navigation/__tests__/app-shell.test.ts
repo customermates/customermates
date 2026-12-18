@@ -37,7 +37,7 @@ vi.mock("../navigation-data", () => ({
 }));
 vi.mock("@/ee/agent-chat/agent-availability", () => ({ isAgentChatAvailable: () => false }));
 vi.mock("@/env", () => ({ env: { APP_MODE: "cloud" } }));
-vi.mock("@/core/stores/root-store.provider", () => ({ RootStoreProvider: () => null }));
+vi.mock("@/app/stores/root-store.provider", () => ({ RootStoreProvider: () => null }));
 vi.mock("../navigation-switch", () => ({ NavigationSwitch: () => null }));
 vi.mock("../sidebar-user", () => ({ toSidebarUser: () => null }));
 

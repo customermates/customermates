@@ -2,7 +2,7 @@ import { CONFIGURATION_CONSUMER_PAGE } from "@/features/records/record.repo";
 import deepEqual from "fast-deep-equal";
 import { recordJson } from "@/features/records/record-storage";
 import type { DeleteWidgetRepo } from "./delete-widget.repo";
-import type { FindWidgetsByIdsRepo } from "./find-widgets-by-ids.repo";
+import type { FindWidgetsByIdsRepo } from "@/core/validation/validators/find-widgets-by-ids.repo";
 import type { GetCompanyWidgetsRepo } from "./get-company-widgets.interactor";
 import type { GetWidgetByIdRepo } from "./get-widget-by-id.repo";
 import type { GetWidgetsRepo } from "./get-widgets.repo";

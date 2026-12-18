@@ -5,15 +5,15 @@ import type { GetOnboardingWizardProgressRepo } from "@/features/onboarding-wiza
 import type { SaveOnboardingWizardProgressRepo } from "@/features/onboarding-wizard/save-onboarding-wizard-progress.repo";
 import type { CompleteOnboardingSetupStepRepo } from "@/features/onboarding-wizard/complete-onboarding-setup-step.repo";
 import type { DeactivateUsersAfterSubscriptionGracePeriodRepo } from "@/ee/lifecycle/deactivate-users-after-subscription-grace-period.repo";
-import type { ExpireAdAttributionRepo } from "@/ee/lifecycle/expire-ad-attribution.interactor";
+import type { ExpireAdAttributionRepo } from "@/ee/lifecycle/expire-ad-attribution.repo";
 import type { SendLegalDocumentNoticesRepo } from "@/ee/lifecycle/send-legal-document-notices.repo";
 import type { SendTrialExtensionOfferActionRepo } from "@/ee/lifecycle/send-trial-extension-offer.repo";
 import type { SendWelcomeAndDemoActionRepo } from "@/ee/lifecycle/send-welcome-and-demo.repo";
 import type { DeleteAccountsForPlanUserRepo } from "@/ee/messaging/connect/delete-accounts-for-plan-user.repo";
 import type { WebhookUserRepo } from "@/ee/messaging/webhooks/account/webhook-user.repo";
-import type { WithdrawAdAttributionRepo } from "@/features/acquisition/withdraw-ad-attribution.interactor";
-import type { CompleteOnboardingWizardRepo } from "@/features/onboarding-wizard/complete-onboarding-wizard.interactor";
-import type { FindUsersByIdsRepo } from "@/features/user/find-users-by-ids.repo";
+import type { WithdrawAdAttributionRepo } from "@/features/acquisition/withdraw-ad-attribution.repo";
+import type { CompleteOnboardingWizardRepo } from "@/features/onboarding-wizard/complete-onboarding-wizard.repo";
+import type { FindUsersByIdsRepo } from "@/core/validation/validators/find-users-by-ids.repo";
 import type { FindUserSummariesRepo } from "@/features/user/find-user-summaries.repo";
 import type { GetUserByIdRepo } from "@/features/user/get/get-user-by-id.repo";
 import type { GetUsersRepo } from "@/features/user/get/get-users.repo";
@@ -343,7 +343,7 @@ export class PrismaUserRepo
   }
 
   @Transaction
-  async updateDetails(args: RepoArgs<UpdateUserDetailsRepo, "updateDetails">) {
+  async updateDetailsOrThrow(args: RepoArgs<UpdateUserDetailsRepo, "updateDetailsOrThrow">) {
     const { id: userId, companyId } = this.user;
 
     await this.prisma.user.updateMany({
@@ -532,7 +532,7 @@ export class PrismaUserRepo
   }
 
   @Transaction
-  async registerExistingCompany(args: RepoArgs<RegisterUserRepo, "registerExistingCompany">) {
+  async registerExistingCompanyOrThrow(args: RepoArgs<RegisterUserRepo, "registerExistingCompanyOrThrow">) {
     const existing = await this.prisma.user.findFirst({
       where: { email: args.email, companyId: args.companyId },
       select: { id: true, leftAt: true },

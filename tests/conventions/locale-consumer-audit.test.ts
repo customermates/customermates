@@ -9,16 +9,7 @@ import { unreviewedExceptionAdditions } from "./exception-membership";
 
 import { REGISTERED_LOCALES } from "@/i18n/locale-registry";
 
-const ENFORCED = true;
-
-const ALLOWED = new Set([
-  "i18n/locale-registry.ts",
-  "tests/conventions/locale-consumer-audit.test.ts",
-  "tests/conventions/locale-registry.test.ts",
-  "__tests__/proxy-locales.test.ts",
-  "__tests__/proxy.test.ts",
-  "tests/helpers/mock-user.ts",
-]);
+const ALLOWED = new Set(["i18n/locale-registry.ts", "__tests__/proxy-locales.test.ts"]);
 
 const LOCALE_ALTERNATION = REGISTERED_LOCALES.join("|");
 const LOCALE_LIST_LITERAL = new RegExp(
@@ -52,11 +43,6 @@ const ALLOWED_AMBIENT_FORMATTING_SITES = new Map([
     "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings-form.tsx :: new Intl.DateTimeFormat :: <missing>",
     "Browser-language detection intentionally asks the browser for its resolved locale.",
   ],
-  [
-    'ee/scripts/get-user-stats.ts :: toLocaleDateString :: "en"',
-    "Operator-only CLI output has a stable English contract.",
-  ],
-  ['ee/scripts/get-user-stats.ts :: toLocaleString :: "en"', "Operator-only CLI output has a stable English contract."],
 ]);
 
 type VisibleCopyException = { count: number; reason: string };
@@ -66,18 +52,16 @@ const reviewedVisibleCopy = (reason: string, sites: readonly string[]) =>
 const ALLOWED_VISIBLE_COPY_SITES = new Map<string, VisibleCopyException>([
   ...reviewedVisibleCopy("Proper names and product brands are locale-invariant.", [
     'components/ai-connection/ai-client-logo.tsx :: jsx-alt :: "Google Gemini"',
-    'app/components/navigation/public-navbar-menu.tsx :: jsx-alt :: "n8n"',
     'app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscribe-manage-button.tsx :: jsx-alt :: "Lemon Squeezy"',
-    'app/[locale]/(static)/blog/[slug]/page.tsx :: jsx-alt :: "Benjamin Wagner"',
     'app/[locale]/(static)/docs/components/docs-sidebar.tsx :: jsx-text :: "Customermates"',
-    'app/components/footer-content.tsx :: jsx-text :: "GitHub"',
-    'app/components/footer-content.tsx :: jsx-text :: "LinkedIn"',
-    'app/components/footer-content.tsx :: jsx-text :: "X (Twitter)"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "GitHub"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "LinkedIn"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "X (Twitter)"',
     'components/emails/base/email-layout.tsx :: jsx-text :: "Customermates ·"',
     'components/marketing/founder-contact-card.tsx :: jsx-text :: "Benjamin Wagner"',
   ]),
   ...reviewedVisibleCopy("Reciprocal directory labels are externally defined and locale-invariant.", [
-    'app/components/footer-content.tsx :: jsx-text :: "Viesearch - The Human-curated Search Engine"',
+    'app/components/footer/footer-content.tsx :: jsx-text :: "Viesearch - The Human-curated Search Engine"',
   ]),
   ...reviewedVisibleCopy("The company identity and address are legal contact data, not localized prose.", [
     'components/emails/base/email-layout.tsx :: jsx-text :: "Benjamin Wagner · An den Kasernen 25 · 68167 Mannheim,"',
@@ -498,14 +482,14 @@ function literalCreateZodErrorSites(): string[] {
 }
 
 describe("locale consumer audit", () => {
-  it.skipIf(!ENFORCED)("declares no locale list outside the registry", () => {
+  it("declares no locale list outside the registry", () => {
     const found = violations(LOCALE_LIST_LITERAL);
     expect(found, `hard-coded locale lists (import from @/i18n/locale-registry instead):\n${found.join("\n")}`).toEqual(
       [],
     );
   }, REPO_SCAN_TIMEOUT_MS);
 
-  it.skipIf(!ENFORCED)("declares no locale union type outside the registry", () => {
+  it("declares no locale union type outside the registry", () => {
     const found = violations(LOCALE_UNION_TYPE);
     expect(
       found,
@@ -513,12 +497,12 @@ describe("locale consumer audit", () => {
     ).toEqual([]);
   }, REPO_SCAN_TIMEOUT_MS);
 
-  it.skipIf(!ENFORCED)("re-declares no locale alias from a registry array", () => {
+  it("re-declares no locale alias from a registry array", () => {
     const found = violations(REDECLARED_LOCALE_ALIAS);
     expect(found, `re-declared locale aliases (import the exported type instead):\n${found.join("\n")}`).toEqual([]);
   }, REPO_SCAN_TIMEOUT_MS);
 
-  it.skipIf(!ENFORCED)("contains no direct language-code comparison outside the registry", () => {
+  it("contains no direct language-code comparison outside the registry", () => {
     const found = hardCodedLocaleComparisons();
     expect(
       found,
@@ -541,7 +525,7 @@ describe("locale consumer audit", () => {
     expect(found.join("\n")).toContain('case "fr"');
   });
 
-  it.skipIf(!ENFORCED)("branches on no language prefix and narrows to no two-locale literal", () => {
+  it("branches on no language prefix and narrows to no two-locale literal", () => {
     const found = scanProductionSources(localeBranchingInSource).filter(
       (site) => !ALLOWED_LOCALE_BRANCHING.has(site.split(":")[0]),
     );
@@ -564,7 +548,7 @@ describe("locale consumer audit", () => {
     expect(found.join("\n")).not.toContain("agent");
   });
 
-  it.skipIf(!ENFORCED)("keeps no locale-keyed copy table outside the message catalogs", () => {
+  it("keeps no locale-keyed copy table outside the message catalogs", () => {
     const observed = scanProductionSources(localeKeyedCopyTablesInSource);
     const found = observed.filter((site) => !ALLOWED_LOCALE_KEYED_TABLES.has(site.split(":")[0]));
     const stale = [...ALLOWED_LOCALE_KEYED_TABLES.keys()].filter(
@@ -590,7 +574,7 @@ describe("locale consumer audit", () => {
     expect(found[0]).toContain("en, de");
   });
 
-  it.skipIf(!ENFORCED)("uses explicit registry-derived locales for user-visible formatting", () => {
+  it("uses explicit registry-derived locales for user-visible formatting", () => {
     const observed = ambientFormattingSites();
     const unexpected = observed.filter((site) => !ALLOWED_AMBIENT_FORMATTING_SITES.has(site));
     const stale = [...ALLOWED_AMBIENT_FORMATTING_SITES.keys()].filter((site) => !observed.includes(site));
@@ -619,7 +603,7 @@ describe("locale consumer audit", () => {
     ]);
   });
 
-  it.skipIf(!ENFORCED)("contains no unreviewed hard-coded visible copy in production TSX", () => {
+  it("contains no unreviewed hard-coded visible copy in production TSX", () => {
     const observed = occurrenceCounts(visibleCopySites());
     const unexpected = [...observed].filter(([site, count]) => ALLOWED_VISIBLE_COPY_SITES.get(site)?.count !== count);
     const stale = [...ALLOWED_VISIBLE_COPY_SITES].filter(([site, exception]) => observed.get(site) !== exception.count);
@@ -664,7 +648,7 @@ describe("locale consumer audit", () => {
     ]);
   });
 
-  it.skipIf(!ENFORCED)("does not mutate Zod's process-global locale in production", () => {
+  it("does not mutate Zod's process-global locale in production", () => {
     const found = scannedFiles().flatMap((path) => {
       const repoPath = relative(REPO_ROOT, path);
       if (!isProductionSource(repoPath)) return [];
@@ -678,7 +662,7 @@ describe("locale consumer audit", () => {
     ).toEqual([]);
   }, REPO_SCAN_TIMEOUT_MS);
 
-  it.skipIf(!ENFORCED)("does not create customer-facing Zod errors from raw source literals", () => {
+  it("does not create customer-facing Zod errors from raw source literals", () => {
     const found = literalCreateZodErrorSites();
     expect(
       found,
@@ -695,7 +679,7 @@ describe("locale consumer audit", () => {
     ).toHaveLength(2);
   });
 
-  it.skipIf(!ENFORCED)("binds each locale consumer to its own domain", () => {
+  it("binds each locale consumer to its own domain", () => {
     const problems: string[] = [];
 
     for (const { file, imports } of DOMAIN_EXPECTATIONS) {
@@ -708,7 +692,11 @@ describe("locale consumer audit", () => {
 });
 
 describe("exception membership against the review base", () => {
-  it("adds no exception members beyond the review base and the reviewed additions", () => {
-    expect(unreviewedExceptionAdditions("locale-consumer-audit.test.ts")).toEqual([]);
-  });
+  it(
+    "adds no exception members beyond the review base and the reviewed additions",
+    () => {
+      expect(unreviewedExceptionAdditions("locale-consumer-audit.test.ts")).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
 });

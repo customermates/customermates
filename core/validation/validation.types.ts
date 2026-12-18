@@ -1,5 +1,3 @@
-import type { $ZodRawIssue } from "zod/v4/core";
-
 export enum CustomErrorCode {
   recordNotFound = "recordNotFound",
   recordTypeNotFound = "recordTypeNotFound",
@@ -321,9 +319,3 @@ export enum CustomErrorCode {
   operatorTrialEndRequired = "operatorTrialEndRequired",
   generic = "generic",
 }
-
-export type ZodLocaleModule = {
-  default: () => {
-    localeError: (issue: $ZodRawIssue) => string;
-  };
-};

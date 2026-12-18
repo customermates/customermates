@@ -17,7 +17,7 @@ import type { XlsxIssueCode, XlsxMember, XlsxRecordIndex } from "./xlsx-values";
 import type { XlsxRow } from "./xlsx-workbook";
 
 import { RECORD_IMPORT_LIMIT, RECORD_IMPORT_LINK_LIMIT } from "@/features/data-transfer/record-transfer.schema";
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "@/features/records/record-identity-provider";
 import {
   addressDisplayText,
   cleanAddressPart,

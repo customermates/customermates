@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
 import type { Prisma } from "@/generated/prisma";
-import type { ActivityKind } from "@/ee/messaging/activities/activities.schema";
-import type { RecordActivityIndexRow } from "@/ee/messaging/activities/record-activity-query";
+import type { ActivityKind } from "@/features/activities/activity-kinds";
+import type { RecordActivityIndexRow } from "@/features/activities/record-activity-query";
 import type { CalendarEventCore } from "../calendar.schema";
 
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
@@ -38,8 +38,9 @@ const { PrismaCalendarWriteAccessRepo } = await import("../prisma-calendar-write
 const { PrismaPlannerPersonalEventsRepo } = await import("../prisma-planner-personal-events.repository");
 const { BusyTimeReader } = await import("../busy-time.reader");
 const { DEFAULT_WORKING_HOURS } = await import("../working-hours");
-const { compileRecordActivityIndex } = await import("@/ee/messaging/activities/record-activity-query");
-const { RecordActivitiesInputSchema } = await import("@/ee/messaging/activities/record-activities.schema");
+const { compileRecordActivityIndex } = await import("@/features/activities/record-activity-query");
+const { RecordActivitiesInputSchema } = await import("@/features/activities/record-activities.schema");
+const { messagingActivityIndex } = await import("@/ee/messaging/activities/messaging-activity-index");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const cleanups: Array<() => Promise<unknown>> = [];
@@ -459,6 +460,7 @@ describeDatabase("calendar write access and event record links", { timeout: 60_0
             model,
             policy.access(model.types.map((type) => type.id)),
             available,
+            messagingActivityIndex,
           );
           const rows = await prisma.$queryRaw<RecordActivityIndexRow[]>(query);
           return rows.map((row) => row.id);

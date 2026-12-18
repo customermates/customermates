@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from "react";
+import type { CSSProperties } from "react";
 import type { ChipColor } from "@/constants/chip-colors";
 import type { PlannerEntry } from "@/features/planner/planner-entries";
 import type { CalendarWindow } from "@/core/data-view/calendar-view-config.schema";
@@ -36,11 +36,11 @@ import {
   CalendarDrag,
   CalendarResizeHandle,
   useCalendarDrag,
-  useCalendarDraggable,
+  useCalendarEntryButton,
 } from "../../records/[typeId]/components/record-calendar-drag";
 
-export type PlannerTimelineScale = "day" | "week";
-export type PlannerTimelineGroup = { id: string; label: string; color: ChipColor };
+type PlannerTimelineScale = "day" | "week";
+type PlannerTimelineGroup = { id: string; label: string; color: ChipColor };
 
 const GROUP_WIDTH = 208;
 const DAY_WIDTH = 36;
@@ -106,20 +106,15 @@ const TimelineBarView = observer(function TimelineBarView({
   onOpen: TimelineProps["onOpen"];
 }) {
   const t = useTranslations();
-  const drag = useCalendarDrag();
-  const row = store.items.find((candidate) => candidate.id === item.id);
-  const movable = Boolean(row && store.canMoveCalendarRecord(row));
-  const resizable = Boolean(row && movable && store.canResizeCalendarRecord(row));
   const id = `${item.id}:timeline`;
-  const { attributes, listeners, setNodeRef } = useCalendarDraggable({
-    id,
+  const { movable, resizable, pending, setNodeRef, props } = useCalendarEntryButton({
+    store,
     recordId: item.id,
-    edge: "move",
+    id,
     day: span.start,
-    disabled: !movable,
+    label: t("DataView.calendar.entryLabel", { name, date }),
+    onOpen: (target) => onOpen(item, target),
   });
-  const dragKeyDown = (listeners as { onKeyDown?: (event: ReactKeyboardEvent<HTMLElement>) => void } | undefined)
-    ?.onKeyDown;
   const inside = timelineLabelInside(span.span, dayWidth, name);
   const style: CSSProperties = {
     ...calendarEntryColorStyle(color),
@@ -132,36 +127,19 @@ const TimelineBarView = observer(function TimelineBarView({
     <CalendarEntryTooltip date={date} name={name} source={item.sourceLabel}>
       <div
         ref={setNodeRef}
-        {...(movable ? attributes : {})}
-        {...(movable ? listeners : {})}
-        aria-label={t("DataView.calendar.entryLabel", { name, date })}
-        aria-roledescription={movable ? t("DataView.calendar.movableEntry") : undefined}
+        {...props}
         className={cn(
           "group/entry absolute flex cursor-pointer select-none items-center rounded-md text-xs font-medium outline-none transition-[filter,box-shadow] hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
           span.continuesBefore && "rounded-l-none",
           span.continuesAfter && "rounded-r-none",
           movable && "touch-manipulation",
-          drag.pending.has(item.id) && "z-10 shadow-md ring-1 ring-ring/40",
+          pending && "z-10 shadow-md ring-1 ring-ring/40",
         )}
         data-calendar-entry={item.id}
         data-calendar-entry-end={item.entry.end}
         data-calendar-entry-start={item.entry.start}
         data-planner-timeline-bar=""
-        role="button"
         style={style}
-        tabIndex={0}
-        onClick={(event) => {
-          if (!drag.wasDragged()) onOpen(item, event.currentTarget);
-        }}
-        onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
-          if (event.key === "Enter" || (!movable && event.key === " ")) {
-            event.preventDefault();
-            onOpen(item, event.currentTarget);
-            return;
-          }
-          if (movable) dragKeyDown?.(event);
-        }}
       >
         {resizable && !span.continuesBefore && (
           <CalendarResizeHandle day={span.start} edge="start" id={id} recordId={item.id} />

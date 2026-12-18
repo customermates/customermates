@@ -90,12 +90,6 @@ export type GroupingResult = {
   partial?: boolean;
 };
 
-export function groupingForField(field: string | null | undefined): Grouping | null | undefined {
-  if (field === undefined) return undefined;
-
-  return field ? { field } : null;
-}
-
 export function encodeGroupingToken(grouping: Grouping): string {
   return grouping.bucket ? `${grouping.field}:${grouping.bucket}` : grouping.field;
 }

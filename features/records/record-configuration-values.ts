@@ -6,7 +6,7 @@ import type { RecordField, RecordModel, RecordScalar } from "./record-model.sche
 import type { StoredRecord } from "./record.repo";
 
 import { decodeRecordValue } from "./record-storage";
-import { normalizeRecordScalar } from "./record-write.service";
+import { normalizeRecordScalar } from "./record-value-normalization";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { canonicalRecordJson, compareRecordKey } from "./record-json";
 import { RecordDateTimeSchema } from "./record-model.schema";

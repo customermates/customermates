@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { useState } from "react";
 
+import { useMarketingTabs } from "@/components/marketing/use-marketing-tabs";
 import { cn } from "@/core/utils/cn";
 
 type Props = {
@@ -14,6 +15,7 @@ type Props = {
 
 export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
   const [active, setActive] = useState(0);
+  const { onTabKeyDown, panelId, tabId, tabRef } = useMarketingTabs(labels.length, setActive);
 
   return (
     <div>
@@ -25,11 +27,16 @@ export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
         {labels.map((name, index) => (
           <button
             key={name}
+            ref={tabRef(index)}
+            aria-controls={panelId(index)}
             aria-selected={index === active}
             className={cn("homepage-tab truncate", index === active && "homepage-tab-active")}
+            id={tabId(index)}
             role="tab"
+            tabIndex={index === active ? 0 : -1}
             type="button"
             onClick={() => setActive(index)}
+            onKeyDown={(event) => onTabKeyDown(event, index)}
           >
             {name}
           </button>
@@ -37,7 +44,13 @@ export function HomepageWorkspaceTabs({ label, labels, panels }: Props) {
       </div>
 
       {panels.map((panel, index) => (
-        <div key={labels[index]} hidden={index !== active} role="tabpanel">
+        <div
+          key={labels[index]}
+          aria-labelledby={tabId(index)}
+          hidden={index !== active}
+          id={panelId(index)}
+          role="tabpanel"
+        >
           {index === active ? panel : null}
         </div>
       ))}

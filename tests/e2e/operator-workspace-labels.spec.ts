@@ -1,17 +1,18 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
-import { expect, test } from "./fixtures";
+import { publicPath } from "./app-paths";
+import { cloudOnly, expect, test } from "./fixtures";
 import { openFilterPalette, pickPaletteField } from "./filter-palette";
 import { addBrowserWorkspace, createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
-import { e2eAppMode, expectHydrated } from "./workspace-switching";
+import { expectHydrated } from "./workspace-switching";
 
 test("operator labels stay consistent through lists, modals, filters, exports, audit and deletion", async ({
   page,
   database,
   workspace,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "The operator console is available in cloud mode only");
+  cloudOnly("The operator console is available in cloud mode only");
   test.setTimeout(240_000);
   await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
   const owner = await createBrowserWorkspace(database);
@@ -35,7 +36,7 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
     const emptyLabel = emptyId.slice(0, 8);
 
     await test.step("workspace labels and modal use the same identity, including save confirmation", async () => {
-      await page.goto("/en/operator/workspaces");
+      await page.goto(publicPath("/operator/workspaces"));
       await expectHydrated(page.locator("#operator-workspaces-filter"));
       for (const label of ["Browser workspace", firstLabel, secondLabel, emptyLabel])
         await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
@@ -66,7 +67,7 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
     });
 
     await test.step("user list, user modal and workspace filter distinguish workspaces of one owner", async () => {
-      await page.goto("/en/operator/users");
+      await page.goto(publicPath("/operator/users"));
       await expectHydrated(page.locator("#operator-users-filter"));
       await expect(page.getByText(firstLabel, { exact: true }).first()).toBeVisible();
       await expect(page.getByText(secondLabel, { exact: true }).first()).toBeVisible();
@@ -102,7 +103,7 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
     });
 
     await test.step("usage page and its downloaded CSV identify every workspace", async () => {
-      await page.goto("/en/operator/usage");
+      await page.goto(publicPath("/operator/usage"));
       await expectHydrated(page.locator("#operator-usage-page-month"));
       await page.getByRole("combobox", { name: "Month", exact: true }).click();
       const currentMonth = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(
@@ -143,14 +144,14 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
     });
 
     await test.step("audit rows show the same workspace label", async () => {
-      await page.goto("/en/operator/audit");
+      await page.goto(publicPath("/operator/audit"));
       await expect(page.getByText(firstLabel, { exact: true }).first()).toBeVisible();
       await expect(page.getByText("Workspace tags updated", { exact: true })).toBeVisible();
     });
 
     await test.step("narrow workspace columns preserve the identifying suffix in every operator list", async () => {
       for (const section of ["workspaces", "users", "audit"]) {
-        await page.goto(`/en/operator/${section}`);
+        await page.goto(publicPath(`/operator/${section}`));
         await expect(page.getByText(firstLabel, { exact: true }).first()).toBeVisible();
         const resize = page.getByRole("button", { name: /^Resize Workspace column\./ });
         await expectHydrated(resize);
@@ -189,7 +190,7 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
     });
 
     await test.step("deletion requires the selected workspace label and preserves its neighbour", async () => {
-      await page.goto("/en/operator/workspaces");
+      await page.goto(publicPath("/operator/workspaces"));
       await expectHydrated(page.locator("#operator-workspaces-filter"));
       await page.getByText(firstLabel, { exact: true }).first().click();
       await expect(page.getByRole("dialog")).toBeVisible();
@@ -229,7 +230,7 @@ test("operator labels stay consistent through lists, modals, filters, exports, a
         [owner.companyId],
       );
       expect(history.rows[0].workspaceLabel).toBe(owner.companyId.slice(0, 8));
-      await page.goto(`/en/operator/usage?month=${month}`);
+      await page.goto(publicPath(`/operator/usage?month=${month}`));
       await expect(
         page.locator("[data-operator-usage-page]").getByText(owner.companyId.slice(0, 8), { exact: true }),
       ).toBeVisible();
@@ -248,7 +249,7 @@ test("operator deletes an unnamed workspace whose owner email makes its label lo
   database,
   workspace,
 }) => {
-  test.skip(e2eAppMode() !== "cloud", "The operator console is available in cloud mode only");
+  cloudOnly("The operator console is available in cloud mode only");
   await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
   const owner = await createBrowserWorkspace(database);
   const email = `${randomUUID()}${"a".repeat(28)}@${"b".repeat(63)}.${"c".repeat(63)}.example`;
@@ -258,7 +259,7 @@ test("operator deletes an unnamed workspace whose owner email makes its label lo
     await database.query('UPDATE "Company" SET name=NULL WHERE id=$1', [owner.companyId]);
     await database.query('UPDATE "User" SET email=$2 WHERE id=$1', [owner.userId, email]);
     await database.query('UPDATE "AuthUser" SET email=$2 WHERE id=$1', [owner.authUserId, email]);
-    await page.goto("/en/operator/workspaces");
+    await page.goto(publicPath("/operator/workspaces"));
     await expectHydrated(page.locator("#operator-workspaces-filter"));
     await page.getByText(label, { exact: true }).first().click();
     const title = page.getByRole("dialog").getByRole("heading", { name: label }).last();

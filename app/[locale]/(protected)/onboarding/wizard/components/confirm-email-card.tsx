@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { useRouter } from "@/i18n/navigation";
-import { usePublicNavbarSignOut } from "@/app/components/navigation/use-public-navbar-sign-out";
+import { usePublicNavbarSignOut } from "@/app/components/public-navigation/use-public-navbar-sign-out";
 import { EmailCodeForm } from "@/app/[locale]/(public)/auth/verify-email/email-code-form";
 
 import { mailInboxFor } from "./mail-inbox-link";
@@ -26,7 +26,6 @@ function ConfirmEmailCardContent({ email }: Props) {
   return (
     <AppCard className="max-w-lg" id="onboarding-confirm-email">
       <CardHeroHeader
-        alt=""
         subtitle={t.rich("OnboardingWizard.confirmEmail.body", {
           email,
           strong: (chunks) => <strong className="font-medium text-foreground">{chunks}</strong>,

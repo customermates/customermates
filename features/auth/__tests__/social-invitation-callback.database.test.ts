@@ -43,7 +43,7 @@ describeDatabase("Google sign-in from an invitation link on PostgreSQL", { timeo
   let intent = "";
 
   async function socialSignIn(identity: Identity) {
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const callbackURL = `/auth/invitation?intent=${encodeURIComponent(intent)}`;
     const started = await auth.handler(
       new Request(`${BASE_URL}/api/auth/sign-in/social`, {

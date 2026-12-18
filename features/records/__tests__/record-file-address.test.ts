@@ -16,7 +16,8 @@ import {
 } from "../record-address";
 import { addressDisplayText, addressFromText } from "../record-address-value";
 import { recordFilterOperators } from "../record-filter";
-import { invalidRecordQueryPart, isRecordSortField } from "../record-query-validation";
+import { invalidRecordQueryPart } from "../record-query-validation";
+import { isRecordSortField } from "../record-columns";
 import { RecordQuerySchema } from "../record-query.schema";
 import { configurationInputValue } from "../record-configuration-values";
 import { recordDraftValue, recordInputValue } from "../record-input-value";

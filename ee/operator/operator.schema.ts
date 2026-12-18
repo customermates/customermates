@@ -3,6 +3,7 @@ import { z } from "zod";
 import { Status, SubscriptionPlan, SubscriptionStatus } from "@/generated/prisma";
 import { isWholeTenthOfCredit } from "@/core/commercial/agent-credits";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { OPERATOR_WORKSPACE_READ_ACTIONS as WORKSPACE_READ_ACTIONS } from "@/features/activities/operator-workspace-reads";
 
 const MAX_CREDITS = 1_000_000;
 const MAX_SIGNED_CREDITS = 1_000_000;
@@ -370,10 +371,6 @@ export const OPERATOR_READ_ACTIONS = [
   OPERATOR_AUDIT_ACTION.adConversionExportRead,
 ] as const;
 
-export const OPERATOR_WORKSPACE_READ_ACTIONS = [
-  OPERATOR_AUDIT_ACTION.userDetailRead,
-  OPERATOR_AUDIT_ACTION.workspaceRead,
-  OPERATOR_AUDIT_ACTION.billingUsageRead,
-] as const;
+export const OPERATOR_WORKSPACE_READ_ACTIONS: readonly OperatorReadAction[] = WORKSPACE_READ_ACTIONS;
 
 export type OperatorReadAction = (typeof OPERATOR_READ_ACTIONS)[number];

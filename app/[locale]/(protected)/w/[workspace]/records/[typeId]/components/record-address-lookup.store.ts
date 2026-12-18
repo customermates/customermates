@@ -3,6 +3,7 @@ import type { AddressDraftParts } from "@/features/records/record-input-value";
 
 import { action, makeObservable, observable, runInAction } from "mobx";
 
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { Debouncer, SEARCH_DEBOUNCE_MS } from "@/core/utils/debounce";
 import { lookupAddressAction, verifyAddressAction } from "../../actions";
@@ -89,6 +90,7 @@ export class RecordAddressLookupStore {
       result = await lookupAddressAction({ query, limit: ADDRESS_SEARCH_LIMIT });
     } catch (error) {
       if (notifyIfWorkspaceChanged(error)) return;
+      captureApplicationError(error);
     }
     if (notifyIfWorkspaceChanged(result)) return;
     runInAction(() => {
@@ -116,6 +118,7 @@ export class RecordAddressLookupStore {
       result = await verifyAddressAction(parts);
     } catch (error) {
       if (notifyIfWorkspaceChanged(error)) return;
+      captureApplicationError(error);
     }
     if (notifyIfWorkspaceChanged(result)) return;
     runInAction(() => {

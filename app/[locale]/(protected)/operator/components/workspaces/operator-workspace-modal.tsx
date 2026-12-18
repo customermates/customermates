@@ -11,9 +11,9 @@ import { Trash2 } from "lucide-react";
 
 import { SubscriptionPlan as SubscriptionPlanEnum } from "@/generated/prisma";
 import { MAX_ENTERPRISE_FILE_STORAGE_GB_PER_USER } from "@/ee/operator/operator.schema";
-import { GIB } from "@/core/commercial/plan-catalog";
+import { ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER, GIB } from "@/core/commercial/plan-catalog";
 
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppCard } from "@/components/card/app-card";
@@ -418,7 +418,11 @@ export const OperatorWorkspaceModal = observer(function OperatorWorkspaceModal({
                 <div className="space-y-1">
                   <h3 className="text-x-sm font-medium">{t("OperatorWorkspaces.fileStorage.title")}</h3>
 
-                  <p className="text-xs text-muted-foreground">{t("OperatorWorkspaces.fileStorage.description")}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {t("OperatorWorkspaces.fileStorage.description", {
+                      size: ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER / GIB,
+                    })}
+                  </p>
                 </div>
 
                 <div className="flex items-end gap-2">

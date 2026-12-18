@@ -45,7 +45,7 @@ async function memberFacingActions() {
   const account = await import("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions");
   const channels = await import("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/channels/actions");
   const records = await import("@/app/[locale]/(protected)/w/[workspace]/records/actions");
-  const search = await import("@/app/[locale]/(protected)/w/[workspace]/search/actions");
+  const search = await import("@/app/components/global-search/actions");
   const agentChat = await import("@/app/components/agent-chat/actions");
   const wiki = await import("@/app/[locale]/(protected)/w/[workspace]/wiki/actions");
   const setup = await import("@/app/[locale]/(protected)/onboarding/wizard/workspace-setup-actions");
@@ -171,7 +171,7 @@ describeDatabase("member-facing server actions in a tab whose workspace is gone"
 
   beforeAll(async () => {
     await client.connect();
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     secret = (await auth.$context).secret;
   });
 

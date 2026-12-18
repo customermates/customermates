@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { WorkspaceGeneratorSection } from "../../components/workspace-generator-section";
 import { LandingHero } from "@/components/marketing/landing-hero";
 import { ProductFilm } from "@/components/marketing/product-film";
 import { PageUpdatedAt } from "@/components/marketing/page-updated-at";
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { ComparisonTable } from "@/components/marketing/comparison-table";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { PageEnding } from "@/components/marketing/page-ending";
@@ -50,9 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CompetitorComparePage({ params }: Props) {
-  await enableStaticLocale(params);
-
-  const locale = await getLocale();
+  const locale = await enableStaticLocale(params);
   const t = await getTranslations("StructuredData.breadcrumb");
   const eyebrows = await compareEyebrows();
   const { competitor } = await params;
@@ -64,7 +62,7 @@ export default async function CompetitorComparePage({ params }: Props) {
   const components = getMDXComponents();
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <JsonLd
         schema={[
           breadcrumbListSchema([

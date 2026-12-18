@@ -19,7 +19,7 @@ const metadata = vi.hoisted(() => ({
 }));
 
 vi.mock("better-auth/plugins", () => ({ oAuthProtectedResourceMetadata: () => metadata.handler }));
-vi.mock("@/core/auth/better-auth", () => ({ auth: {} }));
+vi.mock("@/features/auth/better-auth", () => ({ auth: {} }));
 vi.mock("@/env", () => ({ env: { BASE_URL: "http://localhost:4000" } }));
 
 import { GET } from "../route";

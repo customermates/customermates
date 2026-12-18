@@ -4,13 +4,14 @@ import type { FormEvent } from "react";
 import type { ConfirmationSentence } from "./confirmation-sentence";
 import type { MovedToTrash } from "@/features/trash/moved-to-trash";
 
+import { action, makeObservable } from "mobx";
+
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { isMovedToTrash } from "@/features/trash/moved-to-trash";
 
 export interface DeleteConfirmationData {
   title: string;
   message: string;
-  entityName?: string;
   confirmLabel?: string;
   confirmVariant?: "default" | "destructive";
   details?: Array<string | ConfirmationSentence>;
@@ -32,7 +33,12 @@ export class DeleteConfirmationModalStore extends BaseModalStore<DeleteConfirmat
       message: "",
       onConfirm: () => Promise.resolve(false),
     });
+    makeObservable(this, { setSuccessKey: action });
   }
+
+  setSuccessKey = (successKey: string) => {
+    this.form.successKey = successKey;
+  };
 
   protected override prepareToClose(): boolean {
     this.sessionGeneration += 1;

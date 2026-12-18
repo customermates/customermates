@@ -1,4 +1,4 @@
-import type { FieldModalStore } from "./field-modal";
+import type { FieldModalStore } from "./field-modal.store";
 import type { OptionAttributeColumn, OptionAttributeType } from "./field-option-columns";
 
 import { action, makeObservable } from "mobx";

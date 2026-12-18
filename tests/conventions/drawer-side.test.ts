@@ -3,7 +3,7 @@ import { join, relative } from "path";
 import ts from "typescript";
 import { describe, it, expect } from "vitest";
 
-import { REPO_ROOT, parseSource, readSourceText, walkFiles } from "./walk";
+import { REPO_ROOT, UI_DIRECTORIES, parseSource, readSourceText, walkFiles } from "./walk";
 
 function sideAttributes(file: string, tagName: string) {
   const source = parseSource(file, readSourceText(file));
@@ -28,13 +28,13 @@ function sideAttributes(file: string, tagName: string) {
   return found;
 }
 
-const PUBLIC_NAVBAR = "app/components/public-navbar.tsx";
+const PUBLIC_NAVBAR = "app/components/public-navigation/public-navbar.tsx";
 
-const sources = ["app", "components"].flatMap((folder) =>
+const sources = UI_DIRECTORIES.flatMap((folder) =>
   walkFiles(join(REPO_ROOT, folder), (path) => path.endsWith(".tsx")),
 );
 
-describe("drawer side placement (rule 60: every drawer opens from the right)", () => {
+describe("sheet side placement (rule 60: every sheet opens from the right)", () => {
   it("opens the shared AppModal sheet from the right only", () => {
     expect(sideAttributes(join(REPO_ROOT, "components/modal/app-modal.tsx"), "SheetContent")).toEqual([
       expect.objectContaining({ value: "right" }),
@@ -50,7 +50,7 @@ describe("drawer side placement (rule 60: every drawer opens from the right)", (
     expect(source).toContain("inset-0 h-dvh max-h-none");
   });
 
-  it("never lets an AppModal caller choose a drawer side", () => {
+  it("never lets an AppModal caller choose a sheet side", () => {
     const offenders = sources.flatMap((file) =>
       sideAttributes(file, "AppModal").map(({ line }) => `${relative(REPO_ROOT, file)}:${line}`),
     );
@@ -69,7 +69,7 @@ describe("drawer side placement (rule 60: every drawer opens from the right)", (
     expect(offenders).toEqual([]);
   });
 
-  it("opens the record drawer as a shared AppModal sheet", () => {
+  it("opens the record sheet as a shared AppModal sheet", () => {
     const source = readSourceText(
       join(REPO_ROOT, "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.tsx"),
     );

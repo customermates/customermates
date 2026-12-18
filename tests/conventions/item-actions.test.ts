@@ -2,7 +2,7 @@ import { join, relative } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, readSourceText, walkFiles } from "./walk";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, UI_DIRECTORIES, readSourceText, walkFiles } from "./walk";
 
 const SHARED_COMPONENT = "components/ui/item-actions.tsx";
 
@@ -13,8 +13,7 @@ const WIDTH_BASED_HIDING = /\b(?:sm|md|lg|xl|2xl):opacity-0\b/;
 
 const POINTER_VISIBILITY = /\b(?:any-)?pointer-(?:fine|coarse):|\b(?:fine-hover|touch-input):/;
 
-const sources = ["app", "components"]
-  .flatMap((folder) => walkFiles(join(REPO_ROOT, folder), (path) => path.endsWith(".tsx")))
+const sources = UI_DIRECTORIES.flatMap((folder) => walkFiles(join(REPO_ROOT, folder), (path) => path.endsWith(".tsx")))
   .map((path) => ({ file: relative(REPO_ROOT, path), text: readSourceText(path) }));
 
 function offendingLines(pattern: RegExp, files: typeof sources) {

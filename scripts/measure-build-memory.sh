@@ -25,7 +25,9 @@ while (($#)); do
     *) echo "Unknown option $1" >&2; exit 2 ;;
   esac
 done
-(($#)) || set -- env VERCEL=1 NEXT_BUILD_HEAP_MB=4096 yarn build
+vercel_heap="$(sed -n 's/^export NEXT_BUILD_HEAP_MB="\${NEXT_BUILD_HEAP_MB:-\([0-9]*\)}"$/\1/p' "$(dirname "$0")/vercel-build.sh")"
+[[ -n "$vercel_heap" ]] || { echo "Cannot read the NEXT_BUILD_HEAP_MB default from scripts/vercel-build.sh" >&2; exit 2; }
+(($#)) || set -- env VERCEL=1 NEXT_BUILD_HEAP_MB="$vercel_heap" yarn build
 
 available="$(nproc)"
 if ((cores > available)); then

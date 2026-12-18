@@ -290,12 +290,6 @@ describe("Codex", () => {
     expect(invocation.args).toContain("read-only");
   });
 
-  it.todo(
-    "not verified without a client run: which tools 0.169.0 offers the model with these flags (codex features list keeps unified_exec on whatever is passed)",
-  );
-
-  it.todo("not verified without a client run: the workspace MCP tools still work with apps, plugins and hooks off");
-
   it("passes the job key through the environment, never on the command line", () => {
     const invocation = codexAdapter.prepare(INPUT);
 

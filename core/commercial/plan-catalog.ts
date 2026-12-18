@@ -39,6 +39,7 @@ export type PlanUsageLimits = {
 
 export const MIB = 1024 ** 2;
 export const GIB = 1024 ** 3;
+export const ENTERPRISE_DEFAULT_FILE_STORAGE_BYTES_PER_USER = 50 * GIB;
 export const HOSTED_AI_BASE_CREDITS_PER_ACTIVE_USER = 100;
 
 function hostedAiUsage<const Multiplier extends number>(multiplier: Multiplier) {

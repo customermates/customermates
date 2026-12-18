@@ -5,7 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { SignInEntryForm } from "./sign-in-entry-form";
 
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
-import { enabledSocialProviders } from "@/core/auth/better-auth";
+import { enabledSocialProviders } from "@/features/auth/better-auth";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 
 type Props = {

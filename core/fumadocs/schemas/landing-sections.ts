@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { SOLUTION_IDS } from "@/core/solutions/solution-catalog";
+
 import { useCasesSchema } from "./use-cases";
 
 export const LANDING_CAPTURES = [
@@ -15,18 +17,6 @@ export const LANDING_CAPTURES = [
 ] as const;
 export type LandingCapture = (typeof LANDING_CAPTURES)[number];
 
-export const LANDING_STAGE_SOLUTIONS = [
-  "agencies",
-  "client-management",
-  "consultants",
-  "freelancers",
-  "linkedin-crm",
-  "sales-pipeline",
-  "smb",
-  "startups",
-  "whatsapp-crm",
-] as const;
-
 const landingStepSchema = z.strictObject({
   description: z.string(),
   title: z.string(),
@@ -36,7 +26,7 @@ export const landingVisualSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("stage"),
     prompt: z.string().optional(),
-    solution: z.enum(LANDING_STAGE_SOLUTIONS),
+    solution: z.enum(SOLUTION_IDS),
   }),
   z.strictObject({ kind: z.literal("followUp") }),
   z.strictObject({ kind: z.literal("os") }),

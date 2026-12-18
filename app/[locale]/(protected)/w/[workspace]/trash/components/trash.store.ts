@@ -13,7 +13,7 @@ import type {
   TrashRestoreBlocker,
 } from "@/features/trash/trash.schema";
 
-import { action, makeObservable, observable, runInAction } from "mobx";
+import { action, makeObservable, observable } from "mobx";
 import { toast } from "sonner";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
@@ -323,9 +323,7 @@ export class TrashStore extends BaseDataViewStore<TrashItemDto> {
     let successKey = "Trash.deletedPermanently";
     if (result.pendingItemIds.length) successKey = "Trash.deletionPending";
     if (result.failedItemIds.length) successKey = "Trash.deletionPartlyFailed";
-    runInAction(() => {
-      this.rootStore.deleteConfirmationModalStore.form.successKey = successKey;
-    });
+    this.rootStore.deleteConfirmationModalStore.setSuccessKey(successKey);
   }
 
   private afterPermanentDelete = async () => {

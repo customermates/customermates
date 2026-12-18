@@ -3,7 +3,7 @@ import type { RecordIdentityProvider } from "@/generated/prisma";
 import { z } from "zod";
 
 import { normalizePhoneNumber } from "@/core/utils/phone-number";
-import { HANDLE_PROVIDERS, isEmailProvider, isPhoneProvider } from "@/ee/messaging/provider";
+import { HANDLE_PROVIDERS, isEmailProvider, isPhoneProvider } from "./record-identity-provider";
 
 const FACEBOOK_RESERVED_PATHS = [
   "ads",

@@ -4,7 +4,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { appPath } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { localE2eEnvironment } from "./local-environment";
-import { test, expect } from "./fixtures";
+import { test, expect, desktopOnly } from "./fixtures";
 
 const Page = z.object({ id: z.uuid(), title: z.string(), updatedAt: z.string() });
 const Graph = z.object({
@@ -27,9 +27,8 @@ test("opens the Knowledge Base as a map and a page in the side sheet records ope
   playwright,
   database,
   workspace,
-  isMobile,
 }) => {
-  test.skip(isMobile, "The map is a desktop view; a phone opens the page list.");
+  desktopOnly("The map is a desktop view; a phone opens the page list.");
   const { baseUrl } = localE2eEnvironment();
   const { key } = await mintApiKey(database, workspace, "Wiki map verification");
   const api = await playwright.request.newContext({ baseURL: baseUrl, extraHTTPHeaders: { "x-api-key": key } });
@@ -189,9 +188,8 @@ test("switches between the map and the page list with full-page content, and rem
   playwright,
   database,
   workspace,
-  isMobile,
 }) => {
-  test.skip(isMobile, "A phone always opens the page list; the switch is a desktop control.");
+  desktopOnly("A phone always opens the page list; the switch is a desktop control.");
   const { baseUrl } = localE2eEnvironment();
   const { key } = await mintApiKey(database, workspace, "Wiki views verification");
   const api = await playwright.request.newContext({ baseURL: baseUrl, extraHTTPHeaders: { "x-api-key": key } });

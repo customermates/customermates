@@ -1,7 +1,7 @@
 import type { ComparisonColumn } from "@/components/marketing/responsive-comparison-table";
 
 import { AppImage } from "@/components/shared/app-image";
-import { ORGANIZATION_NAME } from "@/core/seo/schemas";
+import { BRAND_NAME } from "@/core/seo/branded-title";
 import { ResponsiveComparisonTable } from "@/components/marketing/responsive-comparison-table";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { SectionHeader } from "@/components/marketing/section-header";
@@ -31,10 +31,10 @@ export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sect
     {
       featured: true,
       key: "source",
-      label: ORGANIZATION_NAME,
+      label: BRAND_NAME,
       header: (
         <AppImage
-          alt={ORGANIZATION_NAME}
+          alt={BRAND_NAME}
           className="mx-auto h-auto w-full max-w-[130px]"
           height={27}
           src="customermates.svg"

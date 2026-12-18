@@ -1,13 +1,10 @@
 import type { MessagingService } from "@/ee/messaging/messaging.service";
+import type { DeleteOrphanedUnipileAccountsRepo } from "./delete-orphaned-unipile-accounts.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 
 const ORPHAN_MIN_AGE_MS = 24 * 60 * 60 * 1000;
 const MAX_DELETIONS_PER_RUN = 20;
-
-export abstract class DeleteOrphanedUnipileAccountsRepo {
-  abstract findActiveUnipileAccountIdsUnscoped(): Promise<string[]>;
-}
 
 @SystemInteractor
 export class DeleteOrphanedUnipileAccountsInteractor {

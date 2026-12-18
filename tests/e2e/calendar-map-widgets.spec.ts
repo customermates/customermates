@@ -5,6 +5,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { findSolution } from "../../core/solutions/solution-catalog";
 import { appPath } from "./app-paths";
 import { DEMO_COMPANY_ID, DEMO_MEMBERS, DEMO_SLUG, expect, test } from "./demo-seed";
+import { desktopOnly } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 
 const DASHBOARD = appPath(DEMO_SLUG, "/dashboard");
@@ -156,8 +157,8 @@ test("the widget builder creates a map widget and an upcoming calendar widget", 
   page,
   database,
   errors,
-}, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "The builder's phone layout is covered by the widget control specs");
+}) => {
+  desktopOnly("The builder's phone layout is covered by the widget control specs");
   test.setTimeout(180000);
   const names = [`Map from the builder ${Date.now()}`, `Upcoming from the builder ${Date.now()}`];
   try {

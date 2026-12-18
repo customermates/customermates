@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import type { Page } from "@playwright/test";
 
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { RecordOperationResultSchema } from "../../features/records/record-query.schema";
@@ -85,9 +85,8 @@ test("sub-list phone rows open the record on tap", async ({ page, companyId }) =
 test("the row's More actions trigger sits on a solid surface on keyboard focus and on hover", async ({
   page,
   companyId,
-  isMobile,
 }) => {
-  test.skip(isMobile, "Touch shows no More actions trigger; a long press on the row opens the same menu");
+  desktopOnly("Touch shows no More actions trigger; a long press on the row opens the same menu");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
   const id = (key: string) => presetId(companyId, key);

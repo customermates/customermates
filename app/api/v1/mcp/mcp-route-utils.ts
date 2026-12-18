@@ -23,7 +23,7 @@ import { requestAddress } from "@/core/network/request-address";
 import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 import { exemptCurrentRequestFromIntegrationLimit } from "@/ee/subscription/integration-request-limiter";
 import { MCP_ENDPOINT_PATH, mcpProtectedResourceMetadataUrl } from "@/features/auth/mcp-resource";
-import { AGENT_RECORD_WRITE_TOOLS } from "@/features/onboarding-funnel/record-agent-connected.interactor";
+import { AGENT_RECORD_WRITE_TOOLS } from "@/features/onboarding-funnel/agent-record-write-tools";
 import { runInCausation } from "@/core/decorators/causation-context";
 import { agentJobToolRefusal } from "@/features/agent-runners/agent-job-tool-gate";
 import {
@@ -375,7 +375,7 @@ type McpRpcCall = { method?: unknown; id?: unknown; params?: unknown };
 
 type McpToolCallTarget = { name: string | null; workspace: string | null };
 
-export type McpToolCallInfo = {
+type McpToolCallInfo = {
   toolCall: boolean;
   singleToolCallId: string | number | null;
   calls: McpToolCallTarget[];
@@ -416,7 +416,7 @@ const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
   "tools/list",
 ]);
 
-export async function isPublicDiscoveryRequest(request: Request): Promise<boolean> {
+async function isPublicDiscoveryRequest(request: Request): Promise<boolean> {
   const messages = await readRpcMessages(request);
   return (
     messages !== null &&

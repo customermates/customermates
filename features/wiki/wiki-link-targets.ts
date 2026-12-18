@@ -2,10 +2,7 @@ import { parseMarkdownToJSON } from "@/components/editor/editor.utils";
 import { isWorkspaceSlugSegment } from "@/core/navigation/workspace-paths";
 import { routingLocaleFromUrlSegment } from "@/i18n/locale-registry";
 
-import { isWikiTargetInWorkspace, parseWikiPageHref } from "./wiki-links";
-
-const UUID_SOURCE =
-  "(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)";
+import { isWikiTargetInWorkspace, parseWikiPageHref, UUID_SOURCE } from "./wiki-links";
 const RECORD_PATH_PATTERN = new RegExp(
   `^/(?:([a-z]{2})/)?(?:w/([^/?#]+)/)?records/(${UUID_SOURCE})(?:/(${UUID_SOURCE}))?/?(?:[?#].*)?$`,
   "iu",

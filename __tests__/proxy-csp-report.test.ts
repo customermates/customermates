@@ -14,7 +14,7 @@ vi.mock("@/i18n/routing", () => ({
 vi.mock("@/env", () => ({
   env: { APP_MODE: "cloud", AUTH_ALLOWED_HOSTS: ["localhost:4000"], BASE_URL: "http://localhost:4000" },
 }));
-vi.mock("@/core/auth/better-auth", () => ({ auth: { api: { getSession } } }));
+vi.mock("@/features/auth/better-auth", () => ({ auth: { api: { getSession } } }));
 
 import proxy, { config } from "@/proxy";
 import { IMAGE_SOURCE_REPORT_PATH } from "@/core/config/image-source-report";

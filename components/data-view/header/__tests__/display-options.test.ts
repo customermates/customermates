@@ -39,7 +39,7 @@ vi.mock("@/components/data-view/use-filter-field-label", () => ({
   useFilterFieldLabel: () => (field: string) =>
     field === "organizationIds" ? "Account" : `Common.filters.fields.${field}`,
 }));
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/responsive-overlay", () => ({
   ResponsiveOverlay: ({ children, title, trigger }: { children: ReactNode; title: ReactNode; trigger: ReactNode }) =>
     createElement("div", null, trigger, createElement("h2", { "data-slot": "overlay-title" }, title), children),
 }));

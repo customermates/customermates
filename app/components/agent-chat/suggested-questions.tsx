@@ -16,6 +16,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 
 import { Button } from "@/components/ui/button";
 
+import { useAgentChatStore } from "./agent-chat-store-context";
 import { focusAgentComposer } from "./chat-ui";
 
 const SUGGESTION_ICONS = [
@@ -42,15 +43,9 @@ const clientHydrationSnapshot = () => true;
 const serverHydrationSnapshot = () => false;
 
 export const AgentStarterActions = observer(function AgentStarterActions({ fallback, ...props }: Props) {
-  const { agentChatStore: store, userStore } = useRootStore();
+  const store = useAgentChatStore();
   const hydrated = useSyncExternalStore(subscribeToHydration, clientHydrationSnapshot, serverHydrationSnapshot);
-  if (
-    !hydrated ||
-    store?.enabled !== true ||
-    store.usage?.blockedReason ||
-    !userStore ||
-    (!props.state && !store.counts)
-  )
+  if (!hydrated || !store.enabled || store.usage?.blockedReason || (!props.state && !store.counts))
     return fallback ?? null;
 
   return <AvailableAgentStarterActions {...props} />;
@@ -61,7 +56,8 @@ const AvailableAgentStarterActions = observer(function AvailableAgentStarterActi
   state: explicitState,
   surface = "chat",
 }: Omit<Props, "fallback">) {
-  const { agentChatStore: store, userStore, recordWorkspaceStore } = useRootStore();
+  const store = useAgentChatStore();
+  const { userStore, recordWorkspaceStore } = useRootStore();
   const t = useTranslations();
   const pathname = usePathname();
 
@@ -124,7 +120,3 @@ const AvailableAgentStarterActions = observer(function AvailableAgentStarterActi
     </div>
   );
 });
-
-export function SuggestedQuestions() {
-  return <AgentStarterActions />;
-}

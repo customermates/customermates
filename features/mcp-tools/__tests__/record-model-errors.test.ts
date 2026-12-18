@@ -17,7 +17,7 @@ vi.mock("@/core/di", () => ({
   getGetRecordInteractor: () => ({ invoke: mocks.read }),
 }));
 
-const { queryRecordsV2Tool, mutateRecordV2Tool } = await import("../record-model.mcp-tools");
+const { queryRecordsTool, mutateRecordTool } = await import("../record-model.mcp-tools");
 
 describe("record MCP error guidance", () => {
   it("names the invalid filter and its accepted value shape", async () => {
@@ -28,7 +28,7 @@ describe("record MCP error guidance", () => {
         error: CustomErrorCode.recordValueInvalid,
       }),
     });
-    const input = queryRecordsV2Tool.inputSchema.parse({
+    const input = queryRecordsTool.inputSchema.parse({
       typeId: randomUUID(),
       filters: [
         { fieldId: randomUUID(), operator: "empty", value: null },
@@ -40,7 +40,7 @@ describe("record MCP error guidance", () => {
         },
       ],
     });
-    const result = await queryRecordsV2Tool.execute(input);
+    const result = await queryRecordsTool.execute(input);
     expect(result).toMatchObject({
       text: expect.stringContaining(`filters[1] on ${fieldId} with in is invalid`),
     });
@@ -58,11 +58,11 @@ describe("record MCP error guidance", () => {
         error: CustomErrorCode.recordValueInvalid,
       }),
     });
-    const input = queryRecordsV2Tool.inputSchema.parse({
+    const input = queryRecordsTool.inputSchema.parse({
       typeId,
       filters: [{ fieldId, operator: "eq", value: { kind: "text", value: "Lost" } }],
     });
-    const result = await queryRecordsV2Tool.execute(input);
+    const result = await queryRecordsTool.execute(input);
     expect(result).toMatchObject({
       text: expect.stringContaining("{kind: 'select', value: optionId}"),
     });
@@ -81,11 +81,11 @@ describe("record MCP error guidance", () => {
         { error: CustomErrorCode.recordQueryFieldUnknown },
       ),
     });
-    const input = queryRecordsV2Tool.inputSchema.parse({
+    const input = queryRecordsTool.inputSchema.parse({
       typeId: randomUUID(),
       fields: [fieldId],
     });
-    const result = await queryRecordsV2Tool.execute(input);
+    const result = await queryRecordsTool.execute(input);
     expect(result).toMatchObject({ text: expect.stringContaining(fieldId) });
     expect(result).toMatchObject({
       text: expect.stringContaining("fields as an array"),
@@ -102,12 +102,12 @@ describe("record MCP error guidance", () => {
       }),
     });
     mocks.read.mockResolvedValueOnce({ ok: true, data: { version: 4 } });
-    const input = mutateRecordV2Tool.inputSchema.parse({
+    const input = mutateRecordTool.inputSchema.parse({
       expectedRevision: 1,
       idempotencyKey: randomUUID(),
       mutation: { action: "update", ref, expectedVersion: 1, fields: [] },
     });
-    const result = await mutateRecordV2Tool.execute(input);
+    const result = await mutateRecordTool.execute(input);
     expect(result).toMatchObject({
       text: expect.stringContaining("Read the record again and retry"),
     });
@@ -118,7 +118,7 @@ describe("record MCP error guidance", () => {
   });
 
   it("describes the rich text write format", () => {
-    expect(mutateRecordV2Tool.description).toContain("documentJson");
-    expect(mutateRecordV2Tool.description).toContain("Markdown is returned on read");
+    expect(mutateRecordTool.description).toContain("documentJson");
+    expect(mutateRecordTool.description).toContain("Markdown is returned on read");
   });
 });

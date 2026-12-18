@@ -8,10 +8,10 @@ import { observer } from "mobx-react-lite";
 import {
   resolveFilterDateGranularity,
   resolveFilterValueClass,
-} from "@/components/data-view/filter-modal/filter-value-class";
-import { FilterInputDaysCount } from "@/components/data-view/filter-modal/inputs/filter-input-days-count";
-import { FilterInputIsoDate } from "@/components/data-view/filter-modal/inputs/filter-input-iso-date";
-import { FilterInputIsoDateRange } from "@/components/data-view/filter-modal/inputs/filter-input-iso-date-range";
+} from "@/components/data-view/filter-palette/filter-value-class";
+import { FilterInputDaysCount } from "@/components/data-view/filter-palette/inputs/filter-input-days-count";
+import { FilterInputIsoDate } from "@/components/data-view/filter-palette/inputs/filter-input-iso-date";
+import { FilterInputIsoDateRange } from "@/components/data-view/filter-palette/inputs/filter-input-iso-date-range";
 
 type Props = {
   field: string;

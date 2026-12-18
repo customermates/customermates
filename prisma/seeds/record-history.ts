@@ -1,12 +1,13 @@
-import { calculationDependencyHash } from "@/features/records/configuration.service";
+import { calculationDependencyHash } from "@/features/records/calculation-dependency-hash";
 import { recordChannelsField } from "@/features/records/record-channels";
 import { recordEventChanges, historyPublications } from "@/features/records/record-journal";
 import { compareRecordKey } from "@/features/records/record-json";
 import { type RecordModel, type RecordRef, type RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordHistorySnapshot } from "@/features/records/record-event.schema";
-import type { EventVia } from "@/features/event/event-via";
+import type { EventVia } from "@/core/types/event-via";
 import { decodeRecordValue } from "@/features/records/record-storage";
 import type { Prisma, PrismaClient } from "@/generated/prisma";
+import { SEED_TRANSACTION_OPTIONS } from "./helpers";
 
 const factsByModel = new WeakMap<RecordModel, Map<string, { publications: unknown; dependencyHash: unknown }>>();
 
@@ -238,22 +239,19 @@ export async function writeSyntheticRecordHistory(
       }),
     );
   }
-  await prisma.$transaction(
-    async (tx) => {
-      await tx.eventLog.deleteMany({ where: { companyId, id: { startsWith: `${prefix}-` } } });
-      for (let start = 0; start < memory.events.length; start += 1000)
-        await tx.eventLog.createMany({ data: memory.events.slice(start, start + 1000) });
-      const rows = [...versions.values()];
-      if (rows.length) {
-        const typeIds = rows.map((entry) => entry.typeId);
-        const recordIds = rows.map((entry) => entry.recordId);
-        const counts = rows.map((entry) => entry.version);
-        await tx.$executeRaw`
+  await prisma.$transaction(async (tx) => {
+    await tx.eventLog.deleteMany({ where: { companyId, id: { startsWith: `${prefix}-` } } });
+    for (let start = 0; start < memory.events.length; start += 1000)
+      await tx.eventLog.createMany({ data: memory.events.slice(start, start + 1000) });
+    const rows = [...versions.values()];
+    if (rows.length) {
+      const typeIds = rows.map((entry) => entry.typeId);
+      const recordIds = rows.map((entry) => entry.recordId);
+      const counts = rows.map((entry) => entry.version);
+      await tx.$executeRaw`
           UPDATE "CrmRecord" AS record SET "version" = row.version
           FROM unnest(${typeIds}::text[], ${recordIds}::text[], ${counts}::int[]) AS row(type_id, id, version)
           WHERE record."companyId" = ${companyId} AND record."typeId" = row.type_id AND record."id" = row.id`;
-      }
-    },
-    { maxWait: 60000, timeout: 600000 },
-  );
+    }
+  }, SEED_TRANSACTION_OPTIONS);
 }

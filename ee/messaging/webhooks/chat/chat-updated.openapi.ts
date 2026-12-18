@@ -22,7 +22,7 @@ export const WebhookMessagingChatUpdatedSchema = EventEnvelopeSchema.extend({
 export const webhookMessagingChatUpdatedOperation: ZodOpenApiOperationObject = {
   operationId: "webhookMessagingChatUpdated",
   summary: "Chat Updated",
-  description: "Sent when a chat thread's provider attributes change (name, mute state, read state).",
+  description: "Sent when a chat thread's provider attributes change (name, description or type).",
   tags: ["webhooks"],
   requestBody: {
     content: {

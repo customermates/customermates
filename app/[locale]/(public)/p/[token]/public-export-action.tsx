@@ -4,7 +4,7 @@ import { Check, Download } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { ResponsiveOverlay } from "@/components/modal";
+import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
 import { Button } from "@/components/ui/button";
 import { publicSignupHref } from "@/core/utils/public-signup";
 

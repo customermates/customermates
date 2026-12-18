@@ -8,6 +8,7 @@ import { RecordCalculationService, type CalculationRecordRepo } from "@/features
 import { encodeRecordValue, recordJson } from "@/features/records/record-storage";
 import type { SeedContext } from "./context";
 import { SYNTHETIC_CUSTOM_ROLES } from "./roles";
+import { SEED_TRANSACTION_OPTIONS } from "./helpers";
 
 /**
  * The seed builds each demo workspace on its exact record model. A workspace stored on another model (an older seed,
@@ -20,25 +21,21 @@ export async function resetOutdatedSyntheticWorkspace(
   companyId: string,
   proposed: RecordModel,
 ): Promise<boolean> {
-  return prisma.$transaction(
-    async (tx) => {
-      const state = await tx.recordSchemaState.findUnique({ where: { companyId } });
-      if (!state) return false;
-      if (state.activeOperationId) throw new Error("Cannot seed records while a CRM operation is active");
-      const revision = await tx.recordSchemaRevision.findUnique({
-        where: { companyId_revision: { companyId, revision: state.revision } },
-      });
-      const stored = revision && RecordModelSchema.safeParse(revision.snapshot);
-      if (stored?.success && isDeepStrictEqual(stored.data, RecordModelSchema.parse(recordJson(proposed))))
-        return false;
-      // Record event subscriptions restrict deleting their record type, so they go before the company cascade.
-      await tx.recordEventSubscription.deleteMany({ where: { companyId } });
-      await tx.publicForm.deleteMany({ where: { companyId } });
-      await tx.company.delete({ where: { id: companyId } });
-      return true;
-    },
-    { maxWait: 60000, timeout: 600000 },
-  );
+  return prisma.$transaction(async (tx) => {
+    const state = await tx.recordSchemaState.findUnique({ where: { companyId } });
+    if (!state) return false;
+    if (state.activeOperationId) throw new Error("Cannot seed records while a CRM operation is active");
+    const revision = await tx.recordSchemaRevision.findUnique({
+      where: { companyId_revision: { companyId, revision: state.revision } },
+    });
+    const stored = revision && RecordModelSchema.safeParse(revision.snapshot);
+    if (stored?.success && isDeepStrictEqual(stored.data, RecordModelSchema.parse(recordJson(proposed)))) return false;
+    // Record event subscriptions restrict deleting their record type, so they go before the company cascade.
+    await tx.recordEventSubscription.deleteMany({ where: { companyId } });
+    await tx.publicForm.deleteMany({ where: { companyId } });
+    await tx.company.delete({ where: { id: companyId } });
+    return true;
+  }, SEED_TRANSACTION_OPTIONS);
 }
 
 export async function initializeRecordModel(
@@ -185,7 +182,7 @@ export async function initializeOperatorFixtureModels(context: SeedContext): Pro
   for (const company of companies) {
     await context.prisma.$transaction(
       (prisma) => initializeRecordModel(prisma, company.id, createCrmPreset(company.id)).then(() => undefined),
-      { maxWait: 60000, timeout: 600000 },
+      SEED_TRANSACTION_OPTIONS,
     );
   }
 }
@@ -291,25 +288,22 @@ async function bufferedCalculationRepo(prisma: Prisma.TransactionClient, company
 }
 
 export async function calculateSyntheticRecords(prisma: PrismaClient, companyId: string): Promise<void> {
-  await prisma.$transaction(
-    async (tx) => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${companyId}, 0))`;
-      const state = await tx.recordSchemaState.findUniqueOrThrow({ where: { companyId } });
-      if (state.activeOperationId) throw new Error("Cannot seed calculations during a CRM operation");
-      const revision = await tx.recordSchemaRevision.findUniqueOrThrow({
-        where: { companyId_revision: { companyId, revision: state.revision } },
-      });
-      const model = RecordModelSchema.parse(revision.snapshot);
-      const buffered = await bufferedCalculationRepo(tx, companyId);
-      const result = await new RecordCalculationService(buffered.repo).recalculate(
-        model,
-        buffered.refs,
-        new Map(),
-        10000,
-      );
-      if (!result.complete) throw new Error("Synthetic calculation exceeded its record budget");
-      await buffered.flush();
-    },
-    { maxWait: 60000, timeout: 600000 },
-  );
+  await prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${companyId}, 0))`;
+    const state = await tx.recordSchemaState.findUniqueOrThrow({ where: { companyId } });
+    if (state.activeOperationId) throw new Error("Cannot seed calculations during a CRM operation");
+    const revision = await tx.recordSchemaRevision.findUniqueOrThrow({
+      where: { companyId_revision: { companyId, revision: state.revision } },
+    });
+    const model = RecordModelSchema.parse(revision.snapshot);
+    const buffered = await bufferedCalculationRepo(tx, companyId);
+    const result = await new RecordCalculationService(buffered.repo).recalculate(
+      model,
+      buffered.refs,
+      new Map(),
+      10000,
+    );
+    if (!result.complete) throw new Error("Synthetic calculation exceeded its record budget");
+    await buffered.flush();
+  }, SEED_TRANSACTION_OPTIONS);
 }

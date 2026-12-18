@@ -28,7 +28,7 @@ vi.mock("next-intl", () => ({
     }),
 }));
 
-vi.mock("@/components/modal", () => ({
+vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ actions, children }: { actions?: Array<Record<string, unknown>>; children: ReactNode }) =>
     createElement(
       "div",

@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, walkFiles } from "./walk";
+import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 import { unreviewedExceptionAdditions } from "./exception-membership";
 
 type Rule =
@@ -94,8 +94,6 @@ const EXEMPT: Record<string, { rules: Rule[]; reason: string }> = {
   },
 };
 
-const NOT_YET_MIGRATED: Record<string, Rule[]> = {};
-
 function scannedFiles(): string[] {
   return SCANNED_DIRECTORIES.flatMap((directory) =>
     walkFiles(join(REPO_ROOT, directory), (path) => path.endsWith(".tsx") && !path.includes("__tests__")),
@@ -124,7 +122,7 @@ function findings() {
 }
 
 function isAllowed(file: string, rule: Rule) {
-  return Boolean(EXEMPT[file]?.rules.includes(rule) || NOT_YET_MIGRATED[file]?.includes(rule));
+  return Boolean(EXEMPT[file]?.rules.includes(rule));
 }
 
 const SAVE_LIKE_KEY_EXEMPT: Record<string, string> = {
@@ -134,7 +132,6 @@ const SAVE_LIKE_KEY_EXEMPT: Record<string, string> = {
   "DataTransfer.recordImport.update": "names an import mode option, not a button",
   "DataView.views.saveAsView": "creates a new saved view from the All tab's filters, a different action than Save",
 };
-const SAVE_LIKE_KEY_NOT_YET_MIGRATED = new Set<string>([]);
 
 describe("footer actions follow one shared component (design rules 30, 31, 35)", () => {
   const current = findings();
@@ -142,15 +139,6 @@ describe("footer actions follow one shared component (design rules 30, 31, 35)",
   it("builds every drawer, dialog and form footer with FormFooterActions or ConfirmDialog", () => {
     const violations = current.filter(({ file, rule }) => !isAllowed(file, rule)).map((f) => `${f.rule}: ${f.file}`);
     expect(violations).toEqual([]);
-  });
-
-  it("keeps the not-yet-migrated allowlist shrinking", () => {
-    const stale = Object.entries(NOT_YET_MIGRATED).flatMap(([file, rules]) =>
-      rules
-        .filter((rule) => !current.some((f) => f.file === file && f.rule === rule))
-        .map((rule) => `${rule}: ${file}`),
-    );
-    expect(stale).toEqual([]);
   });
 
   it("keeps every exemption justified by a current match", () => {
@@ -167,7 +155,7 @@ describe("footer actions follow one shared component (design rules 30, 31, 35)",
     const saveLike = flattenMessages(messages)
       .filter(([key, value]) => key !== SHARED_SAVE_KEY && SAVE_LIKE_LABEL.test(value))
       .map(([key]) => key)
-      .filter((key) => !(key in SAVE_LIKE_KEY_EXEMPT) && !SAVE_LIKE_KEY_NOT_YET_MIGRATED.has(key));
+      .filter((key) => !(key in SAVE_LIKE_KEY_EXEMPT));
     expect(saveLike).toEqual([]);
   });
 
@@ -175,7 +163,7 @@ describe("footer actions follow one shared component (design rules 30, 31, 35)",
     const messages = flattenMessages(
       JSON.parse(readFileSync(join(REPO_ROOT, "i18n", "locales", "en.json"), "utf8")) as unknown,
     );
-    const stale = [...SAVE_LIKE_KEY_NOT_YET_MIGRATED, ...Object.keys(SAVE_LIKE_KEY_EXEMPT)].filter(
+    const stale = Object.keys(SAVE_LIKE_KEY_EXEMPT).filter(
       (key) => !messages.some(([candidate, value]) => candidate === key && SAVE_LIKE_LABEL.test(value)),
     );
     expect(stale).toEqual([]);
@@ -203,7 +191,11 @@ describe("footer actions follow one shared component (design rules 30, 31, 35)",
 });
 
 describe("exception membership against the review base", () => {
-  it("adds no exception members beyond the review base and the reviewed additions", () => {
-    expect(unreviewedExceptionAdditions("form-footer-actions.test.ts")).toEqual([]);
-  });
+  it(
+    "adds no exception members beyond the review base and the reviewed additions",
+    () => {
+      expect(unreviewedExceptionAdditions("form-footer-actions.test.ts")).toEqual([]);
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
 });

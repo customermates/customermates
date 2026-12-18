@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
-import { expect, test, collectPageErrors } from "./fixtures";
+import { expect, test, collectPageErrors, desktopOnly } from "./fixtures";
 import { openItemContextMenu } from "./item-actions";
 import { pagePath } from "./app-paths";
 
@@ -294,8 +294,8 @@ test("names the widgets of a view that is not shown and renames it from its chip
   expect(errors).toEqual([]);
 });
 
-test("remembers the selected dashboard view when coming back from another page", async ({ page, isMobile }) => {
-  test.skip(isMobile, "The phone layout opens pages from the menu sheet, covered by the navigation tests");
+test("remembers the selected dashboard view when coming back from another page", async ({ page }) => {
+  desktopOnly("The phone layout opens pages from the menu sheet, covered by the navigation tests");
   test.setTimeout(180000);
   const errors = collectPageErrors(page);
   const rail = page.locator("#global-data-views");

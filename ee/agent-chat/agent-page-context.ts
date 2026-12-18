@@ -3,6 +3,8 @@ import { SURFACE, type DataViewSurfaceKey } from "@/core/data-view/data-view-key
 import { dataViewPath, isRecordTimelinePath } from "@/core/data-view/data-view-paths";
 import { stripLocalePrefix } from "@/i18n/locale-registry";
 
+import { escapeAttribute } from "./agent-context";
+
 const CONTEXT_ORIGIN = "https://local.invalid";
 
 function contextRoute(pageRoute: string | null | undefined): URL | null {
@@ -83,10 +85,6 @@ export function agentViewToolMismatch(
     return "The Ask AI request has invalid view context. No change was made. Ask the user to reopen Ask Mate from the intended view.";
 
   return "This Ask AI request is scoped to a saved view. Creating, updating, or deleting a custom field is outside that request, so no change was made. Use only filter fields returned by manage_data_views config; if the requested field is absent, report that it is unavailable and leave the view unchanged.";
-}
-
-function escapeAttribute(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
 export function agentPageContextPrefix(pageRoute: string | null): string {

@@ -2,6 +2,7 @@ import type { Locator, Page } from "@playwright/test";
 
 import { appPath } from "./app-paths";
 import { DEMO_COMPANY_ID, DEMO_DASHBOARDS, DEMO_MEMBERS, DEMO_SLUG, expect, test } from "./demo-seed";
+import { desktopOnly } from "./fixtures";
 import { e2eAppMode } from "./workspace-switching";
 import { expectBlockedEmailScripts } from "./browser-diagnostics";
 
@@ -75,10 +76,7 @@ for (const dashboard of DEMO_DASHBOARDS) {
     database,
     errors,
   }, testInfo) => {
-    test.skip(
-      testInfo.project.use.isMobile === true,
-      "Desktop clicks; the phone drawer is covered by the widget drawer specs",
-    );
+    desktopOnly("Desktop clicks; the phone drawer is covered by the widget drawer specs");
     test.setTimeout(240000);
     const { rows: widgets } = await database.query<SeededWidget>(
       `SELECT id, name, kind::text AS kind, "displayOptions"->>'displayType' AS "displayType",

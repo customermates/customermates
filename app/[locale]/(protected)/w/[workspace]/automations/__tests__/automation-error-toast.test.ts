@@ -10,7 +10,6 @@ import {
   AUTOMATION_ERROR_TOAST_ID,
   dismissAutomationError,
   showAutomationError,
-  showAutomationSaveError,
 } from "../components/automation-error-toast";
 
 describe("automation error toast", () => {
@@ -26,12 +25,6 @@ describe("automation error toast", () => {
     expect(sonner.toast.error).toHaveBeenCalledWith("Fill in the highlighted fields", {
       id: AUTOMATION_ERROR_TOAST_ID,
     });
-  });
-
-  it("shows a refused save under the same id", () => {
-    showAutomationSaveError({ errors: ["Plan limit reached"] });
-
-    expect(sonner.toast.error).toHaveBeenCalledWith("Plan limit reached", { id: AUTOMATION_ERROR_TOAST_ID });
   });
 
   it("dismisses only its own toast and never every toast", () => {

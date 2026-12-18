@@ -110,7 +110,7 @@ async function snapshot(userId: string) {
 
 async function linkProvider(args: { email: string; providerSaysVerified: boolean }) {
   const { handleOAuthUserInfo } = await import("better-auth/oauth2");
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const context = await auth.$context;
   const sub = randomUUID();
 
@@ -132,7 +132,7 @@ async function linkProvider(args: { email: string; providerSaysVerified: boolean
 
 async function verifyByLink(email: string) {
   const { createEmailVerificationToken } = await import("better-auth/api");
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const context = await auth.$context;
   const token = await createEmailVerificationToken(context.secret, email, undefined, 60 * 60);
 
@@ -141,7 +141,7 @@ async function verifyByLink(email: string) {
 
 async function resetPassword(userId: string) {
   const prisma = await db();
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const token = randomUUID();
   await prisma.authVerification.create({
     data: {
@@ -273,7 +273,7 @@ describeDatabase("unverified account access against the database", { timeout: 12
 
   it("refuses a password sign-in to an unconfirmed address with the same answer as a wrong password", async () => {
     const prisma = await db();
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const context = await auth.$context;
     const unverified = await seedUser({ emailVerified: false });
     const verified = await seedUser({ emailVerified: true });
@@ -300,7 +300,7 @@ describeDatabase("unverified account access against the database", { timeout: 12
   });
 
   it("drops a password set before the address was proven and every session once a sign-in link proves it", async () => {
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const { AuthService } = await import("@/features/auth/auth.service");
     let link = "";
     const send = vi.spyOn(AuthService.prototype, "sendMagicLinkEmail").mockImplementation((args) => {

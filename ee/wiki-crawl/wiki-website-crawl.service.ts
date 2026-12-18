@@ -9,6 +9,7 @@ import type { WikiSourceQa } from "./website-source-extract";
 import type { StoredWikiSynthesisTopic } from "./wiki-synthesis.schema";
 import type { WikiWebsiteCrawlMode } from "@/features/wiki/wiki-crawl-mode.schema";
 
+import * as ErrorReporter from "@/core/observability/server";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
@@ -226,7 +227,8 @@ export class WikiWebsiteCrawlService extends UserAccessor {
             let source;
             try {
               source = await this.network.fetchSource(target.url, this.scope(crawl), robots);
-            } catch {
+            } catch (error) {
+              ErrorReporter.captureException(error, { tags: { kind: "wiki-crawl-fetch-source" } });
               await this.repo.updateTargetStatus(crawlId, target.url, "failed");
               return;
             }

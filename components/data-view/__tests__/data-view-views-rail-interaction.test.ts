@@ -150,7 +150,7 @@ vi.mock("@/app/components/agent-chat/chat-ui", () => ({ focusAgentComposer: vi.f
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ formatNumericalShortDate: () => "date" }),
 }));
-vi.mock("@/components/data-view/filter-modal/inputs/use-filter-select-items", () => ({
+vi.mock("@/components/data-view/filter-palette/inputs/use-filter-select-items", () => ({
   useFilterSelectItems: () => ({
     items: [
       { key: "cursor", value: "cursor", textValue: "Cursor" },

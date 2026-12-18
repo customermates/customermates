@@ -1,6 +1,6 @@
 import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { AuthService } from "./auth.service";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 
 import { z } from "zod";
 import { getTranslations } from "next-intl/server";
@@ -10,7 +10,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { createZodError } from "@/core/validation/validation.utils";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
 import { refusesDisposableEmail } from "./disposable-email";
 

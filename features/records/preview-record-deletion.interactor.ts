@@ -11,7 +11,8 @@ import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { failConflict, unwoundFailure } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { RecordRefSchema } from "./record-model.schema";
-import { calculationSources, recordKey } from "./record-calculation.service";
+import { calculationSources } from "./record-calculation.service";
+import { recordReferenceKey } from "./record-reference-key";
 import { RecordMutationTargetsSchema } from "./record-query.schema";
 
 const ValidatedDeletionPreviewSchema = z.union([
@@ -110,7 +111,7 @@ export class PreviewRecordDeletionInteractor extends AuthenticatedInteractor<
         const candidates = [...plan.affected].filter(([key]) => !visible.has(key)).map(([, ref]) => ref);
         for (let index = 0; index < candidates.length; index += 100) {
           for (const row of await this.records.getRecordsCompanyWide(candidates.slice(index, index + 100)))
-            if (await policy.canRead(row)) visible.add(recordKey({ typeId: row.typeId, recordId: row.id }));
+            if (await policy.canRead(row)) visible.add(recordReferenceKey({ typeId: row.typeId, recordId: row.id }));
         }
         const deletedTypes = new Set([...plan.deleted.values()].map((record) => record.typeId));
         const calculations = new Map<string, RecordDeletionPreview["calculations"][number]>();

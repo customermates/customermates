@@ -14,7 +14,11 @@ export { SurfaceKeySchema, ViewKeySchema, type ViewKey } from "./data-view-ident
 
 export const DATA_VIEW_PAGE_SIZES = [5, 10, 25, 100] as const;
 
-export const DEFAULT_DATA_VIEW_PAGE_SIZE = 25;
+export type DataViewPageSize = (typeof DATA_VIEW_PAGE_SIZES)[number];
+
+export const DEFAULT_DATA_VIEW_PAGE_SIZE: DataViewPageSize = 25;
+
+export const UNCONFIGURED_SURFACE_PAGE_SIZE: DataViewPageSize = 100;
 
 export const DataViewPageSizeSchema = z.union([z.literal(5), z.literal(10), z.literal(25), z.literal(100)]);
 

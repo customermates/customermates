@@ -1,11 +1,7 @@
 import type { DeleteAccountForBillingService } from "@/ee/messaging/connect/delete-account-for-billing.service";
+import type { DeleteConnectedAccountsForExpiredTrialsRepo } from "./delete-connected-accounts-for-expired-trials.repo";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
-
-export abstract class DeleteConnectedAccountsForExpiredTrialsRepo {
-  abstract findConnectedAccountIdsForExpiredTrialsUnscoped(): Promise<string[]>;
-  abstract findConnectedAccountIdsForLapsedSubscriptionsUnscoped(): Promise<string[]>;
-}
 
 @SystemInteractor
 export class DeleteConnectedAccountsForExpiredTrialsInteractor {

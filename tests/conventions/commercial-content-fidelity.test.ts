@@ -8,8 +8,15 @@ import {
   resolveCommercialTokens,
   unresolvedCommercialTokens,
 } from "@/core/commercial/commercial-tokens";
+import { PLAN_CATALOG, PURCHASABLE_PLAN_IDS } from "@/core/commercial/plan-catalog";
 
 import { REPO_ROOT, walkFiles } from "./walk";
+
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const PLAN_ALTERNATION = PURCHASABLE_PLAN_IDS.map(escapeRegExp).join("|");
+const PRICE_ALTERNATION = PURCHASABLE_PLAN_IDS.map((plan) =>
+  escapeRegExp(String(PLAN_CATALOG[plan].offers.monthly.unitPriceMinor / 100)),
+).join("|");
 
 // A "### question" heading and a "<FaqItem question=...>" opening are the same section
 // boundary. The FAQ accordion replaced the former with the latter, and a scanner that only
@@ -26,8 +33,10 @@ const TOKEN_ADJACENT_CURRENCY =
 const TOKEN_LEADING_FRONTMATTER = /^\s*[\w-]+:\s*\[\[commercial\./;
 const FIRST_PARTY_SOURCE = /^\s*source:/;
 const FIRST_PARTY_HINT = /^\s*hint:/;
-const PRICE_LITERAL =
-  /(?:EUR\s*)?(?:€\s*)?(?:12|29|69)(?:\s*€)?(?:\s*\/|\s+per\b|\s+pro\b)/i;
+const PRICE_LITERAL = new RegExp(
+  `(?:EUR\\s*)?(?:€\\s*)?(?:${PRICE_ALTERNATION})(?:\\s*€)?(?:\\s*\\/|\\s+per\\b|\\s+pro\\b)`,
+  "i",
+);
 const PRICE_VALUE =
   /\[\[commercial\.price\.[^\]]+\]\]|(?:\\u20ac|€|EUR|\$)\s*[1-9]\d*(?:[.,]\d+)?|[1-9]\d*(?:[.,]\d+)?\s*(?:€|EUR|\$)/i;
 const ANNUAL_CADENCE =
@@ -41,10 +50,14 @@ const HANDWRITTEN_CURRENCY_AMOUNT =
 const FIRST_PARTY_DOLLAR_FX = /\bCustomermates\b[^.\n]{0,80}(?:~\s*)?\$\s*\d/i;
 const RETIRED_ANNUAL_OFFER =
   /(?:€\s?(?:10|24|57)|(?:10|24|57)\s?€|(?:10|24|57)\s+(?:euro|eur)).{0,45}(?:yearly|annual(?: billing| plan)?|jährlich|jahresplan)|(?:yearly|annual(?: billing| plan)?|jährlich|jahresplan).{0,45}(?:€\s?(?:10|24|57)|(?:10|24|57)\s?€|(?:10|24|57)\s+(?:euro|eur))/i;
-const TOKEN_ARITHMETIC =
-  /\[\[commercial\.price\.(?:starter|pro|business)\.monthly\]\].{0,40}(?:x|×|\*)\s*\d+.{0,25}=\s*(?:€|EUR)?\s*\d/i;
-const TOKEN_PAREN_TOTAL =
-  /\[\[commercial\.price\.(?:starter|pro|business)\.monthly\]\].{0,30}\([^)]{0,80}(?:team|users?|nutzer)[^)]{0,80}(?:€\s*\d|EUR\s*\d|\d[\d.,]*\s*(?:€|EUR|Euro))/i;
+const TOKEN_ARITHMETIC = new RegExp(
+  `\\[\\[commercial\\.price\\.(?:${PLAN_ALTERNATION})\\.monthly\\]\\].{0,40}(?:x|×|\\*)\\s*\\d+.{0,25}=\\s*(?:€|EUR)?\\s*\\d`,
+  "i",
+);
+const TOKEN_PAREN_TOTAL = new RegExp(
+  `\\[\\[commercial\\.price\\.(?:${PLAN_ALTERNATION})\\.monthly\\]\\].{0,30}\\([^)]{0,80}(?:team|users?|nutzer)[^)]{0,80}(?:€\\s*\\d|EUR\\s*\\d|\\d[\\d.,]*\\s*(?:€|EUR|Euro))`,
+  "i",
+);
 const UNVERIFIED_MANAGED_WHITE_LABEL_RATE =
   /(?:€\s*149[^\n]{0,100}€\s*5|€\s*5[^\n]{0,100}€\s*149|€\s*399[^\n]{0,50}(?:agency|agentur)|(?:agency|agentur)[^\n]{0,50}€\s*399)/i;
 const DERIVED_OUTPUT_WITH_EXACT_VALUE =

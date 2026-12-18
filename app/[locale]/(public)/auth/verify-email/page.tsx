@@ -5,7 +5,7 @@ import { getLocale } from "next-intl/server";
 
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { requireAccountState } from "@/features/auth/next/require";
-import { NOINDEX_METADATA } from "@/core/seo/noindex-metadata";
+import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import {
   ONBOARDING_INTENT_QUERY_PARAM,
   onboardingIntentAuthRedirects,
@@ -16,7 +16,7 @@ import { buildLocalePath } from "@/i18n/locale-registry";
 import { RETIRED_VERIFICATION_LINK_PARAM, RETIRED_VERIFICATION_LINK_VALUE } from "@/features/auth/email-code";
 import { pendingSignupEmail } from "@/features/auth/pending-signup";
 
-export const metadata = NOINDEX_METADATA;
+export const metadata = NOINDEX_NOFOLLOW_METADATA;
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

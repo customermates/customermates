@@ -5,7 +5,6 @@ export type OnboardingJob = (typeof ONBOARDING_JOBS)[number];
 
 export const DEFAULT_ONBOARDING_JOB: OnboardingJob = "workspace";
 export const PRESELECTED_ONBOARDING_JOB: OnboardingJob = "agent";
-export const SIGNUP_JOB_QUERY_PARAM = "job";
 export const ONBOARDING_ORIGIN_QUERY_PARAM = "from";
 export const ONBOARDING_ORIGIN_VALUE = "onboarding";
 

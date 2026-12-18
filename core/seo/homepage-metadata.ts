@@ -4,6 +4,7 @@ import type { MarketingLocale } from "@/i18n/locale-registry";
 
 import { env } from "@/env";
 import { buildAlternateLanguages } from "@/core/seo/alternates";
+import { BRAND_NAME } from "@/core/seo/branded-title";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
 export const GLOBAL_METADATA: Metadata = {
@@ -12,7 +13,7 @@ export const GLOBAL_METADATA: Metadata = {
     icon: "/favicon.ico",
   },
   title: {
-    default: "Customermates",
+    default: BRAND_NAME,
     template: "%s",
   },
 };
@@ -42,7 +43,7 @@ export function buildHomepageMetadata({
     openGraph: {
       description: rootMetadata.defaultDescription,
       images: [defaultOgImageUrl],
-      siteName: "Customermates",
+      siteName: BRAND_NAME,
       title: rootMetadata.defaultTitle,
       type: "website",
       url: canonical,

@@ -8,7 +8,7 @@ const actions = vi.hoisted(() => ({
   globalSearchAction: vi.fn(),
 }));
 vi.mock("../../actions", () => actions);
-vi.mock("../../../search/actions", () => actions);
+vi.mock("@/app/components/global-search/actions", () => actions);
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 import { ThreadRecordsStore } from "../thread-records.store";
 

@@ -5,8 +5,8 @@ import type { Client as Database } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { UNSIGNED_CHECKOUT_CLAIMS_END } from "../../ee/subscription/unsigned-checkout-claims";
-import { appPath, appUrlPattern } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { appPath, appUrlPattern, publicPath } from "./app-paths";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import {
   changeProviderSubscription,
   checkoutsFor,
@@ -23,9 +23,9 @@ import { secondUser } from "./second-user";
 import { emailLanguage, emailText, sentEmailsTo } from "./transactional-mail";
 import { addBrowserWorkspace, type BrowserWorkspace } from "./workspace";
 import { choosePlan } from "./workspace-setup";
-import { clickHydrated, e2eAppMode, setActiveWorkspace } from "./workspace-switching";
+import { clickHydrated, setActiveWorkspace } from "./workspace-switching";
 
-test.skip(e2eAppMode() !== "cloud", "Plans, checkout and the trial exist in the cloud only");
+cloudOnly("Plans, checkout and the trial exist in the cloud only");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const OPERATOR = localResendEnvironment().RESEND_OPERATOR_EMAIL;
@@ -94,7 +94,7 @@ test("an admin back from checkout sees the payment being processed, and the page
   const errors = collectPageErrors(page);
   const second = await expiredWorkspace(database, workspace, "Bergmann Steuern");
   const checkoutPages = await stubCheckoutPage(page);
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   await expect(page).toHaveURL(appUrlPattern(second.slug, "/subscription-expired$"));
   await expect(planPicker(page)).toBeVisible();
   await expect(pendingNotice(page)).toHaveCount(0);
@@ -143,7 +143,7 @@ test("the escape link clears a pending payment at once and brings the plans back
   const second = await expiredWorkspace(database, workspace, "Bergmann Steuern");
   await startedMinutesAgo(database, second.companyId, 1);
 
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
   await expect(page).toHaveURL(appUrlPattern(second.slug, "/subscription-expired$"));
   await expect(pendingNotice(page)).toBeVisible();
   await clickHydrated(pendingNotice(page).getByRole("button", { name: copy.abandon, exact: true }));
@@ -318,7 +318,7 @@ test.describe("workspace claims of the webhook", () => {
     expect(forgedMail.subject).toBe("Forged workspace in a Lemon Squeezy subscription");
     expect(emailText(forgedMail)).toContain(second.companyId);
 
-    await page.goto("/en/dashboard");
+    await page.goto(publicPath("/dashboard"));
     await expect(page).toHaveURL(appUrlPattern(second.slug, "/subscription-expired$"));
     await expect(planPicker(page)).toBeVisible();
     expect(errors).toEqual([]);

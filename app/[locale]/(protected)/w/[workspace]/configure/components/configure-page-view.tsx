@@ -31,12 +31,16 @@ import { isResolvedField } from "./configure-model";
 import { DataModelStore } from "./data-model.store";
 import type { FocusKind } from "@/components/focus/focus-href";
 import { useFocusTarget } from "@/components/focus/focus-target";
-import { FieldModal, FieldModalStore } from "./field-modal";
-import { RelationshipModal, RelationshipModalStore } from "./relationship-modal";
-import { TypeModal, TypeModalStore } from "./type-modal";
+import { FieldModal } from "./field-modal";
+import { FieldModalStore } from "./field-modal.store";
+import { RelationshipModal } from "./relationship-modal";
+import { RelationshipModalStore } from "./relationship-modal.store";
+import { TypeModal } from "./type-modal";
+import { TypeModalStore } from "./type-modal.store";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { useApplyOnChange } from "@/hooks/use-apply-on-change";
 import { actionData } from "@/core/utils/action-data";
+import { isReadableRecordType } from "@/features/records/readable-record-type";
 
 const ConfigureGraph = dynamic(() => import("./configure-graph").then((module) => module.ConfigureGraph), {
   ssr: false,
@@ -101,7 +105,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
             const discovered = await actionData(discoverRecordTypesAction([id]));
             if (!isCurrentSession()) return;
             const created = discovered.types.find((type) => type.id === id);
-            const readable = created?.permittedActions.some((action) => action === "readOwn" || action === "readAll");
+            const readable = created && isReadableRecordType(created);
             router.push(readable ? `/records/${id}` : `/configure?typeId=${id}`);
           }
         },

@@ -117,7 +117,6 @@ export const SaveBookingLinkSchema = LinkFieldsSchema.partial()
     }
   });
 export type SaveBookingLinkData = z.infer<typeof SaveBookingLinkSchema>;
-export type SaveBookingLinkInput = z.input<typeof SaveBookingLinkSchema>;
 
 export const BookingLinkIdSchema = z.object({ id: z.uuid() }).strict();
 export type BookingLinkIdData = z.infer<typeof BookingLinkIdSchema>;
@@ -194,7 +193,6 @@ export const CancelHostedBookingSchema = z
   })
   .strict();
 export type CancelHostedBookingData = z.infer<typeof CancelHostedBookingSchema>;
-export type CancelHostedBookingInput = z.input<typeof CancelHostedBookingSchema>;
 
 export const RescheduleHostedBookingSchema = z
   .object({
@@ -212,7 +210,6 @@ export const HostedBookingSlotsQuerySchema = z
   })
   .strict();
 export type HostedBookingSlotsQuery = z.infer<typeof HostedBookingSlotsQuerySchema>;
-export type HostedBookingSlotsQueryInput = z.input<typeof HostedBookingSlotsQuerySchema>;
 
 export const HostedBookingSlotsSchema = z.object({
   timeZone: z.string(),

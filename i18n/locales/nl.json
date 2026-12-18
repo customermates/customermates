@@ -2657,8 +2657,6 @@
       "light": "Licht",
       "system": "Systeem"
     },
-    "unlimited": "onbeperkt",
-    "unlimitedByContract": "op maat",
     "unnamed": "Naamloos",
     "unsavedChanges": "Niet-opgeslagen wijzigingen",
     "updatedOn": "Bijgewerkt op {date}",
@@ -3636,7 +3634,6 @@
     "helpAndFeedback": "Help",
     "imprint": "Colofon",
     "legal": "Support en juridisch",
-    "listedOnPlatform": "Bekend van {platform}",
     "privacy": "Privacy",
     "privacyChoices": "Privacykeuzes",
     "product": "Product",
@@ -3679,39 +3676,8 @@
   },
   "HomepagePricing": {
     "cloud": {
-      "badge": "Populair",
-      "compareText": "Abonnementen vergelijken",
-      "ctaText": "Gratis proberen",
-      "featureBusiness": "Business: {accounts, plural, one {# account per gebruiker} other {# accounts per gebruiker}}, inbox delen per volledig account en prioritaire support",
-      "featureFree": "Free: alleen uitproberen, {members, plural, one {# persoon} other {# personen}} en {records} records",
-      "featurePro": "Pro: gecombineerde inbox, {accounts, plural, one {# verbonden account per gebruiker} other {# verbonden accounts per gebruiker}}",
-      "featureStarter": "Starter: de kern van de CRM",
-      "period": "/ gebruiker / maand",
-      "price": "vanaf {price}",
-      "tag": "Voor je beheerd; database in een EU-regio. Andere aanbieders kunnen gegevens elders verwerken.",
-      "title": "Cloud"
-    },
-    "compare": {
-      "cancelAnytime": "Op elk moment opzegbaar",
-      "gdpr": "Database in een EU-regio; geen certificeringsclaim",
-      "noLimits": "Transparante abonnementen",
-      "openSource": "Source available"
-    },
-    "eyebrow": "Prijzen",
-    "selfHosted": {
-      "ctaText": "Downloaden",
-      "featureApi": "Gedocumenteerde API-, MCP- en webhook-interfaces",
-      "featureCommunity": "Communitysupport",
-      "featureN8n": "Interfaces voor een aparte n8n-instantie",
-      "featureRecords": "Kern-CRM-records",
-      "featureUsers": "Gebruikers van de werkruimte",
-      "period": "Community Edition",
-      "price": "Gratis",
-      "tag": "Draai de source-available Community Edition en PostgreSQL met Docker Compose op je eigen server in de omvang van Starter, gratis voor intern gebruik, zonder de inbox en gehoste AI. Externe diensten blijven apart.",
-      "title": "Zelf gehost"
-    },
-    "subtitle": "Transparante abonnementen, geen verborgen kosten. Host de gratis Community Edition zelf voor je eigen bedrijf; externe diensten blijven apart. Of begin met een gratis proefperiode in de Cloud, zonder creditcard.",
-    "title": "Eenvoudig, eerlijk, Europees"
+      "ctaText": "Gratis proberen"
+    }
   },
   "HomepageWorkspacePrompt": {
     "live": "Live werkruimte, klik gerust rond",
@@ -4213,6 +4179,7 @@
       "jobLinkedin": "Warme LinkedIn-relaties",
       "linkedinCrm": "LinkedIn CRM",
       "mcpDocs": "MCP-documentatie",
+      "menu": "Menu",
       "n8n": "n8n-automatisering",
       "openExampleWorkspace": "Open deze voorbeeldwerkruimte",
       "pillarData": "Data",
@@ -4518,7 +4485,6 @@
       "providers": {
         "ariaLabel": "AI-clients"
       },
-      "savedKey": "Je hebt al een API-sleutel gemaakt voor deze installatie. Je kunt de onboarding afronden. Heb je de sleutelwaarde opnieuw nodig, maak dan een nieuwe sleutel.",
       "screen": {
         "back": "Alle AI-clients",
         "claude": {
@@ -4892,7 +4858,7 @@
     "emptyBody": "Pas de zoekopdracht of de filters aan om de lijst te verbreden.",
     "emptyTitle": "Geen werkruimtes die aan deze filters voldoen",
     "fileStorage": {
-      "description": "De opslag die elke actieve gebruiker toevoegt aan de gedeelde bestandsopslag van de werkruimte. Zonder waarde voegt elke gebruiker 50 GB toe.",
+      "description": "De opslag die elke actieve gebruiker toevoegt aan de gedeelde bestandsopslag van de werkruimte. Zonder waarde voegt elke gebruiker {size} GB toe.",
       "label": "Bestandsopslag per gebruiker (GB)",
       "title": "Enterprise-bestandsopslag"
     },

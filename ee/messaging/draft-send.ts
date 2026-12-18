@@ -2,6 +2,16 @@ import type { MessagingDraftSendState } from "@/generated/prisma";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
+export const DRAFT_REFUSAL_CODES: ReadonlySet<string> = new Set<string>([
+  CustomErrorCode.draftChanged,
+  CustomErrorCode.draftRecipientsChanged,
+  CustomErrorCode.draftSendInProgress,
+  CustomErrorCode.draftSendOutcomeUnknown,
+  CustomErrorCode.draftAlreadySent,
+  CustomErrorCode.draftMessageNotFound,
+  CustomErrorCode.draftTargetMismatch,
+]);
+
 export const DRAFT_SEND_STALE_AFTER_MS = 5 * 60_000;
 
 export const DRAFT_SEND_RETENTION_DAYS = 30;

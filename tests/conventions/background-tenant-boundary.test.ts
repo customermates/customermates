@@ -5,8 +5,6 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, parseSource, readSourceText, walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const TENANT_CONTEXT_MODULE = /(^|\/)tenant-context$/;
 const BACKGROUND_TENANT_MODULE = /(^|\/)background-tenant$/;
 
@@ -34,6 +32,13 @@ const AUTHENTICATED_TENANT_ENTRYPOINTS = [
 
 const TENANT_ENTRYPOINTS = AUTHENTICATED_TENANT_ENTRYPOINTS;
 
+const UNAUTHENTICATED_TENANT_EXCEPTIONS = new Map([
+  [
+    "scripts/record-scale-engine-local.ts",
+    "local benchmark that runs the record engine as a seeded user against a local database; never deployed",
+  ],
+]);
+
 const BACKGROUND_TENANT_DEFINITION = "core/decorators/background-tenant.ts";
 const BACKGROUND_TENANT_CALLER_PREFIX = "workflows/";
 
@@ -54,43 +59,84 @@ function sourceFiles() {
     .filter((file) => !isTestPath(file));
 }
 
+const WHOLE_MODULE = "*";
+
+function dynamicImportNames(call: ts.CallExpression) {
+  const awaited = ts.isAwaitExpression(call.parent) ? call.parent : undefined;
+  const declaration = awaited && ts.isVariableDeclaration(awaited.parent) ? awaited.parent : undefined;
+  if (!declaration || !ts.isObjectBindingPattern(declaration.name)) return [WHOLE_MODULE];
+  return declaration.name.elements.map((element) => (element.propertyName ?? element.name).getText());
+}
+
 function valueImportsOf(file: string) {
   const path = join(REPO_ROOT, file);
   const source = parseSource(path, readSourceText(path), ts.ScriptKind.TS);
   const found: { specifier: string; name: string; line: number }[] = [];
+  const lineOf = (node: ts.Node) => ts.getLineAndCharacterOfPosition(source, node.getStart(source)).line + 1;
 
   for (const statement of source.statements) {
+    if (ts.isExportDeclaration(statement) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)) {
+      if (statement.isTypeOnly) continue;
+      const specifier = statement.moduleSpecifier.text;
+      const clause = statement.exportClause;
+      const names =
+        clause && ts.isNamedExports(clause)
+          ? clause.elements.filter((element) => !element.isTypeOnly).map((element) => (element.propertyName ?? element.name).text)
+          : [WHOLE_MODULE];
+      for (const name of names) found.push({ specifier, name, line: lineOf(statement.moduleSpecifier) });
+      continue;
+    }
+
     if (!ts.isImportDeclaration(statement)) continue;
 
     const clause = statement.importClause;
     if (!clause || clause.isTypeOnly) continue;
-    if (!clause.namedBindings || !ts.isNamedImports(clause.namedBindings)) continue;
-    if (!ts.isStringLiteral(statement.moduleSpecifier)) continue;
+    if (!clause.namedBindings || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
 
     const specifier = statement.moduleSpecifier.text;
-    const line = ts.getLineAndCharacterOfPosition(source, statement.moduleSpecifier.getStart(source)).line + 1;
+    const line = lineOf(statement.moduleSpecifier);
+
+    if (ts.isNamespaceImport(clause.namedBindings)) {
+      found.push({ specifier, name: WHOLE_MODULE, line });
+      continue;
+    }
 
     for (const element of clause.namedBindings.elements) {
       if (element.isTypeOnly) continue;
-      found.push({ specifier, name: element.name.text, line });
+      found.push({ specifier, name: (element.propertyName ?? element.name).text, line });
     }
   }
+
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      node.arguments[0] &&
+      ts.isStringLiteral(node.arguments[0])
+    )
+      for (const name of dynamicImportNames(node))
+        found.push({ specifier: node.arguments[0].text, name, line: lineOf(node) });
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
 
   return found;
 }
 
 function importersOf(modulePattern: RegExp, symbol: string) {
   return sourceFiles().filter((file) =>
-    valueImportsOf(file).some((entry) => modulePattern.test(entry.specifier) && entry.name === symbol),
+    valueImportsOf(file).some(
+      (entry) => modulePattern.test(entry.specifier) && (entry.name === symbol || entry.name === WHOLE_MODULE),
+    ),
   );
 }
 
 describe("background tenant boundary", () => {
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "only authenticated entrypoints assume a tenant identity",
     () => {
       const violations = importersOf(TENANT_CONTEXT_MODULE, "runWithTenant")
-        .filter((file) => !TENANT_ENTRYPOINTS.includes(file))
+        .filter((file) => !TENANT_ENTRYPOINTS.includes(file) && !UNAUTHENTICATED_TENANT_EXCEPTIONS.has(file))
         .map(
           (file) =>
             `${file} value-imports runWithTenant. Assuming a tenant identity is limited to entrypoints that derive the user from an authenticated source; load a user by id only through runAsBackgroundTenant.`,
@@ -101,7 +147,7 @@ describe("background tenant boundary", () => {
     REPO_SCAN_TIMEOUT_MS,
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "only workflows act as a background tenant",
     () => {
       const violations = importersOf(BACKGROUND_TENANT_MODULE, "runAsBackgroundTenant")
@@ -128,9 +174,19 @@ describe("background tenant boundary", () => {
     "sees the identity-assuming surface it is meant to guard",
     () => {
       expect(sourceFiles().length).toBeGreaterThan(100);
-      expect(importersOf(TENANT_CONTEXT_MODULE, "runWithTenant").sort()).toEqual([...TENANT_ENTRYPOINTS].sort());
+      expect(importersOf(TENANT_CONTEXT_MODULE, "runWithTenant").sort()).toEqual(
+        [...TENANT_ENTRYPOINTS, ...UNAUTHENTICATED_TENANT_EXCEPTIONS.keys()].sort(),
+      );
       expect(valueImportsOf(BACKGROUND_TENANT_DEFINITION).some((entry) => entry.name === "runWithTenant")).toBe(true);
     },
     REPO_SCAN_TIMEOUT_MS,
   );
+
+  it("sees a dynamic import of a tenant module", () => {
+    expect(
+      valueImportsOf("scripts/record-scale-engine-local.ts").some(
+        (entry) => TENANT_CONTEXT_MODULE.test(entry.specifier) && entry.name === WHOLE_MODULE,
+      ),
+    ).toBe(true);
+  });
 });

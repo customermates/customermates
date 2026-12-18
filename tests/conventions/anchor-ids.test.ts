@@ -13,9 +13,7 @@ import {
 import { AGENT_UI_TARGETS } from "@/ee/agent-chat/ui-targets";
 import { recordUiTargets } from "@/ee/agent-chat/record-ui-targets";
 
-import { REPO_ROOT, walkFiles } from "./walk";
-
-const ENFORCED = true;
+import { REPO_ROOT, UI_DIRECTORIES, walkFiles } from "./walk";
 
 const LITERAL_ID_PATTERN =
   /\b(?:id|inputId|anchorId)=["']([a-z][a-z0-9]*(?:-[a-z0-9]+)+)["']|\b(?:composerId|fallbackFocusId|usageId|anchorId):\s*["']([a-z][a-z0-9]*(?:-[a-z0-9]+)+)["']/g;
@@ -26,10 +24,7 @@ const FOOTER_ANCHOR_SCOPE_PATTERN =
   /<(FormFooterActions|UnsavedChangesBar)\b(?:=>|[^>])*?\sanchorScope=["']([a-z0-9-]+)["']/g;
 
 function sourceFiles(): string[] {
-  return [
-    ...walkFiles(join(REPO_ROOT, "app"), (path) => path.endsWith(".tsx")),
-    ...walkFiles(join(REPO_ROOT, "components"), (path) => path.endsWith(".tsx")),
-  ];
+  return UI_DIRECTORIES.flatMap((directory) => walkFiles(join(REPO_ROOT, directory), (path) => path.endsWith(".tsx")));
 }
 
 function codeIds(): Set<string> {
@@ -71,7 +66,7 @@ function toolbarSuffixes(scope: string, hasAdd: boolean): string[] {
 }
 
 describe("interface anchor id fidelity", () => {
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("declares every nav key and scope it expands", () => {
+  it("declares every nav key and scope it expands", () => {
     const sidebar = ["app-sidebar.tsx", "navigation/nav-header.tsx", "navigation/nav-user.tsx"]
       .map((file) => readFileSync(join(REPO_ROOT, "app", "components", file), "utf8"))
       .join("\n");
@@ -97,7 +92,7 @@ describe("interface anchor id fidelity", () => {
       expect(allSource, `no component renders a "${control}" anchor id`).toContain(`-${control}\``);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("offers the agent only targets that exist in code", () => {
+  it("offers the agent only targets that exist in code", () => {
     const inCode = codeIds();
     const unknown = AGENT_UI_TARGETS.map((target) => target.id)
       .filter((id) => !inCode.has(id))

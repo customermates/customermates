@@ -1,4 +1,4 @@
-import type { AdAttributionCookieRepo } from "./ad-attribution.repo";
+import type { AdAttributionCookieStore } from "./ad-attribution-cookie-store";
 import type { PublicAdAttributionVisitInput } from "./ad-attribution.schema";
 import type { Validated } from "@/core/validation/validation.utils";
 
@@ -15,7 +15,7 @@ import { normalizePublicAdVisitClick } from "./ad-click-url";
 
 @SystemInteractor
 export class CaptureAdClickInteractor {
-  constructor(private readonly cookieRepo: AdAttributionCookieRepo) {}
+  constructor(private readonly cookieRepo: AdAttributionCookieStore) {}
 
   @Validate(PublicAdAttributionVisitInputSchema)
   @ValidateOutput(z.boolean())

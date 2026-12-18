@@ -6,7 +6,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { EntryShell } from "./entry-shell";
 
 import { getAddressLookupService } from "@/core/di";
-import { RootStoreProvider } from "@/core/stores/root-store.provider";
+import { RootStoreProvider } from "@/app/stores/root-store.provider";
 import { isAgentChatAvailable } from "@/ee/agent-chat/agent-availability";
 import { env } from "@/env";
 import { DEFAULT_LOCALE, isRoutingLocale } from "@/i18n/locale-registry";

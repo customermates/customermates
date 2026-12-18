@@ -4,7 +4,7 @@ import type { AgentRuntimeOption } from "@/features/automation-rules/agent-runti
 
 import { useTranslations } from "next-intl";
 
-import { billingHref } from "@/app/components/navigation/settings-routes";
+import { billingHref } from "@/core/navigation/settings-routes";
 import { MateOrb } from "@/components/mate/mate-orb";
 import { SettingsPanel, SettingsPanelMessage } from "@/components/shared/settings-panel";
 import { Button } from "@/components/ui/button";

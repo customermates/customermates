@@ -53,7 +53,7 @@ The test is who administers the CRM workspace and whose customers pay for the CR
 
 ## Is Customermates open source?
 
-No. The source code is available under the Sustainable Use License, and the Open Source Initiative says open-source licences cannot limit use, so we do not call the product open source. The accurate terms are source-available and fair-code. In practice the Community Edition gives most teams the benefits they look for in open source: you can read the code, host it yourself, keep your data in your own infrastructure and change it for your own use. What it does not allow is selling Customermates, hosting it for others or white-labelling it.
+The code base is licensed under the Sustainable Use License, version 1.0, and the folder `ee/` under the Customermates Enterprise License. The source code is public. You can read it, host it yourself, keep your data in your own infrastructure, change it for your own use and share it free of charge for non-commercial purposes. The licence does not allow selling Customermates, hosting it for others or white-labelling it; for those you need an agreement with Customermates.
 
 Fair-code is a model described at [faircode.io](https://faircode.io), not a licence: the software is free to use and distribute by anybody, has its source code openly available, can be extended in public and private communities, and is commercially restricted by its authors. There is no affiliation between fair-code and Customermates.
 

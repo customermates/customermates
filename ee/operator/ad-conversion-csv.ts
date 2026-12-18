@@ -1,7 +1,7 @@
 import type { AdConversionExportDto, AdConversionExportRowDto } from "./operator-lists.schema";
 
 import { ConversionEventType } from "@/generated/prisma";
-import { AD_PROVIDERS } from "@/features/acquisition/ad-provider-registry";
+import { AD_PROVIDERS } from "@/core/acquisition/ad-provider-registry";
 
 const GOOGLE_ADS_CSV_IDENTIFIER_KIND = AD_PROVIDERS.google_ads.identifierKinds[0];
 

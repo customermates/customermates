@@ -13,14 +13,14 @@ type Props = {
   isLoading?: boolean;
 };
 
-export function CardHeroHeader({ alt, subtitle, title, isLoading }: Props) {
+export function CardHeroHeader({ alt = "", subtitle, title, isLoading }: Props) {
   return (
     <AppCardHeader className="text-center flex-col gap-2">
       {isLoading ? (
         <Loader2 className="size-8 animate-spin" />
       ) : (
         <AppImage
-          alt={alt ?? title}
+          alt={alt}
           className="inline-block rounded-lg object-contain select-none"
           height={48}
           loading="eager"

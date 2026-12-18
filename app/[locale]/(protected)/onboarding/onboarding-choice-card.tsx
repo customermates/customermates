@@ -22,7 +22,7 @@ export function OnboardingChoiceCard({ trialDays }: Props) {
 
   return (
     <AppCard className="max-w-2xl">
-      <CardHeroHeader alt="" subtitle={t("OnboardingChoice.subtitle")} title={t("OnboardingChoice.title")} />
+      <CardHeroHeader subtitle={t("OnboardingChoice.subtitle")} title={t("OnboardingChoice.title")} />
 
       <AppCardBody className="gap-5 pt-2">
         <form action={formAction} aria-busy={isPending}>

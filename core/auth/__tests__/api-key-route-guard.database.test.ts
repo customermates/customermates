@@ -30,7 +30,7 @@ async function seedMember(
   role: { isSystemRole: boolean; actions: Array<"create" | "update" | "delete" | "readAll"> },
 ): Promise<Member> {
   const { prisma, runWithoutTenant } = await db();
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const email = `${label}-${randomUUID()}@example.test`;
   const authUserId = randomUUID();
   const token = randomUUID().replaceAll("-", "");
@@ -61,7 +61,7 @@ async function seedMember(
 }
 
 async function http(member: Member | null, path: string, body?: unknown) {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   const origin = await baseUrl();
   const response = await auth.handler(
     new Request(`${origin}/api/auth${path}`, {
@@ -87,12 +87,12 @@ async function server(member: Member, run: (headers: Headers) => Promise<unknown
 }
 
 async function keys() {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   return auth.api;
 }
 
 async function ownKey(member: Member) {
-  const { auth } = await import("@/core/auth/better-auth");
+  const { auth } = await import("@/features/auth/better-auth");
   return auth.api.createApiKey({ body: { name: "Seeded", userId: member.authUserId } });
 }
 

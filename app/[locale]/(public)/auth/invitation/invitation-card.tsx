@@ -40,7 +40,6 @@ export function InvitationCard({ email, invitationIntent, inviterName, workspace
   return (
     <AppCard className="max-w-md">
       <CardHeroHeader
-        alt=""
         subtitle={t("InvitationCard.joinSubtitle", { email })}
         title={workspace ? t("InvitationCard.joinTitleNamed", { workspace }) : t("InvitationCard.joinTitle")}
       />

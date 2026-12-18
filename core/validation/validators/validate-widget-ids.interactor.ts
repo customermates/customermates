@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import type { FindWidgetsByIdsRepo } from "@/features/widget/find-widgets-by-ids.repo";
+import type { FindWidgetsByIdsRepo } from "./find-widgets-by-ids.repo";
 import type { IdEntry } from "./check-ids";
 
 import { CustomErrorCode } from "@/core/validation/validation.types";

@@ -47,7 +47,7 @@ export const AiConnectionOpenAiSetup = observer(function AiConnectionOpenAiSetup
           return (
             <Button
               key={candidate}
-              aria-controls={`openai-${candidate}-details`}
+              aria-controls={isSelected ? `openai-${candidate}-details` : undefined}
               aria-expanded={isSelected}
               className="relative h-auto min-h-36 w-full flex-col items-start justify-start whitespace-normal rounded-xl p-4 text-left"
               data-openai-method={candidate}
@@ -93,7 +93,6 @@ export const AiConnectionOpenAiSetup = observer(function AiConnectionOpenAiSetup
             baseUrl={baseUrl}
             expiresAt={store.apiKeyExpiresAt}
             hasError={store.hasError}
-            hasSavedApiKey={store.hasSavedApiKey}
             isCreating={store.isCreating || disabled}
             resultHeadingRef={resultHeadingRef}
             tool="codex"

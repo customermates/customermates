@@ -9,6 +9,7 @@ import { PublicFormUnavailable } from "./public-form-unavailable";
 import { PublicFormView } from "@/components/public-form/public-form-view";
 import { getReadPublicFormInteractor } from "@/core/di";
 import { visitorKey } from "@/core/network/visitor-key";
+import { TOKEN_PAGE_METADATA } from "@/core/seo/noindex-metadata";
 import { env } from "@/env";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
@@ -19,11 +20,9 @@ type Props = {
   searchParams: Promise<{ embed?: string }>;
 };
 
-const ROBOTS = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
-  return { title: t("PublicForm.pageTitle"), robots: ROBOTS, referrer: "no-referrer" };
+  return { title: t("PublicForm.pageTitle"), ...TOKEN_PAGE_METADATA };
 }
 
 export default async function PublicFormPage({ params, searchParams }: Props) {

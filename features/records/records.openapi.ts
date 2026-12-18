@@ -9,12 +9,6 @@ import { RoleWithAssignmentsDtoSchema } from "@/features/role/role.schema";
 import { GetQueryParamsApiSchema, createGetResultSchema } from "@/core/base/base-get.schema";
 import { RecordSearchSchema, RecordSearchResultSchema } from "./record-search.schema";
 import {
-  ReadThreadRecordsSchema,
-  MutateThreadRecordsSchema,
-  ThreadRecordsResultSchema,
-  ThreadRecordMutationResultSchema,
-} from "@/ee/messaging/thread-records/thread-records.schema";
-import {
   ResolveRecordIdentitiesSchema,
   ResolveRecordIdentitiesResultSchema,
 } from "./resolve-record-identities.interactor";
@@ -49,10 +43,8 @@ import { RecordQueryResultSchema } from "./record-query-result.schema";
 import { RecordMeasureSchema, RecordMeasureResultSchema } from "./record-measure.schema";
 import { RecordOperationInputSchema, RecordOperationStatusSchema } from "./record-operation.schema";
 import { PreviewRecordDeletionRequestSchema, RecordDeletionPreviewSchema } from "./preview-record-deletion.interactor";
-import {
-  RecordActivitiesInputSchema,
-  RecordActivitiesResultSchema,
-} from "@/ee/messaging/activities/record-activities.schema";
+import { RecordActivitiesInputSchema } from "@/features/activities/record-activities.schema";
+import { RecordActivitiesResultSchema } from "@/features/activities/activities.schema";
 
 import {
   DeleteTrashPermanentlySchema,
@@ -81,7 +73,7 @@ const RECORD_CONTRACT =
 const READ_DESCRIPTION = `${RECORD_CONTRACT} Reads change nothing and return only what the caller may read.`;
 const WRITE_DESCRIPTION = `${RECORD_CONTRACT} Writes require their documented revision and idempotency preconditions; pending results refer to a durable operation.`;
 
-function operation(
+export function operation(
   operationId: string,
   summary: string,
   input: z.ZodType,
@@ -283,31 +275,6 @@ const TRASH_ACCESS =
   "delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, an administrator role for routines, and ownership for personal views and widgets.";
 
 export const recordApiPaths = {
-  "/v1/messaging/record-links/read": {
-    post: operation(
-      "readConversationRecords",
-      "Read accessible conversation records",
-      ReadThreadRecordsSchema,
-      ThreadRecordsResultSchema,
-      {
-        tag: "record-links",
-        read: true,
-        requires: "read access to inbox messages; only records of readable lists are returned.",
-      },
-    ),
-  },
-  "/v1/messaging/record-links/mutate": {
-    post: operation(
-      "mutateConversationRecords",
-      "Link or unlink one conversation record",
-      MutateThreadRecordsSchema,
-      ThreadRecordMutationResultSchema,
-      {
-        tag: "record-links",
-        requires: "read and edit access to inbox messages, and edit access to the record's list.",
-      },
-    ),
-  },
   "/v1/records/identities/resolve": {
     post: operation(
       "resolveRecordIdentifiers",
@@ -623,7 +590,11 @@ export const recordApiPaths = {
       "Resume an interrupted operation",
       RecordOperationInputSchema,
       z.object({ resumed: z.boolean() }),
-      { tag: "operations", requires: "the user who started the operation." },
+      {
+        tag: "operations",
+        requires:
+          "the user who started the operation, or an administrator when the operation saves profile pictures from a connected provider.",
+      },
     ),
   },
 };

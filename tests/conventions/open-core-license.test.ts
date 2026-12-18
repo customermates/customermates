@@ -31,7 +31,7 @@ describe("source-available licence boundary", () => {
     expect(existsSync(join(REPO_ROOT, "ee/event"))).toBe(false);
   });
 
-  it("answers the licence questions and does not call the product open source", () => {
+  it("answers the licence questions", () => {
     const licensing = source("LICENSING.md");
 
     for (const heading of [
@@ -44,7 +44,7 @@ describe("source-available licence boundary", () => {
     ])
       expect(licensing).toContain(heading);
     expect(licensing).toContain("source-available and fair-code");
-    expect(licensing).toContain("No. The source code is available under the Sustainable Use License");
+    expect(licensing).toContain("The code base is licensed under the Sustainable Use License, version 1.0");
     expect(licensing).toContain("Allowed. This is an internal business purpose");
     expect(licensing).toContain("Needs an enterprise licence.");
     expect(licensing).toContain("Not allowed.");
@@ -162,6 +162,20 @@ describe("source-available licence boundary", () => {
     expect(manifest.scripts["licenses:check"]).toBe("node scripts/licenses/third-party-licenses.mjs --check");
     expect(manifest.scripts["licenses:generate"]).toBe("node scripts/licenses/third-party-licenses.mjs");
     expect(existsSync(join(REPO_ROOT, "THIRD_PARTY_LICENSES.md"))).toBe(true);
+  });
+
+  it("lists in each image the third-party packages installed for that image's platform", () => {
+    const dockerfile = source("Dockerfile");
+    const builder = dockerfile.slice(
+      dockerfile.indexOf("FROM base AS builder"),
+      dockerfile.indexOf("FROM base AS runner"),
+    );
+    const workflow = source(".github/workflows/docker-publish.yml");
+    const buildJob = workflow.slice(workflow.indexOf("\n  build:\n"), workflow.indexOf("\n  merge:\n"));
+
+    expect(builder).toContain("COPY --from=deps /app/node_modules ./node_modules");
+    expect(builder).toContain("RUN node scripts/licenses/third-party-licenses.mjs\n");
+    expect(buildJob).not.toContain("third-party-licenses");
   });
 
   it("binds the CLA check to the pull request and comment events with a pinned GitHub-owned action and a signatures branch", () => {

@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { runUserAction } from "@/core/errors/report-application-error";
+import { captureApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { brandStyle } from "@/features/workspace-brand/brand-color";
 
@@ -147,7 +147,8 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
         const first = Object.keys(result.errors)[0];
         if (first) focusAnswer(first);
       } else setPhase({ kind: "blocked" });
-    } catch {
+    } catch (error) {
+      captureApplicationError(error);
       setPhase({ kind: "blocked" });
     } finally {
       setSending(false);
@@ -309,6 +310,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
 
                   <Input
                     aria-required
+                    aria-describedby={errors.email ? "public-form-email-error" : undefined}
                     aria-invalid={Boolean(errors.email)}
                     autoComplete="email"
                     disabled={locked}
@@ -321,7 +323,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                   />
 
                   {errors.email ? (
-                    <p className="text-xs text-destructive" role="alert">
+                    <p className="text-xs text-destructive" id="public-form-email-error" role="alert">
                       {errors.email === "required" ? t("PublicForm.errors.required") : t("PublicForm.errors.email")}
                     </p>
                   ) : null}
@@ -374,6 +376,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-start gap-2">
                   <Checkbox
+                    aria-describedby={errors.consent ? "public-form-consent-error" : undefined}
                     aria-invalid={Boolean(errors.consent)}
                     checked={consent}
                     disabled={locked}
@@ -396,7 +399,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
                 </div>
 
                 {errors.consent ? (
-                  <p className="text-xs text-destructive" role="alert">
+                  <p className="text-xs text-destructive" id="public-form-consent-error" role="alert">
                     {t("PublicForm.errors.consent")}
                   </p>
                 ) : null}

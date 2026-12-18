@@ -8,9 +8,8 @@ import { useTranslations } from "next-intl";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+import { NONE_SELECT_VALUE as NONE } from "./none-select-value";
 import { PopoverSection as Section } from "./popover-section";
-
-const NONE = "__none__";
 
 function FieldSelect({
   id,

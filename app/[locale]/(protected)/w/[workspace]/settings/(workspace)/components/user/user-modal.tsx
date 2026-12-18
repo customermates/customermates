@@ -13,7 +13,7 @@ import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormSelectChip } from "@/components/forms/form-select-chip";
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -23,7 +23,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { AppLink } from "@/components/shared/app-link";
 import { Alert } from "@/components/shared/alert";
 import { roleDisplayName } from "@/features/role/role-display-name";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { workspaceDisplayName } from "@/app/components/workspaces/workspace-identity";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 

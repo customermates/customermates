@@ -18,7 +18,7 @@ import {
   setMembershipStatus,
   signInLogin,
 } from "./workspace-switching";
-import { appPath, appUrlPattern, companyPath } from "./app-paths";
+import { appPath, appUrlPattern, companyPath, publicPath, publicUrlPattern } from "./app-paths";
 
 test.skip(e2eAppMode() === "demo", "Demo mode signs every visitor in as the shared demo account");
 
@@ -152,8 +152,8 @@ test("an invitation to a workspace that deactivated the login explains it and of
     [randomUUID(), token, second.companyId, adminId],
   );
 
-  await page.goto(`/en/invitation/${token}`);
-  await expect(page).toHaveURL(/\/en\/auth\/invitation\?intent=/);
+  await page.goto(publicPath(`/invitation/${token}`));
+  await expect(page).toHaveURL(publicUrlPattern("/auth/invitation\\?intent="));
   await expect(
     page.getByRole("heading", { level: 1, name: englishMessages.WorkspaceInvitation.inactive.title, exact: true }),
   ).toBeVisible();

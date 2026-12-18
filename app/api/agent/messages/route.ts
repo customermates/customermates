@@ -6,7 +6,7 @@ import { env } from "@/env";
 import { getSendAgentMessageInteractor } from "@/core/di";
 import { handleError } from "@/core/api/structured-interactor-handler";
 import { agentTurnSseStream } from "@/ee/agent-chat/agent-turn-stream";
-import { sse } from "@/ee/agent-chat/agent-stream-utils";
+import { SSE_HEADERS, sse } from "@/ee/agent-chat/agent-stream-utils";
 import type { SendAgentMessageResult } from "@/ee/agent-chat/send-agent-message.interactor";
 import { isAgentTurnTerminalError } from "@/ee/agent-chat/agent-turn-request";
 import {
@@ -17,13 +17,6 @@ import {
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
-
-const SSE_HEADERS = {
-  "content-type": "text/event-stream",
-  "cache-control": "no-cache, no-transform",
-  connection: "keep-alive",
-  "x-accel-buffering": "no",
-};
 
 function completedReplayStream(data: Extract<SendAgentMessageResult, { disposition: "completedReplay" }>) {
   const replayParts = clientSafeAgentMessageParts(data.assistantMessage.parts);

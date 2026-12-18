@@ -1,5 +1,5 @@
 import type { EmailService } from "@/features/email/email.service";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { McpCodeBinding } from "./mcp-authorization-code";
 
 import { createHash } from "node:crypto";
@@ -28,11 +28,11 @@ import {
   revokeApiKeysNamed,
   revokeMembershipCredentials,
   revokeOauthClientTokens,
-} from "@/core/auth/better-auth";
+} from "./better-auth";
 import { getTransactionClient } from "@/core/decorators/transaction-context";
 import { prisma } from "@/prisma/db";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import {
   approveMcpAuthorizationCodeValue,
   mcpAuthorizationCodeWorkspaceIdentifier,
@@ -51,7 +51,7 @@ import {
 import { currentMcpWorkspace } from "./mcp-workspace-context";
 import { isUsableMcpRedirectUri } from "./mcp-redirect-uri";
 import { unwindFailure } from "@/core/validation/failure-unwind";
-import { eventVia, type EventVia } from "@/features/event/event-via";
+import { eventVia, type EventVia } from "@/core/types/event-via";
 import {
   parseAgentJobCredentialMetadata,
   type AgentJobCredentialMarker,

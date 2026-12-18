@@ -2657,8 +2657,6 @@
       "light": "Claro",
       "system": "Sistema"
     },
-    "unlimited": "ilimitado",
-    "unlimitedByContract": "personalizado",
     "unnamed": "Sin nombre",
     "unsavedChanges": "Cambios sin guardar",
     "updatedOn": "Actualizado el {date}",
@@ -3636,7 +3634,6 @@
     "helpAndFeedback": "Ayuda",
     "imprint": "Aviso legal",
     "legal": "Ayuda y legal",
-    "listedOnPlatform": "Visto en {platform}",
     "privacy": "Privacidad",
     "privacyChoices": "Opciones de privacidad",
     "product": "Producto",
@@ -3679,39 +3676,8 @@
   },
   "HomepagePricing": {
     "cloud": {
-      "badge": "Popular",
-      "compareText": "Comparar los planes",
-      "ctaText": "Prueba gratis",
-      "featureBusiness": "Business: {accounts, plural, one {# cuenta por usuario} other {# cuentas por usuario}}, cuentas completas compartidas en la bandeja de entrada y soporte prioritario",
-      "featureFree": "Free: pruébalo por tu cuenta, {members, plural, one {# persona} other {# personas}} y {records} registros",
-      "featurePro": "Pro: bandeja de entrada unificada, {accounts, plural, one {# cuenta conectada por usuario} other {# cuentas conectadas por usuario}}",
-      "featureStarter": "Starter: el núcleo del CRM",
-      "period": "/ usuario / mes",
-      "price": "desde {price}",
-      "tag": "Gestionado para ti, con base de datos en región UE; otros proveedores pueden tratar datos fuera de ella.",
-      "title": "Cloud"
-    },
-    "compare": {
-      "cancelAnytime": "Cancela cuando quieras",
-      "gdpr": "Base de datos en región UE; sin certificación",
-      "noLimits": "Planes transparentes",
-      "openSource": "Código fuente disponible"
-    },
-    "eyebrow": "Precios",
-    "selfHosted": {
-      "ctaText": "Descargar",
-      "featureApi": "Interfaces documentadas de API, MCP y webhooks",
-      "featureCommunity": "Soporte de la comunidad",
-      "featureN8n": "Interfaces para una instancia de n8n separada",
-      "featureRecords": "Registros básicos del CRM",
-      "featureUsers": "Usuarios del espacio de trabajo",
-      "period": "para uso interno",
-      "price": "Community gratis",
-      "tag": "La versión autoalojada está en GitHub: ejecuta la edición Community y PostgreSQL en tu servidor mediante Docker Compose, con el alcance de Starter, sin bandeja de entrada ni IA alojada. Uso interno gratis, sin reventa ni alojamiento para terceros. Los servicios externos van aparte.",
-      "title": "Autoalojado"
-    },
-    "subtitle": "Planes transparentes, sin costes ocultos. Autoaloja gratis la edición Community para uso interno; los servicios externos van aparte. O prueba Cloud gratis, sin tarjeta.",
-    "title": "Sencillo, honesto, europeo"
+      "ctaText": "Prueba gratis"
+    }
   },
   "HomepageWorkspacePrompt": {
     "live": "Espacio en vivo, explóralo",
@@ -4213,6 +4179,7 @@
       "jobLinkedin": "Relaciones de LinkedIn activas",
       "linkedinCrm": "CRM para LinkedIn",
       "mcpDocs": "Documentación de MCP",
+      "menu": "Menú",
       "n8n": "Automatización con n8n",
       "openExampleWorkspace": "Abrir este espacio de trabajo de ejemplo",
       "pillarData": "Datos",
@@ -4518,7 +4485,6 @@
       "providers": {
         "ariaLabel": "Clientes de IA"
       },
-      "savedKey": "Ya has creado una clave de API para esta configuración. Puedes finalizar la configuración inicial. Si necesitas volver a ver su valor, crea una nueva clave.",
       "screen": {
         "back": "Todos los clientes de IA",
         "claude": {
@@ -4892,7 +4858,7 @@
     "emptyBody": "Ajusta la búsqueda o los filtros para ampliar la lista.",
     "emptyTitle": "Ningún espacio coincide con estos filtros",
     "fileStorage": {
-      "description": "El almacenamiento que cada usuario activo añade al almacenamiento de archivos compartido del espacio. Sin valor, cada usuario añade 50 GB.",
+      "description": "El almacenamiento que cada usuario activo añade al almacenamiento de archivos compartido del espacio. Sin valor, cada usuario añade {size} GB.",
       "label": "Almacenamiento de archivos por usuario (GB)",
       "title": "Almacenamiento de archivos Enterprise"
     },

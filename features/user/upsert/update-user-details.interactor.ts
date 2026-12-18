@@ -71,7 +71,7 @@ export class UpdateUserDetailsInteractor extends AuthenticatedInteractor<UpdateU
   @ValidateOutput(UserProfileSchema)
   async invoke(data: UpdateUserDetailsData): Validated<UserProfileData> {
     const previous = { firstName: this.user.firstName, lastName: this.user.lastName };
-    const storedProfile = await this.repo.updateDetails(data);
+    const storedProfile = await this.repo.updateDetailsOrThrow(data);
     const profile = {
       ...storedProfile,
       displayLanguage: normalizeStoredDisplayLanguage(storedProfile.displayLanguage),

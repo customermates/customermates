@@ -5,11 +5,9 @@ import type { ReactNode, SVGProps } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
-import { ArrowLeft, Network } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-import { getDocMethodColor } from "../docs.utils";
 import { DOC_NAV_GROUPS } from "@/features/docs/docs-nav";
-import { AppChip } from "@/components/chip/app-chip";
 import { AppImage } from "@/components/shared/app-image";
 import { Icon } from "@/components/shared/icon";
 import {
@@ -32,7 +30,6 @@ export type DocSidebarItem = {
   url: string;
   title: string;
   icon: React.FC<SVGProps<SVGSVGElement>>;
-  method?: string;
 };
 
 export type DocSidebarGroup = {
@@ -79,19 +76,11 @@ function DocItemRow({ item, isActive }: { item: DocSidebarItem; isActive: boolea
           <Icon icon={item.icon} />
 
           <span className="truncate">{item.title}</span>
-
-          {item.method && (
-            <AppChip className="ml-auto uppercase text-[10px]" size="sm" variant={getDocMethodColor(item.method)}>
-              {item.method}
-            </AppChip>
-          )}
         </IntlLink>
       </SidebarMenuButton>
     </SidebarMenuItem>
   );
 }
-
-export const DocSidebarFallbackIcon = Network;
 
 export const DocsSidebar = observer(() => {
   const t = useTranslations();

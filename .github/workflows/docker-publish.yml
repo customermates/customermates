@@ -205,7 +205,7 @@ jobs:
           name: third-party-licenses
           path: ${{ runner.temp }}/licenses
 
-      - name: Attach THIRD_PARTY_LICENSES.md to the draft release
+      - name: Attach THIRD_PARTY_LICENSES.md to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}

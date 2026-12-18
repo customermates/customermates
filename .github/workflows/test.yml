@@ -88,10 +88,11 @@ jobs:
       - run: yarn raw-docs:generate
       - run: yarn mcp:generate-card
       - run: yarn templates:generate
+      - run: yarn licenses:generate
       - name: Verify generated files are committed
         run: |
           if ! git diff --quiet; then
-            echo "::error::Generated files are out of date. Run 'yarn openapi:generate && yarn raw-docs:generate && yarn mcp:generate-card && yarn templates:generate' and commit the result."
+            echo "::error::Generated files are out of date. Run 'yarn openapi:generate && yarn raw-docs:generate && yarn mcp:generate-card && yarn templates:generate && yarn licenses:generate' and commit the result."
             git diff --stat
             exit 1
           fi
@@ -108,10 +109,12 @@ jobs:
         run: yarn lint --cache --cache-location .eslintcache --cache-strategy content
         env:
           NODE_OPTIONS: --max-old-space-size=8192
-      - name: Audit the message catalogs across locales
+      - name: Audit the message catalogs across locales (advisory, never fails)
         run: yarn i18n:audit
       - name: Test the CI plan
         run: yarn test:ci-plan
+      - name: Test the outbound network guard
+        run: yarn test:network-guard
 
   marketing:
     name: marketing conventions and unit tests
@@ -121,6 +124,7 @@ jobs:
     timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/unused
+      CONVENTION_MERGE_BASE: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -152,6 +156,7 @@ jobs:
     env:
       VERIFY_POSTGRES_URL: "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
       DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+      CONVENTION_MERGE_BASE: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:

@@ -1,5 +1,5 @@
 import type { AuthService } from "./auth.service";
-import type { Redirect } from "./auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
 
 import { APIError } from "better-auth/api";
@@ -11,7 +11,7 @@ import { createZodError, zx, type Data, type Validated } from "@/core/validation
 import { Validate } from "@/core/decorators/validate.decorator";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 

@@ -24,7 +24,7 @@ export type SyntheticSeedReport = { reset: string[]; slugsAssigned: number; work
 /**
  * Seeds the demo: one workspace per solution and data locale for Max Bergmann, plus the team fixtures of the
  * small-business workspace (members, roles, Trash, audit history and agent chats) and the hosted
- * AI operator fixtures. Every step is idempotent.
+ * AI operator fixtures. Every step is convergent: a repeated run in the same week leaves the same rows.
  */
 export async function runSyntheticSeed(
   context: SeedContext,

@@ -7,7 +7,7 @@ import { encodeRecordValue } from "@/features/records/record-storage";
 import { TRASH_RETENTION_DAYS } from "@/features/trash/trash-retention";
 import { Prisma, type PrismaClient } from "@/generated/prisma";
 
-import { workspaceFixtureId } from "../helpers";
+import { SEED_TRANSACTION_OPTIONS, workspaceFixtureId } from "../helpers";
 import { storyMoment } from "../timeline";
 import type { SolutionContent } from "./define-solution";
 import type { SolutionWorkspace } from "./solution-workspaces";
@@ -111,67 +111,64 @@ export async function seedSolutionTrash(
     batchId: workspaceFixtureId(TRASH_BATCH_GROUP, tag, index + 1),
     deletedAt: storyMoment(spec.daysAgo, 90 + index * 13),
   }));
-  await prisma.$transaction(
-    async (tx) => {
-      await tx.trashItem.deleteMany({ where: { companyId, id: { startsWith: `${TRASH_ITEM_GROUP}-${tag}-` } } });
-      await tx.crmRecord.deleteMany({ where: { companyId, id: { startsWith: `${TRASH_RECORD_GROUP}-${tag}-` } } });
-      if (!items.length) return;
-      const state = await tx.recordSchemaState.findUniqueOrThrow({ where: { companyId } });
-      for (const item of items) {
-        const typeId = id(item.list);
-        await tx.crmRecord.create({
+  await prisma.$transaction(async (tx) => {
+    await tx.trashItem.deleteMany({ where: { companyId, id: { startsWith: `${TRASH_ITEM_GROUP}-${tag}-` } } });
+    await tx.crmRecord.deleteMany({ where: { companyId, id: { startsWith: `${TRASH_RECORD_GROUP}-${tag}-` } } });
+    if (!items.length) return;
+    const state = await tx.recordSchemaState.findUniqueOrThrow({ where: { companyId } });
+    for (const item of items) {
+      const typeId = id(item.list);
+      await tx.crmRecord.create({
+        data: {
+          companyId,
+          typeId,
+          id: item.recordId,
+          createdAt: new Date(item.deletedAt.getTime() - 20 * DAY),
+          updatedAt: item.deletedAt,
+          deletedAt: item.deletedAt,
+          trashItemId: item.itemId,
+        },
+      });
+      const [firstName, ...rest] = item.name.split(" ");
+      const values: Array<[string, string]> =
+        item.list === "contact"
+          ? [
+              ["contact.firstName", firstName],
+              ["contact.lastName", rest.join(" ")],
+              ["contact.name", item.name],
+            ]
+          : [[`${item.list}.name`, item.name]];
+      for (const [fieldKey, text] of values) {
+        if (!text) continue;
+        const encoded = encodeRecordValue({ state: "value", value: { kind: "text", value: text } });
+        await tx.recordValue.create({
           data: {
             companyId,
             typeId,
-            id: item.recordId,
-            createdAt: new Date(item.deletedAt.getTime() - 20 * DAY),
-            updatedAt: item.deletedAt,
-            deletedAt: item.deletedAt,
-            trashItemId: item.itemId,
+            recordId: item.recordId,
+            fieldId: id(fieldKey),
+            ...encoded,
+            jsonValue: encoded.jsonValue ?? Prisma.DbNull,
+            schemaRevision: state.revision,
           },
         });
-        const [firstName, ...rest] = item.name.split(" ");
-        const values: Array<[string, string]> =
-          item.list === "contact"
-            ? [
-                ["contact.firstName", firstName],
-                ["contact.lastName", rest.join(" ")],
-                ["contact.name", item.name],
-              ]
-            : [[`${item.list}.name`, item.name]];
-        for (const [fieldKey, text] of values) {
-          if (!text) continue;
-          const encoded = encodeRecordValue({ state: "value", value: { kind: "text", value: text } });
-          await tx.recordValue.create({
-            data: {
-              companyId,
-              typeId,
-              recordId: item.recordId,
-              fieldId: id(fieldKey),
-              ...encoded,
-              jsonValue: encoded.jsonValue ?? Prisma.DbNull,
-              schemaRevision: state.revision,
-            },
-          });
-        }
       }
-      await tx.trashItem.createMany({
-        data: items.map((item) => ({
-          companyId,
-          id: item.itemId,
-          kind: "record" as const,
-          targetId: item.recordId,
-          typeId: id(item.list),
-          label: item.name,
-          deletedById: workspace.memberId,
-          deletedAt: item.deletedAt,
-          expiresAt: new Date(item.deletedAt.getTime() + TRASH_RETENTION_DAYS * DAY),
-          batchId: item.batchId,
-        })),
-      });
-    },
-    { maxWait: 60000, timeout: 600000 },
-  );
+    }
+    await tx.trashItem.createMany({
+      data: items.map((item) => ({
+        companyId,
+        id: item.itemId,
+        kind: "record" as const,
+        targetId: item.recordId,
+        typeId: id(item.list),
+        label: item.name,
+        deletedById: workspace.memberId,
+        deletedAt: item.deletedAt,
+        expiresAt: new Date(item.deletedAt.getTime() + TRASH_RETENTION_DAYS * DAY),
+        batchId: item.batchId,
+      })),
+    });
+  }, SEED_TRANSACTION_OPTIONS);
 }
 
 /**

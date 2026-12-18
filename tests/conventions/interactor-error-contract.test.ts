@@ -14,11 +14,23 @@ const ACCESS_ERROR_CONSTRUCTORS = new Set([
   "ForbiddenError",
   "DemoModeError",
 ]);
+const ACCESS_ERROR_ROOTS = [...SOURCE_ROOTS, "app", "components", "workflows"];
 const ACCESS_ERROR_OWNER_FILES = new Set([
+  "app/api/v1/runner/admit-runner.ts",
   "core/decorators/system-interactor.decorator.ts",
   "core/decorators/tenant-interactor.decorator.ts",
   "ee/operator/operator-access.service.ts",
   "features/user/user.service.ts",
+]);
+const CLIENT_ACCESS_ERROR_ALLOWLIST = new Map([
+  [
+    "app/[locale]/(protected)/w/[workspace]/inbox/components/messaging-threads.store.ts",
+    "the inbox store throws a ForbiddenError to show the access toast; it should read a typed result instead",
+  ],
+  [
+    "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts.store.ts",
+    "the connected accounts store throws a ForbiddenError to show the access toast; it should read a typed result instead",
+  ],
 ]);
 const FEATURE_ERROR_ROOTS = ["app", "components", "ee", "features", "workflows"];
 const LEGACY_MCP_FAILURE_IDENTIFIERS = new Set([
@@ -72,6 +84,25 @@ function isPlainInvariantThrow(node: ts.ThrowStatement) {
   );
 }
 
+function isUnwoundFailure(node: ts.ThrowStatement) {
+  return (
+    ts.isCallExpression(node.expression) &&
+    ts.isIdentifier(node.expression.expression) &&
+    node.expression.expression.text === "unwindFailure"
+  );
+}
+
+function isParameterRethrow(node: ts.ThrowStatement) {
+  if (!ts.isIdentifier(node.expression)) return false;
+  let parent: ts.Node | undefined = node.parent;
+  while (parent && !ts.isFunctionLike(parent)) parent = parent.parent;
+  return Boolean(
+    parent?.parameters.some(
+      (parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === (node.expression as ts.Identifier).text,
+    ),
+  );
+}
+
 function isCatchRethrow(node: ts.ThrowStatement) {
   if (!ts.isIdentifier(node.expression)) return false;
   let parent: ts.Node | undefined = node.parent;
@@ -90,19 +121,28 @@ function isCatchRethrow(node: ts.ThrowStatement) {
   return false;
 }
 
+function accessErrorSourceFiles() {
+  return ACCESS_ERROR_ROOTS.flatMap((root) =>
+    walkFiles(`${REPO_ROOT}/${root}`, (path) => /\.tsx?$/.test(path) && !path.includes("/__tests__/")),
+  );
+}
+
 describe("interactor error contract", () => {
   it("keeps access AppError construction inside access infrastructure", () => {
     const violations: string[] = [];
-    for (const path of sourceFiles()) {
-      const file = parse(path);
+    const constructingFiles = new Set<string>();
+    for (const path of accessErrorSourceFiles()) {
+      const kind = path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+      const file = ts.createSourceFile(path, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, kind);
+      const fileName = relative(REPO_ROOT, path);
       const visit = (node: ts.Node) => {
         if (
           ts.isNewExpression(node) &&
           ts.isIdentifier(node.expression) &&
           ACCESS_ERROR_CONSTRUCTORS.has(node.expression.text)
         ) {
-          const fileName = relative(REPO_ROOT, path);
-          if (!ACCESS_ERROR_OWNER_FILES.has(fileName)) {
+          constructingFiles.add(fileName);
+          if (!ACCESS_ERROR_OWNER_FILES.has(fileName) && !CLIENT_ACCESS_ERROR_ALLOWLIST.has(fileName)) {
             const line =
               file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
             violations.push(
@@ -115,6 +155,7 @@ describe("interactor error contract", () => {
       visit(file);
     }
     expect(violations).toEqual([]);
+    expect([...CLIENT_ACCESS_ERROR_ALLOWLIST.keys()].filter((file) => !constructingFiles.has(file))).toEqual([]);
   }, REPO_SCAN_TIMEOUT_MS);
 
   it("requires tenant interactors to return expected failures instead of throwing them", () => {
@@ -143,6 +184,30 @@ describe("interactor error contract", () => {
         ts.forEachChild(node, visit);
       };
       visit(file);
+      const declaresTenantInteractor = file.statements.some(
+        (statement) => ts.isClassDeclaration(statement) && hasDecorator(statement, "TenantInteractor"),
+      );
+      if (!declaresTenantInteractor) continue;
+      const scanModuleFunction = (child: ts.Node) => {
+        if (
+          ts.isThrowStatement(child) &&
+          !isCatchRethrow(child) &&
+          !isPlainInvariantThrow(child) &&
+          !isUnwoundFailure(child) &&
+          !isParameterRethrow(child)
+        ) {
+          const line = file.getLineAndCharacterOfPosition(child.getStart(file)).line + 1;
+          violations.push(`${relative(REPO_ROOT, path)}:${line}`);
+        }
+        ts.forEachChild(child, scanModuleFunction);
+      };
+      for (const statement of file.statements) {
+        if (ts.isFunctionDeclaration(statement)) scanModuleFunction(statement);
+        if (ts.isVariableStatement(statement))
+          for (const declaration of statement.declarationList.declarations)
+            if (declaration.initializer && ts.isFunctionLike(declaration.initializer))
+              scanModuleFunction(declaration.initializer);
+      }
     }
     expect(violations).toEqual([]);
   });

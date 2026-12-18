@@ -14,6 +14,7 @@ import {
   rescheduleHostedBookingAction,
 } from "../../booking-actions";
 
+import { BOOKING_SLOT_DAYS } from "@/app/[locale]/(public)/book/[token]/booking-slot-pages";
 import {
   type BookingSlotReader,
   BookingSlotPicker,
@@ -41,8 +42,6 @@ type Props = {
   onChanged: () => void;
 };
 
-const SLOT_DAYS = 31;
-
 function BookingRescheduleDialog({ booking, horizonDays, onChanged, onClose }: Props & { onClose: () => void }) {
   const t = useTranslations();
   const [timeZone] = useState(browserTimeZone);
@@ -50,7 +49,11 @@ function BookingRescheduleDialog({ booking, horizonDays, onChanged, onClose }: P
   const [busy, setBusy] = useState(false);
   const read = useCallback<BookingSlotReader>(
     async (from) => {
-      const result = await readHostedBookingSlotsAction({ id: booking.id, days: SLOT_DAYS, ...(from ? { from } : {}) });
+      const result = await readHostedBookingSlotsAction({
+        id: booking.id,
+        days: BOOKING_SLOT_DAYS,
+        ...(from ? { from } : {}),
+      });
       return result.ok ? { status: "available", ...result.data } : { status: "unavailable" };
     },
     [booking.id],

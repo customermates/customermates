@@ -5,7 +5,7 @@ import type { AutomationRuleRepo } from "./automation-rule.repo";
 import { Enforce } from "@/core/decorators/enforce.decorator";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 
-import { AUTOMATION_RUN_STALE_MS } from "./run-automation-rule.interactor";
+import { AUTOMATION_RUN_STALE_MS } from "./automation-run";
 
 const Schema = z
   .object({ runId: z.uuid(), companyId: z.uuid(), reason: z.enum(["ownerInactive", "ownerMissing"]) })

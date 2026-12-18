@@ -1,7 +1,7 @@
 import type { TemplateLocale, TemplateSpec } from "./template-spec.schema";
 
 import { CLOUD_TRIAL, PLAN_CATALOG } from "@/core/commercial/plan-catalog";
-import { SIGNUP_PATH, SIGNUP_TEMPLATE_QUERY_PARAM } from "@/features/acquisition/signup-link";
+import { SIGNUP_PATH, SIGNUP_TEMPLATE_QUERY_PARAM } from "@/core/acquisition/signup-link";
 
 import { renderTemplatePrompt } from "./template-prompt";
 

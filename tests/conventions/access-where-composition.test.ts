@@ -6,8 +6,6 @@ import { describe,expect,it } from "vitest";
 
 import { REPO_ROOT,walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const SCANNED_DIRECTORIES = ["core", "ee", "features", "workflows", "app"];
 
 const HELPER_KEYS: Record<string, string[]> = {
@@ -88,7 +86,7 @@ function collisions(): { found: Collision[]; helpersSeen: Set<string> } {
 describe("access-where composition", () => {
   const { found, helpersSeen } = collisions();
 
-  it.runIf(ENFORCED)("never spreads an access predicate beside a key that predicate also sets", () => {
+  it("never spreads an access predicate beside a key that predicate also sets", () => {
     const clashes = found.map((c) => `${c.file}:${c.line} key '${c.key}' collides with ${c.helper}`);
 
     expect(clashes).toEqual([]);

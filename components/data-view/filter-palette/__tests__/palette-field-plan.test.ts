@@ -4,7 +4,7 @@ import type { PalettePageKind } from "../palette-field-plan";
 
 import { describe, expect, it } from "vitest";
 
-import { resolveFilterValueClass } from "@/components/data-view/filter-modal/filter-value-class";
+import { resolveFilterValueClass } from "@/components/data-view/filter-palette/filter-value-class";
 import { FilterOperatorKey, isStandaloneOperator } from "@/core/base/base-query-builder";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";

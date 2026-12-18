@@ -4,7 +4,7 @@ import type { HomepageStageTab } from "@/core/fumadocs/schemas/homepage";
 import type { SolutionStageTabId } from "@/core/solutions/solution-catalog";
 import type { AppLocale, ContentLocale } from "@/i18n/locale-registry";
 
-import { type FocusEvent, type KeyboardEvent, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { type FocusEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { preconnect } from "react-dom";
 import {
@@ -23,6 +23,7 @@ import {
   Workflow,
 } from "lucide-react";
 
+import { marketingTabTarget, useMarketingTabs } from "@/components/marketing/use-marketing-tabs";
 import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
@@ -35,13 +36,7 @@ import { ProductWindow } from "@/components/marketing/product-window";
 import { useHomepageMotion } from "./homepage-motion";
 import { SolutionStageImage } from "./solution-stage-image";
 import { type ProductStageTab, isSolutionStageTab } from "./solution-stage-tab";
-import {
-  type HomepageStageArea,
-  PRODUCT_DEMO_ANCHOR,
-  STAGE_AREAS,
-  STAGE_OPEN_EVENT,
-  stageAreaFromHash,
-} from "./homepage-stage-areas";
+import { type HomepageStageArea, PRODUCT_DEMO_ANCHOR, STAGE_AREAS, stageAreaFromHash } from "./homepage-stage-areas";
 
 export const PRODUCT_STAGE_INTERVAL_MS = 6_000;
 
@@ -102,19 +97,21 @@ const LIVE_STAGE_MEDIA = "(min-width: 64rem)";
 
 const PHONE_MEDIA = "(max-width: 39.99rem)";
 
-function subscribeToLiveStageMedia(onChange: () => void) {
-  const media = window.matchMedia?.(LIVE_STAGE_MEDIA);
-  media?.addEventListener?.("change", onChange);
-  return () => media?.removeEventListener?.("change", onChange);
+function mediaQueryStore(query: string) {
+  return {
+    getServerSnapshot: () => false,
+    getSnapshot: () => window.matchMedia?.(query).matches ?? false,
+    subscribe: (onChange: () => void) => {
+      const media = window.matchMedia?.(query);
+      media?.addEventListener?.("change", onChange);
+      return () => media?.removeEventListener?.("change", onChange);
+    },
+  };
 }
 
-function getLiveStageMediaSnapshot() {
-  return window.matchMedia?.(LIVE_STAGE_MEDIA).matches ?? false;
-}
+const liveStageMedia = mediaQueryStore(LIVE_STAGE_MEDIA);
 
-function getServerLiveStageMediaSnapshot() {
-  return false;
-}
+const phoneMedia = mediaQueryStore(PHONE_MEDIA);
 
 export const LIVE_REVEAL_DELAY_MS = 500;
 
@@ -130,15 +127,12 @@ function hasPhonePoster(tab: ProductStageTab) {
   return !isSolutionStageTab(tab) || tab.phonePoster !== undefined;
 }
 
-function nextTabIndex(tabs: ProductStageTab[], index: number) {
-  const phone = typeof window !== "undefined" && (window.matchMedia?.(PHONE_MEDIA).matches ?? false);
+function tabVisibility(tabs: ProductStageTab[], phone: boolean) {
+  return (index: number) => !phone || hasPhonePoster(tabs[index]);
+}
 
-  for (let step = 1; step <= tabs.length; step += 1) {
-    const candidate = (index + step) % tabs.length;
-    if (!phone || hasPhonePoster(tabs[candidate])) return candidate;
-  }
-
-  return (index + 1) % tabs.length;
+function nextTabIndex(tabs: ProductStageTab[], index: number, phone: boolean) {
+  return marketingTabTarget("ArrowRight", index, tabs.length, tabVisibility(tabs, phone)) ?? (index + 1) % tabs.length;
 }
 
 const STAGE_MAX_TILT_DEG = 12;
@@ -194,13 +188,14 @@ export function HomepageProductStage({
   const [hovered, setHovered] = useState(false);
   const [loadedTabs, setLoadedTabs] = useState<ReadonlySet<number>>(() => new Set([0, 1]));
   const listRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const baseId = useId();
+  const phone = useSyncExternalStore(phoneMedia.subscribe, phoneMedia.getSnapshot, phoneMedia.getServerSnapshot);
+  const tabVisible = tabVisibility(tabs, phone);
+  const { baseId, onTabKeyDown, panelId, tabId, tabRef, tabRefs } = useMarketingTabs(tabs.length, select, tabVisible);
   const [liveRequested, setLive] = useState(false);
   const liveViewport = useSyncExternalStore(
-    subscribeToLiveStageMedia,
-    getLiveStageMediaSnapshot,
-    getServerLiveStageMediaSnapshot,
+    liveStageMedia.subscribe,
+    liveStageMedia.getSnapshot,
+    liveStageMedia.getServerSnapshot,
   );
   const liveAllowed = embed && liveViewport;
   const live = liveRequested && liveAllowed;
@@ -274,12 +269,20 @@ export function HomepageProductStage({
     if (!autoAdvance) return;
 
     const timer = window.setTimeout(
-      () => setActiveIndex((index) => nextTabIndex(tabs, index)),
+      () => setActiveIndex((index) => nextTabIndex(tabs, index, phone)),
       PRODUCT_STAGE_INTERVAL_MS,
     );
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, autoAdvance, tabs.length]);
+  }, [activeIndex, autoAdvance, phone, tabs.length]);
+
+  useEffect(() => {
+    const visible = tabVisibility(tabs, phone);
+    if (visible(activeIndex)) return;
+
+    const shown = marketingTabTarget("ArrowRight", activeIndex, tabs.length, visible);
+    if (shown !== null) setActiveIndex(shown);
+  }, [activeIndex, phone, tabs]);
 
   useEffect(() => {
     const upcoming = (activeIndex + 1) % tabs.length;
@@ -313,17 +316,11 @@ export function HomepageProductStage({
       if (area !== undefined) openArea(area);
     }
 
-    function openFromEvent(event: Event) {
-      openArea((event as CustomEvent<HomepageStageArea>).detail);
-    }
-
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
-    window.addEventListener(STAGE_OPEN_EVENT, openFromEvent);
 
     return () => {
       window.removeEventListener("hashchange", openFromHash);
-      window.removeEventListener(STAGE_OPEN_EVENT, openFromEvent);
     };
   }, [tabs]);
 
@@ -382,18 +379,6 @@ export function HomepageProductStage({
     setActiveIndex(index);
   }
 
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const offset = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    const next =
-      event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + offset + tabs.length) % tabs.length;
-
-    if (!offset && event.key !== "Home" && event.key !== "End") return;
-
-    event.preventDefault();
-    select(next);
-    tabRefs.current[next]?.focus();
-  }
-
   return (
     <div
       ref={ref}
@@ -429,12 +414,12 @@ export function HomepageProductStage({
               {tabs.map((tab, index) => (
                 <div
                   key={tabKey(tab)}
-                  aria-labelledby={`${baseId}-tab-${index}`}
+                  aria-labelledby={tabId(index)}
                   className={cn(
                     "transition-opacity duration-300 ease-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
                     index === activeIndex ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0",
                   )}
-                  id={`${baseId}-panel-${index}`}
+                  id={panelId(index)}
                   inert={index !== activeIndex}
                   role="tabpanel"
                   tabIndex={index === activeIndex ? 0 : -1}
@@ -523,10 +508,8 @@ export function HomepageProductStage({
           return (
             <button
               key={tabKey(tab)}
-              ref={(element) => {
-                tabRefs.current[index] = element;
-              }}
-              aria-controls={`${baseId}-panel-${index}`}
+              ref={tabRef(index)}
+              aria-controls={panelId(index)}
               aria-selected={isActive}
               className={cn(
                 !hasPhonePoster(tab) && "max-sm:hidden",
@@ -534,7 +517,7 @@ export function HomepageProductStage({
                 isActive && "text-foreground",
               )}
               data-homepage-stage-tab={tabKey(tab)}
-              id={`${baseId}-tab-${index}`}
+              id={tabId(index)}
               role="tab"
               tabIndex={isActive ? 0 : -1}
               type="button"

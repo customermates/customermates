@@ -10,7 +10,7 @@ import {
   decodePublicAdAttributionCookie,
   encodePublicAdAttributionCookie,
 } from "../ad-attribution-cookie-codec";
-import { AdAttributionCookieRepo } from "../ad-attribution.repo";
+import { AdAttributionCookieStore } from "../ad-attribution-cookie-store";
 import {
   PUBLIC_AD_ATTRIBUTION_COOKIE_MAX_AGE_SECONDS,
   PUBLIC_AD_ATTRIBUTION_COOKIE_NAME,
@@ -22,7 +22,7 @@ function signingSecret(): string | null {
   return env.APP_MODE === "cloud" ? adAttributionSigningSecret(env.BETTER_AUTH_SECRET) : null;
 }
 
-export class NextAdAttributionCookieRepo extends AdAttributionCookieRepo {
+export class NextAdAttributionCookieStore extends AdAttributionCookieStore {
   async readCookie(): Promise<PublicAdAttributionCookie | null> {
     const secret = signingSecret();
     if (!secret) return null;
@@ -58,10 +58,10 @@ export class NextAdAttributionCookieRepo extends AdAttributionCookieRepo {
   }
 }
 
-const registrationCookieRepo = new NextAdAttributionCookieRepo();
+const registrationCookieStore = new NextAdAttributionCookieStore();
 
 export async function readRegistrationAdAttribution(): Promise<RegistrationAdAttribution[]> {
-  const cookie = await registrationCookieRepo.readCookie();
+  const cookie = await registrationCookieStore.readCookie();
   if (!cookie) return [];
   const now = new Date();
   return registrationAdAttributionFromCookie(cookie, now).filter(
@@ -70,13 +70,13 @@ export async function readRegistrationAdAttribution(): Promise<RegistrationAdAtt
 }
 
 export async function clearRegisteredAdClicksFromCookie(): Promise<void> {
-  const cookie = await registrationCookieRepo.readCookie();
+  const cookie = await registrationCookieStore.readCookie();
   if (!cookie || cookie.clicks.length === 0) return;
-  await registrationCookieRepo.writeCookie({ ...cookie, clicks: [] });
+  await registrationCookieStore.writeCookie({ ...cookie, clicks: [] });
 }
 
 export async function readAdvertisingConsentedAt(): Promise<Date | null> {
-  const consent = (await registrationCookieRepo.readCookie())?.consent;
+  const consent = (await registrationCookieStore.readCookie())?.consent;
   if (!consent?.advertising || !isConsentForNotice(consent, AD_ATTRIBUTION_NOTICE_VERSION)) return null;
   return new Date(consent.decidedAt);
 }

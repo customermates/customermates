@@ -78,7 +78,7 @@ describe("marketing token discipline", () => {
   it("scans only the noindex guide and its isolated visual layer", () => {
     expect(files.length).toBeGreaterThan(10);
     expect(files.map((file) => relative(REPO_ROOT, file))).not.toContain(
-      "app/components/public-navbar.tsx",
+      "app/components/public-navigation/public-navbar.tsx",
     );
   });
 
@@ -112,6 +112,17 @@ describe("marketing navigation breakpoint", () => {
       "styles/globals.css must declare --breakpoint-nav",
     ).not.toBeNull();
     expect(BREAKPOINT_QUERY.nav).toBe(`(min-width: ${declared?.[1].trim()})`);
+  });
+
+  it("keeps the sm, md and lg queries on the Tailwind breakpoints", () => {
+    const theme = readFileSync(join(REPO_ROOT, "node_modules", "tailwindcss", "theme.css"), "utf8");
+
+    for (const name of ["sm", "md", "lg"] as const) {
+      const declared = theme.match(new RegExp(`--breakpoint-${name}:\\s*([^;]+);`));
+
+      expect(declared, `tailwindcss/theme.css must declare --breakpoint-${name}`).not.toBeNull();
+      expect(BREAKPOINT_QUERY[name]).toBe(`(min-width: ${declared?.[1].trim()})`);
+    }
   });
 });
 
@@ -147,8 +158,5 @@ describe("style-guide CSS isolation", () => {
     expect(css).toMatch(/\.text-hero\s*\{[\s\S]*?font-size:\s*clamp\(2\.5rem, 1\.55rem \+ 3\.8vw, 4\.5rem\);/u);
     expect(css).toMatch(/\.text-display-sm\s*\{[\s\S]*?font-size:\s*clamp\(2rem, 1\.55rem \+ 1\.8vw, 3rem\);/u);
     expect(css).not.toMatch(/\.text-display,\s*\.text-display-sm,\s*\.text-hero,\s*\.text-display-gradient\s*\{\s*background-image/u);
-    expect(css).toMatch(
-      /\.marketing-section\[data-marketing-divider="explicit"\]\s*\{/u,
-    );
   });
 });

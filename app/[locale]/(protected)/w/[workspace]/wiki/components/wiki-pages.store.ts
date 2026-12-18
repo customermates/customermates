@@ -6,14 +6,13 @@ import { Debouncer } from "@/core/utils/debounce";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 
-import { getWikiPagesAction, moveWikiPageAction, searchWikiPagesAction } from "../actions";
+import { getWikiPagesAction, searchWikiPagesAction } from "../actions";
 
 export class WikiPagesStore {
   result: WikiPageListResult | WikiPageSearchResult;
   query = "";
   page: number;
   requestState: "idle" | "loading" | "failed" = "idle";
-  reordering = false;
 
   private initial: WikiPageListResult;
   private loadInitial = false;
@@ -31,16 +30,13 @@ export class WikiPagesStore {
       query: observable,
       page: observable,
       requestState: observable,
-      reordering: observable,
       loading: computed,
       failed: computed,
       hasMore: computed,
-      totalIsExact: computed,
       bind: action,
       search: action,
       setPage: action,
       retry: action,
-      move: action,
       dispose: action,
     });
   }
@@ -57,10 +53,6 @@ export class WikiPagesStore {
     return "hasMore" in this.result && this.result.hasMore !== undefined
       ? this.result.hasMore
       : this.page * this.result.pageSize < this.result.total;
-  }
-
-  get totalIsExact() {
-    return !("totalIsExact" in this.result) || this.result.totalIsExact !== false;
   }
 
   bind = (initial: WikiPageListResult, loadInitial: boolean) => {
@@ -89,23 +81,6 @@ export class WikiPagesStore {
     this.forceRefresh = true;
     this.invalidate();
     void this.refresh();
-  };
-
-  move = async (id: string, targetId: string, placement: "before" | "after") => {
-    if (!this.active || this.reordering || this.loading || this.query.trim() || this.failed) return null;
-    this.reordering = true;
-    try {
-      const response = await moveWikiPageAction({ id, targetId, placement });
-      if (response.ok && this.active) this.retry();
-      return response;
-    } catch (error: unknown) {
-      if (this.active) reportApplicationError(error);
-      return null;
-    } finally {
-      runInAction(() => {
-        this.reordering = false;
-      });
-    }
   };
 
   dispose = () => {

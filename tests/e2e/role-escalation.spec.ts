@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { z } from "zod";
 
+import { publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import {
@@ -95,7 +96,7 @@ test("a member with Users & Roles cannot raise another member or a role above th
       `/en/invitation/${await inviteToken(database, { companyId: workspace.companyId, createdById: workspace.userId })}`,
     );
     await joinFromInvitation(lead.page);
-    await expect(lead.page).toHaveURL(/\/en\/auth\/pending$/);
+    await expect(lead.page).toHaveURL(publicUrlPattern("/auth/pending$"));
     const leadEmail = await loginEmail(database, leadLogin);
     const approved = await json(
       await page.request.post("/api/v1/members/update", {
@@ -118,7 +119,7 @@ test("a member with Users & Roles cannot raise another member or a role above th
       new URL(z.object({ link: z.string() }).parse(link.body).link).pathname,
     );
     await joinFromInvitation(attacker.page);
-    await expect(attacker.page).toHaveURL(/\/en\/auth\/pending$/);
+    await expect(attacker.page).toHaveURL(publicUrlPattern("/auth/pending$"));
     const attackerEmail = await loginEmail(database, attackerLogin);
     expect(await membership(attackerEmail)).toEqual({
       status: "pendingAuthorization",

@@ -1,15 +1,15 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { CompleteOnboardingSetupStepRepo } from "@/features/onboarding-wizard/complete-onboarding-setup-step.repo";
-import type { CompleteOnboardingWizardRepo } from "@/features/onboarding-wizard/complete-onboarding-wizard.interactor";
+import type { CompleteOnboardingWizardRepo } from "@/features/onboarding-wizard/complete-onboarding-wizard.repo";
 import type { CreateWikiPagesInteractor } from "@/features/wiki/create-wiki-pages.interactor";
 import type { UpdateWikiPageInteractor } from "@/features/wiki/update-wiki-page.interactor";
 import type { OnboardingPlaybook } from "./onboarding-playbook";
 
 import { z } from "zod";
 
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 import { runWithTenant } from "@/core/decorators/tenant-context";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
@@ -17,7 +17,7 @@ import { withWorkspaceHref } from "@/core/navigation/workspace-paths";
 import { interactorFailureCodes } from "@/core/validation/validation.utils";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { accountStateRedirect } from "@/features/auth/account-state";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 import { ONBOARDING_ORIGIN_QUERY_PARAM, ONBOARDING_ORIGIN_VALUE } from "./onboarding-job";
 import { OnboardingPlaybookSchema } from "./onboarding-playbook";

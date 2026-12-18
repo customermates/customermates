@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath, appUrlPattern } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { appPath, appUrlPattern, publicPath, publicUrlPattern } from "./app-paths";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { addBrowserWorkspace } from "./workspace";
 import { inviteToken, loginEmail, membershipIn } from "./workspace-membership";
 import {
@@ -48,9 +48,9 @@ test("a member an admin deactivated leaves that workspace from its inactive page
   const second = await addStaffedWorkspace(database, workspace);
   await setMembershipStatus(database, second, "inactive");
   await setActiveWorkspace(database, workspace, second.companyId);
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
 
-  await expect(page).toHaveURL(/\/en\/auth\/error\?type=inactiveUser$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/error\\?type=inactiveUser$"));
   await expect(
     page.getByRole("heading", { level: 1, name: englishMessages.InactiveCard.title.replace("{workspace}", INACTIVE) }),
   ).toBeVisible();
@@ -84,9 +84,9 @@ test("a member the Free plan paused is told that leaving is final and leaves fro
     second.companyId,
   ]);
   await setActiveWorkspace(database, workspace, second.companyId);
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
 
-  await expect(page).toHaveURL(/\/en\/auth\/paused$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/paused$"));
   await expect(page.getByTestId("plan-paused-card")).toContainText(englishMessages.PlanPausedCard.title);
   await clickHydrated(page.locator("#plan-paused-leave"));
   const confirm = page.getByRole("alertdialog", { name: `Leave ${INACTIVE}?` });
@@ -148,9 +148,9 @@ test("a person whose only workspace is inactive leaves it and is asked to set up
   const email = await loginEmail(database, workspace);
   await addAdministrator(database, workspace.companyId, `clara-${randomUUID()}@example.test`);
   await setMembershipStatus(database, workspace, "inactive");
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
 
-  await expect(page).toHaveURL(/\/en\/auth\/error\?type=inactiveUser$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/error\\?type=inactiveUser$"));
   await expect(page.getByText(englishMessages.InactiveCard.otherWorkspaces, { exact: true })).toHaveCount(0);
   await clickHydrated(page.locator("#inactive-leave"));
   await page
@@ -158,7 +158,7 @@ test("a person whose only workspace is inactive leaves it and is asked to set up
     .getByRole("button", { name: englishMessages.Workspaces.leaveShort, exact: true })
     .click();
 
-  await expect(page).toHaveURL(/\/en\/onboarding(?:[/?]|$)/);
+  await expect(page).toHaveURL(publicUrlPattern("/onboarding(?:[/?]|$)"));
   expect(await membershipIn(database, workspace.companyId, email)).toMatchObject({ status: "inactive", left: true });
   expect(await activeWorkspaceOf(database, workspace)).toEqual({ lastUsed: null });
   expect(errors).toEqual([]);
@@ -173,9 +173,9 @@ test("the inactive page sends a member to support when no admin of the workspace
   const email = await loginEmail(database, workspace);
   // The state after the subscription grace period: every member inactive, the only admin included.
   await setMembershipStatus(database, workspace, "inactive");
-  await page.goto("/en/dashboard");
+  await page.goto(publicPath("/dashboard"));
 
-  await expect(page).toHaveURL(/\/en\/auth\/error\?type=inactiveUser$/);
+  await expect(page).toHaveURL(publicUrlPattern("/auth/error\\?type=inactiveUser$"));
   await expect(page.getByText(englishMessages.InactiveCard.supportSubtitle, { exact: true })).toBeVisible();
   await expect(page.getByText(englishMessages.InactiveCard.supportBody, { exact: true })).toBeVisible();
   await expect(page.getByText(englishMessages.InactiveCard.subtitle, { exact: true })).toHaveCount(0);
@@ -196,7 +196,7 @@ test("an active member leaves a workspace its subscription locked, from the lock
   database,
   workspace,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "A subscription locks a workspace in the cloud only");
+  cloudOnly("A subscription locks a workspace in the cloud only");
   const errors = collectPageErrors(page);
   const email = await loginEmail(database, workspace);
   const second = await addStaffedWorkspace(database, workspace);
@@ -224,7 +224,7 @@ test("the only admin of a locked workspace sees why Leave is disabled on the loc
   database,
   workspace,
 }) => {
-  test.skip(e2eAppMode() !== "cloud", "A subscription locks a workspace in the cloud only");
+  cloudOnly("A subscription locks a workspace in the cloud only");
   const errors = collectPageErrors(page);
   await database.query('UPDATE "Subscription" SET status=\'unPaid\' WHERE "companyId"=$1', [workspace.companyId]);
   await page.goto(appPath(workspace.slug, "/subscription-expired"));
@@ -281,7 +281,7 @@ test("a deactivated member leaves from the invitation page of that workspace and
   const clara = await addAdministrator(database, second.companyId, `clara-${randomUUID()}@example.test`);
   await setMembershipStatus(database, second, "inactive");
   const token = await inviteToken(database, { companyId: second.companyId, createdById: clara });
-  await page.goto(`/en/invitation/${token}`);
+  await page.goto(publicPath(`/invitation/${token}`));
 
   await expect(
     page.getByRole("heading", { level: 1, name: englishMessages.WorkspaceInvitation.inactive.title }),

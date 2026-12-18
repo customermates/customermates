@@ -1,26 +1,8 @@
-import type { RoutineRunStatus as RoutineRunStatusType } from "@/generated/prisma";
+import type { FailRoutineRunRepo } from "./fail-routine-run.repo";
 
 import { RoutineRunStatus } from "@/generated/prisma";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
-
-export abstract class FailRoutineRunRepo {
-  abstract findRoutineRunForStartUnscoped(routineRunId: string): Promise<{
-    id: string;
-    executedByUserId: string;
-    status: RoutineRunStatusType;
-    routine: { id: string };
-  } | null>;
-  abstract settleRoutineRunUnscoped(args: {
-    routineRunId: string;
-    routineId: string;
-    expectedStatus: RoutineRunStatusType;
-    expectedTurnRequestId?: string | null;
-    status: RoutineRunStatusType;
-    error?: string | null;
-    now: Date;
-  }): Promise<boolean>;
-}
 
 @SystemInteractor
 export class FailRoutineRunInteractor {

@@ -15,7 +15,7 @@ import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { AGENT_ACTIVITY_COPY_KINDS, AGENT_APPROVAL_COPY_KINDS } from "@/ee/agent-chat/agent-activity";
 import { ACCOUNT_REMOVAL_REASONS } from "@/ee/messaging/connect/account-removal-reason";
-import { CHANNEL_GROUPS } from "@/ee/messaging/provider";
+import { CHANNEL_GROUPS } from "@/features/records/record-identity-provider";
 import { SignatureTemplate } from "@/ee/messaging/email-settings";
 import { BILLING_SOURCES } from "@/ee/operator/billing-usage.schema";
 import { OPERATOR_AUDIT_ACTION, OPERATOR_WORKSPACE_READ_ACTIONS } from "@/ee/operator/operator.schema";
@@ -27,7 +27,7 @@ import { DomainEvent } from "@/features/event/domain-events";
 import { LEGACY_DOMAIN_EVENTS } from "@/features/event/event-label";
 import { FeedbackType } from "@/features/feedback/send-feedback.schema";
 import { RecordDeliveryEnvelopeSchema } from "@/features/records/record-delivery.schema";
-import { CONFIGURATION_ACTIVITY_EVENTS } from "@/ee/messaging/activities/activities.schema";
+import { CONFIGURATION_ACTIVITY_EVENTS } from "@/features/activities/activities.schema";
 import { FieldBehaviorSchema, RecordValueTypeSchema } from "@/features/records/record-model.schema";
 import { RECORD_MEASURE_DATE_INTERVALS, RecordMeasureSchema } from "@/features/records/record-measure.schema";
 import { WIDGET_DISPLAY_REQUIREMENTS } from "@/features/widget/widget-display-rules";
@@ -353,21 +353,6 @@ const ERROR_CARD_DYNAMIC_KEYS = [
   "ErrorCard.onboardingSessionExpired",
 ] as const;
 const AUTH_SOCIAL_ERROR_KEYS = socialErrorMessageKeys();
-const HOMEPAGE_PRICING_VARIABLE_KEYS = [
-  "HomepagePricing.cloud.badge",
-  "HomepagePricing.cloud.compareText",
-  "HomepagePricing.cloud.featureBusiness",
-  "HomepagePricing.cloud.featureFree",
-  "HomepagePricing.cloud.featurePro",
-  "HomepagePricing.cloud.featureStarter",
-  "HomepagePricing.cloud.period",
-  "HomepagePricing.selfHosted.featureApi",
-  "HomepagePricing.selfHosted.featureCommunity",
-  "HomepagePricing.selfHosted.featureN8n",
-  "HomepagePricing.selfHosted.featureRecords",
-  "HomepagePricing.selfHosted.featureUsers",
-  "HomepagePricing.selfHosted.period",
-] as const;
 const DEFAULT_DATA_COLUMN_KEYS = [
   "Common.defaultData.contact.columnLabel",
   "Common.defaultData.deal.columnLabel",
@@ -594,19 +579,6 @@ const DYNAMIC_TEMPLATE_CONSUMERS = new Map<string, readonly string[]>([
   ["CommandPalette.synonyms.${*}", STATIC_COMMANDS.map((entry) => `CommandPalette.synonyms.${entry.id}`)],
   ["KeyboardShortcuts.groups.${*}", SHORTCUT_GROUPS.map((group) => `KeyboardShortcuts.groups.${group}`)],
   ["ErrorCard.${*}", ERROR_CARD_DYNAMIC_KEYS],
-  ["HomepagePricing.${*}.${*}", HOMEPAGE_PRICING_VARIABLE_KEYS],
-  ["HomepagePricing.${*}.ctaText", ["HomepagePricing.cloud.ctaText", "HomepagePricing.selfHosted.ctaText"]],
-  ["HomepagePricing.${*}.tag", ["HomepagePricing.cloud.tag", "HomepagePricing.selfHosted.tag"]],
-  ["HomepagePricing.${*}.title", ["HomepagePricing.cloud.title", "HomepagePricing.selfHosted.title"]],
-  [
-    "HomepagePricing.compare.${*}",
-    [
-      "HomepagePricing.compare.cancelAnytime",
-      "HomepagePricing.compare.gdpr",
-      "HomepagePricing.compare.noLimits",
-      "HomepagePricing.compare.openSource",
-    ],
-  ],
   ["Inbox.threadStates.${*}", THREAD_STATE_KEYS],
   ["Inbox.lastMessageDirections.${*}", LAST_MESSAGE_DIRECTION_KEYS],
   ["OnboardingWizard.ai.app.${*}.description", onboardingAppKeys("description")],
@@ -689,15 +661,15 @@ const AUTOMATION_SITE_CONSUMERS: ReadonlyArray<readonly [string, readonly string
     AUTOMATIONS_KEYS("runsOn", ["free", ...AUTOMATION_RUNTIME_NAMES]),
   ],
   [
-    "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: filters.kind.${kind}",
+    "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: filters.kind.${kind}",
     AUTOMATIONS_KEYS("filters.kind", ["routine", "rule"]),
   ],
   [
-    "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: filters.status.${status}",
+    "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: filters.status.${status}",
     AUTOMATIONS_KEYS("filters.status", ["active", "paused"]),
   ],
   [
-    "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: runsOn.${runsOn}",
+    "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: runsOn.${runsOn}",
     AUTOMATIONS_KEYS("runsOn", ["free", ...AUTOMATION_RUNTIME_NAMES]),
   ],
   [
@@ -788,15 +760,14 @@ const DYNAMIC_SITE_CONSUMERS = new Map<string, readonly string[]>([
   ...AUTOMATION_QUALIFIED_SITES,
 ]);
 
-const ENFORCED = true;
-
 export const DYNAMIC_KEY_SITES = [
   "app/[locale]/(protected)/w/[workspace]/configure/components/type-modal.tsx :: t :: Common.colors.${color}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Trash.kinds.${kind}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Trash.kinds.${kind}",
   "app/[locale]/(protected)/w/[workspace]/trash/components/use-trash-columns.tsx :: t :: Trash.kinds.${trashKindLabelKey(item)}",
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: RecordModel.cardinality.${cardinality}",
   "features/records/calculation-sentence.ts :: t :: RecordModel.operators.${operator}",
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: RecordModel.operators.${operator}",
+  "app/[locale]/(protected)/w/[workspace]/configure/components/field-modal.store.ts :: t :: RecordModel.operators.${operator}",
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: RecordModel.types.${valueType}",
   "app/[locale]/(protected)/w/[workspace]/configure/components/calculation-literal-input.tsx :: t :: RecordModel.${key}",
   'app/[locale]/(protected)/w/[workspace]/configure/components/calculation-literal-input.tsx :: t :: RecordModel.range${end === "start" ? "Start" : "End"}',
@@ -924,14 +895,6 @@ export const DYNAMIC_KEY_SITES = [
   "app/[locale]/(protected)/w/[workspace]/automations/components/use-automation-columns.tsx :: t :: RoutineRunStatus.${lastRunStatus}",
   "app/[locale]/(public)/auth/error/error-page-content.tsx :: t :: ErrorCard.${errorKey}",
   "app/[locale]/(public)/auth/social-error-toast.tsx :: t :: AuthSocialErrors.${key}",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.${card.titleKey}.${card.badgeKey}",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.${card.titleKey}.${card.compareTextKey}",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.${card.titleKey}.${card.periodKey}",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.${card.titleKey}.${featureKey}",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.${card.titleKey}.ctaText",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.${card.titleKey}.tag",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.${card.titleKey}.title",
-  "app/[locale]/(static)/components/homepage-pricing.tsx :: t :: HomepagePricing.compare.${key}",
   "app/components/agent-chat/agent-chat-items.tsx :: t :: AgentChat.approval.${item.resolution}",
   "app/components/agent-chat/credit-blocked-notice.tsx :: t :: AgentChat.credits.blocked.${reason}",
   "app/components/agent-chat/usage-ring.tsx :: t :: Subscription.planNames.${usage.plan}",
@@ -961,21 +924,21 @@ export const DYNAMIC_KEY_SITES = [
   "components/ai-connection/ai-connection-openai-setup.tsx :: t :: OnboardingWizard.ai.openai.methods.${candidate}.note",
   "components/ai-connection/ai-connection-openai-setup.tsx :: t :: OnboardingWizard.ai.openai.methods.${candidate}.title",
   "components/ai-connection/ai-connection-provider-grid.tsx :: t :: OnboardingWizard.ai.choices.${provider}",
-  "components/data-view/filter-modal/inputs/filter-input-iso-date-range.tsx :: t :: Common.datePresets.${key}",
-  "components/data-view/filter-modal/inputs/filter-input-iso-date.tsx :: t :: Common.datePresets.${preset.key}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Common.providers.${account.provider}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Common.providers.${option.provider}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Common.providers.${provider}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Common.providers.${result.thread.provider}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Common.providers.${thread.provider}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Common.userStatuses.${status}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: EntityTimeline.types.${option.value}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: EntityTimeline.types.${type}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Inbox.lastMessageDirections.${direction}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Inbox.threadStates.${state}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Subscription.planNames.${plan}",
-  "components/data-view/filter-modal/inputs/use-filter-select-items.tsx :: t :: Subscription.status.${status}",
-  "components/data-view/filter-modal/use-filter-operator-label.ts :: t :: Common.filters.operators.${operator}",
+  "components/data-view/filter-palette/inputs/filter-input-iso-date-range.tsx :: t :: Common.datePresets.${key}",
+  "components/data-view/filter-palette/inputs/filter-input-iso-date.tsx :: t :: Common.datePresets.${preset.key}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Common.providers.${account.provider}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Common.providers.${option.provider}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Common.providers.${provider}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Common.providers.${result.thread.provider}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Common.providers.${thread.provider}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Common.userStatuses.${status}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: EntityTimeline.types.${option.value}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: EntityTimeline.types.${type}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Inbox.lastMessageDirections.${direction}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Inbox.threadStates.${state}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Subscription.planNames.${plan}",
+  "components/data-view/filter-palette/inputs/use-filter-select-items.tsx :: t :: Subscription.status.${status}",
+  "components/data-view/filter-palette/use-filter-operator-label.ts :: t :: Common.filters.operators.${operator}",
   "components/data-view/group-label.ts :: t :: Common.dateBuckets.${bucket}",
   "components/data-view/group-summaries.tsx :: t :: RecordModel.reducers.${summary.aggregation}",
   "components/data-view/use-column-label.ts :: t :: ActivityDetail.fields.${columnId}",
@@ -1049,12 +1012,12 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ],
   ["ee/command-resolver/resolve-command.interactor.ts :: t :: command.labelKey", 1],
   ["ee/command-resolver/resolve-command.interactor.ts :: t :: parent.labelKey", 1],
-  ["app/components/global-search-modal.tsx :: t :: key", 1],
+  ["app/components/command-palette/global-search-modal.tsx :: t :: key", 1],
   ["app/components/command-palette/palette-entries.ts :: t :: entry.labelKey", 1],
   ["app/components/command-palette/palette-entries.ts :: t :: parent.labelKey", 1],
   ["features/command-palette/search-catalog-corpus.ts :: t :: command.labelKey", 1],
   ["features/command-palette/search-catalog-corpus.ts :: t :: parent.labelKey", 1],
-  ["app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: key", 2],
+  ["app/[locale]/(protected)/w/[workspace]/configure/components/calculation-flow-editor.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-inline-field.tsx :: t :: key", 1],
   ["app/[locale]/(protected)/w/[workspace]/configure/components/field-options-editor.tsx :: t :: key", 2],
   ["core/validation/interactor-failure-server.ts :: t.raw :: code", 1],
@@ -1652,11 +1615,11 @@ describe("i18n key resolution", () => {
     expect([...nonliteral]).toEqual([["fixture.ts :: translationRef.current :: variableKey", 1]]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("resolves every static translation key against the catalog", () => {
+  it("resolves every static translation key against the catalog", () => {
     expect(staticViolations, `unresolvable translation keys:\n${staticViolations.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps every nonliteral translation call explicitly registered",
     () => {
       const actual = [...nonliteralSites].sort(([left], [right]) => left.localeCompare(right));
@@ -1665,22 +1628,22 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("registers every dynamic translation key site", () => {
+  it("registers every dynamic translation key site", () => {
     const registered = new Set(DYNAMIC_KEY_SITES);
     const unregistered = [...dynamicSites].filter((site) => !registered.has(site)).sort();
     expect(unregistered, `dynamic key sites missing from DYNAMIC_KEY_SITES:\n${unregistered.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps the dynamic-site registry free of stale entries", () => {
+  it("keeps the dynamic-site registry free of stale entries", () => {
     const stale = DYNAMIC_KEY_SITES.filter((site) => !dynamicSites.has(site));
     expect(stale, `stale DYNAMIC_KEY_SITES entries:\n${stale.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps explicit indirect consumers valid", () => {
+  it("keeps explicit indirect consumers valid", () => {
     expect(indirectViolations, `invalid indirect translation consumers:\n${indirectViolations.join("\n")}`).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps event translations aligned with domain events", () => {
+  it("keeps event translations aligned with domain events", () => {
     const { leafPaths } = loadCatalogPaths();
     const translatedEvents = [...leafPaths]
       .filter((key) => key.startsWith("Common.events."))
@@ -1690,13 +1653,13 @@ describe("i18n key resolution", () => {
     expect(translatedEvents).toEqual(domainEvents);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps starter type translations aligned with presets", () => {
+  it("keeps starter type translations aligned with presets", () => {
     const { leafPaths } = loadCatalogPaths();
     const translated = [...leafPaths].filter((key) => key.startsWith("RecordModel.starterTypes.")).sort();
     expect(translated).toEqual([...STARTER_TYPE_KEYS].sort());
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps filter-field translations aligned with filter fields",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1705,7 +1668,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps role-resource translations aligned with role resources",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1714,7 +1677,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps display-type translations aligned with display types",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1723,7 +1686,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps aggregation-type translations aligned with widget aggregation types",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1734,7 +1697,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps date-preset translations aligned with rendered presets",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1743,13 +1706,13 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("keeps error translations aligned with error codes", () => {
+  it("keeps error translations aligned with error codes", () => {
     const { leafPaths } = loadCatalogPaths();
     const translatedErrors = [...leafPaths].filter((key) => key.startsWith("Common.errors.")).sort();
     expect(translatedErrors).toEqual([...COMMON_ERROR_KEYS].sort());
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "keeps canonical column translations aligned with rendered columns",
     () => {
       const { leafPaths } = loadCatalogPaths();
@@ -1758,7 +1721,7 @@ describe("i18n key resolution", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("maps every catalog leaf to a source consumer", () => {
+  it("maps every catalog leaf to a source consumer", () => {
     const { leafPaths } = loadCatalogPaths();
     const unconsumed = [...leafPaths].filter((key) => !consumerKeys.has(key)).sort();
     expect(unconsumed, `catalog keys without a source consumer:\n${unconsumed.join("\n")}`).toEqual([]);

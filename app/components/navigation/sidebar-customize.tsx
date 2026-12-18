@@ -3,7 +3,7 @@
 import type { DragEndEvent, DragOverEvent, DragStartEvent } from "@dnd-kit/core";
 import type { NavGroup, NavItem } from "./nav-main";
 import type { MoveTarget } from "./nav-sections";
-import type { ResolvedSidebar, SidebarContainer, SidebarEntry, SidebarSection } from "./sidebar-layout";
+import type { ResolvedSidebar, SidebarContainer, SidebarSection } from "./sidebar-layout";
 
 import {
   closestCenter,
@@ -28,7 +28,7 @@ import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { AppModal } from "@/components/modal";
+import { AppModal } from "@/components/modal/app-modal";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -54,11 +54,14 @@ import {
   useResolvedSidebar,
 } from "./nav-sections";
 import {
+  SECTION_KEY_PREFIX,
   containerOf,
   entryKey,
+  itemDropTarget,
   moveSidebarEntry,
   moveSidebarItem,
   renameSidebarSection,
+  runsOf,
   sectionLabel,
   sectionsOf,
   setSidebarItemHidden,
@@ -66,7 +69,6 @@ import {
   sidebarLayoutOf,
 } from "./sidebar-layout";
 
-const SECTION_ID_PREFIX = "section:";
 const DROP_SUFFIX = ":items";
 
 type Props = {
@@ -76,28 +78,11 @@ type Props = {
 };
 
 function sectionDragId(id: string) {
-  return SECTION_ID_PREFIX + id;
+  return SECTION_KEY_PREFIX + id;
 }
 
 function sectionFromDropId(id: string) {
-  return id.slice(SECTION_ID_PREFIX.length).replace(DROP_SUFFIX, "");
-}
-
-type Run = { kind: "items"; key: string; items: string[] } | { kind: "section"; section: SidebarSection };
-
-function runsOf(entries: SidebarEntry[], isKnown: (item: string) => boolean): Run[] {
-  const runs: Run[] = [];
-  for (const entry of entries) {
-    if (entry.kind === "section") {
-      runs.push({ kind: "section", section: entry });
-      continue;
-    }
-    if (!isKnown(entry.id)) continue;
-    const last = runs.at(-1);
-    if (last?.kind === "items") last.items.push(entry.id);
-    else runs.push({ kind: "items", key: `items:${entry.id}`, items: [entry.id] });
-  }
-  return runs;
+  return id.slice(SECTION_KEY_PREFIX.length).replace(DROP_SUFFIX, "");
 }
 
 export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props) => {
@@ -114,7 +99,7 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
   const items = new Map(groups.flatMap((group) => group.items.map((item) => [item.key, item])));
   const isKnown = (item: string) => items.has(item);
   const isItemShown = (item: string) => isKnown(item) && !resolved.hidden.has(item);
-  const isEntryShown = (key: string) => key.startsWith(SECTION_ID_PREFIX) || isKnown(key);
+  const isEntryShown = (key: string) => key.startsWith(SECTION_KEY_PREFIX) || isKnown(key);
   const targets = moveTargets(groups, resolved, t("SidebarCustomize.topLevel"));
   const topLevelKeys = resolved.entries.map(entryKey).filter(isEntryShown);
   const sensors = useSensors(
@@ -147,21 +132,12 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
     current: ResolvedSidebar,
     overId: string,
   ): { container: SidebarContainer; index?: number } | null {
-    if (overId.startsWith(SECTION_ID_PREFIX)) return { container: sectionFromDropId(overId) };
-    const container = containerOf(current, overId);
-    if (container === undefined) return null;
-    if (container === null)
-      return { container, index: current.entries.findIndex((entry) => entry.kind === "item" && entry.id === overId) };
-    return {
-      container,
-      index: sectionsOf(current)
-        .find((section) => section.id === container)
-        ?.items.indexOf(overId),
-    };
+    if (overId.startsWith(SECTION_KEY_PREFIX)) return { container: sectionFromDropId(overId) };
+    return itemDropTarget(current, overId);
   }
 
   function entryTarget(current: ResolvedSidebar, overId: string): string | null {
-    if (overId.startsWith(SECTION_ID_PREFIX)) return sectionDragId(sectionFromDropId(overId));
+    if (overId.startsWith(SECTION_KEY_PREFIX)) return sectionDragId(sectionFromDropId(overId));
     const container = containerOf(current, overId);
     if (container === undefined) return null;
     return container === null ? overId : sectionDragId(container);
@@ -174,7 +150,7 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
 
   function handleDragOver({ active, over }: DragOverEvent) {
     const id = String(active.id);
-    if (!draft || !over || id.startsWith(SECTION_ID_PREFIX)) return;
+    if (!draft || !over || id.startsWith(SECTION_KEY_PREFIX)) return;
     const target = itemTarget(draft, String(over.id));
     const source = containerOf(draft, id);
     if (!target || source === undefined || source === target.container) return;
@@ -189,7 +165,7 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
     if (!current || !over) return;
     const overId = String(over.id);
     let next = current;
-    if (id.startsWith(SECTION_ID_PREFIX)) {
+    if (id.startsWith(SECTION_KEY_PREFIX)) {
       const target = entryTarget(current, overId);
       if (target) next = moveSidebarEntry(current, id, target);
     } else {
@@ -200,8 +176,8 @@ export const SidebarCustomize = observer(({ groups, open, onOpenChange }: Props)
     if (JSON.stringify(sidebarLayoutOf(next)) !== JSON.stringify(sidebarLayoutOf(stored))) save(next);
   }
 
-  const activeItem = activeId && !activeId.startsWith(SECTION_ID_PREFIX) ? items.get(activeId) : undefined;
-  const activeSection = activeId?.startsWith(SECTION_ID_PREFIX)
+  const activeItem = activeId && !activeId.startsWith(SECTION_KEY_PREFIX) ? items.get(activeId) : undefined;
+  const activeSection = activeId?.startsWith(SECTION_KEY_PREFIX)
     ? sectionsOf(resolved).find((section) => sectionDragId(section.id) === activeId)
     : undefined;
 
@@ -362,7 +338,7 @@ function EditorSection({
 }: SectionProps) {
   const t = useTranslations();
   const keys = section.items.filter((key) => items.has(key));
-  const draggingSection = activeId?.startsWith(SECTION_ID_PREFIX) ?? false;
+  const draggingSection = activeId?.startsWith(SECTION_KEY_PREFIX) ?? false;
   const dragging = activeId !== null && !draggingSection;
   const sortable = useSortable({ id: sectionDragId(section.id), disabled: { draggable: false, droppable: dragging } });
   const droppable = useDroppable({

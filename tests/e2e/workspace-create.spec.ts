@@ -6,7 +6,7 @@ import type { BrowserWorkspace } from "./workspace";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { anyWorkspaceUrlPattern, appPath, appUrlPattern, slugFromUrl, workspaceSlugOf } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { uniqueWorkspaceName } from "./workspace-names";
 import {
   activeWorkspaceOf,
@@ -55,7 +55,7 @@ test("an extra cloud workspace asks for a plan before its onboarding and the pla
   database,
   workspace,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "Plans and the trial exist in the cloud only");
+  cloudOnly("Plans and the trial exist in the cloud only");
   const name = uniqueWorkspaceName("Steuern 2026");
   const errors = collectPageErrors(page);
   await page.goto(appPath(workspace.slug, "/dashboard"));
@@ -102,7 +102,7 @@ test("a legacy workspace another administrator set up leaves the login its trial
   database,
   workspace,
 }) => {
-  test.skip(e2eAppMode() !== "cloud", "Plans and the trial exist in the cloud only");
+  cloudOnly("Plans and the trial exist in the cloud only");
   const name = uniqueWorkspaceName("Hoffmann Beratung");
   const errors = collectPageErrors(page);
   await database.query('UPDATE "Company" SET "createdByAuthUserId"=NULL WHERE id=$1', [workspace.companyId]);
@@ -135,7 +135,7 @@ test("a legacy workspace the login set up as its first administrator counts as i
   database,
   workspace,
 }) => {
-  test.skip(e2eAppMode() !== "cloud", "Plans and the trial exist in the cloud only");
+  cloudOnly("Plans and the trial exist in the cloud only");
   const name = uniqueWorkspaceName("Kraus Planung");
   const errors = collectPageErrors(page);
   await database.query('UPDATE "Company" SET "createdByAuthUserId"=NULL WHERE id=$1', [workspace.companyId]);

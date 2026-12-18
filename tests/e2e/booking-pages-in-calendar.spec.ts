@@ -36,7 +36,6 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   database,
   workspace,
 }) => {
-  test.setTimeout(120000);
   const errors = collectPageErrors(page);
   await connectCalendar(database, workspace);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -129,7 +128,6 @@ test("keeps a booking page whose calendar is gone, shows it as unavailable and l
   database,
   workspace,
 }) => {
-  test.setTimeout(120000);
   const errors = collectPageErrors(page);
   const lostCalendarId = await connectCalendar(database, workspace);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -196,7 +194,6 @@ test("keeps a booking page whose calendar is gone, shows it as unavailable and l
 });
 
 test("lets a visitor move to a later month and pick a time there", async ({ page, database, workspace }) => {
-  test.setTimeout(120000);
   const errors = collectPageErrors(page);
   await connectCalendar(database, workspace);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -261,7 +258,6 @@ test("offers no times and tells the owner when the calendar cannot be read in fu
   database,
   workspace,
 }) => {
-  test.setTimeout(120000);
   const errors = collectPageErrors(page);
   const calendarId = await connectCalendar(database, workspace);
   await page.setViewportSize({ width: 1280, height: 900 });

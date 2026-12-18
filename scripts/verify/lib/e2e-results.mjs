@@ -6,10 +6,6 @@
 
 export const TARGETS = ["cloud-chromium", "cloud-firefox", "cloud-webkit", "cloud-mobile", "self-hosted-chromium"];
 
-export function targetOf(mode, project) {
-  return `${mode}-${project}`;
-}
-
 export function parseTarget(target) {
   const match = /^(cloud|self-hosted)-(chromium|firefox|webkit|mobile)$/.exec(target);
   if (!match) throw new Error(`Unknown E2E target ${target}; expected one of ${TARGETS.join(", ")}.`);
@@ -52,6 +48,81 @@ export function testOutcomes(report) {
   };
   for (const suite of report.suites ?? []) visit(suite, []);
   return outcomes;
+}
+
+function reportTests(report) {
+  const tests = [];
+  const visit = (suite) => {
+    for (const spec of suite.specs ?? []) tests.push(...(spec.tests ?? []));
+    for (const child of suite.suites ?? []) visit(child);
+  };
+  for (const suite of report.suites ?? []) visit(suite);
+  return tests;
+}
+
+/**
+ * Why one shard's Playwright run does not stand for its tests, empty when it does. Playwright exits 0, or 1 when a
+ * test failed; any other exit, a global error, an interrupted test or a test that never started (the run was stopped
+ * or its server or worker died) means part of the shard did not run, even when every test in the report passed.
+ */
+export function shardProblems({ code, report }) {
+  if (!report) return [`no report (exit ${code})`];
+  const problems = code === 0 || code === 1 ? [] : [`exit ${code}`];
+  const errors = report.errors ?? [];
+  if (errors.length > 0) problems.push(`${errors.length} global error(s): ${firstLine(errors[0].message ?? errors[0].value)}`);
+  const tests = reportTests(report);
+  // As Playwright's own summary counts them: a skipped test without a result or not skipped on purpose did not run.
+  const interrupted = tests.filter((test) => (test.results ?? []).some((result) => result.status === "interrupted"));
+  const notStarted = tests.filter(
+    (test) => test.status === "skipped" && !interrupted.includes(test) && (!test.results?.length || test.expectedStatus !== "skipped"),
+  );
+  if (interrupted.length > 0) problems.push(`${interrupted.length} interrupted test(s)`);
+  if (notStarted.length > 0) problems.push(`${notStarted.length} test(s) never started`);
+  if (code === 1 && problems.length === 0 && !tests.some((test) => test.status === "unexpected")) problems.push("exit 1 without a failed test");
+  return problems;
+}
+
+/** Every shard a run must report: each shard of each target, or only --shard-index when one is given. */
+export function expectedShards({ targets, shards, shardIndex }) {
+  return targets.flatMap((target) =>
+    Array.from({ length: shards }, (_, index) => ({ target, shard: index + 1 })).filter(({ shard }) => !shardIndex || shard === Number(shardIndex)),
+  );
+}
+
+/**
+ * Why a run's results do not cover what it was asked to run, as { target, problem } (no target for the run as a
+ * whole); empty when every expected shard of every expected target reported exactly once, complete, for this run.
+ * `entries` are e2e.mjs's per-target results (as in its summary.json), each listing its shards as `shardResults`.
+ */
+export function runProblems({ runId, expectedRunId = runId, expected, entries }) {
+  /** @type {{ target?: string, problem: string }[]} */ const problems = [];
+  if (runId !== expectedRunId) {
+    problems.push({ problem: `the results are of run ${runId}, not of this run ${expectedRunId}` });
+    return problems;
+  }
+  const targets = [...new Set(expected.map(({ target }) => target))];
+  for (const entry of entries) if (!targets.includes(entry.target)) problems.push({ target: entry.target, problem: "not asked for" });
+  for (const target of targets) {
+    const reported = entries.filter((entry) => entry.target === target);
+    if (reported.length !== 1) {
+      problems.push({ target, problem: reported.length === 0 ? "no result" : `reported ${reported.length} times` });
+      continue;
+    }
+    const [entry] = reported;
+    if (entry.error) problems.push({ target, problem: entry.error });
+    const shards = entry.shardResults ?? [];
+    if (entry.error && shards.length === 0) continue;
+    const planned = expected.filter((shard) => shard.target === target).map(({ shard }) => shard);
+    for (const shard of planned) {
+      const count = shards.filter((result) => result.shard === shard).length;
+      if (count !== 1) problems.push({ target, problem: count === 0 ? `shard ${shard} missing` : `shard ${shard} reported ${count} times` });
+    }
+    for (const result of shards) {
+      if (!planned.includes(result.shard)) problems.push({ target, problem: `shard ${result.shard} was not planned` });
+      for (const problem of result.problems ?? []) problems.push({ target, problem: `shard ${result.shard}: ${problem}` });
+    }
+  }
+  return problems;
 }
 
 /** Several shard reports of one target merged; a test seen twice keeps its worst outcome. */
@@ -113,7 +184,7 @@ export function updateBaseline(baseline, target, outcomes, { union = false, sour
   return {
     version: 1,
     description:
-      "Playwright tests known to fail (after one retry) or to need a retry on main, per build mode and browser project. Generated by scripts/verify/e2e-baseline.mjs --write; regenerate it from a main run, do not edit by hand to hide a regression.",
+      "Playwright tests known to fail (after one retry) or to need a retry on main, per build mode and browser project. Generated by scripts/verify/e2e-baseline.mjs write; regenerate it from a main run, do not edit by hand to hide a regression.",
     ...baseline,
     updatedAt: new Date().toISOString().slice(0, 10),
     ...(source ? { source } : {}),

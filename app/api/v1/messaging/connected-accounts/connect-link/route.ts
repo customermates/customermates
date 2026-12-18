@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 import { getCreateAuthLinkInteractor } from "@/core/di";
 import { handleError, interactorFailureResponse } from "@/core/api/structured-interactor-handler";
 import { mapRequestJsonError } from "@/core/api/request-json-error";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 
 export async function POST(request: NextRequest) {
   try {

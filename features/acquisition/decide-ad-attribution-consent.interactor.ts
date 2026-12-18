@@ -1,4 +1,4 @@
-import type { AdAttributionCookieRepo } from "./ad-attribution.repo";
+import type { AdAttributionCookieStore } from "./ad-attribution-cookie-store";
 import type {
   PublicAdAttributionConsent,
   PublicAdAttributionCookie,
@@ -50,7 +50,7 @@ export function buildPublicAdAttributionCookieDecision(args: {
 
 @SystemInteractor
 export class DecideAdAttributionConsentInteractor {
-  constructor(private readonly cookieRepo: AdAttributionCookieRepo) {}
+  constructor(private readonly cookieRepo: AdAttributionCookieStore) {}
 
   @Validate(PublicAdAttributionDecisionInputSchema)
   @ValidateOutput(PublicAdAttributionConsentSchema.nullable())

@@ -7,7 +7,6 @@ import {
   isAgentTurnStopReason,
   isAgentTurnTerminalError,
   isAgentTurnTerminalCode,
-  terminalAgentTurnStatus,
   type AgentTurnRequestSnapshot,
 } from "../agent-turn-request";
 
@@ -117,33 +116,6 @@ describe("agent turn request admission", () => {
 });
 
 describe("agent turn terminal classification", () => {
-  it("prefers a canonical replayable transcript even after provider execution", () => {
-    expect(
-      terminalAgentTurnStatus({
-        canonicalTranscriptPersisted: true,
-        providerStarted: true,
-      }),
-    ).toBe("completed");
-  });
-
-  it("fails closed when provider execution may have started without a canonical transcript", () => {
-    expect(
-      terminalAgentTurnStatus({
-        canonicalTranscriptPersisted: false,
-        providerStarted: true,
-      }),
-    ).toBe("uncertain");
-  });
-
-  it("allows retry only when failure happened before provider execution", () => {
-    expect(
-      terminalAgentTurnStatus({
-        canonicalTranscriptPersisted: false,
-        providerStarted: false,
-      }),
-    ).toBe("failed");
-  });
-
   it("accepts only renderable terminal codes and known resource names", () => {
     expect(isAgentTurnTerminalCode("completed")).toBe(true);
     expect(isAgentTurnTerminalCode("arbitrary-provider-code")).toBe(false);

@@ -28,6 +28,7 @@ vi.mock("next-intl/server", () => ({
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { fail } from "@/core/validation/interactor-failure-server";
 import { UNTRUSTED_RECORD_TEXT_CLOSE, untrustedText } from "@/features/mcp-tools/untrusted-record-content";
+import { recordFileChunkWireLength } from "@/features/mcp-tools/record-file-chunk-length";
 import { RECORD_FILE_READ_MAX_LENGTH, ReadRecordFileInteractor } from "../read-record-file.interactor";
 
 const FILE_ID = "20000000-0000-4000-8000-000000000001";
@@ -83,7 +84,7 @@ function interactor(details: RecordFileReadResult | null, file: StoredRecordFile
     files,
     read: (offset = 0) =>
       runWithTenant(mockUser, () =>
-        new ReadRecordFileInteractor(files, contents).invoke({
+        new ReadRecordFileInteractor(files, contents, recordFileChunkWireLength).invoke({
           fileId: FILE_ID,
           offset,
         }),

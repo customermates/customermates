@@ -185,7 +185,7 @@ async function markDraft(page: Page): Promise<void> {
       let card: HTMLElement | null = header as HTMLElement;
       while (card && getComputedStyle(card).borderTopLeftRadius === "0px") card = card.parentElement;
       if (!card) throw new Error("the reply draft has no card");
-      card.style.boxShadow = "0 0 0 2px var(--agent)";
+      card.style.boxShadow = "0 0 0 2px var(--foreground)";
     });
 }
 

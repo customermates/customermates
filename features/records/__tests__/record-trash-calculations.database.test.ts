@@ -37,8 +37,10 @@ const { runInTransaction } = await import("@/core/decorators/transaction-runner"
 const { WebhookPauseNotifier } = await import("@/features/webhook/webhook-pause-notifier");
 const { PrismaUserRepo } = await import("@/features/user/prisma-user.repository");
 const { RecordAccessPolicy } = await import("../record-access");
-const { RecordCalculationService, recordKey } = await import("../record-calculation.service");
-const { RecordWriteService, sameRecordResult } = await import("../record-write.service");
+const { RecordCalculationService } = await import("../record-calculation.service");
+const { recordReferenceKey } = await import("../record-reference-key");
+const { RecordWriteService } = await import("../record-write.service");
+const { sameRecordResult } = await import("../record-value-normalization");
 const { MutateRecordInteractor } = await import("../mutate-record.interactor");
 const { GetRecordInteractor } = await import("../get-record.interactor");
 const { PreviewRecordDeletionInteractor } = await import("../preview-record-deletion.interactor");
@@ -362,26 +364,31 @@ async function fixture(companyId?: string) {
             get(target, property) {
               if (property === "setValue") {
                 return (ref: RecordRef, fieldId: string, result: CalculatedValue) => {
-                  writes.set(`${recordKey(ref)}:${fieldId}`, result);
+                  writes.set(`${recordReferenceKey(ref)}:${fieldId}`, result);
                   return Promise.resolve();
                 };
               }
               if (property === "setValues") {
                 return (values: Array<{ ref: RecordRef; fieldId: string; result: CalculatedValue }>) => {
-                  for (const value of values) writes.set(`${recordKey(value.ref)}:${value.fieldId}`, value.result);
+                  for (const value of values)
+                    writes.set(`${recordReferenceKey(value.ref)}:${value.fieldId}`, value.result);
                   return Promise.resolve();
                 };
               }
               if (property === "setValueDependencies") {
                 return (ref: RecordRef, fieldId: string, sources: RecordRef[]) => {
-                  dependencies.set(`${recordKey(ref)}:${fieldId}`, sources.map(recordKey).sort());
+                  dependencies.set(`${recordReferenceKey(ref)}:${fieldId}`, sources.map(recordReferenceKey).sort());
                   return Promise.resolve();
                 };
               }
               if (property === "setValueDependenciesMany") {
                 return (entries: Array<{ ref: RecordRef; fieldId: string; sources: RecordRef[] }>) => {
-                  for (const entry of entries)
-                    dependencies.set(`${recordKey(entry.ref)}:${entry.fieldId}`, entry.sources.map(recordKey).sort());
+                  for (const entry of entries) {
+                    dependencies.set(
+                      `${recordReferenceKey(entry.ref)}:${entry.fieldId}`,
+                      entry.sources.map(recordReferenceKey).sort(),
+                    );
+                  }
                   return Promise.resolve();
                 };
               }
@@ -396,7 +403,7 @@ async function fixture(companyId?: string) {
             const stored = new Map<string, Awaited<ReturnType<RecordRepo["getRecordCompanyWide"]>>>();
             for (let offset = 0; offset < refs.length; offset += 500) {
               for (const row of await repo.getRecordsCompanyWide(refs.slice(offset, offset + 500)))
-                stored.set(recordKey({ typeId: row.typeId, recordId: row.id }), row);
+                stored.set(recordReferenceKey({ typeId: row.typeId, recordId: row.id }), row);
             }
             for (const definition of model.fields) {
               if (
@@ -410,9 +417,9 @@ async function fixture(companyId?: string) {
               dependencies.clear();
               await calculations.calculateFields(model, refs, definition.id, 5000);
               for (const ref of refs) {
-                const key = `${recordKey(ref)}:${definition.id}`;
+                const key = `${recordReferenceKey(ref)}:${definition.id}`;
                 const current = decodeRecordValue(
-                  stored.get(recordKey(ref))?.values.find((candidate) => candidate.fieldId === definition.id),
+                  stored.get(recordReferenceKey(ref))?.values.find((candidate) => candidate.fieldId === definition.id),
                   definition,
                 );
                 const fresh = writes.get(key);

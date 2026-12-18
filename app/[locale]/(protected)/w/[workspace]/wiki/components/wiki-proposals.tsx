@@ -5,7 +5,7 @@ import type { WikiPageKind } from "@/features/wiki/wiki.schema";
 import type { WikiPageProposalAction, WikiPageProposalReviewItem } from "@/features/wiki/wiki-page-proposal.schema";
 import type { WikiProposalsStore } from "./wiki-proposals.store";
 import type { ChipColor } from "@/constants/chip-colors";
-import type { AppModalActionProps } from "@/components/modal";
+import type { AppModalActionProps } from "@/components/modal/app-modal-action";
 
 import { observer } from "mobx-react-lite";
 import { ArrowLeft, Check, ChevronRight, X } from "lucide-react";
@@ -13,7 +13,7 @@ import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { Alert } from "@/components/shared/alert";
-import { AppModal, AppModalTitle } from "@/components/modal";
+import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";

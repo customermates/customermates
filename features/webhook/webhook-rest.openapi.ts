@@ -119,7 +119,7 @@ export const listWebhookDeliveriesOperation: ZodOpenApiOperationObject = {
   operationId: "listWebhookDeliveries",
   summary: "List a webhook's deliveries",
   description:
-    "Lists the deliveries of one webhook newest first, with status, response code and the delivered body. searchTerm matches url and event name. A webhook outside the workspace answers 404. Requires: read all permission on the API.",
+    "Lists the deliveries of one webhook newest first, with status, response code and the request body: the event envelope as the caller may read it now; a body template and the owner's access at delivery time are not reflected. searchTerm matches url and event name. A webhook outside the workspace answers 404. Requires: read all permission on the API.",
   tags: ["webhooks"],
   security: [{ apiKeyAuth: [] }],
   requestParams: { path: WebhookPathParamsSchema, query: ListQueryParamsSchema },
@@ -141,7 +141,7 @@ export const listWorkspaceWebhookDeliveriesOperation: ZodOpenApiOperationObject 
   operationId: "listWorkspaceWebhookDeliveries",
   summary: "List deliveries across all webhooks",
   description:
-    "Lists the deliveries of every webhook in the workspace newest first, as the Webhook log page in Settings shows them, with status, response code and the delivered body. searchTerm matches url and event name. The deliveries of a single webhook come from `GET /v1/webhooks/{id}/deliveries`. Requires: read all permission on the API.",
+    "Lists the deliveries of every webhook in the workspace newest first, as the Webhook log page in Settings shows them, with status, response code and the request body: the event envelope as the caller may read it now; a body template and the owner's access at delivery time are not reflected. searchTerm matches url and event name. The deliveries of a single webhook come from `GET /v1/webhooks/{id}/deliveries`. Requires: read all permission on the API.",
   tags: ["webhooks"],
   security: [{ apiKeyAuth: [] }],
   requestParams: { query: ListQueryParamsSchema },

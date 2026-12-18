@@ -13,8 +13,8 @@ provider event or backfill
   -> expose inbox, activities, send and draft operations
 ```
 
-- `MessagingService` (`ee/messaging/messaging.service.ts`) is the Unipile facade.
-- `PrismaMessagingRepo` (`ee/messaging/persistence/prisma-messaging.repository.ts`) owns ingestion and mapping state.
+- `MessagingService` (`ee/messaging/messaging.service.ts`) wraps the Unipile API and maps its failures.
+- `PrismaMessagingRepo` (`ee/messaging/persistence/prisma-messaging.repository.ts`) owns ingestion and mapping state, inbox thread and message reads, drafts and their sends, review drafts, attachment metadata and folder moves.
 - `workflows/backfill-connected-account.ts` orchestrates durable backfill.
 - Unipile calls the webhook route `POST /api/webhooks/unipile/v2` (HMAC-signed with `UNIPILE_WEBHOOK_SECRET`, five-minute clock skew); the API key is `UNIPILE_API_KEY`.
 
@@ -56,7 +56,7 @@ The Inbox top bar shows **Review drafts** with the number of saved drafts the si
 
 ## Webhooks and backfill
 
-- **Backfill time is not message freshness.** `connectedAccount.lastSyncedAt` records the last completed historical backfill; new-message webhooks do not advance it (`ee/messaging/persistence/prisma-connected-account.repository.ts`, `releaseBackfillClaimUnscoped`). An old value alone proves neither stale current messages nor complete coverage. To assess a reply or send, re-read the current full native thread and account state, including newer actual messages and reconnect or ingestion errors. Investigate a specific missing body, missing history or provider failure where present, rather than inferring a gap from the backfill date alone.
+- **Backfill time is not message freshness.** `connectedAccount.lastSyncedAt` records when a backfill claim was last released as complete, which a finished historical backfill and every inbox refresh do (a refresh releases its claim as complete even when it stopped on a rate limit); new-message webhooks do not advance it (`ee/messaging/persistence/prisma-connected-account.repository.ts`, `releaseBackfillClaimUnscoped`). An old value alone proves neither stale current messages nor complete coverage. To assess a reply or send, re-read the current full native thread and account state, including newer actual messages and reconnect or ingestion errors. Investigate a specific missing body, missing history or provider failure where present, rather than inferring a gap from the backfill date alone.
 - **A new email is stored and announced with its body.** An `email.new` webhook without a body (headers and snippet only) reads the full email from Unipile before it is stored, so `messaging.email.received` and the rules and routines it starts never see a preview-only email; a stored email never gains its body from a later delivery. A brief Unipile failure (429, 5xx, timeout) defers the webhook to the reprocess cron with nothing stored; an email the provider no longer has is stored from the webhook copy (`ee/messaging/webhooks/email/process-email-new-webhook.interactor.ts`).
 - The DI handler registry is authoritative for webhook events; `tests/conventions/unipile-webhook-registry-coverage.test.ts` fails on unknown or unrouted events.
 - Persist the raw event before dispatch, then read defensively through the registered handler; payload nesting varies by event.
@@ -85,13 +85,13 @@ REST errors are localized plain strings; provider-routed operations return 409 f
 
 ## Connected-account lifecycle
 
-Each provider connection creates a distinct Unipile account; Unipile neither deduplicates nor pauses accounts. Every account has one owner, and removal is the only way to stop its provider cost. LinkedIn variants must be requested at connection time and persisted from the normalized account result. Leaving or being removed from a workspace, an expired trial and an inactive owner remove the owner's connected accounts (lifecycle cron). Any change to account removal, limits or billing needs product and commercial review together.
+Each provider connection creates a distinct Unipile account; Unipile neither deduplicates nor pauses accounts. One Unipile account may be bound in several workspaces (one `ConnectedAccount` per workspace, unique on `companyId` and `unipileAccountId`); its webhooks are processed for every bound workspace, and removing one binding deletes the Unipile account only when no other live binding remains (`delete-connected-account.interactor.ts`). Every account has one owner, and removal is the only way to stop its provider cost. LinkedIn variants must be requested at connection time and persisted from the normalized account result. Leaving or being removed from a workspace, an expired trial and an inactive owner remove the owner's connected accounts (lifecycle cron). Any change to account removal, limits or billing needs product and commercial review together.
 
 The daily lifecycle cron deletes every Unipile account of the application that is older than 24 hours and not referenced by a local `ConnectedAccount`, so never run the cron or a production-mode server against a fresh local database while the development application's fixture accounts are unbound. Bind the fixtures first (a signed `account.add` through the product's own webhook handler) or refuse Unipile DELETE calls, and never remove those `ConnectedAccount` rows through the product UI or API, which deletes the provider account; destroy the database instead.
 
 ## Attachments and display
 
-Large attachments use multipart upload; downloads go through an authenticated application proxy (`/api/messaging/attachments/<messageId>/<attachmentId>`). Render media by MIME type, not the provider's broad category. Thread titles and representative participants are provider- and group-aware.
+A send with attachments uploads them as multipart, whatever their size; downloads go through an authenticated application proxy (`/api/messaging/attachments/<messageId>/<attachmentId>`). Render media by MIME type, not the provider's broad category. Thread titles and representative participants are provider- and group-aware.
 
 ## Inbox reconciliation
 

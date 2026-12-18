@@ -8,7 +8,7 @@ import type { MutateRecordInput, RecordOperationResult } from "@/features/record
 
 import { action, computed, makeObservable, observable, runInAction, toJS } from "mobx";
 
-import { channelClass } from "@/ee/messaging/provider";
+import { channelClass } from "@/features/records/record-identity-provider";
 import { normalizeChannelValue } from "@/features/records/channel-value";
 import { getRecordAction, mutateRecordAction } from "../../records/actions";
 import { getIdentityRecordChoicesAction } from "../actions";
@@ -16,7 +16,7 @@ import { getIdentityRecordChoicesAction } from "../actions";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { Debouncer } from "@/core/utils/debounce";
-import { isHandleProvider } from "@/ee/messaging/provider";
+import { isHandleProvider } from "@/features/records/record-identity-provider";
 import { actionData } from "@/core/utils/action-data";
 
 type ActionOutcome = { ok: boolean; pending?: boolean };

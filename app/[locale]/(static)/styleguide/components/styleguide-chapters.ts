@@ -67,6 +67,8 @@ export const STYLEGUIDE_CHAPTERS = [
       { id: "film", label: "Product film" },
       { id: "use-cases", label: "Ways you can use it" },
       { id: "signature-visuals", label: "Signature visuals" },
+      { id: "landing-sections", label: "Landing sections" },
+      { id: "landing-steps", label: "Landing steps" },
     ],
     title: "Building blocks",
   },

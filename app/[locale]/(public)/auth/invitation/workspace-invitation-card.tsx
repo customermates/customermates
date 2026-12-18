@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import type { WorkspaceInactiveReason } from "@/features/workspace/workspace.schema";
 
 import { useState } from "react";
@@ -20,7 +19,7 @@ import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { AppFormProvider } from "@/components/forms/form-context";
-import { AppLink } from "@/components/shared/app-link";
+import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -124,27 +123,10 @@ export function WorkspaceInvitationCard({
               action: t("WorkspaceInvitation.join.action"),
             };
   const showsTerms = appMode === "cloud" && membershipStatus === null;
-  const legalDocumentLinks = {
-    dataPrivacyLink: (chunks: ReactNode) => (
-      <AppLink inheritSize appearance="inline" href="/privacy" target="_blank">
-        {chunks}
-      </AppLink>
-    ),
-    dpaLink: (chunks: ReactNode) => (
-      <AppLink inheritSize appearance="inline" href="/dpa" target="_blank">
-        {chunks}
-      </AppLink>
-    ),
-    termsOfServiceLink: (chunks: ReactNode) => (
-      <AppLink inheritSize appearance="inline" href="/terms" target="_blank">
-        {chunks}
-      </AppLink>
-    ),
-  };
 
   return (
     <AppCard className="max-w-md">
-      <CardHeroHeader alt="" subtitle={t("InvitationCard.joinSubtitle", { email })} title={content.title} />
+      <CardHeroHeader subtitle={t("InvitationCard.joinSubtitle", { email })} title={content.title} />
 
       <AppCardBody>
         <p className="text-center text-sm font-medium [overflow-wrap:anywhere]">
@@ -159,7 +141,7 @@ export function WorkspaceInvitationCard({
               required
               id="agreeToTerms"
               inputId="workspace-invitation-terms"
-              label={t.rich("OnboardingForm.invitedAgreeToTerms", legalDocumentLinks)}
+              label={t.rich("OnboardingForm.invitedAgreeToTerms", LEGAL_DOCUMENT_LINKS)}
             />
           </AppFormProvider>
         ) : null}

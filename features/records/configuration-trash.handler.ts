@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import type { RecordRepo } from "./record.repo";
 import type { RecordAccessPolicy } from "./record-access";
 import type { ConfigurationChange, ConfigurationTarget } from "./configuration.schema";
-import type { ApplyRecordConfigurationInteractor } from "./configure-records.interactor";
+import type { ApplyRecordConfigurationInteractor } from "./apply-record-configuration.interactor";
 import type { PreviewRecordConfigurationInteractor } from "./preview-record-configuration.interactor";
 import type { RecordModel } from "./record-model.schema";
 import type { TrashItem, TrashRepo } from "@/features/trash/trash.repo";

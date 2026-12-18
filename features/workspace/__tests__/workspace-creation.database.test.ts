@@ -71,7 +71,7 @@ describeDatabase("creating workspaces under one login on PostgreSQL", { timeout:
       'INSERT INTO "AuthSession" ("id", "token", "userId", "expiresAt", "activeCompanyId", "updatedAt") VALUES ($1, $2, $3, $4, $5, CURRENT_TIMESTAMP)',
       [randomUUID(), token, authUserId, new Date(Date.now() + 60 * 60 * 1000), companyId],
     );
-    const { auth } = await import("@/core/auth/better-auth");
+    const { auth } = await import("@/features/auth/better-auth");
     const secret = (await auth.$context).secret;
     cookie = (await serializeSignedCookie("app.session_token", token, secret)).split(";")[0];
   });

@@ -9,6 +9,8 @@ import { useTranslations } from "next-intl";
 import { CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
 import { FilterOperatorKey as OperatorKey } from "@/core/base/base-query-builder";
 
+import { FILTER_DAY_PRESETS } from "./inputs/filter-input-state";
+
 type Props = {
   declaredOperators: FilterOperatorKey[];
   operator: FilterOperatorKey | undefined;
@@ -25,8 +27,6 @@ type InputRowKey =
   | "dateOnOrAfter"
   | "dateBetween"
   | "dateOlderThan";
-
-const DAY_PRESETS = [7, 30, 90, 365];
 
 const INPUT_ROWS: { operator: FilterOperatorKey; key: InputRowKey }[] = [
   { operator: OperatorKey.notInLastDays, key: "dateOlderThan" },
@@ -66,7 +66,7 @@ export const PaletteValueDate = observer(function PaletteValueDate({
       <CommandGroup>
         {hasRelativeWindow && (
           <>
-            {DAY_PRESETS.map((days) => (
+            {FILTER_DAY_PRESETS.map((days) => (
               <CommandItem
                 key={days}
                 data-palette-value={`inLastDays-${days}`}
@@ -86,7 +86,7 @@ export const PaletteValueDate = observer(function PaletteValueDate({
             >
               <span className="truncate">{t("Common.filters.palette.dateCustom")}</span>
 
-              {relativeWindow !== undefined && !DAY_PRESETS.includes(relativeWindow) && marker}
+              {relativeWindow !== undefined && !FILTER_DAY_PRESETS.includes(relativeWindow) && marker}
             </CommandItem>
           </>
         )}

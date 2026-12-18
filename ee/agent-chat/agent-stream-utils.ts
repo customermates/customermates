@@ -7,6 +7,13 @@ export type ReplayMessage = { role: string; text: string; attachedText?: string;
 
 const encoder = new TextEncoder();
 
+export const SSE_HEADERS = {
+  "content-type": "text/event-stream",
+  "cache-control": "no-cache, no-transform",
+  connection: "keep-alive",
+  "x-accel-buffering": "no",
+};
+
 function toModelMessage(message: ReplayMessage): ModelMessage | null {
   const text = message.text.trim();
   if (!text) return null;

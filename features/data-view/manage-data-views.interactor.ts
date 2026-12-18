@@ -34,8 +34,8 @@ import {
   type AiManageableDataViewSurfaceKey,
   type BuiltinAiManageableDataViewSurfaceKey,
 } from "@/core/data-view/ai-manageable-surfaces";
-import { activityViewFilterableFields } from "@/ee/messaging/activities/record-activity-view";
-import { ACTIVITY_KINDS, CHANGE_ACTIVITY_KINDS } from "@/ee/messaging/activities/activities.schema";
+import { activityViewFilterableFields } from "@/features/activities/record-activity-view";
+import { ACTIVITY_KINDS, CHANGE_ACTIVITY_KINDS } from "@/features/activities/activity-kinds";
 import { ALL_VIEW_KEY, SURFACE, isActivitySurface } from "@/core/data-view/data-view-keys";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
@@ -53,7 +53,7 @@ import type { Resource } from "@/generated/prisma";
 import { Action } from "@/generated/prisma";
 import { DATA_VIEW_SURFACES, type SurfaceDescriptor } from "./data-view-surfaces";
 import { ManageDataViewsResultSchema, ManageDataViewsSchema } from "./manage-data-views.schema";
-import { isRecordSortField } from "@/features/records/record-query-validation";
+import { isRecordSortField } from "@/features/records/record-columns";
 
 type DataViewConfigurationSources = Record<
   Exclude<

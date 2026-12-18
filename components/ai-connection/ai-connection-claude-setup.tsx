@@ -40,9 +40,10 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
     const isSelected = method === candidate;
     return (
       <Button
-        aria-controls={`claude-${candidate}-details`}
+        aria-controls={isSelected ? `claude-${candidate}-details` : undefined}
         aria-expanded={isSelected}
         className="relative h-auto min-h-36 w-full flex-col items-start justify-start whitespace-normal rounded-xl p-4 text-left"
+        data-claude-method={candidate}
         disabled={disabled}
         type="button"
         variant="secondary"
@@ -141,7 +142,6 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
               baseUrl={baseUrl}
               expiresAt={store.apiKeyExpiresAt}
               hasError={store.hasError}
-              hasSavedApiKey={store.hasSavedApiKey}
               isCreating={store.isCreating || disabled}
               resultHeadingRef={resultHeadingRef}
               tool={store.claudeClient}

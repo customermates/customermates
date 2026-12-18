@@ -64,8 +64,8 @@ function setup(options: { scope?: "all" | "own"; routines?: RoutineDto[] | null;
     userId: OWNER,
     user: { displayLanguage: null, formattingLocale: "system" },
   } as unknown as PermissionService;
-  const composer = new AutomationsListComposer(rules, source, permissions, () => NOW);
-  return { rules, routineRuns, composer };
+  const request = () => new AutomationsListComposer(rules, source, permissions, () => NOW);
+  return { rules, routineRuns, composer: request(), request };
 }
 
 const equals = (field: string, value: string): Filter => ({ field, operator: "equals", value }) as Filter;
@@ -182,7 +182,7 @@ describe("AutomationsListComposer", () => {
   });
 
   it("sorts by runs, last run and name and pages the merged rows", async () => {
-    const { rules, composer } = setup({ routines: [routine("30000000-0000-4000-8000-000000000001")] });
+    const { rules, composer, request } = setup({ routines: [routine("30000000-0000-4000-8000-000000000001")] });
     rules.addRule({
       id: "20000000-0000-4000-8000-000000000001",
       name: "Never run",
@@ -209,12 +209,13 @@ describe("AutomationsListComposer", () => {
         effects: [NOTIFY],
       });
     }
-    const secondPage = await composer.getItems({
+    const next = request();
+    const secondPage = await next.getItems({
       sortDescriptor: { field: "name", direction: "asc" },
       pagination: { page: 2, pageSize: 5 },
     });
     expect(secondPage.map((item) => item.name)).toEqual(["Recent", "Weekly review"]);
-    expect(await composer.getCount({})).toBe(7);
+    expect(await next.getCount({})).toBe(7);
   });
 
   it("shows a member only the rules they own and no routines on self-hosted", async () => {

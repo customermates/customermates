@@ -25,7 +25,7 @@ import { GetAdConversionExportInteractor } from "@/ee/operator/get/get-ad-conver
 import { PrismaAdConversionExportRepo } from "@/ee/operator/prisma-ad-conversion-export.repository";
 import { googleAdsConversionCsv } from "@/ee/operator/ad-conversion-csv";
 import { SubscriptionStatus } from "@/generated/prisma";
-import { AdAttributionCookieRepo } from "../ad-attribution.repo";
+import { AdAttributionCookieStore } from "../ad-attribution-cookie-store";
 import {
   adAttributionSigningSecret,
   decodePublicAdAttributionCookie,
@@ -41,7 +41,7 @@ const companyIds: string[] = [];
 
 const signedCookieJar = () => {
   const jar = { value: undefined as string | undefined };
-  const repo = new (class extends AdAttributionCookieRepo {
+  const repo = new (class extends AdAttributionCookieStore {
     readCookie() {
       return Promise.resolve(decodePublicAdAttributionCookie(jar.value, signingSecret));
     }

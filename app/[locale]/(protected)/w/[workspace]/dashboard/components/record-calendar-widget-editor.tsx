@@ -19,7 +19,7 @@ import { previewCalendarWidgetAction } from "../actions";
 import { calendarDateFieldsOf, widgetNumberFieldsOf } from "./calendar-map-widget-fields";
 import { RecordCalendarWidgetCard } from "./record-calendar-widget-card";
 import { isRecordCalendarWidgetForm } from "./record-widget-form";
-import { CalendarWidgetSkeleton } from "./dashboard-page-skeleton";
+import { CalendarWidgetSkeleton } from "./widget-skeletons";
 import {
   WidgetEditorColumns,
   WidgetEditorSegments,

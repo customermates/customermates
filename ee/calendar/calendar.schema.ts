@@ -1,5 +1,3 @@
-import type { Data } from "@/core/validation/validation.utils";
-
 import { z } from "zod";
 
 import { CalendarEventStatus } from "@/generated/prisma";
@@ -43,7 +41,6 @@ export const CalendarEventSchema = CalendarEventCoreSchema.extend({
   createdAt: z.date(),
   updatedAt: z.date(),
 });
-export type CalendarEvent = Data<typeof CalendarEventSchema>;
 
 export const CalendarDtoSchema = z.object({
   id: z.uuid(),

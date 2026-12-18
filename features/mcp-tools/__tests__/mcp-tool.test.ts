@@ -18,7 +18,7 @@ vi.mock("next-intl/server", () => ({
 }));
 
 import { executeMcpTool, expectedMcpToolFailure, mcpInteractorFailure, type McpTool } from "../mcp-tool";
-import { customMcpFailure, nestedCustomErrorText, nestedValidationErrorText } from "../utils";
+import { customMcpFailure, nestedValidationErrorText } from "../utils";
 
 function testTool(execute: McpTool["execute"]): McpTool {
   return {
@@ -289,7 +289,6 @@ describe("MCP failure text", () => {
         issues: [{ code: "custom", path: [], message: "localized:webhookNotFound", customCode: "webhookNotFound" }],
       },
     });
-    await expect(nestedCustomErrorText(CustomErrorCode.widgetNotFound)).resolves.toBe("localized:widgetNotFound");
   });
 
   it("keeps the validation label on a coded validation refusal", async () => {

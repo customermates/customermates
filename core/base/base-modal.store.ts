@@ -8,7 +8,6 @@ import { BaseFormStore } from "./base-form.store";
 
 export abstract class BaseModalStore<T extends object = object> extends BaseFormStore<T> {
   public isOpen = false;
-  public isEditingCustomField = false;
   public isClosingWithGuard = false;
   public focusReturnTarget: HTMLElement | null = null;
   public focusReturnFallback: HTMLElement | null = null;
@@ -20,12 +19,9 @@ export abstract class BaseModalStore<T extends object = object> extends BaseForm
 
     makeObservable(this, {
       isOpen: observable,
-      isEditingCustomField: observable,
       isClosingWithGuard: observable,
 
       setIsClosingWithGuard: action,
-      toggleEditingCustomField: action,
-      setIsEditingCustomField: action,
       open: action,
       openFrom: action,
       close: action,
@@ -36,25 +32,15 @@ export abstract class BaseModalStore<T extends object = object> extends BaseForm
     this.isClosingWithGuard = isClosingWithGuard;
   };
 
-  toggleEditingCustomField = () => {
-    this.isEditingCustomField = !this.isEditingCustomField;
-  };
-
-  setIsEditingCustomField = (next: boolean) => {
-    this.isEditingCustomField = next;
-  };
-
   open = () => {
     this.focusReturnTarget = null;
     this.focusReturnFallback = null;
-    this.isEditingCustomField = false;
     this.isOpen = true;
   };
 
   openFrom = (focusReturnTarget: HTMLElement, focusReturnFallback?: HTMLElement | null) => {
     this.focusReturnTarget = focusReturnTarget.isConnected ? focusReturnTarget : null;
     this.focusReturnFallback = focusReturnFallback?.isConnected ? focusReturnFallback : null;
-    this.isEditingCustomField = false;
     this.isOpen = true;
   };
 

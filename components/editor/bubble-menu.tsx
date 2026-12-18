@@ -94,6 +94,7 @@ export function BubbleMenu({ editor, anchorRect, onClose }: Props) {
         <Button
           key={action.label}
           aria-label={action.label}
+          aria-pressed={action.isActive()}
           className={cn(action.isActive() && "bg-accent text-accent-foreground")}
           size="icon-sm"
           type="button"

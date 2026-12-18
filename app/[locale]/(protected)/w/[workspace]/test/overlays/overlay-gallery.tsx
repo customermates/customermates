@@ -9,7 +9,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { AppCardHeader } from "@/components/card/app-card-header";
-import { AppModal, type ModalSize } from "@/components/modal";
+import { AppModal, type ModalSize } from "@/components/modal/app-modal";
 import {
   AlertDialog,
   AlertDialogAction,

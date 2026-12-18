@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, CircleCheck, Loader2 } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { SelectableCard } from "@/components/forms/selectable-card";
@@ -16,17 +16,19 @@ import { SettingsPanelLogo } from "@/components/shared/settings-panel";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { cn } from "@/core/utils/cn";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { CONNECT_CHANNEL_KEYS, ONBOARDING_CHANNEL_RETURN_PARAM } from "@/ee/messaging/connect/connect-channels";
+
+import { orderedEmailChannels } from "./channel-suggestions";
+import { WIZARD_FOOTER_CLASS, WIZARD_FOOTER_GROUP_CLASS } from "./wizard-footer";
 
 function parseConnectReturn(value: string | null): ConnectChannel | null {
   return CONNECT_CHANNEL_KEYS.find((key) => key === value) ?? null;
 }
-
-import { orderedEmailChannels } from "./channel-suggestions";
-import { WIZARD_FOOTER_CLASS, WIZARD_FOOTER_GROUP_CLASS } from "./wizard-footer";
 
 type ChannelRow = { key: ConnectChannel; icon: MessagingProvider; label: string; caption: string };
 
@@ -198,7 +200,7 @@ export const StepChannel = observer(({ email }: { email: string }) => {
           id="onboarding-channel-finishing"
           role="status"
         >
-          <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+          <ButtonSpinner className="size-4 shrink-0" />
 
           {t("OnboardingWizard.channel.finishing")}
         </p>
@@ -285,7 +287,7 @@ export const StepChannelFooter = observer(() => {
         </Button>
       )}
 
-      <div className={`${WIZARD_FOOTER_GROUP_CLASS} justify-end`}>
+      <div className={cn(WIZARD_FOOTER_GROUP_CLASS, "justify-end")}>
         {hasChannel ? null : (
           <Button
             className="min-h-11"

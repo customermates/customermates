@@ -1,4 +1,4 @@
-import type { DocsScope } from "../prisma-docs-section.repository";
+import type { DocsScope } from "../docs-section.repo";
 import type { ContentLocale } from "@/i18n/locale-registry";
 import type { RankableSection, RetrievalTiming } from "@/core/retrieval/retrieval-context";
 import type { QueryVector } from "@/core/retrieval/retrieval-pipeline";

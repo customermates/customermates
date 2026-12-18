@@ -12,7 +12,7 @@ import { WidgetPlacementSchema, occupiedGrid } from "@/features/widget/widget-gr
 import { desktopPlacement } from "@/features/widget/widget-placement";
 import { WIDGET_READ_CONCURRENCY } from "@/features/widget/widget-dto-reader";
 import { mapInParallel } from "@/core/utils/map-in-parallel";
-import { RecordActivityQuerySchema } from "@/ee/messaging/activities/record-activities.schema";
+import { RecordActivityQuerySchema } from "@/features/activities/record-activities.schema";
 import { CalendarWidgetQuerySchema, CalendarWidgetWindowSchema } from "@/features/widget/record-calendar-widget.schema";
 import { MapWidgetQuerySchema } from "@/features/widget/record-map-widget.schema";
 import {
@@ -155,6 +155,7 @@ export const manageWidgetsTool = {
         .safeParse(params);
       if (!valid.success) return mcpValidationFailure(valid.error);
       const result = await getGetWidgetSummariesInteractor().invoke({ allViews: true });
+      if (!result.ok) return mcpInteractorFailure(result.error);
       const widgets = result.data.items;
       const grids = new Map<string | null, ReturnType<typeof occupiedGrid>>();
       for (const viewId of new Set(widgets.map((widget) => widget.viewId)))

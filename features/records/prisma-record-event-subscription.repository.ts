@@ -11,7 +11,8 @@ import {
   type RecordEventSubscriptionDefinition,
 } from "./record-event-subscription.schema";
 import { recordEventSubscriptionIsValid } from "./record-event-subscription-validation";
-import type { RecordActorRepo, RecordRepo } from "./record.repo";
+import type { RecordRepo } from "./record.repo";
+import type { RecordActorRepo } from "./record-actor.repo";
 import type { RecordAccessPolicy } from "./record-access";
 import type { RecordEventSubscriptionRepo } from "./record-event-subscription.repo";
 import { canonicalRecordJson } from "./record-json";

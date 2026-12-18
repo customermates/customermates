@@ -8,7 +8,7 @@ import { useRecordValueFormat } from "@/components/records/record-value";
 
 import { WIDGET_INTERACTIVE_ATTRIBUTE } from "./widget-interaction";
 
-export type RankedTableRow = {
+type RankedTableRow = {
   key: string;
   onSelect?: () => void;
   label: string;

@@ -1,4 +1,5 @@
 import { HUB_PAGE_SEGMENT, hubPageCount, resolveHubPageSegment } from "./hub-pagination";
+import { LANDING_HUBS } from "./landing-hubs";
 
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
@@ -8,21 +9,24 @@ type ContentSlugCollection = "api" | "blog-posts" | "compare-pages" | "docs" | "
 
 export type ContentSlugManifest = Record<ContentSlugCollection, Record<string, readonly string[]>>;
 
+function hubSegmentUnder(detailPath: string, hubPath: string): readonly string[] {
+  return hubPath.startsWith(`${detailPath}/`) ? [hubPath.slice(detailPath.length + 1)] : [];
+}
+
 const DETAIL_ROUTES: readonly { base: string; collection: ContentSlugCollection; reserved: readonly string[] }[] = [
-  { base: "/blog", collection: "blog-posts", reserved: [] },
-  { base: "/compare", collection: "compare-pages", reserved: [] },
-  { base: "/for", collection: "for-pages", reserved: [] },
-  { base: "/features", collection: "feature-pages", reserved: ["all"] },
+  ...LANDING_HUBS.map((hub) => ({
+    base: hub.detailPath,
+    collection: hub.collection,
+    reserved: hubSegmentUnder(hub.detailPath, hub.hubPath),
+  })),
   { base: "/docs", collection: "docs", reserved: ["openapi"] },
   { base: "/docs/openapi", collection: "api", reserved: [] },
 ];
 
-const HUB_ROUTES: readonly { base: string; collection: ContentSlugCollection }[] = [
-  { base: "/blog", collection: "blog-posts" },
-  { base: "/compare", collection: "compare-pages" },
-  { base: "/for", collection: "for-pages" },
-  { base: "/features/all", collection: "feature-pages" },
-];
+const HUB_ROUTES: readonly { base: string; collection: ContentSlugCollection }[] = LANDING_HUBS.map((hub) => ({
+  base: hub.hubPath,
+  collection: hub.collection,
+}));
 
 function childSegment(path: string, base: string): string | null {
   if (!path.startsWith(`${base}/`)) return null;

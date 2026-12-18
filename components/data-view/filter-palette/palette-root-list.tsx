@@ -14,9 +14,9 @@ import { AppChip } from "@/components/chip/app-chip";
 import { ClickableChip } from "@/components/chip/clickable-chip";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CommandEmpty, CommandGroup, CommandItem, CommandList } from "@/components/ui/command";
-import { FilterChipValue } from "@/components/data-view/filter-modal/filter-chip-display";
+import { FilterChipValue } from "@/components/data-view/filter-palette/filter-chip-display";
 import { useFilterFieldLabel } from "@/components/data-view/use-filter-field-label";
-import { useFilterOperatorLabel } from "@/components/data-view/filter-modal/use-filter-operator-label";
+import { useFilterOperatorLabel } from "@/components/data-view/filter-palette/use-filter-operator-label";
 import { RECORD_CONTRIBUTION_FILTER } from "@/features/records/record-contribution-link";
 
 const ZONE_LABEL_CLASS = "px-2 py-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground";

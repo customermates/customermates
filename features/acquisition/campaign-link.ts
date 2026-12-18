@@ -1,7 +1,7 @@
-import { PUBLIC_DEMO_ORIGIN } from "@/components/marketing/product-demo-src";
+import { SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
+import { PUBLIC_DEMO_ORIGIN } from "@/core/marketing/public-demo-origin";
 
 import { CAMPAIGN_QUERY_PARAMS, isCampaignValue } from "./campaign-query-params";
-import { SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH } from "./signup-link";
 
 const PUBLIC_DEMO_HOST = new URL(PUBLIC_DEMO_ORIGIN).host;
 const CAMPAIGN_KEYS = Object.values(CAMPAIGN_QUERY_PARAMS);

@@ -2,7 +2,7 @@ import type { DomainEventMap, DomainEvent } from "./domain-events";
 import type { DomainEventListener } from "./domain-event.listener";
 import type { EventLogRepo } from "./event-log.repo";
 import type { ChangeRecord } from "@/core/utils/calculate-changes";
-import type { EventVia } from "./event-via";
+import type { EventVia } from "@/core/types/event-via";
 
 import { UserAccessor } from "@/core/base/user-accessor";
 import { WebhookEventSchema } from "@/features/webhook/webhook.schema";
@@ -62,7 +62,6 @@ export class EventService extends UserAccessor {
   }
 
   private trace(event: DomainEvent, detail: string) {
-    // eslint-disable-next-line no-console
     if (env.NODE_ENV !== "production") console.log(`[event] ${event} ${detail}`);
   }
 }

@@ -3,9 +3,9 @@ import type { RecordAccessPolicy } from "./record-access";
 import type { RecordIdentityInput } from "./record-identity.schema";
 import type { RecordIdentityReference } from "./record-identity-reference.schema";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
-import { channelClass } from "@/ee/messaging/provider";
-import { identityLookupValue } from "@/ee/messaging/identity-lookup";
-import { recordKey } from "./record-calculation.service";
+import { channelClass } from "./record-identity-provider";
+import { identityLookupValue } from "./identity-lookup";
+import { recordReferenceKey } from "./record-reference-key";
 import { linkedinProfileKey } from "./record-identity";
 import type { RecordSearchRow } from "./record-search-query";
 import type { RecordModel } from "./record-model.schema";
@@ -114,19 +114,19 @@ export class RecordIdentityReader {
             if (!options.complete && count > IDENTITY_MATCH_DISPLAY_LIMIT) truncated.add(key);
             else owners.push(owner);
           }
-          const refs = [...new Map(owners.map((owner) => [recordKey(owner.ref), owner.ref])).values()];
+          const refs = [...new Map(owners.map((owner) => [recordReferenceKey(owner.ref), owner.ref])).values()];
           const readable = new Map<string, RecordSearchRow>();
           for (let index = 0; index < refs.length; index += 100) {
             const rows = await this.records.searchRecords({ refs: refs.slice(index, index + 100) }, model, access);
-            for (const row of rows) readable.set(recordKey(row), row);
+            for (const row of rows) readable.set(recordReferenceKey(row), row);
           }
           const byKey = new Map<string, VersionedIdentityReference[]>();
           for (const owner of owners) {
-            const row = readable.get(recordKey(owner.ref));
+            const row = readable.get(recordReferenceKey(owner.ref));
             if (!row) continue;
             const key = JSON.stringify([owner.channelClass, owner.value]);
             const records = byKey.get(key) ?? [];
-            if (!records.some((record) => recordKey(record.ref) === recordKey(owner.ref))) {
+            if (!records.some((record) => recordReferenceKey(record.ref) === recordReferenceKey(owner.ref))) {
               records.push({
                 ...identityReference(row, model, policy.allowed(row.typeId, "update"), owner.identityId),
                 version: row.version,
@@ -139,10 +139,14 @@ export class RecordIdentityReader {
             const found = new Map(
               matchKeys
                 .flatMap((matchKey) => byKey.get(matchKey) ?? [])
-                .map((record) => [recordKey(record.ref), record]),
+                .map((record) => [recordReferenceKey(record.ref), record]),
             );
             const records = [...found.values()].sort((left, right) =>
-              recordKey(left.ref) < recordKey(right.ref) ? -1 : recordKey(left.ref) > recordKey(right.ref) ? 1 : 0,
+              recordReferenceKey(left.ref) < recordReferenceKey(right.ref)
+                ? -1
+                : recordReferenceKey(left.ref) > recordReferenceKey(right.ref)
+                  ? 1
+                  : 0,
             );
             matches.push({
               ...identifier,

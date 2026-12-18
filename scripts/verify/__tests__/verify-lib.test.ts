@@ -1,6 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { compareWithBaseline, mergeOutcomes, testOutcomes, updateBaseline } from "../lib/e2e-results.mjs";
+import {
+  compareWithBaseline,
+  expectedShards,
+  mergeOutcomes,
+  runProblems,
+  shardProblems,
+  testOutcomes,
+  updateBaseline,
+} from "../lib/e2e-results.mjs";
 import { assignShards } from "../lib/vitest-results.mjs";
 import { e2eEnvironment } from "../lib/app-copy.mjs";
 import { productionSecretRefusal } from "../../../core/config/secret-strength";
@@ -76,6 +84,66 @@ describe("Playwright result baseline", () => {
     expect(replaced.targets["cloud-chromium"].failing).toEqual([]);
     const union = updateBaseline(first, "cloud-chromium", outcomes.slice(0, 1), { union: true });
     expect(union.targets["cloud-chromium"].failing).toEqual(["records.spec.ts › bulk › deletes"]);
+  });
+});
+
+describe("Playwright run completeness", () => {
+  const test = (status: string, results: object[], expectedStatus = "passed") => ({ projectName: "webkit", status, expectedStatus, results });
+  const shardReport = (tests: object[], errors: object[] = []) => ({
+    errors,
+    suites: [{ title: "a.spec.ts", file: "a.spec.ts", specs: tests.map((entry, index) => ({ title: `t${index}`, file: "a.spec.ts", line: index, tests: [entry] })) }],
+  });
+  const passed = test("expected", [{ status: "passed" }]);
+  const skippedOnPurpose = test("skipped", [{ status: "skipped" }], "skipped");
+
+  it("accepts a shard that ran every test, with or without failures", () => {
+    expect(shardProblems({ code: 0, report: shardReport([passed, skippedOnPurpose]) })).toEqual([]);
+    expect(shardProblems({ code: 1, report: shardReport([passed, test("unexpected", [{ status: "failed" }, { status: "failed" }])]) })).toEqual([]);
+  });
+
+  it("rejects an interrupted shard even when every test in its report passed or was skipped", () => {
+    // A stopped WebKit shard: exit 130, one interrupted test and the rest never started.
+    const report = shardReport([passed, test("skipped", [{ status: "interrupted" }]), ...Array.from({ length: 82 }, () => test("skipped", []))]);
+    expect(compareWithBaseline(testOutcomes(report), { failing: [], flaky: [] }).newFailures).toEqual([]);
+    expect(shardProblems({ code: 130, report })).toEqual(["exit 130", "1 interrupted test(s)", "82 test(s) never started"]);
+    expect(shardProblems({ code: 0, report })).toEqual(["1 interrupted test(s)", "82 test(s) never started"]);
+  });
+
+  it("rejects a missing report, a global error, an unexpected exit and exit 1 without a failure", () => {
+    expect(shardProblems({ code: 1, report: null })).toEqual(["no report (exit 1)"]);
+    expect(shardProblems({ code: 1, report: shardReport([test("skipped", [])], [{ message: "Error: Timed out waiting 600000ms from config.webServer.\nmore" }]) })).toEqual([
+      "1 global error(s): Error: Timed out waiting 600000ms from config.webServer.",
+      "1 test(s) never started",
+    ]);
+    expect(shardProblems({ code: 137, report: shardReport([passed]) })).toEqual(["exit 137"]);
+    expect(shardProblems({ code: 1, report: shardReport([passed]) })).toEqual(["exit 1 without a failed test"]);
+  });
+
+  it("requires every expected target and shard exactly once, complete and from this run", () => {
+    const expected = expectedShards({ targets: ["cloud-chromium", "cloud-webkit"], shards: 2, shardIndex: "" });
+    expect(expected).toHaveLength(4);
+    expect(expectedShards({ targets: ["cloud-chromium"], shards: 4, shardIndex: "3" })).toEqual([{ target: "cloud-chromium", shard: 3 }]);
+    const shard = (number: number, problems: string[] = []) => ({ shard: number, code: problems.length ? 130 : 0, problems });
+    const complete = [
+      { target: "cloud-chromium", shardResults: [shard(1), shard(2)] },
+      { target: "cloud-webkit", shardResults: [shard(1), shard(2)] },
+    ];
+    expect(runProblems({ runId: "r1", expected, entries: complete })).toEqual([]);
+
+    const problems = (entries: object[], runId = "r1") => runProblems({ runId, expectedRunId: "r1", expected, entries }).map(({ target, problem }) => `${target ?? "run"}: ${problem}`);
+    expect(problems(complete, "r0")).toEqual(["run: the results are of run r0, not of this run r1"]);
+    expect(problems([complete[0]])).toEqual(["cloud-webkit: no result"]);
+    expect(problems([...complete, complete[1]])).toEqual(["cloud-webkit: reported 2 times"]);
+    expect(problems([...complete, { target: "cloud-mobile", shardResults: [shard(1)] }])).toEqual(["cloud-mobile: not asked for"]);
+    expect(problems([complete[0], { target: "cloud-webkit", shardResults: [shard(1), shard(1), shard(3)] }])).toEqual([
+      "cloud-webkit: shard 1 reported 2 times",
+      "cloud-webkit: shard 2 missing",
+      "cloud-webkit: shard 3 was not planned",
+    ]);
+    expect(problems([complete[0], { target: "cloud-webkit", shardResults: [shard(1), shard(2, ["exit 130"])] }])).toEqual(["cloud-webkit: shard 2: exit 130"]);
+    expect(problems([complete[0], { target: "cloud-webkit", error: "offload exited 255 without a report" }])).toEqual([
+      "cloud-webkit: offload exited 255 without a report",
+    ]);
   });
 });
 

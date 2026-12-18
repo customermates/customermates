@@ -3,7 +3,29 @@ import type { SetupQuestionPart } from "@/features/workspace-setup/setup-intervi
 import type { WorkspaceSetupStatusView, WorkspaceSetupView } from "@/ee/workspace-setup/workspace-setup-status";
 import type { SetupFollowUpQuestion } from "@/ee/workspace-setup/workspace-setup.schema";
 
+import { SETUP_CUSTOM_ANSWERS_MAX } from "@/features/workspace-setup/setup-answers.schema";
 import { SETUP_QUESTION_PARTS, setupOptionVisible, setupPartVisible } from "@/features/workspace-setup/setup-interview";
+
+type MultipleChoiceValue = Extract<SetupAnswerValue, { format: "multipleChoice" }>;
+
+export function multipleChoiceAnswer(
+  values: string[],
+  custom: string[],
+  onChange: (value: MultipleChoiceValue) => void,
+) {
+  const update = (next: { values?: string[]; custom?: string[] }) =>
+    onChange({ format: "multipleChoice", values: next.values ?? values, custom: next.custom ?? custom });
+  return {
+    canAddCustom: custom.length < SETUP_CUSTOM_ANSWERS_MAX,
+    toggle: (id: string, checked: boolean) =>
+      update({ values: checked ? [...values, id] : values.filter((candidate) => candidate !== id) }),
+    removeCustom: (entry: string) => update({ custom: custom.filter((candidate) => candidate !== entry) }),
+    addCustom: (entry: string) => {
+      if (!custom.some((candidate) => candidate.toLowerCase() === entry.toLowerCase()))
+        update({ custom: [...custom, entry] });
+    },
+  };
+}
 
 export type SetupStage =
   | "unavailable"

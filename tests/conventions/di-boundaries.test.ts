@@ -6,9 +6,14 @@ import { describe,expect,it } from "vitest";
 
 import { REPO_ROOT,walkFiles } from "./walk";
 
-const ENFORCED = true;
-
 const PRISMA_REPOSITORY_SPECIFIER = /prisma-[^"']*\.repository/;
+const REPOSITORY_GETTER_CALL = /\bget\w+Repo\(/;
+const STEP_DIRECTORIES = ["workflows", "app/api/cron"];
+
+const STEP_REPOSITORY_ALLOWLIST = new Map([
+  ["workflows/agent-turn.ts", "the agent turn steps persist the turn through the agent chat repository directly"],
+  ["workflows/reconcile-routine-runs.ts", "the lease normalization step calls the agent chat repository directly"],
+]);
 const DI_FILE = "core/di.ts";
 const OPENAPI_SPEC_FILE = "core/openapi/openapi-spec.ts";
 
@@ -68,7 +73,7 @@ function unregistered(pattern: RegExp, registryFile: string) {
 }
 
 describe("dependency injection boundaries", () => {
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "only core/di.ts value-imports prisma-*.repository files",
     () => {
       const violations: string[] = [];
@@ -88,13 +93,13 @@ describe("dependency injection boundaries", () => {
     },
   );
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)("every interactor is registered in core/di.ts", () => {
+  it("every interactor is registered in core/di.ts", () => {
     const violations = unregistered(/\.interactor\.ts$/, DI_FILE);
 
     expect(violations, violations.join("\n")).toEqual([]);
   });
 
-  it.skipIf(!ENFORCED && !process.env.AUDIT_REPORT)(
+  it(
     "every openapi operation file is registered in the openapi spec",
     () => {
       const violations = unregistered(/\.openapi\.ts$/, OPENAPI_SPEC_FILE);
@@ -102,6 +107,20 @@ describe("dependency injection boundaries", () => {
       expect(violations, violations.join("\n")).toEqual([]);
     },
   );
+
+  it("lets workflow steps and cron routes reach repositories only through system interactors", () => {
+    const callers = sourceFilesUnder(STEP_DIRECTORIES)
+      .map((path) => ({ file: relative(REPO_ROOT, path), text: readFileSync(path, "utf8") }))
+      .filter(({ file, text }) => !isTestPath(file) && REPOSITORY_GETTER_CALL.test(text))
+      .map(({ file }) => file);
+    const violations = callers
+      .filter((file) => !STEP_REPOSITORY_ALLOWLIST.has(file))
+      .map((file) => `${file} calls a repository getter; enter through a @SystemInteractor instead`);
+    const stale = [...STEP_REPOSITORY_ALLOWLIST.keys()].filter((file) => !callers.includes(file));
+
+    expect(violations, violations.join("\n")).toEqual([]);
+    expect(stale, "The allowlist only shrinks: remove files that no longer call a repository getter").toEqual([]);
+  });
 
   it("sees the expected wiring surface", () => {
     const diImports = specifiersImportedBy(DI_FILE);

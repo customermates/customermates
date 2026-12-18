@@ -2,7 +2,7 @@ import type { RecordActivityWidgetReader } from "./record-activity-widget-reader
 import { randomUUID } from "node:crypto";
 import type { RecordRepo } from "@/features/records/record.repo";
 import type { RecordAccessPolicy } from "@/features/records/record-access";
-import type { GetRecordActivitiesInteractor } from "@/ee/messaging/activities/get-record-activities.interactor";
+import type { GetRecordActivitiesInteractor } from "@/features/activities/get-record-activities.interactor";
 import type {
   RecordActivityWidgetInput,
   RecordActivityWidgetDto,

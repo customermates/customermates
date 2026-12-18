@@ -8,7 +8,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk } from "./api";
 import { appPath, appUrlPattern } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { openSidebar } from "./sidebar";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 import { addBrowserWorkspace } from "./workspace";
@@ -89,7 +89,7 @@ test("the command palette switches to another workspace", async ({ page, databas
   await openSidebar(page);
   await page.locator("#nav-search").click();
   const dialog = page.getByRole("dialog");
-  const searchIds = serverActionIds("app/[locale]/(protected)/w/[workspace]/search/actions.ts", "commandSearchAction");
+  const searchIds = serverActionIds("app/components/global-search/actions.ts", "commandSearchAction");
   const searched = page.waitForResponse((response) => invokesServerAction(response.request(), searchIds));
   await page.locator("#global-search-input input").fill("Switch workspace");
   await searched;
@@ -113,8 +113,8 @@ test("G then W opens the other workspaces in search, which also suggests switchi
   page,
   database,
   workspace,
-}, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "Desktop keyboard journey");
+}) => {
+  desktopOnly("Desktop keyboard journey");
   const errors = collectPageErrors(page);
   const second = await addBrowserWorkspace(database, workspace, "Bergmann Steuern");
   await page.goto(appPath(workspace.slug, "/dashboard"));

@@ -9,7 +9,7 @@ import { findAgentUiTarget } from "@/ee/agent-chat/ui-targets";
 import { commandAvailable, STATIC_COMMANDS, staticCommand, type CommandEnvironment } from "../command-registry";
 import { SHORTCUTS } from "../shortcut-registry";
 import { SETTINGS_SECTIONS } from "@/app/components/navigation/settings-sections";
-import { settingsHref } from "@/app/components/navigation/settings-routes";
+import { settingsHref } from "@/core/navigation/settings-routes";
 
 const LOCALES = CONTENT_LOCALES;
 

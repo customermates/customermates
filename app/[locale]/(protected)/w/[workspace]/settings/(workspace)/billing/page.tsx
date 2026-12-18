@@ -14,7 +14,7 @@ import { redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
 import { PageContainer } from "@/components/shared/page-container";
 import { env } from "@/env";
-import { BILLING_PLAN_PARAM, billingFocusPlan } from "@/app/components/navigation/settings-routes";
+import { BILLING_PLAN_PARAM, billingFocusPlan } from "@/core/navigation/settings-routes";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 
 type Props = {

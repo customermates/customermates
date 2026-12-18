@@ -50,6 +50,6 @@ export const onRequestError: Instrumentation.onRequestError = async (error, requ
   const parent = currentErrorContext(error);
   const context = parent.user?.id
     ? parent
-    : await (await import("@/core/observability/request-context")).requestErrorContext(headers, request.path);
+    : await (await import("@/features/auth/request-context")).requestErrorContext(headers, request.path);
   captureException(error, { ...context, path: request.path });
 };

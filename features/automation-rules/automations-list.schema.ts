@@ -5,15 +5,13 @@ import { z } from "zod";
 import { RoutineRunStatus } from "@/generated/prisma";
 import { RoutineDtoSchema } from "@/ee/routines/routine.schema";
 
-import { AGENT_RUNTIMES, AutomationOwnerDtoSchema, AutomationRuleDtoSchema } from "./automation-rule.schema";
+import { AUTOMATION_LIST_KINDS, AUTOMATION_LIST_STATUSES, AUTOMATION_RUNS_ON } from "@/core/types/automation-values";
 
-export const AUTOMATION_LIST_KINDS = ["rule", "routine"] as const;
+import { AutomationOwnerDtoSchema, AutomationRuleDtoSchema } from "./automation-rule.schema";
+
+export { AUTOMATION_LIST_KINDS, AUTOMATION_LIST_STATUSES, AUTOMATION_RUNS_ON };
 export type AutomationListKind = (typeof AUTOMATION_LIST_KINDS)[number];
-
-export const AUTOMATION_RUNS_ON = ["free", ...AGENT_RUNTIMES] as const;
 export type AutomationRunsOn = (typeof AUTOMATION_RUNS_ON)[number];
-
-export const AUTOMATION_LIST_STATUSES = ["active", "paused"] as const;
 export type AutomationListStatus = (typeof AUTOMATION_LIST_STATUSES)[number];
 
 export const AUTOMATION_LIST_WINDOW_DAYS = 30;

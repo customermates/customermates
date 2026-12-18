@@ -37,6 +37,7 @@ export type TemplatePublication = (typeof TEMPLATE_PUBLICATIONS)[number];
 export const TEMPLATE_FIELD_TYPES = [...SETUP_FIELD_VALUE_TYPES, "file", "dateRange", "channels"] as const;
 export const TEMPLATE_RULE_NEEDS = ["today", ...CAPABILITIES] as const;
 export const TEMPLATE_SYSTEM_COLUMNS = ["system:createdAt", "system:updatedAt", "system:assignedTo"] as const;
+export const SYSTEM_COLUMN_PATTERN = /^system:/;
 export const TEMPLATE_ACCEPTANCE_KINDS = [
   "list_exists",
   "field_exists",
@@ -309,7 +310,7 @@ export const RuleActionSchema = z.discriminatedUnion("kind", [
   }),
 ]);
 
-const COUNTRY_PATTERN = /^[A-Z]{2}$/;
+export const COUNTRY_PATTERN = /^[A-Z]{2}$/;
 const DueOffsetDaysSchema = z.number().int().min(0).max(3_650);
 const CountryKeySchema = z.string().regex(COUNTRY_PATTERN, "Use an ISO 3166-1 alpha-2 country code in capitals.");
 

@@ -3,5 +3,5 @@ import type { RegisterUserData } from "@/features/user/register/register-user.in
 
 export abstract class JoinWorkspaceRepo {
   abstract hasLeftMembershipUnscoped(email: string, companyId: string): Promise<boolean>;
-  abstract registerExistingCompany(args: RegisterUserData & { companyId: string }): Promise<TenantUser>;
+  abstract registerExistingCompanyOrThrow(args: RegisterUserData & { companyId: string }): Promise<TenantUser>;
 }

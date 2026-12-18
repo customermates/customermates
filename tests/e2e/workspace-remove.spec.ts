@@ -1,6 +1,6 @@
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath, appUrlPattern } from "./app-paths";
+import { appPath, appUrlPattern, publicPath, publicUrlPattern } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, expect, test } from "./fixtures";
@@ -123,9 +123,9 @@ test("removing a member who waits for approval declines the request", async ({
     const token = await inviteToken(database, { companyId: workspace.companyId, createdById: workspace.userId });
     const requester = await signInLogin(browser, database, petra, testInfo);
     try {
-      await requester.page.goto(`/en/invitation/${token}`);
+      await requester.page.goto(publicPath(`/invitation/${token}`));
       await joinFromInvitation(requester.page);
-      await expect(requester.page).toHaveURL(/\/en\/auth\/pending$/);
+      await expect(requester.page).toHaveURL(publicUrlPattern("/auth/pending$"));
       await expect.poll(() => pendingRequestCount(database, workspace.companyId, email)).toBe(1);
 
       await page.goto(appPath(workspace.slug, "/settings/members"));
@@ -353,14 +353,14 @@ test("a member removed from their only workspace starts over on onboarding and c
         .click();
       await expect(memberItem(page, "Tom Solo")).toContainText(englishMessages.WorkspaceMembership.left);
 
-      await removed.page.goto("/en/dashboard");
-      await expect(removed.page).toHaveURL(/\/en\/onboarding$/);
+      await removed.page.goto(publicPath("/dashboard"));
+      await expect(removed.page).toHaveURL(publicUrlPattern("/onboarding$"));
       expect(await activeWorkspaceOf(database, tom)).toMatchObject({ lastUsed: null });
 
       await clickHydrated(
         removed.page.getByRole("button", { name: new RegExp(englishMessages.OnboardingChoice.create.title) }),
       );
-      await expect(removed.page).toHaveURL(/\/en\/onboarding\/wizard\?intent=/);
+      await expect(removed.page).toHaveURL(publicUrlPattern("/onboarding/wizard\\?intent="));
       await expectHydrated(removed.page.locator("#firstName"));
       await removed.page.locator("#firstName").fill("Tom");
       await removed.page.locator("#lastName").fill("Solo");
@@ -377,7 +377,7 @@ test("a member removed from their only workspace starts over on onboarding and c
       );
 
       await expect(removed.page).toHaveURL(
-        e2eAppMode() === "cloud" ? /\/onboarding\/wizard$/ : /\/en\/w\/tom-fresh-start\/dashboard$/,
+        e2eAppMode() === "cloud" ? /\/onboarding\/wizard$/ : appUrlPattern("tom-fresh-start", "/dashboard$"),
       );
       const created = await database.query<{ id: string }>(
         'SELECT id FROM "Company" WHERE name=$1 AND "createdByAuthUserId"=$2',

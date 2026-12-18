@@ -1,6 +1,6 @@
 import type { SubscriptionService } from "./subscription.service";
 import type { GetBillingPortalUrlRepo } from "./get-billing-portal-url.repo";
-import type { z } from "zod";
+import type { Validated } from "@/core/validation/validation.utils";
 
 import { Resource, SubscriptionPlan } from "@/generated/prisma";
 
@@ -18,7 +18,7 @@ export class GetBillingPortalUrlInteractor extends AuthenticatedInteractor<void,
     super();
   }
 
-  async invoke(): Promise<{ ok: true; data: { url: string } } | { ok: false; error: z.ZodError }> {
+  async invoke(): Validated<{ url: string }> {
     const subscription = await this.repo.getSubscriptionOrThrow();
 
     if (subscription.plan === SubscriptionPlan.enterprise || !subscription.lemonSqueezyId)

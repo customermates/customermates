@@ -11,6 +11,13 @@ export function recordJson(value: unknown): Prisma.InputJsonValue {
   return JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
 }
 
+export function titleResult(row: { state: string; title: string | null; errorCode: string | null }): CalculatedValue {
+  if (row.state === "value" && row.title !== null) return { state: "value", value: { kind: "text", value: row.title } };
+  if (row.state === "restricted") return { state: "restricted" };
+  if (row.state === "error") return CalculatedValueSchema.parse({ state: "error", code: row.errorCode });
+  return { state: "missing" };
+}
+
 export function encodeRecordValue(result: CalculatedValue) {
   const row: {
     state: string;

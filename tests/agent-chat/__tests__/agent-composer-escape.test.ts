@@ -27,7 +27,7 @@ vi.mock("@/app/components/agent-chat/conversation-history", () => ({
   ArchiveUndo: () => null,
   ConversationHistory: () => null,
 }));
-vi.mock("@/app/components/agent-chat/suggested-questions", () => ({ SuggestedQuestions: () => null }));
+vi.mock("@/app/components/agent-chat/suggested-questions", () => ({ AgentStarterActions: () => null }));
 vi.mock("@/app/components/agent-chat/agent-conversation", async () => {
   const { AgentComposerTextInput } = await import("@/app/components/agent-chat/agent-composer-text-input");
   return {

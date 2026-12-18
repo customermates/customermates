@@ -1,6 +1,6 @@
 import type { Prisma } from "@/generated/prisma";
 import type { RecordRef } from "@/features/records/record-model.schema";
-import type { EventVia } from "./event-via";
+import type { EventVia } from "@/core/types/event-via";
 
 export type RecordEventWrite = {
   id: string;

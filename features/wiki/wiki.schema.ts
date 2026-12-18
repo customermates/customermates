@@ -5,7 +5,7 @@ import { z } from "zod";
 import { parseMarkdownToJSON, serializeJSONToMarkdown } from "@/components/editor/editor.utils";
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { containsMarkerToken } from "@/features/mcp-tools/untrusted-markers";
+import { containsMarkerToken } from "@/core/validation/untrusted-markers";
 import { zx } from "@/core/validation/validation.utils";
 
 export const WIKI_TITLE_MAX_LENGTH = 120;

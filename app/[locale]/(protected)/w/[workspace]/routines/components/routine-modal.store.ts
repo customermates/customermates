@@ -149,7 +149,7 @@ export class RoutineModalStore extends BaseModalStore<RoutineModalForm> {
       onSwitchToEvent: observable.ref,
       replacesEventVersion: observable.ref,
 
-      openRun_: computed,
+      openedRun: computed,
       latestRunAt: computed,
       usesRecordTrigger: computed,
       watchesRecordChanges: computed,
@@ -247,7 +247,7 @@ export class RoutineModalStore extends BaseModalStore<RoutineModalForm> {
     return newest > this.lastRunAt ? newest : this.lastRunAt;
   }
 
-  get openRun_(): RoutineRunDto | null {
+  get openedRun(): RoutineRunDto | null {
     return this.runs.find((run) => run.id === this.openRunId) ?? null;
   }
 
@@ -407,7 +407,7 @@ export class RoutineModalStore extends BaseModalStore<RoutineModalForm> {
     if (!run.conversationId) await this.refreshRun(routineId, run.id, generation);
     if (!this.ownsRunsSession(generation, routineId) || this.openRunId !== run.id) return;
 
-    const current = this.openRun_;
+    const current = this.openedRun;
     if (current?.conversationId && this.canOpenRun(current))
       await this.rootStore.routineRunChatStore.selectConversationForEmbeddedViewer(current.conversationId);
   };
@@ -490,7 +490,7 @@ export class RoutineModalStore extends BaseModalStore<RoutineModalForm> {
   }
 
   private openRunConversationAfterRefresh(previousConversationId: string | null): void {
-    const run = this.openRun_;
+    const run = this.openedRun;
     if (!run?.conversationId || run.conversationId === previousConversationId || !this.canOpenRun(run)) return;
     void this.rootStore.routineRunChatStore.selectConversationForEmbeddedViewer(run.conversationId);
   }
@@ -618,7 +618,7 @@ export class RoutineModalStore extends BaseModalStore<RoutineModalForm> {
   private runRunsPoll = async (routineId: string, generation: number, pollGeneration: number): Promise<void> => {
     if (!this.ownsRunsPoll(routineId, generation, pollGeneration)) return;
     this.runsPollTimer = null;
-    const previousConversationId = this.openRun_?.conversationId ?? null;
+    const previousConversationId = this.openedRun?.conversationId ?? null;
 
     try {
       const page = await this.requestFirstRunPage(routineId, generation);
@@ -681,7 +681,7 @@ export class RoutineModalStore extends BaseModalStore<RoutineModalForm> {
   private refreshRunPage = async (routineId: string): Promise<void> => {
     const generation = this.runsSessionGeneration;
     if (!this.ownsRunsSession(generation, routineId)) return;
-    const previousConversationId = this.openRun_?.conversationId ?? null;
+    const previousConversationId = this.openedRun?.conversationId ?? null;
 
     try {
       const page = await this.requestFirstRunPage(routineId, generation);

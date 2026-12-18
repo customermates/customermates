@@ -21,7 +21,10 @@ import type { NewThreadTarget } from "./thread-compose.store";
 
 import { ThreadTopBar } from "./thread-topbar";
 import { ThreadReplyComposer } from "./thread-reply-composer";
-import { isDraftThreadId, isEmailProvider } from "@/ee/messaging/provider";
+import { isDraftThreadId } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
+import { participantAvatar } from "@/ee/messaging/thread-display";
+import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 type Props = {
   threadDetail: ThreadDetail | null;
@@ -193,7 +196,5 @@ const ThreadPanelContent = observer(({ threadDetail, locked = false }: Props) =>
 
   return body;
 });
-import { participantAvatar } from "@/ee/messaging/thread-display";
-import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 export const ThreadPanel = serverRenderedClient(ThreadPanelContent);

@@ -68,6 +68,7 @@ class TestStore extends BaseDataViewStore<Item> {
 
 function rootStore() {
   return {
+    dataViewActions: { saveDataViewStateAction, selectDataViewAction },
     loadingOverlayStore: { isLoading: false },
     localeStore: { getTranslation: (key: string) => key },
   } as unknown as RootStore;

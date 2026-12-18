@@ -7,6 +7,7 @@ import { postOk } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { openRecordDetails } from "./record-rows";
+import { e2eAppMode } from "./workspace-switching";
 
 const OFFER = Buffer.from(
   pdfFixture([["Offer 2026 for Example organization", "Total: 4,200 EUR net, valid until 30 November."]]),
@@ -19,7 +20,7 @@ test("gives Mate files by button, drop and paste, sends them with the message an
   database,
   companyId,
 }) => {
-  test.skip(process.env.APP_MODE === "self-hosted", "Mate is part of the cloud service only");
+  test.skip(e2eAppMode() === "self-hosted", "Mate is part of the cloud service only");
   test.setTimeout(240000);
   const errors = collectPageErrors(page);
   const typeId = presetId(companyId, "organization");

@@ -51,6 +51,7 @@ const { UploadRecordFileContentInteractor } = await import(
 );
 const { GetRecordFileInteractor } = await import("@/features/record-files/get-record-file.interactor");
 const { ReadRecordFileInteractor } = await import("@/features/record-files/read-record-file.interactor");
+const { recordFileChunkWireLength } = await import("@/features/mcp-tools/record-file-chunk-length");
 const { AttachRecordFileInteractor } = await import("@/features/record-files/attach-record-file.interactor");
 const { PurgeCompanyRecordFilesInteractor } = await import(
   "@/features/record-files/purge-company-record-files.interactor"
@@ -191,7 +192,7 @@ async function workspace() {
     createField: new CreateRecordFileUploadInteractor(uploads, drivers, links),
     put: new UploadRecordFileContentInteractor(files, drivers),
     get,
-    read: new ReadRecordFileInteractor(get, new PrismaRecordFileSearchRepo()),
+    read: new ReadRecordFileInteractor(get, new PrismaRecordFileSearchRepo(), recordFileChunkWireLength),
     attach: new AttachRecordFileInteractor(files, access, { records: repo, mutate }),
     purge: new PurgeCompanyRecordFilesInteractor(
       () => new PrismaRecordFileRepo(companyId),

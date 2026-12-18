@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("../../actions", () => mocks);
 vi.mock("../../../records/actions", () => ({ getRecordModelAction: vi.fn(() => new Promise(() => undefined)) }));
-vi.mock("../../../search/actions", () => ({
+vi.mock("@/app/components/global-search/actions", () => ({
   resolveSearchReferencesAction: vi.fn(() => new Promise(() => undefined)),
 }));
 const model = createCrmPreset(randomUUID());

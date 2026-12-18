@@ -1,8 +1,7 @@
 import type { DocsSection } from "../docs-sections";
 import type { DocsCorpus } from "@/features/mcp-tools/docs-corpus";
 import type { RankableSection } from "@/core/retrieval/retrieval-context";
-import type { DocsSectionRepo } from "@/features/mcp-tools/docs-section.repo";
-import type { DocsFullTextRow, DocsSemanticRow } from "../prisma-docs-section.repository";
+import type { DocsFullTextRow, DocsSectionRepo, DocsSemanticRow } from "@/features/mcp-tools/docs-section.repo";
 
 import { describe, expect, it, vi } from "vitest";
 

@@ -6,7 +6,7 @@ import { errorReportingEnabled } from "@/core/errors/reporting-provider";
 import { requestAddress } from "@/core/network/request-address";
 import { safeErrorPath, safeIdentifier, scrubErrorText } from "@/core/observability/error-report";
 import { publishServerError } from "@/core/observability/publish-error";
-import { requestErrorContext } from "@/core/observability/request-context";
+import { requestErrorContext } from "@/features/auth/request-context";
 
 export const runtime = "nodejs";
 

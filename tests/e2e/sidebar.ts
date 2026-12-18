@@ -53,7 +53,7 @@ export async function sidebarOrder(page: Page) {
           : []),
         ...[...section.querySelectorAll<HTMLElement>("[data-sidebar-item]")]
           .filter((item) => item.offsetParent !== null)
-          .map((item) => item.querySelector("span.truncate")?.textContent?.trim() ?? ""),
+          .map((item) => item.querySelector("[data-sidebar-item-label]")?.textContent?.trim() ?? ""),
       ]),
     );
 }

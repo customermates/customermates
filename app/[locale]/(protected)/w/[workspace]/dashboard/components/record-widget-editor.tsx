@@ -13,6 +13,7 @@ import {
   RECORD_MEASURE_DATE_INTERVALS,
   RECORD_MEASURE_DEFAULT_GROUP_LIMIT,
   RECORD_MEASURE_MAX_GROUP_LIMIT,
+  RECORD_MEASURE_MAX_PATH,
   RecordMeasureSchema,
 } from "@/features/records/record-measure.schema";
 import { widgetDisplayTypeIssue } from "@/features/widget/widget-display-rules";
@@ -210,7 +211,7 @@ export const RecordWidgetEditor = observer(
         })}
 
         <FormSelect
-          disabled={!model || (measure.groupBy?.path.length ?? 0) >= 6}
+          disabled={!model || (measure.groupBy?.path.length ?? 0) >= RECORD_MEASURE_MAX_PATH}
           id="widget-group-path"
           items={relations}
           label={t("RecordWidgets.groupPath")}

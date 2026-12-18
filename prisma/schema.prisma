@@ -241,6 +241,7 @@ model User {
   @@index([roleId])
 }
 
+/// Database-only, defined in migrations: check Company_slug_format.
 model Company {
   id                          String                           @id @default(uuid())
   name                        String?
@@ -366,6 +367,7 @@ enum WikiPageKind {
   knowledge
 }
 
+/// Database-only, defined in migrations: unique partial index WikiPage_companyId_guide_key; partial index WikiPage_companyId_deletedAt_idx; checks WikiPage_summary_length and _when_to_use_matches_kind.
 model WikiPage {
   id                      String                   @id @default(uuid())
   companyId               String
@@ -446,6 +448,7 @@ enum WikiWebsiteCrawlStatus {
   blocked
 }
 
+/// Database-only, defined in migrations: unique partial index WikiWebsiteCrawl_active_company_key.
 model WikiWebsiteCrawl {
   id                String                 @id @default(uuid())
   companyId         String
@@ -498,6 +501,7 @@ model WikiSourceDocument {
   @@index([companyId, crawlId])
 }
 
+/// Database-only, defined in migrations: check WikiPageSection_text_length.
 model WikiPageSection {
   id               String                      @id @default(uuid())
   companyId        String
@@ -524,6 +528,7 @@ model WikiPageSection {
   @@index([searchVector], type: Gin)
 }
 
+/// Database-only, defined in migrations: check DocsSection_text_length.
 model DocsSection {
   id               String                      @id @default(uuid())
   buildHash        String
@@ -596,6 +601,7 @@ model DocsChunk {
   @@ignore
 }
 
+/// Database-only, defined in migrations: check PostalCodeCountry_status_check.
 model PostalCodeCountry {
   countryCode String    @id
   status      String
@@ -620,6 +626,7 @@ model PostalCode {
   @@id([countryCode, postalKey, ordinal])
 }
 
+/// Database-only, defined in migrations: check SearchCatalogEntry_scope_check.
 model SearchCatalogEntry {
   id          String                      @id @default(uuid())
   companyId   String?
@@ -639,6 +646,7 @@ model SearchCatalogEntry {
   @@index([contentHash])
 }
 
+/// Database-only, defined in migrations: checks WikiKnowledgeGap_count_positive and _query_length.
 model WikiKnowledgeGap {
   id          String   @id @default(uuid())
   companyId   String
@@ -659,6 +667,7 @@ model WikiIndexSchedule {
   company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
+/// Database-only, defined in migrations: check HostedAiPlatformUsage_amounts_nonnegative.
 model HostedAiPlatformUsage {
   id             String   @id @default(uuid())
   purpose        String
@@ -673,6 +682,7 @@ model HostedAiPlatformUsage {
 }
 
 /// Platform-paid spend attributed to one workspace, lifetime per purpose, so a per-workspace cap can hold.
+/// Database-only, defined in migrations: check HostedAiPlatformWorkspaceUsage_amounts_nonnegative.
 model HostedAiPlatformWorkspaceUsage {
   companyId      String
   purpose        String
@@ -686,6 +696,7 @@ model HostedAiPlatformWorkspaceUsage {
 }
 
 /// The workspace share of one HostedAiPlatformReservation, released or converted to usage when it settles.
+/// Database-only, defined in migrations: check HostedAiPlatformWorkspaceHold_reserved_positive.
 model HostedAiPlatformWorkspaceHold {
   reservationId      String   @id
   companyId          String
@@ -726,6 +737,7 @@ model WorkspaceSetup {
   company      Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
+/// Database-only, defined in migrations: check P13n_viewStateKeys_array.
 model P13n {
   viewStateKeys    Json?
   id               String   @id @default(uuid())
@@ -756,6 +768,7 @@ model P13n {
   @@index([userId])
 }
 
+/// Database-only, defined in migrations: partial index DataView_companyId_deletedAt_idx.
 model DataView {
   id               String              @id @default(uuid())
   companyId        String
@@ -959,6 +972,7 @@ model InviteToken {
   @@index([expiresAt])
 }
 
+/// Database-only, defined in migrations: partial indexes Widget_companyId_deletedAt_idx and Widget_companyId_measure_typeId_idx; checks Widget_measure_shape_check and _version_positive_check.
 model Widget {
   activityQuery  Json?
   calendarQuery  Json?
@@ -1052,6 +1066,7 @@ enum WebhookDeliveryStatus {
   failed
 }
 
+/// Database-only, defined in migrations: checks WebhookDelivery_attempts_check, _lease_check and _subscription_revision_check.
 model WebhookDelivery {
   id                   String                @id @default(uuid())
   url                  String
@@ -1085,6 +1100,7 @@ model WebhookDelivery {
   @@index([nextAttemptAt, status])
 }
 
+/// Database-only, defined in migrations: checks Subscription_enterprise_agent_credits_valid and _enterprise_file_storage_valid.
 model Subscription {
   id                                String             @id @default(uuid())
   companyId                         String             @unique
@@ -1118,6 +1134,7 @@ model ApiRateLimitWindow {
   @@id([companyId, window, windowStart])
 }
 
+/// Database-only, defined in migrations: checks AgentCreditAdjustment_actor_id_valid, _delta_bounded_nonzero, _operation_id_valid, _period_ordered and _reason_valid.
 model AgentCreditAdjustment {
   id                      String   @id @default(uuid())
   companyId               String
@@ -1136,6 +1153,7 @@ model AgentCreditAdjustment {
   @@index([companyId, createdAt])
 }
 
+/// Database-only, defined in migrations: checks OperatorAuditEvent_action_valid, _actor_id_valid and _reason_valid.
 model OperatorAuditEvent {
   id              String   @id @default(uuid())
   actorUserId     String
@@ -1152,6 +1170,7 @@ model OperatorAuditEvent {
 
 // Billing usage ledger, kept by features/billing-usage/billing-usage-ledger.ts on every
 // user, channel and workspace change. No foreign key: the history outlives a deleted workspace.
+/// Database-only, defined in migrations: unique partial index BillingUsageInterval_open_subject_key.
 model BillingUsageInterval {
   id         String           @id @default(uuid())
   companyId  String
@@ -1575,6 +1594,7 @@ model MessagingThreadParticipant {
   @@index([companyId, provider, identityLookupValue], map: "MessagingThreadParticipant_identity_lookup_idx")
 }
 
+/// Database-only, defined in migrations: partial index MessagingMessage_messagingThreadId_isDraft_idx.
 model MessagingMessage {
   id                 String                    @id @default(uuid())
   companyId          String
@@ -1948,6 +1968,7 @@ enum UnipileWebhookSource {
   users
 }
 
+/// Database-only, defined in migrations: check AgentConversation_credit_ceiling_microcents_valid.
 model AgentConversation {
   id                      String                  @id @default(uuid())
   companyId               String
@@ -1993,6 +2014,7 @@ model AgentMessage {
   @@index([companyId])
 }
 
+/// Database-only, defined in migrations: unique partial index AgentUsageEvent_workspace_accrual_key; checks AgentUsageEvent_amounts_nonnegative, _charge_within_reservation, _period_ordered, _released_state_uncharged, _reserved_state_unsettled, _terminal_state_settled and _user_or_workspace_charge.
 model AgentUsageEvent {
   id                          String               @id @default(uuid())
   companyId                   String
@@ -2055,6 +2077,7 @@ enum AgentUsageState {
   released
 }
 
+/// Database-only, defined in migrations: check AgentTurnRequest_attempt_count_positive.
 model AgentTurnRequest {
   id                      String                 @id @default(uuid())
   companyId               String
@@ -2247,6 +2270,7 @@ enum RoutineRunStatus {
   blocked
 }
 
+/// Database-only, defined in migrations: partial index Routine_companyId_deletedAt_idx; check Routine_enabled_requires_owner.
 model Routine {
   id              String             @id @default(uuid())
   companyId       String
@@ -2279,6 +2303,7 @@ model Routine {
   @@index([ownerUserId])
 }
 
+/// Database-only, defined in migrations: check RoutineRun_charged_microcents_nonnegative.
 model RoutineRun {
   id                String                 @id @default(uuid())
   companyId         String
@@ -2681,6 +2706,7 @@ model RecordTypeDefinition {
   @@index([companyId, archived, position])
 }
 
+/// Database-only, defined in migrations: check RecordFieldDefinition_valueType_not_retired.
 model RecordFieldDefinition {
   companyId  String
   typeId     String
@@ -2720,6 +2746,7 @@ model RecordRelationshipDefinition {
   @@index([companyId, targetTypeId])
 }
 
+/// Database-only, defined in migrations: partial index CrmRecord_companyId_trashItemId_idx; check CrmRecord_version_check.
 model CrmRecord {
   companyId      String
   typeId         String
@@ -2817,6 +2844,7 @@ enum RecordFileExtractionStatus {
   skipped
 }
 
+/// Database-only, defined in migrations: partial index RecordFile_pending_extraction_idx; checks RecordFile_field_valid and _pageCount_valid.
 model RecordFile {
   id               String                     @id @default(uuid())
   companyId        String
@@ -2890,6 +2918,7 @@ model RecordFileChunk {
   @@index([searchVector], type: Gin)
 }
 
+/// Database-only, defined in migrations: checks RecordValue_currency_check, _decimal_check, _lexical_check and _shape_check.
 model RecordValue {
   companyId      String
   typeId         String
@@ -3081,6 +3110,7 @@ model EventLog {
 
 // Shared record-trigger configuration. The owning routine or webhook retains its
 // own lifecycle; a revision change invalidates already captured pending matches.
+/// Database-only, defined in migrations: checks RecordEventSubscription_kind_check, _query_type_check and _sources_array_check.
 model RecordEventSubscription {
   companyId       String
   id              String
@@ -3116,6 +3146,7 @@ model RecordEventMatch {
   @@index([companyId, subscriptionId])
 }
 
+/// Database-only, defined in migrations: check HostedAiPlatformReservation_reserved_positive.
 model HostedAiPlatformReservation {
   id                 String   @id @default(uuid())
   purpose            String

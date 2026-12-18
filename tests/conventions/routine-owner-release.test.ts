@@ -21,7 +21,12 @@ const RELEASE_CALLERS = [
   "features/workspace/workspace-departure.service.ts",
 ];
 
-const USER_STATUS_WRITE = /prisma\.user\.update(?:Many)?\(\{[\s\S]{0,600}?\bstatus:/;
+const USER_WRITE = /\.user\.(?:update|updateMany|updateManyAndReturn|upsert)\(|\bUPDATE\s+"User"/;
+const STATUS_FIELD = /\bstatus\s*:|"status"/;
+
+function writesUserStatus(text: string) {
+  return USER_WRITE.test(text) && STATUS_FIELD.test(text);
+}
 
 function productionFiles() {
   return walkFiles(REPO_ROOT, (path) => {
@@ -40,11 +45,23 @@ function productionFiles() {
 describe("routine owner release", () => {
   it("knows every production site that writes a user status", () => {
     const found = productionFiles()
-      .filter((path) => USER_STATUS_WRITE.test(readFileSync(path, "utf8")))
+      .filter((path) => writesUserStatus(readFileSync(path, "utf8")))
       .map((path) => relative(REPO_ROOT, path))
       .sort();
 
     expect(found).toEqual([...USER_STATUS_WRITERS].sort());
+  });
+
+  it("recognizes a user status write however it is spelled", () => {
+    const writes = [
+      "await this.prisma.user.upsert({ where, create, update: { status: UserStatus.inactive } });",
+      "const data = { status: next };\nawait tx.user.updateManyAndReturn({ where, data });",
+      `await this.prisma.user.update({ where, data: { ${"a".repeat(700)}, status } , status: next });`,
+      'await tx.$executeRaw`UPDATE "User" SET "status" = ${next} WHERE "id" = ${id}`;',
+    ];
+
+    expect(writes.filter((text) => !writesUserStatus(text))).toEqual([]);
+    expect(writesUserStatus("await this.prisma.user.update({ where, data: { firstName } });")).toBe(false);
   });
 
   it("releases the owner's routines from every interactor that can take a user off active", () => {

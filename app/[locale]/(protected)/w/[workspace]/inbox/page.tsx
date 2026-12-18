@@ -3,6 +3,7 @@ import { Resource } from "@/generated/prisma";
 import { InboxList } from "./components/inbox-list";
 import { InboxSurface } from "./components/inbox-surface";
 import { ThreadPanel } from "./components/thread-panel";
+import { INBOX_SPLIT_CLASS_NAME } from "./components/inbox-geometry";
 
 import {
   getGetMessagingAccountsStateInteractor,
@@ -67,7 +68,7 @@ export default async function InboxPage({ searchParams }: Props) {
 
   const content = (
     <InboxSurface draftCount={draftCount} locked={locked} threads={threads}>
-      <div className="flex min-h-0 flex-1 lg:grid lg:grid-cols-[380px_1fr]">
+      <div className={cn("flex min-h-0 flex-1", INBOX_SPLIT_CLASS_NAME)}>
         <div className={cn("min-h-0 min-w-0 flex-1 lg:border-r lg:border-border", threadId && "hidden lg:block")}>
           <InboxList canConnect={canConnect} locked={locked} selectedThreadId={threadId} threads={threads} />
         </div>

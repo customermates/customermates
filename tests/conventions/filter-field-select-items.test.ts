@@ -7,11 +7,11 @@ import { DEFAULT_FILTER_VALUE_KIND } from "@/core/types/filter-field-value-kind"
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FilterOperatorKey } from "@/core/base/base-query-builder";
-import { resolveFilterValueClass } from "@/components/data-view/filter-modal/filter-value-class";
+import { resolveFilterValueClass } from "@/components/data-view/filter-palette/filter-value-class";
 
 import { REPO_ROOT } from "./walk";
 
-const SELECT_ITEMS = join(REPO_ROOT, "components/data-view/filter-modal/inputs/use-filter-select-items.tsx");
+const SELECT_ITEMS = join(REPO_ROOT, "components/data-view/filter-palette/inputs/use-filter-select-items.tsx");
 
 function optionSourceEntries(): Map<string, "source" | "none"> {
   const source = readFileSync(SELECT_ITEMS, "utf8");

@@ -1,11 +1,9 @@
 import type { LegalAuditRepo } from "@/features/legal/legal-audit.repo";
 
-import { CONTRACT_LEGAL_DOCUMENTS, hasCurrentLegalDocumentVersions } from "@/constants/legal-documents";
 import { UserAccessor } from "@/core/base/user-accessor";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
-import { DomainEvent } from "@/features/event/domain-events";
-import { hasValidLegalNoticeEffectiveAt } from "@/features/legal/legal-audit.schema";
+import { isCurrentContractAcceptance, isCurrentContractNotice } from "@/features/legal/legal-audit.schema";
 import { env } from "@/env";
 
 export type LegalUpdateStatus = {
@@ -35,22 +33,8 @@ export class GetLegalStatusInteractor extends UserAccessor {
     if (env.APP_MODE !== "cloud") return { ...NO_LEGAL_UPDATE, isSystemAdministrator };
 
     const records = await this.repo.findLegalEventsUnscoped(this.companyId);
-    const contractAccepted = records.some(
-      (record) =>
-        record.event === DomainEvent.LEGAL_DOCUMENTS_ACCEPTED &&
-        record.entityId === this.companyId &&
-        hasCurrentLegalDocumentVersions(record.payload?.versions, CONTRACT_LEGAL_DOCUMENTS),
-    );
-
-    const noticeRecords = records.filter((record) => record.event === DomainEvent.LEGAL_NOTICE_SENT);
-    const currentContractNoticeRecords = noticeRecords.filter(
-      (record) =>
-        hasValidLegalNoticeEffectiveAt(record.payload) &&
-        hasCurrentLegalDocumentVersions(record.payload?.versions, CONTRACT_LEGAL_DOCUMENTS) &&
-        record.payload.changedDocuments.some((document) =>
-          CONTRACT_LEGAL_DOCUMENTS.some((contractDocument) => contractDocument === document),
-        ),
-    );
+    const contractAccepted = records.some((record) => isCurrentContractAcceptance(record, this.companyId));
+    const currentContractNoticeRecords = records.filter(isCurrentContractNotice);
     const contractNoticeSent = currentContractNoticeRecords.length > 0;
     const contractEffectiveAt =
       currentContractNoticeRecords.reduce<{

@@ -22,7 +22,9 @@ export type SidebarContainer = string | null;
 
 export const CUSTOM_SECTION_PREFIX = "custom:";
 
-const LIST_ITEM_PREFIX = "records:";
+export const LIST_ITEM_PREFIX = "records:";
+
+export const SECTION_KEY_PREFIX = "section:";
 
 export function isSeededSection(id: string) {
   return (SIDEBAR_SEEDED_SECTIONS as readonly string[]).includes(id);
@@ -33,7 +35,24 @@ export function sectionsOf(resolved: ResolvedSidebar): SidebarSection[] {
 }
 
 export function entryKey(entry: SidebarEntry) {
-  return entry.kind === "section" ? `section:${entry.id}` : entry.id;
+  return entry.kind === "section" ? SECTION_KEY_PREFIX + entry.id : entry.id;
+}
+
+export type SidebarRun = { kind: "items"; key: string; items: string[] } | { kind: "section"; section: SidebarSection };
+
+export function runsOf(entries: SidebarEntry[], isKnown: (item: string) => boolean = () => true): SidebarRun[] {
+  const runs: SidebarRun[] = [];
+  for (const entry of entries) {
+    if (entry.kind === "section") {
+      runs.push({ kind: "section", section: entry });
+      continue;
+    }
+    if (!isKnown(entry.id)) continue;
+    const last = runs.at(-1);
+    if (last?.kind === "items") last.items.push(entry.id);
+    else runs.push({ kind: "items", key: `items:${entry.id}`, items: [entry.id] });
+  }
+  return runs;
 }
 
 export function sidebarItemOrder(resolved: ResolvedSidebar): string[] {
@@ -140,6 +159,22 @@ export function containerOf(resolved: ResolvedSidebar, item: string): SidebarCon
     if (entry.kind === "section" && entry.items.includes(item)) return entry.id;
   }
   return undefined;
+}
+
+export function itemDropTarget(
+  resolved: ResolvedSidebar,
+  item: string,
+): { container: SidebarContainer; index?: number } | null {
+  const container = containerOf(resolved, item);
+  if (container === undefined) return null;
+  if (container === null)
+    return { container, index: resolved.entries.findIndex((entry) => entry.kind === "item" && entry.id === item) };
+  return {
+    container,
+    index: sectionsOf(resolved)
+      .find((section) => section.id === container)
+      ?.items.indexOf(item),
+  };
 }
 
 function withoutItem(entries: SidebarEntry[], item: string): SidebarEntry[] {

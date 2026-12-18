@@ -15,7 +15,7 @@ import { Resource } from "@/generated/prisma";
 import { MessagingThreadSchema } from "../messaging.schema";
 import { MessagingMessageDtoSchema, toMessagingMessageDto } from "./inbox.schema";
 import { EmailFolderSchema, threadEmailFolderIds } from "../email-folders";
-import { isEmailProvider } from "../provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";

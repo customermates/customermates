@@ -39,7 +39,7 @@ vi.mock("@/env", () => ({
   env: mockEnv,
 }));
 
-vi.mock("@/core/auth/better-auth", () => ({
+vi.mock("@/features/auth/better-auth", () => ({
   auth: {
     api: {
       getSession: mocks.getSession,

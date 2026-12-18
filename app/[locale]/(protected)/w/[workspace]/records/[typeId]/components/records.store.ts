@@ -13,7 +13,7 @@ import type { RecordFieldSaveOutcome } from "./record-field-value-editor";
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { recordSurfaceKey } from "@/core/data-view/data-view-keys";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { reportApplicationError } from "@/core/errors/report-application-error";
+import { captureApplicationError, reportApplicationError } from "@/core/errors/report-application-error";
 import { recordColumns } from "@/features/records/record-columns";
 import { recordListProjection } from "@/features/records/record-list-projection";
 import { withFormulaReferences } from "@/features/records/formula-references";
@@ -645,7 +645,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
   }
   get canManage() {
     return (
-      this.presentation?.permittedActions.includes("create") || this.presentation?.permittedActions.includes("update")
+      this.presentation.permittedActions.includes("create") || this.presentation.permittedActions.includes("update")
     );
   }
   get canExport() {
@@ -654,7 +654,7 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
     );
   }
   override get canCreate() {
-    return this.presentation?.permittedActions.includes("create") ?? false;
+    return this.presentation.permittedActions.includes("create");
   }
   setPresentation = (presentation: RecordPresentationResult) => {
     if (presentation === this.presentation || presentation.model.revision < this.presentation.model.revision) return;
@@ -667,7 +667,8 @@ export class RecordsStore extends BaseDataViewStore<RecordRow> {
       for (const row of args.items) if (this.selectedIds.has(row.id)) this.selectionRows.set(row.id, row);
     });
     queueMicrotask(() => {
-      if (this.dataRequest.status === "ready" && !this.hasRequiredData) void this.refreshQuery().catch(() => undefined);
+      if (this.dataRequest.status === "ready" && !this.hasRequiredData)
+        void this.refreshQuery().catch(captureApplicationError);
     });
   }
   protected onRefreshAccepted(result: GetResult<RecordRow>) {

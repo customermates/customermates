@@ -67,6 +67,10 @@ function makeUserRepo() {
   return { countActiveUsers: vi.fn().mockResolvedValue(4) };
 }
 
+function makePauses() {
+  return { countPlanPausedMembersUnscoped: vi.fn().mockResolvedValue(0) };
+}
+
 function makeCompanyRepo(name: string | null = "Bergmann Steuern") {
   return {
     findCompanyOrThrow: vi.fn().mockResolvedValue({
@@ -93,6 +97,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       userRepo as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     const result = await interactor.invoke({
@@ -138,6 +143,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       makeCheckoutRepo() as never,
       makeUserRepo() as never,
       companyRepo as never,
+      makePauses() as never,
     );
 
     await interactor.invoke({ plan: "pro", cadence: "monthly" } as never);
@@ -153,6 +159,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       makeCheckoutRepo() as never,
       makeUserRepo() as never,
       makeCompanyRepo(name) as never,
+      makePauses() as never,
     );
 
     expect(await interactor.invoke({ plan: "pro", cadence: "monthly" } as never)).toMatchObject({
@@ -169,6 +176,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     await interactor.invoke({ plan: "pro", cadence: "monthly" } as never);
@@ -185,6 +193,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       makeCheckoutRepo() as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     await interactor.invoke({ plan: "pro", cadence: "monthly" } as never);
@@ -208,6 +217,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       makeCheckoutRepo() as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     await interactor.invoke({ plan: "business", cadence: "monthly" } as never);
@@ -225,6 +235,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       makeCheckoutRepo() as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     try {
@@ -246,6 +257,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     await expect(interactor.invoke({ plan: "pro", cadence: "monthly" } as never)).resolves.toMatchObject({
@@ -263,6 +275,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       makeCheckoutRepo() as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     const result = await interactor.invoke({ plan: "max", cadence: "monthly" } as never);
@@ -281,6 +294,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     const result = await interactor.invoke({
@@ -301,6 +315,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
     const before = Date.now();
 
@@ -329,6 +344,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       userRepo as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     const result = await interactor.invoke({ plan: "business", cadence: "monthly" } as never);
@@ -348,6 +364,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     const result = await interactor.invoke({ plan: "pro", cadence: "monthly" } as never);
@@ -367,6 +384,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     await expect(interactor.invoke({ plan: "pro", cadence: "monthly" } as never)).rejects.toThrow(
@@ -387,6 +405,7 @@ describe("CreateCheckoutSessionInteractor", () => {
         repo as never,
         makeUserRepo() as never,
         makeCompanyRepo() as never,
+        makePauses() as never,
       );
 
       const result = await interactor.invoke({ plan: "business", cadence: "monthly" } as never);
@@ -407,6 +426,7 @@ describe("CreateCheckoutSessionInteractor", () => {
         repo as never,
         makeUserRepo() as never,
         makeCompanyRepo() as never,
+        makePauses() as never,
       );
 
       expect(await interactor.invoke({ plan: "business", cadence: "monthly" } as never)).toMatchObject({
@@ -427,6 +447,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     expect(await interactor.invoke({ plan: "pro", cadence: "monthly" } as never)).toMatchObject({
@@ -443,6 +464,7 @@ describe("CreateCheckoutSessionInteractor", () => {
       repo as never,
       makeUserRepo() as never,
       makeCompanyRepo() as never,
+      makePauses() as never,
     );
 
     expect(await interactor.invoke({ plan: "pro", cadence: "monthly" } as never)).toMatchObject({

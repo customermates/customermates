@@ -13,7 +13,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { canManageThreadDrafts } from "@/ee/messaging/draft-thread";
-import { isEmailProvider } from "@/ee/messaging/provider";
+import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { deriveMessageSender, displayableIdentifier } from "@/ee/messaging/thread-display";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -58,7 +58,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
   const isSending = status === "sending";
   const isFailed = status === "failed";
   const canEditRefused = isFailed && compose.canEditRefused(message.id);
-  const pendingFiles = isDraft ? compose.draftAttachments : (compose.pendingAttachments[message.id] ?? []);
+  const pendingFiles = isDraft ? [] : (compose.pendingAttachments[message.id] ?? []);
 
   if (message.isEvent) {
     return (

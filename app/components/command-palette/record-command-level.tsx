@@ -1,6 +1,6 @@
 "use client";
 
-import type { PaletteLevel } from "@/app/components/global-search-modal.store";
+import type { PaletteLevel } from "@/app/components/command-palette/global-search-modal.store";
 import type { RecordEditorStore } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-editor.store";
 import type { RecordMember } from "@/features/records/record-model.schema";
 import type { RecordChoice } from "@/features/records/get-record-choices.interactor";

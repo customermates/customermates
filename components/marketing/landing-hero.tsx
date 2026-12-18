@@ -11,7 +11,7 @@ type Props = {
   sourceBadge?: boolean;
 };
 
-export function LandingHeroView({ eyebrow, hero, meta, sourceBadge }: Props) {
+export function LandingHero({ eyebrow, hero, meta, sourceBadge }: Props) {
   return (
     <div className="contents" data-landing-hero="">
       <MarketingHero
@@ -33,8 +33,4 @@ export function LandingHeroView({ eyebrow, hero, meta, sourceBadge }: Props) {
       />
     </div>
   );
-}
-
-export function LandingHero(props: Props) {
-  return <LandingHeroView {...props} />;
 }

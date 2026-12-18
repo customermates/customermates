@@ -10,7 +10,7 @@ type LocaleCapabilities = {
   textSearchConfig: TextSearchConfig;
   iso6393: string;
   defaultCurrency: string;
-  assetLocale: "en" | "de" | "es" | "pt" | "pl" | "nl";
+  assetLocale: string;
 };
 
 export type TextSearchConfig =
@@ -238,7 +238,9 @@ export const FORMATTING_LOCALES: readonly FormattingLocale[] = REGISTERED_LOCALE
 
 export const ROUTING_LOCALES: readonly RoutingLocale[] = REGISTERED_LOCALES.filter(isRoutingLocale);
 
-export const ASSET_LOCALES: readonly AssetLocale[] = [...new Set(REGISTERED_LOCALES.map(assetLocaleFor))];
+export const ASSET_LOCALES: readonly AssetLocale[] = [
+  ...new Set(REGISTERED_LOCALES.map(assetLocaleFor)),
+] satisfies readonly LocaleCode[];
 
 export function localeDefaultCurrency(value: unknown): string {
   return LOCALE_REGISTRY[isLocaleCode(value) ? value : DEFAULT_LOCALE].defaultCurrency;

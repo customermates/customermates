@@ -1,7 +1,7 @@
 import type { RecordRef } from "./record-model.schema";
+import { recordReferenceKey } from "./record-reference-key";
 
 const CHUNK = 500;
-const key = (ref: RecordRef) => `${ref.typeId}:${ref.recordId}`;
 
 type Waiting<T> = { ref: RecordRef; resolve: (value: T) => void; reject: (error: unknown) => void };
 
@@ -16,7 +16,10 @@ export class CalculationLoader<T> {
 
   enqueue(ref: RecordRef): Promise<T> {
     return new Promise<T>((resolve, reject) => {
-      this.waiting.set(key(ref), [...(this.waiting.get(key(ref)) ?? []), { ref, resolve, reject }]);
+      this.waiting.set(recordReferenceKey(ref), [
+        ...(this.waiting.get(recordReferenceKey(ref)) ?? []),
+        { ref, resolve, reject },
+      ]);
     });
   }
 

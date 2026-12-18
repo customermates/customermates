@@ -6,7 +6,7 @@ import {
 } from "./configuration.schema";
 import { RecordGrantSchema } from "./record-model.schema";
 import { DroppedViewReferencesSchema } from "@/features/trash/trash.schema";
-import { EventViaSchema } from "@/features/event/event-via";
+import { EventViaSchema } from "@/core/types/event-via";
 
 export const RecordRevisionChangeSchema = z
   .object({

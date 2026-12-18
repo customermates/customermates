@@ -6,7 +6,7 @@ import {
   getRecordOperationService,
 } from "@/core/di";
 import { sleep } from "workflow";
-import { RECORD_SYSTEM_ACTOR } from "@/features/records/record-system-actor";
+import { TRASH_SYSTEM_ACTOR } from "@/features/records/record-system-actor";
 import { runAsBackgroundTenant } from "@/core/decorators/background-tenant";
 
 import { reportFailure, toWorkflowFailure } from "./capture-failure";
@@ -47,7 +47,7 @@ async function failRecordOperation(payload: RecordOperationWorkflowPayload): Pro
   if (payload.system) {
     await getFailRecordOperationInteractor().invoke({
       companyId: payload.system.companyId,
-      userId: RECORD_SYSTEM_ACTOR,
+      userId: TRASH_SYSTEM_ACTOR,
       operationId: payload.operationId,
     });
     return;

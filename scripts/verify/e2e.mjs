@@ -4,6 +4,10 @@
  * sources are unchanged), one migrated and seeded template database per mode, and shards that run at the same time,
  * each with its own server port and its own copy of the template database. Results are compared with
  * tests/e2e/known-failures.json, so only new failures fail the run; flaky tests (passed on the retry) are listed.
+ * Targets run on this machine get at most 2 shards each; offloaded targets go to the test VM one build mode at a time.
+ * Exits 1 when a test fails that is not in the baseline, and 2 when the run is incomplete: a target or shard missing,
+ * stopped, without a report or with tests that never ran. An incomplete target records no durations, and an
+ * incomplete run writes no outcomes.json, so no baseline is made from it.
  *
  *   node scripts/verify/e2e.mjs --targets cloud-chromium,self-hosted-chromium [--shards 4] [--parallel 8]
  *   node scripts/verify/e2e.mjs --targets all --offload self-hosted-chromium,cloud-webkit   # those run on ws-test
@@ -11,7 +15,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { cpus, totalmem } from "node:os";
 import { relative, resolve } from "node:path";
@@ -19,9 +23,18 @@ import { relative, resolve } from "node:path";
 import { appDirectory, buildAppCopy, e2eEnvironment, sourceDigest, syncAppCopy, withCopyLock, writeEnvFile } from "./lib/app-copy.mjs";
 import { prepareDatabase } from "./lib/database.mjs";
 import { defaultParallel, memoryBudgetGb, offloadMemoryStop } from "./lib/memory-budget.mjs";
-import { compareWithBaseline, mergeOutcomes, parseTarget, TARGETS, testOutcomes } from "./lib/e2e-results.mjs";
+import { compareWithBaseline, expectedShards, mergeOutcomes, parseTarget, runProblems, shardProblems, testOutcomes } from "./lib/e2e-results.mjs";
+import {
+  emptyShardProblem,
+  offloadGroups,
+  runnerArgumentsProblem,
+  shardIndexProblem,
+  shardsPerTarget as plannedShards,
+  targetList,
+} from "./lib/playwright-plan.mjs";
 import { dropDatabase, ensureCluster, recreateDatabase } from "./lib/postgres.mjs";
 import { assignShards } from "./lib/vitest-results.mjs";
+import { e2eSpecFiles } from "./lib/e2e-specs.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, pool, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readFileSync(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
@@ -46,6 +59,8 @@ const options = parseArguments(process.argv.slice(2, separator >= 0 ? separator 
 });
 if (options.prebuilt && !process.env.CI && existsSync(resolve(REPO_ROOT, ".env")))
   throw new Error("--prebuilt uses the worktree's own .next and writes its .env; it is meant for CI. Locally, leave it out.");
+const argumentProblem = runnerArgumentsProblem({ targets: options.targets, offload: options.offload, shards: options.shards });
+if (argumentProblem) throw new Error(argumentProblem);
 
 const startedAt = Date.now();
 const runId = options.runId || `e2e-${new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14)}`;
@@ -55,9 +70,10 @@ const directory = resolve(REPO_ROOT, ".runs/verify", runId);
 // Database names carry the run, so several runs of this worktree (or of agents sharing its cluster) never collide.
 const runKey = createHash("sha256").update(runId).digest("hex").slice(0, 8);
 mkdirSync(directory, { recursive: true });
-const targets = (options.targets === "all" ? TARGETS : options.targets.split(",")).map((target) => target.trim()).filter(Boolean);
-targets.forEach(parseTarget);
-const offloaded = options.offload ? options.offload.split(",").filter((target) => targets.includes(target)) : [];
+// A reused run id must not leave an earlier run's results for a caller (or the offloading machine) to read.
+for (const file of ["summary.json", "outcomes.json"]) rmSync(resolve(directory, file), { force: true });
+const targets = targetList(options.targets);
+const offloaded = options.offload ? options.offload.split(",").map((target) => target.trim()) : [];
 const local = targets.filter((target) => !offloaded.includes(target));
 
 const cores = cpus().length;
@@ -65,7 +81,17 @@ const memoryGb = memoryBudgetGb({ totalGb: totalmem() / 1024 ** 3 });
 const parallel =
   Number(options.parallel) ||
   defaultParallel({ cores, budgetGb: memoryGb, projects: local.map((target) => parseTarget(target).project) });
-const shardsPerTarget = Number(options.shards) || Math.max(1, Math.floor(parallel / Math.max(1, local.length)));
+const requestedShards = Number(options.shards) || Math.max(1, Math.floor(parallel / Math.max(1, local.length)));
+const shardsPerTarget = plannedShards({ requested: requestedShards, remote: options.remote, ci: Boolean(process.env.CI) });
+const shardIndexError = shardIndexProblem({
+  shardIndex: options.shardIndex,
+  requested: requestedShards,
+  remote: options.remote,
+  ci: Boolean(process.env.CI),
+  local: local.length > 0,
+  offloaded: offloaded.length > 0,
+});
+if (shardIndexError) throw new Error(shardIndexError);
 
 const DURATION_FILES = [resolve(REPO_ROOT, ".runs/verify/e2e-durations.json"), resolve(REPO_ROOT, "tests/e2e/durations.json")];
 
@@ -75,14 +101,12 @@ function durations() {
   return {};
 }
 
-function specFiles() {
-  return readdirSync(resolve(REPO_ROOT, "tests/e2e"))
-    .filter((file) => file.endsWith(".spec.ts"))
-    .sort();
-}
-
 const scheduledDurations = durations();
-const scheduledSpecs = specFiles();
+const scheduledSpecs = e2eSpecFiles();
+for (const target of options.shardIndex ? local : []) {
+  const emptyShard = emptyShardProblem({ target, shardIndex: options.shardIndex, files: shardFiles(target, Number(options.shardIndex)) });
+  if (emptyShard) throw new Error(emptyShard);
+}
 
 /** The files of one shard, or null for Playwright's own --shard when the caller filters specs or no timings exist. */
 function shardFiles(target, shard) {
@@ -107,11 +131,24 @@ async function freePort() {
   });
 }
 
-/** Runs the offloaded targets on the test VM through `workspace offload` and copies their reports back. */
+/**
+ * Runs the offloaded targets on the test VM through `workspace offload`, one build mode per offload so a job never
+ * builds two apps within its memory limit, and copies their reports back.
+ */
 async function runOffloaded() {
-  if (offloaded.length === 0) return [];
-  const remoteRunId = `${runId}-remote`;
-  log(`offloading ${offloaded.join(", ")} to the test VM`);
+  const results = { entries: [], problems: [] };
+  for (const [index, group] of offloadGroups(offloaded).entries()) {
+    const { entries, problems } = await runOffloadedGroup(group, index);
+    results.entries.push(...entries);
+    results.problems.push(...problems);
+  }
+  return results;
+}
+
+async function runOffloadedGroup(group, index) {
+  const remoteRunId = `${runId}-r${index}`;
+  const groupDirectory = resolve(directory, `remote-${index}`);
+  log(`offloading ${group.join(", ")} to the test VM`);
   const args = [
     "offload",
     "customermates",
@@ -123,22 +160,36 @@ async function runOffloaded() {
       `export CRM_VERIFY_ENV_TEMPLATE_B64=${readFileSync(resolve(REPO_ROOT, ".env.cloud.template")).toString("base64")}`,
       'stamp="$(sha256sum yarn.lock | cut -c1-16)"',
       'if [ ! -f node_modules/.verify-lock ] || [ "$(cat node_modules/.verify-lock)" != "$stamp" ]; then DATABASE_URL=postgresql://localhost/unused yarn install --frozen-lockfile --prefer-offline >/dev/null && echo "$stamp" > node_modules/.verify-lock; fi',
-      `node scripts/verify/e2e.mjs --remote --targets ${offloaded.join(",")} --run-id ${remoteRunId} --retries ${options.retries} --workers ${options.workers}${options.parallel ? ` --parallel ${parallel}` : ""}${options.shards ? ` --shards ${options.shards}` : ""}${options.rebuild ? " --rebuild" : ""} ${playwrightArgs.length ? `-- ${playwrightArgs.map((arg) => `'${arg.replace(/'/g, "'\\''")}'`).join(" ")}` : ""}`,
+      `node scripts/verify/e2e.mjs --remote --targets ${group.join(",")} --run-id ${remoteRunId} --retries ${options.retries} --workers ${options.workers}${options.parallel ? ` --parallel ${parallel}` : ""}${options.shards ? ` --shards ${options.shards}` : ""}${options.shardIndex ? ` --shard-index ${options.shardIndex}` : ""}${options.rebuild ? " --rebuild" : ""} ${playwrightArgs.length ? `-- ${playwrightArgs.map((arg) => `'${arg.replace(/'/g, "'\\''")}'`).join(" ")}` : ""}`,
     ].join("\n"),
   ];
-  const result = await run("workspace", args, { log: resolve(directory, "offload.log"), echo: true, prefix: "  [ws-test] " });
+  const offloadLog = resolve(directory, `offload-${index}.log`);
+  const result = await run("workspace", args, { log: offloadLog, echo: true, prefix: "  [ws-test] " });
   const remoteDirectory = `offload/customermates--${REPO_ROOT.split("/").pop()}/.runs/verify/${remoteRunId}/`;
   const host = (await capture("python3", ["-c", "import json,os;print(json.load(open(os.path.expanduser('~/.config/workspace-ops/config.json'))).get('offload_host','ws-test'))"]).catch(() => "ws-test")) || "ws-test";
-  await run("rsync", ["-a", `${host}:${remoteDirectory}`, resolve(directory, "remote/")], { log: resolve(directory, "offload.log") });
-  const summaryFile = resolve(directory, "remote/summary.json");
+  rmSync(groupDirectory, { recursive: true, force: true });
+  const copy = await run("rsync", ["-a", `${host}:${remoteDirectory}`, `${groupDirectory}/`], { log: offloadLog });
+  const summaryFile = resolve(groupDirectory, "summary.json");
   if (!existsSync(summaryFile)) {
-    const output = existsSync(resolve(directory, "offload.log")) ? readFileSync(resolve(directory, "offload.log"), "utf8") : "";
-    const error = offloadMemoryStop(output)
+    const output = existsSync(offloadLog) ? readFileSync(offloadLog, "utf8") : "";
+    const problem = offloadMemoryStop(output)
       ? "stopped at the test VM's memory limit for one job; rerun with a smaller --parallel"
       : `offload exited ${result.code} without a report`;
-    return offloaded.map((target) => ({ target, error }));
+    return { entries: group.map((target) => ({ target, outcomes: [], remote: true })), problems: group.map((target) => ({ target, problem })) };
   }
-  return JSON.parse(readFileSync(summaryFile, "utf8")).targets.map((entry) => ({ ...entry, remote: true }));
+  const summary = JSON.parse(readFileSync(summaryFile, "utf8"));
+  const shards = options.shards ? plannedShards({ requested: Number(options.shards), remote: true, ci: Boolean(process.env.CI) }) : summary.shardsPerTarget;
+  const problems = runProblems({
+    runId: summary.runId,
+    expectedRunId: remoteRunId,
+    expected: expectedShards({ targets: group, shards, shardIndex: options.shardIndex }),
+    entries: summary.targets ?? [],
+  });
+  if (copy.code !== 0) problems.push({ problem: `copying the reports back exited ${copy.code}` });
+  if (problems.length === 0 && result.code !== 0 && result.code !== 1) problems.push({ problem: `offload exited ${result.code}` });
+  const reported = summary.runId === remoteRunId ? (summary.targets ?? []) : [];
+  const entries = group.map((target) => ({ target, outcomes: [], ...reported.find((entry) => entry.target === target), remote: true }));
+  return { entries, problems };
 }
 
 async function runLocal() {
@@ -199,7 +250,7 @@ async function runLocal() {
   async function runShard({ target, shard }) {
     const { mode, project } = parseTarget(target);
     const setup = byMode[mode];
-    if (!setup.ok) return { target, shard, code: 1, outcomes: [], error: "build or database preparation failed" };
+    if (!setup.ok) return { target, shard, code: 1, outcomes: [], problems: ["build or database preparation failed"] };
     const database = `crm_e2e_${target.replace(/-/g, "_")}_${shard}_${runKey}`;
     const url = await recreateDatabase(cluster, database, setup.template);
     const port = await freePort();
@@ -217,30 +268,30 @@ async function runLocal() {
     });
     const shardLog = resolve(directory, `${target}-${shard}.log`);
     const files = shardFiles(target, shard);
-    if (files?.length === 0) return { target, shard, code: 0, outcomes: [], seconds: 0 };
+    if (files?.length === 0) return { target, shard, code: 0, outcomes: [], seconds: 0, problems: [] };
+    const reportFile = resolve(setup.copy.directory, ".runs/e2e", shardRunId, "results.json");
+    rmSync(reportFile, { force: true });
     const started = Date.now();
     const result = await run(
       "node",
       ["node_modules/.bin/playwright", "test", `--project=${project}`, ...(files ? files : ["--shard", `${shard}/${shardsPerTarget}`, ...playwrightArgs])],
       { cwd: setup.copy.directory, env, log: shardLog },
     );
-    const reportFile = resolve(setup.copy.directory, ".runs/e2e", shardRunId, "results.json");
-    let outcomes = [];
+    let report = null;
     if (existsSync(reportFile)) {
       cpSync(reportFile, resolve(directory, `${target}-${shard}.json`));
-      outcomes = testOutcomes(JSON.parse(readFileSync(reportFile, "utf8")));
+      try {
+        report = JSON.parse(readFileSync(reportFile, "utf8"));
+      } catch {
+        // A report cut short counts as none.
+      }
     }
+    const outcomes = report ? testOutcomes(report) : [];
     await dropDatabase(cluster, database).catch(() => undefined);
     rmSync(resolve(setup.copy.directory, ".runs/e2e", database), { recursive: true, force: true });
     log(`${target} shard ${shard}/${shardsPerTarget}: exit ${result.code}, ${outcomes.length} tests in ${formatDuration(seconds(started))}`);
-    // A report with no test in it and a failed exit means Playwright never got to the tests, for example because the
-    // server did not start; without this the target would read as passed.
-    const error = !existsSync(reportFile)
-      ? `no report (exit ${result.code}); see ${relative(REPO_ROOT, shardLog)}`
-      : result.code !== 0 && outcomes.length === 0
-        ? `exit ${result.code} without running a test; see ${relative(REPO_ROOT, shardLog)}`
-        : undefined;
-    return { target, shard, code: result.code, outcomes, seconds: seconds(started), error };
+    const problems = shardProblems({ code: result.code, report }).map((problem) => `${problem}; see ${relative(REPO_ROOT, shardLog)}`);
+    return { target, shard, code: result.code, outcomes, seconds: seconds(started), problems };
   }
 
   await Promise.all(prepared.map((entry) => dropDatabase(cluster, entry.template).catch(() => undefined)));
@@ -253,15 +304,21 @@ async function runLocal() {
       buildSeconds: byMode[parseTarget(target).mode].buildSeconds,
       buildReused: byMode[parseTarget(target).mode].buildReused,
       shards: shardResults.length,
-      error: shardResults.map((result) => result.error).filter(Boolean).join("; ") || undefined,
+      shardResults: shardResults.map(({ shard, code, problems }) => ({ shard, code, problems })),
     };
   });
 }
 
 const [localResults, remoteResults] = await Promise.all([runLocal(), runOffloaded()]);
+const problems = [
+  ...runProblems({ expected: expectedShards({ targets: local, shards: shardsPerTarget, shardIndex: options.shardIndex }), entries: localResults }),
+  ...remoteResults.problems,
+];
+const incomplete = (target) => problems.some((issue) => !issue.target || issue.target === target);
 {
   const known = durations();
-  for (const entry of [...localResults, ...remoteResults]) {
+  for (const entry of [...localResults, ...remoteResults.entries]) {
+    if (incomplete(entry.target)) continue;
     const perFile = {};
     for (const outcome of entry.outcomes ?? []) perFile[outcome.file] = (perFile[outcome.file] ?? 0) + outcome.duration;
     if (Object.keys(perFile).length > 0 && playwrightArgs.length === 0) known[entry.target] = { ...(known[entry.target] ?? {}), ...perFile };
@@ -269,16 +326,22 @@ const [localResults, remoteResults] = await Promise.all([runLocal(), runOffloade
   writeFileSync(DURATION_FILES[0], JSON.stringify({ targets: known }, null, 2));
 }
 const baseline = existsSync(resolve(REPO_ROOT, options.baseline)) ? JSON.parse(readFileSync(resolve(REPO_ROOT, options.baseline), "utf8")) : { targets: {} };
-const all = [...localResults, ...remoteResults].map((entry) => ({ ...entry, comparison: compareWithBaseline(entry.outcomes ?? [], baseline.targets?.[entry.target]) }));
+const all = [...localResults, ...remoteResults.entries].map((entry) => ({ ...entry, comparison: compareWithBaseline(entry.outcomes ?? [], baseline.targets?.[entry.target]) }));
 
 writeFileSync(
   resolve(directory, "summary.json"),
-  JSON.stringify({ runId, seconds: seconds(startedAt), targets: all.map(({ comparison, ...entry }) => entry) }, null, 1),
+  JSON.stringify(
+    { runId, seconds: seconds(startedAt), shardsPerTarget, shardIndex: options.shardIndex, problems, targets: all.map(({ comparison, ...entry }) => entry) },
+    null,
+    1,
+  ),
 );
-writeFileSync(resolve(directory, "outcomes.json"), JSON.stringify(Object.fromEntries(all.map((entry) => [entry.target, entry.outcomes ?? []])), null, 1));
+// The baseline is written from outcomes.json, so an incomplete run leaves none behind.
+if (problems.length === 0)
+  writeFileSync(resolve(directory, "outcomes.json"), JSON.stringify(Object.fromEntries(all.map((entry) => [entry.target, entry.outcomes ?? []])), null, 1));
 
 if (!options.remote) {
-  const rows = all.map(({ target, comparison, seconds: targetSeconds, shards, remote, error, buildSeconds, buildReused }) => ({
+  const rows = all.map(({ target, comparison, seconds: targetSeconds, shards, remote, buildSeconds, buildReused }) => ({
     target: `${target}${remote ? " (ws-test)" : ""}`,
     passed: comparison.passed,
     flaky: comparison.flaky,
@@ -289,7 +352,7 @@ if (!options.remote) {
     shards: shards ?? "-",
     build: buildReused ? "reused" : formatDuration(buildSeconds),
     tests: formatDuration(targetSeconds),
-    result: error && comparison.passed + comparison.failed === 0 ? "ERROR" : comparison.newFailures.length ? "FAIL" : "pass",
+    result: incomplete(target) ? "INCOMPLETE" : comparison.newFailures.length ? "FAIL" : "pass",
   }));
   console.log(`\nPlaywright (${runId}), compared with ${options.baseline}`);
   console.log(table(rows, Object.keys(rows[0] ?? { target: "" })));
@@ -297,11 +360,11 @@ if (!options.remote) {
     for (const failure of entry.comparison.newFailures) console.log(`  NEW FAILURE [${entry.target}] ${failure.id}:${failure.line}\n      ${failure.error ?? ""}`);
     for (const flaky of entry.comparison.flakyTests) console.log(`  FLAKY [${entry.target}] ${flaky.id}${flaky.known ? " (known)" : ""}`);
     for (const fixed of entry.comparison.fixed) console.log(`  NOW PASSING (remove from the baseline) [${entry.target}] ${fixed.id}`);
-    if (entry.error) console.log(`  ERROR [${entry.target}] ${entry.error}`);
   }
+  for (const issue of problems) console.log(`  INCOMPLETE [${issue.target ?? "run"}] ${issue.problem}`);
+  if (problems.length) console.log("  The run is incomplete: no durations were recorded for those targets and no outcomes.json was written.");
   console.log(`Total ${formatDuration(seconds(startedAt))}. Reports: ${relative(REPO_ROOT, directory)}/ (HTML reports and traces under ${relative(REPO_ROOT, appDirectory("<mode>"))}/.runs/e2e/)`);
 }
 
-const failed = all.some((entry) => entry.comparison.newFailures.length > 0 || (entry.error && entry.comparison.passed + entry.comparison.failed === 0));
-process.exit(failed ? 1 : 0);
+process.exit(problems.length > 0 ? 2 : all.some((entry) => entry.comparison.newFailures.length > 0) ? 1 : 0);
 

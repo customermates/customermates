@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
-import { AppCardHeader } from "@/components/card/app-card-header";
+import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
 
@@ -56,29 +55,10 @@ export function TurnOffNotificationEmailsView({ state }: Props) {
   return (
     <CenteredCardPage>
       <AppCard className="max-w-md" data-turn-off-state={state.status}>
-        <AppCardHeader className="text-center flex-col gap-2">
-          <Image
-            alt=""
-            className="inline-block rounded-lg object-contain select-none dark:hidden"
-            height={48}
-            src="/images/light/customermates-square.svg"
-            width={48}
-          />
-
-          <Image
-            alt=""
-            className="hidden rounded-lg object-contain select-none dark:inline-block"
-            height={48}
-            src="/images/dark/customermates-square.svg"
-            width={48}
-          />
-
-          <h1 className="text-x-2xl mt-4">{copy.title}</h1>
-
-          {state.status === "pending" || state.status === "off" ? (
-            <span className="text-x-sm text-subdued">{state.kindLabel}</span>
-          ) : null}
-        </AppCardHeader>
+        <CardHeroHeader
+          subtitle={state.status === "pending" || state.status === "off" ? state.kindLabel : undefined}
+          title={copy.title}
+        />
 
         <AppCardBody>
           <p className="text-x-sm text-center">{copy.body}</p>

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
-import { Footer } from "@/app/components/footer";
+import { Footer } from "@/app/components/footer/footer";
 import { legalBodySource } from "@/core/fumadocs/body-sources/legal";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { Toc } from "@/components/shared/toc";
@@ -16,7 +16,7 @@ export async function LegalMdxPage({ slug }: { slug: string }) {
   const components = getMDXComponents();
 
   return (
-    <div className="flex flex-col items-center justify-center" data-marketing-flow="continuous">
+    <div className="flex flex-col items-center justify-center">
       <section className="relative isolate w-full pt-14 pb-20 sm:pt-20 md:pb-28">
         <div aria-hidden className="mk-hero-light" data-tone="plain" />
 

@@ -1,6 +1,6 @@
 import { oAuthProtectedResourceMetadata } from "better-auth/plugins";
 
-import { auth } from "@/core/auth/better-auth";
+import { auth } from "@/features/auth/better-auth";
 import { env } from "@/env";
 import { isMcpWorkspaceId, mcpWorkspaceUrl } from "@/features/auth/mcp-resource";
 import { publicOAuthMetadata } from "@/features/auth/oauth-discovery-request";

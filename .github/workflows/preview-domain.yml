@@ -32,6 +32,7 @@ jobs:
         github.event_name == 'workflow_dispatch'
       )
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     concurrency:
       group: >-
         preview-domain-${{
@@ -44,7 +45,7 @@ jobs:
       name: preview-domain-control
       deployment: false
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
           ref: ${{ github.event.repository.default_branch }}

@@ -47,6 +47,7 @@ function make(overrides: {
     repo as never,
     subscriptionService as never,
     deleteAccountsForPlan as never,
+    { syncUnscoped: vi.fn().mockResolvedValue(undefined) },
   );
 
   return { interactor, repo, subscriptionService, deleteAccountsForPlan };

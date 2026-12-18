@@ -1,12 +1,10 @@
 import { failureUnwindCause, unwindFailure } from "@/core/validation/failure-unwind";
 import type { RecordRevisionChange } from "./record-revision.schema";
-import { createHash } from "node:crypto";
-import { compareRecordKey } from "./record-json";
 
 import type { ConfigurationChange, ConfigurationPreview } from "./configuration.schema";
-import type { RecordField, RecordModel } from "./record-model.schema";
+import type { RecordModel } from "./record-model.schema";
 import type { ConfigurationConsumerCleanup, RecordDefinitionDeletion, RecordRepo } from "./record.repo";
-import type { RecordAccessPolicy } from "./record-access";
+import type { RecordAccess } from "./record-access";
 import type { DroppedViewReferences } from "@/features/trash/trash.schema";
 
 import {
@@ -25,12 +23,11 @@ import {
 } from "./configuration-operations";
 import { collectConsumerImpact, configurationTypeChanges, recordPages } from "./configuration-consumer-impact";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { normalizeRecordScalar } from "./record-write.service";
+import { normalizeRecordScalar } from "./record-value-normalization";
+import { calculationDependencyHash } from "./calculation-dependency-hash";
 import { RecordModelSchema } from "./record-model.schema";
 import {
   becameMultiplePictureUrl,
-  expressionFieldDependencies,
-  expressionRelationshipDependencies,
   recordNameIssues,
   recordPictureIssues,
   validateRecordModel,
@@ -41,59 +38,10 @@ import {
   configurationInputValue,
   configurationValueExample,
 } from "./record-configuration-values";
-import { canonicalRecordJson } from "./record-json";
 import { duplicateNameIssues } from "./record-names";
 import { nestedSublistIssues } from "./record-sublist-nesting";
 
-export const CONFIGURATION_SYNCHRONOUS_RECORD_LIMIT = 50;
-
-export function calculationDependencyHash(field: RecordField, model: RecordModel): string {
-  const visited = new Set<string>();
-  const fingerprint = (definition: RecordField): unknown => {
-    if (visited.has(definition.id)) return definition.id;
-    visited.add(definition.id);
-    return {
-      id: definition.id,
-      typeId: definition.typeId,
-      valueType: definition.valueType,
-      multiple: definition.multiple ?? false,
-      behavior: definition.behavior,
-      options: definition.options
-        .map((option) => ({
-          id: option.id,
-          attributes: [...option.attributes].sort((a, b) => compareRecordKey(a.key, b.key)),
-        }))
-        .sort((a, b) => compareRecordKey(a.id, b.id)),
-      fields:
-        definition.behavior.kind === "input"
-          ? []
-          : [...expressionFieldDependencies(definition.behavior.expression)]
-              .sort()
-              .map((id) => model.fields.find((candidate) => candidate.id === id))
-              .filter((value): value is RecordField => Boolean(value))
-              .map(fingerprint),
-      relationships:
-        definition.behavior.kind === "input"
-          ? []
-          : [...expressionRelationshipDependencies(definition.behavior.expression)].sort().map((id) => {
-              const relation = model.relationships.find((candidate) => candidate.id === id);
-              return relation
-                ? {
-                    id,
-                    sourceTypeId: relation.sourceTypeId,
-                    targetTypeId: relation.targetTypeId,
-                    sourceCardinality: relation.sourceCardinality,
-                    targetCardinality: relation.targetCardinality,
-                    archived: relation.archived,
-                  }
-                : { id };
-            }),
-    };
-  };
-  return createHash("sha256")
-    .update(canonicalRecordJson(fingerprint(field)))
-    .digest("hex");
-}
+const CONFIGURATION_SYNCHRONOUS_RECORD_LIMIT = 50;
 
 export type PreparedConfiguration = {
   change: RecordRevisionChange;
@@ -105,10 +53,7 @@ export type PreparedConfiguration = {
   affectedTypeIds: string[];
 };
 
-export function canConfigureRecords(
-  input: ConfigurationChange,
-  policy: Awaited<ReturnType<RecordAccessPolicy["load"]>>,
-): boolean {
+export function canConfigureRecords(input: ConfigurationChange, policy: RecordAccess): boolean {
   return Boolean(
     policy.actor &&
       (policy.canManageSchema ||
@@ -125,7 +70,7 @@ export class RecordConfigurationService extends UserAccessor {
   async prepare(
     input: ConfigurationChange,
     current: RecordModel,
-    policy: Awaited<ReturnType<RecordAccessPolicy["load"]>>,
+    policy: RecordAccess,
     stagedModel?: RecordModel,
   ): Promise<PreparedConfiguration> {
     if (!canConfigureRecords(input, policy)) throw unwindFailure(CustomErrorCode.permissionDenied, "authorization");

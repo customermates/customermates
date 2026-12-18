@@ -1,6 +1,6 @@
 import type { FormEvent } from "react";
 import type { RootStore } from "@/core/stores/root.store";
-import type { ManageAction } from "@/features/role/resource-access";
+import type { ManageAction } from "@/core/base/resource-access";
 
 import { action, makeObservable } from "mobx";
 import { Action, Resource } from "@/generated/prisma";
@@ -9,7 +9,7 @@ import { BaseFormStore } from "@/core/base/base-form.store";
 
 import { renameWorkspaceAction, saveWorkspaceBrandAction, updateWorkspaceSlugAction } from "../../actions";
 
-export const WORKSPACE_GENERAL_SETTINGS_PATH = "/settings/general";
+const WORKSPACE_GENERAL_SETTINGS_PATH = "/settings/general";
 
 type WorkspaceGeneralForm = { name: string; slug: string; accentColor: string };
 

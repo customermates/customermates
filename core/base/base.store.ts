@@ -34,9 +34,4 @@ export abstract class BaseStore {
     if (hasWorkspaceChanged()) return;
     toast.error(this.t(key, options?.values), this.toastData(options));
   };
-
-  protected mountToast = (fire: () => void): (() => void) => {
-    const id = setTimeout(fire);
-    return () => clearTimeout(id);
-  };
 }

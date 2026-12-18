@@ -96,7 +96,7 @@ describe("ActiveWorkspaceService", () => {
   it("leaves an API key or MCP token without a workspace unauthenticated", async () => {
     binding = { kind: "integration", companyId: null };
 
-    await expect(service().requireMembership(session)).resolves.toBeNull();
+    await expect(service().resolveMembership(session)).resolves.toBeNull();
   });
 
   it("writes the last used workspace only when it changes", async () => {

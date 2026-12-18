@@ -10,7 +10,7 @@ import {
   FOOTER_PREFERRED_SLUGS,
   type FooterCollection,
   selectFooterSlugs,
-} from "@/app/components/footer-selection";
+} from "@/app/components/footer/footer-selection";
 import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
 import { HUB_PAGE_PARAM, HUB_PAGE_SEGMENT, hubPageCount, resolveHubPageSegment } from "@/core/seo/hub-pagination";
 import { LANDING_HUBS } from "@/core/seo/landing-hubs";

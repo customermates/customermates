@@ -2,6 +2,8 @@ import type { SolutionStageTab } from "./solution-stage-tab";
 
 import { getImageProps } from "next/image";
 
+import { THEME_VARIANTS } from "@/components/marketing/theme-variants";
+
 type Props = {
   alt: string;
   eager?: boolean;
@@ -11,15 +13,10 @@ type Props = {
   sizes: string;
 };
 
-const THEMES = [
-  { className: "dark:hidden", theme: "light" },
-  { className: "not-dark:hidden", theme: "dark" },
-] as const;
-
 export const PHONE_STAGE_MEDIA = "(min-width: 40rem)";
 
 export function SolutionStageImage({ alt, eager, name, phonePoster, poster, sizes }: Props) {
-  return THEMES.map(({ className, theme }) => {
+  return THEME_VARIANTS.map(({ className, theme }) => {
     const image = poster[theme];
     const { props } = getImageProps({ alt, height: image.height, sizes, src: image.src, width: image.width });
     const phone = phonePoster?.[theme];

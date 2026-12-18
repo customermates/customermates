@@ -1,6 +1,6 @@
 import type { AuthService } from "./auth.service";
-import type { FindUserRepo } from "../user/user.service";
-import type { Redirect } from "./auth-outcome";
+import type { FindUserRepo } from "../user/find-user.repo";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { TenantUser } from "@/features/user/user.schema";
 import type { GetLegalStatusInteractor, LegalUpdateStatus } from "@/features/legal/get-legal-status.interactor";
 import type { AccountState } from "./account-state";
@@ -11,7 +11,7 @@ import { Action, Status } from "@/generated/prisma";
 
 import type { Resource, Subscription } from "@/generated/prisma";
 
-import { redirectTo } from "./auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { accountStateRedirect } from "./account-state";
 import { mustVerifyEmail } from "./email-verification-grace";
 import { isSubscriptionLocked } from "@/ee/subscription/entitlements";

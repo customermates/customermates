@@ -5,7 +5,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { geonamesLine, zipFixture } from "../../features/addresses/postal-codes/__tests__/zip-fixture";
 import { addFromConfigure, openConfigure, saveDrawer } from "./configure";
 import { companyPath } from "./app-paths";
-import { test, expect, collectPageErrors } from "./fixtures";
+import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { openRecordDetails } from "./record-rows";
 
 const lookupUrl = process.env.ADDRESS_LOOKUP_URL ? new URL(process.env.ADDRESS_LOOKUP_URL) : null;
@@ -402,10 +402,7 @@ test("enters addresses by hand when no address service is configured", async ({ 
 });
 
 test("sets one address on several selected records", async ({ page, database, companyId }) => {
-  test.skip(
-    Boolean(test.info().project.use.isMobile),
-    "Bulk selection uses the desktop table's row checkboxes; phone rows have no selection",
-  );
+  desktopOnly("Bulk selection uses the desktop table's row checkboxes; phone rows have no selection");
   test.setTimeout(300000);
   const errors = collectPageErrors(page);
   await addAddressField(page, companyId);

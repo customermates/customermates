@@ -8,7 +8,13 @@ import { encodeRecordValue } from "@/features/records/record-storage";
 import { Prisma, type PrismaClient } from "@/generated/prisma";
 
 import type { SeedContext } from "../context";
-import { fixtureId, reconcileDomainUserId, upsertFixturesById, workspaceFixtureId } from "../helpers";
+import {
+  SEED_TRANSACTION_OPTIONS,
+  fixtureId,
+  reconcileDomainUserId,
+  upsertFixturesById,
+  workspaceFixtureId,
+} from "../helpers";
 import { seedWorkspaceMessaging } from "../messaging/seed";
 import { seedSolutionRoutines } from "../routines";
 import { seedWebhooks } from "../webhooks";
@@ -53,8 +59,6 @@ export type SolutionSeedCounts = {
   unchanged: number;
   durationMs: number;
 };
-
-const LONG_TRANSACTION = { maxWait: 60000, timeout: 600000 } as const;
 
 export const SOLUTION_SUBSCRIPTION = { plan: "pro", quantity: null, status: "active" } as const;
 
@@ -445,7 +449,7 @@ async function writeRecords(
       unchanged: data.records.length - created.length - updated.length,
       changed: true,
     };
-  }, LONG_TRANSACTION);
+  }, SEED_TRANSACTION_OPTIONS);
 }
 
 /**
@@ -486,7 +490,7 @@ export async function seedSolutionWiki(
       const written = await tx.wikiPage.updateMany({ where: { id: page.id, companyId }, data });
       if (written.count === 0) await tx.wikiPage.create({ data });
     }
-  }, LONG_TRANSACTION);
+  }, SEED_TRANSACTION_OPTIONS);
 }
 
 async function writePresentation(
@@ -578,7 +582,7 @@ async function seedSolutionApiKeys(prisma: PrismaClient, workspace: SolutionWork
 /**
  * Seeds one demo workspace from its solution content: the shell (company, admin, membership, subscription), the
  * brand, the record model, records with links, owners, identities, calculations and history, then views, the dashboard, the
- * default sidebar, the wiki and the conversations. Every step is idempotent, so a repeated run changes nothing.
+ * default sidebar, the wiki and the conversations. Every step is convergent: a repeated run reaches the same rows, shifted only by the story's week.
  */
 export async function seedSolutionWorkspace(
   context: SeedContext,
@@ -595,7 +599,7 @@ export async function seedSolutionWorkspace(
   const model = await prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${companyId}, 0))`;
     return initializeRecordModel(tx, companyId, proposed);
-  }, LONG_TRANSACTION);
+  }, SEED_TRANSACTION_OPTIONS);
   if (!isDeepStrictEqual(RecordModelSchema.parse(model), proposed))
     throw new Error(`${workspace.slug}: the stored record model differs from the solution`);
 

@@ -1,17 +1,5 @@
 import { z } from "zod";
 
-export type AiConnectionSelection = {
-  route:
-    | { screen: "providers" | "claude" | "openai" | "other" }
-    | { screen: "app"; provider: "grok" | "langdock" }
-    | { screen: "setup"; provider: "cursor" | "gemini" };
-  selectedProvider: "claude" | "openai" | "cursor" | "gemini" | "grok" | "langdock" | null;
-  claudeMethod: "account" | "local" | null;
-  claudeClient: "claudeCode" | "claudeDesktop" | null;
-  openAiMethod: "chatgpt" | "codex" | null;
-  apiKeyIds: Partial<Record<"claudeCode" | "claudeDesktop" | "codex" | "cursor" | "gemini", string>>;
-};
-
 const progressShape = {
   step: z.enum(["invite", "channel"]),
   inviteTab: z.enum(["link", "email"]),

@@ -1,4 +1,5 @@
 import type { Filter, GetQueryParams, SortDescriptor } from "@/core/base/base-get.schema";
+import type { DataViewPageSize } from "../data-view/data-view-state.schema";
 import { FilterSchema } from "@/core/base/base-get.schema";
 
 import { FilterOperatorKey, ViewMode } from "../base/base-query-builder";
@@ -139,7 +140,7 @@ export function decodeGetParams(
     page: page === null ? undefined : Math.max(1, Number(page) || 1),
     pageSize:
       parsedPageSize !== undefined && VALID_PAGE_SIZES.includes(parsedPageSize)
-        ? (parsedPageSize as 5 | 10 | 25 | 100)
+        ? (parsedPageSize as DataViewPageSize)
         : undefined,
     viewId: source.get("view") || undefined,
     viewMode: Object.values(ViewMode).find((mode) => mode === decodedViewMode),

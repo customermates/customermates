@@ -26,7 +26,7 @@ export function bucketStartOf(date: string, interval: RecordMeasureDateInterval)
   return start.toISOString().slice(0, 10);
 }
 
-export type TimeSeriesWindow = { first: string; last: string };
+type TimeSeriesWindow = { first: string; last: string };
 
 export function measureTimeWindow(measure: RecordMeasure, now = new Date()): TimeSeriesWindow | null {
   const groupBy = measure.groupBy;

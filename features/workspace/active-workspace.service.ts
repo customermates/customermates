@@ -16,10 +16,6 @@ export class ActiveWorkspaceService {
     return (await this.resolve(session, headersList)).membership;
   }
 
-  async requireMembership(session: AuthenticatedSession): Promise<TenantUser | null> {
-    return (await this.resolve(session)).membership;
-  }
-
   async requestedWorkspaceSlug(session: AuthenticatedSession, headersList?: Headers): Promise<string | null> {
     const binding = await this.authService.getCredentialWorkspace(session, headersList);
     return binding.kind === "session" ? binding.workspaceSlug : null;

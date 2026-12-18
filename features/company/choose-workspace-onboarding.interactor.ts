@@ -1,10 +1,10 @@
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Redirect } from "@/features/auth/auth-outcome";
+import type { Redirect } from "@/core/auth/auth-outcome";
 import type { InviteTokenCookieRepo } from "./invite-token-cookie.repo";
 import type { OnboardingIntentService } from "./onboarding-intent.service";
 
 import { accountStateRedirect } from "@/features/auth/account-state";
-import { redirectTo } from "@/features/auth/auth-outcome";
+import { redirectTo } from "@/core/auth/auth-outcome";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { pathWithOnboardingIntent } from "./onboarding-intent-url";
 

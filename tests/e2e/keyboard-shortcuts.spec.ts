@@ -4,7 +4,7 @@ import type { Page } from "@playwright/test";
 import { SHORTCUT_SEQUENCE_TIMEOUT_MS } from "@/components/keyboard/shortcut-registry";
 
 import { appPath, appUrlPattern } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
+import { collectPageErrors, desktopOnly, expect, phoneOnly, test } from "./fixtures";
 
 async function openApp(page: Page, path: string) {
   await page.goto(path);
@@ -43,8 +43,8 @@ test("global shortcuts, G navigation, the shortcuts dialog and the single-key pr
   page,
   database,
   workspace,
-}, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "Desktop keyboard journey");
+}) => {
+  desktopOnly("Desktop keyboard journey");
   const errors = collectPageErrors(page);
   await page.clock.install();
   await openApp(page, appPath(workspace.slug, "/dashboard"));
@@ -204,8 +204,8 @@ test("global shortcuts, G navigation, the shortcuts dialog and the single-key pr
   expect(errors).toEqual([]);
 });
 
-test("Cmd/Ctrl+\\ toggles the sidebar and the sidebar trigger tooltip names it", async ({ page, slug }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "Desktop keyboard journey");
+test("Cmd/Ctrl+\\ toggles the sidebar and the sidebar trigger tooltip names it", async ({ page, slug }) => {
+  desktopOnly("Desktop keyboard journey");
   await openApp(page, appPath(slug, "/dashboard"));
   const mod = await modifierKey(page);
   const sidebar = page.locator('[data-slot="sidebar"][data-state]').first();
@@ -218,8 +218,8 @@ test("Cmd/Ctrl+\\ toggles the sidebar and the sidebar trigger tooltip names it",
   await expect(sidebar).toHaveAttribute("data-state", "expanded");
 });
 
-test("touch layouts show no key hints and keys do not break the page", async ({ page, slug }, testInfo) => {
-  test.skip(testInfo.project.name !== "mobile", "Touch journey");
+test("touch layouts show no key hints and keys do not break the page", async ({ page, slug }) => {
+  phoneOnly("Touch journey");
   const errors = collectPageErrors(page);
   await openApp(page, appPath(slug, "/dashboard"));
   await page.locator("#sidebar-trigger").click();

@@ -1,6 +1,6 @@
 import type { GetWidgetsRepo } from "./get-widgets.repo";
 import type { DataViewStateRepo } from "@/core/data-view/data-view-state.repo";
-import type { Data } from "@/core/validation/validation.utils";
+import type { Data, Validated } from "@/core/validation/validation.utils";
 
 import { z } from "zod";
 import { WidgetKind } from "@/generated/prisma";
@@ -43,7 +43,7 @@ export class GetWidgetSummariesInteractor extends AuthenticatedInteractor<
 
   @Validate(GetWidgetsSchema)
   @ValidateOutput(WidgetSummariesSchema)
-  async invoke(input?: Data<typeof GetWidgetsSchema>) {
+  async invoke(input?: Data<typeof GetWidgetsSchema>): Validated<Data<typeof WidgetSummariesSchema>> {
     const surface = await this.views.loadSurfaceState(SURFACE.dashboard);
     const activeViewKey = selectActiveViewKey(
       input?.viewId,

@@ -1,15 +1,14 @@
 import { randomUUID } from "node:crypto";
 
 import { companyPath } from "./app-paths";
-import { collectPageErrors, expect, test } from "./fixtures";
-import { e2eAppMode } from "./workspace-switching";
+import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 
 test("Settings explains a Google account with an operational calendar and unavailable Gmail", async ({
   page,
   database,
   workspace,
 }, testInfo) => {
-  test.skip(e2eAppMode() !== "cloud", "Connected channels are a cloud feature");
+  cloudOnly("Connected channels are a cloud feature");
   const errors = collectPageErrors(page);
   await database.query('UPDATE "Subscription" SET plan=\'pro\' WHERE "companyId"=$1', [workspace.companyId]);
   await database.query(

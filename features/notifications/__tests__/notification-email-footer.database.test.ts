@@ -85,8 +85,13 @@ describeDatabase("the notification email footer data", { timeout: 60_000 }, () =
     expect(first.get("ruleAlert")).toBe(await storedAt("ruleAlert"));
     expect(first.get("dueToday")).toBe(await storedAt("dueToday"));
 
-    await new Promise((resolve) => setTimeout(resolve, 5));
-    await runWithoutTenant(() => repo.saveEmailModeUnscoped(w.companyId, w.member.id, "ruleAlert", "instant"));
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime((first.get("ruleAlert") ?? Date.now()) + 1_000);
+      await runWithoutTenant(() => repo.saveEmailModeUnscoped(w.companyId, w.member.id, "ruleAlert", "instant"));
+    } finally {
+      vi.useRealTimers();
+    }
     const second = await versions();
     expect(second.get("ruleAlert")).toBeGreaterThan(first.get("ruleAlert") ?? 0);
     expect(second.get("dueToday")).toBe(first.get("dueToday"));

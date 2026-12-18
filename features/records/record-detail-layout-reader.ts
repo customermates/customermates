@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { RecordModel } from "./record-model.schema";
-import type { GetP13nRepo } from "@/features/p13n/get-p13n.interactor";
+import type { GetP13nRepo } from "@/features/p13n/get-p13n.repo";
 import type { Validated } from "@/core/validation/validation.utils";
 import type { RecordDetailLayoutResult } from "./record-detail-layout.schema";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
@@ -9,12 +9,12 @@ import { recordColumns } from "./record-columns";
 import { storedRecordDetailLayout } from "./record-detail-layout";
 import { recordDetailKey } from "./record-detail-layout.schema";
 import { resolveRecordPath } from "./record-relationship-path";
-import type { Policy } from "./record-detail-layout.interactor";
+import type { RecordAccess } from "./record-access";
 
 export class RecordDetailLayoutReader {
   constructor(private personalization: GetP13nRepo) {}
 
-  async read(typeId: string, model: RecordModel, policy: Policy): Validated<RecordDetailLayoutResult> {
+  async read(typeId: string, model: RecordModel, policy: RecordAccess): Validated<RecordDetailLayoutResult> {
     const type = model.types.find((type) => type.id === typeId && !type.archived);
     if (!type || !policy.actor || !policy.canReadType(typeId)) return failNotFound(CustomErrorCode.recordTypeNotFound);
     const relationships = model.relationships.filter(

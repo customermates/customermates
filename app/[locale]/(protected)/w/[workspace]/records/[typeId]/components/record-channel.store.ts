@@ -4,10 +4,12 @@ import type { RecordIdentityProvider } from "@/generated/prisma";
 import type { RecordEditorStore } from "./record-editor.store";
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
+import { captureApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { Debouncer, SEARCH_DEBOUNCE_MS } from "@/core/utils/debounce";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { channelClass, isHandleProvider, messagingProviderFor } from "@/ee/messaging/provider";
+import { channelClass, isHandleProvider } from "@/features/records/record-identity-provider";
+import { messagingProviderFor } from "@/ee/messaging/provider";
 import { inferChannelProviders, normalizeChannelValue, parseChannelHandle } from "@/features/records/channel-value";
 import { checkRecordIdentityAction, searchRecordChannelsAction } from "../../actions";
 import { resolveProviderProfileAction } from "../../../inbox/actions";
@@ -200,6 +202,7 @@ export class RecordChannelStore {
         }
       } catch (error) {
         if (notifyIfWorkspaceChanged(error)) return;
+        captureApplicationError(error);
       }
       if (!this.current(generation, query)) return;
     }

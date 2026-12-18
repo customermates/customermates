@@ -130,7 +130,7 @@ export function canEditAssignees(records: RecordsStore, record: RecordRow) {
   return records.canUpdateRecord(record) && !records.type?.embedded;
 }
 
-export function isCalculatedField(store: RecordsStore, field: RecordFieldView) {
+export function isCalculatedField(field: RecordFieldView) {
   return !isRecordFieldWritable(field) && field.valueType !== "channels";
 }
 
@@ -500,7 +500,9 @@ const InlineSelect = observer(function InlineSelect({
           {field.options.map((option) => (
             <DropdownMenuItem
               key={option.id}
+              aria-checked={option.id === current}
               data-selected={option.id === current || undefined}
+              role="menuitemradio"
               onSelect={() => {
                 if (option.id !== current) save({ kind: "select", value: option.id });
               }}

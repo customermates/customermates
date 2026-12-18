@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
 import type { AgentUiTarget } from "./ui-targets";
 
-export const RECORD_LIST_CONTROLS = [
+const RECORD_LIST_CONTROLS = [
   "add",
   "filter",
   "display-options",

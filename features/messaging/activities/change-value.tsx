@@ -207,7 +207,7 @@ export function InlineChange({ previous, current }: { previous: ReactNode; curre
     <div className="flex items-start gap-2">
       <div className="min-w-0 max-w-[45%] text-subdued">{previous}</div>
 
-      <Icon className="text-subdued mt-1 shrink-0" icon={ArrowRight} size="sm" />
+      <Icon className="text-subdued mt-1 shrink-0" data-change-arrow="" icon={ArrowRight} size="sm" />
 
       <div className="min-w-0 flex-1">{current}</div>
     </div>

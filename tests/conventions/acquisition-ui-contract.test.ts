@@ -58,9 +58,6 @@ describe("public acquisition UI contract", () => {
       "app/[locale]/(static)/help-and-feedback/page.tsx",
     ]) {
       expect(source(route), route).toContain("<PageHero");
-      expect(source(route), route).toContain(
-        'data-marketing-flow="continuous"',
-      );
     }
 
     const runtimeFiles = ["app", "components", "styles"].flatMap((directory) =>

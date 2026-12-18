@@ -10,7 +10,7 @@ import {
   RecordOperationResultSchema,
   type RecordMutation,
 } from "../../features/records/record-query.schema";
-import type { RecordActivityQuery } from "../../ee/messaging/activities/record-activities.schema";
+import type { RecordActivityQuery } from "../../features/activities/record-activities.schema";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { test, expect, collectPageErrors } from "./fixtures";
 import { readModel } from "./api";
@@ -110,7 +110,6 @@ test("shows contact messages on organizations and applies provider, channel, con
   companyId,
   workspace,
 }, testInfo) => {
-  test.skip(process.env.APP_MODE === "self-hosted", "Messaging is part of the cloud service only");
   test.setTimeout(300000);
   const errors = collectPageErrors(page);
   const organizationTypeId = presetId(companyId, "organization");

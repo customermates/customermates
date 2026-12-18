@@ -13,7 +13,7 @@ import type { RepoArgs } from "@/core/utils/types";
 import type { GetWebhooksRepo } from "@/features/webhook/get-webhooks.repo";
 import type { UpsertWebhookRepo } from "./upsert-webhook.repo";
 import type { DeleteWebhookRepo } from "./delete-webhook.repo";
-import type { FindWebhooksByIdsRepo } from "./find-webhooks-by-ids.repo";
+import type { FindWebhooksByIdsRepo } from "@/core/validation/validators/find-webhooks-by-ids.repo";
 import type { WebhookDto } from "./webhook.schema";
 import type { GetWebhookByIdRepo } from "./get-webhook-by-id.repo";
 

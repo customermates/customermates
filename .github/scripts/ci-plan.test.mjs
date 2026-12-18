@@ -32,6 +32,11 @@ test("repository guides need no application build; product documentation still d
   assert.equal(pathProfile("content/docs/en/api.mdx"), "marketing");
 });
 
+test("the generated licence inventory is no guide: the static job regenerates it and fails on drift", () => {
+  const plan = createPlan({ eventName: "pull_request", files: ["THIRD_PARTY_LICENSES.md"] });
+  assert.equal(plan.static, true);
+});
+
 test("shared code, dependencies, CI, generated APIs and unknown paths always require full coverage", () => {
   for (const path of [
     "features/record/save.interactor.ts",
@@ -53,6 +58,7 @@ test("shared code, dependencies, CI, generated APIs and unknown paths always req
     ".github/scripts/ci-plan.mjs",
     "public/v1/openapi.json",
     "public/.well-known/mcp/server-card.json",
+    "THIRD_PARTY_LICENSES.md",
     "a-new-directory/file.ts",
   ]) {
     const plan = createPlan({
@@ -118,7 +124,7 @@ test("every public-page test and the entire convention suite are included withou
     "components/marketing/__tests__/hero.test.tsx",
     "app/[locale]/(static)/__tests__/static-layout.test.ts",
     "app/__tests__/sitemap.test.ts",
-    "app/components/__tests__/footer-content.test.ts",
+    "app/components/footer/__tests__/footer-content.test.ts",
   ])
     assert.equal(isMarketingTest(path), true, path);
   for (const path of [

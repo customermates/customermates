@@ -3,6 +3,7 @@ import type { RecordFileAccessService } from "@/features/record-files/record-fil
 import type { AgentNativeFile } from "./agent-native-files";
 import type { ReplayMessage } from "./agent-stream-utils";
 
+import * as ErrorReporter from "@/core/observability/server";
 import { readCappedStream } from "@/core/storage/read-capped-stream";
 
 import { markAgentNativeFileUnavailable } from "./agent-attachments";
@@ -24,7 +25,10 @@ export class AgentNativeFileLoader {
       const files: AgentNativeFile[] = [];
       let attachedText = message.attachedText ?? "";
       for (const file of message.files) {
-        const data = await this.read(file).catch(() => null);
+        const data = await this.read(file).catch((error: unknown) => {
+          ErrorReporter.captureException(error, { tags: { kind: "agent-native-file-read" } });
+          return null;
+        });
         if (data) files.push({ ...file, data });
         else attachedText = markAgentNativeFileUnavailable(attachedText, file.fileId);
       }

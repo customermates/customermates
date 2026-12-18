@@ -57,7 +57,7 @@ export function generateStyleSources(root, development) {
     // Fumadocs generates these modules after Next loads its configuration. Their
     // complete MDX input is scanned explicitly through content/ below.
     if (specifier.startsWith("@/.source/") || specifier.startsWith("fumadocs-mdx:collections/")) return;
-    if (!specifier.startsWith("@/") && !specifier.startsWith("@api/") && !specifier.startsWith(".")) return;
+    if (!specifier.startsWith("@/") && !specifier.startsWith(".")) return;
     if (/\.(?:css|scss|sass|svg|png|jpe?g|webp|avif|gif|woff2?|ttf|mdx)(?:\?.*)?$/.test(specifier)) return;
     const resolved = ts.resolveModuleName(specifier, from, options, ts.sys).resolvedModule?.resolvedFileName;
     if (!resolved) throw new Error(`Public CSS cannot resolve ${specifier} imported by ${path.relative(root, from)}`);

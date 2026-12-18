@@ -1,5 +1,5 @@
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath, appUrlPattern } from "./app-paths";
+import { appPath, appUrlPattern, publicPath, publicUrlPattern } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { openSidebar } from "./sidebar";
@@ -38,9 +38,9 @@ test("a person withdraws a pending request from the waiting screen and the admin
   const inviter = await createBrowserWorkspace(database, "Hoffmann Consulting");
   try {
     const token = await inviteToken(database, { companyId: inviter.companyId, createdById: inviter.userId });
-    await page.goto(`/en/invitation/${token}`);
+    await page.goto(publicPath(`/invitation/${token}`));
     await joinFromInvitation(page);
-    await expect(page).toHaveURL(/\/en\/auth\/pending$/);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/pending$"));
     await expect.poll(() => pendingRequestCount(database, inviter.companyId, email)).toBe(1);
 
     const admin = await signInLogin(browser, database, inviter, testInfo);

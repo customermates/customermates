@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ActivityEntryDto } from "@/ee/messaging/activities/activities.schema";
+import type { ActivityEntryDto } from "@/features/activities/activities.schema";
 import type { AuditChange } from "@/features/event/audit-changes";
 
 import { createElement } from "react";

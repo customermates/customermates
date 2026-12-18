@@ -55,17 +55,6 @@ export function wikiLanguageConflicts(markdown: string, locale: AppLocale): bool
   return detected !== null && detected !== LOCALE_REGISTRY[locale].iso6393;
 }
 
-export function dominantWikiLanguage(samples: Iterable<string>): AppLocale | null {
-  const counts = new Map<string, number>();
-
-  for (const sample of samples) {
-    const language = detectedWikiLanguage(sample);
-    if (!language) continue;
-    counts.set(language, (counts.get(language) ?? 0) + 1);
-  }
-  return dominantWikiLanguageFromCounts(counts);
-}
-
 export function dominantWikiLanguageFromCounts(counts: ReadonlyMap<string, number>): AppLocale | null {
   const ranked = [...counts.entries()].sort((left, right) => right[1] - left[1]);
   if (!ranked[0] || ranked[0][1] <= 0 || ranked[0][1] === ranked[1]?.[1]) return null;

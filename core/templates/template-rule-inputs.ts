@@ -180,7 +180,7 @@ function mapEffect(
       kind: "notify",
       recipients: { ruleOwner: effect.recipients.ruleOwner, assignees: effect.recipients.assignees, userIds: [] },
       notificationKind: "ruleAlert",
-      title: effect.title.slice(0, 200),
+      title: effect.title.slice(0, TASK_TITLE_MAX_CHARS),
     },
   };
 }

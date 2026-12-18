@@ -64,7 +64,7 @@ import {
   serializeTypedResult,
   settleOutcome,
 } from "@/core/utils/action-result";
-import { isRedirect } from "@/features/auth/auth-outcome";
+import { isRedirect } from "@/core/auth/auth-outcome";
 import { activeUsersQuery } from "@/features/user/get/active-users-query";
 
 export async function createCheckoutSessionAction(data: CreateCheckoutSessionData) {
