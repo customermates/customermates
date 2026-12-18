@@ -70,7 +70,9 @@ Strona rezerwacji to publiczny link, który każdy może otworzyć bez konta, ja
 
 Zarządzasz nimi w [Kalendarzu](app:calendar): przycisk **Strony rezerwacji** na górnym pasku otwiera panel z jednym wierszem na stronę. Wiersz pokazuje nazwę, długość spotkania, publiczny link z przyciskiem kopiowania, przełącznik **Przyjmuj rezerwacje** oraz **Edytuj**; **Nowa strona rezerwacji** tworzy kolejną. Kalendarz, który przyjmuje rezerwacje, łączysz w sekcji [Kanały i kalendarze](app:settings/channels). Dawnego wpisu Strony rezerwacji w ustawieniach już nie ma, a jego stary link otwiera ten panel. Administratorzy widzą też strony wszystkich członków przestrzeni roboczej, pogrupowane według właściciela; mogą je otwierać i kopiować, ale stronę zmienia tylko jej właściciel. Podczas edycji strony podgląd obok pól pokazuje, co widzą odwiedzający, z wolnymi terminami wyliczonymi z Twoich godzin pracy (na wąskim ekranie podgląd znajduje się w sekcji pod polami). Zajęte terminy w Twoim kalendarzu liczą się dopiero na opublikowanej stronie.
 
-Logo i kolor akcentu przestrzeni roboczej są widoczne na każdej stronie rezerwacji, na stronie, na której odwiedzający odwołują lub przekładają spotkanie, oraz w podglądzie. Ustawiasz je raz w sekcji **Identyfikacja wizualna** na stronie [Ogólne](app:settings/general): prześlij obraz PNG, JPEG lub WebP o rozmiarze do 512 KB i wybierz kolor. Bez nich strona pokazuje inicjały i standardowe kolory.
+Logo i kolor akcentu przestrzeni roboczej są widoczne na każdej stronie rezerwacji, na stronie, na której odwiedzający odwołują lub przekładają spotkanie, oraz w podglądzie. Ustawiasz je raz w sekcji **Identyfikacja wizualna** na stronie [Ogólne](app:settings/general): prześlij obraz PNG, JPEG lub WebP o rozmiarze do 512 KB i wybierz kolor. Bez nich strona pokazuje inicjały i standardowe kolory. Każda strona może pokazywać inną nazwę, inny obraz lub inny kolor; zobacz [jak wygląda strona rezerwacji](#booking-page-appearance).
+
+Strona jest wyśrodkowana na tym samym tle co strona logowania i zachowuje pełną wysokość, więc na małym ekranie przewija się cała strona i żaden termin nie jest ucięty. Na telefonie kalendarz zajmuje całą szerokość, terminy stoją pod nim po trzy w rzędzie, a dotknięcie dnia przewija do jego terminów; na tablecie kalendarz i terminy stoją obok siebie pod tytułem, a na komputerze szczegóły, kalendarz i terminy tworzą trzy kolumny.
 
 ### Co mogę ustawić na stronie rezerwacji? [#booking-page-settings]
 
@@ -82,13 +84,34 @@ Logo i kolor akcentu przestrzeni roboczej są widoczne na każdej stronie rezerw
 - Komunikat wyświetlany po rezerwacji.
 - Opcję **Odwiedzający mogą anulować i zmieniać termin**, domyślnie włączoną.
 - Opcję **Udostępnij tę stronę współpracownikom (round robin)** oraz współpracowników, którzy są z Tobą gospodarzami, jeśli jesteś administratorem.
+- W sekcji **Wygląd**: wyświetlaną nazwę i obraz, kolor akcentu oraz to, czy pokazywać czas trwania spotkania i dostawcę wideo (zobacz [jak wygląda strona rezerwacji](#booking-page-appearance)).
+- W sekcji **Dostępność**: **Rezerwacje od** i **Rezerwacje do**, zablokowane dni oraz kalendarze sprawdzane pod kątem konfliktów (zobacz [kiedy można rezerwować](#booking-page-availability)).
 - Przełącznik **Przyjmuj rezerwacje**.
 
 Wyłącz **Przyjmuj rezerwacje**, aby wstrzymać stronę bez jej usuwania. Usunięcie strony kasuje jej link i historię rezerwacji; już zarezerwowane spotkania zostają w Twoim kalendarzu.
 
+### Jak wygląda strona rezerwacji? [#booking-page-appearance]
+
+W sekcji **Wygląd** wybierasz dla każdej strony:
+
+- **Wyświetlana nazwa**: gospodarza, przestrzeń roboczą, oba (gospodarz u góry, przestrzeń robocza pod spodem, domyślnie), własny tekst do 80 znaków albo brak nazwy. Strona round robin nie zna gospodarza przed rezerwacją, więc pokazuje tam przestrzeń roboczą.
+- **Obraz**: logo przestrzeni roboczej (domyślnie), zdjęcie profilowe gospodarza, obraz przesłany dla tej strony (PNG, JPEG lub WebP, do 512 KB), inicjały albo brak obrazu. Gdy brakuje logo lub zdjęcia, pojawiają się inicjały.
+- **Kolor akcentu**: puste pole używa koloru przestrzeni roboczej z sekcji **Identyfikacja wizualna**; własny kolor zmienia przyciski i wybrany dzień tylko tej strony.
+- **Pokaż na stronie**: czas trwania spotkania i dostawcę wideo (Google Meet lub Microsoft Teams, zależnie od kalendarza, który otrzymuje wydarzenia).
+
+Ta sama nazwa i ten sam obraz pojawiają się na potwierdzeniu po rezerwacji, na stronie, na której odwiedzający odwołują lub przekładają spotkanie, oraz w e-mailach z potwierdzeniem, przypomnieniem, zmianą terminu i anulowaniem. Przy ustawieniach domyślnych istniejące strony i ich e-maile wyglądają jak dotąd.
+
+### Jak ograniczyć, kiedy można rezerwować? [#booking-page-availability]
+
+W sekcji **Dostępność**:
+
+- **Rezerwacje od** i **Rezerwacje do** ograniczają stronę do okresu, oba opcjonalne i w strefie czasowej strony. Gdy **Rezerwacje od** wypada w przyszłości, **Maksymalne wyprzedzenie** liczy się od tej daty.
+- **Zablokowane dni** to pojedyncze dni bez terminów, na przykład święta.
+- **Sprawdzaj konflikty w tych kalendarzach** wymienia wszystkie zsynchronizowane kalendarze gospodarzy strony, wszystkie zaznaczone. Odznacz kalendarz, którego wpisy nie powinny blokować terminów, na przykład subskrybowany kalendarz z numerami tygodni lub świętami, którego wpisy całodniowe zamykałyby inaczej całe dni. Kalendarz zsynchronizowany później jest zaznaczony automatycznie. Na stronie round robin kalendarze każdego gospodarza są wymienione pod jego nazwiskiem, a każdy gospodarz jest sprawdzany według własnych zaznaczonych kalendarzy.
+
 ### Co się dzieje, gdy ktoś rezerwuje? [#booking-page-visitors]
 
-Odwiedzający widzi wolne terminy z Twojego zsynchronizowanego kalendarza, w swojej strefie czasowej. Kalendarz sięga tak daleko, jak pozwala strona, a kolejne miesiące wczytują się, gdy odwiedzający przechodzi dalej. Zajęty czas ukrywa terminy, a dwie rezerwacje nie mogą się nakładać, bo termin jest najpierw blokowany. Wpis, który Twój kalendarz pokazuje jako wolny, nie ukrywa terminów, a wpis całodniowy pokazany jako zajęty ukrywa cały swój dzień. Spośród wpisów zsynchronizowanych przed wprowadzeniem tego rozróżnienia wpis z godziną liczy się jako zajęty, a całodniowy niczego nie ukrywa. Liczą się tylko kalendarze Twoich własnych połączonych kont, a nie konto, które współpracownik udostępnił przestrzeni roboczej. Rezerwacja oraz spotkanie zaplanowane tutaj i powiązane z rekordem zawsze liczą się jako zajęte, nawet jeśli Twój kalendarz pokazuje je jako wolne. Jeśli Twojego kalendarza nie da się odczytać w całości, bo zawiera zbyt wiele wpisów albo wpis cykliczny, którego nie da się obliczyć, strona nie oferuje terminów w dniach, których to dotyczy, a panel **Strony rezerwacji** o tym informuje. Odwiedzający wpisuje imię i nazwisko oraz adres e-mail, odpowiada na Twoje pytania i potwierdza. Aplikacja tworzy wtedy wydarzenie w kalendarzu z odwiedzającym jako uczestnikiem (zaproszenie wysyła Google lub Microsoft), znajduje lub tworzy osobę po adresie e-mail, tworzy rekord rezerwacji i łączy wydarzenie z osobą i rekordem rezerwacji. Każda rezerwacja wywołuje też zdarzenie `form.submitted` z rezerwacją jako treścią, na które mogą reagować reguły. Za każdą nową rezerwację dostajesz powiadomienie, a wiersz strony w panelu **Strony rezerwacji** wymienia jej najbliższe rezerwacje.
+Odwiedzający widzi wolne terminy z Twojego zsynchronizowanego kalendarza, w strefie czasowej swojego urządzenia; wybór strefy czasowej pod kalendarzem pokazuje je w dowolnej innej strefie, na stronie rezerwacji i przy zmianie terminu. Kalendarz sięga tak daleko, jak pozwala strona, a kolejne miesiące wczytują się, gdy odwiedzający przechodzi dalej. Miesiąc bez wolnych terminów mówi o tym i proponuje najbliższy wolny dzień. Zajęty czas ukrywa terminy, a dwie rezerwacje nie mogą się nakładać, bo termin jest najpierw blokowany. Wpis, który Twój kalendarz pokazuje jako wolny, nie ukrywa terminów, a wpis całodniowy pokazany jako zajęty ukrywa cały swój dzień. Spośród wpisów zsynchronizowanych przed wprowadzeniem tego rozróżnienia wpis z godziną liczy się jako zajęty, a całodniowy niczego nie ukrywa. Liczą się tylko kalendarze Twoich własnych połączonych kont, a nie konto, które współpracownik udostępnił przestrzeni roboczej, i tylko te, które strona sprawdza pod kątem konfliktów. Tuż przed zapisaniem rezerwacji lub zmiany terminu aplikacja pyta też bezpośrednio Google lub Microsoft, czy termin jest nadal wolny, więc wpis utworzony w Twoim kalendarzu kilka sekund wcześniej jest uwzględniany jeszcze przed synchronizacją. Jeśli dostawca jest nieosiągalny, decyduje zsynchronizowany kalendarz, a rezerwacje działają dalej. Rezerwacja oraz spotkanie zaplanowane tutaj i powiązane z rekordem zawsze liczą się jako zajęte, nawet jeśli Twój kalendarz pokazuje je jako wolne. Jeśli Twojego kalendarza nie da się odczytać w całości, bo zawiera zbyt wiele wpisów albo wpis cykliczny, którego nie da się obliczyć, strona nie oferuje terminów w dniach, których to dotyczy, a panel **Strony rezerwacji** o tym informuje. Odwiedzający wpisuje imię i nazwisko oraz adres e-mail, odpowiada na Twoje pytania i potwierdza. Aplikacja tworzy wtedy wydarzenie w kalendarzu z odwiedzającym jako uczestnikiem (zaproszenie wysyła Google lub Microsoft), znajduje lub tworzy osobę po adresie e-mail, tworzy rekord rezerwacji i łączy wydarzenie z osobą i rekordem rezerwacji. Każda rezerwacja wywołuje też zdarzenie `form.submitted` z rezerwacją jako treścią, na które mogą reagować reguły. Za każdą nową rezerwację dostajesz powiadomienie, a wiersz strony w panelu **Strony rezerwacji** wymienia jej najbliższe rezerwacje.
 
 Strony rezerwacji chronią się same: limity zapytań na odwiedzającego i na link, ukryte pole-pułapka (honeypot), najwyżej 3 nadchodzące rezerwacje na adres e-mail i stronę, najwyżej 50 rezerwacji na stronę w ciągu 24 godzin oraz limity rozmiaru wprowadzanych danych. Zaproszenie zawiera tytuł strony, imię i nazwisko odwiedzającego bez linków oraz adres e-mail; odpowiedzi zostają w rekordzie rezerwacji.
 
@@ -100,7 +123,7 @@ Jeśli przeniesiesz lub usuniesz wydarzenie w swoim kalendarzu, rezerwacja za ni
 
 Możesz też samodzielnie zmienić rezerwację. W panelu **Strony rezerwacji** każda nadchodząca rezerwacja ma przyciski **Zmień termin** i **Anuluj rezerwację**: przenieś ją na inny wolny termin tej samej strony albo anuluj, podając opcjonalnie powód. Mogą to zrobić gospodarz rezerwacji, właściciel strony i administratorzy. Działa to tak samo jak zmiana wprowadzona przez odwiedzającego: wydarzenie w kalendarzu zostaje zaktualizowane, wywoływane jest zdarzenie `booking.changed`, a odwiedzający dostaje informację.
 
-Odwiedzający dostaje e-mail po rezerwacji, po każdej zmianie terminu i po anulowaniu, niezależnie od tego, kto wprowadził zmianę, oraz jedno przypomnienie około 24 godzin przed spotkaniem. Te e-maile pokazują logo i kolor akcentu Twojej przestrzeni roboczej, są napisane w języku, w którym odwiedzający dokonał rezerwacji, i zawierają link **Anuluj lub zmień termin**, jeśli strona na to pozwala. Odpowiedzi trafiają do gospodarza.
+Odwiedzający dostaje e-mail po rezerwacji, po każdej zmianie terminu i po anulowaniu, niezależnie od tego, kto wprowadził zmianę, oraz jedno przypomnienie około 24 godzin przed spotkaniem. Te e-maile pokazują nazwę, obraz i kolor akcentu strony (zobacz [jak wygląda strona rezerwacji](#booking-page-appearance)), są napisane w języku, w którym odwiedzający dokonał rezerwacji, i zawierają link **Anuluj lub zmień termin**, jeśli strona na to pozwala. Odpowiedzi trafiają do gospodarza.
 
 ### Jak działa strona rezerwacji z round robin? [#booking-page-round-robin]
 
@@ -112,7 +135,13 @@ Tego samego co do planowania spotkań: połączonego konta Google lub Microsoft,
 
 ### Czy agent może zarządzać stronami rezerwacji? [#booking-page-agents]
 
-Tak, za pomocą narzędzia MCP `manage_booking_links`, którego akcje to `list`, `get`, `save` i `delete`. Tak jak inne narzędzia wiadomości wymaga planu Pro lub wyższego i Customermates Cloud. Dokładne schematy są w [katalogu MCP](/docs/mcp#tool-catalog).
+Tak. Wszystko, co robią panel i edytor, jest dostępne w narzędziu MCP `manage_booking_links`:
+
+- `list`, `get`, `save` i `delete` odczytują, tworzą, zmieniają, wstrzymują (`enabled` false) i usuwają strony, ze wszystkimi ustawieniami wyglądu i dostępności. `save` z `image` w base64 przesyła obraz strony, a `conflictCalendars` wymienia przy każdej stronie kalendarze, które `excludedCalendarIds` może odznaczyć.
+- `upcoming` wymienia nadchodzące rezerwacje, `slots` znajduje wolne terminy dla jednej z nich, a `reschedule_booking` i `cancel_booking` przenoszą ją lub anulują; odwiedzający dostaje e-mail.
+- `brand` i `save_brand` odczytują i zmieniają logo oraz kolor akcentu przestrzeni roboczej.
+
+Tak jak inne narzędzia wiadomości wymaga planu Pro lub wyższego i Customermates Cloud. Odrzucona wartość wskazuje pole i to, czego wymaga, na przykład datę jako `YYYY-MM-DD`. Dokładne schematy są w [katalogu MCP](/docs/mcp#tool-catalog).
 
 ## Dla agentów [#tips-for-agents]
 

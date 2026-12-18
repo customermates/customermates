@@ -70,7 +70,9 @@ A booking page is a public link that anyone can open without an account, like a 
 
 Manage them on [Calendar](app:calendar): the **Booking pages** button in the top bar opens a panel with one row per page. A row shows the name, the meeting length, the public link with a copy button, the **Accept bookings** switch and **Edit**; **New booking page** creates one. Connect the calendar that receives the bookings under [Channels & calendars](app:settings/channels). The former Booking pages entry in Settings is gone, and its old link opens this panel. Administrators also see the pages of everyone in the workspace, grouped by owner; they can open and copy those, but only the owner changes a page. While you edit a page, a preview next to the fields shows what visitors see, with free times worked out from your working hours (on a narrow screen the preview sits in a section under the fields). Busy time in your calendar only applies on the live page.
 
-Your workspace's logo and accent colour appear on every booking page, on the page where visitors cancel or reschedule and in the preview. Set them once under **Branding** in [General](app:settings/general): upload a PNG, JPEG or WebP image of up to 512 KB and choose a colour. Without them the page shows initials and the standard colours.
+Your workspace's logo and accent colour appear on every booking page, on the page where visitors cancel or reschedule and in the preview. Set them once under **Branding** in [General](app:settings/general): upload a PNG, JPEG or WebP image of up to 512 KB and choose a colour. Without them the page shows initials and the standard colours. Each page can show another name, image or colour; see [how a booking page looks](#booking-page-appearance).
+
+The page sits centred on the same background as the sign-in page and keeps its full height, so on a small screen the page scrolls and no time is cut off. On a phone the calendar takes the full width, times sit three to a row below it and tapping a day scrolls to its times; on a tablet the calendar and the times sit side by side under the title, and on a computer the details, the calendar and the times form three columns.
 
 ### What can I set on a booking page? [#booking-page-settings]
 
@@ -82,13 +84,34 @@ Your workspace's logo and accent colour appear on every booking page, on the pag
 - A message shown after booking.
 - **Visitors can cancel and reschedule**, on by default.
 - **Share this page with colleagues (round robin)** and the colleagues who host with you, if you are an administrator.
+- Under **Appearance**: the name and image shown, the accent colour and whether the meeting length and the video provider are shown (see [how a booking page looks](#booking-page-appearance)).
+- Under **Availability**: **Bookable from** and **Bookable until**, blocked dates and the calendars checked for conflicts (see [when people can book](#booking-page-availability)).
 - The **Accept bookings** switch.
 
 Switch **Accept bookings** off to pause a page without deleting it. Deleting a page removes its link and its booking history; meetings that are already booked stay in your calendar.
 
+### How does a booking page look? [#booking-page-appearance]
+
+Under **Appearance** you choose, per page:
+
+- **Name shown**: the host, the workspace, both (host on top, workspace below, the default), your own text of up to 80 characters, or no name. A round robin page does not know its host before someone books, so it shows the workspace there.
+- **Image**: the workspace logo (the default), the host's profile photo, an image you upload for this page (PNG, JPEG or WebP, up to 512 KB), initials, or no image. A missing logo or photo shows initials.
+- **Accent colour**: empty uses the workspace colour from **Branding**; a colour of its own changes the buttons and the chosen day of this page only.
+- **Show on the page**: the meeting length and the video provider (Google Meet or Microsoft Teams, after the calendar that receives the events).
+
+The same name and image appear on the confirmation after booking, on the page where visitors cancel or reschedule and in the confirmation, reminder, reschedule and cancellation emails. With the default, existing pages and their emails look as before.
+
+### How do I limit when people can book? [#booking-page-availability]
+
+Under **Availability**:
+
+- **Bookable from** and **Bookable until** limit the page to a period, both optional and in the page's time zone. When **Bookable from** lies in the future, **Bookable ahead** counts from that date.
+- **Blocked dates** are single days without times, for example holidays.
+- **Check these calendars for conflicts** lists every synced calendar of the page's hosts, all checked. Uncheck a calendar whose entries should not block times, for example a subscribed calendar of week numbers or holidays whose all-day entries would otherwise close whole days. A calendar synced later is checked automatically. On a round robin page each host's calendars are listed under the host's name, and each host is checked against their own checked calendars.
+
 ### What happens when someone books? [#booking-page-visitors]
 
-The visitor sees free times from your synced calendar, in the visitor's own time zone. The calendar reaches as far ahead as the page allows, and later months load as the visitor moves forward. Busy time hides slots, and bookings cannot overlap because a time is reserved first. An entry your calendar shows as free does not hide slots, and an all-day entry shown as busy hides its whole day. Of the entries synced before this distinction existed, a timed one counts as busy and an all-day one hides nothing. Only the calendars of your own connected accounts count, not an account a colleague shared with the workspace. A booking, and a meeting scheduled here and linked to a record, always counts as busy, even when your calendar shows it as free. If your calendar cannot be read in full, because it holds too many entries or a repeating entry that cannot be worked out, the page offers no times on the affected days and the **Booking pages** panel tells you. The visitor enters a name and an email address, answers your questions and confirms. The app then creates the calendar event with the visitor as an attendee (Google or Microsoft sends the invitation), finds or creates the person by email address, creates the booking record and links the event to them. Every booking also produces the `form.submitted` event with the booking as its payload, so rules can react to it. You get a notification for each new booking, and the row of the page in the **Booking pages** panel lists its next bookings.
+The visitor sees free times from your synced calendar, in the time zone of the visitor's device; the time zone picker under the calendar shows them in any other time zone, on the booking page and when rescheduling. The calendar reaches as far ahead as the page allows, and later months load as the visitor moves forward. A month without free times says so and offers the next free day. Busy time hides slots, and bookings cannot overlap because a time is reserved first. An entry your calendar shows as free does not hide slots, and an all-day entry shown as busy hides its whole day. Of the entries synced before this distinction existed, a timed one counts as busy and an all-day one hides nothing. Only the calendars of your own connected accounts count, not an account a colleague shared with the workspace, and only those the page checks for conflicts. Right before a booking or a move is saved, the app also asks Google or Microsoft directly whether the time is still free, so an entry made in your calendar seconds earlier is respected even before it has synced. If the provider cannot be reached, the synced calendar decides and bookings go on. A booking, and a meeting scheduled here and linked to a record, always counts as busy, even when your calendar shows it as free. If your calendar cannot be read in full, because it holds too many entries or a repeating entry that cannot be worked out, the page offers no times on the affected days and the **Booking pages** panel tells you. The visitor enters a name and an email address, answers your questions and confirms. The app then creates the calendar event with the visitor as an attendee (Google or Microsoft sends the invitation), finds or creates the person by email address, creates the booking record and links the event to them. Every booking also produces the `form.submitted` event with the booking as its payload, so rules can react to it. You get a notification for each new booking, and the row of the page in the **Booking pages** panel lists its next bookings.
 
 Booking pages protect themselves with rate limits per visitor and per link, a hidden honeypot field, a maximum of 3 upcoming bookings per email address per page, at most 50 bookings per page within 24 hours and limits on the size of the input. The invitation carries the page title, the visitor's name without links and the email address; the answers stay on the booking record.
 
@@ -100,7 +123,7 @@ If you move or delete the event in your own calendar, the booking follows: a mov
 
 You can also change a booking yourself. In the **Booking pages** panel, each upcoming booking has **Reschedule** and **Cancel booking**: move it to another free time of the same page, or cancel it with an optional reason. The host of the booking, the owner of the page and administrators can do this. It works like the visitor's own change: the calendar event is updated, `booking.changed` fires and the visitor is told.
 
-The visitor gets an email after booking, after every reschedule and after a cancellation, whoever made the change, and one reminder about 24 hours before the meeting. These emails show your workspace's logo and accent colour, are written in the language the visitor booked in and include the **Cancel or reschedule** link when the page allows it. Replies to them go to the host.
+The visitor gets an email after booking, after every reschedule and after a cancellation, whoever made the change, and one reminder about 24 hours before the meeting. These emails show the name, image and accent colour of the page (see [how a booking page looks](#booking-page-appearance)), are written in the language the visitor booked in and include the **Cancel or reschedule** link when the page allows it. Replies to them go to the host.
 
 ### How does a round robin booking page work? [#booking-page-round-robin]
 
@@ -112,7 +135,13 @@ The same as for scheduling meetings: a connected Google or Microsoft account, th
 
 ### Can an agent manage booking pages? [#booking-page-agents]
 
-Yes, with the MCP tool `manage_booking_links`, whose actions are `list`, `get`, `save` and `delete`. Like the other messaging tools, it needs Pro or higher and Customermates Cloud. Exact schemas are in the [MCP catalog](/docs/mcp#tool-catalog).
+Yes. Everything the panel and the editor do is available through the MCP tool `manage_booking_links`:
+
+- `list`, `get`, `save` and `delete` read, create, change, pause (`enabled` false) and delete pages, including every appearance and availability setting. `save` with an `image` in base64 uploads a page image, and `conflictCalendars` on each page lists the calendars that `excludedCalendarIds` can uncheck.
+- `upcoming` lists the upcoming bookings, `slots` finds free times for one of them, and `reschedule_booking` and `cancel_booking` move or cancel it; the visitor gets an email.
+- `brand` and `save_brand` read and change the workspace logo and accent colour.
+
+Like the other messaging tools, it needs Pro or higher and Customermates Cloud. A refused value names the field and what it needs, for example a date as `YYYY-MM-DD`. Exact schemas are in the [MCP catalog](/docs/mcp#tool-catalog).
 
 ## For agents [#tips-for-agents]
 
