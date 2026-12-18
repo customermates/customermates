@@ -6,6 +6,7 @@ import type { Client } from "pg";
 import { APP_LOCALES, DEFAULT_LOCALE } from "../../i18n/locale-registry";
 import { publicPath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { anonymous } from "./view-sharing-helpers";
 import { e2eAppMode } from "./workspace-switching";
 
 test.skip(
@@ -104,11 +105,12 @@ async function columns(page: Page) {
 test.describe("booking page layout", () => {
   for (const viewport of VIEWPORTS) {
     test(`fits ${viewport.width}×${viewport.height} without clipping or sideways scrolling`, async ({
-      page,
+      browser,
       database,
       workspace,
     }, testInfo) => {
-      const errors = collectPageErrors(page);
+      const visitor = await anonymous(browser, testInfo);
+      const page = visitor.page;
       await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.9.${viewport.width % 250}.${viewport.height % 250}` });
       const token = await bookingPage(database, workspace);
       await page.setViewportSize(viewport);
@@ -117,6 +119,7 @@ test.describe("booking page layout", () => {
         for (const colorScheme of ["light", "dark"] as const) {
           await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
           await page.goto(publicPath(`/book/${token}`, locale));
+          await expect(page.locator("html")).toHaveAttribute("lang", new RegExp(`^${locale}`, "u"));
           await expect(page.locator("[data-booking-slots] button").first()).toBeVisible();
           await expectNoSidewaysOverflow(page);
           await expectCardWhole(page);
@@ -145,7 +148,7 @@ test.describe("booking page layout", () => {
           await testInfo.attach(name, { path, contentType: "image/png" });
         }
       }
-      expect(errors).toEqual([]);
+      await visitor.close();
     });
   }
 

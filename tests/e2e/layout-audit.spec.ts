@@ -195,9 +195,16 @@ test.describe("layout audit", () => {
       await capture(page, testInfo, name, path, problems);
 
     if (e2eAppMode() === "cloud") {
+      const before = await database.query<{ status: string }>(
+        'SELECT status FROM "Subscription" WHERE "companyId"=$1',
+        [workspace.companyId],
+      );
       await database.query('UPDATE "Subscription" SET status=\'unPaid\' WHERE "companyId"=$1', [workspace.companyId]);
       await capture(page, testInfo, "subscription-expired", appPath(workspace.slug, "/subscription-expired"), problems);
-      await database.query('UPDATE "Subscription" SET status=\'active\' WHERE "companyId"=$1', [workspace.companyId]);
+      await database.query('UPDATE "Subscription" SET status=$2::"SubscriptionStatus" WHERE "companyId"=$1', [
+        workspace.companyId,
+        before.rows[0]?.status ?? "active",
+      ]);
     }
 
     for (const viewport of VIEWPORTS) {
@@ -205,11 +212,7 @@ test.describe("layout audit", () => {
       for (const colorScheme of SCHEMES) {
         await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
         await page.goto(appPath(workspace.slug, "/calendar?panel=booking"));
-        const create = page
-          .locator("[data-booking-panel]")
-          .getByRole("button")
-          .filter({ hasText: /new|neu/iu })
-          .first();
+        const create = page.locator("#booking-new");
         if (e2eAppMode() !== "cloud") continue;
         await expect(create).toBeEnabled();
         await create.click();
