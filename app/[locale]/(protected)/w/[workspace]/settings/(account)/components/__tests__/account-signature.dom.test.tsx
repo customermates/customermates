@@ -130,7 +130,7 @@ function type(element: HTMLTextAreaElement, value: string) {
 }
 
 function renderPhaseUpdateWarnings(spy: ReturnType<typeof vi.spyOn>) {
-  return spy.mock.calls.filter((args) => String(args[0]).includes("Cannot update a component"));
+  return spy.mock.calls.filter((args: unknown[]) => String(args[0]).includes("Cannot update a component"));
 }
 
 beforeEach(() => {
