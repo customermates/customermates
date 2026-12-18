@@ -25,7 +25,9 @@ import { type GetQueryParams } from "@/core/base/base-get.schema";
 import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { parseStoredWebhookHeaders } from "./webhook-headers";
-import { WEBHOOK_MASKED_VALUE } from "./webhook.schema";
+import { WEBHOOK_MASKED_VALUE, isWebhookOwnerPauseReason, type WebhookOwnerPauseReason } from "./webhook.schema";
+import type { CheckedWebhookOwner, WebhookOwnerPauseRepo, WebhookOwnerState } from "./webhook-owner-pause.repo";
+import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 
 export class PrismaWebhookRepo
   extends QueryRepository<Prisma.WebhookWhereInput>
@@ -35,7 +37,8 @@ export class PrismaWebhookRepo
     DeleteWebhookRepo,
     FindWebhooksByIdsRepo,
     GetWebhookByIdRepo,
-    RecordWebhookConfigurationRepo
+    RecordWebhookConfigurationRepo,
+    WebhookOwnerPauseRepo
 {
   constructor(
     private readonly subscriptions: RecordEventSubscriptionRepo,
@@ -135,13 +138,15 @@ export class PrismaWebhookRepo
         trigger?.query.relationships?.length ||
         trigger?.query.relatedFilters?.length,
     );
-    if (previous?.pausedReason && webhook.enabled && !filtered)
+    if (previous?.pausedReason === "triggerFieldDeleted" && webhook.enabled && !filtered)
       throw unwindFailure(CustomErrorCode.webhookTriggerRequired);
+    const takesOver = previous ? this.takesOverOwnership(previous, input) : false;
+    const keptRecordOwner = takesOver ? undefined : previous?.recordOwnerUserId;
     await this.subscriptions.save(
       {
         id: webhook.id,
         kind: "webhook",
-        ownerUserId: input.recordOwnerUserId ?? previous?.recordOwnerUserId ?? this.userId,
+        ownerUserId: input.recordOwnerUserId ?? keptRecordOwner ?? this.userId,
         typeId: trigger?.query.typeId ?? null,
         query: trigger?.query ?? null,
         sources: sources ?? null,
@@ -152,6 +157,13 @@ export class PrismaWebhookRepo
       previous ? "update" : "create",
       input.expectedSchemaRevision,
     );
+  }
+
+  private takesOverOwnership(
+    previous: WebhookDto,
+    input: Pick<RepoArgs<UpsertWebhookRepo, "upsertWebhookOrThrow">, "enabled">,
+  ): boolean {
+    return isWebhookOwnerPauseReason(previous.pausedReason) && input.enabled === true;
   }
 
   private get baseSelect() {
@@ -165,6 +177,7 @@ export class PrismaWebhookRepo
       bodyTemplate: true,
       enabled: true,
       pausedReason: true,
+      ownerUserId: true,
       createdAt: true,
       updatedAt: true,
     } as const;
@@ -227,7 +240,8 @@ export class PrismaWebhookRepo
     const { companyId } = this.user;
     const { id, ...webhookData } = args;
     const previous = id ? await this.storedWebhookOrThrow(id) : undefined;
-    await this.assertWriter(previous ? "update" : "create", previous?.recordOwnerUserId);
+    const takesOver = previous ? this.takesOverOwnership(previous, webhookData) : false;
+    await this.assertWriter(previous ? "update" : "create", takesOver ? null : previous?.recordOwnerUserId);
 
     if (id) {
       await this.prisma.webhook.findFirstOrThrow({ where: { id, companyId } });
@@ -243,6 +257,7 @@ export class PrismaWebhookRepo
           bodyTemplate: webhookData.bodyTemplate,
           enabled: webhookData.enabled,
           ...(previous?.pausedReason && webhookData.enabled ? { pausedReason: null } : {}),
+          ...(takesOver ? { ownerUserId: this.userId } : {}),
         },
       });
 
@@ -260,6 +275,7 @@ export class PrismaWebhookRepo
         headers: webhookData.headers ?? Prisma.DbNull,
         bodyTemplate: webhookData.bodyTemplate ?? null,
         enabled: webhookData.enabled ?? true,
+        ownerUserId: this.userId,
       },
       select: { id: true },
     });
@@ -352,5 +368,39 @@ export class PrismaWebhookRepo
       },
     });
     return { paused };
+  }
+
+  @BypassTenantGuard
+  async findEnabledWebhookOwnersUnscoped(companyId: string): Promise<WebhookOwnerState[]> {
+    const webhooks = await this.prisma.webhook.findMany({
+      where: { companyId, enabled: true },
+      select: { id: true, ownerUserId: true, events: true },
+    });
+    const subscriptions = await this.subscriptions.findUnscoped(
+      companyId,
+      webhooks.map((webhook) => webhook.id),
+    );
+    const recordOwners = new Map(
+      subscriptions.filter((row) => row.kind === "webhook").map((row) => [row.id, row.ownerUserId]),
+    );
+    return webhooks.map((webhook) => ({ ...webhook, recordOwnerUserId: recordOwners.get(webhook.id) ?? null }));
+  }
+
+  @BypassTenantGuard
+  async pauseForOwnerUnscoped(companyId: string, webhooks: CheckedWebhookOwner[], reason: WebhookOwnerPauseReason) {
+    if (!webhooks.length) return [];
+    const stillOwned = webhooks.map((webhook) => ({ id: webhook.id, ownerUserId: webhook.ownerUserId }));
+    const enabled = await this.prisma.webhook.findMany({
+      where: { companyId, enabled: true, OR: stillOwned },
+      select: { id: true },
+    });
+    const paused = enabled.map((webhook) => webhook.id);
+    if (!paused.length) return [];
+    await this.prisma.webhook.updateMany({
+      where: { companyId, id: { in: paused }, enabled: true, OR: stillOwned },
+      data: { enabled: false, pausedReason: reason },
+    });
+    await this.subscriptions.pauseUnscoped(companyId, paused);
+    return paused;
   }
 }

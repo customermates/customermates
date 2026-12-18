@@ -220,6 +220,7 @@ export const manageWebhooksTool = {
     "Manages webhook subscriptions and inspects their deliveries. " +
     "action create requires url and events. Record events also require expectedSchemaRevision; recordTrigger selects one list and its filters, and recordSources selects several lists, each with its own filters and events. Record events can be combined with messaging events in one webhook. " +
     "Delivery uses recordOwnerUserId permissions. Only its owner or an administrator can change a record subscription. " +
+    "Each webhook has an owner (ownerUserId, its creator) and every delivery follows the owner's current access; when the owner leaves or loses access the webhook pauses with pausedReason, and turning it back on (enabled true) makes the caller its owner. " +
     "action update requires id; events REPLACES the full subscription list; secret: omit to keep, null to clear, string to set. " +
     "action delete is IRREVERSIBLE. " +
     "action get returns one webhook (the signing secret and header values are not returned; get reports headerNames in their place). " +
@@ -253,6 +254,8 @@ export const manageWebhooksTool = {
               recordTrigger: webhook.recordTrigger ?? null,
               recordSources: webhook.recordSources ?? null,
               recordOwnerUserId: webhook.recordOwnerUserId ?? null,
+              ownerUserId: webhook.ownerUserId ?? null,
+              pausedReason: webhook.pausedReason ?? null,
               createdAt: webhook.createdAt,
               updatedAt: webhook.updatedAt,
             })),
@@ -295,6 +298,8 @@ export const manageWebhooksTool = {
           recordTrigger: data.recordTrigger ?? null,
           recordSources: data.recordSources ?? null,
           recordOwnerUserId: data.recordOwnerUserId ?? null,
+          ownerUserId: data.ownerUserId ?? null,
+          pausedReason: data.pausedReason ?? null,
         }),
       );
     }
@@ -314,6 +319,8 @@ export const manageWebhooksTool = {
           recordTrigger: webhook.recordTrigger ?? null,
           recordSources: webhook.recordSources ?? null,
           recordOwnerUserId: webhook.recordOwnerUserId ?? null,
+          ownerUserId: webhook.ownerUserId ?? null,
+          pausedReason: webhook.pausedReason ?? null,
           createdAt: webhook.createdAt,
           updatedAt: webhook.updatedAt,
           hasSecret: webhook.secret != null && webhook.secret !== "",

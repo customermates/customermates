@@ -216,6 +216,7 @@ model User {
   agentConversations              AgentConversation[]
   agentRunLeases                  AgentRunLease[]
   ownedRoutines                   Routine[]
+  ownedWebhooks                   Webhook[]
   automationRules                 AutomationRule[]
   notifications                   Notification[]
   notificationPreferences         NotificationPreference[]
@@ -1051,12 +1052,16 @@ model Webhook {
   pausedReason String?
   companyId    String
   company      Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  /// The member who created the webhook; every delivery follows this member's current access.
+  ownerUserId  String?
+  owner        User?             @relation(fields: [ownerUserId], references: [id], onDelete: SetNull)
   createdAt    DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
   deliveries   WebhookDelivery[]
 
   @@unique([companyId, id])
   @@index([companyId])
+  @@index([ownerUserId])
 }
 
 enum WebhookDeliveryStatus {

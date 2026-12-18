@@ -52,6 +52,12 @@ Przez MCP subskrypcje rekordów w `manage_webhooks` wymagają też `expectedSche
 }
 ```
 
+## Do kogo należy webhook? [#webhook-owner]
+
+Każdy webhook ma właściciela: członka, który go utworzył. Każda dostawa podlega bieżącemu dostępowi właściciela, sprawdzanemu ponownie przed każdą próbą, także przy ponowieniach i ponownym wysłaniu, więc zdarzenie, którego właściciel nie może już odczytać, nie zostaje wysłane. Gdy właściciel opuści przestrzeń roboczą, zostanie dezaktywowany lub straci dostęp do odczytu jednego ze zdarzeń webhooka, Customermates wstrzymuje webhook: jego **Status** pokazuje **Wstrzymany**, okno dialogowe wyjaśnia powód, a dostawa, która to wykryła, kończy się niepowodzeniem ze statusem 422 i komunikatem podającym powód. Ponowne włączenie webhooka wstrzymanego w ten sposób czyni Cię jego właścicielem i od tej chwili jego dostawy podlegają Twojemu dostępowi; w przypadku zdarzeń rekordów stajesz się też jego **Właścicielem dostępu do rekordów**. Jeśli administrator wybrał innego **Właściciela dostępu do rekordów**, ten członek musi pozostać aktywny, a zdarzenie rekordu trafia do webhooka tylko wtedy, gdy jego właściciel także może odczytać rekord. Webhooki, które istniały przed wprowadzeniem właścicieli, należą do pierwszego administratora przestrzeni roboczej.
+
+Przez MCP i REST `ownerUserId` wskazuje właściciela, a `pausedReason` przy takim wstrzymaniu ma wartość `ownerInactive` lub `ownerAccessLost`.
+
 ## Kto może przeglądać i zmieniać webhooki? [#who-can-see-and-change-webhooks]
 
 Dostęp wynika z wiersza **API i webhooki** roli w sekcji [Role](app:settings/roles).

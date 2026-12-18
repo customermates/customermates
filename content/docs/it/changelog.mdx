@@ -5,6 +5,12 @@ description: "Elenco datato delle novità di Customermates: condivisione delle v
 
 Questa pagina elenca le modifiche rilasciate, con data e link alla fonte, dalla più recente alla meno recente; la cronologia completa è nel [repository GitHub](https://github.com/customermates/customermates).
 
+## 16 dicembre 2026: i webhook hanno un proprietario [#2026-12-16-webhook-owner]
+
+Ogni webhook ha un proprietario, il membro che lo ha creato, e ogni consegna segue il suo accesso attuale. Quando il proprietario lascia lo spazio di lavoro o perde l’accesso a uno dei suoi eventi, il webhook va in pausa e ne mostra il motivo; riattivandolo ne diventi il proprietario. I webhook esistenti appartengono al primo amministratore dello spazio di lavoro. Vedi [a chi appartiene un webhook](/docs/webhooks#webhook-owner).
+
+Rilasciato nella [pull request 419](https://github.com/customermates/customermates/pull/419).
+
 ## 4 dicembre 2026: automazioni pianificate sul tuo runner [#2026-12-04-scheduled-automations]
 
 Un’automazione può partire **Con un programma**, ogni 15 minuti fino a una volta al mese oppure con un’espressione cron in un fuso orario, e il suo passaggio **Chiedere a un agente** può girare su Mate, sulla tua chiave o sul tuo runner. A un runner si può assegnare un limite di tempo per lavoro fino a 120 minuti invece di 10. Un passaggio agente avviato da una data raggiunta ora conta come avviato dall’esterno quando un passaggio agente o una routine avviati da un’e-mail, un modulo pubblico, una pagina di prenotazione pubblica o un webhook in entrata ha modificato per ultimo la data o il record. Vedi [automazioni con un programma](/docs/app-automations#on-a-schedule), [il limite di tempo di un runner](/docs/app-runners#time-limit) e [che cosa può fare un passaggio agente](/docs/app-agents#what-may-an-agent-step-do).

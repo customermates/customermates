@@ -4709,7 +4709,7 @@
       "uploadSubmitted": "Google hat {count} Conversions zur Verarbeitung erhalten. Prüfe den Import später in Google Ads.",
       "uploadUnavailable": "Google war für den Upload nicht erreichbar. Es wurde nichts gesendet; versuche es später erneut.",
       "uploadValidated": "Nur Prüfung: Google hat {count} Conversions geprüft und keine importiert.",
-      "withoutColumnCount": "Nicht in dieser Datei enthaltene Google-Conversions: {count}. Ihr Klick trug eine gbraid- oder wbraid-Kennung, für die Googles Upload-Vorlage keine Spalte hat."
+      "withoutColumnCount": "Nicht in dieser Datei enthaltene Google-Conversions: {count}. Ihr Klick trug eine gbraid- oder wbraid-Kennung, für die Googles Upload-Vorlage keine Spalte hat. „An Google Ads senden“ überträgt sie."
     },
     "growth": {
       "description": "Dazu {workspaces} neue Workspaces",
@@ -7076,7 +7076,10 @@
     "disabled": "Deaktiviert",
     "enabled": "Aktiviert",
     "headersDescription": "Optionale Header, die bei jeder Zustellung mitgesendet werden, einer pro Zeile als Name: Wert. Nutze sie für Empfänger, die eine eigene Authentifizierung verlangen. Content-Type und der Signatur-Header lassen sich nicht überschreiben.",
+    "ownerHelp": "Jeder Webhook hat einen Eigentümer, zunächst das Mitglied, das ihn erstellt hat. Jede Zustellung folgt dessen aktuellem Zugriff, und der Webhook pausiert, wenn der Eigentümer den Workspace verlässt oder den Zugriff verliert.",
     "paused": "Pausiert",
+    "pausedOwnerAccessLost": "Dieser Webhook wurde pausiert, weil seine Eigentümerin oder sein Eigentümer die Daten eines seiner Ereignisse nicht mehr lesen kann. Schalte ihn wieder ein, um ihn zu übernehmen: Zustellungen folgen dann deinem Zugriff.",
+    "pausedOwnerInactive": "Dieser Webhook wurde pausiert, weil seine Eigentümerin oder sein Eigentümer kein aktives Mitglied dieses Workspace mehr ist. Schalte ihn wieder ein, um ihn zu übernehmen: Zustellungen folgen dann deinem Zugriff.",
     "pausedTriggerFieldDeleted": "Dieser Webhook wurde pausiert, weil das Feld gelöscht wurde, das ihn ausgelöst hat. Wähle einen neuen Auslöser und schalte ihn dann wieder ein.",
     "recordOwner": "Zugriffsberechtigtes Mitglied",
     "recordOwnerHelp": "Datensatzereignisse werden mit den aktuellen Berechtigungen dieses Mitglieds zugestellt. Nur Administratoren können ein anderes Mitglied wählen. Filter gelten zum Zeitpunkt der Änderung, nicht beim Löschen.",

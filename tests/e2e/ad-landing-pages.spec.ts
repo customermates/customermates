@@ -8,6 +8,7 @@ import { publicPath } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { removeBrowserWorkspace } from "./workspace";
+import { submitSignUpForm } from "./sign-up-form";
 import { clickHydrated, expectHydrated } from "./workspace-switching";
 
 const CAMPAIGN = {
@@ -193,12 +194,11 @@ test.describe("campaign label from an ad landing page", () => {
       });
 
       await test.step("the email signup stores the campaign on the account", async () => {
-        await expectHydrated(page.locator("#email"));
-        await page.locator("#email").fill(email);
-        await page.locator("#confirmEmail").fill(email);
-        await page.locator("#password").fill("Lp-Visitor-Passw0rd!26");
-        await page.locator("#confirmPassword").fill("Lp-Visitor-Passw0rd!26");
-        await clickHydrated(page.getByRole("button", { name: germanMessages.SignUpForm.signUpCta, exact: true }));
+        await submitSignUpForm(page, {
+          email,
+          password: "Lp-Visitor-Passw0rd!26",
+          cta: germanMessages.SignUpForm.signUpCta,
+        });
         await expect
           .poll(async () => {
             const { rows } = await database.query<{ id: string; signupCampaign: string | null }>(
