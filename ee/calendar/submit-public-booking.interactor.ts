@@ -176,6 +176,7 @@ export class SubmitPublicBookingInteractor {
   ): Promise<HostOutcome> {
     const startsAt = new Date(data.startsAt);
     const endsAt = new Date(startsAt.getTime() + link.durationMinutes * MINUTE_MS);
+    if ((await this.availability.liveCheck(link, startsAt)) === "busy") return "taken";
     const manageToken = randomBytes(MANAGE_TOKEN_BYTES).toString("base64url");
     const reservation = await this.reservations.reserve(
       {

@@ -10,6 +10,11 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Write } from "@/core/decorators/write.decorator";
 import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { fileSizeLabel } from "@/core/utils/format-bytes";
+import { BRAND_LOGO_MAX_BYTES, sniffBrandLogoType } from "@/features/workspace-brand/brand-image";
+import { resolveUserLocale } from "@/i18n/user-locale";
+
+import type { BrandLogoWrite } from "@/features/workspace-brand/workspace-brand.repo";
 
 import type { BookingHostWrite, BookingLinkRepo, BookingLinkWrite } from "./booking-link.repo";
 import type { CalendarWriteAccessRepo } from "./calendar-write-access.repo";
@@ -22,7 +27,8 @@ import {
   BookingLinkSchema,
   SaveBookingLinkSchema,
 } from "./booking.schema";
-import { storedQuestions, toBookingLinkDto } from "./booking-link-dto";
+import { DEFAULT_BOOKING_APPEARANCE } from "./booking-appearance";
+import { storedQuestions, toBookingLinkDtos } from "./booking-link-dto";
 import { invalidBookingList } from "./booking-link-validation";
 import { DEFAULT_WORKING_HOURS } from "./working-hours";
 
@@ -45,7 +51,7 @@ export class SaveBookingLinkInteractor extends AuthenticatedInteractor<SaveBooki
     const denied = await this.entitlements.require("messaging");
     if (denied) return denied;
 
-    const { id, hostUserIds, ...changes } = data;
+    const { id, hostUserIds, image, ...changes } = data;
     const current = id ? await this.repo.find(id) : null;
     if (id && !current) return failNotFound(CustomErrorCode.bookingLinkNotFound, ["id"]);
     if (!current && (await this.repo.countOwn()) >= BOOKING_LINK_LIMIT_PER_USER)
@@ -74,7 +80,37 @@ export class SaveBookingLinkInteractor extends AuthenticatedInteractor<SaveBooki
       enabled: changes.enabled ?? current?.enabled ?? true,
       assignment: changes.assignment ?? current?.assignment ?? "single",
       inviteeChanges: changes.inviteeChanges ?? current?.inviteeChanges ?? true,
+      nameShown: changes.nameShown ?? current?.nameShown ?? DEFAULT_BOOKING_APPEARANCE.nameShown,
+      customName: changes.customName !== undefined ? changes.customName : (current?.customName ?? null),
+      imageShown: changes.imageShown ?? current?.imageShown ?? DEFAULT_BOOKING_APPEARANCE.imageShown,
+      showDuration: changes.showDuration ?? current?.showDuration ?? true,
+      showVideo: changes.showVideo ?? current?.showVideo ?? true,
+      accentColor: changes.accentColor !== undefined ? changes.accentColor : (current?.accentColor ?? null),
+      bookableFrom: changes.bookableFrom !== undefined ? changes.bookableFrom : (current?.bookableFrom ?? null),
+      bookableUntil: changes.bookableUntil !== undefined ? changes.bookableUntil : (current?.bookableUntil ?? null),
+      blockedDates: [...new Set(changes.blockedDates ?? current?.blockedDates ?? [])].sort(),
+      excludedCalendarIds: [...new Set(changes.excludedCalendarIds ?? current?.excludedCalendarIds ?? [])],
     } satisfies BookingLinkWrite;
+
+    if (merged.nameShown === "custom" && !merged.customName)
+      return fail(CustomErrorCode.bookingCustomNameRequired, ["customName"]);
+    if (merged.bookableFrom && merged.bookableUntil && merged.bookableFrom > merged.bookableUntil)
+      return fail(CustomErrorCode.bookingDatesInvalid, ["bookableUntil"]);
+
+    let imageWrite: BrandLogoWrite | null | undefined = image === null ? null : undefined;
+    if (typeof image === "string") {
+      const bytes = new Uint8Array(Buffer.from(image, "base64"));
+      if (bytes.length > BRAND_LOGO_MAX_BYTES) {
+        return fail(CustomErrorCode.recordFileTooLarge, ["image"], {
+          limit: fileSizeLabel(BRAND_LOGO_MAX_BYTES, resolveUserLocale(this.user)),
+        });
+      }
+      const type = sniffBrandLogoType(bytes);
+      if (!type) return fail(CustomErrorCode.bookingImageInvalid, ["image"]);
+      imageWrite = { bytes, type, key: randomBytes(24).toString("base64url") };
+    }
+    const hasImage = imageWrite === undefined ? Boolean(current?.imageKey) : imageWrite !== null;
+    if (merged.imageShown === "uploaded" && !hasImage) return fail(CustomErrorCode.bookingImageRequired, ["image"]);
 
     let hosts: BookingHostWrite[] | undefined;
     if (hostUserIds !== undefined) {
@@ -109,11 +145,24 @@ export class SaveBookingLinkInteractor extends AuthenticatedInteractor<SaveBooki
       if (invalid) return fail(CustomErrorCode.bookingListInvalid, invalid);
     }
 
-    const row = current
-      ? await this.repo.update(current.id, merged, hosts)
-      : await this.repo.create(randomBytes(TOKEN_BYTES).toString("base64url"), merged, hosts ?? []);
-    if (!row) return failNotFound(CustomErrorCode.bookingLinkNotFound, ["id"]);
+    if (merged.excludedCalendarIds.length) {
+      const furtherHosts =
+        merged.assignment === "roundRobin" ? (hosts ?? current?.hosts ?? []).map((host) => host.userId) : [];
+      const hosted = new Set(
+        (await this.access.listHostCalendars([this.user.id, ...furtherHosts])).map((calendar) => calendar.id),
+      );
+      const unknown = (changes.excludedCalendarIds ?? []).findIndex((calendarId) => !hosted.has(calendarId));
+      if (unknown >= 0) return fail(CustomErrorCode.bookingCalendarNotHosted, ["excludedCalendarIds", unknown]);
+      merged.excludedCalendarIds = merged.excludedCalendarIds.filter((calendarId) => hosted.has(calendarId));
+    }
 
-    return { ok: true as const, data: toBookingLinkDto(row, this.baseUrl) };
+    const write = { ...merged, ...(imageWrite === undefined ? {} : { image: imageWrite }) };
+    const row = current
+      ? await this.repo.update(current.id, write, hosts)
+      : await this.repo.create(randomBytes(TOKEN_BYTES).toString("base64url"), write, hosts ?? []);
+    if (!row) return failNotFound(CustomErrorCode.bookingLinkNotFound, ["id"]);
+    const [saved] = await toBookingLinkDtos([row], this.baseUrl, this.access);
+
+    return { ok: true as const, data: saved.dto };
   }
 }

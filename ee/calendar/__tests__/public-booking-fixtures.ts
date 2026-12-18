@@ -60,8 +60,27 @@ export function eventRow(overrides: Partial<WritableEventRow> = {}): WritableEve
 }
 
 export function candidate(user: TenantUser): BookingHostCandidate {
-  return { userId: user.id, name: `${user.firstName} ${user.lastName}`, calendarId: calendarId(user.id) };
+  return {
+    userId: user.id,
+    name: `${user.firstName} ${user.lastName}`,
+    calendarId: calendarId(user.id),
+    avatarUrl: null,
+  };
 }
+
+export const DEFAULT_LINK_SETTINGS = {
+  nameShown: "hostAndWorkspace",
+  customName: null,
+  imageShown: "workspaceLogo",
+  imageKey: null,
+  showDuration: true,
+  showVideo: true,
+  accentColor: null,
+  bookableFrom: null,
+  bookableUntil: null,
+  blockedDates: [] as string[],
+  excludedCalendarIds: [] as string[],
+} as const;
 
 export function lookupLink(overrides: Partial<BookingLinkLookup> = {}): BookingLinkLookup {
   return {
@@ -89,10 +108,14 @@ export function lookupLink(overrides: Partial<BookingLinkLookup> = {}): BookingL
     enabled: true,
     assignment: "single",
     inviteeChanges: true,
+    ...DEFAULT_LINK_SETTINGS,
+    blockedDates: [],
+    excludedCalendarIds: [],
     hosts: [],
     createdAt: new Date(0),
     upcomingBookings: 0,
     hostName: "Test User",
+    hostAvatarUrl: null,
     workspaceName: "Acme",
     brand: null,
     companyDeleting: false,
@@ -128,10 +151,18 @@ export function bookingRow(overrides: Partial<BookingRow> = {}): BookingRow {
     hostUserId: OWNER.id,
     hostName: "Test User",
     hostEmail: OWNER.email,
+    hostAvatarUrl: null,
     manageToken: MANAGE_TOKEN,
     linkInviteeChanges: true,
     workspaceName: "Acme",
     brand: null,
+    appearance: {
+      nameShown: "hostAndWorkspace",
+      customName: null,
+      imageShown: "workspaceLogo",
+      imageKey: null,
+      accentColor: null,
+    },
     locale: null,
     cancelledBy: null,
     cancelReason: null,

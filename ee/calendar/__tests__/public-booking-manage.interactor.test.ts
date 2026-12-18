@@ -90,12 +90,18 @@ describe("ReadPublicBookingManageInteractor", () => {
       booking: {
         title: "Intro call",
         hostName: "Test User",
-        workspaceName: "Acme",
+        identity: {
+          primary: "Test User",
+          secondary: "Acme",
+          image: { kind: "initials", name: "Test User" },
+        },
+        showDuration: true,
         inviteeName: "Ada Lovelace",
         startsAt: STARTS_AT.toISOString(),
         endsAt: "2026-11-20T09:30:00.000Z",
         durationMinutes: 30,
         horizonDays: 30,
+        horizonEndsAt: "2026-12-16T10:00:00.000Z",
         state: "upcoming",
         cancelledByHost: false,
         cancelReason: null,
@@ -395,7 +401,10 @@ describe("ReschedulePublicBookingInteractor", () => {
     const booking = setup.booking ?? bookingRow();
     const built = access({ ...setup, booking });
     const tools = changeTools(booking);
-    const availability = { isOpen: vi.fn().mockResolvedValue(true) };
+    const availability = {
+      isOpen: vi.fn().mockResolvedValue(true),
+      liveCheck: vi.fn<() => Promise<"free" | "busy" | "unknown">>().mockResolvedValue("free"),
+    };
     const writer = { update: vi.fn().mockResolvedValue({ ok: true }) };
     const records = { moveBookingRecord: vi.fn().mockResolvedValue(true) };
     const interactor = new ReschedulePublicBookingInteractor(
@@ -479,6 +488,25 @@ describe("ReschedulePublicBookingInteractor", () => {
     expect(await interactor.invoke(INPUT)).toEqual({ status: "slotTaken" });
     expect(writer.update).not.toHaveBeenCalled();
     expect(announcer.changed).not.toHaveBeenCalled();
+  });
+
+  it("answers slotTaken when the provider shows the new time busy, without counting the booking's own event", async () => {
+    const { interactor, availability, reservations, writer } = reschedule();
+    availability.liveCheck.mockResolvedValue("busy");
+
+    expect(await interactor.invoke(INPUT)).toEqual({ status: "slotTaken" });
+    expect(availability.liveCheck).toHaveBeenCalledWith(expect.anything(), new Date(INPUT.startsAt), [
+      eventRow().unipileEventId,
+    ]);
+    expect(reservations.moveHosted).not.toHaveBeenCalled();
+    expect(writer.update).not.toHaveBeenCalled();
+  });
+
+  it("moves on the stored calendar when the provider cannot be reached", async () => {
+    const { interactor, availability } = reschedule();
+    availability.liveCheck.mockResolvedValue("unknown");
+
+    expect(await interactor.invoke(INPUT)).toMatchObject({ status: "rescheduled" });
   });
 
   it("answers slotTaken for the time the booking already has", async () => {

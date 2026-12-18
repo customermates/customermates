@@ -11,9 +11,10 @@ import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 
 import type { BookingLinkRepo } from "./booking-link.repo";
+import type { HostCalendarReader } from "./booking-link-dto";
 
 import { type BookingLinkDto, type BookingLinkIdData, BookingLinkIdSchema, BookingLinkSchema } from "./booking.schema";
-import { toBookingLinkDto } from "./booking-link-dto";
+import { toBookingLinkDtos } from "./booking-link-dto";
 
 @TenantInteractor({ resource: Resource.inboxMessages, read: true })
 export class GetBookingLinkByIdInteractor extends AuthenticatedInteractor<BookingLinkIdData, BookingLinkDto> {
@@ -21,6 +22,7 @@ export class GetBookingLinkByIdInteractor extends AuthenticatedInteractor<Bookin
     private repo: BookingLinkRepo,
     private entitlements: EntitlementService,
     private baseUrl: string,
+    private calendars: HostCalendarReader,
   ) {
     super();
   }
@@ -34,6 +36,8 @@ export class GetBookingLinkByIdInteractor extends AuthenticatedInteractor<Bookin
     const row = await this.repo.find(data.id);
     if (!row) return failNotFound(CustomErrorCode.bookingLinkNotFound, ["id"]);
 
-    return { ok: true as const, data: toBookingLinkDto(row, this.baseUrl) };
+    const [item] = await toBookingLinkDtos([row], this.baseUrl, this.calendars);
+
+    return { ok: true as const, data: item.dto };
   }
 }

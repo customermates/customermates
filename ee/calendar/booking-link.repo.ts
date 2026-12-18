@@ -1,5 +1,11 @@
-import type { StoredBrand } from "@/features/workspace-brand/workspace-brand.repo";
-import type { BookingAssignmentKind, BookingLinkRow, WorkspaceBookingLinkRow } from "./booking.schema";
+import type { BrandLogoWrite, StoredBrand, StoredBrandLogo } from "@/features/workspace-brand/workspace-brand.repo";
+import type {
+  BookingAssignmentKind,
+  BookingImageShownKind,
+  BookingLinkRow,
+  BookingNameShownKind,
+  WorkspaceBookingLinkRow,
+} from "./booking.schema";
 
 export type BookingHostWrite = { userId: string; calendarId: string };
 
@@ -23,12 +29,24 @@ export type BookingLinkWrite = {
   enabled: boolean;
   assignment: BookingAssignmentKind;
   inviteeChanges: boolean;
+  nameShown: BookingNameShownKind;
+  customName: string | null;
+  imageShown: BookingImageShownKind;
+  showDuration: boolean;
+  showVideo: boolean;
+  accentColor: string | null;
+  bookableFrom: string | null;
+  bookableUntil: string | null;
+  blockedDates: string[];
+  excludedCalendarIds: string[];
+  image?: BrandLogoWrite | null;
 };
 
-export type BookingHostCandidate = { userId: string; name: string; calendarId: string };
+export type BookingHostCandidate = { userId: string; name: string; calendarId: string; avatarUrl: string | null };
 
 export type BookingLinkLookup = BookingLinkRow & {
   hostName: string;
+  hostAvatarUrl: string | null;
   workspaceName: string | null;
   brand: StoredBrand | null;
   companyDeleting: boolean;
@@ -49,4 +67,5 @@ export abstract class BookingLinkRepo {
   abstract delete(id: string, now: Date): Promise<boolean>;
   abstract countUpcomingConfirmed(id: string, now: Date): Promise<number>;
   abstract findByTokenUnscoped(token: string): Promise<BookingLinkLookup | null>;
+  abstract findImageByKeyUnscoped(imageKey: string): Promise<StoredBrandLogo | null>;
 }

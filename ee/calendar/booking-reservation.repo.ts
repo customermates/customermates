@@ -1,4 +1,5 @@
 import type { StoredBrand } from "@/features/workspace-brand/workspace-brand.repo";
+import type { BookingAppearance } from "./booking-appearance";
 import type { BusyInterval } from "./free-slots";
 
 export type BookingReservationInput = {
@@ -58,10 +59,12 @@ export type BookingRow = {
   hostUserId: string;
   hostName: string;
   hostEmail: string;
+  hostAvatarUrl: string | null;
   manageToken: string;
   linkInviteeChanges: boolean;
   workspaceName: string | null;
   brand: StoredBrand | null;
+  appearance: BookingAppearance;
   locale: string | null;
   cancelledBy: "invitee" | "host" | null;
   cancelReason: string | null;

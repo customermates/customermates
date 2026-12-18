@@ -90,6 +90,8 @@ import { PrismaCalendarRepo } from "@/ee/calendar/prisma-calendar.repository";
 import { resolveUserLocale } from "@/i18n/user-locale";
 import { BookingAnnouncer } from "@/ee/calendar/booking-announcer";
 import { BookingAvailability, type HostRunner } from "@/ee/calendar/booking-availability";
+import { LiveBusyReader } from "@/ee/calendar/live-busy.reader";
+import { ReadBookingImageInteractor } from "@/ee/calendar/read-booking-image.interactor";
 import { BookingEventSync } from "@/ee/calendar/booking-event-sync";
 import { CancelPublicBookingInteractor } from "@/ee/calendar/cancel-public-booking.interactor";
 import { GetUpcomingBookingsInteractor } from "@/ee/calendar/get-upcoming-bookings.interactor";
@@ -1995,7 +1997,14 @@ const getBookingRepo = () => new PrismaBookingRepo();
 const getCalendarEventWriter = () => new CalendarEventWriter(getMessagingService(), getCalendarRepo());
 const getBusyTimeReader = () => new BusyTimeReader(new PrismaPlannerPersonalEventsRepo("own"));
 const runAsBookingHost: HostRunner = (userId, work) => publicTenant.run(userId, work, () => Promise.resolve(null));
-const getBookingAvailability = () => new BookingAvailability(getBusyTimeReader(), getBookingRepo(), runAsBookingHost);
+const getLiveBusyReader = () =>
+  new LiveBusyReader(
+    () => getCalendarWriteAccessRepo(),
+    (input) => getMessagingService().listCalendarEvents({ ...input, expandRecurring: true }),
+  );
+const getBookingAvailability = () =>
+  new BookingAvailability(getBusyTimeReader(), getBookingRepo(), runAsBookingHost, getLiveBusyReader());
+export const getReadBookingImageInteractor = () => new ReadBookingImageInteractor(getBookingRepo());
 const getBookingAnnouncer = () =>
   new BookingAnnouncer(getEventService(), getNotificationService(), async (locale, kind, values) => {
     const t = await getTranslator(locale, "Booking.hostNotice");
@@ -2083,7 +2092,7 @@ export const getCancelMeetingInteractor = () =>
 export const getGetUpcomingBookingsInteractor = () =>
   new GetUpcomingBookingsInteractor(getBookingRepo(), getEntitlementService());
 export const getGetBookingLinksInteractor = () =>
-  new GetBookingLinksInteractor(getBookingRepo(), getEntitlementService(), env.BASE_URL);
+  new GetBookingLinksInteractor(getBookingRepo(), getEntitlementService(), env.BASE_URL, getCalendarWriteAccessRepo());
 export const getGetWorkspaceBookingLinksInteractor = () =>
   new GetWorkspaceBookingLinksInteractor(
     getBookingRepo(),
@@ -2093,7 +2102,12 @@ export const getGetWorkspaceBookingLinksInteractor = () =>
     getCalendarWriteAccessRepo(),
   );
 export const getGetBookingLinkByIdInteractor = () =>
-  new GetBookingLinkByIdInteractor(getBookingRepo(), getEntitlementService(), env.BASE_URL);
+  new GetBookingLinkByIdInteractor(
+    getBookingRepo(),
+    getEntitlementService(),
+    env.BASE_URL,
+    getCalendarWriteAccessRepo(),
+  );
 export const getSaveBookingLinkInteractor = () =>
   new SaveBookingLinkInteractor(
     getBookingRepo(),

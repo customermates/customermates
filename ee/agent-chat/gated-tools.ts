@@ -81,8 +81,8 @@ const INTERNAL_APPROVAL_POLICY: Record<string, AgentApprovalPolicy> = {
     readOnlyActions: ["options", "slots"],
   },
   manage_booking_links: {
-    approvalFreeActions: ["list", "get"],
-    readOnlyActions: ["list", "get"],
+    approvalFreeActions: ["list", "get", "upcoming", "slots", "brand"],
+    readOnlyActions: ["list", "get", "upcoming", "slots", "brand"],
   },
   manage_wiki_pages: {
     approvalFreeActions: ["list", "search", "get", "links", "gaps", "create", "update"],

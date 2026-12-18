@@ -13,7 +13,7 @@ import type { BookingLinkRepo } from "./booking-link.repo";
 import type { CalendarWriteAccessRepo } from "./calendar-write-access.repo";
 
 import { type WorkspaceBookingLinkList, WorkspaceBookingLinkListSchema } from "./booking.schema";
-import { toBookingLinkDto } from "./booking-link-dto";
+import { toBookingLinkDtos } from "./booking-link-dto";
 
 @AllowInDemoMode
 @TenantInteractor({ resource: Resource.inboxMessages, read: true })
@@ -23,7 +23,7 @@ export class GetWorkspaceBookingLinksInteractor extends AuthenticatedInteractor<
     private entitlements: EntitlementService,
     private baseUrl: string,
     private availability: Pick<BookingAvailability, "busyTimeIncomplete">,
-    private members: Pick<CalendarWriteAccessRepo, "listMemberCalendars">,
+    private members: Pick<CalendarWriteAccessRepo, "listMemberCalendars" | "listHostCalendars">,
     private now: () => Date = () => new Date(),
   ) {
     super();
@@ -45,14 +45,23 @@ export class GetWorkspaceBookingLinksInteractor extends AuthenticatedInteractor<
           .filter((member) => member.userId !== this.user.id)
           .map(({ userId, name }) => ({ userId, name }))
       : [];
+    const items = await toBookingLinkDtos(rows, this.baseUrl, this.members);
+    const choices = await this.members.listHostCalendars([this.user.id, ...hostCandidates.map((host) => host.userId)]);
 
     return {
       ok: true as const,
       data: {
         hostCandidates,
+        calendarChoices: choices.map(({ id, name, accountLabel, userId, hostName }) => ({
+          id,
+          name,
+          accountLabel,
+          hostUserId: userId,
+          hostName,
+        })),
         busyTimeIncomplete: live.length > 0 && (await this.availability.busyTimeIncomplete(live, this.now())),
-        items: rows.map((row) => ({
-          ...toBookingLinkDto(row, this.baseUrl),
+        items: items.map(({ row, dto }) => ({
+          ...dto,
           ownerName: row.ownerName,
           own: row.userId === this.user.id,
         })),

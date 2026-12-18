@@ -675,6 +675,7 @@ export class MessagingService {
     offset?: number;
     limit?: number;
     start?: string;
+    end?: string;
     expandRecurring?: boolean;
   }) {
     return requestData(
@@ -683,7 +684,13 @@ export class MessagingService {
         query:
           input.cursor != null
             ? { cursor: input.cursor, limit: input.limit }
-            : { offset: input.offset, limit: input.limit, start: input.start, expand_recurring: input.expandRecurring },
+            : {
+                offset: input.offset,
+                limit: input.limit,
+                start: input.start,
+                ...(input.end ? { end: input.end } : {}),
+                expand_recurring: input.expandRecurring,
+              },
       }),
     );
   }

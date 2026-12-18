@@ -92,6 +92,9 @@ exports[`gated-tools > snapshots the surface so new tools and actions force a co
   "manage_booking_links": [
     "list",
     "get",
+    "upcoming",
+    "slots",
+    "brand",
   ],
   "manage_calendar": [
     "options",

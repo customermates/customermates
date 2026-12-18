@@ -10486,7 +10486,7 @@
     {
       "name": "manage_booking_links",
       "title": "Manage public booking pages",
-      "description": "Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. A booking link carries the meeting duration, a buffer, minimum notice, how many days ahead slots are offered, working hours in a time zone, an optional video link and the visitor questions. Each question is a field of recordTypeId, the list that receives one record per booking; personTypeId names the list whose record is found or created for the visitor, one per email, and personRelationshipId the relationship of the booking list that links each booking record to that person (null links nothing). calendarId is the id of one of the caller's writable calendars; personTypeId, personRelationshipId, recordTypeId and startFieldId are the stable ids of lists, relationships and fields of the record model. save with an id changes only the keys sent, and questions and workingHours replace the whole value. The page shows free slots from the synced calendars and creates the calendar event, the Person and the record when someone books; every booking also emits the form.submitted event, so rules can react. assignment roundRobin with hostUserIds (administrators only, members with a connected calendar) shares a page: a time is offered when any host is free and the free host with the fewest upcoming bookings gets the meeting. With inviteeChanges the visitor can cancel or move the booking through a private link in the invitation; a cancelled or moved booking emits the booking.changed event. delete permanently removes the link and its booking history; meetings already booked stay in the calendar.",
+      "description": "Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. A booking link carries the meeting duration, a buffer, minimum notice, how many days ahead slots are offered, working hours in a time zone, an optional video link and the visitor questions. Each question is a field of recordTypeId, the list that receives one record per booking; personTypeId names the list whose record is found or created for the visitor, one per email, and personRelationshipId the relationship of the booking list that links each booking record to that person (null links nothing). calendarId is the id of one of the caller's writable calendars; personTypeId, personRelationshipId, recordTypeId and startFieldId are the stable ids of lists, relationships and fields of the record model. save with an id changes only the keys sent, and questions and workingHours replace the whole value. The page shows free slots from the synced calendars and creates the calendar event, the Person and the record when someone books; every booking also emits the form.submitted event, so rules can react. assignment roundRobin with hostUserIds (administrators only, members with a connected calendar) shares a page: a time is offered when any host is free and the free host with the fewest upcoming bookings gets the meeting. With inviteeChanges the visitor can cancel or move the booking through a private link in the invitation; a cancelled or moved booking emits the booking.changed event. Appearance: nameShown, customName, imageShown (with image for an uploaded picture), showDuration, showVideo and accentColor decide what the page, its confirmation, its manage page and the confirmation, reminder, reschedule and cancellation emails show. Availability: bookableFrom and bookableUntil (dates in the page's time zone), blockedDates and excludedCalendarIds; conflictCalendars on each link lists every synced calendar of its hosts and whether it is checked. All calendars are checked unless excluded, also on roundRobin pages, where each host's own calendars are listed separately. Right before a booking or a move is committed the hosts' Google or Microsoft calendar is also read live; when the provider cannot be reached the synced calendar decides. enabled false pauses a page. delete permanently removes the link and its booking history; meetings already booked stay in the calendar. upcoming lists the upcoming bookings of the caller's pages (an administrator sees the whole workspace); slots returns free times to move one booking to, reschedule_booking moves it and cancel_booking cancels it, and both email the visitor. brand returns the workspace logo and accent colour, and save_brand changes them (administrators); booking pages and public forms show them.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -10497,14 +10497,149 @@
               "list",
               "get",
               "save",
-              "delete"
+              "delete",
+              "upcoming",
+              "slots",
+              "cancel_booking",
+              "reschedule_booking",
+              "brand",
+              "save_brand"
             ],
-            "description": "list returns the caller's booking links; get: id; save: id, calendarId, title, description, durationMinutes, bufferMinutes, minNoticeMinutes, horizonDays, timeZone, workingHours, withVideo, personTypeId, personRelationshipId, recordTypeId, startFieldId, questions, successMessage, enabled, assignment, inviteeChanges, hostUserIds; delete: id."
+            "description": "list returns the caller's booking links; get: id; save: id, calendarId, title, description, durationMinutes, bufferMinutes, minNoticeMinutes, horizonDays, timeZone, workingHours, withVideo, personTypeId, personRelationshipId, recordTypeId, startFieldId, questions, successMessage, enabled, assignment, inviteeChanges, hostUserIds, nameShown, customName, imageShown, image, showDuration, showVideo, accentColor, bookableFrom, bookableUntil, blockedDates, excludedCalendarIds; delete: id; upcoming returns the upcoming bookings; slots: bookingId, from, days; cancel_booking: bookingId, reason; reschedule_booking: bookingId, startsAt; brand returns the workspace logo and accent colour; save_brand: accentColor, logo."
           },
           "id": {
             "description": "get, delete and save: the booking link; omit it on save to create a new link.",
             "type": "string",
             "format": "uuid"
+          },
+          "bookingId": {
+            "description": "slots, cancel_booking and reschedule_booking: a booking from the upcoming action.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "description": "cancel_booking only: shown to the visitor in the cancellation email; empty sends none.",
+            "default": "",
+            "type": "string",
+            "maxLength": 500
+          },
+          "startsAt": {
+            "description": "reschedule_booking only: the new start, one of the times the slots action returns.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "from": {
+            "description": "slots only: the first instant to consider.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "days": {
+            "description": "slots only: how many days to search, 14 by default.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31
+          },
+          "nameShown": {
+            "type": "string",
+            "enum": [
+              "host",
+              "workspace",
+              "hostAndWorkspace",
+              "custom",
+              "none"
+            ]
+          },
+          "customName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "imageShown": {
+            "type": "string",
+            "enum": [
+              "workspaceLogo",
+              "hostPhoto",
+              "uploaded",
+              "initials",
+              "none"
+            ]
+          },
+          "image": {
+            "description": "save only: the page image as base64, PNG, JPEG or WebP, at most 512 KB; set imageShown to uploaded to show it. Null removes it.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "showDuration": {
+            "type": "boolean"
+          },
+          "showVideo": {
+            "type": "boolean"
+          },
+          "accentColor": {
+            "description": "save: the page's own colour as #rrggbb, null for the workspace colour; save_brand: the workspace accent colour, null removes it.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bookableFrom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bookableUntil": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "blockedDates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "excludedCalendarIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "logo": {
+            "description": "save_brand only: the workspace logo as base64, PNG, JPEG or WebP, at most 512 KB. Null removes it. It shows on booking pages, public forms and their emails.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "calendarId": {
             "type": "string",
@@ -10655,6 +10790,34 @@
           },
           "deleted": {
             "type": "object"
+          },
+          "bookings": {
+            "type": "array"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "slots": {
+            "type": "array"
+          },
+          "nextFrom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "change": {
+            "type": "object"
+          },
+          "brand": {
+            "type": "object"
+          },
+          "untrustedTextHandling": {
+            "type": "string"
           }
         },
         "required": [

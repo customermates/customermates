@@ -20,7 +20,10 @@ const CONFIRMATION_CALLS: readonly (readonly [toolName: string, call: string])[]
   ["manage_forms", "the create, update and disable actions of manage_forms"],
   ["manage_incoming_webhooks", "the create, update and delete actions of manage_incoming_webhooks"],
   ["schedule_meeting", "the create, update and cancel actions of schedule_meeting"],
-  ["manage_booking_links", "the save and delete actions of manage_booking_links"],
+  [
+    "manage_booking_links",
+    "the save, delete, cancel_booking, reschedule_booking and save_brand actions of manage_booking_links",
+  ],
   ["create_workspace", "create_workspace"],
   ["manage_roles", "the delete action of manage_roles"],
   ["manage_wiki_pages", "the delete action of manage_wiki_pages"],

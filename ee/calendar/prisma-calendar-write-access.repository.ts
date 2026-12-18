@@ -7,6 +7,7 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import type {
   CalendarWriteAccessRepo,
   CalendarWriteAccounts,
+  HostCalendar,
   MemberCalendar,
   WritableCalendarRow,
   WritableEventRow,
@@ -106,6 +107,47 @@ export class PrismaCalendarWriteAccessRepo extends TenantRepository implements C
     }
 
     return [...first.values()].sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
+  }
+
+  async listHostCalendars(userIds: string[]): Promise<HostCalendar[]> {
+    const ids = [...new Set(userIds)];
+    if (!ids.length) return [];
+    const rows = await this.prisma.calendar.findMany({
+      where: {
+        companyId: this.companyId,
+        connectedAccount: {
+          is: {
+            companyId: this.companyId,
+            userId: { in: ids },
+            hasCalendar: true,
+            provider: { in: CALENDAR_PROVIDERS },
+          },
+        },
+      },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
+      take: 500,
+      select: {
+        id: true,
+        name: true,
+        connectedAccount: {
+          select: {
+            userId: true,
+            emailAddress: true,
+            displayName: true,
+            user: { select: { firstName: true, lastName: true } },
+          },
+        },
+      },
+    });
+
+    return rows
+      .map(({ connectedAccount: account, ...calendar }) => ({
+        ...calendar,
+        accountLabel: account.emailAddress ?? account.displayName,
+        userId: account.userId,
+        hostName: `${account.user.firstName} ${account.user.lastName}`.trim(),
+      }))
+      .sort((left, right) => ids.indexOf(left.userId) - ids.indexOf(right.userId));
   }
 
   async findOwnCalendar(calendarId: string): Promise<WritableCalendarRow | null> {

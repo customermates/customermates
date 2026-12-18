@@ -1,6 +1,8 @@
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
-import { publicBrand } from "@/features/workspace-brand/workspace-brand.schema";
 import { ConnectedAccountStatus } from "@/generated/prisma";
+
+import { bookingBrand, bookingRowIdentity } from "./booking-appearance";
+import { bookingHorizonEnd } from "./booking-availability";
 
 import type { CalendarWriteAccessRepo } from "./calendar-write-access.repo";
 import type { OpenBooking, PublicBookingAccess } from "./public-booking-access";
@@ -54,19 +56,21 @@ export class ReadPublicBookingManageInteractor {
           booking: {
             title: link.title,
             hostName: booking.hostName,
-            workspaceName: link.workspaceName,
+            identity: bookingRowIdentity(booking),
+            showDuration: link.showDuration,
             inviteeName: booking.inviteeName,
             startsAt: booking.startsAt.toISOString(),
             endsAt: booking.endsAt.toISOString(),
             durationMinutes: link.durationMinutes,
             horizonDays: link.horizonDays,
+            horizonEndsAt: bookingHorizonEnd(link, now).toISOString(),
             state: managedBookingState(opened, now),
             cancelledByHost,
             cancelReason: cancelledByHost ? booking.cancelReason : null,
             canCancel: inviteeMayCancel(opened, now),
             canReschedule: event?.accountStatus === ConnectedAccountStatus.ok,
             bookAgainToken: link.enabled ? link.token : null,
-            brand: publicBrand(link.brand),
+            brand: bookingBrand(link, link.brand),
           },
         };
       },
