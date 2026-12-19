@@ -1868,7 +1868,7 @@ model BookingLink {
   /// The text shown when nameShown is custom.
   customName           String?   @db.VarChar(80)
   imageShown           BookingImageShown @default(workspaceLogo)
-  /// The uploaded image shown when imageShown is uploaded: PNG, JPEG or WebP, at most 512 KB.
+  /// The uploaded image shown when imageShown is uploaded: PNG, JPEG or WebP, at most 512 KB. Never selected with the page; only the image route reads it by imageKey.
   image                Bytes?
   imageType            String?   @db.VarChar(32)
   imageKey             String?   @unique @db.VarChar(64)

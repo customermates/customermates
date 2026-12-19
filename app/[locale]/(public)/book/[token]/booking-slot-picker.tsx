@@ -9,14 +9,23 @@ import { CalendarSearch } from "lucide-react";
 
 import { bookingMonthEnd, loadBookingSlots, needsMoreBookingSlots } from "./booking-slot-pages";
 import { BookingTimeZonePicker } from "./booking-time-zone-picker";
+import { BOOKING_ROW_HEIGHT, BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Spinner } from "@/components/ui/spinner";
+import { ButtonSpinner } from "@/components/ui/spinner";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
-import { calendarDateOf } from "@/features/record-calendar/calendar-date";
+import { parseLocalDay } from "@/components/forms/iso-date-values";
+import { prefersReducedMotion } from "@/components/scroll/use-scroll-return";
+import {
+  calendarDateInstant,
+  calendarDateOf,
+  calendarDateParts,
+  endOfCalendarMonth,
+  startOfCalendarMonth,
+} from "@/features/record-calendar/calendar-date";
 import { zonedDate } from "@/features/record-calendar/zoned-time";
 
 export type BookingSlotReader = (from: string | undefined) => Promise<PublicBookingSlotsResult>;
@@ -102,16 +111,8 @@ type Props = {
   onMonth: (month: Date) => void;
 };
 
-function dayOf(date: string): Date {
-  return new Date(Number(date.slice(0, 4)), Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10)));
-}
-
-function monthKey(day: Date): string {
-  return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}`;
-}
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+function monthStartOf(day: Date): string {
+  return calendarDateOf(day.getFullYear(), day.getMonth() + 1, 1);
 }
 
 const CALENDAR_CLASS = cn(
@@ -140,7 +141,7 @@ export function BookingSlotsSkeleton() {
       role="status"
     >
       <div className="flex flex-col gap-3">
-        <div className="flex h-11 items-center justify-between @2xl/booking:h-10">
+        <div className={cn("flex items-center justify-between", BOOKING_ROW_HEIGHT)}>
           <Skeleton className="size-8" />
 
           <Skeleton className="h-4 w-28" />
@@ -150,7 +151,7 @@ export function BookingSlotsSkeleton() {
 
         <div className="grid grid-cols-7 gap-1">
           {Array.from({ length: 35 }, (_, index) => (
-            <Skeleton key={index} className="h-11 @2xl/booking:h-10" />
+            <Skeleton key={index} className={BOOKING_ROW_HEIGHT} />
           ))}
         </div>
       </div>
@@ -160,7 +161,7 @@ export function BookingSlotsSkeleton() {
 
         <div className="grid grid-cols-3 gap-2 @2xl/booking:grid-cols-1">
           {Array.from({ length: 6 }, (_, index) => (
-            <Skeleton key={index} className="h-11 @2xl/booking:h-10" />
+            <Skeleton key={index} className={BOOKING_ROW_HEIGHT} />
           ))}
         </div>
       </div>
@@ -199,13 +200,15 @@ export function BookingSlotPicker({
 
   const dates = useMemo(() => [...byDate.keys()].sort(), [byDate]);
   const selectedDate = date && byDate.has(date) ? date : (dates[0] ?? null);
-  const selectedDay = selectedDate ? dayOf(selectedDate) : undefined;
+  const selectedDay = parseLocalDay(selectedDate ?? undefined);
   const shownMonth = month ?? selectedDay ?? openedAt;
-  const shownMonthKey = monthKey(shownMonth);
-  const monthDates = dates.filter((key) => key.startsWith(shownMonthKey));
-  const dayDate = selectedDate && selectedDate.startsWith(shownMonthKey) ? selectedDate : (monthDates[0] ?? null);
+  const shownMonthStart = monthStartOf(shownMonth);
+  const shownMonthEnd = endOfCalendarMonth(shownMonthStart);
+  const monthDates = dates.filter((key) => startOfCalendarMonth(key) === shownMonthStart);
+  const dayDate =
+    selectedDate && startOfCalendarMonth(selectedDate) === shownMonthStart ? selectedDate : (monthDates[0] ?? null);
   const daySlots = dayDate ? (byDate.get(dayDate) ?? []) : [];
-  const nextFreeDate = dates.find((key) => key > `${shownMonthKey}-31`) ?? null;
+  const nextFreeDate = dates.find((key) => key > shownMonthEnd) ?? null;
   const horizonEnd = new Date(horizonEndsAt);
   const lastMonth = new Date(horizonEnd.getFullYear(), horizonEnd.getMonth(), 1);
   const dayHeading = daySlots[0]
@@ -216,7 +219,9 @@ export function BookingSlotPicker({
   const timeLabel = (iso: string) =>
     new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone }).format(new Date(iso));
   const shortDate = (key: string) =>
-    new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "long" }).format(dayOf(key));
+    new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "long", timeZone: "UTC" }).format(
+      calendarDateInstant(key),
+    );
   const monthName = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(shownMonth);
 
   useEffect(() => {
@@ -234,9 +239,9 @@ export function BookingSlotPicker({
   }
 
   function jumpTo(key: string) {
-    const day = dayOf(key);
+    const { year, month: monthNumber } = calendarDateParts(key);
     setDate(key);
-    showMonthOf(new Date(day.getFullYear(), day.getMonth(), 1));
+    showMonthOf(new Date(year, monthNumber - 1, 1));
     onSelect(null);
   }
 
@@ -252,13 +257,13 @@ export function BookingSlotPicker({
           endMonth={lastMonth}
           mode="single"
           month={shownMonth}
-          selected={dayDate ? dayOf(dayDate) : undefined}
+          selected={parseLocalDay(dayDate ?? undefined)}
           startMonth={openedAt}
           onMonthChange={showMonthOf}
           onSelect={(day) => {
             if (!day) return;
             setDate(calendarDateOf(day.getFullYear(), day.getMonth() + 1, day.getDate()));
-            if (monthKey(day) !== shownMonthKey) showMonthOf(new Date(day.getFullYear(), day.getMonth(), 1));
+            if (monthStartOf(day) !== shownMonthStart) showMonthOf(new Date(day.getFullYear(), day.getMonth(), 1));
             onSelect(null);
             setScrollRequest((count) => count + 1);
           }}
@@ -275,14 +280,14 @@ export function BookingSlotPicker({
         {loadingMore && emptyMonth ? (
           <div className="flex flex-col gap-3" data-booking-loading-month="">
             <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status">
-              <Spinner aria-hidden aria-label={t("PublicBooking.loadingMore")} className="size-3.5" />
+              <ButtonSpinner className="size-3.5" />
 
               {t("PublicBooking.loadingMore")}
             </p>
 
             <div className="grid grid-cols-3 gap-2 @2xl/booking:grid-cols-1">
               {Array.from({ length: 6 }, (_, index) => (
-                <Skeleton key={index} className="h-11 @2xl/booking:h-10" />
+                <Skeleton key={index} className={BOOKING_ROW_HEIGHT} />
               ))}
             </div>
           </div>
@@ -300,7 +305,7 @@ export function BookingSlotPicker({
 
             {nextFreeDate ? (
               <Button
-                className="h-11 @2xl/booking:h-9"
+                className={BOOKING_TOUCH_TARGET}
                 data-booking-next-free=""
                 variant="secondary"
                 onClick={() => jumpTo(nextFreeDate)}
@@ -309,7 +314,7 @@ export function BookingSlotPicker({
               </Button>
             ) : !complete && shownMonth < lastMonth ? (
               <Button
-                className="h-11 @2xl/booking:h-9"
+                className={BOOKING_TOUCH_TARGET}
                 data-booking-next-month=""
                 variant="secondary"
                 onClick={() => showMonthOf(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + 1, 1))}
@@ -332,7 +337,7 @@ export function BookingSlotPicker({
               <Button
                 key={item.startsAt}
                 aria-pressed={selected?.startsAt === item.startsAt}
-                className="h-11 w-full tabular-nums @2xl/booking:h-10"
+                className={cn("w-full tabular-nums", BOOKING_ROW_HEIGHT)}
                 data-slot-start={item.startsAt}
                 variant={selected?.startsAt === item.startsAt ? "default" : "secondary"}
                 onClick={() => onSelect(item)}
@@ -345,7 +350,7 @@ export function BookingSlotPicker({
 
         {loadingMore && !emptyMonth ? (
           <p className="flex items-center gap-2 text-xs text-muted-foreground" role="status">
-            <Spinner aria-hidden aria-label={t("PublicBooking.loadingMore")} className="size-3" />
+            <ButtonSpinner className="size-3" />
 
             {t("PublicBooking.loadingMore")}
           </p>

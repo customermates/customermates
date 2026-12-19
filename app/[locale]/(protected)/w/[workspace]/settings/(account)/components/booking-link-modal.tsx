@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useIsWiderThan } from "@/hooks/use-media-query";
+import { timeZoneLabel } from "@/app/[locale]/(public)/book/[token]/booking-time-zones";
 import { BookingPreview } from "../../../calendar/components/booking/booking-preview";
 import { BookingAppearanceFields } from "./booking-appearance-fields";
 import { BookingAvailabilityFields } from "./booking-availability-fields";
@@ -41,7 +42,7 @@ export const BookingLinkModal = observer(() => {
   const wide = useIsWiderThan("lg");
   const { form, setup } = store;
   const timeZones = useMemo(
-    () => ["UTC", ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: value.replace(/_/gu, " ") })),
+    () => ["UTC", ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: timeZoneLabel(value) })),
     [],
   );
   const recordList = store.selectedRecordList;
@@ -89,7 +90,9 @@ export const BookingLinkModal = observer(() => {
 
                 <BookingAppearanceFields />
 
-                <p className="pt-2 text-sm font-semibold">{t("Booking.availability.title")}</p>
+                <h3 className="pt-2 text-sm font-semibold" id="booking-availability-title">
+                  {t("Booking.availability.title")}
+                </h3>
 
                 {setup.calendars.length > 1 || store.calendarMissing ? (
                   <FormSelect

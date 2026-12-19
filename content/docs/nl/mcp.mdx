@@ -478,9 +478,9 @@ Lees en wijzig je persoonlijke agenda: options toont de lijsten met datumvelden 
 
 #### `manage_forms`
 
-Eén tool met een `action`-schakelaar: list, get, fields, create, update, disable. Een formulier is een openbare pagina, met een iframe-code om in te sluiten, waarmee iedereen zonder in te loggen een record aan een lijst kan toevoegen. `fields` geeft de velden die een formulier kan gebruiken en de lijsten met personen waaruit het een persoon kan koppelen (gevonden of aangemaakt via e-mail, één persoon per e-mailadres); lees het vóór create. create en update nemen de hele definitie in `config`: titel, beschrijving, knoplabel, velden met label, helptekst en verplicht-vlag, toestemmingstekst met privacylink, succesbericht of doorverwijzing en taal; update vervangt haar en disable zet de link meteen uit. Een lijst heeft één formulier. Inzendingen maken het record aan als het lid dat het formulier het laatst aanzette, met het formulier als bron. Het Free-abonnement beperkt de inzendingen per maand en toont een badge. Vraagt Aanmaken op Openbare links en toegestane openbare links in de instellingen van de werkruimte.
+Eén tool met een `action`-schakelaar: list, get, fields, create, update, disable, brand, save_brand. brand en save_brand lezen en wijzigen het logo en de accentkleur van de werkruimte die formulieren, boekingspagina's en hun e-mails tonen. Een formulier is een openbare pagina, met een iframe-code om in te sluiten, waarmee iedereen zonder in te loggen een record aan een lijst kan toevoegen. `fields` geeft de velden die een formulier kan gebruiken en de lijsten met personen waaruit het een persoon kan koppelen (gevonden of aangemaakt via e-mail, één persoon per e-mailadres); lees het vóór create. create en update nemen de hele definitie in `config`: titel, beschrijving, knoplabel, velden met label, helptekst en verplicht-vlag, toestemmingstekst met privacylink, succesbericht of doorverwijzing en taal; update vervangt haar en disable zet de link meteen uit. Een lijst heeft één formulier. Inzendingen maken het record aan als het lid dat het formulier het laatst aanzette, met het formulier als bron. Het Free-abonnement beperkt de inzendingen per maand en toont een badge. Vraagt Aanmaken op Openbare links en toegestane openbare links in de instellingen van de werkruimte.
 
-**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `typeId`, `name`, `enabled`, `config`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `typeId`, `name`, `enabled`, `config`, `accentColor`, `logo`.
 {/* /mcp-catalog */}
 
 ### Kennisbank [#workspace-wiki]
@@ -580,9 +580,9 @@ Maak, verplaats en annuleer afspraken in de gekoppelde Google- of Microsoft-agen
 
 #### `manage_booking_links`
 
-Toon, maak, wijzig, pauzeer en verwijder openbare boekingspagina's waarmee iedereen een afspraak in de agenda van de aanroeper kan boeken, met hun weergave en beschikbaarheid; toon, verplaats en annuleer komende boekingen; lees en wijzig het logo en de accentkleur van de werkruimte.
+Toon, maak, wijzig, pauzeer en verwijder openbare boekingspagina's waarmee iedereen een afspraak in de agenda van de aanroeper kan boeken, met hun weergave en beschikbaarheid; toon, verplaats en annuleer komende boekingen.
 
-**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `logo`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Onomkeerbaar of verwijdert gegevens.** Verplicht: `action`. Optioneel: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Social posts [#social-posts]

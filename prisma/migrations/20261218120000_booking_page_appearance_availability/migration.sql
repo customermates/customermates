@@ -15,7 +15,7 @@ ALTER TABLE "BookingLink"
   ADD COLUMN "accentColor" VARCHAR(7),
   ADD COLUMN "bookableFrom" VARCHAR(10),
   ADD COLUMN "bookableUntil" VARCHAR(10),
-  ADD COLUMN "blockedDates" TEXT[] DEFAULT ARRAY[]::TEXT[],
-  ADD COLUMN "excludedCalendarIds" TEXT[] DEFAULT ARRAY[]::TEXT[];
+  ADD COLUMN "blockedDates" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+  ADD COLUMN "excludedCalendarIds" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
 
 CREATE UNIQUE INDEX "BookingLink_imageKey_key" ON "BookingLink"("imageKey");

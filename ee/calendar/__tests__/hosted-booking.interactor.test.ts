@@ -101,7 +101,7 @@ function build(setup: Setup = {}) {
   };
   const availability = {
     isOpen: vi.fn().mockResolvedValue(true),
-    liveCheck: vi.fn<() => Promise<"free" | "busy" | "unknown">>().mockResolvedValue("free"),
+    liveBusy: vi.fn().mockResolvedValue(false),
     slots: vi.fn().mockResolvedValue({
       slots: [
         { startsAt: STARTS_AT.toISOString(), endsAt: "2026-11-20T09:30:00.000Z", hostUserIds: [HOST.id] },
@@ -383,7 +383,7 @@ describe("RescheduleHostedBookingInteractor", () => {
 
   it("refuses a time the host's provider shows busy right before the move", async () => {
     const busy = build();
-    busy.availability.liveCheck.mockResolvedValue("busy");
+    busy.availability.liveBusy.mockResolvedValue(true);
 
     expect(code(await as(HOST, () => busy.reschedule.invoke(INPUT)))).toBe(CustomErrorCode.bookingSlotTaken);
     expect(busy.reservations.moveHosted).not.toHaveBeenCalled();

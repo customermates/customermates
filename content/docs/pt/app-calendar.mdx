@@ -139,7 +139,7 @@ Sim. Tudo o que o painel e o editor fazem está disponível na ferramenta MCP `m
 
 - `list`, `get`, `save` e `delete` leem, criam, alteram, pausam (`enabled` false) e excluem páginas, com todas as configurações de aparência e disponibilidade. `save` com uma `image` em base64 envia uma imagem para a página, e `conflictCalendars` lista em cada página os calendários que `excludedCalendarIds` pode desmarcar.
 - `upcoming` lista os próximos agendamentos, `slots` encontra horários livres para um deles, e `reschedule_booking` e `cancel_booking` o reagendam ou cancelam; o visitante recebe um e-mail.
-- `brand` e `save_brand` leem e alteram o logotipo e a cor de destaque do espaço de trabalho.
+- O logotipo e a cor de destaque do espaço de trabalho são lidos e alterados com as ações `brand` e `save_brand` de `manage_forms`, que também funcionam em hospedagem própria.
 
 Como as outras ferramentas de mensagens, ela exige Pro ou superior e o Customermates Cloud. Um valor recusado indica o campo e o que ele exige, por exemplo uma data como `YYYY-MM-DD`. Os esquemas exatos estão no [catálogo do MCP](/docs/mcp#tool-catalog).
 

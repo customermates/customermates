@@ -139,7 +139,7 @@ Yes. Everything the panel and the editor do is available through the MCP tool `m
 
 - `list`, `get`, `save` and `delete` read, create, change, pause (`enabled` false) and delete pages, including every appearance and availability setting. `save` with an `image` in base64 uploads a page image, and `conflictCalendars` on each page lists the calendars that `excludedCalendarIds` can uncheck.
 - `upcoming` lists the upcoming bookings, `slots` finds free times for one of them, and `reschedule_booking` and `cancel_booking` move or cancel it; the visitor gets an email.
-- `brand` and `save_brand` read and change the workspace logo and accent colour.
+- The workspace logo and accent colour are read and changed with the `brand` and `save_brand` actions of `manage_forms`, which also work when self-hosting.
 
 Like the other messaging tools, it needs Pro or higher and Customermates Cloud. A refused value names the field and what it needs, for example a date as `YYYY-MM-DD`. Exact schemas are in the [MCP catalog](/docs/mcp#tool-catalog).
 

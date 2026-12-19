@@ -138,8 +138,8 @@ function listEvents(request, accountId, calendarId) {
     (event) =>
       event &&
       !event.is_cancelled &&
-      (Number.isNaN(start) || instant(event.start) >= start) &&
-      (Number.isNaN(end) || instant(event.end) <= end),
+      (Number.isNaN(start) || instant(event.end) > start) &&
+      (Number.isNaN(end) || instant(event.start) < end),
   );
   return Response.json({ object: "CalendarEventList", data, next_cursor: null });
 }

@@ -1,6 +1,10 @@
+import type { ComponentProps } from "react";
+
 import { cn } from "@/core/utils/cn";
 
-export function BrandLogo({ src, name, className }: { src: string; name: string; className?: string }) {
+type Props = Omit<ComponentProps<"img">, "src" | "alt"> & { src: string; name: string };
+
+export function BrandLogo({ src, name, className, ...props }: Props) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- brand logos come from arbitrary remote hosts that next/image does not allow
     <img
@@ -9,6 +13,7 @@ export function BrandLogo({ src, name, className }: { src: string; name: string;
       data-brand-logo=""
       decoding="async"
       src={src}
+      {...props}
     />
   );
 }

@@ -21,6 +21,8 @@ export type BookingIdentitySource = BookingAppearance & {
   workspaceName: string | null;
   brand: StoredBrand | null;
   team: boolean;
+  imageUrl?: string | null;
+  logoUrl?: string | null;
 };
 
 export const DEFAULT_BOOKING_APPEARANCE: BookingAppearance = {
@@ -68,7 +70,8 @@ function names(source: BookingIdentitySource): { primary: string | null; seconda
 
 function image(source: BookingIdentitySource, initialsOf: string): BookingImage | null {
   const initials: BookingImage = { kind: "initials", name: initialsOf };
-  const logo = source.brand?.logoKey ? brandLogoUrl(source.brand.logoKey) : null;
+  const logo = source.logoUrl ?? (source.brand?.logoKey ? brandLogoUrl(source.brand.logoKey) : null);
+  const uploaded = source.imageUrl ?? (source.imageKey ? bookingImageUrl(source.imageKey) : null);
   const workspace = clean(source.workspaceName) ?? initialsOf;
   switch (source.imageShown) {
     case "none":
@@ -76,9 +79,7 @@ function image(source: BookingIdentitySource, initialsOf: string): BookingImage 
     case "initials":
       return initials;
     case "uploaded":
-      return source.imageKey
-        ? { kind: "image", url: bookingImageUrl(source.imageKey), shape: "logo", alt: initialsOf }
-        : initials;
+      return uploaded ? { kind: "image", url: uploaded, shape: "logo", alt: initialsOf } : initials;
     case "hostPhoto": {
       const photo = source.team ? null : safeImageUrl(source.hostAvatarUrl);
       if (photo) return { kind: "image", url: photo, shape: "photo", alt: clean(source.hostName) ?? initialsOf };

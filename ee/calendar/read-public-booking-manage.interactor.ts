@@ -2,7 +2,7 @@ import { SystemInteractor } from "@/core/decorators/system-interactor.decorator"
 import { ConnectedAccountStatus } from "@/generated/prisma";
 
 import { bookingBrand, bookingRowIdentity } from "./booking-appearance";
-import { bookingHorizonEnd } from "./booking-availability";
+import { bookingHorizonEnd } from "./booking-rules";
 
 import type { CalendarWriteAccessRepo } from "./calendar-write-access.repo";
 import type { OpenBooking, PublicBookingAccess } from "./public-booking-access";

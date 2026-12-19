@@ -19,7 +19,9 @@ import { saveBookingLinkAction } from "../../../calendar/booking-actions";
 
 import { BaseModalStore } from "@/core/base/base-modal.store";
 import { browserTimeZone } from "@/core/utils/time-zone";
+import { DEFAULT_BOOKING_APPEARANCE } from "@/ee/calendar/booking-appearance";
 import { DEFAULT_WORKING_HOURS } from "@/ee/calendar/working-hours";
+import { isCalendarDate } from "@/features/record-calendar/calendar-date";
 
 export type BookingLinkForm = {
   id: string;
@@ -65,6 +67,24 @@ export type BookingCalendarChoice = Omit<BookingConflictCalendar, "checked">;
 
 const EMPTY_SETUP: BookingSetup = { calendars: [], lists: [], relationships: [], blockedReason: null };
 
+const APPEARANCE_DEFAULTS = {
+  nameShown: DEFAULT_BOOKING_APPEARANCE.nameShown,
+  customName: DEFAULT_BOOKING_APPEARANCE.customName ?? "",
+  imageShown: DEFAULT_BOOKING_APPEARANCE.imageShown,
+  imagePreviewUrl: "",
+  imageUpload: "",
+  showDuration: true,
+  showVideo: true,
+  accentColor: DEFAULT_BOOKING_APPEARANCE.accentColor ?? "",
+} satisfies Partial<BookingLinkForm>;
+
+function availabilityDefaults(): Pick<
+  BookingLinkForm,
+  "bookableFrom" | "bookableUntil" | "blockedDates" | "excludedCalendarIds"
+> {
+  return { bookableFrom: "", bookableUntil: "", blockedDates: [], excludedCalendarIds: [] };
+}
+
 function emptyForm(setup: BookingSetup): BookingLinkForm {
   return {
     id: "",
@@ -89,23 +109,9 @@ function emptyForm(setup: BookingSetup): BookingLinkForm {
     hostUserIds: [],
     inviteeChanges: true,
     ...APPEARANCE_DEFAULTS,
+    ...availabilityDefaults(),
   };
 }
-
-const APPEARANCE_DEFAULTS = {
-  nameShown: "hostAndWorkspace",
-  customName: "",
-  imageShown: "workspaceLogo",
-  imagePreviewUrl: "",
-  imageUpload: "",
-  showDuration: true,
-  showVideo: true,
-  accentColor: "",
-  bookableFrom: "",
-  bookableUntil: "",
-  blockedDates: [],
-  excludedCalendarIds: [],
-} satisfies Partial<BookingLinkForm>;
 
 function pageOwnerId(link: BookingLinkDto): string | null {
   const further = new Set(link.hosts.map((host) => host.userId));
@@ -158,6 +164,9 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
   hostOptions: BookingHostOption[] = [];
   calendarChoices: BookingCalendarChoice[] = [];
   viewOnly = false;
+  private storedHosts: BookingHostOption[] = [];
+  private ownerId: string | null = null;
+  private storedCalendars: BookingCalendarChoice[] = [];
 
   constructor(rootStore: RootStore) {
     super(rootStore, emptyForm(EMPTY_SETUP), Resource.inboxMessages);
@@ -174,6 +183,11 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
       conflictCalendarGroups: computed,
       configure: action,
       start: action,
+      toggleConflictCalendar: action,
+      addBlockedDate: action,
+      removeBlockedDate: action,
+      setImage: action,
+      removeImage: action,
     });
   }
 
@@ -201,8 +215,6 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
 
     return [...known.values()];
   }
-
-  private storedHosts: BookingHostOption[] = [];
 
   private get hostsChanged(): boolean {
     const wanted = this.form.assignment === "roundRobin" ? this.form.hostUserIds : [];
@@ -244,10 +256,6 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
     else this.open();
   };
 
-  private ownerId: string | null = null;
-
-  private storedCalendars: BookingCalendarChoice[] = [];
-
   get conflictCalendarGroups(): Array<{ hostUserId: string; hostName: string; calendars: BookingCalendarChoice[] }> {
     const owner = this.ownerId ?? this.rootStore.userStore.user?.id ?? "";
     const hostIds = [owner, ...(this.form.assignment === "roundRobin" ? this.form.hostUserIds : [])];
@@ -267,7 +275,7 @@ export class BookingLinkModalStore extends BaseModalStore<BookingLinkForm> {
   };
 
   addBlockedDate = (date: string) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/u.test(date) || this.form.blockedDates.includes(date)) return;
+    if (!isCalendarDate(date) || this.form.blockedDates.includes(date)) return;
     this.onChange("blockedDates", [...this.form.blockedDates, date].sort());
   };
 

@@ -46,6 +46,7 @@ export function bookingLink(overrides: Partial<WorkspaceBookingLinkDto> = {}): W
     createdAt: "2026-11-12T10:00:00.000Z",
     ownerName: "Test User",
     own: true,
+    horizonEndsAt: "2026-12-12T10:00:00.000Z",
     ...overrides,
   };
 }

@@ -1521,7 +1521,6 @@
     "appearance": {
       "accent": "Color de acento",
       "accentOwn": "Esta página usa su propio color para los botones y el día elegido.",
-      "accentReset": "Usar el color del espacio de trabajo",
       "accentWorkspace": "Vacío usa el color del espacio de trabajo definido en Imagen de marca.",
       "customName": "Nombre que se muestra",
       "image": {
@@ -1543,7 +1542,7 @@
       "showDuration": "Duración de la reunión",
       "showOnPage": "Mostrar en la página",
       "showVideo": "Proveedor de vídeo",
-      "showVideoOff": "(solo con un enlace de vídeo)",
+      "showVideoOff": "(solo con un enlace de videollamada)",
       "title": "Apariencia",
       "upload": "Subir imagen",
       "uploadEmpty": "Sin imagen",
@@ -1990,7 +1989,6 @@
       "bookingDatesInvalid": "«Reservable hasta» debe ser igual o posterior a «Reservable desde».",
       "bookingHostsNotAllowed": "Solo un administrador puede añadir a otros miembros como anfitriones.",
       "bookingHostWithoutCalendar": "Este miembro no tiene un calendario conectado y no puede ser anfitrión de una página de reservas.",
-      "bookingImageInvalid": "Usa una imagen PNG, JPEG o WebP de hasta 512 KB, enviada en base64.",
       "bookingImageRequired": "Sube una imagen o elige otra opción en «Imagen».",
       "bookingLinkHasUpcomingBookings": "Esta página de reservas aún tiene reservas próximas ({count}). Páusala con el interruptor o cancela primero esas reservas.",
       "bookingLinkLimitReached": "Puedes tener como máximo {limit} páginas de reservas. Elimina una para crear otra.",

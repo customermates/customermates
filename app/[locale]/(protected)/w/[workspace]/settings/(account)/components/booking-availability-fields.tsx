@@ -2,77 +2,65 @@
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
-import { X } from "lucide-react";
+import { XIcon } from "lucide-react";
 
+import { AppChip } from "@/components/chip/app-chip";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
+import { parseLocalDay } from "@/components/forms/iso-date-values";
 import { Checkbox } from "@/components/ui/checkbox";
-import { IconButton } from "@/components/ui/icon-button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
-
-function closePicker() {
-  return undefined;
-}
-
-function calendarDay(date: string): Date {
-  const [year, month, day] = date.split("-").map(Number);
-
-  return new Date(year, month - 1, day);
-}
 
 export const BookingAvailabilityFields = observer(function BookingAvailabilityFields() {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
-  const dateLabel = (date: string) => intlStore.formatDescriptiveShortDate(calendarDay(date));
+  const dateLabel = (date: string) => {
+    const day = parseLocalDay(date);
+    return day ? intlStore.formatDescriptiveShortDate(day) : date;
+  };
   const store = useRootStore().bookingLinkModalStore;
   const { form } = store;
   const locked = store.isReadOnly;
   const groups = store.conflictCalendarGroups;
-  const datesInvalid = Boolean(form.bookableFrom && form.bookableUntil && form.bookableFrom > form.bookableUntil);
 
   return (
     <div className="flex flex-col gap-4" data-booking-availability="">
       <div className="grid gap-3 sm:grid-cols-2">
         <FormIsoDatePicker
+          closeOnPick
           dateOnly
+          description={t("Booking.availability.fromUntilHint")}
           displayFormat="descriptiveShort"
           id="bookableFrom"
           inputId="booking-bookable-from"
           label={t("Booking.availability.from")}
-          onPicked={closePicker}
         />
 
         <FormIsoDatePicker
+          closeOnPick
           dateOnly
+          showErrorMessage
           displayFormat="descriptiveShort"
           id="bookableUntil"
           inputId="booking-bookable-until"
           label={t("Booking.availability.until")}
           min={form.bookableFrom || undefined}
-          onPicked={closePicker}
         />
       </div>
 
-      {datesInvalid ? (
-        <p className="-mt-2 text-xs text-destructive" id="booking-bookable-error" role="alert">
-          {t("Common.errors.bookingDatesInvalid")}
-        </p>
-      ) : (
-        <p className="-mt-2 text-xs text-subdued">{t("Booking.availability.fromUntilHint")}</p>
-      )}
-
       <div className="flex flex-col gap-2" data-booking-blocked-dates="">
         <FormIsoDatePicker
+          closeOnPick
           dateOnly
           clearable={false}
           containerClassName="w-full sm:w-64"
+          description={form.blockedDates.length ? undefined : t("Booking.availability.blockedHint")}
           displayFormat="descriptiveShort"
           id="blockedDatePicker"
           inputId="booking-blocked-date"
           label={t("Booking.availability.blocked")}
           placeholder={t("Booking.availability.blockedAdd")}
           value=""
-          onPicked={closePicker}
           onValueChange={(value) => {
             if (value) store.addBlockedDate(value);
           }}
@@ -81,25 +69,28 @@ export const BookingAvailabilityFields = observer(function BookingAvailabilityFi
         {form.blockedDates.length ? (
           <ul className="flex flex-wrap gap-1.5">
             {form.blockedDates.map((date) => (
-              <li
-                key={date}
-                className="flex items-center gap-1 rounded-md border bg-muted/40 py-0.5 pr-0.5 pl-2 text-sm"
-                data-blocked-date={date}
-              >
-                <time dateTime={date}>{dateLabel(date)}</time>
-
-                <IconButton
-                  disabled={locked}
-                  icon={X}
-                  label={t("Booking.availability.blockedRemove", { date: dateLabel(date) })}
-                  onClick={() => store.removeBlockedDate(date)}
-                />
+              <li key={date} data-blocked-date={date}>
+                <AppChip
+                  endContent={
+                    locked ? undefined : (
+                      <button
+                        aria-label={t("Booking.availability.blockedRemove", { date: dateLabel(date) })}
+                        className="text-muted-foreground transition-[color,background-color,transform] hover:bg-muted hover:text-foreground active:scale-[0.97] motion-reduce:transition-none"
+                        type="button"
+                        onClick={() => store.removeBlockedDate(date)}
+                      >
+                        <XIcon className="size-3" />
+                      </button>
+                    )
+                  }
+                  variant="secondary"
+                >
+                  <time dateTime={date}>{dateLabel(date)}</time>
+                </AppChip>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="text-xs text-subdued">{t("Booking.availability.blockedHint")}</p>
-        )}
+        ) : null}
       </div>
 
       {groups.length ? (

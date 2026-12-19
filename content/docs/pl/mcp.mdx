@@ -478,9 +478,9 @@ Czyta i zmienia twój osobisty kalendarz: options wyświetla listy z polami dat 
 
 #### `manage_forms`
 
-Jedno narzędzie z przełącznikiem `action`: list, get, fields, create, update, disable. Formularz to publiczna strona z kodem osadzenia w iframe, dzięki której każdy może dodać rekord do listy bez logowania. `fields` zwraca pola, których formularz może użyć, oraz listy osób, z których może powiązać osobę (znalezioną lub utworzoną po adresie e-mail, jedna osoba na adres); przeczytaj to przed create. create i update przyjmują całą definicję w `config`: tytuł, opis, etykietę przycisku, pola z etykietą, tekstem pomocy i znacznikiem wymagalności, treść zgody z linkiem do polityki prywatności, komunikat o powodzeniu lub przekierowanie oraz język; update ją zastępuje, a disable wyłącza link natychmiast. Lista ma jeden formularz. Zgłoszenia tworzą rekord jako członek, który ostatnio włączył formularz, ze wskazaniem formularza jako źródła. Plan Free ogranicza liczbę zgłoszeń na miesiąc i pokazuje odznakę. Wymaga uprawnienia Tworzenie w wierszu Linki publiczne i zezwolenia na linki publiczne w ustawieniach przestrzeni roboczej.
+Jedno narzędzie z przełącznikiem `action`: list, get, fields, create, update, disable, brand, save_brand. brand i save_brand odczytują i zmieniają logo oraz kolor akcentu przestrzeni roboczej, które pokazują formularze, strony rezerwacji i ich e-maile. Formularz to publiczna strona z kodem osadzenia w iframe, dzięki której każdy może dodać rekord do listy bez logowania. `fields` zwraca pola, których formularz może użyć, oraz listy osób, z których może powiązać osobę (znalezioną lub utworzoną po adresie e-mail, jedna osoba na adres); przeczytaj to przed create. create i update przyjmują całą definicję w `config`: tytuł, opis, etykietę przycisku, pola z etykietą, tekstem pomocy i znacznikiem wymagalności, treść zgody z linkiem do polityki prywatności, komunikat o powodzeniu lub przekierowanie oraz język; update ją zastępuje, a disable wyłącza link natychmiast. Lista ma jeden formularz. Zgłoszenia tworzą rekord jako członek, który ostatnio włączył formularz, ze wskazaniem formularza jako źródła. Plan Free ogranicza liczbę zgłoszeń na miesiąc i pokazuje odznakę. Wymaga uprawnienia Tworzenie w wierszu Linki publiczne i zezwolenia na linki publiczne w ustawieniach przestrzeni roboczej.
 
-**Nieodwracalne lub usuwa dane.** Wymagane: `action`. Opcjonalne: `id`, `typeId`, `name`, `enabled`, `config`.
+**Nieodwracalne lub usuwa dane.** Wymagane: `action`. Opcjonalne: `id`, `typeId`, `name`, `enabled`, `config`, `accentColor`, `logo`.
 {/* /mcp-catalog */}
 
 ### Baza wiedzy [#workspace-wiki]
@@ -580,9 +580,9 @@ Tworzy, przenosi i anuluje spotkania w połączonym kalendarzu Google lub Micros
 
 #### `manage_booking_links`
 
-Wyświetla, tworzy, zmienia, wstrzymuje i usuwa publiczne strony rezerwacji, na których każdy może zarezerwować spotkanie w kalendarzu wywołującego, wraz z ich wyglądem i dostępnością; wymienia, przenosi i anuluje nadchodzące rezerwacje; odczytuje i zmienia logo oraz kolor akcentu przestrzeni roboczej.
+Wyświetla, tworzy, zmienia, wstrzymuje i usuwa publiczne strony rezerwacji, na których każdy może zarezerwować spotkanie w kalendarzu wywołującego, wraz z ich wyglądem i dostępnością; wymienia, przenosi i anuluje nadchodzące rezerwacje.
 
-**Nieodwracalne lub usuwa dane.** Wymagane: `action`. Opcjonalne: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `logo`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Nieodwracalne lub usuwa dane.** Wymagane: `action`. Opcjonalne: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Posty w social mediach [#social-posts]

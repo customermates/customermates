@@ -45,6 +45,10 @@ function toRow({ connectedAccount, ...calendar }: CalendarRow): WritableCalendar
   };
 }
 
+function memberName(user: { firstName: string; lastName: string }): string {
+  return `${user.firstName} ${user.lastName}`.trim();
+}
+
 export class PrismaCalendarWriteAccessRepo extends TenantRepository implements CalendarWriteAccessRepo {
   private ownAccountWhere(): Prisma.ConnectedAccountWhereInput {
     return ownCalendarAccountWhere(this.companyId, this.userId);
@@ -100,7 +104,7 @@ export class PrismaCalendarWriteAccessRepo extends TenantRepository implements C
       if (first.has(userId)) continue;
       first.set(userId, {
         userId,
-        name: `${user.firstName} ${user.lastName}`.trim(),
+        name: memberName(user),
         calendarId: row.id,
         calendarName: row.name,
       });
@@ -121,6 +125,7 @@ export class PrismaCalendarWriteAccessRepo extends TenantRepository implements C
             userId: { in: ids },
             hasCalendar: true,
             provider: { in: CALENDAR_PROVIDERS },
+            user: { is: { companyId: this.companyId, status: Status.active } },
           },
         },
       },
@@ -145,7 +150,7 @@ export class PrismaCalendarWriteAccessRepo extends TenantRepository implements C
         ...calendar,
         accountLabel: account.emailAddress ?? account.displayName,
         userId: account.userId,
-        hostName: `${account.user.firstName} ${account.user.lastName}`.trim(),
+        hostName: memberName(account.user),
       }))
       .sort((left, right) => ids.indexOf(left.userId) - ids.indexOf(right.userId));
   }

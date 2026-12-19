@@ -139,7 +139,7 @@ Sí. Todo lo que hacen el panel y el editor está disponible con la herramienta 
 
 - `list`, `get`, `save` y `delete` leen, crean, cambian, pausan (`enabled` en false) y eliminan páginas, con todos los ajustes de apariencia y disponibilidad. `save` con una `image` en base64 sube una imagen para la página, y `conflictCalendars` muestra en cada página los calendarios que `excludedCalendarIds` puede desmarcar.
 - `upcoming` muestra las próximas reservas, `slots` busca horarios libres para una de ellas, y `reschedule_booking` y `cancel_booking` la mueven o la cancelan; el visitante recibe un correo.
-- `brand` y `save_brand` leen y cambian el logotipo y el color de acento del espacio de trabajo.
+- El logotipo y el color de acento del espacio de trabajo se leen y cambian con las acciones `brand` y `save_brand` de `manage_forms`, que también funcionan en instalaciones autoalojadas.
 
 Como las demás herramientas de mensajería, requiere Pro o superior y Customermates Cloud. Un valor rechazado indica el campo y lo que necesita, por ejemplo una fecha como `YYYY-MM-DD`. Los esquemas exactos están en el [catálogo de MCP](/docs/mcp#tool-catalog).
 

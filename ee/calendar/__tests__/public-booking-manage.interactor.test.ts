@@ -403,7 +403,7 @@ describe("ReschedulePublicBookingInteractor", () => {
     const tools = changeTools(booking);
     const availability = {
       isOpen: vi.fn().mockResolvedValue(true),
-      liveCheck: vi.fn<() => Promise<"free" | "busy" | "unknown">>().mockResolvedValue("free"),
+      liveBusy: vi.fn().mockResolvedValue(false),
     };
     const writer = { update: vi.fn().mockResolvedValue({ ok: true }) };
     const records = { moveBookingRecord: vi.fn().mockResolvedValue(true) };
@@ -492,10 +492,10 @@ describe("ReschedulePublicBookingInteractor", () => {
 
   it("answers slotTaken when the provider shows the new time busy, without counting the booking's own event", async () => {
     const { interactor, availability, reservations, writer } = reschedule();
-    availability.liveCheck.mockResolvedValue("busy");
+    availability.liveBusy.mockResolvedValue(true);
 
     expect(await interactor.invoke(INPUT)).toEqual({ status: "slotTaken" });
-    expect(availability.liveCheck).toHaveBeenCalledWith(expect.anything(), new Date(INPUT.startsAt), [
+    expect(availability.liveBusy).toHaveBeenCalledWith(expect.anything(), new Date(INPUT.startsAt), [
       eventRow().unipileEventId,
     ]);
     expect(reservations.moveHosted).not.toHaveBeenCalled();
@@ -504,7 +504,7 @@ describe("ReschedulePublicBookingInteractor", () => {
 
   it("moves on the stored calendar when the provider cannot be reached", async () => {
     const { interactor, availability } = reschedule();
-    availability.liveCheck.mockResolvedValue("unknown");
+    availability.liveBusy.mockResolvedValue(false);
 
     expect(await interactor.invoke(INPUT)).toMatchObject({ status: "rescheduled" });
   });

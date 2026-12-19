@@ -10,9 +10,7 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { Write } from "@/core/decorators/write.decorator";
 import { fail, failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { fileSizeLabel } from "@/core/utils/format-bytes";
-import { BRAND_LOGO_MAX_BYTES, sniffBrandLogoType } from "@/features/workspace-brand/brand-image";
-import { resolveUserLocale } from "@/i18n/user-locale";
+import { decodeBrandImage } from "@/features/workspace-brand/brand-image-upload";
 
 import type { BrandLogoWrite } from "@/features/workspace-brand/workspace-brand.repo";
 
@@ -28,7 +26,7 @@ import {
   SaveBookingLinkSchema,
 } from "./booking.schema";
 import { DEFAULT_BOOKING_APPEARANCE } from "./booking-appearance";
-import { storedQuestions, toBookingLinkDtos } from "./booking-link-dto";
+import { bookingHostUserIds, storedQuestions, toBookingLinkDto } from "./booking-link-dto";
 import { invalidBookingList } from "./booking-link-validation";
 import { DEFAULT_WORKING_HOURS } from "./working-hours";
 
@@ -99,15 +97,9 @@ export class SaveBookingLinkInteractor extends AuthenticatedInteractor<SaveBooki
 
     let imageWrite: BrandLogoWrite | null | undefined = image === null ? null : undefined;
     if (typeof image === "string") {
-      const bytes = new Uint8Array(Buffer.from(image, "base64"));
-      if (bytes.length > BRAND_LOGO_MAX_BYTES) {
-        return fail(CustomErrorCode.recordFileTooLarge, ["image"], {
-          limit: fileSizeLabel(BRAND_LOGO_MAX_BYTES, resolveUserLocale(this.user)),
-        });
-      }
-      const type = sniffBrandLogoType(bytes);
-      if (!type) return fail(CustomErrorCode.bookingImageInvalid, ["image"]);
-      imageWrite = { bytes, type, key: randomBytes(24).toString("base64url") };
+      const decoded = decodeBrandImage(image, "image", this.user);
+      if ("failure" in decoded) return decoded.failure;
+      imageWrite = decoded.image;
     }
     const hasImage = imageWrite === undefined ? Boolean(current?.imageKey) : imageWrite !== null;
     if (merged.imageShown === "uploaded" && !hasImage) return fail(CustomErrorCode.bookingImageRequired, ["image"]);
@@ -161,8 +153,8 @@ export class SaveBookingLinkInteractor extends AuthenticatedInteractor<SaveBooki
       ? await this.repo.update(current.id, write, hosts)
       : await this.repo.create(randomBytes(TOKEN_BYTES).toString("base64url"), write, hosts ?? []);
     if (!row) return failNotFound(CustomErrorCode.bookingLinkNotFound, ["id"]);
-    const [saved] = await toBookingLinkDtos([row], this.baseUrl, this.access);
+    const calendars = await this.access.listHostCalendars(bookingHostUserIds(row));
 
-    return { ok: true as const, data: saved.dto };
+    return { ok: true as const, data: toBookingLinkDto(row, this.baseUrl, calendars) };
   }
 }

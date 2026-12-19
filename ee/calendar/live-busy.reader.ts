@@ -5,6 +5,7 @@ import * as ErrorReporter from "@/core/observability/server";
 import { CalendarEventStatus } from "@/generated/prisma";
 import { UnipileCalendarEventSchema } from "@/ee/messaging/unipile.schema";
 
+import type { MessagingService } from "@/ee/messaging/messaging.service";
 import type { CalendarWriteAccessRepo } from "./calendar-write-access.repo";
 import type { BusyInterval } from "./free-slots";
 
@@ -17,15 +18,6 @@ const MAX_PAGES = 5;
 const DEFAULT_TIMEOUT_MS = 5000;
 const LOOK_AROUND_MS = 2 * DAY_MS;
 
-export type LiveEventLister = (input: {
-  accountId: string;
-  calendarId: string;
-  start: string;
-  end: string;
-  cursor?: string;
-  limit: number;
-}) => Promise<unknown>;
-
 export type LiveBusyCheck =
   | { status: "checked"; busy: BusyInterval[] }
   | { status: "failed"; error: unknown }
@@ -33,34 +25,24 @@ export type LiveBusyCheck =
 
 const PageSchema = z.looseObject({ data: z.array(z.unknown()).nullish(), next_cursor: z.string().nullish() });
 
-function withTimeout<T>(work: Promise<T>, timeoutMs: number): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(
-      () => reject(new Error(`The calendar provider did not answer within ${timeoutMs} ms`)),
-      timeoutMs,
-    );
-  });
-
-  return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
-}
+type LiveBusyInput = {
+  startsAt: Date;
+  endsAt: Date;
+  timeZone: string;
+  excludedCalendarIds: readonly string[];
+  exceptEventIds?: readonly string[];
+};
 
 export class LiveBusyReader {
   constructor(
-    private calendars: () => Pick<CalendarWriteAccessRepo, "listOwnCalendars">,
-    private list: LiveEventLister,
+    private calendars: Pick<CalendarWriteAccessRepo, "listOwnCalendars">,
+    private messaging: Pick<MessagingService, "listCalendarEvents">,
     private timeoutMs = DEFAULT_TIMEOUT_MS,
   ) {}
 
-  async read(input: {
-    startsAt: Date;
-    endsAt: Date;
-    timeZone: string;
-    excludedCalendarIds: readonly string[];
-    exceptEventIds?: readonly string[];
-  }): Promise<LiveBusyCheck> {
+  async read(input: LiveBusyInput): Promise<LiveBusyCheck> {
     try {
-      return await withTimeout(this.readAll(input), this.timeoutMs);
+      return await this.readAll(input, Date.now() + this.timeoutMs);
     } catch (error) {
       ErrorReporter.captureException(error, { tags: { kind: "booking-live-busy" } });
 
@@ -68,16 +50,10 @@ export class LiveBusyReader {
     }
   }
 
-  private async readAll(input: {
-    startsAt: Date;
-    endsAt: Date;
-    timeZone: string;
-    excludedCalendarIds: readonly string[];
-    exceptEventIds?: readonly string[];
-  }): Promise<LiveBusyCheck> {
+  private async readAll(input: LiveBusyInput, deadline: number): Promise<LiveBusyCheck> {
     const excluded = new Set(input.excludedCalendarIds);
     const except = new Set(input.exceptEventIds ?? []);
-    const { calendars } = await this.calendars().listOwnCalendars();
+    const { calendars } = await this.calendars.listOwnCalendars();
     const checked = calendars.filter((calendar) => !excluded.has(calendar.id));
     if (!checked.length) return { status: "skipped" };
 
@@ -88,13 +64,17 @@ export class LiveBusyReader {
         const busy: BusyInterval[] = [];
         let cursor: string | undefined;
         for (let page = 0; page < MAX_PAGES; page += 1) {
+          const timeoutMs = deadline - Date.now();
+          if (timeoutMs <= 0) throw new Error("The calendar provider did not answer in time");
           const result = PageSchema.parse(
-            await this.list({
+            await this.messaging.listCalendarEvents({
               accountId: calendar.unipileAccountId,
               calendarId: calendar.unipileCalendarId,
               start,
               end,
               limit: PAGE_LIMIT,
+              expandRecurring: true,
+              timeoutMs,
               ...(cursor ? { cursor } : {}),
             }),
           );
@@ -115,11 +95,11 @@ export class LiveBusyReader {
             );
             if (interval) busy.push(interval);
           }
-          if (!result.next_cursor) break;
+          if (!result.next_cursor) return busy;
           cursor = result.next_cursor;
         }
 
-        return busy;
+        throw new Error(`The calendar has more than ${MAX_PAGES * PAGE_LIMIT} events around the slot`);
       }),
     );
 

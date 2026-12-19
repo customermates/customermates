@@ -6,7 +6,9 @@ vi.mock("@/core/observability/server", () => reporter);
 
 import type { WritableCalendarRow } from "../calendar-write-access.repo";
 
-import { LiveBusyReader, type LiveEventLister } from "../live-busy.reader";
+import { LiveBusyReader } from "../live-busy.reader";
+
+type LiveEventLister = (input: { calendarId: string; cursor?: string; timeoutMs?: number }) => Promise<unknown>;
 
 const AT = new Date("2026-11-17T09:00:00.000Z");
 const END = new Date("2026-11-17T09:30:00.000Z");
@@ -38,7 +40,10 @@ function timed(id: string, from: string, to: string, extra: Record<string, unkno
 
 function reader(list: LiveEventLister, calendars = [calendar("work"), calendar("week-numbers")], timeoutMs = 5000) {
   const listOwnCalendars = vi.fn().mockResolvedValue({ calendars, accountsNeedingReconnect: 0 });
-  return { listOwnCalendars, subject: new LiveBusyReader(() => ({ listOwnCalendars }), list, timeoutMs) };
+  return {
+    listOwnCalendars,
+    subject: new LiveBusyReader({ listOwnCalendars }, { listCalendarEvents: list } as never, timeoutMs),
+  };
 }
 
 const read = (subject: LiveBusyReader, extra: { exceptEventIds?: string[]; excludedCalendarIds?: string[] } = {}) =>
@@ -82,7 +87,10 @@ describe("LiveBusyReader", () => {
       start: "2026-11-15T09:00:00.000Z",
       end: "2026-11-19T09:30:00.000Z",
       limit: 100,
+      expandRecurring: true,
+      timeoutMs: expect.any(Number),
     });
+    expect(list.mock.calls[0][0].timeoutMs).toBeLessThanOrEqual(5000);
   });
 
   it("turns an opaque all-day entry into the whole day in its time zone", async () => {
@@ -147,15 +155,21 @@ describe("LiveBusyReader", () => {
     });
   });
 
-  it("gives up after its time limit so an outage does not hold the booking", async () => {
-    const { subject } = reader(
-      vi.fn<LiveEventLister>(() => new Promise(() => undefined)),
-      [calendar("work")],
-      20,
-    );
+  it("gives up once its time limit is used so an outage does not hold the booking", async () => {
+    const list = vi.fn<LiveEventLister>();
+    const { subject } = reader(list, [calendar("work")], 0);
 
     expect(await read(subject)).toMatchObject({ status: "failed" });
+    expect(list).not.toHaveBeenCalled();
     expect(reporter.captureException).toHaveBeenCalledOnce();
+  });
+
+  it("answers failed instead of a partial result when the calendar has more pages than it reads", async () => {
+    const list = vi.fn<LiveEventLister>().mockResolvedValue({ data: [], next_cursor: "more" });
+    const { subject } = reader(list, [calendar("work")]);
+
+    expect(await read(subject)).toMatchObject({ status: "failed" });
+    expect(list).toHaveBeenCalledTimes(5);
   });
 
   it("answers failed for a reply it cannot read", async () => {

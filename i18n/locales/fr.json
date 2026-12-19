@@ -1521,7 +1521,6 @@
     "appearance": {
       "accent": "Couleur d’accent",
       "accentOwn": "Cette page utilise sa propre couleur pour les boutons et le jour choisi.",
-      "accentReset": "Utiliser la couleur de l’espace de travail",
       "accentWorkspace": "Vide utilise la couleur de l’espace de travail définie dans l’image de marque.",
       "customName": "Nom à afficher",
       "image": {
@@ -1543,7 +1542,7 @@
       "showDuration": "Durée du rendez-vous",
       "showOnPage": "Afficher sur la page",
       "showVideo": "Service de visioconférence",
-      "showVideoOff": "(uniquement avec un lien vidéo)",
+      "showVideoOff": "(uniquement avec un lien de visioconférence)",
       "title": "Apparence",
       "upload": "Importer une image",
       "uploadEmpty": "Aucune image",
@@ -1990,7 +1989,6 @@
       "bookingDatesInvalid": "« Réservable jusqu’au » doit être le même jour que « Réservable à partir du » ou après.",
       "bookingHostsNotAllowed": "Seul un administrateur peut ajouter d’autres membres comme hôtes.",
       "bookingHostWithoutCalendar": "Ce membre n’a pas d’agenda connecté et ne peut pas être hôte d’une page de réservation.",
-      "bookingImageInvalid": "Utilisez une image PNG, JPEG ou WebP de 512 Ko maximum, envoyée en base64.",
       "bookingImageRequired": "Importez une image ou choisissez une autre option pour « Image ».",
       "bookingLinkHasUpcomingBookings": "Cette page de réservation a encore des réservations à venir ({count}). Mettez-la plutôt en pause avec l’interrupteur ou annulez d’abord ces réservations.",
       "bookingLinkLimitReached": "Vous pouvez avoir au maximum {limit} pages de réservation. Supprimez-en une pour en créer une autre.",

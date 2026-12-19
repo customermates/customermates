@@ -1521,9 +1521,8 @@
     "appearance": {
       "accent": "Akzentfarbe",
       "accentOwn": "Diese Seite nutzt eine eigene Farbe für Schaltflächen und den gewählten Tag.",
-      "accentReset": "Farbe des Workspaces verwenden",
       "accentWorkspace": "Leer nutzt die Workspace-Farbe aus dem Branding.",
-      "customName": "Angezeigter Name",
+      "customName": "Eigener Name",
       "image": {
         "hostPhoto": "Foto des Gastgebers",
         "initials": "Initialen",
@@ -1990,7 +1989,6 @@
       "bookingDatesInvalid": "„Buchbar bis“ muss am oder nach „Buchbar ab“ liegen.",
       "bookingHostsNotAllowed": "Nur ein Admin kann andere Mitglieder als Gastgeber hinzufügen.",
       "bookingHostWithoutCalendar": "Dieses Mitglied hat keinen verbundenen Kalender und kann nicht Gastgeber einer Buchungsseite sein.",
-      "bookingImageInvalid": "Verwende ein PNG-, JPEG- oder WebP-Bild mit höchstens 512 KB, als base64 gesendet.",
       "bookingImageRequired": "Lade ein Bild hoch oder wähle bei „Bild“ eine andere Option.",
       "bookingLinkHasUpcomingBookings": "Diese Buchungsseite hat noch anstehende Buchungen ({count}). Pausiere sie stattdessen mit dem Schalter oder sage diese Buchungen zuerst ab.",
       "bookingLinkLimitReached": "Du kannst höchstens {limit} Buchungsseiten haben. Lösche eine, um eine neue zu erstellen.",

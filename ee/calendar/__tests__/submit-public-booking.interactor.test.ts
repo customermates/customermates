@@ -178,7 +178,7 @@ function build(
   const availability = {
     openHosts: vi.fn((_link: unknown, hostIds: string[]) => Promise.resolve(hostIds)),
     isOpen: vi.fn().mockResolvedValue(true),
-    liveCheck: vi.fn<() => Promise<"free" | "busy" | "unknown">>().mockResolvedValue("free"),
+    liveBusy: vi.fn().mockResolvedValue(false),
   };
   const hostsOfReservations: string[] = [];
   const reservations = {
@@ -493,20 +493,17 @@ describe("SubmitPublicBookingInteractor", () => {
 
   it("answers slotTaken when the provider shows the time busy right before the booking and reserves nothing", async () => {
     const { interactor, availability, reservations, writer } = build();
-    availability.liveCheck.mockResolvedValue("busy");
+    availability.liveBusy.mockResolvedValue(true);
 
     expect(await interactor.invoke(INPUT)).toEqual({ status: "slotTaken" });
-    expect(availability.liveCheck).toHaveBeenCalledWith(
-      expect.objectContaining({ id: link().id }),
-      new Date(STARTS_AT),
-    );
+    expect(availability.liveBusy).toHaveBeenCalledWith(expect.objectContaining({ id: link().id }), new Date(STARTS_AT));
     expect(reservations.reserve).not.toHaveBeenCalled();
     expect(writer.create).not.toHaveBeenCalled();
   });
 
   it("still books on the stored calendar when the provider cannot be reached", async () => {
     const { interactor, availability, reservations } = build();
-    availability.liveCheck.mockResolvedValue("unknown");
+    availability.liveBusy.mockResolvedValue(false);
 
     expect(await interactor.invoke(INPUT)).toMatchObject({ status: "booked" });
     expect(reservations.reserve).toHaveBeenCalledOnce();
@@ -874,7 +871,7 @@ describe("SubmitPublicBookingInteractor", () => {
         { hostUserId: ANA.id, upcoming: 0, lastBookedAt: null },
         { hostUserId: BO.id, upcoming: 1, lastBookedAt: null },
       ]);
-      availability.liveCheck.mockImplementation(() => Promise.resolve(currentUserId() === ANA.id ? "busy" : "free"));
+      availability.liveBusy.mockImplementation(() => Promise.resolve(currentUserId() === ANA.id));
 
       expect(await interactor.invoke(INPUT)).toMatchObject({ status: "booked", hostName: "Bo Host" });
       expect(hostsOfReservations).toEqual([BO.id]);

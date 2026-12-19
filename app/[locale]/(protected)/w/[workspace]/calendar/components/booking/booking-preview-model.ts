@@ -2,13 +2,13 @@ import type { BookingVideoShown, PublicBookingPage } from "@/ee/calendar/booking
 import type { BookingSetup } from "@/ee/calendar/booking-setup";
 import type { BookingLinkForm } from "../../../settings/(account)/components/booking-link-modal.store";
 
-import { bookingIdentity } from "@/ee/calendar/booking-appearance";
+import { DAY_MS } from "@/core/utils/date";
+import { bookingAccentColor, bookingIdentity } from "@/ee/calendar/booking-appearance";
+import { bookingRules } from "@/ee/calendar/booking-rules";
 import { computeFreeSlots, freeSlotWindow, type FreeSlot, type FreeSlotRules } from "@/ee/calendar/free-slots";
 
 const BOOKING_PREVIEW_DAYS = 14;
-const DAY_MS = 86_400_000;
 const PREVIEW_SLOT_LIMIT = 200;
-const UNSAVED_IMAGE_KEY = "unsaved_image_preview_key";
 
 export type BookingPreviewContext = {
   hostName: string;
@@ -19,18 +19,11 @@ export type BookingPreviewContext = {
 };
 
 export function bookingPreviewRules(form: BookingLinkForm): FreeSlotRules {
-  return {
-    workingHours: form.workingHours,
-    timeZone: form.timeZone,
-    durationMinutes: form.durationMinutes,
-    bufferMinutes: form.bufferMinutes,
-    minNoticeMinutes: form.minNoticeMinutes,
-    horizonDays: form.horizonDays,
-    stepMinutes: Math.min(30, form.durationMinutes),
+  return bookingRules({
+    ...form,
     bookableFrom: form.bookableFrom || null,
     bookableUntil: form.bookableUntil || null,
-    blockedDates: form.blockedDates,
-  };
+  });
 }
 
 function previewHorizonEnd(form: BookingLinkForm, now: Date): string {
@@ -67,25 +60,26 @@ export function bookingPreviewPage(
         ];
       })
     : [];
-  const logoKey = setup.brand?.logoUrl?.split("/").pop() ?? null;
+  const logoUrl = setup.brand?.logoUrl ?? null;
   const identity = bookingIdentity({
     nameShown: form.nameShown,
     customName: form.customName.trim() || null,
     imageShown: form.imageShown,
-    imageKey: form.imagePreviewUrl ? UNSAVED_IMAGE_KEY : null,
+    imageKey: null,
+    imageUrl: form.imagePreviewUrl || null,
     accentColor: null,
     hostName: context.hostName,
     hostAvatarUrl: context.hostAvatarUrl,
     workspaceName: context.workspaceName,
-    brand: logoKey ? { accentColor: null, logoKey } : null,
+    brand: null,
+    logoUrl,
     team: form.assignment === "roundRobin" && form.hostUserIds.length > 0,
   });
-  const image =
-    identity.image?.kind === "image" && identity.image.url.endsWith(UNSAVED_IMAGE_KEY) && form.imagePreviewUrl
-      ? { ...identity.image, url: form.imagePreviewUrl }
-      : identity.image;
-  const accentColor = form.accentColor || setup.brand?.accentColor || null;
-  const brand = accentColor || setup.brand?.logoUrl ? { accentColor, logoUrl: setup.brand?.logoUrl ?? null } : null;
+  const accentColor = bookingAccentColor(
+    { accentColor: form.accentColor || null },
+    { accentColor: setup.brand?.accentColor ?? null, logoKey: null },
+  );
+  const brand = accentColor || logoUrl ? { accentColor, logoUrl } : null;
   const horizonEndsAt = previewHorizonEnd(form, context.now);
 
   return {
@@ -95,7 +89,7 @@ export function bookingPreviewPage(
     horizonDays: form.horizonDays,
     horizonEndsAt,
     timeZone: form.timeZone,
-    identity: { ...identity, image },
+    identity,
     showDuration: form.showDuration,
     video: previewVideo(form, setup),
     questions,

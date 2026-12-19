@@ -22,10 +22,6 @@ export function bookingMonthEnd(month: Date): number {
   return new Date(month.getFullYear(), month.getMonth() + 1, 1).getTime() + DAY_MS;
 }
 
-export function bookingHorizonEnd(now: Date, horizonDays: number): Date {
-  return new Date(now.getTime() + horizonDays * DAY_MS);
-}
-
 export function needsMoreBookingSlots(nextFrom: string | null, through: number): boolean {
   return nextFrom !== null && Date.parse(nextFrom) <= through;
 }

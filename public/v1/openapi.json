@@ -173963,7 +173963,6 @@
                         "bookingHostWithoutCalendar",
                         "bookingCustomNameRequired",
                         "bookingImageRequired",
-                        "bookingImageInvalid",
                         "bookingCalendarNotHosted",
                         "bookingDatesInvalid",
                         "connectedAccountNotFound",

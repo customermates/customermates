@@ -8,7 +8,7 @@ import { isBrandColor } from "./brand-color";
 import { BRAND_LOGO_MAX_BYTES } from "./brand-image";
 
 export const BRAND_LOGO_KEY = /^[A-Za-z0-9_-]{16,64}$/u;
-const BRAND_LOGO_BASE64_MAX_CHARS = Math.ceil(BRAND_LOGO_MAX_BYTES / 3) * 4 + 4096;
+export const BRAND_LOGO_BASE64_MAX_CHARS = Math.ceil(BRAND_LOGO_MAX_BYTES / 3) * 4 + 4096;
 
 export const WorkspaceBrandSchema = z
   .object({

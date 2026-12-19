@@ -5,46 +5,14 @@ import type { Client } from "pg";
 
 import { signedIdToken } from "../../core/utils/signed-id";
 import { appPath, publicPath } from "./app-paths";
+import { addBooking, addBookingPage, connectCalendarAccount } from "./booking-pages";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { expect, test } from "./fixtures";
+import { LAYOUT_VIEWPORTS as VIEWPORTS, sidewaysOverflow } from "./layout-checks";
 import { anonymous } from "./view-sharing-helpers";
 import { e2eAppMode } from "./workspace-switching";
 
-const VIEWPORTS = [
-  { width: 360, height: 780 },
-  { width: 390, height: 844 },
-  { width: 768, height: 1024 },
-  { width: 1024, height: 768 },
-  { width: 1280, height: 800 },
-  { width: 1440, height: 900 },
-  { width: 1280, height: 600 },
-];
-
 const SCHEMES = ["light", "dark"] as const;
-
-type Overflow = { scroll: number; wide: string[] };
-
-async function sidewaysOverflow(page: Page): Promise<Overflow> {
-  return page.evaluate(() => {
-    const width = document.documentElement.clientWidth;
-    const hidden = (element: Element) => {
-      for (let node: Element | null = element; node; node = node.parentElement) {
-        const style = getComputedStyle(node);
-        if (style.visibility === "hidden" || style.display === "none") return true;
-        if (node !== element && /(hidden|auto|scroll|clip)/u.test(style.overflowX)) return true;
-      }
-      return false;
-    };
-    const wide = [...document.body.querySelectorAll<HTMLElement>("*")]
-      .filter((element) => {
-        const box = element.getBoundingClientRect();
-        return box.width > 0 && box.height > 0 && (box.right > width + 1 || box.left < -1) && !hidden(element);
-      })
-      .map((element) => `${element.tagName.toLowerCase()}#${element.id}.${String(element.className).slice(0, 80)}`)
-      .slice(0, 5);
-    return { scroll: document.documentElement.scrollWidth - width, wide };
-  });
-}
 
 async function capture(page: Page, testInfo: TestInfo, name: string, path: string, problems: string[]) {
   for (const viewport of VIEWPORTS) {
@@ -110,36 +78,13 @@ async function publicLinkToken(database: Client, owner: { companyId: string; use
 }
 
 async function bookingManageToken(database: Client, owner: { companyId: string; userId: string }) {
-  const accountId = randomUUID();
-  const calendarId = randomUUID();
-  const linkId = randomUUID();
-  const manageToken = `e2e${randomUUID().replace(/-/gu, "")}`;
-  const startsAt = new Date(Date.now() + 3 * 86_400_000);
-  await database.query(
-    'INSERT INTO "ConnectedAccount"(id,"companyId","userId","unipileAccountId",provider,status,"hasMessaging","hasCalendar","emailAddress","displayName","updatedAt") VALUES($1,$2,$3,$4,\'google\',\'ok\',true,true,\'owner@synthetic.test\',\'Owner\',now())',
-    [accountId, owner.companyId, owner.userId, `e2e_local_${accountId}`],
-  );
-  await database.query(
-    'INSERT INTO "Calendar"(id,"companyId","connectedAccountId","unipileCalendarId",name,"updatedAt") VALUES($1,$2,$3,$4,\'Work\',now())',
-    [calendarId, owner.companyId, accountId, `e2e_local_${calendarId}`],
-  );
-  await database.query(
-    'INSERT INTO "BookingLink"(id,"companyId","userId","calendarId",token,title,"durationMinutes","timeZone","workingHours","updatedAt") VALUES($1,$2,$3,$4,$5,\'Intro call\',30,\'UTC\',\'{}\',now())',
-    [linkId, owner.companyId, owner.userId, calendarId, `e2e${randomUUID().replace(/-/gu, "")}`],
-  );
-  await database.query(
-    'INSERT INTO "Booking"(id,"companyId","bookingLinkId","hostUserId","manageToken",status,"inviteeName","inviteeEmail","startsAt","endsAt","timeZone","updatedAt") VALUES($1,$2,$3,$4,$5,\'confirmed\',\'Vera Visitor\',\'vera@synthetic.test\',$6,$7,\'UTC\',now())',
-    [
-      randomUUID(),
-      owner.companyId,
-      linkId,
-      owner.userId,
-      manageToken,
-      startsAt,
-      new Date(startsAt.getTime() + 1_800_000),
-    ],
-  );
-  return manageToken;
+  const { calendarId } = await connectCalendarAccount(database, owner);
+  const link = await addBookingPage(database, owner, calendarId);
+  return addBooking(database, owner, link.id, {
+    startsAt: new Date(Date.now() + 3 * 86_400_000),
+    inviteeName: "Vera Visitor",
+    inviteeEmail: "vera@synthetic.test",
+  });
 }
 
 test.describe("layout audit", () => {
@@ -207,13 +152,12 @@ test.describe("layout audit", () => {
       ]);
     }
 
-    for (const viewport of VIEWPORTS) {
+    for (const viewport of e2eAppMode() === "cloud" ? VIEWPORTS : []) {
       await page.setViewportSize(viewport);
       for (const colorScheme of SCHEMES) {
         await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
         await page.goto(appPath(workspace.slug, "/calendar?panel=booking"));
         const create = page.locator("#booking-new");
-        if (e2eAppMode() !== "cloud") continue;
         await expect(create).toBeEnabled();
         await create.click();
         const dialog = page.getByRole("dialog").filter({ hasNot: page.locator("[data-booking-panel]") });

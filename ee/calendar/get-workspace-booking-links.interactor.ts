@@ -13,7 +13,8 @@ import type { BookingLinkRepo } from "./booking-link.repo";
 import type { CalendarWriteAccessRepo } from "./calendar-write-access.repo";
 
 import { type WorkspaceBookingLinkList, WorkspaceBookingLinkListSchema } from "./booking.schema";
-import { toBookingLinkDtos } from "./booking-link-dto";
+import { bookingHostUserIds, toBookingLinkDto } from "./booking-link-dto";
+import { bookingHorizonEnd } from "./booking-rules";
 
 @AllowInDemoMode
 @TenantInteractor({ resource: Resource.inboxMessages, read: true })
@@ -34,6 +35,7 @@ export class GetWorkspaceBookingLinksInteractor extends AuthenticatedInteractor<
     const denied = await this.entitlements.require("messaging");
     if (denied) return denied;
 
+    const now = this.now();
     const own = `${this.user.firstName} ${this.user.lastName}`.trim();
     const rows = this.user.role?.isSystemRole
       ? await this.repo.listWorkspace()
@@ -45,8 +47,11 @@ export class GetWorkspaceBookingLinksInteractor extends AuthenticatedInteractor<
           .filter((member) => member.userId !== this.user.id)
           .map(({ userId, name }) => ({ userId, name }))
       : [];
-    const items = await toBookingLinkDtos(rows, this.baseUrl, this.members);
-    const choices = await this.members.listHostCalendars([this.user.id, ...hostCandidates.map((host) => host.userId)]);
+    const choiceHostIds = [this.user.id, ...hostCandidates.map((host) => host.userId)];
+    const calendars = await this.members.listHostCalendars([
+      ...new Set([...choiceHostIds, ...rows.flatMap(bookingHostUserIds)]),
+    ]);
+    const choices = calendars.filter((calendar) => choiceHostIds.includes(calendar.userId));
 
     return {
       ok: true as const,
@@ -59,11 +64,12 @@ export class GetWorkspaceBookingLinksInteractor extends AuthenticatedInteractor<
           hostUserId: userId,
           hostName,
         })),
-        busyTimeIncomplete: live.length > 0 && (await this.availability.busyTimeIncomplete(live, this.now())),
-        items: items.map(({ row, dto }) => ({
-          ...dto,
+        busyTimeIncomplete: live.length > 0 && (await this.availability.busyTimeIncomplete(live, now)),
+        items: rows.map((row) => ({
+          ...toBookingLinkDto(row, this.baseUrl, calendars),
           ownerName: row.ownerName,
           own: row.userId === this.user.id,
+          horizonEndsAt: bookingHorizonEnd(row, now).toISOString(),
         })),
       },
     };

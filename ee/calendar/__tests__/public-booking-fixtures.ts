@@ -12,6 +12,7 @@ import type { BookingHostCandidate, BookingLinkLookup } from "../booking-link.re
 import type { BookingRow } from "../booking-reservation.repo";
 import type { WritableCalendarRow, WritableEventRow } from "../calendar-write-access.repo";
 
+import { DEFAULT_BOOKING_APPEARANCE } from "../booking-appearance";
 import { PublicBookingAccess } from "../public-booking-access";
 import { DEFAULT_WORKING_HOURS } from "../working-hours";
 
@@ -69,13 +70,9 @@ export function candidate(user: TenantUser): BookingHostCandidate {
 }
 
 export const DEFAULT_LINK_SETTINGS = {
-  nameShown: "hostAndWorkspace",
-  customName: null,
-  imageShown: "workspaceLogo",
-  imageKey: null,
+  ...DEFAULT_BOOKING_APPEARANCE,
   showDuration: true,
   showVideo: true,
-  accentColor: null,
   bookableFrom: null,
   bookableUntil: null,
   blockedDates: [] as string[],
@@ -109,8 +106,6 @@ export function lookupLink(overrides: Partial<BookingLinkLookup> = {}): BookingL
     assignment: "single",
     inviteeChanges: true,
     ...DEFAULT_LINK_SETTINGS,
-    blockedDates: [],
-    excludedCalendarIds: [],
     hosts: [],
     createdAt: new Date(0),
     upcomingBookings: 0,
@@ -156,13 +151,7 @@ export function bookingRow(overrides: Partial<BookingRow> = {}): BookingRow {
     linkInviteeChanges: true,
     workspaceName: "Acme",
     brand: null,
-    appearance: {
-      nameShown: "hostAndWorkspace",
-      customName: null,
-      imageShown: "workspaceLogo",
-      imageKey: null,
-      accentColor: null,
-    },
+    appearance: DEFAULT_BOOKING_APPEARANCE,
     locale: null,
     cancelledBy: null,
     cancelReason: null,

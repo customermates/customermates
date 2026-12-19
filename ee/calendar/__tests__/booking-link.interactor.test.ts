@@ -9,7 +9,7 @@ import {
   MOCK_PRISMA_DB_MODULE,
 } from "@/tests/helpers/interactor-test-setup";
 
-const mockUser = createMockUser();
+const mockUser = createMockUser({ id: "30000000-0000-4000-8000-000000000001" });
 
 vi.mock("@/env", () => MOCK_ENV_MODULE);
 vi.mock("@/core/di", () => createMockDiModule(() => mockUser));
@@ -244,7 +244,10 @@ describe("booking link reads", () => {
   });
 
   it("lists only the caller's links for a member who is not an admin", async () => {
-    const member = createMockUserWithPermissions([{ resource: Resource.inboxMessages, action: Action.readOwn }]);
+    const member = {
+      ...createMockUserWithPermissions([{ resource: Resource.inboxMessages, action: Action.readOwn }]),
+      id: mockUser.id,
+    };
     const { workspace, repo } = build();
 
     const result = await runWithTenant(member, () => workspace.invoke());
@@ -602,7 +605,7 @@ describe("SaveBookingLinkInteractor appearance and availability", () => {
       type: "image/png",
       key: expect.stringMatching(/^[A-Za-z0-9_-]{32}$/u),
     });
-    expect(code(refused)).toBe(CustomErrorCode.bookingImageInvalid);
+    expect(code(refused)).toBe(CustomErrorCode.recordFileContentInvalid);
     expect(repo.update.mock.calls[1][1].image).toBeNull();
   });
 

@@ -7,7 +7,7 @@ import type { OpenBookingLink, PublicBookingAccess } from "./public-booking-acce
 
 import { bookingBrand, bookingIdentity } from "./booking-appearance";
 import { type PublicBookingPageResult, PublicBookingQuerySchema } from "./booking.schema";
-import { bookingHorizonEnd } from "./booking-availability";
+import { bookingHorizonEnd } from "./booking-rules";
 import { PUBLIC_BOOKING_UNAVAILABLE } from "./public-booking-access";
 import { publicQuestions } from "./public-booking-questions";
 

@@ -6,6 +6,9 @@ import type { WorkspaceBrand } from "@/features/workspace-brand/workspace-brand.
 import { z } from "zod";
 
 import { TimeZoneSchema } from "@/core/utils/time-zone";
+import { CustomErrorCode } from "@/core/validation/validation.types";
+import { isBrandColor } from "@/features/workspace-brand/brand-color";
+import { BRAND_LOGO_BASE64_MAX_CHARS } from "@/features/workspace-brand/workspace-brand.schema";
 
 import { WorkingHoursSchema } from "./working-hours";
 
@@ -31,15 +34,13 @@ export type BookingImageShownKind = (typeof BOOKING_IMAGE_SHOWN)[number];
 export const BOOKING_CUSTOM_NAME_MAX_CHARS = 80;
 export const BOOKING_BLOCKED_DATE_LIMIT = 366;
 export const BOOKING_EXCLUDED_CALENDAR_LIMIT = 200;
-const BOOKING_IMAGE_BASE64_MAX_CHARS = Math.ceil((512 * 1024) / 3) * 4 + 4096;
-
-const CalendarDateSchema = z.iso.date("Use a calendar date as YYYY-MM-DD, for example 2027-01-13");
+const CalendarDateSchema = z.iso.date();
 
 const AccentColorSchema = z
   .string()
   .trim()
   .toLowerCase()
-  .regex(/^#[0-9a-f]{6}$/u, "Use # followed by 6 hexadecimal characters (0-9, a-f)");
+  .refine(isBrandColor, { params: { error: CustomErrorCode.emailLinkColourInvalid } });
 
 export const BookingQuestionSchema = z
   .object({
@@ -161,7 +162,7 @@ export const BookingConflictCalendarSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   accountLabel: z.string().nullable().describe("The email address or name of the connected account."),
-  hostUserId: z.string(),
+  hostUserId: z.uuid(),
   hostName: z.string(),
   checked: z.boolean().describe("False when the calendar is in excludedCalendarIds."),
 });
@@ -174,7 +175,7 @@ export const SaveBookingLinkSchema = LinkFieldsSchema.partial()
     image: z
       .string()
       .min(1)
-      .max(BOOKING_IMAGE_BASE64_MAX_CHARS)
+      .max(BRAND_LOGO_BASE64_MAX_CHARS)
       .nullable()
       .optional()
       .describe(
@@ -183,13 +184,6 @@ export const SaveBookingLinkSchema = LinkFieldsSchema.partial()
   })
   .strict()
   .superRefine((data, ctx) => {
-    if (data.bookableFrom && data.bookableUntil && data.bookableFrom > data.bookableUntil) {
-      ctx.addIssue({
-        code: "custom",
-        message: "bookableUntil must be on or after bookableFrom",
-        path: ["bookableUntil"],
-      });
-    }
     if (data.id) return;
     for (const key of ["calendarId", "title", "durationMinutes", "timeZone"] as const) {
       if (data[key] === undefined)
@@ -230,6 +224,7 @@ export type BookingLinkList = z.infer<typeof BookingLinkListSchema>;
 export const WorkspaceBookingLinkSchema = BookingLinkSchema.extend({
   ownerName: z.string(),
   own: z.boolean(),
+  horizonEndsAt: z.iso.datetime().describe("The last instant the page offers a time, after every availability rule."),
 });
 export type WorkspaceBookingLinkDto = z.infer<typeof WorkspaceBookingLinkSchema>;
 

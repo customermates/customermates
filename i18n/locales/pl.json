@@ -1521,9 +1521,8 @@
     "appearance": {
       "accent": "Kolor akcentu",
       "accentOwn": "Ta strona używa własnego koloru przycisków i wybranego dnia.",
-      "accentReset": "Użyj koloru przestrzeni roboczej",
       "accentWorkspace": "Puste pole oznacza kolor przestrzeni roboczej z identyfikacji wizualnej.",
-      "customName": "Wyświetlana nazwa",
+      "customName": "Własna nazwa",
       "image": {
         "hostPhoto": "Zdjęcie gospodarza",
         "initials": "Inicjały",
@@ -1543,7 +1542,7 @@
       "showDuration": "Czas trwania spotkania",
       "showOnPage": "Pokaż na stronie",
       "showVideo": "Dostawca wideo",
-      "showVideoOff": "(tylko z linkiem do wideo)",
+      "showVideoOff": "(tylko z linkiem do wideorozmowy)",
       "title": "Wygląd",
       "upload": "Prześlij obraz",
       "uploadEmpty": "Brak obrazu",
@@ -1990,7 +1989,6 @@
       "bookingDatesInvalid": "„Rezerwacje do” musi przypadać w dniu „Rezerwacje od” lub później.",
       "bookingHostsNotAllowed": "Tylko administrator może dodawać innych członków jako gospodarzy.",
       "bookingHostWithoutCalendar": "Ten członek nie ma połączonego kalendarza i nie może być gospodarzem strony rezerwacji.",
-      "bookingImageInvalid": "Użyj obrazu PNG, JPEG lub WebP o rozmiarze do 512 KB, wysłanego jako base64.",
       "bookingImageRequired": "Prześlij obraz albo wybierz inną opcję w polu „Obraz”.",
       "bookingLinkHasUpcomingBookings": "Ta strona rezerwacji ma jeszcze nadchodzące rezerwacje ({count}). Wstrzymaj ją przełącznikiem albo najpierw odwołaj te rezerwacje.",
       "bookingLinkLimitReached": "Limit stron rezerwacji to {limit}. Usuń jedną, aby utworzyć kolejną.",

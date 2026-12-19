@@ -1997,11 +1997,7 @@ const getBookingRepo = () => new PrismaBookingRepo();
 const getCalendarEventWriter = () => new CalendarEventWriter(getMessagingService(), getCalendarRepo());
 const getBusyTimeReader = () => new BusyTimeReader(new PrismaPlannerPersonalEventsRepo("own"));
 const runAsBookingHost: HostRunner = (userId, work) => publicTenant.run(userId, work, () => Promise.resolve(null));
-const getLiveBusyReader = () =>
-  new LiveBusyReader(
-    () => getCalendarWriteAccessRepo(),
-    (input) => getMessagingService().listCalendarEvents({ ...input, expandRecurring: true }),
-  );
+const getLiveBusyReader = () => new LiveBusyReader(getCalendarWriteAccessRepo(), getMessagingService());
 const getBookingAvailability = () =>
   new BookingAvailability(getBusyTimeReader(), getBookingRepo(), runAsBookingHost, getLiveBusyReader());
 export const getReadBookingImageInteractor = () => new ReadBookingImageInteractor(getBookingRepo());

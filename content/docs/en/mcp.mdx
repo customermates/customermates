@@ -478,9 +478,9 @@ Read and change your personal calendar: options lists the lists with date fields
 
 #### `manage_forms`
 
-One tool with an `action` switch: list, get, fields, create, update, disable. A form is a public page, with an iframe embed snippet, that lets anyone add a record to a list without signing in. `fields` returns the fields a form can use and the people lists it can link a person from (found or created by email, one person per email); read it before create. create and update take the whole definition in `config`: title, description, button label, fields with label, help text and required flag, consent text with a privacy link, success message or redirect and language; update replaces it and disable turns the link off at once. A list has one form. Submissions create the record as the member who last turned the form on, with the form named as its source. The Free plan limits submissions per month and shows a badge. Needs the Public links Create permission and public links allowed in the workspace settings.
+One tool with an `action` switch: list, get, fields, create, update, disable, brand, save_brand. brand and save_brand read and change the workspace logo and accent colour that forms, booking pages and their emails show. A form is a public page, with an iframe embed snippet, that lets anyone add a record to a list without signing in. `fields` returns the fields a form can use and the people lists it can link a person from (found or created by email, one person per email); read it before create. create and update take the whole definition in `config`: title, description, button label, fields with label, help text and required flag, consent text with a privacy link, success message or redirect and language; update replaces it and disable turns the link off at once. A list has one form. Submissions create the record as the member who last turned the form on, with the form named as its source. The Free plan limits submissions per month and shows a badge. Needs the Public links Create permission and public links allowed in the workspace settings.
 
-**Irreversible or deletes data.** Required: `action`. Optional: `id`, `typeId`, `name`, `enabled`, `config`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `typeId`, `name`, `enabled`, `config`, `accentColor`, `logo`.
 {/* /mcp-catalog */}
 
 ### Knowledge Base [#workspace-wiki]
@@ -580,9 +580,9 @@ Create, move and cancel meetings in the caller’s connected Google or Microsoft
 
 #### `manage_booking_links`
 
-List, create, change, pause and delete public booking pages that let anyone book a meeting in the caller’s calendar, with their appearance and availability; list, move and cancel upcoming bookings; read and change the workspace logo and accent colour.
+List, create, change, pause and delete public booking pages that let anyone book a meeting in the caller’s calendar, with their appearance and availability; list, move and cancel upcoming bookings.
 
-**Irreversible or deletes data.** Required: `action`. Optional: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `logo`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Irreversible or deletes data.** Required: `action`. Optional: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Social posts

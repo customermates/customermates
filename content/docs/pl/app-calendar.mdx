@@ -139,7 +139,7 @@ Tak. Wszystko, co robią panel i edytor, jest dostępne w narzędziu MCP `manage
 
 - `list`, `get`, `save` i `delete` odczytują, tworzą, zmieniają, wstrzymują (`enabled` false) i usuwają strony, ze wszystkimi ustawieniami wyglądu i dostępności. `save` z `image` w base64 przesyła obraz strony, a `conflictCalendars` wymienia przy każdej stronie kalendarze, które `excludedCalendarIds` może odznaczyć.
 - `upcoming` wymienia nadchodzące rezerwacje, `slots` znajduje wolne terminy dla jednej z nich, a `reschedule_booking` i `cancel_booking` przenoszą ją lub anulują; odwiedzający dostaje e-mail.
-- `brand` i `save_brand` odczytują i zmieniają logo oraz kolor akcentu przestrzeni roboczej.
+- Logo i kolor akcentu przestrzeni roboczej odczytują i zmieniają akcje `brand` i `save_brand` narzędzia `manage_forms`, które działają też w instalacjach hostowanych samodzielnie.
 
 Tak jak inne narzędzia wiadomości wymaga planu Pro lub wyższego i Customermates Cloud. Odrzucona wartość wskazuje pole i to, czego wymaga, na przykład datę jako `YYYY-MM-DD`. Dokładne schematy są w [katalogu MCP](/docs/mcp#tool-catalog).
 

@@ -139,7 +139,7 @@ Sì. Tutto ciò che fanno il pannello e l’editor è disponibile con lo strumen
 
 - `list`, `get`, `save` e `delete` leggono, creano, modificano, mettono in pausa (`enabled` false) ed eliminano pagine, con tutte le impostazioni di aspetto e disponibilità. `save` con un’`image` in base64 carica un’immagine per la pagina, e `conflictCalendars` elenca per ogni pagina i calendari che `excludedCalendarIds` può deselezionare.
 - `upcoming` elenca le prenotazioni in arrivo, `slots` trova orari liberi per una di esse, e `reschedule_booking` e `cancel_booking` la spostano o la annullano; il visitatore riceve un’e-mail.
-- `brand` e `save_brand` leggono e modificano il logo e il colore di accento dello spazio di lavoro.
+- Il logo e il colore di accento dello spazio di lavoro si leggono e si modificano con le azioni `brand` e `save_brand` di `manage_forms`, che funzionano anche in self-hosting.
 
 Come gli altri strumenti di messaggistica richiede Pro o superiore e Customermates Cloud. Un valore rifiutato indica il campo e ciò che richiede, per esempio una data come `YYYY-MM-DD`. Gli schemi esatti sono nel [catalogo MCP](/docs/mcp#tool-catalog).
 

@@ -6,6 +6,7 @@ import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { appPath, publicPath } from "./app-paths";
+import { addBooking, addCalendar, connectCalendarAccount, addBookingPage as seedBookingPage } from "./booking-pages";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { openItemMenu } from "./item-actions";
 import { seedLocalCalendarEvent } from "./local-calendar-provider.mjs";
@@ -43,47 +44,22 @@ async function asOwnVisitor(page: Page) {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.${octet()}.${octet()}.${octet()}` });
 }
 
-async function connectCalendarAccount(database: Client, owner: { companyId: string; userId: string }, email: string) {
-  const accountId = randomUUID();
-  const calendarId = randomUUID();
-  await database.query(
-    'INSERT INTO "ConnectedAccount"(id,"companyId","userId","unipileAccountId",provider,status,"hasMessaging","hasCalendar","emailAddress","displayName","updatedAt") VALUES($1,$2,$3,$4,\'google\',\'ok\',true,true,$5,$5,now())',
-    [accountId, owner.companyId, owner.userId, `e2e_local_${accountId}`, email],
-  );
-  await database.query(
-    'INSERT INTO "Calendar"(id,"companyId","connectedAccountId","unipileCalendarId",name,"updatedAt") VALUES($1,$2,$3,$4,\'Work\',now())',
-    [calendarId, owner.companyId, accountId, `e2e_local_${calendarId}`],
-  );
-  return { accountId, calendarId };
-}
-
 async function connectCalendar(database: Client, owner: { companyId: string; userId: string }, email: string) {
   return (await connectCalendarAccount(database, owner, email)).calendarId;
 }
 
-async function addBookingPage(
+function addBookingPage(
   database: Client,
   owner: { companyId: string; userId: string },
   calendarId: string,
   options: { title: string; assignment?: "single" | "roundRobin" } = { title: "Intro call" },
 ) {
-  const id = randomUUID();
-  const token = `e2e${randomUUID().replace(/-/gu, "")}`;
-  await database.query(
-    'INSERT INTO "BookingLink"(id,"companyId","userId","calendarId",token,title,"durationMinutes","minNoticeMinutes","horizonDays","timeZone","workingHours",assignment,"updatedAt") VALUES($1,$2,$3,$4,$5,$6,30,$9,30,\'UTC\',$7,$8::"BookingAssignment",now())',
-    [
-      id,
-      owner.companyId,
-      owner.userId,
-      calendarId,
-      token,
-      options.title,
-      JSON.stringify(EVERY_DAY),
-      options.assignment ?? "single",
-      noticeUntilNextFullDay(),
-    ],
-  );
-  return { id, token };
+  return seedBookingPage(database, owner, calendarId, {
+    ...options,
+    minNoticeMinutes: noticeUntilNextFullDay(),
+    horizonDays: 30,
+    workingHours: EVERY_DAY,
+  });
 }
 
 async function bookingOf(database: Client, bookingLinkId: string) {
@@ -486,19 +462,11 @@ test("a round robin page books the free host with the fewest upcoming bookings",
     'INSERT INTO "BookingLinkHost"("bookingLinkId","companyId","userId","calendarId",position) VALUES($1,$2,$3,$4,0)',
     [link.id, workspace.companyId, colleagueId, colleagueCalendar],
   );
-  const later = new Date(Date.now() + 20 * 86_400_000);
-  await database.query(
-    'INSERT INTO "Booking"(id,"companyId","bookingLinkId","hostUserId","manageToken",status,"inviteeName","inviteeEmail","startsAt","endsAt","timeZone","updatedAt") VALUES($1,$2,$3,$4,$5,\'confirmed\',\'Earlier Guest\',\'earlier@synthetic.test\',$6,$7,\'UTC\',now())',
-    [
-      randomUUID(),
-      workspace.companyId,
-      link.id,
-      workspace.userId,
-      `e2e${randomUUID().replace(/-/gu, "")}`,
-      later,
-      new Date(later.getTime() + 30 * 60_000),
-    ],
-  );
+  await addBooking(database, workspace, link.id, {
+    startsAt: new Date(Date.now() + 20 * 86_400_000),
+    inviteeName: "Earlier Guest",
+    inviteeEmail: "earlier@synthetic.test",
+  });
 
   await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Team demo");
@@ -563,7 +531,7 @@ test("a visitor shows the times in another time zone and books in it", async ({ 
   const [firstStart] = await slotStarts(page);
   const picker = page.locator("[data-booking-time-zone]");
   await clickHydrated(picker);
-  await page.getByPlaceholder("Search time zones").fill("Kolkata");
+  await page.getByPlaceholder(englishMessages.PublicBooking.timeZoneSearch).fill("Kolkata");
   await expect(page.locator("[data-time-zone]")).toHaveCount(1);
   await page.locator('[data-time-zone="Asia/Kolkata"]').click();
   await expect(picker).toHaveAttribute("data-booking-time-zone", "Asia/Kolkata");
@@ -693,11 +661,7 @@ test("a page's appearance and availability set in the editor show on the public 
 }) => {
   const errors = collectPageErrors(page);
   const calendar = await connectCalendarAccount(database, workspace, "owner@synthetic.test");
-  const weekNumbers = randomUUID();
-  await database.query(
-    'INSERT INTO "Calendar"(id,"companyId","connectedAccountId","unipileCalendarId",name,"updatedAt") VALUES($1,$2,$3,$4,\'Kalenderwochen\',now())',
-    [weekNumbers, workspace.companyId, calendar.accountId, `e2e_local_${weekNumbers}`],
-  );
+  const weekNumbers = await addCalendar(database, workspace, calendar.accountId, "Kalenderwochen");
   const link = await addBookingPage(database, workspace, calendar.calendarId, { title: "Settings call" });
 
   const visitor = await page.context().newPage();

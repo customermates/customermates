@@ -34,10 +34,12 @@ function toIntervals(pairs: Busy) {
 
 const runAs = <T>(userId: string, work: () => Promise<T>) => runWithTenant(createMockUser({ id: userId }), work);
 
+const NO_LIVE = { read: vi.fn() };
+
 function availability(calendarBusy: Busy = [], reservedBusy: Busy = []) {
   const busy = { read: vi.fn().mockResolvedValue(toIntervals(calendarBusy)) };
   const reservations = { busyForOwner: vi.fn().mockResolvedValue(toIntervals(reservedBusy)) };
-  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs) };
+  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs, NO_LIVE) };
 }
 
 function perHost(calendarBusy: Record<string, Busy>, reservedBusy: Record<string, Busy> = {}) {
@@ -47,7 +49,7 @@ function perHost(calendarBusy: Record<string, Busy>, reservedBusy: Record<string
   const reservations = {
     busyForOwner: vi.fn(() => Promise.resolve(toIntervals(reservedBusy[getTenantUser().id] ?? []))),
   };
-  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs) };
+  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs, NO_LIVE) };
 }
 
 describe("BookingAvailability", () => {
@@ -135,17 +137,18 @@ describe("BookingAvailability", () => {
     };
     const links = [LINK, { ...LINK, horizonDays: 90 }] as BookingLinkRow[];
 
-    expect(await new BookingAvailability(complete as never, {} as never, runAs).busyTimeIncomplete(links, NOW)).toBe(
-      false,
-    );
+    expect(
+      await new BookingAvailability(complete as never, {} as never, runAs, NO_LIVE).busyTimeIncomplete(links, NOW),
+    ).toBe(false);
     expect(complete.window.mock.calls.map(([from, to]) => [from.toISOString(), to.toISOString()])).toEqual([
       ["2026-11-16T05:00:00.000Z", "2026-12-17T05:00:00.000Z"],
       ["2026-12-17T05:00:00.000Z", "2027-01-17T05:00:00.000Z"],
       ["2027-01-17T05:00:00.000Z", "2027-02-14T05:00:00.000Z"],
     ]);
-    expect(await new BookingAvailability(cut as never, {} as never, runAs).busyTimeIncomplete(links, NOW)).toBe(true);
+    const truncated = new BookingAvailability(cut as never, {} as never, runAs, NO_LIVE);
+    expect(await truncated.busyTimeIncomplete(links, NOW)).toBe(true);
     expect(cut.window).toHaveBeenCalledTimes(2);
-    expect(await new BookingAvailability(cut as never, {} as never, runAs).busyTimeIncomplete([], NOW)).toBe(false);
+    expect(await truncated.busyTimeIncomplete([], NOW)).toBe(false);
   });
 
   it("knows whether a start is still open, including one a reservation just took", async () => {
@@ -179,8 +182,11 @@ describe("BookingAvailability", () => {
     it("leaves out a host who cannot be run as, without failing the page", async () => {
       const busy = { read: vi.fn().mockResolvedValue([]) };
       const reservations = { busyForOwner: vi.fn().mockResolvedValue([]) };
-      const subject = new BookingAvailability(busy as never, reservations as never, (userId, work) =>
-        userId === "gone" ? Promise.resolve(null) : runAs(userId, work),
+      const subject = new BookingAvailability(
+        busy as never,
+        reservations as never,
+        (userId, work) => (userId === "gone" ? Promise.resolve(null) : runAs(userId, work)),
+        NO_LIVE,
       );
 
       expect((await subject.slots(LINK, ["gone"], NOW, DAY_START, 1)).slots).toEqual([]);
@@ -298,8 +304,8 @@ describe("BookingAvailability", () => {
         busy: toIntervals([["2026-11-17T09:45:00.000Z", "2026-11-17T10:00:00.000Z"]]),
       });
 
-      expect(await overlapping.subject.liveCheck(link, AT, ["evt_own"])).toBe("busy");
-      expect(await clear.subject.liveCheck(link, AT)).toBe("free");
+      expect(await overlapping.subject.liveBusy(link, AT, ["evt_own"])).toBe(true);
+      expect(await clear.subject.liveBusy(link, AT)).toBe(false);
       expect(overlapping.live.read).toHaveBeenCalledWith({
         startsAt: AT,
         endsAt: new Date("2026-11-17T09:30:00.000Z"),
@@ -309,17 +315,9 @@ describe("BookingAvailability", () => {
       });
     });
 
-    it("answers unknown when the provider failed, so the stored calendar decides", async () => {
-      expect(await withLive({ status: "failed", error: new Error("down") }).subject.liveCheck(link, AT)).toBe(
-        "unknown",
-      );
-      expect(await withLive({ status: "skipped" }).subject.liveCheck(link, AT)).toBe("free");
-      expect(
-        await new BookingAvailability({ read: vi.fn() } as never, { busyForOwner: vi.fn() } as never, runAs).liveCheck(
-          link,
-          AT,
-        ),
-      ).toBe("unknown");
+    it("does not call the slot busy when the provider failed or was skipped, so the stored calendar decides", async () => {
+      expect(await withLive({ status: "failed", error: new Error("down") }).subject.liveBusy(link, AT)).toBe(false);
+      expect(await withLive({ status: "skipped" }).subject.liveBusy(link, AT)).toBe(false);
     });
   });
 });

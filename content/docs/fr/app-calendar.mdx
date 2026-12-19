@@ -139,7 +139,7 @@ Oui. Tout ce que font le panneau et l’éditeur est disponible avec l’outil M
 
 - `list`, `get`, `save` et `delete` lisent, créent, modifient, mettent en pause (`enabled` à false) et suppriment des pages, avec tous les réglages d’apparence et de disponibilité. `save` avec une `image` en base64 importe une image pour la page, et `conflictCalendars` liste pour chaque page les agendas que `excludedCalendarIds` peut décocher.
 - `upcoming` liste les réservations à venir, `slots` trouve des créneaux libres pour l’une d’elles, et `reschedule_booking` et `cancel_booking` la déplacent ou l’annulent ; le visiteur reçoit un e-mail.
-- `brand` et `save_brand` lisent et modifient le logo et la couleur d’accent de l’espace de travail.
+- Le logo et la couleur d’accent de l’espace de travail se lisent et se modifient avec les actions `brand` et `save_brand` de `manage_forms`, qui fonctionnent aussi en auto-hébergement.
 
 Comme les autres outils de messagerie, il demande une formule Pro ou supérieure et Customermates Cloud. Une valeur refusée nomme le champ et ce qu’il attend, par exemple une date au format `YYYY-MM-DD`. Les schémas exacts figurent dans le [catalogue MCP](/docs/mcp#tool-catalog).
 

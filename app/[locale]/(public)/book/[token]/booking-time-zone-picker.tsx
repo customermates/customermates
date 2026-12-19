@@ -9,52 +9,8 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
 
-export type TimeZoneOption = { value: string; label: string; offset: string };
-
-export function timeZoneLabel(timeZone: string): string {
-  return timeZone.replace(/_/gu, " ");
-}
-
-function offsetOf(timeZone: string, locale: string, at: Date): string {
-  try {
-    return (
-      new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: "shortOffset" })
-        .formatToParts(at)
-        .find((part) => part.type === "timeZoneName")?.value ?? ""
-    );
-  } catch {
-    return "";
-  }
-}
-
-const CURRENT_NAMES: Record<string, string> = {
-  "Asia/Calcutta": "Asia/Kolkata",
-  "Asia/Saigon": "Asia/Ho_Chi_Minh",
-  "Asia/Katmandu": "Asia/Kathmandu",
-  "Asia/Rangoon": "Asia/Yangon",
-  "Europe/Kiev": "Europe/Kyiv",
-  "America/Godthab": "America/Nuuk",
-  "Atlantic/Faeroe": "Atlantic/Faroe",
-  "Pacific/Truk": "Pacific/Chuuk",
-  "Pacific/Ponape": "Pacific/Pohnpei",
-  "Pacific/Enderbury": "Pacific/Kanton",
-};
-
-export function currentTimeZoneName(timeZone: string): string {
-  return CURRENT_NAMES[timeZone] ?? timeZone;
-}
-
-export function timeZoneMatches(value: string, search: string): number {
-  const words = search.toLowerCase().replace(/_/gu, " ").split(/\s+/u).filter(Boolean);
-
-  return words.every((word) => value.toLowerCase().replace(/_/gu, " ").includes(word)) ? 1 : 0;
-}
-
-export function timeZoneOptions(locale: string, current: string, at = new Date()): TimeZoneOption[] {
-  const zones = new Set(["UTC", ...Intl.supportedValuesOf("timeZone").map(currentTimeZoneName), current]);
-
-  return [...zones].map((value) => ({ value, label: timeZoneLabel(value), offset: offsetOf(value, locale, at) }));
-}
+import { currentTimeZoneName, timeZoneLabel, timeZoneMatches, timeZoneOptions } from "./booking-time-zones";
+import { BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 
 export function BookingTimeZonePicker({
   value,
@@ -69,7 +25,7 @@ export function BookingTimeZonePicker({
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const options = useMemo(() => (open ? timeZoneOptions(locale, value) : []), [open, locale, value]);
-  const label = timeZoneLabel(currentTimeZoneName(value));
+  const label = timeZoneLabel(value);
 
   return (
     <div className={cn("flex min-w-0 items-center gap-2", className)}>
@@ -79,7 +35,7 @@ export function BookingTimeZonePicker({
         <PopoverTrigger asChild>
           <Button
             aria-label={t("PublicBooking.timeZoneChange", { timeZone: label })}
-            className="h-11 max-w-full min-w-0 justify-between gap-2 px-3 font-normal @2xl/booking:h-9"
+            className={cn("max-w-full min-w-0 justify-between gap-2 px-3 font-normal", BOOKING_TOUCH_TARGET)}
             data-booking-time-zone={value}
             variant="field"
           >

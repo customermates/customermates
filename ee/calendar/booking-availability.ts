@@ -1,10 +1,10 @@
 import type { BookingReservationRepo } from "./booking-reservation.repo";
 import type { BookingLinkRow } from "./booking.schema";
 import type { BusyTimeReader } from "./busy-time.reader";
-import type { BusyInterval, FreeSlot, FreeSlotRules } from "./free-slots";
+import type { BusyInterval, FreeSlot } from "./free-slots";
 import type { LiveBusyReader } from "./live-busy.reader";
 
-import { storedWorkingHours } from "./booking-link-dto";
+import { bookingRules } from "./booking-rules";
 import { computeFreeSlots, freeSlotWindow, isFreeSlot, slotCollides } from "./free-slots";
 import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 
@@ -16,27 +16,6 @@ export type BookingSlotPage = { slots: FreeSlot[]; nextFrom: string | null };
 export type HostRunner = <T>(userId: string, work: () => Promise<T>) => Promise<T | null>;
 
 export type OwnBooking = { bookingId: string; calendarEventId: string | null };
-
-export function bookingRules(link: BookingLinkRow): FreeSlotRules {
-  return {
-    workingHours: storedWorkingHours(link.workingHours),
-    timeZone: link.timeZone,
-    durationMinutes: link.durationMinutes,
-    bufferMinutes: link.bufferMinutes,
-    minNoticeMinutes: link.minNoticeMinutes,
-    horizonDays: link.horizonDays,
-    stepMinutes: Math.min(30, link.durationMinutes),
-    bookableFrom: link.bookableFrom,
-    bookableUntil: link.bookableUntil,
-    blockedDates: link.blockedDates,
-  };
-}
-
-export function bookingHorizonEnd(link: BookingLinkRow, now: Date): Date {
-  return freeSlotWindow(bookingRules(link), now).latest;
-}
-
-export type LiveSlotCheck = "free" | "busy" | "unknown";
 
 export function mergeHostSlots(
   perHost: FreeSlot[][],
@@ -64,11 +43,10 @@ export class BookingAvailability {
     private busy: BusyTimeReader,
     private reservations: Pick<BookingReservationRepo, "busyForOwner">,
     private runAs: HostRunner,
-    private live: Pick<LiveBusyReader, "read"> | null = null,
+    private live: Pick<LiveBusyReader, "read">,
   ) {}
 
-  async liveCheck(link: BookingLinkRow, startsAt: Date, exceptEventIds: string[] = []): Promise<LiveSlotCheck> {
-    if (!this.live) return "unknown";
+  async liveBusy(link: BookingLinkRow, startsAt: Date, exceptEventIds: string[] = []): Promise<boolean> {
     const endsAt = new Date(startsAt.getTime() + link.durationMinutes * MINUTE_MS);
     const result = await this.live.read({
       startsAt,
@@ -77,10 +55,7 @@ export class BookingAvailability {
       excludedCalendarIds: link.excludedCalendarIds,
       exceptEventIds,
     });
-    if (result.status === "failed") return "unknown";
-    if (result.status === "skipped") return "free";
-
-    return slotCollides(link, result.busy, startsAt) ? "busy" : "free";
+    return result.status === "checked" && slotCollides(link, result.busy, startsAt);
   }
 
   async slots(

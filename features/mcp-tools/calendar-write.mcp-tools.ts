@@ -12,10 +12,8 @@ import {
   getGetHostedBookingSlotsInteractor,
   getGetMeetingOptionsInteractor,
   getGetUpcomingBookingsInteractor,
-  getGetWorkspaceBrandInteractor,
   getRescheduleHostedBookingInteractor,
   getSaveBookingLinkInteractor,
-  getSaveWorkspaceBrandInteractor,
   getScheduleMeetingInteractor,
   getUpdateMeetingInteractor,
 } from "@/core/di";
@@ -31,7 +29,6 @@ import {
   SaveBookingLinkSchema,
   UpcomingBookingSchema,
 } from "@/ee/calendar/booking.schema";
-import { WorkspaceBrandSchema } from "@/features/workspace-brand/workspace-brand.schema";
 import {
   FreeSlotsSchema,
   MeetingActionListSchema,
@@ -199,8 +196,6 @@ const BOOKING_ACTIONS = [
   "slots",
   "cancel_booking",
   "reschedule_booking",
-  "brand",
-  "save_brand",
 ] as const;
 
 const ManageBookingLinksToolSchema = z
@@ -208,7 +203,7 @@ const ManageBookingLinksToolSchema = z
     action: z
       .enum(BOOKING_ACTIONS)
       .describe(
-        "list returns the caller's booking links; get: id; save: id, calendarId, title, description, durationMinutes, bufferMinutes, minNoticeMinutes, horizonDays, timeZone, workingHours, withVideo, personTypeId, personRelationshipId, recordTypeId, startFieldId, questions, successMessage, enabled, assignment, inviteeChanges, hostUserIds, nameShown, customName, imageShown, image, showDuration, showVideo, accentColor, bookableFrom, bookableUntil, blockedDates, excludedCalendarIds; delete: id; upcoming returns the upcoming bookings; slots: bookingId, from, days; cancel_booking: bookingId, reason; reschedule_booking: bookingId, startsAt; brand returns the workspace logo and accent colour; save_brand: accentColor, logo.",
+        "list returns the caller's booking links; get: id; save: id, calendarId, title, description, durationMinutes, bufferMinutes, minNoticeMinutes, horizonDays, timeZone, workingHours, withVideo, personTypeId, personRelationshipId, recordTypeId, startFieldId, questions, successMessage, enabled, assignment, inviteeChanges, hostUserIds, nameShown, customName, imageShown, image, showDuration, showVideo, accentColor, bookableFrom, bookableUntil, blockedDates, excludedCalendarIds; delete: id; upcoming returns the upcoming bookings; slots: bookingId, from, days; cancel_booking: bookingId, reason; reschedule_booking: bookingId, startsAt.",
       ),
     id: SaveBookingLinkSchema.shape.id.describe(
       "get, delete and save: the booking link; omit it on save to create a new link.",
@@ -241,20 +236,11 @@ const ManageBookingLinksToolSchema = z
       .string()
       .nullable()
       .optional()
-      .describe(
-        "save: the page's own colour as #rrggbb, null for the workspace colour; save_brand: the workspace accent colour, null removes it.",
-      ),
+      .describe("save only: the page's own colour as #rrggbb, null for the workspace colour."),
     bookableFrom: z.string().nullable().optional(),
     bookableUntil: z.string().nullable().optional(),
     blockedDates: z.array(z.string()).optional(),
     excludedCalendarIds: z.array(z.uuid()).optional(),
-    logo: z
-      .string()
-      .nullable()
-      .optional()
-      .describe(
-        "save_brand only: the workspace logo as base64, PNG, JPEG or WebP, at most 512 KB. Null removes it. It shows on booking pages, public forms and their emails.",
-      ),
     calendarId: z.uuid().optional(),
     title: z.string().optional(),
     description: z.string().nullable().optional(),
@@ -289,60 +275,15 @@ const ManageBookingLinksOutputSchema = z
     slots: HostedBookingSlotsSchema.shape.slots.optional(),
     nextFrom: HostedBookingSlotsSchema.shape.nextFrom.optional(),
     change: HostedBookingChangeSchema.optional(),
-    brand: WorkspaceBrandSchema.optional(),
     untrustedTextHandling: z.string().optional(),
   })
   .strict();
-
-const BOOKING_LINK_KEYS = [
-  "calendarId",
-  "title",
-  "description",
-  "durationMinutes",
-  "bufferMinutes",
-  "minNoticeMinutes",
-  "horizonDays",
-  "timeZone",
-  "workingHours",
-  "withVideo",
-  "personTypeId",
-  "personRelationshipId",
-  "recordTypeId",
-  "startFieldId",
-  "questions",
-  "successMessage",
-  "enabled",
-  "assignment",
-  "inviteeChanges",
-  "hostUserIds",
-  "nameShown",
-  "customName",
-  "imageShown",
-  "image",
-  "showDuration",
-  "showVideo",
-  "accentColor",
-  "bookableFrom",
-  "bookableUntil",
-  "blockedDates",
-  "excludedCalendarIds",
-] as const;
-
-function sent(fields: Record<string, unknown>, keys: readonly string[]) {
-  return Object.fromEntries(keys.filter((key) => fields[key] !== undefined).map((key) => [key, fields[key]]));
-}
-
-function missing(action: string, key: string) {
-  return mcpValidationFailure(
-    new z.ZodError([{ code: "custom", message: `${action} needs ${key}`, path: [key], input: undefined }]),
-  );
-}
 
 export const manageBookingLinksTool = {
   name: "manage_booking_links",
   title: "Manage public booking pages",
   description:
-    "Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. " +
+    "Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account, and lists, moves and cancels the bookings made on them. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. " +
     "A booking link carries the meeting duration, a buffer, minimum notice, how many days ahead slots are offered, working hours in a time zone, an optional video link and the visitor questions. " +
     "Each question is a field of recordTypeId, the list that receives one record per booking; personTypeId names the list whose record is found or created for the visitor, one per email, and personRelationshipId the relationship of the booking list that links each booking record to that person (null links nothing). " +
     "calendarId is the id of one of the caller's writable calendars; personTypeId, personRelationshipId, recordTypeId and startFieldId are the stable ids of lists, relationships and fields of the record model. save with an id changes only the keys sent, and questions and workingHours replace the whole value. " +
@@ -351,20 +292,19 @@ export const manageBookingLinksTool = {
     "Appearance: nameShown, customName, imageShown (with image for an uploaded picture), showDuration, showVideo and accentColor decide what the page, its confirmation, its manage page and the confirmation, reminder, reschedule and cancellation emails show. " +
     "Availability: bookableFrom and bookableUntil (dates in the page's time zone), blockedDates and excludedCalendarIds; conflictCalendars on each link lists every synced calendar of its hosts and whether it is checked. All calendars are checked unless excluded, also on roundRobin pages, where each host's own calendars are listed separately. Right before a booking or a move is committed the hosts' Google or Microsoft calendar is also read live; when the provider cannot be reached the synced calendar decides. " +
     "enabled false pauses a page. delete permanently removes the link and its booking history; meetings already booked stay in the calendar. " +
-    "upcoming lists the upcoming bookings of the caller's pages (an administrator sees the whole workspace); slots returns free times to move one booking to, reschedule_booking moves it and cancel_booking cancels it, and both email the visitor. " +
-    "brand returns the workspace logo and accent colour, and save_brand changes them (administrators); booking pages and public forms show them.",
+    "upcoming lists the upcoming bookings of the caller's pages (an administrator sees the whole workspace); slots returns free times to move one booking to, reschedule_booking moves it and cancel_booking cancels it, and both change the host's calendar and email the visitor.",
   annotations: {
     readOnlyHint: false,
     idempotentHint: false,
     destructiveHint: true,
-    openWorldHint: false,
+    openWorldHint: true,
   },
   inputSchema: ManageBookingLinksToolSchema,
   outputSchema: ManageBookingLinksOutputSchema,
   execute: (input: unknown) => {
     const parsed = ManageBookingLinksToolSchema.safeParse(input);
     if (!parsed.success) return mcpValidationFailure(parsed.error);
-    const { action, id, bookingId, reason, startsAt, from, days, logo, ...fields } = parsed.data;
+    const { action, id, bookingId, reason, startsAt, from, days, ...fields } = parsed.data;
 
     if (action === "list") {
       return runInteractor(getGetBookingLinksInteractor().invoke(), (data) =>
@@ -379,39 +319,26 @@ export const manageBookingLinksTool = {
         }),
       );
     }
-    if (action === "brand")
-      return runInteractor(getGetWorkspaceBrandInteractor().invoke(), (brand) => toonResult({ action, brand }));
-
-    if (action === "save_brand") {
+    if (action === "slots") {
       return runInteractor(
-        getSaveWorkspaceBrandInteractor().invoke({
-          ...(fields.accentColor !== undefined ? { accentColor: fields.accentColor } : {}),
-          ...(logo !== undefined ? { logo } : {}),
+        getGetHostedBookingSlotsInteractor().invoke({
+          id: bookingId,
+          ...(from ? { from } : {}),
+          ...(days ? { days } : {}),
         } as never),
-        (brand) => toonResult({ action, brand }),
+        (data) => toonResult({ action, ...data }),
       );
     }
-    if (action === "slots" || action === "cancel_booking" || action === "reschedule_booking") {
-      if (!bookingId) return missing(action, "bookingId");
-      if (action === "slots") {
-        return runInteractor(
-          getGetHostedBookingSlotsInteractor().invoke({
-            id: bookingId,
-            ...(from ? { from } : {}),
-            ...(days ? { days } : {}),
-          } as never),
-          (data) => toonResult({ action, ...data }),
-        );
-      }
-      if (action === "cancel_booking") {
-        return runInteractor(
-          getCancelHostedBookingInteractor().invoke({ id: bookingId, reason: reason ?? "" }),
-          (change) => toonResult({ action, change }),
-        );
-      }
-      if (!startsAt) return missing(action, "startsAt");
-      return runInteractor(getRescheduleHostedBookingInteractor().invoke({ id: bookingId, startsAt }), (change) =>
-        toonResult({ action, change }),
+    if (action === "cancel_booking") {
+      return runInteractor(
+        getCancelHostedBookingInteractor().invoke({ id: bookingId, reason: reason ?? "" } as never),
+        (change) => toonResult({ action, change }),
+      );
+    }
+    if (action === "reschedule_booking") {
+      return runInteractor(
+        getRescheduleHostedBookingInteractor().invoke({ id: bookingId, startsAt } as never),
+        (change) => toonResult({ action, change }),
       );
     }
     if (action === "get") {
@@ -426,7 +353,7 @@ export const manageBookingLinksTool = {
     }
 
     return runInteractor(
-      getSaveBookingLinkInteractor().invoke({ ...(id ? { id } : {}), ...sent(fields, BOOKING_LINK_KEYS) } as never),
+      getSaveBookingLinkInteractor().invoke({ ...(id ? { id } : {}), ...fields } as never),
       (bookingLink) => toonResult({ action, bookingLink }),
     );
   },

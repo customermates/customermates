@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { DateDisplayFormat } from "@/constants/date-format";
 
 import { useEffect, useState } from "react";
@@ -20,12 +21,15 @@ import { cn } from "@/core/utils/cn";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { useAppForm } from "./form-context";
+import { FormFieldError } from "./form-field-error";
 import { useFormFieldErrors } from "./use-form-field";
 
 type Props = {
   id: string;
   inputId?: string;
   label?: string | null;
+  description?: ReactNode;
+  showErrorMessage?: boolean;
   placeholder?: string;
   required?: boolean;
   displayFormat?: DateDisplayFormat;
@@ -35,6 +39,7 @@ type Props = {
   value?: string;
   onValueChange?: (value: string | undefined) => void;
   onPicked?: () => void;
+  closeOnPick?: boolean;
   className?: string;
   containerClassName?: string;
   inline?: boolean;
@@ -45,6 +50,8 @@ export const FormIsoDatePicker = observer(
     id,
     inputId,
     label,
+    description,
+    showErrorMessage = false,
     placeholder,
     required,
     displayFormat = "descriptiveLong",
@@ -54,6 +61,7 @@ export const FormIsoDatePicker = observer(
     value: controlledValue,
     onValueChange,
     onPicked,
+    closeOnPick = false,
     className,
     containerClassName,
     inline = false,
@@ -67,7 +75,9 @@ export const FormIsoDatePicker = observer(
     const domId = inputId ?? id;
     const isoValue = typeof raw === "string" && raw !== "" ? raw : undefined;
     const parsed = (dateOnly ? parseLocalDay(isoValue) : undefined) ?? parseIsoDate(isoValue);
-    const { hasError } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id);
+    const errorId = `${domId}-error`;
+    const errorShown = showErrorMessage && hasError && Boolean(message);
     const isLoading = store?.isLoading ?? false;
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
     const canEdit = !isReadOnly && !isLoading;
@@ -111,9 +121,9 @@ export const FormIsoDatePicker = observer(
     }
 
     function finishPick() {
-      if (!dateOnly || !onPicked) return;
+      if (!dateOnly || (!onPicked && !closeOnPick)) return;
       setOpen(false);
-      onPicked();
+      onPicked?.();
     }
 
     function handleTimeChange(value: string) {
@@ -207,6 +217,7 @@ export const FormIsoDatePicker = observer(
         <Popover open={canEdit && open} onOpenChange={canEdit ? setOpen : undefined}>
           <PopoverTrigger asChild>
             <Button
+              aria-describedby={errorShown ? errorId : undefined}
               aria-disabled={isReadOnly || undefined}
               aria-invalid={hasError}
               className={cn(
@@ -239,6 +250,10 @@ export const FormIsoDatePicker = observer(
             {panel}
           </PopoverContent>
         </Popover>
+
+        {errorShown && <FormFieldError id={errorId}>{message}</FormFieldError>}
+
+        {description && !hasError && <p className="text-xs text-muted-foreground">{description}</p>}
       </div>
     );
   },

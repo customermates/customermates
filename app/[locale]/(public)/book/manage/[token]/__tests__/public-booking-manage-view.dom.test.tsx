@@ -30,7 +30,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 }));
 vi.mock("@/core/utils/time-zone", () => ({ browserTimeZone: () => "UTC" }));
 
-import { PublicBookingManageView, managedStartsAt } from "../public-booking-manage-view";
+import { PublicBookingManageView } from "../public-booking-manage-view";
 
 const OLD_START = "2026-11-20T12:00:00.000Z";
 const NEW_START = "2026-11-20T13:00:00.000Z";
@@ -120,10 +120,5 @@ describe("PublicBookingManageView", () => {
     expect(container.querySelector('[data-booking-manage="cancelled"]')).not.toBeNull();
     expect(when()).toContain("1:00 PM");
     expect(when()).not.toContain("12:00 PM");
-  });
-
-  it("shows the stored start until a move succeeds", () => {
-    expect(managedStartsAt(OLD_START, null)).toBe(OLD_START);
-    expect(managedStartsAt(OLD_START, NEW_START)).toBe(NEW_START);
   });
 });

@@ -5,7 +5,7 @@ import type {
 } from "@/ee/calendar/booking.schema";
 import type { BookingSetup } from "@/ee/calendar/booking-setup";
 
-import { freeSlotWindow } from "@/ee/calendar/free-slots";
+import { DAY_MS } from "@/core/utils/date";
 
 export const BOOKING_PANEL_PARAM = "panel";
 export const BOOKING_PANEL_VALUE = "booking";
@@ -35,22 +35,7 @@ export type BookingPanelGroups = {
 const DEFAULT_HORIZON_DAYS = 30;
 
 export function bookingLinkHorizonEnd(link: WorkspaceBookingLinkDto | undefined, now: Date): string {
-  if (!link) return new Date(now.getTime() + DEFAULT_HORIZON_DAYS * 86_400_000).toISOString();
-
-  return freeSlotWindow(
-    {
-      workingHours: link.workingHours,
-      timeZone: link.timeZone,
-      durationMinutes: link.durationMinutes,
-      bufferMinutes: link.bufferMinutes,
-      minNoticeMinutes: link.minNoticeMinutes,
-      horizonDays: link.horizonDays,
-      stepMinutes: Math.min(30, link.durationMinutes),
-      bookableFrom: link.bookableFrom,
-      bookableUntil: link.bookableUntil,
-    },
-    now,
-  ).latest.toISOString();
+  return link?.horizonEndsAt ?? new Date(now.getTime() + DEFAULT_HORIZON_DAYS * DAY_MS).toISOString();
 }
 
 export function wantsBookingPanel(value: string | string[] | undefined): boolean {

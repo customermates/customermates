@@ -1521,7 +1521,6 @@
     "appearance": {
       "accent": "Colore di accento",
       "accentOwn": "Questa pagina usa un proprio colore per i pulsanti e il giorno scelto.",
-      "accentReset": "Usa il colore dello spazio di lavoro",
       "accentWorkspace": "Se vuoto usa il colore dello spazio di lavoro dell’Identità visiva.",
       "customName": "Nome da mostrare",
       "image": {
@@ -1543,7 +1542,7 @@
       "showDuration": "Durata dell’incontro",
       "showOnPage": "Mostra sulla pagina",
       "showVideo": "Servizio video",
-      "showVideoOff": "(solo con un link video)",
+      "showVideoOff": "(solo con un link per la videochiamata)",
       "title": "Aspetto",
       "upload": "Carica immagine",
       "uploadEmpty": "Nessuna immagine",
@@ -1990,7 +1989,6 @@
       "bookingDatesInvalid": "«Prenotabile fino al» deve essere uguale o successivo a «Prenotabile dal».",
       "bookingHostsNotAllowed": "Solo un amministratore può aggiungere altri membri come organizzatori.",
       "bookingHostWithoutCalendar": "Questo membro non ha un calendario collegato e non può essere organizzatore di una pagina di prenotazione.",
-      "bookingImageInvalid": "Usa un’immagine PNG, JPEG o WebP di al massimo 512 KB, inviata in base64.",
       "bookingImageRequired": "Carica un’immagine o scegli un’altra opzione per «Immagine».",
       "bookingLinkHasUpcomingBookings": "Questa pagina di prenotazione ha ancora prenotazioni in arrivo ({count}). Mettila in pausa con l’interruttore oppure annulla prima queste prenotazioni.",
       "bookingLinkLimitReached": "Puoi avere al massimo {limit} pagine di prenotazione. Eliminane una per crearne un’altra.",

@@ -1521,7 +1521,6 @@
     "appearance": {
       "accent": "Cor de destaque",
       "accentOwn": "Esta página usa uma cor própria nos botões e no dia escolhido.",
-      "accentReset": "Usar a cor do espaço de trabalho",
       "accentWorkspace": "Vazio usa a cor do espaço de trabalho definida na identidade visual.",
       "customName": "Nome a exibir",
       "image": {
@@ -1543,7 +1542,7 @@
       "showDuration": "Duração da reunião",
       "showOnPage": "Mostrar na página",
       "showVideo": "Serviço de vídeo",
-      "showVideoOff": "(apenas com um link de vídeo)",
+      "showVideoOff": "(apenas com um link de videochamada)",
       "title": "Aparência",
       "upload": "Enviar imagem",
       "uploadEmpty": "Nenhuma imagem",
@@ -1990,7 +1989,6 @@
       "bookingDatesInvalid": "“Agendável até” deve ser igual ou posterior a “Agendável a partir de”.",
       "bookingHostsNotAllowed": "Somente um administrador pode adicionar outros membros como anfitriões.",
       "bookingHostWithoutCalendar": "Este membro não tem um calendário conectado e não pode ser anfitrião de uma página de agendamento.",
-      "bookingImageInvalid": "Use uma imagem PNG, JPEG ou WebP de até 512 KB, enviada em base64.",
       "bookingImageRequired": "Envie uma imagem ou escolha outra opção em “Imagem”.",
       "bookingLinkHasUpcomingBookings": "Esta página de agendamento ainda tem agendamentos futuros ({count}). Pause a página com o interruptor ou cancele esses agendamentos primeiro.",
       "bookingLinkLimitReached": "Você pode ter no máximo {limit} páginas de agendamento. Exclua uma para criar outra.",

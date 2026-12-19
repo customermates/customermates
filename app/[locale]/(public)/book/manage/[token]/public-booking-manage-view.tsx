@@ -19,6 +19,7 @@ import {
   BookingSlotsSkeleton,
   useBookingSlots,
 } from "../../[token]/booking-slot-picker";
+import { BOOKING_TOUCH_TARGET } from "../../[token]/booking-touch-target";
 import { BookingSummary, PublicBookingFrame, useBookingWhen } from "../../[token]/public-booking-view";
 
 import { Alert } from "@/components/shared/alert";
@@ -35,11 +36,6 @@ type Outcome = { kind: "cancelled" } | { kind: "rescheduled" };
 type Problem = "slotTaken" | "notAllowed" | "unavailable" | "rateLimited";
 
 const REASON_MAX_CHARS = 500;
-const TOUCH = "h-11 @2xl/booking:h-9";
-
-export function managedStartsAt(stored: string, moved: string | null): string {
-  return moved ?? stored;
-}
 
 export function PublicBookingManageView({
   booking,
@@ -68,7 +64,7 @@ export function PublicBookingManageView({
 
   useEffect(() => setTimeZone(browserTimeZone()), []);
 
-  const startsAt = managedStartsAt(booking.startsAt, movedStartsAt);
+  const startsAt = movedStartsAt ?? booking.startsAt;
   const state = outcome?.kind === "cancelled" ? "cancelled" : booking.state;
   const summary = (
     <BookingSummary
@@ -169,7 +165,7 @@ export function PublicBookingManageView({
 
         <div className="flex flex-col-reverse gap-2 @md/booking:flex-row @md/booking:items-center @md/booking:justify-end">
           <Button
-            className={TOUCH}
+            className={BOOKING_TOUCH_TARGET}
             disabled={busy}
             type="button"
             variant="ghost"
@@ -185,7 +181,7 @@ export function PublicBookingManageView({
           </Button>
 
           <Button
-            className={TOUCH}
+            className={BOOKING_TOUCH_TARGET}
             data-booking-reschedule-confirm=""
             disabled={busy || !slot}
             type="button"
@@ -260,7 +256,7 @@ export function PublicBookingManageView({
 
             <div className="flex flex-col-reverse gap-2 @md/booking:flex-row @md/booking:items-center @md/booking:justify-end">
               <Button
-                className={TOUCH}
+                className={BOOKING_TOUCH_TARGET}
                 disabled={busy}
                 type="button"
                 variant="ghost"
@@ -270,7 +266,7 @@ export function PublicBookingManageView({
               </Button>
 
               <Button
-                className={TOUCH}
+                className={BOOKING_TOUCH_TARGET}
                 data-booking-cancel-confirm=""
                 disabled={busy}
                 type="button"
@@ -288,14 +284,19 @@ export function PublicBookingManageView({
         {mode === "overview" ? (
           <div className="flex flex-col gap-2 @md/booking:flex-row @md/booking:flex-wrap @md/booking:items-center">
             {state === "upcoming" && booking.canReschedule ? (
-              <Button className={TOUCH} data-booking-reschedule="" type="button" onClick={() => setMode("reschedule")}>
+              <Button
+                className={BOOKING_TOUCH_TARGET}
+                data-booking-reschedule=""
+                type="button"
+                onClick={() => setMode("reschedule")}
+              >
                 {t("PublicBooking.reschedule")}
               </Button>
             ) : null}
 
             {state === "upcoming" && booking.canCancel ? (
               <Button
-                className={TOUCH}
+                className={BOOKING_TOUCH_TARGET}
                 data-booking-cancel=""
                 type="button"
                 variant="secondary"
@@ -306,7 +307,7 @@ export function PublicBookingManageView({
             ) : null}
 
             {state !== "upcoming" && booking.bookAgainToken ? (
-              <Button asChild className={TOUCH} variant="secondary">
+              <Button asChild className={BOOKING_TOUCH_TARGET} variant="secondary">
                 <IntlLink href={`/book/${booking.bookAgainToken}`}>{t("PublicBooking.bookAgain")}</IntlLink>
               </Button>
             ) : null}

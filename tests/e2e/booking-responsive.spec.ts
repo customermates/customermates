@@ -1,11 +1,11 @@
-import { randomUUID } from "node:crypto";
-
 import type { Page } from "@playwright/test";
 import type { Client } from "pg";
 
-import { APP_LOCALES, DEFAULT_LOCALE } from "../../i18n/locale-registry";
+import { DEFAULT_LOCALE } from "../../i18n/locale-registry";
 import { publicPath } from "./app-paths";
+import { addBookingPage, connectCalendarAccount } from "./booking-pages";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { LAYOUT_VIEWPORTS as VIEWPORTS, sidewaysOverflow } from "./layout-checks";
 import { anonymous } from "./view-sharing-helpers";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -14,57 +14,23 @@ test.skip(
   "Booking pages use the hosted calendar connection and exist on Customermates Cloud only",
 );
 
-const WORKING_DAY = [{ start: "09:00", end: "17:00" }];
-const WEEKDAYS = Object.fromEntries(
-  ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"].map((day) => [day, WORKING_DAY]),
-);
-
 /** English and German: the owner checks the page in both. */
-const GERMAN = APP_LOCALES.find((locale) => locale === "de") ?? DEFAULT_LOCALE;
-const LOCALES = [DEFAULT_LOCALE, GERMAN];
-
-const VIEWPORTS = [
-  { width: 360, height: 780 },
-  { width: 390, height: 844 },
-  { width: 768, height: 1024 },
-  { width: 1024, height: 768 },
-  { width: 1280, height: 800 },
-  { width: 1440, height: 900 },
-  { width: 1280, height: 600 },
-];
+const LOCALES = [DEFAULT_LOCALE, "de"];
 
 async function bookingPage(database: Client, owner: { companyId: string; userId: string }) {
-  const accountId = randomUUID();
-  const calendarId = randomUUID();
-  const id = randomUUID();
-  const token = `e2e${randomUUID().replace(/-/gu, "")}`;
-  await database.query(
-    'INSERT INTO "ConnectedAccount"(id,"companyId","userId","unipileAccountId",provider,status,"hasMessaging","hasCalendar","emailAddress","displayName","updatedAt") VALUES($1,$2,$3,$4,\'google\',\'ok\',true,true,\'owner@synthetic.test\',\'Owner\',now())',
-    [accountId, owner.companyId, owner.userId, `e2e_local_${accountId}`],
-  );
-  await database.query(
-    'INSERT INTO "Calendar"(id,"companyId","connectedAccountId","unipileCalendarId",name,"updatedAt") VALUES($1,$2,$3,$4,\'Work\',now())',
-    [calendarId, owner.companyId, accountId, `e2e_local_${calendarId}`],
-  );
-  await database.query(
-    'INSERT INTO "BookingLink"(id,"companyId","userId","calendarId",token,title,description,"durationMinutes","minNoticeMinutes","horizonDays","timeZone","workingHours","withVideo","updatedAt") VALUES($1,$2,$3,$4,$5,\'Intro call: 30 minutes with the team\',\'Thirty minutes by video: questions about the product, the setup or your use case.\',30,0,60,\'UTC\',$6,true,now())',
-    [id, owner.companyId, owner.userId, calendarId, token, JSON.stringify(WEEKDAYS)],
-  );
+  const { calendarId } = await connectCalendarAccount(database, owner);
+  const { token } = await addBookingPage(database, owner, calendarId, {
+    title: "Intro call: 30 minutes with the team",
+    description: "Thirty minutes by video: questions about the product, the setup or your use case.",
+    horizonDays: 60,
+    withVideo: true,
+  });
   return token;
 }
 
 /** The page never scrolls sideways and nothing on it pokes out of the window. */
 async function expectNoSidewaysOverflow(page: Page) {
-  const overflow = await page.evaluate(() => {
-    const width = document.documentElement.clientWidth;
-    const wide = [...document.querySelectorAll<HTMLElement>("#public-booking *")]
-      .filter((element) => {
-        const box = element.getBoundingClientRect();
-        return box.width > 0 && (box.right > width + 1 || box.left < -1);
-      })
-      .map((element) => `${element.tagName.toLowerCase()}.${element.className}`.slice(0, 120));
-    return { scroll: document.documentElement.scrollWidth - width, wide };
-  });
+  const overflow = await sidewaysOverflow(page, { within: "#public-booking", includeClipped: true });
   expect(overflow.scroll).toBeLessThanOrEqual(0);
   expect(overflow.wide).toEqual([]);
 }

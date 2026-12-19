@@ -2,7 +2,7 @@ import type { PublicBookingSlotsResult } from "@/ee/calendar/booking.schema";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { bookingHorizonEnd, bookingMonthEnd, loadBookingSlots, needsMoreBookingSlots } from "../booking-slot-pages";
+import { bookingMonthEnd, loadBookingSlots, needsMoreBookingSlots } from "../booking-slot-pages";
 
 const DAY_MS = 86_400_000;
 const START = Date.parse("2026-11-16T00:00:00.000Z");
@@ -132,6 +132,5 @@ describe("loading booking slots in ranges", () => {
     expect(needsMoreBookingSlots("2026-12-01T00:00:00.000Z", Date.parse("2026-12-31T00:00:00.000Z"))).toBe(true);
     expect(needsMoreBookingSlots("2027-01-05T00:00:00.000Z", Date.parse("2026-12-31T00:00:00.000Z"))).toBe(false);
     expect(needsMoreBookingSlots(null, Number.MAX_SAFE_INTEGER)).toBe(false);
-    expect(bookingHorizonEnd(new Date(START), 90).toISOString()).toBe("2027-02-14T00:00:00.000Z");
   });
 });

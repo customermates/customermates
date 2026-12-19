@@ -24,7 +24,10 @@ import {
   BookingSlotsSkeleton,
   useBookingSlots,
 } from "./booking-slot-picker";
+import { timeZoneLabel } from "./booking-time-zones";
+import { BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 
+import { AppCard } from "@/components/card/app-card";
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
 import { PublicFormFieldInput } from "@/components/public-form/public-form-field-input";
 import { Alert } from "@/components/shared/alert";
@@ -64,21 +67,20 @@ export function PublicBookingFrame({
       style={accent}
     >
       <main
-        className={cn(
-          "w-full shrink-0 overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm",
-          aside
-            ? "grid max-w-md @2xl/booking:max-w-3xl @4xl/booking:max-w-5xl @4xl/booking:grid-cols-[17rem_minmax(0,1fr)]"
-            : "max-w-xl",
-        )}
-        data-booking-card=""
+        className={cn("w-full shrink-0", aside ? "max-w-md @2xl/booking:max-w-3xl @4xl/booking:max-w-5xl" : "max-w-xl")}
       >
-        {aside ? (
-          <aside className="flex min-w-0 flex-col gap-3 border-b p-5 @2xl/booking:p-6 @4xl/booking:border-r @4xl/booking:border-b-0">
-            {aside}
-          </aside>
-        ) : null}
+        <AppCard
+          className={cn("overflow-hidden", aside && "grid @4xl/booking:grid-cols-[17rem_minmax(0,1fr)]")}
+          data-booking-card=""
+        >
+          {aside ? (
+            <aside className="flex min-w-0 flex-col gap-3 border-b p-5 @2xl/booking:p-6 @4xl/booking:border-r @4xl/booking:border-b-0">
+              {aside}
+            </aside>
+          ) : null}
 
-        <div className="flex min-w-0 flex-col gap-5 p-5 @2xl/booking:p-6">{children}</div>
+          <div className="flex min-w-0 flex-col gap-5 p-5 @2xl/booking:p-6">{children}</div>
+        </AppCard>
       </main>
 
       {preview ? null : <MadeWithBadge id="public-booking-badge" label={t("PublicLink.upsell.badge")} spot="booking" />}
@@ -292,7 +294,7 @@ export function PublicBookingView({
 
             <dd className="text-foreground">{when(confirmed.startsAt)}</dd>
 
-            {timeZone ? <dd className="text-xs text-muted-foreground">{timeZone.replace(/_/gu, " ")}</dd> : null}
+            {timeZone ? <dd className="text-xs text-muted-foreground">{timeZoneLabel(timeZone)}</dd> : null}
 
             <dd className="text-muted-foreground">{t("PublicBooking.with", { host: confirmed.hostName })}</dd>
 
@@ -312,7 +314,7 @@ export function PublicBookingView({
 
           {confirmed.manageUrl ? (
             <div>
-              <Button asChild className="h-11 sm:h-9" variant="secondary">
+              <Button asChild className={BOOKING_TOUCH_TARGET} variant="secondary">
                 <a data-booking-manage-link="" href={confirmed.manageUrl}>
                   {t("PublicBooking.manage")}
                 </a>
@@ -404,7 +406,7 @@ export function PublicBookingView({
               required
               aria-invalid={invalid.includes("name")}
               autoComplete="name"
-              className="h-11 @2xl/booking:h-9"
+              className={BOOKING_TOUCH_TARGET}
               disabled={readOnly}
               id="booking-name"
               maxLength={200}
@@ -424,7 +426,7 @@ export function PublicBookingView({
               required
               aria-invalid={invalid.includes("email")}
               autoComplete="email"
-              className="h-11 @2xl/booking:h-9"
+              className={BOOKING_TOUCH_TARGET}
               disabled={readOnly}
               id="booking-email"
               maxLength={320}
@@ -461,7 +463,7 @@ export function PublicBookingView({
 
           <div className="flex flex-col-reverse gap-2 @md/booking:flex-row @md/booking:items-center @md/booking:justify-end">
             <Button
-              className="h-11 @2xl/booking:h-9"
+              className={BOOKING_TOUCH_TARGET}
               data-booking-back=""
               disabled={submitting}
               variant="ghost"
@@ -472,7 +474,7 @@ export function PublicBookingView({
               {t("Common.actions.back")}
             </Button>
 
-            <Button className="h-11 @2xl/booking:h-9" disabled={submitting || readOnly} type="submit">
+            <Button className={BOOKING_TOUCH_TARGET} disabled={submitting || readOnly} type="submit">
               {submitting ? <Spinner aria-label={t("Loading.text")} className="size-4" /> : null}
 
               {t("PublicBooking.confirm")}

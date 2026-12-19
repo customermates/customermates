@@ -103,11 +103,9 @@ function linkSelect(now: Date) {
 
 type LinkRecord = Prisma.BookingLinkGetPayload<{ select: ReturnType<typeof linkSelect> }>;
 
-function toRow({ calendar, hosts, _count, blockedDates, excludedCalendarIds, ...link }: LinkRecord): BookingLinkRow {
+function toRow({ calendar, hosts, _count, ...link }: LinkRecord): BookingLinkRow {
   return {
     ...link,
-    blockedDates: blockedDates ?? [],
-    excludedCalendarIds: excludedCalendarIds ?? [],
     calendarName: calendar?.name ?? null,
     hosts: hosts
       .filter((host) => host.userId !== link.userId)

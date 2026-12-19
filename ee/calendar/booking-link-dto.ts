@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import type { BookingConflictCalendar, BookingLinkDto, BookingLinkRow } from "./booking.schema";
-import type { CalendarWriteAccessRepo, HostCalendar } from "./calendar-write-access.repo";
+import type { HostCalendar } from "./calendar-write-access.repo";
 
 import { bookingImageUrl } from "./booking-appearance";
 import { BookingQuestionSchema } from "./booking.schema";
@@ -46,19 +46,7 @@ export function conflictCalendarsOf(
     }));
 }
 
-export type HostCalendarReader = Pick<CalendarWriteAccessRepo, "listHostCalendars">;
-
-export async function toBookingLinkDtos<T extends BookingLinkRow>(
-  rows: T[],
-  baseUrl: string,
-  calendars: HostCalendarReader,
-): Promise<Array<{ row: T; dto: BookingLinkDto }>> {
-  const hostCalendars = await calendars.listHostCalendars(rows.flatMap(bookingHostUserIds));
-
-  return rows.map((row) => ({ row, dto: toBookingLinkDto(row, baseUrl, hostCalendars) }));
-}
-
-export function toBookingLinkDto(row: BookingLinkRow, baseUrl: string, calendars: HostCalendar[] = []): BookingLinkDto {
+export function toBookingLinkDto(row: BookingLinkRow, baseUrl: string, calendars: HostCalendar[]): BookingLinkDto {
   return {
     id: row.id,
     token: row.token,

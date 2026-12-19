@@ -94,7 +94,6 @@ exports[`gated-tools > snapshots the surface so new tools and actions force a co
     "get",
     "upcoming",
     "slots",
-    "brand",
   ],
   "manage_calendar": [
     "options",
@@ -128,6 +127,7 @@ exports[`gated-tools > snapshots the surface so new tools and actions force a co
     "list",
     "get",
     "fields",
+    "brand",
   ],
   "manage_incoming_webhooks": [
     "list",

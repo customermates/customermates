@@ -1521,7 +1521,6 @@
     "appearance": {
       "accent": "Accent colour",
       "accentOwn": "This page uses its own colour for buttons and the chosen day.",
-      "accentReset": "Use workspace colour",
       "accentWorkspace": "Empty uses the workspace colour from Branding.",
       "customName": "Name to show",
       "image": {
@@ -1990,7 +1989,6 @@
       "bookingDatesInvalid": "Bookable until must be on or after Bookable from.",
       "bookingHostsNotAllowed": "Only an administrator can add other members as hosts.",
       "bookingHostWithoutCalendar": "This member has no connected calendar and cannot host a booking page.",
-      "bookingImageInvalid": "Use a PNG, JPEG or WebP image of at most 512 KB, sent as base64.",
       "bookingImageRequired": "Upload an image, or choose another option for Image.",
       "bookingLinkHasUpcomingBookings": "This booking page still has upcoming bookings ({count}). Pause it with the switch instead, or cancel those bookings first.",
       "bookingLinkLimitReached": "You can have at most {limit} booking links. Delete one to create another.",

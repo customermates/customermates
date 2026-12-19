@@ -69,8 +69,8 @@ const INTERNAL_APPROVAL_POLICY: Record<string, AgentApprovalPolicy> = {
     readOnlyActions: ["list", "get", "runs", "preview"],
   },
   manage_forms: {
-    approvalFreeActions: ["list", "get", "fields"],
-    readOnlyActions: ["list", "get", "fields"],
+    approvalFreeActions: ["list", "get", "fields", "brand"],
+    readOnlyActions: ["list", "get", "fields", "brand"],
   },
   manage_incoming_webhooks: {
     approvalFreeActions: ["list", "get", "fields", "test", "deliveries"],
@@ -81,8 +81,8 @@ const INTERNAL_APPROVAL_POLICY: Record<string, AgentApprovalPolicy> = {
     readOnlyActions: ["options", "slots"],
   },
   manage_booking_links: {
-    approvalFreeActions: ["list", "get", "upcoming", "slots", "brand"],
-    readOnlyActions: ["list", "get", "upcoming", "slots", "brand"],
+    approvalFreeActions: ["list", "get", "upcoming", "slots"],
+    readOnlyActions: ["list", "get", "upcoming", "slots"],
   },
   manage_wiki_pages: {
     approvalFreeActions: ["list", "search", "get", "links", "gaps", "create", "update"],

@@ -478,9 +478,9 @@ Ihren persönlichen Kalender lesen und ändern: options listet die Listen mit Da
 
 #### `manage_forms`
 
-Ein Tool mit `action`-Schalter: list, get, fields, create, update, disable. Ein Formular ist eine öffentliche Seite mit iframe-Einbettungscode, über die jede Person ohne Anmeldung einen Datensatz in einer Liste anlegen kann. `fields` liefert die Felder, die ein Formular nutzen kann, und die Personenlisten, aus denen sich eine Person verknüpfen lässt (per E-Mail gefunden oder angelegt, eine Person pro E-Mail); lesen Sie es vor create. create und update nehmen die gesamte Definition in `config`: Titel, Beschreibung, Button-Beschriftung, Felder mit Beschriftung, Hilfetext und Pflichtkennzeichen, Einwilligungstext mit Datenschutzlink, Erfolgsmeldung oder Weiterleitung und Sprache; update ersetzt sie, disable schaltet den Link sofort ab. Eine Liste hat ein Formular. Einsendungen legen den Datensatz als das Mitglied an, das das Formular zuletzt eingeschaltet hat, mit dem Formular als Quelle. Der Free-Tarif begrenzt die Einsendungen pro Monat und zeigt ein Badge. Braucht die Berechtigung Erstellen auf Öffentliche Links und erlaubte öffentliche Links in den Workspace-Einstellungen.
+Ein Tool mit `action`-Schalter: list, get, fields, create, update, disable, brand, save_brand. brand und save_brand lesen und ändern Logo und Akzentfarbe des Workspace, die Formulare, Buchungsseiten und ihre E-Mails zeigen. Ein Formular ist eine öffentliche Seite mit iframe-Einbettungscode, über die jede Person ohne Anmeldung einen Datensatz in einer Liste anlegen kann. `fields` liefert die Felder, die ein Formular nutzen kann, und die Personenlisten, aus denen sich eine Person verknüpfen lässt (per E-Mail gefunden oder angelegt, eine Person pro E-Mail); lesen Sie es vor create. create und update nehmen die gesamte Definition in `config`: Titel, Beschreibung, Button-Beschriftung, Felder mit Beschriftung, Hilfetext und Pflichtkennzeichen, Einwilligungstext mit Datenschutzlink, Erfolgsmeldung oder Weiterleitung und Sprache; update ersetzt sie, disable schaltet den Link sofort ab. Eine Liste hat ein Formular. Einsendungen legen den Datensatz als das Mitglied an, das das Formular zuletzt eingeschaltet hat, mit dem Formular als Quelle. Der Free-Tarif begrenzt die Einsendungen pro Monat und zeigt ein Badge. Braucht die Berechtigung Erstellen auf Öffentliche Links und erlaubte öffentliche Links in den Workspace-Einstellungen.
 
-**Unumkehrbar oder löscht Daten.** Pflicht: `action`. Optional: `id`, `typeId`, `name`, `enabled`, `config`.
+**Unumkehrbar oder löscht Daten.** Pflicht: `action`. Optional: `id`, `typeId`, `name`, `enabled`, `config`, `accentColor`, `logo`.
 {/* /mcp-catalog */}
 
 ### Wissensdatenbank [#workspace-wiki]
@@ -580,9 +580,9 @@ Termine im verbundenen Google- oder Microsoft-Kalender des Aufrufers anlegen, ve
 
 #### `manage_booking_links`
 
-Öffentliche Buchungsseiten, über die jeder einen Termin im Kalender des Aufrufers buchen kann, mit Darstellung und Verfügbarkeit auflisten, anlegen, ändern, pausieren und löschen; anstehende Buchungen auflisten, verschieben und stornieren; Logo und Akzentfarbe des Workspace lesen und ändern.
+Öffentliche Buchungsseiten, über die jeder einen Termin im Kalender des Aufrufers buchen kann, mit Darstellung und Verfügbarkeit auflisten, anlegen, ändern, pausieren und löschen; anstehende Buchungen auflisten, verschieben und stornieren.
 
-**Unumkehrbar oder löscht Daten.** Pflicht: `action`. Optional: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `logo`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Unumkehrbar oder löscht Daten.** Pflicht: `action`. Optional: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Social Posts [#social-posts]
