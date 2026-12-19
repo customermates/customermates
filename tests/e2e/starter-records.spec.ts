@@ -17,7 +17,7 @@ test("creates, edits, connects, assigns, reloads, and deletes all five starter t
     const href = companyPath(companyId, `/records/${typeId}`);
     if (new URL(page.url()).pathname === href) return;
     if (!(await page.locator(`[id="nav-records:${typeId}"]`).isVisible()))
-      await page.locator("#sidebar-trigger").click();
+      await clickHydrated(page.locator("#sidebar-trigger"));
     await clickHydrated(page.locator(`[id="nav-records:${typeId}"]`));
     await expect(page).toHaveURL(new RegExp(`${href}(?:\\?.*)?$`));
     await expect(page.locator("#records-add")).toBeVisible();
