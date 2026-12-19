@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import { resolveDerivedToken, resolveDerivedTokens } from "@/core/content/derived-tokens";
 import {
   ALL_MCP_TOOLS,
+  countMcpTools,
+  MCP_ADDRESS_LOOKUP_TOOLS,
   MCP_ALWAYS_ON_TOOLS,
   MCP_GROUPED_TOOL_COUNT,
   MCP_TOOL_COUNT,
@@ -124,6 +126,9 @@ describe("counts stated in content derive from product source", () => {
     expect(registered.size).toBe(ALL_MCP_TOOLS.length);
     expect(MCP_TOOL_COUNT, `${REGISTRY_FILE} must bind every active tool once`).toBe(registered.size);
     expect(Number(resolveDerivedToken("mcp.tools.total"))).toBe(MCP_TOOL_COUNT);
+    expect(Number(resolveDerivedToken("mcp.tools.cloud"))).toBe(
+      countMcpTools(ALL_MCP_TOOLS.filter((tool) => !MCP_ADDRESS_LOOKUP_TOOLS.includes(tool))),
+    );
     expect(Number(resolveDerivedToken("mcp.tools.grouped"))).toBe(MCP_GROUPED_TOOL_COUNT);
     expect(Number(resolveDerivedToken("mcp.tools.alwaysOn"))).toBe(MCP_ALWAYS_ON_TOOLS.length);
     expect(Number(resolveDerivedToken("mcp.toolsets.count"))).toBe(MCP_TOOLSET_COUNT);

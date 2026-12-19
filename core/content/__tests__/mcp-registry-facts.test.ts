@@ -29,9 +29,11 @@ describe("MCP registry source facts", () => {
         "custom-columns": [manageColumnsTool],
       };
       export const MCP_ALWAYS_ON_TOOLS = [searchTool, fetchTool];
+      export const MCP_ADDRESS_LOOKUP_TOOLS = [manageColumnsTool];
     `);
     expect(readMcpRegistryFacts(root)).toEqual({
       alwaysOn: 2,
+      cloud: 4,
       grouped: 3,
       groups: { records: 2, "custom-columns": 1 },
       toolsets: 2,
@@ -45,5 +47,14 @@ describe("MCP registry source facts", () => {
       export const MCP_ALWAYS_ON_TOOLS = [searchTool];
     `);
     expect(() => readMcpRegistryFacts(root)).toThrow("direct tool references");
+  });
+
+  it("rejects address lookup tools that are not registered", () => {
+    const root = registryRoot(`
+      export const MCP_TOOL_GROUPS = { records: [getRecordsTool] };
+      export const MCP_ALWAYS_ON_TOOLS = [searchTool];
+      export const MCP_ADDRESS_LOOKUP_TOOLS = [lookupAddressTool];
+    `);
+    expect(() => readMcpRegistryFacts(root)).toThrow("unregistered tools: lookupAddressTool");
   });
 });

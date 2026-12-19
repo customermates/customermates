@@ -160,9 +160,13 @@ const CLOUD_ONLY_MCP_TOOLS: ReadonlySet<McpTool> = new Set([
   getWorkspaceSetupStatusTool,
 ]);
 
+// Listed only when the server has an address lookup service (ADDRESS_LOOKUP_URL). Customermates Cloud has none,
+// so the public Cloud tool count (derived token mcp.tools.cloud) leaves these out.
+export const MCP_ADDRESS_LOOKUP_TOOLS: McpTool[] = [lookupAddressTool];
+
 function isMcpToolOffered(tool: McpTool, appMode: AppMode): boolean {
   if (appMode === "self-hosted" && CLOUD_ONLY_MCP_TOOLS.has(tool)) return false;
-  return tool !== lookupAddressTool || Boolean(env.ADDRESS_LOOKUP_URL);
+  return !MCP_ADDRESS_LOOKUP_TOOLS.includes(tool) || Boolean(env.ADDRESS_LOOKUP_URL);
 }
 
 export function mcpToolGroupsForAppMode(appMode: AppMode): Record<string, McpTool[]> {
