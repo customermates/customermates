@@ -47,26 +47,26 @@ describe("Playwright placement for the verify tiers", () => {
     ]);
   });
 
-  it("keeps the requested shard count in CI and on the test VM, so CI's --shard-index still covers the suite", () => {
+  it("keeps the requested shard count in CI and in an offloaded run, so CI's --shard-index still covers the suite", () => {
     expect(shardsPerTarget({ requested: 8, remote: false, ci: true })).toBe(8);
     expect(shardsPerTarget({ requested: 4, remote: true, ci: false })).toBe(4);
     expect(shardsPerTarget({ requested: 8, remote: false, ci: false })).toBe(2);
   });
 
-  it("checks --shard-index against the test VM's count for offloaded targets and the local count for local ones", () => {
+  it("checks --shard-index against the offloaded count for offloaded targets and the local count for local ones", () => {
     const offloadedOnly = { requested: 4, remote: false, ci: false, local: false, offloaded: true };
     expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "4" })).toBeNull();
     expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "5" })).toContain(
-      "beyond the 4 shards per target on the test VM",
+      "beyond the 4 shards per target when offloaded",
     );
 
     const localOnly = { requested: 4, remote: false, ci: false, local: true, offloaded: false };
     expect(shardIndexProblem({ ...localOnly, shardIndex: "2" })).toBeNull();
     expect(shardIndexProblem({ ...localOnly, shardIndex: "3" })).toContain("beyond the 2 shards per target here");
 
-    const onTheTestVm = { ...localOnly, remote: true };
-    expect(shardIndexProblem({ ...onTheTestVm, shardIndex: "4" })).toBeNull();
-    expect(shardIndexProblem({ ...onTheTestVm, shardIndex: "5" })).toContain("beyond the 4 shards per target here");
+    const offloadedRun = { ...localOnly, remote: true };
+    expect(shardIndexProblem({ ...offloadedRun, shardIndex: "4" })).toBeNull();
+    expect(shardIndexProblem({ ...offloadedRun, shardIndex: "5" })).toContain("beyond the 4 shards per target here");
 
     expect(shardIndexProblem({ ...localOnly, ci: true, shardIndex: "4" })).toBeNull();
     expect(shardIndexProblem({ ...localOnly, offloaded: true, shardIndex: "4" })).toContain("here");
@@ -103,7 +103,7 @@ describe("Playwright placement for the verify tiers", () => {
     expect(() => planFor("--tier", "ful")).toThrow("--tier ful is neither fast nor full");
   });
 
-  it("plans the shards per target: 4 by default, capped on this machine, as asked on the test VM", () => {
+  it("plans 4 shards per target by default, caps them on this machine and keeps the asked count when offloaded", () => {
     expect(planFor("--tier", "full", "--no-offload")).toMatchObject({ local: FULL_TARGETS, shards: { local: 2, offloaded: 4 } });
     expect(planFor("--tier", "full", "--shards", "1")).toMatchObject({ offloaded: FULL_TARGETS, shards: { local: 1, offloaded: 1 } });
     expect(planFor("--tier", "full", "--shards", "6")).toMatchObject({ shards: { local: 2, offloaded: 6 } });

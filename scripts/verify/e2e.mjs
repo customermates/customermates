@@ -4,8 +4,8 @@
  * sources are unchanged), one migrated and seeded template database per mode, and shards that run at the same time,
  * each with its own server port and its own copy of the template database. Results are compared with
  * tests/e2e/known-failures.json, so only new failures fail the run; flaky tests (passed on the retry) are listed.
- * Targets run on this machine get at most 2 shards each; offloaded targets go through `workspace offload` (the test VM
- * or this machine, whichever is freer) one build mode at a time.
+ * Targets run on this machine get at most 2 shards each; offloaded targets go through `workspace offload` (the offload
+ * machine or this one, whichever is freer) one build mode at a time.
  * Exits 1 when a test fails that is not in the baseline, and 2 when the run is incomplete: a target or shard missing,
  * stopped, without a report or with tests that never ran, a --shard-index shard without a test, or a target without
  * any test (a filter after -- may leave one of several shards empty, not all). An incomplete target records no
@@ -137,7 +137,7 @@ async function freePort() {
 /**
  * Runs the offloaded targets through `workspace offload`, one build mode per offload so a job never builds two apps
  * within its memory limit, and copies their reports back from the machine the job ran on: `workspace offload` picks
- * the freer one, the test VM or this machine, and names it in its output (offloadDestination). Each group's offload
+ * the freer one, the offload machine or this one, and names it in its output (offloadDestination). Each group's offload
  * log starts empty, so a reused run id never reads an earlier run's machine.
  */
 async function runOffloaded() {
@@ -353,8 +353,8 @@ if (problems.length === 0)
   writeFileSync(resolve(directory, "outcomes.json"), JSON.stringify(Object.fromEntries(all.map((entry) => [entry.target, entry.outcomes ?? []])), null, 1));
 
 if (!options.remote) {
-  const rows = all.map(({ target, comparison, seconds: targetSeconds, shards, remote, host, buildSeconds, buildReused }) => ({
-    target: `${target}${remote ? ` (${host})` : ""}`,
+  const rows = all.map(({ target, comparison, seconds: targetSeconds, shards, remote, buildSeconds, buildReused }) => ({
+    target: `${target}${remote ? " (offloaded)" : ""}`,
     passed: comparison.passed,
     flaky: comparison.flaky,
     "new failures": comparison.newFailures.length,
