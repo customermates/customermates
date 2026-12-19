@@ -18,7 +18,7 @@ import {
   recordUnreadCountPolls,
 } from "./workspace-membership";
 import { uniqueWorkspaceName } from "./workspace-names";
-import { createWorkspaceFromSettings, finishOnboarding } from "./workspace-setup";
+import { createWorkspaceFromSettings, finishOnboarding, ONBOARDING_WIZARD_URL } from "./workspace-setup";
 import {
   activeWorkspaceOf,
   clickHydrated,
@@ -107,7 +107,7 @@ test("the creator deletes an unpaid extra workspace from its plan page, lands in
   await dialog.locator("#create-workspace-name").fill(trialName);
   await dialog.locator("#create-workspace-terms").click();
   await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();
-  await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
+  await expect(page).toHaveURL(ONBOARDING_WIZARD_URL);
   await finishOnboarding(page, trialName);
   expect(redirects.filter((path) => path === "/dashboard")).toEqual([]);
   const [trial] = await workspaceRow(database, trialName, workspace.authUserId);
