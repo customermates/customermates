@@ -172,15 +172,16 @@ async function runOffloadedGroup(group, index) {
   rmSync(offloadLog, { force: true });
   const result = await run("workspace", args, { log: offloadLog, echo: true, prefix: "  [offload] " });
   const output = existsSync(offloadLog) ? readFileSync(offloadLog, "utf8") : "";
+  const configuredHost = (await capture("python3", ["-c", "import json,os;print(json.load(open(os.path.expanduser('~/.config/workspace-ops/config.json'))).get('offload_host','ws-test'))"]).catch(() => "ws-test")) || "ws-test";
   const destination = offloadDestination(output, {
     localHost: hostname(),
-    fallbackHost: (await capture("python3", ["-c", "import json,os;print(json.load(open(os.path.expanduser('~/.config/workspace-ops/config.json'))).get('offload_host','ws-test'))"]).catch(() => "ws-test")) || "ws-test",
+    fallbackHost: configuredHost,
     fallbackDirectory: `offload/customermates--${REPO_ROOT.split("/").pop()}`,
   });
   const runDirectory = `${destination.directory}/.runs/verify/${remoteRunId}/`;
   log(`copying the ${group.join(", ")} reports back from ${destination.local ? "this machine" : destination.host}`);
   rmSync(groupDirectory, { recursive: true, force: true });
-  const copy = await run("rsync", ["-a", destination.local ? `${resolve(homedir(), runDirectory)}/` : `${destination.host}:${runDirectory}`, `${groupDirectory}/`], { log: offloadLog });
+  const copyProblem = await copyReportsBack(destination, runDirectory, groupDirectory, offloadLog);
   const summaryFile = resolve(groupDirectory, "summary.json");
   if (!existsSync(summaryFile)) {
     const problem = offloadMemoryStop(output)
@@ -196,11 +197,25 @@ async function runOffloadedGroup(group, index) {
     expected: expectedShards({ targets: group, shards, shardIndex: options.shardIndex }),
     entries: summary.targets ?? [],
   });
-  if (copy.code !== 0) problems.push({ problem: `copying the reports back exited ${copy.code}` });
+  if (copyProblem) problems.push({ problem: copyProblem });
   if (problems.length === 0 && result.code !== 0 && result.code !== 1) problems.push({ problem: `offload exited ${result.code}` });
   const reported = summary.runId === remoteRunId ? (summary.targets ?? []) : [];
   const entries = group.map((target) => ({ target, outcomes: [], ...reported.find((entry) => entry.target === target), remote: true, host: destination.host }));
   return { entries, problems };
+}
+
+/** Copies an offloaded run's reports into `groupDirectory`, locally or over SSH; why that failed, or null. */
+async function copyReportsBack({ host, local }, runDirectory, groupDirectory, copyLog) {
+  if (!local) {
+    const { code } = await run("rsync", ["-a", `${host}:${runDirectory}`, `${groupDirectory}/`], { log: copyLog });
+    return code === 0 ? null : `copying the reports back exited ${code}`;
+  }
+  try {
+    cpSync(resolve(homedir(), runDirectory), groupDirectory, { recursive: true });
+    return null;
+  } catch (error) {
+    return `copying the reports back failed: ${error.message}`;
+  }
 }
 
 async function runLocal() {
@@ -314,7 +329,7 @@ async function runLocal() {
       seconds: Math.max(...shardResults.map((result) => result.seconds ?? 0)),
       buildSeconds: byMode[parseTarget(target).mode].buildSeconds,
       buildReused: byMode[parseTarget(target).mode].buildReused,
-      shards: shardResults.length,
+      shardsRun: shardResults.length,
       shardsPerTarget,
       shardResults: shardResults.map(({ shard, code, problems }) => ({ shard, code, problems })),
     };
@@ -353,7 +368,7 @@ if (problems.length === 0)
   writeFileSync(resolve(directory, "outcomes.json"), JSON.stringify(Object.fromEntries(all.map((entry) => [entry.target, entry.outcomes ?? []])), null, 1));
 
 if (!options.remote) {
-  const rows = all.map(({ target, comparison, seconds: targetSeconds, shards, remote, buildSeconds, buildReused }) => ({
+  const rows = all.map(({ target, comparison, seconds: targetSeconds, shardsRun, remote, buildSeconds, buildReused }) => ({
     target: `${target}${remote ? " (offloaded)" : ""}`,
     passed: comparison.passed,
     flaky: comparison.flaky,
@@ -361,7 +376,7 @@ if (!options.remote) {
     "known failures": comparison.knownFailures.length,
     fixed: comparison.fixed.length,
     skipped: comparison.skipped,
-    shards: shards ?? "-",
+    shards: shardsRun ?? "-",
     build: buildReused ? "reused" : formatDuration(buildSeconds),
     tests: formatDuration(targetSeconds),
     result: incomplete(target) ? "INCOMPLETE" : comparison.newFailures.length ? "FAIL" : "pass",
