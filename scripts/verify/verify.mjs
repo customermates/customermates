@@ -6,18 +6,19 @@
  *   yarn verify:fast   static checks, the Vitest files affected by the change (with database tests), Playwright on
  *                      Cloud Chromium and self-hosted Chromium, and the migration matrix when prisma/ changed
  *   yarn verify:full   static checks, the whole Vitest suite, the migration matrix, Playwright on all five targets
- *                      (all offloaded to ws-test, one build mode per offload), and the live draft-send checks
+ *                      (all through workspace offload, one build mode per offload), and the live draft-send checks
  *
  * Options: --base origin/main (the change is HEAD and the working tree against its merge base), --offload
  * [targets] / --no-offload (run Playwright on this machine, at most 2 shards per target), --no-e2e, --no-vitest,
- * --no-static, --live / --no-live, --shards N (Playwright shards per target). Use the full tier for auth, roles and
- * permissions, migrations, sending, billing, and before a release.
+ * --no-static, --live / --no-live, --migrations / --no-migrations (by default the full tier, or a change under
+ * prisma/), --shards N (Playwright shards per target). Use the full tier for auth, roles and permissions, migrations,
+ * sending, billing, and before a release.
  */
 import { readFileSync as readSource } from "node:fs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { localShardCount, offloadGroups, VERIFY_OPTIONS, verifyPlan } from "./lib/playwright-plan.mjs";
+import { offloadGroups, VERIFY_OPTIONS, verifyArgumentsProblem, verifyPlan } from "./lib/playwright-plan.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readSource(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
@@ -33,7 +34,9 @@ const RISKY = [
 ];
 
 const options = parseArguments(process.argv.slice(2), VERIFY_OPTIONS);
-const { full, offloaded, local: localTargets, live: runLive } = verifyPlan(options);
+const argumentProblem = verifyArgumentsProblem(options);
+if (argumentProblem) throw new Error(argumentProblem);
+const { full, offloaded, local: localTargets, shards, live: runLive } = verifyPlan(options);
 const startedAt = Date.now();
 const runId = `${options.tier}-${new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14)}`;
 const directory = resolve(REPO_ROOT, ".runs/verify", runId);
@@ -96,12 +99,12 @@ const e2eLanes = () => {
   if (!options.e2e) return [];
   const lanes = [];
   if (localTargets.length)
-    lanes.push(playwrightStage(`playwright ${localTargets.join(" + ")}`, localTargets, "e2e", localShardCount(Number(options.shards) || 4)));
+    lanes.push(playwrightStage(`playwright ${localTargets.join(" + ")}`, localTargets, "e2e", shards.local));
   if (offloaded.length)
     lanes.push(
       (async () => {
         for (const [index, group] of offloadGroups(offloaded).entries())
-          await playwrightStage(`playwright ${group.join(" + ")} (ws-test)`, group, `e2e-vm${index}`, Number(options.shards) || 4, ["--offload", group.join(",")]);
+          await playwrightStage(`playwright ${group.join(" + ")} (offloaded)`, group, `e2e-offload${index}`, shards.offloaded, ["--offload", group.join(",")]);
       })(),
     );
   return lanes;

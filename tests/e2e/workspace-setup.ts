@@ -8,8 +8,10 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { expect } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { insertStarterModel } from "./workspace";
-import { clickHydrated, e2eAppMode } from "./workspace-switching";
+import { clickHydrated, e2eAppMode, expectCurrentWorkspace } from "./workspace-switching";
 import { anyWorkspaceUrlPattern, appPath, pagePath, slugFromUrl, slugInUrl } from "./app-paths";
+
+export const ONBOARDING_WIZARD_URL = /\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/;
 
 export async function createWorkspaceFromSettings(page: Page, name: string) {
   await page.goto(pagePath(page, "/settings/workspaces"));
@@ -17,11 +19,15 @@ export async function createWorkspaceFromSettings(page: Page, name: string) {
   const dialog = page.getByRole("dialog", { name: "Create workspace" });
   await dialog.locator("#create-workspace-name").fill(name);
   if (e2eAppMode() === "cloud") await dialog.locator("#create-workspace-terms").click();
-  await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();
+  const create = dialog.getByRole("button", { name: "Create workspace", exact: true });
   if (e2eAppMode() !== "cloud") {
-    await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
+    // A wizard with nothing to ask leaves within about half a second, so wait for the navigation, not a URL poll.
+    const wizard = page.waitForURL(ONBOARDING_WIZARD_URL, { waitUntil: "commit" });
+    await create.click();
+    await wizard;
     return slugInUrl(page.url());
   }
+  await create.click();
   await expect(page).toHaveURL(anyWorkspaceUrlPattern("/subscription-expired$"));
   await expect(page.getByRole("heading", { level: 1, name: `Choose a plan for ${name}`, exact: true })).toBeVisible();
   return slugFromUrl(page.url());
@@ -103,19 +109,20 @@ export async function openWizardOfNewWorkspace(
   await dialog.locator("#create-workspace-name").fill(name);
   await dialog.locator("#create-workspace-terms").click();
   await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();
-  await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
+  await expect(page).toHaveURL(ONBOARDING_WIZARD_URL);
   const { rows } = await database.query<{ id: string }>('SELECT id FROM "Company" WHERE name=$1', [name]);
   return rows[0].id;
 }
 
-export async function finishOnboarding(page: Page) {
-  await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
+// The wizard may already have left for the dashboard, so this ends on that dashboard with the new workspace active.
+export async function finishOnboarding(page: Page, workspaceName: string) {
   const heading = (name: string) => page.getByRole("heading", { level: 1, name, exact: true });
   const steps = englishMessages.OnboardingWizard.steps;
   const invite = heading(steps.invite.title);
   const channel = heading(steps.channel.title);
   const question = heading(englishMessages.WorkspaceSetup.questions.workWith.label);
   const dashboard = anyWorkspaceUrlPattern("/dashboard$");
+  await expect(page).toHaveURL((url) => ONBOARDING_WIZARD_URL.test(url.href) || dashboard.test(url.href));
   await expect(async () => {
     if (dashboard.test(page.url())) return;
     await expect(question.or(invite).or(channel).or(heading(steps.finish.title))).toBeVisible({ timeout: 2_000 });
@@ -129,6 +136,7 @@ export async function finishOnboarding(page: Page) {
     if (await channel.isVisible()) await clickHydrated(page.locator("#onboarding-channel-skip"));
     await expect(page).toHaveURL(dashboard, { timeout: 2_000 });
   }).toPass({ timeout: 30_000 });
+  await expectCurrentWorkspace(page, workspaceName);
   return slugFromUrl(page.url());
 }
 

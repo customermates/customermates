@@ -4,20 +4,22 @@
  * sources are unchanged), one migrated and seeded template database per mode, and shards that run at the same time,
  * each with its own server port and its own copy of the template database. Results are compared with
  * tests/e2e/known-failures.json, so only new failures fail the run; flaky tests (passed on the retry) are listed.
- * Targets run on this machine get at most 2 shards each; offloaded targets go to the test VM one build mode at a time.
+ * Targets run on this machine get at most 2 shards each; offloaded targets go through `workspace offload` (the offload
+ * machine or this one, whichever is freer) one build mode at a time.
  * Exits 1 when a test fails that is not in the baseline, and 2 when the run is incomplete: a target or shard missing,
- * stopped, without a report or with tests that never ran. An incomplete target records no durations, and an
- * incomplete run writes no outcomes.json, so no baseline is made from it.
+ * stopped, without a report or with tests that never ran, a --shard-index shard without a test, or a target without
+ * any test (a filter after -- may leave one of several shards empty, not all). An incomplete target records no
+ * durations, and an incomplete run writes no outcomes.json, so no baseline is made from it.
  *
  *   node scripts/verify/e2e.mjs --targets cloud-chromium,self-hosted-chromium [--shards 4] [--parallel 8]
- *   node scripts/verify/e2e.mjs --targets all --offload self-hosted-chromium,cloud-webkit   # those run on ws-test
+ *   node scripts/verify/e2e.mjs --targets all --offload self-hosted-chromium,cloud-webkit   # those are offloaded
  *   node scripts/verify/e2e.mjs --targets cloud-chromium -- tests/e2e/records.spec.ts --grep "decimal"
  */
 
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
-import { cpus, totalmem } from "node:os";
+import { cpus, homedir, hostname, totalmem } from "node:os";
 import { relative, resolve } from "node:path";
 
 import { appDirectory, buildAppCopy, e2eEnvironment, sourceDigest, syncAppCopy, withCopyLock, writeEnvFile } from "./lib/app-copy.mjs";
@@ -26,6 +28,7 @@ import { defaultParallel, memoryBudgetGb, offloadMemoryStop } from "./lib/memory
 import { compareWithBaseline, expectedShards, mergeOutcomes, parseTarget, runProblems, shardProblems, testOutcomes } from "./lib/e2e-results.mjs";
 import {
   emptyShardProblem,
+  offloadDestination,
   offloadGroups,
   runnerArgumentsProblem,
   shardIndexProblem,
@@ -132,8 +135,10 @@ async function freePort() {
 }
 
 /**
- * Runs the offloaded targets on the test VM through `workspace offload`, one build mode per offload so a job never
- * builds two apps within its memory limit, and copies their reports back.
+ * Runs the offloaded targets through `workspace offload`, one build mode per offload so a job never builds two apps
+ * within its memory limit, and copies their reports back from the machine the job ran on: `workspace offload` picks
+ * the freer one, the offload machine or this one, and names it in its output (offloadDestination). Each group's offload
+ * log starts empty, so a reused run id never reads an earlier run's machine.
  */
 async function runOffloaded() {
   const results = { entries: [], problems: [] };
@@ -148,7 +153,7 @@ async function runOffloaded() {
 async function runOffloadedGroup(group, index) {
   const remoteRunId = `${runId}-r${index}`;
   const groupDirectory = resolve(directory, `remote-${index}`);
-  log(`offloading ${group.join(", ")} to the test VM`);
+  log(`offloading ${group.join(", ")} through workspace offload`);
   const args = [
     "offload",
     "customermates",
@@ -164,18 +169,25 @@ async function runOffloadedGroup(group, index) {
     ].join("\n"),
   ];
   const offloadLog = resolve(directory, `offload-${index}.log`);
-  const result = await run("workspace", args, { log: offloadLog, echo: true, prefix: "  [ws-test] " });
-  const remoteDirectory = `offload/customermates--${REPO_ROOT.split("/").pop()}/.runs/verify/${remoteRunId}/`;
-  const host = (await capture("python3", ["-c", "import json,os;print(json.load(open(os.path.expanduser('~/.config/workspace-ops/config.json'))).get('offload_host','ws-test'))"]).catch(() => "ws-test")) || "ws-test";
+  rmSync(offloadLog, { force: true });
+  const result = await run("workspace", args, { log: offloadLog, echo: true, prefix: "  [offload] " });
+  const output = existsSync(offloadLog) ? readFileSync(offloadLog, "utf8") : "";
+  const configuredHost = (await capture("python3", ["-c", "import json,os;print(json.load(open(os.path.expanduser('~/.config/workspace-ops/config.json'))).get('offload_host','ws-test'))"]).catch(() => "ws-test")) || "ws-test";
+  const destination = offloadDestination(output, {
+    localHost: hostname(),
+    fallbackHost: configuredHost,
+    fallbackDirectory: `offload/customermates--${REPO_ROOT.split("/").pop()}`,
+  });
+  const runDirectory = `${destination.directory}/.runs/verify/${remoteRunId}/`;
+  log(`copying the ${group.join(", ")} reports back from ${destination.local ? "this machine" : destination.host}`);
   rmSync(groupDirectory, { recursive: true, force: true });
-  const copy = await run("rsync", ["-a", `${host}:${remoteDirectory}`, `${groupDirectory}/`], { log: offloadLog });
+  const copyProblem = await copyReportsBack(destination, runDirectory, groupDirectory, offloadLog);
   const summaryFile = resolve(groupDirectory, "summary.json");
   if (!existsSync(summaryFile)) {
-    const output = existsSync(offloadLog) ? readFileSync(offloadLog, "utf8") : "";
     const problem = offloadMemoryStop(output)
-      ? "stopped at the test VM's memory limit for one job; rerun with a smaller --parallel"
-      : `offload exited ${result.code} without a report`;
-    return { entries: group.map((target) => ({ target, outcomes: [], remote: true })), problems: group.map((target) => ({ target, problem })) };
+      ? "stopped at the offload job's memory limit; rerun with a smaller --parallel"
+      : `offload exited ${result.code} without a report on ${destination.host}`;
+    return { entries: group.map((target) => ({ target, outcomes: [], remote: true, host: destination.host })), problems: group.map((target) => ({ target, problem })) };
   }
   const summary = JSON.parse(readFileSync(summaryFile, "utf8"));
   const shards = options.shards ? plannedShards({ requested: Number(options.shards), remote: true, ci: Boolean(process.env.CI) }) : summary.shardsPerTarget;
@@ -185,11 +197,25 @@ async function runOffloadedGroup(group, index) {
     expected: expectedShards({ targets: group, shards, shardIndex: options.shardIndex }),
     entries: summary.targets ?? [],
   });
-  if (copy.code !== 0) problems.push({ problem: `copying the reports back exited ${copy.code}` });
+  if (copyProblem) problems.push({ problem: copyProblem });
   if (problems.length === 0 && result.code !== 0 && result.code !== 1) problems.push({ problem: `offload exited ${result.code}` });
   const reported = summary.runId === remoteRunId ? (summary.targets ?? []) : [];
-  const entries = group.map((target) => ({ target, outcomes: [], ...reported.find((entry) => entry.target === target), remote: true }));
+  const entries = group.map((target) => ({ target, outcomes: [], ...reported.find((entry) => entry.target === target), remote: true, host: destination.host }));
   return { entries, problems };
+}
+
+/** Copies an offloaded run's reports into `groupDirectory`, locally or over SSH; why that failed, or null. */
+async function copyReportsBack({ host, local }, runDirectory, groupDirectory, copyLog) {
+  if (!local) {
+    const { code } = await run("rsync", ["-a", `${host}:${runDirectory}`, `${groupDirectory}/`], { log: copyLog });
+    return code === 0 ? null : `copying the reports back exited ${code}`;
+  }
+  try {
+    cpSync(resolve(homedir(), runDirectory), groupDirectory, { recursive: true });
+    return null;
+  } catch (error) {
+    return `copying the reports back failed: ${error.message}`;
+  }
 }
 
 async function runLocal() {
@@ -290,7 +316,7 @@ async function runLocal() {
     await dropDatabase(cluster, database).catch(() => undefined);
     rmSync(resolve(setup.copy.directory, ".runs/e2e", database), { recursive: true, force: true });
     log(`${target} shard ${shard}/${shardsPerTarget}: exit ${result.code}, ${outcomes.length} tests in ${formatDuration(seconds(started))}`);
-    const problems = shardProblems({ code: result.code, report }).map((problem) => `${problem}; see ${relative(REPO_ROOT, shardLog)}`);
+    const problems = shardProblems({ code: result.code, report, selected: Boolean(options.shardIndex) }).map((problem) => `${problem}; see ${relative(REPO_ROOT, shardLog)}`);
     return { target, shard, code: result.code, outcomes, seconds: seconds(started), problems };
   }
 
@@ -303,7 +329,8 @@ async function runLocal() {
       seconds: Math.max(...shardResults.map((result) => result.seconds ?? 0)),
       buildSeconds: byMode[parseTarget(target).mode].buildSeconds,
       buildReused: byMode[parseTarget(target).mode].buildReused,
-      shards: shardResults.length,
+      shardsRun: shardResults.length,
+      shardsPerTarget,
       shardResults: shardResults.map(({ shard, code, problems }) => ({ shard, code, problems })),
     };
   });
@@ -341,15 +368,15 @@ if (problems.length === 0)
   writeFileSync(resolve(directory, "outcomes.json"), JSON.stringify(Object.fromEntries(all.map((entry) => [entry.target, entry.outcomes ?? []])), null, 1));
 
 if (!options.remote) {
-  const rows = all.map(({ target, comparison, seconds: targetSeconds, shards, remote, buildSeconds, buildReused }) => ({
-    target: `${target}${remote ? " (ws-test)" : ""}`,
+  const rows = all.map(({ target, comparison, seconds: targetSeconds, shardsRun, remote, buildSeconds, buildReused }) => ({
+    target: `${target}${remote ? " (offloaded)" : ""}`,
     passed: comparison.passed,
     flaky: comparison.flaky,
     "new failures": comparison.newFailures.length,
     "known failures": comparison.knownFailures.length,
     fixed: comparison.fixed.length,
     skipped: comparison.skipped,
-    shards: shards ?? "-",
+    shards: shardsRun ?? "-",
     build: buildReused ? "reused" : formatDuration(buildSeconds),
     tests: formatDuration(targetSeconds),
     result: incomplete(target) ? "INCOMPLETE" : comparison.newFailures.length ? "FAIL" : "pass",

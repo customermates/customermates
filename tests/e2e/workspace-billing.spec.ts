@@ -26,7 +26,13 @@ import { secondUser } from "./second-user";
 import { addBrowserWorkspace } from "./workspace";
 import { mcpWorkspaceName } from "./workspace-credentials";
 import { uniqueWorkspaceName } from "./workspace-names";
-import { choosePlan, createApiKeyInSettings, createWorkspaceFromSettings, finishOnboarding } from "./workspace-setup";
+import {
+  choosePlan,
+  createApiKeyInSettings,
+  createWorkspaceFromSettings,
+  finishOnboarding,
+  ONBOARDING_WIZARD_URL,
+} from "./workspace-setup";
 import {
   addAdministrator,
   clickHydrated,
@@ -285,10 +291,9 @@ test("paying Business for an extra workspace activates only it in the real event
   expect(await boundWorkspaces(database, paid.id)).toEqual([steuern.companyId]);
   expect(await subscriptionOf(database, workspace.companyId)).toEqual(firstBefore);
 
-  await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
+  await expect(page).toHaveURL(ONBOARDING_WIZARD_URL);
   await page.screenshot({ path: testInfo.outputPath("ws-billing-onboarding.png"), fullPage: true });
-  await finishOnboarding(page);
-  await expectCurrentWorkspace(page, steuernName);
+  await finishOnboarding(page, steuernName);
   await page.screenshot({ path: testInfo.outputPath("ws-billing-dashboard.png"), fullPage: true });
   await page.goto(appPath(steuernSlug, "/subscription-expired"));
   await expect(page).toHaveURL(appUrlPattern(steuernSlug, "/settings/billing$"));

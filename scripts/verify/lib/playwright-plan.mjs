@@ -5,7 +5,7 @@ export const FAST_TARGETS = ["cloud-chromium", "self-hosted-chromium"];
 export const LOCAL_SHARD_CAP = 2;
 
 /**
- * The Playwright targets a verify tier sends to the test VM. The full tier offloads every target by default, so
+ * The Playwright targets a verify tier offloads. The full tier offloads every target by default, so
  * several worktrees verifying at once never load the primary machine with browsers; `--no-offload` keeps them local
  * and `--offload a,b` names them (`--offload` alone keeps every target offloaded). The fast tier stays local unless
  * `--offload` is given (`--offload` alone means self-hosted Chromium).
@@ -30,15 +30,41 @@ export const VERIFY_OPTIONS = {
   shards: "",
 };
 
-/** What a verify tier runs from its parsed options: the offloaded and local Playwright targets and the live checks. */
-export function verifyPlan({ tier, offload, live }) {
+/**
+ * Why verify.mjs's options cannot run as given, or null. It checks the options as parsed, before the targets are
+ * filtered or the shard default and cap apply, so a typo never quietly runs another plan: --tier is fast or full,
+ * --offload names only Playwright targets of the tier (or stands alone), and --shards is a whole number of at least 1.
+ */
+export function verifyArgumentsProblem({ tier = "fast", offload = "", shards = "" }) {
+  if (tier !== "fast" && tier !== "full") return `--tier ${tier} is neither fast nor full.`;
+  const targets = tier === "full" ? FULL_TARGETS : FAST_TARGETS;
+  if (offload !== "" && offload !== "true" && offload !== "false") {
+    const stray = offload.split(",").find((target) => !targets.includes(target));
+    if (stray !== undefined)
+      return `--offload ${offload} names ${stray || "an empty entry"}, which is not a Playwright target of the ${tier} tier (${targets.join(", ")}).`;
+  }
+  return shardsProblem(shards);
+}
+
+/** Why --shards is not a whole number of at least 1, or null when it is or is not given. */
+function shardsProblem(shards) {
+  return shards !== "" && !/^[1-9]\d*$/.test(shards) ? `--shards ${shards} is not a whole number of at least 1.` : null;
+}
+
+/**
+ * What a verify tier runs from its parsed options, which verifyArgumentsProblem accepted: the offloaded and local
+ * Playwright targets, their shards per target (4 unless --shards is given, capped on this machine) and the live checks.
+ */
+export function verifyPlan({ tier = "fast", offload = "", live = "", shards = "" }) {
   const full = tier === "full";
   const targets = full ? FULL_TARGETS : FAST_TARGETS;
   const offloaded = offloadedTargets({ full, offload, targets });
+  const requested = shards === "" ? 4 : Number(shards);
   return {
     full,
     offloaded,
     local: targets.filter((target) => !offloaded.includes(target)),
+    shards: { local: localShardCount(requested), offloaded: requested },
     live: live === "" ? full : live !== "false",
   };
 }
@@ -60,11 +86,10 @@ export function runnerArgumentsProblem({ targets, offload, shards }) {
   if (unknown) return `Unknown E2E target ${unknown}; expected one of ${TARGETS.join(", ")}.`;
   const repeated = list.find((target, index) => list.indexOf(target) !== index);
   if (repeated) return `--targets names ${repeated} more than once; each target runs once.`;
-  if (offload === "true") return "--offload needs the targets to run on the test VM, for example --offload cloud-webkit.";
+  if (offload === "true") return "--offload needs the targets to offload, for example --offload cloud-webkit.";
   const stray = offload ? offload.split(",").find((target) => !list.includes(target.trim())) : undefined;
   if (stray !== undefined) return `--offload ${offload} names ${stray || "an empty entry"}, which is not one of --targets ${targets}.`;
-  if (shards !== "" && !/^[1-9]\d*$/.test(shards)) return `--shards ${shards} is not a whole number of at least 1.`;
-  return null;
+  return shardsProblem(shards);
 }
 
 /**
@@ -86,6 +111,19 @@ export function offloadGroups(targets) {
   return [...groups.values()];
 }
 
+/**
+ * Where `workspace offload` ran a job, from its output: `host` and the job's `directory` (relative to that host's
+ * home), as its line `offload: <checkout> -> <host>:<directory>` names them. The command picks the freer machine, the
+ * offload machine or this one (named by its hostname then), so the results are read from there, with `local` true when that
+ * is this machine (`localHost`). Without the line (an older workspace tool) the configured offload host and the
+ * directory it used are assumed.
+ */
+export function offloadDestination(output, { localHost, fallbackHost, fallbackDirectory }) {
+  const match = /offload: \S.* -> ([^\s:]+):(\S+)/.exec(output);
+  const host = match ? match[1] : fallbackHost;
+  return { host, directory: match ? match[2] : fallbackDirectory, local: host === localHost };
+}
+
 /** Shards per target on this machine: at most LOCAL_SHARD_CAP, whatever was asked for or the core count allows. */
 export function localShardCount(requested) {
   return Math.max(1, Math.min(LOCAL_SHARD_CAP, requested));
@@ -93,7 +131,7 @@ export function localShardCount(requested) {
 
 /**
  * Shards per target for one e2e.mjs run. The cap protects a developer's machine only: CI splits the suite across
- * runners with --shards N --shard-index i, and the test VM sizes its own run, so both keep the requested count.
+ * runners with --shards N --shard-index i, and an offloaded run sizes its own job, so both keep the requested count.
  */
 export function shardsPerTarget({ requested, remote, ci }) {
   return remote || ci ? Math.max(1, requested) : localShardCount(requested);
@@ -101,8 +139,8 @@ export function shardsPerTarget({ requested, remote, ci }) {
 
 /**
  * Why --shard-index would run no test, or null when it is fine. Targets that run in this process are checked against
- * this process's count (capped on a developer's machine, not on the test VM or in CI); offloaded targets run on the
- * test VM with the requested count, so they are checked against that.
+ * this process's count (capped on a developer's machine, not in an offloaded run or in CI); offloaded targets run
+ * through workspace offload with the requested count, so they are checked against that.
  */
 export function shardIndexProblem({ shardIndex, requested, remote, ci, local, offloaded }) {
   if (!shardIndex) return null;
@@ -110,7 +148,7 @@ export function shardIndexProblem({ shardIndex, requested, remote, ci, local, of
   if (!Number.isInteger(index) || index < 1) return `--shard-index ${shardIndex} is not a shard number.`;
   const counts = [
     ...(local ? [{ count: shardsPerTarget({ requested, remote, ci }), where: "here" }] : []),
-    ...(offloaded ? [{ count: shardsPerTarget({ requested, remote: true, ci }), where: "on the test VM" }] : []),
+    ...(offloaded ? [{ count: shardsPerTarget({ requested, remote: true, ci }), where: "when offloaded" }] : []),
   ];
   const short = counts.find(({ count }) => index > count);
   return short

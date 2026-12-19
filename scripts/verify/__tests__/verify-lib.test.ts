@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import {
+  baselineInput,
   compareWithBaseline,
   expectedShards,
   mergeOutcomes,
@@ -87,23 +88,31 @@ describe("Playwright result baseline", () => {
   });
 });
 
+const playwrightTest = (status: string, results: object[], { expectedStatus = "passed", projectName = "chromium" } = {}) => ({
+  projectName,
+  status,
+  expectedStatus,
+  results,
+});
+const passed = playwrightTest("expected", [{ status: "passed" }]);
+const stoppedAfterOneTest = [passed, playwrightTest("skipped", [{ status: "interrupted" }]), ...Array.from({ length: 82 }, () => playwrightTest("skipped", []))];
+const playwrightReport = (tests: object[], { errors = [], shard = null }: { errors?: object[]; shard?: { current: number; total: number } | null } = {}) => ({
+  errors,
+  config: { shard },
+  suites: [{ title: "a.spec.ts", file: "a.spec.ts", specs: tests.map((entry, index) => ({ title: `t${index}`, file: "a.spec.ts", line: index, tests: [entry] })) }],
+});
+
 describe("Playwright run completeness", () => {
-  const test = (status: string, results: object[], expectedStatus = "passed") => ({ projectName: "webkit", status, expectedStatus, results });
-  const shardReport = (tests: object[], errors: object[] = []) => ({
-    errors,
-    suites: [{ title: "a.spec.ts", file: "a.spec.ts", specs: tests.map((entry, index) => ({ title: `t${index}`, file: "a.spec.ts", line: index, tests: [entry] })) }],
-  });
-  const passed = test("expected", [{ status: "passed" }]);
-  const skippedOnPurpose = test("skipped", [{ status: "skipped" }], "skipped");
+  const skippedOnPurpose = playwrightTest("skipped", [{ status: "skipped" }], { expectedStatus: "skipped" });
 
   it("accepts a shard that ran every test, with or without failures", () => {
-    expect(shardProblems({ code: 0, report: shardReport([passed, skippedOnPurpose]) })).toEqual([]);
-    expect(shardProblems({ code: 1, report: shardReport([passed, test("unexpected", [{ status: "failed" }, { status: "failed" }])]) })).toEqual([]);
+    expect(shardProblems({ code: 0, report: playwrightReport([passed, skippedOnPurpose]) })).toEqual([]);
+    expect(shardProblems({ code: 1, report: playwrightReport([passed, playwrightTest("unexpected", [{ status: "failed" }, { status: "failed" }])]) })).toEqual([]);
   });
 
   it("rejects an interrupted shard even when every test in its report passed or was skipped", () => {
     // A stopped WebKit shard: exit 130, one interrupted test and the rest never started.
-    const report = shardReport([passed, test("skipped", [{ status: "interrupted" }]), ...Array.from({ length: 82 }, () => test("skipped", []))]);
+    const report = playwrightReport(stoppedAfterOneTest);
     expect(compareWithBaseline(testOutcomes(report), { failing: [], flaky: [] }).newFailures).toEqual([]);
     expect(shardProblems({ code: 130, report })).toEqual(["exit 130", "1 interrupted test(s)", "82 test(s) never started"]);
     expect(shardProblems({ code: 0, report })).toEqual(["1 interrupted test(s)", "82 test(s) never started"]);
@@ -111,12 +120,38 @@ describe("Playwright run completeness", () => {
 
   it("rejects a missing report, a global error, an unexpected exit and exit 1 without a failure", () => {
     expect(shardProblems({ code: 1, report: null })).toEqual(["no report (exit 1)"]);
-    expect(shardProblems({ code: 1, report: shardReport([test("skipped", [])], [{ message: "Error: Timed out waiting 600000ms from config.webServer.\nmore" }]) })).toEqual([
+    const timedOut = { message: "Error: Timed out waiting 600000ms from config.webServer.\nmore" };
+    expect(shardProblems({ code: 1, report: playwrightReport([playwrightTest("skipped", [])], { errors: [timedOut] }) })).toEqual([
       "1 global error(s): Error: Timed out waiting 600000ms from config.webServer.",
       "1 test(s) never started",
     ]);
-    expect(shardProblems({ code: 137, report: shardReport([passed]) })).toEqual(["exit 137"]);
-    expect(shardProblems({ code: 1, report: shardReport([passed]) })).toEqual(["exit 1 without a failed test"]);
+    expect(shardProblems({ code: 137, report: playwrightReport([passed]) })).toEqual(["exit 137"]);
+    expect(shardProblems({ code: 1, report: playwrightReport([passed]) })).toEqual(["exit 1 without a failed test"]);
+  });
+
+  it("rejects a --shard-index shard that a filter left empty, but not one skipped on purpose", () => {
+    expect(shardProblems({ code: 0, report: playwrightReport([]), selected: true })).toEqual(["no test in the selected shard"]);
+    expect(shardProblems({ code: 0, report: { suites: [] }, selected: true })).toEqual(["no test in the selected shard"]);
+    expect(shardProblems({ code: 0, report: playwrightReport([skippedOnPurpose]), selected: true })).toEqual([]);
+    expect(shardProblems({ code: 0, report: playwrightReport([]) })).toEqual([]);
+  });
+
+  it("rejects a target without any test, and accepts an empty sibling shard of a target that has tests", () => {
+    const expected = expectedShards({ targets: ["cloud-chromium"], shards: 2, shardIndex: "" });
+    const shards = [
+      { shard: 1, code: 0, problems: [] },
+      { shard: 2, code: 0, problems: [] },
+    ];
+    const outcome = testOutcomes(playwrightReport([passed]));
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", outcomes: outcome, shardResults: shards }] })).toEqual([]);
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", outcomes: [], shardResults: shards }] })).toEqual([
+      { target: "cloud-chromium", problem: "no test reported" },
+    ]);
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", shardResults: shards, remote: true }] })).toEqual([
+      { target: "cloud-chromium", problem: "no test reported" },
+    ]);
+    const skippedOnly = testOutcomes(playwrightReport([skippedOnPurpose]));
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", outcomes: skippedOnly, shardResults: shards }] })).toEqual([]);
   });
 
   it("requires every expected target and shard exactly once, complete and from this run", () => {
@@ -124,9 +159,10 @@ describe("Playwright run completeness", () => {
     expect(expected).toHaveLength(4);
     expect(expectedShards({ targets: ["cloud-chromium"], shards: 4, shardIndex: "3" })).toEqual([{ target: "cloud-chromium", shard: 3 }]);
     const shard = (number: number, problems: string[] = []) => ({ shard: number, code: problems.length ? 130 : 0, problems });
+    const outcomes = testOutcomes(playwrightReport([passed]));
     const complete = [
-      { target: "cloud-chromium", shardResults: [shard(1), shard(2)] },
-      { target: "cloud-webkit", shardResults: [shard(1), shard(2)] },
+      { target: "cloud-chromium", outcomes, shardResults: [shard(1), shard(2)] },
+      { target: "cloud-webkit", outcomes, shardResults: [shard(1), shard(2)] },
     ];
     expect(runProblems({ runId: "r1", expected, entries: complete })).toEqual([]);
 
@@ -144,6 +180,91 @@ describe("Playwright run completeness", () => {
     expect(problems([complete[0], { target: "cloud-webkit", error: "offload exited 255 without a report" }])).toEqual([
       "cloud-webkit: offload exited 255 without a report",
     ]);
+  });
+});
+
+describe("Playwright baseline input", () => {
+  const outcome = (id: string) => ({ id, file: "a.spec.ts", line: 1, status: "passed", duration: 1 });
+  // One CI shard's artifact: outcomes.json and the summary.json e2e.mjs writes beside it.
+  const ciShard = (target: string, shard: number, shards: number, ids: string[]) => ({
+    outcomes: { [target]: ids.map(outcome) },
+    summary: { runId: "ci", shardsPerTarget: shards, shardIndex: String(shard), problems: [], targets: [{ target, shardsPerTarget: shards, shardResults: [{ shard, code: 0, problems: [] }] }] },
+  });
+  const reader = (artifacts: Record<string, { outcomes?: object; summary?: object; report?: object }>) => (file: string) => {
+    const [directory, name] = file.split("/");
+    const artifact = artifacts[directory];
+    if (!artifact) return null;
+    return (name === "summary.json" ? artifact.summary : name === "outcomes.json" ? artifact.outcomes : artifact.report) ?? null;
+  };
+
+  it("rejects the report of a run stopped after one test before comparing or writing it", () => {
+    const interrupted = playwrightReport(stoppedAfterOneTest);
+    const { problems } = baselineInput({ target: "cloud-chromium", files: ["run/results.json"], read: reader({ run: { report: interrupted } }) });
+    expect(problems).toEqual(["run/results.json: 1 interrupted test(s)", "run/results.json: 82 test(s) never started"]);
+
+    const complete = baselineInput({ target: "cloud-chromium", files: ["run/results.json"], read: reader({ run: { report: playwrightReport([passed]) } }) });
+    expect(complete.problems).toEqual([]);
+    expect(complete.byTarget["cloud-chromium"]).toHaveLength(1);
+  });
+
+  it("requires raw reports of the target's project, one per Playwright shard", () => {
+    const read = reader({
+      one: { report: playwrightReport([passed], { shard: { current: 1, total: 2 } }) },
+      two: { report: playwrightReport([passed], { shard: { current: 2, total: 2 } }) },
+      plain: { report: playwrightReport([passed]) },
+      firefox: { report: playwrightReport([playwrightTest("expected", [{ status: "passed" }], { projectName: "firefox" })]) },
+    });
+    expect(baselineInput({ target: "cloud-chromium", files: ["one/r.json", "two/r.json"], read }).problems).toEqual([]);
+    expect(baselineInput({ target: "cloud-chromium", files: ["one/r.json", "one/r.json"], read }).problems).toEqual([
+      "cloud-chromium: shard 1 of 2 reported 2 times (one/r.json, one/r.json)",
+      "cloud-chromium: shard 2 of 2 missing",
+    ]);
+    expect(baselineInput({ target: "cloud-chromium", files: ["plain/r.json", "plain/r.json"], read }).problems).toEqual([
+      "cloud-chromium: shard 1 of 1 reported 2 times (plain/r.json, plain/r.json)",
+    ]);
+    expect(baselineInput({ target: "cloud-chromium", files: ["firefox/r.json"], read }).problems).toEqual([
+      "firefox/r.json: holds firefox tests, not cloud-chromium's chromium project",
+    ]);
+  });
+
+  it("rejects a duplicated shard artifact that keeps the file count but loses coverage", () => {
+    const artifacts = {
+      s1: ciShard("cloud-chromium", 1, 3, ["a", "b"]),
+      s2: ciShard("cloud-chromium", 2, 3, ["c"]),
+      s3: ciShard("cloud-chromium", 3, 3, ["d"]),
+      w1: ciShard("cloud-webkit", 1, 1, ["a"]),
+    };
+    const read = reader({ ...artifacts, s3copy: artifacts.s2 });
+    const files = (...directories: string[]) => directories.map((directory) => `${directory}/outcomes.json`);
+
+    const complete = baselineInput({ files: files("s1", "s2", "s3", "w1"), targets: ["cloud-chromium", "cloud-webkit"], read });
+    expect(complete.problems).toEqual([]);
+    expect(complete.byTarget["cloud-chromium"].map((entry) => entry.id)).toEqual(["a", "b", "c", "d"]);
+
+    expect(baselineInput({ files: files("s1", "s2", "s3copy", "w1"), read }).problems).toEqual([
+      "cloud-chromium: shard 2 of 3 reported 2 times (s2/outcomes.json, s3copy/outcomes.json)",
+      "cloud-chromium: shard 3 of 3 missing",
+    ]);
+    expect(baselineInput({ files: files("s1", "s2", "s3"), targets: ["cloud-chromium", "cloud-webkit"], read }).problems).toEqual(["cloud-webkit: no result"]);
+    expect(baselineInput({ files: files("s1", "s2", "s3", "w1"), targets: ["cloud-chromium"], read }).problems).toEqual(["cloud-webkit: not asked for"]);
+  });
+
+  it("rejects outcomes without their summary, from an incomplete run, or without any test", () => {
+    const shard = ciShard("cloud-chromium", 1, 1, ["a"]);
+    expect(baselineInput({ files: ["bare/outcomes.json"], read: reader({ bare: { outcomes: shard.outcomes } }) }).problems).toEqual([
+      "bare/outcomes.json: no summary.json beside it, so its targets and shards cannot be checked",
+    ]);
+    const stopped = { ...shard, summary: { ...shard.summary, problems: [{ target: "cloud-chromium", problem: "shard 1: exit 130" }] } };
+    expect(baselineInput({ files: ["stopped/outcomes.json"], read: reader({ stopped }) }).problems).toEqual([
+      "stopped/outcomes.json: [cloud-chromium] shard 1: exit 130",
+    ]);
+    const empty = ciShard("cloud-chromium", 1, 1, []);
+    expect(baselineInput({ files: ["empty/outcomes.json"], read: reader({ empty }) }).problems).toEqual(["cloud-chromium: no test reported"]);
+    const renamed = { ...shard, outcomes: { "cloud-webkit": [outcome("a")] } };
+    expect(baselineInput({ files: ["renamed/outcomes.json"], read: reader({ renamed }) }).problems).toEqual([
+      "renamed/outcomes.json: names cloud-webkit, its summary.json cloud-chromium",
+    ]);
+    expect(baselineInput({ files: ["gone/outcomes.json"], read: reader({}) }).problems).toEqual(["gone/outcomes.json: not found"]);
   });
 });
 
