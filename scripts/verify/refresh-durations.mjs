@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { e2eSpecFiles } from "./lib/e2e-specs.mjs";
-import { gh as runGh } from "./lib/github.mjs";
+import { gh } from "./lib/github.mjs";
 import { REPO_ROOT } from "./lib/process.mjs";
 import { summarizeVitest } from "./lib/vitest-results.mjs";
 
@@ -79,12 +79,12 @@ const NO_ARTIFACT = /no artifact matches any of the names or patterns provided|n
  * throws, so an interrupted download never passes for a run that measured fewer files.
  * @param {string} run
  * @param {string} directory
- * @param {(args: string[]) => unknown} [gh]
+ * @param {(args: string[]) => unknown} [runGh]
  */
-export function downloadReports(run, directory, gh = runGh) {
+export function downloadReports(run, directory, runGh = gh) {
   for (const pattern of ["e2e-*", "vitest-shard-*"])
     try {
-      gh(["run", "download", run, "--pattern", pattern, "--dir", directory]);
+      runGh(["run", "download", run, "--pattern", pattern, "--dir", directory]);
     } catch (error) {
       const message = String(error?.stderr || error?.message || error).trim();
       if (!NO_ARTIFACT.test(message)) throw new Error(`gh run download ${run} --pattern ${pattern} failed: ${message}`);
@@ -124,7 +124,7 @@ export function repositoryPath(absolute, exists) {
 }
 
 function latestRuns(workflow, limit, extra) {
-  const output = runGh([
+  const output = gh([
     "run",
     "list",
     "--workflow",
