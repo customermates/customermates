@@ -30,15 +30,39 @@ export const VERIFY_OPTIONS = {
   shards: "",
 };
 
-/** What a verify tier runs from its parsed options: the offloaded and local Playwright targets and the live checks. */
-export function verifyPlan({ tier, offload, live }) {
+/**
+ * Why verify.mjs's options cannot run as given, or null. It checks the options as parsed, before the targets are
+ * filtered or the shard default and cap apply, so a typo never quietly runs another plan: --tier is fast or full,
+ * --offload names only Playwright targets of the tier (or stands alone), and --shards is a whole number of at least 1.
+ */
+export function verifyArgumentsProblem({ tier = "fast", offload = "", shards = "" }) {
+  if (tier !== "fast" && tier !== "full") return `--tier ${tier} is neither fast nor full.`;
+  const targets = tier === "full" ? FULL_TARGETS : FAST_TARGETS;
+  if (offload !== "" && offload !== "true" && offload !== "false") {
+    const stray = offload.split(",").find((target) => !targets.includes(target));
+    if (stray !== undefined)
+      return `--offload ${offload} names ${stray || "an empty entry"}, which is not a Playwright target of the ${tier} tier (${targets.join(", ")}).`;
+  }
+  if (shards !== "" && !/^[1-9]\d*$/.test(shards)) return `--shards ${shards} is not a whole number of at least 1.`;
+  return null;
+}
+
+/**
+ * What a verify tier runs from its parsed options: the offloaded and local Playwright targets, their shards per
+ * target (4 unless --shards is given, capped on this machine) and the live checks. Throws on invalid options.
+ */
+export function verifyPlan({ tier = "fast", offload = "", live = "", shards = "" }) {
+  const problem = verifyArgumentsProblem({ tier, offload, shards });
+  if (problem) throw new Error(problem);
   const full = tier === "full";
   const targets = full ? FULL_TARGETS : FAST_TARGETS;
   const offloaded = offloadedTargets({ full, offload, targets });
+  const requested = shards === "" ? 4 : Number(shards);
   return {
     full,
     offloaded,
     local: targets.filter((target) => !offloaded.includes(target)),
+    shards: { local: localShardCount(requested), offloaded: requested },
     live: live === "" ? full : live !== "false",
   };
 }
