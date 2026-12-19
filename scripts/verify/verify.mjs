@@ -102,7 +102,7 @@ const e2eLanes = () => {
     lanes.push(
       (async () => {
         for (const [index, group] of offloadGroups(offloaded).entries())
-          await playwrightStage(`playwright ${group.join(" + ")} (offloaded)`, group, `e2e-vm${index}`, shards.offloaded, ["--offload", group.join(",")]);
+          await playwrightStage(`playwright ${group.join(" + ")} (offloaded)`, group, `e2e-offload${index}`, shards.offloaded, ["--offload", group.join(",")]);
       })(),
     );
   return lanes;
