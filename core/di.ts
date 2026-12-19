@@ -1103,7 +1103,9 @@ export const getRecordRecipientReader = () =>
 export const getRecordRecipientRepo = () => new PrismaRecordRecipientRepo(getUserRepo());
 export const getWebhookAdmissionRepo = () => new PrismaWebhookAdmissionRepo();
 export const getWebhookOwnerGuard = () =>
-  new WebhookOwnerGuard(getRecordRecipientReader(), getWebhookRepo(), (companyId) => getWebhookPauseNotifier(companyId));
+  new WebhookOwnerGuard(getRecordRecipientReader(), getWebhookRepo(), (companyId) =>
+    getWebhookPauseNotifier(companyId),
+  );
 export const getWebhookOwnerAccessListener = () =>
   new WebhookOwnerAccessListener(new WebhookOwnerReviewDispatcher(getBackgroundTaskService()));
 export const getThreadRecordsRepo = () => new PrismaThreadRecordsRepo();

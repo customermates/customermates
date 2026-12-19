@@ -173,6 +173,7 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
     expect(Object.fromEntries(rows.map((row) => [row.id, row.enabled]))).toEqual({
       [ownedRoutineId]: false,
       [otherRoutineId]: true,
+      [recordOwnedWebhookId]: false,
     });
     const paused = await client.query('SELECT "pausedByPlanAt" FROM "Routine" WHERE "id" = $1', [ownedRoutineId]);
     expect(paused.rows[0]).toEqual({ pausedByPlanAt: null });
