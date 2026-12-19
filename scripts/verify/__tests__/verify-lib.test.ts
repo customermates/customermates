@@ -119,14 +119,40 @@ describe("Playwright run completeness", () => {
     expect(shardProblems({ code: 1, report: shardReport([passed]) })).toEqual(["exit 1 without a failed test"]);
   });
 
+  it("rejects a --shard-index shard that a filter left empty (exit 0, empty report), but not one skipped on purpose", () => {
+    expect(shardProblems({ code: 0, report: shardReport([]), selected: true })).toEqual(["no test in the selected shard"]);
+    expect(shardProblems({ code: 0, report: { suites: [] }, selected: true })).toEqual(["no test in the selected shard"]);
+    expect(shardProblems({ code: 0, report: shardReport([skippedOnPurpose]), selected: true })).toEqual([]);
+    expect(shardProblems({ code: 0, report: shardReport([]) })).toEqual([]);
+  });
+
+  it("rejects a target without any test, and accepts an empty sibling shard of a target that has tests", () => {
+    const expected = expectedShards({ targets: ["cloud-chromium"], shards: 2, shardIndex: "" });
+    const shards = [
+      { shard: 1, code: 0, problems: [] },
+      { shard: 2, code: 0, problems: [] },
+    ];
+    const outcome = testOutcomes(shardReport([passed]));
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", outcomes: outcome, shardResults: shards }] })).toEqual([]);
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", outcomes: [], shardResults: shards }] })).toEqual([
+      { target: "cloud-chromium", problem: "no test reported" },
+    ]);
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", shardResults: shards, remote: true }] })).toEqual([
+      { target: "cloud-chromium", problem: "no test reported" },
+    ]);
+    const skippedOnly = testOutcomes(shardReport([skippedOnPurpose]));
+    expect(runProblems({ runId: "r1", expected, entries: [{ target: "cloud-chromium", outcomes: skippedOnly, shardResults: shards }] })).toEqual([]);
+  });
+
   it("requires every expected target and shard exactly once, complete and from this run", () => {
     const expected = expectedShards({ targets: ["cloud-chromium", "cloud-webkit"], shards: 2, shardIndex: "" });
     expect(expected).toHaveLength(4);
     expect(expectedShards({ targets: ["cloud-chromium"], shards: 4, shardIndex: "3" })).toEqual([{ target: "cloud-chromium", shard: 3 }]);
     const shard = (number: number, problems: string[] = []) => ({ shard: number, code: problems.length ? 130 : 0, problems });
+    const outcomes = testOutcomes(shardReport([passed]));
     const complete = [
-      { target: "cloud-chromium", shardResults: [shard(1), shard(2)] },
-      { target: "cloud-webkit", shardResults: [shard(1), shard(2)] },
+      { target: "cloud-chromium", outcomes, shardResults: [shard(1), shard(2)] },
+      { target: "cloud-webkit", outcomes, shardResults: [shard(1), shard(2)] },
     ];
     expect(runProblems({ runId: "r1", expected, entries: complete })).toEqual([]);
 

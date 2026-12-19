@@ -64,13 +64,16 @@ function reportTests(report) {
  * Why one shard's Playwright run does not stand for its tests, empty when it does. Playwright exits 0, or 1 when a
  * test failed; any other exit, a global error, an interrupted test or a test that never started (the run was stopped
  * or its server or worker died) means part of the shard did not run, even when every test in the report passed.
+ * A shard picked with --shard-index (`selected`) must report at least one test, run or skipped on purpose: a filter
+ * that leaves it empty would otherwise pass without testing anything.
  */
-export function shardProblems({ code, report }) {
+export function shardProblems({ code, report, selected = false }) {
   if (!report) return [`no report (exit ${code})`];
   const problems = code === 0 || code === 1 ? [] : [`exit ${code}`];
   const errors = report.errors ?? [];
   if (errors.length > 0) problems.push(`${errors.length} global error(s): ${firstLine(errors[0].message ?? errors[0].value)}`);
   const tests = reportTests(report);
+  if (selected && tests.length === 0) problems.push("no test in the selected shard");
   // As Playwright's own summary counts them: a skipped test without a result or not skipped on purpose did not run.
   const interrupted = tests.filter((test) => (test.results ?? []).some((result) => result.status === "interrupted"));
   const notStarted = tests.filter(
@@ -91,7 +94,8 @@ export function expectedShards({ targets, shards, shardIndex }) {
 
 /**
  * Why a run's results do not cover what it was asked to run, as { target, problem } (no target for the run as a
- * whole); empty when every expected shard of every expected target reported exactly once, complete, for this run.
+ * whole); empty when every expected shard of every expected target reported exactly once, complete, for this run,
+ * and each target reported at least one test (one shard of a filtered run may be empty, not all of them).
  * `entries` are e2e.mjs's per-target results (as in its summary.json), each listing its shards as `shardResults`.
  */
 export function runProblems({ runId, expectedRunId = runId, expected, entries }) {
@@ -109,6 +113,7 @@ export function runProblems({ runId, expectedRunId = runId, expected, entries })
       continue;
     }
     const [entry] = reported;
+    const before = problems.length;
     if (entry.error) problems.push({ target, problem: entry.error });
     const shards = entry.shardResults ?? [];
     if (entry.error && shards.length === 0) continue;
@@ -121,6 +126,7 @@ export function runProblems({ runId, expectedRunId = runId, expected, entries })
       if (!planned.includes(result.shard)) problems.push({ target, problem: `shard ${result.shard} was not planned` });
       for (const problem of result.problems ?? []) problems.push({ target, problem: `shard ${result.shard}: ${problem}` });
     }
+    if (problems.length === before && (entry.outcomes ?? []).length === 0) problems.push({ target, problem: "no test reported" });
   }
   return problems;
 }
