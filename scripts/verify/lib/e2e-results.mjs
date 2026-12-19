@@ -151,7 +151,7 @@ export function mergeOutcomes(lists) {
  * per shard result, so a duplicated shard report that stands in for a missing one is caught although the file count
  * is right.
  */
-export function coverageProblems({ shards, targets = [] }) {
+function coverageProblems({ shards, targets = [] }) {
   const problems = [];
   for (const target of [...new Set([...targets, ...shards.map((entry) => entry.target)])]) {
     const own = shards.filter((entry) => entry.target === target);
