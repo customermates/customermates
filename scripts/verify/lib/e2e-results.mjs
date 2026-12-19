@@ -185,6 +185,7 @@ export function coverageProblems({ shards, targets = [] }) {
  * the summary.json beside it, without problems, whose shard results give the targets and shards it covers. Every
  * target must report a test, and with `targets` exactly those targets must be covered. `read` returns a file's JSON,
  * or null when it does not exist.
+ * @param {{ target?: string, targets?: string[], files: string[], read: (path: string) => any }} options
  */
 export function baselineInput({ target = "", targets = [], files, read }) {
   const problems = [];
