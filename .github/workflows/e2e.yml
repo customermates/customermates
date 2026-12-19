@@ -43,6 +43,7 @@ jobs:
       e2e: ${{ steps.plan.outputs.e2e }}
       modes: ${{ steps.plan.outputs.modes }}
       shards: ${{ steps.plan.outputs.shards }}
+      targets: ${{ steps.plan.outputs.targets }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -198,23 +199,23 @@ jobs:
         with:
           pattern: e2e-*
           path: results
-      # The comparison checks the shard reports first (each planned target and shard exactly once, from complete
-      # runs; exit 2 when not). Only then is coverage verified, which the baseline candidate below requires, so a
-      # partial or duplicated set of shard reports never replaces a baseline.
       - name: Compare with the known-failure baseline
         id: compare
         if: needs.plan.outputs.e2e == 'true'
         env:
           SHARDS: ${{ needs.plan.outputs.shards }}
+          TARGETS: ${{ needs.plan.outputs.targets }}
+        # The comparison checks the shard reports first (each planned target and shard exactly once, from complete
+        # runs; exit 2 when not). Only then is coverage verified, which the baseline candidate below requires, so a
+        # partial or duplicated set of shard reports never replaces a baseline.
         run: |
           set -o pipefail
           files=$(find results -name outcomes.json | sort)
           expected=$(echo "$SHARDS" | jq length)
-          targets=$(echo "$SHARDS" | jq -r '[.[].target] | unique | join(",")')
           found=$(echo "$files" | grep -c . || true)
           echo "Shard reports: $found of $expected"
           status=0
-          node scripts/verify/e2e-baseline.mjs compare $files --targets "$targets" --markdown "$GITHUB_STEP_SUMMARY" || status=$?
+          node scripts/verify/e2e-baseline.mjs compare $files --targets "$TARGETS" --markdown "$GITHUB_STEP_SUMMARY" || status=$?
           if [ "$found" -ne "$expected" ]; then echo "::error::$((expected - found)) shard(s) produced no results"; exit 1; fi
           if [ "$status" -ne 2 ]; then echo "coverage=verified" >> "$GITHUB_OUTPUT"; fi
           exit "$status"
@@ -222,10 +223,9 @@ jobs:
         if: always() && steps.compare.outputs.coverage == 'verified' && github.event_name != 'pull_request'
         env:
           EVENT: ${{ github.event_name }}
-          SHARDS: ${{ needs.plan.outputs.shards }}
+          TARGETS: ${{ needs.plan.outputs.targets }}
         run: |
-          targets=$(echo "$SHARDS" | jq -r '[.[].target] | unique | join(",")')
-          node scripts/verify/e2e-baseline.mjs write $(find results -name outcomes.json | sort) --targets "$targets" --baseline .runs/known-failures.candidate.json --source "$GITHUB_SHA ($EVENT)"
+          node scripts/verify/e2e-baseline.mjs write $(find results -name outcomes.json | sort) --targets "$TARGETS" --baseline .runs/known-failures.candidate.json --source "$GITHUB_SHA ($EVENT)"
           cp .runs/known-failures.candidate.json known-failures.candidate.json
       - if: always() && needs.plan.outputs.e2e == 'true' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
