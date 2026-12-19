@@ -11,7 +11,7 @@ import { insertStarterModel } from "./workspace";
 import { clickHydrated, e2eAppMode, expectCurrentWorkspace } from "./workspace-switching";
 import { anyWorkspaceUrlPattern, appPath, pagePath, slugFromUrl, slugInUrl } from "./app-paths";
 
-const ONBOARDING_WIZARD_URL = /\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/;
+export const ONBOARDING_WIZARD_URL = /\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/;
 
 export async function createWorkspaceFromSettings(page: Page, name: string) {
   await page.goto(pagePath(page, "/settings/workspaces"));
@@ -22,7 +22,9 @@ export async function createWorkspaceFromSettings(page: Page, name: string) {
   const create = dialog.getByRole("button", { name: "Create workspace", exact: true });
   if (e2eAppMode() !== "cloud") {
     // A wizard with nothing to ask leaves within about half a second, so wait for the navigation, not a URL poll.
-    await Promise.all([page.waitForURL(ONBOARDING_WIZARD_URL, { waitUntil: "commit" }), create.click()]);
+    const wizard = page.waitForURL(ONBOARDING_WIZARD_URL, { waitUntil: "commit" });
+    await create.click();
+    await wizard;
     return slugInUrl(page.url());
   }
   await create.click();

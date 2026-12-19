@@ -8,6 +8,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { anyWorkspaceUrlPattern, appPath, appUrlPattern, slugFromUrl, workspaceSlugOf } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { uniqueWorkspaceName } from "./workspace-names";
+import { ONBOARDING_WIZARD_URL } from "./workspace-setup";
 import {
   activeWorkspaceOf,
   clickHydrated,
@@ -113,7 +114,7 @@ test("a legacy workspace another administrator set up leaves the login its trial
   await dialog.locator("#create-workspace-terms").click();
   await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();
 
-  await expect(page).toHaveURL(/\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wizard$/);
+  await expect(page).toHaveURL(ONBOARDING_WIZARD_URL);
   // A new cloud workspace opens Mate's first question; the profile was already filled in for the first workspace.
   const stepHeading = (name: string) => page.getByRole("heading", { level: 1, name, exact: true });
   await expect(stepHeading(englishMessages.WorkspaceSetup.questions.workWith.label)).toBeVisible();
