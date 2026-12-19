@@ -6,7 +6,7 @@
  *   yarn verify:fast   static checks, the Vitest files affected by the change (with database tests), Playwright on
  *                      Cloud Chromium and self-hosted Chromium, and the migration matrix when prisma/ changed
  *   yarn verify:full   static checks, the whole Vitest suite, the migration matrix, Playwright on all five targets
- *                      (all offloaded to ws-test, one build mode per offload), and the live draft-send checks
+ *                      (all through workspace offload, one build mode per offload), and the live draft-send checks
  *
  * Options: --base origin/main (the change is HEAD and the working tree against its merge base), --offload
  * [targets] / --no-offload (run Playwright on this machine, at most 2 shards per target), --no-e2e, --no-vitest,
@@ -101,7 +101,7 @@ const e2eLanes = () => {
     lanes.push(
       (async () => {
         for (const [index, group] of offloadGroups(offloaded).entries())
-          await playwrightStage(`playwright ${group.join(" + ")} (ws-test)`, group, `e2e-vm${index}`, shards.offloaded, ["--offload", group.join(",")]);
+          await playwrightStage(`playwright ${group.join(" + ")} (offloaded)`, group, `e2e-vm${index}`, shards.offloaded, ["--offload", group.join(",")]);
       })(),
     );
   return lanes;

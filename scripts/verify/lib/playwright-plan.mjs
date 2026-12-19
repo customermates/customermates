@@ -110,6 +110,19 @@ export function offloadGroups(targets) {
   return [...groups.values()];
 }
 
+/**
+ * Where `workspace offload` ran a job, from its output: `host` and the job's `directory` (relative to that host's
+ * home), as its line `offload: <checkout> -> <host>:<directory>` names them. The command picks the freer machine, the
+ * test VM or this one (named by its hostname then), so the results are read from there, with `local` true when that
+ * is this machine (`localHost`). Without the line (an older workspace tool) the configured offload host and the
+ * directory it used are assumed.
+ */
+export function offloadDestination(output, { localHost, fallbackHost, fallbackDirectory }) {
+  const match = /offload: \S.* -> ([^\s:]+):(\S+)/.exec(output);
+  const host = match ? match[1] : fallbackHost;
+  return { host, directory: match ? match[2] : fallbackDirectory, local: host === localHost || host === "local" };
+}
+
 /** Shards per target on this machine: at most LOCAL_SHARD_CAP, whatever was asked for or the core count allows. */
 export function localShardCount(requested) {
   return Math.max(1, Math.min(LOCAL_SHARD_CAP, requested));
