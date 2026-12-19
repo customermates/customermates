@@ -145,10 +145,10 @@ describe("Playwright placement for the verify tiers", () => {
   it("reads the reports back from the machine workspace offload picked, this one included", () => {
     const where = { localHost: "ws-main", fallbackHost: "ws-test", fallbackDirectory: "offload/customermates--wt" };
     const line = (host: string) =>
-      `offload: /home/ubuntu/projects/customermates/.claude/worktrees/wt -> ${host}:offload/customermates--wt (load 1.2, slots 0/2 busy)\n[e2e 0s] preparing\n`;
+      `offload: /work/customermates-wt -> ${host}:offload/customermates--wt (load 1.2, slots 0/2 busy)\n[e2e 0s] preparing\n`;
     expect(offloadDestination(line("ws-main"), where)).toEqual({ host: "ws-main", directory: "offload/customermates--wt", local: true });
     expect(offloadDestination(line("ws-test"), where)).toEqual({ host: "ws-test", directory: "offload/customermates--wt", local: false });
-    expect(offloadDestination("offload: /home/ubuntu/projects/customermates -> ws-test:offload/customermates\n", where)).toEqual({
+    expect(offloadDestination("offload: /work/customermates -> ws-test:offload/customermates\n", where)).toEqual({
       host: "ws-test",
       directory: "offload/customermates",
       local: false,
