@@ -121,7 +121,7 @@ export function offloadGroups(targets) {
 export function offloadDestination(output, { localHost, fallbackHost, fallbackDirectory }) {
   const match = /offload: \S.* -> ([^\s:]+):(\S+)/.exec(output);
   const host = match ? match[1] : fallbackHost;
-  return { host, directory: match ? match[2] : fallbackDirectory, local: host === localHost || host === "local" };
+  return { host, directory: match ? match[2] : fallbackDirectory, local: host === localHost };
 }
 
 /** Shards per target on this machine: at most LOCAL_SHARD_CAP, whatever was asked for or the core count allows. */
