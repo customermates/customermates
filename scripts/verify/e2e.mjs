@@ -316,7 +316,7 @@ async function runLocal() {
       buildReused: byMode[parseTarget(target).mode].buildReused,
       shards: shardResults.length,
       shardsPerTarget,
-      shardResults:shardResults.map(({ shard, code, problems }) => ({ shard, code, problems })),
+      shardResults: shardResults.map(({ shard, code, problems }) => ({ shard, code, problems })),
     };
   });
 }

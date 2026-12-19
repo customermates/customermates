@@ -6,7 +6,7 @@
 
 import { dirname, join } from "node:path";
 
-export const TARGETS =["cloud-chromium", "cloud-firefox", "cloud-webkit", "cloud-mobile", "self-hosted-chromium"];
+export const TARGETS = ["cloud-chromium", "cloud-firefox", "cloud-webkit", "cloud-mobile", "self-hosted-chromium"];
 
 export function parseTarget(target) {
   const match = /^(cloud|self-hosted)-(chromium|firefox|webkit|mobile)$/.exec(target);
