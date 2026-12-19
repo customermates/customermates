@@ -43,17 +43,19 @@ export function verifyArgumentsProblem({ tier = "fast", offload = "", shards = "
     if (stray !== undefined)
       return `--offload ${offload} names ${stray || "an empty entry"}, which is not a Playwright target of the ${tier} tier (${targets.join(", ")}).`;
   }
-  if (shards !== "" && !/^[1-9]\d*$/.test(shards)) return `--shards ${shards} is not a whole number of at least 1.`;
-  return null;
+  return shardsProblem(shards);
+}
+
+/** Why --shards is not a whole number of at least 1, or null when it is or is not given. */
+function shardsProblem(shards) {
+  return shards !== "" && !/^[1-9]\d*$/.test(shards) ? `--shards ${shards} is not a whole number of at least 1.` : null;
 }
 
 /**
- * What a verify tier runs from its parsed options: the offloaded and local Playwright targets, their shards per
- * target (4 unless --shards is given, capped on this machine) and the live checks. Throws on invalid options.
+ * What a verify tier runs from its parsed options, which verifyArgumentsProblem accepted: the offloaded and local
+ * Playwright targets, their shards per target (4 unless --shards is given, capped on this machine) and the live checks.
  */
 export function verifyPlan({ tier = "fast", offload = "", live = "", shards = "" }) {
-  const problem = verifyArgumentsProblem({ tier, offload, shards });
-  if (problem) throw new Error(problem);
   const full = tier === "full";
   const targets = full ? FULL_TARGETS : FAST_TARGETS;
   const offloaded = offloadedTargets({ full, offload, targets });
@@ -87,8 +89,7 @@ export function runnerArgumentsProblem({ targets, offload, shards }) {
   if (offload === "true") return "--offload needs the targets to offload, for example --offload cloud-webkit.";
   const stray = offload ? offload.split(",").find((target) => !list.includes(target.trim())) : undefined;
   if (stray !== undefined) return `--offload ${offload} names ${stray || "an empty entry"}, which is not one of --targets ${targets}.`;
-  if (shards !== "" && !/^[1-9]\d*$/.test(shards)) return `--shards ${shards} is not a whole number of at least 1.`;
-  return null;
+  return shardsProblem(shards);
 }
 
 /**
