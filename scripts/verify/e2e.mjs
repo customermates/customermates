@@ -6,8 +6,9 @@
  * tests/e2e/known-failures.json, so only new failures fail the run; flaky tests (passed on the retry) are listed.
  * Targets run on this machine get at most 2 shards each; offloaded targets go to the test VM one build mode at a time.
  * Exits 1 when a test fails that is not in the baseline, and 2 when the run is incomplete: a target or shard missing,
- * stopped, without a report or with tests that never ran. An incomplete target records no durations, and an
- * incomplete run writes no outcomes.json, so no baseline is made from it.
+ * stopped, without a report or with tests that never ran, a --shard-index shard without a test, or a target without
+ * any test (a filter after -- may leave one of several shards empty, not all). An incomplete target records no
+ * durations, and an incomplete run writes no outcomes.json, so no baseline is made from it.
  *
  *   node scripts/verify/e2e.mjs --targets cloud-chromium,self-hosted-chromium [--shards 4] [--parallel 8]
  *   node scripts/verify/e2e.mjs --targets all --offload self-hosted-chromium,cloud-webkit   # those run on ws-test
@@ -290,7 +291,7 @@ async function runLocal() {
     await dropDatabase(cluster, database).catch(() => undefined);
     rmSync(resolve(setup.copy.directory, ".runs/e2e", database), { recursive: true, force: true });
     log(`${target} shard ${shard}/${shardsPerTarget}: exit ${result.code}, ${outcomes.length} tests in ${formatDuration(seconds(started))}`);
-    const problems = shardProblems({ code: result.code, report }).map((problem) => `${problem}; see ${relative(REPO_ROOT, shardLog)}`);
+    const problems = shardProblems({ code: result.code, report, selected: Boolean(options.shardIndex) }).map((problem) => `${problem}; see ${relative(REPO_ROOT, shardLog)}`);
     return { target, shard, code: result.code, outcomes, seconds: seconds(started), problems };
   }
 
