@@ -4,7 +4,7 @@ import { join, posix, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { type ModuleGraph, fixtureGraph, moduleReferences, repositoryGraph } from "./module-graph";
+import { type ModuleGraph, fixtureGraph, isModuleSource, moduleReferences, repositoryGraph } from "./module-graph";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RULE = "import/no-restricted-paths";
@@ -35,13 +35,17 @@ const edge = (file: string, source: string) => `${file} -> ${source}`;
 const zoneSource = (zone: Zone) => zone.from.replace(/^\.\//, "");
 
 function isTestFile(file: string) {
-  return file.split("/").includes("__tests__") || /\.test\.tsx?$/.test(file);
+  return file.split("/").includes("__tests__") || /\.test\.[cm]?[jt]sx?$/.test(file);
+}
+
+function isLayerSource(file: string) {
+  return isModuleSource(file) && !isTestFile(file);
 }
 
 function layerFiles(layer: string): string[] {
-  return walkFiles(join(REPO_ROOT, layer), (path) => /\.tsx?$/.test(path) && !path.endsWith(".d.ts"))
+  return walkFiles(join(REPO_ROOT, layer), isModuleSource)
     .map((path) => relative(REPO_ROOT, path).split(sep).join("/"))
-    .filter((file) => !isTestFile(file))
+    .filter(isLayerSource)
     .sort();
 }
 
@@ -118,8 +122,30 @@ const config = readConfig(readFileSync(join(REPO_ROOT, ESLINT_CONFIG), "utf8"));
 describe("dependency direction resolves modules like TypeScript", () => {
   const edgesOf = (files: Record<string, string>) =>
     [
-      ...layerEdges(fixtureGraph(files), (layer) => Object.keys(files).filter((file) => layerOf(file) === layer)),
+      ...layerEdges(fixtureGraph(files), (layer) =>
+        Object.keys(files).filter((file) => layerOf(file) === layer && isLayerSource(file)),
+      ),
     ].sort();
+
+  it("checks the layer's JavaScript files too, which TypeScript resolves and bundles with allowJs", () => {
+    expect(
+      edgesOf({
+        "features/records/engine.ts": "export const engine = 1;\n",
+        "app/page.tsx": "export const page = 1;\n",
+        "core/bridge.js": 'export { engine } from "../features/records/engine";\n',
+        "core/engine.ts": 'export { engine } from "./bridge";\n',
+        "components/ui/loader.mjs": 'export { page } from "@/app/page";\n',
+        "components/ui/required.cjs": 'module.exports = require("@/app/page");\n',
+        "components/ui/view.jsx": 'export { page } from "app/page";\nexport const View = () => <div />;\n',
+        "components/ui/view.test.jsx": 'export { page } from "app/page";\n',
+      }),
+    ).toEqual([
+      "components/ui/loader.mjs -> app",
+      "components/ui/required.cjs -> app",
+      "components/ui/view.jsx -> app",
+      "core/bridge.js -> features",
+    ]);
+  });
 
   it("finds upward imports through the alias, baseUrl, relative paths, dynamic import, require and type imports", () => {
     expect(
