@@ -3,7 +3,11 @@ import { randomUUID } from "node:crypto";
 import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestAutomationRuleRepo, createTestRoutineRepo } from "@/tests/helpers/record-delivery";
+import {
+  createTestAutomationRuleRepo,
+  createTestRoutineRepo,
+  createTestWebhookOwnerGuard,
+} from "@/tests/helpers/record-delivery";
 import { ReconcileRoutineRunsInteractor } from "../reconcile-routine-runs.interactor";
 import { ReleaseOwnerRoutinesInteractor } from "../release-owner-routines.interactor";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
@@ -26,6 +30,17 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
   const ownedRuleId = randomUUID();
   const otherRuleId = randomUUID();
   const foreignRuleId = randomUUID();
+  const ownedWebhookId = randomUUID();
+  const recordOwnedWebhookId = randomUUID();
+  const otherWebhookId = randomUUID();
+
+  async function insertWebhook(id: string, owner: string) {
+    await client.query(
+      `INSERT INTO "Webhook" ("id", "companyId", "ownerUserId", "url", "events", "updatedAt")
+       VALUES ($1, $2, $3, 'https://hooks.example.com/owner', ARRAY['record.created'], CURRENT_TIMESTAMP)`,
+      [id, companyId, owner],
+    );
+  }
 
   async function insertRule(id: string, owner: string, company = companyId) {
     await client.query(
@@ -89,12 +104,22 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
     await insertRule(otherRuleId, otherOwnerId);
     await insertRule(foreignRuleId, ownerId, foreignCompanyId);
 
+    await insertWebhook(ownedWebhookId, ownerId);
+    await insertWebhook(recordOwnedWebhookId, otherOwnerId);
+    await insertWebhook(otherWebhookId, otherOwnerId);
+    await client.query(
+      `INSERT INTO "RecordEventSubscription" ("companyId", id, kind, "ownerUserId", "typeId", events, "changedFieldIds")
+       VALUES ($1, $2, 'webhook', $3, NULL, ARRAY['record.created'], ARRAY[]::text[])`,
+      [companyId, recordOwnedWebhookId, ownerId],
+    );
+
     const repo = createTestRoutineRepo();
     await new ReleaseOwnerRoutinesInteractor(
       repo,
       new ReconcileRoutineRunsInteractor(repo),
       createTestAutomationRuleRepo(),
       { revokeOfMember: () => Promise.resolve(0) },
+      createTestWebhookOwnerGuard(),
     ).invoke({
       companyId,
       ownerUserId: ownerId,
@@ -104,6 +129,7 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
   afterAll(async () => {
     await client.query('DELETE FROM "RecordEventSubscription" WHERE "companyId" = $1', [companyId]);
     await client.query('DELETE FROM "AutomationRule" WHERE "companyId" = ANY($1)', [[companyId, foreignCompanyId]]);
+    await client.query('DELETE FROM "Webhook" WHERE "companyId" = $1', [companyId]);
     await client.query('DELETE FROM "RoutineRun" WHERE "companyId" = $1', [companyId]);
     await client.query('DELETE FROM "Routine" WHERE "companyId" = $1', [companyId]);
     await client.query('DELETE FROM "User" WHERE "companyId" = $1', [companyId]);
@@ -147,6 +173,7 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
     expect(Object.fromEntries(rows.map((row) => [row.id, row.enabled]))).toEqual({
       [ownedRoutineId]: false,
       [otherRoutineId]: true,
+      [recordOwnedWebhookId]: false,
     });
     const paused = await client.query('SELECT "pausedByPlanAt" FROM "Routine" WHERE "id" = $1', [ownedRoutineId]);
     expect(paused.rows[0]).toEqual({ pausedByPlanAt: null });
@@ -168,6 +195,18 @@ describeDatabase("releasing the routines of an unavailable owner", () => {
 
   it("switches off the owner's automation rules and records why", async () => {
     expect(await rule(ownedRuleId)).toEqual({ enabled: false, disabledReason: "ownerInactive" });
+  });
+
+  it("pauses the webhooks the owner owns or gives record access to, with the reason the webhook list renders", async () => {
+    const { rows } = await client.query<{ id: string; enabled: boolean; pausedReason: string | null }>(
+      'SELECT id, enabled, "pausedReason" FROM "Webhook" WHERE "companyId" = $1',
+      [companyId],
+    );
+    expect(Object.fromEntries(rows.map((row) => [row.id, [row.enabled, row.pausedReason]]))).toEqual({
+      [ownedWebhookId]: [false, "ownerInactive"],
+      [recordOwnedWebhookId]: [false, "ownerInactive"],
+      [otherWebhookId]: [true, null],
+    });
   });
 
   it("leaves the automation rules of another owner and of another workspace alone", async () => {

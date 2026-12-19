@@ -18,9 +18,9 @@ import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
 import { runWithOperator } from "@/core/decorators/operator-context";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
 import { unwrapValidated } from "@/core/validation/validation.utils";
+import { createTestAdConversionCandidates } from "@/tests/helpers/ad-conversion-candidates";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { prisma } from "@/prisma/db";
-import { PrismaAdConversionExportRepo } from "../prisma-ad-conversion-export.repository";
 import { PrismaAdConversionUploadRepo } from "../prisma-ad-conversion-upload.repository";
 import { PrismaOperatorRepo } from "../prisma-operator.repository";
 import { OPERATOR_AUDIT_ACTION } from "../operator.schema";
@@ -69,7 +69,7 @@ async function upload(ingest: boolean, transport: ReturnType<typeof recordingTra
   testEnv.value = configured(ingest);
   const interactor = new UploadAdConversionsInteractor(
     new AdConversionUploader(
-      new PrismaAdConversionExportRepo(),
+      createTestAdConversionCandidates(companyIds),
       new PrismaAdConversionUploadRepo(),
       transport,
       new PrismaOperatorRepo({} as never, {} as never),
@@ -80,7 +80,9 @@ async function upload(ingest: boolean, transport: ReturnType<typeof recordingTra
 
 function gclidsSent(transport: ReturnType<typeof recordingTransport>, gclid: string) {
   return transport.bodies.flatMap((body) =>
-    body.events.filter((event) => event.adIdentifiers.gclid === gclid).map((event) => event.destinationReferences[0]),
+    body.events
+      .filter((event) => "gclid" in event.adIdentifiers && event.adIdentifiers.gclid === gclid)
+      .map((event) => event.destinationReferences[0]),
   );
 }
 

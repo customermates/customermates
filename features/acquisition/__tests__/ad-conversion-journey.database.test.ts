@@ -9,6 +9,14 @@ vi.mock("@/env", () => ({
     BASE_URL: "http://localhost:4000",
     NODE_ENV: "test",
     BETTER_AUTH_SECRET: "journey-secret-journey-secret-journey-secret",
+    GOOGLE_ADS_CONVERSION_UPLOAD_ENABLED: true,
+    GOOGLE_ADS_CONVERSION_UPLOAD_INGEST: true,
+    GOOGLE_ADS_OPERATING_ACCOUNT_ID: "123-456-7890",
+    GOOGLE_ADS_SIGNUP_CONVERSION_ACTION_ID: "111",
+    GOOGLE_ADS_PAID_CONVERSION_ACTION_ID: "222",
+    GOOGLE_DATA_MANAGER_CLIENT_ID: "client-id",
+    GOOGLE_DATA_MANAGER_CLIENT_SECRET: "client-secret",
+    GOOGLE_DATA_MANAGER_REFRESH_TOKEN: "refresh-token",
   },
 }));
 vi.mock("@/core/decorators/operator-interactor.decorator", () => ({ OperatorInteractor: () => undefined }));
@@ -16,6 +24,7 @@ vi.mock("@/core/decorators/operator-interactor.decorator", () => ({ OperatorInte
 import type { PublicAdAttributionCookie } from "../ad-attribution.schema";
 
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
+import { createTestAdConversionCandidates } from "@/tests/helpers/ad-conversion-candidates";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createTestWorkspaceRegistration } from "@/tests/helpers/workspace-registration";
 import { prisma } from "@/prisma/db";
@@ -24,6 +33,8 @@ import { PrismaCompanyRepo } from "@/features/company/prisma-company.repository"
 import { GetAdConversionExportInteractor } from "@/ee/operator/get/get-ad-conversion-export.interactor";
 import { PrismaAdConversionExportRepo } from "@/ee/operator/prisma-ad-conversion-export.repository";
 import { googleAdsConversionCsv } from "@/ee/operator/ad-conversion-csv";
+import { AdConversionUploader } from "@/ee/operator/ad-conversion-uploader";
+import { PrismaAdConversionUploadRepo } from "@/ee/operator/prisma-ad-conversion-upload.repository";
 import { SubscriptionStatus } from "@/generated/prisma";
 import { AdAttributionCookieStore } from "../ad-attribution-cookie-store";
 import {
@@ -119,9 +130,31 @@ const attributionsOf = (companyId: string) =>
     }),
   );
 
+type SentEvent = { destinationReferences: string[]; adIdentifiers: Record<string, string>; transactionId: string };
+
+async function uploadFor(companyIdsToUpload: string[]) {
+  const sent: SentEvent[] = [];
+  const uploader = new AdConversionUploader(
+    createTestAdConversionCandidates(companyIdsToUpload),
+    new PrismaAdConversionUploadRepo(),
+    {
+      accessToken: () => Promise.resolve({ ok: true as const, accessToken: "access-token" }),
+      ingest: (body: { events: SentEvent[] }) => {
+        sent.push(...body.events);
+        return Promise.resolve({ result: "submitted" as const, httpStatus: 200, requestId: `request-${randomUUID()}` });
+      },
+    },
+    { recordAdConversionUploadUnscoped: () => Promise.resolve() },
+  );
+  const outcome = await runWithoutTenant(() => uploader.upload("operator"));
+  if (!outcome.ok) throw new Error("the upload failed validation");
+  return { outcome: outcome.data, sent };
+}
+
 afterAll(async () => {
   if (companyIds.length === 0) return;
   await runWithoutTenant(async () => {
+    await prisma.adConversionUpload.deleteMany({ where: { companyId: { in: companyIds } } });
     await prisma.adAttribution.deleteMany({ where: { companyId: { in: companyIds } } });
     await prisma.conversionEvent.deleteMany({ where: { companyId: { in: companyIds } } });
     await prisma.user.deleteMany({ where: { companyId: { in: companyIds } } });
@@ -202,6 +235,65 @@ describeDatabase("consented ad click journey against a real database", { timeout
       expect.objectContaining({ identifierKind: "gclid", identifierValue: gclid }),
     ]);
     expect((await conversionsOf(owner.companyId)).map((row) => row.type).sort()).toEqual(["paid", "signup"]);
+  });
+
+  it.each(["gbraid", "wbraid"] as const)(
+    "uploads a consented visit with only a %s once for the signup and once for the first payment",
+    async (kind) => {
+      const value = `0AAA${kind}_${randomUUID().slice(0, 8)}`;
+      const { jar } = await landAndDecide(`?gad_source=1&${kind}=${value}`, "allow-attribution");
+      const owner = await registerFromCookie(jar.value);
+      await becomePaying(owner.companyId, `ls-${randomUUID()}`);
+      expect(await attributionsOf(owner.companyId)).toEqual([
+        { provider: "google_ads", identifierKind: kind, identifierValue: value },
+      ]);
+
+      const exported = await runWithoutTenant(() =>
+        new GetAdConversionExportInteractor(new PrismaAdConversionExportRepo(), {
+          recordReadUnscoped: () => Promise.resolve(),
+        }).invoke(),
+      );
+      if (!exported.ok) throw new Error("the export failed");
+      const listed = exported.data.rows.filter((row) => row.identifierValue === value);
+      expect(listed.map((row) => [row.identifierKind, row.conversionType]).sort()).toEqual([
+        [kind, "paid"],
+        [kind, "signup"],
+      ]);
+
+      const first = await uploadFor([owner.companyId]);
+      expect(first.outcome).toMatchObject({ status: "sent", mode: "ingest", eligibleCount: 2 });
+      expect(first.sent.map((event) => [event.destinationReferences[0], event.adIdentifiers]).sort()).toEqual([
+        ["paid", { [kind]: value }],
+        ["signup", { [kind]: value }],
+      ]);
+      expect(first.sent.map((event) => event.transactionId).sort()).toEqual(listed.map((row) => row.orderId).sort());
+      const ledger = await runWithoutTenant(() =>
+        prisma.adConversionUpload.findMany({
+          where: { companyId: owner.companyId, mode: "ingest" },
+          select: { conversionType: true, status: true },
+          orderBy: { conversionType: "asc" },
+        }),
+      );
+      expect(ledger).toEqual([
+        { conversionType: "signup", status: "submitted" },
+        { conversionType: "paid", status: "submitted" },
+      ]);
+
+      const second = await uploadFor([owner.companyId]);
+      expect(second.outcome).toMatchObject({ status: "nothingToSend", eligibleCount: 2, alreadyReportedCount: 2 });
+      expect(second.sent).toEqual([]);
+    },
+  );
+
+  it("still uploads a gclid visit under gclid", async () => {
+    const gclid = `Cj0KUpload_${randomUUID().slice(0, 8)}`;
+    const { jar } = await landAndDecide(`?gclid=${gclid}`, "allow-attribution");
+    const owner = await registerFromCookie(jar.value);
+
+    const { outcome, sent } = await uploadFor([owner.companyId]);
+
+    expect(outcome).toMatchObject({ status: "sent", eligibleCount: 1 });
+    expect(sent.map((event) => [event.destinationReferences[0], event.adIdentifiers])).toEqual([["signup", { gclid }]]);
   });
 
   it("writes nothing for a landing that carries click identifiers of two platforms", async () => {

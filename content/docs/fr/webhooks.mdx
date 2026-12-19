@@ -52,6 +52,14 @@ Par MCP, les abonnements aux enregistrements dans `manage_webhooks` demandent au
 }
 ```
 
+## À qui appartient un webhook ? [#webhook-owner]
+
+Chaque webhook a un propriétaire : le membre qui l’a créé. Chaque livraison suit l’accès actuel du propriétaire, vérifié à nouveau avant chaque tentative, y compris les nouvelles tentatives et les renvois, si bien qu’un événement que le propriétaire ne peut plus lire n’est pas envoyé. Lorsque le propriétaire quitte l’espace de travail, est désactivé ou perd l’accès en lecture à l’un des événements du webhook, Customermates met le webhook en pause : son **Statut** affiche **En pause**, la boîte de dialogue en indique la raison, et la livraison qui l’a constaté échoue avec le statut 422 et un message qui nomme la raison.
+
+Réactiver un webhook mis en pause de cette façon fait de vous son propriétaire, et ses livraisons suivent dès lors votre accès ; pour les événements d’enregistrements, vous devenez aussi son **Membre dont les droits sont utilisés**. Si un administrateur a choisi un autre **Membre dont les droits sont utilisés**, ce membre doit rester actif, et un événement d’enregistrement n’atteint le webhook que si son propriétaire peut aussi lire l’enregistrement. Les webhooks qui existaient avant l’introduction des propriétaires appartiennent au premier administrateur de l’espace de travail.
+
+Via MCP et REST, `ownerUserId` désigne le propriétaire, et `pausedReason` vaut `ownerInactive` ou `ownerAccessLost` pour une telle pause.
+
 ## Qui peut voir et modifier les webhooks ? [#who-can-see-and-change-webhooks]
 
 L’accès vient de la ligne **API et webhooks** d’un rôle dans [Rôles](app:settings/roles).

@@ -89,4 +89,10 @@ describe("routine owner release", () => {
     expect(release).toContain("AUTOMATION_DISABLED_REASON_OWNER_INACTIVE");
     expect(Object.keys(english.AutomationRules.disabledReason)).toContain(AUTOMATION_DISABLED_REASON_OWNER_INACTIVE);
   });
+
+  it("pauses the owner's webhooks in the same release", () => {
+    const release = readFileSync(`${REPO_ROOT}/ee/routines/release-owner-routines.interactor.ts`, "utf8");
+
+    expect(release).toContain("this.webhooks.pauseOwnedBy(");
+  });
 });

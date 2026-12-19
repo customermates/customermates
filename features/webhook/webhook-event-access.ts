@@ -1,9 +1,11 @@
 import type { EventLog } from "@/generated/prisma";
 import type { RecordReaderAccess } from "@/features/records/record-recipient-reader";
+import type { WebhookOwnerPauseReason } from "./webhook.schema";
 
 import { Resource } from "@/generated/prisma";
 
 import { WEBHOOK_EVENTS } from "./webhook-event-registry";
+import { WEBHOOK_PAUSE_REASON_OWNER_ACCESS_LOST, WEBHOOK_PAUSE_REASON_OWNER_INACTIVE } from "./webhook-pause-reason";
 
 export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 
@@ -46,6 +48,15 @@ export function canReceiveNonRecordWebhookEvent(
   if (data !== "records") return access.canReadSystem(data);
   const typeId = payloadTypeId(event.payload);
   return access.readsEveryList || (typeId !== null && access.readableTypeIds.has(typeId));
+}
+
+export function webhookOwnerPauseReason(
+  events: readonly string[],
+  access: RecordReaderAccess | null,
+): WebhookOwnerPauseReason | null {
+  if (!access) return WEBHOOK_PAUSE_REASON_OWNER_INACTIVE;
+  const lost = events.some((event) => webhookEventData(event) !== null && !canSubscribeToWebhookEvent(event, access));
+  return lost ? WEBHOOK_PAUSE_REASON_OWNER_ACCESS_LOST : null;
 }
 
 export type WebhookMemberAccessReader = {

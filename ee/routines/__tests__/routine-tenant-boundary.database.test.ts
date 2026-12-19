@@ -24,7 +24,11 @@ import { DeleteRoutineInteractor } from "../delete-routine.interactor";
 import { FailRoutineRunInteractor } from "../fail-routine-run.interactor";
 import { GetRoutineByIdInteractor } from "../get-routine-by-id.interactor";
 import { PauseRoutineInteractor } from "../pause-routine.interactor";
-import { createTestAutomationRuleRepo, createTestRoutineRepo } from "@/tests/helpers/record-delivery";
+import {
+  createTestAutomationRuleRepo,
+  createTestRoutineRepo,
+  createTestWebhookOwnerGuard,
+} from "@/tests/helpers/record-delivery";
 import { ReconcileRoutineRunsInteractor } from "../reconcile-routine-runs.interactor";
 import { ReleaseOwnerRoutinesInteractor } from "../release-owner-routines.interactor";
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -861,6 +865,7 @@ describeDatabase("PrismaRoutineRepo tenant boundaries", () => {
       new ReconcileRoutineRunsInteractor(releaseRepo),
       createTestAutomationRuleRepo(),
       { revokeOfMember: () => Promise.resolve(0) },
+      createTestWebhookOwnerGuard(),
     ).invoke({
       companyId,
       ownerUserId: inactiveOwnerId,

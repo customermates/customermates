@@ -238,11 +238,71 @@ describe("Data Manager request builder", () => {
     expect(googleAdsConversionCsv(await exported)).toContain(`,${request.body.events[0].transactionId},`);
   });
 
-  it("keeps only consented gclid conversions inside the deadline and under the current notice", () => {
+  it.each([
+    ["gclid", "Case-Sensitive_GCLID"],
+    ["gbraid", "0AAAAAo-IOS_APP_CLICK"],
+    ["wbraid", "IOS_WEB_CLICK"],
+  ] as const)("sends a %s click under its own identifier field and nothing else", (kind, value) => {
+    const [request] = buildDataManagerIngestRequests(
+      reportableAdConversions([row({ identifierKind: kind, identifierValue: value })], SECRET, NOW),
+      SETTINGS,
+    );
+
+    expect(request.body.events).toHaveLength(1);
+    expect(request.body.events[0].adIdentifiers).toEqual({ [kind]: value });
+  });
+
+  it("sends a gbraid or wbraid visit once for the signup and once for the first payment", async () => {
+    const ledgerRepo = ledger();
+    const transportDouble = transport();
+    testEnv.value = { ...READY_ENV, GOOGLE_ADS_CONVERSION_UPLOAD_INGEST: true };
+    const rows = [
+      row({ companyId: "ios-app", identifierKind: "gbraid", identifierValue: "GBRAID_VALUE" }),
+      row({
+        companyId: "ios-app",
+        identifierKind: "gbraid",
+        identifierValue: "GBRAID_VALUE",
+        conversionType: "paid",
+        conversionAt: new Date("2026-10-22T10:00:00.000Z"),
+      }),
+      row({ companyId: "ios-web", identifierKind: "wbraid", identifierValue: "WBRAID_VALUE" }),
+      row({
+        companyId: "ios-web",
+        identifierKind: "wbraid",
+        identifierValue: "WBRAID_VALUE",
+        conversionType: "paid",
+        conversionAt: new Date("2026-10-22T10:00:00.000Z"),
+      }),
+    ];
+
+    const outcome = await unwrapValidated(uploader(rows, ledgerRepo, transportDouble).invoke());
+
+    expect(outcome).toMatchObject({ status: "sent", mode: "ingest", eligibleCount: 4, alreadyReportedCount: 0 });
+    const sent = transportDouble.ingest.mock.calls.flatMap(
+      ([body]) => (body as { events: Array<{ destinationReferences: string[]; adIdentifiers: unknown }> }).events,
+    );
+    expect(sent.map((event) => [event.destinationReferences[0], event.adIdentifiers])).toEqual([
+      ["signup", { gbraid: "GBRAID_VALUE" }],
+      ["signup", { wbraid: "WBRAID_VALUE" }],
+      ["paid", { gbraid: "GBRAID_VALUE" }],
+      ["paid", { wbraid: "WBRAID_VALUE" }],
+    ]);
+    expect(ledgerRepo.claimBatchUnscoped.mock.calls.flatMap(([batch]) => batch.rows)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ companyId: "ios-app", conversionType: "signup" }),
+        expect.objectContaining({ companyId: "ios-app", conversionType: "paid" }),
+        expect.objectContaining({ companyId: "ios-web", conversionType: "signup" }),
+        expect.objectContaining({ companyId: "ios-web", conversionType: "paid" }),
+      ]),
+    );
+  });
+
+  it("keeps only consented Google conversions inside the deadline and under the current notice", () => {
     const rows = reportableAdConversions(
       [
         row({ companyId: "kept" }),
         row({ companyId: "gbraid", identifierKind: "gbraid" }),
+        row({ companyId: "wbraid", identifierKind: "wbraid" }),
         row({ companyId: "other-provider", provider: "openai_ads", identifierKind: "oppref" }),
         row({ companyId: "old-notice", consentNoticeVersion: "2020-01-01" }),
         row({
@@ -257,7 +317,11 @@ describe("Data Manager request builder", () => {
       NOW,
     );
     const requests = buildDataManagerIngestRequests(rows, SETTINGS);
-    expect(requests.flatMap((request) => request.rows.map((entry) => entry.companyId))).toEqual(["kept"]);
+    expect(requests.flatMap((request) => request.rows.map((entry) => entry.companyId))).toEqual([
+      "kept",
+      "gbraid",
+      "wbraid",
+    ]);
   });
 
   it("splits at Google's limit of 2000 events per request", () => {
