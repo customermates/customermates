@@ -5,7 +5,6 @@ import ts from "typescript";
 
 type McpRegistryFacts = {
   alwaysOn: number;
-  /** Tools listed on Customermates Cloud, which has no address lookup service. */
   cloud: number;
   grouped: number;
   groups: Readonly<Record<string, number>>;
