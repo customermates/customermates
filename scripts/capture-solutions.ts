@@ -69,14 +69,9 @@ function selectedPlan(options: CaptureSolutionsOptions): SolutionCapturePlanItem
   return plan.filter((item) => options.only.includes(item.solution.id));
 }
 
-async function loadSharp() {
-  const { default: sharp } = await import("sharp");
-  return sharp;
-}
-
 async function assetFor(src: string) {
   const buffer = readFileSync(publicFile(src));
-  const sharp = await loadSharp();
+  const { default: sharp } = await import("sharp");
   const metadata = await sharp(buffer).metadata();
   if (!metadata.width || !metadata.height) throw new Error(`${src} has no readable size`);
   return {
@@ -139,7 +134,7 @@ async function captureMain(browser: Browser, baseUrl: string, item: SolutionCapt
   try {
     const page = await openReadyPage(context, baseUrl, item.key, item.route);
     const png = await page.screenshot({ animations: "disabled", caret: "hide", type: "png" });
-    const sharp = await loadSharp();
+    const { default: sharp } = await import("sharp");
     const main = await sharp(png).webp({ quality: MAIN_WEBP_QUALITY }).toBuffer({ resolveWithObject: true });
     return writeWebp(item.mainSrc, main.data, main.info.width, main.info.height);
   } finally {
@@ -167,7 +162,7 @@ async function captureNav(
       clip: { height: SOLUTION_NAV_CAPTURE_CLIP.height, width: SOLUTION_NAV_CAPTURE_CLIP.width, x: 0, y: 0 },
       type: "png",
     });
-    const sharp = await loadSharp();
+    const { default: sharp } = await import("sharp");
     const nav = await sharp(png)
       .resize(SOLUTION_NAV_IMAGE_SIZE.width, SOLUTION_NAV_IMAGE_SIZE.height)
       .webp({ quality: NAV_WEBP_QUALITY })

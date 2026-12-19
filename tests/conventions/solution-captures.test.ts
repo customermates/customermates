@@ -43,7 +43,9 @@ describe("solution captures", () => {
     for (const entry of (manifest as SolutionCaptureManifest).entries)
       expect({ height: entry.nav.height, width: entry.nav.width }).toEqual(SOLUTION_NAV_IMAGE_SIZE);
   });
+});
 
+describe("capture scripts", () => {
   it("loads the image encoder only when a capture script encodes, so --check runs without it", () => {
     const scripts = readdirSync(join(REPO_ROOT, "scripts")).filter((name) => /^capture-.*\.ts$/u.test(name));
     expect(scripts).toContain("capture-solutions.ts");
