@@ -178,6 +178,42 @@ function coverageProblems({ shards, targets = [] }) {
 }
 
 /**
+ * What baselineInput gathers: its problems, the shard each file stands for and the outcome lists per target.
+ * @typedef {object} BaselineInput
+ * @property {string[]} problems
+ * @property {{ target: string, shard: number, of: number, file: string }[]} shards
+ * @property {Record<string, any[][]>} lists
+ */
+
+/** A raw Playwright JSON report of `target`: complete, of that target's browser project, and its --shard. */
+function addPlaywrightReport(input, target, file, report) {
+  for (const problem of shardProblems({ code: null, report })) input.problems.push(`${file}: ${problem}`);
+  const { project } = parseTarget(target);
+  const stranger = reportTests(report).find((test) => test.projectName !== project);
+  if (stranger) input.problems.push(`${file}: holds ${stranger.projectName} tests, not ${target}'s ${project} project`);
+  const shard = report.config?.shard;
+  input.shards.push({ target, shard: shard?.current ?? 1, of: shard?.total ?? 1, file });
+  (input.lists[target] ??= []).push(testOutcomes(report));
+}
+
+/** An e2e.mjs outcomes.json, whose summary.json beside it must be without problems and give its targets and shards. */
+function addOutcomesFile(input, file, outcomes, summary) {
+  if (!summary) {
+    input.problems.push(`${file}: no summary.json beside it, so its targets and shards cannot be checked`);
+    return;
+  }
+  for (const issue of summary.problems ?? []) input.problems.push(`${file}: [${issue.target ?? "run"}] ${issue.problem}`);
+  const entries = summary.targets ?? [];
+  const named = Object.keys(outcomes).sort().join(", ");
+  const summarized = entries.map((entry) => entry.target).sort().join(", ");
+  if (named !== summarized) input.problems.push(`${file}: names ${named || "no target"}, its summary.json ${summarized || "none"}`);
+  for (const entry of entries)
+    for (const result of entry.shardResults ?? [])
+      input.shards.push({ target: entry.target, shard: result.shard, of: entry.shardsPerTarget ?? summary.shardsPerTarget, file });
+  for (const [name, list] of Object.entries(outcomes)) (input.lists[name] ??= []).push(list);
+}
+
+/**
  * The outcomes per target that e2e-baseline.mjs compares or writes, and why they do not stand for complete runs
  * (`problems`, empty when they do). With `target`, `files` are raw Playwright JSON reports of that target: each must
  * be complete (shardProblems without an exit code), hold only that target's browser project, and several must be
@@ -188,39 +224,14 @@ function coverageProblems({ shards, targets = [] }) {
  * @param {{ target?: string, targets?: string[], files: string[], read: (path: string) => any }} options
  */
 export function baselineInput({ target = "", targets = [], files, read }) {
-  const problems = [];
-  const shards = [];
-  const lists = {};
+  /** @type {BaselineInput} */ const input = { problems: [], shards: [], lists: {} };
   for (const file of files) {
     const content = read(file);
-    if (!content) {
-      problems.push(`${file}: not found`);
-      continue;
-    }
-    if (target) {
-      for (const problem of shardProblems({ code: null, report: content })) problems.push(`${file}: ${problem}`);
-      const { project } = parseTarget(target);
-      const stranger = reportTests(content).find((test) => test.projectName !== project);
-      if (stranger) problems.push(`${file}: holds ${stranger.projectName} tests, not ${target}'s ${project} project`);
-      const shard = content.config?.shard;
-      shards.push({ target, shard: shard?.current ?? 1, of: shard?.total ?? 1, file });
-      (lists[target] ??= []).push(testOutcomes(content));
-      continue;
-    }
-    const summary = read(join(dirname(file), "summary.json"));
-    if (!summary) {
-      problems.push(`${file}: no summary.json beside it, so its targets and shards cannot be checked`);
-      continue;
-    }
-    for (const issue of summary.problems ?? []) problems.push(`${file}: [${issue.target ?? "run"}] ${issue.problem}`);
-    const entries = summary.targets ?? [];
-    const named = Object.keys(content).sort().join(", ");
-    const summarized = entries.map((entry) => entry.target).sort().join(", ");
-    if (named !== summarized) problems.push(`${file}: names ${named || "no target"}, its summary.json ${summarized || "none"}`);
-    for (const entry of entries)
-      for (const result of entry.shardResults ?? []) shards.push({ target: entry.target, shard: result.shard, of: entry.shardsPerTarget ?? summary.shardsPerTarget, file });
-    for (const [name, outcomes] of Object.entries(content)) (lists[name] ??= []).push(outcomes);
+    if (!content) input.problems.push(`${file}: not found`);
+    else if (target) addPlaywrightReport(input, target, file, content);
+    else addOutcomesFile(input, file, content, read(join(dirname(file), "summary.json")));
   }
+  const { problems, shards, lists } = input;
   problems.push(...coverageProblems({ shards, targets }));
   const byTarget = Object.fromEntries(Object.entries(lists).map(([name, outcomes]) => [name, mergeOutcomes(outcomes)]));
   for (const [name, outcomes] of Object.entries(byTarget)) if (outcomes.length === 0) problems.push(`${name}: no test reported`);
