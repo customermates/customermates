@@ -10,8 +10,9 @@
  *
  * Options: --base origin/main (the change is HEAD and the working tree against its merge base), --offload
  * [targets] / --no-offload (run Playwright on this machine, at most 2 shards per target), --no-e2e, --no-vitest,
- * --no-static, --live / --no-live, --shards N (Playwright shards per target). Use the full tier for auth, roles and
- * permissions, migrations, sending, billing, and before a release.
+ * --no-static, --live / --no-live, --migrations / --no-migrations (by default the full tier, or a change under
+ * prisma/), --shards N (Playwright shards per target). Use the full tier for auth, roles and permissions, migrations,
+ * sending, billing, and before a release.
  */
 import { readFileSync as readSource } from "node:fs";
 import { mkdirSync, writeFileSync } from "node:fs";
