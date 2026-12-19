@@ -13,11 +13,13 @@ import {
   shardIndexProblem,
   shardsPerTarget,
   VERIFY_OPTIONS,
+  verifyArgumentsProblem,
   verifyPlan,
 } from "../lib/playwright-plan.mjs";
 import { parseArguments } from "../lib/process.mjs";
 
 const planFor = (...argv: string[]) => verifyPlan(parseArguments(argv, VERIFY_OPTIONS));
+const problemFor = (...argv: string[]) => verifyArgumentsProblem(parseArguments(argv, VERIFY_OPTIONS));
 
 describe("Playwright placement for the verify tiers", () => {
   it("offloads every target of the full tier by default", () => {
@@ -92,15 +94,19 @@ describe("Playwright placement for the verify tiers", () => {
   });
 
   it("rejects verify options that cannot run as given, before filtering targets or applying the shard default and cap", () => {
-    expect(() => planFor("--tier", "full", "--offload", "cloud-mobil", "--no-live")).toThrow(
+    expect(problemFor("--tier", "full", "--offload", "cloud-webkit,cloud-mobile", "--shards", "8")).toBeNull();
+    expect(problemFor("--offload")).toBeNull();
+    expect(problemFor("--no-offload")).toBeNull();
+
+    expect(problemFor("--tier", "full", "--offload", "cloud-mobil", "--no-live")).toContain(
       "--offload cloud-mobil names cloud-mobil, which is not a Playwright target of the full tier",
     );
-    expect(() => planFor("--offload", "cloud-webkit")).toThrow("not a Playwright target of the fast tier");
-    expect(() => planFor("--tier", "full", "--offload", "cloud-webkit,")).toThrow("names an empty entry");
+    expect(problemFor("--offload", "cloud-webkit")).toContain("not a Playwright target of the fast tier");
+    expect(problemFor("--tier", "full", "--offload", "cloud-webkit,")).toContain("names an empty entry");
     for (const shards of ["0", "bogus", "-4", "1.5", "08"])
-      expect(() => planFor("--tier", "full", "--no-offload", "--shards", shards)).toThrow(`--shards ${shards} is not a whole number of at least 1`);
-    expect(() => planFor("--no-offload", "--shards")).toThrow("--shards true is not a whole number");
-    expect(() => planFor("--tier", "ful")).toThrow("--tier ful is neither fast nor full");
+      expect(problemFor("--tier", "full", "--no-offload", "--shards", shards)).toContain(`--shards ${shards} is not a whole number of at least 1`);
+    expect(problemFor("--no-offload", "--shards")).toContain("--shards true is not a whole number");
+    expect(problemFor("--tier", "ful")).toContain("--tier ful is neither fast nor full");
   });
 
   it("plans 4 shards per target by default, caps them on this machine and keeps the asked count when offloaded", () => {
