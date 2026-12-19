@@ -2,6 +2,7 @@ import { test, expect, collectPageErrors } from "./fixtures";
 import { recordItem, openRecordDetails } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
 import { companyPath } from "./app-paths";
+import { clickHydrated } from "./workspace-switching";
 
 test("creates, edits, connects, assigns, reloads, and deletes all five starter types without legacy storage", async ({
   page,
@@ -17,7 +18,7 @@ test("creates, edits, connects, assigns, reloads, and deletes all five starter t
     if (new URL(page.url()).pathname === href) return;
     if (!(await page.locator(`[id="nav-records:${typeId}"]`).isVisible()))
       await page.locator("#sidebar-trigger").click();
-    await page.locator(`[id="nav-records:${typeId}"]`).click();
+    await clickHydrated(page.locator(`[id="nav-records:${typeId}"]`));
     await expect(page).toHaveURL(new RegExp(`${href}(?:\\?.*)?$`));
     await expect(page.locator("#records-add")).toBeVisible();
   };
