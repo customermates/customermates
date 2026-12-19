@@ -208,6 +208,12 @@ function mount(element: ReactElement) {
   return container;
 }
 
+function renderAgain(element: ReactElement) {
+  const root = [...roots].at(-1);
+  if (!root) throw new Error("Expected a mounted root");
+  act(() => root.render(element));
+}
+
 function requiredElement<ElementType extends Element>(element: ElementType | null): ElementType {
   if (!element) throw new Error("Expected element to exist");
   return element;
@@ -375,6 +381,68 @@ function mountSignature(settings = defaultEmailSettings()) {
   const container = mount(signatureWithFooter(modal.form, store));
   return { container, store, modal };
 }
+
+describe("AccountSignature account changes", () => {
+  const accountB = "b7f2c558-d461-490e-8b9b-af1089a52643";
+
+  function signatureAccount(signature: string, id = emailAccount().id): ConnectedAccountDto {
+    const settings = defaultEmailSettings();
+    settings.signature.enabled = true;
+    return { ...emailAccount(settings), id, signature };
+  }
+
+  function mountDraft() {
+    const account = signatureAccount("Saved A");
+    const store = modalStore(account).signatureStore;
+    const container = mount(signatureWithFooter(account, store));
+    expect(field<HTMLTextAreaElement>(container, "signature").value).toBe("Saved A");
+    setValue(field<HTMLTextAreaElement>(container, "signature"), "Draft A");
+    expect(saveButton(container).disabled).toBe(false);
+    return { account, container, store };
+  }
+
+  it("initializes the store of a newly mounted account without updating other observers during render", () => {
+    const error = vi.spyOn(console, "error");
+    try {
+      const { container, store } = mountDraft();
+      renderAgain(
+        createElement(
+          Fragment,
+          null,
+          createElement(AccountSignature, { key: accountB, account: signatureAccount("Saved B", accountB), store }),
+          createElement(FormFooterActions, {
+            anchorScope: "connected-account-email",
+            formId: ACCOUNT_EMAIL_FORM_ID,
+            store,
+          }),
+        ),
+      );
+      expect(field<HTMLTextAreaElement>(container, "signature").value).toBe("Saved B");
+      expect(saveButton(container).disabled).toBe(true);
+      expect(error.mock.calls.filter((args) => String(args[0]).includes("Cannot update a component"))).toEqual([]);
+    } finally {
+      error.mockRestore();
+    }
+  });
+
+  it("keeps an unsaved draft when the same account is refreshed", () => {
+    const { account, container, store } = mountDraft();
+    renderAgain(signatureWithFooter({ ...signatureAccount("Refreshed A"), shared: true }, store));
+    expect(field<HTMLTextAreaElement>(container, "signature").value).toBe("Draft A");
+    expect(store.accountId).toBe(account.id);
+    expect(store.hasUnsavedChanges).toBe(true);
+    expect(saveButton(container).disabled).toBe(false);
+  });
+
+  it("loads the other account's signature when the account changes without a remount", () => {
+    const { container, store } = mountDraft();
+    renderAgain(signatureWithFooter(signatureAccount("Saved B", accountB), store));
+    expect(field<HTMLTextAreaElement>(container, "signature").value).toBe("Saved B");
+    expect(store.accountId).toBe(accountB);
+    expect(store.hasUnsavedChanges).toBe(false);
+    expect(saveButton(container).disabled).toBe(true);
+  });
+});
 
 describe("AccountSignature shared form", () => {
   it("saves layout, Markdown and appearance through the shared form store", async () => {
