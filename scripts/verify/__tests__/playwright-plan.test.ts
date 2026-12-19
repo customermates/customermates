@@ -90,6 +90,28 @@ describe("Playwright placement for the verify tiers", () => {
     expect(planFor("--offload=self-hosted-chromium", "--no-offload")).toMatchObject({ offloaded: [] });
   });
 
+  it("rejects verify options that cannot run as given, before filtering targets or applying the shard default and cap", () => {
+    expect(() => planFor("--tier", "full", "--offload", "cloud-mobil", "--no-live")).toThrow(
+      "--offload cloud-mobil names cloud-mobil, which is not a Playwright target of the full tier",
+    );
+    expect(() => planFor("--offload", "cloud-webkit")).toThrow("not a Playwright target of the fast tier");
+    expect(() => planFor("--tier", "full", "--offload", "cloud-webkit,")).toThrow("names an empty entry");
+    for (const shards of ["0", "bogus", "-4", "1.5", "08"])
+      expect(() => planFor("--tier", "full", "--no-offload", "--shards", shards)).toThrow(`--shards ${shards} is not a whole number of at least 1`);
+    expect(() => planFor("--no-offload", "--shards")).toThrow("--shards true is not a whole number");
+    expect(() => planFor("--tier", "ful")).toThrow("--tier ful is neither fast nor full");
+  });
+
+  it("plans the shards per target: 4 by default, capped on this machine, as asked on the test VM", () => {
+    expect(planFor("--tier", "full", "--no-offload")).toMatchObject({ local: FULL_TARGETS, shards: { local: 2, offloaded: 4 } });
+    expect(planFor("--tier", "full", "--shards", "1")).toMatchObject({ offloaded: FULL_TARGETS, shards: { local: 1, offloaded: 1 } });
+    expect(planFor("--tier", "full", "--shards", "6")).toMatchObject({ shards: { local: 2, offloaded: 6 } });
+    expect(planFor("--tier", "full", "--offload=cloud-webkit,cloud-mobile")).toMatchObject({
+      offloaded: ["cloud-webkit", "cloud-mobile"],
+      local: ["cloud-chromium", "cloud-firefox", "self-hosted-chromium"],
+    });
+  });
+
   it("rejects --targets, --offload and --shards that cannot run as given", () => {
     const valid = { targets: "cloud-chromium,self-hosted-chromium", offload: "", shards: "" };
     expect(runnerArgumentsProblem(valid)).toBeNull();

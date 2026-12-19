@@ -17,7 +17,7 @@ import { readFileSync as readSource } from "node:fs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { localShardCount, offloadGroups, VERIFY_OPTIONS, verifyPlan } from "./lib/playwright-plan.mjs";
+import { offloadGroups, VERIFY_OPTIONS, verifyPlan } from "./lib/playwright-plan.mjs";
 import { capture, cleanEnvironment, formatDuration, parseArguments, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readSource(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
@@ -33,7 +33,7 @@ const RISKY = [
 ];
 
 const options = parseArguments(process.argv.slice(2), VERIFY_OPTIONS);
-const { full, offloaded, local: localTargets, live: runLive } = verifyPlan(options);
+const { full, offloaded, local: localTargets, shards, live: runLive } = verifyPlan(options);
 const startedAt = Date.now();
 const runId = `${options.tier}-${new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14)}`;
 const directory = resolve(REPO_ROOT, ".runs/verify", runId);
@@ -96,12 +96,12 @@ const e2eLanes = () => {
   if (!options.e2e) return [];
   const lanes = [];
   if (localTargets.length)
-    lanes.push(playwrightStage(`playwright ${localTargets.join(" + ")}`, localTargets, "e2e", localShardCount(Number(options.shards) || 4)));
+    lanes.push(playwrightStage(`playwright ${localTargets.join(" + ")}`, localTargets, "e2e", shards.local));
   if (offloaded.length)
     lanes.push(
       (async () => {
         for (const [index, group] of offloadGroups(offloaded).entries())
-          await playwrightStage(`playwright ${group.join(" + ")} (ws-test)`, group, `e2e-vm${index}`, Number(options.shards) || 4, ["--offload", group.join(",")]);
+          await playwrightStage(`playwright ${group.join(" + ")} (ws-test)`, group, `e2e-vm${index}`, shards.offloaded, ["--offload", group.join(",")]);
       })(),
     );
   return lanes;
