@@ -42,7 +42,7 @@ export class RescheduleHostedBookingInteractor extends AuthenticatedInteractor<
 > {
   constructor(
     private access: Pick<HostedBookingAccess, "upcoming">,
-    private availability: Pick<BookingAvailability, "isOpen">,
+    private availability: Pick<BookingAvailability, "isOpen" | "liveBusy">,
     private reservations: Pick<BookingReservationRepo, "moveHosted" | "restoreTimes">,
     private calendars: Pick<CalendarWriteAccessRepo, "findOwnEvent">,
     private writer: Pick<CalendarEventWriter, "update">,
@@ -93,6 +93,7 @@ export class RescheduleHostedBookingInteractor extends AuthenticatedInteractor<
     const endsAt = new Date(startsAt.getTime() + link.durationMinutes * MINUTE_MS);
     const event = booking.calendarEventId ? await this.calendars.findOwnEvent(booking.calendarEventId) : null;
     if (!event || event.accountStatus !== ConnectedAccountStatus.ok) return { kind: "reconnect" };
+    if (await this.availability.liveBusy(link, startsAt, [event.unipileEventId])) return { kind: "taken" };
 
     const own = { bookingId: booking.id, calendarEventId: booking.calendarEventId };
     const move = await this.reservations.moveHosted(booking.id, { startsAt, endsAt }, this.now(), () =>

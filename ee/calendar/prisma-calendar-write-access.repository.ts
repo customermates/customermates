@@ -7,6 +7,7 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import type {
   CalendarWriteAccessRepo,
   CalendarWriteAccounts,
+  HostCalendar,
   MemberCalendar,
   WritableCalendarRow,
   WritableEventRow,
@@ -42,6 +43,10 @@ function toRow({ connectedAccount, ...calendar }: CalendarRow): WritableCalendar
     accountStatus: connectedAccount.status,
     accountLabel: connectedAccount.emailAddress ?? connectedAccount.displayName,
   };
+}
+
+function memberName(user: { firstName: string; lastName: string }): string {
+  return `${user.firstName} ${user.lastName}`.trim();
 }
 
 export class PrismaCalendarWriteAccessRepo extends TenantRepository implements CalendarWriteAccessRepo {
@@ -99,13 +104,55 @@ export class PrismaCalendarWriteAccessRepo extends TenantRepository implements C
       if (first.has(userId)) continue;
       first.set(userId, {
         userId,
-        name: `${user.firstName} ${user.lastName}`.trim(),
+        name: memberName(user),
         calendarId: row.id,
         calendarName: row.name,
       });
     }
 
     return [...first.values()].sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
+  }
+
+  async listHostCalendars(userIds: string[]): Promise<HostCalendar[]> {
+    const ids = [...new Set(userIds)];
+    if (!ids.length) return [];
+    const rows = await this.prisma.calendar.findMany({
+      where: {
+        companyId: this.companyId,
+        connectedAccount: {
+          is: {
+            companyId: this.companyId,
+            userId: { in: ids },
+            hasCalendar: true,
+            provider: { in: CALENDAR_PROVIDERS },
+            user: { is: { companyId: this.companyId, status: Status.active } },
+          },
+        },
+      },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
+      take: 500,
+      select: {
+        id: true,
+        name: true,
+        connectedAccount: {
+          select: {
+            userId: true,
+            emailAddress: true,
+            displayName: true,
+            user: { select: { firstName: true, lastName: true } },
+          },
+        },
+      },
+    });
+
+    return rows
+      .map(({ connectedAccount: account, ...calendar }) => ({
+        ...calendar,
+        accountLabel: account.emailAddress ?? account.displayName,
+        userId: account.userId,
+        hostName: memberName(account.user),
+      }))
+      .sort((left, right) => ids.indexOf(left.userId) - ids.indexOf(right.userId));
   }
 
   async findOwnCalendar(calendarId: string): Promise<WritableCalendarRow | null> {

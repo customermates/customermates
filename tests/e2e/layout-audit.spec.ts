@@ -1,0 +1,200 @@
+import { randomUUID } from "node:crypto";
+
+import type { Page, TestInfo } from "@playwright/test";
+import type { Client } from "pg";
+
+import { signedIdToken } from "../../core/utils/signed-id";
+import { appPath, publicPath } from "./app-paths";
+import { addBooking, addBookingPage, connectCalendarAccount } from "./booking-pages";
+import { expectNotFoundDocuments } from "./browser-diagnostics";
+import { expect, test } from "./fixtures";
+import { LAYOUT_VIEWPORTS as VIEWPORTS, sidewaysOverflow } from "./layout-checks";
+import { anonymous } from "./view-sharing-helpers";
+import { e2eAppMode } from "./workspace-switching";
+
+const SCHEMES = ["light", "dark"] as const;
+
+async function capture(page: Page, testInfo: TestInfo, name: string, path: string, problems: string[]) {
+  for (const viewport of VIEWPORTS) {
+    await page.setViewportSize(viewport);
+    for (const colorScheme of SCHEMES) {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const overflow = await sidewaysOverflow(page);
+      if (overflow.scroll > 0 || overflow.wide.length)
+        problems.push(`${name} ${viewport.width}x${viewport.height} ${colorScheme}: ${JSON.stringify(overflow)}`);
+      const file = `${name}-${viewport.width}x${viewport.height}-${colorScheme}.png`;
+      const output = testInfo.outputPath(file);
+      await page.screenshot({ path: output });
+      await testInfo.attach(file, { path: output, contentType: "image/png" });
+    }
+  }
+}
+
+async function publicFormToken(database: Client, owner: { companyId: string; userId: string }) {
+  const type = await database.query<{ id: string; fieldId: string }>(
+    'SELECT id, definition->>\'primaryFieldId\' AS "fieldId" FROM "RecordTypeDefinition" WHERE "companyId"=$1 AND NOT archived AND NOT embedded AND definition->>\'primaryFieldId\' IS NOT NULL ORDER BY position LIMIT 1',
+    [owner.companyId],
+  );
+  const list = type.rows[0];
+  if (!list) return null;
+  const id = randomUUID();
+  await database.query(
+    'INSERT INTO "PublicForm"(id,"companyId","typeId",name,"createdById",enabled,config,"updatedAt") VALUES($1,$2,$3,\'Contact form\',$4,true,$5,now()) ON CONFLICT DO NOTHING',
+    [
+      id,
+      owner.companyId,
+      list.id,
+      owner.userId,
+      JSON.stringify({
+        title: "Get in touch",
+        description: "Tell us what you need and we answer within a working day.",
+        submitLabel: "Send",
+        fields: [{ fieldId: list.fieldId, label: "Your name", helpText: null, required: true }],
+        person: null,
+        consent: null,
+        success: { message: "Thank you.", redirectUrl: null },
+        locale: null,
+      }),
+    ],
+  );
+  return signedIdToken("public-form-link", id, process.env.BETTER_AUTH_SECRET);
+}
+
+async function publicLinkToken(database: Client, owner: { companyId: string; userId: string }) {
+  const view = await database.query<{ id: string }>('SELECT id FROM "DataView" WHERE "companyId"=$1 LIMIT 1', [
+    owner.companyId,
+  ]);
+  if (!view.rows[0]) return null;
+  const id = randomUUID();
+  await database.query('INSERT INTO "PublicViewLink"(id,"companyId","viewId","createdById") VALUES($1,$2,$3,$4)', [
+    id,
+    owner.companyId,
+    view.rows[0].id,
+    owner.userId,
+  ]);
+  return signedIdToken("public-view-link", id, process.env.BETTER_AUTH_SECRET);
+}
+
+async function bookingManageToken(database: Client, owner: { companyId: string; userId: string }) {
+  const { calendarId } = await connectCalendarAccount(database, owner);
+  const link = await addBookingPage(database, owner, calendarId);
+  return addBooking(database, owner, link.id, {
+    startsAt: new Date(Date.now() + 3 * 86_400_000),
+    inviteeName: "Vera Visitor",
+    inviteeEmail: "vera@synthetic.test",
+  });
+}
+
+test.describe("layout audit", () => {
+  test.skip(
+    ({ browserName, isMobile }) => browserName !== "chromium" || isMobile,
+    "One desktop engine is enough for the screenshot audit; every viewport is set explicitly",
+  );
+
+  test("public and centred-card pages fit every width without sideways scrolling", async ({
+    browser,
+    database,
+    workspace,
+  }, testInfo) => {
+    test.setTimeout(900_000);
+    const problems: string[] = [];
+    const visitor = await anonymous(browser, testInfo);
+    expectNotFoundDocuments(visitor.page);
+    const form = await publicFormToken(database, workspace);
+    const link = await publicLinkToken(database, workspace);
+    const manage = e2eAppMode() === "cloud" ? await bookingManageToken(database, workspace) : null;
+    const pages: Array<[string, string]> = [
+      ["sign-in", publicPath("/auth/signin")],
+      ["sign-up", publicPath("/auth/signup")],
+      ["forgot-password", publicPath("/auth/forgot-password")],
+      ["verify-email", publicPath("/auth/verify-email")],
+      ["pending", publicPath("/auth/pending")],
+      ["auth-error", publicPath("/auth/error")],
+      ["invitation", publicPath(`/invitation/${randomUUID().replace(/-/gu, "")}`)],
+      ...(form ? ([["public-form", publicPath(`/f/${form}`)]] as Array<[string, string]>) : []),
+      ...(link ? ([["public-link", publicPath(`/p/${link}`)]] as Array<[string, string]>) : []),
+      ...(manage ? ([["booking-manage", publicPath(`/book/manage/${manage}`)]] as Array<[string, string]>) : []),
+    ];
+    for (const [name, path] of pages) await capture(visitor.page, testInfo, name, path, problems);
+    await visitor.close();
+
+    expect(problems).toEqual([]);
+  });
+
+  test("the app shell, the calendar's booking panel and the booking editor fit every width", async ({
+    page,
+    database,
+    workspace,
+  }, testInfo) => {
+    test.setTimeout(900_000);
+    const problems: string[] = [];
+    if (e2eAppMode() === "cloud") await bookingManageToken(database, workspace);
+    for (const [name, path] of [
+      ["app-shell", appPath(workspace.slug, "/dashboard")],
+      ["onboarding", publicPath("/onboarding")],
+      ["legal-update", publicPath("/legal-update")],
+      ["booking-panel", appPath(workspace.slug, "/calendar?panel=booking")],
+    ] as const)
+      await capture(page, testInfo, name, path, problems);
+
+    if (e2eAppMode() === "cloud") {
+      const before = await database.query<{ status: string }>(
+        'SELECT status FROM "Subscription" WHERE "companyId"=$1',
+        [workspace.companyId],
+      );
+      await database.query('UPDATE "Subscription" SET status=\'unPaid\' WHERE "companyId"=$1', [workspace.companyId]);
+      await capture(page, testInfo, "subscription-expired", appPath(workspace.slug, "/subscription-expired"), problems);
+      await database.query('UPDATE "Subscription" SET status=$2::"SubscriptionStatus" WHERE "companyId"=$1', [
+        workspace.companyId,
+        before.rows[0]?.status ?? "active",
+      ]);
+    }
+
+    for (const viewport of e2eAppMode() === "cloud" ? VIEWPORTS : []) {
+      await page.setViewportSize(viewport);
+      for (const colorScheme of SCHEMES) {
+        await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+        await page.goto(appPath(workspace.slug, "/calendar?panel=booking"));
+        const create = page.locator("#booking-new");
+        await expect(create).toBeEnabled();
+        await create.click();
+        const dialog = page.getByRole("dialog").filter({ hasNot: page.locator("[data-booking-panel]") });
+        await expect(dialog.locator("#title")).toBeVisible();
+        await dialog.evaluate((element) =>
+          Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+        );
+        await expect
+          .poll(() =>
+            dialog.evaluate((element) => {
+              let opacity = 1;
+              for (let node: Element | null = element; node; node = node.parentElement)
+                opacity *= Number(getComputedStyle(node).opacity);
+              const transform = getComputedStyle(element).transform;
+              return opacity === 1 && (transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)");
+            }),
+          )
+          .toBe(true);
+        const overflow = await sidewaysOverflow(page);
+        if (overflow.scroll > 0 || overflow.wide.length)
+          problems.push(
+            `booking-editor ${viewport.width}x${viewport.height} ${colorScheme}: ${JSON.stringify(overflow)}`,
+          );
+        const file = `booking-editor-${viewport.width}x${viewport.height}-${colorScheme}.png`;
+        const output = testInfo.outputPath(file);
+        await page.screenshot({ path: output });
+        await testInfo.attach(file, { path: output, contentType: "image/png" });
+
+        await dialog.locator("#booking-bookable-from").scrollIntoViewIfNeeded();
+        await expect(dialog.locator("#booking-blocked-date")).toBeVisible();
+        const availability = `booking-editor-availability-${viewport.width}x${viewport.height}-${colorScheme}.png`;
+        const availabilityOutput = testInfo.outputPath(availability);
+        await page.screenshot({ path: availabilityOutput });
+        await testInfo.attach(availability, { path: availabilityOutput, contentType: "image/png" });
+      }
+    }
+
+    expect(problems).toEqual([]);
+  });
+});

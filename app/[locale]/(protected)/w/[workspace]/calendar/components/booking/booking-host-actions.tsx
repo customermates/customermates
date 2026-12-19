@@ -18,6 +18,7 @@ import { BOOKING_SLOT_DAYS } from "@/app/[locale]/(public)/book/[token]/booking-
 import {
   type BookingSlotReader,
   BookingSlotPicker,
+  BookingSlotsSkeleton,
   useBookingSlots,
 } from "@/app/[locale]/(public)/book/[token]/booking-slot-picker";
 import { AppCard } from "@/components/card/app-card";
@@ -30,7 +31,6 @@ import { Alert } from "@/components/shared/alert";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ItemActionsTrigger } from "@/components/ui/item-actions";
 import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
@@ -38,13 +38,13 @@ import { BOOKING_CANCEL_REASON_MAX_CHARS } from "@/ee/calendar/booking.schema";
 
 type Props = {
   booking: UpcomingBookingDto;
-  horizonDays: number;
+  horizonEndsAt: string;
   onChanged: () => void;
 };
 
-function BookingRescheduleDialog({ booking, horizonDays, onChanged, onClose }: Props & { onClose: () => void }) {
+function BookingRescheduleDialog({ booking, horizonEndsAt, onChanged, onClose }: Props & { onClose: () => void }) {
   const t = useTranslations();
-  const [timeZone] = useState(browserTimeZone);
+  const [timeZone, setTimeZone] = useState(browserTimeZone);
   const [slot, setSlot] = useState<BookingSlot | null>(null);
   const [busy, setBusy] = useState(false);
   const read = useCallback<BookingSlotReader>(
@@ -58,7 +58,7 @@ function BookingRescheduleDialog({ booking, horizonDays, onChanged, onClose }: P
     },
     [booking.id],
   );
-  const { slots, loadFailed, loadingMore, reload, showMonth } = useBookingSlots(read);
+  const { slots, loadFailed, loadingMore, complete, reload, showMonth } = useBookingSlots(read);
   const title = t("Booking.hostActions.rescheduleTitle", { name: booking.inviteeName });
 
   async function move() {
@@ -87,30 +87,28 @@ function BookingRescheduleDialog({ booking, horizonDays, onChanged, onClose }: P
           <AppModalTitle className="min-w-0 break-words text-base font-semibold">{title}</AppModalTitle>
         </AppCardHeader>
 
-        <AppCardBody>
+        <AppCardBody className="@container/booking">
           {loadFailed ? (
             <Alert description={t("Booking.hostActions.loadFailed")} role="alert" variant="destructive" />
           ) : null}
 
-          {slots === null && !loadFailed ? (
-            <div className="flex justify-center py-8">
-              <Spinner aria-label={t("Loading.text")} className="size-5" />
-            </div>
-          ) : null}
+          {slots === null && !loadFailed ? <BookingSlotsSkeleton /> : null}
 
-          {slots && !slots.length && !loadFailed ? (
+          {slots && !slots.length && !loadFailed && !loadingMore ? (
             <p className="text-sm text-muted-foreground">{t("Booking.hostActions.noSlots")}</p>
           ) : null}
 
           {slots?.length ? (
             <BookingSlotPicker
-              horizonDays={horizonDays}
+              complete={complete}
+              horizonEndsAt={horizonEndsAt}
               loadingMore={loadingMore}
               selected={slot}
               slots={slots}
               timeZone={timeZone}
               onMonth={showMonth}
               onSelect={setSlot}
+              onTimeZone={setTimeZone}
             />
           ) : null}
         </AppCardBody>
@@ -131,7 +129,7 @@ function BookingRescheduleDialog({ booking, horizonDays, onChanged, onClose }: P
 
 export function BookingHostActions({
   booking,
-  horizonDays,
+  horizonEndsAt,
   onChanged,
   disabled = false,
 }: Props & { disabled?: boolean }) {
@@ -202,7 +200,7 @@ export function BookingHostActions({
       {mode === "reschedule" ? (
         <BookingRescheduleDialog
           booking={booking}
-          horizonDays={horizonDays}
+          horizonEndsAt={horizonEndsAt}
           onChanged={onChanged}
           onClose={() => setMode(null)}
         />

@@ -24,7 +24,10 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useIsWiderThan } from "@/hooks/use-media-query";
+import { timeZoneLabel } from "@/app/[locale]/(public)/book/[token]/booking-time-zones";
 import { BookingPreview } from "../../../calendar/components/booking/booking-preview";
+import { BookingAppearanceFields } from "./booking-appearance-fields";
+import { BookingAvailabilityFields } from "./booking-availability-fields";
 import { MEETING_DURATION_MINUTES } from "@/ee/calendar/meeting-durations";
 import { WORKING_WEEKDAYS } from "@/ee/calendar/working-hours";
 
@@ -39,7 +42,7 @@ export const BookingLinkModal = observer(() => {
   const wide = useIsWiderThan("lg");
   const { form, setup } = store;
   const timeZones = useMemo(
-    () => ["UTC", ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: value.replace(/_/gu, " ") })),
+    () => ["UTC", ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: timeZoneLabel(value) })),
     [],
   );
   const recordList = store.selectedRecordList;
@@ -84,6 +87,12 @@ export const BookingLinkModal = observer(() => {
                 <FormInput required id="title" label={t("Booking.fields.title")} />
 
                 <FormTextarea id="description" label={t("Booking.fields.description")} rows={2} />
+
+                <BookingAppearanceFields />
+
+                <h3 className="pt-2 text-sm font-semibold" id="booking-availability-title">
+                  {t("Booking.availability.title")}
+                </h3>
 
                 {setup.calendars.length > 1 || store.calendarMissing ? (
                   <FormSelect
@@ -182,6 +191,8 @@ export const BookingLinkModal = observer(() => {
                     onValueChange={(value) => store.onChange("horizonDays", Number(value))}
                   />
                 </div>
+
+                <BookingAvailabilityFields />
 
                 <FormAutocomplete
                   id="timeZone"

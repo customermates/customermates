@@ -5,6 +5,12 @@ description: "Elenco datato delle novità di Customermates: condivisione delle v
 
 Questa pagina elenca le modifiche rilasciate, con data e link alla fonte, dalla più recente alla meno recente; la cronologia completa è nel [repository GitHub](https://github.com/customermates/customermates).
 
+## 20 dicembre 2026: pagine di prenotazione con aspetto e disponibilità proprie [#2026-12-20-booking-pages]
+
+Ogni pagina di prenotazione può scegliere il nome e l’immagine che mostra (l’organizzatore, lo spazio di lavoro, entrambi, un tuo testo o niente; il logo dello spazio di lavoro, la foto dell’organizzatore, un’immagine caricata, le iniziali o niente), un proprio colore di accento e se mostrare la durata della riunione e il fornitore video. Lo stesso nome e la stessa immagine compaiono sulla conferma, sulla pagina in cui i visitatori annullano o spostano l’appuntamento e in ogni e-mail sulla prenotazione. Una pagina si può limitare con **Prenotabile dal**, **Prenotabile fino al** e date bloccate, e ogni calendario dei suoi organizzatori può essere escluso dal controllo dei conflitti, per esempio un calendario in abbonamento con i numeri delle settimane. Subito prima di salvare una prenotazione o uno spostamento, il calendario Google o Microsoft dell’organizzatore viene interrogato direttamente per sapere se l’orario è ancora libero. I visitatori possono scegliere il proprio fuso orario, e la pagina è centrata come la pagina di accesso, scorre invece di tagliare orari sul telefono e ha un layout proprio per telefono, tablet e computer. Lo strumento MCP `manage_booking_links` ora elenca, sposta e annulla anche le prenotazioni in arrivo, e `manage_forms` legge e modifica il logo e il colore di accento dello spazio di lavoro. Vedi [come appare una pagina di prenotazione](/docs/app-calendar#booking-page-appearance) e [quando si può prenotare](/docs/app-calendar#booking-page-availability).
+
+Rilasciato nella [pull request 425](https://github.com/customermates/customermates/pull/425).
+
 ## 19 dicembre 2026: proprietari dei webhook [#2026-12-19-webhook-owner]
 
 Ogni webhook ha un proprietario, il membro che lo ha creato, e ogni consegna segue il suo accesso attuale. Quando il proprietario lascia lo spazio di lavoro o perde l’accesso a uno dei suoi eventi, il webhook va in pausa e ne mostra il motivo; riattivandolo ne diventi il proprietario. I webhook esistenti appartengono al primo amministratore dello spazio di lavoro. Vedi [a chi appartiene un webhook](/docs/webhooks#webhook-owner).

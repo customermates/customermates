@@ -102,6 +102,16 @@ function linkData(calendarId: string) {
     enabled: true,
     assignment: "single" as const,
     inviteeChanges: true,
+    nameShown: "hostAndWorkspace" as const,
+    customName: null,
+    imageShown: "workspaceLogo" as const,
+    showDuration: true,
+    showVideo: true,
+    accentColor: null,
+    bookableFrom: null,
+    bookableUntil: null,
+    blockedDates: [] as string[],
+    excludedCalendarIds: [] as string[],
   };
 }
 
@@ -122,6 +132,124 @@ function reservation(bookingLinkId: string, startsAt = START, email = "ada@examp
 const open = () => Promise.resolve(true);
 
 describeDatabase("booking links and reservations", { timeout: 60_000 }, () => {
+  it("stores a page's appearance and availability, serves its uploaded image and keeps the defaults of older pages", async () => {
+    const w = await workspace();
+    const { calendar } = await connectCalendar(w);
+    const repo = new PrismaBookingRepo();
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
+
+    const plain = await w.as(w.admin, () => repo.create("token-plain-0123456789ab", linkData(calendar.id), []));
+    const styled = await w.as(w.admin, () =>
+      repo.create(
+        "token-styled-0123456789a",
+        {
+          ...linkData(calendar.id),
+          nameShown: "custom",
+          customName: "Acme Studio",
+          imageShown: "uploaded",
+          showDuration: false,
+          accentColor: "#1d4ed8",
+          bookableFrom: "2030-01-13",
+          bookableUntil: "2030-03-31",
+          blockedDates: ["2030-01-20", "2030-01-21"],
+          excludedCalendarIds: [calendar.id],
+          image: { bytes: png, type: "image/png", key: "key_styled_abcdefghijklmn" },
+        },
+        [],
+      ),
+    );
+    const lookup = await runWithoutTenant(() => repo.findByTokenUnscoped("token-styled-0123456789a"));
+    const served = await runWithoutTenant(() => repo.findImageByKeyUnscoped("key_styled_abcdefghijklmn"));
+    const removed = await w.as(w.admin, () => repo.update(styled.id, { image: null, imageShown: "workspaceLogo" }));
+
+    expect(plain).toMatchObject({
+      nameShown: "hostAndWorkspace",
+      customName: null,
+      imageShown: "workspaceLogo",
+      imageKey: null,
+      showDuration: true,
+      showVideo: true,
+      accentColor: null,
+      bookableFrom: null,
+      bookableUntil: null,
+      blockedDates: [],
+      excludedCalendarIds: [],
+    });
+    expect(lookup).toMatchObject({
+      nameShown: "custom",
+      customName: "Acme Studio",
+      imageKey: "key_styled_abcdefghijklmn",
+      showDuration: false,
+      accentColor: "#1d4ed8",
+      bookableFrom: "2030-01-13",
+      bookableUntil: "2030-03-31",
+      blockedDates: ["2030-01-20", "2030-01-21"],
+      excludedCalendarIds: [calendar.id],
+      hostAvatarUrl: null,
+    });
+    expect(served).toEqual({ bytes: expect.any(Uint8Array), type: "image/png" });
+    expect([...(served?.bytes ?? [])]).toEqual([...png]);
+    expect(removed).toMatchObject({ imageKey: null, imageShown: "workspaceLogo" });
+    expect(await runWithoutTenant(() => repo.findImageByKeyUnscoped("key_styled_abcdefghijklmn"))).toBeNull();
+  });
+
+  it("lists the synced calendars of the given hosts only, within the workspace", async () => {
+    const w = await workspace();
+    const { calendar: own } = await connectCalendar(w);
+    const { calendar: colleague } = await connectCalendar(w, "ok", w.member);
+    const access = new PrismaCalendarWriteAccessRepo();
+
+    const ownOnly = await w.as(w.admin, () => access.listHostCalendars([w.admin.id]));
+    const both = await w.as(w.admin, () => access.listHostCalendars([w.member.id, w.admin.id]));
+    const none = await w.as(w.admin, () => access.listHostCalendars([]));
+
+    expect(ownOnly.map((row) => row.id)).toEqual([own.id]);
+    expect(both.map((row) => [row.id, row.userId])).toEqual([
+      [colleague.id, w.member.id],
+      [own.id, w.admin.id],
+    ]);
+    expect(both[0]).toMatchObject({ name: "Work", accountLabel: "owner@example.test" });
+    expect(none).toEqual([]);
+  });
+
+  it("carries the page's appearance and the host's photo on a booking for its emails", async () => {
+    const w = await workspace();
+    const { calendar } = await connectCalendar(w);
+    const repo = new PrismaBookingRepo();
+    await runWithoutTenant(() =>
+      prisma.user.update({ where: { id: w.admin.id }, data: { avatarUrl: "https://images.example.test/a.png" } }),
+    );
+    const link = await w.as(w.admin, () =>
+      repo.create(
+        "token-mail-0123456789abc",
+        { ...linkData(calendar.id), nameShown: "host", imageShown: "hostPhoto", accentColor: "#0f62fe" },
+        [],
+      ),
+    );
+    const reserved = await w.as(w.admin, () => repo.reserve(reservation(link.id), open));
+    if (!reserved) throw new Error("The booking was not reserved");
+    const confirmed = await w.as(w.admin, () =>
+      repo.confirm(reserved.id, {
+        calendarEventId: randomUUID(),
+        personTypeId: null,
+        personRecordId: null,
+        recordTypeId: null,
+        recordId: null,
+      }),
+    );
+
+    expect(confirmed).toMatchObject({
+      hostAvatarUrl: "https://images.example.test/a.png",
+      appearance: {
+        nameShown: "host",
+        customName: null,
+        imageShown: "hostPhoto",
+        imageKey: null,
+        accentColor: "#0f62fe",
+      },
+    });
+  });
+
   it("creates, lists, updates and deletes a link of the caller only", async () => {
     const w = await workspace();
     const { calendar } = await connectCalendar(w);

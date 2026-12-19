@@ -1,5 +1,11 @@
-import type { UpcomingBookingDto, WorkspaceBookingLinkDto } from "@/ee/calendar/booking.schema";
+import type {
+  UpcomingBookingDto,
+  WorkspaceBookingLinkDto,
+  WorkspaceBookingLinkList,
+} from "@/ee/calendar/booking.schema";
 import type { BookingSetup } from "@/ee/calendar/booking-setup";
+
+import { DAY_MS } from "@/core/utils/date";
 
 export const BOOKING_PANEL_PARAM = "panel";
 export const BOOKING_PANEL_VALUE = "booking";
@@ -15,6 +21,7 @@ export type BookingPanelState =
       setup: BookingSetup;
       busyTimeIncomplete?: boolean;
       hostCandidates?: BookingHostCandidate[];
+      calendarChoices?: WorkspaceBookingLinkList["calendarChoices"];
       upcoming?: UpcomingBookingDto[];
       readOnly?: boolean;
     }
@@ -24,6 +31,12 @@ export type BookingPanelGroups = {
   own: WorkspaceBookingLinkDto[];
   others: Array<{ ownerName: string; links: WorkspaceBookingLinkDto[] }>;
 };
+
+const DEFAULT_HORIZON_DAYS = 30;
+
+export function bookingLinkHorizonEnd(link: WorkspaceBookingLinkDto | undefined, now: Date): string {
+  return link?.horizonEndsAt ?? new Date(now.getTime() + DEFAULT_HORIZON_DAYS * DAY_MS).toISOString();
+}
 
 export function wantsBookingPanel(value: string | string[] | undefined): boolean {
   return value === BOOKING_PANEL_VALUE;

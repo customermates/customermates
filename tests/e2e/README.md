@@ -19,6 +19,8 @@ Specs are the `*.spec.ts` files. The other files are shared helpers:
 | [record-rows.ts](record-rows.ts), [item-actions.ts](item-actions.ts), [add-palette.ts](add-palette.ts), [filter-palette.ts](filter-palette.ts), [keyboard-drag.ts](keyboard-drag.ts) | Record lists: rows, row and item menus, the add and filter palettes, keyboard drag |
 | [views-menu.ts](views-menu.ts), [view-changes.ts](view-changes.ts), [view-sharing-helpers.ts](view-sharing-helpers.ts) | Saved views and sharing |
 | [configure.ts](configure.ts), [calculation-flow.ts](calculation-flow.ts) | Configure and the calculation editor |
+| [booking-pages.ts](booking-pages.ts) | Connected calendars, booking pages and bookings seeded straight into the database |
+| [layout-checks.ts](layout-checks.ts) | The audited viewport sizes and the check that nothing pokes out sideways |
 | [sidebar.ts](sidebar.ts), [trash.ts](trash.ts), [agents-page.ts](agents-page.ts) | Sidebar, Trash and the agents page |
 | [browser-diagnostics.ts](browser-diagnostics.ts), [browser-noise.ts](browser-noise.ts) | The diagnostics every test fails on, and the browser noise they ignore |
 | [transactional-mail.ts](transactional-mail.ts), [social-sign-in.ts](social-sign-in.ts), [lemonsqueezy.ts](lemonsqueezy.ts), [provider-accounts.ts](provider-accounts.ts) | Sent email, social sign-in, Lemon Squeezy and provider accounts |

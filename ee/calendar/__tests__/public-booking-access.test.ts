@@ -108,7 +108,7 @@ describe("PublicBookingAccess.open", () => {
         hostCandidates: [
           candidate(OWNER),
           candidate(STRANGER),
-          { userId: "host-gone", name: "Gone", calendarId: calendarId("host-gone") },
+          { userId: "host-gone", name: "Gone", calendarId: calendarId("host-gone"), avatarUrl: null },
         ],
       }),
     });

@@ -189,6 +189,7 @@ export const domTestFiles = [
   "app/**/dashboard/components/__tests__/calendar-map-widget-cards.dom.test.tsx",
   "app/**/calendar/components/__tests__/booking-panel.dom.test.tsx",
   "app/**/calendar/components/__tests__/booking-preview.dom.test.tsx",
+  "app/**/book/manage/**/__tests__/public-booking-manage-view.dom.test.tsx",
   "components/public-form/__tests__/public-form-tab.dom.test.tsx",
   "components/public-form/__tests__/public-form-view.dom.test.tsx",
   "components/public-form/__tests__/public-form-dialog.dom.test.tsx",

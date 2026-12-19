@@ -34,10 +34,12 @@ function toIntervals(pairs: Busy) {
 
 const runAs = <T>(userId: string, work: () => Promise<T>) => runWithTenant(createMockUser({ id: userId }), work);
 
+const NO_LIVE = { read: vi.fn() };
+
 function availability(calendarBusy: Busy = [], reservedBusy: Busy = []) {
   const busy = { read: vi.fn().mockResolvedValue(toIntervals(calendarBusy)) };
   const reservations = { busyForOwner: vi.fn().mockResolvedValue(toIntervals(reservedBusy)) };
-  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs) };
+  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs, NO_LIVE) };
 }
 
 function perHost(calendarBusy: Record<string, Busy>, reservedBusy: Record<string, Busy> = {}) {
@@ -47,7 +49,7 @@ function perHost(calendarBusy: Record<string, Busy>, reservedBusy: Record<string
   const reservations = {
     busyForOwner: vi.fn(() => Promise.resolve(toIntervals(reservedBusy[getTenantUser().id] ?? []))),
   };
-  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs) };
+  return { busy, reservations, subject: new BookingAvailability(busy as never, reservations as never, runAs, NO_LIVE) };
 }
 
 describe("BookingAvailability", () => {
@@ -135,17 +137,18 @@ describe("BookingAvailability", () => {
     };
     const links = [LINK, { ...LINK, horizonDays: 90 }] as BookingLinkRow[];
 
-    expect(await new BookingAvailability(complete as never, {} as never, runAs).busyTimeIncomplete(links, NOW)).toBe(
-      false,
-    );
+    expect(
+      await new BookingAvailability(complete as never, {} as never, runAs, NO_LIVE).busyTimeIncomplete(links, NOW),
+    ).toBe(false);
     expect(complete.window.mock.calls.map(([from, to]) => [from.toISOString(), to.toISOString()])).toEqual([
       ["2026-11-16T05:00:00.000Z", "2026-12-17T05:00:00.000Z"],
       ["2026-12-17T05:00:00.000Z", "2027-01-17T05:00:00.000Z"],
       ["2027-01-17T05:00:00.000Z", "2027-02-14T05:00:00.000Z"],
     ]);
-    expect(await new BookingAvailability(cut as never, {} as never, runAs).busyTimeIncomplete(links, NOW)).toBe(true);
+    const truncated = new BookingAvailability(cut as never, {} as never, runAs, NO_LIVE);
+    expect(await truncated.busyTimeIncomplete(links, NOW)).toBe(true);
     expect(cut.window).toHaveBeenCalledTimes(2);
-    expect(await new BookingAvailability(cut as never, {} as never, runAs).busyTimeIncomplete([], NOW)).toBe(false);
+    expect(await truncated.busyTimeIncomplete([], NOW)).toBe(false);
   });
 
   it("knows whether a start is still open, including one a reservation just took", async () => {
@@ -179,8 +182,11 @@ describe("BookingAvailability", () => {
     it("leaves out a host who cannot be run as, without failing the page", async () => {
       const busy = { read: vi.fn().mockResolvedValue([]) };
       const reservations = { busyForOwner: vi.fn().mockResolvedValue([]) };
-      const subject = new BookingAvailability(busy as never, reservations as never, (userId, work) =>
-        userId === "gone" ? Promise.resolve(null) : runAs(userId, work),
+      const subject = new BookingAvailability(
+        busy as never,
+        reservations as never,
+        (userId, work) => (userId === "gone" ? Promise.resolve(null) : runAs(userId, work)),
+        NO_LIVE,
       );
 
       expect((await subject.slots(LINK, ["gone"], NOW, DAY_START, 1)).slots).toEqual([]);
@@ -224,6 +230,94 @@ describe("BookingAvailability", () => {
       const { subject } = availability([["2026-11-17T09:00:00.000Z", "2026-11-17T09:30:00.000Z", "event-2"]]);
 
       expect(await subject.isOpen(LINK, NOW, AT, OWN)).toBe(false);
+    });
+  });
+
+  describe("bookable from and until, blocked dates and calendars", () => {
+    const days = (slots: Array<{ startsAt: string }>) => [...new Set(slots.map((slot) => slot.startsAt.slice(0, 10)))];
+
+    it("offers no time before Bookable from or after Bookable until, in the page's time zone", async () => {
+      const { subject } = availability();
+      const link = { ...LINK, bookableFrom: "2026-11-18", bookableUntil: "2026-11-19" } as BookingLinkRow;
+
+      const { slots, nextFrom } = await subject.slots(link, [HOST], NOW, undefined, 14);
+
+      expect(days(slots)).toEqual(["2026-11-18", "2026-11-19"]);
+      expect(nextFrom).toBeNull();
+      expect(await subject.isOpen(link, NOW, new Date("2026-11-17T09:00:00.000Z"))).toBe(false);
+      expect(await subject.isOpen(link, NOW, new Date("2026-11-18T09:00:00.000Z"))).toBe(true);
+      expect(await subject.isOpen(link, NOW, new Date("2026-11-20T09:00:00.000Z"))).toBe(false);
+    });
+
+    it("counts the horizon from Bookable from when it lies ahead", async () => {
+      const { subject } = availability();
+      const link = { ...LINK, horizonDays: 3, bookableFrom: "2026-12-01" } as BookingLinkRow;
+
+      const { slots } = await subject.slots(link, [HOST], NOW, undefined, 31);
+
+      expect(days(slots)).toEqual(["2026-12-01", "2026-12-02", "2026-12-03"]);
+    });
+
+    it("skips blocked dates and refuses a booking on one", async () => {
+      const { subject } = availability();
+      const link = { ...LINK, blockedDates: ["2026-11-17", "2026-11-19"] } as BookingLinkRow;
+
+      const { slots } = await subject.slots(link, [HOST], NOW, new Date("2026-11-17T00:00:00.000Z"), 3);
+
+      expect(days(slots)).toEqual(["2026-11-18"]);
+      expect(await subject.isOpen(link, NOW, new Date("2026-11-17T09:00:00.000Z"))).toBe(false);
+    });
+
+    it("reads busy time without the calendars the page leaves unchecked", async () => {
+      const { subject, busy } = availability();
+      const link = { ...LINK, excludedCalendarIds: ["week-numbers"] } as BookingLinkRow;
+
+      await subject.isOpen(link, NOW, new Date("2026-11-17T09:00:00.000Z"));
+      await subject.slots(link, [HOST], NOW, undefined, 1);
+
+      for (const call of busy.read.mock.calls) expect(call[3]).toEqual(["week-numbers"]);
+    });
+  });
+
+  describe("live check with the provider", () => {
+    const AT = new Date("2026-11-17T09:00:00.000Z");
+    const link = { ...LINK, bufferMinutes: 15, excludedCalendarIds: ["week-numbers"] } as BookingLinkRow;
+
+    function withLive(result: unknown) {
+      const live = { read: vi.fn().mockResolvedValue(result) };
+      const subject = new BookingAvailability(
+        { read: vi.fn() } as never,
+        { busyForOwner: vi.fn() } as never,
+        runAs,
+        live,
+      );
+      return { live, subject };
+    }
+
+    it("answers busy when the provider has an event over the slot or its buffer, and free otherwise", async () => {
+      const overlapping = withLive({
+        status: "checked",
+        busy: toIntervals([["2026-11-17T09:35:00.000Z", "2026-11-17T10:00:00.000Z"]]),
+      });
+      const clear = withLive({
+        status: "checked",
+        busy: toIntervals([["2026-11-17T09:45:00.000Z", "2026-11-17T10:00:00.000Z"]]),
+      });
+
+      expect(await overlapping.subject.liveBusy(link, AT, ["evt_own"])).toBe(true);
+      expect(await clear.subject.liveBusy(link, AT)).toBe(false);
+      expect(overlapping.live.read).toHaveBeenCalledWith({
+        startsAt: AT,
+        endsAt: new Date("2026-11-17T09:30:00.000Z"),
+        timeZone: "Europe/Berlin",
+        excludedCalendarIds: ["week-numbers"],
+        exceptEventIds: ["evt_own"],
+      });
+    });
+
+    it("does not call the slot busy when the provider failed or was skipped, so the stored calendar decides", async () => {
+      expect(await withLive({ status: "failed", error: new Error("down") }).subject.liveBusy(link, AT)).toBe(false);
+      expect(await withLive({ status: "skipped" }).subject.liveBusy(link, AT)).toBe(false);
     });
   });
 });
