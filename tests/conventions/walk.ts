@@ -52,8 +52,15 @@ export function readSourceText(path: string): string {
   return text;
 }
 
+function scriptKindOf(fileName: string): ts.ScriptKind {
+  if (fileName.endsWith(".tsx")) return ts.ScriptKind.TSX;
+  if (fileName.endsWith(".jsx")) return ts.ScriptKind.JSX;
+  if (/\.[cm]?js$/.test(fileName)) return ts.ScriptKind.JS;
+  return ts.ScriptKind.TS;
+}
+
 export function parseSource(fileName: string, text: string, kind?: ts.ScriptKind): ts.SourceFile {
-  const scriptKind = kind ?? (fileName.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const scriptKind = kind ?? scriptKindOf(fileName);
   const key = `${scriptKind}:${fileName}`;
   const cached = parsedSources.get(key);
   if (cached?.text === text) return cached;

@@ -4,12 +4,20 @@ import { join, posix, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { type ModuleGraph, fixtureGraph, isModuleSource, moduleReferences, repositoryGraph } from "./module-graph";
+import {
+  type ModuleGraph,
+  fixtureGraph,
+  isModuleSource,
+  isTestFile,
+  moduleReferences,
+  repositoryGraph,
+} from "./module-graph";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RULE = "import/no-restricted-paths";
 const ESLINT_CONFIG = ".eslintrc.json";
-const TEST_FILE_GLOBS = ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"];
+const LINTED_EXTENSIONS = ["ts", "tsx"];
+const TEST_FILE_GLOBS = ["**/__tests__/**", ...LINTED_EXTENSIONS.map((extension) => `**/*.test.${extension}`)];
 
 const FORBIDDEN_SOURCES: Readonly<Record<string, readonly string[]>> = {
   components: ["app"],
@@ -34,19 +42,26 @@ const layerOf = (file: string) => file.split("/")[0];
 const edge = (file: string, source: string) => `${file} -> ${source}`;
 const zoneSource = (zone: Zone) => zone.from.replace(/^\.\//, "");
 
-function isTestFile(file: string) {
-  return file.split("/").includes("__tests__") || /\.test\.[cm]?[jt]sx?$/.test(file);
-}
+const layerGlobs = (layer: string) => LINTED_EXTENSIONS.map((extension) => `${layer}/**/*.${extension}`);
 
 function isLayerSource(file: string) {
-  return isModuleSource(file) && !isTestFile(file);
+  return (
+    isModuleSource(file) && LINTED_EXTENSIONS.some((extension) => file.endsWith(`.${extension}`)) && !isTestFile(file)
+  );
+}
+
+function isUnlintedSource(file: string) {
+  return isModuleSource(file) && !isTestFile(file) && !isLayerSource(file);
+}
+
+function layerModules(layer: string): string[] {
+  return walkFiles(join(REPO_ROOT, layer), isModuleSource)
+    .map((path) => relative(REPO_ROOT, path).split(sep).join("/"))
+    .sort();
 }
 
 function layerFiles(layer: string): string[] {
-  return walkFiles(join(REPO_ROOT, layer), isModuleSource)
-    .map((path) => relative(REPO_ROOT, path).split(sep).join("/"))
-    .filter(isLayerSource)
-    .sort();
+  return layerModules(layer).filter(isLayerSource);
 }
 
 function targetOf(graph: ModuleGraph, file: string, specifier: string): string | undefined {
@@ -127,23 +142,25 @@ describe("dependency direction resolves modules like TypeScript", () => {
       ),
     ].sort();
 
-  it("checks the layer's JavaScript files too, which TypeScript resolves and bundles with allowJs", () => {
-    expect(
-      edgesOf({
-        "features/records/engine.ts": "export const engine = 1;\n",
-        "app/page.tsx": "export const page = 1;\n",
-        "core/bridge.js": 'export { engine } from "../features/records/engine";\n',
-        "core/engine.ts": 'export { engine } from "./bridge";\n',
-        "components/ui/loader.mjs": 'export { page } from "@/app/page";\n',
-        "components/ui/required.cjs": 'module.exports = require("@/app/page");\n',
-        "components/ui/view.jsx": 'export { page } from "app/page";\nexport const View = () => <div />;\n',
-        "components/ui/view.test.jsx": 'export { page } from "app/page";\n',
-      }),
-    ).toEqual([
-      "components/ui/loader.mjs -> app",
-      "components/ui/required.cjs -> app",
-      "components/ui/view.jsx -> app",
-      "core/bridge.js -> features",
+  it("checks the files ESLint lints and flags the layer's JavaScript modules, which it does not lint", () => {
+    const files = {
+      "features/records/engine.ts": "export const engine = 1;\n",
+      "app/page.tsx": "export const page = 1;\n",
+      "core/bridge.js": 'export { engine } from "../features/records/engine";\n',
+      "core/engine.ts": 'export { engine } from "./bridge";\n',
+      "components/ui/loader.mjs": 'export { page } from "@/app/page";\n',
+      "components/ui/required.cjs": 'module.exports = require("@/app/page");\n',
+      "components/ui/view.jsx": 'export { page } from "app/page";\nexport const View = () => <div />;\n',
+      "components/ui/view.test.jsx": 'export { page } from "app/page";\n',
+      "components/ui/page-link.tsx": 'export { page } from "app/page";\n',
+      "components/ui/page-link.test.tsx": 'export { page } from "app/page";\n',
+    };
+    expect(edgesOf(files)).toEqual(["components/ui/page-link.tsx -> app"]);
+    expect(Object.keys(files).filter(isUnlintedSource)).toEqual([
+      "core/bridge.js",
+      "components/ui/loader.mjs",
+      "components/ui/required.cjs",
+      "components/ui/view.jsx",
     ]);
   });
 
@@ -189,16 +206,22 @@ describe("dependency direction resolves modules like TypeScript", () => {
 describe("dependency direction", () => {
   it("enforces every forbidden edge per layer in ESLint, outside tests", () => {
     for (const [layer, forbidden] of Object.entries(FORBIDDEN_SOURCES)) {
+      const [glob] = layerGlobs(layer);
       const override = (config.overrides ?? []).find(
-        (candidate) => ruleSetting(candidate) && candidate.files.includes(`${layer}/**/*.ts`),
+        (candidate) => ruleSetting(candidate) && candidate.files.includes(glob),
       );
       expect(override, `${ESLINT_CONFIG} has no ${RULE} override for ${layer}/`).toBeDefined();
-      expect(override!.files).toEqual([`${layer}/**/*.ts`, `${layer}/**/*.tsx`]);
+      expect(override!.files).toEqual(layerGlobs(layer));
       expect(override!.excludedFiles).toEqual(TEST_FILE_GLOBS);
       const zones = zonesOf(ruleSetting(override!)!);
       expect(zones.map(zoneSource)).toEqual([...forbidden]);
       expect(zones.every((zone) => zone.target === `./${layer}`)).toBe(true);
     }
+  });
+
+  it("keeps the layers free of JavaScript modules, which ESLint does not lint", () => {
+    const unlinted = Object.keys(FORBIDDEN_SOURCES).flatMap((layer) => layerModules(layer).filter(isUnlintedSource));
+    expect(unlinted, `write these modules in TypeScript (${LINTED_EXTENSIONS.join(", ")})`).toEqual([]);
   });
 
   it("names the composition root once and lets it reach only features and ee", () => {

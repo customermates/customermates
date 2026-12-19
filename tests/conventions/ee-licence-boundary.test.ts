@@ -3,7 +3,14 @@ import { basename, join, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { type ModuleGraph, fixtureGraph, isModuleSource, repositoryGraph, runtimeSpecifiers } from "./module-graph";
+import {
+  type ModuleGraph,
+  fixtureGraph,
+  isModuleSource,
+  isTestFile,
+  repositoryGraph,
+  runtimeSpecifiers,
+} from "./module-graph";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RECORD_ENGINE = "features/records";
@@ -32,7 +39,6 @@ const RESPONSE_SCHEMA_EDGES = new Set([
 ]);
 
 const toRepoPath = (path: string) => relative(REPO_ROOT, path).split(sep).join("/");
-const isTestFile = (file: string) => file.split("/").includes("__tests__") || /\.test\.[cm]?[jt]sx?$/.test(file);
 const isEnterprise = (file: string) => file.startsWith("ee/");
 
 function sourceFiles(root: string): string[] {
