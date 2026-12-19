@@ -2,6 +2,8 @@ import type { DataManagerUploadSettings } from "./data-manager-config";
 import type { ReportableAdConversion } from "../ad-conversion-reporting";
 import type { ConversionEventType } from "@/generated/prisma";
 
+import { AD_PROVIDERS } from "@/core/acquisition/ad-provider-registry";
+
 export const DATA_MANAGER_TOKEN_URL = "https://oauth2.googleapis.com/token";
 export const DATA_MANAGER_INGEST_URL = "https://datamanager.googleapis.com/v1/events:ingest";
 export const DATA_MANAGER_SCOPE = "https://www.googleapis.com/auth/datamanager";
@@ -19,7 +21,7 @@ export type DataManagerDestination = {
   productDestinationId: string;
 };
 
-export const DATA_MANAGER_IDENTIFIER_KINDS = ["gclid", "gbraid", "wbraid"] as const;
+const DATA_MANAGER_IDENTIFIER_KINDS = AD_PROVIDERS.google_ads.identifierKinds;
 type DataManagerIdentifierKind = (typeof DATA_MANAGER_IDENTIFIER_KINDS)[number];
 type DataManagerAdIdentifiers = {
   [Kind in DataManagerIdentifierKind]: { [Key in Kind]: string };

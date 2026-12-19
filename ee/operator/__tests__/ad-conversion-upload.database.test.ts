@@ -18,9 +18,9 @@ import { AD_ATTRIBUTION_NOTICE_VERSION } from "@/constants/legal-documents";
 import { runWithOperator } from "@/core/decorators/operator-context";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
 import { unwrapValidated } from "@/core/validation/validation.utils";
+import { createTestAdConversionCandidates } from "@/tests/helpers/ad-conversion-candidates";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { prisma } from "@/prisma/db";
-import { PrismaAdConversionExportRepo } from "../prisma-ad-conversion-export.repository";
 import { PrismaAdConversionUploadRepo } from "../prisma-ad-conversion-upload.repository";
 import { PrismaOperatorRepo } from "../prisma-operator.repository";
 import { OPERATOR_AUDIT_ACTION } from "../operator.schema";
@@ -67,15 +67,9 @@ const SUBMITTED: DataManagerIngestOutcome = { result: "submitted", httpStatus: 2
 
 async function upload(ingest: boolean, transport: ReturnType<typeof recordingTransport>) {
   testEnv.value = configured(ingest);
-  const exports = new PrismaAdConversionExportRepo();
   const interactor = new UploadAdConversionsInteractor(
     new AdConversionUploader(
-      {
-        listAdConversionCandidatesUnscoped: async (version: string) =>
-          (await exports.listAdConversionCandidatesUnscoped(version)).filter((row) =>
-            companyIds.includes(row.companyId),
-          ),
-      },
+      createTestAdConversionCandidates(companyIds),
       new PrismaAdConversionUploadRepo(),
       transport,
       new PrismaOperatorRepo({} as never, {} as never),

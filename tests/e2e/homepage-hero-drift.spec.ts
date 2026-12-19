@@ -2,21 +2,24 @@ import type { Page } from "@playwright/test";
 
 import { marketingLocalesForPath } from "../../i18n/locale-registry";
 
-import { expect, test } from "./fixtures";
-import { e2eAppMode, expectHydrated } from "./workspace-switching";
+import { publicPath } from "./app-paths";
+import { cloudOnly, desktopOnly, expect, test } from "./fixtures";
+import { anonymous } from "./view-sharing-helpers";
+import { expectHydrated } from "./workspace-switching";
 
-test.skip(e2eAppMode() !== "cloud", "The marketing homepage exists in the managed cloud only");
+cloudOnly("The marketing homepage exists in the managed cloud only");
 
 const LOCALES = marketingLocalesForPath("/");
 const VIEWPORTS = [
   { width: 1280, height: 800 },
   { width: 1440, height: 900 },
 ] as const;
+const TILES = ["chatgpt", "claude", "linkedin", "whatsapp"] as const;
 const COLUMN_CLEARANCE_PX = 24;
 const SAMPLES = 25;
 
 type Box = { left: number; top: number; right: number; bottom: number };
-type LabelAt = { name: string; fraction: number; tile: Box; label: Box; hero: Box; column: Box } | null;
+type LabelAt = { fraction: number; tile: Box; label: Box; hero: Box; column: Box };
 
 async function pauseDriftAt(page: Page, tile: string, fraction: number) {
   return page.evaluate(
@@ -24,8 +27,7 @@ async function pauseDriftAt(page: Page, tile: string, fraction: number) {
       const element = document.querySelector<HTMLElement>(`[data-drift="${tile}"]`);
       const animation = element?.getAnimations().find((entry) => entry instanceof CSSAnimation);
       if (!element || !animation) throw new Error(`no drift animation on ${tile}`);
-      const timing = animation.effect?.getComputedTiming();
-      const duration = Number(timing?.duration);
+      const duration = Number(animation.effect?.getComputedTiming().duration);
       const delay = Number(animation.effect?.getTiming().delay ?? 0);
       animation.pause();
       animation.currentTime = (((fraction * duration + delay) % duration) + duration) % duration;
@@ -41,10 +43,16 @@ async function pauseDriftAt(page: Page, tile: string, fraction: number) {
   );
 }
 
-async function hoveredLabel(page: Page, tile: string, fraction: number): Promise<LabelAt> {
+async function hoveredLabel(page: Page, tile: string, fraction: number): Promise<LabelAt | null> {
   const point = await pauseDriftAt(page, tile, fraction);
   if (!point) return null;
   await page.mouse.move(point.x, point.y);
+  await page.waitForFunction((tile) => {
+    const element = document.querySelector<HTMLElement>(`[data-drift="${tile}"]`);
+    if (!element?.matches(":hover")) return true;
+    const label = getComputedStyle(element, "::after");
+    return getComputedStyle(element).scale === "1.08" && label.opacity === "1" && /^(none|0px)/u.test(label.translate);
+  }, tile);
   const measured = await page.evaluate((tile) => {
     const element = document.querySelector<HTMLElement>(`[data-drift="${tile}"]`);
     if (!element?.matches(":hover")) return null;
@@ -55,9 +63,9 @@ async function hoveredLabel(page: Page, tile: string, fraction: number): Promise
     const height = parseFloat(label.height);
     const left = label.left === "auto" ? element.offsetWidth - parseFloat(label.right) - width : parseFloat(label.left);
     const top = label.top === "auto" ? element.offsetHeight - parseFloat(label.bottom) - height : parseFloat(label.top);
-    const heroBox = element.parentElement?.getBoundingClientRect();
-    const column = document.querySelector("[data-homepage-hero] h1")?.parentElement?.getBoundingClientRect();
-    if (!heroBox || !column) return null;
+    const hero = element.parentElement?.getBoundingClientRect();
+    const column = document.querySelector("[data-homepage-hero-column]")?.getBoundingClientRect();
+    if (!hero || !column) return null;
     const outline = (rect: DOMRect) => ({ left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom });
     return {
       tile: outline(box),
@@ -67,61 +75,61 @@ async function hoveredLabel(page: Page, tile: string, fraction: number): Promise
         right: box.left + (left + width) * scale,
         bottom: box.top + (top + height) * scale,
       },
-      hero: outline(heroBox),
+      hero: outline(hero),
       column: outline(column),
     };
   }, tile);
   await page.mouse.move(0, 0);
-  return measured ? { name: tile, fraction, ...measured } : null;
+  return measured ? { fraction, ...measured } : null;
+}
+
+function labelProblems(where: string, at: LabelAt): string[] {
+  const problems: string[] = [];
+  const { label, hero, tile, column } = at;
+  if (label.bottom > hero.bottom || label.top < hero.top)
+    problems.push(`${where}: label ${Math.round(label.top)}-${Math.round(label.bottom)} leaves the hero`);
+  if (label.left < hero.left || label.right > hero.right)
+    problems.push(`${where}: label ${Math.round(label.left)}-${Math.round(label.right)} leaves the page`);
+  const leftOfColumn = tile.right <= column.left;
+  const reachesTowardColumn = leftOfColumn ? label.right > tile.right : label.left < tile.left;
+  const gap = leftOfColumn ? column.left - label.right : label.left - column.right;
+  if (reachesTowardColumn && gap < COLUMN_CLEARANCE_PX)
+    problems.push(`${where}: label is ${Math.round(gap)}px from the headline column`);
+  return problems;
 }
 
 for (const viewport of VIEWPORTS) {
-  test(`at ${viewport.width}px every drifting app label stays inside the hero and clear of the headline in every language`, async ({
+  test(`at ${viewport.width}px every drifting app label stays inside the hero and clear of the headline column`, async ({
     browser,
   }, testInfo) => {
-    test.skip(testInfo.project.name === "mobile", "The app tiles drift only on wide screens");
+    desktopOnly("The app tiles drift only on wide screens");
     test.setTimeout(600_000);
-    const context = await browser.newContext({ viewport, reducedMotion: "no-preference" });
-    await context.route(
-      (url) => !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) && !["data:", "blob:"].includes(url.protocol),
-      (route) => route.abort("blockedbyclient"),
-    );
-    const page = await context.newPage();
+    const visitor = await anonymous(browser, testInfo);
     const problems: string[] = [];
     try {
+      const { page } = visitor;
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.setViewportSize(viewport);
       for (const locale of LOCALES) {
-        await page.goto(`/${locale}`);
+        await page.goto(publicPath("/", locale));
         const tiles = page.locator("[data-homepage-drift-tile]");
-        await expect(tiles).toHaveCount(4);
+        await expect(tiles).toHaveCount(TILES.length);
         await expectHydrated(tiles.first());
-        await page.evaluate(() => {
-          const style = document.createElement("style");
-          style.textContent = ".homepage-drift-tile, .homepage-drift-tile::after { transition: none !important; }";
-          document.head.append(style);
-        });
-        for (const tile of ["chatgpt", "claude", "linkedin", "whatsapp"]) {
+        for (const tile of TILES) {
           let hovered = 0;
           for (let sample = 0; sample <= SAMPLES; sample += 1) {
             const at = await hoveredLabel(page, tile, Math.min(sample / SAMPLES, 0.999));
             if (!at) continue;
             hovered += 1;
-            const where = `${locale} ${tile} at ${Math.round(at.fraction * 100)}% of its drift`;
-            if (at.label.bottom > at.hero.bottom || at.label.top < at.hero.top)
-              problems.push(`${where}: label ${Math.round(at.label.top)}-${Math.round(at.label.bottom)} leaves the hero ${Math.round(at.hero.top)}-${Math.round(at.hero.bottom)}`);
-            if (at.label.left < at.hero.left || at.label.right > at.hero.right)
-              problems.push(`${where}: label ${Math.round(at.label.left)}-${Math.round(at.label.right)} leaves the page`);
-            const leftOfColumn = at.tile.right <= at.column.left;
-            const reachesTowardColumn = leftOfColumn ? at.label.right > at.tile.right : at.label.left < at.tile.left;
-            const labelGap = leftOfColumn ? at.column.left - at.label.right : at.label.left - at.column.right;
-            if (reachesTowardColumn && labelGap < COLUMN_CLEARANCE_PX)
-              problems.push(`${where}: label is ${Math.round(labelGap)}px from the headline column`);
+            problems.push(...labelProblems(`${locale} ${tile} at ${Math.round(at.fraction * 100)}% of its drift`, at));
           }
           expect(hovered, `${locale} ${tile} can be hovered during its drift`).toBeGreaterThan(SAMPLES / 2);
         }
       }
       expect(problems).toEqual([]);
+      expect(visitor.errors).toEqual([]);
     } finally {
-      await context.close();
+      await visitor.close();
     }
   });
 }

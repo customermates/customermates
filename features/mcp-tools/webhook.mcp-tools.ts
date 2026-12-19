@@ -219,7 +219,7 @@ export const manageWebhooksTool = {
   description:
     "Manages webhook subscriptions and inspects their deliveries. " +
     "action create requires url and events. Record events also require expectedSchemaRevision; recordTrigger selects one list and its filters, and recordSources selects several lists, each with its own filters and events. Record events can be combined with messaging events in one webhook. " +
-    "Delivery uses recordOwnerUserId permissions. Only its owner or an administrator can change a record subscription. " +
+    "Delivery uses recordOwnerUserId permissions. Only recordOwnerUserId or an administrator can change a record subscription. " +
     "Each webhook has an owner (ownerUserId, its creator) and every delivery follows the owner's current access; when the owner leaves or loses access the webhook pauses with pausedReason, and turning it back on (enabled true) makes the caller its owner. " +
     "action update requires id; events REPLACES the full subscription list; secret: omit to keep, null to clear, string to set. " +
     "action delete is IRREVERSIBLE. " +

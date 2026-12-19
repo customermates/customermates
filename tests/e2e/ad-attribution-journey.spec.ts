@@ -9,8 +9,8 @@ import { publicPath, publicUrlPattern } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { changeProviderSubscription, deliverSubscriptionWebhook, startProviderSubscription } from "./lemonsqueezy";
 import { localE2eEnvironment } from "./local-environment";
-import { removeBrowserWorkspace } from "./workspace";
 import { submitSignUpForm } from "./sign-up-form";
+import { removeBrowserWorkspace } from "./workspace";
 import { clickHydrated, expectHydrated } from "./workspace-switching";
 
 cloudOnly("Ad click attribution exists in the managed cloud only");
@@ -452,7 +452,7 @@ test("a consented Google landing with only a wbraid is attributed to the signup 
 
     await test.step("the operator export counts it outside the CSV and points to the upload", async () => {
       await database.query('UPDATE "AuthUser" SET "isPlatformOperator"=true WHERE id=$1', [workspace.authUserId]);
-      await page.goto("/en/operator/overview");
+      await page.goto(publicPath("/operator/overview"));
       await clickHydrated(page.getByRole("button", { name: "Generate conversion export", exact: true }));
       const download = page.getByRole("link", { name: "Google Ads CSV", exact: true });
       await expect(download).toBeVisible();

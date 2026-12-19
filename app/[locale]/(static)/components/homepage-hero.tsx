@@ -35,7 +35,10 @@ export function HomepageHero({ heroSection }: Props) {
       </div>
 
       <MarketingContainer className="relative pt-14 pb-12 sm:pt-20 sm:pb-14 lg:pt-24 lg:pb-16">
-        <div className="mk-enter relative z-10 mx-auto flex max-w-[50rem] flex-col items-center text-center">
+        <div
+          className="mk-enter relative z-10 mx-auto flex max-w-[50rem] flex-col items-center text-center"
+          data-homepage-hero-column=""
+        >
           <p data-plain className="homepage-hero-badge">
             {badge}
           </p>

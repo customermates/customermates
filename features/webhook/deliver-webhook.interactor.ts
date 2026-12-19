@@ -8,8 +8,9 @@ import type { WebhookTransportResult, WebhookTransportService } from "./webhook-
 import { WEBHOOK_PREFLIGHT_FAILURE_STATUS } from "./webhook-transport.service";
 import { eventEnvelope, type EventEnvelope } from "@/features/event/event-envelope";
 import { parseStoredWebhookHeaders } from "./webhook-headers";
-import { canReceiveNonRecordWebhookEvent } from "./webhook-event-access";
-import { webhookOwnerPauseReason, type WebhookOwnerGuard } from "./webhook-owner-access";
+import { canReceiveNonRecordWebhookEvent, webhookOwnerPauseReason } from "./webhook-event-access";
+import type { WebhookOwnerGuard } from "./webhook-owner-guard";
+import { WEBHOOK_PAUSE_REASON_OWNER_INACTIVE } from "./webhook-pause-reason";
 import type { WebhookOwnerPauseReason } from "./webhook.schema";
 
 const Schema = z.object({ deliveryId: z.uuid(), companyId: z.uuid() });
@@ -69,9 +70,11 @@ export class DeliverWebhookInteractor {
         )
           return null;
         const owner = { webhookId: webhook.id, ownerUserId: webhook.ownerUserId };
-        const ownerAccess = await this.owners.ownerAccess(input.companyId, webhook.ownerUserId);
+        const { ownerUserId } = webhook;
+        const ownerAccess = ownerUserId ? await this.owners.ownerAccess(input.companyId, ownerUserId) : null;
+        if (!ownerUserId || !ownerAccess) return { pause: WEBHOOK_PAUSE_REASON_OWNER_INACTIVE, ...owner };
         const ownerReason = webhookOwnerPauseReason(webhook.events, ownerAccess);
-        if (ownerReason || !ownerAccess) return { pause: ownerReason ?? "ownerInactive", ...owner };
+        if (ownerReason) return { pause: ownerReason, ...owner };
         if (event.subjectKind !== "record" && !canReceiveNonRecordWebhookEvent(event, ownerAccess)) return null;
         let requestBody: EventEnvelope | null = eventEnvelope(event);
         if (event.subjectKind === "record") {
@@ -79,10 +82,10 @@ export class DeliverWebhookInteractor {
             return null;
           if (subscription.ownerUserId !== webhook.ownerUserId) {
             if (!(await this.owners.ownerAccess(input.companyId, subscription.ownerUserId)))
-              return { pause: "ownerInactive", ...owner };
+              return { pause: WEBHOOK_PAUSE_REASON_OWNER_INACTIVE, ...owner };
             const ownerReads = await this.reader.readEvent({
               companyId: input.companyId,
-              userId: webhook.ownerUserId as string,
+              userId: ownerUserId,
               eventId: event.id,
             });
             if (!ownerReads) return null;

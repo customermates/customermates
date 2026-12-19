@@ -2,7 +2,7 @@ import { PermissionService } from "@/core/base/permission.service";
 import { PrismaUserRepo } from "@/features/user/prisma-user.repository";
 import { PrismaWebhookRepo } from "@/features/webhook/prisma-webhook.repository";
 import { PrismaWebhookDeliveryRepo } from "@/features/webhook/prisma-webhook-delivery.repository";
-import { WebhookOwnerGuard } from "@/features/webhook/webhook-owner-access";
+import { WebhookOwnerGuard } from "@/features/webhook/webhook-owner-guard";
 import { createTestRecordEventSubscriptionRepo, createTestRecordRepo } from "./record-repository";
 import { RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import { PrismaRecordRecipientRepo } from "@/features/records/prisma-record-recipient.repository";

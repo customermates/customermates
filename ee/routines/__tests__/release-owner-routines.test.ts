@@ -36,21 +36,29 @@ function setup() {
       return Promise.resolve(1);
     }),
   };
-  const interactor = new ReleaseOwnerRoutinesInteractor(repo, reconcile as never, rules, runners);
-  return { calls, repo, rules, runners, interactor };
+  const webhooks = {
+    pauseOwnedBy: vi.fn(() => {
+      calls.push("webhooks");
+      return Promise.resolve(["webhook-1", "webhook-2"]);
+    }),
+  };
+  const interactor = new ReleaseOwnerRoutinesInteractor(repo, reconcile as never, rules, runners, webhooks);
+  return { calls, repo, rules, runners, webhooks, interactor };
 }
 
 describe("releasing everything an unavailable owner runs", () => {
-  it("blocks the owner's runs and switches off their routines and automation rules", async () => {
-    const { calls, repo, rules, runners, interactor } = setup();
+  it("blocks the owner's runs and switches off their routines, automation rules and webhooks", async () => {
+    const { calls, repo, rules, runners, webhooks, interactor } = setup();
 
     expect(await interactor.invoke({ companyId: COMPANY, ownerUserId: OWNER, now: NOW })).toEqual({
       blocked: 2,
       disabled: 3,
       rulesDisabled: 4,
+      webhooksPaused: 2,
       runnersRevoked: 1,
     });
-    expect(calls).toEqual(["reconcile", "block", "routines", "rules", "runners"]);
+    expect(calls).toEqual(["reconcile", "block", "routines", "rules", "webhooks", "runners"]);
+    expect(webhooks.pauseOwnedBy).toHaveBeenCalledExactlyOnceWith(COMPANY, OWNER);
     expect(runners.revokeOfMember).toHaveBeenCalledExactlyOnceWith({ companyId: COMPANY, userId: OWNER, at: NOW });
     expect(repo.disableRoutinesForOwnerUnscoped).toHaveBeenCalledWith({
       companyId: COMPANY,

@@ -13,13 +13,14 @@ type Props = {
 };
 
 const OPEN = { height: "auto", opacity: 1 } as const;
+const CLOSED = { height: 0, opacity: 0 } as const;
 
 export function Reveal({ children, className, duration = 0.25, show }: Props) {
   const [opened, setOpened] = useState(show);
-  const shown = useRef(show);
+  const showRef = useRef(show);
 
   useEffect(() => {
-    shown.current = show;
+    showRef.current = show;
     if (!show) setOpened(false);
   }, [show]);
 
@@ -30,12 +31,12 @@ export function Reveal({ children, className, duration = 0.25, show }: Props) {
           animate={OPEN}
           className={className}
           data-reveal-state={opened ? "open" : "opening"}
-          exit={{ height: 0, opacity: 0 }}
-          initial={{ height: 0, opacity: 0 }}
+          exit={CLOSED}
+          initial={CLOSED}
           transition={{ duration }}
           onAnimationComplete={(definition) => {
             if (
-              shown.current &&
+              showRef.current &&
               typeof definition === "object" &&
               "opacity" in definition &&
               definition.opacity === OPEN.opacity

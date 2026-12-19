@@ -19,6 +19,7 @@ import { purgeTrash } from "./purge-trash";
 import { purgeRecordFiles } from "./purge-record-files";
 import { purgeCompanyFiles } from "./purge-company-files";
 import { reconcileBillingUsage } from "./reconcile-billing-usage";
+import { reviewWebhookOwners } from "./review-webhook-owners";
 import { buildWorkspaceSetup, planWorkspaceSetup } from "./workspace-setup";
 
 export const WORKFLOW_REGISTRY = {
@@ -43,6 +44,7 @@ export const WORKFLOW_REGISTRY = {
   "purge-record-files": purgeRecordFiles,
   "purge-company-files": purgeCompanyFiles,
   "reconcile-billing-usage": reconcileBillingUsage,
+  "review-webhook-owners": reviewWebhookOwners,
   "sweep-email-presence": sweepEmailPresence,
   "plan-workspace-setup": planWorkspaceSetup,
   "build-workspace-setup": buildWorkspaceSetup,

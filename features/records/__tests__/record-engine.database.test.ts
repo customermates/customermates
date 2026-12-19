@@ -2314,36 +2314,6 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
     expect(await runWithoutTenant(() => createTestWebhookOwnerGuard().review(f.company.id))).toEqual([]);
   });
 
-  it("leaves a webhook running when it was taken over after its owner check", async () => {
-    const f = await fixture();
-    const webhook = await runWithoutTenant(() =>
-      prisma.webhook.create({
-        data: {
-          companyId: f.company.id,
-          ownerUserId: f.member.id,
-          url: "https://receiver.example.test/stale",
-          events: ["messaging.message.received"],
-        },
-      }),
-    );
-    await runWithoutTenant(() =>
-      prisma.webhook.update({ where: { id: webhook.id }, data: { ownerUserId: f.admin.id } }),
-    );
-
-    expect(
-      await runWithoutTenant(() =>
-        createTestWebhookOwnerGuard().pause(
-          f.company.id,
-          [{ id: webhook.id, ownerUserId: f.member.id }],
-          "ownerInactive",
-        ),
-      ),
-    ).toEqual([]);
-    expect(await runWithoutTenant(() => prisma.webhook.findUniqueOrThrow({ where: { id: webhook.id } }))).toMatchObject(
-      { enabled: true, pausedReason: null },
-    );
-  });
-
   it("durably admits a record webhook once and rechecks its owner's access before a retry", async () => {
     const f = await fixture();
     await f.run(() =>

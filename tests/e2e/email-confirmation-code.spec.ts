@@ -6,8 +6,8 @@ import type { Client } from "pg";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { expect, test } from "./fixtures";
 import { openOnboardingAsNewLogin } from "./onboarding-login";
-import { sentEmailsTo } from "./transactional-mail";
 import { submitSignUpForm } from "./sign-up-form";
+import { sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 

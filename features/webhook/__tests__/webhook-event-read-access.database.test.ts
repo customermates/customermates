@@ -4,20 +4,20 @@ import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
-  getEventService,
   getGetWebhookDeliveriesInteractor,
   getRecordRecipientReader,
+  getReleaseOwnerRoutinesInteractor,
   getUpsertWebhookInteractor,
   getWebhookDeliveryRepo,
   getWebhookOwnerGuard,
 } from "@/core/di";
 import { runWithTenant, runWithoutTenant } from "@/core/decorators/tenant-context";
-import { DomainEvent } from "@/features/event/domain-events";
-import { DeliverWebhookInteractor, WEBHOOK_OWNER_PAUSE_MESSAGES } from "../deliver-webhook.interactor";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { interactorFailureCodes, interactorFailureKind } from "@/core/validation/validation.utils";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createMockUser } from "@/tests/helpers/mock-user";
+
+import { DeliverWebhookInteractor, WEBHOOK_OWNER_PAUSE_MESSAGES } from "../deliver-webhook.interactor";
 
 vi.mock("next-intl/server", () => ({
   getLocale: () => Promise.resolve("en"),
@@ -271,18 +271,16 @@ describeDatabase("outgoing webhooks need read access to the data their events se
     expect(await storedWebhook(webhook.id)).toMatchObject({ enabled: false, pausedReason: "ownerInactive" });
   });
 
-  it("pauses the webhooks of a member at once when the member is deactivated", async () => {
+  it("pauses the webhooks of a member at once when the member is released as inactive", async () => {
     const webhook = await createAs(reviewedUser, "https://hooks.example.com/reviewed");
     const kept = await createAs(inboxUser, "https://hooks.example.com/still-owned");
     await client.query(`UPDATE "User" SET "status" = 'inactive'::"Status" WHERE "id" = $1`, [reviewedUserId]);
 
-    await runWithTenant(inboxUser, () =>
-      getEventService().publish(DomainEvent.USER_UPDATED, {
-        entityId: reviewedUserId,
-        payload: { changes: { status: { previous: "active", current: "inactive" } } },
-      }),
+    const released = await runWithoutTenant(() =>
+      getReleaseOwnerRoutinesInteractor().invoke({ companyId, ownerUserId: reviewedUserId }),
     );
 
+    expect(released.webhooksPaused).toBe(1);
     expect(await storedWebhook(webhook.id)).toMatchObject({ enabled: false, pausedReason: "ownerInactive" });
     expect(await storedWebhook(kept.id)).toMatchObject({ enabled: true, pausedReason: null });
   });

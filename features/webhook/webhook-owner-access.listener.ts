@@ -1,33 +1,20 @@
 import type { DomainEventHandlers } from "@/features/event/domain-event.listener";
-import type { WebhookOwnerGuard } from "./webhook-owner-access";
+import type { WebhookOwnerReviewScheduler } from "./webhook-owner-review-scheduler";
 
-import * as ErrorReporter from "@/core/observability/server";
-import { afterCommit } from "@/core/decorators/after-commit";
-import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { DomainEvent } from "@/features/event/domain-events";
 import { DomainEventListener } from "@/features/event/domain-event.listener";
 
 export class WebhookOwnerAccessListener extends DomainEventListener {
   readonly handlers: DomainEventHandlers;
 
-  constructor(private readonly owners: Pick<WebhookOwnerGuard, "review">) {
+  constructor(private scheduler: WebhookOwnerReviewScheduler) {
     super();
 
-    const review = ({ companyId }: { companyId: string }) =>
-      afterCommit(async () => {
-        try {
-          await runInTransaction(() => this.owners.review(companyId), { companyId });
-        } catch (error) {
-          ErrorReporter.captureException(error, {
-            level: "warning",
-            tags: { companyId, outcome: "webhook_owner_review" },
-          });
-        }
-      });
     this.handlers = {
-      [DomainEvent.USER_UPDATED]: review,
-      [DomainEvent.ROLE_UPDATED]: review,
-      [DomainEvent.ROLE_DELETED]: review,
+      [DomainEvent.USER_UPDATED]: ({ companyId, payload }) =>
+        "role" in payload.changes ? this.scheduler.schedule(companyId) : Promise.resolve(),
+      [DomainEvent.ROLE_UPDATED]: ({ companyId }) => this.scheduler.schedule(companyId),
+      [DomainEvent.ROLE_DELETED]: ({ companyId }) => this.scheduler.schedule(companyId),
     };
   }
 }

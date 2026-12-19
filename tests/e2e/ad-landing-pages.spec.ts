@@ -7,8 +7,8 @@ import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import { publicPath } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
-import { removeBrowserWorkspace } from "./workspace";
 import { submitSignUpForm } from "./sign-up-form";
+import { removeBrowserWorkspace } from "./workspace";
 import { clickHydrated, expectHydrated } from "./workspace-switching";
 
 const CAMPAIGN = {

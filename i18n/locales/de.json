@@ -7076,7 +7076,7 @@
     "disabled": "Deaktiviert",
     "enabled": "Aktiviert",
     "headersDescription": "Optionale Header, die bei jeder Zustellung mitgesendet werden, einer pro Zeile als Name: Wert. Nutze sie für Empfänger, die eine eigene Authentifizierung verlangen. Content-Type und der Signatur-Header lassen sich nicht überschreiben.",
-    "ownerHelp": "Jeder Webhook hat einen Eigentümer, zunächst das Mitglied, das ihn erstellt hat. Jede Zustellung folgt dessen aktuellem Zugriff, und der Webhook pausiert, wenn der Eigentümer den Workspace verlässt oder den Zugriff verliert.",
+    "ownerHelp": "Jeder Webhook hat eine Eigentümerin oder einen Eigentümer, zunächst das Mitglied, das ihn erstellt hat. Jede Zustellung folgt deren aktuellem Zugriff, und der Webhook pausiert, wenn die Eigentümerin oder der Eigentümer den Workspace verlässt oder den Zugriff verliert.",
     "paused": "Pausiert",
     "pausedOwnerAccessLost": "Dieser Webhook wurde pausiert, weil seine Eigentümerin oder sein Eigentümer die Daten eines seiner Ereignisse nicht mehr lesen kann. Schalte ihn wieder ein, um ihn zu übernehmen: Zustellungen folgen dann deinem Zugriff.",
     "pausedOwnerInactive": "Dieser Webhook wurde pausiert, weil seine Eigentümerin oder sein Eigentümer kein aktives Mitglied dieses Workspace mehr ist. Schalte ihn wieder ein, um ihn zu übernehmen: Zustellungen folgen dann deinem Zugriff.",

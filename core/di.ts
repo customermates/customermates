@@ -151,8 +151,10 @@ import { ConfigureRecordsProviderInteractor } from "@/features/records/configure
 import { ApplyRecordConfigurationInteractor } from "@/features/records/apply-record-configuration.interactor";
 import { RecordConfigurationWriter } from "@/features/records/record-configuration-writer";
 import { WebhookPauseNotifier } from "@/features/webhook/webhook-pause-notifier";
-import { WebhookOwnerGuard, type WebhookPauseNotice } from "@/features/webhook/webhook-owner-access";
+import { WebhookOwnerGuard } from "@/features/webhook/webhook-owner-guard";
 import { WebhookOwnerAccessListener } from "@/features/webhook/webhook-owner-access.listener";
+import { WebhookOwnerReviewDispatcher } from "@/features/webhook/webhook-owner-review-dispatcher";
+import { ReviewWebhookOwnersInteractor } from "@/features/webhook/review-webhook-owners.interactor";
 import { PreviewRecordConfigurationInteractor } from "@/features/records/preview-record-configuration.interactor";
 import { GetRecordModelInteractor } from "@/features/records/get-record-model.interactor";
 import { DiscoverRecordTypesInteractor } from "@/features/records/discover-record-types.interactor";
@@ -286,7 +288,6 @@ import { NextInviteTokenCookieRepo } from "@/features/company/next/invite-token-
 import { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
 import { EmailService } from "@/features/email/email.service";
 import { EventService } from "@/features/event/event.service";
-import type { DomainEventListener } from "@/features/event/domain-event.listener";
 import { UserService } from "@/features/user/user.service";
 import { ActiveWorkspaceService } from "@/features/workspace/active-workspace.service";
 import { HandOverPublicEndpointsService } from "@/features/workspace/hand-over-public-endpoints.service";
@@ -1083,7 +1084,7 @@ export const getWidgetDtoReaders = (): WidgetDtoReaders => ({
 export const getWidgetRepo = () => new PrismaWidgetRepo();
 export const getWebhookRepo = () =>
   new PrismaWebhookRepo(getRecordEventSubscriptionRepo(), getPermissionService(), getWebhookDeliveryRepo());
-export const getWebhookPauseNotifier = (companyId?: string): WebhookPauseNotifier =>
+export const getWebhookPauseNotifier = (companyId?: string) =>
   new WebhookPauseNotifier(
     companyId === undefined
       ? getWebhookRepo()
@@ -1101,14 +1102,10 @@ export const getRecordRecipientReader = () =>
   new RecordRecipientReader((companyId) => createPrismaRecordRepo(companyId), getRecordRecipientRepo());
 export const getRecordRecipientRepo = () => new PrismaRecordRecipientRepo(getUserRepo());
 export const getWebhookAdmissionRepo = () => new PrismaWebhookAdmissionRepo();
-export const getWebhookOwnerGuard = (): WebhookOwnerGuard =>
-  new WebhookOwnerGuard(
-    getRecordRecipientReader(),
-    getWebhookRepo(),
-    (companyId): WebhookPauseNotice => getWebhookPauseNotifier(companyId),
-  );
-export const getWebhookOwnerAccessListener = (): WebhookOwnerAccessListener =>
-  new WebhookOwnerAccessListener(getWebhookOwnerGuard());
+export const getWebhookOwnerGuard = () =>
+  new WebhookOwnerGuard(getRecordRecipientReader(), getWebhookRepo(), (companyId) => getWebhookPauseNotifier(companyId));
+export const getWebhookOwnerAccessListener = () =>
+  new WebhookOwnerAccessListener(new WebhookOwnerReviewDispatcher(getBackgroundTaskService()));
 export const getThreadRecordsRepo = () => new PrismaThreadRecordsRepo();
 export const getWebhookTransport = () => new WebhookTransportService();
 export const getRecordEventSubscriptionRepo = (companyId?: string) =>
@@ -1308,9 +1305,9 @@ const EXPECTED_EVENT_LISTENERS = [
   },
 ] as const;
 
-export const getEventService = (): EventService => {
+export const getEventService = () => {
   const listeners = EXPECTED_EVENT_LISTENERS.map(({ factory, events }) => {
-    const listener: DomainEventListener = factory();
+    const listener = factory();
     for (const event of events) {
       if (!listener.handles(event)) {
         throw new Error(
@@ -2634,6 +2631,8 @@ export const getDeliverWebhookInteractor = () =>
     getWebhookOwnerGuard(),
   );
 
+export const getReviewWebhookOwnersInteractor = () => new ReviewWebhookOwnersInteractor(getWebhookOwnerGuard());
+
 export const getCreateSupportTicketInteractor = () => new CreateSupportTicketInteractor(getFeedbackCreator());
 
 export const getAgentUsageService = () => new AgentUsageService(getAgentChatRepo());
@@ -2706,6 +2705,7 @@ export const getReleaseOwnerRoutinesInteractor = () =>
     getReconcileRoutineRunsInteractor(),
     getAutomationRuleRepo(),
     getAgentRunnerRevocation(),
+    getWebhookOwnerGuard(),
   );
 
 export const getPruneRoutineRunsInteractor = () => new PruneRoutineRunsInteractor(getRoutineRepo());

@@ -24,6 +24,7 @@ vi.mock("@/core/decorators/operator-interactor.decorator", () => ({ OperatorInte
 import type { PublicAdAttributionCookie } from "../ad-attribution.schema";
 
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
+import { createTestAdConversionCandidates } from "@/tests/helpers/ad-conversion-candidates";
 import { getLocalDatabaseTestUrl } from "@/tests/helpers/database-test";
 import { createTestWorkspaceRegistration } from "@/tests/helpers/workspace-registration";
 import { prisma } from "@/prisma/db";
@@ -133,14 +134,8 @@ type SentEvent = { destinationReferences: string[]; adIdentifiers: Record<string
 
 async function uploadFor(companyIdsToUpload: string[]) {
   const sent: SentEvent[] = [];
-  const exports = new PrismaAdConversionExportRepo();
   const uploader = new AdConversionUploader(
-    {
-      listAdConversionCandidatesUnscoped: async (version: string) =>
-        (await exports.listAdConversionCandidatesUnscoped(version)).filter((row) =>
-          companyIdsToUpload.includes(row.companyId),
-        ),
-    },
+    createTestAdConversionCandidates(companyIdsToUpload),
     new PrismaAdConversionUploadRepo(),
     {
       accessToken: () => Promise.resolve({ ok: true as const, accessToken: "access-token" }),

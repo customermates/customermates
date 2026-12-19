@@ -1,28 +1,17 @@
 import type { RecordReaderAccess } from "@/features/records/record-recipient-reader";
 import type { WebhookMemberAccessReader } from "./webhook-event-access";
 import type { CheckedWebhookOwner, WebhookOwnerPauseRepo } from "./webhook-owner-pause.repo";
+import type { WebhookPauseNotifier } from "./webhook-pause-notifier";
 import type { WebhookOwnerPauseReason } from "./webhook.schema";
 
-import { canSubscribeToWebhookEvent, webhookEventData } from "./webhook-event-access";
-
-export type { CheckedWebhookOwner, WebhookOwnerState } from "./webhook-owner-pause.repo";
-
-export type WebhookPauseNotice = { notify(ids: string[]): Promise<void> };
-
-export function webhookOwnerPauseReason(
-  events: readonly string[],
-  access: RecordReaderAccess | null,
-): WebhookOwnerPauseReason | null {
-  if (!access) return "ownerInactive";
-  const lost = events.some((event) => webhookEventData(event) !== null && !canSubscribeToWebhookEvent(event, access));
-  return lost ? "ownerAccessLost" : null;
-}
+import { webhookOwnerPauseReason } from "./webhook-event-access";
+import { WEBHOOK_PAUSE_REASON_OWNER_INACTIVE } from "./webhook-pause-reason";
 
 export class WebhookOwnerGuard {
   constructor(
     private readonly access: WebhookMemberAccessReader,
     private readonly repo: WebhookOwnerPauseRepo,
-    private readonly notices: (companyId: string) => WebhookPauseNotice,
+    private readonly notices: (companyId: string) => Pick<WebhookPauseNotifier, "notify">,
   ) {}
 
   async ownerAccess(companyId: string, ownerUserId: string | null): Promise<RecordReaderAccess | null> {
@@ -33,6 +22,18 @@ export class WebhookOwnerGuard {
     const paused = await this.repo.pauseForOwnerUnscoped(companyId, webhooks, reason);
     if (paused.length) await this.notices(companyId).notify(paused);
     return paused;
+  }
+
+  async pauseOwnedBy(companyId: string, ownerUserId: string): Promise<string[]> {
+    const webhooks = await this.repo.findEnabledWebhookOwnersUnscoped(companyId);
+    const owned = webhooks.filter(
+      (webhook) => webhook.ownerUserId === ownerUserId || webhook.recordOwnerUserId === ownerUserId,
+    );
+    return this.pause(
+      companyId,
+      owned.map((webhook) => ({ id: webhook.id, ownerUserId: webhook.ownerUserId })),
+      WEBHOOK_PAUSE_REASON_OWNER_INACTIVE,
+    );
   }
 
   async review(companyId: string): Promise<string[]> {
@@ -50,7 +51,9 @@ export class WebhookOwnerGuard {
     for (const webhook of webhooks) {
       const reason =
         webhookOwnerPauseReason(webhook.events, await accessOf(webhook.ownerUserId)) ??
-        (webhook.recordOwnerUserId && !(await accessOf(webhook.recordOwnerUserId)) ? "ownerInactive" : null);
+        (webhook.recordOwnerUserId && !(await accessOf(webhook.recordOwnerUserId))
+          ? WEBHOOK_PAUSE_REASON_OWNER_INACTIVE
+          : null);
       if (reason)
         byReason.set(reason, [...(byReason.get(reason) ?? []), { id: webhook.id, ownerUserId: webhook.ownerUserId }]);
     }

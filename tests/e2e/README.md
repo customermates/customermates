@@ -13,6 +13,7 @@ Specs are the `*.spec.ts` files. The other files are shared helpers:
 | [fixtures.ts](fixtures.ts) | The `test` every spec imports: browser diagnostics, a database client, a fresh synthetic workspace with its `companyId` and `slug`, and a signed-in context |
 | [workspace.ts](workspace.ts), [workspace-membership.ts](workspace-membership.ts), [second-user.ts](second-user.ts), [workspace-names.ts](workspace-names.ts) | Create workspaces, logins, memberships and a second user |
 | [workspace-setup.ts](workspace-setup.ts), [onboarding-login.ts](onboarding-login.ts), [plan-state.ts](plan-state.ts), [workspace-switching.ts](workspace-switching.ts) | Onboarding, plans and switching between workspaces |
+| [sign-up-form.ts](sign-up-form.ts) | Filling and submitting the password sign-up form once it has settled |
 | [app-paths.ts](app-paths.ts), [demo-seed.ts](demo-seed.ts) | Workspace paths and the ids of the seeded demo and team workspaces |
 | [api.ts](api.ts), [api-key.ts](api-key.ts), [workspace-credentials.ts](workspace-credentials.ts), [server-actions.ts](server-actions.ts) | REST calls, API keys and server-action checks |
 | [record-rows.ts](record-rows.ts), [item-actions.ts](item-actions.ts), [add-palette.ts](add-palette.ts), [filter-palette.ts](filter-palette.ts), [keyboard-drag.ts](keyboard-drag.ts) | Record lists: rows, row and item menus, the add and filter palettes, keyboard drag |
