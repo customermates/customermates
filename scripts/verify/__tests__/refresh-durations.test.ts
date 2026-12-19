@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,23 +7,32 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { e2eSpecFiles } from "../lib/e2e-specs.mjs";
-import { downloadReports, e2eSample, meanDurations, mergeDurations, repositoryPath } from "../refresh-durations.mjs";
+import {
+  downloadReports,
+  durationKey,
+  e2eSample,
+  meanDurations,
+  mergeDurations,
+  repositoryPath,
+} from "../refresh-durations.mjs";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 
-// Stands in for gh: the run has Vitest shards but no Playwright reports, and shard 1 measured a.test.ts only.
-const FAKE_GH = `#!/usr/bin/env node
-const { mkdirSync, writeFileSync } = require("node:fs");
-const [, , command, action, , , pattern, , directory] = process.argv;
-if (command !== "run" || action !== "download") process.exit(2);
-if (pattern !== "vitest-shard-*") {
-  process.stderr.write("no artifact matches any of the names or patterns provided\\n");
-  process.exit(1);
+// Stands in for lib/github.mjs, so the copied script never reaches gh, PATH or an executable file: the run has Vitest
+// shards but no Playwright reports, and shard 1 measured a.test.ts only.
+const FAKE_GITHUB = `import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+export function gh([command, action, , , pattern, , directory]) {
+  if (command !== "run" || action !== "download") throw new Error("unexpected gh " + command + " " + action);
+  if (pattern !== "vitest-shard-*")
+    throw Object.assign(new Error("exit 1"), { stderr: "no artifact matches any of the names or patterns provided\\n" });
+  mkdirSync(join(directory, "vitest-shard-1"), { recursive: true });
+  const name = "/home/runner/work/customermates/customermates/a.test.ts";
+  const report = { testResults: [{ name, startTime: 0, endTime: 50, assertionResults: [] }] };
+  writeFileSync(join(directory, "vitest-shard-1", "shard-1.json"), JSON.stringify(report));
+  return "";
 }
-mkdirSync(directory + "/vitest-shard-1", { recursive: true });
-const name = "/home/runner/work/customermates/customermates/a.test.ts";
-const report = { testResults: [{ name, startTime: 0, endTime: 50, assertionResults: [] }] };
-writeFileSync(directory + "/vitest-shard-1/shard-1.json", JSON.stringify(report));
 `;
 
 describe("refresh durations", () => {
@@ -79,6 +88,25 @@ describe("refresh durations", () => {
     ).toEqual({ "kept.test.ts": 154_000, "measured.test.ts": 20, "new.test.ts": 30 });
   });
 
+  it("keys a file measured with Windows separators like the checked-in table, so it keeps one weight", () => {
+    // Like existsSync on Windows, which finds a file by either separator.
+    const exists = (file: string) =>
+      ["tests/seed/converge.test.ts", "tests/e2e/a.spec.ts"].includes(file.replaceAll("\\", "/"));
+    const measured = meanDurations(
+      [
+        { "tests\\seed\\converge.test.ts": 205_341, ".\\tests\\e2e\\a.spec.ts": 30 },
+        { "tests/seed/converge.test.ts": 205_000 },
+      ],
+      exists,
+    );
+    expect(measured).toEqual({ "tests/e2e/a.spec.ts": 30, "tests/seed/converge.test.ts": 205_171 });
+    expect(mergeDurations({ "tests/seed/converge.test.ts": 154_273 }, measured, exists)).toEqual({
+      "tests/e2e/a.spec.ts": 30,
+      "tests/seed/converge.test.ts": 205_171,
+    });
+    expect(durationKey("tests\\e2e\\nested\\b.spec.ts")).toBe("tests/e2e/nested/b.spec.ts");
+  });
+
   it("accepts a run without one kind of report but stops on any other failed download", () => {
     const missing = Object.assign(new Error("exit 1"), {
       stderr: "no artifact matches any of the names or patterns provided\n",
@@ -119,13 +147,9 @@ describe("refresh durations", () => {
         "tests/vitest-durations.json",
         JSON.stringify({ description: "vitest", files: { "a.test.ts": 10, "b.test.ts": 20, "gone.test.ts": 30 } }),
       );
-      write("bin/gh", FAKE_GH);
-      chmodSync(join(checkout, "bin/gh"), 0o755);
+      write("scripts/verify/lib/github.mjs", FAKE_GITHUB);
 
-      execFileSync(process.execPath, [join(checkout, "scripts/verify/refresh-durations.mjs"), "42"], {
-        env: { ...process.env, PATH: `${join(checkout, "bin")}:${process.env.PATH}` },
-        stdio: "pipe",
-      });
+      execFileSync(process.execPath, [join(checkout, "scripts/verify/refresh-durations.mjs"), "42"], { stdio: "pipe" });
 
       expect(JSON.parse(readFileSync(join(checkout, "tests/vitest-durations.json"), "utf8"))).toEqual({
         description: "vitest",
