@@ -65,7 +65,14 @@ describe("ReadPublicBookingInteractor", () => {
     const result = await build().interactor.invoke({ token: TOKEN, visitor: "v" });
 
     if (result.status !== "available") throw new Error("expected an available page");
-    expect(result.page).toMatchObject({ title: "Intro call", hostName: "Test User", team: false, durationMinutes: 30 });
+    expect(result.page).toMatchObject({
+      title: "Intro call",
+      identity: { primary: "Test User", secondary: "Acme", image: { kind: "initials", name: "Test User" } },
+      showDuration: true,
+      video: null,
+      durationMinutes: 30,
+      horizonEndsAt: "2026-12-16T10:00:00.000Z",
+    });
     expect(renderTokenAgeMs(result.page.renderToken, LINK_ID, new Date(NOW.getTime() + 5_000), SECRET)).toBe(5_000);
     expect(renderTokenAgeMs(result.page.renderToken, "other-link", new Date(NOW.getTime() + 5_000), SECRET)).toBeNull();
     expect(renderTokenIssuedTo(result.page.renderToken, "v", SECRET)).toBe(true);
@@ -97,10 +104,13 @@ describe("ReadPublicBookingInteractor", () => {
     expect(lookup.findByTokenUnscoped).not.toHaveBeenCalled();
   });
 
-  it("shows a round robin page with more than one usable host as a team under the owner's name", async () => {
+  it("shows a round robin page with more than one usable host under the workspace name", async () => {
     const result = await build({ link: TEAM }).interactor.invoke({ token: TOKEN });
 
-    expect(result).toMatchObject({ status: "available", page: { hostName: "Ben", team: true } });
+    expect(result).toMatchObject({
+      status: "available",
+      page: { identity: { primary: "Acme", secondary: null, image: { kind: "initials", name: "Acme" } } },
+    });
   });
 
   it("names the one host left when the other hosts cannot take bookings", async () => {
@@ -109,7 +119,64 @@ describe("ReadPublicBookingInteractor", () => {
       calendars: { [calendarId(OWNER.id)]: null, [calendarId(ANA.id)]: calendarRow(ANA.id), [calendarId(BO.id)]: null },
     }).interactor.invoke({ token: TOKEN });
 
-    expect(result).toMatchObject({ status: "available", page: { hostName: "Ana Host", team: false } });
+    expect(result).toMatchObject({
+      status: "available",
+      page: { identity: { primary: "Ana Host", secondary: "Acme" } },
+    });
+  });
+
+  it("shows the name, image, colour and details the page's appearance settings choose", async () => {
+    const page = async (overrides: Partial<BookingLinkLookup>) => {
+      const result = await build({
+        link: lookupLink({ companyId: mockUser.companyId, userId: mockUser.id, ...overrides }),
+      }).interactor.invoke({ token: TOKEN });
+      if (result.status !== "available") throw new Error("expected an available page");
+      return result.page;
+    };
+
+    expect((await page({ nameShown: "custom", customName: "Customermates" })).identity.primary).toBe("Customermates");
+    expect((await page({ nameShown: "workspace" })).identity).toMatchObject({ primary: "Acme", secondary: null });
+    expect((await page({ nameShown: "host" })).identity).toMatchObject({ primary: "Test User", secondary: null });
+    expect((await page({ nameShown: "none", imageShown: "none" })).identity).toEqual({
+      primary: null,
+      secondary: null,
+      image: null,
+    });
+    expect(
+      (
+        await page({
+          imageShown: "hostPhoto",
+          hostCandidates: [{ ...candidate(OWNER), avatarUrl: "https://lh3.example.com/photo.png" }],
+        })
+      ).identity.image,
+    ).toEqual({ kind: "image", url: "https://lh3.example.com/photo.png", shape: "photo", alt: "Test User" });
+    expect(
+      (await page({ imageShown: "hostPhoto", hostCandidates: [{ ...candidate(OWNER), avatarUrl: "javascript:x" }] }))
+        .identity.image,
+    ).toEqual({ kind: "initials", name: "Test User" });
+    expect((await page({ imageShown: "uploaded", imageKey: "key_abcdefghijklmnopqr" })).identity.image).toMatchObject({
+      url: "/api/booking/image/key_abcdefghijklmnopqr",
+    });
+    expect((await page({ accentColor: "#1d4ed8", brand: { accentColor: "#0f62fe", logoKey: null } })).brand).toEqual({
+      accentColor: "#1d4ed8",
+      logoUrl: null,
+    });
+    expect(await page({ withVideo: true })).toMatchObject({ video: "google" });
+    expect(await page({ withVideo: true, showVideo: false })).toMatchObject({ video: null });
+    expect(await page({ showDuration: false })).toMatchObject({ showDuration: false });
+  });
+
+  it("ends the visitor's calendar at Bookable until, and counts the horizon from Bookable from", async () => {
+    const page = async (overrides: Partial<BookingLinkLookup>) => {
+      const result = await build({
+        link: lookupLink({ companyId: mockUser.companyId, userId: mockUser.id, ...overrides }),
+      }).interactor.invoke({ token: TOKEN });
+      if (result.status !== "available") throw new Error("expected an available page");
+      return result.page.horizonEndsAt;
+    };
+
+    expect(await page({ bookableUntil: "2026-11-30" })).toBe("2026-11-30T22:59:59.999Z");
+    expect(await page({ bookableFrom: "2027-01-13" })).toBe("2027-02-11T23:00:00.000Z");
   });
 
   it("is unavailable for a malformed token", async () => {

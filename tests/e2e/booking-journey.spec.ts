@@ -6,8 +6,11 @@ import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { appPath, publicPath } from "./app-paths";
+import { addBooking, addCalendar, connectCalendarAccount, addBookingPage as seedBookingPage } from "./booking-pages";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { openItemMenu } from "./item-actions";
+import { seedLocalCalendarEvent } from "./local-calendar-provider.mjs";
+import { localE2eEnvironment } from "./local-environment";
 import { emailLanguage, emailLinks, emailText, sentEmailsTo } from "./transactional-mail";
 import { addAdministrator, clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -42,42 +45,21 @@ async function asOwnVisitor(page: Page) {
 }
 
 async function connectCalendar(database: Client, owner: { companyId: string; userId: string }, email: string) {
-  const accountId = randomUUID();
-  const calendarId = randomUUID();
-  await database.query(
-    'INSERT INTO "ConnectedAccount"(id,"companyId","userId","unipileAccountId",provider,status,"hasMessaging","hasCalendar","emailAddress","displayName","updatedAt") VALUES($1,$2,$3,$4,\'google\',\'ok\',true,true,$5,$5,now())',
-    [accountId, owner.companyId, owner.userId, `e2e_local_${accountId}`, email],
-  );
-  await database.query(
-    'INSERT INTO "Calendar"(id,"companyId","connectedAccountId","unipileCalendarId",name,"updatedAt") VALUES($1,$2,$3,$4,\'Work\',now())',
-    [calendarId, owner.companyId, accountId, `e2e_local_${calendarId}`],
-  );
-  return calendarId;
+  return (await connectCalendarAccount(database, owner, email)).calendarId;
 }
 
-async function addBookingPage(
+function addBookingPage(
   database: Client,
   owner: { companyId: string; userId: string },
   calendarId: string,
   options: { title: string; assignment?: "single" | "roundRobin" } = { title: "Intro call" },
 ) {
-  const id = randomUUID();
-  const token = `e2e${randomUUID().replace(/-/gu, "")}`;
-  await database.query(
-    'INSERT INTO "BookingLink"(id,"companyId","userId","calendarId",token,title,"durationMinutes","minNoticeMinutes","horizonDays","timeZone","workingHours",assignment,"updatedAt") VALUES($1,$2,$3,$4,$5,$6,30,$9,30,\'UTC\',$7,$8::"BookingAssignment",now())',
-    [
-      id,
-      owner.companyId,
-      owner.userId,
-      calendarId,
-      token,
-      options.title,
-      JSON.stringify(EVERY_DAY),
-      options.assignment ?? "single",
-      noticeUntilNextFullDay(),
-    ],
-  );
-  return { id, token };
+  return seedBookingPage(database, owner, calendarId, {
+    ...options,
+    minNoticeMinutes: noticeUntilNextFullDay(),
+    horizonDays: 30,
+    workingHours: EVERY_DAY,
+  });
 }
 
 async function bookingOf(database: Client, bookingLinkId: string) {
@@ -146,11 +128,19 @@ test("a visitor books a time, moves it and cancels it through the private link",
     booked.calendarEventId,
   ]);
   expect(movedEvent.rows[0].startsAt.getTime()).toBe(moved.startsAt.getTime());
+  const movedWhen = await page.locator("[data-booking-when]").innerText();
+  const bookedWhen = await page.evaluate(
+    (iso) => new Intl.DateTimeFormat("en", { dateStyle: "full", timeStyle: "short" }).format(new Date(iso)),
+    booked.startsAt.toISOString(),
+  );
+  expect(movedWhen).not.toBe(bookedWhen);
 
   await page.locator("[data-booking-cancel]").click();
   await page.locator("#booking-cancel-reason").fill("Something came up");
   await page.locator("[data-booking-cancel-confirm]").click();
   await expect(page.locator('[data-booking-manage="cancelled"]')).toContainText("The booking is cancelled");
+  // The confirmation of a cancel right after a move shows the moved time, not the time first booked.
+  await expect(page.locator("[data-booking-when]")).toHaveText(movedWhen);
   const cancelled = await bookingOf(database, link.id);
   expect(cancelled).toMatchObject({ status: "cancelled", cancelledBy: "invitee", cancelReason: "Something came up" });
   const cancelledEvent = await database.query<{ status: string }>('SELECT status FROM "CalendarEvent" WHERE id=$1', [
@@ -403,7 +393,7 @@ test("a logo and an accent colour set under Branding show on the workspace's boo
   await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Branded call");
   await expect(page.locator("#public-booking")).toHaveAttribute("data-brand-accent", "#0f62fe");
-  const logo = page.locator("#public-booking aside img[data-brand-logo]");
+  const logo = page.locator('#public-booking aside img[data-booking-image="logo"]');
   await expect(logo).toHaveAttribute("src", `/api/brand/logo/${stored.logoKey}`);
   await expect(logo).toHaveAttribute("alt", "Browser workspace");
   await expect
@@ -426,9 +416,9 @@ test("a logo and an accent colour set under Branding show on the workspace's boo
 
   const confirmed = page.locator("[data-booking-confirmed]");
   await expect(confirmed).toContainText("You are booked");
-  await expect(confirmed.locator("img[data-brand-logo]")).toBeVisible();
+  await expect(confirmed.locator('img[data-booking-image="logo"]')).toBeVisible();
   await confirmed.locator("[data-booking-manage-link]").click();
-  await expect(page.locator('[data-booking-manage="upcoming"] img[data-brand-logo]')).toBeVisible();
+  await expect(page.locator('[data-booking-manage="upcoming"] img[data-booking-image="logo"]')).toBeVisible();
   await expect(page.locator("#public-booking")).toHaveAttribute("data-brand-accent", "#0f62fe");
   await expect(page.locator("[data-booking-reschedule]")).toHaveCSS("background-color", "rgb(15, 98, 254)");
 
@@ -444,7 +434,8 @@ test("a logo and an accent colour set under Branding show on the workspace's boo
 
   await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Branded call");
-  await expect(page.locator("#public-booking img[data-brand-logo]")).toHaveCount(0);
+  await expect(page.locator("#public-booking img[data-booking-image]")).toHaveCount(0);
+  await expect(page.locator('#public-booking aside [data-booking-image="initials"]')).toBeVisible();
   expect(await page.locator("#public-booking").getAttribute("data-brand-accent")).toBeNull();
   expect(errors).toEqual([]);
 });
@@ -471,19 +462,11 @@ test("a round robin page books the free host with the fewest upcoming bookings",
     'INSERT INTO "BookingLinkHost"("bookingLinkId","companyId","userId","calendarId",position) VALUES($1,$2,$3,$4,0)',
     [link.id, workspace.companyId, colleagueId, colleagueCalendar],
   );
-  const later = new Date(Date.now() + 20 * 86_400_000);
-  await database.query(
-    'INSERT INTO "Booking"(id,"companyId","bookingLinkId","hostUserId","manageToken",status,"inviteeName","inviteeEmail","startsAt","endsAt","timeZone","updatedAt") VALUES($1,$2,$3,$4,$5,\'confirmed\',\'Earlier Guest\',\'earlier@synthetic.test\',$6,$7,\'UTC\',now())',
-    [
-      randomUUID(),
-      workspace.companyId,
-      link.id,
-      workspace.userId,
-      `e2e${randomUUID().replace(/-/gu, "")}`,
-      later,
-      new Date(later.getTime() + 30 * 60_000),
-    ],
-  );
+  await addBooking(database, workspace, link.id, {
+    startsAt: new Date(Date.now() + 20 * 86_400_000),
+    inviteeName: "Earlier Guest",
+    inviteeEmail: "earlier@synthetic.test",
+  });
 
   await page.goto(publicPath(`/book/${link.token}`));
   await expect(page.locator("#public-booking-title")).toHaveText("Team demo");
@@ -495,5 +478,263 @@ test("a round robin page books the free host with the fewest upcoming bookings",
   await expect(page.locator("[data-booking-confirmed]")).toContainText("With Clara Admin");
   const booked = await bookingOf(database, link.id);
   expect(booked).toMatchObject({ status: "confirmed", hostUserId: colleagueId });
+  expect(errors).toEqual([]);
+});
+
+// Opens the app's date picker and walks its months to the given YYYY-MM-DD day.
+async function pickDate(page: Page, trigger: Locator, iso: string) {
+  await trigger.click();
+  const popover = page.locator('[data-slot="popover-content"]').filter({ has: page.locator("button[data-day]") });
+  const day = popover.locator(`button[data-day="${iso}"]`);
+  for (let step = 0; step < 60 && !(await day.isVisible()); step += 1)
+    await popover.locator("button.rdp-button_next").click();
+  await day.click();
+  await expect(popover).toHaveCount(0);
+}
+
+async function slotStarts(page: Page) {
+  await expect(page.locator("[data-booking-slots] button").first()).toBeVisible();
+  return page
+    .locator("[data-booking-slots] button")
+    .evaluateAll((buttons) => buttons.map((button) => button.getAttribute("data-slot-start") ?? ""));
+}
+
+async function addCalendarEvent(
+  database: Client,
+  owner: { companyId: string },
+  calendar: { accountId: string; calendarId: string },
+  event: { startsAt: Date; endsAt: Date; allDay?: boolean; transparency?: string },
+) {
+  await database.query(
+    'INSERT INTO "CalendarEvent"(id,"companyId","connectedAccountId","calendarId","unipileEventId",title,"startsAt","endsAt","allDay",transparency,"updatedAt") VALUES($1,$2,$3,$4,$5,\'Busy\',$6,$7,$8,$9,now())',
+    [
+      randomUUID(),
+      owner.companyId,
+      calendar.accountId,
+      calendar.calendarId,
+      `e2e_event_${randomUUID()}`,
+      event.startsAt,
+      event.endsAt,
+      event.allDay ?? false,
+      event.transparency ?? "opaque",
+    ],
+  );
+}
+
+test("a visitor shows the times in another time zone and books in it", async ({ page, database, workspace }) => {
+  const errors = collectPageErrors(page);
+  await asOwnVisitor(page);
+  const calendarId = await connectCalendar(database, workspace, "owner@synthetic.test");
+  const link = await addBookingPage(database, workspace, calendarId, { title: "Zone call" });
+
+  await page.goto(publicPath(`/book/${link.token}`));
+  const [firstStart] = await slotStarts(page);
+  const picker = page.locator("[data-booking-time-zone]");
+  await clickHydrated(picker);
+  await page.getByPlaceholder(englishMessages.PublicBooking.timeZoneSearch).fill("Kolkata");
+  await expect(page.locator("[data-time-zone]")).toHaveCount(1);
+  await page.locator('[data-time-zone="Asia/Kolkata"]').click();
+  await expect(picker).toHaveAttribute("data-booking-time-zone", "Asia/Kolkata");
+
+  const shown = page.locator(`[data-booking-slots] button[data-slot-start="${firstStart}"]`);
+  const expected = await page.evaluate(
+    (iso) =>
+      new Intl.DateTimeFormat(document.documentElement.lang || "en", {
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone: "Asia/Kolkata",
+      }).format(new Date(iso)),
+    firstStart,
+  );
+  await expect(shown).toHaveText(expected);
+  await shown.click();
+  await page.locator("#booking-name").fill("Zara Zone");
+  await page.locator("#booking-email").fill("zara.zone@synthetic.test");
+  await confirmLikeAPerson(page);
+
+  await expect(page.locator("[data-booking-confirmed]")).toContainText("Asia/Kolkata");
+  const stored = await database.query<{ timeZone: string; startsAt: Date }>(
+    'SELECT "timeZone","startsAt" FROM "Booking" WHERE "bookingLinkId"=$1',
+    [link.id],
+  );
+  expect(stored.rows[0].timeZone).toBe("Asia/Kolkata");
+  expect(stored.rows[0].startsAt.toISOString()).toBe(firstStart);
+  expect(errors).toEqual([]);
+});
+
+test("two visitors pick the same time and only the first one gets it", async ({ page, database, workspace }) => {
+  const errors = collectPageErrors(page);
+  const calendarId = await connectCalendar(database, workspace, "owner@synthetic.test");
+  const link = await addBookingPage(database, workspace, calendarId, { title: "Popular call" });
+  const second = await page.context().newPage();
+  await asOwnVisitor(page);
+  await asOwnVisitor(second);
+
+  for (const [visitor, name] of [
+    [page, "First Visitor"],
+    [second, "Second Visitor"],
+  ] as const) {
+    await visitor.goto(publicPath(`/book/${link.token}`));
+    await clickHydrated(visitor.locator("[data-booking-slots] button").first());
+    await visitor.locator("#booking-name").fill(name);
+    await visitor.locator("#booking-email").fill(`${name.split(" ")[0].toLowerCase()}@synthetic.test`);
+  }
+  const taken = await page.locator("aside [data-booking-when]").innerText();
+  expect(await second.locator("aside [data-booking-when]").innerText()).toBe(taken);
+
+  await confirmLikeAPerson(page);
+  await expect(page.locator("[data-booking-confirmed]")).toContainText("You are booked");
+  await confirmLikeAPerson(second);
+
+  await expect(second.locator('#public-booking [role="alert"]')).toContainText(
+    englishMessages.PublicBooking.problem.slotTaken,
+  );
+  await expect(second.locator("[data-booking-confirmed]")).toHaveCount(0);
+  const bookings = await database.query<{ inviteeName: string }>(
+    'SELECT "inviteeName" FROM "Booking" WHERE "bookingLinkId"=$1 AND status=\'confirmed\'',
+    [link.id],
+  );
+  expect(bookings.rows.map((row) => row.inviteeName)).toEqual(["First Visitor"]);
+  await second.close();
+  expect(errors).toEqual([]);
+});
+
+test("an entry in the host's calendar closes its time, also one the sync has not seen yet", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  await asOwnVisitor(page);
+  const calendar = await connectCalendarAccount(database, workspace, "owner@synthetic.test");
+  const link = await addBookingPage(database, workspace, calendar.calendarId, { title: "Busy call" });
+
+  await page.goto(publicPath(`/book/${link.token}`));
+  const [synced, unsynced, later] = await slotStarts(page);
+  const half = 30 * 60_000;
+
+  await addCalendarEvent(database, workspace, calendar, {
+    startsAt: new Date(synced),
+    endsAt: new Date(Date.parse(synced) + half),
+  });
+  seedLocalCalendarEvent(
+    localE2eEnvironment().providerDirectory,
+    `e2e_local_${calendar.accountId}`,
+    `e2e_local_${calendar.calendarId}`,
+    {
+      object: "CalendarEvent",
+      id: `e2e_event_${randomUUID()}`,
+      title: "Made in Google a moment ago",
+      is_cancelled: false,
+      start: { type: "datetime", date_time: unsynced },
+      end: { type: "datetime", date_time: new Date(Date.parse(unsynced) + half).toISOString() },
+      transparency: "opaque",
+    },
+  );
+
+  await page.reload();
+  const shown = await slotStarts(page);
+  expect(shown).not.toContain(synced);
+  expect(shown).toContain(unsynced);
+
+  await page.locator(`[data-booking-slots] button[data-slot-start="${unsynced}"]`).click();
+  await page.locator("#booking-name").fill("Late Larry");
+  await page.locator("#booking-email").fill("late.larry@synthetic.test");
+  await confirmLikeAPerson(page);
+  await expect(page.locator('#public-booking [role="alert"]')).toContainText(
+    englishMessages.PublicBooking.problem.slotTaken,
+  );
+  expect(await bookingOf(database, link.id)).toBeUndefined();
+
+  await clickHydrated(page.locator(`[data-booking-slots] button[data-slot-start="${later}"]`));
+  await page.locator("#booking-name").fill("Late Larry");
+  await page.locator("#booking-email").fill("late.larry@synthetic.test");
+  await confirmLikeAPerson(page);
+  await expect(page.locator("[data-booking-confirmed]")).toContainText("You are booked");
+  expect(errors).toEqual([]);
+});
+
+test("a page's appearance and availability set in the editor show on the public page", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const calendar = await connectCalendarAccount(database, workspace, "owner@synthetic.test");
+  const weekNumbers = await addCalendar(database, workspace, calendar.accountId, "Kalenderwochen");
+  const link = await addBookingPage(database, workspace, calendar.calendarId, { title: "Settings call" });
+
+  const visitor = await page.context().newPage();
+  await asOwnVisitor(visitor);
+  await visitor.goto(publicPath(`/book/${link.token}`));
+  const [firstStart] = await slotStarts(visitor);
+  const firstDay = firstStart.slice(0, 10);
+  const nextDay = new Date(Date.parse(`${firstDay}T00:00:00.000Z`) + 86_400_000).toISOString().slice(0, 10);
+  // An all-day week number in the subscribed calendar shuts the first free day while that calendar is checked.
+  await addCalendarEvent(
+    database,
+    workspace,
+    { accountId: calendar.accountId, calendarId: weekNumbers },
+    {
+      startsAt: new Date(`${firstDay}T00:00:00.000Z`),
+      endsAt: new Date(`${nextDay}T00:00:00.000Z`),
+      allDay: true,
+    },
+  );
+  await visitor.reload();
+  expect((await slotStarts(visitor)).some((start) => start.startsWith(firstDay))).toBe(false);
+
+  await page.goto(appPath(workspace.slug, "/calendar?panel=booking"));
+  const panel = page.locator("[data-booking-panel]");
+  const row = panel.locator("[data-booking-link]").filter({ hasText: "Settings call" });
+  await expect(row).toBeVisible();
+  await openItemMenu(page, row.locator("[data-item-actions-trigger]"));
+  await page.locator("[data-booking-edit]").click();
+  const dialog = page.getByRole("dialog").filter({ hasNot: page.locator("[data-booking-panel]") });
+  await dialog.locator("#nameShown").click();
+  await page.getByRole("option", { name: englishMessages.Booking.appearance.name.custom, exact: true }).click();
+  await dialog.locator("#customName").fill("Acme Studio");
+  await dialog.locator("#booking-show-duration").click();
+  await expect(dialog.locator("[data-booking-preview-pane] [data-booking-name]")).toHaveText("Acme Studio");
+  await pickDate(page, dialog.locator("#booking-blocked-date"), nextDay);
+  const until = new Date(Date.parse(`${firstDay}T00:00:00.000Z`) + 40 * 86_400_000).toISOString().slice(0, 10);
+  await pickDate(page, dialog.locator("#booking-bookable-until"), until);
+  await expect(dialog.locator("#booking-bookable-until")).not.toContainText("/");
+  await expect(dialog.locator("#booking-bookable-until")).toContainText(until.slice(0, 4));
+  await expect(dialog.locator(`[data-blocked-date="${nextDay}"]`)).toBeVisible();
+  const weekNumbersBox = dialog.locator(`[data-conflict-calendar="${weekNumbers}"]`);
+  await expect(weekNumbersBox).toBeChecked();
+  await weekNumbersBox.click();
+  await expect(weekNumbersBox).not.toBeChecked();
+  await dialog.locator("#booking-link-modal-save").click();
+  await expect(page.locator("[data-sonner-toast]")).toContainText(englishMessages.Booking.saved);
+
+  const stored = await database.query<{
+    nameShown: string;
+    customName: string;
+    showDuration: boolean;
+    blockedDates: string[];
+    excludedCalendarIds: string[];
+    bookableUntil: string;
+  }>(
+    'SELECT "nameShown","customName","showDuration","blockedDates","excludedCalendarIds","bookableUntil" FROM "BookingLink" WHERE id=$1',
+    [link.id],
+  );
+  expect(stored.rows[0]).toEqual({
+    nameShown: "custom",
+    customName: "Acme Studio",
+    showDuration: false,
+    blockedDates: [nextDay],
+    excludedCalendarIds: [weekNumbers],
+    bookableUntil: until,
+  });
+
+  await visitor.reload();
+  await expect(visitor.locator("aside [data-booking-name]")).toHaveText("Acme Studio");
+  await expect(visitor.locator("aside [data-booking-duration]")).toHaveCount(0);
+  const offered = await slotStarts(visitor);
+  expect(offered.some((start) => start.startsWith(firstDay))).toBe(true);
+  expect(offered.some((start) => start.startsWith(nextDay))).toBe(false);
+  await visitor.close();
   expect(errors).toEqual([]);
 });

@@ -206,7 +206,7 @@ describe("provider-safe tool schemas", () => {
       }
     }
 
-    expect(Object.fromEntries(census)).toEqual({ uuid: 367, "date-time": 18, email: 8, uri: 7, date: 5 });
+    expect(Object.fromEntries(census)).toEqual({ uuid: 369, "date-time": 20, email: 8, uri: 7, date: 5 });
   }, 30_000);
 
   it("still enforces the real constraint through the tool's own validator", async () => {

@@ -21,7 +21,7 @@ import { MINUTE_MS } from "@/core/utils/date";
 export class ReschedulePublicBookingInteractor {
   constructor(
     private access: PublicBookingAccess,
-    private availability: Pick<BookingAvailability, "isOpen">,
+    private availability: Pick<BookingAvailability, "isOpen" | "liveBusy">,
     private reservations: Pick<BookingReservationRepo, "moveHosted" | "restoreTimes">,
     private calendars: Pick<CalendarWriteAccessRepo, "findOwnEvent">,
     private writer: Pick<CalendarEventWriter, "update">,
@@ -48,6 +48,7 @@ export class ReschedulePublicBookingInteractor {
         const event = booking.calendarEventId ? await this.calendars.findOwnEvent(booking.calendarEventId) : null;
         if (!event || event.accountStatus !== ConnectedAccountStatus.ok) return PUBLIC_BOOKING_UNAVAILABLE;
 
+        if (await this.availability.liveBusy(link, startsAt, [event.unipileEventId])) return { status: "slotTaken" };
         const own = { bookingId: booking.id, calendarEventId: booking.calendarEventId };
         const move = await this.reservations.moveHosted(
           booking.id,

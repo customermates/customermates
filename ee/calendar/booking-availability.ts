@@ -1,10 +1,11 @@
 import type { BookingReservationRepo } from "./booking-reservation.repo";
 import type { BookingLinkRow } from "./booking.schema";
 import type { BusyTimeReader } from "./busy-time.reader";
-import type { BusyInterval, FreeSlot, FreeSlotRules } from "./free-slots";
+import type { BusyInterval, FreeSlot } from "./free-slots";
+import type { LiveBusyReader } from "./live-busy.reader";
 
-import { storedWorkingHours } from "./booking-link-dto";
-import { computeFreeSlots, freeSlotWindow, isFreeSlot } from "./free-slots";
+import { bookingRules } from "./booking-rules";
+import { computeFreeSlots, freeSlotWindow, isFreeSlot, slotCollides } from "./free-slots";
 import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
 
 const SLOT_LIMIT = 500;
@@ -15,18 +16,6 @@ export type BookingSlotPage = { slots: FreeSlot[]; nextFrom: string | null };
 export type HostRunner = <T>(userId: string, work: () => Promise<T>) => Promise<T | null>;
 
 export type OwnBooking = { bookingId: string; calendarEventId: string | null };
-
-export function bookingRules(link: BookingLinkRow): FreeSlotRules {
-  return {
-    workingHours: storedWorkingHours(link.workingHours),
-    timeZone: link.timeZone,
-    durationMinutes: link.durationMinutes,
-    bufferMinutes: link.bufferMinutes,
-    minNoticeMinutes: link.minNoticeMinutes,
-    horizonDays: link.horizonDays,
-    stepMinutes: Math.min(30, link.durationMinutes),
-  };
-}
 
 export function mergeHostSlots(
   perHost: FreeSlot[][],
@@ -54,7 +43,20 @@ export class BookingAvailability {
     private busy: BusyTimeReader,
     private reservations: Pick<BookingReservationRepo, "busyForOwner">,
     private runAs: HostRunner,
+    private live: Pick<LiveBusyReader, "read">,
   ) {}
+
+  async liveBusy(link: BookingLinkRow, startsAt: Date, exceptEventIds: string[] = []): Promise<boolean> {
+    const endsAt = new Date(startsAt.getTime() + link.durationMinutes * MINUTE_MS);
+    const result = await this.live.read({
+      startsAt,
+      endsAt,
+      timeZone: link.timeZone,
+      excludedCalendarIds: link.excludedCalendarIds,
+      exceptEventIds,
+    });
+    return result.status === "checked" && slotCollides(link, result.busy, startsAt);
+  }
 
   async slots(
     link: BookingLinkRow,
@@ -119,10 +121,13 @@ export class BookingAvailability {
   async busyTimeIncomplete(links: BookingLinkRow[], now: Date): Promise<boolean> {
     const horizonDays = Math.max(0, ...links.map((link) => link.horizonDays));
     const timeZone = links[0]?.timeZone ?? "UTC";
+    const excluded = (links[0]?.excludedCalendarIds ?? []).filter((calendarId) =>
+      links.every((link) => link.excludedCalendarIds.includes(calendarId)),
+    );
     for (let day = 0; day < horizonDays; day += BUSY_WINDOW_DAYS) {
       const from = new Date(now.getTime() + day * DAY_MS);
       const to = new Date(now.getTime() + Math.min(horizonDays, day + BUSY_WINDOW_DAYS) * DAY_MS);
-      if ((await this.busy.window(from, to, timeZone)).truncated) return true;
+      if ((await this.busy.window(from, to, timeZone, excluded)).truncated) return true;
     }
 
     return false;
@@ -133,7 +138,7 @@ export class BookingAvailability {
     const lower = new Date(from.getTime() - margin);
     const upper = new Date(to.getTime() + margin);
     const [calendar, reserved] = await Promise.all([
-      this.busy.read(lower, upper, link.timeZone),
+      this.busy.read(lower, upper, link.timeZone, link.excludedCalendarIds),
       this.reservations.busyForOwner(lower, upper, own?.bookingId),
     ]);
     const others = own?.calendarEventId

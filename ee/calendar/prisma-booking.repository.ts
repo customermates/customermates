@@ -8,6 +8,7 @@ import { TenantRepository } from "@/core/base/tenant-repository";
 import { BypassTenantGuard } from "@/core/decorators/bypass-tenant.decorator";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 
+import type { StoredBrandLogo } from "@/features/workspace-brand/workspace-brand.repo";
 import type { BookingLinkRow, WorkspaceBookingLinkRow } from "./booking.schema";
 import type {
   BookingHostCandidate,
@@ -74,6 +75,17 @@ function linkSelect(now: Date) {
     enabled: true,
     assignment: true,
     inviteeChanges: true,
+    nameShown: true,
+    customName: true,
+    imageShown: true,
+    imageKey: true,
+    showDuration: true,
+    showVideo: true,
+    accentColor: true,
+    bookableFrom: true,
+    bookableUntil: true,
+    blockedDates: true,
+    excludedCalendarIds: true,
     createdAt: true,
     calendar: { select: { name: true } },
     hosts: {
@@ -81,7 +93,7 @@ function linkSelect(now: Date) {
       select: {
         userId: true,
         calendarId: true,
-        user: { select: { firstName: true, lastName: true } },
+        user: { select: { firstName: true, lastName: true, avatarUrl: true } },
         calendar: { select: { name: true } },
       },
     },
@@ -107,12 +119,17 @@ function toRow({ calendar, hosts, _count, ...link }: LinkRecord): BookingLinkRow
 }
 
 function writeData(data: Partial<BookingLinkWrite>): Prisma.BookingLinkUncheckedUpdateInput {
-  const { workingHours, questions, ...rest } = data;
+  const { workingHours, questions, image, ...rest } = data;
 
   return {
     ...rest,
     ...(workingHours !== undefined ? { workingHours: workingHours as Prisma.InputJsonValue } : {}),
     ...(questions !== undefined ? { questions: questions as Prisma.InputJsonValue } : {}),
+    ...(image === undefined
+      ? {}
+      : image === null
+        ? { image: null, imageType: null, imageKey: null }
+        : { image: image.bytes, imageType: image.type, imageKey: image.key }),
   };
 }
 
@@ -139,7 +156,7 @@ const bookingSelect = {
   cancelReason: true,
   rescheduledAt: true,
   reminderSentAt: true,
-  host: { select: { firstName: true, lastName: true, email: true } },
+  host: { select: { firstName: true, lastName: true, email: true, avatarUrl: true } },
   company: { select: { name: true, brand: { select: { accentColor: true, logoKey: true } } } },
   link: {
     select: {
@@ -151,6 +168,11 @@ const bookingSelect = {
       personTypeId: true,
       startFieldId: true,
       inviteeChanges: true,
+      nameShown: true,
+      customName: true,
+      imageShown: true,
+      imageKey: true,
+      accentColor: true,
     },
   },
 } satisfies Prisma.BookingSelect;
@@ -169,8 +191,16 @@ function toBooking({ host, link, company, answers, ...booking }: BookingRecord):
     answers: storedAnswers(answers),
     hostName: memberName(host),
     hostEmail: host.email,
+    hostAvatarUrl: host.avatarUrl,
     workspaceName: company.name,
     brand: company.brand,
+    appearance: {
+      nameShown: link.nameShown,
+      customName: link.customName,
+      imageShown: link.imageShown,
+      imageKey: link.imageKey,
+      accentColor: link.accentColor,
+    },
     linkInviteeChanges: link.inviteeChanges,
     linkToken: link.token,
     linkTitle: link.title,
@@ -314,20 +344,27 @@ export class PrismaBookingRepo extends TenantRepository implements BookingLinkRe
         company: {
           select: { name: true, deletingAt: true, brand: { select: { accentColor: true, logoKey: true } } },
         },
-        user: { select: { firstName: true, lastName: true } },
+        user: { select: { firstName: true, lastName: true, avatarUrl: true } },
       },
     });
     if (!row) return null;
 
     const { company, user, ...link } = row;
     const owner: BookingHostCandidate[] = link.calendarId
-      ? [{ userId: link.userId, name: memberName(user), calendarId: link.calendarId }]
+      ? [{ userId: link.userId, name: memberName(user), calendarId: link.calendarId, avatarUrl: user.avatarUrl }]
       : [];
     const further: BookingHostCandidate[] =
       link.assignment === BookingAssignment.roundRobin
         ? link.hosts.flatMap((host) =>
             host.calendarId && host.userId !== link.userId
-              ? [{ userId: host.userId, name: memberName(host.user), calendarId: host.calendarId }]
+              ? [
+                  {
+                    userId: host.userId,
+                    name: memberName(host.user),
+                    calendarId: host.calendarId,
+                    avatarUrl: host.user.avatarUrl,
+                  },
+                ]
               : [],
           )
         : [];
@@ -335,11 +372,23 @@ export class PrismaBookingRepo extends TenantRepository implements BookingLinkRe
     return {
       ...toRow(link),
       hostName: memberName(user),
+      hostAvatarUrl: user.avatarUrl,
       workspaceName: company.name,
       brand: company.brand,
       companyDeleting: company.deletingAt !== null,
       hostCandidates: [...owner, ...further],
     };
+  }
+
+  @BypassTenantGuard
+  async findImageByKeyUnscoped(imageKey: string): Promise<StoredBrandLogo | null> {
+    const row = await this.prisma.bookingLink.findUnique({
+      where: { imageKey },
+      select: { image: true, imageType: true },
+    });
+    if (!row?.image || !row.imageType) return null;
+
+    return { bytes: row.image, type: row.imageType };
   }
 
   private lockHost() {

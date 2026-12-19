@@ -70,7 +70,9 @@ Una página de reserva es un enlace público que cualquiera puede abrir sin cuen
 
 Gestiónalas en el [Calendario](app:calendar): el botón **Páginas de reservas** de la barra superior abre un panel con una fila por página. Una fila muestra el nombre, la duración de la reunión, el enlace público con un botón para copiarlo, el interruptor **Aceptar reservas** y **Editar**; **Nueva página de reservas** crea una. El calendario que recibe las reservas se conecta en [Canales y calendarios](app:settings/channels). La antigua entrada Páginas de reserva de los ajustes ya no existe, y su enlace antiguo abre este panel. Los administradores ven además las páginas de todos los miembros del espacio de trabajo, agrupadas por propietario; pueden abrirlas y copiarlas, pero solo el propietario cambia una página. Mientras editas una página, una vista previa junto a los campos muestra lo que ven los visitantes, con los horarios libres calculados a partir de tu horario de trabajo (en una pantalla estrecha la vista previa queda en una sección bajo los campos). Las franjas ocupadas de tu calendario solo se aplican en la página publicada.
 
-El logotipo y el color de acento de tu espacio de trabajo aparecen en cada página de reservas, en la página donde los visitantes cancelan o cambian la cita y en la vista previa. Defínelos una vez en **Imagen de marca**, dentro de [General](app:settings/general): sube una imagen PNG, JPEG o WebP de hasta 512 KB y elige un color. Sin ellos, la página muestra las iniciales y los colores estándar.
+El logotipo y el color de acento de tu espacio de trabajo aparecen en cada página de reservas, en la página donde los visitantes cancelan o cambian la cita y en la vista previa. Defínelos una vez en **Imagen de marca**, dentro de [General](app:settings/general): sube una imagen PNG, JPEG o WebP de hasta 512 KB y elige un color. Sin ellos, la página muestra las iniciales y los colores estándar. Cada página puede mostrar otro nombre, otra imagen u otro color; consulta [cómo se ve una página de reservas](#booking-page-appearance).
+
+La página aparece centrada sobre el mismo fondo que la página de inicio de sesión y conserva toda su altura, así que en una pantalla pequeña la página se desplaza y no se corta ningún horario. En un móvil, el calendario ocupa todo el ancho, los horarios aparecen de tres en tres debajo y al tocar un día la página se desplaza hasta sus horarios; en una tableta, el calendario y los horarios aparecen uno al lado del otro bajo el título, y en un ordenador los detalles, el calendario y los horarios forman tres columnas.
 
 ### ¿Qué puedo configurar en una página de reserva? [#booking-page-settings]
 
@@ -82,13 +84,34 @@ El logotipo y el color de acento de tu espacio de trabajo aparecen en cada pági
 - Un mensaje que se muestra tras la reserva.
 - **Los visitantes pueden cancelar y reprogramar**, activado por defecto.
 - **Compartir esta página con compañeros (round robin)** y los compañeros que son anfitriones contigo, si eres administrador.
+- En **Apariencia**: el nombre y la imagen que se muestran, el color de acento y si se muestran la duración de la reunión y el proveedor de vídeo (consulta [cómo se ve una página de reservas](#booking-page-appearance)).
+- En **Disponibilidad**: **Reservable desde** y **Reservable hasta**, las fechas bloqueadas y los calendarios en los que se comprueban conflictos (consulta [cuándo se puede reservar](#booking-page-availability)).
 - El interruptor **Aceptar reservas**.
 
 Desactiva **Aceptar reservas** para pausar una página sin eliminarla. Eliminar una página borra su enlace y su historial de reservas; las reuniones ya reservadas siguen en tu calendario.
 
+### ¿Cómo se ve una página de reservas? [#booking-page-appearance]
+
+En **Apariencia** eliges, para cada página:
+
+- **Nombre mostrado**: el anfitrión, el espacio de trabajo, ambos (el anfitrión arriba y el espacio de trabajo debajo, la opción predeterminada), tu propio texto de hasta 80 caracteres o ningún nombre. Una página round robin no conoce a su anfitrión hasta que alguien reserva, así que ahí muestra el espacio de trabajo.
+- **Imagen**: el logotipo del espacio de trabajo (la opción predeterminada), la foto de perfil del anfitrión, una imagen que subas para esta página (PNG, JPEG o WebP, hasta 512 KB), las iniciales o ninguna imagen. Si falta el logotipo o la foto, se muestran las iniciales.
+- **Color de acento**: vacío usa el color del espacio de trabajo de **Imagen de marca**; un color propio cambia los botones y el día elegido solo de esta página.
+- **Mostrar en la página**: la duración de la reunión y el proveedor de vídeo (Google Meet o Microsoft Teams, según el calendario que recibe los eventos).
+
+El mismo nombre y la misma imagen aparecen en la confirmación después de reservar, en la página donde los visitantes cancelan o cambian la cita y en los correos de confirmación, recordatorio, cambio de horario y cancelación. Con la opción predeterminada, las páginas existentes y sus correos se ven como antes.
+
+### ¿Cómo limito cuándo se puede reservar? [#booking-page-availability]
+
+En **Disponibilidad**:
+
+- **Reservable desde** y **Reservable hasta** limitan la página a un periodo, ambos opcionales y en la zona horaria de la página. Cuando **Reservable desde** está en el futuro, **Reservable con antelación** cuenta desde esa fecha.
+- Las **Fechas bloqueadas** son días sueltos sin horarios, por ejemplo festivos.
+- **Comprobar conflictos en estos calendarios** muestra todos los calendarios sincronizados de los anfitriones de la página, todos marcados. Desmarca un calendario cuyas entradas no deban bloquear horarios, por ejemplo un calendario suscrito de números de semana o de festivos cuyas entradas de todo el día cerrarían días enteros. Un calendario sincronizado más tarde queda marcado automáticamente. En una página round robin, los calendarios de cada anfitrión aparecen bajo su nombre, y cada anfitrión se comprueba con sus propios calendarios marcados.
+
 ### ¿Qué pasa cuando alguien reserva? [#booking-page-visitors]
 
-El visitante ve los horarios libres de tu calendario sincronizado, en su propia zona horaria. El calendario llega tan lejos como permite la página, y los meses siguientes se cargan cuando el visitante avanza. El tiempo ocupado oculta horarios, y dos reservas no pueden solaparse porque primero se reserva el horario. Una entrada que tu calendario muestra como libre no oculta horarios, y una entrada de todo el día mostrada como ocupada oculta todo su día. De las entradas sincronizadas antes de esta distinción, una con hora cuenta como ocupada y una de todo el día no oculta nada. Solo cuentan los calendarios de tus propias cuentas conectadas, no una cuenta que un compañero haya compartido con el espacio de trabajo. Una reserva, y una reunión programada aquí y vinculada a un registro, cuenta siempre como ocupada, aunque tu calendario la muestre como libre. Si tu calendario no se puede leer por completo, porque tiene demasiadas entradas o una entrada periódica que no se puede calcular, la página no ofrece horarios en los días afectados y el panel **Páginas de reservas** te lo indica. El visitante escribe su nombre y su correo, responde a tus preguntas y confirma. Entonces la aplicación crea el evento de calendario con el visitante como asistente (Google o Microsoft envía la invitación), busca o crea a la persona por su correo, crea el registro de la reserva y vincula el evento a ambos. Cada reserva también produce el evento `form.submitted` con la reserva como contenido, al que las reglas pueden reaccionar. Recibes una notificación por cada reserva nueva, y la fila de la página en el panel **Páginas de reservas** muestra sus próximas reservas.
+El visitante ve los horarios libres de tu calendario sincronizado, en la zona horaria de su dispositivo; el selector de zona horaria bajo el calendario los muestra en cualquier otra zona, en la página de reservas y al cambiar de horario. El calendario llega tan lejos como permite la página, y los meses siguientes se cargan cuando el visitante avanza. Un mes sin horarios libres lo indica y ofrece el siguiente día libre. El tiempo ocupado oculta horarios, y dos reservas no pueden solaparse porque primero se reserva el horario. Una entrada que tu calendario muestra como libre no oculta horarios, y una entrada de todo el día mostrada como ocupada oculta todo su día. De las entradas sincronizadas antes de esta distinción, una con hora cuenta como ocupada y una de todo el día no oculta nada. Solo cuentan los calendarios de tus propias cuentas conectadas, no una cuenta que un compañero haya compartido con el espacio de trabajo, y solo los que la página comprueba en busca de conflictos. Justo antes de guardar una reserva o un cambio de horario, la aplicación también pregunta directamente a Google o Microsoft si el horario sigue libre, así que una entrada creada en tu calendario segundos antes se respeta incluso antes de sincronizarse. Si no se puede contactar con el proveedor, decide el calendario sincronizado y las reservas siguen funcionando. Una reserva, y una reunión programada aquí y vinculada a un registro, cuenta siempre como ocupada, aunque tu calendario la muestre como libre. Si tu calendario no se puede leer por completo, porque tiene demasiadas entradas o una entrada periódica que no se puede calcular, la página no ofrece horarios en los días afectados y el panel **Páginas de reservas** te lo indica. El visitante escribe su nombre y su correo, responde a tus preguntas y confirma. Entonces la aplicación crea el evento de calendario con el visitante como asistente (Google o Microsoft envía la invitación), busca o crea a la persona por su correo, crea el registro de la reserva y vincula el evento a ambos. Cada reserva también produce el evento `form.submitted` con la reserva como contenido, al que las reglas pueden reaccionar. Recibes una notificación por cada reserva nueva, y la fila de la página en el panel **Páginas de reservas** muestra sus próximas reservas.
 
 Las páginas de reserva se protegen solas: límites de solicitudes por visitante y por enlace, un campo trampa oculto (honeypot), un máximo de 3 reservas próximas por dirección de correo y página, un máximo de 50 reservas por página en 24 horas, y límites en el tamaño de los datos enviados. La invitación lleva el título de la página, el nombre del visitante sin enlaces y la dirección de correo; las respuestas se quedan en el registro de la reserva.
 
@@ -100,7 +123,7 @@ Si mueves o eliminas el evento en tu propio calendario, la reserva lo sigue: un 
 
 También puedes cambiar una reserva tú mismo. En el panel **Páginas de reservas**, cada reserva próxima tiene **Reprogramar** y **Cancelar reserva**: muévela a otro horario libre de la misma página o cancélala con un motivo opcional. Pueden hacerlo el anfitrión de la reserva, el propietario de la página y los administradores. Funciona como el cambio hecho por el visitante: el evento de calendario se actualiza, se produce `booking.changed` y se avisa al visitante.
 
-El visitante recibe un correo después de reservar, después de cada cambio de horario y después de una cancelación, la haga quien la haga, y un recordatorio unas 24 horas antes de la reunión. Estos correos muestran el logotipo y el color de acento de tu espacio de trabajo, están escritos en el idioma en el que reservó el visitante e incluyen el enlace **Cancelar o reprogramar** cuando la página lo permite. Las respuestas llegan al anfitrión.
+El visitante recibe un correo después de reservar, después de cada cambio de horario y después de una cancelación, la haga quien la haga, y un recordatorio unas 24 horas antes de la reunión. Estos correos muestran el nombre, la imagen y el color de acento de la página (consulta [cómo se ve una página de reservas](#booking-page-appearance)), están escritos en el idioma en el que reservó el visitante e incluyen el enlace **Cancelar o reprogramar** cuando la página lo permite. Las respuestas llegan al anfitrión.
 
 ### ¿Cómo funciona una página de reservas con round robin? [#booking-page-round-robin]
 
@@ -112,7 +135,13 @@ Lo mismo que para programar reuniones: una cuenta de Google o Microsoft conectad
 
 ### ¿Puede un agente gestionar páginas de reserva? [#booking-page-agents]
 
-Sí, con la herramienta MCP `manage_booking_links`, cuyas acciones son `list`, `get`, `save` y `delete`. Como las demás herramientas de mensajería, requiere Pro o superior y Customermates Cloud. Los esquemas exactos están en el [catálogo de MCP](/docs/mcp#tool-catalog).
+Sí. Todo lo que hacen el panel y el editor está disponible con la herramienta MCP `manage_booking_links`:
+
+- `list`, `get`, `save` y `delete` leen, crean, cambian, pausan (`enabled` en false) y eliminan páginas, con todos los ajustes de apariencia y disponibilidad. `save` con una `image` en base64 sube una imagen para la página, y `conflictCalendars` muestra en cada página los calendarios que `excludedCalendarIds` puede desmarcar.
+- `upcoming` muestra las próximas reservas, `slots` busca horarios libres para una de ellas, y `reschedule_booking` y `cancel_booking` la mueven o la cancelan; el visitante recibe un correo.
+- El logotipo y el color de acento del espacio de trabajo se leen y cambian con las acciones `brand` y `save_brand` de `manage_forms`, que también funcionan en instalaciones autoalojadas.
+
+Como las demás herramientas de mensajería, requiere Pro o superior y Customermates Cloud. Un valor rechazado indica el campo y lo que necesita, por ejemplo una fecha como `YYYY-MM-DD`. Los esquemas exactos están en el [catálogo de MCP](/docs/mcp#tool-catalog).
 
 ## Para agentes [#tips-for-agents]
 

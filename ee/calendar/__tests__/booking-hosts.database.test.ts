@@ -95,6 +95,16 @@ function linkData(calendarId: string, assignment: "single" | "roundRobin" = "rou
     enabled: true,
     assignment,
     inviteeChanges: true,
+    nameShown: "hostAndWorkspace" as const,
+    customName: null,
+    imageShown: "workspaceLogo" as const,
+    showDuration: true,
+    showVideo: true,
+    accentColor: null,
+    bookableFrom: null,
+    bookableUntil: null,
+    blockedDates: [],
+    excludedCalendarIds: [],
   };
 }
 

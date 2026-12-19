@@ -58,11 +58,12 @@ export const BookingPanel = observer(function BookingPanel({ state, onClose }: P
   const upcoming = ready?.upcoming ?? NO_BOOKINGS;
   const setup = ready?.setup ?? null;
   const hostCandidates = ready?.hostCandidates;
+  const calendarChoices = ready?.calendarChoices;
 
   useEffect(() => store.sync(links), [store, links]);
   useEffect(() => {
-    if (setup) modal.configure(setup, actions.refresh, hostCandidates, readOnly);
-  }, [modal, setup, actions, hostCandidates, readOnly]);
+    if (setup) modal.configure(setup, actions.refresh, hostCandidates, readOnly, calendarChoices);
+  }, [modal, setup, actions, hostCandidates, readOnly, calendarChoices]);
 
   const { groups } = store;
   const canCreate = canCreateBookingPage(state);

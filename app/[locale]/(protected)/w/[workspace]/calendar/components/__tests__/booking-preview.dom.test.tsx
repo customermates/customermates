@@ -54,7 +54,7 @@ async function renderPreview(setup: BookingSetup = READY_SETUP) {
   modal = observable({ form: bookingForm(), setup });
   harness.rootStore = {
     bookingLinkModalStore: modal,
-    userStore: { user: { firstName: "Test", lastName: "User" } },
+    userStore: { user: { firstName: "Test", lastName: "User", avatarUrl: null } },
     workspacesStore: { current: { name: "Acme" } },
   };
   await act(async () => {
@@ -105,10 +105,10 @@ describe("BookingPreview", () => {
       brand: { accentColor: "#1d4ed8", logoUrl: "/api/brand/logo/logo_key_abcdefghijkl" },
     });
     const frame = container.querySelector<HTMLElement>("[data-booking-preview]");
-    expect(container.querySelector("aside img[data-brand-logo]")?.getAttribute("src")).toBe(
+    expect(container.querySelector('aside img[data-booking-image="logo"]')?.getAttribute("src")).toBe(
       "/api/brand/logo/logo_key_abcdefghijkl",
     );
-    expect(container.querySelector<HTMLImageElement>("aside img[data-brand-logo]")?.alt).toBe("Acme");
+    expect(container.querySelector<HTMLImageElement>('aside img[data-booking-image="logo"]')?.alt).toBe("Acme");
     expect(frame?.style.getPropertyValue("--primary")).toBe("#1d4ed8");
     expect(frame?.style.getPropertyValue("--primary-foreground")).toBe("white");
   });
@@ -176,16 +176,20 @@ describe("PublicBookingView on the live page", () => {
     description: null,
     durationMinutes: 30,
     horizonDays: 90,
+    horizonEndsAt: "2027-02-08T09:00:00.000Z",
     timeZone: "UTC",
-    workspaceName: "Acme",
-    hostName: "Test User",
-    team: false,
-    withVideo: false,
+    identity: { primary: "Test User", secondary: "Acme", image: { kind: "initials", name: "Test User" } },
+    showDuration: true,
+    video: null,
     questions: [],
     renderToken: "render",
     brand: null,
   };
   const BRAND = { accentColor: "#fde047", logoUrl: "/api/brand/logo/logo_key_abcdefghijkl" };
+  const LOGO_IDENTITY = {
+    ...LIVE_PAGE.identity,
+    image: { kind: "image" as const, url: BRAND.logoUrl, shape: "logo" as const, alt: "Acme" },
+  };
   const slotIn = (days: number) => {
     const startsAt = new Date(Date.now() + days * DAY_MS).toISOString();
     return { startsAt, endsAt: new Date(Date.parse(startsAt) + 30 * 60_000).toISOString() };
@@ -221,14 +225,15 @@ describe("PublicBookingView on the live page", () => {
 
   it("shows the workspace's logo instead of the initials and sets the accent colour on the frame only", async () => {
     harness.readSlots.mockResolvedValue({ status: "available", timeZone: "UTC", slots: [slotIn(2)], nextFrom: null });
-    await renderLive({ ...LIVE_PAGE, brand: BRAND });
+    await renderLive({ ...LIVE_PAGE, brand: BRAND, identity: LOGO_IDENTITY });
 
     const frame = container.querySelector<HTMLElement>("#public-booking");
-    const logo = container.querySelector<HTMLImageElement>("aside img[data-brand-logo]");
+    const logo = container.querySelector<HTMLImageElement>('aside img[data-booking-image="logo"]');
     expect(logo?.getAttribute("src")).toBe(BRAND.logoUrl);
     expect(logo?.alt).toBe("Acme");
     expect(container.querySelector('aside [data-slot="avatar"]')).toBeNull();
-    expect(container.querySelector("aside")?.textContent).toContain("Test User · Acme");
+    expect(container.querySelector("aside [data-booking-name]")?.textContent).toBe("Test User");
+    expect(container.querySelector("aside [data-booking-identity]")?.textContent).toContain("Acme");
     expect(frame?.dataset.brandAccent).toBe("#fde047");
     expect(frame?.style.getPropertyValue("--primary")).toBe("#fde047");
     expect(frame?.style.getPropertyValue("--primary-foreground")).toBe("black");
@@ -254,7 +259,7 @@ describe("PublicBookingView on the live page", () => {
       manageUrl: null,
       successMessage: null,
     });
-    await renderLive({ ...LIVE_PAGE, brand: { ...BRAND, accentColor: "#1d4ed8" } });
+    await renderLive({ ...LIVE_PAGE, identity: LOGO_IDENTITY, brand: { ...BRAND, accentColor: "#1d4ed8" } });
     act(() => slotButtons()[0].click());
     await act(async () => {
       container
@@ -265,7 +270,7 @@ describe("PublicBookingView on the live page", () => {
     await settle();
 
     const frame = container.querySelector<HTMLElement>("#public-booking");
-    expect(container.querySelector("[data-booking-confirmed] img[data-brand-logo]")?.getAttribute("src")).toBe(
+    expect(container.querySelector("[data-booking-confirmed] img[data-booking-image]")?.getAttribute("src")).toBe(
       BRAND.logoUrl,
     );
     expect(frame?.style.getPropertyValue("--primary")).toBe("#1d4ed8");
@@ -284,8 +289,8 @@ describe("PublicBookingView on the live page", () => {
 
     expect(harness.readSlots).toHaveBeenCalledExactlyOnceWith({ token: "tok_abcdefghijklmnop", days: 31 });
     expect(slotButtons()).toHaveLength(1);
-    const horizon = Date.parse(container.querySelector<HTMLElement>("[data-day-picker]")?.dataset.endMonth ?? "");
-    expect(Math.round((horizon - Date.now()) / DAY_MS)).toBe(90);
+    const lastMonth = new Date(container.querySelector<HTMLElement>("[data-day-picker]")?.dataset.endMonth ?? "");
+    expect([lastMonth.getFullYear(), lastMonth.getMonth(), lastMonth.getDate()]).toEqual([2027, 1, 1]);
 
     act(() => container.querySelector<HTMLButtonElement>("[data-later-month]")?.click());
     await settle();

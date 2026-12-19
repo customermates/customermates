@@ -13,6 +13,8 @@ const spies = vi.hoisted(() => ({
   editor: vi.fn(),
   upsert: vi.fn(),
   disable: vi.fn(),
+  brand: vi.fn(),
+  saveBrand: vi.fn(),
 }));
 
 vi.mock("next-intl/server", () => ({
@@ -28,6 +30,8 @@ vi.mock("@/core/di", () => ({
   getGetPublicFormEditorInteractor: () => ({ invoke: spies.editor }),
   getUpsertPublicFormInteractor: () => ({ invoke: spies.upsert }),
   getDisablePublicFormInteractor: () => ({ invoke: spies.disable }),
+  getGetWorkspaceBrandInteractor: () => ({ invoke: spies.brand }),
+  getSaveWorkspaceBrandInteractor: () => ({ invoke: spies.saveBrand }),
 }));
 
 import { CustomErrorCode } from "@/core/validation/validation.types";
@@ -164,10 +168,32 @@ describe("manage_forms", () => {
     expect(typeof result === "string" || "structuredContent" in result).toBe(false);
   });
 
+  it("reads and changes the workspace logo and accent colour", async () => {
+    const brand = { accentColor: "#1d4ed8", logoUrl: "/api/brand/logo/logo_key_abcdefghijkl" };
+    spies.brand.mockResolvedValue({ ok: true, data: brand });
+    spies.saveBrand.mockResolvedValue({ ok: true, data: brand });
+
+    const read = await run({ action: "brand" });
+    await run({ action: "save_brand", accentColor: "#1d4ed8", logo: "iVBORw0KGgo=" });
+    await run({ action: "save_brand", logo: null });
+
+    expect(structured(read)).toEqual({ brand });
+    expect(manageFormsTool.outputSchema.safeParse(structured(read)).success).toBe(true);
+    expect(spies.saveBrand.mock.calls).toEqual([[{ accentColor: "#1d4ed8", logo: "iVBORw0KGgo=" }], [{ logo: null }]]);
+  });
+
+  it("refuses a colour that is not #rrggbb before saving the brand", () => {
+    const parsed = manageFormsTool.inputSchema.safeParse({ action: "save_brand", accentColor: "blue" });
+
+    expect(parsed.success).toBe(false);
+    expect(parsed.error?.issues[0]?.path).toEqual(["accentColor"]);
+  });
+
   it("documents the keys of every action in its description", () => {
     const description = manageFormsTool.inputSchema.shape.action.description ?? "";
 
-    for (const action of ["list", "get", "fields", "create", "update", "disable"])
+    expect(description).toContain("brand takes no keys");
+    for (const action of ["list", "get", "fields", "create", "update", "disable", "save_brand"])
       expect(description).toMatch(new RegExp(`${action}: [a-zA-Z, ]+`, "u"));
   });
 });

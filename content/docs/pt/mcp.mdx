@@ -478,9 +478,9 @@ Lê e altera o seu calendário pessoal: options lista as listas com campos de da
 
 #### `manage_forms`
 
-Uma única ferramenta com um seletor `action`: list, get, fields, create, update, disable. Um formulário é uma página pública, com um código de incorporação em iframe, que permite a qualquer pessoa adicionar um registro a uma lista sem fazer login. `fields` retorna os campos que um formulário pode usar e as listas de pessoas das quais ele pode vincular uma pessoa (encontrada ou criada por e-mail, uma pessoa por e-mail); leia antes de create. create e update recebem toda a definição em `config`: título, descrição, rótulo do botão, campos com rótulo, texto de ajuda e indicador de obrigatório, texto de consentimento com link de privacidade, mensagem de sucesso ou redirecionamento e idioma; update a substitui e disable desativa o link na hora. Uma lista tem um formulário. Os envios criam o registro como o membro que ativou o formulário por último, com o formulário como origem. O plano Free limita os envios por mês e exibe um selo. Exige Criar em Links públicos e links públicos permitidos nas configurações do espaço de trabalho.
+Uma única ferramenta com um seletor `action`: list, get, fields, create, update, disable, brand, save_brand. brand e save_brand leem e alteram o logotipo e a cor de destaque do espaço de trabalho que formulários, páginas de agendamento e seus e-mails mostram. Um formulário é uma página pública, com um código de incorporação em iframe, que permite a qualquer pessoa adicionar um registro a uma lista sem fazer login. `fields` retorna os campos que um formulário pode usar e as listas de pessoas das quais ele pode vincular uma pessoa (encontrada ou criada por e-mail, uma pessoa por e-mail); leia antes de create. create e update recebem toda a definição em `config`: título, descrição, rótulo do botão, campos com rótulo, texto de ajuda e indicador de obrigatório, texto de consentimento com link de privacidade, mensagem de sucesso ou redirecionamento e idioma; update a substitui e disable desativa o link na hora. Uma lista tem um formulário. Os envios criam o registro como o membro que ativou o formulário por último, com o formulário como origem. O plano Free limita os envios por mês e exibe um selo. Exige Criar em Links públicos e links públicos permitidos nas configurações do espaço de trabalho.
 
-**Irreversível ou exclui dados.** Obrigatório: `action`. Opcional: `id`, `typeId`, `name`, `enabled`, `config`.
+**Irreversível ou exclui dados.** Obrigatório: `action`. Opcional: `id`, `typeId`, `name`, `enabled`, `config`, `accentColor`, `logo`.
 {/* /mcp-catalog */}
 
 ### Base de conhecimento [#workspace-wiki]
@@ -580,9 +580,9 @@ Cria, move e cancela reuniões no calendário do Google ou da Microsoft conectad
 
 #### `manage_booking_links`
 
-Lista, cria, altera e exclui páginas de agendamento públicas com as quais qualquer pessoa pode agendar uma reunião no calendário de quem chama.
+Lista, cria, altera, pausa e exclui páginas de agendamento públicas com as quais qualquer pessoa pode agendar uma reunião no calendário de quem chama, com aparência e disponibilidade; lista, reagenda e cancela os próximos agendamentos.
 
-**Irreversível ou exclui dados.** Obrigatório: `action`. Opcional: `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Irreversível ou exclui dados.** Obrigatório: `action`. Opcional: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Publicações sociais [#social-posts]

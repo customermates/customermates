@@ -3,17 +3,32 @@ import { z } from "zod";
 import type { McpTool } from "./mcp-tool";
 
 import {
+  getCancelHostedBookingInteractor,
   getCancelMeetingInteractor,
   getDeleteBookingLinkInteractor,
   getGetBookingLinkByIdInteractor,
   getGetBookingLinksInteractor,
   getGetFreeSlotsInteractor,
+  getGetHostedBookingSlotsInteractor,
   getGetMeetingOptionsInteractor,
+  getGetUpcomingBookingsInteractor,
+  getRescheduleHostedBookingInteractor,
   getSaveBookingLinkInteractor,
   getScheduleMeetingInteractor,
   getUpdateMeetingInteractor,
 } from "@/core/di";
-import { BOOKING_ASSIGNMENTS, BookingLinkSchema, SaveBookingLinkSchema } from "@/ee/calendar/booking.schema";
+import {
+  BOOKING_ASSIGNMENTS,
+  BOOKING_IMAGE_SHOWN,
+  BOOKING_NAME_SHOWN,
+  BookingLinkSchema,
+  CancelHostedBookingSchema,
+  HostedBookingChangeSchema,
+  HostedBookingSlotsSchema,
+  RescheduleHostedBookingSchema,
+  SaveBookingLinkSchema,
+  UpcomingBookingSchema,
+} from "@/ee/calendar/booking.schema";
 import {
   FreeSlotsSchema,
   MeetingActionListSchema,
@@ -25,7 +40,8 @@ import {
 } from "@/ee/calendar/meeting.schema";
 import { RecordRefSchema } from "@/features/records/record-model.schema";
 
-import { mcpValidationFailure, runInteractor, toonResult } from "./utils";
+import { untrustedText } from "./untrusted-record-content";
+import { mcpValidationFailure, runInteractor, toonResult, untrustedToonResult } from "./utils";
 
 const SCHEDULE_ACTIONS = ["options", "slots", "create", "update", "cancel"] as const;
 
@@ -171,18 +187,60 @@ function updateFields(fields: Record<string, unknown>) {
   );
 }
 
-const BOOKING_ACTIONS = ["list", "get", "save", "delete"] as const;
+const BOOKING_ACTIONS = [
+  "list",
+  "get",
+  "save",
+  "delete",
+  "upcoming",
+  "slots",
+  "cancel_booking",
+  "reschedule_booking",
+] as const;
 
 const ManageBookingLinksToolSchema = z
   .object({
     action: z
       .enum(BOOKING_ACTIONS)
       .describe(
-        "list returns the caller's booking links; get: id; save: id, calendarId, title, description, durationMinutes, bufferMinutes, minNoticeMinutes, horizonDays, timeZone, workingHours, withVideo, personTypeId, personRelationshipId, recordTypeId, startFieldId, questions, successMessage, enabled, assignment, inviteeChanges, hostUserIds; delete: id.",
+        "list returns the caller's booking links; get: id; save: id, calendarId, title, description, durationMinutes, bufferMinutes, minNoticeMinutes, horizonDays, timeZone, workingHours, withVideo, personTypeId, personRelationshipId, recordTypeId, startFieldId, questions, successMessage, enabled, assignment, inviteeChanges, hostUserIds, nameShown, customName, imageShown, image, showDuration, showVideo, accentColor, bookableFrom, bookableUntil, blockedDates, excludedCalendarIds; delete: id; upcoming returns the upcoming bookings; slots: bookingId, from, days; cancel_booking: bookingId, reason; reschedule_booking: bookingId, startsAt.",
       ),
     id: SaveBookingLinkSchema.shape.id.describe(
       "get, delete and save: the booking link; omit it on save to create a new link.",
     ),
+    bookingId: z
+      .uuid()
+      .optional()
+      .describe("slots, cancel_booking and reschedule_booking: a booking from the upcoming action."),
+    reason: CancelHostedBookingSchema.shape.reason
+      .optional()
+      .describe("cancel_booking only: shown to the visitor in the cancellation email; empty sends none."),
+    startsAt: RescheduleHostedBookingSchema.shape.startsAt
+      .optional()
+      .describe("reschedule_booking only: the new start, one of the times the slots action returns."),
+    from: z.iso.datetime({ offset: true }).optional().describe("slots only: the first instant to consider."),
+    days: z.number().int().min(1).max(31).optional().describe("slots only: how many days to search, 14 by default."),
+    nameShown: z.enum(BOOKING_NAME_SHOWN).optional(),
+    customName: z.string().nullable().optional(),
+    imageShown: z.enum(BOOKING_IMAGE_SHOWN).optional(),
+    image: z
+      .string()
+      .nullable()
+      .optional()
+      .describe(
+        "save only: the page image as base64, PNG, JPEG or WebP, at most 512 KB; set imageShown to uploaded to show it. Null removes it.",
+      ),
+    showDuration: z.boolean().optional(),
+    showVideo: z.boolean().optional(),
+    accentColor: z
+      .string()
+      .nullable()
+      .optional()
+      .describe("save only: the page's own colour as #rrggbb, null for the workspace colour."),
+    bookableFrom: z.string().nullable().optional(),
+    bookableUntil: z.string().nullable().optional(),
+    blockedDates: z.array(z.string()).optional(),
+    excludedCalendarIds: z.array(z.uuid()).optional(),
     calendarId: z.uuid().optional(),
     title: z.string().optional(),
     description: z.string().nullable().optional(),
@@ -212,6 +270,12 @@ const ManageBookingLinksOutputSchema = z
     items: z.array(BookingLinkSchema).optional(),
     bookingLink: BookingLinkSchema.optional(),
     deleted: z.object({ id: z.uuid(), deleted: z.literal(true) }).optional(),
+    bookings: z.array(UpcomingBookingSchema).optional(),
+    timeZone: HostedBookingSlotsSchema.shape.timeZone.optional(),
+    slots: HostedBookingSlotsSchema.shape.slots.optional(),
+    nextFrom: HostedBookingSlotsSchema.shape.nextFrom.optional(),
+    change: HostedBookingChangeSchema.optional(),
+    untrustedTextHandling: z.string().optional(),
   })
   .strict();
 
@@ -219,29 +283,62 @@ export const manageBookingLinksTool = {
   name: "manage_booking_links",
   title: "Manage public booking pages",
   description:
-    "Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. " +
+    "Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account, and lists, moves and cancels the bookings made on them. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. " +
     "A booking link carries the meeting duration, a buffer, minimum notice, how many days ahead slots are offered, working hours in a time zone, an optional video link and the visitor questions. " +
     "Each question is a field of recordTypeId, the list that receives one record per booking; personTypeId names the list whose record is found or created for the visitor, one per email, and personRelationshipId the relationship of the booking list that links each booking record to that person (null links nothing). " +
     "calendarId is the id of one of the caller's writable calendars; personTypeId, personRelationshipId, recordTypeId and startFieldId are the stable ids of lists, relationships and fields of the record model. save with an id changes only the keys sent, and questions and workingHours replace the whole value. " +
     "The page shows free slots from the synced calendars and creates the calendar event, the Person and the record when someone books; every booking also emits the form.submitted event, so rules can react. " +
     "assignment roundRobin with hostUserIds (administrators only, members with a connected calendar) shares a page: a time is offered when any host is free and the free host with the fewest upcoming bookings gets the meeting. With inviteeChanges the visitor can cancel or move the booking through a private link in the invitation; a cancelled or moved booking emits the booking.changed event. " +
-    "delete permanently removes the link and its booking history; meetings already booked stay in the calendar.",
+    "Appearance: nameShown, customName, imageShown (with image for an uploaded picture), showDuration, showVideo and accentColor decide what the page, its confirmation, its manage page and the confirmation, reminder, reschedule and cancellation emails show. " +
+    "Availability: bookableFrom and bookableUntil (dates in the page's time zone), blockedDates and excludedCalendarIds; conflictCalendars on each link lists every synced calendar of its hosts and whether it is checked. All calendars are checked unless excluded, also on roundRobin pages, where each host's own calendars are listed separately. Right before a booking or a move is committed the hosts' Google or Microsoft calendar is also read live; when the provider cannot be reached the synced calendar decides. " +
+    "enabled false pauses a page. delete permanently removes the link and its booking history; meetings already booked stay in the calendar. " +
+    "upcoming lists the upcoming bookings of the caller's pages (an administrator sees the whole workspace); slots returns free times to move one booking to, reschedule_booking moves it and cancel_booking cancels it, and both change the host's calendar and email the visitor.",
   annotations: {
     readOnlyHint: false,
     idempotentHint: false,
     destructiveHint: true,
-    openWorldHint: false,
+    openWorldHint: true,
   },
   inputSchema: ManageBookingLinksToolSchema,
   outputSchema: ManageBookingLinksOutputSchema,
   execute: (input: unknown) => {
     const parsed = ManageBookingLinksToolSchema.safeParse(input);
     if (!parsed.success) return mcpValidationFailure(parsed.error);
-    const { action, id, ...fields } = parsed.data;
+    const { action, id, bookingId, reason, startsAt, from, days, ...fields } = parsed.data;
 
     if (action === "list") {
       return runInteractor(getGetBookingLinksInteractor().invoke(), (data) =>
         toonResult({ action, items: data.items }),
+      );
+    }
+    if (action === "upcoming") {
+      return runInteractor(getGetUpcomingBookingsInteractor().invoke(), (data) =>
+        untrustedToonResult({
+          action,
+          bookings: data.items.map((booking) => ({ ...booking, inviteeName: untrustedText(booking.inviteeName) })),
+        }),
+      );
+    }
+    if (action === "slots") {
+      return runInteractor(
+        getGetHostedBookingSlotsInteractor().invoke({
+          id: bookingId,
+          ...(from ? { from } : {}),
+          ...(days ? { days } : {}),
+        } as never),
+        (data) => toonResult({ action, ...data }),
+      );
+    }
+    if (action === "cancel_booking") {
+      return runInteractor(
+        getCancelHostedBookingInteractor().invoke({ id: bookingId, reason: reason ?? "" } as never),
+        (change) => toonResult({ action, change }),
+      );
+    }
+    if (action === "reschedule_booking") {
+      return runInteractor(
+        getRescheduleHostedBookingInteractor().invoke({ id: bookingId, startsAt } as never),
+        (change) => toonResult({ action, change }),
       );
     }
     if (action === "get") {

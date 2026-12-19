@@ -11,7 +11,7 @@ import { ItemActions } from "@/components/ui/item-actions";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { BookingHostActions } from "./booking-host-actions";
-import { groupUpcomingByDay } from "./booking-panel-model";
+import { bookingLinkHorizonEnd, groupUpcomingByDay } from "./booking-panel-model";
 
 type Props = {
   bookings: readonly UpcomingBookingDto[];
@@ -20,8 +20,6 @@ type Props = {
   readOnly: boolean;
   onChanged: () => void;
 };
-
-const DEFAULT_HORIZON_DAYS = 30;
 
 export function BookingUpcomingList({ bookings, links, now, readOnly, onChanged }: Props) {
   const t = useTranslations();
@@ -79,7 +77,7 @@ export function BookingUpcomingList({ bookings, links, now, readOnly, onChanged 
                     <BookingHostActions
                       booking={booking}
                       disabled={readOnly}
-                      horizonDays={link?.horizonDays ?? DEFAULT_HORIZON_DAYS}
+                      horizonEndsAt={bookingLinkHorizonEnd(link, now)}
                       onChanged={onChanged}
                     />
                   </li>
