@@ -4,7 +4,9 @@
  * file above a known failure does not turn it into a "new" failure.
  */
 
-export const TARGETS = ["cloud-chromium", "cloud-firefox", "cloud-webkit", "cloud-mobile", "self-hosted-chromium"];
+import { dirname, join } from "node:path";
+
+export const TARGETS =["cloud-chromium", "cloud-firefox", "cloud-webkit", "cloud-mobile", "self-hosted-chromium"];
 
 export function parseTarget(target) {
   const match = /^(cloud|self-hosted)-(chromium|firefox|webkit|mobile)$/.exec(target);
@@ -65,11 +67,12 @@ function reportTests(report) {
  * test failed; any other exit, a global error, an interrupted test or a test that never started (the run was stopped
  * or its server or worker died) means part of the shard did not run, even when every test in the report passed.
  * A shard picked with --shard-index (`selected`) must report at least one test, run or skipped on purpose: a filter
- * that leaves it empty would otherwise pass without testing anything.
+ * that leaves it empty would otherwise pass without testing anything. A null `code` (a report read without its run)
+ * checks the report alone.
  */
 export function shardProblems({ code, report, selected = false }) {
   if (!report) return [`no report (exit ${code})`];
-  const problems = code === 0 || code === 1 ? [] : [`exit ${code}`];
+  const problems = code == null || code === 0 || code === 1 ? [] : [`exit ${code}`];
   const errors = report.errors ?? [];
   if (errors.length > 0) problems.push(`${errors.length} global error(s): ${firstLine(errors[0].message ?? errors[0].value)}`);
   const tests = reportTests(report);
@@ -140,6 +143,87 @@ export function mergeOutcomes(lists) {
     if (!known || (rank[outcome.status] ?? 0) > (rank[known.status] ?? 0)) byId.set(outcome.id, outcome);
   }
   return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * Why shard results do not cover their targets, empty when they do: each target (each of `targets`, when given, and
+ * no other) has every shard 1..N of a single shard count N exactly once. `shards` lists one { target, shard, of, file }
+ * per shard result, so a duplicated shard report that stands in for a missing one is caught although the file count
+ * is right.
+ */
+export function coverageProblems({ shards, targets = [] }) {
+  const problems = [];
+  for (const target of [...new Set([...targets, ...shards.map((entry) => entry.target)])]) {
+    const own = shards.filter((entry) => entry.target === target);
+    if (targets.length > 0 && !targets.includes(target)) problems.push(`${target}: not asked for`);
+    if (own.length === 0) {
+      problems.push(`${target}: no result`);
+      continue;
+    }
+    const counts = [...new Set(own.map((entry) => entry.of))];
+    if (counts.length !== 1 || !Number.isInteger(counts[0]) || counts[0] < 1) {
+      problems.push(`${target}: shards of different or unknown shard counts (${counts.join(", ")})`);
+      continue;
+    }
+    const [of] = counts;
+    for (let shard = 1; shard <= of; shard++) {
+      const seen = own.filter((entry) => entry.shard === shard);
+      if (seen.length === 0) problems.push(`${target}: shard ${shard} of ${of} missing`);
+      if (seen.length > 1) problems.push(`${target}: shard ${shard} of ${of} reported ${seen.length} times (${seen.map((entry) => entry.file).join(", ")})`);
+    }
+    for (const entry of own)
+      if (!Number.isInteger(entry.shard) || entry.shard < 1 || entry.shard > of) problems.push(`${target}: shard ${entry.shard} of ${of} in ${entry.file} is not a shard of the run`);
+  }
+  return problems;
+}
+
+/**
+ * The outcomes per target that e2e-baseline.mjs compares or writes, and why they do not stand for complete runs
+ * (`problems`, empty when they do). With `target`, `files` are raw Playwright JSON reports of that target: each must
+ * be complete (shardProblems without an exit code), hold only that target's browser project, and several must be
+ * Playwright --shard reports covering each shard once. Otherwise `files` are e2e.mjs outcomes.json files: each needs
+ * the summary.json beside it, without problems, whose shard results give the targets and shards it covers. Every
+ * target must report a test, and with `targets` exactly those targets must be covered. `read` returns a file's JSON,
+ * or null when it does not exist.
+ */
+export function baselineInput({ target = "", targets = [], files, read }) {
+  const problems = [];
+  const shards = [];
+  const lists = {};
+  for (const file of files) {
+    const content = read(file);
+    if (!content) {
+      problems.push(`${file}: not found`);
+      continue;
+    }
+    if (target) {
+      for (const problem of shardProblems({ code: null, report: content })) problems.push(`${file}: ${problem}`);
+      const { project } = parseTarget(target);
+      const stranger = reportTests(content).find((test) => test.projectName !== project);
+      if (stranger) problems.push(`${file}: holds ${stranger.projectName} tests, not ${target}'s ${project} project`);
+      const shard = content.config?.shard;
+      shards.push({ target, shard: shard?.current ?? 1, of: shard?.total ?? 1, file });
+      (lists[target] ??= []).push(testOutcomes(content));
+      continue;
+    }
+    const summary = read(join(dirname(file), "summary.json"));
+    if (!summary) {
+      problems.push(`${file}: no summary.json beside it, so its targets and shards cannot be checked`);
+      continue;
+    }
+    for (const issue of summary.problems ?? []) problems.push(`${file}: [${issue.target ?? "run"}] ${issue.problem}`);
+    const entries = summary.targets ?? [];
+    const named = Object.keys(content).sort().join(", ");
+    const summarized = entries.map((entry) => entry.target).sort().join(", ");
+    if (named !== summarized) problems.push(`${file}: names ${named || "no target"}, its summary.json ${summarized || "none"}`);
+    for (const entry of entries)
+      for (const result of entry.shardResults ?? []) shards.push({ target: entry.target, shard: result.shard, of: entry.shardsPerTarget ?? summary.shardsPerTarget, file });
+    for (const [name, outcomes] of Object.entries(content)) (lists[name] ??= []).push(outcomes);
+  }
+  problems.push(...coverageProblems({ shards, targets }));
+  const byTarget = Object.fromEntries(Object.entries(lists).map(([name, outcomes]) => [name, mergeOutcomes(outcomes)]));
+  for (const [name, outcomes] of Object.entries(byTarget)) if (outcomes.length === 0) problems.push(`${name}: no test reported`);
+  return { byTarget, problems };
 }
 
 /**
