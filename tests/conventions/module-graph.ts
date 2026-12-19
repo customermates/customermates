@@ -15,6 +15,23 @@ export type ModuleGraph = {
 
 const TSCONFIG = "tsconfig.json";
 const FIXTURE_ROOT = "/fixture";
+const MODULE_SOURCE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
+const DECLARATION = /\.d\.[cm]?ts$/;
+
+/**
+ * A TypeScript or JavaScript module that runs: with allowJs, TypeScript resolves and bundles a local .js file like a
+ * .ts one, so a boundary check that followed only TypeScript could be bypassed through a JavaScript re-export.
+ */
+export function isModuleSource(file: string | undefined): file is string {
+  return Boolean(file && MODULE_SOURCE.test(file) && !DECLARATION.test(file));
+}
+
+function scriptKind(file: string): ts.ScriptKind {
+  if (file.endsWith(".tsx")) return ts.ScriptKind.TSX;
+  if (file.endsWith(".jsx")) return ts.ScriptKind.JSX;
+  if (/\.[cm]?js$/.test(file)) return ts.ScriptKind.JS;
+  return ts.ScriptKind.TS;
+}
 
 function isTypeOnlyImport(node: ts.ImportDeclaration): boolean {
   const clause = node.importClause;
@@ -112,7 +129,7 @@ let repository: ModuleGraph | undefined;
 
 export function repositoryGraph(): ModuleGraph {
   repository ??= {
-    source: (file) => parseSource(file, readSourceText(join(REPO_ROOT, file))),
+    source: (file) => parseSource(file, readSourceText(join(REPO_ROOT, file)), scriptKind(file)),
     resolve: createResolver(REPO_ROOT, ts.sys),
     exists: (path) => existsSync(join(REPO_ROOT, path)),
   };
@@ -132,7 +149,7 @@ export function fixtureGraph(files: Readonly<Record<string, string>>): ModuleGra
     source: (file) => {
       const text = files[file];
       if (text === undefined) throw new Error(`no fixture source for ${file}`);
-      return parseSource(posix.join(FIXTURE_ROOT, file), text);
+      return parseSource(posix.join(FIXTURE_ROOT, file), text, scriptKind(file));
     },
     resolve: createResolver(FIXTURE_ROOT, host),
     exists: (path) => texts.has(posix.join(FIXTURE_ROOT, path)) || isDirectory(posix.join(FIXTURE_ROOT, path)),
