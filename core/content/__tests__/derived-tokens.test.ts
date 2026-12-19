@@ -18,6 +18,7 @@ describe("derived content tokens", () => {
   it("renders MCP and webhook registry facts", () => {
     const facts = readMcpRegistryFacts();
     expect(resolveDerivedTokens("[[derived.mcp.tools.total]] tools")).toBe(`${facts.total} tools`);
+    expect(resolveDerivedTokens("[[derived.mcp.tools.cloud]] tools")).toBe(`${facts.cloud} tools`);
     expect(resolveDerivedTokens("[[derived.mcp.tools.grouped]] grouped")).toBe(`${facts.grouped} grouped`);
     expect(resolveDerivedTokens("[[derived.mcp.tools.alwaysOn]] always-on")).toBe(`${facts.alwaysOn} always-on`);
     expect(resolveDerivedTokens("[[derived.mcp.toolsets.count]] toolsets")).toBe(`${facts.toolsets} toolsets`);

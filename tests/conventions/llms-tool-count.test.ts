@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, walkFiles } from "./walk";
 
+import { resolveDerivedToken } from "@/core/content/derived-tokens";
 import {
   ALL_MCP_TOOLS,
   countMcpTools,
@@ -59,7 +60,9 @@ describe("published MCP tool count", () => {
 
   it("counts address lookup only when a lookup service is configured", () => {
     const offered = offeredMcpToolCount("cloud");
-    expect(offered).toBe(env.ADDRESS_LOOKUP_URL ? MCP_TOOL_COUNT : MCP_TOOL_COUNT - 1);
+    expect(offered).toBe(
+      env.ADDRESS_LOOKUP_URL ? MCP_TOOL_COUNT : Number(resolveDerivedToken("mcp.tools.cloud")),
+    );
     expect(offeredMcpToolCount("self-hosted")).toBeLessThan(offered);
   });
 });
