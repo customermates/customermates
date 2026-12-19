@@ -10,13 +10,13 @@
  *   node scripts/verify/refresh-durations.mjs [RUN_ID ...]
  */
 
-import { execFileSync } from "node:child_process";
 import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { e2eSpecFiles } from "./lib/e2e-specs.mjs";
+import { gh as runGh } from "./lib/github.mjs";
 import { REPO_ROOT } from "./lib/process.mjs";
 import { summarizeVitest } from "./lib/vitest-results.mjs";
 
@@ -24,14 +24,24 @@ const E2E_FILE = "tests/e2e/durations.json";
 const VITEST_FILE = "tests/vitest-durations.json";
 
 /**
- * Mean of each key over the samples that contain it, rounded to whole milliseconds and sorted by key.
+ * A measured file path as the duration tables key it: relative to the repository root with forward slashes. Node's
+ * path functions give backslashes on Windows, which would otherwise add a second key for the same file.
+ * @param {string} path
+ */
+export function durationKey(path) {
+  return path.replaceAll("\\", "/").replace(/^(?:\.\/)+/, "");
+}
+
+/**
+ * Mean of each file over the samples that contain it, keyed by durationKey, rounded to whole milliseconds and sorted.
  * @param {Array<Record<string, number>>} samples
  * @param {(key: string) => boolean} [keep]
  */
 export function meanDurations(samples, keep = () => true) {
   const totals = {};
   for (const sample of samples)
-    for (const [key, value] of Object.entries(sample)) {
+    for (const [path, value] of Object.entries(sample)) {
+      const key = durationKey(path);
       if (!keep(key) || typeof value !== "number") continue;
       totals[key] ??= { sum: 0, count: 0 };
       totals[key].sum += value;
@@ -71,11 +81,7 @@ const NO_ARTIFACT = /no artifact matches any of the names or patterns provided|n
  * @param {string} directory
  * @param {(args: string[]) => unknown} [gh]
  */
-export function downloadReports(
-  run,
-  directory,
-  gh = (args) => execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "ignore", "pipe"] }),
-) {
+export function downloadReports(run, directory, gh = runGh) {
   for (const pattern of ["e2e-*", "vitest-shard-*"])
     try {
       gh(["run", "download", run, "--pattern", pattern, "--dir", directory]);
@@ -118,25 +124,21 @@ export function repositoryPath(absolute, exists) {
 }
 
 function latestRuns(workflow, limit, extra) {
-  const output = execFileSync(
-    "gh",
-    [
-      "run",
-      "list",
-      "--workflow",
-      workflow,
-      "--status",
-      "completed",
-      "--limit",
-      String(limit),
-      "--json",
-      "databaseId",
-      "-q",
-      ".[].databaseId",
-      ...extra,
-    ],
-    { encoding: "utf8" },
-  ).trim();
+  const output = runGh([
+    "run",
+    "list",
+    "--workflow",
+    workflow,
+    "--status",
+    "completed",
+    "--limit",
+    String(limit),
+    "--json",
+    "databaseId",
+    "-q",
+    ".[].databaseId",
+    ...extra,
+  ]).trim();
   if (!output) throw new Error(`No finished ${workflow} run found`);
   return output.split("\n");
 }
