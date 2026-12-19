@@ -4,15 +4,21 @@
  *
  *   node scripts/verify/e2e-baseline.mjs compare --target cloud-chromium results-1.json results-2.json [--markdown out.md]
  *   node scripts/verify/e2e-baseline.mjs compare .runs/verify/<run>/outcomes.json [more outcomes.json ...]
- *   node scripts/verify/e2e-baseline.mjs write .runs/verify/<run>/outcomes.json [--union]
+ *   node scripts/verify/e2e-baseline.mjs write .runs/verify/<run>/outcomes.json [--union] [--targets a,b]
  *
  * `compare` exits 1 when a test fails that is not in the baseline. It prints new failures, tests that passed only on
  * the retry (flaky) and baseline entries that now pass (delete them from the baseline).
+ *
+ * Both commands first check that the input stands for complete runs and exit 2, without comparing or writing, when it
+ * does not: a Playwright report with interrupted tests or tests that never started, a report of another browser
+ * project, an outcomes.json without its summary.json or from an incomplete run, a target without a test, or shards
+ * that do not cover each target exactly once (several Playwright reports must come from its --shard). --targets
+ * names the targets that must all be covered.
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
-import { compareWithBaseline, mergeOutcomes, parseTarget, testOutcomes, updateBaseline } from "./lib/e2e-results.mjs";
+import { baselineInput, compareWithBaseline, parseTarget, updateBaseline } from "./lib/e2e-results.mjs";
 import { parseArguments, REPO_ROOT, table } from "./lib/process.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readFileSync(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
@@ -26,22 +32,31 @@ const options = parseArguments(process.argv.slice(2), {
   markdown: "",
   union: false,
   source: "",
+  targets: "",
 });
 const [command, ...reports] = options._;
+if (command !== "compare" && command !== "write") {
+  console.error("usage: e2e-baseline.mjs compare|write [--target T reports... | outcomes.json files] [--targets a,b]");
+  process.exit(2);
+}
 const baselineFile = resolve(REPO_ROOT, options.baseline);
 const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, "utf8")) : { targets: {} };
 
 function outcomesByTarget() {
-  if (!options.target) {
-    const files = [...(options.outcomes ? options.outcomes.split(",") : []), ...reports];
-    if (files.length === 0) throw new Error("Pass --target with Playwright reports, or outcomes.json files of scripts/verify/e2e.mjs.");
-    const merged = {};
-    for (const file of files)
-      for (const [target, outcomes] of Object.entries(JSON.parse(readFileSync(resolve(file), "utf8")))) (merged[target] ??= []).push(outcomes);
-    return Object.fromEntries(Object.entries(merged).map(([target, lists]) => [target, mergeOutcomes(lists)]));
-  }
-  parseTarget(options.target);
-  return { [options.target]: mergeOutcomes(reports.map((file) => testOutcomes(JSON.parse(readFileSync(resolve(file), "utf8"))))) };
+  const files = options.target ? reports : [...(options.outcomes ? options.outcomes.split(",") : []), ...reports];
+  if (files.length === 0) throw new Error("Pass --target with Playwright reports, or outcomes.json files of scripts/verify/e2e.mjs.");
+  if (options.target) parseTarget(options.target);
+  const targets = options.targets ? options.targets.split(",").map((target) => target.trim()) : [];
+  for (const target of targets) parseTarget(target);
+  const read = (file) => (existsSync(resolve(file)) ? JSON.parse(readFileSync(resolve(file), "utf8")) : null);
+  const { byTarget: outcomes, problems } = baselineInput({ target: options.target, targets, files, read });
+  if (problems.length === 0) return outcomes;
+  for (const problem of problems) console.log(`  INCOMPLETE ${problem}`);
+  const message = `The reports do not stand for complete runs (${problems.length} problem(s)), so nothing was ${command === "write" ? "written" : "compared"}.`;
+  console.log(message);
+  if (process.env.GITHUB_ACTIONS) for (const problem of [...problems, message]) console.log(`::error::${problem}`);
+  if (options.markdown) appendFileSync(resolve(options.markdown), `### Playwright compared with the known-failure baseline\n\n${message}\n\n${problems.map((problem) => `- ${problem}`).join("\n")}\n`);
+  process.exit(2);
 }
 
 const byTarget = outcomesByTarget();
@@ -53,11 +68,6 @@ if (command === "write") {
   writeFileSync(baselineFile, `${JSON.stringify(next, null, 2)}\n`);
   for (const [target, entry] of Object.entries(next.targets)) console.log(`${target}: ${entry.failing.length} failing, ${entry.flaky.length} flaky of ${entry.tests}`);
   process.exit(0);
-}
-
-if (command !== "compare") {
-  console.error("usage: e2e-baseline.mjs compare|write [--target T reports... | --outcomes file]");
-  process.exit(2);
 }
 
 const lines = [];
