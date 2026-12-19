@@ -38,6 +38,12 @@ export const WebhookModal = observer(() => {
   const { webhookModalStore, userStore } = useRootStore();
   const { form, isDisabled } = webhookModalStore;
   const { showDeleteConfirmation } = useDeleteConfirmation();
+  const pausedMessages = {
+    triggerFieldDeleted: t("WebhookModal.pausedTriggerFieldDeleted"),
+    ownerInactive: t("WebhookModal.pausedOwnerInactive"),
+    ownerAccessLost: t("WebhookModal.pausedOwnerAccessLost"),
+  } as const;
+  const pausedMessage = form?.pausedReason ? pausedMessages[form.pausedReason] : null;
   useEffect(() => {
     if (!webhookModalStore.isOpen) return;
     void webhookModalStore.loadRecordModel().catch(() => undefined);
@@ -72,13 +78,9 @@ export const WebhookModal = observer(() => {
           </AppCardHeader>
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
-            {webhookModalStore.form.pausedReason === "triggerFieldDeleted" && (
-              <Alert
-                data-webhook-paused=""
-                description={t("WebhookModal.pausedTriggerFieldDeleted")}
-                variant="warning"
-              />
-            )}
+            {pausedMessage && <Alert data-webhook-paused="" description={pausedMessage} variant="warning" />}
+
+            <p className="text-subdued text-xs">{t("WebhookModal.ownerHelp")}</p>
 
             <div className="space-y-1.5">
               <FormInput required id="url" inputId="webhook-modal-url" type="url" />

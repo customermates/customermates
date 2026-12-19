@@ -2128,7 +2128,13 @@ path:focus {
   }
 }
 
+/* --drift-resting-top is the tile's resting height in the hero (percent, as a number); --drift-resting-progress is the
+   same place as a share of the drift path, for the label placement below */
 .homepage-drift-tile {
+  --drift-resting-top: calc((var(--drift-y0-number) + var(--drift-y1-number)) / 2.6);
+  --drift-resting-progress: calc(
+    (var(--drift-resting-top) - var(--drift-y0-number)) / (var(--drift-y1-number) - var(--drift-y0-number))
+  );
   position: absolute;
   left: var(--drift-x0);
   top: var(--drift-y0);
@@ -2159,7 +2165,8 @@ path:focus {
 /* keyboard focus moves a tile to its resting place inside the hero (the reduced-motion position), so focus never
    lands on a tile that has drifted out of view */
 .homepage-drift-tile:focus-visible {
-  top: calc((var(--drift-y0) + var(--drift-y1)) / 2.6);
+  --drift-progress: var(--drift-resting-progress);
+  top: calc(var(--drift-resting-top) * 1%);
   left: calc((var(--drift-x0) + var(--drift-x1)) / 2);
   box-shadow: var(--mk-shadow-md);
   outline: 2px solid var(--ring);
@@ -2171,11 +2178,13 @@ path:focus {
 /* the label sits under the tile and runs into the free space beside it (data-label-toward): outer tiles toward the
    claim, inner tiles toward the page edge, so it neither leaves the page nor covers the claim */
 .homepage-drift-tile::after {
+  --drift-label-height: 1.75rem;
   content: attr(data-label);
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
   translate: 0 4px;
+  height: var(--drift-label-height);
   padding: 0.25rem 0.625rem;
   border-radius: var(--mk-radius-pill);
   background: var(--foreground);
@@ -2200,6 +2209,43 @@ path:focus {
 .homepage-drift-tile:focus-visible::after {
   opacity: 1;
   translate: 0 0;
+}
+
+/* near the bottom of the hero the label moves above its tile, only while it would not fit below: the drift progress
+   (--drift-progress, animated with the tile) gives the tile's height in the hero (container units of the drift layer).
+   The clamp works as a switch: any overflow, multiplied by 1000, pushes the label from below to above at once */
+@property --drift-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@supports (container-type: size) {
+  .homepage-hero-drift {
+    container-type: size;
+  }
+
+  .homepage-drift-tile::after {
+    --drift-label-below: calc(100% + 0.5rem);
+    --drift-label-above: calc(-0.5rem - var(--drift-label-height));
+    --drift-tile-top: calc(
+      (var(--drift-y0-number) + (var(--drift-y1-number) - var(--drift-y0-number)) * var(--drift-progress, 0)) * 1cqh
+    );
+    --drift-label-reach: calc(var(--drift-size) * 1.04 + 1rem + var(--drift-label-height));
+    top: clamp(
+      var(--drift-label-above),
+      calc(var(--drift-label-below) - 1000 * (var(--drift-tile-top) + var(--drift-label-reach) - 100cqh)),
+      var(--drift-label-below)
+    );
+  }
+}
+
+/* at the narrowest widths with drifting tiles the Claude label starts a little left of its tile, so its longest
+   translation keeps a clear gap to the headline column */
+@media (min-width: 80rem) and (max-width: 84.99rem) {
+  .homepage-drift-tile[data-drift="claude"]::after {
+    left: -0.75rem;
+  }
 }
 
 .homepage-drift-tile::before {
@@ -2235,6 +2281,7 @@ path:focus {
    or clicked */
 @keyframes homepage-drift {
   0% {
+    --drift-progress: 0;
     left: var(--drift-x0);
     top: var(--drift-y0);
     opacity: 0;
@@ -2249,6 +2296,7 @@ path:focus {
   }
 
   100% {
+    --drift-progress: 1;
     left: var(--drift-x1);
     top: var(--drift-y1);
     opacity: 0;
@@ -2259,7 +2307,8 @@ path:focus {
 
 @media (prefers-reduced-motion: reduce) {
   .homepage-drift-tile {
-    top: calc((var(--drift-y0) + var(--drift-y1)) / 2.6);
+    --drift-progress: var(--drift-resting-progress);
+    top: calc(var(--drift-resting-top) * 1%);
     left: calc((var(--drift-x0) + var(--drift-x1)) / 2);
     animation: none;
   }

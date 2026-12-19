@@ -1,5 +1,6 @@
 import type { AgentRunnerRevocation } from "@/features/agent-runners/agent-runner-revocation";
 import type { AutomationRuleRepo } from "@/features/automation-rules/automation-rule.repo";
+import type { WebhookOwnerGuard } from "@/features/webhook/webhook-owner-guard";
 import type { ReconcileRoutineRunsInteractor } from "./reconcile-routine-runs.interactor";
 import type { ReleaseOwnerRoutinesRepo } from "./release-owner-routines.repo";
 
@@ -13,12 +14,14 @@ export class ReleaseOwnerRoutinesInteractor {
     private reconcile: ReconcileRoutineRunsInteractor,
     private rules: ReleaseOwnerRulesRepo,
     private runners: Pick<AgentRunnerRevocation, "revokeOfMember">,
+    private webhooks: Pick<WebhookOwnerGuard, "pauseOwnedBy">,
   ) {}
 
   async invoke(args: { companyId: string; ownerUserId: string; now?: Date }): Promise<{
     blocked: number;
     disabled: number;
     rulesDisabled: number;
+    webhooksPaused: number;
     runnersRevoked: number;
   }> {
     const now = args.now ?? new Date();
@@ -33,8 +36,9 @@ export class ReleaseOwnerRoutinesInteractor {
       ownerUserId,
       AUTOMATION_DISABLED_REASON_OWNER_INACTIVE,
     );
+    const webhooksPaused = (await this.webhooks.pauseOwnedBy(companyId, ownerUserId)).length;
     const runnersRevoked = await this.runners.revokeOfMember({ companyId, userId: ownerUserId, at: now });
 
-    return { blocked, disabled, rulesDisabled, runnersRevoked };
+    return { blocked, disabled, rulesDisabled, webhooksPaused, runnersRevoked };
   }
 }

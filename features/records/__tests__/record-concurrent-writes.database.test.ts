@@ -43,7 +43,9 @@ const { PrismaWebhookAdmissionRepo } = await import("@/features/webhook/prisma-w
 const { PrismaWebhookDeliveryRepo } = await import("@/features/webhook/prisma-webhook-delivery.repository");
 const { DeliverWebhookInteractor } = await import("@/features/webhook/deliver-webhook.interactor");
 const { createTestRecordRepo } = await import("@/tests/helpers/record-repository");
-const { createTestRecordRecipientReader } = await import("@/tests/helpers/record-delivery");
+const { createTestRecordRecipientReader, createTestWebhookOwnerGuard } = await import(
+  "@/tests/helpers/record-delivery"
+);
 const { PrismaEventLogRepo } = await import("@/features/event/prisma-event-log.repository");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
@@ -103,6 +105,7 @@ function backgroundWorkers() {
     new PrismaWebhookDeliveryRepo(createTestRecordRecipientReader()),
     reader,
     { post },
+    createTestWebhookOwnerGuard(),
   );
 
   async function drainEvents(companyId: string) {

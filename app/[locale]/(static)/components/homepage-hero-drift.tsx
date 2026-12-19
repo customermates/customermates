@@ -88,7 +88,9 @@ export function HomepageHeroDrift() {
               "--drift-x0": `${path[0]}%`,
               "--drift-x1": `${path[2]}%`,
               "--drift-y0": `${path[1]}%`,
+              "--drift-y0-number": path[1],
               "--drift-y1": `${path[3]}%`,
+              "--drift-y1-number": path[3],
             } as CSSProperties
           }
         >

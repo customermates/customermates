@@ -4709,7 +4709,7 @@
       "uploadSubmitted": "Google recibió {count} conversiones para procesarlas. Revisa la importación más tarde en Google Ads.",
       "uploadUnavailable": "No se pudo contactar con Google para la carga. No se envió nada; inténtalo más tarde.",
       "uploadValidated": "Solo validación: Google revisó {count} conversiones y no importó ninguna.",
-      "withoutColumnCount": "Conversiones de Google excluidas de este archivo: {count}. Su clic llevaba un identificador gbraid o wbraid, para el que la plantilla de carga de Google no tiene columna."
+      "withoutColumnCount": "Conversiones de Google excluidas de este archivo: {count}. Su clic llevaba un identificador gbraid o wbraid, para el que la plantilla de carga de Google no tiene columna. «Enviar a Google Ads» las notifica."
     },
     "growth": {
       "description": "Junto a {workspaces} espacios nuevos",
@@ -7076,7 +7076,10 @@
     "disabled": "Desactivado",
     "enabled": "Activado",
     "headersDescription": "Cabeceras opcionales enviadas en cada entrega, una por línea como Nombre: valor. Úsalas para receptores que exigen su propia autenticación. Content-Type y la cabecera de firma no se pueden sobrescribir.",
+    "ownerHelp": "Cada webhook tiene un propietario, al principio el miembro que lo creó. Cada entrega sigue el acceso actual del propietario, y el webhook se pausa cuando el propietario deja el espacio de trabajo o pierde el acceso.",
     "paused": "En pausa",
+    "pausedOwnerAccessLost": "Este webhook se pausó porque su propietario ya no puede leer los datos de uno de sus eventos. Vuelve a activarlo para hacerte cargo: las entregas seguirán entonces tu acceso.",
+    "pausedOwnerInactive": "Este webhook se pausó porque su propietario ya no es un miembro activo de este espacio de trabajo. Vuelve a activarlo para hacerte cargo: las entregas seguirán entonces tu acceso.",
     "pausedTriggerFieldDeleted": "Este webhook se pausó porque se eliminó el campo que lo disparaba. Elige un nuevo disparador y vuelve a activarlo.",
     "recordOwner": "Miembro cuyos permisos se usan",
     "recordOwnerHelp": "Los envíos usan los permisos actuales de este miembro. Solo un administrador puede elegir otro miembro. Los filtros se evalúan al cambiar el registro, no al eliminarlo.",

@@ -2,6 +2,7 @@ import { PermissionService } from "@/core/base/permission.service";
 import { PrismaUserRepo } from "@/features/user/prisma-user.repository";
 import { PrismaWebhookRepo } from "@/features/webhook/prisma-webhook.repository";
 import { PrismaWebhookDeliveryRepo } from "@/features/webhook/prisma-webhook-delivery.repository";
+import { WebhookOwnerGuard } from "@/features/webhook/webhook-owner-guard";
 import { createTestRecordEventSubscriptionRepo, createTestRecordRepo } from "./record-repository";
 import { RecordRecipientReader } from "@/features/records/record-recipient-reader";
 import { PrismaRecordRecipientRepo } from "@/features/records/prisma-record-recipient.repository";
@@ -18,6 +19,8 @@ export const createTestRecordRecipientReader = () =>
     (companyId) => createTestRecordRepo(companyId),
     new PrismaRecordRecipientRepo(new PrismaUserRepo(new PermissionService(), new PrismaBillingUsageRepo())),
   );
+export const createTestWebhookOwnerGuard = (notify: (ids: string[]) => Promise<void> = () => Promise.resolve()) =>
+  new WebhookOwnerGuard(createTestRecordRecipientReader(), createTestWebhookRepo(), () => ({ notify }));
 export const createTestRoutineRepo = (access?: RoutineEventAccess): PrismaRoutineRepo => {
   const routines: PrismaRoutineRepo = new PrismaRoutineRepo(
     access ?? new PrismaRoutineEventAccess(createTestRecordRecipientReader()),

@@ -5,6 +5,12 @@ description: "Datierte Liste ausgelieferter Änderungen: geteilte Ansichten, CSV
 
 Diese Seite listet datierte, ausgelieferte Änderungen mit Links zu ihrer Quelle, die neueste zuerst, und die vollständige Historie steht im [GitHub-Repository](https://github.com/customermates/customermates).
 
+## 19. Dezember 2026: Eigentümer von Webhooks [#2026-12-19-webhook-owner]
+
+Jeder Webhook hat einen Eigentümer, das Mitglied, das ihn erstellt hat, und jede Zustellung folgt dessen aktuellem Zugriff. Verlässt der Eigentümer den Workspace oder verliert er den Zugriff auf eines der Ereignisse, pausiert der Webhook und zeigt den Grund; schalten Sie ihn wieder ein, werden Sie sein Eigentümer. Bestehende Webhooks gehören dem ersten Administrator des Workspace. Siehe [wem ein Webhook gehört](/docs/webhooks#webhook-owner).
+
+Quelle: [Pull Request 419](https://github.com/customermates/customermates/pull/419).
+
 ## 4. Dezember 2026: Automatisierungen nach Zeitplan auf Ihrem eigenen Runner [#2026-12-04-scheduled-automations]
 
 Eine Automatisierung kann **Nach Zeitplan** starten, im Takt von 15 Minuten bis zu einmal im Monat oder per Cron-Ausdruck in einer Zeitzone, und ihr Schritt **Agenten fragen** kann auf Mate, Ihrem eigenen Schlüssel oder Ihrem eigenen Runner laufen. Einem Runner lässt sich ein Zeitlimit pro Auftrag von bis zu 120 statt 10 Minuten geben. Ein Agent-Schritt, der durch ein erreichtes Datum gestartet wurde, gilt jetzt als von außen gestartet, wenn ein per E-Mail gestarteter Agent-Schritt oder eine per E-Mail gestartete Routine, ein öffentliches Formular, eine öffentliche Buchungsseite oder ein eingehender Webhook das Datum oder den Datensatz zuletzt geändert hat. Siehe [Automatisierungen nach Zeitplan](/docs/app-automations#on-a-schedule), [das Zeitlimit eines Runners](/docs/app-runners#time-limit) und [was ein Agent-Schritt darf](/docs/app-agents#what-may-an-agent-step-do).

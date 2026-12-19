@@ -4709,7 +4709,7 @@
       "uploadSubmitted": "O Google recebeu {count} conversões para processamento. Verifique a importação no Google Ads mais tarde.",
       "uploadUnavailable": "Não foi possível contatar o Google para o envio. Nada foi enviado; tente novamente mais tarde.",
       "uploadValidated": "Somente validação: o Google verificou {count} conversões e não importou nenhuma.",
-      "withoutColumnCount": "Conversões do Google deixadas de fora deste arquivo: {count}. O clique delas trazia um identificador gbraid ou wbraid, para o qual o modelo de envio do Google não tem coluna."
+      "withoutColumnCount": "Conversões do Google deixadas de fora deste arquivo: {count}. O clique delas trazia um identificador gbraid ou wbraid, para o qual o modelo de envio do Google não tem coluna. “Enviar ao Google Ads” as envia."
     },
     "growth": {
       "description": "Junto com {workspaces} novos espaços de trabalho",
@@ -7076,7 +7076,10 @@
     "disabled": "Desativado",
     "enabled": "Ativado",
     "headersDescription": "Cabeçalhos opcionais enviados em cada entrega, um por linha no formato Nome: valor. Use-os para destinatários que exigem a própria autenticação. Não é possível substituir o Content-Type nem o cabeçalho de assinatura.",
+    "ownerHelp": "Cada webhook tem um proprietário, inicialmente o membro que o criou. Cada entrega segue o acesso atual do proprietário, e o webhook é pausado quando o proprietário sai do espaço de trabalho ou perde o acesso.",
     "paused": "Pausado",
+    "pausedOwnerAccessLost": "Este webhook foi pausado porque o proprietário não consegue mais ler os dados de um dos seus eventos. Ative-o novamente para assumi-lo: as entregas passam a seguir o seu acesso.",
+    "pausedOwnerInactive": "Este webhook foi pausado porque o proprietário não é mais um membro ativo deste espaço de trabalho. Ative-o novamente para assumi-lo: as entregas passam a seguir o seu acesso.",
     "pausedTriggerFieldDeleted": "Este webhook foi pausado porque o campo que o disparava foi excluído. Escolha um novo gatilho e depois ative-o novamente.",
     "recordOwner": "Proprietário do acesso aos registros",
     "recordOwnerHelp": "As entregas de registros usam as permissões atuais deste membro. Somente um administrador pode escolher outro proprietário. Os filtros são avaliados quando um registro muda; registros excluídos não aplicam filtros.",

@@ -2,6 +2,8 @@ import type { DataManagerUploadSettings } from "./data-manager-config";
 import type { ReportableAdConversion } from "../ad-conversion-reporting";
 import type { ConversionEventType } from "@/generated/prisma";
 
+import { AD_PROVIDERS } from "@/core/acquisition/ad-provider-registry";
+
 export const DATA_MANAGER_TOKEN_URL = "https://oauth2.googleapis.com/token";
 export const DATA_MANAGER_INGEST_URL = "https://datamanager.googleapis.com/v1/events:ingest";
 export const DATA_MANAGER_SCOPE = "https://www.googleapis.com/auth/datamanager";
@@ -19,12 +21,18 @@ export type DataManagerDestination = {
   productDestinationId: string;
 };
 
+const DATA_MANAGER_IDENTIFIER_KINDS = AD_PROVIDERS.google_ads.identifierKinds;
+type DataManagerIdentifierKind = (typeof DATA_MANAGER_IDENTIFIER_KINDS)[number];
+type DataManagerAdIdentifiers = {
+  [Kind in DataManagerIdentifierKind]: { [Key in Kind]: string };
+}[DataManagerIdentifierKind];
+
 export type DataManagerEvent = {
   destinationReferences: [ConversionEventType];
   transactionId: string;
   eventTimestamp: string;
   eventSource: "WEB";
-  adIdentifiers: { gclid: string };
+  adIdentifiers: DataManagerAdIdentifiers;
   consent: Consent;
 };
 
@@ -39,12 +47,22 @@ export type DataManagerIngestRequest = { body: DataManagerIngestBody; rows: Repo
 
 const CONSENT: Consent = { adUserData: "CONSENT_GRANTED", adPersonalization: "CONSENT_DENIED" };
 
+function isDataManagerIdentifierKind(kind: string): kind is DataManagerIdentifierKind {
+  return (DATA_MANAGER_IDENTIFIER_KINDS as readonly string[]).includes(kind);
+}
+
 export function isDataManagerUploadable(row: ReportableAdConversion): boolean {
   return (
     row.provider === "google_ads" &&
-    row.identifierKind === "gclid" &&
+    isDataManagerIdentifierKind(row.identifierKind) &&
     row.consentedAt.getTime() <= row.conversionAt.getTime()
   );
+}
+
+function adIdentifiers(row: ReportableAdConversion): DataManagerAdIdentifiers {
+  const kind = row.identifierKind;
+  if (!isDataManagerIdentifierKind(kind)) throw new Error(`Not a Data Manager click identifier: ${kind}`);
+  return { [kind]: row.identifierValue } as DataManagerAdIdentifiers;
 }
 
 function destination(type: ConversionEventType, settings: DataManagerUploadSettings): DataManagerDestination {
@@ -64,7 +82,7 @@ function event(row: ReportableAdConversion): DataManagerEvent {
     transactionId: row.orderId,
     eventTimestamp: row.conversionAt.toISOString(),
     eventSource: "WEB",
-    adIdentifiers: { gclid: row.identifierValue },
+    adIdentifiers: adIdentifiers(row),
     consent: CONSENT,
   };
 }

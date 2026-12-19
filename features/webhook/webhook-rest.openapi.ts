@@ -12,6 +12,7 @@ import { WebhookPublicDtoSchema } from "./webhook.schema";
 
 const WEBHOOK_ID = "4f3e2d1c-0b9a-4876-9543-210fedcba987";
 const DELIVERY_ID = "8e7d6c5b-4a39-4281-8f0e-d9c8b7a69584";
+const OWNER_USER_ID = "2b1a0f9e-8d7c-4b6a-9e5d-4c3b2a1f0e9d";
 
 const exampleWebhook = {
   id: WEBHOOK_ID,
@@ -24,6 +25,7 @@ const exampleWebhook = {
   recordTrigger: null,
   recordSources: null,
   recordOwnerUserId: null,
+  ownerUserId: OWNER_USER_ID,
   createdAt: "2026-10-12T08:00:00.000Z",
   updatedAt: "2026-10-12T08:00:00.000Z",
   hasSecret: true,

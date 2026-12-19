@@ -9,6 +9,11 @@ import {
   RecordTriggerSourceSchema,
 } from "@/features/records/record-event-subscription.schema";
 import { WEBHOOK_EVENTS } from "./webhook-event-registry";
+import {
+  WEBHOOK_PAUSE_REASON_OWNER_ACCESS_LOST,
+  WEBHOOK_PAUSE_REASON_OWNER_INACTIVE,
+  WEBHOOK_PAUSE_REASON_TRIGGER_FIELD_DELETED,
+} from "./webhook-pause-reason";
 
 export const WebhookEventSchema = z.enum(WEBHOOK_EVENTS);
 
@@ -43,7 +48,17 @@ export const WebhookEndpointSchema = zx
   .meta({ maxLength: WEBHOOK_URL_MAX_CHARS })
   .describe("HTTP or HTTPS endpoint with a valid host and no username or password");
 
-const WEBHOOK_PAUSE_REASONS = ["triggerFieldDeleted"] as const;
+export const WEBHOOK_OWNER_PAUSE_REASONS = [
+  WEBHOOK_PAUSE_REASON_OWNER_INACTIVE,
+  WEBHOOK_PAUSE_REASON_OWNER_ACCESS_LOST,
+] as const;
+export type WebhookOwnerPauseReason = (typeof WEBHOOK_OWNER_PAUSE_REASONS)[number];
+
+const WEBHOOK_PAUSE_REASONS = [WEBHOOK_PAUSE_REASON_TRIGGER_FIELD_DELETED, ...WEBHOOK_OWNER_PAUSE_REASONS] as const;
+
+export function isWebhookOwnerPauseReason(reason: string | null | undefined): reason is WebhookOwnerPauseReason {
+  return (WEBHOOK_OWNER_PAUSE_REASONS as readonly string[]).includes(reason ?? "");
+}
 
 export const WebhookDtoSchema = z.object({
   id: z.uuid(),
@@ -58,10 +73,19 @@ export const WebhookDtoSchema = z.object({
     .enum(WEBHOOK_PAUSE_REASONS)
     .nullable()
     .optional()
-    .describe("Why the webhook was paused automatically, for example its only trigger field was deleted."),
+    .describe(
+      "Why the webhook was paused automatically: triggerFieldDeleted (its only trigger field was deleted), ownerInactive (its owner is no longer an active member) or ownerAccessLost (its owner can no longer read one of its events). Turning it back on makes the member who does so its owner.",
+    ),
   recordTrigger: RecordTriggerDefinitionSchema.nullable().optional(),
   recordSources: z.array(RecordTriggerSourceSchema).nullable().optional(),
   recordOwnerUserId: z.uuid().nullable().optional(),
+  ownerUserId: z
+    .uuid()
+    .nullable()
+    .optional()
+    .describe(
+      "The member who owns the webhook, by default its creator. Every delivery follows this member's current access.",
+    ),
   createdAt: z.date(),
   updatedAt: z.date(),
 });

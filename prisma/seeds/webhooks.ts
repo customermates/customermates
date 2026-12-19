@@ -83,6 +83,7 @@ export async function seedWebhooks(
       createdAt: hook.createdAt,
       secret: null,
       url: hook.url,
+      ownerUserId,
       updatedAt: hook.enabled
         ? hook.createdAt
         : new Date((recordEvents[0]?.createdAt ?? hook.createdAt).getTime() + 3_600_000),

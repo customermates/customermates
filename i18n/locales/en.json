@@ -4709,7 +4709,7 @@
       "uploadSubmitted": "Google received {count} conversions for processing. Check the import in Google Ads later.",
       "uploadUnavailable": "Google could not be reached for the upload. Nothing was sent; try again later.",
       "uploadValidated": "Validation only: Google checked {count} conversions and imported none.",
-      "withoutColumnCount": "Google conversions left out of this file: {count}. Their click carried a gbraid or wbraid identifier, which Google's upload template has no column for."
+      "withoutColumnCount": "Google conversions left out of this file: {count}. Their click carried a gbraid or wbraid identifier, which Google's upload template has no column for. “Send to Google Ads” reports them."
     },
     "growth": {
       "description": "Alongside {workspaces} new workspaces",
@@ -7076,7 +7076,10 @@
     "disabled": "Disabled",
     "enabled": "Enabled",
     "headersDescription": "Optional headers sent with every delivery, one per line as Name: value. Use them for receivers that require their own authentication. Content-Type and the signature header cannot be overridden.",
+    "ownerHelp": "Every webhook has an owner, at first the member who created it. Every delivery follows the owner’s current access, and the webhook pauses when the owner leaves the workspace or loses access.",
     "paused": "Paused",
+    "pausedOwnerAccessLost": "This webhook was paused because its owner can no longer read the data of one of its events. Turn it back on to take it over: deliveries then follow your access.",
+    "pausedOwnerInactive": "This webhook was paused because its owner is no longer an active member of this workspace. Turn it back on to take it over: deliveries then follow your access.",
     "pausedTriggerFieldDeleted": "This webhook was paused because the field that triggered it was deleted. Choose a new trigger, then turn it back on.",
     "recordOwner": "Record access owner",
     "recordOwnerHelp": "Record deliveries use this member’s current permissions. Only an administrator can choose another owner. Filters match when a record changes; deleted records do not apply filters.",
