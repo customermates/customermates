@@ -205,6 +205,7 @@
   "resolutions": {
     "@ai-sdk/gateway": "4.0.80",
     "@modelcontextprotocol/sdk/zod": "4.3.6",
+    "@react-email/preview-server/**/sharp": "0.34.5",
     "@types/react-dom/@types/react": "18.3.3",
     "ai": "7.0.94",
     "import-in-the-middle": "3.0.1",

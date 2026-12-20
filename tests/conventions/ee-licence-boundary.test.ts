@@ -3,7 +3,14 @@ import { basename, join, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { type ModuleGraph, fixtureGraph, repositoryGraph, runtimeSpecifiers } from "./module-graph";
+import {
+  type ModuleGraph,
+  fixtureGraph,
+  isModuleSource,
+  isTestFile,
+  repositoryGraph,
+  runtimeSpecifiers,
+} from "./module-graph";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RECORD_ENGINE = "features/records";
@@ -32,13 +39,10 @@ const RESPONSE_SCHEMA_EDGES = new Set([
 ]);
 
 const toRepoPath = (path: string) => relative(REPO_ROOT, path).split(sep).join("/");
-const isTestFile = (file: string) => file.split("/").includes("__tests__") || /\.test\.tsx?$/.test(file);
 const isEnterprise = (file: string) => file.startsWith("ee/");
-const isRunnableSource = (file: string | undefined): file is string =>
-  Boolean(file && /\.tsx?$/.test(file) && !file.endsWith(".d.ts"));
 
 function sourceFiles(root: string): string[] {
-  return walkFiles(join(REPO_ROOT, root), (path) => /\.tsx?$/.test(path) && !path.endsWith(".d.ts"))
+  return walkFiles(join(REPO_ROOT, root), isModuleSource)
     .map(toRepoPath)
     .filter((file) => !isTestFile(file))
     .sort();
@@ -47,7 +51,7 @@ function sourceFiles(root: string): string[] {
 function runtimeTargets(graph: ModuleGraph, file: string): string[] {
   return runtimeSpecifiers(graph.source(file))
     .map((specifier) => graph.resolve(file, specifier))
-    .filter(isRunnableSource);
+    .filter(isModuleSource);
 }
 
 function directEnterpriseEdges(graph: ModuleGraph, files: readonly string[]): string[] {
@@ -160,6 +164,37 @@ describe("ee licence boundary resolves modules like TypeScript", () => {
     expect(
       enterpriseChains(graph, ["features/records/engine.ts", "features/records/typed.ts", "features/records/wired.ts"]),
     ).toEqual([`features/records/engine.ts -> core/messaging.ts -> ${PROVIDER}`]);
+  });
+
+  it("follows run-time imports through local JavaScript files, which TypeScript resolves with allowJs", () => {
+    const graph = fixtureGraph({
+      [PROVIDER]: PROVIDER_SOURCE,
+      "features/records/bridge.js": 'export { isSocialProvider } from "../../ee/messaging/provider";\n',
+      "lib/bridge.mjs": 'export { isSocialProvider } from "@/ee/messaging/provider";\n',
+      "lib/required.cjs": 'module.exports = require("@/ee/messaging/provider");\n',
+      "lib/view.jsx":
+        'export { isSocialProvider } from "@/ee/messaging/provider";\nexport const View = () => <div />;\n',
+      "features/records/via-js.ts": 'export { isSocialProvider } from "./bridge";\n',
+      "features/records/via-mjs.ts": 'export { isSocialProvider } from "@/lib/bridge.mjs";\n',
+      "features/records/via-cjs.ts": 'export const provider = require("@/lib/required.cjs");\n',
+      "features/records/via-jsx.tsx": 'export { View } from "@/lib/view";\n',
+    });
+    expect(directEnterpriseEdges(graph, ["features/records/bridge.js"])).toEqual([
+      `features/records/bridge.js -> ${PROVIDER}`,
+    ]);
+    expect(
+      enterpriseChains(graph, [
+        "features/records/via-js.ts",
+        "features/records/via-mjs.ts",
+        "features/records/via-cjs.ts",
+        "features/records/via-jsx.tsx",
+      ]),
+    ).toEqual([
+      `features/records/via-js.ts -> features/records/bridge.js -> ${PROVIDER}`,
+      `features/records/via-mjs.ts -> lib/bridge.mjs -> ${PROVIDER}`,
+      `features/records/via-cjs.ts -> lib/required.cjs -> ${PROVIDER}`,
+      `features/records/via-jsx.tsx -> lib/view.jsx -> ${PROVIDER}`,
+    ]);
   });
 
   it("keeps response schema edges allowed", () => {

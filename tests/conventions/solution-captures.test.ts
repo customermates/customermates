@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -42,5 +42,16 @@ describe("solution captures", () => {
     expect(nav?.image).toEqual(SOLUTION_NAV_IMAGE_SIZE);
     for (const entry of (manifest as SolutionCaptureManifest).entries)
       expect({ height: entry.nav.height, width: entry.nav.width }).toEqual(SOLUTION_NAV_IMAGE_SIZE);
+  });
+});
+
+describe("capture scripts", () => {
+  it("loads the image encoder only when a capture script encodes, so --check runs without it", () => {
+    const scripts = readdirSync(join(REPO_ROOT, "scripts")).filter((name) => /^capture-.*\.ts$/u.test(name));
+    expect(scripts).toContain("capture-solutions.ts");
+    const eager = scripts.filter((name) =>
+      /^import\s+(?!type\b)[^;]*\bfrom\s+["']sharp["']/mu.test(readFileSync(join(REPO_ROOT, "scripts", name), "utf8")),
+    );
+    expect(eager).toEqual([]);
   });
 });

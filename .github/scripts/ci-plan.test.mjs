@@ -93,6 +93,20 @@ test("full PRs retain both Chromium targets and Firefox smoke; main and nightly 
   }
 });
 
+test("targets names each browser target of the shard matrix once, for the baseline comparison", () => {
+  const pr = createPlan({ eventName: "pull_request", files: ["features/example.ts"] });
+  assert.equal(pr.targets, "cloud-chromium,cloud-firefox,self-hosted-chromium");
+  assert.equal(
+    createPlan({ eventName: "push", files: ["features/example.ts"] }).targets,
+    "cloud-chromium,cloud-firefox,cloud-mobile,cloud-webkit,self-hosted-chromium",
+  );
+  assert.equal(
+    createPlan({ eventName: "workflow_dispatch", requestedTargets: "cloud-webkit" }).targets,
+    "cloud-webkit",
+  );
+  assert.equal(createPlan({ eventName: "pull_request", files: ["content/blog/en/example.mdx"] }).targets, "");
+});
+
 test("manual/nightly/unknown events and an empty or unavailable diff select full coverage", () => {
   for (const eventName of ["schedule", "workflow_dispatch", "unexpected-event"]) {
     assert.equal(createPlan({ eventName, files: ["README.md"] }).profile, "full");

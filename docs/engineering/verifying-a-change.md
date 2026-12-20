@@ -18,7 +18,7 @@ Every pull request is verified with the scripts in `scripts/verify`. They create
 
 A change that only touches Markdown documentation needs neither tier: CI classifies it as `docs` and runs no application checks.
 
-Options: `--base origin/main`, `--offload [targets]` / `--no-offload` (run every Playwright target on this machine), `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target).
+Options: `--base origin/main`, `--offload [targets]` / `--no-offload` (run every Playwright target on this machine), `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target). An invalid value is refused before anything runs: a `--tier` other than `fast` or `full`, an `--offload` entry that is not a Playwright target of the tier, or a `--shards` value that is not a whole number of at least 1.
 
 ## Single steps
 
@@ -29,7 +29,7 @@ Options: `--base origin/main`, `--offload [targets]` / `--no-offload` (run every
 
 ## Offloading browser targets
 
-Browser suites are heavy. `--offload <targets>` runs those Playwright targets on a separate test machine and copies the reports back, one build mode per offload so a job never builds the self-hosted and the Cloud app at once. The full tier offloads every target by default, so several worktrees verifying at the same time do not load the primary machine; Playwright runs locally only with `--no-offload` (or with targets left out of `--offload`), and a local run gets at most 2 shards per target. The machine is provided by the maintainers' own tooling (the scripts call its `offload` command), so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
+Browser suites are heavy. `--offload <targets>` hands those Playwright targets to the maintainers' `offload` command and copies the reports back from the machine it ran them on, one build mode per offload so a job never builds the self-hosted and the Cloud app at once. That command picks the less loaded of the offload machine and this one; on this machine the job runs in its own copy of the worktree with the same job slots and memory limit, and only when this machine has capacity to spare. The full tier offloads every target by default, so several worktrees verifying at the same time do not load the primary machine; Playwright runs locally only with `--no-offload` (or with targets left out of `--offload`), and a local run gets at most 2 shards per target. The `offload` command is part of the maintainers' own tooling, so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
 
 ## Reading the results
 
@@ -38,7 +38,7 @@ Browser suites are heavy. `--offload <targets>` runs those Playwright targets on
 - **Browser diagnostics:** every Playwright test also fails on an unexpected page error, app console error or app HTTP error (4xx or 5xx). HTTP errors are read from the response itself, so failed requests are caught in Firefox too, which logs none of them to the console. A test that causes one on purpose declares it as an expected diagnostic (`tests/e2e/browser-diagnostics.ts`); the diagnostics are attached to a failing test.
 - **Now passing:** a baseline entry that passed is listed so it can be removed.
 - Reports, traces and logs: `.runs/verify/<run-id>/` in the worktree; builds and HTML reports under `~/.cache/customermates-verify/`.
-- To regenerate the baseline from a `main` run: `yarn test:e2e:baseline write .runs/verify/<run-id>/outcomes.json` (or download the `known-failures-candidate` artifact of the `main` or nightly E2E workflow). Each new entry needs a reason in the pull request.
+- To regenerate the baseline from a `main` run: `yarn test:e2e:baseline write .runs/verify/<run-id>/outcomes.json` (or download the `known-failures-candidate` artifact of the `main` or nightly E2E workflow). Each new entry needs a reason in the pull request. `compare` and `write` read the run's `summary.json` beside each `outcomes.json`, and `--targets a,b` names the targets that must all be covered. When the input does not stand for complete runs (a target or shard missing or reported twice, interrupted tests or tests that never started, a target without a test, an `outcomes.json` without its `summary.json`), both exit 2 without comparing or writing. An incomplete `e2e.mjs` run writes no `outcomes.json` at all.
 
 ## Browser tests
 
@@ -54,4 +54,4 @@ The browser suite and its helpers are in `tests/e2e/` ([README](../../tests/e2e/
 - Running browser projects one after another, or one Playwright worker per project for the whole suite: use the matrix (parallel shards, balanced by recorded durations).
 - Rerunning flakes by hand: the retry reports them as flaky; fix the cause.
 - Building the same mode several times: the scripts reuse a build while the non-test sources are unchanged.
-- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads every Playwright target, so only Vitest and the static checks run locally.
+- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads every Playwright target, so this worktree's own processes run only Vitest and the static checks; an offloaded job that lands on this machine runs within its job slots and memory limit.

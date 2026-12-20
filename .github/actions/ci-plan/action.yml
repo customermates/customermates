@@ -31,6 +31,9 @@ outputs:
   shards:
     value: ${{ steps.plan.outputs.shards }}
     description: JSON browser shard matrix
+  targets:
+    value: ${{ steps.plan.outputs.targets }}
+    description: Comma-separated browser targets of the shard matrix
 runs:
   using: composite
   steps:

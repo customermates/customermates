@@ -80,6 +80,7 @@ export function createPlan({ files = null, eventName, requestedTargets = "all", 
     e2e: full,
     modes,
     shards,
+    targets: [...new Set(shards.map((shard) => shard.target))].sort().join(","),
     changedFiles: files?.length ?? null,
     reason:
       reason ??

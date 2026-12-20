@@ -15,6 +15,21 @@ export type ModuleGraph = {
 
 const TSCONFIG = "tsconfig.json";
 const FIXTURE_ROOT = "/fixture";
+const MODULE_SOURCE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
+const TEST_SOURCE = /\.test\.(?:[cm]?[jt]s|[jt]sx)$/;
+const DECLARATION = /\.d\.[cm]?ts$/;
+
+/**
+ * A TypeScript or JavaScript module that runs: with allowJs, TypeScript resolves and bundles a local .js file like a
+ * .ts one, so a boundary check that followed only TypeScript could be bypassed through a JavaScript re-export.
+ */
+export function isModuleSource(file: string | undefined): file is string {
+  return Boolean(file && MODULE_SOURCE.test(file) && !DECLARATION.test(file));
+}
+
+export function isTestFile(file: string): boolean {
+  return file.split("/").includes("__tests__") || TEST_SOURCE.test(file);
+}
 
 function isTypeOnlyImport(node: ts.ImportDeclaration): boolean {
   const clause = node.importClause;

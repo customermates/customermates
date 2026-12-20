@@ -97,6 +97,7 @@ test("an existing login joins another workspace by invitation, waits for approva
     const menu = await openWorkspaceSwitcher(page);
     await expect(switcherWorkspaces(menu)).toHaveText([/Browser workspace/, /Hoffmann Consulting/]);
     await menu.locator(`[data-workspace-id="${workspace.companyId}"]`).click();
+    await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$"));
     await expect.poll(async () => (await activeWorkspaceOf(database, workspace)).lastUsed).toBe(workspace.companyId);
     await expectCurrentWorkspace(page, "Browser workspace");
   } finally {

@@ -6,17 +6,20 @@ import {
   FULL_TARGETS,
   LOCAL_SHARD_CAP,
   localShardCount,
+  offloadDestination,
   offloadedTargets,
   offloadGroups,
   runnerArgumentsProblem,
   shardIndexProblem,
   shardsPerTarget,
   VERIFY_OPTIONS,
+  verifyArgumentsProblem,
   verifyPlan,
 } from "../lib/playwright-plan.mjs";
 import { parseArguments } from "../lib/process.mjs";
 
 const planFor = (...argv: string[]) => verifyPlan(parseArguments(argv, VERIFY_OPTIONS));
+const problemFor = (...argv: string[]) => verifyArgumentsProblem(parseArguments(argv, VERIFY_OPTIONS));
 
 describe("Playwright placement for the verify tiers", () => {
   it("offloads every target of the full tier by default", () => {
@@ -46,26 +49,26 @@ describe("Playwright placement for the verify tiers", () => {
     ]);
   });
 
-  it("keeps the requested shard count in CI and on the test VM, so CI's --shard-index still covers the suite", () => {
+  it("keeps the requested shard count in CI and in an offloaded run, so CI's --shard-index still covers the suite", () => {
     expect(shardsPerTarget({ requested: 8, remote: false, ci: true })).toBe(8);
     expect(shardsPerTarget({ requested: 4, remote: true, ci: false })).toBe(4);
     expect(shardsPerTarget({ requested: 8, remote: false, ci: false })).toBe(2);
   });
 
-  it("checks --shard-index against the test VM's count for offloaded targets and the local count for local ones", () => {
+  it("checks --shard-index against the offloaded count for offloaded targets and the local count for local ones", () => {
     const offloadedOnly = { requested: 4, remote: false, ci: false, local: false, offloaded: true };
     expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "4" })).toBeNull();
     expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "5" })).toContain(
-      "beyond the 4 shards per target on the test VM",
+      "beyond the 4 shards per target when offloaded",
     );
 
     const localOnly = { requested: 4, remote: false, ci: false, local: true, offloaded: false };
     expect(shardIndexProblem({ ...localOnly, shardIndex: "2" })).toBeNull();
     expect(shardIndexProblem({ ...localOnly, shardIndex: "3" })).toContain("beyond the 2 shards per target here");
 
-    const onTheTestVm = { ...localOnly, remote: true };
-    expect(shardIndexProblem({ ...onTheTestVm, shardIndex: "4" })).toBeNull();
-    expect(shardIndexProblem({ ...onTheTestVm, shardIndex: "5" })).toContain("beyond the 4 shards per target here");
+    const offloadedRun = { ...localOnly, remote: true };
+    expect(shardIndexProblem({ ...offloadedRun, shardIndex: "4" })).toBeNull();
+    expect(shardIndexProblem({ ...offloadedRun, shardIndex: "5" })).toContain("beyond the 4 shards per target here");
 
     expect(shardIndexProblem({ ...localOnly, ci: true, shardIndex: "4" })).toBeNull();
     expect(shardIndexProblem({ ...localOnly, offloaded: true, shardIndex: "4" })).toContain("here");
@@ -90,6 +93,32 @@ describe("Playwright placement for the verify tiers", () => {
     expect(planFor("--offload=self-hosted-chromium", "--no-offload")).toMatchObject({ offloaded: [] });
   });
 
+  it("rejects verify options that cannot run as given, before filtering targets or applying the shard default and cap", () => {
+    expect(problemFor("--tier", "full", "--offload", "cloud-webkit,cloud-mobile", "--shards", "8")).toBeNull();
+    expect(problemFor("--offload")).toBeNull();
+    expect(problemFor("--no-offload")).toBeNull();
+
+    expect(problemFor("--tier", "full", "--offload", "cloud-mobil", "--no-live")).toContain(
+      "--offload cloud-mobil names cloud-mobil, which is not a Playwright target of the full tier",
+    );
+    expect(problemFor("--offload", "cloud-webkit")).toContain("not a Playwright target of the fast tier");
+    expect(problemFor("--tier", "full", "--offload", "cloud-webkit,")).toContain("names an empty entry");
+    for (const shards of ["0", "bogus", "-4", "1.5", "08"])
+      expect(problemFor("--tier", "full", "--no-offload", "--shards", shards)).toContain(`--shards ${shards} is not a whole number of at least 1`);
+    expect(problemFor("--no-offload", "--shards")).toContain("--shards true is not a whole number");
+    expect(problemFor("--tier", "ful")).toContain("--tier ful is neither fast nor full");
+  });
+
+  it("plans 4 shards per target by default, caps them on this machine and keeps the asked count when offloaded", () => {
+    expect(planFor("--tier", "full", "--no-offload")).toMatchObject({ local: FULL_TARGETS, shards: { local: 2, offloaded: 4 } });
+    expect(planFor("--tier", "full", "--shards", "1")).toMatchObject({ offloaded: FULL_TARGETS, shards: { local: 1, offloaded: 1 } });
+    expect(planFor("--tier", "full", "--shards", "6")).toMatchObject({ shards: { local: 2, offloaded: 6 } });
+    expect(planFor("--tier", "full", "--offload=cloud-webkit,cloud-mobile")).toMatchObject({
+      offloaded: ["cloud-webkit", "cloud-mobile"],
+      local: ["cloud-chromium", "cloud-firefox", "self-hosted-chromium"],
+    });
+  });
+
   it("rejects --targets, --offload and --shards that cannot run as given", () => {
     const valid = { targets: "cloud-chromium,self-hosted-chromium", offload: "", shards: "" };
     expect(runnerArgumentsProblem(valid)).toBeNull();
@@ -111,6 +140,21 @@ describe("Playwright placement for the verify tiers", () => {
     expect(emptyShardProblem({ target: "cloud-chromium", shardIndex: "3", files: ["tests/e2e/a.spec.ts"] })).toBeNull();
     expect(emptyShardProblem({ target: "cloud-chromium", shardIndex: "3", files: null })).toBeNull();
     expect(emptyShardProblem({ target: "cloud-chromium", shardIndex: "", files: [] })).toBeNull();
+  });
+
+  it("reads the reports back from the machine workspace offload picked, this one included", () => {
+    const where = { localHost: "ws-main", fallbackHost: "ws-test", fallbackDirectory: "offload/customermates--wt" };
+    const line = (host: string) =>
+      `offload: /work/customermates-wt -> ${host}:offload/customermates--wt (load 1.2, slots 0/2 busy)\n[e2e 0s] preparing\n`;
+    expect(offloadDestination(line("ws-main"), where)).toEqual({ host: "ws-main", directory: "offload/customermates--wt", local: true });
+    expect(offloadDestination(line("ws-test"), where)).toEqual({ host: "ws-test", directory: "offload/customermates--wt", local: false });
+    expect(offloadDestination("offload: /work/customermates -> ws-test:offload/customermates\n", where)).toEqual({
+      host: "ws-test",
+      directory: "offload/customermates",
+      local: false,
+    });
+    expect(offloadDestination("Supply a command after --.\n", where)).toEqual({ host: "ws-test", directory: "offload/customermates--wt", local: false });
+    expect(offloadDestination("", { ...where, fallbackHost: "ws-main" })).toMatchObject({ host: "ws-main", local: true });
   });
 
   it("caps local shards per target at two", () => {
