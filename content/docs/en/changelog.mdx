@@ -5,6 +5,12 @@ description: "Dated list of what Customermates has shipped: view sharing, CSV an
 
 This page lists dated, shipped changes with links to their source, newest first, and the full history is in the [GitHub repository](https://github.com/customermates/customermates).
 
+## 20 December 2026: Booking pages with their own look and availability [#2026-12-20-booking-pages]
+
+Each booking page can choose the name and image it shows (host, workspace, both, your own text, or none; the workspace logo, the host's photo, an uploaded image, initials, or none), its own accent colour and whether it shows the meeting length and the video provider. The same name and image appear on the confirmation, on the page where visitors cancel or reschedule and in every email about the booking. A page can be limited with **Bookable from**, **Bookable until** and blocked dates, and each calendar of its hosts can be left out of the conflict check, for example a subscribed calendar of week numbers. Right before a booking or a move is saved, the host's Google or Microsoft calendar is asked directly whether the time is still free. Visitors can choose their time zone, and the page is centred like the sign-in page, scrolls instead of cutting off times on a phone and has its own layout for phones, tablets and computers. The MCP tool `manage_booking_links` now also lists, moves and cancels upcoming bookings, and `manage_forms` reads and changes the workspace logo and accent colour. See [how a booking page looks](/docs/app-calendar#booking-page-appearance) and [when people can book](/docs/app-calendar#booking-page-availability).
+
+Shipped in [pull request 425](https://github.com/customermates/customermates/pull/425).
+
 ## 19 December 2026: Webhook owners [#2026-12-19-webhook-owner]
 
 Every webhook has an owner, the member who created it, and every delivery follows the owner's current access. When the owner leaves the workspace or loses access to one of its events, the webhook pauses and shows why; turning it back on makes you its owner. Existing webhooks belong to the workspace's first administrator. See [who owns a webhook](/docs/webhooks#webhook-owner).

@@ -161,6 +161,56 @@ describe("BookingMailer", () => {
     expect(mail.text).toContain("Acme");
   });
 
+  it("uses the name, image and colour the page's appearance settings choose, in every kind of email", async () => {
+    const appearance = {
+      nameShown: "custom" as const,
+      customName: "Customermates",
+      imageShown: "uploaded" as const,
+      imageKey: "key_abcdefghijklmnopqr",
+      accentColor: "#1d4ed8",
+    };
+    const booking = bookingRow({ appearance, brand: { accentColor: "#0f62fe", logoKey: "logo_key_abcdefghijkl" } });
+
+    for (const mail of [
+      { kind: "confirmed", booking },
+      { kind: "reminder", booking },
+      { kind: "rescheduled", booking, by: "invitee", previousStartsAt: PREVIOUS },
+      { kind: "cancelled", booking, by: "invitee", reason: null },
+    ] satisfies BookingMail[]) {
+      const message = await bookingMessage(mail, BASE_URL);
+
+      expect(message.from).toContain("Customermates via Customermates");
+      expect(message.props).toMatchObject({
+        brandName: "Customermates",
+        logoUrl: "https://app.example.test/api/booking/image/key_abcdefghijklmnopqr",
+        accent: { background: "#1d4ed8", text: "white" },
+      });
+    }
+  });
+
+  it("names the host alone, keeps a web photo and shows no image when the page shows none", async () => {
+    const host = await bookingMessage(
+      {
+        kind: "confirmed",
+        booking: bookingRow({
+          hostAvatarUrl: "https://lh3.example.com/photo.png",
+          appearance: { ...bookingRow().appearance, nameShown: "host", imageShown: "hostPhoto" },
+        }),
+      },
+      BASE_URL,
+    );
+    const none = await bookingMessage(
+      {
+        kind: "confirmed",
+        booking: bookingRow({ appearance: { ...bookingRow().appearance, nameShown: "none", imageShown: "none" } }),
+      },
+      BASE_URL,
+    );
+
+    expect(host.props).toMatchObject({ brandName: "Test User", logoUrl: "https://lh3.example.com/photo.png" });
+    expect(none.props).toMatchObject({ brandName: "Acme", logoUrl: null });
+  });
+
   it("signs the mail with the workspace and the host's address instead of the operator's imprint", async () => {
     const mail = await sent({ kind: "confirmed", booking: bookingRow() });
 

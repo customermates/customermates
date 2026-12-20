@@ -178,6 +178,7 @@ function build(
   const availability = {
     openHosts: vi.fn((_link: unknown, hostIds: string[]) => Promise.resolve(hostIds)),
     isOpen: vi.fn().mockResolvedValue(true),
+    liveBusy: vi.fn().mockResolvedValue(false),
   };
   const hostsOfReservations: string[] = [];
   const reservations = {
@@ -488,6 +489,24 @@ describe("SubmitPublicBookingInteractor", () => {
     );
     expect(reservations.reserve).not.toHaveBeenCalled();
     expect(writer.create).not.toHaveBeenCalled();
+  });
+
+  it("answers slotTaken when the provider shows the time busy right before the booking and reserves nothing", async () => {
+    const { interactor, availability, reservations, writer } = build();
+    availability.liveBusy.mockResolvedValue(true);
+
+    expect(await interactor.invoke(INPUT)).toEqual({ status: "slotTaken" });
+    expect(availability.liveBusy).toHaveBeenCalledWith(expect.objectContaining({ id: link().id }), new Date(STARTS_AT));
+    expect(reservations.reserve).not.toHaveBeenCalled();
+    expect(writer.create).not.toHaveBeenCalled();
+  });
+
+  it("still books on the stored calendar when the provider cannot be reached", async () => {
+    const { interactor, availability, reservations } = build();
+    availability.liveBusy.mockResolvedValue(false);
+
+    expect(await interactor.invoke(INPUT)).toMatchObject({ status: "booked" });
+    expect(reservations.reserve).toHaveBeenCalledOnce();
   });
 
   it("answers slotTaken when another visitor reserved the same start first", async () => {
@@ -843,6 +862,19 @@ describe("SubmitPublicBookingInteractor", () => {
         expect.objectContaining({ id: calendarId(BO.id) }),
         expect.anything(),
       );
+    });
+
+    it("skips a host whose provider shows the time busy and books the next free host", async () => {
+      const { interactor, availability, reservations, hostsOfReservations } = build({ link: roundRobin() });
+      reservations.hostLoads.mockResolvedValue([
+        { hostUserId: OWNER.id, upcoming: 2, lastBookedAt: null },
+        { hostUserId: ANA.id, upcoming: 0, lastBookedAt: null },
+        { hostUserId: BO.id, upcoming: 1, lastBookedAt: null },
+      ]);
+      availability.liveBusy.mockImplementation(() => Promise.resolve(currentUserId() === ANA.id));
+
+      expect(await interactor.invoke(INPUT)).toMatchObject({ status: "booked", hostName: "Bo Host" });
+      expect(hostsOfReservations).toEqual([BO.id]);
     });
 
     it("tries the next host after a provider refusal and releases the first reservation", async () => {

@@ -1,5 +1,5 @@
-import { addCalendarDays, calendarWeekdayIndex } from "@/features/record-calendar/calendar-date";
-import { zonedDate, zonedInstant } from "@/features/record-calendar/zoned-time";
+import { addCalendarDays, calendarWeekdayIndex, isCalendarDate } from "@/features/record-calendar/calendar-date";
+import { zonedDate, zonedDayStart, zonedInstant } from "@/features/record-calendar/zoned-time";
 
 import { timeOfDayMinutes, workingWindowsOn, type WorkingHours } from "./working-hours";
 import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
@@ -14,6 +14,9 @@ export type FreeSlotRules = {
   minNoticeMinutes: number;
   horizonDays: number;
   stepMinutes: number;
+  bookableFrom?: string | null;
+  bookableUntil?: string | null;
+  blockedDates?: readonly string[];
 };
 
 export type FreeSlot = { startsAt: string; endsAt: string };
@@ -35,10 +38,21 @@ function overlaps(busy: BusyInterval[], start: number, end: number): boolean {
   return busy.some((interval) => interval.startsAt.getTime() < end && interval.endsAt.getTime() > start);
 }
 
+function dayStart(date: string | null | undefined, timeZone: string): Date | null {
+  return date && isCalendarDate(date) ? zonedDayStart(date, timeZone) : null;
+}
+
 export function freeSlotWindow(rules: FreeSlotRules, now: Date): { earliest: Date; latest: Date } {
+  const opens = dayStart(rules.bookableFrom, rules.timeZone);
+  const until = rules.bookableUntil && isCalendarDate(rules.bookableUntil) ? rules.bookableUntil : null;
+  const closes = dayStart(until ? addCalendarDays(until, 1) : null, rules.timeZone);
+  const noticed = new Date(now.getTime() + rules.minNoticeMinutes * MINUTE_MS);
+  const horizonStart = opens && opens > now ? opens : now;
+  const horizonEnd = new Date(horizonStart.getTime() + rules.horizonDays * DAY_MS);
+
   return {
-    earliest: new Date(now.getTime() + rules.minNoticeMinutes * MINUTE_MS),
-    latest: new Date(now.getTime() + rules.horizonDays * DAY_MS),
+    earliest: opens && opens > noticed ? opens : noticed,
+    latest: closes && closes < horizonEnd ? new Date(closes.getTime() - 1) : horizonEnd,
   };
 }
 
@@ -51,10 +65,12 @@ export function computeFreeSlots({ rules, now, busy, from, to, limit = 500 }: Fr
   const durationMs = rules.durationMinutes * MINUTE_MS;
   const bufferMs = rules.bufferMinutes * MINUTE_MS;
   const stepMs = Math.max(1, rules.stepMinutes) * MINUTE_MS;
+  const blocked = new Set(rules.blockedDates ?? []);
   const slots: FreeSlot[] = [];
   const lastDay = zonedDate(latest, rules.timeZone);
 
   for (let day = zonedDate(earliest, rules.timeZone); day <= lastDay; day = addCalendarDays(day, 1)) {
+    if (blocked.has(day)) continue;
     for (const window of workingWindowsOn(rules.workingHours, calendarWeekdayIndex(day))) {
       const windowStart = zonedInstant(day, wallTime(timeOfDayMinutes(window.start)), rules.timeZone).getTime();
       const windowEnd = zonedInstant(day, wallTime(timeOfDayMinutes(window.end)), rules.timeZone).getTime();
@@ -78,4 +94,15 @@ export function isFreeSlot(query: Omit<FreeSlotQuery, "from" | "to" | "limit">, 
     to: new Date(day + 2 * DAY_MS),
     limit: 2000,
   }).some((slot) => slot.startsAt === key);
+}
+
+export function slotCollides(
+  rules: Pick<FreeSlotRules, "durationMinutes" | "bufferMinutes">,
+  busy: BusyInterval[],
+  startsAt: Date,
+) {
+  const start = startsAt.getTime();
+  const bufferMs = rules.bufferMinutes * MINUTE_MS;
+
+  return overlaps(busy, start - bufferMs, start + rules.durationMinutes * MINUTE_MS + bufferMs);
 }

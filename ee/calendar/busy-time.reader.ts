@@ -47,8 +47,14 @@ export function busyInterval(event: BusyCalendarEvent, fallbackTimeZone: string)
 export class BusyTimeReader {
   constructor(private source: BusyEventSource) {}
 
-  async window(from: Date, to: Date, timeZone: string): Promise<BusyTimeWindow> {
-    const calendars = await this.source.calendars();
+  async window(
+    from: Date,
+    to: Date,
+    timeZone: string,
+    excludedCalendarIds: readonly string[] = [],
+  ): Promise<BusyTimeWindow> {
+    const excluded = new Set(excludedCalendarIds);
+    const calendars = (await this.source.calendars()).filter((calendar) => !excluded.has(calendar.id));
     if (!calendars.length) return { intervals: [], truncated: false };
 
     const window = {
@@ -64,8 +70,13 @@ export class BusyTimeReader {
     return { intervals: events.flatMap((event) => busyInterval(event, timeZone) ?? []), truncated };
   }
 
-  async read(from: Date, to: Date, timeZone: string): Promise<BusyInterval[]> {
-    const { intervals, truncated } = await this.window(from, to, timeZone);
+  async read(
+    from: Date,
+    to: Date,
+    timeZone: string,
+    excludedCalendarIds: readonly string[] = [],
+  ): Promise<BusyInterval[]> {
+    const { intervals, truncated } = await this.window(from, to, timeZone, excludedCalendarIds);
 
     if (!truncated) return intervals;
 

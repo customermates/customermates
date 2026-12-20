@@ -36,9 +36,12 @@ export type CalendarWriteAccounts = {
 
 export type MemberCalendar = { userId: string; name: string; calendarId: string; calendarName: string };
 
+export type HostCalendar = { id: string; name: string; accountLabel: string | null; userId: string; hostName: string };
+
 export abstract class CalendarWriteAccessRepo {
   abstract listOwnCalendars(): Promise<CalendarWriteAccounts>;
   abstract listMemberCalendars(): Promise<MemberCalendar[]>;
+  abstract listHostCalendars(userIds: string[]): Promise<HostCalendar[]>;
   abstract findOwnCalendar(calendarId: string): Promise<WritableCalendarRow | null>;
   abstract findOwnEvent(eventId: string): Promise<WritableEventRow | null>;
 }

@@ -5,6 +5,12 @@ description: "Gedateerde lijst van wat Customermates heeft opgeleverd: weergaven
 
 Deze pagina toont gedateerde, opgeleverde wijzigingen met links naar hun bron, de nieuwste eerst; de volledige geschiedenis staat in de [GitHub-repository](https://github.com/customermates/customermates).
 
+## 20 december 2026: boekingspagina's met een eigen weergave en beschikbaarheid [#2026-12-20-booking-pages]
+
+Elke boekingspagina kan kiezen welke naam en afbeelding ze toont (de host, de werkruimte, allebei, je eigen tekst of niets; het logo van de werkruimte, de foto van de host, een geüploade afbeelding, initialen of niets), een eigen accentkleur en of ze de duur van de afspraak en de videoaanbieder toont. Dezelfde naam en afbeelding staan op de bevestiging, op de pagina waar bezoekers annuleren of verzetten en in elke e-mail over de boeking. Een pagina kan worden beperkt met **Boekbaar vanaf**, **Boekbaar tot en met** en geblokkeerde datums, en elke agenda van haar hosts kan buiten de conflictcontrole worden gelaten, bijvoorbeeld een geabonneerde agenda met weeknummers. Vlak voordat een boeking of verplaatsing wordt opgeslagen, wordt de Google- of Microsoft-agenda van de host rechtstreeks gevraagd of de tijd nog vrij is. Bezoekers kunnen hun tijdzone kiezen, en de pagina staat gecentreerd zoals de inlogpagina, scrolt op een telefoon in plaats van tijden af te snijden en heeft een eigen indeling voor telefoon, tablet en computer. De MCP-tool `manage_booking_links` toont, verplaatst en annuleert nu ook komende boekingen, en `manage_forms` leest en wijzigt het logo en de accentkleur van de werkruimte. Zie [hoe een boekingspagina eruitziet](/docs/app-calendar#booking-page-appearance) en [wanneer er geboekt kan worden](/docs/app-calendar#booking-page-availability).
+
+Opgeleverd in [pull request 425](https://github.com/customermates/customermates/pull/425).
+
 ## 19 december 2026: eigenaren van webhooks [#2026-12-19-webhook-owner]
 
 Elke webhook heeft een eigenaar, het lid dat hem heeft gemaakt, en elke bezorging volgt de huidige toegang van dat lid. Verlaat de eigenaar de workspace of verliest die de toegang tot een van de gebeurtenissen, dan pauzeert de webhook en toont hij waarom; zet je hem weer aan, dan word jij de eigenaar. Bestaande webhooks zijn van de eerste beheerder van de workspace. Zie [van wie een webhook is](/docs/webhooks#webhook-owner).

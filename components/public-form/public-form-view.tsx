@@ -12,6 +12,7 @@ import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -155,7 +156,8 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
     }
   };
 
-  const wrapper = cn("min-h-full w-full bg-background", embedded ? "p-0" : "px-4 py-8 md:py-12");
+  const wrapper = embedded ? "min-h-full w-full bg-background p-0" : "w-full";
+  const framed = (content: React.ReactNode) => (embedded ? content : <CenteredCardPage>{content}</CenteredCardPage>);
   const shown: Phase = doneMessage === undefined ? phase : { kind: "sent", message: doneMessage };
   const accent = brandStyle(form.brand?.accentColor);
   const brandAccent = accent ? form.brand?.accentColor : undefined;
@@ -176,7 +178,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
           : t("PublicForm.blockedBody");
     const again = (shown.kind === "sent" && doneMessage === undefined) || shown.kind === "demo";
 
-    return (
+    return framed(
       <div className={wrapper} data-brand-accent={brandAccent} id="public-form" style={accent}>
         <main className="mx-auto flex w-full max-w-xl flex-col gap-4">
           <FormCard embedded={embedded}>
@@ -218,7 +220,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
 
           {form.badge ? <Badge /> : null}
         </main>
-      </div>
+      </div>,
     );
   }
 
@@ -231,7 +233,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
         : (form.fields.find((field) => field.fieldId === key)?.label ?? key);
   const hasRequired = Boolean(form.person) || form.fields.some((field) => field.required);
 
-  return (
+  return framed(
     <div className={wrapper} data-brand-accent={brandAccent} id="public-form" style={accent}>
       <main className="mx-auto flex w-full max-w-xl flex-col gap-4">
         <FormCard embedded={embedded}>
@@ -414,6 +416,6 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
 
         {form.badge ? <Badge /> : null}
       </main>
-    </div>
+    </div>,
   );
 }

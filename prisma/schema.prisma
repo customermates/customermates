@@ -1819,6 +1819,24 @@ enum BookingAssignment {
   roundRobin
 }
 
+/// The name a booking page shows to visitors and in its emails.
+enum BookingNameShown {
+  host
+  workspace
+  hostAndWorkspace
+  custom
+  none
+}
+
+/// The image a booking page shows to visitors and in its emails.
+enum BookingImageShown {
+  workspaceLogo
+  hostPhoto
+  uploaded
+  initials
+  none
+}
+
 enum BookingActor {
   invitee
   host
@@ -1851,6 +1869,25 @@ model BookingLink {
   assignment           BookingAssignment @default(single)
   /// Whether the visitor may cancel or move the booking through the private link they receive.
   inviteeChanges       Boolean   @default(true)
+  nameShown            BookingNameShown  @default(hostAndWorkspace)
+  /// The text shown when nameShown is custom.
+  customName           String?   @db.VarChar(80)
+  imageShown           BookingImageShown @default(workspaceLogo)
+  /// The uploaded image shown when imageShown is uploaded: PNG, JPEG or WebP, at most 512 KB. Never selected with the page; only the image route reads it by imageKey.
+  image                Bytes?
+  imageType            String?   @db.VarChar(32)
+  imageKey             String?   @unique @db.VarChar(64)
+  showDuration         Boolean   @default(true)
+  showVideo            Boolean   @default(true)
+  /// Null uses the workspace accent colour.
+  accentColor          String?   @db.VarChar(7)
+  /// Calendar dates (YYYY-MM-DD) in the page's time zone; null leaves that side open.
+  bookableFrom         String?   @db.VarChar(10)
+  bookableUntil        String?   @db.VarChar(10)
+  /// Single calendar dates (YYYY-MM-DD) in the page's time zone that offer no times.
+  blockedDates         String[]  @default([])
+  /// Synced calendars of the page's hosts whose busy time is ignored. Every other calendar of a host is checked for conflicts, including calendars synced later.
+  excludedCalendarIds  String[]  @default([])
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
   company              Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)

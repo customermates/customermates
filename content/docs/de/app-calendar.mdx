@@ -70,7 +70,9 @@ Eine Buchungsseite ist ein öffentlicher Link, den jeder ohne Konto öffnen kann
 
 Verwalten Sie sie im [Kalender](app:calendar): Die Schaltfläche **Buchungsseiten** in der oberen Leiste öffnet ein Seitenfenster mit einer Zeile pro Seite. Eine Zeile zeigt den Namen, die Länge des Termins, den öffentlichen Link mit Kopierknopf, den Schalter **Buchungen annehmen** und **Bearbeiten**; **Neue Buchungsseite** legt eine an. Den Kalender, der die Buchungen erhält, verbinden Sie unter [Kanäle & Kalender](app:settings/channels). Den früheren Eintrag Buchungsseiten in den Einstellungen gibt es nicht mehr, sein alter Link öffnet dieses Seitenfenster. Administratoren sehen zusätzlich die Seiten aller Mitglieder des Workspace, nach Inhaber gruppiert; sie können diese öffnen und kopieren, ändern kann eine Seite aber nur ihr Inhaber. Beim Bearbeiten zeigt eine Vorschau neben den Feldern, was Besucher sehen, mit freien Zeiten aus Ihren Arbeitszeiten (auf einem schmalen Bildschirm steht die Vorschau in einem Bereich unter den Feldern). Belegte Zeiten in Ihrem Kalender gelten erst auf der echten Seite.
 
-Das Logo und die Akzentfarbe Ihres Workspace erscheinen auf jeder Buchungsseite, auf der Seite, auf der Besucher absagen oder verschieben, und in der Vorschau. Sie legen beides einmal unter **Branding** in [Allgemein](app:settings/general) fest: Laden Sie ein Bild im Format PNG, JPEG oder WebP mit höchstens 512 KB hoch und wählen Sie eine Farbe. Ohne diese Angaben zeigt die Seite Initialen und die Standardfarben.
+Das Logo und die Akzentfarbe Ihres Workspace erscheinen auf jeder Buchungsseite, auf der Seite, auf der Besucher absagen oder verschieben, und in der Vorschau. Sie legen beides einmal unter **Branding** in [Allgemein](app:settings/general) fest: Laden Sie ein Bild im Format PNG, JPEG oder WebP mit höchstens 512 KB hoch und wählen Sie eine Farbe. Ohne diese Angaben zeigt die Seite Initialen und die Standardfarben. Jede Seite kann einen anderen Namen, ein anderes Bild oder eine andere Farbe zeigen; siehe [wie eine Buchungsseite aussieht](#booking-page-appearance).
+
+Die Seite steht mittig auf demselben Hintergrund wie die Anmeldeseite und behält ihre volle Höhe, sodass auf einem kleinen Bildschirm die Seite scrollt und keine Zeit abgeschnitten wird. Auf dem Smartphone nimmt der Kalender die volle Breite ein, die Zeiten stehen zu dritt in einer Reihe darunter, und ein Tipp auf einen Tag scrollt zu seinen Zeiten; auf dem Tablet stehen Kalender und Zeiten unter dem Titel nebeneinander, und am Computer bilden Angaben, Kalender und Zeiten drei Spalten.
 
 ### Was kann ich auf einer Buchungsseite einstellen? [#booking-page-settings]
 
@@ -82,13 +84,34 @@ Das Logo und die Akzentfarbe Ihres Workspace erscheinen auf jeder Buchungsseite,
 - Eine Nachricht, die nach der Buchung erscheint.
 - **Besucher können Buchungen stornieren und verschieben**, standardmäßig eingeschaltet.
 - **Seite mit Kollegen teilen (Round Robin)** und die Kollegen, die mit Ihnen Gastgeber sind, wenn Sie Administrator sind.
+- Unter **Darstellung**: den angezeigten Namen und das Bild, die Akzentfarbe und ob die Dauer des Termins und der Videoanbieter angezeigt werden (siehe [wie eine Buchungsseite aussieht](#booking-page-appearance)).
+- Unter **Verfügbarkeit**: **Buchbar ab** und **Buchbar bis**, gesperrte Tage und die Kalender, die auf Konflikte geprüft werden (siehe [wann gebucht werden kann](#booking-page-availability)).
 - Den Schalter **Buchungen annehmen**.
 
 Schalten Sie **Buchungen annehmen** aus, um eine Seite zu pausieren, ohne sie zu löschen. Das Löschen einer Seite entfernt ihren Link und ihren Buchungsverlauf; bereits gebuchte Termine bleiben im Kalender.
 
+### Wie sieht eine Buchungsseite aus? [#booking-page-appearance]
+
+Unter **Darstellung** wählen Sie pro Seite:
+
+- **Angezeigter Name**: den Gastgeber, den Workspace, beides (Gastgeber oben, Workspace darunter, die Voreinstellung), einen eigenen Text mit bis zu 80 Zeichen oder keinen Namen. Eine Round-Robin-Seite kennt ihren Gastgeber erst bei der Buchung und zeigt dort deshalb den Workspace.
+- **Bild**: das Workspace-Logo (die Voreinstellung), das Profilfoto des Gastgebers, ein für diese Seite hochgeladenes Bild (PNG, JPEG oder WebP, bis zu 512 KB), Initialen oder kein Bild. Fehlt ein Logo oder Foto, erscheinen Initialen.
+- **Akzentfarbe**: Leer übernimmt die Workspace-Farbe aus **Branding**; eine eigene Farbe ändert die Schaltflächen und den gewählten Tag nur dieser Seite.
+- **Auf der Seite zeigen**: die Dauer des Termins und den Videoanbieter (Google Meet oder Microsoft Teams, je nach dem Kalender, der die Termine erhält).
+
+Derselbe Name und dasselbe Bild erscheinen auf der Bestätigung nach der Buchung, auf der Seite, auf der Besucher absagen oder verschieben, und in den E-Mails zu Bestätigung, Erinnerung, Verschiebung und Stornierung. Mit der Voreinstellung sehen bestehende Seiten und ihre E-Mails aus wie bisher.
+
+### Wie begrenze ich, wann gebucht werden kann? [#booking-page-availability]
+
+Unter **Verfügbarkeit**:
+
+- **Buchbar ab** und **Buchbar bis** begrenzen die Seite auf einen Zeitraum, beide optional und in der Zeitzone der Seite. Liegt **Buchbar ab** in der Zukunft, zählt **Im Voraus buchbar** ab diesem Datum.
+- **Gesperrte Tage** sind einzelne Tage ohne Zeiten, zum Beispiel Feiertage.
+- **Diese Kalender auf Konflikte prüfen** listet alle synchronisierten Kalender der Gastgeber der Seite, alle angehakt. Entfernen Sie den Haken bei einem Kalender, dessen Einträge keine Zeiten sperren sollen, zum Beispiel einem abonnierten Kalender mit Kalenderwochen oder Feiertagen, dessen ganztägige Einträge sonst ganze Tage schließen würden. Ein später synchronisierter Kalender ist automatisch angehakt. Auf einer Round-Robin-Seite stehen die Kalender jedes Gastgebers unter seinem Namen, und jeder Gastgeber wird gegen seine eigenen angehakten Kalender geprüft.
+
 ### Was passiert bei einer Buchung? [#booking-page-visitors]
 
-Der Besucher sieht freie Zeiten aus Ihrem synchronisierten Kalender in seiner eigenen Zeitzone. Der Kalender reicht so weit voraus, wie die Seite es erlaubt; spätere Monate werden geladen, sobald der Besucher weiterblättert. Belegte Zeiten blenden Zeitfenster aus, und Buchungen können sich nicht überschneiden, weil eine Zeit zuerst reserviert wird. Ein Eintrag, den Ihr Kalender als frei anzeigt, blendet keine Zeitfenster aus, und ein ganztägiger Eintrag, der als beschäftigt angezeigt wird, blendet seinen ganzen Tag aus. Von den Einträgen, die vor dieser Unterscheidung synchronisiert wurden, gilt ein Eintrag mit Uhrzeit als belegt, und ein ganztägiger blendet nichts aus. Es zählen nur die Kalender Ihrer eigenen verbundenen Konten, nicht ein Konto, das ein Kollege für den Workspace freigegeben hat. Eine Buchung und ein hier geplanter Termin, der mit einem Datensatz verknüpft ist, gelten immer als belegt, auch wenn Ihr Kalender sie als frei anzeigt. Lässt sich Ihr Kalender nicht vollständig lesen, weil er zu viele Einträge oder einen Serientermin enthält, der sich nicht berechnen lässt, bietet die Seite an den betroffenen Tagen keine Zeiten an, und das Panel **Buchungsseiten** weist Sie darauf hin. Der Besucher gibt Namen und E-Mail-Adresse an, beantwortet Ihre Fragen und bestätigt. Die App legt dann den Kalendertermin mit dem Besucher als Teilnehmer an (Google oder Microsoft sendet die Einladung), findet oder erstellt die Person anhand der E-Mail-Adresse, legt den Buchungsdatensatz an und verknüpft den Termin mit beiden. Jede Buchung löst außerdem das Ereignis `form.submitted` mit der Buchung als Nutzdaten aus, auf das Regeln reagieren können. Für jede neue Buchung erhalten Sie eine Benachrichtigung, und die Zeile der Seite im Panel **Buchungsseiten** listet ihre nächsten Buchungen auf.
+Der Besucher sieht freie Zeiten aus Ihrem synchronisierten Kalender in der Zeitzone seines Geräts; die Zeitzonenauswahl unter dem Kalender zeigt sie in jeder anderen Zeitzone, auf der Buchungsseite und beim Verschieben. Der Kalender reicht so weit voraus, wie die Seite es erlaubt; spätere Monate werden geladen, sobald der Besucher weiterblättert. Ein Monat ohne freie Zeiten sagt das und bietet den nächsten freien Tag an. Belegte Zeiten blenden Zeitfenster aus, und Buchungen können sich nicht überschneiden, weil eine Zeit zuerst reserviert wird. Ein Eintrag, den Ihr Kalender als frei anzeigt, blendet keine Zeitfenster aus, und ein ganztägiger Eintrag, der als beschäftigt angezeigt wird, blendet seinen ganzen Tag aus. Von den Einträgen, die vor dieser Unterscheidung synchronisiert wurden, gilt ein Eintrag mit Uhrzeit als belegt, und ein ganztägiger blendet nichts aus. Es zählen nur die Kalender Ihrer eigenen verbundenen Konten, nicht ein Konto, das ein Kollege für den Workspace freigegeben hat, und nur die, die die Seite auf Konflikte prüft. Unmittelbar bevor eine Buchung oder Verschiebung gespeichert wird, fragt die App außerdem direkt bei Google oder Microsoft, ob die Zeit noch frei ist, sodass ein Eintrag, den Sie Sekunden vorher in Ihrem Kalender angelegt haben, schon vor seiner Synchronisierung berücksichtigt wird. Ist der Anbieter nicht erreichbar, entscheidet der synchronisierte Kalender, und Buchungen sind weiter möglich. Eine Buchung und ein hier geplanter Termin, der mit einem Datensatz verknüpft ist, gelten immer als belegt, auch wenn Ihr Kalender sie als frei anzeigt. Lässt sich Ihr Kalender nicht vollständig lesen, weil er zu viele Einträge oder einen Serientermin enthält, der sich nicht berechnen lässt, bietet die Seite an den betroffenen Tagen keine Zeiten an, und das Panel **Buchungsseiten** weist Sie darauf hin. Der Besucher gibt Namen und E-Mail-Adresse an, beantwortet Ihre Fragen und bestätigt. Die App legt dann den Kalendertermin mit dem Besucher als Teilnehmer an (Google oder Microsoft sendet die Einladung), findet oder erstellt die Person anhand der E-Mail-Adresse, legt den Buchungsdatensatz an und verknüpft den Termin mit beiden. Jede Buchung löst außerdem das Ereignis `form.submitted` mit der Buchung als Nutzdaten aus, auf das Regeln reagieren können. Für jede neue Buchung erhalten Sie eine Benachrichtigung, und die Zeile der Seite im Panel **Buchungsseiten** listet ihre nächsten Buchungen auf.
 
 Buchungsseiten schützen sich selbst: mit Begrenzungen pro Besucher und pro Link, einem versteckten Honeypot-Feld, höchstens 3 bevorstehenden Buchungen pro E-Mail-Adresse und Seite, höchstens 50 Buchungen pro Seite innerhalb von 24 Stunden sowie Größenbegrenzungen für Eingaben. Die Einladung enthält den Titel der Seite, den Namen des Besuchers ohne Links und die E-Mail-Adresse; die Antworten bleiben im Buchungsdatensatz.
 
@@ -100,7 +123,7 @@ Verschieben oder löschen Sie den Termin in Ihrem eigenen Kalender, folgt die Bu
 
 Sie können eine Buchung auch selbst ändern. Im Seitenfenster **Buchungsseiten** hat jede anstehende Buchung **Verschieben** und **Buchung stornieren**: Verschieben Sie sie auf eine andere freie Zeit derselben Seite oder stornieren Sie sie mit einem optionalen Grund. Das können der Gastgeber der Buchung, der Inhaber der Seite und Administratoren. Es wirkt wie die Änderung durch den Besucher: Der Kalendertermin wird aktualisiert, `booking.changed` wird ausgelöst und der Besucher wird informiert.
 
-Der Besucher erhält eine E-Mail nach der Buchung, nach jeder Verschiebung und nach einer Stornierung, egal wer die Änderung vorgenommen hat, sowie eine Erinnerung etwa 24 Stunden vor dem Termin. Diese E-Mails zeigen das Logo und die Akzentfarbe Ihres Workspace, sind in der Sprache verfasst, in der der Besucher gebucht hat, und enthalten den Link **Stornieren oder verschieben**, wenn die Seite das erlaubt. Antworten darauf gehen an den Gastgeber.
+Der Besucher erhält eine E-Mail nach der Buchung, nach jeder Verschiebung und nach einer Stornierung, egal wer die Änderung vorgenommen hat, sowie eine Erinnerung etwa 24 Stunden vor dem Termin. Diese E-Mails zeigen den Namen, das Bild und die Akzentfarbe der Seite (siehe [wie eine Buchungsseite aussieht](#booking-page-appearance)), sind in der Sprache verfasst, in der der Besucher gebucht hat, und enthalten den Link **Stornieren oder verschieben**, wenn die Seite das erlaubt. Antworten darauf gehen an den Gastgeber.
 
 ### Wie funktioniert eine Round-Robin-Buchungsseite? [#booking-page-round-robin]
 
@@ -112,7 +135,13 @@ Dasselbe wie zum Planen von Terminen: ein verbundenes Google- oder Microsoft-Kon
 
 ### Kann ein Agent Buchungsseiten verwalten? [#booking-page-agents]
 
-Ja, mit dem MCP-Tool `manage_booking_links` und seinen Aktionen `list`, `get`, `save` und `delete`. Wie die anderen Messaging-Tools braucht es Pro oder höher und Customermates Cloud. Die genauen Schemas stehen im [MCP-Katalog](/docs/mcp#tool-catalog).
+Ja. Alles, was das Seitenfenster und der Editor können, geht auch mit dem MCP-Tool `manage_booking_links`:
+
+- `list`, `get`, `save` und `delete` lesen, erstellen, ändern, pausieren (`enabled` false) und löschen Seiten, mit allen Einstellungen zu Darstellung und Verfügbarkeit. `save` mit einem `image` in Base64 lädt ein Bild für die Seite hoch, und `conflictCalendars` listet bei jeder Seite die Kalender, die `excludedCalendarIds` abwählen kann.
+- `upcoming` listet die anstehenden Buchungen, `slots` findet freie Zeiten für eine davon, und `reschedule_booking` und `cancel_booking` verschieben oder stornieren sie; der Besucher erhält eine E-Mail.
+- Logo und Akzentfarbe des Workspace lesen und ändern die Aktionen `brand` und `save_brand` von `manage_forms`, die auch selbst gehostet funktionieren.
+
+Wie die anderen Messaging-Tools braucht es Pro oder höher und Customermates Cloud. Ein abgelehnter Wert nennt das Feld und was es braucht, zum Beispiel ein Datum als `YYYY-MM-DD`. Die genauen Schemas stehen im [MCP-Katalog](/docs/mcp#tool-catalog).
 
 ## Für Agents [#tips-for-agents]
 

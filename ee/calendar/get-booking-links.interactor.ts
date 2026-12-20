@@ -8,9 +8,10 @@ import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator"
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
 
 import type { BookingLinkRepo } from "./booking-link.repo";
+import type { CalendarWriteAccessRepo } from "./calendar-write-access.repo";
 
 import { type BookingLinkList, BookingLinkListSchema } from "./booking.schema";
-import { toBookingLinkDto } from "./booking-link-dto";
+import { bookingHostUserIds, toBookingLinkDto } from "./booking-link-dto";
 
 @TenantInteractor({ resource: Resource.inboxMessages, read: true })
 export class GetBookingLinksInteractor extends AuthenticatedInteractor<void, BookingLinkList> {
@@ -18,6 +19,7 @@ export class GetBookingLinksInteractor extends AuthenticatedInteractor<void, Boo
     private repo: BookingLinkRepo,
     private entitlements: EntitlementService,
     private baseUrl: string,
+    private access: Pick<CalendarWriteAccessRepo, "listHostCalendars">,
   ) {
     super();
   }
@@ -28,7 +30,11 @@ export class GetBookingLinksInteractor extends AuthenticatedInteractor<void, Boo
     if (denied) return denied;
 
     const rows = await this.repo.list();
+    const calendars = await this.access.listHostCalendars(rows.flatMap(bookingHostUserIds));
 
-    return { ok: true as const, data: { items: rows.map((row) => toBookingLinkDto(row, this.baseUrl)) } };
+    return {
+      ok: true as const,
+      data: { items: rows.map((row) => toBookingLinkDto(row, this.baseUrl, calendars)) },
+    };
   }
 }

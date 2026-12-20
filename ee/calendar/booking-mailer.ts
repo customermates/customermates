@@ -10,12 +10,12 @@ import { getEmailLayoutCopy } from "@/components/emails/base/email-layout-copy";
 import { stripControlCharacters } from "@/core/utils/strip-control-characters";
 import { senderNamed } from "@/features/email/email.service";
 import { brandForeground, isBrandColor } from "@/features/workspace-brand/brand-color";
-import { brandLogoUrl } from "@/features/workspace-brand/workspace-brand.schema";
 import { getTranslator } from "@/i18n/get-translator";
 import { appLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
 
 import type { BookingRow } from "./booking-reservation.repo";
 
+import { bookingAccentColor, bookingIdentityLabel, bookingRowIdentity } from "./booking-appearance";
 import { bookingManageUrl, invitationName } from "./booking-invitation";
 
 export type BookingMailActor = "invitee" | "host";
@@ -31,8 +31,10 @@ export type BookingMailRow = Pick<
   | "linkInviteeChanges"
   | "hostName"
   | "hostEmail"
+  | "hostAvatarUrl"
   | "workspaceName"
   | "brand"
+  | "appearance"
   | "manageToken"
   | "locale"
 >;
@@ -91,15 +93,21 @@ function accentOf(color: string | null | undefined): BookingEmailProps["accent"]
   return { background: color, text: brandForeground(color) };
 }
 
-function absoluteLogo(baseUrl: string, logoKey: string | null | undefined): string | null {
-  return logoKey ? `${baseUrl.replace(/\/$/u, "")}${brandLogoUrl(logoKey)}` : null;
+function absoluteImage(baseUrl: string, url: string): string {
+  return url.startsWith("/") ? `${baseUrl.replace(/\/$/u, "")}${url}` : url;
 }
 
 export async function bookingMessage(mail: BookingMail, baseUrl: string): Promise<BookingMessage> {
   const { booking } = mail;
   const locale = bookingMailLocale(booking);
   const t = await getTranslator(locale, "BookingEmail");
-  const workspace = stripControlCharacters(booking.workspaceName ?? "").trim();
+  const identity = bookingRowIdentity(booking);
+  const workspaceName = stripControlCharacters(booking.workspaceName ?? "").trim();
+  const workspace =
+    booking.appearance.nameShown === "hostAndWorkspace"
+      ? workspaceName
+      : stripControlCharacters(bookingIdentityLabel(identity, workspaceName || booking.hostName)).trim();
+  const image = identity.image?.kind === "image" ? absoluteImage(baseUrl, identity.image.url) : null;
   const page = booking.linkTitle;
   const host = booking.hostName;
   const date = visitorDate(booking.startsAt, locale, booking.timeZone);
@@ -158,7 +166,7 @@ export async function bookingMessage(mail: BookingMail, baseUrl: string): Promis
     props: {
       locale,
       layoutCopy: await getEmailLayoutCopy(locale),
-      logoUrl: absoluteLogo(baseUrl, booking.brand?.logoKey),
+      logoUrl: image,
       ...(workspace ? { brandName: workspace } : {}),
       sender: { name: workspace || host, contactEmail: booking.hostEmail || null },
       subject,
@@ -167,7 +175,7 @@ export async function bookingMessage(mail: BookingMail, baseUrl: string): Promis
       intro,
       details,
       manage: manageUrl ? { label: t("manage"), href: manageUrl } : null,
-      accent: accentOf(booking.brand?.accentColor),
+      accent: accentOf(bookingAccentColor(booking.appearance, booking.brand)),
       footer: t("footer", { workspace: workspace || host }),
     },
   };

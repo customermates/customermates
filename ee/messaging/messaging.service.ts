@@ -675,7 +675,9 @@ export class MessagingService {
     offset?: number;
     limit?: number;
     start?: string;
+    end?: string;
     expandRecurring?: boolean;
+    timeoutMs?: number;
   }) {
     return requestData(
       this.sdk.calendar.getCalendarEventList({
@@ -683,7 +685,14 @@ export class MessagingService {
         query:
           input.cursor != null
             ? { cursor: input.cursor, limit: input.limit }
-            : { offset: input.offset, limit: input.limit, start: input.start, expand_recurring: input.expandRecurring },
+            : {
+                offset: input.offset,
+                limit: input.limit,
+                start: input.start,
+                end: input.end,
+                expand_recurring: input.expandRecurring,
+              },
+        ...(input.timeoutMs != null ? { headers: { [UNIPILE_TIMEOUT_HEADER]: String(input.timeoutMs) } } : {}),
       }),
     );
   }

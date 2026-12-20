@@ -182,6 +182,32 @@ describe("BusyTimeReader", () => {
     expect(slots).toEqual([]);
   });
 
+  it("leaves out the calendars a page does not check, so an all-day week number no longer shuts a Monday", async () => {
+    const personal = {
+      calendars: vi.fn().mockResolvedValue([
+        { id: "work", name: "Work", provider: "google" },
+        { id: "week-numbers", name: "Kalenderwochen", provider: "google" },
+      ]),
+      events: vi.fn().mockResolvedValue({ events: [], truncated: false }),
+    };
+
+    await new BusyTimeReader(personal).read(FROM, TO, "Europe/Berlin", ["week-numbers"]);
+    await new BusyTimeReader(personal).read(FROM, TO, "Europe/Berlin");
+
+    expect(personal.events.mock.calls[0][0]).toEqual(["work"]);
+    expect(personal.events.mock.calls[1][0]).toEqual(["work", "week-numbers"]);
+  });
+
+  it("reads nothing when every calendar is unchecked", async () => {
+    const personal = {
+      calendars: vi.fn().mockResolvedValue([{ id: "work", name: "Work", provider: "google" }]),
+      events: vi.fn(),
+    };
+
+    expect(await new BusyTimeReader(personal).read(FROM, TO, "Europe/Berlin", ["work"])).toEqual([]);
+    expect(personal.events).not.toHaveBeenCalled();
+  });
+
   it("reads nothing without a connected calendar", async () => {
     const personal = { calendars: vi.fn().mockResolvedValue([]), events: vi.fn() };
 

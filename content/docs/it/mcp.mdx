@@ -478,9 +478,9 @@ Leggi e modifica il tuo calendario personale: options elenca le liste con campi 
 
 #### `manage_forms`
 
-Uno strumento con un selettore `action`: list, get, fields, create, update, disable. Un modulo è una pagina pubblica, con un codice di incorporamento iframe, che permette a chiunque di aggiungere un record a una lista senza accedere. `fields` restituisce i campi che un modulo può usare e le liste di persone da cui può collegare una persona (trovata o creata tramite e-mail, una persona per e-mail); leggilo prima di create. create e update ricevono l’intera definizione in `config`: titolo, descrizione, etichetta del pulsante, campi con etichetta, testo di aiuto e obbligatorietà, testo del consenso con link alla privacy, messaggio di conferma o reindirizzamento e lingua; update la sostituisce e disable disattiva subito il link. Una lista ha un solo modulo. Gli invii creano il record come il membro che ha attivato per ultimo il modulo, con il modulo come origine. Il piano Free limita gli invii al mese e mostra un badge. Richiede il permesso Crea su Link pubblici e i link pubblici consentiti nelle impostazioni dello spazio di lavoro.
+Uno strumento con un selettore `action`: list, get, fields, create, update, disable, brand, save_brand. brand e save_brand leggono e modificano il logo e il colore di accento dello spazio di lavoro mostrati da moduli, pagine di prenotazione e relative e-mail. Un modulo è una pagina pubblica, con un codice di incorporamento iframe, che permette a chiunque di aggiungere un record a una lista senza accedere. `fields` restituisce i campi che un modulo può usare e le liste di persone da cui può collegare una persona (trovata o creata tramite e-mail, una persona per e-mail); leggilo prima di create. create e update ricevono l’intera definizione in `config`: titolo, descrizione, etichetta del pulsante, campi con etichetta, testo di aiuto e obbligatorietà, testo del consenso con link alla privacy, messaggio di conferma o reindirizzamento e lingua; update la sostituisce e disable disattiva subito il link. Una lista ha un solo modulo. Gli invii creano il record come il membro che ha attivato per ultimo il modulo, con il modulo come origine. Il piano Free limita gli invii al mese e mostra un badge. Richiede il permesso Crea su Link pubblici e i link pubblici consentiti nelle impostazioni dello spazio di lavoro.
 
-**Irreversibile o elimina dati.** Obbligatorio: `action`. Facoltativo: `id`, `typeId`, `name`, `enabled`, `config`.
+**Irreversibile o elimina dati.** Obbligatorio: `action`. Facoltativo: `id`, `typeId`, `name`, `enabled`, `config`, `accentColor`, `logo`.
 {/* /mcp-catalog */}
 
 ### Base di conoscenza [#workspace-wiki]
@@ -580,9 +580,9 @@ Crea, sposta e annulla riunioni nel calendario Google o Microsoft collegato di c
 
 #### `manage_booking_links`
 
-Elenca, crea, modifica ed elimina pagine di prenotazione pubbliche con cui chiunque può prenotare una riunione nel calendario di chi chiama.
+Elenca, crea, modifica, mette in pausa ed elimina pagine di prenotazione pubbliche con cui chiunque può prenotare una riunione nel calendario di chi chiama, con aspetto e disponibilità; elenca, sposta e annulla le prenotazioni in arrivo.
 
-**Irreversibile o elimina dati.** Obbligatorio: `action`. Facoltativo: `id`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
+**Irreversibile o elimina dati.** Obbligatorio: `action`. Facoltativo: `id`, `bookingId`, `reason`, `startsAt`, `from`, `days`, `nameShown`, `customName`, `imageShown`, `image`, `showDuration`, `showVideo`, `accentColor`, `bookableFrom`, `bookableUntil`, `blockedDates`, `excludedCalendarIds`, `calendarId`, `title`, `description`, `durationMinutes`, `bufferMinutes`, `minNoticeMinutes`, `horizonDays`, `timeZone`, `workingHours`, `withVideo`, `personTypeId`, `personRelationshipId`, `recordTypeId`, `startFieldId`, `questions`, `successMessage`, `enabled`, `assignment`, `inviteeChanges`, `hostUserIds`.
 {/* /mcp-catalog */}
 
 ### Post social [#social-posts]

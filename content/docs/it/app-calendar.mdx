@@ -70,7 +70,9 @@ Una pagina di prenotazione è un link pubblico che chiunque può aprire senza ac
 
 Gestiscile nel [Calendario](app:calendar): il pulsante **Pagine di prenotazione** nella barra in alto apre un pannello con una riga per pagina. Una riga mostra il nome, la durata della riunione, il link pubblico con un pulsante per copiarlo, l’interruttore **Accetta prenotazioni** e **Modifica**; **Nuova pagina di prenotazione** ne crea una. Il calendario che riceve le prenotazioni si collega in [Canali e calendari](app:settings/channels). La vecchia voce Pagine di prenotazione nelle impostazioni non esiste più e il suo vecchio link apre questo pannello. Gli amministratori vedono anche le pagine di tutti i membri dello spazio di lavoro, raggruppate per titolare; possono aprirle e copiarle, ma solo il titolare modifica una pagina. Mentre modifichi una pagina, un’anteprima accanto ai campi mostra ciò che vedono i visitatori, con gli orari liberi calcolati dal tuo orario di lavoro (su uno schermo stretto l’anteprima si trova in una sezione sotto i campi). Gli impegni del tuo calendario valgono solo sulla pagina pubblicata.
 
-Il logo e il colore di accento dello spazio di lavoro compaiono su ogni pagina di prenotazione, sulla pagina in cui i visitatori annullano o spostano l’appuntamento e nell’anteprima. Si impostano una volta sotto **Identità visiva** in [Generale](app:settings/general): si carica un’immagine PNG, JPEG o WebP fino a 512 KB e si sceglie un colore. Senza di essi la pagina mostra le iniziali e i colori standard.
+Il logo e il colore di accento dello spazio di lavoro compaiono su ogni pagina di prenotazione, sulla pagina in cui i visitatori annullano o spostano l’appuntamento e nell’anteprima. Si impostano una volta sotto **Identità visiva** in [Generale](app:settings/general): si carica un’immagine PNG, JPEG o WebP fino a 512 KB e si sceglie un colore. Senza di essi la pagina mostra le iniziali e i colori standard. Ogni pagina può mostrare un altro nome, un’altra immagine o un altro colore; vedi [come appare una pagina di prenotazione](#booking-page-appearance).
+
+La pagina è centrata sullo stesso sfondo della pagina di accesso e mantiene tutta la sua altezza, così su uno schermo piccolo scorre la pagina e nessun orario viene tagliato. Sul telefono il calendario occupa tutta la larghezza, gli orari stanno tre per riga sotto di esso e toccando un giorno la pagina scorre ai suoi orari; sul tablet calendario e orari stanno affiancati sotto il titolo, e sul computer dettagli, calendario e orari formano tre colonne.
 
 ### Che cosa posso impostare su una pagina di prenotazione? [#booking-page-settings]
 
@@ -82,13 +84,34 @@ Il logo e il colore di accento dello spazio di lavoro compaiono su ogni pagina d
 - Un messaggio mostrato dopo la prenotazione.
 - **I visitatori possono annullare e riprogrammare**, attivo per impostazione predefinita.
 - **Condividi questa pagina con i colleghi (round robin)** e i colleghi che sono organizzatori insieme a te, se sei amministratore.
+- In **Aspetto**: il nome e l’immagine mostrati, il colore di accento e se mostrare la durata della riunione e il fornitore video (vedi [come appare una pagina di prenotazione](#booking-page-appearance)).
+- In **Disponibilità**: **Prenotabile dal** e **Prenotabile fino al**, le date bloccate e i calendari controllati per i conflitti (vedi [quando si può prenotare](#booking-page-availability)).
 - L’interruttore **Accetta prenotazioni**.
 
 Disattiva **Accetta prenotazioni** per mettere in pausa una pagina senza eliminarla. Eliminare una pagina ne rimuove il link e lo storico delle prenotazioni; le riunioni già prenotate restano nel calendario.
 
+### Come appare una pagina di prenotazione? [#booking-page-appearance]
+
+In **Aspetto** scegli, per ogni pagina:
+
+- **Nome mostrato**: l’organizzatore, lo spazio di lavoro, entrambi (organizzatore sopra, spazio di lavoro sotto, l’impostazione predefinita), un tuo testo fino a 80 caratteri o nessun nome. Una pagina round robin non conosce il proprio organizzatore prima della prenotazione, quindi lì mostra lo spazio di lavoro.
+- **Immagine**: il logo dello spazio di lavoro (l’impostazione predefinita), la foto del profilo dell’organizzatore, un’immagine caricata per questa pagina (PNG, JPEG o WebP, fino a 512 KB), le iniziali o nessuna immagine. Se manca il logo o la foto compaiono le iniziali.
+- **Colore di accento**: vuoto usa il colore dello spazio di lavoro impostato in **Identità visiva**; un colore proprio cambia i pulsanti e il giorno scelto solo di questa pagina.
+- **Mostra sulla pagina**: la durata della riunione e il fornitore video (Google Meet o Microsoft Teams, secondo il calendario che riceve gli eventi).
+
+Lo stesso nome e la stessa immagine compaiono sulla conferma dopo la prenotazione, sulla pagina in cui i visitatori annullano o spostano l’appuntamento e nelle e-mail di conferma, promemoria, spostamento e annullamento. Con l’impostazione predefinita, le pagine esistenti e le loro e-mail restano come prima.
+
+### Come limito quando si può prenotare? [#booking-page-availability]
+
+In **Disponibilità**:
+
+- **Prenotabile dal** e **Prenotabile fino al** limitano la pagina a un periodo, entrambi facoltativi e nel fuso orario della pagina. Quando **Prenotabile dal** è nel futuro, **Prenotabile in anticipo** si conta da quella data.
+- Le **Date bloccate** sono singoli giorni senza orari, per esempio i festivi.
+- **Controlla i conflitti in questi calendari** elenca tutti i calendari sincronizzati degli organizzatori della pagina, tutti selezionati. Deseleziona un calendario le cui voci non devono bloccare orari, per esempio un calendario in abbonamento con i numeri delle settimane o i festivi, le cui voci di un giorno intero chiuderebbero altrimenti giornate intere. Un calendario sincronizzato in seguito è selezionato automaticamente. In una pagina round robin i calendari di ogni organizzatore sono elencati sotto il suo nome, e ogni organizzatore viene controllato con i propri calendari selezionati.
+
 ### Che cosa succede quando qualcuno prenota? [#booking-page-visitors]
 
-Il visitatore vede gli orari liberi del tuo calendario sincronizzato, nel proprio fuso orario. Il calendario arriva fin dove la pagina lo consente, e i mesi successivi si caricano quando il visitatore va avanti. Il tempo occupato nasconde gli orari e due prenotazioni non possono sovrapporsi, perché un orario viene riservato per primo. Una voce che il tuo calendario mostra come libera non nasconde orari, e una voce di un giorno intero mostrata come occupata nasconde tutta la sua giornata. Tra le voci sincronizzate prima di questa distinzione, una voce con orario vale come occupata e una di un giorno intero non nasconde nulla. Contano solo i calendari dei tuoi account collegati, non un account che un collega ha condiviso con lo spazio di lavoro. Una prenotazione, e una riunione pianificata qui e collegata a un record, vale sempre come occupata, anche se il tuo calendario la mostra come libera. Se il tuo calendario non può essere letto per intero, perché contiene troppe voci o una voce ricorrente che non si riesce a calcolare, la pagina non offre orari nei giorni interessati e il pannello **Pagine di prenotazione** te lo segnala. Il visitatore inserisce nome e indirizzo e-mail, risponde alle tue domande e conferma. L’app crea quindi l’evento di calendario con il visitatore come partecipante (l’invito lo invia Google o Microsoft), trova o crea la persona in base all’indirizzo e-mail, crea il record della prenotazione e collega l’evento a entrambi. Ogni prenotazione produce anche l’evento `form.submitted` con la prenotazione come contenuto, a cui le regole possono reagire. Ricevi una notifica per ogni nuova prenotazione, e la riga della pagina nel pannello **Pagine di prenotazione** elenca le sue prossime prenotazioni.
+Il visitatore vede gli orari liberi del tuo calendario sincronizzato, nel fuso orario del suo dispositivo; il selettore del fuso orario sotto il calendario li mostra in qualsiasi altro fuso, sulla pagina di prenotazione e durante uno spostamento. Il calendario arriva fin dove la pagina lo consente, e i mesi successivi si caricano quando il visitatore va avanti. Un mese senza orari liberi lo dice e propone il prossimo giorno libero. Il tempo occupato nasconde gli orari e due prenotazioni non possono sovrapporsi, perché un orario viene riservato per primo. Una voce che il tuo calendario mostra come libera non nasconde orari, e una voce di un giorno intero mostrata come occupata nasconde tutta la sua giornata. Tra le voci sincronizzate prima di questa distinzione, una voce con orario vale come occupata e una di un giorno intero non nasconde nulla. Contano solo i calendari dei tuoi account collegati, non un account che un collega ha condiviso con lo spazio di lavoro, e solo quelli che la pagina controlla per i conflitti. Subito prima di salvare una prenotazione o uno spostamento, l’app chiede anche direttamente a Google o Microsoft se l’orario è ancora libero, così una voce creata nel tuo calendario pochi secondi prima viene rispettata anche prima di essere sincronizzata. Se il fornitore non è raggiungibile decide il calendario sincronizzato e le prenotazioni continuano. Una prenotazione, e una riunione pianificata qui e collegata a un record, vale sempre come occupata, anche se il tuo calendario la mostra come libera. Se il tuo calendario non può essere letto per intero, perché contiene troppe voci o una voce ricorrente che non si riesce a calcolare, la pagina non offre orari nei giorni interessati e il pannello **Pagine di prenotazione** te lo segnala. Il visitatore inserisce nome e indirizzo e-mail, risponde alle tue domande e conferma. L’app crea quindi l’evento di calendario con il visitatore come partecipante (l’invito lo invia Google o Microsoft), trova o crea la persona in base all’indirizzo e-mail, crea il record della prenotazione e collega l’evento a entrambi. Ogni prenotazione produce anche l’evento `form.submitted` con la prenotazione come contenuto, a cui le regole possono reagire. Ricevi una notifica per ogni nuova prenotazione, e la riga della pagina nel pannello **Pagine di prenotazione** elenca le sue prossime prenotazioni.
 
 Le pagine di prenotazione si proteggono da sole: limiti di richieste per visitatore e per link, un campo trappola nascosto (honeypot), al massimo 3 prenotazioni future per indirizzo e-mail e per pagina, al massimo 50 prenotazioni per pagina in 24 ore e limiti alla dimensione dei dati inseriti. L’invito contiene il titolo della pagina, il nome del visitatore senza link e l’indirizzo e-mail; le risposte restano nel record della prenotazione.
 
@@ -100,7 +123,7 @@ Se sposti o elimini l’evento nel tuo calendario, la prenotazione lo segue: un 
 
 Puoi anche modificare tu una prenotazione. Nel pannello **Pagine di prenotazione**, ogni prenotazione in arrivo ha **Riprogramma** e **Annulla prenotazione**: spostala a un altro orario libero della stessa pagina oppure annullala indicando, se vuoi, un motivo. Possono farlo l’organizzatore della prenotazione, il proprietario della pagina e gli amministratori. Funziona come la modifica fatta dal visitatore: l’evento di calendario viene aggiornato, viene prodotto `booking.changed` e il visitatore viene avvisato.
 
-Il visitatore riceve un’e-mail dopo la prenotazione, dopo ogni spostamento e dopo un annullamento, chiunque abbia fatto la modifica, e un promemoria circa 24 ore prima della riunione. Queste e-mail mostrano il logo e il colore di accento del tuo spazio di lavoro, sono scritte nella lingua in cui il visitatore ha prenotato e contengono il link **Annulla o riprogramma** quando la pagina lo consente. Le risposte arrivano all’organizzatore.
+Il visitatore riceve un’e-mail dopo la prenotazione, dopo ogni spostamento e dopo un annullamento, chiunque abbia fatto la modifica, e un promemoria circa 24 ore prima della riunione. Queste e-mail mostrano il nome, l’immagine e il colore di accento della pagina (vedi [come appare una pagina di prenotazione](#booking-page-appearance)), sono scritte nella lingua in cui il visitatore ha prenotato e contengono il link **Annulla o riprogramma** quando la pagina lo consente. Le risposte arrivano all’organizzatore.
 
 ### Come funziona una pagina di prenotazione con round robin? [#booking-page-round-robin]
 
@@ -112,7 +135,13 @@ Le stesse condizioni della pianificazione di riunioni: un account Google o Micro
 
 ### Un agente può gestire le pagine di prenotazione? [#booking-page-agents]
 
-Sì, con lo strumento MCP `manage_booking_links`, le cui azioni sono `list`, `get`, `save` e `delete`. Come gli altri strumenti di messaggistica richiede Pro o superiore e Customermates Cloud. Gli schemi esatti sono nel [catalogo MCP](/docs/mcp#tool-catalog).
+Sì. Tutto ciò che fanno il pannello e l’editor è disponibile con lo strumento MCP `manage_booking_links`:
+
+- `list`, `get`, `save` e `delete` leggono, creano, modificano, mettono in pausa (`enabled` false) ed eliminano pagine, con tutte le impostazioni di aspetto e disponibilità. `save` con un’`image` in base64 carica un’immagine per la pagina, e `conflictCalendars` elenca per ogni pagina i calendari che `excludedCalendarIds` può deselezionare.
+- `upcoming` elenca le prenotazioni in arrivo, `slots` trova orari liberi per una di esse, e `reschedule_booking` e `cancel_booking` la spostano o la annullano; il visitatore riceve un’e-mail.
+- Il logo e il colore di accento dello spazio di lavoro si leggono e si modificano con le azioni `brand` e `save_brand` di `manage_forms`, che funzionano anche in self-hosting.
+
+Come gli altri strumenti di messaggistica richiede Pro o superiore e Customermates Cloud. Un valore rifiutato indica il campo e ciò che richiede, per esempio una data come `YYYY-MM-DD`. Gli schemi esatti sono nel [catalogo MCP](/docs/mcp#tool-catalog).
 
 ## Per gli agenti [#tips-for-agents]
 

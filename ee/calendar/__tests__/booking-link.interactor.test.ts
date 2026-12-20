@@ -9,7 +9,7 @@ import {
   MOCK_PRISMA_DB_MODULE,
 } from "@/tests/helpers/interactor-test-setup";
 
-const mockUser = createMockUser();
+const mockUser = createMockUser({ id: "30000000-0000-4000-8000-000000000001" });
 
 vi.mock("@/env", () => MOCK_ENV_MODULE);
 vi.mock("@/core/di", () => createMockDiModule(() => mockUser));
@@ -33,6 +33,8 @@ import { serializeInteractorFailure } from "@/core/validation/validation.utils";
 import type { RecordModelView } from "@/features/records/record-model.schema";
 
 import type { BookingLinkRow } from "../booking.schema";
+
+import { DEFAULT_LINK_SETTINGS } from "./public-booking-fixtures";
 
 import { DeleteBookingLinkInteractor } from "../delete-booking-link.interactor";
 import { GetBookingLinkByIdInteractor } from "../get-booking-link-by-id.interactor";
@@ -73,10 +75,27 @@ const ROW: BookingLinkRow = {
   enabled: true,
   assignment: "single",
   inviteeChanges: true,
+  ...DEFAULT_LINK_SETTINGS,
+  blockedDates: [],
+  excludedCalendarIds: [],
   hosts: [],
   createdAt: new Date("2026-11-12T10:00:00.000Z"),
   upcomingBookings: 2,
 };
+
+const PERSONAL_CALENDAR_ID = "10000000-0000-4000-8000-0000000000b1";
+const WEEK_NUMBERS_ID = "10000000-0000-4000-8000-0000000000b2";
+const HOST_CALENDARS = [
+  { id: CALENDAR_ID, name: "Work", accountLabel: "me@example.com", userId: mockUser.id, hostName: "Test User" },
+  { id: WEEK_NUMBERS_ID, name: "Week numbers", accountLabel: null, userId: mockUser.id, hostName: "Test User" },
+  {
+    id: PERSONAL_CALENDAR_ID,
+    name: "Ana personal",
+    accountLabel: "ana@example.com",
+    userId: "40000000-0000-4000-8000-000000000001",
+    hostName: "Ana Host",
+  },
+];
 
 const ANA_ID = "40000000-0000-4000-8000-000000000001";
 const BO_ID = "40000000-0000-4000-8000-000000000002";
@@ -136,6 +155,11 @@ function build(options: { repo?: object; access?: object; records?: object; busy
   const access = {
     findOwnCalendar: vi.fn().mockResolvedValue({ id: CALENDAR_ID, accountStatus: "ok" }),
     listMemberCalendars: vi.fn().mockResolvedValue(MEMBERS),
+    listHostCalendars: vi
+      .fn()
+      .mockImplementation((userIds: string[]) =>
+        Promise.resolve(HOST_CALENDARS.filter((calendar) => userIds.includes(calendar.userId))),
+      ),
     ...options.access,
   };
   const records = { loadModel: vi.fn().mockResolvedValue(MODEL), ...options.records };
@@ -151,7 +175,7 @@ function build(options: { repo?: object; access?: object; records?: object; busy
       entitlements as never,
       BASE_URL,
     ),
-    list: new GetBookingLinksInteractor(repo as never, entitlements as never, BASE_URL),
+    list: new GetBookingLinksInteractor(repo as never, entitlements as never, BASE_URL, access as never),
     availability,
     workspace: new GetWorkspaceBookingLinksInteractor(
       repo as never,
@@ -160,7 +184,7 @@ function build(options: { repo?: object; access?: object; records?: object; busy
       availability as never,
       access as never,
     ),
-    get: new GetBookingLinkByIdInteractor(repo as never, entitlements as never, BASE_URL),
+    get: new GetBookingLinkByIdInteractor(repo as never, entitlements as never, BASE_URL, access as never),
     remove: new DeleteBookingLinkInteractor(repo as never, entitlements as never),
   };
 }
@@ -220,7 +244,10 @@ describe("booking link reads", () => {
   });
 
   it("lists only the caller's links for a member who is not an admin", async () => {
-    const member = createMockUserWithPermissions([{ resource: Resource.inboxMessages, action: Action.readOwn }]);
+    const member = {
+      ...createMockUserWithPermissions([{ resource: Resource.inboxMessages, action: Action.readOwn }]),
+      id: mockUser.id,
+    };
     const { workspace, repo } = build();
 
     const result = await runWithTenant(member, () => workspace.invoke());
@@ -239,7 +266,7 @@ describe("booking link reads", () => {
       { require: vi.fn().mockResolvedValue(refusal) } as never,
       BASE_URL,
       { busyTimeIncomplete: vi.fn() } as never,
-      { listMemberCalendars: vi.fn() },
+      { listMemberCalendars: vi.fn(), listHostCalendars: vi.fn() },
     );
 
     const result = await run(() => denied.invoke());
@@ -473,6 +500,173 @@ describe("SaveBookingLinkInteractor", () => {
     expect(code(await run(() => save.invoke({ id: LINK_ID, enabled: false })))).toBe(
       CustomErrorCode.bookingLinkNotFound,
     );
+  });
+});
+
+describe("SaveBookingLinkInteractor appearance and availability", () => {
+  const CREATE = { calendarId: CALENDAR_ID, title: "Intro call", durationMinutes: 30, timeZone: "Europe/Berlin" };
+  const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]).toString("base64");
+
+  it("gives a new page the defaults that keep existing pages unchanged", async () => {
+    const { save, repo } = build();
+
+    const result = await run(() => save.invoke(CREATE));
+
+    expect(repo.create.mock.calls[0][1]).toMatchObject({
+      nameShown: "hostAndWorkspace",
+      customName: null,
+      imageShown: "workspaceLogo",
+      showDuration: true,
+      showVideo: true,
+      accentColor: null,
+      bookableFrom: null,
+      bookableUntil: null,
+      blockedDates: [],
+      excludedCalendarIds: [],
+    });
+    expect(repo.create.mock.calls[0][1]).not.toHaveProperty("image");
+    expect(result.ok && result.data.conflictCalendars).toEqual([
+      expect.objectContaining({ id: CALENDAR_ID, hostUserId: mockUser.id, checked: true }),
+      expect.objectContaining({ id: WEEK_NUMBERS_ID, hostUserId: mockUser.id, checked: true }),
+    ]);
+  });
+
+  it("stores the appearance, sorts and de-duplicates blocked dates and lower-cases the colour", async () => {
+    const { save, repo } = build();
+
+    const result = await run(() =>
+      save.invoke({
+        id: LINK_ID,
+        nameShown: "custom",
+        customName: "  Customermates  ",
+        showDuration: false,
+        accentColor: "#1D4ED8",
+        bookableFrom: "2027-01-13",
+        bookableUntil: "2027-03-31",
+        blockedDates: ["2027-01-20", "2027-01-18", "2027-01-20"],
+      }),
+    );
+
+    expect(repo.update.mock.calls[0][1]).toMatchObject({
+      nameShown: "custom",
+      customName: "Customermates",
+      showDuration: false,
+      accentColor: "#1d4ed8",
+      bookableFrom: "2027-01-13",
+      bookableUntil: "2027-03-31",
+      blockedDates: ["2027-01-18", "2027-01-20"],
+    });
+    expect(result.ok && result.data).toMatchObject({ nameShown: "custom", customName: "Customermates" });
+  });
+
+  it("needs a name for custom and an image for uploaded, with messages an agent can act on", async () => {
+    const { save } = build();
+
+    expect(code(await run(() => save.invoke({ id: LINK_ID, nameShown: "custom" })))).toBe(
+      CustomErrorCode.bookingCustomNameRequired,
+    );
+    expect(code(await run(() => save.invoke({ id: LINK_ID, imageShown: "uploaded" })))).toBe(
+      CustomErrorCode.bookingImageRequired,
+    );
+  });
+
+  it("refuses an until date before the from date, a bad date and a bad colour", async () => {
+    const { save } = build();
+    const issues = async (input: object) => {
+      const result = await run(() => save.invoke({ id: LINK_ID, ...input } as never));
+      return result.ok ? [] : serializeInteractorFailure(result.error as never).issues.map((issue) => issue.path);
+    };
+
+    expect(await issues({ bookableFrom: "2027-02-01", bookableUntil: "2027-01-01" })).toEqual([["bookableUntil"]]);
+    expect(await issues({ bookableFrom: "13.01.2027" })).toEqual([["bookableFrom"]]);
+    expect(await issues({ blockedDates: ["2027-02-30"] })).toEqual([["blockedDates", 0]]);
+    expect(await issues({ accentColor: "blue" })).toEqual([["accentColor"]]);
+  });
+
+  it("checks the stored until date against a new from date", async () => {
+    const { save } = build({ repo: { find: vi.fn().mockResolvedValue({ ...ROW, bookableUntil: "2027-01-10" }) } });
+
+    expect(code(await run(() => save.invoke({ id: LINK_ID, bookableFrom: "2027-01-20" })))).toBe(
+      CustomErrorCode.bookingDatesInvalid,
+    );
+  });
+
+  it("stores an uploaded image with a fresh key, refuses one that is not an image, and removes it with null", async () => {
+    const { save, repo } = build();
+
+    const stored = await run(() => save.invoke({ id: LINK_ID, image: PNG, imageShown: "uploaded" }));
+    const refused = await run(() =>
+      save.invoke({ id: LINK_ID, image: Buffer.from("not an image").toString("base64") }),
+    );
+    await run(() => save.invoke({ id: LINK_ID, image: null, imageShown: "workspaceLogo" }));
+
+    expect(stored.ok).toBe(true);
+    expect(repo.update.mock.calls[0][1].image).toMatchObject({
+      type: "image/png",
+      key: expect.stringMatching(/^[A-Za-z0-9_-]{32}$/u),
+    });
+    expect(code(refused)).toBe(CustomErrorCode.recordFileContentInvalid);
+    expect(repo.update.mock.calls[1][1].image).toBeNull();
+  });
+
+  it("keeps a stored image for uploaded when no new image is sent", async () => {
+    const { save } = build({
+      repo: { find: vi.fn().mockResolvedValue({ ...ROW, imageKey: "key_abcdefghijklmnopqr" }) },
+    });
+
+    expect((await run(() => save.invoke({ id: LINK_ID, imageShown: "uploaded" }))).ok).toBe(true);
+  });
+
+  it("unchecks a calendar of a host and refuses one that belongs to nobody hosting the page", async () => {
+    const { save, repo } = build();
+
+    const result = await run(() => save.invoke({ id: LINK_ID, excludedCalendarIds: [WEEK_NUMBERS_ID] }));
+    const foreign = await run(() => save.invoke({ id: LINK_ID, excludedCalendarIds: [PERSONAL_CALENDAR_ID] }));
+
+    expect(repo.update.mock.calls[0][1].excludedCalendarIds).toEqual([WEEK_NUMBERS_ID]);
+    expect(
+      result.ok && result.data.conflictCalendars.find((calendar) => calendar.id === WEEK_NUMBERS_ID),
+    ).toMatchObject({ checked: false });
+    expect(code(foreign)).toBe(CustomErrorCode.bookingCalendarNotHosted);
+  });
+
+  it("lets a round robin page uncheck a calendar of a further host and lists each host's calendars", async () => {
+    const roundRobin = {
+      ...ROW,
+      assignment: "roundRobin" as const,
+      hosts: [{ userId: ANA_ID, name: "Ana Host", calendarName: "Ana work" }],
+    };
+    const { save, repo } = build({
+      repo: {
+        find: vi.fn().mockResolvedValue(roundRobin),
+        update: vi.fn((_id: string, data: object) => Promise.resolve({ ...roundRobin, ...data })),
+      },
+    });
+
+    const result = await run(() => save.invoke({ id: LINK_ID, excludedCalendarIds: [PERSONAL_CALENDAR_ID] }));
+
+    expect(repo.update.mock.calls[0][1].excludedCalendarIds).toEqual([PERSONAL_CALENDAR_ID]);
+    expect(
+      result.ok && result.data.conflictCalendars.map(({ id, hostUserId, checked }) => [id, hostUserId, checked]),
+    ).toEqual([
+      [CALENDAR_ID, mockUser.id, true],
+      [WEEK_NUMBERS_ID, mockUser.id, true],
+      [PERSONAL_CALENDAR_ID, ANA_ID, false],
+    ]);
+  });
+
+  it("drops the unchecked calendars of a host who leaves the page", async () => {
+    const roundRobin = {
+      ...ROW,
+      assignment: "roundRobin" as const,
+      excludedCalendarIds: [PERSONAL_CALENDAR_ID, WEEK_NUMBERS_ID],
+      hosts: [{ userId: ANA_ID, name: "Ana Host", calendarName: "Ana work" }],
+    };
+    const { save, repo } = build({ repo: { find: vi.fn().mockResolvedValue(roundRobin) } });
+
+    await run(() => save.invoke({ id: LINK_ID, assignment: "single" }));
+
+    expect(repo.update.mock.calls[0][1].excludedCalendarIds).toEqual([WEEK_NUMBERS_ID]);
   });
 });
 
