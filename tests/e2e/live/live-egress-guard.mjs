@@ -26,23 +26,18 @@ function refusal(status, reason) {
 
 const realFetch = globalThis.fetch.bind(globalThis);
 
-// The sending account must be, according to Unipile itself, a running IMAP account of a designated test inbox. Checked
-// once per account and remembered; any failure refuses the send.
-const verifiedAccounts = new Map();
-function verifyAccount(id) {
-  if (!verifiedAccounts.has(id))
-    verifiedAccounts.set(
-      id,
-      realFetch(`https://${UNIPILE_HOST}/v2/accounts/${encodeURIComponent(id)}`, {
-        headers: { "X-API-KEY": process.env.UNIPILE_API_KEY ?? "", accept: "application/json" },
-      })
-        .then(async (response) => {
-          const account = response.ok ? await response.json() : null;
-          return account?.id === id && account.provider === "imap" && account.status === "running" && isTestInbox(account.name);
-        })
-        .catch(() => false),
-    );
-  return verifiedAccounts.get(id);
+// The sending account must be, according to Unipile itself, a running IMAP account of a designated test inbox. A
+// confirmed account is remembered; any failure refuses the send and is asked again next time.
+const verifiedAccounts = new Set();
+async function verifyAccount(id) {
+  if (verifiedAccounts.has(id)) return true;
+  const response = await realFetch(`https://${UNIPILE_HOST}/v2/accounts/${encodeURIComponent(id)}`, {
+    headers: { "X-API-KEY": process.env.UNIPILE_API_KEY ?? "", accept: "application/json" },
+  }).catch(() => null);
+  const account = response?.ok ? await response.json().catch(() => null) : null;
+  const verified = account?.id === id && account.provider === "imap" && account.status === "running" && isTestInbox(account.name);
+  if (verified) verifiedAccounts.add(id);
+  return verified;
 }
 globalThis.fetch = async function liveGuardedFetch(input, init) {
   const url = new URL(input instanceof Request ? input.url : String(input instanceof URL ? input.href : input));

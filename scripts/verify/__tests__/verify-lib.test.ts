@@ -348,7 +348,8 @@ describe("live-check fixture accounts", () => {
         calls.push({ method: init.method ?? "GET", path: pathname, body });
         const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
         if (pathname === "/v2/accounts") return json({ object: "Accounts", data: accounts, has_more: false });
-        if (pathname === "/v2/auth/intent") return json(answers.intent ?? { object: "Account", ...account("acc_connected") });
+        if (pathname === "/v2/auth/intent")
+          return json(answers.intent ?? { object: "Account", ...account(String(body?.account_id ?? "acc_connected")) });
         const id = pathname.split("/").pop();
         const found = accounts.find((entry) => entry.id === id) ?? (id === "acc_connected" ? account("acc_connected") : null);
         return found ? json({ ...found, status: "running", initial_sync: { status: "completed" } }) : json({ type: "api/resource_not_found" }, 404);
@@ -389,6 +390,11 @@ describe("live-check fixture accounts", () => {
       const stale = provider([account("acc_stale", { status: "errored" })]);
       await resolve(stale.fetchImpl);
       expect(stale.calls.find((call) => call.method === "POST")?.body).toMatchObject({ account_id: "acc_stale" });
+
+      const duplicated = provider([account("acc_stale", { status: "errored" })], {
+        intent: { object: "Account", ...account("acc_duplicate") },
+      });
+      await expect(resolve(duplicated.fetchImpl)).rejects.toThrow(/created a different account/);
     });
 
     it("stops at a provider checkpoint without leaking the credentials", async () => {

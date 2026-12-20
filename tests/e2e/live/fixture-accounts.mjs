@@ -30,12 +30,15 @@ async function unipile(apiKey, path, init = {}, fetchImpl = fetch) {
 
 async function listAccounts(apiKey, fetchImpl) {
   const accounts = [];
+  const seen = new Set();
   let cursor = "";
   do {
+    seen.add(cursor);
     const page = await unipile(apiKey, `/v2/accounts?limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`, {}, fetchImpl);
-    accounts.push(...(page.data ?? page.items ?? []));
-    cursor = page.next_cursor ?? page.cursor ?? "";
-  } while (cursor);
+    const items = page.data ?? page.items ?? [];
+    accounts.push(...items);
+    cursor = items.length ? (page.next_cursor ?? page.cursor ?? "") : "";
+  } while (cursor && !seen.has(cursor));
   return accounts;
 }
 
@@ -73,6 +76,8 @@ async function connectInbox(apiKey, address, password, accountId, fetchImpl) {
     throw new Error(`Connecting a test inbox stopped at a ${result.checkpoint?.type ?? "provider"} checkpoint; a maintainer has to connect it`);
   const id = result?.id ?? result?.account_id ?? result?.account?.id ?? accountId;
   if (!id) throw new Error(`Connecting a test inbox returned no account (${result?.object ?? "empty answer"})`);
+  // A reconnect must keep the account; a new one would leave the stale account behind as a duplicate.
+  if (accountId && id !== accountId) throw new Error("Reconnecting a test inbox account created a different account; a maintainer has to remove the duplicate");
   return id;
 }
 
