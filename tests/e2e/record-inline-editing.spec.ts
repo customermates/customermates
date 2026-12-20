@@ -903,6 +903,8 @@ test("edits formatted notes inline with the shared editor in rows, cards and pho
     await page.getByRole("checkbox", { name: "Notes", exact: true }).check();
     if (width < 768) await page.locator('[data-slot="drawer-close"]').click();
     else await page.keyboard.press("Escape");
+    // A click while the closing Appearance overlay is still mounted is swallowed; wait until it is gone.
+    await expect(page.getByRole("heading", { name: "Appearance", exact: true, includeHidden: true })).toHaveCount(0);
     const item = page.locator("[data-row-id], [data-item-id]").filter({ hasText: "Lab one" }).first();
     await expect(item).toBeVisible();
     const noteTrigger = item.getByRole("button", { name: "Edit Notes", exact: true });
