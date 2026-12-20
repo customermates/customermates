@@ -1,0 +1,100 @@
+// Finds the Unipile accounts of the two designated test inboxes in the development application, and connects an inbox
+// again when its account is gone. The fixture accounts are not pinned by id: an account that Unipile or a cleanup
+// removed made every live check fail until someone noticed and committed new ids (2026-11-18, 2026-12-16). Only
+// accounts whose identity is a designated test inbox (salted hashes in live-allowlist.mjs) are ever used.
+// Never logs addresses, passwords or the key.
+import { isTestInbox } from "./live-allowlist.mjs";
+
+const API = "https://api.unipile.com";
+/** The test inboxes' IMAP and SMTP provider (the same host imap-count.py reads). */
+const MAIL_SERVERS = { imap: { host: "imap.forwardemail.net", port: 993 }, smtp: { host: "smtp.forwardemail.net", port: 465 } };
+const SYNC_TIMEOUT_MS = 20 * 60 * 1000;
+const SYNC_POLL_MS = 15000;
+
+const normalize = (address) => String(address ?? "").trim().toLowerCase();
+
+async function unipile(apiKey, path, init = {}) {
+  const response = await fetch(`${API}${path}`, {
+    ...init,
+    headers: { "X-API-KEY": apiKey, accept: "application/json", ...(init.body ? { "content-type": "application/json" } : {}) },
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(`Unipile ${init.method ?? "GET"} ${path.replace(/acc_[a-z0-9]+/gi, "{account}")} answered ${response.status} (${body?.type ?? "no type"})`);
+  return body;
+}
+
+async function listAccounts(apiKey) {
+  const accounts = [];
+  let cursor = "";
+  do {
+    const page = await unipile(apiKey, `/v2/accounts?limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`);
+    accounts.push(...(page.data ?? page.items ?? []));
+    cursor = page.has_more ? (page.cursor ?? page.next_cursor ?? "") : "";
+  } while (cursor);
+  return accounts;
+}
+
+/** The running IMAP account of one test inbox; the newest one when the application holds several. */
+export function pickFixtureAccount(accounts, address) {
+  if (!isTestInbox(address)) throw new Error("Refusing a fixture address that is not a designated test inbox");
+  return (
+    accounts
+      .filter((account) => account.provider === "imap" && account.status === "running" && normalize(account.name) === normalize(address))
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0] ?? null
+  );
+}
+
+async function connectInbox(apiKey, address, password) {
+  const login = (server) => ({ user: address, password, host: server.host, port: server.port, encryption: "ssl" });
+  const result = await unipile(apiKey, "/v2/auth/intent", {
+    method: "POST",
+    body: JSON.stringify({
+      provider: "imap",
+      credentials: { imap: login(MAIL_SERVERS.imap), smtp: login(MAIL_SERVERS.smtp) },
+      // The email backfill check needs the inbox's whole history, which Unipile lists only after an initial sync.
+      config: { initial_sync_enable: true },
+    }),
+  });
+  if (result?.object === "AuthenticationCheckpoint")
+    throw new Error(`Connecting a test inbox stopped at a ${result.checkpoint?.type ?? "provider"} checkpoint; a maintainer has to connect it`);
+  const id = result?.id ?? result?.account_id ?? result?.account?.id;
+  if (!id) throw new Error(`Connecting a test inbox returned no account (${result?.object ?? "empty answer"})`);
+  return id;
+}
+
+async function waitUntilSynced(apiKey, id, log) {
+  const deadline = Date.now() + SYNC_TIMEOUT_MS;
+  for (;;) {
+    const account = await unipile(apiKey, `/v2/accounts/${id}`);
+    const sync = account.initial_sync?.status ?? "completed";
+    if (account.status === "running" && sync === "completed") return;
+    if (sync === "failed" || ["errored", "disconnected"].includes(account.status))
+      throw new Error(`A reconnected test inbox is ${account.status} with initial sync ${sync}`);
+    if (Date.now() > deadline) throw new Error(`A reconnected test inbox did not finish its initial sync in ${SYNC_TIMEOUT_MS / 60000} min`);
+    log(`waiting for the initial sync of a reconnected test inbox (${account.status}, ${sync})`);
+    await new Promise((resolve) => setTimeout(resolve, SYNC_POLL_MS));
+  }
+}
+
+/**
+ * Returns `{ sender, receiver, reconnected }` account ids for the two designated test inboxes, connecting an inbox
+ * whose account is missing. Reconnecting submits only the fixture's own credentials (docs/engineering/messaging.md).
+ */
+export async function resolveFixtureAccounts({ apiKey, senderAddress, receiverAddress, password, log = () => {} }) {
+  if (!isTestInbox(senderAddress) || !isTestInbox(receiverAddress)) throw new Error("The fixture addresses are not the designated test inboxes");
+  const accounts = await listAccounts(apiKey);
+  const ids = {};
+  const reconnected = [];
+  for (const [role, address] of [["sender", senderAddress], ["receiver", receiverAddress]]) {
+    const existing = pickFixtureAccount(accounts, address);
+    if (existing) {
+      ids[role] = existing.id;
+      continue;
+    }
+    log(`the ${role} test inbox has no running Unipile account; connecting it again`);
+    ids[role] = await connectInbox(apiKey, address, password);
+    reconnected.push(role);
+  }
+  for (const role of reconnected) await waitUntilSynced(apiKey, ids[role], log);
+  return { ...ids, reconnected };
+}

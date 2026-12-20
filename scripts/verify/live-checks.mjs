@@ -4,9 +4,11 @@
  * the receiver test inbox, on a production Cloud build with its own database; then a read-only email backfill of the
  * receiver test inbox (tests/e2e/live/email-backfill.live.test.ts). Sends are allowed ONLY between the two
  * designated test inboxes: the addresses must match the hashes hard-coded in tests/e2e/live/live-allowlist.mjs,
- * and that guard, loaded into the server, refuses every other recipient, account, host and provider write.
+ * and that guard, loaded into the server, refuses every other recipient, account, host and provider write. The two
+ * fixture accounts are found by identity before every run, and a test inbox whose account is gone is connected again
+ * (tests/e2e/live/fixture-accounts.mjs).
  *
- *   yarn verify:live            # fetches the three secrets through `workspace secret run --only ...`
+ *   yarn verify:live            # fetches the four secrets through `workspace secret run --only ...`
  *   yarn verify:live --grep 'PDF draft' --no-backfill   # only the attachment journey, without read-only backfill
  *
  * Secrets are read from the environment only, never printed or written; logs contain markers, counts and statuses.
@@ -21,7 +23,8 @@ import { prepareDatabase } from "./lib/database.mjs";
 import { testOutcomes } from "./lib/e2e-results.mjs";
 import { ensureCluster, recreateDatabase } from "./lib/postgres.mjs";
 import { cleanEnvironment, formatDuration, parseArguments, REPO_ROOT, run, seconds, table } from "./lib/process.mjs";
-import { isTestInbox, TEST_ACCOUNT_IDS } from "../../tests/e2e/live/live-allowlist.mjs";
+import { resolveFixtureAccounts } from "../../tests/e2e/live/fixture-accounts.mjs";
+import { isTestInbox } from "../../tests/e2e/live/live-allowlist.mjs";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(readFileSync(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n/, "").replace(/^\/\*\*?|^ \* ?/gm, ""));
   process.exit(0);
@@ -57,16 +60,25 @@ const directory = resolve(REPO_ROOT, ".runs/verify", runId);
 mkdirSync(directory, { recursive: true });
 const log = (message) => console.log(`[live ${formatDuration(seconds(startedAt))}] ${message}`);
 
-for (const account of TEST_ACCOUNT_IDS) {
-  const response = await fetch(`https://api.unipile.com/v2/accounts/${account}`, {
-    headers: { "X-API-KEY": process.env.UNIPILE_API_KEY, accept: "application/json" },
+let fixtures;
+try {
+  fixtures = await resolveFixtureAccounts({
+    apiKey: process.env.UNIPILE_API_KEY,
+    senderAddress: process.env.UNIPILE_TEST_SENDER_EMAIL,
+    receiverAddress: process.env.UNIPILE_TEST_RECEIVER_EMAIL,
+    password: process.env.UNIPILE_TEST_MAIL_PASSWORD,
+    log,
   });
-  if (!response.ok) {
-    console.error(`live-checks: fixture account ${account} answered ${response.status}; refusing to run.`);
-    process.exit(2);
-  }
+} catch (error) {
+  console.error(`live-checks: the fixture accounts are not usable (${error instanceof Error ? error.message : String(error)}); refusing to run.`);
+  process.exit(2);
 }
-log("both fixture accounts are reachable and both addresses are the designated test inboxes");
+// The guard in the server and both test files read the fixture accounts from these variables (live-allowlist.mjs).
+process.env.CRM_LIVE_SENDER_ACCOUNT = fixtures.sender;
+process.env.CRM_LIVE_RECEIVER_ACCOUNT = fixtures.receiver;
+log(
+  `both fixture accounts are running${fixtures.reconnected.length ? ` (connected again: ${fixtures.reconnected.join(", ")})` : ""} and both addresses are the designated test inboxes`,
+);
 if (options.preflight) process.exit(0);
 
 const cluster = await ensureCluster(17);

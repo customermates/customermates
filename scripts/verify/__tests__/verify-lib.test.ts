@@ -16,10 +16,11 @@ import { productionSecretRefusal } from "../../../core/config/secret-strength";
 import {
   inboxHash,
   isTestInbox,
-  SENDER_ACCOUNT,
+  TEST_ACCOUNT_IDS,
   TEST_INBOX_HASHES,
   unipileDecision,
 } from "../../../tests/e2e/live/live-allowlist.mjs";
+import { pickFixtureAccount } from "../../../tests/e2e/live/fixture-accounts.mjs";
 
 const report = {
   suites: [
@@ -296,6 +297,49 @@ describe("Vitest shard assignment", () => {
   });
 });
 
+// live-checks.mjs resolves the fixture accounts per run and passes them in the environment; here, one stands in.
+const FIXTURE_ACCOUNT = "acc_fixturesender";
+beforeAll(() => TEST_ACCOUNT_IDS.add(FIXTURE_ACCOUNT));
+afterAll(() => TEST_ACCOUNT_IDS.delete(FIXTURE_ACCOUNT));
+
+describe("live-check fixture accounts", () => {
+  const inbox = "fixture-inbox@example.test";
+  const account = (id: string, overrides: Record<string, unknown> = {}) => ({
+    id,
+    name: inbox,
+    provider: "imap",
+    status: "running",
+    created_at: "2026-12-20T10:00:00.000Z",
+    ...overrides,
+  });
+
+  beforeAll(() => TEST_INBOX_HASHES.add(inboxHash(inbox)));
+  afterAll(() => TEST_INBOX_HASHES.delete(inboxHash(inbox)));
+
+  it("trusts no account id unless the run passed one in", () => {
+    expect(TEST_ACCOUNT_IDS.has("")).toBe(false);
+    expect([...TEST_ACCOUNT_IDS]).toEqual([FIXTURE_ACCOUNT]);
+  });
+
+  it("picks the newest running IMAP account of the inbox and ignores every other account", () => {
+    const accounts = [
+      account("acc_old", { created_at: "2026-11-18T08:13:35.000Z" }),
+      account("acc_new"),
+      account("acc_errored", { status: "errored", created_at: "2026-12-20T11:00:00.000Z" }),
+      account("acc_google", { provider: "google", created_at: "2026-12-20T11:00:00.000Z" }),
+      account("acc_other", { name: "someone@example.test", created_at: "2026-12-20T11:00:00.000Z" }),
+    ];
+    expect(pickFixtureAccount(accounts, " Fixture-Inbox@Example.test ")?.id).toBe("acc_new");
+    expect(pickFixtureAccount([account("acc_errored", { status: "disconnected" })], inbox)).toBeNull();
+  });
+
+  it("refuses an address that is not a designated test inbox", () => {
+    expect(() => pickFixtureAccount([account("acc_new", { name: "someone@example.test" })], "someone@example.test")).toThrow(
+      /not a designated test inbox/,
+    );
+  });
+});
+
 describe("live-check egress guard", () => {
   const send = (account: string, to: string[]) => {
     const url = new URL(`https://api.unipile.com/v2/${account}/emails/send`);
@@ -308,12 +352,12 @@ describe("live-check egress guard", () => {
   });
 
   it("refuses sends to other addresses, from other accounts, and every other provider write", async () => {
-    expect(await send(SENDER_ACCOUNT, ["someone@example.test"])).toMatchObject({ status: 422 });
+    expect(await send(FIXTURE_ACCOUNT, ["someone@example.test"])).toMatchObject({ status: 422 });
     expect(await send("acc_other", ["someone@example.test"])).toMatchObject({ status: 422 });
-    expect(await send(SENDER_ACCOUNT, [])).toMatchObject({ status: 422 });
-    const remove = new URL(`https://api.unipile.com/v2/accounts/${SENDER_ACCOUNT}`);
+    expect(await send(FIXTURE_ACCOUNT, [])).toMatchObject({ status: 422 });
+    const remove = new URL(`https://api.unipile.com/v2/accounts/${FIXTURE_ACCOUNT}`);
     expect(await unipileDecision("DELETE", remove, remove.href, {})).toMatchObject({ status: 403 });
-    const chat = new URL(`https://api.unipile.com/v2/${SENDER_ACCOUNT}/chats`);
+    const chat = new URL(`https://api.unipile.com/v2/${FIXTURE_ACCOUNT}/chats`);
     expect(await unipileDecision("POST", chat, chat.href, { body: "{}" })).toMatchObject({ status: 403 });
     expect(await unipileDecision("GET", remove, remove.href, {})).toBeNull();
   });
@@ -321,7 +365,7 @@ describe("live-check egress guard", () => {
 
 describe("live-check multipart sends", () => {
   const fixture = "multipart-fixture@example.test";
-  const account = SENDER_ACCOUNT;
+  const account = FIXTURE_ACCOUNT;
   const url = new URL(`https://api.unipile.com/v2/${account}/emails/send`);
 
   beforeAll(() => TEST_INBOX_HASHES.add(inboxHash(fixture)));

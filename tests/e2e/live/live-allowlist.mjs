@@ -8,10 +8,13 @@ export const TEST_INBOX_HASHES = new Set([
   "341c5e03b00255b08be709c8206e4a3c4837d9b642174de801bb6c7502ecaadf",
   "827f7e75e26d52a03ac3e4cbbf186bab818eb4e46c8e7b75a249db3f2b6333bf",
 ]);
-/** The fixture accounts of the Unipile development application that own those inboxes (recreated 2026-11-18). */
-export const SENDER_ACCOUNT = "acc_01m7pvftt2f23bq97ncq6gdsz4";
-export const RECEIVER_ACCOUNT = "acc_01m7pvgctpf23bq97xk3gfwjts";
-export const TEST_ACCOUNT_IDS = new Set([SENDER_ACCOUNT, RECEIVER_ACCOUNT]);
+/**
+ * The Unipile accounts that own those inboxes. scripts/verify/live-checks.mjs finds them by identity before every run
+ * (tests/e2e/live/fixture-accounts.mjs) and passes them on, so a removed and reconnected inbox needs no code change.
+ */
+export const SENDER_ACCOUNT = process.env.CRM_LIVE_SENDER_ACCOUNT ?? "";
+export const RECEIVER_ACCOUNT = process.env.CRM_LIVE_RECEIVER_ACCOUNT ?? "";
+export const TEST_ACCOUNT_IDS = new Set([SENDER_ACCOUNT, RECEIVER_ACCOUNT].filter((id) => /^acc_[a-z0-9]+$/i.test(id)));
 export const UNIPILE_HOST = "api.unipile.com";
 export const LOOPBACK = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 
