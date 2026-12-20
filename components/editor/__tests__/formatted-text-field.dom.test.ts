@@ -187,7 +187,6 @@ describe("FormattedTextField", () => {
   });
 
   it("measures overflow only while collapsed, so typing queues no overflow updates", async () => {
-    // A browser delivers a first notification for every observed element; each one runs the overflow measurement.
     const observers: FakeResizeObserver[] = [];
     class FakeResizeObserver {
       constructor(private readonly callback: ResizeObserverCallback) {
@@ -229,7 +228,6 @@ describe("FormattedTextField", () => {
           await Promise.resolve();
         });
 
-      // An inline editor opens in edit mode, and every keystroke hands the field a new document.
       const typed = "Formatted notes card 1280 " + "Unbroken".repeat(12);
       for (let length = 1; length <= typed.length; length += 1) await render(typed.slice(0, length));
       const field = host.querySelector<HTMLElement>("[data-formatted-text-field]");
@@ -237,7 +235,6 @@ describe("FormattedTextField", () => {
       expect(field.dataset.state).toBe("editing");
       expect(observers).toHaveLength(0);
 
-      // Leaving edit mode collapses the field, and the measurement offers Show more for the clipped text.
       await dispatch(editorElement(field), new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       expect(field.dataset.state).toBe("display");
       expect(observers).toHaveLength(1);

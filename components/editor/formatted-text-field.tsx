@@ -44,10 +44,6 @@ export function FormattedTextField({
   const collapsed = !isEditing && !expanded;
   const showPrompt = !readOnly && !isEditing && isEmptyDocument(data);
 
-  // Overflow only matters while the field is collapsed: it fades the clipped text and offers Show more. Measuring while
-  // editing rebuilt the observer on every keystroke (`data` changes) and queued an overflow update each time; under a
-  // busy main thread those updates kept React from settling until it stopped the editor with "Maximum update depth
-  // exceeded" (React error #185).
   useEffect(() => {
     const area = areaRef.current;
     if (!area || !collapsed) return;
