@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { chunkLoadErrorChunk, isAbortedLoadReport, isAppConsoleError, isBenignPageError, cancelledChunk } from "../browser-noise";
+import {
+  GONE_DOCUMENT_REPORT_MS,
+  chunkLoadErrorChunk,
+  isAbortedLoadReport,
+  isAppConsoleError,
+  isBenignPageError,
+  isGoneDocumentLoadReport,
+  cancelledChunk,
+} from "../browser-noise";
 
 import { ROUTING_LOCALES } from "@/i18n/locale-registry";
 
@@ -72,6 +80,23 @@ describe("browser engine noise filters", () => {
     expect(isAbortedLoadReport(diagnostic)).toBe(false);
     expect(isAbortedLoadReport(diagnostic, new Set([`${base}/en/dashboard?_rsc=abc`]))).toBe(false);
     expect(isAbortedLoadReport({ ...diagnostic, text: `${diagnostic.text} JSHandle@object` }, new Set([`${base}/en/auth/pending?_rsc=abc`]))).toBe(false);
+  });
+
+  it("matches Firefox's unreadable cancelled-load report only from a local chunk close to a cancelled chunk load", () => {
+    const base = "http://127.0.0.1:4464";
+    const diagnostic = { kind: "console", text: "Error", source: `${base}/_next/static/chunks/47517-db475cac44b7dc1a.js` };
+    expect(isGoneDocumentLoadReport(diagnostic, 60)).toBe(true);
+    expect(isGoneDocumentLoadReport(diagnostic, -60)).toBe(true);
+    expect(isGoneDocumentLoadReport(diagnostic, undefined)).toBe(false);
+    expect(isGoneDocumentLoadReport(diagnostic, GONE_DOCUMENT_REPORT_MS)).toBe(false);
+    expect(isGoneDocumentLoadReport(diagnostic, -GONE_DOCUMENT_REPORT_MS)).toBe(false);
+    expect(isGoneDocumentLoadReport({ ...diagnostic, source: diagnostic.source.replace("127.0.0.1", "localhost") }, 60)).toBe(true);
+    expect(isGoneDocumentLoadReport({ ...diagnostic, source: diagnostic.source.replace("127.0.0.1", "[::1]") }, 60)).toBe(true);
+    expect(isGoneDocumentLoadReport({ ...diagnostic, kind: "pageerror" }, 60)).toBe(false);
+    expect(isGoneDocumentLoadReport({ ...diagnostic, text: "Error: HTTP 500" }, 60)).toBe(false);
+    expect(isGoneDocumentLoadReport({ ...diagnostic, source: `${base}/en/dashboard` }, 60)).toBe(false);
+    expect(isGoneDocumentLoadReport({ ...diagnostic, source: "https://example.test/_next/static/chunks/runtime.js" }, 60)).toBe(false);
+    expect(isAbortedLoadReport(diagnostic)).toBe(false);
   });
 
   it("ignores only WebKit's notice about the deliberate interactive-widget viewport key", () => {

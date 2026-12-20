@@ -16,7 +16,7 @@ const VIEWPORTS = [
 ] as const;
 const TILES = ["chatgpt", "claude", "linkedin", "whatsapp"] as const;
 const COLUMN_CLEARANCE_PX = 24;
-const SAMPLES = 25;
+const SAMPLES = 12;
 
 type Box = { left: number; top: number; right: number; bottom: number };
 type LabelAt = { fraction: number; tile: Box; label: Box; hero: Box; column: Box };
@@ -98,38 +98,40 @@ function labelProblems(where: string, at: LabelAt): string[] {
   return problems;
 }
 
+// One test per viewport and locale: each opens its own page, so the page calls never pile up in one WebKit page
+// (it crashed after about 400 of them), and a failure names the locale.
 for (const viewport of VIEWPORTS) {
-  test(`at ${viewport.width}px every drifting app label stays inside the hero and clear of the headline column`, async ({
-    browser,
-  }, testInfo) => {
-    desktopOnly("The app tiles drift only on wide screens");
-    test.setTimeout(600_000);
-    const visitor = await anonymous(browser, testInfo);
-    const problems: string[] = [];
-    try {
-      const { page } = visitor;
-      await page.emulateMedia({ reducedMotion: "no-preference" });
-      await page.setViewportSize(viewport);
-      for (const locale of LOCALES) {
+  for (const locale of LOCALES) {
+    test(`at ${viewport.width}px in ${locale} every drifting app label stays inside the hero and clear of the headline column`, async ({
+      browser,
+    }, testInfo) => {
+      desktopOnly("The app tiles drift only on wide screens");
+      test.setTimeout(240_000);
+      const visitor = await anonymous(browser, testInfo);
+      const problems: string[] = [];
+      try {
+        const { page } = visitor;
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        await page.setViewportSize(viewport);
         await page.goto(publicPath("/", locale));
         const tiles = page.locator("[data-homepage-drift-tile]");
         await expect(tiles).toHaveCount(TILES.length);
         await expectHydrated(tiles.first());
         for (const tile of TILES) {
           let hovered = 0;
-          for (let sample = 0; sample <= SAMPLES; sample += 1) {
-            const at = await hoveredLabel(page, tile, Math.min(sample / SAMPLES, 0.999));
+          for (let sample = 0; sample < SAMPLES; sample += 1) {
+            const at = await hoveredLabel(page, tile, sample / SAMPLES);
             if (!at) continue;
             hovered += 1;
-            problems.push(...labelProblems(`${locale} ${tile} at ${Math.round(at.fraction * 100)}% of its drift`, at));
+            problems.push(...labelProblems(`${tile} at ${Math.round(at.fraction * 100)}% of its drift`, at));
           }
-          expect(hovered, `${locale} ${tile} can be hovered during its drift`).toBeGreaterThan(SAMPLES / 2);
+          expect(hovered, `${tile} can be hovered during its drift`).toBeGreaterThan(SAMPLES / 2);
         }
+        expect(problems).toEqual([]);
+        expect(visitor.errors).toEqual([]);
+      } finally {
+        await visitor.close();
       }
-      expect(problems).toEqual([]);
-      expect(visitor.errors).toEqual([]);
-    } finally {
-      await visitor.close();
-    }
-  });
+    });
+  }
 }

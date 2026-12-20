@@ -39,6 +39,27 @@ export function isAbortedPageLoad(request: Pick<Request, "url" | "failure" | "re
   return LOOPBACK_HOSTS.has(new URL(request.url()).hostname);
 }
 
+/** How far apart an unreadable `Error` report and a cancelled chunk load of the same page may be to belong together. */
+export const GONE_DOCUMENT_REPORT_MS = 3000;
+
+/**
+ * Firefox logs a chunk load that a navigation cancelled as a bare error object. When the document that logged it is
+ * gone before its error can be read, only the text `Error` is left: it counts as such a report when a local chunk
+ * logged it and the page had a chunk load cancelled less than GONE_DOCUMENT_REPORT_MS before or after.
+ */
+export function isGoneDocumentLoadReport(
+  diagnostic: { kind: string; text: string; source: string },
+  sinceCancelledChunkMs: number | undefined,
+): boolean {
+  if (diagnostic.kind !== "console" || diagnostic.text !== "Error") return false;
+  if (sinceCancelledChunkMs === undefined || Math.abs(sinceCancelledChunkMs) >= GONE_DOCUMENT_REPORT_MS) return false;
+  try {
+    return LOOPBACK_HOSTS.has(new URL(diagnostic.source).hostname) && chunkPathname(diagnostic.source) !== undefined;
+  } catch {
+    return false;
+  }
+}
+
 /** React logs such a cancelled load from the framework chunk, as WebKit's TypeError or Firefox's bare error object. */
 export function isAbortedLoadReport(
   diagnostic: { kind: string; text: string; source: string },
