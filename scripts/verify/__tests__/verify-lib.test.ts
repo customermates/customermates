@@ -20,7 +20,7 @@ import {
   TEST_INBOX_HASHES,
   unipileDecision,
 } from "../../../tests/e2e/live/live-allowlist.mjs";
-import { pickFixtureAccount } from "../../../tests/e2e/live/fixture-accounts.mjs";
+import { pickFixtureAccount, resolveFixtureAccounts } from "../../../tests/e2e/live/fixture-accounts.mjs";
 
 const report = {
   suites: [
@@ -330,7 +330,77 @@ describe("live-check fixture accounts", () => {
       account("acc_other", { name: "someone@example.test", created_at: "2026-12-20T11:00:00.000Z" }),
     ];
     expect(pickFixtureAccount(accounts, " Fixture-Inbox@Example.test ")?.id).toBe("acc_new");
-    expect(pickFixtureAccount([account("acc_errored", { status: "disconnected" })], inbox)).toBeNull();
+    // A stale account is returned to be reconnected in place, never duplicated; another identity never is.
+    expect(pickFixtureAccount([account("acc_stale", { status: "disconnected" })], inbox)?.id).toBe("acc_stale");
+    expect(pickFixtureAccount([account("acc_other", { name: "someone@example.test" })], inbox)).toBeNull();
+  });
+
+  describe("resolving and reconnecting", () => {
+    const password = "fixture-password-value";
+    const apiKey = "fixture-api-key-value";
+    type Call = { method: string; path: string; body: Record<string, unknown> | null };
+
+    function provider(accounts: Record<string, unknown>[], answers: { intent?: Record<string, unknown> } = {}) {
+      const calls: Call[] = [];
+      const fetchImpl = async (url: string, init: RequestInit = {}) => {
+        const { pathname } = new URL(url);
+        const body = typeof init.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : null;
+        calls.push({ method: init.method ?? "GET", path: pathname, body });
+        const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
+        if (pathname === "/v2/accounts") return json({ object: "Accounts", data: accounts, has_more: false });
+        if (pathname === "/v2/auth/intent") return json(answers.intent ?? { object: "Account", ...account("acc_connected") });
+        const id = pathname.split("/").pop();
+        const found = accounts.find((entry) => entry.id === id) ?? (id === "acc_connected" ? account("acc_connected") : null);
+        return found ? json({ ...found, status: "running", initial_sync: { status: "completed" } }) : json({ type: "api/resource_not_found" }, 404);
+      };
+      return { calls, fetchImpl };
+    }
+    const resolve = (fetchImpl: (url: string, init?: RequestInit) => Promise<Response>, overrides: Record<string, unknown> = {}) =>
+      resolveFixtureAccounts({
+        apiKey,
+        senderAddress: inbox,
+        receiverAddress: inbox,
+        password,
+        fetchImpl: fetchImpl as typeof fetch,
+        pollMs: 0,
+        ...overrides,
+      });
+
+    it("refuses an address that is not a test inbox before contacting the provider", async () => {
+      const { calls, fetchImpl } = provider([]);
+      await expect(resolve(fetchImpl, { senderAddress: "someone@example.test" })).rejects.toThrow(/not the designated test inboxes/);
+      expect(calls).toEqual([]);
+    });
+
+    it("uses a running account without submitting credentials", async () => {
+      const { calls, fetchImpl } = provider([account("acc_new")]);
+      expect(await resolve(fetchImpl)).toEqual({ sender: "acc_new", receiver: "acc_new", reconnected: [] });
+      expect(calls.filter((call) => call.method !== "GET")).toEqual([]);
+    });
+
+    it("connects a missing inbox once per role, and reconnects a stale account in place", async () => {
+      const missing = provider([]);
+      expect((await resolve(missing.fetchImpl)).reconnected).toEqual(["sender", "receiver"]);
+      const posts = missing.calls.filter((call) => call.method === "POST");
+      expect(posts.map((call) => call.path)).toEqual(["/v2/auth/intent", "/v2/auth/intent"]);
+      expect(posts[0].body).toMatchObject({ provider: "imap", config: { initial_sync_enable: true } });
+      expect(posts[0].body).not.toHaveProperty("account_id");
+
+      const stale = provider([account("acc_stale", { status: "errored" })]);
+      await resolve(stale.fetchImpl);
+      expect(stale.calls.find((call) => call.method === "POST")?.body).toMatchObject({ account_id: "acc_stale" });
+    });
+
+    it("stops at a provider checkpoint without leaking the credentials", async () => {
+      const { fetchImpl } = provider([], { intent: { object: "AuthenticationCheckpoint", checkpoint: { type: "OTP" } } });
+      const error = await resolve(fetchImpl).then(
+        () => null,
+        (reason: unknown) => reason,
+      );
+      if (!(error instanceof Error)) throw new Error("Expected the checkpoint to stop the run");
+      expect(error.message).toMatch(/OTP checkpoint; a maintainer has to connect it/);
+      for (const secret of [inbox, password, apiKey]) expect(error.message).not.toContain(secret);
+    });
   });
 
   it("refuses an address that is not a designated test inbox", () => {
@@ -402,6 +472,17 @@ describe("live-check multipart sends", () => {
     expect(
       await unipileDecision("POST", url, url.href, { headers: request.headers, body: await request.arrayBuffer() }),
     ).toMatchObject({ status: 422, reason: "a recipient is not a designated test inbox" });
+  });
+
+  it("forwards a send only when the provider confirms the sending account", async () => {
+    const decide = (verifyAccount: (id: string) => Promise<boolean>) =>
+      unipileDecision("POST", url, url.href, { body: formWithRecipient() }, { verifyAccount });
+    const asked: string[] = [];
+    expect(await decide(async (id) => (asked.push(id), true))).toBeNull();
+    expect(asked).toEqual([account]);
+    const refused = { status: 422, reason: "the sending account is not a test inbox account" };
+    expect(await decide(async () => false)).toMatchObject(refused);
+    expect(await decide(async () => Promise.reject(new Error("provider down")))).toMatchObject(refused);
   });
 
   it("refuses malformed multipart data and non-fixture sending accounts", async () => {

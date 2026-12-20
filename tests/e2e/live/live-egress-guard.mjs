@@ -2,14 +2,15 @@
 // production server. It fails closed:
 //   - only loopback and api.unipile.com are reachable; every other host (Resend, Lemon Squeezy, AI gateway, Sentry, ...)
 //     is refused at the socket and fetch level;
-//   - Unipile reads (GET) pass; an email send passes only from one of the two fixture accounts and only when every
+//   - Unipile reads (GET) pass; an email send passes only from one of the two fixture accounts that Unipile confirms
+//     to be a running IMAP account of a test inbox, and only when every
 //     to/cc/bcc address is a designated test inbox, matched against the hard-coded hashes in live-allowlist.mjs; every other write
 //     (DELETE, PATCH, chat or LinkedIn sends, webhook changes) is answered 403 without leaving the machine.
 // Every decision is appended to $CRM_LIVE_SEND_LEDGER without addresses, bodies or headers.
 import { appendFileSync } from "node:fs";
 import net from "node:net";
 
-import { LOOPBACK, UNIPILE_HOST, unipileDecision } from "./live-allowlist.mjs";
+import { isTestInbox, LOOPBACK, UNIPILE_HOST, unipileDecision } from "./live-allowlist.mjs";
 
 const ledger = process.env.CRM_LIVE_SEND_LEDGER;
 const record = (entry) => {
@@ -24,6 +25,25 @@ function refusal(status, reason) {
 }
 
 const realFetch = globalThis.fetch.bind(globalThis);
+
+// The sending account must be, according to Unipile itself, a running IMAP account of a designated test inbox. Checked
+// once per account and remembered; any failure refuses the send.
+const verifiedAccounts = new Map();
+function verifyAccount(id) {
+  if (!verifiedAccounts.has(id))
+    verifiedAccounts.set(
+      id,
+      realFetch(`https://${UNIPILE_HOST}/v2/accounts/${encodeURIComponent(id)}`, {
+        headers: { "X-API-KEY": process.env.UNIPILE_API_KEY ?? "", accept: "application/json" },
+      })
+        .then(async (response) => {
+          const account = response.ok ? await response.json() : null;
+          return account?.id === id && account.provider === "imap" && account.status === "running" && isTestInbox(account.name);
+        })
+        .catch(() => false),
+    );
+  return verifiedAccounts.get(id);
+}
 globalThis.fetch = async function liveGuardedFetch(input, init) {
   const url = new URL(input instanceof Request ? input.url : String(input instanceof URL ? input.href : input));
   if (["data:", "blob:"].includes(url.protocol) || LOOPBACK.has(url.hostname)) return realFetch(input, init);
@@ -32,7 +52,7 @@ globalThis.fetch = async function liveGuardedFetch(input, init) {
     record({ blocked: "host", method, host: url.hostname });
     return refusal(503, "external host");
   }
-  const decision = await unipileDecision(method, url, input, init);
+  const decision = await unipileDecision(method, url, input, init, { verifyAccount });
   const path = url.pathname.replace(/acc_[a-z0-9]+/gi, "{account}");
   if (decision) {
     record({ blocked: "unipile", method, path, status: decision.status, reason: decision.reason });

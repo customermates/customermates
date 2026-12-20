@@ -58,8 +58,12 @@ async function bodyText(input, init) {
   return null;
 }
 
-/** Decides an Unipile request; returns null to forward it, or the refusal status and reason. */
-export async function unipileDecision(method, url, input, init) {
+/**
+ * Decides an Unipile request; returns null to forward it, or the refusal status and reason. `verifyAccount`, when given,
+ * is asked about the sending account once the other checks pass (the guard confirms with Unipile that it is a running
+ * IMAP account of a test inbox, so a wrong account id passed in the environment cannot send).
+ */
+export async function unipileDecision(method, url, input, init, { verifyAccount } = {}) {
   if (method === "GET" || method === "HEAD") return null;
   const send = /^\/v2\/([^/]+)\/emails\/send$/.exec(url.pathname) ?? /^\/api\/v1\/emails$/.test(url.pathname);
   if (method !== "POST" || !send) return { status: 403, reason: `${method} ${url.pathname.replace(/acc_[a-z0-9]+/gi, "{account}")} is not allowed` };
@@ -75,6 +79,8 @@ export async function unipileDecision(method, url, input, init) {
   const recipients = [...addresses(body?.to), ...addresses(body?.cc), ...addresses(body?.bcc)];
   if (!TEST_ACCOUNT_IDS.has(account)) return { status: 422, reason: "the sending account is not a fixture account" };
   if (recipients.length === 0 || !recipients.every(isTestInbox)) return { status: 422, reason: "a recipient is not a designated test inbox" };
+  if (verifyAccount && !(await verifyAccount(account).catch(() => false)))
+    return { status: 422, reason: "the sending account is not a test inbox account" };
   return null;
 }
 
