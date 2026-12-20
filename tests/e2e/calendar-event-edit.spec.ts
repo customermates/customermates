@@ -193,7 +193,8 @@ async function openPlanner(page: Page, mode?: "Month") {
   if (mode) await page.getByRole("tab", { name: mode, exact: true }).click();
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+// The planner shows the current week in Europe/Berlin; between 23:00 and 24:00 UTC the UTC date is the day before.
+const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
 
 test("a meeting opens for editing and is cancelled from the header action after a confirmation", async ({
   page,
