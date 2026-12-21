@@ -14,9 +14,9 @@ export const PUBLIC_TOKEN_ROUTES = [
 // (signed form and shared-page links), so its characters are all from this alphabet.
 const TOKEN_ALPHABET = "A-Za-z0-9_-";
 
-// Sentence punctuation, closing quotes and brackets, and the Markdown emphasis star that a messenger or
-// mail client takes into a link pasted at the end of a sentence. None of them is in the token alphabet.
-const TRAILING_PUNCTUATION = ".,;:!?)\\]}>'\"*…”’»›）」』】〉》。，、！？；：";
+// Sentence punctuation, dashes, closing quotes and brackets, Markdown marks and the invisible spaces that a messenger
+// or mail client takes into a link pasted at the end of a sentence. None of them is in the token alphabet.
+const TRAILING_PUNCTUATION = ".,;:!?)\\]}>'\"*`~…–—”’»›）」』】〉》。，、！？；：\\u00a0\\u200b";
 
 const PREFIXES = PUBLIC_TOKEN_ROUTES.map((route) => escapeRegExp(route.replace("/:token", "")))
   .sort((a, b) => b.length - a.length)

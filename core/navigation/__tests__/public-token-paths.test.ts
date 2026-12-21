@@ -34,6 +34,12 @@ describe("public token links with sentence punctuation stuck to the token", () =
     ["/fr/book/abc%C2%BB", "/fr/book/abc"],
     ["/en/book/abc%E2%80%A6", "/en/book/abc"],
     ["/en/book/abc./", "/en/book/abc"],
+    ["/en/book/abc%E2%80%94", "/en/book/abc"],
+    ["/en/book/abc%E2%80%93", "/en/book/abc"],
+    ["/en/book/abc%C2%A0", "/en/book/abc"],
+    ["/en/book/abc%E2%80%8B", "/en/book/abc"],
+    ["/en/book/abc%60", "/en/book/abc"],
+    ["/en/book/abc~", "/en/book/abc"],
   ])("cleans %s", (pathname, expected) => {
     expect(cleanPath(pathname)).toBe(expected);
   });
