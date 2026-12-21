@@ -44,7 +44,10 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   // A saved booking page refreshes the calendar's server data once its action has answered. A reload that starts
   // while such a refresh is open makes Firefox abort both, so every refresh is tracked from the start, in the order
   // the browser sends them; no clock of the browser is compared with this one.
-  const saveIds = serverActionIds("app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts", "saveBookingLinkAction");
+  const saveIds = serverActionIds(
+    "app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts",
+    "saveBookingLinkAction",
+  );
   const openRefreshes = new Set<Request>();
   let switchSaved = false;
   let refreshedAfterSwitch = false;

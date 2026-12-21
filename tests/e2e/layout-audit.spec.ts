@@ -116,12 +116,13 @@ test.describe("layout audit", () => {
     const form = await publicFormToken(database, workspace);
     const link = await publicLinkToken(database, workspace);
     const manage = e2eAppMode() === "cloud" ? await bookingManageToken(database, workspace) : null;
-    // The verify-email and pending cards need a signed-in account in that state; a visitor without one is sent to
-    // sign-in, which is audited here already.
+    // The pending card needs a signed-in account waiting for approval; a visitor without one is sent to sign-in, which
+    // is audited here already.
     const pages: Array<[string, string, string?]> = [
       ["sign-in", publicPath("/auth/signin")],
       ["sign-up", publicPath("/auth/signup")],
       ["forgot-password", publicPath("/auth/forgot-password")],
+      ["verify-email", publicPath("/auth/verify-email")],
       ["auth-error", publicPath("/auth/error")],
       ["invitation", publicPath(`/invitation/${randomUUID().replace(/-/gu, "")}`), publicPath("/auth/error")],
       ...(form ? ([["public-form", publicPath(`/f/${form}`)]] as Array<[string, string]>) : []),
