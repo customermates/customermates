@@ -1,13 +1,14 @@
 import { randomUUID } from "node:crypto";
 
-import type { Page, Request } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import type { Client } from "pg";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { pagePath } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, expect, test } from "./fixtures";
-import { invokesServerAction, serverActionIds } from "./server-actions";
+import { trackPageRefreshes } from "./page-refreshes";
+import { serverActionIds } from "./server-actions";
 import { e2eAppMode } from "./workspace-switching";
 
 test.skip(
@@ -41,32 +42,8 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   await connectCalendar(database, workspace);
   await page.setViewportSize({ width: 1280, height: 900 });
 
-  // A saved booking page refreshes the calendar's server data once its action has answered. A reload that starts
-  // while such a refresh is open makes Firefox abort both, so every refresh is tracked from the start, in the order
-  // the browser sends them; no clock of the browser is compared with this one.
-  const saveIds = serverActionIds(
-    "app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts",
-    "saveBookingLinkAction",
-  );
-  const openRefreshes = new Set<Request>();
-  let switchSaved = false;
-  let refreshedAfterSwitch = false;
-  let switchClicked = false;
-  const isRefresh = (request: Request) =>
-    request.method() === "GET" &&
-    request.headers()["rsc"] === "1" &&
-    !request.headers()["next-router-prefetch"] &&
-    new URL(request.url()).pathname === new URL(page.url()).pathname;
-  page.on("request", (request) => {
-    if (!isRefresh(request)) return;
-    openRefreshes.add(request);
-    if (switchSaved) refreshedAfterSwitch = true;
-  });
-  page.on("response", (response) => {
-    if (switchClicked && invokesServerAction(response.request(), saveIds)) switchSaved = true;
-  });
-  page.on("requestfinished", (request) => openRefreshes.delete(request));
-  page.on("requestfailed", (request) => openRefreshes.delete(request));
+  // Saving the new page and the switch each refresh the calendar's server data; both refreshes are tracked.
+  const refreshes = trackPageRefreshes(page);
 
   await page.goto(pagePath(page, "/calendar"));
   await expect(page.locator("[data-planner-page]")).toBeVisible();
@@ -106,11 +83,13 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   );
   expect(stored.rows).toEqual([{ title: "Intro call", enabled: true, userId: workspace.userId }]);
 
-  switchClicked = true;
+  const switched = refreshes.afterAction(
+    serverActionIds("app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts", "saveBookingLinkAction"),
+  );
   await row.getByRole("switch").click();
   await expect(row.getByRole("switch")).not.toBeChecked();
   await expect(row).toContainText(booking.paused);
-  await expect.poll(() => refreshedAfterSwitch && openRefreshes.size === 0).toBe(true);
+  await switched.settled();
   await expect
     .poll(
       async () =>

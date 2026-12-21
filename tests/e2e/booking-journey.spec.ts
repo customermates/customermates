@@ -9,6 +9,8 @@ import { appPath, publicPath } from "./app-paths";
 import { addBooking, addCalendar, connectCalendarAccount, addBookingPage as seedBookingPage } from "./booking-pages";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { openItemMenu } from "./item-actions";
+import { trackPageRefreshes } from "./page-refreshes";
+import { serverActionIds } from "./server-actions";
 import { seedLocalCalendarEvent } from "./local-calendar-provider.mjs";
 import { localE2eEnvironment } from "./local-environment";
 import { emailLanguage, emailLinks, emailText, sentEmailsTo } from "./transactional-mail";
@@ -255,6 +257,9 @@ test("the host cancels one booking with a reason and moves another from the book
   const caraManage = await bookAs(page, link.token, "Cara Cancel", caraEmail);
   const monaManage = await bookAs(page, link.token, "Mona Move", monaEmail);
   const monaBooked = await bookingFor(database, monaEmail);
+  // Cancelling and moving a booking each refresh the calendar's server data; leaving the calendar while a refresh is
+  // open makes Firefox abort the next page load.
+  const refreshes = trackPageRefreshes(page);
 
   await page.goto(monaManage);
   const when = page.locator('[data-booking-manage="upcoming"] [data-booking-when]');
@@ -291,6 +296,12 @@ test("the host cancels one booking with a reason and moves another from the book
   await expect(reschedule).toContainText(hostActions.rescheduleTitle.replace("{name}", "Mona Move"));
   await pickLaterDay(reschedule.locator("[data-booking-calendar]"));
   await reschedule.locator("[data-booking-slots] button").last().click();
+  const moving = refreshes.afterAction(
+    serverActionIds(
+      "app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts",
+      "rescheduleHostedBookingAction",
+    ),
+  );
   await reschedule.locator("#booking-host-reschedule-save").click();
   await expect(
     page.locator("[data-sonner-toast]").filter({ hasText: hostActions.rescheduled.replace("{name}", "Mona Move") }),
@@ -305,6 +316,7 @@ test("the host cancels one booking with a reason and moves another from the book
   ]);
   expect(movedEvent.rows[0].startsAt.getTime()).toBe(moved.startsAt.getTime());
   await expect(upcoming).toHaveCount(1);
+  await moving.settled();
 
   await page.goto(caraManage);
   await expect(page.locator('[data-booking-manage="cancelled"] [data-booking-cancelled-by="host"]')).toContainText(
