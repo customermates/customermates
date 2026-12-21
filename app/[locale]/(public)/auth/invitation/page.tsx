@@ -33,7 +33,7 @@ export default async function InvitationPage({ searchParams }: Props) {
       buildLocalePath(locale, `/auth/signup?${ONBOARDING_INTENT_QUERY_PARAM}=${encodeURIComponent(invitation.intent)}`),
     );
   }
-  if (resolution.state === "overdueVerification")
+  if (resolution.emailVerified !== true)
     redirect(buildLocalePath(locale, pathWithOnboardingIntent("/auth/verify-email", invitation.intent)));
 
   if (resolution.user) {

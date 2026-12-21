@@ -89,9 +89,30 @@ describe("InvitationPage", () => {
     expect(mocks.listMyWorkspaces).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["a new login", "unregistered", null],
+    ["a login with its own workspace", "allowed", { id: "tenant-user", companyId: "own-company" }],
+  ])(
+    "asks %s whose address is not proven yet for the code first, also inside the grace period",
+    async (_, state, user) => {
+      mocks.resolveAccountState.mockResolvedValue({
+        state,
+        emailVerified: false,
+        sessionUser: { email: "microsoft@example.com" },
+        user,
+      });
+
+      await expect(InvitationPage({ searchParams: Promise.resolve({ intent: "signed-intent" }) })).rejects.toThrow(
+        "REDIRECT:/en/auth/verify-email?intent=signed-intent",
+      );
+      expect(mocks.listMyWorkspaces).not.toHaveBeenCalled();
+    },
+  );
+
   it("offers a login with another workspace to join the named workspace", async () => {
     mocks.resolveAccountState.mockResolvedValue({
       state: "allowed",
+      emailVerified: true,
       sessionUser: { email: "member@example.com" },
       user: { id: "tenant-user", companyId: "own-company" },
     });
@@ -116,6 +137,7 @@ describe("InvitationPage", () => {
     async (status) => {
       mocks.resolveAccountState.mockResolvedValue({
         state: "pending",
+        emailVerified: true,
         sessionUser: { email: "member@example.com" },
         user: { id: "tenant-user", companyId: "own-company" },
       });
@@ -134,6 +156,7 @@ describe("InvitationPage", () => {
   it("tells the join card which workspace an inactive membership belongs to and why it is inactive", async () => {
     mocks.resolveAccountState.mockResolvedValue({
       state: "allowed",
+      emailVerified: true,
       sessionUser: { email: "member@example.com" },
       user: { id: "tenant-user", companyId: "own-company" },
     });
@@ -157,6 +180,7 @@ describe("InvitationPage", () => {
   it("keeps the first-workspace flow for a signed-in login without any membership", async () => {
     mocks.resolveAccountState.mockResolvedValue({
       state: "unregistered",
+      emailVerified: true,
       sessionUser: { email: "new@example.com" },
       user: null,
     });

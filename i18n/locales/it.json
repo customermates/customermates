@@ -1041,6 +1041,7 @@
     "accountAlreadyLinkedToDifferentUser": "Questo account social è già collegato a un altro utente.",
     "accountNotLinked": "Il tuo provider non ha confermato questo indirizzo e-mail, quindi non abbiamo potuto collegarlo al tuo account esistente. Accedi invece con la password.",
     "accountNotLinkedAction": "Reimposta password",
+    "addressNotConfirmed": "Il tuo provider non ha confermato questo indirizzo e-mail, che appartiene già a un workspace. Accedi invece con un magic link inviato a questo indirizzo.",
     "emailDoesNotMatch": "L'e-mail restituita dal provider non corrisponde a quella del tuo account.",
     "emailIsMissing": "Il provider non ha restituito alcun indirizzo e-mail.",
     "emailNotFound": "Non è stato trovato alcun indirizzo e-mail per questo account social.",

@@ -99,6 +99,12 @@ function refuseDisposableEmail(email: string): void {
   throw new APIError("BAD_REQUEST", { code: DISPOSABLE_EMAIL_CODE, message: "Disposable email addresses are refused" });
 }
 
+async function refuseUnprovenMemberAddress(email: string): Promise<void> {
+  const { getUserRepo } = await import("@/core/di");
+  if (!(await getUserRepo().findAnyMembershipUnscoped(email))) return;
+  throw new APIError("FORBIDDEN", { message: "address not confirmed" });
+}
+
 const socialProviders = {
   ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
     ? {
@@ -423,6 +429,7 @@ export const auth = betterAuth({
         before: async (user) => {
           const state = await getOAuthState();
           if (!state) refuseDisposableEmail(user.email);
+          if (state && !user.emailVerified) await refuseUnprovenMemberAddress(user.email);
           const lastPage = SignupLastPageSchema.safeParse(state?.signupLastPage);
           const campaign = EncodedSignupCampaignSchema.safeParse(state?.signupCampaign);
           if (!lastPage.success && !campaign.success) return undefined;

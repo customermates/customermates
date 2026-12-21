@@ -1041,6 +1041,7 @@
     "accountAlreadyLinkedToDifferentUser": "To konto społecznościowe jest już połączone z innym użytkownikiem.",
     "accountNotLinked": "Twój dostawca nie potwierdził tego adresu e-mail, więc nie mogliśmy połączyć go z Twoim istniejącym kontem. Zaloguj się za pomocą hasła.",
     "accountNotLinkedAction": "Zresetuj hasło",
+    "addressNotConfirmed": "Twój dostawca nie potwierdził tego adresu e-mail, a należy on już do obszaru roboczego. Zaloguj się zamiast tego magicznym linkiem wysłanym na ten adres.",
     "emailDoesNotMatch": "Adres e-mail zwrócony przez dostawcę nie zgadza się z adresem e-mail Twojego konta.",
     "emailIsMissing": "Dostawca nie zwrócił adresu e-mail.",
     "emailNotFound": "Nie znaleziono adresu e-mail dla tego konta społecznościowego.",

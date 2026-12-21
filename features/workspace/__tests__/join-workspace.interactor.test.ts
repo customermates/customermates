@@ -79,6 +79,22 @@ describe("JoinWorkspaceInteractor", () => {
     eventService = { publish: vi.fn().mockResolvedValue(undefined) };
   });
 
+  it("refuses a login whose address is not proven yet, also inside the 24-hour grace, and touches no membership", async () => {
+    authService.getInteractiveSession.mockResolvedValue({
+      session: { id: "session-1" },
+      user: { id: "login-1", email: "ben@example.com", emailVerified: false, createdAt: new Date() },
+    });
+    memberships.findMembershipUnscoped.mockResolvedValue(member);
+
+    const result = await interactor().invoke({ intent: "signed-intent", agreeToTerms: true });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(interactorFailureCodes(result.error)).toEqual([CustomErrorCode.permissionDenied]);
+    expect(memberships.findMembershipUnscoped).not.toHaveBeenCalled();
+    expect(memberships.markMembershipActiveUnscoped).not.toHaveBeenCalled();
+    expect(repo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
+  });
+
   it("refuses to ask to join a cloud workspace until the terms are accepted", async () => {
     const result = await interactor().invoke({ intent: "signed-intent", agreeToTerms: false });
 

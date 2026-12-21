@@ -1041,6 +1041,7 @@
     "accountAlreadyLinkedToDifferentUser": "Dit socialemedia-account is al gekoppeld aan een andere gebruiker.",
     "accountNotLinked": "Je aanbieder heeft dit e-mailadres niet bevestigd, dus we konden het niet koppelen aan je bestaande account. Meld je in plaats daarvan aan met je wachtwoord.",
     "accountNotLinkedAction": "Wachtwoord opnieuw instellen",
+    "addressNotConfirmed": "Je aanbieder heeft dit e-mailadres niet bevestigd, en het hoort al bij een workspace. Meld je in plaats daarvan aan met een magic link naar dit adres.",
     "emailDoesNotMatch": "Het e-mailadres van de aanbieder komt niet overeen met het e-mailadres van je account.",
     "emailIsMissing": "De aanbieder heeft geen e-mailadres teruggegeven.",
     "emailNotFound": "Voor dit socialemedia-account is geen e-mailadres gevonden.",

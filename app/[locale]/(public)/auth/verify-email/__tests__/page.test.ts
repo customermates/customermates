@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   requireAccountState: vi.fn(),
+  resolveRequestAccountState: vi.fn(),
   resolveOnboardingIntent: vi.fn(),
   pendingSignupEmail: vi.fn(),
 }));
@@ -13,6 +14,9 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("next-intl/server", () => ({ getLocale: vi.fn().mockResolvedValue("en") }));
 vi.mock("@/features/auth/next/require", () => ({ requireAccountState: mocks.requireAccountState }));
+vi.mock("@/features/auth/next/resolve-account-state", () => ({
+  resolveRequestAccountState: mocks.resolveRequestAccountState,
+}));
 vi.mock("@/features/company/next/onboarding-intent", () => ({
   resolveOnboardingIntent: mocks.resolveOnboardingIntent,
 }));
@@ -26,6 +30,51 @@ describe("VerifyEmailPage onboarding intent", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.pendingSignupEmail.mockResolvedValue(null);
+    mocks.resolveRequestAccountState.mockResolvedValue({ sessionUser: null, emailVerified: null });
+  });
+
+  const invitationIntent = {
+    companyId: "company-a",
+    expiresAt: new Date("2099-01-01T00:00:00.000Z"),
+    intent: "signed.intent",
+    inviterName: "Invite Admin",
+    source: "explicit",
+    status: "valid",
+    token: "invite-a",
+    type: "invitation",
+  } as const;
+
+  it("asks an unconfirmed login with its own workspace for the code before it joins an invitation", async () => {
+    mocks.resolveOnboardingIntent.mockResolvedValue(invitationIntent);
+    mocks.resolveRequestAccountState.mockResolvedValue({
+      emailVerified: false,
+      sessionUser: { email: "microsoft@example.com", id: "auth-user" },
+      state: "allowed",
+    });
+
+    const page = await VerifyEmailPage({ searchParams: Promise.resolve({ intent: "signed.intent" }) });
+
+    expect(page.props.children.props).toEqual({
+      email: "microsoft@example.com",
+      inviterName: "Invite Admin",
+      onboardingIntent: "signed.intent",
+      pendingSignup: false,
+      retiredLink: false,
+    });
+    expect(mocks.requireAccountState).not.toHaveBeenCalled();
+  });
+
+  it("sends a confirmed login back to the invitation, whatever workspaces it already has", async () => {
+    mocks.resolveOnboardingIntent.mockResolvedValue(invitationIntent);
+    mocks.resolveRequestAccountState.mockResolvedValue({
+      emailVerified: true,
+      sessionUser: { email: "microsoft@example.com", id: "auth-user" },
+      state: "allowed",
+    });
+
+    await expect(VerifyEmailPage({ searchParams: Promise.resolve({ intent: "signed.intent" }) })).rejects.toThrow(
+      "REDIRECT:/en/auth/invitation?intent=signed.intent",
+    );
   });
 
   it("offers the code field to the signed-out browser that just signed up, with or without an invitation", async () => {

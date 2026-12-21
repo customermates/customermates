@@ -115,6 +115,8 @@ export class RegisterUserInteractor {
     const resolution = await this.routeGuardService.resolveAccountState();
     if (!resolution.sessionUser) return redirectTo("/auth/signin");
     if (resolution.state !== "unregistered") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
+    if (context.target.type === "invitation" && resolution.emailVerified !== true)
+      return redirectTo("/auth/verify-email");
 
     return this.register({
       ...data,
