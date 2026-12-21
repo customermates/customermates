@@ -7,7 +7,9 @@ import {
   isAbortedPageLoad,
   isAppConsoleError,
   isBenignPageError,
+  isGoneDocumentLoadReport,
   cancelledChunk,
+  GONE_DOCUMENT_REPORT_MS,
 } from "./browser-noise";
 
 /** `document` marks a failed load of a document a frame navigated to, as opposed to a fetch, script or image. */
@@ -192,6 +194,8 @@ export class BrowserDiagnostics {
   private readonly rules: Array<{ rule: ExpectedDiagnosticRule; events: BrowserDiagnostic[] }> = [];
   private readonly views = new Map<Page, string[][]>();
   private readonly cancelledChunks = new Map<Page, Set<string>>();
+  private readonly chunkCancelledAt = new Map<Page, number>();
+  private readonly unreadableReports = new Map<Page, Array<{ diagnostic: BrowserDiagnostic; at: number }>>();
   private readonly settledChunks = new Map<Page, { chunks: Set<string>; at: number }>();
   private readonly abortedLoads = new Set<Page>();
   private readonly abortedResourceLoads = new Map<Page, Map<string, number>>();
@@ -227,10 +231,13 @@ export class BrowserDiagnostics {
         page: message.page(),
       };
       if (diagnostic.text === "Error" && message.args()[0]) {
+        const arrivedAt = Date.now();
         const pending = message.args()[0]
           .evaluate((value) => value instanceof Error ? String(value) : null)
-          .catch(() => null)
-          .then((detail) => this.record({ ...diagnostic, text: detail ?? diagnostic.text }));
+          .then(
+            (detail) => this.record({ ...diagnostic, text: detail ?? diagnostic.text }),
+            () => this.noteUnreadableReport(diagnostic, arrivedAt),
+          );
         this.pendingConsole.add(pending);
         void pending.finally(() => this.pendingConsole.delete(pending));
       } else if (isHttpErrorReport(diagnostic)) this.noteHttpErrorReport(diagnostic);
@@ -433,6 +440,29 @@ export class BrowserDiagnostics {
     const page = chunk ? requestPage(request) : null;
     if (!chunk || !page) return;
     this.cancelledChunks.set(page, (this.cancelledChunks.get(page) ?? new Set()).add(chunk));
+    const now = Date.now();
+    this.chunkCancelledAt.set(page, now);
+    const reports = this.unreadableReports.get(page) ?? [];
+    const belonging = reports.filter(({ diagnostic, at }) => isGoneDocumentLoadReport(diagnostic, at - now));
+    if (belonging.length > 0) this.forget(new Set(belonging.map(({ diagnostic }) => diagnostic)));
+    this.unreadableReports.set(
+      page,
+      reports.filter((report) => !belonging.includes(report) && now - report.at < GONE_DOCUMENT_REPORT_MS),
+    );
+  }
+
+  /**
+   * A bare `Error` whose document was gone before it could be read is decided by when it was logged, not by when the
+   * next page loads. One that could still be a cancelled chunk load is kept for a chunk cancellation reported later,
+   * since Firefox's network and console events arrive in either order.
+   */
+  private noteUnreadableReport(diagnostic: BrowserDiagnostic, at: number) {
+    const page = diagnostic.page;
+    const cancelledAt = page ? this.chunkCancelledAt.get(page) : undefined;
+    if (isGoneDocumentLoadReport(diagnostic, cancelledAt === undefined ? undefined : at - cancelledAt)) return;
+    this.record(diagnostic);
+    if (page && isGoneDocumentLoadReport(diagnostic, 0))
+      this.unreadableReports.set(page, [...(this.unreadableReports.get(page) ?? []), { diagnostic, at }]);
   }
 
   private noteAbortedLoad(request: Request) {
