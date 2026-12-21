@@ -216,8 +216,6 @@ export class PrismaWikiPageRepo
     });
   }
 
-  // UPDATE ... RETURNING hands rows back in no guaranteed order, so the claimed pages are sorted again outside it:
-  // the indexer works through them newest first, the order they were picked in.
   async claimStaleIndexPages(version: string, limit: number): Promise<WikiIndexClaim[]> {
     return this.prisma.$queryRaw<WikiIndexClaim[]>(Prisma.sql`
       WITH claimable AS MATERIALIZED (

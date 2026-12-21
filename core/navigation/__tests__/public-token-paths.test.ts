@@ -61,7 +61,6 @@ describe("public token links with sentence punctuation stuck to the token", () =
     expect(cleanPath(pathname)).toBeNull();
   });
 
-  // Each kind of token the public routes hand out, generated the way production generates it.
   const tokens: [string, () => string][] = [
     ["booking link (base64url)", () => randomBytes(18).toString("base64url")],
     ["booking manage link (base64url)", () => randomBytes(18).toString("base64url")],
