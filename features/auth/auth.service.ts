@@ -590,12 +590,8 @@ export class AuthService {
   }
 
   async sendVerificationCodeEmail(args: { to: string; code: string }): Promise<void> {
-    // A self-hosted instance without a mail provider could not confirm any email-and-password account, so nobody
-    // could sign in on a first try. Its operator reads the code from the app log instead; Cloud never logs codes.
     if (env.APP_MODE === "self-hosted" && !this.emailService.isConfigured()) {
-      console.log(
-        `[EmailService] No RESEND_API_KEY is set, so no email goes out. Confirmation code for ${args.to}: ${args.code} (valid for ${EMAIL_CODE_EXPIRES_IN_MINUTES} minutes)`,
-      );
+      this.emailService.logUnsentConfirmationCode({ ...args, minutes: EMAIL_CODE_EXPIRES_IN_MINUTES });
       return;
     }
 

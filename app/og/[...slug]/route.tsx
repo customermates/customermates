@@ -16,8 +16,6 @@ const interBoldPromise = readFile(
   join(process.cwd(), "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff"),
 );
 
-// Each render runs in a function on the same Vercel team as every other site, so identical URLs are served from the
-// CDN and the text is capped: a long or endlessly varied query string cannot buy unbounded rendering time.
 const OG_TITLE_MAX_CHARS = 120;
 const OG_DESCRIPTION_MAX_CHARS = 240;
 const OG_CACHE_CONTROL = "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800";

@@ -197,16 +197,14 @@ describe("AuthService", () => {
   describe("confirmation code without a mail provider", () => {
     const mutableEnv = env as { APP_MODE?: string };
     const isConfigured = vi.fn();
-    const unconfigured = new AuthService({ send: mocks.send, isConfigured } as never);
-    let log: ReturnType<typeof vi.spyOn>;
+    const logUnsentConfirmationCode = vi.fn();
+    const unconfigured = new AuthService({ send: mocks.send, isConfigured, logUnsentConfirmationCode } as never);
 
     beforeEach(() => {
-      log = vi.spyOn(console, "log").mockImplementation(() => undefined);
       isConfigured.mockReturnValue(false);
     });
 
     afterEach(() => {
-      log.mockRestore();
       delete mutableEnv.APP_MODE;
     });
 
@@ -218,7 +216,7 @@ describe("AuthService", () => {
       );
 
       expect(mocks.send).not.toHaveBeenCalled();
-      expect(log).toHaveBeenCalledWith(expect.stringContaining("Confirmation code for max@example.com: 482913"));
+      expect(logUnsentConfirmationCode).toHaveBeenCalledWith({ to: "max@example.com", code: "482913", minutes: 15 });
     });
 
     it("never logs a code in the cloud, even without a mail provider", async () => {
@@ -228,7 +226,7 @@ describe("AuthService", () => {
       await expect(unconfigured.sendVerificationCodeEmail({ to: "max@example.com", code: "482913" })).rejects.toThrow(
         "The verification email was rejected by the mail provider",
       );
-      expect(log).not.toHaveBeenCalledWith(expect.stringContaining("482913"));
+      expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
     });
 
     it("emails the code on a self-hosted instance with a mail provider", async () => {
@@ -238,7 +236,7 @@ describe("AuthService", () => {
       await unconfigured.sendVerificationCodeEmail({ to: "max@example.com", code: "482913" });
 
       expect(mocks.send).toHaveBeenCalledTimes(1);
-      expect(log).not.toHaveBeenCalledWith(expect.stringContaining("482913"));
+      expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
     });
   });
 

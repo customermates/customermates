@@ -40,6 +40,19 @@ describe("EmailService", () => {
     mockEnv.RESEND_OPERATOR_EMAIL = "mail@customermates.com";
   });
 
+  it("writes an unsent confirmation code with its address to the app log for the operator", () => {
+    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
+
+    new EmailService().logUnsentConfirmationCode({ to: "max@example.com", code: "482913", minutes: 15 });
+
+    expect(consoleLog).toHaveBeenCalledExactlyOnceWith(
+      "[EmailService] No RESEND_API_KEY is set, so no email goes out. Confirmation code for max@example.com: 482913",
+      { validForMinutes: 15 },
+    );
+    expect(resendSend).not.toHaveBeenCalled();
+    consoleLog.mockRestore();
+  });
+
   it("logs the kind and the recipient domain, never the subject, when a mail whose subject carries a code is rejected", async () => {
     const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
     resendSend.mockResolvedValue({ data: null, error: { name: "validation_error", message: "Invalid sender" } });
