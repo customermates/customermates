@@ -228,6 +228,6 @@ console.log(`\nverify:${options.tier} summary (${formatDuration(seconds(startedA
 console.log(table(results, ["stage", "result", "time", "log"]));
 if (!full && risks.length) console.log(`Risky areas touched (${risks.join(", ")}): yarn verify:full is required before merging.`);
 if (full && browsers === "vm" && results.some((entry) => entry.result !== "pass" && entry.stage.startsWith("playwright")))
-  console.log(`If the run was dropped or cut short and no source changed since, yarn verify:full --browsers vm --resume ${runId} reruns only the shards without a pass.`);
+  console.log(`If a shard failed for a reason outside the code (load, memory) and no source changed since, yarn verify:full --browsers vm --resume ${runId} reruns only the shards without a pass.`);
 writeFileSync(resolve(directory, "summary.json"), JSON.stringify({ tier: options.tier, browsers, seconds: seconds(startedAt), risks, results }, null, 2));
 process.exit(results.every((entry) => entry.result === "pass") ? 0 : 1);

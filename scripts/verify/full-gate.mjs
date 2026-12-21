@@ -3,7 +3,8 @@
  * The GitHub part of the full gate: every Playwright target (Cloud Chromium, Firefox, WebKit, mobile and self-hosted
  * Chromium) in parallel shards, the static checks, the whole Vitest suite, PostgreSQL 16 and the self-hosted Docker
  * image built and started, all on the pushed head of this branch (.github/workflows/full-gate.yml). The result is the
- * check run full-gate on that commit, so whether a commit passed is answered by GitHub, not by a local log.
+ * newest dispatched Full gate run of that commit (shown on it as the check run full-gate), so whether a commit passed
+ * is answered by GitHub, not by a local log.
  *
  *   yarn verify:gate                 run it for HEAD and wait: reuses a run of HEAD that passed or is still going,
  *                                    otherwise dispatches a new one (HEAD must be pushed and the worktree clean)
@@ -13,6 +14,7 @@
  *
  * Options: --run-id <id> (the summary goes to .runs/verify/<id>/full-gate.json), --poll <seconds> (default 60).
  * It stops at the first failed job (the run itself goes on; its failed jobs can be rerun with --resume once it ends).
+ * A browser shard with new test failures still ends green as a job; those failures fail the run's final e2e job.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -30,10 +32,21 @@ const options = parseArguments(process.argv.slice(2), { check: "", resume: false
 const startedAt = Date.now();
 const json = (args) => JSON.parse(gh(args));
 const log = (message) => console.log(`[full-gate ${formatDuration(seconds(startedAt))}] ${message}`);
+const RUN_FIELDS = "databaseId,headSha,status,conclusion,createdAt,url,event";
+/** Runs of the gate workflow for a commit; GitHub knows a workflow_dispatch workflow only once it is on main. */
+function listRuns(sha) {
+  try {
+    return json(["run", "list", "--workflow", GATE_WORKFLOW, "--commit", sha, "--limit", "20", "--json", RUN_FIELDS]);
+  } catch (error) {
+    if (/404|could not find any workflows/i.test(error.stderr ?? error.message))
+      throw new Error(`${GATE_WORKFLOW} is not on main yet, so GitHub cannot run it; use yarn verify:full --browsers vm until it is.`);
+    throw error;
+  }
+}
 
 if (options.check) {
   const sha = await capture("git", ["rev-parse", options.check === "true" ? "HEAD" : options.check]);
-  const result = gateResult(json(["api", `repos/{owner}/{repo}/commits/${sha}/check-runs?check_name=full-gate&filter=all&per_page=100`]).check_runs);
+  const result = gateResult(listRuns(sha), sha);
   console.log(`${sha.slice(0, 9)}: full gate ${result.state}${result.url ? ` (${result.url})` : ""}`);
   process.exit(result.state === "passed" ? 0 : 1);
 }
@@ -48,15 +61,19 @@ if (problem) {
   process.exit(2);
 }
 
-const listRuns = () =>
-  json(["run", "list", "--workflow", GATE_WORKFLOW, "--commit", head, "--limit", "20", "--json", "databaseId,headSha,status,conclusion,createdAt,url,event"]);
-
-let { action, run } = pickRun(listRuns(), head);
+let { action, run } = pickRun(listRuns(head), head);
 if (action === "passed") log(`${head.slice(0, 9)} already passed the full gate: ${run.url}`);
 else if (action === "wait") log(`waiting for the run of ${head.slice(0, 9)} that is already going: ${run.url}`);
 else if (action === "failed" && options.resume) {
   log(`rerunning the failed jobs of ${run.url}`);
+  const { attempt } = json(["run", "view", String(run.databaseId), "--json", "attempt"]);
   gh(["run", "rerun", String(run.databaseId), "--failed"]);
+  // The rerun starts asynchronously; until its attempt shows, the run still reads as the failed one.
+  for (let tries = 0; tries < 30; tries++) {
+    const now = json(["run", "view", String(run.databaseId), "--json", "attempt,status"]);
+    if (now.attempt > attempt || now.status !== "completed") break;
+    await sleep(4000);
+  }
   action = "wait";
 } else {
   if (action === "failed") log(`the last run of ${head.slice(0, 9)} failed (${run.url}); starting a new one (--resume reruns only its failed jobs)`);
@@ -66,7 +83,8 @@ else if (action === "failed" && options.resume) {
   // The dispatch returns before the run exists; it shows up within seconds.
   for (let attempt = 0; attempt < 30 && !run; attempt++) {
     await sleep(4000);
-    run = listRuns().find((candidate) => candidate.event === "workflow_dispatch" && Date.parse(candidate.createdAt) >= dispatchedAt - 60_000 && candidate.status !== "completed") ?? null;
+    // A run that ended at once (a startup failure) still counts: it is this dispatch's result.
+    run = listRuns(head).find((candidate) => candidate.event === "workflow_dispatch" && Date.parse(candidate.createdAt) >= dispatchedAt - 60_000) ?? null;
   }
   if (!run) {
     console.error(`full gate: dispatched ${GATE_WORKFLOW} on ${branch}, but no run of ${head.slice(0, 9)} appeared; see gh run list --workflow ${GATE_WORKFLOW}.`);

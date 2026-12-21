@@ -24,7 +24,12 @@ describe("the full gate on GitHub", () => {
       status,
       conclusion,
       createdAt,
+      event: "workflow_dispatch",
     });
+    // A run of the same workflow file started by a pull request never counts.
+    expect(pickRun([{ ...run(9, HEAD, "completed", "success", "2026-12-21T13:00:00Z"), event: "pull_request" }], HEAD).action).toBe(
+      "dispatch",
+    );
     expect(pickRun([], HEAD)).toEqual({ action: "dispatch", run: null });
     expect(pickRun([run(1, OTHER, "completed", "success", "2026-12-21T10:00:00Z")], HEAD).action).toBe("dispatch");
 
@@ -48,23 +53,26 @@ describe("the full gate on GitHub", () => {
     expect(runnerMinutes([])).toBe(0);
   });
 
-  it("answers whether a commit passed from its newest full-gate check run", () => {
-    const check = (status: string, conclusion: string | null, startedAt: string) => ({
-      name: "full-gate",
+  it("answers whether a commit passed from its newest dispatched Full gate run, never from a pull request's run", () => {
+    const run = (status: string, conclusion: string, createdAt: string, event = "workflow_dispatch") => ({
+      databaseId: 1,
+      headSha: HEAD,
       status,
       conclusion,
-      started_at: startedAt,
-      html_url: `https://example.test/${startedAt}`,
+      createdAt,
+      event,
+      url: `https://example.test/${createdAt}`,
     });
-    expect(gateResult([]).state).toBe("missing");
-    expect(gateResult([{ ...check("completed", "success", "2026-12-21T10:00:00Z"), name: "ci" }]).state).toBe("missing");
-    expect(gateResult([check("completed", "success", "2026-12-21T10:00:00Z")]).state).toBe("passed");
-    expect(gateResult([check("completed", "success", "2026-12-21T10:00:00Z"), check("completed", "failure", "2026-12-21T11:00:00Z")]).state).toBe(
-      "failed",
-    );
-    expect(gateResult([check("completed", "failure", "2026-12-21T10:00:00Z"), check("completed", "success", "2026-12-21T11:00:00Z")]).state).toBe(
-      "passed",
-    );
-    expect(gateResult([check("in_progress", null, "2026-12-21T11:00:00Z")]).state).toBe("running");
+    expect(gateResult([], HEAD)).toEqual({ state: "missing", url: null });
+    expect(gateResult([run("completed", "success", "2026-12-21T10:00:00Z", "pull_request")], HEAD).state).toBe("missing");
+    expect(gateResult([run("completed", "success", "2026-12-21T10:00:00Z")], HEAD).state).toBe("passed");
+    expect(gateResult([run("completed", "success", "2026-12-21T10:00:00Z")], OTHER).state).toBe("missing");
+    expect(
+      gateResult([run("completed", "success", "2026-12-21T10:00:00Z"), run("completed", "failure", "2026-12-21T11:00:00Z")], HEAD).state,
+    ).toBe("failed");
+    expect(
+      gateResult([run("completed", "failure", "2026-12-21T10:00:00Z"), run("completed", "success", "2026-12-21T11:00:00Z")], HEAD).state,
+    ).toBe("passed");
+    expect(gateResult([run("in_progress", "", "2026-12-21T11:00:00Z")], HEAD).state).toBe("running");
   });
 });

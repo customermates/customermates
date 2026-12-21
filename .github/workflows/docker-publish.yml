@@ -123,9 +123,9 @@ jobs:
           context: .
           platforms: ${{ matrix.platform }}
           tags: customermates-smoke:${{ matrix.slug }}
+          labels: ${{ steps.meta.outputs.labels }}
           load: true
           cache-from: type=gha,scope=docker-${{ matrix.slug }}
-          cache-to: type=gha,mode=max,scope=docker-${{ matrix.slug }}
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
