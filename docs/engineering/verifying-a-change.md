@@ -5,7 +5,7 @@ Every pull request is verified with the scripts in `scripts/verify`. They create
 ## Steps
 
 1. In your own worktree, run `yarn verify:fast`.
-2. If it warns that the change touches a risky area (auth, roles and permissions, migrations, sending, billing), or before a release, run `yarn verify:full` before merging.
+2. If it warns that the change touches a risky area (auth, roles and permissions, migrations, sending, billing), before a release, and before a maintainer merges a pull request: commit, push the branch and run `yarn verify:full` on that head (the full end-to-end gate below).
 3. Read the summary table (see Reading the results): fix every new failure and the cause of every FLAKY test, then rerun the affected step.
 4. Push; GitHub CI (`ci`, which includes the browser suite) runs on the pull request.
 
@@ -14,11 +14,26 @@ Every pull request is verified with the scripts in `scripts/verify`. They create
 | Change | Run | Expected time |
 | --- | --- | --- |
 | Any pull request | `yarn verify:fast` | about 25 to 35 min (static checks, the Vitest files affected since `origin/main` with database tests, Playwright on Cloud Chromium and self-hosted Chromium, the migration matrix when `prisma/` changed) |
-| Auth, roles and permissions, migrations, sending (Inbox, drafts, Unipile), billing, or before a release | `yarn verify:full` | about 50 min (whole Vitest suite, migration matrix, all five Playwright targets offloaded, live draft-send checks) |
+| Auth, roles and permissions, migrations, sending (Inbox, drafts, Unipile), billing, before a release, or before merging | `yarn verify:full` | about 50 to 60 min (see The full end-to-end gate) |
 
 A change that only touches Markdown documentation needs neither tier: CI classifies it as `docs` and runs no application checks.
 
-Options: `--base origin/main`, `--offload [targets]` / `--no-offload` (run every Playwright target on this machine), `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target). An invalid value is refused before anything runs: a `--tier` other than `fast` or `full`, an `--offload` entry that is not a Playwright target of the tier, or a `--shards` value that is not a whole number of at least 1.
+Options: `--base origin/main`, `--browsers github|vm` (where the full tier's browser targets run, see below), `--offload [targets]` / `--no-offload` (on the VMs: run every Playwright target on this machine), `--no-e2e`, `--no-vitest`, `--no-static`, `--live` / `--no-live`, `--migrations` / `--no-migrations` (by default the full tier, or a change under `prisma/`), `--shards N` (Playwright shards per target on the VMs), `--no-image`, `--resume [run-id]`, `--no-fail-fast`. An invalid value is refused before anything runs: a `--tier` other than `fast` or `full`, a `--browsers` other than `github` or `vm` (or `github` with the fast tier or with `--offload`), an `--offload` entry that is not a Playwright target of the tier, or a `--shards` value that is not a whole number of at least 1.
+
+## The full end-to-end gate
+
+`yarn verify:full` is the gate before a pull request is merged. It needs the branch pushed and the worktree clean, because its browser part runs on GitHub on exactly the commit `origin` has; it refuses otherwise.
+
+| Where | What | Time (measured 2026-12-21) |
+| --- | --- | --- |
+| GitHub, workflow **Full gate** (`.github/workflows/full-gate.yml`, started by the script on the branch's head) | The whole Tests workflow as `main` runs it: generated files, typecheck, lint, the whole Vitest suite in 4 shards, PostgreSQL 16, the rendered-page crawl and all five Playwright targets (Cloud Chromium, Firefox, mobile and self-hosted Chromium in 8 shards each, WebKit in 12), compared with the known-failure baseline. Beside it the self-hosted Docker image is built and started (`scripts/verify/image-smoke.mjs`). | about 45 to 50 min |
+| This worktree, at the same time | Generated files, typecheck, lint, the whole Vitest suite, the migration matrix (PostgreSQL 17 and 16, fresh and upgraded from `origin/main`) and the live draft-send checks | about 15 min |
+
+The script waits for the GitHub run, prints its progress and stops at the first failed job. The result belongs to the commit: the Full gate run leaves the check run `full-gate` on it, which `yarn verify:gate --check <sha>` reads (exit 0 only when that commit passed). A second `yarn verify:full` on the same head reuses a passing or running gate instead of starting another; after a failure, `--resume` reruns only the failed jobs of that run. `yarn verify:gate` runs the GitHub part alone. Before merging, `yarn verify:gate --check <head sha>` must pass for the pull request's final head; a newer push needs a new gate.
+
+Cost: one gate is about 830 runner minutes on GitHub (about 55 jobs). The repository is public, so GitHub's standard runners cost nothing and use none of the organisation's included minutes; the billing summary shows these minutes fully discounted.
+
+**On the VMs instead** (`yarn verify:full --browsers vm`): for code that must not reach the public runners, such as a private security-advisory fork, or when GitHub is down. The five targets run through `workspace offload` with the old memory budget, one shard at a time per 16 GiB job, about 7.5 hours; the image is built and started through `workspace offload` as well. Both Chromium targets run first, and after the first failed shard nothing further starts (`--no-fail-fast` runs everything). The browser state of each run is kept in `.runs/verify/<run-id>/browsers.json`; when a run was dropped or cut short and no source changed since, `--resume [run-id]` (default: the newest) reruns only the shards and the image without a pass. A resume across changed sources or another `--shards` is refused.
 
 ## Single steps
 
@@ -26,10 +41,12 @@ Options: `--base origin/main`, `--offload [targets]` / `--no-offload` (run every
 - `yarn test:e2e:matrix --targets all --offload self-hosted-chromium,cloud-webkit,cloud-mobile`: the Playwright matrix. Targets: `cloud-chromium`, `cloud-firefox`, `cloud-webkit`, `cloud-mobile`, `self-hosted-chromium`. One production build per mode is reused across browsers and later runs until non-test sources change. Pass spec files after `--` to run a subset, for example `-- tests/e2e/pricing.spec.ts --repeat-each 3`. No target starts a demo-mode server, so `workspace-demo.spec.ts` (which runs only with `APP_MODE=demo`) is skipped in every target.
 - `yarn test:migrations`: fresh database on PostgreSQL 17 and 16 (migrate, seed twice, `migrate status`, schema diff) and an upgrade from a database migrated and seeded by `origin/main`'s own code.
 - `yarn verify:live`: live draft sends through the Unipile development application (see below).
+- `yarn verify:gate`: the GitHub part of the full gate for the pushed HEAD (`--check [sha]`, `--resume`, `--no-wait`).
+- `yarn verify:image`: build the self-hosted Docker image from this worktree, start it with PostgreSQL 16 as `docker-compose.yml` does, probe it (health check, API description, start page, session endpoint, every migration applied, running as `node`), restart it once and probe again; `--image <reference>` probes an image that is already built. Publish Docker Image runs the same probe on each platform before it pushes anything.
 
 ## Offloading browser targets
 
-Browser suites are heavy. `--offload <targets>` hands those Playwright targets to the maintainers' `offload` command and copies the reports back from the machine it ran them on, one build mode per offload so a job never builds the self-hosted and the Cloud app at once. That command picks the less loaded of the offload machine and this one; on this machine the job runs in its own copy of the worktree with the same job slots and memory limit, and only when this machine has capacity to spare. The full tier offloads every target by default, so several worktrees verifying at the same time do not load the primary machine; Playwright runs locally only with `--no-offload` (or with targets left out of `--offload`), and a local run gets at most 2 shards per target. The `offload` command is part of the maintainers' own tooling, so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
+Browser suites are heavy. `--offload <targets>` hands those Playwright targets to the maintainers' `offload` command and copies the reports back from the machine it ran them on, one build mode per offload so a job never builds the self-hosted and the Cloud app at once. That command picks the less loaded of the offload machine and this one; on this machine the job runs in its own copy of the worktree with the same job slots and memory limit, and only when this machine has capacity to spare. With `--browsers vm` the full tier offloads every target by default, so several worktrees verifying at the same time do not load the primary machine; Playwright runs locally only with `--no-offload` (or with targets left out of `--offload`), and a local run gets at most 2 shards per target. The `offload` command is part of the maintainers' own tooling, so the option only works where that tooling is installed. Do not offload the Vitest suite: the remote mirror has no `.git`, so the Git-history convention tests cannot run there. Without the tooling, run `--no-offload` and expect a longer run.
 
 ## Reading the results
 
@@ -54,4 +71,5 @@ The browser suite and its helpers are in `tests/e2e/` ([README](../../tests/e2e/
 - Running browser projects one after another, or one Playwright worker per project for the whole suite: use the matrix (parallel shards, balanced by recorded durations).
 - Rerunning flakes by hand: the retry reports them as flaky; fix the cause.
 - Building the same mode several times: the scripts reuse a build while the non-test sources are unchanged.
-- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier offloads every Playwright target, so this worktree's own processes run only Vitest and the static checks; an offloaded job that lands on this machine runs within its job slots and memory limit.
+- Running the Vitest database suite next to many browsers on one machine: load makes its long transactions time out (Prisma P2028). The full tier runs every Playwright target on GitHub (or, with `--browsers vm`, offloads them), so this worktree's own processes run only Vitest and the static checks; an offloaded job that lands on this machine runs within its job slots and memory limit.
+- Running the full tier's browsers on the VMs when GitHub can run them: it takes about 7.5 hours instead of under one and occupies a VM slot all that time.

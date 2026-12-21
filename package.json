@@ -269,6 +269,8 @@
     "vercel-build": "bash scripts/vercel-build.sh",
     "verify:fast": "node scripts/verify/verify.mjs --tier fast",
     "verify:full": "node scripts/verify/verify.mjs --tier full",
+    "verify:gate": "node scripts/verify/full-gate.mjs",
+    "verify:image": "node scripts/verify/image-smoke.mjs",
     "verify:live": "node scripts/verify/live-checks.mjs",
     "workflow:setup": "bootstrap"
   },

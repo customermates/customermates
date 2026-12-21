@@ -5,6 +5,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # The Full gate workflow runs all of it, with every browser target, on a pull request's branch.
+  workflow_call:
 
 permissions:
   contents: read

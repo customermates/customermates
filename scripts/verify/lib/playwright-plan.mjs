@@ -1,4 +1,4 @@
-import { parseTarget, TARGETS } from "./e2e-results.mjs";
+import { parseTarget, shardIndices, TARGETS } from "./e2e-results.mjs";
 
 export const FULL_TARGETS = ["cloud-chromium", "cloud-firefox", "self-hosted-chromium", "cloud-webkit", "cloud-mobile"];
 export const FAST_TARGETS = ["cloud-chromium", "self-hosted-chromium"];
@@ -28,15 +28,33 @@ export const VERIFY_OPTIONS = {
   live: "",
   migrations: "",
   shards: "",
+  browsers: "",
+  resume: "",
+  failFast: true,
+  image: true,
 };
+
+/**
+ * Where a tier's browser targets run: "github" (the full tier's default: .github/workflows/full-gate.yml on the pushed
+ * head, every target in parallel) or "vm" (this machine and `workspace offload`, the fast tier's only way). Naming
+ * --offload or --no-offload for the full tier keeps it on the VMs as before.
+ */
+export function browsersWhere({ tier = "fast", browsers = "", offload = "" }) {
+  if (browsers) return browsers;
+  return tier === "full" && offload === "" ? "github" : "vm";
+}
 
 /**
  * Why verify.mjs's options cannot run as given, or null. It checks the options as parsed, before the targets are
  * filtered or the shard default and cap apply, so a typo never quietly runs another plan: --tier is fast or full,
  * --offload names only Playwright targets of the tier (or stands alone), and --shards is a whole number of at least 1.
  */
-export function verifyArgumentsProblem({ tier = "fast", offload = "", shards = "" }) {
+export function verifyArgumentsProblem({ tier = "fast", offload = "", shards = "", browsers = "" }) {
   if (tier !== "fast" && tier !== "full") return `--tier ${tier} is neither fast nor full.`;
+  if (browsers !== "" && browsers !== "github" && browsers !== "vm") return `--browsers ${browsers} is neither github nor vm.`;
+  if (browsers === "github" && tier !== "full")
+    return "--browsers github runs the full gate's five targets; it belongs to the full tier (pull-request CI already runs the fast tier's).";
+  if (browsers === "github" && offload !== "") return "--offload and --no-offload choose VMs; they do not go with --browsers github.";
   const targets = tier === "full" ? FULL_TARGETS : FAST_TARGETS;
   if (offload !== "" && offload !== "true" && offload !== "false") {
     const stray = offload.split(",").find((target) => !targets.includes(target));
@@ -55,17 +73,21 @@ function shardsProblem(shards) {
  * What a verify tier runs from its parsed options, which verifyArgumentsProblem accepted: the offloaded and local
  * Playwright targets, their shards per target (4 unless --shards is given, capped on this machine) and the live checks.
  */
-export function verifyPlan({ tier = "fast", offload = "", live = "", shards = "" }) {
+export function verifyPlan({ tier = "fast", offload = "", live = "", shards = "", browsers = "", image = true }) {
   const full = tier === "full";
-  const targets = full ? FULL_TARGETS : FAST_TARGETS;
+  const where = browsersWhere({ tier, browsers, offload });
+  const targets = where === "github" ? [] : full ? FULL_TARGETS : FAST_TARGETS;
   const offloaded = offloadedTargets({ full, offload, targets });
   const requested = shards === "" ? 4 : Number(shards);
   return {
     full,
+    browsers: where,
     offloaded,
     local: targets.filter((target) => !offloaded.includes(target)),
     shards: { local: localShardCount(requested), offloaded: requested },
     live: live === "" ? full : live !== "false",
+    // On GitHub the Full gate workflow builds and starts the image; on the VMs the full tier does it through offload.
+    image: full && where === "vm" && image !== false,
   };
 }
 
@@ -144,13 +166,15 @@ export function shardsPerTarget({ requested, remote, ci }) {
  */
 export function shardIndexProblem({ shardIndex, requested, remote, ci, local, offloaded }) {
   if (!shardIndex) return null;
-  const index = Number(shardIndex);
-  if (!Number.isInteger(index) || index < 1) return `--shard-index ${shardIndex} is not a shard number.`;
+  const indices = shardIndices(shardIndex);
+  if (!indices.every((index) => Number.isInteger(index) && index >= 1)) return `--shard-index ${shardIndex} is not a shard number or a comma-separated list of them.`;
+  if (new Set(indices).size !== indices.length) return `--shard-index ${shardIndex} names a shard more than once.`;
+  const highest = Math.max(...indices);
   const counts = [
     ...(local ? [{ count: shardsPerTarget({ requested, remote, ci }), where: "here" }] : []),
     ...(offloaded ? [{ count: shardsPerTarget({ requested, remote: true, ci }), where: "when offloaded" }] : []),
   ];
-  const short = counts.find(({ count }) => index > count);
+  const short = counts.find(({ count }) => highest > count);
   return short
     ? `--shard-index ${shardIndex} is beyond the ${short.count} shards per target ${short.where}, so it would run no test.`
     : null;
