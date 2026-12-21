@@ -12,6 +12,7 @@ import { openItemMenu } from "./item-actions";
 import { seedLocalCalendarEvent } from "./local-calendar-provider.mjs";
 import { localE2eEnvironment } from "./local-environment";
 import { emailLanguage, emailLinks, emailText, sentEmailsTo } from "./transactional-mail";
+import { anonymous } from "./view-sharing-helpers";
 import { addAdministrator, clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
 test.skip(
@@ -162,6 +163,32 @@ test("a visitor books a time, moves it and cancels it through the private link",
   await expect(page.locator('[data-booking-manage="cancelled"]')).toContainText("This booking was cancelled.");
   await expect(page.locator("[data-booking-cancel]")).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("a booking link pasted at the end of a sentence opens the booking page in every language", async ({
+  browser,
+  database,
+  workspace,
+}, testInfo) => {
+  const calendarId = await connectCalendar(database, workspace, "owner@synthetic.test");
+  const link = await addBookingPage(database, workspace, calendarId);
+
+  // A messenger takes the full stop or closing bracket after a pasted link into it. Each link is opened the way its
+  // recipient opens it: signed out, in a page of its own, so no request of an earlier page is still running.
+  for (const [locale, punctuation] of [
+    ["en", "."],
+    ["de", ")."],
+  ] as const) {
+    const visitor = await anonymous(browser, testInfo);
+    const clean = publicPath(`/book/${link.token}`, locale);
+    const response = await visitor.page.goto(`${clean}${punctuation}`);
+    expect(response?.status()).toBe(200);
+    expect(new URL(visitor.page.url()).pathname).toBe(clean);
+    await expect(visitor.page.locator("#public-booking-title")).toHaveText("Intro call");
+    await expect(visitor.page.locator("[data-booking-calendar]")).toHaveAttribute("aria-busy", "false");
+    await visitor.close();
+    expect(visitor.errors).toEqual([]);
+  }
 });
 
 async function bookAs(page: Page, token: string, name: string, email: string) {

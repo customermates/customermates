@@ -5,6 +5,7 @@ import { defineRouting } from "next-intl/routing";
 import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES, stripLocalePrefix } from "./locale-registry";
 
 import { legacyWorkspaceEntryHref, workspacePath, workspaceSlugFromPathname } from "../core/navigation/workspace-paths";
+import { PUBLIC_TOKEN_ROUTES } from "../core/navigation/public-token-paths";
 import { escapeRegExp } from "../core/utils/escape-reg-exp";
 
 export const NOINDEX_PUBLIC_ROUTES = [
@@ -86,11 +87,7 @@ export const PUBLIC_ROUTES = [
   "/auth/error",
   "/auth/verify-email",
   "/auth/invitation",
-  "/invitation/:token",
-  "/p/:token",
-  "/book/:token",
-  "/book/manage/:token",
-  "/f/:token",
+  ...PUBLIC_TOKEN_ROUTES,
   ...AD_LANDING_ROUTES,
   "/notification-emails/turn-off",
   "/docs/openapi/:slug",
