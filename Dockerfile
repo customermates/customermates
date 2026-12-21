@@ -58,6 +58,7 @@ COPY --from=builder /app/generated ./generated
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/core/fumadocs ./core/fumadocs
 COPY --from=builder /app/core/templates/bundles ./core/templates/bundles
+COPY --from=builder /app/scripts/self-hosted-scheduler.mjs ./scripts/self-hosted-scheduler.mjs
 RUN chown node:node /app
 USER node
 EXPOSE 4000
@@ -65,4 +66,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:4000/api/v1/openapi').then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"]
 # Heap: NODE_HEAP_MB when set, otherwise three quarters of the container's memory limit, so background work fails
 # inside the heap instead of the container being killed; no limit set keeps Node's default.
-CMD ["sh", "-c", "limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max); if [ -z \"${NODE_HEAP_MB:-}\" ] && [ \"$limit\" != max ]; then NODE_HEAP_MB=$((limit * 3 / 4 / 1048576)); fi; if [ -n \"${NODE_HEAP_MB:-}\" ]; then export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=$NODE_HEAP_MB\"; fi; npx prisma migrate deploy && yarn workflow:setup && exec yarn start"]
+# Scheduled jobs: the scheduler next to the app calls /api/cron with CRON_SECRET; without one in .env the container
+# makes its own random secret, so date automations, digests and Trash cleanup run without any setup.
+# SELF_HOSTED_SCHEDULER=off leaves the scheduler out for operators who call the routes themselves.
+CMD ["sh", "-c", "limit=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max); if [ -z \"${NODE_HEAP_MB:-}\" ] && [ \"$limit\" != max ]; then NODE_HEAP_MB=$((limit * 3 / 4 / 1048576)); fi; if [ -n \"${NODE_HEAP_MB:-}\" ]; then export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=$NODE_HEAP_MB\"; fi; case \"${SELF_HOSTED_SCHEDULER:-on}\" in off|OFF|Off|false|FALSE|False|0) ;; *) if [ -z \"${CRON_SECRET:-}\" ]; then CRON_SECRET=$(node -p \"require('node:crypto').randomBytes(32).toString('hex')\"); export CRON_SECRET; fi; node scripts/self-hosted-scheduler.mjs & ;; esac; npx prisma migrate deploy && yarn workflow:setup && exec yarn start"]
