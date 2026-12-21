@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { Play } from "lucide-react";
 
+import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
+
 import { AiBadge } from "./ai-badge";
 import { HeroParticleField } from "./hero-particle-field";
 import { SourceBadge } from "./source-badge";
@@ -19,7 +21,7 @@ type Props = {
   description: string;
   eyebrow?: string;
   footnotes?: ReactNode;
-  primary?: Action;
+  primary?: Action & { note?: string };
   secondary?: Action & { play?: boolean };
   showOpenSourceBadge?: boolean;
   sourceBadge?: boolean;
@@ -46,7 +48,7 @@ export function MarketingHero({
       <HeroParticleField />
 
       <MarketingContainer className="relative pt-14 pb-10 sm:pt-20 sm:pb-12 lg:pt-24">
-        <div className="mk-enter mx-auto flex max-w-[60rem] flex-col items-center text-center">
+        <div className="mk-enter mx-auto flex max-w-[60rem] flex-col items-center text-center" {...CONSENT_KEEP_CLEAR}>
           {sourceBadge ? (
             <SourceBadge className="mk-hero-chip" />
           ) : eyebrow ? (
@@ -72,11 +74,20 @@ export function MarketingHero({
           <p className="mk-lede mt-6">{description}</p>
 
           {primary || secondary ? (
-            <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
               {primary ? (
                 <MarketingButton arrow href={primary.href} size="lg">
                   {primary.label}
                 </MarketingButton>
+              ) : null}
+
+              {primary?.note ? (
+                <p
+                  className="mk-hero-footnotes font-medium max-sm:-mt-1 sm:order-last sm:basis-full"
+                  data-hero-price-note=""
+                >
+                  {primary.note}
+                </p>
               ) : null}
 
               {secondary ? (

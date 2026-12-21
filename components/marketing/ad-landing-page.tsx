@@ -6,6 +6,7 @@ import {
   type HomepageCaptureName,
   homepageCaptureSrc,
 } from "@/app/[locale]/(static)/components/homepage-captures";
+import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
 import { resolveCommercialTokens, resolveCommercialTokensDeep } from "@/core/commercial/commercial-tokens";
 import {
   AD_LANDING_AUDIENCE,
@@ -24,6 +25,7 @@ import {
   AD_LANDING_SELF_HOST_LABEL,
   AD_LANDING_SIGNUP_HREF,
   type AdLandingCapture,
+  type AdLandingPlanName,
   type AdLandingSlug,
 } from "@/core/marketing/ad-landing-pages";
 import { cn } from "@/core/utils/cn";
@@ -39,7 +41,10 @@ const PHONE_CAPTURES = {
   "homepage-inbox": "homepage-inbox-mobile",
   "homepage-pipeline": "homepage-pipeline-mobile",
   "homepage-record": "homepage-record-mobile",
+  "homepage-usecase-import": "homepage-usecase-import",
 } as const satisfies Record<AdLandingCapture, HomepageCaptureName>;
+
+const PORTRAIT_CAPTURES: ReadonlySet<AdLandingCapture> = new Set(["homepage-usecase-import"]);
 
 const DESKTOP_MEDIA = "(min-width: 40rem)";
 
@@ -98,8 +103,13 @@ function SignupButton({ label, position }: { label: string; position: "hero" | "
   );
 }
 
-function PriceStrip({ locale }: { locale: string }) {
-  const plans = resolveCommercialTokensDeep(AD_LANDING_PLANS, locale);
+function orderedPlans(order: readonly AdLandingPlanName[] | undefined) {
+  if (!order) return AD_LANDING_PLANS;
+  return order.map((name) => AD_LANDING_PLANS.find((plan) => plan.name === name)).filter((plan) => plan !== undefined);
+}
+
+function PriceStrip({ locale, order }: { locale: string; order?: readonly AdLandingPlanName[] }) {
+  const plans = resolveCommercialTokensDeep(orderedPlans(order), locale);
 
   return (
     <div className="mt-7" data-ad-landing-price="">
@@ -142,7 +152,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
     <>
       <MarketingSection className="pt-8 pb-12 sm:pt-14 sm:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
-          <div className="min-w-0">
+          <div className="min-w-0" {...CONSENT_KEEP_CLEAR}>
             <p className="mk-eyebrow" data-ad-landing-audience="">
               {AD_LANDING_AUDIENCE}
             </p>
@@ -151,7 +161,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
 
             <p className="mk-lede mt-4">{page.lede}</p>
 
-            <PriceStrip locale={locale} />
+            <PriceStrip locale={locale} order={"planOrder" in page ? page.planOrder : undefined} />
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <SignupButton label={cta} position="hero" />
@@ -181,7 +191,9 @@ export function AdLandingPageView({ locale, slug }: Props) {
           </div>
 
           <figure className="min-w-0">
-            <ProductWindow className="mx-auto max-sm:max-w-[22rem]">
+            <ProductWindow
+              className={cn("mx-auto max-sm:max-w-[22rem]", PORTRAIT_CAPTURES.has(page.capture) && "max-w-[26rem]")}
+            >
               <LandingCapture alt={page.captureAlt} capture={page.capture} slug={slug} />
             </ProductWindow>
 

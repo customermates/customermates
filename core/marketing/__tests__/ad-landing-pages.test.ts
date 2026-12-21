@@ -131,6 +131,17 @@ describe("Google Search ad landing pages", () => {
     expect(resolveCommercialTokensDeep(AD_LANDING_CTA, "de")).toBe("14 Tage kostenlos testen");
   });
 
+  it("leads /de/lp/statt-excel with the founder audience, the trial plan first and the import screen", () => {
+    const page = AD_LANDING_PAGES["statt-excel"];
+    expect(page.lede).toBe(
+      "Für Gründer und kleine Teams: Kunden, Gespräche und der nächste Schritt je Kunde an einem Ort. Import aus Excel oder CSV.",
+    );
+    expect(page.planOrder).toEqual(["Pro", "Starter", "Business"]);
+    expect(page.capture).toBe("homepage-usecase-import");
+    for (const [slug, other] of Object.entries(AD_LANDING_PAGES))
+      if (slug !== "statt-excel") expect("planOrder" in other, slug).toBe(false);
+  });
+
   it("sends both buttons to the cloud workspace signup and the secondary link to the public demo", () => {
     expect(AD_LANDING_SIGNUP_HREF).toBe("/de/auth/signup?job=workspace");
     expect(AD_LANDING_DEMO_HREF).toBe("https://demo.customermates.com/de/w/kleine-unternehmen/dashboard");

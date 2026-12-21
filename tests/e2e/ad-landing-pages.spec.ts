@@ -5,6 +5,7 @@ import type { BrowserContext, Cookie, Page, TestInfo } from "@playwright/test";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import { publicPath } from "./app-paths";
+import { revealConsentBar } from "./consent-bar";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { submitSignUpForm } from "./sign-up-form";
@@ -105,7 +106,9 @@ test.describe("Google Search ad landing pages", () => {
       await expect(page.locator("[data-ad-landing-audience]")).toHaveText("Für Teams von 2 bis 20 Personen");
       const price = page.locator("[data-ad-landing-price]");
       for (const plan of ["Starter", "Pro", "Business"]) await expect(price).toContainText(plan);
-      expect(plain((await price.textContent()) ?? "")).toMatch(/12 €.*29 €.*69 €/su);
+      expect(plain((await price.textContent()) ?? "")).toMatch(
+        slug === "statt-excel" ? /Pro.*29 €.*Starter.*12 €.*69 €/su : /12 €.*29 €.*69 €/su,
+      );
       await expect(page.locator("[data-ad-landing-signup]")).toHaveCount(2);
       for (const link of await page.locator("[data-ad-landing-signup]").all())
         await expect(link).toHaveAttribute("href", "/de/auth/signup?job=workspace");
@@ -161,7 +164,7 @@ test.describe("campaign label from an ad landing page", () => {
         const search = new URLSearchParams([...UTM, ["gclid", gclid]]);
         await page.goto(`${adLandingPath("vertrieb")}?${search.toString()}`);
         const card = page.getByTestId("ad-attribution-consent-card");
-        await expect(card).toBeVisible();
+        await revealConsentBar(page);
         await clickHydrated(
           card.getByRole("button", { name: germanMessages.AcquisitionConsent.allowAttribution, exact: true }),
         );

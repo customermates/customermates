@@ -1073,8 +1073,23 @@ describe("managed service and independent self-hosting stay separated", () => {
     expect(runtime).not.toContain("google-analytics.com");
     expect(runtime).not.toContain("@next/third-parties/google");
     expect(runtime).not.toMatch(/\b(?:GoogleAnalytics|GoogleTagManager|sendGAEvent|gtag)\b/);
-    expect(analyticsFiles).toEqual(["app/[locale]/(static)/layout.tsx"]);
+    // The sign-up link event is sent only by the campaign link carrier, which only the static
+    // content layout mounts, so analytics still never runs on sign-in, sign-up or app routes.
+    expect(analyticsFiles.sort()).toEqual([
+      "app/[locale]/(static)/layout.tsx",
+      "components/acquisition/signup-link-analytics.ts",
+    ]);
     expect(staticLayout).toContain("<Analytics />");
+    expect(
+      runtimeFiles
+        .filter((path) => readFileSync(path, "utf8").includes("signup-link-analytics"))
+        .map((path) => relative(REPO_ROOT, path)),
+    ).toEqual(["components/acquisition/campaign-link-carrier.tsx"]);
+    expect(
+      runtimeFiles
+        .filter((path) => readFileSync(path, "utf8").includes("<CampaignLinkCarrier"))
+        .map((path) => relative(REPO_ROOT, path)),
+    ).toEqual(["app/[locale]/(static)/layout.tsx"]);
   });
 });
 

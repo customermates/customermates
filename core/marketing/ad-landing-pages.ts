@@ -6,12 +6,13 @@ import { workspaceLocalePath } from "@/core/navigation/workspace-paths";
 import { DEMO_DEFAULT_SOLUTION_ID, findSolution } from "@/core/solutions/solution-catalog";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
-export type AdLandingCapture = Extract<
-  LandingCapture,
-  "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record"
->;
+export type AdLandingCapture =
+  | Extract<LandingCapture, "homepage-dashboard" | "homepage-inbox" | "homepage-pipeline" | "homepage-record">
+  | "homepage-usecase-import";
 
 export type AdLandingProof = { title: string; text: string };
+
+export type AdLandingPlanName = (typeof AD_LANDING_PLANS)[number]["name"];
 
 export type AdLandingPage = {
   adGroup: string;
@@ -19,6 +20,7 @@ export type AdLandingPage = {
   lede: string;
   title: string;
   description: string;
+  planOrder?: readonly AdLandingPlanName[];
   capture: AdLandingCapture;
   captureAlt: string;
   proofTitle: string;
@@ -260,12 +262,13 @@ export const AD_LANDING_PAGES = {
   "statt-excel": {
     adGroup: "Excel und Notion",
     h1: "Vom Excel-Blatt zum CRM",
-    lede: "Ihre Kundenliste aus Excel importieren und als Team gleichzeitig daran arbeiten, mit Wiedervorlage statt übersehener Zeile.",
+    lede: "Für Gründer und kleine Teams: Kunden, Gespräche und der nächste Schritt je Kunde an einem Ort. Import aus Excel oder CSV.",
     title: "Vom Excel-Blatt zum CRM",
     description:
       "Kundenliste statt Excel: Import aus .xlsx und .csv, Kontakte und Deals für das ganze Team. Ab [[commercial.price.starter.monthly]] pro Nutzer und Monat.",
-    capture: "homepage-pipeline",
-    captureAlt: "Deals in Customermates als Board nach Phasen, statt als Zeilen in einer Tabelle",
+    planOrder: ["Pro", "Starter", "Business"],
+    capture: "homepage-usecase-import",
+    captureAlt: "Import-Assistent in Customermates: die Spalten einer Excel-Liste den Feldern im CRM zuordnen",
     proofTitle: "Was besser ist als die Tabelle",
     proof: [PROOF.import, PROOF.views, PROOF.nextStep, PROOF.conversations],
     faq: [

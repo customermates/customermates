@@ -6,6 +6,8 @@ import { isSameSiteSignupLink, signupLinkFromPage } from "@/features/acquisition
 import { isRoutingLocale } from "@/i18n/locale-registry";
 import { useRouter } from "@/i18n/navigation";
 
+import { trackSignupLink } from "./signup-link-analytics";
+
 const CARRY_EVENTS = ["click", "auxclick", "keydown", "contextmenu"] as const;
 
 function isPlainClick(event: Event): event is MouseEvent {
@@ -19,6 +21,11 @@ function isPlainClick(event: Event): event is MouseEvent {
     !event.shiftKey &&
     !event.altKey
   );
+}
+
+function isFollowingClick(event: Event): boolean {
+  if (!(event instanceof MouseEvent) || event.defaultPrevented) return false;
+  return (event.type === "click" && event.button === 0) || (event.type === "auxclick" && event.button === 1);
 }
 
 function opensInPlace(anchor: HTMLAnchorElement): boolean {
@@ -35,6 +42,8 @@ export function CampaignLinkCarrier({ signupOrigins }: { signupOrigins?: readonl
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const next = signupLinkFromPage(anchor.href, window.location.href, { signupOrigins });
       if (next !== anchor.href) anchor.href = next;
+      if (isFollowingClick(event) && isSameSiteSignupLink(next, window.location.href))
+        trackSignupLink(next, window.location);
 
       if (!isPlainClick(event) || !opensInPlace(anchor) || !isSameSiteSignupLink(next, window.location.href)) return;
       event.preventDefault();

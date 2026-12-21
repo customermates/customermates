@@ -160,6 +160,7 @@ export const heroSchema = z.object({
   description: z.string(),
   eyebrow: z.string().optional(),
   hint: z.string(),
+  priceNote: z.string().optional(),
   showOpenSourceBadge: z.boolean().optional(),
   title: z.string(),
   titleAccent: z.string().optional(),

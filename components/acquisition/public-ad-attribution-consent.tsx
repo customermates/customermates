@@ -26,6 +26,7 @@ import {
 } from "@/features/acquisition/ad-click-url";
 import { stripLocalePrefix } from "@/i18n/locale-registry";
 import { isAdLandingPathname, isContentPathname } from "@/i18n/routing";
+import { useConsentBarKeepClear } from "./consent-bar-keep-clear";
 import { OPEN_PRIVACY_CHOICES_EVENT } from "./privacy-choices-event";
 
 type AdAttributionVisit = { pendingAt: string; search: string; provider: AdProvider };
@@ -63,6 +64,9 @@ export function PublicAdAttributionConsentCard() {
   const decisionInFlight = useRef(false);
   const hasDecision = useRef(false);
   const pendingVisit = useRef<AdAttributionVisit | null>(null);
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const coveringKeepClear = useConsentBarKeepClear(open, anchorRef, barRef, pathname);
 
   useEffect(() => {
     let cancelled = false;
@@ -178,22 +182,21 @@ export function PublicAdAttributionConsentCard() {
     <Popover open={open} onOpenChange={() => undefined}>
       <PopoverAnchor asChild>
         <span
+          ref={anchorRef}
           aria-hidden="true"
-          className="pointer-events-none fixed size-px"
-          style={{
-            bottom: "calc(var(--viewport-gutter) + var(--safe-bottom))",
-            left: "50%",
-          }}
+          className="pointer-events-none fixed bottom-[calc(var(--viewport-gutter)+var(--safe-bottom))] left-1/2 size-px max-sm:bottom-[calc(0.5rem+var(--safe-bottom))]"
         />
       </PopoverAnchor>
 
       <PopoverContent
+        ref={barRef}
         align="center"
         aria-busy={isPending}
         aria-describedby="ad-attribution-consent-description"
         aria-labelledby="ad-attribution-consent-title"
         aria-live="polite"
-        className="flex w-[min(28rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-4 rounded-card bg-card p-5 text-card-foreground shadow-lg"
+        className="flex w-[min(28rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-4 rounded-card bg-card p-5 text-card-foreground shadow-lg max-sm:max-h-[min(30dvh,9.5rem)] max-sm:gap-2 max-sm:overflow-hidden max-sm:p-3 max-sm:data-[keep-clear=covering]:invisible"
+        data-keep-clear={coveringKeepClear ? "covering" : undefined}
         data-testid="ad-attribution-consent-card"
         role="dialog"
         side="top"
@@ -202,12 +205,18 @@ export function PublicAdAttributionConsentCard() {
         onInteractOutside={(event) => event.preventDefault()}
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
-        <div className="space-y-2">
+        <div className="flex min-h-0 flex-col gap-2 max-sm:gap-1">
           <h2 className="text-sm font-semibold text-foreground" id="ad-attribution-consent-title">
             {t("AcquisitionConsent.title")}
           </h2>
 
-          <p className="text-sm leading-6 text-subdued" id="ad-attribution-consent-description">
+          <p
+            className="min-h-0 overflow-y-auto overscroll-contain text-sm leading-6 text-subdued max-sm:text-xs max-sm:leading-5"
+            data-testid="ad-attribution-consent-description"
+            id="ad-attribution-consent-description"
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the full notice scrolls inside the phone bar and must be reachable by keyboard
+            tabIndex={0}
+          >
             <span>
               {provider
                 ? t("AcquisitionConsent.description", {
@@ -223,7 +232,7 @@ export function PublicAdAttributionConsentCard() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2">
           <Button
             className="w-full"
             disabled={isPending}

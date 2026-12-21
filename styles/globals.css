@@ -851,6 +851,12 @@
     pointer-events: none;
   }
 
+  @media (width < 40rem) {
+    [data-radix-popper-content-wrapper]:has(> [data-keep-clear="covering"]) {
+      pointer-events: none;
+    }
+  }
+
   body {
     @apply bg-background text-foreground text-sm;
     font-feature-settings: "cv11", "ss01", "ss03";
