@@ -5,6 +5,7 @@ import type { MarketingLocale } from "@/i18n/locale-registry";
 import { env } from "@/env";
 import { buildAlternateLanguages } from "@/core/seo/alternates";
 import { BRAND_NAME } from "@/core/seo/branded-title";
+import { ogImagePath } from "@/core/seo/og-image-url";
 import { buildLocalePath } from "@/i18n/locale-registry";
 
 export const GLOBAL_METADATA: Metadata = {
@@ -31,11 +32,7 @@ export function buildHomepageMetadata({
 }: BuildHomepageMetadataParams): Metadata {
   const canonical = `${env.BASE_URL}${buildLocalePath(locale, "/")}`;
   const alternates = buildAlternateLanguages("/", translatedLocales, env.BASE_URL);
-  const params = new URLSearchParams({
-    description: rootMetadata.defaultDescription,
-    title: rootMetadata.defaultTitle,
-  });
-  const defaultOgImageUrl = `/og/image.png?${params.toString()}`;
+  const defaultOgImageUrl = ogImagePath(rootMetadata.defaultTitle, rootMetadata.defaultDescription);
 
   return {
     alternates: alternates ? { canonical, languages: alternates } : { canonical },

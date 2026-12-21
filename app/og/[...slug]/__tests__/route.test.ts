@@ -1,42 +1,83 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  generateOgImage: vi.fn((props: unknown) => props),
-  imageResponse: vi.fn(),
-}));
+const rendered = vi.hoisted(() => ({ images: [] as Array<{ title: string; description?: string }> }));
 
 vi.mock("next/og", () => ({
-  ImageResponse: vi.fn(function ImageResponse(element: unknown, options: unknown) {
-    mocks.imageResponse(element, options);
-  }),
+  ImageResponse: class extends Response {
+    constructor(element: { props: { title: string; description?: string } }, options: { headers?: HeadersInit }) {
+      rendered.images.push({ title: element.props.title, description: element.props.description });
+      super("png", { headers: { "content-type": "image/png", ...options.headers } });
+    }
+  },
 }));
-vi.mock("../../generate-og-image", () => ({ generateOgImage: mocks.generateOgImage }));
+vi.mock("../../generate-og-image", () => ({
+  generateOgImage: (props: { title: string; description?: string }) => ({ props }),
+}));
+vi.mock("node:fs/promises", () => ({ readFile: () => Promise.resolve("") }));
+vi.mock("@/core/network/request-address", () => ({
+  requestAddress: (request: Request) => request.headers.get("x-test-address"),
+}));
 
 import { GET } from "../route";
 
-describe("OG image route", () => {
-  beforeEach(() => vi.clearAllMocks());
+import { ogImagePath } from "@/core/seo/og-image-url";
 
-  it("lets the CDN keep a rendered image, so a repeated unfurl runs no function", async () => {
-    await GET(new Request("https://customermates.com/og/image.png?title=Pricing"));
+const BASE = "https://customermates.com";
 
-    const options = mocks.imageResponse.mock.calls[0][1] as { headers: Record<string, string> };
-    expect(options.headers["Cache-Control"]).toMatch(/s-maxage=\d+/u);
-    expect(options.headers["Cache-Control"]).toMatch(/^public,/u);
+function get(path: string, address = "203.0.113.1") {
+  return GET(new Request(`${BASE}${path}`, { headers: { "x-test-address": address } }));
+}
+
+describe("Open Graph image route", () => {
+  beforeEach(() => {
+    rendered.images.length = 0;
   });
 
-  it("caps the title and description it renders", async () => {
-    const long = "x".repeat(5000);
-    await GET(new Request(`https://customermates.com/og/image.png?title=${long}&description=${long}`));
+  it("renders the path pages link and lets the CDN keep it until the next deployment", async () => {
+    const response = await get(ogImagePath("Pricing", "Plans and pricing"), "203.0.113.10");
 
-    const props = mocks.generateOgImage.mock.calls[0][0] as { title: string; description: string };
-    expect(props.title.length).toBeLessThanOrEqual("Customermates - ".length + 120);
-    expect(props.description).toHaveLength(240);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe(
+      "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800",
+    );
+    expect(rendered.images).toEqual([{ title: "Customermates - Pricing", description: "Plans and pricing" }]);
   });
 
-  it("keeps the default title when none is given", async () => {
-    await GET(new Request("https://customermates.com/og/image.png"));
+  it("accepts the parameters in either order", async () => {
+    const response = await get("/og/image.png?description=Plans+and+pricing&title=Pricing", "203.0.113.11");
 
-    expect(mocks.generateOgImage.mock.calls[0][0]).toMatchObject({ title: "Customermates", description: undefined });
+    expect(response.status).toBe(200);
+  });
+
+  it("redirects any other spelling to the normalized path without rendering", async () => {
+    const long = "A".repeat(5_000);
+    for (const path of [
+      `/og/image.png?title=${long}&description=${long}`,
+      "/og/image.png?title=Pricing%0A%0A&description=Plans+and+pricing",
+      "/og/image.png?title=Pricing&description=Plans+and+pricing&nonce=1",
+      "/og/image.png?title=Pricing&title=Other",
+      "/og/other.png?title=Pricing&description=Plans+and+pricing",
+      "/og/image.png",
+    ]) {
+      const response = await get(path, "203.0.113.12");
+      const text = new URL(`${BASE}${path}`).searchParams;
+      expect(response.status, path).toBe(308);
+      expect(response.headers.get("location"), path).toBe(
+        ogImagePath(text.get("title") ?? "", text.get("description") ?? undefined),
+      );
+    }
+    expect(rendered.images).toEqual([]);
+    expect((await get("/og/image.png?title=Customermates", "203.0.113.12")).status).toBe(200);
+  });
+
+  it("limits renders per visitor and leaves other visitors alone", async () => {
+    for (let index = 0; index < 60; index++)
+      expect((await get(ogImagePath(`Page ${index}`), "203.0.113.20")).status).toBe(200);
+
+    const limited = await get(ogImagePath("Page 61"), "203.0.113.20");
+    expect(limited.status).toBe(429);
+    expect(Number(limited.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect(limited.headers.get("cache-control")).toBe("no-store");
+    expect((await get(ogImagePath("Page 61"), "203.0.113.21")).status).toBe(200);
   });
 });
