@@ -186,6 +186,66 @@ describe("FormattedTextField", () => {
     expect(field.querySelector("[data-formatting-toolbar]")).not.toBeNull();
   });
 
+  it("measures overflow only while collapsed, so typing queues no overflow updates", async () => {
+    const observers: FakeResizeObserver[] = [];
+    class FakeResizeObserver {
+      constructor(private readonly callback: ResizeObserverCallback) {
+        observers.push(this);
+      }
+      observe() {
+        queueMicrotask(() => this.callback([], this as unknown as ResizeObserver));
+      }
+      disconnect() {}
+      unobserve() {}
+    }
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    const content = (element: HTMLElement) => element.hasAttribute("data-editor-content");
+    const scrollHeight = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return content(this) ? 240 : 0;
+    });
+    const clientHeight = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return content(this) ? 96 : 0;
+    });
+    try {
+      const host = document.createElement("div");
+      document.body.append(host);
+      const root = createRoot(host);
+      roots.add(root);
+      const render = (text: string) =>
+        act(async () => {
+          root.render(
+            createElement(FormattedTextField, {
+              data: { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text }] }] },
+              flush: true,
+              label: "Notes",
+              onChange: vi.fn(),
+            }),
+          );
+          await Promise.resolve();
+        });
+
+      const typed = "Formatted notes card 1280 " + "Unbroken".repeat(12);
+      for (let length = 1; length <= typed.length; length += 1) await render(typed.slice(0, length));
+      const field = host.querySelector<HTMLElement>("[data-formatted-text-field]");
+      if (!field) throw new Error("Missing formatted text field");
+      expect(field.dataset.state).toBe("editing");
+      expect(observers).toHaveLength(0);
+
+      await dispatch(editorElement(field), new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      expect(field.dataset.state).toBe("display");
+      expect(observers).toHaveLength(1);
+      expect(field.textContent).toContain("Common.actions.showMore");
+    } finally {
+      scrollHeight.mockRestore();
+      clientHeight.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("shows no toolbar on a read-only field", async () => {
     const host = document.createElement("div");
     document.body.append(host);

@@ -46,7 +46,7 @@ export function FormattedTextField({
 
   useEffect(() => {
     const area = areaRef.current;
-    if (!area) return;
+    if (!area || !collapsed) return;
     const measure = () => {
       const content = area.querySelector<HTMLElement>("[data-editor-content]");
       setOverflowing(content ? content.scrollHeight > content.clientHeight + 1 : false);
