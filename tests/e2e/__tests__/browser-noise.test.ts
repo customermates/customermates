@@ -6,8 +6,10 @@ import {
   isAbortedLoadReport,
   isAppConsoleError,
   isBenignPageError,
+  isDestroyedContextError,
   isGoneDocumentLoadReport,
   cancelledChunk,
+  failedChunkScript,
 } from "../browser-noise";
 
 import { ROUTING_LOCALES } from "@/i18n/locale-registry";
@@ -97,6 +99,24 @@ describe("browser engine noise filters", () => {
     expect(isGoneDocumentLoadReport({ ...diagnostic, source: `${base}/en/dashboard` }, 60)).toBe(false);
     expect(isGoneDocumentLoadReport({ ...diagnostic, source: "https://example.test/_next/static/chunks/runtime.js" }, 60)).toBe(false);
     expect(isAbortedLoadReport(diagnostic)).toBe(false);
+  });
+
+  it("reads a local chunk from Firefox's script-load warning and nothing else", () => {
+    const chunk = "/_next/static/chunks/51340-063a3f67e3c5d394.js";
+    const warning = (url: string) =>
+      `[JavaScript Warning: "Loading failed for the <script> with source “${url}”." {file: "http://127.0.0.1:42923/en/w/ws-c4ff8814c43d4839887cec352ff67791/dashboard" line: 1}]`;
+    expect(failedChunkScript(warning(`http://127.0.0.1:42923${chunk}`))).toBe(chunk);
+    expect(failedChunkScript(warning(`https://example.test${chunk}`))).toBeUndefined();
+    expect(failedChunkScript(warning("http://127.0.0.1:42923/en/w/ws-1/dashboard"))).toBeUndefined();
+    expect(failedChunkScript(`Loading failed for the <script> with source “http://127.0.0.1:42923${chunk}”.`)).toBeUndefined();
+  });
+
+  it("treats only a navigation's destroyed context as an unreadable report", () => {
+    expect(isDestroyedContextError(new Error("Execution context was destroyed, most likely because of a navigation"))).toBe(true);
+    expect(isDestroyedContextError(new Error("jsHandle.evaluate: Execution context was destroyed, most likely because of a navigation."))).toBe(true);
+    expect(isDestroyedContextError(new Error("jsHandle.evaluate: Target page, context or browser has been closed"))).toBe(false);
+    expect(isDestroyedContextError(new Error("Target page, context or browser has been closed"))).toBe(false);
+    expect(isDestroyedContextError("Execution context was destroyed")).toBe(false);
   });
 
   it("ignores only WebKit's notice about the deliberate interactive-widget viewport key", () => {

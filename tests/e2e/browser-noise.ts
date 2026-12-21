@@ -42,6 +42,32 @@ export function isAbortedPageLoad(request: Pick<Request, "url" | "failure" | "re
 /** How far apart an unreadable `Error` report and a cancelled chunk load of the same page may be to belong together. */
 export const GONE_DOCUMENT_REPORT_MS = 3000;
 
+const DESTROYED_CONTEXT = /(?:^|: )Execution context was destroyed\b/;
+
+/**
+ * Playwright's answer when the document an argument lived in was replaced by a navigation before it could be read,
+ * prefixed with the API that asked, as in `jsHandle.evaluate: Execution context was destroyed, …`.
+ */
+export function isDestroyedContextError(error: unknown): boolean {
+  return error instanceof Error && DESTROYED_CONTEXT.test(error.message);
+}
+
+const FIREFOX_SCRIPT_LOAD_FAILED = /^\[JavaScript Warning: "Loading failed for the <script> with source “([^”]+)”\./;
+
+/**
+ * Firefox warns about each script a navigation stopped, sometimes without reporting the request as failed. The local
+ * chunk it names, if any, marks a cancelled chunk load like a failed request does.
+ */
+export function failedChunkScript(text: string): string | undefined {
+  const url = FIREFOX_SCRIPT_LOAD_FAILED.exec(text)?.[1];
+  if (!url) return undefined;
+  try {
+    return LOOPBACK_HOSTS.has(new URL(url).hostname) ? chunkPathname(url) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Firefox logs a chunk load that a navigation cancelled as a bare error object. When the document that logged it is
  * gone before its error can be read, only the text `Error` is left: it counts as such a report when a local chunk

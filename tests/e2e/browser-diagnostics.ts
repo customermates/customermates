@@ -8,7 +8,9 @@ import {
   isAppConsoleError,
   isBenignPageError,
   isGoneDocumentLoadReport,
+  isDestroyedContextError,
   cancelledChunk,
+  failedChunkScript,
   GONE_DOCUMENT_REPORT_MS,
 } from "./browser-noise";
 
@@ -223,12 +225,14 @@ export class BrowserDiagnostics {
         this.record({ kind: "pageerror", text: message, source: "", page: error.page() });
     });
     context.on("console", (message: ConsoleMessage) => {
+      const page = message.page();
+      if (page && message.type() === "warning" && failedChunkScript(message.text())) this.markChunkCancelled(page);
       if (!isAppConsoleError(message)) return;
       const diagnostic: BrowserDiagnostic = {
         kind: "console",
         text: message.text(),
         source: message.location().url,
-        page: message.page(),
+        page,
       };
       if (diagnostic.text === "Error" && message.args()[0]) {
         const arrivedAt = Date.now();
@@ -236,7 +240,8 @@ export class BrowserDiagnostics {
           .evaluate((value) => value instanceof Error ? String(value) : null)
           .then(
             (detail) => this.record({ ...diagnostic, text: detail ?? diagnostic.text }),
-            () => this.noteUnreadableReport(diagnostic, arrivedAt),
+            (error: unknown) =>
+              isDestroyedContextError(error) ? this.noteUnreadableReport(diagnostic, arrivedAt) : this.record(diagnostic),
           );
         this.pendingConsole.add(pending);
         void pending.finally(() => this.pendingConsole.delete(pending));
@@ -440,6 +445,11 @@ export class BrowserDiagnostics {
     const page = chunk ? requestPage(request) : null;
     if (!chunk || !page) return;
     this.cancelledChunks.set(page, (this.cancelledChunks.get(page) ?? new Set()).add(chunk));
+    this.markChunkCancelled(page);
+  }
+
+  /** Marks when `page` last had a chunk load cancelled and withdraws the unreadable reports that belong to it. */
+  private markChunkCancelled(page: Page) {
     const now = Date.now();
     this.chunkCancelledAt.set(page, now);
     const reports = this.unreadableReports.get(page) ?? [];

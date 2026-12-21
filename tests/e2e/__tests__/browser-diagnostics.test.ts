@@ -52,13 +52,23 @@ function fakeBrowser() {
     state,
     context,
     page,
-    console: (text: string, source = "", error?: Error) =>
+    console: (
+      text: string,
+      source = "",
+      error?: Error,
+      { type = "error", unreadable }: { type?: string; unreadable?: Error } = {},
+    ) =>
       contextEvents.emit("console", {
-        type: () => "error",
+        type: () => type,
         text: () => text,
         location: () => ({ url: source }),
         page: () => page,
-        args: () => error ? [{ evaluate: async (read: (error: Error) => unknown) => read(error) }] : [],
+        args: () =>
+          unreadable
+            ? [{ evaluate: async () => Promise.reject(unreadable) }]
+            : error
+              ? [{ evaluate: async (read: (error: Error) => unknown) => read(error) }]
+              : [],
       }),
     pageError: (message: string) =>
       contextEvents.emit("weberror", { error: () => new Error(message), page: () => page }),
@@ -162,6 +172,47 @@ describe("browser diagnostics", () => {
     browser.console("Error", `${BASE}/_next/static/chunks/runtime.js`, unreadable);
     await expect(diagnostics.verify(fakeTestInfo("passed"))).rejects.toThrow("console: Error");
     expect(diagnostics.unexpected.map(({ text }) => text)).toEqual(["Error"]);
+  });
+
+  it("drops a Firefox Error a navigation left unreadable once Firefox warned that the page's chunk did not load", async () => {
+    const destroyed = new Error("jsHandle.evaluate: Execution context was destroyed, most likely because of a navigation.");
+    const warning = `[JavaScript Warning: "Loading failed for the <script> with source “${BASE}/_next/static/chunks/51340-063a.js”." {file: "${BASE}/en/dashboard" line: 1}]`;
+    const framework = `${BASE}/_next/static/chunks/47517-db47.js`;
+
+    const warnedFirst = fakeBrowser();
+    const first = new BrowserDiagnostics().watch(warnedFirst.context);
+    warnedFirst.console(warning, `${BASE}/en/dashboard`, undefined, { type: "warning" });
+    warnedFirst.console("Error", framework, undefined, { unreadable: destroyed });
+    await first.verify(fakeTestInfo("passed"));
+    expect(first.unexpected).toEqual([]);
+
+    const warnedLater = fakeBrowser();
+    const later = new BrowserDiagnostics().watch(warnedLater.context);
+    warnedLater.console("Error", framework, undefined, { unreadable: destroyed });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(later.unexpected.map(({ text }) => text)).toEqual(["Error"]);
+    warnedLater.console(warning, `${BASE}/en/dashboard`, undefined, { type: "warning" });
+    await later.verify(fakeTestInfo("passed"));
+    expect(later.unexpected).toEqual([]);
+  });
+
+  it("keeps an unreadable Firefox Error without a local chunk warning or when the page closed instead", async () => {
+    const destroyed = new Error("jsHandle.evaluate: Execution context was destroyed, most likely because of a navigation.");
+    const closed = new Error("jsHandle.evaluate: Target page, context or browser has been closed");
+    const warning = (url: string) => `[JavaScript Warning: "Loading failed for the <script> with source “${url}”." {file: "${BASE}/en/dashboard" line: 1}]`;
+    const framework = `${BASE}/_next/static/chunks/47517-db47.js`;
+    const cases: Array<{ warn?: string; unreadable: Error }> = [
+      { unreadable: destroyed },
+      { warn: warning("https://example.test/_next/static/chunks/51340-063a.js"), unreadable: destroyed },
+      { warn: warning(`${BASE}/_next/static/chunks/51340-063a.js`), unreadable: closed },
+    ];
+    for (const { warn, unreadable } of cases) {
+      const browser = fakeBrowser();
+      const diagnostics = new BrowserDiagnostics().watch(browser.context);
+      if (warn) browser.console(warn, `${BASE}/en/dashboard`, undefined, { type: "warning" });
+      browser.console("Error", framework, undefined, { unreadable });
+      await expect(diagnostics.verify(fakeTestInfo("passed"))).rejects.toThrow("console: Error");
+    }
   });
 
   it("withdraws only the Webpack chunk Firefox cancelled, preserving a real failed chunk", () => {
