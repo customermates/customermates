@@ -21,15 +21,19 @@
   <a href="#product-film"><img src=".github/media/customermates-film.webp" alt="Customermates: every client conversation in one place. Follow up on every one." width="1200"></a>
 </p>
 
+<p align="center"><sub>The film shows the Cloud edition: the inbox, connected accounts and Mate are Cloud features. The self-hosted Community Edition runs the CRM, REST API, webhooks and the MCP server.</sub></p>
+
 Customermates helps small teams follow up on every client conversation. LinkedIn and email sit beside each client (on Cloud from Pro also WhatsApp, Instagram, Telegram and Messenger), and Mate or your own AI agent through MCP drafts each reply and the next step for you to review and send. Underneath is a full CRM for contacts, organizations, deals, services and tasks, with API access, webhooks, n8n automation and MCP.
 
-You can use the managed cloud version or run Customermates yourself in your own infrastructure with Docker Compose.
+It is built for founder-led service businesses of about one to ten people who sell through LinkedIn and email: agencies, consultants, freelancers and the people who build their go-to-market with AI agents.
+
+You can use the managed cloud version or run Customermates yourself in your own infrastructure with Docker Compose. To look around first, open the [demo](https://demo.customermates.com/en/w/small-business/dashboard): a read-only sample workspace, no sign-up.
 
 ## Product film
 
 The 73 second product film shows the workspace: client conversations from email, LinkedIn and WhatsApp in one inbox, Mate drafting the reply and the next step, and the same records open to Claude, ChatGPT or any agent that speaks MCP.
 
-[Watch the film](https://customermates.com/customermates-film.mp4) or find it in this repository at [`public/customermates-film.mp4`](public/customermates-film.mp4). The German, French, Spanish and Italian pages of customermates.com show the film in their language: [German, 81 seconds](public/customermates-film-de.mp4), [French, 84 seconds](public/customermates-film-fr.mp4), [Spanish, 80 seconds](public/customermates-film-es.mp4), [Italian, 83 seconds](public/customermates-film-it.mp4).
+[Watch the film](public/customermates-film.mp4) (`public/customermates-film.mp4` in this repository, 15 MB). The German, French, Spanish and Italian pages of customermates.com show the film in their language: [German, 81 seconds](public/customermates-film-de.mp4), [French, 84 seconds](public/customermates-film-fr.mp4), [Spanish, 80 seconds](public/customermates-film-es.mp4), [Italian, 83 seconds](public/customermates-film-it.mp4).
 
 ## 🚀 Getting Started
 
@@ -44,7 +48,7 @@ Docs entry points:
 
 - [CRM Overview](https://customermates.com/docs)
 - [Self-Hosting (install, manage, cloud vs self-host)](https://customermates.com/docs/self-hosting)
-- [Connect your AI (Claude)](https://customermates.com/docs/mcp-connect-claude)
+- [Connect your AI (Claude, ChatGPT)](https://customermates.com/docs/connect-custom-connector)
 - [Webhooks](https://customermates.com/docs/webhooks)
 - [Licence](https://customermates.com/docs/licence), [Licence FAQ](https://customermates.com/docs/licence-faq) and [Compare editions](https://customermates.com/docs/compare-editions)
 
@@ -70,7 +74,7 @@ Customermates supports both cloud and self-hosted deployment models.
 | Criterion | Cloud | Self-Hosted |
 | --- | --- | --- |
 | Pricing | [monthly per-seat plans](https://customermates.com/pricing) | free Community Edition + infra costs |
-| Setup Time | 2 minutes | ~15 minutes |
+| Setup Time | 2 minutes | a few minutes to the first sign-in on a machine with Docker; add your proxy, TLS and Resend |
 | Maintenance Required | None | Docker, Postgres, proxy, TLS, backups |
 | Updates | Automatic | `docker compose pull && docker compose up -d` |
 | EU-hosted | ✅ | wherever you put it |
@@ -81,6 +85,8 @@ Customermates supports both cloud and self-hosted deployment models.
 | Several workspaces per login | ✅ (each with its own plan) | ✅ |
 | n8n and automation workflows | ✅ | ✅ |
 | Unified inbox and calendar sync | from the Pro plan | ❌ (Cloud feature) |
+| Mate (hosted assistant), Routines, AI workspace setup | paid plans and trial | ❌ (Cloud feature); your own AI client through MCP works |
+| Automations without AI (when, if, then; date rules; schedules) | ✅ | ✅ |
 | Audit log | Included | Included |
 | Single sign-on, white-labelling | Not built in; contracted work by agreement | Not built in; contracted work by agreement |
 
@@ -111,11 +117,15 @@ Required `.env` values:
 - `BETTER_AUTH_SECRET`: empty in the template; set a random string (`openssl rand -hex 32`). It signs sessions and every signed link. Docker Compose does not start without it, and the app does not start with a placeholder or fewer than 32 characters.
 - `POSTGRES_PASSWORD`: empty in the template; set a random string (`openssl rand -hex 32`) before the first start.
 - `BASE_URL`: your public URL (e.g. `https://crm.example.com`).
-- `RESEND_API_KEY` and `RESEND_OPERATOR_EMAIL`: for signup verification, password reset, and invitation emails.
+- `RESEND_API_KEY` and `RESEND_OPERATOR_EMAIL`: for the sign-up confirmation code, password reset and invitation emails (Resend only, no SMTP). For a first try they can stay empty: the app log then shows each new account's confirmation code, `docker compose logs app | grep "Confirmation code"`.
 
 Optional: uncomment `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, or `AZURE_AD_CLIENT_ID` and `AZURE_AD_CLIENT_SECRET`, to offer sign-in with Google or Microsoft. See [Can users sign in with Google or Microsoft?](https://customermates.com/docs/self-hosting#can-users-sign-in-with-google-or-microsoft).
 
-Set `CRON_SECRET` (`openssl rand -hex 32`) and call `/api/cron/lifecycle` daily with it, or Trash is never emptied after 30 days. See [Which scheduled jobs must I run?](https://customermates.com/docs/self-hosting#scheduled-jobs).
+Scheduled work (date automations, automations on a schedule, notification digests, emptying Trash after 30 days) runs inside the app container: it calls its own `/api/cron/record-deliveries` every five minutes and `/api/cron/lifecycle` once a day, and the log shows `[scheduler] started`. Nothing to set up; `CRON_SECRET` and `SELF_HOSTED_SCHEDULER=off` are only for running your own scheduler instead. See [Which scheduled jobs must I run?](https://customermates.com/docs/self-hosting#scheduled-jobs).
+
+### What the self-hosted edition does not include
+
+Self-hosted runs the Starter feature set without seat or record limits. These stay Cloud-only: connected messaging accounts and the unified inbox (email, LinkedIn, WhatsApp, Instagram, Telegram, Messenger), connected calendars and booking pages, the hosted assistant Mate, Routines and the AI workspace setup, so a new self-hosted workspace starts empty. AI clients such as Claude, ChatGPT or Cursor connect through MCP with your own AI provider. Email goes out through Resend only; there is no SMTP option. Single sign-on and white-labelling exist in neither edition. Details: [Which features are not available when self-hosting?](https://customermates.com/docs/self-hosting#which-features-are-not-available-when-self-hosting)
 
 First boot takes ~1 minute while Prisma applies migrations. Watch with `docker compose logs -f app`, then open `<BASE_URL>/auth/signup`.
 
@@ -135,6 +145,8 @@ More docs:
 - [Architecture and security](https://customermates.com/docs/architecture-security)
 
 ## 🛠️ Development
+
+Built with Next.js 16, React 19, TypeScript, Prisma 7 and PostgreSQL, with background work on the Workflow DevKit and the MCP server on the official TypeScript SDK.
 
 Create an isolated worktree and run Customermates locally:
 
@@ -176,6 +188,10 @@ The docs cover:
 - architecture and security
 
 Start here: [customermates.com/docs](https://customermates.com/docs)
+
+## 💬 Questions, bugs and security reports
+
+GitHub Issues are turned off for this repository. Report a bug or ask a question through the contact options at [customermates.com](https://customermates.com); report a suspected vulnerability privately as described in the [security policy](.github/SECURITY.md). How to contribute code is in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## 📄 License
 
