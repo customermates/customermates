@@ -111,7 +111,7 @@ The app reports its own errors as structured lines in the runtime logs. Never su
 
 - One JSON line per report, starting `{"fingerprint":…,"kind":"application-error",…}`, with event `id`, `level`, `source` (browser or server), `name`, scrubbed `message`, `path`, render `digest`, `workflowName`, `release` (the commit), `tenant` (`userId`, `companyId`) and stack `frames`. On Vercel: Runtime Logs, query `application-error`. Self-hosted: `docker compose logs app`.
 - `fingerprint` hashes source, name, normalized message and the last first-party frame. Browser chunk names change per deploy, so one browser defect can have several fingerprints.
-- One shared filter, `isReportableError` (`core/errors/reportable-error.ts`), drops expected conditions on both sides: expected application errors, workspace switches, dropped connections, deployment skew, Next redirect and not-found control flow, and browser-extension noise.
+- One shared filter, `isReportableError` (`core/errors/reportable-error.ts`), drops expected conditions on both sides: expected application errors, workspace switches, dropped connections, deployment skew, Next redirect and not-found control flow, Server Action posts Next refuses because their origin is not the host (it logs both hosts itself), and browser-extension noise.
 - `NEXT_PUBLIC_ERROR_REPORTING_PROVIDER` is `vercel` (default) or `off`.
 
 ### Capture

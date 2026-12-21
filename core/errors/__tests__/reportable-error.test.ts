@@ -23,6 +23,7 @@ describe("isReportableError", () => {
       Object.assign(new Error("not found"), { digest: "NEXT_HTTP_ERROR_FALLBACK;404" }),
       Object.assign(new Error("redirect"), { digest: "NEXT_REDIRECT;replace;/en;307;" }),
       new Error("ResizeObserver loop completed with undelivered notifications."),
+      new Error("Invalid Server Actions request."),
       crawler,
     ])
       expect(isReportableError(error)).toBe(false);
