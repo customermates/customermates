@@ -6448,7 +6448,7 @@
     "revokeDescription": "{name} ne peut plus récupérer de tâches, et les tâches qu’il exécute ou qui l’attendent se terminent comme annulées. Cette action est irréversible. Ajoutez un nouveau runner pour reconnecter la machine.",
     "revokeTitle": "Révoquer ce runner ?",
     "sending": "Autoriser l’envoi",
-    "sendingFor": "Les tâches sur {name} peuvent envoyer des e-mails et des messages",
+    "sendingFor": "Autoriser l’envoi sur {name}",
     "sendingOffMeta": "envoi désactivé",
     "startCommand": "Commande de démarrage",
     "startCommandCopied": "Commande de démarrage copiée. Elle lit le jeton du runner dans CUSTOMERMATES_RUNNER_TOKEN.",

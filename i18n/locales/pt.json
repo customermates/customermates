@@ -6448,7 +6448,7 @@
     "revokeDescription": "{name} deixa de poder recolher tarefas, e as tarefas que está a executar ou que esperam por ele terminam como canceladas. Esta ação não pode ser anulada. Adicione um novo runner para voltar a ligar a máquina.",
     "revokeTitle": "Revogar este runner?",
     "sending": "Permitir envio",
-    "sendingFor": "As tarefas em {name} podem enviar e-mails e mensagens",
+    "sendingFor": "Permitir envio em {name}",
     "sendingOffMeta": "envio desativado",
     "startCommand": "Comando de início",
     "startCommandCopied": "Comando de início copiado. Ele lê o token do runner em CUSTOMERMATES_RUNNER_TOKEN.",

@@ -199,9 +199,9 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                 </span>
 
                 {canChange ? (
-                  <span className="flex shrink-0 items-center gap-2">
+                  <span className="flex basis-full items-center justify-between gap-2 sm:shrink-0 sm:basis-auto sm:justify-start">
                     <Label
-                      className="hidden text-xs font-normal text-muted-foreground sm:inline"
+                      className="text-xs font-normal text-muted-foreground"
                       htmlFor={`agent-runner-sending-${runner.id}`}
                     >
                       {t("Runners.sending")}
