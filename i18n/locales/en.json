@@ -1696,6 +1696,7 @@
     "checking": "Checking the payment",
     "contactSupport": "Contact support",
     "description": "Lemon Squeezy is confirming the payment for this workspace. This page moves on by itself as soon as it arrives.",
+    "descriptionStripe": "Stripe is confirming the payment for this workspace. This page moves on by itself as soon as it arrives.",
     "overdue": "Payment not received yet?",
     "supportEmailSubject": "Payment not received",
     "title": "Payment is being processed"
@@ -6684,6 +6685,16 @@
       "title": "Change to {plan} in Lemon Squeezy",
       "where": "The plan is changed on Lemon Squeezy's billing page. It opens signed in, whichever email address paid. It takes three steps there."
     },
+    "changeStripe": {
+      "billingNote": "Upgrade and Downgrade show the steps and open Stripe's billing page for this subscription, where you change the plan. {billing} opens the same page for the card, invoices and cancelling. Every admin of this workspace can use both, whichever email address paid.",
+      "charge": "Stripe applies the change right away. For a higher plan it charges the difference for the rest of the billing period to the payment method on file; for a lower plan it credits the difference to the next invoices. Billing shows the new plan when you come back.",
+      "open": "Open Stripe",
+      "stepConfirm": "Continue, check the amount and confirm the change.",
+      "stepPlan": "Next to the current plan, choose to update the subscription.",
+      "stepSelect": "Select {plan}. The quantity follows the number of active members and stays as it is.",
+      "title": "Change to {plan} in Stripe",
+      "where": "The plan is changed on Stripe's billing page. It opens signed in, whichever email address paid. It takes three steps there."
+    },
     "currentPeriodEnd": "Current period ends",
     "currentPlan": "Current plan",
     "fieldHelp": {
@@ -6701,6 +6712,7 @@
     },
     "fileStorage": "File storage",
     "fileStorageUsage": "{used} of {limit}",
+    "manageBilling": "Manage billing",
     "managedExternallyNote": "This workspace is on an Enterprise plan billed by invoice. Contact your account manager to make changes.",
     "manageWithLemonSqueezy": "Manage with Lemon Squeezy",
     "picker": {

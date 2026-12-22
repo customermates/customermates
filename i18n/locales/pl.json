@@ -1696,6 +1696,7 @@
     "checking": "Sprawdzamy płatność",
     "contactSupport": "Skontaktuj się z pomocą techniczną",
     "description": "Lemon Squeezy potwierdza płatność za tę przestrzeń roboczą. Ta strona przejdzie dalej automatycznie, gdy tylko płatność dotrze.",
+    "descriptionStripe": "Stripe potwierdza płatność za tę przestrzeń roboczą. Ta strona przejdzie dalej automatycznie, gdy tylko płatność dotrze.",
     "overdue": "Płatność jeszcze nie dotarła?",
     "supportEmailSubject": "Brak płatności",
     "title": "Płatność jest przetwarzana"
@@ -6684,6 +6685,16 @@
       "title": "Zmiana na {plan} w Lemon Squeezy",
       "where": "Plan zmienisz na stronie rozliczeń Lemon Squeezy. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Na tej stronie wykonasz trzy kroki."
     },
+    "changeStripe": {
+      "billingNote": "Przyciski Ulepsz i Obniż pokazują kroki i otwierają stronę rozliczeń Stripe dla tej subskrypcji, na której zmieniasz plan. Za pomocą {billing} przejdziesz na tę samą stronę, gdzie zarządzasz kartą, fakturami i anulowaniem. Każdy administrator tej przestrzeni roboczej może korzystać z obu, niezależnie od tego, jaki adres e-mail został użyty do płatności.",
+      "charge": "Stripe stosuje zmianę od razu. Przy wyższym planie obciąża zapisaną metodę płatności różnicą za pozostałą część okresu rozliczeniowego, przy niższym planie zalicza różnicę na poczet kolejnych faktur. Rozliczenia pokazują nowy plan po powrocie.",
+      "open": "Otwórz Stripe",
+      "stepConfirm": "Przejdź dalej, sprawdź kwotę i potwierdź zmianę.",
+      "stepPlan": "Obok bieżącego planu wybierz aktualizację subskrypcji.",
+      "stepSelect": "Wybierz {plan}. Liczba stanowisk wynika z liczby aktywnych członków i pozostaje bez zmian.",
+      "title": "Zmiana na {plan} w Stripe",
+      "where": "Plan zmienisz na stronie rozliczeń Stripe. Strona otwiera się już zalogowana, niezależnie od tego, jaki adres e-mail został użyty do płatności. Na tej stronie wykonasz trzy kroki."
+    },
     "currentPeriodEnd": "Bieżący okres kończy się",
     "currentPlan": "Aktualny plan",
     "fieldHelp": {
@@ -6701,6 +6712,7 @@
     },
     "fileStorage": "Miejsce na pliki",
     "fileStorageUsage": "{used} z {limit}",
+    "manageBilling": "Zarządzaj rozliczeniami",
     "managedExternallyNote": "Ta przestrzeń robocza korzysta z planu Enterprise rozliczanego fakturą. Skontaktuj się ze swoim opiekunem konta, aby wprowadzić zmiany.",
     "manageWithLemonSqueezy": "Zarządzaj w Lemon Squeezy",
     "picker": {

@@ -1696,6 +1696,7 @@
     "checking": "Comprobando el pago",
     "contactSupport": "Contactar con soporte",
     "description": "Lemon Squeezy está confirmando el pago de este espacio de trabajo. Esta página continuará sola en cuanto llegue.",
+    "descriptionStripe": "Stripe está confirmando el pago de este espacio de trabajo. Esta página continuará sola en cuanto llegue.",
     "overdue": "¿Todavía no ha llegado el pago?",
     "supportEmailSubject": "Pago no recibido",
     "title": "Estamos procesando el pago"
@@ -6684,6 +6685,16 @@
       "title": "Cambiar a {plan} en Lemon Squeezy",
       "where": "El plan se cambia en la página de facturación de Lemon Squeezy. Se abre con la sesión ya iniciada, sin importar con qué dirección de correo se haya pagado. Allí son tres pasos."
     },
+    "changeStripe": {
+      "billingNote": "Mejorar y Bajar muestran los pasos y abren la página de facturación de Stripe para esta suscripción, donde cambias el plan. «{billing}» abre la misma página para gestionar la tarjeta, las facturas y la cancelación. Cualquier administrador de este espacio de trabajo puede usar ambos, sin importar con qué dirección de correo se haya pagado.",
+      "charge": "Stripe aplica el cambio al instante. En un plan superior, cobra la diferencia del resto del periodo de facturación con el método de pago registrado; en un plan inferior, la descuenta de las próximas facturas. Facturación muestra el nuevo plan cuando vuelves.",
+      "open": "Abrir Stripe",
+      "stepConfirm": "Continúa, revisa el importe y confirma el cambio.",
+      "stepPlan": "Junto al plan actual, elige actualizar la suscripción.",
+      "stepSelect": "Selecciona {plan}. La cantidad se ajusta al número de miembros activos y no cambia.",
+      "title": "Cambiar a {plan} en Stripe",
+      "where": "El plan se cambia en la página de facturación de Stripe. Se abre con la sesión ya iniciada, sin importar con qué dirección de correo se haya pagado. Allí son tres pasos."
+    },
     "currentPeriodEnd": "El periodo actual termina el",
     "currentPlan": "Plan actual",
     "fieldHelp": {
@@ -6701,6 +6712,7 @@
     },
     "fileStorage": "Almacenamiento de archivos",
     "fileStorageUsage": "{used} de {limit}",
+    "manageBilling": "Gestionar facturación",
     "managedExternallyNote": "El plan Enterprise de este espacio de trabajo se abona mediante factura. Contacta con tu gestor de cuenta para hacer cambios.",
     "manageWithLemonSqueezy": "Gestionar con Lemon Squeezy",
     "picker": {
