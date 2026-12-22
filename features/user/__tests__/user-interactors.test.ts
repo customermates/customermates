@@ -925,7 +925,7 @@ describe("RegisterUserInteractor", () => {
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
   });
 
-  it("starts no first cloud workspace before the email is confirmed, but lets an unconfirmed login join an invitation", async () => {
+  it("starts no first cloud workspace and joins no invitation before the email is confirmed", async () => {
     mutableEnv.APP_MODE = "cloud";
     const unverified = await mockRouteGuardService.resolveAccountState();
     mockRouteGuardService.resolveAccountState.mockResolvedValue({ ...unverified, emailVerified: false });
@@ -946,7 +946,8 @@ describe("RegisterUserInteractor", () => {
       CustomErrorCode.emailNotVerified,
     ]);
     expect(mockRegistration.createCompanyAndUser).not.toHaveBeenCalled();
-    expect(joined).toMatchObject({ ok: true });
+    expect(joined).toEqual({ redirect: "/auth/verify-email" });
+    expect(mockRepo.registerExistingCompanyOrThrow).not.toHaveBeenCalled();
   });
 
   it("does not count created workspaces when the profile joins an invited workspace", async () => {

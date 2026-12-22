@@ -5922,6 +5922,7 @@ describeDatabase("configurable record engine", { timeout: 30000 }, () => {
         resolveAccountState: () =>
           Promise.resolve({
             state: "unregistered",
+            emailVerified: true,
             sessionUser: { id: authUser.id, email },
           }),
       } as never,
