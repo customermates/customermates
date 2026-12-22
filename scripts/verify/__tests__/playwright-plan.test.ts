@@ -85,7 +85,7 @@ describe("Playwright placement for the verify tiers", () => {
     }
     expect(planFor("--offload", "--no-live")).toMatchObject({ offloaded: ["self-hosted-chromium"], live: false });
     expect(planFor("--no-live", "--offload")).toMatchObject({ offloaded: ["self-hosted-chromium"], live: false });
-    expect(planFor("--tier", "full")).toMatchObject({ offloaded: FULL_TARGETS, live: true });
+    expect(planFor("--tier", "full", "--browsers", "vm")).toMatchObject({ offloaded: FULL_TARGETS, live: true, image: true });
     expect(planFor("--tier", "full", "--offload", "cloud-webkit", "--live")).toMatchObject({
       offloaded: ["cloud-webkit"],
       live: true,
@@ -109,10 +109,34 @@ describe("Playwright placement for the verify tiers", () => {
     expect(problemFor("--tier", "ful")).toContain("--tier ful is neither fast nor full");
   });
 
+  it("runs the full tier's browsers on GitHub by default, and on the VMs with --browsers vm, --offload or --no-offload", () => {
+    expect(planFor("--tier", "full")).toMatchObject({ browsers: "github", offloaded: [], local: [], live: true, image: false });
+    expect(planFor("--tier", "full", "--browsers", "github")).toMatchObject({ browsers: "github", offloaded: [], local: [] });
+    expect(planFor("--tier", "full", "--browsers", "vm")).toMatchObject({ browsers: "vm", offloaded: FULL_TARGETS, image: true });
+    expect(planFor("--tier", "full", "--browsers", "vm", "--no-image")).toMatchObject({ image: false });
+    expect(planFor("--tier", "full", "--offload")).toMatchObject({ browsers: "vm", offloaded: FULL_TARGETS });
+    expect(planFor("--tier", "full", "--no-offload")).toMatchObject({ browsers: "vm", local: FULL_TARGETS });
+    expect(planFor()).toMatchObject({ browsers: "vm", local: FAST_TARGETS, image: false });
+
+    expect(problemFor("--tier", "full", "--browsers", "github")).toBeNull();
+    expect(problemFor("--tier", "full", "--browsers", "vm", "--offload", "cloud-webkit")).toBeNull();
+    expect(problemFor("--tier", "full", "--browsers", "gh")).toContain("--browsers gh is neither github nor vm");
+    expect(problemFor("--browsers", "github")).toContain("belongs to the full tier");
+    expect(problemFor("--tier", "full", "--browsers", "github", "--no-offload")).toContain("do not go with --browsers github");
+  });
+
+  it("accepts a comma-separated --shard-index for a resumed run and checks every entry", () => {
+    const offloadedOnly = { requested: 4, remote: false, ci: false, local: false, offloaded: true };
+    expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "2,4" })).toBeNull();
+    expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "2,5" })).toContain("beyond the 4 shards");
+    expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "2,2" })).toContain("more than once");
+    expect(shardIndexProblem({ ...offloadedOnly, shardIndex: "2," })).toContain("not a shard number");
+  });
+
   it("plans 4 shards per target by default, caps them on this machine and keeps the asked count when offloaded", () => {
     expect(planFor("--tier", "full", "--no-offload")).toMatchObject({ local: FULL_TARGETS, shards: { local: 2, offloaded: 4 } });
-    expect(planFor("--tier", "full", "--shards", "1")).toMatchObject({ offloaded: FULL_TARGETS, shards: { local: 1, offloaded: 1 } });
-    expect(planFor("--tier", "full", "--shards", "6")).toMatchObject({ shards: { local: 2, offloaded: 6 } });
+    expect(planFor("--tier", "full", "--browsers", "vm", "--shards", "1")).toMatchObject({ offloaded: FULL_TARGETS, shards: { local: 1, offloaded: 1 } });
+    expect(planFor("--tier", "full", "--browsers", "vm", "--shards", "6")).toMatchObject({ shards: { local: 2, offloaded: 6 } });
     expect(planFor("--tier", "full", "--offload=cloud-webkit,cloud-mobile")).toMatchObject({
       offloaded: ["cloud-webkit", "cloud-mobile"],
       local: ["cloud-chromium", "cloud-firefox", "self-hosted-chromium"],

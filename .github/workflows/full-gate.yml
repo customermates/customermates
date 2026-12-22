@@ -1,0 +1,70 @@
+name: Full gate
+
+# The GitHub part of the full end-to-end gate before a pull request is merged, run on the pushed head of its branch:
+# the whole Tests workflow as main runs it (static checks, every Vitest shard, PostgreSQL 16, all five browser targets
+# and the rendered-page crawl) plus the self-hosted Docker image built and started. Started by `yarn verify:gate` (and
+# `yarn verify:full`), which waits for it; its last job leaves the check run `full-gate` on the commit, which
+# `yarn verify:gate --check <sha>` reads. A newer dispatch on the same branch cancels the older run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    uses: ./.github/workflows/test.yml
+
+  image:
+    name: self-hosted image (build and start)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      # The same build as Publish Docker Image, from the same cache, loaded into this runner's Docker instead of pushed.
+      - name: Build the image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          platforms: linux/amd64
+          tags: customermates-gate:${{ github.sha }}
+          load: true
+          cache-from: type=gha,scope=docker-amd64
+      - name: Start and probe the image
+        run: node scripts/verify/image-smoke.mjs --image "customermates-gate:${GITHUB_SHA}" --run-id ci-image
+      - name: Keep the app log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-smoke
+          path: .runs/verify/ci-image/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  full-gate:
+    name: full-gate
+    if: always()
+    needs: [tests, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require the whole Tests workflow and the image to pass on this commit
+        env:
+          TESTS: ${{ needs.tests.result }}
+          IMAGE: ${{ needs.image.result }}
+        run: |
+          echo "### Full gate of ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Tests (all five browser targets): ${TESTS}; self-hosted image: ${IMAGE}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TESTS" != success ] || [ "$IMAGE" != success ]; then
+            echo "::error::The full gate failed on ${GITHUB_SHA}: Tests ${TESTS}, image ${IMAGE}."
+            exit 1
+          fi

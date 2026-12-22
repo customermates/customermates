@@ -89,8 +89,20 @@ test("full PRs retain both Chromium targets and Firefox smoke; main and nightly 
   for (const eventName of ["push", "schedule", "workflow_dispatch"]) {
     const plan = createPlan({ eventName, files: ["features/example.ts"] });
     assert.equal(new Set(plan.shards.map((shard) => shard.target)).size, 5);
-    assert.equal(plan.shards.length, 40);
+    assert.equal(plan.shards.length, 44);
   }
+});
+
+test("WebKit runs in twelve shards, so its slowest shard stays clear of the 40-minute job limit", () => {
+  const plan = createPlan({ eventName: "push", files: ["features/example.ts"] });
+  const webkit = plan.shards.filter((shard) => shard.target === "cloud-webkit");
+  assert.deepEqual(
+    webkit.map((shard) => shard.shard),
+    Array.from({ length: 12 }, (_, index) => index + 1),
+  );
+  assert.ok(webkit.every((shard) => shard.shards === 12));
+  for (const target of ["cloud-chromium", "cloud-firefox", "cloud-mobile", "self-hosted-chromium"])
+    assert.equal(plan.shards.filter((shard) => shard.target === target).length, 8, target);
 });
 
 test("targets names each browser target of the shard matrix once, for the baseline comparison", () => {
@@ -116,7 +128,7 @@ test("manual/nightly/unknown events and an empty or unavailable diff select full
     eventName: "workflow_dispatch",
     requestedTargets: "cloud-webkit",
   });
-  assert.equal(manual.shards.length, 8);
+  assert.equal(manual.shards.length, 12);
   // The page crawl runs on the cloud build (self-hosted pages are noindex and send / to sign-in), so a cloud-only
   // request needs no self-hosted build.
   assert.deepEqual(manual.modes, ["cloud"]);

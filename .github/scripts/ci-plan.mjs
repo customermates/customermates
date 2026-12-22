@@ -4,6 +4,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const TARGETS = ["cloud-chromium", "cloud-firefox", "cloud-webkit", "cloud-mobile", "self-hosted-chromium"];
+const WEBKIT_SHARDS = 12;
 const SMOKE_SPECS = ["browser-diagnostics", "route-refresh", "record-drawer-back", "record-tools", "workspace-profile"]
   .map((name) => `tests/e2e/${name}.spec.ts`)
   .join(" ");
@@ -44,10 +45,11 @@ export function createPlan({ files = null, eventName, requestedTargets = "all", 
     targets = [...new Set(requestedTargets.split(",").map((target) => target.trim()))];
     assert(targets.length && targets.every((target) => TARGETS.includes(target)), "Invalid requested browser target");
   }
-  // Eight shards per target keep a pull request's slowest Chromium shard near eight minutes. Runners are free for this
-  // public repository and the plan allows far more parallel jobs than a full run's forty.
+  // Eight shards per target keep a pull request's slowest Chromium shard near eight minutes. WebKit renders on the CPU:
+  // with eight shards its slowest took 31 to 41 minutes against the 40-minute job limit (two nightlies were cancelled
+  // there in December 2026), so it gets twelve. Runners are free for this public repository.
   const shards = targets.flatMap((target) => {
-    const count = 8;
+    const count = target === "cloud-webkit" ? WEBKIT_SHARDS : 8;
     return Array.from({ length: count }, (_, index) => ({
       target,
       shards: count,

@@ -14,14 +14,17 @@ on:
       - .github/workflows/docker-publish.yml
       - package.json
       - scripts/licenses/**
+      - scripts/verify/image-smoke.mjs
+      - scripts/verify/lib/process.mjs
       - yarn.lock
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
-# Each platform builds natively (arm64 on GitHub's arm64 runner instead of QEMU emulation, which took about two hours)
-# and pushes by digest; the merge job publishes one multi-platform tag set from both digests.
+# Each platform builds natively (arm64 on GitHub's arm64 runner instead of QEMU emulation, which took about two hours),
+# starts and probes its image (scripts/verify/image-smoke.mjs) and only then pushes by digest; the merge job publishes
+# one multi-platform tag set from both digests.
 concurrency:
   group: docker-publish-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -111,6 +114,36 @@ jobs:
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
           images: ${{ env.IMAGE }}
+
+      # The image is started and probed on its own platform before anything is pushed: a build that cannot start never
+      # reaches the registry. The push below rebuilds from the same builder's cache, so it ships these layers.
+      - name: Build the image for the smoke test
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          tags: customermates-smoke:${{ matrix.slug }}
+          labels: ${{ steps.meta.outputs.labels }}
+          load: true
+          cache-from: type=gha,scope=docker-${{ matrix.slug }}
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: Start and probe the image
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: node scripts/verify/image-smoke.mjs --image "customermates-smoke:${SLUG}" --run-id "image-${SLUG}"
+
+      - name: Keep the app log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-smoke-${{ matrix.slug }}
+          path: .runs/verify/image-${{ matrix.slug }}/
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Build and push by digest
         id: build

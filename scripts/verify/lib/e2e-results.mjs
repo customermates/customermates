@@ -88,10 +88,16 @@ export function shardProblems({ code, report, selected = false }) {
   return problems;
 }
 
-/** Every shard a run must report: each shard of each target, or only --shard-index when one is given. */
+/** The shards --shard-index names, "3" or a list such as "2,4" (a resumed run); empty when it is not given. */
+export function shardIndices(shardIndex) {
+  return shardIndex ? String(shardIndex).split(",").map((value) => Number(value.trim())) : [];
+}
+
+/** Every shard a run must report: each shard of each target, or only those --shard-index names when it is given. */
 export function expectedShards({ targets, shards, shardIndex }) {
+  const picked = shardIndices(shardIndex);
   return targets.flatMap((target) =>
-    Array.from({ length: shards }, (_, index) => ({ target, shard: index + 1 })).filter(({ shard }) => !shardIndex || shard === Number(shardIndex)),
+    Array.from({ length: shards }, (_, index) => ({ target, shard: index + 1 })).filter(({ shard }) => !picked.length || picked.includes(shard)),
   );
 }
 

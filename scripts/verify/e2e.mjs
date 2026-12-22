@@ -14,6 +14,10 @@
  *   node scripts/verify/e2e.mjs --targets cloud-chromium,self-hosted-chromium [--shards 4] [--parallel 8]
  *   node scripts/verify/e2e.mjs --targets all --offload self-hosted-chromium,cloud-webkit   # those are offloaded
  *   node scripts/verify/e2e.mjs --targets cloud-chromium -- tests/e2e/records.spec.ts --grep "decimal"
+ *   node scripts/verify/e2e.mjs --targets cloud-webkit --offload cloud-webkit --shard-index 2,4 --fail-fast
+ *
+ * --shard-index runs only the named shards (one, or a comma-separated list); --fail-fast starts no further shard once
+ * one failed, and reports the shards it left out as not run.
  */
 
 import { createHash } from "node:crypto";
@@ -25,7 +29,7 @@ import { relative, resolve } from "node:path";
 import { appDirectory, buildAppCopy, e2eEnvironment, sourceDigest, syncAppCopy, withCopyLock, writeEnvFile } from "./lib/app-copy.mjs";
 import { prepareDatabase } from "./lib/database.mjs";
 import { defaultParallel, memoryBudgetGb, offloadMemoryStop } from "./lib/memory-budget.mjs";
-import { compareWithBaseline, expectedShards, mergeOutcomes, parseTarget, runProblems, shardProblems, testOutcomes } from "./lib/e2e-results.mjs";
+import { compareWithBaseline, expectedShards, mergeOutcomes, parseTarget, runProblems, shardIndices, shardProblems, testOutcomes } from "./lib/e2e-results.mjs";
 import {
   emptyShardProblem,
   offloadDestination,
@@ -59,6 +63,7 @@ const options = parseArguments(process.argv.slice(2, separator >= 0 ? separator 
   remote: false,
   prebuilt: false,
   shardIndex: "",
+  failFast: false,
 });
 if (options.prebuilt && !process.env.CI && existsSync(resolve(REPO_ROOT, ".env")))
   throw new Error("--prebuilt uses the worktree's own .next and writes its .env; it is meant for CI. Locally, leave it out.");
@@ -106,10 +111,12 @@ function durations() {
 
 const scheduledDurations = durations();
 const scheduledSpecs = e2eSpecFiles();
-for (const target of options.shardIndex ? local : []) {
-  const emptyShard = emptyShardProblem({ target, shardIndex: options.shardIndex, files: shardFiles(target, Number(options.shardIndex)) });
-  if (emptyShard) throw new Error(emptyShard);
-}
+const pickedShards = shardIndices(options.shardIndex);
+for (const target of local)
+  for (const shard of pickedShards) {
+    const emptyShard = emptyShardProblem({ target, shardIndex: String(shard), files: shardFiles(target, shard) });
+    if (emptyShard) throw new Error(emptyShard);
+  }
 
 /** The files of one shard, or null for Playwright's own --shard when the caller filters specs or no timings exist. */
 function shardFiles(target, shard) {
@@ -165,7 +172,7 @@ async function runOffloadedGroup(group, index) {
       `export CRM_VERIFY_ENV_TEMPLATE_B64=${readFileSync(resolve(REPO_ROOT, ".env.cloud.template")).toString("base64")}`,
       'stamp="$(sha256sum yarn.lock | cut -c1-16)"',
       'if [ ! -f node_modules/.verify-lock ] || [ "$(cat node_modules/.verify-lock)" != "$stamp" ]; then DATABASE_URL=postgresql://localhost/unused yarn install --frozen-lockfile --prefer-offline >/dev/null && echo "$stamp" > node_modules/.verify-lock; fi',
-      `node scripts/verify/e2e.mjs --remote --targets ${group.join(",")} --run-id ${remoteRunId} --retries ${options.retries} --workers ${options.workers}${options.parallel ? ` --parallel ${parallel}` : ""}${options.shards ? ` --shards ${options.shards}` : ""}${options.shardIndex ? ` --shard-index ${options.shardIndex}` : ""}${options.rebuild ? " --rebuild" : ""} ${playwrightArgs.length ? `-- ${playwrightArgs.map((arg) => `'${arg.replace(/'/g, "'\\''")}'`).join(" ")}` : ""}`,
+      `node scripts/verify/e2e.mjs --remote --targets ${group.join(",")} --run-id ${remoteRunId} --retries ${options.retries} --workers ${options.workers}${options.parallel ? ` --parallel ${parallel}` : ""}${options.shards ? ` --shards ${options.shards}` : ""}${options.shardIndex ? ` --shard-index ${options.shardIndex}` : ""}${options.failFast ? " --fail-fast" : ""}${options.rebuild ? " --rebuild" : ""} ${playwrightArgs.length ? `-- ${playwrightArgs.map((arg) => `'${arg.replace(/'/g, "'\\''")}'`).join(" ")}` : ""}`,
     ].join("\n"),
   ];
   const offloadLog = resolve(directory, `offload-${index}.log`);
@@ -250,7 +257,7 @@ async function runLocal() {
   const byMode = Object.fromEntries(prepared.map((entry) => [entry.mode, entry]));
 
   const jobs = local.flatMap((target) =>
-    Array.from({ length: shardsPerTarget }, (_, index) => ({ target, shard: index + 1 })).filter(({ shard }) => !options.shardIndex || shard === Number(options.shardIndex)),
+    Array.from({ length: shardsPerTarget }, (_, index) => ({ target, shard: index + 1 })).filter(({ shard }) => !pickedShards.length || pickedShards.includes(shard)),
   );
   log(`running ${jobs.length} shards (${shardsPerTarget} per target, ${Math.min(parallel, jobs.length)} at a time, retries ${options.retries})`);
   // WebKit renders on the CPU; a WebKit or mobile shard takes about two Chromium shards' worth of the machine.
@@ -265,10 +272,17 @@ async function runLocal() {
     used -= cost;
     waiting.splice(0).forEach((wake) => wake());
   };
+  // --fail-fast: once a shard failed, shards that have not started are not run (they are reported as not run, so the
+  // run is incomplete and a later --shard-index run, such as verify.mjs --resume, picks them up).
+  let failedShard = null;
   const results = await pool(jobs, jobs.length, async (job) => {
     await acquire(weight(job.target));
     try {
-      return await runShard(job);
+      if (options.failFast && failedShard)
+        return { target: job.target, shard: job.shard, code: null, outcomes: [], seconds: 0, problems: [`not run: ${failedShard} failed first (--fail-fast)`] };
+      const result = await runShard(job);
+      if (options.failFast && !failedShard && (result.code !== 0 || result.problems.length > 0)) failedShard = `${job.target} shard ${job.shard}`;
+      return result;
     } finally {
       release(weight(job.target));
     }
