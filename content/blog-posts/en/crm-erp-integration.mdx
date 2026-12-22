@@ -3,7 +3,7 @@ title: "CRM ERP Integration: Architecture and First Flow"
 description: "How to connect a CRM and an ERP: who owns which field, four integration methods, idempotent events, reconciliation, and a first flow to build."
 
 relatedHrefs:
-  - /blog/crm-and-erp
+  - /blog/crm-comparison
   - /features/api
   - /docs/webhooks
   - /features/integrations
@@ -58,6 +58,10 @@ Write this table for your own systems before you compare tools. Ownership is dec
 | Billing documents and payments | ERP | Document number and a coarse payment status, if account managers need it |
 
 If two systems both write the same field, you have a conflict waiting to happen. Pick one owner and route corrections there. Enforce that rule in your integration; a CRM may not offer a field-level permission that makes just this field read-only.
+
+## CRM and ERP: what is the difference, and where does the integration start?
+
+A CRM manages the people you sell to and the deals you are working on. An ERP manages what happens once something is sold: orders, stock, purchasing, invoices, payments and the books. The simplest dividing line is the signed deal: everything before it belongs in the CRM, everything after it in the ERP, and the integration is the handover at that moment. A small service business without stock or production often needs no full ERP, only a CRM and an invoicing tool. Customermates is a CRM, not an ERP or accounting software: it has no quotes or invoices, so the order and the invoice live on the ERP side. Plans and prices are on the [pricing page](/pricing).
 
 ## Four ways to connect a CRM and an ERP
 
@@ -196,7 +200,7 @@ Before a won deal becomes an ERP order, the conversation that won it sits on the
 - ignoring cancellations, reopened deals and corrections;
 - launching without a reconciliation check or a named person for alerts.
 
-For the difference between the two system types, and when a small team needs an ERP at all, read [CRM and ERP compared](/blog/crm-and-erp).
+For the difference between the two system types, see the section above, and for CRM choice in a small team read the [CRM guide for small businesses](/blog/crm-for-small-business).
 
 ## FAQ
 

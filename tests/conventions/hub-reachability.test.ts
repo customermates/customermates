@@ -162,7 +162,7 @@ import {
   buildLocalePath,
   isMarketingLocale,
 } from "@/i18n/locale-registry";
-import { HUB_PAGE_ROUTES, PUBLIC_ROUTES } from "@/i18n/routing";
+import { HUB_PAGE_ROUTES, PUBLIC_ROUTES, isNoindexPublicRoute } from "@/i18n/routing";
 
 const NOT_FOUND_DOCUMENT_TITLES = Object.fromEntries(
   ROUTING_LOCALES.map((locale) => [
@@ -188,7 +188,7 @@ const PRIORITY_NAV_PATHS = [
 const FOOTER_UTILITY_DETAIL_PATHS = [
   "/features/integrations",
   "/features/linkedin-integration",
-  "/features/outlook-integration",
+  "/blog/outlook-crm-integration",
   "/blog/gmail-crm-integration",
 ] as const;
 
@@ -360,7 +360,26 @@ async function expectSemanticNotFound(response: Response, label: string, _locale
   expect(document.querySelector('link[rel="canonical"]'), `${label} canonical`).toBeNull();
 }
 
-async function expectCanonicalResponse(response: Response, expectedPath: string, label: string): Promise<void> {
+// Hub list pages after the first, and the list-only hub /features/all, are `noindex, follow` without hreflang
+// alternates and stay out of the sitemap; every other hub page is indexable.
+function hubPageIsNoindex(hubPath: string, page: number): boolean {
+  return isNoindexPublicRoute(hubPath) || page > 1;
+}
+
+function expectHubRobots(document: Document, noindex: boolean, label: string): void {
+  const robots = document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "";
+  if (noindex) {
+    expect(robots, `${label} robots metadata`).toContain("noindex");
+    expect(robots, `${label} robots metadata`).not.toContain("nofollow");
+  } else expect(robots, `${label} robots metadata`).not.toContain("noindex");
+}
+
+async function expectCanonicalResponse(
+  response: Response,
+  expectedPath: string,
+  label: string,
+  { noindex = false }: { noindex?: boolean } = {},
+): Promise<void> {
   expect(response.status, `${label} final status`).toBe(200);
   expect(response.headers.get("content-type"), `${label} content type`).toContain("text/html");
 
@@ -370,10 +389,7 @@ async function expectCanonicalResponse(response: Response, expectedPath: string,
   const canonicalUrl = new URL(canonical as string, E2E_BASE_URL as string);
   expect(canonicalUrl.origin, `${label} canonical origin`).toBe(new URL(E2E_BASE_URL as string).origin);
   expect(pathWithQuery(canonicalUrl.href, E2E_BASE_URL as string), `${label} canonical`).toBe(expectedPath);
-  expect(
-    document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "",
-    `${label} robots metadata`,
-  ).not.toContain("noindex");
+  expectHubRobots(document, noindex, label);
 }
 
 describe("hub pagination and rendered reachability", () => {
@@ -792,6 +808,7 @@ describe("hub pagination and rendered reachability", () => {
             const canonicalUrl = new URL(canonical as string, E2E_BASE_URL as string);
             expect(canonicalUrl.origin, `${route} canonical origin`).toBe(new URL(E2E_BASE_URL as string).origin);
             expect(pathWithQuery(canonicalUrl.href, E2E_BASE_URL as string), `${route} canonical`).toBe(route);
+            expectHubRobots(document, hubPageIsNoindex(hubPath, page), route);
 
             const alternateLinks = [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')];
             const alternates = new Map(
@@ -805,14 +822,18 @@ describe("hub pagination and rendered reachability", () => {
                 canonicalUrl.origin,
               );
             }
-            for (const alternateLocale of CONTENT_LOCALES) {
-              expect(alternates.get(alternateLocale), `${route} ${alternateLocale} alternate`).toBe(
-                buildLocalePath(alternateLocale, hubPageHref(hubPath, page)),
+            if (hubPageIsNoindex(hubPath, page)) {
+              expect(alternateLinks, `${route} noindex page alternates`).toEqual([]);
+            } else {
+              for (const alternateLocale of CONTENT_LOCALES) {
+                expect(alternates.get(alternateLocale), `${route} ${alternateLocale} alternate`).toBe(
+                  buildLocalePath(alternateLocale, hubPageHref(hubPath, page)),
+                );
+              }
+              expect(alternates.get("x-default"), `${route} x-default alternate`).toBe(
+                buildLocalePath("en", hubPageHref(hubPath, page)),
               );
             }
-            expect(alternates.get("x-default"), `${route} x-default alternate`).toBe(
-              buildLocalePath("en", hubPageHref(hubPath, page)),
-            );
 
             memberships.set(
               `${locale}:${hubPath}:${page}`,
@@ -830,6 +851,7 @@ describe("hub pagination and rendered reachability", () => {
             await e2eResponse(pageOneLocation),
             buildLocalePath(locale, hubPath),
             `${locale} ${hubPath} page one destination`,
+            { noindex: hubPageIsNoindex(hubPath, 1) },
           );
 
           const legacyPage = await e2eResponse(`${buildLocalePath(locale, hubPath)}?page=2&utm_source=e2e`);
@@ -907,21 +929,9 @@ describe("hub pagination and rendered reachability", () => {
         const url = new URL(loc.textContent ?? "");
         return `${url.pathname}${url.search}`;
       });
-      const actualPaginatedPaths = sitemapPaths.filter((path) => path.includes(`/${HUB_PAGE_SEGMENT}/`));
-      const expectedPaginatedPaths = CONTENT_LOCALES.flatMap((locale) =>
-        LANDING_HUBS.flatMap(({ collection, hubPath }) => {
-          const pageCount = hubPageCount(collectionSlugs(collection, locale).length);
-          return Array.from({ length: pageCount - 1 }, (_, index) =>
-            buildLocalePath(locale, hubPageHref(hubPath, index + 2)),
-          );
-        }),
-      ).sort();
-
-      expect(actualPaginatedPaths.sort()).toEqual(expectedPaginatedPaths);
-      expect(new Set(actualPaginatedPaths).size).toBe(actualPaginatedPaths.length);
-      expect(actualPaginatedPaths.some((path) => path.endsWith(`/${HUB_PAGE_SEGMENT}/1`) || path.includes("?"))).toBe(
-        false,
-      );
+      // Paginated hub pages and the list-only /features/all are noindex, so the sitemap lists none of them.
+      expect(sitemapPaths.filter((path) => path.includes(`/${HUB_PAGE_SEGMENT}/`))).toEqual([]);
+      expect(sitemapPaths.filter((path) => path.endsWith("/features/all"))).toEqual([]);
 
       const robotsResponse = await e2eResponse("/robots.txt");
       expect(robotsResponse.status).toBe(200);

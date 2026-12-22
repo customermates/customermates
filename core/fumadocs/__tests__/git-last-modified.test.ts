@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { createGitLastModifiedResolver } from "../git-last-modified";
+import { changedWordsOfPatch, createGitLastModifiedResolver, parseFileHistory } from "../git-last-modified";
 
 const execFileAsync = promisify(execFile);
 const ORIGINAL_DATE = "2026-01-01T10:00:00.000Z";
@@ -17,6 +17,8 @@ const LATEST_DATE = "2026-01-04T10:00:00.000Z";
 
 let directory: string;
 let repository: string;
+
+const page = (label: string) => `${label}: one two three four five six seven eight nine ten eleven twelve`;
 
 async function git(cwd: string, args: string[], env: Partial<NodeJS.ProcessEnv> = {}) {
   const { stdout } = await execFileAsync("git", args, { cwd, env: { ...process.env, ...env } });
@@ -49,11 +51,15 @@ beforeEach(async () => {
   await git(repository, ["config", "user.name", "Content date test"]);
   await git(repository, ["config", "user.email", "content-date@example.test"]);
   await mkdir(path.join(repository, "content"));
-  await writeFile(path.join(repository, "content", "modified.mdx"), "Original content");
+  await writeFile(path.join(repository, "content", "modified.mdx"), page("Original content"));
   await git(repository, ["add", "content/modified.mdx"]);
-  await commit("content/old article.mdx", "Original article", ORIGINAL_DATE);
+  await commit("content/old article.mdx", page("Original article"), ORIGINAL_DATE);
   await commit("unrelated.txt", "Boundary change", BOUNDARY_DATE);
-  await commit("content/modified.mdx", "Updated content", MODIFIED_DATE);
+  await commit(
+    "content/modified.mdx",
+    "Updated content, rewritten from the first word to the last for the test",
+    MODIFIED_DATE,
+  );
   await commit("unrelated.txt", "Latest unrelated change", LATEST_DATE);
 });
 
@@ -73,6 +79,35 @@ describe("Git content modification dates", () => {
     expect((await createGitLastModifiedResolver(repository)("content/old article.mdx"))?.toISOString()).toBe(
       ORIGINAL_DATE,
     );
+  });
+
+  it("keeps the date of the last real change when a later commit changes only a word or two", async () => {
+    await commit("content/old article.mdx", page("Original article").replace("twelve", "thirteen"), LATEST_DATE);
+
+    expect((await createGitLastModifiedResolver(repository)("content/old article.mdx"))?.toISOString()).toBe(
+      ORIGINAL_DATE,
+    );
+
+    const rewrite = "2026-01-06T10:00:00.000Z";
+    await commit(
+      "content/old article.mdx",
+      "A new article text with a new title, a new first paragraph and more",
+      rewrite,
+    );
+
+    expect((await createGitLastModifiedResolver(repository)("content/old article.mdx"))?.toISOString()).toBe(rewrite);
+  });
+
+  it("counts the words a patch changes inside its hunks, not the file header", () => {
+    expect(changedWordsOfPatch("--- a/x.mdx\n+++ b/x.mdx\n@@ -1 +1 @@\n-old words\n+new words here\n~\n plain")).toBe(
+      5,
+    );
+    expect(
+      parseFileHistory("\u0001abc 2026-01-01T00:00:00Z\n\n@@ -1 +1 @@\n-a\n+b\n\u0001def 2025-01-01T00:00:00Z\n"),
+    ).toEqual([
+      { commit: "abc", date: "2026-01-01T00:00:00Z", changedWords: 2 },
+      { commit: "def", date: "2025-01-01T00:00:00Z", changedWords: 0 },
+    ]);
   });
 
   it("rejects the shallow boundary that Git presents as an old file's modification", async () => {
@@ -159,7 +194,7 @@ describe("Git content modification dates", () => {
   });
 
   it("treats special characters in content paths literally", async () => {
-    await commit("content/[draft].mdx", "Literal path", "2026-01-05T10:00:00.000Z");
+    await commit("content/[draft].mdx", page("Literal path"), "2026-01-05T10:00:00.000Z");
     await commit("content/d.mdx", "Similar path", "2026-01-06T10:00:00.000Z");
 
     expect((await createGitLastModifiedResolver(repository)("content/[draft].mdx"))?.toISOString()).toBe(

@@ -1,5 +1,5 @@
 ---
-title: "Unified CRM Inbox for Email and Social Channels"
+title: "Unified Inbox for Email, LinkedIn and WhatsApp in Your CRM"
 description: "One CRM inbox for Gmail, Outlook, IMAP, LinkedIn, WhatsApp, Instagram and Telegram: each conversation on its client, replies drafted. Cloud from Pro."
 featureName: Unified CRM Inbox
 
@@ -10,7 +10,7 @@ acquisition:
   role: hub
   primaryIntent: One CRM inbox for supported channels
   metadata:
-    title: "Unified CRM Inbox for Email and Social Channels"
+    title: "Unified Inbox for Email, LinkedIn and WhatsApp in Your CRM"
     description: "One CRM inbox for Gmail, Outlook, IMAP, LinkedIn, WhatsApp, Instagram and Telegram: each conversation on its client, replies drafted. Cloud from Pro."
   proof:
     factReferences:
@@ -41,9 +41,9 @@ acquisition:
     locale: en
     referenceSystemVersion: customermates-marketing-visuals@8
     source:
-      headline: "One inbox for every client conversation. Reply to each one."
+      headline: "Unified inbox: every client conversation in one place, each on its client"
       body: "Email and LinkedIn threads, plus WhatsApp, Instagram and Telegram, sit on the client they belong to. See who is waiting on you, review the drafted reply and send it. Customermates Cloud, from Pro."
-      checksum: fnv1a-40c2cf20
+      checksum: fnv1a-f8614288
     kind: brand-illustration
     pathway: converge
     placements:
@@ -117,7 +117,7 @@ sections:
         description: "The contact relationship bridges conversation and pipeline context. A single conversation can also be linked to a record such as a deal."
 
 hero:
-  title: "One inbox for every client conversation. Reply to each one."
+  title: "Unified inbox: every client conversation in one place, each on its client"
   description: "Email and LinkedIn threads, plus WhatsApp, Instagram and Telegram, sit on the client they belong to. See who is waiting on you, review the drafted reply and send it. Customermates Cloud, from Pro."
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup?job=followup
@@ -171,6 +171,10 @@ The supported set does not include SMS or telephony. Provider behavior and attac
 
 Conversation context can surface through its contact relationship, so the contact and its connected CRM records are the main bridge to pipeline context. Under **Conversation records**, **Link record** also attaches a single conversation to a record such as a deal.
 
+## Unified inbox or shared inbox: what is the difference?
+
+A unified inbox brings the channels of one person together, here email, LinkedIn, WhatsApp, Instagram and Telegram in one list. A shared inbox lets several people work one mailbox. Customermates does the first from Pro, and from Business you can share a whole connected account with colleagues (plans on the [pricing page](/pricing)).
+
 ## Personal and shared account access
 
 | Cloud plan | Included connected accounts    | Shared accounts |
@@ -194,13 +198,17 @@ Pro users can share individual threads with CRM teammates. Sharing an entire con
 
 ## Inbox, MCP and approval boundaries
 
-The Customermates [MCP server](/docs/mcp) includes tools for supported messaging work, including reading threads and activities, managing drafts, triaging conversations and sending replies. Its instructions tell compatible clients to request explicit confirmation before a send, but the MCP endpoint does not add a second approval gate after the client calls the tool. Verify the client-side review step before granting messaging access.
+The Customermates [MCP server](/docs/mcp) includes tools for supported messaging work, including reading threads and activities, managing drafts, triaging conversations and sending replies. Its instructions tell compatible clients to request explicit confirmation before a send, but the MCP endpoint does not add a second approval gate after the client calls the tool. Verify the client-side review step before granting messaging access. To read LinkedIn conversations from Claude, see [connect LinkedIn to Claude](/features/claude-linkedin); for the whole workspace, [CRM for Claude](/features/claude-crm).
 
 Every paid cloud plan includes a Mate entitlement and a monthly hosted-AI credit allowance per active user. When Mate is enabled in the hosted environment, it can work with eligible inbox tools under the current user's permissions and its own confirmation controls. External MCP clients instead use the customer's model provider and do not consume the hosted allowance.
 
 ## Calendar boundary
 
 Supported connected accounts show their calendars on entitled cloud plans. From Pro, you schedule meetings into your own connected Google or Microsoft calendar and offer booking pages; other provider events stay read-only in Customermates.
+
+## Outlook in the unified inbox
+
+Outlook connects like any other channel: connect the account and its threads appear on the matching contact, next to LinkedIn or WhatsApp if you connected those. There is no add-in to install and no sidebar in Outlook; you see the CRM details in Customermates, and mail you send from Outlook lands in the same thread. Outlook contacts are not synchronized, and calendar events are read-only. The inbox needs Pro or higher on Customermates Cloud, with [[commercial.entitlement.pro.includedAccountsPerUser]] connected account per user on Pro. See the [pricing page](/pricing).
 
 ## Cloud and self-hosted editions
 

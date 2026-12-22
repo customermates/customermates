@@ -13,7 +13,7 @@ sections:
   visual:
     kind: os
   steps:
-    title: "In drei Schritten verbunden"
+    title: "LinkedIn mit Claude verbinden in drei Schritten"
     items:
       - title: "Testphase starten und LinkedIn verbinden"
         description: "Registrieren Sie sich und verbinden Sie in der Einrichtung Ihr LinkedIn-Konto. Ihre Gespräche kommen herein und sind standardmäßig nur für Sie sichtbar. Die Testphase läuft [[commercial.trial.days]] Tage und braucht keine Kreditkarte."
@@ -23,7 +23,7 @@ sections:
         description: "Claude öffnet die Anmeldeseite von Customermates. Geben Sie den Zugriff frei und fragen Sie Claude, welche LinkedIn-Gespräche auf Ihre Antwort warten."
 
 hero:
-  title: "Ihr LinkedIn-Postfach in Claude"
+  title: "LinkedIn mit Claude verbinden: Ihr Postfach als Konnektor"
   description: "Verbinden Sie Ihr LinkedIn-Konto mit Customermates und fügen Sie Customermates in Claude als Konnektor hinzu. Claude sieht dann, welche Gespräche auf Ihre Antwort warten, entwirft die Antwort aus dem Kundendatensatz, und Sie senden sie. Serveradresse: https://customermates.com/api/v1/mcp"
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup?job=agent
@@ -41,7 +41,18 @@ cta:
   hint: "✓ Keine Kreditkarte benötigt ✓ Erste [[commercial.trial.days]] Tage kostenlos"
 ---
 
-Um LinkedIn mit Claude zu verbinden, brauchen Sie etwas dazwischen: Claude hat keinen eigenen LinkedIn-Konnektor. Customermates ist ein CRM mit Posteingang. Sie verbinden Ihr LinkedIn-Konto einmal damit, und Claude erreicht den Posteingang über den Konnektor von Customermates. Ihre Gespräche, die Personen darin und Ihre Notizen zu jedem Kunden sind dann eine Frage in Claude entfernt.
+Um LinkedIn mit Claude zu verbinden, brauchen Sie etwas dazwischen: Im Verzeichnis von Claude gibt es keinen Konnektor für Ihre eigenen LinkedIn-Gespräche. Customermates ist ein CRM mit Posteingang. Sie verbinden Ihr LinkedIn-Konto einmal damit, und Claude erreicht den Posteingang über den Konnektor von Customermates. Ihre Gespräche, die Personen darin und Ihre Notizen zu jedem Kunden sind dann eine Frage in Claude entfernt. So fassen Sie bei jedem Kundengespräch nach: Claude zeigt Ihnen, welche noch offen sind.
+
+## LinkedIn mit Claude verbinden auf einen Blick
+
+| | |
+|---|---|
+| Serveradresse | `https://customermates.com/api/v1/mcp` |
+| Wo Sie sie in Claude eintragen | Customize › Connectors › Add › Add custom connector, danach bei Customermates anmelden |
+| LinkedIn-Kontotypen | LinkedIn Classic, auch mit Sales Navigator und Recruiter |
+| Tarife | MCP steckt in jedem Tarif; das LinkedIn-Postfach braucht Pro, [[commercial.price.pro.monthly]] pro Nutzer und Monat, monatlich abgerechnet ([Preise](/pricing)) |
+| Testphase | [[commercial.trial.days]] Tage Pro, ohne Karte |
+| Limits | Ein vorsichtiges Anfragebudget für LinkedIn, siehe [Limits für Nachrichten](/docs/messaging-rate-limits) |
 
 ## Was Sie Claude fragen können
 
@@ -63,6 +74,20 @@ Derselbe Konnektor deckt auch Ihre E-Mails ab, sobald Sie ein Postfach verbinden
 
 Die ausführliche Beschreibung der LinkedIn-Seite, auch zu Sales Navigator, finden Sie unter [LinkedIn-Integration](/features/linkedin-integration).
 
+## Gibt es einen offiziellen LinkedIn-Konnektor für Claude?
+
+Wir haben das [Konnektoren-Verzeichnis von Claude](https://claude.com/connectors) am 21. Dezember 2026 nach LinkedIn durchsucht (Stand 21. Dezember 2026). Es listet Werkzeuge, die mit LinkedIn arbeiten, etwa Taplio und Typefully zum Veröffentlichen sowie Werbe- und Analysewerkzeuge, und einen Eintrag „LinkedIn Hiring Pro“, beschrieben als Entwurf, Prüfung und Veröffentlichung einer kostenlosen LinkedIn-Stellenanzeige aus Claude heraus. Einen Eintrag, der Claude Zugriff auf Ihre eigenen LinkedIn-Gespräche gibt, haben wir nicht gefunden; das Verzeichnis ändert sich oft, schauen Sie also auch selbst nach. Customermates geht anders vor: Ihr LinkedIn-Konto wird mit dem Posteingang von Customermates verbunden, und Customermates fügen Sie in Claude als benutzerdefinierten Konnektor hinzu.
+
+## LinkedIn-MCP-Server oder verbundenes Postfach: Was ist der Unterschied?
+
+| | LinkedIn-MCP-Server | Verbundenes Postfach bei Customermates |
+|---|---|---|
+| Was Claude sieht | Profil- und Suchdaten von LinkedIn, wie der Server sie abruft | Ihre eigenen Gespräche, die Personen darin und Ihre Notizen zu jedem Kunden |
+| Wie Claude Zugriff bekommt | Läuft auf Ihrem Rechner und nutzt Ihre eigene Browser-Sitzung | Sie verbinden Ihr LinkedIn-Konto einmal mit dem Posteingang von Customermates; Claude meldet sich am Konnektor an |
+| Was es darf | Hängt vom Server ab | Gespräche lesen, Datensätze aktualisieren, Entwürfe speichern; Sie senden, Nachricht für Nachricht. Kein Scraping, keine Automatisierung, kein Massenversand |
+
+Zwei quelloffene LinkedIn-MCP-Server, in ihren eigenen Worten (gelesen am 21. Dezember 2026): [stickerdaniel/linkedin-mcp-server](https://github.com/stickerdaniel/linkedin-mcp-server) beschreibt sich als „open-source MCP server that connects LinkedIn to Claude, Codex, Cursor and any other MCP client“, läuft auf Ihrem Rechner mit Ihrer eigenen Browser-Sitzung und warnt: „Automated access may violate LinkedIn's terms and can lead to account restrictions“. [felipfr/linkedin-mcpserver](https://github.com/felipfr/linkedin-mcpserver) lässt KI-Agenten nach eigener Aussage mit LinkedIn-Daten „interagieren“, etwa Profile suchen und Jobs finden. Wir haben keinen von beiden getestet.
+
 ## Was es kostet
 
 Die Testphase läuft [[commercial.trial.days]] Tage im Tarif Pro und braucht keine Kreditkarte. Danach kostet Pro [[commercial.price.pro.monthly]] pro Nutzer und Monat und enthält [[commercial.entitlement.pro.includedAccountsPerUser]] verbundenes Konto pro Nutzer. Ohne Abonnement wechselt der Workspace in den kostenlosen Tarif: Das CRM bleibt, der Posteingang nicht. Der Konnektor selbst kostet nichts extra, und Claude rechnet seine Nutzung über Ihren Claude-Tarif ab.
@@ -71,11 +96,14 @@ Claude bietet benutzerdefinierte Konnektoren in jedem Tarif an; der kostenlose T
 
 ## Wer es betreibt
 
-Customermates ist ein unabhängiges Produkt. Es steht in keiner Verbindung zu Anthropic oder LinkedIn und wird von ihnen weder unterstützt noch gesponsert. Der Quellcode des CRM ist unter der Sustainable Use License einsehbar (nicht Open Source), und die Cloud-Datenbank ist in der AWS-Region Frankfurt konfiguriert. Die [Liste der Unterauftragsverarbeiter](/subprocessors) nennt alle beteiligten Anbieter, auch den, der Ihr LinkedIn-Konto anbindet.
+Customermates ist ein unabhängiges Produkt. Es steht in keiner Verbindung zu Anthropic oder LinkedIn und wird von ihnen weder unterstützt noch gesponsert. Customermates ist Open Source unter der Sustainable Use License, und die Cloud-Datenbank ist in der AWS-Region Frankfurt konfiguriert. Die [Liste der Unterauftragsverarbeiter](/subprocessors) nennt alle beteiligten Anbieter, auch den, der Ihr LinkedIn-Konto anbindet.
 
 <Faq>
+<FaqItem question="Kann ich LinkedIn kostenlos mit Claude verbinden?">
+Zum Teil. Der MCP-Konnektor funktioniert in jedem Tarif, auch im kostenlosen, und der kostenlose Tarif von Claude erlaubt einen benutzerdefinierten Konnektor. Das LinkedIn-Postfach braucht Pro: Die Testphase dauert [[commercial.trial.days]] Tage Pro ohne Karte, danach kostet Pro [[commercial.price.pro.monthly]] pro Nutzer und Monat. Siehe [Preise](/pricing).
+</FaqItem>
 <FaqItem question="Hat Claude einen offiziellen LinkedIn-Konnektor?">
-Nein. Claude erreicht LinkedIn-Gespräche nur über einen Konnektor, den jemand anderes bereitstellt. Bei Customermates stammen die Gespräche aus dem LinkedIn-Konto, das Sie selbst verbinden, und Claude liest sie über den Konnektor von Customermates.
+Wir haben keinen für Ihre eigenen LinkedIn-Gespräche gefunden (Verzeichnis gelesen am 21. Dezember 2026). Claude erreicht LinkedIn-Gespräche nur über einen Konnektor, den jemand anderes bereitstellt. Bei Customermates stammen die Gespräche aus dem LinkedIn-Konto, das Sie selbst verbinden, und Claude liest sie über den Konnektor von Customermates.
 </FaqItem>
 <FaqItem question="Kann Claude LinkedIn-Nachrichten für mich senden?">
 Claude kann einen Entwurf in Ihrem Posteingang bei Customermates speichern und eine einzelne Nachricht senden, wenn Sie es dazu auffordern. Customermates weist Claude an, vorher nachzufragen; Ihre Tool-Berechtigungen in Claude entscheiden, ob es das tut. Massennachrichten und Sequenzen gibt es nicht.

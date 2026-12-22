@@ -23,7 +23,7 @@ sections:
         description: "Sagen Sie Claude, was Sie verkaufen und wie Sie arbeiten. Claude schlägt Ihre Listen, Ihre Pipeline und Ihre Nachfass-Schritte vor und legt sie im Workspace an, sobald Sie zustimmen."
 
 hero:
-  title: "Das CRM, in dem Ihr Claude arbeitet"
+  title: "CRM für Claude: das CRM, in dem Ihr Claude arbeitet"
   description: "Customermates ist ein CRM, das Claude über einen Konnektor liest und pflegt: Kunden, Deals, Aufgaben und, sobald Sie sie verbinden, Ihre E-Mail- und LinkedIn-Gespräche. Serveradresse: https://customermates.com/api/v1/mcp"
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup?job=agent
@@ -42,6 +42,22 @@ cta:
 ---
 
 Ein CRM-MCP-Server ist der Teil eines CRM, den ein KI-Client wie Claude über das Model Context Protocol (MCP) aufruft, um Datensätze selbst zu lesen und zu ändern, statt dass Sie Text aus dem CRM herauskopieren. Customermates hat einen solchen Server eingebaut, in jedem Tarif und bei Self-Hosting; in Claude fügen Sie ihn als Konnektor mit der Adresse https://customermates.com/api/v1/mcp hinzu. Das macht Customermates zu einem CRM für Claude: Claude schlägt einen Kunden nach, liest das letzte Gespräch, aktualisiert den Deal und schreibt die nächste Aufgabe, im selben Workspace, den Ihr Team im Browser öffnet, und die Nutzung läuft über Ihren eigenen Claude-Tarif.
+
+## CRM für Claude auf einen Blick
+
+| | |
+|---|---|
+| Serveradresse | `https://customermates.com/api/v1/mcp` |
+| So verbindet sich Claude | Benutzerdefinierter Konnektor mit Anmeldung in Claude; API-Schlüssel für Claude Code |
+| Anzahl der Tools | [[derived.mcp.tools.total]] |
+| Was Claude liest und schreibt | Datensätze, Listen, Felder und Ansichten mit Ihren Rechten; Suche in der Wissensdatenbank; Gespräche und Entwürfe, sobald ein Kanal verbunden ist |
+| Tarife | MCP in jedem Tarif. Free: [[commercial.limit.free.apiRequestsPerMinute]] Anfragen pro Minute und [[commercial.limit.free.apiRequestsPerDay]] pro Tag je Workspace. Der Posteingang ab Pro |
+| Preis | Starter [[commercial.price.starter.monthly]], Pro [[commercial.price.pro.monthly]] pro Nutzer und Monat, monatlich abgerechnet ([Preise](/pricing)) |
+| Testphase | [[commercial.trial.days]] Tage Pro, ohne Karte |
+| Selbst hosten | Open-Source-Kern, ohne Posteingang und Mate |
+| Wer es betreibt | Customermates, ein unabhängiges Produkt, nicht mit Anthropic verbunden |
+
+Mit dem Konnektor fassen Sie bei jedem Kundengespräch nach, direkt aus Claude heraus. Wie Sie Claude mit Postfach und Kalender verbinden, zeigt [Claude mit Outlook und Gmail verbinden](/blog/claude-outlook-gmail).
 
 ## Was Sie Claude fragen können
 
@@ -65,9 +81,13 @@ Die technische Seite mit allen Tools des Konnektors steht in der [MCP-Anleitung]
 
 Die Testphase läuft [[commercial.trial.days]] Tage im Tarif Pro und braucht keine Kreditkarte. Bezahlte Tarife beginnen bei [[commercial.price.starter.monthly]] pro Nutzer und Monat für das CRM mit dem Konnektor; der Posteingang für E-Mail und LinkedIn gehört zu Pro für [[commercial.price.pro.monthly]]. Ohne Abonnement wechselt der Workspace in den kostenlosen Tarif für [[commercial.limit.free.maxMembers]] Person und [[commercial.limit.free.maxRecords]] Datensätze. Der Konnektor kostet nichts extra, und Claude rechnet seine Nutzung über Ihren Claude-Tarif ab.
 
+## Welche CRMs funktionieren mit Claude?
+
+Mehrere CRMs bieten einen Claude-Konnektor an, darunter HubSpot, Close, Attio und Pipedrive; sie unterscheiden sich im Tarif, darin, was Claude ändern darf, und darin, was es erreicht. Den Vergleich finden Sie unter [CRMs mit Claude-Konnektor im Vergleich](/blog/claude-crm).
+
 ## Wer es betreibt
 
-Customermates ist ein unabhängiges Produkt. Es steht in keiner Verbindung zu Anthropic und wird von Anthropic weder unterstützt noch gesponsert. Der Quellcode des CRM ist unter der Sustainable Use License einsehbar, die Community Edition lässt sich selbst hosten; die Cloud-Datenbank ist in der AWS-Region Frankfurt konfiguriert, und die [Liste der Unterauftragsverarbeiter](/subprocessors) nennt alle beteiligten Anbieter.
+Customermates ist ein unabhängiges Produkt. Es steht in keiner Verbindung zu Anthropic und wird von Anthropic weder unterstützt noch gesponsert. Customermates ist Open Source unter der Sustainable Use License, die Community Edition lässt sich selbst hosten; die Cloud-Datenbank ist in der AWS-Region Frankfurt konfiguriert, und die [Liste der Unterauftragsverarbeiter](/subprocessors) nennt alle beteiligten Anbieter.
 
 <Faq>
 <FaqItem question="Funktioniert es auch mit ChatGPT und anderen KI-Clients?">

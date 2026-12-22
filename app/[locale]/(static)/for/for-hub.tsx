@@ -83,6 +83,7 @@ export async function generateForHubMetadata(locale: string, pageNumber: number)
     route: "/for",
     descriptionSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
     titleSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
+    noindex: pageNumber > 1,
   });
 }
 

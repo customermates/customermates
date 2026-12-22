@@ -47,7 +47,11 @@ export const PUBLIC_ROUTES_SEO = [
 
 type PublicSeoRoute = (typeof PUBLIC_ROUTES_SEO)[number];
 
-const NOINDEX_ROUTE_SET: ReadonlySet<string> = new Set<string>([...NOINDEX_PUBLIC_ROUTES, "/docs/openapi/:slug"]);
+const NOINDEX_ROUTE_SET: ReadonlySet<string> = new Set<string>([
+  ...NOINDEX_PUBLIC_ROUTES,
+  "/docs/openapi/:slug",
+  "/features/all",
+]);
 
 export function isNoindexPublicRoute(route: string): boolean {
   return NOINDEX_ROUTE_SET.has(route);

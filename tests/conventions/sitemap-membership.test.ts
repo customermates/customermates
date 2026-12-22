@@ -37,10 +37,15 @@ describe("sitemap membership", () => {
     }
   });
 
-  it("withholds nothing beyond the authentication routes", () => {
-    // The sitemap losing a content route is as much a defect as it gaining an auth route.
+  it("withholds nothing beyond the authentication routes and the list-only feature hub", () => {
+    // The sitemap losing a content route is as much a defect as it gaining an auth route. /features/all only lists
+    // the feature pages the sitemap already carries (2026-12-21: noindex, follow).
     const withheld = PUBLIC_ROUTES_SEO.filter((route) => !SITEMAP_CONTENT_ROUTES.includes(route));
-    expect(withheld.every((route) => route.startsWith("/auth/")), `withheld: ${withheld.join(", ")}`).toBe(true);
+    expect(
+      withheld.every((route) => route.startsWith("/auth/") || route === "/features/all"),
+      `withheld: ${withheld.join(", ")}`,
+    ).toBe(true);
+    expect(isNoindexPublicRoute("/features/all")).toBe(true);
   });
 
   it("never submits a route that only redirects", () => {
