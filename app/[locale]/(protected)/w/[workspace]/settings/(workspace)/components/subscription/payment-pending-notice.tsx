@@ -1,5 +1,7 @@
 "use client";
 
+import type { BillingProvider } from "@/core/config/environment";
+
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -7,10 +9,11 @@ import { Spinner } from "@/components/ui/spinner";
 
 type Props = {
   isLoading?: boolean;
+  provider?: BillingProvider;
   onAbandon: () => void;
 };
 
-export function PaymentPendingNotice({ isLoading, onAbandon }: Props) {
+export function PaymentPendingNotice({ isLoading, provider, onAbandon }: Props) {
   const t = useTranslations();
 
   return (
@@ -22,7 +25,9 @@ export function PaymentPendingNotice({ isLoading, onAbandon }: Props) {
 
       <p className="text-sm font-semibold">{t("CheckoutPending.title")}</p>
 
-      <p className="text-x-sm max-w-md text-subdued">{t("CheckoutPending.description")}</p>
+      <p className="text-x-sm max-w-md text-subdued">
+        {provider === "stripe" ? t("CheckoutPending.descriptionStripe") : t("CheckoutPending.description")}
+      </p>
 
       <Button
         className="h-auto px-0 py-1"
