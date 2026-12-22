@@ -393,23 +393,19 @@ describeDatabase("PrismaAgentJobRepo", () => {
        VALUES ($1, $2, 'ops', $3, $4, true, CURRENT_TIMESTAMP)`,
       [quietRunner, companyId, `hash-${quietRunner}`, ownerId],
     );
-    const queued = await enqueue({ runtime: "runner", promptUntrusted: true });
+    const untrusted = await enqueue({ runtime: "runner", promptUntrusted: true });
     const onQuiet = await enqueue({ runtime: "runner", pinnedRunnerId: quietRunner });
     const now = new Date();
     const timeoutAt = new Date(now.getTime() + HOUR);
-    await repo().claimUnscoped({
-      companyId,
-      runtime: "runner",
-      jobId: onQuiet.id,
-      runnerId: quietRunner,
-      now,
-      timeoutAt,
-    });
+    const claimAs = (jobId: string, runner: string) =>
+      repo().claimUnscoped({ companyId, runtime: "runner", jobId, runnerId: runner, now, timeoutAt });
+    const open = { promptUntrusted: true, runnerOutwardToolsOff: false };
 
-    expect(await repo().findOutwardStandingUnscoped(companyId, queued.id)).toEqual({
-      promptUntrusted: true,
-      runnerOutwardToolsOff: false,
-    });
+    expect(await repo().findOutwardStandingUnscoped(companyId, untrusted.id)).toEqual(open);
+    expect(await claimAs(untrusted.id, runnerId)).toMatchObject({ id: untrusted.id, runnerId });
+    expect(await claimAs(onQuiet.id, quietRunner)).toMatchObject({ id: onQuiet.id, runnerId: quietRunner });
+
+    expect(await repo().findOutwardStandingUnscoped(companyId, untrusted.id)).toEqual(open);
     expect(await repo().findOutwardStandingUnscoped(companyId, onQuiet.id)).toEqual({
       promptUntrusted: false,
       runnerOutwardToolsOff: true,
