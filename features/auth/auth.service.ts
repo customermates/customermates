@@ -590,6 +590,11 @@ export class AuthService {
   }
 
   async sendVerificationCodeEmail(args: { to: string; code: string }): Promise<void> {
+    if (env.APP_MODE === "self-hosted" && !this.emailService.isConfigured()) {
+      this.emailService.logUnsentConfirmationCode({ ...args, minutes: EMAIL_CODE_EXPIRES_IN_MINUTES });
+      return;
+    }
+
     const t = await getTranslations();
     const locale = await getRequestAppLocale();
     const layoutCopy = await getEmailLayoutCopy(locale);

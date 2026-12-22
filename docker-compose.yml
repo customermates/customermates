@@ -9,12 +9,20 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres-data:/var/lib/postgresql/data
+    # The app applies migrations as it starts; without this wait its first start failed once with P1001 while
+    # PostgreSQL was still initialising and only the restart policy recovered it.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 
   app:
     image: ghcr.io/customermates/customermates:latest
     container_name: customermates-app
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
     environment:
       APP_MODE: self-hosted
@@ -24,6 +32,7 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env to a random value, for example from openssl rand -hex 32}
       SECRET_BOX_KEY: ${SECRET_BOX_KEY:-}
       CRON_SECRET: ${CRON_SECRET:-}
+      SELF_HOSTED_SCHEDULER: ${SELF_HOSTED_SCHEDULER:-}
       TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-}
       RESEND_OPERATOR_EMAIL: ${RESEND_OPERATOR_EMAIL}
       RESEND_API_KEY: ${RESEND_API_KEY}

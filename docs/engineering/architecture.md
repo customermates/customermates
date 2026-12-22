@@ -131,6 +131,8 @@ Local development:
 | `/api/cron/free-plan` | every 5 min | Syncs the pauses that apply to workspaces on the free plan | Everything except cloud mode; Preview |
 | `/api/cron/record-deliveries` | every 5 min | Dispatches due record-event processing per workspace, due webhook deliveries, claimable record operations and pending record-file indexing; also sweeps due automation rules, times out agent jobs and notifies about offline runners, sends the instant-notification fallback and, in cloud mode, booking reminders | Demo, Preview |
 
+Self-hosted has no Vercel Cron. The image's start command runs `scripts/self-hosted-scheduler.mjs` in the background next to `yarn start`: once `/api/v1/openapi` answers, it calls `/api/cron/record-deliveries` every five minutes and `/api/cron/lifecycle` once per UTC day from 03:00, the only two routes with self-hosted work. It sends `CRON_SECRET`; when `.env` sets none, the start command exports a random one for that container's lifetime. `SELF_HOSTED_SCHEDULER=off` leaves it out for operators with their own scheduler. `next start` in the self-hosted Playwright target does not run it, so browser tests still trigger cron routes explicitly.
+
 ## Platform map
 
 | System | Responsibility | Authority |

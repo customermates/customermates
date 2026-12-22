@@ -11,7 +11,7 @@ Please make sure to go through the [documentation](https://customermates.com/doc
 2. **Clone the Repository:** Clone your forked repository to your local machine using `git clone`.
 
    ```shell
-   git clone https://github.com/yourusername/customermates.git
+   git clone https://github.com/<your-username>/customermates.git
    cd customermates
    ```
 
@@ -147,4 +147,4 @@ The Customermates team handles changes to these areas itself. Contact us before 
 
 ## Reporting Issues
 
-GitHub issue tracking is disabled on this repository. If you face a problem or have a suggestion, please use the contact options at [customermates.com](https://customermates.com) and provide as much detail as possible. Suspected security vulnerabilities go through private vulnerability reporting on the repository's Security tab, as described in the [security policy](https://github.com/customermates/.github/blob/main/SECURITY.md), never through a public channel.
+GitHub issue tracking is disabled on this repository. If you face a problem or have a suggestion, please use the contact options at [customermates.com](https://customermates.com) and provide as much detail as possible. Suspected security vulnerabilities go through private vulnerability reporting on the repository's Security tab, as described in the [security policy](./SECURITY.md), never through a public channel.

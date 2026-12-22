@@ -16,11 +16,15 @@ const interBoldPromise = readFile(
   join(process.cwd(), "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff"),
 );
 
+const OG_TITLE_MAX_CHARS = 120;
+const OG_DESCRIPTION_MAX_CHARS = 240;
+const OG_CACHE_CONTROL = "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800";
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const rawTitle = searchParams.get("title")?.trim() || "Customermates";
+  const rawTitle = searchParams.get("title")?.trim().slice(0, OG_TITLE_MAX_CHARS) || "Customermates";
   const title = rawTitle.startsWith("Customermates") ? rawTitle : `Customermates - ${rawTitle}`;
-  const description = searchParams.get("description")?.trim() || undefined;
+  const description = searchParams.get("description")?.trim().slice(0, OG_DESCRIPTION_MAX_CHARS) || undefined;
   const [interRegular, interBold, logoDataUrl] = await Promise.all([
     interRegularPromise,
     interBoldPromise,
@@ -48,6 +52,7 @@ export async function GET(req: Request) {
           weight: 700,
         },
       ],
+      headers: { "Cache-Control": OG_CACHE_CONTROL },
       height: 630,
       width: 1200,
     },

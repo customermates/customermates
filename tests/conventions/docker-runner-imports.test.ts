@@ -163,6 +163,19 @@ describe("Docker runner stage", () => {
     expect(command).toContain("npx prisma migrate deploy && yarn workflow:setup && exec yarn start");
   });
 
+  // Self-hosted has no Vercel Cron: without a caller, date automations, digest emails and Trash cleanup never ran.
+  it("starts the scheduler next to the app unless the operator turns it off", () => {
+    const command = /^CMD\s+\[(.+)\]\s*$/mu.exec(stage.slice(stage.lastIndexOf("\nCMD ")))?.[1] ?? "";
+
+    expect(stage).toMatch(
+      /^COPY\s+--from=builder\s+\/app\/scripts\/self-hosted-scheduler\.mjs\s+\.\/scripts\/self-hosted-scheduler\.mjs\s*$/mu,
+    );
+    expect(command).toContain('case \\"${SELF_HOSTED_SCHEDULER:-on}\\" in off|OFF|Off|false|FALSE|False|0) ;; *) if');
+    expect(command).toContain("randomBytes(32)");
+    expect(command).toContain("export CRON_SECRET; fi; node scripts/self-hosted-scheduler.mjs & ;; esac;");
+    expect(command.indexOf("self-hosted-scheduler.mjs &")).toBeLessThan(command.indexOf("exec yarn start"));
+  });
+
   it("reports its health from the public OpenAPI route without extra packages", () => {
     const healthcheck = /^HEALTHCHECK\s[\s\S]*?CMD\s+\[(.+)\]\s*$/mu.exec(stage);
 

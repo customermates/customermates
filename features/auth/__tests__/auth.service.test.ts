@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { APIError, BASE_ERROR_CODES } from "better-auth";
 import { API_KEY_ERROR_CODES } from "@better-auth/api-key";
 
@@ -66,6 +66,7 @@ import { AuthService } from "@/features/auth/auth.service";
 import { DEFAULT_EMAIL_LAYOUT_COPY } from "@/components/emails/base/email-layout-copy";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { CustomErrorCode } from "@/core/validation/validation.types";
+import { env } from "@/env";
 
 describe("AuthService", () => {
   const service = new AuthService({ send: mocks.send } as never);
@@ -190,6 +191,52 @@ describe("AuthService", () => {
         country: "Germania",
         tagline: "Il CRM source-available per seguire ogni cliente",
       },
+    });
+  });
+
+  describe("confirmation code without a mail provider", () => {
+    const mutableEnv = env as { APP_MODE?: string };
+    const isConfigured = vi.fn();
+    const logUnsentConfirmationCode = vi.fn();
+    const unconfigured = new AuthService({ send: mocks.send, isConfigured, logUnsentConfirmationCode } as never);
+
+    beforeEach(() => {
+      isConfigured.mockReturnValue(false);
+    });
+
+    afterEach(() => {
+      delete mutableEnv.APP_MODE;
+    });
+
+    it("writes the code to the app log on a self-hosted instance, so its operator can confirm the first account", async () => {
+      mutableEnv.APP_MODE = "self-hosted";
+
+      await expect(unconfigured.sendVerificationCodeEmail({ to: "max@example.com", code: "482913" })).resolves.toBe(
+        undefined,
+      );
+
+      expect(mocks.send).not.toHaveBeenCalled();
+      expect(logUnsentConfirmationCode).toHaveBeenCalledWith({ to: "max@example.com", code: "482913", minutes: 15 });
+    });
+
+    it("never logs a code in the cloud, even without a mail provider", async () => {
+      mutableEnv.APP_MODE = "cloud";
+      mocks.send.mockResolvedValue(false);
+
+      await expect(unconfigured.sendVerificationCodeEmail({ to: "max@example.com", code: "482913" })).rejects.toThrow(
+        "The verification email was rejected by the mail provider",
+      );
+      expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
+    });
+
+    it("emails the code on a self-hosted instance with a mail provider", async () => {
+      mutableEnv.APP_MODE = "self-hosted";
+      isConfigured.mockReturnValue(true);
+
+      await unconfigured.sendVerificationCodeEmail({ to: "max@example.com", code: "482913" });
+
+      expect(mocks.send).toHaveBeenCalledTimes(1);
+      expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
     });
   });
 

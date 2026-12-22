@@ -57,6 +57,12 @@ export class EmailService {
     return env.NODE_ENV !== "production" || Boolean(env.RESEND_API_KEY);
   }
 
+  logUnsentConfirmationCode(args: { to: string; code: string; minutes: number }): void {
+    log(`No RESEND_API_KEY is set, so no email goes out. Confirmation code for ${args.to}: ${args.code}`, {
+      validForMinutes: args.minutes,
+    });
+  }
+
   async send(args: SendArgs): Promise<boolean> {
     if (env.NODE_ENV !== "production") {
       log("EMAIL (local only)", {
