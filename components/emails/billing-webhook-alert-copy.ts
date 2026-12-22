@@ -6,7 +6,10 @@ export type BillingWebhookAlertReason =
   | "duplicate"
   | "olderLive"
   | "replaced"
-  | "deletionBlocked";
+  | "deletionBlocked"
+  | "migrationUnbound";
+
+export type BillingAlertProvider = "Lemon Squeezy" | "Stripe";
 
 type AlertCopy = { subject: string; summary: string; action: string; subscription: string; other: string };
 
@@ -82,4 +85,30 @@ export const BILLING_WEBHOOK_ALERT_COPY: Record<BillingWebhookAlertReason, Alert
     subscription: "Unrecorded subscription",
     other: "Further unrecorded subscription",
   },
+  migrationUnbound: {
+    subject: "Lemon Squeezy subscription moved to Stripe without a binding",
+    summary:
+      "Lemon Squeezy reported that it moved a subscription to Stripe, but the workspace could not be bound to the Stripe subscription. The workspace still records the Lemon Squeezy subscription, which Lemon Squeezy no longer bills.",
+    action:
+      "Look up the Stripe subscription in the migration report, then bind it in the operator console or with the rebind script of the cut-over runbook.",
+    subscription: "Lemon Squeezy subscription",
+    other: "Stripe subscription",
+  },
 };
+
+export function billingWebhookAlertCopy(
+  reason: BillingWebhookAlertReason,
+  provider: BillingAlertProvider = "Lemon Squeezy",
+): AlertCopy {
+  const copy = BILLING_WEBHOOK_ALERT_COPY[reason];
+  if (provider === "Lemon Squeezy" || reason === "migrationUnbound") return copy;
+
+  const named = (text: string) => text.replaceAll("Lemon Squeezy", provider);
+  return {
+    subject: named(copy.subject),
+    summary: named(copy.summary),
+    action: named(copy.action),
+    subscription: copy.subscription,
+    other: copy.other,
+  };
+}
