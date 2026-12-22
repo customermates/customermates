@@ -174,6 +174,52 @@ test.describe("ad consent bar on a phone", () => {
     });
   }
 
+  // The landing pages of the running Google Search campaigns: a phone visitor sees the main button and the price
+  // under it on the first screen, without scrolling.
+  test("the running ads' landing pages show the main button and its price on the first phone screen", async ({
+    browser,
+  }) => {
+    test.setTimeout(180_000);
+    const { baseUrl } = localE2eEnvironment();
+    const running = [
+      "/de/features/claude-linkedin",
+      "/en/features/claude-linkedin",
+      "/de/features/claude-crm",
+      "/en/features/claude-crm",
+      "/de/lp/statt-excel",
+    ];
+    for (const viewport of [...PHONES, { width: 360, height: 640 }]) {
+      const context = await browser.newContext({ baseURL: baseUrl, reducedMotion: "reduce", viewport });
+      try {
+        for (const path of running) {
+          const page = await context.newPage();
+          const errors = collectPageErrors(page);
+          await page.goto(`${path}?utm_source=google&utm_medium=cpc&gclid=Cj0Fold_${randomUUID().replaceAll("-", "")}`);
+          await expectHydrated(heroSignup(page));
+          await page.evaluate(() => document.fonts.ready.then(() => undefined));
+          const fold = await page.evaluate(() => {
+            const hero = document.querySelector("[data-consent-keep-clear]");
+            const bottom = (selector: string) => hero?.querySelector(selector)?.getBoundingClientRect().bottom ?? null;
+            return {
+              button: bottom('a[href*="/auth/signup"]'),
+              price: bottom("[data-hero-price-note], [data-ad-landing-price]"),
+              height: window.innerHeight,
+            };
+          });
+          const label = `${viewport.width}x${viewport.height} ${path}`;
+          expect(fold.button, `${label}: main button`).not.toBeNull();
+          expect(fold.price, `${label}: price`).not.toBeNull();
+          expect(fold.button ?? Infinity, `${label}: main button above the fold`).toBeLessThanOrEqual(fold.height);
+          expect(fold.price ?? Infinity, `${label}: price above the fold`).toBeLessThanOrEqual(fold.height);
+          expect(errors, label).toEqual([]);
+          await page.close();
+        }
+      } finally {
+        await context.close();
+      }
+    }
+  });
+
   test("the phone bar shows the whole notice unchanged and the choice still works", async ({ browser }) => {
     const { baseUrl } = localE2eEnvironment();
     const context = await browser.newContext({ baseURL: baseUrl, viewport: { width: 390, height: 844 } });
