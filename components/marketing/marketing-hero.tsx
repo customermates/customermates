@@ -47,7 +47,7 @@ export function MarketingHero({
 
       <HeroParticleField />
 
-      <MarketingContainer className="relative pt-14 pb-10 sm:pt-20 sm:pb-12 lg:pt-24">
+      <MarketingContainer className="relative pt-8 pb-10 sm:pt-20 sm:pb-12 lg:pt-24">
         <div className="mk-enter mx-auto flex max-w-[60rem] flex-col items-center text-center" {...CONSENT_KEEP_CLEAR}>
           {sourceBadge ? (
             <SourceBadge className="mk-hero-chip" />
@@ -59,7 +59,7 @@ export function MarketingHero({
             <AiBadge className="mk-hero-chip mb-[24px]" />
           ) : null}
 
-          <h1 className={eyebrow && !sourceBadge ? "mk-hero mt-6" : "mk-hero mt-4"}>
+          <h1 className={eyebrow && !sourceBadge ? "mk-hero mt-3 sm:mt-6" : "mk-hero mt-3 sm:mt-4"}>
             {titleAccent ? (
               <>
                 {`${title} `}
@@ -71,10 +71,10 @@ export function MarketingHero({
             )}
           </h1>
 
-          <p className="mk-lede mt-6">{description}</p>
+          <p className="mk-lede mt-3 sm:mt-6">{description}</p>
 
           {primary || secondary ? (
-            <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+            <div className="mt-5 flex w-full flex-col items-stretch gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
               {primary ? (
                 <MarketingButton arrow href={primary.href} size="lg">
                   {primary.label}

@@ -119,6 +119,21 @@
   text-wrap: pretty;
 }
 
+/* On a phone the landing hero fits heading, lede, main button and its price line on the first screen,
+   so its heading steps down to the display scale. */
+@media (max-width: 39.99rem) {
+  [data-marketing-hero] .mk-hero {
+    font-size: 2rem;
+    line-height: 1.08;
+    letter-spacing: -0.034em;
+  }
+
+  [data-marketing-hero] .mk-lede {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
 .mk-body {
   font-size: 0.9375rem;
   line-height: 1.6;
