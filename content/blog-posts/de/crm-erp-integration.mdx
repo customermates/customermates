@@ -3,7 +3,7 @@ title: "CRM-ERP-Integration: Architektur und erster Datenfluss"
 description: "CRM und ERP verbinden: Datenhoheit pro Feld, vier Integrationswege, Idempotenz, Abgleich und ein erster Datenfluss, den Sie direkt umsetzen können."
 
 relatedHrefs:
-  - /blog/crm-and-erp
+  - /blog/crm-comparison
   - /features/api
   - /docs/webhooks
   - /features/integrations
@@ -58,6 +58,10 @@ Füllen Sie diese Tabelle für Ihre eigenen Systeme aus, bevor Sie Werkzeuge ver
 | Belege und Zahlungen | ERP | Belegnummer und ein grober Zahlungsstatus, falls der Vertrieb ihn braucht |
 
 Schreiben beide Systeme dasselbe Feld, ist der Konflikt nur eine Frage der Zeit. Legen Sie ein führendes System fest und leiten Sie Korrekturen dorthin. Setzen Sie diese Regel in der Integration durch; nicht jedes CRM bietet ein feldbezogenes Recht, das allein dieses Feld schreibgeschützt macht.
+
+## CRM und ERP: Was ist der Unterschied, und wo beginnt die Schnittstelle?
+
+Ein CRM verwaltet die Menschen, an die Sie verkaufen, und die Deals, an denen Sie arbeiten. Ein ERP verwaltet, was nach dem Verkauf passiert: Aufträge, Lager, Einkauf, Rechnungen, Zahlungen und die Buchhaltung. Die einfachste Trennlinie ist der unterschriebene Deal: Alles davor gehört ins CRM, alles danach ins ERP, und die Schnittstelle ist die Übergabe in genau diesem Moment. Ein kleines Dienstleistungsunternehmen ohne Lager oder Produktion braucht oft gar kein ERP, sondern ein CRM und eine Rechnungssoftware. Customermates ist ein CRM, keine ERP- oder Buchhaltungssoftware: Angebote und Rechnungen gibt es dort nicht, Auftrag und Rechnung liegen also auf der ERP-Seite. Tarife und Preise stehen auf der [Preisseite](/pricing).
 
 ## Vier Wege, CRM und ERP zu verbinden
 
@@ -196,7 +200,7 @@ Bevor aus einem gewonnenen Deal ein ERP-Auftrag wird, liegt das Gespräch, das i
 - Stornierungen, wieder geöffnete Deals und Korrekturen ignorieren;
 - ohne Abgleich und ohne verantwortliche Person für Fehlermeldungen starten.
 
-Worin sich die beiden Systemarten unterscheiden und wann ein kleines Team überhaupt ein ERP braucht, lesen Sie im [Vergleich von CRM und ERP](/blog/crm-and-erp).
+Worin sich die beiden Systemarten unterscheiden, steht im Abschnitt oben; zur CRM-Wahl in einem kleinen Team lesen Sie den [CRM-Ratgeber für kleine Unternehmen](/blog/crm-for-small-business).
 
 ## Häufige Fragen
 

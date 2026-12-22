@@ -22,7 +22,6 @@ const EXPLICIT_BLOG_CLUSTERS = [
   "agentic-crm",
   "ai-in-sales",
   "ai-sales-agent",
-  "crm-and-erp",
   "crm-erp-integration",
   "free-crm",
 ] as const;

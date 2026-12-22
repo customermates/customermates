@@ -15,7 +15,7 @@ const MCP_GROUP_FACTS = Object.fromEntries(
 ) as Record<`mcp.tools.groups.${string}`, number>;
 
 const DERIVED_FACTS = {
-  "mcp.tools.total": MCP_REGISTRY_FACTS.total,
+  "mcp.tools.total": MCP_REGISTRY_FACTS.cloud,
   "mcp.tools.cloud": MCP_REGISTRY_FACTS.cloud,
   "mcp.tools.grouped": MCP_REGISTRY_FACTS.grouped,
   "mcp.tools.alwaysOn": MCP_REGISTRY_FACTS.alwaysOn,

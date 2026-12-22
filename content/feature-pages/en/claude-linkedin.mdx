@@ -13,7 +13,7 @@ sections:
   visual:
     kind: os
   steps:
-    title: "Connected in three steps"
+    title: "How to connect LinkedIn to Claude in three steps"
     items:
       - title: "Start the trial and connect LinkedIn"
         description: "Sign up, then connect your LinkedIn account in the setup. Your conversations come in, private to you by default. The trial runs [[commercial.trial.days]] days and needs no card."
@@ -23,7 +23,7 @@ sections:
         description: "Claude opens the Customermates sign-in page. Approve the access, then ask Claude which LinkedIn conversations are waiting for your reply."
 
 hero:
-  title: "Your LinkedIn inbox in Claude"
+  title: "Connect LinkedIn to Claude: your inbox as a connector"
   description: "Connect your LinkedIn account to Customermates and add Customermates to Claude as a connector. Claude then sees which conversations wait for your reply, drafts the answer from the client's record, and you send it. Server address: https://customermates.com/api/v1/mcp"
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup?job=agent
@@ -41,7 +41,18 @@ cta:
   hint: "✓ No credit card required ✓ First [[commercial.trial.days]] days free"
 ---
 
-To connect LinkedIn to Claude, you need something between the two: Claude has no LinkedIn connector of its own. Customermates is a CRM with an inbox. You connect your LinkedIn account to it once, and Claude reaches the inbox through the Customermates connector. Your conversations, the people in them and your notes on each client are then one question away in Claude.
+To connect LinkedIn to Claude, you need something between the two: Claude's directory lists no connector for your own LinkedIn conversations. Customermates is a CRM with an inbox. You connect your LinkedIn account to it once, and Claude reaches the inbox through the Customermates connector. Your conversations, the people in them and your notes on each client are then one question away in Claude. The promise behind it: you follow up on every client conversation, and Claude shows you which ones are still open.
+
+## Connect LinkedIn to Claude at a glance
+
+| | |
+|---|---|
+| Server address | `https://customermates.com/api/v1/mcp` |
+| Where to add it in Claude | Customize › Connectors › Add › Add custom connector, then sign in to Customermates |
+| LinkedIn account types | LinkedIn Classic, including Sales Navigator and Recruiter |
+| Plans | MCP is in every plan; the LinkedIn inbox needs Pro, [[commercial.price.pro.monthly]] per user a month billed monthly ([pricing](/pricing)) |
+| Trial | [[commercial.trial.days]] days of Pro, no card |
+| Limits | A conservative request budget for LinkedIn, see the [messaging rate limits](/docs/messaging-rate-limits) |
 
 ## What you can ask Claude
 
@@ -63,6 +74,20 @@ The same connector covers your email once you connect a mailbox, so the answer c
 
 The longer description of the LinkedIn side, including Sales Navigator, is on the [LinkedIn integration](/features/linkedin-integration) page.
 
+## Is there an official LinkedIn connector for Claude?
+
+We read the [Claude connectors directory](https://claude.com/connectors) on 21 December 2026 and searched it for LinkedIn. It lists tools that work with LinkedIn, such as Taplio and Typefully for posting, advertising and analytics tools, and an entry named "LinkedIn Hiring Pro" described as drafting, reviewing and posting one free LinkedIn job from Claude. We found no entry that gives Claude access to your own LinkedIn conversations (checked 21 December 2026; the directory changes often, so look there too). What Customermates does instead: your LinkedIn account is connected to the Customermates inbox, and Customermates is added to Claude as a custom connector.
+
+## LinkedIn MCP server or a connected inbox: what is the difference?
+
+| | LinkedIn MCP server | Customermates connected inbox |
+|---|---|---|
+| What Claude sees | Profile and search data from LinkedIn, as the server fetches it | Your own conversations, the people in them and your notes on each client |
+| How it gets access | Runs on your machine and uses your own browser session | You connect your LinkedIn account to the Customermates inbox once; Claude signs in to the connector |
+| What it may do | Depends on the server | Read conversations, update records, save drafts; you send, one message at a time. No scraping, no automation, no mass sending |
+
+Two open source LinkedIn MCP servers, in their own words (read 21 December 2026): [stickerdaniel/linkedin-mcp-server](https://github.com/stickerdaniel/linkedin-mcp-server) calls itself an "open-source MCP server that connects LinkedIn to Claude, Codex, Cursor and any other MCP client", runs on your machine with your own browser session and warns that "automated access may violate LinkedIn's terms and can lead to account restrictions". [felipfr/linkedin-mcpserver](https://github.com/felipfr/linkedin-mcpserver) says it lets AI agents "interact with LinkedIn data", such as searching profiles and finding jobs. We have not tested either.
+
 ## What it costs
 
 The trial runs [[commercial.trial.days]] days on the Pro plan and needs no credit card. After it, Pro costs [[commercial.price.pro.monthly]] per user and month and includes [[commercial.entitlement.pro.includedAccountsPerUser]] connected account per user. If you do not subscribe, the workspace moves to the Free plan: the CRM stays, the inbox does not. The connector itself costs nothing extra, and Claude bills its own usage through your Claude plan.
@@ -71,11 +96,14 @@ Claude offers custom connectors on every plan; its free plan allows one. The [co
 
 ## Who runs it
 
-Customermates is an independent product. It is not affiliated with, endorsed by or sponsored by Anthropic or LinkedIn. The source code of the CRM is available under the Sustainable Use License (not open source), and the cloud database is configured in the AWS Frankfurt region. The [list of subprocessors](/subprocessors) names every provider involved, including the one that connects your LinkedIn account.
+Customermates is an independent product. It is not affiliated with, endorsed by or sponsored by Anthropic or LinkedIn. Customermates is open source under the Sustainable Use License, and the cloud database is configured in the AWS Frankfurt region. The [list of subprocessors](/subprocessors) names every provider involved, including the one that connects your LinkedIn account.
 
 <Faq>
+<FaqItem question="Can I connect LinkedIn to Claude for free?">
+Partly. The MCP connector works in every plan, including Free, and Claude's free plan allows one custom connector. The LinkedIn inbox needs Pro: the trial is [[commercial.trial.days]] days of Pro without a card, and after it Pro costs [[commercial.price.pro.monthly]] per user a month. See [pricing](/pricing).
+</FaqItem>
 <FaqItem question="Does Claude have an official LinkedIn connector?">
-No. Claude reaches LinkedIn conversations only through a connector that someone else provides. With Customermates, the conversations come from the LinkedIn account you connect yourself, and Claude reads them through the Customermates connector.
+We found none for your own LinkedIn conversations (directory read 21 December 2026). Claude reaches them only through a connector that someone else provides. With Customermates, the conversations come from the LinkedIn account you connect yourself, and Claude reads them through the Customermates connector.
 </FaqItem>
 <FaqItem question="Can Claude send LinkedIn messages for me?">
 Claude can save a draft in your Customermates inbox, and it can send one message when you tell it to. Customermates instructs Claude to ask first; your tool permissions in Claude decide whether it does. There are no bulk messages and no sequences.

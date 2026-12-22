@@ -17,7 +17,7 @@ import { readMcpRegistryFacts } from "../mcp-registry-facts";
 describe("derived content tokens", () => {
   it("renders MCP and webhook registry facts", () => {
     const facts = readMcpRegistryFacts();
-    expect(resolveDerivedTokens("[[derived.mcp.tools.total]] tools")).toBe(`${facts.total} tools`);
+    expect(resolveDerivedTokens("[[derived.mcp.tools.total]] tools")).toBe(`${facts.cloud} tools`);
     expect(resolveDerivedTokens("[[derived.mcp.tools.cloud]] tools")).toBe(`${facts.cloud} tools`);
     expect(resolveDerivedTokens("[[derived.mcp.tools.grouped]] grouped")).toBe(`${facts.grouped} grouped`);
     expect(resolveDerivedTokens("[[derived.mcp.tools.alwaysOn]] always-on")).toBe(`${facts.alwaysOn} always-on`);
@@ -63,7 +63,7 @@ describe("derived content tokens", () => {
       }),
     ).toEqual({
       publishedAt,
-      source: `${facts.total} tools`,
+      source: `${facts.cloud} tools`,
     });
     expect(() => resolveDerivedTokens("[[derived.mcp.unknown]]")).toThrow("Unknown");
     expect(() => resolveDerivedTokens("[[derived.mcp.tools.total]")).toThrow("Malformed");

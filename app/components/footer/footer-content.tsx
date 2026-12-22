@@ -187,7 +187,7 @@ export function FooterContent({ appMode, blogPosts = [], className, featureLinks
               </li>
 
               <li>
-                <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href="/features/outlook-integration">
+                <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href="/blog/outlook-crm-integration">
                   {t("NavigationBar.public.providerOutlook")}
                 </AppLink>
               </li>

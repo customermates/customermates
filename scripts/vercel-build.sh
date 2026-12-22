@@ -57,17 +57,28 @@ fi
 # core/fumadocs/git-last-modified.ts omits every date the available history cannot prove.
 # Vercel checks out only the last 10 commits and leaves no usable remote, so a bare
 # `git fetch --unshallow` exits 0 and the clone stays shallow. Fetch the checked-out commit's
-# history from the repository URL instead, without file contents (the resolver reads commits
-# and trees only), and judge the result by the shallow flag rather than the exit status.
+# history from the repository URL instead, without file contents, and judge the result by the
+# shallow flag rather than the exit status. The resolver dates a page by the newest commit that
+# changed more than a few words of it, so it diffs the old versions of content/ files: those
+# blobs (about 40 MB, the full history with every asset is over 1 GB) come in one batched fetch
+# right after, and the resolver never fetches a missing blob itself (GIT_NO_LAZY_FETCH).
 # A failed or slow fetch costs content dates, never the deployment.
 shallow="$(git rev-parse --is-shallow-repository 2>&1 || true)"
 if [[ "$shallow" != "false" ]]; then
+  repo_url=""
   if [[ "${VERCEL_GIT_PROVIDER:-}" == "github" && -n "${VERCEL_GIT_REPO_OWNER:-}" && -n "${VERCEL_GIT_REPO_SLUG:-}" ]]; then
+    repo_url="https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}.git"
     GIT_TERMINAL_PROMPT=0 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 fetch --quiet --no-tags --unshallow --filter=blob:none \
-      "https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}.git" "$(git rev-parse HEAD)" || true
+      "$repo_url" "$(git rev-parse HEAD)" || true
   fi
   if [[ "$(git rev-parse --is-shallow-repository 2>/dev/null)" == "false" ]]; then
     echo "Deepened the Git clone to $(git rev-list --count HEAD) commits for content dates."
+    if [[ -n "$repo_url" ]]; then
+      git rev-list --objects --missing=print HEAD -- content | sed -n 's/^?//p' |
+        GIT_TERMINAL_PROMPT=0 git -c fetch.negotiationAlgorithm=noop -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 \
+          fetch --quiet --no-tags --no-write-fetch-head --filter=blob:none --stdin "$repo_url" ||
+        echo "WARNING: could not fetch the history of content/; pages without a provable content change get no date." >&2
+    fi
   else
     echo "WARNING: could not deepen the Git clone (shallow: ${shallow:-unknown}, provider: ${VERCEL_GIT_PROVIDER:-unset}); content pages keep only the dates the clone can prove." >&2
   fi

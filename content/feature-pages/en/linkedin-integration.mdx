@@ -1,5 +1,5 @@
 ---
-title: "LinkedIn CRM Integration: Conversations and Sales Navigator"
+title: "LinkedIn CRM: Conversations and Sales Navigator on Each Deal"
 description: "LinkedIn CRM integration: chats and Sales Navigator on each deal, email beside them, a reply you send. Compared with folk, Breakcold, Kondo (Nov 2026)."
 featureName: LinkedIn CRM Integration
 
@@ -10,7 +10,7 @@ acquisition:
   role: support
   primaryIntent: LinkedIn CRM integration for messages and Sales Navigator workflows
   metadata:
-    title: "LinkedIn CRM Integration: Conversations and Sales Navigator"
+    title: "LinkedIn CRM: Conversations and Sales Navigator on Each Deal"
     description: "LinkedIn CRM integration: chats and Sales Navigator on each deal, email beside them, a reply you send. Compared with folk, Breakcold, Kondo (Nov 2026)."
   proof:
     factReferences:
@@ -44,9 +44,9 @@ acquisition:
     locale: en
     referenceSystemVersion: customermates-marketing-visuals@8
     source:
-      headline: "LinkedIn CRM integration: follow up on every conversation"
+      headline: "LinkedIn CRM: follow up on every LinkedIn conversation"
       body: "For founders and small sales teams selling on LinkedIn: each conversation sits on its prospect and deal with email beside it, Mate or your own AI client drafts the reply, and you review, edit and send. Cloud only, from Pro. Not a sending, automation or scraping tool for LinkedIn, and no CRM Sync or bulk import."
-      checksum: fnv1a-bb09b69e
+      checksum: fnv1a-e7a5e914
     kind: none
     reason: "The early disclosed inbox demo is route-specific proof; a separate hero illustration would duplicate it."
     selection: explicit
@@ -87,7 +87,7 @@ sections:
         description: "No official CRM Sync, embedded LinkedIn profile, lead feed, bundled continuous enrichment, scraping, bulk import, bulk invites, sequences or mass messaging."
 
 hero:
-  title: "LinkedIn CRM integration: follow up on every conversation"
+  title: "LinkedIn CRM: follow up on every LinkedIn conversation"
   description: "For founders and small sales teams selling on LinkedIn: each conversation sits on its prospect and deal with email beside it, Mate or your own AI client drafts the reply, and you review, edit and send. Cloud only, from Pro. Not a sending, automation or scraping tool for LinkedIn, and no CRM Sync or bulk import."
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup?job=followup
@@ -106,7 +106,7 @@ cta:
   hint: "LinkedIn messaging and Sales Navigator require Cloud Pro or above and the relevant LinkedIn subscription."
 ---
 
-A **LinkedIn CRM integration** puts your LinkedIn conversations on the same record as the person, the deal and the email thread, so you can pick a conversation up where it stopped. In Customermates, a source-available CRM made in Germany, it means three bounded things: supported LinkedIn conversations and InMail in the managed-cloud inbox, next to your CRM records; on-demand profile, post and connection-request operations; and Sales Navigator search and list operations through REST or MCP. It is not LinkedIn CRM Sync, and it is not a sending, automation or scraping tool for LinkedIn: it does not enrich, scrape or bulk import profiles.
+A **LinkedIn CRM integration** puts your LinkedIn conversations on the same record as the person, the deal and the email thread, so you can pick a conversation up where it stopped. In Customermates, an open source CRM made in Germany, it means three bounded things: supported LinkedIn conversations and InMail in the managed-cloud inbox, next to your CRM records; on-demand profile, post and connection-request operations; and Sales Navigator search and list operations through REST or MCP. It is not LinkedIn CRM Sync, and it is not a sending, automation or scraping tool for LinkedIn: it does not enrich, scrape or bulk import profiles.
 
 **How this helps you follow up.** If you sell through LinkedIn conversations, the hard part is rarely the message itself. It is remembering who the person is, which deal the conversation belongs to and what was agreed by email. A LinkedIn conversation goes quiet when nobody remembers what was promised in it. With the thread on the prospect's record, you can read the earlier exchange, see the deal it belongs to, and have Mate or your own AI client save a reply draft in the thread. You edit it and send it from the connected LinkedIn account. Customermates sends individual messages only and runs no sequences or bulk invites.
 
@@ -174,7 +174,7 @@ A customer-run workflow can also call an enrichment provider selected by the cus
 
 ## Sales Navigator: search, lists and CRM handoff
 
-With a connected LinkedIn account and an active Sales Navigator subscription, Customermates exposes a focused set of REST and MCP operations. A user or authorized client can search people or companies from structured filters or a copied Sales Navigator search URL, resolve filter parameters, list or browse existing lead and account lists, and save a result to an existing list.
+With a connected LinkedIn account and an active Sales Navigator subscription, Customermates exposes a focused set of REST and MCP operations. A user or authorized client can search people or companies from structured filters or a copied Sales Navigator search URL, resolve filter parameters, list or browse existing lead and account lists, and save a result to an existing list. To read your own LinkedIn conversations from Claude, see how to [connect LinkedIn to Claude](/features/claude-linkedin); the [CRM for Claude](/features/claude-crm) page covers the rest of the workspace.
 
 A search result can become the input to a **separate** CRM record-creation action. That second operation still needs explicit field mapping, validation and deduplication. It is not an automatic import, synchronization, lead feed or background enrichment process.
 
@@ -196,6 +196,25 @@ A search result can become the input to a **separate** CRM record-creation actio
   workflow must decide what to map, check whether the record already exists and
   obtain the permissions required for the CRM write.
 </AcquisitionCallout>
+
+## How to export LinkedIn connections, and what the export leaves out
+
+LinkedIn's own export gives you the people you are connected to, not the conversations. The steps below follow LinkedIn's help page [Export connections from LinkedIn](https://www.linkedin.com/help/linkedin/answer/a566336), checked 21 December 2026. LinkedIn's menus change, so compare them with the help page.
+
+1. Click the **Me** icon at the top of your LinkedIn homepage and select **Settings & Privacy**.
+2. Click **Data privacy** in the left pane.
+3. Under **How LinkedIn uses your data**, click **Get a copy of your data**.
+4. Select **Download larger data archive**, which includes connections, verifications, contacts, account history and more, then select **Request archive**.
+5. LinkedIn sends an email to your primary email address with a link to download your data.
+
+What to know about the file, according to the same help page:
+
+- Connection data comes as CSV or vCard. Neither format supports all characters, so languages with extended character sets, such as Chinese, Japanese or Hebrew, are not supported.
+- Some email addresses are missing. You only see the email address of connections who allowed their connections to see or download it.
+- You cannot export a list of contacts who are not 1st-degree connections.
+- The help page does not list the columns of the connections file, so open the file and check its header row before you import it.
+
+To bring the CSV into Customermates, use the import on a record list (**More actions › Add from file**), pick the file and match its columns to your fields in the mapping assistant. Check the preview, import organizations before contacts, and test with a few rows first. An import cannot be undone. The file gives you people; it brings no messages. Conversations come through the connected inbox, which is included from Pro: connect your LinkedIn account and the threads appear on the matching contact. See [pricing](/pricing) for plans. Follow up on every conversation from there, not from the export.
 
 ## Customermates versus LinkedIn's official CRM Sync
 
@@ -222,10 +241,10 @@ folk, Breakcold and Kondo are three tools people compare for LinkedIn conversati
 | What it does with LinkedIn | Conversations and InMail from a connected account, next to the CRM record. Profiles and Sales Navigator searches on request. Individual messages only | The folkX Chrome extension logs a thread's messages as interactions, one thread at a time ([help article](https://help.folk.app/en/articles/7177488-track-linkedin-interactions)); it captures LinkedIn and Sales Navigator contacts, in bulk from a search too ([LinkedIn page](https://www.folk.app/linkedin-crm)) | Says DMs, InMails, connection requests and Sales Navigator threads sync on their own and you reply from Breakcold; says it is not a scraper ([LinkedIn page](https://www.breakcold.com/crm/crm-for-linkedin)) | A DM inbox with labels, reminders, snippets and notes, and a Sales Navigator inbox on Business ([site](https://www.trykondo.com/)). Says it does not automate and keeps your inbox on your computer |
 | Email beside it | Gmail, Outlook and IMAP threads in the same inbox, from Pro | Email and calendar sync from the Standard plan ([pricing](https://www.folk.app/pricing)) | Gmail, Outlook and IMAP, full threads, in the same inbox | Email is not among the platforms it lists (LinkedIn, WhatsApp, iMessage, Telegram, Instagram, Signal, X, Facebook Messenger) |
 | Deal or next step | Your own lists and stages; a person or an agent links a conversation to a deal on purpose. A dated next step is a date field you add, and an automation can remind you when it is reached | Pipeline views on every plan, the Deals object on Premium, and reminders | Pipelines with custom stages; its page says deals advance and tasks are created from conversation signals | Labels, reminders and notes on each chat; the deal lives in the CRM it syncs to, such as HubSpot or Salesforce, from Business ([CRM integrations](https://www.trykondo.com/feature/crm-integration)) |
-| Source code | Source-available CRM (Sustainable Use License, not open source); the connected LinkedIn inbox is Cloud only, not in self-hosted installs | No source repository or open-source licence named on its site | No open-source CRM named on its site; its GitHub holds MIT-licensed MCP and plugin repositories | No source repository or open-source licence named on its site |
+| Source code | Open source CRM (Sustainable Use License); the connected LinkedIn inbox is Cloud only, not in self-hosted installs | No source repository or open-source licence named on its site | No open-source CRM named on its site; its GitHub holds MIT-licensed MCP and plugin repositories | No source repository or open-source licence named on its site |
 | Price model | Pro [[commercial.price.pro.monthly]] per user per month, billed monthly, with a [[commercial.trial.days]]-day trial on the first workspace. LinkedIn and Sales Navigator subscriptions are extra | Standard $30 (€27), Premium $60 (€54), Enterprise from $100 (€83) per member per month, billed monthly; less when billed yearly ([pricing](https://www.folk.app/pricing)) | X1 $49, X5 $99, X20 $199 per seat per month, billed monthly; the plans differ in AI usage, and each seat includes two connected accounts ([pricing](https://www.breakcold.com/pricing)) | Basic $28, Business $36, Enterprise $52 per user per month, shown billed annually ([pricing](https://www.trykondo.com/pricing)) |
 
-**Pick Kondo** when the job is a faster LinkedIn DM inbox and you already have a CRM it can sync to. **Pick Breakcold** when having LinkedIn threads land on the right record without a person linking them is the point. **Pick folk** when you capture contacts from the browser, in bulk from a search too, and log conversations as you go; the [full comparison of Customermates and folk](/compare/folk) goes further. **Pick Customermates** when you want LinkedIn beside email on the client record, a drafted reply that you review and send, and a source-available CRM underneath. Customermates is the wrong choice if you need threads matched to records with nobody linking them, bulk contact capture from searches or LinkedIn outreach automation.
+**Pick Kondo** when the job is a faster LinkedIn DM inbox and you already have a CRM it can sync to. **Pick Breakcold** when having LinkedIn threads land on the right record without a person linking them is the point. **Pick folk** when you capture contacts from the browser, in bulk from a search too, and log conversations as you go; the [full comparison of Customermates and folk](/compare/folk) goes further. **Pick Customermates** when you want LinkedIn beside email on the client record, a drafted reply that you review and send, and an open source CRM underneath. Customermates is the wrong choice if you need threads matched to records with nobody linking them, bulk contact capture from searches or LinkedIn outreach automation.
 
 ## Can a team share one LinkedIn inbox, and what does it cost?
 
@@ -243,7 +262,7 @@ The [allowance per plan](/docs/app-profile#how-many-channels-can-i-connect) is o
 
 ## MCP, Mate and approval boundaries
 
-An external AI client can call the permitted messaging and Sales Navigator tools through the Customermates [MCP server](/docs/mcp), using your own AI provider. The MCP instructions tell compatible clients to request confirmation before a send or destructive action, but the server does not add a second confirmation after an authorized client calls the tool. Review the client's confirmation behavior, the user's workspace permissions and the connected account before enabling write access.
+An external AI client can call the permitted messaging and Sales Navigator tools through the Customermates [MCP server](/docs/mcp), using your own AI provider. How to connect your LinkedIn conversations to Claude is described in [Connect LinkedIn to Claude](/features/claude-linkedin). The MCP instructions tell compatible clients to request confirmation before a send or destructive action, but the server does not add a second confirmation after an authorized client calls the tool. Review the client's confirmation behavior, the user's workspace permissions and the connected account before enabling write access.
 
 Cloud plans include a Mate entitlement and hosted-AI credit allowance. When Mate is enabled in the hosted environment, it can use eligible tools under the user's permissions and the plan allowance. Mate sends a message as soon as you ask it to send, so ask for a draft when you want to review first. Mate is not available in self-hosted installations. External MCP clients use their own model provider and subscription and do not consume those credits. Both paths still enforce the user's workspace permissions, plan entitlements and connected-account prerequisites.
 

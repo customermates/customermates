@@ -85,10 +85,17 @@ describe("Vercel build safety", () => {
 
     // Vercel's clone has no usable remote, so a bare `git fetch --unshallow` exits 0 and deepens
     // nothing. Only an explicit URL deepens it, and only the shallow flag proves that it did.
-    expect(fetches).toHaveLength(1);
-    expect(fetches[0]).toContain('"https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}.git"');
+    expect(fetches).toHaveLength(2);
+    expect(script).toContain('repo_url="https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}.git"');
+    expect(fetches[0]).toContain('"$repo_url"');
     expect(fetches[0]).toContain("--unshallow --filter=blob:none");
     expect(fetches[0]).toMatch(/\|\| true$/u);
+    // The content history the lastmod resolver diffs comes in one batched blob fetch after a proven deepen; a failure
+    // only warns.
+    expect(fetches[1]).toContain("--filter=blob:none --stdin \"$repo_url\"");
+    expect(fetches[1]).toMatch(/\|\|$/u);
+    expect(script.indexOf("--stdin")).toBeGreaterThan(script.indexOf("Deepened the Git clone"));
+    expect(script).toContain("could not fetch the history of content/");
     expect(probe).toBeGreaterThan(-1);
     expect(fetch).toBeGreaterThan(probe);
     expect(recheck).toBeGreaterThan(fetch);

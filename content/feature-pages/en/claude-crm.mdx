@@ -23,7 +23,7 @@ sections:
         description: "Tell Claude what you sell and how you work. Claude proposes your lists, pipeline and follow-ups, and builds them in the workspace once you agree."
 
 hero:
-  title: "The CRM your Claude works in"
+  title: "CRM for Claude: the CRM your Claude works in"
   description: "Customermates is a CRM that Claude reads and updates through a connector: clients, deals, tasks and, once you connect them, your email and LinkedIn conversations. Server address: https://customermates.com/api/v1/mcp"
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup?job=agent
@@ -42,6 +42,22 @@ cta:
 ---
 
 A CRM MCP server is the part of a CRM that an AI client such as Claude calls through the Model Context Protocol (MCP) to read and change records itself, instead of you copying text out of the CRM. Customermates has one built in, on every plan and on self-hosted instances, and in Claude you add it as a connector with the address https://customermates.com/api/v1/mcp. That makes it a CRM for Claude: Claude looks up a client, reads the last conversation, updates the deal and writes the next task, in the same workspace your team opens in the browser, and its usage runs on your own Claude plan.
+
+## CRM for Claude at a glance
+
+| | |
+|---|---|
+| Server address | `https://customermates.com/api/v1/mcp` |
+| How Claude connects | Custom connector with sign-in in Claude; API key for Claude Code |
+| Number of tools | [[derived.mcp.tools.total]] |
+| What Claude reads and writes | Records, lists, fields and views with your permissions; Knowledge Base search; conversations and drafts once a channel is connected |
+| Plans | MCP in every plan. Free: [[commercial.limit.free.apiRequestsPerMinute]] requests a minute and [[commercial.limit.free.apiRequestsPerDay]] a day per workspace. The inbox from Pro |
+| Price | Starter [[commercial.price.starter.monthly]], Pro [[commercial.price.pro.monthly]] per user a month, billed monthly ([pricing](/pricing)) |
+| Trial | [[commercial.trial.days]] days of Pro, no card |
+| Self-hosting | Open source core, without inbox and Mate |
+| Who runs it | Customermates, an independent product, not affiliated with Anthropic |
+
+With the connector, you follow up on every client conversation from inside Claude.
 
 ## What you can ask Claude
 
@@ -65,9 +81,13 @@ The technical side, with every tool the connector offers, is in the [MCP guide](
 
 The trial runs [[commercial.trial.days]] days on the Pro plan and needs no credit card. Paid plans start at [[commercial.price.starter.monthly]] per user and month for the CRM with the connector; the inbox for email and LinkedIn is part of Pro at [[commercial.price.pro.monthly]]. Without a subscription the workspace moves to the Free plan for [[commercial.limit.free.maxMembers]] person and [[commercial.limit.free.maxRecords]] records. The connector costs nothing extra, and Claude bills its own usage through your Claude plan.
 
+## Which CRMs work with Claude?
+
+Several CRMs offer a Claude connector, among them HubSpot, Close, Attio and Pipedrive, and they differ in plan, in what Claude may change and in what it can reach. The comparison is in [CRMs with a Claude connector compared](/blog/claude-crm); if you are leaving Attio, see [Attio alternatives compared](/compare/attio-alternative).
+
 ## Who runs it
 
-Customermates is an independent product. It is not affiliated with, endorsed by or sponsored by Anthropic. The source code of the CRM is available under the Sustainable Use License and the Community Edition can be self-hosted; the cloud database is configured in the AWS Frankfurt region, and the [list of subprocessors](/subprocessors) names every provider involved.
+Customermates is an independent product. It is not affiliated with, endorsed by or sponsored by Anthropic. Customermates is open source under the Sustainable Use License and the Community Edition can be self-hosted; the cloud database is configured in the AWS Frankfurt region, and the [list of subprocessors](/subprocessors) names every provider involved.
 
 <Faq>
 <FaqItem question="Does it work with ChatGPT and other AI clients too?">

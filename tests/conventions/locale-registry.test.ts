@@ -125,7 +125,7 @@ describe("locale registry", () => {
   });
 
   it("round-trips locale-prefixed paths through buildLocalePath and stripLocalePrefix", () => {
-    const paths = ["/", "/pricing", "/blog/best-crm-software", "/docs/openapi/create-contact", "/auth/signin"];
+    const paths = ["/", "/pricing", "/blog/crm-systems", "/docs/openapi/create-contact", "/auth/signin"];
 
     for (const locale of ROUTING_LOCALES) {
       for (const path of paths) {

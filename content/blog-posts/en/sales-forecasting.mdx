@@ -1,6 +1,6 @@
 ---
-title: "Sales Forecasting: Methods, Formulas and a Worked Example"
-description: "Sales forecasting estimates the revenue a team will win in a period. Weighted pipeline, win rate and run-rate on one worked example, plus a CRM field map."
+title: "How to Create a Sales Forecast: Methods, Formulas, Example"
+description: "How to create a sales forecast: list the deals that can close, weight each by its stage's win rate, check against run-rate. Formulas and a worked example."
 
 relatedHrefs:
   - /blog/sales-pipeline
@@ -25,7 +25,7 @@ blogPost:
 
 # Sales Forecasting: How to Forecast Revenue From Your Pipeline
 
-Sales forecasting is estimating how much revenue your team will win in a future period, usually the next month or quarter, from the deals in your pipeline and your own results so far. For a small B2B team the practical method is a weighted pipeline: multiply each open deal's amount by the win probability of its stage, add up the deals expected to close in the period, and add what you have already won.
+To create a sales forecast, list the deals that can close in the period with amount and close date, weight each by the win rate of its stage, add them up and check the total against your run-rate. Below: a worked example with eight deals, three methods side by side and the formulas for a spreadsheet. Customermates shows the weighted pipeline value and keeps a dated next step on every deal, so the close dates you forecast from stay current; it has no forecasting module. Plans and prices: [pricing](/en/pricing).
 
 This guide works that out on eight example deals, compares the result with a win-rate method and a run-rate method side by side, and lists the fields a deal record needs so you can rebuild the forecast in any spreadsheet. Customermates publishes this guide; the section on forecasting in Customermates is labelled as ours and says plainly what the product does not do.
 
@@ -176,7 +176,7 @@ An optional twelfth field is a forecast category (Commit, Best case, Pipeline) t
 
 ## How to forecast sales in Customermates
 
-This section describes our own product. Customermates is a source-available [CRM for sales teams](/blog/crm-for-sales), made in Germany. It calculates a weighted pipeline and charts it; it does not predict. Here is the setup for the worked example.
+This section describes our own product. Customermates is an open source [CRM for sales teams](/blog/crm-for-sales), made in Germany. It calculates a weighted pipeline and charts it; it does not predict. Here is the setup for the worked example.
 
 <Steps>
   <Step title="Set the stage probabilities">In **Data model**, open Deals and the **Stage** field, and set **Probability %** on each option. A preview shows the effect on existing deals and widgets before you save. Weighted value is a calculated field on deals: **Value** × probability ÷ 100. If your list was set up by hand, check that it exists and add it if not. The [core concepts](/docs/concepts#how-does-a-weighted-pipeline-work) explain the calculation.</Step>

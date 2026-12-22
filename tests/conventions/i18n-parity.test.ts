@@ -100,7 +100,6 @@ function isLocaleInvariantTemplate(message: string): boolean {
 const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   // Dutch keeps these loanwords, product names and units as English does (record, filter, tone of voice).
   "nl:AgentChat.activity.counted.records",
-  "nl:SourceBadge.label",
   "nl:Common.filters.palette.appliedCount",
   "nl:ConnectedAccountsCard.channels.linkedinClassic",
   "nl:ConnectedAccountsCard.channels.linkedinRecruiter",
@@ -136,7 +135,6 @@ const ALLOWED_SOURCE_IDENTICAL_TRANSLATIONS = new Set([
   "pl:DocsSidebar.openapi",
   "pl:OnboardingWizard.ai.choices.claudeDesktop",
   "pl:OnboardingWizard.ai.choices.openai",
-  "pl:SourceBadge.label",
   // German dashboards abbreviate quarters with Q, as in English.
   "de:RecordWidgets.quarterLabel",
   // "Configuration" is the French word as well.

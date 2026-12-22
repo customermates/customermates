@@ -41,6 +41,7 @@ export async function generateCompareHubMetadata(locale: string, pageNumber: num
     route: "/compare",
     descriptionSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
     titleSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
+    noindex: pageNumber > 1,
   });
 }
 

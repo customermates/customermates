@@ -10,7 +10,7 @@ relatedHrefs:
   - /for/coaches
 
 hero:
-  title: "CRM für Berater: nachfassen, bevor ein Angebot verstummt"
+  title: "CRM für Berater: bei jedem Angebot nachfassen"
   description: "Angebote verstummen, während Sie liefern. LinkedIn- und E-Mail-Verläufe liegen beim Kunden, Mate entwirft die Antwort und den nächsten Schritt, und Sie prüfen und senden sie. Zeiterfassung und Rechnungen bleiben in Ihren Tools."
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup?job=followup
@@ -148,9 +148,9 @@ useCases:
       visual: playbook
 ---
 
-Ein Angebot geht raus, der Kunde meldet sich nicht, und die nächste Nachricht landet auf LinkedIn, während Sie mitten in der Umsetzung stecken. Ein **CRM für Berater** hält dann Kunde, Ansprechpartner und Mandat an einem Datensatz zusammen, damit Sie sehen, welche Beziehung diese Woche eine Antwort braucht. Customermates ist ein KI-CRM mit einsehbarem Quellcode aus Deutschland. In Customermates Cloud ab dem Tarif Pro liegen die E-Mail- und LinkedIn-Verläufe beim Kunden. Mate, oder Ihr eigener KI-Agent über MCP, entwirft die Antwort und den nächsten Schritt, und Sie prüfen, bearbeiten und senden. Es deckt die Akquise ab. Zeiterfassung, Rechnungsstellung, das Schreiben von Angeboten und Projektabwicklung bleiben in anderen Tools.
+Ein Angebot geht raus, der Kunde meldet sich nicht, und die nächste Nachricht landet auf LinkedIn, während Sie mitten in der Umsetzung stecken. Ein **CRM für Berater** hält dann Kunde, Ansprechpartner und Mandat an einem Datensatz zusammen, damit Sie sehen, welche Beziehung diese Woche eine Antwort braucht. Customermates ist ein Open-Source-KI-CRM aus Deutschland. In Customermates Cloud ab dem Tarif Pro liegen die E-Mail- und LinkedIn-Verläufe beim Kunden. Mate, oder Ihr eigener KI-Agent über MCP, entwirft die Antwort und den nächsten Schritt, und Sie prüfen, bearbeiten und senden. Es deckt die Akquise ab. Zeiterfassung, Rechnungsstellung, das Schreiben von Angeboten und Projektabwicklung bleiben in anderen Tools.
 
-Sie suchen eher eine CRM-Beratung, also jemanden, der ein CRM in Ihrem Unternehmen auswählt und einführt? Dann ist unser [Leitfaden zur CRM-Einführung](/blog/crm-implementation) der bessere Einstieg. Für Finanzberater gibt es eine eigene Seite: [CRM für Finanzberater](/for/financial-advisors).
+Sie suchen eher eine CRM-Beratung, also jemanden, der ein CRM in Ihrem Unternehmen auswählt und einführt? Dann ist unser [Leitfaden zur CRM-Einführung](/blog/crm-implementation) der bessere Einstieg. Wie eine [Wiedervorlage](/blog/tickler-file) für offene Angebote funktioniert, erklärt unser Ratgeber. Für Finanzberater gibt es eine eigene Seite: [CRM für Finanzberater](/for/financial-advisors).
 
 <ArticleSummary title="Auf einen Blick">
   <SummaryItem label="Passt zu">
@@ -259,7 +259,15 @@ Mate ist der Assistent in Customermates Cloud. Er nutzt gehostete KI-Credits, di
 
 Mate sendet, wenn Sie ihn zum Senden auffordern. Bitten Sie deshalb um einen Entwurf, wenn Sie vorher lesen möchten. Löschungen, Importe und Änderungen an Zugriffsrechten warten immer auf Ihre Freigabe. Eine [Routine](/docs/app-routines) lässt Mate nach Zeitplan oder bei einer Änderung an einem Datensatz arbeiten, zum Beispiel jeden Montag: Mandate in „Angebot gesendet“ suchen, deren Datum für den nächsten Schritt überschritten ist, und zu jedem einen Antwortentwurf speichern. Der Beispiel-Workspace hat zwei: Eine ergänzt vor jedem Kalendertermin des Tages ein kurzes Briefing im Mandat, die andere legt eine Aufgabe für enge Kontakte an, die Sie seit zwei Monaten nicht getroffen haben. Eine Routine gehört einem Nutzer und sieht, was dieser Nutzer sieht. Starter enthält [[commercial.entitlement.starter.includedRoutinesPerUser]] Routine pro Nutzer, Pro [[commercial.entitlement.pro.includedRoutinesPerUser]].
 
-Lieber mit dem eigenen KI-Client? Verbinden Sie Claude, ChatGPT oder einen anderen Client über [MCP](/docs/mcp). Das funktioniert in jedem Tarif und auch selbst gehostet; die Modellnutzung rechnet Ihr KI-Anbieter ab. Der Client liest und ändert die Datensätze, die Ihre Rolle erlaubt.
+Lieber mit dem eigenen KI-Client? Verbinden Sie Claude, ChatGPT oder einen anderen Client über [MCP](/docs/mcp). Das funktioniert in jedem Tarif und auch selbst gehostet; die Modellnutzung rechnet Ihr KI-Anbieter ab. Der Client liest und ändert die Datensätze, die Ihre Rolle erlaubt. Mehr dazu unter [CRM für Claude](/features/claude-crm); Ihre LinkedIn-Gespräche lesen Sie dort über [LinkedIn mit Claude verbinden](/features/claude-linkedin).
+
+## CRM für Dienstleister: Beratungen, Agenturen und Beratungsfirmen
+
+Ein CRM für Dienstleister deckt den Teil der Arbeit ab, der vor dem Mandat liegt: den Kunden und die Menschen um ihn, die Verkaufschance mit Phase und Wert und den nächsten Schritt. Beratungen, [Agenturen](/for/agencies) und andere Beratungsfirmen teilen dieses Muster, und eine Einzelpraxis teilt es auch, wie es für [Freelancer und Selbstständige](/for/freelancers) beschrieben ist. Jede Firma wählt ihre eigenen Phasen, Felder und Sprache.
+
+Customermates hält Beziehung, Verkaufschance und nächsten Schritt an einem Ort, ab Pro mit den E-Mail- und LinkedIn-Gesprächen daneben. Es ersetzt nicht die Werkzeuge, die die Arbeit ausführen und abrechnen: Projektpläne, Zeiterfassung, Auslastung, Angebote und Rechnungen bleiben in Fachsystemen. Wenn eine Übergabe sinnvoll ist, verbinden [REST und Webhooks](/features/api) oder ein separat betriebener [n8n-Workflow](/features/workflow-automation) beide Seiten.
+
+Phasen können eine Wahrscheinlichkeit tragen, und der gewichtete Pipeline-Wert ist der Deal-Wert mal diese Wahrscheinlichkeit. Er ist eine Prüfhilfe, die Sie selbst festlegen, keine Prognose. Pläne und Preise stehen auf der [Preisseite](/pricing).
 
 ## Zusammenarbeit mit Partnern und freien Mitarbeitern
 

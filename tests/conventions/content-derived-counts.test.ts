@@ -125,7 +125,9 @@ describe("counts stated in content derive from product source", () => {
     expect(registered.size).toBeGreaterThan(0);
     expect(registered.size).toBe(ALL_MCP_TOOLS.length);
     expect(MCP_TOOL_COUNT, `${REGISTRY_FILE} must bind every active tool once`).toBe(registered.size);
-    expect(Number(resolveDerivedToken("mcp.tools.total"))).toBe(MCP_TOOL_COUNT);
+    // Pages state the count the cloud offers, the same figure llms.txt prints for the cloud.
+    expect(Number(resolveDerivedToken("mcp.tools.total"))).toBe(Number(resolveDerivedToken("mcp.tools.cloud")));
+    expect(Number(resolveDerivedToken("mcp.tools.total"))).toBe(MCP_TOOL_COUNT - MCP_ADDRESS_LOOKUP_TOOLS.length);
     expect(Number(resolveDerivedToken("mcp.tools.cloud"))).toBe(
       countMcpTools(ALL_MCP_TOOLS.filter((tool) => !MCP_ADDRESS_LOOKUP_TOOLS.includes(tool))),
     );

@@ -38,7 +38,7 @@ sections:
         description: "Kein Lead-Scoring, keine Datenanreicherung, keine automatische Zuweisung, keine E-Mail-Sequenzen."
 
 hero:
-  title: "Lead-Management: Bei jedem Lead nachfassen"
+  title: "Lead-Management-Software für kleine Teams: jeder Lead mit einem datierten nächsten Schritt"
   description: "Jeder Lead als Kontakt mit Phase, Quelle und allen E-Mails, LinkedIn- und WhatsApp-Nachrichten daneben. Sie sehen, welche Leads auf Sie warten, und lassen Mate das Nachfassen zur Prüfung entwerfen. Mit Formularen, ohne Scoring."
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup?job=followup
@@ -82,6 +82,19 @@ Für eine Beratung, eine Agentur oder ein gründergeführtes Unternehmen mit ein
 - **Aus einer Tabelle.** Speichern Sie Ihre Liste als .xlsx-Datei und nutzen Sie **Weitere Aktionen › Aus Datei hinzufügen**, erst die Organisationen, dann die Kontakte. Leads, die Ihnen ein externer Dienstleister für Leadgenerierung liefert, übernehmen Sie auf demselben Weg.
 - **Aus einem Formular auf Ihrer Website.** Ihr Formular-Tool oder ein separater [n8n-Workflow](/features/workflow-automation) ruft die REST-API auf und legt den Kontakt mit seiner Quelle an. Customermates hat auch eigene öffentliche Formulare mit Link oder Einbettungscode, die den Datensatz direkt anlegen.
 - **Über Ihren KI-Client.** Claude, ChatGPT oder ein anderer MCP-Client legt Kontakte aus einer E-Mail-Signatur oder einer Teilnehmerliste an, mit [[derived.mcp.tools.total]] verfügbaren Tools.
+
+## Lead-Tracker: von der Tabelle zur Liste mit nächstem Schritt
+
+Ein Lead-Tracker ist meist eine Tabelle: eine Zeile pro Lead, eine Spalte für die Quelle, eine für den Status und eine Notiz, wie es weitergeht. Das funktioniert, bis die Liste länger wird, als eine Person im Kopf behält, eine zweite Person mitschreibt oder das eigentliche Gespräch in einem Postfach liegt, von dem die Tabelle nichts weiß. Dann schlafen Leads ein, weil niemand sieht, wer auf wen wartet.
+
+Der Umzug in Customermates dauert einen Nachmittag:
+
+1. Speichern Sie die Tabelle als .xlsx-Datei und importieren Sie sie über **Weitere Aktionen › Aus Datei hinzufügen**. Der Zuordnungsassistent ordnet Ihre Spalten den Feldern zu; Excel, CSV und JSON lassen sich importieren.
+2. Machen Sie aus der Statusspalte das Phasenfeld und aus der Herkunftsspalte ein Einzelauswahlfeld **Quelle**.
+3. Legen Sie ein Datumsfeld für den nächsten Schritt an, zum Beispiel **Nächster Schritt am**, und eine gespeicherte Ansicht mit den Leads, deren Datum heute oder früher ist. Ein datierter nächster Schritt ist ein normales Datumsfeld; eingebaute Fälligkeitsdaten an Aufgaben hat Customermates nicht.
+4. Ab Pro verbinden Sie Ihr Postfach, damit E-Mail-, LinkedIn- und WhatsApp-Nachrichten am Lead stehen und die letzte Nachricht neben dem Datum sichtbar ist.
+
+Der Unterschied zur Tabelle ist der nächste Schritt: Jeder Lead trägt ein Datum, und eine Ansicht zeigt, was fällig ist. Die Liste sagt Ihnen, wem Sie antworten müssen, statt zu warten, bis Sie danach scrollen. Pläne und Preise stehen auf der [Preisseite](/pricing).
 
 ## Einrichtung am Beispiel einer Beratung mit drei Personen
 
@@ -133,7 +146,7 @@ Diese Seite wird von Customermates veröffentlicht. Die Angaben zu anderen Anbie
 | Unqualifizierte Leads getrennt von Deals, mit Umwandlungsschritt | Die Leads Inbox von Pipedrive |
 | Kostenloser Einstieg für bis zu 3 Nutzer, mit Webformularen | Die kostenlose Edition von Zoho CRM, bis zu 5.000 Datensätze |
 | Eine Agentur für Leadgenerierung, die Leads an ihre Kunden übergibt | noCRM, das qualifizierte Leads in Kunden-Pipelines überträgt |
-| Ein kleines Team, dessen Leads als Gespräche ankommen, mit KI und selbst hostbarem CRM mit einsehbarem Quellcode | Customermates |
+| Ein kleines Team, dessen Leads als Gespräche ankommen, mit KI und selbst hostbarem Open-Source-CRM | Customermates |
 
 ## Was es kostet
 

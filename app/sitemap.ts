@@ -5,8 +5,6 @@ import { notFound } from "next/navigation";
 
 import { env } from "@/env";
 import { assembleSitemap, latestDate, resolvePageLastModified } from "@/core/seo/sitemap";
-import { hubPageCountForSource, hubPageHref } from "@/core/seo/hub-pagination";
-import { LANDING_HUBS } from "@/core/seo/landing-hubs";
 import { isRetiredRoutePath } from "@/core/seo/route-aliases";
 import {
   MARKETING_LOCALES,
@@ -75,18 +73,6 @@ function collectLocalizedRoutes(): LocalizedRoute[] {
         routePath: route,
         lastModified: resolvePageLastModified(page.data),
       });
-    }
-
-    for (const hub of LANDING_HUBS) {
-      const source = ROUTE_SOURCE_MAP[hub.detailRoute].source;
-      const pageCount = hubPageCountForSource(source);
-
-      for (let page = 2; page <= pageCount; page++) {
-        push({
-          locale,
-          routePath: hubPageHref(hub.hubPath, page),
-        });
-      }
     }
   }
 

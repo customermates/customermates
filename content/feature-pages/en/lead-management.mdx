@@ -38,7 +38,7 @@ sections:
         description: "No lead scoring, enrichment, automatic assignment or email sequences."
 
 hero:
-  title: "Lead management: follow up on every lead"
+  title: "Lead management software for small teams: every lead with a dated next step"
   description: "Keep each lead as a contact with a stage, a source and every email, LinkedIn or WhatsApp message beside it. See which leads are waiting on you and let Mate draft the follow-up for your review. Public forms, no scoring."
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup?job=followup
@@ -82,6 +82,19 @@ For a consultancy, an agency or a founder who gets a few dozen enquiries a month
 - **From a spreadsheet.** Save your list as an .xlsx workbook and use **More actions › Add from file**. Import organizations first, then contacts. A lead list bought from or built by an outside lead generation agency comes in the same way.
 - **From a website form you already run.** Your form tool or a separate [n8n workflow](/features/workflow-automation) calls the REST API and creates the contact with its source value. Customermates also has its own public forms, with a link or an embed snippet, that create the record directly.
 - **From your AI client.** Claude, ChatGPT or another MCP client can create contacts from a pasted email signature or event list, with [[derived.mcp.tools.total]] tools available.
+
+## Lead tracker: from a spreadsheet to a list with a next step
+
+A lead tracker is usually a spreadsheet: one row per lead, a column for the source, a column for the status and a note about what happens next. It works until the list grows past what one person remembers, a second person edits it, or the real conversation lives in an inbox the sheet knows nothing about. Then leads go quiet, because nothing shows who is waiting on whom.
+
+Moving the tracker into Customermates takes an afternoon:
+
+1. Save the sheet as an .xlsx workbook and import it with **More actions › Add from file**. The mapping assistant matches your columns to fields, and you can import Excel, CSV or JSON.
+2. Turn the status column into the stage field and the origin column into a **Source** single choice field.
+3. Add a date field for the next step, for example **Next step on**, and a saved view that lists the leads whose date is today or earlier. A dated next step is a normal date field; Customermates has no built-in due dates on tasks.
+4. From Pro, connect your inbox so the email, LinkedIn or WhatsApp messages sit on the lead, and the last thing said is visible next to the date.
+
+The difference to the spreadsheet is the next step: every lead carries a date, and a view shows what is due, so the list tells you whom to answer instead of waiting for you to scroll. Plans and prices are on the [pricing page](/pricing).
 
 ## Setting it up: a three-person consultancy
 
@@ -133,7 +146,7 @@ Customermates publishes this page. Vendor details were checked on 8 October 2026
 | Unqualified leads kept apart from deals, with a convert step | Pipedrive's Leads Inbox |
 | A free start for up to 3 users, with web forms | Zoho CRM's free edition, up to 5,000 records |
 | A lead generation agency handing leads to its clients | noCRM, which transfers qualified leads into client pipelines |
-| A small team whose leads arrive as conversations and that wants AI and a self-hostable, source-available CRM | Customermates |
+| A small team whose leads arrive as conversations and that wants AI and a self-hostable, open source CRM | Customermates |
 
 ## What it costs
 

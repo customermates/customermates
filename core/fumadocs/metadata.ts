@@ -23,6 +23,7 @@ type GenerateMetadataParams = {
   descriptionSuffix?: string;
   titleSuffix?: string;
   type?: "article" | "website";
+  noindex?: boolean;
 };
 export function generateMetadataFromMeta({
   canonicalPath,
@@ -32,11 +33,14 @@ export function generateMetadataFromMeta({
   descriptionSuffix,
   titleSuffix,
   type = "website",
+  noindex: pageNoindex = false,
 }: GenerateMetadataParams): Metadata {
   const { source, path: mappedPath } = ROUTE_SOURCE_MAP[route];
   const path = mappedPath.map((part) => (part.startsWith(":") ? (params[part.slice(1)] ?? part) : part));
-  const noindex = isNoindexPublicRoute(route);
-  const metadataLocale = noindex && !isContentPathname(route) && !isContentLocale(locale) ? DEFAULT_LOCALE : locale;
+  const routeNoindex = isNoindexPublicRoute(route);
+  const noindex = routeNoindex || pageNoindex;
+  const metadataLocale =
+    routeNoindex && !isContentPathname(route) && !isContentLocale(locale) ? DEFAULT_LOCALE : locale;
   const routePath = buildRoutePath(route, params);
   const publicPath = canonicalPath ?? routePath;
   const page =

@@ -42,6 +42,7 @@ export async function generateBlogHubMetadata(locale: string, pageNumber: number
     route: "/blog",
     descriptionSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
     titleSuffix: pageNumber > 1 ? t("Common.pageNumber", { page: pageNumber }) : undefined,
+    noindex: pageNumber > 1,
   });
 }
 

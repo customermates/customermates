@@ -147,6 +147,10 @@ Den E-Mail-Verlauf aus diesem Ereignis lesen. Bei Newslettern, automatischen Ben
 
 Credit-Verbrauch: Jeder gestartete Lauf verbraucht Credits, auch wenn Mate entscheidet, dass nichts zu tun ist. Bei vier Läufen pro Stunde zu je höchstens 10 Credits liegt die Obergrenze bei 40 Credits pro Stunde. Wegen des Wartefensters bekommt eine zweite E-Mail innerhalb von fünf Minuten nach einem Laufstart keinen eigenen Lauf. Eine E-Mail, die eintrifft, während noch ein Lauf arbeitet, wird ebenfalls übersprungen, und nach vier Läufen in einer Stunde lösen weitere E-Mails in dieser Stunde keinen Lauf mehr aus. Das Wartefenster können Sie über Mate verkürzen, bis auf null; die Grenze von vier Läufen pro Stunde bleibt. Verstehen Sie die Entwürfe als Hilfe für die meisten E-Mails, nicht als Garantie für jede.
 
+## n8n und Ihr CRM: Was verbunden wird und was in n8n bleibt
+
+Customermates verbindet sich mit einer n8n-Instanz, die Sie selbst betreiben oder abonnieren, über REST, Webhooks, MCP oder den Community-Node; n8n ist nicht enthalten. Der Community-Node läuft mit n8n in Version 2, nicht mit 1.x, und sein Customermates-Trigger braucht ein Webhook-Abonnement, das es im Free-Tarif nicht gibt. REST und MCP bleiben auch dort. Ausführung der Workflows, Zugangsdaten, Zeitpläne, Wiederholungen und jeder angesprochene Anbieter bleiben in n8n, Customermates hält die Datensätze und das Zustellprotokoll der Webhooks. Das [n8n-Handbuch](/docs/n8n) erklärt die Einrichtung, die [Preise](/pricing) zeigen, welcher Tarif Webhooks enthält.
+
 ## Wie schicke ich einen neuen Deal an n8n, Slack oder ein anderes Tool?
 
 Customermates sendet für jeden von [[derived.webhooks.events.total]] Ereignistypen einen JSON-POST: [[derived.webhooks.events.records]] Datensatzereignisse und [[derived.webhooks.events.messaging]] Posteingangsereignisse. Datensatzereignisse gibt es für jede Liste, auch Ihre eigenen. Die Deal-**Phase** ist ein konfigurierbares Einzelauswahl-Feld; ein Phasenwechsel kommt deshalb als `record.updated` für die Liste Deals an, ein neuer Deal als `record.created`. Die [Webhook-Referenz](/docs/webhooks) zeigt jeden Payload.
