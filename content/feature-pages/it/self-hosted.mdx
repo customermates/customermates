@@ -134,7 +134,7 @@ cta:
 
 Customermates è un **CRM self hosted** che puoi eseguire come due servizi Docker Compose: l’applicazione e PostgreSQL 16. Fa al caso tuo quando il tuo team vuole gestire da sé l’infrastruttura del proprio CRM e usare una Community Edition con codice sorgente disponibile. Non è l’edizione self-hosted di ogni funzione di Customermates Cloud.
 
-Un CRM self-hosted (o CRM on premise) gira su server che controlli tu invece che nel cloud del fornitore: decidi dove vivono l’applicazione e il database e ti occupi di aggiornamenti, backup e sicurezza. Quali diritti ti dà la licenza è una questione a parte, trattata nella [guida ai CRM open source e source-available](/docs/licence). Questa pagina tratta il lato operativo per Customermates.
+Un CRM self-hosted (o CRM on premise) gira su server che controlli tu invece che nel cloud del fornitore: decidi dove vivono l’applicazione e il database e ti occupi di aggiornamenti, backup e sicurezza. Quali diritti ti dà la licenza è una questione a parte, trattata nella [pagina della licenza](/docs/licence). Questa pagina tratta il lato operativo per Customermates.
 
 **Dove sta il follow-up.** Il self-hosting tiene sui tuoi server i record dei clienti, le date dei prossimi passi, le dashboard e MCP, così il tuo client IA può leggerli e aggiornarli. Non ha la Posta in arrivo che mette sul cliente le conversazioni LinkedIn ed e-mail e non ha Mate, che scrive le bozze di risposta. Se il motivo per cui vuoi il CRM è il follow-up in bozza sulle conversazioni, parti da Customermates Cloud; il self-hosting calza meglio quando conta di più il controllo su dove girano i dati.
 
@@ -182,9 +182,9 @@ Il file Compose non include n8n, un modello IA, un fornitore per l’invio delle
 
 La [Posta in arrivo unificata del CRM](/features/unified-inbox) è una funzione del cloud gestito da Pro in su. Il self-hosting resta concentrato sulla Community Edition del CRM e sui client MCP esterni.
 
-## Confini tra Community Edition e codice commerciale
+## Customermates è open source o a codice sorgente disponibile? [#open-source-or-source-available]
 
-Il codice di Customermates fuori da `ee/` è sotto Sustainable Use License 1.0: puoi usarlo e modificarlo per le esigenze interne della tua azienda o per scopi non commerciali o personali, e ridistribuirlo solo gratuitamente e senza scopo commerciale. Non puoi rivenderlo né ospitarlo per terzi. Il codice in `ee/` è sotto la Customermates Enterprise License. Leggi `LICENSE.md` ed `ee/LICENSE.md` prima di modificare, ridistribuire o usare il software per il tuo caso.
+A codice sorgente disponibile, non open source nel senso dell’OSI. Il codice di Customermates fuori da `ee/` è sotto Sustainable Use License 1.0: puoi usarlo e modificarlo per le esigenze interne della tua azienda o per scopi non commerciali o personali, e ridistribuirlo solo gratuitamente e senza scopo commerciale. Non puoi rivenderlo né ospitarlo per terzi. Il codice in `ee/` è sotto la Customermates Enterprise License. Leggi `LICENSE.md` ed `ee/LICENSE.md` prima di modificare, ridistribuire o usare il software per il tuo caso.
 
 Questa distinzione conta quando confronti un CRM open source: un repository pubblico da solo non ti dice quale codice puoi usare a quali condizioni. Se stai valutando altri progetti ospitabili da sé, i confronti con [EspoCRM](/compare/espocrm-alternative) e [Twenty](/compare/twenty-alternative) mostrano come differiscono i loro confini di distribuzione e di licenza.
 
@@ -210,8 +210,8 @@ I record si spostano tra installazioni o da un altro CRM come cartelle di lavoro
 ## Domande frequenti
 
 <Faq>
-<FaqItem question="Customermates è interamente open source?">
-No. Il codice è source-available, non open source in senso OSI. Il codice fuori da `ee/` è sotto Sustainable Use License 1.0 (uso interno, non commerciale o personale; ridistribuzione solo gratuita e non commerciale), e il codice in `ee/` è sotto la Customermates Enterprise License. Leggi entrambi i file di licenza per il confine esatto.
+<FaqItem question="Customermates è open source o a codice sorgente disponibile?">
+A codice sorgente disponibile, non open source nel senso dell’OSI. Il codice sorgente è pubblico sotto la Sustainable Use License 1.0: puoi leggerlo, ospitarlo tu stesso per la tua azienda con un numero qualsiasi di utenti e modificarlo per il tuo uso, gratuitamente. Non puoi venderlo, ospitarlo per altri né rivenderlo con il tuo marchio (white label). Se ti serve una licenza open source approvata dall’OSI, i CRM open source come EspoCRM o Twenty sono le alternative. Dettagli: [pagina della licenza nella documentazione](/docs/licence).
 </FaqItem>
 
 <FaqItem question="Il self-hosting include la Posta in arrivo unificata?">

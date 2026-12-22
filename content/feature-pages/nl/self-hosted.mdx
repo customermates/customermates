@@ -134,7 +134,7 @@ cta:
 
 Customermates is een **self hosted CRM** dat je als twee Docker Compose-services draait: de applicatie en PostgreSQL 16. Het past bij een team dat de infrastructuur van zijn CRM zelf wil beheren en de gratis Community Edition (source-available, voor intern gebruik) wil gebruiken. Het is niet de self hosted versie van elke functie van Customermates Cloud.
 
-Een self hosted CRM draait op servers die je zelf beheert in plaats van in de cloud van de leverancier. Je CRM zelf hosten betekent dat jij bepaalt waar de applicatie en de database staan, en dat je updates, back-ups en beveiliging op je neemt. Of de code open source is, is een aparte vraag over licentierechten, die de [gids over open-source CRM](/docs/licence) behandelt. Deze pagina gaat over de praktische kant van Customermates.
+Een self hosted CRM draait op servers die je zelf beheert in plaats van in de cloud van de leverancier. Je CRM zelf hosten betekent dat jij bepaalt waar de applicatie en de database staan, en dat je updates, back-ups en beveiliging op je neemt. Of de code open source is, is een aparte vraag over licentierechten, die de [licentiepagina](/docs/licence) behandelt. Deze pagina gaat over de praktische kant van Customermates.
 
 **Waar follow-up past.** Zelf hosten houdt klantrecords, data van volgende stappen, dashboards en MCP op je eigen servers, zodat je eigen AI-client ze kan lezen en bijwerken. Je krijgt er niet de inbox bij die LinkedIn- en e-mailgesprekken op de klant zet, en ook niet Mate, die de antwoorden voor je opstelt. Is opgestelde follow-up op gesprekken de reden dat je een CRM zoekt, begin dan in Customermates Cloud. Zelf hosten past beter als controle over de plek waar de data draait zwaarder weegt.
 
@@ -194,9 +194,9 @@ Een domeinnaam heb je alleen nodig als je de CRM-omgeving via HTTPS bereikbaar m
 
 De [unified CRM-inbox](/features/unified-inbox) hoort bij de beheerde cloud, vanaf Pro. Zelf hosten blijft gericht op de Community Edition van het CRM en op externe MCP-clients.
 
-## Grenzen tussen source-available en commerciële code
+## Is Customermates open source of source-available? [#open-source-or-source-available]
 
-Materiaal van Customermates zelf buiten `ee/` heeft de Sustainable Use License: je mag het gebruiken en wijzigen voor je eigen bedrijf of voor niet-commercieel en persoonlijk gebruik, en alleen gratis en niet-commercieel verder verspreiden. Binnen `ee/` is het materiaal commercieel gelicentieerd (Customermates Enterprise License). Lees beide licenties voordat je de software aanpast, verspreidt of voor jouw situatie in productie neemt.
+Broncode beschikbaar, geen open source in de zin van de OSI. Materiaal van Customermates zelf buiten `ee/` heeft de Sustainable Use License: je mag het gebruiken en wijzigen voor je eigen bedrijf of voor niet-commercieel en persoonlijk gebruik, en alleen gratis en niet-commercieel verder verspreiden. Binnen `ee/` is het materiaal commercieel gelicentieerd (Customermates Enterprise License). Lees beide licenties voordat je de software aanpast, verspreidt of voor jouw situatie in productie neemt.
 
 Dat onderscheid telt als je een open-source CRM vergelijkt: een openbare repository vertelt je niet welke code je onder welke voorwaarden mag gebruiken. Weeg je andere projecten die je zelf kunt hosten, dan laten de vergelijkingen met [EspoCRM](/compare/espocrm-alternative) en [Twenty](/compare/twenty-alternative) zien waar hun deployment en licentiegrenzen verschillen.
 
@@ -241,8 +241,8 @@ Vergelijk daarom de totale kosten in plaats van aan te nemen dat de ene route go
 ## Veelgestelde vragen
 
 <Faq>
-<FaqItem question="Is Customermates volledig open source?">
-Nee. Customermates is source-available (fair-code), geen open source. Materiaal van Customermates zelf buiten `ee/` valt onder de Sustainable Use License; materiaal binnen `ee/` valt onder de commerciële licentie. Lees beide licentiebestanden voor de exacte grens.
+<FaqItem question="Is Customermates open source of source-available?">
+Broncode beschikbaar, geen open source in de zin van de OSI. De broncode is openbaar onder de Sustainable Use License 1.0: je mag hem lezen, zelf hosten voor je eigen bedrijf met een onbeperkt aantal gebruikers en aanpassen voor eigen gebruik, gratis. Je mag hem niet verkopen, voor anderen hosten of onder eigen merk (white label) aanbieden. Heb je een door de OSI goedgekeurde open-sourcelicentie nodig, dan zijn open-source CRM's zoals EspoCRM of Twenty de alternatieven. Details: [licentiepagina in de documentatie](/docs/licence).
 </FaqItem>
 
 <FaqItem question="Zit de unified inbox in de self hosted versie?">

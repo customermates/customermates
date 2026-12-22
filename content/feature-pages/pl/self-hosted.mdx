@@ -134,7 +134,7 @@ cta:
 
 Customermates to **CRM self hosted**, który uruchomisz jako dwie usługi Docker Compose: aplikację i PostgreSQL 16. Pasuje do zespołów, które chcą same prowadzić infrastrukturę swojego CRM i korzystać z bezpłatnej Community Edition (source-available, do użytku wewnętrznego). To nie jest wersja self-hosted wszystkich funkcji Customermates Cloud.
 
-CRM na własnym serwerze działa na maszynach, które kontrolujesz, a nie w chmurze dostawcy: sam decydujesz, gdzie stoją aplikacja i baza danych, i bierzesz na siebie aktualizacje, kopie zapasowe oraz bezpieczeństwo. To, czy kod jest open source, to osobne pytanie o prawa licencyjne (Customermates jest source-available, a nie open source), które omawia [przewodnik po CRM open source](/docs/licence). Ta strona opisuje stronę operacyjną w przypadku Customermates.
+CRM na własnym serwerze działa na maszynach, które kontrolujesz, a nie w chmurze dostawcy: sam decydujesz, gdzie stoją aplikacja i baza danych, i bierzesz na siebie aktualizacje, kopie zapasowe oraz bezpieczeństwo. To, czy kod jest open source, to osobne pytanie o prawa licencyjne (Customermates jest source-available, a nie open source), które omawia [strona o licencji](/docs/licence). Ta strona opisuje stronę operacyjną w przypadku Customermates.
 
 **Gdzie mieści się follow-up.** Self-hosting trzyma rekordy klientów, terminy kolejnych kroków, pulpity i MCP na Twoich własnych serwerach, więc Twój klient AI może je czytać i aktualizować. Nie ma tu skrzynki odbiorczej, która kładzie rozmowy z LinkedIn i e-maila przy kliencie, ani Mate, który pisze szkice odpowiedzi. Jeśli chcesz mieć CRM głównie po to, by follow-up na rozmowach dostawać w postaci szkiców, zacznij od Customermates Cloud; self-hosting pasuje lepiej, gdy ważniejsza jest kontrola nad tym, gdzie działają dane.
 
@@ -180,7 +180,7 @@ Plik Compose nie zawiera n8n, modelu AI, dostawcy wysyłki e-maili ani osobnego 
 | Połączone kalendarze, planowanie i strony rezerwacji        | Nie wchodzi w zakres      |
 | Współdzielone połączone konta                               | Nie wchodzi w zakres      |
 
-[Wspólna skrzynka odbiorcza CRM](/features/unified-inbox) to funkcja zarządzanej chmury od planu Pro wzwyż. Self-hosting koncentruje się na otwartym rdzeniu CRM i zewnętrznych klientach MCP.
+[Wspólna skrzynka odbiorcza CRM](/features/unified-inbox) to funkcja zarządzanej chmury od planu Pro wzwyż. Self-hosting koncentruje się na Community Edition CRM i zewnętrznych klientach MCP.
 
 ## Jak uruchomić CRM self hosted na Dockerze? [#jak-uruchomic-crm-self-hosted-na-dockerze]
 
@@ -215,9 +215,9 @@ Te pytania warto zadać każdemu projektowi, który rozważasz, także Customerm
 
 Odpowiedzi na te pytania są ważniejsze niż długość listy funkcji, bo to one decydują, ile pracy dołożysz po wdrożeniu.
 
-## Granice między kodem source-available a komercyjnym
+## Czy Customermates jest open source, czy ma dostępny kod źródłowy? [#open-source-or-source-available]
 
-Materiał własny Customermates poza katalogiem `ee/` jest objęty licencją Sustainable Use License: wolno go używać i zmieniać na własne potrzeby firmy albo do celów niekomercyjnych i osobistych, a rozpowszechniać tylko bezpłatnie i niekomercyjnie. W `ee/` materiał ma licencję komercyjną (Customermates Enterprise License). Przed modyfikowaniem, dalszym rozpowszechnianiem lub uruchamianiem oprogramowania do własnych celów przeczytaj obie licencje.
+Z dostępnym kodem źródłowym, nie open source w rozumieniu OSI. Materiał własny Customermates poza katalogiem `ee/` jest objęty licencją Sustainable Use License: wolno go używać i zmieniać na własne potrzeby firmy albo do celów niekomercyjnych i osobistych, a rozpowszechniać tylko bezpłatnie i niekomercyjnie. W `ee/` materiał ma licencję komercyjną (Customermates Enterprise License). Przed modyfikowaniem, dalszym rozpowszechnianiem lub uruchamianiem oprogramowania do własnych celów przeczytaj obie licencje.
 
 To rozróżnienie ma znaczenie, gdy porównujesz CRM open source: samo publiczne repozytorium nie mówi, jakiego kodu wolno Ci używać na jakich warunkach. Jeśli rozważasz inne projekty, które da się hostować samodzielnie, porównania z [EspoCRM](/compare/espocrm-alternative) i [Twenty](/compare/twenty-alternative) pokazują, czym różnią się ich wdrożenie i granice licencji.
 
@@ -243,8 +243,8 @@ Rekordy przenosisz między instalacjami lub z innego CRM jako skoroszyty XLSX, p
 ## Najczęstsze pytania
 
 <Faq>
-<FaqItem question="Czy Customermates jest w całości open source?">
-Nie. Customermates jest source-available (fair-code), a nie open source. Materiał własny poza katalogiem `ee/` jest objęty licencją Sustainable Use License; materiał w `ee/` korzysta z licencji komercyjnej. Dokładną granicę znajdziesz w obu plikach licencji.
+<FaqItem question="Czy Customermates jest open source, czy ma dostępny kod źródłowy?">
+Z dostępnym kodem źródłowym, nie open source w rozumieniu OSI. Kod źródłowy jest publiczny na licencji Sustainable Use License 1.0: możesz go czytać, samodzielnie hostować dla własnej firmy z dowolną liczbą użytkowników i zmieniać na własny użytek, bezpłatnie. Nie możesz go sprzedawać, hostować dla innych ani oferować pod własną marką (white label). Jeśli potrzebujesz licencji open source zatwierdzonej przez OSI, alternatywą są CRM open source, takie jak EspoCRM czy Twenty. Szczegóły: [strona licencji w dokumentacji](/docs/licence).
 </FaqItem>
 
 <FaqItem question="Czy self-hosting obejmuje wspólną skrzynkę odbiorczą?">
