@@ -14,12 +14,23 @@ import { e2eAppMode } from "./workspace-switching";
 
 const SCHEMES = ["light", "dark"] as const;
 
-async function capture(page: Page, testInfo: TestInfo, name: string, path: string, problems: string[]) {
+// A page that sends its visitor elsewhere can do so after its document has loaded (a redirect thrown below a loading
+// boundary arrives in the stream), which destroys the page under the measurement. Each capture therefore names the
+// path it lands on and waits for it, so it measures the page it names and a new redirect fails here, not by chance.
+async function capture(
+  page: Page,
+  testInfo: TestInfo,
+  name: string,
+  path: string,
+  problems: string[],
+  landsOn = new URL(path, "http://localhost").pathname,
+) {
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     for (const colorScheme of SCHEMES) {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto(path);
+      await expect(page).toHaveURL((url) => url.pathname === landsOn);
       await page.waitForLoadState("networkidle");
       const overflow = await sidewaysOverflow(page);
       if (overflow.scroll > 0 || overflow.wide.length)
@@ -105,19 +116,20 @@ test.describe("layout audit", () => {
     const form = await publicFormToken(database, workspace);
     const link = await publicLinkToken(database, workspace);
     const manage = e2eAppMode() === "cloud" ? await bookingManageToken(database, workspace) : null;
-    const pages: Array<[string, string]> = [
+    // The pending card needs a signed-in account waiting for approval; a visitor without one is sent to sign-in, which
+    // is audited here already.
+    const pages: Array<[string, string, string?]> = [
       ["sign-in", publicPath("/auth/signin")],
       ["sign-up", publicPath("/auth/signup")],
       ["forgot-password", publicPath("/auth/forgot-password")],
       ["verify-email", publicPath("/auth/verify-email")],
-      ["pending", publicPath("/auth/pending")],
       ["auth-error", publicPath("/auth/error")],
-      ["invitation", publicPath(`/invitation/${randomUUID().replace(/-/gu, "")}`)],
+      ["invitation", publicPath(`/invitation/${randomUUID().replace(/-/gu, "")}`), publicPath("/auth/error")],
       ...(form ? ([["public-form", publicPath(`/f/${form}`)]] as Array<[string, string]>) : []),
       ...(link ? ([["public-link", publicPath(`/p/${link}`)]] as Array<[string, string]>) : []),
       ...(manage ? ([["booking-manage", publicPath(`/book/manage/${manage}`)]] as Array<[string, string]>) : []),
     ];
-    for (const [name, path] of pages) await capture(visitor.page, testInfo, name, path, problems);
+    for (const [name, path, landsOn] of pages) await capture(visitor.page, testInfo, name, path, problems, landsOn);
     await visitor.close();
 
     expect(problems).toEqual([]);

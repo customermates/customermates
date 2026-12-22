@@ -226,12 +226,14 @@ export class PrismaWikiPageRepo
         ORDER BY p."updatedAt" DESC, p."id" ASC
         LIMIT ${limit}
         FOR UPDATE SKIP LOCKED
+      ), claimed AS (
+        UPDATE "WikiPage" w SET "semanticIndexClaimedAt" = CURRENT_TIMESTAMP
+        FROM claimable c
+        WHERE w."id" = c."id" AND w."companyId" = ${this.companyId}
+        RETURNING w."id", w."title", w."markdown", w."updatedAt", w."summary", w."summaryContentHash",
+          w."sourceImportedUpdatedAt", c."rebuild"
       )
-      UPDATE "WikiPage" w SET "semanticIndexClaimedAt" = CURRENT_TIMESTAMP
-      FROM claimable c
-      WHERE w."id" = c."id" AND w."companyId" = ${this.companyId}
-      RETURNING w."id", w."title", w."markdown", w."updatedAt", w."summary", w."summaryContentHash",
-        w."sourceImportedUpdatedAt", c."rebuild"
+      SELECT * FROM claimed ORDER BY "updatedAt" DESC, "id" ASC
     `);
   }
 

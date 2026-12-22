@@ -111,7 +111,7 @@ The app reports its own errors as structured lines in the runtime logs. Never su
 
 - One JSON line per report, starting `{"fingerprint":…,"kind":"application-error",…}`, with event `id`, `level`, `source` (browser or server), `name`, scrubbed `message`, `path`, render `digest`, `workflowName`, `release` (the commit), `tenant` (`userId`, `companyId`) and stack `frames`. On Vercel: Runtime Logs, query `application-error`. Self-hosted: `docker compose logs app`.
 - `fingerprint` hashes source, name, normalized message and the last first-party frame. Browser chunk names change per deploy, so one browser defect can have several fingerprints.
-- One shared filter, `isReportableError` (`core/errors/reportable-error.ts`), drops expected conditions on both sides: expected application errors, workspace switches, dropped connections, deployment skew, Next redirect and not-found control flow, and browser-extension noise.
+- One shared filter, `isReportableError` (`core/errors/reportable-error.ts`), drops expected conditions on both sides: expected application errors, workspace switches, dropped connections, deployment skew, Next redirect and not-found control flow, Server Action posts Next refuses because their origin is not the host, and browser-extension noise. A host misconfiguration (a reverse proxy that drops `x-forwarded-host`) therefore fails every action without an `application-error`; it shows only as Next's own log line saying that the `x-forwarded-host` (or `host`) header does not match the `origin` header.
 - `NEXT_PUBLIC_ERROR_REPORTING_PROVIDER` is `vercel` (default) or `off`.
 
 ### Capture

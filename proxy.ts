@@ -21,6 +21,7 @@ import { malformedRequestPathResponse } from "./core/api/request-path-error";
 import { sessionWriteRefusal } from "./core/api/session-write-origin";
 import { markerInputRefusal } from "./core/api/untrusted-marker-input";
 import { SYNTHETIC_SEED_USER } from "./core/config/synthetic-seed-user";
+import { publicTokenPathWithoutTrailingPunctuation } from "./core/navigation/public-token-paths";
 import { legacyHubPageRedirect } from "./core/seo/hub-pagination";
 import { LANDING_HUBS } from "./core/seo/landing-hubs";
 import { NOT_FOUND_PAGE_PATH, isMissingContentPage, type ContentSlugManifest } from "./core/seo/missing-content-page";
@@ -259,6 +260,15 @@ async function routeIncomingRequest(incoming: NextRequest) {
   }
 
   if (req.method === "OPTIONS") return new NextResponse(null, { status: 204, headers: { allow: PAGE_METHODS } });
+
+  // A booking, form, shared-page or invitation link pasted at the end of a sentence often reaches us with the
+  // full stop or closing bracket inside it. No token contains such a character, so this is always the clean link.
+  const cleanTokenPath = publicTokenPathWithoutTrailingPunctuation(pathname);
+  if (cleanTokenPath !== null) {
+    const target = new URL(cleanTokenPath, base);
+    target.search = req.nextUrl.search;
+    return NextResponse.redirect(target, 308);
+  }
 
   // Like `/`, a locale-less content URL follows the reader's language, so a German reader of an unprefixed
   // backlink lands on the German page; a request without a language (a crawler) still gets the default locale.

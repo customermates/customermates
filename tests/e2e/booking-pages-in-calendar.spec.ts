@@ -7,6 +7,8 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { pagePath } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { trackPageRefreshes } from "./page-refreshes";
+import { serverActionIds } from "./server-actions";
 import { e2eAppMode } from "./workspace-switching";
 
 test.skip(
@@ -39,6 +41,9 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   const errors = collectPageErrors(page);
   await connectCalendar(database, workspace);
   await page.setViewportSize({ width: 1280, height: 900 });
+
+  // Saving the new page and the switch each refresh the calendar's server data; both refreshes are tracked.
+  const refreshes = trackPageRefreshes(page);
 
   await page.goto(pagePath(page, "/calendar"));
   await expect(page.locator("[data-planner-page]")).toBeVisible();
@@ -78,20 +83,13 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   );
   expect(stored.rows).toEqual([{ title: "Intro call", enabled: true, userId: workspace.userId }]);
 
-  // A saved switch refreshes the page's server data. A reload that starts while that request is open makes Firefox
-  // abort both, so the reload below waits for the body of the refresh that the switch started, not the one still
-  // running from saving the new page.
-  const clicked = Date.now();
-  const refreshed = page.waitForResponse(
-    (response) =>
-      response.request().headers()["rsc"] === "1" &&
-      response.request().timing().startTime >= clicked &&
-      new URL(response.url()).pathname === new URL(page.url()).pathname,
+  const switched = refreshes.afterAction(
+    serverActionIds("app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts", "saveBookingLinkAction"),
   );
   await row.getByRole("switch").click();
   await expect(row.getByRole("switch")).not.toBeChecked();
   await expect(row).toContainText(booking.paused);
-  await (await refreshed).finished();
+  await switched.settled();
   await expect
     .poll(
       async () =>
