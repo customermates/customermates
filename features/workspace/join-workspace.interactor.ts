@@ -11,7 +11,6 @@ import { Status } from "@/generated/prisma";
 
 import { env } from "@/env";
 import { DomainEvent } from "@/features/event/domain-events";
-import { mustVerifyEmail } from "@/features/auth/email-verification-grace";
 import { runWithTenant } from "@/core/decorators/tenant-context";
 import { runInTransaction } from "@/core/decorators/transaction-runner";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
@@ -45,7 +44,7 @@ export class JoinWorkspaceInteractor {
   @ValidateOutput(OutputSchema)
   async invoke(data: JoinWorkspaceData): Validated<JoinWorkspaceResult> {
     const session = await this.authService.getInteractiveSession();
-    if (!session || mustVerifyEmail(session.user)) return failAuthorization(CustomErrorCode.permissionDenied);
+    if (!session?.user.emailVerified) return failAuthorization(CustomErrorCode.permissionDenied);
 
     const intent = await this.onboardingIntentService.resolve(data.intent);
     if (intent.status !== "valid" || intent.type !== "invitation")

@@ -1041,6 +1041,7 @@
     "accountAlreadyLinkedToDifferentUser": "Dieses Social-Konto ist bereits mit einem anderen Benutzer verknüpft.",
     "accountNotLinked": "Dein Anbieter hat diese E-Mail-Adresse nicht bestätigt, deshalb konnten wir sie nicht mit deinem bestehenden Konto verbinden. Melde dich stattdessen mit deinem Passwort an.",
     "accountNotLinkedAction": "Passwort zurücksetzen",
+    "addressNotConfirmed": "Dein Anbieter hat diese E-Mail-Adresse nicht bestätigt, und sie gehört bereits zu einem Workspace. Melde dich stattdessen mit einem Magic Link an diese Adresse an.",
     "emailDoesNotMatch": "Die E-Mail-Adresse vom Anbieter stimmt nicht mit der E-Mail deines Kontos überein.",
     "emailIsMissing": "Der Anbieter hat keine E-Mail-Adresse zurückgegeben.",
     "emailNotFound": "Für dieses Social-Konto wurde keine E-Mail-Adresse gefunden.",

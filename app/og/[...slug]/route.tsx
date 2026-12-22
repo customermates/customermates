@@ -5,6 +5,15 @@ import { ImageResponse } from "next/og";
 
 import { generateOgImage } from "../generate-og-image";
 
+import { requestAddress } from "@/core/network/request-address";
+import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
+import { OG_IMAGE_PATH, ogImagePath, ogImageText } from "@/core/seo/og-image-url";
+
+const OG_IMAGE_CACHE_CONTROL = "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800";
+const OG_RENDERS_PER_VISITOR_PER_MINUTE = 60;
+
+const renderLimiter = new TokenBucketRateLimiter(OG_RENDERS_PER_VISITOR_PER_MINUTE, 60_000);
+
 const logoDataUrlPromise = readFile(join(process.cwd(), "public/images/light/customermates-square.svg"), "utf8").then(
   (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
 );
@@ -16,15 +25,38 @@ const interBoldPromise = readFile(
   join(process.cwd(), "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff"),
 );
 
-const OG_TITLE_MAX_CHARS = 120;
-const OG_DESCRIPTION_MAX_CHARS = 240;
-const OG_CACHE_CONTROL = "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800";
+function isCanonical(url: URL, text: { title: string; description?: string }): boolean {
+  const keys = [...url.searchParams.keys()];
+  const expectedKeys = text.description ? ["title", "description"] : ["title"];
+  return (
+    url.pathname === OG_IMAGE_PATH &&
+    keys.length === expectedKeys.length &&
+    expectedKeys.every((key) => url.searchParams.getAll(key).length === 1) &&
+    url.searchParams.get("title") === text.title &&
+    (url.searchParams.get("description") ?? undefined) === text.description
+  );
+}
 
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
-  const rawTitle = searchParams.get("title")?.trim().slice(0, OG_TITLE_MAX_CHARS) || "Customermates";
-  const title = rawTitle.startsWith("Customermates") ? rawTitle : `Customermates - ${rawTitle}`;
-  const description = searchParams.get("description")?.trim().slice(0, OG_DESCRIPTION_MAX_CHARS) || undefined;
+  const url = new URL(req.url);
+  const text = ogImageText(url.searchParams.get("title"), url.searchParams.get("description"));
+  if (!isCanonical(url, text)) {
+    return new Response(null, {
+      status: 308,
+      headers: { Location: ogImagePath(text.title, text.description), "Cache-Control": OG_IMAGE_CACHE_CONTROL },
+    });
+  }
+
+  const address = requestAddress(req);
+  const admission = address ? renderLimiter.admit(address) : { allowed: true as const };
+  if (!admission.allowed) {
+    return new Response(null, {
+      status: 429,
+      headers: { "Retry-After": String(admission.retryAfterSeconds), "Cache-Control": "no-store" },
+    });
+  }
+
+  const title = text.title.startsWith("Customermates") ? text.title : `Customermates - ${text.title}`;
   const [interRegular, interBold, logoDataUrl] = await Promise.all([
     interRegularPromise,
     interBoldPromise,
@@ -33,7 +65,7 @@ export async function GET(req: Request) {
 
   return new ImageResponse(
     generateOgImage({
-      description,
+      description: text.description,
       logoDataUrl,
       title,
     }),
@@ -52,7 +84,7 @@ export async function GET(req: Request) {
           weight: 700,
         },
       ],
-      headers: { "Cache-Control": OG_CACHE_CONTROL },
+      headers: { "Cache-Control": OG_IMAGE_CACHE_CONTROL },
       height: 630,
       width: 1200,
     },

@@ -5,6 +5,7 @@ export const SOCIAL_ERROR_KEYS: Record<string, string> = {
   access_denied: "accessDenied",
   account_already_linked_to_different_user: "accountAlreadyLinkedToDifferentUser",
   account_not_linked: "accountNotLinked",
+  address_not_confirmed: "addressNotConfirmed",
   "email_doesn't_match": "emailDoesNotMatch",
   email_is_missing: "emailIsMissing",
   email_not_found: "emailNotFound",

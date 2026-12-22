@@ -1,7 +1,38 @@
+export const OG_IMAGE_PATH = "/og/image.png";
+export const OG_TITLE_MAX_LENGTH = 120;
+export const OG_DESCRIPTION_MAX_LENGTH = 240;
+export const OG_DEFAULT_TITLE = "Customermates";
+
+export type OgImageText = { title: string; description?: string };
+
+export function normalizeOgText(value: string | null | undefined, maxLength: number): string | undefined {
+  const text = (value ?? "")
+    .normalize("NFC")
+    .replace(/[\p{Cc}\p{Cf}]/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+  if (!text) return undefined;
+  const characters = Array.from(text);
+  if (characters.length <= maxLength) return text;
+  return `${characters
+    .slice(0, maxLength - 1)
+    .join("")
+    .trimEnd()}…`;
+}
+
+export function ogImageText(title: string | null | undefined, description?: string | null): OgImageText {
+  const normalizedDescription = normalizeOgText(description, OG_DESCRIPTION_MAX_LENGTH);
+  return {
+    title: normalizeOgText(title, OG_TITLE_MAX_LENGTH) ?? OG_DEFAULT_TITLE,
+    ...(normalizedDescription ? { description: normalizedDescription } : {}),
+  };
+}
+
 export function ogImagePath(title: string, description?: string): string {
-  const params = new URLSearchParams({ title });
+  const text = ogImageText(title, description);
+  const params = new URLSearchParams({ title: text.title });
 
-  if (description) params.set("description", description);
+  if (text.description) params.set("description", text.description);
 
-  return `/og/image.png?${params.toString()}`;
+  return `${OG_IMAGE_PATH}?${params.toString()}`;
 }

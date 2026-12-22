@@ -140,7 +140,11 @@ describeDatabase("a workspace without a record model", { timeout: 120_000 }, () 
       getEventService(),
       {
         resolveAccountState: () =>
-          Promise.resolve({ state: "unregistered", sessionUser: { id: authUserId, email: memberEmail } }),
+          Promise.resolve({
+            state: "unregistered",
+            emailVerified: true,
+            sessionUser: { id: authUserId, email: memberEmail },
+          }),
       } as never,
       new PrismaCompanyRepo(new PrismaBillingUsageRepo()),
       createTestWorkspaceRegistration(),

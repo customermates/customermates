@@ -514,7 +514,7 @@ describeDatabase("AI workspace setup against the record engine", { timeout: 120_
         di.getEventService(),
         {
           resolveAccountState: () =>
-            Promise.resolve({ state: "unregistered", sessionUser: { id: authUser.id, email } }),
+            Promise.resolve({ state: "unregistered", emailVerified: true, sessionUser: { id: authUser.id, email } }),
         } as never,
         new PrismaCompanyRepo(new PrismaBillingUsageRepo()),
         createTestWorkspaceRegistration(),

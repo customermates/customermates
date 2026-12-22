@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { requireAccountState } from "@/features/auth/next/require";
+import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { NOINDEX_NOFOLLOW_METADATA } from "@/core/seo/noindex-metadata";
 import {
   ONBOARDING_INTENT_QUERY_PARAM,
@@ -28,6 +29,25 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
   const locale = await getLocale();
 
   const activeIntent = onboardingIntent.status === "valid" ? onboardingIntent : null;
+  const invitation = activeIntent?.type === "invitation" ? activeIntent : null;
+  if (invitation) {
+    const current = await resolveRequestAccountState();
+    if (current.sessionUser && current.emailVerified === true)
+      redirect(buildLocalePath(locale, pathWithOnboardingIntent("/auth/invitation", invitation.intent)));
+    if (current.sessionUser) {
+      return (
+        <CenteredCardPage>
+          <VerifyEmailCard
+            email={current.sessionUser.email}
+            inviterName={invitation.inviterName}
+            onboardingIntent={invitation.intent}
+            pendingSignup={false}
+            retiredLink={params[RETIRED_VERIFICATION_LINK_PARAM] === RETIRED_VERIFICATION_LINK_VALUE}
+          />
+        </CenteredCardPage>
+      );
+    }
+  }
   const pendingEmail = await pendingSignupEmail();
   const resolution = await requireAccountState(
     activeIntent && !pendingEmail
@@ -36,8 +56,6 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
     "/",
     activeIntent ? onboardingIntentAuthRedirects(activeIntent.intent) : undefined,
   );
-  const invitation =
-    onboardingIntent.status === "valid" && onboardingIntent.type === "invitation" ? onboardingIntent : null;
   if (activeIntent?.type === "createCompany" && activeIntent.authUserId !== resolution.sessionUser?.id)
     redirect(buildLocalePath(locale, "/auth/error?type=invalidOnboardingIntent"));
   const awaitsVerificationBeforeOnboarding =

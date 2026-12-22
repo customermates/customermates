@@ -30,7 +30,7 @@ describe("homepage metadata", () => {
       translatedLocales: CONTENT_LOCALES,
     });
     const image =
-      "/og/image.png?description=Deutsche+Beschreibung&title=Customermates%3A+Der+vollst%C3%A4ndige+deutsche+SEO-Titel";
+      "/og/image.png?title=Customermates%3A+Der+vollst%C3%A4ndige+deutsche+SEO-Titel&description=Deutsche+Beschreibung";
 
     expect(metadata).toEqual({
       alternates: {

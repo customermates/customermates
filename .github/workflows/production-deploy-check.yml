@@ -2,7 +2,9 @@ name: Production deploy check
 
 # Vercel's Git integration builds every push to main into production. If Vercel misses the push (it did for #299 on
 # 2026-11-10), production silently keeps the previous commit. This waits ten minutes for a production deployment of
-# the pushed commit and starts one itself only when none exists. A newer push cancels the wait for an older one.
+# the pushed commit and starts one itself only when none exists. It then waits for that build and fails unless it is
+# READY and customermates.com serves the commit (the build of ebb135301 ran out of memory on 2026-12-21 while this
+# check was green). A newer push cancels the wait for an older one.
 on:
   push:
     branches: [main]
@@ -18,7 +20,9 @@ jobs:
   ensure-production-deploy:
     if: github.repository == 'customermates/customermates'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Ten minutes for the deployment to appear, up to an hour of build (production builds take 19 to 33 minutes) and
+    # five minutes for the domain.
+    timeout-minutes: 80
     environment:
       name: preview-domain-control
       deployment: false
@@ -26,7 +30,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-      - name: Deploy the pushed commit if Vercel did not
+      - name: Deploy the pushed commit if Vercel did not, and wait until production serves it
         env:
           COMMIT_SHA: ${{ github.sha }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
