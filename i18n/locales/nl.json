@@ -6447,6 +6447,9 @@
     "revoke": "Intrekken",
     "revokeDescription": "{name} kan geen taken meer ophalen, en de taken die hij uitvoert of die op hem wachten eindigen als geannuleerd. Dit kan niet ongedaan worden gemaakt. Voeg een nieuwe runner toe om de machine opnieuw te verbinden.",
     "revokeTitle": "Deze runner intrekken?",
+    "sending": "Verzenden toestaan",
+    "sendingFor": "Taken op {name} mogen e-mails en berichten verzenden",
+    "sendingOffMeta": "verzenden uit",
     "startCommand": "Startopdracht",
     "startCommandCopied": "Startopdracht gekopieerd. Die leest het runner-token uit CUSTOMERMATES_RUNNER_TOKEN.",
     "status": {

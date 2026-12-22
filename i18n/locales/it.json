@@ -6447,6 +6447,9 @@
     "revoke": "Revoca",
     "revokeDescription": "{name} non può più ritirare lavori, e i lavori che sta eseguendo o che lo attendono terminano come annullati. L’azione non si può annullare. Aggiungi un nuovo runner per collegare di nuovo la macchina.",
     "revokeTitle": "Revocare questo runner?",
+    "sending": "Consenti invio",
+    "sendingFor": "I lavori su {name} possono inviare email e messaggi",
+    "sendingOffMeta": "invio disattivato",
     "startCommand": "Comando di avvio",
     "startCommandCopied": "Comando di avvio copiato. Legge il token del runner da CUSTOMERMATES_RUNNER_TOKEN.",
     "status": {

@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const harness = vi.hoisted(() => ({
   refreshAgentRunnersAction: vi.fn(),
   revokeAgentRunnerAction: vi.fn(),
+  updateAgentRunnerAction: vi.fn(),
   toastError: vi.fn(),
 }));
 
@@ -14,6 +15,7 @@ vi.mock("../actions", () => ({
   createAgentRunnerAction: vi.fn(),
   refreshAgentRunnersAction: harness.refreshAgentRunnersAction,
   revokeAgentRunnerAction: harness.revokeAgentRunnerAction,
+  updateAgentRunnerAction: harness.updateAgentRunnerAction,
 }));
 vi.mock("@/app/actions", () => ({
   bulkDeleteEntitiesAction: vi.fn(),
@@ -34,6 +36,7 @@ function runner(overrides: Partial<AgentRunnerDto> = {}): AgentRunnerDto {
     machine: null,
     clients: [],
     maxJobMinutes: 10,
+    outwardToolsOff: false,
     lastSeenAt: null,
     online: false,
     revokedAt: null,
@@ -106,6 +109,22 @@ describe("AgentRunnersStore", () => {
     expect(revoked).toBe(true);
     expect(harness.revokeAgentRunnerAction).toHaveBeenCalledWith({ id: RUNNER_ID });
     expect(store.items[0].revokedAt).toBe("2026-11-17T09:00:00.000Z");
+  });
+
+  it("turns sending off on a runner and reloads the list so the switch shows it", async () => {
+    harness.updateAgentRunnerAction.mockResolvedValue({
+      ok: true,
+      data: { runner: runner({ outwardToolsOff: true }) },
+    });
+    harness.refreshAgentRunnersAction.mockResolvedValue({
+      ok: true,
+      data: { runners: [runner({ outwardToolsOff: true })] },
+    });
+    const store = makeStore();
+
+    expect(await store.setOutwardToolsOff(RUNNER_ID, true)).toBe(true);
+    expect(harness.updateAgentRunnerAction).toHaveBeenCalledWith({ id: RUNNER_ID, outwardToolsOff: true });
+    expect(store.items[0].outwardToolsOff).toBe(true);
   });
 
   it("tells the user and keeps the list when the runner cannot be revoked", async () => {

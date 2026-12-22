@@ -306,6 +306,52 @@ describe("the time limit of a runner", () => {
   });
 });
 
+describe("turning sending off on a runner", () => {
+  const offOf = () => repo.runners.get(RUNNER_ID)?.outwardToolsOff;
+  const OTHER_MEMBER = "99999999-9999-4999-8999-999999999999";
+  const ownId = mockUser.id;
+  let repo: FakeAgentRunnerRepo;
+  const update = (data: { maxJobMinutes?: number; outwardToolsOff?: boolean }) =>
+    new UpdateAgentRunnerInteractor(repo, () => NOW).invoke({ id: RUNNER_ID, ...data });
+  beforeEach(() => {
+    repo = new FakeAgentRunnerRepo();
+    mockUser.id = OWNER_ID;
+  });
+  afterEach(() => {
+    mockUser.id = ownId;
+  });
+
+  it("starts with sending allowed and lets the member who added the runner turn it off and on, keeping the time limit", async () => {
+    repo.addRunner({ createdById: OWNER_ID, maxJobMinutes: 45 });
+    const listed = await new GetAgentRunnersInteractor(repo, NO_NAMES, () => NOW).invoke();
+    expect(listed.ok && listed.data.runners[0].outwardToolsOff).toBe(false);
+
+    expect(await update({ outwardToolsOff: true })).toMatchObject({
+      ok: true,
+      data: { runner: { id: RUNNER_ID, outwardToolsOff: true, maxJobMinutes: 45 } },
+    });
+    expect(offOf()).toBe(true);
+    expect(await update({ maxJobMinutes: 60 })).toMatchObject({
+      ok: true,
+      data: { runner: { outwardToolsOff: true } },
+    });
+    expect(await update({ outwardToolsOff: false })).toMatchObject({ ok: true });
+    expect(offOf()).toBe(false);
+  });
+
+  it("refuses an update that names no setting, another member's runner and a revoked runner", async () => {
+    repo.addRunner({ createdById: OWNER_ID });
+    expect((await update({})).ok).toBe(false);
+
+    repo.addRunner({ createdById: OTHER_MEMBER });
+    expect(errorCode((await update({ outwardToolsOff: true })) as never)).toBe(CustomErrorCode.agentRunnerNotFound);
+    expect(offOf()).toBe(false);
+
+    repo.addRunner({ createdById: OWNER_ID, revokedAt: NOW });
+    expect(errorCode((await update({ outwardToolsOff: true })) as never)).toBe(CustomErrorCode.agentRunnerNotFound);
+  });
+});
+
 describe("AgentRunnerRevocation", () => {
   it("revokes every runner a member added, with its jobs, and leaves the runners of others", async () => {
     const repo = new FakeAgentRunnerRepo();

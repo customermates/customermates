@@ -6447,6 +6447,9 @@
     "revoke": "Revoke",
     "revokeDescription": "{name} can no longer pick up jobs, and the jobs it is running or that wait for it end as cancelled. This cannot be undone. Add a new runner to connect the machine again.",
     "revokeTitle": "Revoke this runner?",
+    "sending": "Allow sending",
+    "sendingFor": "Jobs on {name} may send emails and messages",
+    "sendingOffMeta": "sending off",
     "startCommand": "Start command",
     "startCommandCopied": "Start command copied. It reads the runner token from CUSTOMERMATES_RUNNER_TOKEN.",
     "status": {

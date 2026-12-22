@@ -3,6 +3,7 @@ import type {
   AgentJobEnqueue,
   AgentJobFilter,
   AgentJobFinish,
+  AgentJobOutwardStanding,
   AgentJobQueueEntry,
   AgentJobWaitingEntry,
   AgentJobRepo,
@@ -20,6 +21,7 @@ export class FakeAgentJobRepo implements AgentJobRepo {
   readonly events = new Map<string, unknown[]>();
   readonly inactiveRuleIds = new Set<string>();
   readonly runRules: AgentJobRunRule[] = [];
+  readonly outwardToolsOffRunnerIds = new Set<string>();
   private readonly keys = new Map<string, string>();
   private sequence = 0;
 
@@ -102,6 +104,13 @@ export class FakeAgentJobRepo implements AgentJobRepo {
   findUnscoped(companyId: string, id: string): Promise<StoredAgentJob | null> {
     const job = this.jobs.get(id);
     return Promise.resolve(job && job.companyId === companyId ? job : null);
+  }
+
+  findOutwardStandingUnscoped(companyId: string, id: string): Promise<AgentJobOutwardStanding | null> {
+    const job = this.jobs.get(id);
+    if (!job || job.companyId !== companyId) return Promise.resolve(null);
+    const runnerOutwardToolsOff = job.runnerId !== null && this.outwardToolsOffRunnerIds.has(job.runnerId);
+    return Promise.resolve({ promptUntrusted: job.promptUntrusted, runnerOutwardToolsOff });
   }
 
   claimUnscoped(claim: AgentJobClaim): Promise<StoredAgentJob | null> {

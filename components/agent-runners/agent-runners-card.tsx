@@ -22,6 +22,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { copyToClipboard } from "@/core/utils/clipboard";
@@ -138,6 +140,7 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
       {store.items.length > 0 ? (
         store.items.map((runner) => {
           const status = agentRunnerStatus(runner);
+          const canChange = store.canChangeSettings(runner);
           const menu =
             canRevoke && status !== "revoked" ? (
               <DropdownMenuItem variant="destructive" onSelect={() => revoke(runner)}>
@@ -183,15 +186,37 @@ export const AgentRunnersCard = observer(({ runners }: Props) => {
                       <span data-agent-runner-owner="">{`· ${t("Runners.owner")} ${runner.createdByName}`}</span>
                     ) : null}
 
-                    {store.canSetJobMinutes(runner) || status === "revoked" ? null : (
+                    {canChange || status === "revoked" ? null : (
                       <span data-agent-runner-job-minutes={runner.maxJobMinutes}>
                         {`· ${t("Runners.jobMinutesMeta", { minutes: runner.maxJobMinutes })}`}
                       </span>
                     )}
+
+                    {canChange || status === "revoked" || !runner.outwardToolsOff ? null : (
+                      <span data-agent-runner-sending-off="">{`· ${t("Runners.sendingOffMeta")}`}</span>
+                    )}
                   </span>
                 </span>
 
-                {store.canSetJobMinutes(runner) ? (
+                {canChange ? (
+                  <span className="flex shrink-0 items-center gap-2">
+                    <Label
+                      className="hidden text-xs font-normal text-muted-foreground sm:inline"
+                      htmlFor={`agent-runner-sending-${runner.id}`}
+                    >
+                      {t("Runners.sending")}
+                    </Label>
+
+                    <Switch
+                      aria-label={t("Runners.sendingFor", { name: runner.name })}
+                      checked={!runner.outwardToolsOff}
+                      id={`agent-runner-sending-${runner.id}`}
+                      onCheckedChange={(checked) => runUserAction(() => store.setOutwardToolsOff(runner.id, !checked))}
+                    />
+                  </span>
+                ) : null}
+
+                {canChange ? (
                   <FormSelect
                     ariaLabel={t("Runners.jobMinutesFor", { name: runner.name })}
                     containerClassName="w-28 shrink-0"

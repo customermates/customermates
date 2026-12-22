@@ -19,7 +19,7 @@ export class UpdateAgentRunnerInteractor extends AuthenticatedInteractor<
   UpdateAgentRunnerResult
 > {
   constructor(
-    private readonly repo: Pick<AgentRunnerRepo, "findRunner" | "updateRunnerJobMinutes">,
+    private readonly repo: Pick<AgentRunnerRepo, "findRunner" | "updateRunnerSettings">,
     private readonly clock: () => Date = () => new Date(),
   ) {
     super();
@@ -31,7 +31,10 @@ export class UpdateAgentRunnerInteractor extends AuthenticatedInteractor<
     if (!runner || runner.revokedAt || runner.createdById !== this.user.id)
       return failNotFound(CustomErrorCode.agentRunnerNotFound, ["id"]);
 
-    const stored = await this.repo.updateRunnerJobMinutes(runner.id, data.maxJobMinutes);
+    const stored = await this.repo.updateRunnerSettings(runner.id, {
+      maxJobMinutes: data.maxJobMinutes,
+      outwardToolsOff: data.outwardToolsOff,
+    });
     if (!stored) return failNotFound(CustomErrorCode.agentRunnerNotFound, ["id"]);
     return { ok: true, data: { runner: toAgentRunnerDto(stored, this.clock()) } };
   }

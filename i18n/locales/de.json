@@ -6447,6 +6447,9 @@
     "revoke": "Widerrufen",
     "revokeDescription": "{name} kann keine Aufträge mehr abholen, und die Aufträge, die er gerade ausführt oder die auf ihn warten, enden als abgebrochen. Das lässt sich nicht rückgängig machen. Füge einen neuen Runner hinzu, um den Rechner erneut zu verbinden.",
     "revokeTitle": "Diesen Runner widerrufen?",
+    "sending": "Senden erlauben",
+    "sendingFor": "Aufträge auf {name} dürfen E-Mails und Nachrichten senden",
+    "sendingOffMeta": "Senden aus",
     "startCommand": "Startbefehl",
     "startCommandCopied": "Startbefehl kopiert. Er liest das Runner-Token aus CUSTOMERMATES_RUNNER_TOKEN.",
     "status": {

@@ -386,6 +386,42 @@ describeDatabase("PrismaAgentJobRepo", () => {
     expect(await row(reserved.id)).toMatchObject({ status: "queued", runnerId: null, pinnedRunnerId: strangerRunner });
   });
 
+  it("reads whether a job's prompt is untrusted and whether its runner has sending turned off, from the database", async () => {
+    const quietRunner = randomUUID();
+    await client.query(
+      `INSERT INTO "AgentRunner" ("id", "companyId", "name", "tokenHash", "createdById", "outwardToolsOff", "updatedAt")
+       VALUES ($1, $2, 'ops', $3, $4, true, CURRENT_TIMESTAMP)`,
+      [quietRunner, companyId, `hash-${quietRunner}`, ownerId],
+    );
+    const queued = await enqueue({ runtime: "runner", promptUntrusted: true });
+    const onQuiet = await enqueue({ runtime: "runner", pinnedRunnerId: quietRunner });
+    const now = new Date();
+    const timeoutAt = new Date(now.getTime() + HOUR);
+    await repo().claimUnscoped({
+      companyId,
+      runtime: "runner",
+      jobId: onQuiet.id,
+      runnerId: quietRunner,
+      now,
+      timeoutAt,
+    });
+
+    expect(await repo().findOutwardStandingUnscoped(companyId, queued.id)).toEqual({
+      promptUntrusted: true,
+      runnerOutwardToolsOff: false,
+    });
+    expect(await repo().findOutwardStandingUnscoped(companyId, onQuiet.id)).toEqual({
+      promptUntrusted: false,
+      runnerOutwardToolsOff: true,
+    });
+    expect(await repo().findOutwardStandingUnscoped(otherCompanyId, onQuiet.id)).toBeNull();
+
+    await client.query('UPDATE "AgentRunner" SET "outwardToolsOff" = false WHERE "id" = $1', [quietRunner]);
+    expect(await repo().findOutwardStandingUnscoped(companyId, onQuiet.id)).toMatchObject({
+      runnerOutwardToolsOff: false,
+    });
+  });
+
   it("frees a job for any runner again when the runner that claimed it went away, and keeps a pin", async () => {
     const source = randomUUID();
     const otherRunner = randomUUID();

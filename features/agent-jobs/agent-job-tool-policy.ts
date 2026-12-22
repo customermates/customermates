@@ -1,5 +1,6 @@
 export type AgentJobToolContext = {
   untrusted: boolean;
+  outwardToolsOff?: boolean;
   ruleChain: readonly string[];
 };
 
@@ -8,6 +9,9 @@ export const AGENT_JOB_WIKI_REFUSAL =
 
 export const AGENT_JOB_UNTRUSTED_REFUSAL =
   "Not available in this run: the event that started it came from outside the workspace or the instruction carries text copied from a record, so the run may not send emails or chat messages, invite people, or create, change or start webhooks and routines. Nothing was sent or changed. Say in your report what should be sent or changed, so that a person can decide.";
+
+export const AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL =
+  "Not available on this runner: the member who added it turned off sending for every job it runs, so the run may not send emails or chat messages, invite people, or create, change or start webhooks and routines. Nothing was sent or changed. Say in your report what should be sent or changed, so that a person can decide.";
 
 export const AGENT_JOB_ROUTINE_LOOP_REFUSAL =
   "Not available in this run: an automation rule started it, and a routine that is started from here or that reacts to events could start that rule again without end. Nothing was changed. A scheduled routine can still be created, and updated when the call names triggerKind schedule. Say in your report what should happen instead.";
@@ -59,6 +63,7 @@ export function isAgentJobRoutineLoopCall(name: string, input: unknown): boolean
 export function agentJobToolPolicyRefusal(name: string, input: unknown, context: AgentJobToolContext): string | null {
   if (isAgentJobWikiWrite(name, input)) return AGENT_JOB_WIKI_REFUSAL;
   if (context.untrusted && isAgentJobOutwardCall(name, input)) return AGENT_JOB_UNTRUSTED_REFUSAL;
+  if (context.outwardToolsOff && isAgentJobOutwardCall(name, input)) return AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL;
   if (context.ruleChain.length > 0 && isAgentJobRoutineLoopCall(name, input)) return AGENT_JOB_ROUTINE_LOOP_REFUSAL;
   return null;
 }

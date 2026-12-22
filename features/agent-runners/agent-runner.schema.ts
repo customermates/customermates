@@ -98,6 +98,7 @@ export const AgentRunnerDtoSchema = z.object({
   machine: z.string().nullable(),
   clients: z.array(AgentRunnerClientSchema),
   maxJobMinutes: z.number().int(),
+  outwardToolsOff: z.boolean(),
   lastSeenAt: z.string().nullable(),
   online: z.boolean(),
   revokedAt: z.string().nullable(),
@@ -114,7 +115,22 @@ export const CreateAgentRunnerSchema = z
   .strict();
 export type CreateAgentRunnerData = Data<typeof CreateAgentRunnerSchema>;
 
-export const UpdateAgentRunnerSchema = z.object({ id: z.uuid(), maxJobMinutes: AgentRunnerJobMinutesSchema }).strict();
+export const AgentRunnerOutwardToolsOffSchema = z
+  .boolean()
+  .describe(
+    "When true, every job on this runner is refused the tools that send or act outside the workspace: emails, chat messages, connection invitations, and creating, changing or starting webhooks and routines. Applies to the next tool call of every job, also one already running.",
+  );
+
+export const UpdateAgentRunnerSchema = z
+  .object({
+    id: z.uuid(),
+    maxJobMinutes: AgentRunnerJobMinutesSchema.optional(),
+    outwardToolsOff: AgentRunnerOutwardToolsOffSchema.optional(),
+  })
+  .strict()
+  .refine((input) => input.maxJobMinutes !== undefined || input.outwardToolsOff !== undefined, {
+    message: "Pass maxJobMinutes or outwardToolsOff",
+  });
 export type UpdateAgentRunnerData = Data<typeof UpdateAgentRunnerSchema>;
 
 export const UpdateAgentRunnerResultSchema = z.object({ runner: AgentRunnerDtoSchema });

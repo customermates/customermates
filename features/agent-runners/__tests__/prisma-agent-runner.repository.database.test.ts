@@ -143,7 +143,7 @@ describeDatabase("PrismaAgentRunnerRepo", { timeout: 60_000 }, () => {
     expect(stored?.revokedAt).toEqual(first);
   });
 
-  it("stores the time limit of a runner, changes it only for a live runner of the acting workspace", async () => {
+  it("stores the settings of a runner, changes them only for a live runner of the acting workspace", async () => {
     const mine = await workspace();
     const other = await workspace();
     const created = await asAdmin(mine, () =>
@@ -158,12 +158,20 @@ describeDatabase("PrismaAgentRunnerRepo", { timeout: 60_000 }, () => {
 
     expect(created.maxJobMinutes).toBe(45);
     const stored = await runWithoutTenant(() => prisma.agentRunner.findUniqueOrThrow({ where: { id: plain.id } }));
-    expect(stored.maxJobMinutes).toBe(10);
-    expect(await asAdmin(other, () => new PrismaAgentRunnerRepo().updateRunnerJobMinutes(plain.id, 60))).toBeNull();
-    expect(await asAdmin(mine, () => new PrismaAgentRunnerRepo().updateRunnerJobMinutes(revoked.id, 60))).toBeNull();
-    expect(await asAdmin(mine, () => new PrismaAgentRunnerRepo().updateRunnerJobMinutes(plain.id, 60))).toMatchObject({
+    expect(stored).toMatchObject({ maxJobMinutes: 10, outwardToolsOff: false });
+    const update = (w: typeof mine, id: string, settings: { maxJobMinutes?: number; outwardToolsOff?: boolean }) =>
+      asAdmin(w, () => new PrismaAgentRunnerRepo().updateRunnerSettings(id, settings));
+    expect(await update(other, plain.id, { maxJobMinutes: 60 })).toBeNull();
+    expect(await update(other, plain.id, { outwardToolsOff: true })).toBeNull();
+    expect(await update(mine, revoked.id, { maxJobMinutes: 60 })).toBeNull();
+    expect(await update(mine, plain.id, { maxJobMinutes: 60 })).toMatchObject({
       id: plain.id,
       maxJobMinutes: 60,
+      outwardToolsOff: false,
+    });
+    expect(await update(mine, plain.id, { outwardToolsOff: true })).toMatchObject({
+      maxJobMinutes: 60,
+      outwardToolsOff: true,
     });
   });
 

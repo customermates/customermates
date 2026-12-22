@@ -6447,6 +6447,9 @@
     "revoke": "Unieważnij",
     "revokeDescription": "{name} nie może już pobierać zadań, a zadania, które wykonuje lub które na niego czekają, kończą się jako anulowane. Tego nie można cofnąć. Dodaj nowego runnera, aby ponownie połączyć maszynę.",
     "revokeTitle": "Unieważnić tego runnera?",
+    "sending": "Zezwalaj na wysyłanie",
+    "sendingFor": "Zadania na {name} mogą wysyłać e-maile i wiadomości",
+    "sendingOffMeta": "wysyłanie wyłączone",
     "startCommand": "Polecenie startowe",
     "startCommandCopied": "Skopiowano polecenie startowe. Odczytuje token runnera z CUSTOMERMATES_RUNNER_TOKEN.",
     "status": {

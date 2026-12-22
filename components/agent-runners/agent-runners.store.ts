@@ -1,6 +1,7 @@
 import type { TableColumn } from "@/core/base/base-data-view.store";
 import type { GetQueryParams } from "@/core/base/base-get.schema";
 import type { RootStore } from "@/core/stores/root.store";
+import type { UpdateAgentRunnerData } from "@/features/agent-runners/agent-runner.schema";
 import type { ListedAgentRunner } from "@/features/agent-runners/get-agent-runners.interactor";
 
 import { action, computed, makeObservable } from "mobx";
@@ -19,18 +20,23 @@ export class AgentRunnersStore extends BaseDataViewStore<ListedAgentRunner> {
     makeObservable(this, {
       revoke: action,
       setJobMinutes: action,
+      setOutwardToolsOff: action,
       canRevoke: computed,
       hasLiveRunner: computed,
     });
   }
 
-  canSetJobMinutes(runner: Pick<ListedAgentRunner, "createdById" | "revokedAt">): boolean {
+  canChangeSettings(runner: Pick<ListedAgentRunner, "createdById" | "revokedAt">): boolean {
     return runner.revokedAt === null && runner.createdById === this.rootStore.userStore.user?.id && this.canManage;
   }
 
-  setJobMinutes = (id: string, maxJobMinutes: number): Promise<boolean> =>
+  setJobMinutes = (id: string, maxJobMinutes: number): Promise<boolean> => this.update({ id, maxJobMinutes });
+
+  setOutwardToolsOff = (id: string, outwardToolsOff: boolean): Promise<boolean> => this.update({ id, outwardToolsOff });
+
+  private update = (data: UpdateAgentRunnerData): Promise<boolean> =>
     this.rootStore.loadingOverlayStore.withLoading(async () => {
-      const result = await updateAgentRunnerAction({ id, maxJobMinutes });
+      const result = await updateAgentRunnerAction(data);
       if (!result.ok) {
         toastZodErrorTree(result.error);
         return false;
