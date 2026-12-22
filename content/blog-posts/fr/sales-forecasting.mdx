@@ -1,6 +1,6 @@
 ---
-title: "Prévision des ventes : méthodes, calcul et exemple chiffré"
-description: "La prévision des ventes estime le chiffre d’affaires qu’une équipe va signer. Pipeline pondéré, taux de gain et run-rate comparés sur un exemple chiffré."
+title: "Prévision des ventes : comment la calculer (3 méthodes)"
+description: "Comment calculer une prévision des ventes avec le pipeline pondéré, le taux de gain et le run-rate, sur huit affaires d’exemple et avec les formules."
 
 relatedHrefs:
   - /blog/sales-pipeline
@@ -17,6 +17,7 @@ blogPost:
   backToBlog: Retour au blog
   by: par Benjamin Wagner
   date: 2026-11-09
+  updated: 2026-12-22
   tags:
     - Prévision des ventes
     - Pipeline commercial
@@ -25,7 +26,7 @@ blogPost:
 
 # Prévision des ventes : comment la calculer à partir de votre pipeline
 
-La prévision des ventes est une estimation du chiffre d’affaires que votre équipe va signer sur une période à venir, en général le mois ou le trimestre suivant, à partir des affaires du pipeline et de vos résultats passés. Pour une équipe B2B, la méthode la plus pratique est le pipeline pondéré : vous multipliez le montant de chaque affaire ouverte par la probabilité de gain de son étape, vous additionnez les affaires censées se conclure sur la période, et vous ajoutez ce qui est déjà gagné.
+La prévision des ventes est une estimation du chiffre d’affaires que votre équipe va signer sur une période à venir, en général le mois ou le trimestre suivant, à partir des affaires du pipeline et de vos résultats passés. Pour la calculer en B2B, la méthode la plus pratique est le pipeline pondéré : vous multipliez le montant de chaque affaire ouverte par la probabilité de gain de son étape, vous additionnez les affaires censées se conclure sur la période, et vous ajoutez ce qui est déjà gagné. Le taux de gain et le run-rate servent de contrôle, et un tableur suffit pour les trois calculs. Customermates, qui publie ce guide, vous aide à relancer chaque conversation client et calcule la valeur pondérée de vos affaires, sans rien prédire. Ses [tarifs](/pricing) sont mensuels, par utilisateur actif.
 
 Ce guide s’adresse aux équipes commerciales qui prévoient à partir de leur pipeline, pas à la personne qui bâtit le prévisionnel d’un business plan ; la différence est expliquée dans la première section. Vous calculez la prévision sur huit affaires d’exemple, vous la comparez à une méthode par le taux de gain et à une méthode par le run-rate, et vous obtenez la liste des champs dont une affaire a besoin pour que tout se refasse dans n’importe quel tableur. Customermates publie ce guide ; la section sur la prévision dans Customermates est identifiée comme notre produit et dit sans détour ce qu’il ne fait pas.
 
@@ -185,7 +186,7 @@ Un douzième champ facultatif est une catégorie de prévision (Commit, Meilleur
 
 ## Comment faire une prévision des ventes dans Customermates ?
 
-Cette section décrit notre propre produit. Customermates est un [CRM pour équipes commerciales](/blog/crm-for-sales) source-available, conçu en Allemagne. Il calcule un pipeline pondéré et le représente sous forme de graphique ; il ne prédit rien. Voici la configuration pour l’exemple chiffré.
+Cette section décrit notre propre produit. Customermates est un [CRM pour équipes commerciales](/blog/crm-for-sales) open source, conçu en Allemagne. Il calcule un pipeline pondéré et le représente sous forme de graphique ; il ne prédit rien. Voici la configuration pour l’exemple chiffré.
 
 <Steps>
   <Step title="Définir les probabilités d’étape">Dans **Modèle de données**, ouvrez la liste Affaires et le champ **Étape**, puis renseignez la **Probabilité %** de chaque option. Un aperçu montre l’effet sur les affaires et les widgets existants avant l’enregistrement. La valeur pondérée est un champ calculé des affaires : **Valeur** × probabilité ÷ 100. Si votre liste a été créée à la main, vérifiez qu’il existe et ajoutez-le sinon. Les [concepts clés](/docs/concepts#how-does-a-weighted-pipeline-work) expliquent le calcul.</Step>
