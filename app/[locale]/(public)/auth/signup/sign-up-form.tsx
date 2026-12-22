@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { AuthMethodActions, AuthMethodTabs } from "@/app/[locale]/(entry)/auth/signin/auth-method-tabs";
 import { SocialErrorToast } from "../social-error-toast";
 
+import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
 import { AppLink } from "@/components/shared/app-link";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { AppForm } from "@/components/forms/form-context";
@@ -109,7 +110,7 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
         </AppCardBody>
 
         <AppCardFooter>
-          <div className="flex w-full flex-col space-y-3 items-center">
+          <div className="flex w-full flex-col space-y-3 items-center" {...CONSENT_KEEP_CLEAR}>
             <AuthMethodActions
               isLoading={isLoading}
               magicLinkCta={t("AuthMethods.magicLink.signUpCta")}

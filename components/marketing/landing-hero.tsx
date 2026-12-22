@@ -24,7 +24,7 @@ export function LandingHero({ eyebrow, hero, meta, sourceBadge }: Props) {
             {meta ? <div className="mt-1 text-xs text-muted-foreground">{meta}</div> : null}
           </>
         }
-        primary={{ href: hero.buttonLeftHref, label: hero.buttonLeftText }}
+        primary={{ href: hero.buttonLeftHref, label: hero.buttonLeftText, note: hero.priceNote }}
         secondary={{ href: hero.buttonRightHref, label: hero.buttonRightText }}
         showOpenSourceBadge={hero.showOpenSourceBadge ?? true}
         sourceBadge={sourceBadge}
