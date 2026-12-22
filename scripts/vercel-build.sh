@@ -93,6 +93,9 @@ fi
 # 2026-11-18, templates, automations and connections: the compile ran out of a 4.5 GiB heap on Vercel and on ws-test with
 # the same settings; a 5 GiB heap builds with a 6.4 GB peak of the largest process (5.5 GiB: 6.5 GB), inside the 8 GB machine.
 # 2026-12-21, 1,584 MDX files: the production build of ebb135301 ran out of the 5 GiB heap at the end of the compile
-# (4.4 GiB live), while the same application code had built three times that day. The heap is 5.5 GiB again.
-export NEXT_BUILD_HEAP_MB="${NEXT_BUILD_HEAP_MB:-5632}"
+# (4.4 GiB live), while the same application code had built three times that day. A 5.5 GiB heap then got the build
+# container killed at 8 GB (SIGKILL, 856efdcb8, 2026-12-22), although scripts/measure-build-memory.sh finished under
+# an 8G cap: its peak sat at the cap, so the scope was reclaiming page cache, and Vercel's container has less to give.
+# 5 GiB is the most this machine holds; the content keeps growing, so the lasting fix is the Enhanced machine.
+export NEXT_BUILD_HEAP_MB="${NEXT_BUILD_HEAP_MB:-5120}"
 yarn build
