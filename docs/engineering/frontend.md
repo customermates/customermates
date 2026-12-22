@@ -106,7 +106,7 @@ Each registry row also names an `assetLocale`: the locale whose screenshots, dem
 - A semantic change to a message key updates every `i18n/locales/<locale>.json` in the same pull request; any deliberate exception is stated in the pull request.
 - `yarn i18n:audit` is advisory (`--strict` to fail); parity and registry tests are the hard gates.
 - Convention tests that pin legal or docs wording keep one entry per content locale (`{ en, de, fr }[locale]`), never an English-or-German branch.
-- Content, messages, `llms.txt` and the MCP listings call Customermates source-available (German "quellverfügbar", the other locales as on `/docs/licence`), never open source. `tests/conventions/source-available-wording.test.ts` fails on a sentence, title or table cell that calls Customermates open source; other products, questions and the "not open source" explanation pass, and the licence pages are exempt.
+- Content, messages, `llms.txt` and the MCP listings call Customermates source-available (German "quellverfügbar", the other locales as on `/docs/licence`), never open source. `tests/conventions/source-available-wording.test.ts` fails on a sentence, title or table cell that calls Customermates open source; other products, questions and the "not open source" explanation pass, and the licence pages are exempt. On feature, industry, comparison and blog detail pages a sentence that does not name Customermates or otherwise point at it can pass, so read those by eye.
 
 Adding a locale capability:
 
