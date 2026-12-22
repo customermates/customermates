@@ -3,6 +3,7 @@ import type {
   AgentJobEnqueue,
   AgentJobFilter,
   AgentJobFinish,
+  AgentJobOutwardStanding,
   AgentJobQueueEntry,
   AgentJobWaitingEntry,
   AgentJobRepo,
@@ -132,6 +133,16 @@ export class PrismaAgentJobRepo extends TenantRepository implements AgentJobRepo
   @BypassTenantGuard
   findUnscoped(companyId: string, id: string): Promise<StoredAgentJob | null> {
     return this.prisma.agentJob.findFirst({ where: { id, companyId }, select: JOB_SELECT });
+  }
+
+  @BypassTenantGuard
+  async findOutwardStandingUnscoped(companyId: string, id: string): Promise<AgentJobOutwardStanding | null> {
+    const job = await this.prisma.agentJob.findFirst({
+      where: { id, companyId },
+      select: { promptUntrusted: true, runner: { select: { outwardToolsOff: true } } },
+    });
+    if (!job) return null;
+    return { promptUntrusted: job.promptUntrusted, runnerOutwardToolsOff: job.runner?.outwardToolsOff ?? false };
   }
 
   @BypassTenantGuard

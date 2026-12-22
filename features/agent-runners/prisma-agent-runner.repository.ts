@@ -4,6 +4,7 @@ import type {
   AgentRunnerLookup,
   AgentRunnerOwner,
   AgentRunnerRepo,
+  AgentRunnerSettings,
   AgentRunnerWaitingOwner,
   StoredAgentRunner,
 } from "./agent-runner.repo";
@@ -19,6 +20,7 @@ const RUNNER_SELECT = {
   machine: true,
   clients: true,
   maxJobMinutes: true,
+  outwardToolsOff: true,
   lastSeenAt: true,
   revokedAt: true,
   createdById: true,
@@ -51,10 +53,10 @@ export class PrismaAgentRunnerRepo extends TenantRepository implements AgentRunn
     });
   }
 
-  async updateRunnerJobMinutes(id: string, maxJobMinutes: number): Promise<StoredAgentRunner | null> {
+  async updateRunnerSettings(id: string, settings: AgentRunnerSettings): Promise<StoredAgentRunner | null> {
     const { count } = await this.prisma.agentRunner.updateMany({
       where: { id, companyId: this.companyId, revokedAt: null },
-      data: { maxJobMinutes },
+      data: { maxJobMinutes: settings.maxJobMinutes, outwardToolsOff: settings.outwardToolsOff },
     });
     if (count === 0) return null;
     return this.prisma.agentRunner.findFirst({ where: { id, companyId: this.companyId }, select: RUNNER_SELECT });

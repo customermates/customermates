@@ -3,6 +3,7 @@ import type {
   AgentRunnerLiveJob,
   AgentRunnerLookup,
   AgentRunnerOwner,
+  AgentRunnerSettings,
   AgentRunnerWaitingOwner,
   StoredAgentRunner,
 } from "../agent-runner.repo";
@@ -34,6 +35,7 @@ export class FakeAgentRunnerRepo extends AgentRunnerRepo {
       machine: null,
       clients: [],
       maxJobMinutes: 10,
+      outwardToolsOff: false,
       lastSeenAt: null,
       revokedAt: null,
       createdById: OWNER_ID,
@@ -63,6 +65,7 @@ export class FakeAgentRunnerRepo extends AgentRunnerRepo {
       machine: null,
       clients: [],
       maxJobMinutes: data.maxJobMinutes ?? 10,
+      outwardToolsOff: false,
       lastSeenAt: null,
       revokedAt: null,
       createdById: OWNER_ID,
@@ -82,10 +85,11 @@ export class FakeAgentRunnerRepo extends AgentRunnerRepo {
     return Promise.resolve({ id: runner.id, revokedAt: runner.revokedAt, createdById: runner.createdById });
   }
 
-  updateRunnerJobMinutes(id: string, maxJobMinutes: number): Promise<StoredAgentRunner | null> {
+  updateRunnerSettings(id: string, settings: AgentRunnerSettings): Promise<StoredAgentRunner | null> {
     const runner = this.runners.get(id);
     if (!runner || runner.companyId !== COMPANY_ID || runner.revokedAt) return Promise.resolve(null);
-    runner.maxJobMinutes = maxJobMinutes;
+    runner.maxJobMinutes = settings.maxJobMinutes ?? runner.maxJobMinutes;
+    runner.outwardToolsOff = settings.outwardToolsOff ?? runner.outwardToolsOff;
     return Promise.resolve(runner);
   }
 

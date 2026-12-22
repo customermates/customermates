@@ -5,6 +5,10 @@ import { currentCausation } from "@/core/decorators/causation-context";
 import { agentJobCausation } from "@/ee/agent-runtime/agent-job-toolset";
 import { AGENT_JOB_MAX_TOOL_CALLS } from "@/features/agent-jobs/agent-job.schema";
 import {
+  AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL,
+  AGENT_JOB_UNTRUSTED_REFUSAL,
+} from "@/features/agent-jobs/agent-job-tool-policy";
+import {
   AGENT_JOB_TOOL_LIMIT_REFUSAL,
   AGENT_JOB_UNATTENDED_REFUSAL,
 } from "@/features/agent-runners/agent-job-tool-gate";
@@ -29,6 +33,7 @@ const deps = vi.hoisted(() => ({
   admit: vi.fn(),
   authorize: vi.fn(() => Promise.resolve({ ok: true, data: true })),
   firstCall: vi.fn(() => Promise.resolve({ ok: true, data: { recorded: true } })),
+  outwardStanding: vi.fn(),
 }));
 
 vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
@@ -42,6 +47,7 @@ vi.mock("@/core/di", () => ({
     countApiKeyRequest: deps.countApiKeyRequest,
   }),
   getAdmitAgentJobCredentialInteractor: () => ({ invoke: deps.admit }),
+  getAgentJobRepo: () => ({ findOutwardStandingUnscoped: deps.outwardStanding }),
   getAuthorizeMcpConnectionInteractor: () => ({ invoke: deps.authorize }),
   getRecordAgentFirstCallInteractor: () => ({ invoke: deps.firstCall }),
 }));
@@ -67,6 +73,7 @@ function tool(name: string, annotations?: Record<string, boolean>): McpTool {
 const handler = createMcpRoute({
   test: [
     tool("save_message_draft"),
+    tool("send_email"),
     tool("manage_trash"),
     tool("query_crm_records", { readOnlyHint: true }),
     tool("unlisted_write"),
@@ -116,6 +123,7 @@ beforeEach(() => {
     ruleChain: RULE_CHAIN,
     untrusted: false,
   });
+  deps.outwardStanding.mockResolvedValue({ promptUntrusted: false, runnerOutwardToolsOff: false });
 });
 
 describe("a request with the key of a runner job", () => {
@@ -144,6 +152,28 @@ describe("a request with the key of a runner job", () => {
 
     expect(result).toMatchObject({ status: 200, isError: false });
     expect(executed[0].causation).toEqual({ routineDepth: 1, ruleChain: RULE_CHAIN, untrustedOrigin: true });
+  });
+
+  it("reads the job and its runner from the database at the call, and refuses to send when the runner has sending off", async () => {
+    expect(await call("send_email")).toMatchObject({ status: 200, isError: false, text: "done" });
+    expect(deps.outwardStanding).toHaveBeenCalledWith(WORKSPACE, JOB_KEY.jobId);
+
+    deps.outwardStanding.mockResolvedValue({ promptUntrusted: false, runnerOutwardToolsOff: true });
+    const refused = await call("send_email");
+
+    expect(refused.isError).toBe(true);
+    expect(refused.text).toContain(AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL);
+    expect(executed.map((entry) => entry.tool)).toEqual(["send_email"]);
+  });
+
+  it("refuses to send when the job can no longer be read", async () => {
+    deps.outwardStanding.mockResolvedValue(null);
+
+    const result = await call("send_email");
+
+    expect(result.isError).toBe(true);
+    expect(result.text).toContain(AGENT_JOB_UNTRUSTED_REFUSAL);
+    expect(executed).toEqual([]);
   });
 
   it("counts every tool call against the limit of 25 on the job's key", async () => {

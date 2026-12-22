@@ -34,6 +34,8 @@ export type StoredAgentJob = {
 
 export type StoredAgentJobSummary = Omit<StoredAgentJob, "prompt" | "promptUntrusted" | "transcript">;
 
+export type AgentJobOutwardStanding = { promptUntrusted: boolean; runnerOutwardToolsOff: boolean };
+
 export type AgentJobEnqueue = {
   runtime: AgentRuntime;
   sourceKind: string;
@@ -108,6 +110,7 @@ export abstract class AgentJobRepo {
   abstract findOne(id: string): Promise<StoredAgentJob | null>;
   abstract findRulesOfRuns(runIds: string[]): Promise<AgentJobRunRule[]>;
   abstract findUnscoped(companyId: string, id: string): Promise<StoredAgentJob | null>;
+  abstract findOutwardStandingUnscoped(companyId: string, id: string): Promise<AgentJobOutwardStanding | null>;
   abstract claimUnscoped(claim: AgentJobClaim): Promise<StoredAgentJob | null>;
   abstract startUnscoped(args: {
     id: string;

@@ -28,7 +28,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({
     agentRunnersStore: {
       canManage: harness.canManage,
       canRevoke: harness.canRevoke,
-      canSetJobMinutes: (runner: { revokedAt: string | null }) => harness.ownRunners && runner.revokedAt === null,
+      canChangeSettings: (runner: { revokedAt: string | null }) => harness.ownRunners && runner.revokedAt === null,
       hasLiveRunner: true,
       refresh: vi.fn(),
       items: harness.items,
@@ -65,6 +65,7 @@ function runner(overrides: Partial<ListedAgentRunner> = {}): ListedAgentRunner {
     machine: "ws-main",
     clients: [{ name: "claude", version: "2.1.318" }],
     maxJobMinutes: 10,
+    outwardToolsOff: false,
     lastSeenAt: "2026-11-17T09:00:00.000Z",
     online: true,
     revokedAt: null,
@@ -100,6 +101,24 @@ describe("AgentRunnersCard", () => {
     expect(own).not.toContain("data-agent-runner-job-minutes=");
     const revoked = render([runner({ maxJobMinutes: 30, revokedAt: "2026-11-17T09:00:00.000Z" })]);
     expect(revoked).not.toContain("agent-runner-job-minutes");
+  });
+
+  it("lets the member turn sending off on their own runner and shows a colleague's runner that may not send", () => {
+    const colleague = render([runner({ outwardToolsOff: true })]);
+    expect(colleague).toContain("data-agent-runner-sending-off");
+    expect(colleague).toContain("Runners.sendingOffMeta");
+    expect(colleague).not.toContain(`id="agent-runner-sending-${RUNNER_ID}"`);
+    expect(render([runner()])).not.toContain("data-agent-runner-sending-off");
+
+    harness.ownRunners = true;
+    const own = render([runner({ outwardToolsOff: true })]);
+    expect(own).toContain(`id="agent-runner-sending-${RUNNER_ID}"`);
+    expect(own).toContain('aria-checked="false"');
+    expect(own).toContain("Runners.sendingFor:Office laptop");
+    expect(own).not.toContain("data-agent-runner-sending-off");
+    expect(render([runner()])).toContain('aria-checked="true"');
+    const revoked = render([runner({ outwardToolsOff: true, revokedAt: "2026-11-17T09:00:00.000Z" })]);
+    expect(revoked).not.toContain("agent-runner-sending");
   });
 
   it("explains what a runner is and offers to add one when there is none", () => {

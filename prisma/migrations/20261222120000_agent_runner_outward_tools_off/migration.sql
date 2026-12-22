@@ -1,0 +1,1 @@
+ALTER TABLE "AgentRunner" ADD COLUMN "outwardToolsOff" BOOLEAN NOT NULL DEFAULT false;

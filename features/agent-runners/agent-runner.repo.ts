@@ -7,11 +7,14 @@ export type StoredAgentRunner = {
   machine: string | null;
   clients: unknown;
   maxJobMinutes: number;
+  outwardToolsOff: boolean;
   lastSeenAt: Date | null;
   revokedAt: Date | null;
   createdById: string;
   createdAt: Date;
 };
+
+export type AgentRunnerSettings = Partial<Pick<StoredAgentRunner, "maxJobMinutes" | "outwardToolsOff">>;
 
 export type AgentRunnerLookup = StoredAgentRunner & {
   companyId: string;
@@ -39,7 +42,7 @@ export function agentRunnerOwnerKey(companyId: string, userId: string): string {
 export abstract class AgentRunnerRepo {
   abstract listRunners(): Promise<StoredAgentRunner[]>;
   abstract createRunner(data: { name: string; tokenHash: string; maxJobMinutes?: number }): Promise<StoredAgentRunner>;
-  abstract updateRunnerJobMinutes(id: string, maxJobMinutes: number): Promise<StoredAgentRunner | null>;
+  abstract updateRunnerSettings(id: string, settings: AgentRunnerSettings): Promise<StoredAgentRunner | null>;
   abstract findLongestJobMinutesUnscoped(owners: AgentRunnerOwner[], seenSince: Date): Promise<Map<string, number>>;
   abstract findRunner(id: string): Promise<Pick<StoredAgentRunner, "id" | "revokedAt" | "createdById"> | null>;
   abstract revokeRunnerUnscoped(args: { companyId: string; id: string; at: Date }): Promise<boolean>;

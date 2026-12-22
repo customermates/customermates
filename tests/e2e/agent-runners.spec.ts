@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
+import { AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL } from "../../features/agent-jobs/agent-job-tool-policy";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { openAgentRuntime } from "./agents-page";
 import { appPath } from "./app-paths";
@@ -196,6 +197,83 @@ test("a runner takes its member's job only after confirming it, and revoking it 
   expect(await jobOf(waitingId)).toMatchObject({ status: "cancelled", error: "runnerRevoked" });
   const afterRevoke = await request.post("/api/v1/runner/jobs/claim", { headers, data: { waitSeconds: 0 } });
   expect(afterRevoke.status()).toBe(401);
+  expect(errors).toEqual([]);
+});
+
+test("a member turns sending off for their runner on a phone, and the key of a running job can no longer send", async ({
+  page,
+  database,
+  workspace,
+  request,
+}) => {
+  const errors = collectPageErrors(page);
+  const token = `cmr_${randomUUID().replaceAll("-", "")}${"a".repeat(11)}`;
+  const runnerId = randomUUID();
+  const jobId = randomUUID();
+  await database.query(
+    'INSERT INTO "AgentRunner" (id,"companyId",name,"tokenHash","createdById","updatedAt") VALUES ($1,$2,$3,$4,$5,NOW())',
+    [runnerId, workspace.companyId, "Quiet runner", createHash("sha256").update(token).digest("hex"), workspace.userId],
+  );
+  await database.query(
+    'INSERT INTO "AgentJob" (id,"companyId",runtime,status,"sourceKind","ownerUserId",prompt,"updatedAt") VALUES ($1,$2,\'runner\',\'queued\',\'test\',$3,$4,NOW())',
+    [jobId, workspace.companyId, workspace.userId, "Summarise the open deals"],
+  );
+  const headers = { authorization: `Bearer ${token}` };
+  const claim = await request.post("/api/v1/runner/jobs/claim", { headers, data: { waitSeconds: 0 } });
+  expect(claim.status()).toBe(200);
+  const claimed = (await claim.json()) as { mcp: { url: string; token: string } };
+  const start = await request.post(`/api/v1/runner/jobs/${jobId}/start`, { headers, data: { attempt: 1 } });
+  expect(start.status()).toBe(200);
+  const callTool = async (name: string, args: Record<string, unknown>) => {
+    const response = await request.post(claimed.mcp.url, {
+      headers: { "x-api-key": claimed.mcp.token, accept: "application/json, text/event-stream" },
+      data: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } },
+    });
+    expect(response.status()).toBe(200);
+    return response.text();
+  };
+  const createWebhook = () =>
+    callTool("manage_webhooks", {
+      action: "create",
+      url: "http://127.0.0.1:49999/quiet-runner",
+      events: ["messaging.message.received"],
+      enabled: false,
+    });
+  const webhookCount = async () =>
+    (await database.query('SELECT id FROM "Webhook" WHERE "companyId"=$1', [workspace.companyId])).rows.length;
+  // The workspace has no connected account, so this cannot send anything even while sending is allowed.
+  const sendEmail = () =>
+    callTool("send_email", {
+      connectedAccountId: randomUUID(),
+      to: [{ identifier: "nobody@example.invalid" }],
+      subject: "Hello",
+      body: "Hello",
+    });
+  // A self-hosted instance does not offer send_email, so the webhook is the outward call both editions share.
+  const offersEmail = e2eAppMode() === "cloud";
+  const webhooksBefore = await webhookCount();
+  expect(await createWebhook()).not.toContain('"isError":true');
+  expect(await webhookCount()).toBe(webhooksBefore + 1);
+  if (offersEmail) expect(await sendEmail()).toContain('"failure":{"kind":"not_found"');
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(appPath(workspace.slug, "/settings/agents"));
+  await openAgentRuntime(page, "runner");
+  const card = page.locator(`[data-agent-runner="${runnerId}"]`);
+  const sending = card.getByRole("switch", { name: messages.sendingFor.replace("{name}", "Quiet runner") });
+  await expect(card.getByText(messages.sending, { exact: true })).toBeVisible();
+  await expect(sending).toBeChecked();
+  await clickHydrated(sending);
+  await expect(sending).not.toBeChecked();
+  const stored = await database.query('SELECT "outwardToolsOff" FROM "AgentRunner" WHERE id=$1', [runnerId]);
+  expect(stored.rows).toEqual([{ outwardToolsOff: true }]);
+
+  expect(await createWebhook()).toContain(AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL);
+  expect(await webhookCount()).toBe(webhooksBefore + 1);
+  if (offersEmail) expect(await sendEmail()).toContain(AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL);
+  await page.reload();
+  await openAgentRuntime(page, "runner");
+  await expect(sending).not.toBeChecked();
   expect(errors).toEqual([]);
 });
 

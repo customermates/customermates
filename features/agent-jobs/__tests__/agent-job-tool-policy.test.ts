@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   AGENT_JOB_ROUTINE_LOOP_REFUSAL,
+  AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL,
   AGENT_JOB_UNTRUSTED_REFUSAL,
   AGENT_JOB_WIKI_REFUSAL,
   agentJobToolPolicyRefusal,
@@ -43,6 +44,17 @@ describe("what an agent job may call", () => {
     expect(isAgentJobOutwardCall(name, input)).toBe(true);
     expect(agentJobToolPolicyRefusal(name, input, untrusted)).toBe(AGENT_JOB_UNTRUSTED_REFUSAL);
     expect(agentJobToolPolicyRefusal(name, input, trusted)).toBeNull();
+  });
+
+  it.each(OUTWARD)("refuses %s %j for a trusted job on a runner with sending turned off", (name, input) => {
+    const quiet = { ...trusted, outwardToolsOff: true };
+    expect(agentJobToolPolicyRefusal(name, input, quiet)).toBe(AGENT_JOB_RUNNER_OUTWARD_OFF_REFUSAL);
+    expect(agentJobToolPolicyRefusal(name, input, { ...quiet, untrusted: true })).toBe(AGENT_JOB_UNTRUSTED_REFUSAL);
+    expect(agentJobToolPolicyRefusal(name, input, { ...trusted, outwardToolsOff: false })).toBeNull();
+  });
+
+  it.each(INWARD)("allows %s %j on a runner with sending turned off", (name, input) => {
+    expect(agentJobToolPolicyRefusal(name, input, { ...trusted, outwardToolsOff: true })).toBeNull();
   });
 
   it.each(INWARD)("allows %s %j also for an untrusted job", (name, input) => {
