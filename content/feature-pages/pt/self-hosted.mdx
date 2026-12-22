@@ -182,9 +182,9 @@ O arquivo Compose não inclui n8n, modelo de IA, provedor de envio de e-mails ne
 
 A [caixa de entrada unificada do CRM](/features/unified-inbox) é um recurso da nuvem gerenciada a partir do Pro. O self hosting continua focado na edição Community do CRM e nos clientes MCP externos.
 
-## Limites entre a Sustainable Use License e o código comercial
+## O Customermates é open source ou tem código-fonte disponível? [#open-source-or-source-available]
 
-O material próprio fora de `ee/` é licenciado sob a Sustainable Use License: você pode usá-lo e modificá-lo para os fins internos da sua empresa ou para uso pessoal e não comercial, e só pode distribuí-lo de graça e sem fins comerciais. Não é permitido revendê-lo nem hospedá-lo para terceiros. Dentro de `ee/`, o material tem a licença comercial de `ee/LICENSE.md`. Leia as duas licenças antes de modificar, redistribuir ou operar o software no seu caso.
+Não no sentido da OSI: o Customermates tem código-fonte disponível. O material próprio fora de `ee/` é licenciado sob a Sustainable Use License: você pode usá-lo e modificá-lo para os fins internos da sua empresa ou para uso pessoal e não comercial, e só pode distribuí-lo de graça e sem fins comerciais. Não é permitido revendê-lo nem hospedá-lo para terceiros. Dentro de `ee/`, o material tem a licença comercial de `ee/LICENSE.md`. Leia as duas licenças antes de modificar, redistribuir ou operar o software no seu caso.
 
 Essa distinção importa quando você compara um CRM open source: um repositório público, sozinho, não diz qual código você pode usar e em quais condições, e código-fonte disponível não é a mesma coisa que código aberto. Se você está avaliando outros projetos que dá para hospedar por conta própria, as comparações com [EspoCRM](/compare/espocrm-alternative) e [Twenty](/compare/twenty-alternative) mostram como diferem os limites de implantação e de licença de cada um.
 
@@ -203,7 +203,7 @@ Os serviços conectados continuam sendo limites de tratamento de dados separados
 | você quer que clientes de IA externos usem o MCP | você quer os direitos dos planos da nuvem e as contas conectadas gerenciadas |
 | você vai cuidar de atualizações, backups e recuperação | você prefere uma assinatura com operação gerenciada     |
 
-Se você quer testar o Customermates antes de operar o seu próprio servidor, a página [CRM na nuvem ou self hosted e as alternativas de código aberto](/features/cloud-crm) coloca as duas opções lado a lado, com o teste gratuito na nuvem como o começo mais rápido.
+Se você quer testar o Customermates antes de operar o seu próprio servidor, o teste gratuito na nuvem é o começo mais rápido. A página [CRM na nuvem ou self hosted e as alternativas de código aberto](/features/cloud-crm) coloca as duas opções lado a lado.
 
 Os registros passam de uma instalação para outra, ou de outro CRM, como planilhas XLSX, um tipo de registro por vez e dentro dos limites de linhas, ou pela API REST, que também pode enviar arquivos para campos de Arquivo. Uma importação de XLSX não leva anexos e não existe transferência completa da conta, então planeje uma mudança maior como um projeto de migração que você valida.
 
@@ -221,8 +221,8 @@ Os passos completos, as variáveis do `.env`, o proxy reverso com HTTPS, as atua
 ## Perguntas frequentes
 
 <Faq>
-<FaqItem question="O Customermates é totalmente open source?">
-Não no sentido da OSI: ele tem o código-fonte disponível (source-available, fair-code). O material próprio fora de `ee/` usa a Sustainable Use License, que permite o uso e a modificação para fins internos da empresa ou de forma pessoal e não comercial; o material de `ee/` usa a licença comercial. Leia os dois arquivos de licença para ver o limite exato.
+<FaqItem question="O Customermates é open source ou tem código-fonte disponível?">
+Não no sentido da OSI. O código-fonte é público sob a Sustainable Use License 1.0: você pode lê-lo, hospedá-lo por conta própria para a sua empresa com qualquer número de usuários e modificá-lo para uso próprio, sem custo. Não é permitido vendê-lo, hospedá-lo para terceiros nem revendê-lo com outra marca (white label). Se você precisa de uma licença open source aprovada pela OSI, CRMs de código aberto como EspoCRM ou Twenty são as alternativas. Detalhes: [página de licença na documentação](/docs/licence).
 </FaqItem>
 
 <FaqItem question="O self hosting inclui a caixa de entrada unificada?">

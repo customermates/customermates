@@ -86,7 +86,7 @@ Jeśli potrzebujesz rekordu „Nieruchomość”, który łączy się z kilkoma 
 
 Nikt nie poda Ci uczciwej stałej ceny CRM na zamówienie bez specyfikacji. Koszt, który ludzie niedoceniają, to nie pierwsza wersja, tylko lata utrzymania, bo każda funkcja, którą wynajmowany CRM dostarcza, staje się Twoim backlogiem. Zanim zlecisz budowę, wypisz typy rekordów, których Twoje obecne narzędzie nie potrafi odwzorować. Jeśli lista jest pusta, potrzebujesz lepiej skonfigurowanego CRM, a nie nowego.
 
-Jest też droga pośrednia: zacznij od CRM z pełnym API i pozwól klientowi AI wykonać pracę na zamówienie na jego podstawie. W otwartoźródłowym CRM, który udostępnia REST, webhooki i serwer MCP, mały skrypt albo klient AI może obsłużyć jeden proces specyficzny dla Ciebie, a dostawca utrzymuje całą resztę.
+Jest też droga pośrednia: zacznij od CRM z pełnym API i pozwól klientowi AI wykonać pracę na zamówienie na jego podstawie. W CRM z otwartym lub dostępnym kodem źródłowym, który udostępnia REST, webhooki i serwer MCP, mały skrypt albo klient AI może obsłużyć jeden proces specyficzny dla Ciebie, a dostawca utrzymuje całą resztę.
 
 ## Zalety i wady dedykowanego systemu CRM [#zalety-i-wady-dedykowanego-crm]
 
@@ -168,7 +168,7 @@ Te ograniczenia mają znaczenie, jeśli porównujesz konfigurowalne CRM:
 - **Zadania nie mają wbudowanego terminu.** Dodaj pole Data i posortuj po nim; automatyzacja może Cię powiadomić, gdy ta data nadejdzie.
 - **Import i eksport działają dla każdej listy osobno**, jako skoroszyty Excela lub JSON, do 5 000 rekordów na eksport. Nie ma eksportu całego konta.
 
-W self-hostingu otwartoźródłowy rdzeń obejmuje rekordy, pola własne, widoki, role, REST, [webhooki](/docs/webhooks) i MCP. Skrzynka, Mate i Rutyny są tylko w chmurze. Szczegóły są na [stronie o self-hostingu](/features/self-hosted).
+W self-hostingu rdzeń z dostępnym kodem źródłowym obejmuje rekordy, pola własne, widoki, role, REST, [webhooki](/docs/webhooks) i MCP. Skrzynka, Mate i Rutyny są tylko w chmurze. Szczegóły są na [stronie o self-hostingu](/features/self-hosted).
 
 ## Ile kosztuje utrzymanie
 
@@ -179,7 +179,7 @@ Customermates jest rozliczany za użytkownika i miesiąc, tylko miesięcznie. Dl
 | Starter | [[commercial.price.starter.monthly.seats.5]] | Pola własne, etapy, widoki, import, API, webhooki, MCP, rutyny (limit na użytkownika: [[commercial.entitlement.starter.includedRoutinesPerUser]]) |
 | Pro | [[commercial.price.pro.monthly.seats.5]] | Wszystko powyżej, plus ujednolicona skrzynka odbiorcza (limit połączonych kont na użytkownika: [[commercial.entitlement.pro.includedAccountsPerUser]]) i rutyny (limit na użytkownika: [[commercial.entitlement.pro.includedRoutinesPerUser]]) |
 
-Rok w planie Pro dla pięciu osób to [[commercial.price.pro.monthly.seats.5.months.12]]. Każdy płatny plan obejmuje miesięczne hostowane kredyty AI na każdego aktywnego użytkownika dla Mate; zobacz [cennik](/pricing). Self-hosting nie ma opłaty licencyjnej za otwartoźródłowy rdzeń; płacisz za własny serwer i czas na jego prowadzenie.
+Rok w planie Pro dla pięciu osób to [[commercial.price.pro.monthly.seats.5.months.12]]. Każdy płatny plan obejmuje miesięczne hostowane kredyty AI na każdego aktywnego użytkownika dla Mate; zobacz [cennik](/pricing). Self-hosting nie ma opłaty licencyjnej za rdzeń z dostępnym kodem źródłowym; płacisz za własny serwer i czas na jego prowadzenie.
 
 Żeby ukształtować własną przestrzeń roboczą, [rozpocznij okres próbny](/auth/signup?job=followup): [[commercial.trial.days]] dni planu Pro bez karty kredytowej.
 
@@ -227,6 +227,6 @@ Wśród sprawdzonych tu produktów Twenty zawiera nieograniczone obiekty własne
 </FaqItem>
 
 <FaqItem question="Czy mogę trzymać dane CRM na własnym serwerze?">
-Tak, z CRM, który można hostować samodzielnie. Customermates, Twenty i EspoCRM mogą działać na Twojej własnej infrastrukturze. W przypadku Customermates wersja self-hosted działa z Docker Compose i obejmuje pola własne, widoki, REST, webhooki i MCP, ale nie skrzynkę, Mate ani Rutyny. Kompromisy opisuje [przewodnik po otwartoźródłowym CRM](/features/self-hosted).
+Tak, z CRM, który można hostować samodzielnie. Customermates, Twenty i EspoCRM mogą działać na Twojej własnej infrastrukturze. W przypadku Customermates wersja self-hosted działa z Docker Compose i obejmuje pola własne, widoki, REST, webhooki i MCP, ale nie skrzynkę, Mate ani Rutyny. Kompromisy opisuje [przewodnik po CRM self-hosted](/features/self-hosted).
 </FaqItem>
 </Faq>

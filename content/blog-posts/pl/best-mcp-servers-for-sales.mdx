@@ -28,7 +28,7 @@ relatedHrefs:
 
 Najlepsze serwery MCP dla sprzedaży to te, które dostawca Twojego CRM prowadzi sam: zdalny serwer HubSpot, hostowane serwery Pipedrive i Attio oraz, w dużych organizacjach z administratorami, Salesforce Hosted MCP Servers. W poczcie e-mail jest słabiej. Serwer Gmaila od Google to wersja zapoznawcza dla deweloperów, która tworzy szkice i nadaje etykiety, ale niczego nie wysyła, a serwer Work IQ od Microsoftu musi najpierw włączyć administrator tenanta. Poniżej osiem serwerów uszeregowanych pod kątem sprzedaży i pracy z klientami, z operatorem, hostingiem, logowaniem i zakresem zapisu każdego z nich.
 
-Ujawnienie: Customermates, otwartoźródłowy CRM z własnym serwerem MCP, publikuje tę listę i jest jedną z ośmiu pozycji. Każdy wiersz sprawdziliśmy 12 listopada 2026 w dokumentacji dostawcy lub jego oficjalnym repozytorium, z linkami w tabeli. Czytaliśmy te strony i nie uruchamialiśmy każdego serwera, więc wiersz pokazuje to, co dostawca dokumentuje, a nie pomiar.
+Ujawnienie: Customermates, CRM z dostępnym kodem źródłowym i własnym serwerem MCP, publikuje tę listę i jest jedną z ośmiu pozycji. Każdy wiersz sprawdziliśmy 12 listopada 2026 w dokumentacji dostawcy lub jego oficjalnym repozytorium, z linkami w tabeli. Czytaliśmy te strony i nie uruchamialiśmy każdego serwera, więc wiersz pokazuje to, co dostawca dokumentuje, a nie pomiar.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Serwery CRM">
@@ -71,7 +71,7 @@ Miarą jest mały zespół pracujący bezpośrednio z klientami: kilka stanowisk
 | 1 | Zdalny serwer MCP HubSpot | Zespoły na HubSpot, które chcą rekordów, aktywności i rozmów w jednym serwerze | Brak usuwania w udokumentowanym dostępie do zapisu; dane aktywności są blokowane, gdy włączone są dane wrażliwe |
 | 2 | MCP Pipedrive | Zespoły sprzedaży nastawione na pipeline, w dowolnym planie Pipedrive | Usuwanie nie jest udokumentowane; użycie wlicza się do limitów tokenów planu |
 | 3 | MCP Attio | Własny model danych z listami, notatkami i zadaniami | Usuwa tylko zadania i komentarze; jedno narzędzie SQL nie jest we wszystkich planach |
-| 4 | MCP Customermates (wydawca) | Małe zespoły pracujące z klientami, które chcą mieć rozmowy obok rekordów, z otwartoźródłowym rdzeniem | Narzędzia wiadomości wymagają Pro w chmurze; brak uprawnień na poziomie pola; brak sekwencji, telefonii i fakturowania |
+| 4 | MCP Customermates (wydawca) | Małe zespoły pracujące z klientami, które chcą mieć rozmowy obok rekordów, z dostępnym kodem źródłowym | Narzędzia wiadomości wymagają Pro w chmurze; brak uprawnień na poziomie pola; brak sekwencji, telefonii i fakturowania |
 | 5 | Salesforce Hosted MCP Servers | Organizacje, które już używają Salesforce i mają administratorów | Wymaga administratora, External Client App i edycji Enterprise lub wyższej |
 | 6 | Microsoft Work IQ MCP | Poczta Outlook, kalendarz i Teams w tenancie Microsoft 365 | Konfiguruje go administrator globalny, plus plan rozliczeń według zużycia w Copilot Studio |
 | 7 | Serwer MCP Gmaila (Google) | Czytanie wątków i szkicowanie odpowiedzi w Gmailu | Wersja zapoznawcza; brak narzędzia do wysyłania i usuwania; wymaga własnego projektu Google Cloud |
@@ -140,7 +140,7 @@ Serwer n8n to brama do Twoich automatyzacji, a nie do danych klientów. Właści
 | Używasz Pipedrive | Serwera Pipedrive, w planie, którego limit tokenów pasuje do Twojego użycia |
 | Chcesz własny model danych z listami i raportami | Attio |
 | Używasz Salesforce z administratorami i własną logiką | Salesforce Hosted MCP Servers, najpierw `platform/sobject-reads` w sandboxie |
-| Wybierasz pierwszy CRM i chcesz serwer MCP, rozmowy i otwartoźródłowy rdzeń w jednym produkcie | Customermates |
+| Wybierasz pierwszy CRM i chcesz serwer MCP, rozmowy i dostępny kod źródłowy w jednym produkcie | Customermates |
 | Chcesz, żeby AI czytało Twoją pocztę i szkicowało odpowiedzi | Serwera Gmaila, jeśli akceptujesz wersję zapoznawczą, albo Microsoft Work IQ, jeśli używasz Microsoft 365 |
 | Twoja skrzynka to IMAP, ani Gmail, ani Microsoft 365 | Nie pasuje ani serwer Google, ani Microsoftu; Customermates łączy skrzynki Gmail, Outlook i IMAP w chmurze od planu Pro |
 | Chcesz stałych kroków w kilku narzędziach | Serwera n8n |

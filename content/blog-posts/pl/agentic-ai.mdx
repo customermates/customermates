@@ -31,7 +31,7 @@ blogPost:
 
 „Agentic” pochodzi od słowa „agent”: ktoś, kto działa w czyimś imieniu. AWS wyjaśnia, że „agentic” wskazuje na sprawczość (agency), czyli „zdolność tych systemów do działania w sposób niezależny, ale nastawiony na cel” ([AWS](https://aws.amazon.com/what-is/agentic-ai/)). Dobrym punktem odniesienia jest też krótka definicja IBM: agentic AI to „system sztucznej inteligencji, który potrafi osiągnąć konkretny cel przy ograniczonym nadzorze” ([IBM](https://www.ibm.com/think/topics/agentic-ai)). Znaczenie niosą dwa słowa: *cel* i *ograniczony*. Cel nadal ktoś wyznacza i nadal ktoś decyduje, ile system może zrobić bez pytania.
 
-Pełna jawność: ten poradnik publikuje Customermates, otwartoźródłowy CRM. Odpowiada na pytanie ogólne. Uruchamianie agentów na rekordach CRM opisuje [poradnik o agentic CRM](/blog/agentic-crm), a agentów sprzedażowych [poradnik o AI sales agencie](/blog/ai-sales-agent); jedna krótka sekcja poniżej opisuje nasz własny produkt.
+Pełna jawność: ten poradnik publikuje Customermates, CRM z dostępnym kodem źródłowym. Odpowiada na pytanie ogólne. Uruchamianie agentów na rekordach CRM opisuje [poradnik o agentic CRM](/blog/agentic-crm), a agentów sprzedażowych [poradnik o AI sales agencie](/blog/ai-sales-agent); jedna krótka sekcja poniżej opisuje nasz własny produkt.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Definicja">
@@ -189,7 +189,7 @@ Ta strona odpowiada na pytanie ogólne. Dwa sąsiednie poradniki odpowiadają na
 
 ### Co robi tutaj Customermates
 
-To informacja dostawcy o naszym własnym produkcie. Customermates to otwartoźródłowy CRM zaprojektowany z myślą o AI. Jego [serwer MCP](/docs/mcp) pozwala klientowi AI, takiemu jak Claude albo ChatGPT, czytać i zapisywać rekordy CRM z uprawnieniami podłączonego użytkownika, w każdym planie i w self-hostingu; serwer prosi klientów o potwierdzenie przed usunięciem lub wysłaniem, ale to wskazówka, którą klient może zignorować. Customermates Cloud dodaje Mate, asystenta, oraz [rutyny](/docs/app-routines), które uruchamiają Mate według harmonogramu albo gdy coś się zmieni. Mate pyta przed usunięciem, importem, zmianą dostępu i kilkoma innymi działaniami, ale nie przed wysłaniem e-maila czy wiadomości na czacie, więc poproś o szkic, gdy chcesz najpierw sprawdzić treść; pełną listę ma [dokumentacja Mate](/docs/app-assistant). To, czy Mate jest dostępny, zależy od środowiska hostowanego.
+To informacja dostawcy o naszym własnym produkcie. Customermates to CRM z dostępnym kodem źródłowym, zaprojektowany z myślą o AI. Jego [serwer MCP](/docs/mcp) pozwala klientowi AI, takiemu jak Claude albo ChatGPT, czytać i zapisywać rekordy CRM z uprawnieniami podłączonego użytkownika, w każdym planie i w self-hostingu; serwer prosi klientów o potwierdzenie przed usunięciem lub wysłaniem, ale to wskazówka, którą klient może zignorować. Customermates Cloud dodaje Mate, asystenta, oraz [rutyny](/docs/app-routines), które uruchamiają Mate według harmonogramu albo gdy coś się zmieni. Mate pyta przed usunięciem, importem, zmianą dostępu i kilkoma innymi działaniami, ale nie przed wysłaniem e-maila czy wiadomości na czacie, więc poproś o szkic, gdy chcesz najpierw sprawdzić treść; pełną listę ma [dokumentacja Mate](/docs/app-assistant). To, czy Mate jest dostępny, zależy od środowiska hostowanego.
 
 To zły wybór, jeśli chcesz agenta, który sam szuka klientów i wysyła wiadomości: nie ma sekwencji, wysyłki masowej ani lead scoringu, a dedykowanych agentów do outreachu opisuje [poradnik o AI sales agencie](/blog/ai-sales-agent). Instalacja self-hosted ma MCP, ale ani Mate, ani rutyn. Aby zobaczyć follow-up na własnych rozmowach, [zacznij [[commercial.trial.days]]-dniowy okres próbny](/auth/signup?job=followup): Pro, bez karty kredytowej. Jeśli wybierasz CRM gotowy na AI, [poradnik o CRM AI](/blog/ai-crm) wymienia, co porównać.
 
@@ -296,7 +296,7 @@ Jeśli kroki nigdy się nie zmieniają, stała reguła jest tańsza i bardziej p
 
 ## Agentic AI a ochrona danych
 
-Agenci czytają dane osobowe: imiona i nazwiska, adresy e-mail, treść rozmów. Zgodnie z RODO dostawca, który przetwarza te dane w Twoim imieniu, jest podmiotem przetwarzającym i potrzebuje umowy powierzenia przetwarzania danych, a dostawcy AI, z których korzysta, są jego podmiotami podprzetwarzającymi. Dostawców modeli dla Mate w Customermates Cloud wymienia [lista podmiotów podprzetwarzających](/subprocessors). Jeśli chcesz sam wybrać dostawcę, podłącz własnego klienta AI przez MCP albo hostuj otwartoźródłowy rdzeń u siebie, aby dane CRM zostały na Twoich serwerach.
+Agenci czytają dane osobowe: imiona i nazwiska, adresy e-mail, treść rozmów. Zgodnie z RODO dostawca, który przetwarza te dane w Twoim imieniu, jest podmiotem przetwarzającym i potrzebuje umowy powierzenia przetwarzania danych, a dostawcy AI, z których korzysta, są jego podmiotami podprzetwarzającymi. Dostawców modeli dla Mate w Customermates Cloud wymienia [lista podmiotów podprzetwarzających](/subprocessors). Jeśli chcesz sam wybrać dostawcę, podłącz własnego klienta AI przez MCP albo hostuj rdzeń z dostępnym kodem źródłowym u siebie, aby dane CRM zostały na Twoich serwerach.
 
 ## Najczęstsze pytania
 
