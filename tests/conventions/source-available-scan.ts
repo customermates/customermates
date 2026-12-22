@@ -4,7 +4,7 @@ import { join, relative, sep } from "node:path";
 import { REPO_ROOT, walkFiles } from "./walk";
 
 const OPEN_SOURCE =
-  /open[- ]?source|c[oó]digo abierto|c[oó]digo aberto|quelloffen|otwartoźródłow|otwartym kodem|otwarty kod|free software|freie software|software libre|logiciel libre|software libero|vrije software|wolne oprogramowanie|OSI-approved/iu;
+  /open[- ]?source|c[oó]digo abierto|c[oó]digo aberto|quelloffen|otwartoźródłow|otwartym kodem|otwarty kod|otwart\w* rdze\w*|free software|freie software|software libre|logiciel libre|software libero|vrije software|wolne oprogramowanie|OSI-approved/iu;
 
 const SOURCE_AVAILABLE =
   /source[- ]available|source available|quellverfügbar|Quellcode (?:ist )?(?:öffentlich|einsehbar)|c[oó]digo(?: fuente| fonte|-fonte)? (?:est[aá] )?dispon[ií]vel|c[oó]digo(?: fuente)? (?:est[aá] )?disponible|code source (?:est )?disponible|codice(?: sorgente)? (?:è )?disponibile|broncode (?:is )?beschikbaar|beschikbare broncode|dostępn\w* kod|kod\w*(?: źródłow\w*)? (?:jest )?dostępn|fair-code|not open[- ]source|isn't open[- ]source|nicht Open[- ]Source|kein Open[- ]Source|no es (?:de )?c[oó]digo abierto|n[aã]o é (?:de )?c[oó]digo aberto|pas (?:de l')?open source|n'est pas open source|non è open source|geen open[- ]?source|nie jest open source/iu;
@@ -53,7 +53,7 @@ function isQuestion(text: string): boolean {
 function withoutQuestionsAndIds(text: string): string {
   return text
     .replace(/\[#[^\]]*\]/gu, "")
-    .replace(/\b(?:question|title)=(["'])[^"']*\?\1/gu, "")
+    .replace(/\b(?:question|title)=(?:"[^"]*\?"|'[^']*\?')/gu, "")
     .replace(/^\s*-?\s*id:\s*\S+\s*$/u, "");
 }
 
