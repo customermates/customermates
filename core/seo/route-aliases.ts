@@ -28,7 +28,6 @@ const RETIRED_ROUTE_ALIASES = {
   "/blog/crm-and-erp": "/blog/crm-erp-integration",
   "/blog/how-to-choose-crm": "/blog/crm-for-small-business",
   "/features/outlook-integration": "/features/unified-inbox",
-  "/blog/open-source-crm": "/features/self-hosted",
   "/blog/operational-crm": "/blog/crm-systems",
   "/blog/recruiting-crm": "/for/recruiting",
   "/blog/sales-crm": "/blog/crm-for-sales",

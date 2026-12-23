@@ -1,0 +1,185 @@
+---
+title: "CRM open source autoalojado: 13 sistemas comparados"
+description: "13 CRM open source para tu servidor: licencia, qué le falta a la versión gratuita, correo, API, precios y en cuáles pueden trabajar Claude o ChatGPT."
+
+relatedHrefs:
+  - /features/self-hosted
+  - /compare/twenty-alternative
+  - /compare/espocrm-alternative
+  - /blog/crm-mcp-servers
+
+hero:
+  title: "CRM open source: 13 sistemas comparados por licencia, límites y acceso de la IA"
+  description: "Qué licencia tiene cada uno, qué le falta a la versión gratuita y qué funciona en tu propio servidor: correo, API, webhooks y un servidor MCP para agentes de IA. Consultado en la fuente el 23 de diciembre de 2026."
+
+blogPost:
+  author: Benjamin Wagner
+  backToBlog: Volver al blog
+  by: por Benjamin Wagner
+  date: 2026-03-01
+  updated: 2026-12-23
+  tags:
+    - Open Source
+    - Autoalojado
+    - Comparativa de CRM
+    - MCP
+---
+
+# CRM open source: 13 sistemas comparados por licencia, límites y acceso de la IA
+
+Puedes ejecutar en tu propio servidor 13 CRM open source que se siguen manteniendo. Si un equipo comercial pequeño quiere un producto ya terminado, conviene mirar primero EspoCRM, Frappe CRM y Twenty: son los únicos tres que sincronizan el correo, tienen una API con webhooks, publican una imagen oficial de Docker y traen su propio servidor MCP, para que agentes de IA como Claude puedan trabajar en ellos. Odoo Community y Dolibarr encajan cuando el CRM debe estar junto a las facturas y el inventario, CiviCRM encaja en las organizaciones sin ánimo de lucro y SuiteCRM cubre ventas, marketing y soporte en un solo sistema.
+
+Nosotros también hacemos un CRM, Customermates. No está entre los 13 porque tiene el código fuente disponible y no es open source; más abajo explicamos [qué significa eso](#customermates). Cada dato sale de las páginas y el repositorio del propio proyecto, consultados el 23 de diciembre de 2026.
+
+<ArticleSummary title="De un vistazo">
+  <SummaryItem label="No falta nada">En Atomic CRM, CiviCRM, Dolibarr, Fat Free CRM, Frappe CRM, Monica y SuiteCRM no encontramos ninguna función que exija una licencia de pago.</SummaryItem>
+  <SummaryItem label="Partes de pago">EspoCRM y Krayin CRM venden extensiones. Odoo y Twenty reservan funciones para sus ediciones de pago, y BottleCRM reserva una para su versión alojada.</SummaryItem>
+  <SummaryItem label="Agentes de IA">Atomic CRM, EspoCRM, Frappe CRM, Relaticle y Twenty tienen su propio servidor MCP. Dolibarr califica el suyo de experimental, y el de Monica está en una versión preliminar.</SummaryItem>
+  <SummaryItem label="Sin precio por usuario">Si el proyecto te lo aloja, BottleCRM, CiviCRM, Frappe CRM, Krayin CRM, Relaticle y SuiteCRM cobran un solo precio por todo el equipo.</SummaryItem>
+  <SummaryItem label="No son open source">Vtiger y YetiForce se describen como open source, pero ninguno de los dos usa una licencia open source aprobada.</SummaryItem>
+</ArticleSummary>
+
+## ¿Qué CRM son open source y qué les falta a las versiones gratuitas?
+
+La [Open Source Initiative](https://opensource.org/osd) ha aprobado todas las licencias que aparecen en esta tabla. Te permiten usar, modificar y distribuir el software, también en una empresa. El orden es alfabético, no es un ranking.
+
+| CRM | Licencia | Qué le falta a la versión gratuita | Última versión | Tecnología |
+| --- | --- | --- | --- | --- |
+| [Atomic CRM](https://github.com/marmelab/atomic-crm) | [MIT](https://github.com/marmelab/atomic-crm/blob/main/LICENSE.md) | Nada encontrado | 2.2.0, 23 de diciembre de 2026 | TypeScript (React); Supabase |
+| [BottleCRM](https://github.com/Django-CRM/Django-CRM) | [MIT](https://github.com/Django-CRM/Django-CRM/blob/master/LICENSE) | Objetos personalizados | 1.51.0, 23 de diciembre de 2026 | Python (Django); PostgreSQL y Redis |
+| [CiviCRM](https://github.com/civicrm/civicrm-core) | [AGPL-3.0](https://github.com/civicrm/civicrm-core/blob/master/LICENSE) | Nada encontrado; una suscripción da actualizaciones de seguridad durante más tiempo para una versión anterior | 6.21.3, 16 de diciembre de 2026 | PHP; MySQL o MariaDB |
+| [Dolibarr](https://github.com/Dolibarr/dolibarr) | [GPL-3.0](https://github.com/Dolibarr/dolibarr/blob/develop/COPYING) | Nada encontrado; otras empresas venden módulos adicionales | 24.0.4, 25 de noviembre de 2026 | PHP; MariaDB, MySQL o PostgreSQL |
+| [EspoCRM](https://github.com/espocrm/espocrm) | [AGPL-3.0](https://github.com/espocrm/espocrm/blob/master/LICENSE.txt) | Los informes y flujos de trabajo, los presupuestos y facturas y la sincronización con Google y Outlook son [extensiones de pago](https://www.espocrm.com/extensions/) | 10.1.8, 21 de diciembre de 2026 | PHP; MySQL, MariaDB o PostgreSQL |
+| [Fat Free CRM](https://github.com/fatfreecrm/fat_free_crm) | [MIT](https://github.com/fatfreecrm/fat_free_crm/blob/master/MIT-LICENSE) | Nada encontrado | 0.28.0, 19 de abril de 2026 | Ruby on Rails; PostgreSQL, MySQL o SQLite |
+| [Frappe CRM](https://github.com/frappe/crm) | [AGPL-3.0](https://github.com/frappe/crm/blob/develop/LICENSE) | Nada encontrado | 16.10.0, 18 de diciembre de 2026 | Python; MariaDB y Redis |
+| [Krayin CRM](https://github.com/krayin/laravel-crm) | [MIT](https://github.com/krayin/laravel-crm/blob/2.2/LICENSE) | La telefonía, WhatsApp, la sincronización con Google y llevar muchas empresas en una sola instalación son [extensiones](https://krayincrm.com/extensions/) | 2.2.8, 6 de noviembre de 2026 | PHP (Laravel); MySQL o MariaDB |
+| [Monica](https://github.com/monicahq/monica) | [AGPL-3.0](https://github.com/monicahq/monica/blob/main/LICENSE.md) | Nada | 4.1.2, 4 de mayo de 2024; versión preliminar de la 6.0, 20 de diciembre de 2026 | PHP; SQLite, MySQL, MariaDB o PostgreSQL |
+| [Odoo Community](https://github.com/odoo/odoo) | [LGPL-3.0](https://github.com/odoo/odoo/blob/20.0/LICENSE) | [Contabilidad completa, Studio, Helpdesk, Marketing Automation, IA y apps móviles](https://www.odoo.com/page/editions) | 20.0, septiembre de 2026 | Python; PostgreSQL |
+| [Relaticle](https://github.com/relaticle/relaticle) | [AGPL-3.0; el código de su servicio en la nube es comercial](https://github.com/relaticle/relaticle/blob/main/LICENSE) | Nada que necesites para tu propio servidor | 3.21.3, 23 de diciembre de 2026 | PHP (Laravel); PostgreSQL y Redis |
+| [SuiteCRM](https://github.com/SuiteCRM/SuiteCRM-Core) | [AGPL-3.0](https://github.com/SuiteCRM/SuiteCRM-Core/blob/hotfix/LICENSE.txt) | Nada encontrado | 8.10.4, 18 de diciembre de 2026 | PHP; MariaDB o MySQL |
+| [Twenty](https://github.com/twentyhq/twenty) | [AGPL-3.0; los archivos marcados son comerciales](https://github.com/twentyhq/twenty/blob/main/LICENSE) | [Permisos por fila, inicio de sesión único y registros de auditoría](https://twenty.com/pricing) | 2.74.0, 18 de diciembre de 2026 | TypeScript; PostgreSQL y Redis |
+
+Hay dos detalles que importan cuando cambias el código. La AGPL te pide ofrecer el código fuente de tu versión modificada a todos los que la usan a través de la red, mientras que la licencia MIT solo te pide conservar el aviso de licencia. Además, EspoCRM y SuiteCRM añaden una condición propia: una versión modificada debe seguir mostrando el nombre o el logotipo del proyecto.
+
+Krayin CRM se contradice: el archivo de licencia dice MIT y la página de alojamiento dice AGPL. La tabla sigue el archivo de licencia.
+
+## ¿Qué funciona en tu propio servidor?
+
+| CRM | Correo | API REST | Webhooks | Servidor MCP propio para agentes de IA | Imagen de Docker |
+| --- | --- | --- | --- | --- | --- |
+| Atomic CRM | Guarda como nota el correo reenviado | Sí | No documentado | [Sí](https://github.com/marmelab/atomic-crm/blob/main/doc/src/content/docs/users/mcp-server.mdx) | Ninguna, funciona sobre Supabase |
+| BottleCRM | Convierte el correo entrante en tickets y leads | Sí | Sí | No, uno anterior se retiró | La construyes desde el repositorio |
+| CiviCRM | Envía correos individuales y masivos y archiva las respuestas | Sí | No documentado | [Una extensión de la comunidad que solo lee](https://civicrm.org/extensions/civicrm-mcp-server) | Sí |
+| Dolibarr | Envía y recoge el correo de un buzón; sin webmail | Sí | Sí | [Experimental, desde la versión 24](https://github.com/Dolibarr/dolibarr/blob/24.0.4/htdocs/ai/server/mcp_server.php) | Sí |
+| EspoCRM | Envía, recibe y sincroniza | Sí | Sí | [Sí, una extensión gratuita](https://www.espocrm.com/extensions/mcp/) | Sí |
+| Fat Free CRM | Archiva en un registro el correo que llega a un buzón de recogida | No documentado | Con un plugin | No encontrado | La construyes desde el repositorio |
+| Frappe CRM | Envía, recibe y sincroniza | Sí | Sí | [Sí, desde la versión 16](https://docs.frappe.io/framework/guides-integration/mcp) | Sí |
+| Krayin CRM | Envía y recibe | Sí, un paquete aparte | Sí | No encontrado | Sí |
+| Monica | Solo envía recordatorios y enlaces de acceso | Sí | No documentado | [En la versión preliminar de la 6.0](https://my.monicahq.com/docs/mcp) | Sí |
+| Odoo Community | Envía y recibe; un correo a un alias se convierte en un lead | Su propia API JSON | Mediante reglas de automatización | No, solo con la app de IA de pago | Sí |
+| Relaticle | Sincroniza Gmail y Microsoft 365 cuando creas allí tu propia app de inicio de sesión | Sí | No documentado | [Sí](https://relaticle.com/developers/mcp) | Sí |
+| SuiteCRM | Envía y lee buzones; el correo personal lo importas a un registro | Sí | No documentado | No encontrado | No encontrado |
+| Twenty | Envía, recibe y sincroniza | Sí, también GraphQL | Sí | [Sí](https://docs.twenty.com/user-guide/ai/capabilities/mcp) | Sí |
+
+«No encontrado» y «No documentado» significan que revisamos el repositorio, la documentación y la web y no lo encontramos.
+
+## ¿Qué CRM autoalojado le conviene a un equipo pequeño si van a trabajar en él agentes de IA?
+
+Twenty es la forma más fácil de empezar: su servidor MCP forma parte de todas las instalaciones y funciona con la versión actual del protocolo y con las anteriores. Relaticle también incluye el servidor en todas las instalaciones, y en Atomic CRM primero hay que activar una opción en Supabase. Otros dos tienen una pega:
+
+- **EspoCRM:** la extensión gratuita solo se comunica con clientes de IA compatibles con la versión de MCP del 28 de julio de 2026. Antes de instalarla, comprueba que el tuyo lo sea.
+- **Frappe CRM:** solo la versión 16 tiene el servidor. El día que lo revisamos, el comando del README descargaba la imagen llamada «stable», que todavía estaba construida sobre Frappe 15.
+
+Lo que puede hacer un agente una vez dentro, como eliminar un registro o enviar un mensaje, cambia de un CRM a otro. Lo muestra la [comparativa de 33 servidores MCP de CRM](/blog/crm-mcp-servers).
+
+## ¿Cuánto cuesta un CRM open source?
+
+La licencia no cuesta nada. Pagas un servidor y las horas de la persona que instala el CRM, lo actualiza, hace las copias de seguridad y las prueba. Si en tu empresa nadie tiene esas horas, la mayoría de los proyectos también te lo alojan:
+
+| CRM | Precio si lo aloja el proyecto | Usuarios |
+| --- | --- | --- |
+| [BottleCRM](https://bottlecrm.io/pricing) | Plan gratuito; Plus 10 $ al mes por organización | Cualquier número |
+| [CiviCRM](https://civicrm.com/spark/) | Desde 15 $ al mes por CiviCRM Spark, una versión más ligera | Cualquier número |
+| [EspoCRM](https://www.espocrm.com/cloud/) | 12,90 € por usuario al mes, facturado por 6 o 12 meses | Al menos 3 |
+| [Frappe CRM](https://frappe.io/crm/pricing) | Desde 25 $ al mes por sitio | Cualquier número |
+| [Krayin CRM](https://krayincrm.com/crm-cloud-hosting/) | Desde 20 $ al mes por servidor | Cualquier número |
+| [Monica](https://www.monicahq.com/en/) | 9 $ al mes | Precio por cuenta |
+| [Odoo](https://www.odoo.com/pricing) | Una app gratis; Standard 24,90 € por usuario al mes, facturación anual, antes del descuento del primer año | Precio por usuario; es la edición de pago, no Community |
+| [Relaticle](https://relaticle.com/pricing) | Desde 19 $ al mes por espacio de trabajo, facturación anual | Cualquier número |
+| [SuiteCRM](https://suitecrm.com/suitecrmhosted/) | Starter 130 £ al mes, facturación anual, sin IVA | Cualquier número, recomendado hasta 10 |
+| [Twenty](https://twenty.com/pricing) | 9 $ por usuario al mes, facturación anual | Precio por usuario |
+
+Dolibarr [publica una lista de socios](https://saas.dolibarr.org) que lo alojan. Para Atomic CRM y Fat Free CRM no encontramos ninguna oferta de alojamiento. Todos los precios salen de las páginas de los propios proyectos, consultadas el 23 de diciembre de 2026.
+
+## ¿Qué CRM open source encaja con cada uso?
+
+- **Un equipo comercial pequeño que quiere un CRM terminado:** EspoCRM, Frappe CRM o Twenty. EspoCRM solo necesita un servidor web con PHP, una base de datos y una tarea cron. Frappe CRM y Twenty necesitan más servicios, así que usa su instalación con Docker; Twenty pide al menos 2 GB de memoria. Comparamos en detalle [EspoCRM](/compare/espocrm-alternative) y [Twenty](/compare/twenty-alternative).
+- **CRM junto a facturas, inventario y proyectos:** Dolibarr u Odoo Community.
+- **Una organización sin ánimo de lucro con socios y donantes:** CiviCRM. Funciona por sí solo o dentro de WordPress, Drupal, Joomla o Backdrop.
+- **Ventas, marketing y soporte en un solo sistema:** SuiteCRM, si alguien puede ocuparse de él. Nuestra [comparativa con SuiteCRM](/compare/suitecrm-alternative) muestra cuánto trabajo supone.
+- **Una base para tu propio CRM:** Atomic CRM es una plantilla que clonas y adaptas, BottleCRM está construido con Django y Krayin CRM con Laravel. Los tres usan la licencia MIT.
+- **Contactos personales en lugar de ventas:** Monica.
+
+## ¿Qué CRM se llaman open source sin serlo?
+
+**Vtiger** publica el código de su edición autoalojada con una [licencia propia](https://code.vtiger.com/vtiger/vtigercrm/-/blob/master/LICENSE.txt). Se basa en una licencia de Mozilla con condiciones añadidas, y la Open Source Initiative no la ha aprobado. La última versión, la 8.4.0, es de julio de 2025.
+
+**YetiForce** 7 tiene una [licencia propietaria](https://yetiforce.com/en/license.html) y no se puede usar sin registrarse. El repositorio público está archivado. La página de inicio sigue describiendo el producto como software open source.
+
+## Open source, open core o código fuente disponible: ¿cuál es la diferencia?
+
+| Término | Qué significa | Ejemplos |
+| --- | --- | --- |
+| Open source | El producto tiene una licencia aprobada. Puedes usarlo, modificarlo, distribuirlo y alojarlo para otros. | CiviCRM, Dolibarr, Krayin CRM, SuiteCRM |
+| Open core | La mayor parte del código es open source y algunas funciones tienen licencia comercial. | Twenty |
+| Código fuente disponible (source-available) | Puedes leer el código y ejecutarlo para tu propia empresa, pero la licencia pone límites, como prohibir la reventa. | Customermates |
+
+«Autoalojado» responde a otra pregunta. Dice dónde funciona el software, no qué puedes hacer con él.
+
+## ¿Es un CRM open source una buena opción para una empresa?
+
+Sí, si alguien de tu empresa o un socio sabe llevar un servidor y seguirá haciéndolo dentro de dos años. También es la opción correcta si los datos de los clientes tienen que quedarse en tu propio servidor, o si quieres cambiar algo más que campos y vistas.
+
+No, si nadie se hace responsable de las actualizaciones y las copias de seguridad. Un CRM desactualizado en un servidor olvidado pone en riesgo los datos de tus clientes. En ese caso, elige un CRM alojado, también vale una de las ofertas de arriba.
+
+Alojarlo tú tampoco hace que un CRM cumpla el RGPD. Tú eliges dónde se guardan los datos y sigues siendo responsable de los accesos, las copias de seguridad y cada servicio que conectes. La [guía de RGPD y CRM](/blog/gdpr-crm) tiene la lista de comprobación.
+
+## ¿Dónde encaja Customermates? [#customermates]
+
+Customermates es nuestro propio producto, un CRM para equipos pequeños que hacen seguimiento de las conversaciones con sus clientes. Tiene el código fuente disponible, pero no es open source. El código es público bajo la [Sustainable Use License](https://github.com/customermates/customermates/blob/main/LICENSE.md), la licencia que también usa n8n: puedes ejecutarlo gratis para tu propia empresa, con cualquier número de usuarios, y modificarlo para tu propio uso, pero no revenderlo ni alojarlo para terceros. La carpeta `ee/` tiene una licencia comercial.
+
+En tu propio servidor funciona en dos contenedores Docker, la aplicación y PostgreSQL 16, con contactos, organizaciones, oportunidades, tareas, campos personalizados, una API REST, webhooks y un servidor MCP con [[derived.mcp.tools.total]] herramientas. La bandeja de entrada de correo, LinkedIn y WhatsApp, el calendario y Mate solo están en Customermates Cloud.
+
+Si tu norma es «solo open source», elige uno de los 13 de arriba. Si no, [la edición autoalojada](/features/self-hosted) muestra qué incluye, y la [guía de instalación](/docs/self-hosting) te lleva de dos archivos a un CRM en marcha.
+
+## ¿Cómo hicimos la comparación?
+
+El 23 de diciembre de 2026 leímos el archivo de licencia, el repositorio, la documentación y la página de precios de cada proyecto, e incluimos los proyectos cuyo código cambió en 2026. No instalamos los 13. Antes de decidir, instala los dos que mejor te encajen, carga datos de prueba y restaura una vez una copia de seguridad.
+
+## Preguntas frecuentes
+
+<Faq>
+<FaqItem question="¿Cuál es el mejor CRM open source?">
+No hay uno solo que sea el mejor. Para un equipo comercial pequeño que quiere un producto terminado, EspoCRM, Frappe CRM y Twenty son los que más cubren en nuestra comparativa: sincronización de correo, API, webhooks, imagen de Docker y servidor MCP. Para una organización sin ánimo de lucro es CiviCRM, y junto a facturas e inventario, Dolibarr u Odoo Community.
+</FaqItem>
+
+<FaqItem question="¿Qué CRM open source puedo alojar por mi cuenta?">
+Los 13 de esta comparativa. AGPL-3.0: CiviCRM, EspoCRM, Frappe CRM, Monica y SuiteCRM, además de la mayor parte del código de Relaticle y Twenty. GPL-3.0: Dolibarr. LGPL-3.0: Odoo Community. MIT: Atomic CRM, BottleCRM, Fat Free CRM y Krayin CRM. Lo comprobamos el 23 de diciembre de 2026.
+</FaqItem>
+
+<FaqItem question="¿Un CRM open source es gratis?">
+La licencia es gratuita en los 13, también para empresas. Aun así pagas el servidor y el tiempo para instalar el CRM, actualizarlo y hacer copias de seguridad. EspoCRM y Krayin CRM venden extensiones, y Odoo y Twenty reservan algunas funciones para sus ediciones de pago.
+</FaqItem>
+
+<FaqItem question="¿Qué CRM open source funciona con Claude o ChatGPT?">
+Atomic CRM, Frappe CRM desde la versión 16, Relaticle y Twenty tienen su propio servidor MCP, que pueden usar clientes de IA como Claude y ChatGPT. EspoCRM tiene una extensión gratuita para clientes compatibles con la versión de MCP del 28 de julio de 2026. Dolibarr tiene un servidor experimental, y Monica tiene uno en la versión preliminar de la 6.0. Para CiviCRM hay una extensión de la comunidad que solo lee.
+</FaqItem>
+
+<FaqItem question="¿Qué CRM open source puedo ejecutar con Docker?">
+CiviCRM, Dolibarr, EspoCRM, Frappe CRM, Krayin CRM, Monica, Odoo Community, Relaticle y Twenty publican una imagen de Docker. En BottleCRM y Fat Free CRM construyes la imagen desde el repositorio.
+</FaqItem>
+
+<FaqItem question="¿Customermates es open source?">
+No, Customermates tiene el código fuente disponible, pero no es open source. El código es público y puedes ejecutarlo y modificarlo gratis para tu propia empresa, con cualquier número de usuarios. La Sustainable Use License no te permite revenderlo ni alojarlo para otros.
+</FaqItem>
+</Faq>
