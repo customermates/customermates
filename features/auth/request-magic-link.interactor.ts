@@ -13,10 +13,12 @@ import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/c
 import { redirectTo } from "@/core/auth/auth-outcome";
 import { callbackUrlSchema } from "./callback-url.schema";
 import { refusesDisposableEmail } from "./disposable-email";
+import { MagicLinkSignupSchema } from "./magic-link-signup";
 
 const Schema = z.object({
   email: z.email(),
   callbackURL: callbackUrlSchema.optional(),
+  ...MagicLinkSignupSchema.shape,
 });
 export type RequestMagicLinkData = Data<typeof Schema>;
 
@@ -35,6 +37,7 @@ export class RequestMagicLinkInteractor {
       return this.refuse(t("Common.errors.disposableEmail"), CustomErrorCode.disposableEmail, ["email"]);
     }
 
+    const { signupLastPage, signupCampaign } = data;
     const sent = await this.authService.requestMagicLink({
       email,
       callbackURL: data.callbackURL,
@@ -42,6 +45,7 @@ export class RequestMagicLinkInteractor {
         onboardingIntent.status === "valid"
           ? pathWithOnboardingIntent("/auth/signin", onboardingIntent.intent)
           : "/auth/signin",
+      ...(signupLastPage || signupCampaign ? { signup: { signupLastPage, signupCampaign } } : {}),
     });
 
     if (!sent.ok) {

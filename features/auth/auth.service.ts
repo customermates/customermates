@@ -1,5 +1,6 @@
 import type { EmailService } from "@/features/email/email.service";
 import type { Redirect } from "@/core/auth/auth-outcome";
+import type { MagicLinkSignup } from "./magic-link-signup";
 import type { McpCodeBinding } from "./mcp-authorization-code";
 
 import { createHash } from "node:crypto";
@@ -445,6 +446,7 @@ export class AuthService {
     email: string;
     callbackURL?: string;
     errorCallbackURL?: string;
+    signup?: MagicLinkSignup;
   }): Promise<{ ok: true } | { ok: false; error: MagicLinkRefusal }> {
     try {
       await auth.api.signInMagicLink({
@@ -454,6 +456,7 @@ export class AuthService {
           name: args.email,
           ...(args.callbackURL ? { callbackURL: args.callbackURL } : {}),
           ...(args.errorCallbackURL ? { errorCallbackURL: args.errorCallbackURL } : {}),
+          ...(args.signup ? { metadata: args.signup } : {}),
         },
       });
       return { ok: true };

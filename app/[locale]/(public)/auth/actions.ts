@@ -109,7 +109,7 @@ export async function requestMagicLinkAction(data: RequestMagicLinkData, signupJ
   if (refused) return refused;
 
   if (signupJourney !== undefined) await rememberSignupJourney(signupJourney);
-  return serializeResult(getRequestMagicLinkInteractor().invoke(data));
+  return serializeResult(getRequestMagicLinkInteractor().invoke({ ...data, ...lastPageOf(signupJourney) }));
 }
 
 export async function requestPasswordResetAction(data: RequestPasswordResetData) {

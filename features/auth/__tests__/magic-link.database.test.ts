@@ -1,3 +1,5 @@
+import type { MagicLinkSignup } from "@/features/auth/magic-link-signup";
+
 import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -48,10 +50,10 @@ async function auth() {
   return (await import("@/features/auth/better-auth")).auth;
 }
 
-async function requestLink(email: string, callbackURL = "/") {
+async function requestLink(email: string, callbackURL = "/", metadata?: MagicLinkSignup) {
   return (await auth()).api.signInMagicLink({
     headers: new Headers({ origin: ORIGIN }),
-    body: { email, name: email, callbackURL, errorCallbackURL: "/auth/signin" },
+    body: { email, name: email, callbackURL, errorCallbackURL: "/auth/signin", ...(metadata ? { metadata } : {}) },
   });
 }
 
@@ -137,6 +139,44 @@ describeDatabase("magic link sign-in against the database", { timeout: 120_000 }
     expect(retry.pathname).toBe("/auth/signin");
     expect(retry.searchParams.get("error")).toBe("INVALID_TOKEN");
     expect(await prisma.authSession.count({ where: { userId } })).toBe(1);
+  });
+
+  it("keeps the last page and the campaign of the sign-up with the account the link creates and nowhere before", async () => {
+    const prisma = await db();
+    const email = newEmail();
+    const signup = {
+      signupLastPage: "/en/pricing",
+      signupCampaign: JSON.stringify({
+        source: "google",
+        medium: "cpc",
+        campaign: "en-claude",
+        content: null,
+        term: null,
+      }),
+    };
+
+    await requestLink(email, "/onboarding", signup);
+    const stored = await prisma.authVerification.findMany({ where: { value: { contains: "en-claude" } } });
+    const opened = await openLink(latestLinkFor(email));
+
+    expect(stored).toEqual([]);
+    expect(opened.status).toBe(302);
+    expect(new URL(opened.headers.get("location") ?? "", ORIGIN).search).toBe("");
+    expect(await prisma.authUser.findFirst({ where: { email } })).toMatchObject({ emailVerified: true, ...signup });
+  });
+
+  it("stores nothing for an address that never signed up from a page", async () => {
+    const prisma = await db();
+    const email = newEmail();
+
+    await requestLink(email, "/onboarding");
+    await openLink(latestLinkFor(email));
+
+    expect(await prisma.authUser.findFirst({ where: { email } })).toMatchObject({
+      emailVerified: true,
+      signupLastPage: null,
+      signupCampaign: null,
+    });
   });
 
   it("signs an existing account in without creating another one", async () => {
