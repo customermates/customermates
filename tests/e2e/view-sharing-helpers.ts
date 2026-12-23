@@ -1,4 +1,4 @@
-import type { Browser, Page, TestInfo } from "@playwright/test";
+import type { Browser, BrowserContextOptions, Page, TestInfo } from "@playwright/test";
 import type { Client } from "pg";
 import type { UpsertRoleData } from "../../features/role/role-management.schema";
 
@@ -18,7 +18,7 @@ const share = englishMessages.DataView.share;
 const views = englishMessages.DataView.views;
 
 /** A browser context with no session at all, as an outsider opening a public link sees the app. */
-export async function anonymous(browser: Browser, testInfo: TestInfo) {
+export async function anonymous(browser: Browser, testInfo: TestInfo, options: BrowserContextOptions = {}) {
   const { baseUrl } = localE2eEnvironment();
   const context = await browser.newContext({
     baseURL: baseUrl,
@@ -28,6 +28,7 @@ export async function anonymous(browser: Browser, testInfo: TestInfo) {
     userAgent: testInfo.project.use.userAgent,
     locale: "en-GB",
     reducedMotion: "reduce",
+    ...options,
   });
   BrowserDiagnostics.of(testInfo).watch(context);
   await context.route(

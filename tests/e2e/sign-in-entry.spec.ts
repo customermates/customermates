@@ -1,11 +1,73 @@
+import type { Browser, Page, TestInfo } from "@playwright/test";
+import type { Client } from "pg";
+import type { AppLocale } from "../../i18n/locale-registry";
+
 import { randomBytes, randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 
+import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath, appUrlPattern, companyPath, publicPath, recordRedirects } from "./app-paths";
+import polishMessages from "../../i18n/locales/pl.json" with { type: "json" };
+import { appPath, appUrlPattern, companyPath, publicPath, publicUrlPattern, recordRedirects } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
+import { localE2eEnvironment } from "./local-environment";
+import { emailLinks, sentEmailsTo } from "./transactional-mail";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
+
+const PHONE = { width: 390, height: 844 };
+
+function strongPassword() {
+  return `${randomBytes(12).toString("hex")}Aa1!`;
+}
+
+async function loginEmail(database: Client, authUserId: string) {
+  const { rows } = await database.query<{ email: string }>('SELECT email FROM "AuthUser" WHERE id=$1', [authUserId]);
+  return rows[0].email;
+}
+
+async function seedPassword(database: Client, authUserId: string) {
+  const password = strongPassword();
+  await database.query(
+    'INSERT INTO "AuthAccount" (id,"accountId","providerId","userId",password,"updatedAt") VALUES ($1,$2,\'credential\',$2,$3,NOW())',
+    [randomUUID(), authUserId, await hashPassword(password)],
+  );
+  return password;
+}
+
+async function openSignInOnPhone(
+  browser: Browser,
+  testInfo: TestInfo,
+  database: Client,
+  login: { userId: string; locale: AppLocale },
+) {
+  await database.query('UPDATE "User" SET "displayLanguage"=$2 WHERE id=$1', [login.userId, login.locale]);
+  const visitor = await anonymous(browser, testInfo, { locale: login.locale, viewport: PHONE });
+  await visitor.page.goto(publicPath("/auth/signin", login.locale));
+  await expectHydrated(visitor.page.locator("#email"));
+  return visitor;
+}
+
+async function submitPassword(page: Page, email: string, password: string, cta: string) {
+  await expectHydrated(page.locator("#email"));
+  await page.locator("#email").fill(email);
+  await page.locator("#password").fill(password);
+  await clickHydrated(page.getByRole("button", { name: cta, exact: true }));
+}
+
+async function linkFromMail(address: string, subject: string) {
+  const mails = () => sentEmailsTo(address).filter((mail) => mail.subject === subject);
+  await expect.poll(() => mails().length, { timeout: 30_000 }).toBe(1);
+  const link = emailLinks(mails()[0]).find((href) => href.startsWith(`${localE2eEnvironment().baseUrl}/api/auth/`));
+  if (!link) throw new Error(`The mail "${subject}" has no link back to the app`);
+  return link;
+}
+
+// The app page is left first: what it still asks for without its session would count as an error of the next page.
+async function endSession(page: Page) {
+  await page.goto("about:blank");
+  await page.context().clearCookies({ name: /session/ });
+}
 
 test("the sign-in page is served prerendered, with the form already in the document", async ({
   browser,
@@ -60,26 +122,108 @@ test("signing in from a link to a protected page returns to that page", async ({
   database,
   workspace,
 }, testInfo) => {
-  const password = `${randomBytes(12).toString("hex")}Aa1!`;
-  await database.query(
-    'INSERT INTO "AuthAccount" (id,"accountId","providerId","userId",password,"updatedAt") VALUES ($1,$2,\'credential\',$2,$3,NOW())',
-    [randomUUID(), workspace.authUserId, await hashPassword(password)],
-  );
-  const login = await database.query<{ email: string }>('SELECT email FROM "AuthUser" WHERE id=$1', [
-    workspace.authUserId,
-  ]);
+  const email = await loginEmail(database, workspace.authUserId);
+  const password = await seedPassword(database, workspace.authUserId);
 
   const visitor = await anonymous(browser, testInfo);
   try {
     const { page } = visitor;
     await page.goto(companyPath(workspace.companyId, "/automations"));
     await expect(page).toHaveURL(/\/auth\/signin\?callbackURL=/);
-    await expectHydrated(page.locator("#email"));
-    await page.locator("#email").fill(login.rows[0].email);
-    await page.locator("#password").fill(password);
-    await clickHydrated(page.getByRole("button", { name: englishMessages.SignInForm.signInCta, exact: true }));
+    await submitPassword(page, email, password, englishMessages.SignInForm.signInCta);
     await expect(page).toHaveURL(/\/automations/);
     await page.waitForLoadState("domcontentloaded");
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
+test("on a phone in German the sign-in page names a mistake, and the link from the mail signs in once", async ({
+  browser,
+  database,
+  workspace,
+}, testInfo) => {
+  cloudOnly("Only the cloud server of the browser tests keeps the mails it sends");
+  const email = await loginEmail(database, workspace.authUserId);
+  const { magicLink, tabs } = germanMessages.AuthMethods;
+  const visitor = await openSignInOnPhone(browser, testInfo, database, { userId: workspace.userId, locale: "de" });
+  try {
+    const { page } = visitor;
+    await clickHydrated(page.getByRole("tab", { name: tabs.magicLink, exact: true }));
+    const address = page.locator("#email");
+    const send = page.getByRole("button", { name: magicLink.signInCta, exact: true });
+    await send.click();
+    await expect(address).toHaveAttribute("aria-invalid", "true");
+    await expect(address).toHaveAccessibleDescription(germanMessages.Common.errors.invalidEmail);
+    await expect(page.locator("#email-error")).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("sign-in-mistake-de.png") });
+
+    await address.fill(email);
+    await send.click();
+    await expect(page.locator("[data-email-sent]")).toContainText(magicLink.sentBody.replace("{email}", email));
+
+    const link = await linkFromMail(email, germanMessages.MagicLinkEmail.subject);
+    await page.goto(link);
+    await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$", "de"));
+    await expect(page.locator("#dashboard-add-widget")).toBeVisible();
+
+    await endSession(page);
+    await page.goto(link);
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signin$", "de"));
+    await expect(page.getByText(germanMessages.AuthSocialErrors.magicLinkInvalid, { exact: true })).toBeVisible();
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
+test("on a phone in Polish a new password set from the mail signs in, and the page of the used link says so", async ({
+  browser,
+  database,
+  workspace,
+}, testInfo) => {
+  cloudOnly("Only the cloud server of the browser tests keeps the mails it sends");
+  const email = await loginEmail(database, workspace.authUserId);
+  await seedPassword(database, workspace.authUserId);
+  const newPassword = strongPassword();
+  const visitor = await openSignInOnPhone(browser, testInfo, database, { userId: workspace.userId, locale: "pl" });
+  try {
+    const { page } = visitor;
+    await submitPassword(page, email, newPassword, polishMessages.SignInForm.signInCta);
+    await expect(page.getByText(polishMessages.Common.errors.invalidCredentials, { exact: true })).toBeVisible();
+
+    await page.getByRole("link", { name: polishMessages.SignInForm.forgotPassword, exact: true }).click();
+    await expect(page).toHaveURL(publicUrlPattern("/auth/forgot-password$", "pl"));
+    await expectHydrated(page.locator("#email"));
+    await page.locator("#email").fill(email);
+    await expect(
+      page.locator('[data-reveal-state="open"]').filter({ has: page.locator("#confirmEmail") }),
+    ).toBeVisible();
+    await page.locator("#confirmEmail").fill(email);
+    await page.getByRole("button", { name: polishMessages.ForgotPasswordForm.sendCta, exact: true }).click();
+    await expect(page.locator("[data-email-sent]")).toBeVisible();
+
+    await page.goto(await linkFromMail(email, polishMessages.ResetPassword.subject));
+    await expect(page).toHaveURL(publicUrlPattern("/auth/reset-password\\?token=", "pl"));
+    const resetPage = page.url();
+    const setPassword = async () => {
+      await expectHydrated(page.locator("#password"));
+      await page.locator("#password").fill(newPassword);
+      await page.locator("#confirmPassword").fill(newPassword);
+      await page.getByRole("button", { name: polishMessages.Common.actions.reset, exact: true }).click();
+    };
+    await setPassword();
+    await expect(page).toHaveURL(/\/auth\/signin$/);
+    await submitPassword(page, email, newPassword, polishMessages.SignInForm.signInCta);
+    await expect(page).toHaveURL(appUrlPattern(workspace.slug, "/dashboard$", "pl"));
+    await expect(page.locator("#dashboard-add-widget")).toBeVisible();
+
+    await endSession(page);
+    await page.goto(resetPage);
+    await setPassword();
+    await expect(page).toHaveURL(/\/auth\/forgot-password\?info=RESET_LINK_INVALID$/);
+    await expect(page.getByText(polishMessages.ForgotPasswordForm.resetLinkInvalid, { exact: true })).toBeVisible();
     expect(visitor.errors).toEqual([]);
   } finally {
     await visitor.close();
