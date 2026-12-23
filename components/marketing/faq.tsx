@@ -23,7 +23,7 @@ function plainText(node: ReactNode): string {
 
 function faqItemsOf(children: ReactNode): ReactElement<FaqItemProps>[] {
   return Children.toArray(children).filter(
-    (child): child is ReactElement<FaqItemProps> => isValidElement(child) && "question" in (child.props ?? {}),
+    (child): child is ReactElement<FaqItemProps> => isValidElement<object>(child) && "question" in child.props,
   );
 }
 

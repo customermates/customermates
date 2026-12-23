@@ -80,6 +80,7 @@ const { PlanPicker } = await import(
 );
 
 type PlanAction = { onClick: () => void; type?: string; variant?: string; children?: ReactNode };
+type PlanPickerElement = ReactElement<{ children: ReactNode }>;
 
 const pricingCards = ["free", "starter", "pro", "business", "max", "enterprise"].map((plan) => ({
   plan,
@@ -182,7 +183,7 @@ describe("catalog-backed pricing rendering", () => {
 
   it("renders localized picker prices and submits an explicit monthly offer from each plan's own button", () => {
     const onSelect = vi.fn();
-    const element = (PlanPicker as unknown as (props: ComponentProps<typeof PlanPicker>) => ReactElement)({
+    const element = (PlanPicker as unknown as (props: ComponentProps<typeof PlanPicker>) => PlanPickerElement)({
       onSelect,
     });
     const cards = Children.toArray(element.props.children).filter(isValidElement) as ReactElement<{
@@ -235,7 +236,7 @@ describe("catalog-backed pricing rendering", () => {
 
   it("labels Business for teams and keeps every plan's checkout enabled", () => {
     const onSelect = vi.fn();
-    const element = (PlanPicker as unknown as (props: ComponentProps<typeof PlanPicker>) => ReactElement)({
+    const element = (PlanPicker as unknown as (props: ComponentProps<typeof PlanPicker>) => PlanPickerElement)({
       onSelect,
     });
     const cards = (

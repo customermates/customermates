@@ -269,7 +269,7 @@ type SidebarDrag = { pointerId: number; startX: number; startWidth: number; widt
 function SidebarResizeHandle({ className, ...props }: React.ComponentProps<"div">) {
   const t = useTranslations();
   const { isMobile, state, width, setWidth, previewWidth } = useSidebar();
-  const dragRef = React.useRef<SidebarDrag>();
+  const dragRef = React.useRef<SidebarDrag>(undefined);
   const [dragWidth, setDragWidth] = React.useState<number>();
 
   const endDrag = React.useCallback(

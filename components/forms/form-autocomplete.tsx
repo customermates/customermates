@@ -29,6 +29,8 @@ import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice
 
 type Identifiable = { id: string } | { key: string } | { value: string };
 
+type OptionElement = ReactElement<{ textValue?: string; children?: ReactNode }>;
+
 type Props<T extends Identifiable> = {
   id: string;
   inputId?: string;
@@ -43,7 +45,7 @@ type Props<T extends Identifiable> = {
   items?: Iterable<T>;
   getItems?: (params: { searchTerm?: string }) => Promise<GetResult<T>>;
   filterFunction?: (item: T) => boolean;
-  children: (item: T) => ReactElement;
+  children: (item: T) => OptionElement;
   renderValue: (items: Array<{ key: string; data?: T }>) => ReactNode;
   onCreate?: (name: string) => Promise<{ ok: true; data: T } | { ok: false; error: unknown }>;
   onChipClick?: (key: string) => void;
@@ -66,7 +68,7 @@ function keyOf<T extends Identifiable>(item: T): string {
   return item.id;
 }
 
-function textOf(rendered: ReactElement<{ textValue?: string; children?: ReactNode }>): string {
+function textOf(rendered: OptionElement): string {
   const textFromProp = rendered?.props?.textValue;
   if (textFromProp) return textFromProp;
   const children = rendered?.props?.children;

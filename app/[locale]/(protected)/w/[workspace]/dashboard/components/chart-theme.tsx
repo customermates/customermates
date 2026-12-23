@@ -1,5 +1,7 @@
 "use client";
 
+import type { ComponentProps } from "react";
+
 import { useState } from "react";
 
 const CHART_TICK_COLOR = "var(--muted-foreground)";
@@ -77,7 +79,7 @@ type TickProps = {
   x?: number | string;
   y?: number | string;
   payload?: { value?: unknown };
-  textAnchor?: string;
+  textAnchor?: ComponentProps<"text">["textAnchor"];
   formatter?: (value: string) => string;
   maxWidth?: number;
   vertical?: boolean;

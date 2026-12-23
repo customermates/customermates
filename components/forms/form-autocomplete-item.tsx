@@ -8,7 +8,7 @@ type Props = {
   children: ReactNode;
 };
 
-export function FormAutocompleteItem({ textValue, children }: Props): ReactElement {
+export function FormAutocompleteItem({ textValue, children }: Props): ReactElement<Props> {
   // eslint-disable-next-line react/no-children-prop -- textValue and children travel to the inner item as one props object
   return createElement(AutocompleteItemInner, { textValue, children });
 }
