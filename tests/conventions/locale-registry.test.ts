@@ -190,10 +190,11 @@ describe("locale registry", () => {
     for (const locale of CONTENT_LOCALES) expect(isMarketingPathPublished(locale, "/blog")).toBe(true);
   });
 
-  it("limits only articles that exist to some of the content locales", () => {
-    for (const path of Object.keys(CONTENT_LOCALES_BY_PATH)) {
+  it("limits only articles that exist, and keeps the default locale that other languages link to", () => {
+    for (const [path, locales] of Object.entries(CONTENT_LOCALES_BY_PATH)) {
       const file = join(REPO_ROOT, "content", "blog-posts", DEFAULT_LOCALE, `${path.replace(/^\/blog\//u, "")}.mdx`);
       expect(existsSync(file), path).toBe(true);
+      expect(locales, path).toContain(DEFAULT_LOCALE);
     }
   });
 });
