@@ -86,6 +86,20 @@ export function isGoneDocumentLoadReport(
   }
 }
 
+/**
+ * Firefox reports a font as aborted when the page leaves the document that requested it, even if the request itself had
+ * finished. `leftFonts` are the fonts such documents requested; an abort of any other font stays an error.
+ */
+export function isAbortedFontReport(
+  diagnostic: { kind: string; text: string },
+  leftFonts: ReadonlySet<string>,
+): boolean {
+  const font = diagnostic.kind === "console" ? ABORTED_FONT_REPORT.exec(diagnostic.text)?.[1] : undefined;
+  if (!font || !leftFonts.has(font)) return false;
+  const { hostname, pathname } = new URL(font);
+  return LOOPBACK_HOSTS.has(hostname) && /^\/_next\/static\/media\/[\w.-]+\.woff2$/.test(pathname);
+}
+
 /** React logs such a cancelled load from the framework chunk, as WebKit's TypeError or Firefox's bare error object. */
 export function isAbortedLoadReport(
   diagnostic: { kind: string; text: string; source: string },
@@ -93,12 +107,6 @@ export function isAbortedLoadReport(
 ): boolean {
   if (diagnostic.kind !== "console") return false;
   try {
-    const font = ABORTED_FONT_REPORT.exec(diagnostic.text)?.[1];
-    if (font) {
-      const reported = loopbackPageUrl(font);
-      return reported !== null && /^\/_next\/static\/media\/[\w.-]+\.woff2$/.test(reported.pathname)
-        && cancelledUrls?.has(reported.href) === true;
-    }
     const source = new URL(diagnostic.source);
     if (!CHUNK_PATH.test(source.pathname)) return false;
     if (ABORTED_LOAD_REPORT.test(diagnostic.text)) return true;

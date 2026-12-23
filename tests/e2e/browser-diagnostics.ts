@@ -3,6 +3,7 @@ import type { BrowserContext, ConsoleMessage, Page, Request, Response, TestInfo 
 import {
   chunkLoadErrorChunk,
   chunkPathname,
+  isAbortedFontReport,
   isAbortedLoadReport,
   isAbortedPageLoad,
   isAppConsoleError,
@@ -201,6 +202,7 @@ export class BrowserDiagnostics {
   private readonly settledChunks = new Map<Page, { chunks: Set<string>; at: number }>();
   private readonly abortedLoads = new Set<Page>();
   private readonly abortedResourceLoads = new Map<Page, Map<string, number>>();
+  private readonly fontRequests = new Map<Page, Array<{ url: string; generation: number }>>();
   private readonly navigations = new Map<Page, { requested: Set<string>; loadedAt?: number }>();
   private readonly sinceLoad = new Map<Page, BrowserDiagnostic[]>();
   private readonly generations = new Map<Page, number>();
@@ -263,6 +265,7 @@ export class BrowserDiagnostics {
         if (navigation && navigation.loadedAt === undefined) navigation.loadedAt = Date.now();
         this.dropCancelledChunkErrors(page);
         this.dropAbortedLoadReports(page);
+        this.dropLeftFontReports(page);
         this.sinceLoad.delete(page);
       });
     context.pages().forEach(watchPage);
@@ -335,7 +338,10 @@ export class BrowserDiagnostics {
       }
       return;
     }
-    this.requestGenerations.set(request, this.generations.get(page) ?? 0);
+    const generation = this.generations.get(page) ?? 0;
+    this.requestGenerations.set(request, generation);
+    if (request.resourceType() === "font")
+      this.fontRequests.set(page, [...(this.fontRequests.get(page) ?? []), { url: request.url(), generation }]);
     const chunk = chunkPathname(request.url());
     if (chunk) this.navigations.get(page)?.requested.add(chunk);
   }
@@ -482,8 +488,9 @@ export class BrowserDiagnostics {
     const generation = this.requestGenerations.get(request);
     if (
       generation !== undefined &&
-      (request.resourceType() === "font" ||
-        (request.resourceType() === "fetch" && request.method() === "GET" && request.headers().rsc === "1"))
+      request.resourceType() === "fetch" &&
+      request.method() === "GET" &&
+      request.headers().rsc === "1"
     ) {
       const loads = this.abortedResourceLoads.get(page) ?? new Map<string, number>();
       loads.set(request.url(), generation);
@@ -502,6 +509,19 @@ export class BrowserDiagnostics {
       (this.sinceLoad.get(page) ?? []).filter((diagnostic) => isAbortedLoadReport(diagnostic, cancelledUrls)),
     );
     if (reports.size > 0) this.forget(reports);
+  }
+
+  /**
+   * Firefox's reports about fonts of a document the page has left are forgotten once the next page loads. A report names
+   * no document: one about the same font that comes from the next page before it has loaded is forgotten with them.
+   */
+  private dropLeftFontReports(page: Page) {
+    const current = this.generations.get(page) ?? 0;
+    const requests = this.fontRequests.get(page) ?? [];
+    this.fontRequests.set(page, requests.filter(({ generation }) => generation === current));
+    const left = new Set(requests.filter(({ generation }) => generation < current).map(({ url }) => url));
+    const reports = (this.sinceLoad.get(page) ?? []).filter((diagnostic) => isAbortedFontReport(diagnostic, left));
+    if (reports.length > 0) this.forget(new Set(reports));
   }
 
   /** WebKit cancels chunk loads when a page navigates away; their ChunkLoadError is gone once the next page loads. */
