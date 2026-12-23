@@ -38,6 +38,18 @@ function titleOf(html: string): string {
   return /<title>([\s\S]*?)<\/title>/u.exec(html)?.[1].trim() ?? "";
 }
 
+function previewPictureOf(html: string): string {
+  const url = /property="og:image" content="([^"]+)"/u.exec(html)?.[1].replaceAll("&amp;", "&") ?? "";
+  if (!url) return "";
+  const { pathname, search } = new URL(url);
+  return `${pathname}${search}`;
+}
+
+function kindOfPage(location: string): string {
+  const [, , section = "", ...rest] = new URL(location).pathname.split("/");
+  return `${section}/${rest.length}`;
+}
+
 function localeOf(location: string): string {
   return new URL(location).pathname.split("/")[1] ?? "";
 }
@@ -67,7 +79,8 @@ describe("sitemap reachability", () => {
 
       const pages = await mapWithLimit(locations, CONCURRENCY, async (location) => {
         const response = await fetch(location, { redirect: "manual", signal: AbortSignal.timeout(30_000) });
-        if (response.status !== 200) return { location, problem: `${location} answered ${response.status}`, title: "" };
+        if (response.status !== 200)
+          return { location, problem: `${location} answered ${response.status}`, picture: "", title: "" };
 
         const html = await response.text();
         const canonical = canonicalOf(html);
@@ -75,6 +88,7 @@ describe("sitemap reachability", () => {
         return {
           location,
           problem: canonical === location ? null : `${location} canonicalises to ${canonical || "nothing"}`,
+          picture: previewPictureOf(html),
           title: titleOf(html),
         };
       });
@@ -86,6 +100,19 @@ describe("sitemap reachability", () => {
 
       const untitled = pages.filter((page) => page.title.length === 0).map((page) => page.location);
       expect(untitled, "a page with no title cannot rank for anything").toEqual([]);
+
+      // Drawing one picture per page would take the server many minutes, so each kind of page stands for its own.
+      const samples = [...new Map(pages.map((page) => [kindOfPage(page.location), page])).values()];
+      const pictures = await mapWithLimit(samples, CONCURRENCY, async ({ location, picture }) => {
+        if (!picture) return `${location} links no preview picture`;
+        const response = await fetch(new URL(picture, E2E_BASE_URL), {
+          redirect: "manual",
+          signal: AbortSignal.timeout(60_000),
+        });
+        await response.arrayBuffer();
+        return response.status === 200 ? null : `${location}: its preview picture answered ${response.status}`;
+      });
+      expect(pictures.filter(Boolean), "a page must get the picture with its own text").toEqual([]);
 
       const seenTitles = new Map<string, string>();
       const collisions: string[] = [];
