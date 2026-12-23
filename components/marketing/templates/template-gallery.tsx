@@ -6,7 +6,6 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 
 import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
-import { cn } from "@/core/utils/cn";
 
 import { TemplateCard } from "./template-card";
 
@@ -48,10 +47,7 @@ export function TemplateGallery({ families, items, labels }: Props) {
             <button
               key={filter.id}
               aria-pressed={family === filter.id}
-              className={cn(
-                "mk-chip cursor-pointer",
-                family === filter.id && "bg-foreground text-background hover:bg-foreground hover:text-background",
-              )}
+              className="mk-chip cursor-pointer"
               type="button"
               onClick={() => setFamily(filter.id)}
             >
