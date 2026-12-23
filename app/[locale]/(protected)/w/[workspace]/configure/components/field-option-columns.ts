@@ -3,6 +3,7 @@ import type { RecordField, RecordScalar } from "@/features/records/record-model.
 import { arrayMove } from "@dnd-kit/sortable";
 
 import { PROBABILITY_ATTRIBUTE } from "@/features/records/calculation-sentence";
+import { recordValueFormatIssue } from "@/features/records/record-model-validation";
 export const OPTION_ATTRIBUTE_TYPES = ["number", "text", "boolean"] as const;
 
 export type OptionAttributeType = (typeof OPTION_ATTRIBUTE_TYPES)[number] | "preserved";
@@ -80,6 +81,18 @@ export function optionsWithAttributes(
       return value ? [{ key: column.key, value }] : [];
     }),
   }));
+}
+
+export function wrongNumberCells(columns: OptionAttributeColumn[], options: OptionDraft[]) {
+  const numbers = columns.filter((column) => column.type === "number");
+  return options.flatMap((option, index) =>
+    numbers
+      .filter(({ id }) => {
+        const value = scalarOf("number", option.cells[id]);
+        return value && recordValueFormatIssue(value, { valueType: "number" });
+      })
+      .map(({ id }) => [index, "cells", id]),
+  );
 }
 
 export function moveOption(options: OptionDraft[], activeId: string, overId: string) {

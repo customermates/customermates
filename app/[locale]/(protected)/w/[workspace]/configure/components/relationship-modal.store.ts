@@ -58,11 +58,8 @@ export class RelationshipModalStore extends ModelChangeStore<ReturnType<typeof e
     this.open();
   };
   protected override validateDraft() {
-    if (this.form.mode !== "path" || this.form.path.length) return undefined;
-    return {
-      errors: [],
-      properties: { path: { errors: [this.t("RecordModel.relationshipEditor.pathRequired")] } },
-    } as RelationshipModalStore["error"];
+    if (this.form.mode !== "path" || this.form.path.length) return [];
+    return [{ path: ["path"], message: this.t("RecordModel.relationshipEditor.pathRequired") }];
   }
   protected override requiredFields() {
     if (this.form.mode === "path") return [{ id: "sourceLabel" as const, message: this.t("RecordModel.nameRequired") }];
@@ -72,6 +69,11 @@ export class RelationshipModalStore extends ModelChangeStore<ReturnType<typeof e
       { id: "sourceLabel" as const, message: label },
       { id: "targetLabel" as const, message: label },
     ];
+  }
+  protected override formPath([definition, ...rest]: PropertyKey[]): PropertyKey[] {
+    if (definition === "relationship") return rest;
+    const [, , key] = rest;
+    return key === "label" ? ["sourceLabel"] : key === "path" ? ["path"] : [];
   }
   protected projectLatestModel(model: RecordModelView) {
     const source = model.types.find((type) => type.id === this.sourceTypeId);

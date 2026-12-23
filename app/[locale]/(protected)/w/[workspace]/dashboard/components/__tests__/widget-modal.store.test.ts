@@ -264,6 +264,14 @@ describe("generic widget modal", () => {
     ])
       expect(save).not.toHaveBeenCalled();
   });
+  it("says in the words of the app that a name is too long", async () => {
+    const { store } = setup();
+    start(store);
+    store.onChange("name", "a".repeat(256));
+    await store.onSubmit();
+    expect(store.getError("name")).toEqual(["Common.limits.textTooLong"]);
+    expect(mocks.upsertRecordWidgetAction).not.toHaveBeenCalled();
+  });
   it("ignores a duplicate submit while saving", async () => {
     const { store } = setup(),
       saved = chart("Pipeline"),

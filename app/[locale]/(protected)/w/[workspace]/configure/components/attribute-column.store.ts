@@ -5,6 +5,7 @@ import { action, makeObservable } from "mobx";
 import { z } from "zod";
 
 import { BaseFormStore } from "@/core/base/base-form.store";
+import { parseInWords } from "@/core/validation/issue-text";
 import { PROBABILITY_ATTRIBUTE } from "@/features/records/calculation-sentence";
 import { attributeKeyTaken } from "./field-option-columns";
 
@@ -30,22 +31,21 @@ export class AttributeColumnStore extends BaseFormStore<{ key: string; type: Opt
   };
 
   submit = () => {
-    const parsed = z
-      .object({
-        key: z
-          .string()
-          .trim()
-          .min(1)
-          .max(64)
-          .refine((key) => !attributeKeyTaken(this.field.form.choices.columns, key, this.column?.id), {
-            message: this.t("RecordModel.attributeNameTaken"),
-          })
-          .refine((key) => !isProbability(key) || !this.column || this.column.type === "number", {
-            message: this.t("RecordModel.probabilityNeedsNumber"),
-          }),
-        type: z.enum(["number", "text", "boolean", "preserved"]),
-      })
-      .safeParse(this.form);
+    const schema = z.object({
+      key: z
+        .string()
+        .trim()
+        .min(1)
+        .max(64)
+        .refine((key) => !attributeKeyTaken(this.field.form.choices.columns, key, this.column?.id), {
+          message: this.t("RecordModel.attributeNameTaken"),
+        })
+        .refine((key) => !isProbability(key) || !this.column || this.column.type === "number", {
+          message: this.t("RecordModel.probabilityNeedsNumber"),
+        }),
+      type: z.enum(["number", "text", "boolean", "preserved"]),
+    });
+    const parsed = parseInWords(schema, this.form, this.t);
     if (!parsed.success) {
       this.setError(z.treeifyError(parsed.error));
       return false;

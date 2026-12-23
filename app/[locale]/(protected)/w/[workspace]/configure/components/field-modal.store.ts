@@ -29,9 +29,11 @@ import {
   moveOption,
   optionColumnsFromField,
   optionsWithAttributes,
+  wrongNumberCells,
   type OptionAttributeColumn,
   type OptionDraft,
 } from "./field-option-columns";
+import { recordValueIssueMessage } from "../../records/[typeId]/components/record-value-issue-message";
 import { recordDraftValue, recordInputValue } from "@/features/records/record-input-value";
 import {
   CLICK_ACTION_VALUE_TYPES,
@@ -222,8 +224,10 @@ export class FieldModalStore extends ModelChangeStore<ReturnType<typeof initial>
     this.onChange("defaultValue", multiple ? ids : ids[0]);
   };
   removeOption = (id: string) => {
-    this.form.choices.options = this.form.choices.options.filter((option) => option.id !== id);
-    this.setPreview(null);
+    this.onChange(
+      "choices.options",
+      this.form.choices.options.filter((option) => option.id !== id),
+    );
   };
   moveOption = (activeId: string, overId: string) => {
     this.onChange("choices.options", moveOption(this.form.choices.options, activeId, overId));
@@ -339,15 +343,33 @@ export class FieldModalStore extends ModelChangeStore<ReturnType<typeof initial>
     const missingTrigger = changes && !this.triggerField;
     const missingValue =
       changes && Boolean(this.triggerField) && (value === undefined || value === null || value === "");
-    if (!issue && !missingTrigger && !missingValue) return undefined;
-    return {
-      errors: [],
-      properties: {
-        ...(issue ? { expression: { errors: [this.issueMessage(issue)] } } : {}),
-        ...(missingTrigger ? { triggerFieldId: { errors: [this.triggerMessages.field] } } : {}),
-        ...(missingValue ? { triggerValue: { errors: [this.triggerMessages.value] } } : {}),
-      },
-    } as FieldModalStore["error"];
+    return [
+      ...(issue ? [{ path: ["expression"], message: this.issueMessage(issue) }] : []),
+      ...(missingTrigger ? [{ path: ["triggerFieldId"], message: this.triggerMessages.field }] : []),
+      ...(missingValue ? [{ path: ["triggerValue"], message: this.triggerMessages.value }] : []),
+      ...this.valueIssues(changes),
+    ];
+  }
+  private valueIssues(changes: boolean) {
+    const { choices, defaultValue, hasDefaultValue, triggerValue } = this.form;
+    const typed = [
+      ...(!this.isCalculated && hasDefaultValue
+        ? [{ id: "defaultValue", raw: defaultValue, field: this.inputDefinition }]
+        : []),
+      ...(changes && this.triggerField ? [{ id: "triggerValue", raw: triggerValue, field: this.triggerField }] : []),
+    ].flatMap(({ id, raw, field }) => {
+      const value = recordInputValue(raw, field);
+      const message = value && recordValueIssueMessage(this.rootStore, value, field);
+      return message ? [{ path: [id], message }] : [];
+    });
+    const message = this.t("Common.errors.recordNumberInvalid");
+    const cells = this.form.valueType === "select" ? wrongNumberCells(choices.columns, choices.options) : [];
+    return [...typed, ...cells.map((path) => ({ path: ["choices", "options", ...path], message }))];
+  }
+  protected override formPath([, key, ...rest]: PropertyKey[]): PropertyKey[] {
+    if (key === "options") return ["choices", "options", ...rest];
+    if (key === "behavior") return rest.slice(0, 1);
+    return key === "format" ? rest : [key];
   }
   issueMessage(issue: FlowIssue) {
     return issueText(issue, this.t, (operator) => this.t(`RecordModel.operators.${operator}`));

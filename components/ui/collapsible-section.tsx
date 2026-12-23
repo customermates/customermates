@@ -34,6 +34,7 @@ export function CollapsibleSection({
   onOpenChange,
 }: Props) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
+  if (openProp && !uncontrolledOpen) setUncontrolledOpen(true);
   const open = openProp ?? uncontrolledOpen;
 
   function setOpen(next: boolean) {

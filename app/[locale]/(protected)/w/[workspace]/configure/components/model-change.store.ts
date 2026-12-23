@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { action, makeObservable, observable, runInAction, toJS } from "mobx";
-import { cloneDeep } from "lodash";
+import { cloneDeep, isEqual, uniqWith } from "lodash";
 
 import type { RootStore } from "@/core/stores/root.store";
 import type { RecordModelView } from "@/features/records/record-model.schema";
 import type { ConfigurationChange, ConfigurationPreview } from "@/features/records/configuration.schema";
 import { ConfigurationChangeSchema } from "@/features/records/configuration.schema";
+import { parseInWords } from "@/core/validation/issue-text";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { rebaseModelChangeDraft } from "./model-change-rebase";
@@ -18,6 +19,8 @@ import {
   previewRecordConfigurationAction,
 } from "../../records/actions";
 import { actionData } from "@/core/utils/action-data";
+
+type DraftIssue = { path: PropertyKey[]; message: string };
 
 export abstract class ModelChangeStore<Form extends object> extends BaseModalStore<Form> {
   model: RecordModelView;
@@ -73,21 +76,37 @@ export abstract class ModelChangeStore<Form extends object> extends BaseModalSto
   showDraftErrors = (error: BaseModalStore<Form>["error"]) => {
     this.error = error;
   };
-  protected validateDraft(): BaseModalStore<Form>["error"] {
-    return undefined;
+  protected validateDraft(): DraftIssue[] {
+    return [];
   }
   protected requiredFields(): Array<{ id: keyof Form & string; message: string }> {
     return [];
   }
-  private draftErrors(): BaseModalStore<Form>["error"] {
-    const invalid = this.validateDraft();
+  protected formPath(_path: PropertyKey[]): PropertyKey[] {
+    return [];
+  }
+  private errorsAt(issues: DraftIssue[]): BaseModalStore<Form>["error"] {
+    if (!issues.length) return undefined;
+    const placed = uniqWith(issues, isEqual).map((issue) => ({ code: "custom" as const, ...issue }));
+    return z.treeifyError(new z.ZodError(placed)) as BaseModalStore<Form>["error"];
+  }
+  private draftErrors() {
     const blank = this.requiredFields().filter(({ id }) => !String(this.form[id] ?? "").trim());
-    if (!blank.length) return invalid;
-    const { errors = [], properties = {} } = (invalid ?? {}) as { errors?: string[]; properties?: object };
-    return {
-      errors,
-      properties: { ...Object.fromEntries(blank.map(({ id, message }) => [id, { errors: [message] }])), ...properties },
-    } as BaseModalStore<Form>["error"];
+    return this.errorsAt([...blank.map(({ id, message }) => ({ path: [id], message })), ...this.validateDraft()]);
+  }
+  private parseDraft() {
+    const draft = {
+      expectedRevision: this.model.revision,
+      idempotencyKey: (this.idempotencyKey ??= crypto.randomUUID()),
+      operations: toJS(this.operations()),
+    };
+    const parsed = parseInWords(ConfigurationChangeSchema, draft, this.t);
+    if (parsed.success) return { change: parsed.data, error: undefined };
+    const issues = parsed.error.issues.map(({ path, message }) => ({ path: this.formPath(path.slice(2)), message }));
+    return { change: undefined, error: this.errorsAt(issues) };
+  }
+  private recheckDraft() {
+    if (this.error) this.showDraftErrors(this.draftErrors() ?? this.parseDraft().error);
   }
   protected enrichPreviewChange(change: ConfigurationChange, _preview: ConfigurationPreview): ConfigurationChange {
     return change;
@@ -224,6 +243,7 @@ export abstract class ModelChangeStore<Form extends object> extends BaseModalSto
     }
     this.conflicts = [];
     this.setPreview(null);
+    this.recheckDraft();
   };
   private adoptLatest(latest: RecordModelView) {
     const projected = this.projectLatestModel(latest);
@@ -241,6 +261,7 @@ export abstract class ModelChangeStore<Form extends object> extends BaseModalSto
     this.conflicts = merged.conflicts;
     this.targetMissing = false;
     this.refreshRequired = false;
+    this.recheckDraft();
   }
   rebaseDraft = (latest: RecordModelView) => {
     if (latest.revision <= this.model.revision || this.isLoading || this.pendingOperationId) return;
@@ -295,7 +316,7 @@ export abstract class ModelChangeStore<Form extends object> extends BaseModalSto
   };
   protected afterChange() {
     this.setPreview(null);
-    if (this.error) this.showDraftErrors(this.draftErrors());
+    this.recheckDraft();
   }
   onSubmit = async () => {
     if (!this.isOpen || this.isLoading || this.pendingOperationId || this.isReadOnly) return;
@@ -308,16 +329,11 @@ export abstract class ModelChangeStore<Form extends object> extends BaseModalSto
     const isCurrent = () => session === this.sessionGeneration && draft === this.draftGeneration && this.isOpen;
     this.setIsLoading(true);
     try {
-      const parsedChange = ConfigurationChangeSchema.safeParse({
-        expectedRevision: this.model.revision,
-        idempotencyKey: (this.idempotencyKey ??= crypto.randomUUID()),
-        operations: toJS(this.operations()),
-      });
-      if (!parsedChange.success) {
-        toastZodErrorTree(z.treeifyError(parsedChange.error));
+      const { change: originalChange, error } = this.parseDraft();
+      if (!originalChange) {
+        this.setError(error);
         return;
       }
-      const originalChange = parsedChange.data;
       let change = this.withSummaryRenewals(originalChange);
       let preview = this.summaryPreviewPending ? null : this.preview;
       if (!preview) {

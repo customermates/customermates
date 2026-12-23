@@ -69,6 +69,7 @@ import { reportApplicationError } from "@/core/errors/report-application-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { browserTimeZone } from "@/core/utils/time-zone";
+import { parseInWords } from "@/core/validation/issue-text";
 import { ChartColor, DisplayType } from "@/features/widget/widget.schema";
 import { actionData, actionDataOrNull } from "@/core/utils/action-data";
 
@@ -645,7 +646,7 @@ export class WidgetModalStore extends BaseModalStore<WidgetModalForm> {
     input: object,
     save: (data: z.output<Schema>) => Promise<Result>,
   ): Promise<Result | null> => {
-    const parsed = schema.safeParse(input);
+    const parsed = parseInWords(schema, input, this.t);
     if (parsed.success) return save(parsed.data);
     this.setError(z.treeifyError(parsed.error));
     return Promise.resolve(null);
