@@ -70,6 +70,15 @@ describe("contentHrefForLocale", () => {
     expect(contentHrefForLocale(`/fr${path}`, "fr")).toBe(`/en${path}`);
     expect(contentHrefForLocale(path, "de")).toBeNull();
     expect(contentHrefForLocale(path, "en")).toBeNull();
+    expect(fallbackLanguageOfContentHref(path, "fr")).toBe("en");
+    expect(fallbackLanguageOfContentHref(path, "de")).toBeNull();
+    expect(fallbackLanguageOfContentHref("/en/pricing", "fr")).toBeNull();
+
+    routeState.locale = "fr";
+    routeState.pathname = "/blog";
+    const markup = renderToStaticMarkup(createElement(AppLink, { href: path }, "Comparaison"));
+    expect(markup).toContain('hrefLang="en"');
+    expect(markup).toContain('lang="en">en</span>');
   });
 
   it("sends an app-only locale to the default content locale without a partial-locale language mark", () => {

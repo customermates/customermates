@@ -594,6 +594,8 @@ describe("i18n parity", () => {
             collection !== "blog-posts" || isMarketingPathPublished(locale, `/blog/${basename(file, ".mdx")}`);
           if (isPublished && !localeFiles.has(file))
             problems.push(`content/${collection}/${locale} is missing ${file}`);
+          if (!isPublished && localeFiles.has(file))
+            problems.push(`content/${collection}/${locale} has ${file}, but CONTENT_LOCALES_BY_PATH leaves ${locale} out`);
         }
 
         for (const file of localeFiles) {

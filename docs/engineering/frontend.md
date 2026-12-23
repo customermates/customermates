@@ -105,6 +105,8 @@ On a self-hosted instance (`APP_MODE=self-hosted`) `robots.txt` disallows every 
 
 App, formatting and public content locales (`hasPublishedContent` on every row of `i18n/locale-registry.ts`): English, German, French, Italian, Spanish, Portuguese (Brazil), Polish and Dutch. Documentation uses only the content locales; Fumadocs never falls back to another language.
 
+A blog article may exist in some content locales only: `CONTENT_LOCALES_BY_PATH` names them for its path. `isMarketingPathPublished` then answers for the page, the sitemap, hreflang, the language selector, the blog list and related pages; elsewhere the address answers 404, and links and the redirect of an address without a locale lead to the English article, marked as English.
+
 Each registry row also names an `assetLocale`: the locale whose screenshots, demo workspaces, visual fixtures and goldens it uses (`AssetLocale`, `assetLocaleFor`, `ASSET_LOCALES`). English, German, Spanish, Portuguese, Polish and Dutch have their own assets; French and Italian use the English set. Per-locale asset maps (homepage captures, solution captures and stage, `SolutionDataLocale`, visual fixtures, goldens) are keyed by asset locale, never by content locale; page copy stays keyed by content locale. Each row also names a `textSearchConfig` used by Knowledge Base and docs full-text search.
 
 - Validation uses stable error codes; labels resolve through `Common.inputs`. Keys, ICU placeholders and rich-text tags stay identical across bundles. Mappings use exhaustive `Record` types from the registry; dynamic key sites register their key domain.
@@ -119,7 +121,7 @@ Adding a locale capability:
 2. Every routing locale needs a complete bundle, a `Common.locales` label in every bundle, and green registry, parity, key-resolution and audit checks.
 3. An app locale also needs the Prisma `Locale` enum migration, validation, timeago and DayPicker adapters (`components/ui/calendar-locales.ts`), `i18n/global-error-copy.ts`, and audit glossary stems.
 4. A formatting locale needs a formatting tag, the enum migration, and date, time, number, parsing and collation coverage.
-5. A content locale needs matching MDX in every `content/` collection, generated OpenAPI and raw-docs outputs, and the legal pages in `content/legal/` translated from the binding German originals, each with a line under the H1 saying the German version is binding, plus an independent sentence-by-sentence fidelity review recorded in the pull request.
+5. A content locale needs matching MDX in every `content/` collection (except the articles `CONTENT_LOCALES_BY_PATH` limits to other locales), generated OpenAPI and raw-docs outputs, and the legal pages in `content/legal/` translated from the binding German originals, each with a line under the H1 saying the German version is binding, plus an independent sentence-by-sentence fidelity review recorded in the pull request.
 6. After the deploy, the changed sitemap is submitted to search engines and the new pages are queued for indexing automatically; nobody requests indexing by hand.
 
 Disabling `offeredAsDisplayLanguage` hides a locale from selection without deleting stored values.

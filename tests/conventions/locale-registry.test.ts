@@ -190,18 +190,11 @@ describe("locale registry", () => {
     for (const locale of CONTENT_LOCALES) expect(isMarketingPathPublished(locale, "/blog")).toBe(true);
   });
 
-  it("publishes every article in all content locales, except the ones registered for some of them", () => {
-    const localesBySlug = new Map<string, string[]>();
-    for (const locale of CONTENT_LOCALES) {
-      for (const file of readdirSync(join(REPO_ROOT, "content", "blog-posts", locale))) {
-        const path = `/blog/${file.replace(/\.mdx$/u, "")}`;
-        localesBySlug.set(path, [...(localesBySlug.get(path) ?? []), locale]);
-      }
+  it("limits only articles that exist to some of the content locales", () => {
+    for (const path of Object.keys(CONTENT_LOCALES_BY_PATH)) {
+      const file = join(REPO_ROOT, "content", "blog-posts", DEFAULT_LOCALE, `${path.replace(/^\/blog\//u, "")}.mdx`);
+      expect(existsSync(file), path).toBe(true);
     }
-
-    for (const path of Object.keys(CONTENT_LOCALES_BY_PATH)) expect(localesBySlug.has(path), path).toBe(true);
-    for (const [path, locales] of localesBySlug)
-      expect(locales, path).toEqual(CONTENT_LOCALES.filter((locale) => isMarketingPathPublished(locale, path)));
   });
 });
 
