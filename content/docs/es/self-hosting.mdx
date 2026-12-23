@@ -118,6 +118,7 @@ Si los clientes deben llegar al puerto de la aplicación sin proxy, define `APP_
 - No hay límites por visitante.
 - Los inicios de sesión fallidos solo se limitan por cuenta: tras 10 intentos fallidos en 15 minutos, la cuenta rechaza el inicio de sesión hasta que pasa ese intervalo. Quien prueba una contraseña contra muchas cuentas no se ve frenado.
 - Los límites por formulario, enlace y webhook siguen valiendo.
+- Los informes de error de los navegadores comparten un límite: el registro de la aplicación recoge como máximo 30 por minuto de todos los visitantes juntos.
 
 Sin `TRUSTED_PROXY_HOPS=0`, un cliente que llega directamente al puerto puede enviar cualquier dirección reenviada y elegir así su propio límite.
 

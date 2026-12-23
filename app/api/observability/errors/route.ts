@@ -56,6 +56,10 @@ function scrubFrame(frame: z.infer<typeof frameSchema>) {
   };
 }
 
+const REPORTS_PER_VISITOR = 10;
+const REPORTS_WITHOUT_ADDRESS = 30;
+const UNKNOWN_ADDRESS = "unknown";
+
 const admissions = new Map<string, { until: number; count: number }>();
 
 export async function POST(request: Request): Promise<Response> {
@@ -71,18 +75,18 @@ export async function POST(request: Request): Promise<Response> {
   if (!request.headers.get("content-type")?.startsWith("application/json")) return new Response(null, { status: 415 });
 
   const address = requestAddress(request);
-  if (address) {
-    const now = Date.now();
-    for (const [key, admission] of admissions) if (admission.until <= now) admissions.delete(key);
-    const admission = admissions.get(address) ?? {
-      until: now + 60_000,
-      count: 0,
-    };
-    if (admission.count >= 10 || (!admissions.has(address) && admissions.size >= 1000))
-      return new Response(null, { status: 429 });
-    admission.count++;
-    admissions.set(address, admission);
-  }
+  const visitor = address ?? UNKNOWN_ADDRESS;
+  const limit = address ? REPORTS_PER_VISITOR : REPORTS_WITHOUT_ADDRESS;
+  const now = Date.now();
+  for (const [key, admission] of admissions) if (admission.until <= now) admissions.delete(key);
+  const admission = admissions.get(visitor) ?? {
+    until: now + 60_000,
+    count: 0,
+  };
+  if (admission.count >= limit || (!admissions.has(visitor) && admissions.size >= 1000))
+    return new Response(null, { status: 429 });
+  admission.count++;
+  admissions.set(visitor, admission);
 
   const reader = request.body?.getReader();
   if (!reader) return new Response(null, { status: 400 });

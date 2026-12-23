@@ -118,6 +118,7 @@ Si des clients doivent atteindre le port de l’application sans proxy, définis
 - Il n’y a plus de limite par visiteur.
 - Les connexions échouées ne sont limitées que par compte : après 10 tentatives échouées en 15 minutes, le compte refuse la connexion jusqu’à la fin de cette période. Quelqu’un qui essaie un même mot de passe sur de nombreux comptes n’est pas freiné.
 - Les limites par formulaire, lien et webhook s’appliquent toujours.
+- Les rapports d’erreur des navigateurs partagent une limite : le journal de l’application en reçoit au plus 30 par minute, tous visiteurs confondus.
 
 Sans `TRUSTED_PROXY_HOPS=0`, un client qui atteint directement le port peut envoyer n’importe quelle adresse transmise et choisir ainsi sa propre limite.
 

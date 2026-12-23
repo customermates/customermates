@@ -118,6 +118,7 @@ Müssen Clients den App-Port ohne Proxy erreichen, setzen Sie in `.env` `APP_BIN
 - Grenzen je Besucher gibt es nicht.
 - Fehlgeschlagene Anmeldungen sind nur je Konto begrenzt: Nach 10 Fehlversuchen in 15 Minuten lehnt das Konto die Anmeldung ab, bis das Zeitfenster vorbei ist. Wer ein Passwort an vielen Konten ausprobiert, wird nicht gebremst.
 - Die Grenzen je Formular, Link und Webhook gelten weiter.
+- Fehlerberichte aus Browsern haben eine gemeinsame Grenze: Das Log der App nimmt höchstens 30 je Minute von allen Besuchern zusammen auf.
 
 Ohne `TRUSTED_PROXY_HOPS=0` kann ein Client, der den Port direkt erreicht, jede beliebige weitergeleitete Adresse senden und sich so seine eigene Grenze aussuchen.
 
