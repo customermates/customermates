@@ -3966,6 +3966,7 @@
     "signatureHelp": "With a signing secret, every request must send t=…,v1=… in this header: the Unix time in seconds and the hex HMAC-SHA256 of that time, a dot and the raw body. Requests signed more than 5 minutes before or after the server time are refused, and so are bodies larger than 256 KB.",
     "signingSecret": "Signing secret (optional)",
     "test": "Save and test with the sample",
+    "trial": "Try it with a sample",
     "url": "Secret address",
     "urlAfterSave": "The secret address appears after you save."
   },

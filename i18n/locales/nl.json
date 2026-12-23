@@ -3966,6 +3966,7 @@
     "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header t=…,v1=… meesturen: de Unix-tijd in seconden en de hex-HMAC-SHA256 van die tijd, een punt en de ruwe body. Verzoeken die meer dan 5 minuten voor of na de servertijd zijn ondertekend, worden geweigerd, net als bodies groter dan 256 KB.",
     "signingSecret": "Ondertekeningsgeheim (optioneel)",
     "test": "Opslaan en testen met het voorbeeld",
+    "trial": "Uitproberen met een voorbeeld",
     "url": "Geheim adres",
     "urlAfterSave": "Het geheime adres verschijnt na het opslaan."
   },

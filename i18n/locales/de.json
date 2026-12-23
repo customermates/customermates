@@ -3966,6 +3966,7 @@
     "signatureHelp": "Mit einem Signaturgeheimnis muss jede Anfrage t=…,v1=… in diesem Header senden: die Unix-Zeit in Sekunden und den Hex-HMAC-SHA256 aus dieser Zeit, einem Punkt und dem rohen Body. Anfragen, die mehr als 5 Minuten vor oder nach der Serverzeit signiert wurden, werden abgelehnt, ebenso Bodys über 256 KB.",
     "signingSecret": "Signaturgeheimnis (optional)",
     "test": "Speichern und mit dem Beispiel testen",
+    "trial": "Mit einem Beispiel ausprobieren",
     "url": "Geheime Adresse",
     "urlAfterSave": "Die geheime Adresse erscheint nach dem Speichern."
   },

@@ -3966,6 +3966,7 @@
     "signatureHelp": "Avec un secret de signature, chaque requête doit envoyer dans cet en-tête t=…,v1=… : l’heure Unix en secondes et le HMAC-SHA256 hexadécimal de cette heure, d’un point et du corps brut. Les requêtes signées plus de 5 minutes avant ou après l’heure du serveur sont refusées, de même que les corps de plus de 256 Ko.",
     "signingSecret": "Secret de signature (facultatif)",
     "test": "Enregistrer et tester avec l'exemple",
+    "trial": "Essayer avec un exemple",
     "url": "Adresse secrète",
     "urlAfterSave": "L'adresse secrète apparaît après l'enregistrement."
   },
