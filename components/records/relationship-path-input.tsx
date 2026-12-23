@@ -26,11 +26,11 @@ export function RelationshipPathInput({
   value: RecordPathStep[];
   onChange: (value: RecordPathStep[]) => void;
   disabled?: boolean;
-  error?: string | string[];
+  error?: string[];
 }) {
   const t = useTranslations();
   const errorId = useId();
-  const message = Array.isArray(error) ? error.join(" ") : error;
+  const message = error?.join(" ");
   const resolved = resolveRecordPath(typeId, value, model);
   const currentTypeId = resolved?.at(-1)?.typeId ?? typeId;
   const iconOf = (listId: string) => model.types.find((type) => type.id === listId)?.icon;

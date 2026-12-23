@@ -29,11 +29,11 @@ type Props = { account: ConnectedAccountDto; store: AccountSignatureStore };
 export const ACCOUNT_EMAIL_FORM_ID = "connected-account-email-form";
 
 const FieldError = observer(({ id }: { id: string }) => {
-  const { errors, hasError } = useFormFieldErrors(id);
+  const { hasError, message } = useFormFieldErrors(id);
   if (!hasError) return null;
   return (
     <p className="text-destructive text-xs" id={`${id}-error`} role="alert">
-      {Array.isArray(errors) ? errors.join(" ") : errors}
+      {message}
     </p>
   );
 });

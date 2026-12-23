@@ -75,11 +75,7 @@ export const WidgetEditorSegments = observer(function WidgetEditorSegments({
   const t = useTranslations();
   const form = useAppForm();
   const [segment, setSegment] = useState<WidgetEditorSegment>(initial);
-  const invalid = (fields: readonly string[]) =>
-    fields.some((field) => {
-      const errors = form?.getError(field);
-      return Array.isArray(errors) ? errors.length > 0 : Boolean(errors);
-    });
+  const invalid = (fields: readonly string[]) => fields.some((field) => Boolean(form?.getError(field)?.length));
   return (
     <SegmentedControl
       className="gap-4"

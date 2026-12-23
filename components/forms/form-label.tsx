@@ -16,8 +16,7 @@ type Props = ComponentProps<typeof Label> & {
 export const FormLabel = observer(({ className, htmlFor, fieldId, ...props }: Props) => {
   const store = useAppForm();
   const errorKey = fieldId ?? htmlFor;
-  const errors = errorKey ? store?.getError(errorKey) : undefined;
-  const hasError = Array.isArray(errors) ? errors.length > 0 : Boolean(errors);
+  const hasError = Boolean(errorKey && store?.getError(errorKey)?.length);
 
   return (
     <Label

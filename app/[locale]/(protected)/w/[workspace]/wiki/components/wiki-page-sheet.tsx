@@ -297,10 +297,7 @@ const WikiPageSurface = observer(function WikiPageSurface({
   const column = fullPage ? PAGE_COLUMN_CLASS : undefined;
   const bodyColumn = fullPage ? PAGE_BODY_COLUMN_CLASS : undefined;
   const hasOutline = fullPage && headings.length >= OUTLINE_MINIMUM;
-  const settingsInvalid = ["kind", "whenToUse", "owner"].some((field) => {
-    const errors = store.getError(field);
-    return Array.isArray(errors) ? errors.length > 0 : Boolean(errors);
-  });
+  const settingsInvalid = ["kind", "whenToUse", "owner"].some((field) => Boolean(store.getError(field)?.length));
 
   const openSettings = () => {
     settingsOpening.current = true;
