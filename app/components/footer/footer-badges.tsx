@@ -11,6 +11,7 @@ type Badge = {
   dark: string;
   width: number;
   height: number;
+  nofollow?: boolean;
 };
 
 const BADGES: Badge[] = [
@@ -23,6 +24,7 @@ const BADGES: Badge[] = [
     dark: "/images/dark/uneed-badge.png",
     width: 140,
     height: 54,
+    nofollow: true,
   },
   {
     name: "sourceforge",
@@ -33,6 +35,7 @@ const BADGES: Badge[] = [
     dark: "/images/dark/sourceforge-badge.svg",
     width: 124,
     height: 143,
+    nofollow: true,
   },
   {
     name: "twelve-tools",
@@ -107,28 +110,15 @@ const MARQUEE_STYLES = `
 }
 `;
 
-type BadgeLinkProps = {
-  badge: Badge;
-  label: string;
-  ariaHidden?: boolean;
-};
-
-const BADGE_LINK_CLASS =
+const BADGE_CLASS =
   "shrink-0 opacity-70 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0";
 
-function BadgeLink({ badge, label, ariaHidden }: BadgeLinkProps) {
+function BadgeImages({ alt, badge }: { alt: string; badge: Badge }) {
   return (
-    <a
-      aria-hidden={ariaHidden || undefined}
-      className={BADGE_LINK_CLASS}
-      href={badge.href}
-      rel="noopener noreferrer"
-      tabIndex={ariaHidden ? -1 : undefined}
-      target="_blank"
-    >
+    <>
       {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge images are served by the listing platforms. */}
       <img
-        alt={label}
+        alt={alt}
         className="h-8 w-auto dark:hidden"
         height={badge.height}
         loading="lazy"
@@ -138,14 +128,35 @@ function BadgeLink({ badge, label, ariaHidden }: BadgeLinkProps) {
 
       {/* eslint-disable-next-line @next/next/no-img-element -- third-party badge images are served by the listing platforms. */}
       <img
-        alt={label}
+        alt={alt}
         className="h-8 w-auto not-dark:hidden"
         height={badge.height}
         loading="lazy"
         src={badge.dark}
         width={badge.width}
       />
+    </>
+  );
+}
+
+function BadgeLink({ badge, label }: { badge: Badge; label: string }) {
+  return (
+    <a
+      className={BADGE_CLASS}
+      href={badge.href}
+      rel={badge.nofollow ? "nofollow noopener noreferrer" : "noopener noreferrer"}
+      target="_blank"
+    >
+      <BadgeImages alt={label} badge={badge} />
     </a>
+  );
+}
+
+function BadgeCopy({ badge }: { badge: Badge }) {
+  return (
+    <span aria-hidden className={BADGE_CLASS}>
+      <BadgeImages alt="" badge={badge} />
+    </span>
   );
 }
 
@@ -160,22 +171,20 @@ export function FooterBadges() {
 
         <div className="footer-badges-mask overflow-hidden">
           <div className="footer-badges-track flex w-max items-center gap-10 animate-[footer-badges-marquee_25s_linear_infinite] hover:[animation-play-state:paused]">
-            {Array.from({ length: MARQUEE_COPIES }).flatMap((_, copyIndex) =>
-              BADGES.map((badge) => {
-                const label =
+            {BADGES.map((badge) => (
+              <BadgeLink
+                key={badge.name}
+                badge={badge}
+                label={
                   badge.kind === "reviews"
                     ? t("Footer.reviewsOnPlatform", { platform: badge.platform })
-                    : t("Footer.featuredOnPlatform", { platform: badge.platform });
+                    : t("Footer.featuredOnPlatform", { platform: badge.platform })
+                }
+              />
+            ))}
 
-                return (
-                  <BadgeLink
-                    key={`${copyIndex}-${badge.name}`}
-                    ariaHidden={copyIndex > 0}
-                    badge={badge}
-                    label={label}
-                  />
-                );
-              }),
+            {Array.from({ length: MARQUEE_COPIES - 1 }).flatMap((_, copyIndex) =>
+              BADGES.map((badge) => <BadgeCopy key={`${copyIndex}-${badge.name}`} badge={badge} />),
             )}
           </div>
         </div>
