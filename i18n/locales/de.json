@@ -1003,7 +1003,6 @@
   },
   "ApiKeyModal": {
     "addDescription": "Erstelle einen Key für deine eigene Integration oder wähle eine KI für eine geführte Einrichtung.",
-    "addTitle": "API-Key hinzufügen",
     "backToOptions": "Alle API-Key-Optionen",
     "expiresIn": "Läuft ab",
     "expiresInPlaceholder": "Läuft nie ab",
@@ -1013,7 +1012,7 @@
     "quickTitle": "Schnellverbindungen",
     "standardDescription": "Wähle einen Namen und optional ein Ablaufdatum.",
     "standardTitle": "Standard-API-Key",
-    "title": "API-Schlüssel erstellen"
+    "title": "Neuer API-Schlüssel"
   },
   "ApiKeysCard": {
     "unnamed": "Unbenannt"
@@ -1709,8 +1708,6 @@
       "suggestions": "Vorschläge"
     },
     "labels": {
-      "addRole": "Rolle hinzufügen",
-      "addWebhook": "Webhook hinzufügen",
       "connect": {
         "claude": "Claude verbinden",
         "cursor": "Cursor verbinden",
@@ -1728,7 +1725,6 @@
         "whatsapp": "WhatsApp verbinden"
       },
       "connectChannel": "Kanal verbinden",
-      "createApiKey": "API-Key erstellen",
       "switchWorkspace": "Workspace wechseln…",
       "themeDark": "Dunkle Darstellung verwenden",
       "themeLight": "Helle Darstellung verwenden",
@@ -1746,8 +1742,8 @@
     "resolving": "Passendes Ziel wird gesucht…",
     "synonyms": {
       "action": {
-        "add": "neu, erstellen, anlegen, neuer Datensatz",
-        "createWorkspace": "neuer Workspace, Workspace hinzufügen, neue Firma, Workspace anlegen",
+        "add": "neu, hinzufügen, erstellen, neuer Datensatz",
+        "createWorkspace": "Workspace erstellen, Workspace hinzufügen, neue Firma, Workspace anlegen",
         "inviteMembers": "Benutzer hinzufügen, Kollegen einladen, Team",
         "sendFeedback": "Problem melden, Vorschlag, Support kontaktieren",
         "shortcuts": "Hotkeys, Tasten, Tastatur",
@@ -1774,7 +1770,7 @@
       "setting": {
         "apiKeys": {
           "claude": "Claude, Anthropic, Claude Code, Claude Desktop, MCP, Konnektor, KI",
-          "create": "neuer API-Schlüssel, Token erzeugen",
+          "create": "API-Key erstellen, Token erzeugen",
           "cursor": "Cursor, MCP, Konnektor, KI, Editor",
           "gemini": "Gemini, Google Gemini, Gemini CLI, MCP, Konnektor, KI",
           "openai": "ChatGPT, Codex, OpenAI, MCP, Konnektor, KI"
@@ -1801,10 +1797,10 @@
           "theme": "Aussehen, dunkel, hell, dunkler Modus, heller Modus, Farben, Theme"
         },
         "roles": {
-          "create": "neue Rolle, Berechtigungen"
+          "create": "Rolle hinzufügen, Berechtigungen"
         },
         "webhooks": {
-          "create": "neuer Webhook"
+          "create": "Webhook hinzufügen"
         }
       },
       "settings": {
@@ -1944,7 +1940,6 @@
     "emptyState": {
       "body": "Füge deinen ersten Datensatz vom Typ „{singular}“ hinzu, um loszulegen.",
       "clearFilters": "Filter zurücksetzen",
-      "cta": "Ersten Datensatz vom Typ „{singular}“ hinzufügen",
       "dashboardBody": "Widgets erscheinen hier, sobald du Daten hinzufügst.",
       "dashboardNoListsBody": "Dein Workspace hat noch keine Listen. Lege eine Liste an, um Datensätze und Widgets hinzuzufügen.",
       "dashboardTitle": "Noch nichts zu sehen",
@@ -2953,7 +2948,6 @@
         "lastUsed": "Zuletzt verwendet",
         "name": "Name"
       },
-      "create": "Schlüssel erstellen",
       "created": "Erstellt am {date}",
       "createHint": "Für Zapier, n8n, Make oder eigene Skripte",
       "description": "Für deine eigenen Skripte und Tools wie Zapier.",
@@ -3018,7 +3012,7 @@
   "CreatePalette": {
     "add": {
       "createListDescription": "Leer starten oder mit einer Vorlage",
-      "placeholder": "Suchen, was du hinzufügen willst"
+      "placeholder": "Suchen, was du anlegen willst"
     },
     "automation": {
       "agent": "Agent",
@@ -3923,7 +3917,6 @@
     "youPrefix": "Du:"
   },
   "IncomingWebhooks": {
-    "add": "Eingehenden Webhook hinzufügen",
     "addRow": "Feld hinzufügen",
     "clearSecret": "Signaturgeheimnis entfernen",
     "deleted": "Eingehender Webhook gelöscht",
@@ -4009,7 +4002,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Datensatz oder Liste hinzufügen",
+      "add": "Datensatz oder Liste anlegen",
       "askMate": "Mate fragen",
       "close": "Obersten Dialog oder Drawer schließen",
       "goConfigure": "Datenmodell",
@@ -4205,7 +4198,6 @@
     "title": "Nachfassen über LinkedIn und E-Mail"
   },
   "NavigationBar": {
-    "addEntity": "{entity} hinzufügen",
     "addPickerTitle": "Neu anlegen…",
     "affiliate": "Affiliate-Programm",
     "automations": "Automatisierungen",
@@ -4214,6 +4206,7 @@
     "docs": "Dokumentation",
     "features": "Features",
     "inbox": "Posteingang",
+    "new": "Neu",
     "notifications": "Benachrichtigungen",
     "operator": "Operator-Konsole",
     "overview": "Übersicht",
@@ -5706,7 +5699,7 @@
     "constant": "Fester Wert",
     "contactFullName": "Name",
     "createdAt": "Erstellt am",
-    "createList": "Liste erstellen",
+    "createList": "Neue Liste",
     "createSublist": "Neue Unterliste von {list}",
     "currency": "Währung",
     "decimalPlaces": "Dezimalstellen",
@@ -5950,7 +5943,7 @@
     "multipleValues": "Mehrere Werte erlauben",
     "name": "Name",
     "nameRequired": "Gib einen Namen ein.",
-    "newRecord": "Neuer Datensatz",
+    "newRecord": "{type} anlegen",
     "no": "Nein",
     "noGrouping": "Keine Gruppierung",
     "noLinkedRecords": "Keine verknüpften Datensätze",
@@ -6239,6 +6232,7 @@
     "dataModelNote": "Listen, Felder und Beziehungen im Datenmodell anlegen und ändern.",
     "edit": "Bearbeiten",
     "manageAccess": "Verwalten",
+    "newTitle": "Neue Rolle",
     "ownRoleAlert": "Diese Rolle ist dir zugewiesen und kann nicht bearbeitet werden. Bitte einen anderen Administrator, sie zu ändern.",
     "readAccess": "Lesen",
     "readAll": "Alle",
@@ -7154,6 +7148,7 @@
     "disabled": "Deaktiviert",
     "enabled": "Aktiviert",
     "headersDescription": "Optionale Header, die bei jeder Zustellung mitgesendet werden, einer pro Zeile als Name: Wert. Nutze sie für Empfänger, die eine eigene Authentifizierung verlangen. Content-Type und der Signatur-Header lassen sich nicht überschreiben.",
+    "newTitle": "Neuer Webhook",
     "ownerHelp": "Jeder Webhook hat eine Eigentümerin oder einen Eigentümer, zunächst das Mitglied, das ihn erstellt hat. Jede Zustellung folgt deren aktuellem Zugriff, und der Webhook pausiert, wenn die Eigentümerin oder der Eigentümer den Workspace verlässt oder den Zugriff verliert.",
     "paused": "Pausiert",
     "pausedOwnerAccessLost": "Dieser Webhook wurde pausiert, weil seine Eigentümerin oder sein Eigentümer die Daten eines seiner Ereignisse nicht mehr lesen kann. Schalte ihn wieder ein, um ihn zu übernehmen: Zustellungen folgen dann deinem Zugriff.",
@@ -7474,6 +7469,7 @@
     "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
     "nameDescription": "Alle Mitglieder sehen diesen Namen im Workspace-Menü.",
     "nameLabel": "Workspace-Name",
+    "newTitle": "Neuer Workspace",
     "noPlan": "Kein Tarif",
     "publicLinks": {
       "activeCount": "{count, plural, =0 {Kein öffentlicher Link aktiv} one {# öffentlicher Link aktiv} other {# öffentliche Links aktiv}}",

@@ -19,11 +19,11 @@ async function setListColor(page: Page, typeId: string, color: string) {
   });
 }
 
-test("records list top bar orders Filter, Appearance and More actions before Add and keeps Configure in the menu", async ({
+test("records list top bar orders Filter, Appearance and More actions before New and keeps Configure in the menu", async ({
   page,
   companyId,
 }) => {
-  desktopOnly("On a phone the menu holds everything between the filter and Add");
+  desktopOnly("On a phone the menu holds everything between the filter and New");
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   const header = page.locator("header.sticky");
   const controls = ["#records-filter", "#records-display-options", "#records-more", "#records-add"].map((id) =>
@@ -52,7 +52,7 @@ test("the top bar of a phone leaves the page title room beside at most three con
   const controls = header.locator("> div").last().locator("a, button");
   const title = header.locator('[aria-current="page"] > .truncate');
   const list = `/records/${presetId(companyId, "contact")}`;
-  for (const [path, mainAction] of [[list, "Add"], ["/calendar", "Add date source"]]) {
+  for (const [path, mainAction] of [[list, "New Contact"], ["/calendar", "Add date source"]]) {
     await page.goto(companyPath(companyId, path));
     await expect(header.getByRole("button", { name: mainAction, exact: true })).toBeVisible();
     expect(await controls.count(), path).toBeLessThanOrEqual(3);

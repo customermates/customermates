@@ -53,7 +53,6 @@ const GUTTER = 12;
 
 // The words the scenarios look for in the interface, in every asset locale's spelling (message catalogs and seeded stories).
 const LABELS = {
-  add: ["hinzufügen", "add", "añadir", "toevoegen", "dodaj", "adicionar"],
   addFromFile: [
     "aus datei hinzufügen",
     "add from file",
@@ -231,11 +230,7 @@ async function isolateDialog(page: Page, width = NARROW_DIALOG_WIDTH): Promise<v
 
 // the key creation dialog on its own: the scrim, the page behind it and the loading placeholders of an empty list stay out of the still
 async function openKeyDialogAlone(page: Page): Promise<void> {
-  await page
-    .locator("#settings-api-keys-generate, main button")
-    .filter({ hasText: label("add", { exact: true }) })
-    .first()
-    .click();
+  await page.locator("#settings-api-keys-generate").click();
   await isolateDialog(page);
 }
 

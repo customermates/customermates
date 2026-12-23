@@ -11,20 +11,19 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { PageState } from "@/components/page-state/page-state";
 
+import type { DataViewAdd } from "./data-view-add";
+
 type EmptyStateDescriptor = {
   title: string;
   body?: string;
   icon?: LucideIcon;
-  ctaLabel?: string;
 };
 
 type SharedProps<E extends HasId> = {
   action?: ReactNode;
   store: BaseDataViewStore<E>;
-  onAdd?: () => void;
   descriptor?: EmptyStateDescriptor;
-  actionLabel?: string;
-};
+} & DataViewAdd;
 
 type Props<E extends HasId> = SharedProps<E> &
   (
@@ -37,11 +36,11 @@ type Props<E extends HasId> = SharedProps<E> &
 
 export const DataViewEmpty = observer(function DataViewEmpty<E extends HasId>({
   store,
+  addLabel,
   onAdd,
   descriptor,
   reason,
   background,
-  actionLabel,
   action,
 }: Props<E>) {
   const t = useTranslations();
@@ -50,7 +49,6 @@ export const DataViewEmpty = observer(function DataViewEmpty<E extends HasId>({
   const Icon = descriptor?.icon ?? Inbox;
   const singularLabel = labels?.singular ?? "";
   const pluralLabel = labels?.plural ?? "";
-  const canCreate = Boolean(onAdd) && store.canCreate;
 
   if (reason === "filtered") {
     return (
@@ -83,18 +81,14 @@ export const DataViewEmpty = observer(function DataViewEmpty<E extends HasId>({
       ? t("Common.emptyState.readOnlyBody", { plural: pluralLabel })
       : descriptor?.body
     : (descriptor?.body ?? (labels ? t("Common.emptyState.body", { singular: singularLabel }) : undefined));
-  const resolvedActionLabel =
-    actionLabel ??
-    descriptor?.ctaLabel ??
-    (labels ? t("Common.emptyState.cta", { singular: singularLabel }) : t("Common.actions.add"));
 
   return (
     <PageState
       action={
         action ??
-        (canCreate ? (
-          <Button size="sm" variant="secondary" onClick={() => onAdd?.()}>
-            {resolvedActionLabel}
+        (onAdd && store.canCreate ? (
+          <Button size="sm" variant="secondary" onClick={() => onAdd()}>
+            {addLabel}
           </Button>
         ) : undefined)
       }

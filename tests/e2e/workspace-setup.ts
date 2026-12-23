@@ -15,8 +15,8 @@ export const ONBOARDING_WIZARD_URL = /\/en(?:\/w\/[a-z0-9-]+)?\/onboarding\/wiza
 
 export async function createWorkspaceFromSettings(page: Page, name: string) {
   await page.goto(pagePath(page, "/settings/workspaces"));
-  await clickHydrated(page.getByRole("button", { name: "Create workspace", exact: true }));
-  const dialog = page.getByRole("dialog", { name: "Create workspace" });
+  await clickHydrated(page.getByRole("button", { name: "New workspace", exact: true }));
+  const dialog = page.getByRole("dialog", { name: "New workspace" });
   await dialog.locator("#create-workspace-name").fill(name);
   if (e2eAppMode() === "cloud") await dialog.locator("#create-workspace-terms").click();
   const create = dialog.getByRole("button", { name: "Create workspace", exact: true });
@@ -104,8 +104,8 @@ export async function openWizardOfNewWorkspace(
     [randomUUID(), `clara-${randomUUID()}@example.test`, workspace.userId],
   );
   await page.goto(appPath(workspace.slug, "/settings/workspaces"));
-  await clickHydrated(page.getByRole("button", { name: "Create workspace", exact: true }));
-  const dialog = page.getByRole("dialog", { name: "Create workspace" });
+  await clickHydrated(page.getByRole("button", { name: "New workspace", exact: true }));
+  const dialog = page.getByRole("dialog", { name: "New workspace" });
   await dialog.locator("#create-workspace-name").fill(name);
   await dialog.locator("#create-workspace-terms").click();
   await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();

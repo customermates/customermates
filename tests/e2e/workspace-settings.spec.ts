@@ -161,7 +161,7 @@ test("the API keys page lists only the keys of the current workspace and names i
 
   await clickHydrated(page.locator("#settings-api-keys-generate"));
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText(englishMessages.ApiKeyModal.addTitle);
+  await expect(dialog).toContainText(englishMessages.ApiKeyModal.title);
   await dialog.locator("#api-key-option-standard").click();
   await dialog.locator("#api-key-name").fill("Browser laptop");
   await dialog.locator("#api-key-save").click();

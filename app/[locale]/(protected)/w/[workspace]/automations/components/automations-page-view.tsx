@@ -285,17 +285,18 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
     [routineModalStore],
   );
 
+  const addLabel = t("AutomationRules.new");
   const topBarNode = useMemo(
     () => (
       <DataViewToolbar
-        addLabel={t("AutomationRules.new")}
+        addLabel={addLabel}
         anchorScope="automations"
         searchLabel={t("Common.filters.searchFields.routines")}
         store={automationsStore}
         onAdd={() => openNew()}
       />
     ),
-    [automationsStore, openNew, t],
+    [addLabel, automationsStore, openNew, t],
   );
   useSetTopBarActions(topBarNode);
 
@@ -356,16 +357,14 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
               <Button size="sm" variant="secondary" onClick={() => openNew()}>
                 <Plus aria-hidden="true" className="size-4" />
 
-                {t("AutomationRules.new")}
+                {addLabel}
               </Button>
             ) : undefined
           }
-          actionLabel={t("AutomationRules.new")}
           background={<AutomationsPageSkeleton animated={false} view={view} />}
           descriptor={descriptor}
           reason="true-empty"
           store={automationsStore}
-          onAdd={() => openNew()}
         />
       );
       break;

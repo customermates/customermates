@@ -107,7 +107,7 @@ export const ConfigureTopBarActions = observer(function ConfigureTopBarActions({
           />
         </TopBarMenuButton>
       ) : (
-        <TopBarPrimaryButton disabled={disabled} label={t("Common.actions.add")} onClick={() => onAdd("list")} />
+        <TopBarPrimaryButton disabled={disabled} label={t("RecordModel.createList")} onClick={() => onAdd("list")} />
       )}
     </div>
   );

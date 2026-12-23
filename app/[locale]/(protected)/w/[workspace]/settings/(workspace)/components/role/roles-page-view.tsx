@@ -66,16 +66,12 @@ const RolesPageViewContent = observer(function RolesPageView({ initialRoles }: P
     request: rolesStore.dataRequest,
     total: rolesStore.pagination?.total,
   });
+  const addLabel = t("RoleModal.newTitle");
   const topBarNode = useMemo(
     () => (
-      <DataViewToolbar
-        addLabel={pageState === "true-empty" ? t("Common.actions.add") : undefined}
-        anchorScope="settings-roles"
-        store={rolesStore}
-        onAdd={roleModalStore.add}
-      />
+      <DataViewToolbar addLabel={addLabel} anchorScope="settings-roles" store={rolesStore} onAdd={roleModalStore.add} />
     ),
-    [pageState, roleModalStore.add, rolesStore, t],
+    [addLabel, roleModalStore.add, rolesStore],
   );
   useSetTopBarActions(topBarNode);
 
@@ -110,7 +106,7 @@ const RolesPageViewContent = observer(function RolesPageView({ initialRoles }: P
     case "true-empty":
       body = (
         <DataViewEmpty
-          actionLabel={t("Common.actions.add")}
+          addLabel={addLabel}
           background={<RolesPageSkeleton animated={false} view={view} />}
           reason="true-empty"
           store={rolesStore}

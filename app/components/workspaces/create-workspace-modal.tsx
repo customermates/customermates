@@ -21,11 +21,11 @@ export const CreateWorkspaceModal = observer(() => {
   const cloud = appMode === "cloud";
 
   return (
-    <AppModal store={store} title={t("Workspaces.create")}>
+    <AppModal store={store} title={t("Workspaces.newTitle")}>
       <AppForm store={store}>
         <AppCard className="relative">
           <AppCardHeader>
-            <h2 className="text-x-lg">{t("Workspaces.create")}</h2>
+            <h2 className="text-x-lg">{t("Workspaces.newTitle")}</h2>
           </AppCardHeader>
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">

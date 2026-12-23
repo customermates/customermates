@@ -501,6 +501,14 @@ describe("a list is made of rows on a phone, never of a table that is cut off", 
   });
 });
 
+function writtenProps(source: SourceFile, node: ts.JsxElement | ts.JsxSelfClosingElement) {
+  return new Map(
+    attributesOf(node)
+      .properties.filter(ts.isJsxAttribute)
+      .map((attribute) => [attribute.name.getText(source.ast), attribute.initializer?.getText(source.ast)]),
+  );
+}
+
 const EMPTY_PAGE_PROPS = ["icon", "description", "background"];
 
 function bareEmptyPages(sources: SourceFile[]) {
@@ -509,11 +517,7 @@ function bareEmptyPages(sources: SourceFile[]) {
   for (const source of sources)
     visit(source.ast, (node) => {
       if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "PageState") return;
-      const values = new Map(
-        attributesOf(node)
-          .properties.filter(ts.isJsxAttribute)
-          .map((attribute) => [attribute.name.getText(source.ast), attribute.initializer?.getText(source.ast)]),
-      );
+      const values = writtenProps(source, node);
       const missing = EMPTY_PAGE_PROPS.filter((name) => !values.has(name));
       if (values.get("state") === '"empty"' && missing.length > 0)
         findings.push(finding(source, node.getStart(source.ast), `empty PageState without ${missing.join(", ")}`));
@@ -525,6 +529,38 @@ function bareEmptyPages(sources: SourceFile[]) {
 describe("an empty page says what belongs there", () => {
   it("shows an icon, a sentence and the shape of the page behind", () => {
     expectNoFindings(bareEmptyPages(PRODUCT_SOURCES.filter(({ file }) => file.endsWith("-page-view.tsx"))));
+  });
+});
+
+const ONE_NAME = /^\{\w+\}$/;
+
+function pagesWithTwoWordsForNew(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources) {
+    const names = new Set<string>();
+    const emptyPages: ts.Node[] = [];
+    visit(source.ast, (node) => {
+      if (!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) return;
+      const props = writtenProps(source, node);
+      if (tagNameOf(node) === "DataViewEmpty" && props.get("reason") !== '"filtered"') emptyPages.push(node);
+      if (tagNameOf(node) !== "DataViewToolbar" || !props.has("onAdd")) return;
+      const name = props.get("addLabel") ?? "no word";
+      if (ONE_NAME.test(name)) names.add(name);
+      else findings.push(finding(source, node.getStart(source.ast), `button at the top: ${name}`));
+    });
+    for (const name of names)
+      for (const node of emptyPages)
+        if (!node.getText(source.ast).includes(name))
+          findings.push(finding(source, node.getStart(source.ast), `empty page without ${name}`));
+  }
+
+  return findings;
+}
+
+describe("a page has one word for the thing that starts there", () => {
+  it("names the button at the top and the button of the empty page once, for both", () => {
+    expectNoFindings(pagesWithTwoWordsForNew(PRODUCT_SOURCES));
   });
 });
 

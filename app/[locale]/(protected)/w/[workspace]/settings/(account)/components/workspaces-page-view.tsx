@@ -53,7 +53,7 @@ const WorkspacesPageViewContent = observer(({ leaves, workspaces }: Props) => {
       canCreate ? (
         <TopBarPrimaryButton
           anchorId="settings-workspaces-create"
-          label={t("Workspaces.create")}
+          label={t("Workspaces.newTitle")}
           onClick={() => createWorkspaceModalStore.start(document.getElementById("settings-workspaces-create"))}
         />
       ) : null,

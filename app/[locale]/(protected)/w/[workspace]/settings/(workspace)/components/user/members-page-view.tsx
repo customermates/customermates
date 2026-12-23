@@ -64,17 +64,18 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
     companyInviteModalStore.open();
   }, [companyInviteModalStore]);
   const allowedAdd = usersStore.canManage ? handleAdd : undefined;
+  const addLabel = t("WorkspaceMenu.inviteMembers");
   const topBarNode = useMemo(
     () => (
       <DataViewToolbar
-        addLabel={pageState === "true-empty" ? t("Common.actions.add") : undefined}
+        addLabel={addLabel}
         anchorScope="settings-members"
         searchLabel={t("Common.filters.searchFields.members")}
         store={usersStore}
         onAdd={allowedAdd}
       />
     ),
-    [allowedAdd, pageState, t, usersStore],
+    [addLabel, allowedAdd, t, usersStore],
   );
   useSetTopBarActions(topBarNode);
 
@@ -105,7 +106,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
     case "true-empty":
       body = (
         <DataViewEmpty
-          actionLabel={t("Common.actions.add")}
+          addLabel={addLabel}
           background={<MembersPageSkeleton animated={false} view={view} />}
           reason="true-empty"
           store={usersStore}

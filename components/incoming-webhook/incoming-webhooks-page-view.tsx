@@ -61,8 +61,9 @@ const IncomingWebhooksPageViewContent = observer(function IncomingWebhooksPageVi
 
   useEffect(() => incomingWebhookModalStore.configure([...lists]), [incomingWebhookModalStore, lists]);
 
-  const canAdd = lists.length > 0;
+  const addLabel = t("IncomingWebhooks.newTitle");
   const handleAdd = useCallback(() => incomingWebhookModalStore.start(), [incomingWebhookModalStore]);
+  const allowedAdd = lists.length > 0 ? handleAdd : undefined;
   const openWebhook = useCallback(
     (item: IncomingWebhookDto) => incomingWebhookModalStore.start(item),
     [incomingWebhookModalStore],
@@ -86,14 +87,14 @@ const IncomingWebhooksPageViewContent = observer(function IncomingWebhooksPageVi
   const topBarNode = useMemo(
     () => (
       <DataViewToolbar
-        addLabel={pageState === "true-empty" && canAdd ? t("IncomingWebhooks.add") : undefined}
+        addLabel={addLabel}
         anchorScope="settings-incoming-webhooks"
         searchLabel={t("Common.filters.searchFields.incomingWebhooks")}
         store={incomingWebhooksStore}
-        onAdd={canAdd ? handleAdd : undefined}
+        onAdd={allowedAdd}
       />
     ),
-    [canAdd, handleAdd, incomingWebhooksStore, pageState, t],
+    [addLabel, allowedAdd, incomingWebhooksStore, t],
   );
   useSetTopBarActions(topBarNode);
 
@@ -132,12 +133,12 @@ const IncomingWebhooksPageViewContent = observer(function IncomingWebhooksPageVi
     case "true-empty":
       body = (
         <DataViewEmpty
-          actionLabel={canAdd ? t("IncomingWebhooks.add") : undefined}
+          addLabel={addLabel}
           background={<IncomingWebhooksPageSkeleton animated={false} view={view} />}
           descriptor={descriptor}
           reason="true-empty"
           store={incomingWebhooksStore}
-          onAdd={canAdd ? handleAdd : undefined}
+          onAdd={allowedAdd}
         />
       );
       break;

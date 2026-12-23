@@ -1003,7 +1003,6 @@
   },
   "ApiKeyModal": {
     "addDescription": "Create a key for your own integration, or choose an AI client for guided setup.",
-    "addTitle": "Add an API key",
     "backToOptions": "All API key options",
     "expiresIn": "Expires in",
     "expiresInPlaceholder": "Never expires",
@@ -1013,7 +1012,7 @@
     "quickTitle": "Quick connections",
     "standardDescription": "Choose a name and an optional expiration date.",
     "standardTitle": "Standard API key",
-    "title": "Create API Key"
+    "title": "New API key"
   },
   "ApiKeysCard": {
     "unnamed": "Unnamed"
@@ -1709,8 +1708,6 @@
       "suggestions": "Suggestions"
     },
     "labels": {
-      "addRole": "Add role",
-      "addWebhook": "Add webhook",
       "connect": {
         "claude": "Connect Claude",
         "cursor": "Connect Cursor",
@@ -1728,7 +1725,6 @@
         "whatsapp": "Connect WhatsApp"
       },
       "connectChannel": "Connect a channel",
-      "createApiKey": "Create API key",
       "switchWorkspace": "Switch workspace…",
       "themeDark": "Switch to dark theme",
       "themeLight": "Switch to light theme",
@@ -1746,8 +1742,8 @@
     "resolving": "Finding the best match…",
     "synonyms": {
       "action": {
-        "add": "new, create, new record",
-        "createWorkspace": "new workspace, add workspace, new company, start a workspace",
+        "add": "add, create, add a record",
+        "createWorkspace": "create workspace, add workspace, new company, start a workspace",
         "inviteMembers": "add user, invite colleague, team",
         "sendFeedback": "report a problem, suggestion, contact support",
         "shortcuts": "hotkeys, keys, keyboard",
@@ -1774,7 +1770,7 @@
       "setting": {
         "apiKeys": {
           "claude": "Claude, Anthropic, Claude Code, Claude Desktop, MCP, connector, AI",
-          "create": "new API key, generate token",
+          "create": "create API key, generate token",
           "cursor": "Cursor, MCP, connector, AI, editor",
           "gemini": "Gemini, Google Gemini, Gemini CLI, MCP, connector, AI",
           "openai": "ChatGPT, Codex, OpenAI, MCP, connector, AI"
@@ -1801,10 +1797,10 @@
           "theme": "appearance, dark mode, light mode, colors"
         },
         "roles": {
-          "create": "new role, permission set"
+          "create": "add role, permission set"
         },
         "webhooks": {
-          "create": "new webhook"
+          "create": "add webhook"
         }
       },
       "settings": {
@@ -1944,7 +1940,6 @@
     "emptyState": {
       "body": "Get started by adding your first {singular}.",
       "clearFilters": "Clear filters",
-      "cta": "Add your first {singular}",
       "dashboardBody": "Widgets appear here as you add data.",
       "dashboardNoListsBody": "Your workspace has no lists yet. Create a list to start adding records and widgets.",
       "dashboardTitle": "Nothing to show yet",
@@ -2953,7 +2948,6 @@
         "lastUsed": "Last used",
         "name": "Name"
       },
-      "create": "Create key",
       "created": "Created {date}",
       "createHint": "For Zapier, n8n, Make or your own scripts",
       "description": "For your own scripts and tools like Zapier.",
@@ -3018,7 +3012,7 @@
   "CreatePalette": {
     "add": {
       "createListDescription": "Start blank or from a template",
-      "placeholder": "Search what to add"
+      "placeholder": "Search what to create"
     },
     "automation": {
       "agent": "Agent",
@@ -3923,7 +3917,6 @@
     "youPrefix": "You:"
   },
   "IncomingWebhooks": {
-    "add": "Add incoming webhook",
     "addRow": "Add field",
     "clearSecret": "Remove the signing secret",
     "deleted": "Incoming webhook deleted",
@@ -4009,7 +4002,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Add a record or list",
+      "add": "New record or list",
       "askMate": "Ask Mate",
       "close": "Close the topmost dialog or drawer",
       "goConfigure": "Data model",
@@ -4205,7 +4198,6 @@
     "title": "Follow up from LinkedIn and email"
   },
   "NavigationBar": {
-    "addEntity": "Add {entity}",
     "addPickerTitle": "Create new…",
     "affiliate": "Affiliate Program",
     "automations": "Automations",
@@ -4214,6 +4206,7 @@
     "docs": "Documentation",
     "features": "Features",
     "inbox": "Inbox",
+    "new": "New",
     "notifications": "Notifications",
     "operator": "Operator Console",
     "overview": "Overview",
@@ -5706,7 +5699,7 @@
     "constant": "Fixed value",
     "contactFullName": "Name",
     "createdAt": "Created at",
-    "createList": "Create list",
+    "createList": "New list",
     "createSublist": "New sub-list of {list}",
     "currency": "Currency",
     "decimalPlaces": "Decimal places",
@@ -5950,7 +5943,7 @@
     "multipleValues": "Allow several values",
     "name": "Name",
     "nameRequired": "Enter a name.",
-    "newRecord": "New record",
+    "newRecord": "New {type}",
     "no": "No",
     "noGrouping": "No grouping",
     "noLinkedRecords": "No linked records",
@@ -6239,6 +6232,7 @@
     "dataModelNote": "Create and change lists, fields and relationships in Data model.",
     "edit": "Edit",
     "manageAccess": "Manage",
+    "newTitle": "New role",
     "ownRoleAlert": "This role is assigned to you and cannot be edited. Ask another administrator to change it.",
     "readAccess": "Read access",
     "readAll": "All",
@@ -7154,6 +7148,7 @@
     "disabled": "Disabled",
     "enabled": "Enabled",
     "headersDescription": "Optional headers sent with every delivery, one per line as Name: value. Use them for receivers that require their own authentication. Content-Type and the signature header cannot be overridden.",
+    "newTitle": "New webhook",
     "ownerHelp": "Every webhook has an owner, at first the member who created it. Every delivery follows the owner’s current access, and the webhook pauses when the owner leaves the workspace or loses access.",
     "paused": "Paused",
     "pausedOwnerAccessLost": "This webhook was paused because its owner can no longer read the data of one of its events. Turn it back on to take it over: deliveries then follow your access.",
@@ -7474,6 +7469,7 @@
     "memberCount": "{count, plural, one {# member} other {# members}}",
     "nameDescription": "Everyone in this workspace sees this name in the workspace menu.",
     "nameLabel": "Workspace name",
+    "newTitle": "New workspace",
     "noPlan": "No plan",
     "publicLinks": {
       "activeCount": "{count, plural, =0 {No public link is active} one {# public link is active} other {# public links are active}}",

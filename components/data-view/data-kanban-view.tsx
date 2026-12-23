@@ -333,7 +333,7 @@ const KanbanColumn = observer(function KanbanColumn({
   const navigateToHref = useNavigateToHref();
   const { setNodeRef } = useDroppable({ id, disabled: !droppable });
   const moreLabel = t("RecordModel.moreActions", { name: label });
-  const addLabel = recordLabels ? t("NavigationBar.addEntity", { entity: recordLabels.singular }) : undefined;
+  const addLabel = recordLabels ? t("RecordModel.newRecord", { type: recordLabels.singular }) : undefined;
   const details = weight === undefined ? [] : [`${t("Common.stageProbability")}: ${weight}%`];
 
   return (

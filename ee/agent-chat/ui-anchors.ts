@@ -170,7 +170,7 @@ export const CONTROL_PAGES: ControlPage[] = [
     controls: [
       {
         control: "create",
-        description: "Top bar button that opens the Create workspace dialog (not in the demo)",
+        description: "Top bar button New workspace, which opens the dialog of that name (not in the demo)",
       },
       {
         control: "leave",
@@ -351,7 +351,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "generate",
         description:
-          "Create key button in the API keys section of Connections that opens the API key dialog (roles with API Manage)",
+          "New API key button in the API keys section of Connections, which opens the dialog of that name (roles with API Manage)",
       },
     ],
   },
@@ -509,7 +509,7 @@ export const MENU_NAV_TARGETS: {
   {
     key: "workspace-menu",
     description:
-      "Workspace menu on the workspace name at the top of the sidebar: the person's workspaces to switch between, Create workspace, Invite members, Members, Settings, Billing and, for operators, the Operator console",
+      "Workspace menu on the workspace name at the top of the sidebar: the person's workspaces to switch between, New workspace, Invite members, Members, Settings, Billing and, for operators, the Operator console",
     labelKey: "WorkspaceMenu.label",
   },
   {
@@ -523,7 +523,7 @@ export const MENU_NAV_TARGETS: {
 export const SETTINGS_NAV_DESCRIPTIONS: Record<SettingsSlug, string> = {
   profile: "Settings link to Profile & preferences: name, avatar, language, theme and email verification",
   workspaces:
-    "Settings link to Workspaces, every workspace the person belongs to with role, status and plan, and Switch, Leave and Create workspace",
+    "Settings link to Workspaces, every workspace the person belongs to with role, status and plan, and Switch, Leave and New workspace",
   connections:
     "Settings link to Connections: the connected accounts for email, calendars, LinkedIn, WhatsApp, Instagram and Telegram, the AI apps signed in to Customermates, and API keys",
   general: "Settings link to General, the workspace name and Leave workspace",

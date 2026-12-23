@@ -534,7 +534,7 @@ const FullAppSidebar = observer(
       <>
         <Sidebar collapsible="icon" side="left" variant="inset">
           <NavHeader
-            addLabel={t("Common.actions.add")}
+            addLabel={t("NavigationBar.new")}
             assistantBusy={assistantBusy}
             assistantBusyLabel={assistantBusyLabel}
             assistantLabel={

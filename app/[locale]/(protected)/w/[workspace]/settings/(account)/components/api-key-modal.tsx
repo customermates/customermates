@@ -123,7 +123,7 @@ export const ApiKeyModal = observer(() => {
 
   const wizardTitle =
     aiConnectionStore.route.screen === "providers"
-      ? t("ApiKeyModal.addTitle")
+      ? t("ApiKeyModal.title")
       : aiConnectionStore.route.screen === "claude"
         ? t("OnboardingWizard.ai.screen.claude.title")
         : aiConnectionStore.route.screen === "openai"

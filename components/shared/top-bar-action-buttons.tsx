@@ -114,21 +114,41 @@ export function TopBarActionButton({ action }: { action: AppModalActionProps }) 
   );
 }
 
+function TopBarMainButton({ action }: { action: AppModalActionProps }) {
+  const { anchorId, icon, label } = action;
+  if (action.href !== undefined)
+    return <TopBarPrimaryButton anchorId={anchorId} href={action.href} icon={icon} label={label} />;
+  const { busy, disabled, onClick } = action;
+  return (
+    <TopBarPrimaryButton
+      anchorId={anchorId}
+      disabled={disabled || busy}
+      icon={icon}
+      label={label}
+      onClick={() => runUserAction(onClick)}
+    />
+  );
+}
+
 export function TopBarActionButtons({ actions, main }: { actions: readonly AppModalActionProps[]; main?: string }) {
   const isMobile = useIsMobile();
   const ordered = orderAppModalActions(actions);
-  if (!isMobile || ordered.length <= 2)
-    return ordered.map((action) => <TopBarActionButton key={action.id} action={action} />);
+  const button = (action: AppModalActionProps) =>
+    action.id === main ? (
+      <TopBarMainButton key={action.id} action={action} />
+    ) : (
+      <TopBarActionButton key={action.id} action={action} />
+    );
+  if (!isMobile || ordered.length <= 2) return ordered.map(button);
 
   const shown = ordered.find((action) => action.id === main) ?? ordered[0];
   const rows = ordered.filter((action) => action !== shown);
-  const button = <TopBarActionButton key={shown.id} action={shown} />;
   const more = (
     <TopBarMoreButton key="more" rows={rows}>
       <TopBarMenuRows actions={rows} />
     </TopBarMoreButton>
   );
-  return shown === ordered[0] ? [button, more] : [more, button];
+  return shown === ordered[0] ? [button(shown), more] : [more, button(shown)];
 }
 
 export function TopBarPrimaryButton({
@@ -153,7 +173,7 @@ export function TopBarPrimaryButton({
     <>
       {leading ?? <Icon aria-hidden className="size-3.5" />}
 
-      <span className="hidden sm:inline">{label}</span>
+      <span className="hidden max-w-64 truncate sm:inline">{label}</span>
 
       {count ? <TopBarCount count={count} /> : null}
     </>

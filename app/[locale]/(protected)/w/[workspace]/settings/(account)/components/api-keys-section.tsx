@@ -187,7 +187,7 @@ export const ApiKeysSection = observer(() => {
           <SettingsPanelAddButton
             hint={t("Connections.keys.createHint")}
             id="settings-api-keys-generate"
-            label={t("Connections.keys.create")}
+            label={t("ApiKeyModal.title")}
             onClick={() => apiKeyModalStore.add()}
           />
         </SettingsPanelAddRow>

@@ -260,7 +260,7 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
   profileSetting("theme", SunMoon, "theme"),
   {
     id: "setting.apiKeys.create",
-    labelKey: "CommandPalette.labels.createApiKey",
+    labelKey: "ApiKeyModal.title",
     kind: "setting",
     icon: KeyRound,
     parentId: "settings.connections",
@@ -269,7 +269,7 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
   },
   {
     id: "setting.webhooks.create",
-    labelKey: "CommandPalette.labels.addWebhook",
+    labelKey: "WebhookModal.newTitle",
     kind: "setting",
     icon: Webhook,
     parentId: "settings.webhooks",
@@ -278,7 +278,7 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
   },
   {
     id: "setting.roles.create",
-    labelKey: "CommandPalette.labels.addRole",
+    labelKey: "RoleModal.newTitle",
     kind: "setting",
     icon: Shield,
     parentId: "settings.roles",
@@ -361,7 +361,7 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
   },
   {
     id: "action.createWorkspace",
-    labelKey: "Workspaces.create",
+    labelKey: "Workspaces.newTitle",
     kind: "action",
     icon: Building2,
     target: { action: "createWorkspace" },

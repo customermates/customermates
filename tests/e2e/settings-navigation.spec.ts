@@ -36,7 +36,7 @@ test("settings live in one area reached from the workspace menu, with Back to th
     await expect(menu.getByRole("menuitem").nth(2)).toHaveText("Invite members");
     const items = [
       expect.stringMatching(/Browser workspace$/),
-      "Create workspace",
+      "New workspace",
       "Invite members",
       "Members",
       "Settings",

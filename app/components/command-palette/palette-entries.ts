@@ -116,13 +116,14 @@ export function workspaceEntries(
       },
     ];
   });
+  const createSynonyms = commandSynonyms(t, "action.add");
   const creates: PaletteEntry[] = types
     .filter((type) => type.canCreate)
     .map((type) => ({
       key: `create:${type.id}`,
       kind: "action",
-      label: t("NavigationBar.addEntity", { entity: type.label }),
-      keywords: [type.pluralLabel],
+      label: t("RecordModel.newRecord", { type: type.label }),
+      keywords: [type.pluralLabel, ...createSynonyms],
       icon: Plus,
       run: { kind: "create", typeId: type.id },
     }));

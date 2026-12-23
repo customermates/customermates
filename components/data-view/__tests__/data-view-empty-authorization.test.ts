@@ -24,7 +24,7 @@ function store(canManage: boolean, canCreate = canManage, recordLabels?: object)
 function render(canManage: boolean) {
   return renderToStaticMarkup(
     createElement(DataViewEmpty<Item>, {
-      actionLabel: "Add record",
+      addLabel: "New record",
       background: createElement("div", { "data-test-background": true }),
       descriptor: { body: "Empty description", title: "Empty title" },
       reason: "true-empty",
@@ -40,7 +40,7 @@ describe("DataViewEmpty authorization", () => {
 
     expect(html).toContain("data-page-state-action");
     expect(html).toContain('data-variant="secondary"');
-    expect(html).toContain("Add record");
+    expect(html).toContain("New record");
     expect(html).toContain("<button");
   });
 
@@ -48,13 +48,14 @@ describe("DataViewEmpty authorization", () => {
     const html = render(false);
 
     expect(html).not.toContain("data-page-state-action");
-    expect(html).not.toContain("Add record");
+    expect(html).not.toContain("New record");
     expect(html).not.toContain("<button");
   });
 
   it("tells a member who can edit but not create that adding is not allowed, without an action", () => {
     const html = renderToStaticMarkup(
       createElement(DataViewEmpty<Item>, {
+        addLabel: "New project",
         background: createElement("div"),
         reason: "true-empty",
         store: store(true, false, { singular: "project", plural: "projects" }),

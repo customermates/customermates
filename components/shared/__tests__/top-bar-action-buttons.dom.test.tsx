@@ -108,6 +108,17 @@ describe("TopBarActionButtons", () => {
     expect(rows().map((entry) => entry.textContent)).toEqual(["Ask Mate", "Customize", "Schedule meeting"]);
   });
 
+  it("says the main action of the page in words, the others by their symbol alone", () => {
+    screen.wide = true;
+    render(<TopBarActionButtons actions={ACTIONS} main="schedule" />);
+
+    expect(names()).toEqual(["Ask Mate", "Customize", "Schedule meeting", "Delete"]);
+    expect(container.textContent).toBe("Schedule meeting");
+    expect(control("Schedule meeting").id).toBe("record-schedule");
+    act(() => control("Schedule meeting").click());
+    expect(schedule).toHaveBeenCalledOnce();
+  });
+
   it("leaves two actions as they are, a menu would save no room", () => {
     render(<TopBarActionButtons actions={ACTIONS.slice(0, 2)} />);
 

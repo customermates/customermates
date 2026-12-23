@@ -172,6 +172,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
   const handleExport = useRecordExport(store.presentation);
   const handleExportWorkbook = useRecordExport(store.presentation, "xlsx");
   const handleImport = useCallback(() => setImportOpen(true), []);
+  const addLabel = t("RecordModel.newRecord", { type: store.type?.label ?? t("RecordModel.record") });
   const configureLabel = t("RecordModel.configureList", { list: store.type?.pluralLabel ?? t("RecordModel.records") });
   const modelFields = store.presentation.model.fields;
   const canUseAutomations = canStartAutomation(root.userStore);
@@ -182,6 +183,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
   const toolbar = useMemo(
     () => (
       <DataViewToolbar
+        addLabel={addLabel}
         anchorScope="records"
         automateHref={offers.automateHref}
         menuActions={[
@@ -220,6 +222,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
       handleExportWorkbook,
       handleImport,
       presentation.typeId,
+      addLabel,
       configureLabel,
       offers,
       t,
@@ -269,6 +272,7 @@ const RecordsPageViewContent = observer(function RecordsPageView({
     case "true-empty":
       body = (
         <DataViewEmpty
+          addLabel={addLabel}
           background={<RecordsPageSkeleton animated={false} view={view} />}
           descriptor={{
             title: t("RecordModel.empty", {
