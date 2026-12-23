@@ -55,7 +55,7 @@ Your AI finds, creates and updates the same contacts, deals and tasks as you, wi
 | Client | How to connect |
 | --- | --- |
 | **[Claude](https://customermates.com/docs/connect-custom-connector#claude)** (web, desktop, mobile) | **Customize → Connectors → Add → Add custom connector**, paste `https://customermates.com/api/v1/mcp`, sign in, click **Approve**. On Claude Team and Enterprise an owner adds it first. |
-| **[ChatGPT](https://customermates.com/docs/connect-custom-connector#chatgpt)**, if your account or workspace allows custom MCP servers | **[Plugins](https://chatgpt.com/plugins) → + → Add custom MCP server**, the same address, authentication **OAuth**, **Create as a plugin**, sign in, click **Approve** |
+| **[ChatGPT](https://customermates.com/docs/connect-custom-connector#chatgpt)** on the web; OpenAI names the Business, Enterprise and Edu plans for custom MCP servers, and account and workspace policies apply | **[Plugins](https://chatgpt.com/plugins) → + → Add custom MCP server**, the same address, authentication **OAuth**, **Create as a plugin**, sign in, click **Approve** |
 | **[Claude Code](https://customermates.com/docs/connect-cli#claude-code)** | [Create an API key](https://customermates.com/docs/connect-cli#create-an-api-key), then run `claude mcp add --transport http customermates https://customermates.com/api/v1/mcp --header "x-api-key: YOUR_KEY"` |
 | **Codex, Cursor, Gemini CLI** | [One section per client](https://customermates.com/docs/connect-cli) |
 | Any other MCP client | [Endpoint and header](https://customermates.com/docs/mcp#the-endpoint) |
