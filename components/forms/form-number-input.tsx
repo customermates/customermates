@@ -11,7 +11,9 @@ import { FormControlRow } from "./form-control-row";
 import { cn } from "@/core/utils/cn";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 
 type Props = Omit<
@@ -56,7 +58,7 @@ export const FormNumberInput = observer(
     const intlStore = useHydratedIntlStore();
     const controlled = onValueChange !== undefined;
 
-    const { hasError } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id);
     const isDisabled = Boolean(disabled || store?.isLoading);
     const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
 
@@ -92,6 +94,7 @@ export const FormNumberInput = observer(
 
         <FormControlRow startAddon={controlStartAddon}>
           <Input
+            aria-describedby={fieldDescribedBy(id, message)}
             aria-invalid={hasError}
             className={cn(endContent && "pr-8", className)}
             disabled={isDisabled}
@@ -134,6 +137,8 @@ export const FormNumberInput = observer(
             </span>
           )}
         </FormControlRow>
+
+        <FormFieldNotes domId={id} error={message} />
       </div>
     );
   },

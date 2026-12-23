@@ -10,7 +10,9 @@ import { FormLabel } from "./form-label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/core/utils/cn";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 
 type SelectItemShape = {
@@ -53,7 +55,7 @@ export const FormSelectChip = observer(
     const resolvedLabel = useResolvedFieldLabel(id, label);
     const raw = store?.getValue(id);
     const value = raw == null ? "" : String(raw);
-    const { hasError } = useFormFieldErrors(id);
+    const { hasError, message } = useFormFieldErrors(id);
 
     const itemsArray = items ? Array.from(items) : [];
     const disabledSet = disabledKeys ? new Set(disabledKeys) : undefined;
@@ -85,6 +87,7 @@ export const FormSelectChip = observer(
           onValueChange={!canEdit ? undefined : (next) => store?.onChange(id, next)}
         >
           <SelectTrigger
+            aria-describedby={fieldDescribedBy(domId, message)}
             aria-invalid={hasError}
             aria-readonly={isReadOnly || undefined}
             className={cn("w-full", className, isReadOnly && "[&>svg:last-child]:hidden")}
@@ -108,6 +111,8 @@ export const FormSelectChip = observer(
             ))}
           </SelectContent>
         </Select>
+
+        <FormFieldNotes domId={domId} error={message} />
       </div>
     );
   },

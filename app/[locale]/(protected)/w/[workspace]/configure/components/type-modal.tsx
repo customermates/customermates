@@ -33,7 +33,6 @@ export const TypeSettingsFields = observer(function TypeSettingsFields({
       <div className="space-y-3">
         <FormInput
           required
-          showErrorMessage
           id="name"
           inputId={inputId("name")}
           label={t("RecordModel.name")}

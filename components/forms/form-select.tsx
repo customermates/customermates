@@ -13,8 +13,9 @@ import { FormLabel } from "./form-label";
 import { FormControlRow } from "./form-control-row";
 import { cn } from "@/core/utils/cn";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
-import { FormFieldError } from "./form-field-error";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 import { SelectionOptionsSkeleton, SelectionValueSkeleton } from "./selection-loading";
 
@@ -35,7 +36,6 @@ type Props = {
   description?: ReactNode;
   placeholder?: string;
   required?: boolean;
-  showErrorMessage?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
   items?: FormSelectItem[];
@@ -59,7 +59,6 @@ export const FormSelect = observer(
     description,
     placeholder,
     required,
-    showErrorMessage = false,
     disabled,
     readOnly,
     items,
@@ -88,8 +87,6 @@ export const FormSelect = observer(
     const hasUnresolvedValue = value !== "" && selectedItem === undefined;
     const canEdit = !isDisabled && !isReadOnly;
     const domId = inputId ?? id;
-    const errorId = `${domId}-error`;
-    const errorShown = showErrorMessage && hasError && Boolean(message);
 
     useEffect(() => {
       if (!canEdit) setOpen(false);
@@ -125,7 +122,7 @@ export const FormSelect = observer(
           <FormControlRow>
             <SelectTrigger
               aria-busy={optionsLoading || undefined}
-              aria-describedby={errorShown ? errorId : undefined}
+              aria-describedby={fieldDescribedBy(domId, message, description)}
               aria-invalid={hasError}
               aria-label={resolvedLabel ? undefined : ariaLabel}
               aria-readonly={isReadOnly || undefined}
@@ -220,9 +217,7 @@ export const FormSelect = observer(
           </SelectContent>
         </Select>
 
-        {errorShown && <FormFieldError id={errorId}>{message}</FormFieldError>}
-
-        {description && !hasError && <p className="text-xs text-muted-foreground">{description}</p>}
+        <FormFieldNotes domId={domId} error={message} hint={description} />
       </div>
     );
   },

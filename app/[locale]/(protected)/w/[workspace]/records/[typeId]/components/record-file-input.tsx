@@ -10,8 +10,9 @@ import { useTranslations } from "next-intl";
 import { Download, ExternalLink, Pencil, Plus, X } from "lucide-react";
 
 import { FileTypeBadge } from "@/components/files/file-type-badge";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { useAppForm } from "@/components/forms/form-context";
-import { FormFieldError } from "@/components/forms/form-field-error";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormLabel } from "@/components/forms/form-label";
 import { useFormFieldErrors } from "@/components/forms/use-form-field";
 import { downloadRecordFile, recordFileContentUrl } from "@/components/records/record-file-links";
@@ -283,7 +284,6 @@ export const RecordFileInput = observer(function RecordFileInput({
   const limit = field.multiple ? MAX_RECORD_FILES : 1;
   const full = field.multiple && ids.length + queue.pending >= limit;
   const domId = inputId ?? id;
-  const errorId = `${domId}-error`;
   const fieldLabel = label ?? field.label;
   const viewer = root.userStore.user;
   const uploaderName = uploaderNameOf(
@@ -409,11 +409,12 @@ export const RecordFileInput = observer(function RecordFileInput({
                   </p>
                 ) : (
                   <button
-                    aria-describedby={hasError ? errorId : undefined}
+                    aria-describedby={fieldDescribedBy(domId, message)}
                     className={cn(
                       ROW_CLASS,
                       "min-h-10 w-full text-left text-sm text-muted-foreground outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-inset",
                     )}
+                    data-invalid={hasError || undefined}
                     data-record-file-add=""
                     type="button"
                     onClick={() => picker.current?.click()}
@@ -441,7 +442,7 @@ export const RecordFileInput = observer(function RecordFileInput({
         </div>
       )}
 
-      {hasError && message && <FormFieldError id={errorId}>{message}</FormFieldError>}
+      <FormFieldNotes domId={domId} error={message} inset={flush} />
 
       {preview}
     </div>

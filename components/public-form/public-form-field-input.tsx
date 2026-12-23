@@ -66,6 +66,7 @@ function ChoiceControl({ field, value, disabled, onChange, id, invalid, describe
         {field.options.map((option) => (
           <div key={option.id} className="flex items-center gap-2">
             <Checkbox
+              aria-invalid={invalid}
               checked={selected.includes(option.id)}
               disabled={disabled}
               id={`${id}-${option.id}`}

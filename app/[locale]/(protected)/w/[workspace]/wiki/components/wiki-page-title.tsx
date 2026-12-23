@@ -38,7 +38,6 @@ export const WikiPageTitle = observer(function WikiPageTitle({ store, large = fa
     >
       <FormInput
         required
-        showErrorMessage
         aria-label={t("Wiki.pageTitle")}
         id="title"
         label={null}

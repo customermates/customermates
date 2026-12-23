@@ -22,12 +22,16 @@ function isEmptyDocument(data: object | undefined) {
 export function FormattedTextField({
   data,
   label,
+  invalid = false,
+  describedBy,
   readOnly = false,
   flush = false,
   onChange,
 }: {
   data?: object;
   label: string;
+  invalid?: boolean;
+  describedBy?: string;
   readOnly?: boolean;
   flush?: boolean;
   onChange?: (data: object) => void;
@@ -118,6 +122,9 @@ export function FormattedTextField({
             !isEditing &&
             "cursor-text has-[[data-edit-trigger]:focus-visible]:border-ring has-[[data-edit-trigger]:focus-visible]:ring-[2px] has-[[data-edit-trigger]:focus-visible]:ring-ring/30",
           !flush && isEditing && "border-ring ring-[2px] ring-ring/30",
+          !flush &&
+            invalid &&
+            "border-destructive ring-destructive/20 dark:ring-destructive/40 has-[[data-edit-trigger]:focus-visible]:border-destructive has-[[data-edit-trigger]:focus-visible]:ring-destructive/20 dark:has-[[data-edit-trigger]:focus-visible]:ring-destructive/40",
         )}
         id={contentId}
         role="presentation"
@@ -137,6 +144,8 @@ export function FormattedTextField({
             showPrompt && "hidden",
           )}
           data={data}
+          describedBy={isEditing ? describedBy : undefined}
+          invalid={isEditing && invalid}
           label={label}
           readOnly={!isEditing}
           toolbarClassName="-mx-3 -mt-1.5 mb-1.5"
@@ -152,8 +161,10 @@ export function FormattedTextField({
           <button
             ref={editButtonRef}
             data-edit-trigger
+            aria-describedby={describedBy}
             aria-label={t("RecordModel.editValue", { field: label })}
             className="sr-only"
+            data-invalid={invalid || undefined}
             type="button"
             onClick={(event) => {
               event.stopPropagation();

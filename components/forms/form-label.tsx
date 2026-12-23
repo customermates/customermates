@@ -11,12 +11,13 @@ import { useAppForm } from "./form-context";
 
 type Props = ComponentProps<typeof Label> & {
   fieldId?: string;
+  invalid?: boolean;
 };
 
-export const FormLabel = observer(({ className, htmlFor, fieldId, ...props }: Props) => {
+export const FormLabel = observer(({ className, htmlFor, fieldId, invalid, ...props }: Props) => {
   const store = useAppForm();
   const errorKey = fieldId ?? htmlFor;
-  const hasError = Boolean(errorKey && store?.getError(errorKey)?.length);
+  const hasError = invalid ?? Boolean(errorKey && store?.getError(errorKey)?.length);
 
   return (
     <Label

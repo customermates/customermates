@@ -75,7 +75,6 @@ const DirectRelationshipFields = observer(function DirectRelationshipFields({
 
         <FormInput
           required
-          showErrorMessage
           description={t("RecordModel.relationshipEditor.shownOn", { list: listLabel(source) })}
           id="sourceLabel"
           label={t("RecordModel.relationshipLabel")}
@@ -105,7 +104,6 @@ const DirectRelationshipFields = observer(function DirectRelationshipFields({
       <div className="flex flex-col gap-3 rounded-lg border border-border p-3" data-relationship-side="target">
         <FormSelect
           required
-          showErrorMessage
           id="targetTypeId"
           items={types.map((type) => ({
             value: type.id,
@@ -117,7 +115,6 @@ const DirectRelationshipFields = observer(function DirectRelationshipFields({
 
         <FormInput
           required
-          showErrorMessage
           description={t("RecordModel.relationshipEditor.shownOn", { list: listLabel(target) })}
           id="targetLabel"
           label={t("RecordModel.oppositeLabel")}
@@ -194,7 +191,7 @@ export const RelationshipModal = observer(function RelationshipModal({
             <>
               <p className="text-sm text-muted-foreground">{t("RecordModel.relationshipPathHelp")}</p>
 
-              <FormInput required showErrorMessage id="sourceLabel" label={t("RecordModel.name")} />
+              <FormInput required id="sourceLabel" label={t("RecordModel.name")} />
 
               <RelationshipPathInput
                 disabled={store.isLoading || Boolean(store.pendingOperationId)}

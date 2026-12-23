@@ -9,7 +9,9 @@ import { FormLabel } from "./form-label";
 import { FormControlRow } from "./form-control-row";
 import { cn } from "@/core/utils/cn";
 
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
 
 type Props = {
@@ -39,7 +41,7 @@ export const FormDecimalInput = observer(function FormDecimalInput({
 }: Props) {
   const store = useAppForm();
   const resolvedLabel = useResolvedFieldLabel(id, label);
-  const { hasError } = useFormFieldErrors(id);
+  const { hasError, message } = useFormFieldErrors(id);
   const isDisabled = Boolean(disabled || store?.isLoading);
   const isReadOnly = !isDisabled && Boolean(readOnly || store?.isReadOnly);
   const domId = inputId ?? id;
@@ -61,6 +63,7 @@ export const FormDecimalInput = observer(function FormDecimalInput({
 
       <FormControlRow>
         <DecimalInput
+          aria-describedby={fieldDescribedBy(domId, message)}
           aria-invalid={hasError}
           aria-label={ariaLabel}
           className={cn(endContent && "pr-14", className)}
@@ -78,6 +81,8 @@ export const FormDecimalInput = observer(function FormDecimalInput({
           </span>
         )}
       </FormControlRow>
+
+      <FormFieldNotes domId={domId} error={message} />
     </div>
   );
 });

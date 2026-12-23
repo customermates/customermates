@@ -14,7 +14,8 @@ import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppForm, useAppForm } from "@/components/forms/form-context";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
-import { FormFieldError } from "@/components/forms/form-field-error";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormLabel } from "@/components/forms/form-label";
 import { useFormFieldErrors } from "@/components/forms/use-form-field";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
@@ -59,7 +60,7 @@ export const RecordAddressField = observer(function RecordAddressField({ field, 
   return (
     <div className="space-y-1.5" data-address-field="">
       {label && (
-        <FormLabel htmlFor={domId}>
+        <FormLabel htmlFor={domId} invalid={hasError}>
           {label}
 
           {field.required && <span className="text-destructive"> *</span>}
@@ -69,7 +70,7 @@ export const RecordAddressField = observer(function RecordAddressField({ field, 
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
-            aria-describedby={hasError ? `${domId}-error` : undefined}
+            aria-describedby={fieldDescribedBy(domId, message)}
             aria-invalid={hasError || undefined}
             aria-label={summary ? `${title}: ${summary}` : title}
             className="h-auto min-h-9 w-full justify-start py-1.5 text-left font-normal whitespace-normal"
@@ -101,7 +102,7 @@ export const RecordAddressField = observer(function RecordAddressField({ field, 
         {summary && <TooltipContent className="max-w-xs wrap-anywhere">{summary}</TooltipContent>}
       </Tooltip>
 
-      {hasError && message && <FormFieldError id={`${domId}-error`}>{message}</FormFieldError>}
+      <FormFieldNotes domId={domId} error={message} />
 
       {selection && (
         <AppModal

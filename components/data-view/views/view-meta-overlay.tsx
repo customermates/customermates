@@ -127,7 +127,7 @@ export function ViewMetaOverlay({
       onCloseAutoFocus={onCloseAutoFocus}
       onOpenChange={onOpenChange}
     >
-      <form className="flex flex-col gap-3 p-3" id={FORM_ID} onSubmit={handleSubmit}>
+      <form noValidate className="flex flex-col gap-3 p-3" id={FORM_ID} onSubmit={handleSubmit}>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor={VIEW_META_NAME_INPUT_ID}>{t("DataView.views.name")}</Label>
 

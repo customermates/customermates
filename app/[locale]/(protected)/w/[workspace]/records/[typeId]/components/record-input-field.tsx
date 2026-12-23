@@ -6,6 +6,7 @@ import type { RecordFieldView, RecordFileSummary, RecordMember } from "@/feature
 import { useAppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { FormDecimalInput } from "@/components/forms/form-decimal-input";
+import { FormFormattedText } from "@/components/forms/form-formatted-text";
 import { FormTextarea } from "@/components/forms/form-textarea";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
@@ -17,7 +18,6 @@ import { FormSwitch } from "@/components/forms/form-switch";
 import { FormIsoDatePicker } from "@/components/forms/form-iso-date-picker";
 import { FormIsoDateRangePicker } from "@/components/forms/form-iso-date-range-picker";
 import { toChipColor } from "@/constants/chip-colors";
-import { FormattedTextField } from "@/components/editor/formatted-text-field";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { getActiveUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { actionData } from "@/core/utils/action-data";
@@ -38,9 +38,6 @@ export function knownMembers(
   if (viewer && !known.has(viewer.id)) known.set(viewer.id, viewer);
   return [...known.values()];
 }
-
-const FLUSH_TEXTAREA_CLASS =
-  "min-h-24 resize-none rounded-none border-0 bg-transparent px-3 py-3 shadow-none focus-visible:border-0 focus-visible:ring-0";
 
 export const RecordInputField = observer(function RecordInputField({
   field,
@@ -71,26 +68,8 @@ export const RecordInputField = observer(function RecordInputField({
   const store = useAppForm();
   const root = useRootStore();
   const shared = { id, inputId, label, required: field.required };
-  if (field.valueType === "richText") {
-    const editor = (
-      <FormattedTextField
-        data={store?.getValue(id) as object | undefined}
-        flush={flush}
-        label={label ?? field.label}
-        readOnly={Boolean(store?.isReadOnly || store?.isLoading)}
-        onChange={(value) => store?.onChange(id, value)}
-      />
-    );
-    return label ? (
-      <div className="space-y-1.5">
-        <span className="text-xs text-muted-foreground">{label}</span>
-
-        {editor}
-      </div>
-    ) : (
-      editor
-    );
-  }
+  if (field.valueType === "richText")
+    return <FormFormattedText {...shared} ariaLabel={label ?? field.label} flush={flush} />;
   if (field.valueType === "select" && field.multiple) {
     const options = field.options.map((option) => ({
       id: option.id,
@@ -207,8 +186,9 @@ export const RecordInputField = observer(function RecordInputField({
       <FormTextarea
         {...shared}
         ariaLabel={field.label}
-        className={flush ? FLUSH_TEXTAREA_CLASS : undefined}
+        className={flush ? "min-h-24 resize-none py-3" : undefined}
         collapsible={collapsibleText}
+        flush={flush}
         placeholder={t("RecordModel.onePerLine")}
       />
     );

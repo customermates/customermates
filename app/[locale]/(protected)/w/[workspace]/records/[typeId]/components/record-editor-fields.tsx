@@ -72,7 +72,6 @@ export const RecordNameHeading = observer(function RecordNameHeading({
           onFocusCapture={() => setFullNameShown(false)}
         >
           <FormInput
-            showErrorMessage
             aria-label={field.label}
             id={`values.${field.id}`}
             label={null}

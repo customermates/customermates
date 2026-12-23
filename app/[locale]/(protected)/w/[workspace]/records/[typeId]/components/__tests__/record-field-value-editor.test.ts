@@ -19,6 +19,7 @@ function field(valueType: RecordFieldView["valueType"]): RecordFieldView {
     typeId: "6c3e1a2b-9d8f-4e7a-b6c5-d4e3f2a1b0c9",
     label: "Website",
     valueType,
+    ...(valueType === "currency" ? { format: { currency: "EUR" } } : {}),
     behavior: { kind: "input" },
     required: false,
     archived: false,
@@ -31,8 +32,14 @@ function field(valueType: RecordFieldView["valueType"]): RecordFieldView {
 describe("inline record field validation", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it.each([["url", "not a url", "Common.errors.invalidUrl"]] as const)(
-    "shows one toast for an invalid %s value and keeps it unsaved",
+  it.each([
+    ["url", "not a url", "Common.errors.invalidUrl"],
+    ["number", "twelve", "Common.errors.recordNumberInvalid"],
+    ["number", "1e5", "Common.errors.recordNumberInvalid"],
+    ["currency", "12,50 EUR", "Common.errors.recordNumberInvalid"],
+    ["date", "tomorrow", "Common.errors.recordDateInvalid"],
+  ] as const)(
+    "says once in our own words what is wrong with an invalid %s value of %s and keeps it unsaved",
     async (valueType, value, message) => {
       const save = vi.fn();
       const done = vi.fn();

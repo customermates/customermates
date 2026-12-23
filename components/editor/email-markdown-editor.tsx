@@ -29,6 +29,7 @@ type Props = {
   value: string;
   appearance: EmailSettings["appearance"];
   ariaLabel: string;
+  ariaDescribedBy?: string;
   id?: string;
   placeholder: string;
   className?: string;
@@ -47,6 +48,7 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
     value,
     appearance,
     ariaLabel,
+    ariaDescribedBy,
     id,
     placeholder,
     className,
@@ -115,8 +117,10 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
     if (!editor) return;
     if (id) editor.view.dom.id = id;
     else editor.view.dom.removeAttribute("id");
+    if (ariaDescribedBy) editor.view.dom.setAttribute("aria-describedby", ariaDescribedBy);
+    else editor.view.dom.removeAttribute("aria-describedby");
     editor.view.dom.setAttribute("aria-invalid", String(invalid));
-  }, [editor, id, invalid]);
+  }, [ariaDescribedBy, editor, id, invalid]);
 
   useEffect(() => {
     if (!editor) return;

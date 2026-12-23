@@ -9,13 +9,14 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { EmailMarkdownEditor } from "@/components/editor/email-markdown-editor";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { AppForm } from "@/components/forms/form-context";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormInput } from "@/components/forms/form-input";
 import { FormLabel } from "@/components/forms/form-label";
 import { FormNumberInput } from "@/components/forms/form-number-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormSwitch } from "@/components/forms/form-switch";
-import { useFormFieldErrors } from "@/components/forms/use-form-field";
 import { EmailFrame } from "@/features/messaging/email-frame";
 import { composeEmailBodies } from "@/ee/messaging/outbound/email-signature";
 import { EmailFontFamily, EmailLinkStyle, EmailSettingsSchema, SignatureTemplate } from "@/ee/messaging/email-settings";
@@ -27,16 +28,6 @@ import { SignatureLayoutOptions } from "./signature-layout-options";
 type Props = { account: ConnectedAccountDto; store: AccountSignatureStore };
 
 export const ACCOUNT_EMAIL_FORM_ID = "connected-account-email-form";
-
-const FieldError = observer(({ id }: { id: string }) => {
-  const { hasError, message } = useFormFieldErrors(id);
-  if (!hasError) return null;
-  return (
-    <p className="text-destructive text-xs" id={`${id}-error`} role="alert">
-      {message}
-    </p>
-  );
-});
 
 export const AccountSignature = observer(({ account, store }: Props) => {
   const t = useTranslations();
@@ -51,6 +42,8 @@ export const AccountSignature = observer(({ account, store }: Props) => {
   const previewSettings = parsedSettings.success ? parsedSettings.data : store.savedState.settings;
   const html = composeEmailBodies(previewMarkdown, form.signature, previewSettings, "markdown").html;
   const showLogo = settings.signature.template !== SignatureTemplate.plain;
+  const signatureError = store.getError("signature")?.join(" ");
+  const signatureHint = t("ConnectedAccountsCard.emailSignatureHint");
 
   return (
     <AppForm id={ACCOUNT_EMAIL_FORM_ID} store={store}>
@@ -84,17 +77,7 @@ export const AccountSignature = observer(({ account, store }: Props) => {
               label={t("ConnectedAccountsCard.emailFontFamily")}
             />
 
-            <div className="space-y-1.5">
-              <FormNumberInput
-                aria-describedby={
-                  store.getError("settings.appearance.fontSize") ? "settings.appearance.fontSize-error" : undefined
-                }
-                id="settings.appearance.fontSize"
-                label={t("ConnectedAccountsCard.emailFontSize")}
-              />
-
-              <FieldError id="settings.appearance.fontSize" />
-            </div>
+            <FormNumberInput id="settings.appearance.fontSize" label={t("ConnectedAccountsCard.emailFontSize")} />
 
             <EmailLinkColorField />
 
@@ -144,19 +127,12 @@ export const AccountSignature = observer(({ account, store }: Props) => {
 
                 {showLogo && (
                   <>
-                    <div className="space-y-1.5">
-                      <FormInput
-                        aria-describedby={
-                          store.getError("settings.signature.logoUrl") ? "settings.signature.logoUrl-error" : undefined
-                        }
-                        description={t("ConnectedAccountsCard.emailLogoHint")}
-                        id="settings.signature.logoUrl"
-                        label={t("ConnectedAccountsCard.emailLogoUrl")}
-                        placeholder={t("ConnectedAccountsCard.emailLogoPlaceholder")}
-                      />
-
-                      <FieldError id="settings.signature.logoUrl" />
-                    </div>
+                    <FormInput
+                      description={t("ConnectedAccountsCard.emailLogoHint")}
+                      id="settings.signature.logoUrl"
+                      label={t("ConnectedAccountsCard.emailLogoUrl")}
+                      placeholder={t("ConnectedAccountsCard.emailLogoPlaceholder")}
+                    />
 
                     <SignatureLayoutOptions />
                   </>
@@ -170,19 +146,18 @@ export const AccountSignature = observer(({ account, store }: Props) => {
                   <EmailMarkdownEditor
                     ref={signatureEditorRef}
                     appearance={previewSettings.appearance}
+                    ariaDescribedBy={fieldDescribedBy("signature", signatureError, signatureHint)}
                     ariaLabel={t("ConnectedAccountsCard.emailSignatureContent")}
                     className="min-h-32"
                     disabled={isDisabled}
                     id="signature"
-                    invalid={Boolean(store.getError("signature"))}
+                    invalid={Boolean(signatureError)}
                     placeholder={t("ConnectedAccountsCard.emailSignaturePlaceholder")}
                     value={form.signature}
                     onChange={(value) => store.onChange("signature", value)}
                   />
 
-                  <FieldError id="signature" />
-
-                  <p className="text-muted-foreground text-xs">{t("ConnectedAccountsCard.emailSignatureHint")}</p>
+                  <FormFieldNotes domId="signature" error={signatureError} hint={signatureHint} />
                 </div>
               </>
             )}

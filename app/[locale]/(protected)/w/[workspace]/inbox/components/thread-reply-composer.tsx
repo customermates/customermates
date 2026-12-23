@@ -17,7 +17,9 @@ import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { attachmentSubtitle, describeFile, downloadLocalFile } from "./attachment-classify";
 import { AttachmentRow } from "./attachment-row";
 import { AppChip } from "@/components/chip/app-chip";
+import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { AppForm } from "@/components/forms/form-context";
+import { FormFieldNotes } from "@/components/forms/form-field-notes";
 import { FormInput } from "@/components/forms/form-input";
 import { FormInputChips } from "@/components/forms/form-input-chips";
 import { FormTextarea } from "@/components/forms/form-textarea";
@@ -89,6 +91,9 @@ const LINKEDIN_PRODUCT_LABELS: Record<LinkedinProduct, string> = {
   sales_navigator: "Sales Navigator InMail",
   recruiter: "Recruiter InMail",
 };
+
+const RECIPIENT_ROW_CLASS =
+  "flex items-center gap-2 px-3 py-1 has-[[role=alert]]:items-start has-[[role=alert]]:[&>span]:leading-7";
 
 type Props = {
   provider: MessagingProvider;
@@ -236,6 +241,7 @@ export const ThreadReplyComposer = observer(
       : null;
     const emailSettings = emailAccount?.emailSettings ?? defaultEmailSettings();
     const linkedinProduct = threadComposeStore.form.linkedinProduct;
+    const bodyError = threadComposeStore.getError("body")?.join(" ");
 
     const senders = isNewThread ? connectedAccountsStore.usableSendersFor(provider) : [];
     const activeSender = senders.find(
@@ -339,7 +345,8 @@ export const ThreadReplyComposer = observer(
             {linkedinProduct !== "classic" && (
               <>
                 <FormInput
-                  className="h-9 rounded-none border-0 bg-transparent px-3 text-sm shadow-none focus-visible:ring-0"
+                  flush
+                  className="h-9 text-sm"
                   containerClassName="border-border w-full border-b"
                   id="subject"
                   label={null}
@@ -348,7 +355,8 @@ export const ThreadReplyComposer = observer(
 
                 {linkedinProduct === "recruiter" && (
                   <FormInput
-                    className="h-9 rounded-none border-0 bg-transparent px-3 text-sm shadow-none focus-visible:ring-0"
+                    flush
+                    className="h-9 text-sm"
                     containerClassName="border-border w-full border-b"
                     id="inmailSignature"
                     label={null}
@@ -363,14 +371,15 @@ export const ThreadReplyComposer = observer(
         {isEmail && (
           <>
             <FormInput
-              className="h-9 rounded-none border-0 bg-transparent px-3 text-sm shadow-none focus-visible:ring-0"
+              flush
+              className="h-9 text-sm"
               containerClassName="border-border w-full border-b"
               id="subject"
               label={null}
               placeholder={t("Inbox.compose.subjectPlaceholder")}
             />
 
-            <div className="border-border flex items-center gap-2 border-b px-3 py-1">
+            <div className={cn(RECIPIENT_ROW_CLASS, "border-border border-b")}>
               <span className="text-muted-foreground w-8 shrink-0 text-xs font-medium" id={`${recipientLabelId}-to`}>
                 {t("Inbox.compose.toLabel")}
               </span>
@@ -388,7 +397,7 @@ export const ThreadReplyComposer = observer(
 
             {showCcBcc && (
               <div className="border-border flex flex-col border-b">
-                <div className="flex items-center gap-2 px-3 py-1">
+                <div className={RECIPIENT_ROW_CLASS}>
                   <span
                     className="text-muted-foreground w-8 shrink-0 text-xs font-medium"
                     id={`${recipientLabelId}-cc`}
@@ -406,7 +415,7 @@ export const ThreadReplyComposer = observer(
                   />
                 </div>
 
-                <div className="border-border flex items-center gap-2 border-t px-3 py-1">
+                <div className={cn(RECIPIENT_ROW_CLASS, "border-border border-t")}>
                   <span
                     className="text-muted-foreground w-8 shrink-0 text-xs font-medium"
                     id={`${recipientLabelId}-bcc`}
@@ -429,26 +438,32 @@ export const ThreadReplyComposer = observer(
         )}
 
         {isEmail ? (
-          <EmailMarkdownEditor
-            ref={emailEditorRef}
-            appearance={emailSettings.appearance}
-            ariaLabel={t("Inbox.compose.writeReply")}
-            className={cn(
-              "rounded-none border-0 bg-transparent shadow-none focus-within:ring-0 [&_.ProseMirror]:max-h-[calc(0.4*var(--viewport-block))] [&_.ProseMirror]:overflow-y-auto",
-              emailAccount?.signatureHtml ? "[&_.ProseMirror]:min-h-0" : "[&_.ProseMirror]:min-h-[72px]",
-            )}
-            disabled={isLoading}
-            invalid={Boolean(threadComposeStore.getError("body"))}
-            placeholder={t("Inbox.compose.writeReply")}
-            value={threadComposeStore.form.body}
-            onChange={(value) => threadComposeStore.onChange("body", value)}
-            onSubmitShortcut={() => {
-              if (!draftConflict) runUserAction(() => threadComposeStore.send());
-            }}
-          />
+          <>
+            <EmailMarkdownEditor
+              ref={emailEditorRef}
+              appearance={emailSettings.appearance}
+              ariaDescribedBy={fieldDescribedBy("body", bodyError)}
+              ariaLabel={t("Inbox.compose.writeReply")}
+              className={cn(
+                "rounded-none border-0 bg-transparent shadow-none focus-within:ring-0 [&_.ProseMirror]:max-h-[calc(0.4*var(--viewport-block))] [&_.ProseMirror]:overflow-y-auto",
+                emailAccount?.signatureHtml ? "[&_.ProseMirror]:min-h-0" : "[&_.ProseMirror]:min-h-[72px]",
+              )}
+              disabled={isLoading}
+              invalid={Boolean(bodyError)}
+              placeholder={t("Inbox.compose.writeReply")}
+              value={threadComposeStore.form.body}
+              onChange={(value) => threadComposeStore.onChange("body", value)}
+              onSubmitShortcut={() => {
+                if (!draftConflict) runUserAction(() => threadComposeStore.send());
+              }}
+            />
+
+            <FormFieldNotes inset domId="body" error={bodyError} />
+          </>
         ) : (
           <FormTextarea
-            className="max-h-[calc(0.4*var(--viewport-block))] min-h-[56px] resize-none border-0 bg-transparent px-3 pt-2.5 text-sm shadow-none focus-visible:ring-0"
+            flush
+            className="max-h-[calc(0.4*var(--viewport-block))] min-h-[56px] resize-none pt-2.5 text-sm"
             containerClassName="w-full"
             id="body"
             inputId="inbox-reply-input"

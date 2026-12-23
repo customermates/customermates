@@ -11,7 +11,9 @@ import { useTranslations } from "next-intl";
 import { AppChip } from "@/components/chip/app-chip";
 import { FormLabel } from "./form-label";
 import { cn } from "@/core/utils/cn";
+import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
+import { FormFieldNotes } from "./form-field-notes";
 import { useFormFieldItemErrors, useResolvedFieldLabel } from "./use-form-field";
 
 type SharedProps = {
@@ -76,7 +78,8 @@ export const FormInputChips = observer(
 
     const chipValues = arrayMode ? (Array.isArray(fieldValue) ? fieldValue : []) : splitChipValue(fieldValue);
 
-    const { itemErrors: chipErrors, hasError } = useFormFieldItemErrors(id, chipValues.length);
+    const { itemErrors: chipErrors, hasError, message } = useFormFieldItemErrors(id, chipValues.length);
+    const describedBy = fieldDescribedBy(domId, message);
 
     function commit(next: string[]) {
       if (isReadOnly || isDisabled) return;
@@ -149,6 +152,7 @@ export const FormInputChips = observer(
         )}
 
         <div
+          aria-describedby={isReadOnly ? describedBy : undefined}
           aria-disabled={isDisabled || undefined}
           aria-invalid={hasError}
           aria-label={isReadOnly && !resolvedLabel && !ariaLabelledBy ? (placeholder ?? id) : undefined}
@@ -221,6 +225,7 @@ export const FormInputChips = observer(
 
           {!isReadOnly && (
             <input
+              aria-describedby={describedBy}
               aria-invalid={hasError}
               aria-labelledby={ariaLabelledBy}
               className="flex-1 min-w-24 border-0 bg-transparent px-1 py-0.5 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:text-sm"
@@ -234,6 +239,8 @@ export const FormInputChips = observer(
             />
           )}
         </div>
+
+        <FormFieldNotes domId={domId} error={message} />
       </div>
     );
   },

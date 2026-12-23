@@ -526,13 +526,18 @@ describe("AccountSignature shared form", () => {
     for (const invalid of ["", "#abc", "123456", "#gg0000"]) {
       setValue(hex, invalid);
       expect(hex.getAttribute("aria-invalid")).toBe("true");
-      expect(container.querySelector("#email-linkHex-error")).not.toBeNull();
+      expect(field(container, "settings.appearance.linkHex-error").textContent).toBe(
+        "Common.errors.emailLinkColourInvalid",
+      );
     }
     setValue(hex, "#Ab12Cd");
     expect(picker.value).toBe("#ab12cd");
     setValue(picker, "#ffffff");
     expect(hex.value).toBe("#ffffff");
-    expect(container.querySelector("#email-linkHex-contrast")).not.toBeNull();
+    expect(hex.getAttribute("aria-invalid")).toBe("false");
+    expect(field(container, "settings.appearance.linkHex-hint").textContent).toBe(
+      "ConnectedAccountsCard.emailLinkColourLowContrast",
+    );
     await click(saveButton(container));
     expect(harness.saveAction).toHaveBeenCalledWith(
       expect.any(String),
