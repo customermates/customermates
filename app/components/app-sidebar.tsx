@@ -4,6 +4,7 @@ import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interac
 import type { LegalUpdateStatus } from "@/features/legal/get-legal-status.interactor";
 import type { NavGroup } from "./navigation/nav-main";
 import type { NavSecondaryItem } from "./navigation/nav-secondary";
+import type { SetupProgress } from "./navigation/navigation-data";
 import type { SidebarUser } from "./navigation/sidebar-user";
 
 import { useEffect, useMemo, useState } from "react";
@@ -75,6 +76,7 @@ type FullProps = {
   unreadThreadCount: number;
   channelsNeedingActionCount: number;
   user: SidebarUser | null;
+  setupProgress: SetupProgress | null;
   subscription: SubscriptionDto | null;
   trialDaysLeft: number | null;
   emailVerified: boolean | null;
@@ -98,6 +100,7 @@ export function AppSidebar(props: Props) {
         legalStatus={null}
         operatorConsoleVisible={false}
         pendingMemberCount={0}
+        setupProgress={null}
         subscription={null}
         trialDaysLeft={null}
         unreadThreadCount={0}
@@ -114,6 +117,7 @@ export function AppSidebar(props: Props) {
       operatorConsoleVisible={props.operatorConsoleVisible}
       pendingMemberCount={props.pendingMemberCount}
       restricted={false}
+      setupProgress={props.setupProgress}
       subscription={props.subscription}
       trialDaysLeft={props.trialDaysLeft}
       unreadThreadCount={props.unreadThreadCount}
@@ -128,6 +132,7 @@ const FullAppSidebar = observer(
     pendingMemberCount,
     unreadThreadCount,
     channelsNeedingActionCount,
+    setupProgress,
     subscription,
     trialDaysLeft,
     emailVerified,
@@ -626,6 +631,7 @@ const FullAppSidebar = observer(
             {restricted || rootStore.appMode === "demo" ? null : (
               <GetStartedSidebarCard
                 canOpenBilling={canAccess(Resource.company) && intlPathname !== settingsHref("billing")}
+                setupProgress={setupProgress}
                 trialDaysLeft={trialVisible ? trialDaysLeft : null}
                 workspaceKey={workspacesStore.current?.companyId ?? "workspace"}
                 onNavigate={() => closeMobileSidebar()}

@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
+import type { SetupProgress } from "../navigation-data";
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl", () => ({
@@ -16,23 +18,13 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions", () => ({
-  refreshConnectedAppsAction: vi.fn(),
-}));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/channels/actions", () => ({
-  refreshConnectedAccountsAction: vi.fn(),
-}));
 
 const store = vi.hoisted(() => ({
-  apps: { canManage: true, isReady: true, items: [] as unknown[] },
-  accounts: { isReady: true, items: [] as unknown[] },
+  apps: { isReady: false, items: [] as unknown[] },
+  accounts: { isReady: false, items: [] as unknown[] },
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({
-  useRootStore: () => ({
-    connectedAppsStore: store.apps,
-    connectedAccountsStore: store.accounts,
-    userStore: { can: () => true },
-  }),
+  useRootStore: () => ({ connectedAppsStore: store.apps, connectedAccountsStore: store.accounts }),
 }));
 
 import { GetStartedSidebarCard } from "../get-started-sidebar-card";
@@ -40,14 +32,25 @@ import { GetStartedSidebarCard } from "../get-started-sidebar-card";
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const DISMISS_KEY = "customermates:get-started-dismissed:company-a";
+const DISMISS_COOKIE = "get_started_dismissed_company-a";
+const NOTHING_DONE: SetupProgress = { agentConnected: false, inboxConnected: false };
 
 let container: HTMLDivElement;
 let root: Root;
 
-function render(trialDaysLeft: number | null) {
-  act(() =>
-    root.render(<GetStartedSidebarCard canOpenBilling trialDaysLeft={trialDaysLeft} workspaceKey="company-a" />),
+function card(trialDaysLeft: number | null, setupProgress: SetupProgress | null = NOTHING_DONE) {
+  return (
+    <GetStartedSidebarCard
+      canOpenBilling
+      setupProgress={setupProgress}
+      trialDaysLeft={trialDaysLeft}
+      workspaceKey="company-a"
+    />
   );
+}
+
+function render(trialDaysLeft: number | null, setupProgress?: SetupProgress | null) {
+  act(() => root.render(card(trialDaysLeft, setupProgress)));
 }
 
 const checklist = () => container.querySelector("[data-get-started-card]");
@@ -55,8 +58,9 @@ const reminder = () => container.querySelector("[data-trial-reminder]");
 
 beforeEach(() => {
   window.localStorage.clear();
-  store.apps.items = [];
-  store.accounts.items = [];
+  document.cookie = `${DISMISS_COOKIE}=; path=/; max-age=0`;
+  Object.assign(store.apps, { isReady: false, items: [] });
+  Object.assign(store.accounts, { isReady: false, items: [] });
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -68,6 +72,12 @@ afterEach(() => {
 });
 
 describe("get started sidebar card", () => {
+  it("arrives with the page, so that it never moves the links above it afterwards", () => {
+    expect(renderToString(card(12))).toContain("data-get-started-card");
+    expect(renderToString(card(12, null))).not.toContain("data-get-started-card");
+    expect(renderToString(card(12, null))).toContain("data-trial-reminder");
+  });
+
   it("lists the setup steps and the plan step while setup is open", () => {
     render(12);
 
@@ -93,9 +103,40 @@ describe("get started sidebar card", () => {
     expect(checklist()?.textContent).toContain("AgentStart.progress(0|2)");
   });
 
+  it("counts what the page says is connected", () => {
+    render(3, { agentConnected: true, inboxConnected: false });
+
+    expect(checklist()?.textContent).toContain("AgentStart.progress(1|2)");
+  });
+
+  it("leaves out a step that the member does not have", () => {
+    render(3, { agentConnected: null, inboxConnected: false });
+
+    expect(checklist()?.textContent).not.toContain("AgentStart.stepAgent");
+    expect(checklist()?.textContent).toContain("AgentStart.stepInbox");
+    expect(checklist()?.textContent).toContain("AgentStart.progress(0|1)");
+  });
+
+  it("stays away from a member without a step, also after Settings has loaded its lists", () => {
+    Object.assign(store.accounts, { isReady: true, items: [] });
+    render(3, { agentConnected: null, inboxConnected: null });
+
+    expect(container.innerHTML).toBe("");
+  });
+
+  it("follows the lists of Settings, Connections once somebody has opened them", () => {
+    Object.assign(store.accounts, { isReady: true, items: [{}] });
+    render(3);
+    expect(checklist()?.textContent).toContain("AgentStart.progress(1|2)");
+
+    Object.assign(store.apps, { isReady: true, items: [] });
+    render(3, { agentConnected: true, inboxConnected: true });
+    expect(checklist()?.textContent).toContain("AgentStart.progress(1|2)");
+  });
+
   it("keeps a one-line trial reminder linking to billing once the checklist is hidden", () => {
-    window.localStorage.setItem(DISMISS_KEY, "1");
     render(12);
+    act(() => checklist()?.querySelector("button")?.click());
 
     expect(checklist()).toBeNull();
     expect(reminder()?.getAttribute("href")).toBe("/settings/billing");
@@ -103,21 +144,35 @@ describe("get started sidebar card", () => {
     expect(reminder()?.textContent).toContain("AgentStart.stepPlan");
   });
 
-  it("keeps the reminder once every setup step is done", () => {
-    store.apps.items = [{}];
-    store.accounts.items = [{}];
+  it("remembers a hidden checklist in the browser and for the next page", () => {
     render(12);
+    act(() => checklist()?.querySelector("button")?.click());
+
+    expect(window.localStorage.getItem(DISMISS_KEY)).toBe("1");
+    expect(document.cookie).toContain(`${DISMISS_COOKIE}=true`);
+  });
+
+  it("hides a checklist that only this browser knows to be hidden and tells the next page", () => {
+    window.localStorage.setItem(DISMISS_KEY, "1");
+    render(12);
+
+    expect(checklist()).toBeNull();
+    expect(reminder()).not.toBeNull();
+    expect(document.cookie).toContain(`${DISMISS_COOKIE}=true`);
+  });
+
+  it("keeps the reminder once every setup step is done", () => {
+    render(12, { agentConnected: true, inboxConnected: true });
 
     expect(checklist()).toBeNull();
     expect(reminder()).not.toBeNull();
   });
 
   it("shows nothing outside a trial or in its last days once the checklist is hidden", () => {
-    window.localStorage.setItem(DISMISS_KEY, "1");
-    render(null);
+    render(null, null);
     expect(container.innerHTML).toBe("");
 
-    render(3);
+    render(3, null);
     expect(container.innerHTML).toBe("");
   });
 });

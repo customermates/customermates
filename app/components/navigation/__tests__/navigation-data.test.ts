@@ -30,6 +30,7 @@ function loaders(): NavigationDataLoaders {
     records: vi.fn().mockResolvedValue({ companyId: "company-1", schemaRevision: 1, canManageSchema: true, types: [] }),
     sidebarLayout: vi.fn().mockResolvedValue(null),
     keyboardPreferences: vi.fn().mockResolvedValue({ singleKeyShortcuts: false }),
+    setupProgress: vi.fn().mockResolvedValue({ agentConnected: true, inboxConnected: false }),
     subscription: vi.fn().mockResolvedValue({
       status: "active",
       plan: "pro",
@@ -51,6 +52,7 @@ const EMPTY_SHELL = {
   records: null,
   sidebarLayout: null,
   keyboardPreferences: null,
+  setupProgress: null,
   subscription: null,
   trialDaysLeft: null,
   pendingMemberCount: 0,
@@ -86,6 +88,7 @@ describe("loadNavigationData", () => {
     expect(result).toMatchObject({
       subscription: { status: "active", plan: "pro" },
       keyboardPreferences: { singleKeyShortcuts: false },
+      setupProgress: { agentConnected: true, inboxConnected: false },
       pendingMemberCount: 2,
       unreadThreadCount: 3,
       channelsNeedingActionCount: 4,

@@ -9,10 +9,13 @@ import { isRestrictedAccountState } from "@/features/auth/account-state";
 
 import { trialDaysLeft } from "./plan-subtitle";
 
+export type SetupProgress = { agentConnected: boolean | null; inboxConnected: boolean | null };
+
 type NavigationData = {
   records: RecordNavigation | null;
   sidebarLayout: SidebarLayout | null;
   keyboardPreferences: KeyboardPreferences | null;
+  setupProgress: SetupProgress | null;
   subscription: SubscriptionDto | null;
   trialDaysLeft: number | null;
   pendingMemberCount: number;
@@ -25,6 +28,7 @@ export type NavigationDataLoaders = {
   records: () => Promise<RecordNavigation>;
   sidebarLayout: () => Promise<SidebarLayout | null>;
   keyboardPreferences: () => Promise<KeyboardPreferences | null>;
+  setupProgress: () => Promise<SetupProgress | null>;
   subscription: () => Promise<SubscriptionDto | null>;
   pendingMemberCount: () => Promise<number>;
   unreadThreadCount: () => Promise<number>;
@@ -36,6 +40,7 @@ const EMPTY_NAVIGATION_DATA: NavigationData = {
   records: null,
   sidebarLayout: null,
   keyboardPreferences: null,
+  setupProgress: null,
   subscription: null,
   trialDaysLeft: null,
   pendingMemberCount: 0,
@@ -60,6 +65,7 @@ export async function loadNavigationData(
     records,
     sidebarLayout,
     keyboardPreferences,
+    setupProgress,
     workspaces,
   ] = await Promise.all([
     loaders.subscription(),
@@ -69,12 +75,14 @@ export async function loadNavigationData(
     loaders.records(),
     loaders.sidebarLayout(),
     loaders.keyboardPreferences(),
+    loaders.setupProgress(),
     loaders.workspaces(),
   ]);
   return {
     records,
     sidebarLayout,
     keyboardPreferences,
+    setupProgress,
     subscription,
     trialDaysLeft: trialDaysLeft(subscription?.trialEndDate ?? null),
     pendingMemberCount,
