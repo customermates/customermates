@@ -355,6 +355,75 @@ test("a consented click on a marketing page keeps its campaign and landing page 
   }
 });
 
+test("the campaign of an ad visit survives Pricing, a language change and the sign-in page on the way to the signup", async ({
+  browser,
+  database,
+}) => {
+  test.setTimeout(240_000);
+  const utm: [string, string][] = Object.entries(SIGNUP_CAMPAIGN).map(([key, value]) => [`utm_${key}`, value]);
+  const landing = `${MARKETING_LANDING}?${new URLSearchParams(utm).toString()}`;
+  const visitor = await openVisitor(browser);
+  const { page } = visitor;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const errors = collectPageErrors(page);
+  const header = page.locator("[data-public-scrollport] > header");
+  const campaign = () => utm.map(([key]) => [key, new URL(page.url()).searchParams.get(key)]);
+  try {
+    await test.step("Pricing opens without the campaign in its address and its trial link still carries it", async () => {
+      await page.goto(landing);
+      await clickHydrated(header.locator('a[href="/de/pricing"]'));
+      await expect(page).toHaveURL(/\/de\/pricing$/);
+      await clickHydrated(header.locator("[data-public-nav-trial]"));
+      await expect(page).toHaveURL(/\/de\/auth\/signup\?/);
+      expect(campaign()).toEqual(utm);
+      expect(new URL(page.url()).searchParams.get("from")).toBe("/de/pricing");
+    });
+
+    await test.step("the language menu takes the campaign to the English page", async () => {
+      await page.goto(landing);
+      const languages = header.locator("details").filter({ has: page.locator('a[hreflang="en"]') });
+      await clickHydrated(languages.locator("summary"));
+      const english = languages.locator('a[hreflang="en"]');
+      await expect(english).toBeVisible();
+      await clickHydrated(english);
+      await expect(page).toHaveURL(/\/en\/features\/simple-crm\?/);
+      expect(campaign()).toEqual(utm);
+    });
+
+    await test.step("the sign-in page takes it to the signup, which stores it on the account", async () => {
+      await clickHydrated(header.locator('[data-public-nav-actions] a[href="/en/auth/signin"]'));
+      await expect(page).toHaveURL(/\/en\/auth\/signin\?/);
+      expect(campaign()).toEqual(utm);
+      await clickHydrated(page.locator('main a[href^="/en/auth/signup?"]'));
+      await expect(page).toHaveURL(/\/en\/auth\/signup\?/);
+      await clickHydrated(page.locator('main a[href^="/en/auth/signin?"]'));
+      await expect(page).toHaveURL(/\/en\/auth\/signin\?/);
+      await clickHydrated(page.locator('main a[href^="/en/auth/signup?"]'));
+      await expect(page).toHaveURL(/\/en\/auth\/signup\?/);
+      expect(campaign()).toEqual(utm);
+      await submitSignUpForm(page, {
+        email: visitor.email,
+        password: "Ad-Visitor-Passw0rd!26",
+        cta: englishMessages.SignUpForm.signUpCta,
+      });
+      await expect
+        .poll(async () => {
+          const { rows } = await database.query<{
+            id: string;
+            signupCampaign: string | null;
+            signupLastPage: string | null;
+          }>('SELECT id,"signupCampaign","signupLastPage" FROM "AuthUser" WHERE email=$1', [visitor.email]);
+          visitor.authUserId = rows[0]?.id ?? visitor.authUserId;
+          return rows[0] && { campaign: rows[0].signupCampaign, lastPage: rows[0].signupLastPage };
+        })
+        .toEqual({ campaign: JSON.stringify(SIGNUP_CAMPAIGN), lastPage: "/en/auth/signin" });
+    });
+    expect(errors).toEqual([]);
+  } finally {
+    await closeVisitor(database, visitor, null);
+  }
+});
+
 test("No thanks keeps only the preference and the registration writes no attribution", async ({
   browser,
   database,

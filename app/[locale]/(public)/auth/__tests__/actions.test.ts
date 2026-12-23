@@ -139,6 +139,19 @@ describe("authentication action adapters", () => {
     expect(mocks.magicLink).toHaveBeenCalledExactlyOnceWith(data);
   });
 
+  it("hands the last page and the campaign of a sign-up to the sign-in link request", async () => {
+    const data = { email: "new@example.com", callbackURL: "/onboarding" };
+    const campaign = { source: "google", medium: "cpc", campaign: "en-claude", content: null, term: null };
+
+    await requestMagicLinkAction(data, { lastPage: "/en/features/claude-crm", campaign });
+
+    expect(mocks.magicLink).toHaveBeenCalledExactlyOnceWith({
+      ...data,
+      signupLastPage: "/en/features/claude-crm",
+      signupCampaign: JSON.stringify(campaign),
+    });
+  });
+
   it("refuses a bot before any interactor runs", async () => {
     const refusal = { ok: false, error: { errors: ["Common.errors.botDetected"] } };
     mocks.refuseBots.mockResolvedValue(refusal);

@@ -65,6 +65,27 @@ describe("RequestMagicLinkInteractor", () => {
     expect(requestMagicLink).toHaveBeenCalledWith(expect.objectContaining({ callbackURL: "/onboarding" }));
   });
 
+  it("hands the last page and the campaign of a sign-up on and refuses anything but a same-site path", async () => {
+    const { interactor, requestMagicLink } = buildInteractor();
+    const signup = {
+      signupLastPage: "/en/pricing",
+      signupCampaign: JSON.stringify({ source: "google", medium: "cpc", campaign: null, content: null, term: null }),
+    };
+
+    await interactor.invoke({ email: "new@example.com", callbackURL: "/onboarding", ...signup });
+    expect(requestMagicLink).toHaveBeenCalledExactlyOnceWith({
+      email: "new@example.com",
+      callbackURL: "/onboarding",
+      errorCallbackURL: "/auth/signin",
+      signup,
+    });
+
+    requestMagicLink.mockClear();
+    const refused = await interactor.invoke({ email: "new@example.com", signupLastPage: "https://evil.example/" });
+    expect(refused).toMatchObject({ ok: false });
+    expect(requestMagicLink).not.toHaveBeenCalled();
+  });
+
   it("keeps the invitation in the error callback", async () => {
     const { interactor, requestMagicLink } = buildInteractor();
 

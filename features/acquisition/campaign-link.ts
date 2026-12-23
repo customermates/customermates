@@ -1,15 +1,19 @@
-import { SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
+import { SIGNIN_PATH, SIGNUP_FROM_QUERY_PARAM, SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { PUBLIC_DEMO_ORIGIN } from "@/core/marketing/public-demo-origin";
 
 import { CAMPAIGN_QUERY_PARAMS, isCampaignValue } from "./campaign-query-params";
 
+export type CampaignParam = [key: string, value: string];
+
+type CarryOptions = { campaign?: readonly CampaignParam[]; signupOrigins?: readonly string[] };
+
 const PUBLIC_DEMO_HOST = new URL(PUBLIC_DEMO_ORIGIN).host;
 const CAMPAIGN_KEYS = Object.values(CAMPAIGN_QUERY_PARAMS);
-const LOCALIZED_SIGNUP_PATH = /^\/[a-z]{2}(?:-[a-z]{2})?\/auth\/signup$/iu;
+const LOCALE_PREFIX = /^\/[a-z]{2}(?:-[a-z]{2})?(?=\/)/iu;
 
-export function campaignParams(search: string): [string, string][] {
+export function campaignParams(search: string): CampaignParam[] {
   const params = new URLSearchParams(search);
-  const pairs: [string, string][] = [];
+  const pairs: CampaignParam[] = [];
   for (const key of CAMPAIGN_KEYS) {
     const value = params.get(key)?.trim();
     if (value && isCampaignValue(value)) pairs.push([key, value]);
@@ -18,20 +22,30 @@ export function campaignParams(search: string): [string, string][] {
 }
 
 function isSignupPath(pathname: string): boolean {
-  return pathname === SIGNUP_PATH || LOCALIZED_SIGNUP_PATH.test(pathname);
+  return pathname.replace(LOCALE_PREFIX, "") === SIGNUP_PATH;
+}
+
+function isSigninPath(pathname: string): boolean {
+  return pathname.replace(LOCALE_PREFIX, "") === SIGNIN_PATH;
+}
+
+function addCampaign(target: URL, campaign: readonly CampaignParam[]): boolean {
+  let changed = false;
+  for (const [key, value] of campaign) {
+    if (target.searchParams.has(key)) continue;
+    target.searchParams.set(key, value);
+    changed = true;
+  }
+  return changed;
 }
 
 export function carriesCampaign(target: URL, pageOrigin: string, signupOrigins: readonly string[] = []): boolean {
   if (target.host === PUBLIC_DEMO_HOST) return true;
   const sameSite = target.origin === pageOrigin || signupOrigins.includes(target.origin);
-  return sameSite && isSignupPath(target.pathname);
+  return sameSite && (isSignupPath(target.pathname) || isSigninPath(target.pathname));
 }
 
-export function withCampaignParams(
-  href: string,
-  pageUrl: string,
-  options: { signupOrigins?: readonly string[] } = {},
-): string {
+export function withCampaignParams(href: string, pageUrl: string, options: CarryOptions = {}): string {
   let page: URL;
   let target: URL;
   try {
@@ -41,17 +55,17 @@ export function withCampaignParams(
     return href;
   }
 
-  const pairs = campaignParams(page.search);
-  if (!pairs.length || !carriesCampaign(target, page.origin, options.signupOrigins)) return href;
+  const campaign = options.campaign ?? campaignParams(page.search);
+  if (!campaign.length || !carriesCampaign(target, page.origin, options.signupOrigins)) return href;
 
-  let changed = false;
-  for (const [key, value] of pairs) {
-    if (target.searchParams.has(key)) continue;
-    target.searchParams.set(key, value);
-    changed = true;
-  }
+  return addCampaign(target, campaign) ? target.toString() : href;
+}
 
-  return changed ? target.toString() : href;
+export function pathWithCampaign(path: string, campaign: readonly CampaignParam[]): string {
+  const base = "https://internal.invalid";
+  const target = new URL(path, base);
+  if (target.origin !== base || !addCampaign(target, campaign)) return path;
+  return `${target.pathname}${target.search}${target.hash}`;
 }
 
 export function isSameSiteSignupLink(href: string, pageUrl: string): boolean {
@@ -64,11 +78,18 @@ export function isSameSiteSignupLink(href: string, pageUrl: string): boolean {
   }
 }
 
-export function signupLinkFromPage(
-  href: string,
-  pageUrl: string,
-  options: { signupOrigins?: readonly string[] } = {},
-): string {
+export function isSameSiteCampaignLink(href: string, pageUrl: string): boolean {
+  if (isSameSiteSignupLink(href, pageUrl)) return true;
+  try {
+    const page = new URL(pageUrl);
+    const target = new URL(href, page);
+    return target.origin === page.origin && isSigninPath(target.pathname) && campaignParams(target.search).length > 0;
+  } catch {
+    return false;
+  }
+}
+
+export function signupLinkFromPage(href: string, pageUrl: string, options: CarryOptions = {}): string {
   const carried = withCampaignParams(href, pageUrl, options);
   if (!isSameSiteSignupLink(carried, pageUrl)) return carried;
 

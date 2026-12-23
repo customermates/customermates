@@ -12,6 +12,7 @@ import { runWithoutTenant } from "@/core/decorators/tenant-context";
 import { getTransactionClient } from "@/core/decorators/transaction-context";
 import { env } from "@/env";
 import { callbackUrlSchema } from "@/features/auth/callback-url.schema";
+import { magicLinkWithSignup, signupOfMagicLink } from "@/features/auth/magic-link-signup";
 import { SignupLastPageSchema } from "@/features/acquisition/signup-last-page";
 import { EncodedSignupCampaignSchema } from "@/features/acquisition/signup-campaign";
 import { onboardingIntentFromPath, pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
@@ -426,12 +427,14 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user) => {
+        before: async (user, context) => {
           const state = await getOAuthState();
           if (!state) refuseDisposableEmail(user.email);
           if (state && !user.emailVerified) await refuseUnprovenMemberAddress(user.email);
-          const lastPage = SignupLastPageSchema.safeParse(state?.signupLastPage);
-          const campaign = EncodedSignupCampaignSchema.safeParse(state?.signupCampaign);
+          const signup =
+            context?.path === MAGIC_LINK_VERIFY_PATH ? signupOfMagicLink(context.request?.url, user.email) : state;
+          const lastPage = SignupLastPageSchema.safeParse(signup?.signupLastPage);
+          const campaign = EncodedSignupCampaignSchema.safeParse(signup?.signupCampaign);
           if (!lastPage.success && !campaign.success) return undefined;
           return {
             data: {
@@ -592,7 +595,7 @@ export const auth = betterAuth({
       expiresIn: MAGIC_LINK_EXPIRES_IN_SECONDS,
       disableSignUp: false,
       storeToken: "hashed",
-      sendMagicLink: async ({ email, url }) => {
+      sendMagicLink: async ({ email, url, metadata }) => {
         refuseDisposableEmail(email);
         const { getAuthService } = await import("@/core/di");
         const authService = getAuthService();
@@ -602,7 +605,7 @@ export const auth = betterAuth({
             message: "Too many sign-in links were requested for this email",
           });
         }
-        await authService.sendMagicLinkEmail({ to: email, url });
+        await authService.sendMagicLinkEmail({ to: email, url: magicLinkWithSignup(url, email, metadata) });
       },
     }),
     emailOTP({

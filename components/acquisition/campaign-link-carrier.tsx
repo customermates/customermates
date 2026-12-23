@@ -2,11 +2,12 @@
 
 import { useEffect } from "react";
 
-import { isSameSiteSignupLink, signupLinkFromPage } from "@/features/acquisition/campaign-link";
+import { isSameSiteCampaignLink, isSameSiteSignupLink, signupLinkFromPage } from "@/features/acquisition/campaign-link";
 import { isRoutingLocale } from "@/i18n/locale-registry";
 import { useRouter } from "@/i18n/navigation";
 
 import { trackSignupLink } from "./signup-link-analytics";
+import { rememberVisitCampaign } from "./visit-campaign";
 
 const CARRY_EVENTS = ["click", "auxclick", "keydown", "contextmenu"] as const;
 
@@ -36,16 +37,19 @@ export function CampaignLinkCarrier({ signupOrigins }: { signupOrigins?: readonl
   const router = useRouter();
 
   useEffect(() => {
+    rememberVisitCampaign();
+
     function carry(event: Event) {
       if (event instanceof KeyboardEvent && event.key !== "Enter") return;
       const anchor = (event.target as Element | null)?.closest?.("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
-      const next = signupLinkFromPage(anchor.href, window.location.href, { signupOrigins });
+      const campaign = rememberVisitCampaign();
+      const next = signupLinkFromPage(anchor.href, window.location.href, { campaign, signupOrigins });
       if (next !== anchor.href) anchor.href = next;
       if (isFollowingClick(event) && isSameSiteSignupLink(next, window.location.href))
         trackSignupLink(next, window.location);
 
-      if (!isPlainClick(event) || !opensInPlace(anchor) || !isSameSiteSignupLink(next, window.location.href)) return;
+      if (!isPlainClick(event) || !opensInPlace(anchor) || !isSameSiteCampaignLink(next, window.location.href)) return;
       event.preventDefault();
       event.stopPropagation();
       const target = new URL(next);

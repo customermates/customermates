@@ -852,10 +852,8 @@
     pointer-events: none;
   }
 
-  @media (width < 40rem) {
-    [data-radix-popper-content-wrapper]:has(> [data-keep-clear="covering"]) {
-      pointer-events: none;
-    }
+  [data-radix-popper-content-wrapper]:has(> [data-keep-clear="covering"]) {
+    pointer-events: none;
   }
 
   body {
