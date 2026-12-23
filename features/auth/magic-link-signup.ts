@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import * as ErrorReporter from "@/core/observability/server";
 import { openSecret, sealSecret } from "@/core/security/secret-box";
 import { EncodedSignupCampaignSchema } from "@/features/acquisition/signup-campaign";
 import { SignupLastPageSchema } from "@/features/acquisition/signup-last-page";
@@ -22,7 +23,12 @@ export function magicLinkWithSignup(link: string, email: string, signup: unknown
   const parsed = MagicLinkSignupSchema.safeParse(signup);
   if (!parsed.success || (!parsed.data.signupLastPage && !parsed.data.signupCampaign)) return link;
   const url = new URL(link);
-  url.searchParams.set(SIGNUP_QUERY_PARAM, sealSecret(JSON.stringify(parsed.data), boundTo(email)));
+  try {
+    url.searchParams.set(SIGNUP_QUERY_PARAM, sealSecret(JSON.stringify(parsed.data), boundTo(email)));
+  } catch (error) {
+    ErrorReporter.captureException(error, { level: "warning", tags: { kind: SIGNUP_PURPOSE } });
+    return link;
+  }
   return url.toString();
 }
 
