@@ -52,7 +52,7 @@ Every figure comes from the vendor's own page, read on 23 December 2026. Where a
 | --- | --- | --- | --- |
 | Attio | Through [another company's app](https://attio.com/apps/super-link-in), saved as a note on the person | [Syncs Gmail and Microsoft 365](https://attio.com/help/reference/email-calendar/email-and-calendar-syncing) | No. Attio shows emails on each record "rather than in a central inbox" |
 | Breakcold | [Arrive on their own](https://www.breakcold.com/crm/crm-for-linkedin), you answer in Breakcold | Syncs Gmail, Outlook and IMAP | Yes, on every plan |
-| Customermates (ours) | [Arrive on their own](/features/linkedin-integration), you answer in Customermates | Syncs Gmail, Outlook and IMAP | Yes, from the Business plan |
+| Customermates (ours) | [Arrive on their own](/features/linkedin-integration), you answer in Customermates | Syncs Gmail, Outlook and IMAP | Yes, from the Business plan in Customermates Cloud |
 | folk | You [log one thread at a time](https://help.folk.app/en/articles/7177488-track-linkedin-interactions) with the browser extension and answer in LinkedIn | [Syncs Google and Outlook](https://help.folk.app/en/articles/5007315-track-interactions-emails-calendar-events-whatsapp-conversations) | No |
 | HubSpot | You [log a message by hand](https://knowledge.hubspot.com/records/manually-log-activities-on-records) or use a partner's app | [Syncs Gmail, Outlook, Exchange and IMAP](https://knowledge.hubspot.com/connected-email/connect-your-inbox-to-hubspot) | No |
 | Kondo | [Arrive on their own](https://www.trykondo.com/pricing), you answer in Kondo | None | No email; WhatsApp and iMessage stand beside LinkedIn |
@@ -79,18 +79,18 @@ If you use LinkedIn or email in Customermates, but not both, Pro is enough: [[co
 | Tool | What the AI may do | Export | Where the data is |
 | --- | --- | --- | --- |
 | Attio | Claude or ChatGPT read on their own, and writing [asks for confirmation](https://docs.attio.com/mcp/overview) | [CSV or Excel](https://attio.com/help/reference/imports-exports/exporting-lists-and-views) per view | Google Cloud, region not stated |
-| Breakcold | Updates deals and drafts replies; waits for your OK unless you let a job run on its own | [CSV](https://www.breakcold.com/legal/data-processing-addendum), up to 10,000 records per file | US and EU regions |
-| Customermates | Drafts replies and updates records. Deleting asks first; a message you tell it to send goes out at once | [Excel or JSON](/docs/app-records#how-do-i-import-or-export-records), up to 5,000 records per file | Database in Frankfurt |
-| folk | Drafts follow-ups; a workflow can send emails on its own | [CSV per group](https://help.folk.app/en/articles/5007388-export-data), without interactions and tasks | [Ireland](https://help.folk.app/en/articles/5007534-security-privacy) |
-| HubSpot | Summarises, prepares, and changes records through connectors; what it asks first is not stated | [XLSX, CSV or XLS](https://knowledge.hubspot.com/import-and-export/export-records) | [USA, Canada, Australia or Germany](https://knowledge.hubspot.com/account-security/hubspot-cloud-infrastructure-and-data-hosting-frequently-asked-questions) |
-| Kondo | Searches, labels and drafts; on LinkedIn it [never sends](https://www.trykondo.com/docs/mcp) | Not stated; the Business plan syncs to other tools | Messages stay [on your device](https://www.trykondo.com/privacy); country for the rest not stated |
-| Pipedrive | Writes and summarises email on Premium; through Claude or ChatGPT it cannot send | [XLSX or CSV](https://support.pipedrive.com/en/article/exporting-data-from-pipedrive) | For EU customers [mostly Frankfurt or Dublin](https://support.pipedrive.com/en/article/how-secure-is-my-data-in-pipedrive), not guaranteed |
+| Breakcold | Updates deals and drafts replies; [waits for your OK](https://www.breakcold.com/chief-of-staff) unless you let a job run on its own | [CSV](https://www.breakcold.com/legal/data-processing-addendum), up to 10,000 records per file | [US and EU regions](https://www.breakcold.com/crm/crm-for-linkedin) |
+| Customermates | [Drafts replies and updates records](/features/ai-native-crm) in Customermates Cloud. Deleting asks first; a message you tell it to send goes out at once | [Excel or JSON](/docs/app-records#how-do-i-import-or-export-records), up to 5,000 records per file | [Database in Frankfurt](/docs/architecture-security#where-are-customer-data-and-credentials-stored), not guaranteed for every service; some subprocessors are in the USA |
+| folk | [Drafts follow-ups](https://www.folk.app/pricing); a workflow can send emails on its own | [CSV per group](https://help.folk.app/en/articles/5007388-export-data), without interactions and tasks | [Ireland](https://help.folk.app/en/articles/5007534-security-privacy) |
+| HubSpot | [Drafts emails and prepares meetings](https://www.hubspot.com/products/artificial-intelligence/breeze-ai-assistant); through Claude it [proposes changes to records](https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude) that you confirm | [XLSX, CSV or XLS](https://knowledge.hubspot.com/import-and-export/export-records) | [USA, Canada, Australia or Germany](https://knowledge.hubspot.com/account-security/hubspot-cloud-infrastructure-and-data-hosting-frequently-asked-questions) |
+| Kondo | Searches, labels and drafts; on LinkedIn it [never sends](https://www.trykondo.com/docs/mcp) | Not stated; the Business plan syncs to other tools | Messages stay [on your device](https://www.trykondo.com/privacy) unless you use a feature that passes them on; country for the rest not stated |
+| Pipedrive | [Writes email from the Premium plan](https://support.pipedrive.com/en/article/pipedrive-ai); its [list of tools for Claude and ChatGPT](https://support.pipedrive.com/en/article/mcp-tools) has none for sending | [XLSX or CSV](https://support.pipedrive.com/en/article/exporting-data-from-pipedrive) | For EU customers [mostly Frankfurt or Dublin](https://support.pipedrive.com/en/article/how-secure-is-my-data-in-pipedrive), not guaranteed |
 
 ## Take it if, leave it if
 
 **Attio.** Take it if you want to design your own data model and see email on each record, free for three people. Leave it if your clients write on LinkedIn: that needs a second company's app, and there is no shared list of conversations.
 
-**Breakcold.** Take it if you work in LinkedIn every day and want messages, email, WhatsApp and Telegram to land on the right record without linking them yourself. Leave it if your data has to stay in one country: its [privacy policy](https://www.breakcold.com/legal/privacy) does not promise that.
+**Breakcold.** Take it if you work in LinkedIn every day and want messages, email, WhatsApp and Telegram to land on the right record without linking them yourself. Leave it if you expect all four for $49: two connected accounts are included, and [each further one costs $10 a month](https://www.breakcold.com/pricing).
 
 **Customermates.** Take it if you want LinkedIn and email on the client's record, a reply drafted from both, and the next step with its date beside them. Leave it if you need a phone app, sequences, calls or invoices. We have none of them, and you link a conversation to a deal yourself.
 
@@ -100,18 +100,18 @@ If you use LinkedIn or email in Customermates, but not both, Pro is enough: [[co
 
 **Kondo.** Take it if you like your CRM and only want to get through LinkedIn faster. Leave it if email is part of the job.
 
-**Pipedrive.** Take it if your day runs along a sales pipeline and you want sequences and a phone app. Leave it if you do not want to pay and trust a second company for LinkedIn.
+**Pipedrive.** Take it if your day runs along a sales pipeline and you want sequences and a phone app. Leave it if LinkedIn should work without a second company's app.
 
 ## When is another tool the better choice?
 
 - **You only want a faster LinkedIn inbox:** [Kondo](https://www.trykondo.com). Everything else here is more than you need.
-- **You write to many people with sequences:** [lemlist](https://www.lemlist.com) has LinkedIn and email in one inbox too, from $109 a month. But it shows "[only the conversations that were initially started in lemlist](https://help.lemlist.com/en/articles/10035229-use-the-lemlist-inbox)", so your existing clients are missing.
+- **You write to many people with sequences:** [lemlist](https://www.lemlist.com) has LinkedIn and email in one inbox too, from [$109 a month](https://www.lemlist.com/pricing). But it shows "[only the conversations that were initially started in lemlist](https://help.lemlist.com/en/articles/10035229-use-the-lemlist-inbox)", so your existing clients are missing.
 - **Messages must find the right record without anyone linking them:** [Breakcold](https://www.breakcold.com). In Customermates a person or an agent makes the link to a deal.
 - **You need email only and want to pay nothing:** [HubSpot](https://www.hubspot.com/products/crm) for two people or [Attio](https://attio.com/pricing/usd) for three.
 
-## Is it allowed to read LinkedIn messages in a CRM?
+## How do LinkedIn messages get into a CRM?
 
-LinkedIn's own connection to CRMs, [CRM Sync](https://www.linkedin.com/help/sales-navigator/answer/a107066), belongs to Sales Navigator Advanced Plus and moves leads and accounts. A tool that receives your messages therefore works through the account you connect or through a browser extension. LinkedIn sets limits for every account and watches for automated activity; an account that goes beyond them can be restricted. So connect only your own account, send single messages, and leave mass invitations alone. Customermates keeps [its own limits below LinkedIn's](/docs/messaging-rate-limits) and pauses before they are reached.
+LinkedIn's own connection, [CRM Sync](https://www.linkedin.com/help/sales-navigator/answer/a107066), belongs to Sales Navigator Advanced Plus. It can log messages and InMails in the CRM and syncs once a day. Without it, a tool works through the LinkedIn account you connect or through a browser extension. LinkedIn sets limits for every account and can restrict one that goes beyond them. So connect only your own account, send single messages, and leave mass invitations alone. Customermates applies [its own cautious limits](/docs/messaging-rate-limits) to each account and pauses when one is reached.
 
 ## How did we compare?
 
