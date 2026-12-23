@@ -9,6 +9,7 @@ import { findSolution } from "../../core/solutions/solution-catalog";
 import { appPath } from "./app-paths";
 import { expect, test } from "./demo-seed";
 import { desktopOnly } from "./fixtures";
+import { smallTargets } from "./layout-checks";
 
 const SALES = findSolution("sales-pipeline");
 const SALES_COMPANY_ID = SALES.companyIds.en;
@@ -157,7 +158,9 @@ test("a calendar view switches between month, week and agenda and opens a record
     await page.getByRole("tab", { name: "Month" }).click();
     await expect(page.locator('[data-calendar-mode="month"]')).toBeVisible();
     await page.getByRole("button", { name: "Next month" }).click();
-    await page.getByRole("button", { name: "Today", exact: true }).click();
+    const today = page.getByRole("button", { name: "Today", exact: true });
+    await today.click();
+    expect(await smallTargets(today.locator("..")), "around Today").toEqual([]);
   }
   const entry = page.locator("[data-calendar-entry]").first();
   await expect(entry).toBeVisible();

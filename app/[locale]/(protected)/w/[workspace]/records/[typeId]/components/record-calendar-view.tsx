@@ -680,7 +680,7 @@ export const RecordCalendarView = observer(function RecordCalendarView({
           </h2>
         ) : (
           <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
-            <div className="flex items-center">
+            <div className="flex items-center gap-2">
               <IconButton
                 icon={ChevronLeft}
                 label={stepLabels.previous}

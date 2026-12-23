@@ -180,7 +180,7 @@ const QuestionRow = observer(function QuestionRow({
               {t("PublicForm.builder.savedTo", { field: option?.label ?? field.label })}
             </span>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-3">
               <IconButton
                 disabled={position === 0}
                 icon={ArrowUp}

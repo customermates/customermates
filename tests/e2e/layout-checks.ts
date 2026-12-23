@@ -55,3 +55,41 @@ export async function canBeScrolledTo(target: Locator): Promise<boolean> {
     return true;
   });
 }
+
+/** The least width and height a pointer has to hit, in CSS pixels (WCAG 2.5.8). */
+const LEAST_TARGET = 24;
+
+/**
+ * A line between two columns can only be as wide as the space between them, and the name of a record is a shortcut to
+ * what a click anywhere else on its row does.
+ */
+const REACHED_OTHERWISE = '[data-slot="column-resize-handle"], a[data-row-open]';
+
+/** Every link, button and box in view that takes a click in less than 24 by 24 px, the invisible area counted in. */
+export async function smallTargets(scope: Locator): Promise<string[]> {
+  return scope.evaluate(
+    (root, { least, reachedOtherwise }) => {
+      const takes = (control: Element, x: number, y: number) =>
+        Boolean(control.contains(document.elementFromPoint(x, y)));
+      return [...root.querySelectorAll("a[href], button, [role=button]")]
+        .filter((control) => {
+          const box = control.getBoundingClientRect();
+          if (box.width <= 1 || box.height <= 1 || Math.min(box.width, box.height) >= least) return false;
+          const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+          if (!takes(control, x, y) || control.matches(reachedOtherwise)) return false;
+          const reach = least / 2 - 1;
+          return ![
+            [x - reach, y],
+            [x + reach, y],
+            [x, y - reach],
+            [x, y + reach],
+          ].every(([left, top]) => takes(control, left, top));
+        })
+        .map((control) => {
+          const { width, height } = control.getBoundingClientRect();
+          return `${control.getAttribute("aria-label") || control.textContent} ${Math.round(width)}x${Math.round(height)}`;
+        });
+    },
+    { least: LEAST_TARGET, reachedOtherwise: REACHED_OTHERWISE },
+  );
+}

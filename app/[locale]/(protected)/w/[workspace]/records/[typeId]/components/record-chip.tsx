@@ -16,6 +16,7 @@ import { RecordChipIcon } from "@/components/records/record-chip-icon";
 import { RecordValueTypeIcon } from "@/components/records/record-value-type-icon";
 import { ContactValue } from "@/components/records/contact-value";
 import { RecordValue, useRecordValueFormat } from "@/components/records/record-value";
+import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { toChipColor } from "@/constants/chip-colors";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -30,8 +31,7 @@ import { recordLinkColor } from "@/features/records/record-presentation";
 import { type RecordChipColumn, type RecordChipEntry, linkSummary } from "./record-chip-row-model";
 import { calculatedFieldLabel } from "./record-inline-field";
 
-export const CHIP_TRIGGER_CLASS =
-  "inline-flex max-w-full min-w-0 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/70";
+export const CHIP_TRIGGER_CLASS = `${HIT_HEIGHT_CLASS} inline-flex max-w-full min-w-0 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/70`;
 
 export function chipPopoverClass(wide: boolean) {
   return wide ? "w-72 p-0" : "w-80 space-y-2 p-3";

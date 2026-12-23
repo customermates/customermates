@@ -69,12 +69,7 @@ export const DataColumnPhoneRows = observer(function DataColumnPhoneRows<E exten
         )}
       >
         {store.supportsSelection && (
-          <SelectRowCheckbox
-            className="relative mt-0.5 before:absolute before:-inset-3"
-            item={item}
-            position={row.index + 1}
-            store={store}
-          />
+          <SelectRowCheckbox className="mt-0.5 before:size-10" item={item} position={row.index + 1} store={store} />
         )}
 
         <div className="min-w-0 flex-1 space-y-1">

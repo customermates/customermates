@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { Slot } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
+import { HIT_HEIGHT_CLASS } from "./hit-area";
 
 function Breadcrumb({ "aria-label": ariaLabel, ...props }: React.ComponentProps<"nav"> & { "aria-label": string }) {
   return <nav aria-label={ariaLabel} data-slot="breadcrumb" {...props} />;
@@ -35,7 +36,11 @@ function BreadcrumbLink({
   const Comp = asChild ? Slot.Root : "a";
 
   return (
-    <Comp className={cn("transition-colors hover:text-foreground", className)} data-slot="breadcrumb-link" {...props} />
+    <Comp
+      className={cn(HIT_HEIGHT_CLASS, "transition-colors hover:text-foreground", className)}
+      data-slot="breadcrumb-link"
+      {...props}
+    />
   );
 }
 

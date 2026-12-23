@@ -38,7 +38,8 @@ type KnownFile = PreviewFile;
 type Member = Pick<RecordMember, "id" | "firstName" | "lastName">;
 
 const ROW_CLASS = "relative flex min-h-12 items-center gap-3 px-3 py-2";
-const TOUCH_VISIBLE_CLASS = "touch-input:not-focus-visible:not-data-[state=open]:not-sr-only touch-input:opacity-100";
+const TOUCH_VISIBLE_CLASS =
+  "touch-input:not-focus-visible:not-data-[state=open]:not-sr-only touch-input:not-focus-visible:not-data-[state=open]:relative touch-input:opacity-100";
 
 function fileIdsOf(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [];
@@ -167,7 +168,7 @@ const RecordFileRow = observer(function RecordFileRow({
           </div>
 
           {file ? (
-            <div className="relative flex shrink-0 items-center gap-0.5">
+            <div className="relative flex shrink-0 items-center gap-1.5">
               <IconButton
                 className={cn(ITEM_ACTIONS_TRIGGER_CLASS, TOUCH_VISIBLE_CLASS)}
                 icon={Download}
@@ -178,14 +179,7 @@ const RecordFileRow = observer(function RecordFileRow({
               <ItemActionsTrigger className={TOUCH_VISIBLE_CLASS} label={t("RecordModel.moreActions", { name })} />
             </div>
           ) : (
-            !readOnly && (
-              <IconButton
-                className="relative"
-                icon={X}
-                label={t("RecordModel.fileRemove", { name })}
-                onClick={onRemove}
-              />
-            )
+            !readOnly && <IconButton icon={X} label={t("RecordModel.fileRemove", { name })} onClick={onRemove} />
           )}
         </div>
       </ItemActions>

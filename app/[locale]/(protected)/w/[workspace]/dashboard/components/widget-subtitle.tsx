@@ -4,6 +4,7 @@ import { Info, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { TruncatedText } from "@/components/shared/truncated-text";
+import { iconButtonClass } from "@/components/ui/icon-button-styles";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/core/utils/cn";
 
@@ -40,7 +41,7 @@ function WidgetNotes({ notes }: { notes: string[] }) {
         <TooltipTrigger asChild>
           <button
             aria-label={t("RecordWidgets.notes")}
-            className="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className={cn(iconButtonClass, "size-4 rounded-full")}
             type="button"
             {...{ [WIDGET_INTERACTIVE_ATTRIBUTE]: "true" }}
           >
