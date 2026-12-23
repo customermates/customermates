@@ -99,6 +99,7 @@ export const domTestFiles = [
   "core/utils/__tests__/server-rendered-client.dom.test.ts",
   "core/utils/__tests__/clipboard.test.ts",
   "core/utils/__tests__/background-poll.dom.test.ts",
+  "core/utils/__tests__/when-page-rests.dom.test.ts",
   "components/focus/__tests__/focus-target.dom.test.ts",
   "components/records/__tests__/record-operation-progress.dom.test.ts",
   "components/records/__tests__/record-file-preview.dom.test.ts",

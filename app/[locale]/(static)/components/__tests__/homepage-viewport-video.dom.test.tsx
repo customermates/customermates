@@ -175,6 +175,17 @@ describe("homepage film placeholder", () => {
     expect(playButton()).toBeNull();
   });
 
+  it("starts nothing once it has left the page, also when the page comes to rest only then", () => {
+    installBrowserApis(false);
+    render();
+    scrollIntoView();
+
+    act(() => root.render(null));
+    vi.advanceTimersByTime(3000);
+
+    expect(play).not.toHaveBeenCalled();
+  });
+
   it("never starts by itself under reduced motion, and the button still starts it", () => {
     installBrowserApis(true);
     render();

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
+import { whenPageRests } from "@/core/utils/when-page-rests";
 
 import { HOMEPAGE_MOTION_VISIBILITY_AMOUNT } from "./homepage-motion";
 
@@ -96,25 +97,17 @@ export function HomepageViewportVideo({ ariaLabel, className, durationLabel, pla
       updatePlaybackForVisibility();
     };
 
-    const settle = () => {
+    const cancelSettle = whenPageRests(() => {
       pageSettled = true;
       updatePlaybackForVisibility();
-    };
-    const idle = (callback: () => void) => {
-      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(callback, { timeout: 2000 });
-      else setTimeout(callback, 200);
-    };
-    const onLoad = () => idle(settle);
-
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
+    });
 
     observer.observe(video);
     document.addEventListener("visibilitychange", updatePlaybackForVisibility);
     reducedMotion.addEventListener("change", handleReducedMotionChange);
 
     return () => {
-      window.removeEventListener("load", onLoad);
+      cancelSettle();
       observer.disconnect();
       document.removeEventListener("visibilitychange", updatePlaybackForVisibility);
       reducedMotion.removeEventListener("change", handleReducedMotionChange);
