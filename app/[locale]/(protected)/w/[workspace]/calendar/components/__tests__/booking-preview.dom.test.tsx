@@ -185,6 +185,7 @@ describe("PublicBookingView on the live page", () => {
     renderToken: "render",
     brand: null,
   };
+  const VISITOR = { "booking-name": "Vera Visitor", "booking-email": "vera.visitor@synthetic.test" };
   const BRAND = { accentColor: "#fde047", logoUrl: "/api/brand/logo/logo_key_abcdefghijkl" };
   const LOGO_IDENTITY = {
     ...LIVE_PAGE.identity,
@@ -209,6 +210,21 @@ describe("PublicBookingView on the live page", () => {
       root.render(createElement(PublicBookingView, { page, token: "tok_abcdefghijklmnop" }));
       await Promise.resolve();
     });
+    await settle();
+  }
+
+  function enter(values: Record<string, string>) {
+    for (const [id, value] of Object.entries(values)) {
+      act(() => {
+        const input = container.querySelector<HTMLInputElement>(`#${id}`);
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+        input?.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    }
+  }
+
+  async function book() {
+    act(() => container.querySelector<HTMLFormElement>("[data-booking-form]")?.requestSubmit());
     await settle();
   }
 
@@ -261,13 +277,8 @@ describe("PublicBookingView on the live page", () => {
     });
     await renderLive({ ...LIVE_PAGE, identity: LOGO_IDENTITY, brand: { ...BRAND, accentColor: "#1d4ed8" } });
     act(() => slotButtons()[0].click());
-    await act(async () => {
-      container
-        .querySelector("[data-booking-form]")
-        ?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-      await Promise.resolve();
-    });
-    await settle();
+    enter(VISITOR);
+    await book();
 
     const frame = container.querySelector<HTMLElement>("#public-booking");
     expect(container.querySelector("[data-booking-confirmed] img[data-booking-image]")?.getAttribute("src")).toBe(
@@ -355,14 +366,8 @@ describe("PublicBookingView on the live page", () => {
     });
     await renderLive();
     act(() => slotButtons()[0].click());
-
-    await act(async () => {
-      container
-        .querySelector("[data-booking-form]")
-        ?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-      await Promise.resolve();
-    });
-    await settle();
+    enter(VISITOR);
+    await book();
 
     expect(harness.submit).toHaveBeenCalledOnce();
     expect(container.querySelector("[data-booking-confirmed]")?.textContent).toContain(
@@ -387,16 +392,57 @@ describe("PublicBookingView on the live page", () => {
     });
     await renderLive();
     act(() => slotButtons()[0].click());
-
-    await act(async () => {
-      container
-        .querySelector("[data-booking-form]")
-        ?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-      await Promise.resolve();
-    });
-    await settle();
+    enter(VISITOR);
+    await book();
 
     expect(container.querySelector("[data-booking-confirmed]")).not.toBeNull();
     expect(container.querySelector("[data-booking-manage-link]")).toBeNull();
+  });
+
+  describe("what a visitor has to enter", () => {
+    const topic: PublicBookingPage["questions"][number] = {
+      fieldId: "topic",
+      label: "Topic",
+      helpText: null,
+      required: true,
+      valueType: "text",
+      multiple: false,
+      options: [],
+      currency: null,
+    };
+    const words = (id: string) => container.querySelector(`#${id}-error`)?.textContent;
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+    beforeEach(async () => {
+      HTMLElement.prototype.scrollIntoView = vi.fn();
+      harness.readSlots.mockResolvedValue({ status: "available", timeZone: "UTC", slots: [slotIn(2)], nextFrom: null });
+      await renderLive({ ...LIVE_PAGE, questions: [topic] });
+      act(() => slotButtons()[0].click());
+    });
+
+    it("names everything that is missing at its field, in the words of the page, and sends nothing", async () => {
+      enter({ "booking-name": "  " });
+      await book();
+      await nextFrame();
+
+      expect(words("booking-name")).toBe("PublicForm.errors.required");
+      expect(words("booking-email")).toBe("PublicForm.errors.required");
+      expect(words("public-form-field-topic")).toBe("PublicForm.errors.required");
+      expect(document.activeElement?.id).toBe("booking-name");
+      expect(harness.submit).not.toHaveBeenCalled();
+    });
+
+    it("names what the server does not take at its field and goes there", async () => {
+      harness.submit.mockResolvedValue({ status: "invalid", fields: ["email", "topic"] });
+      enter({ ...VISITOR, "booking-email": "vera", "public-form-field-topic": "Prices" });
+      await book();
+      await nextFrame();
+
+      expect(harness.submit).toHaveBeenCalledOnce();
+      expect(words("booking-name")).toBeUndefined();
+      expect(words("booking-email")).toBe("PublicForm.errors.email");
+      expect(words("public-form-field-topic")).toBe("PublicForm.errors.invalid");
+      expect(document.activeElement?.id).toBe("booking-email");
+    });
   });
 });

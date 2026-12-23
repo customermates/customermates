@@ -15,6 +15,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, CalendarCheck, CalendarDays, Clock, Video } from "lucide-react";
 
 import { readPublicBookingSlotsAction, submitPublicBookingAction } from "./actions";
+import { BookingContactField } from "./booking-contact-field";
 import { BookingIdentityHeader, useVideoLabel } from "./booking-identity";
 import { BOOKING_SLOT_DAYS } from "./booking-slot-pages";
 import {
@@ -27,14 +28,18 @@ import { timeZoneLabel } from "./booking-time-zones";
 import { BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 
 import { AppCard } from "@/components/card/app-card";
+import { focusFirstInvalidField } from "@/components/forms/focus-first-invalid-field";
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
 import { PublicFormFieldInput } from "@/components/public-form/public-form-field-input";
-import { canonicalFormValues, type FormValues } from "@/components/public-form/public-form-state";
+import {
+  canonicalFormValues,
+  type FormErrors,
+  type FormValues,
+  missingAnswers,
+} from "@/components/public-form/public-form-state";
 import { Alert } from "@/components/shared/alert";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
@@ -183,7 +188,7 @@ function SlotForm({
   }
 
   return (
-    <form className="flex flex-col gap-4" data-booking-form="" onSubmit={onSubmit}>
+    <form noValidate className="flex flex-col gap-4" data-booking-form="" onSubmit={onSubmit}>
       {children}
     </form>
   );
@@ -230,7 +235,7 @@ export function PublicBookingView({
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [answers, setAnswers] = useState<FormValues>({});
-  const [invalid, setInvalid] = useState<string[]>([]);
+  const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [problem, setProblem] = useState<"slotTaken" | "unavailable" | "rateLimited" | null>(null);
   const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
@@ -244,9 +249,18 @@ export function PublicBookingView({
     event.preventDefault();
     if (!slot || !timeZone || submitting || readOnly) return;
 
-    setSubmitting(true);
+    const form = event.currentTarget;
+    const missing = missingAnswers(page.questions, answers);
+    if (!name.trim()) missing.name = "required";
+    if (!email.trim()) missing.email = "required";
     setProblem(null);
-    setInvalid([]);
+    setErrors(missing);
+    if (Object.keys(missing).length > 0) {
+      focusFirstInvalidField(form);
+      return;
+    }
+
+    setSubmitting(true);
     try {
       const result = await submitPublicBookingAction({
         token,
@@ -259,8 +273,10 @@ export function PublicBookingView({
         renderToken: page.renderToken,
       });
       if (result.status === "booked") setConfirmed(result);
-      else if (result.status === "invalid") setInvalid(result.fields);
-      else {
+      else if (result.status === "invalid") {
+        setErrors(Object.fromEntries(result.fields.map((id) => [id, id === "email" ? "email" : "invalid"])));
+        focusFirstInvalidField(form);
+      } else {
         setProblem(result.status);
         if (result.status === "slotTaken") {
           setSlot(null);
@@ -396,52 +412,37 @@ export function PublicBookingView({
 
       {slot ? (
         <SlotForm readOnly={readOnly} onSubmit={(event) => runUserAction(() => submit(event))}>
-          <div className="space-y-1.5">
-            <Label htmlFor="booking-name">
-              {t("PublicBooking.name")}
+          <BookingContactField
+            autoComplete="name"
+            disabled={readOnly}
+            error={errors.name && t("PublicForm.errors.required")}
+            id="booking-name"
+            label={t("PublicBooking.name")}
+            maxLength={200}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+          />
 
-              <span className="text-destructive"> *</span>
-            </Label>
-
-            <Input
-              required
-              aria-invalid={invalid.includes("name")}
-              autoComplete="name"
-              className={BOOKING_TOUCH_TARGET}
-              disabled={readOnly}
-              id="booking-name"
-              maxLength={200}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="booking-email">
-              {t("PublicBooking.email")}
-
-              <span className="text-destructive"> *</span>
-            </Label>
-
-            <Input
-              required
-              aria-invalid={invalid.includes("email")}
-              autoComplete="email"
-              className={BOOKING_TOUCH_TARGET}
-              disabled={readOnly}
-              id="booking-email"
-              maxLength={320}
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </div>
+          <BookingContactField
+            autoComplete="email"
+            disabled={readOnly}
+            error={
+              errors.email &&
+              (errors.email === "required" ? t("PublicForm.errors.required") : t("PublicForm.errors.email"))
+            }
+            id="booking-email"
+            label={t("PublicBooking.email")}
+            maxLength={320}
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
 
           {page.questions.map((question) => (
             <PublicFormFieldInput
               key={question.fieldId}
               disabled={submitting || readOnly}
-              error={invalid.includes(question.fieldId) ? "invalid" : undefined}
+              error={errors[question.fieldId]}
               field={question}
               value={answers[question.fieldId]}
               onChange={(value) => setAnswers((current) => ({ ...current, [question.fieldId]: value }))}

@@ -173968,6 +173968,7 @@
                         "bookingImageRequired",
                         "bookingCalendarNotHosted",
                         "bookingDatesInvalid",
+                        "bookingHoursInvalid",
                         "connectedAccountNotFound",
                         "connectedAccountEmailChangeRequired",
                         "roleNotFound",

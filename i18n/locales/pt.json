@@ -1991,6 +1991,7 @@
       "bookingDatesInvalid": "“Agendável até” deve ser igual ou posterior a “Agendável a partir de”.",
       "bookingHostsNotAllowed": "Somente um administrador pode adicionar outros membros como anfitriões.",
       "bookingHostWithoutCalendar": "Este membro não tem um calendário conectado e não pode ser anfitrião de uma página de agendamento.",
+      "bookingHoursInvalid": "O fim deve ser posterior ao início.",
       "bookingImageRequired": "Envie uma imagem ou escolha outra opção em “Imagem”.",
       "bookingLinkHasUpcomingBookings": "Esta página de agendamento ainda tem agendamentos futuros ({count}). Pause a página com o interruptor ou cancele esses agendamentos primeiro.",
       "bookingLinkLimitReached": "Você pode ter no máximo {limit} páginas de agendamento. Exclua uma para criar outra.",

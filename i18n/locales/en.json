@@ -1991,6 +1991,7 @@
       "bookingDatesInvalid": "Bookable until must be on or after Bookable from.",
       "bookingHostsNotAllowed": "Only an administrator can add other members as hosts.",
       "bookingHostWithoutCalendar": "This member has no connected calendar and cannot host a booking page.",
+      "bookingHoursInvalid": "The end must be after the start.",
       "bookingImageRequired": "Upload an image, or choose another option for Image.",
       "bookingLinkHasUpcomingBookings": "This booking page still has upcoming bookings ({count}). Pause it with the switch instead, or cancel those bookings first.",
       "bookingLinkLimitReached": "You can have at most {limit} booking links. Delete one to create another.",

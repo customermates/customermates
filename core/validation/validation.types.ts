@@ -204,6 +204,7 @@ export enum CustomErrorCode {
   bookingImageRequired = "bookingImageRequired",
   bookingCalendarNotHosted = "bookingCalendarNotHosted",
   bookingDatesInvalid = "bookingDatesInvalid",
+  bookingHoursInvalid = "bookingHoursInvalid",
   connectedAccountNotFound = "connectedAccountNotFound",
   connectedAccountEmailChangeRequired = "connectedAccountEmailChangeRequired",
   roleNotFound = "roleNotFound",

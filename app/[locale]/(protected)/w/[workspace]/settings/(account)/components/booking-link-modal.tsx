@@ -20,7 +20,6 @@ import { AppModal } from "@/components/modal/app-modal";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
-import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useIsWiderThan } from "@/hooks/use-media-query";
@@ -28,6 +27,7 @@ import { timeZoneLabel } from "@/app/[locale]/(public)/book/[token]/booking-time
 import { BookingPreview } from "../../../calendar/components/booking/booking-preview";
 import { BookingAppearanceFields } from "./booking-appearance-fields";
 import { BookingAvailabilityFields } from "./booking-availability-fields";
+import { BookingDayHours } from "./booking-day-hours";
 import { MEETING_DURATION_MINUTES } from "@/ee/calendar/meeting-durations";
 import { WORKING_WEEKDAYS } from "@/ee/calendar/working-hours";
 
@@ -210,49 +210,9 @@ export const BookingLinkModal = observer(() => {
                 <fieldset className="space-y-2" data-booking-hours="">
                   <legend className="text-sm font-medium">{t("Booking.fields.workingHours")}</legend>
 
-                  {WORKING_WEEKDAYS.map((day) => {
-                    const window = form.workingHours[day][0];
-                    const open = form.workingHours[day].length > 0;
-                    return (
-                      <div key={day} className="flex flex-wrap items-center gap-2">
-                        <Switch
-                          aria-label={weekdayLabels[day]}
-                          checked={open}
-                          disabled={locked}
-                          id={`booking-day-${day}`}
-                          onCheckedChange={(next) => store.setDay(day, { open: next })}
-                        />
-
-                        <span className="w-24 text-sm">{weekdayLabels[day]}</span>
-
-                        {open && window ? (
-                          <>
-                            <Input
-                              aria-label={t("Booking.fields.from")}
-                              className="w-28"
-                              readOnly={locked}
-                              type="time"
-                              value={window.start}
-                              onChange={(event) => store.setDay(day, { start: event.target.value })}
-                            />
-
-                            <span aria-hidden>-</span>
-
-                            <Input
-                              aria-label={t("Booking.fields.to")}
-                              className="w-28"
-                              readOnly={locked}
-                              type="time"
-                              value={window.end}
-                              onChange={(event) => store.setDay(day, { end: event.target.value })}
-                            />
-                          </>
-                        ) : (
-                          <span className="text-sm text-muted-foreground">{t("Booking.closed")}</span>
-                        )}
-                      </div>
-                    );
-                  })}
+                  {WORKING_WEEKDAYS.map((day) => (
+                    <BookingDayHours key={day} day={day} label={weekdayLabels[day]} />
+                  ))}
                 </fieldset>
 
                 <FormSwitch id="withVideo" label={t("Booking.fields.withVideo")} />

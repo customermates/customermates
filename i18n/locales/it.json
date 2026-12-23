@@ -1991,6 +1991,7 @@
       "bookingDatesInvalid": "«Prenotabile fino al» deve essere uguale o successivo a «Prenotabile dal».",
       "bookingHostsNotAllowed": "Solo un amministratore può aggiungere altri membri come organizzatori.",
       "bookingHostWithoutCalendar": "Questo membro non ha un calendario collegato e non può essere organizzatore di una pagina di prenotazione.",
+      "bookingHoursInvalid": "La fine deve essere successiva all’inizio.",
       "bookingImageRequired": "Carica un’immagine o scegli un’altra opzione per «Immagine».",
       "bookingLinkHasUpcomingBookings": "Questa pagina di prenotazione ha ancora prenotazioni in arrivo ({count}). Mettila in pausa con l’interruttore oppure annulla prima queste prenotazioni.",
       "bookingLinkLimitReached": "Puoi avere al massimo {limit} pagine di prenotazione. Eliminane una per crearne un’altra.",

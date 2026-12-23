@@ -1991,6 +1991,7 @@
       "bookingDatesInvalid": "«Reservable hasta» debe ser igual o posterior a «Reservable desde».",
       "bookingHostsNotAllowed": "Solo un administrador puede añadir a otros miembros como anfitriones.",
       "bookingHostWithoutCalendar": "Este miembro no tiene un calendario conectado y no puede ser anfitrión de una página de reservas.",
+      "bookingHoursInvalid": "El final debe ser posterior al inicio.",
       "bookingImageRequired": "Sube una imagen o elige otra opción en «Imagen».",
       "bookingLinkHasUpcomingBookings": "Esta página de reservas aún tiene reservas próximas ({count}). Páusala con el interruptor o cancela primero esas reservas.",
       "bookingLinkLimitReached": "Puedes tener como máximo {limit} páginas de reservas. Elimina una para crear otra.",
