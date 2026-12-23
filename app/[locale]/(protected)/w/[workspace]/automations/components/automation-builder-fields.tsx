@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import type { AutomationBuilderField } from "./automation-builder-model";
 import type { DraftUnavailableKind } from "./automation-draft";
 
+import { DecimalInput } from "@/components/forms/decimal-input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -202,11 +203,12 @@ export function ValueInput({
       />
     );
   }
+  if (field?.valueType === "number" || field?.valueType === "currency")
+    return <DecimalInput aria-label={label} id={id} value={value} onValueChange={onChange} />;
   return (
     <Input
       aria-label={label}
       id={id}
-      inputMode={field?.valueType === "number" || field?.valueType === "currency" ? "decimal" : undefined}
       placeholder={field?.valueType === "date" ? "2026-12-31" : undefined}
       value={value}
       onChange={(event) => onChange(event.target.value)}

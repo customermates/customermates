@@ -25,6 +25,11 @@ describe("localized number parsing", () => {
     expect(parseLocalizedNumber("1.234", "de-DE")).toBe(1234);
     expect(parseLocalizedNumber("1,234", "en-US")).toBe(1234);
     expect(parseLocalizedNumber("1,234", "de-DE")).toBe(1.234);
+    expect(parseLocalizedNumber("12.500", "fr-FR")).toBe(12500);
+    expect(parseLocalizedNumber("1.234.567,89", "pl-PL")).toBe(1234567.89);
+    expect(parseLocalizedNumber("12.5", "fr-FR")).toBeUndefined();
+    expect(parseLocalizedNumber("0.500", "de-DE")).toBeUndefined();
+    expect(parseLocalizedNumber("0,500", "en-US")).toBeUndefined();
   });
 
   it("round-trips regional grouping patterns used by System formatting", () => {

@@ -2,14 +2,12 @@
 
 import type { ReactNode } from "react";
 
-import { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 
-import { Input } from "@/components/ui/input";
+import { DecimalInput } from "./decimal-input";
 import { FormLabel } from "./form-label";
 import { FormControlRow } from "./form-control-row";
 import { cn } from "@/core/utils/cn";
-import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { useAppForm } from "./form-context";
 import { useFormFieldErrors, useResolvedFieldLabel } from "./use-form-field";
@@ -18,6 +16,7 @@ type Props = {
   id: string;
   inputId?: string;
   label?: string | null;
+  ariaLabel?: string;
   required?: boolean;
   className?: string;
   containerClassName?: string;
@@ -30,6 +29,7 @@ export const FormDecimalInput = observer(function FormDecimalInput({
   id,
   inputId,
   label,
+  ariaLabel,
   required,
   className,
   containerClassName,
@@ -38,7 +38,6 @@ export const FormDecimalInput = observer(function FormDecimalInput({
   endContent,
 }: Props) {
   const store = useAppForm();
-  const intlStore = useHydratedIntlStore();
   const resolvedLabel = useResolvedFieldLabel(id, label);
   const { hasError } = useFormFieldErrors(id);
   const isDisabled = Boolean(disabled || store?.isLoading);
@@ -47,19 +46,6 @@ export const FormDecimalInput = observer(function FormDecimalInput({
 
   const raw = store?.getValue(id);
   const stored = raw === undefined || raw === null ? "" : String(raw);
-  const formatted = intlStore.formatDecimalForEditing(stored);
-
-  const [focused, setFocused] = useState(false);
-  const [text, setText] = useState(formatted);
-
-  useEffect(() => {
-    if (!focused) setText(formatted);
-  }, [formatted, focused]);
-
-  function commit(next: string) {
-    const trimmed = next.trim();
-    store?.onChange(id, trimmed ? (intlStore.parseNumberToCanonical(trimmed) ?? trimmed) : undefined);
-  }
 
   return (
     <div className={cn("space-y-1.5", containerClassName)}>
@@ -74,24 +60,16 @@ export const FormDecimalInput = observer(function FormDecimalInput({
       )}
 
       <FormControlRow>
-        <Input
+        <DecimalInput
           aria-invalid={hasError}
+          aria-label={ariaLabel}
           className={cn(endContent && "pr-14", className)}
           disabled={isDisabled}
           id={domId}
-          inputMode="decimal"
           readOnly={isReadOnly}
           required={required}
-          type="text"
-          value={text}
-          onBlur={() => setFocused(false)}
-          onChange={(event) => {
-            setText(event.target.value);
-            commit(event.target.value);
-          }}
-          onFocus={() => {
-            if (!isReadOnly) setFocused(true);
-          }}
+          value={stored}
+          onValueChange={(next) => store?.onChange(id, next || undefined)}
         />
 
         {endContent && (

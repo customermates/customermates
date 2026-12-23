@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import type { RecordModelView, RecordScalar } from "@/features/records/record-model.schema";
 import { useAppForm } from "@/components/forms/form-context";
+import { DecimalInput } from "@/components/forms/decimal-input";
 import { FormSelect } from "@/components/forms/form-select";
 import { FormLabel } from "@/components/forms/form-label";
 import { FormAutocompleteCurrency } from "@/components/forms/form-autocomplete-currency";
@@ -116,11 +117,23 @@ export const CalculationLiteralInput = observer(function CalculationLiteralInput
         onValueChange={(kind) => commit(literalValue(kind))}
       />
 
-      {value &&
-        (value.kind === "text" || value.kind === "decimal") &&
+      {value?.kind === "text" &&
         textControl("value.value", t("RecordModel.constant"), value.value, (next) => {
-          if (value?.kind === "text" || value?.kind === "decimal") commit({ ...value, value: next });
+          if (value?.kind === "text") commit({ ...value, value: next });
         })}
+
+      {value?.kind === "decimal" && (
+        <div className="space-y-1.5">
+          <FormLabel htmlFor={`${id}.value.value`}>{t("RecordModel.constant")}</FormLabel>
+
+          <DecimalInput
+            disabled={disabled}
+            id={`${id}.value.value`}
+            value={value.value}
+            onValueChange={(next) => commit({ ...value, value: next })}
+          />
+        </div>
+      )}
 
       {value?.kind === "decimal" && value.currency && (
         <FormAutocompleteCurrency
