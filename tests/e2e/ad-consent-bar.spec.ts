@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import type { Browser, Page, TestInfo, ViewportSize } from "@playwright/test";
+import type { Browser, Page, Request, TestInfo, ViewportSize } from "@playwright/test";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
@@ -269,6 +269,46 @@ test.describe("ad consent bar", () => {
       }
     });
   }
+
+  test("a click on the main button that is under way when the bar opens still reaches the sign-up", async ({
+    browser,
+  }) => {
+    desktopOnly("The screen makes no difference here, and a phone project would emulate a computer window");
+    const context = await openVisitor(browser, COMPUTERS[0]);
+    const page = await context.newPage();
+    const errors = collectPageErrors(page);
+    const storedChoice = Promise.withResolvers<void>();
+    const signupPage = Promise.withResolvers<void>();
+    const opensSignup = (request: Request) =>
+      request.url().includes("/en/auth/signup?") &&
+      request.headers()["rsc"] !== undefined &&
+      request.headers()["next-router-prefetch"] === undefined;
+    try {
+      await page.route("**/en/features/claude-crm?**", async (route) => {
+        if (route.request().headers()["next-action"]) await storedChoice.promise;
+        await route.fallback();
+      });
+      await page.route("**/en/auth/signup?**", async (route) => {
+        if (opensSignup(route.request())) await signupPage.promise;
+        await route.fallback();
+      });
+      await page.goto(
+        `/en/features/claude-crm?utm_source=google&utm_medium=cpc&gclid=Cj0UnderWay_${randomUUID().replaceAll("-", "")}`,
+      );
+      await expectHydrated(heroSignup(page));
+      await Promise.all([page.waitForRequest(opensSignup, { timeout: 15_000 }), clickHydrated(heroSignup(page))]);
+      storedChoice.resolve();
+      await expect(page.getByTestId("ad-attribution-consent-card")).toBeAttached();
+      await expect(page).toHaveURL(/\/en\/features\/claude-crm\?.*cm_ads_pending=\d+/u);
+      signupPage.resolve();
+      await expect(page).toHaveURL(/\/en\/auth\/signup\?/u);
+      expect(errors).toEqual([]);
+    } finally {
+      storedChoice.resolve();
+      signupPage.resolve();
+      await context.close();
+    }
+  });
 
   test("the bar shows its whole notice or that there is more of it at every width", async ({ browser }, testInfo) => {
     test.setTimeout(120_000);

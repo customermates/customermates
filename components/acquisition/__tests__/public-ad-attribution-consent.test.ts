@@ -75,8 +75,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-async function render(path: string) {
-  window.history.replaceState({}, "", path);
+async function render(path: string, routerState: Record<string, unknown> = {}) {
+  window.history.replaceState(routerState, "", path);
   mocks.pathname = new URL(path, window.location.origin).pathname;
   await act(async () => {
     root.render(createElement(PublicAdAttributionConsentCard));
@@ -86,7 +86,7 @@ async function render(path: string) {
 }
 
 async function navigate(path: string) {
-  window.history.replaceState(null, "", path);
+  window.history.replaceState({ __NA: true }, "", path);
   mocks.pathname = new URL(path, window.location.origin).pathname;
   await act(async () => {
     root.render(createElement(PublicAdAttributionConsentCard));
@@ -249,6 +249,27 @@ describe("PublicAdAttributionConsentCard", () => {
     expect(window.location.search).toBe("");
   });
 
+  it("marks the landing URL with the router's own history state, which keeps a link click under way", async () => {
+    const routerState = { __NA: true };
+    await render("/en/features/cloud-crm?gclid=paid-click", routerState);
+
+    expect(Number(new URLSearchParams(window.location.search).get("cm_ads_pending"))).toBeGreaterThan(0);
+    expect(window.history.state).toEqual(routerState);
+  });
+
+  it("tells the router about the click it adds to the next page", async () => {
+    await render("/en/features/cloud-crm?gclid=paid-click", { __NA: true });
+    const replaceState = vi.spyOn(window.history, "replaceState");
+    await navigate("/en/compare");
+
+    expect(replaceState).toHaveBeenLastCalledWith(
+      null,
+      "",
+      expect.stringMatching(/^\/en\/compare\?gclid=paid-click&cm_ads_pending=\d+$/u),
+    );
+    replaceState.mockRestore();
+  });
+
   it("leaves the undecided click in the destination URL so a full reload can recover it", async () => {
     await render("/en/features/cloud-crm?gclid=reload-safe-click");
     await navigate("/en/privacy");
@@ -363,13 +384,15 @@ describe("PublicAdAttributionConsentCard", () => {
     expect(window.location.search).toBe("");
   });
 
-  it("strips an expired marked click instead of reopening or refreshing it", async () => {
+  it("strips an expired marked click instead of reopening or refreshing it, and keeps the page's entry for Back", async () => {
     const staleMarker = Math.floor(Date.now() / 1000) - 60 * 60 * 24 - 1;
+    const routerState = { __NA: true };
 
-    await render(`/en/auth/signup?gclid=stale-click&cm_ads_pending=${staleMarker}`);
+    await render(`/en/auth/signup?gclid=stale-click&cm_ads_pending=${staleMarker}`, routerState);
 
     expect(container.querySelector('[data-testid="ad-attribution-consent-card"]')).toBeNull();
     expect(window.location.search).toBe("");
+    expect(window.history.state).toEqual(routerState);
   });
 
   it("expires and strips a live pending click after 24 hours", async () => {

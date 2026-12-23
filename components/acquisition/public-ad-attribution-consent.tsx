@@ -35,8 +35,14 @@ function currentRelativeHref(): string {
   return `${window.location.pathname}${window.location.search}${window.location.hash}`;
 }
 
-function replaceCurrentRelativeHref(href: string): void {
-  if (href !== currentRelativeHref()) window.history.replaceState(null, "", href);
+function replaceCurrentRelativeHref(href: string, routerState: unknown = null): void {
+  if (href !== currentRelativeHref()) window.history.replaceState(routerState, "", href);
+}
+
+function markAdClickInCurrentHref(visit: AdAttributionVisit): void {
+  const routerKnowsClick = normalizeAdClick({ search: window.location.search }) !== null;
+  const href = preserveAdClickInHref(currentRelativeHref(), visit);
+  replaceCurrentRelativeHref(href, routerKnowsClick ? window.history.state : null);
 }
 
 function currentAdAttributionVisit(): AdAttributionVisit | null {
@@ -72,7 +78,8 @@ export function PublicAdAttributionConsentCard() {
     let cancelled = false;
     const hadPendingMarker = hasAdAttributionPendingMarker({ search: window.location.search });
     const landingVisit = currentAdAttributionVisit();
-    if (hadPendingMarker && !landingVisit) replaceCurrentRelativeHref(removeAdClickFromHref(currentRelativeHref()));
+    if (hadPendingMarker && !landingVisit)
+      replaceCurrentRelativeHref(removeAdClickFromHref(currentRelativeHref()), window.history.state);
     const hydrate = async () => {
       let stored: Awaited<ReturnType<typeof readAdAttributionConsentAction>>;
       try {
@@ -125,8 +132,7 @@ export function PublicAdAttributionConsentCard() {
       replaceCurrentRelativeHref(removeAdClickFromHref(currentRelativeHref()));
       return;
     }
-    if (!open || !pendingVisit.current) return;
-    replaceCurrentRelativeHref(preserveAdClickInHref(currentRelativeHref(), pendingVisit.current));
+    if (open && pendingVisit.current) markAdClickInCurrentHref(pendingVisit.current);
   }, [open, pathname]);
 
   useEffect(() => {
