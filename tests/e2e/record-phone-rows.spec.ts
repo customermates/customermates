@@ -8,6 +8,7 @@ import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { RecordOperationResultSchema } from "../../features/records/record-query.schema";
 import { recordItem, openRecordLink } from "./record-rows";
 import { pagePath } from "./app-paths";
+import { canBeScrolledTo } from "./layout-checks";
 
 async function create(page: Page, mutation: Record<string, unknown>) {
   const model = RecordModelSchema.parse(await (await page.request.post("/api/v1/model/read", { data: {} })).json());
@@ -51,6 +52,14 @@ test("phone rows load more per group until every record of the group is reachabl
   await loadMore.click();
   await expect(rows).toHaveCount(12);
   await expect(page.locator("[data-phone-rows] [data-slot='group-load-more']")).toHaveCount(0);
+
+  await page.locator("[data-phone-rows]").evaluate((list) => list.scrollTo(0, 0));
+  await expect(rows.last()).not.toBeInViewport();
+  expect(await canBeScrolledTo(rows.last())).toBe(true);
+  await page.locator("[data-phone-rows]").evaluate((list) => list.scrollTo(0, list.scrollHeight));
+  await expect(rows.last()).toBeInViewport({ ratio: 1 });
+  await page.getByRole("button", { name: "Back to top", exact: true }).click();
+  await expect(rows.first()).toBeInViewport({ ratio: 1 });
   expect(errors).toEqual([]);
 });
 

@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 export const LAYOUT_VIEWPORTS = [
   { width: 360, height: 780 },
@@ -38,4 +38,20 @@ export async function sidewaysOverflow(
     },
     { within, includeClipped },
   );
+}
+
+/**
+ * Whether a finger or a wheel reaches the element: the first frame around it with more content than room scrolls.
+ * Playwright's own scrolling also moves a frame that hides its overflow, so a click does not prove this.
+ */
+export async function canBeScrolledTo(target: Locator): Promise<boolean> {
+  return target.evaluate((element) => {
+    for (let frame = element.parentElement; frame; frame = frame.parentElement) {
+      if (frame.scrollHeight <= frame.clientHeight + 1) continue;
+      const { overflowY } = getComputedStyle(frame);
+      if (/(auto|scroll)/u.test(overflowY)) return true;
+      if (/(hidden|clip)/u.test(overflowY)) return false;
+    }
+    return true;
+  });
 }
