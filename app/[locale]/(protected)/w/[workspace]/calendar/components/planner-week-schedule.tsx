@@ -100,7 +100,7 @@ const ScheduleEntry = observer(function ScheduleEntry({
         <span className="block truncate font-medium">{name}</span>
 
         {item.entry.time && item.entry.start === day && (
-          <span className="block truncate tabular-nums opacity-80">
+          <span className="block truncate tabular-nums">
             {format.date(new Date(item.entry.time), { hour: "numeric", minute: "2-digit", timeZone })}
           </span>
         )}

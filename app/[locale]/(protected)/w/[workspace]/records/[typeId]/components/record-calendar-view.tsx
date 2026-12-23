@@ -185,9 +185,7 @@ const CalendarEntry = observer(function CalendarEntry({
           <CalendarResizeHandle day={segment.start} edge="start" id={draggableId} recordId={item.record.id} />
         )}
 
-        {showsTime && item.entry.time && (
-          <span className="shrink-0 tabular-nums opacity-80">{formats.time(item.entry.time)}</span>
-        )}
+        {showsTime && item.entry.time && <span className="shrink-0 tabular-nums">{formats.time(item.entry.time)}</span>}
 
         <span className={cn("min-w-0", compact ? "truncate" : "line-clamp-2")}>{name}</span>
 

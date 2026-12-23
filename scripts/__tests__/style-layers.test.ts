@@ -6,8 +6,14 @@ import postcss from "postcss";
 import tailwind from "@tailwindcss/postcss";
 import { beforeAll, describe, expect, it } from "vitest";
 
+import { calendarEntryColorStyle } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-calendar-layout";
+import { CHIP_COLORS } from "@/constants/chip-colors";
 import { brandLuminance } from "@/features/workspace-brand/brand-color";
 
+const THEMES = [
+  { theme: "light", selector: ":root" },
+  { theme: "dark", selector: ".dark" },
+];
 const READABLE_CONTRAST = 4.5;
 const BUTTON_TINTS = fs
   .readFileSync(path.join(process.cwd(), "components/ui/button.tsx"), "utf8")
@@ -38,6 +44,15 @@ function mixed(over: string, share: number, ground: string): string {
     return Math.round(top * share + bottom * (1 - share)).toString(16).padStart(2, "0");
   });
   return `#${channels.join("")}`;
+}
+
+function resolved(value: unknown, tokens: Record<string, string>): string {
+  const [, over, share, ground] =
+    /^color-mix\(in oklab, var\((--[\w-]+)\) (\d+)%, var\((--[\w-]+)\)\)$/.exec(String(value)) ??
+    /^var\((--[\w-]+)\)$/.exec(String(value)) ??
+    [];
+  const color = sixDigits(tokens[over]);
+  return ground ? mixed(color, Number(share) / 100, sixDigits(tokens[ground])) : color;
 }
 
 function contrast(text: string, ground: string): number {
@@ -123,10 +138,7 @@ describe("route stylesheet behavior", () => {
     }
   });
 
-  it.each([
-    { theme: "light", selector: ":root" },
-    { theme: "dark", selector: ".dark" },
-  ])("reads red text on the page, on a card and on a red tint in the $theme theme", ({ selector }) => {
+  it.each(THEMES)("reads red text on the page, on a card and on a red tint in the $theme theme", ({ selector }) => {
     const css = compiled.application;
     const token = /^var\((--[\w-]+)\)$/.exec(declarationsOf(css, ".text-destructive").color)?.[1] ?? "";
     const values = declarationsOf(css, selector);
@@ -138,6 +150,16 @@ describe("route stylesheet behavior", () => {
         contrast: contrast(color(token), mixed(color("--destructive"), share, color(plane))),
       })).filter((entry) => !(entry.contrast >= READABLE_CONTRAST)),
     );
+
+    expect(unreadable).toEqual([]);
+  });
+
+  it.each(THEMES)("reads the words of a coloured calendar entry in the $theme theme", ({ selector }) => {
+    const tokens = declarationsOf(compiled.application, selector);
+    const unreadable = CHIP_COLORS.map((chip) => {
+      const { backgroundColor, color } = calendarEntryColorStyle(chip);
+      return { chip, contrast: contrast(resolved(color, tokens), resolved(backgroundColor, tokens)) };
+    }).filter((entry) => !(entry.contrast >= READABLE_CONTRAST));
 
     expect(unreadable).toEqual([]);
   });
