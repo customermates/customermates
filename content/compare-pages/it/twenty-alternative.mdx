@@ -4,7 +4,7 @@ description: "Alternativa a Twenty CRM a confronto: oggetti personalizzati, prez
 competitorName: Twenty
 
 relatedHrefs:
-  - /compare/attio-alternative
+  - /blog/open-source-crm
   - /compare/espocrm-alternative
   - /features/unified-inbox
   - /features/self-hosted
@@ -89,7 +89,7 @@ comparison:
     features:
       - name: Server MCP
         source: "In ogni piano e self-hosted, [[derived.mcp.tools.total]] strumenti"
-        competitor: Ogni spazio di lavoro Cloud, collegato tramite OAuth
+        competitor: Cloud e self-hosted, accesso con OAuth o chiave API
       - name: IA nell’app
         source: Mate e routine (Customermates Cloud, crediti IA ospitati)
         competitor: Agenti IA e workflow
@@ -137,7 +137,7 @@ Twenty si presenta come «the open alternative to Salesforce, designed for AI»,
 
 **Controllo degli accessi per i team in crescita.** Organization (39 $ per utente al mese, con fatturazione annuale) aggiunge permessi a livello di campo e di riga, single sign-on SAML/OIDC, un dominio personalizzato e supporto prioritario. Enterprise parte da 50.000 $ all’anno e aggiunge isolamento single-tenant, elenco IP consentiti e provisioning SCIM.
 
-**IA e API.** Workflow e agenti IA sono inclusi in ogni piano. Ogni spazio di lavoro Cloud include un server MCP a cui Claude, ChatGPT o Cursor si collegano tramite OAuth. Sono incluse API REST e GraphQL e webhook.
+**IA e API.** Workflow e agenti IA sono inclusi in ogni piano. Twenty documenta il suo server MCP per Twenty Cloud e per le installazioni self-hosted. Claude, ChatGPT o Cursor si collegano all’indirizzo `/mcp` della tua installazione, tramite OAuth o con una chiave API. Sono incluse API REST e GraphQL e webhook.
 
 **Licenza e hosting.** Il repository è per la maggior parte AGPLv3; i file contrassegnati `/* @license Enterprise */` rientrano in una licenza commerciale, e alcuni pacchetti, come gli SDK, sono MIT. Il self-hosting del nucleo open source di Twenty è gratuito. Twenty Cloud gira su AWS a Francoforte, e le FAQ legali di Twenty dichiarano la conformità SOC 2.
 
@@ -243,7 +243,7 @@ Non nella documentazione di Twenty, che copre e-mail e calendario. Un’app di t
 </FaqItem>
 
 <FaqItem question="Twenty ha un server MCP?">
-Sì. Twenty dice che ogni spazio di lavoro Cloud include un server MCP nativo a cui ti colleghi tramite OAuth. Customermates include un server MCP con [[derived.mcp.tools.total]] strumenti in ogni piano e nelle installazioni self-hosted.
+Sì. Twenty documenta il suo server MCP per Twenty Cloud e per le installazioni self-hosted, all’indirizzo `/mcp` di ciascuna installazione, con accesso tramite OAuth o una chiave API. Customermates include un server MCP con [[derived.mcp.tools.total]] strumenti in ogni piano e nelle installazioni self-hosted.
 </FaqItem>
 
 <FaqItem question="Qual è la migliore alternativa open source a Twenty?">
@@ -255,4 +255,4 @@ Twenty Cloud gira su server AWS a Francoforte, secondo le FAQ legali di Twenty. 
 </FaqItem>
 </Faq>
 
-Dettagli sui concorrenti verificati il 13 novembre 2026 su Twenty: [pagina dei prezzi](https://twenty.com/pricing), [guida a e-mail e calendario](https://docs.twenty.com/user-guide/calendar-emails/overview), [guida all’esportazione](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), [guida a Docker Compose](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), [FAQ legali](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), [licenza](https://github.com/twentyhq/twenty/blob/main/LICENSE), [repository GitHub](https://github.com/twentyhq/twenty) e [repository dell’app WhatsApp di Next Page Technologies](https://github.com/nextpagetech/twenty-whatsapp), e su [prezzi di EspoCRM](https://www.espocrm.com/cloud/) e [repository](https://github.com/espocrm/espocrm), [prezzi di Attio](https://attio.com/pricing) e [prezzi di folk](https://www.folk.app/pricing).
+Dettagli sui concorrenti verificati il 13 novembre 2026 su Twenty: [pagina dei prezzi](https://twenty.com/pricing), [guida a e-mail e calendario](https://docs.twenty.com/user-guide/calendar-emails/overview), [guida all’esportazione](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), [guida a Docker Compose](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), [FAQ legali](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), [licenza](https://github.com/twentyhq/twenty/blob/main/LICENSE), [repository GitHub](https://github.com/twentyhq/twenty) e [repository dell’app WhatsApp di Next Page Technologies](https://github.com/nextpagetech/twenty-whatsapp), e su [prezzi di EspoCRM](https://www.espocrm.com/cloud/) e [repository](https://github.com/espocrm/espocrm), [prezzi di Attio](https://attio.com/pricing) e [prezzi di folk](https://www.folk.app/pricing). La [documentazione MCP di Twenty](https://docs.twenty.com/user-guide/ai/capabilities/mcp) è stata letta il 23 dicembre 2026.
