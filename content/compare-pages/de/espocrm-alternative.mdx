@@ -14,7 +14,7 @@ sections:
     - title: "LinkedIn und WhatsApp neben der E-Mail"
       description: "EspoCRM synchronisiert E-Mail; im Erweiterungskatalog gibt es keine offizielle Anbindung für WhatsApp, LinkedIn, Instagram oder Telegram. Customermates legt sie ab Pro alle in einem Posteingang beim Kunden ab."
     - title: "Mate oder Ihr eigener KI-Agent entwirft die Antwort"
-      description: "Der MCP-Server ist in jedem Tarif und bei selbst gehosteten Installationen enthalten, mit [[derived.mcp.tools.total]] Tools. In Customermates Cloud entwirft Mate die Antwort und den nächsten Schritt zur Prüfung."
+      description: "Der MCP-Server ist in jedem Tarif und bei selbst gehosteten Installationen enthalten, mit bis zu [[derived.mcp.tools.total]] Tools. In Customermates Cloud entwirft Mate die Antwort und den nächsten Schritt zur Prüfung."
     - title: "Einsehbarer Quellcode ohne Erweiterungslizenzen"
       description: "Die selbst gehostete Community Edition hat einsehbaren Quellcode (Sustainable Use License) und wird mit Docker Compose betrieben, pro Instanz wird nichts extra lizenziert. Posteingang und Mate gibt es dort nicht, sie laufen in Customermates Cloud."
   switchSteps: true
@@ -103,7 +103,7 @@ comparison:
   - title: KI & Schnittstellen
     features:
       - name: MCP für KI-Clients
-        source: "Eingebaut, [[derived.mcp.tools.total]] Werkzeuge, in jedem Tarif und selbst gehostet"
+        source: "Eingebaut, bis zu [[derived.mcp.tools.total]] Werkzeuge, in jedem Tarif und selbst gehostet"
         competitor: Kostenlose MCP-Erweiterung (AGPLv3) mit Datensatz- und Stream-Werkzeugen, für Clients mit MCP 2026-07-28
       - name: KI in der App
         source: Mate (Customermates Cloud, gehostete KI-Credits)
@@ -183,7 +183,7 @@ EspoCRM ist Open Source, Customermates ist quellverfügbar und selbst hostbar, b
 
 **KI, die die CRM-Arbeit erledigt.** In Customermates Cloud fasst Mate Gespräche zusammen, entwirft Antworten, aktualisiert Datensätze und legt Ansichten an. Mate nutzt gehostete KI-Credits, ein monatliches Kontingent pro aktivem Nutzer, das auf der [Preisseite](/pricing) steht. Vor jedem Löschen fragt Mate neu nach Ihrer Freigabe. Das Senden einer Nachricht läuft ohne Rückfrage; sagen Sie Mate also, dass es Entwürfe speichern soll, wenn Sie vorher prüfen wollen. Routinen führen eine gespeicherte Anweisung nach Zeitplan oder bei einer Änderung an einem Datensatz aus, immer im Namen ihres Eigentümers.
 
-**Ihr eigener KI-Client über MCP.** Der [MCP-Server](/docs/mcp) ist in jedem Tarif und in selbst gehosteten Installationen enthalten und umfasst [[derived.mcp.tools.total]] Werkzeuge. Claude, ChatGPT und andere Clients verbinden sich per OAuth oder API-Schlüssel und handeln mit den Rechten des verbundenen Nutzers. Die Messaging-Werkzeuge funktionieren nur ab Pro in Customermates Cloud; dort listet dieselbe Verbindung auch Gespräche aus dem Posteingang auf, speichert Entwürfe und versendet Nachrichten. Die Modellaufrufe Ihres Clients laufen über Ihren eigenen KI-Anbieter.
+**Ihr eigener KI-Client über MCP.** Der [MCP-Server](/docs/mcp) ist in jedem Tarif und in selbst gehosteten Installationen enthalten und umfasst bis zu [[derived.mcp.tools.total]] Werkzeuge. Claude, ChatGPT und andere Clients verbinden sich per OAuth oder API-Schlüssel und handeln mit den Rechten des verbundenen Nutzers. Die Messaging-Werkzeuge funktionieren nur ab Pro in Customermates Cloud; dort listet dieselbe Verbindung auch Gespräche aus dem Posteingang auf, speichert Entwürfe und versendet Nachrichten. Die Modellaufrufe Ihres Clients laufen über Ihren eigenen KI-Anbieter.
 
 **Self-Hosting ohne Zusatzlizenzen.** Die [selbst gehostete Edition](/features/self-hosted) ist die Community Edition (Sustainable Use License: kostenlos für das eigene Unternehmen, kein Weiterverkauf, kein Hosting für Dritte) mit REST, Webhooks und MCP, bereitgestellt mit Docker Compose. Pro Instanz ist nichts zusätzlich zu lizenzieren. Sie hat keinen Posteingang, kein Mate und keine gehosteten Credits.
 
@@ -241,7 +241,7 @@ Der Kern ja. EspoCRM ist unter AGPLv3 Open Source und kostenlos selbst zu hosten
 </FaqItem>
 
 <FaqItem question="Hat EspoCRM einen MCP-Server?">
-Ja. EspoCRM stellt eine kostenlose MCP-Erweiterung unter AGPLv3 bereit. Sie arbeitet über die REST-API von EspoCRM, stellt Werkzeuge zum Anlegen, Lesen, Ändern und Löschen sowie Zugriff auf den Stream bereit, und Administratoren legen fest, welche Werkzeuge KI-Clients sehen. Stand 23. Dezember 2026 funktioniert sie nur mit KI-Clients, die die MCP-Version vom 28. Juli 2026 unterstützen (Protokoll 2026-07-28). In Customermates ist der MCP-Server eingebaut, mit [[derived.mcp.tools.total]] Werkzeugen, in jedem Tarif und in selbst gehosteten Installationen; die Werkzeuge für den Posteingang funktionieren ab Pro in Customermates Cloud.
+Ja. EspoCRM stellt eine kostenlose MCP-Erweiterung unter AGPLv3 bereit. Sie arbeitet über die REST-API von EspoCRM, stellt Werkzeuge zum Anlegen, Lesen, Ändern und Löschen sowie Zugriff auf den Stream bereit, und Administratoren legen fest, welche Werkzeuge KI-Clients sehen. Stand 23. Dezember 2026 funktioniert sie nur mit KI-Clients, die die MCP-Version vom 28. Juli 2026 unterstützen (Protokoll 2026-07-28). In Customermates ist der MCP-Server eingebaut, mit bis zu [[derived.mcp.tools.total]] Werkzeugen, in jedem Tarif und in selbst gehosteten Installationen; die Werkzeuge für den Posteingang funktionieren ab Pro in Customermates Cloud.
 </FaqItem>
 
 <FaqItem question="Welches Open-Source-CRM ist eine gute Alternative zu EspoCRM?">

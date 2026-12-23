@@ -14,7 +14,7 @@ sections:
     - title: "LinkedIn en WhatsApp naast e-mail"
       description: "EspoCRM synchroniseert e-mail; de catalogus noemt geen officiële integratie voor WhatsApp, LinkedIn, Instagram of Telegram. Vanaf Pro zet Customermates ze allemaal in één inbox, bij de klant."
     - title: "Mate of je eigen AI-agent stelt het antwoord op"
-      description: "De MCP-server zit in elk abonnement en bij self-hosted installaties, met [[derived.mcp.tools.total]] tools. In Customermates Cloud stelt Mate het antwoord en de volgende stap op, zodat jij ze kunt controleren."
+      description: "De MCP-server zit in elk abonnement en bij self-hosted installaties, met maximaal [[derived.mcp.tools.total]] tools. In Customermates Cloud stelt Mate het antwoord en de volgende stap op, zodat jij ze kunt controleren."
     - title: "Source-available zonder extensielicenties"
       description: "De gratis Community Edition valt onder de Sustainable Use License (fair-code, niet open source), uitgerold met Docker Compose, en er wordt niets extra per instance gelicentieerd. Er zit geen inbox en geen Mate in; die draaien in Customermates Cloud."
   switchSteps: true
@@ -103,7 +103,7 @@ comparison:
   - title: AI & interfaces
     features:
       - name: MCP voor AI-clients
-        source: "Ingebouwd, [[derived.mcp.tools.total]] tools, elk abonnement en self-hosted"
+        source: "Ingebouwd, maximaal [[derived.mcp.tools.total]] tools, elk abonnement en self-hosted"
         competitor: Gratis MCP Extension (AGPLv3) met record- en Stream-tools, voor clients met MCP 2026-07-28
       - name: AI in de app
         source: Mate (Customermates Cloud, gehoste AI-credits)
@@ -183,7 +183,7 @@ EspoCRM en Customermates delen dat je ze allebei zelf kunt hosten: EspoCRM als o
 
 **AI die het CRM-werk doet.** In Customermates Cloud vat Mate gesprekken samen, stelt antwoorden op, werkt records bij en bouwt weergaven. Het gebruikt gehoste AI-credits, een maandelijkse hoeveelheid per actieve gebruiker die op de [prijspagina](/pricing) staat. Mate vraagt vóór elke verwijdering opnieuw om goedkeuring. Een bericht versturen gaat zonder die vraag, dus zeg dat Mate concepten moet opslaan als je eerst wilt controleren. Routines voeren een opgeslagen instructie uit op een vast tijdstip of wanneer een record verandert, altijd als hun eigenaar.
 
-**Je eigen AI-client via MCP.** De [MCP-server](/docs/mcp) zit in elk abonnement en bij self-hosted installaties, met een catalogus van [[derived.mcp.tools.total]] tools. Claude, ChatGPT en andere clients koppelen met OAuth of een API-sleutel en handelen met de rechten van de gekoppelde gebruiker. De berichttools werken in Customermates Cloud alleen bij Pro en hoger, waar dezelfde koppeling inboxgesprekken toont, concepten opslaat en berichten verstuurt. Modelaanroepen van je client lopen via je eigen AI-aanbieder.
+**Je eigen AI-client via MCP.** De [MCP-server](/docs/mcp) zit in elk abonnement en bij self-hosted installaties, met een catalogus van maximaal [[derived.mcp.tools.total]] tools. Claude, ChatGPT en andere clients koppelen met OAuth of een API-sleutel en handelen met de rechten van de gekoppelde gebruiker. De berichttools werken in Customermates Cloud alleen bij Pro en hoger, waar dezelfde koppeling inboxgesprekken toont, concepten opslaat en berichten verstuurt. Modelaanroepen van je client lopen via je eigen AI-aanbieder.
 
 **Zelf hosten zonder add-onlicenties.** De [self-hosted editie](/features/self-hosted) is de gratis Community Edition (Sustainable Use License) met REST, webhooks en MCP, uitgerold met Docker Compose. Er wordt niets extra per instance gelicentieerd. Er zit geen inbox, geen Mate en geen gehoste credits in.
 
@@ -237,7 +237,7 @@ De kern wel. EspoCRM is open source onder AGPLv3 en gratis zelf te hosten. Rappo
 </FaqItem>
 
 <FaqItem question="Heeft EspoCRM een MCP-server?">
-Ja. EspoCRM verspreidt een gratis MCP Extension onder AGPLv3. Die loopt via de REST API van EspoCRM, biedt tools om aan te maken, te lezen, bij te werken en te verwijderen plus toegang tot de Stream, en laat een beheerder kiezen welke tools AI-clients zien. Volgens de stand van 23 december 2026 werkt die alleen met AI-clients die de MCP-versie van 28 juli 2026 ondersteunen (protocol 2026-07-28). Customermates heeft de MCP-server ingebouwd, met een catalogus van [[derived.mcp.tools.total]] tools, in elk abonnement en bij self-hosted installaties; de inboxtools werken bij Pro en hoger in Customermates Cloud.
+Ja. EspoCRM verspreidt een gratis MCP Extension onder AGPLv3. Die loopt via de REST API van EspoCRM, biedt tools om aan te maken, te lezen, bij te werken en te verwijderen plus toegang tot de Stream, en laat een beheerder kiezen welke tools AI-clients zien. Volgens de stand van 23 december 2026 werkt die alleen met AI-clients die de MCP-versie van 28 juli 2026 ondersteunen (protocol 2026-07-28). Customermates heeft de MCP-server ingebouwd, met een catalogus van maximaal [[derived.mcp.tools.total]] tools, in elk abonnement en bij self-hosted installaties; de inboxtools werken bij Pro en hoger in Customermates Cloud.
 </FaqItem>
 
 <FaqItem question="Wat is het beste open source alternatief voor EspoCRM?">
