@@ -17,7 +17,13 @@ import {
   paginateLocalizedHubPages,
   resolveHubPageSegment,
 } from "@/core/seo/hub-pagination";
-import { DEFAULT_LOCALE, contentLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
+import {
+  DEFAULT_LOCALE,
+  contentLocaleOrDefault,
+  formattingTagFor,
+  isMarketingPathPublished,
+  stripLocalePrefix,
+} from "@/i18n/locale-registry";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbListSchema } from "@/core/seo/schemas";
 
@@ -54,11 +60,17 @@ export async function renderBlogHub(rawLocale: string, pageNumber: number) {
 
   const referencePosts = blogPostsSource.getPages(DEFAULT_LOCALE);
   const referenceCollator = new Intl.Collator(formattingTagFor(DEFAULT_LOCALE));
-  const paginated = paginateLocalizedHubPages(referencePosts, blogPostsSource.getPages(locale), pageNumber, (a, b) => {
-    const dateDifference =
-      new Date(b.page.data.blogPost.date).getTime() - new Date(a.page.data.blogPost.date).getTime();
-    return dateDifference || referenceCollator.compare(a.slug, b.slug);
-  });
+  const paginated = paginateLocalizedHubPages(
+    referencePosts,
+    blogPostsSource.getPages(locale),
+    pageNumber,
+    (a, b) => {
+      const dateDifference =
+        new Date(b.page.data.blogPost.date).getTime() - new Date(a.page.data.blogPost.date).getTime();
+      return dateDifference || referenceCollator.compare(a.slug, b.slug);
+    },
+    (url) => isMarketingPathPublished(locale, stripLocalePrefix(url)),
+  );
   const t = await getTranslations("Common.table");
   const common = await getTranslations("Common");
   const breadcrumb = await getTranslations("StructuredData.breadcrumb");

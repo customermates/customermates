@@ -13,7 +13,7 @@ import {
 import { relatedHrefsSchema } from "@/core/fumadocs/schemas/common";
 import { RELATED_LINK_COUNT } from "@/core/seo/related-selection";
 import { indexedPageSlugs } from "@/core/templates/template-publication";
-import { CONTENT_LOCALES } from "@/i18n/locale-registry";
+import { CONTENT_LOCALES, isMarketingPathPublished } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
@@ -245,11 +245,15 @@ describe("related links", () => {
       locale,
     }));
 
-    for (const other of others)
+    for (const other of others) {
+      const published = Object.entries(reference.graph).filter(([slug]) =>
+        isMarketingPathPublished(other.locale, `/blog/${slug}`),
+      );
       expect(
         other.graph,
         `blog-posts differs between ${reference.locale} and ${other.locale}`,
-      ).toEqual(reference.graph);
+      ).toEqual(Object.fromEntries(published));
+    }
   });
 
   it("rejects malformed, locale-prefixed, duplicate, and incomplete authored link lists", () => {

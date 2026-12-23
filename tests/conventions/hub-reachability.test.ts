@@ -161,6 +161,7 @@ import {
   type RoutingLocale,
   buildLocalePath,
   isMarketingLocale,
+  isMarketingPathPublished,
 } from "@/i18n/locale-registry";
 import { HUB_PAGE_ROUTES, PUBLIC_ROUTES, isNoindexPublicRoute } from "@/i18n/routing";
 
@@ -535,6 +536,16 @@ describe("hub pagination and rendered reachability", () => {
     ]);
   });
 
+  it("leaves out a page that is not published in a language and still reports a forgotten translation", () => {
+    const pagesOf = (...slugs: string[]) => slugs.map((slug) => ({ url: `/items/${slug}` }));
+    const compare = (a: { slug: string }, b: { slug: string }) => (a.slug < b.slug ? -1 : 1);
+    const paginate = (localized: { url: string }[]) =>
+      paginateLocalizedHubPages(pagesOf("a", "b", "c"), localized, 1, compare, (url) => url !== "/items/b");
+
+    expect(paginate(pagesOf("c", "a")).items.map(({ slug }) => slug)).toEqual(["a", "c"]);
+    expect(() => paginate(pagesOf("a"))).toThrow("Localized hub content is missing slug c");
+  });
+
   it("partitions collections into complete, non-overlapping 24-card pages", () => {
     const slugs = Array.from({ length: 50 }, (_, index) => `slug-${index}`);
     const pages = Array.from({ length: hubPageCount(slugs.length) }, (_, index) => paginateHub(slugs, index + 1));
@@ -886,13 +897,13 @@ describe("hub pagination and rendered reachability", () => {
         }
       }
 
-      for (const { collection, hubPath } of LANDING_HUBS) {
+      for (const { collection, detailPath, hubPath } of LANDING_HUBS) {
         const pageCount = publishedHubPageCount(collection);
         for (let page = 1; page <= pageCount; page++) {
           const reference = memberships.get(`en:${hubPath}:${page}`);
           for (const locale of CONTENT_LOCALES) {
             expect(memberships.get(`${locale}:${hubPath}:${page}`), `${locale} ${hubPath} page ${page}`).toEqual(
-              reference,
+              reference?.filter((slug) => isMarketingPathPublished(locale, `${detailPath}/${slug}`)),
             );
           }
         }

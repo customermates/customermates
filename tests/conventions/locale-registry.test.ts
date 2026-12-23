@@ -8,6 +8,7 @@ import { REPO_ROOT } from "./walk";
 import {
   APP_LOCALES,
   CONTENT_LOCALES,
+  CONTENT_LOCALES_BY_PATH,
   DEFAULT_LOCALE,
   FORMATTING_LOCALES,
   LOCALE_REGISTRY,
@@ -187,6 +188,20 @@ describe("locale registry", () => {
         expect(isMarketingPathPublished(locale, path), `${locale} ${path}`).toBe(false);
     }
     for (const locale of CONTENT_LOCALES) expect(isMarketingPathPublished(locale, "/blog")).toBe(true);
+  });
+
+  it("publishes every article in all content locales, except the ones registered for some of them", () => {
+    const localesBySlug = new Map<string, string[]>();
+    for (const locale of CONTENT_LOCALES) {
+      for (const file of readdirSync(join(REPO_ROOT, "content", "blog-posts", locale))) {
+        const path = `/blog/${file.replace(/\.mdx$/u, "")}`;
+        localesBySlug.set(path, [...(localesBySlug.get(path) ?? []), locale]);
+      }
+    }
+
+    for (const path of Object.keys(CONTENT_LOCALES_BY_PATH)) expect(localesBySlug.has(path), path).toBe(true);
+    for (const [path, locales] of localesBySlug)
+      expect(locales, path).toEqual(CONTENT_LOCALES.filter((locale) => isMarketingPathPublished(locale, path)));
   });
 });
 

@@ -33,6 +33,7 @@ export const ARTICLE_OFFER_SLUGS = {
   ],
   inbox: [
     "complaint-management",
+    "crm-with-linkedin-and-email",
     "customer-interaction-management",
     "gmail-crm-integration",
     "outlook-crm-integration",
