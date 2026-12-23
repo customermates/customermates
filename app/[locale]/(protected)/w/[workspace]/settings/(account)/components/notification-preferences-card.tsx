@@ -79,7 +79,7 @@ export function NotificationPreferencesCard({ initial }: Props) {
 
   if (initial.emailConfigured === false) {
     return (
-      <AppCard className="max-w-3xl scroll-mt-20" id={NOTIFICATION_PREFERENCES_ANCHOR}>
+      <AppCard className="scroll-mt-20" id={NOTIFICATION_PREFERENCES_ANCHOR}>
         <AppCardHeader className="flex-col items-start gap-1">
           <h2 className="text-base font-semibold">{t("Notifications.preferences.title")}</h2>
         </AppCardHeader>
@@ -94,7 +94,7 @@ export function NotificationPreferencesCard({ initial }: Props) {
   }
 
   return (
-    <AppCard className="max-w-3xl scroll-mt-20" id={NOTIFICATION_PREFERENCES_ANCHOR}>
+    <AppCard className="scroll-mt-20" id={NOTIFICATION_PREFERENCES_ANCHOR}>
       <AppCardHeader className="flex-col items-start gap-1">
         <h2 className="text-base font-semibold">{t("Notifications.preferences.title")}</h2>
 

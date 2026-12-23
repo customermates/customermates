@@ -17,6 +17,7 @@ import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { accessRedirectForAccountState } from "@/features/auth/route-guard.service";
 import { PageContainer } from "@/components/shared/page-container";
+import { SettingsPage } from "@/components/shared/settings-page";
 import { effectivePlanId, getEntitlements } from "@/ee/subscription/entitlements";
 import { env } from "@/env";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
@@ -50,15 +51,17 @@ export default async function ConnectionsPage() {
 
   return (
     <PageContainer>
-      {inbox && !inbox.locked ? (
-        <>
-          <ConnectedAccountsStatusToast />
+      <SettingsPage>
+        {inbox && !inbox.locked ? (
+          <>
+            <ConnectedAccountsStatusToast />
 
-          <OnboardingChannelsHint />
-        </>
-      ) : null}
+            <OnboardingChannelsHint />
+          </>
+        ) : null}
 
-      <ConnectionsPageView api={api} inbox={inbox} />
+        <ConnectionsPageView api={api} inbox={inbox} />
+      </SettingsPage>
     </PageContainer>
   );
 }

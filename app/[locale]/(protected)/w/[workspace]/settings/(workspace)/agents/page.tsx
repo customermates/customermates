@@ -10,6 +10,7 @@ import { AgentsPageView } from "@/components/agent-keys/agents-page-view";
 import { AppErrorCode, ForbiddenError } from "@/core/errors/app-errors";
 import { requireAccess } from "@/features/auth/next/require";
 import { PageContainer } from "@/components/shared/page-container";
+import { SettingsPage } from "@/components/shared/settings-page";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 
 async function unlessDenied<T>(load: () => Promise<T>): Promise<T | null> {
@@ -33,7 +34,9 @@ export default async function CompanyAgentsPage() {
 
   return (
     <PageContainer>
-      <AgentsPageView availability={availability} keys={keys.keys} runners={runners?.runners ?? null} runs={runs} />
+      <SettingsPage>
+        <AgentsPageView availability={availability} keys={keys.keys} runners={runners?.runners ?? null} runs={runs} />
+      </SettingsPage>
     </PageContainer>
   );
 }

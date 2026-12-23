@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
 import { SkeletonShape as Shape } from "@/components/page-state/skeleton-shape";
+import { SETTINGS_PAGE_CLASS } from "@/components/shared/settings-page";
 import { cn } from "@/core/utils/cn";
 
 type Props = ComponentProps<"div"> & { animated?: boolean };
@@ -29,7 +30,7 @@ export function SettingsFormSkeleton({ animated = true, children, className, ...
   return (
     <div
       aria-hidden="true"
-      className={cn("flex w-full max-w-3xl flex-col gap-6", className)}
+      className={cn(SETTINGS_PAGE_CLASS, className)}
       data-page-skeleton-empty={!animated || undefined}
       data-page-skeleton-loading={animated || undefined}
       data-skeleton-kind="settings"

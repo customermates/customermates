@@ -83,10 +83,7 @@ const ConnectionsPageViewContent = observer(({ inbox, api }: Props) => {
   ];
 
   return (
-    <div
-      className="animate-page-result-in flex w-full max-w-3xl flex-col gap-8 motion-reduce:animate-none"
-      data-connections-page=""
-    >
+    <>
       {items.length > 2 ? (
         <SegmentedControl
           className="w-full min-w-0 sm:w-fit"
@@ -104,7 +101,7 @@ const ConnectionsPageViewContent = observer(({ inbox, api }: Props) => {
       {show("apps") ? <AiAppsSection /> : null}
 
       {show("keys") ? <ApiKeysSection /> : null}
-    </div>
+    </>
   );
 });
 

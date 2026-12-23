@@ -62,7 +62,7 @@ const WorkspacesPageViewContent = observer(({ leaves, workspaces }: Props) => {
   useSetTopBarActions(topBarActions);
 
   return (
-    <div className="animate-page-result-in flex w-full max-w-3xl flex-col gap-4 motion-reduce:animate-none">
+    <div className="flex flex-col gap-4">
       <p className="text-sm text-subdued">{t("Workspaces.listDescription")}</p>
 
       <AppCard>

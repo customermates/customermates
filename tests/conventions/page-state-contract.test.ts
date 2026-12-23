@@ -64,11 +64,11 @@ const pureSkeletons = [
   "app/[locale]/(protected)/w/[workspace]/dashboard/components/dashboard-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/dashboard/components/widget-skeletons.tsx",
   "app/[locale]/(protected)/w/[workspace]/inbox/components/inbox-page-skeleton.tsx",
-  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-resource-page-skeleton.tsx",
   "features/messaging/activities/activity-timeline-skeleton.tsx",
 ] as const;
 
 const featureSkeletons = [
+  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-resource-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-page-skeleton.tsx",
   "app/[locale]/(protected)/onboarding/wizard/components/onboarding-page-skeleton.tsx",

@@ -70,7 +70,7 @@ const WorkspaceGeneralViewContent = observer((props: Props) => {
   return (
     <>
       <AppForm store={store}>
-        <div className="animate-page-result-in flex w-full max-w-3xl flex-col gap-6 motion-reduce:animate-none">
+        <div className="flex flex-col gap-6">
           <div className="flex min-w-0 items-center gap-3">
             <WorkspaceAvatar
               companyId={workspace.companyId}
@@ -127,54 +127,54 @@ const WorkspaceGeneralViewContent = observer((props: Props) => {
           />
 
           <UnsavedChangesBar anchorScope="settings-general" editable={editable} placement="sticky" store={store} />
+        </div>
 
-          {publicLinks && !demo ? <PublicLinksSetting editable={editable} initial={publicLinks} /> : null}
+        {publicLinks && !demo ? <PublicLinksSetting editable={editable} initial={publicLinks} /> : null}
 
-          {brand && !demo ? <BrandingSetting editable={editable} initial={brand} workspaceName={name} /> : null}
+        {brand && !demo ? <BrandingSetting editable={editable} initial={brand} workspaceName={name} /> : null}
 
-          {demo ? null : (
-            <section aria-labelledby="settings-general-danger-zone" className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium" id="settings-general-danger-zone">
-                {t("Workspaces.dangerZone")}
-              </h2>
+        {demo ? null : (
+          <section aria-labelledby="settings-general-danger-zone" className="flex flex-col gap-3">
+            <h2 className="text-sm font-medium" id="settings-general-danger-zone">
+              {t("Workspaces.dangerZone")}
+            </h2>
 
+            <Alert
+              description={t("Workspaces.leaveDescription")}
+              role="note"
+              title={t("Workspaces.leave")}
+              variant="destructive"
+            >
+              <LeaveWorkspaceButton
+                className="mt-2"
+                id="settings-general-leave"
+                label={t("Workspaces.leave")}
+                refusal={leaveRefusal}
+                onClick={() => setConfirmingLeave(true)}
+              />
+
+              <LeaveWorkspaceReason className="mt-1" id="settings-general-leave" refusal={leaveRefusal} />
+            </Alert>
+
+            {workspace.isAdmin ? (
               <Alert
-                description={t("Workspaces.leaveDescription")}
+                description={t("Workspaces.deleteDescription")}
                 role="note"
-                title={t("Workspaces.leave")}
+                title={t("Workspaces.delete")}
                 variant="destructive"
               >
-                <LeaveWorkspaceButton
+                <DeleteWorkspaceButton
                   className="mt-2"
-                  id="settings-general-leave"
-                  label={t("Workspaces.leave")}
-                  refusal={leaveRefusal}
-                  onClick={() => setConfirmingLeave(true)}
+                  id="settings-general-delete"
+                  refusal={deleteRefusal}
+                  onClick={() => setConfirmingDelete(true)}
                 />
 
-                <LeaveWorkspaceReason className="mt-1" id="settings-general-leave" refusal={leaveRefusal} />
+                <DeleteWorkspaceReason className="mt-1" id="settings-general-delete" refusal={deleteRefusal} />
               </Alert>
-
-              {workspace.isAdmin ? (
-                <Alert
-                  description={t("Workspaces.deleteDescription")}
-                  role="note"
-                  title={t("Workspaces.delete")}
-                  variant="destructive"
-                >
-                  <DeleteWorkspaceButton
-                    className="mt-2"
-                    id="settings-general-delete"
-                    refusal={deleteRefusal}
-                    onClick={() => setConfirmingDelete(true)}
-                  />
-
-                  <DeleteWorkspaceReason className="mt-1" id="settings-general-delete" refusal={deleteRefusal} />
-                </Alert>
-              ) : null}
-            </section>
-          )}
-        </div>
+            ) : null}
+          </section>
+        )}
       </AppForm>
 
       <LeaveWorkspaceDialog

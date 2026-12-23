@@ -54,10 +54,7 @@ const AgentsPageViewContent = observer(({ availability, keys, runners, runs }: P
   };
 
   return (
-    <div
-      className="animate-page-result-in flex w-full max-w-4xl flex-col gap-8 motion-reduce:animate-none"
-      data-agents-page=""
-    >
+    <>
       <AgentRuntimeCards selected={selected} statuses={statuses} onSelect={setSelected} />
 
       <div data-agent-runtime-details={selected}>
@@ -71,7 +68,7 @@ const AgentsPageViewContent = observer(({ availability, keys, runners, runs }: P
       {runs ? <AgentRunsCard page={runs} /> : null}
 
       <AgentKeyModal />
-    </div>
+    </>
   );
 });
 

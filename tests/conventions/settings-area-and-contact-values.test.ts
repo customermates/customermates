@@ -126,6 +126,32 @@ describe("rules 43 and 51: the Settings area names and Billing", () => {
   });
 });
 
+const SETTINGS_PAGE_SOURCES = [
+  "app/[locale]/(protected)/w/[workspace]/settings/",
+  "components/agent-keys/",
+  "components/forms/settings-form-skeleton.tsx",
+];
+const BILLING_SOURCES = "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/";
+const OWN_COLUMN_WIDTH = /(?:^|\s)max-w-[34]xl(?:\s|$)/;
+
+describe("the settings pages share one column", () => {
+  it("takes the width of the column from SettingsPage, never from a class of its own", () => {
+    const sources = PRODUCT_SOURCES.filter(
+      ({ file }) =>
+        SETTINGS_PAGE_SOURCES.some((prefix) => file.startsWith(prefix)) && !file.startsWith(BILLING_SOURCES),
+    );
+    expectNoFindings(literalFindings(sources, OWN_COLUMN_WIDTH));
+  });
+
+  it("recognizes a width of its own and leaves the size of a dialog alone", () => {
+    const source = sourceFromText(
+      "settings.tsx",
+      'const a = <div className="flex w-full max-w-4xl flex-col" />;\nconst b = <AppModal size="3xl" />;',
+    );
+    expect(literalFindings([source], OWN_COLUMN_WIDTH).map(({ line }) => line)).toEqual([1]);
+  });
+});
+
 const CONTACT_HREF_OWNER = "core/utils/contact-href.ts";
 const CONTACT_SCHEME = /^(?:mailto|tel):/i;
 
