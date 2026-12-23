@@ -323,7 +323,9 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                   }
                 >
                   {header.isPlaceholder ? null : (
-                    <div className="-ml-2 flex min-w-0 items-center gap-1 overflow-hidden pl-2">
+                    <div
+                      className={cn("-ml-2 flex min-w-0 items-center gap-1 pl-2", !isSelectionCol && "overflow-hidden")}
+                    >
                       {canSort ? (
                         <Button
                           className="-ml-2 h-8 min-w-0 shrink justify-start !px-2 font-medium uppercase tracking-wide text-muted-foreground"
@@ -355,7 +357,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                           )}
                         </Button>
                       ) : (
-                        <span className="min-w-0 truncate">
+                        <span className={cn("min-w-0", !isSelectionCol && "truncate")}>
                           {flexRender(header.column.columnDef.header, header.getContext())}
                         </span>
                       )}
