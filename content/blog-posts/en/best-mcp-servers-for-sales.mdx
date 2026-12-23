@@ -39,8 +39,8 @@ Disclosure: Customermates, a source-available CRM with its own MCP server, publi
   </SummaryItem>
   <SummaryItem label="Large organizations">
     Salesforce Hosted MCP Servers are the most controllable, but an admin has
-    to enable them, create an External Client App and run Enterprise Edition or
-    above.
+    to enable them, create an External Client App and switch on usage-based
+    billing. They start with Starter Suite.
   </SummaryItem>
   <SummaryItem label="Email">
     Gmail's server is a developer preview without a send tool. Microsoft's Work
@@ -71,7 +71,7 @@ The fit test is a small client-facing team: a few seats, long email histories, n
 | 2 | Pipedrive MCP | Pipeline-first sales teams on any Pipedrive plan | Delete is not documented; usage counts against plan token limits |
 | 3 | Attio MCP | A custom data model with lists, notes and tasks | Deletes only tasks, comments and saved views (checked on 23 December 2026); one SQL tool is not on every plan |
 | 4 | Customermates MCP (publisher) | Small client-facing teams that want conversations beside the records, with a self-hostable Community Edition | Messaging tools need Pro in the cloud; no field-level permissions; no sequences, telephony or invoicing |
-| 5 | Salesforce Hosted MCP Servers | Organizations that already run Salesforce and have admins | Needs an admin, an External Client App and Enterprise Edition or above |
+| 5 | Salesforce Hosted MCP Servers | Organizations that already run Salesforce and have admins | Needs an admin, an External Client App and usage-based billing; from Starter Suite |
 | 6 | Microsoft Work IQ MCP | Outlook mail, calendar and Teams inside a Microsoft 365 tenant | A Global Administrator sets it up, plus a usage-based billing plan in Copilot Studio |
 | 7 | Gmail MCP server (Google) | Reading threads and drafting replies in Gmail | Developer preview; no send or delete tool listed; needs your own Google Cloud project |
 | 8 | n8n instance-level MCP server | Running fixed workflows you built, from an AI client | Not a data source: it reaches only the workflows you enable |
@@ -181,7 +181,7 @@ It depends on the server. Google's Gmail server lists no send tool, only drafts 
 </FaqItem>
 
 <FaqItem question="Are MCP servers free?">
-The servers themselves are not the main cost. HubSpot's is available to all accounts, Pipedrive's to every plan within plan token limits and Customermates' on every plan with Free-plan request limits. Salesforce's needs Enterprise Edition or above and usage billing, Microsoft's Work IQ needs a Copilot Studio billing plan, and your AI client has its own subscription.
+The servers themselves are not the main cost. HubSpot's is available to all accounts, Pipedrive's to every plan within plan token limits and Customermates' on every plan with Free-plan request limits. Salesforce's needs Starter Suite or above and usage-based billing (checked on 23 December 2026), Microsoft's Work IQ needs a Copilot Studio billing plan, and your AI client has its own subscription.
 </FaqItem>
 
 <FaqItem question="Are community MCP servers safe for client data?">

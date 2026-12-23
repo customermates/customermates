@@ -39,8 +39,8 @@ Transparencia: Customermates, un CRM con el código fuente disponible y su propi
   </SummaryItem>
   <SummaryItem label="Organizaciones grandes">
     Los Salesforce Hosted MCP Servers son los más controlables, pero un
-    administrador tiene que activarlos y crear una External Client App, y hace
-    falta la edición Enterprise o superior.
+    administrador tiene que activarlos, crear una External Client App y
+    habilitar la facturación por uso. Empiezan en Starter Suite.
   </SummaryItem>
   <SummaryItem label="Correo">
     El servidor de Gmail es una versión preliminar sin herramienta de envío. El
@@ -73,7 +73,7 @@ El criterio es un equipo pequeño que trata directamente con clientes: pocos pue
 | 2 | MCP de Pipedrive | Equipos de ventas centrados en el pipeline, con cualquier plan de Pipedrive | El borrado no está documentado; el uso cuenta contra los límites de tokens del plan |
 | 3 | MCP de Attio | Un modelo de datos propio con listas, notas y tareas | Solo borra tareas, comentarios y vistas guardadas (comprobado el 23 de diciembre de 2026); una herramienta SQL no está en todos los planes |
 | 4 | MCP de Customermates (editor) | Equipos pequeños con clientes que quieren las conversaciones junto a los registros, con una edición Community autoalojable | Las herramientas de mensajería exigen Pro en la nube; sin permisos a nivel de campo; sin secuencias, telefonía ni facturación |
-| 5 | Salesforce Hosted MCP Servers | Organizaciones que ya usan Salesforce y tienen administradores | Exige un administrador, una External Client App y la edición Enterprise o superior |
+| 5 | Salesforce Hosted MCP Servers | Organizaciones que ya usan Salesforce y tienen administradores | Exige un administrador, una External Client App y facturación por uso; desde Starter Suite |
 | 6 | Microsoft Work IQ MCP | Correo de Outlook, calendario y Teams dentro de un tenant de Microsoft 365 | Lo configura un administrador global, más un plan de facturación por uso en Copilot Studio |
 | 7 | Servidor MCP de Gmail (Google) | Leer hilos y redactar respuestas en Gmail | Versión preliminar para desarrolladores; sin herramienta de envío ni de borrado; exige tu propio proyecto de Google Cloud |
 | 8 | Servidor MCP de instancia de n8n | Lanzar desde un cliente de IA flujos de trabajo fijos que has montado | No es una fuente de datos: solo alcanza los flujos que habilitas |
@@ -183,7 +183,7 @@ Depende del servidor. El servidor de Gmail de Google no lista ninguna herramient
 </FaqItem>
 
 <FaqItem question="¿Son gratis los servidores MCP?">
-Los servidores en sí no son el coste principal. El de HubSpot está disponible para todas las cuentas, el de Pipedrive para todos los planes dentro de los límites de tokens y el de Customermates para todos los planes con los límites de solicitudes del plan gratuito. El de Salesforce exige la edición Enterprise o superior y facturación por uso, Work IQ de Microsoft un plan de facturación en Copilot Studio, y tu cliente de IA tiene su propia suscripción.
+Los servidores en sí no son el coste principal. El de HubSpot está disponible para todas las cuentas, el de Pipedrive para todos los planes dentro de los límites de tokens y el de Customermates para todos los planes con los límites de solicitudes del plan gratuito. El de Salesforce exige Starter Suite o superior y facturación por uso (comprobado el 23 de diciembre de 2026), Work IQ de Microsoft un plan de facturación en Copilot Studio, y tu cliente de IA tiene su propia suscripción.
 </FaqItem>
 
 <FaqItem question="¿Son seguros los servidores MCP de la comunidad para datos de clientes?">

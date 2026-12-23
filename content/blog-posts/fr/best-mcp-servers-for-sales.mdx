@@ -40,8 +40,8 @@ Transparence : Customermates, un CRM à code source disponible doté de son pro
   </SummaryItem>
   <SummaryItem label="Grandes organisations">
     Les Salesforce Hosted MCP Servers sont les plus contrôlables, mais un
-    administrateur doit les activer, créer une External Client App, et il faut
-    l’édition Enterprise ou supérieure.
+    administrateur doit les activer, créer une External Client App et mettre en
+    place la facturation à l’usage. Ils commencent avec Starter Suite.
   </SummaryItem>
   <SummaryItem label="E-mail">
     Le serveur de Gmail est une préversion sans outil d’envoi. Le serveur Work
@@ -74,7 +74,7 @@ Le critère est une petite équipe au contact des clients : quelques postes, de
 | 2 | MCP de Pipedrive | Les équipes commerciales centrées sur le pipeline, quelle que soit la formule Pipedrive | La suppression n’est pas documentée ; l’usage compte dans les limites de jetons de la formule |
 | 3 | MCP d’Attio | Un modèle de données personnalisé avec listes, notes et tâches | Ne supprime que les tâches, les commentaires et les vues enregistrées (vérifié le 23 décembre 2026) ; un outil SQL n’existe pas dans toutes les formules |
 | 4 | MCP de Customermates (éditeur de cette page) | Les petites équipes au contact des clients qui veulent les conversations à côté des fiches, avec une Community Edition auto-hébergeable | Les outils de messagerie exigent Pro dans le cloud ; pas de permissions au niveau du champ ; ni séquences, ni téléphonie, ni facturation |
-| 5 | Salesforce Hosted MCP Servers | Les organisations qui utilisent déjà Salesforce et ont des administrateurs | Exige un administrateur, une External Client App et l’édition Enterprise ou supérieure |
+| 5 | Salesforce Hosted MCP Servers | Les organisations qui utilisent déjà Salesforce et ont des administrateurs | Exige un administrateur, une External Client App et la facturation à l’usage. À partir de Starter Suite |
 | 6 | Microsoft Work IQ MCP | E-mails Outlook, agenda et Teams dans un tenant Microsoft 365 | Configuré par un administrateur général, plus un plan de facturation à l’usage dans Copilot Studio |
 | 7 | Serveur MCP de Gmail (Google) | Lire des fils de discussion et rédiger des réponses dans Gmail | Préversion pour développeurs ; aucun outil d’envoi ni de suppression listé ; exige votre propre projet Google Cloud |
 | 8 | Serveur MCP d’instance de n8n | Lancer depuis un client IA des workflows fixes que vous avez construits | Pas une source de données : il n’atteint que les workflows que vous activez |
@@ -184,7 +184,7 @@ Cela dépend du serveur. Le serveur Gmail de Google ne liste aucun outil d’env
 </FaqItem>
 
 <FaqItem question="Les serveurs MCP sont-ils gratuits ?">
-Les serveurs eux-mêmes ne sont pas le principal coût. Celui de HubSpot est ouvert à tous les comptes, celui de Pipedrive à toutes les formules dans la limite des jetons, et celui de Customermates à toutes les formules avec les limites de requêtes de la formule gratuite. Celui de Salesforce exige l’édition Enterprise ou supérieure et une facturation à l’usage, Work IQ de Microsoft un plan de facturation dans Copilot Studio, et votre client IA a son propre abonnement.
+Les serveurs eux-mêmes ne sont pas le principal coût. Celui de HubSpot est ouvert à tous les comptes, celui de Pipedrive à toutes les formules dans la limite des jetons, et celui de Customermates à toutes les formules avec les limites de requêtes de la formule gratuite. Celui de Salesforce exige Starter Suite ou une édition supérieure et une facturation à l’usage (vérifié le 23 décembre 2026), Work IQ de Microsoft un plan de facturation dans Copilot Studio, et votre client IA a son propre abonnement.
 </FaqItem>
 
 <FaqItem question="Les serveurs MCP communautaires sont-ils sûrs pour des données clients ?">
