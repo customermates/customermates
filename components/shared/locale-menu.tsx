@@ -8,6 +8,7 @@ import { Globe } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { rememberVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { Button } from "@/components/ui/button";
 import { useNavigationGuard } from "@/core/stores/navigation-guard.context";
 import { cn } from "@/core/utils/cn";
@@ -23,6 +24,7 @@ import {
 import { contentLocaleCookie } from "@/i18n/locale-preference";
 import { usePathname } from "@/i18n/navigation";
 import { preserveAdClickInHref } from "@/features/acquisition/ad-click-url";
+import { pathWithCampaign } from "@/features/acquisition/campaign-link";
 
 const LIST_MAX_HEIGHT = 288;
 const LIST_MIN_HEIGHT = 120;
@@ -71,11 +73,14 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
     };
   }, []);
 
+  function visitHref(locale: MarketingLocale): string {
+    const href = preserveAdClickInHref(buildLocalePath(locale, pathname), { search: window.location.search });
+    return pathWithCampaign(href, rememberVisitCampaign());
+  }
+
   function handleSelect(event: ReactMouseEvent<HTMLAnchorElement>, locale: MarketingLocale) {
     if (isContentLocale(locale)) document.cookie = contentLocaleCookie(locale);
-    const destination = preserveAdClickInHref(buildLocalePath(locale, pathname), {
-      search: window.location.search,
-    });
+    const destination = visitHref(locale);
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
       event.currentTarget.href = destination;
       return;
@@ -113,10 +118,8 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
     setPlacement({ maxHeight: Math.max(LIST_MIN_HEIGHT, Math.min(LIST_MAX_HEIGHT, room)), side: next });
   }
 
-  function preservePendingClick(event: ReactMouseEvent<HTMLAnchorElement>, locale: MarketingLocale) {
-    event.currentTarget.href = preserveAdClickInHref(buildLocalePath(locale, pathname), {
-      search: window.location.search,
-    });
+  function preserveVisit(event: ReactMouseEvent<HTMLAnchorElement>, locale: MarketingLocale) {
+    event.currentTarget.href = visitHref(locale);
   }
 
   return (
@@ -161,9 +164,9 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
               data-selected={isSelected}
               href={buildLocalePath(locale, pathname)}
               hrefLang={locale}
-              onAuxClick={(event) => preservePendingClick(event, locale)}
+              onAuxClick={(event) => preserveVisit(event, locale)}
               onClick={(event) => handleSelect(event, locale)}
-              onContextMenu={(event) => preservePendingClick(event, locale)}
+              onContextMenu={(event) => preserveVisit(event, locale)}
             >
               {appMode === "self-hosted" ? (
                 <span aria-hidden className="grid size-5 shrink-0 place-items-center leading-none">

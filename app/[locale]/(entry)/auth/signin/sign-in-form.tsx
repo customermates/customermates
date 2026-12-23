@@ -7,6 +7,7 @@ import { AuthMethodActions, AuthMethodTabs } from "./auth-method-tabs";
 
 import { SocialErrorToast } from "@/app/[locale]/(public)/auth/social-error-toast";
 
+import { usePathWithVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { AppLink } from "@/components/shared/app-link";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { FormInput } from "@/components/forms/form-input";
@@ -43,6 +44,9 @@ const SignInFormContent = observer((props: Props) => {
   const { isLoading } = signInStore;
   const isInvited = Boolean(onboardingIntent && inviterName);
   const workspace = workspaceName?.trim() ?? "";
+  const signUpPath = usePathWithVisitCampaign(
+    isInvited && onboardingIntent ? pathWithOnboardingIntent("/auth/signup", onboardingIntent) : "/auth/signup",
+  );
 
   useEffect(() => {
     if (signInStore.form.callbackURL !== callbackURL) signInStore.onInitOrRefresh({ callbackURL });
@@ -54,15 +58,7 @@ const SignInFormContent = observer((props: Props) => {
         <CardHeroHeader
           subtitle={t.rich("SignInForm.switchToSignUp", {
             registerLink: (chunks) => (
-              <AppLink
-                inheritSize
-                appearance="inline"
-                href={
-                  isInvited && onboardingIntent
-                    ? pathWithOnboardingIntent("/auth/signup", onboardingIntent)
-                    : "/auth/signup"
-                }
-              >
+              <AppLink inheritSize appearance="inline" href={signUpPath}>
                 {chunks}
               </AppLink>
             ),

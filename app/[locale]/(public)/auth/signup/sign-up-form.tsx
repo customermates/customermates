@@ -8,6 +8,7 @@ import { AuthMethodActions, AuthMethodTabs } from "@/app/[locale]/(entry)/auth/s
 import { SocialErrorToast } from "../social-error-toast";
 
 import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
+import { usePathWithVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { AppLink } from "@/components/shared/app-link";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { AppForm } from "@/components/forms/form-context";
@@ -41,6 +42,9 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
   const { isLoading, form } = signUpStore;
   const isInvited = Boolean(invitationIntent && inviterName);
   const workspace = workspaceName?.trim() ?? "";
+  const signInPath = usePathWithVisitCampaign(
+    invitationIntent ? pathWithOnboardingIntent("/auth/signin", invitationIntent) : "/auth/signin",
+  );
 
   useEffect(() => {
     if (signUpStore.form.onboardingIntent !== invitationIntent)
@@ -53,11 +57,7 @@ const SignUpFormContent = observer(({ invitationIntent, inviterName, socialProvi
         <CardHeroHeader
           subtitle={t.rich("SignUpForm.switchToSignIn", {
             signInLink: (chunks) => (
-              <AppLink
-                inheritSize
-                appearance="inline"
-                href={invitationIntent ? pathWithOnboardingIntent("/auth/signin", invitationIntent) : "/auth/signin"}
-              >
+              <AppLink inheritSize appearance="inline" href={signInPath}>
                 {chunks}
               </AppLink>
             ),

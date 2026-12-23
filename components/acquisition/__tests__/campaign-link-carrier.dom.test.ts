@@ -40,6 +40,50 @@ afterEach(() => {
   window.history.replaceState({}, "", "/");
 });
 
+describe("campaign of the visit", () => {
+  it("reaches the sign-up from a second page whose address no longer names it", () => {
+    window.history.pushState({}, "", "/de/pricing");
+    const anchor = link("/de/auth/signup?job=followup");
+
+    anchor.click();
+
+    expect(mocks.push).toHaveBeenCalledExactlyOnceWith(
+      "/auth/signup?job=followup&utm_source=google&utm_medium=cpc&from=%2Fde%2Fpricing",
+      { locale: "de" },
+    );
+  });
+
+  it("reaches the sign-in page, from which the visitor can still sign up", () => {
+    window.history.pushState({}, "", "/de/pricing");
+    const anchor = link("/de/auth/signin");
+
+    anchor.click();
+
+    expect(mocks.push).toHaveBeenCalledExactlyOnceWith("/auth/signin?utm_source=google&utm_medium=cpc", {
+      locale: "de",
+    });
+    expect(mocks.track).not.toHaveBeenCalled();
+  });
+
+  it("is replaced by the campaign of a newer address", () => {
+    window.history.pushState({}, "", "/de/pricing?utm_source=newsletter");
+    const anchor = link("/de/auth/signup");
+
+    anchor.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, button: 2 }));
+
+    expect(new URL(anchor.href).search).toBe("?utm_source=newsletter&from=%2Fde%2Fpricing");
+  });
+
+  it("stays off links to other pages", () => {
+    const pricing = link("/de/pricing");
+
+    pricing.click();
+
+    expect(new URL(pricing.href).search).toBe("");
+    expect(mocks.push).not.toHaveBeenCalled();
+  });
+});
+
 describe("sign-up link event", () => {
   it("counts a click on a sign-up link once, with the content page path and the goal but no click id", () => {
     const anchor = link("/de/auth/signup?job=workspace");

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { campaignParams, isSameSiteSignupLink, signupLinkFromPage, withCampaignParams } from "../campaign-link";
+import {
+  campaignParams,
+  isSameSiteCampaignLink,
+  isSameSiteSignupLink,
+  pathWithCampaign,
+  signupLinkFromPage,
+  withCampaignParams,
+} from "../campaign-link";
 
 const PAGE =
   "https://customermates.com/de/lp/crm-system?utm_source=google&utm_medium=cpc&utm_campaign=test&utm_content=test&utm_term=test&gclid=x";
@@ -91,5 +98,45 @@ describe("signup links from a marketing page", () => {
     expect(isSameSiteSignupLink("/de/auth/signup?utm_source=google", PAGE)).toBe(true);
     expect(isSameSiteSignupLink("https://demo.customermates.com/?utm_source=google", PAGE)).toBe(false);
     expect(isSameSiteSignupLink("/de/pricing", PAGE)).toBe(false);
+    expect(isSameSiteSignupLink("/de/auth/signin", PAGE)).toBe(false);
+  });
+});
+
+describe("a visit that moves on from the page of the ad", () => {
+  const secondPage = "https://customermates.com/de/pricing";
+  const campaign = campaignParams(new URL(PAGE).search);
+
+  it("keeps the campaign of the visit and names the page the signup was opened from", () => {
+    const out = new URL(signupLinkFromPage("/de/auth/signup?job=followup", secondPage, { campaign }));
+
+    expect(campaignParams(out.search)).toEqual(campaign);
+    expect(out.searchParams.get("from")).toBe("/de/pricing");
+    expect(out.searchParams.get("job")).toBe("followup");
+    expect(out.searchParams.get("gclid")).toBeNull();
+  });
+
+  it("carries the campaign to the sign-in page, whose signup link has no address of its own", () => {
+    const out = new URL(signupLinkFromPage("/de/auth/signin", PAGE));
+
+    expect(campaignParams(out.search)).toEqual(campaign);
+    expect(out.searchParams.get("from")).toBeNull();
+    expect(isSameSiteCampaignLink(out.toString(), PAGE)).toBe(true);
+  });
+
+  it("leaves a sign-in link without a campaign to its own navigation", () => {
+    expect(signupLinkFromPage("/de/auth/signin", secondPage)).toBe("/de/auth/signin");
+    expect(isSameSiteCampaignLink("/de/auth/signin", secondPage)).toBe(false);
+    expect(isSameSiteCampaignLink("/de/auth/signup", secondPage)).toBe(true);
+    expect(isSameSiteCampaignLink("https://example.com/auth/signin?utm_source=google", secondPage)).toBe(false);
+  });
+
+  it("puts the campaign on the same page in another language and keeps what the path already has", () => {
+    expect(pathWithCampaign("/en/lp?gclid=x&cm_ads_pending=1#faq", [["utm_source", "google"]])).toBe(
+      "/en/lp?gclid=x&cm_ads_pending=1&utm_source=google#faq",
+    );
+    expect(pathWithCampaign("/en/pricing?utm_source=newsletter", [["utm_source", "google"]])).toBe(
+      "/en/pricing?utm_source=newsletter",
+    );
+    expect(pathWithCampaign("/en/pricing", [])).toBe("/en/pricing");
   });
 });
