@@ -80,6 +80,15 @@ describe("useMarketingAccountState", () => {
     expect(mocks.readAccountState).not.toHaveBeenCalled();
   });
 
+  it("keeps the account it knows on a page without the lookup, such as the docs", async () => {
+    document.cookie = `${SESSION_HINT_COOKIE_NAME}=1; Path=/`;
+    mocks.readAccountState.mockResolvedValue({ state: "allowed", profile: PROFILE });
+    await render({ pathname: "/pricing" });
+
+    expect((await render({ enabled: false, pathname: "/docs" })).accountState).toBe("allowed");
+    expect(mocks.readAccountState).toHaveBeenCalledOnce();
+  });
+
   it("uses a server-resolved account as given and never posts the lookup from that page", async () => {
     document.cookie = `${SESSION_HINT_COOKIE_NAME}=1; Path=/`;
     document.documentElement.setAttribute("data-session-hint", "");

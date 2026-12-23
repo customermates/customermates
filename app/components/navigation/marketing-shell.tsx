@@ -27,7 +27,13 @@ export function MarketingShell({ account: knownAccount, appMode, children, githu
   const { accountState, markSignedOut, profile } = useMarketingAccountState(knownAccount, !isDocs, pathname);
   const onboardingIntent = useOnboardingIntentFromLocation(pathname);
 
-  if (isDocs) return <DocsShell appMode={appMode}>{children}</DocsShell>;
+  if (isDocs) {
+    return (
+      <DocsShell accountState={accountState} appMode={appMode}>
+        {children}
+      </DocsShell>
+    );
+  }
 
   return (
     <PublicScrollport

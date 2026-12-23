@@ -1,5 +1,6 @@
 "use client";
 
+import type { AccountState } from "@/features/auth/account-state";
 import type { AppMode } from "@/core/config/environment";
 
 import { useMemo } from "react";
@@ -21,10 +22,16 @@ import { HeaderTrialLink } from "@/app/components/public-navigation/header-trial
 import { ShellHeader } from "@/app/components/shell-header";
 import { LocaleMenu } from "@/components/shared/locale-menu";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
+import { cn } from "@/core/utils/cn";
 
 import { isDocItemActive, normalizeDocsPath, useDocGroups } from "./docs-sidebar";
 
-export function DocsTopBar({ appMode }: { appMode: AppMode }) {
+type Props = {
+  accountState: AccountState;
+  appMode: AppMode;
+};
+
+export function DocsTopBar({ accountState, appMode }: Props) {
   const t = useTranslations();
   const pathname = usePathname();
   const groups = useDocGroups();
@@ -38,6 +45,8 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
   }, [pathname, groups]);
 
   const rootLabel = t("DocsSidebar.introduction");
+  const hasPageTitle = activeTitle !== null && activeTitle !== rootLabel;
+  const offersTrial = appMode === "cloud" && accountState === "unauthenticated";
 
   return (
     <ShellHeader
@@ -47,13 +56,13 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
 
           <ThemeSwitcher />
 
-          {appMode === "cloud" ? <HeaderTrialLink /> : null}
+          {offersTrial ? <HeaderTrialLink shortLabelBelow="lg" /> : null}
         </div>
       }
     >
       <Breadcrumb aria-label={t("Common.ariaLabels.breadcrumb")} className="min-w-0">
         <BreadcrumbList className="flex-nowrap">
-          <BreadcrumbItem className="shrink-0">
+          <BreadcrumbItem className={cn("shrink-0", hasPageTitle && "max-lg:hidden")}>
             {activeTitle ? (
               <BreadcrumbLink asChild>
                 <IntlLink href="/docs">{rootLabel}</IntlLink>
@@ -63,9 +72,9 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
             )}
           </BreadcrumbItem>
 
-          {activeTitle && activeTitle !== rootLabel && (
+          {hasPageTitle && (
             <>
-              <BreadcrumbSeparator className="shrink-0" />
+              <BreadcrumbSeparator className="shrink-0 max-lg:hidden" />
 
               <BreadcrumbItem className="min-w-0">
                 <BreadcrumbPage className="truncate">{activeTitle}</BreadcrumbPage>
