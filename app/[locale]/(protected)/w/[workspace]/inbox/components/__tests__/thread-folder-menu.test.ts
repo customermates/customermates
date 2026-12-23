@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { EmailFolder } from "@/ee/messaging/email-folders";
 
-import { createElement } from "react";
+import { createElement, isValidElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RefreshCw } from "lucide-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -66,8 +66,12 @@ function render(actions: (typeof RESYNC)[] = []) {
   harness.items = [];
   return renderToStaticMarkup(createElement(ThreadFolderMenu, { actions }));
 }
-const titleOf = (item: { children: ReactNode }) =>
-  renderToStaticMarkup(createElement("i", null, item.children)).replaceAll(/<[^>]*>/g, "");
+function textOf(node: ReactNode): string {
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  return typeof node === "string" ? node : "";
+}
+const titleOf = (item: { children: ReactNode }) => textOf(item.children);
 const titles = () => harness.items.map(titleOf);
 
 beforeEach(() => {
