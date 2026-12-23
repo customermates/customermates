@@ -1,9 +1,9 @@
 import type { Page } from "@playwright/test";
 
-import { publicPath } from "./app-paths";
+import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
 import { anonymous } from "./view-sharing-helpers";
-import { e2eAppMode } from "./workspace-switching";
+import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
 const THEMES = ["light", "dark"] as const;
 
@@ -174,6 +174,36 @@ test.describe("public navbar", () => {
     }
   });
 
+  test("keeps the trial one tap away on a phone and above the docs", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const trial = page.locator("[data-header-trial]");
+      const label = trial.locator("span").filter({ visible: true });
+
+      for (const width of [360, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(publicPath("/pricing"));
+        await expect(trial).toBeVisible();
+        await expect(label).toHaveText("Try free");
+        expect(
+          await page
+            .locator("[data-public-scrollport] > header")
+            .evaluate((header) => header.scrollWidth - header.clientWidth),
+        ).toBe(0);
+      }
+
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(publicPath("/docs/quickstart"));
+      await expect(label).toHaveText("Start free trial");
+      await clickHydrated(trial);
+      await expect(page).toHaveURL(publicUrlPattern("/auth/signup"));
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("stays solid so cards scrolled under it do not show through", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
@@ -261,6 +291,31 @@ test.describe("public page third parties", () => {
       await page.goto("/en?aff=e2e-referral");
 
       await expect.poll(() => requested.includes("https://lmsqueezy.com/affiliate.js")).toBe(true);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
+test.describe("links to a section of a public page", () => {
+  test("open the page at that section on a full load and on a click in the menu", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const productMenu = page.locator('[data-public-nav-trigger="product"]');
+      const allFeatures = page.locator("#all-features h2");
+      await page.setViewportSize({ width: 1440, height: 900 });
+
+      await page.goto(`${publicPath("/features")}#all-features`);
+      await expectHydrated(productMenu);
+      await expect(allFeatures).toBeInViewport();
+
+      await page.goto(publicPath("/pricing"));
+      await clickHydrated(productMenu);
+      await page.getByRole("link", { name: "All features", exact: true }).click();
+      await expect(page).toHaveURL(/\/en\/features#all-features$/);
+      await expect(allFeatures).toBeInViewport();
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();
