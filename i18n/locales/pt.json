@@ -2012,6 +2012,7 @@
       "chatThreadRequired": "Esta é uma conversa por e-mail. Envie um e-mail para respondê-la, em vez de uma mensagem de chat.",
       "connectedAccountEmailChangeRequired": "Informe uma assinatura, configurações de e-mail ou ambas.",
       "connectedAccountNotFound": "ID do canal não encontrado ou inacessível.",
+      "contactInquiryNotDelivered": "Não foi possível enviar a mensagem. Tente novamente em alguns minutos.",
       "customFieldInvalidDate": "O valor da data é inválido. Deve estar no formato de data ISO 8601 (por exemplo, 2024-01-15) ou no formato de data e hora ISO 8601 (por exemplo, 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "A visualização Todas não pode ser renomeada. Omita name e atualize apenas as configurações de estado solicitadas. Leia config para ver as configurações compatíveis e list para ver o estado atual antes de tentar novamente.",
       "dataViewNameMismatch": "O nome não corresponde a esta visualização salva. Leia a visualização e confirme o nome exato antes de excluí-la.",

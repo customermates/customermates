@@ -114,6 +114,7 @@ export enum CustomErrorCode {
   legalNoticeNotDelivered = "legalNoticeNotDelivered",
   termsNotAgreed = "termsNotAgreed",
   privacyAcknowledgementRequired = "privacyAcknowledgementRequired",
+  contactInquiryNotDelivered = "contactInquiryNotDelivered",
   invalidChannelValue = "invalidChannelValue",
   channelAlreadyLinked = "channelAlreadyLinked",
   customFieldInvalidDate = "customFieldInvalidDate",

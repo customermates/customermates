@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
-import { interactorFailureStatus } from "@/core/validation/validation.utils";
+import { interactorFailureKind, interactorFailureStatus } from "@/core/validation/validation.utils";
 
 vi.mock("@/env", () => ({ env: { RESEND_OPERATOR_EMAIL: "operator@example.test", NODE_ENV: "test" } }));
 vi.mock("next-intl/server", () => ({
@@ -103,9 +103,45 @@ describe("public contact inquiry", () => {
     expect(SendContactInquirySchema.safeParse({ ...inquiry, message: "First line\nSecond line" }).success).toBe(true);
   });
 
-  it("does not report an inquiry as sent when the mail provider rejected it", async () => {
+  it("lets the operator answer the visitor directly", async () => {
+    await built.interactor.invoke(inquiry, "visitor-a");
+
+    expect(built.send).toHaveBeenCalledWith(expect.objectContaining({ replyTo: inquiry.email }));
+  });
+
+  it("keeps the visitor's name, which the subject carries, out of the app log", async () => {
+    await built.interactor.invoke(inquiry, "visitor-a");
+
+    expect(built.send).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: "Contact inquiry from Ada Lovelace",
+        kind: "contact-inquiry",
+        subjectIsPrivate: true,
+      }),
+    );
+  });
+
+  it("does not use up a try for a form with a mistake", async () => {
+    for (let count = 0; count < CONTACT_INQUIRY_LIMITS.overall.capacity; count += 1) {
+      const refused = await built.interactor.invoke({ ...inquiry, email: "ada" }, "visitor-a");
+      expect(!refused.ok && interactorFailureStatus(refused.error)).toBe(400);
+    }
+
+    expect((await built.interactor.invoke(inquiry, "visitor-a")).ok).toBe(true);
+  });
+
+  it("answers with a message the visitor can read when the mail provider rejected the inquiry", async () => {
     const rejected = build(false);
 
-    await expect(rejected.interactor.invoke(inquiry, "visitor-a")).rejects.toThrow("rejected by the mail provider");
+    const refused = await rejected.interactor.invoke(inquiry, "visitor-a");
+
+    expect(!refused.ok && interactorFailureKind(refused.error)).toBe("unavailable");
+    expect(!refused.ok && refused.error.issues.map((issue) => issue.message)).toEqual(["contactInquiryNotDelivered"]);
+  });
+
+  it("answers with the inquiry alone, without the key of the visitor", async () => {
+    const result = await built.interactor.invoke(inquiry, "visitor-a");
+
+    expect(result.ok && result.data).toEqual(inquiry);
   });
 });

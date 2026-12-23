@@ -607,7 +607,7 @@ export class AuthService {
       to: args.to,
       subject,
       kind: "verification-code",
-      subjectCarriesCode: true,
+      subjectIsPrivate: true,
       react: React.createElement(VerifyEmail, {
         locale,
         layoutCopy,

@@ -2012,6 +2012,7 @@
       "chatThreadRequired": "Dit is een e-mailgesprek. Stuur een e-mail om erop te antwoorden in plaats van een chatbericht.",
       "connectedAccountEmailChangeRequired": "Geef een handtekening, e-mailinstellingen of beide mee.",
       "connectedAccountNotFound": "Kanaal-ID niet gevonden of niet toegankelijk.",
+      "contactInquiryNotDelivered": "Het bericht kon niet worden verzonden. Probeer het over een paar minuten opnieuw.",
       "customFieldInvalidDate": "De datumwaarde is ongeldig. Gebruik het ISO 8601-datumformaat (bijv. 2024-01-15) of het ISO 8601-datum-tijdformaat (bijv. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "De weergave Alle kan niet worden hernoemd. Laat name weg en werk alleen de gevraagde state-instellingen bij. Lees config voor ondersteunde instellingen en list voor de huidige status voordat je het opnieuw probeert.",
       "dataViewNameMismatch": "De naam komt niet overeen met deze opgeslagen weergave. Lees de weergave en bevestig de exacte naam voordat je deze verwijdert.",

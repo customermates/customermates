@@ -173878,6 +173878,7 @@
                         "legalNoticeNotDelivered",
                         "termsNotAgreed",
                         "privacyAcknowledgementRequired",
+                        "contactInquiryNotDelivered",
                         "invalidChannelValue",
                         "channelAlreadyLinked",
                         "customFieldInvalidDate",

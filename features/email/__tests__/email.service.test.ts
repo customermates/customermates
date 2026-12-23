@@ -53,7 +53,7 @@ describe("EmailService", () => {
     consoleLog.mockRestore();
   });
 
-  it("logs the kind and the recipient domain, never the subject, when a mail whose subject carries a code is rejected", async () => {
+  it("logs the kind and the recipient domain, never the subject, when a mail with a private subject is rejected", async () => {
     const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
     resendSend.mockResolvedValue({ data: null, error: { name: "validation_error", message: "Invalid sender" } });
 
@@ -61,7 +61,7 @@ describe("EmailService", () => {
       ...email,
       subject: "402179 is your Customermates confirmation code",
       kind: "verification-code",
-      subjectCarriesCode: true,
+      subjectIsPrivate: true,
     });
 
     expect(sent).toBe(false);

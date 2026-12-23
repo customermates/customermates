@@ -2012,6 +2012,7 @@
       "chatThreadRequired": "Dies ist ein E-Mail-Verlauf. Antworte darauf mit einer E-Mail statt mit einer Chatnachricht.",
       "connectedAccountEmailChangeRequired": "Übergib eine Signatur, E-Mail-Einstellungen oder beides.",
       "connectedAccountNotFound": "Kanal-ID nicht gefunden oder nicht zugänglich.",
+      "contactInquiryNotDelivered": "Die Nachricht konnte nicht gesendet werden. Bitte in ein paar Minuten erneut versuchen.",
       "customFieldInvalidDate": "Der Datumswert ist ungültig. Muss im ISO 8601 Datumsformat sein (z.B. 2024-01-15) oder im ISO 8601 Datums-/Zeitformat (z.B. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "Die Ansicht Alle kann nicht umbenannt werden. Lasse name weg und ändere nur die angeforderten Einstellungen in state. Lies vor einem erneuten Versuch config für unterstützte Einstellungen und list für den aktuellen Zustand.",
       "dataViewNameMismatch": "Der Name stimmt nicht mit dieser gespeicherten Ansicht überein. Lies die Ansicht und bestätige ihren genauen Namen vor dem Löschen.",

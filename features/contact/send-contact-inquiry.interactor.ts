@@ -2,15 +2,16 @@ import type { EmailService } from "@/features/email/email.service";
 import type { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 
 import { createElement } from "react";
+import { z } from "zod";
 
 import { SendContactInquirySchema, type SendContactInquiryData } from "./send-contact-inquiry.schema";
 
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
 import { Validate } from "@/core/decorators/validate.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
-import { failRateLimit } from "@/core/validation/interactor-failure-server";
+import { failRateLimit, failUnavailable } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import type { Validated } from "@/core/validation/validation.utils";
+import type { Data, Validated } from "@/core/validation/validation.utils";
 import ContactInquiry from "@/components/emails/contact-inquiry";
 import { DEFAULT_EMAIL_LAYOUT_COPY } from "@/components/emails/base/email-layout-copy";
 import { env } from "@/env";
@@ -23,6 +24,9 @@ export const CONTACT_INQUIRY_LIMITS = {
 
 const OVERALL_KEY = "contact-inquiries";
 
+const InvocationSchema = SendContactInquirySchema.extend({ visitor: z.string().nullable() });
+type SendContactInquiryInvocation = Data<typeof InvocationSchema>;
+
 export type ContactInquiryLimiters = { perVisitor: TokenBucketRateLimiter; overall: TokenBucketRateLimiter };
 
 @SystemInteractor
@@ -33,30 +37,34 @@ export class SendContactInquiryInteractor {
   ) {}
 
   async invoke(data: SendContactInquiryData, visitor: string | null): Validated<SendContactInquiryData> {
+    return this.send({ ...data, visitor });
+  }
+
+  @Validate(InvocationSchema)
+  @ValidateOutput(SendContactInquirySchema)
+  private async send(data: SendContactInquiryInvocation): Validated<SendContactInquiryData> {
+    const { visitor, ...inquiry } = data;
     const visitorAllowed = visitor === null || this.limiters.perVisitor.admit(visitor).allowed;
     if (!visitorAllowed || !this.limiters.overall.admit(OVERALL_KEY).allowed)
       return failRateLimit(CustomErrorCode.tooManyRequests);
 
-    return this.send(data);
-  }
-
-  @Validate(SendContactInquirySchema)
-  @ValidateOutput(SendContactInquirySchema)
-  private async send(data: SendContactInquiryData): Validated<SendContactInquiryData> {
     const sent = await this.emailService.send({
       to: env.RESEND_OPERATOR_EMAIL,
-      subject: `Contact inquiry from ${data.name}`,
+      replyTo: inquiry.email,
+      subject: `Contact inquiry from ${inquiry.name}`,
+      kind: "contact-inquiry",
+      subjectIsPrivate: true,
       react: createElement(ContactInquiry, {
-        name: data.name,
-        email: data.email,
-        company: data.company,
+        name: inquiry.name,
+        email: inquiry.email,
+        company: inquiry.company,
         layoutCopy: DEFAULT_EMAIL_LAYOUT_COPY,
         locale: DEFAULT_LOCALE,
-        message: data.message,
+        message: inquiry.message,
       }),
     });
-    if (!sent) throw new Error("The contact inquiry email was rejected by the mail provider");
+    if (!sent) return failUnavailable(CustomErrorCode.contactInquiryNotDelivered);
 
-    return { ok: true as const, data };
+    return { ok: true as const, data: inquiry };
   }
 }

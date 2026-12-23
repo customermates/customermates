@@ -13,7 +13,7 @@ type SendArgs = {
   replyTo?: string;
   deduplicationKey?: string;
   kind?: string;
-  subjectCarriesCode?: boolean;
+  subjectIsPrivate?: boolean;
 };
 
 type SendFailure = { name: string; message: string };
@@ -48,7 +48,7 @@ function log(message: string, details: Record<string, unknown>) {
 
 function describedEmail(args: SendArgs): Record<string, unknown> {
   const recipientDomain = args.to.split("@").at(-1);
-  if (args.subjectCarriesCode) return { kind: args.kind ?? "email", recipientDomain };
+  if (args.subjectIsPrivate) return { kind: args.kind ?? "email", recipientDomain };
   return { ...(args.kind ? { kind: args.kind } : {}), subject: args.subject, recipientDomain };
 }
 

@@ -2012,6 +2012,7 @@
       "chatThreadRequired": "To jest wątek e-mail. Aby w nim odpowiedzieć, wyślij e-mail zamiast wiadomości czatu.",
       "connectedAccountEmailChangeRequired": "Podaj podpis, ustawienia e-mail lub jedno i drugie.",
       "connectedAccountNotFound": "Nie znaleziono ID kanału lub brak do niego dostępu.",
+      "contactInquiryNotDelivered": "Nie udało się wysłać wiadomości. Spróbuj ponownie za kilka minut.",
       "customFieldInvalidDate": "Wartość daty jest nieprawidłowa. Musi mieć format daty ISO 8601 (np. 2024-01-15) lub format daty i godziny ISO 8601 (np. 2024-01-15T00:00:00Z).",
       "dataViewAllNameImmutable": "Widoku „Wszystkie” nie można przemianować. Pomiń nazwę i zaktualizuj tylko żądane ustawienia stanu. Przed ponowną próbą odczytaj config, aby poznać obsługiwane ustawienia, oraz list, aby poznać bieżący stan.",
       "dataViewNameMismatch": "Nazwa nie zgadza się z tym zapisanym widokiem. Przed usunięciem odczytaj widok i potwierdź jego dokładną nazwę.",
