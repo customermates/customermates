@@ -25,6 +25,7 @@ import { type RecordFileUpload, RecordFileUploadQueue } from "@/components/recor
 import { useFileDrop } from "@/components/shared/use-file-drop";
 import { WizardProgress } from "@/components/shared/wizard-progress";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { ItemActions, ItemActionsTrigger, ITEM_ACTIONS_TRIGGER_CLASS } from "@/components/ui/item-actions";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -125,7 +126,7 @@ const RecordFileRow = observer(function RecordFileRow({
           setEditing(true);
         }}
       >
-        <div className={cn(ROW_CLASS, file && "transition-colors hover:bg-foreground/5")}>
+        <div className={cn(ROW_CLASS, file && "transition-colors hover:bg-foreground/5", FOCUS_OPENER_CLASS)}>
           <FileTypeBadge
             mimeType={file?.mimeType}
             name={file?.name}
@@ -147,7 +148,8 @@ const RecordFileRow = observer(function RecordFileRow({
             ) : file ? (
               <button
                 ref={nameButton}
-                className="block w-full truncate text-left text-sm font-medium outline-none before:absolute before:inset-0 before:rounded-[inherit] focus-visible:before:ring-2 focus-visible:before:ring-ring/70 focus-visible:before:ring-inset"
+                data-opener
+                className="block w-full truncate text-left text-sm font-medium outline-none before:absolute before:inset-0"
                 data-record-file-name=""
                 type="button"
                 onClick={(event) => onOpen(event.currentTarget)}
@@ -406,7 +408,8 @@ export const RecordFileInput = observer(function RecordFileInput({
                     aria-describedby={fieldDescribedBy(domId, message)}
                     className={cn(
                       ROW_CLASS,
-                      "min-h-10 w-full text-left text-sm text-muted-foreground outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-inset",
+                      "min-h-10 w-full text-left text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground",
+                      FOCUS_EDGE_CLASS,
                     )}
                     data-invalid={hasError || undefined}
                     data-record-file-add=""

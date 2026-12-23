@@ -312,7 +312,7 @@ function ListNodeView({ data: { list } }: NodeProps<ListNode>) {
           ) : (
             <AppLink
               appearance="unstyled"
-              className="nodrag inline-flex rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+              className="nodrag inline-flex rounded-sm hover:underline"
               data-configure-node-count=""
               draggable={false}
               href={`/records/${list.type.id}`}
@@ -377,7 +377,7 @@ function AccountsNodeView({ data: { accounts } }: NodeProps<AccountsNode>) {
       <ConfigureNodeFooter>
         <AppLink
           appearance="unstyled"
-          className="nodrag inline-flex rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+          className="nodrag inline-flex rounded-sm hover:underline"
           draggable={false}
           href={CONNECTED_ACCOUNTS_HREF}
         >

@@ -22,7 +22,7 @@ describe("shared data-table resize contract", () => {
     expect(dataTableSource).toContain('canResize && "group/resize-header"');
     expect(handleSource).toContain("w-0.5 rounded-full bg-foreground/45");
     expect(handleSource).toContain("group-focus-visible/resize-handle:bg-foreground/70");
-    expect(handleSource).toContain("focus-visible:ring-foreground/50");
+    expect(handleSource).toContain("FOCUS_EDGE_CLASS,");
     expect(handleSource).toContain("any-pointer-coarse:w-6 any-pointer-coarse:opacity-100");
     expect(handleSource).not.toContain("resize-handle:bg-primary");
     expect(handleSource).not.toContain("ring-primary");

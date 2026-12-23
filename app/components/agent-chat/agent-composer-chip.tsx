@@ -17,7 +17,7 @@ export function AgentComposerChipRemove({ label, onRemove, ...props }: RemovePro
     <button
       {...props}
       aria-label={label}
-      className="-mr-0.5 grid size-3.5 shrink-0 place-items-center rounded-sm text-current/60 outline-hidden transition-colors hover:bg-foreground/10 hover:text-current focus-visible:ring-2 focus-visible:ring-ring"
+      className="-mr-0.5 grid size-3.5 shrink-0 place-items-center rounded-sm text-current/60 transition-colors hover:bg-foreground/10 hover:text-current"
       type="button"
       onClick={(event) => {
         event.stopPropagation();

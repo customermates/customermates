@@ -4,13 +4,15 @@ type ClassName = { conditions: string[]; utility: string };
 type Painted = "bg" | "text" | "border" | "ring" | "outline";
 
 const COLOURS: Record<Theme, ThemeColors> = { light: new ThemeColors("light"), dark: new ThemeColors("dark") };
-const SEPARATOR = /:(?![^[(]*[\])])/;
+const PARTS = /(?:\[[^\]]*\]|\([^)]*\)|[^:[(])+/g;
 const COLOUR_UTILITY = /^(bg|text|border|ring|outline)-([a-z][\w-]*)(?:\/(\d+))?$/;
 const WIDTHS: Record<"border" | "ring" | "outline", RegExp> = {
   border: /^border(?:-(\d+))?$/,
   ring: /^ring(?:-(?:\[)?(\d+)(?:px\])?)?$/,
   outline: /^outline(?:-(\d+))?$/,
 };
+const LINE_STYLE = /^outline-(solid|none|hidden)$/;
+const LINE_INSIDE = /^-outline-offset-\d+$/;
 const KEYBOARD = ["focus-visible"];
 
 export const THEMES = Object.keys(COLOURS) as Theme[];
@@ -28,7 +30,7 @@ export class ControlLook {
       .split(/\s+/)
       .filter(Boolean)
       .map((className) => {
-        const parts = className.split(SEPARATOR);
+        const parts = className.match(PARTS) ?? [];
         return { conditions: parts.slice(0, -1), utility: parts.at(-1) ?? "" };
       });
   }
@@ -42,20 +44,32 @@ export class ControlLook {
   /** How much the strongest keyboard mark differs from the same place without it. */
   keyboardMarkContrast(theme: Theme, ground: string): number {
     const page = COLOURS[theme].color(ground);
-    const fill = this.fill(theme, ground, KEYBOARD);
-    const line = this.has(/^outline-solid$/, theme) && this.width("outline", theme) > 0;
+    const fill = this.fill(theme, ground, []);
+    const line = this.keyboardLine(theme) > 0;
     const ring = this.width("ring", theme) > 0;
     return Math.max(
-      line ? this.difference("outline", theme, page) : 1,
+      line ? this.difference("outline", theme, this.has(LINE_INSIDE, theme) ? this.edge(theme, fill) : page) : 1,
       ring ? this.difference("ring", theme, this.has(/^ring-inset$/, theme) ? fill : page) : 1,
       this.width("border", theme) > 0 ? this.borderChange(theme, fill) : 1,
     );
+  }
+
+  /** The width of the line the keyboard draws, in pixels. The contrast mode of Windows drops every ring, a line stays. */
+  keyboardLine(theme: Theme, contrastMode = false): number {
+    const state = contrastMode ? [...KEYBOARD, "forced-colors"] : KEYBOARD;
+    const style = this.strongest(theme, state, (utility) => LINE_STYLE.exec(utility)?.[1] ?? null);
+    return style === "solid" ? this.width("outline", theme, state) : 0;
   }
 
   private fill(theme: Theme, ground: string, state: string[]): Color {
     const page = COLOURS[theme].color(ground);
     const wash = this.paint("bg", theme, state);
     return wash ? over(wash, page) : page;
+  }
+
+  private edge(theme: Theme, fill: Color): Color {
+    const border = this.width("border", theme) > 0 ? this.paint("border", theme, []) : null;
+    return border ? over(border, fill) : fill;
   }
 
   private borderChange(theme: Theme, fill: Color): number {
@@ -72,8 +86,8 @@ export class ControlLook {
     return this.matching(theme, KEYBOARD).some((entry) => utility.test(entry.utility));
   }
 
-  private width(kind: keyof typeof WIDTHS, theme: Theme): number {
-    const found = this.strongest(theme, KEYBOARD, (utility) => WIDTHS[kind].exec(utility));
+  private width(kind: keyof typeof WIDTHS, theme: Theme, state = KEYBOARD): number {
+    const found = this.strongest(theme, state, (utility) => WIDTHS[kind].exec(utility));
     return found ? Number(found[1] ?? 1) : 0;
   }
 

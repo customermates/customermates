@@ -31,6 +31,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  FOCUS_EDGE_CLASS,
+  FOCUS_FRAME_CLASS,
+  FOCUS_IN_FRAME_CLASS,
+  FOCUS_OPENER_CLASS,
+} from "@/components/ui/focus-line";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -42,6 +48,8 @@ import { DraftConflictBar } from "./draft-conflict-bar";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { defaultEmailSettings } from "@/ee/messaging/email-settings";
 import { isShortcutPress } from "@/components/keyboard/shortcut-registry";
+
+const ADDRESS_FIELD_CLASS = cn("min-h-7 border-0 bg-transparent p-0 text-sm shadow-none", FOCUS_IN_FRAME_CLASS);
 
 const COMPOSER_EMOJIS = [
   "😀",
@@ -281,7 +289,7 @@ export const ThreadReplyComposer = observer(
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
-                  className="focus-visible:ring-ring/50 min-w-0 rounded-md outline-none focus-visible:ring-[3px]"
+                  className={cn("min-w-0 rounded-md", FOCUS_EDGE_CLASS)}
                   disabled={isLoading || Boolean(threadComposeStore.newThreadTarget?.draftThreadId)}
                   type="button"
                 >
@@ -315,11 +323,7 @@ export const ThreadReplyComposer = observer(
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button
-                      className="focus-visible:ring-ring/50 min-w-0 rounded-md outline-none focus-visible:ring-[3px]"
-                      disabled={isLoading}
-                      type="button"
-                    >
+                    <button className={cn("min-w-0 rounded-md", FOCUS_EDGE_CLASS)} disabled={isLoading} type="button">
                       <AppChip interactive endContent={<ChevronDown className="size-3" />} variant="secondary">
                         {LINKEDIN_PRODUCT_LABELS[linkedinProduct]}
                       </AppChip>
@@ -387,7 +391,7 @@ export const ThreadReplyComposer = observer(
               <FormInputChips
                 arrayMode
                 ariaLabelledBy={`${recipientLabelId}-to`}
-                className="min-h-7 border-0 bg-transparent p-0 text-sm shadow-none focus-within:ring-0"
+                className={ADDRESS_FIELD_CLASS}
                 containerClassName="flex-1"
                 id="recipients"
                 label={null}
@@ -408,7 +412,7 @@ export const ThreadReplyComposer = observer(
                   <FormInputChips
                     arrayMode
                     ariaLabelledBy={`${recipientLabelId}-cc`}
-                    className="min-h-7 border-0 bg-transparent p-0 text-sm shadow-none focus-within:ring-0"
+                    className={ADDRESS_FIELD_CLASS}
                     containerClassName="flex-1"
                     id="cc"
                     label={null}
@@ -426,7 +430,7 @@ export const ThreadReplyComposer = observer(
                   <FormInputChips
                     arrayMode
                     ariaLabelledBy={`${recipientLabelId}-bcc`}
-                    className="min-h-7 border-0 bg-transparent p-0 text-sm shadow-none focus-within:ring-0"
+                    className={ADDRESS_FIELD_CLASS}
                     containerClassName="flex-1"
                     id="bcc"
                     label={null}
@@ -445,8 +449,9 @@ export const ThreadReplyComposer = observer(
               ariaDescribedBy={fieldDescribedBy("body", bodyError)}
               ariaLabel={t("Inbox.compose.writeReply")}
               className={cn(
-                "rounded-none border-0 bg-transparent shadow-none focus-within:ring-0 [&_.ProseMirror]:max-h-[calc(0.4*var(--viewport-block))] [&_.ProseMirror]:overflow-y-auto",
+                "rounded-none border-0 bg-transparent shadow-none [&_.ProseMirror]:max-h-[calc(0.4*var(--viewport-block))] [&_.ProseMirror]:overflow-y-auto",
                 emailAccount?.signatureHtml ? "[&_.ProseMirror]:min-h-0" : "[&_.ProseMirror]:min-h-[72px]",
+                FOCUS_IN_FRAME_CLASS,
               )}
               disabled={isLoading}
               invalid={Boolean(bodyError)}
@@ -631,13 +636,20 @@ export const ThreadReplyComposer = observer(
 
     return (
       <div className="bg-background shrink-0 px-4 pt-2 pb-4">
-        <div className="bg-input-background focus-within:ring-ring/50 flex flex-col rounded-xl border border-input shadow-xs transition-[color,box-shadow] focus-within:ring-[3px] focus-within:ring-inset">
+        <div
+          className={cn(
+            "bg-input-background flex flex-col rounded-xl border border-input shadow-xs transition-[color,box-shadow]",
+            FOCUS_FRAME_CLASS,
+            FOCUS_OPENER_CLASS,
+          )}
+        >
           {isOpen ? (
             form
           ) : (
             <button
+              data-opener
               aria-expanded={false}
-              className="group text-muted-foreground hover:text-foreground/90 focus-visible:ring-ring/50 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset motion-reduce:transition-none"
+              className="group text-muted-foreground hover:text-foreground/90 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm outline-none transition-colors motion-reduce:transition-none"
               id="inbox-reply-expand"
               type="button"
               onClick={() => setExpanded(true)}

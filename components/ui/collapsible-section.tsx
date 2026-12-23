@@ -8,6 +8,7 @@ import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
 
+import { FOCUS_EDGE_CLASS } from "./focus-line";
 import { SECTION_INSET_CLASS } from "./section-rows";
 
 type Props = {
@@ -52,7 +53,10 @@ export function CollapsibleSection({
     >
       <div className="flex items-center gap-2" data-slot="collapsible-section-header">
         <CollapsiblePrimitive.Trigger
-          className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg px-3 text-start text-sm font-semibold outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
+          className={cn(
+            "flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg px-3 text-start text-sm font-semibold outline-none hover:bg-accent/50",
+            FOCUS_EDGE_CLASS,
+          )}
           data-slot="collapsible-section-trigger"
           id={id}
           type="button"

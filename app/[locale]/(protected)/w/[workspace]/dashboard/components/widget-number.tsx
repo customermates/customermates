@@ -1,6 +1,7 @@
 "use client";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/core/utils/cn";
 
 type Props = {
   value: string;
@@ -13,7 +14,7 @@ export function WidgetNumber({ value, exact, color }: Props) {
   const headline = compacted ? (
     <button
       aria-label={exact}
-      className="max-w-full cursor-pointer truncate rounded-sm text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="max-w-full cursor-pointer truncate rounded-sm text-left"
       data-slot="widget-number-value"
       type="button"
     >
@@ -25,7 +26,10 @@ export function WidgetNumber({ value, exact, color }: Props) {
   return (
     <div className="@container flex min-h-0 min-w-0 flex-col gap-1" data-slot="widget-number">
       <p
-        className="min-h-[1em] max-w-full truncate font-medium leading-tight tracking-tight tabular-nums"
+        className={cn(
+          "min-h-[1em] max-w-full font-medium leading-tight tracking-tight tabular-nums",
+          !compacted && "truncate",
+        )}
         style={{ color, fontSize: `min(2rem, ${(150 / Math.max(value.length, 1)).toFixed(2)}cqw)` }}
       >
         {compacted ? (

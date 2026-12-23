@@ -18,6 +18,7 @@ import { Alert } from "@/components/shared/alert";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { CalendarEntryTooltip, useCalendarEntryDateLabel } from "@/components/records/calendar-entry-tooltip";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { ITEM_REVEAL_CLASS } from "@/components/ui/item-actions";
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
@@ -153,7 +154,7 @@ const CalendarEntry = observer(function CalendarEntry({
         aria-label={t("DataView.calendar.entryLabel", { name, date: dateLabel })}
         aria-roledescription={movable ? t("DataView.calendar.movableEntry") : undefined}
         className={cn(
-          "group/entry relative flex min-w-0 cursor-pointer select-none items-center gap-1 rounded-sm px-1.5 text-left text-xs font-medium outline-none transition-[filter] hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+          "group/entry relative flex min-w-0 cursor-pointer select-none items-center gap-1 rounded-sm px-1.5 text-left text-xs font-medium transition-[filter] hover:brightness-95 focus-visible:z-10 motion-reduce:transition-none",
           compact ? "h-5" : "min-h-8 py-1",
           segment?.continuesBefore && "rounded-l-none",
           segment?.continuesAfter && "rounded-r-none",
@@ -300,7 +301,10 @@ const MoreEntries = observer(function MoreEntries({
               count,
               date: formats.fullDate(date),
             })}
-            className="h-5 rounded-sm px-1 text-[11px] font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className={cn(
+              "h-5 rounded-sm px-1 text-[11px] font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
+              FOCUS_EDGE_CLASS,
+            )}
             data-calendar-more={date}
             type="button"
           >
@@ -313,7 +317,10 @@ const MoreEntries = observer(function MoreEntries({
             <PopoverTitle>{formats.fullDate(date)}</PopoverTitle>
           </PopoverHeader>
 
-          <div className="flex max-h-80 flex-col gap-1 overflow-y-auto px-3 pb-3" data-calendar-more-list={date}>
+          <div
+            className="-mt-1 flex max-h-81 flex-col gap-1 overflow-y-auto px-3 pt-1 pb-3"
+            data-calendar-more-list={date}
+          >
             {items.map((item) => (
               <CalendarEntry
                 key={item.record.id}

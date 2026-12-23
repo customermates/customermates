@@ -11,6 +11,7 @@ import type { RecordRelationshipPath } from "@/features/records/record-relations
 import type { RecordEditorStore } from "./record-editor.store";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS, FOCUS_FRAME_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { useFocusAfterRemoval } from "@/components/ui/use-focus-after-removal";
 import { SelectionOptionsSkeleton, SelectionValueSkeleton } from "@/components/forms/selection-loading";
 import { RecordChipIcon } from "@/components/records/record-chip-icon";
@@ -267,9 +268,8 @@ export const RecordRelationshipEditor = observer(function RecordRelationshipEdit
                 RECORD_LINK_FRAME_CLASS,
                 "flex-nowrap",
                 endContent && "relative pr-9",
-                readOnly
-                  ? RECORD_LINK_FRAME_READ_ONLY_CLASS
-                  : "border-input bg-input-background shadow-xs focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+                RECORD_LINK_FRAME_READ_ONLY_CLASS,
+                FOCUS_FRAME_CLASS,
               )}
               data-relationship-field=""
               data-relationship-path-field={"path" in props ? "" : undefined}
@@ -313,6 +313,7 @@ export const RecordRelationshipEditor = observer(function RecordRelationshipEdit
                   moreLabel={(count) => t("RecordModel.moreRecords", { count })}
                   renderChip={(record, index) => (
                     <AppChip
+                      className={FOCUS_OPENER_CLASS}
                       data-relationship-chip=""
                       endContent={
                         editable ? (
@@ -320,7 +321,10 @@ export const RecordRelationshipEditor = observer(function RecordRelationshipEdit
                             aria-label={t("RecordModel.unlinkRecord", {
                               name: title(record),
                             })}
-                            className="inline-flex size-5 items-center justify-center rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
+                            className={cn(
+                              "inline-flex size-5 items-center justify-center rounded-sm",
+                              FOCUS_EDGE_CLASS,
+                            )}
                             data-relationship-unlink=""
                             type="button"
                             onClick={() => {
@@ -347,10 +351,11 @@ export const RecordRelationshipEditor = observer(function RecordRelationshipEdit
                       variant={recordLinkColor(store.presentation.linkColors, typeId)}
                     >
                       <button
+                        data-opener
                         aria-label={t("RecordModel.openRecord", {
                           name: title(record),
                         })}
-                        className="block max-w-full truncate rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="block max-w-full truncate text-left outline-none"
                         type="button"
                         onClick={(event) =>
                           store.rootStore.recordWorkspaceStore.open(
@@ -381,6 +386,7 @@ export const RecordRelationshipEditor = observer(function RecordRelationshipEdit
               {!readOnly && (
                 <PopoverTrigger asChild>
                   <button
+                    data-frame-field
                     aria-busy={linked.loading || undefined}
                     aria-controls={`${id}-options`}
                     aria-expanded={open && editable}

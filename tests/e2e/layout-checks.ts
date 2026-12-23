@@ -93,3 +93,96 @@ export async function smallTargets(scope: Locator): Promise<string[]> {
     { least: LEAST_TARGET, reachedOtherwise: REACHED_OTHERWISE },
   );
 }
+
+const TAKES_THE_KEYBOARD =
+  "a[href], button, input, select, textarea, [contenteditable=true], [tabindex]:not([tabindex='-1'])";
+
+/**
+ * Every control of the scope that does not show exactly one whole mark when the keyboard reaches it, going down the page
+ * and back up. The mark is a line around the control itself or around the surface it stands for. It is not whole when a
+ * box around it cuts it, unless the control is larger than that box, or when something else lies on its edge. A line
+ * around an inline element that holds a box counts as none: browsers report it, but do not paint it. The control, or the
+ * surface of an invisible one, is scrolled into view first, because browsers leave alone what is partly in view sideways.
+ * Parts of a chart or a graph are left out, they draw a stroke of their own.
+ */
+export async function unclearKeyboardMarks(scope: Locator): Promise<{ reached: number; unclear: string[] }> {
+  await scope.page().keyboard.press("Shift");
+  return scope.evaluate((root, takesTheKeyboard) => {
+    const lineWidth = (element: Element) => {
+      const { outlineStyle, outlineWidth } = getComputedStyle(element);
+      return outlineStyle === "none" ? 0 : Number.parseFloat(outlineWidth);
+    };
+    const withLine = () => [...document.body.querySelectorAll("*")].filter((element) => lineWidth(element) > 0);
+    const isPainted = (element: Element) => {
+      const { width, height } = element.getBoundingClientRect();
+      const holdsBox = [...element.children].some(
+        (child) => !/^(?:inline|contents|none)/u.test(getComputedStyle(child).display),
+      );
+      return width > 1 && height > 1 && !(getComputedStyle(element).display === "inline" && holdsBox);
+    };
+    const cutBy = (element: Element) => {
+      const reach = Number.parseFloat(getComputedStyle(element).outlineOffset) + lineWidth(element) - 0.5;
+      const box = element.getBoundingClientRect();
+      for (let above = element.parentElement; above && above !== document.body; above = above.parentElement) {
+        const frame = above.getBoundingClientRect();
+        const { overflowX, overflowY } = getComputedStyle(above);
+        const across = box.left - reach < frame.left || box.right + reach > frame.right;
+        const down = box.top - reach < frame.top || box.bottom + reach > frame.bottom;
+        if (overflowX !== "visible" && across && box.width <= frame.width + 1) return above;
+        if (overflowY !== "visible" && down && box.height <= frame.height + 1) return above;
+      }
+      return null;
+    };
+    const paintsAt = (element: Element, x: number, y: number) => {
+      const { backgroundColor, backgroundImage } = getComputedStyle(element);
+      const { left, top, right, bottom } = element.getBoundingClientRect();
+      const isInside = x >= left && x <= right && y >= top && y <= bottom;
+      return isInside && (backgroundImage !== "none" || !/[,/] ?0\)$/u.test(backgroundColor));
+    };
+    const coveredBy = (element: Element) => {
+      const box = element.getBoundingClientRect();
+      const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+      for (const [left, top] of [
+        [box.left + 1, y],
+        [box.right - 1, y],
+        [x, box.top + 1],
+        [x, box.bottom - 1],
+      ]) {
+        let above = document.elementFromPoint(left, top);
+        if (element.parentElement?.contains(above)) continue;
+        for (; above && !above.contains(element); above = above.parentElement)
+          if (paintsAt(above, left, top)) return above;
+      }
+      return null;
+    };
+    const described = (element: Element) =>
+      `<${element.tagName.toLowerCase()} class="${(element.getAttribute("class") ?? "").slice(0, 80)}">`;
+    const problemOf = (marks: Element[]) => {
+      if (marks.length !== 1) return [`${marks.length} marks`, ...marks.map(described)].join(" ");
+      const [cutting, covering] = [cutBy(marks[0]), coveredBy(marks[0])];
+      if (cutting) return `cut by ${described(cutting)}`;
+      return covering && `covered by ${described(covering)}`;
+    };
+
+    (document.activeElement as HTMLElement | null)?.blur();
+    const atRest = new Set(withLine());
+    const controls = [...root.querySelectorAll(takesTheKeyboard)].filter(
+      (control): control is HTMLElement => control instanceof HTMLElement && control.tabIndex >= 0,
+    );
+    const reached = new Set<Element>();
+    const unclear = new Set<string>();
+    for (const control of [...controls, ...controls.toReversed()]) {
+      control.focus();
+      if (document.activeElement !== control) continue;
+      reached.add(control);
+      for (const change of document.getAnimations()) if (change instanceof CSSTransition) change.finish();
+      const marks = withLine().filter((element) => !atRest.has(element) && isPainted(element));
+      const shown = control.getBoundingClientRect().width > 1 ? control : marks[0];
+      shown?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      const problem = problemOf(marks);
+      const name = control.getAttribute("aria-label") || control.textContent || control.id;
+      if (problem) unclear.add(`${name.slice(0, 60)}: ${problem}`);
+    }
+    return { reached: reached.size, unclear: [...unclear] };
+  }, TAKES_THE_KEYBOARD);
+}

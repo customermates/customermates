@@ -16,12 +16,12 @@ Specs are the `*.spec.ts` files. The other files are shared helpers:
 | [sign-up-form.ts](sign-up-form.ts) | Filling and submitting the password sign-up form once it has settled |
 | [slow-line.ts](slow-line.ts) | Leaving a page on a slow line: scripts and answers that are cut off, and the check that the old page stays until the next one is there |
 | [app-paths.ts](app-paths.ts), [demo-seed.ts](demo-seed.ts) | Workspace paths and the ids of the seeded demo and team workspaces |
-| [api.ts](api.ts), [api-key.ts](api-key.ts), [workspace-credentials.ts](workspace-credentials.ts), [server-actions.ts](server-actions.ts) | REST calls, API keys and server-action checks |
+| [api.ts](api.ts), [api-key.ts](api-key.ts), [workspace-credentials.ts](workspace-credentials.ts), [server-actions.ts](server-actions.ts) | REST calls, creating records, API keys and server-action checks |
 | [record-rows.ts](record-rows.ts), [item-actions.ts](item-actions.ts), [add-palette.ts](add-palette.ts), [filter-palette.ts](filter-palette.ts), [keyboard-drag.ts](keyboard-drag.ts) | Record lists: rows, row and item menus, the add and filter palettes, keyboard drag |
 | [views-menu.ts](views-menu.ts), [view-changes.ts](view-changes.ts), [view-sharing-helpers.ts](view-sharing-helpers.ts) | Saved views and sharing |
 | [configure.ts](configure.ts), [calculation-flow.ts](calculation-flow.ts) | Configure and the calculation editor |
 | [booking-pages.ts](booking-pages.ts) | Connected calendars, booking pages and bookings seeded straight into the database |
-| [layout-checks.ts](layout-checks.ts) | The audited viewport sizes and the checks that nothing pokes out sideways, that a finger can scroll to an element and that small controls take a click in an area of 24 px |
+| [layout-checks.ts](layout-checks.ts) | The audited viewport sizes and the checks that nothing pokes out sideways, that a finger can scroll to an element, that small controls take a click in an area of 24 px and that every control shows one whole mark when the keyboard reaches it |
 | [popover-keyboard.ts](popover-keyboard.ts) | Opens a popover with the keyboard, walks through it and leaves it with Escape |
 | [sidebar.ts](sidebar.ts), [trash.ts](trash.ts), [agents-page.ts](agents-page.ts) | Sidebar, Trash and the agents page |
 | [browser-diagnostics.ts](browser-diagnostics.ts), [browser-noise.ts](browser-noise.ts) | The diagnostics every test fails on, and the browser noise they ignore |

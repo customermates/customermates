@@ -16,8 +16,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { FOCUS_LINE_CLASS } from "@/components/ui/focus-line";
 import { emailMoveTargets, isMovableEmailFolder } from "@/ee/messaging/email-folders";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { cn } from "@/core/utils/cn";
 
 type Props = {
   message: MessagingMessageDto;
@@ -54,7 +56,10 @@ export const MessageFolderMenu = observer(({ message, folders, moving = false, o
       <DropdownMenuTrigger asChild>
         <Button
           aria-label={label}
-          className="text-muted-foreground h-6 min-w-0 max-w-48 shrink self-start gap-1 px-0 text-xs font-normal has-[>svg]:px-0"
+          className={cn(
+            "text-muted-foreground h-6 min-w-0 max-w-48 shrink self-start gap-1 px-0 text-xs font-normal has-[>svg]:px-0",
+            FOCUS_LINE_CLASS,
+          )}
           data-message-folder={message.id}
           disabled={moving}
           size="xs"

@@ -8,6 +8,7 @@ import type { DraftAgent } from "./automation-draft";
 
 import { ownKeyModelRequired } from "./automation-draft";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/core/utils/cn";
 import { AGENT_RUNTIMES, AUTOMATION_AGENT_PROMPT_MAX_CHARS } from "@/features/automation-rules/automation-rule.schema";
@@ -86,9 +87,10 @@ export function AutomationAgentFields({
               key={runtime}
               aria-checked={selected}
               className={cn(
-                "flex min-w-32 flex-1 flex-col gap-0.5 rounded-md border px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                "flex min-w-32 flex-1 flex-col gap-0.5 rounded-md border px-3 py-2 text-left text-sm transition-colors",
                 selected ? "border-ring bg-accent" : "border-border hover:bg-accent/50",
                 !runtimes[runtime].available && "text-muted-foreground",
+                FOCUS_EDGE_CLASS,
               )}
               data-agent-runtime={runtime}
               role="radio"

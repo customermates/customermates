@@ -241,21 +241,19 @@ test("record drawer takes focus without a browser outline while controls keep th
     )
     .toEqual({ focused: true, outline: true, ringless: true });
 
-  const ring = await (async () => {
+  const mark = await (async () => {
     for (let step = 0; step < 30; step += 1) {
       await page.keyboard.press("Tab");
       const state = await page.evaluate(() => {
         const active = document.activeElement as HTMLElement | null;
         if (!active || active.tagName !== "BUTTON") return null;
-        const style = getComputedStyle(active);
-        return { visible: active.matches(":focus-visible"), boxShadow: style.boxShadow };
+        return { visible: active.matches(":focus-visible"), line: getComputedStyle(active).outlineStyle };
       });
       if (state) return state;
     }
     return null;
   })();
-  expect(ring?.visible).toBe(true);
-  expect(ring?.boxShadow).not.toBe("none");
+  expect(mark).toEqual({ visible: true, line: "solid" });
 });
 
 test("edits every field type inline in rows and on board cards, with validation, cancel and calculated tooltips", async ({

@@ -15,6 +15,7 @@ import { AppChip } from "@/components/chip/app-chip";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { ITEM_REVEAL_GROUP_CLASS, ItemActions } from "@/components/ui/item-actions";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -178,7 +179,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
             const wrapped =
               isNameCell && rowHref ? (
                 <a
-                  className="block truncate text-inherit [&:hover_span:not([data-slot])]:underline"
+                  className="block truncate rounded-sm text-inherit [&:hover_span:not([data-slot])]:underline"
                   data-slot="data-row-open"
                   href={rowHref}
                   onClick={(e) => {
@@ -198,7 +199,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                 </a>
               ) : isNameCell && onRowClick ? (
                 <button
-                  className="block w-full truncate rounded-sm text-left text-inherit outline-none [&:hover_span:not([data-slot])]:underline focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+                  className="block w-full truncate rounded-sm text-left text-inherit [&:hover_span:not([data-slot])]:underline"
                   data-slot="data-row-open"
                   type="button"
                   onClick={(e) => {
@@ -236,7 +237,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                 style={liveWidth != null && !isSelectionCell ? fixedWidthStyle(liveWidth) : undefined}
               >
                 {liveWidth != null && !isSelectionCell ? (
-                  <div className="-mx-3 truncate px-3" data-column-sized="" style={{ width: liveWidth }}>
+                  <div className="-mx-3 -my-1 truncate px-3 py-1" data-column-sized="" style={{ width: liveWidth }}>
                     {wrapped}
                   </div>
                 ) : (
@@ -400,7 +401,10 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                               ? t("DataView.expandGroup", { group: label })
                               : t("DataView.collapseGroup", { group: label })
                           }
-                          className="flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className={cn(
+                            "flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                            FOCUS_EDGE_CLASS,
+                          )}
                           data-slot="group-disclosure"
                           type="button"
                           onClick={() => store.toggleGroupCollapsed(group.key)}

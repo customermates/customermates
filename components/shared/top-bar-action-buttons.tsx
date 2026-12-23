@@ -101,7 +101,7 @@ export function TopBarActionButton({ action }: { action: AppModalActionProps }) 
     <Tooltip key={disabled ? "disabled" : "enabled"}>
       <TooltipTrigger asChild>
         {disabled ? (
-          <span aria-disabled="true" aria-label={label} className="inline-flex" role="button" tabIndex={0}>
+          <span aria-disabled="true" aria-label={label} className="inline-flex rounded-md" role="button" tabIndex={0}>
             {control}
           </span>
         ) : (

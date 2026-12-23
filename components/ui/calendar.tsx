@@ -11,7 +11,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { appLocaleOrDefault } from "@/i18n/locale-registry";
 import { calendarDayKey, calendarIntlFormatters, dayPickerLocaleFor } from "./calendar-locales";
-import { FOCUS_LINE_CLASS } from "./focus-line";
+import { FOCUS_FRAME_CLASS, FOCUS_LINE_CLASS } from "./focus-line";
 
 const Calendar = observer(function Calendar({
   className,
@@ -67,7 +67,8 @@ const Calendar = observer(function Calendar({
           defaultClassNames.dropdowns,
         ),
         dropdown_root: cn(
-          "relative rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50",
+          "relative rounded-md border border-input shadow-xs",
+          FOCUS_FRAME_CLASS,
           defaultClassNames.dropdown_root,
         ),
         dropdown: cn("absolute inset-0 bg-popover opacity-0", defaultClassNames.dropdown),

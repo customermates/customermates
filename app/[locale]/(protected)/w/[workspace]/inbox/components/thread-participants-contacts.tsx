@@ -11,8 +11,10 @@ import { AppChip } from "@/components/chip/app-chip";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { FOCUS_EDGE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { RecordOperationProgress } from "@/components/records/record-operation-progress";
+import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import {
   displayableIdentifier,
@@ -204,11 +206,15 @@ export const ThreadPeopleManager = observer(({ participants, provider, canManage
                   <AppChip
                     key={`${record.ref.typeId}:${record.ref.recordId}`}
                     interactive
+                    className={FOCUS_OPENER_CLASS}
                     endContent={
                       canManage && record.canEdit ? (
                         <button
                           aria-label={t("Inbox.participants.unlinkRecordNamed", { name: title })}
-                          className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                          className={cn(
+                            "inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
+                            FOCUS_EDGE_CLASS,
+                          )}
                           disabled={store.pending}
                           type="button"
                           onClick={() => runUserAction(() => store.unlink(p.identifier, record.ref))}
@@ -221,8 +227,9 @@ export const ThreadPeopleManager = observer(({ participants, provider, canManage
                     tooltip={record.typeLabel}
                   >
                     <button
+                      data-opener
                       aria-label={t("Inbox.participants.openRecordNamed", { name: title })}
-                      className="max-w-40 truncate rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="max-w-40 truncate text-left outline-none"
                       type="button"
                       onClick={(event) => recordWorkspaceStore.open(record.ref, event.currentTarget)}
                     >

@@ -46,7 +46,7 @@ type Props = {
 };
 
 const mobileOverviewRowClassName =
-  "flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left text-lg font-medium text-foreground no-underline outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50";
+  "flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left text-lg font-medium text-foreground no-underline hover:no-underline";
 
 export function PublicNavbar({
   accountState,

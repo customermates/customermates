@@ -47,11 +47,7 @@ export function AiConnectionSubstepHeader({
       ) : null}
 
       <div className="flex flex-col gap-1">
-        <h2
-          ref={headingRef}
-          className="rounded-sm text-lg font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          tabIndex={-1}
-        >
+        <h2 ref={headingRef} className="text-lg font-semibold" tabIndex={-1}>
           {title}
         </h2>
 

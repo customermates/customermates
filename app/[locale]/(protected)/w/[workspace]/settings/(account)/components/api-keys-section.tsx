@@ -66,7 +66,7 @@ const ApiKeyRow = observer(({ apiKey }: { apiKey: ApiKey }) => {
     <ItemActions label={t("Connections.keys.actions", { name })} menu={menu}>
       <SettingsPanelRow className={cn(API_KEY_GRID, "text-sm")} data-api-key={apiKey.id}>
         <button
-          className="flex min-w-0 items-center gap-2.5 rounded-md text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex min-w-0 items-center gap-2.5 rounded-md text-left"
           type="button"
           onClick={() => apiKeyModalStore.view(apiKey)}
         >

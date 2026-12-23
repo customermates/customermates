@@ -10,10 +10,12 @@ import { Loader2 } from "lucide-react";
 import { AppChip } from "@/components/chip/app-chip";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Spinner } from "@/components/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { cn } from "@/core/utils/cn";
 import { ROUTINE_RUN_STATUS_CHIP_COLOR } from "@/ee/routines/routine-run-chip-colors";
 import { routineRunDetail, routineRunStopReason } from "@/ee/routines/routine-run-outcome";
 
@@ -74,7 +76,10 @@ function RoutineRunRow({ run, store }: { run: RoutineRunDto; store: RoutineModal
           <TooltipTrigger asChild>
             <span
               aria-disabled="true"
-              className="flex h-auto w-full min-w-0 flex-1 cursor-not-allowed justify-start rounded-lg px-3 py-2.5 text-left opacity-50"
+              className={cn(
+                "flex h-auto w-full min-w-0 flex-1 cursor-not-allowed justify-start rounded-lg px-3 py-2.5 text-left opacity-50",
+                FOCUS_EDGE_CLASS,
+              )}
               id={`routine-run-${run.id}`}
               role="button"
               tabIndex={0}

@@ -5,6 +5,7 @@ import type { AutomationCanvasStep, AutomationRunMark } from "./automation-canva
 import { Check, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 import { AutomationStepDot } from "./automation-step-dot";
@@ -49,11 +50,12 @@ export function AutomationStepCard({
       <button
         aria-pressed={selected}
         className={cn(
-          "nodrag flex w-full flex-col gap-1.5 rounded-xl border bg-card px-3.5 py-3 text-left text-card-foreground shadow-sm transition-shadow outline-none hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          "nodrag flex w-full flex-col gap-1.5 rounded-xl border bg-card px-3.5 py-3 text-left text-card-foreground shadow-sm transition-shadow hover:shadow-md",
           selected && "border-ring/60 ring-[3px] ring-ring/10",
           step.invalid && "border-destructive/60",
           mark === "failed" && "border-destructive/60",
           mark === "skipped" && "opacity-60",
+          FOCUS_EDGE_CLASS,
         )}
         data-automation-step={step.id}
         type="button"

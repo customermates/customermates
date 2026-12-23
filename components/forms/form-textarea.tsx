@@ -9,6 +9,7 @@ import { ChevronDown } from "lucide-react";
 
 import { Textarea, TEXTAREA_CLASS_NAME } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { FOCUS_LINE_CLASS } from "@/components/ui/focus-line";
 import { FormLabel } from "./form-label";
 import { cn } from "@/core/utils/cn";
 
@@ -183,7 +184,10 @@ export const FormTextarea = observer(
           <Button
             aria-controls={domId}
             aria-expanded={expanded}
-            className="gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180"
+            className={cn(
+              "gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180",
+              FOCUS_LINE_CLASS,
+            )}
             size="xs"
             type="button"
             variant="ghost"

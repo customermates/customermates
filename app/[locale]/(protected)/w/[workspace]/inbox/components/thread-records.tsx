@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { AppChip } from "@/components/chip/app-chip";
 import { RecordChipIcon } from "@/components/records/record-chip-icon";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { FOCUS_EDGE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/core/utils/cn";
@@ -44,7 +45,7 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
           <TooltipTrigger asChild>
             <button
               aria-label={t("Inbox.participants.conversationRecordsHint")}
-              className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
               type="button"
             >
               <Info aria-hidden className="size-3" />
@@ -87,12 +88,16 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
               return (
                 <AppChip
                   key={recordSearchKey(record)}
+                  className={FOCUS_OPENER_CLASS}
                   data-thread-record-chip=""
                   endContent={
                     record.canUnlink ? (
                       <button
                         aria-label={t("Inbox.participants.unlinkRecordNamed", { name })}
-                        className="inline-flex size-5 items-center justify-center rounded-sm focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                        className={cn(
+                          "inline-flex size-5 items-center justify-center rounded-sm disabled:opacity-50",
+                          FOCUS_EDGE_CLASS,
+                        )}
                         disabled={store.pending}
                         type="button"
                         onClick={() =>
@@ -120,8 +125,9 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
                   }
                 >
                   <button
+                    data-opener
                     aria-label={t("Inbox.participants.openRecordNamed", { name })}
-                    className="max-w-full rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="max-w-full text-left outline-none"
                     data-thread-record-open=""
                     type="button"
                     onClick={(event) => root.recordWorkspaceStore.open(record.ref, event.currentTarget)}
@@ -137,7 +143,10 @@ export const ThreadRecords = observer(({ threadId }: { threadId: string }) => {
                 <button
                   ref={toggle}
                   aria-label={t("Inbox.participants.linkRecord")}
-                  className="ml-auto inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className={cn(
+                    "ml-auto inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
+                    FOCUS_EDGE_CLASS,
+                  )}
                   type="button"
                 >
                   <ChevronsUpDown aria-hidden className="size-3.5" />

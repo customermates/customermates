@@ -37,7 +37,7 @@ function BreadcrumbLink({
 
   return (
     <Comp
-      className={cn(HIT_HEIGHT_CLASS, "transition-colors hover:text-foreground", className)}
+      className={cn(HIT_HEIGHT_CLASS, "rounded-sm transition-colors hover:text-foreground", className)}
       data-slot="breadcrumb-link"
       {...props}
     />

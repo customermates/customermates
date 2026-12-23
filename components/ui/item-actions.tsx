@@ -19,6 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./dropdown-menu";
+import { FOCUS_EDGE_CLASS } from "./focus-line";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 type CloseAutoFocus = (event: Event) => void;
@@ -43,8 +44,7 @@ export const ITEM_REVEAL_GROUP_CLASS = "group/reveal";
 export const ITEM_REVEAL_CLASS =
   "fine-hover:opacity-0 fine-hover:transition-opacity fine-hover:group-hover/reveal:opacity-100 fine-hover:group-focus-within/reveal:opacity-100 fine-hover:focus-visible:opacity-100 touch-input:opacity-100";
 
-const DEFAULT_TRIGGER_CLASS =
-  "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/70 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent [&_svg]:size-4";
+const DEFAULT_TRIGGER_CLASS = `inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent [&_svg]:size-4 ${FOCUS_EDGE_CLASS}`;
 
 function isEditable(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;

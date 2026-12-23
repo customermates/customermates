@@ -35,6 +35,7 @@ import { useTranslations } from "next-intl";
 import { AppChip } from "@/components/chip/app-chip";
 import { Button } from "@/components/ui/button";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import {
   ITEM_REVEAL_CLASS,
   ITEM_REVEAL_GROUP_CLASS,
@@ -373,7 +374,7 @@ const KanbanColumn = observer(function KanbanColumn({
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
-                  className="flex min-w-0 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className={cn("flex min-w-0 rounded-md", FOCUS_EDGE_CLASS)}
                   data-kanban-edit-option=""
                   type="button"
                   onClick={() => navigateToHref(editHref)}
@@ -467,7 +468,7 @@ const KanbanStrip = observer(function KanbanStrip({
         <button
           ref={setNodeRef}
           aria-label={expandLabel}
-          className={cn(DATA_KANBAN_STRIP_CLASS_NAME, isOver && "bg-accent ring-2 ring-ring/40")}
+          className={cn(DATA_KANBAN_STRIP_CLASS_NAME, FOCUS_EDGE_CLASS, isOver && "bg-accent ring-2 ring-ring/40")}
           data-group-key={id}
           data-kanban-strip=""
           type="button"

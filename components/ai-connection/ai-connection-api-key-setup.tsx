@@ -106,11 +106,7 @@ export function AiConnectionApiKeySetup({
   return (
     <div className={cn("flex min-w-0 flex-col gap-3", !nested && "rounded-xl border bg-muted p-4")}>
       <div className="flex flex-col gap-1">
-        <h3
-          ref={resultHeadingRef}
-          className="rounded-sm text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          tabIndex={-1}
-        >
+        <h3 ref={resultHeadingRef} className="text-sm font-medium" tabIndex={-1}>
           {t("OnboardingWizard.ai.install.label", { tool: toolName })}
         </h3>
 

@@ -5,6 +5,7 @@ import { CircleIcon } from "lucide-react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
+import { FOCUS_EDGE_CLASS } from "./focus-line";
 
 function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
   return <RadioGroupPrimitive.Root className={cn("grid gap-3", className)} data-slot="radio-group" {...props} />;
@@ -14,7 +15,8 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
   return (
     <RadioGroupPrimitive.Item
       className={cn(
-        "aspect-square size-4 shrink-0 rounded-full border border-input bg-input-background text-primary shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 data-[readonly=true]:cursor-default data-[readonly=true]:shadow-none disabled:cursor-not-allowed disabled:border-border disabled:bg-background disabled:text-primary/60 disabled:shadow-none disabled:opacity-100 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-invalid:ring-inset dark:aria-invalid:ring-destructive/40",
+        "aspect-square size-4 shrink-0 rounded-full border border-input bg-input-background text-primary shadow-xs transition-[color,box-shadow] outline-none data-[readonly=true]:cursor-default data-[readonly=true]:shadow-none disabled:cursor-not-allowed disabled:border-border disabled:bg-background disabled:text-primary/60 disabled:shadow-none disabled:opacity-100 aria-invalid:border-destructive",
+        FOCUS_EDGE_CLASS,
         className,
       )}
       data-slot="radio-group-item"

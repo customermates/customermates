@@ -6,6 +6,7 @@ import type { ResizablePanelDefinition } from "@/components/layout/resizable-pan
 import { ResizablePanelGroup } from "@/components/layout/resizable-panels";
 import { mergeStoredPanelSizes, readStoredPanelSizes } from "@/components/layout/resizable-panels.utils";
 import { useP13nColumnWidths } from "@/components/shared/use-p13n-column-widths";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/core/utils/cn";
 
@@ -91,6 +92,7 @@ export function EntityDetailPanels({
         aria-labelledby={hasTabs && !isSplit ? `${id}-tab-${panel.key}` : undefined}
         className={cn(
           "min-w-0 flex-col bg-background",
+          FOCUS_EDGE_CLASS,
           selectedPanel === panel.key ? "flex" : "hidden",
           "@6xl/detail:flex @6xl/detail:min-h-0 @6xl/detail:overflow-x-hidden @6xl/detail:overflow-y-auto",
         )}
@@ -107,7 +109,7 @@ export function EntityDetailPanels({
     <div className="@container/detail flex min-h-0 w-full flex-1 flex-col">
       {summary}
 
-      <div className="animate-page-result-in flex min-h-0 w-full flex-1 flex-col overflow-y-auto motion-reduce:animate-none @6xl/detail:overflow-y-visible">
+      <div className="animate-page-result-in flex min-h-0 w-full flex-1 scroll-pt-12 flex-col overflow-y-auto motion-reduce:animate-none @6xl/detail:overflow-y-visible">
         {hasTabs && (
           <div
             ref={switcherRef}

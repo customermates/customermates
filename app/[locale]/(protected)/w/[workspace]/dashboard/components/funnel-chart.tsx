@@ -16,7 +16,7 @@ export const FunnelChart = observer(({ chartData }: Props) => {
   const widest = Math.max(0, ...chartData.map((point) => point.value));
 
   return (
-    <div className="h-full min-h-0 overflow-y-auto pr-1" data-slot="widget-funnel">
+    <div className="-m-1 h-[calc(100%+0.5rem)] min-h-0 overflow-y-auto p-1 pr-2" data-slot="widget-funnel">
       <ol className="grid min-h-full grid-cols-[minmax(0,7rem)_minmax(0,1fr)_auto] content-around items-center gap-x-3 gap-y-2">
         {chartData.map((step, index) => {
           const width = widest > 0 ? Math.max((step.value / widest) * 100, step.value > 0 ? 2 : 0) : 0;
@@ -26,8 +26,8 @@ export const FunnelChart = observer(({ chartData }: Props) => {
                 <li
                   {...chartPointAction(step)}
                   className={cn(
-                    "col-span-3 grid grid-cols-subgrid items-center",
-                    step.onSelect && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "col-span-3 grid grid-cols-subgrid items-center rounded-sm",
+                    step.onSelect && "cursor-pointer",
                   )}
                   data-slot="widget-funnel-step"
                 >

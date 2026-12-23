@@ -21,9 +21,10 @@ type Props = {
   label?: string;
   className?: string;
   wrap?: boolean;
+  inChip?: boolean;
 };
 
-export function ContactValue({ value, kind, action = "open", label, className, wrap = false }: Props) {
+export function ContactValue({ value, kind, action = "open", label, className, wrap = false, inChip = false }: Props) {
   const t = useTranslations();
 
   return (
@@ -35,6 +36,7 @@ export function ContactValue({ value, kind, action = "open", label, className, w
       <CopyableText
         ariaLabel={label ?? value}
         copyLabel={t(`RecordModel.clickActions.${kind}.copy`)}
+        inChip={inChip}
         label={label}
         link={
           action === "open"
@@ -54,7 +56,7 @@ export function ContactValue({ value, kind, action = "open", label, className, w
 
 const OPEN_ICONS = { email: Mail, phone: Phone, url: ExternalLink, address: MapPin } as const;
 
-export function ContactValueActions({ value, kind, action = "open" }: Omit<Props, "label" | "className" | "wrap">) {
+export function ContactValueActions({ value, kind, action = "open" }: Pick<Props, "value" | "kind" | "action">) {
   const t = useTranslations();
   const copy = useCopyToClipboard();
   const href = action === "open" ? contactHref(kind, value) : null;

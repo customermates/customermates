@@ -32,6 +32,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -50,8 +51,7 @@ const TYPE_ICONS: Record<FormFieldOption["valueType"], LucideIcon> = {
   channels: AtSign,
 };
 
-const ROW_CLASS =
-  "flex min-h-12 w-full items-center gap-3 px-3 py-2 text-start hover:bg-accent focus-visible:bg-accent focus-visible:outline-none";
+const ROW_CLASS = cn("flex min-h-12 w-full items-center gap-3 px-3 py-2 text-start hover:bg-accent", FOCUS_EDGE_CLASS);
 
 function PersonRow({ store }: { store: PublicFormTabStore }) {
   const t = useTranslations();

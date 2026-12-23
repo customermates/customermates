@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { Avatar } from "@/components/ui/avatar";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { auditEventTone } from "@/components/entity-detail/audit-event-tone";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { cn } from "@/core/utils/cn";
 
@@ -180,8 +181,7 @@ type TimelineRowProps = {
   onClick?: () => void;
 };
 
-const ROW_CLASS =
-  "group relative flex w-full items-start gap-3 rounded-md p-2 text-left transition-colors focus-visible:outline-none";
+const ROW_CLASS = "group relative flex w-full items-start gap-3 rounded-md p-2 text-left transition-colors";
 
 export function TimelineRow({
   avatar,
@@ -238,11 +238,7 @@ export function TimelineRow({
       {!isLast && <span aria-hidden className={TIMELINE_CONNECTOR_AFTER_CLASS} />}
 
       {onClick ? (
-        <button
-          className={cn(ROW_CLASS, "hover:bg-accent/40 focus-visible:bg-accent/40")}
-          type="button"
-          onClick={onClick}
-        >
+        <button className={cn(ROW_CLASS, "hover:bg-accent/40", FOCUS_EDGE_CLASS)} type="button" onClick={onClick}>
           {content}
         </button>
       ) : (

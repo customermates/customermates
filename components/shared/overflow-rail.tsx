@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 type Props = {
@@ -68,7 +69,8 @@ export function OverflowRail({
       {...regionProps}
       aria-label={isRegion ? ariaLabel : undefined}
       className={cn(
-        "overflow-x-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        FOCUS_EDGE_CLASS,
         bleed && "-mx-4 px-4",
         className,
       )}

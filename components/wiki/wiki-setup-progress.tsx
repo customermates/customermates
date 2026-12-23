@@ -143,7 +143,7 @@ export function WikiSetupProgress({ state }: { state: WikiHomepageSetupState }) 
     >
       <CollapsibleTrigger asChild>
         <button
-          className="flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-left transition-colors outline-none select-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+          className="flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-left transition-colors select-none hover:text-foreground"
           type="button"
         >
           <StatusIcon status={active ? "reading" : hasError ? "failed" : readingComplete ? "read" : "pending"} />

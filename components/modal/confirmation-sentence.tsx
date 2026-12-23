@@ -8,7 +8,9 @@ import { LayoutDashboard, Link2, Repeat, Table2, TextCursorInput, Webhook } from
 
 import { InlineChip } from "@/components/chip/inline-chip";
 import { recordTypeIcon } from "@/components/records/record-type-icon";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { IntlLink } from "@/i18n/navigation";
+import { cn } from "@/core/utils/cn";
 import { sentenceTemplate } from "@/core/utils/sentence-template";
 
 type ConfirmationChipAction = { label: string; onOpen: (trigger: HTMLElement) => void };
@@ -95,7 +97,7 @@ export function ConfirmationSentenceView({
             <button
               key={index}
               aria-label={action.label}
-              className="inline-flex max-w-full rounded-sm align-top focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className={cn("inline-flex max-w-full rounded-md align-top", FOCUS_EDGE_CLASS)}
               data-confirmation-chip=""
               type="button"
               onClick={(event) => action.onOpen(event.currentTarget)}
@@ -108,7 +110,7 @@ export function ConfirmationSentenceView({
           return (
             <IntlLink
               key={index}
-              className="inline-flex max-w-full align-top"
+              className={cn("inline-flex max-w-full rounded-md align-top", FOCUS_EDGE_CLASS)}
               data-confirmation-chip=""
               href={href}
               onClick={onNavigate}

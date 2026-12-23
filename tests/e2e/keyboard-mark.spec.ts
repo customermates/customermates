@@ -1,16 +1,22 @@
 import type { Locator, Page } from "@playwright/test";
 
 import { presetId } from "../../features/records/crm-preset";
+import { createRecord } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
+import { unclearKeyboardMarks } from "./layout-checks";
+import { openMenu } from "./sidebar";
 import { expectHydrated } from "./workspace-switching";
 
 const LINE_REACH = 4;
+const RING_INSIDE = /0px 0px 0px 3px inset/u;
 
-/** Reaches a filled control as the keyboard does and expects the whole line around it. */
-async function expectKeyboardLine(page: Page, control: Locator) {
+async function reachWithKeyboard(page: Page, control: Locator) {
   await page.keyboard.press("Shift");
   await control.focus();
+}
+
+async function expectLine(control: Locator, { width, offset }: { width: string; offset: string }) {
   const ring = await control.evaluate((element) => {
     const probe = document.createElement("span");
     probe.style.color = "var(--ring)";
@@ -20,9 +26,26 @@ async function expectKeyboardLine(page: Page, control: Locator) {
     return color;
   });
   await expect(control).toHaveCSS("outline-style", "solid");
-  await expect(control).toHaveCSS("outline-width", "2px");
-  await expect(control).toHaveCSS("outline-offset", "2px");
+  await expect(control).toHaveCSS("outline-width", width);
+  await expect(control).toHaveCSS("outline-offset", offset);
   await expect(control).toHaveCSS("outline-color", ring);
+}
+
+/** What is light at rest shows a line at its edge and a soft ring inside. */
+async function expectKeyboardEdge(control: Locator) {
+  await expectLine(control, { width: "1px", offset: "-1px" });
+  await expect(control).toHaveCSS("box-shadow", RING_INSIDE);
+}
+
+async function expectNoMark(control: Locator) {
+  await expect(control).toHaveCSS("outline-style", "none");
+  await expect(control).not.toHaveCSS("box-shadow", RING_INSIDE);
+}
+
+/** Reaches a filled control as the keyboard does and expects the whole line around it. */
+async function expectKeyboardLine(page: Page, control: Locator) {
+  await reachWithKeyboard(page, control);
+  await expectLine(control, { width: "2px", offset: "2px" });
 
   const cuttingEdges = await control.evaluate((element, reach) => {
     const box = element.getBoundingClientRect();
@@ -40,7 +63,7 @@ async function expectKeyboardLine(page: Page, control: Locator) {
   expect(cuttingEdges, "the edges that cut the line").toEqual([]);
 }
 
-test("the boxes and buttons of a list show where the keyboard is", async ({ page, companyId }) => {
+test("the boxes, buttons and rows of a list show where the keyboard is", async ({ page, companyId }) => {
   desktopOnly("A phone shows rows without boxes and has no tab key");
   const errors = collectPageErrors(page);
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "service")}`));
@@ -64,6 +87,53 @@ test("the boxes and buttons of a list show where the keyboard is", async ({ page
   const confirm = page.getByRole("alertdialog").locator("#confirm-delete");
   await expect(confirm).toBeEnabled();
   await expectKeyboardLine(page, confirm);
+  await page.keyboard.press("Escape");
+  await expect(confirm).toBeHidden();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const row = page.locator("li[data-row-id]").filter({ hasText: "Marked service" });
+  await expect(row).toBeVisible();
+  const opener = row.getByRole("link", { name: "Marked service", exact: true });
+  await reachWithKeyboard(page, opener);
+  await expectKeyboardEdge(opener);
+  expect(errors).toEqual([]);
+});
+
+test("every control of a list and of a record shows one whole mark when the keyboard reaches it", async ({
+  page,
+  companyId,
+}) => {
+  test.setTimeout(180_000);
+  const errors = collectPageErrors(page);
+  const id = (key: string) => presetId(companyId, key);
+  const organization = await createRecord(page, companyId, "organization", { name: "Marked organization" });
+  const contact = await createRecord(
+    page,
+    companyId,
+    "contact",
+    { firstName: "Marked", lastName: "Contact" },
+    {
+      identities: [{ provider: "mail", value: "marked.contact@example.com" }],
+      links: [{ relationId: id("contact.organizations"), direction: "outgoing", record: organization }],
+    },
+  );
+
+  const list = `/records/${id("contact")}`;
+  for (const { place, width, path } of [
+    { place: "in a table", width: 1024, path: `${list}?viewMode=table` },
+    { place: "in the rows of a phone", width: 390, path: list },
+    { place: "on a record", width: 1440, path: `${list}/${contact.recordId}` },
+    { place: "on a record on a phone", width: 390, path: `${list}/${contact.recordId}` },
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(companyPath(companyId, path));
+    const main = page.locator("main");
+    await expect(main.getByText("Marked organization").first()).toBeVisible();
+    await expectHydrated(main.getByRole("button").first());
+    const { reached, unclear } = await unclearKeyboardMarks(main);
+    expect.soft(reached, place).toBeGreaterThan(5);
+    expect.soft(unclear, place).toEqual([]);
+  }
   expect(errors).toEqual([]);
 });
 
@@ -91,5 +161,68 @@ test("the calendar to jump to a date opens on its day, and one sees it", async (
   const day = page.locator('[role="grid"] [data-selected-single="true"]');
   await expect(day).toBeFocused();
   await expectKeyboardLine(page, day);
+  expect(errors).toEqual([]);
+});
+
+test("a field, a select and its open list show where the keyboard is, also in the contrast mode of Windows", async ({
+  page,
+  companyId,
+}) => {
+  desktopOnly("A phone has neither a tab key nor a contrast mode");
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, "/settings/profile"));
+  const field = page.locator("#settings-profile-first-name");
+  const select = page.getByRole("combobox").first();
+  await expectHydrated(select);
+  await expectNoMark(field);
+  await reachWithKeyboard(page, field);
+  await expectKeyboardEdge(field);
+  await reachWithKeyboard(page, select);
+  await expectKeyboardEdge(select);
+
+  await page.keyboard.press("Enter");
+  const chosen = page.getByRole("option", { selected: true });
+  await expect(chosen).toBeFocused();
+  await expectKeyboardEdge(chosen);
+  await page.keyboard.press("Escape");
+  await expect(select).toBeFocused();
+
+  await page.emulateMedia({ forcedColors: "active" });
+  await expect(field).toHaveCSS("outline-style", "none");
+  for (const control of [select, field]) {
+    await reachWithKeyboard(page, control);
+    await expect(control).toHaveCSS("outline-style", "solid");
+    await expect(control, "wider than the border it lies on").toHaveCSS("outline-width", "2px");
+  }
+  expect(errors).toEqual([]);
+});
+
+test("an open menu shows which entry the arrow keys have reached, the mouse only shades it", async ({
+  page,
+  companyId,
+}) => {
+  desktopOnly("A phone has neither arrow keys nor a mouse");
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, "/settings/profile"));
+  const entries = (await openMenu(page, "#nav-personal-menu")).getByRole("menuitem");
+  const underMouse = entries.filter({ hasText: "Keyboard shortcuts" });
+  const next = entries.filter({ hasText: "Documentation" });
+  await page.keyboard.press("ArrowDown");
+  await expect(entries.first()).toBeFocused();
+  await expectKeyboardEdge(entries.first());
+  await expectNoMark(underMouse);
+
+  await underMouse.hover();
+  await expect(underMouse).toBeFocused();
+  await expectNoMark(underMouse);
+
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.keyboard.press("ArrowDown");
+  await expect(next).toBeFocused();
+  const entriesWithLine = () =>
+    entries.evaluateAll((all) =>
+      all.flatMap((entry) => (getComputedStyle(entry).outlineStyle === "none" ? [] : [entry.textContent])),
+    );
+  await expect.poll(entriesWithLine).toEqual(["Documentation"]);
   expect(errors).toEqual([]);
 });

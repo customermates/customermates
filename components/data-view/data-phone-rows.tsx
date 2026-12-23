@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ITEM_REVEAL_GROUP_CLASS, ItemActions } from "@/components/ui/item-actions";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
 import { cn } from "@/core/utils/cn";
@@ -57,20 +58,25 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
         <li
           className={cn(
             ITEM_REVEAL_GROUP_CLASS,
-            "group/row relative px-4 py-3 transition-colors hover:bg-accent has-[>a:focus-visible]:bg-accent has-[>button:focus-visible]:bg-accent data-[state=selected]:bg-selected",
+            "group/row relative px-4 py-3 transition-colors hover:bg-accent data-[state=selected]:bg-selected",
           )}
           data-focus-target={rowFocusKey?.(item)}
           data-row-id={item.id}
           data-state={store.selectedIds.has(item.id) ? "selected" : undefined}
         >
           {!href && onRowClick && (
-            <button aria-label={label} className="absolute inset-0 outline-none" type="button" onClick={open} />
+            <button
+              aria-label={label}
+              className={cn("absolute inset-0", FOCUS_EDGE_CLASS)}
+              type="button"
+              onClick={open}
+            />
           )}
 
           {href && (
             <a
               aria-label={label}
-              className="absolute inset-0 outline-none"
+              className={cn("absolute inset-0", FOCUS_EDGE_CLASS)}
               href={href}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;

@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useAgentChatStore, useAgentChatUiTargets } from "./agent-chat-store-context";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { assistantSurfaceProps } from "@/components/modal/assistant-surface";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { OVERLAY_TOPMOST_LAYER_CLASS } from "@/components/ui/overlay-contract";
 import { focusOverlayContent } from "@/components/ui/overlay-focus-target";
@@ -51,7 +52,10 @@ export const UsageRing = observer(function UsageRing() {
     >
       <PopoverTrigger
         aria-label={t("AgentChat.credits.usage", { used })}
-        className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        className={cn(
+          "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-accent",
+          FOCUS_EDGE_CLASS,
+        )}
         data-testid="agent-usage"
         id={uiTargets.usageId}
         onMouseEnter={() => {

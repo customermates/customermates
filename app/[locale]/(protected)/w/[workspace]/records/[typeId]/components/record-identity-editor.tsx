@@ -15,8 +15,10 @@ import {
   CommandPrimitive,
   useCommandInputAria,
 } from "@/components/ui/command";
+import { FOCUS_FRAME_CLASS } from "@/components/ui/focus-line";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/core/utils/cn";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { channelDisplayLabel } from "@/ee/messaging/thread-display";
 import { RecordChannelStore } from "./record-channel.store";
@@ -51,7 +53,10 @@ const AddChannelSearchField = observer(
       <PopoverAnchor asChild>
         <div
           ref={fieldRef}
-          className="border-input bg-input-background focus-within:border-ring focus-within:ring-ring/50 flex w-full items-center gap-3 rounded-md border px-3 py-2 shadow-xs transition-[color,box-shadow] focus-within:ring-[3px] focus-within:ring-inset"
+          className={cn(
+            "border-input bg-input-background flex w-full items-center gap-3 rounded-md border px-3 py-2 shadow-xs transition-[color,box-shadow]",
+            FOCUS_FRAME_CLASS,
+          )}
         >
           <Search aria-hidden className="text-muted-foreground size-5 shrink-0" />
 

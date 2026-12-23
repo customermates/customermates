@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-react";
 
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { AppChip } from "@/components/chip/app-chip";
@@ -304,7 +305,7 @@ export const FormAutocomplete = observer(
                   <span
                     data-remove-selection
                     aria-label={t("Common.actions.remove")}
-                    className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground transition-[color,transform] hover:bg-accent hover:text-accent-foreground focus:outline-none focus-visible:ring-1 focus-visible:ring-ring cursor-pointer active:scale-[0.97] motion-reduce:transition-none"
+                    className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground transition-[color,transform] hover:bg-accent hover:text-accent-foreground cursor-pointer active:scale-[0.97] motion-reduce:transition-none"
                     role="button"
                     tabIndex={-1}
                     onClick={(e) => {
@@ -340,7 +341,7 @@ export const FormAutocomplete = observer(
           return (
             <a
               key={itemKey}
-              className="relative inline-flex min-w-0 max-w-full cursor-pointer"
+              className={cn("relative inline-flex min-w-0 max-w-full cursor-pointer rounded-md", FOCUS_EDGE_CLASS)}
               href={href}
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest("[data-remove-selection]")) {
@@ -362,7 +363,7 @@ export const FormAutocomplete = observer(
         return (
           <span
             key={itemKey}
-            className="relative inline-flex min-w-0 max-w-full cursor-pointer rounded-md outline-none focus-visible:ring-[2px] focus-visible:ring-ring/70 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+            className={cn("relative inline-flex min-w-0 max-w-full cursor-pointer rounded-md", FOCUS_EDGE_CLASS)}
             role="button"
             tabIndex={0}
             onClick={(e) => {
@@ -386,7 +387,7 @@ export const FormAutocomplete = observer(
     const fieldClassName = cn(
       "w-full justify-between font-normal h-auto min-h-9 px-3 py-1.5",
       !selectedKeys.length && "text-muted-foreground",
-      hasError && "border-destructive ring-destructive/20",
+      hasError && "border-destructive",
       className,
     );
     const selectionContent = (

@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { WidgetKind } from "@/generated/prisma";
 
 import { Avatar } from "@/components/ui/avatar";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 import { DisplayType } from "@/features/widget/widget.schema";
 import { WIDGET_STARTER_DISPLAY_TYPES } from "@/features/widget/widget-display-rules";
@@ -141,8 +142,8 @@ function ChooserCard({ description, disabled, id, meta, preview, title, onSelect
     <button
       className={cn(
         "interactive-surface group flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-3 text-left shadow-xs",
-        "hover:border-primary/60 hover:bg-primary/5 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "disabled:pointer-events-none disabled:opacity-60",
+        "hover:border-primary/60 hover:bg-primary/5 disabled:pointer-events-none disabled:opacity-60",
+        FOCUS_EDGE_CLASS,
       )}
       data-slot="widget-chooser-card"
       disabled={disabled}

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_FRAME_CLASS, FOCUS_LINE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 import { Editor } from "./editor";
@@ -116,15 +117,13 @@ export function FormattedTextField({
         data-formatted-text-area
         className={cn(
           "relative px-3 py-1.5 text-sm text-foreground",
-          !flush && "rounded-md border border-input bg-input-background shadow-xs",
-          !flush &&
-            !readOnly &&
-            !isEditing &&
-            "cursor-text has-[[data-edit-trigger]:focus-visible]:border-ring has-[[data-edit-trigger]:focus-visible]:ring-[2px] has-[[data-edit-trigger]:focus-visible]:ring-ring/30",
-          !flush && isEditing && "border-ring ring-[2px] ring-ring/30",
-          !flush &&
-            invalid &&
-            "border-destructive ring-destructive/20 dark:ring-destructive/40 has-[[data-edit-trigger]:focus-visible]:border-destructive has-[[data-edit-trigger]:focus-visible]:ring-destructive/20 dark:has-[[data-edit-trigger]:focus-visible]:ring-destructive/40",
+          !flush && [
+            "rounded-md border border-input bg-input-background shadow-xs",
+            FOCUS_FRAME_CLASS,
+            FOCUS_OPENER_CLASS,
+            invalid && "border-destructive",
+            !readOnly && !isEditing && "cursor-text",
+          ],
         )}
         id={contentId}
         role="presentation"
@@ -161,6 +160,7 @@ export function FormattedTextField({
           <button
             ref={editButtonRef}
             data-edit-trigger
+            data-opener
             aria-describedby={describedBy}
             aria-label={t("RecordModel.editValue", { field: label })}
             className="sr-only"
@@ -178,7 +178,10 @@ export function FormattedTextField({
         <Button
           aria-controls={contentId}
           aria-expanded={expanded}
-          className="gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180"
+          className={cn(
+            "gap-1 px-0 font-normal text-muted-foreground has-[>svg]:px-0 aria-expanded:[&_svg]:rotate-180",
+            FOCUS_LINE_CLASS,
+          )}
           size="xs"
           type="button"
           variant="ghost"

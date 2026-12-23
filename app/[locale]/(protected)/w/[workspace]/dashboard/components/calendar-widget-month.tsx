@@ -176,7 +176,7 @@ export const CalendarWidgetMonth = observer(function CalendarWidgetMonth({
 
   function dayClass(date: CalendarDate) {
     return cn(
-      "flex size-full items-start justify-end rounded-md px-1 py-0.5 text-[11px] font-medium tabular-nums outline-none transition-[box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+      "flex size-full items-start justify-end rounded-md px-1 py-0.5 text-[11px] font-medium tabular-nums",
       !levels.get(date) && CALENDAR_HEAT_EMPTY_CLASS,
       date === today && "ring-1 ring-foreground/70 ring-inset",
     );

@@ -7,6 +7,7 @@ import { AlertTriangle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 import { AutomationStepDot } from "./automation-step-dot";
@@ -18,7 +19,7 @@ export function AutomationReplayBanner({ when, onBack }: { when: string; onBack:
       {t("Automations.canvas.replay.showing", { time: when })}
 
       <button
-        className="rounded-md border bg-card px-2 py-0.5 text-xs font-medium hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        className={cn("rounded-md border bg-card px-2 py-0.5 text-xs font-medium hover:bg-accent", FOCUS_EDGE_CLASS)}
         data-automation-replay-back=""
         type="button"
         onClick={onBack}

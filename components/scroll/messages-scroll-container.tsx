@@ -5,6 +5,7 @@ import type { RefObject } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 
@@ -182,7 +183,8 @@ export function MessagesScrollContainer({
         className={cn(
           "py-3",
           !usesExternalScroll && "min-h-0 flex-1",
-          scrollable && !usesExternalScroll && "overflow-y-auto overscroll-contain",
+          scrollable &&
+            !usesExternalScroll && ["scroll-pt-10 scroll-pb-14 overflow-y-auto overscroll-contain", FOCUS_EDGE_CLASS],
           className,
         )}
         role={scrollable && !usesExternalScroll ? "region" : undefined}

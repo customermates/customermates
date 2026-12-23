@@ -129,7 +129,7 @@ const TimelineBarView = observer(function TimelineBarView({
         ref={setNodeRef}
         {...props}
         className={cn(
-          "group/entry absolute flex cursor-pointer select-none items-center rounded-md text-xs font-medium outline-none transition-[filter,box-shadow] hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+          "group/entry absolute flex cursor-pointer select-none items-center rounded-md text-xs font-medium transition-[filter,box-shadow] hover:brightness-95 focus-visible:z-10 motion-reduce:transition-none",
           span.continuesBefore && "rounded-l-none",
           span.continuesAfter && "rounded-r-none",
           movable && "touch-manipulation",

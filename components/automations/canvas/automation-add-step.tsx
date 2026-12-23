@@ -12,6 +12,7 @@ import {
   automationPaletteItemText,
 } from "@/components/automations/automation-palette";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { focusOverlaySearch } from "@/components/ui/overlay-focus-target";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
@@ -25,8 +26,10 @@ export const AUTOMATION_QUICK_STEP_KINDS: readonly AutomationPaletteKind[] = [
   "notify",
 ];
 
-const QUICK_ITEM_CLASS =
-  "nodrag nopan flex min-w-0 items-center gap-2 rounded-lg border bg-card px-2 py-1.5 text-start text-xs font-medium outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
+const QUICK_ITEM_CLASS = cn(
+  "nodrag nopan flex min-w-0 items-center gap-2 rounded-lg border bg-card px-2 py-1.5 text-start text-xs font-medium transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
+  FOCUS_EDGE_CLASS,
+);
 
 export function AutomationAddStep({
   index,
@@ -122,8 +125,9 @@ export function AutomationAddStep({
       <PopoverTrigger asChild>
         <button
           className={cn(
-            "nodrag nopan flex h-10 w-72 max-w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong bg-card/60 text-sm text-muted-foreground outline-none hover:bg-card hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+            "nodrag nopan flex h-10 w-72 max-w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong bg-card/60 text-sm text-muted-foreground hover:bg-card hover:text-foreground",
             open && "border-ring/60 bg-card text-foreground",
+            FOCUS_EDGE_CLASS,
           )}
           data-automation-add={index}
           type="button"

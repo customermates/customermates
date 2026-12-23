@@ -5,6 +5,7 @@ import type { NotificationDto } from "@/features/notifications/notification.sche
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { cn } from "@/core/utils/cn";
 import { IntlLink } from "@/i18n/navigation";
@@ -56,18 +57,19 @@ export function NotificationRow({ item, time, onMarkRead, onOpen }: Props) {
   return (
     <div
       className={cn(
-        "group flex items-start border-b border-border transition-colors hover:bg-accent has-[:focus-visible]:bg-accent",
+        "group flex items-start border-b border-border transition-colors hover:bg-accent",
         !item.read && "bg-muted/50",
+        FOCUS_OPENER_CLASS,
       )}
       data-notification-row={item.id}
       data-unread={item.read ? undefined : ""}
     >
       {item.href ? (
-        <IntlLink className={mainClassName} data-notification-open="" href={item.href} onClick={open}>
+        <IntlLink data-opener className={mainClassName} data-notification-open="" href={item.href} onClick={open}>
           {content}
         </IntlLink>
       ) : (
-        <button className={mainClassName} data-notification-open="" type="button" onClick={open}>
+        <button data-opener className={mainClassName} data-notification-open="" type="button" onClick={open}>
           {content}
         </button>
       )}

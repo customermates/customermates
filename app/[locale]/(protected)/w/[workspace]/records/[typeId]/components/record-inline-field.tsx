@@ -32,6 +32,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS, FOCUS_OPENER_CLASS } from "@/components/ui/focus-line";
 import { ResponsiveOverlay } from "@/components/modal/responsive-overlay";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
@@ -69,11 +70,11 @@ const EDIT_SURFACE_CLASS =
   "gap-2 rounded-md px-2 py-1 -mx-2 transition-colors hover:bg-foreground/5 focus-within:bg-foreground/5 data-[state=open]:bg-foreground/5";
 const EDIT_TARGET_CLASS = cn(
   EDIT_SURFACE_CLASS,
-  "inline-flex min-h-6 min-w-0 cursor-pointer items-center text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/70 disabled:cursor-default",
+  "inline-flex min-h-6 min-w-0 cursor-pointer items-center text-left disabled:cursor-default",
+  FOCUS_EDGE_CLASS,
 );
 export const EDIT_SPACE_BUTTON_CLASS = "sr-only";
-export const EDIT_SPACE_FOCUS_CLASS =
-  "rounded-md has-[[data-edit-target]:focus-visible]:ring-2 has-[[data-edit-target]:focus-visible]:ring-ring/70";
+export const EDIT_SPACE_FOCUS_CLASS = cn("rounded-md", FOCUS_OPENER_CLASS);
 const IN_PLACE_VALUE_TYPES: RecordFieldView["valueType"][] = ["text", "number", "currency", "url"];
 
 const DATE_VALUE_TYPES: RecordFieldView["valueType"][] = ["date", "dateTime", "dateRange", "dateTimeRange"];
@@ -99,7 +100,7 @@ export const RecordOpenLink = observer(function RecordOpenLink({
 }) {
   return (
     <a
-      className="min-w-0 truncate rounded-sm text-inherit outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+      className="block w-fit max-w-full min-w-0 truncate rounded-sm text-inherit"
       data-slot="data-row-open"
       href={opener.href}
       {...selectionHandlers(records, record, (event) => {
@@ -622,6 +623,7 @@ const InPlaceField = observer(function InPlaceField({
         )}
 
         <button
+          data-opener
           aria-label={label}
           className={EDIT_SPACE_BUTTON_CLASS}
           data-edit-in-place=""
@@ -653,9 +655,10 @@ const InPlaceField = observer(function InPlaceField({
           setEditing(true);
         }}
       >
-        <span className="min-w-0 truncate">{children}</span>
+        <span className="-m-1 min-w-0 truncate p-1">{children}</span>
 
         <button
+          data-opener
           aria-label={label}
           className={EDIT_SPACE_BUTTON_CLASS}
           data-edit-in-place=""
@@ -717,6 +720,7 @@ const PopoverField = observer(function PopoverField({
       }
       data-edit-target=""
       data-inline-edit={field.id}
+      data-opener={contact || undefined}
       type="button"
       {...selectionHandlers(records, record)}
     >
@@ -750,7 +754,7 @@ const PopoverField = observer(function PopoverField({
                   setOpen(true);
                 }}
               >
-                <span className="min-w-0 truncate">{children}</span>
+                <span className="-m-1 min-w-0 truncate p-1">{children}</span>
 
                 {editTrigger}
               </span>
@@ -1088,6 +1092,7 @@ export const RecordInlineRelationship = observer(function RecordInlineRelationsh
         className={empty ? EDIT_TARGET_CLASS : EDIT_SPACE_BUTTON_CLASS}
         data-edit-target=""
         data-inline-edit={relation.id}
+        data-opener={!empty || undefined}
         type="button"
         {...selectionHandlers(records, record)}
       >

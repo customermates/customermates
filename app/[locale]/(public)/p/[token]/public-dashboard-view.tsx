@@ -8,6 +8,8 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { AppCard } from "@/components/card/app-card";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { cn } from "@/core/utils/cn";
 import { WIDGET_GRID_MARGIN, WIDGET_GRID_ROW_HEIGHT } from "@/features/widget/widget-grid";
 import { RecordWidgetChart } from "@/app/[locale]/(protected)/w/[workspace]/dashboard/components/record-widget-chart";
 import {
@@ -107,7 +109,10 @@ export function PublicDashboardView({ dashboard, token }: { dashboard: PublicDas
               >
                 <button
                   aria-label={t("RecordWidgets.dataTitle", { name: widget.name })}
-                  className="pointer-events-none absolute inset-0 z-20 rounded-xl opacity-0 outline-none focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+                  className={cn(
+                    "pointer-events-none absolute inset-0 z-20 rounded-xl opacity-0 focus-visible:opacity-100",
+                    FOCUS_EDGE_CLASS,
+                  )}
                   data-public-widget-open=""
                   type="button"
                   onClick={(event) => inspect(index, null, null, event.currentTarget)}

@@ -128,7 +128,7 @@ export function AppModalAction(props: AppModalActionProps) {
       aria-busy={isBusy || undefined}
       aria-disabled="true"
       aria-label={label}
-      className="inline-flex"
+      className="inline-flex rounded-md"
       data-slot="app-modal-action-disabled-trigger"
       role="button"
       tabIndex={0}

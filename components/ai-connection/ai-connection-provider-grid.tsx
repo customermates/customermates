@@ -7,6 +7,8 @@ import { ChevronRight, Plug } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { SettingsPanelLogo } from "@/components/shared/settings-panel";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { cn } from "@/core/utils/cn";
 
 import { AiClientLogo } from "./ai-client-logo";
 import { AI_CONNECTION_PROVIDERS } from "./ai-connection.store";
@@ -18,8 +20,10 @@ type Props = {
   registerRef: (provider: AiConnectionProvider, element: HTMLButtonElement | null) => void;
 };
 
-const ROW_CLASS =
-  "flex w-full min-w-0 cursor-pointer items-center gap-3 border-b px-4 py-3 text-left first:rounded-t-xl last:rounded-b-xl outline-none transition-colors last:border-b-0 hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50";
+const ROW_CLASS = cn(
+  "flex w-full min-w-0 cursor-pointer items-center gap-3 border-b px-4 py-3 text-left first:rounded-t-xl last:rounded-b-xl transition-colors last:border-b-0 hover:bg-accent/50 disabled:pointer-events-none disabled:opacity-50",
+  FOCUS_EDGE_CLASS,
+);
 
 function ProviderRow({
   logo,

@@ -77,7 +77,7 @@ export function BlockableWorkspaceButton({
           aria-describedby={blockedReasonId(id)}
           aria-disabled="true"
           aria-label={ariaLabel ?? label}
-          className={fullWidth ? "flex w-full" : "inline-flex w-fit"}
+          className={cn("rounded-md", fullWidth ? "flex w-full" : "inline-flex w-fit")}
           data-slot={`${slot}-blocked`}
           role="button"
           tabIndex={0}

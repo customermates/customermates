@@ -5,6 +5,8 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+
 const testContext = vi.hoisted(() => ({
   formIsLoading: false,
   formIsReadOnly: false,
@@ -358,7 +360,7 @@ describe("FormAutocomplete command behavior", () => {
     const relationChip = requiredElement(container.querySelector<HTMLElement>('[role="button"]'));
     relationChip.focus();
     expect(document.activeElement).toBe(relationChip);
-    expect(relationChip.className).toContain("focus-visible:ring-[2px]");
+    expect(relationChip.className).toContain(FOCUS_EDGE_CLASS);
     await click(relationChip);
     expect(onChipClick).toHaveBeenCalledExactlyOnceWith("alpha");
     await press(relationChip, " ");
@@ -568,7 +570,7 @@ describe("selection field state semantics", () => {
     expect(chipActions).toHaveLength(2);
     chipActions[0]?.focus();
     expect(document.activeElement).toBe(chipActions[0]);
-    expect(chipActions[0]?.className).toContain("focus-visible:ring-[2px]");
+    expect(chipActions[0]?.className).toContain(FOCUS_EDGE_CLASS);
     await click(chipActions[0]);
     expect(onChipClick).toHaveBeenCalledExactlyOnceWith("alpha");
     await press(chipActions[0], " ");

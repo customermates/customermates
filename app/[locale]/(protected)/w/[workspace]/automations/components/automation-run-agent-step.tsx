@@ -48,7 +48,7 @@ export function AutomationRunAgentStep({ jobId }: { jobId: string }) {
       <button
         aria-controls={panelId}
         aria-expanded={open}
-        className="self-start rounded-sm text-xs underline outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="self-start rounded-sm text-xs underline"
         type="button"
         onClick={toggle}
       >

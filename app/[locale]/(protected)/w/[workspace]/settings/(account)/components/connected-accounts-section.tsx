@@ -165,7 +165,7 @@ const ConnectedAccountRow = observer(({ account }: { account: ConnectedAccountDt
     <ItemActions label={label} menu={menu}>
       <SettingsPanelRow data-connected-account={account.id} data-status={account.status}>
         <button
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-md text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-md text-left"
           type="button"
           onClick={() => connectedAccountModalStore.openWith(account)}
         >

@@ -4,6 +4,7 @@ import * as React from "react";
 import { Slider as SliderPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
+import { FOCUS_LINE_CLASS } from "./focus-line";
 
 function Slider({
   className,
@@ -47,7 +48,10 @@ function Slider({
         <SliderPrimitive.Thumb
           key={index}
           aria-label={props["aria-label"]}
-          className="block size-4 shrink-0 rounded-full border border-primary bg-card shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+          className={cn(
+            "block size-4 shrink-0 rounded-full border border-primary bg-card shadow-sm ring-ring/50 transition-[color,box-shadow] outline-none hover:ring-4 disabled:pointer-events-none disabled:opacity-50",
+            FOCUS_LINE_CLASS,
+          )}
           data-slot="slider-thumb"
         />
       ))}

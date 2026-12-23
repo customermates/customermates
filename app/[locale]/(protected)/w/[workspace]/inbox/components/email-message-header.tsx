@@ -11,9 +11,11 @@ import { ChevronDown, ImageOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { FOCUS_LINE_CLASS } from "@/components/ui/focus-line";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { cn } from "@/core/utils/cn";
 
 import { CopyableAddress } from "./copyable-address";
 import { MessageFolderMenu } from "./message-folder-menu";
@@ -152,7 +154,10 @@ export const EmailMessageHeader = observer(
                 <CollapsibleTrigger asChild>
                   <Button
                     aria-label={t("Inbox.messageDetails")}
-                    className="text-muted-foreground ml-auto shrink-0 gap-1 px-0 font-normal has-[>svg]:px-0 data-[state=open]:[&_svg]:rotate-180"
+                    className={cn(
+                      "text-muted-foreground ml-auto shrink-0 gap-1 px-0 font-normal has-[>svg]:px-0 data-[state=open]:[&_svg]:rotate-180",
+                      FOCUS_LINE_CLASS,
+                    )}
                     size="xs"
                     type="button"
                     variant="ghost"
@@ -198,7 +203,7 @@ export const EmailMessageHeader = observer(
 
             {onLoadRemoteImages && (
               <Button
-                className="text-muted-foreground ml-auto px-0 font-normal has-[>svg]:px-0"
+                className={cn("text-muted-foreground ml-auto px-0 font-normal has-[>svg]:px-0", FOCUS_LINE_CLASS)}
                 size="xs"
                 type="button"
                 variant="ghost"
