@@ -1,0 +1,125 @@
+# Patterns
+
+One answer for each question that comes back: how a file, a request, a screen and a test look in this repository. Copy the file a row names. **Checked by** names the convention test (`tests/conventions/<name>.test.ts`) that stops a violation; "review" means that only a reader notices. Reasons and traps are in [Backend engineering](./backend.md), [Frontend engineering](./frontend.md) and [Product architecture](./architecture.md).
+
+The rules hold for new code and for code a change touches anyway. Older code answers some questions in another way: [Two answers, one counts](#two-answers-one-counts) says which one to copy. A pull request that changes a pattern changes this page.
+
+## Files and folders
+
+| Rule | Copy | Checked by |
+| --- | --- | --- |
+| Imports point down: `app` → `components` → `features`, `ee`, `workflows` → `core`. What a lower layer needs from above is passed in. | `docs/engineering/architecture.md` | `dependency-direction` |
+| One container wires everything, with one getter `get<ClassName>()` per interactor, repository and service. It is read inside functions, never at the top of a file. | `core/di.ts` | `di-boundaries` |
+| A feature is one folder per business noun, its files lie flat. From about 50 files it gets folders per group of use cases, never per technical kind. | `features/webhook/` | review |
+| `<verb>-<noun>.interactor.ts` holds the input schema, its type and one class `<Verb><Noun>Interactor` with one public method `invoke`. | `features/webhook/upsert-webhook.interactor.ts` | review |
+| A constructor names exactly the methods it calls: a small port `<verb>-<noun>.repo.ts` with one abstract class, or a `Pick` of a wider one. | `features/webhook/upsert-webhook.repo.ts` | `repo-naming` |
+| `prisma-<noun>.repository.ts` holds `Prisma<Noun>Repo`, implements the ports and is the only file that writes its tables. | `features/webhook/prisma-webhook.repository.ts` | `prisma-model-ownership`, `di-boundaries` |
+| One class per file, and the file has its name. | `features/webhook/get-webhooks.interactor.ts` | `one-class-per-file` |
+| The ending says what is inside: `.schema.ts`, `.service.ts`, `.store.ts`, `.listener.ts`, `.openapi.ts`, `.mcp-tools.ts`. | `features/webhook/webhook-owner-access.listener.ts` | `openapi-colocation` |
+| A page folder holds `page.tsx`, `actions.ts` and `components/` with the view, its skeleton, its column hook and its store. Only what a second area uses moves up to `components/<area>/`. | `app/[locale]/(protected)/w/[workspace]/records/[typeId]/page.tsx` | review |
+| `components/ui` holds the primitives, `components/forms` the fields that bind to a store, `components/shared` small parts without a business word. A primitive is never rebuilt elsewhere. | `components/ui/button.tsx` | `design-system`, `design-unification` |
+| A hook used in more than one area lives in `hooks/`, a hook of one area beside its component. | `hooks/use-client-ready.ts` | review |
+| Named exports, and only what another file imports. `default` is left to files Next.js reads. | `features/webhook/webhook-headers.ts` | review |
+| A new file stays below 500 lines and a function below 150. A longer one gives its reason in the pull request. | `features/webhook/prisma-webhook.repository.ts` | review |
+| No comments in application code. The reason belongs into the commit, the pull request or `docs/engineering/`. | `features/webhook/get-webhooks.interactor.ts` | `no-comments` |
+| An exception is a named entry, with a reason, in the test that makes it. The lists only shrink. | `tests/conventions/exception-registry.ts` | `exception-membership` |
+| A script lies in `scripts/<area>/`, starts from `package.json` as `area:verb` and shares helpers through `scripts/lib/`. | `scripts/verify/verify.mjs` | review |
+
+## The path of a request
+
+| Rule | Copy | Checked by |
+| --- | --- | --- |
+| A page checks access, reads the address, asks interactors from the container and hands plain data to one view. It never touches a repository. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/webhooks/page.tsx` | `page-state-contract`, `route-classification`, `di-boundaries` |
+| A server action is one line: container, `invoke`, serializer. `serializeResult` answers a form with a tree of errors per field, `serializeTypedResult` everything else with one failure of a known kind. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions.ts` | review |
+| A REST route reads the body with `mapRequestJsonError`, invokes, answers a failure with `interactorFailureResponse` and everything unexpected with `handleError`. | `app/api/v1/webhooks/route.ts` | `rest-openapi-coverage`, `request-interactor-validation` |
+| An MCP tool calls the same interactor as the page and the route. | `features/mcp-tools/webhook.mcp-tools.ts` | `mcp-docs-fidelity`, `mcp-tool-descriptions` |
+| One decorator on the class says who may call it: `@TenantInteractor`, `@SystemInteractor`, `@OperatorInteractor` or `@OperatorReadInteractor`. | `features/webhook/get-webhooks.interactor.ts` | `operator-access-boundary` |
+| Input from outside passes a Zod schema on the method: `@Validate` for a read, `@Write` for a change. | `features/webhook/upsert-webhook.interactor.ts` | `request-interactor-validation` |
+| A check that needs the database is a `precheck` and answers with the path of the field, so the form shows it there. | `features/webhook/upsert-webhook.interactor.ts` | review |
+| The answer passes an output schema: `@ValidateOutput`, or `output` in `@Write`. | `features/webhook/get-webhooks.interactor.ts` | `interactor-error-contract` |
+| A change runs in one transaction on the interactor, and a returned failure rolls it back. Mail, jobs and calls to others wait for `afterCommit`. | `core/decorators/transaction-runner.ts` | `interactor-error-contract` |
+| An expected failure is returned as `Validated<T>` through `fail` or one of its kinds (`failNotFound`, `failConflict` and the others), never thrown. | `core/validation/interactor-failure-server.ts` | `interactor-error-contract`, `docs-failure-kinds` |
+| Every query carries the workspace. A method that leaves it out is named `…Unscoped` or `…CompanyWide`, one that throws `…OrThrow`. | `features/webhook/prisma-webhook.repository.ts` | `tenant-write-scoping`, `raw-sql-tenancy`, `repo-naming` |
+| After a change the interactor publishes one event and listeners react to it. Nobody calls a listener directly. | `features/webhook/upsert-webhook.interactor.ts` | review |
+| A scheduled route asks `cronRequestRefusal` first, then starts a system interactor or a workflow. | `app/api/cron/free-plan/route.ts` | review |
+| Nothing calls `revalidatePath`: the store takes the answer of the action or asks again. | `components/data-view/use-data-view-sync.ts` | review |
+
+## Screens and client state
+
+| Rule | Copy | Checked by |
+| --- | --- | --- |
+| A page is a server component. `"use client"` starts at the view, as low as possible. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks-page-view.tsx` | `page-state-contract` |
+| A server file renders an observed component through `serverRenderedClient`, never directly. Otherwise a refresh throws away what the visitor typed. | `core/utils/server-rendered-client.ts` | `server-rendered-client-roots` |
+| State with more than one field lives in a store beside its component, on `BaseStore`, `BaseFormStore`, `BaseModalStore` or `BaseDataViewStore`, with an explicit `makeObservable` list. What can be calculated is a getter. | `app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-modal.store.ts` | review |
+| A form is a store plus fields from `components/forms`, bound by `id`. Each field finds its own mistakes in the error tree, also inside lists and nested objects, shows them in words below and names them in `aria-describedby`. | `app/[locale]/(entry)/auth/signin/sign-in.store.tsx` | `form-footer-actions`, `form-field-labels` |
+| Filters, sorting, page and view stand in the address and pass through one pair of functions. | `core/utils/get-params.ts` | `data-view-surface-registry` |
+| A change shown before the server agrees keeps the old value and puts it back, with a message, when the answer is no. | `app/components/keyboard-shortcuts/keyboard-shortcuts.store.ts` | review |
+| The server page delivers the first data. A later request takes a number, and an answer with an old number is dropped. | `app/[locale]/(protected)/w/[workspace]/inbox/components/thread-records.store.ts` | `technical-id-loading-contract` |
+| A click that starts work goes through `runUserAction`, so a failure is always seen. | `core/errors/report-application-error.ts` | `user-action-boundary` |
+| A public page ships no Zod, no database code and only the texts it uses. Of the public pages only the docs ship a store library, for their sidebar. | `i18n/message-scopes.ts` | `marketing-client-graph`, `message-scopes` |
+| The sign-in page has a small store of its own and only its own texts. | `app/stores/entry.store.ts` | `entry-client-graph`, `message-scopes` |
+| A page that mounts neither the app shell nor a shell of the public pages hands out its own texts in its layout. | `app/[locale]/(protected)/connect-agent/layout.tsx` | `message-scopes` |
+| Loading, empty, filtered empty and error are one switch over a named page state. The skeleton has the shape of the page. | `components/page-state/page-state.tsx` | `page-state-contract` |
+| A date or number that depends on the reader is written only after hydration, through `useHydratedIntlStore`. | `core/stores/use-hydrated-intl-store.ts` | `hydration-safe-intl` |
+| A dialog, drawer or menu is one of the shared parts and takes focus, safe areas and height limits from there. | `components/modal/app-modal.tsx` | `design-system`, `overlay-contract`, `drawer-side` |
+
+## Everywhere
+
+| Rule | Copy | Checked by |
+| --- | --- | --- |
+| Server code reads a setting from `env`, which checks it when the app starts. The edition is `env.APP_MODE`. | `env.ts` | `env-config` |
+| The support address stands in one file. | `core/config/brand.ts` | `support-address` |
+| A secret is sealed with a binding and compared in constant time. | `core/security/secret-box.ts` | review |
+| Milliseconds come from one file. A date without a reader's time zone names its zone. | `core/utils/date.ts` | `hydration-safe-intl` |
+| A number a person types is read by one function, which knows the notation of the reader and answers "no number" instead of guessing or taking 0. A cell of an imported table has its own, `features/data-transfer/spreadsheet/spreadsheet-values.ts`. | `core/stores/intl-number.ts` | review |
+| Texts stand in the message files, one word per action, complete in every language. | `i18n/locales/en.json` | `i18n-parity`, `i18n-key-resolution`, `ui-wording` |
+| A mail is a template with example data, listed in the preview inventory. | `components/emails/booking-email.tsx` | review |
+| Scheduled and long work is a workflow in the registry, started through `BackgroundTaskService` after the commit. Each step may run twice. | `workflows/deliver-webhook.ts` | `di-boundaries`, `workflow-sandbox-imports` |
+| An unexpected error goes to `captureException`, an event to `logRuntimeEvent`. Both remove personal data. `console` stands only in the files that the test names. | `core/observability/server.ts` | `runtime-console`, `error-report-paths` |
+| What a plan includes stands in the plan catalogue, and an interactor asks the entitlement service for it. A page may ask for the free plan to choose what it shows. | `ee/subscription/entitlement.service.ts` | `hosted-ai-pricing-contract` |
+| Generated files are built by an `area:generate` script and never edited. The CI job `static` fails when they are old. | `core/openapi/openapi-spec.ts` | review |
+| Visits are counted on the production deployment only, without personal parts of the address. | `components/shared/site-analytics.tsx` | review |
+
+## Tests
+
+| Rule | Copy | Checked by |
+| --- | --- | --- |
+| A unit test lies beside the code: `__tests__/<file>.test.ts`. | `features/webhook/__tests__/webhook-interactors.test.ts` | `test-runner-coverage` |
+| A test that needs the database ends in `.database.test.ts` and starts with `describeDatabase`, which refuses every address that is not local. | `tests/helpers/database-test.ts` | `database-test-suffix` |
+| A test that needs a browser document ends in `.dom.test.tsx` and stands in `domTestFiles` of `vitest.config.ts`. | `components/ui/__tests__/segmented-control.dom.test.tsx` | review |
+| An interactor test runs the real decorators. Only the user, the environment and the ports are replaced, ports by plain objects. | `tests/helpers/interactor-test-setup.ts` | review |
+| A repository test runs against PostgreSQL. Its data is invented and lives in a workspace of its own. | `features/webhook/__tests__/webhook-deliveries-by-webhook.database.test.ts` | `database-test-suffix` |
+| A convention test reads the code through `walk.ts` and `module-graph.ts`, has a small example that must fail, and an exception list that only shrinks. | `tests/conventions/dependency-direction.test.ts` | `exception-membership` |
+| A browser test describes one journey, `<journey>.spec.ts`; steps used twice are functions beside it. It runs against a production build and cannot reach the outside. | `tests/e2e/record-filters.spec.ts` | `e2e-durations` |
+| A repaired mistake brings a test that fails without the repair. What else a change must bring is the table "Minimum proof per change". | `docs/engineering/making-a-product-change.md` | review |
+| A test checks behaviour. It does not repeat the class names or the code of a component. | `components/forms/__tests__/form-field-errors.test.ts` | review |
+
+## Two answers, one counts
+
+| Question | Copy | Not for new code |
+| --- | --- | --- |
+| Where does a server action live? | `actions.ts` in the nearest folder that all callers share; a second noun gets `<noun>-actions.ts` in the same folder | An action below `components/` |
+| One OpenAPI file per operation or per feature? | One `<feature>.openapi.ts` per feature | One file per operation |
+| Where do tests live? | Beside the code; `tests/` holds conventions, browser tests and helpers | `tests/<area>/__tests__/` |
+| How is a change decorated? | `@Write` | `@Validate`, `@Transaction` and `@ValidateOutput` by hand, because their order can be wrong |
+| What does a read return? | `Validated<T>` | `Promise<{ ok: true; data }>` or no type |
+| Which check stands behind a server action? | `@Validate`: a wrong input is an answer | `@Enforce`, which throws and is for calls from our own server code |
+| Does an interactor name the port or the class? | The port, so a test can pass a plain object | The concrete `Prisma…Repo` |
+| Where is a store made? | The view makes it with `useState(() => new XStore(…))`; the root store keeps what two areas use or what must survive leaving a page | A getter in `app/stores/root.store.ts` for a store of one area |
+| How is the number of a request called? | `generation` | `request`, `sequence` |
+| Is the browser ready? | `useClientReady` from `hooks/use-client-ready.ts` | A copy of it |
+
+## Design
+
+Fill says which plane, a border says where it ends, a thin wash says state. Colour is the brand or a status, never decoration. Tokens, variants and the marketing visual system are described in [Frontend engineering](./frontend.md#design-system).
+
+- Three planes: canvas, page, raised. Nothing one can press is darker at rest than the surface under it; darker means disabled.
+- Text in a status colour uses the text colour of that status. `text-destructive` does so by itself; the others are `text-success-soft-foreground`, `text-warning-soft-foreground` and `text-info-soft-foreground`. The signal colours are for icons and fills.
+- One main button per view (`default`), neutral ones `secondary`, in bars `ghost`, in text `link`. Red is for the final delete, never for the way back from an error page.
+- On a phone at most two buttons stand beside the title of the page, the others in the menu "More actions", in the same order. `components/shared/top-bar-action-buttons.tsx` sees to that when a page hands its actions over as data.
+- New code never builds a button, field, table, dialog or menu by hand where a shared part exists.
+- A field has a label, shows its mistake in words below it, and names both hint and mistake with `aria-describedby`.
+- Before something is lost, `ConfirmDialog` asks: the name of the thing, Cancel at the left, the verb at the right.
+- Every text a person reads is written by us, never by a validator, and never a key.
+
+Before a change to a screen is merged, compare pictures of the touched pages before and after, light and dark, at 1440 and 390 px. A change nobody should see shows no difference. Pictures do not show the keyboard, so go through the page once with the tab key.
