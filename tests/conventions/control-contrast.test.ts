@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 
 import { ControlLook, THEMES } from "../helpers/control-look";
 
+const READABLE = 4.5;
 const NOTICEABLE = 3;
 const GROUNDS = ["--background", "--card", "--sidebar"];
 
@@ -40,6 +41,14 @@ function below(minimum: number, measure: (theme: (typeof THEMES)[number], ground
 }
 
 describe("contrast of filled controls", () => {
+  it.each(FILLED_BUTTONS.map((look) => [look.name, look] as const))(
+    "the word on the %s can be read, also under the pointer",
+    (_name, look) => {
+      expect(below(READABLE, (theme, ground) => look.textContrast(theme, ground))).toEqual([]);
+      expect(below(READABLE, (theme, ground) => look.textContrast(theme, ground, ["hover"]))).toEqual([]);
+    },
+  );
+
   it.each(FILLED.map((look) => [look.name, look] as const))("shows where the keyboard is: %s", (_name, look) => {
     expect(below(NOTICEABLE, (theme, ground) => look.keyboardMarkContrast(theme, ground))).toEqual([]);
   });

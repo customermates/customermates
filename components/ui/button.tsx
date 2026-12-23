@@ -12,7 +12,7 @@ const buttonVariants = cva(
       variant: {
         default: `bg-primary text-primary-foreground hover:bg-primary/90 ${FOCUS_LINE_CLASS}`,
         ink: `bg-primary text-primary-foreground hover:bg-primary/90 ${FOCUS_LINE_CLASS}`,
-        destructive: `bg-destructive text-destructive-foreground hover:bg-destructive/90 ${FOCUS_LINE_CLASS}`,
+        destructive: `bg-destructive-soft-foreground text-destructive-foreground hover:bg-destructive-soft-foreground/90 dark:bg-destructive dark:hover:bg-destructive/90 ${FOCUS_LINE_CLASS}`,
         secondary: "border border-border bg-secondary text-secondary-foreground shadow-xs hover:bg-accent",
         field:
           "border border-input bg-input-background shadow-xs hover:bg-accent hover:text-accent-foreground aria-[readonly=true]:cursor-[inherit] aria-[readonly=true]:hover:bg-input-background aria-[readonly=true]:hover:text-foreground aria-[readonly=true]:active:scale-100 data-[field-state=read-only]:cursor-[inherit] data-[field-state=read-only]:hover:bg-input-background data-[field-state=read-only]:hover:text-foreground data-[field-state=read-only]:active:scale-100 disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-100 disabled:hover:bg-input-background disabled:hover:text-foreground disabled:active:scale-100",

@@ -485,10 +485,11 @@
   --primary-foreground: #ffffff;
   --primary-soft-foreground: #0a0a0b;
   /* Labels on a status tint (status/8 to status/12 over the page or a card): every pair reads
-     at 5.2:1 or more in light and 8:1 or more in dark. The raw status colors stay for fills,
-     icons on neutral ground and meters. Red is the one status that is also plain text, so
-     text-destructive takes this value too, for words and for the icons beside them
-     (--text-color-destructive above). */
+     at 5.2:1 or more in light and 8:1 or more in dark. The raw status colors stay for fills
+     without a word, icons on neutral ground and meters. Red is the one status that is also plain
+     text and the fill behind a word: text-destructive takes this value too, for words and for the
+     icons beside them (--text-color-destructive above), and so does the delete button of the light
+     theme, because white on the raw red reads at 3.6:1 only. */
   --destructive-soft-foreground: #b4151b;
   --success-soft-foreground: #17692f;
   --warning-soft-foreground: #8a4600;
@@ -664,7 +665,7 @@
   --accent: rgb(255 255 255 / 2.7%);
   --accent-foreground: #fafafa;
   --destructive: #f87171;
-  --destructive-foreground: #ffffff;
+  --destructive-foreground: var(--background);
   --success: #34d399;
   --success-foreground: #042f2e;
   --warning: #fbbf24;
