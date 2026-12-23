@@ -227,6 +227,35 @@ describe("mapIncomingPayload", () => {
     },
   );
 
+  it.each([
+    ["12,500", "12500"],
+    ["12,5", "12.5"],
+    ["1.234,50", "1234.50"],
+    ["1,234.50", "1234.50"],
+    ["12.500", "12.500"],
+    [12.5, "12.5"],
+  ])("stores the amount %j as %s", (amount, value) => {
+    const mapping = createMapping({ fields: [{ path: "amount", fieldId: SIZE_FIELD }] });
+    const fields = model.fields.map((field) =>
+      field.id === SIZE_FIELD ? { ...field, valueType: "currency" as const, format: { currency: "EUR" } } : field,
+    );
+
+    const result = mapIncomingPayload(mapping, { amount }, TYPE_ID, fields);
+
+    expect(result.ok && result.fields[0].value).toEqual({ kind: "decimal", value, currency: "EUR" });
+  });
+
+  it("keeps the comma of an amount in a currency with three decimals as its decimal separator", () => {
+    const mapping = createMapping({ fields: [{ path: "amount", fieldId: SIZE_FIELD }] });
+    const fields = model.fields.map((field) =>
+      field.id === SIZE_FIELD ? { ...field, valueType: "currency" as const, format: { currency: "KWD" } } : field,
+    );
+
+    const result = mapIncomingPayload(mapping, { amount: "12,500" }, TYPE_ID, fields);
+
+    expect(result.ok && result.fields[0].value).toEqual({ kind: "decimal", value: "12.500", currency: "KWD" });
+  });
+
   it("refuses an object for a number field instead of leaving the field out", () => {
     const mapping = createMapping({ fields: [{ path: "data.size", fieldId: SIZE_FIELD }] });
 
