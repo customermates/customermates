@@ -12,6 +12,8 @@
   <a href="https://customermates.com">Website</a> |
   <a href="https://demo.customermates.com/en/w/small-business/dashboard">Demo</a> |
   <a href="https://customermates.com/auth/signup?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=readme">Free trial</a> |
+  <a href="#-self-hosting">Self-host</a> |
+  <a href="#-let-claude-chatgpt-or-your-own-agent-work-in-it">Connect your AI</a> |
   <a href="https://customermates.com/docs">Documentation</a> |
   <a href="#product-film">Film</a>
 </p>
@@ -23,17 +25,11 @@
 
 <p align="center"><sub>The film shows the Cloud edition: the inbox, connected accounts and Mate are Cloud features. The self-hosted Community Edition runs the CRM, REST API, webhooks and the MCP server.</sub></p>
 
-Customermates helps small teams follow up on every client conversation. LinkedIn and email sit beside each client (on Cloud from Pro also WhatsApp, Instagram, Telegram and Messenger), and Mate or your own AI agent through MCP drafts each reply and the next step for you to review and send. Underneath is a full CRM for contacts, organizations, deals, services and tasks, with API access, webhooks, n8n automation and MCP.
+Customermates helps small teams follow up on every client conversation. On Cloud, from the Pro plan, LinkedIn, email, WhatsApp, Instagram, Telegram and Messenger sit beside each client. Mate or your own AI agent through MCP drafts the reply and the next step; you review, edit and send. Underneath is a full CRM for contacts, organizations, deals, services and tasks, with API access, webhooks, n8n automation and MCP.
 
 It is built for founder-led service businesses of about one to ten people who sell through LinkedIn and email: agencies, consultants, freelancers and the people who build their go-to-market with AI agents.
 
 You can use the managed cloud version or run Customermates yourself in your own infrastructure with Docker Compose. To look around first, open the [demo](https://demo.customermates.com/en/w/small-business/dashboard): a read-only sample workspace, no sign-up.
-
-## Product film
-
-The 73 second product film shows the workspace: client conversations from email, LinkedIn and WhatsApp in one inbox, Mate drafting the reply and the next step, and the same records open to Claude, ChatGPT or any agent that speaks MCP.
-
-[Watch the film](public/customermates-film.mp4) (`public/customermates-film.mp4` in this repository, 15 MB). The German, French, Spanish and Italian pages of customermates.com show the film in their language: [German, 81 seconds](public/customermates-film-de.mp4), [French, 84 seconds](public/customermates-film-fr.mp4), [Spanish, 80 seconds](public/customermates-film-es.mp4), [Italian, 83 seconds](public/customermates-film-it.mp4).
 
 ## 🚀 Getting Started
 
@@ -52,24 +48,60 @@ Docs entry points:
 - [Webhooks](https://customermates.com/docs/webhooks)
 - [Licence](https://customermates.com/docs/licence), [Licence FAQ](https://customermates.com/docs/licence-faq) and [Compare editions](https://customermates.com/docs/compare-editions)
 
+## 🤖 Let Claude, ChatGPT or your own agent work in it
+
+Your AI finds, creates and updates the same contacts, deals and tasks as you, with the permissions of the person who connected it. It works through the MCP server that is part of Customermates, on every plan including Free and in the self-hosted edition.
+
+| Client | How to connect |
+| --- | --- |
+| **[Claude](https://customermates.com/docs/connect-custom-connector#claude)** (web, desktop, mobile) | **Customize → Connectors → Add → Add custom connector**, paste `https://customermates.com/api/v1/mcp`, sign in, click **Approve**. On Claude Team and Enterprise an owner adds it first. |
+| **[ChatGPT](https://customermates.com/docs/connect-custom-connector#chatgpt)**, if your account or workspace allows custom MCP servers | **[Plugins](https://chatgpt.com/plugins) → + → Add custom MCP server**, the same address, authentication **OAuth**, **Create as a plugin**, sign in, click **Approve** |
+| **[Claude Code](https://customermates.com/docs/connect-cli#claude-code)** | [Create an API key](https://customermates.com/docs/connect-cli#create-an-api-key), then run `claude mcp add --transport http customermates https://customermates.com/api/v1/mcp --header "x-api-key: YOUR_KEY"` |
+| **Codex, Cursor, Gemini CLI** | [One section per client](https://customermates.com/docs/connect-cli) |
+| Any other MCP client | [Endpoint and header](https://customermates.com/docs/mcp#the-endpoint) |
+
+On your own server the address is `<BASE_URL>/api/v1/mcp`, where `<BASE_URL>` is the address you open Customermates at. Claude Code, Codex, Cursor and Gemini CLI also reach a local address. The connectors in Claude and ChatGPT run in their provider's cloud, so they need an address that is reachable from the internet over HTTPS.
+
+Then ask for something real:
+
+> Pull the last ten contacts I created. Any without an email address?
+
+> Create a contact for Jane Doe at Initech, link it to the Initech organization, and start a deal for 12 hours of consulting.
+
+> Which client conversations are waiting for my reply? Draft an answer to the oldest one and save it as a draft.
+
+The last one needs a connected channel, which is a Cloud feature from the Pro plan; the draft waits in the conversation until you review and send it. All tools and the protocol details are in the [MCP reference](https://customermates.com/docs/mcp).
+
 ## ⭐ Key Features
 
-- CRM for contacts, organizations, deals, services, and tasks
-- API access with OpenAPI documentation
-- Webhooks and event-driven integrations
-- n8n workflows and automation support
-- MCP support for agent tooling and structured tool calling
-- Unified inbox for email, LinkedIn, WhatsApp, Instagram, Telegram, and Messenger (Cloud, from the Pro plan)
-- Audit logging
-- Single sign-on and white-labelling are not built into either edition; both are available as contracted work under an enterprise agreement (see [Compare editions](https://customermates.com/docs/compare-editions))
-- Role-based access control for teams
-- Several isolated workspaces per login, each with its own data model, members, billing, API keys and MCP connections
-- Self-hosted deployment with Docker Compose and PostgreSQL
-- Cloud uses monthly per-seat pricing; see the [current plans](https://customermates.com/pricing)
+In both editions:
 
-## 📊 Comparison
+- Contacts, organizations, deals, services and tasks as lists you shape yourself: your own fields, stages, linked records, and views as table, board or calendar (a self-hosted workspace starts empty)
+- MCP server for your own AI client, and a REST API with OpenAPI documentation
+- Webhooks and the n8n trigger (on Cloud from the Starter plan), and a [community node for n8n](https://github.com/customermates/n8n-nodes-crm)
+- Automations without AI: when a record changes, on a date or on a schedule, create a follow-up, notify your team or call a webhook
+- Role-based access control and an audit log
+- Several isolated workspaces per login (on Cloud each with its own plan), each with its own data model, members and API keys; one connector in Claude or ChatGPT covers them all
+- Import from Excel or CSV; export to Excel or JSON, one list at a time
 
-Customermates supports both cloud and self-hosted deployment models.
+Only on Cloud:
+
+- One inbox for LinkedIn, email, WhatsApp, Instagram, Telegram and Messenger beside each client, with calendar sync and booking pages (from the Pro plan; the number of connected accounts depends on the plan)
+- Mate, the built-in assistant (paid plans and trial); with the inbox, from the Pro plan, Mate drafts replies for you to review, edit and send
+- Routines: Mate works on a schedule or when a record changes (paid plans and trial)
+- AI workspace setup in onboarding: you describe your business, and Mate builds lists, a pipeline and a dashboard to start from (paid plans and trial)
+
+Single sign-on and white-labelling are not built into either edition; both are available as contracted work under an enterprise agreement (see [Compare editions](https://customermates.com/docs/compare-editions)).
+
+## Product film
+
+The 73 second product film shows the workspace: client conversations from email, LinkedIn and WhatsApp in one inbox, Mate drafting the reply and the next step, and the same records open to Claude, ChatGPT or any agent that speaks MCP.
+
+[Watch the film](public/customermates-film.mp4) (`public/customermates-film.mp4` in this repository, 15 MB). The German, French, Spanish and Italian pages of customermates.com show the film in their language: [German, 81 seconds](public/customermates-film-de.mp4), [French, 84 seconds](public/customermates-film-fr.mp4), [Spanish, 80 seconds](public/customermates-film-es.mp4), [Italian, 83 seconds](public/customermates-film-it.mp4).
+
+## 📊 Cloud or self-hosted?
+
+Customermates runs Cloud for you. The Community Edition you host yourself, without the Cloud-only features. The table compares the two; the full list is on [Compare editions](https://customermates.com/docs/compare-editions).
 
 | Criterion | Cloud | Self-Hosted |
 | --- | --- | --- |
@@ -79,15 +111,10 @@ Customermates supports both cloud and self-hosted deployment models.
 | Updates | Automatic | `docker compose pull && docker compose up -d` |
 | EU-hosted | ✅ | wherever you put it |
 | Backups | Automatic daily | You configure |
-| API and integrations | ✅ | ✅ |
 | Users | per plan; the Free plan has a member limit ([plans](https://customermates.com/pricing)) | unlimited |
 | Records | per plan; the Free plan has a record limit ([plans](https://customermates.com/pricing)) | unlimited |
-| Several workspaces per login | ✅ (each with its own plan) | ✅ |
-| n8n and automation workflows | ✅ | ✅ |
 | Unified inbox and calendar sync | from the Pro plan | ❌ (Cloud feature) |
 | Mate (hosted assistant), Routines, AI workspace setup | paid plans and trial | ❌ (Cloud feature); your own AI client through MCP works |
-| Automations without AI (when, if, then; date rules; schedules) | ✅ | ✅ |
-| Audit log | Included | Included |
 | Single sign-on, white-labelling | Not built in; contracted work by agreement | Not built in; contracted work by agreement |
 
 If you want the full decision guide, see the [Self-hosting docs](https://customermates.com/docs/self-hosting).
