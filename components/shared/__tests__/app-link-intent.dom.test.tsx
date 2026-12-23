@@ -86,6 +86,25 @@ describe("AppLink prefetchOnIntent", () => {
     expect(link().dataset.prefetch).toBe("undefined");
   });
 
+  it("preloads once the caller lets the link wait no longer, and keeps the same link", () => {
+    const render = (prefetchOnIntent: boolean) =>
+      act(() =>
+        root.render(
+          <AppLink href="/auth/signup" prefetchOnIntent={prefetchOnIntent}>
+            Sign up
+          </AppLink>,
+        ),
+      );
+    render(true);
+    const waiting = link();
+    expect(waiting.dataset.prefetch).toBe("false");
+
+    render(false);
+
+    expect(link()).toBe(waiting);
+    expect(waiting.dataset.prefetch).toBe("undefined");
+  });
+
   it("never preloads a link whose caller switched preloading off", () => {
     act(() =>
       root.render(

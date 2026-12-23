@@ -20,6 +20,9 @@ const FORBIDDEN = [
 // Asked only by a form that belongs to a resource with permissions; a signed-out form has none.
 const NOT_READ_WHEN_SIGNED_OUT = [`${join("core", "base", "base-form.store.ts")}: userStore`];
 
+// What `prefetchOnIntent` may say on a link that waits: itself, or what the sign-in form knows about its page.
+const WAITING = [undefined, "{true}", "{linksWait}"];
+
 const entries = [...routeSources("app", { deep: false }), ...routeSources("app/[locale]/(entry)")];
 const graph = clientGraph(entries);
 
@@ -75,29 +78,38 @@ function fetchesInView(element: ts.JsxOpeningLikeElement, source: ts.SourceFile)
       .filter(ts.isJsxAttribute)
       .map((attribute) => [attribute.name.getText(source), attribute.initializer?.getText(source)]),
   );
-  return (
-    element.tagName.getText(source) !== "a" &&
-    !attributes.has("prefetchOnIntent") &&
-    attributes.get("prefetch") !== "{false}"
-  );
+  const waits = attributes.has("prefetchOnIntent") && WAITING.includes(attributes.get("prefetchOnIntent"));
+  return element.tagName.getText(source) !== "a" && !waits && attributes.get("prefetch") !== "{false}";
 }
 
-// The other pages for a login whose address stands in an `href` that Next fetches as soon as the link is in view. An
-// address in an object is reported too, because nothing says there which link will use it.
+// The other pages for a login that a link names in its `href`, itself or through the variables of its file, and that
+// Next fetches as soon as the link is in view. An address in an object is reported too, because nothing says there
+// which link will use it.
 function authPagesFetchedInView(source: ts.SourceFile): string[] {
-  const found = new Set<string>();
-  const visit = (node: ts.Node) => {
-    if (ts.isStringLiteralLike(node) && /^\/auth\/(?!signin\b)/u.test(node.text)) {
-      const href = ts.findAncestor(
-        node,
-        (parent): parent is ts.JsxAttribute | ts.PropertyAssignment =>
-          (ts.isJsxAttribute(parent) || ts.isPropertyAssignment(parent)) && parent.name.getText(source) === "href",
-      );
-      if (href && (ts.isPropertyAssignment(href) || fetchesInView(href.parent.parent, source))) found.add(node.text);
+  const values = new Map<string, ts.Expression[]>();
+  const addresses: ts.Node[] = [];
+  const collect = (node: ts.Node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer)
+      values.set(node.name.text, [...(values.get(node.name.text) ?? []), node.initializer]);
+    if ((ts.isJsxAttribute(node) || ts.isPropertyAssignment(node)) && node.name.getText(source) === "href") {
+      if (node.initializer && (ts.isPropertyAssignment(node) || fetchesInView(node.parent.parent, source)))
+        addresses.push(node.initializer);
     }
-    ts.forEachChild(node, visit);
+    ts.forEachChild(node, collect);
   };
-  visit(source);
+  collect(source);
+
+  const found = new Set<string>();
+  const followed = new Set<string>();
+  const read = (node: ts.Node) => {
+    if (ts.isStringLiteralLike(node) && /^\/auth\/(?!signin\b)/u.test(node.text)) found.add(node.text);
+    if (ts.isIdentifier(node) && !followed.has(node.text)) {
+      followed.add(node.text);
+      values.get(node.text)?.forEach(read);
+    }
+    ts.forEachChild(node, read);
+  };
+  addresses.forEach(read);
   return [...found];
 }
 
@@ -146,13 +158,13 @@ describe("sign-in page client graph", () => {
   );
 
   // Next fetches the scripts of every link in view. The other pages for a login mount the big store, so one such
-  // link brings to the sign-in page all that the small store leaves out.
-  it("fetches the other pages for a login only when somebody reaches for their link", () => {
+  // link brings all that the small store leaves out while the sign-in page itself is still loading.
+  it("fetches the other pages for a login when somebody reaches for their link or the page has come to rest", () => {
     const fetched = [...graph.files].flatMap((file) =>
       authPagesFetchedInView(sourceOf(file)).map((page) => `${file}: ${page}`),
     );
 
-    expect(fetched, "add prefetchOnIntent to the link").toEqual([]);
+    expect(fetched, "add prefetchOnIntent to the link, or {linksWait} to it as in sign-in-form.tsx").toEqual([]);
   });
 
   it.each([
@@ -160,7 +172,14 @@ describe("sign-in page client graph", () => {
     ['<AppLink prefetch={true} href="/auth/signup" />', true],
     ['<AppLink href={intent ? withIntent("/auth/signup", intent) : "/auth/signup"} />', true],
     ['const cta = { href: "/auth/signup" };', true],
+    ['const path = withCampaign("/auth/signup"); <AppLink href={path} />;', true],
+    ['const page = "/auth/signup"; const path = withCampaign(page); <AppLink href={path} />;', true],
+    ['<AppLink href="/auth/signup" prefetchOnIntent={false} />', true],
+    ['<AppLink href="/auth/signup" prefetchOnIntent={pageRests} />', true],
     ['<AppLink prefetchOnIntent href="/auth/signup" />', false],
+    ['<AppLink href="/auth/signup" prefetchOnIntent={true} />', false],
+    ['<AppLink href="/auth/signup" prefetchOnIntent={linksWait} />', false],
+    ['const path = withCampaign("/auth/signup"); <AppLink prefetchOnIntent href={path} />;', false],
     ['<AppLink href="/auth/signup" prefetch={false} />', false],
     ['<a href="/auth/signup" />', false],
     ['<AppLink href="/auth/signin" />', false],

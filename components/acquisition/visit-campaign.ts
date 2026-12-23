@@ -23,9 +23,9 @@ export function rememberVisitCampaign(): readonly CampaignParam[] {
 }
 
 export function usePathWithVisitCampaign(path: string): string {
-  const [pathOfVisit, setPathOfVisit] = useState(path);
+  const [campaign, setCampaign] = useState<readonly CampaignParam[]>([]);
 
-  useEffect(() => setPathOfVisit(pathWithCampaign(path, rememberVisitCampaign())), [path]);
+  useEffect(() => setCampaign(rememberVisitCampaign()), []);
 
-  return pathOfVisit;
+  return pathWithCampaign(path, campaign);
 }

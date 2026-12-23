@@ -4,6 +4,7 @@ import { observer } from "mobx-react-lite";
 import { Suspense, useEffect, useState } from "react";
 
 import { AuthMethodActions, AuthMethodTabs } from "./auth-method-tabs";
+import { usePageRests } from "./use-page-rests";
 
 import { SocialErrorToast } from "@/app/[locale]/(public)/auth/social-error-toast";
 import { useEntryStore } from "@/app/stores/entry-store.provider";
@@ -37,11 +38,13 @@ const SignInFormContent = observer((props: Props) => {
   const t = useTranslations();
 
   const { signInStore, appMode } = useEntryStore();
+  const pageRests = usePageRests();
   useState(() => {
     signInStore.onInitOrRefresh({ callbackURL });
     signInStore.setWithUnsavedChangesGuard(false);
   });
-  const { isLoading } = signInStore;
+  const { entrySettled, isLoading } = signInStore;
+  const linksWait = !pageRests || !entrySettled;
   const isInvited = Boolean(onboardingIntent && inviterName);
   const workspace = workspaceName?.trim() ?? "";
   const signUpPath = usePathWithVisitCampaign(
@@ -58,7 +61,7 @@ const SignInFormContent = observer((props: Props) => {
         <CardHeroHeader
           subtitle={t.rich("SignInForm.switchToSignUp", {
             registerLink: (chunks) => (
-              <AppLink inheritSize prefetchOnIntent appearance="inline" href={signUpPath}>
+              <AppLink inheritSize appearance="inline" href={signUpPath} prefetchOnIntent={linksWait}>
                 {chunks}
               </AppLink>
             ),
@@ -98,12 +101,12 @@ const SignInFormContent = observer((props: Props) => {
                   <FormCheckbox id="rememberMe" label={t("SignInForm.rememberMe")} />
 
                   <AppLink
-                    prefetchOnIntent
                     href={
                       onboardingIntent
                         ? pathWithOnboardingIntent("/auth/forgot-password", onboardingIntent)
                         : "/auth/forgot-password"
                     }
+                    prefetchOnIntent={linksWait}
                   >
                     {t("SignInForm.forgotPassword")}
                   </AppLink>
