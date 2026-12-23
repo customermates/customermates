@@ -197,7 +197,7 @@ Pod publicznym adresem postaw reverse proxy, na przykład Caddy, nginx lub Traef
 
 Samo uruchomienie to początek. Na Tobie zostają trzy rzeczy, które w chmurze robi dostawca:
 
-- **Aktualizacje.** Zrób kopię zapasową, a potem `docker compose pull` i `docker compose up -d`. Obraz `latest` jest budowany z gałęzi głównej, więc każda aktualizacja może przynieść nowe funkcje i migracje bazy. Migracje idą tylko do przodu: aby wrócić do starszej wersji, przywróć kopię zapasową i uruchom poprzedni obraz po tagu `sha-`. Jeśli chcesz sam decydować, kiedy aktualizować, przypnij obraz do konkretnego tagu zamiast `latest`.
+- **Aktualizacje.** Zrób kopię zapasową, a potem `docker compose pull` i `docker compose up -d`. Obraz `latest` jest budowany z gałęzi głównej, więc każda aktualizacja może przynieść nowe funkcje i migracje bazy. Migracje idą tylko do przodu: aby wrócić do starszej wersji, przywróć kopię zapasową i uruchom poprzedni obraz po numerze wersji albo tagu `sha-`. Jeśli chcesz sam decydować, kiedy aktualizować, przypnij obraz do numeru wersji zamiast do `latest`.
 - **Dostęp.** Zarejestrować się może każdy, kto dotrze do Twojego `BASE_URL`, a rejestracji nie da się wyłączyć. Jeśli instancja ma służyć jednemu zespołowi, ogranicz dostęp przez VPN, listę dozwolonych adresów IP albo uwierzytelnianie na reverse proxy; klienci MCP i REST potrzebują wtedy tego samego dostępu.
 - **E-maile.** Bez działającego klucza usługi wysyłki nikt nie potwierdzi adresu e-mail, a nowe konta zostają zablokowane po 24 godzinach.
 

@@ -7,7 +7,7 @@ Customermates è un CRM source-available pensato per l’IA, che la tua IA usa d
 
 È il percorso consigliato per **Claude** (web, desktop e mobile) e **ChatGPT**. Su una CLI o in un editor (Claude Code, Codex, Cursor, Gemini CLI) usa invece [il metodo con chiave API](/docs/connect-cli).
 
-> Claude offre i connettori personalizzati su ogni piano (Free, Pro, Max, Ultra, Team, Enterprise); il piano Free ne consente uno (assistenza Anthropic, verificato il 3 novembre 2026). In ChatGPT, le regole dell’account e dello spazio di lavoro decidono se puoi aggiungere un server MCP personalizzato (assistenza OpenAI, verificato il 24 novembre 2026).
+> Claude offre i connettori personalizzati su ogni piano (Free, Pro, Max, Ultra, Team, Enterprise); il piano Free ne consente uno (assistenza Anthropic, verificato il 3 novembre 2026). Per ChatGPT, OpenAI indica i piani Business, Enterprise ed Edu per i server MCP personalizzati, e valgono anche le regole dell’account e dello spazio di lavoro (assistenza OpenAI, verificato il 23 dicembre 2026).
 
 ## Quale URL devo incollare? [#the-url]
 
@@ -136,7 +136,7 @@ Lascia su *Ask* ogni strumento che non sia di sola lettura. L’elenco completo 
 | Una chiave API viene rifiutata per un altro `workspace` | Una chiave API resta legata allo spazio di lavoro in cui è stata creata | Crea una chiave nello spazio di lavoro in cui vuoi lavorare; una chiave non raggiunge mai due spazi di lavoro |
 | Il connettore non elenca alcuno strumento e il server risponde con HTTP `401` (ChatGPT con intestazione) | Il valore di `x-api-key` è errato, troncato, scaduto o eliminato | Crea una nuova chiave in [Chiavi API e connettori](app:settings/api-keys) e incolla tutti i 64 caratteri |
 | Ogni chiamata che legge o modifica i dati dello spazio di lavoro dice «Il tuo account utente è inattivo. Contatta un amministratore dello spazio di lavoro.» | Il tuo utente Customermates è stato impostato su **Inattivo** | Un membro con **Modifica** su **Utenti e ruoli** ti reimposta su **Attivo** in [Membri](app:settings/members) |
-| Nessuna opzione «Add custom connector» | Piano o regola dello spazio di lavoro | Claude Free consente un connettore personalizzato, quindi rimuovine prima un altro. In ChatGPT decidono le regole dell’account e dello spazio di lavoro. Vedi [il metodo CLI](/docs/connect-cli) |
+| Nessuna opzione «Add custom connector» | Piano o regola dello spazio di lavoro | Claude Free consente un connettore personalizzato, quindi rimuovine prima un altro. Per ChatGPT, OpenAI indica i piani Business, Enterprise ed Edu. Vedi [il metodo CLI](/docs/connect-cli) |
 | Approvato, ma non si collega nulla | Hai approvato da un altro account | Accedi con l’account Customermates giusto, poi riprova |
 | «Tool not found» | Cache del connettore non aggiornata | Rimuovi e aggiungi di nuovo il connettore |
 | Il server rifiuta l’aggiornamento di una relazione | L’ID della relazione o un estremo è mancante o non accessibile | Chiedi all’agente di leggere `get_record_model`, poi di usare `mutate_crm_record` con `link` o `unlink` |
@@ -145,7 +145,7 @@ Lascia su *Ask* ogni strumento che non sia di sola lettura. L’elenco completo 
 
 ## Con un piano gratuito o in una CLI? [#on-a-free-plan-or-in-a-cli]
 
-In ChatGPT, le regole dell’account e dello spazio di lavoro decidono sui server MCP personalizzati (Claude Free ne consente uno), e i client CLI e gli editor non usano affatto il flusso del connettore. Entrambi si autenticano invece con una chiave API: vedi [CLI ed editor](/docs/connect-cli). Claude Desktop con un piano gratuito può usare l’[alternativa con file di configurazione](/docs/connect-cli#claude-desktop-config-file).
+Per ChatGPT, OpenAI indica i piani Business, Enterprise ed Edu per i server MCP personalizzati (Claude Free ne consente uno), e i client CLI e gli editor non usano affatto il flusso del connettore. Entrambi si autenticano invece con una chiave API: vedi [CLI ed editor](/docs/connect-cli). Claude Desktop con un piano gratuito può usare l’[alternativa con file di configurazione](/docs/connect-cli#claude-desktop-config-file).
 
 ## Prossimi passi [#next]
 
