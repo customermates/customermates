@@ -50,10 +50,12 @@ describe("shared table-of-contents scroll contract", () => {
     expect(tocSource).toContain("self-start");
   });
 
-  it("lets Next disable global smooth scrolling during route transitions", () => {
+  it("scrolls smoothly inside a page and starts a new page at the top at once", () => {
+    // Next switches smooth scrolling off during a route change only on <html>, not on the public scrollport.
+    // An animated reset left Safari in the middle of the new page, because WebKit stopped it partway.
     expect(globalStyles).toContain('html[data-scroll-behavior="smooth"] [data-public-scrollport]');
     expect(layoutSource).toContain('data-scroll-behavior="smooth"');
-    expect(scrollportSource).toContain("scrollportRef.current.scrollTop = 0");
+    expect(scrollportSource).toContain('scrollport.scrollTo({ behavior: "instant", top: 0 })');
   });
 
   it("lets Fumadocs manage active-item scrolling without a polling workaround", () => {

@@ -44,14 +44,15 @@ export function PublicScrollport({
 }: Props) {
   const pathname = usePathname();
   const scrollportRef = useRef<HTMLDivElement>(null);
-  const shownPathname = useRef(pathname);
+  const shownPathname = useRef<string | null>(null);
 
   useLayoutEffect(() => {
-    if (shownPathname.current === pathname || !scrollportRef.current) return;
+    const scrollport = scrollportRef.current;
+    if (!scrollport || shownPathname.current === pathname) return;
 
+    if (shownPathname.current !== null) scrollport.scrollTo({ behavior: "instant", top: 0 });
     shownPathname.current = pathname;
-    scrollportRef.current.scrollTop = 0;
-    linkedSection()?.scrollIntoView({ behavior: "instant" });
+    if (scrollport.scrollTop === 0) linkedSection()?.scrollIntoView({ behavior: "instant" });
   }, [pathname]);
 
   return (

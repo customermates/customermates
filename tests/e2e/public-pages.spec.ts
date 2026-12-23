@@ -304,8 +304,8 @@ test.describe("public page third parties", () => {
   });
 });
 
-test.describe("links to a section of a public page", () => {
-  test("open the page at that section on a full load, on a click in the menu and on the way back", async ({
+test.describe("page changes on the public site", () => {
+  test("open a linked section on a full load, from the menu and on the way back, and every other page at its top", async ({
     browser,
   }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
@@ -344,6 +344,15 @@ test.describe("links to a section of a public page", () => {
 
       await page.goBack();
       await expectOpenAtAllFeatures();
+
+      await page.locator(`footer a[href="${publicPath("/docs")}"]`).click();
+      await expect(page).toHaveURL(publicUrlPattern("/docs$"));
+      await page.goBack();
+      await expectOpenAtAllFeatures();
+
+      await page.locator(`footer a[href="${publicPath("/pricing")}"]`).click();
+      await expect(page).toHaveURL(publicUrlPattern("/pricing$"));
+      await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();

@@ -1,9 +1,8 @@
 "use client";
 
-import type { AccountState } from "@/features/auth/account-state";
 import type { AppMode } from "@/core/config/environment";
 
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -23,18 +22,17 @@ import { ShellHeader } from "@/app/components/shell-header";
 import { LocaleMenu } from "@/components/shared/locale-menu";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
 import { cn } from "@/core/utils/cn";
+import { hasSessionHint } from "@/features/auth/session-hint";
 
 import { isDocItemActive, normalizeDocsPath, useDocGroups } from "./docs-sidebar";
 
-type Props = {
-  accountState: AccountState;
-  appMode: AppMode;
-};
-
-export function DocsTopBar({ accountState, appMode }: Props) {
+export function DocsTopBar({ appMode }: { appMode: AppMode }) {
   const t = useTranslations();
   const pathname = usePathname();
   const groups = useDocGroups();
+  const [signedIn, setSignedIn] = useState(false);
+
+  useLayoutEffect(() => setSignedIn(hasSessionHint(document.cookie)), []);
 
   const activeTitle = useMemo(() => {
     const normalized = normalizeDocsPath(pathname);
@@ -46,7 +44,7 @@ export function DocsTopBar({ accountState, appMode }: Props) {
 
   const rootLabel = t("DocsSidebar.introduction");
   const hasPageTitle = activeTitle !== null && activeTitle !== rootLabel;
-  const offersTrial = appMode === "cloud" && accountState === "unauthenticated";
+  const offersTrial = appMode === "cloud" && !signedIn;
 
   return (
     <ShellHeader

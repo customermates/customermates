@@ -171,8 +171,13 @@ let root: Root;
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
+const scrollTo = vi.fn(function (this: Element, { top = this.scrollTop }: ScrollToOptions) {
+  this.scrollTop = top;
+});
+
 beforeEach(() => {
   vi.clearAllMocks();
+  Element.prototype.scrollTo = scrollTo as typeof Element.prototype.scrollTo;
   state.pathname = "/dashboard";
   state.currentUser = null;
   state.navigationRenderActive = false;
@@ -591,8 +596,8 @@ describe("NavigationSwitch account-state refresh", () => {
     expect(scrollport?.scrollTop).toBe(0);
   });
 
-  it("leaves a full load to the browser and opens every other page at the top or at the linked section", () => {
-    const setScrollTop = vi.spyOn(Element.prototype, "scrollTop", "set");
+  it("opens every page at the top or at the linked section and keeps where the browser jumped on a full load", () => {
+    const browserPosition = vi.spyOn(Element.prototype, "scrollTop", "get").mockReturnValue(480);
     const scrollIntoView = vi.fn();
     const section = document.createElement("section");
     section.id = "für-wen";
@@ -613,25 +618,30 @@ describe("NavigationSwitch account-state refresh", () => {
     try {
       window.history.replaceState(null, "", "#f%C3%BCr-wen");
       render("/auth/signin");
-      expect(setScrollTop).not.toHaveBeenCalled();
+      expect(scrollTo).not.toHaveBeenCalled();
       expect(scrollIntoView).not.toHaveBeenCalled();
 
+      browserPosition.mockReturnValue(0);
       render("/auth/signup");
-      expect(setScrollTop).toHaveBeenCalledExactlyOnceWith(0);
+      expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ behavior: "instant", top: 0 });
       expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ behavior: "instant" });
-      expect(scrollIntoView).toHaveBeenCalledAfter(setScrollTop);
+      expect(scrollIntoView).toHaveBeenCalledAfter(scrollTo);
+
+      act(() => root.unmount());
+      root = createRoot(container);
+      render("/auth/signin");
+      expect(scrollTo).toHaveBeenCalledOnce();
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
 
       for (const [index, hash] of ["#missing", "#%", ""].entries()) {
         window.history.replaceState(null, "", hash || window.location.pathname);
-        render(index % 2 === 0 ? "/auth/signin" : "/auth/signup");
-        expect(setScrollTop, hash).toHaveBeenCalledTimes(index + 2);
+        render(index % 2 === 0 ? "/auth/signup" : "/auth/signin");
+        expect(scrollTo, hash).toHaveBeenCalledTimes(index + 2);
       }
-      expect(setScrollTop).toHaveBeenLastCalledWith(0);
-      expect(scrollIntoView).toHaveBeenCalledOnce();
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
     } finally {
       window.history.replaceState(null, "", window.location.pathname);
       section.remove();
-      setScrollTop.mockRestore();
     }
   });
 
