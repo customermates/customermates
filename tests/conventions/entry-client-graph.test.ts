@@ -69,6 +69,38 @@ function membersOfEntryStore(): Set<string> {
   return members;
 }
 
+function fetchesInView(element: ts.JsxOpeningLikeElement, source: ts.SourceFile): boolean {
+  const attributes = new Map(
+    element.attributes.properties
+      .filter(ts.isJsxAttribute)
+      .map((attribute) => [attribute.name.getText(source), attribute.initializer?.getText(source)]),
+  );
+  return (
+    element.tagName.getText(source) !== "a" &&
+    !attributes.has("prefetchOnIntent") &&
+    attributes.get("prefetch") !== "{false}"
+  );
+}
+
+// The other pages for a login whose address stands in an `href` that Next fetches as soon as the link is in view. An
+// address in an object is reported too, because nothing says there which link will use it.
+function authPagesFetchedInView(source: ts.SourceFile): string[] {
+  const found = new Set<string>();
+  const visit = (node: ts.Node) => {
+    if (ts.isStringLiteralLike(node) && /^\/auth\/(?!signin\b)/u.test(node.text)) {
+      const href = ts.findAncestor(
+        node,
+        (parent): parent is ts.JsxAttribute | ts.PropertyAssignment =>
+          (ts.isJsxAttribute(parent) || ts.isPropertyAssignment(parent)) && parent.name.getText(source) === "href",
+      );
+      if (href && (ts.isPropertyAssignment(href) || fetchesInView(href.parent.parent, source))) found.add(node.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return [...found];
+}
+
 describe("sign-in page client graph", () => {
   it("walks the page and its store", () => {
     expect(graph.files).toContain(ENTRY_STORE);
@@ -112,4 +144,28 @@ describe("sign-in page client graph", () => {
     },
     REPO_SCAN_TIMEOUT_MS,
   );
+
+  // Next fetches the scripts of every link in view. The other pages for a login mount the big store, so one such
+  // link brings to the sign-in page all that the small store leaves out.
+  it("fetches the other pages for a login only when somebody reaches for their link", () => {
+    const fetched = [...graph.files].flatMap((file) =>
+      authPagesFetchedInView(sourceOf(file)).map((page) => `${file}: ${page}`),
+    );
+
+    expect(fetched, "add prefetchOnIntent to the link").toEqual([]);
+  });
+
+  it.each([
+    ['<AppLink href="/auth/signup" />', true],
+    ['<AppLink prefetch={true} href="/auth/signup" />', true],
+    ['<AppLink href={intent ? withIntent("/auth/signup", intent) : "/auth/signup"} />', true],
+    ['const cta = { href: "/auth/signup" };', true],
+    ['<AppLink prefetchOnIntent href="/auth/signup" />', false],
+    ['<AppLink href="/auth/signup" prefetch={false} />', false],
+    ['<a href="/auth/signup" />', false],
+    ['<AppLink href="/auth/signin" />', false],
+    ['pathname !== "/auth/signup";', false],
+  ])("judges %s", (text, fetched) => {
+    expect(authPagesFetchedInView(probe(text))).toEqual(fetched ? ["/auth/signup"] : []);
+  });
 });

@@ -58,7 +58,7 @@ const SignInFormContent = observer((props: Props) => {
         <CardHeroHeader
           subtitle={t.rich("SignInForm.switchToSignUp", {
             registerLink: (chunks) => (
-              <AppLink inheritSize appearance="inline" href={signUpPath}>
+              <AppLink inheritSize prefetchOnIntent appearance="inline" href={signUpPath}>
                 {chunks}
               </AppLink>
             ),
@@ -98,6 +98,7 @@ const SignInFormContent = observer((props: Props) => {
                   <FormCheckbox id="rememberMe" label={t("SignInForm.rememberMe")} />
 
                   <AppLink
+                    prefetchOnIntent
                     href={
                       onboardingIntent
                         ? pathWithOnboardingIntent("/auth/forgot-password", onboardingIntent)

@@ -92,6 +92,35 @@ test("the sign-in page is served prerendered, with the form already in the docum
   }
 });
 
+test("the sign-in page fetches the sign-up page only when somebody reaches for its link", async ({
+  browser,
+}, testInfo) => {
+  test.skip(e2eAppMode() === "demo", "Demo mode has no sign-up");
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    const fetched: string[] = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (pathname.endsWith("/auth/signup")) fetched.push(pathname);
+    });
+    await page.goto(publicPath("/auth/signin"));
+    await expectHydrated(page.locator("#email"));
+    await page.waitForLoadState("networkidle");
+    expect(fetched).toEqual([]);
+
+    const signUp = page.locator('form a[href$="/auth/signup"]');
+    await signUp.hover();
+    await expect.poll(() => fetched.length).toBeGreaterThan(0);
+    await signUp.click();
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signup$"));
+    await expect(page.locator("#email")).toBeVisible();
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
 test("a signed-in visitor who opens the sign-in page is sent on to the app", async ({ page }) => {
   await page.goto(publicPath("/auth/signin"));
   await expect(page).toHaveURL(/\/dashboard/);

@@ -22,6 +22,7 @@ export function HeaderTrialLink({ onNavigate, shortLabelBelow = "sm" }: Props) {
   return (
     <div className="flex [[data-session-hint]_&]:hidden">
       <AppLink
+        prefetchOnIntent
         appearance="unstyled"
         className={marketingButtonClassName({ size: "sm" })}
         data-header-trial=""
