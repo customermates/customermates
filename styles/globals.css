@@ -826,9 +826,10 @@
     --scrollbar-track: #f4f4f500;
   }
 
-  html[data-scroll-behavior="smooth"],
-  html[data-scroll-behavior="smooth"] [data-public-scrollport] {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-scroll-behavior="smooth"] {
+      scroll-behavior: smooth;
+    }
   }
 
   html.dark {
