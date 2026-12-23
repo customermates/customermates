@@ -2,6 +2,8 @@ import type { CaptureContext } from "./capture-context";
 
 import { scrubPrismaArgumentsFromMessage } from "@/core/errors/scrub-prisma-arguments";
 
+import { SHORTENED_PATH_SEGMENTS } from "./shortened-paths";
+
 export type ErrorReport = {
   kind: "application-error";
   id: string;
@@ -27,17 +29,24 @@ export function safeIdentifier(value: unknown): string | undefined {
   return typeof value === "string" && identifier.test(value) ? value : undefined;
 }
 
+function decodedSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
+function isToken(segment: string, index: number, segments: string[]): boolean {
+  const previous = segments[index - 1];
+  const previousIsWorkspace = segments[index - 2] === "w";
+  if (!segment || !previous || previousIsWorkspace || segment.startsWith("[")) return false;
+  return SHORTENED_PATH_SEGMENTS.has(previous.toLowerCase()) && !SHORTENED_PATH_SEGMENTS.has(segment.toLowerCase());
+}
+
 function redactSecretPath(path: string): string {
-  const segments = path.split("/").map((segment) => {
-    try {
-      return decodeURIComponent(segment);
-    } catch {
-      return segment;
-    }
-  });
-  for (let index = 0; index < segments.length - 1; index++)
-    if (segments[index].toLowerCase() === "invitation") segments[index + 1] = "[redacted]";
-  return segments.join("/");
+  const segments = path.split("/").map(decodedSegment);
+  return segments.map((segment, index) => (isToken(segment, index, segments) ? "[redacted]" : segment)).join("/");
 }
 
 export function scrubErrorText(value: unknown, maxLength = 2000): string {
