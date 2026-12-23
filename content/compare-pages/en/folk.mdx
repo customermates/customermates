@@ -36,7 +36,7 @@ comparison:
     features:
       - name: Price per user / month, monthly billing
         source: "Starter [[commercial.price.starter.monthly]], Pro [[commercial.price.pro.monthly]], Business [[commercial.price.business.monthly]]"
-        competitor: "Standard $30 (€27), Premium $60 (€54), Enterprise from $100 (€83)"
+        competitor: "Standard $30 (€27), Premium $60 (€54); Enterprise from $80 (€67), billed yearly only"
       - name: Billed yearly, per user / month
         source: Monthly billing only
         competitor: "Standard $24 (€22), Premium $48 (€43), Enterprise from $80 (€67)"
@@ -140,7 +140,7 @@ The best folk CRM alternative depends on the job. folk itself stays the pick for
 | 2 | Customermates | Clients write on LinkedIn, WhatsApp or email and you answer from the client record, or you want deals, REST and MCP on every paid plan, or your own server | No browser extension, email finder, campaigns or mobile app; the inbox starts at Pro |
 | 3 | [Attio](/compare/attio-alternative) | You want a flexible data model with custom objects | Custom objects, call intelligence and sequences start at Pro |
 | 4 | [Twenty](/compare/twenty-alternative) | You want open source with unlimited custom objects that you can host yourself | Field-level and row-level permissions start at the Organization plan |
-| 5 | [HubSpot](/compare/hubspot-alternative) | You want a free start for a very small team | The free tools stop at 2 users and 1,000 contacts |
+| 5 | [HubSpot](/compare/hubspot-alternative) | You want a free start for a very small team | The free tools stop at two users, 1,000 contacts and 3,000 records in all |
 
 ## folk alternatives compared: inbox, price and MCP
 
@@ -188,7 +188,7 @@ folk calls itself "the AI CRM for your entire sales motion". Its strength is the
 
 **Servers in Ireland, company in Delaware.** folk is run by Folk Inc., a Delaware corporation, but its help center and its privacy policy both place the platform servers on AWS in Ireland (EU). Some sub-processors operate outside the EU, including in the United States, under the GDPR transfer safeguards that its data processing agreement (DPA) lists. folk reports SOC 2 Type 1 and is pursuing Type 2; Customermates holds no certification.
 
-**Exports leave history behind.** folk exports one group at a time as CSV files of contacts and notes, but not interactions, tasks or contact custom fields, and there is no export of the whole workspace.
+**Exports leave history behind.** folk exports one group at a time as CSV files of contacts and notes, but not interactions, tasks or the people in the company view, and there is no export of the whole workspace. Only members with Owner or Full access can export.
 
 ## What five people pay per month
 
@@ -253,7 +253,7 @@ Each partner also owns a routine for the Friday follow-up. A routine runs as its
 ## Switching from folk in five steps
 
 <Steps>
-  <Step title="Export each group from folk">In each group, open the three-dot menu next to the view name and choose "Export view as CSV". The export holds the displayed columns and follows the view's filters, so show every field you want to keep first. You get a zip with a contacts file and a notes file; interactions, tasks and contact custom fields are not included.</Step>
+  <Step title="Export each group from folk">In each group, open the three-dot menu next to the view name and choose "Export view as CSV". You need Owner or Full access. The export holds the displayed columns and applies only the view's saved filters and sort, so show every field you want to keep and save your filters first. You get a zip with a contacts file and a notes file; interactions, tasks and the people in the company view are not included.</Step>
   <Step title="Keep the files as CSV">Customermates reads CSV files directly, so there is nothing to convert.</Step>
   <Step title="Prepare the workspace">Rename Deals to Projects in Data model if that fits, create the "Relationship" and "Next contact" fields, and set the stage probabilities.</Step>
   <Step title="Import one list at a time">Import organizations first, then contacts, then projects. Link columns match records by name, so a contact's company column finds the organization you imported before. New contacts need a first and a last name, and email addresses or phone numbers can map to the contact's Contact details field. Copy folk's notes into a notes column before the import, or let your AI client append them over MCP afterwards. Row and size limits are in the [records guide](/docs/app-records).</Step>
@@ -266,7 +266,7 @@ Customermates publishes this list. Prices and features come from each vendor's p
 
 - **Breakcold** keeps LinkedIn, email and other channels in one inbox. It sells per seat at $49 (X1), $99 (X5) or $199 (X20) a month billed monthly, with 2 connected accounts per seat, a 14-day trial that asks for a card, and MCP access on every plan.
 - **Attio** suits teams that want a flexible data model. Attio Free covers up to 3 users, 50,000 records and 3 objects. Plus costs €45 per workspace a month (€35 billed yearly) with one user included, plus €39 (€31 yearly) for each added user; Pro costs €110 (€85) plus €93 (€74) per added user and adds custom objects, call intelligence and sequences, with up to 12 objects. The [Attio comparison](/compare/attio-alternative) goes into detail.
-- **HubSpot** covers a free start for very small teams. Its free tools allow up to 2 users and 1,000 contacts, with no time limit.
+- **HubSpot** covers a free start for very small teams. Its free tools allow up to two users, 1,000 contacts and 3,000 records in all, with no time limit.
 - **Twenty** is an open-source CRM with unlimited custom objects that you can host yourself. Cloud Pro costs $9 per user a month billed yearly, and Organization, at $39, adds single sign-on and field-level and row-level permissions. See the [Twenty comparison](/compare/twenty-alternative).
 
 ## Frequently asked questions
@@ -305,4 +305,4 @@ Yes. folk's MCP server runs at mcp.folk.app, is included in every plan and signs
 </FaqItem>
 </Faq>
 
-Competitor details checked on 12 November 2026 against folk's [pricing page](https://www.folk.app/pricing), [privacy policy](https://www.folk.app/privacy-policy) and help-center articles on [security and privacy](https://help.folk.app/en/articles/5007534-security-privacy), [interaction tracking](https://help.folk.app/en/articles/5007315-track-interactions-emails-calendar-events-whatsapp-conversations), [LinkedIn interactions](https://help.folk.app/en/articles/7177488-track-linkedin-interactions), [sources and integrations](https://help.folk.app/en/articles/8170484-faq-sources-integrations), the [folkX extension](https://help.folk.app/en/articles/8174497-faq-folkx-extension), [data export](https://help.folk.app/en/articles/5007388-export-data) and [MCP](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude), and against the pricing pages of [Attio](https://attio.com/pricing), [HubSpot](https://www.hubspot.com/pricing/crm) and [Twenty](https://twenty.com/pricing). folk's tagline comes from its [homepage](https://www.folk.app/).
+Competitor details checked on 12 November 2026 against folk's [pricing page](https://www.folk.app/pricing), [privacy policy](https://www.folk.app/privacy-policy) and help-center articles on [security and privacy](https://help.folk.app/en/articles/5007534-security-privacy), [interaction tracking](https://help.folk.app/en/articles/5007315-track-interactions-emails-calendar-events-whatsapp-conversations), [LinkedIn interactions](https://help.folk.app/en/articles/7177488-track-linkedin-interactions), [sources and integrations](https://help.folk.app/en/articles/8170484-faq-sources-integrations), the [folkX extension](https://help.folk.app/en/articles/8174497-faq-folkx-extension), [data export](https://help.folk.app/en/articles/5007388-export-data) and [MCP](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude), and against the pricing pages of [Attio](https://attio.com/pricing), [HubSpot](https://www.hubspot.com/pricing/crm) and [Twenty](https://twenty.com/pricing). folk's tagline comes from its [homepage](https://www.folk.app/). folk's Enterprise price and export rules and HubSpot's free limits were read again on 23 December 2026, the limits on HubSpot's [CRM page](https://www.hubspot.com/products/crm) and [pricing supplement](https://www.hubspot.com/flexible-seats-and-credits-pricing-supplement).

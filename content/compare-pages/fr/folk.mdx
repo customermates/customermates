@@ -36,7 +36,7 @@ comparison:
     features:
       - name: Prix par utilisateur et par mois, facturation mensuelle
         source: "Starter [[commercial.price.starter.monthly]], Pro [[commercial.price.pro.monthly]], Business [[commercial.price.business.monthly]]"
-        competitor: "Standard 30 $ (27 €), Premium 60 $ (54 €), Enterprise à partir de 100 $ (83 €)"
+        competitor: "Standard 30 $ (27 €), Premium 60 $ (54 €) ; Enterprise à partir de 80 $ (67 €), en facturation annuelle uniquement"
       - name: Facturé annuellement, par utilisateur et par mois
         source: Facturation mensuelle uniquement
         competitor: "Standard 24 $ (22 €), Premium 48 $ (43 €), Enterprise à partir de 80 $ (67 €)"
@@ -140,7 +140,7 @@ La meilleure alternative à folk CRM dépend du travail à accomplir. folk reste
 | 2 | Customermates | Les clients écrivent sur LinkedIn, WhatsApp ou par e-mail et vous répondez depuis la fiche client, ou vous voulez les affaires, REST et MCP sur toutes les formules payantes, ou votre propre serveur | Pas d’extension de navigateur, de recherche d’e-mails, de campagnes ni d’application mobile ; la boîte de réception commence à Pro |
 | 3 | [Attio](/compare/attio-alternative) | Vous voulez un modèle de données flexible avec des objets personnalisés | Les objets personnalisés, call intelligence et les séquences commencent à Pro |
 | 4 | [Twenty](/compare/twenty-alternative) | Vous voulez de l’open source avec des objets personnalisés illimités, que vous hébergez vous-même | Les permissions au niveau des champs et des lignes commencent à la formule Organization |
-| 5 | [HubSpot](/compare/hubspot-alternative) | Vous voulez un départ gratuit pour une très petite équipe | Les outils gratuits s’arrêtent à 2 utilisateurs et 1 000 contacts |
+| 5 | [HubSpot](/compare/hubspot-alternative) | Vous voulez un départ gratuit pour une très petite équipe | Les outils gratuits s’arrêtent à deux utilisateurs, 1 000 contacts et 3 000 enregistrements au total |
 
 ## folk ou Customermates : lequel convient à votre équipe
 
@@ -174,7 +174,7 @@ folk se présente comme « Le CRM basé sur l’IA pour l’ensemble de votre p
 
 **Serveurs en Irlande, société du Delaware.** folk est exploité par Folk Inc., une société du Delaware, mais son centre d’aide et sa politique de confidentialité placent tous deux les serveurs de la plateforme chez AWS, en Irlande (UE). Certains sous-traitants opèrent hors de l’UE, notamment aux États-Unis, avec les garanties de transfert du RGPD que son accord de sous-traitance des données (DPA) énumère. folk déclare un SOC 2 Type 1 et vise le Type 2 ; Customermates ne détient aucune certification.
 
-**Les exports laissent l’historique de côté.** folk exporte un groupe à la fois sous forme de fichiers CSV de contacts et de notes, mais pas les échanges, les tâches ni les champs personnalisés des contacts, et il n’existe pas d’export de tout l’espace de travail.
+**Les exports laissent l’historique de côté.** folk exporte un groupe à la fois sous forme de fichiers CSV de contacts et de notes, mais pas les échanges, les tâches ni les personnes de la vue des entreprises, et il n’existe pas d’export de tout l’espace de travail. Seuls les membres avec l’accès Owner ou Full peuvent exporter.
 
 ## Ce que paient cinq personnes par mois
 
@@ -239,7 +239,7 @@ Chaque associé possède aussi une routine pour la relance du vendredi. Une rout
 ## Quitter folk en cinq étapes
 
 <Steps>
-  <Step title="Exporter chaque groupe depuis folk">Dans chaque groupe, ouvrez le menu à trois points à côté du nom de la vue et choisissez « Export view as CSV ». L’export contient les colonnes affichées et respecte les filtres de la vue : affichez donc d’abord tous les champs que vous voulez garder. Vous obtenez un zip avec un fichier de contacts et un fichier de notes ; les échanges, les tâches et les champs personnalisés des contacts n’en font pas partie.</Step>
+  <Step title="Exporter chaque groupe depuis folk">Dans chaque groupe, ouvrez le menu à trois points à côté du nom de la vue et choisissez « Export view as CSV ». Il vous faut l’accès Owner ou Full. L’export contient les colonnes affichées et n’applique que les filtres et le tri enregistrés de la vue : affichez donc d’abord tous les champs que vous voulez garder et enregistrez vos filtres. Vous obtenez un zip avec un fichier de contacts et un fichier de notes ; les échanges, les tâches et les personnes de la vue des entreprises n’en font pas partie.</Step>
   <Step title="Garder les fichiers en CSV">Customermates lit directement les fichiers CSV : il n’y a donc rien à convertir.</Step>
   <Step title="Préparer l’espace de travail">Renommez Affaires en Projets dans Modèle de données si cela convient, créez les champs « Relation » et « Prochain contact » et définissez les probabilités des étapes.</Step>
   <Step title="Importer une liste à la fois">Importez d’abord les organisations, puis les contacts, puis les projets. Les colonnes de liaison associent les fiches par leur nom : la colonne entreprise d’un contact retrouve donc l’organisation importée avant. Les nouveaux contacts ont besoin d’un prénom et d’un nom, et les adresses e-mail ou les numéros de téléphone peuvent être associés au champ Coordonnées du contact. Copiez les notes de folk dans une colonne de notes avant l’import, ou laissez votre client IA les ajouter ensuite via MCP. Les limites de lignes et de taille figurent dans le [guide des fiches](/docs/app-records).</Step>
@@ -251,7 +251,7 @@ Chaque associé possède aussi une routine pour la relance du vendredi. Une rout
 Customermates publie cette liste. Les prix et les fonctions viennent de la page tarifs de chaque éditeur, vérifiée le 12 novembre 2026.
 
 - **Attio** convient aux équipes qui veulent un modèle de données flexible. Attio Free couvre jusqu’à 3 utilisateurs, 50 000 fiches et 3 objets. Plus coûte 45 € par espace de travail et par mois (35 € facturés annuellement), avec un utilisateur inclus, puis 39 € (31 € par an) par utilisateur ajouté ; Pro coûte 110 € (85 €) plus 93 € (74 €) par utilisateur ajouté, et ajoute les objets personnalisés, call intelligence et les séquences, avec jusqu’à 12 objets. La [comparaison avec Attio](/compare/attio-alternative) détaille tout cela.
-- **HubSpot** offre un départ gratuit aux très petites équipes. Ses outils gratuits autorisent jusqu’à 2 utilisateurs et 1 000 contacts, sans limite de durée.
+- **HubSpot** offre un départ gratuit aux très petites équipes. Ses outils gratuits autorisent jusqu’à deux utilisateurs, 1 000 contacts et 3 000 enregistrements au total, sans limite de durée.
 - **Twenty** est un CRM open source avec des objets personnalisés en nombre illimité que vous pouvez héberger vous-même. Cloud Pro coûte 9 $ par utilisateur et par mois facturés annuellement, et Organization, à 39 $, ajoute l’authentification unique et les permissions au niveau des champs et des lignes. L’essai dure 30 jours. Voir la [comparaison avec Twenty](/compare/twenty-alternative).
 
 ## Questions fréquentes
@@ -290,4 +290,4 @@ Oui. Le serveur MCP de folk tourne sur mcp.folk.app, est compris dans toutes les
 </FaqItem>
 </Faq>
 
-Informations sur la concurrence vérifiées le 12 novembre 2026 sur la [page tarifs](https://www.folk.app/pricing) de folk, sa [politique de confidentialité](https://www.folk.app/privacy-policy) et les articles de son centre d’aide sur la [sécurité et la confidentialité](https://help.folk.app/en/articles/5007534-security-privacy), le [suivi des échanges](https://help.folk.app/en/articles/5007315-track-interactions-emails-calendar-events-whatsapp-conversations), les [échanges LinkedIn](https://help.folk.app/en/articles/7177488-track-linkedin-interactions), les [sources et intégrations](https://help.folk.app/en/articles/8170484-faq-sources-integrations), l’[extension folkX](https://help.folk.app/en/articles/8174497-faq-folkx-extension), l’[export de données](https://help.folk.app/en/articles/5007388-export-data) et [MCP](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude), ainsi que sur les pages tarifs d’[Attio](https://attio.com/pricing), de [HubSpot](https://www.hubspot.com/pricing/crm) et de [Twenty](https://twenty.com/pricing). La phrase d’accroche de folk vient de sa [page d’accueil](https://www.folk.app/fr).
+Informations sur la concurrence vérifiées le 12 novembre 2026 sur la [page tarifs](https://www.folk.app/pricing) de folk, sa [politique de confidentialité](https://www.folk.app/privacy-policy) et les articles de son centre d’aide sur la [sécurité et la confidentialité](https://help.folk.app/en/articles/5007534-security-privacy), le [suivi des échanges](https://help.folk.app/en/articles/5007315-track-interactions-emails-calendar-events-whatsapp-conversations), les [échanges LinkedIn](https://help.folk.app/en/articles/7177488-track-linkedin-interactions), les [sources et intégrations](https://help.folk.app/en/articles/8170484-faq-sources-integrations), l’[extension folkX](https://help.folk.app/en/articles/8174497-faq-folkx-extension), l’[export de données](https://help.folk.app/en/articles/5007388-export-data) et [MCP](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude), ainsi que sur les pages tarifs d’[Attio](https://attio.com/pricing), de [HubSpot](https://www.hubspot.com/pricing/crm) et de [Twenty](https://twenty.com/pricing). La phrase d’accroche de folk vient de sa [page d’accueil](https://www.folk.app/fr). Le prix Enterprise et les règles d’export de folk ainsi que les limites gratuites de HubSpot ont été relus le 23 décembre 2026, ces dernières sur la [page CRM](https://www.hubspot.com/products/crm) et dans le [supplément tarifaire](https://www.hubspot.com/flexible-seats-and-credits-pricing-supplement) de HubSpot.
