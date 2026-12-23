@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
+import { postOk } from "./api";
 import { appPath } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { localE2eEnvironment } from "./local-environment";
@@ -299,4 +300,20 @@ test("switches between the map and the page list with full-page content, and rem
   } finally {
     await api.dispose();
   }
+});
+
+test("a phone ends the name of a page that is too long with dots", async ({ page, workspace }) => {
+  const title = "How we answer a customer who asks for a refund after the end of the trial";
+  await page.setViewportSize({ width: 390, height: 844 });
+  await postOk(page, "/api/v1/wiki/create", { pages: [{ title, markdown: "Refunds within 14 days." }] });
+  await page.goto(appPath(workspace.slug, "/wiki"));
+
+  const name = page.getByRole("navigation", { name: englishMessages.Wiki.pagesLabel }).getByText(title);
+  await expect(name).toBeVisible();
+  const shown = await name.evaluate((element) => ({
+    cut: element.scrollWidth > element.clientWidth,
+    ending: getComputedStyle(element).textOverflow,
+    insideTheScreen: element.getBoundingClientRect().right <= window.innerWidth,
+  }));
+  expect(shown).toEqual({ cut: true, ending: "ellipsis", insideTheScreen: true });
 });
