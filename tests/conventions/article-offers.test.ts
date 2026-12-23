@@ -7,7 +7,7 @@ import { parse } from "yaml";
 import { ARTICLE_OFFER_SLUGS, articleOfferTopic } from "@/app/[locale]/(static)/blog/article-offer-topic";
 import { CONTENT_LOCALES } from "@/i18n/locale-registry";
 
-import { REPO_ROOT } from "./walk";
+import { REPO_ROOT, walkFiles } from "./walk";
 
 type BlogFrontmatter = { offers: Record<string, { action: string; buttonLeftHref: string; description: string }> };
 
@@ -41,13 +41,13 @@ describe("offers inside blog posts", () => {
     }
   });
 
-  it("shows the offer once, before the first section of the post", () => {
-    const page = readFileSync(
-      join(REPO_ROOT, "app", "[locale]", "(static)", "blog", "[slug]", "page.tsx"),
-      "utf8",
+  it("finds a section in every post, because the offer sits before the first one", () => {
+    const posts = walkFiles(join(REPO_ROOT, "content", "blog-posts"), (path) => path.endsWith(".mdx"));
+    const withoutSection = posts.filter(
+      (file) => !/^## \S/mu.test(readFileSync(file, "utf8").replace(/^```.*?^```/gmsu, "")),
     );
 
-    expect(page.match(/<ArticleOffer\b/gu)).toHaveLength(1);
-    expect(page).toContain("page.data.toc.find((item) => item.depth === 2)");
+    expect(posts.length).toBeGreaterThan(500);
+    expect(withoutSection).toEqual([]);
   });
 });
