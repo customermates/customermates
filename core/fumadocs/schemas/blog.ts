@@ -13,9 +13,22 @@ const heroSchema = z.object({
   title: z.string(),
 });
 
+const articleOfferSchema = z.strictObject({
+  action: z.string(),
+  buttonLeftHref: z.string(),
+  description: z.string(),
+});
+
 export const blogSchema = frontmatterSchema.extend({
   cta: ctaSchema,
   description: z.string(),
   hero: heroSchema,
+  offers: z.strictObject({
+    claude: articleOfferSchema,
+    contacts: articleOfferSchema,
+    followup: articleOfferSchema,
+    inbox: articleOfferSchema,
+    pricing: articleOfferSchema,
+  }),
   title: z.string(),
 });
