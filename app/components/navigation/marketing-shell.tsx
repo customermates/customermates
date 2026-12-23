@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 import { PublicScrollport } from "./public-scrollport";
 import { useMarketingAccountState } from "./use-marketing-account-state";
 import { useOnboardingIntentFromLocation } from "./use-onboarding-intent-from-location";
+import { useSectionLinkHistory } from "./use-section-link-history";
 
 import { usePathname } from "@/i18n/navigation";
 
@@ -26,6 +27,7 @@ export function MarketingShell({ account: knownAccount, appMode, children, githu
   const isDocs = pathname === "/docs" || pathname.startsWith("/docs/");
   const { accountState, markSignedOut, profile } = useMarketingAccountState(knownAccount, !isDocs, pathname);
   const onboardingIntent = useOnboardingIntentFromLocation(pathname);
+  useSectionLinkHistory(pathname);
 
   if (isDocs) return <DocsShell appMode={appMode}>{children}</DocsShell>;
 

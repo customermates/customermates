@@ -58,7 +58,7 @@ describe("shared table-of-contents scroll contract", () => {
     expect(smoothRules[0]).not.toContain("data-public-scrollport");
     expect(scrollportSource).not.toMatch(/scroll-smooth|"smooth"/u);
     expect(layoutSource).toContain('data-scroll-behavior="smooth"');
-    expect(scrollportSource).toContain('scrollport.scrollTo({ behavior: "instant", top: 0 })');
+    expect(scrollportSource).toContain('scrollport.scrollTo({ behavior: "instant", top: leftAt ?? 0 })');
   });
 
   it("lets Fumadocs manage active-item scrolling without a polling workaround", () => {

@@ -77,6 +77,7 @@ export const domTestFiles = [
   "app/components/public-navigation/__tests__/public-navbar-menu.test.ts",
   "app/components/navigation/__tests__/get-started-sidebar-card.dom.test.tsx",
   "app/components/navigation/__tests__/trial-sidebar-card.dom.test.tsx",
+  "app/components/navigation/__tests__/use-section-link-history.dom.test.ts",
   "app/components/upsell/__tests__/free-plan-prompts.dom.test.tsx",
   "app/components/upsell/__tests__/storage-upsell.dom.test.tsx",
   "app/components/upsell/__tests__/routine-allowance-notice.dom.test.tsx",
