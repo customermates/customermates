@@ -34,9 +34,12 @@ export function PublicScrollport({
 }: Props) {
   const pathname = usePathname();
   const scrollportRef = useRef<HTMLDivElement>(null);
+  const shownPathname = useRef(pathname);
 
   useLayoutEffect(() => {
-    if (scrollportRef.current) scrollportRef.current.scrollTop = 0;
+    if (shownPathname.current === pathname) return;
+    shownPathname.current = pathname;
+    if (scrollportRef.current && !window.location.hash) scrollportRef.current.scrollTop = 0;
   }, [pathname]);
 
   return (

@@ -591,6 +591,37 @@ describe("NavigationSwitch account-state refresh", () => {
     expect(scrollport?.scrollTop).toBe(0);
   });
 
+  it("leaves the scroll position to the browser on a full load and for a link to a section", () => {
+    const setScrollTop = vi.spyOn(Element.prototype, "scrollTop", "set");
+    const render = (pathname: string) => {
+      state.pathname = pathname;
+      act(() => {
+        root.render(
+          jsx(NavigationSwitch, {
+            ...allowedProps(),
+            children: jsx("div", { "data-page-content": true }),
+          }),
+        );
+      });
+    };
+
+    try {
+      render("/auth/signin");
+      expect(setScrollTop).not.toHaveBeenCalled();
+
+      window.history.replaceState(null, "", "#section");
+      render("/auth/signup");
+      expect(setScrollTop).not.toHaveBeenCalled();
+
+      window.history.replaceState(null, "", window.location.pathname);
+      render("/auth/signin");
+      expect(setScrollTop).toHaveBeenCalledExactlyOnceWith(0);
+    } finally {
+      window.history.replaceState(null, "", window.location.pathname);
+      setScrollTop.mockRestore();
+    }
+  });
+
   it("drops the session hint of a full page load, so the public navbar shows the known session's Sign out", () => {
     state.pathname = "/onboarding";
     document.documentElement.setAttribute("data-session-hint", "");
