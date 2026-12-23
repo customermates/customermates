@@ -5,7 +5,6 @@ import type { RootStore } from "../stores/root.store";
 import { makeObservable, observable, computed, action } from "mobx";
 import equal from "fast-deep-equal/es6";
 import { cloneDeep } from "lodash";
-import { Action } from "@/generated/prisma";
 
 import type { Resource } from "@/generated/prisma";
 import type { ManageAction } from "@/core/base/resource-access";
@@ -86,7 +85,7 @@ export abstract class BaseFormStore<T extends object = object> extends BaseStore
   }
 
   protected get manageAction(): ManageAction {
-    return (this.form as { id?: unknown }).id ? Action.update : Action.create;
+    return (this.form as { id?: unknown }).id ? "update" : "create";
   }
 
   allows(action: ManageAction): boolean {

@@ -1,0 +1,115 @@
+import { join } from "node:path";
+
+import ts from "typescript";
+import { describe, expect, it } from "vitest";
+
+import { clientGraph, reachedBy, routeSources } from "./client-graph";
+import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
+
+// The sign-in page shows one form and is often the first page of a visit, so it has its own small store.
+// The store of the signed-in app would bring every dialog, list and chart store with it, and shared code is
+// typed against that store: a read of something only the big one has compiles and fails in the browser.
+const ENTRY_STORE = join("app", "stores", "entry.store.ts");
+
+const FORBIDDEN = [
+  { id: join("app", "stores", "root.store.ts"), reason: "it imports every store of the signed-in app" },
+  { id: "generated/prisma", reason: "import the enum as a type and use its string literals" },
+  { id: "zod", reason: "schemas validate on the server" },
+];
+
+// Asked only by a form that belongs to a resource with permissions; a signed-out form has none.
+const NOT_READ_WHEN_SIGNED_OUT = [`${join("core", "base", "base-form.store.ts")}: userStore`];
+
+const entries = [...routeSources("app", { deep: false }), ...routeSources("app/[locale]/(entry)")];
+const graph = clientGraph(entries);
+
+function sourceOf(file: string): ts.SourceFile {
+  return parseSource(file, readSourceText(join(REPO_ROOT, file)));
+}
+
+function probe(text: string): ts.SourceFile {
+  return ts.createSourceFile("probe.tsx", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+}
+
+// What a file reads from the store that `useRootStore` is typed as: through the hook, a field or parameter with that
+// store, or a name given to any of them.
+function rootStoreReads(source: ts.SourceFile): string[] {
+  const reads: string[] = [];
+  const aliases = new Set(["rootStore"]);
+  const isRootStore = (node: ts.Expression | undefined): boolean => {
+    if (!node) return false;
+    if (ts.isIdentifier(node)) return aliases.has(node.text);
+    if (ts.isPropertyAccessExpression(node)) return node.name.text === "rootStore";
+    if (ts.isNonNullExpression(node) || ts.isParenthesizedExpression(node)) return isRootStore(node.expression);
+    return ts.isCallExpression(node) && node.expression.getText(source) === "useRootStore";
+  };
+  const bind = (name: ts.BindingName) => {
+    if (ts.isIdentifier(name)) aliases.add(name.text);
+    if (ts.isObjectBindingPattern(name))
+      reads.push(...name.elements.map((element) => (element.propertyName ?? element.name).getText(source)));
+  };
+  const visit = (node: ts.Node) => {
+    if (ts.isVariableDeclaration(node) && isRootStore(node.initializer)) bind(node.name);
+    if (ts.isParameter(node) && node.type?.getText(source) === "RootStore") bind(node.name);
+    if (ts.isPropertyAccessExpression(node) && isRootStore(node.expression)) reads.push(node.name.text);
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return reads;
+}
+
+function membersOfEntryStore(): Set<string> {
+  const members = new Set<string>();
+  const visit = (node: ts.Node) => {
+    if (ts.isClassElement(node) && node.name) members.add(node.name.getText());
+    if (ts.isParameterPropertyDeclaration(node, node.parent)) members.add(node.name.getText());
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceOf(ENTRY_STORE));
+  return members;
+}
+
+describe("sign-in page client graph", () => {
+  it("walks the page and its store", () => {
+    expect(graph.files).toContain(ENTRY_STORE);
+    expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "signin", "sign-in-form.tsx"));
+  });
+
+  it.each(FORBIDDEN)("keeps $id out of the browser bundle", ({ id, reason }) => {
+    const chain = reachedBy(graph, id);
+
+    expect(chain, chain === null ? "" : `${id} reaches the browser via:\n  ${chain.join("\n  -> ")}\n${reason}`).toBe(
+      null,
+    );
+  });
+
+  it.each([
+    ["the hook", "useRootStore().userStore;"],
+    ["the hook, taken apart", "const { userStore } = useRootStore();"],
+    ["a variable", "const root = useRootStore(); root.userStore;"],
+    ["a variable, taken apart later", "const root = useRootStore(); const { userStore: user } = root;"],
+    ["a field", "class Probe { read() { return this.rootStore.userStore; } }"],
+    ["a field of another store", "form.rootStore.userStore;"],
+    ["a parameter", "function read(store: RootStore) { return store.userStore; }"],
+  ])("sees what a file reads through %s", (_, text) => {
+    expect(rootStoreReads(probe(text))).toEqual(["userStore"]);
+  });
+
+  it(
+    "has every store that its files read, those loaded later included",
+    () => {
+      const members = membersOfEntryStore();
+      const missing = [...clientGraph(entries, { followLazy: true }).files].flatMap((file) =>
+        rootStoreReads(sourceOf(file))
+          .filter((name) => !members.has(name))
+          .map((name) => `${file}: ${name}`),
+      );
+
+      expect([...members]).toContain("signInStore");
+      expect([...new Set(missing)], "add the store to EntryStore, or do not read it on the sign-in page").toEqual(
+        NOT_READ_WHEN_SIGNED_OUT,
+      );
+    },
+    REPO_SCAN_TIMEOUT_MS,
+  );
+});

@@ -5,11 +5,10 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { EntryShell } from "./entry-shell";
 
-import { getAddressLookupService } from "@/core/di";
-import { RootStoreProvider } from "@/app/stores/root-store.provider";
-import { isAgentChatAvailable } from "@/ee/agent-chat/agent-availability";
+import { EntryStoreProvider } from "@/app/stores/entry-store.provider";
 import { env } from "@/env";
 import { DEFAULT_LOCALE, isRoutingLocale } from "@/i18n/locale-registry";
+import { ENTRY_PAGE_MESSAGES, pickMessages } from "@/i18n/message-scopes";
 
 type Props = {
   children: React.ReactNode;
@@ -21,19 +20,14 @@ export default async function EntryLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={await getMessages()} timeZone="UTC">
-      <RootStoreProvider
-        agentChatEnabled={isAgentChatAvailable()}
-        appMode={env.APP_MODE}
-        initialState={{
-          locale: isRoutingLocale(locale) ? locale : DEFAULT_LOCALE,
-          user: null,
-          subscription: null,
-          addressLookupAvailable: getAddressLookupService().enabled,
-        }}
-      >
+    <NextIntlClientProvider
+      locale={locale}
+      messages={pickMessages(await getMessages(), ENTRY_PAGE_MESSAGES)}
+      timeZone="UTC"
+    >
+      <EntryStoreProvider appMode={env.APP_MODE} locale={isRoutingLocale(locale) ? locale : DEFAULT_LOCALE}>
         <EntryShell appMode={env.APP_MODE}>{children}</EntryShell>
-      </RootStoreProvider>
+      </EntryStoreProvider>
     </NextIntlClientProvider>
   );
 }

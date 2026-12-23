@@ -6,13 +6,13 @@ import { Suspense, useEffect, useState } from "react";
 import { AuthMethodActions, AuthMethodTabs } from "./auth-method-tabs";
 
 import { SocialErrorToast } from "@/app/[locale]/(public)/auth/social-error-toast";
+import { useEntryStore } from "@/app/stores/entry-store.provider";
 
 import { usePathWithVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { AppLink } from "@/components/shared/app-link";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { FormInput } from "@/components/forms/form-input";
 import { PasswordInput } from "@/components/forms/password-input";
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { AppForm } from "@/components/forms/form-context";
 import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { AppCard } from "@/components/card/app-card";
@@ -36,7 +36,7 @@ const SignInFormContent = observer((props: Props) => {
 
   const t = useTranslations();
 
-  const { signInStore, appMode } = useRootStore();
+  const { signInStore, appMode } = useEntryStore();
   useState(() => {
     signInStore.onInitOrRefresh({ callbackURL });
     signInStore.setWithUnsavedChangesGuard(false);

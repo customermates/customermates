@@ -4,7 +4,12 @@ import { dirname, join } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { CONNECT_AGENT_PAGE_MESSAGES, PUBLIC_PAGE_MESSAGES, pickMessages } from "@/i18n/message-scopes";
+import {
+  CONNECT_AGENT_PAGE_MESSAGES,
+  ENTRY_PAGE_MESSAGES,
+  PUBLIC_PAGE_MESSAGES,
+  pickMessages,
+} from "@/i18n/message-scopes";
 
 import { clientGraph, routeSources } from "./client-graph";
 import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
@@ -15,9 +20,13 @@ import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./
 // reads the texts out of the browser files themselves, so neither a missing nor an unused entry can stay.
 const LOCALE_ROOT = join("app", "[locale]");
 const ROUTE_FILE = /(?:^|\/)(?:default|error|layout|loading|not-found|page|template)\.tsx$/u;
-const WHOLE_CATALOGUE = /<(?:AppShell|EntryShell|ProtectedFrame)\b/u;
+const WHOLE_CATALOGUE = /<(?:AppShell|ProtectedFrame)\b/u;
 
-const SCOPES: Record<string, readonly string[]> = { CONNECT_AGENT_PAGE_MESSAGES, PUBLIC_PAGE_MESSAGES };
+const SCOPES: Record<string, readonly string[]> = {
+  CONNECT_AGENT_PAGE_MESSAGES,
+  ENTRY_PAGE_MESSAGES,
+  PUBLIC_PAGE_MESSAGES,
+};
 
 // A route file has the texts of the nearest layout above it that provides some, else those of the document.
 function scopeOf(file: string): string | null {
@@ -78,7 +87,7 @@ describe("scopeOf", () => {
 
   it.each([
     [join(LOCALE_ROOT, "(static)", "pricing", "page.tsx"), "PUBLIC_PAGE_MESSAGES"],
-    [join(LOCALE_ROOT, "(entry)", "auth", "signin", "page.tsx"), null],
+    [join(LOCALE_ROOT, "(entry)", "auth", "signin", "page.tsx"), "ENTRY_PAGE_MESSAGES"],
     [join(protectedPages, "connect-agent", "page.tsx"), "CONNECT_AGENT_PAGE_MESSAGES"],
     [join(protectedPages, "error.tsx"), "PUBLIC_PAGE_MESSAGES"],
     [join(protectedPages, "w", "[workspace]", "calendar", "page.tsx"), null],

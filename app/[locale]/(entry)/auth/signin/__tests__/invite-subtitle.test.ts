@@ -4,7 +4,16 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-const { passthrough } = vi.hoisted(() => ({
+const { authStore, passthrough } = vi.hoisted(() => ({
+  authStore: {
+    form: {},
+    isLoading: false,
+    methods: { method: "password", magicLinkSentTo: null, resendAvailableAt: 0, restoreMethod: () => undefined },
+    onInitOrRefresh: () => undefined,
+    setWithUnsavedChangesGuard: () => undefined,
+    showPassword: false,
+    toggleShowPassword: () => undefined,
+  },
   passthrough: ({ children }: { children?: ReactNode }) => children ?? null,
 }));
 
@@ -24,18 +33,12 @@ vi.mock("next-intl", () => ({
     ),
 }));
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
-vi.mock("@/core/stores/root-store.provider", () => {
-  const store = {
-    form: {},
-    isLoading: false,
-    methods: { method: "password", magicLinkSentTo: null, resendAvailableAt: 0, restoreMethod: () => undefined },
-    onInitOrRefresh: () => undefined,
-    setWithUnsavedChangesGuard: () => undefined,
-    showPassword: false,
-    toggleShowPassword: () => undefined,
-  };
-  return { useRootStore: () => ({ appMode: "cloud", signInStore: store, signUpStore: store }) };
-});
+vi.mock("@/app/stores/entry-store.provider", () => ({
+  useEntryStore: () => ({ appMode: "cloud", signInStore: authStore }),
+}));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ appMode: "cloud", signUpStore: authStore }),
+}));
 vi.mock("@/components/shared/app-image", () => ({ AppImage: () => null }));
 vi.mock("@/components/forms/form-context", () => ({ AppForm: passthrough }));
 vi.mock("@/components/forms/form-input", () => ({ FormInput: () => null }));

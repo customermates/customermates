@@ -24,6 +24,29 @@ export const PUBLIC_PAGE_MESSAGES = [
   "UserAvatar.signOut",
 ] as const;
 
+export const ENTRY_PAGE_MESSAGES = [
+  "AuthMethods",
+  "AuthSocialErrors",
+  "Common.actions",
+  "Common.ariaLabels",
+  "Common.imageAlt",
+  "Common.inputs",
+  "Common.language",
+  "Common.locales",
+  "Common.sidebar",
+  "Common.themes",
+  "DocsSidebar",
+  "ErrorCard",
+  "KeyboardShortcuts.then",
+  "Loading",
+  "NavigationBar.docs",
+  "NavigationBar.pricing",
+  "NavigationBar.public",
+  "SignInForm",
+  "UserAvatar.home",
+  "UserAvatar.signOut",
+] as const;
+
 export const CONNECT_AGENT_PAGE_MESSAGES = ["AgentStart", "Common.actions"] as const;
 
 function partsOf(group: unknown): Messages {

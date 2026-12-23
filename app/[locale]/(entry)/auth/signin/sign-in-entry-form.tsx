@@ -5,8 +5,8 @@ import { useEffect, useLayoutEffect, useState } from "react";
 
 import { SignInForm } from "./sign-in-form";
 
+import { useEntryStore } from "@/app/stores/entry-store.provider";
 import { cn } from "@/core/utils/cn";
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { SESSION_HINT_DOCUMENT_ATTRIBUTE } from "@/features/auth/session-hint";
 
@@ -15,7 +15,7 @@ type Props = {
 };
 
 const SignInEntryFormContent = observer(({ socialProviders }: Props) => {
-  const { signInStore } = useRootStore();
+  const { signInStore } = useEntryStore();
   const { entry, entrySettled } = signInStore;
   const [signedInHint, setSignedInHint] = useState(false);
 
