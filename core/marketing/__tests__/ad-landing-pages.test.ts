@@ -134,7 +134,7 @@ describe("Google Search ad landing pages", () => {
   it("leads /de/lp/statt-excel with the founder audience, the trial plan first and the import screen", () => {
     const page = AD_LANDING_PAGES["statt-excel"];
     expect(page.lede).toBe(
-      "Für Gründer und kleine Teams: Kunden, Gespräche und der nächste Schritt je Kunde an einem Ort. Import aus Excel oder CSV.",
+      "Kunden, Gespräche und der nächste Schritt je Kunde an einem Ort. Import aus Excel oder CSV.",
     );
     expect(page.planOrder).toEqual(["Pro", "Starter", "Business"]);
     expect(page.capture).toBe("homepage-usecase-import");

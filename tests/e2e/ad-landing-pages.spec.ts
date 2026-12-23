@@ -103,7 +103,7 @@ test.describe("Google Search ad landing pages", () => {
       expect(plain((await page.getByRole("heading", { level: 1 }).textContent()) ?? "")).toBe(
         h1,
       );
-      await expect(page.locator("[data-ad-landing-audience]")).toHaveText("Für Teams von 2 bis 20 Personen");
+      await expect(page.locator("[data-ad-landing-audience]")).toHaveText("Für Gründer und kleine Teams");
       const price = page.locator("[data-ad-landing-price]");
       for (const plan of ["Starter", "Pro", "Business"]) await expect(price).toContainText(plan);
       expect(plain((await price.textContent()) ?? "")).toMatch(
