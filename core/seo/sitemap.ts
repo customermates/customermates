@@ -31,6 +31,17 @@ export function resolvePageLastModified(data: object): Date | undefined {
   return latestDate([published, validDate(blogPost.updated), validDate(lastModified)]);
 }
 
+function utcDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+export function resolvePostUpdate(data: object): Date | undefined {
+  const published = validDate((data as SitemapPageData).blogPost?.date);
+  const lastModified = resolvePageLastModified(data);
+
+  return published && lastModified && utcDay(lastModified) > utcDay(published) ? lastModified : undefined;
+}
+
 export function latestDate(dates: readonly (Date | undefined)[]): Date | undefined {
   return dates.reduce<Date | undefined>(
     (latest, date) => (date && (!latest || date > latest) ? date : latest),

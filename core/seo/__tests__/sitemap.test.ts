@@ -4,7 +4,7 @@ import type { LocalizedRoute } from "../sitemap";
 import { describe, expect, it } from "vitest";
 
 import { buildAlternateLanguages } from "../alternates";
-import { assembleSitemap, latestDate, resolvePageLastModified } from "../sitemap";
+import { assembleSitemap, latestDate, resolvePageLastModified, resolvePostUpdate } from "../sitemap";
 
 import { CONTENT_LOCALES, DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
@@ -140,6 +140,17 @@ describe("sitemap page dates", () => {
         lastModified: new Date("2026-03-20"),
       })?.toISOString(),
     ).toBe("2026-05-02T00:00:00.000Z");
+  });
+
+  it("tells the reader of a change only when it came on a later day than the post", () => {
+    const updateOf = (lastModified: string, updated?: string) =>
+      resolvePostUpdate({ blogPost: { date: "2026-12-23", updated }, lastModified: new Date(lastModified) });
+
+    expect(updateOf("2026-12-22T10:00:00.000Z")).toBeUndefined();
+    expect(updateOf("2026-12-23T23:59:59.000Z")).toBeUndefined();
+    expect(updateOf("2026-12-24T00:00:00.000Z")).toEqual(new Date("2026-12-24T00:00:00.000Z"));
+    expect(updateOf("2026-12-23T18:00:00.000Z", "2026-12-28")).toEqual(new Date("2026-12-28"));
+    expect(resolvePostUpdate({ lastModified: new Date("2026-12-24") })).toBeUndefined();
   });
 
   it("dates every other page by its Git-derived modification time", () => {
