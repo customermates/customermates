@@ -309,8 +309,6 @@ const RecordsPageViewContent = observer(function RecordsPageView({
   }
   return (
     <>
-      <h1 className="sr-only">{store.type?.pluralLabel ?? t("RecordModel.records")}</h1>
-
       <DataViewLayout showPagination={pageState === "content" && view === "table" && !store.isGrouped} store={store}>
         <RecordMassActions store={store} />
 

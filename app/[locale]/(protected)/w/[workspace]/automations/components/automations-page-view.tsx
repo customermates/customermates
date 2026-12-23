@@ -387,8 +387,6 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
 
   return (
     <>
-      <h1 className="sr-only">{t("AutomationRules.title")}</h1>
-
       <AutomationsTruncatedNotice truncated={automationsStore.truncated === true} />
 
       <DataViewLayout

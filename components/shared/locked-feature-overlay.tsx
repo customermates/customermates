@@ -23,7 +23,7 @@ export function LockedFeatureOverlay({ title, description, action, children, eye
 
       <div className="absolute inset-0 flex items-center justify-center overflow-y-auto bg-background/40 p-4 backdrop-blur-[1.5px]">
         <AppCard className="my-auto max-w-[26rem] shadow-xl" data-locked-feature="">
-          <UpsellCardHeader eyebrow={eyebrow} headingLevel="h1" preview={preview} title={title} />
+          <UpsellCardHeader eyebrow={eyebrow} preview={preview} title={title} />
 
           <UpsellCardBody description={description} highlights={highlights} />
 

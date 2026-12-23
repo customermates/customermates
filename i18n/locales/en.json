@@ -1228,7 +1228,6 @@
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "When an incoming webhook delivers data"
     },
-    "title": "Automations",
     "trigger": {
       "bookingChanged": "A booking is cancelled or rescheduled",
       "dateReached": "A date is reached",

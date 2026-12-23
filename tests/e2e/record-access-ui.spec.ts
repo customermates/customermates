@@ -488,6 +488,7 @@ test("admits an assigned-record writer and separately delegates schema configura
       member.page.getByRole("heading", {
         name: "Delegated records",
         exact: true,
+        level: 1,
       }),
     ).toBeVisible();
     const delegated = (await readModel(page)).types.find(

@@ -1228,7 +1228,6 @@
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Wanneer een inkomende webhook gegevens aanlevert"
     },
-    "title": "Automatiseringen",
     "trigger": {
       "bookingChanged": "Een boeking wordt geannuleerd of verplaatst",
       "dateReached": "Een datum is bereikt",

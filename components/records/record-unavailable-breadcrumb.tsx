@@ -23,7 +23,7 @@ export function RecordUnavailableBreadcrumb({ kind }: { kind: "denied" | "missin
       title: t("RecordModel.records"),
       pictureUrl: null,
       avatarKind: null,
-      record: { id: recordId, title, pictureUrl: null, showAvatar: false },
+      record: { id: recordId, title, pictureUrl: null, showAvatar: false, headedByPage: true },
     });
     return () => root.layoutStore.clearRuntimeIdentity("entity", key);
   }, [records, typeId, recordId, extra, root, t, title]);

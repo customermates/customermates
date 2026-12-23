@@ -1228,7 +1228,6 @@
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Gdy przychodzący webhook dostarczy dane"
     },
-    "title": "Automatyzacje",
     "trigger": {
       "bookingChanged": "Rezerwacja zostaje anulowana lub przełożona",
       "dateReached": "Nadchodzi data",

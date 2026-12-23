@@ -413,7 +413,7 @@ export const ConfigureListPane = observer(function ConfigureListPane({
           <Icon aria-hidden="true" className="size-5 shrink-0" />
 
           <div className="min-w-0">
-            <h1 className="truncate text-lg font-semibold">{selected.pluralLabel}</h1>
+            <h2 className="truncate text-lg font-semibold">{selected.pluralLabel}</h2>
 
             {parent && (
               <p className="text-sm text-muted-foreground" data-configure-sublist-explanation="">
