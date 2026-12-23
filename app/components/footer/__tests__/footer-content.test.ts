@@ -26,8 +26,24 @@ describe("FooterContent", () => {
     for (const host of BADGE_HOSTS) expect(markup, host).not.toContain(host);
   });
 
-  it("keeps the badges on cloud, linking to each directory", () => {
-    expect(footerMarkup("cloud")).toContain('href="https://www.uneed.best/tool/customermates"');
+  it("links each directory once on cloud, however often its badge repeats in the moving row", () => {
+    const markup = footerMarkup("cloud");
+    const rail = markup.slice(markup.indexOf("footer-badges-track"), markup.indexOf("https://viesearch.com/"));
+    const targets = [...rail.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((match) => match[1]);
+
+    expect(targets).toContain("https://www.uneed.best/tool/customermates");
+    expect(new Set(targets).size).toBe(targets.length);
+    expect(rail.match(/<img\b/g)?.length).toBeGreaterThan(targets.length * 2);
+  });
+
+  it("passes no ranking credit to a directory that lists us without a link back", () => {
+    const markup = footerMarkup("cloud");
+    const relOf = (host: string) =>
+      new RegExp(`<a\\b[^>]*href="https://(?:www\\.)?${host}[^>]*rel="([^"]*)"`).exec(markup)?.[1];
+
+    expect(relOf("uneed\\.best")).toBe("nofollow noopener noreferrer");
+    expect(relOf("sourceforge\\.net")).toBe("nofollow noopener noreferrer");
+    expect(relOf("twelve\\.tools")).toBe("noopener noreferrer");
   });
 
   it("serves every badge image on cloud from the app's own origin", () => {

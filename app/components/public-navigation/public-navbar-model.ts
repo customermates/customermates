@@ -111,7 +111,7 @@ export function resolvePublicNavGroups(t: ReturnType<typeof useTranslations>, lo
         },
         {
           icon: Boxes,
-          href: "/features/all",
+          href: "/features#all-features",
           title: t("NavigationBar.public.allFeatures"),
         },
       ],

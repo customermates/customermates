@@ -5,6 +5,8 @@ import { headers } from "next/headers";
 import { env } from "@/env";
 import { isSubdomainHost } from "@/core/seo/public-host";
 
+const ROUTER_PREFETCH_PATHS = ["/*?_rsc=", "/*&_rsc="];
+
 export default async function robots(): Promise<MetadataRoute.Robots> {
   if (env.APP_MODE === "self-hosted") return { rules: [{ userAgent: "*", disallow: "/" }] };
 
@@ -29,6 +31,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ROUTER_PREFETCH_PATHS,
       },
     ],
     sitemap: `${env.BASE_URL}/sitemap.xml`,

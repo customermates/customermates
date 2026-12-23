@@ -143,7 +143,7 @@ export function FooterContent({ appMode, blogPosts = [], className, featureLinks
               ))}
 
               <li>
-                <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href="/features/all">
+                <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href="/features#all-features">
                   {t("Footer.featuresViewAll")}
                 </AppLink>
               </li>
@@ -222,17 +222,13 @@ export function FooterContent({ appMode, blogPosts = [], className, featureLinks
                 </AppLink>
               </li>
 
-              {blogPosts.map(({ slug, displayName }) => {
-                const label = slug === "agentic-crm" ? t("NavigationBar.public.agenticCrm") : displayName;
-
-                return (
-                  <li key={slug}>
-                    <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href={`/blog/${slug}`}>
-                      {label}
-                    </AppLink>
-                  </li>
-                );
-              })}
+              {blogPosts.map(({ slug, displayName }) => (
+                <li key={slug}>
+                  <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href={`/blog/${slug}`}>
+                    {displayName}
+                  </AppLink>
+                </li>
+              ))}
 
               <li>
                 <AppLink appearance="unstyled" className={FOOTER_LINK_CLASS} href="/blog">

@@ -26,7 +26,7 @@ type Props = {
   resultsTitle?: string;
 };
 
-function HubGridCards({ heading: Heading, items }: { heading: "h2" | "h3"; items: HubGridItem[] }) {
+export function HubGridCards({ heading: Heading, items }: { heading: "h2" | "h3"; items: HubGridItem[] }) {
   return items.map((item) => (
     <li key={item.href} className="mk-card mk-card-interactive group">
       <IntlLink className="flex h-full min-h-40 flex-col p-6 text-foreground" href={item.href}>

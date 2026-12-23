@@ -9,6 +9,7 @@ import {
   FOOTER_COLUMN_SIZE,
   FOOTER_PREFERRED_SLUGS,
   type FooterCollection,
+  footerPostLabel,
   selectFooterSlugs,
 } from "@/app/components/footer/footer-selection";
 import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
@@ -343,6 +344,16 @@ describe("internal link targets", () => {
     expect(problems, `content links with no published route:\n${problems.join("\n")}`).toEqual([]);
   }, 30_000);
 
+  // The link component puts the page's locale in front of every root-relative href, so /en/pricing written in an
+  // English page renders as /en/en/pricing and answers 404.
+  it("leaves the locale prefix of a content link to the link component", () => {
+    const problems = contentLinks()
+      .filter((link) => normalizeTarget(link.target)?.locale)
+      .map((link) => `${link.file}:${link.line} -> ${link.target}`);
+
+    expect(problems, `content links that carry a locale prefix:\n${problems.join("\n")}`).toEqual([]);
+  }, 30_000);
+
   it("derives six live footer links per collection and locale", () => {
     const selections = new Map<string, string[]>();
     const problems: string[] = [];
@@ -369,9 +380,15 @@ describe("internal link targets", () => {
   });
 
   it("prioritizes the approved acquisition pages in their footer columns", () => {
-    expect(FOOTER_PREFERRED_SLUGS["blog-posts"].slice(0, 2)).toEqual(["agentic-crm", "ai-crm"]);
-    expect(FOOTER_PREFERRED_SLUGS["feature-pages"].slice(0, 2)).toEqual(["self-hosted", "unified-inbox"]);
+    expect(FOOTER_PREFERRED_SLUGS["blog-posts"].slice(0, 2)).toEqual(["sales-follow-up-email", "tickler-file"]);
+    expect(FOOTER_PREFERRED_SLUGS["feature-pages"].slice(0, 2)).toEqual(["claude-crm", "follow-up"]);
     expect(FOOTER_PREFERRED_SLUGS["for-pages"].slice(0, 2)).toEqual(["professional-services", "agencies"]);
+  });
+
+  it("labels a footer post with the part of its headline before the colon", () => {
+    expect(footerPostLabel("Wiedervorlage: Bedeutung, Anleitung für Outlook und Umsetzung im CRM")).toBe("Wiedervorlage");
+    expect(footerPostLabel("E-mail de relance commerciale : 8 modèles")).toBe("E-mail de relance commerciale");
+    expect(footerPostLabel("Client database software")).toBe("Client database software");
   });
 
   it("tops up a footer column deterministically when a preferred page disappears", () => {

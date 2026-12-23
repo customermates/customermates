@@ -189,7 +189,7 @@ describe("resolvePublicNavGroups", () => {
       "/features/integrations",
       "/features/cloud-crm",
       "/features/self-hosted",
-      "/features/all",
+      "/features#all-features",
     ]);
   });
 

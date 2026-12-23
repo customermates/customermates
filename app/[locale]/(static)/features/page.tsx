@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BaseFeaturesSection } from "./components/base-features-section";
+import { FeaturePagesSection } from "./components/feature-pages-section";
 import { WhyFeaturesSection } from "./components/why-features-section";
 import { SolutionStageSection } from "../components/solution-stage-section";
 
@@ -41,6 +42,8 @@ export default async function FeaturesPage({ params }: StaticLocaleProps) {
       {features.map((section, index) => (
         <BaseFeaturesSection key={section.title} index={index} {...section} />
       ))}
+
+      <FeaturePagesSection locale={locale} />
 
       <WhyFeaturesSection {...why} />
 

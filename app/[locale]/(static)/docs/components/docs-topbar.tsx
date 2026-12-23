@@ -2,7 +2,7 @@
 
 import type { AppMode } from "@/core/config/environment";
 
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -17,9 +17,12 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 
+import { HeaderTrialLink } from "@/app/components/public-navigation/header-trial-link";
 import { ShellHeader } from "@/app/components/shell-header";
 import { LocaleMenu } from "@/components/shared/locale-menu";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
+import { cn } from "@/core/utils/cn";
+import { hasSessionHint } from "@/features/auth/session-hint";
 
 import { isDocItemActive, normalizeDocsPath, useDocGroups } from "./docs-sidebar";
 
@@ -27,6 +30,9 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
   const t = useTranslations();
   const pathname = usePathname();
   const groups = useDocGroups();
+  const [signedIn, setSignedIn] = useState(false);
+
+  useLayoutEffect(() => setSignedIn(hasSessionHint(document.cookie)), []);
 
   const activeTitle = useMemo(() => {
     const normalized = normalizeDocsPath(pathname);
@@ -37,6 +43,8 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
   }, [pathname, groups]);
 
   const rootLabel = t("DocsSidebar.introduction");
+  const hasPageTitle = activeTitle !== null && activeTitle !== rootLabel;
+  const offersTrial = appMode === "cloud" && !signedIn;
 
   return (
     <ShellHeader
@@ -45,12 +53,14 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
           <LocaleMenu align="end" appMode={appMode} />
 
           <ThemeSwitcher />
+
+          {offersTrial ? <HeaderTrialLink shortLabelBelow="lg" /> : null}
         </div>
       }
     >
       <Breadcrumb aria-label={t("Common.ariaLabels.breadcrumb")} className="min-w-0">
         <BreadcrumbList className="flex-nowrap">
-          <BreadcrumbItem className="shrink-0">
+          <BreadcrumbItem className={cn("shrink-0", hasPageTitle && "max-lg:hidden")}>
             {activeTitle ? (
               <BreadcrumbLink asChild>
                 <IntlLink href="/docs">{rootLabel}</IntlLink>
@@ -60,9 +70,9 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
             )}
           </BreadcrumbItem>
 
-          {activeTitle && activeTitle !== rootLabel && (
+          {hasPageTitle && (
             <>
-              <BreadcrumbSeparator className="shrink-0" />
+              <BreadcrumbSeparator className="shrink-0 max-lg:hidden" />
 
               <BreadcrumbItem className="min-w-0">
                 <BreadcrumbPage className="truncate">{activeTitle}</BreadcrumbPage>

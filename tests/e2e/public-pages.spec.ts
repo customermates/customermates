@@ -1,9 +1,9 @@
 import type { Page } from "@playwright/test";
 
-import { publicPath } from "./app-paths";
+import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
 import { anonymous } from "./view-sharing-helpers";
-import { e2eAppMode } from "./workspace-switching";
+import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
 const THEMES = ["light", "dark"] as const;
 
@@ -174,6 +174,42 @@ test.describe("public navbar", () => {
     }
   });
 
+  test("keeps the trial one tap away on a phone and above the docs", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const trial = page.locator("[data-header-trial]");
+      const label = trial.locator("span").filter({ visible: true });
+
+      for (const width of [360, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(publicPath("/pricing"));
+        await expect(trial).toBeVisible();
+        await expect(label).toHaveText("Try free");
+        expect(
+          await page
+            .locator("[data-public-scrollport] > header")
+            .evaluate((header) => header.scrollWidth - header.clientWidth),
+        ).toBe(0);
+
+        await page.goto(publicPath("/docs/quickstart"));
+        await expect(label).toHaveText("Try free");
+        const title = page.locator('[data-slot="breadcrumb-page"]');
+        await expect(title).toBeVisible();
+        expect(await title.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+      }
+
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(publicPath("/docs/quickstart"));
+      await expect(label).toHaveText("Start free trial");
+      await clickHydrated(trial);
+      await expect(page).toHaveURL(publicUrlPattern("/auth/signup"));
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("stays solid so cards scrolled under it do not show through", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
@@ -261,6 +297,81 @@ test.describe("public page third parties", () => {
       await page.goto("/en?aff=e2e-referral");
 
       await expect.poll(() => requested.includes("https://lmsqueezy.com/affiliate.js")).toBe(true);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
+test.describe("page changes on the public site", () => {
+  test("open a linked section on a full load, from the menu and on the way back, and every other page at its top", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const scrollport = page.locator("[data-public-scrollport]");
+      const header = scrollport.locator("> header");
+      const productMenu = header.locator('[data-public-nav-trigger="product"]');
+      const allFeatures = page.locator("#all-features h2");
+
+      const expectOpenAtAllFeatures = async () => {
+        await expect(page).toHaveURL(/\/en\/features#all-features$/);
+        await expect(allFeatures).toBeInViewport({ ratio: 1 });
+        const headerBottom = await header.evaluate((element) => element.getBoundingClientRect().bottom);
+        await expect
+          .poll(() => allFeatures.evaluate((element) => element.getBoundingClientRect().top))
+          .toBeGreaterThanOrEqual(headerBottom);
+      };
+
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(publicPath("/pricing"));
+        await page.goto(`${publicPath("/features")}#all-features`);
+        await expectHydrated(header.locator("a").first());
+        await expectOpenAtAllFeatures();
+      }
+
+      await page.goto(publicPath("/pricing"));
+      await clickHydrated(productMenu);
+      await page.getByRole("link", { name: "All features", exact: true }).click();
+      await expectOpenAtAllFeatures();
+
+      await page.locator("#all-features a").first().click();
+      await expect(page).toHaveURL(publicUrlPattern("/features/[a-z-]+$"));
+      await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
+
+      await page.goBack();
+      await expectOpenAtAllFeatures();
+
+      await page.locator(`footer a[href="${publicPath("/docs")}"]`).click();
+      await expect(page).toHaveURL(publicUrlPattern("/docs$"));
+      await page.goBack();
+      await expectOpenAtAllFeatures();
+
+      await page.locator(`footer a[href="${publicPath("/pricing")}"]`).click();
+      await expect(page).toHaveURL(publicUrlPattern("/pricing$"));
+      await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
+test.describe("blog post", () => {
+  test("offers the trial once, right before its first section", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.goto(publicPath("/blog/outlook-crm-integration"));
+
+      const offer = page.locator("[data-article-offer]");
+      await expect(offer).toHaveCount(1);
+      await expect(offer.getByRole("link").first()).toHaveAttribute("href", publicPath("/auth/signup?job=followup"));
+      await expect(page.locator("[data-article-offer] + h2")).toHaveCount(1);
+      await expect(page.locator("h2 ~ [data-article-offer]")).toHaveCount(0);
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();

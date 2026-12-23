@@ -5,7 +5,7 @@ import { collectPageErrors, expect, test } from "./fixtures";
 import { secondUser } from "./second-user";
 import { openMenu, openSidebar } from "./sidebar";
 import { e2eAppMode, expectHydrated } from "./workspace-switching";
-import { appPath, appUrlPattern, companyPath, companyUrlPattern, pagePath } from "./app-paths";
+import { appPath, appUrlPattern, companyPath, companyUrlPattern, pagePath, publicUrlPattern } from "./app-paths";
 
 test("settings live in one area reached from the workspace menu, with Back to the work page", async ({
   page,
@@ -148,6 +148,13 @@ test("the personal menu holds profile, theme, language, docs, feedback and custo
   await expect(feedback).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(feedback).toHaveCount(0);
+
+  menu = await openMenu(page, "#nav-personal-menu");
+  await menu.getByRole("menuitem", { name: "Documentation", exact: true }).click();
+  await expect(page).toHaveURL(publicUrlPattern("/docs$"));
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator("[data-header-trial]")).toHaveCount(0);
+  await page.goBack();
 
   menu = await openMenu(page, "#nav-personal-menu");
   await menu.getByRole("menuitem", { name: "Profile & preferences", exact: true }).click();

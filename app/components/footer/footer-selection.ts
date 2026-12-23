@@ -1,16 +1,23 @@
 export const FOOTER_COLUMN_SIZE = 6;
 
 export const FOOTER_PREFERRED_SLUGS = {
-  "blog-posts": ["agentic-crm", "ai-crm", "best-crm-startups", "crm-examples", "excel-crm-template", "free-crm"],
+  "blog-posts": [
+    "sales-follow-up-email",
+    "tickler-file",
+    "client-database-software",
+    "agentic-crm",
+    "ai-crm",
+    "excel-crm-template",
+  ],
   "feature-pages": [
-    "self-hosted",
+    "claude-crm",
+    "follow-up",
     "unified-inbox",
-    "pipeline",
-    "sales",
-    "task-management",
+    "contact-management",
+    "lead-management",
     "whatsapp-integration",
-    "cloud-crm",
     "workflow-automation",
+    "self-hosted",
   ],
   "for-pages": ["professional-services", "agencies", "consultants", "recruiting", "startups", "freelancers"],
 } as const;
@@ -18,10 +25,14 @@ export const FOOTER_PREFERRED_SLUGS = {
 export type FooterCollection = keyof typeof FOOTER_PREFERRED_SLUGS;
 
 export const FOOTER_RENDERED_COLLECTION_SIZE: Record<FooterCollection, number> = {
-  "blog-posts": 2,
+  "blog-posts": 3,
   "feature-pages": 8,
   "for-pages": FOOTER_COLUMN_SIZE,
 };
+
+export function footerPostLabel(title: string): string {
+  return title.split(/\s*:\s/u)[0];
+}
 
 export function selectFooterSlugs(
   collection: FooterCollection,

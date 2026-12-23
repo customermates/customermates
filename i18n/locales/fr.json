@@ -1846,7 +1846,8 @@
       "showLess": "Afficher moins",
       "showMore": "Afficher plus",
       "signIn": "Connexion",
-      "startTrial": "Essai gratuit"
+      "startTrial": "Essai gratuit",
+      "startTrialShort": "Essayer"
     },
     "ariaLabels": {
       "breadcrumb": "Fil d’Ariane",

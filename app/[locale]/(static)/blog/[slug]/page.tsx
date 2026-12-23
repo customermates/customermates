@@ -1,14 +1,18 @@
 import { WorkspaceGeneratorSection } from "../../components/workspace-generator-section";
 import type { Metadata } from "next";
+import type { ComponentProps, ReactNode } from "react";
 
 import { notFound } from "next/navigation";
 import { Calendar, ChevronLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { articleOfferTopic } from "../article-offer-topic";
+
 import { IntlLink } from "@/i18n/navigation";
 import { blogPostsSource, blogSource } from "@/core/fumadocs/source";
 import { blogPostsBodySource } from "@/core/fumadocs/body-sources/blog-posts";
 import { Footer } from "@/app/components/footer/footer";
+import { ArticleOffer } from "@/components/marketing/article-offer";
 import { HeadingText } from "@/components/marketing/heading-text";
 import { LandingArticle } from "@/components/marketing/landing-article";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
@@ -17,6 +21,7 @@ import { ProductFilm } from "@/components/marketing/product-film";
 import { Icon } from "@/components/shared/icon";
 import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
+import { markdownBaseComponents } from "@/core/fumadocs/markdown-base-components";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { ringOrder, selectRelatedSlugs } from "@/core/seo/related-selection";
@@ -26,6 +31,8 @@ import { formattingTagFor } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
 import { localizedSlugParams } from "@/core/fumadocs/static-params";
 import { resolvePageLastModified } from "@/core/seo/sitemap";
+
+const SectionHeading = markdownBaseComponents.h2 as (props: ComponentProps<"h2">) => ReactNode;
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   return localizedSlugParams(blogPostsSource, params.locale, "slug");
@@ -66,11 +73,30 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
     day: "numeric",
     timeZone: "UTC",
   } as const;
+  const offer = blog.data.offers[articleOfferTopic(slug)];
+  const firstSection = page.data.toc.find((item) => item.depth === 2)?.url;
   const components = getMDXComponents({
     h1: ({ children, id }) => (
       <span aria-hidden="true" className="sr-only" id={id}>
         {children}
       </span>
+    ),
+    h2: (props) => (
+      <>
+        {firstSection === `#${props.id}` ? (
+          <ArticleOffer
+            action={offer.action}
+            buttonLeftHref={offer.buttonLeftHref}
+            buttonLeftText={blog.data.hero.buttonLeftText}
+            buttonRightHref={blog.data.hero.buttonRightHref}
+            buttonRightText={blog.data.hero.buttonRightText}
+            description={offer.description}
+            hint={blog.data.hero.hint}
+          />
+        ) : null}
+
+        <SectionHeading {...props} />
+      </>
     ),
   });
   const postEntries = blogPostsSource

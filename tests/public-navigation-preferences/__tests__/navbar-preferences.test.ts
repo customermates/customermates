@@ -159,7 +159,7 @@ describe("public navigation preferences", () => {
       ["/features/integrations", Plug],
       ["/features/cloud-crm", Server],
       ["/features/self-hosted", HardDrive],
-      ["/features/all", Boxes],
+      ["/features#all-features", Boxes],
     ]);
     const solutionLinks = [
       ["/features/follow-up", "job"],

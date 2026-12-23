@@ -28,12 +28,15 @@ describe("robots.txt", () => {
     mockEnv.BASE_URL = "https://customermates.com";
   });
 
-  it.each(["cloud", "demo"] as const)("allows crawling and names the sitemap on %s", async (mode) => {
-    mockEnv.APP_MODE = mode;
+  it.each(["cloud", "demo"] as const)(
+    "allows every page, keeps crawlers off the router's prefetch payloads and names the sitemap on %s",
+    async (mode) => {
+      mockEnv.APP_MODE = mode;
 
-    await expect(robots()).resolves.toEqual({
-      rules: [{ userAgent: "*", allow: "/" }],
-      sitemap: "https://customermates.com/sitemap.xml",
-    });
-  });
+      await expect(robots()).resolves.toEqual({
+        rules: [{ userAgent: "*", allow: "/", disallow: ["/*?_rsc=", "/*&_rsc="] }],
+        sitemap: "https://customermates.com/sitemap.xml",
+      });
+    },
+  );
 });
