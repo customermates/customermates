@@ -2576,6 +2576,17 @@
         "updated": "Tâche mise à jour (ancien)"
       }
     },
+    "limits": {
+      "listTooLong": "Gardez au maximum {maximum, plural, one {une entrée} other {# entrées}}.",
+      "listTooShort": "Ajoutez au moins {minimum, plural, one {une entrée} other {# entrées}}.",
+      "numberNotAbove": "Saisissez un nombre supérieur à {minimum, number}.",
+      "numberNotBelow": "Saisissez un nombre inférieur à {maximum, number}.",
+      "numberTooLarge": "Saisissez {maximum, number} ou moins.",
+      "numberTooSmall": "Saisissez {minimum, number} ou plus.",
+      "textTooLong": "Utilisez au maximum {maximum, plural, one {un caractère} other {# caractères}}.",
+      "textTooShort": "Utilisez au moins {minimum, plural, one {un caractère} other {# caractères}}.",
+      "wholeNumber": "Saisissez un nombre entier."
+    },
     "locales": {
       "de": "Allemand",
       "en": "Anglais",

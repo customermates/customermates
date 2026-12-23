@@ -2576,6 +2576,17 @@
         "updated": "Aufgabe aktualisiert (veraltet)"
       }
     },
+    "limits": {
+      "listTooLong": "Behalte höchstens {maximum, plural, one {einen Eintrag} other {# Einträge}}.",
+      "listTooShort": "Füge mindestens {minimum, plural, one {einen Eintrag} other {# Einträge}} hinzu.",
+      "numberNotAbove": "Gib eine Zahl über {minimum, number} ein.",
+      "numberNotBelow": "Gib eine Zahl unter {maximum, number} ein.",
+      "numberTooLarge": "Gib höchstens {maximum, number} ein.",
+      "numberTooSmall": "Gib mindestens {minimum, number} ein.",
+      "textTooLong": "Verwende höchstens {maximum, plural, one {ein Zeichen} other {# Zeichen}}.",
+      "textTooShort": "Verwende mindestens {minimum, plural, one {ein Zeichen} other {# Zeichen}}.",
+      "wholeNumber": "Gib eine ganze Zahl ein."
+    },
     "locales": {
       "de": "Deutsch",
       "en": "Englisch",

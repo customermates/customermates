@@ -2576,6 +2576,17 @@
         "updated": "Task updated (legacy)"
       }
     },
+    "limits": {
+      "listTooLong": "Keep at most {maximum, plural, one {one entry} other {# entries}}.",
+      "listTooShort": "Add at least {minimum, plural, one {one entry} other {# entries}}.",
+      "numberNotAbove": "Enter a number greater than {minimum, number}.",
+      "numberNotBelow": "Enter a number less than {maximum, number}.",
+      "numberTooLarge": "Enter {maximum, number} or less.",
+      "numberTooSmall": "Enter {minimum, number} or more.",
+      "textTooLong": "Use at most {maximum, plural, one {one character} other {# characters}}.",
+      "textTooShort": "Use at least {minimum, plural, one {one character} other {# characters}}.",
+      "wholeNumber": "Enter a whole number."
+    },
     "locales": {
       "de": "German",
       "en": "English",

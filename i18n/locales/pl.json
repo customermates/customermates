@@ -2576,6 +2576,17 @@
         "updated": "Zadanie zaktualizowane (starsza wersja)"
       }
     },
+    "limits": {
+      "listTooLong": "Zostaw najwyżej {maximum, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
+      "listTooShort": "Dodaj co najmniej {minimum, plural, one {jedną pozycję} few {# pozycje} many {# pozycji} other {# pozycji}}.",
+      "numberNotAbove": "Wpisz liczbę większą niż {minimum, number}.",
+      "numberNotBelow": "Wpisz liczbę mniejszą niż {maximum, number}.",
+      "numberTooLarge": "Wpisz {maximum, number} lub mniej.",
+      "numberTooSmall": "Wpisz {minimum, number} lub więcej.",
+      "textTooLong": "Użyj najwyżej {maximum, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
+      "textTooShort": "Użyj co najmniej {minimum, plural, one {jednego znaku} few {# znaków} many {# znaków} other {# znaków}}.",
+      "wholeNumber": "Wpisz liczbę całkowitą."
+    },
     "locales": {
       "de": "Niemiecki",
       "en": "Angielski",

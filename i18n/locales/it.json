@@ -2576,6 +2576,17 @@
         "updated": "Attività aggiornata (precedente)"
       }
     },
+    "limits": {
+      "listTooLong": "Mantieni al massimo {maximum, plural, one {una voce} other {# voci}}.",
+      "listTooShort": "Aggiungi almeno {minimum, plural, one {una voce} other {# voci}}.",
+      "numberNotAbove": "Inserisci un numero maggiore di {minimum, number}.",
+      "numberNotBelow": "Inserisci un numero minore di {maximum, number}.",
+      "numberTooLarge": "Inserisci {maximum, number} o meno.",
+      "numberTooSmall": "Inserisci {minimum, number} o più.",
+      "textTooLong": "Usa al massimo {maximum, plural, one {un carattere} other {# caratteri}}.",
+      "textTooShort": "Usa almeno {minimum, plural, one {un carattere} other {# caratteri}}.",
+      "wholeNumber": "Inserisci un numero intero."
+    },
     "locales": {
       "de": "Tedesco",
       "en": "Inglese",

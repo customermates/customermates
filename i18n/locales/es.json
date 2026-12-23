@@ -2576,6 +2576,17 @@
         "updated": "Tarea actualizada (heredado)"
       }
     },
+    "limits": {
+      "listTooLong": "Deja como máximo {maximum, plural, one {una entrada} other {# entradas}}.",
+      "listTooShort": "Añade al menos {minimum, plural, one {una entrada} other {# entradas}}.",
+      "numberNotAbove": "Introduce un número mayor que {minimum, number}.",
+      "numberNotBelow": "Introduce un número menor que {maximum, number}.",
+      "numberTooLarge": "Introduce {maximum, number} o menos.",
+      "numberTooSmall": "Introduce {minimum, number} o más.",
+      "textTooLong": "Usa como máximo {maximum, plural, one {un carácter} other {# caracteres}}.",
+      "textTooShort": "Usa al menos {minimum, plural, one {un carácter} other {# caracteres}}.",
+      "wholeNumber": "Introduce un número entero."
+    },
     "locales": {
       "de": "Alemán",
       "en": "Inglés",
