@@ -78,7 +78,7 @@ vi.mock("@/i18n/locale-registry", () => {
     return paths !== "all" && paths.length > 0;
   };
   const isMarketingPathPublished = (value: unknown, routePath: string) => {
-    if (isContentLocale(value)) return true;
+    if (isContentLocale(value)) return value !== "nl" || routePath !== "/blog/crm-with-linkedin-and-email";
     if (!isPartialMarketingLocale(value)) return false;
     const paths = registry[value as string].marketingPaths;
     return paths !== "all" && paths.includes(routePath.replace(/\/+$/u, "") || "/");
@@ -263,8 +263,7 @@ describe("proxy locale routing", () => {
 
   it("sends a reader to English when an article does not exist in their language", async () => {
     for (const [acceptLanguage, locale] of [
-      ["fr-FR,fr;q=0.9", "en"],
-      ["pl-PL,pl;q=0.9", "en"],
+      ["nl-NL,nl;q=0.9", "en"],
       ["de-DE,de;q=0.9", "de"],
     ] as const) {
       const { status, location } = await call("/blog/crm-with-linkedin-and-email", acceptLanguage);
