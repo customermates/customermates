@@ -11,8 +11,8 @@
 <p align="center">
   <a href="https://customermates.com">Website</a> |
   <a href="https://demo.customermates.com/en/w/small-business/dashboard">Demo</a> |
+  <a href="https://customermates.com/auth/signup?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=readme">Free trial</a> |
   <a href="https://customermates.com/docs">Documentation</a> |
-  <a href="https://github.com/customermates/customermates">GitHub</a> |
   <a href="#product-film">Film</a>
 </p>
 
@@ -41,7 +41,7 @@ There are two ways to start using Customermates:
 
 | Option | Description |
 | --- | --- |
-| **[Cloud](https://customermates.com)** | Fastest way to get started. Managed by Customermates. |
+| **[Cloud](https://customermates.com/auth/signup?utm_source=github&utm_medium=referral&utm_campaign=readme)** | Fastest way to get started. Managed by Customermates, with the inbox and Mate. The trial of the Pro plan is free and needs no credit card. |
 | **[Self-Hosting](https://customermates.com/docs/self-hosting)** | Run Customermates on your own server with Docker Compose and PostgreSQL. |
 
 Docs entry points:

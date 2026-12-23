@@ -1846,7 +1846,8 @@
       "showLess": "Weniger anzeigen",
       "showMore": "Mehr anzeigen",
       "signIn": "Login",
-      "startTrial": "Kostenlos testen"
+      "startTrial": "Kostenlos testen",
+      "startTrialShort": "Testen"
     },
     "ariaLabels": {
       "breadcrumb": "Brotkrümelnavigation",

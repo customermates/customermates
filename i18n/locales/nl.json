@@ -1846,7 +1846,8 @@
       "showLess": "Minder tonen",
       "showMore": "Meer tonen",
       "signIn": "Inloggen",
-      "startTrial": "Gratis proefperiode starten"
+      "startTrial": "Gratis proefperiode starten",
+      "startTrialShort": "Proberen"
     },
     "ariaLabels": {
       "breadcrumb": "Kruimelpad",

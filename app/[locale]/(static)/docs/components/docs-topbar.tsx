@@ -17,6 +17,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 
+import { HeaderTrialLink } from "@/app/components/public-navigation/header-trial-link";
 import { ShellHeader } from "@/app/components/shell-header";
 import { LocaleMenu } from "@/components/shared/locale-menu";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
@@ -45,6 +46,8 @@ export function DocsTopBar({ appMode }: { appMode: AppMode }) {
           <LocaleMenu align="end" appMode={appMode} />
 
           <ThemeSwitcher />
+
+          {appMode === "cloud" ? <HeaderTrialLink /> : null}
         </div>
       }
     >

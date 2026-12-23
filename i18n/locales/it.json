@@ -1846,7 +1846,8 @@
       "showLess": "Mostra meno",
       "showMore": "Mostra di più",
       "signIn": "Accedi",
-      "startTrial": "Prova gratis"
+      "startTrial": "Prova gratis",
+      "startTrialShort": "Prova"
     },
     "ariaLabels": {
       "breadcrumb": "Percorso di navigazione",

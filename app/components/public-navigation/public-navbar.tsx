@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/sheet";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
 import { cn } from "@/core/utils/cn";
+import { HeaderTrialLink } from "./header-trial-link";
 import { resolvePublicNavbarActions, resolvePublicNavGroups } from "./public-navbar-model";
 import { PublicNavbarAccountMenu } from "./public-navbar-account-menu";
 import { PublicNavbarSignOutButton } from "./public-navbar-sign-out-button";
@@ -127,8 +128,10 @@ export function PublicNavbar({
     );
   }
 
+  const offersTrial = cta?.label === "signIn" && pathname !== "/auth/signup";
+
   function renderTrialButton(className?: string) {
-    if (cta?.label !== "signIn" || pathname === "/auth/signup") return null;
+    if (!offersTrial) return null;
 
     return (
       <AppLink
@@ -293,11 +296,15 @@ export function PublicNavbar({
           {renderHomeButton()}
 
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-            <SheetTrigger asChild>
-              <Button aria-label={t("NavigationBar.public.menu")} size="icon" variant="ghost">
-                <Icon aria-hidden icon={isMenuOpen ? X : Menu} />
-              </Button>
-            </SheetTrigger>
+            <div className="flex items-center gap-2">
+              {offersTrial ? <HeaderTrialLink onNavigate={closeMenu} /> : null}
+
+              <SheetTrigger asChild>
+                <Button aria-label={t("NavigationBar.public.menu")} size="icon" variant="ghost">
+                  <Icon aria-hidden icon={isMenuOpen ? X : Menu} />
+                </Button>
+              </SheetTrigger>
+            </div>
 
             <SheetContent
               className="inset-0 h-dvh max-h-none gap-0 border-0 bg-background text-foreground shadow-none data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"

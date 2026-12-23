@@ -84,6 +84,18 @@ describe("PublicNavbar", () => {
     expect(right).not.toContain("tabular-nums");
   });
 
+  it("offers the trial beside the menu button on phones and tablets, with a short label on phones", () => {
+    const html = render(1234);
+    const compactRow = html.slice(html.indexOf("xl:hidden"));
+    const trial = compactRow.slice(compactRow.indexOf("data-header-trial"));
+
+    expect(compactRow.indexOf("data-header-trial")).toBeGreaterThan(-1);
+    expect(compactRow.indexOf("data-header-trial")).toBeLessThan(compactRow.indexOf("NavigationBar.public.menu"));
+    expect(trial.slice(0, trial.indexOf("</a>"))).toMatch(
+      /href="\/auth\/signup".*sm:hidden">Common\.actions\.startTrialShort<.*max-sm:hidden">Common\.actions\.startTrial</,
+    );
+  });
+
   it("labels the GitHub icon without a count when the star count is unavailable", () => {
     const right = desktopRight(render(null));
 

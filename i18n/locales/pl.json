@@ -1846,7 +1846,8 @@
       "showLess": "Pokaż mniej",
       "showMore": "Pokaż więcej",
       "signIn": "Zaloguj się",
-      "startTrial": "Rozpocznij bezpłatny okres próbny"
+      "startTrial": "Rozpocznij bezpłatny okres próbny",
+      "startTrialShort": "Wypróbuj"
     },
     "ariaLabels": {
       "breadcrumb": "Ścieżka nawigacji",
