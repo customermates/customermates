@@ -1,7 +1,6 @@
-import { Analytics } from "@vercel/analytics/next";
-
 import { CampaignLinkCarrier } from "@/components/acquisition/campaign-link-carrier";
 import { LemonSqueezyAffiliateScript } from "@/components/acquisition/lemon-squeezy-affiliate-script";
+import { SiteAnalytics } from "@/components/shared/site-analytics";
 import { Toaster } from "@/components/ui/sonner";
 import { env } from "@/env";
 import { MarketingShell } from "@/app/components/navigation/marketing-shell";
@@ -34,7 +33,7 @@ export default async function StaticLayout({ children, params }: Props) {
         <>
           <CampaignLinkCarrier />
 
-          {env.VERCEL_ENV ? <Analytics /> : null}
+          {env.VERCEL_ENV === "production" ? <SiteAnalytics /> : null}
 
           <LemonSqueezyAffiliateScript />
         </>
