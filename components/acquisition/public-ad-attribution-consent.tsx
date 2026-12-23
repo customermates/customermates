@@ -184,7 +184,7 @@ export function PublicAdAttributionConsentCard() {
         <span
           ref={anchorRef}
           aria-hidden="true"
-          className="pointer-events-none fixed bottom-[calc(var(--viewport-gutter)+var(--safe-bottom))] left-1/2 size-px max-sm:bottom-[calc(0.5rem+var(--safe-bottom))]"
+          className="pointer-events-none fixed bottom-[calc(0.5rem+var(--safe-bottom))] left-1/2 size-px sm:bottom-[calc(var(--viewport-gutter)+var(--safe-bottom))]"
         />
       </PopoverAnchor>
 
@@ -195,7 +195,7 @@ export function PublicAdAttributionConsentCard() {
         aria-describedby="ad-attribution-consent-description"
         aria-labelledby="ad-attribution-consent-title"
         aria-live="polite"
-        className="flex w-[min(28rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-4 rounded-card bg-card p-5 text-card-foreground shadow-lg max-sm:max-h-[min(30dvh,9.5rem)] max-sm:gap-2 max-sm:overflow-hidden max-sm:p-3 max-sm:data-[keep-clear=covering]:invisible"
+        className="flex max-h-[min(30dvh,9.5rem)] w-[min(72rem,calc(100dvw-var(--viewport-gutter)-var(--viewport-gutter)-var(--safe-left)-var(--safe-right)))] flex-col gap-2 overflow-hidden rounded-card bg-card p-3 text-card-foreground shadow-lg data-[keep-clear=covering]:invisible lg:max-h-[min(30dvh,12rem)] lg:flex-row lg:gap-6 lg:px-5"
         data-keep-clear={coveringKeepClear ? "covering" : undefined}
         data-testid="ad-attribution-consent-card"
         role="dialog"
@@ -205,16 +205,16 @@ export function PublicAdAttributionConsentCard() {
         onInteractOutside={(event) => event.preventDefault()}
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
-        <div className="flex min-h-0 flex-col gap-2 max-sm:gap-1">
+        <div className="flex min-h-0 flex-col gap-1 lg:min-w-0 lg:flex-1">
           <h2 className="text-sm font-semibold text-foreground" id="ad-attribution-consent-title">
             {t("AcquisitionConsent.title")}
           </h2>
 
           <p
-            className="min-h-0 overflow-y-auto overscroll-contain text-sm leading-6 text-subdued max-sm:text-xs max-sm:leading-5"
+            className="min-h-0 overflow-y-auto overscroll-contain text-xs leading-5 text-subdued"
             data-testid="ad-attribution-consent-description"
             id="ad-attribution-consent-description"
-            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the full notice scrolls inside the phone bar and must be reachable by keyboard
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the full notice scrolls inside the bar when it does not fit and must be reachable by keyboard
             tabIndex={0}
           >
             <span>
@@ -232,7 +232,7 @@ export function PublicAdAttributionConsentCard() {
           </p>
         </div>
 
-        <div className="grid shrink-0 grid-cols-2 gap-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2 lg:w-40 lg:grid-cols-1 lg:self-center">
           <Button
             className="w-full"
             disabled={isPending}

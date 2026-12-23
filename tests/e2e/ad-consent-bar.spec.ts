@@ -1,17 +1,17 @@
 import { randomUUID } from "node:crypto";
 
-import type { Page, TestInfo } from "@playwright/test";
+import type { Browser, Page, TestInfo, ViewportSize } from "@playwright/test";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import { revealConsentBar, scrollPublicPage } from "./consent-bar";
-import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
+import { cloudOnly, collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
 import { clickHydrated, expectHydrated } from "./workspace-switching";
 
-// Every page a Google Search ad sends visitors to. On a phone the consent card a gclid opens must
-// never cover the hero (heading, subline, price, main button), and the main button must work
-// before the visitor chooses.
+// Every page a Google Search ad sends visitors to. The consent bar a gclid opens must never cover
+// the hero (heading, subline, price, main button), on a phone or on a computer, and the main button
+// must work before the visitor chooses.
 const AD_PAGES = [
   "/de/lp/crm-system",
   "/de/lp/crm-software",
@@ -32,6 +32,34 @@ const AD_PAGES = [
 const PHONES = [
   { width: 390, height: 844 },
   { width: 390, height: 664 },
+] as const;
+
+// The landing pages of the running Google Search campaigns.
+const RUNNING_PAGES = [
+  "/de/features/claude-linkedin",
+  "/en/features/claude-linkedin",
+  "/de/features/claude-crm",
+  "/en/features/claude-crm",
+  "/de/lp/statt-excel",
+] as const;
+
+// Pages with a main button that a visitor of an ad reaches next, or where another ad could lead.
+const NEXT_PAGES = ["/de/pricing", "/de"] as const;
+
+// Main buttons that lie far below the first screen and carry no mark of their own.
+const BUTTONS_FURTHER_DOWN = [
+  {
+    name: "the offer in an article",
+    path: "/de/blog/outlook-crm-integration",
+    button: "[data-article-offer] .mk-button-primary",
+  },
+  { name: "the button of a plan", path: "/de/pricing", button: "[data-pricing-featured] .mk-button-primary" },
+] as const;
+
+// A 14 inch notebook with room under the hero, and a small one whose browser window the hero fills.
+const COMPUTERS = [
+  { width: 1440, height: 900 },
+  { width: 1366, height: 650 },
 ] as const;
 
 const SCHEMES = ["light", "dark"] as const;
@@ -55,7 +83,11 @@ function barState(page: Page): Promise<BarState> {
         ),
       );
     const covers = visible
-      ? [...document.querySelectorAll<HTMLElement>("[data-consent-keep-clear] *")]
+      ? [
+          ...document.querySelectorAll<HTMLElement>(
+            '[data-consent-keep-clear] *, .mk-button-primary, form button[type="submit"]',
+          ),
+        ]
           .filter((element) => {
             const area = element.getBoundingClientRect();
             return area.height > 0 && area.width > 0 && area.bottom > box.top && area.top < box.bottom;
@@ -67,11 +99,15 @@ function barState(page: Page): Promise<BarState> {
   });
 }
 
+// The bar measures once per painted frame, and a loaded machine can take a second to paint one.
 async function settledBar(page: Page): Promise<BarState> {
   let state: BarState | null = null;
   await expect
     .poll(async () => {
       const previous = state;
+      await page.evaluate(
+        () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+      );
       state = await barState(page);
       return previous !== null && JSON.stringify(previous) === JSON.stringify(state);
     })
@@ -79,19 +115,30 @@ async function settledBar(page: Page): Promise<BarState> {
   return state as unknown as BarState;
 }
 
+// On a computer the sign-up page frames the public demo, which only customermates.com may frame.
+async function openVisitor(browser: Browser, viewport: ViewportSize) {
+  const { baseUrl } = localE2eEnvironment();
+  const context = await browser.newContext({ baseURL: baseUrl, reducedMotion: "reduce", viewport });
+  await context.route(
+    (url) => !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) && !["data:", "blob:"].includes(url.protocol),
+    (route) => route.abort("blockedbyclient"),
+  );
+  return context;
+}
+
 function heroSignup(page: Page) {
-  return page.locator('[data-consent-keep-clear] a[href*="/auth/signup"]').first();
+  return page.locator('main .mk-button-primary[href*="/auth/signup"]').first();
 }
 
 async function attach(page: Page, testInfo: TestInfo, name: string) {
   await testInfo.attach(name, { body: await page.screenshot(), contentType: "image/png" });
 }
 
-test.describe("ad consent bar on a phone", () => {
+test.describe("ad consent bar", () => {
   cloudOnly("The ad consent card exists in the managed cloud only");
 
   for (const path of AD_PAGES) {
-    test(`${path} keeps the hero clear and the main button working before the visitor chooses`, async ({
+    test(`${path} keeps the hero clear and the main button working on a phone before the visitor chooses`, async ({
       browser,
     }, testInfo) => {
       test.setTimeout(180_000);
@@ -174,24 +221,115 @@ test.describe("ad consent bar on a phone", () => {
     });
   }
 
-  // The landing pages of the running Google Search campaigns: a phone visitor sees the main button and the price
-  // under it on the first screen, without scrolling.
+  for (const viewport of COMPUTERS) {
+    const size = `${viewport.width}x${viewport.height}`;
+    test(`the running ads' landing pages keep the hero clear on a ${size} computer and the main button works before the visitor chooses`, async ({
+      browser,
+    }, testInfo) => {
+      desktopOnly("A phone project would emulate a computer window at three times its resolution");
+      test.setTimeout(240_000);
+      const context = await openVisitor(browser, viewport);
+      try {
+        for (const path of [...RUNNING_PAGES, ...NEXT_PAGES]) {
+          const page = await context.newPage();
+          const errors = collectPageErrors(page);
+          await page.goto(`${path}?utm_source=google&utm_medium=cpc&gclid=Cj0Desk_${randomUUID().replaceAll("-", "")}`);
+          const card = page.getByTestId("ad-attribution-consent-card");
+          await expect(card, path).toBeAttached();
+
+          const first = await settledBar(page);
+          expect(first.covers, `${path}: first screen`).toEqual([]);
+          expect(first.catchesTaps, `${path}: a hidden bar lets clicks through`).toBe(false);
+          await attach(page, testInfo, `${size}-${path.slice(1).replaceAll("/", "-")}`);
+
+          await revealConsentBar(page);
+          const scrolled = await settledBar(page);
+          expect(scrolled.visible, `${path}: bar shown below the hero`).toBe(true);
+          expect(scrolled.covers, `${path}: below the hero`).toEqual([]);
+          expect((await card.boundingBox())?.height ?? Infinity, `${path}: a slim bar`).toBeLessThanOrEqual(
+            viewport.height * 0.3,
+          );
+          await attach(page, testInfo, `${size}-${path.slice(1).replaceAll("/", "-")}-below-hero`);
+
+          await scrollPublicPage(page, "top");
+          await clickHydrated(heroSignup(page));
+          await expect(page).toHaveURL(/\/auth\/signup\?/);
+          await expect(card, `${path}: no choice made yet`).toBeAttached();
+          const email = page.locator("#email");
+          await expectHydrated(email);
+          expect((await settledBar(page)).covers, `${path}: sign-up page`).toEqual([]);
+          await email.fill("visitor@example.test");
+          await expect(page.locator("#confirmEmail")).toBeVisible();
+          expect((await settledBar(page)).covers, `${path}: sign-up page with a longer form`).toEqual([]);
+          expect(errors, path).toEqual([]);
+          await page.close();
+        }
+      } finally {
+        await context.close();
+      }
+    });
+  }
+
+  test("the bar shows its whole notice or that there is more of it at every width", async ({ browser }, testInfo) => {
+    test.setTimeout(120_000);
+    for (const width of [390, 640, 768, 1024, 1366]) {
+      const context = await openVisitor(browser, { width, height: 900 });
+      const page = await context.newPage();
+      try {
+        await page.goto(`/de/lp/statt-excel?gclid=Cj0Width_${randomUUID().replaceAll("-", "")}`);
+        await revealConsentBar(page, "end");
+        const notice = await page.getByTestId("ad-attribution-consent-description").evaluate((element) => ({
+          hidden: element.scrollHeight - element.clientHeight,
+          linesShown: element.clientHeight / Number.parseFloat(getComputedStyle(element).lineHeight),
+        }));
+        const partOfLine = notice.linesShown % 1;
+        expect(
+          notice.hidden <= 1 || (partOfLine > 0.2 && partOfLine < 0.9),
+          `${width}: ${notice.linesShown.toFixed(2)} lines shown, ${notice.hidden}px hidden`,
+        ).toBe(true);
+        await attach(page, testInfo, `width-${width}`);
+      } finally {
+        await context.close();
+      }
+    }
+  });
+
+  for (const { name, path, button } of BUTTONS_FURTHER_DOWN)
+    for (const viewport of [PHONES[0], COMPUTERS[1]]) {
+      const size = `${viewport.width}x${viewport.height}`;
+      test(`${name} works where the bar would lie on a ${size} screen`, async ({ browser }, testInfo) => {
+        const context = await openVisitor(browser, viewport);
+        const page = await context.newPage();
+        const errors = collectPageErrors(page);
+        try {
+          await page.goto(`${path}?utm_source=google&utm_medium=cpc&gclid=Cj0Down_${randomUUID().replaceAll("-", "")}`);
+          await revealConsentBar(page, "end");
+          const signup = page.locator(button);
+          await expectHydrated(signup);
+          await signup.evaluate((anchor) => anchor.scrollIntoView({ block: "end" }));
+          const atButton = await settledBar(page);
+          expect(atButton.visible, "the bar makes way for the button").toBe(false);
+          expect(atButton.catchesTaps, "a hidden bar lets clicks through").toBe(false);
+          await attach(page, testInfo, `${size}-${path.slice(1).replaceAll("/", "-")}`);
+          await clickHydrated(signup);
+          await expect(page).toHaveURL(/\/auth\/signup\?/);
+          expect(errors).toEqual([]);
+        } finally {
+          await context.close();
+        }
+      });
+    }
+
+  // A phone visitor of a running ad sees the main button and the price under it on the first screen, without scrolling.
   test("the running ads' landing pages show the main button and its price on the first phone screen", async ({
     browser,
   }) => {
     test.setTimeout(180_000);
     const { baseUrl } = localE2eEnvironment();
-    const running = [
-      "/de/features/claude-linkedin",
-      "/en/features/claude-linkedin",
-      "/de/features/claude-crm",
-      "/en/features/claude-crm",
-      "/de/lp/statt-excel",
-    ];
     for (const viewport of [...PHONES, { width: 360, height: 640 }]) {
       const context = await browser.newContext({ baseURL: baseUrl, reducedMotion: "reduce", viewport });
       try {
-        for (const path of running) {
+        for (const path of RUNNING_PAGES) {
           const page = await context.newPage();
           const errors = collectPageErrors(page);
           await page.goto(`${path}?utm_source=google&utm_medium=cpc&gclid=Cj0Fold_${randomUUID().replaceAll("-", "")}`);

@@ -4,8 +4,6 @@ import { type RefObject, useEffect, useState } from "react";
 
 import { CONSENT_KEEP_CLEAR_SELECTOR } from "./consent-keep-clear";
 
-const PHONE_MEDIA = "(width < 40rem)";
-
 function keepClearElements(): HTMLElement[] {
   return [...document.querySelectorAll<HTMLElement>(CONSENT_KEEP_CLEAR_SELECTOR)];
 }
@@ -33,23 +31,33 @@ export function useConsentBarKeepClear(
 
   useEffect(() => {
     if (!open) return;
-    if (typeof window.matchMedia !== "function" || typeof ResizeObserver === "undefined") {
+    if (typeof ResizeObserver === "undefined") {
       setCovering(false);
       return;
     }
 
-    const phone = window.matchMedia(PHONE_MEDIA);
     let padded: HTMLElement | null = null;
     const clearRoom = () => {
       padded?.style.removeProperty("padding-bottom");
       padded = null;
+    };
+    const watched = new Set<HTMLElement>();
+    const watchUpTo = (scroller: HTMLElement, element: HTMLElement) => {
+      for (
+        let node: HTMLElement | null = element;
+        node && node !== scroller && !watched.has(node);
+        node = node.parentElement
+      ) {
+        watched.add(node);
+        resize.observe(node);
+      }
     };
     let frame = 0;
     const measure = () => {
       frame = 0;
       const anchorElement = anchor.current;
       const barElement = bar.current;
-      if (!phone.matches || !anchorElement || !barElement) {
+      if (!anchorElement || !barElement) {
         clearRoom();
         setCovering(false);
         return;
@@ -61,6 +69,7 @@ export function useConsentBarKeepClear(
       if (scroller !== padded) clearRoom();
       scroller.style.paddingBottom = `${Math.ceil(window.innerHeight - barTop)}px`;
       padded = scroller;
+      for (const element of elements) watchUpTo(scroller, element);
       setCovering(overlapsBar(elements, barTop, barBottom));
     };
     const schedule = () => {
@@ -70,17 +79,18 @@ export function useConsentBarKeepClear(
     const resize = new ResizeObserver(schedule);
     if (bar.current) resize.observe(bar.current);
     resize.observe(document.body);
+    const arrivals = new MutationObserver(schedule);
+    arrivals.observe(document.body, { childList: true, subtree: true });
     document.addEventListener("scroll", schedule, { capture: true, passive: true });
     window.addEventListener("resize", schedule);
-    phone.addEventListener("change", schedule);
     schedule();
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       resize.disconnect();
+      arrivals.disconnect();
       document.removeEventListener("scroll", schedule, { capture: true });
       window.removeEventListener("resize", schedule);
-      phone.removeEventListener("change", schedule);
       clearRoom();
     };
   }, [open, anchor, bar, pathname]);
