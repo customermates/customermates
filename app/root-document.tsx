@@ -2,7 +2,7 @@ import { latin, mono } from "./fonts";
 import { Providers } from "./providers";
 
 import { sessionHintDocumentScript } from "@/features/auth/session-hint";
-import { pickMarketingMessages } from "@/i18n/marketing-messages";
+import { PUBLIC_PAGE_MESSAGES, pickMessages } from "@/i18n/message-scopes";
 
 type Props = {
   children: React.ReactNode;
@@ -23,7 +23,7 @@ export function RootDocument({ children, displayLanguage, messages }: Props) {
       </head>
 
       <body className="h-svh flex flex-col font-sans antialiased">
-        <Providers displayLanguage={displayLanguage} messages={pickMarketingMessages(messages)}>
+        <Providers displayLanguage={displayLanguage} messages={pickMessages(messages, PUBLIC_PAGE_MESSAGES)}>
           {children}
         </Providers>
       </body>
