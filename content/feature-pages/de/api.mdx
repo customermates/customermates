@@ -1,5 +1,5 @@
 ---
-title: "CRM mit API: REST-Schnittstelle, Webhooks und MCP"
+title: "CRM mit API: headless nutzbar per REST, Webhooks und MCP"
 description: "Customermates hat eine REST-API mit OpenAPI-3.1-Spezifikation und MCP in jedem Tarif, signierte Webhooks in bezahlten Tarifen und beim Self-Hosting."
 featureName: CRM API
 
@@ -38,7 +38,7 @@ sections:
         description: "Bulk-Schreibvorgänge nehmen bis zu 100 Datensätze pro Anfrage. Kein ODER zwischen Filterregeln, keine Scopes pro Key."
 
 hero:
-  title: "Lassen Sie Ihren KI-Agenten und Ihre Tools aus denselben Kundendatensätzen nachfassen"
+  title: "CRM mit API: Ihr KI-Agent und Ihre Tools fassen aus denselben Kundendatensätzen nach"
   description: "Ihr KI-Client liest den Datensatz eines Kunden und aktualisiert den nächsten Schritt über MCP. Ihre anderen Systeme lesen und schreiben dieselben Datensätze über REST und signierte Webhooks. Dieselben Rechte; REST und MCP in jedem Tarif, Webhooks in bezahlten Tarifen und selbst gehostet."
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup?job=agent
@@ -56,7 +56,7 @@ cta:
   hint: "✓ Keine Kreditkarte benötigt ✓ Erste [[commercial.trial.days]] Tage kostenlos"
 ---
 
-Customermates ist ein CRM mit offener REST-Schnittstelle in jedem Tarif, ab Starter für [[commercial.price.starter.monthly]] pro Nutzer und Monat, und in der kostenlosen selbst gehosteten Version. Sie authentifizieren sich mit einem API-Key im Header `x-api-key`, das vollständige Schema liegt als OpenAPI-3.1-Dokument unter `/api/v1/openapi`, und in bezahlten Tarifen und selbst gehostet melden [[derived.webhooks.events.total]] Webhook-Events Ihren Systemen jede Änderung. Einen eigenen Entwicklertarif oder ein kostenpflichtiges API-Add-on gibt es nicht.
+Customermates ist ein CRM mit offener REST-Schnittstelle in jedem Tarif, auch im Free-Tarif für eine Person, und in der kostenlosen selbst gehosteten Version. Sie authentifizieren sich mit einem API-Key im Header `x-api-key`, das vollständige Schema liegt als OpenAPI-3.1-Dokument unter `/api/v1/openapi`, und in bezahlten Tarifen und selbst gehostet melden [[derived.webhooks.events.total]] Webhook-Events Ihren Systemen jede Änderung. Einen eigenen Entwicklertarif oder ein kostenpflichtiges API-Add-on gibt es nicht.
 
 Customermates ist ein KI-CRM mit einsehbarem Quellcode aus Deutschland für kleine Teams mit viel Kundenkontakt. Die API ist für zwei Gruppen interessant: Entwickler, die das CRM mit ERP, Buchhaltung oder Data-Warehouse verbinden wollen, und Teams, die einen KI-Client wie Claude oder ChatGPT Datensätze pflegen lassen wollen. Die erste Gruppe nutzt REST und Webhooks, die zweite den MCP-Endpunkt. Beide laufen über dieselben Berechtigungen. Was Claude mit dem [CRM-MCP-Server](/features/claude-crm) erledigt, zeigt dessen eigene Seite.
 
@@ -126,11 +126,25 @@ Der MCP-Endpunkt unter `/api/v1/mcp` gibt einem externen KI-Client [[derived.mcp
 
 Mate, der Assistent in Customermates Cloud, ist eine eigene Funktion. Er nutzt gehostete KI-Credits und braucht keinen API-Key. Selbst gehostete Installationen haben MCP, aber kein Mate.
 
+## Lässt sich Customermates als Headless CRM nutzen?
+
+Ein Headless CRM ist ein CRM, mit dem Ihre eigene App, ein Skript oder ein KI-Agent direkt arbeitet, über eine Schnittstelle oder einen MCP-Server, ohne dass jemand die Oberfläche des CRM öffnen muss. Customermates hat eine vollständige Oberfläche, aber Sie müssen sie nicht öffnen:
+
+| Was ein Headless-Aufbau braucht | Was es in Customermates leistet |
+|---|---|
+| Ihre App liest und schreibt Datensätze | REST-Routen für jede Liste, auch für die, die Sie selbst anlegen |
+| Code richtet das Datenmodell ein | `POST /api/v1/model/discover`, `/read`, `/preview` und `/apply` |
+| Ein KI-Agent ist der Nutzer | Der MCP-Server, mit der Rolle der Person, die ihn verbunden hat |
+| Ihre App erfährt von Änderungen | Webhooks mit dem Wert vorher und nachher, in bezahlten Tarifen und selbst gehostet |
+| Die Datenbank bleibt bei Ihnen | Die selbst gehostete Community Edition mit PostgreSQL |
+
+Zwei Grenzen sollten Sie einplanen: Jeder API-Key handelt als Mitglied des Workspace, ein Dienstkonto außerhalb der Mitgliederliste gibt es also nicht, und Keys haben keine eigenen Scopes. Wollen Sie nie eine Oberfläche, ist eine Datenbank mit eigenem Backend einfacher. Ein Headless CRM lohnt sich, wenn manche klicken, andere Claude fragen und ein Skript den Rest schreibt, alle auf denselben Datensätzen.
+
 ## Was die API nicht kann
 
 - **Kein PUT oder PATCH auf Datensätzen.** Jede Änderung ist ein `POST` an `/api/v1/records/mutate`.
 - **Kein ODER zwischen Filterregeln.** Filterregeln werden mit UND verknüpft. Für ODER führen Sie zwei Abfragen aus oder nutzen den Operator `in` auf einem Feld.
-- **Keine veröffentlichte Anfragequote.** Ein ausgelasteter Workspace antwortet mit `429` und einem `Retry-After`-Header. Teilen Sie Bulk-Jobs in Stapel zu 100 auf.
+- **Keine veröffentlichte Anfragequote in bezahlten Tarifen.** Der Free-Tarif erlaubt [[commercial.limit.free.apiRequestsPerMinute]] Anfragen pro Minute und [[commercial.limit.free.apiRequestsPerDay]] pro Tag je Workspace. Ein ausgelasteter Workspace antwortet mit `429` und einem `Retry-After`-Header. Teilen Sie Bulk-Jobs in Stapel zu 100 auf.
 - **Kein CSV-Export-Endpunkt und kein Export des gesamten Kontos.** Die App importiert Excel-, CSV- und JSON-Dateien und exportiert XLSX und JSON, jeweils eine Liste. Größere Mengen laufen über Ihr eigenes API-Skript.
 - **Keine Inbox und kein Mate beim Self-Hosting.** REST-Routen für Datensätze, Webhooks und MCP funktionieren dort, die Messaging-Routen brauchen Customermates Cloud ab Pro.
 
@@ -146,7 +160,7 @@ Diese Seite wird von Customermates veröffentlicht. Die Angaben stammen aus der 
 | [Pipedrive](https://www.pipedrive.com/en/features/crm-api) | Jeder Tarif enthält ein API-Token | [Tägliches Token-Budget](https://pipedrive.readme.io/docs/core-api-concepts-rate-limiting): 30.000 Basis-Tokens mal Tarif-Multiplikator mal Nutzerlizenzen |
 | [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html) | Ja, auch in der Free Edition | Credits pro 24 Stunden: 5.000 in Free, in bezahlten Editionen mehr pro Nutzer |
 | [EspoCRM](https://docs.espocrm.com/development/api/) | Ja, auch in der [kostenlosen selbst gehosteten Version](https://www.espocrm.com/) | API-Key, HMAC oder Basic Auth über eigene API-Nutzer, deren Rollen die Rechte festlegen |
-| Customermates | Jeder Tarif und Self-Hosting | Keine veröffentlichte Quote, Bulk-Routen nehmen 100 Datensätze pro Anfrage |
+| Customermates | Jeder Tarif, auch Free, und Self-Hosting | Free: [[commercial.limit.free.apiRequestsPerMinute]] Anfragen pro Minute und [[commercial.limit.free.apiRequestsPerDay]] pro Tag je Workspace; in bezahlten Tarifen keine veröffentlichte Quote; Bulk-Routen nehmen 100 Datensätze pro Anfrage |
 
 HubSpot oder Zoho CRM passen, wenn Sie einen kostenlosen Cloud-Tarif mit API-Zugang suchen und Ihre Integration mit den veröffentlichten Aufruflimits auskommt. Pipedrive passt, wenn ein Tagesbudget, das mit Tarif und Nutzerzahl wächst, zu Ihrem Volumen passt. EspoCRM passt, wenn Sie ein selbst gehostetes Open-Source-CRM mit getrennten API-Nutzern und eigenen Rollen wollen. Customermates passt zu einem kleinen Team, das Datensatz-API, Webhooks und einen MCP-Endpunkt für KI-Clients zum Preis des CRM selbst haben möchte, mit einer Community Edition, die es selbst hosten kann. Es passt nicht, wenn Sie Scopes pro Key brauchen oder, in Customermates Cloud, einen API-Nutzer ohne kostenpflichtige Lizenz.
 
