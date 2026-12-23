@@ -8,10 +8,10 @@ import { useRouter } from "@/i18n/navigation";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { Button } from "@/components/ui/button";
 import { settingsHref } from "@/core/navigation/settings-routes";
-import { contactHref } from "@/core/utils/contact-href";
 import { PLAN_CATALOG } from "@/core/commercial/plan-catalog";
 import { nextMateUsagePlan } from "@/app/components/upsell/plan-upsell-highlights";
 import { PlanUpsellNotice } from "@/app/components/upsell/plan-upsell-notice";
+import { supportMailHref } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/support-mail-href";
 
 export function CreditBlockedNotice({ usage }: { usage: AgentUsageView }) {
   const intlStore = useHydratedIntlStore();
@@ -43,8 +43,8 @@ export function CreditBlockedNotice({ usage }: { usage: AgentUsageView }) {
         size="sm"
         variant="secondary"
         onClick={() => {
-          const supportHref = contact ? contactHref("email", "support@customermates.com") : null;
-          if (supportHref) window.location.assign(`${supportHref}?subject=Hosted%20Assistant%20credits`);
+          const supportHref = contact ? supportMailHref("Hosted Assistant credits") : null;
+          if (supportHref) window.location.assign(supportHref);
           else router.push(settingsHref("billing"));
         }}
       >
