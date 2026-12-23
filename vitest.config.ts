@@ -23,6 +23,7 @@ export const domTestFiles = [
   "components/agent-start/__tests__/agent-start-pill.dom.test.tsx",
   "components/data-view/filter-palette/__tests__/use-filter-palette.dom.test.ts",
   "components/ui/__tests__/segmented-control.dom.test.tsx",
+  "components/ui/__tests__/dropdown-menu.dom.test.tsx",
   "components/forms/__tests__/form-footer-actions.dom.test.ts",
   "components/forms/__tests__/form-textarea.dom.test.ts",
   "components/chip/__tests__/app-chip-stack.dom.test.ts",
