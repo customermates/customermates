@@ -89,8 +89,8 @@ describe("agent model keys", () => {
     expect(() => resolveAgentModel("bench:retired-arm")).toThrow(/Unknown agent model/);
   });
 
-  it("refuses an entry whose model has no pinned price", () => {
-    expect(() => assertServableEntry("unpinned", { ...AGENT_MODELS.chat, modelId: "vendor/unpinned-model" })).toThrow(
+  it("refuses an entry whose model has no pinned price in its region", () => {
+    expect(() => assertServableEntry("unpinned", { ...AGENT_MODELS.chat, inferenceRegion: "us" })).toThrow(
       /No pinned pricing/,
     );
   });

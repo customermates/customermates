@@ -3,6 +3,9 @@ import { relative } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { assertServableEntry } from "@/ee/agent-chat/agent-model";
+import { AGENT_MODELS } from "@/ee/agent-chat/model-catalog";
+
 import { REPO_ROOT, walkFiles } from "./walk";
 
 const MODEL_CALL_PATTERN =
@@ -111,6 +114,22 @@ describe("agent model budget boundary", () => {
     expect(workflow).toContain("reasoning: payload.turnBudget.reasoningEffort");
     expect(workflow).not.toContain("thinkingConfig");
   });
+
+  it.each(["anthropic/claude-haiku-5.5", "anthropic/claude-sonnet-5.5"])(
+    "serves %s, which was checked for zero data retention",
+    (modelId) => {
+      expect(() => assertServableEntry("chat", { ...AGENT_MODELS.chat, modelId })).not.toThrow();
+    },
+  );
+
+  it.each(["anthropic/claude-opus-5.6", "anthropic/claude-fable-5.2", "anthropic/claude-model-of-tomorrow"])(
+    "refuses %s until somebody has checked it for zero data retention",
+    (modelId) => {
+      expect(() => assertServableEntry("chat", { ...AGENT_MODELS.chat, modelId })).toThrow(
+        /zero data retention.*https:\/\/support\.claude\.com\/en\/articles\/15425695-covered-models/su,
+      );
+    },
+  );
 
   it("meters every Wiki embedding call and pins it to one zero-retention serving provider", () => {
     const embeddings = readFileSync(`${REPO_ROOT}/ee/wiki-retrieval/wiki-embedding-model.ts`, "utf8");

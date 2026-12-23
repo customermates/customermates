@@ -30,7 +30,21 @@ export function isAgentModelWithinBudgetEnvelope(entry: AgentModelEntry) {
   return boundary === null || agentModelWorstCasePromptTokens(entry) < boundary;
 }
 
+const MODELS_CHECKED_FOR_ZERO_DATA_RETENTION: ReadonlySet<string> = new Set([
+  "anthropic/claude-haiku-5.5",
+  "anthropic/claude-sonnet-5.5",
+]);
+
+function assertZeroDataRetention(label: string, modelId: string) {
+  if (MODELS_CHECKED_FOR_ZERO_DATA_RETENTION.has(modelId)) return;
+
+  throw new Error(
+    `Agent model "${label}" uses "${modelId}", which was not checked for zero data retention. The privacy policy promises it for Mate, and Anthropic keeps the prompts of its Covered Models for at least 30 days on every platform (https://support.claude.com/en/articles/15425695-covered-models, read on 2026-12-23). Read that page again before you add the model.`,
+  );
+}
+
 export function assertServableEntry(label: string, entry: AgentModelEntry) {
+  assertZeroDataRetention(label, entry.modelId);
   resolveModelPricing(
     entry.modelId,
     agentModelWorstCasePromptTokens(entry),
