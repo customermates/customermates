@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 
+import { cn } from "@/core/utils/cn";
+
 type Badge = {
   name: string;
   platform: string;
@@ -110,8 +112,7 @@ const MARQUEE_STYLES = `
 }
 `;
 
-const BADGE_CLASS =
-  "shrink-0 opacity-70 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0";
+const BADGE_CLASS = "shrink-0 opacity-70 grayscale";
 
 function BadgeImages({ alt, badge }: { alt: string; badge: Badge }) {
   return (
@@ -142,7 +143,7 @@ function BadgeImages({ alt, badge }: { alt: string; badge: Badge }) {
 function BadgeLink({ badge, label }: { badge: Badge; label: string }) {
   return (
     <a
-      className={BADGE_CLASS}
+      className={cn(BADGE_CLASS, "transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0")}
       href={badge.href}
       rel={badge.nofollow ? "nofollow noopener noreferrer" : "noopener noreferrer"}
       target="_blank"

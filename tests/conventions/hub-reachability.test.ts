@@ -731,12 +731,25 @@ describe("hub pagination and rendered reachability", () => {
             buildLocalePath(locale, path),
           );
         }
-        const localizedHubs = new Set(LANDING_HUBS.map(({ hubPath }) => buildLocalePath(locale, hubPath)));
+        // The menu and the footer lead to the feature pages through the list on /features, not through a hub.
+        const featuresPath = buildLocalePath(locale, "/features");
+        const listPaths = new Set([
+          featuresPath,
+          ...LANDING_HUBS.map(({ hubPath }) => buildLocalePath(locale, hubPath)),
+        ]);
         graph.set(
           homePath,
           hrefsIn(homeDocument, "a[href]")
             .map((href) => sameOriginPath(href, E2E_BASE_URL as string))
-            .filter((href): href is string => Boolean(href && localizedHubs.has(href))),
+            .filter((href): href is string => Boolean(href && listPaths.has(href))),
+        );
+        const features = await e2eResponse(featuresPath);
+        expect(features.status, featuresPath).toBe(200);
+        graph.set(
+          featuresPath,
+          hrefsIn(new JSDOM(await features.text()).window.document, "#all-features a[href]")
+            .map((href) => sameOriginPath(href, E2E_BASE_URL as string))
+            .filter((href): href is string => Boolean(href)),
         );
 
         const publishedFooterDetails = new Set<string>();

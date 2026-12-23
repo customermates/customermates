@@ -591,8 +591,13 @@ describe("NavigationSwitch account-state refresh", () => {
     expect(scrollport?.scrollTop).toBe(0);
   });
 
-  it("leaves the scroll position to the browser on a full load and for a link to a section", () => {
+  it("leaves a full load to the browser and opens every other page at the top or at the linked section", () => {
     const setScrollTop = vi.spyOn(Element.prototype, "scrollTop", "set");
+    const scrollIntoView = vi.fn();
+    const section = document.createElement("section");
+    section.id = "für-wen";
+    section.scrollIntoView = scrollIntoView;
+    document.body.append(section);
     const render = (pathname: string) => {
       state.pathname = pathname;
       act(() => {
@@ -606,18 +611,26 @@ describe("NavigationSwitch account-state refresh", () => {
     };
 
     try {
+      window.history.replaceState(null, "", "#f%C3%BCr-wen");
       render("/auth/signin");
       expect(setScrollTop).not.toHaveBeenCalled();
+      expect(scrollIntoView).not.toHaveBeenCalled();
 
-      window.history.replaceState(null, "", "#section");
       render("/auth/signup");
-      expect(setScrollTop).not.toHaveBeenCalled();
-
-      window.history.replaceState(null, "", window.location.pathname);
-      render("/auth/signin");
       expect(setScrollTop).toHaveBeenCalledExactlyOnceWith(0);
+      expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ behavior: "instant" });
+      expect(scrollIntoView).toHaveBeenCalledAfter(setScrollTop);
+
+      for (const [index, hash] of ["#missing", "#%", ""].entries()) {
+        window.history.replaceState(null, "", hash || window.location.pathname);
+        render(index % 2 === 0 ? "/auth/signin" : "/auth/signup");
+        expect(setScrollTop, hash).toHaveBeenCalledTimes(index + 2);
+      }
+      expect(setScrollTop).toHaveBeenLastCalledWith(0);
+      expect(scrollIntoView).toHaveBeenCalledOnce();
     } finally {
       window.history.replaceState(null, "", window.location.pathname);
+      section.remove();
       setScrollTop.mockRestore();
     }
   });

@@ -21,6 +21,16 @@ type Props = {
   templatesInNav?: boolean;
 };
 
+function linkedSection(): HTMLElement | null {
+  const id = window.location.hash.slice(1);
+
+  try {
+    return document.getElementById(decodeURIComponent(id));
+  } catch {
+    return document.getElementById(id);
+  }
+}
+
 export function PublicScrollport({
   accountState,
   appMode,
@@ -37,9 +47,11 @@ export function PublicScrollport({
   const shownPathname = useRef(pathname);
 
   useLayoutEffect(() => {
-    if (shownPathname.current === pathname) return;
+    if (shownPathname.current === pathname || !scrollportRef.current) return;
+
     shownPathname.current = pathname;
-    if (scrollportRef.current && !window.location.hash) scrollportRef.current.scrollTop = 0;
+    scrollportRef.current.scrollTop = 0;
+    linkedSection()?.scrollIntoView({ behavior: "instant" });
   }, [pathname]);
 
   return (

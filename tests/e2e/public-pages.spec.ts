@@ -191,6 +191,12 @@ test.describe("public navbar", () => {
             .locator("[data-public-scrollport] > header")
             .evaluate((header) => header.scrollWidth - header.clientWidth),
         ).toBe(0);
+
+        await page.goto(publicPath("/docs/quickstart"));
+        await expect(label).toHaveText("Try free");
+        const title = page.locator('[data-slot="breadcrumb-page"]');
+        await expect(title).toBeVisible();
+        expect(await title.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
       }
 
       await page.setViewportSize({ width: 1440, height: 900 });
@@ -299,23 +305,67 @@ test.describe("public page third parties", () => {
 });
 
 test.describe("links to a section of a public page", () => {
-  test("open the page at that section on a full load and on a click in the menu", async ({ browser }, testInfo) => {
+  test("open the page at that section on a full load, on a click in the menu and on the way back", async ({
+    browser,
+  }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
       const { page } = visitor;
-      const productMenu = page.locator('[data-public-nav-trigger="product"]');
+      const scrollport = page.locator("[data-public-scrollport]");
+      const header = scrollport.locator("> header");
+      const productMenu = header.locator('[data-public-nav-trigger="product"]');
       const allFeatures = page.locator("#all-features h2");
-      await page.setViewportSize({ width: 1440, height: 900 });
 
-      await page.goto(`${publicPath("/features")}#all-features`);
-      await expectHydrated(productMenu);
-      await expect(allFeatures).toBeInViewport();
+      const expectOpenAtAllFeatures = async () => {
+        await expect(page).toHaveURL(/\/en\/features#all-features$/);
+        await expect(allFeatures).toBeInViewport({ ratio: 1 });
+        const headerBottom = await header.evaluate((element) => element.getBoundingClientRect().bottom);
+        await expect
+          .poll(() => allFeatures.evaluate((element) => element.getBoundingClientRect().top))
+          .toBeGreaterThanOrEqual(headerBottom);
+      };
+
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(publicPath("/pricing"));
+        await page.goto(`${publicPath("/features")}#all-features`);
+        await expectHydrated(header.locator("a").first());
+        await expectOpenAtAllFeatures();
+      }
 
       await page.goto(publicPath("/pricing"));
       await clickHydrated(productMenu);
       await page.getByRole("link", { name: "All features", exact: true }).click();
-      await expect(page).toHaveURL(/\/en\/features#all-features$/);
-      await expect(allFeatures).toBeInViewport();
+      await expectOpenAtAllFeatures();
+
+      await page.locator("#all-features a").first().click();
+      await expect(page).toHaveURL(publicUrlPattern("/features/[a-z-]+$"));
+      await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
+
+      await page.goBack();
+      await expectOpenAtAllFeatures();
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
+test.describe("blog post", () => {
+  test("offers the trial once, right before its first section", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.goto(publicPath("/blog/outlook-crm-integration"));
+
+      const offer = page.locator("[data-article-offer]");
+      await expect(offer).toHaveCount(1);
+      await expect(offer.getByRole("link", { name: "Start free trial" })).toHaveAttribute(
+        "href",
+        publicPath("/auth/signup?job=followup"),
+      );
+      await expect(page.locator("[data-article-offer] + h2")).toHaveCount(1);
+      await expect(page.locator("h2 ~ [data-article-offer]")).toHaveCount(0);
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();

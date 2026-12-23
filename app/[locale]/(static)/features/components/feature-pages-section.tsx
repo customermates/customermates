@@ -21,7 +21,11 @@ export async function FeaturePagesSection({ locale }: { locale: ContentLocale })
     .sort((a, b) => collator.compare(a.name, b.name));
 
   return (
-    <MarketingSection className="mk-section-tight" id="all-features" title={t("NavigationBar.public.allFeatures")}>
+    <MarketingSection
+      className="mk-section-tight scroll-mt-[var(--toc-anchor-offset)]"
+      id="all-features"
+      title={t("NavigationBar.public.allFeatures")}
+    >
       <MarketingCardGrid>
         <HubGridCards heading="h3" items={items} />
       </MarketingCardGrid>
