@@ -415,17 +415,16 @@ button.mk-chip:hover,
   margin-top: var(--mk-header-gap);
 }
 
-/* Motion. Hero content enters once on load; everything below rises as it scrolls in. CSS only, so nothing
-   is ever hidden without JavaScript, and reduced motion turns it all off. */
+/* Motion. Hero content rises once on load; everything below rises as it scrolls in. CSS only, so nothing
+   is ever hidden without JavaScript, and reduced motion turns it all off. The hero never fades in: text at
+   opacity 0 cannot be read and only counts as the largest paint once its fade has started. */
 
 @keyframes mk-enter {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
 
   to {
-    opacity: 1;
     transform: none;
   }
 }
