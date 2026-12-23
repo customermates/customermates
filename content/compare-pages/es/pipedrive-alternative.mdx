@@ -87,7 +87,7 @@ comparison:
         source: false
         competitor: Desde Growth (de 5 a 50 por empresa)
       - name: Servidor MCP
-        source: "En todos los planes y autoalojado, [[derived.mcp.tools.total]] herramientas, bandeja de entrada incluida en Pro+"
+        source: "En todos los planes y autoalojado, hasta [[derived.mcp.tools.total]] herramientas, bandeja de entrada incluida en Pro+"
         competitor: En todos los planes, dentro de los límites de tokens del plan
       - name: IA en la app
         source: Mate (Customermates Cloud, créditos de IA alojados)
@@ -196,7 +196,7 @@ Estas filas no incluyen lo mismo, así que léelas por parejas:
 
 Pipedrive no tiene plan gratuito y ofrece una prueba de 14 días sin tarjeta de crédito. Customermates Cloud tiene un plan gratuito para [[commercial.limit.free.maxMembers]] persona y [[commercial.limit.free.maxRecords]] registros, sin bandeja de entrada, Mate ni rutinas, además de una prueba de Pro de [[commercial.trial.days]] días. Si buscas alternativas a Pipedrive gratis con más margen, existen en otros sitios: el plan gratuito de HubSpot cubre hasta dos usuarios sin tarjeta de crédito, y la edición gratuita de Zoho CRM cubre hasta tres usuarios.
 
-Si quieres una licencia que puedas ejecutar tú, hay un CRM de código abierto y otro de código fuente disponible que merece la pena mirar. Twenty dice que autoalojar su núcleo de código abierto es gratis, y la edición Community de Customermates (código fuente disponible, uso interno) se ejecuta en tu propio servidor con Docker Compose. Una instalación autoalojada de Customermates no tiene bandeja de entrada, ni Mate, ni créditos alojados. La [guía del CRM gratuito](/blog/free-crm) muestra dónde se acaban los planes gratuitos, y la [página sobre CRM autoalojado](/features/self-hosted) compara las opciones.
+Si quieres una licencia que puedas ejecutar tú, hay un CRM de código abierto y otro de código fuente disponible que merece la pena mirar. Twenty dice que autoalojar su núcleo de código abierto es gratis, y la edición Community de Customermates (código fuente disponible, uso interno) se ejecuta en tu propio servidor con Docker Compose. Una instalación autoalojada de Customermates no tiene bandeja de entrada, ni Mate, ni créditos alojados. La [guía del CRM gratuito](/blog/free-crm) muestra dónde se acaban los planes gratuitos, y la [comparativa de CRM de código abierto](/blog/open-source-crm) repasa las opciones.
 
 ## Dónde encaja Customermates (nuestro producto)
 
@@ -206,7 +206,7 @@ Pipedrive organiza tu día alrededor de actividades programadas. Customermates p
 
 **IA que se encarga de introducir los datos.** En Customermates Cloud, Mate resume hilos, redacta respuestas, actualiza registros y crea vistas guardadas. Usa créditos de IA alojados, una asignación mensual por usuario activo que figura en la página de precios, sin ampliaciones ni recargos por exceso. Mate pide una aprobación nueva antes de cada eliminación, pero envía los mensajes sin pedirla, así que dile que guarde borradores cuando quieras revisarlos antes. Las rutinas ejecutan una instrucción guardada con una programación o cuando cambia un registro.
 
-Pipedrive también tiene un servidor MCP. La diferencia es el alcance: el [servidor MCP](/docs/mcp) de Customermates ofrece [[derived.mcp.tools.total]] herramientas en todos los planes y en las instalaciones autoalojadas, y, desde Pro en Customermates Cloud, esas herramientas además leen los hilos de la bandeja de entrada y guardan borradores de mensajes. Las llamadas al modelo se ejecutan con tu propio proveedor de IA.
+Pipedrive también tiene un servidor MCP. La diferencia es el alcance: el [servidor MCP](/docs/mcp) de Customermates ofrece hasta [[derived.mcp.tools.total]] herramientas en todos los planes y en las instalaciones autoalojadas, y, desde Pro en Customermates Cloud, esas herramientas además leen los hilos de la bandeja de entrada y guardan borradores de mensajes. Las llamadas al modelo se ejecutan con tu propio proveedor de IA.
 
 **Código fuente disponible, con elección de alojamiento.** La edición Community (Sustainable Use License, fair-code) se ejecuta en tu propio servidor para uso interno con Docker Compose y PostgreSQL 16, con REST, webhooks y MCP incluidos. Una [instalación autoalojada](/features/self-hosted) no tiene bandeja de entrada, ni Mate, ni créditos alojados. En Customermates Cloud, la base de datos está configurada en la región AWS de Fráncfort, hay un DPA disponible y los subencargados, proveedores estadounidenses incluidos, figuran en las páginas legales. Customermates no cuenta con ninguna certificación de cumplimiento. El registro de auditoría forma parte de todos los planes.
 

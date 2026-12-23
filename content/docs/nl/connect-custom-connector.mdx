@@ -7,7 +7,7 @@ Customermates is een source-available, AI-native CRM dat je AI rechtstreeks via 
 
 Dit is de aanbevolen route voor **Claude** (web, desktop en mobiel) en **ChatGPT**. Gebruik je een CLI of editor (Claude Code, Codex, Cursor, Gemini CLI), kies dan [de methode met een API-sleutel](/docs/connect-cli).
 
-> Claude biedt eigen connectoren op elk abonnement (Free, Pro, Max, Ultra, Team, Enterprise); Free staat één eigen connector toe (Anthropic-help, gecontroleerd op 3 november 2026). In ChatGPT bepalen de regels van je account en werkruimte of je een eigen MCP-server kunt toevoegen (OpenAI-help, gecontroleerd op 24 november 2026).
+> Claude biedt eigen connectoren op elk abonnement (Free, Pro, Max, Ultra, Team, Enterprise); Free staat één eigen connector toe (Anthropic-help, gecontroleerd op 3 november 2026). Voor ChatGPT noemt OpenAI de abonnementen Business, Enterprise en Edu voor eigen MCP-servers, en daarnaast gelden de regels van je account en werkruimte (OpenAI-help, gecontroleerd op 23 december 2026).
 
 ## Welke URL plak ik? [#the-url]
 
@@ -136,7 +136,7 @@ Laat elke tool die niet alleen-lezen is op *Ask* staan. De volledige lijst staat
 | Een API-sleutel wordt geweigerd voor een andere `workspace` | Een API-sleutel blijft vastzitten aan de werkruimte waarin hij is aangemaakt | Maak een sleutel aan in de werkruimte waarin je wilt werken; één sleutel bereikt nooit twee werkruimtes |
 | De connector toont geen tools en de server antwoordt met HTTP `401` (ChatGPT met een header) | De waarde van `x-api-key` is onjuist, afgekapt, verlopen of verwijderd | Maak een nieuwe sleutel aan onder [API-sleutels & connectoren](app:settings/api-keys) en plak alle 64 tekens |
 | Elke aanroep die werkruimtegegevens leest of wijzigt meldt "Je gebruikersaccount is inactief. Neem contact op met een werkruimtebeheerder." | Je Customermates-gebruiker is op **Inactief** gezet | Een lid met **Bewerken** op **Gebruikers & rollen** zet je onder [Leden](app:settings/members) terug op **Actief** |
-| Geen optie "Add custom connector" | Free-abonnement | ChatGPT vraagt een betaald abonnement; Claude Free staat één eigen connector toe, dus verwijder eerst een andere. Zie [de CLI-methode](/docs/connect-cli) |
+| Geen optie "Add custom connector" | Abonnement of regel van de werkruimte | Claude Free staat één eigen connector toe, dus verwijder eerst een andere. Voor ChatGPT noemt OpenAI de abonnementen Business, Enterprise en Edu. Zie [de CLI-methode](/docs/connect-cli) |
 | Goedgekeurd, maar er wordt niets gekoppeld | Je hebt goedgekeurd vanuit een ander account | Log in bij het juiste Customermates-account en probeer het opnieuw |
 | "Tool not found" | Verouderde connectorcache | Verwijder de connector en voeg hem opnieuw toe |
 | De server weigert het bijwerken van een relatie | Het relatie-ID of eindpunt ontbreekt of is niet toegankelijk | Vraag de agent om `get_record_model` te lezen en daarna `mutate_crm_record` te gebruiken met `link` of `unlink` |
@@ -145,7 +145,7 @@ Laat elke tool die niet alleen-lezen is op *Ask* staan. De volledige lijst staat
 
 ## Met een gratis abonnement of in een CLI? [#on-a-free-plan-or-in-a-cli]
 
-In ChatGPT bepalen de regels van je account en werkruimte over eigen MCP-servers (Claude Free staat er één toe), en CLI- en editorclients gebruiken de connectorflow helemaal niet. Beide authenticeren met een API-sleutel: zie [CLI en editors](/docs/connect-cli). Claude Desktop met een gratis abonnement kan het [alternatief met een configuratiebestand](/docs/connect-cli#claude-desktop-config-file) gebruiken.
+Voor ChatGPT noemt OpenAI de abonnementen Business, Enterprise en Edu voor eigen MCP-servers (Claude Free staat er één toe), en CLI- en editorclients gebruiken de connectorflow helemaal niet. Beide authenticeren met een API-sleutel: zie [CLI en editors](/docs/connect-cli). Claude Desktop met een gratis abonnement kan het [alternatief met een configuratiebestand](/docs/connect-cli#claude-desktop-config-file) gebruiken.
 
 ## Volgende stappen [#next]
 

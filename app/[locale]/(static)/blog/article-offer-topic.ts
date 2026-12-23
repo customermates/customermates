@@ -15,6 +15,7 @@ export const ARTICLE_OFFER_SLUGS = {
     "claude-outlook-gmail",
     "claude-skills-follow-up",
     "copilot-for-sales",
+    "crm-mcp-servers",
     "hubspot-mcp",
     "mcp-vs-api",
     "n8n-mcp",
@@ -32,6 +33,7 @@ export const ARTICLE_OFFER_SLUGS = {
   ],
   inbox: [
     "complaint-management",
+    "crm-with-linkedin-and-email",
     "customer-interaction-management",
     "gmail-crm-integration",
     "outlook-crm-integration",
@@ -51,6 +53,7 @@ export const ARTICLE_OFFER_SLUGS = {
     "salesforce-pricing",
     "zoho-crm-pricing",
   ],
+  selfhosted: ["customizable-crm", "gdpr-crm", "open-source-crm"],
 } as const;
 
 export type ArticleOfferTopic = keyof typeof ARTICLE_OFFER_SLUGS | "followup";

@@ -7,14 +7,14 @@ relatedHrefs:
   - /compare/twenty-alternative
   - /compare/suitecrm-alternative
   - /features/self-hosted
-  - /compare/odoo
+  - /blog/open-source-crm
 
 sections:
   reasons:
     - title: "LinkedIn e WhatsApp junto do e-mail"
       description: "O EspoCRM sincroniza e-mail; o catálogo dele não lista integração oficial com WhatsApp, LinkedIn, Instagram ou Telegram. A partir do Pro, o Customermates reúne todos em uma só caixa de entrada, ao lado do cliente."
     - title: "O Mate ou o seu próprio agente de IA redige a resposta"
-      description: "O servidor MCP está incluído em todos os planos e em instalações com hospedagem própria, com [[derived.mcp.tools.total]] ferramentas. No Customermates Cloud, o Mate redige a resposta e o próximo passo para você revisar."
+      description: "O servidor MCP está incluído em todos os planos e em instalações com hospedagem própria, com até [[derived.mcp.tools.total]] ferramentas. No Customermates Cloud, o Mate redige a resposta e o próximo passo para você revisar."
     - title: "Código-fonte disponível sem licenças de extensão"
       description: "A edição Community hospedada por conta própria tem o código-fonte disponível, é implantada com Docker Compose para uso interno, e nada extra é licenciado por instância. Ele não tem caixa de entrada nem Mate; esses rodam no Customermates Cloud."
   switchSteps: true
@@ -103,8 +103,8 @@ comparison:
   - title: IA e interfaces
     features:
       - name: MCP para clientes de IA
-        source: "Integrado, [[derived.mcp.tools.total]] ferramentas, todos os planos e hospedado por conta própria"
-        competitor: MCP Extension gratuita (AGPLv3) com ferramentas de registros e do Stream
+        source: "Integrado, até [[derived.mcp.tools.total]] ferramentas, todos os planos e hospedado por conta própria"
+        competitor: MCP Extension gratuita (AGPLv3) com ferramentas de registros e do Stream, para clientes com MCP 2026-07-28
       - name: IA no aplicativo
         source: Mate (Customermates Cloud, créditos de IA hospedados)
         competitor: Extensão Intelligence
@@ -183,7 +183,7 @@ O EspoCRM e o Customermates compartilham um ponto de partida: o código pode ser
 
 **IA que faz o trabalho do CRM.** No Customermates Cloud, o Mate resume conversas, redige respostas, atualiza registros e monta visualizações. Ele usa créditos de IA hospedados, uma franquia mensal por usuário ativo indicada na [página de preços](/pricing). O Mate pede uma nova aprovação antes de cada exclusão. O envio de uma mensagem acontece sem essa aprovação, então peça que ele salve rascunhos quando quiser revisar antes. As rotinas executam uma instrução salva em horários definidos ou quando um registro muda, sempre como o seu responsável.
 
-**Seu próprio cliente de IA via MCP.** O [servidor MCP](/docs/mcp) está incluído em todos os planos e em instalações com hospedagem própria, com um catálogo de [[derived.mcp.tools.total]] ferramentas. O Claude, o ChatGPT e outros clientes se conectam com OAuth ou uma chave de API e agem com as permissões do usuário conectado. As ferramentas de mensagens só funcionam no Pro e acima no Customermates Cloud, onde a mesma conexão lista conversas da caixa de entrada, salva rascunhos e envia mensagens. As chamadas ao modelo do seu cliente rodam no seu próprio provedor de IA.
+**Seu próprio cliente de IA via MCP.** O [servidor MCP](/docs/mcp) está incluído em todos os planos e em instalações com hospedagem própria, com um catálogo de até [[derived.mcp.tools.total]] ferramentas. O Claude, o ChatGPT e outros clientes se conectam com OAuth ou uma chave de API e agem com as permissões do usuário conectado. As ferramentas de mensagens só funcionam no Pro e acima no Customermates Cloud, onde a mesma conexão lista conversas da caixa de entrada, salva rascunhos e envia mensagens. As chamadas ao modelo do seu cliente rodam no seu próprio provedor de IA.
 
 **Hospedagem própria sem licenças de extensão.** A [edição com hospedagem própria](/features/self-hosted) é a edição Community com REST, webhooks e MCP, implantada com Docker Compose para uso interno. Nada extra é licenciado por instância. Ela não tem caixa de entrada, Mate nem créditos hospedados.
 
@@ -237,7 +237,7 @@ O núcleo é. O EspoCRM é de código aberto sob AGPLv3 e gratuito para hospedar
 </FaqItem>
 
 <FaqItem question="O EspoCRM tem um servidor MCP?">
-Sim. O EspoCRM distribui uma MCP Extension gratuita sob AGPLv3. Ela roda pela API REST do EspoCRM, expõe ferramentas de criar, ler, atualizar e excluir e acesso ao Stream, e deixa um administrador escolher quais ferramentas os clientes de IA enxergam. O Customermates tem o servidor MCP integrado, com um catálogo de [[derived.mcp.tools.total]] ferramentas, em todos os planos e em instalações com hospedagem própria; as ferramentas da caixa de entrada funcionam no Pro e acima no Customermates Cloud.
+Sim. O EspoCRM distribui uma MCP Extension gratuita sob AGPLv3. Ela roda pela API REST do EspoCRM, expõe ferramentas de criar, ler, atualizar e excluir e acesso ao Stream, e deixa um administrador escolher quais ferramentas os clientes de IA enxergam. Conforme verificado em 23 de dezembro de 2026, ela só funciona com clientes de IA compatíveis com a versão do MCP de 28 de julho de 2026 (protocolo 2026-07-28). O Customermates tem o servidor MCP integrado, com um catálogo de até [[derived.mcp.tools.total]] ferramentas, em todos os planos e em instalações com hospedagem própria; as ferramentas da caixa de entrada funcionam no Pro e acima no Customermates Cloud.
 </FaqItem>
 
 <FaqItem question="Qual é a melhor alternativa de código aberto ao EspoCRM?">

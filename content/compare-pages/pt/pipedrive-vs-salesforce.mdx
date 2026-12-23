@@ -87,9 +87,9 @@ comparison:
       competitor: Relatórios com IA em todos os planos; ferramentas de e-mail com IA a partir do Premium
       competitor2: IA assistiva no Starter Suite; Agentforce for Sales incluído no Max
     - name: Servidor MCP para clientes de IA externos
-      source: "Todos os planos e hospedado por conta própria, [[derived.mcp.tools.total]] ferramentas"
+      source: "Todos os planos e hospedado por conta própria, até [[derived.mcp.tools.total]] ferramentas"
       competitor: Todos os planos, dentro dos limites de tokens por plano
-      competitor2: Servidores MCP hospedados para orgs Enterprise Edition e superiores
+      competitor2: Servidores MCP hospedados a partir do Starter Suite, com cobrança por uso
   - title: Hospedagem e licença
     features:
     - name: Código-fonte disponível
@@ -184,7 +184,7 @@ Leads e negócios nunca passam de 300.000 por empresa. No limite, o Pipedrive ma
 
 O Pipedrive coloca relatórios assistidos por IA em todos os planos e ferramentas de e-mail com IA no Premium. Seu [servidor MCP](https://www.pipedrive.com/en/features/mcp-server) está em todos os planos: ChatGPT, Claude e outros assistentes podem consultar negócios, atualizar registros e criar atividades, dentro de limites de tokens que dependem do plano.
 
-O Salesforce lista IA assistiva com um agente para funcionários no Starter Suite. Agentforce for Sales e Agentforce Coworker vêm com o Max, e a IA pode ser adicionada ao Core e acima. O Salesforce anunciou seus [servidores MCP hospedados](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) como disponíveis para todos em abril de 2026, para orgs Enterprise Edition e superiores. Como isso se encaixa nas edições atuais Core, Advanced e Max é uma pergunta para fazer ao Salesforce. Mais contexto: [Agentforce explicado](/blog/agentforce) e [Salesforce e MCP](/blog/salesforce-mcp).
+O Salesforce lista IA assistiva com um agente para funcionários no Starter Suite. Agentforce for Sales e Agentforce Coworker vêm com o Max, e a IA pode ser adicionada ao Core e acima. O Salesforce anunciou seus [servidores MCP hospedados](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) como disponíveis para todos em abril de 2026, para orgs Enterprise Edition e superiores. Sua [notícia de preços de dezembro](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) também cita Starter, Pro Suite, Core, Advanced e Max; uma org de produção precisa de cobrança por uso (verificado em 23 de dezembro de 2026). Mais contexto: [Agentforce explicado](/blog/agentforce) e [Salesforce e MCP](/blog/salesforce-mcp).
 
 ## Localização dos dados e GDPR
 
@@ -195,7 +195,7 @@ O Pipedrive [hospeda na AWS](https://support.pipedrive.com/en/article/how-secure
 O Customermates publica esta página, então leia esta seção como um fornecedor descrevendo o próprio produto. O Customermates é um CRM com hospedagem própria, código-fonte disponível e nativo de IA para pequenas equipes que atendem clientes, como consultores, agências e fundadores, feito na Alemanha e pensado para acompanhar cada conversa com o cliente: a partir do Pro, elas ficam no registro do cliente, e o Mate ou o seu próprio agente de IA redige a resposta e o próximo passo. Em escopo, ele está mais perto do Pipedrive do que do Salesforce: um novo espaço de trabalho começa sem listas, você cria as listas e os campos de que precisa (contatos, organizações, negócios ou os seus próprios), e os planos pagos não têm limite de registros. Ele difere dos dois em quatro pontos:
 
 - **Conversas ao lado do negócio.** A partir do Pro, a [caixa de entrada unificada](/features/unified-inbox) reúne caixas de Gmail, Outlook e IMAP, LinkedIn, WhatsApp, Instagram e Telegram em uma só lista vinculada aos seus contatos, e você responde no canal original. O Pro inclui [[commercial.entitlement.pro.includedAccountsPerUser]] conta conectada por usuário, o Business [[commercial.entitlement.business.includedAccountsPerUser]]. O Starter não tem caixa de entrada.
-- **IA que faz o trabalho do CRM.** No Customermates Cloud, o Mate resume conversas, redige respostas e atualiza registros. Ele usa créditos de IA hospedados, uma franquia mensal por usuário ativo indicada na [página de preços](/pricing). As rotinas executam uma instrução salva em um horário agendado ou quando um registro muda. Claude, ChatGPT ou outro cliente pode usar o [servidor MCP](/docs/mcp) com [[derived.mcp.tools.total]] ferramentas em todos os planos, cobrado pelo seu próprio provedor de IA.
+- **IA que faz o trabalho do CRM.** No Customermates Cloud, o Mate resume conversas, redige respostas e atualiza registros. Ele usa créditos de IA hospedados, uma franquia mensal por usuário ativo indicada na [página de preços](/pricing). As rotinas executam uma instrução salva em um horário agendado ou quando um registro muda. Claude, ChatGPT ou outro cliente pode usar o [servidor MCP](/docs/mcp) com até [[derived.mcp.tools.total]] ferramentas em todos os planos, cobrado pelo seu próprio provedor de IA.
 - **Código-fonte disponível.** A edição Community [roda no seu próprio servidor](/features/self-hosted), para uso interno, com Docker Compose, incluindo REST, webhooks e MCP, mas sem a caixa de entrada e o Mate. No Customermates Cloud, o banco de dados é configurado na região AWS de Frankfurt, os demais provedores, incluindo os dos EUA, estão listados na [página de subprocessadores](/subprocessors) e há um [DPA](/dpa) disponível.
 - **Preços mensais por usuário.** A cobrança mensal é o único ciclo. Cinco pessoas pagam [[commercial.price.starter.monthly.seats.5]] por mês no Starter ou [[commercial.price.pro.monthly.seats.5]] no Pro.
 

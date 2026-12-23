@@ -34,6 +34,19 @@ describe("source-available wording", () => {
     ).toHaveLength(1);
   });
 
+  it("lets only the comparison of open source CRMs carry the words in its title, and never beside our name", () => {
+    const titled = (title: string) => `---\ntitle: "${title}"\n---\n`;
+
+    expect(scanWording("content/blog-posts/en/open-source-crm.mdx", titled("Open Source CRM: 13 Systems"))).toEqual([]);
+    expect(scanWording("content/blog-posts/en/x.mdx", titled("Open Source CRM: 13 Systems"))).toHaveLength(1);
+    expect(
+      scanWording("content/blog-posts/en/open-source-crm.mdx", titled("Customermates, an Open Source CRM")),
+    ).toHaveLength(1);
+    expect(
+      scanWording("content/blog-posts/en/open-source-crm.mdx", page("Customermates is an open source CRM.")),
+    ).toHaveLength(1);
+  });
+
   it("lets the licence explanation, questions and other products through", () => {
     expect(
       scanWording("content/blog-posts/en/x.mdx", page("Twenty is open source. Customermates is source-available.")),

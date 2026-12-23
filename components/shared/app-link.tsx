@@ -9,10 +9,11 @@ import { useLocale } from "next-intl";
 
 import { IntlLink, usePathname } from "@/i18n/navigation";
 import {
+  DEFAULT_LOCALE,
   buildLocalePath,
-  contentLocaleOrDefault,
+  isContentLocale,
+  isMarketingLocale,
   isMarketingPathPublished,
-  isPartialMarketingLocale,
   routingLocaleFromPathname,
   stripLocalePrefix,
 } from "@/i18n/locale-registry";
@@ -58,7 +59,7 @@ export function localizedContentHref(href: string, locale: unknown): string | nu
     ? targetLocale
     : isMarketingPathPublished(locale, pathname)
       ? locale
-      : contentLocaleOrDefault(locale);
+      : DEFAULT_LOCALE;
 
   return `${buildLocalePath(contentLocale, pathname)}${target.search}${target.hash}`;
 }
@@ -75,11 +76,16 @@ export function contentHrefForLocale(href: string, locale: unknown): string | nu
 }
 
 export function fallbackLanguageOfContentHref(href: string, locale: unknown): string | null {
-  if (!isPartialMarketingLocale(locale)) return null;
+  if (!isMarketingLocale(locale)) return null;
 
   const localizedHref = localizedContentHref(href, locale);
-  const targetLocale = localizedHref ? routingLocaleFromPathname(localizedHref) : null;
-  return targetLocale && targetLocale !== locale ? targetLocale : null;
+  if (!localizedHref) return null;
+
+  const { pathname } = new URL(localizedHref, "https://internal.invalid");
+  if (isContentLocale(locale) && isMarketingPathPublished(locale, stripLocalePrefix(pathname))) return null;
+
+  const targetLocale = routingLocaleFromPathname(pathname);
+  return targetLocale !== locale ? targetLocale : null;
 }
 
 export function protectedHrefFromContent(href: string, pathname: string): string | null {

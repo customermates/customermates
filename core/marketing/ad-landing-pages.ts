@@ -33,7 +33,7 @@ export const AD_LANDING_LOCALE = "de";
 
 export const AD_LANDING_ROUTE = "/lp";
 
-export const AD_LANDING_AUDIENCE = "Für Teams von 2 bis 20 Personen";
+export const AD_LANDING_AUDIENCE = "Für Gründer und kleine Teams";
 
 export const AD_LANDING_PRICE_UNIT = "pro Nutzer und Monat, monatlich abgerechnet";
 
@@ -262,7 +262,7 @@ export const AD_LANDING_PAGES = {
   "statt-excel": {
     adGroup: "Excel und Notion",
     h1: "Vom Excel-Blatt zum CRM",
-    lede: "Für Gründer und kleine Teams: Kunden, Gespräche und der nächste Schritt je Kunde an einem Ort. Import aus Excel oder CSV.",
+    lede: "Kunden, Gespräche und der nächste Schritt je Kunde an einem Ort. Import aus Excel oder CSV.",
     title: "Vom Excel-Blatt zum CRM",
     description:
       "Kundenliste statt Excel: Import aus .xlsx und .csv, Kontakte und Deals für das ganze Team. Ab [[commercial.price.starter.monthly]] pro Nutzer und Monat.",

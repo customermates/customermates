@@ -7,7 +7,7 @@ relatedHrefs:
   - /compare/espocrm-alternative
   - /compare/zoho-crm-alternative
   - /compare/suitecrm-alternative
-  - /features/self-hosted
+  - /blog/open-source-crm
 
 sections:
   reasons:
@@ -16,7 +16,7 @@ sections:
     - title: "Szkice odpowiedzi, porządek w widokach"
       description: "W Customermates Cloud Mate streszcza wątki, przygotowuje szkice odpowiedzi, aktualizuje rekordy i zarządza widokami, korzystając z kredytów AI w chmurze. Ty sprawdzasz, poprawiasz i wysyłasz."
     - title: "Twój własny klient AI przez MCP"
-      description: "Serwer MCP oferuje [[derived.mcp.tools.total]] narzędzi w każdym planie i w instalacjach self-hosted, więc Twój własny Claude lub ChatGPT może pracować w CRM."
+      description: "Serwer MCP oferuje do [[derived.mcp.tools.total]] narzędzi w każdym planie i w instalacjach self-hosted, więc Twój własny Claude lub ChatGPT może pracować w CRM."
   switchSteps: true
 
 hero:
@@ -36,7 +36,7 @@ comparison:
     features:
       - name: Licencja
         source: Sustainable Use License (source-available, nie open source) dla kodu poza ee/; funkcje chmurowe, takie jak skrzynka odbiorcza i Mate, na licencji Customermates Enterprise License
-        competitor: Vtiger Public License 1.1, oparta na MPL 1.1 (edycja open source)
+        competitor: Vtiger Public License 1.2, oparta na MPL 1.1, niezatwierdzona przez Open Source Initiative (edycja self-hosted)
       - name: Self-hosting
         source: Docker Compose z dwiema usługami, aplikacją i PostgreSQL 16
         competitor: Vtiger CRM 8.4.0 na PHP 8, MySQL i Apache; pakiety dla Linuksa i Windows albo Docker
@@ -94,7 +94,7 @@ comparison:
         source: Mate (Customermates Cloud, kredyty AI w chmurze)
         competitor: Funkcje AI od One Growth; One AI dodaje projektantów AI i integrację z asystentem głosowym
       - name: Serwer MCP dla klientów AI
-        source: "Wbudowany, [[derived.mcp.tools.total]] narzędzi, każdy plan i self-hosting"
+        source: "Wbudowany, do [[derived.mcp.tools.total]] narzędzi, każdy plan i self-hosting"
         competitor: Niewymieniony na stronie z cennikiem Vtiger
       - name: Automatyzacja
         source: Rutyny (Customermates Cloud), webhooki, węzeł społeczności n8n
@@ -110,7 +110,7 @@ cta:
   hint: "✓ Bez karty kredytowej ✓ Pierwsze [[commercial.trial.days]] dni za darmo"
 ---
 
-> Właściwa alternatywa dla Vtiger zależy od tego, której części Vtiger naprawdę używasz. Jeśli help desk, fakturowanie lub magazyn działają dziś w Vtiger, spójrz na SuiteCRM lub Odoo, które też pokrywają te obszary. Jeśli prowadzisz edycję open source w self-hostingu i chcesz innego CRM open source na własnym serwerze, spójrz na EspoCRM. Dla dużego CRM w chmurze z planem bezpłatnym spójrz na Zoho CRM. Customermates jest source-available (fair-code), a nie open source; pasuje do małych zespołów pracujących z klientami, takich jak konsultanci i agencje, które potrzebują głównie kontaktów, szans sprzedaży i rozmów z e-maila, LinkedIn i WhatsAppa w jednym miejscu, aktualizowanych przez asystenta AI albo własnego klienta AI. To porównanie publikuje Customermates; każdy szczegół o Vtiger i o narzędziach firm trzecich pochodzi ze stron samych dostawców, sprawdzonych 8 października 2026.
+> Właściwa alternatywa dla Vtiger zależy od tego, której części Vtiger naprawdę używasz. Jeśli help desk, fakturowanie lub magazyn działają dziś w Vtiger, spójrz na SuiteCRM lub Odoo, które też pokrywają te obszary. Jeśli prowadzisz Vtiger w self-hostingu i chcesz CRM na zatwierdzonej licencji open source, spójrz na EspoCRM. Dla dużego CRM w chmurze z planem bezpłatnym spójrz na Zoho CRM. Customermates jest source-available (fair-code), a nie open source; pasuje do małych zespołów pracujących z klientami, takich jak konsultanci i agencje, które potrzebują głównie kontaktów, szans sprzedaży i rozmów z e-maila, LinkedIn i WhatsAppa w jednym miejscu, aktualizowanych przez asystenta AI albo własnego klienta AI. To porównanie publikuje Customermates; każdy szczegół o Vtiger i o narzędziach firm trzecich pochodzi ze stron samych dostawców, sprawdzonych 8 października 2026.
 
 ## Jaka alternatywa pasuje do jakiego zespołu
 
@@ -129,13 +129,13 @@ Vtiger CRM jest zorganizowany wokół pięciu aplikacji: Marketing, Sales, Help 
 
 One Growth dodaje fakturowanie, magazyn, zamówienia sprzedaży, portal klienta, konfigurowalne pulpity i funkcje AI, dla maksymalnie 15 użytkowników i 100 000 rekordów. One Professional dodaje scoring leadów, prognozowanie sprzedaży, czat na żywo na stronie, zgłoszenia z social mediów i Process Designer do zatwierdzeń i reguł biznesowych. Licencje Single App kosztują mniej dla osób pracujących w jednej aplikacji, na przykład 20 USD zamiast 30 USD w Professional, przy rozliczeniu rocznym.
 
-Edycja open source to osobny produkt: Vtiger CRM 8.4.0 na PHP 8 z MySQL i Apache, dostępny jako pakiety dla Linuksa i Windows albo jako Docker, z marketplace'em ponad 200 rozszerzeń i pakietów językowych.
+Edycja self-hosted to osobny produkt: Vtiger CRM 8.4.0 na PHP 8 z MySQL i Apache, dostępny jako pakiety dla Linuksa i Windows albo jako Docker, z marketplace'em ponad 200 rozszerzeń i pakietów językowych. Vtiger nazywa ją open source; jej [licencja](https://code.vtiger.com/vtiger/vtigercrm/-/blob/master/LICENSE.txt) jest własna, oparta na licencji Mozilli z dodatkowymi warunkami, a Open Source Initiative jej nie zatwierdziła (sprawdzono 23 grudnia 2026).
 
 Jeśli Twój zespół używa trzech lub więcej z tych aplikacji codziennie, Vtiger pokrywa obszary, których Customermates nie obejmuje.
 
 ## Dlaczego zespoły szukają alternatywy dla Vtiger
 
-**Edycji open source brakuje wielu rzeczy z chmury.** Własna tabela porównawcza Vtiger oznacza jako dostępne tylko w chmurze: e-mail marketing, zaawansowane raportowanie, wyszukiwanie globalne, kreator własnych modułów, aplikacje na iPhone i Androida, integracje takie jak Outlook, Office 365, QuickBooks i Zapier oraz Calculus AI. Vtiger jest szczery także co do kosztów: „Open source CRM is not free!”, bo hosting, utrzymanie, wsparcie i aktualizacje się sumują. Customermates self-hosted nie ma skrzynki odbiorczej, Mate ani kredytów AI w chmurze; reszta to ten sam podstawowy CRM co w Starter, z REST, webhookami i MCP.
+**Edycji self-hosted brakuje wielu rzeczy z chmury.** Własna tabela porównawcza Vtiger oznacza jako dostępne tylko w chmurze: e-mail marketing, zaawansowane raportowanie, wyszukiwanie globalne, kreator własnych modułów, aplikacje na iPhone i Androida, integracje takie jak Outlook, Office 365, QuickBooks i Zapier oraz Calculus AI. Vtiger jest szczery także co do kosztów: „Open source CRM is not free!”, bo hosting, utrzymanie, wsparcie i aktualizacje się sumują. Customermates self-hosted nie ma skrzynki odbiorczej, Mate ani kredytów AI w chmurze; reszta to ten sam podstawowy CRM co w Starter, z REST, webhookami i MCP.
 
 **Cena zależy od okresu rozliczeniowego i miksu licencji.** One Professional kosztuje 30 USD za użytkownika miesięcznie przy rozliczeniu rocznym i 42 USD przy miesięcznym; One Enterprise kosztuje 42 lub 58 USD. Do tego dochodzą lokalne podatki. Customermates rozlicza się wyłącznie miesięcznie, w euro, z jedną ceną za plan.
 
@@ -164,7 +164,7 @@ Te wiersze kupują różne rzeczy:
 - **Customermates Pro to cena skrzynki odbiorczej.** Każda z pięciu osób podłącza [[commercial.entitlement.pro.includedAccountsPerUser]] konto skrzynki pocztowej lub czatu. W Vtiger pierwszym planem One wymienionym z WhatsAppem jest One Professional za 150 do 210 USD miesięcznie za pięć osób, plus konto u jednego z dostawców WhatsAppa.
 - **Business jest dla osób, które potrzebują kilku kanałów każda.** Zawiera [[commercial.entitlement.business.includedAccountsPerUser]] podłączone konta na użytkownika oraz konta współdzielone z zespołem.
 
-Kredyty AI w chmurze to miesięczny limit na aktywnego użytkownika; kwoty pokazuje [strona z cennikiem](/pricing). W self-hostingu ani edycja open source Vtiger, ani Community Edition Customermates (source-available, do użytku wewnętrznego) nic nie kosztują w opłatach licencyjnych. Płacisz za serwer i czas na aktualizacje, kopie zapasowe i TLS.
+Kredyty AI w chmurze to miesięczny limit na aktywnego użytkownika; kwoty pokazuje [strona z cennikiem](/pricing). Ani edycja self-hosted Vtiger, ani Community Edition Customermates (source-available, do użytku wewnętrznego) nic nie kosztują w opłatach licencyjnych. Płacisz za serwer i czas na aktualizacje, kopie zapasowe i TLS.
 
 ## Gdzie pasuje Customermates
 
@@ -174,7 +174,7 @@ Jeśli używasz tylko części CRM w Vtiger, Customermates jest mniejszym dopaso
 
 **AI, które robi pracę w CRM.** W Customermates Cloud Mate streszcza wątki, przygotowuje szkice odpowiedzi, aktualizuje rekordy i zarządza widokami, korzystając z kredytów AI w chmurze. Przed każdym usunięciem prosi o świeże zatwierdzenie. Wysłanie wiadomości odbywa się bez niego, więc gdy chcesz najpierw przeczytać, każ mu zapisywać szkice. [Rutyny](/docs/app-routines) uruchamiają zapisane polecenie o ustalonej porze lub gdy zmieni się rekord, zawsze jako ich właściciel.
 
-**Twój własny klient AI przez MCP.** [Serwer MCP](/docs/mcp) oferuje [[derived.mcp.tools.total]] narzędzi w każdym planie i w instalacjach self-hosted. Claude, ChatGPT i inni klienci łączą się przez OAuth lub klucz API i działają z uprawnieniami podłączonego użytkownika. Wywołania modelu z Twojego klienta działają u Twojego własnego dostawcy AI i nie zużywają kredytów w chmurze.
+**Twój własny klient AI przez MCP.** [Serwer MCP](/docs/mcp) oferuje do [[derived.mcp.tools.total]] narzędzi w każdym planie i w instalacjach self-hosted. Claude, ChatGPT i inni klienci łączą się przez OAuth lub klucz API i działają z uprawnieniami podłączonego użytkownika. Wywołania modelu z Twojego klienta działają u Twojego własnego dostawcy AI i nie zużywają kredytów w chmurze.
 
 **Self-hosting w dwóch kontenerach.** [Edycja self-hosted](/features/self-hosted) uruchamia bezpłatną Community Edition (Sustainable Use License, nie open source) jako aplikację plus PostgreSQL 16 w Docker Compose.
 
@@ -227,11 +227,11 @@ Tę listę publikuje Customermates. Szczegóły pochodzą ze stron samych dostaw
 
 <Faq>
 <FaqItem question="Czy Vtiger CRM jest darmowy?">
-Dwie jego części są. One Pilot to bezpłatny plan w chmurze dla maksymalnie 10 użytkowników i 3000 rekordów. Edycję open source można pobrać za darmo na licencji Vtiger Public License 1.1, ale serwer prowadzisz sam, a funkcje takie jak e-mail marketing i aplikacje mobilne są dostępne tylko w chmurze. Plany płatne zaczynają się od One Growth za 12 USD za użytkownika miesięcznie, przy rozliczeniu rocznym.
+Dwie jego części są. One Pilot to bezpłatny plan w chmurze dla maksymalnie 10 użytkowników i 3000 rekordów. Edycję self-hosted można pobrać za darmo na licencji Vtiger Public License 1.2, ale serwer prowadzisz sam, a funkcje takie jak e-mail marketing i aplikacje mobilne są dostępne tylko w chmurze. Plany płatne zaczynają się od One Growth za 12 USD za użytkownika miesięcznie, przy rozliczeniu rocznym.
 </FaqItem>
 
 <FaqItem question="Czy istnieje w 100% darmowy CRM?">
-Wolny od opłat licencyjnych, tak. Vtiger One Pilot jest bezpłatny do 10 użytkowników, a edycja bezpłatna Zoho CRM do 3. CRM open source, takie jak SuiteCRM, EspoCRM i edycja open source Vtiger, oraz Community Edition Customermates (source-available, do użytku wewnętrznego) nic nie kosztują w licencji, gdy hostujesz je sam, ale płacisz za serwer i czas na aktualizacje i kopie zapasowe.
+Wolny od opłat licencyjnych, tak. Vtiger One Pilot jest bezpłatny do 10 użytkowników, a edycja bezpłatna Zoho CRM do 3. CRM open source, takie jak SuiteCRM i EspoCRM, edycja self-hosted Vtiger oraz Community Edition Customermates (source-available, do użytku wewnętrznego) nic nie kosztują w licencji, gdy hostujesz je sam, ale płacisz za serwer i czas na aktualizacje i kopie zapasowe.
 </FaqItem>
 
 <FaqItem question="Jaka jest najlepsza alternatywa open source dla Vtiger?">
@@ -239,7 +239,7 @@ To zależy od tego, do czego używasz Vtiger. SuiteCRM jest najbliższy szeroko�
 </FaqItem>
 
 <FaqItem question="Jakie języki obsługuje Customermates?">
-Interfejs aplikacji jest dostępny po angielsku, niemiecku, francusku, włosku, hiszpańsku, portugalsku (brazylijskim), polsku i niderlandzku, a dokumentacja w tych samych ośmiu językach. Kod jest source-available na licencji Sustainable Use License. Dla swojej edycji open source Vtiger podaje ponad 30 języków.
+Interfejs aplikacji jest dostępny po angielsku, niemiecku, francusku, włosku, hiszpańsku, portugalsku (brazylijskim), polsku i niderlandzku, a dokumentacja w tych samych ośmiu językach. Kod jest source-available na licencji Sustainable Use License. Dla swojej edycji self-hosted Vtiger podaje ponad 30 języków.
 </FaqItem>
 
 <FaqItem question="Czy mogę przenieść dane z Vtiger do Customermates?">
@@ -251,4 +251,4 @@ Nie. Customermates obejmuje kontakty, organizacje, szanse sprzedaży, usługi i 
 </FaqItem>
 </Faq>
 
-Szczegóły konkurenta sprawdzone 8 października 2026 na podstawie [strony z cennikiem](https://www.vtiger.com/pricing/), [strony o CRM open source](https://www.vtiger.com/open-source-crm/), [porównania open source z chmurą](https://www.vtiger.com/open-source-vs-cloud/), [centrum bezpieczeństwa](https://www.vtiger.com/security-center/), [integracji z WhatsAppem](https://www.vtiger.com/integrations/whatsapp-integration/) i [FAQ o eksporcie](https://help.vtiger.com/faq/111029577-Can-I-export-records-as-an-Excel-file) Vtiger oraz [SuiteCRM](https://suitecrm.com/), [cennika](https://www.espocrm.com/cloud/) i [strony pobierania](https://www.espocrm.com/download/) EspoCRM, [cennika Zoho CRM](https://www.zoho.com/crm/zohocrm-pricing.html), [cennika Odoo](https://www.odoo.com/pricing) i [strony z edycjami Odoo](https://www.odoo.com/page/editions).
+Szczegóły konkurenta sprawdzone 8 października 2026 na podstawie [strony z cennikiem](https://www.vtiger.com/pricing/), [strony o CRM open source](https://www.vtiger.com/open-source-crm/), [porównania open source z chmurą](https://www.vtiger.com/open-source-vs-cloud/), [centrum bezpieczeństwa](https://www.vtiger.com/security-center/), [integracji z WhatsAppem](https://www.vtiger.com/integrations/whatsapp-integration/) i [FAQ o eksporcie](https://help.vtiger.com/faq/111029577-Can-I-export-records-as-an-Excel-file) Vtiger oraz [SuiteCRM](https://suitecrm.com/), [cennika](https://www.espocrm.com/cloud/) i [strony pobierania](https://www.espocrm.com/download/) EspoCRM, [cennika Zoho CRM](https://www.zoho.com/crm/zohocrm-pricing.html), [cennika Odoo](https://www.odoo.com/pricing) i [strony z edycjami Odoo](https://www.odoo.com/page/editions). Licencję przeczytaliśmy ponownie 23 grudnia 2026.

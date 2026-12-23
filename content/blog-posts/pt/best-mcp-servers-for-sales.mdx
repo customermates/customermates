@@ -11,6 +11,7 @@ blogPost:
   backToBlog: Voltar ao blog
   by: por Benjamin Wagner
   date: 2026-11-12
+  updated: 2026-12-23
   tags:
     - Melhores servidores MCP
     - MCP
@@ -34,12 +35,12 @@ Transparência: o Customermates, um CRM com código-fonte disponível e servidor
   <SummaryItem label="Servidores de CRM">
     HubSpot, Pipedrive e Attio operam servidores remotos próprios, com login
     OAuth, leitura e gravação e, na documentação deles, sem exclusão de
-    registros (o Attio só exclui tarefas e comentários).
+    registros (o Attio só exclui tarefas, comentários e visualizações salvas, verificado em 23 de dezembro de 2026).
   </SummaryItem>
   <SummaryItem label="Organizações grandes">
     Os Salesforce Hosted MCP Servers são os mais controláveis, mas um
-    administrador precisa ativá-los e criar uma External Client App, e é
-    preciso a edição Enterprise ou superior.
+    administrador precisa ativá-los, criar uma External Client App e habilitar
+    a cobrança por uso. Eles começam no Starter Suite.
   </SummaryItem>
   <SummaryItem label="E-mail">
     O servidor do Gmail é uma prévia sem ferramenta de envio. O servidor Work IQ
@@ -67,16 +68,16 @@ O critério é uma equipe pequena que atende clientes diretamente: poucos usuár
 
 | # | Servidor | Ideal para | Onde ele para |
 | --- | --- | --- | --- |
-| 1 | Servidor MCP remoto do HubSpot | Equipes que usam o HubSpot e querem registros, atividades e conversas em um só servidor | Sem exclusão no acesso de gravação documentado; os dados de atividade ficam bloqueados quando os dados sensíveis estão ativados |
+| 1 | Servidor MCP remoto do HubSpot | Equipes que usam o HubSpot e querem registros, atividades e conversas em um só servidor | Só exclui segmentos, nenhum registro (verificado em 23 de dezembro de 2026); os dados de atividade ficam bloqueados quando os dados sensíveis estão ativados |
 | 2 | MCP do Pipedrive | Equipes de vendas focadas no pipeline, em qualquer plano do Pipedrive | A exclusão não está documentada; o uso conta contra os limites de tokens do plano |
-| 3 | MCP do Attio | Um modelo de dados próprio com listas, notas e tarefas | Só exclui tarefas e comentários; uma ferramenta SQL não está em todos os planos |
+| 3 | MCP do Attio | Um modelo de dados próprio com listas, notas e tarefas | Só exclui tarefas, comentários e visualizações salvas (verificado em 23 de dezembro de 2026); uma ferramenta SQL não está em todos os planos |
 | 4 | MCP do Customermates (editor) | Equipes pequenas que atendem clientes e querem as conversas ao lado dos registros, com uma edição Community com hospedagem própria | As ferramentas de mensagens exigem Pro na nuvem; sem permissões em nível de campo; sem sequências, telefonia nem faturamento |
-| 5 | Salesforce Hosted MCP Servers | Organizações que já usam Salesforce e têm administradores | Exige um administrador, uma External Client App e a edição Enterprise ou superior |
+| 5 | Salesforce Hosted MCP Servers | Organizações que já usam Salesforce e têm administradores | Exige um administrador, uma External Client App e cobrança por uso; a partir do Starter Suite |
 | 6 | Microsoft Work IQ MCP | E-mail do Outlook, agenda e Teams dentro de um tenant do Microsoft 365 | Configurado por um administrador global, mais um plano de cobrança por uso no Copilot Studio |
 | 7 | Servidor MCP do Gmail (Google) | Ler threads e redigir respostas no Gmail | Prévia para desenvolvedores; nenhuma ferramenta de envio ou exclusão listada; exige o seu próprio projeto no Google Cloud |
 | 8 | Servidor MCP de instância do n8n | Disparar de um cliente de IA fluxos de trabalho fixos que você montou | Não é uma fonte de dados: só alcança os fluxos que você habilita |
 
-O Customermates fica em quarto, não em primeiro: HubSpot, Pipedrive e Attio passam nas mesmas quatro verificações e têm muito mais usuários. Ele fica acima do Salesforce só pelo critério de equipes pequenas. Se você procura mais CRMs com conector para o Claude, como Close, Breakcold, folk e Zoho CRM, a [classificação de CRMs para o Claude](/blog/claude-crm) cobre todos eles.
+O Customermates fica em quarto, não em primeiro: HubSpot, Pipedrive e Attio passam nas mesmas quatro verificações e têm muito mais usuários. Ele fica acima do Salesforce só pelo critério de equipes pequenas. Se você procura mais CRMs com conector para o Claude, como Close, Breakcold, folk e Zoho CRM, a [classificação de CRMs para o Claude](/blog/claude-crm) cobre todos eles. Para ver 33 CRMs em uma só tabela, consulte [CRM para Claude e ChatGPT](/blog/crm-mcp-servers).
 
 ## Que fatos estão por trás de cada linha? [#facts]
 
@@ -84,9 +85,9 @@ Verificado em 12 de novembro de 2026. «Oficial» significa que o próprio forne
 
 | Servidor | Operador | Hospedagem | Login | Leitura e gravação | Fonte |
 | --- | --- | --- | --- | --- | --- |
-| HubSpot | HubSpot, oficial | Remoto, `https://mcp.hubspot.com` | OAuth com PKCE, como o usuário conectado | Lê registros do CRM, atividades, conversas e conteúdo de marketing; grava registros, atividades, landing pages, posts de blog, campanhas, rascunhos de e-mail, pipelines e propriedades; a exclusão não está documentada | [Guia de integração](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [changelog da disponibilidade geral](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
+| HubSpot | HubSpot, oficial | Remoto, `https://mcp.hubspot.com` | OAuth com PKCE, como o usuário conectado | Lê registros do CRM, atividades, conversas e conteúdo de marketing; grava registros, atividades, landing pages, posts de blog, campanhas, rascunhos de e-mail, pipelines e propriedades; só exclui segmentos, não registros (verificado em 23 de dezembro de 2026) | [Guia de integração](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [changelog da disponibilidade geral](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
 | Pipedrive | Pipedrive, oficial | Remoto, `https://mcp.pipedrive.ai/mcp` | OAuth, como o seu usuário do Pipedrive | Lê negócios, pessoas, organizações, leads e dados do pipeline; cria e atualiza negócios, contatos e atividades, cria e converte leads; a exclusão não está documentada | [Página do recurso](https://www.pipedrive.com/en/features/mcp-server), [anúncio do lançamento](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [guia do ChatGPT](https://support.pipedrive.com/en/article/mcp-chatgpt) |
-| Attio | Attio, oficial | Remoto, `https://mcp.attio.com/mcp` | OAuth, sem chave de API | Busca, lê, cria e atualiza registros, listas, notas, tarefas e comentários; só exclui tarefas e comentários | [Documentação MCP do Attio](https://docs.attio.com/mcp/overview) |
+| Attio | Attio, oficial | Remoto, `https://mcp.attio.com/mcp` | OAuth, sem chave de API | Busca, lê, cria e atualiza registros, listas, notas, tarefas e comentários; só exclui tarefas, comentários e visualizações salvas (verificado em 23 de dezembro de 2026) | [Documentação MCP do Attio](https://docs.attio.com/mcp/overview) |
 | Customermates | Customermates, oficial (nosso próprio produto) | Remoto, na nuvem ou no seu próprio servidor | OAuth com conector personalizado no Claude e no ChatGPT; chave de API para clientes de linha de comando | [[derived.mcp.tools.total]] ferramentas: lê, cria, atualiza e exclui registros nas listas que você configura, além de notas, arquivos e a Base de conhecimento; do Pro em diante na nuvem também lê, redige e envia mensagens | [Referência do MCP](/docs/mcp), [guia do conector personalizado](/docs/connect-custom-connector) |
 | Salesforce | Salesforce, oficial | Remoto, hospedado pela Salesforce | OAuth por meio de uma External Client App com os escopos `mcp_api` e `refresh_token` | `platform/sobject-reads` é somente leitura; `platform/sobject-all` lê, grava e exclui; servidores personalizados são possíveis | [Repositório oficial](https://github.com/forcedotcom/mcp-hosted), [FAQ](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ), [início rápido](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide) |
 | Microsoft Work IQ | Microsoft, oficial | Remoto, um único endpoint, governado por tenant | Microsoft Entra ID | Lê, cria, atualiza e exclui entidades do Microsoft 365, como e-mails, eventos de agenda e chats do Teams; envia e-mails por meio de uma ação | [Visão geral do Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [configuração do tenant](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) |
@@ -105,7 +106,7 @@ O Pipedrive anunciou o servidor em 30 de junho de 2026 para clientes de todos os
 
 ### Attio [#attio]
 
-O Attio hospeda o servidor em `mcp.attio.com/mcp`; você faz login como você mesmo e não precisa de nenhuma chave de API. A documentação cita Claude Desktop, Claude.ai, ChatGPT e Cursor, e diz que as gravações pedem confirmação. Ela não lista nenhuma ferramenta que exclua registros, listas ou notas, e a ferramenta `query-particle-sql` não está disponível em todos os planos de cobrança.
+O Attio hospeda o servidor em `mcp.attio.com/mcp`; você faz login como você mesmo e não precisa de nenhuma chave de API. A documentação cita Claude Desktop, Claude.ai, ChatGPT e Cursor, e diz que as gravações pedem confirmação. Ela não lista nenhuma ferramenta que exclua registros, listas ou notas (só dá para excluir tarefas, comentários e visualizações salvas, verificado em 23 de dezembro de 2026), e a ferramenta `query-particle-sql` não está disponível em todos os planos de cobrança.
 
 ### Customermates [#customermates]
 
@@ -181,7 +182,7 @@ Depende do servidor. O servidor do Gmail, do Google, não lista nenhuma ferramen
 </FaqItem>
 
 <FaqItem question="Os servidores MCP são gratuitos?">
-Os servidores em si não são o principal custo. O do HubSpot está disponível para todas as contas, o do Pipedrive para todos os planos dentro dos limites de tokens e o do Customermates para todos os planos com os limites de requisições do plano gratuito. O da Salesforce exige a edição Enterprise ou superior e cobrança por uso, o Work IQ da Microsoft um plano de cobrança no Copilot Studio, e o seu cliente de IA tem assinatura própria.
+Os servidores em si não são o principal custo. O do HubSpot está disponível para todas as contas, o do Pipedrive para todos os planos dentro dos limites de tokens e o do Customermates para todos os planos com os limites de requisições do plano gratuito. O da Salesforce exige o Starter Suite ou superior e cobrança por uso (verificado em 23 de dezembro de 2026), o Work IQ da Microsoft um plano de cobrança no Copilot Studio, e o seu cliente de IA tem assinatura própria.
 </FaqItem>
 
 <FaqItem question="Os servidores MCP da comunidade são seguros para dados de clientes?">

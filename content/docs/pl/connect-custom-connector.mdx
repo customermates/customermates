@@ -7,7 +7,7 @@ Customermates to CRM z dostępnym kodem źródłowym, zaprojektowany z myślą o
 
 To zalecana ścieżka dla **Claude** (web, aplikacja na komputer i aplikacja mobilna) oraz **ChatGPT**. W CLI lub edytorze (Claude Code, Codex, Cursor, Gemini CLI) użyj zamiast niej [metody z kluczem API](/docs/connect-cli).
 
-> Claude oferuje własne konektory we wszystkich planach (Free, Pro, Max, Ultra, Team, Enterprise); plan Free pozwala na jeden własny konektor (pomoc Anthropic, sprawdzono 3 listopada 2026). W ChatGPT o tym, czy możesz dodać własny serwer MCP, decydują zasady konta i przestrzeni roboczej (pomoc OpenAI, sprawdzono 24 listopada 2026).
+> Claude oferuje własne konektory we wszystkich planach (Free, Pro, Max, Ultra, Team, Enterprise); plan Free pozwala na jeden własny konektor (pomoc Anthropic, sprawdzono 3 listopada 2026). W przypadku ChatGPT OpenAI wymienia dla własnych serwerów MCP plany Business, Enterprise i Edu, a dodatkowo obowiązują zasady konta i przestrzeni roboczej (pomoc OpenAI, sprawdzono 23 grudnia 2026).
 
 ## Jaki adres URL wkleić? [#the-url]
 
@@ -136,7 +136,7 @@ Każde narzędzie, które nie jest tylko do odczytu, zostaw na *Ask*. Pełna lis
 | Klucz API jest odrzucany dla innej `workspace` | Klucz API pozostaje przypisany do przestrzeni roboczej, w której został utworzony | Utwórz klucz w przestrzeni roboczej, w której chcesz pracować; jeden klucz nigdy nie obejmuje dwóch przestrzeni roboczych |
 | Konektor nie wyświetla żadnych narzędzi, a serwer odpowiada HTTP `401` (ChatGPT z nagłówkiem) | Wartość `x-api-key` jest błędna, obcięta, wygasła lub usunięta | Utwórz nowy klucz w [Klucze API i konektory](app:settings/api-keys) i wklej pełne 64 znaki |
 | Każde wywołanie, które odczytuje lub zmienia dane przestrzeni roboczej, kończy się komunikatem „Twoje konto użytkownika jest nieaktywne. Skontaktuj się z administratorem przestrzeni roboczej.” | Twój użytkownik w Customermates ma status **Nieaktywny** | Członek z uprawnieniem **Edycja** do **Użytkownicy i role** ustawia Cię z powrotem na **Aktywny** w [Członkowie](app:settings/members) |
-| Brak opcji „Add custom connector” | Plan Free | ChatGPT wymaga planu płatnego; Claude Free pozwala na jeden własny konektor, więc najpierw usuń inny. Zobacz [metodę CLI](/docs/connect-cli) |
+| Brak opcji „Add custom connector” | Plan lub zasady przestrzeni roboczej | Claude Free pozwala na jeden własny konektor, więc najpierw usuń inny. W przypadku ChatGPT OpenAI wymienia plany Business, Enterprise i Edu. Zobacz [metodę CLI](/docs/connect-cli) |
 | Zatwierdzone, ale nic się nie łączy | Zatwierdzasz z innego konta | Zaloguj się na właściwe konto Customermates i spróbuj ponownie |
 | „Tool not found” | Nieaktualna pamięć podręczna konektora | Usuń konektor i dodaj go ponownie |
 | Serwer odrzuca aktualizację relacji | Brakuje identyfikatora relacji lub jej końca albo jest niedostępny | Poproś agenta, aby odczytał `get_record_model`, a potem użył `mutate_crm_record` z `link` lub `unlink` |
@@ -145,7 +145,7 @@ Każde narzędzie, które nie jest tylko do odczytu, zostaw na *Ask*. Pełna lis
 
 ## W planie darmowym albo w CLI? [#on-a-free-plan-or-in-a-cli]
 
-W ChatGPT o własnych serwerach MCP decydują zasady konta i przestrzeni roboczej (Claude Free pozwala na jeden), a klienci CLI i edytory w ogóle nie korzystają z przepływu konektora. Obie te grupy uwierzytelniają się kluczem API: zobacz [CLI i edytory](/docs/connect-cli). Claude Desktop w planie darmowym może użyć [wariantu z plikiem konfiguracji](/docs/connect-cli#claude-desktop-config-file).
+W przypadku ChatGPT OpenAI wymienia dla własnych serwerów MCP plany Business, Enterprise i Edu (Claude Free pozwala na jeden), a klienci CLI i edytory w ogóle nie korzystają z przepływu konektora. Obie te grupy uwierzytelniają się kluczem API: zobacz [CLI i edytory](/docs/connect-cli). Claude Desktop w planie darmowym może użyć [wariantu z plikiem konfiguracji](/docs/connect-cli#claude-desktop-config-file).
 
 ## Dalej [#next]
 

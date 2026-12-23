@@ -1,5 +1,5 @@
 ---
-title: "CRM with API: REST, Webhooks, MCP and OpenAPI"
+title: "CRM with API: Headless CRM over REST, Webhooks and MCP"
 description: "Customermates has a REST API with an OpenAPI 3.1 spec and MCP on every plan, plus signed webhooks on paid plans and self-hosted."
 featureName: CRM API
 
@@ -38,7 +38,7 @@ sections:
         description: "Bulk writes take up to 100 records per request. No OR across filter rules, no per-key scopes."
 
 hero:
-  title: "Let your AI agent and your tools follow up from the same client records"
+  title: "CRM with API: your AI agent and your tools follow up from the same client records"
   description: "Your AI client reads a client's record and updates the next step through MCP. Your other systems read and write the same records over REST and signed webhooks. Same permissions; REST and MCP on every plan, webhooks on paid plans and self-hosted."
   buttonLeftText: "Start your [[commercial.trial.days]]-day trial"
   buttonLeftHref: /auth/signup?job=agent
@@ -56,7 +56,7 @@ cta:
   hint: "✓ No credit card required ✓ First [[commercial.trial.days]] days free"
 ---
 
-Customermates is a CRM with an open REST API on every plan, from Starter at [[commercial.price.starter.monthly]] per user per month, and in the free self-hosted edition. You authenticate with an API key in the `x-api-key` header, the full schema is an OpenAPI 3.1 document at `/api/v1/openapi`, and, on paid plans and self-hosted, [[derived.webhooks.events.total]] webhook events tell your systems when something changes. There is no separate developer plan and no paid API add-on.
+Customermates is a CRM with an open REST API on every plan, the Free plan for one person included, and in the free self-hosted edition. You authenticate with an API key in the `x-api-key` header, the full schema is an OpenAPI 3.1 document at `/api/v1/openapi`, and, on paid plans and self-hosted, [[derived.webhooks.events.total]] webhook events tell your systems when something changes. There is no separate developer plan and no paid API add-on.
 
 Customermates is a source-available, AI-native CRM built in Germany for small client-facing teams. The API matters to two kinds of readers: a developer who wants to sync the CRM with another system, and a team that wants an AI client such as Claude or ChatGPT to update records. The first uses REST and webhooks. The second uses the MCP endpoint, which sits on the same permissions; the [CRM MCP server](/features/claude-crm) page shows what Claude does with it.
 
@@ -126,11 +126,25 @@ The MCP endpoint at `/api/v1/mcp` gives an external AI client [[derived.mcp.tool
 
 Mate, the assistant inside Customermates Cloud, is a separate feature. It runs on hosted AI credits and needs no API key. Self-hosted installations have MCP but no Mate.
 
+## Can you use Customermates as a headless CRM?
+
+A headless CRM is a CRM that your own app, script or AI agent works with directly, through an API or an MCP server, while nobody has to open the CRM's own screens. Customermates has a full interface, and you can leave it closed:
+
+| What a headless setup needs | What does it in Customermates |
+|---|---|
+| Your own app reads and writes records | REST routes for every list, including the lists you add yourself |
+| Code sets up the data model | `POST /api/v1/model/discover`, `/read`, `/preview` and `/apply` |
+| An AI agent is the user | The MCP server, with the role of the person who connected it |
+| Your app learns about changes | Webhooks with the value before and after, on paid plans and self-hosted |
+| The database stays with you | The self-hosted Community Edition with PostgreSQL |
+
+Two limits to plan for: every key acts as a member of the workspace, so there is no service account outside the member list, and there are no per-key scopes. If you never want an interface at all, a database with your own backend is simpler. A headless CRM pays off when some people click, others ask Claude, and a script writes the rest, all on the same records.
+
 ## What the API does not do
 
 - **No PUT or PATCH on records.** Every record change is a `POST` to `/api/v1/records/mutate`.
 - **No OR across filter rules.** Filter rules combine with AND. For OR, run two queries or use the `in` operator on one field.
-- **No published request quota.** A busy workspace answers `429` with a `Retry-After` header. Split bulk jobs into batches of 100.
+- **No published request quota on paid plans.** The Free plan allows [[commercial.limit.free.apiRequestsPerMinute]] requests per minute and [[commercial.limit.free.apiRequestsPerDay]] per day per workspace. A busy workspace answers `429` with a `Retry-After` header. Split bulk jobs into batches of 100.
 - **No CSV export endpoint and no whole-account export.** The app imports Excel, CSV and JSON files and exports XLSX and JSON, one list at a time. Anything larger runs through your own API script.
 - **No inbox and no Mate when self-hosted.** The REST record routes, webhooks and MCP work there; the messaging routes need Customermates Cloud on Pro or higher.
 
@@ -146,7 +160,7 @@ Customermates publishes this page. The figures below come from each vendor's own
 | [Pipedrive](https://www.pipedrive.com/en/features/crm-api) | Every plan includes an API token | [Daily token budget](https://pipedrive.readme.io/docs/core-api-concepts-rate-limiting): 30,000 base tokens times a plan multiplier times seats |
 | [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html) | Yes, Free edition included | Credits per 24 hours: 5,000 on Free, more per user on paid editions |
 | [EspoCRM](https://docs.espocrm.com/development/api/) | Yes, including the [free self-hosted edition](https://www.espocrm.com/) | API key, HMAC or basic auth through dedicated API users whose roles set what they can do |
-| Customermates | Every plan and self-hosted | No published quota; bulk routes take 100 records per request |
+| Customermates | Every plan, Free included, and self-hosted | Free: [[commercial.limit.free.apiRequestsPerMinute]] requests per minute and [[commercial.limit.free.apiRequestsPerDay]] per day per workspace; no published quota on paid plans; bulk routes take 100 records per request |
 
 Choose HubSpot or Zoho CRM if you want a free hosted plan with API access and your integration fits within their published call limits. Choose Pipedrive if a daily budget that grows with plan and seats suits your volume. Choose EspoCRM if you want a self-hosted open-source CRM with separate API users and their own roles. Customermates fits a small team that wants the record API, webhooks and an MCP endpoint for AI clients at the price of the CRM itself, with a Community Edition it can self-host. It does not fit if you need per-key scopes or, in Customermates Cloud, an API user that does not take a paid seat.
 
@@ -162,7 +176,7 @@ It is the programmatic way into the CRM's data. Another program sends HTTP reque
 There is no single answer. Check four things against your project: whether the API is on the plan you will actually buy, how calls are metered, whether webhooks include what changed, and whether there is a machine-readable spec. For a small team, an API on the entry plan with an OpenAPI document and signed webhooks usually matters more than the size of the endpoint catalog.
 </FaqItem>
 <FaqItem question="What is the best free CRM with API integration?">
-HubSpot and Zoho CRM both have free hosted plans with metered API access, and EspoCRM offers a free self-hosted edition with a REST API. The self-hosted Community Edition of Customermates is free for your own business (source-available, not open source) and includes the REST API, webhooks and MCP, but no inbox and no Mate, and you run the server yourself. See [self-hosting](/features/self-hosted).
+HubSpot and Zoho CRM both have free hosted plans with metered API access, and EspoCRM offers a free self-hosted edition with a REST API. The Free plan of Customermates Cloud includes the API for one person, with [[commercial.limit.free.apiRequestsPerDay]] requests a day. The self-hosted Community Edition of Customermates is free for your own business (source-available, not open source) and includes the REST API, webhooks and MCP, but no inbox and no Mate, and you run the server yourself. See [self-hosting](/features/self-hosted).
 </FaqItem>
 <FaqItem question="Can I limit an API key to read-only?">
 No. A key has exactly the permissions of the user who owns it. Create the key under a member with a restricted role if an integration should only read.

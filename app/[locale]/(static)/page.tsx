@@ -103,7 +103,7 @@ export default async function HomePage({ params }: StaticLocaleProps) {
 
       <HomepageClosing {...cta} eyebrow={closingEyebrow} />
 
-      <Footer />
+      <Footer directoryListings />
     </div>
   );
 }

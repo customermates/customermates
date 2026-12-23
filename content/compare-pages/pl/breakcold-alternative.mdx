@@ -72,8 +72,8 @@ comparison:
   - title: AI i automatyzacja
     features:
       - name: Serwer MCP
-        source: "W każdym planie i w self-hostingu, [[derived.mcp.tools.total]] narzędzi"
-        competitor: W każdym planie, 62 narzędzia, w tym narzędzia wysyłające wiadomości na jego kanałach
+        source: "W każdym planie i w self-hostingu, do [[derived.mcp.tools.total]] narzędzi"
+        competitor: W każdym planie, 62 narzędzia na stronie produktu i 73 w dokumentacji, w tym narzędzia wysyłające wiadomości na jego kanałach
       - name: AI w aplikacji
         source: Mate i Rutyny (Customermates Cloud, hostowane kredyty AI)
         competitor: Chief of Staff w każdym planie, z tygodniową pulą AI na miejsce
@@ -140,7 +140,7 @@ Breakcold określa się jako „the AI Native CRM for modern salespeople and AI 
 - **Jedna skrzynka dla pięciu kanałów.** E-mail przez Gmaila, Outlook lub IMAP, wiadomości prywatne z LinkedIn, InMaile, zaproszenia do kontaktów i wątki Sales Navigator, czaty WhatsApp 1:1 i grupowe oraz wiadomości prywatne i grupy na Telegramie, każde dopasowane do rekordu. Strumień postów z LinkedIn Twoich potencjalnych klientów pozwala polubić, skomentować i napisać wiadomość prosto z szansy sprzedaży.
 - **Wzbogacanie danych i rozmowy.** Wzbogacanie danych osób i firm jest w każdym planie, a Breakcold podaje, że uzupełnia ponad 50 punktów danych. Nagrywanie rozmów z podsumowaniami i rejestrator spotkań dla Zooma i Google Meet też są w każdym planie.
 - **Chief of Staff.** Każdy plan zawiera asystenta AI, który rozmawia z Twoim CRM, przesuwa pipeline'y na podstawie tego, co powiedziano, przygotowuje odpowiedzi na każdym kanale i pisze tygodniowy raport. Pięciu specjalistów podejmuje pojedyncze zadania, wśród nich planer follow-upów, który wyłapuje ucichłe rozmowy i przygotowuje follow-up. W trybie Ask każdy e-mail, każda wiadomość i każda zmiana czeka na karcie zatwierdzenia, a pojedyncze akcje można przełączyć na Auto.
-- **MCP.** Strona MCP Breakcold podaje 62 narzędzia, w tym narzędzia wysyłające wiadomości i odpowiadające na jego kanałach, OAuth dla klientów końcowych i Agent Skill na licencji MIT.
+- **MCP.** Strona produktu Breakcold podaje 62 narzędzia, a [dokumentacja](https://docs.breakcold.com/api/mcp-tools) wymienia 73 (policzono 23 grudnia 2026), w tym narzędzia wysyłające wiadomości i odpowiadające na jego kanałach. Breakcold oferuje OAuth dla klientów końcowych i Agent Skill na licencji MIT.
 - **Agencje.** Jedna przestrzeń robocza jest w cenie, a każda kolejna kosztuje 10 USD miesięcznie, więc klient może mieć własną przestrzeń.
 
 Jeśli ta lista opisuje Twój sposób pracy, zmiana narzędzia prawdopodobnie kosztowałaby Cię więcej, niż by przyniosła.
@@ -185,7 +185,7 @@ Customermates to nasz produkt, więc sprawdź każdy punkt w jego własnej dokum
 
 **Następny krok przy każdym kliencie.** Dodaj pole daty, np. „Następny kontakt”, do kontaktów lub szans sprzedaży, posortuj po nim zapisany widok i dodaj widżet Nadchodzące do pulpitu. Prowadzi przez to [poradnik o follow-upach](/features/follow-up). Automatyzacja na tej dacie może Ci przypomnieć albo otwierasz listę.
 
-**AI, które przygotowuje za Ciebie.** W Customermates Cloud Mate streszcza wątki, przygotowuje szkice odpowiedzi, aktualizuje rekordy i buduje widoki, korzystając z hostowanych kredytów AI: miesięcznego limitu na aktywnego użytkownika, podanego na [stronie cennika](/pricing). Rutyny uruchamiają zapisaną instrukcję według harmonogramu lub gdy rekord się zmieni. Mate wysyła wiadomość bez pytania, gdy każesz mu ją wysłać, więc proś o szkice, gdy chcesz najpierw sprawdzić. Wolisz Claude lub ChatGPT? Podłącz go do [serwera MCP](/docs/mcp), z [[derived.mcp.tools.total]] narzędzi w każdym planie, także w Free, i w instalacjach self-hosted. Wywołania modelu działają wtedy u Twojego dostawcy AI, a nasz [poradnik o CRM z Claude](/blog/claude-crm) pokazuje, jak wypadają te opcje.
+**AI, które przygotowuje za Ciebie.** W Customermates Cloud Mate streszcza wątki, przygotowuje szkice odpowiedzi, aktualizuje rekordy i buduje widoki, korzystając z hostowanych kredytów AI: miesięcznego limitu na aktywnego użytkownika, podanego na [stronie cennika](/pricing). Rutyny uruchamiają zapisaną instrukcję według harmonogramu lub gdy rekord się zmieni. Mate wysyła wiadomość bez pytania, gdy każesz mu ją wysłać, więc proś o szkice, gdy chcesz najpierw sprawdzić. Wolisz Claude lub ChatGPT? Podłącz go do [serwera MCP](/docs/mcp), z maksymalnie [[derived.mcp.tools.total]] narzędziami w każdym planie, także w Free, i w instalacjach self-hosted. Wywołania modelu działają wtedy u Twojego dostawcy AI, a nasz [poradnik o CRM z Claude](/blog/claude-crm) pokazuje, jak wypadają te opcje.
 
 **Source-available i wybór hostingu.** Community Edition (Sustainable Use License) działa z Docker Compose i PostgreSQL 16, razem z REST, webhookami i MCP. [Instalacja self-hosted](/features/self-hosted) nie ma skrzynki odbiorczej, Mate ani hostowanych kredytów. W Customermates Cloud baza danych jest skonfigurowana w regionie AWS Frankfurt, dostępna jest [umowa DPA](/dpa), a podmioty podprzetwarzające, w tym dostawcy z USA, są wymienione na stronach prawnych. Customermates nie posiada żadnej certyfikacji zgodności.
 
@@ -226,7 +226,7 @@ Każdy wspólnik ma też rutynę do poniedziałkowego follow-upu. Rutyna działa
 
 Podstawy obejmują kroki przejścia pokazane nad artykułem. Trzy szczegóły dotyczą właśnie przejścia z Breakcold:
 
-- **Wyciągnięcie danych.** [Dokumentacja API](https://docs.breakcold.com/api/overview) Breakcold opisuje REST API do rekordów, zadań, notatek i workflowów skrzynki. Na breakcold.com nie znaleźliśmy przewodnika o eksporcie, a jego centrum pomocy było niedostępne 10 listopada 2026, więc poszukaj eksportu w aplikacji albo zapytaj wsparcie Breakcold, zanim zaplanujesz przejście.
+- **Wyciągnięcie danych.** [Dokumentacja API](https://docs.breakcold.com/api/overview) Breakcold opisuje REST API do rekordów, zadań, notatek i workflowów skrzynki. Według [umowy powierzenia przetwarzania danych](https://www.breakcold.com/legal/data-processing-addendum) uprawnieni użytkownicy mogą też wyeksportować do CSV obsługiwane rekordy CRM i wybrane pola, do 10 000 rekordów i 8 MiB na eksport; większe zbiory wymagają kilku eksportów.
 - **Import.** Customermates czyta eksport listy w JSON oraz pliki .xlsx, .xls i .csv przez Dodaj z pliku, do 10 MiB i 5000 niepustych wierszy na arkusz. Najpierw zaimportuj organizacje, potem kontakty, na końcu szanse sprzedaży. Kolumny powiązań dopasowują rekordy po nazwie, a nowe kontakty wymagają imienia i nazwiska. Przypisz adresy e-mail i numery telefonów do pola Dane kontaktowe kontaktu. Limity są w [przewodniku po rekordach](/docs/app-records).
 - **Rozmowy.** Połączenie LinkedIn, Gmaila lub WhatsApp w Customermates uruchamia import historii w tle, więc dawne wątki pojawiają się przy kontaktach, których adres lub profil się zgadza. Resztę powiąż raz ręcznie.
 
@@ -261,7 +261,7 @@ Tak, według jego strony CRM dla LinkedIn: wiadomości prywatne, InMaile, zapros
 </FaqItem>
 
 <FaqItem question="Czy Breakcold ma serwer MCP jak Customermates?">
-Tak. Strona MCP Breakcold podaje 62 narzędzia, OAuth dla klientów końcowych i narzędzia wysyłające wiadomości i odpowiadające na jego kanałach. Customermates zawiera serwer MCP z [[derived.mcp.tools.total]] narzędzi w każdym planie i w instalacjach self-hosted, więc Claude, ChatGPT lub inny klient MCP może czytać i aktualizować CRM.
+Tak. Dokumentacja Breakcold podaje 73 narzędzia, OAuth dla klientów końcowych i narzędzia wysyłające wiadomości i odpowiadające na jego kanałach. Customermates zawiera serwer MCP z maksymalnie [[derived.mcp.tools.total]] narzędziami w każdym planie i w instalacjach self-hosted, więc Claude, ChatGPT lub inny klient MCP może czytać i aktualizować CRM.
 </FaqItem>
 
 <FaqItem question="Gdzie Breakcold przechowuje dane?">
@@ -269,7 +269,7 @@ Breakcold oferuje regiony USA i UE. Jego polityka prywatności mówi, że nie ob
 </FaqItem>
 </Faq>
 
-Dane konkurenta sprawdzone 10 listopada 2026 na [stronie cenowej](https://www.breakcold.com/pricing), [stronie funkcji](https://www.breakcold.com/features), [stronie MCP](https://www.breakcold.com/crm-mcp), [stronie CRM dla LinkedIn](https://www.breakcold.com/crm/crm-for-linkedin), w [polityce prywatności](https://www.breakcold.com/legal/privacy), [umowie powierzenia przetwarzania danych](https://www.breakcold.com/legal/data-processing-addendum) i [dokumentacji API](https://docs.breakcold.com/api/overview) Breakcold. Pozycje o folk i Attio pochodzą z naszych własnych stron porównawczych, sprawdzonych 8 października 2026.
+Dane konkurenta sprawdzone 10 listopada 2026 na [stronie cenowej](https://www.breakcold.com/pricing), [stronie funkcji](https://www.breakcold.com/features), [stronie MCP](https://www.breakcold.com/crm-mcp), [stronie CRM dla LinkedIn](https://www.breakcold.com/crm/crm-for-linkedin), w [polityce prywatności](https://www.breakcold.com/legal/privacy), [umowie powierzenia przetwarzania danych](https://www.breakcold.com/legal/data-processing-addendum) i [dokumentacji API](https://docs.breakcold.com/api/overview) Breakcold. Pozycje o folk i Attio pochodzą z naszych własnych stron porównawczych, sprawdzonych 8 października 2026. Limity eksportu z umowy powierzenia przetwarzania danych odczytano ponownie 23 grudnia 2026.
 
 ## Podsumowanie
 

@@ -4,7 +4,7 @@ description: "Twenty-CRM-Alternative im Vergleich: eigene Objekte, Preis pro Nut
 competitorName: Twenty
 
 relatedHrefs:
-  - /compare/attio-alternative
+  - /blog/open-source-crm
   - /compare/espocrm-alternative
   - /features/unified-inbox
   - /features/self-hosted
@@ -16,7 +16,7 @@ sections:
     - title: "Antworten von Mate entworfen"
       description: "In Customermates Cloud fasst Mate Verläufe aus jedem Kanal zusammen, entwirft Antworten, aktualisiert Datensätze und legt Ansichten an. Sie prüfen, bearbeiten und senden."
     - title: "Ihr eigener KI-Client über MCP"
-      description: "Der MCP-Server bietet [[derived.mcp.tools.total]] Tools in jedem Tarif und bei selbst gehosteten Installationen, sodass Claude oder ChatGPT das CRM im Rahmen Ihrer Berechtigungen lesen und aktualisieren können."
+      description: "Der MCP-Server bietet bis zu [[derived.mcp.tools.total]] Tools in jedem Tarif und bei selbst gehosteten Installationen, sodass Claude oder ChatGPT das CRM im Rahmen Ihrer Berechtigungen lesen und aktualisieren können."
   switchSteps: true
 
 hero:
@@ -88,8 +88,8 @@ comparison:
   - title: KI & Zugriff
     features:
       - name: MCP-Server
-        source: "Jeder Tarif und Self-Hosting, [[derived.mcp.tools.total]] Werkzeuge"
-        competitor: Jeder Cloud-Workspace, Verbindung per OAuth
+        source: "Jeder Tarif und Self-Hosting, bis zu [[derived.mcp.tools.total]] Werkzeuge"
+        competitor: Cloud und Self-Hosting, Anmeldung per OAuth oder API-Schlüssel
       - name: KI in der App
         source: Mate und Routinen (Customermates Cloud, gehostete KI-Credits)
         competitor: KI-Agenten und Workflows
@@ -137,7 +137,7 @@ Twenty nennt sich auf GitHub „the open alternative to Salesforce, designed for
 
 **Zugriffsrechte für wachsende Teams.** Organization (39 $ pro Nutzer und Monat, jährlich abgerechnet) ergänzt Berechtigungen auf Feld- und Zeilenebene, Single Sign-On per SAML/OIDC, eine eigene Domain und bevorzugten Support. Enterprise beginnt bei 50.000 $ pro Jahr und bringt Single-Tenant-Isolation, IP-Freigabelisten und SCIM-Provisionierung.
 
-**KI und Schnittstellen.** Workflows und KI-Agenten sind in jedem Tarif enthalten. Jeder Cloud-Workspace hat einen MCP-Server, den Claude, ChatGPT oder Cursor per OAuth verbinden. REST- und GraphQL-API sowie Webhooks gehören dazu.
+**KI und Schnittstellen.** Workflows und KI-Agenten sind in jedem Tarif enthalten. Twenty dokumentiert seinen MCP-Server für Twenty Cloud und für selbst gehostete Installationen. Claude, ChatGPT oder Cursor erreichen ihn unter `/mcp` auf der Adresse der jeweiligen Installation und melden sich per OAuth oder API-Schlüssel an. REST- und GraphQL-API sowie Webhooks gehören dazu.
 
 **Lizenz und Betrieb.** Das Repository steht überwiegend unter der AGPLv3; Dateien mit dem Kommentar `/* @license Enterprise */` fallen unter eine kommerzielle Lizenz, einige Pakete wie die SDKs unter MIT. Den Open-Source-Kern von Twenty selbst zu hosten ist kostenlos. Twenty Cloud läuft auf AWS in Frankfurt, und in seinen rechtlichen FAQ gibt Twenty SOC-2-Konformität an.
 
@@ -178,7 +178,7 @@ Twenty ist Open Source; Customermates ist quellverfügbar: Sie können den Code 
 
 **Mate in Customermates Cloud.** Mate fasst Verläufe aus allen Kanälen zusammen, entwirft Antworten, aktualisiert Datensätze und legt Ansichten an. Mate nutzt gehostete KI-Credits; das monatliche Kontingent pro aktivem Nutzer steht auf der [Preisseite](/pricing). Löschungen und einige Verwaltungsaktionen warten jedes Mal auf eine neue Freigabe; das Senden einer Nachricht nicht. Wenn Sie vorher lesen möchten, bitten Sie Mate also, Entwürfe zu speichern. Routinen führen eine gespeicherte Anweisung nach Zeitplan oder bei einer Datensatzänderung aus, jeweils als ihr Eigentümer mit dessen Kanälen.
 
-**Ihr eigener KI-Client über MCP.** Der [MCP-Server](/docs/mcp) bietet [[derived.mcp.tools.total]] Werkzeuge in jedem Tarif und bei Self-Hosting. Claude, ChatGPT oder ein anderer MCP-Client läuft dann über Ihren eigenen KI-Anbieter.
+**Ihr eigener KI-Client über MCP.** Der [MCP-Server](/docs/mcp) bietet bis zu [[derived.mcp.tools.total]] Werkzeuge in jedem Tarif und bei Self-Hosting. Claude, ChatGPT oder ein anderer MCP-Client läuft dann über Ihren eigenen KI-Anbieter.
 
 **Einsehbarer Quellcode mit Wahl beim Betrieb.** Die Community Edition läuft mit Docker Compose auf Ihrem eigenen Server, mit REST, Webhooks und MCP. Eine [selbst gehostete Installation](/features/self-hosted) hat keinen Posteingang, kein Mate und keine gehosteten Credits. In Customermates Cloud ist die Datenbank in der AWS-Region Frankfurt konfiguriert, ein AVV ist verfügbar, und die Unterauftragsverarbeiter, auch solche aus den USA, stehen auf den Rechtsseiten.
 
@@ -243,7 +243,7 @@ Nicht laut der eigenen Dokumentation, die E-Mail und Kalender beschreibt. Eine A
 </FaqItem>
 
 <FaqItem question="Hat Twenty einen MCP-Server?">
-Ja. Laut Twenty hat jeder Cloud-Workspace einen eigenen MCP-Server, den Sie per OAuth verbinden. Customermates enthält einen MCP-Server mit [[derived.mcp.tools.total]] Werkzeugen in jedem Tarif und bei Self-Hosting.
+Ja. Twenty dokumentiert seinen MCP-Server für Twenty Cloud und für selbst gehostete Installationen, erreichbar unter `/mcp` auf der Adresse der jeweiligen Installation, mit Anmeldung per OAuth oder API-Schlüssel. Customermates enthält einen MCP-Server mit bis zu [[derived.mcp.tools.total]] Werkzeugen in jedem Tarif und bei Self-Hosting.
 </FaqItem>
 
 <FaqItem question="Welches Open-Source-CRM ist die beste Alternative zu Twenty?">
@@ -255,4 +255,4 @@ Twenty Cloud läuft laut den rechtlichen FAQ von Twenty auf AWS-Servern in Frank
 </FaqItem>
 </Faq>
 
-Angaben zu Wettbewerbern am 13. November 2026 geprüft anhand von Twentys [Preisseite](https://twenty.com/pricing), [E-Mail- und Kalender-Leitfaden](https://docs.twenty.com/user-guide/calendar-emails/overview), [Export-Leitfaden](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), [Docker-Compose-Leitfaden](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), [rechtlichen FAQ](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), [Lizenz](https://github.com/twentyhq/twenty/blob/main/LICENSE), [GitHub-Repository](https://github.com/twentyhq/twenty) und [Repository der WhatsApp-App von Next Page Technologies](https://github.com/nextpagetech/twenty-whatsapp) sowie anhand von [EspoCRMs Preisseite](https://www.espocrm.com/cloud/) und [Repository](https://github.com/espocrm/espocrm), [Attios Preisseite](https://attio.com/pricing) und [folks Preisseite](https://www.folk.app/pricing).
+Angaben zu Wettbewerbern am 13. November 2026 geprüft anhand von Twentys [Preisseite](https://twenty.com/pricing), [E-Mail- und Kalender-Leitfaden](https://docs.twenty.com/user-guide/calendar-emails/overview), [Export-Leitfaden](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), [Docker-Compose-Leitfaden](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), [rechtlichen FAQ](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), [Lizenz](https://github.com/twentyhq/twenty/blob/main/LICENSE), [GitHub-Repository](https://github.com/twentyhq/twenty) und [Repository der WhatsApp-App von Next Page Technologies](https://github.com/nextpagetech/twenty-whatsapp) sowie anhand von [EspoCRMs Preisseite](https://www.espocrm.com/cloud/) und [Repository](https://github.com/espocrm/espocrm), [Attios Preisseite](https://attio.com/pricing) und [folks Preisseite](https://www.folk.app/pricing). Die [MCP-Dokumentation von Twenty](https://docs.twenty.com/user-guide/ai/capabilities/mcp) wurde am 23. Dezember 2026 gelesen.

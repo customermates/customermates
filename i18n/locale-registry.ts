@@ -199,8 +199,13 @@ function normalizedRoutePath(routePath: string): string {
   return trimmed === "" ? "/" : trimmed.toLowerCase();
 }
 
+export const CONTENT_LOCALES_BY_PATH: Readonly<Record<string, readonly ContentLocale[]>> = {
+  "/blog/crm-for-independent-consultants": ["de", "en"],
+  "/blog/crm-with-linkedin-and-email": ["de", "en"],
+};
+
 export function isMarketingPathPublished(locale: unknown, routePath: string): locale is MarketingLocale {
-  if (isContentLocale(locale)) return true;
+  if (isContentLocale(locale)) return CONTENT_LOCALES_BY_PATH[normalizedRoutePath(routePath)]?.includes(locale) ?? true;
   if (!isPartialMarketingLocale(locale)) return false;
   const paths = marketingPathsOf(locale);
   return paths !== "all" && paths.includes(normalizedRoutePath(routePath));

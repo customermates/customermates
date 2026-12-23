@@ -21,6 +21,14 @@ type Props = {
   templatesInNav?: boolean;
 };
 
+const positionByVisit = new Map<string, number>();
+
+function visitOf(pathname: string): string | undefined {
+  const { navigation } = window as Window & { navigation?: { currentEntry?: { key: string } | null } };
+  const historyEntry = navigation?.currentEntry?.key;
+  return historyEntry && `${historyEntry} ${pathname}`;
+}
+
 function linkedSection(): HTMLElement | null {
   const id = window.location.hash.slice(1);
 
@@ -45,21 +53,32 @@ export function PublicScrollport({
   const pathname = usePathname();
   const scrollportRef = useRef<HTMLDivElement>(null);
   const shownPathname = useRef<string | null>(null);
+  const shownVisit = useRef<string | undefined>(undefined);
 
   useLayoutEffect(() => {
     const scrollport = scrollportRef.current;
     if (!scrollport || shownPathname.current === pathname) return;
 
-    if (shownPathname.current !== null) scrollport.scrollTo({ behavior: "instant", top: 0 });
+    shownVisit.current = visitOf(pathname);
+    const leftAt = shownVisit.current ? positionByVisit.get(shownVisit.current) : undefined;
+    if (leftAt !== undefined || shownPathname.current !== null)
+      scrollport.scrollTo({ behavior: "instant", top: leftAt ?? 0 });
     shownPathname.current = pathname;
-    if (scrollport.scrollTop === 0) linkedSection()?.scrollIntoView({ behavior: "instant" });
+    if (leftAt === undefined && scrollport.scrollTop === 0) linkedSection()?.scrollIntoView({ behavior: "instant" });
+    if (shownVisit.current) positionByVisit.set(shownVisit.current, scrollport.scrollTop);
   }, [pathname]);
+
+  function rememberPosition(event: React.UIEvent<HTMLDivElement>) {
+    for (const visit of [shownVisit.current, visitOf(pathname)])
+      if (visit) positionByVisit.set(visit, event.currentTarget.scrollTop);
+  }
 
   return (
     <div
       ref={scrollportRef}
       data-public-scrollport
       className="relative flex h-svh flex-col overflow-y-auto bg-background [--table-sticky-top:4rem] [--toc-sticky-top:4rem] [--toc-anchor-offset:5rem] xl:[--table-sticky-top:3.5rem] xl:[--toc-sticky-top:3.5rem] xl:[--toc-anchor-offset:4.5rem]"
+      onScroll={rememberPosition}
     >
       <header className="sticky top-0 z-50 flex shrink-0 flex-col bg-background">
         <PublicNavbar

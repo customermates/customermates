@@ -29,6 +29,7 @@ export const blogSchema = frontmatterSchema.extend({
     followup: articleOfferSchema,
     inbox: articleOfferSchema,
     pricing: articleOfferSchema,
+    selfhosted: articleOfferSchema,
   }),
   title: z.string(),
 });

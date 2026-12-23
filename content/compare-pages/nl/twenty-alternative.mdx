@@ -4,7 +4,7 @@ description: "Twenty CRM alternatief vergeleken: eigen objecten, prijs per gebru
 competitorName: Twenty
 
 relatedHrefs:
-  - /compare/attio-alternative
+  - /blog/open-source-crm
   - /compare/espocrm-alternative
   - /features/unified-inbox
   - /features/self-hosted
@@ -16,7 +16,7 @@ sections:
     - title: "Antwoorden als concept van Mate"
       description: "In Customermates Cloud maakt Mate samenvattingen van gesprekken op elk kanaal, schrijft conceptantwoorden, werkt records bij en bouwt weergaven. Jij kijkt na, past aan en verstuurt."
     - title: "Je eigen AI-client via MCP"
-      description: "De MCP-server biedt [[derived.mcp.tools.total]] tools in elk abonnement en bij zelf gehoste installaties, zodat Claude of ChatGPT het CRM binnen jouw rechten kan lezen en bijwerken."
+      description: "De MCP-server biedt maximaal [[derived.mcp.tools.total]] tools in elk abonnement en bij zelf gehoste installaties, zodat Claude of ChatGPT het CRM binnen jouw rechten kan lezen en bijwerken."
   switchSteps: true
 
 hero:
@@ -88,8 +88,8 @@ comparison:
   - title: AI & toegang
     features:
       - name: MCP-server
-        source: "Elk abonnement en zelf gehost, [[derived.mcp.tools.total]] tools"
-        competitor: Elke Cloud-werkruimte, verbonden via OAuth
+        source: "Elk abonnement en zelf gehost, maximaal [[derived.mcp.tools.total]] tools"
+        competitor: Cloud en zelf gehost, via OAuth of een API-sleutel
       - name: AI in de app
         source: Mate en routines (Customermates Cloud, gehoste AI-credits)
         competitor: AI-agents en workflows
@@ -137,7 +137,7 @@ Twenty noemt zichzelf "the open alternative to Salesforce, designed for AI" en z
 
 **Toegangsbeheer voor groeiende teams.** Organization ($39 per gebruiker per maand, jaarlijks betaald) voegt rechten op veld- en rijniveau, SAML/OIDC single sign-on, een eigen domein en prioritaire support toe. Enterprise begint bij $50.000 per jaar en voegt single-tenant-isolatie, IP-allowlisting en SCIM-provisioning toe.
 
-**AI en API's.** Workflows en AI-agents zitten in elk abonnement. Elke Cloud-werkruimte wordt geleverd met een MCP-server waarmee Claude, ChatGPT of Cursor via OAuth verbinden. REST- en GraphQL-API's en webhooks zijn inbegrepen.
+**AI en API's.** Workflows en AI-agents zitten in elk abonnement. Twenty documenteert zijn MCP-server voor Twenty Cloud en voor zelf gehoste installaties. Claude, ChatGPT of Cursor verbinden ermee op `/mcp` van het adres van je installatie, via OAuth of met een API-sleutel. REST- en GraphQL-API's en webhooks zijn inbegrepen.
 
 **Licentie en hosting.** De repository is grotendeels AGPLv3; bestanden gemarkeerd met `/* @license Enterprise */` vallen onder een commerciële licentie, en sommige pakketten, zoals de SDK's, zijn MIT. De open-sourcekern zelf hosten is gratis. Twenty Cloud draait op AWS in Frankfurt, en de juridische FAQ van Twenty vermeldt SOC 2-compliance.
 
@@ -178,7 +178,7 @@ Twenty is open source en Customermates source-available (fair-code): de code is 
 
 **Mate in Customermates Cloud.** Mate maakt samenvattingen van gesprekken op elk kanaal, schrijft conceptantwoorden, werkt records bij en bouwt weergaven. Het gebruikt gehoste AI-credits, met een maandelijks tegoed per actieve gebruiker, vermeld op de [prijspagina](/pricing). Verwijderingen en een paar beheeracties wachten telkens op een nieuwe goedkeuring; een bericht versturen niet, dus vraag Mate om concepten op te slaan als je eerst wilt nalezen. Routines voeren een opgeslagen instructie uit volgens een schema of wanneer een record verandert, en elke routine draait als de eigenaar ervan, met de kanalen van die eigenaar.
 
-**Je eigen AI-client via MCP.** De [MCP-server](/docs/mcp) biedt [[derived.mcp.tools.total]] tools in elk abonnement en bij zelf gehoste installaties. Claude, ChatGPT of een andere MCP-client draait dan op je eigen AI-aanbieder.
+**Je eigen AI-client via MCP.** De [MCP-server](/docs/mcp) biedt maximaal [[derived.mcp.tools.total]] tools in elk abonnement en bij zelf gehoste installaties. Claude, ChatGPT of een andere MCP-client draait dan op je eigen AI-aanbieder.
 
 **Source-available met een keuze in hosting.** De gratis Community Edition valt onder de Sustainable Use License en draait met Docker Compose op je eigen server, inclusief REST, webhooks en MCP. Een [zelf gehoste installatie](/features/self-hosted) heeft geen inbox, geen Mate en geen gehoste credits. In Customermates Cloud is de database geconfigureerd in de AWS-regio Frankfurt, is een verwerkersovereenkomst beschikbaar en staan de subverwerkers, ook Amerikaanse aanbieders, op de juridische pagina's.
 
@@ -243,7 +243,7 @@ Niet in de eigen documentatie van Twenty, die e-mail en agenda behandelt. Een ap
 </FaqItem>
 
 <FaqItem question="Heeft Twenty een MCP-server?">
-Ja. Twenty zegt dat elke Cloud-werkruimte wordt geleverd met een native MCP-server die je via OAuth verbindt. Customermates bevat een MCP-server met [[derived.mcp.tools.total]] tools in elk abonnement en bij zelf gehoste installaties.
+Ja. Twenty documenteert zijn MCP-server voor Twenty Cloud en voor zelf gehoste installaties, op `/mcp` van het eigen adres van elke installatie, met aanmelding via OAuth of een API-sleutel. Customermates bevat een MCP-server met maximaal [[derived.mcp.tools.total]] tools in elk abonnement en bij zelf gehoste installaties.
 </FaqItem>
 
 <FaqItem question="Wat is het beste open-sourcealternatief voor Twenty?">
@@ -255,4 +255,4 @@ Twenty Cloud draait volgens de juridische FAQ van Twenty op AWS-servers in Frank
 </FaqItem>
 </Faq>
 
-Verificatie van de gegevens over concurrenten op 13 november 2026 aan de hand van de [prijspagina](https://twenty.com/pricing), de [gids over e-mail en agenda](https://docs.twenty.com/user-guide/calendar-emails/overview), de [exportgids](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), de [Docker Compose-gids](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), de [juridische FAQ](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), de [licentie](https://github.com/twentyhq/twenty/blob/main/LICENSE), de [GitHub-repository](https://github.com/twentyhq/twenty) en het [repository van de WhatsApp-app van Next Page Technologies](https://github.com/nextpagetech/twenty-whatsapp) van Twenty, en aan de hand van de [prijzen](https://www.espocrm.com/cloud/) en de [repository](https://github.com/espocrm/espocrm) van EspoCRM, de [prijzen van Attio](https://attio.com/pricing) en de [prijzen van folk](https://www.folk.app/pricing).
+Verificatie van de gegevens over concurrenten op 13 november 2026 aan de hand van de [prijspagina](https://twenty.com/pricing), de [gids over e-mail en agenda](https://docs.twenty.com/user-guide/calendar-emails/overview), de [exportgids](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), de [Docker Compose-gids](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), de [juridische FAQ](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), de [licentie](https://github.com/twentyhq/twenty/blob/main/LICENSE), de [GitHub-repository](https://github.com/twentyhq/twenty) en het [repository van de WhatsApp-app van Next Page Technologies](https://github.com/nextpagetech/twenty-whatsapp) van Twenty, en aan de hand van de [prijzen](https://www.espocrm.com/cloud/) en de [repository](https://github.com/espocrm/espocrm) van EspoCRM, de [prijzen van Attio](https://attio.com/pricing) en de [prijzen van folk](https://www.folk.app/pricing). De [MCP-documentatie van Twenty](https://docs.twenty.com/user-guide/ai/capabilities/mcp) is op 23 december 2026 gelezen.

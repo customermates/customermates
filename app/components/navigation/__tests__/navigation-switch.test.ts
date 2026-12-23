@@ -645,6 +645,49 @@ describe("NavigationSwitch account-state refresh", () => {
     }
   });
 
+  it("opens a page the reader comes back to where they left it, also after another shell was shown", () => {
+    const historyEntry = { key: "article" };
+    vi.stubGlobal("navigation", { currentEntry: historyEntry });
+    const open = (key: string, pathname: string) => {
+      historyEntry.key = key;
+      state.pathname = pathname;
+      act(() => {
+        root.render(jsx(NavigationSwitch, { ...allowedProps(), children: jsx("div", { "data-page-content": true }) }));
+      });
+    };
+    const position = () => container.querySelector("[data-public-scrollport]")?.scrollTop;
+    const readTo = (top: number) =>
+      act(() => {
+        const scrollport = container.querySelector("[data-public-scrollport]");
+        if (scrollport) scrollport.scrollTop = top;
+        scrollport?.dispatchEvent(new Event("scroll"));
+      });
+
+    try {
+      open("article", "/auth/signin");
+      readTo(5000);
+      open("trial", "/auth/signup");
+      expect(position()).toBe(0);
+      readTo(300);
+
+      open("article", "/auth/signin");
+      expect(position()).toBe(5000);
+      open("trial", "/auth/signup");
+      expect(position()).toBe(300);
+
+      act(() => root.unmount());
+      root = createRoot(container);
+      open("article", "/auth/signin");
+      expect(position()).toBe(5000);
+      open("article", "/auth/signup");
+      expect(position(), "another page in the same history entry").toBe(0);
+      open("article opened again by a link", "/auth/signin");
+      expect(position()).toBe(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("drops the session hint of a full page load, so the public navbar shows the known session's Sign out", () => {
     state.pathname = "/onboarding";
     document.documentElement.setAttribute("data-session-hint", "");

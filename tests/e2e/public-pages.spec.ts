@@ -305,7 +305,7 @@ test.describe("public page third parties", () => {
 });
 
 test.describe("page changes on the public site", () => {
-  test("open a linked section on a full load, from the menu and on the way back, and every other page at its top", async ({
+  test("open a linked section on a full load and from the menu, and every other page at its top", async ({
     browser,
   }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
@@ -324,13 +324,14 @@ test.describe("page changes on the public site", () => {
           .poll(() => allFeatures.evaluate((element) => element.getBoundingClientRect().top))
           .toBeGreaterThanOrEqual(headerBottom);
       };
+      const position = () => scrollport.evaluate((element) => element.scrollTop);
       const expectOpenAtItsTop = async () => {
-        await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
+        await expect.poll(position).toBe(0);
         // A glide still under way moves the page again after the reset, so look a second time.
-        const settledTop = await scrollport.evaluate(
+        const settledPosition = await scrollport.evaluate(
           (element) => new Promise<number>((resolve) => setTimeout(() => resolve(element.scrollTop), 500)),
         );
-        expect(settledTop).toBe(0);
+        expect(settledPosition).toBe(0);
       };
 
       for (const width of [390, 1440]) {
@@ -350,14 +351,6 @@ test.describe("page changes on the public site", () => {
       await expect(page).toHaveURL(publicUrlPattern("/features/[a-z-]+$"));
       await expectOpenAtItsTop();
 
-      await page.goBack();
-      await expectOpenAtAllFeatures();
-
-      await page.locator(`footer a[href="${publicPath("/docs")}"]`).click();
-      await expect(page).toHaveURL(publicUrlPattern("/docs$"));
-      await page.goBack();
-      await expectOpenAtAllFeatures();
-
       await page.locator(`footer a[href="${publicPath("/pricing")}"]`).click();
       await expect(page).toHaveURL(publicUrlPattern("/pricing$"));
       await expectOpenAtItsTop();
@@ -369,6 +362,44 @@ test.describe("page changes on the public site", () => {
         await expect(page).toHaveURL(publicUrlPattern("/features/[a-z-]+$"));
         await expectOpenAtItsTop();
       }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("lead back to where the reader left an article, also from the docs and after a link in its contents", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const scrollport = page.locator("[data-public-scrollport]");
+      const position = () => scrollport.evaluate((element) => element.scrollTop);
+      const followAndComeBack = async (path: string) => {
+        const address = page.url();
+        const link = scrollport.locator(`footer a[href="${publicPath(path)}"]`);
+        await link.scrollIntoViewIfNeeded();
+        const leftAt = await position();
+        expect(leftAt).toBeGreaterThan(1000);
+        await link.click();
+        await expect(page).toHaveURL(publicUrlPattern(`${path}$`));
+        await page.goBack();
+        await expect(page).toHaveURL(address);
+        await expect(page.getByRole("heading", { level: 1 })).toContainText("Outlook");
+        await expect.poll(position).toBeCloseTo(leftAt, 0);
+      };
+
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(publicPath("/blog/outlook-crm-integration"));
+      await expectHydrated(scrollport.locator("> header a").first());
+      await followAndComeBack("/pricing");
+      await followAndComeBack("/docs");
+
+      await scrollport.locator('aside a[href^="#"]').nth(2).click();
+      await expect(page).toHaveURL(publicUrlPattern("/blog/outlook-crm-integration#.+$"));
+      await followAndComeBack("/pricing");
+      await followAndComeBack("/docs");
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();

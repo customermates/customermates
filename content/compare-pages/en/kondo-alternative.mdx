@@ -94,14 +94,14 @@ comparison:
   - title: AI & Automation
     features:
       - name: MCP server
-        source: "Every plan and self-hosted, [[derived.mcp.tools.total]] tools"
-        competitor: "Business: search, read, label, remind and draft"
+        source: "Every plan and self-hosted, up to [[derived.mcp.tools.total]] tools"
+        competitor: "Basic: read-only; Business: full access to search, read, label, remind and draft"
       - name: Drafts
         source: Mate or your AI client saves a draft in the conversation; you send it
-        competitor: Agents write drafts only; you send from Kondo, which has to be open
+        competitor: "On LinkedIn agents only draft and you send from Kondo; on WhatsApp and iMessage they can send once switched on, with your approval of each message. Kondo has to be open"
       - name: In-app AI
         source: Mate (Customermates Cloud, hosted AI credits)
-        competitor: AI agents connect through MCP (Business)
+        competitor: AI agents connect through MCP (read-only on Basic, full on Business)
   - title: Hosting & Access
     features:
       - name: Where you work
@@ -146,8 +146,8 @@ Kondo calls itself "the pro DM inbox for LinkedIn, WhatsApp and iMessage, built 
 - **Labels as inboxes.** A chat can carry several labels, and each label gets its own inbox in the sidebar, so leads, customers and candidates stay apart.
 - **Follow-ups.** A reminder puts a chat away until it is due, then returns it to the top. If the person writes first, the reminder is cancelled and the chat comes back at once. Snippets fill in names and your own placeholders.
 - **Where it runs.** LinkedIn runs as its own window in Chrome, Edge or Brave, and WhatsApp in Kondo Desktop for macOS or Linux. Kondo says your chats stay on your device and its servers hold only the metadata you create, such as labels, reminders and snippets.
-- **Business plan.** Adds the Sales Navigator inbox, team analytics, MCP and CRM integrations. Chats, notes and labels sync to HubSpot, Salesforce, Attio, Clarify, Notion and Google Sheets, or go out through webhooks, Zapier, Make and Clay.
-- **Agents.** Through MCP, Claude, ChatGPT, Codex or Cursor can search chats, draft replies, label and set reminders. Kondo says it never sends a message for you, and Kondo has to be open while the agent works.
+- **Business plan.** Adds the Sales Navigator inbox, team analytics, full MCP access and CRM integrations. Chats, notes and labels sync to HubSpot, Salesforce, Attio, Clarify, Notion and Google Sheets, or go out through webhooks, Zapier, Make and Clay.
+- **Agents.** Through MCP, Claude, ChatGPT, Codex or Cursor can search and read chats on Basic; on Business they can also draft replies, label and set reminders. On LinkedIn they only save drafts, which you send from Kondo. On WhatsApp and iMessage they can send once you switch sending on, and you approve each message. Kondo has to be open while the agent works.
 
 If that describes your week, switching will probably cost you more than it saves.
 
@@ -159,9 +159,9 @@ If that describes your week, switching will probably cost you more than it saves
 
 **One LinkedIn account per Kondo account.** Kondo's help says it has no unified inbox for several LinkedIn accounts. It suggests a separate Chrome profile for each one.
 
-**Kondo has to stay open.** Its MCP server answers only while the Kondo tab or app is open, and the agent writes drafts that you send from Kondo.
+**Kondo has to stay open.** Its MCP server answers only while the Kondo tab or app is open, and on LinkedIn the agent writes drafts that you send from Kondo.
 
-**A price per person for an inbox.** Basic costs $35 per user per month on monthly billing. The Sales Navigator inbox, CRM integrations, analytics and MCP need Business at $45.
+**A price per person for an inbox.** Basic costs $35 per user per month on monthly billing, and its MCP access is read-only. The Sales Navigator inbox, CRM integrations, analytics and full MCP access need Business at $45.
 
 ## What do five people pay per month?
 
@@ -192,7 +192,7 @@ Customermates is our product, so weigh this section against the Kondo one. It st
 
 **A next step on every open conversation.** Customermates has no built-in task due dates. You add a date field such as "Next step" to deals or contacts, sort a saved view by it and share the view with the workspace, and the Upcoming widget on the dashboard lists them by that date, with an Overdue section for earlier ones. An automation on that date can remind the assignee, so the follow-up does not depend on someone opening the list. [Follow-up in Customermates](/features/follow-up) shows the setup.
 
-**Drafts you review and send.** In Customermates Cloud, Mate saves a draft reply in the conversation, and you edit and send it. Your own Claude or ChatGPT can do the same through the [MCP server](/docs/mcp), with [[derived.mcp.tools.total]] tools on every plan and on self-hosted installs, using your own AI provider. Mate sends a message as soon as you tell it to send, so ask for a draft when you want to review first. Mate uses hosted AI credits, with a monthly allowance per active user on the [pricing page](/pricing).
+**Drafts you review and send.** In Customermates Cloud, Mate saves a draft reply in the conversation, and you edit and send it. Your own Claude or ChatGPT can do the same through the [MCP server](/docs/mcp), with up to [[derived.mcp.tools.total]] tools on every plan and on self-hosted installs, using your own AI provider. Mate sends a message as soon as you tell it to send, so ask for a draft when you want to review first. Mate uses hosted AI credits, with a monthly allowance per active user on the [pricing page](/pricing).
 
 **How LinkedIn connects.** You sign in through a hosted flow of the transport provider Unipile, and Customermates receives neither your LinkedIn password nor OAuth tokens. Synced threads and messages are stored in the Customermates database, which is configured in the AWS Frankfurt region in Customermates Cloud. A [DPA](/dpa) is available, and the subprocessors, including US providers, are listed on the legal pages. Customermates applies a conservative request budget per channel and pauses before LinkedIn would push back. Kondo works the other way round, inside your own session, so decide which model you prefer.
 
@@ -249,7 +249,7 @@ Customermates publishes this list. Prices and features come from each vendor's p
 
 <Faq>
 <FaqItem question="What is Kondo for LinkedIn?">
-Kondo is a subscription inbox for LinkedIn and WhatsApp messages with keyboard shortcuts, labels that become inboxes, reminders and snippets. LinkedIn runs as its own window in Chrome, Edge or Brave, and Kondo says your chats stay on your device. Its Business plan adds the Sales Navigator inbox, CRM sync, analytics and MCP.
+Kondo is a subscription inbox for LinkedIn and WhatsApp messages with keyboard shortcuts, labels that become inboxes, reminders and snippets. LinkedIn runs as its own window in Chrome, Edge or Brave, and Kondo says your chats stay on your device. Its Business plan adds the Sales Navigator inbox, CRM sync, analytics and full MCP access; on Basic the MCP access is read-only.
 </FaqItem>
 
 <FaqItem question="Is there a Kondo app for LinkedIn?">
@@ -285,7 +285,7 @@ From Pro, yes. Supported LinkedIn conversations from a connected account, includ
 </FaqItem>
 </Faq>
 
-Competitor details checked on 10 November 2026 against Kondo's [pricing page](https://www.trykondo.com/pricing), [overview](https://www.trykondo.com/docs/start-here), [installation guide](https://www.trykondo.com/docs/install), [keyboard shortcuts](https://www.trykondo.com/docs/shortcuts), [labels](https://www.trykondo.com/docs/labels), [reminders](https://www.trykondo.com/docs/reminders), [snippets](https://www.trykondo.com/docs/snippets), [integrations](https://www.trykondo.com/docs/integrations), [Sales Navigator guide](https://www.trykondo.com/docs/sales-nav), [multiple accounts guide](https://www.trykondo.com/docs/multiple-accounts), [data guide](https://www.trykondo.com/docs/desktop/your-data) and [MCP guide](https://www.trykondo.com/docs/mcp), and against the pricing pages of [Breakcold](https://www.breakcold.com/pricing) and [folk](https://www.folk.app/pricing).
+Competitor details checked on 10 November 2026 against Kondo's [pricing page](https://www.trykondo.com/pricing), [overview](https://www.trykondo.com/docs/start-here), [installation guide](https://www.trykondo.com/docs/install), [keyboard shortcuts](https://www.trykondo.com/docs/shortcuts), [labels](https://www.trykondo.com/docs/labels), [reminders](https://www.trykondo.com/docs/reminders), [snippets](https://www.trykondo.com/docs/snippets), [integrations](https://www.trykondo.com/docs/integrations), [Sales Navigator guide](https://www.trykondo.com/docs/sales-nav), [multiple accounts guide](https://www.trykondo.com/docs/multiple-accounts), [data guide](https://www.trykondo.com/docs/desktop/your-data) and [MCP guide](https://www.trykondo.com/docs/mcp), and against the pricing pages of [Breakcold](https://www.breakcold.com/pricing) and [folk](https://www.folk.app/pricing). Kondo's MCP access by plan and what its agents may send were read again on 23 December 2026.
 
 ## Conclusion
 

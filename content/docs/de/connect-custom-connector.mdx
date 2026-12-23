@@ -7,7 +7,7 @@ Customermates ist ein quellverfügbares CRM, nativ für KI gebaut, und Ihre KI b
 
 Das ist der empfohlene Weg für **Claude** (Web, Desktop und Mobile) und **ChatGPT**. Auf einem CLI oder Editor (Claude Code, Codex, Cursor, Gemini CLI) nutzen Sie stattdessen [die API-Key-Methode](/docs/connect-cli).
 
-> Claude bietet Custom Connectors in jedem Plan an (Free, Pro, Max, Ultra, Team, Enterprise); im Free-Plan ist ein Custom Connector möglich (Anthropic-Hilfe, geprüft am 3. November 2026). In ChatGPT entscheiden die Richtlinien von Konto und Workspace, ob Sie einen eigenen MCP-Server hinzufügen können (OpenAI-Hilfe, geprüft am 24. November 2026).
+> Claude bietet Custom Connectors in jedem Plan an (Free, Pro, Max, Ultra, Team, Enterprise); im Free-Plan ist ein Custom Connector möglich (Anthropic-Hilfe, geprüft am 3. November 2026). Bei ChatGPT nennt OpenAI für eigene MCP-Server die Tarife Business, Enterprise und Edu; dazu gelten die Richtlinien von Konto und Workspace (OpenAI-Hilfe, geprüft am 23. Dezember 2026).
 
 ## Welche URL füge ich ein? [#the-url]
 
@@ -136,7 +136,7 @@ Lassen Sie jedes Tool, das nicht read-only ist, auf *Ask*. Die vollständige Lis
 | Ein API-Key wird für einen anderen `workspace` abgelehnt | Ein API-Key bleibt an den Workspace gebunden, in dem er erstellt wurde | Legen Sie in dem Workspace, in dem Sie arbeiten möchten, einen Key an; ein Key erreicht nie zwei Workspaces |
 | Der Connector listet keine Tools, und der Server antwortet mit HTTP `401` (ChatGPT mit Header) | Der Wert von `x-api-key` ist falsch, abgeschnitten, abgelaufen oder gelöscht | Unter [API-Schlüssel & Konnektoren](app:settings/api-keys) einen neuen Key anlegen und die vollständigen 64 Zeichen einfügen |
 | Jeder Aufruf, der Workspace-Daten liest oder ändert, meldet „Your user account is inactive. Contact a workspace administrator.“ | Ihr Customermates-User steht auf **Inaktiv** | Ein Mitglied mit **Bearbeiten** auf **Benutzer & Rollen** setzt Sie unter [Mitglieder](app:settings/members) wieder auf **Aktiv** |
-| Kein "Add custom connector"-Eintrag | Free-Plan | ChatGPT braucht einen bezahlten Plan; Claude Free erlaubt einen Custom Connector, entfernen Sie also zuerst einen anderen. Siehe [die CLI-Methode](/docs/connect-cli) |
+| Kein "Add custom connector"-Eintrag | Tarif oder Richtlinie | Claude Free erlaubt einen Custom Connector, entfernen Sie also zuerst einen anderen. Bei ChatGPT nennt OpenAI die Tarife Business, Enterprise und Edu. Siehe [die CLI-Methode](/docs/connect-cli) |
 | Freigegeben, aber nichts verbindet | Sie haben aus einem anderen Konto freigegeben | Ins richtige Customermates-Konto anmelden, dann erneut versuchen |
 | "Tool not found" | Connector-Cache veraltet | Connector entfernen und neu hinzufügen |
 | Server lehnt Verknüpfung ab | Die Beziehungs-ID oder ein Endpunkt fehlt oder ist nicht zugänglich | Den Agenten bitten, `get_record_model` zu lesen und dann `mutate_crm_record` mit `link` oder `unlink` zu verwenden |
@@ -145,7 +145,7 @@ Lassen Sie jedes Tool, das nicht read-only ist, auf *Ask*. Die vollständige Lis
 
 ## Im Free-Plan oder in einem CLI? [#on-a-free-plan-or-in-a-cli]
 
-In ChatGPT entscheiden die Richtlinien von Konto und Workspace über eigene MCP-Server (Claude Free erlaubt einen), und CLI- und Editor-Clients nutzen den Connector-Flow gar nicht. Beide authentifizieren sich stattdessen mit einem API-Key: siehe [CLI & Editoren](/docs/connect-cli). Claude Desktop im Free-Plan kann den [Konfigurationsdatei-Fallback](/docs/connect-cli#claude-desktop-config-file) nutzen.
+Bei ChatGPT nennt OpenAI für eigene MCP-Server die Tarife Business, Enterprise und Edu (Claude Free erlaubt einen), und CLI- und Editor-Clients nutzen den Connector-Flow gar nicht. Beide authentifizieren sich stattdessen mit einem API-Key: siehe [CLI & Editoren](/docs/connect-cli). Claude Desktop im Free-Plan kann den [Konfigurationsdatei-Fallback](/docs/connect-cli#claude-desktop-config-file) nutzen.
 
 ## Weiter [#next]
 

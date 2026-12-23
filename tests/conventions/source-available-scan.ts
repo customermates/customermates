@@ -29,6 +29,8 @@ const OWN_PRODUCT_FILES = [
 
 const EXPLAINS_THE_LICENCE = [/^content\/docs\/[a-z]{2}\/licence(?:-faq)?\.mdx$/u];
 
+const COMPARES_OTHER_PROJECTS = /^content\/blog-posts\/[a-z]{2}\/open-source-crm\.mdx$/u;
+
 const SCANNED = [
   /^content\/.+\.(?:mdx|json)$/u,
   /^i18n\/locales\/[a-z]{2}\.json$/u,
@@ -115,7 +117,8 @@ export function scanWording(file: string, text: string): WordingFinding[] {
 
     if (frontmatter && /^title:/u.test(line)) {
       const title = line.replace(/^title:\s*/u, "").replace(/^["']|["']$/gu, "");
-      if (!SOURCE_AVAILABLE.test(title) && !isQuestion(title)) report();
+      const aboutOthers = COMPARES_OTHER_PROJECTS.test(file) && !NAMES_US.test(title);
+      if (!aboutOthers && !SOURCE_AVAILABLE.test(title) && !isQuestion(title)) report();
       return;
     }
 

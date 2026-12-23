@@ -15,8 +15,8 @@ import { FooterContent } from "../footer-content";
 
 const BADGE_HOSTS = ["uneed.best", "b.sf-syn.com", "twelve.tools", "wired.business", "startupfa.me", "open-launch.com"];
 
-function footerMarkup(appMode: "cloud" | "self-hosted") {
-  return renderToStaticMarkup(createElement(FooterContent, { appMode }));
+function footerMarkup(appMode: "cloud" | "self-hosted", directoryListings = true) {
+  return renderToStaticMarkup(createElement(FooterContent, { appMode, directoryListings }));
 }
 
 describe("FooterContent", () => {
@@ -24,6 +24,13 @@ describe("FooterContent", () => {
     const markup = footerMarkup("self-hosted");
 
     for (const host of BADGE_HOSTS) expect(markup, host).not.toContain(host);
+  });
+
+  it("links no directory outside the homepage", () => {
+    const markup = footerMarkup("cloud", false);
+
+    for (const host of [...BADGE_HOSTS, "viesearch.com"]) expect(markup, host).not.toContain(host);
+    expect(footerMarkup("cloud")).toContain('href="https://viesearch.com/"');
   });
 
   it("links each directory once on cloud, however often its badge repeats in the moving row", () => {

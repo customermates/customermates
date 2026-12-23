@@ -122,6 +122,7 @@ export function paginateLocalizedHubPages<ReferencePage extends SourcePage, Loca
   localizedPages: readonly LocalizedPage[],
   page: number,
   compareReference: (a: SluggedPage<ReferencePage>, b: SluggedPage<ReferencePage>) => number,
+  isPublished: (referenceUrl: string) => boolean = () => true,
 ): HubPage<SluggedPage<LocalizedPage>> {
   const references = indexPages(referencePages, "reference").sort((a, b) => {
     const compared = compareReference(a, b);
@@ -133,10 +134,11 @@ export function paginateLocalizedHubPages<ReferencePage extends SourcePage, Loca
 
   return {
     ...paginated,
-    items: paginated.items.map(({ slug }) => {
+    items: paginated.items.flatMap(({ page: reference, slug }) => {
+      if (!isPublished(reference.url)) return [];
       const localizedPage = localized.get(slug);
       if (!localizedPage) throw new Error(`Localized hub content is missing slug ${slug}`);
-      return { page: localizedPage, slug };
+      return [{ page: localizedPage, slug }];
     }),
   };
 }

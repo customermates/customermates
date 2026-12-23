@@ -21,15 +21,24 @@ type FooterProps = {
   appMode: AppMode;
   blogPosts?: LinkItem[];
   className?: string;
+  directoryListings?: boolean;
   featureLinks?: LinkItem[];
   industries?: LinkItem[];
 };
 
 const FOOTER_LINK_CLASS = "text-subdued transition-colors hover:text-foreground focus-visible:text-foreground";
 
-export function FooterContent({ appMode, blogPosts = [], className, featureLinks = [], industries = [] }: FooterProps) {
+export function FooterContent({
+  appMode,
+  blogPosts = [],
+  className,
+  directoryListings = false,
+  featureLinks = [],
+  industries = [],
+}: FooterProps) {
   const t = useTranslations();
   const locale = useLocale();
+  const showsDirectories = directoryListings && appMode !== "self-hosted";
 
   return (
     <footer className={cn("mt-auto w-full overflow-hidden border-t border-border bg-background text-sm", className)}>
@@ -293,18 +302,18 @@ export function FooterContent({ appMode, blogPosts = [], className, featureLinks
           </div>
         </div>
 
-        {appMode === "self-hosted" ? null : <FooterBadges />}
+        {showsDirectories ? <FooterBadges /> : null}
 
         <div className="border-t border-border pt-8 text-center text-xs text-subdued">
           <p>{t("Footer.copyrightText", { year: new Date().getFullYear() })}</p>
 
-          <ul className="mt-3 flex list-none flex-wrap justify-center gap-x-3 gap-y-2 p-0">
-            <li>
+          {showsDirectories ? (
+            <p className="mt-3">
               <a className={FOOTER_LINK_CLASS} href="https://viesearch.com/" rel="noopener noreferrer" target="_blank">
                 Viesearch - The Human-curated Search Engine
               </a>
-            </li>
-          </ul>
+            </p>
+          ) : null}
         </div>
       </MarketingContainer>
 

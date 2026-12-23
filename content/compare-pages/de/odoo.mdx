@@ -5,7 +5,7 @@ competitorName: Odoo CRM
 
 relatedHrefs:
   - /blog/crm-erp-integration
-  - /features/self-hosted
+  - /blog/open-source-crm
   - /compare/zoho-crm-alternative
   - /compare/weclapp-alternative
 
@@ -16,7 +16,7 @@ sections:
     - title: "Mate entwirft die Antwort"
       description: "In Customermates Cloud fasst Mate Verläufe zusammen, entwirft Antworten, aktualisiert Datensätze und legt Ansichten an, mit gehosteten KI-Credits. Sie prüfen, bearbeiten und senden."
     - title: "API und MCP schon im Einstiegstarif"
-      description: "Der MCP-Server bietet [[derived.mcp.tools.total]] Tools in jedem Tarif und bei selbst gehosteten Installationen, die REST-API gehört dazu. Odoo führt seine externe API erst in Custom auf."
+      description: "Der MCP-Server bietet bis zu [[derived.mcp.tools.total]] Tools in jedem Tarif und bei selbst gehosteten Installationen, die REST-API gehört dazu. Odoo führt seine externe API erst in Custom auf."
   switchSteps: true
 
 hero:
@@ -118,7 +118,7 @@ comparison:
         source: Mate in Customermates Cloud, nutzt gehostete KI-Credits
         competitor: KI-App mit dem Agenten Ask AI; agentische KI im Tarif Custom
       - name: Schnittstellen für externe Werkzeuge
-        source: "REST-API, Webhooks und MCP-Server ([[derived.mcp.tools.total]] Werkzeuge) in jedem bezahlten Tarif"
+        source: "REST-API, Webhooks und MCP-Server (bis zu [[derived.mcp.tools.total]] Werkzeuge) in jedem bezahlten Tarif"
         competitor: Externe API (JSON-2, ältere XML-RPC- und JSON-RPC-Schnittstellen) im Tarif Custom
       - name: Automatisierung
         source: Routinen in Customermates Cloud; Webhooks und der n8n-Community-Node
@@ -202,7 +202,7 @@ Ist Odoo bei Ihnen nur die Pipeline, passt Customermates fokussierter: Ab Pro li
 
 **Mate übernimmt die CRM-Arbeit.** In Customermates Cloud fasst Mate Gespräche zusammen, entwirft Antworten, aktualisiert Datensätze und legt Ansichten an. Mate nutzt gehostete KI-Credits, ein monatliches Kontingent pro aktivem Nutzer, das auf der [Preisseite](/pricing) steht. Vor jedem Löschen fragt Mate neu nach Ihrer Freigabe. Das Senden einer Nachricht läuft ohne Rückfrage; sagen Sie Mate also, dass es Entwürfe speichern soll, wenn Sie vorher lesen wollen. Routinen führen eine gespeicherte Anweisung nach Zeitplan oder bei einer Änderung an einem Datensatz aus, immer im Namen ihres Eigentümers.
 
-**Ihr eigener KI-Client über MCP.** Der [MCP-Server](/docs/mcp) bietet [[derived.mcp.tools.total]] Werkzeuge in jedem Tarif und in selbst gehosteten Installationen. Claude, ChatGPT und andere Clients verbinden sich per OAuth oder API-Schlüssel und handeln mit den Rechten des verbundenen Nutzers. Ihre Modellaufrufe laufen über Ihren eigenen KI-Anbieter.
+**Ihr eigener KI-Client über MCP.** Der [MCP-Server](/docs/mcp) bietet bis zu [[derived.mcp.tools.total]] Werkzeuge in jedem Tarif und in selbst gehosteten Installationen. Claude, ChatGPT und andere Clients verbinden sich per OAuth oder API-Schlüssel und handeln mit den Rechten des verbundenen Nutzers. Ihre Modellaufrufe laufen über Ihren eigenen KI-Anbieter.
 
 **Self-Hosting.** Die [selbst gehostete Edition](/features/self-hosted) ist die Community Edition (Sustainable Use License) mit REST, Webhooks und MCP, betrieben mit Docker Compose in zwei Containern: Anwendung und PostgreSQL 16. Sie hat keinen Posteingang, kein Mate und keine gehosteten Credits.
 

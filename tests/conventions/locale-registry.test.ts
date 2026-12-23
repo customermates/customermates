@@ -8,6 +8,7 @@ import { REPO_ROOT } from "./walk";
 import {
   APP_LOCALES,
   CONTENT_LOCALES,
+  CONTENT_LOCALES_BY_PATH,
   DEFAULT_LOCALE,
   FORMATTING_LOCALES,
   LOCALE_REGISTRY,
@@ -187,6 +188,14 @@ describe("locale registry", () => {
         expect(isMarketingPathPublished(locale, path), `${locale} ${path}`).toBe(false);
     }
     for (const locale of CONTENT_LOCALES) expect(isMarketingPathPublished(locale, "/blog")).toBe(true);
+  });
+
+  it("limits only articles that exist, and keeps the default locale that other languages link to", () => {
+    for (const [path, locales] of Object.entries(CONTENT_LOCALES_BY_PATH)) {
+      const file = join(REPO_ROOT, "content", "blog-posts", DEFAULT_LOCALE, `${path.replace(/^\/blog\//u, "")}.mdx`);
+      expect(existsSync(file), path).toBe(true);
+      expect(locales, path).toContain(DEFAULT_LOCALE);
+    }
   });
 });
 

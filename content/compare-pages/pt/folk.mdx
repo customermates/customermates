@@ -36,7 +36,7 @@ comparison:
     features:
       - name: Preço por usuário / mês, cobrança mensal
         source: "Starter [[commercial.price.starter.monthly]], Pro [[commercial.price.pro.monthly]], Business [[commercial.price.business.monthly]]"
-        competitor: "Standard US$ 30 (€ 27), Premium US$ 60 (€ 54), Enterprise a partir de US$ 100 (€ 83)"
+        competitor: "Standard US$ 30 (€ 27), Premium US$ 60 (€ 54); Enterprise a partir de US$ 80 (€ 67), somente com cobrança anual"
       - name: Cobrança anual, por usuário / mês
         source: Apenas cobrança mensal
         competitor: "Standard US$ 24 (€ 22), Premium US$ 48 (€ 43), Enterprise a partir de US$ 80 (€ 67)"
@@ -92,7 +92,7 @@ comparison:
         source: Mate e Rotinas (Customermates Cloud, créditos de IA hospedados)
         competitor: Assistentes de follow-up, resumo, pesquisa e fluxos de trabalho, alguns com cotas mensais
       - name: Servidor MCP
-        source: "Todos os planos e hospedagem própria, [[derived.mcp.tools.total]] ferramentas"
+        source: "Todos os planos e hospedagem própria, até [[derived.mcp.tools.total]] ferramentas"
         competitor: Todos os planos
       - name: API REST e webhooks
         source: API REST em todos os planos, webhooks nos planos pagos e na hospedagem própria
@@ -140,7 +140,7 @@ A melhor alternativa ao folk CRM depende do trabalho que você precisa fazer. O 
 | 2 | Customermates | Os clientes escrevem pelo LinkedIn, WhatsApp ou e-mail e você responde no registro do cliente, ou quer negócios, REST e MCP em todos os planos pagos, ou o seu próprio servidor | Sem extensão de navegador, localizador de e-mails, campanhas nem aplicativo móvel; a caixa de entrada começa no Pro |
 | 3 | [Attio](/compare/attio-alternative) | Você quer um modelo de dados flexível com objetos personalizados | Objetos personalizados, inteligência de chamadas e sequências começam no Pro |
 | 4 | [Twenty](/compare/twenty-alternative) | Você quer código aberto com objetos personalizados ilimitados e hospedar por conta própria | Permissões por campo e por linha começam no plano Organization |
-| 5 | [HubSpot](/compare/hubspot-alternative) | Você quer um começo gratuito para uma equipe muito pequena | As ferramentas gratuitas vão até 2 usuários e 1.000 contatos |
+| 5 | [HubSpot](/compare/hubspot-alternative) | Você quer um começo gratuito para uma equipe muito pequena | As ferramentas gratuitas vão até dois usuários, 1.000 contatos e 3.000 registros no total |
 
 ## folk ou Customermates: qual combina com a sua equipe
 
@@ -174,7 +174,7 @@ O folk se descreve como “O CRM com IA para todo o seu processo de vendas”. S
 
 **Servidores na Irlanda, empresa de Delaware.** O folk é operado pela Folk Inc., uma empresa de Delaware, mas a central de ajuda e a política de privacidade colocam ambas os servidores da plataforma na AWS, na Irlanda (UE). Alguns subprocessadores operam fora da UE, inclusive nos EUA, com as garantias de transferência do GDPR que o seu acordo de processamento de dados (DPA) lista. O folk informa SOC 2 Type 1 e busca o Type 2; o Customermates não tem certificação.
 
-**As exportações deixam o histórico para trás.** O folk exporta um grupo por vez, em arquivos CSV de contatos e notas, mas sem interações, tarefas nem campos personalizados dos contatos, e não existe exportação do espaço de trabalho inteiro.
+**As exportações deixam o histórico para trás.** O folk exporta um grupo por vez, em arquivos CSV de contatos e notas, mas sem interações, tarefas nem as pessoas da visão de empresas, e não existe exportação do espaço de trabalho inteiro. Só membros com acesso Owner ou Full podem exportar.
 
 ## Quanto cinco pessoas pagam por mês
 
@@ -202,7 +202,7 @@ O folk foi feito para capturar pessoas no LinkedIn. O Customermates foi feito pa
 
 **Negócios e API desde o Starter.** Suas próprias listas, campos, relacionamentos e campos calculados, layouts de tabela e de quadro, e um campo de etapa com probabilidades para um total ponderado do pipeline. Funções, REST, webhooks e MCP fazem parte do Starter.
 
-**IA que faz o trabalho do CRM.** No Customermates Cloud, o [Mate](/docs/app-assistant) prepara resumos de conversas e rascunhos de resposta, atualiza registros e cria visualizações, usando créditos de IA hospedados: uma franquia mensal por usuário ativo, listada na [página de preços](/pricing). As [Rotinas](/docs/app-routines) executam uma instrução salva em um horário definido ou quando um registro muda. O Mate envia uma mensagem sem perguntar quando você manda enviar, então peça rascunhos quando quiser revisar antes. Seu próprio Claude ou ChatGPT pode trabalhar pelo [servidor MCP](/docs/mcp) no lugar, com [[derived.mcp.tools.total]] ferramentas em todos os planos e nas instalações de hospedagem própria.
+**IA que faz o trabalho do CRM.** No Customermates Cloud, o [Mate](/docs/app-assistant) prepara resumos de conversas e rascunhos de resposta, atualiza registros e cria visualizações, usando créditos de IA hospedados: uma franquia mensal por usuário ativo, listada na [página de preços](/pricing). As [Rotinas](/docs/app-routines) executam uma instrução salva em um horário definido ou quando um registro muda. O Mate envia uma mensagem sem perguntar quando você manda enviar, então peça rascunhos quando quiser revisar antes. Seu próprio Claude ou ChatGPT pode trabalhar pelo [servidor MCP](/docs/mcp) no lugar, com até [[derived.mcp.tools.total]] ferramentas em todos os planos e nas instalações de hospedagem própria.
 
 **Seu servidor, se você quiser um.** A edição Community (Sustainable Use License, fair-code) roda para uso interno com Docker Compose e PostgreSQL 16, com REST, webhooks e MCP, mas sem a caixa de entrada, o Mate nem créditos hospedados. No Customermates Cloud, o banco de dados é configurado na região AWS de Frankfurt, há um DPA disponível e os subprocessadores, incluindo provedores dos EUA, estão listados nas páginas legais.
 
@@ -239,7 +239,7 @@ Cada sócio também tem uma rotina para o follow-up de sexta-feira. Uma rotina r
 ## Migrando do folk em cinco passos
 
 <Steps>
-  <Step title="Exporte cada grupo do folk">Em cada grupo, abra o menu de três pontos ao lado do nome da visão e escolha “Export view as CSV”. A exportação contém as colunas exibidas e respeita os filtros da visão, então mostre antes todos os campos que você quer manter. Você recebe um zip com um arquivo de contatos e um de notas; interações, tarefas e campos personalizados dos contatos não estão incluídos.</Step>
+  <Step title="Exporte cada grupo do folk">Em cada grupo, abra o menu de três pontos ao lado do nome da visão e escolha “Export view as CSV”. Você precisa de acesso Owner ou Full. A exportação contém as colunas exibidas e aplica somente os filtros e a ordenação salvos da visão, então mostre antes todos os campos que você quer manter e salve os filtros. Você recebe um zip com um arquivo de contatos e um de notas; interações, tarefas e as pessoas da visão de empresas não estão incluídas.</Step>
   <Step title="Mantenha os arquivos em CSV">O Customermates lê arquivos CSV diretamente, então não há nada para converter.</Step>
   <Step title="Prepare o espaço de trabalho">Renomeie Negócios para Projetos em Modelo de dados, se fizer sentido, crie os campos “Relacionamento” e “Próximo contato” e defina as probabilidades das etapas.</Step>
   <Step title="Importe uma lista por vez">Importe primeiro as organizações, depois os contatos, depois os projetos. As colunas de vínculo associam registros pelo nome, então a coluna de empresa de um contato encontra a organização que você importou antes. Novos contatos precisam de nome e sobrenome, e endereços de e-mail ou números de telefone podem ser mapeados para o campo Dados de contato. Copie as notas do folk para uma coluna de notas antes da importação, ou deixe o seu cliente de IA acrescentá-las depois via MCP. Os limites de linhas e de tamanho estão no [guia de registros](/docs/app-records).</Step>
@@ -251,7 +251,7 @@ Cada sócio também tem uma rotina para o follow-up de sexta-feira. Uma rotina r
 O Customermates publica esta lista. Preços e recursos vêm da página de preços de cada fornecedor, verificados em 12 de novembro de 2026.
 
 - **Attio** serve para equipes que querem um modelo de dados flexível. O Attio Free cobre até 3 usuários, 50.000 registros e 3 objetos. O Plus custa € 45 por espaço de trabalho ao mês (€ 35 com cobrança anual) com um usuário incluído, mais € 39 (€ 31 por ano) por usuário adicional; o Pro custa € 110 (€ 85) mais € 93 (€ 74) por usuário adicional e acrescenta objetos personalizados, inteligência de chamadas e sequências, com até 12 objetos. A [comparação com o Attio](/compare/attio-alternative) entra em detalhes.
-- **HubSpot** oferece um começo gratuito para equipes muito pequenas. As ferramentas gratuitas permitem até 2 usuários e 1.000 contatos, sem limite de tempo.
+- **HubSpot** oferece um começo gratuito para equipes muito pequenas. As ferramentas gratuitas permitem até dois usuários, 1.000 contatos e 3.000 registros no total, sem limite de tempo.
 - **Twenty** é um CRM de código aberto com objetos personalizados ilimitados que você pode hospedar por conta própria. O Cloud Pro custa US$ 9 por usuário ao mês com cobrança anual, e o Organization, a US$ 39, acrescenta login único e permissões por campo e por linha. O teste dura 30 dias. Veja a [comparação com o Twenty](/compare/twenty-alternative).
 
 ## Perguntas frequentes
@@ -286,8 +286,8 @@ Depende do que o folk faz por você hoje. Se a prospecção no LinkedIn sustenta
 </FaqItem>
 
 <FaqItem question="O folk CRM tem um servidor MCP?">
-Tem. O servidor MCP do folk roda em mcp.folk.app, está incluído em todos os planos e faz o login por OAuth; a central de ajuda descreve a configuração para Claude Desktop e Claude Code e cita ChatGPT e Cursor entre as ferramentas que podem ser conectadas. A ferramenta de IA recebe o acesso que a sua conta do folk já tem. O Customermates também tem um servidor MCP, em todos os planos e hospedado por conta própria, com [[derived.mcp.tools.total]] ferramentas; a [documentação do MCP](/docs/mcp) mostra a configuração.
+Tem. O servidor MCP do folk roda em mcp.folk.app, está incluído em todos os planos e faz o login por OAuth; a central de ajuda descreve a configuração para Claude Desktop e Claude Code e cita ChatGPT e Cursor entre as ferramentas que podem ser conectadas. A ferramenta de IA recebe o acesso que a sua conta do folk já tem. O Customermates também tem um servidor MCP, em todos os planos e hospedado por conta própria, com até [[derived.mcp.tools.total]] ferramentas; a [documentação do MCP](/docs/mcp) mostra a configuração.
 </FaqItem>
 </Faq>
 
-Detalhes dos concorrentes verificados em 12 de novembro de 2026 na [página de preços](https://www.folk.app/pricing) e na [política de privacidade](https://www.folk.app/privacy-policy) do folk e em artigos da sua central de ajuda sobre [segurança e privacidade](https://help.folk.app/en/articles/5007534-security-privacy), [rastreamento de interações](https://help.folk.app/en/articles/5007315-track-interactions-emails-calendar-events-whatsapp-conversations), [interações do LinkedIn](https://help.folk.app/en/articles/7177488-track-linkedin-interactions), [fontes e integrações](https://help.folk.app/en/articles/8170484-faq-sources-integrations), a [extensão folkX](https://help.folk.app/en/articles/8174497-faq-folkx-extension), a [exportação de dados](https://help.folk.app/en/articles/5007388-export-data) e o [MCP](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude), e nas páginas de preços do [Attio](https://attio.com/pricing), do [HubSpot](https://www.hubspot.com/pricing/crm) e do [Twenty](https://twenty.com/pricing). O slogan do folk vem da sua [página inicial](https://www.folk.app/pt).
+Detalhes dos concorrentes verificados em 12 de novembro de 2026 na [página de preços](https://www.folk.app/pricing) e na [política de privacidade](https://www.folk.app/privacy-policy) do folk e em artigos da sua central de ajuda sobre [segurança e privacidade](https://help.folk.app/en/articles/5007534-security-privacy), [rastreamento de interações](https://help.folk.app/en/articles/5007315-track-interactions-emails-calendar-events-whatsapp-conversations), [interações do LinkedIn](https://help.folk.app/en/articles/7177488-track-linkedin-interactions), [fontes e integrações](https://help.folk.app/en/articles/8170484-faq-sources-integrations), a [extensão folkX](https://help.folk.app/en/articles/8174497-faq-folkx-extension), a [exportação de dados](https://help.folk.app/en/articles/5007388-export-data) e o [MCP](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude), e nas páginas de preços do [Attio](https://attio.com/pricing), do [HubSpot](https://www.hubspot.com/pricing/crm) e do [Twenty](https://twenty.com/pricing). O slogan do folk vem da sua [página inicial](https://www.folk.app/pt). O preço Enterprise e as regras de exportação do folk e os limites gratuitos do HubSpot foram lidos novamente em 23 de dezembro de 2026, estes últimos na [página de CRM](https://www.hubspot.com/products/crm) e no [suplemento de preços](https://www.hubspot.com/flexible-seats-and-credits-pricing-supplement) do HubSpot.

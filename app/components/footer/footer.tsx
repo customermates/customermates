@@ -41,7 +41,12 @@ function pagesInLocale<T>(source: { getPages: (locale: string) => T[] }, locale:
   return pages.length > 0 ? pages : source.getPages(fallbackLocale);
 }
 
-export async function Footer({ className }: { className?: string }) {
+type Props = {
+  className?: string;
+  directoryListings?: boolean;
+};
+
+export async function Footer({ className, directoryListings }: Props) {
   const requestLocale = await getLocale();
   const locale = contentLocaleOrDefault(requestLocale);
   const pageLocale = marketingLocaleOrDefault(requestLocale);
@@ -70,6 +75,7 @@ export async function Footer({ className }: { className?: string }) {
       appMode={env.APP_MODE}
       blogPosts={blogPosts}
       className={className}
+      directoryListings={directoryListings}
       featureLinks={featureLinks}
       industries={industries}
     />

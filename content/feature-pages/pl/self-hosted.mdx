@@ -197,7 +197,7 @@ Pod publicznym adresem postaw reverse proxy, na przykład Caddy, nginx lub Traef
 
 Samo uruchomienie to początek. Na Tobie zostają trzy rzeczy, które w chmurze robi dostawca:
 
-- **Aktualizacje.** Zrób kopię zapasową, a potem `docker compose pull` i `docker compose up -d`. Obraz `latest` jest budowany z gałęzi głównej, więc każda aktualizacja może przynieść nowe funkcje i migracje bazy. Migracje idą tylko do przodu: aby wrócić do starszej wersji, przywróć kopię zapasową i uruchom poprzedni obraz po tagu `sha-`. Jeśli chcesz sam decydować, kiedy aktualizować, przypnij obraz do konkretnego tagu zamiast `latest`.
+- **Aktualizacje.** Zrób kopię zapasową, a potem `docker compose pull` i `docker compose up -d`. Obraz `latest` jest budowany z gałęzi głównej, więc każda aktualizacja może przynieść nowe funkcje i migracje bazy. Migracje idą tylko do przodu: aby wrócić do starszej wersji, przywróć kopię zapasową i uruchom poprzedni obraz po numerze wersji albo tagu `sha-`. Jeśli chcesz sam decydować, kiedy aktualizować, przypnij obraz do numeru wersji zamiast do `latest`.
 - **Dostęp.** Zarejestrować się może każdy, kto dotrze do Twojego `BASE_URL`, a rejestracji nie da się wyłączyć. Jeśli instancja ma służyć jednemu zespołowi, ogranicz dostęp przez VPN, listę dozwolonych adresów IP albo uwierzytelnianie na reverse proxy; klienci MCP i REST potrzebują wtedy tego samego dostępu.
 - **E-maile.** Bez działającego klucza usługi wysyłki nikt nie potwierdzi adresu e-mail, a nowe konta zostają zablokowane po 24 godzinach.
 
@@ -219,7 +219,7 @@ Odpowiedzi na te pytania są ważniejsze niż długość listy funkcji, bo to on
 
 Z dostępnym kodem źródłowym, nie open source w rozumieniu OSI. Materiał własny Customermates poza katalogiem `ee/` jest objęty licencją Sustainable Use License: wolno go używać i zmieniać na własne potrzeby firmy albo do celów niekomercyjnych i osobistych, a rozpowszechniać tylko bezpłatnie i niekomercyjnie. W `ee/` materiał ma licencję komercyjną (Customermates Enterprise License). Przed modyfikowaniem, dalszym rozpowszechnianiem lub uruchamianiem oprogramowania do własnych celów przeczytaj obie licencje.
 
-To rozróżnienie ma znaczenie, gdy porównujesz CRM open source: samo publiczne repozytorium nie mówi, jakiego kodu wolno Ci używać na jakich warunkach. Jeśli rozważasz inne projekty, które da się hostować samodzielnie, porównania z [EspoCRM](/compare/espocrm-alternative) i [Twenty](/compare/twenty-alternative) pokazują, czym różnią się ich wdrożenie i granice licencji.
+To rozróżnienie ma znaczenie, gdy porównujesz CRM open source: samo publiczne repozytorium nie mówi, jakiego kodu wolno Ci używać na jakich warunkach. Jeśli rozważasz inne projekty, które da się hostować samodzielnie, porównania z [EspoCRM](/compare/espocrm-alternative) i [Twenty](/compare/twenty-alternative) pokazują, czym różnią się ich wdrożenie i granice licencji. Ceny, e-mail, API i serwer MCP 13 projektów znajdziesz w [porównaniu CRM open source](/blog/open-source-crm).
 
 ## Jaką kontrolę daje self-hosting?
 

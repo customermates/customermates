@@ -7,14 +7,14 @@ relatedHrefs:
   - /compare/espocrm-alternative
   - /compare/vtiger-alternative
   - /features/self-hosted
-  - /compare/twenty-alternative
+  - /blog/open-source-crm
 
 sections:
   reasons:
     - title: "Les conversations clients au-delà de l’e-mail"
       description: "Le guide utilisateur de SuiteCRM ne liste aucune intégration pour WhatsApp, LinkedIn, Instagram ou Telegram. Dès Pro, Customermates les réunit toutes avec votre boîte mail dans une boîte de réception, à côté du client."
     - title: "Mate ou votre propre agent IA rédige la réponse"
-      description: "Dans Customermates Cloud, Mate résume les fils, rédige des réponses, met à jour les enregistrements et construit des vues. Le serveur MCP est inclus sur toutes les formules et sur les installations auto-hébergées, avec [[derived.mcp.tools.total]] outils."
+      description: "Dans Customermates Cloud, Mate résume les fils, rédige des réponses, met à jour les enregistrements et construit des vues. Le serveur MCP est inclus sur toutes les formules et sur les installations auto-hébergées, avec jusqu’à [[derived.mcp.tools.total]] outils."
     - title: "Un CRM que vous n’avez pas à exploiter"
       description: "Customermates Cloud n’a rien à installer ni à mettre à jour. Si vous voulez votre propre serveur, le cœur s’auto-héberge en deux conteneurs Docker : l’application et PostgreSQL 16."
   switchSteps: true
@@ -94,7 +94,7 @@ comparison:
   - title: IA et interfaces
     features:
       - name: MCP pour les clients IA
-        source: "Intégré, [[derived.mcp.tools.total]] outils, toutes les formules et en auto-hébergement"
+        source: "Intégré, jusqu’à [[derived.mcp.tools.total]] outils, toutes les formules et en auto-hébergement"
         competitor: Aucun documenté
       - name: IA intégrée à l’application
         source: Mate (Customermates Cloud, crédits IA hébergés)
@@ -174,7 +174,7 @@ SuiteCRM est une suite open source que vous exploitez vous-même. Customermates 
 
 **Une IA qui fait le travail du CRM.** Dans Customermates Cloud, Mate résume les fils, rédige des réponses, met à jour les fiches et construit des vues. Il utilise des crédits IA hébergés, une enveloppe mensuelle par utilisateur actif indiquée sur la [page des tarifs](/pricing). Mate demande une nouvelle validation avant chaque suppression. L’envoi d’un message s’exécute sans validation : demandez-lui d’enregistrer des brouillons quand vous voulez relire d’abord. Les routines exécutent une instruction enregistrée selon un planning ou quand une fiche change, toujours au nom de leur propriétaire.
 
-**Votre propre client IA via MCP.** Le [serveur MCP](/docs/mcp) est inclus dans toutes les formules et dans les installations auto-hébergées, avec un catalogue de [[derived.mcp.tools.total]] outils. Claude, ChatGPT et d’autres clients se connectent avec OAuth ou une clé API et agissent avec les droits de l’utilisateur connecté. Les appels au modèle depuis votre client passent par votre propre fournisseur d’IA.
+**Votre propre client IA via MCP.** Le [serveur MCP](/docs/mcp) est inclus dans toutes les formules et dans les installations auto-hébergées, avec un catalogue de [[derived.mcp.tools.total]] outils au maximum. Claude, ChatGPT et d’autres clients se connectent avec OAuth ou une clé API et agissent avec les droits de l’utilisateur connecté. Les appels au modèle depuis votre client passent par votre propre fournisseur d’IA.
 
 **L’auto-hébergement sans PHP.** L’[édition auto-hébergée](/features/self-hosted) est la Community Edition avec REST, les webhooks et MCP, déployée avec Docker Compose. Elle n’a ni boîte de réception, ni Mate, ni crédits hébergés.
 
@@ -218,7 +218,7 @@ Customermates publie cette liste. Les détails viennent du site de chaque édite
 
 - **EspoCRM** est l’équivalent le plus proche parmi les CRM open source en PHP, avec des entités personnalisées, des campagnes et un portail client, et des extensions payantes pour les rapports, les workflows et les devis. Ses formules cloud sont facturées par utilisateur avec des tailles d’équipe minimales. La [comparaison avec EspoCRM](/compare/espocrm-alternative) détaille tout cela.
 - **Twenty** convient aux équipes qui veulent des objets personnalisés dans un produit hébergé avec un cœur auto-hébergeable gratuit, avec un serveur MCP, des webhooks et des API REST et GraphQL. La [comparaison avec Twenty](/compare/twenty-alternative) donne les prix actuels.
-- **Vtiger** propose un CRM hébergé avec une édition open source plus ancienne. Voir la [comparaison avec Vtiger](/compare/vtiger-alternative).
+- **Vtiger** propose un CRM hébergé et une édition auto-hébergée sous sa propre licence. Voir la [comparaison avec Vtiger](/compare/vtiger-alternative).
 - **Odoo** convient quand le CRM n’est qu’une partie de la gestion de l’entreprise, à côté de la comptabilité, des stocks et des RH.
 
 ## Questions fréquentes
@@ -233,7 +233,7 @@ Les deux sont maintenues. Sur la page de téléchargement, SuiteCRM 7.15 est la 
 </FaqItem>
 
 <FaqItem question="SuiteCRM a-t-il un assistant IA ou un serveur MCP ?">
-Le site et la documentation de SuiteCRM décrivent une API (v8) mais ni assistant IA intégré ni serveur MCP. Customermates a son serveur MCP intégré, avec un catalogue de [[derived.mcp.tools.total]] outils sur toutes les formules et sur les installations auto-hébergées, et Mate comme assistant hébergé dans Customermates Cloud.
+Le site et la documentation de SuiteCRM décrivent une API (v8) mais ni assistant IA intégré ni serveur MCP. Customermates a son serveur MCP intégré, avec un catalogue de [[derived.mcp.tools.total]] outils au maximum sur toutes les formules et sur les installations auto-hébergées, et Mate comme assistant hébergé dans Customermates Cloud.
 </FaqItem>
 
 <FaqItem question="Quelle est la meilleure alternative open source à SuiteCRM ?">

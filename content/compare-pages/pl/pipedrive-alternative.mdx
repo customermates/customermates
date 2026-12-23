@@ -87,7 +87,7 @@ comparison:
         source: false
         competitor: Od planu Growth (od 5 do 50 na firmę)
       - name: Serwer MCP
-        source: "Każdy plan i self-hosting, [[derived.mcp.tools.total]] narzędzi, skrzynka odbiorcza w planie Pro+"
+        source: "Każdy plan i self-hosting, do [[derived.mcp.tools.total]] narzędzi, skrzynka odbiorcza w planie Pro+"
         competitor: Każdy plan, w granicach limitów tokenów planu
       - name: AI w aplikacji
         source: Mate (Customermates Cloud, hostowane kredyty AI)
@@ -196,7 +196,7 @@ Te plany nie dają tego samego, więc czytaj je parami:
 
 Pipedrive nie ma planu darmowego i oferuje 14-dniowy okres próbny bez karty kredytowej. Customermates Cloud ma plan darmowy dla [[commercial.limit.free.maxMembers]] osoby i [[commercial.limit.free.maxRecords]] rekordów, bez skrzynki odbiorczej, Mate i rutyn, oraz [[commercial.trial.days]]-dniowy okres próbny planu Pro. Większe plany darmowe istnieją gdzie indziej: darmowy plan HubSpot obejmuje do dwóch użytkowników bez karty kredytowej, a darmowa edycja Zoho CRM do trzech użytkowników.
 
-Jeśli chcesz licencji, którą możesz uruchomić sam, warto spojrzeć na dwa CRM-y z dostępnym kodem: Twenty jest open source i twierdzi, że self-hosting jego rdzenia jest darmowy, a Customermates jest source-available (fair-code, nie open source), więc jego Community Edition działa na Twoim serwerze z Docker Compose do użytku wewnętrznego. Zainstalowany samodzielnie Customermates nie ma skrzynki odbiorczej, Mate ani hostowanych kredytów. [Przewodnik po darmowym CRM](/blog/free-crm) pokazuje, gdzie kończą się plany darmowe, a [przewodnik po CRM do self-hostingu](/features/self-hosted) porównuje opcje self-hosted.
+Jeśli chcesz licencji, którą możesz uruchomić sam, warto spojrzeć na dwa CRM-y z dostępnym kodem: Twenty jest open source i twierdzi, że self-hosting jego rdzenia jest darmowy, a Customermates jest source-available (fair-code, nie open source), więc jego Community Edition działa na Twoim serwerze z Docker Compose do użytku wewnętrznego. Zainstalowany samodzielnie Customermates nie ma skrzynki odbiorczej, Mate ani hostowanych kredytów. [Przewodnik po darmowym CRM](/blog/free-crm) pokazuje, gdzie kończą się plany darmowe, a [porównanie CRM open source](/blog/open-source-crm) zestawia opcje self-hosted.
 
 ## Gdzie pasuje Customermates (nasz produkt)
 
@@ -206,7 +206,7 @@ Pipedrive planuje Twój dzień wokół zaplanowanych aktywności. Customermates 
 
 **AI, które wprowadza dane za Ciebie.** W Customermates Cloud Mate podsumowuje wątki, przygotowuje szkice odpowiedzi, aktualizuje rekordy i buduje zapisane widoki. Korzysta z hostowanych kredytów AI, czyli miesięcznego limitu na aktywnego użytkownika, podanego na stronie z cennikiem, bez dokupowania i bez opłat za przekroczenie. Przed każdym usunięciem Mate prosi o nowe zatwierdzenie, ale wiadomości wysyła bez niego, więc powiedz mu, żeby zapisywał szkice, gdy chcesz najpierw sprawdzić. Rutyny uruchamiają zapisaną instrukcję według harmonogramu lub gdy rekord się zmienia.
 
-Pipedrive też ma serwer MCP. Różnica to zasięg: [serwer MCP](/docs/mcp) Customermates oferuje [[derived.mcp.tools.total]] narzędzi w każdym planie i w instalacjach self-hosted, a w planie Pro lub wyższym w Customermates Cloud czytają one także wątki skrzynki odbiorczej i zapisują szkice wiadomości. Wywołania modelu działają u Twojego własnego dostawcy AI.
+Pipedrive też ma serwer MCP. Różnica to zasięg: [serwer MCP](/docs/mcp) Customermates oferuje do [[derived.mcp.tools.total]] narzędzi w każdym planie i w instalacjach self-hosted, a w planie Pro lub wyższym w Customermates Cloud czytają one także wątki skrzynki odbiorczej i zapisują szkice wiadomości. Wywołania modelu działają u Twojego własnego dostawcy AI.
 
 **Source-available, z wyborem hostingu.** Community Edition jest na licencji Sustainable Use License i działa na Twoim serwerze z Docker Compose i PostgreSQL 16, razem z REST, webhookami i MCP. [Instalacja self-hosted](/features/self-hosted) nie ma skrzynki odbiorczej, Mate ani hostowanych kredytów. W Customermates Cloud baza danych jest skonfigurowana w regionie AWS Frankfurt, dostępna jest umowa powierzenia (DPA), a podmioty podprzetwarzające, w tym dostawcy z USA, są wymienione na stronach prawnych. Customermates nie ma żadnej certyfikacji zgodności. Dziennik audytu jest częścią każdego planu.
 

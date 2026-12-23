@@ -1,6 +1,6 @@
 ---
-title: "Open-Source-CRM? Quellverfügbares CRM selbst hosten"
-description: "Customermates ist ein quellverfügbares CRM für den eigenen Server: mit Docker und PostgreSQL betreiben oder Open-Source-CRMs nach Lizenz vergleichen."
+title: "CRM selbst hosten mit Docker und PostgreSQL"
+description: "Customermates, ein quellverfügbares CRM, mit Docker und PostgreSQL auf dem eigenen Server betreiben: was enthalten ist, welche Lizenz gilt, was Sie pflegen."
 featureName: Self-Hosted CRM
 
 acquisition:
@@ -8,10 +8,10 @@ acquisition:
   slug: self-hosted
   clusterId: open-source-self-hosted
   role: hub
-  primaryIntent: Self-Hosted-CRM betreiben, Lizenz prüfen und Systeme vergleichen
+  primaryIntent: Self-Hosted-CRM betreiben und Lizenz prüfen
   metadata:
-    title: "Open-Source-CRM? Quellverfügbares CRM selbst hosten"
-    description: "Customermates ist ein quellverfügbares CRM für den eigenen Server: mit Docker und PostgreSQL betreiben oder Open-Source-CRMs nach Lizenz vergleichen."
+    title: "CRM selbst hosten mit Docker und PostgreSQL"
+    description: "Customermates, ein quellverfügbares CRM, mit Docker und PostgreSQL auf dem eigenen Server betreiben: was enthalten ist, welche Lizenz gilt, was Sie pflegen."
   proof:
     factReferences:
       - product:source-available-community-core
@@ -211,10 +211,10 @@ Wer nach dem besten selbst gehosteten CRM sucht, findet vor allem Listen, die na
 | EspoCRM        | AGPLv3                                                                               | Offizielle Docker-Installation             | Konfigurierbares CRM für kleine und mittlere Teams    |
 | Twenty         | Überwiegend AGPLv3, als Enterprise markierte Dateien kommerziell, einige Pakete MIT  | Docker-Compose-Anleitung                   | Modernes, entwicklerfreundliches Datenmodell          |
 | Odoo Community | LGPLv3                                                                               | Installationsanleitungen von Odoo          | CRM als Modul einer Business-Suite                    |
-| CiviCRM        | AGPLv3                                                                               | Installation in ein bestehendes CMS        | Vereine, Mitglieder und Spender                       |
+| CiviCRM        | AGPLv3                                                                               | Eigenständig oder in einem CMS             | Vereine, Mitglieder und Spender                       |
 | Relaticle      | AGPL-3.0 für den selbst gehosteten Code (Stand 21. Dezember 2026 auf [relaticle.com](https://www.relaticle.com) und im [Repository](https://github.com/Relaticle/relaticle)) | Selbst gehostete Installation laut Repository | CRM mit MCP-Server für externe KI-Agenten |
 
-Lesen Sie die Tabelle als Filter, nicht als Rangliste. Verlangen Ihre Vorgaben eine von der [Open Source Initiative](https://opensource.org/osd) anerkannte Lizenz, prüfen Sie zuerst diese Spalte: Die anderen Projekte nutzen eine. Customermates ist quellverfügbar unter der Sustainable Use License. Brauchen Sie ein fokussiertes CRM mit MCP für Ihren eigenen KI-Client und betreiben es für Ihr eigenes Unternehmen, gehört Customermates auf die Liste. Die offiziellen Quellen sind die [Lizenzseite von SuiteCRM](https://docs.suitecrm.com/admin/licensing/), das [Repository von EspoCRM](https://github.com/espocrm/espocrm), die [Lizenz von Twenty](https://github.com/twentyhq/twenty/blob/main/LICENSE) und die [Compose-Datei von Customermates](https://github.com/customermates/customermates/blob/main/docker-compose.yml). Direkte Vergleiche gibt es zu [SuiteCRM](/compare/suitecrm-alternative), [EspoCRM](/compare/espocrm-alternative), [Twenty](/compare/twenty-alternative) und [Odoo](/compare/odoo).
+Lesen Sie die Tabelle als Filter, nicht als Rangliste. Verlangen Ihre Vorgaben eine von der [Open Source Initiative](https://opensource.org/osd) anerkannte Lizenz, prüfen Sie zuerst diese Spalte: Die anderen Projekte nutzen eine. Customermates ist quellverfügbar unter der Sustainable Use License. Brauchen Sie ein fokussiertes CRM mit MCP für Ihren eigenen KI-Client und betreiben es für Ihr eigenes Unternehmen, gehört Customermates auf die Liste. Die offiziellen Quellen sind die [Lizenzseite von SuiteCRM](https://docs.suitecrm.com/admin/licensing/), das [Repository von EspoCRM](https://github.com/espocrm/espocrm), die [Lizenz von Twenty](https://github.com/twentyhq/twenty/blob/main/LICENSE) und die [Compose-Datei von Customermates](https://github.com/customermates/customermates/blob/main/docker-compose.yml). Direkte Vergleiche gibt es zu [SuiteCRM](/compare/suitecrm-alternative), [EspoCRM](/compare/espocrm-alternative), [Twenty](/compare/twenty-alternative) und [Odoo](/compare/odoo). Preise, E-Mail, API und MCP-Server von 13 Projekten zeigt der [Vergleich der Open-Source-CRMs](/blog/open-source-crm).
 
 ### Was Sie vor der Shortlist prüfen sollten
 
@@ -234,7 +234,7 @@ Ein öffentliches Repository sagt allein noch nicht, welcher Code unter welchen 
 
 MCP, das Model Context Protocol, ist der offene Standard, über den KI-Clients wie Claude, ChatGPT und Cursor Werkzeuge in anderer Software aufrufen. Ein selbst gehostetes CRM mit MCP-Server lässt Ihren eigenen KI-Client Datensätze auf Ihrem eigenen Server lesen und ändern, mit den Rechten des Kontos, mit dem er sich anmeldet. Den Modellanbieter wählen und beauftragen Sie selbst.
 
-Das selbst gehostete Customermates enthält seinen MCP-Server mit [[derived.mcp.tools.total]] Werkzeugen neben REST und Webhooks, sodass die Community Edition ohne gehostete Credits mit Ihrem eigenen KI-Client arbeitet; der [Claude-CRM-Leitfaden](/blog/claude-crm) zeigt eine Einrichtung. Prüfen Sie bei den anderen Projekten der Tabelle in deren aktueller Dokumentation, ob es einen MCP-Server oder eine API gibt, die Ihr Client aufrufen kann; diese Seite nennt keinen, den sie nicht geprüft hat.
+Das selbst gehostete Customermates enthält neben REST und Webhooks auch den MCP-Server, sodass die Community Edition ohne gehostete Credits mit Ihrem eigenen KI-Client arbeitet; der [Claude-CRM-Leitfaden](/blog/claude-crm) zeigt eine Einrichtung. Prüfen Sie bei den anderen Projekten der Tabelle in deren aktueller Dokumentation, ob es einen MCP-Server oder eine API gibt, die Ihr Client aufrufen kann; diese Seite nennt keinen, den sie nicht geprüft hat.
 
 ## Welche Kontrolle bietet Self-Hosting?
 
