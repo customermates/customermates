@@ -112,6 +112,7 @@ export const domTestFiles = [
   "components/editor/__tests__/slash-trigger.dom.test.ts",
   "core/utils/__tests__/use-is-truncated.test.ts",
   "components/data-view/__tests__/is-interactive-click.test.ts",
+  "components/data-view/__tests__/data-column-phone-rows.dom.test.tsx",
   "components/data-view/__tests__/data-table-grouping.test.tsx",
   "components/data-view/__tests__/data-table-flexible-column.test.tsx",
   "components/data-view/__tests__/data-kanban-order.test.tsx",

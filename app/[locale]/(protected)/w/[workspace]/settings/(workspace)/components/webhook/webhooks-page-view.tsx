@@ -39,6 +39,8 @@ type Props = { initialWebhooks: GetResult<WebhookDto> };
 
 const WEBHOOK_FOCUS_KINDS: FocusKind[] = ["webhook"];
 
+const phoneRow = { details: ["description", "events"], status: "status" };
+
 const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebhooks }: Props) {
   const { webhookModalStore, webhooksStore } = useRootStore();
 
@@ -163,7 +165,9 @@ const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebh
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={rowActions}
+          rowLabel={(item) => item.url}
           store={webhooksStore}
           view={view}
           onRowClick={openWebhook}

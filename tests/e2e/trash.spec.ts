@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 
 import { test, expect, collectPageErrors } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
-import { recordItem, runRowAction } from "./record-rows";
+import { recordItem, recordRows, runRowAction } from "./record-rows";
 import { openSidebar } from "./sidebar";
 import { companyPath, companyUrlPattern, pagePath } from "./app-paths";
 
@@ -28,7 +28,7 @@ async function deleteFromRow(page: Page, name: string) {
 }
 
 function trashRow(page: Page, name: string) {
-  return page.getByRole("row").filter({ hasText: name });
+  return recordRows(page).filter({ hasText: name });
 }
 
 test("undoes a record delete from the toast", async ({ page, companyId }, testInfo) => {

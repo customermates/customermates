@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { AppChipStack } from "@/components/chip/app-chip-stack";
+import { EmptyValue } from "@/components/shared/empty-value";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { eventLabel } from "@/features/event/event-label";
 
@@ -24,7 +25,12 @@ export function useWebhookColumns(): ColumnDef<WebhookDto>[] {
       {
         id: "description",
         header: t("Common.table.columns.description"),
-        cell: ({ row }) => <span className="truncate text-sm">{row.original.description ?? ""}</span>,
+        cell: ({ row }) =>
+          row.original.description ? (
+            <span className="truncate text-sm">{row.original.description}</span>
+          ) : (
+            <EmptyValue />
+          ),
       },
       {
         id: "events",

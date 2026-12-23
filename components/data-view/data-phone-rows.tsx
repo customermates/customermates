@@ -20,6 +20,7 @@ import { isInteractiveClick } from "./is-interactive-click";
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
   renderCard: (item: E) => ReactNode;
+  header?: ReactNode;
   className?: string;
   onRowClick?: (item: E) => void;
   rowActions?: (item: E) => ReactNode;
@@ -31,6 +32,7 @@ type Props<E extends HasId> = {
 export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
   store,
   renderCard,
+  header,
   className,
   onRowClick,
   rowActions,
@@ -55,10 +57,11 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
         <li
           className={cn(
             ITEM_REVEAL_GROUP_CLASS,
-            "group/row relative px-4 py-3 transition-colors hover:bg-accent has-[>a:focus-visible]:bg-accent has-[>button:focus-visible]:bg-accent",
+            "group/row relative px-4 py-3 transition-colors hover:bg-accent has-[>a:focus-visible]:bg-accent has-[>button:focus-visible]:bg-accent data-[state=selected]:bg-selected",
           )}
           data-focus-target={rowFocusKey?.(item)}
           data-row-id={item.id}
+          data-state={store.selectedIds.has(item.id) ? "selected" : undefined}
         >
           {!href && onRowClick && (
             <button aria-label={label} className="absolute inset-0 outline-none" type="button" onClick={open} />
@@ -103,6 +106,8 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
   };
   return (
     <ul className={cn("divide-y divide-border border-b border-border", className)} data-phone-rows="" data-slot="table">
+      {header && <li className="px-4 py-2 text-xs text-muted-foreground">{header}</li>}
+
       {!store.isGrouped
         ? store.items.map(renderPhoneRow)
         : groups.map((group) => (

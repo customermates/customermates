@@ -42,6 +42,8 @@ const trashFocusKey = (item: TrashItemDto) =>
 const recordHref = (item: TrashItemDto) =>
   item.kind === "record" && item.typeId ? `/records/${item.typeId}/${item.targetId}` : undefined;
 
+const phoneRow = { details: ["kind", "deletedBy", "expiresAt"], labelled: ["deletedBy"] };
+
 const TrashPageViewContent = observer(function TrashPageView({ initialTrash }: Props) {
   const { trashStore: store } = useRootStore();
   const t = useTranslations();
@@ -149,9 +151,11 @@ const TrashPageViewContent = observer(function TrashPageView({ initialTrash }: P
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={rowActions}
           rowFocusKey={trashFocusKey}
           rowHref={recordHref}
+          rowLabel={(item) => item.label}
           store={store}
           view="table"
         />

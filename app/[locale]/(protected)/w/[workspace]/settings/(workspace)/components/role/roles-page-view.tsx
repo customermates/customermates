@@ -20,6 +20,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
 import { RowActions } from "@/components/data-view/row-actions";
+import { roleDisplayName } from "@/features/role/role-display-name";
 import { Action } from "@/generated/prisma";
 
 import { RoleModal } from "./role-modal";
@@ -28,6 +29,8 @@ import { useRoleColumns } from "./use-role-columns";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 type Props = { initialRoles: GetResult<RoleDto> };
+
+const phoneRow = { details: ["description"], status: "type" };
 
 const RolesPageViewContent = observer(function RolesPageView({ initialRoles }: Props) {
   const { roleModalStore, rolesStore } = useRootStore();
@@ -119,7 +122,9 @@ const RolesPageViewContent = observer(function RolesPageView({ initialRoles }: P
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={rowActions}
+          rowLabel={(role) => roleDisplayName(role, t("RoleModal.systemName"))}
           store={rolesStore}
           view={view}
           onRowClick={roleModalStore.editRole}

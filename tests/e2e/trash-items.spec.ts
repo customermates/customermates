@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { pagePath } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
-import { runNamedRowAction } from "./record-rows";
+import { recordRows, runNamedRowAction } from "./record-rows";
 import { e2eAppMode } from "./workspace-switching";
 
 test("moves a routine to Trash, stops listing it and restores it from Trash", async ({
@@ -20,7 +20,7 @@ test("moves a routine to Trash, stops listing it and restores it from Trash", as
     [companyId, workspace.userId],
   );
   await page.goto(pagePath(page, "/routines"));
-  const row = page.getByRole("row").filter({ hasText: "Weekly digest" });
+  const row = recordRows(page).filter({ hasText: "Weekly digest" });
   const confirmation = page.getByRole("alertdialog");
   await expect(async () => {
     await runNamedRowAction(page, row, "Weekly digest", englishMessages.Common.actions.delete);
@@ -36,14 +36,14 @@ test("moves a routine to Trash, stops listing it and restores it from Trash", as
   ).toBeVisible();
 
   await page.goto(pagePath(page, "/trash"));
-  const trashed = page.getByRole("row").filter({ hasText: "Weekly digest" });
+  const trashed = recordRows(page).filter({ hasText: "Weekly digest" });
   await expect(trashed).toContainText(englishMessages.Trash.kinds.routine);
   await runNamedRowAction(page, trashed, "Weekly digest", englishMessages.Trash.restore);
   await expect(page.locator("[data-sonner-toast]").filter({ hasText: "1 item restored" })).toBeVisible();
   await expect(trashed).toHaveCount(0);
 
   await page.goto(pagePath(page, "/routines"));
-  await expect(page.getByRole("row").filter({ hasText: "Weekly digest" })).toBeVisible();
+  await expect(row).toBeVisible();
   await page.getByRole("button", { name: "Weekly digest", exact: true }).click();
   const routineModal = page.getByRole("dialog", { name: "Edit automation", exact: true });
   await routineModal.getByRole("button", { name: "Delete", exact: true }).click();

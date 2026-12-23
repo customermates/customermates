@@ -25,6 +25,8 @@ import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
 type Props = { initialDeliveries: GetResult<WebhookDeliveryDto> };
 
+const phoneRow = { details: ["event", "statusCode", "createdAt"], labelled: ["statusCode"], status: "status" };
+
 const WebhookDeliveriesPageViewContent = observer(function WebhookDeliveriesPageView({ initialDeliveries }: Props) {
   const { webhookDeliveriesStore, webhookDeliveryModalStore } = useRootStore();
 
@@ -99,6 +101,8 @@ const WebhookDeliveriesPageViewContent = observer(function WebhookDeliveriesPage
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
+          rowLabel={(item) => item.url}
           store={webhookDeliveriesStore}
           view={view}
           onRowClick={(item) => {

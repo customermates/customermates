@@ -12,6 +12,7 @@ import type { DataViewView } from "./data-view-state";
 
 import { useColumnLabel } from "@/components/data-view/use-column-label";
 
+import { DataColumnPhoneRows, type PhoneRowLayout } from "./data-column-phone-rows";
 import { DataKanbanView } from "./data-kanban-view";
 import { DataPhoneRows } from "./data-phone-rows";
 import { useIsWiderThan } from "@/hooks/use-media-query";
@@ -25,6 +26,7 @@ type Props<E extends HasId> = {
   rowFocusKey?: (item: E) => string | undefined;
   rowLabel?: (item: E) => string;
   renderCard?: (item: E) => ReactNode;
+  phoneRow?: PhoneRowLayout;
   columnStyle?: (columnId: string) => DataTableColumnStyle | undefined;
   store: BaseDataViewStore<E>;
   totals?: RecordGroupSummaryResult[];
@@ -40,6 +42,7 @@ export const DataViewContent = observer(function DataViewContent<E extends HasId
   rowFocusKey,
   rowLabel,
   renderCard,
+  phoneRow,
   columnStyle,
   store,
   totals,
@@ -60,19 +63,23 @@ export const DataViewContent = observer(function DataViewContent<E extends HasId
         : ({ ...withHeader, enableSorting: false } as ColumnDef<E>);
     });
 
-  if (view === "table" && renderCard && !wide) {
+  if (view === "table" && (renderCard || phoneRow) && !wide) {
+    const rows = {
+      className: "animate-page-result-in motion-reduce:animate-none",
+      rowActions,
+      rowFocusKey,
+      rowLabel,
+      store,
+      onRowClick: interactive ? onRowClick : undefined,
+      onRowHref: rowHref,
+    };
     return (
       <>
-        <DataPhoneRows
-          className="animate-page-result-in motion-reduce:animate-none"
-          renderCard={renderCard}
-          rowActions={rowActions}
-          rowFocusKey={rowFocusKey}
-          rowLabel={rowLabel}
-          store={store}
-          onRowClick={interactive ? onRowClick : undefined}
-          onRowHref={rowHref}
-        />
+        {phoneRow ? (
+          <DataColumnPhoneRows {...rows} columns={resolvedColumns} layout={phoneRow} />
+        ) : (
+          renderCard && <DataPhoneRows {...rows} renderCard={renderCard} />
+        )}
 
         {footer}
       </>

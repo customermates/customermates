@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 import { CONFIGURATION_TRASH_HREF, TRASH_HREF } from "@/features/trash/trash-routes";
-import { runNamedRowAction } from "./record-rows";
+import { recordRows, runNamedRowAction } from "./record-rows";
 import { pagePath } from "./app-paths";
 
 export async function openTrash(page: Page, { configuration = false } = {}) {
@@ -10,7 +10,7 @@ export async function openTrash(page: Page, { configuration = false } = {}) {
 }
 
 export const trashRow = (page: Page, label: string) =>
-  page.getByRole("row").filter({ has: page.getByText(label, { exact: true }) });
+  recordRows(page).filter({ has: page.getByText(label, { exact: true }) });
 
 export async function restoreFromTrash(page: Page, label: string, { configuration = true } = {}) {
   await openTrash(page, { configuration });

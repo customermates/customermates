@@ -27,6 +27,7 @@ import { DataViewItemLayout } from "./data-view-item-layout";
 import { useGroupLabel, visibleGroups } from "./group-label";
 import { GroupSummaries } from "./group-summaries";
 import { isInteractiveClick } from "./is-interactive-click";
+import { SelectAllCheckbox, SelectRowCheckbox } from "./selection-checkbox";
 
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
@@ -102,33 +103,10 @@ export const DataTable = observer(function DataTable<E extends HasId>({
     () => ({
       id: "__select",
       size: 40,
-      header: () => {
-        const selectable = store.items.filter((item) => store.isItemSelectable(item));
-        const allSelected = selectable.length > 0 && selectable.every((item) => store.selectedIds.has(item.id));
-        const someSelected = !allSelected && selectable.some((item) => store.selectedIds.has(item.id));
-        return (
-          <Checkbox
-            aria-label={t("DataView.selectAllRows")}
-            checked={allSelected ? true : someSelected ? "indeterminate" : false}
-            onCheckedChange={(checked) => store.setPageSelection(checked === true)}
-          />
-        );
-      },
-      cell: ({ row }) => {
-        if (!store.isItemSelectable(row.original)) return null;
-
-        const id = row.original.id;
-        return (
-          <Checkbox
-            aria-label={t("DataView.selectRow", { id: row.index + 1 })}
-            checked={store.selectedIds.has(id)}
-            onCheckedChange={() => store.toggleItemSelection(id)}
-            onClick={(e) => e.stopPropagation()}
-          />
-        );
-      },
+      header: () => <SelectAllCheckbox store={store} />,
+      cell: ({ row }) => <SelectRowCheckbox item={row.original} position={row.index + 1} store={store} />,
     }),
-    [store, t],
+    [store],
   );
 
   const canBulkAct = store.supportsSelection;

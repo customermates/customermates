@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { EmptyValue } from "@/components/shared/empty-value";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 export function useIncomingWebhookColumns(lists: ReadonlyArray<{ id: string; label: string }>) {
@@ -22,9 +23,10 @@ export function useIncomingWebhookColumns(lists: ReadonlyArray<{ id: string; lab
       {
         id: "list",
         header: t("IncomingWebhooks.list"),
-        cell: ({ row }) => (
-          <span className="truncate text-sm">{lists.find((list) => list.id === row.original.typeId)?.label ?? ""}</span>
-        ),
+        cell: ({ row }) => {
+          const list = lists.find((candidate) => candidate.id === row.original.typeId);
+          return list ? <span className="truncate text-sm">{list.label}</span> : <EmptyValue />;
+        },
       },
       {
         id: "status",

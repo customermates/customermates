@@ -70,6 +70,8 @@ const FOCUS_KINDS: FocusKind[] = ["routine"];
 const columnStyle = (columnId: string) =>
   columnId === "name" ? { emphasis: true, flexible: true } : columnId === "starts" ? { flexible: true } : undefined;
 
+const phoneRow = { details: ["starts", "lastRunAt"], labelled: ["lastRunAt"], status: "enabled" };
+
 const AutomationsPageViewContent = observer(function AutomationsPageView({
   initial,
   model,
@@ -372,7 +374,9 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
         <DataViewContent
           columnStyle={columnStyle}
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={rowActions}
+          rowLabel={(item) => item.name}
           store={automationsStore}
           view={view}
           onRowClick={(item) => openItem(item)}

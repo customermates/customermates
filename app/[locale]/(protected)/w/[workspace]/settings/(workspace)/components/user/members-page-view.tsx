@@ -35,6 +35,8 @@ type Props = {
   initialUsers: GetResult<MemberDto>;
 };
 
+const phoneRow = { details: ["role"], status: "status" };
+
 const MembersPageViewContent = observer(function MembersPageView({ initialRoles, initialUsers }: Props) {
   const { companyInviteModalStore, rolesStore, subscriptionStore, userModalStore, usersStore, userStore } =
     useRootStore();
@@ -115,6 +117,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={(user) => (
             <RowActions
               contextAction={
@@ -144,6 +147,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
               onOpen={() => runUserAction(() => userModalStore.loadById(user.id))}
             />
           )}
+          rowLabel={memberName}
           store={usersStore}
           view={view}
           onRowClick={(user) => runUserAction(() => userModalStore.loadById(user.id))}

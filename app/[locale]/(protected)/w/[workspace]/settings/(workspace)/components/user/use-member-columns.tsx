@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { EmptyValue } from "@/components/shared/empty-value";
 import { Avatar } from "@/components/ui/avatar";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -34,7 +35,7 @@ export function useMemberColumns(): ColumnDef<MemberDto>[] {
               <div className="max-w-full overflow-hidden">
                 <div className="truncate text-sm">{`${item.firstName} ${item.lastName}`.trim()}</div>
 
-                <div className="truncate text-xs text-muted-foreground">{item.email}</div>
+                <div className="truncate text-xs font-normal text-muted-foreground">{item.email}</div>
               </div>
             </div>
           );
@@ -50,7 +51,7 @@ export function useMemberColumns(): ColumnDef<MemberDto>[] {
         header: t("Common.table.columns.role"),
         cell: ({ row }) => {
           const role = roles.find((item) => item.id === row.original.roleId);
-          return role ? <AppChip>{roleDisplayName(role, t("RoleModal.systemName"))}</AppChip> : null;
+          return role ? <AppChip>{roleDisplayName(role, t("RoleModal.systemName"))}</AppChip> : <EmptyValue />;
         },
       },
       {

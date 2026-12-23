@@ -34,6 +34,8 @@ type Props = {
   lists: ReadonlyArray<{ id: string; label: string }>;
 };
 
+const phoneRow = { details: ["list", "lastRequest"], labelled: ["lastRequest"], status: "status" };
+
 const IncomingWebhooksPageViewContent = observer(function IncomingWebhooksPageView({ initialWebhooks, lists }: Props) {
   const { incomingWebhookModalStore, incomingWebhooksStore } = useRootStore();
 
@@ -143,7 +145,9 @@ const IncomingWebhooksPageViewContent = observer(function IncomingWebhooksPageVi
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={rowActions}
+          rowLabel={(item) => item.name}
           store={incomingWebhooksStore}
           view={view}
           onRowClick={openWebhook}

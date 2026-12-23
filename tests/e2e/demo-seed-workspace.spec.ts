@@ -3,6 +3,7 @@ import type { Locator } from "@playwright/test";
 import { appPath, appUrlPattern } from "./app-paths";
 import { expectBlockedEmailScripts } from "./browser-diagnostics";
 import { DEMO_COMPANY_ID, DEMO_SLUG, DEMO_CONTENT, expect, paintedFrames, test } from "./demo-seed";
+import { recordRows } from "./record-rows";
 import { e2eAppMode } from "./workspace-switching";
 
 /**
@@ -46,8 +47,8 @@ test("webhooks show the healthy accounting bridge with successful deliveries and
   ]);
 
   await page.goto(appPath(DEMO_SLUG, "/settings/webhooks"));
-  const healthy = page.getByRole("row").filter({ hasText: HEALTHY_URL });
-  const paused = page.getByRole("row").filter({ hasText: PAUSED_URL });
+  const healthy = recordRows(page).filter({ hasText: HEALTHY_URL });
+  const paused = recordRows(page).filter({ hasText: PAUSED_URL });
   await expect(healthy).toContainText(HEALTHY_DESCRIPTION);
   await expect(healthy).toContainText("Enabled");
   // The pause reason is part of the description: the receiver is down, so the hook is switched off.
@@ -55,16 +56,16 @@ test("webhooks show the healthy accounting bridge with successful deliveries and
   await expect(paused).toContainText(/Disabled|Paused/);
 
   await page.goto(appPath(DEMO_SLUG, "/settings/webhook-deliveries"));
-  const rows = page.getByRole("row");
+  const rows = recordRows(page);
   await expect(rows.filter({ hasText: HEALTHY_URL }).first()).toBeVisible();
   await expect(rows.filter({ hasText: PAUSED_URL }).first()).toBeVisible();
   for (const row of await rows.filter({ hasText: HEALTHY_URL }).all()) {
     await expect(row).toContainText("Delivered");
-    await expect(row.getByRole("cell").filter({ hasText: /^200$/ })).toHaveCount(1);
+    await expect(row.getByText(/^200$/)).toHaveCount(1);
   }
   for (const row of await rows.filter({ hasText: PAUSED_URL }).all()) {
     await expect(row).toContainText("Failed");
-    await expect(row.getByRole("cell").filter({ hasText: /^(404|500|502|503|504)$/ })).toHaveCount(1);
+    await expect(row.getByText(/^(404|500|502|503|504)$/)).toHaveCount(1);
   }
   expect(errors).toEqual([]);
 });
@@ -271,7 +272,7 @@ test("routines are listed with their owners and triggers", async ({ page, databa
   expect(new Set(routines.map(({ trigger }) => trigger))).toEqual(new Set(["event", "schedule"]));
   await page.goto(appPath(DEMO_SLUG, "/routines"));
   for (const routine of routines) {
-    const row = page.getByRole("row").filter({ has: page.getByText(routine.name, { exact: true }) });
+    const row = recordRows(page).filter({ has: page.getByText(routine.name, { exact: true }) });
     await expect(row, routine.name).toBeVisible();
     // The list shows how each automation starts: the event by name, or the schedule in words.
     const starts = row.locator("[data-automation-starts]");

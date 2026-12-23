@@ -476,6 +476,31 @@ describe("rule 4: tooltips through the app Tooltip, never title attributes", () 
   });
 });
 
+const OPERATOR_AREA = "app/[locale]/(protected)/operator/";
+const PHONE_ROW_PROPS = new Set(["phoneRow", "renderCard"]);
+
+function listsWithoutPhoneRows(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "DataViewContent")
+        return;
+      const named = attributesOf(node).properties.some(
+        (property) => ts.isJsxAttribute(property) && PHONE_ROW_PROPS.has(property.name.getText(source.ast)),
+      );
+      if (!named) findings.push(finding(source, node.getStart(source.ast), node.getText(source.ast)));
+    });
+
+  return findings;
+}
+
+describe("a list is made of rows on a phone, never of a table that is cut off", () => {
+  it("says for every list of a workspace what its rows show", () => {
+    expectNoFindings(listsWithoutPhoneRows(PRODUCT_SOURCES.filter(({ file }) => !file.startsWith(OPERATOR_AREA))));
+  });
+});
+
 const ROW_CONTAINER_TAGS = new Set(["CollapsibleSection", "AppCardBody"]);
 const INSET_ROW_DIVIDER = /(?:^|\s)(?:divide-y|border-y)(?:\s|$)/;
 const OWN_FRAME = /(?=.*(?:^|\s)rounded-\w+(?:\s|$))(?=.*(?:^|\s)border(?:\s|$))/;

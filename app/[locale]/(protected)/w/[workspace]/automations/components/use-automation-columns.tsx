@@ -144,6 +144,7 @@ export function useAutomationColumns({
           return (
             <span
               className="flex flex-col gap-0.5"
+              data-row-control=""
               role="presentation"
               onClick={(event) => event.stopPropagation()}
               onKeyDown={(event) => event.stopPropagation()}

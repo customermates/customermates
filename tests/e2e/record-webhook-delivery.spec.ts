@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { addFromConfigure, openConfigure } from "./configure";
 import { test, expect, collectPageErrors } from "./fixtures";
-import { recordItem, openRecordDetails, runRowAction } from "./record-rows";
+import { recordItem, recordRows, openRecordDetails, runRowAction } from "./record-rows";
 import { companyPath, companyUrlPattern } from "./app-paths";
 
 test("delivers a custom-record event to a loopback receiver and retries a transient failure", async ({
@@ -118,12 +118,11 @@ test("delivers a custom-record event to a loopback receiver and retries a transi
       await expect(page).toHaveURL(companyUrlPattern(companyId, "/settings/webhook-deliveries\\?"));
       expect(new URL(page.url()).searchParams.getAll("filters")).toContain(`webhookId:in:${webhookId}`);
     };
-    const rows = page.getByRole("row").filter({ hasText: receiverUrl });
+    const rows = recordRows(page).filter({ hasText: receiverUrl });
     await openDeliveries(rows.filter({ hasNotText: "Second receiver" }), first.id);
-    await expect(page.getByRole("cell", { name: receiverUrl, exact: true }).first()).toBeVisible();
-    await expect(page.getByText("Delivered", { exact: true }).first()).toBeVisible();
+    await expect(rows.filter({ hasText: "Delivered" }).first()).toBeVisible();
     await openDeliveries(rows.filter({ hasText: "Second receiver" }), second.id);
-    await expect(page.getByRole("cell", { name: receiverUrl, exact: true })).toHaveCount(0);
+    await expect(rows).toHaveCount(0);
     expect(errors).toEqual([]);
   } finally {
     await page.close();

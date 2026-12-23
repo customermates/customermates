@@ -264,6 +264,7 @@ export function AppChipStack<T extends ChipStackItem>({
         maxRows > 1 ? "flex-wrap" : "flex-nowrap",
         fill && "w-full",
       )}
+      data-slot="chip-stack"
       style={{ gap: GAP_PX, maxWidth }}
     >
       {needsOverflowHandling && (

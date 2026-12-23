@@ -9,6 +9,7 @@ import { MembersPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/se
 import { WebhookDeliveriesPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhook-deliveries-page-skeleton";
 import { WebhooksPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/webhook/webhooks-page-skeleton";
 import { AutomationsPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/automations/components/automations-page-skeleton";
+import { TrashPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/trash/components/trash-page-skeleton";
 import { IncomingWebhooksPageSkeleton } from "@/components/incoming-webhook/incoming-webhooks-page-skeleton";
 
 import { RecordsPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/records-page-skeleton";
@@ -27,6 +28,19 @@ const CASES: Array<[string, Skeleton, string, string]> = [
 ];
 
 describe("feature-owned collection skeletons", () => {
+const PHONE_ROWS: Array<[string, Skeleton]> = [
+  ["members", MembersPageSkeleton],
+  ["roles", RolesPageSkeleton],
+  ["webhooks", WebhooksPageSkeleton],
+  ["webhook-deliveries", WebhookDeliveriesPageSkeleton],
+  ["incoming-webhooks", IncomingWebhooksPageSkeleton],
+  ["automations", AutomationsPageSkeleton],
+  ["trash", TrashPageSkeleton],
+];
+
+const classesOf = (html: string, owner: string) =>
+  new RegExp(`class="([^"]*)" data-skeleton-scroll-owner="${owner}"`, "u").exec(html)?.[1].split(" ");
+
   it.each(CASES)("binds %s to its table and board identity geometry", (name, SkeletonComponent, table, identity) => {
     const tableHtml = renderToStaticMarkup(createElement(SkeletonComponent));
     const boardHtml = renderToStaticMarkup(createElement(SkeletonComponent, { view: "board" }));
@@ -47,6 +61,13 @@ describe("feature-owned collection skeletons", () => {
   });
 
   it("draws the record calendar skeleton as a month grid without pagination", () => {
+  it.each(PHONE_ROWS)("draws %s as rows on a phone and as a table where there is room", (_name, SkeletonComponent) => {
+    const html = renderToStaticMarkup(createElement(SkeletonComponent));
+
+    expect(classesOf(html, "rows")).toContain("sm:hidden");
+    expect(classesOf(html, "table")).toContain("max-sm:hidden");
+  });
+
     const html = renderToStaticMarkup(createElement(RecordsPageSkeleton, { view: "calendar" }));
 
     expect(html).toContain('data-skeleton-view="calendar"');
