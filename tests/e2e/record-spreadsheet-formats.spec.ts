@@ -83,6 +83,39 @@ for (const { file, mimeType, sheet } of IMPORTABLE) {
   });
 }
 
+test("imports the amounts of a German price list at their full size and shows them before the import", async ({
+  page,
+  companyId,
+  database,
+}) => {
+  test.setTimeout(180000);
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(companyId, `/records/${presetId(companyId, "service")}`));
+  await page.locator("#records-more").click();
+  await page.getByRole("menuitem", { name: "Add from file", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "price-list.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("Name;Price\nPrice list audit;12.500 €\nPrice list workshop;1.250\n"),
+  });
+  await dialog.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(dialog.locator("#xlsx-import-target-1")).toContainText("Price");
+  await dialog.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(dialog).toContainText("Step 3 of 5");
+  await expect(dialog.getByRole("cell", { name: "€12,500.00", exact: true })).toBeVisible();
+  await expect(dialog.getByRole("cell", { name: "€1,250.00", exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "Next", exact: true }).click();
+  await dialog.getByRole("button", { name: "Import records", exact: true }).click();
+  await expect(dialog.getByTestId("xlsx-import-summary")).toContainText("2 records created", { timeout: 60000 });
+  const stored = await database.query(
+    'SELECT v."decimalValue"::float AS amount FROM "RecordValue" v JOIN "RecordValue" n ON n."companyId"=v."companyId" AND n."recordId"=v."recordId" AND n."fieldId"=$3 WHERE v."companyId"=$1 AND v."fieldId"=$2 AND n."textValue" LIKE \'Price list %\' ORDER BY amount',
+    [companyId, presetId(companyId, "service.amount"), presetId(companyId, "service.name")],
+  );
+  expect(stored.rows).toEqual([{ amount: 1250 }, { amount: 12500 }]);
+  expect(errors).toEqual([]);
+});
+
 type NamespaceContactFixture = {
   file: string;
   path?: string;

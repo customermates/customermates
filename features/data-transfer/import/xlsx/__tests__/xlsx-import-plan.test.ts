@@ -6,7 +6,7 @@ import type { XlsxImportPort, XlsxPlanInput } from "../xlsx-import-plan";
 
 import { RecordExportSchema } from "@/features/data-transfer/record-transfer.schema";
 
-import { planXlsxImport, runXlsxImport, xlsxImportBatches } from "../xlsx-import-plan";
+import { parseXlsxRows, planXlsxImport, runXlsxImport, xlsxImportBatches } from "../xlsx-import-plan";
 import { xlsxTargetOptions, XLSX_CHANNELS_KEY } from "../xlsx-mapping";
 import {
   addressField,
@@ -34,6 +34,7 @@ function input(headers: string[], mapping: string[], rows: XlsxPlanInput["rows"]
     rows,
     mapping,
     options: xlsxTargetOptions(model, PROJECT, labels),
+    locale: "en",
     lookups: {
       members: [],
       relations: new Map([
@@ -95,6 +96,21 @@ describe("xlsx import planning", () => {
     expect(RecordExportSchema.safeParse(document).success).toBe(true);
   });
 
+  it("reads the first rows in the notation a later row proves, for a period across both of its columns", () => {
+    const planned = input(
+      ["Hours", "From", "Until"],
+      [`field:${fields.hours.id}`, `field:${fields.period.id}:start`, `field:${fields.period.id}:end`],
+      [
+        { sheetRow: 2, cells: ["1.500", "03/04/2026", "05/04/2026"] },
+        { sheetRow: 3, cells: ["1.234,50", "", "30/04/2026"] },
+      ],
+    );
+    const [first] = parseXlsxRows(planned, planned.rows.slice(0, 1));
+    expect(first.issues).toEqual([]);
+    expect(first.values.get(fields.hours.id)).toEqual({ kind: "decimal", value: "1500", currency: null });
+    expect(first.values.get(fields.period.id)).toEqual({ kind: "range", start: "2026-04-03", end: "2026-04-05" });
+  });
+
   it("fills first and last name from one full-name column", () => {
     const plan = planXlsxImport(
       {
@@ -109,6 +125,7 @@ describe("xlsx import planning", () => {
         mapping: [`nameParts:${personFields.first.id}:${personFields.last.id}`],
         options: xlsxTargetOptions(personModel, PERSON, labels),
         lookups: { members: [], relations: new Map() },
+        locale: "en",
       },
       "create",
       null,
@@ -149,6 +166,7 @@ describe("xlsx import planning", () => {
         mapping: [`nameParts:${personFields.first.id}:${personFields.last.id}`],
         options: xlsxTargetOptions(requiredLast, PERSON, labels),
         lookups: { members: [], relations: new Map() },
+        locale: "en",
       },
       "create",
       null,

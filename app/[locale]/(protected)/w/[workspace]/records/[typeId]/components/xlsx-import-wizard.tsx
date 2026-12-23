@@ -1,10 +1,12 @@
 "use client";
 
-import type { XlsxImportWizardStore } from "./xlsx-import-wizard.store";
+import type { XlsxCell } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
+import type { XlsxImportWizardStore, XlsxPreviewValue } from "./xlsx-import-wizard.store";
 
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
+import { RecordValue, useRecordValueFormat } from "@/components/records/record-value";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
@@ -35,6 +37,31 @@ function columnName(index: number): string {
   }
   return name;
 }
+
+const XlsxPreviewText = observer(function XlsxPreviewText({
+  cell,
+  preview,
+}: {
+  cell: XlsxCell;
+  preview: XlsxPreviewValue | null;
+}) {
+  const valueFormat = useRecordValueFormat();
+  if (!preview) return xlsxCellText(cell);
+  const { field, value } = preview;
+  switch (value.kind) {
+    case "decimal":
+      return valueFormat.decimal(value.value, { currency: value.currency });
+    case "boolean":
+    case "date":
+    case "dateTime":
+    case "range":
+    case "select":
+    case "selectList":
+      return <RecordValue field={field} result={{ state: "value", value }} />;
+    default:
+      return xlsxCellText(cell);
+  }
+});
 
 export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { store: XlsxImportWizardStore }) {
   const t = useTranslations();
@@ -137,7 +164,7 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
             </TableHeader>
 
             <TableBody>
-              {store.previewRows.map(({ row, issues }) => (
+              {store.previewRows.map(({ row, issues, values }) => (
                 <TableRow key={row.sheetRow} data-invalid={issues.length > 0 ? "true" : undefined}>
                   <TableCell className="text-muted-foreground">{row.sheetRow}</TableCell>
 
@@ -146,7 +173,9 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
                     const issue = issues.find((candidate) => candidate.columnIndex === column);
                     return (
                       <TableCell key={column} className="max-w-60 align-top">
-                        <span className="line-clamp-2 break-words">{xlsxCellText(row.cells[column] ?? null)}</span>
+                        <span className="line-clamp-2 break-words">
+                          <XlsxPreviewText cell={row.cells[column] ?? null} preview={issue ? null : values[column]} />
+                        </span>
 
                         {issue && <span className="block text-xs text-destructive">{describe(issue)}</span>}
                       </TableCell>

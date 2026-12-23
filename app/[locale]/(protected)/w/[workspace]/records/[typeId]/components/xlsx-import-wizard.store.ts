@@ -1,4 +1,11 @@
-import type { CalculatedValue, RecordDto, RecordModelView, RecordRef } from "@/features/records/record-model.schema";
+import type {
+  CalculatedValue,
+  RecordDto,
+  RecordFieldView,
+  RecordModelView,
+  RecordRef,
+  RecordScalar,
+} from "@/features/records/record-model.schema";
 import type { RecordQuery, RecordWriteWarning } from "@/features/records/record-query.schema";
 import type { RecordQueryResult } from "@/features/records/record-query-result.schema";
 import type { XlsxTargetLabels, XlsxTargetOption } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
@@ -11,6 +18,7 @@ import type {
 } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
 import type { XlsxMember, XlsxRecordIndex } from "@/features/data-transfer/import/xlsx/xlsx-values";
 import type { XlsxFileProblem, XlsxWorkbook } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
+import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 
@@ -54,6 +62,8 @@ export type XlsxWizardPorts = {
   importRecords: XlsxImportPort;
 };
 
+export type XlsxPreviewValue = { field: RecordFieldView; value: RecordScalar };
+
 export type XlsxChoice = { ref: RecordRef; title: CalculatedValue };
 
 function choiceTitle(title: CalculatedValue): string | null {
@@ -87,6 +97,7 @@ export class XlsxImportWizardStore {
     private typeId: string,
     private labels: XlsxTargetLabels,
     private ports: XlsxWizardPorts,
+    private locale: SpreadsheetLocale,
     private region: string | null = null,
   ) {
     makeObservable<XlsxImportWizardStore, "model">(this, {
@@ -148,15 +159,35 @@ export class XlsxImportWizardStore {
         model: this.model,
         typeId: this.typeId,
         headers: sheet.headers,
-        rows,
+        rows: sheet.rows,
         mapping: this.mapping,
         options: this.options,
         lookups: this.lookups,
+        locale: this.locale,
         region: this.region,
       },
       rows,
     );
-    return rows.map((row, index) => ({ row, issues: parsed[index]?.issues ?? [] }));
+    const columns = this.mapping.map((key) => this.previewTarget(key));
+    return rows.map((row, index) => ({
+      row,
+      issues: parsed[index]?.issues ?? [],
+      values: columns.map((read) => (read && parsed[index] ? read(parsed[index].values) : null)),
+    }));
+  }
+
+  private previewTarget(key: string) {
+    const target = this.options.find((option) => option.key === key)?.target;
+    if (target?.kind !== "field" && target?.kind !== "rangePart") return null;
+    const field = this.model.fields.find((candidate) => candidate.id === target.fieldId);
+    if (!field) return null;
+    return (values: Map<string, RecordScalar | null>): XlsxPreviewValue | null => {
+      const value = values.get(field.id);
+      if (!value || target.kind === "field") return value ? { field, value } : null;
+      const bound = value.kind === "range" ? value[target.part] : null;
+      const kind = field.valueType === "dateRange" ? "date" : "dateTime";
+      return bound ? { field, value: { kind, value: bound } } : null;
+    };
   }
 
   get matchChoices(): XlsxTargetOption[] {
@@ -412,6 +443,7 @@ export class XlsxImportWizardStore {
           mapping: this.mapping,
           options: this.options,
           lookups,
+          locale: this.locale,
           region: this.region,
         },
         this.mode,

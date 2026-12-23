@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import type { XlsxRecordIndex } from "../xlsx-values";
+import type { RecordFieldView } from "@/features/records/record-model.schema";
+import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
+import type { XlsxMember, XlsxRecordIndex } from "../xlsx-values";
+import type { XlsxCell } from "../xlsx-workbook";
 
 import {
   excelSerialDate,
@@ -8,12 +11,30 @@ import {
   parseXlsxChannelsCell,
   parseXlsxDate,
   parseXlsxDecimal,
-  parseXlsxFieldCell,
+  parseXlsxFieldCell as parseCellInNotation,
   parseXlsxMembersCell,
   parseXlsxRecordId,
   parseXlsxRelationshipCell,
+  xlsxColumnNotation,
 } from "../xlsx-values";
+import { FORMATTING_LOCALES } from "@/i18n/locale-registry";
 import { COMPANY, fields } from "./xlsx-fixture";
+
+const COMMA_LOCALES = FORMATTING_LOCALES.filter((locale) => locale !== "en");
+
+const parseXlsxFieldCell = (cell: XlsxCell, field: RecordFieldView, listed: XlsxMember[] | null) =>
+  parseCellInNotation(cell, field, listed, xlsxColumnNotation([cell], field, "en"));
+
+function column(cells: XlsxCell[], field: RecordFieldView, locale: SpreadsheetLocale) {
+  const notation = xlsxColumnNotation(cells, field, locale);
+  return cells.map((cell) => {
+    const parsed = parseCellInNotation(cell, field, null, notation);
+    if (!parsed.ok) return `${parsed.code}: ${parsed.value}`;
+    return parsed.value && "value" in parsed.value ? parsed.value.value : parsed.value;
+  });
+}
+
+const budgetIn = (currency: string): RecordFieldView => ({ ...fields.budget, format: { currency } });
 
 const members = [
   { id: "30000000-0000-4000-8000-000000000001", email: "ada@example.test", name: "Ada Lovelace" },
@@ -45,10 +66,15 @@ describe("xlsx value parsing", () => {
       value: { kind: "date", value: "2025-01-01" },
     });
     for (const text of ["2026-10-12", "12.10.2026", "10/12/2026", "13/10/2026"]) {
-      expect(parseXlsxDate(text)?.date.toISOString().slice(0, 10)).toBe(
-        text === "13/10/2026" ? "2026-10-13" : "2026-10-12",
-      );
+      expect(
+        parseXlsxDate(text, text === "13/10/2026" ? "dmy" : "mdy")
+          ?.toISOString()
+          .slice(0, 10),
+      ).toBe(text === "13/10/2026" ? "2026-10-13" : "2026-10-12");
     }
+    expect(parseXlsxDate("2026-10-12 09:30+02:00", "dmy")?.toISOString()).toBe("2026-10-12T07:30:00.000Z");
+    expect(parseXlsxDate("12.10.2026 09:30", "mdy")?.toISOString()).toBe("2026-10-12T09:30:00.000Z");
+    expect(parseXlsxDate("45658", "mdy")?.toISOString()).toBe("2025-01-01T00:00:00.000Z");
     expect(parseXlsxFieldCell("2026-10-12 09:30 UTC", fields.kickoff, null)).toEqual({
       ok: true,
       value: { kind: "dateTime", value: "2026-10-12T09:30:00.000Z" },
@@ -69,12 +95,18 @@ describe("xlsx value parsing", () => {
   });
 
   it("reads numbers and money with either decimal convention and checks the currency", () => {
-    expect(parseXlsxDecimal(1234.5)).toEqual({ value: "1234.5", currency: null });
-    expect(parseXlsxDecimal("1,234.50")).toEqual({ value: "1234.5", currency: null });
-    expect(parseXlsxDecimal("1.234,50 €")).toEqual({ value: "1234.5", currency: "EUR" });
-    expect(parseXlsxDecimal("(12)")).toEqual({ value: "-12", currency: null });
-    expect(parseXlsxDecimal("12,5")).toEqual({ value: "12.5", currency: null });
-    expect(parseXlsxDecimal("abc")).toBeNull();
+    expect(parseXlsxDecimal(1234.5, "de")).toEqual({ value: "1234.5", currency: null });
+    expect(parseXlsxDecimal(0.1 + 0.2, "de")).toEqual({ value: "0.3", currency: null });
+    expect(parseXlsxDecimal(-0, "de")).toEqual({ value: "0", currency: null });
+    expect(parseXlsxDecimal("1,234.50", "en")).toEqual({ value: "1234.5", currency: null });
+    expect(parseXlsxDecimal("1.234,50 €", "de")).toEqual({ value: "1234.5", currency: "EUR" });
+    expect(parseXlsxDecimal("(12)", "en")).toEqual({ value: "-12", currency: null });
+    expect(parseXlsxDecimal("(1.200 €)", "de")).toEqual({ value: "-1200", currency: "EUR" });
+    expect(parseXlsxDecimal("-€5", "en")).toEqual({ value: "-5", currency: "EUR" });
+    expect(parseXlsxDecimal("€ 1,000.00 EUR", "en")).toEqual({ value: "1000", currency: "EUR" });
+    expect(parseXlsxDecimal("12,5", "de")).toEqual({ value: "12.5", currency: null });
+    expect(parseXlsxDecimal("abc", "en")).toBeNull();
+    expect(parseXlsxDecimal(new Date(0), "en")).toBeNull();
     expect(parseXlsxFieldCell("EUR 99.90", fields.budget, null)).toEqual({
       ok: true,
       value: { kind: "decimal", value: "99.9", currency: "EUR" },
@@ -85,6 +117,119 @@ describe("xlsx value parsing", () => {
       value: { kind: "decimal", value: "8", currency: null },
     });
     expect(parseXlsxFieldCell("eight", fields.hours, null)).toMatchObject({ ok: false, code: "invalidNumber" });
+  });
+
+  it.each([
+    ["1234.5", "1234.5"],
+    ["1.234", "1234"],
+    ["12.500", "12500"],
+    ["12.500 €", "12500"],
+    ["1.234,50", "1234.5"],
+    ["1,234", "1234"],
+    ["12,500", "12500"],
+    ["1,234.50", "1234.5"],
+    ["1.234.567", "1234567"],
+    ["1,23,456", "123456"],
+    ["12 500,00 €", "12500"],
+    ["0,5", "0.5"],
+    ["28.5", "28.5"],
+    ["0.500", "0.5"],
+    ["1234.500", "1234.5"],
+  ])("reads the amount %s as %s in an import in every language", (text, value) => {
+    for (const locale of FORMATTING_LOCALES) expect(column([text], fields.budget, locale), locale).toEqual([value]);
+  });
+
+  it.each([
+    ["1234.5", "1234.5", "1234.5"],
+    ["1.234", "1234", "1.234"],
+    ["12.500", "12500", "12.5"],
+    ["1.234,50", "1234.5", "1234.5"],
+    ["1,234", "1.234", "1234"],
+    ["12,500", "12.5", "12500"],
+    ["1,234.50", "1234.5", "1234.5"],
+    ["1.234.567", "1234567", "1234567"],
+    ["0,5", "0.5", "0.5"],
+    ["28.5", "28.5", "28.5"],
+  ])(
+    "reads the plain number %s as %s in German, French, Spanish and the like and as %s in English",
+    (text, comma, point) => {
+      for (const locale of COMMA_LOCALES) expect(column([text], fields.hours, locale), locale).toEqual([comma]);
+      expect(column([text], fields.hours, "en")).toEqual([point]);
+    },
+  );
+
+  it("lets one unambiguous cell decide how the whole column is read", () => {
+    expect(column(["1.234", "2.500", "0,75"], fields.hours, "en")).toEqual(["1234", "2500", "0.75"]);
+    expect(column(["1.234", "2.500", "0.75"], fields.hours, "de")).toEqual(["1.234", "2.5", "0.75"]);
+    expect(column(["1,234", 7.25, null, "1,234,567"], fields.hours, "de")).toEqual(["1234", "7.25", null, "1234567"]);
+  });
+
+  it("keeps three decimals possible in the currencies that have them", () => {
+    for (const currency of ["KWD", "BHD", "TND", "OMR", "JOD", "LYD"]) {
+      expect(column(["12.500"], budgetIn(currency), "en"), currency).toEqual(["12.5"]);
+      expect(column(["12.500"], budgetIn(currency), "de"), currency).toEqual(["12500"]);
+      expect(column(["12.500", "1.250,750"], budgetIn(currency), "en"), currency).toEqual(["12500", "1250.75"]);
+    }
+    expect(column(["12.500"], budgetIn("JPY"), "en")).toEqual(["12500"]);
+    const unitPrice = { ...fields.budget, format: { currency: "EUR", decimalPlaces: 3 } };
+    expect(column(["1.234", "2.345"], unitPrice, "en")).toEqual(["1.234", "2.345"]);
+    expect(column(["1.234", "2.345"], unitPrice, "de")).toEqual(["1234", "2345"]);
+  });
+
+  it("refuses the empty date of other systems and reads their long fractions of a second", () => {
+    for (const text of ["0001-01-01", "0001-01-01 00:00:00", "01.01.0001 00:00:00", "0001-01-01T00:00:00Z"]) {
+      expect(column([text], fields.start, "de"), text).toEqual([`invalidDate: ${text}`]);
+      expect(column([text], fields.kickoff, "de"), text).toEqual([`invalidDate: ${text}`]);
+    }
+    expect(
+      column(
+        ["2026-01-05 09:30:15.0000000", "2026-01-05T09:30:15.1234567Z", "05.01.2026 09:30:15.1234567"],
+        fields.kickoff,
+        "en",
+      ),
+    ).toEqual(["2026-01-05T09:30:15.000Z", "2026-01-05T09:30:15.123Z", "2026-01-05T09:30:15.000Z"]);
+  });
+
+  it("reads a year of two digits in this century", () => {
+    expect(column(["05.01.35", "31.12.26", "05.01.26 09:30"], fields.start, "en")).toEqual([
+      "2035-01-05",
+      "2026-12-31",
+      "2026-01-05",
+    ]);
+    expect(column(["12/31/35"], fields.start, "de")).toEqual(["2035-12-31"]);
+  });
+
+  it("reports every cell with a separator when the cells of a column contradict each other", () => {
+    expect(column(["1.234,50", "1,234.50", "12.500", "40", 1.5], fields.budget, "de")).toEqual([
+      "invalidNumber: 1.234,50",
+      "invalidNumber: 1,234.50",
+      "invalidNumber: 12.500",
+      "40",
+      "1.5",
+    ]);
+    expect(column(["12.500", "12,500"], fields.budget, "en")).toEqual([
+      "invalidNumber: 12.500",
+      "invalidNumber: 12,500",
+    ]);
+  });
+
+  it("reads a date column in the order one of its cells proves, otherwise in the person's language", () => {
+    expect(column(["03/04/2026", "31/12/2026"], fields.start, "en")).toEqual(["2026-04-03", "2026-12-31"]);
+    expect(column(["03/04/2026", "12/31/2026"], fields.start, "fr")).toEqual(["2026-03-04", "2026-12-31"]);
+    expect(column(["03/04/2026"], fields.start, "en")).toEqual(["2026-03-04"]);
+    for (const locale of COMMA_LOCALES)
+      expect(column(["03/04/2026"], fields.start, locale), locale).toEqual(["2026-04-03"]);
+    expect(column(["03.04.2026", "12/31/2026", "2026-05-06"], fields.start, "en")).toEqual([
+      "2026-04-03",
+      "2026-12-31",
+      "2026-05-06",
+    ]);
+    expect(column(["31/12/2026", "12/31/2026", "03/04/2026", "2026-05-06"], fields.start, "en")).toEqual([
+      "invalidDate: 31/12/2026",
+      "invalidDate: 12/31/2026",
+      "invalidDate: 03/04/2026",
+      "2026-05-06",
+    ]);
   });
 
   it("reads multiple choice by label regardless of case and accents", () => {

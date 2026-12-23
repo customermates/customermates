@@ -1,7 +1,14 @@
 import type { RecordFieldView, RecordRef, RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordIdentityInput } from "@/features/records/record-identity.schema";
+import type { SpreadsheetDateOrder, SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
 import type { XlsxCell } from "./xlsx-workbook";
 
+import {
+  columnDateOrder,
+  columnNumberLocale,
+  parseDateTimeText,
+  parseSpreadsheetCurrency,
+} from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 import { channelClass } from "@/features/records/record-identity-provider";
 import { inferChannelProviders, normalizeChannelValue } from "@/features/records/channel-value";
 import { scalarMatchesType } from "@/features/records/record-model-validation";
@@ -12,6 +19,7 @@ import {
   type RecordAddressPart,
 } from "@/features/records/record-address-value";
 import { countryCodeFromText } from "@/features/addresses/address-country-name";
+import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
 import { normalizeXlsxHeader } from "./xlsx-mapping";
 import { xlsxCellText } from "./xlsx-workbook";
@@ -43,6 +51,8 @@ export type XlsxIssueCode =
 
 type XlsxParsed<T> = { ok: true; value: T } | { ok: false; code: XlsxIssueCode; value?: string };
 
+export type XlsxNotation = { numbers: SpreadsheetLocale | null; dates: SpreadsheetDateOrder | null };
+
 export type XlsxMember = { id: string; email: string; name: string };
 
 export type XlsxRecordIndex = {
@@ -57,7 +67,7 @@ const EXCEL_EPOCH_MS = Date.UTC(1899, 11, 30);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const CURRENCY_SYMBOLS: Record<string, string> = { "€": "EUR", $: "USD", "£": "GBP", "¥": "JPY", "₹": "INR" };
+const NUMBER_CELL_DECIMALS = 10;
 
 const TRUE_WORDS = ["true", "yes", "y", "1", "x", "ja", "j", "oui", "si", "wahr", "vrai", "vero", "verdadero"];
 
@@ -79,105 +89,57 @@ function utcDate(date: Date): string {
   return `${pad(date.getUTCFullYear(), 4)}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
 }
 
-function validDate(year: number, month: number, day: number, hour = 0, minute = 0, second = 0): Date | null {
-  if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) return null;
-  const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? date : null;
-}
-
 export function excelSerialDate(serial: number): Date | null {
   if (!Number.isFinite(serial) || serial < 1 || serial >= 2_958_466) return null;
   return new Date(EXCEL_EPOCH_MS + Math.round(serial * DAY_MS));
 }
 
-function expandYear(year: number): number {
-  return year < 100 ? 2000 + year : year;
+export function xlsxColumnNotation(
+  cells: readonly XlsxCell[],
+  field: RecordFieldView,
+  locale: SpreadsheetLocale,
+): XlsxNotation {
+  const texts = cells.filter((cell) => typeof cell === "string");
+  switch (field.valueType) {
+    case "number":
+      return { numbers: columnNumberLocale(texts, locale), dates: null };
+    case "currency":
+      return { numbers: columnNumberLocale(texts, locale, field.format), dates: null };
+    case "date":
+    case "dateTime":
+    case "dateRange":
+    case "dateTimeRange":
+      return { numbers: null, dates: columnDateOrder(texts, locale) };
+    default:
+      return { numbers: null, dates: null };
+  }
 }
 
-export function parseXlsxDate(cell: XlsxCell): { date: Date; hasTime: boolean } | null {
-  if (cell instanceof Date) return { date: cell, hasTime: cell.getTime() % DAY_MS !== 0 };
-  if (typeof cell === "number") {
-    const date = excelSerialDate(cell);
-    return date ? { date, hasTime: !Number.isInteger(cell) } : null;
-  }
-  const text = xlsxCellText(cell);
-  if (!text) return null;
-  if (/^\d+(?:\.\d+)?$/.test(text)) return parseXlsxDate(Number(text));
-  const time = /(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?)?$/;
-  const iso = new RegExp(`^(\\d{4})-(\\d{1,2})-(\\d{1,2})${time.source}`).exec(
-    text.replace(/(?:Z|[+-]\d{2}:?\d{2}| UTC)$/, ""),
-  );
-  if (iso && /(?:Z|[+-]\d{2}:?\d{2})$/.test(text)) {
-    const parsed = new Date(text);
-    return Number.isNaN(parsed.getTime()) ? null : { date: parsed, hasTime: true };
-  }
-  const dotted = new RegExp(`^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{2,4})${time.source}`).exec(text);
-  const slashed = new RegExp(`^(\\d{1,2})/(\\d{1,2})/(\\d{2,4})${time.source}`).exec(text);
-  let parts: number[] | null = null;
-  let clock: Array<string | undefined> = [];
-  if (iso) {
-    parts = [Number(iso[1]), Number(iso[2]), Number(iso[3])];
-    clock = iso.slice(4);
-  } else if (dotted) {
-    parts = [expandYear(Number(dotted[3])), Number(dotted[2]), Number(dotted[1])];
-    clock = dotted.slice(4);
-  } else if (slashed) {
-    const first = Number(slashed[1]);
-    const second = Number(slashed[2]);
-    parts =
-      first > 12 ? [expandYear(Number(slashed[3])), second, first] : [expandYear(Number(slashed[3])), first, second];
-    clock = slashed.slice(4);
-  }
-  if (!parts) return null;
-  const [hour, minute, second] = clock.map((value) => Number(value ?? 0));
-  const date = validDate(parts[0], parts[1], parts[2], hour, minute, second);
-  return date ? { date, hasTime: clock[0] !== undefined } : null;
+export function parseXlsxDate(cell: XlsxCell, order: XlsxNotation["dates"]): Date | null {
+  if (cell instanceof Date) return cell;
+  if (typeof cell === "number") return excelSerialDate(cell);
+  const text = xlsxCellText(cell)
+    .replace(/ UTC$/, "")
+    .replace(/(\.\d{6})\d+/, "$1")
+    .replace(/^(\d{1,2}([./-])\d{1,2}\2)(?=\d{2}(?!\d))/, (dayAndMonth) => `${dayAndMonth}20`)
+    .replace(/^(\d{4}-\d{2}-\d{2}) (?=.*(?:Z|[+-]\d{2}:?\d{2})$)/, "$1T");
+  if (/^\d+(?:\.\d+)?$/.test(text)) return excelSerialDate(Number(text));
+  const dayFirst = /^\d{1,2}\./.test(text);
+  if (!order && !dayFirst && !/^\d{4}/.test(text)) return null;
+  const parsed = parseDateTimeText(text, DEFAULT_LOCALE, "UTC", dayFirst ? "dmy" : (order ?? undefined));
+  const date = parsed === null ? null : new Date(parsed);
+  return date && date.getUTCFullYear() >= 100 ? date : null;
 }
 
-export function parseXlsxDecimal(cell: XlsxCell): { value: string; currency: string | null } | null {
-  if (typeof cell === "number") {
-    if (!Number.isFinite(cell)) return null;
-    const text = Math.abs(cell) < 1e21 ? cell.toFixed(10).replace(/\.?0+$/, "") : null;
-    return text === null ? null : { value: text === "-0" ? "0" : text, currency: null };
-  }
-  if (typeof cell !== "string") return null;
-  let text = cell.trim();
-  let currency: string | null = null;
-  const code = /(?:^|\s)([A-Z]{3})(?:\s|$)/.exec(text);
-  if (code) {
-    currency = code[1];
-    text = text.replace(code[1], "");
-  }
-  for (const [symbol, iso] of Object.entries(CURRENCY_SYMBOLS)) {
-    if (!text.includes(symbol)) continue;
-    currency = currency ?? iso;
-    text = text.replace(symbol, "");
-  }
-  text = text.replace(/[\s  ']/g, "");
-  const negative = /^\(.*\)$/.test(text) || text.startsWith("-");
-  text = text.replace(/^[(-]+|\)$/g, "");
-  if (!/^[\d.,]+$/.test(text)) return null;
-  const lastComma = text.lastIndexOf(",");
-  const lastDot = text.lastIndexOf(".");
-  let normalized: string;
-  if (lastComma >= 0 && lastDot >= 0) {
-    const decimal = lastComma > lastDot ? "," : ".";
-    const group = decimal === "," ? "." : ",";
-    normalized = text.split(group).join("").replace(decimal, ".");
-  } else if (lastComma >= 0) {
-    normalized =
-      /^\d{1,3}(?:,\d{3})+$/.test(text) && text.split(",").length > 2
-        ? text.split(",").join("")
-        : text.replace(",", ".");
-  } else if (/^\d{1,3}(?:\.\d{3}){2,}$/.test(text)) normalized = text.split(".").join("");
-  else normalized = text;
-
-  if (!/^\d+(?:\.\d+)?$/.test(normalized)) return null;
-  const trimmed = normalized
-    .replace(/^0+(?=\d)/, "")
-    .replace(/(\.\d*?)0+$/, "$1")
-    .replace(/\.$/, "");
-  return { value: negative && trimmed !== "0" ? `-${trimmed}` : trimmed, currency };
+export function parseXlsxDecimal(
+  cell: XlsxCell,
+  locale: XlsxNotation["numbers"],
+): { value: string; currency: string | null } | null {
+  if (cell instanceof Date) return null;
+  if (!locale && typeof cell === "string" && /\d[.,]\d/.test(cell)) return null;
+  const rounded = typeof cell === "number" ? Number(cell.toFixed(NUMBER_CELL_DECIMALS)) : cell;
+  const parsed = parseSpreadsheetCurrency(rounded, locale ?? DEFAULT_LOCALE);
+  return parsed && { ...parsed, value: parsed.value.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") };
 }
 
 export function parseXlsxBoolean(cell: XlsxCell): boolean | null {
@@ -220,10 +182,10 @@ function optionId(text: string, field: RecordFieldView): string | null {
   return match?.id ?? null;
 }
 
-function dateScalar(cell: XlsxCell, kind: "date" | "dateTime"): XlsxParsed<string> {
-  const parsed = parseXlsxDate(cell);
+function dateScalar(cell: XlsxCell, kind: "date" | "dateTime", order: SpreadsheetDateOrder | null): XlsxParsed<string> {
+  const parsed = parseXlsxDate(cell, order);
   if (!parsed) return issue("invalidDate", xlsxCellText(cell));
-  return ok(kind === "date" ? utcDate(parsed.date) : parsed.date.toISOString());
+  return ok(kind === "date" ? utcDate(parsed) : parsed.toISOString());
 }
 
 export function parseRecordAddressPart(cell: XlsxCell, part: RecordAddressPart): XlsxParsed<string | null> {
@@ -234,16 +196,24 @@ export function parseRecordAddressPart(cell: XlsxCell, part: RecordAddressPart):
   return code ? ok(code) : issue("unknownCountry", text);
 }
 
-export function parseXlsxRangePart(cell: XlsxCell, field: RecordFieldView): XlsxParsed<string | null> {
+export function parseXlsxRangePart(
+  cell: XlsxCell,
+  field: RecordFieldView,
+  notation: XlsxNotation,
+): XlsxParsed<string | null> {
   if (!xlsxCellText(cell)) return ok(null);
-  return dateScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime");
+  return dateScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation.dates);
 }
 
-function rangeScalar(cell: XlsxCell, kind: "date" | "dateTime"): XlsxParsed<RecordScalar> {
+function rangeScalar(
+  cell: XlsxCell,
+  kind: "date" | "dateTime",
+  order: SpreadsheetDateOrder | null,
+): XlsxParsed<RecordScalar> {
   const text = xlsxCellText(cell);
   const parts = text.split(/\s+(?:\/|–|-|to|bis)\s+|\s*\/\s*(?=\d{4}-)/).map((part) => part.trim());
   if (parts.length !== 2) return issue("invalidDate", text);
-  const [start, end] = parts.map((part) => (part ? dateScalar(part, kind) : ok("")));
+  const [start, end] = parts.map((part) => (part ? dateScalar(part, kind, order) : ok("")));
   if (!start.ok || !end.ok) return issue("invalidDate", text);
   return ok({ kind: "range", start: start.value || null, end: end.value || null });
 }
@@ -262,13 +232,14 @@ export function parseXlsxFieldCell(
   cell: XlsxCell,
   field: RecordFieldView,
   members: XlsxMember[] | null,
+  notation: XlsxNotation,
 ): XlsxParsed<RecordScalar | null> {
   const text = xlsxCellText(cell);
   if (cell === null || (typeof cell === "string" && !text)) return ok(null);
   switch (field.valueType) {
     case "number":
     case "currency": {
-      const parsed = parseXlsxDecimal(cell);
+      const parsed = parseXlsxDecimal(cell, notation.numbers);
       if (!parsed) return issue("invalidNumber", text);
       if (field.valueType === "number") return ok({ kind: "decimal", value: parsed.value, currency: null });
       const currency = field.format?.currency ?? parsed.currency;
@@ -282,12 +253,12 @@ export function parseXlsxFieldCell(
     }
     case "date":
     case "dateTime": {
-      const parsed = dateScalar(cell, field.valueType);
+      const parsed = dateScalar(cell, field.valueType, notation.dates);
       return parsed.ok ? ok({ kind: field.valueType, value: parsed.value }) : parsed;
     }
     case "dateRange":
     case "dateTimeRange":
-      return rangeScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime");
+      return rangeScalar(cell, field.valueType === "dateRange" ? "date" : "dateTime", notation.dates);
     case "select": {
       if (!field.multiple) {
         const id = optionId(text, field);

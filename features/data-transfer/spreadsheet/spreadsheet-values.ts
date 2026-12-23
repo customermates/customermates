@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-import { DEFAULT_LOCALE, formattingTagFor } from "@/i18n/locale-registry";
+import type { RecordField } from "@/features/records/record-model.schema";
+
+import { derivedFractionDigits } from "@/features/records/derived-value-format";
+import { DEFAULT_LOCALE, FORMATTING_LOCALES, formattingTagFor } from "@/i18n/locale-registry";
 
 import type { SpreadsheetCell, SpreadsheetDateOrder, SpreadsheetLocale } from "./spreadsheet.schema";
 
@@ -13,6 +16,12 @@ const CURRENCY_SYMBOLS: ReadonlyArray<readonly [string, string]> = [
   ["₹", "INR"],
   ["Fr.", "CHF"],
 ];
+const SEPARATORS = [
+  [",", "."],
+  [".", ","],
+] as const;
+const SPLIT_DATE_PATTERN = /(?<![\d/-])(\d{1,2})([/-])(\d{1,2})\2(?:\d{4}|\d{2})(?!\d)/g;
+const CURRENCY_CODE = /(?<![A-Za-z])[A-Z]{3}(?![A-Za-z])/;
 const TRUE_WORDS = new Set(["true", "yes", "y", "1", "x", "ja", "j", "wahr", "✓", "✔", "on"]);
 const FALSE_WORDS = new Set(["false", "no", "n", "0", "nein", "falsch", "off"]);
 const DATE_PATTERN = /^(\d{1,4})([./-])(\d{1,2})\2(\d{1,4})\.?$/;
@@ -71,11 +80,28 @@ export function numberToDecimal(value: number): string | null {
   return match ? canonicalDecimal(match[1], match[2], match[3] ?? "") : null;
 }
 
-function numberConvention(locale: SpreadsheetLocale): { decimal: string; grouping: string } {
+type NumberConvention = { decimal: string; grouping: string };
+
+const numberConventions = new Map<SpreadsheetLocale, NumberConvention>();
+
+function numberConvention(locale: SpreadsheetLocale): NumberConvention {
+  const cached = numberConventions.get(locale);
+  if (cached) return cached;
   const parts = new Intl.NumberFormat(formattingTagFor(locale)).formatToParts(1234567.5);
   const decimal = parts.find((part) => part.type === "decimal")?.value ?? ".";
   const group = parts.find((part) => part.type === "group")?.value ?? "";
-  return { decimal, grouping: group && !/\s/.test(group) ? group : decimal === "," ? "." : "," };
+  const convention = { decimal, grouping: group && !/\s/.test(group) ? group : decimal === "," ? "." : "," };
+  numberConventions.set(locale, convention);
+  return convention;
+}
+
+function isGrouped(text: string, grouping: string): boolean {
+  const groups = text.split(grouping);
+  const last = groups.at(-1) ?? "";
+  if (groups.length < 2 || !/^[1-9]\d{0,2}$/.test(groups[0]) || !/^\d{3}$/.test(last)) return false;
+  const middle = groups.slice(1, -1);
+  if (middle.every((group) => /^\d{3}$/.test(group))) return true;
+  return grouping === "," && groups[0].length < 3 && middle.every((group) => /^\d{2}$/.test(group));
 }
 
 export function parseDecimalText(input: string, locale: SpreadsheetLocale): string | null {
@@ -87,12 +113,11 @@ export function parseDecimalText(input: string, locale: SpreadsheetLocale): stri
   if (body.includes(decimal)) {
     const [integer, fraction, extra] = body.split(decimal);
     if (extra !== undefined || !fraction) return null;
-    if (integer.includes(grouping) && !new RegExp(`^\\d{1,3}(\\${grouping}\\d{3})+$`).test(integer)) return null;
+    if (integer.includes(grouping) && !isGrouped(integer, grouping)) return null;
     return canonicalDecimal(sign, integer.split(grouping).join(""), fraction);
   }
   if (!body.includes(grouping)) return canonicalDecimal(sign, body, "");
-  if (new RegExp(`^\\d{1,3}(\\${grouping}\\d{3})+$`).test(body))
-    return canonicalDecimal(sign, body.split(grouping).join(""), "");
+  if (isGrouped(body, grouping)) return canonicalDecimal(sign, body.split(grouping).join(""), "");
   const parts = body.split(grouping);
   return parts.length === 2 ? canonicalDecimal(sign, parts[0], parts[1]) : null;
 }
@@ -101,6 +126,55 @@ export function parseSpreadsheetNumber(cell: SpreadsheetCell, locale: Spreadshee
   if (typeof cell === "number") return numberToDecimal(cell);
   if (typeof cell !== "string") return null;
   return parseDecimalText(cell.trim(), locale);
+}
+
+function splitCurrency(input: string): { amount: string; currency: string | null } {
+  let text = input.trim();
+  let currency: string | null = null;
+  const code = CURRENCY_CODE.exec(text)?.[0];
+  for (const [mark, iso] of code ? [[code, code] as const, ...CURRENCY_SYMBOLS] : CURRENCY_SYMBOLS) {
+    const [before, after, more] = text.split(mark);
+    if (after === undefined || more !== undefined || (/\d/.test(before) && /\d/.test(after))) continue;
+    currency ??= iso;
+    text = `${before}${after}`.trim();
+  }
+  const negative = /^\(([^-]+)\)$/.exec(text);
+  return { amount: negative ? `-${negative[1].trim()}` : text, currency };
+}
+
+function provenDecimalSeparator(text: string): string | null {
+  for (const [decimal, grouping] of SEPARATORS) {
+    const [integer, fraction, extra] = text.split(decimal);
+    if (fraction === undefined) {
+      if (isGrouped(text, grouping) && text.split(grouping).length > 2) return decimal;
+    } else if (extra === undefined && /^\d+$/.test(fraction)) {
+      const readable = /^\d+$/.test(integer) ? !isGrouped(text, decimal) : isGrouped(integer, grouping);
+      if (readable) return decimal;
+    }
+  }
+  return null;
+}
+
+export function columnNumberLocale(
+  cells: readonly SpreadsheetCell[],
+  locale: SpreadsheetLocale,
+  amount?: RecordField["format"],
+): SpreadsheetLocale | null {
+  const proven = new Set<string>();
+  const thousands = new Set<string>();
+  for (const cell of cells) {
+    if (typeof cell !== "string") continue;
+    const text = splitCurrency(cell).amount.replace(GROUPING_CHARACTERS, "").replace(/^[+-]/, "");
+    if (!/^[\d.,]+$/.test(text)) continue;
+    const decimal = provenDecimalSeparator(text);
+    if (decimal) proven.add(decimal);
+    else for (const [other, grouping] of SEPARATORS) if (isGrouped(text, grouping)) thousands.add(other);
+  }
+  const neverThreeDecimals = amount && derivedFractionDigits(amount.decimalPlaces, amount.currency) < 3;
+  const found = proven.size === 0 && neverThreeDecimals ? thousands : proven;
+  if (found.size > 1) return null;
+  const [decimal = numberConvention(locale).decimal] = found;
+  return [locale, ...FORMATTING_LOCALES].find((entry) => numberConvention(entry).decimal === decimal) ?? null;
 }
 
 export function parseSpreadsheetCurrency(
@@ -112,22 +186,8 @@ export function parseSpreadsheetCurrency(
     return value === null ? null : { value, currency: null };
   }
   if (typeof cell !== "string") return null;
-  let text = cell.trim();
-  let currency: string | null = null;
-  const code = /^([A-Z]{3})\s*(?=[\d+-])|(?<=\d)\s*([A-Z]{3})$/.exec(text);
-  if (code) {
-    currency = code[1] ?? code[2];
-    text = text.replace(code[0], "");
-  } else {
-    for (const [symbol, iso] of CURRENCY_SYMBOLS) {
-      if (text.startsWith(symbol) || text.endsWith(symbol)) {
-        currency = iso;
-        text = text.startsWith(symbol) ? text.slice(symbol.length) : text.slice(0, -symbol.length);
-        break;
-      }
-    }
-  }
-  const value = parseDecimalText(text.trim(), locale);
+  const { amount, currency } = splitCurrency(cell);
+  const value = parseDecimalText(amount, locale);
   return value === null ? null : { value, currency };
 }
 
@@ -169,6 +229,23 @@ export function defaultDateOrder(locale: SpreadsheetLocale): SpreadsheetDateOrde
   return order === "mdy" || order === "ymd" ? order : "dmy";
 }
 
+export function columnDateOrder(
+  cells: readonly SpreadsheetCell[],
+  locale: SpreadsheetLocale,
+): SpreadsheetDateOrder | null {
+  const proven = new Set<SpreadsheetDateOrder>();
+  for (const cell of cells) {
+    if (typeof cell !== "string") continue;
+    for (const [, first, , second] of cell.matchAll(SPLIT_DATE_PATTERN)) {
+      if (Number(first) > 12 && Number(second) <= 12) proven.add("dmy");
+      if (Number(second) > 12 && Number(first) <= 12) proven.add("mdy");
+    }
+  }
+  if (proven.size > 1) return null;
+  const [order = defaultDateOrder(locale)] = proven;
+  return order;
+}
+
 export function parseDateText(input: string, locale: SpreadsheetLocale, order?: SpreadsheetDateOrder): string | null {
   const text = input.trim();
   const iso = ISO_DATE_PATTERN.exec(text);
@@ -198,6 +275,7 @@ function splitDateTime(text: string): { date: string; time: string | null } {
 }
 
 function zoneOffsetMinutes(utcMillis: number, timeZone: string): number {
+  if (timeZone === "UTC") return 0;
   const parts = new Intl.DateTimeFormat(formattingTagFor(DEFAULT_LOCALE), {
     timeZone,
     hourCycle: "h23",
