@@ -206,6 +206,8 @@ test("edits duplicate embedded items, live and saved prices, and weighted totals
     await child.getByRole("textbox", { name: "Saved unit price", exact: false }).fill("1000");
     await child.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(1);
+    // A nested save reloads the parent in the same way as a nested create.
+    await expect(dialogs.getByRole("button", { name: "Add Line item", exact: true })).toBeVisible();
   }
   await expect.poll(totals).toEqual({ Value: "2600", Quantity: "5", "Weighted value": "1560" });
   await openRecordLink(recordItem(page, "B"));

@@ -289,7 +289,8 @@ test("returns focus after resizing away a read-only relationship overflow opener
     await reader.page.setViewportSize({ width: 390, height: 900 });
     await reader.page.goto(pagePath(reader.page, `/records/${id("organization")}/${recordId}`));
     const field = reader.page.locator(`[data-entity-field="relationship:${id("deal.organizations")}:incoming"]`);
-    const more = field.getByRole("button", { name: /^\+\d+ more$/ });
+    // The open drawer hides the page behind it from assistive technology, and with it from a search by role.
+    const more = field.getByRole("button", { name: /^\+\d+ more$/, includeHidden: true });
     await expect(field.getByRole("combobox")).toHaveCount(0);
     await expect(more).toBeVisible();
     await more.click();

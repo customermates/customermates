@@ -345,6 +345,20 @@ describe("overlay contract", () => {
     expect(appCardHeader).toContain("OVERLAY_HEADER_ALIGNMENT_CLASS");
   });
 
+  it("lets every overlay appear and go at once for people who have switched movement off", () => {
+    const moving = walkFiles(join(REPO_ROOT, "components/ui"), (path) => /\.tsx$/.test(path)).flatMap((path) =>
+      readFileSync(path, "utf8")
+        .split("\n")
+        .flatMap((line, index) =>
+          line.includes("data-[state=open]:animate-in") && !line.includes("motion-reduce:animate-none!")
+            ? [`${relative(REPO_ROOT, path)}:${index + 1}`]
+            : [],
+        ),
+    );
+
+    expect(moving, `Add motion-reduce:animate-none! (the state rule is stronger without the !)`).toEqual([]);
+  });
+
   it("draws no browser focus outline on programmatically focused containers", () => {
     const globals = readFileSync(join(REPO_ROOT, "styles/globals.css"), "utf8");
     const base = globals.slice(globals.indexOf("@layer base"));
