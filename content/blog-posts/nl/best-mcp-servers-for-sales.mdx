@@ -11,6 +11,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2026-11-12
+  updated: 2026-12-23
   tags:
     - Beste MCP-servers
     - MCP
@@ -34,7 +35,7 @@ Openheid: Customermates, een source-available CRM met een eigen MCP-server, publ
   <SummaryItem label="CRM-servers">
     HubSpot, Pipedrive en Attio beheren eigen remote servers met OAuth-aanmelding,
     lees- en schrijftoegang en, volgens hun documentatie, zonder records te
-    verwijderen (Attio verwijdert alleen taken en opmerkingen).
+    verwijderen (Attio verwijdert alleen taken, opmerkingen en opgeslagen weergaven, gecontroleerd op 23 december 2026).
   </SummaryItem>
   <SummaryItem label="Grote organisaties">
     De Salesforce Hosted MCP Servers zijn het best te sturen, maar een beheerder
@@ -67,16 +68,16 @@ De maatstaf is een klein team dat dicht bij klanten werkt: een paar plekken, lan
 
 | # | Server | Geschikt voor | Waar hij ophoudt |
 | --- | --- | --- | --- |
-| 1 | Remote MCP-server van HubSpot | Teams die HubSpot gebruiken en records, activiteiten en gesprekken in één server willen | Geen verwijderen in de gedocumenteerde schrijftoegang; activiteitsgegevens worden geblokkeerd als gevoelige gegevens aan staan |
+| 1 | Remote MCP-server van HubSpot | Teams die HubSpot gebruiken en records, activiteiten en gesprekken in één server willen | Verwijdert alleen segmenten, geen records (gecontroleerd op 23 december 2026); activiteitsgegevens worden geblokkeerd als gevoelige gegevens aan staan |
 | 2 | MCP van Pipedrive | Pipelinegerichte salesteams, in elk Pipedrive-pakket | Verwijderen is niet gedocumenteerd; gebruik telt mee voor de tokenlimieten van het pakket |
-| 3 | MCP van Attio | Een eigen datamodel met lijsten, notities en taken | Verwijdert alleen taken en opmerkingen; één SQL-tool zit niet in elk pakket |
+| 3 | MCP van Attio | Een eigen datamodel met lijsten, notities en taken | Verwijdert alleen taken, opmerkingen en opgeslagen weergaven (gecontroleerd op 23 december 2026); één SQL-tool zit niet in elk pakket |
 | 4 | MCP van Customermates (uitgever) | Kleine teams dicht bij klanten die de gesprekken naast de records willen, met een zelf te hosten Community Edition | Berichttools vragen Pro in de cloud; geen rechten op veldniveau; geen sequences, telefonie of facturatie |
 | 5 | Salesforce Hosted MCP Servers | Organisaties die al Salesforce gebruiken en beheerders hebben | Vraagt een beheerder, een External Client App en de Enterprise Edition of hoger |
 | 6 | Microsoft Work IQ MCP | Outlook-mail, agenda en Teams binnen een Microsoft 365-tenant | Een globale beheerder richt hem in, plus een gebruiksafhankelijk factureringsplan in Copilot Studio |
 | 7 | Gmail-MCP-server (Google) | Threads lezen en antwoorden opstellen in Gmail | Previewversie voor ontwikkelaars; geen verzend- of verwijdertool vermeld; vraagt een eigen Google Cloud-project |
 | 8 | Instantie-MCP-server van n8n | Vaste workflows die je zelf bouwde starten vanuit een AI-client | Geen gegevensbron: bereikt alleen de workflows die je inschakelt |
 
-Customermates staat vierde, niet eerste: HubSpot, Pipedrive en Attio doorstaan dezelfde vier controles en hebben veel meer gebruikers. Het staat alleen boven Salesforce vanwege de maatstaf van kleine teams. Zoek je meer CRM's met een Claude-connector, zoals Close, Breakcold, folk en Zoho CRM, dan behandelt de [ranglijst van CRM's voor Claude](/blog/claude-crm) ze.
+Customermates staat vierde, niet eerste: HubSpot, Pipedrive en Attio doorstaan dezelfde vier controles en hebben veel meer gebruikers. Het staat alleen boven Salesforce vanwege de maatstaf van kleine teams. Zoek je meer CRM's met een Claude-connector, zoals Close, Breakcold, folk en Zoho CRM, dan behandelt de [ranglijst van CRM's voor Claude](/blog/claude-crm) ze. 33 CRM's in één tabel staan in [CRM voor Claude en ChatGPT](/blog/crm-mcp-servers).
 
 ## Welke feiten zitten achter elke rij? [#facts]
 
@@ -84,9 +85,9 @@ Gecontroleerd op 12 november 2026. "Officieel" betekent dat de leverancier zelf 
 
 | Server | Beheerder | Hosting | Aanmelding | Lezen en schrijven | Bron |
 | --- | --- | --- | --- | --- | --- |
-| HubSpot | HubSpot, officieel | Remote, `https://mcp.hubspot.com` | OAuth met PKCE, als de aangemelde gebruiker | Leest CRM-records, activiteiten, gesprekken en marketingcontent; schrijft records, activiteiten, landingspagina's, blogberichten, campagnes, e-mailconcepten, pipelines en eigenschappen; verwijderen is niet gedocumenteerd | [Integratiegids](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [changelog over algemene beschikbaarheid](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
+| HubSpot | HubSpot, officieel | Remote, `https://mcp.hubspot.com` | OAuth met PKCE, als de aangemelde gebruiker | Leest CRM-records, activiteiten, gesprekken en marketingcontent; schrijft records, activiteiten, landingspagina's, blogberichten, campagnes, e-mailconcepten, pipelines en eigenschappen; verwijdert alleen segmenten, geen records (gecontroleerd op 23 december 2026) | [Integratiegids](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [changelog over algemene beschikbaarheid](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
 | Pipedrive | Pipedrive, officieel | Remote, `https://mcp.pipedrive.ai/mcp` | OAuth, als jouw Pipedrive-gebruiker | Leest deals, personen, organisaties, leads en pipelinegegevens; maakt en werkt deals, contactpersonen en activiteiten bij, maakt en converteert leads; verwijderen is niet gedocumenteerd | [Functiepagina](https://www.pipedrive.com/en/features/mcp-server), [aankondiging van de lancering](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [ChatGPT-gids](https://support.pipedrive.com/en/article/mcp-chatgpt) |
-| Attio | Attio, officieel | Remote, `https://mcp.attio.com/mcp` | OAuth, geen API-sleutel | Zoekt, leest, maakt en werkt records, lijsten, notities, taken en opmerkingen bij; verwijdert alleen taken en opmerkingen | [MCP-documentatie van Attio](https://docs.attio.com/mcp/overview) |
+| Attio | Attio, officieel | Remote, `https://mcp.attio.com/mcp` | OAuth, geen API-sleutel | Zoekt, leest, maakt en werkt records, lijsten, notities, taken en opmerkingen bij; verwijdert alleen taken, opmerkingen en opgeslagen weergaven (gecontroleerd op 23 december 2026) | [MCP-documentatie van Attio](https://docs.attio.com/mcp/overview) |
 | Customermates | Customermates, officieel (ons eigen product) | Remote, in de cloud of op je eigen server | OAuth via een eigen connector in Claude en ChatGPT; API-sleutel voor CLI-clients | [[derived.mcp.tools.total]] tools: leest, maakt, werkt bij en verwijdert records in de lijsten die je inricht, plus notities, bestanden en de Kennisbank; vanaf Pro in de cloud ook berichten lezen, opstellen en versturen | [MCP-referentie](/docs/mcp), [gids voor de eigen connector](/docs/connect-custom-connector) |
 | Salesforce | Salesforce, officieel | Remote, gehost door Salesforce | OAuth via een External Client App met de scopes `mcp_api` en `refresh_token` | `platform/sobject-reads` is alleen-lezen; `platform/sobject-all` leest, schrijft en verwijdert; eigen servers zijn mogelijk | [Officiële repository](https://github.com/forcedotcom/mcp-hosted), [veelgestelde vragen](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ), [snelstart](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide) |
 | Microsoft Work IQ | Microsoft, officieel | Remote, één endpoint, per tenant beheerd | Microsoft Entra ID | Leest, maakt, werkt bij en verwijdert Microsoft 365-entiteiten zoals e-mails, agenda-items en Teams-chats; verstuurt e-mail via een actie | [Overzicht van Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [tenant inrichten](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) |
@@ -105,7 +106,7 @@ Pipedrive kondigde zijn server op 30 juni 2026 aan voor klanten met elk pakket. 
 
 ### Attio [#attio]
 
-Attio host zijn server op `mcp.attio.com/mcp`; je meldt je aan als jezelf en hebt geen API-sleutel nodig. De documentatie noemt Claude Desktop, Claude.ai, ChatGPT en Cursor en zegt dat schrijfacties om bevestiging vragen. Er staat geen tool in die records, lijsten of notities verwijdert, en de tool `query-particle-sql` is niet in elk factureringspakket beschikbaar.
+Attio host zijn server op `mcp.attio.com/mcp`; je meldt je aan als jezelf en hebt geen API-sleutel nodig. De documentatie noemt Claude Desktop, Claude.ai, ChatGPT en Cursor en zegt dat schrijfacties om bevestiging vragen. Er staat geen tool in die records, lijsten of notities verwijdert (verwijderen kan alleen bij taken, opmerkingen en opgeslagen weergaven, gecontroleerd op 23 december 2026), en de tool `query-particle-sql` is niet in elk factureringspakket beschikbaar.
 
 ### Customermates [#customermates]
 

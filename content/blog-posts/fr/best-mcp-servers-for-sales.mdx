@@ -11,6 +11,7 @@ blogPost:
   backToBlog: Retour au blog
   by: par Benjamin Wagner
   date: 2026-11-12
+  updated: 2026-12-23
   tags:
     - Meilleurs serveurs MCP
     - MCP
@@ -34,8 +35,8 @@ Transparence : Customermates, un CRM à code source disponible doté de son pro
   <SummaryItem label="Serveurs de CRM">
     HubSpot, Pipedrive et Attio exploitent leurs propres serveurs distants, avec
     connexion OAuth, lecture et écriture, et sans suppression
-    d’enregistrements dans leur documentation (Attio ne supprime que les tâches
-    et les commentaires).
+    d’enregistrements dans leur documentation (Attio ne supprime que les tâches,
+    les commentaires et les vues enregistrées, vérifié le 23 décembre 2026).
   </SummaryItem>
   <SummaryItem label="Grandes organisations">
     Les Salesforce Hosted MCP Servers sont les plus contrôlables, mais un
@@ -69,16 +70,16 @@ Le critère est une petite équipe au contact des clients : quelques postes, de
 
 | # | Serveur | Convient à | Là où il s’arrête |
 | --- | --- | --- | --- |
-| 1 | Serveur MCP distant de HubSpot | Les équipes qui utilisent HubSpot et veulent enregistrements, activités et conversations dans un seul serveur | Pas de suppression dans l’accès en écriture documenté ; les données d’activité sont bloquées quand les données sensibles sont activées |
+| 1 | Serveur MCP distant de HubSpot | Les équipes qui utilisent HubSpot et veulent enregistrements, activités et conversations dans un seul serveur | Ne supprime que des segments, aucun enregistrement (vérifié le 23 décembre 2026) ; les données d’activité sont bloquées quand les données sensibles sont activées |
 | 2 | MCP de Pipedrive | Les équipes commerciales centrées sur le pipeline, quelle que soit la formule Pipedrive | La suppression n’est pas documentée ; l’usage compte dans les limites de jetons de la formule |
-| 3 | MCP d’Attio | Un modèle de données personnalisé avec listes, notes et tâches | Ne supprime que les tâches et les commentaires ; un outil SQL n’existe pas dans toutes les formules |
+| 3 | MCP d’Attio | Un modèle de données personnalisé avec listes, notes et tâches | Ne supprime que les tâches, les commentaires et les vues enregistrées (vérifié le 23 décembre 2026) ; un outil SQL n’existe pas dans toutes les formules |
 | 4 | MCP de Customermates (éditeur de cette page) | Les petites équipes au contact des clients qui veulent les conversations à côté des fiches, avec une Community Edition auto-hébergeable | Les outils de messagerie exigent Pro dans le cloud ; pas de permissions au niveau du champ ; ni séquences, ni téléphonie, ni facturation |
 | 5 | Salesforce Hosted MCP Servers | Les organisations qui utilisent déjà Salesforce et ont des administrateurs | Exige un administrateur, une External Client App et l’édition Enterprise ou supérieure |
 | 6 | Microsoft Work IQ MCP | E-mails Outlook, agenda et Teams dans un tenant Microsoft 365 | Configuré par un administrateur général, plus un plan de facturation à l’usage dans Copilot Studio |
 | 7 | Serveur MCP de Gmail (Google) | Lire des fils de discussion et rédiger des réponses dans Gmail | Préversion pour développeurs ; aucun outil d’envoi ni de suppression listé ; exige votre propre projet Google Cloud |
 | 8 | Serveur MCP d’instance de n8n | Lancer depuis un client IA des workflows fixes que vous avez construits | Pas une source de données : il n’atteint que les workflows que vous activez |
 
-Customermates se classe quatrième, pas premier : HubSpot, Pipedrive et Attio réussissent les mêmes quatre contrôles et comptent bien plus d’utilisateurs. Il passe devant Salesforce uniquement à cause du critère des petites équipes. Pour d’autres CRM dotés d’un connecteur Claude, comme Close, Breakcold, folk et Zoho CRM, consultez le [classement des CRM pour Claude](/blog/claude-crm).
+Customermates se classe quatrième, pas premier : HubSpot, Pipedrive et Attio réussissent les mêmes quatre contrôles et comptent bien plus d’utilisateurs. Il passe devant Salesforce uniquement à cause du critère des petites équipes. Pour d’autres CRM dotés d’un connecteur Claude, comme Close, Breakcold, folk et Zoho CRM, consultez le [classement des CRM pour Claude](/blog/claude-crm). Pour 33 CRM réunis dans un tableau, voyez [CRM pour Claude et ChatGPT](/blog/crm-mcp-servers).
 
 ## Quels faits se cachent derrière chaque ligne ? [#facts]
 
@@ -86,9 +87,9 @@ Vérifié le 12 novembre 2026. « Officiel » signifie que l’éditeur lui-m�
 
 | Serveur | Exploitant | Hébergement | Connexion | Lecture et écriture | Source |
 | --- | --- | --- | --- | --- | --- |
-| HubSpot | HubSpot, officiel | Distant, `https://mcp.hubspot.com` | OAuth avec PKCE, en tant qu’utilisateur connecté | Lit les enregistrements du CRM, les activités, les conversations et le contenu marketing ; écrit des enregistrements, des activités, des pages d’atterrissage, des articles de blog, des campagnes, des brouillons d’e-mail, des pipelines et des propriétés ; la suppression n’est pas documentée | [Guide d’intégration](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [journal des modifications sur la disponibilité générale](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
+| HubSpot | HubSpot, officiel | Distant, `https://mcp.hubspot.com` | OAuth avec PKCE, en tant qu’utilisateur connecté | Lit les enregistrements du CRM, les activités, les conversations et le contenu marketing ; écrit des enregistrements, des activités, des pages d’atterrissage, des articles de blog, des campagnes, des brouillons d’e-mail, des pipelines et des propriétés ; ne supprime que des segments, aucun enregistrement (vérifié le 23 décembre 2026) | [Guide d’intégration](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [journal des modifications sur la disponibilité générale](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
 | Pipedrive | Pipedrive, officiel | Distant, `https://mcp.pipedrive.ai/mcp` | OAuth, en tant que votre utilisateur Pipedrive | Lit les affaires, les personnes, les organisations, les leads et les données du pipeline ; crée et met à jour des affaires, des contacts et des activités, crée et convertit des leads ; la suppression n’est pas documentée | [Page de la fonctionnalité](https://www.pipedrive.com/en/features/mcp-server), [annonce du lancement](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [guide ChatGPT](https://support.pipedrive.com/en/article/mcp-chatgpt) |
-| Attio | Attio, officiel | Distant, `https://mcp.attio.com/mcp` | OAuth, sans clé API | Cherche, lit, crée et met à jour des enregistrements, des listes, des notes, des tâches et des commentaires ; ne supprime que les tâches et les commentaires | [Documentation MCP d’Attio](https://docs.attio.com/mcp/overview) |
+| Attio | Attio, officiel | Distant, `https://mcp.attio.com/mcp` | OAuth, sans clé API | Cherche, lit, crée et met à jour des enregistrements, des listes, des notes, des tâches et des commentaires ; ne supprime que les tâches, les commentaires et les vues enregistrées (vérifié le 23 décembre 2026) | [Documentation MCP d’Attio](https://docs.attio.com/mcp/overview) |
 | Customermates | Customermates, officiel (notre propre produit) | Distant, dans le cloud ou sur votre propre serveur | OAuth via un connecteur personnalisé dans Claude et ChatGPT ; clé API pour les clients en ligne de commande | [[derived.mcp.tools.total]] outils : lit, crée, met à jour et supprime des enregistrements dans les listes que vous configurez, ainsi que des notes, des fichiers et la base de connaissances ; à partir de Pro dans le cloud, lit, rédige et envoie aussi des messages | [Référence MCP](/docs/mcp), [guide du connecteur personnalisé](/docs/connect-custom-connector) |
 | Salesforce | Salesforce, officiel | Distant, hébergé par Salesforce | OAuth via une External Client App avec les périmètres `mcp_api` et `refresh_token` | `platform/sobject-reads` est en lecture seule ; `platform/sobject-all` lit, écrit et supprime ; des serveurs personnalisés sont possibles | [Dépôt officiel](https://github.com/forcedotcom/mcp-hosted), [FAQ](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ), [démarrage rapide](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide) |
 | Microsoft Work IQ | Microsoft, officiel | Distant, un seul point d’accès, piloté par tenant | Microsoft Entra ID | Lit, crée, met à jour et supprime des entités Microsoft 365 comme les e-mails, les événements d’agenda et les conversations Teams ; envoie des e-mails via une action | [Présentation de Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [configuration du tenant](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) |
@@ -107,7 +108,7 @@ Pipedrive a annoncé son serveur le 30 juin 2026 pour les clients de toutes les 
 
 ### Attio [#attio]
 
-Attio héberge son serveur à l’adresse `mcp.attio.com/mcp` ; vous vous connectez en tant que vous-même et n’avez besoin d’aucune clé API. Sa documentation cite Claude Desktop, Claude.ai, ChatGPT et Cursor, et indique que les écritures demandent une confirmation. Elle ne liste aucun outil qui supprime des enregistrements, des listes ou des notes, et l’outil `query-particle-sql` n’est pas disponible dans toutes les formules de facturation.
+Attio héberge son serveur à l’adresse `mcp.attio.com/mcp` ; vous vous connectez en tant que vous-même et n’avez besoin d’aucune clé API. Sa documentation cite Claude Desktop, Claude.ai, ChatGPT et Cursor, et indique que les écritures demandent une confirmation. Elle ne liste aucun outil qui supprime des enregistrements, des listes ou des notes (la suppression se limite aux tâches, aux commentaires et aux vues enregistrées, vérifié le 23 décembre 2026), et l’outil `query-particle-sql` n’est pas disponible dans toutes les formules de facturation.
 
 ### Customermates [#customermates]
 

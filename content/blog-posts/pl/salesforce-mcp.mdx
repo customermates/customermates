@@ -11,7 +11,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2026-09-27
-  updated: 2026-11-12
+  updated: 2026-12-23
   tags:
     - Salesforce MCP
     - MCP
@@ -27,14 +27,17 @@ relatedHrefs:
 
 # Salesforce MCP: który serwer co robi i ile to kosztuje
 
-Tak, Salesforce ma własne serwery MCP, a kiedy ktoś mówi „Salesforce MCP”, zwykle ma na myśli **Salesforce Hosted MCP Servers**: punkty dostępu prowadzone przez Salesforce, dzięki którym Claude, ChatGPT, Cursor lub inny klient MCP może czytać i zmieniać rekordy w Twojej organizacji (org) z uprawnieniami każdego użytkownika. Są ogólnie dostępne od 29 kwietnia 2026 dla org w wersji Enterprise Edition i wyższych. Włączyć je musi administrator, a Salesforce zaznacza, że przeznaczone są dla klientów z Flex Credits.
+Tak, Salesforce ma własne serwery MCP, a kiedy ktoś mówi „Salesforce MCP”, zwykle ma na myśli **Salesforce Hosted MCP Servers**: punkty dostępu prowadzone przez Salesforce, dzięki którym Claude, ChatGPT, Cursor lub inny klient MCP może czytać i zmieniać rekordy w Twojej organizacji (org) z uprawnieniami każdego użytkownika. Są ogólnie dostępne od 29 kwietnia 2026. [Ogłoszenie z kwietnia](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) wymieniało org w wersji Enterprise Edition i wyższych; [grudniowa informacja o cenach](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) pozwala użytkownikom wersji Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced i Max łączyć konto z osobistymi agentami; a [dokumentacja](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) pozwala włączyć Salesforce MCP Server w produkcyjnej org tylko przy włączonym rozliczaniu według użycia (sprawdzono 23 grudnia 2026). Włączyć je musi administrator, a Salesforce zaznacza, że przeznaczone są dla klientów z Flex Credits.
 
 Programiści dawniej mieli zwykle na myśli coś innego: open source'owy serwer Salesforce DX MCP, który działał na ich własnym komputerze jako [lokalny serwer MCP](/blog/what-is-an-mcp-server). Salesforce zakończył jego wsparcie 2 listopada 2026: repozytorium jest zarchiwizowane, a pakiet npm oznaczony jako wycofany, więc nowa konfiguracja nie powinna od niego zaczynać. MuleSoft i Heroku mają własne oferty MCP. Ten przewodnik rozdziela te cztery, pokazuje konfigurację i zasady rozliczeń tak, jak Salesforce opisuje je na dzień 12 listopada 2026, i porównuje to podejście z CRM, którego serwer MCP jest częścią produktu. Ujawnienie: Customermates, drugi CRM omawiany w tekście, jest wydawcą tego przewodnika.
 
 <ArticleSummary title="W skrócie">
   <SummaryItem label="Dla danych CRM">
     Hosted MCP Servers: prowadzone przez Salesforce, ogólnie dostępne od
-    kwietnia 2026, Enterprise Edition i wyższe, OAuth dla każdego użytkownika.
+    kwietnia 2026, OAuth dla każdego użytkownika. Wersje: Enterprise i wyższe
+    (ogłoszenie z kwietnia), także Starter i Pro Suite (grudniowa informacja o
+    cenach); w produkcji rozliczanie według użycia, aby włączyć Salesforce MCP
+    Server (dokumentacja).
   </SummaryItem>
   <SummaryItem label="Dla programistów">
     Lokalny serwer Salesforce DX MCP zakończył życie 2 listopada 2026, a jego
@@ -120,7 +123,7 @@ Ogłoszenie ogólnej dostępności Salesforce podaje najkrótszą ścieżkę pon
 
 <Steps>
   <Step title="Sprawdź wersję i uprawnienia">
-    Potrzebujesz org w wersji Enterprise Edition lub wyższej (wiki społeczności Salesforce mówi, że serwery MCP mogą używać też org Developer Edition) oraz uprawnień System Administrator (lub równoważnych), aby utworzyć External Client App. Jeśli wersja się zgadza, a żaden serwer MCP się nie pojawia, wiki radzi poprosić wsparcie Salesforce o włączenie uprawnienia MCPService.
+    [Ogłoszenie z kwietnia](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) wymieniało org w wersji Enterprise Edition i wyższych; [grudniowa informacja o cenach](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) obejmuje przy łączeniu z osobistymi agentami także Starter i Pro Suite. [Dokumentacja](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) wymaga rozliczania według użycia, aby włączyć Salesforce MCP Server w produkcyjnej org (sprawdzono 23 grudnia 2026). Wiki społeczności Salesforce mówi, że serwery MCP mogą używać też org Developer Edition. Potrzebujesz też uprawnień System Administrator (lub równoważnych), aby utworzyć External Client App. Jeśli wersja się zgadza, a żaden serwer MCP się nie pojawia, wiki radzi poprosić wsparcie Salesforce o włączenie uprawnienia MCPService.
   </Step>
   <Step title="Włącz serwer">
     W Setup przejdź do API Catalog, potem do MCP Servers i włącz jeden serwer. Zacznij od SObject Reads (platform/sobject-reads) w sandboxie. Salesforce podaje, że aktywacja może potrwać do dwóch minut.
@@ -170,14 +173,14 @@ Informacja zaleca programistom korzystanie zamiast tego ze skills i wskazuje jak
 
 ## CRM z wbudowanym serwerem MCP
 
-Jeśli nie zdecydowałeś się jeszcze na Salesforce, jest inny model: CRM, którego serwer MCP jest częścią produktu. Customermates to taki CRM. To natywnie oparty na AI CRM source-available dla małych zespołów pracujących z klientami, który udostępnia jeden punkt dostępu MCP pod adresem `/api/v1/mcp` w każdym planie chmurowym i w instalacjach własnych. Podłączony klient odkrywa [[derived.mcp.tools.total]] narzędzi do kontaktów, organizacji, szans sprzedaży, usług, zadań i Twoich własnych list, modelu danych, zapisanych widoków, pulpitów, rutyn i webhooków. W planie Pro i wyższych, w Customermates Cloud, dochodzą narzędzia ujednoliconej skrzynki odbiorczej dla poczty e-mail, LinkedIn, WhatsApp, Instagrama i Telegramu.
+Jeśli nie zdecydowałeś się jeszcze na Salesforce, jest inny model: CRM, którego serwer MCP jest częścią produktu. Customermates to taki CRM. To natywnie oparty na AI CRM source-available dla małych zespołów pracujących z klientami, który udostępnia jeden punkt dostępu MCP pod adresem `/api/v1/mcp` w każdym planie chmurowym i w instalacjach własnych. Podłączony klient odkrywa [[derived.mcp.tools.total]] narzędzi do kontaktów, organizacji, szans sprzedaży, usług, zadań i Twoich własnych list, modelu danych, zapisanych widoków, pulpitów, rutyn i webhooków. W planie Pro i wyższych, w Customermates Cloud, dochodzą narzędzia ujednoliconej skrzynki odbiorczej dla poczty e-mail, LinkedIn, WhatsApp, Instagrama i Telegramu. Jak wypadają inni dostawcy, pokazuje [porównanie serwerów MCP w CRM](/blog/crm-mcp-servers).
 
 Połączenie działa na dwa sposoby, jak opisuje [dokumentacja MCP](/docs/mcp). Claude i ChatGPT łączą się jako własny konektor: wklejasz adres URL, logujesz się, zatwierdzasz. Claude Code, Codex, Cursor i Gemini CLI używają [klucza API](/docs/api-keys), który dziedziczy uprawnienia swojego twórcy. Aby udostępnić tylko część narzędzi, dopisz do adresu punktu dostępu `?toolsets=`, na przykład `?toolsets=records`.
 
 | Pytanie | Salesforce Hosted MCP Servers | Customermates MCP |
 | --- | --- | --- |
 | Kto to konfiguruje | System Administrator: aktywacja serwera i External Client App | Każdy użytkownik łączy własnego klienta; tworzenie kluczy API wymaga odpowiedniego uprawnienia roli |
-| Wersje lub plany | Enterprise Edition i wyższe | Każdy plan chmurowy i instalacja własna |
+| Wersje lub plany | Enterprise Edition i wyższe według [ogłoszenia z kwietnia](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available), także Starter i Pro Suite według [grudniowej informacji o cenach](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/); w produkcji z rozliczaniem według użycia ([dokumentacja](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html)); sprawdzono 23 grudnia 2026 | Każdy plan chmurowy i instalacja własna |
 | Koszt użycia | Flex Credits; zapowiedziane naliczanie HPI za wywołanie, stawka TBA | Brak opłaty za wywołanie; Twój klient AI korzysta z Twojego własnego dostawcy AI |
 | Kontrola zakresu | Osobne serwery do odczytu, zapisu i usuwania; zabezpieczenia na poziomie pól | Uprawnienia roli dla każdego zasobu i akcji; zawężanie zestawów narzędzi przez adres URL; brak uprawnień na poziomie pól |
 | Narzędzia własne | Apex, Flows, zapytania nazwane, API Catalog, szablony promptów | Stały katalog narzędzi; rozszerzanie przez REST i webhooki |
@@ -215,7 +218,7 @@ System Administrator włącza serwer w Setup w sekcji API Catalog, potem MCP Ser
 </FaqItem>
 
 <FaqItem question="Które wersje Salesforce obsługują hostowane serwery MCP?">
-Salesforce opisuje je jako dostępne dla każdej org w wersji Enterprise Edition i wyższej, a wiki społeczności dodaje, że mogą z nich korzystać też org Developer Edition. Niektóre pojedyncze serwery, takie jak Headless 360, Metadata Grounding i CRM Analytics, są nadal oznaczone jako beta.
+[Ogłoszenie z kwietnia](https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available) wymieniało każdą org w wersji Enterprise Edition i wyższej. [Grudniowa informacja o cenach](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) pozwala użytkownikom wersji Starter, Pro Suite, Enterprise, Unlimited, Core, Advanced i Max łączyć konto z osobistymi agentami, a [dokumentacja](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html) wymaga rozliczania według użycia, aby włączyć Salesforce MCP Server w produkcyjnej org (sprawdzono 23 grudnia 2026). Wiki społeczności dodaje, że z hostowanych serwerów mogą korzystać też org Developer Edition. Niektóre pojedyncze serwery, takie jak Headless 360, Metadata Grounding i CRM Analytics, są nadal oznaczone jako beta.
 </FaqItem>
 
 <FaqItem question="Czy Salesforce MCP respektuje uprawnienia użytkowników?">
