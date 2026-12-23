@@ -1,5 +1,6 @@
 import type { AuthService } from "../auth.service";
 
+import { APIError, BASE_ERROR_CODES } from "better-auth";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl/server", () => ({
@@ -68,7 +69,7 @@ describe("onboarding authentication detours", () => {
   });
 
   it("derives both reset-password continuations from the validated intent", async () => {
-    const resetPassword = vi.fn().mockRejectedValue(new Error("invalid token"));
+    const resetPassword = vi.fn().mockRejectedValue(APIError.from("BAD_REQUEST", BASE_ERROR_CODES.INVALID_TOKEN));
     const interactor = new ResetPasswordInteractor(
       { resetPassword } as unknown as AuthService,
       onboardingIntentService as never,
