@@ -7,7 +7,6 @@ import type {
   PublicBookingPage,
   PublicBookingSubmitResult,
 } from "@/ee/calendar/booking.schema";
-import type { FormValue } from "@/components/public-form/public-form-state";
 import type { WorkspaceBrand } from "@/features/workspace-brand/workspace-brand.schema";
 import type { BookingSlot } from "./booking-slot-pages";
 
@@ -30,6 +29,7 @@ import { BOOKING_TOUCH_TARGET } from "./booking-touch-target";
 import { AppCard } from "@/components/card/app-card";
 import { MadeWithBadge } from "@/components/public-form/made-with-badge";
 import { PublicFormFieldInput } from "@/components/public-form/public-form-field-input";
+import { canonicalFormValues, type FormValues } from "@/components/public-form/public-form-state";
 import { Alert } from "@/components/shared/alert";
 import { CenteredCardPage } from "@/components/shared/centered-card-page";
 import { Button } from "@/components/ui/button";
@@ -213,6 +213,7 @@ export function PublicBookingView({
   preview?: PublicBookingPreview;
 }) {
   const t = useTranslations();
+  const locale = useLocale();
   const readOnly = preview !== undefined;
   const [visitorTimeZone, setTimeZone] = useState<string | null>(null);
   const timeZone = visitorTimeZone ?? preview?.timeZone ?? null;
@@ -228,7 +229,7 @@ export function PublicBookingView({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
-  const [answers, setAnswers] = useState<Record<string, FormValue>>({});
+  const [answers, setAnswers] = useState<FormValues>({});
   const [invalid, setInvalid] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [problem, setProblem] = useState<"slotTaken" | "unavailable" | "rateLimited" | null>(null);
@@ -253,7 +254,7 @@ export function PublicBookingView({
         name,
         email,
         timeZone,
-        answers,
+        answers: canonicalFormValues(page.questions, answers, locale),
         website,
         renderToken: page.renderToken,
       });

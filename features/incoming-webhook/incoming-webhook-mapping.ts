@@ -3,6 +3,7 @@ import type { RecordIdentityInput } from "@/features/records/record-identity.sch
 import type { AnswerAssignment, AnswerValue } from "@/features/records/record-value-coercion";
 import type { IncomingWebhookMapping } from "./incoming-webhook.schema";
 
+import { columnNumberLocale, parseDecimalText } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 import { convertField, isAnswerableField } from "@/features/records/record-value-coercion";
 
 export type MappedValue = {
@@ -71,6 +72,10 @@ export function toAnswerValue(field: RecordField, raw: unknown): MappedAnswer {
   const text = scalarText(raw);
   if (text === undefined) return UNCONVERTIBLE;
   if (field.valueType === "date") return text.slice(0, 10);
+  if (field.valueType === "currency" && text.includes(",")) {
+    const locale = columnNumberLocale([text], "de", field.format);
+    return (locale && parseDecimalText(text, locale)) ?? text;
+  }
   return text;
 }
 

@@ -72,6 +72,8 @@ describe("FormDecimalInput", () => {
   it.each([
     ["1,5", "1.5"],
     ["1.000,25", "1000.25"],
+    ["12.500", "12500"],
+    ["0.500", "0.500"],
     ["-0,125", "-0.125"],
   ])("stores German entry %s as the canonical decimal string %s", (typed, canonical) => {
     const { input, onChange } = render("de-DE", undefined);

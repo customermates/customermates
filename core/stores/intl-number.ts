@@ -53,7 +53,7 @@ function hasValidIntegerGrouping(groups: string[], syntax: LocaleNumberSyntax): 
   const middle = groups.slice(1, -1);
   return (
     last?.length === syntax.primaryGroupSize &&
-    groups[0].length >= 1 &&
+    /^[1-9]/u.test(groups[0]) &&
     groups[0].length <= syntax.secondaryGroupSize &&
     middle.every((group) => group.length === syntax.secondaryGroupSize)
   );
@@ -71,7 +71,11 @@ export function parseLocalizedNumberToCanonical(raw: string, locale: string | un
   normalized = normalized.replaceAll(syntax.minus, "-").replaceAll(syntax.plus, "+");
 
   const whitespaceGroup = /^[\s\u00a0\u202f]+$/u.test(syntax.group);
-  if (whitespaceGroup) normalized = normalized.replace(/[\s\u00a0\u202f]+/gu, syntax.group);
+  if (whitespaceGroup) {
+    normalized = normalized.replace(/[\s\u00a0\u202f]+/gu, syntax.group);
+    if (syntax.decimal === "," && /^[+-]?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d*)?$/u.test(normalized))
+      normalized = normalized.replaceAll(".", syntax.group);
+  }
 
   const sign = normalized.startsWith("-") || normalized.startsWith("+") ? normalized[0] : "";
   if (sign) normalized = normalized.slice(1);

@@ -1,6 +1,7 @@
 import { PermissionService } from "@/core/base/permission.service";
 import type { RecordScalar } from "@/features/records/record-model.schema";
 import type { RecordMutation } from "@/features/records/record-query.schema";
+import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
 import type { XlsxWizardPorts } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/xlsx-import-wizard.store";
 
 import ExcelJS from "exceljs";
@@ -198,13 +199,13 @@ describeDatabase("XLSX import through the generic record import", () => {
       ["Cyclone", "Unknown", "Initech", "", ""],
     ]);
 
-    const refused = new XlsxImportWizardStore(f.model, f.id("deal"), labels, f.ports(f.member));
+    const refused = new XlsxImportWizardStore(f.model, f.id("deal"), labels, f.ports(f.member), "en");
     const denied = await runWizard(refused, file);
     expect(denied?.created).toBe(0);
     expect(denied?.failed.map((failure) => failure.sheetRow)).toEqual([2, 3, 4]);
     expect(await f.deals()).toEqual([]);
 
-    const store = new XlsxImportWizardStore(f.model, f.id("deal"), labels, f.ports(f.admin));
+    const store = new XlsxImportWizardStore(f.model, f.id("deal"), labels, f.ports(f.admin), "en");
     const summary = await runWizard(store, file);
     expect(store.mapping).toEqual([
       `field:${f.id("deal.name")}`,
@@ -257,7 +258,7 @@ describeDatabase("XLSX import through the generic record import", () => {
     );
     expect(links).toEqual([{ sourceId: atlas.ref.recordId, targetId: acme.recordId }]);
 
-    const update = new XlsxImportWizardStore(f.model, f.id("deal"), labels, f.ports(f.admin));
+    const update = new XlsxImportWizardStore(f.model, f.id("deal"), labels, f.ports(f.admin), "en");
     const updated = await runWizard(
       update,
       await workbook([
@@ -323,7 +324,7 @@ describeDatabase("XLSX import through the generic record import", () => {
         .map(({ identity }) => `${identity.provider}:${identity.value}`)
         .sort();
 
-    const created = new XlsxImportWizardStore(f.full, contact, labels, f.ports(f.admin), "de");
+    const created = new XlsxImportWizardStore(f.full, contact, labels, f.ports(f.admin), "de", "de");
     expect(
       await runWizard(
         created,
@@ -348,7 +349,7 @@ describeDatabase("XLSX import through the generic record import", () => {
     );
     expect(await channels(grace.recordId)).toEqual(["phone:+491701234567", "phone:+49621123456"]);
 
-    const updated = new XlsxImportWizardStore(f.full, contact, labels, f.ports(f.admin), "de");
+    const updated = new XlsxImportWizardStore(f.full, contact, labels, f.ports(f.admin), "de", "de");
     expect(
       await runWizard(
         updated,
@@ -360,5 +361,72 @@ describeDatabase("XLSX import through the generic record import", () => {
       ),
     ).toEqual({ created: 0, updated: 1, skipped: 0, failed: [], warned: [] });
     expect(await channels(ada.recordId)).toEqual(["mail:ada@example.test", "phone:+49621123456"]);
+  }, 120_000);
+
+  it("stores the amounts of a CSV file with thousands separators at their full size", async () => {
+    const f = await fixture();
+    const labels = {
+      recordId: "Record ID",
+      assignedTo: "Assigned to",
+      rangeStart: "From",
+      rangeEnd: "Until",
+      addressParts: {
+        street: "Street and number",
+        line2: "Address line 2",
+        postalCode: "Postal code",
+        city: "City",
+        region: "State or region",
+        countryCode: "Country",
+      },
+    };
+    const price = f.id("service.amount");
+    const imported = async (locale: SpreadsheetLocale, name: string, amounts: string[]) => {
+      const csv = ["Name;Price", ...amounts.map((amount, index) => `${name} ${index};${amount}`)].join("\n");
+      const store = new XlsxImportWizardStore(f.full, f.id("service"), labels, f.ports(f.admin), locale);
+      await store.load(`${name}.csv`, Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
+      await store.advance(String);
+      expect(store.mapping).toEqual([`field:${f.id("service.name")}`, `field:${price}`]);
+      await store.advance(String);
+      const previewed = store.previewRows.map((row) => row.values[1]?.value);
+      await store.advance(String);
+      await store.advance((issue) => `${issue.code}:${issue.value ?? ""}`);
+      const result = await runWithTenant(f.admin, () =>
+        f.query.invoke({
+          typeId: f.id("service"),
+          filters: [{ fieldId: f.id("service.name"), operator: "startsWith", value: text(name) }],
+          relationships: [],
+          sort: [{ fieldId: f.id("service.name"), direction: "asc" }],
+          page: 1,
+          pageSize: 25,
+        }),
+      );
+      if (!result.ok) throw new Error("Services could not be read");
+      const stored = result.data.records.map(
+        (record) => record.fields.find((field) => field.fieldId === price)?.result,
+      );
+      return { failed: store.summary?.failed, previewed, stored };
+    };
+    const amount = (value: string): RecordScalar => ({ kind: "decimal", value, currency: "EUR" });
+
+    for (const [locale, name, amounts] of [
+      ["de", "Dotted", ["12.500 €", "12.500", "1.234.567"]],
+      ["en", "Foreign", ["12.500 €", "12.500", "1.234.567"]],
+      ["de", "Comma", ["12,500", "€12,500.00", "1,234,567"]],
+    ] as const) {
+      const values = ["12500", "12500", "1234567"].map(amount);
+      expect(await imported(locale, name, [...amounts]), name).toEqual({
+        failed: [],
+        previewed: values,
+        stored: values.map((value) => ({ state: "value", value })),
+      });
+    }
+    expect(await imported("de", "Mixed", ["1.234,50", "1,234.50", "40"])).toEqual({
+      failed: [
+        { sheetRow: 2, reasons: ["invalidNumber:1.234,50"] },
+        { sheetRow: 3, reasons: ["invalidNumber:1,234.50"] },
+      ],
+      previewed: [undefined, undefined, amount("40")],
+      stored: [{ state: "value", value: amount("40") }],
+    });
   }, 120_000);
 });

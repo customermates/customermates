@@ -21,7 +21,9 @@ import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
+import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { appLocaleFromLanguageTag, DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { importRecordsAction } from "../../actions";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
@@ -52,6 +54,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
   onImported: () => Promise<void>;
 }) {
   const t = useTranslations();
+  const intlStore = useHydratedIntlStore();
   const xlsxText = useXlsxImportText();
   const describeIssue = xlsxText.issue;
   const describeWarning = (warning: RecordWriteWarning) =>
@@ -85,6 +88,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
             },
           },
           xlsxImportPorts(t("DataTransfer.recordImport.failed")),
+          appLocaleFromLanguageTag(intlStore.formattingLocale) ?? DEFAULT_LOCALE,
         )
       : null,
   );

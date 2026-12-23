@@ -9,7 +9,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (run: () => Promise<void>) => void run(),
   reportApplicationError: vi.fn(),
 }));
-vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ navigationGuard: {} }) }));
+vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ intlStore: {}, navigationGuard: {} }) }));
 vi.mock("../../../actions", () => ({ importRecordsAction: (...args: unknown[]) => importMock(...args) }));
 vi.mock("../xlsx-import-ports", () => ({ xlsxImportPorts: () => ({}) }));
 vi.mock("@/components/modal/app-modal", async () => {

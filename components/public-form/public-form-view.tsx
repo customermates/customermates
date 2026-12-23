@@ -23,7 +23,7 @@ import { brandStyle } from "@/features/workspace-brand/brand-color";
 
 import { MadeWithBadge } from "./made-with-badge";
 import { PublicFormFieldInput } from "./public-form-field-input";
-import { initialFormValues, missingFormValues } from "./public-form-state";
+import { canonicalFormValues, initialFormValues, missingFormValues } from "./public-form-state";
 
 type Props = {
   form: PublicFormModel;
@@ -138,7 +138,7 @@ export function PublicFormView({ form, token, locale, embedded, doneMessage, dem
         consent,
         email: form.person ? email : undefined,
         name: form.person?.nameLabel ? name : undefined,
-        answers: values,
+        answers: canonicalFormValues(form.fields, values, locale),
       });
       if (result.status === "submitted") {
         setPhase({ kind: "sent", message: result.message });

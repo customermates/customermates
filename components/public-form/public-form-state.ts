@@ -1,5 +1,8 @@
 import type { PublicFormFieldError, PublicFormView } from "@/features/public-form/public-form.schema";
 
+import { parseLocalizedNumberToCanonical } from "@/core/stores/intl-number";
+import { appLocaleOrDefault, formattingTagFor } from "@/i18n/locale-registry";
+
 export type FormValue = string | string[] | boolean;
 
 export type FormValues = Record<string, FormValue>;
@@ -12,6 +15,17 @@ export function initialFormValues(fields: readonly FormField[]): FormValues {
   return Object.fromEntries(
     fields.map((field) => [field.fieldId, field.valueType === "boolean" ? false : field.multiple ? [] : ""]),
   );
+}
+
+export function canonicalFormValues(fields: readonly FormField[], values: FormValues, locale: string): FormValues {
+  const formattingTag = formattingTagFor(appLocaleOrDefault(locale));
+  const canonical = { ...values };
+  for (const field of fields) {
+    const value = values[field.fieldId];
+    if ((field.valueType !== "number" && field.valueType !== "currency") || typeof value !== "string") continue;
+    canonical[field.fieldId] = parseLocalizedNumberToCanonical(value, formattingTag) ?? value;
+  }
+  return canonical;
 }
 
 function isEmpty(field: FormField, value: FormValue | undefined): boolean {

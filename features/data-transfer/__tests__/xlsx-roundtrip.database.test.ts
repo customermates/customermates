@@ -293,6 +293,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
         },
       },
       ports,
+      "de",
     );
     const workbook = exported.data.workbook;
     await store.load(

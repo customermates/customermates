@@ -17,6 +17,11 @@ vi.mock("next-intl", () => ({
     return String(text ?? key).replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? name));
   },
 }));
+vi.mock("@/core/stores/root-store.provider", async () => {
+  const { IntlStore } = await import("@/core/stores/intl.store");
+  const intlStore = new IntlStore({ userStore: { user: null }, localeStore: { locale: "de" } } as never);
+  return { useRootStore: () => ({ intlStore }) };
+});
 vi.mock("@/components/forms/form-context", () => ({
   useAppForm: () => ({ isDisabled: state.disabled, getError: () => undefined }),
 }));
@@ -141,6 +146,15 @@ describe("calculation fixed value", () => {
     );
     await choose("value.value.currency", "usd");
     expect(latest).toEqual({ kind: "decimal", value: "100.125", currency: "USD" });
+  });
+  it("reads a typed amount in the person's notation", () => {
+    mount(createElement(Harness, { typeId: id("deal"), initial: { kind: "decimal", value: "0", currency: "EUR" } }));
+    const input = document.getElementById("value.value.value") as HTMLInputElement;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "12.500");
+    act(() => {
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(latest).toEqual({ kind: "decimal", value: "12500", currency: "EUR" });
   });
   it("locks every control while the form is disabled", () => {
     state.disabled = true;

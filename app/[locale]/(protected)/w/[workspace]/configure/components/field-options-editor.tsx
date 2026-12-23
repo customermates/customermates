@@ -22,6 +22,7 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { RowActions } from "@/components/data-view/row-actions";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { AppForm } from "@/components/forms/form-context";
+import { FormDecimalInput } from "@/components/forms/form-decimal-input";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
@@ -292,15 +293,9 @@ const OptionCellInput = observer(function OptionCellInput({
       />
     );
   }
-  return (
-    <FormInput
-      aria-label={label}
-      containerClassName="min-w-0"
-      id={id}
-      inputMode={column.type === "number" ? "decimal" : undefined}
-      label={null}
-    />
-  );
+  if (column.type === "number")
+    return <FormDecimalInput ariaLabel={label} containerClassName="min-w-0" id={id} label={null} />;
+  return <FormInput aria-label={label} containerClassName="min-w-0" id={id} label={null} />;
 });
 
 const OptionRow = observer(function OptionRow({

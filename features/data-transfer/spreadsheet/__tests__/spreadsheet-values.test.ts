@@ -30,6 +30,8 @@ describe("spreadsheet value parsing", () => {
     expect(parseDecimalText("1.234,56", "en")).toBeNull();
     expect(parseDecimalText("1,23,4", "de")).toBeNull();
     expect(parseDecimalText("12abc", "de")).toBeNull();
+    expect(parseDecimalText("0.500", "de")).toBe("0.500");
+    expect(parseDecimalText("12,34,567.89", "en")).toBe("1234567.89");
     expect(numberToDecimal(1234.5)).toBe("1234.5");
     expect(numberToDecimal(1e21)).toBe("1000000000000000000000");
     expect(numberToDecimal(Number.NaN)).toBeNull();
@@ -52,6 +54,8 @@ describe("spreadsheet value parsing", () => {
     expect(parseSpreadsheetCurrency("42", "en")).toEqual({ value: "42", currency: null });
     expect(parseSpreadsheetCurrency(12.5, "de")).toEqual({ value: "12.5", currency: null });
     expect(parseSpreadsheetCurrency("lots", "en")).toBeNull();
+    expect(parseSpreadsheetCurrency("(1.200 €)", "de")).toEqual({ value: "-1200", currency: "EUR" });
+    expect(parseSpreadsheetCurrency("2€50", "de")).toBeNull();
   });
 
   it("parses dates by locale, explicit order and ISO form", () => {

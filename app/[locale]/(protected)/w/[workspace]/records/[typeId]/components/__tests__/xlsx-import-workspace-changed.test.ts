@@ -70,7 +70,7 @@ function plannedRows(count: number): Parameters<typeof runXlsxImport>[0]["rows"]
 }
 
 function wizard(mapping: string[]) {
-  const store = new XlsxImportWizardStore(model, PROJECT, labels, xlsxImportPorts("Import failed"));
+  const store = new XlsxImportWizardStore(model, PROJECT, labels, xlsxImportPorts("Import failed"), "en");
   runInAction(() => {
     store.workbook = {
       sheets: [

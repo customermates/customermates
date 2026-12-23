@@ -19,9 +19,11 @@ vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: vi.fn(),
 }));
 
+import { type AnswerField, coerceAnswers } from "@/features/records/record-value-coercion";
+
 import { PublicFormView } from "../public-form-view";
 
-import { NAME_FIELD } from "./public-form-fixtures";
+import { NAME_FIELD, NOTE_FIELD, TYPE_ID } from "./public-form-fixtures";
 
 const FORM: PublicFormModel = {
   title: "Contact us",
@@ -191,15 +193,16 @@ describe("PublicFormView answers", () => {
     });
   }
 
+  function typeInto(selector: string, value: string) {
+    const input = container.querySelector<HTMLInputElement>(selector);
+    if (!input) throw new Error(`${selector} did not render.`);
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+    act(() => {
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
   function fill() {
-    const typeInto = (selector: string, value: string) => {
-      const input = container.querySelector<HTMLInputElement>(selector);
-      if (!input) throw new Error(`${selector} did not render.`);
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
-      act(() => {
-        input.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-    };
     typeInto("#public-form-email", "ada@example.com");
     typeInto(`#public-form-field-${NAME_FIELD}`, "Ada");
     act(() => container.querySelector<HTMLInputElement>("#public-form-consent")?.click());
@@ -222,6 +225,46 @@ describe("PublicFormView answers", () => {
       "#public-form-consent",
     ]);
     expect(document.activeElement?.id).toBe(`public-form-field-${NAME_FIELD}`);
+  });
+
+  it.each([
+    ["de", "1.234,50", "1234.50"],
+    ["de", "12.500", "12500"],
+    ["de", "0,5", "0.5"],
+    ["de", "12.5", "12.5"],
+    ["en", "12,500", "12500"],
+    ["en", "1,234.50", "1234.50"],
+    ["fr", "12 500,00", "12500.00"],
+    ["fr", "12.500", "12500"],
+    ["pl", "12.500", "12500"],
+    ["es", "12.500", "12500"],
+  ])("stores an amount typed into the %s form as %s with its value %s", async (locale, typed, value) => {
+    const amount = { ...FORM.fields[0], fieldId: NOTE_FIELD, valueType: "currency" as const, currency: "EUR" };
+    const onSubmit = vi.fn().mockResolvedValue({ status: "submitted", message: "Thanks", redirectUrl: null });
+    await renderView({ form: { ...FORM, fields: [...FORM.fields, amount] }, locale, onSubmit });
+    fill();
+    typeInto(`#public-form-field-${NOTE_FIELD}`, typed);
+    await submit();
+
+    const stored = {
+      id: NOTE_FIELD,
+      typeId: TYPE_ID,
+      valueType: "currency",
+      required: true,
+      options: [],
+      format: { currency: "EUR" },
+      archived: false,
+      behavior: { kind: "input" },
+    } satisfies AnswerField;
+    expect(
+      coerceAnswers(
+        [stored].map(({ id, required }) => ({ fieldId: id, required })),
+        TYPE_ID,
+        [stored],
+        onSubmit.mock.calls[0][0].answers,
+      ).fields,
+    ).toEqual([{ fieldId: NOTE_FIELD, value: { kind: "decimal", value, currency: "EUR" } }]);
+    expect(onSubmit.mock.calls[0][0].answers[NAME_FIELD]).toBe("Ada");
   });
 
   it("offers to send another answer after a sent form", async () => {

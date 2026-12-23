@@ -1,6 +1,7 @@
 import type {
   CalculatedValue,
   RecordDto,
+  RecordFieldView,
   RecordModelView,
   RecordRef,
   RecordScalar,
@@ -12,8 +13,9 @@ import type {
 } from "@/features/data-transfer/record-transfer.schema";
 import type { RecordIdentity, RecordIdentityInput } from "@/features/records/record-identity.schema";
 import type { RecordWriteWarning } from "@/features/records/record-query.schema";
+import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
 import type { XlsxTargetOption } from "./xlsx-mapping";
-import type { XlsxIssueCode, XlsxMember, XlsxRecordIndex } from "./xlsx-values";
+import type { XlsxIssueCode, XlsxMember, XlsxNotation, XlsxRecordIndex } from "./xlsx-values";
 import type { XlsxRow } from "./xlsx-workbook";
 
 import { RECORD_IMPORT_LIMIT, RECORD_IMPORT_LINK_LIMIT } from "@/features/data-transfer/record-transfer.schema";
@@ -36,6 +38,7 @@ import {
   parseXlsxRangePart,
   parseXlsxRecordId,
   parseXlsxRelationshipCell,
+  xlsxColumnNotation,
 } from "./xlsx-values";
 import { xlsxCellText } from "./xlsx-workbook";
 
@@ -72,6 +75,7 @@ export type XlsxPlanInput = {
   mapping: string[];
   options: XlsxTargetOption[];
   lookups: XlsxLookups;
+  locale: SpreadsheetLocale;
   region?: string | null;
 };
 
@@ -141,9 +145,29 @@ function withIdentities(
   ];
 }
 
+function fieldNotations(input: XlsxPlanInput): (field: RecordFieldView) => XlsxNotation {
+  const columns = new Map<string, number[]>();
+  const options = new Map(input.options.map((option) => [option.key, option.target]));
+  input.mapping.forEach((key, column) => {
+    const target = options.get(key);
+    if (target?.kind === "field" || target?.kind === "rangePart")
+      columns.set(target.fieldId, [...(columns.get(target.fieldId) ?? []), column]);
+  });
+  const notations = new Map<string, XlsxNotation>();
+  return (field) => {
+    const known = notations.get(field.id);
+    if (known) return known;
+    const cells = (columns.get(field.id) ?? []).flatMap((column) => input.rows.map((row) => row.cells[column] ?? null));
+    const notation = xlsxColumnNotation(cells, field, input.locale);
+    notations.set(field.id, notation);
+    return notation;
+  };
+}
+
 export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows): ParsedRow[] {
   const options = new Map(input.options.map((option) => [option.key, option]));
   const fields = new Map(input.model.fields.map((field) => [field.id, field]));
+  const notationOf = fieldNotations(input);
   return rows.map((row) => {
     const parsed: ParsedRow = {
       sheetRow: row.sheetRow,
@@ -173,13 +197,13 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
       if (target.kind === "field") {
         const field = fields.get(target.fieldId);
         if (!field) return;
-        const result = parseXlsxFieldCell(cell, field, input.lookups.members);
+        const result = parseXlsxFieldCell(cell, field, input.lookups.members, notationOf(field));
         if (result.ok) parsed.values.set(field.id, result.value);
         else report(result.code, result.value);
       } else if (target.kind === "rangePart") {
         const field = fields.get(target.fieldId);
         if (!field) return;
-        const result = parseXlsxRangePart(cell, field);
+        const result = parseXlsxRangePart(cell, field, notationOf(field));
         if (!result.ok) {
           report(result.code, result.value);
           return;
@@ -204,7 +228,7 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
         ] as const) {
           const field = fields.get(fieldId);
           if (!field) continue;
-          const result = parseXlsxFieldCell(part || null, field, input.lookups.members);
+          const result = parseXlsxFieldCell(part || null, field, input.lookups.members, notationOf(field));
           if (result.ok) parsed.values.set(field.id, result.value);
           else report(result.code, result.value);
         }
