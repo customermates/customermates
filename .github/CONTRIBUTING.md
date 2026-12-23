@@ -101,6 +101,10 @@ The version lives only in the `vX.Y.Z` tag; no commit is pushed to `main`. The t
 
 A security fix is prepared in the private fork of its GitHub security advisory, not in a public branch. It becomes public when it is merged and released, and the advisory is published with that release as its patched version.
 
+Right after a release with an advisory, a maintainer edits its notes so that they have a **Security** section that links the advisory, as in [v1.1.1](https://github.com/customermates/customermates/releases/tag/v1.1.1). The workflow does not do that by itself: it writes such a section only for a change with a `Reported-by:` line, and never the link.
+
+Two one-click catalogues install a version that is pinned in their own repository: [Dokploy](https://github.com/Dokploy/templates/tree/canary/blueprints/customermates) and [Easypanel](https://github.com/easypanel-io/templates/tree/main/templates/customermates). A release here does not change it. On the day a security fix is released, a maintainer opens a pull request in each of them that raises the version, says that it is a security update and links the release notes, without details of the fix, and follows it until it is merged.
+
 ### Automatic Validation
 
 Formatting is checked for you: local commit linting enforces the commit header, and the shared `repository-policy` check re-validates the branch name, every commit header, the pull-request title, and the required description sections on each pull request. A pull request cannot merge until that check and the repository CI both pass.
