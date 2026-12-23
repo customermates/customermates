@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
@@ -58,7 +58,13 @@ export function useRecordActivityViews(record: RecordRef | null, viewSyncToUrl: 
   return store;
 }
 
-export const ActivitiesFeed = observer(function ActivitiesFeed({ store }: { store: RecordActivityViewsStore }) {
+export const ActivitiesFeed = observer(function ActivitiesFeed({
+  empty,
+  store,
+}: {
+  empty?: ReactNode;
+  store: RecordActivityViewsStore;
+}) {
   const t = useTranslations();
   const error = store.error || store.dataRequest.status === "refresh-error";
   return (
@@ -87,7 +93,7 @@ export const ActivitiesFeed = observer(function ActivitiesFeed({ store }: { stor
         (store.filters?.length ? (
           <DataViewEmpty reason="filtered" store={store} />
         ) : (
-          <TimelineEmptyState label={t("Dashboard.activityWidget.noActivity")} />
+          (empty ?? <TimelineEmptyState label={t("Dashboard.activityWidget.noActivity")} />)
         ))
       )}
     </>

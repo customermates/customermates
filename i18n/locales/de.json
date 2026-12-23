@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Unbenannt"
   },
+  "AuditLog": {
+    "emptyBody": "Jede Änderung an Datensätzen, Einstellungen und Datenmodell erscheint hier, mit Person und Zeitpunkt.",
+    "emptyTitle": "Noch keine Änderungen"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "Wir schicken dir einen Link per E-Mail, der dich anmeldet. Er funktioniert einmal und läuft nach 15 Minuten ab.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Kalender verbinden",
     "createSubscription": "Abonnement-URL erstellen",
     "download": ".ics herunterladen",
+    "emptyBody": "Eine Datumsquelle ist ein Datumsfeld einer Liste, zum Beispiel das Fälligkeitsdatum deiner Aufgaben: Jeder Datensatz mit diesem Datum erscheint hier.",
+    "emptyTitle": "Dein Kalender ist noch leer",
     "endDate": "Enddatum",
     "entryCount": "{count, plural, one {# Eintrag} other {# Einträge}}",
     "event": "Ereignis",

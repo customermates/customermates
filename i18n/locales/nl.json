@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Naamloos"
   },
+  "AuditLog": {
+    "emptyBody": "Elke wijziging in records, instellingen en datamodel verschijnt hier, met wie die heeft gedaan en wanneer.",
+    "emptyTitle": "Nog geen wijzigingen"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "We mailen je een link waarmee je inlogt. Die werkt één keer en verloopt na 15 minuten.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Een agenda koppelen",
     "createSubscription": "Abonnements-URL maken",
     "download": ".ics downloaden",
+    "emptyBody": "Een datumbron is een datumveld van een lijst, zoals de deadline van je taken: elk record met die datum verschijnt hier.",
+    "emptyTitle": "Je agenda is nog leeg",
     "endDate": "Einddatum",
     "entryCount": "{count, plural, one {# item} other {# items}}",
     "event": "Afspraak",

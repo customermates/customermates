@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Sans nom"
   },
+  "AuditLog": {
+    "emptyBody": "Chaque modification des fiches, des paramètres et du modèle de données apparaît ici, avec son auteur et sa date.",
+    "emptyTitle": "Aucune modification pour le moment"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "Nous vous envoyons par e-mail un lien qui vous connecte. Il ne fonctionne qu’une fois et expire après 15 minutes.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Connecter un calendrier",
     "createSubscription": "Créer l’URL d’abonnement",
     "download": "Télécharger .ics",
+    "emptyBody": "Une source de dates est un champ de date d’une liste, par exemple l’échéance de vos tâches, et chaque fiche qui porte cette date apparaît ici.",
+    "emptyTitle": "Votre calendrier est encore vide",
     "endDate": "Date de fin",
     "entryCount": "{count, plural, one {# entrée} other {# entrées}}",
     "event": "Évènement",

@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import {
   ArrowUpRight,
   CalendarClock,
+  CalendarDays,
   CalendarPlus,
   SlidersHorizontal,
   ChevronLeft,
@@ -27,6 +28,7 @@ import { Alert } from "@/components/shared/alert";
 import { TopBarActionButtons } from "@/components/shared/top-bar-action-buttons";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { DATA_VIEW_PAGE_CLASS_NAME } from "@/components/data-view/data-view-geometry";
+import { DataViewSkeleton } from "@/components/data-view/data-view-skeleton";
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { FormAutocompleteItem } from "@/components/forms/form-autocomplete-item";
 import { Button } from "@/components/ui/button";
@@ -553,12 +555,15 @@ const PlannerPageViewContent = observer(function PlannerPageView({
         ) : empty ? (
           <PageState
             action={
-              <Button disabled={!canAddSource} variant="secondary" onClick={addSource}>
+              <Button disabled={!canAddSource} size="sm" variant="secondary" onClick={addSource}>
                 {t("Planner.addSource")}
               </Button>
             }
+            background={<DataViewSkeleton animated={false} spec={{ toolbar: false, view: "calendar" }} />}
+            description={t("Planner.emptyBody")}
+            icon={CalendarDays}
             state="empty"
-            title={t("Planner.noSources")}
+            title={t("Planner.emptyTitle")}
           />
         ) : !data ? (
           <PageState

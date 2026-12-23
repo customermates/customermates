@@ -501,6 +501,33 @@ describe("a list is made of rows on a phone, never of a table that is cut off", 
   });
 });
 
+const EMPTY_PAGE_PROPS = ["icon", "description", "background"];
+
+function bareEmptyPages(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "PageState") return;
+      const values = new Map(
+        attributesOf(node)
+          .properties.filter(ts.isJsxAttribute)
+          .map((attribute) => [attribute.name.getText(source.ast), attribute.initializer?.getText(source.ast)]),
+      );
+      const missing = EMPTY_PAGE_PROPS.filter((name) => !values.has(name));
+      if (values.get("state") === '"empty"' && missing.length > 0)
+        findings.push(finding(source, node.getStart(source.ast), `empty PageState without ${missing.join(", ")}`));
+    });
+
+  return findings;
+}
+
+describe("an empty page says what belongs there", () => {
+  it("shows an icon, a sentence and the shape of the page behind", () => {
+    expectNoFindings(bareEmptyPages(PRODUCT_SOURCES.filter(({ file }) => file.endsWith("-page-view.tsx"))));
+  });
+});
+
 const ROW_CONTAINER_TAGS = new Set(["CollapsibleSection", "AppCardBody"]);
 const INSET_ROW_DIVIDER = /(?:^|\s)(?:divide-y|border-y)(?:\s|$)/;
 const OWN_FRAME = /(?=.*(?:^|\s)rounded-\w+(?:\s|$))(?=.*(?:^|\s)border(?:\s|$))/;

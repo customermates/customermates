@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Bez nazwy"
   },
+  "AuditLog": {
+    "emptyBody": "Każda zmiana w rekordach, ustawieniach i modelu danych pojawi się tutaj wraz z informacją, kto ją wprowadził i kiedy.",
+    "emptyTitle": "Brak zmian"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "Wyślemy ci e-mailem link, który cię zaloguje. Działa jeden raz i wygasa po 15 minutach.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Połącz kalendarz",
     "createSubscription": "Utwórz adres URL subskrypcji",
     "download": "Pobierz .ics",
+    "emptyBody": "Źródło dat to pole daty na liście, na przykład termin Twoich zadań: każdy rekord z tą datą pojawi się tutaj.",
+    "emptyTitle": "Twój kalendarz jest jeszcze pusty",
     "endDate": "Data zakończenia",
     "entryCount": "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}",
     "event": "Wydarzenie",

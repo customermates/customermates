@@ -18,7 +18,7 @@ export type DataViewSkeletonSpec =
       phoneRows?: boolean;
     }
   | { identity: "avatar" | "text"; view: "board" }
-  | { view: "calendar" };
+  | { toolbar?: boolean; view: "calendar" };
 
 type Props = ComponentProps<"div"> & {
   animated?: boolean;
@@ -200,20 +200,22 @@ function BoardSkeleton({ animated, identity }: { animated: boolean; identity: "a
   );
 }
 
-function CalendarSkeleton({ animated }: { animated: boolean }) {
+function CalendarSkeleton({ animated, toolbar }: { animated: boolean; toolbar: boolean }) {
   return (
     <div className="flex h-full min-h-0 flex-col" data-skeleton-scroll-owner="calendar">
-      <div className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-        <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
+      {toolbar && (
+        <div data-skeleton-toolbar className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
+          <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
 
-        <Shape animated={animated} className="h-8 w-16 rounded-md" motionPhase={1} />
+          <Shape animated={animated} className="h-8 w-16 rounded-md" motionPhase={1} />
 
-        <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
+          <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
 
-        <Shape breathe animated={animated} className="ml-2 h-3.5 w-32" motionPhase={2} />
+          <Shape breathe animated={animated} className="ml-2 h-3.5 w-32" motionPhase={2} />
 
-        <Shape animated={animated} className="ml-auto hidden h-8 w-56 rounded-lg sm:block" motionPhase={3} />
-      </div>
+          <Shape animated={animated} className="ml-auto hidden h-8 w-56 rounded-lg sm:block" motionPhase={3} />
+        </div>
+      )}
 
       <div className="grid shrink-0 grid-cols-7 border-b">
         {CALENDAR_WEEKDAYS.map((day) => (
@@ -288,7 +290,7 @@ export function DataViewSkeleton({ animated = true, className, spec, ...props }:
         ) : spec.view === "board" ? (
           <BoardSkeleton animated={animated} identity={spec.identity} />
         ) : (
-          <CalendarSkeleton animated={animated} />
+          <CalendarSkeleton animated={animated} toolbar={spec.toolbar ?? true} />
         )}
       </div>
 

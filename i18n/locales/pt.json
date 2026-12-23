@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Sem nome"
   },
+  "AuditLog": {
+    "emptyBody": "Cada alteração nos registros, nas configurações e no modelo de dados aparece aqui, com quem a fez e quando.",
+    "emptyTitle": "Ainda não há alterações"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "Enviaremos por e-mail um link que faz o seu login. Ele funciona uma única vez e expira após 15 minutos.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Conectar um calendário",
     "createSubscription": "Criar URL de assinatura",
     "download": "Baixar .ics",
+    "emptyBody": "Uma fonte de datas é um campo de data de uma lista, como o vencimento das suas tarefas: cada registro com essa data aparece aqui.",
+    "emptyTitle": "Seu calendário ainda está vazio",
     "endDate": "Data de término",
     "entryCount": "{count, plural, one {# entrada} other {# entradas}}",
     "event": "Evento",

@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Senza nome"
   },
+  "AuditLog": {
+    "emptyBody": "Ogni modifica a record, impostazioni e modello dati compare qui, con chi l’ha fatta e quando.",
+    "emptyTitle": "Ancora nessuna modifica"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "Ti invieremo via e-mail un link per accedere. Funziona una sola volta e scade dopo 15 minuti.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Collega calendario",
     "createSubscription": "Crea URL di abbonamento",
     "download": "Scarica .ics",
+    "emptyBody": "Una fonte delle date è un campo data di un elenco, per esempio la scadenza delle tue attività: ogni record con quella data compare qui.",
+    "emptyTitle": "Il tuo calendario è ancora vuoto",
     "endDate": "Data di fine",
     "entryCount": "{count, plural, one {# voce} other {# voci}}",
     "event": "Evento",

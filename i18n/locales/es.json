@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Sin nombre"
   },
+  "AuditLog": {
+    "emptyBody": "Aquí aparece cada cambio en los registros, los ajustes y el modelo de datos, con quién lo hizo y cuándo.",
+    "emptyTitle": "Aún no hay cambios"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "Te enviaremos por correo un enlace para iniciar sesión. Funciona una sola vez y caduca a los 15 minutos.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Conectar calendario",
     "createSubscription": "Crear URL de suscripción",
     "download": "Descargar .ics",
+    "emptyBody": "Una fuente de fechas es un campo de fecha de una lista, como el vencimiento de tus tareas: aquí aparece cada registro con esa fecha.",
+    "emptyTitle": "Tu calendario aún está vacío",
     "endDate": "Fecha de fin",
     "entryCount": "{count, plural, one {# entrada} other {# entradas}}",
     "event": "Evento",

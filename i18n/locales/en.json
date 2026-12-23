@@ -1018,6 +1018,10 @@
   "ApiKeysCard": {
     "unnamed": "Unnamed"
   },
+  "AuditLog": {
+    "emptyBody": "Every change to records, settings and the data model appears here, with who made it and when.",
+    "emptyTitle": "No changes yet"
+  },
   "AuthMethods": {
     "magicLink": {
       "hint": "We'll email you a link that signs you in. It works once and expires after 15 minutes.",
@@ -4999,6 +5003,8 @@
     "connectCalendar": "Connect a calendar",
     "createSubscription": "Create subscription URL",
     "download": "Download .ics",
+    "emptyBody": "A date source is a date field of a list, such as the due date of your tasks: every record with that date appears here.",
+    "emptyTitle": "Your calendar is still empty",
     "endDate": "End date",
     "entryCount": "{count, plural, one {# entry} other {# entries}}",
     "event": "Event",

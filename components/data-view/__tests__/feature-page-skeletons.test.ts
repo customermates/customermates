@@ -13,6 +13,7 @@ import { TrashPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/tras
 import { IncomingWebhooksPageSkeleton } from "@/components/incoming-webhook/incoming-webhooks-page-skeleton";
 
 import { RecordsPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/records-page-skeleton";
+import { DataViewSkeleton } from "../data-view-skeleton";
 import type { DataViewView } from "../data-view-state";
 
 type Skeleton = ComponentType<{ animated?: boolean; view?: DataViewView }>;
@@ -27,7 +28,6 @@ const CASES: Array<[string, Skeleton, string, string]> = [
   ["automations", AutomationsPageSkeleton, "plain", "text"],
 ];
 
-describe("feature-owned collection skeletons", () => {
 const PHONE_ROWS: Array<[string, Skeleton]> = [
   ["members", MembersPageSkeleton],
   ["roles", RolesPageSkeleton],
@@ -41,6 +41,7 @@ const PHONE_ROWS: Array<[string, Skeleton]> = [
 const classesOf = (html: string, owner: string) =>
   new RegExp(`class="([^"]*)" data-skeleton-scroll-owner="${owner}"`, "u").exec(html)?.[1].split(" ");
 
+describe("feature-owned collection skeletons", () => {
   it.each(CASES)("binds %s to its table and board identity geometry", (name, SkeletonComponent, table, identity) => {
     const tableHtml = renderToStaticMarkup(createElement(SkeletonComponent));
     const boardHtml = renderToStaticMarkup(createElement(SkeletonComponent, { view: "board" }));
@@ -60,7 +61,6 @@ const classesOf = (html: string, owner: string) =>
     expect(html).not.toContain("animate-pulse");
   });
 
-  it("draws the record calendar skeleton as a month grid without pagination", () => {
   it.each(PHONE_ROWS)("draws %s as rows on a phone and as a table where there is room", (_name, SkeletonComponent) => {
     const html = renderToStaticMarkup(createElement(SkeletonComponent));
 
@@ -68,12 +68,24 @@ const classesOf = (html: string, owner: string) =>
     expect(classesOf(html, "table")).toContain("max-sm:hidden");
   });
 
+  it("draws the record calendar skeleton as a month grid without pagination", () => {
     const html = renderToStaticMarkup(createElement(RecordsPageSkeleton, { view: "calendar" }));
 
     expect(html).toContain('data-skeleton-view="calendar"');
     expect(html).toContain('data-skeleton-variant="calendar"');
     expect(html).toContain('data-skeleton-scroll-owner="calendar"');
     expect(html.match(/border-r border-b p-1\.5/g)).toHaveLength(35);
+    expect(html).toContain("data-skeleton-toolbar");
     expect(html).not.toContain("data-skeleton-pagination");
+  });
+
+  it("draws only the month grid behind an empty calendar whose own bar is already there", () => {
+    const html = renderToStaticMarkup(
+      createElement(DataViewSkeleton, { animated: false, spec: { toolbar: false, view: "calendar" } }),
+    );
+
+    expect(html).toContain('data-page-skeleton-empty="true"');
+    expect(html.match(/border-r border-b p-1\.5/g)).toHaveLength(35);
+    expect(html).not.toContain("data-skeleton-toolbar");
   });
 });
