@@ -1,0 +1,205 @@
+---
+title: "CRM MCP Servers Compared: 33 CRMs for Claude and ChatGPT"
+description: "Which CRM works with Claude and ChatGPT? 33 CRM MCP servers compared: tools, delete and send actions, sign-in, cheapest plan. Checked 23 December 2026."
+
+relatedHrefs:
+  - /features/claude-crm
+  - /blog/claude-crm
+  - /blog/what-is-an-mcp-server
+  - /docs/mcp
+
+hero:
+  title: "CRM for Claude and ChatGPT: 33 CRM MCP servers compared"
+  description: "What an AI assistant may do in each CRM, which plan it needs, and what the servers themselves answered when we asked them on 23 December 2026."
+
+blogPost:
+  author: Benjamin Wagner
+  backToBlog: Back to Blog
+  by: by Benjamin Wagner
+  date: 2026-12-23
+  tags:
+    - CRM MCP server
+    - Claude
+    - ChatGPT
+    - CRM comparison
+---
+
+# CRM for Claude and ChatGPT: 33 CRM MCP servers compared
+
+Most CRMs now work with Claude and ChatGPT. Of the 43 CRMs we checked on 23 December 2026, 36 run their own MCP server (two of them in beta), one has announced a server and six have none. So the useful question is no longer whether a CRM connects, but what the assistant may do once it is in: only read, also write, delete a record, or send a message to a client.
+
+This page puts 33 of them into one table and then shows what the servers answer before anyone signs in. An MCP server is the part of a CRM that offers its data and actions to an AI client through the Model Context Protocol; [what an MCP server is](/blog/what-is-an-mcp-server) explains it in plain words. Customermates, a source-available CRM, publishes this page and is one of the rows.
+
+<ArticleSummary title="At a glance">
+  <SummaryItem label="Free to try">HubSpot, Attio, Clarify, Brevo and Customermates include their MCP server in a free plan. Customermates, EspoCRM, Relaticle and Twenty can also run on your own server.</SummaryItem>
+  <SummaryItem label="Delete">In 15 of the 33 CRMs the assistant can delete records, in 13 it cannot. Five vendors do not say.</SummaryItem>
+  <SummaryItem label="Send">In 16 CRMs it can send email or messages to clients. Ten have no such action, and seven vendors do not say.</SummaryItem>
+  <SummaryItem label="Sign-in">All 26 servers with one public address use an OAuth sign-in. Affinity, Customermates and Dex show their list of tools before it.</SummaryItem>
+  <SummaryItem label="Your safeguard">In Claude you set every tool to Always allow, Needs approval or Blocked. Keep everything that writes, deletes or sends on Needs approval.</SummaryItem>
+</ArticleSummary>
+
+## Which CRMs work with Claude and ChatGPT?
+
+The name of each CRM links to the vendor's own MCP page. "Not stated" means that the vendor's pages do not say it. Prices are the vendors' list prices without tax, in the currency the vendor shows.
+
+| CRM | Tools | Can the assistant delete? | Can it send messages? | Cheapest plan with MCP |
+| --- | --- | --- | --- | --- |
+| [ActiveCampaign](https://developers.activecampaign.com/page/mcp) | 454 | Only saved templates | Yes, campaigns and WhatsApp templates, with a confirmation step | Starter, $15 a month for 1,000 contacts, billed yearly |
+| [Affinity](https://support.affinity.co/s/article/Getting-started-with-Affinity-MCP) | 113 | Yes, after a confirmation | No | Scale, $2,300 per user a year |
+| [Attio](https://docs.attio.com/mcp/overview) | 54 | Only tasks, comments and saved views | No | Free, up to 3 seats |
+| [Bitrix24](https://helpdesk.bitrix24.com/open/25866707/) | Not stated | Not stated | Yes, email | Basic Vibe+, $69 per organization a month, billed yearly |
+| [Breakcold](https://docs.breakcold.com/api/mcp) | 73 | No, records are archived | Yes, after a preview by default | X1, $49 per seat a month |
+| [Brevo](https://developers.brevo.com/docs/mcp-protocol) | 193 | Not stated | Yes on the full server; the ready-made connectors only draft | Free |
+| [Capsule](https://capsulecrm.com/support/integrations/ai-connectors/) | 52 | No | No | Growth, $36 per user a month, billed yearly |
+| [Clarify](https://docs.clarify.ai/en/articles/13367278-clarify-mcp) | 39 | Yes, without a confirmation step | Yes, email | Free |
+| [Close](https://developer.close.com/mcp) | 166 | Yes, if you grant that scope | Yes, email and SMS | Solo, $9 a month for one user, billed yearly |
+| [Customermates](/docs/mcp) (publisher) | [[derived.mcp.tools.total]] | Yes, after a preview; records stay in the Trash for 30 days | Yes: email, LinkedIn, WhatsApp and other chats, on Cloud from Pro | Free for one person; also self-hosted |
+| [Day.ai](https://day.ai/mcp) | 78 | Only folders and skills | No, drafts only | Professional agent, $60 a month, billed yearly |
+| [Dex](https://getdex.com/docs/ai/mcp-server), a personal CRM | 92 | Yes, for good | No | Premium, $12 a month, billed yearly, 100 operations a month |
+| [EspoCRM](https://github.com/espocrm/ext-mcp) | Your admin decides | Yes | Not stated | Free extension for your own EspoCRM |
+| [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | No | No | $16 per seat a month |
+| [folk](https://developer.folk.app/mcp/overview) | 70 | Not people, companies or deals | Yes, email campaigns | Standard, $24 per user a month, billed yearly |
+| [GoHighLevel](https://marketplace.gohighlevel.com/docs/other/mcp/) | 4, which cover 717 actions | Yes | Yes | Not stated |
+| [HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) | 49 | Only segments | Only by enrolling a contact in a sequence | Free |
+| [Kommo](https://developers.kommo.com/reference/kommo-mcp) | 90 | Not leads or contacts | Yes, replies in open chats | Not stated |
+| [Lightfield](https://docs.lightfield.app/help/settings/integrations/claude/) | 9 | Yes, restorable | Not stated | Every plan, no public price |
+| [Microsoft Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/developer/connect-sales-mcp-server-agent365-tooling-gateway) | 59 | Not stated | Yes, email | Not stated |
+| [monday CRM](https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp) | 64 | Yes | Not stated | Basic, $12 per seat a month from 3 seats, billed yearly |
+| [NetHunt](https://help.nethunt.com/en/integrations/how-to-connect-net-hunt-crm-to-ai-via-mcp) | Not stated | Yes, into the trash bin | No | Basic, $24 per user a month, billed yearly |
+| [noCRM.io](https://help.nocrm.io/en/articles/210-connect-your-ai-assistant-to-nocrm-with-mcp) | Not stated | Not leads | Not stated | Starter, $13 per user a month, billed yearly |
+| [Nutshell](https://support.nutshell.com/en/articles/12631143-mcp-server) | Not stated | No | No | Foundation, $13 per user a month, billed yearly |
+| [Odoo](https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html) | 27, five of them on at first | Not stated | Not stated | Not stated |
+| [OnePageCRM](https://developer.onepagecrm.com/mcp/overview/) | 6 | No | No | Professional, €8.95 per user a month, billed yearly |
+| [Pipedrive](https://support.pipedrive.com/en/article/mcp-tools) | 51 | No | No | Lite, $14 per seat a month, billed yearly |
+| [Relaticle](https://relaticle.com/developers/mcp) | 50 | Yes, restorable | Yes, email, held for a few minutes so you can cancel it | Cloud Pro, $19 per workspace a month, billed yearly; also self-hosted |
+| [Salesflare](https://howto.salesflare.com/en/articles/14432597-how-can-i-use-salesflare-with-chatgpt-or-claude) | Not stated | Not stated | Not stated | Growth, $29 per user a month, billed yearly |
+| [Salesforce](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/salesforce-mcp.html) | 6, which run its skills | Yes | Yes, in [Salesforce in Claude](https://www.salesforce.com/claudeforce/) | Starter Suite, $25 per user a month, with usage-based billing switched on |
+| [Streak](https://support.streak.com/en/articles/13931874-integrating-streak-with-gemini-claude-chatgpt-and-other-ai-tools) | Not stated | Yes, boxes, which are Streak's records | Only by adding someone to a running mail merge | Pro, $49 per user a month, billed yearly |
+| [Twenty](https://docs.twenty.com/user-guide/ai/capabilities/mcp) | About 100 | Yes, into the trash or for good | Yes, [email](https://github.com/twentyhq/twenty/pull/25972) | Cloud Pro, $9 per user a month, billed yearly; also self-hosted |
+| [Zoho CRM](https://www.zoho.com/crm/developer/docs/mcp/overview.html) | Depends on the server you choose | Yes, into the recycle bin | Not stated | Zoho MCP costs nothing extra; the CRM edition is not stated |
+
+A high number of tools is not a quality mark. Salesforce covers its whole platform with six tools and GoHighLevel 717 actions with four, while ActiveCampaign lists every action on its own. What counts is whether the action you need is in the list, and whether you can switch off the ones you do not want.
+
+## What do the servers answer before you sign in?
+
+Vendors describe their servers; we also asked them. On 23 December 2026 we sent one connection request without a sign-in to each of the 26 servers that have one fixed public address, and read the sign-in documents they publish for AI clients.
+
+- **23 of 26 refuse the first request** and point to their sign-in. Affinity, Customermates and Dex answer it and show their list of tools; client data needs the sign-in there too.
+- **All 26 publish the OAuth documents** that the MCP standard asks for, so Claude or ChatGPT finds the sign-in page without your help.
+- **24 of 26 offer a way for a new AI client to register itself.** HubSpot and Capsule publish none, so an assistant outside their own connectors needs access data from the vendor first.
+- **Two servers list more tools than their documentation:** Affinity 113 instead of 91, Dex 92 instead of 47. The table above uses the measured numbers.
+
+| CRM | Address of the MCP server | First request without sign-in | Self-registration for AI clients |
+| --- | --- | --- | --- |
+| Affinity | `https://mcp.affinity.co/mcp` | Answers, shows 113 tools | Yes |
+| Attio | `https://mcp.attio.com/mcp` | Sign-in first | Yes |
+| Bitrix24 | `https://mcp.bitrix24.com/mcp/` | Sign-in first | Yes |
+| Breakcold | `https://mcp.breakcold.com/mcp/v1` | Sign-in first | Yes |
+| Brevo | `https://mcp.brevo.com/v1/brevo/mcp` | Sign-in first | Yes |
+| Capsule | `https://mcp-server.capsulecrm.com/mcp` | Sign-in first | No |
+| Clarify | `https://api.clarify.ai/mcp` | Sign-in first | Yes |
+| Close | `https://mcp.close.com/mcp` | Sign-in first | Yes |
+| Customermates | `https://customermates.com/api/v1/mcp` | Answers, shows [[derived.mcp.tools.total]] tools | Yes |
+| Day.ai | `https://day.ai/api/mcp` | Sign-in first | Yes |
+| Dex | `https://mcp.getdex.com/mcp` | Answers, shows 92 tools | Yes |
+| Fluid CRM | `https://mcp.fluidcrm.io/mcp` | Sign-in first | Yes |
+| folk | `https://mcp.folk.app/mcp` | Sign-in first | Yes |
+| HubSpot | `https://mcp.hubspot.com` | Sign-in first | No |
+| Insightly | `https://mcp.insightly.com/mcp` | Sign-in first | Yes |
+| Kommo | `https://mcp.kommo.com/mcp` | Sign-in first | Yes |
+| Lightfield | `https://mcp.lightfield.app/mcp` | Sign-in first | Yes |
+| monday CRM | `https://mcp.monday.com/mcp` | Sign-in first | Yes |
+| noCRM.io | `https://mcp.nocrm.io/mcp` | Sign-in first | Yes |
+| Nutshell | `https://app.nutshell.com/mcp` | Sign-in first | Yes |
+| OnePageCRM | `https://app.onepagecrm.com/mcp` | Sign-in first | Yes |
+| Pipedrive | `https://mcp.pipedrive.ai/mcp` | Sign-in first | Yes |
+| Relaticle | `https://mcp.relaticle.com` | Sign-in first | Yes |
+| Salesflare | `https://mcp.salesflare.com/mcp` | Sign-in first | Yes |
+| Salesforce | `https://api.salesforce.com/platform/mcp/v1/platform/headless` | Sign-in first | Yes |
+| Streak | `https://api.streak.com/mcp` | Sign-in first | Yes |
+
+Insightly appears only here: its website refuses automated reading, so we could not check its plan and its list of actions. Zoho CRM, Dynamics 365, NetHunt, Twenty, Odoo and EspoCRM give every customer an address of their own, and ActiveCampaign and GoHighLevel hand theirs out per account or per client, so there is no single server to ask.
+
+## Which CRMs have no MCP server yet?
+
+We found none on the vendors' own pages for Freshsales, Less Annoying CRM, SuiteCRM, CentralStationCRM, weclapp and Superchat. Other companies offer connections for some of them; those run on the vendor's normal API and add one more company that reads your client data.
+
+Copper [announced a server](https://www.copper.com/mcp) that starts read only, with a beta planned for November 2026. On 23 December its page still said "coming soon". [Teamleader Focus](https://www.teamleader.eu/solutions/teamleader-focus-mcp) and [Salesmate](https://www.salesmate.io/blog/salesmate-mcp-server/) are in beta.
+
+## Which CRM fits which use?
+
+- **Try it without paying:** HubSpot, Attio, Clarify, Brevo or Customermates. Check the limits of the free plan first: Attio's covers three seats, ours covers one person and [[commercial.limit.free.maxRecords]] records.
+- **The assistant must never delete anything:** Pipedrive, Capsule, Nutshell, OnePageCRM and Fluid CRM document no such action at all. In HubSpot, Attio, folk and Kommo it cannot delete your client records, only things such as segments, comments or fields.
+- **The assistant should answer clients:** Close for email and SMS, Breakcold and Customermates for email, LinkedIn and chats. Relaticle holds a sent email for a few minutes, so you can still stop it.
+- **The CRM runs on your own server:** Customermates, EspoCRM, Relaticle or Twenty. Your AI client still sends what it reads to its own provider, so [check that side as well](/blog/claude-data-privacy).
+- **Your team already works in HubSpot, Salesforce, Dynamics 365 or Zoho CRM:** stay there and connect it. Moving a whole team costs more than any difference in this table.
+
+For the setup in Claude, with permissions and prompts, see [how to connect Claude to your CRM](/blog/claude-crm). Which servers are worth connecting next to the CRM, such as mail and calendar, is in [the best MCP servers for sales](/blog/best-mcp-servers-for-sales).
+
+## How do you check a CRM's MCP server yourself?
+
+You need no account for the first look. Put the address from the table into this command:
+
+```bash
+curl -i -X POST https://customermates.com/api/v1/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
+```
+
+A server that wants a sign-in first answers `401` and names its sign-in document in the `WWW-Authenticate` line. A server that answers `200` introduces itself with its name and version. The MCP version of 28 July 2026 replaces this greeting with `server/discover`; of the three servers that talked to us without a sign-in, only Dex already answered it.
+
+Then test the server with your own account, in this order:
+
+<Steps>
+  <Step title="Connect it with an account that holds test data">
+    In Claude, open **Customize › Connectors** and choose **Add custom connector**. In ChatGPT, open **Plugins**, choose **+** and then **Add custom MCP server**. Paste the address, sign in and approve.
+  </Step>
+  <Step title="Read the list of tools">
+    Look for words such as delete, archive, merge, send and publish. Block what nobody on your team needs.
+  </Step>
+  <Step title="Ask one question you know the answer to">
+    For example: which open deals have had no activity this month? Compare the answer with the CRM.
+  </Step>
+  <Step title="Change one field and check it in the CRM">
+    Look at the record itself and at its history. It should name you as the person who made the change.
+  </Step>
+</Steps>
+
+## What does the Customermates MCP server do?
+
+This is the publisher's own section. The Customermates server is part of the product, on every plan and in the self-hosted Community Edition. One connection covers all your workspaces, and every call runs with your own role. Claude and ChatGPT sign in with OAuth; command line clients can use an API key.
+
+The assistant finds, creates and changes records in every list you set up, with their notes and files. On Customermates Cloud from the Pro plan it also reads the [email, LinkedIn and chat threads](/features/unified-inbox) on the client, saves a reply as a draft or sends it, and sets the next step with a date. The server asks the assistant to confirm with you before it deletes or sends, but it does not enforce that; the approval setting in your AI client does. The [tool catalog](/docs/mcp#tool-catalog) marks the tools that only read.
+
+<AcquisitionCallout title="When another row fits better" variant="boundary">
+Customermates has no telephony, no bulk email and no email sequences, and its Free plan covers one person. If your team sells by phone, look at Close. If the assistant must not be able to delete anything, look at Pipedrive or Capsule. If you need marketing campaigns next to the CRM, look at HubSpot, Brevo or ActiveCampaign.
+</AcquisitionCallout>
+
+## How did we check this?
+
+We read the vendors' own documentation, help and price pages on 23 December 2026. The number of tools is the vendor's own figure or the number of entries in its published tool list; for Affinity, Customermates and Dex it is the number the server returned. The answers on deleting and sending follow from the published tools and the vendor's statements, so a "No" means that no such action is documented. We did not sign in to any other vendor's server and read no client data.
+
+Tool lists change often. On 10 November 2026 Close documented no action for sending; now it has two. If a row is out of date, [write to us](/contact) and we correct it with the date.
+
+## FAQ
+
+<Faq>
+<FaqItem question="Which CRM works best with Claude for a small team?">
+It depends on what Claude should do. For questions about records and simple updates, HubSpot, Attio and Pipedrive all work, and in none of them can Claude delete a client. If Claude should also read the client's emails and chats and draft the reply, look at Breakcold, Close and Customermates, the publisher of this page. Test two of them with the same ten clients before you decide.
+</FaqItem>
+<FaqItem question="Can ChatGPT use a CRM over MCP?">
+Yes. ChatGPT connects to MCP servers as Claude does, either through a ready-made plugin or by adding the address of the server. Some vendors name conditions: Pipedrive's guide asks for ChatGPT Pro, Business, Enterprise or Edu for the manual setup.
+</FaqItem>
+<FaqItem question="Does a CRM MCP server cost extra?">
+Usually not. Most vendors include it in their plans, five of them in a free one. Watch the limits instead: Pipedrive counts calls against a daily token budget, monday against a daily number of calls, and Dex Premium allows 100 operations a month. Your AI client has its own price.
+</FaqItem>
+<FaqItem question="Can the assistant delete my client data?">
+In 15 of the 33 CRMs it can. Six of them document a trash or a way to restore the record: Customermates, Lightfield, NetHunt, Relaticle, Twenty and Zoho CRM. In Dex the bulk delete is final, and Clarify deletes without asking again. In Claude, set every tool that deletes to Needs approval or Blocked.
+</FaqItem>
+<FaqItem question="What is the difference between a connector and an MCP server?">
+The MCP server is the vendor's side: it offers the data and the actions. A connector is the entry in Claude or ChatGPT that points to it. A CRM without an entry in the directory can still be added by its address, as a custom connector.
+</FaqItem>
+</Faq>
+
+Sources: the vendors' pages linked in the first table, the [MCP specification](https://modelcontextprotocol.io/specification/2025-11-25) and our own requests to the 26 servers, all on 23 December 2026.
