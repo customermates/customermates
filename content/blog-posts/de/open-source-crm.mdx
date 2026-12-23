@@ -36,7 +36,7 @@ Wir machen selbst ein CRM, Customermates. Es gehört nicht zu den 13, weil es qu
   <SummaryItem label="Kostenpflichtige Teile">EspoCRM und Krayin CRM verkaufen Erweiterungen. Odoo und Twenty behalten einige Funktionen ihren kostenpflichtigen Editionen vor, BottleCRM eine der gehosteten Version.</SummaryItem>
   <SummaryItem label="KI-Agenten">Atomic CRM, EspoCRM, Frappe CRM, Relaticle und Twenty haben einen eigenen MCP-Server. Dolibarr nennt seinen experimentell, bei Monica steckt er in einer Vorabversion.</SummaryItem>
   <SummaryItem label="Kein Preis pro Nutzer">Wenn das Projekt selbst hostet, verlangen BottleCRM, CiviCRM, Frappe CRM, Krayin CRM, Relaticle und SuiteCRM einen Preis für das ganze Team.</SummaryItem>
-  <SummaryItem label="Kleinster Server">Im Leerlauf belegten EspoCRM, Dolibarr und Odoo Community in unserem eigenen Test 202 bis 232 MiB Arbeitsspeicher, Twenty 1.577 MiB und Relaticle 2.807 MiB.</SummaryItem>
+  <SummaryItem label="Kleinster Server">Im Leerlauf belegten EspoCRM, Dolibarr und Odoo Community in unserem eigenen Test 202 bis 232 MiB Arbeitsspeicher, Twenty 1.577 MiB, unser eigenes Customermates 1.663 MiB und Relaticle 2.807 MiB.</SummaryItem>
   <SummaryItem label="Nicht Open Source">Vtiger und YetiForce bezeichnen sich als Open Source, haben aber keine anerkannte Open-Source-Lizenz.</SummaryItem>
 </ArticleSummary>
 
@@ -86,7 +86,7 @@ Krayin CRM widerspricht sich selbst: In der Lizenzdatei steht MIT, auf der Hosti
 
 ## Wie viel Server braucht jedes System?
 
-Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customermates, unser eigenes quellverfügbares CRM. Am 23. Dezember 2026 haben wir jeweils die neueste Version mit den Docker-Images und dem Setup des Projekts installiert, auf einem Server mit 16 Kernen und ohne Kundendaten. Beim Arbeitsspeicher zählt, was alle Container eines Systems nach fünf Minuten ohne Nutzung zusammen belegen.
+Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customermates, unser eigenes quellverfügbares CRM. Am 23. Dezember 2026 haben wir jeweils die neueste Version mit den Docker-Images und dem Setup des Projekts installiert, auf Servern mit 16 Kernen und ohne Kundendaten. Beim Arbeitsspeicher zählt, was alle Container eines Systems nach fünf Minuten ohne Nutzung zusammen belegen. Die Startzeit läuft ab `docker compose up -d`, die Images waren schon heruntergeladen.
 
 | System | Container | Arbeitsspeicher im Leerlauf | Download, komprimiert | Start bis zur Anmeldeseite |
 | --- | --- | --- | --- | --- |
@@ -95,13 +95,13 @@ Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customerm
 | EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 Sekunden |
 | Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 Sekunden |
 | Relaticle 3.21.3 | 6 | 2.807 MiB | 498 MB | Nicht vergleichbar |
-| Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 Sekunden |
+| Twenty 2.74.0 | 4 | 1.577 MiB | 486 MB | 89 Sekunden |
 
-Am wenigsten brauchen EspoCRM, Dolibarr und Odoo Community. Unser System belegt sieben- bis achtmal so viel Arbeitsspeicher und ist der größte Download der sechs. Zwei Einschränkungen: EspoCRM und Dolibarr belegen für jede Anfrage zusätzlichen Speicher, und unter Last haben wir kein System gemessen. Dolibarr und Relaticle liefen auf einem stärker ausgelasteten Rechner, ihre Startzeit lässt sich deshalb nicht vergleichen. Relaticle selbst [verlangt mindestens 6 GB Arbeitsspeicher](https://relaticle.com/developers/self-hosting).
+Am wenigsten brauchen EspoCRM, Dolibarr und Odoo Community. Unser System belegt sieben- bis achtmal so viel Arbeitsspeicher und ist der größte Download der sechs. Zwei Einschränkungen: EspoCRM und Dolibarr belegen für jede Anfrage zusätzlichen Speicher, und unter Last haben wir kein System gemessen. Dolibarr und Relaticle liefen auf einem stärker ausgelasteten Rechner, ihre Startzeit lässt sich deshalb nicht vergleichen. Für den Hoster Simafri [empfiehlt die Anleitung von Relaticle einen Server mit mindestens 6 GB Arbeitsspeicher](https://relaticle.com/developers/self-hosting).
 
 ## Welches CRM auf dem eigenen Server passt, wenn KI-Agenten darin arbeiten sollen?
 
-Twenty und Relaticle liefern den MCP-Server mit jeder Installation, und der von Twenty versteht die aktuelle und die älteren Versionen des Protokolls. Bei Atomic CRM muss ein Administrator zuerst den OAuth-Server in Supabase einschalten. Zwei andere haben einen Haken:
+Twenty und Relaticle bringen den MCP-Server bei jeder Installation mit, und der von Twenty versteht die aktuelle und die älteren Versionen des Protokolls. Bei Atomic CRM muss ein Administrator zuerst den OAuth-Server in Supabase einschalten. Zwei andere haben einen Haken:
 
 - **EspoCRM:** Die kostenlose Erweiterung spricht nur mit KI-Clients, die die MCP-Version vom 28. Juli 2026 unterstützen. Prüfen Sie das bei Ihrem Client, bevor Sie sie installieren.
 - **Frappe CRM:** Den Server gibt es erst in Version 16. An dem Tag, an dem wir nachgesehen haben, holte der Befehl aus der README das Image mit dem Namen „stable“, und das war noch mit Frappe 15 gebaut.

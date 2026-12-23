@@ -27,7 +27,7 @@ blogPost:
 
 # CRM open source&nbsp;: 13 systèmes comparés selon la licence, les limites et l’accès IA
 
-Vous pouvez faire tourner sur votre propre serveur 13 CRM open source toujours maintenus. Pour une petite équipe commerciale qui veut un produit fini, regardez d’abord EspoCRM, Frappe CRM et Twenty. Ce sont les trois seuls pour lesquels nous avons trouvé à la fois la synchronisation des e-mails, une API avec des webhooks, une image Docker officielle et un serveur MCP propre, qui permet à des agents IA comme Claude d’y travailler. Odoo Community et Dolibarr conviennent quand le CRM doit côtoyer les factures et les stocks, CiviCRM convient aux associations, et SuiteCRM réunit ventes, marketing et support dans un seul système.
+Vous pouvez faire tourner sur votre propre serveur 13 CRM open source toujours maintenus. Pour une petite équipe commerciale qui veut un produit fini, regardez d’abord EspoCRM, Frappe CRM et Twenty. Ce sont les trois seuls pour lesquels nous avons trouvé à la fois la synchronisation des e-mails, une API avec des webhooks, une image Docker officielle et leur propre serveur MCP, qui permet à des agents IA comme Claude de travailler dans le CRM. Odoo Community et Dolibarr conviennent quand le CRM doit côtoyer les factures et les stocks, CiviCRM convient aux associations, et SuiteCRM réunit ventes, marketing et support dans un seul système.
 
 Nous développons nous-mêmes un CRM, Customermates. Il ne fait pas partie des 13, car il est à code source disponible, pas open source&nbsp;; nous expliquons plus bas [ce que cela signifie](#customermates). Chaque information vient des pages et du dépôt du projet concerné, consultés le 23 décembre 2026.
 
@@ -36,7 +36,7 @@ Nous développons nous-mêmes un CRM, Customermates. Il ne fait pas partie des 1
   <SummaryItem label="Parties payantes">EspoCRM et Krayin CRM vendent des extensions. Odoo et Twenty réservent des fonctions à leurs éditions payantes, et BottleCRM en réserve une à sa version hébergée.</SummaryItem>
   <SummaryItem label="Agents IA">Atomic CRM, EspoCRM, Frappe CRM, Relaticle et Twenty ont leur propre serveur MCP. Dolibarr qualifie le sien d’expérimental, et celui de Monica se trouve dans une préversion.</SummaryItem>
   <SummaryItem label="Pas de prix par utilisateur">Quand le projet les héberge pour vous, BottleCRM, CiviCRM, Frappe CRM, Krayin CRM, Relaticle et SuiteCRM facturent un seul prix pour toute l’équipe.</SummaryItem>
-  <SummaryItem label="Le plus petit serveur">Au repos, EspoCRM, Dolibarr et Odoo Community occupaient de 202 à 232 MiB de mémoire dans notre propre test, Twenty 1&nbsp;577 MiB et Relaticle 2&nbsp;807 MiB.</SummaryItem>
+  <SummaryItem label="Le plus petit serveur">Au repos, EspoCRM, Dolibarr et Odoo Community occupaient de 202 à 232&nbsp;Mio de mémoire dans notre propre test, Twenty 1&nbsp;577&nbsp;Mio, notre propre Customermates 1&nbsp;663&nbsp;Mio et Relaticle 2&nbsp;807&nbsp;Mio.</SummaryItem>
   <SummaryItem label="Pas open source">Vtiger et YetiForce se présentent comme open source, mais aucun des deux n’utilise une licence open source approuvée.</SummaryItem>
 </ArticleSummary>
 
@@ -86,18 +86,18 @@ Krayin CRM se contredit&nbsp;: le fichier de licence indique MIT, la page d’h�
 
 ## De quel serveur chaque système a-t-il besoin&nbsp;?
 
-Nous l’avons mesuré nous-mêmes pour cinq des 13 et, à titre de comparaison, pour Customermates, notre propre CRM à code source disponible. Le 23 décembre 2026, nous avons installé la dernière version de chacun avec les images Docker et la configuration publiées par ses auteurs, sur un serveur de 16 cœurs et sans données clients. La mémoire est celle que tous les conteneurs d’un système occupaient ensemble après cinq minutes sans utilisation.
+Nous l’avons mesuré nous-mêmes pour cinq des 13 et, à titre de comparaison, pour Customermates, notre propre CRM à code source disponible. Le 23 décembre 2026, nous avons installé la dernière version de chacun avec les images Docker et la configuration publiées par ses auteurs, sur des serveurs de 16 cœurs et sans données clients. La mémoire est celle que tous les conteneurs d’un système occupaient ensemble après cinq minutes sans utilisation. Le temps de démarrage court à partir de `docker compose up -d`, les images étant déjà téléchargées.
 
 | Système | Conteneurs | Mémoire au repos | Téléchargement, compressé | Du démarrage à la page de connexion |
 | --- | --- | --- | --- | --- |
-| Customermates 1.8.0, le nôtre, à code source disponible | 2 | 1&nbsp;663 MiB | 1&nbsp;154 MB | 20 secondes |
-| Dolibarr 24.0.4 | 2 | 226 MiB | 465 MB | Non comparable |
-| EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 secondes |
-| Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 secondes |
-| Relaticle 3.21.3 | 6 | 2&nbsp;807 MiB | 498 MB | Non comparable |
-| Twenty 2.74.0 | 4 | 1&nbsp;577 MiB | 456 MB | 89 secondes |
+| Customermates 1.8.0, le nôtre, à code source disponible | 2 | 1&nbsp;663&nbsp;Mio | 1&nbsp;154&nbsp;Mo | 20 secondes |
+| Dolibarr 24.0.4 | 2 | 226&nbsp;Mio | 465&nbsp;Mo | Non comparable |
+| EspoCRM 10.1.8 | 4 | 202&nbsp;Mio | 379&nbsp;Mo | 13 secondes |
+| Odoo Community 20.0 | 2 | 232&nbsp;Mio | 981&nbsp;Mo | 27 secondes |
+| Relaticle 3.21.3 | 6 | 2&nbsp;807&nbsp;Mio | 498&nbsp;Mo | Non comparable |
+| Twenty 2.74.0 | 4 | 1&nbsp;577&nbsp;Mio | 486&nbsp;Mo | 89 secondes |
 
-EspoCRM, Dolibarr et Odoo Community sont les moins gourmands. Le nôtre occupe sept à huit fois plus de mémoire et c’est le téléchargement le plus lourd des six. Deux limites&nbsp;: EspoCRM et Dolibarr prennent de la mémoire supplémentaire à chaque requête, et nous n’avons mesuré aucun système en charge. Dolibarr et Relaticle tournaient sur une machine plus occupée, leur temps de démarrage n’est donc pas comparable. Relaticle lui-même [demande au moins 6&nbsp;GB de mémoire](https://relaticle.com/developers/self-hosting).
+EspoCRM, Dolibarr et Odoo Community sont les moins gourmands. Le nôtre occupe sept à huit fois plus de mémoire et c’est le téléchargement le plus lourd des six. Deux limites&nbsp;: EspoCRM et Dolibarr prennent de la mémoire supplémentaire à chaque requête, et nous n’avons mesuré aucun système en charge. Dolibarr et Relaticle tournaient sur une machine plus occupée, leur temps de démarrage n’est donc pas comparable. Pour l’hébergeur Simafri, le guide de Relaticle [recommande un serveur d’au moins 6&nbsp;Go de mémoire](https://relaticle.com/developers/self-hosting).
 
 ## Quel CRM auto-hébergé choisir pour une petite équipe si des agents IA doivent y travailler&nbsp;?
 

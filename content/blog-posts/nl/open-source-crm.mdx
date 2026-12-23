@@ -36,7 +36,7 @@ We maken zelf ook een CRM, Customermates. Het hoort niet bij de 13, omdat het so
   <SummaryItem label="Betaalde onderdelen">EspoCRM en Krayin CRM verkopen extensies. Odoo en Twenty houden functies voor hun betaalde edities, en BottleCRM houdt er één voor de gehoste versie.</SummaryItem>
   <SummaryItem label="AI-agenten">Atomic CRM, EspoCRM, Frappe CRM, Relaticle en Twenty hebben een eigen MCP-server. Dolibarr noemt zijn server experimenteel, en die van Monica zit in een previewversie.</SummaryItem>
   <SummaryItem label="Geen prijs per gebruiker">Als het project het voor je host, rekenen BottleCRM, CiviCRM, Frappe CRM, Krayin CRM, Relaticle en SuiteCRM één prijs voor het hele team.</SummaryItem>
-  <SummaryItem label="Kleinste server">In rust gebruikten EspoCRM, Dolibarr en Odoo Community in onze eigen test 202 tot 232 MiB geheugen, Twenty 1.577 MiB en Relaticle 2.807 MiB.</SummaryItem>
+  <SummaryItem label="Kleinste server">In rust gebruikten EspoCRM, Dolibarr en Odoo Community in onze eigen test 202 tot 232 MiB geheugen, Twenty 1.577 MiB, ons eigen Customermates 1.663 MiB en Relaticle 2.807 MiB.</SummaryItem>
   <SummaryItem label="Niet open source">Vtiger en YetiForce noemen zichzelf open source, maar geen van beide gebruikt een goedgekeurde open-sourcelicentie.</SummaryItem>
 </ArticleSummary>
 
@@ -84,9 +84,9 @@ Krayin CRM spreekt zichzelf tegen: het licentiebestand zegt MIT, de hostingpagin
 
 "Geen gevonden" en "Niet gedocumenteerd" betekenen dat we de repository, de documentatie en de website hebben doorzocht en het niet hebben gevonden.
 
-## Hoeveel server heeft elk systeem nodig?
+## Welke server heeft elk systeem nodig?
 
-We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Customermates, ons eigen source-available CRM. Op 23 december 2026 hebben we van elk systeem de nieuwste versie geïnstalleerd met de Docker-images en de configuratie die het project publiceert, op een server met 16 kernen en zonder klantgegevens. Het geheugen is wat alle containers van een systeem samen in gebruik hadden na vijf minuten zonder activiteit.
+We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Customermates, ons eigen source-available CRM. Op 23 december 2026 hebben we van elk systeem de nieuwste versie geïnstalleerd met de Docker-images en de configuratie die het project publiceert, op servers met 16 kernen en zonder klantgegevens. Het geheugen is wat alle containers van een systeem samen in gebruik hadden na vijf minuten zonder activiteit. De starttijd telt vanaf `docker compose up -d`, met de images al gedownload.
 
 | Systeem | Containers | Geheugen in rust | Download, gecomprimeerd | Van start tot inlogpagina |
 | --- | --- | --- | --- | --- |
@@ -95,9 +95,9 @@ We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Custome
 | EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 seconden |
 | Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 seconden |
 | Relaticle 3.21.3 | 6 | 2.807 MiB | 498 MB | Niet vergelijkbaar |
-| Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 seconden |
+| Twenty 2.74.0 | 4 | 1.577 MiB | 486 MB | 89 seconden |
 
-EspoCRM, Dolibarr en Odoo Community hebben het minst nodig. Ons systeem gebruikt zeven tot acht keer zoveel geheugen en is de grootste download van de zes. Twee beperkingen: EspoCRM en Dolibarr gebruiken extra geheugen voor elk verzoek, en we hebben geen enkel systeem onder belasting gemeten. Dolibarr en Relaticle draaiden op een drukkere machine, dus hun starttijd is niet te vergelijken. Relaticle zelf [vraagt minstens 6 GB geheugen](https://relaticle.com/developers/self-hosting).
+EspoCRM, Dolibarr en Odoo Community hebben het minst nodig. Ons systeem gebruikt zeven tot acht keer zoveel geheugen en is de grootste download van de zes. Twee beperkingen: EspoCRM en Dolibarr gebruiken extra geheugen voor elk verzoek, en we hebben geen enkel systeem onder belasting gemeten. Dolibarr en Relaticle draaiden op een drukkere machine, dus hun starttijd is niet te vergelijken. Voor hostingprovider Simafri [raadt de handleiding van Relaticle een server met minstens 6 GB geheugen aan](https://relaticle.com/developers/self-hosting).
 
 ## Welk zelf gehost CRM past bij een klein team als AI-agenten erin moeten werken?
 
