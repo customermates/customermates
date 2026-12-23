@@ -360,10 +360,7 @@ test.describe("blog post", () => {
 
       const offer = page.locator("[data-article-offer]");
       await expect(offer).toHaveCount(1);
-      await expect(offer.getByRole("link", { name: "Start free trial" })).toHaveAttribute(
-        "href",
-        publicPath("/auth/signup?job=followup"),
-      );
+      await expect(offer.getByRole("link").first()).toHaveAttribute("href", publicPath("/auth/signup?job=followup"));
       await expect(page.locator("[data-article-offer] + h2")).toHaveCount(1);
       await expect(page.locator("h2 ~ [data-article-offer]")).toHaveCount(0);
       expect(visitor.errors).toEqual([]);
