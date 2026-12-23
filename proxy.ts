@@ -84,8 +84,9 @@ function negotiateLocale(req: NextRequest, base: string | URL, domain: "app" | "
 
 function unprefixedContentRedirect(req: NextRequest, base: string | URL) {
   const negotiated = negotiateLocale(req, base).headers.get("location");
-  const locale = negotiated ? routingLocaleFromPathname(new URL(negotiated, base).pathname) : null;
-  const response = localeRedirect(locale ?? DEFAULT_LOCALE, req.nextUrl.pathname, base, req.nextUrl.search);
+  const readerLocale = negotiated ? routingLocaleFromPathname(new URL(negotiated, base).pathname) : null;
+  const locale = isMarketingPathPublished(readerLocale, req.nextUrl.pathname) ? readerLocale : DEFAULT_LOCALE;
+  const response = localeRedirect(locale, req.nextUrl.pathname, base, req.nextUrl.search);
   response.headers.set("vary", "accept-language, cookie");
   return response;
 }

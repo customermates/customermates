@@ -14,7 +14,7 @@ import {
 import { compareDisplayTitle } from "@/core/seo/compare-title";
 import { pagePublicationOptions } from "@/core/templates/template-deployment";
 import { templateVisibilityBySlug } from "@/core/templates/template-publication";
-import { contentLocaleOrDefault, isMarketingPathPublished } from "@/i18n/locale-registry";
+import { DEFAULT_LOCALE, isMarketingPathPublished } from "@/i18n/locale-registry";
 import { type RelatedRouteSegment, type RelatedTargetResolver, resolveRelatedTarget } from "./related-target";
 
 const RELATED_SEGMENTS: Record<RelatedRouteSegment, RelatedTargetResolver> = {
@@ -93,7 +93,7 @@ export async function RelatedPages({ children }: { children: ReactNode }) {
 
 export async function RelatedPage({ href }: { href: string }) {
   const [pageLocale, t] = await Promise.all([getLocale(), getTranslations()]);
-  const locale = isMarketingPathPublished(pageLocale, href) ? pageLocale : contentLocaleOrDefault(pageLocale);
+  const locale = isMarketingPathPublished(pageLocale, href) ? pageLocale : DEFAULT_LOCALE;
   const target = resolveRelatedTarget(
     href,
     locale,

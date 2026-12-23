@@ -261,6 +261,18 @@ describe("proxy locale routing", () => {
     }
   });
 
+  it("sends a reader to English when an article does not exist in their language", async () => {
+    for (const [acceptLanguage, locale] of [
+      ["fr-FR,fr;q=0.9", "en"],
+      ["pl-PL,pl;q=0.9", "en"],
+      ["de-DE,de;q=0.9", "de"],
+    ] as const) {
+      const { status, location } = await call("/blog/crm-with-linkedin-and-email", acceptLanguage);
+      expect(status, acceptLanguage).toBe(307);
+      expect(location, acceptLanguage).toBe(`http://localhost:4000/${locale}/blog/crm-with-linkedin-and-email`);
+    }
+  });
+
   it("keeps the query string on the locale redirect", async () => {
     const { status, location } = await call("/blog?page=2&utm_source=proof");
     expect(status).toBe(307);

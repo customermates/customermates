@@ -9,8 +9,8 @@ import { useLocale } from "next-intl";
 
 import { IntlLink, usePathname } from "@/i18n/navigation";
 import {
+  DEFAULT_LOCALE,
   buildLocalePath,
-  contentLocaleOrDefault,
   isMarketingPathPublished,
   isPartialMarketingLocale,
   routingLocaleFromPathname,
@@ -58,7 +58,7 @@ export function localizedContentHref(href: string, locale: unknown): string | nu
     ? targetLocale
     : isMarketingPathPublished(locale, pathname)
       ? locale
-      : contentLocaleOrDefault(locale);
+      : DEFAULT_LOCALE;
 
   return `${buildLocalePath(contentLocale, pathname)}${target.search}${target.hash}`;
 }
