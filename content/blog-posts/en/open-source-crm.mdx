@@ -27,7 +27,7 @@ blogPost:
 
 # Open source CRM: 13 systems compared by licence, limits and AI access
 
-You can run 13 open source CRMs on your own server that are still maintained. For a small sales team that wants a finished product, look at EspoCRM, Frappe CRM and Twenty first: they are the only three that sync email, have an API with webhooks, publish an official Docker image and bring their own MCP server, so that AI agents such as Claude can work in them. Odoo Community and Dolibarr fit when the CRM should sit next to invoices and stock, CiviCRM fits nonprofits, and SuiteCRM covers sales, marketing and support in one system.
+You can run 13 open source CRMs on your own server that are still maintained. For a small sales team that wants a finished product, look at EspoCRM, Frappe CRM and Twenty first. They are the only three for which we found all of this: email sync, an API with webhooks, an official Docker image, and an MCP server of their own that lets AI agents such as Claude work in the CRM. Odoo Community and Dolibarr fit when the CRM should sit next to invoices and stock, CiviCRM fits nonprofits, and SuiteCRM covers sales, marketing and support in one system.
 
 We make a CRM ourselves, Customermates. It is not one of the 13, because it is source-available, not open source; [what that means](#customermates) is further down. Every entry comes from the project's own pages and repository, read on 23 December 2026.
 
@@ -36,6 +36,7 @@ We make a CRM ourselves, Customermates. It is not one of the 13, because it is s
   <SummaryItem label="Paid parts">EspoCRM and Krayin CRM sell extensions. Odoo and Twenty keep functions for their paid editions, and BottleCRM keeps one for its hosted version.</SummaryItem>
   <SummaryItem label="AI agents">Atomic CRM, EspoCRM, Frappe CRM, Relaticle and Twenty have their own MCP server. Dolibarr calls its server experimental, and Monica's is in a preview version.</SummaryItem>
   <SummaryItem label="No price per user">If the project hosts it for you, BottleCRM, CiviCRM, Frappe CRM, Krayin CRM, Relaticle and SuiteCRM charge one price for the whole team.</SummaryItem>
+  <SummaryItem label="Smallest server">At rest, EspoCRM, Dolibarr and Odoo Community held 202 to 232 MiB of memory in our own test, Twenty 1,577 MiB and Relaticle 2,807 MiB.</SummaryItem>
   <SummaryItem label="Not open source">Vtiger and YetiForce describe themselves as open source, but neither uses an approved open source licence.</SummaryItem>
 </ArticleSummary>
 
@@ -83,9 +84,24 @@ Krayin CRM contradicts itself: the licence file says MIT, the hosting page says 
 
 "None found" and "Not documented" mean that we looked through the repository, the documentation and the website and did not find it.
 
+## How much server does each system need?
+
+We measured this ourselves for five of the 13, and for Customermates, our own source-available CRM, as a comparison. On 23 December 2026 we installed the newest version of each from the Docker images and the setup its makers publish, on a server with 16 cores and without client data. Memory is what all containers of a system held together after five minutes without use.
+
+| System | Containers | Memory at rest | Download, compressed | Start to login page |
+| --- | --- | --- | --- | --- |
+| Customermates 1.8.0, ours, not open source | 2 | 1,663 MiB | 1,154 MB | 20 seconds |
+| Dolibarr 24.0.4 | 2 | 226 MiB | 465 MB | Not comparable |
+| EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 seconds |
+| Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 seconds |
+| Relaticle 3.21.3 | 6 | 2,807 MiB | 498 MB | Not comparable |
+| Twenty 2.74.0 | 4 | 1,577 MiB | 456 MB | 89 seconds |
+
+EspoCRM, Dolibarr and Odoo Community need the least. Ours holds seven to eight times as much memory and is the largest download of the six. Two limits: EspoCRM and Dolibarr take extra memory for every request, and we measured no system under load. Dolibarr and Relaticle ran on a busier machine, so their start time does not compare. Relaticle itself [asks for at least 6 GB of memory](https://relaticle.com/developers/self-hosting).
+
 ## Which self-hosted CRM should a small team use if AI agents should work in it?
 
-Twenty is the easiest start: its MCP server is part of every installation and works with the current and the older versions of the protocol. Relaticle also brings the server with every installation, and Atomic CRM needs a switch in Supabase first. Two others have a catch:
+Twenty and Relaticle include the MCP server in every installation, and Twenty's works with the current and the older versions of the protocol. Atomic CRM needs the OAuth server switched on in Supabase first. Two others have a catch:
 
 - **EspoCRM:** the free extension only talks to AI clients that support the MCP version of 28 July 2026. Check that yours does before you install it.
 - **Frappe CRM:** only version 16 has the server. On the day we looked, the command in the README fetched the image called "stable", which was still built on Frappe 15.
@@ -106,7 +122,7 @@ The licence costs nothing. You pay for a server and for the hours of the person 
 | [Monica](https://www.monicahq.com/en/) | $9 a month | Price per account |
 | [Odoo](https://www.odoo.com/pricing) | One app free; Standard €24.90 per user a month, billed yearly, before the discount for the first year | Price per user; this is the paid edition, not Community |
 | [Relaticle](https://relaticle.com/pricing) | From $19 a month per workspace, billed yearly | Any number |
-| [SuiteCRM](https://suitecrm.com/suitecrmhosted/) | Starter £130 a month, billed yearly, without VAT | Any number, recommended for up to 10 |
+| [SuiteCRM](https://suitecrm.com/suitecrmhosted/) | Starter £130 a month, billed yearly, without VAT: [£50 for hosting, £80 for the support it requires](https://suitecrm.com/pricing/) | Any number, recommended for up to 10 |
 | [Twenty](https://twenty.com/pricing) | $9 per user a month, billed yearly | Price per user |
 
 Dolibarr [lists partners](https://saas.dolibarr.org) that host it. For Atomic CRM and Fat Free CRM we found no hosting offer. All prices are from the projects' own pages on 23 December 2026.
@@ -116,7 +132,7 @@ Dolibarr [lists partners](https://saas.dolibarr.org) that host it. For Atomic CR
 - **A small sales team that wants a finished CRM:** EspoCRM, Frappe CRM or Twenty. EspoCRM needs only a web server with PHP, a database and a cron job. Frappe CRM and Twenty need more services, so use their Docker setup; Twenty asks for at least 2 GB of memory. We compare [EspoCRM](/compare/espocrm-alternative) and [Twenty](/compare/twenty-alternative) in detail.
 - **CRM next to invoices, stock and projects:** Dolibarr or Odoo Community.
 - **A nonprofit with members and donors:** CiviCRM. It runs on its own or inside WordPress, Drupal, Joomla or Backdrop.
-- **Sales, marketing and support in one system:** SuiteCRM, if someone can look after it. Our [SuiteCRM comparison](/compare/suitecrm-alternative) shows how much work that is.
+- **Sales, marketing and support in one system:** SuiteCRM. Its maker says that you need [technical staff to run it yourself](https://suitecrm.com/pricing/); our [SuiteCRM comparison](/compare/suitecrm-alternative) goes into detail.
 - **A base for your own CRM:** Atomic CRM is a template you clone and adapt, BottleCRM is built with Django and Krayin CRM with Laravel. All three use the MIT licence.
 - **Private contacts instead of sales:** Monica.
 
@@ -148,13 +164,13 @@ Hosting it yourself does not make a CRM GDPR compliant either. You choose where 
 
 Customermates is our own product, a CRM for small teams that follow up on client conversations. It is source-available, not open source. The code is public under the [Sustainable Use License](https://github.com/customermates/customermates/blob/main/LICENSE.md), the licence n8n uses too: you may run it for your own business with any number of users, free of charge, and change it for your own use, but not resell it or host it for others. The folder `ee/` has a commercial licence.
 
-On your own server it runs as two Docker containers, the application and PostgreSQL 16, with contacts, organizations, deals, tasks, custom fields, a REST API, webhooks and an MCP server with [[derived.mcp.tools.total]] tools. The inbox for email, LinkedIn and WhatsApp, the calendar and Mate run only in Customermates Cloud.
+On your own server it runs as two Docker containers, the application and PostgreSQL 16, with contacts, organizations, deals, tasks, custom fields, a REST API, webhooks and an MCP server for your own AI client. The inbox for email, LinkedIn and WhatsApp, the calendar and Mate run only in Customermates Cloud.
 
 If your rule is "open source only", take one of the 13 above. If not, [the self-hosted edition](/features/self-hosted) shows what is included, and the [setup guide](/docs/self-hosting) takes you from two files to a running CRM.
 
 ## How did we compare?
 
-We read the licence file, the repository, the documentation and the price page of each project on 23 December 2026, and included projects whose code changed in 2026. We did not install all 13. Before you decide, install the two that fit you best, load test data, and restore a backup once.
+We read the licence file, the repository, the documentation and the price page of each project on 23 December 2026, and included projects whose code changed in 2026. We installed only the five we measured above. Before you decide, install the two that fit you best, load test data, and restore a backup once.
 
 ## Frequently asked questions
 

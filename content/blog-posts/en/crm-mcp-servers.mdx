@@ -9,7 +9,7 @@ relatedHrefs:
   - /docs/mcp
 
 hero:
-  title: "CRM for Claude and ChatGPT: 33 CRM MCP servers compared"
+  title: "CRM MCP servers compared: 33 CRMs for Claude and ChatGPT"
   description: "What an AI assistant may do in each CRM, which plan it needs, and what the servers themselves answered when we asked them on 23 December 2026."
 
 blogPost:
@@ -24,7 +24,7 @@ blogPost:
     - CRM comparison
 ---
 
-# CRM for Claude and ChatGPT: 33 CRM MCP servers compared
+# CRM MCP servers compared: 33 CRMs for Claude and ChatGPT
 
 Most CRMs now work with Claude and ChatGPT. Of the 43 CRMs we checked on 23 December 2026, 36 run their own MCP server (two of them in beta), one has announced a server and six have none. So the useful question is no longer whether a CRM connects, but what the assistant may do once it is in: only read, also write, delete a record, or send a message to a client.
 
@@ -33,7 +33,7 @@ This page puts 33 of them into one table and then shows what the servers answer 
 <ArticleSummary title="At a glance">
   <SummaryItem label="Free to try">HubSpot, Attio, Clarify, Brevo and Customermates include their MCP server in a free plan. Customermates, EspoCRM, Relaticle and Twenty can also run on your own server.</SummaryItem>
   <SummaryItem label="Delete">In 15 of the 33 CRMs the assistant can delete records, in 13 it cannot. Five vendors do not say.</SummaryItem>
-  <SummaryItem label="Send">In 16 CRMs it can send email or messages to clients. Ten have no such action, and seven vendors do not say.</SummaryItem>
+  <SummaryItem label="Send">In 17 CRMs it can send email or messages to clients. Nine have no such action, and seven vendors do not say.</SummaryItem>
   <SummaryItem label="Sign-in">All 26 servers with one public address use an OAuth sign-in. Affinity, Customermates and Dex show their list of tools before it.</SummaryItem>
   <SummaryItem label="Your safeguard">In Claude you set every tool to Always allow, Needs approval or Blocked. Keep everything that writes, deletes or sends on Needs approval.</SummaryItem>
 </ArticleSummary>
@@ -53,9 +53,9 @@ The name of each CRM links to the vendor's own MCP page. "Not stated" means that
 | [Capsule](https://capsulecrm.com/support/integrations/ai-connectors/) | 52 | No | No | Growth, $36 per user a month, billed yearly |
 | [Clarify](https://docs.clarify.ai/en/articles/13367278-clarify-mcp) | 39 | Yes, without a confirmation step | Yes, email | Free |
 | [Close](https://developer.close.com/mcp) | 166 | Yes, if you grant that scope | Yes, email and SMS | Solo, $9 a month for one user, billed yearly |
-| [Customermates](/docs/mcp) (publisher) | [[derived.mcp.tools.total]] | Yes, after a preview; records stay in the Trash for 30 days | Yes: email, LinkedIn, WhatsApp and other chats, on Cloud from Pro | Free for one person; also self-hosted |
+| [Customermates](/docs/mcp) (publisher) | [[derived.mcp.tools.total]] | Yes, after a preview; records stay in the Trash for 30 days | Yes: email, LinkedIn, WhatsApp and other chats, on Cloud from Pro | Free for one person; also self-hosted, with fewer tools |
 | [Day.ai](https://day.ai/mcp) | 78 | Only folders and skills | No, drafts only | Professional agent, $60 a month, billed yearly |
-| [Dex](https://getdex.com/docs/ai/mcp-server), a personal CRM | 92 | Yes, for good | No | Premium, $12 a month, billed yearly, 100 operations a month |
+| [Dex](https://getdex.com/docs/ai/mcp-server), a personal CRM | 92 | Yes, for good | Yes, email replies in conversations Dex has flagged | Premium, $12 a month, billed yearly, 100 operations a month |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Your admin decides | Yes | Not stated | Free extension for your own EspoCRM, only for AI clients on MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | No | No | $16 per seat a month |
 | [folk](https://developer.folk.app/mcp/overview) | 70 | Not people, companies or deals | Yes, email campaigns | Standard, $24 per user a month, billed yearly |
@@ -80,16 +80,18 @@ The name of each CRM links to the vendor's own MCP page. "Not stated" means that
 
 A high number of tools is not a quality mark. Salesforce covers its whole platform with six tools and GoHighLevel 717 actions with four, while ActiveCampaign lists every action on its own. What counts is whether the action you need is in the list, and whether you can switch off the ones you do not want.
 
+Most of these vendors describe the setup for both Claude and ChatGPT. Day.ai, Lightfield and Zoho CRM describe it for Claude but not for ChatGPT, Bitrix24 for ChatGPT but not for Claude, and EspoCRM names neither. For Dynamics 365 Microsoft lists ChatGPT and Claude Code, but says that [Claude Desktop is not supported](https://learn.microsoft.com/en-us/dynamics365/sales/connect-agents-to-model-context-protocol).
+
 ## What do the servers answer before you sign in?
 
 Vendors describe their servers; we also asked them. On 23 December 2026 we sent one connection request without a sign-in to each of the 26 servers that have one fixed public address, and read the sign-in documents they publish for AI clients.
 
-- **23 of 26 refuse the first request** and point to their sign-in. Affinity, Customermates and Dex answer it and show their list of tools; client data needs the sign-in there too.
+- **23 of 26 refuse the first request**, and 22 of them name their sign-in document in the answer. Affinity, Customermates and Dex accept it and show their list of tools; client data needs the sign-in there too.
 - **All 26 publish the OAuth documents** that the MCP standard asks for, so Claude or ChatGPT finds the sign-in page without your help.
-- **24 of 26 offer a way for a new AI client to register itself.** HubSpot and Capsule publish none, so an assistant outside their own connectors needs access data from the vendor first.
+- **24 of 26 let a new AI client register or identify itself without the vendor's help.** HubSpot and Capsule publish no such way, so an assistant outside their own connectors needs access data from the vendor first.
 - **Two servers list more tools than their documentation:** Affinity 113 instead of 91, Dex 92 instead of 47. The table above uses the measured numbers.
 
-| CRM | Address of the MCP server | First request without sign-in | Self-registration for AI clients |
+| CRM | Address of the MCP server | First request without sign-in | Open to new AI clients |
 | --- | --- | --- | --- |
 | Affinity | `https://mcp.affinity.co/mcp` | Answers, shows 113 tools | Yes |
 | Attio | `https://mcp.attio.com/mcp` | Sign-in first | Yes |
@@ -147,7 +149,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-A server that wants a sign-in first answers `401` and names its sign-in document in the `WWW-Authenticate` line. A server that answers `200` introduces itself with its name and version. The MCP version of 28 July 2026 replaces this greeting with `server/discover`; of the three servers that talked to us without a sign-in, only Dex already answered it.
+A server that wants a sign-in first answers `401` and usually names its sign-in document in the `WWW-Authenticate` line. A server that answers `200` introduces itself with its name and version. The MCP version of 28 July 2026 replaces this greeting with `server/discover`; of the three servers that talked to us without a sign-in, only Dex already answered it.
 
 Then test the server with your own account, in this order:
 

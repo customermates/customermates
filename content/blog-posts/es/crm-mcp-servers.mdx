@@ -9,7 +9,7 @@ relatedHrefs:
   - /docs/mcp
 
 hero:
-  title: "CRM para Claude y ChatGPT: 33 servidores MCP de CRM comparados"
+  title: "Servidores MCP de CRM comparados: 33 CRM para Claude y ChatGPT"
   description: "Qué puede hacer un asistente de IA en cada CRM, qué plan necesita y qué respondieron los propios servidores cuando les preguntamos el 23 de diciembre de 2026."
 
 blogPost:
@@ -24,7 +24,7 @@ blogPost:
     - Comparativa de CRM
 ---
 
-# CRM para Claude y ChatGPT: 33 servidores MCP de CRM comparados
+# Servidores MCP de CRM comparados: 33 CRM para Claude y ChatGPT
 
 La mayoría de los CRM ya funcionan con Claude y ChatGPT. De los 43 CRM que revisamos el 23 de diciembre de 2026, 36 tienen su propio servidor MCP (dos de ellos en beta), uno ha anunciado el suyo y seis no tienen ninguno. Así que la pregunta útil ya no es si un CRM se conecta, sino qué puede hacer el asistente una vez dentro: solo leer, también escribir, eliminar un registro o enviar un mensaje a un cliente.
 
@@ -33,7 +33,7 @@ Esta página reúne 33 de ellos en una sola tabla y después muestra qué respon
 <ArticleSummary title="De un vistazo">
   <SummaryItem label="Prueba gratis">HubSpot, Attio, Clarify, Brevo y Customermates incluyen su servidor MCP en un plan gratuito. Customermates, EspoCRM, Relaticle y Twenty también pueden ejecutarse en tu propio servidor.</SummaryItem>
   <SummaryItem label="Eliminar">En 15 de los 33 CRM el asistente puede eliminar registros; en 13 no puede. Cinco proveedores no lo dicen.</SummaryItem>
-  <SummaryItem label="Enviar">En 16 CRM puede enviar correos o mensajes a clientes. Diez no tienen ninguna acción así y siete proveedores no lo dicen.</SummaryItem>
+  <SummaryItem label="Enviar">En 17 CRM puede enviar correos o mensajes a clientes. Nueve no tienen ninguna acción así y siete proveedores no lo dicen.</SummaryItem>
   <SummaryItem label="Inicio de sesión">Los 26 servidores con una dirección pública fija usan un inicio de sesión OAuth. Affinity, Customermates y Dex muestran su lista de herramientas antes de iniciar sesión.</SummaryItem>
   <SummaryItem label="Tu protección">En Claude configuras cada herramienta como Always allow, Needs approval o Blocked. Deja en Needs approval todo lo que escriba, elimine o envíe.</SummaryItem>
 </ArticleSummary>
@@ -53,9 +53,9 @@ El nombre de cada CRM enlaza a la página de MCP del propio proveedor. «No se i
 | [Capsule](https://capsulecrm.com/support/integrations/ai-connectors/) | 52 | No | No | Growth, 36 $ por usuario al mes, facturación anual |
 | [Clarify](https://docs.clarify.ai/en/articles/13367278-clarify-mcp) | 39 | Sí, sin paso de confirmación | Sí, correo | Free |
 | [Close](https://developer.close.com/mcp) | 166 | Sí, si concedes ese ámbito | Sí, correo y SMS | Solo, 9 $ al mes para un usuario, facturación anual |
-| [Customermates](/docs/mcp) (editor) | [[derived.mcp.tools.total]] | Sí, tras una vista previa; los registros permanecen 30 días en la papelera | Sí: correo, LinkedIn, WhatsApp y otros chats, en Cloud a partir de Pro | Free para una persona; también autoalojado |
+| [Customermates](/docs/mcp) (editor) | [[derived.mcp.tools.total]] | Sí, tras una vista previa; los registros permanecen 30 días en la papelera | Sí: correo, LinkedIn, WhatsApp y otros chats, en Cloud a partir de Pro | Free para una persona; también autoalojado, con menos herramientas |
 | [Day.ai](https://day.ai/mcp) | 78 | Solo carpetas y skills | No, solo borradores | Agente Professional, 60 $ al mes, facturación anual |
-| [Dex](https://getdex.com/docs/ai/mcp-server), un CRM personal | 92 | Sí, de forma definitiva | No | Premium, 12 $ al mes, facturación anual, 100 operaciones al mes |
+| [Dex](https://getdex.com/docs/ai/mcp-server), un CRM personal | 92 | Sí, de forma definitiva | Sí, respuestas por correo en las conversaciones que Dex ha marcado | Premium, 12 $ al mes, facturación anual, 100 operaciones al mes |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Lo decide tu administrador | Sí | No se indica | Extensión gratuita para tu propio EspoCRM, solo para clientes de IA con MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | No | No | 16 $ por plaza al mes |
 | [folk](https://developer.folk.app/mcp/overview) | 70 | Ni personas, ni empresas, ni oportunidades | Sí, campañas de correo | Standard, 24 $ por usuario al mes, facturación anual |
@@ -80,16 +80,18 @@ El nombre de cada CRM enlaza a la página de MCP del propio proveedor. «No se i
 
 Un número alto de herramientas no es señal de calidad. Salesforce cubre toda su plataforma con seis herramientas y GoHighLevel 717 acciones con cuatro, mientras que ActiveCampaign lista cada acción por separado. Lo que cuenta es que la acción que necesitas esté en la lista y que puedas desactivar las que no quieres.
 
+La mayoría de estos proveedores describe la configuración tanto para Claude como para ChatGPT. Day.ai, Lightfield y Zoho CRM la describen para Claude, pero no para ChatGPT; con Bitrix24 es al revés, y EspoCRM no nombra a ninguno de los dos. Para Dynamics 365, Microsoft cita ChatGPT y Claude Code, pero indica que [Claude Desktop no es compatible](https://learn.microsoft.com/en-us/dynamics365/sales/connect-agents-to-model-context-protocol).
+
 ## ¿Qué responden los servidores antes de iniciar sesión?
 
 Los proveedores describen sus servidores; nosotros además les preguntamos. El 23 de diciembre de 2026 enviamos una solicitud de conexión sin iniciar sesión a cada uno de los 26 servidores que tienen una dirección pública fija, y leímos los documentos de inicio de sesión que publican para los clientes de IA.
 
-- **23 de 26 rechazan la primera solicitud** y remiten a su inicio de sesión. Affinity, Customermates y Dex la responden y muestran su lista de herramientas; los datos de clientes también exigen iniciar sesión allí.
+- **23 de 26 rechazan la primera solicitud**, y 22 de ellos indican en la respuesta su documento de inicio de sesión. Affinity, Customermates y Dex la aceptan y muestran su lista de herramientas; los datos de clientes también exigen iniciar sesión allí.
 - **Los 26 publican los documentos OAuth** que pide el estándar MCP, así que Claude o ChatGPT encuentra la página de inicio de sesión sin tu ayuda.
-- **24 de 26 ofrecen a un nuevo cliente de IA una forma de registrarse solo.** HubSpot y Capsule no publican ninguna, así que un asistente ajeno a sus propios conectores necesita antes datos de acceso del proveedor.
+- **24 de 26 permiten que un nuevo cliente de IA se registre o se identifique sin ayuda del proveedor.** HubSpot y Capsule no publican ninguna forma de hacerlo, así que un asistente ajeno a sus propios conectores necesita antes datos de acceso del proveedor.
 - **Dos servidores listan más herramientas que su documentación:** Affinity 113 en lugar de 91, Dex 92 en lugar de 47. La tabla de arriba usa las cifras medidas.
 
-| CRM | Dirección del servidor MCP | Primera solicitud sin iniciar sesión | Autorregistro de clientes de IA |
+| CRM | Dirección del servidor MCP | Primera solicitud sin iniciar sesión | Abierto a nuevos clientes de IA |
 | --- | --- | --- | --- |
 | Affinity | `https://mcp.affinity.co/mcp` | Responde, muestra 113 herramientas | Sí |
 | Attio | `https://mcp.attio.com/mcp` | Pide iniciar sesión | Sí |
@@ -147,7 +149,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-Un servidor que primero exige iniciar sesión responde `401` e indica su documento de inicio de sesión en la línea `WWW-Authenticate`. Un servidor que responde `200` se presenta con su nombre y su versión. La versión de MCP del 28 de julio de 2026 sustituye este saludo por `server/discover`; de los tres servidores que nos respondieron sin iniciar sesión, solo Dex lo admitía ya.
+Un servidor que primero exige iniciar sesión responde `401` y suele indicar su documento de inicio de sesión en la línea `WWW-Authenticate`. Un servidor que responde `200` se presenta con su nombre y su versión. La versión de MCP del 28 de julio de 2026 sustituye este saludo por `server/discover`; de los tres servidores que nos respondieron sin iniciar sesión, solo Dex lo admitía ya.
 
 Después prueba el servidor con tu propia cuenta, en este orden:
 

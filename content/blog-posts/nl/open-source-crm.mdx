@@ -27,7 +27,7 @@ blogPost:
 
 # Open source CRM: 13 systemen vergeleken op licentie, beperkingen en AI-toegang
 
-Er zijn 13 open source CRM's die nog worden onderhouden en die je op je eigen server kunt draaien. Zoekt een klein salesteam een kant-en-klaar product, kijk dan eerst naar EspoCRM, Frappe CRM en Twenty: alleen deze drie synchroniseren e-mail, hebben een API met webhooks, publiceren een officieel Docker-image en brengen hun eigen MCP-server mee, zodat AI-agenten zoals Claude erin kunnen werken. Odoo Community en Dolibarr passen als het CRM naast facturen en voorraad moet staan, CiviCRM past bij non-profitorganisaties en SuiteCRM dekt sales, marketing en support in één systeem.
+Er zijn 13 open source CRM's die nog worden onderhouden en die je op je eigen server kunt draaien. Zoekt een klein salesteam een kant-en-klaar product, kijk dan eerst naar EspoCRM, Frappe CRM en Twenty. Alleen bij deze drie vonden we alles samen: e-mailsynchronisatie, een API met webhooks, een officieel Docker-image en een eigen MCP-server, waarmee AI-agenten zoals Claude in het CRM kunnen werken. Odoo Community en Dolibarr passen als het CRM naast facturen en voorraad moet staan, CiviCRM past bij non-profitorganisaties en SuiteCRM dekt sales, marketing en support in één systeem.
 
 We maken zelf ook een CRM, Customermates. Het hoort niet bij de 13, omdat het source-available is en niet open source; [wat dat betekent](#customermates), lees je verderop. Elk gegeven komt van de eigen pagina's en de repository van het project, gelezen op 23 december 2026.
 
@@ -36,6 +36,7 @@ We maken zelf ook een CRM, Customermates. Het hoort niet bij de 13, omdat het so
   <SummaryItem label="Betaalde onderdelen">EspoCRM en Krayin CRM verkopen extensies. Odoo en Twenty houden functies voor hun betaalde edities, en BottleCRM houdt er één voor de gehoste versie.</SummaryItem>
   <SummaryItem label="AI-agenten">Atomic CRM, EspoCRM, Frappe CRM, Relaticle en Twenty hebben een eigen MCP-server. Dolibarr noemt zijn server experimenteel, en die van Monica zit in een previewversie.</SummaryItem>
   <SummaryItem label="Geen prijs per gebruiker">Als het project het voor je host, rekenen BottleCRM, CiviCRM, Frappe CRM, Krayin CRM, Relaticle en SuiteCRM één prijs voor het hele team.</SummaryItem>
+  <SummaryItem label="Kleinste server">In rust gebruikten EspoCRM, Dolibarr en Odoo Community in onze eigen test 202 tot 232 MiB geheugen, Twenty 1.577 MiB en Relaticle 2.807 MiB.</SummaryItem>
   <SummaryItem label="Niet open source">Vtiger en YetiForce noemen zichzelf open source, maar geen van beide gebruikt een goedgekeurde open-sourcelicentie.</SummaryItem>
 </ArticleSummary>
 
@@ -83,9 +84,24 @@ Krayin CRM spreekt zichzelf tegen: het licentiebestand zegt MIT, de hostingpagin
 
 "Geen gevonden" en "Niet gedocumenteerd" betekenen dat we de repository, de documentatie en de website hebben doorzocht en het niet hebben gevonden.
 
+## Hoeveel server heeft elk systeem nodig?
+
+We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Customermates, ons eigen source-available CRM. Op 23 december 2026 hebben we van elk systeem de nieuwste versie geïnstalleerd met de Docker-images en de configuratie die het project publiceert, op een server met 16 kernen en zonder klantgegevens. Het geheugen is wat alle containers van een systeem samen in gebruik hadden na vijf minuten zonder activiteit.
+
+| Systeem | Containers | Geheugen in rust | Download, gecomprimeerd | Van start tot inlogpagina |
+| --- | --- | --- | --- | --- |
+| Customermates 1.8.0, van onszelf, niet open source | 2 | 1.663 MiB | 1.154 MB | 20 seconden |
+| Dolibarr 24.0.4 | 2 | 226 MiB | 465 MB | Niet vergelijkbaar |
+| EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 seconden |
+| Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 seconden |
+| Relaticle 3.21.3 | 6 | 2.807 MiB | 498 MB | Niet vergelijkbaar |
+| Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 seconden |
+
+EspoCRM, Dolibarr en Odoo Community hebben het minst nodig. Ons systeem gebruikt zeven tot acht keer zoveel geheugen en is de grootste download van de zes. Twee beperkingen: EspoCRM en Dolibarr gebruiken extra geheugen voor elk verzoek, en we hebben geen enkel systeem onder belasting gemeten. Dolibarr en Relaticle draaiden op een drukkere machine, dus hun starttijd is niet te vergelijken. Relaticle zelf [vraagt minstens 6 GB geheugen](https://relaticle.com/developers/self-hosting).
+
 ## Welk zelf gehost CRM past bij een klein team als AI-agenten erin moeten werken?
 
-Met Twenty begin je het makkelijkst: de MCP-server zit bij elke installatie en werkt met de huidige en de oudere versies van het protocol. Ook Relaticle levert de server bij elke installatie mee, en bij Atomic CRM moet je eerst iets aanzetten in Supabase. Bij twee andere zit er een addertje onder het gras:
+Twenty en Relaticle leveren de MCP-server bij elke installatie mee, en die van Twenty werkt met de huidige en de oudere versies van het protocol. Bij Atomic CRM moet je eerst de OAuth-server in Supabase aanzetten. Bij twee andere zit er een addertje onder het gras:
 
 - **EspoCRM:** de gratis extensie praat alleen met AI-clients die de MCP-versie van 28 juli 2026 ondersteunen. Controleer of jouw client dat doet voordat je de extensie installeert.
 - **Frappe CRM:** alleen versie 16 heeft de server. Op de dag dat we keken, haalde de opdracht in de README het image met de naam "stable" op, dat nog op Frappe 15 was gebouwd.
@@ -106,7 +122,7 @@ De licentie kost niets. Je betaalt voor een server en voor de uren van degene di
 | [Monica](https://www.monicahq.com/en/) | $9 per maand | Prijs per account |
 | [Odoo](https://www.odoo.com/pricing) | Eén app gratis; Standard €24,90 per gebruiker per maand, jaarlijks gefactureerd, vóór de korting voor het eerste jaar | Prijs per gebruiker; dit is de betaalde editie, niet Community |
 | [Relaticle](https://relaticle.com/pricing) | Vanaf $19 per maand per werkruimte, jaarlijks gefactureerd | Onbeperkt |
-| [SuiteCRM](https://suitecrm.com/suitecrmhosted/) | Starter £130 per maand, jaarlijks gefactureerd, exclusief btw | Onbeperkt, aanbevolen tot 10 |
+| [SuiteCRM](https://suitecrm.com/suitecrmhosted/) | Starter £130 per maand, jaarlijks gefactureerd, exclusief btw: [£50 voor de hosting, £80 voor de verplichte support](https://suitecrm.com/pricing/) | Onbeperkt, aanbevolen tot 10 |
 | [Twenty](https://twenty.com/pricing) | $9 per gebruiker per maand, jaarlijks gefactureerd | Prijs per gebruiker |
 
 Dolibarr [noemt partners](https://saas.dolibarr.org) die het hosten. Voor Atomic CRM en Fat Free CRM vonden we geen hostingaanbod. Alle prijzen komen van de eigen pagina's van de projecten, stand 23 december 2026.
@@ -116,7 +132,7 @@ Dolibarr [noemt partners](https://saas.dolibarr.org) die het hosten. Voor Atomic
 - **Een klein salesteam dat een kant-en-klaar CRM wil:** EspoCRM, Frappe CRM of Twenty. EspoCRM heeft alleen een webserver met PHP, een database en een cronjob nodig. Frappe CRM en Twenty hebben meer diensten nodig, gebruik daarom hun Docker-setup; Twenty vraagt minimaal 2 GB geheugen. We vergelijken [EspoCRM](/compare/espocrm-alternative) en [Twenty](/compare/twenty-alternative) uitgebreid.
 - **CRM naast facturen, voorraad en projecten:** Dolibarr of Odoo Community.
 - **Een non-profit met leden en donateurs:** CiviCRM. Het draait op zichzelf of binnen WordPress, Drupal, Joomla of Backdrop.
-- **Sales, marketing en support in één systeem:** SuiteCRM, als iemand het kan beheren. Onze [vergelijking met SuiteCRM](/compare/suitecrm-alternative) laat zien hoeveel werk dat is.
+- **Sales, marketing en support in één systeem:** SuiteCRM. Volgens de maker heb je [technische mensen nodig om het zelf te draaien](https://suitecrm.com/pricing/); onze [vergelijking met SuiteCRM](/compare/suitecrm-alternative) gaat op de details in.
 - **Een basis voor je eigen CRM:** Atomic CRM is een template dat je kloont en aanpast, BottleCRM is gebouwd met Django en Krayin CRM met Laravel. Alle drie gebruiken de MIT-licentie.
 - **Privécontacten in plaats van sales:** Monica.
 
@@ -148,13 +164,13 @@ Door het zelf te hosten voldoet een CRM ook nog niet aan de AVG. Jij kiest waar 
 
 Customermates is ons eigen product, een CRM voor kleine teams die klantgesprekken opvolgen. Het is source-available en niet open source. De code is openbaar onder de [Sustainable Use License](https://github.com/customermates/customermates/blob/main/LICENSE.md), de licentie die ook n8n gebruikt: je mag het gratis voor je eigen bedrijf draaien, met elk aantal gebruikers, en voor eigen gebruik aanpassen, maar niet doorverkopen of voor anderen hosten. De map `ee/` heeft een commerciële licentie.
 
-Op je eigen server draait het in twee Docker-containers, de applicatie en PostgreSQL 16, met contactpersonen, organisaties, deals, taken, eigen velden, een REST API, webhooks en een MCP-server met [[derived.mcp.tools.total]] tools. De inbox voor e-mail, LinkedIn en WhatsApp, de agenda en Mate draaien alleen in Customermates Cloud.
+Op je eigen server draait het in twee Docker-containers, de applicatie en PostgreSQL 16, met contactpersonen, organisaties, deals, taken, eigen velden, een REST API, webhooks en een MCP-server voor je eigen AI-client. De inbox voor e-mail, LinkedIn en WhatsApp, de agenda en Mate draaien alleen in Customermates Cloud.
 
 Is je regel "alleen open source", kies dan een van de 13 hierboven. Zo niet, dan zie je bij [de zelf gehoste editie](/features/self-hosted) wat erbij zit, en de [installatiehandleiding](/docs/self-hosting) brengt je van twee bestanden naar een werkend CRM.
 
 ## Hoe hebben we vergeleken?
 
-Op 23 december 2026 hebben we van elk project het licentiebestand, de repository, de documentatie en de prijspagina gelezen, en we hebben projecten opgenomen waarvan de code in 2026 is gewijzigd. We hebben niet alle 13 geïnstalleerd. Installeer voordat je beslist de twee die het best bij je passen, laad testgegevens en zet één keer een back-up terug.
+Op 23 december 2026 hebben we van elk project het licentiebestand, de repository, de documentatie en de prijspagina gelezen, en we hebben projecten opgenomen waarvan de code in 2026 is gewijzigd. We hebben alleen de vijf geïnstalleerd die we hierboven hebben gemeten. Installeer voordat je beslist de twee die het best bij je passen, laad testgegevens en zet één keer een back-up terug.
 
 ## Veelgestelde vragen
 

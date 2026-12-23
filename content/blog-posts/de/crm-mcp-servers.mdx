@@ -9,7 +9,7 @@ relatedHrefs:
   - /docs/mcp
 
 hero:
-  title: "CRM für Claude und ChatGPT: 33 CRMs mit MCP-Server im Vergleich"
+  title: "CRM mit MCP-Server: 33 CRMs für Claude und ChatGPT im Vergleich"
   description: "Was ein KI-Assistent in jedem CRM darf, welchen Tarif er braucht und was die Server selbst geantwortet haben, als wir sie am 23. Dezember 2026 gefragt haben."
 
 blogPost:
@@ -24,7 +24,7 @@ blogPost:
     - CRM-Vergleich
 ---
 
-# CRM für Claude und ChatGPT: 33 CRMs mit MCP-Server im Vergleich
+# CRM mit MCP-Server: 33 CRMs für Claude und ChatGPT im Vergleich
 
 Die meisten CRMs arbeiten inzwischen mit Claude und ChatGPT zusammen. Von 43 CRMs, die wir am 23. Dezember 2026 geprüft haben, betreiben 36 einen eigenen MCP-Server (zwei davon als Beta), eines hat einen angekündigt, sechs haben keinen. Die Frage ist also nicht mehr, ob sich ein CRM verbinden lässt, sondern was der Assistent dann darf: nur lesen, auch schreiben, Datensätze löschen oder einem Kunden eine Nachricht senden.
 
@@ -33,7 +33,7 @@ Diese Seite stellt 33 davon in einer Tabelle gegenüber und zeigt danach, was di
 <ArticleSummary title="Auf einen Blick">
   <SummaryItem label="Kostenlos ausprobieren">Bei HubSpot, Attio, Clarify, Brevo und Customermates gehört der MCP-Server zum kostenlosen Tarif. Customermates, EspoCRM, Relaticle und Twenty laufen auch auf Ihrem eigenen Server.</SummaryItem>
   <SummaryItem label="Löschen">In 15 der 33 CRMs kann der Assistent Datensätze löschen, in 13 nicht. Fünf Hersteller sagen dazu nichts.</SummaryItem>
-  <SummaryItem label="Senden">In 16 CRMs kann er Kunden E-Mails oder Nachrichten senden. Zehn haben keine solche Aktion, sieben Hersteller sagen dazu nichts.</SummaryItem>
+  <SummaryItem label="Senden">In 17 CRMs kann er Kunden E-Mails oder Nachrichten senden. Neun haben keine solche Aktion, sieben Hersteller sagen dazu nichts.</SummaryItem>
   <SummaryItem label="Anmeldung">Alle 26 Server mit einer festen öffentlichen Adresse arbeiten mit einer Anmeldung über OAuth. Affinity, Customermates und Dex zeigen ihre Werkzeugliste schon davor.</SummaryItem>
   <SummaryItem label="Ihre Absicherung">In Claude stellen Sie jedes Werkzeug auf Always allow, Needs approval oder Blocked. Alles, was schreibt, löscht oder sendet, bleibt auf Needs approval.</SummaryItem>
 </ArticleSummary>
@@ -53,9 +53,9 @@ Der Name jedes CRM führt zur MCP-Seite des Herstellers. „Keine Angabe“ hei�
 | [Capsule](https://capsulecrm.com/support/integrations/ai-connectors/) | 52 | Nein | Nein | Growth, 36 USD pro Nutzer und Monat, jährlich abgerechnet |
 | [Clarify](https://docs.clarify.ai/en/articles/13367278-clarify-mcp) | 39 | Ja, ohne Bestätigungsschritt | Ja, E-Mail | Free |
 | [Close](https://developer.close.com/mcp) | 166 | Ja, wenn Sie dieses Recht erteilen | Ja, E-Mail und SMS | Solo, 9 USD im Monat für einen Nutzer, jährlich abgerechnet |
-| [Customermates](/docs/mcp) (Herausgeber) | [[derived.mcp.tools.total]] | Ja, nach einer Vorschau; Datensätze bleiben 30 Tage im Papierkorb | Ja: E-Mail, LinkedIn, WhatsApp und weitere Chats, in der Cloud ab Pro | Free für eine Person; auch selbst gehostet |
+| [Customermates](/docs/mcp) (Herausgeber) | [[derived.mcp.tools.total]] | Ja, nach einer Vorschau; Datensätze bleiben 30 Tage im Papierkorb | Ja: E-Mail, LinkedIn, WhatsApp und weitere Chats, in der Cloud ab Pro | Free für eine Person; auch selbst gehostet, mit weniger Werkzeugen |
 | [Day.ai](https://day.ai/mcp) | 78 | Nur Ordner und Skills | Nein, nur Entwürfe | Professional-Agent, 60 USD im Monat, jährlich abgerechnet |
-| [Dex](https://getdex.com/docs/ai/mcp-server), ein Personal CRM | 92 | Ja, endgültig | Nein | Premium, 12 USD im Monat, jährlich abgerechnet, 100 Vorgänge im Monat |
+| [Dex](https://getdex.com/docs/ai/mcp-server), ein Personal CRM | 92 | Ja, endgültig | Ja, Antworten per E-Mail in Gesprächen, die Dex markiert hat | Premium, 12 USD im Monat, jährlich abgerechnet, 100 Vorgänge im Monat |
 | [EspoCRM](https://github.com/espocrm/ext-mcp) | Legt Ihr Admin fest | Ja | Keine Angabe | Kostenlose Erweiterung für Ihr eigenes EspoCRM, nur für KI-Clients mit MCP 2026-07-28 |
 | [Fluid CRM](https://fluidcrm.io/api-docs/) | 21 | Nein | Nein | 16 USD pro Platz und Monat |
 | [folk](https://developer.folk.app/mcp/overview) | 70 | Nicht Personen, Firmen oder Deals | Ja, E-Mail-Kampagnen | Standard, 24 USD pro Nutzer und Monat, jährlich abgerechnet |
@@ -80,16 +80,18 @@ Der Name jedes CRM führt zur MCP-Seite des Herstellers. „Keine Angabe“ hei�
 
 Viele Werkzeuge sind kein Qualitätsmerkmal. Salesforce deckt seine ganze Plattform mit sechs Werkzeugen ab und GoHighLevel 717 Aktionen mit vier, während ActiveCampaign jede Aktion einzeln aufführt. Entscheidend ist, ob die Aktion in der Liste steht, die Sie brauchen, und ob Sie die anderen abschalten können.
 
+Die meisten dieser Hersteller beschreiben die Einrichtung für Claude und für ChatGPT. Day.ai, Lightfield und Zoho CRM beschreiben sie für Claude, aber nicht für ChatGPT, bei Bitrix24 ist es umgekehrt, und EspoCRM nennt keinen von beiden. Für Dynamics 365 führt Microsoft ChatGPT und Claude Code auf, [Claude Desktop wird laut Microsoft nicht unterstützt](https://learn.microsoft.com/en-us/dynamics365/sales/connect-agents-to-model-context-protocol).
+
 ## Was antworten die Server vor der Anmeldung?
 
 Hersteller beschreiben ihre Server; wir haben sie auch gefragt. Am 23. Dezember 2026 haben wir jedem der 26 Server mit fester öffentlicher Adresse eine Verbindungsanfrage ohne Anmeldung geschickt und die Dokumente gelesen, die sie für die Anmeldung von KI-Clients veröffentlichen.
 
-- **23 von 26 lehnen die erste Anfrage ab** und verweisen auf ihre Anmeldung. Affinity, Customermates und Dex antworten und zeigen ihre Werkzeugliste; Kundendaten gibt es auch dort erst nach der Anmeldung.
+- **23 von 26 lehnen die erste Anfrage ab**, und 22 davon nennen in der Antwort ihr Dokument zur Anmeldung. Affinity, Customermates und Dex nehmen sie an und zeigen ihre Werkzeugliste; Kundendaten gibt es auch dort erst nach der Anmeldung.
 - **Alle 26 veröffentlichen die OAuth-Dokumente**, die der MCP-Standard verlangt. Claude oder ChatGPT findet die Anmeldeseite deshalb ohne Ihre Hilfe.
-- **Bei 24 von 26 kann sich ein neuer KI-Client laut diesen Dokumenten selbst registrieren.** Bei HubSpot und Capsule steht das nicht darin; ein Assistent außerhalb ihrer eigenen Connectors braucht dort zuerst Zugangsdaten vom Hersteller.
+- **Bei 24 von 26 kann sich ein neuer KI-Client ohne Hilfe des Herstellers registrieren oder ausweisen.** In den Dokumenten von HubSpot und Capsule steht davon nichts; ein Assistent außerhalb ihrer eigenen Connectors braucht dort zuerst Zugangsdaten vom Hersteller.
 - **Zwei Server zeigen mehr Werkzeuge als ihre Dokumentation:** Affinity 113 statt 91, Dex 92 statt 47. Die Tabelle oben nennt die gemessenen Zahlen.
 
-| CRM | Adresse des MCP-Servers | Erste Anfrage ohne Anmeldung | Selbstregistrierung für KI-Clients |
+| CRM | Adresse des MCP-Servers | Erste Anfrage ohne Anmeldung | Offen für neue KI-Clients |
 | --- | --- | --- | --- |
 | Affinity | `https://mcp.affinity.co/mcp` | Antwortet, zeigt 113 Werkzeuge | Ja |
 | Attio | `https://mcp.attio.com/mcp` | Erst anmelden | Ja |
@@ -147,7 +149,7 @@ curl -i -X POST https://customermates.com/api/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1.0"}}}'
 ```
 
-Ein Server, der zuerst eine Anmeldung will, antwortet mit `401` und nennt in der Zeile `WWW-Authenticate` sein Dokument zur Anmeldung. Ein Server, der mit `200` antwortet, stellt sich mit Name und Version vor. Die MCP-Version vom 28. Juli 2026 ersetzt diese Begrüßung durch `server/discover`; von den drei Servern, die uns ohne Anmeldung geantwortet haben, kannte das nur Dex.
+Ein Server, der zuerst eine Anmeldung will, antwortet mit `401` und nennt meist in der Zeile `WWW-Authenticate` sein Dokument zur Anmeldung. Ein Server, der mit `200` antwortet, stellt sich mit Name und Version vor. Die MCP-Version vom 28. Juli 2026 ersetzt diese Begrüßung durch `server/discover`; von den drei Servern, die uns ohne Anmeldung geantwortet haben, kannte das nur Dex.
 
 Testen Sie den Server danach mit Ihrem eigenen Konto, in dieser Reihenfolge:
 
@@ -168,9 +170,9 @@ Testen Sie den Server danach mit Ihrem eigenen Konto, in dieser Reihenfolge:
 
 ## Was kann der MCP-Server von Customermates?
 
-Dies ist der Abschnitt des Herausgebers in eigener Sache. Der Server gehört bei Customermates zum Produkt, in jedem Tarif und in der selbst gehosteten Community Edition. Eine Verbindung gilt für alle Ihre Workspaces, und jeder Aufruf läuft mit Ihrer eigenen Rolle. Claude und ChatGPT melden sich über OAuth an, Programme auf der Kommandozeile können einen API-Schlüssel nutzen.
+In eigener Sache: Der MCP-Server gehört bei Customermates zum Produkt, in jedem Tarif und in der selbst gehosteten Community Edition. Eine Verbindung gilt für alle Ihre Workspaces, und jeder Aufruf läuft mit Ihrer eigenen Rolle. Claude und ChatGPT melden sich über OAuth an, Programme auf der Kommandozeile können einen API-Schlüssel nutzen.
 
-Der Assistent findet, erstellt und ändert Datensätze in jeder Liste, die Sie einrichten, mit Notizen und Dateien. In Customermates Cloud ab dem Tarif Pro liest er auch die [E-Mails, LinkedIn-Nachrichten und Chats](/features/unified-inbox) beim Kunden, speichert eine Antwort als Entwurf oder sendet sie und setzt den nächsten Schritt mit Datum. Der Server bittet den Assistenten, vor dem Löschen oder Senden bei Ihnen nachzufragen, erzwingt das aber nicht; das tut die Freigabe in Ihrem KI-Client. Der [Werkzeugkatalog](/docs/mcp#tool-catalog) kennzeichnet die Werkzeuge, die nur lesen.
+Der Assistent findet, erstellt und ändert Datensätze in jeder Liste, die Sie einrichten, mit Notizen und Dateien. In Customermates Cloud ab dem Tarif Pro liest er auch die [E-Mails, LinkedIn-Nachrichten und Chats](/features/unified-inbox) mit dem Kunden, speichert eine Antwort als Entwurf oder sendet sie und setzt den nächsten Schritt mit Datum. Der Server bittet den Assistenten, vor dem Löschen oder Senden bei Ihnen nachzufragen, erzwingt das aber nicht; das tut die Freigabe in Ihrem KI-Client. Der [Werkzeugkatalog](/docs/mcp#tool-catalog) kennzeichnet die Werkzeuge, die nur lesen.
 
 <AcquisitionCallout title="Wann eine andere Zeile besser passt" variant="boundary">
 Customermates hat keine Telefonie, keinen Massenversand und keine E-Mail-Sequenzen, und der kostenlose Tarif gilt für eine Person. Verkauft Ihr Team am Telefon, sehen Sie sich Close an. Darf der Assistent nichts löschen können, sehen Sie sich Pipedrive oder Capsule an. Brauchen Sie Marketingkampagnen neben dem CRM, sehen Sie sich HubSpot, Brevo oder ActiveCampaign an.

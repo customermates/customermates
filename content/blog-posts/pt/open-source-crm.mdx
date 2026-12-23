@@ -27,7 +27,7 @@ blogPost:
 
 # CRM open source: 13 sistemas comparados por licença, limites e acesso de IA
 
-Você pode rodar no seu próprio servidor 13 CRMs open source que continuam sendo mantidos. Se uma equipe de vendas pequena quer um produto pronto, vale olhar primeiro EspoCRM, Frappe CRM e Twenty: são os únicos três que sincronizam e-mails, têm uma API com webhooks, publicam uma imagem Docker oficial e trazem o próprio servidor MCP, para que agentes de IA como o Claude possam trabalhar neles. Odoo Community e Dolibarr servem quando o CRM precisa ficar ao lado de faturas e estoque, o CiviCRM serve para organizações sem fins lucrativos e o SuiteCRM reúne vendas, marketing e suporte em um só sistema.
+Você pode rodar no seu próprio servidor 13 CRMs open source que continuam sendo mantidos. Se uma equipe de vendas pequena quer um produto pronto, vale olhar primeiro EspoCRM, Frappe CRM e Twenty. São os únicos três em que encontramos tudo isto: sincronização de e-mails, uma API com webhooks, uma imagem Docker oficial e um servidor MCP próprio, com o qual agentes de IA como o Claude trabalham no CRM. Odoo Community e Dolibarr servem quando o CRM precisa ficar ao lado de faturas e estoque, o CiviCRM serve para organizações sem fins lucrativos e o SuiteCRM reúne vendas, marketing e suporte em um só sistema.
 
 Nós também fazemos um CRM, o Customermates. Ele não está entre os 13 porque tem código-fonte disponível e não é open source; mais abaixo explicamos [o que isso significa](#customermates). Cada informação vem das páginas e do repositório do próprio projeto, lidos em 23 de dezembro de 2026.
 
@@ -36,6 +36,7 @@ Nós também fazemos um CRM, o Customermates. Ele não está entre os 13 porque 
   <SummaryItem label="Partes pagas">EspoCRM e Krayin CRM vendem extensões. Odoo e Twenty reservam funções para as edições pagas, e o BottleCRM reserva uma para a versão hospedada.</SummaryItem>
   <SummaryItem label="Agentes de IA">Atomic CRM, EspoCRM, Frappe CRM, Relaticle e Twenty têm servidor MCP próprio. O Dolibarr chama o dele de experimental, e o do Monica está em uma versão prévia.</SummaryItem>
   <SummaryItem label="Sem preço por usuário">Quando o próprio projeto hospeda para você, BottleCRM, CiviCRM, Frappe CRM, Krayin CRM, Relaticle e SuiteCRM cobram um preço só pela equipe toda.</SummaryItem>
+  <SummaryItem label="O menor servidor">Em repouso, EspoCRM, Dolibarr e Odoo Community ocupavam de 202 a 232 MiB de memória no nosso próprio teste, o Twenty 1.577 MiB e o Relaticle 2.807 MiB.</SummaryItem>
   <SummaryItem label="Não são open source">Vtiger e YetiForce se descrevem como open source, mas nenhum dos dois usa uma licença open source aprovada.</SummaryItem>
 </ArticleSummary>
 
@@ -83,9 +84,24 @@ O Krayin CRM se contradiz: o arquivo de licença diz MIT, a página de hospedage
 
 “Não encontrado” e “Não documentado” significam que procuramos no repositório, na documentação e no site e não encontramos.
 
+## Quanto servidor cada sistema precisa?
+
+Medimos nós mesmos cinco dos 13 e, para comparar, o Customermates, nosso próprio CRM de código-fonte disponível. Em 23 de dezembro de 2026, instalamos a versão mais recente de cada um com as imagens Docker e a configuração publicadas pelo projeto, em um servidor com 16 núcleos e sem dados de clientes. A memória é a que todos os contêineres de um sistema ocupavam juntos depois de cinco minutos sem uso.
+
+| Sistema | Contêineres | Memória em repouso | Download comprimido | Da inicialização à página de login |
+| --- | --- | --- | --- | --- |
+| Customermates 1.8.0, o nosso, não é open source | 2 | 1.663 MiB | 1.154 MB | 20 segundos |
+| Dolibarr 24.0.4 | 2 | 226 MiB | 465 MB | Não comparável |
+| EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 segundos |
+| Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 segundos |
+| Relaticle 3.21.3 | 6 | 2.807 MiB | 498 MB | Não comparável |
+| Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 segundos |
+
+EspoCRM, Dolibarr e Odoo Community são os que menos precisam. O nosso ocupa de sete a oito vezes mais memória e é o maior download dos seis. Dois limites: EspoCRM e Dolibarr ocupam memória adicional a cada requisição, e não medimos nenhum sistema sob carga. Dolibarr e Relaticle rodaram em uma máquina mais ocupada, por isso o tempo de inicialização deles não é comparável. O próprio Relaticle [pede pelo menos 6 GB de memória](https://relaticle.com/developers/self-hosting).
+
 ## Qual CRM self-hosted uma equipe pequena deve usar se agentes de IA vão trabalhar nele?
 
-O Twenty é o começo mais fácil: o servidor MCP dele faz parte de toda instalação e funciona com a versão atual do protocolo e com as anteriores. O Relaticle também traz o servidor em toda instalação, e no Atomic CRM é preciso antes ativar uma opção no Supabase. Outros dois têm um porém:
+Twenty e Relaticle incluem o servidor MCP em toda instalação, e o do Twenty funciona com a versão atual do protocolo e com as anteriores. No Atomic CRM é preciso antes ativar o servidor OAuth no Supabase. Outros dois têm um porém:
 
 - **EspoCRM:** a extensão gratuita só conversa com clientes de IA que suportam a versão do MCP de 28 de julho de 2026. Antes de instalar, confira se o seu suporta.
 - **Frappe CRM:** só a versão 16 tem o servidor. No dia em que olhamos, o comando do README baixava a imagem chamada “stable”, ainda construída sobre o Frappe 15.
@@ -106,7 +122,7 @@ A licença não custa nada. Você paga um servidor e as horas de quem instala o 
 | [Monica](https://www.monicahq.com/en/) | US$ 9 por mês | Preço por conta |
 | [Odoo](https://www.odoo.com/pricing) | Um app grátis; Standard € 24,90 por usuário ao mês, cobrança anual, antes do desconto do primeiro ano | Preço por usuário; esta é a edição paga, não a Community |
 | [Relaticle](https://relaticle.com/pricing) | A partir de US$ 19 por mês por espaço de trabalho, cobrança anual | Qualquer quantidade |
-| [SuiteCRM](https://suitecrm.com/suitecrmhosted/) | Starter £ 130 por mês, cobrança anual, sem IVA | Qualquer quantidade, recomendado para até 10 |
+| [SuiteCRM](https://suitecrm.com/suitecrmhosted/) | Starter £ 130 por mês, cobrança anual, sem IVA: [£&nbsp;50 pela hospedagem, £&nbsp;80 pelo suporte exigido](https://suitecrm.com/pricing/) | Qualquer quantidade, recomendado para até 10 |
 | [Twenty](https://twenty.com/pricing) | US$ 9 por usuário ao mês, cobrança anual | Preço por usuário |
 
 O Dolibarr [lista parceiros](https://saas.dolibarr.org) que o hospedam. Para o Atomic CRM e o Fat Free CRM não encontramos oferta de hospedagem. Todos os preços vêm das páginas dos próprios projetos, consultadas em 23 de dezembro de 2026.
@@ -116,7 +132,7 @@ O Dolibarr [lista parceiros](https://saas.dolibarr.org) que o hospedam. Para o A
 - **Uma equipe de vendas pequena que quer um CRM pronto:** EspoCRM, Frappe CRM ou Twenty. O EspoCRM precisa apenas de um servidor web com PHP, um banco de dados e um cron job. Frappe CRM e Twenty precisam de mais serviços, então use a configuração Docker deles; o Twenty pede pelo menos 2 GB de memória. Comparamos em detalhe o [EspoCRM](/compare/espocrm-alternative) e o [Twenty](/compare/twenty-alternative).
 - **CRM ao lado de faturas, estoque e projetos:** Dolibarr ou Odoo Community.
 - **Uma organização sem fins lucrativos com associados e doadores:** CiviCRM. Ele roda sozinho ou dentro de WordPress, Drupal, Joomla ou Backdrop.
-- **Vendas, marketing e suporte em um só sistema:** SuiteCRM, se alguém puder cuidar dele. Nossa [comparação com o SuiteCRM](/compare/suitecrm-alternative) mostra quanto trabalho isso dá.
+- **Vendas, marketing e suporte em um só sistema:** SuiteCRM. Segundo o fabricante, você precisa de [equipe técnica para operá-lo por conta própria](https://suitecrm.com/pricing/); nossa [comparação com o SuiteCRM](/compare/suitecrm-alternative) traz os detalhes.
 - **Uma base para o seu próprio CRM:** o Atomic CRM é um modelo que você clona e adapta, o BottleCRM é feito com Django e o Krayin CRM com Laravel. Os três usam a licença MIT.
 - **Contatos pessoais em vez de vendas:** Monica.
 
@@ -148,13 +164,13 @@ Hospedar por conta própria também não coloca um CRM em conformidade com o GDP
 
 O Customermates é o nosso próprio produto, um CRM para equipes pequenas que fazem follow-up das conversas com clientes. Ele tem código-fonte disponível e não é open source. O código é público sob a [Sustainable Use License](https://github.com/customermates/customermates/blob/main/LICENSE.md), a mesma licença que o n8n usa: você pode rodá-lo de graça para a sua própria empresa, com qualquer número de usuários, e modificá-lo para o seu próprio uso, mas não pode revendê-lo nem hospedá-lo para terceiros. A pasta `ee/` tem uma licença comercial.
 
-No seu servidor, ele roda em dois contêineres Docker, a aplicação e o PostgreSQL 16, com contatos, organizações, negócios, tarefas, campos personalizados, uma API REST, webhooks e um servidor MCP com [[derived.mcp.tools.total]] ferramentas. A caixa de entrada de e-mail, LinkedIn e WhatsApp, o calendário e o Mate funcionam só no Customermates Cloud.
+No seu servidor, ele roda em dois contêineres Docker, a aplicação e o PostgreSQL 16, com contatos, organizações, negócios, tarefas, campos personalizados, uma API REST, webhooks e um servidor MCP para o seu próprio cliente de IA. A caixa de entrada de e-mail, LinkedIn e WhatsApp, o calendário e o Mate funcionam só no Customermates Cloud.
 
 Se a sua regra é “só open source”, escolha um dos 13 acima. Caso contrário, [a edição com hospedagem própria](/features/self-hosted) mostra o que está incluído, e o [guia de instalação](/docs/self-hosting) leva você de dois arquivos a um CRM funcionando.
 
 ## Como fizemos a comparação?
 
-Em 23 de dezembro de 2026, lemos o arquivo de licença, o repositório, a documentação e a página de preços de cada projeto e incluímos os projetos cujo código mudou em 2026. Não instalamos os 13. Antes de decidir, instale os dois que mais combinam com você, carregue dados de teste e restaure um backup uma vez.
+Em 23 de dezembro de 2026, lemos o arquivo de licença, o repositório, a documentação e a página de preços de cada projeto e incluímos os projetos cujo código mudou em 2026. Instalamos só os cinco que medimos acima. Antes de decidir, instale os dois que mais combinam com você, carregue dados de teste e restaure um backup uma vez.
 
 ## Perguntas frequentes
 
