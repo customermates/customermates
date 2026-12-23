@@ -795,6 +795,7 @@
       "skip": "Ignorer"
     },
     "tourUi": {
+      "openMenuFirst": "Ouvrez d’abord le menu « {menu} ».",
       "title": "Visite guidée"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Agrandir",
       "jumpToLatest": "Aller aux derniers messages",
       "loadMore": "Charger plus",
+      "moreActions": "Plus d’actions",
       "open": "Ouvrir",
       "openApp": "Ouvrir l’application",
       "openInNewTab": "Ouvrir dans un nouvel onglet",
@@ -3332,7 +3334,6 @@
     "hideColumn": "Masquer la colonne",
     "hideEmptyColumns": "Masquer les colonnes vides",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Plus d’actions",
     "noValue": "Aucune valeur",
     "resizeColumn": "Redimensionnez la colonne « {column} ». Faites glisser ou utilisez les touches fléchées ; touchez deux fois ou appuyez sur Entrée pour réinitialiser.",
     "resizeHint": "Faites glisser pour redimensionner. Double-cliquez pour réinitialiser.",

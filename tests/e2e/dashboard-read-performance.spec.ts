@@ -2,6 +2,7 @@ import { test, expect } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
 import { companyPath } from "./app-paths";
 import { recordItem } from "./record-rows";
+import { chooseTopBarAction } from "./top-bar";
 import { expectHydrated } from "./workspace-switching";
 import { invokesServerAction, serverActionIds } from "./server-actions";
 
@@ -53,7 +54,7 @@ test("omits hidden formatted values on load and fetches a revealed column before
     },
   );
   try {
-    await page.locator("#records-display-options").click();
+    await chooseTopBarAction(page, "Appearance");
     await page.getByRole("checkbox", { name: "Notes", exact: true }).check();
     await requested.promise;
     await expect(page.locator('[data-page-state="loading"]')).toBeVisible();

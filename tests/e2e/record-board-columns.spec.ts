@@ -4,6 +4,7 @@ import { companyPath, companyUrlPattern } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { saveViewChanges } from "./view-changes";
 import { openItemMenu } from "./item-actions";
+import { chooseTopBarAction, expectTopBarFocus } from "./top-bar";
 import { presetId } from "../../features/records/crm-preset";
 
 test("board columns add a record with the column value, open the option, and collapse into strips", async ({
@@ -34,7 +35,7 @@ test("board columns add a record with the column value, open the option, and col
   expect(created.status(), await created.text()).toBe(200);
 
   await page.goto(companyPath(companyId, `/records/${typeId}`));
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.locator("#records-layout-board").click();
   await page.getByRole("combobox", { name: "Group By", exact: true }).click();
   await page.getByRole("option", { name: "Stage", exact: true }).click();
@@ -103,13 +104,13 @@ test("board columns add a record with the column value, open the option, and col
   await expect(open).toContainText("Added from the column");
 
   const appearance = async (action: () => Promise<void>) => {
-    await page.getByRole("button", { name: "Appearance", exact: true }).click();
+    await chooseTopBarAction(page, "Appearance");
     await action();
     if (testInfo.project.name === "mobile") await page.locator('[data-slot="drawer-close"]').click();
     else await page.keyboard.press("Escape");
     // Wait for the closing overlay to unmount and return focus before opening the view menu.
     await expect(page.getByRole("heading", { name: "Appearance", exact: true, includeHidden: true })).toHaveCount(0);
-    await expect(page.locator("#records-display-options")).toBeFocused();
+    await expectTopBarFocus(page, "Appearance");
   };
   const storedGrouping = async () =>
     (

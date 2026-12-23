@@ -795,6 +795,7 @@
       "skip": "Salta"
     },
     "tourUi": {
+      "openMenuFirst": "Apri prima il menu “{menu}”.",
       "title": "Tour guidato"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Espandi",
       "jumpToLatest": "Vai ai messaggi più recenti",
       "loadMore": "Carica altro",
+      "moreActions": "Altre azioni",
       "open": "Apri",
       "openApp": "Apri l'applicazione",
       "openInNewTab": "Apri in una nuova scheda",
@@ -3332,7 +3334,6 @@
     "hideColumn": "Nascondi colonna",
     "hideEmptyColumns": "Nascondi colonne vuote",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Altre azioni",
     "noValue": "Nessun valore",
     "resizeColumn": "Ridimensiona la colonna «{column}». Trascina o usa i tasti freccia; tocca due volte o premi Invio per ripristinare.",
     "resizeHint": "Trascina per ridimensionare. Fai doppio clic per ripristinare.",

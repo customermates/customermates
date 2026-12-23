@@ -23,6 +23,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { OVERLAY_SCROLL_REGION } from "@/components/ui/overlay-contract";
+import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return";
 import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 
@@ -34,7 +35,7 @@ function focusOverlayContent(event: Event) {
 }
 
 type Props = {
-  trigger: ReactNode;
+  trigger?: ReactNode;
   anchor?: (trigger: ReactNode) => ReactNode;
   title: ReactNode;
   hideTitle?: boolean;
@@ -71,6 +72,7 @@ export function ResponsiveOverlay({
   const isWide = useIsWiderThan("md");
   const titleId = useId();
   const dismissGuard = useOwnOverlayDismissGuard();
+  const focusReturn = useOverlayFocusReturn(trigger ? undefined : open);
 
   function handleOpenChange(next: boolean) {
     if (!next && dismissGuard.shouldKeepOpen()) return;
@@ -82,18 +84,23 @@ export function ResponsiveOverlay({
     if (!event.defaultPrevented) onEscapeKeyDown?.(event);
   }
 
+  function handleCloseAutoFocus(event: Event) {
+    onCloseAutoFocus?.(event);
+    if (!trigger && !event.defaultPrevented) focusReturn.onCloseAutoFocus(event);
+  }
+
   const popoverTrigger = (
     <PopoverTrigger asChild aria-expanded={open}>
       {trigger}
     </PopoverTrigger>
   );
-  const drawerTrigger = (
+  const drawerTrigger = trigger && (
     <DrawerTrigger asChild aria-expanded={open}>
       {trigger}
     </DrawerTrigger>
   );
 
-  return isWide ? (
+  return isWide && trigger ? (
     <Popover open={open} onOpenChange={handleOpenChange}>
       {anchor ? <PopoverAnchor asChild>{anchor(popoverTrigger)}</PopoverAnchor> : popoverTrigger}
 
@@ -104,7 +111,7 @@ export function ResponsiveOverlay({
           "flex max-h-(--radix-popover-content-available-height) flex-col overflow-hidden p-0",
           popoverClassName,
         )}
-        onCloseAutoFocus={onCloseAutoFocus}
+        onCloseAutoFocus={handleCloseAutoFocus}
         onEscapeKeyDown={handleEscapeKeyDown}
         onInteractOutside={keepOpenForAssistantSurface}
         onOpenAutoFocus={onOpenAutoFocus}
@@ -132,13 +139,13 @@ export function ResponsiveOverlay({
     </Popover>
   ) : (
     <Drawer direction={drawerDirection} open={open} repositionInputs={false} onOpenChange={handleOpenChange}>
-      {anchor ? anchor(drawerTrigger) : drawerTrigger}
+      {anchor && drawerTrigger ? anchor(drawerTrigger) : drawerTrigger}
 
       <DrawerContent
         aria-describedby={undefined}
         data-overlay-actions={headerAction ? "" : undefined}
         onBlur={releaseFocusToAssistantSurface}
-        onCloseAutoFocus={onCloseAutoFocus}
+        onCloseAutoFocus={handleCloseAutoFocus}
         onEscapeKeyDown={handleEscapeKeyDown}
         onInteractOutside={keepOpenForAssistantSurface}
         onOpenAutoFocus={onOpenAutoFocus}

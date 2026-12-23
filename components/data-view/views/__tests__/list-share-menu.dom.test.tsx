@@ -1,15 +1,16 @@
-import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 import type { DataViewChipDto } from "@/core/data-view/data-view-state.schema";
+import type { ListShareTarget } from "../list-share-menu";
 
-import { act, createElement } from "react";
+import { act, createElement, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Share2 } from "lucide-react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({
   loadEditor: vi.fn(),
   copy: vi.fn(),
-  closeMenu: null as null | ((event: Event) => void),
+  refresh: vi.fn(),
 }));
 
 vi.mock("next-intl", () => ({
@@ -17,51 +18,55 @@ vi.mock("next-intl", () => ({
     values ? `${key}:${JSON.stringify(values)}` : key,
 }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/records/leads" }));
+vi.mock("@/i18n/navigation", () => ({ IntlLink: () => null }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
 vi.mock("@/core/utils/clipboard", () => ({ copyToClipboard: harness.copy }));
-vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: vi.fn() }));
+vi.mock("@/core/errors/report-application-error", () => ({
+  reportApplicationError: vi.fn(),
+  runUserAction: (action: () => unknown) => action(),
+}));
 vi.mock("@/components/public-form/public-form-actions-adapter", () => ({
   publicFormTabActions: { loadEditor: harness.loadEditor },
 }));
 vi.mock("@/components/public-form/public-form-dialog", () => ({
-  PublicFormDialog: ({ typeId, listLabel }: { typeId: string; listLabel: string }) =>
-    createElement("div", { id: "public-form-dialog", "data-type": typeId }, listLabel),
+  PublicFormDialog: ({ typeId, listLabel, onClose }: { typeId: string; listLabel: string; onClose: () => void }) =>
+    createElement(
+      "button",
+      { id: "public-form-dialog", "data-type": typeId, "data-opener": document.activeElement?.id, onClick: onClose },
+      listLabel,
+    ),
 }));
 vi.mock("@/app/actions", () => ({}));
 vi.mock("../share-view-dialog", () => ({
-  ShareViewDialog: ({ view, link }: { view: DataViewChipDto | null; link: string }) =>
-    createElement("div", { id: "share-view-dialog", "data-link": link }, view?.name),
-}));
-vi.mock("@/components/ui/dropdown-menu", () => ({
-  DropdownMenu: ({ children }: { children: ReactNode }) => createElement("div", null, children),
-  DropdownMenuTrigger: ({ children }: { children: ReactNode }) => children,
-  DropdownMenuContent: ({
-    children,
-    className,
-    onCloseAutoFocus,
+  ShareViewDialog: ({
+    view,
+    link,
+    onOpenChange,
+    onShared,
   }: {
-    children: ReactNode;
-    className?: string;
-    onCloseAutoFocus: (event: Event) => void;
-  }) => {
-    harness.closeMenu = onCloseAutoFocus;
-    return createElement("div", { role: "menu", className }, children);
-  },
-  DropdownMenuItem: ({
-    children,
-    disabled,
-    onSelect,
-    ...rest
-  }: {
-    children: ReactNode;
-    disabled?: boolean;
-    onSelect: () => void;
-  }) => createElement("button", { ...rest, disabled, onClick: onSelect }, children),
+    view: DataViewChipDto | null;
+    link: string;
+    onOpenChange: (open: boolean) => void;
+    onShared: () => Promise<void>;
+  }) =>
+    createElement(
+      "button",
+      {
+        id: "share-view-dialog",
+        "data-link": link,
+        "data-opener": document.activeElement?.id,
+        onClick: () => {
+          void onShared();
+          onOpenChange(false);
+        },
+      },
+      view?.name,
+    ),
 }));
 
-import { ListShareMenu, shareableView } from "../list-share-menu";
-
+import { TopBarPrimaryButton } from "@/components/shared/top-bar-action-buttons";
 import { TYPE_ID, editor, savedForm } from "@/components/public-form/__tests__/public-form-fixtures";
+import { ListShareDialogs, ListShareRows, shareableView } from "../list-share-menu";
 
 const OWN = { id: "11000000-0000-4000-8000-000000000001", name: "Hot leads" } as DataViewChipDto;
 const SHARED = {
@@ -73,35 +78,57 @@ const SHARED = {
 let container: HTMLDivElement;
 let root: Root;
 
-function storeWith(activeViewKey: string) {
-  return {
-    isReady: true,
+function ListShare({ activeViewKey }: { activeViewKey: string }) {
+  const [target, setTarget] = useState<ListShareTarget | null>(null);
+  const store = {
     views: [OWN, SHARED],
     activeViewKey,
     viewPathname: undefined,
-    refresh: vi.fn(),
-  };
+    refresh: harness.refresh,
+  } as never;
+
+  return (
+    <>
+      <TopBarPrimaryButton
+        anchorId="records-share"
+        icon={Share2}
+        label="Share"
+        menu={<ListShareRows store={store} typeId={TYPE_ID} onShare={setTarget} />}
+      />
+
+      <ListShareDialogs
+        listLabel="Leads"
+        store={store}
+        target={target}
+        typeId={TYPE_ID}
+        onClose={() => setTarget(null)}
+      />
+    </>
+  );
 }
 
-async function render(activeViewKey = OWN.id) {
+async function settle() {
   await act(async () => {
-    root.render(
-      createElement(ListShareMenu, {
-        store: storeWith(activeViewKey) as never,
-        typeId: TYPE_ID,
-        listLabel: "Leads",
-      }),
-    );
-    await Promise.resolve();
-    await Promise.resolve();
+    await new Promise((resolve) => setTimeout(resolve, 0));
   });
 }
 
-const item = (attribute: string) => container.querySelector<HTMLButtonElement>(`[${attribute}]`);
+async function openMenu(activeViewKey = OWN.id) {
+  act(() => root.render(<ListShare key={activeViewKey} activeViewKey={activeViewKey} />));
+  act(() => {
+    document
+      .getElementById("records-share")
+      ?.dispatchEvent(new MouseEvent("pointerdown", { button: 0, bubbles: true, cancelable: true }));
+  });
+  await settle();
+}
 
-function choose(attribute: string) {
+const item = (attribute: string) => document.querySelector<HTMLElement>(`[role="menuitem"][${attribute}]`);
+const dialog = (id: string) => container.querySelector<HTMLElement>(`#${id}`);
+
+async function choose(attribute: string) {
   act(() => item(attribute)?.click());
-  act(() => harness.closeMenu?.(new Event("focusout", { cancelable: true })));
+  await settle();
 }
 
 beforeEach(() => {
@@ -127,9 +154,9 @@ describe("shareableView", () => {
   });
 });
 
-describe("ListShareMenu public form", () => {
+describe("sharing a list as a public form", () => {
   it("invites to set up a form while the list has none", async () => {
-    await render();
+    await openMenu();
 
     expect(harness.loadEditor).toHaveBeenCalledWith(TYPE_ID);
     expect(item("data-share-public-form")?.textContent).toContain("PublicForm.dialog.none");
@@ -139,7 +166,7 @@ describe("ListShareMenu public form", () => {
   it("shows whether the form is on, how many submissions it has and its link", async () => {
     const form = savedForm({ enabled: false, submissionCount: 12 });
     harness.loadEditor.mockResolvedValue({ ok: true, data: editor({ form }) });
-    await render();
+    await openMenu();
 
     expect(item("data-share-public-form")?.textContent).toContain(
       'PublicForm.dialog.status:{"state":"off","count":12}',
@@ -148,59 +175,63 @@ describe("ListShareMenu public form", () => {
     const link = item("data-share-public-form-link")?.querySelector<HTMLElement>("[data-share-menu-description]");
     expect(link?.className).toContain("truncate");
     expect(link?.textContent).toBe(form.url);
-    expect(container.querySelector('[role="menu"]')?.className).toMatch(/\bw-80\b.*max-w-/u);
 
-    await act(async () => {
-      item("data-share-public-form-link")?.click();
-      await Promise.resolve();
-    });
+    await choose("data-share-public-form-link");
     expect(harness.copy).toHaveBeenCalledWith(form.url);
   });
 
   it("opens the form editor in its own dialog once the menu has closed", async () => {
-    await render();
+    await openMenu();
 
     act(() => item("data-share-public-form")?.click());
-    expect(container.querySelector("#public-form-dialog")).toBeNull();
+    expect(dialog("public-form-dialog")).toBeNull();
 
-    act(() => harness.closeMenu?.(new Event("focusout", { cancelable: true })));
-    const dialog = container.querySelector("#public-form-dialog");
-    expect(dialog?.getAttribute("data-type")).toBe(TYPE_ID);
-    expect(dialog?.textContent).toBe("Leads");
+    await settle();
+    expect(dialog("public-form-dialog")?.dataset.type).toBe(TYPE_ID);
+    expect(dialog("public-form-dialog")?.dataset.opener).toBe("records-share");
+    expect(dialog("public-form-dialog")?.textContent).toBe("Leads");
+    expect(document.querySelector('[role="menu"]')).toBeNull();
+
+    act(() => dialog("public-form-dialog")?.click());
+    expect(dialog("public-form-dialog")).toBeNull();
   });
 
   it("offers the public form even while no saved view is open, as in the demo", async () => {
     const form = savedForm({ enabled: true, submissionCount: 3 });
     harness.loadEditor.mockResolvedValue({ ok: true, data: editor({ form }) });
-    await render("all");
+    await openMenu("all");
 
     expect(harness.loadEditor).toHaveBeenCalledWith(TYPE_ID);
     expect(item("data-share-public-form")?.textContent).toContain('PublicForm.dialog.status:{"state":"on","count":3}');
     expect(item("data-share-public-form-link")).not.toBeNull();
 
-    choose("data-share-public-form");
-    expect(container.querySelector("#public-form-dialog")).not.toBeNull();
+    await choose("data-share-public-form");
+    expect(dialog("public-form-dialog")).not.toBeNull();
   });
 });
 
-describe("ListShareMenu share this view", () => {
+describe("sharing the open view of a list", () => {
   it("shares the active saved view with its link", async () => {
-    await render(OWN.id);
+    await openMenu(OWN.id);
 
-    expect(item("data-share-view")?.disabled).toBe(false);
-    choose("data-share-view");
+    expect(item("data-share-view")?.getAttribute("aria-disabled")).toBeNull();
+    await choose("data-share-view");
 
-    const dialog = container.querySelector("#share-view-dialog");
-    expect(dialog?.textContent).toBe("Hot leads");
-    expect(dialog?.getAttribute("data-link")).toContain(`/records/leads?view=${OWN.id}`);
+    expect(dialog("share-view-dialog")?.textContent).toBe("Hot leads");
+    expect(dialog("share-view-dialog")?.dataset.link).toContain(`/records/leads?view=${OWN.id}`);
+    expect(dialog("share-view-dialog")?.dataset.opener).toBe("records-share");
+
+    act(() => dialog("share-view-dialog")?.click());
+    expect(harness.refresh).toHaveBeenCalledOnce();
+    expect(dialog("share-view-dialog")).toBeNull();
   });
 
   it("asks to save a view first while the unsaved list or someone else's view is open", async () => {
-    await render("all");
-    expect(item("data-share-view")?.disabled).toBe(true);
+    await openMenu("all");
+    expect(item("data-share-view")?.getAttribute("aria-disabled")).toBe("true");
     expect(item("data-share-view")?.textContent).toContain("DataView.share.saveViewFirst");
 
-    await render(SHARED.id);
-    expect(item("data-share-view")?.disabled).toBe(true);
+    await openMenu(SHARED.id);
+    expect(item("data-share-view")?.getAttribute("aria-disabled")).toBe("true");
   });
 });

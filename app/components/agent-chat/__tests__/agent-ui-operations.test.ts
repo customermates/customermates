@@ -260,6 +260,25 @@ describe("AgentUiControlStore.highlight", () => {
     expect(filter.scrollIntoView).toHaveBeenCalled();
   });
 
+  it("marks the menu that holds a control on a phone, and says that it has to be opened", async () => {
+    const targetId = `records:${RECORD_TYPES[0]}:display-options`;
+    const menu = { ...element(1), getAttribute: () => "Weitere Aktionen" };
+    onPage(`/en/records/${RECORD_TYPES[0]}`);
+    vi.stubGlobal("document", {
+      getElementById: () => null,
+      querySelector: (selector: string) =>
+        selector === '[data-menu-anchors~="records-display-options"]' ? menu : null,
+    });
+    const store = controlStore();
+
+    await expect(settled(store.highlight(targetId))).resolves.toEqual({
+      ok: true,
+      result: `Highlighted ${targetId}. It is a row of the menu "Weitere Aktionen" in the top bar: tell the user to open that menu first.`,
+    });
+    expect(store.active?.targetId).toBe(targetId);
+    expect(menu.scrollIntoView).toHaveBeenCalled();
+  });
+
   it("names the collapsed sidebar group of a sub-entry instead of asking to navigate", async () => {
     onSidebarPage("/de/dashboard", { "nav-workspace-menu": element(1) });
 

@@ -6,6 +6,7 @@ import { pagePath } from "./app-paths";
 import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { secondUser } from "./second-user";
+import { chooseTopBarAction } from "./top-bar";
 import { presetId } from "../../features/records/crm-preset";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { RecordOperationResultSchema } from "../../features/records/record-query.schema";
@@ -34,7 +35,7 @@ async function dragCard(page: Page, source: Locator, target: Locator, side: "abo
 async function openManualBoard(page: Page, typeId: string, testInfo: TestInfo) {
   await page.goto(pagePath(page, `/records/${typeId}?sort=system%3Amanual%3Aasc`));
   await expect(page.locator("#records-add")).toBeEnabled();
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.locator("#records-layout-board").click();
   await page.getByRole("combobox", { name: "Group By", exact: true }).click();
   await page.getByRole("option", { name: "Stage", exact: true }).click();

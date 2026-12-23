@@ -70,6 +70,23 @@ describe("AgentUiControlStore beside the assistant panel", () => {
     expect(store.active).toBeNull();
   });
 
+  it("names the menu to open when a covered control waits inside it", async () => {
+    assistantPanel();
+    const menu = control("settings-members-more", new DOMRect(1054, 827, 32, 32));
+    menu.dataset.menuAnchors = "settings-members-ask-ai settings-members-display-options";
+    menu.setAttribute("aria-label", "Weitere Aktionen");
+    const targetId = "settings-members-display-options";
+
+    for (const result of [
+      await controlStore().highlight(targetId),
+      await controlStore().startGuidedTour([{ targetId, note: "Choose the columns." }]),
+    ]) {
+      expect(result.ok).toBe(false);
+      expect(result.result).toContain("behind the assistant panel");
+      expect(result.result).toContain('a row of the menu "Weitere Aktionen"');
+    }
+  });
+
   it("reports a tour whose first stop sits behind the assistant panel", async () => {
     assistantPanel(TABLET_PANEL_RECT);
     control("invite-modal-emails", new DOMRect(192, 460, 416, 32));

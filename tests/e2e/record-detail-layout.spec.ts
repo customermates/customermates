@@ -5,6 +5,7 @@ import { openRecordDetails, editFormattedText } from "./record-rows";
 import { presetId } from "../../features/records/crm-preset";
 import { BrowserDiagnostics } from "./browser-diagnostics";
 import { invokesServerAction, serverActionIds } from "./server-actions";
+import { chooseTopBarAction } from "./top-bar";
 import { e2eAppMode, expectHydrated } from "./workspace-switching";
 import { postOk, readModel } from "./api";
 
@@ -210,7 +211,7 @@ test("persists personal detail pins, visibility and keyboard order without losin
       return JSON.stringify(notes.rows);
     })
     .toContain("A note from the full-page editor");
-  await page.locator("[data-record-page-actions]").getByRole("button", { name: "Customize", exact: true }).click();
+  await chooseTopBarAction(page, "Customize");
   await page
     .locator("[data-record-page-actions]")
     .getByRole("button", { name: "Reset to default", exact: true })

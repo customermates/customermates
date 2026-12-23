@@ -795,6 +795,7 @@
       "skip": "Überspringen"
     },
     "tourUi": {
+      "openMenuFirst": "Öffne dafür zuerst das Menü „{menu}“.",
       "title": "Geführte Tour"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Aufklappen",
       "jumpToLatest": "Zu den neuesten Nachrichten",
       "loadMore": "Mehr laden",
+      "moreActions": "Weitere Aktionen",
       "open": "Öffnen",
       "openApp": "App öffnen",
       "openInNewTab": "In neuem Tab öffnen",
@@ -3332,7 +3334,6 @@
     "hideColumn": "Spalte ausblenden",
     "hideEmptyColumns": "Leere Spalten ausblenden",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Weitere Aktionen",
     "noValue": "Kein Wert",
     "resizeColumn": "Größe der Spalte „{column}“ ändern. Ziehe oder verwende die Pfeiltasten; doppeltippe oder drücke zum Zurücksetzen die Eingabetaste.",
     "resizeHint": "Zum Ändern der Größe ziehen. Zum Zurücksetzen doppelklicken.",

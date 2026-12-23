@@ -4,6 +4,7 @@ import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { companyPath, companyUrlPattern } from "./app-paths";
 import { cloudOnly, collectPageErrors, expect, test } from "./fixtures";
 import { invokesServerAction, serverActionIds } from "./server-actions";
+import { chooseTopBarAction } from "./top-bar";
 import { createView, openShareDialog, rail, teammate } from "./view-sharing-helpers";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -184,7 +185,7 @@ test("the calendar's date sources offer connecting Google or Microsoft calendars
 }) => {
   cloudOnly("Connected calendars are part of the cloud service");
   await page.goto(companyPath(companyId, "/calendar"));
-  await page.getByRole("button", { name: englishMessages.Planner.sources, exact: true }).first().click();
+  await chooseTopBarAction(page, englishMessages.Planner.sources);
   const connectCalendar = page.locator("#planner-connect-calendar");
   await expect(connectCalendar).toBeVisible();
   await expect(connectCalendar).toHaveText(englishMessages.Planner.connectCalendar);

@@ -1,6 +1,7 @@
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { observable, runInAction, toJS } from "mobx";
+import { Sparkles } from "lucide-react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RootStore } from "@/core/stores/root.store";
 import type { RecordDto } from "@/features/records/record-model.schema";
@@ -18,6 +19,7 @@ const mocks = vi.hoisted(() => ({
   getRecordEditorAction: vi.fn(),
   readRecordDetailLayoutAction: vi.fn(),
   saveRecordDetailLayoutAction: vi.fn(),
+  recordAiAction: vi.fn(),
   report: vi.fn(),
 }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => mocks);
@@ -30,13 +32,16 @@ vi.mock("@/core/errors/client-reporter", () => ({ captureError: mocks.report }))
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/app/components/agent-chat/record-ai-action", () => ({
   RecordAiAction: () => createElement("button", { type: "button" }, "Ask AI"),
-  useRecordAiAction: () => null,
+  useRecordAiAction: mocks.recordAiAction,
 }));
+const screen = vi.hoisted(() => ({ wide: true }));
+vi.mock("@/hooks/use-media-query", () => ({ useIsWiderThan: () => screen.wide }));
 
 import { RecordEditorStore } from "../record-editor.store";
 import { RecordDetailPersonalization } from "../record-detail-personalization";
 import { RecordPageActions } from "../record-editor-actions";
 import { TopBarActionsProvider, useTopBarActions } from "@/app/components/topbar-actions-context";
+import { useEntityDetailPersonalization } from "@/components/entity-detail/entity-detail-personalization";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const views = new Set<Root>();
@@ -49,6 +54,15 @@ const nameId = presetId(companyId, "organization.name");
 function Toolbar() {
   const { actions } = useTopBarActions();
   return createElement("header", null, actions);
+}
+
+function CustomizeElsewhere() {
+  const { isPersonalizing, setIsPersonalizing } = useEntityDetailPersonalization();
+  return createElement(
+    "button",
+    { type: "button", onClick: () => setIsPersonalizing(!isPersonalizing) },
+    "Customize elsewhere",
+  );
 }
 
 function harness(readOnly = false) {
@@ -157,6 +171,7 @@ function harness(readOnly = false) {
               name: "Saved name",
               deletion: { isPreviewing: false, requestDeletion: vi.fn(), requestMany: vi.fn() },
             }),
+            createElement(CustomizeElsewhere),
           ),
         ),
       ),
@@ -181,6 +196,16 @@ function harness(readOnly = false) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+  mocks.recordAiAction.mockReturnValue(null);
+  screen.wide = true;
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 });
 afterEach(() => {
@@ -191,6 +216,7 @@ afterEach(() => {
   for (const editor of editors) editor.close();
   editors.clear();
   document.body.innerHTML = "";
+  vi.unstubAllGlobals();
 });
 
 describe("record detail personalization transaction controls", () => {
@@ -345,5 +371,48 @@ describe("record detail personalization transaction controls", () => {
     expect(h.editor.form.values[nameId]).toBe("Draft name");
     expect(h.editor.hasUnsavedChanges).toBe(true);
     expect(mocks.saveRecordDetailLayoutAction).not.toHaveBeenCalled();
+  });
+
+  it("keeps the focus on the control while it moves between the menu and a button on a phone", async () => {
+    screen.wide = false;
+    mocks.recordAiAction.mockReturnValue({
+      id: "ask-ai",
+      kind: "assistant",
+      icon: Sparkles,
+      label: "Ask AI",
+      onClick: vi.fn(),
+    });
+    const h = harness();
+    expect(document.activeElement).toBe(document.body);
+
+    act(() => {
+      h.button("Common.actions.moreActions").dispatchEvent(new MouseEvent("pointerdown", { button: 0, bubbles: true }));
+    });
+    const row = document.querySelector<HTMLElement>('[role="menuitemcheckbox"]');
+    expect(row?.textContent).toBe("EntityDetail.personalize");
+    act(() => row?.click());
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(document.activeElement).toBe(h.button("EntityDetail.donePersonalizing"));
+
+    act(() => h.button("EntityDetail.donePersonalizing").click());
+    expect(document.activeElement).toBe(h.button("Common.actions.moreActions"));
+  });
+
+  it("leaves the focus alone when customizing starts or ends away from the top bar", () => {
+    screen.wide = false;
+    const h = harness();
+    const elsewhere = h.button("Customize elsewhere");
+
+    act(() => elsewhere.click());
+    expect(h.button("EntityDetail.donePersonalizing").getAttribute("aria-pressed")).toBe("true");
+    expect(document.activeElement).toBe(document.body);
+
+    act(() => h.button("EntityDetail.donePersonalizing").focus());
+    act(() => elsewhere.focus());
+    act(() => elsewhere.click());
+    expect(h.button("EntityDetail.personalize").getAttribute("aria-pressed")).toBe("false");
+    expect(document.activeElement).toBe(elsewhere);
   });
 });

@@ -209,7 +209,7 @@ function WikiPageControls({
       {menu && (
         <ItemActionsTrigger
           className={VISIBLE_MENU_TRIGGER_CLASS}
-          label={t("DataView.moreActions")}
+          label={t("Common.actions.moreActions")}
           menu={menu}
           tooltip={false}
           trigger={<Button className="text-muted-foreground" size="icon-sm" type="button" variant="ghost" />}

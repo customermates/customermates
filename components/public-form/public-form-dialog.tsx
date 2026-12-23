@@ -16,16 +16,10 @@ import { PublicFormTabStore } from "./public-form-tab.store";
 type Props = {
   typeId: string;
   listLabel: string;
-  focusReturnTarget?: HTMLElement | null;
   onClose: () => void;
 };
 
-export const PublicFormDialog = observer(function PublicFormDialog({
-  typeId,
-  listLabel,
-  focusReturnTarget,
-  onClose,
-}: Props) {
+export const PublicFormDialog = observer(function PublicFormDialog({ typeId, listLabel, onClose }: Props) {
   const t = useTranslations();
   const store = useMemo(() => new PublicFormTabStore(typeId, publicFormTabActions), [typeId]);
   const [confirming, setConfirming] = useState(false);
@@ -42,7 +36,6 @@ export const PublicFormDialog = observer(function PublicFormDialog({
       guardsUnsavedChanges
       open
       titleInContent
-      focusReturnTarget={focusReturnTarget}
       size="3xl"
       title={title}
       onClose={requestClose}

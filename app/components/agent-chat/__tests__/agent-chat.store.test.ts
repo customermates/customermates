@@ -6955,6 +6955,7 @@ describe("AgentUiControlStore", () => {
     vi.stubGlobal("document", {
       activeElement: null,
       getElementById: vi.fn((id: string) => (rendered.has(id) ? (elements.get(id) ?? null) : null)),
+      querySelector: () => null,
     });
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
       callback(0);

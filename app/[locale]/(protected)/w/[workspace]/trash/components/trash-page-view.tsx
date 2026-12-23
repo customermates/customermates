@@ -18,7 +18,6 @@ import { resolveDataViewPageState } from "@/components/data-view/data-view-state
 import { DataViewToolbar } from "@/components/data-view/data-view-toolbar";
 import { useDataViewSync } from "@/components/data-view/use-data-view-sync";
 import { PageState } from "@/components/page-state/page-state";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -91,18 +90,19 @@ const TrashPageViewContent = observer(function TrashPageView({ initialTrash }: P
     () => (
       <DataViewToolbar
         anchorScope="trash"
-        menuItems={
-          canEmpty ? (
-            <DropdownMenuItem
-              id="trash-empty"
-              variant="destructive"
-              onSelect={() => runUserAction(() => store.requestEmpty())}
-            >
-              <Trash2 />
-
-              {t("Trash.empty")}
-            </DropdownMenuItem>
-          ) : undefined
+        menuActions={
+          canEmpty
+            ? [
+                {
+                  id: "empty",
+                  anchorId: "trash-empty",
+                  icon: Trash2,
+                  label: t("Trash.empty"),
+                  variant: "destructive",
+                  onClick: () => store.requestEmpty(),
+                },
+              ]
+            : undefined
         }
         searchLabel={t("Common.filters.searchFields.trash")}
         showDisplayOptions={false}

@@ -10,7 +10,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const testContext = vi.hoisted(() => ({ rootStore: null as unknown }));
 
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("next-intl", () => ({
+  useTranslations: () => (key: string, values?: { menu: string }) => (values ? `${key} ${values.menu}` : key),
+}));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({
   getRecordAction: vi.fn(),
   getRecordNavigationAction: vi.fn(),
@@ -135,5 +137,32 @@ describe("a tour stop whose control loses its layout", () => {
 
     expect(store.active?.targetId).toBe("widget-modal-save");
     expect(tourCard()?.textContent).toContain("3 / 3");
+  });
+});
+
+describe("a tour stop whose control is folded into a menu", () => {
+  it("names the menu to open until the control itself is on screen", async () => {
+    const hint = "AgentChat.tourUi.openMenuFirst Weitere Aktionen";
+    const menu = control("settings-members-more");
+    menu.dataset.menuAnchors = "settings-members-ask-ai settings-members-display-options";
+    menu.setAttribute("aria-label", "Weitere Aktionen");
+    const store = renderOverlay();
+
+    await act(async () => {
+      const started = store.startGuidedTour([
+        { targetId: "settings-members-display-options", note: "Choose the columns." },
+      ]);
+      await vi.advanceTimersByTimeAsync(0);
+      await started;
+    });
+
+    expect(tourCard()?.textContent).toContain(`Choose the columns.${hint}`);
+
+    control("settings-members-display-options");
+    await advance(300);
+
+    expect(tourCard()?.textContent).toContain("Choose the columns.");
+    expect(tourCard()?.textContent).not.toContain(hint);
+    act(() => store.end());
   });
 });

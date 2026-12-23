@@ -9,6 +9,7 @@ import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { RecordOperationResultSchema } from "../../features/records/record-query.schema";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { companyPath } from "./app-paths";
+import { chooseTopBarAction } from "./top-bar";
 
 async function mutate(page: Page, mutation: unknown) {
   const model = RecordModelSchema.parse(await postOk(page, "/api/v1/model/read", {}));
@@ -64,7 +65,7 @@ test("sorts a list in manual order from display options and follows placements",
 
   const sortSelect = page.getByRole("combobox", { name: englishMessages.Common.sort.field, exact: true });
   const manualOption = page.getByRole("option", { name: englishMessages.Common.sort.manual, exact: true });
-  const openAppearance = () => page.getByRole("button", { name: "Appearance", exact: true }).click();
+  const openAppearance = () => chooseTopBarAction(page, "Appearance");
   const closeAppearance = async () => {
     if (testInfo.project.name === "mobile") await page.locator('[data-slot="drawer-close"]').click();
     else await page.keyboard.press("Escape");

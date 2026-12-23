@@ -1,6 +1,7 @@
 import { test, expect, collectPageErrors } from "./fixtures";
 import { saveViewChanges } from "./view-changes";
 import { openItemMenu } from "./item-actions";
+import { chooseTopBarAction } from "./top-bar";
 import type { Request } from "@playwright/test";
 import { presetId } from "../../features/records/crm-preset";
 import { companyPath } from "./app-paths";
@@ -42,7 +43,7 @@ test("moves a board card with the keyboard and restores relationship and date gr
     typeId,
   ]);
   const recordId = created.rows[0].id as string;
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.locator("#records-layout-board").click();
   await page.getByRole("combobox", { name: "Group By", exact: true }).click();
   await page.getByRole("option", { name: "Stage", exact: true }).click();
@@ -80,7 +81,7 @@ test("moves a board card with the keyboard and restores relationship and date gr
   await expect(card).toBeFocused();
   await expect.poll(() => pending.size).toBe(0);
   await card.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.getByRole("combobox", { name: "Group By", exact: true }).click();
   await page.getByRole("option", { name: "Organizations", exact: true }).click();
   await closeAppearance();
@@ -101,7 +102,7 @@ test("moves a board card with the keyboard and restores relationship and date gr
   await page.reload();
   await expect(page.locator('[data-slot="kanban-root"]')).toContainText("Example organization");
   await expect(card).toBeVisible();
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.getByRole("combobox", { name: "Group By", exact: true }).click();
   await page.getByRole("option", { name: "Created at · Month", exact: true }).click();
   await closeAppearance();

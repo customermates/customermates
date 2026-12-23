@@ -8,6 +8,7 @@ import {
   editFormattedText,
 } from "./record-rows";
 import { applyPaletteSearch, clearPaletteSearch } from "./filter-palette";
+import { chooseTopBarAction } from "./top-bar";
 import { presetId } from "../../features/records/crm-preset";
 import { serializeJSONToMarkdown } from "@/components/editor/editor.utils";
 import { expectHydrated } from "./workspace-switching";
@@ -108,7 +109,7 @@ test("edits two formatted text fields inline in the overview, collapses long tex
   await drawer.getByRole("button", { name: "Save", exact: true }).click();
   await expect(drawer).not.toBeVisible();
 
-  await page.locator("#records-display-options").click();
+  await chooseTopBarAction(page, "Appearance");
   for (const label of ["Notes", "Summary"])
     await page.getByRole("checkbox", { name: label, exact: true }).check();
   await page.keyboard.press("Escape");
@@ -179,7 +180,7 @@ test("edits two formatted text fields inline in the overview, collapses long tex
   await expect(card).toBeVisible();
   await expect(card.locator("[data-card-excerpt]")).toHaveCount(0);
   await expect(card).not.toContainText("Budget approved");
-  await page.locator("#records-display-options").click();
+  await chooseTopBarAction(page, "Appearance");
   await page.getByRole("checkbox", { name: "Notes", exact: true }).check();
   await page.keyboard.press("Escape");
   const excerpt = card.locator("[data-card-excerpt]");

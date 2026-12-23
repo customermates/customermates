@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, type MouseEvent } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
@@ -10,6 +10,7 @@ import type { useRecordDeletion } from "./use-record-deletion";
 import { AppModalActionRail, type AppModalActionProps } from "@/components/modal/app-modal-action";
 import { useRecordAiAction } from "@/app/components/agent-chat/record-ai-action";
 import { TopBarActionButtons } from "@/components/shared/top-bar-action-buttons";
+import { findAnchorElement } from "@/components/shared/top-bar-anchor";
 import { useSetTopBarActions } from "@/app/components/topbar-actions-context";
 import { cloudOnly } from "./record-offers";
 import {
@@ -31,6 +32,8 @@ type HeaderActionProps = HeaderProps & {
   layout: RecordDetailLayoutState | null;
   onOpenPage?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
+
+const CUSTOMIZE_ANCHOR_ID = "record-customize";
 
 function useTrashedRecordActions(store: RecordEditorStore, name: string): AppModalActionProps[] {
   const t = useTranslations();
@@ -142,12 +145,34 @@ export const RecordHeaderActions = observer(function RecordHeaderActions({
 });
 
 const RecordTopBarActions = observer(function RecordTopBarActions(props: HeaderActionProps) {
+  const customizing = props.layout?.isPersonalizing === true;
+  const wasCustomizing = useRef(customizing);
+  const hadFocus = useRef(false);
+  const actions = useRecordHeaderActions(props).map((action) =>
+    action.id === "customize" ? { ...action, anchorId: CUSTOMIZE_ANCHOR_ID } : action,
+  );
+
+  useEffect(() => {
+    if (wasCustomizing.current === customizing) return;
+    wasCustomizing.current = customizing;
+    if (hadFocus.current && document.activeElement === document.body) findAnchorElement(CUSTOMIZE_ANCHOR_ID)?.focus();
+  }, [customizing]);
+
   return (
-    <>
-      <TopBarActionButtons actions={useRecordHeaderActions(props)} />
+    <div
+      data-record-page-actions
+      className="flex items-center gap-1"
+      onBlur={() => {
+        hadFocus.current = false;
+      }}
+      onFocus={() => {
+        hadFocus.current = true;
+      }}
+    >
+      <TopBarActionButtons actions={actions} />
 
       {props.layout && <RecordDetailLayoutStatus {...props.layout} />}
-    </>
+    </div>
   );
 });
 
@@ -163,11 +188,7 @@ export const RecordPageActions = observer(function RecordPageActions(props: Head
   const { store, name, deletion } = props;
   const layout = useRecordDetailLayout();
   const actions = useMemo(
-    () => (
-      <div data-record-page-actions className="flex items-center gap-1">
-        <RecordTopBarActions deletion={deletion} layout={layout} name={name} store={store} />
-      </div>
-    ),
+    () => <RecordTopBarActions deletion={deletion} layout={layout} name={name} store={store} />,
     [deletion, layout, name, store],
   );
   useSetTopBarActions(actions);

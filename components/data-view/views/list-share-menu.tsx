@@ -4,23 +4,17 @@ import type { BaseDataViewStore, HasId } from "@/core/base/base-data-view.store"
 import type { DataViewChipDto } from "@/core/data-view/data-view-state.schema";
 import type { PublicFormDto } from "@/features/public-form/public-form.schema";
 
-import { ClipboardList, Link2, Share2, Users } from "lucide-react";
+import { ClipboardList, Link2, Users } from "lucide-react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { PublicFormDialog } from "@/components/public-form/public-form-dialog";
 import { publicFormTabActions } from "@/components/public-form/public-form-actions-adapter";
-import { Button } from "@/components/ui/button";
-import { useAfterOverlayClose } from "@/components/ui/use-after-overlay-close";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { useAfterTopBarMenu } from "@/components/shared/top-bar-menu";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { reportApplicationError } from "@/core/errors/report-application-error";
 import { copyToClipboard } from "@/core/utils/clipboard";
 
@@ -106,98 +100,75 @@ const PublicFormItems = observer(function PublicFormItems({ typeId, onOpen }: { 
   );
 });
 
-type Props<E extends HasId> = {
+export type ListShareTarget = { kind: "form" } | { kind: "view"; viewId: string; link: string };
+
+export const ListShareRows = observer(function ListShareRows<E extends HasId>({
+  store,
+  typeId,
+  onShare,
+}: {
   store: BaseDataViewStore<E>;
   typeId: string;
-  listLabel: string;
-};
-
-export const ListShareMenu = observer(function ListShareMenu<E extends HasId>({ store, typeId, listLabel }: Props<E>) {
+  onShare: (target: ListShareTarget) => void;
+}) {
   const t = useTranslations();
   const pathname = usePathname();
-  const [formOpen, setFormOpen] = useState(false);
-  const [shareTarget, setShareTarget] = useState<{ viewId: string; link: string } | null>(null);
-  const { defer, onCloseAutoFocus: openPendingOverlay } = useAfterOverlayClose();
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const afterClose = useAfterTopBarMenu();
   const view = shareableView(store.views, store.activeViewKey);
-  if (!store.isReady) return null;
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            ref={triggerRef}
-            aria-label={t("DataView.share.menu")}
-            className="h-8"
-            data-slot="top-bar-action"
-            id="records-share"
-            size="sm"
-            type="button"
-            variant="secondary"
-          >
-            <Share2 aria-hidden className="size-3.5" />
+      <PublicFormItems typeId={typeId} onOpen={() => afterClose(() => onShare({ kind: "form" }))} />
 
-            <span className="hidden sm:inline">{t("DataView.share.menu")}</span>
-          </Button>
-        </DropdownMenuTrigger>
+      <DropdownMenuItem
+        data-share-view=""
+        disabled={!view}
+        onSelect={() => {
+          if (!view) return;
+          const link = viewLink(
+            store.viewPathname ?? pathname,
+            view.id,
+            store.viewPathname ? surfaceKeyOf(store) : undefined,
+          );
+          afterClose(() => onShare({ kind: "view", viewId: view.id, link }));
+        }}
+      >
+        <Users className="size-4" />
 
-        <DropdownMenuContent
-          align="end"
-          aria-labelledby="records-share"
-          className="w-80 max-w-[calc(100dvw-2rem)]"
-          onCloseAutoFocus={openPendingOverlay}
-        >
-          <PublicFormItems
-            typeId={typeId}
-            onOpen={() => {
-              defer(() => setFormOpen(true));
-            }}
-          />
-
-          <DropdownMenuItem
-            data-share-view=""
-            disabled={!view}
-            onSelect={() => {
-              if (!view) return;
-              const link = viewLink(
-                store.viewPathname ?? pathname,
-                view.id,
-                store.viewPathname ? surfaceKeyOf(store) : undefined,
-              );
-              defer(() => setShareTarget({ viewId: view.id, link }));
-            }}
-          >
-            <Users className="size-4" />
-
-            <MenuRow
-              description={view ? view.name : t("DataView.share.saveViewFirst")}
-              title={t("DataView.share.thisView")}
-            />
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      {formOpen ? (
-        <PublicFormDialog
-          focusReturnTarget={triggerRef.current}
-          listLabel={listLabel}
-          typeId={typeId}
-          onClose={() => setFormOpen(false)}
+        <MenuRow
+          description={view ? view.name : t("DataView.share.saveViewFirst")}
+          title={t("DataView.share.thisView")}
         />
-      ) : null}
-
-      {shareTarget ? (
-        <ShareViewDialog
-          kind="list"
-          link={shareTarget.link}
-          view={store.views.find((candidate) => candidate.id === shareTarget.viewId) ?? null}
-          onOpenChange={(next) => {
-            if (!next) setShareTarget(null);
-          }}
-          onShared={() => store.refresh()}
-        />
-      ) : null}
+      </DropdownMenuItem>
     </>
+  );
+});
+
+export const ListShareDialogs = observer(function ListShareDialogs<E extends HasId>({
+  store,
+  typeId,
+  listLabel,
+  target,
+  onClose,
+}: {
+  store: BaseDataViewStore<E>;
+  typeId: string;
+  listLabel: string;
+  target: ListShareTarget | null;
+  onClose: () => void;
+}) {
+  if (!target) return null;
+  if (target.kind === "form") return <PublicFormDialog listLabel={listLabel} typeId={typeId} onClose={onClose} />;
+
+  return (
+    <ShareViewDialog
+      kind="list"
+      link={target.link}
+      view={store.views.find((candidate) => candidate.id === target.viewId) ?? null}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      onShared={() => store.refresh()}
+    />
   );
 });

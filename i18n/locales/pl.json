@@ -795,6 +795,7 @@
       "skip": "Pomiń"
     },
     "tourUi": {
+      "openMenuFirst": "Najpierw otwórz menu „{menu}”.",
       "title": "Przewodnik po aplikacji"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Rozwiń",
       "jumpToLatest": "Przejdź do najnowszych",
       "loadMore": "Załaduj więcej",
+      "moreActions": "Więcej działań",
       "open": "Otwórz",
       "openApp": "Otwórz aplikację",
       "openInNewTab": "Otwórz w nowej karcie",
@@ -3332,7 +3334,6 @@
     "hideColumn": "Ukryj kolumnę",
     "hideEmptyColumns": "Ukryj puste kolumny",
     "kanbanCount": "{count, plural, one {# {singular}} few {{plural}: #} many {{plural}: #} other {{plural}: #}}",
-    "moreActions": "Więcej działań",
     "noValue": "Brak wartości",
     "resizeColumn": "Zmień szerokość kolumny {column}. Przeciągnij lub użyj klawiszy strzałek; stuknij dwukrotnie lub naciśnij Enter, aby zresetować.",
     "resizeHint": "Przeciągnij, aby zmienić szerokość. Kliknij dwukrotnie, aby zresetować.",

@@ -389,7 +389,7 @@ describe("Knowledge Base page sheet", () => {
       const title = container.querySelector('[data-wiki-page-title][role="heading"]');
       expect(title?.getAttribute("aria-level")).toBe("2");
       expect(title?.querySelector('[data-form-input="title"]')).not.toBeNull();
-      expect(container.querySelector("[data-menu]")?.getAttribute("data-menu")).toBe("DataView.moreActions");
+      expect(container.querySelector("[data-menu]")?.getAttribute("data-menu")).toBe("Common.actions.moreActions");
       expect(menuIds(container)).toEqual(["pin", "copy-link", "settings", "verify", "delete"]);
       expect(container.querySelector("[data-editor]")?.getAttribute("data-readonly")).toBe("false");
       expect(container.querySelector("[data-unsaved-bar]")).not.toBeNull();

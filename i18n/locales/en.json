@@ -795,6 +795,7 @@
       "skip": "Skip"
     },
     "tourUi": {
+      "openMenuFirst": "Open the menu “{menu}” first.",
       "title": "Guided tour"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Expand",
       "jumpToLatest": "Jump to latest",
       "loadMore": "Load more",
+      "moreActions": "More actions",
       "open": "Open",
       "openApp": "Open app",
       "openInNewTab": "Open in new tab",
@@ -3332,7 +3334,6 @@
     "hideColumn": "Hide column",
     "hideEmptyColumns": "Hide empty columns",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "More actions",
     "noValue": "No value",
     "resizeColumn": "Resize {column} column. Drag or use arrow keys to resize; double-tap or press Enter to reset.",
     "resizeHint": "Drag to resize. Double-click to reset.",

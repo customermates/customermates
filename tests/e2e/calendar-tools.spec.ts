@@ -9,6 +9,7 @@ import { test, expect, collectPageErrors } from "./fixtures";
 import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
+import { chooseTopBarAction } from "./top-bar";
 
 test("an agent sets the Calendar page over MCP, the page shows it, and reset returns to the derived default", async ({
   page,
@@ -96,7 +97,7 @@ test("an agent sets the Calendar page over MCP, the page shows it, and reset ret
     await expect(
       calendar.locator(`[data-calendar-entry="${sourceId}:${created.refs[0].recordId}"]`).first(),
     ).toBeVisible();
-    await page.getByRole("button", { name: "Date sources", exact: true }).click();
+    await chooseTopBarAction(page, "Date sources");
     const sources = page.getByRole("dialog", { name: "Date sources", exact: true });
     await expect(sources.locator("[data-planner-source]")).toHaveCount(1);
     await expect(sources.getByRole("checkbox", { name: "Organizations · Due on", exact: true })).toBeChecked();
@@ -105,7 +106,7 @@ test("an agent sets the Calendar page over MCP, the page shows it, and reset ret
     const reset = await call({ action: "reset" });
     expect(reset).toMatchObject({ saved: false, config: initial.config });
     await page.reload();
-    await page.getByRole("button", { name: "Date sources", exact: true }).click();
+    await chooseTopBarAction(page, "Date sources");
     await expect(sources.locator("[data-planner-source]")).toHaveCount(initial.config?.sources.length ?? 0);
     const saved = await database.query(
       'SELECT settings FROM "P13n" WHERE "companyId"=$1 AND "userId"=$2 AND "p13nId"=$3',

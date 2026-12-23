@@ -13,6 +13,7 @@ import { test, expect, collectPageErrors, desktopOnly } from "./fixtures";
 import { saveViewChanges } from "./view-changes";
 import { openRecordDetails, recordItem } from "./record-rows";
 import { openFilterPalette } from "./filter-palette";
+import { chooseTopBarAction } from "./top-bar";
 import { expectHydrated } from "./workspace-switching";
 
 test("creates a custom list and field through the UI, then persists a decimal record across reloads", async ({
@@ -142,7 +143,7 @@ test("creates a custom list and field through the UI, then persists a decimal re
       )
     ).rows[0];
   if (!testInfo.project.use.isMobile) await expect(budgetColumn()).toBeVisible();
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await expect(page.getByText(englishMessages.DataView.summaries, { exact: true })).toHaveCount(0);
   await page.getByRole("combobox", { name: "Group By", exact: true }).click();
   await page.getByRole("option", { name: "Assigned to", exact: true }).click();
@@ -166,7 +167,7 @@ test("creates a custom list and field through the UI, then persists a decimal re
     .toEqual({ field: "system:assignedTo", summaries: [{ fieldId: expect.any(String), aggregation: "sum" }] });
   const budgetId = (await savedState()).grouping.summaries[0].fieldId as string;
   await expect.poll(async () => (await savedState())?.hiddenColumns).toEqual([budgetId]);
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.getByRole("checkbox", { name: "Budget", exact: true }).check();
   await page.keyboard.press("Escape");
   await expect(page.locator('[data-slot="popover-content"]')).toHaveCount(0);
@@ -176,13 +177,13 @@ test("creates a custom list and field through the UI, then persists a decimal re
   await page.reload();
   if (!testInfo.project.use.isMobile) await expect(budgetColumn()).toBeVisible();
   if (!testInfo.project.use.isMobile) await expect(budgetSummary).toBeVisible();
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await page.getByRole("button", { name: englishMessages.RecordModel.resetLayout, exact: true }).click();
   await expect(budgetSummary).toHaveCount(0);
   if (!testInfo.project.use.isMobile) await expect(budgetColumn()).toBeVisible();
   await expect(page.getByRole("checkbox", { name: "Budget", exact: true })).toHaveCount(0);
   await expect.poll(async () => (await savedState())?.grouping ?? null).toBeNull();
-  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await chooseTopBarAction(page, "Appearance");
   await expect(page.getByRole("checkbox", { name: "Budget", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: englishMessages.RecordModel.resetLayout, exact: true })).toHaveCount(0);
   await page.keyboard.press("Escape");

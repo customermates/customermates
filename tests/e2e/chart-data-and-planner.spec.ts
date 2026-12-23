@@ -5,6 +5,7 @@ import { e2eAppMode, expectHydrated } from "./workspace-switching";
 import germanMessages from "../../i18n/locales/de.json" with { type: "json" };
 import { appPath } from "./app-paths";
 import { DEMO_COMPANY_ID, DEMO_MEMBERS, DEMO_SLUG, demoId, expect, test } from "./demo-seed";
+import { chooseTopBarAction } from "./top-bar";
 
 test("chart bars open their records and carry the same selection to the overview list", async ({
   page,
@@ -86,7 +87,7 @@ test("combined calendar adds two lists, toggles sources, opens records, exports 
       );
     await page.goto(appPath(DEMO_SLUG, "/calendar"));
     await expect(page.locator("[data-planner-page]")).toBeVisible();
-    await page.getByRole("button", { name: "Date sources", exact: true }).click();
+    await chooseTopBarAction(page, "Date sources");
     const defaults = page.getByRole("dialog", { name: "Date sources", exact: true });
     await expect(defaults.getByRole("checkbox", { name: "Tasks · Due date", exact: true })).toBeChecked();
     await defaults.getByRole("button", { name: "Close", exact: true }).click();
@@ -120,7 +121,7 @@ test("combined calendar adds two lists, toggles sources, opens records, exports 
     }
     await add("Deals", "Expected close");
     await add("Tasks", "Due date");
-    await page.getByRole("button", { name: "Date sources", exact: true }).click();
+    await chooseTopBarAction(page, "Date sources");
     const sources = page.getByRole("dialog", { name: "Date sources", exact: true });
     await expect(sources.locator("[data-planner-source]")).toHaveCount(2);
 
@@ -175,10 +176,10 @@ test("combined calendar adds two lists, toggles sources, opens records, exports 
       })
       .toEqual({ mode: "month", calendars: e2eAppMode() === "self-hosted" ? 0 : 1, enabled: 2 });
     await page.reload();
-    await page.getByRole("button", { name: "Date sources", exact: true }).click();
+    await chooseTopBarAction(page, "Date sources");
     await expect(sources.locator("[data-planner-source]")).toHaveCount(2);
     await sources.getByRole("button", { name: "Close", exact: true }).click();
-    await page.getByRole("button", { name: "Export & subscribe", exact: true }).click();
+    await chooseTopBarAction(page, "Export & subscribe");
     const sync = page.getByRole("dialog", { name: "Export & subscribe", exact: true });
     const downloaded = page.waitForEvent("download");
     await sync.getByRole("button", { name: "Download .ics", exact: true }).click();

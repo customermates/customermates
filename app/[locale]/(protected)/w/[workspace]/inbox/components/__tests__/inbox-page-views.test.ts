@@ -12,6 +12,7 @@ import { MessagingProvider, MessagingThreadState, MessagingThreadType } from "@/
 const harness = vi.hoisted(() => ({
   ensureLoaded: vi.fn(),
   getRootStore: vi.fn(),
+  isMobile: false,
   loadOlderMessages: vi.fn(),
   pageStateProps: vi.fn(),
   replace: vi.fn(),
@@ -49,8 +50,15 @@ vi.mock("@/core/stores/root-store.provider", () => ({
 
 vi.mock("@/components/data-view/use-data-view-sync", () => ({ useDataViewSync: vi.fn() }));
 
+vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => harness.isMobile }));
+
 vi.mock("@/components/data-view/data-view-toolbar", () => ({
-  DataViewToolbar: () => createElement("div", { "data-data-view-toolbar": true }),
+  DataViewToolbar: ({ actions }: { actions: { id: string; label: string }[] }) =>
+    createElement(
+      "div",
+      { "data-data-view-toolbar": true },
+      actions.map(({ id, label }) => createElement("span", { key: id }, label)),
+    ),
 }));
 
 vi.mock("@/components/data-view/header/pagination", () => ({
@@ -217,6 +225,7 @@ function latestTopBar() {
 describe("Inbox page-state owners", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    harness.isMobile = false;
     harness.search = "";
   });
 
@@ -322,6 +331,19 @@ describe("Inbox page-state owners", () => {
 
     renderInboxList("ready", { draftCount: 3, locked: true, withItem: true });
     expect(latestTopBar()).toBeNull();
+  });
+
+  it("moves the channels into the toolbar's actions on a phone while drafts wait", () => {
+    harness.isMobile = true;
+    renderInboxList("ready", { withItem: true });
+    const channels = /href="[^"]*connections"[^>]*>/;
+    expect(renderToStaticMarkup(latestTopBar() as ReactElement)).toMatch(channels);
+
+    renderInboxList("ready", { draftCount: 3, withItem: true });
+    const waiting = renderToStaticMarkup(latestTopBar() as ReactElement);
+    expect(waiting).toContain('id="inbox-review-drafts"');
+    expect(waiting).not.toMatch(channels);
+    expect(waiting).toContain("<span>Common.actions.refresh</span><span>ConnectedAccountsCard.title</span>");
   });
 
   it("offers Refresh only to a role with Manage on Inbox messages", () => {

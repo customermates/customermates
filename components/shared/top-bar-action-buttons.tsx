@@ -3,13 +3,24 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
-import { LoaderCircle, Plus } from "lucide-react";
+import { useId } from "react";
+import { LoaderCircle, MoreHorizontal, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { orderAppModalActions, type AppModalActionProps } from "@/components/modal/app-modal-action";
+import { menuAnchors } from "@/components/shared/top-bar-anchor";
+import {
+  TopBarCount,
+  TopBarMark,
+  TopBarMenu,
+  TopBarMenuRows,
+  isMarkedTopBarAction,
+  type TopBarMenuAction,
+} from "@/components/shared/top-bar-menu";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { IntlLink } from "@/i18n/navigation";
 
 type TopBarIndicatorButtonProps = Omit<ComponentProps<typeof Button>, "children" | "size" | "variant"> & {
@@ -36,16 +47,7 @@ export function TopBarIndicatorButton({
     >
       <Icon className="size-3.5" />
 
-      {active && (
-        <span
-          aria-hidden="true"
-          className={
-            compact
-              ? "absolute right-1.5 top-1.5 size-2 rounded-full bg-primary"
-              : "absolute -right-0.5 -top-0.5 size-2 rounded-full bg-primary"
-          }
-        />
-      )}
+      {active && <TopBarMark className={compact ? "absolute right-1.5 top-1.5" : "absolute -right-0.5 -top-0.5"} />}
     </Button>
   );
 }
@@ -112,8 +114,21 @@ export function TopBarActionButton({ action }: { action: AppModalActionProps }) 
   );
 }
 
-export function TopBarActionButtons({ actions }: { actions: readonly AppModalActionProps[] }) {
-  return orderAppModalActions(actions).map((action) => <TopBarActionButton key={action.id} action={action} />);
+export function TopBarActionButtons({ actions, main }: { actions: readonly AppModalActionProps[]; main?: string }) {
+  const isMobile = useIsMobile();
+  const ordered = orderAppModalActions(actions);
+  if (!isMobile || ordered.length <= 2)
+    return ordered.map((action) => <TopBarActionButton key={action.id} action={action} />);
+
+  const shown = ordered.find((action) => action.id === main) ?? ordered[0];
+  const rows = ordered.filter((action) => action !== shown);
+  const button = <TopBarActionButton key={shown.id} action={shown} />;
+  const more = (
+    <TopBarMoreButton key="more" rows={rows}>
+      <TopBarMenuRows actions={rows} />
+    </TopBarMoreButton>
+  );
+  return shown === ordered[0] ? [button, more] : [more, button];
 }
 
 export function TopBarPrimaryButton({
@@ -133,18 +148,14 @@ export function TopBarPrimaryButton({
   count?: number;
   disabled?: boolean;
   variant?: "default" | "secondary";
-} & ({ onClick: () => void } | { href: string } | { menu: ReactNode })) {
+} & ({ onClick: () => void } | { href: string } | { menu: ReactNode; menuClassName?: string })) {
   const content = (
     <>
       {leading ?? <Icon aria-hidden className="size-3.5" />}
 
       <span className="hidden sm:inline">{label}</span>
 
-      {count ? (
-        <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-warning/25 px-1.5 text-[11px] font-medium text-warning-soft-foreground tabular-nums">
-          {count}
-        </span>
-      ) : null}
+      {count ? <TopBarCount count={count} /> : null}
     </>
   );
 
@@ -177,15 +188,26 @@ export function TopBarPrimaryButton({
   if (!("menu" in target)) return button;
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
-
-      <DropdownMenuContent align="end" aria-labelledby={anchorId}>
-        {target.menu}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <TopBarMenu button={button} className={target.menuClassName} labelledBy={anchorId}>
+      {target.menu}
+    </TopBarMenu>
   );
 }
+
+type TopBarMenuButtonProps = {
+  icon: LucideIcon;
+  label: string;
+  anchorId?: string;
+  busy?: boolean;
+  disabled?: boolean;
+  marked?: boolean;
+  menuClassName?: string;
+  primary?: boolean;
+  children: ReactNode;
+  "data-menu-anchors"?: string;
+  "data-transfer-menu"?: string;
+  "data-thread-folder-move"?: boolean;
+};
 
 export function TopBarMenuButton({
   icon: Icon,
@@ -193,51 +215,60 @@ export function TopBarMenuButton({
   anchorId,
   busy = false,
   disabled = false,
+  marked = false,
+  menuClassName,
   primary = false,
   children,
   ...props
-}: {
-  icon: LucideIcon;
-  label: string;
-  anchorId?: string;
-  busy?: boolean;
-  disabled?: boolean;
-  primary?: boolean;
-  children: ReactNode;
-  "data-transfer-menu"?: string;
-  "data-thread-folder-move"?: boolean;
-}) {
+}: TopBarMenuButtonProps) {
+  const ownId = useId();
+  const id = anchorId ?? ownId;
   const ActiveIcon = busy ? LoaderCircle : Icon;
 
   return (
-    <DropdownMenu>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DropdownMenuTrigger asChild>
-            <Button
-              aria-label={label}
-              className="h-8"
-              data-slot="top-bar-action"
-              disabled={busy || disabled}
-              id={anchorId}
-              size={primary ? "sm" : "icon-sm"}
-              type="button"
-              variant={primary ? "default" : "secondary"}
-              {...props}
-            >
-              <ActiveIcon aria-hidden className={busy ? "size-4 animate-spin" : primary ? "size-3.5" : "size-4"} />
+    <TopBarMenu
+      button={
+        <Button
+          aria-label={label}
+          className={marked ? "relative h-8" : "h-8"}
+          data-slot="top-bar-action"
+          disabled={disabled}
+          id={id}
+          size={primary ? "sm" : "icon-sm"}
+          type="button"
+          variant={primary ? "default" : "secondary"}
+          {...props}
+        >
+          <ActiveIcon aria-hidden className={busy ? "size-4 animate-spin" : primary ? "size-3.5" : "size-4"} />
 
-              {primary && <span className="hidden sm:inline">{label}</span>}
-            </Button>
-          </DropdownMenuTrigger>
-        </TooltipTrigger>
+          {primary && <span className="hidden sm:inline">{label}</span>}
 
-        <TooltipContent>{label}</TooltipContent>
-      </Tooltip>
+          {marked && <TopBarMark className="absolute -right-0.5 -top-0.5" />}
+        </Button>
+      }
+      className={menuClassName}
+      labelledBy={id}
+      tooltip={label}
+    >
+      {children}
+    </TopBarMenu>
+  );
+}
 
-      <DropdownMenuContent align="end" aria-labelledby={anchorId}>
-        {children}
-      </DropdownMenuContent>
-    </DropdownMenu>
+export function TopBarMoreButton({
+  rows,
+  busy = false,
+  ...props
+}: Omit<TopBarMenuButtonProps, "icon" | "label" | "marked"> & { rows: readonly TopBarMenuAction[] }) {
+  const t = useTranslations();
+  return (
+    <TopBarMenuButton
+      busy={busy || rows.some((row) => row.busy)}
+      data-menu-anchors={menuAnchors(rows)}
+      icon={MoreHorizontal}
+      label={t("Common.actions.moreActions")}
+      marked={rows.some((row) => isMarkedTopBarAction(row) || row.count)}
+      {...props}
+    />
   );
 }

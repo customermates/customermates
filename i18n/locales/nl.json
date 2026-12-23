@@ -795,6 +795,7 @@
       "skip": "Overslaan"
     },
     "tourUi": {
+      "openMenuFirst": "Open eerst het menu “{menu}”.",
       "title": "Rondleiding"
     },
     "ui": {
@@ -1836,6 +1837,7 @@
       "expand": "Uitvouwen",
       "jumpToLatest": "Naar het nieuwste",
       "loadMore": "Meer laden",
+      "moreActions": "Meer acties",
       "open": "Openen",
       "openApp": "App openen",
       "openInNewTab": "Openen in nieuw tabblad",
@@ -3332,7 +3334,6 @@
     "hideColumn": "Kolom verbergen",
     "hideEmptyColumns": "Lege kolommen verbergen",
     "kanbanCount": "{count, plural, one {# {singular}} other {# {plural}}}",
-    "moreActions": "Meer acties",
     "noValue": "Geen waarde",
     "resizeColumn": "Formaat van kolom {column} wijzigen. Sleep of gebruik de pijltoetsen om het formaat te wijzigen; dubbeltik of druk op Enter om te resetten.",
     "resizeHint": "Sleep om het formaat te wijzigen. Dubbelklik om te resetten.",
