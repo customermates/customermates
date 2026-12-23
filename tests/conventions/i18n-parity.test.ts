@@ -7,7 +7,13 @@ import { describe, expect, it } from "vitest";
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 import { unreviewedExceptionAdditions } from "./exception-membership";
 
-import { APP_LOCALES, CONTENT_LOCALES, DEFAULT_LOCALE, ROUTING_LOCALES } from "@/i18n/locale-registry";
+import {
+  APP_LOCALES,
+  CONTENT_LOCALES,
+  DEFAULT_LOCALE,
+  ROUTING_LOCALES,
+  isMarketingPathPublished,
+} from "@/i18n/locale-registry";
 
 const PRODUCT_NAMES = [
   "ChatGPT",
@@ -583,8 +589,12 @@ describe("i18n parity", () => {
         const localeDir = join(REPO_ROOT, "content", collection, locale);
         const localeFiles = new Set(existsSync(localeDir) ? listContentFiles(localeDir) : []);
 
-        for (const file of referenceFiles)
-          if (!localeFiles.has(file)) problems.push(`content/${collection}/${locale} is missing ${file}`);
+        for (const file of referenceFiles) {
+          const isPublished =
+            collection !== "blog-posts" || isMarketingPathPublished(locale, `/blog/${basename(file, ".mdx")}`);
+          if (isPublished && !localeFiles.has(file))
+            problems.push(`content/${collection}/${locale} is missing ${file}`);
+        }
 
         for (const file of localeFiles) {
           if (!referenceFiles.has(file))
