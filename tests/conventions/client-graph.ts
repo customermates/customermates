@@ -42,26 +42,23 @@ function resolveImport(specifier: string, fromFile: string): string | null {
 
 type Edge = { specifier: string; typeOnly: boolean; dynamic: boolean };
 
+const NAMED_FROM = /(import\s[^"']*?|export\s+(?:type\s+)?(?:\*[^"'{;]*|\{[^}]*\}))\s*from\s*["']([^"']+)["']/u;
+const UNNAMED_IMPORT = /import\s*["']([^"']+)["']/u;
+
+function isTypeOnly(statement: string): boolean {
+  if (/^\w+\s+type\s/u.test(statement)) return true;
+  const names = /^\w+\s*\{([^}]*)\}$/u.exec(statement)?.[1].split(",") ?? [];
+  const given = names.map((name) => name.trim()).filter(Boolean);
+  return given.length > 0 && given.every((name) => name.startsWith("type "));
+}
+
 function edges(file: string): Edge[] {
   const source = read(file);
   const found: Edge[] = [];
-  const statement = /import\s+(type\s+)?([\s\S]*?)\s*from\s*["']([^"']+)["']|import\s*["']([^"']+)["']/gu;
+  const statement = new RegExp(`${NAMED_FROM.source}|${UNNAMED_IMPORT.source}`, "gu");
   let match: RegExpExecArray | null;
-  while ((match = statement.exec(source)) !== null) {
-    const specifier = match[3] ?? match[4];
-    if (!specifier) continue;
-    const clause = match[2] ?? "";
-    let typeOnly = Boolean(match[1]);
-    if (!typeOnly && clause.trim().startsWith("{") && clause.includes("type ")) {
-      const names = clause
-        .replace(/[{}]/gu, "")
-        .split(",")
-        .map((name) => name.trim())
-        .filter(Boolean);
-      typeOnly = names.length > 0 && names.every((name) => name.startsWith("type "));
-    }
-    found.push({ specifier, typeOnly, dynamic: false });
-  }
+  while ((match = statement.exec(source)) !== null)
+    found.push({ specifier: match[2] ?? match[3], typeOnly: isTypeOnly(match[1] ?? ""), dynamic: false });
   const lazy = /\bimport\(\s*["']([^"']+)["']\s*\)/gu;
   while ((match = lazy.exec(source)) !== null) found.push({ specifier: match[1], typeOnly: false, dynamic: true });
   return found;

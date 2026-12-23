@@ -75,7 +75,7 @@ On a self-hosted instance (`APP_MODE=self-hosted`) `robots.txt` disallows every 
 ## Design system
 
 - Tailwind v4 tokens in `styles/globals.css` are authoritative, with the token scale explained in the comment block there. `cn()` is in `core/utils/cn.ts`; primitives in `components/ui`. Use full class literals so Tailwind can discover them.
-- `protected-shell.tsx` imports the style sheets of the parts it loads after the page (`editor.scss`). A sheet that such a part brings along itself is still loading when somebody leaves the page at once, and WebKit reports that as an unhandled rejection.
+- `protected-shell.tsx` imports the style sheets of the parts it loads after the page (`editor.scss`; `shell-style-sheets.test.ts`). A sheet that such a part brings along itself is still loading when somebody leaves the page at once, and WebKit reports that as an unhandled rejection.
 - Fill says which plane, border says where it ends, a translucent wash says state. Nothing interactive is darker at rest than the surface beneath it; recession means read-only or disabled. Washes are for state (hover, selection), never resting elevation. Borders do delineation and affordance only; action importance comes from variants (primary, neutral, destructive, ghost).
 - `tailwind-merge` resolves conflicts only within one modifier, so a bare `border` does not override `last:border-b-0`, and overriding a background does not displace `hover:` counterparts.
 - `useMediaQuery` (`hooks/use-media-query.ts`) returns `true` on the server and during hydration, so `useIsMobile()` is `false` in the server render and the desktop layout renders first.
