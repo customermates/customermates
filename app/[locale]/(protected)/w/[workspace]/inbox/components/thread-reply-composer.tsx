@@ -552,7 +552,7 @@ export const ThreadReplyComposer = observer(
                 </Button>
               </PopoverTrigger>
 
-              <PopoverContent align="start" className="w-auto p-1.5">
+              <PopoverContent align="start" aria-label={t("Inbox.compose.emojiPicker")} className="w-auto p-1.5">
                 <div className="grid grid-cols-8 gap-0.5">
                   {COMPOSER_EMOJIS.map((emoji) => (
                     <button

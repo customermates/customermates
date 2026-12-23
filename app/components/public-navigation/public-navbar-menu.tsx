@@ -612,6 +612,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
             }}
             onMouseEnter={cancelScheduledClose}
             onMouseLeave={scheduleClose}
+            onOpenAutoFocus={(event) => event.preventDefault()}
             onPointerDown={() => {
               keyboardNavigationRef.current = false;
             }}

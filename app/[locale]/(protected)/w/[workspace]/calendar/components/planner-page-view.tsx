@@ -37,6 +37,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
+import { usableOverlayFocusTarget } from "@/components/ui/overlay-focus-target";
 import {
   Popover,
   PopoverAnchor,
@@ -45,6 +46,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return";
 import { PageState } from "@/components/page-state/page-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
@@ -155,6 +157,7 @@ const PlannerPageViewContent = observer(function PlannerPageView({
     opener: HTMLElement | null;
     rect: DOMRect | null;
   } | null>(null);
+  const creatingFocusReturn = useOverlayFocusReturn(creating !== null);
   const mode = wide ? config.mode : "agenda";
   const windowMode = mode === "quarter" || mode === "timeline" ? "quarter" : mode;
   const range = useMemo(() => calendarWindowRange(windowMode, anchor), [windowMode, anchor]);
@@ -805,7 +808,15 @@ const PlannerPageViewContent = observer(function PlannerPageView({
             />
           </PopoverAnchor>
 
-          <PopoverContent align="start" className="w-72 p-0" data-planner-create="">
+          <PopoverContent
+            align="start"
+            aria-label={t("DataView.calendar.createOn", { date: dateLabel(creating.date, true) })}
+            className="w-72 p-0"
+            data-planner-create=""
+            onCloseAutoFocus={(event) => {
+              if (!usableOverlayFocusTarget(document.activeElement)) creatingFocusReturn.onCloseAutoFocus(event);
+            }}
+          >
             <PopoverHeader className="px-3 pb-1 pt-3">
               <PopoverTitle>{t("DataView.calendar.createOn", { date: dateLabel(creating.date, true) })}</PopoverTitle>
             </PopoverHeader>

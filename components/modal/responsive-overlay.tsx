@@ -23,16 +23,13 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { OVERLAY_SCROLL_REGION } from "@/components/ui/overlay-contract";
+import { focusOverlayContent } from "@/components/ui/overlay-focus-target";
 import { useOverlayFocusReturn } from "@/components/ui/use-overlay-focus-return";
 import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 
 import { keepOpenForAssistantSurface, releaseFocusToAssistantSurface } from "./assistant-surface";
 import { OverlayDismissGuardContext, useOwnOverlayDismissGuard } from "./overlay-dismiss-guard";
-
-function focusOverlayContent(event: Event) {
-  if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true });
-}
 
 type Props = {
   trigger?: ReactNode;

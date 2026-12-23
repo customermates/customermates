@@ -14,10 +14,10 @@ function subscribeTouchInput(onChange: () => void) {
   return () => query?.removeEventListener("change", onChange);
 }
 
+export function isTouchInput() {
+  return touchQuery()?.matches ?? false;
+}
+
 export function useTouchInput() {
-  return useSyncExternalStore(
-    subscribeTouchInput,
-    () => touchQuery()?.matches ?? false,
-    () => false,
-  );
+  return useSyncExternalStore(subscribeTouchInput, isTouchInput, () => false);
 }

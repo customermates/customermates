@@ -133,6 +133,7 @@ function ScheduleDay({
         backgroundImage: "linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
         backgroundSize: `100% ${HOUR_HEIGHT}px`,
       }}
+      tabIndex={-1}
       onDoubleClick={(event) => {
         if (!onCreate || event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();

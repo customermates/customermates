@@ -120,7 +120,6 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
         <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
 
         <Input
-          autoFocus
           aria-label={t("Automations.palette.search")}
           placeholder={t("Automations.palette.search")}
           value={query}

@@ -3,7 +3,7 @@
 import type { AddressCandidate } from "@/features/addresses/address-lookup.schema";
 import type { RecordAddressLookupStore } from "./record-address-lookup.store";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { MapPin, Search } from "lucide-react";
@@ -30,6 +30,7 @@ export const RecordAddressSearch = observer(function RecordAddressSearch({
 }) {
   const t = useTranslations();
   const locale = useHydratedIntlStore().formattingLocale;
+  const searchRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => {
     setOpen(false);
@@ -54,10 +55,15 @@ export const RecordAddressSearch = observer(function RecordAddressSearch({
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-72 p-0">
+      <PopoverContent
+        align="start"
+        aria-label={t("RecordModel.addressSearch.trigger")}
+        className="w-(--radix-popover-trigger-width) min-w-72 p-0"
+        onOpenAutoFocus={() => searchRef.current?.focus()}
+      >
         <Command shouldFilter={false}>
           <CommandInput
-            autoFocus
+            ref={searchRef}
             aria-label={t("RecordModel.addressSearch.trigger")}
             placeholder={t("RecordModel.addressSearch.placeholder")}
             value={lookup.query}

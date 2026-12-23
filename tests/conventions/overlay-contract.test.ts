@@ -82,6 +82,7 @@ const PRIMITIVE_DEFAULTS: { file: string; mustContain: string[] }[] = [
       "max-w-(--radix-popover-content-available-width)",
       "collisionPadding",
       "popover-footer",
+      "onOpenAutoFocus = focusOverlayContent",
     ],
   },
   {

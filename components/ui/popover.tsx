@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
 import { OVERLAY_COLLISION_PADDING, OVERLAY_HEADER_ALIGNMENT_CLASS } from "./overlay-contract";
+import { focusOverlayContent } from "./overlay-focus-target";
 
 function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
@@ -19,7 +20,7 @@ function PopoverContent({
   align = "center",
   sideOffset = 4,
   collisionPadding = OVERLAY_COLLISION_PADDING,
-  onOpenAutoFocus,
+  onOpenAutoFocus = focusOverlayContent,
   portalled = true,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content> & { portalled?: boolean }) {
@@ -35,7 +36,7 @@ function PopoverContent({
       sideOffset={sideOffset}
       onOpenAutoFocus={(event) => {
         event.preventDefault();
-        onOpenAutoFocus?.(event);
+        onOpenAutoFocus(event);
       }}
       {...props}
     />

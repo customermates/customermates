@@ -6,6 +6,7 @@ import { Check, ChevronsUpDown, Globe } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { focusOverlaySearch } from "@/components/ui/overlay-focus-target";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
 
@@ -45,7 +46,12 @@ export function BookingTimeZonePicker({
           </Button>
         </PopoverTrigger>
 
-        <PopoverContent align="start" className="w-[min(20rem,calc(100vw-2rem))] p-0">
+        <PopoverContent
+          align="start"
+          aria-label={t("PublicBooking.timeZoneSearch")}
+          className="w-[min(20rem,calc(100vw-2rem))] p-0"
+          onOpenAutoFocus={focusOverlaySearch}
+        >
           <Command filter={timeZoneMatches}>
             <CommandInput
               aria-label={t("PublicBooking.timeZoneSearch")}

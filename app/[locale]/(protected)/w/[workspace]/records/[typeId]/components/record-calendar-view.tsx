@@ -234,6 +234,7 @@ const CalendarDayCell = observer(function CalendarDayCell({
       data-calendar-day={date}
       data-today={today || undefined}
       style={{ gridColumn: column + 1, gridRow: "1 / -1" }}
+      tabIndex={-1}
       onDoubleClick={(event) => {
         if (onCreate && event.target === event.currentTarget) onCreate(date, event.currentTarget);
       }}
@@ -307,7 +308,7 @@ const MoreEntries = observer(function MoreEntries({
           </button>
         </PopoverTrigger>
 
-        <PopoverContent align="start" className="w-72 p-0">
+        <PopoverContent align="start" aria-label={formats.fullDate(date)} className="w-72 p-0">
           <PopoverHeader className="px-3 pb-1 pt-3">
             <PopoverTitle>{formats.fullDate(date)}</PopoverTitle>
           </PopoverHeader>

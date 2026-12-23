@@ -21,17 +21,6 @@ vi.mock("@/components/ui/tooltip", () => ({
   TooltipTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
   TooltipContent: () => null,
 }));
-vi.mock("@/components/ui/popover", async () => {
-  const { createContext, useContext } = await import("react");
-  const Open = createContext(false);
-  return {
-    Popover: ({ open, children }: { open: boolean; children: ReactNode }) => (
-      <Open.Provider value={open}>{children}</Open.Provider>
-    ),
-    PopoverAnchor: ({ children }: { children: ReactNode }) => <>{children}</>,
-    PopoverContent: ({ children }: { children: ReactNode }) => (useContext(Open) ? <div>{children}</div> : null),
-  };
-});
 vi.mock("../actions", () => ({
   composeAutomationAction: vi.fn(),
   deleteAutomationRuleAction: vi.fn(),
@@ -124,8 +113,9 @@ const stepIds = () =>
     node.getAttribute("data-automation-step"),
   );
 const add = (index: number) => container.querySelector<HTMLButtonElement>(`[data-automation-add="${index}"]`);
+const palette = () => document.querySelector<HTMLElement>("[data-automation-palette]");
 const pick = (kind: string) =>
-  act(() => container.querySelector<HTMLButtonElement>(`[data-automation-palette-item="${kind}"]`)?.click());
+  act(() => palette()?.querySelector<HTMLButtonElement>(`[data-automation-palette-item="${kind}"]`)?.click());
 const step = (id: string) => container.querySelector<HTMLButtonElement>(`[data-automation-step="${id}"]`);
 const tool = (id: string, action: string) =>
   container.querySelector<HTMLButtonElement>(
@@ -134,6 +124,14 @@ const tool = (id: string, action: string) =>
 
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -142,6 +140,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+  vi.unstubAllGlobals();
 });
 
 describe("the automation canvas", () => {
@@ -156,13 +155,31 @@ describe("the automation canvas", () => {
     expect(stepIds()).toEqual(["trigger", "effect-0", "effect-1"]);
 
     act(() => add(2)?.click());
-    expect(container.querySelector("[data-automation-palette]")).not.toBeNull();
+    expect(palette()).not.toBeNull();
     pick("setField");
 
     expect(store.form.effects.map((effect) => effect.kind)).toEqual(["notify", "setField", "agent"]);
     expect(store.expanded).toBe("effect-1");
     expect(step("effect-1")?.getAttribute("aria-pressed")).toBe("true");
-    expect(container.querySelector("[data-automation-palette]")).toBeNull();
+    expect(palette()).toBeNull();
+  });
+
+  it("opens the steps in their search and gives the focus back to the + on Escape", async () => {
+    const store = makeStore();
+    act(() => store.addEffect("notify", 0));
+    mount(store);
+
+    add(1)?.focus();
+    act(() => add(1)?.click());
+    expect(palette()?.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement?.tagName).toBe("INPUT");
+
+    await act(async () => {
+      document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    expect(palette()).toBeNull();
+    expect(document.activeElement).toBe(add(1));
   });
 
   it("keeps a condition with the conditions when it is added between two actions", () => {
@@ -230,7 +247,7 @@ describe("the automation canvas", () => {
     mount(store);
 
     act(() => add(2)?.click());
-    const item = container.querySelector<HTMLButtonElement>('[data-automation-palette-item="callWebhook"]');
+    const item = palette()?.querySelector<HTMLButtonElement>('[data-automation-palette-item="callWebhook"]');
     expect(item?.disabled).toBe(true);
     expect(item?.querySelector("[data-automation-palette-reason]")?.textContent).toBe(
       "Automations.palette.callWebhook.restricted",
