@@ -324,6 +324,14 @@ test.describe("page changes on the public site", () => {
           .poll(() => allFeatures.evaluate((element) => element.getBoundingClientRect().top))
           .toBeGreaterThanOrEqual(headerBottom);
       };
+      const expectOpenAtItsTop = async () => {
+        await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
+        // A glide still under way moves the page again after the reset, so look a second time.
+        const settledTop = await scrollport.evaluate(
+          (element) => new Promise<number>((resolve) => setTimeout(() => resolve(element.scrollTop), 500)),
+        );
+        expect(settledTop).toBe(0);
+      };
 
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
@@ -340,7 +348,7 @@ test.describe("page changes on the public site", () => {
 
       await page.locator("#all-features a").first().click();
       await expect(page).toHaveURL(publicUrlPattern("/features/[a-z-]+$"));
-      await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
+      await expectOpenAtItsTop();
 
       await page.goBack();
       await expectOpenAtAllFeatures();
@@ -352,7 +360,15 @@ test.describe("page changes on the public site", () => {
 
       await page.locator(`footer a[href="${publicPath("/pricing")}"]`).click();
       await expect(page).toHaveURL(publicUrlPattern("/pricing$"));
-      await expect.poll(() => scrollport.evaluate((element) => element.scrollTop)).toBe(0);
+      await expectOpenAtItsTop();
+
+      for (let hurriedVisit = 0; hurriedVisit < 3; hurriedVisit += 1) {
+        await clickHydrated(productMenu);
+        await page.getByRole("link", { name: "All features", exact: true }).click();
+        await page.locator("#all-features a").first().click();
+        await expect(page).toHaveURL(publicUrlPattern("/features/[a-z-]+$"));
+        await expectOpenAtItsTop();
+      }
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();

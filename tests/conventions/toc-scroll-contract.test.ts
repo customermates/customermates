@@ -50,10 +50,13 @@ describe("shared table-of-contents scroll contract", () => {
     expect(tocSource).toContain("self-start");
   });
 
-  it("scrolls smoothly inside a page and starts a new page at the top at once", () => {
-    // Next switches smooth scrolling off during a route change only on <html>, not on the public scrollport.
-    // An animated reset left Safari in the middle of the new page, because WebKit stopped it partway.
-    expect(globalStyles).toContain('html[data-scroll-behavior="smooth"] [data-public-scrollport]');
+  it("never glides on the public scrollport, so that a new page starts at its top", () => {
+    // Next switches smooth scrolling off during a route change only on <html>, not on the public scrollport, and a
+    // glide already under way outlives the reset: both opened the new page somewhere in its middle.
+    const smoothRules = globalStyles.match(/[^{};]+\{\s*scroll-behavior: smooth;/gu) ?? [];
+    expect(smoothRules).toHaveLength(1);
+    expect(smoothRules[0]).not.toContain("data-public-scrollport");
+    expect(scrollportSource).not.toMatch(/scroll-smooth|"smooth"/u);
     expect(layoutSource).toContain('data-scroll-behavior="smooth"');
     expect(scrollportSource).toContain('scrollport.scrollTo({ behavior: "instant", top: 0 })');
   });

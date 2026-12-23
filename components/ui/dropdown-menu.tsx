@@ -14,12 +14,50 @@ function useMenuParts() {
     : DropdownMenuPrimitive;
 }
 
+const ToggleMenuContext = React.createContext<() => void>(() => {});
+
 function DropdownMenu({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
+  const [ownOpen, setOwnOpen] = React.useState(props.defaultOpen ?? false);
+  const open = props.open ?? ownOpen;
+  const changeOpen = (next: boolean) => {
+    setOwnOpen(next);
+    props.onOpenChange?.(next);
+  };
+  return (
+    <ToggleMenuContext.Provider value={() => changeOpen(!open)}>
+      <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} open={open} onOpenChange={changeOpen} />
+    </ToggleMenuContext.Provider>
+  );
 }
 
-function DropdownMenuTrigger({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
-  return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />;
+function DropdownMenuTrigger({
+  onClick,
+  onPointerCancel,
+  onPointerDown,
+  ...props
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+  const toggleMenu = React.useContext(ToggleMenuContext);
+  const touched = React.useRef(false);
+  return (
+    <DropdownMenuPrimitive.Trigger
+      data-slot="dropdown-menu-trigger"
+      onClick={(event) => {
+        onClick?.(event);
+        if (touched.current && !event.defaultPrevented) toggleMenu();
+        touched.current = false;
+      }}
+      onPointerCancel={(event) => {
+        onPointerCancel?.(event);
+        touched.current = false;
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        touched.current = ["touch", "pen"].includes(event.pointerType) && !event.defaultPrevented;
+        if (touched.current) event.preventDefault();
+      }}
+      {...props}
+    />
+  );
 }
 
 function DropdownMenuContent({
