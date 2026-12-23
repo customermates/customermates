@@ -40,7 +40,7 @@ Openheid: Customermates, een source-available CRM met een eigen MCP-server, publ
   <SummaryItem label="Grote organisaties">
     De Salesforce Hosted MCP Servers zijn het best te sturen, maar een beheerder
     moet ze inschakelen, een External Client App maken en de
-    gebruiksafhankelijke facturering aanzetten. Ze beginnen bij Starter Suite.
+    verbruiksafhankelijke facturering aanzetten. Ze beginnen bij Starter Suite.
   </SummaryItem>
   <SummaryItem label="E-mail">
     De server van Gmail is een previewversie zonder verzendtool. De Work
@@ -72,8 +72,8 @@ De maatstaf is een klein team dat dicht bij klanten werkt: een paar plekken, lan
 | 2 | MCP van Pipedrive | Pipelinegerichte salesteams, in elk Pipedrive-pakket | Verwijderen is niet gedocumenteerd; gebruik telt mee voor de tokenlimieten van het pakket |
 | 3 | MCP van Attio | Een eigen datamodel met lijsten, notities en taken | Verwijdert alleen taken, opmerkingen en opgeslagen weergaven (gecontroleerd op 23 december 2026); één SQL-tool zit niet in elk pakket |
 | 4 | MCP van Customermates (uitgever) | Kleine teams dicht bij klanten die de gesprekken naast de records willen, met een zelf te hosten Community Edition | Berichttools vragen Pro in de cloud; geen rechten op veldniveau; geen sequences, telefonie of facturatie |
-| 5 | Salesforce Hosted MCP Servers | Organisaties die al Salesforce gebruiken en beheerders hebben | Vraagt een beheerder, een External Client App en gebruiksafhankelijke facturering; vanaf Starter Suite |
-| 6 | Microsoft Work IQ MCP | Outlook-mail, agenda en Teams binnen een Microsoft 365-tenant | Een globale beheerder richt hem in, plus een gebruiksafhankelijk factureringsplan in Copilot Studio |
+| 5 | Salesforce Hosted MCP Servers | Organisaties die al Salesforce gebruiken en beheerders hebben | Vraagt een beheerder, een External Client App en verbruiksafhankelijke facturering; vanaf Starter Suite |
+| 6 | Microsoft Work IQ MCP | Outlook-mail, agenda en Teams binnen een Microsoft 365-tenant | Een globale beheerder richt hem in, plus een verbruiksafhankelijk factureringsplan in Copilot Studio |
 | 7 | Gmail-MCP-server (Google) | Threads lezen en antwoorden opstellen in Gmail | Previewversie voor ontwikkelaars; geen verzend- of verwijdertool vermeld; vraagt een eigen Google Cloud-project |
 | 8 | Instantie-MCP-server van n8n | Vaste workflows die je zelf bouwde starten vanuit een AI-client | Geen gegevensbron: bereikt alleen de workflows die je inschakelt |
 
@@ -118,7 +118,7 @@ Een beheerder schakelt elke server in onder Setup, API Catalog, MCP Servers; sta
 
 ### Microsoft Work IQ [#microsoft]
 
-Work IQ MCP biedt Microsoft 365 aan via enkele generieke tools die op resourcepaden werken: nieuwe workloads voegen paden toe, geen tools. Het voorbeeld van Microsoft voor het versturen van e-mail is `do_action /me/sendMail`. Het overzicht markeert alleen de tool `retrieve` als openbare preview. Een globale beheerder maakt het Work IQ-service-principal eenmalig aan, en Microsoft noemt een gebruiksafhankelijk factureringsplan in Copilot Studio als vereiste. De oudere toepassingsspecifieke Mail-server is een preview die de documentatie alleen voor achterwaartse compatibiliteit bedoelt; nieuwe projecten verwijst Microsoft naar Work IQ.
+Work IQ MCP biedt Microsoft 365 aan via enkele generieke tools die op resourcepaden werken: nieuwe workloads voegen paden toe, geen tools. Het voorbeeld van Microsoft voor het versturen van e-mail is `do_action /me/sendMail`. Het overzicht markeert alleen de tool `retrieve` als openbare preview. Een globale beheerder maakt het Work IQ-service-principal eenmalig aan, en Microsoft noemt een verbruiksafhankelijk factureringsplan in Copilot Studio als vereiste. De oudere toepassingsspecifieke Mail-server is een preview die de documentatie alleen voor achterwaartse compatibiliteit bedoelt; nieuwe projecten verwijst Microsoft naar Work IQ.
 
 ### Gmail [#gmail]
 
@@ -182,7 +182,7 @@ Dat hangt van de server af. De Gmail-server van Google noemt geen verzendtool, a
 </FaqItem>
 
 <FaqItem question="Zijn MCP-servers gratis?">
-De servers zelf zijn niet de grootste kostenpost. Die van HubSpot is beschikbaar voor alle accounts, die van Pipedrive voor elk pakket binnen de tokenlimieten en die van Customermates voor elk pakket met de verzoeklimieten van het gratis pakket. Die van Salesforce vraagt Starter Suite of hoger en gebruiksafhankelijke facturering (gecontroleerd op 23 december 2026), Work IQ van Microsoft een factureringsplan in Copilot Studio, en je AI-client heeft een eigen abonnement.
+De servers zelf zijn niet de grootste kostenpost. Die van HubSpot is beschikbaar voor alle accounts, die van Pipedrive voor elk pakket binnen de tokenlimieten en die van Customermates voor elk pakket met de verzoeklimieten van het gratis pakket. Die van Salesforce vraagt Starter Suite of hoger en verbruiksafhankelijke facturering (gecontroleerd op 23 december 2026), Work IQ van Microsoft een factureringsplan in Copilot Studio, en je AI-client heeft een eigen abonnement.
 </FaqItem>
 
 <FaqItem question="Zijn MCP-servers uit de community veilig voor klantgegevens?">
