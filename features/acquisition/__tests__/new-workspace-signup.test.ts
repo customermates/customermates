@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { emailDomain, isBusinessEmail } from "../business-email";
-import { campaignSummary, isCompanySignup } from "../new-workspace-signup";
+import { campaignSummary, isCompanySignup, operatorSignupFields } from "../new-workspace-signup";
 
 describe("business email", () => {
   it("treats free mail providers as private addresses", () => {
@@ -31,10 +31,38 @@ describe("company signup", () => {
     expect(isCompanySignup({ businessEmail: false, teamSize: "medium" })).toBe(false);
   });
 
-  it("summarizes the campaign for the operator mail", () => {
+  it("names the campaign in the operator mail without its free words, which can name somebody", () => {
     expect(
-      campaignSummary({ source: "google", medium: "cpc", campaign: "k1", content: null, term: "crm outlook" }),
-    ).toBe("source google, medium cpc, campaign k1, term crm outlook");
+      campaignSummary({ source: "google", medium: "cpc", campaign: "k1", content: "Jane Doe", term: "jane doe crm" }),
+    ).toBe("source google, medium cpc, campaign k1");
+    expect(
+      campaignSummary({ source: null, medium: null, campaign: null, content: "Jane Doe", term: "jane doe crm" }),
+    ).toBeNull();
     expect(campaignSummary(null)).toBeNull();
+  });
+});
+
+describe("signup fields for the operator", () => {
+  function lastPageShown(lastPage: string): string | undefined {
+    return operatorSignupFields({ businessEmail: true, teamSize: null, campaign: null, template: null, lastPage }).find(
+      ({ label }) => label === "Last page before signup",
+    )?.value;
+  }
+
+  it.each(["/", "/de/features/simple-crm", "/en/blog/ai-crm", "/en/auth/signup?template=client-tracker", "/en/lp/crm"])(
+    "names %s as the last page",
+    (page) => {
+      expect(lastPageShown(page)).toBe(page);
+    },
+  );
+
+  it.each([
+    "/en/w/jane-doe/dashboard",
+    "/en/book/jane-doe",
+    "/en/p/jane-doe",
+    "/en/blog/jane@example.com",
+    "/en/blog/jane%40example.com",
+  ])("leaves out %s, whose address can name somebody", (page) => {
+    expect(lastPageShown(page)).toBeUndefined();
   });
 });

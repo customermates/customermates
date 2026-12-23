@@ -2,24 +2,27 @@ import type { NewWorkspaceSignup } from "@/features/acquisition/new-workspace-si
 
 import { EmailField } from "@/components/emails/base/email-field";
 import { EmailLayout, type EmailLayoutSharedProps } from "@/components/emails/base/email-layout";
+import { EmailLink } from "@/components/emails/base/email-link";
+import { EmailText } from "@/components/emails/base/email-text";
 import { PREVIEW_EMAIL_LAYOUT_PROPS } from "@/components/emails/preview-layout-props";
+import { env } from "@/env";
 import { operatorSignupFields } from "@/features/acquisition/new-workspace-signup";
 
 type Props = EmailLayoutSharedProps & {
-  email: string;
-  name: string;
+  user?: { email: string; name: string };
   provider?: string;
   signup?: NewWorkspaceSignup;
   company?: boolean;
+  usersHref?: string;
 };
 
-export default function NewUserNotification({ email, name, provider, signup, company, ...layoutProps }: Props) {
+export default function NewUserNotification({ user, provider, signup, company, usersHref, ...layoutProps }: Props) {
   const subject = company ? "New company signup" : "New user registration";
   const signupFields = signup ? operatorSignupFields(signup) : [];
 
   return (
     <EmailLayout {...layoutProps} preview={subject} title={subject}>
-      <EmailField label="User">{`${name} (${email})`}</EmailField>
+      {user ? <EmailField label="User">{`${user.name} (${user.email})`}</EmailField> : null}
 
       {provider ? <EmailField label="Provider">{provider}</EmailField> : null}
 
@@ -28,20 +31,25 @@ export default function NewUserNotification({ email, name, provider, signup, com
           {field.value}
         </EmailField>
       ))}
+
+      {usersHref ? (
+        <EmailText className="mt-6">
+          <EmailLink href={usersHref}>{usersHref}</EmailLink>
+        </EmailText>
+      ) : null}
     </EmailLayout>
   );
 }
 
 NewUserNotification.PreviewProps = {
   ...PREVIEW_EMAIL_LAYOUT_PROPS,
-  email: "user@example.com",
-  name: "John Doe",
   provider: "Google",
   company: true,
+  usersHref: `${env.BASE_URL}/operator/users`,
   signup: {
     businessEmail: true,
     teamSize: "small",
-    campaign: { source: "google", medium: "cpc", campaign: "de-company-k1", content: null, term: "crm outlook" },
+    campaign: { source: "google", medium: "cpc", campaign: "de-company-k1", content: null, term: null },
     template: null,
     lastPage: "/de/features/simple-crm",
   },

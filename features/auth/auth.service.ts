@@ -62,6 +62,7 @@ import { PASSWORD_GUESSABLE_CODE, PASSWORD_INVALID_CODE } from "@/core/auth/pass
 import { env } from "@/env";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 import { isCompanySignup, type NewWorkspaceSignup } from "@/features/acquisition/new-workspace-signup";
+import { isTestEmail } from "@/features/acquisition/test-email";
 import { getRequestAppLocale } from "@/i18n/request-app-locale";
 import {
   DISPOSABLE_EMAIL_CODE,
@@ -716,18 +717,21 @@ export class AuthService {
     provider?: string;
     signup?: NewWorkspaceSignup;
   }): Promise<void> {
-    const company = args.signup ? isCompanySignup(args.signup) : false;
+    const { email, name, provider, signup } = args;
+    const company = signup ? isCompanySignup(signup) : false;
+    const subject = company ? "New Company Signup" : "New User Registration";
+    const whoRegistered =
+      env.APP_MODE === "cloud" ? { usersHref: `${env.BASE_URL}/operator/users` } : { user: { email, name } };
     await this.emailService.send({
       to: env.RESEND_OPERATOR_EMAIL,
-      subject: company ? "New Company Signup" : "New User Registration",
+      subject: isTestEmail(email) ? `Test: ${subject}` : subject,
       react: React.createElement(NewUserNotification, {
-        email: args.email,
         layoutCopy: DEFAULT_EMAIL_LAYOUT_COPY,
         locale: DEFAULT_LOCALE,
-        name: args.name,
-        provider: args.provider,
-        signup: args.signup,
+        provider,
+        signup,
         company,
+        ...whoRegistered,
       }),
     });
   }

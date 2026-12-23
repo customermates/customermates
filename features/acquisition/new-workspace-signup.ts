@@ -2,6 +2,7 @@ import type { SignupCampaign } from "./signup-campaign";
 import type { TeamSize } from "@/features/onboarding-funnel/team-size";
 
 import { isTeam } from "@/features/onboarding-funnel/team-size";
+import { isPublicPathname, isPublicTokenPathname } from "@/i18n/routing";
 
 export type NewWorkspaceSignup = {
   businessEmail: boolean;
@@ -28,16 +29,23 @@ export function campaignSummary(campaign: SignupCampaign | null): string | null 
     campaign.source && `source ${campaign.source}`,
     campaign.medium && `medium ${campaign.medium}`,
     campaign.campaign && `campaign ${campaign.campaign}`,
-    campaign.content && `content ${campaign.content}`,
-    campaign.term && `term ${campaign.term}`,
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(", ") : null;
+}
+
+const PLAIN_PAGE = /^[\w/:?=.-]+$/u;
+
+function pageWithoutNames(page: string | null): string | null {
+  if (!page || !PLAIN_PAGE.test(page)) return null;
+  const [path] = page.split("?");
+  return isPublicPathname(path) && !isPublicTokenPathname(path) ? page : null;
 }
 
 export type OperatorSignupField = { label: string; value: string };
 
 export function operatorSignupFields(signup: NewWorkspaceSignup): OperatorSignupField[] {
   const campaign = campaignSummary(signup.campaign);
+  const lastPage = pageWithoutNames(signup.lastPage);
   const fields: (OperatorSignupField | null)[] = [
     {
       label: "Workspace",
@@ -47,7 +55,7 @@ export function operatorSignupFields(signup: NewWorkspaceSignup): OperatorSignup
     { label: "Team size", value: signup.teamSize ? TEAM_SIZE_LABELS[signup.teamSize] : "Not answered" },
     campaign ? { label: "Campaign", value: campaign } : null,
     signup.template ? { label: "Template", value: signup.template } : null,
-    signup.lastPage ? { label: "Last page before signup", value: signup.lastPage } : null,
+    lastPage ? { label: "Last page before signup", value: lastPage } : null,
   ];
   return fields.filter((field): field is OperatorSignupField => field !== null);
 }
