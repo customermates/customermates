@@ -86,7 +86,7 @@ Krayin CRM widerspricht sich selbst: In der Lizenzdatei steht MIT, auf der Hosti
 
 ## Wie viel Server braucht jedes System?
 
-Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customermates, unser eigenes quellverfügbares CRM. Am 23. Dezember 2026 haben wir jeweils die neueste Version mit den Docker-Images und dem Setup des Projekts installiert, auf Servern mit 16 Kernen und ohne Kundendaten. Beim Arbeitsspeicher zählt, was alle Container eines Systems nach fünf Minuten ohne Nutzung zusammen belegen. Die Startzeit läuft ab `docker compose up -d`, die Images waren schon heruntergeladen.
+Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customermates, unser eigenes quellverfügbares CRM. Am 23. Dezember 2026 haben wir jeweils die neueste Version mit den Docker-Images und dem Setup des Projekts installiert, auf Servern mit 16 Kernen und ohne Kundendaten. Beim Arbeitsspeicher zählt, was alle Container eines Systems nach fünf Minuten ohne Nutzung zusammen belegen. Eine Schicht, die sich zwei Images teilen, zählt beim Download einmal. Die Startzeit läuft ab `docker compose up -d`, die Images waren schon heruntergeladen.
 
 | System | Container | Arbeitsspeicher im Leerlauf | Download, komprimiert | Start bis zur Anmeldeseite |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Das haben wir für fünf der 13 selbst gemessen und zum Vergleich für Customerm
 | EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 Sekunden |
 | Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 Sekunden |
 | Relaticle 3.21.3 | 6 | 2.807 MiB | 498 MB | Nicht vergleichbar |
-| Twenty 2.74.0 | 4 | 1.577 MiB | 486 MB | 89 Sekunden |
+| Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 Sekunden |
 
 Am wenigsten brauchen EspoCRM, Dolibarr und Odoo Community. Unser System belegt sieben- bis achtmal so viel Arbeitsspeicher und ist der größte Download der sechs. Zwei Einschränkungen: EspoCRM und Dolibarr belegen für jede Anfrage zusätzlichen Speicher, und unter Last haben wir kein System gemessen. Dolibarr und Relaticle liefen auf einem stärker ausgelasteten Rechner, ihre Startzeit lässt sich deshalb nicht vergleichen. Für den Hoster Simafri [empfiehlt die Anleitung von Relaticle einen Server mit mindestens 6 GB Arbeitsspeicher](https://relaticle.com/developers/self-hosting).
 

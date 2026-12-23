@@ -86,7 +86,7 @@ Krayin CRM se contredit&nbsp;: le fichier de licence indique MIT, la page d’h�
 
 ## De quel serveur chaque système a-t-il besoin&nbsp;?
 
-Nous l’avons mesuré nous-mêmes pour cinq des 13 et, à titre de comparaison, pour Customermates, notre propre CRM à code source disponible. Le 23 décembre 2026, nous avons installé la dernière version de chacun avec les images Docker et la configuration publiées par ses auteurs, sur des serveurs de 16 cœurs et sans données clients. La mémoire est celle que tous les conteneurs d’un système occupaient ensemble après cinq minutes sans utilisation. Le temps de démarrage court à partir de `docker compose up -d`, les images étant déjà téléchargées.
+Nous l’avons mesuré nous-mêmes pour cinq des 13 et, à titre de comparaison, pour Customermates, notre propre CRM à code source disponible. Le 23 décembre 2026, nous avons installé la dernière version de chacun avec les images Docker et la configuration publiées par ses auteurs, sur des serveurs de 16 cœurs et sans données clients. La mémoire est celle que tous les conteneurs d’un système occupaient ensemble après cinq minutes sans utilisation. Une couche partagée par deux images compte une seule fois dans le téléchargement. Le temps de démarrage court à partir de `docker compose up -d`, les images étant déjà téléchargées.
 
 | Système | Conteneurs | Mémoire au repos | Téléchargement, compressé | Du démarrage à la page de connexion |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Nous l’avons mesuré nous-mêmes pour cinq des 13 et, à titre de comparaison,
 | EspoCRM 10.1.8 | 4 | 202&nbsp;Mio | 379&nbsp;Mo | 13 secondes |
 | Odoo Community 20.0 | 2 | 232&nbsp;Mio | 981&nbsp;Mo | 27 secondes |
 | Relaticle 3.21.3 | 6 | 2&nbsp;807&nbsp;Mio | 498&nbsp;Mo | Non comparable |
-| Twenty 2.74.0 | 4 | 1&nbsp;577&nbsp;Mio | 486&nbsp;Mo | 89 secondes |
+| Twenty 2.74.0 | 4 | 1&nbsp;577&nbsp;Mio | 456&nbsp;Mo | 89 secondes |
 
 EspoCRM, Dolibarr et Odoo Community sont les moins gourmands. Le nôtre occupe sept à huit fois plus de mémoire et c’est le téléchargement le plus lourd des six. Deux limites&nbsp;: EspoCRM et Dolibarr prennent de la mémoire supplémentaire à chaque requête, et nous n’avons mesuré aucun système en charge. Dolibarr et Relaticle tournaient sur une machine plus occupée, leur temps de démarrage n’est donc pas comparable. Pour l’hébergeur Simafri, le guide de Relaticle [recommande un serveur d’au moins 6&nbsp;Go de mémoire](https://relaticle.com/developers/self-hosting).
 

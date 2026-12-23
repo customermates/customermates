@@ -86,7 +86,7 @@ Krayin CRM contradicts itself: the licence file says MIT, the hosting page says 
 
 ## How much server does each system need?
 
-We measured this ourselves for five of the 13, and for Customermates, our own source-available CRM, as a comparison. On 23 December 2026 we installed the newest version of each from the Docker images and the setup its makers publish, on servers with 16 cores and without client data. Memory is what all containers of a system held together after five minutes without use. The start time counts from `docker compose up -d`, with the images already downloaded.
+We measured this ourselves for five of the 13, and for Customermates, our own source-available CRM, as a comparison. On 23 December 2026 we installed the newest version of each from the Docker images and the setup its makers publish, on servers with 16 cores and without client data. Memory is what all containers of a system held together after five minutes without use. A layer that two images share counts once in the download. The start time counts from `docker compose up -d`, with the images already downloaded.
 
 | System | Containers | Memory at rest | Download, compressed | Start to login page |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ We measured this ourselves for five of the 13, and for Customermates, our own so
 | EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 seconds |
 | Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 seconds |
 | Relaticle 3.21.3 | 6 | 2,807 MiB | 498 MB | Not comparable |
-| Twenty 2.74.0 | 4 | 1,577 MiB | 486 MB | 89 seconds |
+| Twenty 2.74.0 | 4 | 1,577 MiB | 456 MB | 89 seconds |
 
 EspoCRM, Dolibarr and Odoo Community need the least. Ours holds seven to eight times as much memory and is the largest download of the six. Two limits: EspoCRM and Dolibarr take extra memory for every request, and we measured no system under load. Dolibarr and Relaticle ran on a busier machine, so their start time does not compare. For the hosting provider Simafri, Relaticle's guide [recommends a server with at least 6 GB of memory](https://relaticle.com/developers/self-hosting).
 

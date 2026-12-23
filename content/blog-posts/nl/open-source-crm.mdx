@@ -86,7 +86,7 @@ Krayin CRM spreekt zichzelf tegen: het licentiebestand zegt MIT, de hostingpagin
 
 ## Welke server heeft elk systeem nodig?
 
-We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Customermates, ons eigen source-available CRM. Op 23 december 2026 hebben we van elk systeem de nieuwste versie geïnstalleerd met de Docker-images en de configuratie die het project publiceert, op servers met 16 kernen en zonder klantgegevens. Het geheugen is wat alle containers van een systeem samen in gebruik hadden na vijf minuten zonder activiteit. De starttijd telt vanaf `docker compose up -d`, met de images al gedownload.
+We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Customermates, ons eigen source-available CRM. Op 23 december 2026 hebben we van elk systeem de nieuwste versie geïnstalleerd met de Docker-images en de configuratie die het project publiceert, op servers met 16 kernen en zonder klantgegevens. Het geheugen is wat alle containers van een systeem samen in gebruik hadden na vijf minuten zonder activiteit. Een laag die twee images delen, telt bij de download één keer. De starttijd telt vanaf `docker compose up -d`, met de images al gedownload.
 
 | Systeem | Containers | Geheugen in rust | Download, gecomprimeerd | Van start tot inlogpagina |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ We hebben dit zelf gemeten voor vijf van de 13, en ter vergelijking voor Custome
 | EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 seconden |
 | Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 seconden |
 | Relaticle 3.21.3 | 6 | 2.807 MiB | 498 MB | Niet vergelijkbaar |
-| Twenty 2.74.0 | 4 | 1.577 MiB | 486 MB | 89 seconden |
+| Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 seconden |
 
 EspoCRM, Dolibarr en Odoo Community hebben het minst nodig. Ons systeem gebruikt zeven tot acht keer zoveel geheugen en is de grootste download van de zes. Twee beperkingen: EspoCRM en Dolibarr gebruiken extra geheugen voor elk verzoek, en we hebben geen enkel systeem onder belasting gemeten. Dolibarr en Relaticle draaiden op een drukkere machine, dus hun starttijd is niet te vergelijken. Voor hostingprovider Simafri [raadt de handleiding van Relaticle een server met minstens 6 GB geheugen aan](https://relaticle.com/developers/self-hosting).
 

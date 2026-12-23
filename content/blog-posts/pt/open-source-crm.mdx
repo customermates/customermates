@@ -86,7 +86,7 @@ O Krayin CRM se contradiz: o arquivo de licença diz MIT, a página de hospedage
 
 ## De que servidor cada sistema precisa?
 
-Medimos nós mesmos cinco dos 13 e, para comparar, o Customermates, nosso próprio CRM de código-fonte disponível. Em 23 de dezembro de 2026, instalamos a versão mais recente de cada um com as imagens Docker e a configuração publicadas pelo projeto, em servidores com 16 núcleos e sem dados de clientes. A memória é a que todos os contêineres de um sistema ocupavam juntos depois de cinco minutos sem uso. O tempo de inicialização conta a partir de `docker compose up -d`, com as imagens já baixadas.
+Medimos nós mesmos cinco dos 13 e, para comparar, o Customermates, nosso próprio CRM de código-fonte disponível. Em 23 de dezembro de 2026, instalamos a versão mais recente de cada um com as imagens Docker e a configuração publicadas pelo projeto, em servidores com 16 núcleos e sem dados de clientes. A memória é a que todos os contêineres de um sistema ocupavam juntos depois de cinco minutos sem uso. Uma camada que duas imagens compartilham conta uma só vez no download. O tempo de inicialização conta a partir de `docker compose up -d`, com as imagens já baixadas.
 
 | Sistema | Contêineres | Memória em repouso | Download comprimido | Da inicialização à página de login |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Medimos nós mesmos cinco dos 13 e, para comparar, o Customermates, nosso própr
 | EspoCRM 10.1.8 | 4 | 202 MiB | 379 MB | 13 segundos |
 | Odoo Community 20.0 | 2 | 232 MiB | 981 MB | 27 segundos |
 | Relaticle 3.21.3 | 6 | 2.807 MiB | 498 MB | Não comparável |
-| Twenty 2.74.0 | 4 | 1.577 MiB | 486 MB | 89 segundos |
+| Twenty 2.74.0 | 4 | 1.577 MiB | 456 MB | 89 segundos |
 
 EspoCRM, Dolibarr e Odoo Community são os que menos precisam. O nosso ocupa de sete a oito vezes mais memória e é o maior download dos seis. Duas ressalvas: EspoCRM e Dolibarr ocupam memória adicional a cada requisição, e não medimos nenhum sistema sob carga. Dolibarr e Relaticle rodaram em uma máquina mais ocupada, por isso o tempo de inicialização deles não é comparável. Para o provedor Simafri, o guia do Relaticle [recomenda um servidor com pelo menos 6 GB de memória](https://relaticle.com/developers/self-hosting).
 
