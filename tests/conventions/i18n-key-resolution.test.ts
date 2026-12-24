@@ -958,7 +958,7 @@ export const DYNAMIC_KEY_SITES = [
   "components/public-form/public-form-settings.tsx :: t :: Common.locales.${locale}",
   "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-question-field.tsx :: t :: Common.locales.${locale}",
   "app/[locale]/(protected)/onboarding/wizard/components/setup/setup-questions.tsx :: t.raw :: WorkspaceSetup.suggestedSteps.${suggestion}",
-  "core/validation/zod-error-map-server.ts :: t.raw :: Common.errors.${code}",
+  "core/validation/zod-parse-context.ts :: t.raw :: Common.errors.${code}",
   "ee/agent-chat/agent-activity.ts :: t :: AgentChat.activity.approval.${copyKind}",
   "ee/agent-chat/agent-activity.ts :: t :: AgentChat.activity.label.${name}",
   "ee/agent-chat/agent-activity.ts :: t :: AgentChat.activity.resource.${activity.resource}",

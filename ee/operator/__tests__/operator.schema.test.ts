@@ -5,7 +5,8 @@ import { z } from "zod";
 
 import { APP_LOCALES } from "@/i18n/locale-registry";
 import { CustomErrorCode } from "@/core/validation/validation.types";
-import { createErrorHandler, serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { createErrorHandler } from "@/core/validation/zod-parse-context";
 
 import {
   CreateAgentCreditAdjustmentSchema,

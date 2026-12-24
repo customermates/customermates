@@ -1,4 +1,3 @@
-import type { $ZodRawIssue } from "zod/v4/core";
 import type { SerializedInteractorFailure } from "./interactor-outcome";
 
 import { z } from "zod";
@@ -42,39 +41,6 @@ export function serializedFailureErrorTree(failure: SerializedInteractorFailure)
     ),
   );
   return failure.issues.some((issue) => isWorkspaceChangedCode(issue.customCode)) ? markWorkspaceChanged(tree) : tree;
-}
-
-export function createErrorHandler(errors: Record<string, string>): (issue: $ZodRawIssue) => string | undefined {
-  return (issue: $ZodRawIssue) => {
-    if (issue.code !== "custom") return undefined;
-
-    const error = issue.params?.error as CustomErrorCode;
-
-    if (!error || typeof error !== "string")
-      throw new Error(`Custom validation error must define 'error' param with a CustomErrorCode`);
-
-    if (!Object.values(CustomErrorCode).includes(error))
-      throw new Error(`Unknown validation error code: ${error}. Add it to CustomErrorCode enum in validation.types.ts`);
-
-    if (!errors[error]) throw new Error("Custom error translations are missing from the request parse context.");
-
-    let message = errors[error];
-
-    if (issue.params) {
-      for (const [key, value] of Object.entries(issue.params)) {
-        if (key === "error") continue;
-
-        let param: string;
-        if (Array.isArray(value)) param = value.length > 0 ? value.join(", ") : "";
-        else if (value != null) param = String(value);
-        else param = "";
-
-        message = message.replaceAll(`{${key}}`, param);
-      }
-    }
-
-    return message;
-  };
 }
 
 function inferHttpsForBareHost(val: unknown) {

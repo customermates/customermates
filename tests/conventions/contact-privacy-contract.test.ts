@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { SendContactInquirySchema } from "@/features/contact/send-contact-inquiry.schema";
 import { REGISTERED_LOCALES } from "@/i18n/locale-registry";
-import { createErrorHandler } from "@/core/validation/validation.utils";
+import { createErrorHandler } from "@/core/validation/zod-parse-context";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { REPO_ROOT } from "./walk";
 

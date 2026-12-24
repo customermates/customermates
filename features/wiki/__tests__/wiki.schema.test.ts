@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { APP_LOCALES } from "@/i18n/locale-registry";
-import { createErrorHandler, serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { serializeInteractorFailure } from "@/core/validation/validation.utils";
+import { createErrorHandler } from "@/core/validation/zod-parse-context";
 import { UpdateWikiPageSchema } from "../update-wiki-page.interactor";
 
 import { MAX_RICH_TEXT_MARKDOWN_LENGTH } from "@/core/validation/rich-text-document";
