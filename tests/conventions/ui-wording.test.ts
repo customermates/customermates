@@ -155,6 +155,9 @@ const RETIRED_TERMS: Readonly<Record<string, RegExp>> = {
     /\barchiv(?:e|es|ing) (?:a |the |this )?(?:list|field|relationship)s?\b|\barchived (?:fields|relationships)\b|\b(?:Liste|Feld|Beziehung)\w* archiv\w*/i,
   "connections-page":
     /\bChannels & calendars\b|\bAPI keys & connectors\b|\bKanäle & Kalender\b|\bAPI-Schlüssel & Konnektoren\b/i,
+  admin:
+    /\bworkspace administrators?\b|\bWorkspace-Administrat\w*|\bAdministratorin\w*|\bUnternehmensadmins?\b|\bPerson(?:en)? mit Admin-Rechten\b/i,
+  approve: /genehmig/i,
 };
 
 type TextUnit = { file: string; text: string };
@@ -195,6 +198,8 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
       },
       { file: "c", text: "Connect it under Channels & calendars." },
       { file: "d", text: "Verbinde es unter API-Schlüssel & Konnektoren." },
+      { file: "e", text: "Ask a workspace administrator." },
+      { file: "f", text: "Eine Person mit Admin-Rechten muss die Anfrage genehmigen." },
     ];
     expect(retiredTermViolations(units)).toEqual([
       "a#archive-configuration",
@@ -203,6 +208,9 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
       "b#save-changes",
       "c#connections-page",
       "d#connections-page",
+      "e#admin",
+      "f#admin",
+      "f#approve",
     ]);
   });
 });

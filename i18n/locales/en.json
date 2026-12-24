@@ -1246,7 +1246,7 @@
   "Automations": {
     "agent": {
       "anyRunner": "Any online runner",
-      "askAdmin": "An administrator can set this up under Settings › Agents.",
+      "askAdmin": "An admin can set this up under Settings › Agents.",
       "defaultModel": "Default model of the key",
       "model": "Model",
       "openSettings": "Open Settings › Agents",
@@ -1283,7 +1283,7 @@
       "needsStep": "Add at least one step that does something.",
       "panesLabel": "Runs and settings",
       "paused": "Paused",
-      "readOnlyAdminPause": "As an administrator you can still pause it with the switch.",
+      "readOnlyAdminPause": "As an admin you can still pause it with the switch.",
       "readOnlyNoOwner": "This automation has no owner any more, so nobody can change it.",
       "readOnlyOwner": "Only its owner, {owner}, can change this automation.",
       "readOnlyRole": "Your role lets you view this automation and its runs, but not change it.",
@@ -1978,7 +1978,7 @@
       "apiKeyNameLength": "API key names must be between 1 and 255 characters long.",
       "apiKeyNotFound": "This API key was not found in this workspace.",
       "apiRateLimitReached": "This workspace reached the API and MCP request limit of the Free plan. Wait and retry, or upgrade to Starter to remove the limit.",
-      "automationRuleAdminRequired": "Only the owner of an automation or an administrator can switch it off or delete it.",
+      "automationRuleAdminRequired": "Only the owner of an automation or an admin can switch it off or delete it.",
       "automationRuleEditNotOwner": "Only the owner of an automation can change it or switch it on.",
       "automationRuleInvalid": "This automation does not fit the workspace: a list, field or relationship it uses is missing or does not suit its trigger or effects.",
       "automationRuleLimitReached": "Your plan includes {limit} active automations. Upgrade your plan (from {price} per user per month) or switch another automation off.",
@@ -1990,7 +1990,7 @@
       "bookingCalendarNotHosted": "This calendar does not belong to a host of this booking page. Take the ids from conflictCalendars.",
       "bookingCustomNameRequired": "Enter the name to show, or choose another option for Name shown.",
       "bookingDatesInvalid": "Bookable until must be on or after Bookable from.",
-      "bookingHostsNotAllowed": "Only an administrator can add other members as hosts.",
+      "bookingHostsNotAllowed": "Only an admin can add other members as hosts.",
       "bookingHostWithoutCalendar": "This member has no connected calendar and cannot host a booking page.",
       "bookingHoursInvalid": "The end must be after the start.",
       "bookingImageRequired": "Upload an image, or choose another option for Image.",
@@ -2051,7 +2051,7 @@
       "incomingWebhookNotFound": "This incoming webhook was not found.",
       "inmailSignatureRequired": "Add a signature for the Recruiter InMail.",
       "inmailSubjectRequired": "Add a subject for the InMail.",
-      "insufficientPermissions": "Using API keys or MCP connections requires Read access All on API & Webhooks for your role. Ask a workspace administrator to grant it.",
+      "insufficientPermissions": "Using API keys or MCP connections requires Read access All on API & Webhooks for your role. Ask a workspace admin to grant it.",
       "invalidCallbackUrl": "The sign-in link is invalid. Please try again.",
       "invalidChannelValue": "This isn't a valid email address, phone number, or handle.",
       "invalidCredentials": "Invalid email or password.",
@@ -2155,9 +2155,9 @@
       "roleNotFound": "Role ID not found or not accessible.",
       "roleSelfEditForbidden": "You cannot change the permissions of the role assigned to you.",
       "roleSystemImmutable": "System roles cannot be edited.",
-      "roleSystemRequired": "At least one user must be a system administrator.",
-      "routineAdminRequired": "Only a company administrator can pause or delete scheduled automations.",
-      "routineAiWorkPaused": "AI work is paused by Customermates. Workspace administrators cannot resume it; try again after Customermates resumes service.",
+      "roleSystemRequired": "At least one member must be an admin.",
+      "routineAdminRequired": "Only an admin can pause or delete scheduled automations.",
+      "routineAiWorkPaused": "AI work is paused by Customermates. Workspace admins cannot resume it; try again after Customermates resumes service.",
       "routineDeleteHasRunningRun": "Wait for the active run to finish before deleting this automation.",
       "routineEditNotOwner": "Only the automation owner can change its setup or activation.",
       "routineLimitReached": "Your plan includes {limit} scheduled automations per user. Upgrade your plan for a higher allowance.",
@@ -2207,7 +2207,7 @@
       "unipileServiceUnavailable": "The messaging service is temporarily unavailable. Please try again shortly.",
       "unipileUnknown": "Something went wrong between Customermates and the provider. Retrying unchanged probably won't help; contact support if it keeps happening.",
       "untrustedMarkerInInput": "This value contains an untrusted-content marker copied from a tool result. Send the value without the markers.",
-      "userInactive": "Your user account is inactive. Contact a workspace administrator.",
+      "userInactive": "Your account is inactive in this workspace. Ask an admin to reactivate it.",
       "userNotFound": "User ID not found or not accessible.",
       "userPlatformOperatorStatusForbidden": "This is the only active account of the last Customermates platform operator, so it cannot be deactivated here. Contact Customermates support.",
       "userRoleRequired": "This member has no role yet. Choose a role together with the change.",
@@ -3366,7 +3366,7 @@
         "option": "Anyone with the link",
         "optionDescriptionDashboard": "Public, no sign-in: anyone with the link sees the charts and the records behind them. Everyone in this workspace sees it too.",
         "optionDescriptionList": "Public, no sign-in: anyone with the link sees this table with its visible columns. Everyone in this workspace sees it too.",
-        "permissionDenied": "Your role may not publish views by public link. Ask an administrator.",
+        "permissionDenied": "Your role may not publish views by public link. Ask an admin.",
         "published": "Public link created",
         "revoked": "Public link turned off",
         "saveToCreate": "Save to create the link.",
@@ -3639,9 +3639,9 @@
     "contactSupport": "Please try again. If the problem continues, contact support.",
     "ctaLabel": "Back to home",
     "demoModeError": "Saving, deleting and changing data is not available in demo mode. <link>Start for free now</link> to access all features.",
-    "invalidInviteLink": "The invitation link you used is not valid or may have been altered. Please reach out to your administrator to request a new, valid invitation link so you can proceed with your registration.",
+    "invalidInviteLink": "The invitation link you used is not valid or may have been altered. Ask a workspace admin for a new invitation link to continue your registration.",
     "invalidOnboardingIntent": "This onboarding link is not valid. Return to onboarding or reopen the original invitation link.",
-    "inviteLinkExpired": "The invitation link you tried to use has expired and can no longer be used. Please contact your administrator and ask them to generate a fresh invitation link for you to complete your account setup.",
+    "inviteLinkExpired": "The invitation link you tried to use has expired and can no longer be used. Ask a workspace admin for a new invitation link to complete your account setup.",
     "newVersion": "A new version of Customermates is available. Reload the page, then try again.",
     "onboardingSessionExpired": "This onboarding session has expired. Reopen the original invitation link or choose how to get started again.",
     "reload": "Reload",
@@ -3743,10 +3743,10 @@
     "sendTo": "Send to"
   },
   "InactiveCard": {
-    "body": "Once your access is active again, refresh this page to continue.",
+    "body": "Once your access is active again, reload this page to continue.",
     "otherWorkspaces": "Your other workspaces stay as they are. Switch to one of them in the workspace menu.",
-    "subtitle": "An administrator of this workspace can reactivate it",
-    "supportBody": "The access of every member of this workspace is deactivated, including all administrators, for example because its subscription ended. Nobody can renew the subscription or reactivate members from inside the workspace. Contact our support team to restore access, then refresh this page.",
+    "subtitle": "An admin of this workspace can reactivate it",
+    "supportBody": "The access of every member of this workspace is deactivated, including all admins, for example because its subscription ended. Nobody can renew the subscription or reactivate members from inside the workspace. Contact our support team to restore access, then reload this page.",
     "supportSubtitle": "Only our support team can restore it",
     "title": "Your access to {workspace} is inactive"
   },
@@ -3971,7 +3971,7 @@
   "InvitationCard": {
     "inviter": "Invitation from {inviterName}",
     "joinAction": "Continue",
-    "joinBody": "Continue to set up your profile and request access. A workspace administrator must approve you before you can join.",
+    "joinBody": "Continue to set up your profile and request access. A workspace admin must approve you before you can join.",
     "joinSubtitle": "You are signed in as {email}",
     "joinTitle": "Accept your invitation",
     "joinTitleNamed": "Join {workspace}"
@@ -3983,7 +3983,7 @@
     "safeTitle": "No workspace has been created",
     "steps": {
       "complete": {
-        "body": "Then wait for a workspace administrator to approve your access.",
+        "body": "Then wait for a workspace admin to approve your access.",
         "title": "Complete your profile"
       },
       "open": {
@@ -3991,12 +3991,12 @@
         "title": "Open the invitation link"
       },
       "request": {
-        "body": "Send this email address to a workspace administrator.",
+        "body": "Send this email address to a workspace admin.",
         "title": "Request an invitation"
       }
     },
     "stepsTitle": "How to join",
-    "subtitle": "A workspace administrator needs to invite {email}.",
+    "subtitle": "A workspace admin needs to invite {email}.",
     "title": "Join an existing workspace"
   },
   "KeyboardShortcuts": {
@@ -4152,9 +4152,9 @@
       "hint": "This older connection URL only reaches {workspace}. Connections added from Settings › Connections reach all your workspaces.",
       "notMember": "This MCP URL belongs to a workspace you are not a member of. Sign in with the account you use there, or connect again with the URL from Settings › Connections.",
       "unavailable": {
-        "inactive": "Your access to {workspace} is deactivated. Ask a workspace administrator to reactivate it.",
-        "pending": "Your request to join {workspace} is still waiting for approval. Connect again once an administrator has approved it.",
-        "permission": "Your role in {workspace} does not allow MCP connections. Connecting through MCP requires Read access All on API & Webhooks. Ask a workspace administrator to grant it.",
+        "inactive": "Your access to {workspace} is deactivated. Ask a workspace admin to reactivate it.",
+        "pending": "Your request to join {workspace} is still waiting for approval. Connect again once an admin has approved it.",
+        "permission": "Your role in {workspace} does not allow MCP connections. Connecting through MCP requires Read access All on API & Webhooks. Ask a workspace admin to grant it.",
         "plan": "{workspace} has no active subscription. Connect again once it has a plan.",
         "terms": "Updated terms need to be accepted before you can connect {workspace}. Open Customermates, accept them, then connect again."
       }
@@ -4376,7 +4376,7 @@
     },
     "footnote": "No workspace is created until you choose Create and complete your profile.",
     "join": {
-      "description": "Join a team that already uses Customermates. You will need an invitation from a workspace administrator.",
+      "description": "Join a team that already uses Customermates. You will need an invitation from a workspace admin.",
       "note": "No workspace will be created",
       "title": "Join an existing workspace"
     },
@@ -4792,7 +4792,7 @@
       "ofCap": "{percent}% of the {cap} monthly cap"
     },
     "users": {
-      "description": "{active} active, {pending} awaiting authorization",
+      "description": "{active} active, {pending} waiting for approval",
       "label": "Users"
     },
     "workspaces": {
@@ -4977,11 +4977,11 @@
     "loading": "Loading page"
   },
   "PendingCard": {
-    "body": "You can work in this workspace once an administrator approves your request.",
-    "subtitle": "An administrator is reviewing your request to join {workspace}",
-    "title": "Waiting for Approval",
+    "body": "You can work in this workspace once an admin approves your request.",
+    "subtitle": "An admin is reviewing your request to join {workspace}",
+    "title": "Waiting for approval",
     "withdraw": "Withdraw request",
-    "withdrawConfirmDescription": "The administrators no longer see your request. To join later, you can ask again with an invitation link, and an admin has to approve it.",
+    "withdrawConfirmDescription": "The admins no longer see your request. To join later, you can ask again with an invitation link, and an admin has to approve it.",
     "withdrawConfirmTitle": "Withdraw your request to join {name}?",
     "withdrawShort": "Withdraw"
   },
@@ -5393,7 +5393,7 @@
   },
   "RecordModel": {
     "access": "Access",
-    "accessDescription": "Only administrators can access this list unless you select an approved access preset.",
+    "accessDescription": "Only admins can access this list unless you select an approved access preset.",
     "addAttribute": "Add attribute",
     "addEmbedded": "Add {type}",
     "addField": "Add field",
@@ -5995,7 +5995,7 @@
       "live": "Live price",
       "saved": "Saved price"
     },
-    "privateAccess": "Administrators only",
+    "privateAccess": "Admins only",
     "probability": "Probability %",
     "probabilityNeedsNumber": "Probability is a number attribute. Add it with Add attribute instead.",
     "progressUnavailable": "Could not load progress. Your draft is retained.",
@@ -6095,7 +6095,7 @@
     "sublistSentence": "Sub-list of {list} · each entry lives inside one {parent}, shares its access and is removed with it.",
     "suggestedAttribute": "Suggested",
     "summaryAggregation": "Calculation",
-    "summaryApprovalRequired": "This summary is published. An administrator must approve changes to its calculation inputs.",
+    "summaryApprovalRequired": "This summary is published. An admin must approve changes to its calculation inputs.",
     "summaryField": "Summary field",
     "systemActors": {
       "messaging": "Messaging sync",
@@ -6232,7 +6232,7 @@
     "edit": "Edit",
     "manageAccess": "Manage",
     "newTitle": "New role",
-    "ownRoleAlert": "This role is assigned to you and cannot be edited. Ask another administrator to change it.",
+    "ownRoleAlert": "This role is assigned to you and cannot be edited. Ask another admin to change it.",
     "readAccess": "Read access",
     "readAll": "All",
     "readNone": "None",
@@ -6262,11 +6262,11 @@
     "system": "System"
   },
   "RoutineAdministration": {
-    "help": "As a company administrator, you can pause or delete this automation, but you cannot edit, test, or run it.",
+    "help": "As an admin, you can pause or delete this automation, but you cannot edit, test, or run it.",
     "pause": "Pause automation",
     "pauseConfirmation": "Pause “{name}”? Any queued runs will be skipped.",
     "pauseTitle": "Pause automation",
-    "title": "Administrator controls"
+    "title": "Admin controls"
   },
   "RoutineDetail": {
     "empty": {
@@ -6309,10 +6309,10 @@
     },
     "never": "Never",
     "owner": "Owner",
-    "ownerOnlyEdit": "This automation is read-only for you. It runs only as {owner}, who can edit or pause it. Company administrators can only pause or delete it.",
+    "ownerOnlyEdit": "This automation is read-only for you. It runs only as {owner}, who can edit or pause it. Admins can only pause or delete it.",
     "ownerPermissionReadOnly": "Your role lets you view this automation and its runs, but not change or test it.",
     "ownerUnavailable": "Owner unavailable",
-    "ownerUnavailableReadOnly": "This automation has no available owner, so it stays paused and read-only. A company administrator can delete it.",
+    "ownerUnavailableReadOnly": "This automation has no available owner, so it stays paused and read-only. An admin can delete it.",
     "ranAs": "Ran as {owner}",
     "readOnlyTitle": "Read-only access",
     "reviewWikiProposals": "Review",
@@ -6355,7 +6355,7 @@
     "useSchedulePreset": "Switch to a preset"
   },
   "RoutineRunReason": {
-    "adminPaused": "A workspace administrator paused this automation",
+    "adminPaused": "An admin paused this automation",
     "agentAlreadyCompleted": "This run had already finished",
     "agentAlreadyRunning": "The assistant was already busy with another run",
     "agentTurnConflict": "Another run claimed the assistant first",
@@ -6367,7 +6367,7 @@
     "ownerPaused": "The owner paused the automation",
     "ownerUnavailable": "The automation owner is no longer available",
     "planPaused": "The workspace moved to the Free plan",
-    "platformPaused": "Customermates paused AI work; workspace administrators cannot resume it",
+    "platformPaused": "Customermates paused AI work; workspace admins cannot resume it",
     "routineDisabled": "The automation was paused",
     "startAbandoned": "The run was interrupted before it started",
     "startFailed": "The run could not be started",
@@ -6664,16 +6664,16 @@
     "currentPlan": "Current plan",
     "fieldHelp": {
       "currentPeriodEndManage": "Set by the current billing cycle. Use {billing} to make subscription changes.",
-      "currentPeriodEndReadOnly": "Set by the current billing cycle. Ask a workspace administrator to make changes.",
+      "currentPeriodEndReadOnly": "Set by the current billing cycle. Ask a workspace admin to make changes.",
       "currentPeriodEndUnavailable": "Set by the current billing cycle. Contact support to make changes.",
       "fileStorage": "All files in file fields count here, removed files for 30 more days. Each active user adds storage to the workspace; at the limit, new uploads are refused and nothing is deleted.",
       "planManage": "Synced from billing. Change it with the plan cards below.",
       "planPicker": "Choose a plan below to start or change the subscription.",
-      "planReadOnly": "Synced from billing. Ask a workspace administrator to make changes.",
-      "quantity": "Synced to the number of active workspace members. Workspace administrators can activate or deactivate members in {members}.",
+      "planReadOnly": "Synced from billing. Ask a workspace admin to make changes.",
+      "quantity": "Synced to the number of active workspace members. Workspace admins can activate or deactivate members in {members}.",
       "trialEndsManage": "Set by the trial period. Use {billing} to manage the subscription.",
       "trialEndsPicker": "Set by the trial period. Choose a plan before this date to keep paid features; otherwise the workspace moves to the Free plan.",
-      "trialEndsReadOnly": "Set by the trial period. Ask a workspace administrator to manage the subscription."
+      "trialEndsReadOnly": "Set by the trial period. Ask a workspace admin to manage the subscription."
     },
     "fileStorage": "File storage",
     "fileStorageUsage": "{used} of {limit}",
@@ -6684,7 +6684,7 @@
       "choose": "Choose {plan}",
       "connectedAccountsPerUser": "{accounts, plural, one {# connected account per user} other {# connected accounts per user}}",
       "creditNote": "Mate usage is shown as a multiple of the Starter allowance (Starter 1x, Pro 3x, Business 10x, Max 20x) and refreshes monthly; unused usage does not roll over. Each request counts its exact provider cost. External MCP clients bill model use through your own AI provider. Server-side semantic searches can count toward Mate usage.",
-      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} includes no connected accounts, so all of them are disconnected} one {{plan} keeps # connected account per user, so the newest beyond that are disconnected} other {{plan} keeps # connected accounts per user, so the newest beyond that are disconnected}} when the change takes effect. Administrators get an email listing them.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} includes no connected accounts, so all of them are disconnected} one {{plan} keeps # connected account per user, so the newest beyond that are disconnected} other {{plan} keeps # connected accounts per user, so the newest beyond that are disconnected}} when the change takes effect. Admins get an email listing them.",
       "downgradeTo": "Downgrade to {plan}",
       "downgradeUnsharesAccounts": "On {plan}, accounts shared with the team become private for their owners.",
       "features": {
@@ -6749,7 +6749,7 @@
     "trialEnds": "Trial ends"
   },
   "SubscriptionExpiredView": {
-    "administratorRequiredDescription": "A company administrator must restore the subscription. Retry after they have done so, or contact our support team for help.",
+    "administratorRequiredDescription": "An admin must restore the subscription. Try again after they have done so, or contact our support team for help.",
     "contactSupportCta": "Contact support",
     "manualEnterpriseBillingDescription": "Your enterprise workspace is billed manually. Contact our support team to restore access, then retry.",
     "retry": "Retry",
@@ -7154,7 +7154,7 @@
     "pausedOwnerInactive": "This webhook was paused because its owner is no longer an active member of this workspace. Turn it back on to take it over: deliveries then follow your access.",
     "pausedTriggerFieldDeleted": "This webhook was paused because the field that triggered it was deleted. Choose a new trigger, then turn it back on.",
     "recordOwner": "Record access owner",
-    "recordOwnerHelp": "Record deliveries use this member’s current permissions. Only an administrator can choose another owner. Filters match when a record changes; deleted records do not apply filters.",
+    "recordOwnerHelp": "Record deliveries use this member’s current permissions. Only an admin can choose another owner. Filters match when a record changes; deleted records do not apply filters.",
     "secretDescription": "Optional secret used to generate an HMAC-SHA256 signature sent in the X-Webhook-Signature header. To verify, hash the request body with this secret using HMAC-SHA256 and compare it with the header value.",
     "title": "Webhook",
     "urlDescription": "The endpoint URL where webhook events will be sent via POST requests."
@@ -7371,13 +7371,13 @@
   },
   "WorkspaceInvitation": {
     "inactive": {
-      "body": "An administrator deactivated your access to this workspace. Ask them to reactivate it.",
-      "bodyNamed": "An administrator deactivated your access to {workspace}. Ask them to reactivate it.",
+      "body": "An admin deactivated your access to this workspace. Ask them to reactivate it.",
+      "bodyNamed": "An admin deactivated your access to {workspace}. Ask them to reactivate it.",
       "title": "Your access is deactivated"
     },
     "join": {
       "action": "Join workspace",
-      "body": "An administrator approves your request before you get access. Your other workspaces stay as they are.",
+      "body": "An admin approves your request before you get access. Your other workspaces stay as they are.",
       "title": "Join this workspace",
       "titleNamed": "Join {workspace}"
     },
@@ -7390,8 +7390,8 @@
     "otherAccount": "Use another account",
     "pending": {
       "action": "Show status",
-      "body": "An administrator of this workspace still has to approve your request.",
-      "bodyNamed": "An administrator of {workspace} still has to approve your request.",
+      "body": "An admin of this workspace still has to approve your request.",
+      "bodyNamed": "An admin of {workspace} still has to approve your request.",
       "title": "Your request is waiting for approval"
     }
   },

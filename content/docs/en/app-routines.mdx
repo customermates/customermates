@@ -73,7 +73,7 @@ Open a routine to see its **Runs**, newest first: next to the configuration on a
 | **Partial** | Stopped early, for example at the per-run cap or when a policy declined an action |
 | **Failed** | Ended with an error or without a usable result |
 | **Skipped** | Queued but not started: the routine was paused, the hourly cap was reached, the record no longer matched the filters or the owner's access, the trigger changed, the run was stopped, or the assistant was busy with another run |
-| **Blocked** | Mate could not start because Customermates paused AI work, the owner's allowance was used up or the owner was inactive, or another admission check failed. The run includes an `error` reason such as `platformPaused` or `agentLimitReached`. Workspace administrators cannot resume a Customermates pause. A workspace administrator can separately pause a routine; that reason is `adminPaused`. |
+| **Blocked** | Mate could not start because Customermates paused AI work, the owner's allowance was used up or the owner was inactive, or another admission check failed. The run includes an `error` reason such as `platformPaused` or `agentLimitReached`. Workspace admins cannot resume a Customermates pause. A workspace admin can separately pause a routine; that reason is `adminPaused`. |
 
 A run that stops at its per-run limit of 10% of a Starter allowance says so in its summary and **Run details**; that limit is separate from the owner's monthly allowance. The run stops before a model round when the usage already counted plus the most that round can cost, reserved as described under [how a request is charged](/docs/app-assistant#credits), would pass that limit.
 

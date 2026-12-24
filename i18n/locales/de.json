@@ -1,6 +1,6 @@
 {
   "AccessDeniedPage": {
-    "body": "Diesen Datensatz gibt es, aber deine Rolle erlaubt dir nicht, ihn zu lesen. Bitte eine Admin-Person deines Workspace um Zugriff.",
+    "body": "Diesen Datensatz gibt es, aber deine Rolle erlaubt dir nicht, ihn zu lesen. Bitte einen Admin deines Workspace um Zugriff.",
     "ctaLabel": "Zurück zur Startseite",
     "documentTitle": "Kein Zugriff | Customermates",
     "subtitle": "Deine Rolle kann ihn nicht öffnen",
@@ -90,7 +90,7 @@
           "deletePermanent": "{count, plural, one {Bereit, {target} endgültig zu löschen} other {Bereit, {target} endgültig zu löschen}}"
         },
         "roles": {
-          "manage": "Diese Rollenänderung bestätigen"
+          "manage": "Diese Rollenänderung freigeben"
         },
         "routines": {
           "configure": "Bereit, die geplante Automatisierung zu pausieren oder auszuführen",
@@ -2051,7 +2051,7 @@
       "incomingWebhookNotFound": "Dieser eingehende Webhook wurde nicht gefunden.",
       "inmailSignatureRequired": "Füge eine Signatur für die Recruiter-InMail hinzu.",
       "inmailSubjectRequired": "Füge einen Betreff für die InMail hinzu.",
-      "insufficientPermissions": "API-Schlüssel und MCP-Verbindungen brauchen für deine Rolle Lesen Alle bei API & Webhooks. Bitte eine Person mit Admin-Rechten, sie dir zu geben.",
+      "insufficientPermissions": "API-Schlüssel und MCP-Verbindungen brauchen für deine Rolle Lesen Alle bei API & Webhooks. Bitte einen Admin um diese Berechtigung.",
       "invalidCallbackUrl": "Der Anmeldelink ist ungültig. Bitte versuche es erneut.",
       "invalidChannelValue": "Das ist keine gültige E-Mail-Adresse, keine Telefonnummer und kein gültiges Handle.",
       "invalidCredentials": "Ungültige E-Mail-Adresse oder ungültiges Passwort.",
@@ -2155,9 +2155,9 @@
       "roleNotFound": "Rollen-ID nicht gefunden oder nicht zugänglich.",
       "roleSelfEditForbidden": "Du kannst die Berechtigungen deiner eigenen Rolle nicht ändern.",
       "roleSystemImmutable": "Systemrollen können nicht bearbeitet werden.",
-      "roleSystemRequired": "Mindestens ein Nutzer muss Systemadministrator sein.",
-      "routineAdminRequired": "Nur ein Unternehmensadmin kann geplante Automatisierungen pausieren oder löschen.",
-      "routineAiWorkPaused": "Customermates hat die KI-Arbeit pausiert. Workspace-Administratoren können sie nicht fortsetzen. Versuche es erneut, sobald Customermates den Dienst freigibt.",
+      "roleSystemRequired": "Mindestens ein Mitglied muss Admin sein.",
+      "routineAdminRequired": "Nur ein Admin kann geplante Automatisierungen pausieren oder löschen.",
+      "routineAiWorkPaused": "Customermates hat die KI-Arbeit pausiert. Admins des Workspace können sie nicht fortsetzen. Versuche es erneut, sobald Customermates den Dienst fortsetzt.",
       "routineDeleteHasRunningRun": "Warte, bis der aktive Lauf beendet ist, bevor du diese Automatisierung löschst.",
       "routineEditNotOwner": "Nur die Eigentümerin oder der Eigentümer kann Einrichtung und Aktivierung dieser Automatisierung ändern.",
       "routineLimitReached": "Dein Tarif enthält {limit} geplante Automatisierungen pro Nutzer. Wechsle deinen Tarif für ein höheres Kontingent.",
@@ -2207,7 +2207,7 @@
       "unipileServiceUnavailable": "Der Messaging-Dienst ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
       "unipileUnknown": "Zwischen Customermates und dem Anbieter ist etwas schiefgelaufen. Unverändert erneut versuchen hilft wahrscheinlich nicht; wende dich an den Support, wenn es wieder passiert.",
       "untrustedMarkerInInput": "Dieser Wert enthält eine Markierung für nicht vertrauenswürdigen Inhalt, die aus einem Tool-Ergebnis kopiert wurde. Sende den Wert ohne die Markierungen.",
-      "userInactive": "Dein Benutzerkonto ist inaktiv. Wende dich an einen Workspace-Administrator.",
+      "userInactive": "Dein Konto ist in diesem Workspace inaktiv. Bitte einen Admin, es zu reaktivieren.",
       "userNotFound": "Benutzer-ID nicht gefunden oder nicht zugänglich.",
       "userPlatformOperatorStatusForbidden": "Das ist das einzige aktive Konto des letzten Customermates-Plattform-Operators und kann deshalb hier nicht deaktiviert werden. Wende dich an den Customermates-Support.",
       "userRoleRequired": "Dieses Mitglied hat noch keine Rolle. Wähle zusammen mit der Änderung eine Rolle aus.",
@@ -2266,7 +2266,7 @@
       "workspaceLastAdmin": "Du bist der einzige Admin dieses Workspaces. Mach vor dem Verlassen ein anderes aktives Mitglied zum Admin.",
       "workspaceLimitReached": "Du kannst bis zu {limit} Workspaces erstellen. Wende dich an den Support, wenn du mehr brauchst.",
       "workspaceMemberLastAdmin": "Dieses Mitglied ist der einzige aktive Admin dieses Workspaces. Mach vor dem Entfernen ein anderes aktives Mitglied zum Admin.",
-      "workspaceMemberLeft": "Dieses Mitglied hat den Workspace verlassen. Über einen Einladungslink kann es erneut den Beitritt anfragen, und ein Admin muss die Anfrage genehmigen.",
+      "workspaceMemberLeft": "Dieses Mitglied hat den Workspace verlassen. Über einen Einladungslink kann es erneut den Beitritt anfragen, und ein Admin muss die Anfrage freigeben.",
       "workspaceMemberPlatformOperator": "Das ist das einzige aktive Konto des letzten Customermates-Plattform-Operators und kann deshalb den Workspace nicht verlassen oder daraus entfernt werden. Wende dich an den Customermates-Support.",
       "workspaceMemberRemoveSelf": "Du kannst dich nicht selbst aus einem Workspace entfernen. Verlass ihn stattdessen.",
       "workspaceNotFound": "Dieser Workspace wurde nicht gefunden oder du bist kein Mitglied.",
@@ -2725,7 +2725,7 @@
     "userStatuses": {
       "active": "Aktiv",
       "inactive": "Inaktiv",
-      "pendingAuthorization": "Wartet auf Genehmigung"
+      "pendingAuthorization": "Wartet auf Freigabe"
     }
   },
   "CompanyInvite": {
@@ -3366,7 +3366,7 @@
         "option": "Alle mit dem Link",
         "optionDescriptionDashboard": "Öffentlich, ohne Anmeldung: Alle mit dem Link sehen die Diagramme und die Datensätze dahinter. Alle in diesem Arbeitsbereich sehen die Ansicht ebenfalls.",
         "optionDescriptionList": "Öffentlich, ohne Anmeldung: Alle mit dem Link sehen diese Tabelle mit ihren sichtbaren Spalten. Alle in diesem Arbeitsbereich sehen die Ansicht ebenfalls.",
-        "permissionDenied": "Deine Rolle darf keine Ansichten per öffentlichem Link veröffentlichen. Frag eine Administratorin oder einen Administrator.",
+        "permissionDenied": "Deine Rolle darf keine Ansichten per öffentlichem Link veröffentlichen. Frag einen Admin.",
         "published": "Öffentlicher Link erstellt",
         "revoked": "Öffentlicher Link deaktiviert",
         "saveToCreate": "Speichere, um den Link zu erstellen.",
@@ -3639,9 +3639,9 @@
     "contactSupport": "Bitte versuche es erneut. Wenn das Problem bleibt, wende dich an den Support.",
     "ctaLabel": "Zurück zur Startseite",
     "demoModeError": "Speichern, Löschen und Ändern von Daten ist im Demo-Modus nicht verfügbar. <link>Jetzt kostenlos starten</link>, um auf alle Funktionen zuzugreifen.",
-    "invalidInviteLink": "Der Einladungslink, den du verwendet hast, ist ungültig oder wurde möglicherweise manipuliert. Kontaktiere deinen Administrator, um einen neuen, gültigen Einladungslink zu erhalten und deine Registrierung fortzusetzen.",
+    "invalidInviteLink": "Der Einladungslink, den du verwendet hast, ist ungültig oder wurde möglicherweise verändert. Bitte einen Admin des Workspace um einen neuen Einladungslink, um deine Registrierung fortzusetzen.",
     "invalidOnboardingIntent": "Dieser Onboarding-Link ist ungültig. Kehre zum Onboarding zurück oder öffne den ursprünglichen Einladungslink erneut.",
-    "inviteLinkExpired": "Der Einladungslink, den du verwendet hast, ist abgelaufen und kann nicht mehr verwendet werden. Kontaktiere deinen Administrator und bitte ihn, einen neuen Einladungslink für dich zu erstellen, damit du deine Kontoeinrichtung abschließen kannst.",
+    "inviteLinkExpired": "Der Einladungslink, den du verwendet hast, ist abgelaufen und kann nicht mehr verwendet werden. Bitte einen Admin des Workspace um einen neuen Einladungslink, um deine Kontoeinrichtung abzuschließen.",
     "newVersion": "Eine neue Version von Customermates ist verfügbar. Lade die Seite neu und versuche es dann erneut.",
     "onboardingSessionExpired": "Diese Onboarding-Sitzung ist abgelaufen. Öffne den ursprünglichen Einladungslink erneut oder wähle noch einmal aus, wie du starten möchtest.",
     "reload": "Neu laden",
@@ -3743,10 +3743,10 @@
     "sendTo": "Senden an"
   },
   "InactiveCard": {
-    "body": "Sobald dein Zugriff wieder aktiv ist, aktualisiere diese Seite, um weiterzumachen.",
+    "body": "Sobald dein Zugriff wieder aktiv ist, lade diese Seite neu, um weiterzumachen.",
     "otherWorkspaces": "Deine anderen Workspaces bleiben unverändert. Wechsle im Workspace-Menü zu einem von ihnen.",
-    "subtitle": "Ein Administrator dieses Workspaces kann ihn reaktivieren",
-    "supportBody": "Der Zugriff aller Mitglieder dieses Workspaces ist deaktiviert, auch der aller Administratoren, zum Beispiel weil sein Abonnement beendet ist. Aus dem Workspace heraus kann niemand das Abonnement erneuern oder Mitglieder reaktivieren. Kontaktiere unser Support-Team, um den Zugriff wiederherzustellen, und aktualisiere danach diese Seite.",
+    "subtitle": "Ein Admin dieses Workspace kann ihn reaktivieren",
+    "supportBody": "Der Zugriff aller Mitglieder dieses Workspace ist deaktiviert, auch der aller Admins, zum Beispiel weil sein Abonnement beendet ist. Aus dem Workspace heraus kann niemand das Abonnement erneuern oder Mitglieder reaktivieren. Kontaktiere unser Support-Team, um den Zugriff wiederherzustellen, und lade danach diese Seite neu.",
     "supportSubtitle": "Nur unser Support-Team kann ihn wiederherstellen",
     "title": "Dein Zugriff auf {workspace} ist inaktiv"
   },
@@ -3971,7 +3971,7 @@
   "InvitationCard": {
     "inviter": "Einladung von {inviterName}",
     "joinAction": "Weiter",
-    "joinBody": "Richte dein Profil ein und beantrage den Zugang. Ein Workspace-Administrator muss dich freigeben, bevor du beitreten kannst.",
+    "joinBody": "Richte dein Profil ein und beantrage den Zugriff. Ein Admin des Workspace muss dich freigeben, bevor du beitreten kannst.",
     "joinSubtitle": "Du bist als {email} angemeldet",
     "joinTitle": "Einladung annehmen",
     "joinTitleNamed": "{workspace} beitreten"
@@ -3983,7 +3983,7 @@
     "safeTitle": "Es wurde kein Workspace erstellt",
     "steps": {
       "complete": {
-        "body": "Warte anschließend auf die Freigabe durch einen Workspace-Administrator.",
+        "body": "Warte anschließend auf die Freigabe durch einen Admin des Workspace.",
         "title": "Profil vervollständigen"
       },
       "open": {
@@ -3991,12 +3991,12 @@
         "title": "Einladungslink öffnen"
       },
       "request": {
-        "body": "Sende diese E-Mail-Adresse an einen Administrator des Workspaces.",
+        "body": "Sende diese E-Mail-Adresse an einen Admin des Workspace.",
         "title": "Einladung anfordern"
       }
     },
     "stepsTitle": "So trittst du bei",
-    "subtitle": "Ein Workspace-Administrator muss {email} einladen.",
+    "subtitle": "Ein Admin des Workspace muss {email} einladen.",
     "title": "Bestehendem Workspace beitreten"
   },
   "KeyboardShortcuts": {
@@ -4132,8 +4132,8 @@
       "crmData": "Deine CRM-Daten und Einstellungen lesen und ändern, soweit deine Rolle es erlaubt",
       "messaging": "Nachrichten und E-Mails über deine verbundenen Konten senden"
     },
-    "approve": "Zulassen",
-    "body": "{client} fordert Zugriff auf dein Customermates-Konto an. Lass den Zugriff nur zu, wenn du diese Verbindung selbst gestartet hast.",
+    "approve": "Freigeben",
+    "body": "{client} fordert Zugriff auf dein Customermates-Konto an. Gib den Zugriff nur frei, wenn du diese Verbindung selbst gestartet hast.",
     "deny": "Ablehnen",
     "destination": "Verbindungsziel: {host}",
     "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut oder starte die Verbindung in deinem Client neu.",
@@ -4152,16 +4152,16 @@
       "hint": "Diese ältere Verbindungs-URL erreicht nur {workspace}. Verbindungen, die du unter Einstellungen › Verbindungen hinzufügst, erreichen alle deine Workspaces.",
       "notMember": "Diese MCP-URL gehört zu einem Workspace, in dem du kein Mitglied bist. Melde dich mit dem Konto an, das du dort nutzt, oder verbinde erneut mit der URL unter Einstellungen › Verbindungen.",
       "unavailable": {
-        "inactive": "Dein Zugriff auf {workspace} ist deaktiviert. Bitte eine Person mit Admin-Rechten, ihn wieder zu aktivieren.",
-        "pending": "Deine Anfrage für {workspace} wartet noch auf Genehmigung. Verbinde erneut, sobald eine Person mit Admin-Rechten sie genehmigt hat.",
-        "permission": "Deine Rolle in {workspace} erlaubt keine MCP-Verbindungen. Die Verbindung über MCP braucht Lesen Alle bei API & Webhooks. Bitte eine Person mit Admin-Rechten, sie dir zu geben.",
+        "inactive": "Dein Zugriff auf {workspace} ist deaktiviert. Bitte einen Admin, ihn zu reaktivieren.",
+        "pending": "Deine Anfrage für {workspace} wartet noch auf Freigabe. Verbinde erneut, sobald ein Admin sie freigegeben hat.",
+        "permission": "Deine Rolle in {workspace} erlaubt keine MCP-Verbindungen. Die Verbindung über MCP braucht Lesen Alle bei API & Webhooks. Bitte einen Admin um diese Berechtigung.",
         "plan": "{workspace} hat kein aktives Abonnement. Verbinde erneut, sobald der Workspace einen Tarif hat.",
         "terms": "Bevor du {workspace} verbinden kannst, müssen neue Bedingungen akzeptiert werden. Öffne Customermates, akzeptiere sie und verbinde dann erneut."
       }
     },
     "newWorkspaces": "Neue Workspaces, die es für dich erstellt",
     "noneAvailable": "Keiner deiner Workspaces kann gerade über MCP genutzt werden. Den Grund siehst du neben jedem Workspace.",
-    "termsForNewWorkspaces": "Damit {client} neue Workspaces für dich erstellen kann, akzeptiere die Bedingungen. Du kannst auch ohne sie zustimmen; {client} arbeitet dann nur in deinen bestehenden Workspaces.",
+    "termsForNewWorkspaces": "Damit {client} neue Workspaces für dich erstellen kann, akzeptiere die Bedingungen. Du kannst den Zugriff auch ohne sie freigeben; {client} arbeitet dann nur in deinen bestehenden Workspaces.",
     "title": "{client} mit diesem Workspace verbinden",
     "titleNamed": "{client} mit {workspace} verbinden",
     "unavailable": {
@@ -4185,7 +4185,7 @@
       "credentials": "API-Schlüssel und MCP-Verbindungen für diesen Workspace funktionieren nicht mehr.",
       "notified": "Die Person bekommt dazu eine E-Mail.",
       "records": "Eigene Datensätze und der Verlauf bleiben erhalten.",
-      "rejoin": "Um zurückzukommen, kann die Person über einen Einladungslink erneut den Beitritt anfragen. Ein Admin muss die Anfrage genehmigen."
+      "rejoin": "Um zurückzukommen, kann die Person über einen Einladungslink erneut den Beitritt anfragen. Ein Admin muss die Anfrage freigeben."
     },
     "ownHint": "Um diesen Workspace zu verlassen, nutze „Workspace verlassen“ unter <generalLink>Allgemein</generalLink>.",
     "pendingDescription": "{name} wartet auf Freigabe. Mit dem Entfernen lehnst du die Anfrage ab.",
@@ -4376,7 +4376,7 @@
     },
     "footnote": "Ein Workspace wird erst erstellt, wenn du Erstellen wählst und dein Profil abschließt.",
     "join": {
-      "description": "Tritt einem Team bei, das Customermates bereits nutzt. Dafür brauchst du eine Einladung von einem Workspace-Administrator.",
+      "description": "Tritt einem Team bei, das Customermates bereits nutzt. Dafür brauchst du eine Einladung von einem Admin des Workspace.",
       "note": "Es wird kein Workspace erstellt",
       "title": "Bestehendem Workspace beitreten"
     },
@@ -4435,12 +4435,12 @@
         "grok": {
           "botSteps": "Grok Bot: Wähle unter Connect apps die Option Add a custom connector, dann Remote HTTPS, und füge die URL als Server URL ein. Lege den HTTP-Header x-api-key mit einem Standard-API-Schlüssel aus Einstellungen › Verbindungen an.",
           "description": "Grok im Chat meldet sich per OAuth bei Customermates an, ein API-Schlüssel ist nicht nötig.",
-          "steps": "Öffne grok.com/connectors, klicke auf New Connector, wähle Custom und füge die URL ein. Melde dich bei Customermates an und bestätige den Zugriff. Bei Grok Business oder Enterprise legt zuerst ein Team-Admin den Connector in der xAI-Konsole an.",
+          "steps": "Öffne grok.com/connectors, klicke auf New Connector, wähle Custom und füge die URL ein. Melde dich bei Customermates an und gib den Zugriff frei. Bei Grok Business oder Enterprise legt zuerst ein Team-Admin den Connector in der xAI-Konsole an.",
           "title": "Customermates als Custom Connector in Grok hinzufügen"
         },
         "langdock": {
           "description": "Langdock meldet sich per OAuth bei Customermates an, ein API-Schlüssel ist nicht nötig.",
-          "steps": "Füge in Langdock eine MCP-Integration hinzu und setze die URL ein. Wähle als Authentifizierung OAuth 2.0 (Dynamic Client Registration), speichere, verbinde dann, melde dich bei Customermates an und bestätige den Zugriff.",
+          "steps": "Füge in Langdock eine MCP-Integration hinzu und setze die URL ein. Wähle als Authentifizierung OAuth 2.0 (Dynamic Client Registration), speichere, verbinde dann, melde dich bei Customermates an und gib den Zugriff frei.",
           "title": "Customermates als MCP-Integration in Langdock hinzufügen"
         },
         "subtitle": "Füge Customermates mit der URL dieses Workspaces zu {provider} hinzu und melde dich an."
@@ -4468,10 +4468,10 @@
       },
       "connector": {
         "chatgptDescription": "Füge Customermates in der ChatGPT-Desktop-App als Streamable-HTTP-MCP-Server hinzu. Die Anmeldung erfolgt über OAuth.",
-        "chatgptSteps": "Öffne Einstellungen → MCP-Server → Server hinzufügen, wähle Streamable HTTP und füge die URL ein. Speichere, starte die App neu und wähle dann neben Customermates Authentifizieren. Melde dich an und erteile den Zugriff.",
+        "chatgptSteps": "Öffne Einstellungen → MCP-Server → Server hinzufügen, wähle Streamable HTTP und füge die URL ein. Speichere, starte die App neu und wähle dann neben Customermates Authentifizieren. Melde dich an und gib den Zugriff frei.",
         "chatgptTitle": "Customermates als MCP-Server hinzufügen",
         "claudeButton": "Zu Claude hinzufügen",
-        "claudeDescription": "Öffne den vorausgefüllten Dialog für benutzerdefinierte Connectors in Claude, melde dich bei Customermates an und erteile den Zugriff.",
+        "claudeDescription": "Öffne den vorausgefüllten Dialog für benutzerdefinierte Connectors in Claude, melde dich bei Customermates an und gib den Zugriff frei.",
         "claudeTitle": "Claude-Konto verbinden",
         "externalNote": "Diese Einrichtung erfolgt in einem neuen Tab oder in deiner KI. Customermates prüft die externe Verbindung nicht automatisch. <guide>Vollständige Anleitung lesen</guide>.",
         "urlLabel": "MCP-Server-URL",
@@ -4977,11 +4977,11 @@
     "loading": "Seite wird geladen"
   },
   "PendingCard": {
-    "body": "Du kannst in diesem Workspace arbeiten, sobald ein Administrator deine Anfrage genehmigt.",
-    "subtitle": "Ein Administrator prüft deine Anfrage, {workspace} beizutreten",
-    "title": "Warten auf Genehmigung",
+    "body": "Du kannst in diesem Workspace arbeiten, sobald ein Admin deine Anfrage freigibt.",
+    "subtitle": "Ein Admin prüft deine Anfrage, {workspace} beizutreten",
+    "title": "Wartet auf Freigabe",
     "withdraw": "Anfrage zurückziehen",
-    "withdrawConfirmDescription": "Die Admins sehen deine Anfrage nicht mehr. Um später beizutreten, kannst du über einen Einladungslink erneut anfragen, und ein Admin muss die Anfrage genehmigen.",
+    "withdrawConfirmDescription": "Die Admins sehen deine Anfrage nicht mehr. Um später beizutreten, kannst du über einen Einladungslink erneut anfragen, und ein Admin muss die Anfrage freigeben.",
     "withdrawConfirmTitle": "Anfrage für {name} zurückziehen?",
     "withdrawShort": "Zurückziehen"
   },
@@ -5393,7 +5393,7 @@
   },
   "RecordModel": {
     "access": "Zugriff",
-    "accessDescription": "Nur Administratoren können auf diese Liste zugreifen, sofern keine freigegebene Zugriffsvorlage ausgewählt wird.",
+    "accessDescription": "Nur Admins können auf diese Liste zugreifen, sofern keine freigegebene Zugriffsvorlage ausgewählt wird.",
     "addAttribute": "Attribut hinzufügen",
     "addEmbedded": "{type} hinzufügen",
     "addField": "Feld hinzufügen",
@@ -5995,7 +5995,7 @@
       "live": "Aktueller Preis",
       "saved": "Gespeicherter Preis"
     },
-    "privateAccess": "Nur Administratoren",
+    "privateAccess": "Nur Admins",
     "probability": "Wahrscheinlichkeit %",
     "probabilityNeedsNumber": "Wahrscheinlichkeit ist ein Zahlenattribut. Füge sie stattdessen über „Attribut hinzufügen“ hinzu.",
     "progressUnavailable": "Fortschritt konnte nicht geladen werden. Dein Entwurf bleibt erhalten.",
@@ -6095,7 +6095,7 @@
     "sublistSentence": "Unterliste von {list} · jeder Eintrag gehört zu genau einem Datensatz vom Typ {parent}, teilt dessen Zugriff und wird mit ihm gelöscht.",
     "suggestedAttribute": "Vorschlag",
     "summaryAggregation": "Berechnung",
-    "summaryApprovalRequired": "Diese Zusammenfassung ist freigegeben. Änderungen an den Berechnungseingaben erfordern die Freigabe eines Administrators.",
+    "summaryApprovalRequired": "Diese Zusammenfassung ist freigegeben. Änderungen an den Berechnungseingaben erfordern die Freigabe eines Admins.",
     "summaryField": "Feld für die Übersicht",
     "systemActors": {
       "messaging": "Nachrichten-Synchronisierung",
@@ -6232,7 +6232,7 @@
     "edit": "Bearbeiten",
     "manageAccess": "Verwalten",
     "newTitle": "Neue Rolle",
-    "ownRoleAlert": "Diese Rolle ist dir zugewiesen und kann nicht bearbeitet werden. Bitte einen anderen Administrator, sie zu ändern.",
+    "ownRoleAlert": "Diese Rolle ist dir zugewiesen und kann nicht bearbeitet werden. Bitte einen anderen Admin, sie zu ändern.",
     "readAccess": "Lesen",
     "readAll": "Alle",
     "readNone": "Keine",
@@ -6262,7 +6262,7 @@
     "system": "System"
   },
   "RoutineAdministration": {
-    "help": "Als Unternehmensadmin kannst du diese Automatisierung pausieren oder löschen, aber nicht bearbeiten, testen oder ausführen.",
+    "help": "Als Admin kannst du diese Automatisierung pausieren oder löschen, aber nicht bearbeiten, testen oder ausführen.",
     "pause": "Automatisierung pausieren",
     "pauseConfirmation": "„{name}“ pausieren? Wartende Läufe werden übersprungen.",
     "pauseTitle": "Automatisierung pausieren",
@@ -6309,10 +6309,10 @@
     },
     "never": "Nie",
     "owner": "Eigentümer",
-    "ownerOnlyEdit": "Diese Automatisierung ist für dich schreibgeschützt. Sie wird nur als {owner} ausgeführt und kann von dieser Person bearbeitet oder pausiert werden. Unternehmensadmins können sie nur pausieren oder löschen.",
+    "ownerOnlyEdit": "Diese Automatisierung ist für dich schreibgeschützt. Sie wird nur als {owner} ausgeführt und kann von dieser Person bearbeitet oder pausiert werden. Admins können sie nur pausieren oder löschen.",
     "ownerPermissionReadOnly": "Deine Rolle erlaubt dir, diese Automatisierung und ihre Ausführungen anzusehen, aber nicht, sie zu ändern oder zu testen.",
     "ownerUnavailable": "Eigentümer nicht verfügbar",
-    "ownerUnavailableReadOnly": "Für diese Automatisierung ist keine Eigentümerin und kein Eigentümer mehr verfügbar. Sie bleibt pausiert und schreibgeschützt; ein Unternehmensadmin kann sie löschen.",
+    "ownerUnavailableReadOnly": "Für diese Automatisierung ist keine Eigentümerin und kein Eigentümer mehr verfügbar. Sie bleibt pausiert und schreibgeschützt; ein Admin kann sie löschen.",
     "ranAs": "Ausgeführt als {owner}",
     "readOnlyTitle": "Schreibgeschützter Zugriff",
     "reviewWikiProposals": "Prüfen",
@@ -6355,7 +6355,7 @@
     "useSchedulePreset": "Zu einem Muster wechseln"
   },
   "RoutineRunReason": {
-    "adminPaused": "Ein Workspace-Administrator hat diese Automatisierung pausiert",
+    "adminPaused": "Ein Admin hat diese Automatisierung pausiert",
     "agentAlreadyCompleted": "Dieser Lauf war bereits abgeschlossen",
     "agentAlreadyRunning": "Der Assistent war bereits mit einem anderen Lauf beschäftigt",
     "agentTurnConflict": "Ein anderer Lauf hat den Assistenten zuerst belegt",
@@ -6367,7 +6367,7 @@
     "ownerPaused": "Die Eigentümerin oder der Eigentümer hat die Automatisierung pausiert",
     "ownerUnavailable": "Die Eigentümerin oder der Eigentümer der Automatisierung ist nicht mehr verfügbar",
     "planPaused": "Der Workspace nutzt jetzt den Free-Tarif",
-    "platformPaused": "Customermates hat die KI-Arbeit pausiert; Workspace-Administratoren können sie nicht fortsetzen",
+    "platformPaused": "Customermates hat die KI-Arbeit pausiert; Admins des Workspace können sie nicht fortsetzen",
     "routineDisabled": "Die Automatisierung war pausiert",
     "startAbandoned": "Der Lauf wurde vor dem Start unterbrochen",
     "startFailed": "Der Lauf konnte nicht gestartet werden",
@@ -6664,16 +6664,16 @@
     "currentPlan": "Aktueller Tarif",
     "fieldHelp": {
       "currentPeriodEndManage": "Wird durch den aktuellen Abrechnungszeitraum festgelegt. Verwende „{billing}“ für Änderungen am Abonnement.",
-      "currentPeriodEndReadOnly": "Wird durch den aktuellen Abrechnungszeitraum festgelegt. Bitte eine Workspace-Administration um Änderungen.",
+      "currentPeriodEndReadOnly": "Wird durch den aktuellen Abrechnungszeitraum festgelegt. Bitte einen Admin des Workspace um Änderungen.",
       "currentPeriodEndUnavailable": "Wird durch den aktuellen Abrechnungszeitraum festgelegt. Wende dich für Änderungen an den Support.",
       "fileStorage": "Hier zählen alle Dateien in Dateifeldern, entfernte Dateien noch 30 Tage lang. Jeder aktive Benutzer erweitert den Speicher des Workspace; ist das Limit erreicht, werden neue Uploads abgelehnt und nichts wird gelöscht.",
       "planManage": "Wird mit der Abrechnung synchronisiert. Ändern kannst du ihn mit den Tarifkarten unten.",
       "planPicker": "Wähle unten einen Tarif, um das Abonnement zu starten oder zu ändern.",
-      "planReadOnly": "Wird mit der Abrechnung synchronisiert. Bitte eine Workspace-Administration um Änderungen.",
-      "quantity": "Wird mit der Anzahl aktiver Workspace-Mitglieder synchronisiert. Eine Workspace-Administration kann Mitglieder unter „{members}“ aktivieren oder deaktivieren.",
+      "planReadOnly": "Wird mit der Abrechnung synchronisiert. Bitte einen Admin des Workspace um Änderungen.",
+      "quantity": "Wird mit der Anzahl aktiver Workspace-Mitglieder synchronisiert. Admins des Workspace können Mitglieder unter „{members}“ aktivieren oder deaktivieren.",
       "trialEndsManage": "Wird durch den Testzeitraum festgelegt. Verwalte das Abonnement über „{billing}“.",
       "trialEndsPicker": "Wird durch den Testzeitraum festgelegt. Wähle vor diesem Datum einen Tarif, um die bezahlten Funktionen zu behalten. Sonst wechselt der Workspace in den Free-Tarif.",
-      "trialEndsReadOnly": "Wird durch den Testzeitraum festgelegt. Bitte eine Workspace-Administration, das Abonnement zu verwalten."
+      "trialEndsReadOnly": "Wird durch den Testzeitraum festgelegt. Bitte einen Admin des Workspace, das Abonnement zu verwalten."
     },
     "fileStorage": "Dateispeicher",
     "fileStorageUsage": "{used} von {limit}",
@@ -6684,7 +6684,7 @@
       "choose": "{plan} wählen",
       "connectedAccountsPerUser": "{accounts, plural, one {# verbundenes Konto pro Nutzer} other {# verbundene Konten pro Nutzer}}",
       "creditNote": "Die Mate-Nutzung wird als Vielfaches des Starter-Kontingents angegeben (Starter 1x, Pro 3x, Business 10x, Max 20x) und monatlich erneuert; nicht genutzte Nutzung wird nicht übertragen. Jede Anfrage zählt mit ihren genauen Anbieterkosten. Externe MCP-Clients rechnen die Modellnutzung über deinen eigenen KI-Anbieter ab. Serverseitige semantische Suchen können zur Mate-Nutzung zählen.",
-      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} umfasst keine verbundenen Konten, deshalb werden alle getrennt} one {{plan} behält # verbundenes Konto pro Nutzer, deshalb werden die neuesten darüber hinaus getrennt} other {{plan} behält # verbundene Konten pro Nutzer, deshalb werden die neuesten darüber hinaus getrennt}}, sobald die Änderung wirksam wird. Administratoren erhalten eine E-Mail mit der Liste dieser Konten.",
+      "downgradeRemovesAccounts": "{kept, plural, =0 {{plan} umfasst keine verbundenen Konten, deshalb werden alle getrennt} one {{plan} behält # verbundenes Konto pro Nutzer, deshalb werden die neuesten darüber hinaus getrennt} other {{plan} behält # verbundene Konten pro Nutzer, deshalb werden die neuesten darüber hinaus getrennt}}, sobald die Änderung wirksam wird. Admins erhalten eine E-Mail mit der Liste dieser Konten.",
       "downgradeTo": "Auf {plan} downgraden",
       "downgradeUnsharesAccounts": "Bei {plan} werden mit dem Team geteilte Konten für ihre Besitzer privat.",
       "features": {
@@ -6749,7 +6749,7 @@
     "trialEnds": "Testphase endet"
   },
   "SubscriptionExpiredView": {
-    "administratorRequiredDescription": "Ein Unternehmensadministrator muss das Abonnement wiederherstellen. Versuche es danach erneut oder kontaktiere unser Support-Team.",
+    "administratorRequiredDescription": "Ein Admin muss das Abonnement wiederherstellen. Versuche es danach erneut oder kontaktiere unser Support-Team.",
     "contactSupportCta": "Support kontaktieren",
     "manualEnterpriseBillingDescription": "Dein Enterprise-Workspace wird manuell abgerechnet. Kontaktiere unser Support-Team, um den Zugang wiederherzustellen, und versuche es danach erneut.",
     "retry": "Erneut versuchen",
@@ -6785,7 +6785,7 @@
     "createsLead": "Listen, Felder, Phasen, Ansichten und Dashboard-Widgets, als Plan, den Ihr Agent vorschlägt. Sie können jeden Teil umbenennen oder weglassen.",
     "createsTitle": "Was der Agent anlegt",
     "ctaAction": "Starten Sie heute mit {name}",
-    "ctaDescription": "Starten Sie eine kostenlose Testphase, fügen Sie den Prompt ein und genehmigen Sie den Plan.",
+    "ctaDescription": "Starten Sie eine kostenlose Testphase, fügen Sie den Prompt ein und geben Sie den Plan frei.",
     "ctaPricing": "Preise ansehen",
     "demoLink": "Live-Demo öffnen",
     "families": {
@@ -6806,13 +6806,13 @@
     "filterAll": "Alle",
     "filterLabel": "Nach Bereich filtern",
     "hubCtaAction": "Unsicher, welche Vorlage passt?",
-    "hubCtaDescription": "Starten Sie eine kostenlose Testphase, verbinden Sie Ihren Agenten und beschreiben Sie Ihre Arbeit. Er schlägt einen Aufbau vor, und Sie genehmigen ihn, bevor etwas geschrieben wird.",
+    "hubCtaDescription": "Starten Sie eine kostenlose Testphase, verbinden Sie Ihren Agenten und beschreiben Sie Ihre Arbeit. Er schlägt einen Aufbau vor, und Sie geben ihn frei, bevor etwas geschrieben wird.",
     "hubEyebrow": "Kostenlose CRM-Vorlagen für KI-Agenten",
-    "hubLede": "Fertige Aufbauten für Ihre Arbeit. Kopieren Sie einen in Claude, ChatGPT oder Codex, und er baut Ihre Listen, Phasen und Wiedervorlagen zur Genehmigung auf.",
+    "hubLede": "Fertige Aufbauten für Ihre Arbeit. Kopieren Sie einen in Claude, ChatGPT oder Codex, und er baut Ihre Listen, Phasen und Wiedervorlagen zur Freigabe auf.",
     "hubMetaDescription": "Fertige CRM-Vorlagen für Kundenverwaltung, Vertriebspipeline und mehr. Kopieren Sie eine in Claude, ChatGPT oder Codex, und sie baut Listen und Wiedervorlagen auf.",
     "hubMetaTitle": "Kostenlose CRM-Vorlagen für KI-Agenten",
     "hubSteps": {
-      "approve": "Plan genehmigen",
+      "approve": "Plan freigeben",
       "paste": "In Ihren Agenten einfügen",
       "pick": "Vorlage wählen"
     },
@@ -6829,7 +6829,7 @@
     "promptLead": "Ein Prompt für Claude, ChatGPT oder Codex. Er baut Listen, Ansichten, Dashboard und Detailseiten für Ihr ganzes Team und füllt sie nach Ihrer Freigabe aus Ihren verbundenen E-Mail- und LinkedIn-Konten.",
     "promptOwnInstance": "Sie betreiben eine eigene Instanz? Der gleiche Prompt funktioniert auch dort.",
     "promptTitle": "Der Prompt",
-    "proofLead": "Kopieren Sie diesen Aufbau in Ihren KI-Agenten, und er baut ihn in Ihrem CRM zur Genehmigung auf.",
+    "proofLead": "Kopieren Sie diesen Aufbau in Ihren KI-Agenten, und er baut ihn in Ihrem CRM zur Freigabe auf.",
     "proofOpen": "Vorlage öffnen",
     "proofSetsUp": "Legt an",
     "proofTitle": "Mit einer fertigen Vorlage starten",
@@ -6853,7 +6853,7 @@
     "step2Body": "Kopieren Sie den Prompt unten in Claude, ChatGPT oder Codex, verbunden mit Ihrem Arbeitsbereich. Der Agent liest zuerst Ihren Arbeitsbereich und Ihre verbundenen E-Mail- und LinkedIn-Konten und beschreibt den Aufbau dann in einfachen Worten.",
     "step2Title": "Prompt in Ihren KI-Agenten einfügen",
     "step3Body": "Es wird nichts geschrieben, bevor Sie zustimmen. Der Agent zeigt Ihnen die gefundenen Kontakte, bevor er sie anlegt, erstellt keine Beispieldaten, versendet nichts und sagt Ihnen am Ende, was vorhanden ist.",
-    "step3Title": "Plan genehmigen",
+    "step3Title": "Plan freigeben",
     "stepsTitle": "So funktioniert es",
     "switchKit": {
       "checked": "Exportschritte geprüft am {date}.",
@@ -7154,7 +7154,7 @@
     "pausedOwnerInactive": "Dieser Webhook wurde pausiert, weil seine Eigentümerin oder sein Eigentümer kein aktives Mitglied dieses Workspace mehr ist. Schalte ihn wieder ein, um ihn zu übernehmen: Zustellungen folgen dann deinem Zugriff.",
     "pausedTriggerFieldDeleted": "Dieser Webhook wurde pausiert, weil das Feld gelöscht wurde, das ihn ausgelöst hat. Wähle einen neuen Auslöser und schalte ihn dann wieder ein.",
     "recordOwner": "Zugriffsberechtigtes Mitglied",
-    "recordOwnerHelp": "Datensatzereignisse werden mit den aktuellen Berechtigungen dieses Mitglieds zugestellt. Nur Administratoren können ein anderes Mitglied wählen. Filter gelten zum Zeitpunkt der Änderung, nicht beim Löschen.",
+    "recordOwnerHelp": "Datensatzereignisse werden mit den aktuellen Berechtigungen dieses Mitglieds zugestellt. Nur Admins können ein anderes Mitglied wählen. Filter gelten zum Zeitpunkt der Änderung, nicht beim Löschen.",
     "secretDescription": "Optionales Geheimnis zur Generierung einer HMAC-SHA256-Signatur, die im X-Webhook-Signature-Header gesendet wird. Zur Überprüfung den Request-Body mit diesem Geheimnis mittels HMAC-SHA256 hashen und mit dem Header-Wert vergleichen.",
     "title": "Webhook",
     "urlDescription": "Die Endpunkt-URL, an die Webhook-Ereignisse per POST-Anfragen gesendet werden."
@@ -7232,12 +7232,12 @@
         "delete": "Löschung",
         "update": "Bearbeitung"
       },
-      "approve": "Zulassen",
-      "approved": "Vorschlag angenommen",
+      "approve": "Freigeben",
+      "approved": "Vorschlag freigegeben",
       "back": "Alle Vorschläge",
       "current": "Aktuell",
-      "deleteNotice": "Wenn du annimmst, wird diese Seite endgültig gelöscht.",
-      "description": "Änderungen, die Mate in Automatisierungen vorgeschlagen hat. Die Wissensdatenbank ändert sich erst, wenn du einen Vorschlag annimmst.",
+      "deleteNotice": "Wenn du den Vorschlag freigibst, wird diese Seite endgültig gelöscht.",
+      "description": "Änderungen, die Mate in Automatisierungen vorgeschlagen hat. Die Wissensdatenbank ändert sich erst, wenn du einen Vorschlag freigibst.",
       "empty": "Keine Vorschläge warten auf Prüfung.",
       "entry": "Vorschläge",
       "fromRoutine": "Aus {routine}",
@@ -7371,8 +7371,8 @@
   },
   "WorkspaceInvitation": {
     "inactive": {
-      "body": "Ein Admin hat deinen Zugriff auf diesen Workspace deaktiviert. Bitte einen Admin, ihn wieder zu aktivieren.",
-      "bodyNamed": "Ein Admin hat deinen Zugriff auf {workspace} deaktiviert. Bitte einen Admin, ihn wieder zu aktivieren.",
+      "body": "Ein Admin hat deinen Zugriff auf diesen Workspace deaktiviert. Bitte einen Admin, ihn zu reaktivieren.",
+      "bodyNamed": "Ein Admin hat deinen Zugriff auf {workspace} deaktiviert. Bitte einen Admin, ihn zu reaktivieren.",
       "title": "Dein Zugriff ist deaktiviert"
     },
     "join": {
@@ -7390,19 +7390,19 @@
     "otherAccount": "Anderes Konto verwenden",
     "pending": {
       "action": "Status anzeigen",
-      "body": "Ein Admin dieses Workspaces muss deine Anfrage noch freigeben.",
+      "body": "Ein Admin dieses Workspace muss deine Anfrage noch freigeben.",
       "bodyNamed": "Ein Admin von {workspace} muss deine Anfrage noch freigeben.",
       "title": "Deine Anfrage wartet auf Freigabe"
     }
   },
   "WorkspaceMembership": {
     "left": "Ausgetreten",
-    "leftNotice": "{name} hat diesen Workspace verlassen. Über einen Einladungslink kann die Person erneut den Beitritt anfragen, und ein Admin muss die Anfrage genehmigen."
+    "leftNotice": "{name} hat diesen Workspace verlassen. Über einen Einladungslink kann die Person erneut den Beitritt anfragen, und ein Admin muss die Anfrage freigeben."
   },
   "WorkspaceMenu": {
     "inviteMembers": "Mitglieder einladen",
     "label": "Workspace-Menü",
-    "pendingMembers": "{count, plural, one {# Mitglied wartet auf Genehmigung} other {# Mitglieder warten auf Genehmigung}}"
+    "pendingMembers": "{count, plural, one {# Mitglied wartet auf Freigabe} other {# Mitglieder warten auf Freigabe}}"
   },
   "WorkspaceOnboarding": {
     "workspaceNamePlaceholder": "z. B. Acme Vertrieb"
@@ -7412,7 +7412,7 @@
     "cta": "Anmelden",
     "greeting": "Hallo {firstName},",
     "otherWorkspaces": "Dein Konto und deine anderen Workspaces bleiben unverändert. Du kannst dich wie gewohnt anmelden.",
-    "rejoin": "Wenn du wieder Zugriff brauchst, kannst du über einen Einladungslink erneut den Beitritt zu „{workspace}“ anfragen. Ein Admin muss deine Anfrage genehmigen.",
+    "rejoin": "Wenn du wieder Zugriff brauchst, kannst du über einen Einladungslink erneut den Beitritt zu „{workspace}“ anfragen. Ein Admin muss deine Anfrage freigeben.",
     "subject": "Du wurdest aus „{workspace}“ entfernt",
     "title": "Zugriff auf Workspace beendet"
   },
@@ -7456,13 +7456,13 @@
       "title": "Wähle einen Tarif für {name}"
     },
     "leave": "Workspace verlassen",
-    "leaveConfirmDescription": "Du verlierst den Zugriff auf seine Datensätze, die Wissensdatenbank und Verbindungen, und deine API-Schlüssel und MCP-Verbindungen dafür funktionieren nicht mehr. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage genehmigen.",
+    "leaveConfirmDescription": "Du verlierst den Zugriff auf seine Datensätze, die Wissensdatenbank und Verbindungen, und deine API-Schlüssel und MCP-Verbindungen dafür funktionieren nicht mehr. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage freigeben.",
     "leaveConfirmTitle": "{name} verlassen?",
     "leaveDescription": "Entferne dich aus diesem Workspace. Deine anderen Workspaces bleiben unverändert.",
-    "leaveInactiveConfirmDescription": "Dein Zugang zu diesem Workspace ist deaktiviert, und ein Admin dieses Workspaces kann ihn reaktivieren. Das Verlassen ist endgültig: Eine spätere Reaktivierung holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage genehmigen.",
+    "leaveInactiveConfirmDescription": "Dein Zugriff auf diesen Workspace ist deaktiviert, und ein Admin dieses Workspace kann ihn reaktivieren. Das Verlassen ist endgültig: Eine spätere Reaktivierung holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage freigeben.",
     "leaveNamed": "{name} verlassen",
-    "leaveNoAdminConfirmDescription": "Das Abonnement dieses Workspaces ist beendet, und der Zugang aller Mitglieder wurde deaktiviert. Nur unser Support-Team kann ihn wiederherstellen. Das Verlassen ist endgültig: Ein wiederhergestellter Zugang holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Zurückkommen kannst du nur über einen Einladungslink und einen Admin, der deine Anfrage genehmigt, und dieser Workspace hat derzeit keinen aktiven Admin.",
-    "leavePausedConfirmDescription": "Dein Zugang ist nur pausiert und kommt zurück, sobald dieser Workspace einen bezahlten Tarif wählt. Das Verlassen ist endgültig: Ein späteres Upgrade holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage genehmigen.",
+    "leaveNoAdminConfirmDescription": "Das Abonnement dieses Workspace ist beendet, und der Zugriff aller Mitglieder wurde deaktiviert. Nur unser Support-Team kann ihn wiederherstellen. Das Verlassen ist endgültig: Ein wiederhergestellter Zugriff holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Zurückkommen kannst du nur über einen Einladungslink und einen Admin, der deine Anfrage freigibt, und dieser Workspace hat derzeit keinen aktiven Admin.",
+    "leavePausedConfirmDescription": "Dein Zugriff ist nur pausiert und kommt zurück, sobald dieser Workspace einen bezahlten Tarif wählt. Das Verlassen ist endgültig: Ein späteres Upgrade holt dich nicht zurück. Deine API-Schlüssel und MCP-Verbindungen dafür werden entfernt. Um zurückzukommen, kannst du über einen Einladungslink erneut den Beitritt anfragen, und ein Admin muss deine Anfrage freigeben.",
     "leaveShort": "Verlassen",
     "listDescription": "Alle Workspaces, zu denen du gehörst. Jeder hat eigene Datensätze, Mitglieder, API-Schlüssel und Verbindungen.",
     "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
