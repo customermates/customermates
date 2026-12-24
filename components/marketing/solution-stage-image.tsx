@@ -1,15 +1,17 @@
-import type { SolutionStageTab } from "./solution-stage-tab";
+import type { SolutionCaptureTheme } from "@/core/solutions/solution-captures";
 
 import { getImageProps } from "next/image";
 
-import { THEME_VARIANTS } from "@/components/marketing/theme-variants";
+import { THEME_VARIANTS } from "./theme-variants";
+
+export type SolutionStagePictures = Record<SolutionCaptureTheme, { height: number; src: string; width: number }>;
 
 type Props = {
   alt: string;
   eager?: boolean;
   name: string;
-  phonePoster?: SolutionStageTab["phonePoster"];
-  poster: SolutionStageTab["poster"];
+  phonePoster?: SolutionStagePictures;
+  poster: SolutionStagePictures;
   sizes: string;
 };
 
