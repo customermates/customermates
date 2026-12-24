@@ -157,7 +157,7 @@
         "socialPublish": "Einen Post über das verbundene Konto veröffentlichen",
         "socialRepost": "Einen Post über das verbundene Konto erneut teilen",
         "teamInvite": "Einladungs-E-Mails an die ausgewählten Personen senden",
-        "teamInviteTarget": "{count} Einladung(en) per E-Mail senden an: {target}",
+        "teamInviteTarget": "Einladungen per E-Mail ({count}) senden an: {target}",
         "teamRemove": "Ausgewähltes Teammitglied aus diesem Workspace entfernen",
         "teamUpdate": "Rolle oder Status des ausgewählten Teammitglieds ändern",
         "threadMove": "Die Konversation in einen anderen Ordner im Postfach verschieben",
@@ -826,7 +826,7 @@
       "imageNotAvailable": "Bild nicht verfügbar",
       "linkCopied": "Link kopiert",
       "loadChatFailed": "Der Chat konnte nicht geladen werden. Wähle ihn erneut, um es noch einmal zu versuchen.",
-      "loadingChat": "Chat wird geladen …",
+      "loadingChat": "Chat wird geladen…",
       "loadingOlderMessages": "Ältere Nachrichten werden geladen",
       "loadMoreChats": "Weitere Chats laden",
       "loadOlderMessages": "Frühere Nachrichten laden",
@@ -1098,7 +1098,7 @@
       "channelAny": "Jeder Kanal",
       "channelChat": "Chat",
       "channelEmail": "E-Mail",
-      "choose": "Auswählen …",
+      "choose": "Auswählen…",
       "cronExpression": "Cron-Ausdruck",
       "dateField": "Datumsfeld",
       "days": "Tage",
@@ -1930,10 +1930,10 @@
     },
     "deleteConfirmation": {
       "blocked": "Löse zuerst diese Punkte:",
-      "message": "Möchtest du dieses Element wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
-      "messageWithName": "Möchtest du \"{name}\" wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "message": "Möchtest du dieses Element wirklich löschen? Das lässt sich nicht rückgängig machen.",
+      "messageWithName": "Möchtest du „{name}“ wirklich löschen? Das lässt sich nicht rückgängig machen.",
       "title": "Löschung bestätigen",
-      "trashMessageWithName": "Möchtest du \"{name}\" wirklich löschen? Es wird in den Papierkorb verschoben und kann dort 30 Tage lang wiederhergestellt werden.",
+      "trashMessageWithName": "Möchtest du „{name}“ wirklich löschen? Es wird in den Papierkorb verschoben und kann dort 30 Tage lang wiederhergestellt werden.",
       "typeToConfirm": "Gib {name} ein, um zu bestätigen"
     },
     "details": "Details",
@@ -2133,12 +2133,12 @@
       "recordOperationFailed": "Der Vorgang im Hintergrund ist fehlgeschlagen. Versuche es erneut.",
       "recordOperationNotFound": "Dieser Vorgang im Hintergrund ist nicht verfügbar.",
       "recordOperationSettled": "Dieser Vorgang im Hintergrund ist bereits abgeschlossen.",
-      "recordOptionInvalid": "\"{value}\" ist keine Option von {field} ({fieldId}). Verwende eine dieser Options-IDs: {validValues}.",
+      "recordOptionInvalid": "„{value}“ ist keine Option von {field} ({fieldId}). Verwende eine dieser Options-IDs: {validValues}.",
       "recordProtected": "Dieser Datensatz wird durch einen Systemablauf verwaltet.",
       "recordQueryFieldUnknown": "Das Feld {fieldId} ist für diese Liste unbekannt oder noch nicht veröffentlicht. Übergib fields als Liste aktiver Feld-IDs aus dem aktuellen Datenmodell.",
       "recordReadOnlyField": "Dieses Feld wird berechnet. Ändere seine Definition, um Werte manuell einzugeben.",
       "recordRelationConflict": "Diese Verknüpfung entspricht nicht den festgelegten Regeln.",
-      "recordSavedViewIncompatible": "Die gespeicherte Ansicht \"{viewName}\" ({viewId}) verwendet noch \"{columnLabel}\" ({columnId}). Passe die Ansicht an oder lösche sie und versuche es dann erneut.",
+      "recordSavedViewIncompatible": "Die gespeicherte Ansicht „{viewName}“ ({viewId}) verwendet noch „{columnLabel}“ ({columnId}). Passe die Ansicht an oder lösche sie und versuche es dann erneut.",
       "recordSchemaChanged": "Das Datenmodell wurde geändert. Lade die Seite neu und versuche es erneut.",
       "recordSublistNested": "Eine Unterliste kann keine eigenen Unterlisten haben. Verknüpfe die Liste stattdessen mit der übergeordneten Liste der Unterliste.",
       "recordTransactionEnded": "Die Änderung hat zu lange gedauert und wurde nicht gespeichert. Versuche eine kleinere Änderung oder wende dich an den Support.",
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} von {total}",
       "previousPage": "Vorherige Seite",
       "rowsPerPage": "Zeilen pro Seite",
-      "search": "Suchen..."
+      "search": "Suchen…"
     },
     "themes": {
       "dark": "Dunkel",
@@ -2741,7 +2741,7 @@
   "CompanyInviteModal": {
     "description": "Teile diesen Link mit Benutzern, die du zu deinem Unternehmen einladen möchtest.",
     "expiresAt": "Läuft am {date} ab.",
-    "generating": "Link wird generiert…",
+    "generating": "Link wird erstellt…",
     "label": "Einladungslink"
   },
   "CompanyUserModal": {
@@ -3428,7 +3428,7 @@
       "namePlaceholder": "Name der Ansicht",
       "nameRequired": "Gib einen Namen für die Ansicht ein.",
       "pickerEmpty": "Keine passende Ansicht",
-      "pickerPlaceholder": "Ansicht suchen …",
+      "pickerPlaceholder": "Ansicht suchen…",
       "pickerTitle": "Ansicht wechseln",
       "railLabel": "Gespeicherte Ansichten",
       "recordCount": "{count, plural, one {# Datensatz} other {# Datensätze}}",
@@ -3533,7 +3533,7 @@
     "noResults": "Keine Ergebnisse",
     "normalText": "Normaler Text",
     "numberedList": "Nummerierte Liste",
-    "placeholder": "Gib '/' für Befehle ein...",
+    "placeholder": "Gib / für Befehle ein…",
     "removeLink": "Link entfernen",
     "strikethrough": "Durchgestrichen",
     "table": "Tabelle",
@@ -3544,7 +3544,7 @@
     "tableDeleteRow": "Zeile löschen",
     "taskList": "Aufgabenliste",
     "underline": "Unterstrichen",
-    "urlPlaceholder": "URL eingeben..."
+    "urlPlaceholder": "URL eingeben…"
   },
   "EditorTabs": {
     "invalid": "Enthält Fehler"
@@ -3576,7 +3576,7 @@
   },
   "EntityChannels": {
     "addChannel": {
-      "addAs": "\"{value}\" als {provider} hinzufügen",
+      "addAs": "„{value}“ als {provider} hinzufügen",
       "addAsLabel": "Hinzufügen als",
       "noResults": "Keine Treffer.",
       "searching": "Suche…",
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Mate fragen",
     "hintNavigate": "Navigieren",
     "hintOpen": "Öffnen",
-    "loading": "Suche...",
+    "loading": "Suche…",
     "noResults": "Keine Ergebnisse gefunden",
-    "placeholder": "Suchen...",
+    "placeholder": "Suchen…",
     "staleItem": "Dieser Eintrag existiert nicht mehr und wurde aus den zuletzt geöffneten entfernt."
   },
   "HomepageIntegrations": {
@@ -3835,9 +3835,9 @@
       "movedHidden": "Nach {folder} verschoben. Die Konversation erscheint nicht mehr im Posteingang.",
       "moveMessage": "Diese E-Mail verschieben nach…",
       "moveNothing": "Nichts nach {folder} zu verschieben.",
-      "movePartial": "Ein Teil dieser Konversation wurde nach {folder} verschoben. {failed} Nachricht(en) konnten nicht verschoben werden.",
+      "movePartial": "Ein Teil dieser Konversation wurde nach {folder} verschoben. Nicht verschobene Nachrichten: {failed}.",
       "moveRateLimited": "Ablegen in {folder} gestoppt, weil der Anbieter die Rate begrenzt. Versuche den Rest erneut {retryAfter, select, later {später} other {{retryAfter}}}.",
-      "moveStopped": "{moved} E-Mail(s) nach {folder} verschoben, dann angehalten: {reason}"
+      "moveStopped": "Nach {folder} verschobene E-Mails: {moved}. Dann angehalten: {reason}"
     },
     "groupThread": "Gruppe ({count, plural, one {# Mitglied} other {# Mitglieder}})",
     "hideQuotedText": "Zitierten Text ausblenden",
@@ -4029,9 +4029,9 @@
     },
     "noMatches": "Kein Kürzel passt zu deiner Suche.",
     "or": "oder",
-    "pendingGo": "Gehe zu … Buchstaben oder Listennummer drücken",
+    "pendingGo": "Gehe zu… Buchstaben oder Listennummer drücken",
     "searchLabel": "Kürzel durchsuchen",
-    "searchPlaceholder": "Kürzel durchsuchen …",
+    "searchPlaceholder": "Kürzel durchsuchen…",
     "singleKey": {
       "description": "C, /, V, ? und die G-Folgen. Schalte sie aus, wenn du Spracheingabe nutzt oder versehentlich Tasten drückst.",
       "label": "Einzeltasten-Kürzel"
@@ -4105,7 +4105,7 @@
     "title": "Rechtsdokumente aktualisiert"
   },
   "Loading": {
-    "text": "Laden..."
+    "text": "Wird geladen…"
   },
   "MagicLinkEmail": {
     "cta": "Bei Customermates anmelden",
@@ -5264,7 +5264,7 @@
       "copyLink": "Formular-Link kopieren",
       "description": "Leute füllen es über einen Link oder auf deiner Website aus, und jeder Eintrag wird ein Datensatz in dieser Liste.",
       "linkCopied": "Formular-Link kopiert",
-      "loading": "Formular wird geprüft …",
+      "loading": "Formular wird geprüft…",
       "menu": "Öffentliches Formular",
       "none": "Einträge über einen Link oder deine Website sammeln",
       "status": "{state, select, on {An} other {Aus}} · {count, plural, one {# Einsendung} other {# Einsendungen}}",
@@ -5285,7 +5285,7 @@
     "rateLimitedTitle": "Zu viele Aufrufe",
     "requiredLegend": "Erforderlich",
     "sendAnother": "Weitere Antwort senden",
-    "sending": "Wird gesendet …",
+    "sending": "Wird gesendet…",
     "sentTitle": "Danke",
     "toHome": "Zu customermates.com",
     "unavailableBody": "Das Formular wurde vielleicht ausgeschaltet oder der Link falsch eingegeben. Bitte die Person, die ihn geteilt hat, um einen neuen.",
@@ -6561,7 +6561,7 @@
     "dragSection": "Abschnitt {section} verschieben",
     "emptySection": "Einträge hierher ziehen oder „In Abschnitt verschieben“ nutzen",
     "hide": "In der Seitenleiste ausblenden",
-    "hint": "Ziehe die Griffe, um Einträge und Abschnitte neu anzuordnen, oder nutze die Menüs …. Einträge können auf der obersten Ebene oder in einem Abschnitt stehen. Klicke auf den Namen eines Abschnitts, um ihn umzubenennen.",
+    "hint": "Ziehe die Griffe, um Einträge und Abschnitte neu anzuordnen, oder nutze die Menüs mit den drei Punkten. Einträge können auf der obersten Ebene oder in einem Abschnitt stehen. Klicke auf den Namen eines Abschnitts, um ihn umzubenennen.",
     "itemActions": "Optionen für {item}",
     "moveDown": "Nach unten",
     "moveToSection": "In Abschnitt verschieben",

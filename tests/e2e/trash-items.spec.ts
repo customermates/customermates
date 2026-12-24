@@ -27,7 +27,7 @@ test("moves a routine to Trash, stops listing it and restores it from Trash", as
     await expect(confirmation).toBeVisible({ timeout: 3000 });
   }).toPass({ timeout: 30000 });
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(confirmation).toContainText('Are you sure you want to delete "Weekly digest"?');
+  await expect(confirmation).toContainText("Are you sure you want to delete “Weekly digest”?");
   await expect(confirmation).toContainText("It moves to Trash, where you can restore it for 30 days.");
   await confirmation.getByRole("button", { name: englishMessages.Common.actions.delete, exact: true }).click();
   await expect(row).toHaveCount(0);
@@ -67,7 +67,7 @@ test("undoes a Knowledge Base page delete from the toast", async ({ page, databa
     .click();
   await page.getByRole("menuitem", { name: englishMessages.Wiki.delete, exact: true }).click();
   const confirmation = page.getByRole("alertdialog");
-  await expect(confirmation).toContainText('Are you sure you want to delete "Refund policy"?');
+  await expect(confirmation).toContainText("Are you sure you want to delete “Refund policy”?");
   await expect(confirmation).toContainText("It moves to Trash, where you can restore it for 30 days.");
   await confirmation.getByRole("button", { name: englishMessages.Common.actions.delete, exact: true }).click();
   const toast = page.locator("[data-sonner-toast]").filter({ hasText: englishMessages.Trash.movedToTrash });

@@ -157,7 +157,7 @@
         "socialPublish": "Publish a post from the connected account",
         "socialRepost": "Repost a post from the connected account",
         "teamInvite": "Send invitation emails to the selected people",
-        "teamInviteTarget": "Send {count} invitation email(s) to: {target}",
+        "teamInviteTarget": "Send invitations by email ({count}) to: {target}",
         "teamRemove": "Remove the selected team member from this workspace",
         "teamUpdate": "Change the selected team member’s role or status",
         "threadMove": "Move the conversation to another folder in the mailbox",
@@ -1930,10 +1930,10 @@
     },
     "deleteConfirmation": {
       "blocked": "Resolve these first:",
-      "message": "Are you sure you want to delete this item? This action cannot be undone.",
-      "messageWithName": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
-      "title": "Confirm Deletion",
-      "trashMessageWithName": "Are you sure you want to delete \"{name}\"? It moves to Trash, where you can restore it for 30 days.",
+      "message": "Are you sure you want to delete this item? This cannot be undone.",
+      "messageWithName": "Are you sure you want to delete “{name}”? This cannot be undone.",
+      "title": "Confirm deletion",
+      "trashMessageWithName": "Are you sure you want to delete “{name}”? It moves to Trash, where you can restore it for 30 days.",
       "typeToConfirm": "Type {name} to confirm"
     },
     "details": "Details",
@@ -2133,12 +2133,12 @@
       "recordOperationFailed": "The background operation failed. Try again.",
       "recordOperationNotFound": "This background operation is unavailable.",
       "recordOperationSettled": "This background operation already finished.",
-      "recordOptionInvalid": "\"{value}\" is not an option of {field} ({fieldId}). Use one of these option IDs: {validValues}.",
+      "recordOptionInvalid": "“{value}” is not an option of {field} ({fieldId}). Use one of these option IDs: {validValues}.",
       "recordProtected": "This record is managed by a system workflow.",
       "recordQueryFieldUnknown": "Field {fieldId} is unknown or not yet published for this list. Pass fields as an array of live field IDs from the current record model.",
       "recordReadOnlyField": "This field is calculated. Change its definition to enter values manually.",
       "recordRelationConflict": "This link does not match the relationship rules.",
-      "recordSavedViewIncompatible": "The saved view \"{viewName}\" ({viewId}) still uses \"{columnLabel}\" ({columnId}). Update or delete that view, then try again.",
+      "recordSavedViewIncompatible": "The saved view “{viewName}” ({viewId}) still uses “{columnLabel}” ({columnId}). Update or delete that view, then try again.",
       "recordSchemaChanged": "The data model changed. Refresh and try again.",
       "recordSublistNested": "A sub-list cannot have sub-lists of its own. Link the list to the sub-list's parent instead.",
       "recordTransactionEnded": "The change took too long and was not saved. Try a smaller change or contact support.",
@@ -2501,7 +2501,7 @@
       "logo": "Customermates logo"
     },
     "inputs": {
-      "addOption": "Add \"{value}\"",
+      "addOption": "Add “{value}”",
       "avatarUrl": "Avatar URL",
       "bodyTemplate": "Body template",
       "changedFields": "Changed fields",
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} of {total}",
       "previousPage": "Previous page",
       "rowsPerPage": "Rows per page",
-      "search": "Search..."
+      "search": "Search…"
     },
     "themes": {
       "dark": "Dark",
@@ -2741,7 +2741,7 @@
   "CompanyInviteModal": {
     "description": "Share this link with users you want to invite to your company.",
     "expiresAt": "Expires on {date}.",
-    "generating": "Generating link...",
+    "generating": "Creating the link…",
     "label": "Invitation link"
   },
   "CompanyUserModal": {
@@ -3050,7 +3050,7 @@
       "title": "Recent activity"
     },
     "addCard": "Add widget",
-    "deleteView": "Delete \"{name}\"? {count, plural, =0 {It has no widgets.} one {Its widget moves to Trash with it:} other {Its # widgets move to Trash with it:}}",
+    "deleteView": "Delete “{name}”? {count, plural, =0 {It has no widgets.} one {Its widget moves to Trash with it:} other {Its # widgets move to Trash with it:}}",
     "displayTypeRequirements": {
       "grouping": "Choose a grouping to rank groups.",
       "noGrouping": "Set Group by to No grouping to show one number.",
@@ -3533,7 +3533,7 @@
     "noResults": "No results",
     "normalText": "Normal Text",
     "numberedList": "Numbered List",
-    "placeholder": "Type '/' for commands...",
+    "placeholder": "Type / for commands…",
     "removeLink": "Remove Link",
     "strikethrough": "Strikethrough",
     "table": "Table",
@@ -3544,7 +3544,7 @@
     "tableDeleteRow": "Delete row",
     "taskList": "Task List",
     "underline": "Underline",
-    "urlPlaceholder": "Enter URL..."
+    "urlPlaceholder": "Enter URL…"
   },
   "EditorTabs": {
     "invalid": "Contains errors"
@@ -3576,7 +3576,7 @@
   },
   "EntityChannels": {
     "addChannel": {
-      "addAs": "Add \"{value}\" as {provider}",
+      "addAs": "Add “{value}” as {provider}",
       "addAsLabel": "Add as",
       "noResults": "No matches found.",
       "searching": "Searching…",
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Ask Mate",
     "hintNavigate": "Navigate",
     "hintOpen": "Open",
-    "loading": "Searching...",
+    "loading": "Searching…",
     "noResults": "No results found",
-    "placeholder": "Search...",
+    "placeholder": "Search…",
     "staleItem": "This item no longer exists and was removed from your recent items."
   },
   "HomepageIntegrations": {
@@ -3766,7 +3766,7 @@
       "bccLabel": "Bcc",
       "ccBccToggle": "Cc/Bcc",
       "ccLabel": "Cc",
-      "createContact": "Create \"{query}\"",
+      "createContact": "Create “{query}”",
       "draftAttachmentsUnsupported": "Remove attachments before saving this draft.",
       "draftChangedNotice": "This draft changed after you opened it. Your text is still here: load the latest version or send yours.",
       "draftDiscardFailed": "Couldn't discard the draft",
@@ -3795,10 +3795,10 @@
       "sendStarted": "Sending message",
       "subjectPlaceholder": "Subject",
       "toLabel": "To",
-      "typeMessage": "Type a message...",
+      "typeMessage": "Type a message…",
       "unnamed": "Unnamed",
       "updateDraft": "Update draft",
-      "writeReply": "Write a reply..."
+      "writeReply": "Write a reply…"
     },
     "conversationRegion": "Conversation",
     "copyAddress": "Copy {address}",
@@ -3835,9 +3835,9 @@
       "movedHidden": "Moved to {folder}. It no longer appears in your inbox.",
       "moveMessage": "Move this email to…",
       "moveNothing": "Nothing to move to {folder}.",
-      "movePartial": "Moved part of this conversation to {folder}. {failed} message(s) could not be moved.",
+      "movePartial": "Moved part of this conversation to {folder}. Messages that could not be moved: {failed}.",
       "moveRateLimited": "Stopped filing into {folder} because the provider is rate limiting. Try the rest again {retryAfter, select, later {later} other {{retryAfter}}}.",
-      "moveStopped": "Moved {moved} email(s) to {folder}, then stopped: {reason}"
+      "moveStopped": "Emails moved to {folder}: {moved}. Then it stopped: {reason}"
     },
     "groupThread": "Group ({count, plural, one {# member} other {# members}})",
     "hideQuotedText": "Hide quoted text",
@@ -4105,7 +4105,7 @@
     "title": "Legal documents updated"
   },
   "Loading": {
-    "text": "Loading..."
+    "text": "Loading…"
   },
   "MagicLinkEmail": {
     "cta": "Sign in to Customermates",
@@ -5264,7 +5264,7 @@
       "copyLink": "Copy form link",
       "description": "People fill it in from a link or on your website, and each entry becomes a record in this list.",
       "linkCopied": "Form link copied",
-      "loading": "Checking the form …",
+      "loading": "Checking the form…",
       "menu": "Public form",
       "none": "Collect entries from a link or your website",
       "status": "{state, select, on {On} other {Off}} · {count, plural, one {# submission} other {# submissions}}",
@@ -6561,7 +6561,7 @@
     "dragSection": "Move section {section}",
     "emptySection": "Drag items here or use Move to section",
     "hide": "Hide from sidebar",
-    "hint": "Drag the handles to reorder items and sections, or use the … menus. Items can sit at the top level or inside a section. Click a section's name to rename it.",
+    "hint": "Drag the handles to reorder items and sections, or use the menus with the three dots. Items can sit at the top level or inside a section. Click a section's name to rename it.",
     "itemActions": "Options for {item}",
     "moveDown": "Move down",
     "moveToSection": "Move to section",
@@ -7491,7 +7491,7 @@
     },
     "unnamedCreated": "{name} (created {date})",
     "unnamedPrompt": {
-      "description": "It has no name yet, so the workspace menu only shows \"Workspace\". A name helps every member tell your workspaces apart.",
+      "description": "It has no name yet, so the workspace menu only shows “Workspace”. A name helps every member tell your workspaces apart.",
       "title": "Give this workspace a name"
     }
   },

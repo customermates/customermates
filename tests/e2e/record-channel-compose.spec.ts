@@ -208,7 +208,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await activateCompose(start());
   await expect(popover).toBeVisible();
   await popover.getByPlaceholder("Subject", { exact: true }).fill("Discarded subject");
-  const body = popover.getByRole("textbox", { name: "Write a reply...", exact: true });
+  const body = popover.getByRole("textbox", { name: "Write a reply…", exact: true });
   await body.fill("Keep this draft");
   await popover.getByRole("button", { name: "Insert emoji", exact: true }).click();
   await page.getByRole("button", { name: "👍", exact: true }).click();
@@ -450,7 +450,7 @@ test("opens a list-qualified inbox and preserves, saves, edits and sends channel
   await page.locator(`[data-thread-id="${draft.messagingThreadId}"]`).click();
   const conversation = page.getByRole("region", { name: "Conversation", exact: true });
   await conversation.getByRole("button", { name: "Edit", exact: true }).click();
-  const reply = page.getByRole("textbox", { name: "Write a reply...", exact: true });
+  const reply = page.getByRole("textbox", { name: "Write a reply…", exact: true });
   await expect(reply).toHaveText("Draft belonging to the first company");
   await reply.fill("Updated first company draft");
   await page.getByRole("button", { name: "More send options", exact: true }).click();

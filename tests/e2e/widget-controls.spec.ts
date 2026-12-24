@@ -206,7 +206,7 @@ test("persists every chart style, appearance, a copied template, resizing and de
   await edit("Edited copied chart");
   await dialog.getByRole("button", { name: "Delete widget Edited copied chart", exact: true }).click();
   const confirmation = page.getByRole("alertdialog");
-  await expect(confirmation).toContainText('Are you sure you want to delete "Edited copied chart"?');
+  await expect(confirmation).toContainText("Are you sure you want to delete “Edited copied chart”?");
   await expect(confirmation).toContainText("It moves to Trash, where you can restore it for 30 days.");
   const beforeCancel = await read("Edited copied chart");
   const originalBeforeCancel = await read("Complete chart controls");
