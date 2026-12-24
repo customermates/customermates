@@ -8,7 +8,7 @@ import { openAgentRuntime } from "./agents-page";
 import { companyPath } from "./app-paths";
 import { test, expect, collectPageErrors } from "./fixtures";
 import { secondUser } from "./second-user";
-import { clickHydrated, e2eAppMode } from "./workspace-switching";
+import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
 const NOTIFY_EFFECT = JSON.stringify([
   {
@@ -166,6 +166,47 @@ test("pauses and resumes an automation from the list", async ({ page, database, 
   await expect
     .poll(async () => (await database.query('SELECT enabled FROM "AutomationRule" WHERE id=$1', [ruleId])).rows[0])
     .toMatchObject({ enabled: true });
+});
+
+test("the switch of a row keeps the focus, and a press that has begun, while its change is saved", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const ruleId = await insertRule(database, { companyId, ownerUserId: workspace.userId, name: "Pressed twice" });
+  await page.goto(companyPath(companyId, "/automations"));
+  const toggle = page.locator(`[data-automation-switch="${ruleId}"]`);
+  await expectHydrated(toggle);
+  const first = await toggle.elementHandle();
+
+  await toggle.focus();
+  await page.keyboard.press("Space");
+  await expect(toggle).not.toBeChecked();
+  await expect(toggle).toBeEnabled();
+  expect(await toggle.evaluate((element, handle) => element === handle, first)).toBe(true);
+  await expect(toggle).toBeFocused();
+
+  let answer = () => {};
+  const answered = new Promise<void>((resolve) => (answer = resolve));
+  await page.route("**/automations", async (route) => {
+    await answered;
+    await route.fallback();
+  });
+  await page.keyboard.press("Space");
+  await expect(toggle).toBeDisabled();
+  await toggle.hover();
+  await page.mouse.down();
+  answer();
+  await expect(toggle).toBeChecked();
+  await expect(toggle).toBeEnabled();
+  await page.mouse.up();
+  await expect(toggle).not.toBeChecked();
+  await expect
+    .poll(async () => (await database.query('SELECT enabled FROM "AutomationRule" WHERE id=$1', [ruleId])).rows[0])
+    .toMatchObject({ enabled: false });
+  expect(errors).toEqual([]);
 });
 
 test("opens an automation, with its runs, from its row", async ({ page, database, companyId, workspace }) => {

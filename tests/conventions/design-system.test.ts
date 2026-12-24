@@ -552,6 +552,42 @@ describe("a list is made of rows on a phone, never of a table that is cut off", 
   });
 });
 
+const COLUMN_HOOK = /^use[A-Z]\w*Columns$/;
+
+function columnsGivenNewFunctions(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if (!ts.isCallExpression(node) || !COLUMN_HOOK.test(node.expression.getText(source.ast))) return;
+      for (const argument of node.arguments)
+        visit(argument, (part) => {
+          if (ts.isArrowFunction(part) || ts.isFunctionExpression(part))
+            findings.push(finding(source, part.getStart(source.ast), part.getText(source.ast)));
+        });
+    });
+
+  return findings;
+}
+
+describe("a cell of a list stays the same component while the list is open", () => {
+  it("hands a column hook no function that is new on every render", () => {
+    expectNoFindings(columnsGivenNewFunctions(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a function written into the call", () => {
+    const source = sourceFromText(
+      "list.tsx",
+      [
+        "const fresh = useRuleColumns({ model, onToggle: (item) => toggle(item) });",
+        "const stable = useRuleColumns({ model, store, canToggle });",
+        "const rows = useRuleRows(() => []);",
+      ].join("\n"),
+    );
+    expect(linesOf(columnsGivenNewFunctions([source]))).toEqual([1]);
+  });
+});
+
 const EMPTY_PAGE_PROPS = ["icon", "description", "background"];
 
 function bareEmptyPages(sources: SourceFile[]) {

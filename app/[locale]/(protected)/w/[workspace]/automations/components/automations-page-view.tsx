@@ -42,12 +42,7 @@ import { openFocusedRoutine } from "./automation-focus";
 import { agentPromptOf, draftWithAgentStep } from "./automation-start-handoff";
 import { showsRoutinesOnly } from "./automation-kind-filter";
 import { type AutomationsPrefill, prefillOpening } from "./automation-prefill";
-import {
-  type AutomationViewer,
-  canDeleteAutomation,
-  canToggleAutomation,
-  toggleAutomation,
-} from "./automation-row-actions";
+import { type AutomationViewer, canDeleteAutomation, canToggleAutomation } from "./automation-row-actions";
 import { AutomationsPageSkeleton } from "./automations-page-skeleton";
 import { AutomationsTruncatedNotice } from "./automations-truncated-notice";
 import { useAutomationColumns } from "./use-automation-columns";
@@ -85,7 +80,6 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
   const { automationsStore, automationBuilderStore, routineModalStore, userStore } = useRootStore();
   const t = useTranslations();
   const { showConfirmation, showTrashConfirmation } = useDeleteConfirmation();
-  const [pendingId, setPendingId] = useState<string | null>(null);
   const prefillApplied = useRef(false);
   const [createPalette] = useState(() => new AutomationCreatePaletteStore(automationBuilderStore));
 
@@ -177,20 +171,6 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
   );
   const canToggle = useCallback((item: AutomationListItemDto) => canToggleAutomation(item, viewer()), [viewer]);
 
-  const toggle = useCallback(
-    async (item: AutomationListItemDto, enabled: boolean) => {
-      setPendingId(item.id);
-      try {
-        const result = await toggleAutomation(item, enabled, { userId });
-        if (!result.ok) toastZodErrorTree(result.error);
-        await refresh();
-      } finally {
-        setPendingId(null);
-      }
-    },
-    [refresh, userId],
-  );
-
   const remove = useCallback(
     (item: AutomationListItemDto) => {
       if (item.kind === "routine") {
@@ -222,12 +202,7 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
     [refresh, routineModalStore, showConfirmation, showTrashConfirmation, t],
   );
 
-  const columns = useAutomationColumns({
-    model,
-    pendingId,
-    canToggle,
-    onToggle: (item, enabled) => runUserAction(() => toggle(item, enabled)),
-  });
+  const columns = useAutomationColumns({ model, store: automationsStore, canToggle });
 
   const rowActions = useCallback(
     (item: AutomationListItemDto) => (
@@ -239,7 +214,7 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
                   key: "toggle",
                   label: item.enabled ? t("Automations.rowActions.pause") : t("Automations.rowActions.resume"),
                   icon: item.enabled ? Pause : Play,
-                  onSelect: () => runUserAction(() => toggle(item, !item.enabled)),
+                  onSelect: () => runUserAction(() => automationsStore.toggle(item, !item.enabled)),
                 },
               ]
             : []),
@@ -255,7 +230,7 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
         onOpen={() => openItem(item)}
       />
     ),
-    [canToggle, openItem, remove, t, toggle, viewer],
+    [automationsStore, canToggle, openItem, remove, t, viewer],
   );
 
   const view = resolveDataViewView(automationsStore.viewMode, automationsStore.canBoard);
