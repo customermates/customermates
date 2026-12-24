@@ -484,6 +484,33 @@ test.describe("public pages on a narrow phone", () => {
       await visitor.close();
     }
   });
+
+  test("show every channel, agent and footer badge to people who switched motion off", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(publicPath("/"));
+        for (const [items, count] of [
+          [page.locator('[data-homepage-section="integrations"] li'), 11],
+          [page.locator(".footer-badges-track > *"), 7],
+        ] as const) {
+          const boxes = await items
+            .filter({ visible: true })
+            .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().toJSON()));
+          expect(boxes).toHaveLength(count);
+          expect(boxes.filter(({ left, right }) => left < 19 || right > width - 19)).toEqual([]);
+        }
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
 });
 
 test.describe("public pages with the keyboard", () => {

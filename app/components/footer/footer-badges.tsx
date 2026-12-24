@@ -115,6 +115,19 @@ const MARQUEE_STYLES = `
 @media (prefers-reduced-motion: reduce) {
   .footer-badges-track { animation: none !important; }
 }
+@media (prefers-reduced-motion: reduce) and (width < 64rem) {
+  .footer-badges-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .footer-badges-track {
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    justify-content: center;
+    width: auto;
+  }
+  .footer-badges-track > [aria-hidden] { display: none; }
+}
 `;
 
 const BADGE_CLASS = "shrink-0 opacity-70 grayscale";
