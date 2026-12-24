@@ -34,6 +34,8 @@ import { FormIsoDateRangePicker } from "../form-iso-date-range-picker";
 let container: HTMLDivElement;
 let root: Root;
 
+const march = (day: number, hours: number, minutes = 0) => new Date(2026, 2, day, hours, minutes).toISOString();
+
 function clickDay(day: number) {
   const button = container.querySelector<HTMLElement>(`button[data-day="2026-03-${String(day).padStart(2, "0")}"]`);
   if (!button) throw new Error(`Expected March ${day} in the calendar`);
@@ -53,6 +55,7 @@ afterEach(() => {
   act(() => root.unmount());
   container.remove();
   vi.unstubAllEnvs();
+  vi.useRealTimers();
 });
 
 describe("a range of days in a form", () => {
@@ -80,5 +83,37 @@ describe("a range of days in a form", () => {
 
     expect(form.onChange).toHaveBeenCalledOnce();
     expect(onPicked).not.toHaveBeenCalled();
+  });
+});
+
+describe("a range with times in a form", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date(2026, 2, 9, 12), toFake: ["Date"] });
+    form.value = `${march(5, 9)},${march(10, 17, 30)}`;
+    act(() => root.render(<FormIsoDateRangePicker inline dateOnly={false} id="window" />));
+  });
+
+  it.each([
+    { day: 12, range: [march(5, 9), march(12, 17, 30)], text: "a later end" },
+    { day: 3, range: [march(3, 9), march(10, 17, 30)], text: "an earlier start" },
+    { day: 10, range: [march(10, 9), march(10, 17, 30)], text: "only its last day" },
+    { day: 5, range: [march(5, 9), march(5, 17, 30)], text: "only its first day" },
+  ])("keeps the time of its start and of its end when it gets $text", ({ day, range }) => {
+    clickDay(day);
+
+    expect(form.onChange).toHaveBeenCalledExactlyOnceWith("window", range.join(","));
+  });
+
+  it.each([
+    { preset: "today", range: [march(9, 9), march(9, 17, 30)] },
+    { preset: "inAWeek", range: [march(16, 9), march(16, 17, 30)] },
+    { preset: "next7Days", range: [march(9, 9), march(15, 17, 30)] },
+  ])("keeps both times with the preset $preset", ({ preset, range }) => {
+    const button = [...container.querySelectorAll("button")].find(
+      ({ textContent }) => textContent === `Common.datePresets.${preset}`,
+    );
+    act(() => button?.click());
+
+    expect(form.onChange).toHaveBeenCalledExactlyOnceWith("window", range.join(","));
   });
 });

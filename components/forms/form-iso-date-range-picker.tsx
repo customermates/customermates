@@ -13,7 +13,14 @@ import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { FormLabel } from "./form-label";
 import { InputClearButton } from "./input-clear-button";
-import { RANGE_PRESET_KEYS, fromLocalIso, localTimeValue, rangeForPreset, toLocalIso } from "./iso-date-values";
+import {
+  RANGE_PRESET_KEYS,
+  fromLocalIso,
+  localTimeValue,
+  rangeForPreset,
+  toLocalIso,
+  withTimeOf,
+} from "./iso-date-values";
 import type { RangePresetKey } from "./iso-date-values";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
@@ -99,14 +106,9 @@ export const FormIsoDateRangePicker = observer(
         return;
       }
 
-      if (!dateOnly && parsedRange) {
-        const fromBase = parsedRange.from;
-        const toBase = parsedRange.to;
-        next.from.setHours(fromBase.getHours(), fromBase.getMinutes(), fromBase.getSeconds(), 0);
-        next.to.setHours(toBase.getHours(), toBase.getMinutes(), toBase.getSeconds(), 0);
-      }
-
-      commit(next);
+      if (!dateOnly && parsedRange)
+        commit({ from: withTimeOf(next.from, parsedRange.from), to: withTimeOf(next.to, parsedRange.to) });
+      else commit(next);
       if (dateOnly && next.from.getTime() !== next.to.getTime()) onPicked?.();
     }
 
