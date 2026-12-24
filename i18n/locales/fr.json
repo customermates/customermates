@@ -535,10 +535,10 @@
     },
     "credits": {
       "blocked": {
-        "configuration_unavailable": "L’Assistant hébergé est temporairement indisponible. Votre historique reste accessible.",
+        "configuration_unavailable": "Mate est temporairement indisponible. Votre historique reste accessible.",
         "credits_exhausted": "Vous avez utilisé l’usage Mate de ce mois. Les nouvelles demandes reprendront le {resetAt} ; votre historique reste accessible.",
-        "self_hosted": "L’Assistant hébergé est disponible uniquement dans le cloud. Les espaces de travail auto-hébergés peuvent continuer à utiliser des clients MCP externes avec leur propre fournisseur d’IA.",
-        "subscription_unavailable": "Un abonnement cloud actif est nécessaire pour envoyer de nouvelles demandes à l’Assistant hébergé. Votre historique reste accessible."
+        "self_hosted": "Mate est disponible uniquement dans le cloud. Les espaces de travail auto-hébergés peuvent continuer à utiliser des clients MCP externes avec leur propre fournisseur d’IA.",
+        "subscription_unavailable": "Un abonnement cloud actif est nécessaire pour envoyer de nouvelles demandes à Mate. Votre historique reste accessible."
       },
       "contact": "Nous contacter",
       "plan": "Formule {plan}",
@@ -573,9 +573,9 @@
     "runner": {
       "cancelled": "Cette réponse a été arrêtée.",
       "contentFilter": "Le fournisseur d’IA a bloqué une partie de cette réponse. Rien d’autre n’a été modifié. Essayez de reformuler la demande.",
-      "contextLimit": "J’ai dû m’arrêter car cette demande nécessitait plus d’espace de travail que je n’en ai pour une réponse. Aucune autre action n’a été effectuée ; vérifiez l’activité ci-dessus, puis demandez une étape plus petite ou ouvrez une nouvelle conversation.",
-      "creditLimit": "J’ai traité une partie de cette demande, puis je me suis arrêté car vos crédits Assistant sont épuisés. Le travail effectué est conservé ; les crédits sont réinitialisés au début de votre prochaine période.",
-      "creditLimitNoWrite": "Je me suis arrêté avant toute modification car vos crédits Assistant sont épuisés. Rien n’a été créé, mis à jour ni envoyé. Les crédits sont réinitialisés au début de votre prochaine période.",
+      "contextLimit": "J’ai dû m’arrêter car cette demande nécessitait plus de mémoire de travail que je n’en ai pour une réponse. Aucune autre action n’a été effectuée ; vérifiez l’activité ci-dessus, puis demandez une étape plus petite ou ouvrez un nouveau chat.",
+      "creditLimit": "J’ai traité une partie de cette demande, puis je me suis arrêté car vos crédits IA sont épuisés. Le travail effectué est conservé ; les crédits sont réinitialisés au début de votre prochaine période.",
+      "creditLimitNoWrite": "Je me suis arrêté avant toute modification car vos crédits IA sont épuisés. Rien n’a été créé, mis à jour ni envoyé. Les crédits sont réinitialisés au début de votre prochaine période.",
       "emptyReply": "Je n’ai pas pu générer de réponse. Veuillez réessayer.",
       "hostedAiUnavailable": "L’IA hébergée est temporairement indisponible. Veuillez réessayer plus tard.",
       "interruptedTurn": "Ce tour s’est arrêté avant que je puisse confirmer son résultat. Vérifiez l’activité ci-dessus et les données actuelles avant de réessayer.",
@@ -812,7 +812,7 @@
       "copyLink": "Copier le lien",
       "copyTable": "Copier le tableau",
       "deleteChat": "Supprimer la discussion",
-      "deleteChatBody": "Cette action supprime définitivement les messages, les approbations et les actions de l’assistant de cette discussion. Les données d’utilisation et de facturation de l’IA ainsi que les enregistrements CRM créés via la discussion sont conservés. Les e-mails d’assistance déjà envoyés ne sont pas rappelés.",
+      "deleteChatBody": "Cette action supprime définitivement les messages, les approbations et les actions de Mate dans ce chat. Les données d’utilisation et de facturation de l’IA ainsi que les enregistrements créés via le chat sont conservés. Les e-mails d’assistance déjà envoyés ne sont pas rappelés.",
       "deleteChatTitle": "Supprimer définitivement ce chat ?",
       "deletePermanently": "Supprimer définitivement",
       "downloadFile": "Télécharger le fichier",
@@ -1268,7 +1268,7 @@
         "runner": "Votre propre runner"
       },
       "runtimeHint": {
-        "mate": "S’exécute chez Customermates et utilise des crédits d’IA.",
+        "mate": "S’exécute chez Customermates et utilise des crédits IA.",
         "ownKey": "S’exécute avec votre propre clé de fournisseur.",
         "runner": "S’exécute sur une machine que vous contrôlez."
       },
@@ -1494,7 +1494,7 @@
     },
     "start": {
       "refusal": {
-        "credits": "Vos crédits Mate sont épuisés pour cette période. Choisissez une recette ou partez de zéro.",
+        "credits": "Vos crédits IA sont épuisés pour cette période. Choisissez une recette ou partez de zéro.",
         "invalid": "Le brouillon ne correspondait pas à votre espace de travail. Essayez de nommer la liste ou le champ.",
         "rateLimited": "Vous avez beaucoup composé cette dernière heure. Réessayez dans un moment ou choisissez une recette.",
         "unavailable": "Mate n’est pas disponible pour le moment. Choisissez une recette ou partez de zéro.",
@@ -1961,7 +1961,7 @@
       "agentJobCursorInvalid": "Ce lien de page des exécutions d’agent n’est plus valide. Rechargez les exécutions et réessayez.",
       "agentJobNotFound": "L’ID de cette exécution d’agent est introuvable ou inaccessible.",
       "agentLimitReached": "Il ne reste pas assez de crédits IA pour lancer une autre demande.",
-      "agentModelUnavailable": "Ce modèle de l’Assistant n’est pas disponible.",
+      "agentModelUnavailable": "Ce modèle n’est pas disponible pour Mate.",
       "agentOwnKeyPlanRequired": "L’exécution d’agents avec votre propre clé d’IA est incluse dans les formules payantes. Changez de formule pour ajouter une clé.",
       "agentProviderKeyInvalid": "Le fournisseur n’a pas accepté cette clé. Vérifiez que vous avez copié la clé en entier et qu’elle est active.",
       "agentProviderKeyNotFound": "Cette clé d’IA est introuvable dans cet espace de travail.",
@@ -1972,7 +1972,7 @@
       "agentRunnerNotFound": "Ce runner est introuvable dans cet espace de travail.",
       "agentRuntimeUnavailable": "Cette façon d’exécuter des agents n’est pas disponible pour cet espace de travail pour le moment.",
       "agentServiceUnavailable": "L’IA hébergée est temporairement indisponible. Veuillez réessayer plus tard.",
-      "agentTurnAlreadyRunning": "Une autre demande de l’assistant est déjà en cours.",
+      "agentTurnAlreadyRunning": "Une autre demande à Mate est déjà en cours.",
       "apiKeyMaxExpiration": "L’expiration d’une clé API ne peut pas dépasser 365 jours.",
       "apiKeyMinExpiration": "L’expiration d’une clé API doit être d’au moins 1 jour.",
       "apiKeyNameLength": "Le nom d’une clé API doit comporter entre 1 et 255 caractères.",
@@ -2752,8 +2752,8 @@
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Vous avez atteint la limite de comptes connectés de cette formule. Contactez-nous au sujet de la formule Enterprise pour un nombre illimité de comptes.",
-    "agentChatDisabled": "L’assistant est temporairement indisponible.",
-    "agentChatRequiresCloud": "L’assistant est disponible sur Customermates Cloud.",
+    "agentChatDisabled": "Mate est temporairement indisponible.",
+    "agentChatRequiresCloud": "Mate est disponible sur Customermates Cloud.",
     "agentChatRequiresPlan": "Mate n’est pas disponible avec votre formule actuelle.",
     "agentChatRequiresSubscription": "Mate nécessite un abonnement actif ou un essai non expiré.",
     "alreadyExistsToastDescription": "Ce compte est déjà connecté par un membre de votre espace de travail. Demandez-lui de le partager avec l’espace de travail pour éviter les messages en double dans la boîte de réception.",
@@ -3413,7 +3413,7 @@
       "copyLink": "Copier le lien",
       "createTitle": "Nouvelle vue",
       "createWithAi": "Créer avec l’IA",
-      "createWithAiDescription": "Ouvrez le chat IA avec cette vue en contexte, puis décrivez ce que vous souhaitez voir.",
+      "createWithAiDescription": "Ouvrez un chat avec Mate avec cette vue comme contexte, puis décrivez ce que vous souhaitez voir.",
       "delete": "Supprimer la vue",
       "duplicate": "Dupliquer comme nouvelle vue",
       "duplicateName": "{name} copie",
@@ -4943,7 +4943,7 @@
       }
     },
     "stats": {
-      "assistantConversations": "Discussions avec l’assistant",
+      "assistantConversations": "Chats avec Mate",
       "connectedAccounts": "Comptes connectés",
       "lastActive": "Dernière connexion",
       "lastActivity": "Dernière modification enregistrée",
@@ -6318,7 +6318,7 @@
     "reviewWikiProposals": "Examiner",
     "runDetails": "Détails de l’exécution",
     "runNoTranscript": "Aucune transcription n’est disponible pour cette exécution.",
-    "runQueued": "Cette exécution est en attente. Sa transcription apparaîtra au démarrage de l’assistant.",
+    "runQueued": "Cette exécution est en attente. Sa transcription apparaîtra au démarrage de Mate.",
     "runs": "Exécutions",
     "runsLoadErrorDescription": "Impossible de charger l’historique des exécutions. Réessayez.",
     "runsLoadErrorTitle": "Impossible de charger les exécutions",
@@ -6328,7 +6328,7 @@
     "testTriggerEventUnavailable": "Les déclencheurs d’évènements ont besoin de données réelles. Déclenchez un évènement correspondant dans l’espace de travail pour tester cette automatisation.",
     "testTriggerSaveFirst": "Enregistrez vos modifications avant de tester cette automatisation.",
     "testTriggerStarted": "Exécution de test lancée.",
-    "testTriggerWarning": "Exécutez cette automatisation maintenant. Elle utilise vos crédits d’IA et peut effectuer les actions indiquées dans ses instructions.",
+    "testTriggerWarning": "Exécutez cette automatisation maintenant. Elle utilise vos crédits IA et peut effectuer les actions indiquées dans ses instructions.",
     "transcriptOwnerOnly": "Seul {owner}, qui a exécuté cette automatisation, peut ouvrir la transcription complète.",
     "trigger": "Déclencheur",
     "triggerChangedFields": "Champs modifiés",
@@ -6357,10 +6357,10 @@
   "RoutineRunReason": {
     "adminPaused": "Un administrateur de l’espace de travail a suspendu cette automatisation",
     "agentAlreadyCompleted": "Cette exécution était déjà terminée",
-    "agentAlreadyRunning": "L’assistant était déjà occupé par une autre exécution",
-    "agentTurnConflict": "Une autre exécution a mobilisé l’assistant en premier",
-    "agentTurnFailed": "L’assistant n’a pas pu démarrer l’exécution",
-    "agentTurnUncertain": "L’assistant n’a pas pu confirmer le démarrage de l’exécution",
+    "agentAlreadyRunning": "Mate était déjà occupé par une autre exécution",
+    "agentTurnConflict": "Une autre exécution a mobilisé Mate en premier",
+    "agentTurnFailed": "Mate n’a pas pu démarrer l’exécution",
+    "agentTurnUncertain": "Mate n’a pas pu confirmer le démarrage de l’exécution",
     "filtersNotMatched": "L’enregistrement ne correspondait pas aux filtres",
     "hourlyRunLimit": "La limite horaire d’exécutions était atteinte",
     "ownerInactive": "Le compte du propriétaire de l’automatisation n’est plus actif",
@@ -6386,12 +6386,12 @@
     "cancelled": "L’exécution a été annulée.",
     "contentFilter": "Le fournisseur d’IA a bloqué une partie de cette exécution ; aucune autre modification n’a donc été effectuée.",
     "contextLimit": "L’exécution s’est arrêtée car son contexte dépassait la limite du fournisseur du modèle, même après compression.",
-    "creditLimit": "L’exécution s’est arrêtée faute de crédits Assistant disponibles.",
+    "creditLimit": "L’exécution s’est arrêtée faute de crédits IA disponibles.",
     "hostedAiUnavailable": "L’IA hébergée est devenue indisponible avant la fin de l’exécution.",
     "policyBreach": "Le fournisseur d’IA a dépassé le budget de crédits réservé ; l’exécution a donc été arrêtée.",
     "providerError": "Le fournisseur d’IA a renvoyé une erreur avant la fin de l’exécution.",
     "runCreditLimit": "L’exécution s’est arrêtée à sa limite de {share, number, percent} d’une allocation Starter par exécution.",
-    "turnError": "L’assistant n’a pas pu terminer cette exécution."
+    "turnError": "Mate n’a pas pu terminer cette exécution."
   },
   "RoutinesCard": {
     "emptyBody": "Mate peut travailler en votre absence. Par exemple : résumer chaque matin de semaine ce qui a bougé, ou rédiger un e-mail de remerciement dès qu’une affaire est gagnée.",
