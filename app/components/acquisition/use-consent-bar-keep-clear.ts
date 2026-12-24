@@ -2,7 +2,7 @@
 
 import { type RefObject, useEffect, useState } from "react";
 
-import { CONSENT_KEEP_CLEAR_SELECTOR } from "./consent-keep-clear";
+import { CONSENT_KEEP_CLEAR_SELECTOR } from "@/components/acquisition/consent-keep-clear";
 
 function keepClearElements(): HTMLElement[] {
   return [...document.querySelectorAll<HTMLElement>(CONSENT_KEEP_CLEAR_SELECTOR)];

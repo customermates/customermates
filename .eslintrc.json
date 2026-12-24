@@ -205,7 +205,6 @@
     },
     {
       "files": [
-        "components/acquisition/public-ad-attribution-consent.tsx",
         "components/ai-connection/ai-connection.store.ts",
         "components/data-view/filter-palette/inputs/use-filter-select-items.tsx",
         "components/data-view/views/share-view-dialog.tsx",

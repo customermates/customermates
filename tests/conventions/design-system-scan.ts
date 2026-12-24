@@ -18,6 +18,7 @@ const NON_PRODUCT_PREFIXES = [
   "components/emails/",
   "components/acquisition/",
   "components/seo/",
+  "app/components/acquisition/",
   "app/components/public-navigation/",
   "app/components/footer/",
   "app/components/navigation/public-scrollport",
