@@ -2093,9 +2093,9 @@
       "permissionDenied": "Questa azione non è disponibile con i tuoi permessi attuali.",
       "planMemberLimitReached": "Il piano Free include {limit, plural, one {una persona} other {# persone}} per spazio di lavoro, contando le richieste di accesso in sospeso. I team iniziano con Starter ({price} per utente al mese).",
       "planRecordLimitReached": "Il piano Free include fino a {limit} record per spazio di lavoro. Passa a Starter ({price} per utente al mese) per aggiungerne altri, oppure sposta nel Cestino i record che non ti servono più.",
-      "planSeatSwapRequiresAdmin": "Solo un amministratore può scegliere chi mantiene il posto attivo.",
-      "planSeatSwapTargetNotAdmin": "Sul piano Free solo un amministratore può occupare il posto attivo. Dai prima a questa persona il ruolo di amministratore.",
-      "planSeatSwapUnavailable": "Il posto attivo si può cedere solo mentre questo spazio di lavoro è sul piano Free e la persona è in pausa a causa del piano.",
+      "planSeatSwapRequiresAdmin": "Solo un amministratore può scegliere chi mantiene la postazione attiva.",
+      "planSeatSwapTargetNotAdmin": "Sul piano Free solo un amministratore può occupare la postazione attiva. Dai prima a questa persona il ruolo di amministratore.",
+      "planSeatSwapUnavailable": "La postazione attiva si può cedere solo mentre questo spazio di lavoro è sul piano Free e la persona è in pausa a causa del piano.",
       "planWebhooksNotIncluded": "I webhook e n8n non sono inclusi nel piano Free. Passa a Starter ({price} per utente al mese) per creare webhook.",
       "privacyAcknowledgementRequired": "Conferma di aver letto l’Informativa sulla privacy.",
       "publicFormConfigurationInvalid": "Controlla il modulo: ogni domanda deve essere un campo di questa lista e una persona collegata richiede una lista con dati di contatto e una relazione con questa lista.",
@@ -5058,11 +5058,11 @@
   "PlanPause": {
     "banner": "{count, plural, one {# persona è in pausa} other {# persone sono in pausa}}. Scegli {plan} per farle tornare.",
     "memberStatus": "In pausa (piano Free)",
-    "swapAction": "Cedi il posto attivo",
-    "swapConfirm": "Cedi il posto",
-    "swapDescription": "Free ha un posto attivo. {name} diventa la persona attiva e tu vai in pausa finché questo spazio di lavoro non sceglie un piano. Non viene eliminato nulla.",
-    "swapNeedsAdmin": "Sul piano Free solo un amministratore può occupare il posto attivo, così qualcuno può ancora scegliere un piano. Dai prima a {name} il ruolo di amministratore, poi cedi il posto.",
-    "swapTitle": "Dare il posto attivo a {name}?"
+    "swapAction": "Cedi la postazione attiva",
+    "swapConfirm": "Cedi la postazione",
+    "swapDescription": "Free ha una postazione attiva. {name} diventa la persona attiva e tu vai in pausa finché questo spazio di lavoro non sceglie un piano. Non viene eliminato nulla.",
+    "swapNeedsAdmin": "Sul piano Free solo un amministratore può occupare la postazione attiva, così qualcuno può ancora scegliere un piano. Dai prima a {name} il ruolo di amministratore, poi cedi la postazione.",
+    "swapTitle": "Dare la postazione attiva a {name}?"
   },
   "PlanPausedCard": {
     "askAdmin": "Chiedi a un amministratore di questo spazio di lavoro di scegliere {plan} per farti tornare.",
@@ -5092,7 +5092,7 @@
     "membersReached": "Il piano Free include {limit, plural, one {una persona} other {# persone}}. I team iniziano con Starter.",
     "of": "{used} di {limit}",
     "paused": "{count, plural, one {# persona è in pausa} other {# persone sono in pausa}}",
-    "pausedHelp": "I loro dati e la loro cronologia restano. Scegli {plan} per farle tornare. Da quel momento contano di nuovo come posti.",
+    "pausedHelp": "I loro dati e la loro cronologia restano. Scegli {plan} per farle tornare. Da quel momento contano di nuovo come postazioni.",
     "records": "Record",
     "recordsApproaching": "{used} di {limit} record utilizzati. Il piano Free blocca i nuovi record a quota {limit}.",
     "recordsReached": "Questo spazio di lavoro ha raggiunto il limite di {limit} record del piano Free. Cambia piano per aggiungerne altri, oppure sposta nel Cestino i record che non ti servono più.",
