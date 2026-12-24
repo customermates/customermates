@@ -30,7 +30,7 @@ Customermates jest source-available (fair-code), a nie open source. Kod poza `ee
 
 Każda instalacja hostowana samodzielnie korzysta z zestawu funkcji Starter. Te funkcje dostępne tylko w chmurze pozostają wyłączone, nawet jeśli płacisz też za plan Cloud: połączone konta wiadomości (e-mail, LinkedIn, WhatsApp, Instagram, Telegram, Messenger), zintegrowana Skrzynka odbiorcza, połączone kalendarze i ich wydarzenia, planowanie spotkań i strony rezerwacji, hostowany asystent Mate z hostowanymi kredytami AI, Rutyny, które uruchamia Mate, oraz konfiguracja przestrzeni roboczej przez AI w kreatorze wdrożenia, więc nowa przestrzeń robocza startuje bez list. Zewnętrzni klienci AI nadal działają przez MCP z Twoim własnym dostawcą AI. Enterprise SSO (SAML) i white-labeling nie są zaimplementowane w żadnym z modeli wdrożenia.
 
-Aplikacja ukrywa to, co nie ma zastosowania: pasek boczny nie pokazuje Skrzynki odbiorczej ani Rutyn, ale pokazuje Automatyzacje, w Ustawieniach nie ma strony Rozliczenia ani Kanały i kalendarze, a edytor ról ukrywa wiersz **Wiadomości w skrzynce odbiorczej** i nazywa wiersz rutyn **Automatyzacje**. Otwarcie jednej z tych stron przez adres URL przenosi Cię do Pulpitu.
+Aplikacja ukrywa to, co nie ma zastosowania: pasek boczny nie pokazuje Skrzynki odbiorczej, Automatyzacje nie oferują rutyn, w Ustawieniach nie ma strony Rozliczenia, strona **Połączenia** nie ma sekcji **Skrzynka i kalendarz**, a edytor ról ukrywa wiersz **Wiadomości w skrzynce odbiorczej**. Otwarcie Skrzynki odbiorczej lub strony Rozliczenia przez adres URL przenosi Cię do Pulpitu.
 
 Cała reszta działa tak jak w chmurze: listy i widoki, import i eksport Excela, Model danych, widżety pulpitu, członkowie i role, Dziennik aktywności, REST, webhooki i MCP.
 
@@ -38,7 +38,7 @@ Instancja hostowana samodzielnie pozostaje poza wyszukiwarkami: jej `robots.txt`
 
 ## Jak zainstalować i hostować Customermates samodzielnie z Docker Compose? [#how-do-i-install-customermates-with-docker-compose]
 
-Potrzebujesz Dockera z Docker Compose v2; obraz jest zbudowany dla `linux/amd64` i `linux/arm64`. Nazwa domeny jest potrzebna tylko dla HTTPS.
+Potrzebujesz Dockera z Docker Compose v2, 2 GB pamięci dla kontenera aplikacji i 15 GB wolnego miejsca na dysku. Obraz jest zbudowany dla `linux/amd64` i `linux/arm64`; pobieranie to około 1 GB, a na dysku obraz zajmuje około 5 GB. Nazwa domeny jest potrzebna tylko dla HTTPS.
 
 <Steps>
 <Step title="Pobierz dwa pliki">
@@ -49,17 +49,24 @@ curl -fsSL https://raw.githubusercontent.com/customermates/customermates/main/.e
 ```
 </Step>
 <Step title="Uzupełnij .env">
-Przed pierwszym startem zastąp wartości zastępcze w `.env`: co najmniej `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET` (na przykład z `openssl rand -hex 32`), `BASE_URL`, `RESEND_API_KEY` i `RESEND_OPERATOR_EMAIL`. `POSTGRES_PASSWORD` i `BETTER_AUTH_SECRET` są w szablonie puste: Docker Compose nie wystartuje, dopóki obie nie zostaną ustawione, a aplikacja nie wystartuje z `BETTER_AUTH_SECRET` krótszym niż 32 znaki. Na pierwszą próbę `RESEND_API_KEY` może zostać pusty: wtedy nie wychodzi żaden e-mail, a log aplikacji pokazuje zamiast tego kod potwierdzający każdego nowego konta.
+`POSTGRES_PASSWORD` i `BETTER_AUTH_SECRET` są w szablonie puste. To polecenie wpisuje do obu losową wartość i sprawia, że plik możesz odczytać tylko Ty:
+
+```bash
+sed -i.bak -e "s/^POSTGRES_PASSWORD=$/&$(openssl rand -hex 32)/" -e "s/^BETTER_AUTH_SECRET=$/&$(openssl rand -hex 32)/" .env && rm .env.bak
+chmod 600 .env
+```
+
+Docker Compose nie wystartuje, dopóki obie nie zostaną ustawione, a aplikacja nie wystartuje z `BETTER_AUTH_SECRET` krótszym niż 32 znaki. Pierwsza próba na tej samej maszynie nie wymaga niczego więcej: szablon ustawia `BASE_URL` na `http://localhost:4000`, a dopóki `RESEND_API_KEY` jest pusty, nie wychodzi żaden e-mail i log aplikacji pokazuje zamiast tego kod potwierdzający każdego nowego konta. Przed prawdziwym użyciem ustaw `BASE_URL`, `RESEND_API_KEY` i `RESEND_OPERATOR_EMAIL`.
 </Step>
 <Step title="Uruchom">
 ```bash
 docker compose up -d
 docker compose logs -f app
 ```
-Pierwszy start trwa około minuty, gdy działają migracje. Potem otwórz `<BASE_URL>/auth/signup`, domyślnie `http://localhost:4000/auth/signup`.
+Pierwszy start trwa od jednej do dwóch minut: pobiera obraz i wykonuje migracje. Potem log pokazuje `[customermates] ready` z wersją i adresem. Otwórz `<BASE_URL>/auth/signup`, domyślnie `http://localhost:4000/auth/signup`. Docker publikuje port tylko na `127.0.0.1`: jeśli działa na innej maszynie, najpierw uruchom na swoim komputerze `ssh -L 4000:localhost:4000 <server>`. Jeśli port 4000 jest zajęty, wpisz inny w `APP_PORT` i w `BASE_URL`.
 </Step>
 <Step title="Zarejestruj się">
-Zarejestruj się, wybierz **Utwórz nową przestrzeń roboczą** i przejdź przez kreator; Twoje konto dostaje rolę **Administrator**. Zobacz [Jak utworzyć pierwsze konto w mojej instancji?](#how-do-i-create-the-first-account-on-my-instance).
+Zarejestruj się, wpisz kod potwierdzający (bez klucza e-mail znajdziesz go poleceniem `docker compose logs app | grep "Confirmation code"`), wybierz **Utwórz nową przestrzeń roboczą** i przejdź przez kreator; Twoje konto dostaje rolę **Administrator**. Zobacz [Jak utworzyć pierwsze konto w mojej instancji?](#how-do-i-create-the-first-account-on-my-instance).
 </Step>
 </Steps>
 
@@ -74,12 +81,14 @@ Zarejestruj się, wybierz **Utwórz nową przestrzeń roboczą** i przejdź prze
 - `RESEND_API_KEY`, `RESEND_OPERATOR_EMAIL`: wysyłka e-maili. Dopóki `RESEND_API_KEY` jest pusty, nie wychodzi żaden e-mail, a log aplikacji pokazuje zamiast tego każdy kod potwierdzający. Zobacz [Jak skonfigurować e-mail z Resend i czy mogę użyć SMTP?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp).
 - `APP_MODE`: zostaw `self-hosted`; plik Compose ustawia tę wartość dla samej aplikacji.
 - `WEBHOOK_BLOCK_PRIVATE_DESTINATIONS`: opcjonalna; ustaw `true`, aby blokować żądania webhooków do adresów prywatnych, pętli zwrotnej i link-local. Adresy prywatne są domyślnie dozwolone, żeby webhooki mogły docierać do usług w Twojej sieci. Przyjmuje tylko `true` lub `false`.
-- `CRON_SECRET`: opcjonalna, w szablonie zakomentowana; sekret, który wysyłają zaplanowane wywołania konserwacyjne. Bez niej kontener aplikacji tworzy własny losowy sekret; ustaw ją tylko po to, by wywoływać te trasy także z zewnątrz, zobacz [Jakie zaplanowane zadania muszę uruchomić?](#scheduled-jobs).
+- `CRON_SECRET`: opcjonalna, w szablonie zakomentowana; sekret, który wysyłają zaplanowane wywołania konserwacyjne. Bez niej kontener aplikacji tworzy własny losowy sekret; ustaw ją tylko po to, by wywoływać te trasy także z zewnątrz, na losową wartość o długości co najmniej 32 znaków (z krótszą aplikacja się nie uruchomi), zobacz [Jakie zaplanowane zadania muszę uruchomić?](#scheduled-jobs).
 - `SELF_HOSTED_SCHEDULER`: opcjonalna, w szablonie zakomentowana; `off` usuwa harmonogram z kontenera aplikacji, gdy trasy wywołuje Twój własny harmonogram, zobacz [Jakie zaplanowane zadania muszę uruchomić?](#scheduled-jobs).
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `AZURE_AD_CLIENT_ID`, `AZURE_AD_CLIENT_SECRET`: opcjonalne, w szablonie zakomentowane, zobacz [Czy użytkownicy mogą logować się przez Google lub Microsoft?](#can-users-sign-in-with-google-or-microsoft).
 - `ADDRESS_LOOKUP_URL`: opcjonalna, w szablonie zakomentowana; dodaje wyszukiwanie adresów z usługi Photon, którą uruchamiasz samodzielnie, zobacz [Jak sprawdzane są adresy i jak dodać wyszukiwanie adresów?](#address-lookup).
 - `POSTAL_CODE_DATA_URL`: opcjonalna, w szablonie zakomentowana; źródło kodów pocztowych dla podpowiedzi miejscowości i regionów: GeoNames, gdy nie jest ustawiona, adres URL lustra albo `off`, zobacz [Jak sprawdzane są adresy i jak dodać wyszukiwanie adresów?](#address-lookup).
 - `FILE_STORAGE_DRIVER`, `FILE_MAX_UPLOAD_BYTES` i zmienne `S3_`: opcjonalne, w szablonie zakomentowane; gdzie pola plikowe przechowują pliki i jak duży może być jeden plik, zobacz [Gdzie są przechowywane pliki przy samodzielnym hostingu?](#file-storage).
+- `TRUSTED_PROXY_HOPS`: opcjonalna, w szablonie zakomentowana; ile reverse proxy stoi przed aplikacją, domyślnie `1`, zobacz [Jak umieścić Customermates za reverse proxy z HTTPS?](#how-do-i-put-customermates-behind-a-reverse-proxy-with-https).
+- `NODE_HEAP_MB`, `WORKFLOW_POSTGRES_WORKER_CONCURRENCY`, `WORKFLOW_POSTGRES_MAX_POOL_SIZE`: opcjonalne, w szablonie zakomentowane; sterta JavaScriptu w MB (domyślnie trzy czwarte limitu pamięci kontenera, a bez limitu wartość domyślna Node), liczba kroków w tle działających jednocześnie (`8`) i rozmiar ich puli połączeń z bazą danych (`10`). Zwiększaj dwie ostatnie tylko przy większej ilości pamięci.
 
 Trzymaj `.env` poza kontrolą wersji. Zmiany stosuj poleceniem `docker compose up -d`.
 
@@ -97,7 +106,7 @@ Customermates buduje z `BASE_URL` te adresy:
 
 Żądanie, które dociera pod inną nazwą hosta, adresem IP lub portem, nadal dostaje adresy wskazujące na `BASE_URL`: po zalogowaniu użytkownicy mogą trafić pod zły adres, a **Send** w dokumentacji REST API nie działa, bo przeglądarka nie pozwala stronie otwartej pod innym adresem wywołać API pod `BASE_URL`.
 
-Trzy adresy, które aplikacja pokazuje do skopiowania, używają zamiast tego adresu, pod którym przeglądarka otworzyła aplikację: **Link zaproszenia** na karcie **Udostępnij link** w oknie **Zaproś członków** i w kroku zaproszeń w kreatorze wdrożenia, adres MCP w sekcji **Szybkie połączenia** i w kroku kreatora **Połącz AI, której już używasz** oraz linki z **Kopiuj link** w zapisanym widoku. Kopiuj je z przeglądarki, która używa adresu publicznego.
+Trzy adresy, które aplikacja pokazuje do skopiowania, używają zamiast tego adresu, pod którym przeglądarka otworzyła aplikację: **Link zaproszenia** na karcie **Udostępnij link** w oknie **Zaproś członków**, adres MCP w sekcji **Szybkie połączenia** oraz linki z **Kopiuj link** w zapisanym widoku. Kopiuj je z przeglądarki, która używa adresu publicznego.
 
 Gdy zmieniasz domenę lub `APP_PORT`, zaktualizuj też `BASE_URL` i uruchom `docker compose up -d`. Przy adresie `https://` ciasteczka logowania są oznaczone jako Secure, więc aplikację trzeba wtedy otwierać przez HTTPS.
 
@@ -129,7 +138,7 @@ Customermates wysyła e-maile wyłącznie przez [Resend](https://resend.com); op
 - `RESEND_API_KEY`: klucz API Resend.
 - `RESEND_OPERATOR_EMAIL`: adres nadawcy, w domenie zweryfikowanej w Resend. Każdy e-mail wychodzi jako `Customermates <RESEND_OPERATOR_EMAIL>`. Na ten sam adres przychodzi e-mail „New User Registration”, gdy ktoś zapisze krok profilu w kreatorze (zobacz [Kto może się zarejestrować w mojej instancji?](#who-can-sign-up-on-my-instance)), oraz wiadomości wysłane przez **Wyślij opinię** w menu osobistym.
 
-Aplikacja wysyła e-mailem kody potwierdzające, resety haseł i zaproszenia. Konto zarejestrowane e-mailem i hasłem loguje się dopiero po potwierdzeniu adresu kodem. Gdy e-mail nie może wyjść: **Nie pamiętasz hasła?** nic nie wysyła, **Wyślij opinię** kończy się błędem, a karta **Udostępnij link** w oknie **Zaproś członków** nadal działa.
+Aplikacja wysyła e-mailem kody potwierdzające, resety haseł i zaproszenia. Konto zarejestrowane e-mailem i hasłem loguje się dopiero po potwierdzeniu adresu kodem. Gdy e-mail nie może wyjść: **Nie pamiętasz hasła?** nic nie wysyła, **Magiczny link** i **Wyślij opinię** kończą się błędem, a karta **Udostępnij link** w oknie **Zaproś członków** nadal działa.
 
 - Bez `RESEND_API_KEY` log aplikacji pokazuje kod potwierdzający każdego nowego konta, w wierszu `[EmailService] No RESEND_API_KEY is set, so no email goes out. Confirmation code for <address>: <code>`. Znajdziesz go poleceniem `docker compose logs app | grep "Confirmation code"` i wpiszesz w kroku potwierdzenia w ciągu 15 minut. Każda inna wysyłka kończy się komunikatem `RESEND_API_KEY is not configured` w logu aplikacji, a zaproszenia e-mailem kończą się błędem. E-maile z powiadomieniami w ogóle nie są wysyłane: powiadomienia pojawiają się tylko na stronie Powiadomienia, a karta **E-maile z powiadomieniami** informuje, że wysyłka e-maili nie jest skonfigurowana.
 - Jeśli Resend odrzuci e-mail albo serwer w ogóle nie może połączyć się z Resend, na przykład za zaporą, która porzuca ruch wychodzący, lub bez dostępu do internetu, wysyłka poddaje się najpóźniej po 10 sekundach, a log aplikacji pokazuje `[EmailService] Email not sent` z tematem, domeną odbiorcy i powodem podanym przez Resend. **Wyślij zaproszenia** zgłasza wtedy zaproszenia, których nie udało się wysłać, i zachowuje w formularzu tylko ich adresy, a wywołania zaproszeń przez REST i MCP zwracają ich liczbę jako `failed`, a adresy jako `failedEmails`. Ponowne wysłanie zaproszenia, na przykład po przekroczeniu czasu, nie wysyła e-maila dwa razy na ten sam adres w ciągu 24 godzin. Bez połączenia z Resend rejestracja i **Nie pamiętasz hasła?** trwają te 10 sekund.
@@ -138,7 +147,7 @@ Jeśli e-maile nie docierają, sprawdź log aplikacji, sprawdź, czy domena nada
 
 ## Jak utworzyć pierwsze konto w mojej instancji? [#how-do-i-create-the-first-account-on-my-instance]
 
-Otwórz `<BASE_URL>/auth/signup` i zarejestruj się e-mailem i hasłem w sekcji **Utwórz konto** albo przez Google lub Microsoft, jeśli zostały skonfigurowane. Na następnym ekranie wybierz **Utwórz nową przestrzeń roboczą**. Pierwszy krok kreatora pyta o imię, nazwisko i język wyświetlania oraz tworzy przestrzeń roboczą; pozostałe kroki możesz pominąć i zamknąć kreator przyciskiem **Zakończ**. Konto, które tworzy przestrzeń roboczą, dostaje wbudowaną rolę **Administrator**, która ma wszystkie uprawnienia. Nowa przestrzeń robocza nie ma jeszcze list: utwórz potrzebne w sekcji [Model danych](app:configure) albo przyciskiem **Nowa lista** na pustym Pulpicie; zobacz [Podstawowe pojęcia](/docs/concepts#which-five-record-types-exist).
+Otwórz `<BASE_URL>/auth/signup` i zarejestruj się e-mailem i hasłem w sekcji **Utwórz konto** albo przez Google lub Microsoft, jeśli zostały skonfigurowane. Na następnym ekranie wybierz **Utwórz nową przestrzeń roboczą**. Kreator pyta o imię, nazwisko i, jeśli chcesz, o nazwę przestrzeni roboczej, a język wyświetlania przejmuje z przeglądarki; **Kontynuuj** tworzy przestrzeń roboczą i ją otwiera. Konto, które tworzy przestrzeń roboczą, dostaje wbudowaną rolę **Administrator**, która ma wszystkie uprawnienia. Nowa przestrzeń robocza nie ma jeszcze list: utwórz potrzebne w sekcji [Model danych](app:configure) albo przyciskiem **Nowa lista** na pustym Pulpicie; zobacz [Podstawowe pojęcia](/docs/concepts#which-five-record-types-exist). Klient AI połączony przez MCP może też skonfigurować przestrzeń roboczą na podstawie szablonu Customermates, używając [promptu `setup-from-template`](/docs/mcp#server-instructions-prompts-and-toolsets).
 
 Zanim otworzy się kreator, wpisz 6-cyfrowy kod z e-maila potwierdzającego w przeglądarce, w której się zarejestrowałeś. Kod jest ważny przez 15 minut, a **Wyślij nowy kod** wysyła kolejny. Bez `RESEND_API_KEY` żaden e-mail nie dociera; gdzie znaleźć kod, opisuje [Jak skonfigurować e-mail z Resend i czy mogę użyć SMTP?](#how-do-i-set-up-email-with-resend-and-can-i-use-smtp). Dopóki adres nie jest potwierdzony, konto nie może zalogować się hasłem.
 
@@ -146,7 +155,7 @@ Potem otwórz [Członkowie](app:settings/members), zaproś współpracowników p
 
 ## Kto może się zarejestrować w mojej instancji? [#who-can-sign-up-on-my-instance]
 
-Zarejestrować się może każdy, kto ma dostęp do Twojego `BASE_URL`; rejestracji nie da się wyłączyć. Nowy użytkownik, który wybierze **Utwórz nową przestrzeń roboczą**, dostaje osobną przestrzeń roboczą z własnym **Administratorem**, odizolowaną od Twojej, ale przechowywaną w Twojej bazie danych; usunąć ją może tylko **Administrator** tej przestrzeni, zobacz [Jak usunąć przestrzeń roboczą?](/docs/app-workspaces#how-do-i-delete-a-workspace). Każdy zalogowany użytkownik może też w dowolnej chwili dodać przestrzenie robocze przez pozycję **Nowa przestrzeń robocza** w menu przestrzeni roboczej. E-mail „New User Registration” trafia na `RESEND_OPERATOR_EMAIL`, gdy ktoś zapisze krok profilu w kreatorze, a przy logowaniu przez Google lub Microsoft także wtedy, gdy ktoś zaloguje się, zanim go zapisze. Osoba, która rejestruje się e-mailem i hasłem, ale nigdy nie zapisze tego kroku, nie wysyła żadnego, a powiadomienie dociera tylko wtedy, gdy Resend je przyjmie, więc nie jest to pełny rejestr rejestracji.
+Zarejestrować się może każdy, kto ma dostęp do Twojego `BASE_URL`; rejestracji nie da się wyłączyć. Nowy użytkownik, który wybierze **Utwórz nową przestrzeń roboczą**, dostaje osobną przestrzeń roboczą z własnym **Administratorem**, odizolowaną od Twojej, ale przechowywaną w Twojej bazie danych; usunąć ją może tylko **Administrator** tej przestrzeni, zobacz [Jak usunąć przestrzeń roboczą?](/docs/app-workspaces#how-do-i-delete-a-workspace). Każdy zalogowany użytkownik może też w dowolnej chwili dodać przestrzenie robocze przez pozycję **Nowa przestrzeń robocza** w menu przestrzeni roboczej. E-mail „New User Registration” trafia na `RESEND_OPERATOR_EMAIL`, gdy ktoś zapisze krok profilu w kreatorze. Osoba, która się rejestruje lub loguje, ale nigdy nie zapisze tego kroku, nie wysyła żadnego, a powiadomienie dociera tylko wtedy, gdy Resend je przyjmie, więc nie jest to pełny rejestr rejestracji.
 
 Jeśli instancja ma obsługiwać tylko jeden zespół, ogranicz dostęp do niej, na przykład przez VPN, listę dozwolonych adresów IP albo uwierzytelnianie na reverse proxy; klienci MCP i REST potrzebują wtedy tego samego dostępu.
 
@@ -162,8 +171,8 @@ W `.env` usuń `#` przed wierszami dostawców, z których korzystasz, uzupełnij
 
 Endpoint MCP to `<BASE_URL>/api/v1/mcp`, na przykład `https://crm.example.com/api/v1/mcp`. Są dwa sposoby uwierzytelniania:
 
-- **Klucz API** w nagłówku `x-api-key`, dla klientów działających na Twoim komputerze: Claude Code, Claude Desktop, Codex, Cursor i Gemini CLI. Utwórz klucz przyciskiem [Nowy klucz API](app:settings/api-keys?focus=generate) w sekcji [Klucze API i konektory](app:settings/api-keys); **Szybkie połączenia** pokazują tam fragment konfiguracji z adresem, pod którym otwarta jest aplikacja. Klient musi tylko dotrzeć pod ten adres URL, więc działa adres w sieci lokalnej. Zobacz [Połącz klientów CLI i edytory](/docs/connect-cli).
-- **Logowanie OAuth**, dla klientów łączących się z chmury swojego dostawcy, takich jak konektor niestandardowy Claude. Wymagają `BASE_URL` osiągalnego z internetu przez HTTPS. Zobacz [Połącz Claude i ChatGPT](/docs/connect-custom-connector).
+- **Klucz API** w nagłówku `x-api-key`, dla klientów działających na Twoim komputerze: Claude Code, Claude Desktop, Codex, Cursor i Gemini CLI. Utwórz klucz przyciskiem [Nowy klucz API](app:settings/api-keys?focus=generate) na stronie [Połączenia](app:settings/connections); **Szybkie połączenia** pokazują tam fragment konfiguracji z adresem, pod którym otwarta jest aplikacja. Klient musi tylko dotrzeć pod ten adres URL, więc działa adres w sieci lokalnej. Zobacz [Połącz klientów CLI i edytory](/docs/connect-cli).
+- **Logowanie OAuth**, dla klientów łączących się z chmury swojego dostawcy, takich jak konektor niestandardowy Claude. Wymagają `BASE_URL` osiągalnego z internetu przez HTTPS; Claude akceptuje tylko standardowy port 443. Zobacz [Połącz Claude i ChatGPT](/docs/connect-custom-connector).
 
 Hostowany asystent w aplikacji jest dostępny tylko w chmurze: Mate nie jest dostępny w instancjach hostowanych samodzielnie. Zewnętrzny MCP korzysta z Twojego własnego dostawcy AI. Enterprise SSO i white-labeling nie są zaimplementowane w żadnym z modeli wdrożenia.
 
@@ -203,6 +212,8 @@ docker compose up -d
 docker compose ps
 ```
 
+Potem log aplikacji podaje nową wersję w wierszu `[customermates] ready`; `docker compose exec app node -p "require('./package.json').version"` w każdej chwili pokazuje działającą wersję. Aktualizacja zostawia na dysku stary obraz, za każdym razem około 5 GB: `docker image prune` go usuwa, a obraz przypięty numerem usuniesz poleceniem `docker image rm`.
+
 Tag `latest` jest budowany z gałęzi głównej za każdym razem, gdy ta się zmienia, więc każde pobranie może przynieść nowe funkcje i migracje bazy danych. Migracje działają przy każdym starcie i idą tylko do przodu: uruchomienie starszego obrazu po migracji nie jest bezpiecznym wycofaniem. Aby wycofać zmiany, przywróć kopię zapasową zrobioną przed aktualizacją i uruchom poprzedni obraz po numerze wersji albo tagu `sha-`. `docker compose pull` odświeża też `postgres:16-alpine` w ramach PostgreSQL 16.
 
 Aby decydować, kiedy następują aktualizacje, przypnij obraz w `docker-compose.yml` do numeru wersji zamiast do `latest`: `ghcr.io/customermates/customermates:<version>`, z numerem ze [strony wydań](https://github.com/customermates/customermates/releases) bez początkowego `v`, na przykład `1.8.0` dla `v1.8.0`. Przypięty obraz sam nie dostaje poprawek, więc zaglądaj do [komunikatów bezpieczeństwa](https://github.com/customermates/customermates/security/advisories): każdy podaje wersję, która usuwa problem. Każdy obraz ma też tag `sha-` z krótkim identyfikatorem commita.
@@ -217,7 +228,14 @@ docker compose pull
 docker compose up -d --remove-orphans
 ```
 
-Z klonu repozytorium `scripts/selfhost-update.sh` wykonuje tę aktualizację za Ciebie: zapisuje kopię zapasową w `backups/`, potem pobiera obrazy i odtwarza kontenery. Obok niego `scripts/selfhost-setup.sh` tworzy `.env` z szablonu, sprawdza wymagane wartości i uruchamia instancję, `scripts/selfhost-restart.sh` odtwarza kontener aplikacji, żeby odczytał zmiany w `.env`, a `scripts/selfhost-reset.sh` usuwa wszystkie dane jak `docker compose down -v`, gdy wpiszesz `RESET`.
+**Aktualizacja z wersji v1.7.0 lub starszej:** od v1.7.1 kontener aplikacji sam uruchamia swoje [zaplanowane zadania](#scheduled-jobs). Jeśli dotąd nic ich na Twoim serwerze nie wywoływało, pierwsze uruchomienie nadrabia je w ciągu kilku minut, a to, co usunie, wraca tylko z kopii zapasowej:
+
+- Usuwa na stałe elementy, które są w [Koszu](/docs/app-trash) dłużej niż 30 dni, pliki usunięte z rekordów ponad 30 dni temu, przesłane pliki, których nigdy nie zapisano, oraz odebrane wywołania webhooków starsze niż 30 dni. Przed aktualizacją przywróć to, co chcesz zachować.
+- Uruchamia automatyzacje według daty z ostatnich 7 dni, wysyła wywołania webhooków, które jeszcze czekały, a jeśli e-mail jest skonfigurowany, także e-maile o niedawnych nieprzeczytanych powiadomieniach.
+
+Aby najpierw sprawdzić, a zadania uruchomić później, pobierz aktualny plik `docker-compose.yml` jak wyżej, ustaw w `.env` `SELF_HOSTED_SCHEDULER=off` i wykonaj aktualizację; gdy wszystko będzie gotowe, usuń ten wiersz i uruchom `docker compose up -d`. Jeśli crontab na Twoim serwerze wywołuje `/api/cron/...`, usuń te wiersze. Jeśli w `.env` nadal jest `RESEND_API_KEY="XXX"`, a nie masz klucza, zmień to na `RESEND_API_KEY=`. Aplikacja nie uruchamia się już z `BETTER_AUTH_SECRET` krótszym niż 32 znaki; nowy wylogowuje wszystkich, a zapisane klucze dostawców AI trzeba wpisać ponownie.
+
+Z klonu repozytorium `scripts/selfhost-update.sh` wykonuje tę aktualizację za Ciebie: zapisuje kopię zapasową w `backups/`, potem pobiera obrazy i odtwarza kontenery. Obok niego `scripts/selfhost-setup.sh` tworzy `.env` z szablonu, wpisuje losowe wartości `POSTGRES_PASSWORD` i `BETTER_AUTH_SECRET`, sprawdza wymagane wartości i uruchamia instancję, `scripts/selfhost-restart.sh` odtwarza kontener aplikacji, żeby odczytał zmiany w `.env`, a `scripts/selfhost-reset.sh` usuwa wszystkie dane jak `docker compose down -v`, gdy wpiszesz `RESET`.
 
 ## Jak zastosować zmiany w .env? [#apply-env-changes]
 
@@ -271,18 +289,18 @@ gunzip -c backups/customermates-20260923.sql.gz \
 docker compose up -d
 ```
 
-Regularnie testuj przywracanie na osobnej maszynie. Przejście na nową główną wersję PostgreSQL, którą plik Compose przypina do 16, wymaga również zrzutu i przywrócenia do nowej wersji.
+Regularnie testuj przywracanie na osobnej maszynie. Kopia robi to samo co oryginał: z tym samym `.env` uruchamia automatyzacje i wywołuje Twoje webhooki, więc ustaw tam `SELF_HOSTED_SCHEDULER=off` i zostaw `RESEND_API_KEY` puste. Przejście na nową główną wersję PostgreSQL, którą plik Compose przypina do 16, wymaga również zrzutu i przywrócenia do nowej wersji.
 
 ## Jakie zaplanowane zadania muszę uruchomić? [#scheduled-jobs]
 
-Żadnych ręcznie: kontener aplikacji uruchamia je sam. Chmura wywołuje według harmonogramu dwa endpointy konserwacyjne, a obraz do samodzielnego hostingu wywołuje te same dwa z małego harmonogramu uruchamianego obok aplikacji: gdy tylko aplikacja odpowiada, `/api/cron/record-deliveries` co 5 minut i `/api/cron/lifecycle` raz dziennie od 03:00 UTC (od razu, jeśli kontener startuje później w ciągu dnia). Oba wywołania są potrzebne: to co 5 minut dla reguł daty i automatyzacji według harmonogramu, a codzienne dla e-maili z podsumowaniem powiadomień i porządkowania starych danych. Bez codziennego wywołania elementy w [Koszu](/docs/app-trash) nigdy nie są usuwane na stałe po upływie 30 dni.
+Żadnych ręcznie: kontener aplikacji uruchamia je sam. Mały harmonogram uruchamiany obok aplikacji wywołuje dwa endpointy konserwacyjne: gdy tylko aplikacja odpowiada, `/api/cron/record-deliveries` co 5 minut i `/api/cron/lifecycle` raz dziennie od 03:00 UTC (od razu, jeśli kontener startuje później w ciągu dnia). Oba wywołania są potrzebne: to co 5 minut dla reguł daty i automatyzacji według harmonogramu, a codzienne dla e-maili z podsumowaniem powiadomień i porządkowania starych danych. Bez codziennego wywołania elementy w [Koszu](/docs/app-trash) nigdy nie są usuwane na stałe po upływie 30 dni.
 
 - `/api/cron/lifecycle`, raz dziennie: usuwa elementy Kosza, którym minęło 30 dni, pliki usunięte z rekordów 30 dni temu i wysłane pliki, które nigdy nie zostały zapisane, wysyła e-maile z podsumowaniem powiadomień, usuwa stare wysłane formularze, dostawy przychodzących webhooków i rezerwacje oraz wykonuje inne codzienne porządki. W instancji hostowanej samodzielnie pomija zadania chmury dotyczące okresów próbnych, subskrypcji i połączonych kont.
 - `/api/cron/record-deliveries`, co 5 minut (wymagane dla automatyzacji z datą i automatyzacji według harmonogramu): wyzwala osiągnięte reguły daty i należne reguły według harmonogramu, uruchamia należne dostawy webhooków, przetwarzanie zdarzeń, wyodrębnianie tekstu z dołączonych plików i inne prace w tle nad rekordami, których nie podjęło żadne działające zadanie, na przykład po restarcie kontenera. Uruchamia też uruchomienia agentów, które nigdy się nie rozpoczęły, kończy jako przeterminowane te, które zostały przerwane po rozpoczęciu, i kończy te, które czekały na start dłużej niż 15 minut (dłużej w przypadku zadania runnera, gdy jeden z runnerów właściciela ma limit czasu dłuższy niż 10 minut). Wysyła też e-maile z powiadomieniami, których nie udało się wysłać od razu.
 
 Log aplikacji pokazuje `[scheduler] started`, gdy tylko harmonogram działa, a potem odpowiedź każdego codziennego wywołania cyklu życia i każdego nieudanego wywołania. Jeśli ten wiersz nigdy się nie pojawia, Twój obraz jest starszy niż harmonogram: zaktualizuj go poleceniem `docker compose pull && docker compose up -d`. Harmonogram wysyła `CRON_SECRET` z `.env`; jeśli go nie ustawiono, kontener przy każdym starcie tworzy własny losowy sekret, więc nie musisz niczego konfigurować. Obie trasy odpowiadają HTTP `401`, chyba że żądanie wysyła sekret jako `Authorization: Bearer <secret>`.
 
-Jeśli już wywołujesz te trasy z hosta, usuń te wywołania albo wyłącz harmonogram, aby każde zadanie działało tylko raz. Aby zamiast tego użyć własnego harmonogramu, ustaw w `.env` `SELF_HOSTED_SCHEDULER=off` i długi losowy `CRON_SECRET`, na przykład z `openssl rand -hex 32`; jeśli Twój `docker-compose.yml` jeszcze nie wymienia `SELF_HOSTED_SCHEDULER`, pobierz go ponownie poleceniem `curl` z kroków instalacji. Uruchom `docker compose up -d` i zaplanuj wywołania na hoście, na przykład przez `crontab -e`:
+Jeśli już wywołujesz te trasy z hosta, usuń te wywołania albo wyłącz harmonogram, aby każde zadanie działało tylko raz. Aby zamiast tego użyć własnego harmonogramu, ustaw w `.env` `SELF_HOSTED_SCHEDULER=off` i losowy `CRON_SECRET` o długości co najmniej 32 znaków, na przykład z `openssl rand -hex 32`; jeśli Twój `docker-compose.yml` jeszcze nie wymienia `SELF_HOSTED_SCHEDULER`, pobierz go ponownie poleceniem `curl` z kroków instalacji. Uruchom `docker compose up -d` i zaplanuj wywołania na hoście, na przykład przez `crontab -e`:
 
 ```bash
 0 3 * * * curl -fsS -H "Authorization: Bearer YOUR_CRON_SECRET" http://localhost:4000/api/cron/lifecycle
