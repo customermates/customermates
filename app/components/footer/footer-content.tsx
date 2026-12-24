@@ -51,7 +51,11 @@ export function FooterContent({
       <MarketingContainer className="py-14 md:py-16">
         <div className="flex flex-col gap-8 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-5">
-            <AppLink aria-label={`${t("Common.imageAlt.logo")} ${t("UserAvatar.home")}`} href="/">
+            <AppLink
+              aria-label={`${t("Common.imageAlt.logo")} ${t("UserAvatar.home")}`}
+              className={HIT_HEIGHT_CLASS}
+              href="/"
+            >
               <AppImage
                 alt={t("Common.imageAlt.logo")}
                 className="h-[18px] w-auto"

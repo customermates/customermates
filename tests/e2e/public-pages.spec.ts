@@ -419,7 +419,8 @@ test.describe("public pages on a narrow phone", () => {
     }
   });
 
-  test("split only long words at the end of a line and cut none", async ({ browser }, testInfo) => {
+  test("split only long words at the end of a line and cut none", async ({ browser, browserName }, testInfo) => {
+    test.skip(browserName === "webkit", "Safari has no limit for the length of a word that it splits");
     const visitor = await anonymous(browser, testInfo);
     const shortWords = async (parts: Locator) => (await brokenWords(parts)).filter((word) => word.length < 14);
     try {
@@ -565,7 +566,7 @@ test.describe("public pages on a narrow phone", () => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const locale of ["en", "de"]) {
         await page.goto(publicPath("/", locale));
-        const parts = page.locator("footer nav, footer ul, footer p:has(a)");
+        const parts = page.locator("footer div:has(> div > a[aria-label]), footer ul, footer p:has(a)");
         for (const part of await parts.all()) {
           await part.evaluate((element) => element.scrollIntoView({ block: "center" }));
           const { measured, small } = await smallTargets(part);
