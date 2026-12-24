@@ -97,8 +97,8 @@
           "delete": "Ready to move the scheduled automation and its history to Trash"
         },
         "rules": {
-          "create": "Ready to create the automation rule",
-          "manage": "Ready to change an automation rule"
+          "create": "Ready to create the automation",
+          "manage": "Ready to change an automation"
         },
         "support": {
           "escalate": "Ready to email your request to support"
@@ -138,13 +138,13 @@
         "routineDelete": "Move the selected scheduled automation and its run history to Trash, where you can restore it for 30 days",
         "routinePause": "Pause the selected scheduled automation",
         "routineRun": "Run the selected scheduled automation now",
-        "ruleDelete": "Permanently delete the selected rule and its run history",
-        "ruleDisable": "Switch off the selected rule",
+        "ruleDelete": "Permanently delete the selected automation and its run history",
+        "ruleDisable": "Switch off the selected automation",
         "ruleDraft": "Saved as a draft, not live",
-        "ruleEnable": "Switch on the selected rule",
+        "ruleEnable": "Switch on the selected automation",
         "ruleLive": "Goes live at once",
         "ruleSummary": "When {when}, then {then}",
-        "ruleUpdate": "Change the selected rule",
+        "ruleUpdate": "Change the selected automation",
         "salesListSave": "Add the selected prospect to a Sales Navigator list",
         "salesListSaveTarget": "Add {target} to Sales Navigator list {list}",
         "socialAccept": "Accept the selected connection request",
@@ -386,14 +386,14 @@
         },
         "rules": {
           "create": {
-            "done": "Created the automation rule",
-            "error": "Couldn’t create the automation rule",
-            "running": "Creating the automation rule"
+            "done": "Created the automation",
+            "error": "Couldn’t create the automation",
+            "running": "Creating the automation"
           },
           "manage": {
-            "done": "Changed the automation rule",
-            "error": "Couldn’t change the automation rule",
-            "running": "Changing the automation rule"
+            "done": "Changed the automation",
+            "error": "Couldn’t change the automation",
+            "running": "Changing the automation"
           }
         },
         "support": {
@@ -1159,7 +1159,7 @@
       "disabledByUser": "Switched off.",
       "ownerInactive": "Switched off because its owner is no longer an active member.",
       "ownerMissing": "Switched off because it has no owner.",
-      "planPaused": "Switched off because the plan allows fewer active rules. It switches on again when the plan does."
+      "planPaused": "Switched off because the plan allows fewer active automations. It switches on again when the plan does."
     },
     "effect": {
       "agent": "Ask an agent",
@@ -1764,7 +1764,7 @@
         "inbox": "messages, email, mail, conversations, chats, unified inbox, DMs, LinkedIn messages, WhatsApp",
         "knowledgeBase": "wiki, notes, pages, articles, docs, playbook, handbook, SOPs, company info",
         "notifications": "alerts, bell, reminders, unread, mark as read, updates",
-        "routines": "automations, schedules, recurring tasks, workflows, triggers, automation rules",
+        "routines": "routines, automations, schedules, recurring tasks, workflows, triggers, automation rules",
         "settings": "preferences, options, account, workspace",
         "trash": "deleted items, recycle bin, restore, undo delete"
       },
@@ -2169,7 +2169,7 @@
       "routineScheduleInvalid": "That schedule is not a valid cron expression.",
       "routineScheduleRequired": "Choose a schedule or a one-off date for this automation.",
       "routineScheduleTooFrequent": "This schedule runs too often. Scheduled automations can run at most once every 15 minutes.",
-      "routinesCloudOnly": "Routines are available on Customermates Cloud only. On a self-hosted instance, use automations or connect an AI client through the MCP server.",
+      "routinesCloudOnly": "Scheduled automations are available on Customermates Cloud only. On a self-hosted instance, use other automations or connect an AI client through the MCP server.",
       "routinesRequireCloud": "Scheduled automations run on Customermates Cloud. A self-hosted instance cannot run them.",
       "routinesRequirePlan": "Scheduled automations are not included in the Free plan. Upgrade to Starter ({price} per user per month) to use them.",
       "routineTestRequiresEnabled": "Activate the automation before testing it.",
@@ -2281,7 +2281,7 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Automation rule fired"
+          "fired": "Automation started"
         }
       },
       "booking": {
@@ -4009,7 +4009,7 @@
       "goInbox": "Inbox",
       "goKnowledgeBase": "Knowledge Base",
       "goList": "Lists by their position in your sidebar",
-      "goRoutines": "Routines",
+      "goRoutines": "Automations",
       "goSettings": "Settings",
       "goWorkspaces": "Switch workspace",
       "openFilters": "Open filters on a list",
@@ -4276,7 +4276,7 @@
       "templates": "Templates",
       "whatsappCrm": "WhatsApp CRM"
     },
-    "routines": "Routines",
+    "routines": "Scheduled automations",
     "search": "Search",
     "settings": "Settings",
     "trash": "Trash",
@@ -5651,7 +5651,7 @@
         "parentAccess": "{source} gets its access through {target}.",
         "requiresRestore": "Restore {target} first, {source} belongs to it.",
         "routine": "The automation {source} reacts to {target}.",
-        "rule": "The automation rule {source} reacts to {target}.",
+        "rule": "The automation {source} reacts to {target}.",
         "snapshotTrigger": "{source} saves its value when {target} changes.",
         "webhook": "The webhook {source} sends changes of {target}.",
         "widget": "The widget {source} measures {target}."
@@ -6607,7 +6607,7 @@
     "alt": "{area} in the example workspace, using demo data",
     "captions": {
       "agents": "Where agent steps run: Mate, your own key or your own computer",
-      "automations": "Automations and routines that run on their own",
+      "automations": "Automations that run on their own",
       "calendar": "Dates from your records in one calendar",
       "clientOverview": "Every client with status and owner at a glance",
       "clients": "Every client with the work you are doing for them",
@@ -6838,7 +6838,7 @@
     "ruleAgent": "Runs through your agent",
     "ruleDueAfter": "{days, plural, one {Due after # day} other {Due after # days}}",
     "ruleDueSame": "Due the same day",
-    "ruleEngine": "Automation rule",
+    "ruleEngine": "Automation",
     "rulesTitle": "Follow-up rules",
     "searchLabel": "Search templates",
     "searchPlaceholder": "Search by job or profession",

@@ -97,8 +97,8 @@
           "delete": "Bereit, die geplante Automatisierung samt Verlauf in den Papierkorb zu verschieben"
         },
         "rules": {
-          "create": "Bereit, die Automatisierungsregel anzulegen",
-          "manage": "Bereit, eine Automatisierungsregel zu ändern"
+          "create": "Bereit, die Automatisierung anzulegen",
+          "manage": "Bereit, eine Automatisierung zu ändern"
         },
         "support": {
           "escalate": "Bereit, deine Anfrage an den Support zu senden"
@@ -138,13 +138,13 @@
         "routineDelete": "Die ausgewählte geplante Automatisierung samt Verlauf in den Papierkorb verschieben, wo du sie 30 Tage lang wiederherstellen kannst",
         "routinePause": "Die ausgewählte geplante Automatisierung pausieren",
         "routineRun": "Die ausgewählte geplante Automatisierung jetzt ausführen",
-        "ruleDelete": "Die ausgewählte Regel und ihren Ausführungsverlauf dauerhaft löschen",
-        "ruleDisable": "Die ausgewählte Regel ausschalten",
+        "ruleDelete": "Die ausgewählte Automatisierung samt Verlauf endgültig löschen",
+        "ruleDisable": "Die ausgewählte Automatisierung ausschalten",
         "ruleDraft": "Als Entwurf gespeichert, nicht aktiv",
-        "ruleEnable": "Die ausgewählte Regel einschalten",
+        "ruleEnable": "Die ausgewählte Automatisierung einschalten",
         "ruleLive": "Wird sofort aktiv",
         "ruleSummary": "Wenn {when}, dann {then}",
-        "ruleUpdate": "Die ausgewählte Regel ändern",
+        "ruleUpdate": "Die ausgewählte Automatisierung ändern",
         "salesListSave": "Den ausgewählten Interessenten zu einer Sales-Navigator-Liste hinzufügen",
         "salesListSaveTarget": "{target} zur Sales-Navigator-Liste {list} hinzufügen",
         "socialAccept": "Die ausgewählte Kontaktanfrage annehmen",
@@ -386,14 +386,14 @@
         },
         "rules": {
           "create": {
-            "done": "Automatisierungsregel wurde angelegt",
-            "error": "Automatisierungsregel konnte nicht angelegt werden",
-            "running": "Automatisierungsregel wird angelegt"
+            "done": "Automatisierung wurde angelegt",
+            "error": "Automatisierung konnte nicht angelegt werden",
+            "running": "Automatisierung wird angelegt"
           },
           "manage": {
-            "done": "Automatisierungsregel wurde geändert",
-            "error": "Automatisierungsregel konnte nicht geändert werden",
-            "running": "Automatisierungsregel wird geändert"
+            "done": "Automatisierung wurde geändert",
+            "error": "Automatisierung konnte nicht geändert werden",
+            "running": "Automatisierung wird geändert"
           }
         },
         "support": {
@@ -1159,7 +1159,7 @@
       "disabledByUser": "Ausgeschaltet.",
       "ownerInactive": "Ausgeschaltet, weil die Eigentümerin oder der Eigentümer kein aktives Mitglied mehr ist.",
       "ownerMissing": "Ausgeschaltet, weil sie keine Eigentümerin und keinen Eigentümer hat.",
-      "planPaused": "Ausgeschaltet, weil der Tarif weniger aktive Regeln erlaubt. Sie schaltet sich wieder ein, sobald der Tarif es erlaubt."
+      "planPaused": "Ausgeschaltet, weil der Tarif weniger aktive Automatisierungen erlaubt. Sie schaltet sich wieder ein, sobald der Tarif es erlaubt."
     },
     "effect": {
       "agent": "Agenten fragen",
@@ -1764,7 +1764,7 @@
         "inbox": "Nachrichten, E-Mail, Mails, Unterhaltungen, Chats, Posteingang, Direktnachrichten, LinkedIn-Nachrichten, WhatsApp",
         "knowledgeBase": "Wiki, Notizen, Seiten, Artikel, Dokumentation, Playbook, Handbuch, Arbeitsanweisungen, Firmenwissen",
         "notifications": "Hinweise, Glocke, Erinnerungen, ungelesen, als gelesen markieren, Neuigkeiten",
-        "routines": "Automatisierungen, Zeitpläne, wiederkehrende Aufgaben, Workflows, Auslöser, Automatisierungsregeln",
+        "routines": "Routinen, Automatisierungen, Zeitpläne, wiederkehrende Aufgaben, Workflows, Auslöser, Automatisierungsregeln",
         "settings": "Einstellungen, Optionen, Konto, Arbeitsbereich",
         "trash": "gelöschte Elemente, Papierkorb, wiederherstellen, Löschen rückgängig"
       },
@@ -2169,7 +2169,7 @@
       "routineScheduleInvalid": "Dieser Zeitplan ist kein gültiger Cron-Ausdruck.",
       "routineScheduleRequired": "Wähle einen Zeitplan oder ein einmaliges Datum für diese Automatisierung.",
       "routineScheduleTooFrequent": "Dieser Zeitplan läuft zu häufig. Geplante Automatisierungen können höchstens alle 15 Minuten laufen.",
-      "routinesCloudOnly": "Routinen gibt es nur in Customermates Cloud. Nutze auf einer selbst gehosteten Instanz Automatisierungen oder verbinde einen KI-Client über den MCP-Server.",
+      "routinesCloudOnly": "Geplante Automatisierungen gibt es nur in Customermates Cloud. Nutze auf einer selbst gehosteten Instanz andere Automatisierungen oder verbinde einen KI-Client über den MCP-Server.",
       "routinesRequireCloud": "Geplante Automatisierungen laufen in Customermates Cloud. Eine selbst gehostete Instanz kann sie nicht ausführen.",
       "routinesRequirePlan": "Geplante Automatisierungen sind im Free-Tarif nicht enthalten. Wechsle zu Starter ({price} pro Nutzer und Monat), um sie zu nutzen.",
       "routineTestRequiresEnabled": "Aktiviere die Automatisierung, bevor du sie testest.",
@@ -2281,7 +2281,7 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Automatisierungsregel ausgelöst"
+          "fired": "Automatisierung ausgelöst"
         }
       },
       "booking": {
@@ -4009,7 +4009,7 @@
       "goInbox": "Posteingang",
       "goKnowledgeBase": "Wissensdatenbank",
       "goList": "Listen nach ihrer Position in deiner Seitenleiste",
-      "goRoutines": "Routinen",
+      "goRoutines": "Automatisierungen",
       "goSettings": "Einstellungen",
       "goWorkspaces": "Workspace wechseln",
       "openFilters": "Filter einer Liste öffnen",
@@ -4276,7 +4276,7 @@
       "templates": "Vorlagen",
       "whatsappCrm": "WhatsApp-CRM"
     },
-    "routines": "Routinen",
+    "routines": "Geplante Automatisierungen",
     "search": "Suchen",
     "settings": "Einstellungen",
     "trash": "Papierkorb",
@@ -5174,7 +5174,7 @@
     "blockedBody": "Deine Nachricht konnte nicht gesendet werden. Versuche es später noch einmal.",
     "builder": {
       "addQuestion": "Frage hinzufügen",
-      "automationCount": "{count, plural, one {# Automation} other {# Automationen}}",
+      "automationCount": "{count, plural, one {# Automatisierung} other {# Automatisierungen}}",
       "badgeNote": "Formulare im Free-Tarif zeigen „Erstellt mit Customermates“.",
       "blockingFields": "Die Liste verlangt {fields}, wonach ein Formular nicht fragen kann. Gib dem Feld einen Standardwert oder mach es optional. Bis dahin sehen Besucher das Formular als nicht verfügbar, und es lässt sich nicht speichern.",
       "consentDefault": "Ich bin einverstanden, dass meine Angaben gespeichert werden, um meine Anfrage zu beantworten.",
@@ -5204,7 +5204,7 @@
       "moveDown": "Nach unten",
       "moveUp": "Nach oben",
       "nameLabel": "Beschriftung des Namens",
-      "noAutomations": "Noch keine Automation",
+      "noAutomations": "Noch keine Automatisierung",
       "noFields": "Diese Liste hat keine Felder, die ein Formular nutzen kann.",
       "noQuestions": "Noch keine Fragen. Füge die Felder hinzu, die Besucher ausfüllen sollen.",
       "notLiveBody": "Wähle die Fragen und die Texte, dann veröffentliche. Der Link erscheint hier, sobald das Formular live ist.",
@@ -5651,7 +5651,7 @@
         "parentAccess": "{source} erhält seinen Zugriff über {target}.",
         "requiresRestore": "Stelle zuerst {target} wieder her, {source} gehört dazu.",
         "routine": "Die Automatisierung {source} reagiert auf {target}.",
-        "rule": "Die Automatisierungsregel {source} reagiert auf {target}.",
+        "rule": "Die Automatisierung {source} reagiert auf {target}.",
         "snapshotTrigger": "{source} speichert seinen Wert, wenn sich {target} ändert.",
         "webhook": "Der Webhook {source} sendet Änderungen an {target}.",
         "widget": "Das Widget {source} misst {target}."
@@ -6607,7 +6607,7 @@
     "alt": "{area} im Beispiel-Workspace, mit Beispieldaten",
     "captions": {
       "agents": "Wo Agentenschritte laufen: Mate, eigener Schlüssel oder eigener Rechner",
-      "automations": "Automatisierungen und Routinen, die von selbst laufen",
+      "automations": "Automatisierungen, die von selbst laufen",
       "calendar": "Termine aus Ihren Datensätzen in einem Kalender",
       "clientOverview": "Alle Kunden mit Status und Verantwortlichen auf einen Blick",
       "clients": "Alle Kunden mit den Projekten für sie",
@@ -6838,7 +6838,7 @@
     "ruleAgent": "Läuft über Ihren Agenten",
     "ruleDueAfter": "{days, plural, one {Fällig nach # Tag} other {Fällig nach # Tagen}}",
     "ruleDueSame": "Am selben Tag fällig",
-    "ruleEngine": "Automatisierungsregel",
+    "ruleEngine": "Automatisierung",
     "rulesTitle": "Regeln zum Nachfassen",
     "searchLabel": "Vorlagen durchsuchen",
     "searchPlaceholder": "Nach Aufgabe oder Beruf suchen",
