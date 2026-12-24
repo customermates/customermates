@@ -1526,7 +1526,7 @@
     "appearance": {
       "accent": "Color de acento",
       "accentOwn": "Esta página usa su propio color para los botones y el día elegido.",
-      "accentWorkspace": "Vacío usa el color del espacio de trabajo definido en Imagen de marca.",
+      "accentWorkspace": "Déjalo vacío para usar el color del espacio de trabajo definido en Imagen de marca.",
       "customName": "Nombre que se muestra",
       "image": {
         "hostPhoto": "Foto del anfitrión",

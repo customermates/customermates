@@ -1526,7 +1526,7 @@
     "appearance": {
       "accent": "Cor de destaque",
       "accentOwn": "Esta página usa uma cor própria nos botões e no dia escolhido.",
-      "accentWorkspace": "Vazio usa a cor do espaço de trabalho definida na identidade visual.",
+      "accentWorkspace": "Deixe vazio para usar a cor do espaço de trabalho definida em Identidade visual.",
       "customName": "Nome a exibir",
       "image": {
         "hostPhoto": "Foto do anfitrião",
@@ -1550,7 +1550,7 @@
       "showVideoOff": "(apenas com um link de videochamada)",
       "title": "Aparência",
       "upload": "Enviar imagem",
-      "uploadEmpty": "Nenhuma imagem",
+      "uploadEmpty": "Sem imagem",
       "uploadLabel": "Imagem da página"
     },
     "availability": {
@@ -5330,7 +5330,7 @@
   },
   "RecordActivityWidgets": {
     "after": "De",
-    "allRecords": "Deixe os registros vazios para incluir todos os registros acessíveis desta lista.",
+    "allRecords": "Sem seleção, são incluídos todos os registros acessíveis desta lista.",
     "before": "Até",
     "filterKinds": {
       "provider": "Provedor"
