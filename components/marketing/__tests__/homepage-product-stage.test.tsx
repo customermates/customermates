@@ -437,6 +437,18 @@ it("keeps the static captures on a phone-width viewport", () => {
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("idle");
 });
 
+it("links the picture to the live demo, but only on screens on which the demo does not open in place", () => {
+  vi.useFakeTimers();
+  stubWideViewport(false);
+  const host = render();
+  const link = host.querySelector<HTMLAnchorElement>("[data-live-demo-link]");
+
+  expect(link?.textContent).toBe("Try it live");
+  expect(link?.href).toBe("https://demo.example/en/w/small-business/inbox?threadId=latest&agentChat=closed");
+  expect(link?.target).toBe("_blank");
+  expect(link?.classList).toContain("lg:hidden");
+});
+
 it("drops the live iframes when the viewport narrows to phone width", () => {
   vi.useFakeTimers();
   let matches = true;
