@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
+import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 
 import { REPO_ROOT, walkFiles } from "./walk";
@@ -131,6 +132,34 @@ describe("order of the style sheets", () => {
   it("keeps the classes of the public pages below the utilities, so a utility beside one of them works", () => {
     expect(readFileSync(GLOBALS_CSS, "utf8")).toContain('@import "./marketing.css" layer(components);');
     expect(readFileSync(MARKETING_CSS, "utf8")).not.toContain("@layer");
+  });
+});
+
+describe("tokens of the public pages", () => {
+  const declaredFor = (theme: string) => {
+    const tokens = new Map<string, string>();
+    for (const sheet of [GLOBALS_CSS, MARKETING_CSS])
+      postcss.parse(readFileSync(sheet, "utf8")).walkRules((rule) => {
+        if (!rule.selectors.includes(theme)) return;
+        rule.walkDecls(/^--/u, ({ prop, value }) => {
+          tokens.set(prop, value);
+        });
+      });
+
+    return tokens;
+  };
+
+  it("are worked out again in a part of a page that shows the other theme", () => {
+    const root = declaredFor(":root");
+    const light = declaredFor(".light");
+    const dark = declaredFor(".dark");
+    const stale = [...root]
+      .filter(([name]) => name.startsWith("--mk-") && !(light.has(name) && dark.has(name)))
+      .filter(([, value]) => [...value.matchAll(/var\((--[\w-]+)/gu)].some(([, used]) => dark.has(used)))
+      .map(([name]) => name);
+
+    expect(root.get("--mk-ink")).toBe("var(--foreground)");
+    expect(stale).toEqual([]);
   });
 });
 
