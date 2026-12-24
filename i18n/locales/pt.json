@@ -4373,7 +4373,6 @@
     "preferences": {
       "description": "A página Notificações sempre mostra tudo. Escolha aqui com que frequência cada tipo deste espaço de trabalho também chega a você por e-mail.",
       "emailNotConfigured": "O envio de e-mail não está configurado neste servidor, por isso as notificações chegam a você apenas na página Notificações. Quem administra o servidor pode configurar o envio de e-mail.",
-      "kind": "Tipo",
       "kindOffNotice": "Os e-mails de “{kind}” foram desativados.",
       "modeLabel": "E-mail para {kind}",
       "pause": "Pausar os e-mails deste espaço de trabalho até",
@@ -7137,7 +7136,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Define o idioma da interface: rótulos, botões etc.",
-    "formattingLocaleHint": "Define como números, datas e moedas são formatados."
+    "formattingLocaleHint": "Define como números, datas e moedas são formatados.",
+    "preferences": {
+      "description": "Idioma, formatos e tema, só para você.",
+      "title": "Preferências"
+    },
+    "profile": {
+      "description": "Seu nome e sua foto, como sua equipe os vê.",
+      "title": "Perfil"
+    }
   },
   "Validation": {
     "numberNotAbove": "Digite um número maior que {min, number}.",
@@ -7484,7 +7491,6 @@
     "create": "Criar espaço de trabalho",
     "createDescription": "Um novo espaço de trabalho começa vazio, com seus próprios registros, base de conhecimento, membros e conexões.",
     "current": "Atual",
-    "dangerZone": "Zona de perigo",
     "delete": "Excluir espaço de trabalho",
     "deleteBlocked": {
       "billingActive": "Este espaço de trabalho ainda tem uma assinatura que pode ser cobrada ou retomada. Cancele-a e aguarde o término, ou entre em contato com o suporte.",
@@ -7503,6 +7509,7 @@
       "subtitle": "Cada espaço de trabalho tem seu próprio plano",
       "title": "Escolha um plano para {name}"
     },
+    "generalDescription": "O nome e o endereço que sua equipe vê.",
     "leave": "Sair do espaço de trabalho",
     "leaveConfirmDescription": "Você perde o acesso aos registros, à base de conhecimento e às conexões dele, e suas chaves de API e conexões MCP para ele deixam de funcionar. Para voltar, você pode pedir para entrar de novo com um link de convite, e um administrador precisa aprovar sua solicitação.",
     "leaveConfirmTitle": "Sair de {name}?",
@@ -7510,6 +7517,10 @@
     "leaveInactiveConfirmDescription": "Seu acesso a este espaço de trabalho está desativado, e um administrador deste espaço de trabalho pode reativá-lo. Sair é definitivo: uma reativação posterior não traz você de volta. Suas chaves de API e conexões MCP para ele são removidas. Para voltar, você pode pedir para entrar de novo com um link de convite, e um administrador precisa aprovar sua solicitação.",
     "leaveNamed": "Sair de {name}",
     "leaveNoAdminConfirmDescription": "A assinatura deste espaço de trabalho terminou e o acesso de todos os membros foi desativado. Só nossa equipe de suporte pode restabelecê-lo. Sair é definitivo: um acesso restabelecido não traz você de volta. Suas chaves de API e conexões MCP para ele são removidas. Para voltar, é preciso um link de convite e um administrador que aprove sua solicitação, e este espaço de trabalho não tem nenhum administrador ativo no momento.",
+    "leaveOrDelete": {
+      "description": "Saia deste espaço de trabalho ou exclua-o para todos.",
+      "title": "Sair ou excluir"
+    },
     "leavePausedConfirmDescription": "Seu acesso está apenas em pausa e volta assim que este espaço de trabalho escolher um plano pago. Sair é definitivo: um upgrade posterior não traz você de volta. Suas chaves de API e conexões MCP para ele são removidas. Para voltar, você pode pedir para entrar de novo com um link de convite, e um administrador precisa aprovar sua solicitação.",
     "leaveShort": "Sair",
     "listDescription": "Todos os espaços de trabalho dos quais você participa. Cada um mantém seus próprios registros, membros, chaves de API e conexões.",

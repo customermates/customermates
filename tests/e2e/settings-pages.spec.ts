@@ -1,3 +1,5 @@
+import type { Locator } from "@playwright/test";
+
 import { randomUUID } from "node:crypto";
 
 import {
@@ -350,6 +352,32 @@ test("a choice for notification emails and the pause keep the focus while they a
   await expectSaved("digest");
   await expect(choice("Daily digest")).toHaveAttribute("data-state", "active");
   expect(errors).toEqual([]);
+});
+
+test("the names in the list of workspaces and the row for a new one start at the same line", async ({
+  page,
+  workspace,
+}) => {
+  await page.goto(appPath(workspace.slug, "/settings/workspaces"));
+  const current = page.locator(`li[data-workspace-id="${workspace.companyId}"]`);
+  const left = async (name: Locator) => (await name.boundingBox())?.x;
+  const name = current.getByText("Browser workspace", { exact: true });
+  await expect(name).toBeVisible();
+  expect(await left(page.locator("#settings-workspaces-create").getByText("New workspace", { exact: true }))).toBe(
+    await left(name),
+  );
+});
+
+test("first and last name stay in one line when one of them shows an error", async ({ page, companyId }) => {
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await page.goto(companyPath(companyId, "/settings/profile"));
+  const first = page.locator("#settings-profile-first-name");
+  await expectHydrated(first);
+  await first.fill("");
+  await first.press("Enter");
+  await expect(first).toHaveAttribute("aria-invalid", "true");
+  const top = async (field: Locator) => (await field.boundingBox())?.y;
+  expect(await top(page.locator("#settings-profile-last-name"))).toBe(await top(first));
 });
 
 test("a member without API access is offered Agents but none of the pages that need API access", async ({

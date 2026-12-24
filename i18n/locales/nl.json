@@ -4373,7 +4373,6 @@
     "preferences": {
       "description": "De pagina Meldingen toont altijd alles. Kies hier hoe vaak elke soort uit deze werkruimte je ook per e-mail bereikt.",
       "emailNotConfigured": "Op deze server is geen e-mailverzending ingesteld, dus meldingen bereiken je alleen op de pagina Meldingen. Wie de server beheert, kan e-mailverzending instellen.",
-      "kind": "Soort",
       "kindOffNotice": "E-mails over “{kind}” zijn uitgeschakeld.",
       "modeLabel": "E-mail voor {kind}",
       "pause": "E-mails uit deze werkruimte pauzeren tot",
@@ -7137,7 +7136,15 @@
   },
   "UserSettingsForm": {
     "displayLanguageHint": "Bepaalt de taal van de interface: labels, knoppen, enzovoort.",
-    "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt."
+    "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt.",
+    "preferences": {
+      "description": "Taal, opmaak en thema, alleen voor jou.",
+      "title": "Voorkeuren"
+    },
+    "profile": {
+      "description": "Je naam en je foto, zoals je team ze ziet.",
+      "title": "Profiel"
+    }
   },
   "Validation": {
     "numberNotAbove": "Voer een getal groter dan {min, number} in.",
@@ -7484,7 +7491,6 @@
     "create": "Werkruimte aanmaken",
     "createDescription": "Een nieuwe werkruimte begint leeg, met eigen records, Kennisbank, leden en koppelingen.",
     "current": "Huidig",
-    "dangerZone": "Gevarenzone",
     "delete": "Werkruimte verwijderen",
     "deleteBlocked": {
       "billingActive": "Deze werkruimte heeft nog een abonnement dat kan worden gefactureerd of hervat. Zeg het op en wacht tot het afloopt, of neem contact op met support.",
@@ -7503,6 +7509,7 @@
       "subtitle": "Elke werkruimte heeft een eigen abonnement",
       "title": "Kies een abonnement voor {name}"
     },
+    "generalDescription": "De naam en het adres die je team ziet.",
     "leave": "Werkruimte verlaten",
     "leaveConfirmDescription": "Je verliest de toegang tot de records, de Kennisbank en de koppelingen, en je API-sleutels en MCP-verbindingen voor deze werkruimte werken niet meer. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveConfirmTitle": "{name} verlaten?",
@@ -7510,6 +7517,10 @@
     "leaveInactiveConfirmDescription": "Je toegang tot deze werkruimte is gedeactiveerd, en een beheerder van deze werkruimte kan die opnieuw activeren. Verlaten is definitief: een latere heractivering brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveNamed": "{name} verlaten",
     "leaveNoAdminConfirmDescription": "Het abonnement van deze werkruimte is beëindigd en de toegang van alle leden is gedeactiveerd. Alleen ons supportteam kan die herstellen. Verlaten is definitief: herstelde toegang brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen heb je een uitnodigingslink nodig en een beheerder die je verzoek goedkeurt, en deze werkruimte heeft op dit moment geen actieve beheerder.",
+    "leaveOrDelete": {
+      "description": "Verlaat zelf deze werkruimte of verwijder die voor iedereen.",
+      "title": "Verlaten of verwijderen"
+    },
     "leavePausedConfirmDescription": "Je toegang is alleen gepauzeerd en komt terug zodra deze werkruimte een betaald abonnement kiest. Verlaten is definitief: een latere upgrade brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveShort": "Verlaten",
     "listDescription": "Elke werkruimte waar je lid van bent. Elke werkruimte heeft eigen records, leden, API-sleutels en koppelingen.",
