@@ -3,7 +3,7 @@ title: "Cestino: annullare eliminazioni e ripristinare elementi"
 description: "Record, liste, campi, viste, widget, routine e pagine eliminati restano 30 giorni nel Cestino, dove si ripristinano o si eliminano definitivamente."
 ---
 
-In Customermates eliminare sposta l’elemento nel [Cestino](app:trash) invece di rimuoverlo subito. Subito dopo un’eliminazione compare per qualche secondo un messaggio con **Annulla**; **Annulla** riporta subito indietro l’elemento. Un’eliminazione grande viene eseguita in background: il messaggio mostra **Spostamento nel cestino…** e offre **Annulla** una volta terminata. Dopo, l’elemento attende nel Cestino per 30 giorni e poi viene eliminato definitivamente da solo.
+In Customermates eliminare sposta l’elemento nel [Cestino](app:trash) invece di rimuoverlo subito. Subito dopo un’eliminazione compare per qualche secondo un messaggio con **Annulla**; **Annulla** riporta subito indietro l’elemento. Un’eliminazione grande viene eseguita in background: il messaggio mostra **Spostamento nel Cestino…** e offre **Annulla** una volta terminata. Dopo, l’elemento attende nel Cestino per 30 giorni e poi viene eliminato definitivamente da solo.
 
 ## Che cosa finisce nel Cestino? [#what-goes-to-trash]
 
@@ -30,17 +30,17 @@ Eliminare un campo in [Modello dati](app:configure) rimuove i filtri, le colonne
 
 Un campo calcolato ripristinato riottiene i suoi valori dai valori e dai collegamenti attuali di ogni record, comprese le modifiche fatte mentre era nel Cestino; un campo che salva il suo valore in un dato momento, come quando il record viene creato, mantiene i valori che aveva salvato prima. Un campo calcolato resta nel Cestino finché un campo, una relazione o una lista che legge è ancora presente, e lo stesso vale per un elemento che non si adatta più alla configurazione o ai dati attuali, per esempio un campo obbligatorio che i record creati nel frattempo lasciano vuoto. Si seleziona un campo calcolato insieme a ciò che legge e li si ripristina in un solo passaggio, in qualsiasi ordine. Quando il ripristino ricalcola molti record viene eseguito in background, e record, viste o altri elementi selezionati con esso restano nel Cestino finché non è terminato; li si ripristina di nuovo dopo.
 
-Aprire un record eliminato dal Cestino lo mostra in sola lettura con il banner **Nel cestino** e un pulsante **Ripristina**; anche le sue **Attività** si possono leggere lì, ma non modificare. Tramite REST, `POST /api/v1/trash/query` elenca gli elementi del Cestino e `POST /api/v1/trash/read` restituisce la stessa vista di sola lettura di un record eliminato; tramite MCP, `read_trash` li elenca e, con `action: "read"` e `typeId` e `recordId` del record, ne apre uno allo stesso modo.
+Aprire un record eliminato dal Cestino lo mostra in sola lettura con il banner **Nel Cestino** e un pulsante **Ripristina**; anche le sue **Attività** si possono leggere lì, ma non modificare. Tramite REST, `POST /api/v1/trash/query` elenca gli elementi del Cestino e `POST /api/v1/trash/read` restituisce la stessa vista di sola lettura di un record eliminato; tramite MCP, `read_trash` li elenca e, con `action: "read"` e `typeId` e `recordId` del record, ne apre uno allo stesso modo.
 
 ## Che cosa succede quando apro il link di una lista o di una vista eliminata? [#links-to-deleted-items]
 
-Il link a una lista che è nel Cestino, per esempio un segnalibro di una lista Progetti eliminata, mostra il nome della lista con **Nel cestino**, quando è stata eliminata e quanti giorni restano. Se si può vedere la lista nel [Cestino](app:trash), lì compare **Ripristina** e riporta indietro la lista, e la pagina la mostra poi. Senza quell’accesso, e per una lista che non esiste o è stata eliminata definitivamente, il link mostra la schermata di pagina non trovata. Il link a una vista salvata che non esiste più o non è propria apre invece la vista predefinita della lista e toglie la vista dall’indirizzo.
+Il link a una lista che è nel Cestino, per esempio un segnalibro di una lista Progetti eliminata, mostra il nome della lista con **Nel Cestino**, quando è stata eliminata e quanti giorni restano. Se si può vedere la lista nel [Cestino](app:trash), lì compare **Ripristina** e riporta indietro la lista, e la pagina la mostra poi. Senza quell’accesso, e per una lista che non esiste o è stata eliminata definitivamente, il link mostra la schermata di pagina non trovata. Il link a una vista salvata che non esiste più o non è propria apre invece la vista predefinita della lista e toglie la vista dall’indirizzo.
 
 ## Come elimino qualcosa definitivamente? [#how-do-i-delete-permanently]
 
 Nel [Cestino](app:trash) si passa sulla riga e si fa clic su **Elimina definitivamente**, oppure si selezionano più righe e si fa clic su **Elimina definitivamente** nella barra di selezione. La conferma elenca esattamente che cosa scompare, come il numero di record per lista e i collegamenti. L’eliminazione definitiva non si può annullare. Cancella anche i valori dei campi del record dalla sua cronologia; la cronologia conserva solo chi lo ha modificato e quando.
 
-I membri con il ruolo **Amministratore** possono rimuovere in una volta tutto ciò che vedono nel Cestino con **Svuota cestino** nel menu **Altre azioni** del [Cestino](app:trash), mostrato solo finché il Cestino contiene elementi. Per confermare si digita **svuota cestino**.
+I membri con il ruolo **Amministratore** possono rimuovere in una volta tutto ciò che vedono nel Cestino con **Svuota il Cestino** nel menu **Altre azioni** del [Cestino](app:trash), mostrato solo finché il Cestino contiene elementi. Per confermare si digita **svuota il cestino**.
 
 ## Per quanto tempo gli elementi restano nel Cestino? [#how-long]
 

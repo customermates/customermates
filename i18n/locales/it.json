@@ -6934,7 +6934,7 @@
     "deletionPending": "Alcuni elementi sono ancora in fase di eliminazione in background. Restano nel Cestino finché non termina.",
     "empty": "Svuota il Cestino",
     "emptyBody": "Gli elementi eliminati restano qui per 30 giorni, poi vengono eliminati definitivamente.",
-    "emptyConfirmation": "svuota cestino",
+    "emptyConfirmation": "svuota il cestino",
     "emptyTitle": "Svuotare il Cestino?",
     "emptyTitleState": "Il Cestino è vuoto",
     "inTrash": "Nel Cestino",
