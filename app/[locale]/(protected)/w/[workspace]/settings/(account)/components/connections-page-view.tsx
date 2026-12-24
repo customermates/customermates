@@ -48,10 +48,7 @@ const ConnectionsPageViewContent = observer(({ inbox, api }: Props) => {
   useConnectIntent(CONNECT_INTENT_CHANNELS, canConnectChannel, (channel) =>
     runUserAction(() => connectedAccountsStore.connectAccount(channel)),
   );
-  useConnectIntent(CONNECT_INTENT_AI_CLIENTS, Boolean(api) && apiKeysStore.canManage, (provider) => {
-    apiKeyModalStore.add();
-    apiKeyModalStore.aiConnectionStore.selectProvider(provider);
-  });
+  useConnectIntent(CONNECT_INTENT_AI_CLIENTS, Boolean(api) && apiKeysStore.canManage, apiKeyModalStore.connectApp);
 
   const available: Record<ConnectionsSection, boolean> = {
     all: true,

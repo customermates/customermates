@@ -159,6 +159,29 @@ describe("ApiKeyModal add wizard", () => {
     expect(html).not.toContain("OnboardingWizard.finish");
   });
 
+  it("offers the AI apps first and a key last to somebody who came to connect an app", () => {
+    const html = renderModal("wizard", undefined, (store) => store.connectApp());
+
+    expect(html).toMatch(/<h2[^>]*>Connections\.apps\.connect<\/h2>/);
+    expect(html).not.toContain("ApiKeyModal.newTitle");
+    expect(html.match(/data-provider="[^"]*"/g)?.slice(0, 2)).toEqual([
+      'data-provider="claude"',
+      'data-provider="openai"',
+    ]);
+    expect(html.match(/data-api-key-option="plain"/g)).toHaveLength(1);
+    expect(html.indexOf('data-api-key-option="plain"')).toBeGreaterThan(html.indexOf("data-other-client"));
+  });
+
+  it("calls the form a new key again once somebody who came to connect an app chooses a key", () => {
+    const html = renderModal("wizard", undefined, (store) => {
+      store.connectApp();
+      store.choosePlain();
+    });
+
+    expect(html).toMatch(/<h2[^>]*>ApiKeyModal\.newTitle<\/h2>/);
+    expect(html).toContain('id="api-key-name"');
+  });
+
   it("keeps the existing named and expiring standard-key form behind its option", () => {
     const html = renderModal("plain");
 
