@@ -2184,7 +2184,7 @@
       "socialCompanyPageNotManaged": "L’account LinkedIn collegato non amministra questa pagina aziendale.",
       "socialPostsRequireSocialAccount": "I post social richiedono un account LinkedIn o Instagram collegato, ma questo account è {provider}.",
       "storageQuotaExceeded": "Il tuo spazio di lavoro usa {used} di {limit} di archiviazione per i file. {plan} include {size} per utente: sceglilo per caricarne altri, oppure rimuovi dei file.",
-      "storageQuotaExceededTopPlan": "Il tuo spazio di lavoro usa {used} di {limit} di archiviazione per i file, il massimo di questo piano. Contatta il supporto per aggiungerne, oppure rimuovi dei file.",
+      "storageQuotaExceededTopPlan": "Il tuo spazio di lavoro usa {used} di {limit} di archiviazione per i file, il massimo di questo piano. Contatta l’assistenza per aggiungerne, oppure rimuovi dei file.",
       "subjectRequired": "Aggiungi un oggetto.",
       "termsNotAgreed": "Devi accettare i termini e le condizioni.",
       "threadNotFound": "ID conversazione non trovato o non accessibile.",
@@ -2209,7 +2209,7 @@
       "untrustedMarkerInInput": "Questo valore contiene un marcatore di contenuto non attendibile copiato da un risultato di uno strumento. Invia il valore senza i marcatori.",
       "userInactive": "Il tuo account è inattivo. Contatta un amministratore dello spazio di lavoro.",
       "userNotFound": "ID membro non trovato o non accessibile.",
-      "userPlatformOperatorStatusForbidden": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può essere disattivato qui. Contatta il supporto Customermates.",
+      "userPlatformOperatorStatusForbidden": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può essere disattivato qui. Contatta l’assistenza Customermates.",
       "userRoleRequired": "Questo membro non ha ancora un ruolo. Scegli un ruolo insieme alla modifica.",
       "userSelfAdminUpdateForbidden": "Non puoi aggiornare il tuo account dall’amministrazione del team.",
       "userStatusRequired": "Questo membro è in attesa di approvazione. Scegli attivo o inattivo insieme alla modifica.",
@@ -2261,13 +2261,13 @@
       "workspaceDeleteCheckoutPending": "È in corso un pagamento per questo spazio di lavoro. Annullalo o attendi che finisca, poi elimina lo spazio di lavoro.",
       "workspaceDeleteInvoiced": "Gli spazi di lavoro con un piano fatturato vengono chiusi dall’assistenza. Contatta l’assistenza per eliminare questo spazio di lavoro.",
       "workspaceDeleteNotCreator": "Solo l’amministratore che ha creato questo spazio di lavoro può eliminarlo.",
-      "workspaceDeletePlatformOperator": "Eliminando questo spazio di lavoro nessun operatore della piattaforma Customermates avrebbe più un account attivo, quindi non può essere eliminato qui. Contatta il supporto Customermates.",
+      "workspaceDeletePlatformOperator": "Eliminando questo spazio di lavoro nessun operatore della piattaforma Customermates avrebbe più un account attivo, quindi non può essere eliminato qui. Contatta l’assistenza Customermates.",
       "workspaceInvitationInvalid": "Questo link di invito non è valido o è scaduto. Chiedi un nuovo link.",
       "workspaceLastAdmin": "Sei l’unico amministratore di questo spazio di lavoro. Rendi amministratore un altro membro attivo prima di uscire.",
       "workspaceLimitReached": "Puoi creare fino a {limit} spazi di lavoro. Contatta l’assistenza se te ne servono di più.",
       "workspaceMemberLastAdmin": "Questo membro è l’unico amministratore attivo di questo spazio di lavoro. Rendi amministratore un altro membro attivo prima di rimuoverlo.",
       "workspaceMemberLeft": "Questo membro ha lasciato lo spazio di lavoro. Può chiedere di nuovo di unirsi con un link di invito e un amministratore deve approvare la richiesta.",
-      "workspaceMemberPlatformOperator": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può uscire né essere rimosso qui. Contatta il supporto Customermates.",
+      "workspaceMemberPlatformOperator": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può uscire né essere rimosso qui. Contatta l’assistenza Customermates.",
       "workspaceMemberRemoveSelf": "Non puoi rimuovere te stesso da uno spazio di lavoro. Esci invece dallo spazio di lavoro.",
       "workspaceNotFound": "Questo spazio di lavoro non è stato trovato o non ne fai parte.",
       "workspacePlanRequired": "Le chiavi API e le connessioni MCP richiedono un piano attivo per questo spazio di lavoro. Scegli un piano per usarle.",
@@ -4176,7 +4176,7 @@
     "action": "Rimuovi dallo spazio di lavoro",
     "blocked": {
       "lastAdmin": "{name} è l’unico amministratore attivo di questo spazio di lavoro. Rendi prima amministratore un altro membro attivo.",
-      "platformOperator": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può uscire né essere rimosso qui. Contatta il supporto Customermates."
+      "platformOperator": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può uscire né essere rimosso qui. Contatta l’assistenza Customermates."
     },
     "confirmDescription": "{name} perde l’accesso a questo spazio di lavoro su tutti i dispositivi.",
     "confirmTitle": "Rimuovere {name} da {workspace}?",
@@ -7221,7 +7221,7 @@
     "owner": {
       "help": "La persona, il team o l’agente che mantiene aggiornata questa pagina. Gli agenti lo vedono accanto alla pagina.",
       "label": "Responsabile",
-      "placeholder": "Per esempio team di supporto"
+      "placeholder": "Per esempio il team di assistenza"
     },
     "pagesLabel": "Pagine della base di conoscenza",
     "pageTitle": "Titolo della pagina",
@@ -7444,7 +7444,7 @@
       "invoiced": "Gli spazi di lavoro con un piano fatturato vengono chiusi dall’assistenza. Contatta l’assistenza per eliminare questo spazio di lavoro.",
       "notAdmin": "Solo un amministratore può eliminare questo spazio di lavoro.",
       "notCreator": "Solo l’amministratore che ha creato questo spazio di lavoro può eliminarlo.",
-      "platformOperator": "Eliminando questo spazio di lavoro nessun operatore della piattaforma Customermates avrebbe più un account attivo, quindi non può essere eliminato qui. Contatta il supporto Customermates."
+      "platformOperator": "Eliminando questo spazio di lavoro nessun operatore della piattaforma Customermates avrebbe più un account attivo, quindi non può essere eliminato qui. Contatta l’assistenza Customermates."
     },
     "deleteConfirmDescription": "Vengono eliminati definitivamente i suoi record, la base di conoscenza, le automazioni, i webhook e gli account collegati. Tutti i membri perdono l’accesso e le loro chiavi API e connessioni MCP associate smettono di funzionare. Questa azione è irreversibile.",
     "deleteConfirmTitle": "Eliminare {name}?",
@@ -7537,7 +7537,7 @@
     },
     "failures": {
       "aiUnavailable": "Il servizio di IA non è disponibile al momento. Riprova tra qualche minuto.",
-      "contactSupport": "Contatta il supporto",
+      "contactSupport": "Contatta l’assistenza",
       "dependency": "Questa parte attende una parte precedente che non è stata completata.",
       "error": "Qualcosa è andato storto in questa parte.",
       "generation": "Questa volta l’IA non è riuscita a produrre un risultato utilizzabile.",
