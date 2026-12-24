@@ -122,9 +122,12 @@ describe("route stylesheet behavior", () => {
     }
   });
 
-  it("keeps the classes of the start card below the utilities, so that the card hides in the collapsed sidebar", () => {
+  it.each([
+    ["the start card, so that the card hides in the collapsed sidebar", "application", /\.get-started-/],
+    ["the public pages, so that a utility beside one of them works", "public", /^\.mk-section$/],
+  ])("keeps the classes of %s below the utilities", (_, sheet, classes) => {
     const layers = new Set<string | undefined>();
-    postcss.parse(compiled.application).walkRules(/\.get-started-/, (rule) => {
+    postcss.parse(compiled[sheet]).walkRules(classes, (rule) => {
       layers.add(layerOf(rule));
     });
     expect([...layers]).toEqual(["components"]);
