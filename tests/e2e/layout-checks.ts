@@ -56,6 +56,55 @@ export async function canBeScrolledTo(target: Locator): Promise<boolean> {
   });
 }
 
+/** Every control of the scope that a frame around it, or the window, cuts at the side with no way to scroll there. */
+export async function cutControls(scope: Locator): Promise<string[]> {
+  return scope.evaluate((root) => {
+    const isCut = (control: Element) => {
+      const { left, right, width, height } = control.getBoundingClientRect();
+      if (width <= 1 || height <= 1) return false;
+      for (let frame = control.parentElement; frame; frame = frame.parentElement) {
+        const { overflowX } = getComputedStyle(frame);
+        if (/(auto|scroll)/u.test(overflowX)) return false;
+        const edge = frame.getBoundingClientRect();
+        if (overflowX !== "visible" && (left < edge.left - 1 || right > edge.right + 1)) return true;
+      }
+      return left < -1 || right > document.documentElement.clientWidth + 1;
+    };
+    return [...root.querySelectorAll(":is(a[href], button, input, select, textarea):not([aria-hidden=true])")]
+      .filter(isCut)
+      .map(
+        (control) =>
+          control.getAttribute("aria-label") || control.textContent || control.id || control.outerHTML.slice(0, 160),
+      );
+  });
+}
+
+/** Text in the scope's phone rows that leaves its row at the side, and names that run under the status beside them. */
+export async function spilledRowText(scope: Locator): Promise<string[]> {
+  return scope.evaluate((root) => {
+    const frameOf = (node: Node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect();
+    };
+    const spilled = new Set<string>();
+    for (const title of root.querySelectorAll("[data-phone-row-title]")) {
+      const row = title.closest("[data-row-id]")!;
+      const { left, right } = row.getBoundingClientRect();
+      const texts = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+      for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+        const frame = frameOf(text);
+        const leaves = frame.left < left || frame.right > right;
+        if (leaves && !text.parentElement!.closest(".sr-only")) spilled.add((text.textContent ?? "").slice(0, 60));
+      }
+      const status = title.parentElement!.querySelector("[data-phone-row-status]");
+      if (status && frameOf(title).right > status.getBoundingClientRect().left)
+        spilled.add(`${(title.textContent ?? "").slice(0, 60)}, under its status`);
+    }
+    return [...spilled];
+  });
+}
+
 /** The least width and height a pointer has to hit, in CSS pixels (WCAG 2.5.8). */
 const LEAST_TARGET = 24;
 

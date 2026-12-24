@@ -8,6 +8,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { pagePath } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { spilledRowText } from "./layout-checks";
 import { recordRows } from "./record-rows";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -15,6 +16,9 @@ import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching
 const ENTRIES = 16;
 /** A group of a grouped list shows its first ten records. */
 const GROUP_ENTRIES = 10;
+/** The first entry of a list says more than one line of a phone holds, in words or without a gap. */
+const LONG_NAME = "1 for existing customers whose maintenance contracts run out at the end of the quarter";
+const LONG_ADDRESS = "1/workspaces/bergmann-wirtschaftsberatung/customer-maintenance-contract-renewed";
 const SWIPE_STEPS = 12;
 const PHONES = [
   { width: 360, height: 640 },
@@ -31,6 +35,17 @@ type PhoneList = {
   open?: (page: Page) => Promise<void>;
   viewport?: { width: number; height: number };
 };
+
+/** On a wide window these lists are tables. */
+const LISTS_WITH_COLUMNS: PhoneList[] = [
+  { name: "trash", path: "/trash" },
+  { name: "members", path: "/settings/members" },
+  { name: "roles", path: "/settings/roles" },
+  { name: "webhooks", path: "/settings/webhooks" },
+  { name: "webhook log", path: "/settings/webhook-deliveries" },
+  { name: "incoming webhooks", path: "/settings/incoming-webhooks" },
+  { name: "automations", path: "/automations" },
+];
 
 test.skip(({ browserName }) => browserName !== "chromium", "Only Chromium lets a test draw a finger over the screen");
 
@@ -64,32 +79,34 @@ async function createDeals(page: Page, database: Client, companyId: string) {
 
 async function fillOtherLists(database: Client, { companyId, userId }: BrowserWorkspace) {
   const id = (key: string) => presetId(companyId, key);
+  const name = `CASE n WHEN 1 THEN '${LONG_NAME}' ELSE n::text END`;
+  const address = `'https://hooks.example.test/'||CASE n WHEN 1 THEN '${LONG_ADDRESS}' ELSE n::text END`;
   await database.query(
     `INSERT INTO "User" (id,"companyId","roleId",email,"firstName","lastName",status,"agreeToTerms","updatedAt")
-     SELECT gen_random_uuid(),"companyId","roleId",'phone-'||n||'-'||email,'Phone','Member '||n,'active',true,NOW()
+     SELECT gen_random_uuid(),"companyId","roleId",'phone-'||n||'-'||email,'Phone','Member '||${name},'active',true,NOW()
      FROM "User",generate_series(1,$2::int) n WHERE id=$1`,
     [userId, ENTRIES],
   );
   await database.query(
     `INSERT INTO "UserRole" (id,"companyId",name,"updatedAt")
-     SELECT gen_random_uuid(),$1,'Phone role '||n,NOW() FROM generate_series(1,$2::int) n`,
+     SELECT gen_random_uuid(),$1,'Phone role '||${name},NOW() FROM generate_series(1,$2::int) n`,
     [companyId, ENTRIES],
   );
   await database.query(
     `INSERT INTO "Webhook" (id,"companyId",url,events,enabled,"updatedAt")
-     SELECT gen_random_uuid(),$1,'https://hooks.example.test/'||n,ARRAY['record.created'],false,NOW()
+     SELECT gen_random_uuid(),$1,${address},ARRAY['record.created'],false,NOW()
      FROM generate_series(1,$2::int) n`,
     [companyId, ENTRIES],
   );
   await database.query(
     `INSERT INTO "WebhookDelivery" (id,"companyId",url,event,"requestBody",status,success,"nextAttemptAt")
-     SELECT gen_random_uuid(),$1,'https://hooks.example.test/'||n,'record.created','{}','success',true,NULL
+     SELECT gen_random_uuid(),$1,${address},'record.created','{}','success',true,NULL
      FROM generate_series(1,$2::int) n`,
     [companyId, ENTRIES],
   );
   await database.query(
     `INSERT INTO "IncomingWebhook" (id,"companyId","typeId",name,"createdById",mapping,"updatedAt")
-     SELECT gen_random_uuid(),$1,$3,'Phone webhook '||n,$4,$5::jsonb,NOW() FROM generate_series(1,$2::int) n`,
+     SELECT gen_random_uuid(),$1,$3,'Phone webhook '||${name},$4,$5::jsonb,NOW() FROM generate_series(1,$2::int) n`,
     [
       companyId,
       ENTRIES,
@@ -100,7 +117,7 @@ async function fillOtherLists(database: Client, { companyId, userId }: BrowserWo
   );
   await database.query(
     `INSERT INTO "AutomationRule" (id,"companyId","ownerUserId",name,enabled,"triggerKind",trigger,effects,"updatedAt")
-     SELECT gen_random_uuid(),$1,$3,'Phone automation '||n,false,'messageReceived',$4::jsonb,$5::jsonb,NOW()
+     SELECT gen_random_uuid(),$1,$3,'Phone automation '||${name},false,'messageReceived',$4::jsonb,$5::jsonb,NOW()
      FROM generate_series(1,$2::int) n`,
     [
       companyId,
@@ -124,7 +141,7 @@ async function fillOtherLists(database: Client, { companyId, userId }: BrowserWo
   );
   await database.query(
     `INSERT INTO "TrashItem" ("companyId",id,kind,"targetId",label,"expiresAt","batchId")
-     SELECT $1,gen_random_uuid(),'wikiPage',gen_random_uuid(),'Phone page '||n,NOW()+interval '30 days',gen_random_uuid()
+     SELECT $1,gen_random_uuid(),'wikiPage',gen_random_uuid(),'Phone page '||${name},NOW()+interval '30 days',gen_random_uuid()
      FROM generate_series(1,$2::int) n`,
     [companyId, ENTRIES],
   );
@@ -161,18 +178,12 @@ function phoneLists(companyId: string, organization: RecordRef): PhoneList[] {
       rows: (page) => recordRows(page.locator("[data-linked-records-table]")),
       open: (page) => clickHydrated(page.getByRole("button", { name: /^\+\d+ more$/u })),
     },
-    { name: "trash", path: "/trash" },
+    ...LISTS_WITH_COLUMNS,
     {
       name: "audit log",
       path: "/settings/activity",
       rows: (page) => page.locator('[data-slot="feed-container"] li'),
     },
-    { name: "members", path: "/settings/members" },
-    { name: "roles", path: "/settings/roles" },
-    { name: "webhooks", path: "/settings/webhooks" },
-    { name: "webhook log", path: "/settings/webhook-deliveries" },
-    { name: "incoming webhooks", path: "/settings/incoming-webhooks" },
-    { name: "automations", path: "/automations" },
     {
       name: "knowledge base",
       path: "/wiki",
@@ -277,6 +288,24 @@ for (const phone of PHONES) {
           expect.soft(await swipeTo(page, finger, rows.last(), "up"), `${list.name}: the last row`).toBe(true);
           expect.soft(await swipeTo(page, finger, rows.first(), "down"), `${list.name}: the first row`).toBe(true);
           expect.soft(page.url(), `${list.name}: a swipe opens nothing`).toBe(address);
+        });
+      expect(errors).toEqual([]);
+    });
+
+    test("lists with columns show rows instead of a table, and a row holds long names and addresses", async ({
+      page,
+      database,
+      workspace,
+    }) => {
+      const errors = collectPageErrors(page);
+      const main = page.locator("main");
+      await fillOtherLists(database, workspace);
+      for (const list of LISTS_WITH_COLUMNS)
+        await test.step(list.name, async () => {
+          await page.goto(pagePath(page, list.path));
+          await expect.poll(() => recordRows(page).count(), list.name).toBeGreaterThanOrEqual(ENTRIES);
+          expect.soft(await main.getByRole("table").count(), `${list.name}: tables`).toBe(0);
+          expect.soft(await spilledRowText(main), `${list.name}: outside its row`).toEqual([]);
         });
       expect(errors).toEqual([]);
     });
