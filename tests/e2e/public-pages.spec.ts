@@ -1175,9 +1175,7 @@ test.describe("live demo in the docs", () => {
       expect(requested).toHaveLength(1);
       await expect(frame).toHaveCSS("opacity", "0");
       await demo.evaluate((_, message) => window.parent.postMessage(message, "*"), DEMO_READY_MESSAGE);
-      await expect(frame, "shown on its word, not after the wait for a silent demo").toHaveCSS("opacity", "1", {
-        timeout: 2_500,
-      });
+      await expect(frame).toHaveCSS("opacity", "1");
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();

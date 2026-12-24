@@ -1686,7 +1686,8 @@
     "rescheduledTitle": "Reserva reprogramada"
   },
   "BrowserFrame": {
-    "open": "Abrir en una nueva pestaña"
+    "open": "Abrir en una nueva pestaña",
+    "slow": "La demo integrada está tardando más de lo esperado. Ábrela en una pestaña nueva para seguir explorando."
   },
   "CheckoutPending": {
     "abandon": "No terminé de pagar",

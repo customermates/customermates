@@ -1686,7 +1686,8 @@
     "rescheduledTitle": "Agendamento reagendado"
   },
   "BrowserFrame": {
-    "open": "Abrir em nova aba"
+    "open": "Abrir em nova aba",
+    "slow": "A demo integrada está demorando mais do que o esperado. Abra em uma nova aba para continuar explorando."
   },
   "CheckoutPending": {
     "abandon": "Não terminei de pagar",

@@ -1686,7 +1686,8 @@
     "rescheduledTitle": "Boeking verplaatst"
   },
   "BrowserFrame": {
-    "open": "Openen in nieuw tabblad"
+    "open": "Openen in nieuw tabblad",
+    "slow": "De ingesloten demo laadt langzamer dan verwacht. Open hem in een nieuw tabblad om verder te kijken."
   },
   "CheckoutPending": {
     "abandon": "Ik heb de betaling niet afgerond",

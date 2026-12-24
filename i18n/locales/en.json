@@ -1686,7 +1686,8 @@
     "rescheduledTitle": "Booking rescheduled"
   },
   "BrowserFrame": {
-    "open": "Open in new tab"
+    "open": "Open in new tab",
+    "slow": "The embedded demo is taking longer than expected. Open it in a new tab to keep exploring."
   },
   "CheckoutPending": {
     "abandon": "I didn't finish paying",

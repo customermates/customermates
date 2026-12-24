@@ -37,7 +37,6 @@ export type ProductDemoPresentation = "article" | "standalone";
 
 type DemoCopy = {
   eyebrow: string;
-  fallback: string;
   guideLabel: string;
   guidedTasks: Record<ProductDemoPath, readonly string[]>;
   standardDisclosure: string;
@@ -48,7 +47,6 @@ type DemoCopy = {
 const COPY = {
   en: {
     eyebrow: "Explore the product",
-    fallback: "The embedded demo is taking longer than expected. Open it in a new tab to keep exploring.",
     guideLabel: "Try these three things",
     guidedTasks: {
       "/dashboard": ["Scan the seeded overview", "Open a core CRM record", "Check how the workspace is organized"],
@@ -107,8 +105,6 @@ const COPY = {
   },
   de: {
     eyebrow: "Produkt kennenlernen",
-    fallback:
-      "Die eingebettete Demo braucht länger als erwartet. Öffnen Sie sie in einem neuen Tab, um weiterzumachen.",
     guideLabel: "Probieren Sie diese drei Schritte",
     guidedTasks: {
       "/dashboard": [
@@ -175,7 +171,6 @@ const COPY = {
   },
   fr: {
     eyebrow: "Découvrir le produit",
-    fallback: "La démo intégrée met plus de temps que prévu à charger. Ouvrez-la dans un nouvel onglet pour continuer.",
     guideLabel: "Essayez ces trois choses",
     guidedTasks: {
       "/dashboard": [
@@ -243,7 +238,6 @@ const COPY = {
   },
   it: {
     eyebrow: "Esplora il prodotto",
-    fallback: "La demo integrata impiega più del previsto a caricarsi. Aprila in una nuova scheda per continuare.",
     guideLabel: "Prova queste tre cose",
     guidedTasks: {
       "/dashboard": [
@@ -310,7 +304,6 @@ const COPY = {
   },
   es: {
     eyebrow: "Explora el producto",
-    fallback: "La demo integrada está tardando más de lo esperado. Ábrela en una pestaña nueva para seguir explorando.",
     guideLabel: "Prueba estas tres cosas",
     guidedTasks: {
       "/dashboard": [
@@ -378,7 +371,6 @@ const COPY = {
   },
   pt: {
     eyebrow: "Explore o produto",
-    fallback: "A demo integrada está demorando mais do que o esperado. Abra em uma nova aba para continuar explorando.",
     guideLabel: "Experimente estas três coisas",
     guidedTasks: {
       "/dashboard": [
@@ -445,7 +437,6 @@ const COPY = {
   },
   pl: {
     eyebrow: "Poznaj produkt",
-    fallback: "Wbudowane demo ładuje się dłużej niż zwykle. Otwórz je w nowej karcie, aby dalej je przeglądać.",
     guideLabel: "Wypróbuj te trzy rzeczy",
     guidedTasks: {
       "/dashboard": [
@@ -508,7 +499,6 @@ const COPY = {
   },
   nl: {
     eyebrow: "Ontdek het product",
-    fallback: "De ingesloten demo laadt langzamer dan verwacht. Open hem in een nieuw tabblad om verder te kijken.",
     guideLabel: "Probeer deze drie dingen",
     guidedTasks: {
       "/dashboard": ["Bekijk het ingevulde overzicht", "Open een CRM-record", "Bekijk hoe de werkruimte is ingedeeld"],
@@ -614,7 +604,7 @@ export function LiveDemo({ solutionId = DEMO_DEFAULT_SOLUTION_ID, src, title }: 
   const liveSrc = localProductDemoSrc(src);
 
   return (
-    <BrowserFrame embed={embed} fallbackMessage={copy.fallback} src={liveSrc} title={title}>
+    <BrowserFrame embed={embed} src={liveSrc} title={title}>
       <SolutionStageImage
         alt={copy.titles["/dashboard"]}
         name={SOLUTION_STAGE_MAIN_CAPTURE_TAB}

@@ -1686,7 +1686,8 @@
     "rescheduledTitle": "Termin rezerwacji zmieniony"
   },
   "BrowserFrame": {
-    "open": "Otwórz w nowej karcie"
+    "open": "Otwórz w nowej karcie",
+    "slow": "Wbudowane demo ładuje się dłużej niż zwykle. Otwórz je w nowej karcie, aby dalej je przeglądać."
   },
   "CheckoutPending": {
     "abandon": "Nie dokończono płatności",
