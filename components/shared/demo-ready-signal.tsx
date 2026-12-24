@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
-const PLACEHOLDER_SELECTOR = '[data-slot="skeleton"]';
+const PLACEHOLDER_SELECTOR = '[data-loading-shape], [data-slot="skeleton"]:not([data-skeleton-shape])';
 
 export const DEMO_SETTLED_MS = 300;
 
