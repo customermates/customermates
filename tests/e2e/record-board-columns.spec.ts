@@ -5,6 +5,7 @@ import { test, expect, collectPageErrors } from "./fixtures";
 import { saveViewChanges } from "./view-changes";
 import { openItemMenu } from "./item-actions";
 import { chooseTopBarAction, expectTopBarFocus } from "./top-bar";
+import { expectHydrated } from "./workspace-switching";
 import { presetId } from "../../features/records/crm-preset";
 
 test("board columns add a record with the column value, open the option, and collapse into strips", async ({
@@ -161,6 +162,7 @@ test("board columns add a record with the column value, open the option, and col
   await page.goto(companyPath(companyId, `/records/${typeId}`));
   const chip = open.locator("[data-kanban-edit-option]");
   await expect(chip).toHaveText("New");
+  await expectHydrated(chip);
   await open.hover();
   await chip.hover();
   await expect(page.getByRole("tooltip")).toHaveText("Edit field");

@@ -203,8 +203,14 @@ test("the only admin of a workspace cannot leave it, which both pages say before
     if (testInfo.project.use.isMobile) await expect(reason).toBeVisible();
     else {
       await expect(reason).toBeHidden();
-      await blocked.focus();
-      await expect(page.getByRole("tooltip")).toContainText(englishMessages.Common.errors.workspaceLastAdmin);
+      // A focus from before the page reacts is lost, also when React replaces the button once more.
+      await expect(async () => {
+        await blocked.blur();
+        await blocked.focus();
+        await expect(page.getByRole("tooltip")).toContainText(englishMessages.Common.errors.workspaceLastAdmin, {
+          timeout: 2_000,
+        });
+      }).toPass();
     }
     await page.screenshot({ path: testInfo.outputPath(`ws-settings-leave-blocked${id.replace("#", "-")}.png`) });
   }
