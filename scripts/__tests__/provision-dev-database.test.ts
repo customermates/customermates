@@ -1,235 +1,123 @@
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  POSTGRES_IMAGE,
-  assertLocalDockerEndpoint,
-  assertOwnedLabels,
-  buildDatabaseUrl,
-  candidatePorts,
-  createdByInvocation,
-  deriveWorktreeIdentity,
-  dockerCommandArguments,
-  parseArguments,
-  validateCurrentConfiguration,
-} from "../provision-dev-database.mjs";
+import { DEV_DATABASE } from "../lib/dev-database.config.mjs";
+import { deriveWorktreeIdentity, LABELS } from "../lib/dev-database.mjs";
 
-const temporaryDirectories: string[] = [];
+const { destroyDevDatabase, provideDevDatabase, spawnSync } = vi.hoisted(() => ({
+  destroyDevDatabase: vi.fn(),
+  provideDevDatabase: vi.fn(),
+  spawnSync: vi.fn(),
+}));
 
-afterEach(() => {
-  for (const directory of temporaryDirectories.splice(0))
-    rmSync(directory, { force: true, recursive: true });
+vi.mock("node:child_process", async (original) => ({ ...(await original<object>()), spawnSync }));
+vi.mock("../lib/dev-database.mjs", async (original) => ({
+  ...(await original<object>()),
+  destroyDevDatabase,
+  provideDevDatabase,
+}));
+
+const ROOT = "/work/customermates-example";
+const URL = "postgresql://postgres:postgres@127.0.0.1:24321/customermates";
+const { argv, exitCode } = process;
+
+async function provision(...options: string[]) {
+  process.argv = ["node", "provision-dev-database.mjs", ...options];
+  await import("../provision-dev-database.mjs");
+}
+
+const printed = () => vi.mocked(console.log).mock.calls.flat().join("\n");
+
+beforeEach(() => {
+  vi.resetModules();
+  vi.clearAllMocks();
+  spawnSync.mockReturnValue({ status: 0, stdout: `${ROOT}\n` });
+  provideDevDatabase.mockResolvedValue({ containerName: "example-db", major: 17, url: URL, volumeName: "example-pg" });
+  vi.spyOn(console, "log").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
 });
 
-function makeDirectory(name: string) {
-  const parent = mkdtempSync(
-    join(tmpdir(), "customermates-db-provisioner-test-"),
-  );
-  temporaryDirectories.push(parent);
-  const directory = join(parent, name);
-  mkdirSync(directory);
-  return directory;
-}
-
-function resources(
-  directory: string,
-  overrides: {
-    container?: Record<string, unknown>;
-    labels?: Record<string, string>;
-  } = {},
-) {
-  const identity = deriveWorktreeIdentity(directory);
-  const port = identity.preferredPort;
-  const labels: Record<string, string> = {
-    "com.customermates.dev-database": "true",
-    "com.customermates.host-port": String(port),
-    "com.customermates.postgres-major": "17",
-    "com.customermates.provisioner-schema": "1",
-    "com.customermates.worktree-id": identity.hash,
-    ...overrides.labels,
-  };
-  const container = {
-    Config: {
-      Env: [
-        "POSTGRES_DB=customermates",
-        "POSTGRES_PASSWORD=postgres",
-        "POSTGRES_USER=postgres",
-      ],
-      Image: POSTGRES_IMAGE,
-      Labels: labels,
-    },
-    HostConfig: {
-      PortBindings: {
-        "5432/tcp": [{ HostIp: "127.0.0.1", HostPort: String(port) }],
-      },
-    },
-    Mounts: [
-      {
-        Destination: "/var/lib/postgresql/data",
-        Name: identity.volumeName,
-        Type: "volume",
-      },
-    ],
-    Name: `/${identity.containerName}`,
-    ...overrides.container,
-  };
-  return { container, identity, labels, port, volume: { Labels: labels } };
-}
+afterEach(() => {
+  process.argv = argv;
+  process.exitCode = exitCode;
+  vi.restoreAllMocks();
+});
 
 describe("development database provisioning", () => {
-  it("derives stable identities and distinct resources from canonical worktree paths", () => {
-    const first = makeDirectory(
-      "customermates-first-worktree-with-a-long-name",
-    );
-    const alias = join(first, "..", "first-worktree-alias");
-    symlinkSync(first, alias);
-    const second = makeDirectory("second-worktree");
-
-    expect(deriveWorktreeIdentity(alias)).toEqual(
-      deriveWorktreeIdentity(first),
-    );
-    expect(deriveWorktreeIdentity(first).containerName).not.toContain(
-      "customermates-customermates",
-    );
-    expect(deriveWorktreeIdentity(first).containerName).not.toContain("--");
-    expect(deriveWorktreeIdentity(second).hash).not.toBe(
-      deriveWorktreeIdentity(first).hash,
-    );
-    expect(deriveWorktreeIdentity(second).containerName).not.toBe(
-      deriveWorktreeIdentity(first).containerName,
-    );
-  });
-
-  it("produces deterministic unique candidate ports in the loopback development range", () => {
-    const { hash, preferredPort } = deriveWorktreeIdentity(
-      makeDirectory("ports"),
-    );
-    const first = candidatePorts(hash, 1_000);
-
-    expect(first).toEqual(candidatePorts(hash, 1_000));
-    expect(first[0]).toBe(preferredPort);
-    expect(new Set(first)).toHaveLength(first.length);
-    expect(first.every((port) => port >= 20_000 && port <= 39_996)).toBe(true);
-  });
-
-  it("accepts only a local Unix-socket Docker endpoint", () => {
-    expect(() =>
-      assertLocalDockerEndpoint("unix:///var/run/docker.sock"),
-    ).not.toThrow();
-    expect(() => assertLocalDockerEndpoint("tcp://127.0.0.1:2375")).toThrow(
-      "local Unix socket",
-    );
-    expect(() => assertLocalDockerEndpoint("ssh://docker.example.com")).toThrow(
-      "local Unix socket",
-    );
-  });
-
-  it("pins resource commands to the validated Docker endpoint", () => {
-    expect(
-      dockerCommandArguments(
-        ["container", "ls"],
-        "unix:///Users/test/.docker/run/docker.sock",
-      ),
-    ).toEqual([
-      "--host",
-      "unix:///Users/test/.docker/run/docker.sock",
-      "container",
-      "ls",
-    ]);
-  });
-
-  it("refuses resources without this worktree's ownership labels", () => {
-    const { identity, labels } = resources(makeDirectory("ownership"));
-
-    expect(() =>
-      assertOwnedLabels(labels, identity.hash, "test volume"),
-    ).not.toThrow();
-    expect(() => assertOwnedLabels({}, identity.hash, "test volume")).toThrow(
-      "not owned",
-    );
-    expect(() =>
-      assertOwnedLabels(labels, "another-worktree", "test volume"),
-    ).toThrow("not owned");
-  });
-
-  it("distinguishes containers created by concurrent invocations", () => {
-    const current = resources(makeDirectory("concurrent"));
-    current.container.Config.Labels[
-      "com.customermates.provisioner-invocation"
-    ] = "first";
-
-    expect(createdByInvocation(current.container, "first")).toBe(true);
-    expect(createdByInvocation(current.container, "second")).toBe(false);
-  });
-
-  it("validates the image, volume, major, and loopback-only published port", () => {
-    const current = resources(makeDirectory("current"));
-    expect(
-      validateCurrentConfiguration(
-        current.container,
-        current.volume,
-        current.identity,
-      ),
-    ).toBe(current.port);
-
-    const oldMajor = resources(makeDirectory("old-major"), {
-      labels: { "com.customermates.postgres-major": "16" },
+  it("keeps the names, labels and image under which local databases exist already", () => {
+    const parent = mkdtempSync(join(tmpdir(), "customermates-db-provisioner-test-"));
+    try {
+      const folder = join(parent, "customermates-first");
+      mkdirSync(folder);
+      const { containerName, hash, volumeName } = deriveWorktreeIdentity(folder);
+      expect(containerName).toBe(`customermates-first-${hash}-db`);
+      expect(volumeName).toBe(`customermates-first-${hash}-postgres-17`);
+    } finally {
+      rmSync(parent, { force: true, recursive: true });
+    }
+    expect(LABELS).toEqual({
+      owner: "com.customermates.dev-database",
+      worktree: "com.customermates.worktree-id",
+      major: "com.customermates.postgres-major",
+      port: "com.customermates.host-port",
+      schema: "com.customermates.provisioner-schema",
+      invocation: "com.customermates.provisioner-invocation",
     });
-    expect(() =>
-      validateCurrentConfiguration(
-        oldMajor.container,
-        oldMajor.volume,
-        oldMajor.identity,
-      ),
-    ).toThrow("--recreate");
-
-    const exposed = resources(makeDirectory("exposed"));
-    exposed.container.HostConfig.PortBindings["5432/tcp"][0].HostIp = "0.0.0.0";
-    expect(() =>
-      validateCurrentConfiguration(
-        exposed.container,
-        exposed.volume,
-        exposed.identity,
-      ),
-    ).toThrow("127.0.0.1");
-
-    const wrongVolume = resources(makeDirectory("wrong-volume"));
-    wrongVolume.container.Mounts[0].Name = "foreign-volume";
-    expect(() =>
-      validateCurrentConfiguration(
-        wrongVolume.container,
-        wrongVolume.volume,
-        wrongVolume.identity,
-      ),
-    ).toThrow("expected database volume");
+    expect(DEV_DATABASE).toMatchObject({
+      databaseName: "customermates",
+      image: "pgvector/pgvector:0.8.1-pg17-bookworm",
+    });
   });
 
-  it("parses explicit destructive options and rejects ambiguous input", () => {
-    expect(parseArguments([])).toEqual({
-      destroy: false,
-      help: false,
-      recreate: false,
-    });
-    expect(parseArguments(["--recreate"])).toEqual({
-      destroy: false,
-      help: false,
-      recreate: true,
-    });
-    expect(parseArguments(["--destroy"])).toEqual({
-      destroy: true,
-      help: false,
-      recreate: false,
-    });
-    expect(() => parseArguments(["--recreate", "--destroy"])).toThrow("either");
-    expect(() => parseArguments(["--force"])).toThrow("Unknown option");
+  it("prints the exact address for both variables of .env", async () => {
+    await provision();
+    expect(provideDevDatabase).toHaveBeenCalledWith(ROOT, { recreate: false });
+    expect(printed()).toContain(`\nDATABASE_URL="${URL}"\nDIRECT_URL="${URL}"`);
+    expect(printed()).toContain("PostgreSQL 17 is ready for worktree customermates-example.");
+    expect(printed()).not.toContain("removes");
   });
 
-  it("prints an exact local URL for .env", () => {
-    expect(buildDatabaseUrl(24_321)).toBe(
-      "postgresql://postgres:postgres@127.0.0.1:24321/customermates",
+  it("removes the database only when asked to, and says so first", async () => {
+    destroyDevDatabase.mockReturnValue(true);
+    await provision("--destroy");
+    expect(console.log).toHaveBeenNthCalledWith(
+      1,
+      "Destroying the explicitly selected local database for worktree customermates-example.",
     );
+    expect(console.log).toHaveBeenCalledBefore(destroyDevDatabase);
+    expect(destroyDevDatabase).toHaveBeenCalledWith(ROOT);
+    expect(provideDevDatabase).not.toHaveBeenCalled();
+  });
+
+  it("makes the database anew only when asked to, and says so first", async () => {
+    await provision("--recreate");
+    expect(console.log).toHaveBeenNthCalledWith(
+      1,
+      "Recreating this database removes all local data; PostgreSQL major versions cannot share data directories.",
+    );
+    expect(console.log).toHaveBeenCalledBefore(provideDevDatabase);
+    expect(provideDevDatabase).toHaveBeenCalledWith(ROOT, { recreate: true });
+  });
+
+  it("touches nothing for its help, outside a worktree and with an unknown option", async () => {
+    await provision("--help");
+    expect(printed()).toContain("Usage: yarn db:provision");
+
+    vi.resetModules();
+    await provision("--force");
+    expect(console.error).toHaveBeenLastCalledWith("Database provisioning failed: Unknown option: --force");
+
+    vi.resetModules();
+    spawnSync.mockReturnValue({ status: 128, stdout: "" });
+    await provision();
+    expect(console.error).toHaveBeenLastCalledWith(
+      "Database provisioning failed: Run this command from a Git worktree.",
+    );
+    expect(process.exitCode).toBe(1);
+    expect(provideDevDatabase).not.toHaveBeenCalled();
+    expect(destroyDevDatabase).not.toHaveBeenCalled();
   });
 });
