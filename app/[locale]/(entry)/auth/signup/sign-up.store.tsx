@@ -6,14 +6,14 @@ import type { SignupRequest } from "@/features/acquisition/signup-source";
 import { action, makeObservable, observable, toJS } from "mobx";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
+import { AuthMethodState } from "../signin/auth-method-state";
+
 import {
   continueWithGoogleAction,
   continueWithMicrosoftAction,
   requestMagicLinkAction,
   signUpWithEmailAction,
-} from "../actions";
-
-import { AuthMethodState } from "@/app/[locale]/(entry)/auth/signin/auth-method-state";
+} from "@/app/[locale]/(public)/auth/actions";
 import { BaseFormStore } from "@/core/base/base-form.store";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";

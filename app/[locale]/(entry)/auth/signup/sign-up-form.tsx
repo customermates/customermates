@@ -4,9 +4,9 @@ import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 
-import { AuthMethodActions, AuthMethodTabs } from "@/app/[locale]/(entry)/auth/signin/auth-method-tabs";
-import { SocialErrorToast } from "../social-error-toast";
+import { AuthMethodActions, AuthMethodTabs } from "../signin/auth-method-tabs";
 
+import { SocialErrorToast } from "@/app/[locale]/(public)/auth/social-error-toast";
 import { CONSENT_KEEP_CLEAR } from "@/components/acquisition/consent-keep-clear";
 import { usePathWithVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { AppLink } from "@/components/shared/app-link";

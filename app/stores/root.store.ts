@@ -53,7 +53,7 @@ import { SubscriptionExpiredStore } from "@/app/[locale]/(protected)/w/[workspac
 import { ForgotPasswordStore } from "@/app/[locale]/(public)/auth/forgot-password/forgot-password.store";
 import { McpConsentStore } from "@/app/[locale]/(public)/auth/mcp-consent/mcp-consent.store";
 import { ResetPasswordStore } from "@/app/[locale]/(public)/auth/reset-password/reset-password.store";
-import { SignUpStore } from "@/app/[locale]/(public)/auth/signup/sign-up.store";
+import { SignUpStore } from "@/app/[locale]/(entry)/auth/signup/sign-up.store";
 import { GlobalSearchModalStore } from "@/app/components/command-palette/global-search-modal.store";
 import { LayoutStore } from "@/components/layout/layout.store";
 import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirmation-modal.store";

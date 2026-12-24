@@ -55,7 +55,7 @@ vi.mock("@/components/ui/separator", () => ({ Separator: () => null }));
 vi.mock("@/app/[locale]/(public)/auth/social-error-toast", () => ({ SocialErrorToast: () => null }));
 
 import { SignInForm } from "../sign-in-form";
-import { SignUpForm } from "@/app/[locale]/(public)/auth/signup/sign-up-form";
+import { SignUpForm } from "../../signup/sign-up-form";
 
 const socialProviders = { google: false, microsoft: false };
 const inviterName = "Invite Admin";
