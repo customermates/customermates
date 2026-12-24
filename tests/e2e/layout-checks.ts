@@ -111,6 +111,26 @@ export async function spilledRowText(scope: Locator): Promise<string[]> {
   });
 }
 
+/** The words in these parts of the page that go on in the next line, with a hyphen or without one. */
+export async function brokenWords(parts: Locator): Promise<string[]> {
+  return parts.evaluateAll((elements) =>
+    elements.flatMap((element) => {
+      const broken: string[] = [];
+      const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) {
+        const text = texts.currentNode as Text;
+        for (const { 0: word, index } of text.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+          const range = document.createRange();
+          range.setStart(text, index);
+          range.setEnd(text, index + word.length);
+          if (new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1) broken.push(word);
+        }
+      }
+      return broken;
+    }),
+  );
+}
+
 /** The least width and height a pointer has to hit, in CSS pixels (WCAG 2.5.8). */
 const LEAST_TARGET = 24;
 

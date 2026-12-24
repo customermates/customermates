@@ -125,7 +125,7 @@ export function ResponsiveComparisonTable({ header, columns, sections }: Respons
   const stickyHeaderEdge = pinned ? "border-b border-border" : "";
 
   return (
-    <MarketingTableFrame>
+    <MarketingTableFrame className="mk-long-words">
       <div ref={sentinelRef} aria-hidden className="absolute left-0 top-0 size-px" />
 
       <MobileComparison columns={columns} sections={sections} />
