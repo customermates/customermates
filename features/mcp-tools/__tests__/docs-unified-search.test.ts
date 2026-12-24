@@ -879,7 +879,7 @@ describe("authoritative action and condition excerpts", () => {
       query: "Is the link between a deal and its services stored with a quantity?",
       facts: [
         "gives your deals list **Line items**, a sub-list: each line belongs to one deal",
-        "Each line has an offering, a quantity, a pricing mode and an effective unit price",
+        "Each line has an offering, a quantity, a unit price and an amount",
         "The same offering can appear on several lines",
       ],
     },
