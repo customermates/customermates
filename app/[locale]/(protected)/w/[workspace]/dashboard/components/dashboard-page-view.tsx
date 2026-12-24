@@ -45,12 +45,18 @@ import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import type { FocusKind } from "@/components/focus/focus-href";
 import { useFocusTarget } from "@/components/focus/focus-target";
 
+function GridLoading() {
+  const t = useTranslations("PageState");
+
+  return <PageState background={<DashboardPageSkeleton entrance={false} />} label={t("loading")} state="loading" />;
+}
+
 const ResponsiveGridLayout = dynamic(
   () =>
     import("react-grid-layout/legacy").then(
       ({ Responsive, WidthProvider }) => WidthProvider(Responsive) as ComponentType<any>,
     ),
-  { ssr: false, loading: () => <DashboardPageSkeleton /> },
+  { ssr: false, loading: GridLoading },
 );
 
 type Props = {
