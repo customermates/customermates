@@ -5,7 +5,7 @@ export const FOCUS_EDGE_CLASS =
   "focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 focus-visible:outline-solid focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-invalid:outline-destructive forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2";
 
 export const FOCUS_ENTRY_CLASS =
-  "focus-entry:ring-[3px] focus-entry:ring-inset focus-entry:ring-ring/50 focus-entry:outline-solid focus-entry:outline-1 focus-entry:-outline-offset-1 focus-entry:outline-ring forced-colors:focus-entry:outline-2 forced-colors:focus-entry:-outline-offset-2";
+  "scroll-m-0 focus-entry:ring-[3px] focus-entry:ring-inset focus-entry:ring-ring/50 focus-entry:outline-solid focus-entry:outline-1 focus-entry:-outline-offset-1 focus-entry:outline-ring forced-colors:focus:outline-solid forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2 forced-colors:focus-entry:outline-2 forced-colors:focus-entry:-outline-offset-2";
 
 export const FOCUS_FRAME_CLASS =
   "focus-frame:ring-[3px] focus-frame:ring-inset focus-frame:ring-ring/50 focus-frame:outline-solid focus-frame:outline-1 focus-frame:-outline-offset-1 focus-frame:outline-ring focus-frame:has-[[aria-invalid=true]]:outline-destructive forced-colors:focus-frame:outline-2 forced-colors:focus-frame:-outline-offset-2";

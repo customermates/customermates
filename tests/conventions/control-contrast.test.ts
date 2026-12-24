@@ -72,6 +72,7 @@ const CONTROLS = [
 ];
 const SURFACES = [
   new ControlLook("entry of an open menu", FOCUS_ENTRY_CLASS, ["focus-entry"]),
+  new ControlLook("entry of an open menu under the pointer", FOCUS_ENTRY_CLASS, ["focus"]),
   new ControlLook("frame around a field", FOCUS_FRAME_CLASS, ["focus-frame"]),
   new ControlLook("surface that opens as a whole", FOCUS_OPENER_CLASS, ["focus-opener"]),
 ];
@@ -103,4 +104,15 @@ describe("contrast of controls", () => {
       expect(THEMES.filter((theme) => look.keyboardLine(theme, true) <= BORDER_WIDTH)).toEqual([]);
     },
   );
+
+  it("recognizes a word and a mark in the colour of the button, and a ring that the contrast mode drops", () => {
+    const look = new ControlLook(
+      "button",
+      "bg-primary text-primary focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-primary",
+    );
+    const everywhere = THEMES.length * GROUNDS.length;
+    expect(below(READABLE, (theme, ground) => look.textContrast(theme, ground))).toHaveLength(everywhere);
+    expect(below(NOTICEABLE, (theme, ground) => look.keyboardMarkContrast(theme, ground))).toHaveLength(everywhere);
+    expect(THEMES.map((theme) => look.keyboardLine(theme, true))).toEqual(THEMES.map(() => 0));
+  });
 });

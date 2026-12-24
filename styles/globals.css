@@ -862,7 +862,8 @@
   }
 
   /* What takes the keyboard shows this line unless a class says otherwise (components/ui/focus-line.ts). The margin
-     makes a scrolling box show the line too, not only the control; the surface around an opener reaches further. */
+     makes a scrolling box show the line too, not only the control; the surface around an opener reaches further. An
+     entry of an open list has no margin: its line lies inside, and a select would jump back to it at every scroll. */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
