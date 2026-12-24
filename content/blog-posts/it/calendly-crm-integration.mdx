@@ -100,7 +100,7 @@ Funziona su ogni piano di Customermates e su un’installazione self-hosted. Ti 
 
 <Steps>
 <Step title="Crea una chiave API">
-In Customermates apri **Impostazioni › Chiavi API e connettori**, clicca **Nuova chiave API** e scegli **Chiave API standard**. La chiave agisce con i tuoi permessi. In n8n salvala come credenziale Header Auth con il nome di intestazione `x-api-key`. Vedi [Chiavi API](/docs/api-keys).
+In Customermates apri **Impostazioni › Connessioni**, clicca **Nuova chiave API** e scegli **Chiave API standard**. La chiave agisce con i tuoi permessi. In n8n salvala come credenziale Header Auth con il nome di intestazione `x-api-key`. Vedi [Chiavi API](/docs/api-keys).
 </Step>
 <Step title="Prepara i campi della trattativa">
 Apri le Trattative in **Modello dati** e aggiungi un’opzione «Chiamata prenotata» e una «Annullata» al campo **Fase**, che è un campo a **Scelta singola**. Aggiungi un campo **Data e ora** «Incontro», un campo a **Scelta singola** «Fonte del lead» con un’opzione per ogni tipo di evento e un campo **Testo** «Prenotazione Calendly». `POST /api/v1/model/discover` trova gli ID di tipo di Contatti e Trattative, e `POST /api/v1/model/read` restituisce la revisione dello schema e gli ID di campi, opzioni e relazioni che l’API si aspetta. Questi ID restano validi anche quando qualcuno rinomina un elenco o un campo.
@@ -123,7 +123,7 @@ Customermates non blocca un secondo contatto con lo stesso indirizzo, perché un
 
 ### Percorso 2: il calendario, con Pro e superiori in Customermates Cloud
 
-Se Calendly è impostato per inviare gli **Calendar Invitations**, il calendario Google o Outlook dell’organizzatore crea l’evento e aggiunge l’invitato come ospite. Collega lo stesso account in Customermates in **Impostazioni › Canali e calendari** con **Collega un canale**, e la riunione arriva senza nessuno strumento di flusso. Gli eventi del calendario compaiono in una [cronologia delle attività](/docs/app-dashboard) e sul record del contatto la cui e-mail corrisponde a un ospite. Customermates legge solo il calendario. Non prenota né modifica mai le riunioni.
+Se Calendly è impostato per inviare gli **Calendar Invitations**, il calendario Google o Outlook dell’organizzatore crea l’evento e aggiunge l’invitato come ospite. Collega lo stesso account in Customermates in **Impostazioni › Connessioni** con **Collega un account**, e la riunione arriva senza nessuno strumento di flusso. Gli eventi del calendario compaiono in una [cronologia delle attività](/docs/app-dashboard) e sul record del contatto la cui e-mail corrisponde a un ospite. Customermates legge solo il calendario. Non prenota né modifica mai le riunioni.
 
 Per trasformare le prenotazioni in record, una routine può scansionare il calendario. Le routine funzionano solo in Customermates Cloud e usano crediti IA ospitati dalla quota mensile del proprietario. Scegli **Secondo una pianificazione**, imposta **Ripetizione** su **Ogni ora** e dalle istruzioni come queste:
 
