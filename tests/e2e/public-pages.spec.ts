@@ -213,6 +213,28 @@ test.describe("public navbar", () => {
     }
   });
 
+  test("leaves room between the logo and the trial on the smallest phone", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const header = page.locator("[data-public-scrollport] > header");
+      const logo = header.locator('img[src*="customermates.svg"]').filter({ visible: true });
+      const trial = header.locator("[data-header-trial]");
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const locale of ["en", "pl"]) {
+        await page.goto(publicPath("/pricing", locale));
+        await expect(trial).toBeVisible();
+        const [left, right] = [(await logo.boundingBox())!, (await trial.boundingBox())!];
+        expect(right.x - left.x - left.width, locale).toBeGreaterThanOrEqual(8);
+        await expect(logo).toHaveCSS("object-fit", "contain");
+        expect(await header.evaluate((element) => element.scrollWidth - element.clientWidth), locale).toBe(0);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("keeps the title of an opened menu group in view on a small phone", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
