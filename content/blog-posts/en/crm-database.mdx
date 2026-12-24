@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2026-01-12
-  updated: 2026-11-11
+  updated: 2026-12-24
   tags:
     - CRM Database
     - Customer Data
@@ -63,12 +63,12 @@ The record types tell you what a CRM was built for. This table compares the data
 
 | CRM | Standard record types | Your own record types |
 |---|---|---|
-| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Contacts and companies as the foundational objects, plus deals, leads, tickets, products, projects, tasks and many more | Custom objects, which need an Enterprise subscription |
+| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Contacts and companies as the foundational objects, plus deals, leads, tickets, products, projects, tasks and many more | Custom objects, which need an Enterprise subscription, or Professional on the euro plans |
 | [Salesforce](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) | Standard objects such as Account, Contact, Lead and Opportunity | Custom objects "to store information that's specific to your company or industry" |
 | [Pipedrive](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) | Leads, deals, people, organizations, activities, products, projects and mail | The linked article names no custom object type; Projects is an add-on on Growth and lower plans and standard on Premium and Ultimate |
 | Customermates | Contacts, organizations, deals, services and tasks, each freely renamable | Your own lists with typed fields, relationships and calculated fields |
 
-The pattern: HubSpot and Salesforce let you add your own object types and configure them, on HubSpot with an Enterprise subscription. Pipedrive's data items stay close to the sales process. Customermates starts without lists: you create the ones you need and name each one, so a contacts list can read Clients and a deals list Projects across the whole workspace, and you can rename them later.
+The pattern: HubSpot and Salesforce let you add your own object types and configure them, on HubSpot with an Enterprise subscription, or Professional on its euro plans. Pipedrive's data items stay close to the sales process. Customermates starts without lists: you create the ones you need and name each one, so a contacts list can read Clients and a deals list Projects across the whole workspace, and you can rename them later.
 
 ## How Customermates models the core lists
 
@@ -132,7 +132,7 @@ This is the most common design problem, and there are four honest answers.
 1. **It describes an existing record.** A contract end date, a client segment, a LinkedIn URL. Add a typed custom field to that record type.
 2. **It is something you sell.** Put it in the product or service catalogue and link it to deals, so the deal value follows from what is in it.
 3. **It is text you read but never filter.** Meeting notes, background, preferences. Use the notes field.
-4. **It has its own lifecycle and relations.** Properties, vehicles, candidates, events. That is a custom object. HubSpot offers them on Enterprise, Salesforce on its platform, and no-code databases such as Airtable are built around them. In Customermates you add it as your own list in Data model, with its own fields and relationships.
+4. **It has its own lifecycle and relations.** Properties, vehicles, candidates, events. That is a custom object. HubSpot offers them on Enterprise (on its euro plans from Professional), Salesforce on its platform, and no-code databases such as Airtable are built around them. In Customermates you add it as your own list in Data model, with its own fields and relationships.
 
 ## Worked example: a CRM database for a four-person consultancy
 
@@ -238,7 +238,7 @@ The usual split is operational (running sales, service and marketing work), anal
 </FaqItem>
 
 <FaqItem question="How do I store data that doesn't fit contacts, companies or deals?">
-If it describes an existing record, add a typed custom field. If it is something you sell, use the product or service catalogue. If it is only read, use notes. If it has its own lifecycle and relations, you need custom objects, which HubSpot offers on Enterprise and Salesforce on its platform; in Customermates you add your own list for it.
+If it describes an existing record, add a typed custom field. If it is something you sell, use the product or service catalogue. If it is only read, use notes. If it has its own lifecycle and relations, you need custom objects, which HubSpot offers on Enterprise (on its euro plans from Professional) and Salesforce on its platform; in Customermates you add your own list for it.
 </FaqItem>
 
 <FaqItem question="How much does a CRM database cost?">
@@ -246,4 +246,4 @@ A spreadsheet or a self-hosted open-source CRM has no licence fee, but you pay i
 </FaqItem>
 </Faq>
 
-Vendor details checked on 11 November 2026 against [HubSpot's object documentation](https://knowledge.hubspot.com/records/understand-objects) (last updated 2 October 2026), [Salesforce Trailhead on standard and custom objects](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) and [Pipedrive's data organization article](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (last updated 23 September 2026).
+Vendor details checked on 11 November 2026 against [HubSpot's object documentation](https://knowledge.hubspot.com/records/understand-objects) (last updated 2 October 2026, checked again on 24 December 2026 with HubSpot's euro price page), [Salesforce Trailhead on standard and custom objects](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) and [Pipedrive's data organization article](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (last updated 23 September 2026).

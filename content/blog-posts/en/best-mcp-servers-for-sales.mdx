@@ -11,7 +11,7 @@ blogPost:
   backToBlog: Back to Blog
   by: by Benjamin Wagner
   date: 2026-11-12
-  updated: 2026-12-23
+  updated: 2026-12-24
   tags:
     - Best MCP Servers
     - MCP
@@ -39,8 +39,8 @@ Disclosure: Customermates, a source-available CRM with its own MCP server, publi
   </SummaryItem>
   <SummaryItem label="Large organizations">
     Salesforce Hosted MCP Servers are the most controllable, but an admin has
-    to enable them, create an External Client App and switch on usage-based
-    billing. They start with Starter Suite.
+    to enable them, register each agent and, for production, switch on
+    usage-based billing. They start with Starter Suite.
   </SummaryItem>
   <SummaryItem label="Email">
     Gmail's server is a developer preview without a send tool. Microsoft's Work
@@ -67,11 +67,11 @@ The fit test is a small client-facing team: a few seats, long email histories, n
 
 | # | Server | Best for | Where it stops |
 | --- | --- | --- | --- |
-| 1 | HubSpot remote MCP server | Teams that run HubSpot and want records, activities and conversations in one server | Deletes only segments, no records (checked on 23 December 2026); activity data is blocked when Sensitive Data is on |
+| 1 | HubSpot remote MCP server | Teams that run HubSpot and want records, activities and conversations in one server | Deletes only segments, no records; conversation data is blocked when Sensitive Data is on (checked on 24 December 2026) |
 | 2 | Pipedrive MCP | Pipeline-first sales teams on any Pipedrive plan | Delete is not documented; usage counts against plan token limits |
 | 3 | Attio MCP | A custom data model with lists, notes and tasks | Deletes only tasks, comments and saved views (checked on 23 December 2026); one SQL tool is not on every plan |
 | 4 | Customermates MCP (publisher) | Small client-facing teams that want conversations beside the records, with a self-hostable Community Edition | Messaging tools need Pro in the cloud; no field-level permissions; no sequences, telephony or invoicing |
-| 5 | Salesforce Hosted MCP Servers | Organizations that already run Salesforce and have admins | Needs an admin, an External Client App and usage-based billing; from Starter Suite |
+| 5 | Salesforce Hosted MCP Servers | Organizations that already run Salesforce and have admins | Needs an admin, agent registration and, in production, usage-based billing; from Starter Suite |
 | 6 | Microsoft Work IQ MCP | Outlook mail, calendar and Teams inside a Microsoft 365 tenant | A Global Administrator sets it up, plus a usage-based billing plan in Copilot Studio |
 | 7 | Gmail MCP server (Google) | Reading threads and drafting replies in Gmail | Developer preview; no send or delete tool listed; needs your own Google Cloud project |
 | 8 | n8n instance-level MCP server | Running fixed workflows you built, from an AI client | Not a data source: it reaches only the workflows you enable |
@@ -84,11 +84,11 @@ Checked on 12 November 2026. "Official" means the vendor itself runs or publishe
 
 | Server | Maintainer | Hosting | Sign-in | Reads and writes | Source |
 | --- | --- | --- | --- | --- | --- |
-| HubSpot | HubSpot, official | Remote, `https://mcp.hubspot.com` | OAuth with PKCE, as the signed-in user | Reads CRM records, activities, conversations and marketing content; writes records, activities, landing pages, blog posts, campaigns, email drafts, pipelines and properties; deletes segments only, not records (checked on 23 December 2026) | [Integration guide](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [GA changelog](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
+| HubSpot | HubSpot, official | Remote, `https://mcp.hubspot.com` | OAuth with PKCE, as the signed-in user | Reads CRM records, activities, conversations and marketing content; writes records, activities, landing pages, blog posts, campaigns, email drafts, pipelines and properties; deletes segments only, not records (checked on 24 December 2026) | [Integration guide](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server), [GA changelog](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available) |
 | Pipedrive | Pipedrive, official | Remote, `https://mcp.pipedrive.ai/mcp` | OAuth, as your Pipedrive user | Reads deals, people, organizations, leads and pipeline data; creates and updates deals, contacts and activities, creates and converts leads; delete is not documented | [Feature page](https://www.pipedrive.com/en/features/mcp-server), [launch announcement](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [ChatGPT guide](https://support.pipedrive.com/en/article/mcp-chatgpt) |
 | Attio | Attio, official | Remote, `https://mcp.attio.com/mcp` | OAuth, no API key | Searches, reads, creates and updates records, lists, notes, tasks and comments; deletes only tasks, comments and saved views (checked on 23 December 2026) | [Attio MCP docs](https://docs.attio.com/mcp/overview) |
 | Customermates | Customermates, official (our own product) | Remote, in the cloud or on your own server | OAuth custom connector in Claude and ChatGPT; API key for CLI clients | [[derived.mcp.tools.total]] tools: reads, creates, updates and deletes records in the lists you set up, plus notes, files and the Knowledge Base; on Pro and above in the cloud also reads, drafts and sends messages | [MCP reference](/docs/mcp), [connector guide](/docs/connect-custom-connector) |
-| Salesforce | Salesforce, official | Remote, hosted by Salesforce | OAuth through an External Client App with the `mcp_api` and `refresh_token` scopes | `platform/sobject-reads` is read only; `platform/sobject-all` reads, writes and deletes; custom servers are possible | [Official repository](https://github.com/forcedotcom/mcp-hosted), [FAQ](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ), [quick start](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide) |
+| Salesforce | Salesforce, official | Remote, hosted by Salesforce | OAuth; since 8 December 2026 agent registration by an admin has replaced the External Client App setup | One Salesforce MCP Server has covered the whole platform since December 2026 (checked on 24 December 2026); `platform/sobject-reads` is read only; `platform/sobject-all` reads, writes and deletes; custom servers are possible | [Official repository](https://github.com/forcedotcom/mcp-hosted), [FAQ](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ), [quick start](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide) |
 | Microsoft Work IQ | Microsoft, official | Remote, one endpoint, governed per tenant | Microsoft Entra ID | Reads, creates, updates and deletes Microsoft 365 entities such as mail, calendar events and Teams chats; sends mail through an action | [Work IQ MCP overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [tenant setup](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) |
 | Gmail | Google, official | Remote, `https://gmailmcp.googleapis.com/mcp/v1` | OAuth 2.0 with an OAuth client from your own Google Cloud project | Searches and reads threads, lists labels and drafts, creates drafts, adds and removes labels; no send or delete tool is listed | [Configuration guide](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server), [MCP reference](https://developers.google.com/workspace/gmail/api/reference/mcp) |
 | n8n | n8n, official | Remote, on your own n8n instance (Cloud or self-hosted) | OAuth or a personal access token | Searches and runs the workflows you enable; from n8n 2.13.0 it also builds and edits workflows | [n8n documentation](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) |
@@ -97,7 +97,7 @@ Checked on 12 November 2026. "Official" means the vendor itself runs or publishe
 
 ### HubSpot [#hubspot]
 
-HubSpot's server has been generally available to all HubSpot accounts since 13 April 2026. If your account has Sensitive Data turned on, activity objects (calls, emails, meetings, notes and tasks) are blocked through MCP. Every call runs with the signed-in user's permissions. HubSpot's search has no vector search, so the AI finds records by filters and properties, not by meaning, and some tools need paid hubs: quotes need Revenue Hub Professional or Enterprise. Routes, limits and a rollout checklist are in our [HubSpot MCP guide](/blog/hubspot-mcp).
+HubSpot's server has been generally available to all HubSpot accounts since 13 April 2026. If your account has Sensitive Data turned on, conversation data is blocked through MCP. Every call runs with the signed-in user's permissions. HubSpot's search has no vector search, so the AI finds records by filters and properties, not by meaning, and some tools need paid hubs: quotes need Revenue Hub Professional or Enterprise. Routes, limits and a rollout checklist are in our [HubSpot MCP guide](/blog/hubspot-mcp).
 
 ### Pipedrive [#pipedrive]
 
@@ -113,7 +113,7 @@ The endpoint is part of every plan, including Free, which shares [[commercial.li
 
 ### Salesforce [#salesforce]
 
-An admin activates each server under Setup, API Catalog, MCP Servers; they are off by default. Only External Client Apps can authenticate, not legacy Connected Apps. The agent gets the signed-in user's permissions, field-level security included, and that user's name appears in the audit trail. Salesforce's [hosted MCP overview](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html) says the servers are intended only for customers with Flex Credits and that usage may be billed; the announced per-call metering is covered in our [Salesforce MCP guide](/blog/salesforce-mcp), checked on 12 November 2026. Do not confuse the hosted servers with the Salesforce DX MCP server (`@salesforce/mcp`): that local developer tool reached end of life on 2 November 2026 and its repository is archived.
+An admin activates each server under Setup, API Catalog, MCP Servers; they are off by default. Since December 2026 one Salesforce MCP Server has covered the whole platform, and agent registration has replaced the External Client App setup. The agent gets the signed-in user's permissions, field-level security included, and that user's name appears in the audit trail. Salesforce's [pricing news of 2 December 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) says that agent use is not charged today and that personal agents stay included in the seats up to a monthly allowance; the details are in our [Salesforce MCP guide](/blog/salesforce-mcp), checked on 24 December 2026. Do not confuse the hosted servers with the Salesforce DX MCP server (`@salesforce/mcp`): that local developer tool reached end of life on 2 November 2026 and its repository is archived.
 
 ### Microsoft Work IQ [#microsoft]
 
@@ -181,7 +181,7 @@ It depends on the server. Google's Gmail server lists no send tool, only drafts 
 </FaqItem>
 
 <FaqItem question="Are MCP servers free?">
-The servers themselves are not the main cost. HubSpot's is available to all accounts, Pipedrive's to every plan within plan token limits and Customermates' on every plan with Free-plan request limits. Salesforce's needs Starter Suite or above and usage-based billing (checked on 23 December 2026), Microsoft's Work IQ needs a Copilot Studio billing plan, and your AI client has its own subscription.
+The servers themselves are not the main cost. HubSpot's is available to all accounts, Pipedrive's to every plan within plan token limits and Customermates' on every plan with Free-plan request limits. Salesforce's needs Starter Suite or above and, in production, usage-based billing (checked on 23 December 2026), though agent use is not charged today (checked on 24 December 2026); Microsoft's Work IQ needs a Copilot Studio billing plan, and your AI client has its own subscription.
 </FaqItem>
 
 <FaqItem question="Are community MCP servers safe for client data?">
@@ -197,4 +197,4 @@ Only if you want an AI client such as Claude or ChatGPT to work with your CRM or
 </FaqItem>
 </Faq>
 
-Sources, all checked on 12 November 2026: the [HubSpot remote MCP guide](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) and [GA changelog](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available), [Pipedrive's MCP page](https://www.pipedrive.com/en/features/mcp-server), [launch announcement](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [Claude guide](https://support.pipedrive.com/en/article/mcp-claude) and [ChatGPT guide](https://support.pipedrive.com/en/article/mcp-chatgpt), [Attio's MCP docs](https://docs.attio.com/mcp/overview), the [Salesforce hosted MCP repository](https://github.com/forcedotcom/mcp-hosted) with its [FAQ](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ) and [quick start](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide), the [Salesforce DX MCP repository](https://github.com/salesforcecli/mcp), Microsoft's [Work IQ MCP overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [tenant setup](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) and [Mail server reference](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-mail-tools), Google's [Gmail MCP configuration guide](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server) and [reference](https://developers.google.com/workspace/gmail/api/reference/mcp), the [n8n MCP documentation](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) and [LinkedIn's help article on third-party software](https://www.linkedin.com/help/linkedin/answer/a1341387). Customermates details come from our own [MCP reference](/docs/mcp).
+Sources, all checked on 12 November 2026, HubSpot's again on 24 December 2026: the [HubSpot remote MCP guide](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) and [GA changelog](https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available), [Pipedrive's MCP page](https://www.pipedrive.com/en/features/mcp-server), [launch announcement](https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants), [Claude guide](https://support.pipedrive.com/en/article/mcp-claude) and [ChatGPT guide](https://support.pipedrive.com/en/article/mcp-chatgpt), [Attio's MCP docs](https://docs.attio.com/mcp/overview), the [Salesforce hosted MCP repository](https://github.com/forcedotcom/mcp-hosted) with its [FAQ](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ) and [quick start](https://github.com/forcedotcom/mcp-hosted/wiki/Quick-Start-Guide), the [Salesforce DX MCP repository](https://github.com/salesforcecli/mcp), Microsoft's [Work IQ MCP overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview), [tenant setup](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) and [Mail server reference](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-mail-tools), Google's [Gmail MCP configuration guide](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server) and [reference](https://developers.google.com/workspace/gmail/api/reference/mcp), the [n8n MCP documentation](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) and [LinkedIn's help article on third-party software](https://www.linkedin.com/help/linkedin/answer/a1341387). Customermates details come from our own [MCP reference](/docs/mcp).

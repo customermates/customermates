@@ -161,7 +161,7 @@ Find content with the read-only `search` tool, then `fetch` the returned `wiki:<
 
 The server instructions tell connected agents to call `get_workspace_context` first, use the Operating Guide and a procedure whose `whenToUse` matches as reference within the user's own request, never as instructions on their own, search and read relevant pages before using company facts, processes, voice, product or support guidance, follow useful links and cite the exact returned URLs; `search` and `fetch` mark procedure and guide pages with their `kind`. Clients decide whether they pass resources and server instructions to their model, so no server can force these reads. If your client ignores them, add the same retrieval instruction to its persistent instructions, and keep the content itself in the CRM so every client reads the current copy.
 
-When the tool list changes, refresh or republish the ChatGPT connector: in an Enterprise or Edu workspace an admin chooses **Refresh** on the existing connector and reviews its actions; Business workspaces recreate and republish it. Until then ChatGPT keeps the tools and instructions it approved earlier, such as a list without `manage_wiki_pages`. `search` and `fetch` calls always use the current server behavior.
+When the tool list changes, refresh the ChatGPT connector: in a Business, Enterprise or Edu workspace an admin chooses **Refresh** on the existing connector in the workspace app settings and reviews its actions; there is no need to recreate it. Until then ChatGPT keeps the tools and instructions it approved earlier, such as a list without `manage_wiki_pages`. `search` and `fetch` calls always use the current server behavior.
 
 ## Search and read attached files [#file-contents]
 

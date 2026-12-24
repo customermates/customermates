@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Wróć do bloga
   by: autor Benjamin Wagner
   date: 2026-05-08
-  updated: 2026-12-23
+  updated: 2026-12-24
   tags:
     - claude-crm
     - claude-code
@@ -28,7 +28,7 @@ blogPost:
 
 # Claude CRM: połącz Claude ze swoim CRM i zachowaj kontrolę
 
-Claude CRM to nie osobny produkt: Claude nie ma własnego CRM, ale może pracować w Twoim. Przez konektor oparty na [Model Context Protocol (MCP)](/blog/what-is-an-mcp-server) Claude znajduje, tworzy i aktualizuje rekordy w CRM i działa z uprawnieniami osoby, która go podłączyła. Takie połączenie oferują dziś Close, HubSpot, Attio, folk, Breakcold, Pipedrive, Zoho CRM, Capsule i Customermates; Copper zapowiedział betę tylko do odczytu na listopad 2026, ale 23 grudnia 2026 na jego stronie nadal widniało „coming soon”, a własna wtyczka Salesforce dla Claude jest już ogólnie dostępna. Różnią je: plan potrzebny po obu stronach, to, do czego Claude ma dostęp (tylko do rekordów czy także do historii e-maili i czatów), to, czy może usuwać, i to, gdzie decydujesz, jakie działania może podjąć bez pytania.
+Claude CRM to nie osobny produkt: Claude nie ma własnego CRM, ale może pracować w Twoim. Przez konektor oparty na [Model Context Protocol (MCP)](/blog/what-is-an-mcp-server) Claude znajduje, tworzy i aktualizuje rekordy w CRM i działa z uprawnieniami osoby, która go podłączyła. Takie połączenie oferują dziś Close, HubSpot, Attio, folk, Breakcold, Pipedrive, Zoho CRM, Capsule i Customermates; beta Copper, tylko do odczytu, jest prywatna i na zaproszenie (sprawdzono 24 grudnia 2026); 23 grudnia 2026 na jego stronie nadal widniało „coming soon”, a własna wtyczka Salesforce dla Claude jest już ogólnie dostępna. Różnią je: plan potrzebny po obu stronach, to, do czego Claude ma dostęp (tylko do rekordów czy także do historii e-maili i czatów), to, czy może usuwać, i to, gdzie decydujesz, jakie działania może podjąć bez pytania.
 
 Poniżej znajdziesz uszeregowaną tabelę siedmiu CRM ze źródłami sprawdzonymi 10 listopada 2026, konfigurację w Claude i Claude Code, ważne ustawienia uprawnień oraz koszt dla małego zespołu. Customermates publikuje ten poradnik i występuje w nim jako jedna z opcji, we własnej oznaczonej sekcji.
 
@@ -76,9 +76,9 @@ Ten ranking publikuje Customermates i opiera go na trzech rzeczach, które podaj
 | 4 | [Attio](https://docs.attio.com/mcp/overview) | Oficjalny hostowany serwer MCP pod adresem `https://mcp.attio.com/mcp`, w Claude w sekcji Browse connectors, OAuth | Wyszukiwanie, odczyt, tworzenie i aktualizacja rekordów (osoby, firmy, szanse sprzedaży, obiekty niestandardowe), listy, notatki, zadania i komentarze; łączenie rekordów; usuwanie tylko zadań, komentarzy i zapisanych widoków, bez rekordów (sprawdzono 23 grudnia 2026). Czyta e-maile, spotkania i nagrania rozmów i nie wymienia narzędzia wysyłki. Zapisy proszą o potwierdzenie | Strona nie podaje planu dla konektora; jego narzędzie raportowania SQL nie jest we wszystkich planach | Settings › Connectors › Browse connectors, wyszukaj Attio, Install, zaloguj się |
 | 5 | [HubSpot](https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude) | Własny konektor HubSpot dla Claude, w Claude w sekcji Connectors | Podgląd, tworzenie i aktualizacja kontaktów, leadów, firm, szans sprzedaży, zgłoszeń, obiektów niestandardowych i zaangażowań (połączenia, spotkania, notatki, zadania, e-maile); faktury i rozmowy są tylko do odczytu; bez usuwania rekordów; zmiany zbiorcze po 10 rekordów | Wszystkie produkty i plany HubSpot. Claude: Pro, Max, Team lub Enterprise | Settings › Connectors, wybierz HubSpot, Connect, zaloguj się, wybierz uprawnienia. Bez dostępu Super Admin lub App Marketplace najpierw musi to zatwierdzić Super Admin |
 | 6 | [folk](https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude) | Hostowany serwer MCP folk pod adresem `https://mcp.folk.app/mcp`, OAuth, w Claude Desktop w sekcji Connectors | Wyszukiwanie i edycja osób, firm, grup, szans sprzedaży (obiekty niestandardowe), notatek, zadań i pól niestandardowych; odczyt zaimportowanej historii e-maili, kalendarza, WhatsApp i połączeń kontaktu; tworzenie i uruchamianie kampanii e-mail. [Strona narzędzi](https://developer.folk.app/mcp/tools) nie wymienia usuwania osób ani firm | Artykuły nie wymieniają planu folk ani Claude | Customize › Connectors, wyszukaj folk (albo dodaj adres URL), dokończ logowanie OAuth |
-| 7 | [Copper](https://www.copper.com/mcp) | Copper zapowiada oficjalny serwer MCP, zbudowany i hostowany przez Copper, tylko dla Claude. Jego strona zapowiadała betę na listopad 2026, a 23 grudnia 2026 nadal widniało „coming soon” z listą oczekujących | Najpierw tylko odczyt: Claude może patrzeć, ale nie zmieniać, z Twoim własnym loginem do Copper. Copper planuje dostęp do zapisu w wydaniu po becie | Nie ogłoszono: Copper poda dostępność i cenę przy publicznym wydaniu | Na razie nie ma czego podłączać; zapisz się na listę oczekujących na stronie Copper |
+| 7 | [Copper](https://www.copper.com/mcp) | Copper zapowiada oficjalny serwer MCP, zbudowany i hostowany przez Copper, tylko dla Claude. Beta jest prywatna i na zaproszenie (sprawdzono 24 grudnia 2026); 23 grudnia 2026 na stronie Copper nadal widniało „coming soon” z listą oczekujących | Najpierw tylko odczyt: Claude może patrzeć, ale nie zmieniać, z Twoim własnym loginem do Copper. Copper planuje dostęp do zapisu w wydaniu po becie | Nie ogłoszono: Copper poda dostępność i cenę przy publicznym wydaniu | Tylko na zaproszenie; zapisz się na listę oczekujących na stronie Copper |
 
-Copper jest na ostatnim miejscu, bo na razie nie ma czego podłączać. Konektory Copper od firm trzecich istnieją, ale strona samego Copper mówi, że większość z nich działa na kluczu API administratora, który ignoruje uprawnienia poszczególnych użytkowników.
+Copper jest na ostatnim miejscu, bo jego beta jest dostępna tylko na zaproszenie. Konektory Copper od firm trzecich istnieją, ale strona samego Copper mówi, że większość z nich działa na kluczu API administratora, który ignoruje uprawnienia poszczególnych użytkowników.
 
 ### Kiedy lepszy jest inny wiersz?
 
@@ -221,7 +221,7 @@ Tak, przez „Salesforce in Claude”, wtyczkę z partnerstwa Claudeforce międz
 </FaqItem>
 
 <FaqItem question="Czy Copper działa z Claude?">
-Jeszcze nie jako produkt, który można włączyć. Strona Copper zapowiada oficjalny serwer MCP dla Claude, zbudowany i hostowany przez Copper, jako betę tylko do odczytu na listopad 2026, a 23 grudnia 2026 nadal widniało „coming soon” z listą oczekujących. Dostęp do zapisu jest planowany w późniejszym wydaniu, a Copper nie ogłosił ceny. Konektory Copper od firm trzecich istnieją; Copper mówi, że większość z nich działa na kluczu API administratora, który ignoruje uprawnienia poszczególnych użytkowników.
+Tylko jeśli masz zaproszenie od Copper. Strona Copper zapowiada oficjalny serwer MCP dla Claude, zbudowany i hostowany przez Copper, a jego centrum pomocy opisuje go jako prywatną betę tylko do odczytu, na zaproszenie (sprawdzono 24 grudnia 2026); 23 grudnia 2026 na stronie nadal widniało „coming soon” z listą oczekujących. Dostęp do zapisu jest planowany w późniejszym wydaniu, a Copper nie ogłosił ceny. Konektory Copper od firm trzecich istnieją; Copper mówi, że większość z nich działa na kluczu API administratora, który ignoruje uprawnienia poszczególnych użytkowników.
 </FaqItem>
 
 <FaqItem question="Który CRM ma najlepszą integrację z Claude?">

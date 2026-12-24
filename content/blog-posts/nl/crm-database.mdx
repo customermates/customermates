@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar de blog
   by: door Benjamin Wagner
   date: 2026-01-12
-  updated: 2026-11-11
+  updated: 2026-12-24
   tags:
     - CRM database
     - Klantgegevens
@@ -75,12 +75,12 @@ De recordtypen laten zien waarvoor een CRM is gebouwd. Deze tabel vergelijkt all
 
 | CRM | Standaard recordtypen | Je eigen recordtypen |
 |---|---|---|
-| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Contacten en bedrijven als basisobjecten, plus deals, leads, tickets, producten, projecten, taken en nog veel meer | Eigen objecten, waarvoor een Enterprise-abonnement nodig is |
+| [HubSpot](https://knowledge.hubspot.com/records/understand-objects) | Contacten en bedrijven als basisobjecten, plus deals, leads, tickets, producten, projecten, taken en nog veel meer | Eigen objecten, waarvoor een Enterprise-abonnement nodig is, of Professional bij de abonnementen in euro |
 | [Salesforce](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) | Standaardobjecten zoals Account, Contact, Lead en Opportunity | Eigen objecten om informatie op te slaan die specifiek is voor je bedrijf of branche |
 | [Pipedrive](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) | Leads, deals, personen, organisaties, activiteiten, producten, projecten en mail | Het gelinkte artikel noemt geen eigen objecttype; Projecten is een add-on bij Growth en lagere abonnementen en standaard bij Premium en Ultimate |
 | Customermates | Contactpersonen, organisaties, deals, diensten en taken, allemaal vrij te hernoemen | Je eigen lijsten met getypeerde velden, relaties en berekende velden |
 
-Het patroon: HubSpot en Salesforce laten je eigen objecttypen toevoegen en configureren, bij HubSpot met een Enterprise-abonnement. De gegevensitems van Pipedrive blijven dicht bij het salesproces. Customermates start zonder lijsten: je maakt de lijsten aan die je nodig hebt en geeft elke een naam, zodat een lijst met contactpersonen in de hele werkruimte Klanten kan heten en een lijst met deals Projecten, en je ze later opnieuw kunt hernoemen.
+Het patroon: HubSpot en Salesforce laten je eigen objecttypen toevoegen en configureren, bij HubSpot met een Enterprise-abonnement, of Professional bij zijn abonnementen in euro. De gegevensitems van Pipedrive blijven dicht bij het salesproces. Customermates start zonder lijsten: je maakt de lijsten aan die je nodig hebt en geeft elke een naam, zodat een lijst met contactpersonen in de hele werkruimte Klanten kan heten en een lijst met deals Projecten, en je ze later opnieuw kunt hernoemen.
 
 ## Hoe Customermates de kernlijsten modelleert
 
@@ -144,7 +144,7 @@ Dit is het meest voorkomende ontwerpprobleem, en er zijn vier eerlijke antwoorde
 1. **Het beschrijft een bestaand record.** Een einddatum van een contract, een klantsegment, een LinkedIn-URL. Voeg een getypeerd aangepast veld toe aan dat recordtype.
 2. **Het is iets wat je verkoopt.** Zet het in de product- of dienstencatalogus en koppel het aan deals, zodat de dealwaarde volgt uit wat erin zit.
 3. **Het is tekst die je leest maar nooit filtert.** Vergadernotities, achtergrond, voorkeuren. Gebruik het veld voor notities.
-4. **Het heeft een eigen levenscyclus en relaties.** Panden, voertuigen, kandidaten, evenementen. Dat is een eigen object. HubSpot biedt ze bij Enterprise, Salesforce op zijn platform, en no-codedatabases zoals Airtable zijn eromheen gebouwd. In Customermates voeg je het toe als je eigen lijst in Datamodel, met eigen velden en relaties.
+4. **Het heeft een eigen levenscyclus en relaties.** Panden, voertuigen, kandidaten, evenementen. Dat is een eigen object. HubSpot biedt ze bij Enterprise (bij zijn abonnementen in euro vanaf Professional), Salesforce op zijn platform, en no-codedatabases zoals Airtable zijn eromheen gebouwd. In Customermates voeg je het toe als je eigen lijst in Datamodel, met eigen velden en relaties.
 
 ## Uitgewerkt voorbeeld: een CRM database voor een adviesbureau van vier personen
 
@@ -272,7 +272,7 @@ De gebruikelijke indeling is operationeel (het uitvoeren van sales-, service- en
 </FaqItem>
 
 <FaqItem question="Hoe sla ik gegevens op die niet passen in contactpersonen, bedrijven of deals?">
-Beschrijft het een bestaand record, voeg dan een getypeerd aangepast veld toe. Is het iets wat je verkoopt, gebruik dan de product- of dienstencatalogus. Wordt het alleen gelezen, gebruik dan notities. Heeft het een eigen levenscyclus en relaties, dan heb je eigen objecten nodig, die HubSpot bij Enterprise biedt en Salesforce op zijn platform; in Customermates voeg je er een eigen lijst voor toe.
+Beschrijft het een bestaand record, voeg dan een getypeerd aangepast veld toe. Is het iets wat je verkoopt, gebruik dan de product- of dienstencatalogus. Wordt het alleen gelezen, gebruik dan notities. Heeft het een eigen levenscyclus en relaties, dan heb je eigen objecten nodig, die HubSpot bij Enterprise biedt (bij zijn abonnementen in euro vanaf Professional) en Salesforce op zijn platform; in Customermates voeg je er een eigen lijst voor toe.
 </FaqItem>
 
 <FaqItem question="Wat kost een CRM database?">
@@ -280,4 +280,4 @@ Een spreadsheet of een zelf gehoste open-source CRM heeft geen licentiekosten, m
 </FaqItem>
 </Faq>
 
-Details van aanbieders gecontroleerd op 11 november 2026 bij de [objectdocumentatie van HubSpot](https://knowledge.hubspot.com/records/understand-objects) (laatst bijgewerkt op 2 oktober 2026), [Salesforce Trailhead over standaard- en eigen objecten](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) en het [artikel van Pipedrive over de organisatie van gegevens](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (laatst bijgewerkt op 23 september 2026).
+Details van aanbieders gecontroleerd op 11 november 2026 bij de [objectdocumentatie van HubSpot](https://knowledge.hubspot.com/records/understand-objects) (laatst bijgewerkt op 2 oktober 2026, opnieuw gecontroleerd op 24 december 2026 samen met de prijspagina van HubSpot in euro), [Salesforce Trailhead over standaard- en eigen objecten](https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro) en het [artikel van Pipedrive over de organisatie van gegevens](https://support.pipedrive.com/en/article/how-is-pipedrive-data-organized) (laatst bijgewerkt op 23 september 2026).

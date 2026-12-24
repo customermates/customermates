@@ -21,7 +21,7 @@ sections:
 
 hero:
   title: "Twenty-CRM-Alternative: Customermates im Vergleich"
-  description: "Twenty ist Open Source, Customermates ist quellverfügbar; Twentys eigene Anleitung deckt E-Mail- und Kalender-Sync ab. Customermates legt ab Pro zusätzlich LinkedIn, WhatsApp, Instagram und Telegram beim Kunden ab, und Mate entwirft die Antwort. Angaben zu Twenty: Stand 13. November 2026."
+  description: "Twenty ist Open Source, Customermates ist quellverfügbar; Twenty synchronisiert E-Mail und Kalender und bindet Chats über einzelne Apps an. Customermates legt ab Pro zusätzlich LinkedIn, WhatsApp, Instagram und Telegram beim Kunden ab, und Mate entwirft die Antwort. Angaben zu Twenty: Stand 24. Dezember 2026."
   buttonLeftText: "[[commercial.trial.days]] Tage kostenlos testen"
   buttonLeftHref: /auth/signup
   buttonRightText: Live-Demo ansehen
@@ -47,7 +47,7 @@ comparison:
     features:
       - name: Cloud-Preis pro Nutzer / Monat
         source: "Starter [[commercial.price.starter.monthly]], Pro [[commercial.price.pro.monthly]], Business [[commercial.price.business.monthly]]"
-        competitor: Pro 9 $ jährlich oder 12 $ monatlich abgerechnet, Organization 39 $ oder 52 $; Enterprise ab 50.000 $ pro Jahr
+        competitor: Pro 9 $ jährlich oder 12 $ monatlich abgerechnet, Organization 19 $ oder 25 $, Enterprise 39 $ oder 52 $
       - name: Zahlungsweise
         source: Nur monatlich
         competitor: Monatlich oder jährlich (jährlich mit 25 % Nachlass ausgewiesen)
@@ -70,7 +70,7 @@ comparison:
         competitor: Tabelle, Kanban, Kalender
       - name: Import und Export per Tabelle
         source: Import aus XLSX, XLS, CSV oder JSON, Export als XLSX oder JSON, je Liste
-        competitor: CSV, bis 20.000 Datensätze pro Export
+        competitor: CSV, bis 1 GB pro Export
   - title: Kommunikation
     features:
       - name: E-Mail
@@ -84,7 +84,7 @@ comparison:
         competitor: Google, Microsoft und CalDAV
       - name: LinkedIn, WhatsApp, Instagram, Telegram
         source: Einheitlicher Posteingang (ab Pro)
-        competitor: Nicht in der Twenty-Dokumentation; eine quelloffene App eines Drittanbieters ergänzt eine WhatsApp-Workflow-Aktion
+        competitor: LinkedIn ab Organization; WhatsApp, Instagram und Telegram als Twenty-Apps, 7 $ im Monat je Konto
   - title: KI & Zugriff
     features:
       - name: MCP-Server
@@ -101,7 +101,7 @@ comparison:
         competitor: Feld- und Zeilenebene ab Organization
       - name: Single Sign-On (SAML/OIDC)
         source: false
-        competitor: Organization-Tarif
+        competitor: Enterprise-Tarif; selbst gehostet ab Organization
 
 cta:
   action: Sie vergleichen Twenty und Customermates?
@@ -113,14 +113,14 @@ cta:
   hint: "✓ Keine Kreditkarte benötigt ✓ Erste [[commercial.trial.days]] Tage kostenlos"
 ---
 
-> Ob Customermates die bessere Twenty-CRM-Alternative für Sie ist, hängt vor allem davon ab, wo Ihre Kunden schreiben. Die Dokumentation von Twenty beschreibt die Synchronisierung von E-Mail und Kalender. Customermates holt ab Pro Gmail-, Outlook- und IMAP-Postfächer, LinkedIn, WhatsApp, Instagram und Telegram in einen Posteingang, direkt neben den Deal. Hängt Ihr Prozess an Single Sign-On, Berechtigungen auf Zeilenebene oder GraphQL, ist Twenty das bessere Produkt. Customermates veröffentlicht diesen Vergleich. Alle Angaben zu Twenty stammen von twenty.com, aus der Twenty-Dokumentation und dem GitHub-Repository, Stand 13. November 2026.
+> Ob Customermates die bessere Twenty-CRM-Alternative für Sie ist, hängt vor allem davon ab, wo Ihre Kunden schreiben. Twenty synchronisiert E-Mail und Kalender und bindet LinkedIn, WhatsApp, Instagram und Telegram über je eine App an. Customermates holt ab Pro Gmail-, Outlook- und IMAP-Postfächer, LinkedIn, WhatsApp, Instagram und Telegram in einen Posteingang, direkt neben den Deal. Hängt Ihr Prozess an Single Sign-On, Berechtigungen auf Zeilenebene oder GraphQL, ist Twenty das bessere Produkt. Customermates veröffentlicht diesen Vergleich. Alle Angaben zu Twenty stammen von twenty.com, aus der Twenty-Dokumentation und dem GitHub-Repository, Stand 24. Dezember 2026.
 
 ## Welches CRM zu welchem Team passt
 
 | Ihre Situation | Passt besser | Warum |
 |---|---|---|
 | Ihr Prozess braucht eigene Datensatztypen, etwa Immobilien, Beteiligungen oder Mandate | Twenty oder Customermates | Unbegrenzt eigene Objekte in jedem Twenty-Tarif; Customermates startet ohne Listen; Sie legen eigene an (Kontakte, Deals oder beliebige andere) |
-| Sie brauchen Single Sign-On per SAML/OIDC oder Berechtigungen auf Zeilenebene | Twenty Organization | Customermates bietet kein Single Sign-On, und seine Rollen greifen je Liste |
+| Sie brauchen Single Sign-On per SAML/OIDC oder Berechtigungen auf Zeilenebene | Twenty Enterprise; für Berechtigungen allein genügt Organization | Customermates bietet kein Single Sign-On, und seine Rollen greifen je Liste |
 | Entwickler sollen das CRM in TypeScript erweitern oder per GraphQL abfragen | Twenty | Dafür gibt es das Apps-Framework und die GraphQL-API; Customermates bietet REST, Webhooks und MCP |
 | Jede Person synchronisiert mehrere Postfächer und Kalender | Twenty | Unbegrenzt viele E-Mail- und Kalenderkonten pro Nutzer in jedem Tarif |
 | Sie suchen den niedrigsten Cloud-Preis pro Nutzer | Twenty Pro | 9 $ pro Nutzer und Monat, jährlich abgerechnet |
@@ -135,7 +135,7 @@ Twenty nennt sich auf GitHub „the open alternative to Salesforce, designed for
 
 **E-Mail und Kalender als Kommunikationsebene.** Twenty bindet Google- und Microsoft-Konten direkt an, alle anderen Anbieter über IMAP, SMTP und CalDAV, mit unbegrenzt vielen Konten pro Nutzer. Für jedes Konto legen Sie fest, was das Team sieht: nur Metadaten, Betreff und Metadaten oder den vollständigen Inhalt.
 
-**Zugriffsrechte für wachsende Teams.** Organization (39 $ pro Nutzer und Monat, jährlich abgerechnet) ergänzt Berechtigungen auf Feld- und Zeilenebene, Single Sign-On per SAML/OIDC, eine eigene Domain und bevorzugten Support. Enterprise beginnt bei 50.000 $ pro Jahr und bringt Single-Tenant-Isolation, IP-Freigabelisten und SCIM-Provisionierung.
+**Zugriffsrechte für wachsende Teams.** Organization (19 $ pro Nutzer und Monat, jährlich abgerechnet) ergänzt Berechtigungen auf Feld- und Zeilenebene und eine eigene Domain. Enterprise (39 $) bringt Single Sign-On per SAML/OIDC, SCIM-Provisionierung, IP-Freigabelisten und bevorzugten Support; Single-Tenant-Isolation kostet extra. Wer Twenty selbst hostet, bekommt Single Sign-On schon mit Organization.
 
 **KI und Schnittstellen.** Workflows und KI-Agenten sind in jedem Tarif enthalten. Twenty dokumentiert seinen MCP-Server für Twenty Cloud und für selbst gehostete Installationen. Claude, ChatGPT oder Cursor erreichen ihn unter `/mcp` auf der Adresse der jeweiligen Installation und melden sich per OAuth oder API-Schlüssel an. REST- und GraphQL-API sowie Webhooks gehören dazu.
 
@@ -145,20 +145,20 @@ Wenn das meiste davon zu Ihrer Arbeitsweise passt, ist Twenty die stärkere Wahl
 
 ## Warum Teams eine Twenty-Alternative suchen
 
-**Kunden schreiben nicht nur per E-Mail.** Der E-Mail- und Kalender-Leitfaden von Twenty nennt Google-, Microsoft- und IMAP/SMTP/CalDAV-Konten, aber keinen Chat-Kanal. Ein Drittanbieter, Next Page Technologies, hat eine quelloffene WhatsApp-Integration für Twenty-Workflows auf Basis der WhatsApp Cloud API von Meta veröffentlicht. Sie verschickt Nachrichten als Workflow-Schritt. Für LinkedIn, Instagram und Telegram nennt die Twenty-Dokumentation keinen Kanal. Für Beratungen und Agenturen, deren Kunden über WhatsApp oder LinkedIn antworten, entscheidet diese Lücke.
+**Kunden schreiben nicht nur per E-Mail.** Der E-Mail- und Kalender-Leitfaden von Twenty nennt Google-, Microsoft- und IMAP/SMTP/CalDAV-Konten, aber keinen Chat-Kanal. Chats kommen über eigene Twenty-Apps für LinkedIn, WhatsApp, Instagram und Telegram dazu: Die Gespräche stehen bei Person und Unternehmen, und Sie antworten direkt aus Twenty. LinkedIn-Nachrichten gehören zu Organization; die Apps für WhatsApp, Instagram und Telegram kosten 7 $ im Monat je verbundenem Konto. Für Beratungen und Agenturen, deren Kunden über WhatsApp oder LinkedIn antworten, entscheidet, ob eine App je Kanal genügt oder alle Kanäle in einem Posteingang liegen sollen.
 
 **Jemand muss das Datenmodell pflegen.** Die Flexibilität von Twenty setzt voraus, dass eine Person im Team Objekte, Felder, Ansichten und Workflows entwirft und aktuell hält. Ein Dienstleister mit fünf Leuten ohne diese Person fährt mit einem Modell, das fertig startet und nur dort erweitert wird, wo die eigene Arbeit abweicht, womöglich besser.
 
 ## Was fünf Personen pro Monat zahlen
 
-Preise am 13. November 2026 von der [Preisseite von Twenty](https://twenty.com/pricing) abgelesen. Twenty nennt US-Dollar (Pro 9 $ pro Nutzer und Monat bei jährlicher oder 12 $ bei monatlicher Zahlung, Organization 39 $ oder 52 $) und weist die jährliche Zahlung mit 25 % Nachlass gegenüber der monatlichen aus. Customermates wird monatlich in Euro abgerechnet.
+Preise am 24. Dezember 2026 von der [Preisseite von Twenty](https://twenty.com/pricing) abgelesen. Twenty nennt US-Dollar (Pro 9 $ pro Nutzer und Monat bei jährlicher oder 12 $ bei monatlicher Zahlung, Organization 19 $ oder 25 $) und weist die jährliche Zahlung mit 25 % Nachlass gegenüber der monatlichen aus. Customermates wird monatlich in Euro abgerechnet.
 
 | Tarif für fünf Personen | Pro Monat |
 |---|---|
 | Twenty Pro, jährlich abgerechnet | 45 $ |
-| Twenty Organization, jährlich abgerechnet | 195 $ |
+| Twenty Organization, jährlich abgerechnet | 95 $ |
 | Twenty Pro, monatlich abgerechnet | 60 $ |
-| Twenty Organization, monatlich abgerechnet | 260 $ |
+| Twenty Organization, monatlich abgerechnet | 125 $ |
 | Customermates Starter | [[commercial.price.starter.monthly.seats.5]] |
 | Customermates Pro | [[commercial.price.pro.monthly.seats.5]] |
 | Customermates Business | [[commercial.price.business.monthly.seats.5]] |
@@ -212,7 +212,7 @@ Jede der fünf Personen hat eine eigene Routine für die Nachfass-Runde am Monta
 > Jeden Montag um 8:00 Uhr: meine Chancen in der Phase „Angebot“ suchen, bei denen der Kontakt seit zehn Tagen nicht geschrieben hat. Für jede einen kurzen Nachfass-Entwurf in meinem letzten Gespräch mit diesem Kontakt speichern. Nichts senden. Die Chancen in der Zusammenfassung des Laufs auflisten.
 
 <Steps>
-  <Step title="Jede Ansicht aus Twenty exportieren">Öffnen Sie People, Companies und Opportunities, blenden Sie alle Felder ein, die Sie behalten möchten, und wählen Sie im ⋮-Menü „Export view“. Twenty schreibt eine CSV-Datei mit den sichtbaren Spalten und gefilterten Datensätzen, bis zu 20.000 Datensätze pro Export, ohne Dateianhänge und Bilder. Ob Notizen oder Aufgaben mitkommen, sagt der Leitfaden nicht, prüfen Sie es also mit einem Testexport.</Step>
+  <Step title="Jede Ansicht aus Twenty exportieren">Öffnen Sie People, Companies und Opportunities, blenden Sie alle Felder ein, die Sie behalten möchten, und wählen Sie im ⋮-Menü „Export view“. Twenty schreibt eine CSV-Datei mit den sichtbaren Spalten und gefilterten Datensätzen, bis zu 1 GB pro Export, ohne Dateianhänge und Bilder. Notizen und Aufgaben lassen sich laut Twentys Export-FAQ ebenfalls exportieren, jede Objektart für sich.</Step>
   <Step title="Dateien unverändert lassen">Customermates nimmt CSV-Dateien an, es gibt also nichts umzuwandeln. Eine Datei fasst derzeit bis zu 10 MB und ein Blatt bis zu 5.000 Zeilen, größere Exporte teilen Sie also auf.</Step>
   <Step title="Den Workspace vorbereiten">Benennen Sie Deals im Datenmodell in Chancen um, legen Sie eigene Felder für die Eigenschaften an, die Sie behalten, und richten Sie das Phasenfeld mit seinen Wahrscheinlichkeiten ein.</Step>
   <Step title="Je Liste einzeln importieren">Wählen Sie „Weitere Aktionen“, dann „Aus Datei hinzufügen“. Importieren Sie zuerst Organisationen, dann Kontakte, dann Chancen. Verknüpfungsspalten finden Datensätze über den Namen, neue Kontakte brauchen Vor- und Nachnamen, und eine Notizspalte füllt die Notizen des Datensatzes. Die [Anleitung zu Datensätzen](/docs/app-records) nennt alle Regeln.</Step>
@@ -221,17 +221,17 @@ Jede der fünf Personen hat eine eigene Routine für die Nachfass-Runde am Monta
 
 ## Weitere Twenty-Alternativen
 
-Customermates veröffentlicht diese Liste. Preise und Funktionen stammen von den Seiten der Anbieter, Stand 13. November 2026.
+Customermates veröffentlicht diese Liste. Preise und Funktionen stammen von den Seiten der Anbieter, Stand 24. Dezember 2026.
 
 - **EspoCRM** passt zu Teams, die ein selbst gehostetes Open-Source-CRM mit eigenen Entitäten suchen. Es steht unter der AGPLv3, läuft mit PHP und MySQL, MariaDB oder PostgreSQL und lässt sich mit Docker oder per Skript installieren. Gehostete Tarife beginnen bei 12,90 € pro Nutzer und Monat, mit mindestens drei Nutzern. Mehr im [Vergleich mit EspoCRM](/compare/espocrm-alternative).
-- **Attio** passt zu Teams, die eigene Objekte in einem gehosteten Produkt wollen. Die Zahl der Objekte ist je Tarif begrenzt: bis zu 3 in Free, 5 in Plus, 12 in Pro und unbegrenzt in Ultra (früher Enterprise). Der kostenlose Tarif deckt drei Nutzer ab. Der Preis gilt pro Workspace mit einem enthaltenen Nutzer: Plus kostet 45 € im Monat (35 € bei Jahreszahlung) und Pro 110 € (85 €), dazu 39 € (31 €) und 93 € (74 €) je Zusatznutzer. Mehr im [Vergleich mit Attio](/compare/attio-alternative).
+- **Attio** passt zu Teams, die eigene Objekte in einem gehosteten Produkt wollen. Es gibt sie ab Pro, dort bis zu 12 Objekte, Standardobjekte eingerechnet, und unbegrenzt in Ultra (früher Enterprise). Der kostenlose Tarif deckt drei Nutzer ab. Der Preis gilt pro Workspace mit einem enthaltenen Nutzer: Plus kostet 45 € im Monat (35 € bei Jahreszahlung) und Pro 110 € (85 €), dazu 39 € (31 €) und 93 € (74 €) je Zusatznutzer. Mehr im [Vergleich mit Attio](/compare/attio-alternative).
 - **folk** passt zu Teams, die von Beziehungen leben und auf LinkedIn akquirieren. Standard kostet 30 $ pro Mitglied und Monat, jährlich abgerechnet 24 $, mit LinkedIn-Erweiterung, Synchronisierung von E-Mail, Kalender und WhatsApp, Anreicherung von Kontaktdaten und E-Mail-Kampagnen. Eigene Objekte und Deals gibt es erst in Premium für 60 $, jährlich abgerechnet 48 $. Mehr im [Vergleich mit folk](/compare/folk).
 
 ## Häufig gestellte Fragen
 
 <Faq>
 <FaqItem question="Ist Twenty CRM kostenlos?">
-Den Open-Source-Kern von Twenty selbst zu hosten ist kostenlos. Twenty Cloud beginnt mit Pro bei 9 $ pro Nutzer und Monat, jährlich abgerechnet (12 $ bei monatlicher Zahlung), Organization kostet 39 $ (52 $ monatlich); für beide gibt es 30 Tage Testphase ohne Kreditkarte. Customermates Cloud hat einen kostenlosen Tarif für [[commercial.limit.free.maxMembers]] Person und [[commercial.limit.free.maxRecords]] Datensätze, ohne Posteingang, Mate und Routinen, eine Testphase von [[commercial.trial.days]] Tagen und eine selbst hostbare Community Edition ohne Lizenzgebühr für das eigene Unternehmen.
+Den Open-Source-Kern von Twenty selbst zu hosten ist kostenlos. Twenty Cloud beginnt mit Pro bei 9 $ pro Nutzer und Monat, jährlich abgerechnet (12 $ bei monatlicher Zahlung), Organization kostet 19 $ (25 $ monatlich); für beide gibt es 30 Tage Testphase ohne Kreditkarte. Customermates Cloud hat einen kostenlosen Tarif für [[commercial.limit.free.maxMembers]] Person und [[commercial.limit.free.maxRecords]] Datensätze, ohne Posteingang, Mate und Routinen, eine Testphase von [[commercial.trial.days]] Tagen und eine selbst hostbare Community Edition ohne Lizenzgebühr für das eigene Unternehmen.
 </FaqItem>
 
 <FaqItem question="Eignet sich Twenty für kleine Teams?">
@@ -239,7 +239,7 @@ Ja, wenn im Team jemand gern das Datenmodell gestaltet oder ein Entwickler mithi
 </FaqItem>
 
 <FaqItem question="Unterstützt Twenty WhatsApp oder LinkedIn?">
-Nicht laut der eigenen Dokumentation, die E-Mail und Kalender beschreibt. Eine App des Drittanbieters Next Page Technologies bietet eine quelloffene WhatsApp-Integration, die aus Twenty-Workflows heraus Nachrichten über die WhatsApp Cloud API von Meta verschickt. Customermates hat WhatsApp, LinkedIn, Instagram und Telegram in Customermates Cloud ab Pro im einheitlichen Posteingang.
+Ja, über einzelne Apps. LinkedIn-Nachrichten gehören zum Tarif Organization, und Twentys eigene Apps für WhatsApp, Instagram und Telegram kosten 7 $ im Monat je verbundenem Konto. Die Gespräche stehen bei Person und Unternehmen, und Sie antworten direkt aus Twenty. Customermates hat WhatsApp, LinkedIn, Instagram und Telegram in Customermates Cloud ab Pro im einheitlichen Posteingang.
 </FaqItem>
 
 <FaqItem question="Hat Twenty einen MCP-Server?">
@@ -255,4 +255,4 @@ Twenty Cloud läuft laut den rechtlichen FAQ von Twenty auf AWS-Servern in Frank
 </FaqItem>
 </Faq>
 
-Angaben zu Wettbewerbern am 13. November 2026 geprüft anhand von Twentys [Preisseite](https://twenty.com/pricing), [E-Mail- und Kalender-Leitfaden](https://docs.twenty.com/user-guide/calendar-emails/overview), [Export-Leitfaden](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), [Docker-Compose-Leitfaden](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), [rechtlichen FAQ](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), [Lizenz](https://github.com/twentyhq/twenty/blob/main/LICENSE), [GitHub-Repository](https://github.com/twentyhq/twenty) und [Repository der WhatsApp-App von Next Page Technologies](https://github.com/nextpagetech/twenty-whatsapp) sowie anhand von [EspoCRMs Preisseite](https://www.espocrm.com/cloud/) und [Repository](https://github.com/espocrm/espocrm), [Attios Preisseite](https://attio.com/pricing) und [folks Preisseite](https://www.folk.app/pricing). Die [MCP-Dokumentation von Twenty](https://docs.twenty.com/user-guide/ai/capabilities/mcp) wurde am 23. Dezember 2026 gelesen.
+Angaben zu Wettbewerbern am 24. Dezember 2026 geprüft anhand von Twentys [Preisseite](https://twenty.com/pricing), [E-Mail- und Kalender-Leitfaden](https://docs.twenty.com/user-guide/calendar-emails/overview), [Export-Leitfaden](https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data), [Docker-Compose-Leitfaden](https://docs.twenty.com/developers/self-host/capabilities/docker-compose), [rechtlichen FAQ](https://docs.twenty.com/user-guide/legal/how-tos/legal-faq), [MCP-Dokumentation](https://docs.twenty.com/user-guide/ai/capabilities/mcp), [Lizenz](https://github.com/twentyhq/twenty/blob/main/LICENSE), [GitHub-Repository](https://github.com/twentyhq/twenty) und [eigenen Apps in diesem Repository](https://github.com/twentyhq/twenty/tree/main/packages/twenty-apps/public) sowie anhand von [EspoCRMs Preisseite](https://www.espocrm.com/cloud/) und [Repository](https://github.com/espocrm/espocrm), [Attios Preisseite](https://attio.com/pricing) und [folks Preisseite](https://www.folk.app/pricing).
