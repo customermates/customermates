@@ -1,3 +1,4 @@
+import type { GetCompanyWidgetsRepo } from "./get-company-widgets.repo";
 import type { CompanyWidget } from "./widget.schema";
 
 import { CompanyWidgetsResultSchema } from "./widget.schema";
@@ -6,10 +7,6 @@ import { AuthenticatedInteractor } from "@/core/base/authenticated-interactor";
 import { TenantInteractor } from "@/core/decorators/tenant-interactor.decorator";
 import { AllowInDemoMode } from "@/core/decorators/allow-in-demo-mode.decorator";
 import { ValidateOutput } from "@/core/decorators/validate-output.decorator";
-
-export abstract class GetCompanyWidgetsRepo {
-  abstract getCompanyWidgets(): Promise<CompanyWidget[]>;
-}
 
 @AllowInDemoMode
 @TenantInteractor()

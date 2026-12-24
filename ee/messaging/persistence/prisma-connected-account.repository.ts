@@ -4,7 +4,7 @@ import { accountUpdateData, sharedAccountUpdateData, type AccountUpdate } from "
 
 import type { GetMyConnectedAccountsRepo } from "../connect/get-my-connected-accounts.repo";
 import type { RefreshConnectedAccountStatusesRepo } from "../connect/refresh-connected-account-statuses.repo";
-import type { CountChannelsNeedingActionRepo } from "../connect/count-channels-needing-action.interactor";
+import type { CountChannelsNeedingActionRepo } from "../connect/count-channels-needing-action.repo";
 import type { CreateHostedAuthLinkRepo } from "../connect/create-hosted-auth-link.repo";
 import type { ThreadAccountOwnersRepo } from "../inbox/thread-account-owners.repo";
 import type { MoveEmailThreadAccountRepo } from "../inbox/move-email-thread-account.repo";
