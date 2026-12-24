@@ -582,6 +582,8 @@ describe("NavigationSwitch account-state refresh", () => {
     expect(scrollport?.className).toContain("[--table-sticky-top:4rem]");
     expect(scrollport?.className).toContain("[--toc-sticky-top:4rem]");
     expect(scrollport?.className).toContain("[--toc-anchor-offset:5rem]");
+    expect(main?.classList.contains("[&_:focus-visible]:scroll-mt-19")).toBe(true);
+    expect(main?.classList.contains("xl:[&_:focus-visible]:scroll-mt-17")).toBe(true);
 
     if (scrollport) scrollport.scrollTop = 480;
     state.pathname = "/auth/signup";
