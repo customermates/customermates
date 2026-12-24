@@ -153,7 +153,7 @@ export class AutomationBuilderStore extends BaseModalStore<AutomationDraft> {
   private openGeneration = 0;
 
   constructor(rootStore: RootStore) {
-    super(rootStore, BLANK_DRAFT, Resource.routines);
+    super(rootStore, BLANK_DRAFT, Resource.routines, { register: false });
 
     makeObservable(this, {
       context: observable.ref,

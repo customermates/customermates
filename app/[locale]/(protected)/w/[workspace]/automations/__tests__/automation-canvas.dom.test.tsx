@@ -79,7 +79,6 @@ const RUNTIMES: AgentRuntimeAvailability = {
 
 function makeStore({ canManage = true, webhooks = [] as [] | null } = {}) {
   const store = new AutomationBuilderStore({
-    registerModalStore: vi.fn(),
     userStore: { user: { id: "u", role: { isSystemRole: false } }, can: vi.fn(() => canManage) },
     localeStore: { getTranslation: (key: string) => key },
   } as unknown as RootStore);
@@ -269,7 +268,6 @@ describe("the automation canvas", () => {
 
   it("starts a blank automation with the default trigger counted and the common next steps offered", () => {
     const store = new AutomationBuilderStore({
-      registerModalStore: vi.fn(),
       userStore: { user: { id: "u", role: { isSystemRole: false } }, can: vi.fn(() => true) },
       localeStore: { getTranslation: (key: string) => key },
     } as unknown as RootStore);

@@ -117,6 +117,11 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/automations/components/automat
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/automations/components/automation-builder-modal", () => ({
   AutomationBuilderModal: () => null,
 }));
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/automations/components/automation-builder.store", () => ({
+  AutomationBuilderStore: vi.fn(function automationBuilderStore() {
+    return { openForCreate: harness.builderCreate, openForRule: harness.builderRule };
+  }),
+}));
 
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/role/role-modal", () => ({
   RoleModal: () => createElement("div", { "data-role-modal": true }),
@@ -232,11 +237,6 @@ function setRoot(key: string, value: Store, extras: Record<string, unknown> = {}
     routineModalStore: {
       openForCreate: harness.routineCreate,
       openForEdit: harness.routineEdit,
-    },
-    automationBuilderStore: {
-      openForCreate: harness.builderCreate,
-      openForRule: harness.builderRule,
-      close: vi.fn(),
     },
     webhookModalStore: { allows: () => false, openWith: harness.webhookOpen, add: harness.webhookAdd },
     [key]: value,
