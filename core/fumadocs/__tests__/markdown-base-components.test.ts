@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -30,5 +30,15 @@ describe("inline link appearance", () => {
     expect(html).toContain("inline-link");
     expect(html).not.toContain("text-primary");
     expect(html).not.toContain("decoration-current");
+  });
+});
+
+describe("long texts", () => {
+  it.each(["p", "ul", "ol"] as const)("sets <%s> in the same size, line height and measure", (tag) => {
+    const Text = markdownBaseComponents[tag] as (props: HTMLAttributes<HTMLElement>) => ReactNode;
+
+    expect(renderToStaticMarkup(createElement(Text, null, "Text"))).toBe(
+      `<${tag} class="max-w-[59ch] text-base/7">Text</${tag}>`,
+    );
   });
 });

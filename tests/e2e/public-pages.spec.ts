@@ -555,6 +555,31 @@ test.describe("blog post", () => {
   });
 });
 
+test.describe("long text", () => {
+  test("is set in 16/28 without tracking and in lines of about 75 characters, in lists too", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 1440, height: 900 });
+      for (const path of ["/blog/ai-crm", "/privacy", "/docs/app-records"]) {
+        await page.goto(publicPath(path));
+        for (const part of ["p", "ul > li"]) {
+          const text = page.locator(`main .prose > ${part}`).first();
+          await expect(text, `${path}, ${part}`).toHaveCSS("font-size", "16px");
+          await expect(text, `${path}, ${part}`).toHaveCSS("line-height", "28px");
+          await expect(text, `${path}, ${part}`).toHaveCSS("letter-spacing", "normal");
+          expect((await text.boundingBox())!.width, `${path}, ${part}`).toBeLessThan(610);
+        }
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("pricing comparison table", () => {
   test("keeps the featured header cell square and opaque so pinned rows never show past its rounded frame", async ({
     browser,

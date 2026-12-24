@@ -164,7 +164,6 @@ describe("public acquisition UI contract", () => {
     const article = source("components/marketing/landing-article.tsx");
     expect(article).not.toContain('tone="canvas"');
     expect(article).toContain("mx-auto max-w-[96ch]");
-    expect(article).toContain("[&>p]:max-w-[82ch]");
     expect(article).toContain("lg:mx-0 lg:max-w-none");
     expect(article).toContain("prose-headings:font-semibold");
     expect(article).toContain(
@@ -173,6 +172,9 @@ describe("public acquisition UI contract", () => {
     expect(article).toContain("[--toc-sticky-top:5.5rem]");
     expect(article).toContain("[--toc-anchor-offset:5.5rem]");
     expect(article).not.toContain("shadow-sm");
+
+    for (const frame of [article, source("app/[locale]/(static)/components/legal-mdx-page.tsx")])
+      expect(frame).not.toMatch(/ (?:text|leading)-/u);
 
     for (const route of [
       "app/[locale]/(static)/features/[slug]/page.tsx",
