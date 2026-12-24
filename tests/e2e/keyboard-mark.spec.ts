@@ -1,19 +1,19 @@
-import type { Locator, Page } from "@playwright/test";
+import type { Locator } from "@playwright/test";
 
 import { presetId } from "../../features/records/crm-preset";
 import { createRecord } from "./api";
 import { companyPath } from "./app-paths";
+import { addFromConfigure, openConfigure } from "./configure";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { unclearKeyboardMarks } from "./layout-checks";
 import { openMenu } from "./sidebar";
 import { expectHydrated } from "./workspace-switching";
 
-const LINE_REACH = 4;
 const RING_INSIDE = /0px 0px 0px 3px inset/u;
 
-async function reachWithKeyboard(page: Page, control: Locator) {
-  await page.keyboard.press("Shift");
-  await control.focus();
+/** After a click Safari and Firefox take a focus from a script for one of the mouse, unless the script says otherwise. */
+async function reachWithKeyboard(control: Locator) {
+  await control.evaluate((element: HTMLElement) => element.focus({ focusVisible: true } as FocusOptions));
 }
 
 async function expectLine(control: Locator, { width, offset }: { width: string; offset: string }) {
@@ -43,24 +43,10 @@ async function expectNoMark(control: Locator) {
 }
 
 /** Reaches a filled control as the keyboard does and expects the whole line around it. */
-async function expectKeyboardLine(page: Page, control: Locator) {
-  await reachWithKeyboard(page, control);
+async function expectKeyboardLine(control: Locator) {
+  await reachWithKeyboard(control);
   await expectLine(control, { width: "2px", offset: "2px" });
-
-  const cuttingEdges = await control.evaluate((element, reach) => {
-    const box = element.getBoundingClientRect();
-    const edges: string[] = [];
-    for (let above = element.parentElement; above && above !== document.body; above = above.parentElement) {
-      const style = getComputedStyle(above);
-      const frame = above.getBoundingClientRect();
-      const across =
-        style.overflowX !== "visible" && (box.left - reach < frame.left || box.right + reach > frame.right);
-      const down = style.overflowY !== "visible" && (box.top - reach < frame.top || box.bottom + reach > frame.bottom);
-      if (across || down) edges.push(`${above.tagName.toLowerCase()} ${above.className}`);
-    }
-    return edges;
-  }, LINE_REACH);
-  expect(cuttingEdges, "the edges that cut the line").toEqual([]);
+  expect(await unclearKeyboardMarks(control)).toEqual({ reached: 1, unclear: [] });
 }
 
 test("the boxes, buttons and rows of a list show where the keyboard is", async ({ page, companyId }) => {
@@ -69,7 +55,7 @@ test("the boxes, buttons and rows of a list show where the keyboard is", async (
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "service")}`));
   const add = page.locator("#records-add");
   await expectHydrated(add);
-  await expectKeyboardLine(page, add);
+  await expectKeyboardLine(add);
   await page.keyboard.press("Enter");
   const drawer = page.getByRole("dialog", { name: "Service", exact: true });
   await drawer.getByRole("textbox", { name: "Name", exact: false }).fill("Marked service");
@@ -77,16 +63,16 @@ test("the boxes, buttons and rows of a list show where the keyboard is", async (
   await expect(drawer).not.toBeVisible();
 
   const box = page.getByRole("row").filter({ hasText: "Marked service" }).getByRole("checkbox");
-  await expectKeyboardLine(page, box);
+  await expectKeyboardLine(box);
   await page.keyboard.press("Space");
   await expect(box).toBeChecked();
-  await expectKeyboardLine(page, box);
-  await expectKeyboardLine(page, page.getByRole("checkbox", { name: "Select all rows", exact: true }));
+  await expectKeyboardLine(box);
+  await expectKeyboardLine(page.getByRole("checkbox", { name: "Select all rows", exact: true }));
 
   await page.locator("#mass-delete").click();
   const confirm = page.getByRole("alertdialog").locator("#confirm-delete");
   await expect(confirm).toBeEnabled();
-  await expectKeyboardLine(page, confirm);
+  await expectKeyboardLine(confirm);
   await page.keyboard.press("Escape");
   await expect(confirm).toBeHidden();
 
@@ -94,7 +80,7 @@ test("the boxes, buttons and rows of a list show where the keyboard is", async (
   const row = page.locator("li[data-row-id]").filter({ hasText: "Marked service" });
   await expect(row).toBeVisible();
   const opener = row.getByRole("link", { name: "Marked service", exact: true });
-  await reachWithKeyboard(page, opener);
+  await reachWithKeyboard(opener);
   await expectKeyboardEdge(opener);
   expect(errors).toEqual([]);
 });
@@ -119,12 +105,15 @@ test("every control of a list and of a record shows one whole mark when the keyb
   );
 
   const list = `/records/${id("contact")}`;
-  for (const { place, width, path } of [
-    { place: "in a table", width: 1024, path: `${list}?viewMode=table` },
+  const onPhone = [
     { place: "in the rows of a phone", width: 390, path: list },
-    { place: "on a record", width: 1440, path: `${list}/${contact.recordId}` },
     { place: "on a record on a phone", width: 390, path: `${list}/${contact.recordId}` },
-  ]) {
+  ];
+  const onDesktop = [
+    { place: "in a table", width: 1024, path: `${list}?viewMode=table` },
+    { place: "on a record", width: 1440, path: `${list}/${contact.recordId}` },
+  ];
+  for (const { place, width, path } of test.info().project.use.isMobile ? onPhone : [...onPhone, ...onDesktop]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(companyPath(companyId, path));
     const main = page.locator("main");
@@ -143,11 +132,11 @@ test("a switch shows where the keyboard is, on and off", async ({ page, companyI
   const control = page.locator("#settings-general-public-links");
   await expectHydrated(control);
   const checked = await control.isChecked();
-  await expectKeyboardLine(page, control);
+  await expectKeyboardLine(control);
   await page.keyboard.press("Space");
   await expect(control).toBeChecked({ checked: !checked });
   await expect(control).toBeEnabled();
-  await expectKeyboardLine(page, control);
+  await expectKeyboardLine(control);
   expect(errors).toEqual([]);
 });
 
@@ -160,7 +149,7 @@ test("the calendar to jump to a date opens on its day, and one sees it", async (
   await page.keyboard.press("Enter");
   const day = page.locator('[role="grid"] [data-selected-single="true"]');
   await expect(day).toBeFocused();
-  await expectKeyboardLine(page, day);
+  await expectKeyboardLine(day);
   expect(errors).toEqual([]);
 });
 
@@ -175,9 +164,9 @@ test("a field, a select and its open list show where the keyboard is, also in th
   const select = page.getByRole("combobox").first();
   await expectHydrated(select);
   await expectNoMark(field);
-  await reachWithKeyboard(page, field);
+  await reachWithKeyboard(field);
   await expectKeyboardEdge(field);
-  await reachWithKeyboard(page, select);
+  await reachWithKeyboard(select);
   await expectKeyboardEdge(select);
 
   await page.keyboard.press("Enter");
@@ -190,10 +179,31 @@ test("a field, a select and its open list show where the keyboard is, also in th
   await page.emulateMedia({ forcedColors: "active" });
   await expect(field).toHaveCSS("outline-style", "none");
   for (const control of [select, field]) {
-    await reachWithKeyboard(page, control);
+    await reachWithKeyboard(control);
     await expect(control).toHaveCSS("outline-style", "solid");
     await expect(control, "wider than the border it lies on").toHaveCSS("outline-width", "2px");
   }
+  expect(errors).toEqual([]);
+});
+
+test("a long list of choices scrolls to its end while the chosen one at its start has the focus", async ({
+  page,
+  companyId,
+}) => {
+  const errors = collectPageErrors(page);
+  await page.setViewportSize({ width: 1024, height: 560 });
+  await openConfigure(page, presetId(companyId, "contact"));
+  await addFromConfigure(page, "Field");
+  await page.getByRole("dialog").getByRole("combobox", { name: "Value type", exact: true }).click();
+  await expect(page.getByRole("option", { selected: true })).toBeFocused();
+  const scrollToEnd = () =>
+    page.locator("[data-radix-select-viewport]").evaluate((list) => list.scrollTo(0, list.scrollHeight));
+  await scrollToEnd();
+  // The arrow at the top brings the chosen entry into view once more when it appears.
+  await expect(page.locator('[data-slot="select-scroll-up-button"]')).toBeVisible();
+  await scrollToEnd();
+  await expect(page.locator('[data-slot="select-scroll-down-button"]')).toBeHidden();
+  await expect(page.getByRole("option").last()).toBeInViewport();
   expect(errors).toEqual([]);
 });
 

@@ -79,7 +79,10 @@ export async function cutControls(scope: Locator): Promise<string[]> {
   });
 }
 
-/** Text in the scope's phone rows that leaves its row at the side, and names that run under the status beside them. */
+/**
+ * Text in the scope's phone rows that leaves its row at the side, and names that run under the status beside them. A
+ * chip keeps its text on one line and ends it with dots, so the chip itself counts.
+ */
 export async function spilledRowText(scope: Locator): Promise<string[]> {
   return scope.evaluate((root) => {
     const frameOf = (node: Node) => {
@@ -93,7 +96,7 @@ export async function spilledRowText(scope: Locator): Promise<string[]> {
       const { left, right } = row.getBoundingClientRect();
       const texts = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
       for (let text = texts.nextNode(); text; text = texts.nextNode()) {
-        const frame = frameOf(text);
+        const frame = text.parentElement!.closest('[data-slot="badge"]')?.getBoundingClientRect() ?? frameOf(text);
         const leaves = frame.left < left || frame.right > right;
         if (leaves && !text.parentElement!.closest(".sr-only")) spilled.add((text.textContent ?? "").slice(0, 60));
       }
@@ -114,30 +117,50 @@ const LEAST_TARGET = 24;
  */
 const REACHED_OTHERWISE = '[data-slot="column-resize-handle"], a[data-row-open]';
 
-/** Every link, button and box in view that takes a click in less than 24 by 24 px, the invisible area counted in. */
-export async function smallTargets(scope: Locator): Promise<string[]> {
+/**
+ * Counts the links, buttons and boxes in view and names those that take a click in less than 24 by 24 px, the invisible
+ * area counted in. What stands on the edge of a list and comes into view by scrolling on is left out.
+ */
+export async function smallTargets(scope: Locator): Promise<{ measured: number; small: string[] }> {
   return scope.evaluate(
     (root, { least, reachedOtherwise }) => {
+      const reach = least / 2 - 1;
+      const sizeOf = (control: Element) => {
+        const { left, top, width, height } = control.getBoundingClientRect();
+        return { width, height, x: left + width / 2, y: top + height / 2 };
+      };
       const takes = (control: Element, x: number, y: number) =>
         Boolean(control.contains(document.elementFromPoint(x, y)));
-      return [...root.querySelectorAll("a[href], button, [role=button]")]
-        .filter((control) => {
-          const box = control.getBoundingClientRect();
-          if (box.width <= 1 || box.height <= 1 || Math.min(box.width, box.height) >= least) return false;
-          const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
-          if (!takes(control, x, y) || control.matches(reachedOtherwise)) return false;
-          const reach = least / 2 - 1;
-          return ![
-            [x - reach, y],
-            [x + reach, y],
-            [x, y - reach],
-            [x, y + reach],
-          ].every(([left, top]) => takes(control, left, top));
-        })
-        .map((control) => {
-          const { width, height } = control.getBoundingClientRect();
-          return `${control.getAttribute("aria-label") || control.textContent} ${Math.round(width)}x${Math.round(height)}`;
-        });
+      const isScrolledOut = (control: Element) => {
+        const { y } = sizeOf(control);
+        for (let frame = control.parentElement; frame; frame = frame.parentElement) {
+          if (!/(auto|scroll)/u.test(getComputedStyle(frame).overflowY)) continue;
+          const { top, bottom } = frame.getBoundingClientRect();
+          const isAtEnd = frame.scrollTop + frame.clientHeight >= frame.scrollHeight - 1;
+          if ((y - reach < top && frame.scrollTop > 0) || (y + reach > bottom && !isAtEnd)) return true;
+        }
+        return false;
+      };
+      const inView = [...root.querySelectorAll("a[href], button, [role=button]")].filter((control) => {
+        const { width, height, x, y } = sizeOf(control);
+        const isShown = width > 1 && height > 1 && takes(control, x, y) && !isScrolledOut(control);
+        return isShown && !control.matches(reachedOtherwise);
+      });
+      const small = inView.filter((control) => {
+        const { width, height, x, y } = sizeOf(control);
+        const edges = [
+          [x - reach, y],
+          [x + reach, y],
+          [x, y - reach],
+          [x, y + reach],
+        ];
+        return Math.min(width, height) < least && !edges.every(([left, top]) => takes(control, left, top));
+      });
+      const described = (control: Element) => {
+        const { width, height } = sizeOf(control);
+        return `${control.getAttribute("aria-label") || control.textContent} ${Math.round(width)}x${Math.round(height)}`;
+      };
+      return { measured: inView.length, small: small.map(described) };
     },
     { least: LEAST_TARGET, reachedOtherwise: REACHED_OTHERWISE },
   );
@@ -148,14 +171,13 @@ const TAKES_THE_KEYBOARD =
 
 /**
  * Every control of the scope that does not show exactly one whole mark when the keyboard reaches it, going down the page
- * and back up. The mark is a line around the control itself or around the surface it stands for. It is not whole when a
- * box around it cuts it, unless the control is larger than that box, or when something else lies on its edge. A line
- * around an inline element that holds a box counts as none: browsers report it, but do not paint it. The control, or the
- * surface of an invisible one, is scrolled into view first, because browsers leave alone what is partly in view sideways.
- * Parts of a chart or a graph are left out, they draw a stroke of their own.
+ * and back up; the scope can also be one control. The mark is a line around the control itself or around the surface it
+ * stands for. It is not whole when a box around it cuts it, unless the control is larger than that box, or when something
+ * else lies on an edge that is in view. A line around an inline element that holds a box counts as none: browsers report
+ * it, but do not paint it. The control, or the surface of an invisible one, is scrolled into view first, because browsers
+ * leave alone what is partly in view sideways. Parts of a chart or a graph are left out, they draw a stroke of their own.
  */
 export async function unclearKeyboardMarks(scope: Locator): Promise<{ reached: number; unclear: string[] }> {
-  await scope.page().keyboard.press("Shift");
   return scope.evaluate((root, takesTheKeyboard) => {
     const lineWidth = (element: Element) => {
       const { outlineStyle, outlineWidth } = getComputedStyle(element);
@@ -182,6 +204,15 @@ export async function unclearKeyboardMarks(scope: Locator): Promise<{ reached: n
       }
       return null;
     };
+    const isInView = (element: Element, x: number, y: number) => {
+      for (let above = element.parentElement; above && above !== document.body; above = above.parentElement) {
+        const { left, top, right, bottom } = above.getBoundingClientRect();
+        const { overflowX, overflowY } = getComputedStyle(above);
+        if (overflowX !== "visible" && (x < left || x > right)) return false;
+        if (overflowY !== "visible" && (y < top || y > bottom)) return false;
+      }
+      return true;
+    };
     const paintsAt = (element: Element, x: number, y: number) => {
       const { backgroundColor, backgroundImage } = getComputedStyle(element);
       const { left, top, right, bottom } = element.getBoundingClientRect();
@@ -197,6 +228,7 @@ export async function unclearKeyboardMarks(scope: Locator): Promise<{ reached: n
         [x, box.top + 1],
         [x, box.bottom - 1],
       ]) {
+        if (!isInView(element, left, top)) continue;
         let above = document.elementFromPoint(left, top);
         if (element.parentElement?.contains(above)) continue;
         for (; above && !above.contains(element); above = above.parentElement)
@@ -215,13 +247,14 @@ export async function unclearKeyboardMarks(scope: Locator): Promise<{ reached: n
 
     (document.activeElement as HTMLElement | null)?.blur();
     const atRest = new Set(withLine());
-    const controls = [...root.querySelectorAll(takesTheKeyboard)].filter(
-      (control): control is HTMLElement => control instanceof HTMLElement && control.tabIndex >= 0,
+    const controls = [root, ...root.querySelectorAll(takesTheKeyboard)].filter(
+      (control): control is HTMLElement =>
+        control instanceof HTMLElement && control.matches(takesTheKeyboard) && control.tabIndex >= 0,
     );
     const reached = new Set<Element>();
     const unclear = new Set<string>();
     for (const control of [...controls, ...controls.toReversed()]) {
-      control.focus();
+      control.focus({ focusVisible: true } as FocusOptions);
       if (document.activeElement !== control) continue;
       reached.add(control);
       for (const change of document.getAnimations()) if (change instanceof CSSTransition) change.finish();

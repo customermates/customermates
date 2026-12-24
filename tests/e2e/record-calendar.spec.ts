@@ -145,7 +145,7 @@ test("a calendar view switches between month, week and agenda and opens a record
   page,
   errors,
 }, testInfo) => {
-  await openCalendar(page);
+  const calendar = await openCalendar(page);
   if (testInfo.project.name === "mobile") {
     await expect(page.locator('[data-calendar-mode="agenda"]')).toBeVisible();
     await expect(page.locator("[data-calendar-agenda-day]").first()).toBeVisible();
@@ -158,9 +158,11 @@ test("a calendar view switches between month, week and agenda and opens a record
     await page.getByRole("tab", { name: "Month" }).click();
     await expect(page.locator('[data-calendar-mode="month"]')).toBeVisible();
     await page.getByRole("button", { name: "Next month" }).click();
-    const today = page.getByRole("button", { name: "Today", exact: true });
-    await today.click();
-    expect(await smallTargets(today.locator("..")), "around Today").toEqual([]);
+    await page.getByRole("button", { name: "Today", exact: true }).click();
+    await expect(page.locator("[data-calendar-entry]").first()).toBeVisible();
+    const { measured, small } = await smallTargets(calendar);
+    expect(measured, "the arrows, Today and at least one entry").toBeGreaterThan(3);
+    expect(small).toEqual([]);
   }
   const entry = page.locator("[data-calendar-entry]").first();
   await expect(entry).toBeVisible();

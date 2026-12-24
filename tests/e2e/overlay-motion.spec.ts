@@ -14,9 +14,13 @@ test("overlays appear and go at once for people who have switched movement off",
       );
       await expect(parts.last()).toBeVisible();
       const moving = await parts.evaluateAll((elements) =>
-        elements
-          .filter((element) => getComputedStyle(element).animationName !== "none")
-          .map((element) => `${element.getAttribute("data-slot")}: ${getComputedStyle(element).animationName}`),
+        elements.flatMap((element) =>
+          ["closed", "open"].flatMap((state) => {
+            element.setAttribute("data-state", state);
+            const { animationName } = getComputedStyle(element);
+            return animationName === "none" ? [] : [`${element.getAttribute("data-slot")}, ${state}: ${animationName}`];
+          }),
+        ),
       );
       expect(moving).toEqual([]);
       await page.keyboard.press("Escape");

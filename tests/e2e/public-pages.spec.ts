@@ -253,6 +253,8 @@ function isFormerThirdPartyHost(url: string) {
 }
 
 test.describe("short facts under the buttons of a page", () => {
+  test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
+
   test("start no line with a separator on a phone", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {

@@ -303,8 +303,8 @@ for (const phone of PHONES) {
       for (const list of LISTS_WITH_COLUMNS)
         await test.step(list.name, async () => {
           await page.goto(pagePath(page, list.path));
+          await expect.soft(main.getByRole("table"), `${list.name}: tables`).toHaveCount(0);
           await expect.poll(() => recordRows(page).count(), list.name).toBeGreaterThanOrEqual(ENTRIES);
-          expect.soft(await main.getByRole("table").count(), `${list.name}: tables`).toBe(0);
           expect.soft(await spilledRowText(main), `${list.name}: outside its row`).toEqual([]);
         });
       expect(errors).toEqual([]);

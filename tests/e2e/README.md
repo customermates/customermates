@@ -21,7 +21,7 @@ Specs are the `*.spec.ts` files. The other files are shared helpers:
 | [views-menu.ts](views-menu.ts), [view-changes.ts](view-changes.ts), [view-sharing-helpers.ts](view-sharing-helpers.ts) | Saved views and sharing |
 | [configure.ts](configure.ts), [calculation-flow.ts](calculation-flow.ts) | Configure and the calculation editor |
 | [booking-pages.ts](booking-pages.ts) | Connected calendars, booking pages and bookings seeded straight into the database |
-| [layout-checks.ts](layout-checks.ts) | The audited viewport sizes and the checks that nothing pokes out sideways, that a finger can scroll to an element, that small controls take a click in an area of 24 px and that every control shows one whole mark when the keyboard reaches it |
+| [layout-checks.ts](layout-checks.ts) | The audited viewport sizes and the checks that nothing pokes out sideways, that no frame cuts a control, that the text of a phone row stays in its row, that a finger can scroll to an element, that small controls take a click in an area of 24 px and that every control shows one whole mark when the keyboard reaches it |
 | [popover-keyboard.ts](popover-keyboard.ts) | Opens a popover with the keyboard, walks through it and leaves it with Escape |
 | [sidebar.ts](sidebar.ts), [trash.ts](trash.ts), [agents-page.ts](agents-page.ts) | Sidebar, Trash and the agents page |
 | [browser-diagnostics.ts](browser-diagnostics.ts), [browser-noise.ts](browser-noise.ts) | The diagnostics every test fails on, and the browser noise they ignore |
