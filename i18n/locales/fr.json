@@ -16,7 +16,7 @@
   },
   "AccountRemovalReason": {
     "ownerInactive": "Propriétaire désactivé",
-    "planDowngrade": "Forfait rétrogradé",
+    "planDowngrade": "Passage à une formule inférieure",
     "subscriptionLapsed": "Abonnement expiré",
     "trialExpired": "Essai terminé",
     "workspaceDeleted": "Espace de travail supprimé"
@@ -871,8 +871,8 @@
       "noKey": "Aucune clé de fournisseur pour cette exécution",
       "ownerApiAccess": "Le rôle du propriétaire de l’automatisation n’autorise pas l’accès à l’API",
       "ownerInactive": "Le propriétaire de l’automatisation n’est plus actif",
-      "planApiAccess": "L’offre de l’espace de travail n’inclut pas l’accès à l’API",
-      "planRequired": "L’exécution d’agents sur votre propre clé n’est pas incluse dans le forfait actuel",
+      "planApiAccess": "La formule de l’espace de travail n’inclut pas l’accès à l’API",
+      "planRequired": "L’exécution d’agents sur votre propre clé n’est pas incluse dans la formule actuelle",
       "provider": "Le fournisseur a renvoyé une erreur ({code})",
       "queueExpired": "Aucun runner ni agent n’a pris l’exécution en charge en 15 minutes",
       "ruleInactive": "L’automatisation a été désactivée ou supprimée avant le début de l’exécution",
@@ -932,7 +932,7 @@
     "keysEmpty": "Aucune clé de fournisseur pour l’instant.",
     "keysTitle": "Clés de fournisseur",
     "modalTitle": "Ajouter une clé de fournisseur",
-    "planRequired": "L’exécution d’agents avec votre propre clé est incluse dans les forfaits payants.",
+    "planRequired": "L’exécution d’agents avec votre propre clé est incluse dans les formules payantes.",
     "providers": {
       "anthropic": "Anthropic",
       "google": "Google",
@@ -954,7 +954,7 @@
       "noKey": "Ajoutez une clé de fournisseur",
       "noRunner": "Aucun runner en ligne",
       "notConfigured": "Indisponible",
-      "plan": "Pas dans votre forfait",
+      "plan": "Pas dans votre formule",
       "selfHosted": "Nécessite le cloud"
     },
     "summary": {
@@ -971,11 +971,11 @@
     "keyLastUsed": "dernière utilisation {date}",
     "mate": {
       "description": "L’agent hébergé par Customermates. Ses exécutions utilisent les crédits IA de votre espace de travail.",
-      "notInPlan": "Votre offre n’inclut pas encore Mate.",
+      "notInPlan": "Votre formule n’inclut pas encore Mate.",
       "ready": "Mate est prêt pour les étapes d’agent de vos automatisations.",
-      "seePlans": "Voir les offres",
+      "seePlans": "Voir les formules",
       "selfHosted": "Mate fonctionne dans le cloud Customermates, il ne fait donc pas partie d’une instance auto-hébergée.",
-      "usage": "Offre et crédits"
+      "usage": "Formule et crédits"
     },
     "onlineCount": "{count} en ligne",
     "title": "Où s’exécutent les étapes d’agent"
@@ -999,7 +999,7 @@
     "sidebarDismiss": "Masquer",
     "stepAgent": "Connectez votre agent IA",
     "stepInbox": "Connectez votre boîte de réception",
-    "stepPlan": "Choisissez une offre"
+    "stepPlan": "Choisissez une formule"
   },
   "ApiKeyModal": {
     "addDescription": "Créez une clé pour votre propre intégration ou choisissez un client d’IA pour une configuration guidée.",
@@ -1159,7 +1159,7 @@
       "disabledByUser": "Désactivée.",
       "ownerInactive": "Désactivée, car son propriétaire n’est plus un membre actif.",
       "ownerMissing": "Désactivée, car elle n’a pas de propriétaire.",
-      "planPaused": "Désactivée, car le forfait autorise moins de règles actives. Elle se réactive dès que le forfait le permet."
+      "planPaused": "Désactivée, car la formule autorise moins d’automatisations actives. Elle se réactive dès que la formule le permet."
     },
     "effect": {
       "agent": "Demander à un agent",
@@ -1257,7 +1257,7 @@
         "noKey": "Aucune clé de fournisseur n’est encore enregistrée pour cet espace de travail.",
         "noRunner": "Vous n’avez pas encore de runner prêt. Les runners sont personnels : chaque membre ajoute le sien.",
         "notConfigured": "Cette façon d’exécuter un agent n’est pas encore configurée.",
-        "plan": "Votre offre n’inclut pas cette façon d’exécuter un agent.",
+        "plan": "Votre formule n’inclut pas cette façon d’exécuter un agent.",
         "selfHosted": "Mate est une fonction du Cloud et n’est pas disponible si vous hébergez Customermates vous-même."
       },
       "runner": "Runner",
@@ -1630,7 +1630,7 @@
     "pagePreviewHint": "Voici comment les visiteurs voient cette page. Les horaires suivent vos heures de travail ; les créneaux occupés de votre agenda ne comptent que sur la page publiée.",
     "pagePreviewLabel": "Aperçu",
     "pagePreviewTitle": "Votre page de réservation",
-    "panelLocked": "Les pages de réservation nécessitent une offre avec messagerie et l’accès à la boîte de réception.",
+    "panelLocked": "Les pages de réservation nécessitent une formule avec messagerie et l’accès à la boîte de réception.",
     "panelOwner": "Pages de réservation de {owner}",
     "panelTitle": "Pages de réservation",
     "panelUnavailable": "Indisponible",
@@ -1962,7 +1962,7 @@
       "agentJobNotFound": "L’ID de cette exécution d’agent est introuvable ou inaccessible.",
       "agentLimitReached": "Il ne reste pas assez de crédits IA pour lancer une autre demande.",
       "agentModelUnavailable": "Ce modèle de l’Assistant n’est pas disponible.",
-      "agentOwnKeyPlanRequired": "L’exécution d’agents avec votre propre clé d’IA est incluse dans les forfaits payants. Changez de forfait pour ajouter une clé.",
+      "agentOwnKeyPlanRequired": "L’exécution d’agents avec votre propre clé d’IA est incluse dans les formules payantes. Changez de formule pour ajouter une clé.",
       "agentProviderKeyInvalid": "Le fournisseur n’a pas accepté cette clé. Vérifiez que vous avez copié la clé en entier et qu’elle est active.",
       "agentProviderKeyNotFound": "Cette clé d’IA est introuvable dans cet espace de travail.",
       "agentProviderKeyUnreachable": "Le fournisseur n’a pas pu être joint pour vérifier cette clé. Réessayez dans un instant.",
@@ -1981,7 +1981,7 @@
       "automationRuleAdminRequired": "Seuls le propriétaire d’une automatisation ou un administrateur peuvent la désactiver ou la supprimer.",
       "automationRuleEditNotOwner": "Seul le propriétaire d’une automatisation peut la modifier ou l’activer.",
       "automationRuleInvalid": "Cette automatisation ne convient pas à l’espace de travail : une liste, un champ ou une relation qu’elle utilise est absent ou ne convient pas à son déclencheur ou à ses actions.",
-      "automationRuleLimitReached": "Votre forfait inclut {limit} automatisations actives. Changez de forfait (à partir de {price} par utilisateur et par mois) ou désactivez une autre automatisation.",
+      "automationRuleLimitReached": "Votre formule inclut {limit} automatisations actives. Changez de formule (à partir de {price} par utilisateur et par mois) ou désactivez une autre automatisation.",
       "automationRuleNotFound": "ID d’automatisation introuvable ou inaccessible.",
       "automationRuleOwnerIneligible": "Le propriétaire d’une automatisation doit être un membre actif de cet espace de travail.",
       "automationRuleRunCursorInvalid": "Ce lien de page de l’historique des exécutions n’est plus valide. Rechargez l’historique et réessayez.",
@@ -2160,7 +2160,7 @@
       "routineAiWorkPaused": "Customermates a suspendu le travail de l’IA. Les administrateurs de l’espace de travail ne peuvent pas le reprendre. Réessayez après sa reprise par Customermates.",
       "routineDeleteHasRunningRun": "Attendez la fin de l’exécution active avant de supprimer cette automatisation.",
       "routineEditNotOwner": "Seul le propriétaire peut modifier la configuration ou l’activation de cette automatisation.",
-      "routineLimitReached": "Votre forfait inclut {limit} automatisations planifiées par utilisateur. Changez de forfait pour augmenter cette limite.",
+      "routineLimitReached": "Votre formule inclut {limit} automatisations planifiées par utilisateur. Changez de formule pour augmenter cette limite.",
       "routineNotFound": "ID d’automatisation introuvable ou inaccessible.",
       "routineOwnerIneligible": "Le propriétaire de l’automatisation doit être un membre actif de cette entreprise.",
       "routineRunCursorInvalid": "Ce lien de page de l’historique des exécutions n’est plus valide. Rechargez l’historique et réessayez.",
@@ -2259,7 +2259,7 @@
       "workspaceDeleteBillingUnverified": "Nous n’avons pas pu vérifier la facturation de cet espace de travail auprès de Lemon Squeezy, rien n’a donc été supprimé. Réessayez dans quelques minutes.",
       "workspaceDeleteChannelsFailed": "Les comptes connectés de l’espace de travail n’ont pas pu être déconnectés, rien n’a donc été supprimé. Réessayez dans un instant.",
       "workspaceDeleteCheckoutPending": "Un paiement est en cours pour cet espace de travail. Annulez-le ou attendez qu’il se termine, puis supprimez l’espace de travail.",
-      "workspaceDeleteInvoiced": "Les espaces de travail avec un forfait facturé sont fermés par le support. Contactez le support pour supprimer cet espace de travail.",
+      "workspaceDeleteInvoiced": "Les espaces de travail avec une formule payée sur facture sont fermés par l’assistance. Contactez l’assistance pour supprimer cet espace de travail.",
       "workspaceDeleteNotCreator": "Seul l’administrateur qui a créé cet espace de travail peut le supprimer.",
       "workspaceDeletePlatformOperator": "Supprimer cet espace de travail ne laisserait aucun opérateur de la plateforme Customermates avec un compte actif : il ne peut donc pas être supprimé ici. Contactez le support Customermates.",
       "workspaceInvitationInvalid": "Ce lien d’invitation n’est pas valide ou a expiré. Demandez un nouveau lien.",
@@ -2270,7 +2270,7 @@
       "workspaceMemberPlatformOperator": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas quitter l’espace ni en être retiré ici. Contactez le support Customermates.",
       "workspaceMemberRemoveSelf": "Vous ne pouvez pas vous retirer vous-même d’un espace de travail. Quittez-le plutôt.",
       "workspaceNotFound": "Cet espace de travail est introuvable ou vous n’en êtes pas membre.",
-      "workspacePlanRequired": "Les clés API et les connexions MCP nécessitent une offre active pour cet espace de travail. Choisissez une offre pour les utiliser.",
+      "workspacePlanRequired": "Les clés API et les connexions MCP nécessitent une formule active pour cet espace de travail. Choisissez une formule pour les utiliser.",
       "workspaceSetupAnswerInvalid": "Cette réponse ne correspond pas à la question. Vérifiez-la et réessayez.",
       "workspaceSetupConflict": "La configuration de l’espace de travail est occupée par une autre étape. Rechargez-la et réessayez.",
       "workspaceSetupNotFound": "Aucune configuration n’a été trouvée pour cet espace de travail.",
@@ -2418,7 +2418,7 @@
         "ownerUserId": "Propriétaire",
         "participantContactId": "Enregistrements liés",
         "participants": "Participants",
-        "plan": "Forfait",
+        "plan": "Formule",
         "provider": "Fournisseur",
         "startsAt": "Commence le",
         "state": "État",
@@ -2678,7 +2678,7 @@
         "operator": "Opérateur",
         "owner": "Propriétaire",
         "permissions": "Autorisations",
-        "plan": "Forfait",
+        "plan": "Formule",
         "provider": "Fournisseur",
         "reason": "Motif",
         "role": "Rôle",
@@ -2754,7 +2754,7 @@
     "accountLimitReached": "Vous avez atteint la limite de comptes connectés de cette formule. Contactez-nous au sujet de la formule Enterprise pour un nombre illimité de comptes.",
     "agentChatDisabled": "L’assistant est temporairement indisponible.",
     "agentChatRequiresCloud": "L’assistant est disponible sur Customermates Cloud.",
-    "agentChatRequiresPlan": "L’assistant n’est pas disponible avec votre offre actuelle.",
+    "agentChatRequiresPlan": "Mate n’est pas disponible avec votre formule actuelle.",
     "agentChatRequiresSubscription": "Mate nécessite un abonnement actif ou un essai non expiré.",
     "alreadyExistsToastDescription": "Ce compte est déjà connecté par un membre de votre espace de travail. Demandez-lui de le partager avec l’espace de travail pour éviter les messages en double dans la boîte de réception.",
     "alreadyExistsToastTitle": "Compte déjà connecté",
@@ -3942,7 +3942,7 @@
       "failed": "Échec",
       "rejected_limit": "Refusée : trop volumineuse",
       "rejected_payload": "Refusée : corps non valide",
-      "rejected_plan": "Refusée : non incluse dans l’offre",
+      "rejected_plan": "Refusée : non incluse dans la formule",
       "rejected_signature": "Refusée : signature incorrecte",
       "updated": "Enregistrement mis à jour"
     },
@@ -4155,7 +4155,7 @@
         "inactive": "Votre accès à {workspace} est désactivé. Demandez à un administrateur de l’espace de travail de le réactiver.",
         "pending": "Votre demande pour rejoindre {workspace} est toujours en attente d’approbation. Connectez-vous à nouveau une fois qu’un administrateur l’aura approuvée.",
         "permission": "Votre rôle dans {workspace} n’autorise pas les connexions MCP. Une connexion via MCP nécessite l’accès en lecture Tous sur API et webhooks. Demandez-le à un administrateur de l’espace de travail.",
-        "plan": "{workspace} n’a pas d’abonnement actif. Connectez-vous à nouveau dès qu’il dispose d’une offre.",
+        "plan": "{workspace} n’a pas d’abonnement actif. Connectez-vous à nouveau dès qu’il dispose d’une formule.",
         "terms": "Les nouvelles conditions doivent être acceptées avant de connecter {workspace}. Ouvrez Customermates, acceptez-les, puis connectez-vous à nouveau."
       }
     },
@@ -4733,7 +4733,7 @@
       "allowance": "Définir l’allocation Enterprise de {name} à {value} crédits par utilisateur ? Cela s’applique à tout l’espace de travail.",
       "changes": "Enregistrer ces modifications pour {name} ? Elles s’appliquent à tout l’espace de travail.",
       "fileStorage": "Définir le stockage de fichiers Enterprise de {name} à {value} Go par utilisateur ? Cela s’applique à tout l’espace de travail.",
-      "plan": "Définir le forfait de {name} sur {value} ? Cela s’applique à tout l’espace de travail.",
+      "plan": "Définir la formule de {name} sur {value} ? Cela s’applique à tout l’espace de travail.",
       "subscription": "Définir le statut d’abonnement de {name} sur {value} ? Cela s’applique à tout l’espace de travail et ne contacte aucun prestataire de facturation.",
       "tags": "Définir les étiquettes de {name} sur {value} ? Cela s’applique à tout l’espace de travail.",
       "tagsCleared": "Supprimer toutes les étiquettes de {name} ? Cela s’applique à tout l’espace de travail.",
@@ -4846,7 +4846,7 @@
     "stillActive": "Toujours actif",
     "stillConnected": "Toujours connecté",
     "subscriptions": {
-      "summary": "{paying} espaces de travail sur {total} avec un abonnement paient actuellement : {lemonSqueezy} via Lemon Squeezy, {manual} en facturation manuelle. L’offre et l’abonnement indiquent l’état actuel."
+      "summary": "{paying} espaces de travail sur {total} avec un abonnement paient actuellement : {lemonSqueezy} via Lemon Squeezy, {manual} en facturation manuelle. La formule et l’abonnement indiquent l’état actuel."
     },
     "title": "Utilisation facturable"
   },
@@ -4867,7 +4867,7 @@
       "allowanceMissingShort": "Non défini",
       "base": "Allocation de base",
       "committed": "Utilisés et réservés",
-      "noneShort": "Aucun forfait",
+      "noneShort": "Aucune formule",
       "position": "{remaining} sur {limit}",
       "remaining": "Restants",
       "setAllowance": "Définir l’allocation",
@@ -4900,7 +4900,7 @@
       "hintContract": "Le tarif Enterprise contractuel, accordé à chaque membre actif chaque mois.",
       "hintMissing": "Enterprise tire son tarif d’une valeur contractuelle, et aucune n’est définie. Tous les membres sont bloqués tant que vous n’en définissez pas une.",
       "hintPlan": "{plan} inclut ce nombre de crédits pour chaque membre actif chaque mois.",
-      "hintTrial": "Pendant un essai, chaque membre actif reçoit ceci, quel que soit le forfait.",
+      "hintTrial": "Pendant un essai, chaque membre actif reçoit ceci, quelle que soit la formule.",
       "hintUnavailable": "Cet abonnement n’accorde aucun crédit dans son état actuel.",
       "label": "Crédits par utilisateur",
       "notSet": "Non défini",
@@ -5175,7 +5175,7 @@
     "builder": {
       "addQuestion": "Ajouter une question",
       "automationCount": "{count, plural, one {# automatisation} other {# automatisations}}",
-      "badgeNote": "Les formulaires de l’offre Free affichent « Créé avec Customermates ».",
+      "badgeNote": "Les formulaires créés avec la formule Free affichent « Créé avec Customermates ».",
       "blockingFields": "La liste exige {fields}, qu’un formulaire ne peut pas demander. Donnez-lui une valeur par défaut ou rendez-le facultatif. D’ici là, les visiteurs voient le formulaire comme indisponible et il ne peut pas être enregistré.",
       "consentDefault": "J'accepte que mes données soient enregistrées pour répondre à ma demande.",
       "consentEnabled": "Demander le consentement",
@@ -6753,7 +6753,7 @@
     "contactSupportCta": "Contacter l’assistance",
     "manualEnterpriseBillingDescription": "Votre espace de travail Enterprise est facturé manuellement. Contactez notre assistance pour rétablir l’accès, puis réessayez.",
     "retry": "Réessayer",
-    "selfServiceCheckoutDescription": "Votre espace de travail n’a plus d’abonnement actif. Choisissez une offre pour continuer à utiliser Customermates, ou contactez notre assistance si vous avez des questions.",
+    "selfServiceCheckoutDescription": "Votre espace de travail n’a plus d’abonnement actif. Choisissez une formule pour continuer à utiliser Customermates, ou contactez notre assistance si vous avez des questions.",
     "subtitle": "L’accès à l’espace de travail est suspendu",
     "supportEmailSubject": "Question sur l’abonnement",
     "title": "Abonnement requis"
@@ -6860,7 +6860,7 @@
       "cta": "Essai gratuit",
       "exportLabel": "Comment exporter",
       "movesLabel": "Ce qui est repris",
-      "note": "Votre agent ne modifie jamais l’outil que vous quittez. Il lit votre export, montre la correspondance des colonnes, attend votre confirmation et importe une liste à la fois. L’import lit les fichiers .xlsx et CSV jusqu’à 10 Mo et cinq mille lignes par feuille, et le plan Free contient [[commercial.limit.free.maxRecords]] enregistrements.",
+      "note": "Votre agent ne modifie jamais l’outil que vous quittez. Il lit votre export, montre la correspondance des colonnes, attend votre confirmation et importe une liste à la fois. L’import lit les fichiers .xlsx et CSV jusqu’à 10 Mo et cinq mille lignes par feuille, et la formule Free contient [[commercial.limit.free.maxRecords]] enregistrements.",
       "replacesLabel": "Remplace",
       "sectionLead": "Votre agent lit un export de l’outil que vous utilisez aujourd’hui et reconstruit les mêmes données dans votre espace de travail. Chaque kit indique ce qui est repris, comment exporter et ce qui reste de côté.",
       "sectionTitle": "Apportez vos données : kits de migration",
@@ -6966,7 +6966,7 @@
       "operationPending": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille jusqu’à la fin de la restauration en arrière-plan. Restaurez-les ensuite à nouveau.",
       "parentDeleted": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille car ce à quoi ils appartiennent est dans la corbeille. Restaurez-le d’abord.",
       "requiresRestore": "{count, plural, one {# élément reste} other {# éléments restent}} dans la corbeille car un élément dont ils ont besoin est dans la corbeille. Restaurez-le d’abord.",
-      "routineLimitReached": "{count, plural, one {# automatisation planifiée reste} other {# automatisations planifiées restent}} dans la corbeille car son propriétaire a déjà toutes les automatisations planifiées incluses dans son forfait."
+      "routineLimitReached": "{count, plural, one {# automatisation planifiée reste} other {# automatisations planifiées restent}} dans la corbeille car son propriétaire a déjà toutes les automatisations planifiées incluses dans sa formule."
     },
     "restored": "{count, plural, one {# élément restauré} other {# éléments restaurés}}",
     "restoredInBackground": "Restauré",
@@ -7419,7 +7419,7 @@
   "Workspaces": {
     "apiKeysScope": "Ces clés n’accèdent qu’à cet espace de travail.",
     "apiKeysScopeNamed": "Ces clés n’accèdent qu’à l’espace de travail {name}.",
-    "billingNote": "Chaque espace de travail a sa propre offre et ses propres sièges. Le premier espace de travail que vous créez inclut l’essai gratuit puis passe à la formule Free ; les suivants commencent par le choix d’une offre.",
+    "billingNote": "Chaque espace de travail a sa propre formule et ses propres sièges. Le premier espace de travail que vous créez inclut l’essai gratuit puis passe à la formule Free ; les suivants commencent par le choix d’une formule.",
     "branding": {
       "accentLabel": "Couleur d’accent",
       "accentPicker": "Choisir la couleur d’accent",
@@ -7441,7 +7441,7 @@
     "deleteBlocked": {
       "billingActive": "Cet espace de travail a encore un abonnement qui peut être facturé ou repris. Résiliez-le et attendez qu’il prenne fin, ou contactez le support.",
       "checkoutPending": "Un paiement est en cours pour cet espace de travail. Annulez-le ou attendez qu’il se termine, puis supprimez l’espace de travail.",
-      "invoiced": "Les espaces de travail avec un forfait facturé sont fermés par le support. Contactez le support pour supprimer cet espace de travail.",
+      "invoiced": "Les espaces de travail avec une formule payée sur facture sont fermés par l’assistance. Contactez l’assistance pour supprimer cet espace de travail.",
       "notAdmin": "Seul un administrateur peut supprimer cet espace de travail.",
       "notCreator": "Seul l’administrateur qui a créé cet espace de travail peut le supprimer.",
       "platformOperator": "Supprimer cet espace de travail ne laisserait aucun opérateur de la plateforme Customermates avec un compte actif : il ne peut donc pas être supprimé ici. Contactez le support Customermates."
@@ -7451,9 +7451,9 @@
     "deleteDescription": "Supprimez définitivement cet espace de travail et tout son contenu pour tous les membres.",
     "fallbackName": "Espace de travail",
     "firstPlan": {
-      "description": "{name} n’a pas encore d’offre. L’essai gratuit ne concerne que votre premier espace de travail : choisissez une offre pour commencer ici.",
-      "subtitle": "Chaque espace de travail a sa propre offre",
-      "title": "Choisissez une offre pour {name}"
+      "description": "{name} n’a pas encore de formule. L’essai gratuit ne concerne que votre premier espace de travail : choisissez une formule pour commencer ici.",
+      "subtitle": "Chaque espace de travail a sa propre formule",
+      "title": "Choisissez une formule pour {name}"
     },
     "leave": "Quitter l’espace de travail",
     "leaveConfirmDescription": "Vous perdez l’accès à ses enregistrements, à sa base de connaissances et à ses connexions, et vos clés API et connexions MCP associées cessent de fonctionner. Pour revenir, vous pourrez redemander à le rejoindre avec un lien d’invitation, et un administrateur devra approuver votre demande.",
@@ -7469,7 +7469,7 @@
     "nameDescription": "Tous les membres voient ce nom dans le menu de l’espace de travail.",
     "nameLabel": "Nom de l’espace de travail",
     "newTitle": "Nouvel espace de travail",
-    "noPlan": "Aucune offre",
+    "noPlan": "Aucune formule",
     "publicLinks": {
       "activeCount": "{count, plural, =0 {Aucun lien public actif} one {# lien public actif} other {# liens publics actifs}}",
       "allowed": "Liens publics autorisés",
