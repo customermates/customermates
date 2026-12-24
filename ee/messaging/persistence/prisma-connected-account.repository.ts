@@ -14,6 +14,7 @@ import type { ReconnectConnectedAccountRepo } from "../connect/reconnect-connect
 import type { SetConnectedAccountVisibilityRepo } from "../connect/set-connected-account-visibility.repo";
 import type { SetConnectedAccountSignatureRepo } from "../connect/set-connected-account-signature.repo";
 import type { AccountWebhookRepo } from "../webhooks/account/account-webhook.repo";
+import type { ListAccountIdsByUnipileIdUnscopedRepo } from "../webhooks/list-account-ids-by-unipile-id-unscoped.repo";
 import type { WebhookActivityRepo } from "../webhooks/relation/relation-webhook.repo";
 import type { ConnectedAccountRecord } from "../messaging.schema";
 import { parseAccountConnectionDetails } from "../account-connection.schema";
@@ -85,6 +86,7 @@ export class PrismaConnectedAccountRepo
     ReleaseBackfillClaimRepo,
     FindUsableAccountRepo,
     FindAccountByUnipileIdUnscopedRepo,
+    ListAccountIdsByUnipileIdUnscopedRepo,
     ThreadAccountOwnersRepo,
     MoveEmailThreadAccountRepo,
     WebhookActivityRepo,

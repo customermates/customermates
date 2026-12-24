@@ -30,11 +30,11 @@ function build(row: unknown, handlers: Record<string, { invoke: ReturnType<typeo
     findWebhookEventByIdOrThrowUnscoped: vi.fn().mockResolvedValue(row),
     markWebhookEventProcessedUnscoped: vi.fn().mockResolvedValue(undefined),
     markWebhookEventFailedUnscoped: vi.fn().mockResolvedValue({ attemptCount: 1 }),
-    listConnectedAccountIdsUnscoped: vi.fn().mockResolvedValue([]),
   };
-  const interactor = new ProcessUnipileWebhookInteractor(events as any, handlers as any);
+  const accounts = { listAccountIdsByUnipileIdUnscoped: vi.fn().mockResolvedValue([]) };
+  const interactor = new ProcessUnipileWebhookInteractor(events as any, accounts, handlers as any);
 
-  return { interactor, events };
+  return { interactor, events, accounts };
 }
 
 function row(payload: unknown, extra: Record<string, unknown> = {}) {
@@ -66,14 +66,14 @@ describe("ProcessUnipileWebhookInteractor classification", () => {
 
   it("hands an event of a provider account connected in two workspaces to the handler once per workspace", async () => {
     const handler = { invoke: vi.fn().mockResolvedValue(undefined) };
-    const { interactor, events } = build(row({ type: "email.new", account_id: "acc_shared", payload: {} }), {
+    const { interactor, events, accounts } = build(row({ type: "email.new", account_id: "acc_shared", payload: {} }), {
       "email.new": handler,
     });
-    events.listConnectedAccountIdsUnscoped.mockResolvedValue(["row-a", "row-b"]);
+    accounts.listAccountIdsByUnipileIdUnscoped.mockResolvedValue(["row-a", "row-b"]);
 
     await invoke(interactor);
 
-    expect(events.listConnectedAccountIdsUnscoped).toHaveBeenCalledWith("acc_shared");
+    expect(accounts.listAccountIdsByUnipileIdUnscoped).toHaveBeenCalledWith("acc_shared");
     expect(handler.invoke.mock.calls.map(([envelope]) => envelope.connectedAccountId)).toEqual(["row-a", "row-b"]);
     expect(events.markWebhookEventProcessedUnscoped).toHaveBeenCalledTimes(1);
   });
@@ -81,11 +81,14 @@ describe("ProcessUnipileWebhookInteractor classification", () => {
   it("gives the connecting workspace its own connection when a hosted connect comes back as account.reconnect", async () => {
     const reconnect = { invoke: vi.fn().mockResolvedValue(undefined) };
     const add = { invoke: vi.fn().mockResolvedValue(undefined) };
-    const { interactor, events } = build(row({ type: "account.reconnect", account_id: "acc_shared", state: "s" }), {
-      "account.reconnect": reconnect,
-      "account.add": add,
-    });
-    events.listConnectedAccountIdsUnscoped.mockResolvedValue(["row-other-workspace"]);
+    const { interactor, events, accounts } = build(
+      row({ type: "account.reconnect", account_id: "acc_shared", state: "s" }),
+      {
+        "account.reconnect": reconnect,
+        "account.add": add,
+      },
+    );
+    accounts.listAccountIdsByUnipileIdUnscoped.mockResolvedValue(["row-other-workspace"]);
 
     await invoke(interactor);
 
@@ -105,11 +108,11 @@ describe("ProcessUnipileWebhookInteractor classification", () => {
   it("does not hand a provider-side account.reconnect without hosted-auth state to account.add", async () => {
     const reconnect = { invoke: vi.fn().mockResolvedValue(undefined) };
     const add = { invoke: vi.fn().mockResolvedValue(undefined) };
-    const { interactor, events } = build(row({ type: "account.reconnect", account_id: "acc_shared" }), {
+    const { interactor, accounts } = build(row({ type: "account.reconnect", account_id: "acc_shared" }), {
       "account.reconnect": reconnect,
       "account.add": add,
     });
-    events.listConnectedAccountIdsUnscoped.mockResolvedValue(["row-a"]);
+    accounts.listAccountIdsByUnipileIdUnscoped.mockResolvedValue(["row-a"]);
 
     await invoke(interactor);
 
@@ -135,14 +138,14 @@ describe("ProcessUnipileWebhookInteractor classification", () => {
 
   it("hands account.add to its handler once, without a workspace target", async () => {
     const handler = { invoke: vi.fn().mockResolvedValue(undefined) };
-    const { interactor, events } = build(row({ type: "account.add", account_id: "acc_shared", state: "s" }), {
+    const { interactor, accounts } = build(row({ type: "account.add", account_id: "acc_shared", state: "s" }), {
       "account.add": handler,
     });
-    events.listConnectedAccountIdsUnscoped.mockResolvedValue(["row-a"]);
+    accounts.listAccountIdsByUnipileIdUnscoped.mockResolvedValue(["row-a"]);
 
     await invoke(interactor);
 
-    expect(events.listConnectedAccountIdsUnscoped).not.toHaveBeenCalled();
+    expect(accounts.listAccountIdsByUnipileIdUnscoped).not.toHaveBeenCalled();
     expect(handler.invoke).toHaveBeenCalledTimes(1);
     expect(handler.invoke.mock.calls[0]?.[0]).not.toHaveProperty("connectedAccountId");
   });

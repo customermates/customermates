@@ -26,7 +26,6 @@ export abstract class WebhookEventRepo {
     maxAttempts: number;
     limit: number;
   }): Promise<string[]>;
-  abstract listConnectedAccountIdsUnscoped(unipileAccountId: string): Promise<string[]>;
   abstract countRecentEmailDeletesUnscoped(args: { unipileAccountId: string; since: Date }): Promise<number>;
   abstract pruneInboundEventsUnscoped(args: { before: Date; limit: number }): Promise<number>;
   abstract deleteProviderAccountEventsUnscoped(unipileAccountId: string): Promise<number>;

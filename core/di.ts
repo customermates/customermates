@@ -2232,7 +2232,7 @@ export const getProcessUnipileWebhookInteractor = () => {
     "blocked.new": ignoreEvent,
   };
 
-  return new ProcessUnipileWebhookInteractor(getUnipileWebhookRepo(), handlers);
+  return new ProcessUnipileWebhookInteractor(getUnipileWebhookRepo(), getConnectedAccountRepo(), handlers);
 };
 
 export const getReprocessStuckWebhookEventsInteractor = () =>
