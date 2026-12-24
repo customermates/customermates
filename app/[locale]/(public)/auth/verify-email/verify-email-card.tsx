@@ -9,6 +9,7 @@ import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { AppLink } from "@/components/shared/app-link";
 import { Alert } from "@/components/shared/alert";
+import { reloadPage } from "@/core/browser/leaving-page";
 import { useRouter } from "@/i18n/navigation";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
@@ -70,7 +71,7 @@ function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredL
               </p>
             ) : null}
 
-            <EmailCodeForm email={email} idPrefix="verify-email" onVerified={() => window.location.reload()} />
+            <EmailCodeForm email={email} idPrefix="verify-email" onVerified={reloadPage} />
           </>
         )}
       </AppCardBody>

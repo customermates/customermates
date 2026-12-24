@@ -89,7 +89,7 @@ describe("guarded account-state route contract", () => {
     expect(navigation).toContain('searchParams.getAll("type")');
     expect(source("app/[locale]/(public)/auth/pending/pending-card.tsx")).toContain("window.location.reload()");
     expect(source("app/[locale]/(public)/auth/verify-email/verify-email-card.tsx")).toContain(
-      "window.location.reload()",
+      "onVerified={reloadPage}",
     );
     expect(source("app/[locale]/(protected)/onboarding/wizard/actions.ts")).toContain("refresh()");
     expect(source("app/[locale]/(protected)/legal-update/actions.ts")).toContain("refresh()");

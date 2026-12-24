@@ -18,6 +18,7 @@ import { AppCardFooter } from "@/components/card/app-card-footer";
 import { CardHeroHeader } from "@/components/card/card-hero-header";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { leavePage } from "@/core/browser/leaving-page";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 
@@ -49,12 +50,7 @@ const McpConsentCardContent = observer((props: Props) => {
 
   const decide = async (accept: boolean) => {
     const redirectURI = await mcpConsentStore.decide(consentCode, accept);
-    if (!redirectURI) return;
-
-    navigationGuard.tryNavigate(() => {
-      // eslint-disable-next-line no-restricted-syntax -- external OAuth redirect inside the guard
-      window.location.href = redirectURI;
-    });
+    if (redirectURI) navigationGuard.tryNavigate(() => leavePage(redirectURI));
   };
 
   const scopeLabel = (scope: string): string => {

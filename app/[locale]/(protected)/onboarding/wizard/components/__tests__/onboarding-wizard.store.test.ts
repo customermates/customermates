@@ -46,7 +46,7 @@ beforeEach(() => {
   actions.selectOnboardingJobAction.mockResolvedValue({ ok: true, data: { job: "workspace", next: "setup" } });
   actions.applyOnboardingPlaybookAction.mockResolvedValue({ ok: true, data: { redirectTo: "/settings/connections" } });
   channelActions.recordChannelSkippedAction.mockResolvedValue({ ok: true, data: {} });
-  vi.stubGlobal("location", { assign });
+  vi.stubGlobal("window", { location: { assign } });
   actions.saveOnboardingWizardProgressAction.mockImplementation(({ progress }) =>
     Promise.resolve({ ok: true, data: progress }),
   );

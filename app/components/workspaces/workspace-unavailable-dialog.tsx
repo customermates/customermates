@@ -14,15 +14,6 @@ export const WorkspaceUnavailableDialog = observer(() => {
 
   useEffect(() => registerWorkspaceChangedHandler(() => workspacesStore.showUnavailable()), [workspacesStore]);
 
-  useEffect(() => {
-    function reloadRestoredPage(event: PageTransitionEvent) {
-      if (event.persisted && workspacesStore.isNavigating) window.location.reload();
-    }
-
-    window.addEventListener("pageshow", reloadRestoredPage);
-    return () => window.removeEventListener("pageshow", reloadRestoredPage);
-  }, [workspacesStore]);
-
   return (
     <ConfirmDialog
       anchorScope="workspace-unavailable"

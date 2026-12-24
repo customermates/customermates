@@ -6,10 +6,9 @@ import { observer } from "mobx-react-lite";
 import type { AgentChatStore } from "./agent-chat.store";
 import type { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 
+import { reloadPage } from "@/core/browser/leaving-page";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useAgentChatStore } from "./agent-chat-store-context";
-
-const reloadCurrentPage = () => window.location.reload();
 
 export function scheduleAgentRouteReload({
   store,
@@ -43,7 +42,7 @@ export function scheduleAgentRouteReload({
 }
 
 export const AgentRouteReloadBridge = observer(function AgentRouteReloadBridge({
-  reload = reloadCurrentPage,
+  reload = reloadPage,
 }: {
   reload?: () => void;
 }) {

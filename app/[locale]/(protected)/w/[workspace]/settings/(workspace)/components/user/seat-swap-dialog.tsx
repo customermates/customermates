@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { ConfirmDialog } from "@/components/modal/confirm-dialog";
+import { reloadPage } from "@/core/browser/leaving-page";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
 import { swapFreePlanSeatAction } from "../../actions";
@@ -42,7 +43,7 @@ export function SeatSwapDialog({ target, isAdmin, onClose }: Props) {
           toastZodErrorTree(result.error);
           return;
         }
-        window.location.reload();
+        reloadPage();
       }}
     />
   );

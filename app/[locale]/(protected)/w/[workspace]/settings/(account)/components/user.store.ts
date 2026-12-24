@@ -9,6 +9,7 @@ import { action, observable } from "mobx";
 import { Action, Resource } from "@/generated/prisma";
 
 import { updateUserAction } from "../actions";
+import { leavePage } from "@/core/browser/leaving-page";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { normalizeStoredDisplayLanguage, normalizeStoredFormattingLocale } from "@/i18n/user-locale";
 import { appLocaleCookie, displayLanguageNavigationTarget, expiredAppLocaleCookie } from "@/i18n/locale-preference";
@@ -66,10 +67,7 @@ export class UserStore extends BaseStore {
       displayLanguage,
       withWorkspaceHref(pathname, currentWorkspaceSlug()),
     );
-    this.rootStore.navigationGuard.tryNavigate(() => {
-      // eslint-disable-next-line no-restricted-syntax -- full reload inside the guard so the new language cookie applies
-      window.location.href = target;
-    });
+    this.rootStore.navigationGuard.tryNavigate(() => leavePage(target));
   };
 
   can = (resource: Resource, action: Action): boolean => {

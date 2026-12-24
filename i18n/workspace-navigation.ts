@@ -13,6 +13,7 @@ import { useParams } from "next/navigation";
 
 import { createNavigation } from "next-intl/navigation";
 
+import { leavePage } from "@/core/browser/leaving-page";
 import { useNavigationGuard } from "@/core/stores/navigation-guard.context";
 import {
   isWorkspaceSlugSegment,
@@ -77,7 +78,7 @@ export function useRouter() {
     const run = (action: () => void) => (navigationGuard ? navigationGuard.tryNavigate(action) : action());
     const navigate = (href: Href, soft: () => void) => {
       const target = targetWorkspace(href);
-      if (target && target !== slug && typeof href === "string") window.location.assign(href);
+      if (target && target !== slug && typeof href === "string") leavePage(href);
       else soft();
     };
 

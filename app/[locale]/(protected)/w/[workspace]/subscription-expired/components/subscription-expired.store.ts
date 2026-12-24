@@ -10,6 +10,7 @@ import {
   createCheckoutSessionAction,
   getSubscriptionAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
+import { leavePage } from "@/core/browser/leaving-page";
 import { settingsHref } from "@/core/navigation/settings-routes";
 import { isSubscriptionExpired } from "@/ee/subscription/entitlements";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
@@ -50,7 +51,7 @@ export class SubscriptionExpiredStore extends BaseStore {
         return;
       }
       if (res.data.checkout === "started") {
-        window.location.assign(res.data.url);
+        leavePage(res.data.url);
         return;
       }
       if (res.data.checkout === "pending") this.setCheckout("pending");

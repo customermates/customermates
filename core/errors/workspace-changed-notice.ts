@@ -1,3 +1,4 @@
+import { reloadPage } from "../browser/leaving-page";
 import { isWorkspaceChangedError, isWorkspaceChangedFailure } from "./workspace-changed";
 
 let workspaceChangedHandler: (() => void) | null = null;
@@ -13,7 +14,7 @@ export function registerWorkspaceChangedHandler(handler: () => void): () => void
 export function notifyWorkspaceChanged(): void {
   workspaceChanged = true;
   if (workspaceChangedHandler) workspaceChangedHandler();
-  else window.location.reload();
+  else reloadPage();
 }
 
 export function hasWorkspaceChanged(): boolean {

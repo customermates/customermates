@@ -8,6 +8,7 @@ import type { MessagingProvider } from "@/generated/prisma";
 import { action, computed, makeObservable } from "mobx";
 
 import { accountNeedsAction, isUsableSenderFor } from "@/ee/messaging/provider";
+import { leavePage } from "@/core/browser/leaving-page";
 import { TEAM_PLAN_ID } from "@/core/commercial/plan-catalog";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { ForbiddenError } from "@/core/errors/app-errors";
@@ -164,7 +165,7 @@ export class ConnectedAccountsStore extends BaseDataViewStore<ConnectedAccountDt
         toastZodErrorTree(res.error);
         return;
       }
-      window.location.assign(res.data.url);
+      leavePage(res.data.url);
     });
   };
 
@@ -172,7 +173,7 @@ export class ConnectedAccountsStore extends BaseDataViewStore<ConnectedAccountDt
     await this.rootStore.loadingOverlayStore.withLoading(async () => {
       const res = await startConnectAccountAction(channel);
       if (res.ok) {
-        window.location.assign(res.data.url);
+        leavePage(res.data.url);
         return;
       }
 

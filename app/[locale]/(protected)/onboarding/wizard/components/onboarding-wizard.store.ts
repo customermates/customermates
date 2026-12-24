@@ -14,6 +14,7 @@ import {
   selectOnboardingJobAction,
 } from "../actions";
 import { recordChannelSkippedAction, startOnboardingChannelConnectAction } from "../onboarding-channel-actions";
+import { leavePage } from "@/core/browser/leaving-page";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { serializedFailureErrorTree } from "@/core/validation/validation.utils";
 import { readOnboardingWizardProgress } from "@/features/onboarding-wizard/onboarding-wizard-progress.schema";
@@ -189,7 +190,7 @@ export class OnboardingWizardStore {
       if (this.userId && !(await this.persistProgress(this.progressAt("channel")))) return;
       const result = await startOnboardingChannelConnectAction(channel);
       if (result.ok) {
-        globalThis.location.assign(result.data.url);
+        leavePage(result.data.url);
         return;
       }
       toastZodErrorTree(result.error);
@@ -288,7 +289,7 @@ export class OnboardingWizardStore {
   };
 
   private leaveWizard(redirectTo: string) {
-    globalThis.location.assign(buildLocalePath(this.rootStore.localeStore.locale, redirectTo));
+    leavePage(buildLocalePath(this.rootStore.localeStore.locale, redirectTo));
   }
 
   setIsSubmitting = (isSubmitting: boolean) => {
