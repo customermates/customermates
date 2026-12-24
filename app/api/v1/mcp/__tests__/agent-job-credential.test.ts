@@ -38,7 +38,7 @@ const deps = vi.hoisted(() => ({
 
 vi.mock("@/core/observability/server", () => ({ captureException: vi.fn() }));
 vi.mock("@/ee/subscription/integration-request-limiter", () => ({
-  exemptCurrentRequestFromIntegrationLimit: vi.fn(() => Promise.resolve()),
+  countCurrentRequestTowardIntegrationLimitAs: vi.fn(() => Promise.resolve()),
 }));
 vi.mock("@/env", () => ({ env: { BASE_URL: "http://localhost:4105" } }));
 vi.mock("@/core/di", () => ({

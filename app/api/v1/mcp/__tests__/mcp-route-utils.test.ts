@@ -40,7 +40,9 @@ const apiKeys = vi.hoisted(() => ({
   firstCall: vi.fn((): Promise<unknown> => Promise.resolve({ ok: true, data: { recorded: true } })),
 }));
 
-const requestLimit = vi.hoisted(() => ({ exemptCurrentRequestFromIntegrationLimit: vi.fn(() => Promise.resolve()) }));
+const requestLimit = vi.hoisted(() => ({
+  countCurrentRequestTowardIntegrationLimitAs: vi.fn((_units: number) => Promise.resolve()),
+}));
 const access = vi.hoisted(() => ({
   resolve: vi.fn(),
   defaultWorkspace: vi.fn(),
@@ -67,7 +69,7 @@ import { currentMcpWorkspace } from "@/features/auth/mcp-workspace-context";
 
 import {
   ACCOUNT_TOOL_CALLS_PER_MINUTE,
-  ANONYMOUS_DISCOVERY_REQUESTS_PER_MINUTE,
+  ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE,
   createMcpRoute,
   readMcpToolCall,
 } from "../mcp-route-utils";
@@ -326,19 +328,17 @@ describe("public MCP execution boundary", () => {
 
   it("counts only tool calls toward the Free plan request limit", async () => {
     const handler = createMcpRoute({ test: [expectedFailureTool] });
-    requestLimit.exemptCurrentRequestFromIntegrationLimit.mockClear();
 
     await rpc(handler, requestBody("initialize", 1));
-    expect(requestLimit.exemptCurrentRequestFromIntegrationLimit).toHaveBeenCalledOnce();
+    expect(requestLimit.countCurrentRequestTowardIntegrationLimitAs).toHaveBeenLastCalledWith(0);
 
-    requestLimit.exemptCurrentRequestFromIntegrationLimit.mockClear();
     await rpc(handler, {
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",
       params: { name: "expected_failure", arguments: {} },
     });
-    expect(requestLimit.exemptCurrentRequestFromIntegrationLimit).not.toHaveBeenCalled();
+    expect(requestLimit.countCurrentRequestTowardIntegrationLimitAs).toHaveBeenLastCalledWith(1);
   });
 
   it("detects tool calls in single and batched JSON-RPC bodies", async () => {
@@ -831,7 +831,7 @@ describe("anonymous MCP discovery", () => {
         }),
       );
 
-    for (let request = 0; request < ANONYMOUS_DISCOVERY_REQUESTS_PER_MINUTE; request++)
+    for (let request = 0; request < ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE; request++)
       expect((await ping("203.0.113.7")).status, `request ${request + 1}`).toBe(200);
 
     const limited = await ping("203.0.113.7");

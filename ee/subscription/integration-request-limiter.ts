@@ -9,7 +9,7 @@ import { workspaceEntryHref } from "@/core/navigation/workspace-paths";
 import { env } from "@/env";
 import { upgradeOfferPrice } from "./plan-upgrade-offer";
 
-const admittedRequests = new WeakSet<object>();
+const uncountedUnits = new WeakMap<object, number>();
 
 async function currentRequest(): Promise<object | null> {
   try {
@@ -19,11 +19,12 @@ async function currentRequest(): Promise<object | null> {
   }
 }
 
-export async function exemptCurrentRequestFromIntegrationLimit(
+export async function countCurrentRequestTowardIntegrationLimitAs(
+  units: number,
   request: () => Promise<object | null> = currentRequest,
 ): Promise<void> {
   const current = await request();
-  if (current) admittedRequests.add(current);
+  if (current) uncountedUnits.set(current, units);
 }
 
 export function integrationUpgradeUrl(): string {
@@ -38,11 +39,10 @@ export class IntegrationRequestLimiter {
 
   async admit(companyId: string): Promise<void> {
     const request = await this.request();
-    if (request) {
-      if (admittedRequests.has(request)) return;
-      admittedRequests.add(request);
-    }
-    const refused = await this.limiter.admit(companyId);
+    const units = (request && uncountedUnits.get(request)) ?? 1;
+    if (units === 0) return;
+    if (request) uncountedUnits.set(request, 0);
+    const refused = await this.limiter.admit(companyId, units);
     if (!refused) return;
     throw new ApiRateLimitExceededError(refused.window, refused.limit, refused.retryAfterSeconds, {
       plan: FREE_PLAN_UPGRADE_PLAN.charAt(0).toUpperCase() + FREE_PLAN_UPGRADE_PLAN.slice(1),

@@ -21,7 +21,7 @@ import { WorkspacePlanRequiredError } from "@/core/auth/workspace-plan-required-
 import { ApiRateLimitExceededError } from "@/core/auth/api-rate-limit-exceeded-error";
 import { requestAddress } from "@/core/network/request-address";
 import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
-import { exemptCurrentRequestFromIntegrationLimit } from "@/ee/subscription/integration-request-limiter";
+import { countCurrentRequestTowardIntegrationLimitAs } from "@/ee/subscription/integration-request-limiter";
 import { MCP_ENDPOINT_PATH, mcpProtectedResourceMetadataUrl } from "@/features/auth/mcp-resource";
 import { AGENT_RECORD_WRITE_TOOLS } from "@/features/onboarding-funnel/agent-record-write-tools";
 import { runInCausation } from "@/core/decorators/causation-context";
@@ -235,9 +235,12 @@ function registerPrompts(server: McpServer, tools: McpTool[], offeredToolNames: 
   );
 }
 
-export const ANONYMOUS_DISCOVERY_REQUESTS_PER_MINUTE = 120;
+export const ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE = 120;
 
 export const ACCOUNT_TOOL_CALLS_PER_MINUTE = 30;
+
+const ANONYMOUS_MESSAGES_PER_REQUEST = 10;
+const MESSAGES_PER_REQUEST = 20;
 
 function accountToolsRateLimited(retryAfterSeconds: number, toolCall: McpToolCallInfo) {
   const message = `Too many workspace listing or creation calls for this account. Retry in ${retryAfterSeconds} seconds.`;
@@ -331,7 +334,7 @@ async function isMcpRequestAuthorized(request: Request): Promise<boolean> {
     : getAuthService().isMcpBearerValid(request.headers);
 }
 
-type WorkspaceCredential = { refusal: Response } | { refusal: null; agentJobKey: AgentJobApiKey | null };
+type WorkspaceCredential = { refusal: Response } | { refusal: null; email: string; agentJobKey: AgentJobApiKey | null };
 
 async function workspaceCredential(
   request: Request,
@@ -344,7 +347,8 @@ async function workspaceCredential(
   const { getAuthService } = await import("@/core/di");
   const bound = await getAuthService().resolveMcpCredentialWorkspace(request.headers);
   if (!bound) return { refusal: unauthorizedChallenge(resourceMetadataUrl) };
-  if (bound.companyId === workspaceId) return { refusal: null, agentJobKey: bound.agentJobKey ?? null };
+  if (bound.companyId === workspaceId)
+    return { refusal: null, email: bound.email, agentJobKey: bound.agentJobKey ?? null };
 
   return {
     refusal: bound.credential === "bearer" ? foreignTokenChallenge(resourceMetadataUrl) : foreignApiKey(),
@@ -422,12 +426,23 @@ const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
   "resources/templates/list",
 ]);
 
-async function isPublicDiscoveryRequest(request: Request): Promise<boolean> {
-  const messages = await readRpcMessages(request);
-  return (
-    messages !== null &&
-    messages.length > 0 &&
-    messages.every((message) => isRpcCall(message) && PUBLIC_DISCOVERY_METHODS.has(message.method))
+async function publicDiscoveryMessageCount(request: Request): Promise<number> {
+  const messages = (await readRpcMessages(request)) ?? [];
+  const isPublic = messages.every((message) => isRpcCall(message) && PUBLIC_DISCOVERY_METHODS.has(message.method));
+  return isPublic ? messages.length : 0;
+}
+
+function rpcRefusal(code: number, message: string) {
+  return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code, message }, id: null }), {
+    status: 400,
+    headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
+  });
+}
+
+function tooManyMessages(limit: number) {
+  return rpcRefusal(
+    -32600,
+    `Invalid Request: One request may hold at most ${limit} messages. Send the rest separately.`,
   );
 }
 
@@ -661,12 +676,13 @@ export function createMcpRoute(
     );
   }
 
-  const discoveryLimiter = new TokenBucketRateLimiter(ANONYMOUS_DISCOVERY_REQUESTS_PER_MINUTE, 60_000);
+  const discoveryLimiter = new TokenBucketRateLimiter(ANONYMOUS_DISCOVERY_MESSAGES_PER_MINUTE, 60_000);
   const accountToolLimiter = new TokenBucketRateLimiter(ACCOUNT_TOOL_CALLS_PER_MINUTE, 60_000);
 
-  function anonymousDiscovery(request: Request) {
+  function anonymousDiscovery(request: Request, messages: number) {
+    if (messages > ANONYMOUS_MESSAGES_PER_REQUEST) return tooManyMessages(ANONYMOUS_MESSAGES_PER_REQUEST);
     const address = requestAddress(request);
-    const admission = address ? discoveryLimiter.admit(address) : null;
+    const admission = address ? discoveryLimiter.admit(address, messages) : null;
     if (admission && !admission.allowed) return discoveryRateLimited(admission.retryAfterSeconds);
     const toolsets = resolveToolsetKey(request, knownKeys);
     if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
@@ -678,6 +694,13 @@ export function createMcpRoute(
       .filter((tool) => tool.scope === "account")
       .map((tool) => tool.name),
   );
+
+  function accountToolsRefusal(email: string, toolCall: McpToolCallInfo): Response | null {
+    const calls = toolCall.calls.filter((call) => call.name !== null && accountToolNames.has(call.name)).length;
+    if (calls === 0) return null;
+    const admission = accountToolLimiter.admit(email.toLowerCase(), calls);
+    return admission.allowed ? null : accountToolsRateLimited(admission.retryAfterSeconds, toolCall);
+  }
 
   function requestedWorkspaces(toolCall: McpToolCallInfo) {
     const workspaceCalls = toolCall.calls.filter((call) => call.name === null || !accountToolNames.has(call.name));
@@ -706,11 +729,9 @@ export function createMcpRoute(
     const bound = await di.getAuthService().resolveMcpCredentialWorkspace(request.headers);
     if (!bound) return { refusal: unauthorizedChallenge(resourceMetadataUrl) };
 
-    if (accountOnly) {
-      const admission = accountToolLimiter.admit(bound.email.toLowerCase());
-      if (!admission.allowed) return { refusal: accountToolsRateLimited(admission.retryAfterSeconds, toolCall) };
-      return { scope: ACCOUNT_SCOPE, agentJobKey: null };
-    }
+    const limited = accountToolsRefusal(bound.email, toolCall);
+    if (limited) return { refusal: limited };
+    if (accountOnly) return { scope: ACCOUNT_SCOPE, agentJobKey: null };
 
     if (bound.credential === "apiKey" || !bound.accountWide) {
       const own =
@@ -762,7 +783,7 @@ export function createMcpRoute(
     scope: RequestScope = WORKSPACE_SCOPE,
   ) {
     const run = async () => {
-      if (!toolCall.toolCall) await exemptCurrentRequestFromIntegrationLimit();
+      await countCurrentRequestTowardIntegrationLimitAs(toolCall.calls.length);
       if (scope.checkAccess) {
         const refused = await mcpAccessRefusal(resourceMetadataUrl, toolCall, request, directory);
         if (refused) return refused;
@@ -785,10 +806,11 @@ export function createMcpRoute(
     if (!workspaceId) {
       if (!(await isMcpRequestAuthorized(request))) {
         const unsigned = !request.headers.has("x-api-key") && !request.headers.has("authorization");
-        if (unsigned && (await isPublicDiscoveryRequest(request))) return anonymousDiscovery(request);
-        return unauthorizedChallenge(resourceMetadataUrl);
+        const messages = unsigned ? await publicDiscoveryMessageCount(request) : 0;
+        return messages > 0 ? anonymousDiscovery(request, messages) : unauthorizedChallenge(resourceMetadataUrl);
       }
       const toolCall = await readMcpToolCall(request);
+      if (toolCall.methods.length > MESSAGES_PER_REQUEST) return tooManyMessages(MESSAGES_PER_REQUEST);
       const account = await accountScope(request, toolCall, resourceMetadataUrl);
       if ("refusal" in account) return account.refusal;
       if (!account.agentJobKey) return serve(request, workspaceId, resourceMetadataUrl, toolCall, account.scope);
@@ -802,8 +824,11 @@ export function createMcpRoute(
     const credential = await workspaceCredential(request, workspaceId, resourceMetadataUrl);
     if (credential.refusal) return credential.refusal;
     const toolCall = await readMcpToolCall(request);
+    if (toolCall.methods.length > MESSAGES_PER_REQUEST) return tooManyMessages(MESSAGES_PER_REQUEST);
     const locked = await lockedWorkspaceRefusal(workspaceId, toolCall);
     if (locked) return locked;
+    const limited = accountToolsRefusal(credential.email, toolCall);
+    if (limited) return limited;
     if (!credential.agentJobKey) return serve(request, workspaceId, resourceMetadataUrl, toolCall);
 
     const job = await admitAgentJobKey(credential.agentJobKey);

@@ -8,13 +8,14 @@ export class PrismaApiRateLimitRepo extends TenantRepository implements ApiRateL
   async incrementWindowsUnscoped(
     companyId: string,
     windows: Array<{ window: ApiRateLimitWindowKind; windowStart: Date }>,
+    units: number,
   ): Promise<ApiRateLimitCount[]> {
     return Promise.all(
       windows.map(async ({ window, windowStart }) => {
         const row = await this.prisma.apiRateLimitWindow.upsert({
           where: { companyId_window_windowStart: { companyId, window, windowStart } },
-          create: { companyId, window, windowStart, count: 1 },
-          update: { count: { increment: 1 } },
+          create: { companyId, window, windowStart, count: units },
+          update: { count: { increment: units } },
           select: { count: true },
         });
         return { window, count: row.count };

@@ -12,7 +12,7 @@ export class TokenBucketRateLimiter {
     private readonly now: () => number = () => Date.now(),
   ) {}
 
-  admit(key: string): RateLimitAdmission {
+  admit(key: string, units = 1): RateLimitAdmission {
     const now = this.now();
     const refillPerMs = this.capacity / this.windowMs;
     const current = this.buckets.get(key);
@@ -20,11 +20,11 @@ export class TokenBucketRateLimiter {
       ? Math.min(this.capacity, current.tokens + (now - current.refilledAt) * refillPerMs)
       : this.capacity;
     this.buckets.delete(key);
-    if (tokens < 1) {
+    if (tokens < units) {
       this.buckets.set(key, { tokens, refilledAt: now });
-      return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((1 - tokens) / refillPerMs / 1_000)) };
+      return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((units - tokens) / refillPerMs / 1_000)) };
     }
-    this.buckets.set(key, { tokens: tokens - 1, refilledAt: now });
+    this.buckets.set(key, { tokens: tokens - units, refilledAt: now });
     if (this.buckets.size > this.maxKeys) this.buckets.delete(this.buckets.keys().next().value as string);
     return { allowed: true };
   }
