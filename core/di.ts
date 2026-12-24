@@ -518,6 +518,7 @@ import { DeleteAgentConversationInteractor } from "@/ee/agent-chat/delete-agent-
 import { GetAgentConfigInteractor } from "@/ee/agent-chat/get-agent-config.interactor";
 import { GetAgentConversationInteractor } from "@/ee/agent-chat/get-agent-conversation.interactor";
 import { GetAgentRunStreamInteractor } from "@/ee/agent-chat/get-agent-run-stream.interactor";
+import { GetContactsStepInteractor } from "@/ee/agent-chat/get-contacts-step.interactor";
 import { ListAgentConversationsInteractor } from "@/ee/agent-chat/list-agent-conversations.interactor";
 import { PrismaAgentChatRepo } from "@/ee/agent-chat/prisma-agent-chat.repository";
 import { RecordSuggestionSignals } from "@/ee/agent-chat/record-suggestion-signals";
@@ -2648,13 +2649,18 @@ export const getReleaseOwnerRoutinesInteractor = () =>
 
 export const getPruneRoutineRunsInteractor = () => new PruneRoutineRunsInteractor(getRoutineRepo());
 
+const getRecordSuggestionSignals = () =>
+  new RecordSuggestionSignals(getRecordRepo(), getRecordAccessPolicy(), getWorkspaceSetupRepo());
+
 export const getGetAgentConfigInteractor = () =>
   new GetAgentConfigInteractor(
     getAgentChatRepo(),
     getAgentUsageService(),
     getEntitlementService(),
-    new RecordSuggestionSignals(getRecordRepo(), getRecordAccessPolicy()),
+    getRecordSuggestionSignals(),
   );
+
+export const getGetContactsStepInteractor = () => new GetContactsStepInteractor(getRecordSuggestionSignals());
 
 export const getRespondToApprovalInteractor = () =>
   new RespondToApprovalInteractor(getAgentChatRepo(), getEntitlementService(), getBackgroundTaskService());

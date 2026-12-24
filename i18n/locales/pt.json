@@ -999,6 +999,7 @@
     "prompt": "Leia {url}, conecte o Customermates em {mcp} e configure-o para o meu negócio. Use o meu espaço de trabalho existente, se eu já tiver um.",
     "sidebarDismiss": "Ocultar",
     "stepAgent": "Conecte seu agente de IA",
+    "stepContacts": "Adicione seus contatos",
     "stepInbox": "Conecte sua caixa de entrada",
     "stepPlan": "Escolha um plano"
   },

@@ -1,3 +1,4 @@
+import type { ContactsStep } from "@/ee/agent-chat/agent-chat.schema";
 import type { SubscriptionDto } from "@/ee/subscription/get-subscription.interactor";
 import type { AccountState } from "@/features/auth/account-state";
 import type { RecordNavigation } from "@/features/records/record-navigation.schema";
@@ -9,7 +10,11 @@ import { isRestrictedAccountState } from "@/features/auth/account-state";
 
 import { trialDaysLeft } from "./plan-subtitle";
 
-export type SetupProgress = { agentConnected: boolean | null; inboxConnected: boolean | null };
+export type SetupProgress = {
+  contacts: ContactsStep | null;
+  agentConnected: boolean | null;
+  inboxConnected: boolean | null;
+};
 
 type NavigationData = {
   records: RecordNavigation | null;

@@ -999,6 +999,7 @@
     "prompt": "Przeczytaj {url}, połącz Customermates pod adresem {mcp} i skonfiguruj go dla mojej firmy. Użyj mojej istniejącej przestrzeni roboczej, jeśli już ją mam.",
     "sidebarDismiss": "Ukryj",
     "stepAgent": "Połącz agenta AI",
+    "stepContacts": "Dodaj kontakty",
     "stepInbox": "Połącz skrzynkę odbiorczą",
     "stepPlan": "Wybierz plan"
   },

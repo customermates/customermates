@@ -999,6 +999,7 @@
     "prompt": "Lies {url}, verbinde Customermates unter {mcp} und richte es für meine Firma ein. Nutze meinen bestehenden Workspace, falls ich einen habe.",
     "sidebarDismiss": "Ausblenden",
     "stepAgent": "KI-Agenten verbinden",
+    "stepContacts": "Kontakte hinzufügen",
     "stepInbox": "Postfach verbinden",
     "stepPlan": "Tarif wählen"
   },

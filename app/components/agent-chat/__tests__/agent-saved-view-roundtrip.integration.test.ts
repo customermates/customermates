@@ -168,6 +168,7 @@ const CONFIG = {
   },
   counts: {
     records: false,
+    ownRecords: false,
     routines: false,
     widgets: false,
     connectedAccounts: false,

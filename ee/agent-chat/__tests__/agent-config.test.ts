@@ -25,6 +25,7 @@ import { GetAgentConfigInteractor } from "../get-agent-config.interactor";
 
 const COUNTS = {
   records: true,
+  ownRecords: false,
   routines: true,
   wiki: false,
   widgets: false,
@@ -39,7 +40,7 @@ describe("GetAgentConfigInteractor", () => {
     listConversationPage: ReturnType<typeof vi.fn>;
   };
   const recordSignals = {
-    read: vi.fn().mockResolvedValue({ records: COUNTS.records }),
+    read: vi.fn().mockResolvedValue({ records: COUNTS.records, ownRecords: COUNTS.ownRecords }),
   };
   const usageService = {
     getUsageSummary: vi.fn().mockResolvedValue({
