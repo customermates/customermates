@@ -190,13 +190,14 @@ describe("xlsx value parsing", () => {
     ).toEqual(["2026-01-05T09:30:15.000Z", "2026-01-05T09:30:15.123Z", "2026-01-05T09:30:15.000Z"]);
   });
 
-  it("reads a year of two digits in this century", () => {
-    expect(column(["05.01.35", "31.12.26", "05.01.26 09:30"], fields.start, "en")).toEqual([
-      "2035-01-05",
-      "2026-12-31",
+  it("reads a year of two digits as Excel does, from 1930 to 2029", () => {
+    expect(column(["05.01.29", "31.12.30", "15.03.65", "05.01.26 09:30"], fields.start, "en")).toEqual([
+      "2029-01-05",
+      "1930-12-31",
+      "1965-03-15",
       "2026-01-05",
     ]);
-    expect(column(["12/31/35"], fields.start, "de")).toEqual(["2035-12-31"]);
+    expect(column(["12/31/29", "12/31/99"], fields.start, "de")).toEqual(["2029-12-31", "1999-12-31"]);
   });
 
   it("reports every cell with a separator when the cells of a column contradict each other", () => {

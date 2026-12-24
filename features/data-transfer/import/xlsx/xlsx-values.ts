@@ -122,7 +122,6 @@ export function parseXlsxDate(cell: XlsxCell, order: XlsxNotation["dates"]): Dat
   const text = xlsxCellText(cell)
     .replace(/ UTC$/, "")
     .replace(/(\.\d{6})\d+/, "$1")
-    .replace(/^(\d{1,2}([./-])\d{1,2}\2)(?=\d{2}(?!\d))/, (dayAndMonth) => `${dayAndMonth}20`)
     .replace(/^(\d{4}-\d{2}-\d{2}) (?=.*(?:Z|[+-]\d{2}:?\d{2})$)/, "$1T");
   if (/^\d+(?:\.\d+)?$/.test(text)) return excelSerialDate(Number(text));
   const dayFirst = /^\d{1,2}\./.test(text);
