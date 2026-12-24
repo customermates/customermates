@@ -2040,6 +2040,12 @@ async function presentationCloseAppearanceUi(page: Page, testInfo: TestInfo) {
   ).not.toBeVisible();
 }
 
+async function presentationReloadUi(page: Page) {
+  // The address follows a reset layout after a short pause, and a page that is loaded before that takes the old layout from it.
+  await expect(page).not.toHaveURL(/[?&](?:groupBy|sort|viewMode)=/);
+  await page.reload();
+}
+
 async function presentationViewMenuUi(page: Page, label: string) {
   await expect(
     page.locator(
@@ -2541,7 +2547,7 @@ test("keeps personal views separate from the list layout, groups and summarises 
   expect(
     (await viewRows(workspace.userId)).find((view) => view.id === personal.id),
   ).toEqual(personal);
-  await page.reload();
+  await presentationReloadUi(page);
   await assertListLayout(page);
   await expect(
     page
@@ -2634,7 +2640,7 @@ test("keeps personal views separate from the list layout, groups and summarises 
     "grouping",
   ])
     expect(keys).not.toContain(key);
-  await page.reload();
+  await presentationReloadUi(page);
   await assertListLayout(page);
   await page.screenshot({
     path: testInfo.outputPath("reset-personal-view-to-list-layout.png"),
