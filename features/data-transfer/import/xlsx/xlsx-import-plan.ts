@@ -61,7 +61,7 @@ export type XlsxLookups = {
   relations: Map<string, XlsxRecordIndex | null>;
 };
 
-type XlsxExisting = { records: RecordDto[] };
+type XlsxExisting = { records: RecordDto[]; complete?: boolean };
 
 type XlsxPlannedRow = {
   sheetRow: number;
@@ -304,8 +304,8 @@ export function planXlsxImport(
   const parsed = parseXlsxRows(input);
   const fields = xlsxImportFields(input.model, input.typeId);
   const matchFieldId = matchKey?.startsWith("field:") ? matchKey.slice("field:".length) : null;
-  const matchHeader =
-    matchKey && input.mapping.includes(matchKey) ? input.headers[input.mapping.indexOf(matchKey)] : null;
+  const matchColumn = matchKey ? input.mapping.indexOf(matchKey) : -1;
+  const matchHeader = matchColumn >= 0 ? input.headers[matchColumn] : null;
   const byId = new Map((existing?.records ?? []).map((record) => [record.ref.recordId, record]));
   const byKey = new Map<string, RecordDto[]>();
   if (matchFieldId) {
@@ -315,7 +315,7 @@ export function planXlsxImport(
     }
   }
   const claimed = new Set<string>();
-  return parsed.map((row) => {
+  return parsed.map((row, index) => {
     const failed = (issues: XlsxIssue[]): XlsxPlannedRow => ({
       sheetRow: row.sheetRow,
       record: null,
@@ -368,6 +368,10 @@ export function planXlsxImport(
       const candidates = byKey.get(key) ?? [];
       if (candidates.length > 1) return failed([rowIssue("ambiguousMatch", matchHeader)]);
       match = candidates[0];
+    }
+    if (!match && existing?.complete === false) {
+      const value = xlsxCellText(input.rows[index].cells[matchColumn] ?? null);
+      return failed([{ ...rowIssue("lookupUnavailable", matchHeader), value }]);
     }
     if (!match) return { sheetRow: row.sheetRow, record: null, links: [], issues: [], skipped: "noMatch" };
     if (claimed.has(match.ref.recordId)) return failed([rowIssue("duplicateMatch", matchHeader)]);

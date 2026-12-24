@@ -98,6 +98,52 @@ describe("spreadsheet import preview", () => {
   });
 });
 
+describe("spreadsheet import into existing records", () => {
+  it("names the rows it could not check when the list is longer than the import reads", async () => {
+    const matchKey = `field:${fields.name.id}`;
+    const queryRecords = ({ page }: { page: number }) =>
+      Promise.resolve({
+        ok: true,
+        data: {
+          records: [
+            {
+              ref: { typeId: PROJECT, recordId: `50000000-0000-4000-8000-0000000000${10 + page}` },
+              version: 1,
+              fields: [
+                {
+                  fieldId: fields.name.id,
+                  result: { state: "value", value: { kind: "text", value: page === 1 ? "Atlas" : `Project ${page}` } },
+                },
+              ],
+              assignedUserIds: [],
+            },
+          ],
+          total: 20_500,
+        },
+      });
+    const data = { created: 0, updated: 1, linked: 0, unlinked: 0, schemaRevision: model.revision };
+    const importRecords = () => Promise.resolve({ ok: true, data });
+    const store = new XlsxImportWizardStore(model, PROJECT, labels, { queryRecords, importRecords } as never, "en");
+    const csv = "Name;Notes\nAtlas;Hello\nBorealis;Hello";
+    const describeIssue = ({ code, value }: { code: string; value?: string }) => `${code}: ${value}`;
+    await store.load("projects.csv", Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
+    await store.advance(describeIssue);
+    await store.advance(describeIssue);
+    await store.advance(describeIssue);
+    store.setMode("update");
+    store.setMatchKey(matchKey);
+    await store.advance(describeIssue);
+
+    expect(store.summary).toEqual({
+      created: 0,
+      updated: 1,
+      skipped: 0,
+      failed: [{ sheetRow: 3, reasons: ["lookupUnavailable: Borealis"] }],
+      warned: [],
+    });
+  });
+});
+
 describe("spreadsheet import links", () => {
   it("links a row only to the record whose title is written the same", async () => {
     const records = ["Phase 11", "C GmbH", "C++ GmbH"].map((value, index) => ({
