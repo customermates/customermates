@@ -21,7 +21,7 @@ export const SOLUTION_NAV_CAPTURE_CLIP = { height: 720, width: 1152 } as const;
 
 export const SOLUTION_NAV_IMAGE_SIZE = { height: 600, width: 960 } as const;
 
-export const SOLUTION_CAPTURE_BUDGET_BYTES = 8.5 * 1024 * 1024 * ASSET_LOCALES.length;
+export const SOLUTION_CAPTURE_BUDGET_BYTES = 10 * 1024 * 1024 * ASSET_LOCALES.length;
 
 export const SOLUTION_CAPTURE_PUBLIC_DIR = "/captures/solutions";
 

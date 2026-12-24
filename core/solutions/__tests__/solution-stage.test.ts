@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { SOLUTION_CAPTURE_BUDGET_BYTES } from "@/core/solutions/solution-captures";
-import { SOLUTION_CATALOG, findSolution, solutionDataLocales } from "@/core/solutions/solution-catalog";
+import {
+  SOLUTION_CATALOG,
+  type SolutionId,
+  findSolution,
+  solutionDataLocales,
+} from "@/core/solutions/solution-catalog";
 import {
   SOLUTION_STAGE_IMAGE_SIZE,
   type SolutionStageCaptureEntry,
@@ -76,11 +81,19 @@ describe("solution product stage", () => {
 
   it("captures every tab but the dashboard per asset locale of the public locales and theme", () => {
     const plan = solutionStagePlan(routes, catalog);
-    expect(plan).toHaveLength(3 * solutionDataLocales(consultants).length * 2);
+    expect(plan).toHaveLength(5 * solutionDataLocales(consultants).length * 2);
     expect(plan.some((item) => item.tab === "dashboard")).toBe(false);
     expect(plan.find((item) => item.key === "consultants:engagements:de:dark")?.src).toBe(
       solutionStageCaptureSrc("consultants", "engagements", "de", "dark"),
     );
+  });
+
+  it("captures the Knowledge Base and the automations of the businesses on the home page only", () => {
+    const tabs = (id: SolutionId) => new Set(solutionStagePlan(routes, [findSolution(id)]).map((item) => item.tab));
+    expect(tabs("consultants")).toEqual(new Set(["engagements", "inbox", "calendar", "knowledge", "automations"]));
+    expect(tabs("whatsapp-crm")).toEqual(new Set(["pipeline", "inbox", "calendar"]));
+    expect(solutionStageRoute(routes, consultants, "knowledge", "de")).toBe("/de/w/beratung/wiki");
+    expect(solutionStageRoute(routes, consultants, "automations", "fr")).toBe("/fr/w/consultants/automations");
   });
 
   it("opens each tab in the workspace of the page's data locale", () => {
