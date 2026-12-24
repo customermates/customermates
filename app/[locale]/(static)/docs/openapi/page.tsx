@@ -116,11 +116,11 @@ export default async function OpenApiOverviewPage({ params }: StaticLocaleProps)
             >
               <AppCard className="size-full min-w-0">
                 <AppCardBody>
-                  <div className="flex items-center justify-between gap-2 min-w-0">
-                    <h2 className="text-x-md text-left grow min-w-0 truncate">{doc.title}</h2>
+                  <div className="flex items-center justify-between gap-2 min-w-0 max-md:items-start">
+                    <h2 className="text-x-md text-left grow min-w-0 md:truncate">{doc.title}</h2>
 
                     {doc.method && (
-                      <AppChip className="uppercase shrink-0" variant={getDocMethodColor(doc.method)}>
+                      <AppChip className="uppercase shrink-0 max-md:mt-px" variant={getDocMethodColor(doc.method)}>
                         {doc.method}
                       </AppChip>
                     )}

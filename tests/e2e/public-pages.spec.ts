@@ -732,6 +732,28 @@ test.describe("headings of the documentation", () => {
   });
 });
 
+test.describe("API overview", () => {
+  test("shows every name in full on a phone", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const names = page.locator('main a[href*="/docs/openapi/"] h2');
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(publicPath("/docs/openapi"));
+        expect(await names.count()).toBeGreaterThan(100);
+        const cut = await names.evaluateAll((all) =>
+          all.filter((name) => name.scrollWidth > name.clientWidth).map((name) => name.textContent),
+        );
+        expect(cut, `${width}`).toEqual([]);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("long addresses and code names", () => {
   test("stay inside the column of a long text on a phone", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
