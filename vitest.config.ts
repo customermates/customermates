@@ -117,7 +117,7 @@ export const domTestFiles = [
   "core/utils/__tests__/when-page-rests.dom.test.ts",
   "components/focus/__tests__/focus-target.dom.test.ts",
   "components/records/__tests__/record-operation-progress.dom.test.ts",
-  "components/records/__tests__/record-file-preview.dom.test.ts",
+  "components/records/__tests__/use-record-file-preview.dom.test.ts",
   "components/records/__tests__/contact-value.dom.test.ts",
   "components/editor/__tests__/slash-trigger.dom.test.ts",
   "core/utils/__tests__/use-is-truncated.test.ts",
