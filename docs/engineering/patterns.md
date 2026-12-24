@@ -24,6 +24,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | No comments in application code. The reason belongs into the commit, the pull request or `docs/engineering/`. | `features/webhook/get-webhooks.interactor.ts` | `no-comments` |
 | An exception is a named entry, with a reason, in the test that makes it. The lists only shrink. | `tests/conventions/exception-registry.ts` | `exception-membership` |
 | A script lies in `scripts/<area>/`, starts from `package.json` as `area:verb` and shares helpers through `scripts/lib/`. | `scripts/verify/verify.mjs` | review |
+| A file on the list `shared-files.json` is kept equal in several repositories. A change for all of them is recorded there and taken over on the other side; a change for this product alone goes into a file of its own. | `scripts/shared/files.mjs` | `shared-files` |
 
 ## The path of a request
 
