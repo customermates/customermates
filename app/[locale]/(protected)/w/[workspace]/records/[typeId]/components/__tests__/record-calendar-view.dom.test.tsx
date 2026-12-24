@@ -12,6 +12,7 @@ const spy = vi.hoisted(() => ({
   onDragStart: undefined as ((event: DragStartEvent) => void) | undefined,
   onDragEnd: undefined as ((event: DragEndEvent) => void) | undefined,
   onDragMove: undefined as ((event: DragMoveEvent) => void) | undefined,
+  onDragCancel: undefined as (() => void) | undefined,
   draggables: [] as { id: string; disabled: boolean }[],
   droppables: [] as { id: string; disabled: boolean }[],
   wide: true,
@@ -43,15 +44,18 @@ vi.mock("@dnd-kit/core", () => ({
     onDragStart,
     onDragEnd,
     onDragMove,
+    onDragCancel,
   }: {
     children: ReactNode;
     onDragStart: (event: DragStartEvent) => void;
     onDragEnd: (event: DragEndEvent) => void;
     onDragMove: (event: DragMoveEvent) => void;
+    onDragCancel: () => void;
   }) => {
     spy.onDragStart = onDragStart;
     spy.onDragEnd = onDragEnd;
     spy.onDragMove = onDragMove;
+    spy.onDragCancel = onDragCancel;
     return createElement("div", null, children);
   },
   DragOverlay: ({ children }: { children?: ReactNode }) => children ?? null,
@@ -77,6 +81,7 @@ vi.mock("@dnd-kit/core", () => ({
   },
 }));
 
+import { CalendarDrag, useCalendarEntryButton } from "../record-calendar-drag";
 import { RecordCalendarView } from "../record-calendar-view";
 
 function must<T>(value: T | null | undefined): T {
@@ -139,22 +144,64 @@ function fakeStore(overrides: Partial<FakeStore> = {}): FakeStore {
 
 const roots = new Set<Root>();
 
-function render(store: FakeStore, onOpenRecord = vi.fn()) {
+function mount(element: ReactNode) {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
   roots.add(root);
-  act(() => {
-    root.render(
-      createElement(RecordCalendarView, {
-        store: store as unknown as RecordsStore,
-        recordName: (record: RecordRow) => `Deal ${record.id}`,
-        onOpenRecord,
-      }),
-    );
-  });
+  act(() => root.render(element));
+  return host;
+}
+
+function render(store: FakeStore, onOpenRecord = vi.fn()) {
+  const host = mount(
+    createElement(RecordCalendarView, {
+      store: store as unknown as RecordsStore,
+      recordName: (record: RecordRow) => `Deal ${record.id}`,
+      onOpenRecord,
+    }),
+  );
   return { host, onOpenRecord };
 }
+
+function EntryButton({
+  store,
+  recordId,
+  onOpen,
+}: {
+  store: FakeStore;
+  recordId: string;
+  onOpen: (record: { id: string }) => void;
+}) {
+  const { props } = useCalendarEntryButton({
+    store: store as unknown as RecordsStore,
+    recordId,
+    id: `${recordId}:2026-10-16`,
+    day: "2026-10-16",
+    label: recordId,
+    onOpen: () => onOpen({ id: recordId }),
+  });
+  return <div {...props} data-calendar-entry={recordId} />;
+}
+
+function renderEntryButtons(store: FakeStore, onOpenRecord = vi.fn()) {
+  const host = mount(
+    <CalendarDrag items={[]} store={store as unknown as RecordsStore} timeZone="Europe/Berlin">
+      <div data-calendar-day="2026-10-16">
+        <EntryButton recordId="a" store={store} onOpen={onOpenRecord} />
+
+        <EntryButton recordId="b" store={store} onOpen={onOpenRecord} />
+      </div>
+    </CalendarDrag>,
+  );
+  return { host, onOpenRecord };
+}
+
+const clickEntry = (host: HTMLElement, recordId: string) =>
+  act(() => must(host.querySelector<HTMLElement>(`[data-calendar-entry="${recordId}"]`)).click());
+
+const openedRecords = (onOpenRecord: ReturnType<typeof vi.fn>) =>
+  onOpenRecord.mock.calls.map(([record]) => (record as { id: string }).id);
 
 function rangeStore(start: string, end: string, overrides: Partial<FakeStore> = {}) {
   return fakeStore({
@@ -173,11 +220,11 @@ function rangeStore(start: string, end: string, overrides: Partial<FakeStore> = 
   });
 }
 
-function grabAt(host: HTMLElement, day: string) {
+function grabAt(host: HTMLElement, day: string, recordId = "r") {
   const cell = must(host.querySelector<HTMLElement>(`[data-calendar-day="${day}"]`));
   Object.defineProperty(document, "elementsFromPoint", {
     configurable: true,
-    value: vi.fn(() => [must(host.querySelector('[data-calendar-entry="r"]')), cell, document.body]),
+    value: vi.fn(() => [must(host.querySelector(`[data-calendar-entry="${recordId}"]`)), cell, document.body]),
   });
   return new MouseEvent("mousedown", { clientX: 40, clientY: 40 });
 }
@@ -189,8 +236,8 @@ const reached = (day: string, reportedBefore = day) => ({
   over: { id: reportedBefore, data: { current: { date: reportedBefore } } },
 });
 
-async function drag(activatorEvent: Event, day: string, drop: string, edge = "move") {
-  const active = { id: `r:${day}:${edge}`, data: { current: { recordId: "r", edge, day } } };
+async function drag(activatorEvent: Event, day: string, drop: string, edge = "move", recordId = "r") {
+  const active = { id: `${recordId}:${day}:${edge}`, data: { current: { recordId, edge, day } } };
   await act(async () => {
     spy.onDragStart?.({ active, activatorEvent } as unknown as DragStartEvent);
     await Promise.resolve();
@@ -202,6 +249,7 @@ beforeEach(() => {
   spy.onDragStart = undefined;
   spy.onDragEnd = undefined;
   spy.onDragMove = undefined;
+  spy.onDragCancel = undefined;
   spy.draggables = [];
   spy.droppables = [];
   spy.wide = true;
@@ -209,6 +257,7 @@ beforeEach(() => {
 
 afterEach(() => {
   Reflect.deleteProperty(document, "elementsFromPoint");
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   for (const root of roots) act(() => root.unmount());
   roots.clear();
@@ -264,6 +313,48 @@ describe("record calendar view", () => {
     expect(readOnly.hasAttribute("aria-disabled")).toBe(false);
     act(() => readOnly.click());
     expect(onOpenRecord).toHaveBeenCalledWith(expect.objectContaining({ id: "e" }), readOnly);
+  });
+
+  it.each([
+    { name: "the month", show: render },
+    { name: "the shared entry button", show: renderEntryButtons },
+  ])("$name opens another entry right after a drop, and the dropped one 300 ms later", async ({ show }) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const { host, onOpenRecord } = show(fakeStore());
+
+    await drag(grabAt(host, "2026-10-16", "a"), "2026-10-16", "2026-10-22", "move", "a");
+    clickEntry(host, "b");
+    expect(openedRecords(onOpenRecord)).toEqual(["b"]);
+
+    vi.advanceTimersByTime(299);
+    clickEntry(host, "a");
+    expect(openedRecords(onOpenRecord)).toEqual(["b"]);
+
+    vi.advanceTimersByTime(1);
+    clickEntry(host, "a");
+    expect(openedRecords(onOpenRecord)).toEqual(["b", "a"]);
+  });
+
+  it("keeps an entry closed right after its move was cancelled", () => {
+    const { host, onOpenRecord } = render(fakeStore());
+    const active = { id: "a:2026-10-16:move", data: { current: { recordId: "a", edge: "move", day: "2026-10-16" } } };
+    const activatorEvent = grabAt(host, "2026-10-16", "a");
+
+    act(() => spy.onDragStart?.({ active, activatorEvent } as unknown as DragStartEvent));
+    act(() => spy.onDragCancel?.());
+    clickEntry(host, "a");
+
+    expect(onOpenRecord).not.toHaveBeenCalled();
+  });
+
+  it("opens an entry right after it was moved with the keyboard", async () => {
+    vi.stubGlobal("requestAnimationFrame", () => 0);
+    const { host, onOpenRecord } = render(fakeStore());
+
+    await drag(new KeyboardEvent("keydown", { code: "Space" }), "2026-10-16", "2026-10-17", "move", "a");
+    clickEntry(host, "a");
+
+    expect(openedRecords(onOpenRecord)).toEqual(["a"]);
   });
 
   it("moves a range by the distance from the day it was grabbed on, not from its first day", async () => {
