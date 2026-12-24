@@ -69,7 +69,13 @@ const RolesPageViewContent = observer(function RolesPageView({ initialRoles }: P
   const addLabel = t("RoleModal.newTitle");
   const topBarNode = useMemo(
     () => (
-      <DataViewToolbar addLabel={addLabel} anchorScope="settings-roles" store={rolesStore} onAdd={roleModalStore.add} />
+      <DataViewToolbar
+        addLabel={addLabel}
+        anchorScope="settings-roles"
+        phoneRow={phoneRow}
+        store={rolesStore}
+        onAdd={roleModalStore.add}
+      />
     ),
     [addLabel, roleModalStore.add, rolesStore],
   );

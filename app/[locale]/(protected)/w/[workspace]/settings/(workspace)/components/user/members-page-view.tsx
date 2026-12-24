@@ -70,6 +70,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
       <DataViewToolbar
         addLabel={addLabel}
         anchorScope="settings-members"
+        phoneRow={phoneRow}
         searchLabel={t("Common.filters.searchFields.members")}
         store={usersStore}
         onAdd={allowedAdd}

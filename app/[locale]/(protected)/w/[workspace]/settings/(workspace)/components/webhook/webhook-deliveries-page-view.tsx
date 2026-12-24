@@ -48,6 +48,7 @@ const WebhookDeliveriesPageViewContent = observer(function WebhookDeliveriesPage
     () => (
       <DataViewToolbar
         anchorScope="settings-webhook-deliveries"
+        phoneRow={phoneRow}
         searchLabel={t("Common.filters.searchFields.webhookDeliveries")}
         store={webhookDeliveriesStore}
       />

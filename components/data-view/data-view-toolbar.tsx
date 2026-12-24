@@ -14,6 +14,7 @@ import { TopBarActionButton, TopBarMoreButton, TopBarPrimaryButton } from "@/com
 import { TopBarMenuRows, type TopBarMenuAction } from "@/components/shared/top-bar-menu";
 import { useIsMobile } from "@/hooks/use-mobile";
 
+import type { PhoneRowLayout } from "./data-column-phone-rows";
 import type { DataViewAdd } from "./data-view-add";
 import { DataViewDisplayOptions, displayOptionsInUse } from "./header/display-options";
 import { FilterPopover } from "./header/filter-popover";
@@ -28,6 +29,7 @@ type Props<E extends HasId> = {
   onImport?: () => void;
   searchLabel?: string;
   showDisplayOptions?: boolean;
+  phoneRow?: PhoneRowLayout;
   anchorScope?: string;
   actions?: readonly TopBarMenuAction[];
   menuActions?: readonly TopBarMenuAction[];
@@ -60,6 +62,7 @@ export const DataViewToolbar = observer(function DataViewToolbar<E extends HasId
   onImport,
   searchLabel,
   showDisplayOptions = true,
+  phoneRow,
   anchorScope,
   addLabel,
   actions = [],
@@ -140,6 +143,7 @@ export const DataViewToolbar = observer(function DataViewToolbar<E extends HasId
           folded={folded}
           id={ids.displayOptions}
           open={displayOptionsOpen}
+          phoneRow={phoneRow}
           store={store}
           onOpenChange={setDisplayOptionsOpen}
         />

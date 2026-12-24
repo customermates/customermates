@@ -291,6 +291,7 @@ const AutomationsPageViewContent = observer(function AutomationsPageView({
       <DataViewToolbar
         addLabel={addLabel}
         anchorScope="automations"
+        phoneRow={phoneRow}
         searchLabel={t("Common.filters.searchFields.routines")}
         store={automationsStore}
         onAdd={() => openNew()}

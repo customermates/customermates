@@ -118,6 +118,7 @@ const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebh
       <DataViewToolbar
         addLabel={addLabel}
         anchorScope="settings-webhooks"
+        phoneRow={phoneRow}
         searchLabel={t("Common.filters.searchFields.webhooks")}
         store={webhooksStore}
         onAdd={handleAdd}

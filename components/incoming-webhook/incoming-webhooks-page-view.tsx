@@ -89,6 +89,7 @@ const IncomingWebhooksPageViewContent = observer(function IncomingWebhooksPageVi
       <DataViewToolbar
         addLabel={addLabel}
         anchorScope="settings-incoming-webhooks"
+        phoneRow={phoneRow}
         searchLabel={t("Common.filters.searchFields.incomingWebhooks")}
         store={incomingWebhooksStore}
         onAdd={allowedAdd}
