@@ -7,6 +7,7 @@ import {
   TOOL_APPROVAL_INSTRUCTION,
 } from "@/features/mcp-tools/server-instructions";
 import { routineTriggerGuide } from "@/ee/routines/routine-trigger-doc";
+import { zonedDate } from "@/features/record-calendar/zoned-time";
 import { isUnattendedSurface } from "./agent-surface-policy";
 import { joinAgentSystemPrompt, type AgentSystemPromptParts } from "./agent-wiki-context";
 import { toolsetIndexSentence } from "./agent-toolset-routing";
@@ -17,6 +18,7 @@ type SystemPromptContext = {
   userName: string;
   locale: string;
   surface: AgentSurface;
+  timeZone?: string;
   wikiWebsiteSetup?: boolean;
   webSearchEnabled?: boolean;
   triggerEvent?: string | null;
@@ -128,7 +130,7 @@ export function agentSystemPromptParts(context: SystemPromptContext): AgentSyste
     ...(context.templateRules && context.surface === "chat" ? [context.templateRules, ""] : []),
     capabilitiesParagraph(context.loadedToolsets ?? []),
     "",
-    `You are helping ${context.userName}. Today is ${new Date().toISOString().slice(0, 10)}. Write every reply in ${languageName(context.locale)}, whatever language the workspace data happens to be in, unless the user writes to you in a different language and clearly wants that one instead. Use proper German umlauts when writing German.`,
+    `You are helping ${context.userName}. Today is ${zonedDate(new Date(), context.timeZone ?? "UTC")}. Write every reply in ${languageName(context.locale)}, whatever language the workspace data happens to be in, unless the user writes to you in a different language and clearly wants that one instead. Use proper German umlauts when writing German.`,
   ].join("\n");
   return { stable, volatile };
 }
