@@ -469,6 +469,30 @@ test.describe("page changes on the public site", () => {
   });
 });
 
+test.describe("documentation", () => {
+  test("ends with the whole footer of the site", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const footer = page.getByRole("main").locator("footer");
+      const imprint = footer.getByRole("link", { name: "Imprint", exact: true });
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        for (const path of ["/docs", "/docs/quickstart", "/docs/openapi"]) {
+          await page.goto(publicPath(path));
+          await imprint.scrollIntoViewIfNeeded();
+          await expect(imprint, `${path} at ${width} px`).toBeInViewport({ ratio: 1 });
+          const hidden = await footer.evaluate((element) => element.scrollHeight - element.clientHeight);
+          expect(hidden, `${path} at ${width} px`).toBeLessThanOrEqual(1);
+        }
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("live demo in the docs", () => {
   test.skip(e2eAppMode() === "self-hosted", "A self-hosted instance links to the demo and never embeds it");
 

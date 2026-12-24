@@ -41,7 +41,9 @@ export function FooterContent({
   const showsDirectories = directoryListings && appMode !== "self-hosted";
 
   return (
-    <footer className={cn("mt-auto w-full overflow-hidden border-t border-border bg-background text-sm", className)}>
+    <footer
+      className={cn("mt-auto w-full shrink-0 overflow-hidden border-t border-border bg-background text-sm", className)}
+    >
       <MarketingContainer className="py-14 md:py-16">
         <div className="flex flex-col gap-8 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-5">
