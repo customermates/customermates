@@ -5,7 +5,7 @@ import type { ContactFormErrors, ContactFormField, ContactFormValues } from "./c
 
 import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { sendContactInquiryAction } from "./actions";
@@ -67,6 +67,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactFormErrors>();
   const [isLoading, setIsLoading] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const isDirty = isContactFormDirty(form);
 
   useEffect(() => {
@@ -80,6 +81,10 @@ export function ContactForm() {
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [isDirty]);
+
+  useEffect(() => {
+    if (errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   function change<Field extends ContactFormField>(field: Field, value: ContactFormValues[Field]) {
     const next = { ...form, [field]: value };
@@ -146,6 +151,7 @@ export function ContactForm() {
         </AppCard>
       ) : (
         <form
+          ref={formRef}
           noValidate
           className="contents"
           onSubmit={(event) => {
