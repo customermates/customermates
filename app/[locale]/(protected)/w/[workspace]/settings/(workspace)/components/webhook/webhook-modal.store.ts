@@ -47,6 +47,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   modelLoadFailed = false;
   eventOptions: ReadonlyArray<WebhookDto["events"][number]> | null = null;
   private modelRequest = 0;
+  private awaitsFirstList = false;
 
   constructor(rootStore: RootStore) {
     super(rootStore, { ...EMPTY_WEBHOOK_FORM, events: [] }, Resource.api);
@@ -135,14 +136,19 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       this.form.recordTrigger = null;
       this.form.recordSources = null;
       this.form.recordOwnerUserId = undefined;
+      this.awaitsFirstList = false;
     } else if (
       !this.form.recordSources?.length &&
       (!Array.isArray(previous) || !previous.some((event) => String(event).startsWith("record.")))
-    ) {
-      const type = this.recordModel?.types.find((type) => !type.archived);
-      if (type)
-        this.form.recordTrigger = { query: { typeId: type.id, filters: [], relationships: [] }, changedFieldIds: [] };
-    }
+    )
+      this.followFirstList();
+  }
+
+  private followFirstList() {
+    this.awaitsFirstList = !this.recordModel;
+    const type = this.recordModel?.types.find((type) => !type.archived);
+    if (type)
+      this.form.recordTrigger = { query: { typeId: type.id, filters: [], relationships: [] }, changedFieldIds: [] };
   }
 
   add = () => {
@@ -152,6 +158,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
   cancelModelLoad = () => {
     this.modelRequest += 1;
     this.modelLoading = false;
+    this.awaitsFirstList = false;
   };
 
   loadRecordModel = async () => {
@@ -164,6 +171,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
       if (request !== this.modelRequest) return;
       runInAction(() => {
         this.recordModel = model;
+        if (this.awaitsFirstList) this.followFirstList();
       });
     } catch {
       if (request === this.modelRequest) {
@@ -215,6 +223,7 @@ export class WebhookModalStore extends BaseModalStore<WebhookFormData> {
 
     try {
       if (this.usesRecordTrigger) {
+        if (this.modelLoadFailed) void this.loadRecordModel();
         await when(() => !this.modelLoading);
         if (!this.recordModel) return;
       }
