@@ -82,7 +82,7 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
                     <BreadcrumbLink asChild>
                       <IntlLink href={c.href}>{c.label}</IntlLink>
                     </BreadcrumbLink>
-                  ) : isLeaf && !c.isLoading && !c.headedByPage ? (
+                  ) : isLeaf && !c.isLoading && !layoutStore.headedByPage ? (
                     <h1 className="min-w-0">{page}</h1>
                   ) : (
                     page

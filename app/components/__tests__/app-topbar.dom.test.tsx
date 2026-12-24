@@ -2,9 +2,11 @@ import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 import type { RuntimeIdentity } from "@/components/layout/layout.store";
 
-import { act } from "react";
+import { act, Fragment } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { LayoutStore } from "@/components/layout/layout.store";
 
 import { OPERATOR_SUBROUTES } from "../navigation/operator-sections";
 import { SETTINGS_SECTIONS } from "../navigation/settings-sections";
@@ -12,7 +14,7 @@ import { SETTINGS_SECTIONS } from "../navigation/settings-sections";
 const route = vi.hoisted(() => ({
   pathname: "/en/w/acme/dashboard",
   search: "",
-  identity: null as RuntimeIdentity | null,
+  layoutStore: null as LayoutStore | null,
 }));
 
 vi.mock("next/navigation", () => ({
@@ -23,9 +25,11 @@ vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     recordWorkspaceStore: { routeReady: () => true },
-    layoutStore: { runtimeIdentity: route.identity },
+    layoutStore: route.layoutStore,
   }),
 }));
+vi.mock("@/core/errors/client-reporter", () => ({ captureError: vi.fn() }));
+vi.mock("@/core/errors/report-application-error", () => ({ notifyWorkspaceChanged: vi.fn() }));
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ children, href, ...props }: { children?: ReactNode; href: string }) => (
     <a {...props} href={href}>
@@ -37,6 +41,9 @@ vi.mock("../topbar-actions-context", () => ({ useTopBarActions: () => ({ actions
 vi.mock("../shell-header", () => ({
   ShellHeader: ({ children }: { children?: ReactNode }) => <header>{children}</header>,
 }));
+
+import WorkspaceErrorPage from "@/app/[locale]/(protected)/w/[workspace]/error";
+import { RecordUnavailableBreadcrumb } from "@/components/records/record-unavailable-breadcrumb";
 
 import { AppTopBar } from "../app-topbar";
 
@@ -61,12 +68,21 @@ let root: Root;
 
 function show(
   path: string,
-  { identity = null, search = "" }: { identity?: RuntimeIdentity | null; search?: string } = {},
+  { identity, page, search = "" }: { identity?: RuntimeIdentity; page?: ReactNode; search?: string } = {},
 ) {
   route.pathname = path.startsWith("/operator") ? `/en${path}` : `/en/w/acme${path}`;
-  route.identity = identity;
   route.search = search;
-  act(() => root.render(<AppTopBar key={crypto.randomUUID()} operatorConsoleVisible />));
+  route.layoutStore = new LayoutStore();
+  if (identity) route.layoutStore.setRuntimeIdentity(identity);
+  act(() =>
+    root.render(
+      <Fragment key={crypto.randomUUID()}>
+        <AppTopBar operatorConsoleVisible />
+
+        {page}
+      </Fragment>,
+    ),
+  );
 }
 
 function spokenText(element: Element) {
@@ -77,6 +93,10 @@ function spokenText(element: Element) {
 
 function pageHeadings() {
   return [...container.querySelectorAll("h1")].map(spokenText);
+}
+
+function pathInTopBar() {
+  return [...container.querySelectorAll("header li:not([role='presentation'])")].map(spokenText);
 }
 
 function recordIdentity(record: Partial<NonNullable<RuntimeIdentity["record"]>> = {}): RuntimeIdentity {
@@ -143,21 +163,45 @@ describe("page heading in the top bar", () => {
     expect(pageHeadings()).toEqual(["Anna Schmidt"]);
   });
 
-  it("leaves the heading to a page that names itself", () => {
-    show(`/records/deal/${RECORD_ID}`, { identity: recordIdentity({ headedByPage: true, title: "Page not found" }) });
+  it("leaves the heading to a page that failed, and keeps the path that led there", () => {
+    const page = <WorkspaceErrorPage error={new Error("failed")} reset={vi.fn()} />;
 
-    expect(container.textContent).toContain("Page not found");
+    show("/settings/members", { page });
+    expect(pageHeadings()).toEqual(["ErrorCard.title"]);
+    expect(pathInTopBar()).toEqual(["NavigationBar.settings", "SettingsNav.members"]);
+
+    show(`/records/deal/${RECORD_ID}`, { identity: recordIdentity(), page });
+    expect(pageHeadings()).toEqual(["ErrorCard.title"]);
+    expect(pathInTopBar()).toEqual(["Deals", "Website relaunch"]);
+  });
+
+  it("says in the path that a list or a record is missing or closed, and leaves the heading to the page", () => {
+    show("/records/deal", { page: <RecordUnavailableBreadcrumb kind="missing" /> });
+    expect(pathInTopBar()).toEqual(["NotFoundPage.title"]);
+    expect(pageHeadings()).toEqual([]);
+
+    show(`/records/deal/${RECORD_ID}`, { page: <RecordUnavailableBreadcrumb kind="denied" /> });
+    expect(pathInTopBar()).toEqual(["RecordModel.records", "AccessDeniedPage.title"]);
+    expect(pageHeadings()).toEqual([]);
+
+    show("/settings/general", { page: <RecordUnavailableBreadcrumb kind="missing" /> });
+    expect(pathInTopBar()).toEqual(["NavigationBar.settings", "SettingsNav.general"]);
     expect(pageHeadings()).toEqual([]);
   });
 
-  it("keeps the current page a truncated part of the breadcrumb", () => {
+  it("takes the heading back as soon as the page can be shown", () => {
+    show("/dashboard", { page: <RecordUnavailableBreadcrumb kind="missing" /> });
+    act(() => root.render(<AppTopBar operatorConsoleVisible />));
+
+    expect(pageHeadings()).toEqual(["NavigationBar.dashboard"]);
+  });
+
+  it("keeps the current page the last part of the breadcrumb", () => {
     show("/settings/members");
 
     const heading = container.querySelector("h1");
-    const current = heading?.querySelector("[aria-current='page']");
     expect(heading?.parentElement?.matches("li:last-child")).toBe(true);
-    expect(heading?.className.split(" ")).toContain("min-w-0");
-    expect(current?.className.split(" ")).toEqual(expect.arrayContaining(["min-w-0", "truncate"]));
+    expect(heading?.querySelector("[aria-current='page']")?.textContent).toBe("SettingsNav.members");
     expect(container.querySelector("li:first-child a")?.getAttribute("href")).toBe("/settings/profile");
   });
 });

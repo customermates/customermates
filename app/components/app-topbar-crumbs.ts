@@ -11,7 +11,6 @@ type AppTopbarCrumb = {
   isEntity?: boolean;
   isLoading?: boolean;
   showAvatarPlaceholder?: boolean;
-  headedByPage?: boolean;
 };
 
 const PAGE_LABEL_KEYS: Record<string, string> = {
@@ -56,7 +55,6 @@ export function buildAppTopbarCrumbs(
                 isLoading: !record,
                 isEntity: record?.showAvatar,
                 pictureUrl: record?.pictureUrl,
-                ...(record?.headedByPage ? { headedByPage: true } : {}),
               },
             ]
           : []),

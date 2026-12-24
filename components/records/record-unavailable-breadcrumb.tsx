@@ -4,29 +4,31 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { useHeadedByPage } from "@/components/layout/use-headed-by-page";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { stripWorkspacePrefix } from "@/core/navigation/workspace-paths";
 
 export function RecordUnavailableBreadcrumb({ kind }: { kind: "denied" | "missing" }) {
   const pathname = stripWorkspacePrefix(usePathname());
   const t = useTranslations();
-  const root = useRootStore();
+  const { layoutStore } = useRootStore();
   const [, records, typeId, recordId, extra] = pathname.split("/").filter(Boolean);
   const title = kind === "denied" ? t("AccessDeniedPage.title") : t("NotFoundPage.title");
+  useHeadedByPage();
 
   useEffect(() => {
-    if (records !== "records" || !typeId || !recordId || extra) return;
+    if (records !== "records" || !typeId || extra) return;
     const key = `records:${typeId}`;
-    root.layoutStore.setRuntimeIdentity({
+    layoutStore.setRuntimeIdentity({
       scope: "entity",
       key,
-      title: t("RecordModel.records"),
+      title: recordId ? t("RecordModel.records") : title,
       pictureUrl: null,
       avatarKind: null,
-      record: { id: recordId, title, pictureUrl: null, showAvatar: false, headedByPage: true },
+      ...(recordId ? { record: { id: recordId, title, pictureUrl: null, showAvatar: false } } : {}),
     });
-    return () => root.layoutStore.clearRuntimeIdentity("entity", key);
-  }, [records, typeId, recordId, extra, root, t, title]);
+    return () => layoutStore.clearRuntimeIdentity("entity", key);
+  }, [records, typeId, recordId, extra, layoutStore, t, title]);
 
   return null;
 }
