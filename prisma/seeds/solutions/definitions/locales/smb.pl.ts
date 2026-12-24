@@ -776,7 +776,7 @@ export const pl: Strings = {
     willowSetup:
       "Opcje przygotowane przez ChatGPT na podstawie wiadomości Moniki:\nOpcja A: konfiguracja sieci plus dwa dni pracy u klienta (4700 zł), sklep i biuro za jednym razem przed otwarciem.\nOpcja B: konfiguracja sieci plus jeden dzień pracy u klienta (3950 zł), laptop do biura po otwarciu.\nTerminale płatnicze dostarcza jej operator płatności, my tylko je podłączamy.\nObie opcje wymagają kluczy do sklepu do końca marca.",
     james:
-      "Scalone przez Codex (uruchomienie skryptu na eksporcie CSV starej książki adresowej):\nDuplikat kontaktu Jakub Wieczorek (duplikat) został przeniesiony do kosza.\nE-mail i numer komórkowy były identyczne, więc nic nie zostało nadpisane.\nSzanse sprzedaży i rozmowy pozostają powiązane z tym rekordem.",
+      "Wspólnik kancelarii, podpisuje ofertę na sieć.\nChce drugi access point do sali konferencyjnej, podczas wizyty sygnał był tam słaby.\nInstalacja zajmuje jeden dzień, najlepiej w piątek, żeby nie zakłócać pracy kancelarii. Termin uzgadnia Gabriela.\nScalone przez Codex: duplikat kontaktu miał ten sam e-mail i numer komórkowy.",
     invoiceQuestion:
       "Utworzone przez Claude na podstawie e-maila Michała o ostatniej fakturze:\nNie potrafi przypisać dnia pracy u klienta z trzeciego.\nZablokowane, dopóki Laura nie potwierdzi w programie do fakturowania, czego dotyczył ten dzień.\nSzkic odpowiedzi czeka w skrzynce odbiorczej.",
   },
