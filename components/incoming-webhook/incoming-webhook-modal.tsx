@@ -7,7 +7,6 @@ import { Plus, X } from "lucide-react";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppForm } from "@/components/forms/form-context";
 import { FormInput } from "@/components/forms/form-input";
 import { FormSelect } from "@/components/forms/form-select";
@@ -15,6 +14,7 @@ import { FormSwitch } from "@/components/forms/form-switch";
 import { FormTextarea } from "@/components/forms/form-textarea";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { CopyableCode } from "@/components/shared/copyable-code";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -26,8 +26,8 @@ import { IncomingWebhookPreviewTable } from "./incoming-webhook-preview";
 export const IncomingWebhookModal = observer(() => {
   const t = useTranslations();
   const store = useRootStore().incomingWebhookModalStore;
-  const { form, lists, fields, mapped, preview, url } = store;
-  const title = form.id ? t("IncomingWebhooks.editTitle") : t("IncomingWebhooks.newTitle");
+  const { form, savedState, lists, fields, mapped, preview, url } = store;
+  const title = form.id ? savedState.name : t("IncomingWebhooks.newTitle");
 
   useEffect(() => {
     if (!store.isOpen || !form.typeId) return;
@@ -35,12 +35,10 @@ export const IncomingWebhookModal = observer(() => {
   }, [store, store.isOpen, form.typeId]);
 
   return (
-    <AppModal store={store} title={title}>
+    <AppModal titleInContent store={store} title={title}>
       <AppForm store={store}>
         <AppCard className="relative" id="incoming-webhook-editor">
-          <AppCardHeader>
-            <h2 className="truncate text-x-lg">{title}</h2>
-          </AppCardHeader>
+          <AppModalHeading kind={form.id && t("IncomingWebhooks.title")} title={title} />
 
           <AppCardBody className="flex flex-col gap-5 pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

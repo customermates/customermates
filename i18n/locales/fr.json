@@ -1008,11 +1008,12 @@
     "expiresInPlaceholder": "N’expire jamais",
     "keyCreated": "Clé API créée",
     "keyWarning": "Copiez cette clé maintenant. Vous ne pourrez plus la consulter ensuite. Utilisez-la avec prudence : si elle est perdue, quelqu’un pourrait se faire passer pour vous.",
+    "newTitle": "Nouvelle clé API",
     "quickDescription": "Choisissez l’IA que vous utilisez et nous vous montrerons uniquement la configuration nécessaire.",
     "quickTitle": "Connexions rapides",
     "standardDescription": "Choisissez un nom et, facultativement, une date d’expiration.",
     "standardTitle": "Clé API standard",
-    "title": "Nouvelle clé API"
+    "title": "Clé API"
   },
   "ApiKeysCard": {
     "unnamed": "Sans nom"
@@ -1571,7 +1572,6 @@
     "demoNote": "Ceci est l’espace de travail de démo : vous pouvez consulter les pages de réservation, mais les modifications ne sont pas enregistrées.",
     "description": "Une page de réservation permet à n’importe qui de réserver une réunion dans votre agenda connecté, sans compte. Les visiteurs voient vos créneaux libres, et chaque réservation crée l’évènement dans l’agenda, la personne et un enregistrement dans votre CRM.",
     "edit": "Modifier",
-    "editTitle": "Modifier la page de réservation",
     "empty": "Aucune page de réservation pour le moment",
     "fields": {
       "buffer": "Marge entre les réunions",
@@ -1643,6 +1643,7 @@
     "roundRobinHint": "Un créneau est proposé dès qu’au moins un hôte est libre. Chaque réservation va à l’hôte libre qui a le moins de réservations à venir, dans son agenda connecté. Vous êtes toujours hôte également.",
     "saved": "Page de réservation enregistrée",
     "selfHostedNote": "Les pages de réservation utilisent la connexion d’agenda hébergée et ne sont pas disponibles en auto-hébergement.",
+    "title": "Page de réservation",
     "today": "Aujourd’hui",
     "tomorrow": "Demain",
     "unavailableField": "Champ devenu indisponible",
@@ -2741,12 +2742,10 @@
     "description": "Partagez ce lien avec les utilisateurs que vous souhaitez inviter dans votre entreprise.",
     "expiresAt": "Expire le {date}.",
     "generating": "Génération du lien...",
-    "label": "Lien d’invitation",
-    "title": "Inviter un utilisateur"
+    "label": "Lien d’invitation"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Vous pouvez modifier votre propre compte dans vos <settingsLink>paramètres</settingsLink>.",
-    "title": "Utilisateur"
+    "activeUserWarning": "Vous pouvez modifier votre propre compte dans vos <settingsLink>paramètres</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternative à {competitor}"
@@ -3922,7 +3921,6 @@
     "deleted": "Webhook entrant supprimé",
     "deliveries": "Livraisons",
     "deliveriesTitle": "Livraisons de {name}",
-    "editTitle": "Modifier le webhook entrant",
     "emptyBody": "Créez un point d'accès pour une liste, associez les champs du corps JSON et collez l'adresse dans l'autre système.",
     "emptyTitle": "Aucun webhook entrant pour l'instant",
     "enabled": "Accepte les requêtes",
@@ -3965,6 +3963,7 @@
     "signatureHelp": "Avec un secret de signature, chaque requête doit envoyer dans cet en-tête t=…,v1=… : l’heure Unix en secondes et le HMAC-SHA256 hexadécimal de cette heure, d’un point et du corps brut. Les requêtes signées plus de 5 minutes avant ou après l’heure du serveur sont refusées, de même que les corps de plus de 256 Ko.",
     "signingSecret": "Secret de signature (facultatif)",
     "test": "Enregistrer et tester avec l'exemple",
+    "title": "Webhook entrant",
     "trial": "Essayer avec un exemple",
     "url": "Adresse secrète",
     "urlAfterSave": "L'adresse secrète apparaît après l'enregistrement."

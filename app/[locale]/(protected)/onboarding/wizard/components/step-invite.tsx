@@ -61,7 +61,7 @@ export const StepInvite = observer(() => {
   return (
     <div className="flex flex-col gap-4">
       <RadioGroup
-        aria-label={t("CompanyInviteModal.title")}
+        aria-label={t("WorkspaceMenu.inviteMembers")}
         className="grid grid-cols-2 gap-3"
         disabled={store.isSaving}
         value={store.inviteTab}

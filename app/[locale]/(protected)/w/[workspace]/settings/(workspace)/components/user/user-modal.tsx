@@ -105,7 +105,7 @@ export const CompanyUserModal = observer(() => {
           : []
       }
       store={store}
-      title={t("CompanyUserModal.title")}
+      title={name}
     >
       <AppForm store={store}>
         <AppCard className="relative">

@@ -1008,11 +1008,12 @@
     "expiresInPlaceholder": "Verloopt nooit",
     "keyCreated": "API-sleutel succesvol aangemaakt",
     "keyWarning": "Kopieer deze sleutel nu. Je kunt hem daarna niet meer zien. Gebruik de sleutel met zorg, want anderen kunnen zich als jou voordoen als de sleutel verloren raakt.",
+    "newTitle": "Nieuwe API-sleutel",
     "quickDescription": "Kies de AI die je gebruikt en we tonen alleen de installatie die daarvoor nodig is.",
     "quickTitle": "Snelle koppelingen",
     "standardDescription": "Kies een naam en een optionele vervaldatum.",
     "standardTitle": "Standaard API-sleutel",
-    "title": "Nieuwe API-sleutel"
+    "title": "API-sleutel"
   },
   "ApiKeysCard": {
     "unnamed": "Naamloos"
@@ -1571,7 +1572,6 @@
     "demoNote": "Dit is de demowerkruimte: je kunt boekingspagina's bekijken, maar wijzigingen worden niet opgeslagen.",
     "description": "Met een boekingspagina kan iedereen zonder account een afspraak boeken in je gekoppelde agenda. Bezoekers zien je vrije tijden, en elke boeking maakt de afspraak in de agenda, de persoon en een record in je CRM aan.",
     "edit": "Bewerken",
-    "editTitle": "Boekingspagina bewerken",
     "empty": "Nog geen boekingspagina's",
     "fields": {
       "buffer": "Buffer tussen afspraken",
@@ -1643,6 +1643,7 @@
     "roundRobinHint": "Er wordt een tijd aangeboden als minstens één host vrij is. Elke boeking gaat naar de vrije host met de minste aankomende boekingen, in de gekoppelde agenda van die host. Jij bent altijd ook host.",
     "saved": "Boekingspagina opgeslagen",
     "selfHostedNote": "Boekingspagina's gebruiken de gehoste agendaverbinding en zijn niet beschikbaar bij zelf hosten.",
+    "title": "Boekingspagina",
     "today": "Vandaag",
     "tomorrow": "Morgen",
     "unavailableField": "Veld niet meer beschikbaar",
@@ -2741,12 +2742,10 @@
     "description": "Deel deze link met gebruikers die je wilt uitnodigen voor je bedrijf.",
     "expiresAt": "Verloopt op {date}.",
     "generating": "Link wordt gemaakt...",
-    "label": "Uitnodigingslink",
-    "title": "Gebruiker uitnodigen"
+    "label": "Uitnodigingslink"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Je kunt je eigen gebruikersaccount bewerken in je <settingsLink>instellingen</settingsLink>.",
-    "title": "Gebruiker"
+    "activeUserWarning": "Je kunt je eigen gebruikersaccount bewerken in je <settingsLink>instellingen</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternatief voor {competitor}"
@@ -3922,7 +3921,6 @@
     "deleted": "Inkomende webhook verwijderd",
     "deliveries": "Leveringen",
     "deliveriesTitle": "Leveringen van {name}",
-    "editTitle": "Inkomende webhook bewerken",
     "emptyBody": "Maak een eindpunt voor een lijst, wijs de velden van de JSON-body toe en plak het adres in het andere systeem.",
     "emptyTitle": "Nog geen inkomende webhooks",
     "enabled": "Accepteert verzoeken",
@@ -3965,6 +3963,7 @@
     "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header t=…,v1=… meesturen: de Unix-tijd in seconden en de hex-HMAC-SHA256 van die tijd, een punt en de ruwe body. Verzoeken die meer dan 5 minuten voor of na de servertijd zijn ondertekend, worden geweigerd, net als bodies groter dan 256 KB.",
     "signingSecret": "Ondertekeningsgeheim (optioneel)",
     "test": "Opslaan en testen met het voorbeeld",
+    "title": "Inkomende webhook",
     "trial": "Uitproberen met een voorbeeld",
     "url": "Geheim adres",
     "urlAfterSave": "Het geheime adres verschijnt na het opslaan."

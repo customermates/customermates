@@ -1008,11 +1008,12 @@
     "expiresInPlaceholder": "Never expires",
     "keyCreated": "API key created successfully",
     "keyWarning": "Make sure to copy this key now. You won't be able to see it again. The key should only be used with caution because others could impersonate you if the key gets lost.",
+    "newTitle": "New API key",
     "quickDescription": "Pick the AI you use and we'll show only the setup it needs.",
     "quickTitle": "Quick connections",
     "standardDescription": "Choose a name and an optional expiration date.",
     "standardTitle": "Standard API key",
-    "title": "New API key"
+    "title": "API key"
   },
   "ApiKeysCard": {
     "unnamed": "Unnamed"
@@ -1571,7 +1572,6 @@
     "demoNote": "This is the demo workspace: you can look at booking pages, but changes are not saved.",
     "description": "A booking page lets anyone book a meeting in your connected calendar without an account. Visitors see your free times, and each booking creates the calendar event, the person and a record in your CRM.",
     "edit": "Edit",
-    "editTitle": "Edit booking page",
     "empty": "No booking pages yet",
     "fields": {
       "buffer": "Buffer between meetings",
@@ -1643,6 +1643,7 @@
     "roundRobinHint": "A time is offered when at least one host is free. Each booking goes to the free host with the fewest upcoming bookings, into that host's connected calendar. You always host as well.",
     "saved": "Booking page saved",
     "selfHostedNote": "Booking pages use the hosted calendar connection and are not available when self-hosting.",
+    "title": "Booking page",
     "today": "Today",
     "tomorrow": "Tomorrow",
     "unavailableField": "Field no longer available",
@@ -2741,12 +2742,10 @@
     "description": "Share this link with users you want to invite to your company.",
     "expiresAt": "Expires on {date}.",
     "generating": "Generating link...",
-    "label": "Invitation link",
-    "title": "Invite User"
+    "label": "Invitation link"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "You can edit your own user account in your <settingsLink>settings</settingsLink>.",
-    "title": "User"
+    "activeUserWarning": "You can edit your own user account in your <settingsLink>settings</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "{competitor} alternative"
@@ -3090,7 +3089,7 @@
         "change": "Choose another widget",
         "description": "Pick a format and choose the data yourself.",
         "scratchTitle": "Start from scratch",
-        "title": "Choose a Widget"
+        "title": "Choose a widget"
       },
       "preview": {
         "incomplete": "Complete the data settings to see a preview.",
@@ -3922,7 +3921,6 @@
     "deleted": "Incoming webhook deleted",
     "deliveries": "Deliveries",
     "deliveriesTitle": "Deliveries of {name}",
-    "editTitle": "Edit incoming webhook",
     "emptyBody": "Create an endpoint for a list, map the fields of the JSON body and paste the address into the other system.",
     "emptyTitle": "No incoming webhooks yet",
     "enabled": "Accepting requests",
@@ -3965,6 +3963,7 @@
     "signatureHelp": "With a signing secret, every request must send t=…,v1=… in this header: the Unix time in seconds and the hex HMAC-SHA256 of that time, a dot and the raw body. Requests signed more than 5 minutes before or after the server time are refused, and so are bodies larger than 256 KB.",
     "signingSecret": "Signing secret (optional)",
     "test": "Save and test with the sample",
+    "title": "Incoming webhook",
     "trial": "Try it with a sample",
     "url": "Secret address",
     "urlAfterSave": "The secret address appears after you save."
@@ -7138,7 +7137,7 @@
     "resend": "Resend",
     "responseMessage": "Response Message",
     "statusCode": "Status Code",
-    "title": "Event Details",
+    "title": "Event details",
     "url": "URL"
   },
   "WebhookModal": {

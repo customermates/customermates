@@ -1008,11 +1008,12 @@
     "expiresInPlaceholder": "Nunca expira",
     "keyCreated": "Chave de API criada com sucesso",
     "keyWarning": "Copie esta chave agora. Você não poderá vê-la novamente. Use a chave com cuidado, porque outras pessoas poderiam se passar por você se ela for perdida.",
+    "newTitle": "Nova chave de API",
     "quickDescription": "Escolha a IA que você usa e mostraremos apenas a configuração de que ela precisa.",
     "quickTitle": "Conexões rápidas",
     "standardDescription": "Escolha um nome e uma data de expiração opcional.",
     "standardTitle": "Chave de API padrão",
-    "title": "Nova chave de API"
+    "title": "Chave de API"
   },
   "ApiKeysCard": {
     "unnamed": "Sem nome"
@@ -1571,7 +1572,6 @@
     "demoNote": "Este é o espaço de trabalho de demonstração: você pode ver as páginas de agendamento, mas as alterações não são salvas.",
     "description": "Uma página de agendamento permite que qualquer pessoa marque uma reunião no seu calendário conectado, sem precisar de conta. Os visitantes veem seus horários livres, e cada agendamento cria o evento no calendário, a pessoa e um registro no seu CRM.",
     "edit": "Editar",
-    "editTitle": "Editar página de agendamento",
     "empty": "Nenhuma página de agendamento ainda",
     "fields": {
       "buffer": "Intervalo entre reuniões",
@@ -1643,6 +1643,7 @@
     "roundRobinHint": "Um horário é oferecido quando pelo menos um anfitrião está livre. Cada agendamento vai para o anfitrião livre com menos agendamentos próximos, no calendário conectado dele. Você também é sempre anfitrião.",
     "saved": "Página de agendamento salva",
     "selfHostedNote": "As páginas de agendamento usam a conexão de calendário hospedada e não estão disponíveis na hospedagem própria.",
+    "title": "Página de agendamento",
     "today": "Hoje",
     "tomorrow": "Amanhã",
     "unavailableField": "Campo não está mais disponível",
@@ -2741,12 +2742,10 @@
     "description": "Compartilhe este link com os usuários que você quer convidar para a sua empresa.",
     "expiresAt": "Expira em {date}.",
     "generating": "Gerando link...",
-    "label": "Link de convite",
-    "title": "Convidar usuário"
+    "label": "Link de convite"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Você pode editar sua própria conta de usuário nas suas <settingsLink>configurações</settingsLink>.",
-    "title": "Usuário"
+    "activeUserWarning": "Você pode editar sua própria conta de usuário nas suas <settingsLink>configurações</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternativa ao {competitor}"
@@ -3922,7 +3921,6 @@
     "deleted": "Webhook de entrada excluído",
     "deliveries": "Entregas",
     "deliveriesTitle": "Entregas de {name}",
-    "editTitle": "Editar webhook de entrada",
     "emptyBody": "Crie um endpoint para uma lista, mapeie os campos do corpo JSON e cole o endereço no outro sistema.",
     "emptyTitle": "Ainda não há webhooks de entrada",
     "enabled": "Aceita solicitações",
@@ -3965,6 +3963,7 @@
     "signatureHelp": "Com um segredo de assinatura, cada solicitação deve enviar neste cabeçalho t=…,v1=…: a hora Unix em segundos e o HMAC-SHA256 hexadecimal dessa hora, de um ponto e do corpo bruto. Solicitações assinadas mais de 5 minutos antes ou depois da hora do servidor são recusadas, assim como corpos acima de 256 KB.",
     "signingSecret": "Segredo de assinatura (opcional)",
     "test": "Salvar e testar com o exemplo",
+    "title": "Webhook de entrada",
     "trial": "Experimentar com um exemplo",
     "url": "Endereço secreto",
     "urlAfterSave": "O endereço secreto aparece depois de salvar."

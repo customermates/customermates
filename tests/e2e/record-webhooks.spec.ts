@@ -30,6 +30,7 @@ test("keeps migrated multi-type webhook sources when editing delivery settings",
   await page.goto(companyPath(companyId, "/settings/webhooks"));
   await page.getByRole("button", { name: url, exact: true }).click();
   const modal = page.getByRole("dialog");
+  await expect(modal).toHaveAccessibleName(url);
   await expect(modal.getByText(/Services · Record updated/)).toBeVisible();
   await expect(modal.getByText(/Deals · Record updated/)).toBeVisible();
   await modal.locator("#webhook-modal-description").fill("Retained migration sources");

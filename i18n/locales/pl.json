@@ -1008,11 +1008,12 @@
     "expiresInPlaceholder": "Nigdy nie wygasa",
     "keyCreated": "Klucz API został utworzony",
     "keyWarning": "Skopiuj ten klucz teraz. Nie będzie można go zobaczyć ponownie. Używaj go ostrożnie, ponieważ w razie jego utraty inne osoby mogłyby podszyć się pod ciebie.",
+    "newTitle": "Nowy klucz API",
     "quickDescription": "Wybierz AI, z którego korzystasz, a pokażemy tylko konfigurację, której potrzebuje.",
     "quickTitle": "Szybkie połączenia",
     "standardDescription": "Wybierz nazwę i opcjonalną datę wygaśnięcia.",
     "standardTitle": "Standardowy klucz API",
-    "title": "Nowy klucz API"
+    "title": "Klucz API"
   },
   "ApiKeysCard": {
     "unnamed": "Bez nazwy"
@@ -1571,7 +1572,6 @@
     "demoNote": "To jest przestrzeń robocza demo: możesz przeglądać strony rezerwacji, ale zmiany nie są zapisywane.",
     "description": "Strona rezerwacji pozwala każdemu zarezerwować spotkanie w Twoim połączonym kalendarzu bez konta. Odwiedzający widzą Twoje wolne terminy, a każda rezerwacja tworzy wydarzenie w kalendarzu, osobę i rekord w Twoim CRM.",
     "edit": "Edytuj",
-    "editTitle": "Edytuj stronę rezerwacji",
     "empty": "Brak stron rezerwacji",
     "fields": {
       "buffer": "Przerwa między spotkaniami",
@@ -1643,6 +1643,7 @@
     "roundRobinHint": "Termin jest oferowany, gdy co najmniej jeden gospodarz jest wolny. Każda rezerwacja trafia do wolnego gospodarza z najmniejszą liczbą nadchodzących rezerwacji, do jego połączonego kalendarza. Ty również zawsze jesteś gospodarzem.",
     "saved": "Zapisano stronę rezerwacji",
     "selfHostedNote": "Strony rezerwacji korzystają z hostowanego połączenia z kalendarzem i nie są dostępne przy self-hostingu.",
+    "title": "Strona rezerwacji",
     "today": "Dzisiaj",
     "tomorrow": "Jutro",
     "unavailableField": "Pole nie jest już dostępne",
@@ -2741,12 +2742,10 @@
     "description": "Udostępnij ten link użytkownikom, których chcesz zaprosić do swojej firmy.",
     "expiresAt": "Wygasa {date}.",
     "generating": "Generowanie linku...",
-    "label": "Link zaproszenia",
-    "title": "Zaproś użytkownika"
+    "label": "Link zaproszenia"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Własne konto użytkownika możesz edytować w swoich <settingsLink>ustawieniach</settingsLink>.",
-    "title": "Użytkownik"
+    "activeUserWarning": "Własne konto użytkownika możesz edytować w swoich <settingsLink>ustawieniach</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternatywa dla {competitor}"
@@ -3922,7 +3921,6 @@
     "deleted": "Przychodzący webhook usunięty",
     "deliveries": "Dostawy",
     "deliveriesTitle": "Dostawy: {name}",
-    "editTitle": "Edytuj przychodzący webhook",
     "emptyBody": "Utwórz punkt końcowy dla listy, zmapuj pola treści JSON i wklej adres w drugim systemie.",
     "emptyTitle": "Brak przychodzących webhooków",
     "enabled": "Przyjmuje żądania",
@@ -3965,6 +3963,7 @@
     "signatureHelp": "Przy ustawionym sekrecie podpisu każde żądanie musi przesłać w tym nagłówku t=…,v1=…: czas Unix w sekundach i szesnastkowy HMAC-SHA256 z tego czasu, kropki i surowej treści. Żądania podpisane ponad 5 minut przed lub po czasie serwera są odrzucane, podobnie jak treści powyżej 256 KB.",
     "signingSecret": "Sekret podpisu (opcjonalnie)",
     "test": "Zapisz i przetestuj na przykładzie",
+    "title": "Przychodzący webhook",
     "trial": "Wypróbuj na przykładzie",
     "url": "Tajny adres",
     "urlAfterSave": "Tajny adres pojawi się po zapisaniu."

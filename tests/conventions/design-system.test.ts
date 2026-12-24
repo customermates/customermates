@@ -413,6 +413,7 @@ const TITLE_PROP_COMPONENTS = new Set([
   "AiConnectionSubstepHeader",
   "Alert",
   "AppModal",
+  "AppModalHeading",
   "AutomationDrawerShell",
   "Avatar",
   "CardHeroHeader",

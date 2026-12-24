@@ -339,7 +339,7 @@ export const CONTROL_PAGES: ControlPage[] = [
       {
         control: "resend",
         description:
-          "Resend button in the webhook Event Details dialog for roles with Manage, only on Delivered or Failed deliveries (not Pending or Sending)",
+          "Resend button in the Event details dialog of a webhook delivery for roles with Manage, only on Delivered or Failed deliveries (not Pending or Sending)",
         prerequisite: "a delivery row",
       },
     ],

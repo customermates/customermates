@@ -7,7 +7,6 @@ import { Plus, X } from "lucide-react";
 
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppForm } from "@/components/forms/form-context";
 import { FormAutocomplete } from "@/components/forms/form-autocomplete";
 import { FormAutocompleteItem } from "@/components/forms/form-autocomplete-item";
@@ -17,6 +16,7 @@ import { FormSwitch } from "@/components/forms/form-switch";
 import { FormTextarea } from "@/components/forms/form-textarea";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -40,7 +40,8 @@ export const BookingLinkModal = observer(() => {
   const t = useTranslations();
   const store = useRootStore().bookingLinkModalStore;
   const wide = useIsWiderThan("lg");
-  const { form, setup } = store;
+  const { form, savedState, setup } = store;
+  const title = form.id ? savedState.title : t("Booking.newTitle");
   const timeZones = useMemo(
     () => ["UTC", ...Intl.supportedValuesOf("timeZone")].map((value) => ({ value, label: timeZoneLabel(value) })),
     [],
@@ -59,16 +60,10 @@ export const BookingLinkModal = observer(() => {
   };
 
   return (
-    <AppModal
-      size={wide ? "5xl" : undefined}
-      store={store}
-      title={form.id ? t("Booking.editTitle") : t("Booking.newTitle")}
-    >
+    <AppModal titleInContent size={wide ? "5xl" : undefined} store={store} title={title}>
       <AppForm store={store}>
         <AppCard className="relative">
-          <AppCardHeader>
-            <h2 className="text-x-lg">{form.id ? t("Booking.editTitle") : t("Booking.newTitle")}</h2>
-          </AppCardHeader>
+          <AppModalHeading kind={form.id && t("Booking.title")} title={title} />
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             <div

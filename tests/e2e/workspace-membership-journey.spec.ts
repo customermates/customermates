@@ -96,7 +96,7 @@ test("a member joins, withdraws, rejoins, works, leaves and is removed across th
 
       await admin.page.goto(companyPath(hoffmann.companyId, "/settings/members"));
       await runRowAction(admin.page, memberItem(admin.page, MEMBER), MEMBER, "Open details");
-      const member = admin.page.getByRole("dialog", { name: "User", exact: true });
+      const member = admin.page.getByRole("dialog", { name: MEMBER, exact: true });
       await expect(member.locator("#member-modal-email")).toHaveValue(email);
       await member.locator("#member-modal-role").click();
       await admin.page.getByRole("option", { name: "Admin", exact: true }).click();

@@ -1008,11 +1008,12 @@
     "expiresInPlaceholder": "Non scade mai",
     "keyCreated": "Chiave API creata",
     "keyWarning": "Copia subito questa chiave: non potrai più visualizzarla. Usala con attenzione, perché se andasse persa qualcuno potrebbe spacciarsi per te.",
+    "newTitle": "Nuova chiave API",
     "quickDescription": "Scegli l’IA che usi e ti mostreremo solo la configurazione necessaria.",
     "quickTitle": "Connessioni rapide",
     "standardDescription": "Scegli un nome e, facoltativamente, una data di scadenza.",
     "standardTitle": "Chiave API standard",
-    "title": "Nuova chiave API"
+    "title": "Chiave API"
   },
   "ApiKeysCard": {
     "unnamed": "Senza nome"
@@ -1571,7 +1572,6 @@
     "demoNote": "Questo è lo spazio di lavoro demo: puoi vedere le pagine di prenotazione, ma le modifiche non vengono salvate.",
     "description": "Una pagina di prenotazione permette a chiunque di prenotare una riunione nel tuo calendario collegato, senza account. I visitatori vedono i tuoi orari liberi e ogni prenotazione crea l’evento nel calendario, la persona e un record nel tuo CRM.",
     "edit": "Modifica",
-    "editTitle": "Modifica pagina di prenotazione",
     "empty": "Ancora nessuna pagina di prenotazione",
     "fields": {
       "buffer": "Pausa tra le riunioni",
@@ -1643,6 +1643,7 @@
     "roundRobinHint": "Viene offerto un orario quando almeno un organizzatore è libero. Ogni prenotazione va all’organizzatore libero con meno prenotazioni in arrivo, nel suo calendario collegato. Anche tu sei sempre organizzatore.",
     "saved": "Pagina di prenotazione salvata",
     "selfHostedNote": "Le pagine di prenotazione usano la connessione del calendario ospitata e non sono disponibili con il self-hosting.",
+    "title": "Pagina di prenotazione",
     "today": "Oggi",
     "tomorrow": "Domani",
     "unavailableField": "Campo non più disponibile",
@@ -2741,12 +2742,10 @@
     "description": "Condividi questo link con gli utenti che vuoi invitare nella tua azienda.",
     "expiresAt": "Scade il {date}.",
     "generating": "Generazione del link...",
-    "label": "Link di invito",
-    "title": "Invita un utente"
+    "label": "Link di invito"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Puoi modificare il tuo account nelle tue <settingsLink>impostazioni</settingsLink>.",
-    "title": "Utente"
+    "activeUserWarning": "Puoi modificare il tuo account nelle tue <settingsLink>impostazioni</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternativa a {competitor}"
@@ -3922,7 +3921,6 @@
     "deleted": "Webhook in entrata eliminato",
     "deliveries": "Consegne",
     "deliveriesTitle": "Consegne di {name}",
-    "editTitle": "Modifica webhook in entrata",
     "emptyBody": "Crea un endpoint per una lista, mappa i campi del corpo JSON e incolla l'indirizzo nell'altro sistema.",
     "emptyTitle": "Ancora nessun webhook in entrata",
     "enabled": "Accetta richieste",
@@ -3965,6 +3963,7 @@
     "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questo header t=…,v1=…: l'ora Unix in secondi e l'HMAC-SHA256 esadecimale di quell'ora, un punto e il corpo grezzo. Le richieste firmate più di 5 minuti prima o dopo l'ora del server vengono rifiutate, così come i corpi oltre 256 KB.",
     "signingSecret": "Segreto di firma (facoltativo)",
     "test": "Salva e prova con l'esempio",
+    "title": "Webhook in entrata",
     "trial": "Prova con un esempio",
     "url": "Indirizzo segreto",
     "urlAfterSave": "L'indirizzo segreto compare dopo il salvataggio."

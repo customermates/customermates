@@ -260,7 +260,7 @@ export const STATIC_COMMANDS: readonly StaticCommand[] = [
   profileSetting("theme", SunMoon, "theme"),
   {
     id: "setting.apiKeys.create",
-    labelKey: "ApiKeyModal.title",
+    labelKey: "ApiKeyModal.newTitle",
     kind: "setting",
     icon: KeyRound,
     parentId: "settings.connections",

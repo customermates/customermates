@@ -192,7 +192,7 @@ async function approve(admin: Page, email: string) {
   const row = memberItem(admin, MEMBER);
   await expect(row).toContainText(englishMessages.Common.userStatuses.pendingAuthorization);
   await runRowAction(admin, row, MEMBER, "Open details");
-  const member = admin.getByRole("dialog", { name: "User", exact: true });
+  const member = admin.getByRole("dialog", { name: MEMBER, exact: true });
   await expect(member.locator("#member-modal-email")).toHaveValue(email);
   await member.locator("#member-modal-role").click();
   await admin.getByRole("option", { name: "Admin", exact: true }).click();
