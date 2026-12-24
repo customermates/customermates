@@ -5,6 +5,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { Faq, FaqItem } from "./faq";
 import { MarketingSection } from "./marketing-section";
 import { SectionHeader } from "./section-header";
+import { TextWithMailLink } from "./text-with-mail-link";
 
 type FAQItem = {
   content: string;
@@ -35,7 +36,7 @@ export async function FAQSection({ faqs, showHeader = true, title }: Props) {
         <Faq>
           {faqs.map((faq) => (
             <FaqItem key={faq.id} question={faq.title}>
-              {faq.content}
+              <TextWithMailLink>{faq.content}</TextWithMailLink>
             </FaqItem>
           ))}
         </Faq>

@@ -7,6 +7,7 @@ import { ContactForm } from "./contact-form";
 
 import { MarketingHero } from "@/components/marketing/marketing-hero";
 import { MarketingSection } from "@/components/marketing/marketing-section";
+import { TextWithMailLink } from "@/components/marketing/text-with-mail-link";
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { Footer } from "@/app/components/footer/footer";
 import { enableStaticLocale, type StaticLocaleProps } from "@/i18n/static-locale";
@@ -58,7 +59,9 @@ export default async function ContactPage({ params }: StaticLocaleProps) {
                 </span>
 
                 <div className="min-w-0">
-                  <p className="text-base font-semibold tracking-tight">{title}</p>
+                  <p className="text-base font-semibold tracking-tight">
+                    <TextWithMailLink>{title}</TextWithMailLink>
+                  </p>
 
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p>
                 </div>
