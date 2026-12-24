@@ -6,7 +6,14 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { IntlStore } from "@/core/stores/intl.store";
-import { fields, labels, model, PROJECT } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
+import {
+  COMPANY,
+  fields,
+  labels,
+  model,
+  PROJECT,
+  PROJECT_COMPANY,
+} from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
 
 const harness = vi.hoisted(() => ({ intlStore: null as unknown }));
 
@@ -69,5 +76,26 @@ describe("spreadsheet import preview", () => {
   it("keeps the original text next to the problem of a cell that cannot be read", async () => {
     const [first] = await preview("de", ["Atlas;1.234,50;;;", "Borealis;1,234.50;;;"]);
     expect(first[1]).toBe("1.234,50DataTransfer.xlsxImport.issues.invalidNumber:1.234,50");
+  });
+});
+
+describe("spreadsheet import links", () => {
+  it("links a row only to the record whose title is written the same", async () => {
+    const records = ["Phase 11", "C GmbH", "C++ GmbH"].map((value, index) => ({
+      ref: { typeId: COMPANY, recordId: `40000000-0000-4000-8000-00000000000${index + 1}` },
+      title: { state: "value", value: { kind: "text", value } },
+    }));
+    const listChoices = () => Promise.resolve({ ok: true, data: { records, total: records.length } });
+    const store = new XlsxImportWizardStore(model, PROJECT, labels, { listChoices } as never, "en");
+    const csv = "Name;Companies\nAtlas;Phase 1.1\nBorealis;c++ gmbh";
+    await store.load("projects.csv", Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
+    await store.advance(String);
+    expect(store.mapping).toEqual([`field:${fields.name.id}`, `relationship:${PROJECT_COMPANY}`]);
+    await store.advance(String);
+
+    expect(store.previewRows.map(({ issues }) => issues.map(({ code, value }) => ({ code, value })))).toEqual([
+      [{ code: "unknownRecord", value: "Phase 1.1" }],
+      [],
+    ]);
   });
 });

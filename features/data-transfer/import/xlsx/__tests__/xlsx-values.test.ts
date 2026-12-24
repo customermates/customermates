@@ -47,7 +47,7 @@ const globex = { typeId: COMPANY, recordId: "40000000-0000-4000-8000-00000000000
 const twin = { typeId: COMPANY, recordId: "40000000-0000-4000-8000-000000000003" };
 const index: XlsxRecordIndex = {
   byTitle: new Map([
-    ["acmegmbh", [acme]],
+    ["acme gmbh", [acme]],
     ["globex", [globex, twin]],
   ]),
   byId: new Map([acme, globex, twin].map((ref) => [ref.recordId, ref])),
@@ -321,7 +321,8 @@ describe("xlsx value parsing", () => {
       value: [acme, globex],
     });
     expect(parseXlsxRelationshipCell("Globex", index)).toEqual({ ok: false, code: "ambiguousRecord", value: "Globex" });
-    expect(parseXlsxRelationshipCell("Initech", index)).toEqual({ ok: false, code: "unknownRecord", value: "Initech" });
+    for (const text of ["Initech", "Acme-GmbH", "Ac.me GmbH"])
+      expect(parseXlsxRelationshipCell(text, index)).toEqual({ ok: false, code: "unknownRecord", value: text });
     expect(parseXlsxRelationshipCell("", index)).toEqual({ ok: true, value: [] });
   });
 

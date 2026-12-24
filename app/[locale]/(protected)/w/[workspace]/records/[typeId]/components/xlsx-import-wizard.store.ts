@@ -27,13 +27,13 @@ import { hasWorkspaceChanged, notifyIfWorkspaceChanged } from "@/core/errors/wor
 import {
   autoMapXlsxColumns,
   duplicateXlsxTargets,
-  normalizeXlsxHeader,
   xlsxTargetOptions,
   XLSX_CHANNELS_KEY,
   XLSX_SKIP_KEY,
 } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
 import { parseXlsxRows, planXlsxImport, runXlsxImport } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
 import { readSpreadsheetWorkbook } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
+import { matchOptionKey } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 
 export type XlsxWizardStep = "file" | "mapping" | "preview" | "mode" | "result";
 
@@ -401,7 +401,7 @@ export class XlsxImportWizardStore {
       for (const choice of result.data.records) {
         index.byId.set(choice.ref.recordId, choice.ref);
         const title = choiceTitle(choice.title);
-        const key = title ? normalizeXlsxHeader(title) : "";
+        const key = title ? matchOptionKey(title) : "";
         if (key) index.byTitle.set(key, [...(index.byTitle.get(key) ?? []), choice.ref]);
       }
       loaded += result.data.records.length;

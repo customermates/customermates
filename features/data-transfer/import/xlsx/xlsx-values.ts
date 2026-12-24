@@ -6,6 +6,7 @@ import type { XlsxCell } from "./xlsx-workbook";
 import {
   columnDateOrder,
   columnNumberLocale,
+  matchOptionKey,
   parseDateTimeText,
   parseSpreadsheetCurrency,
 } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
@@ -333,10 +334,10 @@ export function parseXlsxRelationshipCell(cell: XlsxCell, index: XlsxRecordIndex
   if (!index) return issue("lookupUnavailable", text);
   const refs: RecordRef[] = [];
   for (const part of splitXlsxList(text, /[\n;]/).flatMap((value) =>
-    index.byTitle.has(normalizeXlsxHeader(value)) ? [value] : splitXlsxList(value, /,/),
+    index.byTitle.has(matchOptionKey(value)) ? [value] : splitXlsxList(value, /,/),
   )) {
     const byId = UUID.test(part) ? index.byId.get(part.toLowerCase()) : undefined;
-    const matches = byId ? [byId] : (index.byTitle.get(normalizeXlsxHeader(part)) ?? []);
+    const matches = byId ? [byId] : (index.byTitle.get(matchOptionKey(part)) ?? []);
     if (matches.length === 0) return issue("unknownRecord", part);
     if (matches.length > 1) return issue("ambiguousRecord", part);
     if (!refs.some((ref) => ref.recordId === matches[0].recordId)) refs.push(matches[0]);
