@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 
 import { DEMO_EXAMPLE_VISITOR } from "@/features/connected-apps/demo-connected-apps";
+import { DAY_MS } from "@/core/utils/date";
 
 import type { SeedContext } from "./context";
 
@@ -19,7 +20,6 @@ export const DEMO_EXAMPLE_APPS: readonly ExampleApp[] = [
 ];
 
 const REFRESHABLE_DAYS = 30;
-const DAY_MS = 86_400_000;
 
 function secret(): string {
   return randomBytes(32).toString("base64url");

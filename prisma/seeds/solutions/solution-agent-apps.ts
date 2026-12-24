@@ -8,10 +8,10 @@ import { storyMoment } from "../timeline";
 import type { SolutionContent } from "./define-solution";
 import type { SolutionWorkspace } from "./solution-workspaces";
 
+import { DAY_MS, MINUTE_MS } from "@/core/utils/date";
+
 const AGENT_APP_GROUPS = { application: "2c000000", token: "2c100000", consent: "2c200000" } as const;
 
-const MINUTE = 60_000;
-const DAY = 24 * 60 * MINUTE;
 const ACCESS_TOKEN_MINUTES = 60;
 const REFRESH_TOKEN_DAYS = 400;
 const SCOPES = "openid profile email offline_access";
@@ -86,8 +86,8 @@ export async function seedSolutionAgentApps(
       userId,
       companyId,
       scopes: SCOPES,
-      accessTokenExpiresAt: new Date(app.lastActiveAt.getTime() + ACCESS_TOKEN_MINUTES * MINUTE),
-      refreshTokenExpiresAt: new Date(app.lastActiveAt.getTime() + REFRESH_TOKEN_DAYS * DAY),
+      accessTokenExpiresAt: new Date(app.lastActiveAt.getTime() + ACCESS_TOKEN_MINUTES * MINUTE_MS),
+      refreshTokenExpiresAt: new Date(app.lastActiveAt.getTime() + REFRESH_TOKEN_DAYS * DAY_MS),
       createdAt: app.connectedAt,
       updatedAt: app.lastActiveAt,
     };

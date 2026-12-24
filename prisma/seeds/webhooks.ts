@@ -1,4 +1,5 @@
 import { presetId } from "@/features/records/crm-preset";
+import { HOUR_MS } from "@/core/utils/date";
 import type { Prisma, PrismaClient } from "@/generated/prisma";
 
 import { upsertFixturesById, workspaceFixtureId } from "./helpers";
@@ -86,7 +87,7 @@ export async function seedWebhooks(
       ownerUserId,
       updatedAt: hook.enabled
         ? hook.createdAt
-        : new Date((recordEvents[0]?.createdAt ?? hook.createdAt).getTime() + 3_600_000),
+        : new Date((recordEvents[0]?.createdAt ?? hook.createdAt).getTime() + HOUR_MS),
     } satisfies Prisma.WebhookCreateManyInput;
     await prisma.webhook.upsert({ where: { id: webhook.id }, update: webhook, create: webhook });
 

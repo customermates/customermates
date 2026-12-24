@@ -1,4 +1,5 @@
 import { Action, Resource, type Prisma } from "@/generated/prisma";
+import { MINUTE_MS } from "@/core/utils/date";
 
 import type { SeedContext } from "./context";
 
@@ -263,6 +264,6 @@ export async function seedRoles(context: SeedContext): Promise<void> {
         },
       });
     },
-    { timeout: 60_000 },
+    { timeout: MINUTE_MS },
   );
 }
