@@ -120,6 +120,7 @@
   "scripts/__tests__/shared-files.test.ts": "976a9f0dac6d106b976ae29b5f0f7f8716167dcf7f6f48586de5d781cd3192fa",
   "scripts/lib/dev-database.mjs": "c9005d93a7d514cf24d3c53e5d49e14b1308f5e971fa7e3169bd415f34949de6",
   "scripts/lib/register-server-only-shim.mjs": "1e802f226df8f30822a68c53d5e5aabff936256acbe356afd98178220c6870c3",
+  "scripts/lib/server-only-hook.mjs": "ab6d44129af3d32d59459f7611f1224e2216c1424567b00bcf81a72bf7a9f00c",
   "scripts/shared/files.mjs": "3004d4d7465a7af0c1716572993edc359bc4a553220716b2ad1f51da5e7829db",
   "tests/conventions/module-graph.ts": "64366a96b9729ec92d50270898228a15657a1d9272ac3403d7dfb3fa445bd923",
   "tests/conventions/namespaced-translations.test.ts": "4e593fd0a0336de43d4f855af054c1cc8f73c9d885763e260f4f6f4a47d6eda5",
