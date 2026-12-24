@@ -92,7 +92,7 @@ export const manageRulesTool = {
     "A scheduled rule has no record: it takes no conditions and no record effects, runs at most once per scheduled time, skips a time it missed by more than an hour, and get returns its nextFireAt. " +
     "A rule runs once per record and occurrence, as its owner, with the owner's permissions: it cannot do more than the owner could. Changes a rule makes cannot start the same rule again, and a chain stops after two rules. " +
     "action list returns compact summaries whose effects are only the kinds of the steps (for example [\"agent\"]), without their settings or instructions; get returns one rule in full, with every condition and effect; runs returns one rule's history, newest first, each with its status, the affected record and the outcome of every effect; a run whose record the caller may not read has recordId null, and a date rule's run then also scheduledFor null. " +
-    "action create needs name, trigger and effects; omitting enabled produces a LIVE rule and enabled false creates a draft. Plans limit the number of active rules; the refusal names the limit. " +
+    "action create needs name, trigger and effects; omitting enabled produces a LIVE rule and enabled false creates a draft. Plans limit the number of active rules; the refusal says when that limit is reached. " +
     "action update changes only the keys supplied; trigger, conditions and effects REPLACE their previous value. Only the owner may change or enable a rule. " +
     "action enable and disable switch a rule on and off; its history is kept; an administrator may also disable. " +
     "action delete removes the rule and its history permanently and is IRREVERSIBLE. " +

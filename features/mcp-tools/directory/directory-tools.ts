@@ -129,7 +129,7 @@ export const directoryConnectMessagingAccountTool = {
     "The link is opened in a browser, where the user signs in with the email provider; the tool itself does not complete the connection. " +
     "The link is single-user and expires in 30 minutes. " +
     "channel is one of google (Gmail), outlook or imap; chat and social channels are not offered in this connection. " +
-    "Requires a plan that includes messaging, and a free account slot: Pro allows 1 connected account per user, Business 3, Enterprise unlimited; Starter has none. " +
+    "Requires a plan that includes messaging, and a free account slot; how many accounts a user can connect depends on the plan. " +
     "Returns the connect url.",
   inputSchema: DirectoryConnectMessagingAccountSchema,
   execute: (params: z.infer<typeof DirectoryConnectMessagingAccountSchema>) => {

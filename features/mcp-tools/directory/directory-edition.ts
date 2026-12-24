@@ -7,14 +7,27 @@ import {
   mcpAlwaysOnToolsForAppMode,
   mcpToolGroupsForAppMode,
 } from "../tool-registry";
-import { connectMessagingAccountTool, sendChatMessageTool, sendEmailTool } from "../messaging.mcp-tools";
-import { manageConnectedAccountsTool } from "../connected-account.mcp-tools";
+import {
+  connectMessagingAccountTool,
+  manageConversationRecordsTool,
+  moveEmailThreadTool,
+  saveMessageDraftTool,
+  sendChatMessageTool,
+  sendEmailTool,
+  updateMessagingThreadTool,
+} from "../messaging.mcp-tools";
+import { manageConnectedAccountsTool, SHARING_PLAN_DESCRIPTION } from "../connected-account.mcp-tools";
+import { FORM_PLAN_DESCRIPTION, manageFormsTool } from "../form.mcp-tools";
+import { manageRecordDetailLayoutTool, resumeRecordOperationTool } from "../record-model.mcp-tools";
 import { manageWebhooksTool } from "../webhook.mcp-tools";
 import { manageDataViewsTool } from "../data-view.mcp-tools";
 import { manageRoutinesTool } from "../routine.mcp-tools";
 import { manageRulesTool } from "../rule.mcp-tools";
-import { scheduleMeetingTool } from "../calendar-write.mcp-tools";
-import { manageTeamTool } from "../admin.mcp-tools";
+import { manageTrashTool } from "../trash.mcp-tools";
+import { manageWidgetsTool } from "../widget.mcp-tools";
+import { CALENDAR_PLAN_DESCRIPTION, manageBookingLinksTool, scheduleMeetingTool } from "../calendar-write.mcp-tools";
+import { manageCalendarTool } from "../planner.mcp-tools";
+import { manageTeamTool, updateMyProfileTool } from "../admin.mcp-tools";
 import {
   createWorkspaceTool,
   directoryCreateWorkspaceTool,
@@ -38,15 +51,53 @@ export const DIRECTORY_EXCLUDED_TOOL_GROUPS = ["social"] as const;
 
 export const DIRECTORY_EXCLUDED_TOOLS: readonly McpTool[] = [sendChatMessageTool];
 
+const DIRECTORY_DESTRUCTIVE_TOOLS: readonly McpTool[] = [
+  manageRecordDetailLayoutTool,
+  resumeRecordOperationTool,
+  manageConversationRecordsTool,
+  saveMessageDraftTool,
+  updateMessagingThreadTool,
+  moveEmailThreadTool,
+  updateMyProfileTool,
+];
+
+const NEUTRAL_CALENDAR_PLAN_DESCRIPTION = "Needs a plan that includes the inbox, and a connected calendar.";
+const NEUTRAL_FORM_PLAN_DESCRIPTION =
+  "Depending on the plan, all forms of the workspace together accept a limited number of submissions a month and show a Made with Customermates badge; usage in the result gives that limit.";
+const NEUTRAL_SHARING_PLAN_DESCRIPTION = "with a plan that includes sharing";
+
+function withHints(tool: McpTool, hints: Record<string, boolean>): McpTool {
+  return { ...tool, annotations: { ...tool.annotations, ...hints } };
+}
+
+function reworded(tool: McpTool, sentence: string, wording: string): McpTool {
+  return { ...tool, description: tool.description.replace(sentence, wording) };
+}
+
 const DIRECTORY_REPLACEMENTS = new Map<McpTool, McpTool>([
+  ...DIRECTORY_DESTRUCTIVE_TOOLS.map((tool) => [tool, withHints(tool, { destructiveHint: true })] as const),
   [sendEmailTool, directorySendEmailTool],
   [connectMessagingAccountTool, directoryConnectMessagingAccountTool],
-  [manageConnectedAccountsTool, directoryManageConnectedAccountsTool],
+  [
+    manageConnectedAccountsTool,
+    reworded(directoryManageConnectedAccountsTool, SHARING_PLAN_DESCRIPTION, NEUTRAL_SHARING_PLAN_DESCRIPTION),
+  ],
+  [manageFormsTool, reworded(manageFormsTool, FORM_PLAN_DESCRIPTION, NEUTRAL_FORM_PLAN_DESCRIPTION)],
   [manageWebhooksTool, directoryManageWebhooksTool],
-  [manageDataViewsTool, directoryManageDataViewsTool],
-  [manageRoutinesTool, directoryManageRoutinesTool],
-  [manageRulesTool, directoryManageRulesTool],
-  [scheduleMeetingTool, directoryScheduleMeetingTool],
+  [manageDataViewsTool, withHints(directoryManageDataViewsTool, { openWorldHint: true })],
+  [manageRoutinesTool, withHints(directoryManageRoutinesTool, { openWorldHint: true })],
+  [manageRulesTool, withHints(directoryManageRulesTool, { openWorldHint: true })],
+  [manageCalendarTool, withHints(manageCalendarTool, { openWorldHint: true })],
+  [manageTrashTool, withHints(manageTrashTool, { openWorldHint: true })],
+  [manageWidgetsTool, withHints(manageWidgetsTool, { openWorldHint: true })],
+  [
+    scheduleMeetingTool,
+    reworded(directoryScheduleMeetingTool, CALENDAR_PLAN_DESCRIPTION, NEUTRAL_CALENDAR_PLAN_DESCRIPTION),
+  ],
+  [
+    manageBookingLinksTool,
+    reworded(manageBookingLinksTool, CALENDAR_PLAN_DESCRIPTION, NEUTRAL_CALENDAR_PLAN_DESCRIPTION),
+  ],
   [manageTeamTool, directoryManageTeamTool],
   [listWorkspacesTool, directoryListWorkspacesTool],
   [createWorkspaceTool, directoryCreateWorkspaceTool],

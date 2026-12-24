@@ -43,6 +43,9 @@ import { RecordRefSchema } from "@/features/records/record-model.schema";
 import { untrustedText } from "./untrusted-record-content";
 import { mcpValidationFailure, runInteractor, toonResult, untrustedToonResult } from "./utils";
 
+export const CALENDAR_PLAN_DESCRIPTION =
+  "Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting.";
+
 const SCHEDULE_ACTIONS = ["options", "slots", "create", "update", "cancel"] as const;
 
 const ScheduleMeetingToolSchema = z
@@ -105,7 +108,7 @@ export const scheduleMeetingTool = {
   name: "schedule_meeting",
   title: "Schedule, move and cancel meetings",
   description:
-    "Creates, moves and cancels meetings in the caller's own connected Google or Microsoft calendar, and finds free slots from the synced calendars. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. " +
+    `Creates, moves and cancels meetings in the caller's own connected Google or Microsoft calendar, and finds free slots from the synced calendars. ${CALENDAR_PLAN_DESCRIPTION} ` +
     "options returns the writable calendars, attendee suggestions from a record and its linked People, and the lists that can receive a follow-up Action. " +
     "slots returns free start times within working hours that avoid synced events. create makes the event, links it to the given records so it appears on their activity timeline, and with followUp also creates a record in that list at the meeting start. " +
     "SIDE EFFECT: create, update and cancel change a real calendar, and unless sendInvites is false the provider sends invitations or updates to every attendee. Google follows sendInvites on update; Microsoft sends updates to the attendees either way. " +
@@ -283,7 +286,7 @@ export const manageBookingLinksTool = {
   name: "manage_booking_links",
   title: "Manage public booking pages",
   description:
-    "Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account, and lists, moves and cancels the bookings made on them. Needs the inbox plan (Pro and up) and a connected calendar; it is not available when self-hosting. " +
+    `Lists, creates, changes and deletes the caller's public booking pages, a link where anyone can book a meeting in the caller's connected calendar without an account, and lists, moves and cancels the bookings made on them. ${CALENDAR_PLAN_DESCRIPTION} ` +
     "A booking link carries the meeting duration, a buffer, minimum notice, how many days ahead slots are offered, working hours in a time zone, an optional video link and the visitor questions. " +
     "Each question is a field of recordTypeId, the list that receives one record per booking; personTypeId names the list whose record is found or created for the visitor, one per email, and personRelationshipId the relationship of the booking list that links each booking record to that person (null links nothing). " +
     "calendarId is the id of one of the caller's writable calendars; personTypeId, personRelationshipId, recordTypeId and startFieldId are the stable ids of lists, relationships and fields of the record model. save with an id changes only the keys sent, and questions and workingHours replace the whole value. " +

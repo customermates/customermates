@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import type { McpTool } from "@/features/mcp-tools/mcp-tool";
 
+import { PLAN_IDS } from "@/core/commercial/plan-catalog";
 import { MCP_DIRECTORY_ENDPOINT_PATH, MCP_DIRECTORY_ROUTE_PATH } from "@/features/auth/mcp-resource";
 import { buildMcpServerCard } from "@/features/mcp-tools/server-card";
 import { MCP_DIRECTORY_LISTING_DESCRIPTION } from "@/features/mcp-tools/server-metadata";
@@ -105,14 +106,77 @@ describe("MCP directory edition", () => {
     expect(JSON.stringify(buildMcpServerCard(ALL_MCP_TOOLS))).toMatch(/keepsItRunning/u);
   });
 
+  it("says that a tool needs a plan without naming a plan or what it includes", async () => {
+    const paid = PLAN_IDS.filter((id) => id !== "free").map((id) => id.charAt(0).toUpperCase() + id.slice(1));
+    const PLANS = new RegExp(`\\b(${paid.join("|")}|Free plans?|[Pp]aid plans?)\\b`, "u");
+    const naming = (tools: readonly McpTool[]) =>
+      tools.filter((tool) => descriptions(tool).some((text) => PLANS.test(text))).map(({ name }) => name);
+
+    expect(naming(await directoryTools())).toEqual([]);
+    expect(naming(ALL_MCP_TOOLS)).toEqual(
+      expect.arrayContaining(["connect_messaging_account", "manage_connected_accounts", "manage_forms", "schedule_meeting"]),
+    );
+  });
+
   it("marks irreversible sends, cancellation and overwrites as destructive in both editions", async () => {
     const destructive = ["send_email", "request_support", "cancel_crm_operation", "manage_record_files", "manage_forms"];
     for (const tools of [await directoryTools(), ALL_MCP_TOOLS]) {
       const byName = new Map(tools.map((tool) => [tool.name, tool]));
       for (const name of destructive) expect(byName.get(name)?.annotations, name).toMatchObject({ destructiveHint: true });
-      for (const name of ["update_my_profile", "update_messaging_thread", "manage_conversation_records"])
-        expect(byName.get(name)?.annotations, name).toMatchObject({ destructiveHint: false });
     }
+  });
+
+  it("gives every writing tool of this edition the hints of what it can do, and names each one that is stricter", async () => {
+    const tools = await directoryTools();
+    const writing = tools.filter(({ annotations }) => !annotations?.readOnlyHint);
+    const additive = writing.filter(({ annotations }) => !annotations?.destructiveHint);
+    const inside = writing.filter(({ annotations }) => !annotations?.openWorldHint);
+    const stricter = tools.flatMap((tool) => {
+      const standard = ALL_MCP_TOOLS.find(({ name }) => name === tool.name)?.annotations ?? {};
+      return Object.entries(tool.annotations ?? {})
+        .filter(([hint, value]) => standard[hint] !== value)
+        .map(([hint, value]) => `${tool.name} ${hint} ${value}`);
+    });
+
+    expect(
+      additive.map(({ name }) => name).sort(),
+      "Only a tool that adds and never overwrites, moves or removes stays out of DIRECTORY_DESTRUCTIVE_TOOLS",
+    ).toEqual(["connect_messaging_account", "create_workspace"]);
+    expect(
+      inside.map(({ name }) => name).sort(),
+      "A tool that sends something out, or decides what somebody outside can open, needs openWorldHint; a record in a list that already has a public link does not count",
+    ).toEqual([
+      "cancel_crm_operation",
+      "configure_record_model",
+      "create_workspace",
+      "discard_message_draft",
+      "import_crm_records",
+      "manage_conversation_records",
+      "manage_record_detail_layout",
+      "manage_record_files",
+      "manage_roles",
+      "manage_wiki_pages",
+      "mutate_crm_record",
+      "resume_crm_operation",
+      "save_message_draft",
+      "update_messaging_thread",
+      "update_my_profile",
+    ]);
+    expect(stricter.sort()).toEqual([
+      "manage_calendar openWorldHint true",
+      "manage_conversation_records destructiveHint true",
+      "manage_data_views openWorldHint true",
+      "manage_record_detail_layout destructiveHint true",
+      "manage_routines openWorldHint true",
+      "manage_rules openWorldHint true",
+      "manage_trash openWorldHint true",
+      "manage_widgets openWorldHint true",
+      "move_email_thread destructiveHint true",
+      "resume_crm_operation destructiveHint true",
+      "save_message_draft destructiveHint true",
+      "update_messaging_thread destructiveHint true",
+      "update_my_profile destructiveHint true",
+    ]);
   });
 
   it("tells the edition's client about every held action and promises no gate it lacks", async () => {
