@@ -3,26 +3,18 @@
 import type { ReactNode } from "react";
 import type { DateDisplayFormat } from "@/constants/date-format";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { observer } from "mobx-react-lite";
-import { CalendarIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { startOfMonth } from "date-fns";
 
-import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
-import { Button } from "@/components/ui/button";
-import { FormLabel } from "./form-label";
-import { InputClearButton } from "@/components/ui/input-clear-button";
-import { DATE_PRESETS, fromLocalIso, localTimeValue, parseLocalDay, toLocalIso } from "@/components/ui/iso-date-values";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Separator } from "@/components/ui/separator";
-import { TimeInput } from "@/components/ui/time-input";
+import { IsoDatePicker } from "@/components/ui/iso-date-picker";
+import { fromLocalIso, parseLocalDay } from "@/components/ui/iso-date-values";
 import { cn } from "@/core/utils/cn";
-import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 
 import { fieldDescribedBy } from "./field-ids";
 import { useAppForm } from "./form-context";
 import { FormFieldNotes } from "./form-field-notes";
+import { FormLabel } from "./form-label";
 import { useFormFieldErrors } from "./use-form-field";
 
 type Props = {
@@ -53,7 +45,7 @@ export const FormIsoDatePicker = observer(
     description,
     placeholder,
     required,
-    displayFormat = "descriptiveLong",
+    displayFormat,
     dateOnly = true,
     clearable = true,
     min,
@@ -66,9 +58,8 @@ export const FormIsoDatePicker = observer(
     inline = false,
   }: Props) => {
     const t = useTranslations();
-    const resolvedPlaceholder = placeholder ?? t("Common.inputs.datePlaceholder");
     const store = useAppForm();
-    const intlStore = useHydratedIntlStore();
+    const [open, setOpen] = useState(false);
 
     const raw = controlledValue ?? store?.getValue(id);
     const domId = inputId ?? id;
@@ -79,124 +70,33 @@ export const FormIsoDatePicker = observer(
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
     const canEdit = !isReadOnly && !isLoading;
 
-    const resolvedLabel = label ?? undefined;
-
-    const formatter = dateOnly ? intlStore.dateFormatMap[displayFormat] : intlStore.dateTimeFormatMap[displayFormat];
-
-    const [currentMonth, setCurrentMonth] = useState<Date>(() => startOfMonth(parsed ?? new Date()));
-    const [open, setOpen] = useState(false);
-
-    useEffect(() => {
-      if (parsed) setCurrentMonth(startOfMonth(parsed));
-    }, [parsed?.getTime()]);
-
-    function commit(date: Date | undefined) {
-      if (isReadOnly || isLoading) return;
-
-      if (!date) {
-        if (onValueChange) onValueChange(undefined);
-        else store?.onChange(id, undefined);
-        return;
-      }
-
-      const next = toLocalIso(date, dateOnly);
-      if (onValueChange) onValueChange(next);
-      else store?.onChange(id, next);
-      setCurrentMonth(startOfMonth(date));
-    }
-
-    function handleSelect(next: Date | undefined) {
-      if (!next) {
-        commit(undefined);
-        return;
-      }
-
-      if (!dateOnly && parsed) next.setHours(parsed.getHours(), parsed.getMinutes(), parsed.getSeconds(), 0);
-
-      commit(next);
-      finishPick();
-    }
-
     function finishPick() {
-      if (!dateOnly || (!onPicked && !closeOnPick)) return;
+      if (!onPicked && !closeOnPick) return;
       setOpen(false);
       onPicked?.();
     }
 
-    function handleTimeChange(value: string) {
-      const segments = value.split(":").map((p) => Number(p));
-      const [hours, minutes, seconds = 0] = segments;
-      if (![hours, minutes, seconds].every((n) => Number.isFinite(n))) return;
-      const base = parsed ?? new Date();
-      const next = new Date(base);
-      next.setHours(hours, minutes, seconds, 0);
-      commit(next);
-    }
-
-    function handlePreset(compute: (today: Date) => Date) {
-      const today = new Date();
-      const baseToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      const next = compute(baseToday);
-      if (!dateOnly && parsed) next.setHours(parsed.getHours(), parsed.getMinutes(), parsed.getSeconds(), 0);
-      commit(next);
-      finishPick();
-    }
-
-    const timeValue = parsed ? localTimeValue(parsed) : "";
-    const earliest = parseLocalDay(min);
-    const today = new Date();
-    const presetIsTooEarly = (compute: (today: Date) => Date) =>
-      earliest !== undefined &&
-      compute(new Date(today.getFullYear(), today.getMonth(), today.getDate())).getTime() < earliest.getTime();
-
-    const panel = (
-      <>
-        <Calendar
-          disabled={isLoading || (earliest ? { before: earliest } : false)}
-          mode="single"
-          month={currentMonth}
-          selected={parsed}
-          onMonthChange={setCurrentMonth}
-          onSelect={isReadOnly ? undefined : handleSelect}
-        />
-
-        {!dateOnly && (
-          <>
-            <Separator />
-
-            <div className="flex flex-col gap-2 p-3">
-              <FormLabel className="text-xs text-muted-foreground" htmlFor={`${domId}-time`}>
-                {t("Common.inputs.time")}
-              </FormLabel>
-
-              <TimeInput
-                disabled={isLoading}
-                id={`${domId}-time`}
-                use12Hour={intlStore.use12Hour}
-                value={timeValue}
-                onChange={handleTimeChange}
-              />
-            </div>
-          </>
-        )}
-
-        <Separator />
-
-        <div className="grid grid-cols-2 gap-2 p-3">
-          {DATE_PRESETS.map((preset) => (
-            <Button
-              key={preset.key}
-              disabled={isLoading || presetIsTooEarly(preset.compute)}
-              size="sm"
-              type="button"
-              variant="secondary"
-              onClick={isReadOnly ? undefined : () => handlePreset(preset.compute)}
-            >
-              {t(`Common.datePresets.${preset.key}`)}
-            </Button>
-          ))}
-        </div>
-      </>
+    const picker = (
+      <IsoDatePicker
+        className={cn(parsed && clearable && "active:scale-100", className)}
+        clearable={clearable}
+        dateOnly={dateOnly}
+        describedBy={fieldDescribedBy(domId, message, description)}
+        disabled={isLoading}
+        displayFormat={displayFormat}
+        id={domId}
+        inline={inline}
+        invalid={hasError}
+        min={parseLocalDay(min)}
+        open={canEdit && open}
+        placeholder={placeholder ?? t("Common.inputs.datePlaceholder")}
+        readOnly={isReadOnly}
+        selected={parsed}
+        timeLabel={t("Common.inputs.time")}
+        onChange={onValueChange ?? ((value) => store?.onChange(id, value))}
+        onOpenChange={canEdit ? setOpen : undefined}
+        onPicked={finishPick}
+      />
     );
 
     if (inline) {
@@ -207,7 +107,7 @@ export const FormIsoDatePicker = observer(
           data-invalid={hasError || undefined}
           role="group"
         >
-          {panel}
+          {picker}
 
           <FormFieldNotes inset domId={domId} error={message} hint={description} />
         </div>
@@ -216,50 +116,15 @@ export const FormIsoDatePicker = observer(
 
     return (
       <div className={cn("flex flex-col gap-1.5", containerClassName)}>
-        {resolvedLabel && (
+        {label && (
           <FormLabel fieldId={id} htmlFor={domId}>
-            {resolvedLabel}
+            {label}
 
             {required ? <span className="text-destructive"> *</span> : null}
           </FormLabel>
         )}
 
-        <Popover open={canEdit && open} onOpenChange={canEdit ? setOpen : undefined}>
-          <PopoverTrigger asChild>
-            <Button
-              aria-describedby={fieldDescribedBy(domId, message, description)}
-              aria-disabled={isReadOnly || undefined}
-              aria-invalid={hasError}
-              className={cn(
-                "w-full justify-start text-left font-normal",
-                !parsed && "text-muted-foreground",
-                parsed && clearable && "active:scale-100",
-                className,
-              )}
-              data-field-state={isReadOnly ? "read-only" : undefined}
-              disabled={isLoading}
-              id={domId}
-              type="button"
-              variant="field"
-            >
-              <CalendarIcon className="mr-2 size-4 shrink-0" />
-
-              <span className="truncate flex-1">{parsed ? formatter(parsed) : resolvedPlaceholder}</span>
-
-              {parsed && clearable && !isReadOnly && !isLoading ? (
-                <InputClearButton onClear={() => commit(undefined)} />
-              ) : null}
-            </Button>
-          </PopoverTrigger>
-
-          <PopoverContent
-            align="start"
-            className="w-auto max-h-(--radix-popover-content-available-height) overflow-y-auto p-0"
-            onOpenAutoFocus={focusCalendarDay}
-          >
-            {panel}
-          </PopoverContent>
-        </Popover>
+        {picker}
 
         <FormFieldNotes domId={domId} error={message} hint={description} />
       </div>
