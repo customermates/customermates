@@ -594,6 +594,10 @@ export class AuthService {
   }
 
   writesConfirmationCodesToLog(): boolean {
+    return this.isSelfHostedWithoutEmail();
+  }
+
+  private isSelfHostedWithoutEmail(): boolean {
     return env.APP_MODE === "self-hosted" && !this.emailService.isConfigured();
   }
 
@@ -721,6 +725,8 @@ export class AuthService {
     provider?: string;
     signup?: NewWorkspaceSignup;
   }): Promise<void> {
+    if (this.isSelfHostedWithoutEmail()) return;
+
     const { email, name, provider, signup } = args;
     const company = signup ? isCompanySignup(signup) : false;
     const subject = company ? "New Company Signup" : "New User Registration";

@@ -70,7 +70,7 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { env } from "@/env";
 
 describe("AuthService", () => {
-  const service = new AuthService({ send: mocks.send } as never);
+  const service = new AuthService({ send: mocks.send, isConfigured: () => true } as never);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -241,6 +241,17 @@ describe("AuthService", () => {
       expect(mocks.send).toHaveBeenCalledTimes(1);
       expect(logUnsentConfirmationCode).not.toHaveBeenCalled();
       expect(unconfigured.writesConfirmationCodesToLog()).toBe(false);
+    });
+
+    it.each([
+      ["self-hosted", 0],
+      ["cloud", 1],
+    ])("tries the notice about a new account on %s %i times", async (mode, sends) => {
+      mutableEnv.APP_MODE = mode;
+
+      await unconfigured.sendNewUserNotificationEmail({ email: "max@example.com", name: "Max Example" });
+
+      expect(mocks.send).toHaveBeenCalledTimes(sends);
     });
   });
 
