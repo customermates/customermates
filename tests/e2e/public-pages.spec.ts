@@ -502,6 +502,22 @@ test.describe("public pages on a narrow phone", () => {
     }
   });
 
+  test("show the whole line above the title of the home page in Polish", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.goto(publicPath("/", "pl"));
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const line = page.locator("[data-homepage-hero] .homepage-hero-badge");
+      await expect(line).toBeVisible();
+      expect(await line.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("let a finger hit every link of the footer in an area of 24 px", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
