@@ -373,8 +373,11 @@ test("edits every field type inline in rows and on board cards, with validation,
   await multilineValue.hover();
   await expect(page.getByRole("tooltip")).toContainText("Second line");
 
-  await row.getByRole("switch", { name: "Edit Done" }).click();
-  await expect(row.getByRole("switch", { name: "Edit Done" })).toHaveAttribute("data-state", "checked");
+  const done = row.getByRole("switch", { name: "Edit Done" });
+  await done.press("Space");
+  await expect(done).toHaveAttribute("data-state", "checked");
+  await expect(done).toBeEnabled();
+  await expect(done).toBeFocused();
 
   await row.getByRole("button", { name: "Edit Choice", exact: true }).click();
   await page.getByRole("menuitemradio", { name: "Beta" }).click();

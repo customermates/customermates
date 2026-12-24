@@ -175,8 +175,9 @@ test("publishes a dashboard view by public link for outsiders, read-only, and st
     await expect(page.getByText(settings.blocked, { exact: true })).toBeVisible();
     await outsider.page.goto(secondPath);
     await expect(outsider.page.getByText(publicPage.unavailableTitle, { exact: true })).toBeVisible();
-    await workspaceSwitch.click();
+    await workspaceSwitch.press("Space");
     await expect(page.getByText(settings.allowed, { exact: true })).toBeVisible();
+    await expect(workspaceSwitch).toBeFocused();
     await outsider.page.goto(secondPath);
     await expect(outsider.page.getByRole("heading", { name: "Pipeline count", exact: true })).toBeVisible();
 

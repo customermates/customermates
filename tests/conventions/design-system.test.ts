@@ -588,6 +588,44 @@ describe("a cell of a list stays the same component while the list is open", () 
   });
 });
 
+// `isBusy` and `isLoading` of a store lock a whole form, and the press that sends it is not the switch.
+const OWN_SAVING = /pending|saving|\bbusy\b/i;
+
+function switchesDisabledByTheirSaving(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "Switch") return;
+      const disabled = writtenProps(source, node).get("disabled");
+      if (disabled && OWN_SAVING.test(disabled))
+        findings.push(finding(source, node.getStart(source.ast), `Switch disabled=${disabled}`));
+    });
+
+  return findings;
+}
+
+describe("a switch keeps the focus while it saves", () => {
+  it("is not disabled by its own saving", () => {
+    expectNoFindings(switchesDisabledByTheirSaving(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a switch that is", () => {
+    const source = sourceFromText(
+      "row.tsx",
+      [
+        "const lost = <Switch checked={on} disabled={!allowed || store.pending.has(id)} />;",
+        "const lostInRow = <Switch checked={on} disabled={!allowed || pendingId === item.id} />;",
+        "const lostInCard = <Switch checked={on} disabled={isSaving} />;",
+        "const kept = <Switch checked={on} disabled={!allowed} pending={store.pending.has(id)} />;",
+        "const inForm = <Switch checked={on} disabled={store.isLoading || store.isBusy} />;",
+        "const button = <Button disabled={saving} />;",
+      ].join("\n"),
+    );
+    expect(linesOf(switchesDisabledByTheirSaving([source]))).toEqual([1, 2, 3]);
+  });
+});
+
 const EMPTY_PAGE_PROPS = ["icon", "description", "background"];
 
 function bareEmptyPages(sources: SourceFile[]) {

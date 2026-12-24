@@ -123,8 +123,9 @@ export const BookingPageRow = observer(function BookingPageRow({ link, store, re
           <Switch
             aria-label={t("Booking.fields.enabled")}
             checked={link.enabled}
-            disabled={!editable || store.pending.has(link.id)}
+            disabled={!editable}
             id={`booking-enabled-${link.id}`}
+            pending={store.pending.has(link.id)}
             onCheckedChange={(next) => runUserAction(() => store.toggle(link.id, next))}
           />
 

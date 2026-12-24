@@ -55,8 +55,9 @@ export function PublicLinksSetting({ editable, initial }: Props) {
 
         <Switch
           checked={settings.allowPublicLinks}
-          disabled={!editable || saving}
+          disabled={!editable}
           id="settings-general-public-links"
+          pending={saving}
           onCheckedChange={change}
         />
       </div>

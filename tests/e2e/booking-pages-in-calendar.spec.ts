@@ -87,10 +87,11 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   const switched = refreshes.afterAction(
     serverActionIds("app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts", "saveBookingLinkAction"),
   );
-  await row.getByRole("switch").click();
+  await row.getByRole("switch").press("Space");
   await expect(row.getByRole("switch")).not.toBeChecked();
   await expect(row).toContainText(booking.paused);
   await switched.settled();
+  await expect(row.getByRole("switch")).toBeFocused();
   await expect
     .poll(
       async () =>

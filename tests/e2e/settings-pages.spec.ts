@@ -210,8 +210,7 @@ test("every choice for notification emails is in view without scrolling sideways
   const kinds = emails.locator("[data-notification-kind]");
   const atEveryWidth = expect.configure({ soft: true, timeout: 2_000 });
 
-  // The three choices need the most room in German.
-  for (const language of ["de", "en"]) {
+  const expectChoicesInView = async (language: string) => {
     await database.query('UPDATE "User" SET "displayLanguage"=$1::"Locale" WHERE id=$2', [language, workspace.userId]);
     await page.goto(appPath(workspace.slug, "/settings/profile", language));
     await expect(page.locator("html")).toHaveAttribute("lang", language);
@@ -223,7 +222,10 @@ test("every choice for notification emails is in view without scrolling sideways
         .poll(() => cutControls(emails, { mayScroll: false }), { message: `${language}, ${width} px` })
         .toEqual([]);
     }
-  }
+  };
+  // The three choices need the most room in German.
+  await expectChoicesInView("de");
+  await expectChoicesInView("en");
 
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
@@ -235,6 +237,52 @@ test("every choice for notification emails is in view without scrolling sideways
       }
     }
   }
+  expect(errors).toEqual([]);
+});
+
+test("a choice for notification emails and the pause keep the focus while they are saved, and every press counts", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  await page.goto(companyPath(workspace.companyId, "/settings/profile"));
+  const dueToday = page.locator('[data-notification-kind="dueToday"]');
+  const choice = (mode: string) => dueToday.getByRole("tab", { name: mode, exact: true });
+  const expectSaved = (mode: string) =>
+    expect
+      .poll(async () => {
+        const saved = await database.query<{ mode: string }>(
+          `SELECT "emailMode" AS mode FROM "NotificationPreference" WHERE "companyId"=$1 AND "userId"=$2 AND kind='dueToday'`,
+          [workspace.companyId, workspace.userId],
+        );
+        return saved.rows[0]?.mode;
+      })
+      .toBe(mode);
+  await expectHydrated(choice("Daily digest"));
+
+  await choice("Daily digest").focus();
+  for (const [key, mode] of [
+    ["ArrowRight", "No email"],
+    ["ArrowLeft", "Daily digest"],
+    ["ArrowLeft", "Email right away"],
+  ]) {
+    await page.keyboard.press(key);
+    await expect(choice(mode)).toBeFocused();
+  }
+  await expectSaved("instant");
+  await expect(choice("Email right away")).toHaveAttribute("data-state", "active");
+  await expect(choice("Email right away")).toBeFocused();
+
+  const pause = page.locator("#notification-pause");
+  await page.keyboard.press("ArrowRight");
+  await expect(choice("Daily digest")).toBeFocused();
+  await pause.press("Space");
+  await expect(pause).toBeChecked();
+  await expect(pause).toBeEnabled();
+  await expect(pause).toBeFocused();
+  await expectSaved("digest");
+  await expect(choice("Daily digest")).toHaveAttribute("data-state", "active");
   expect(errors).toEqual([]);
 });
 

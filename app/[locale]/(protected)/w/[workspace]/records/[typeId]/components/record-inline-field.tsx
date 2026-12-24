@@ -547,7 +547,7 @@ const InlineBoolean = observer(function InlineBoolean({
       checked={checked}
       data-edit-target=""
       data-inline-edit={field.id}
-      disabled={busy}
+      pending={busy}
       size="sm"
       {...selectionHandlers(records, record)}
       onCheckedChange={(next) => save({ kind: "boolean", value: next })}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { reportApplicationError } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { cn } from "@/core/utils/cn";
 import { browserTimeZone } from "@/core/utils/time-zone";
@@ -26,49 +27,63 @@ import { setNotificationPauseAction, setNotificationPreferencesAction } from "..
 
 type Props = { initial: NotificationPreferencesDto };
 
-type Mode = (typeof NOTIFICATION_EMAIL_MODES)[number];
+type Preference = NotificationPreferencesDto["preferences"][number];
+
+type Answer = Awaited<ReturnType<typeof setNotificationPreferencesAction | typeof setNotificationPauseAction>>;
 
 const PAUSE_DEFAULT_DAYS = 7;
 const STACKED_CLASS = "@max-[40rem]/emails:block";
 
+function withChoice(preferences: Preference[], choice: Preference) {
+  return preferences.map((item) => (item.kind === choice.kind ? choice : item));
+}
+
 export function NotificationPreferencesCard({ initial }: Props) {
   const t = useTranslations();
   const intlStore = useHydratedIntlStore();
-  const [preferences, setPreferences] = useState(initial.preferences);
+  const [saved, setSaved] = useState(initial.preferences);
+  const [preferences, showChoice] = useOptimistic(saved, withChoice);
   const [pausedUntil, setPausedUntil] = useState(initial.pausedUntil);
-  const [pending, startTransition] = useTransition();
+  const [, startChoice] = useTransition();
+  const [pausing, startPause] = useTransition();
 
-  const change = (kind: NotificationPreferencesDto["preferences"][number]["kind"], emailMode: Mode) => {
-    const previous = preferences;
-    setPreferences((current) => current.map((item) => (item.kind === kind ? { ...item, emailMode } : item)));
-    startTransition(async () => {
-      const result = await setNotificationPreferencesAction({ preferences: [{ kind, emailMode }] });
+  const save = async (action: () => Promise<Answer>, messageOf: (saved: NotificationPreferencesDto) => string) => {
+    try {
+      const result = await action();
       if (!result.ok) {
-        setPreferences(previous);
         toastZodErrorTree(result.error);
         return;
       }
-      setPreferences(result.data.preferences);
+      setSaved(result.data.preferences);
       setPausedUntil(result.data.pausedUntil);
-      toast.success(t("Common.notifications.updated"));
+      toast.success(messageOf(result.data));
+    } catch (error) {
+      reportApplicationError(error);
+    }
+  };
+
+  const change = (choice: Preference) => {
+    startChoice(async () => {
+      showChoice(choice);
+      await save(
+        () => setNotificationPreferencesAction({ preferences: [choice] }),
+        () => t("Common.notifications.updated"),
+      );
     });
   };
 
   const formatDate = (until: string) => intlStore.formatDescriptiveLongDate(dateOfIso(until));
 
   const savePause = (until: string | null) => {
-    startTransition(async () => {
-      const result = await setNotificationPauseAction({ until, timeZone: browserTimeZone() });
-      if (!result.ok) {
-        toastZodErrorTree(result.error);
-        return;
-      }
-      setPreferences(result.data.preferences);
-      setPausedUntil(result.data.pausedUntil);
-      if (result.data.pausedUntil)
-        toast.success(t("Notifications.preferences.pauseOn", { date: formatDate(result.data.pausedUntil) }));
-      else toast.success(t("Notifications.preferences.pauseOff"));
-    });
+    startPause(() =>
+      save(
+        () => setNotificationPauseAction({ until, timeZone: browserTimeZone() }),
+        ({ pausedUntil }) =>
+          pausedUntil
+            ? t("Notifications.preferences.pauseOn", { date: formatDate(pausedUntil) })
+            : t("Notifications.preferences.pauseOff"),
+      ),
+    );
   };
 
   const togglePause = (on: boolean) => {
@@ -138,12 +153,12 @@ export function NotificationPreferencesCard({ initial }: Props) {
                       items={NOTIFICATION_EMAIL_MODES.map((mode) => ({
                         value: mode,
                         label: t(`Notifications.emailMode.${mode}`),
-                        disabled: pending || pausedUntil !== null,
+                        disabled: pausedUntil !== null,
                       }))}
                       label={t("Notifications.preferences.modeLabel", { kind: kindLabel })}
                       listClassName="@max-lg/emails:h-auto @max-lg/emails:grid-flow-row @max-lg/emails:[&>*]:h-8 @lg/emails:w-max @lg/emails:auto-cols-max"
                       value={preference.emailMode}
-                      onValueChange={(value) => change(preference.kind, value)}
+                      onValueChange={(emailMode) => change({ ...preference, emailMode })}
                     />
                   </TableCell>
                 </TableRow>
@@ -157,8 +172,8 @@ export function NotificationPreferencesCard({ initial }: Props) {
             <div className="flex items-center gap-3">
               <Switch
                 checked={pausedUntil !== null}
-                disabled={pending}
                 id="notification-pause"
+                pending={pausing}
                 onCheckedChange={togglePause}
               />
 
