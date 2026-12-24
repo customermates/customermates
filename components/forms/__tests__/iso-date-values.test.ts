@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   DATE_PRESETS,
   RANGE_PRESET_KEYS,
+  fromLocalIso,
   localTimeValue,
   parseIsoDate,
   parseLocalDay,
@@ -120,6 +121,21 @@ describe("parseLocalDay", () => {
     expect(parseLocalDay("16.11.2026")).toBeUndefined();
     expect(parseLocalDay("")).toBeUndefined();
     expect(parseLocalDay(undefined)).toBeUndefined();
+  });
+});
+
+describe("fromLocalIso", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it.each(["America/New_York", "UTC", "Pacific/Auckland"])("reads what toLocalIso wrote in %s", (timeZone) => {
+    vi.stubEnv("TZ", timeZone);
+    const moment = new Date(2026, 10, 16, 23, 30);
+
+    expect(fromLocalIso(toLocalIso(moment, true), true)).toEqual(new Date(2026, 10, 16));
+    expect(fromLocalIso(toLocalIso(moment, false), false)).toEqual(moment);
+    expect(fromLocalIso(toLocalIso(moment, false), true)).toEqual(moment);
   });
 });
 

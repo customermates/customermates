@@ -13,7 +13,7 @@ import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { FormLabel } from "./form-label";
 import { InputClearButton } from "./input-clear-button";
-import { RANGE_PRESET_KEYS, localTimeValue, rangeForPreset, toLocalIso } from "./iso-date-values";
+import { RANGE_PRESET_KEYS, fromLocalIso, localTimeValue, rangeForPreset, toLocalIso } from "./iso-date-values";
 import type { RangePresetKey } from "./iso-date-values";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
@@ -63,7 +63,7 @@ export const FormIsoDateRangePicker = observer(
     const raw = store?.getValue(id);
     const domId = inputId ?? id;
     const csvValue = typeof raw === "string" ? raw : undefined;
-    const parsedRange = parseRange(csvValue);
+    const parsedRange = parseRange(csvValue, dateOnly);
     const { hasError, message } = useFormFieldErrors(id);
     const isLoading = store?.isLoading ?? false;
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
@@ -283,12 +283,8 @@ export const FormIsoDateRangePicker = observer(
   },
 );
 
-function parseRange(value: string | undefined): { from: Date; to: Date } | undefined {
+function parseRange(value: string | undefined, dateOnly: boolean): { from: Date; to: Date } | undefined {
   if (!value) return undefined;
-  const [fromStr, toStr] = value.split(",").map((s) => s.trim());
-  if (!fromStr || !toStr) return undefined;
-  const from = new Date(fromStr);
-  const to = new Date(toStr);
-  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) return undefined;
-  return { from, to };
+  const [from, to] = value.split(",").map((part) => fromLocalIso(part.trim(), dateOnly));
+  return from && to && { from, to };
 }

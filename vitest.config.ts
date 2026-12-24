@@ -21,6 +21,7 @@ export const nodeTestInclude = [
 ];
 export const domTestFiles = [
   "components/agent-start/__tests__/agent-start-pill.dom.test.tsx",
+  "components/data-view/filter-palette/__tests__/filter-input-iso-date.dom.test.tsx",
   "components/data-view/filter-palette/__tests__/use-filter-palette.dom.test.ts",
   "components/ui/__tests__/segmented-control.dom.test.tsx",
   "components/ui/__tests__/dropdown-menu.dom.test.tsx",
@@ -28,6 +29,7 @@ export const domTestFiles = [
   "components/ui/__tests__/overlay-focus-move.dom.test.tsx",
   "components/forms/__tests__/focus-first-invalid-field.dom.test.ts",
   "components/forms/__tests__/form-footer-actions.dom.test.ts",
+  "components/forms/__tests__/form-iso-date-range-picker.dom.test.tsx",
   "components/forms/__tests__/form-textarea.dom.test.ts",
   "components/forms/__tests__/text-field-lock.dom.test.ts",
   "components/chip/__tests__/app-chip-stack.dom.test.ts",

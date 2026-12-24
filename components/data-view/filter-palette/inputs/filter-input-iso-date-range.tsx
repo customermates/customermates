@@ -13,8 +13,8 @@ import { FormLabel } from "@/components/forms/form-label";
 import { InputClearButton } from "@/components/forms/input-clear-button";
 import {
   RANGE_PRESET_KEYS,
+  fromLocalIso,
   localTimeValue,
-  parseIsoDate,
   rangeForPreset,
   toLocalIso,
 } from "@/components/forms/iso-date-values";
@@ -44,8 +44,8 @@ export const FilterInputIsoDateRange = observer(({ id, isValidFilter, granularit
   const tuple = Array.isArray(raw) ? (raw as Array<string | undefined>) : undefined;
   const dateOnly = granularity === "day";
 
-  const startDate = parseIsoDate(tuple?.[0]);
-  const endDate = parseIsoDate(tuple?.[1]);
+  const startDate = fromLocalIso(tuple?.[0], dateOnly);
+  const endDate = fromLocalIso(tuple?.[1], dateOnly);
 
   const selected: DateRange | undefined = startDate ? { from: startDate, to: endDate } : undefined;
 

@@ -13,7 +13,7 @@ import { Calendar, focusCalendarDay } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { FormLabel } from "./form-label";
 import { InputClearButton } from "./input-clear-button";
-import { DATE_PRESETS, localTimeValue, parseIsoDate, parseLocalDay, toLocalIso } from "./iso-date-values";
+import { DATE_PRESETS, fromLocalIso, localTimeValue, parseLocalDay, toLocalIso } from "./iso-date-values";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { TimeInput } from "./time-input";
@@ -73,7 +73,7 @@ export const FormIsoDatePicker = observer(
     const raw = controlledValue ?? store?.getValue(id);
     const domId = inputId ?? id;
     const isoValue = typeof raw === "string" && raw !== "" ? raw : undefined;
-    const parsed = (dateOnly ? parseLocalDay(isoValue) : undefined) ?? parseIsoDate(isoValue);
+    const parsed = fromLocalIso(isoValue, dateOnly);
     const { hasError, message } = useFormFieldErrors(id);
     const isLoading = store?.isLoading ?? false;
     const isReadOnly = !isLoading && (store?.isReadOnly ?? false);
