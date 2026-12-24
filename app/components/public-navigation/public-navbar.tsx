@@ -1,5 +1,6 @@
 "use client";
 
+import type { SyntheticEvent } from "react";
 import type { AccountState, MarketingAccountProfile } from "@/features/auth/account-state";
 import type { AppMode } from "@/core/config/environment";
 
@@ -75,6 +76,10 @@ export function PublicNavbar({
 
   function isNavItemActive(href: string) {
     return pathname === href;
+  }
+
+  function keepOpenedTitleInView({ currentTarget: group }: SyntheticEvent<HTMLDetailsElement>) {
+    if (group.open) group.querySelector("summary")?.scrollIntoView({ block: "nearest" });
   }
 
   const publicNavGroups = resolvePublicNavGroups(t, locale);
@@ -335,7 +340,7 @@ export function PublicNavbar({
               >
                 <MarketingContainer className="divide-y divide-border">
                   {publicNavGroups.map((group) => (
-                    <details key={group.id} className="group" name="public-nav-mobile">
+                    <details key={group.id} className="group" name="public-nav-mobile" onToggle={keepOpenedTitleInView}>
                       <summary
                         className={cn(
                           mobileOverviewRowClassName,

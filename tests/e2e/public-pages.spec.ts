@@ -213,6 +213,30 @@ test.describe("public navbar", () => {
     }
   });
 
+  test("keeps the title of an opened menu group in view on a small phone", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const menu = page.locator("[data-public-nav-mobile]");
+      const titles = menu.locator("summary");
+      for (const [width, height] of [
+        [320, 568],
+        [740, 360],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await page.goto(publicPath("/pricing"));
+        await clickHydrated(page.getByRole("button", { name: "Menu", exact: true }));
+        await titles.nth(0).click();
+        await titles.nth(1).click();
+        await expect(menu.locator("details[open]")).toHaveCount(1);
+        await expect(titles.nth(1), `${width} x ${height}`).toBeInViewport({ ratio: 1 });
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
   test("stays solid so cards scrolled under it do not show through", async ({ browser }, testInfo) => {
     const visitor = await anonymous(browser, testInfo);
     try {
