@@ -218,9 +218,9 @@
         },
         "customFields": {
           "read": {
-            "done": "Campi personalizzati controllati",
-            "error": "Impossibile controllare i campi personalizzati",
-            "running": "Controllo dei campi personalizzati"
+            "done": "Campi controllati",
+            "error": "Impossibile controllare i campi",
+            "running": "Controllo dei campi"
           }
         },
         "docs": {
@@ -2701,7 +2701,7 @@
       },
       "fields": "Campi",
       "groupBy": "Raggruppa per",
-      "layout": "Disposizione",
+      "layout": "Layout",
       "layouts": {
         "board": "Board",
         "calendar": "Calendario",
@@ -5347,7 +5347,7 @@
     "dayLabelWithSum": "{date}: {count, plural, one {# record} other {# record}}, {sum}",
     "days": "Prossimi giorni",
     "itemLabel": "{name}, {date}",
-    "layout": "Disposizione",
+    "layout": "Layout",
     "layouts": {
       "month": "Panoramica del mese",
       "upcoming": "In arrivo"
@@ -5859,7 +5859,7 @@
       "hotel": "Hotel",
       "idCard": "Documento d’identità",
       "inbox": "Posta in arrivo",
-      "kanban": "Bacheca",
+      "kanban": "Board",
       "key": "Chiave",
       "landmark": "Istituzione",
       "laptop": "Portatile",
@@ -5985,7 +5985,7 @@
     "optionCount": "{count, plural, =0 {Nessuna opzione} one {# opzione} other {# opzioni}}",
     "options": "Opzioni",
     "pictureField": "Immagine accanto al nome",
-    "pictureFieldHelp": "Scegli un campo di indirizzo web esistente oppure Nessuno. Le immagini appaiono accanto ai nomi nelle tabelle e nelle bacheche; se l’immagine è vuota o non disponibile, vengono mostrate le iniziali.",
+    "pictureFieldHelp": "Scegli un campo di indirizzo web esistente oppure Nessuno. Le immagini appaiono accanto ai nomi nelle tabelle e nelle board; se l’immagine è vuota o non disponibile, vengono mostrate le iniziali.",
     "pictureFieldUsage": "Usato come immagine dei record per {list}.",
     "pluralDescription": "Mostrato nella navigazione e nei titoli delle liste. Suggerito dal nome finché non lo modifichi.",
     "pluralName": "Nome plurale",

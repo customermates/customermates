@@ -55,7 +55,7 @@
       "leftAt": "A quitté l’espace de travail",
       "markdown": "Markdown",
       "prompt": "Consignes",
-      "publishSummary": "Résumé publié",
+      "publishSummary": "Synthèse publiée",
       "putAccessPreset": "Modèle d’accès",
       "putCapability": "Fonctionnalité",
       "putField": "Champ",
@@ -175,7 +175,7 @@
       "counted": {
         "messages": "{count, plural, one {# conversation} other {# conversations}}",
         "records": "{count, plural, one {# enregistrement} other {# enregistrements}}",
-        "widgets": "{count, plural, one {# widget de Dashboard} other {# widgets du Dashboard}}",
+        "widgets": "{count, plural, one {# widget du tableau de bord} other {# widgets du tableau de bord}}",
         "wiki": "{count, plural, one {# page de la base de connaissances} other {# pages de la base de connaissances}}"
       },
       "defaultRecords": "enregistrements",
@@ -186,7 +186,7 @@
       },
       "resource": {
         "messages": "conversations",
-        "widgets": "widgets du Dashboard",
+        "widgets": "widgets du tableau de bord",
         "wiki": "pages de la base de connaissances"
       },
       "rule": {
@@ -218,9 +218,9 @@
         },
         "customFields": {
           "read": {
-            "done": "Champs personnalisés vérifiés",
-            "error": "Impossible de vérifier les champs personnalisés",
-            "running": "Vérification des champs personnalisés"
+            "done": "Champs vérifiés",
+            "error": "Impossible de vérifier les champs",
+            "running": "Vérification des champs"
           }
         },
         "docs": {
@@ -625,8 +625,8 @@
         "dashboard": {
           "data": {
             "dashboard-tour": {
-              "label": "Expliquer ce Dashboard",
-              "prompt": "Faites-moi parcourir ce Dashboard et expliquez ce que chaque zone m’indique."
+              "label": "Expliquer ce tableau de bord",
+              "prompt": "Faites-moi parcourir ce tableau de bord et expliquez ce que chaque zone m’indique."
             },
             "next-actions": {
               "label": "Recommander les prochaines actions",
@@ -5659,10 +5659,10 @@
       "cleaned": {
         "bindingAvatar": "{target} n’est plus utilisé comme photo de profil de {consumers}.",
         "bindingCalendar": "{target} n’est plus utilisé pour les évènements d’agenda de {consumers}.",
-        "defaultLayout": "{target} est retiré de la mise en page par défaut de {consumers}.",
+        "defaultLayout": "{target} est retiré de la disposition par défaut de {consumers}.",
         "nameField": "{consumers} sera affiché avec {replacement} à la place.",
         "nameFieldNone": "Plus aucun champ de {consumers} ne peut nommer ses enregistrements, ils s’affichent donc comme « {singular} sans nom ».",
-        "personalLayouts": "{target} est retiré de {count, plural, one {# mise en page personnelle} other {# mises en page personnelles}}.",
+        "personalLayouts": "{target} est retiré de {count, plural, one {# disposition personnelle} other {# dispositions personnelles}}.",
         "view": "{count, plural, one {{target} est retiré de la vue {consumers}.} other {{target} est retiré de # vues : {consumers}.}}",
         "webhookPaused": "{count, plural, one {Le webhook {consumers} est mis en pause, car {target} était son seul déclencheur. Choisissez un nouveau déclencheur avant de le réactiver.} other {# webhooks sont mis en pause, car {target} était leur seul déclencheur : {consumers}. Choisissez un nouveau déclencheur avant de les réactiver.}}",
         "webhookTrigger": "{count, plural, one {{target} est retiré du déclencheur du webhook {consumers}.} other {{target} est retiré du déclencheur de # webhooks : {consumers}.}}",
@@ -5681,14 +5681,14 @@
       "deleteTitle": "Supprimer {name} ?",
       "issues": {
         "dependency": "{subject} dépend de cette modification. Mettez-le d’abord à jour.",
-        "detailLayout": "Des mises en page personnelles d’enregistrement utilisent encore {subject}.",
+        "detailLayout": "Des dispositions personnelles d’enregistrement utilisent encore {subject}.",
         "existingValues": "Certaines valeurs existantes de {subject} ne correspondent pas à la modification.",
         "existingValuesDetail": "Des valeurs de {subject} ne correspondent pas à la modification dans {count, plural, one {# enregistrement} other {# enregistrements}}, par exemple {examples}. Corrigez-les ou videz-les d’abord.",
         "readAll": "{subject} contient encore des enregistrements que vous ne pouvez pas voir. Seule une personne pouvant lire tous ses enregistrements, ou un administrateur, peut le supprimer définitivement.",
         "recordNameField": "{subject} est le nom des enregistrements et doit donc rester un champ texte à valeur unique. Choisissez d’abord un autre champ pour le nom des enregistrements dans Général.",
-        "savedView": "Des vues enregistrées ou mises en page personnelles utilisent encore {subject}.",
+        "savedView": "Des vues enregistrées ou des dispositions personnelles utilisent encore {subject}.",
         "savedViewColumn": "La vue enregistrée {view} utilise encore {column}.",
-        "summaryApproval": "{subject} nécessite une nouvelle approbation du résumé."
+        "summaryApproval": "{subject} nécessite une nouvelle approbation de la synthèse."
       },
       "moved": "Déplacé dans la Corbeille"
     },
@@ -5722,7 +5722,7 @@
       "saved": "Quand {field} est enregistré"
     },
     "description": "Description",
-    "detailLayoutReadFailed": "Impossible de charger votre mise en page enregistrée.",
+    "detailLayoutReadFailed": "Impossible de charger votre disposition enregistrée.",
     "detailLayoutSaveFailed": "Impossible d’enregistrer les modifications de la disposition.",
     "directRelationship": "Relation directe",
     "disabled": "Désactivé",
@@ -5859,7 +5859,7 @@
       "hotel": "Hôtel",
       "idCard": "Carte d’identité",
       "inbox": "Boîte de réception",
-      "kanban": "Tableau",
+      "kanban": "Board",
       "key": "Clé",
       "landmark": "Institution",
       "laptop": "Ordinateur portable",
@@ -5985,7 +5985,7 @@
     "optionCount": "{count, plural, =0 {Aucune option} one {# option} other {# options}}",
     "options": "Options",
     "pictureField": "Image à côté du nom",
-    "pictureFieldHelp": "Choisissez un champ d’adresse web existant ou Aucun. Les images apparaissent à côté des noms dans les tableaux et les vues Kanban ; les initiales sont affichées si l’image est vide ou indisponible.",
+    "pictureFieldHelp": "Choisissez un champ d’adresse web existant ou Aucun. Les images apparaissent à côté des noms dans les tableaux et les boards ; les initiales sont affichées si l’image est vide ou indisponible.",
     "pictureFieldUsage": "Utilisé comme image des enregistrements de {list}.",
     "pluralDescription": "Affiché dans la navigation et les titres de liste. Proposé à partir du nom jusqu’à ce que vous le modifiiez.",
     "pluralName": "Nom au pluriel",
@@ -6095,7 +6095,7 @@
     "sublistSentence": "Sous-liste de {list} · chaque entrée appartient à un enregistrement {parent}, partage son accès et est supprimée avec lui.",
     "suggestedAttribute": "Suggestion",
     "summaryAggregation": "Calcul",
-    "summaryApprovalRequired": "Ce résumé est publié. Un administrateur doit approuver les modifications des données utilisées dans le calcul.",
+    "summaryApprovalRequired": "Cette synthèse est publiée. Un administrateur doit approuver les modifications des données utilisées dans le calcul.",
     "summaryField": "Champ de la synthèse",
     "systemActors": {
       "messaging": "Synchronisation des messages",
@@ -6140,7 +6140,7 @@
       "blockingCount": "{count, plural, one {# bloquerait la suppression} other {# bloqueraient la suppression}}",
       "cleaned": "Nettoyé lors de la suppression",
       "cleanedCount": "{count, plural, one {# nettoyé} other {# nettoyés}}",
-      "layouts": "Également retiré de {count, plural, one {# mise en page} other {# mises en page}}.",
+      "layouts": "Également retiré de {count, plural, one {# disposition} other {# dispositions}}.",
       "title": "Utilisé par"
     },
     "valueSource": {
