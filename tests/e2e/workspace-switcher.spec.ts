@@ -10,7 +10,6 @@ import { appPath, appUrlPattern } from "./app-paths";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
 import { openSidebar } from "./sidebar";
-import { invokesServerAction, serverActionIds } from "./server-actions";
 import { holdLateScripts, leaveOnASlowLine } from "./slow-line";
 import { addBrowserWorkspace } from "./workspace";
 import {
@@ -111,12 +110,7 @@ test("the command palette switches to another workspace", async ({ page, databas
   await openSidebar(page);
   await page.locator("#nav-search").click();
   const dialog = page.getByRole("dialog");
-  const searchIds = serverActionIds("app/components/global-search/actions.ts", "commandSearchAction");
-  const searched = page.waitForResponse((response) => invokesServerAction(response.request(), searchIds));
   await page.locator("#global-search-input input").fill("Switch workspace");
-  await searched;
-  // The debounced search inserts a loading row above the options; let it settle before a pointer click.
-  await expect(dialog.getByText(englishMessages.GlobalSearch.loading, { exact: true })).toBeHidden();
   await expect(dialog.locator("[cmdk-group-heading]").first()).toHaveText("Best match");
   const switchAction = dialog.getByRole("option").filter({ hasText: "Switch workspace…" });
   await expect(switchAction).toHaveAttribute("aria-selected", "true");
