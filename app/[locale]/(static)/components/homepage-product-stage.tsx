@@ -9,7 +9,6 @@ import { type FocusEvent, useEffect, useRef, useState, useSyncExternalStore } fr
 import { motion } from "framer-motion";
 import { preconnect } from "react-dom";
 import {
-  ArrowUpRight,
   BookOpen,
   Bot,
   CalendarDays,
@@ -28,6 +27,7 @@ import { marketingTabTarget, useMarketingTabs } from "@/components/marketing/use
 import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
+import { LiveDemoLink } from "@/components/marketing/live-demo-link";
 import {
   DEMO_RECORD_LIST_PATHS,
   DEMO_RECORD_TYPE_IDS,
@@ -454,19 +454,7 @@ export function HomepageProductStage({
                   ) : null}
 
                   {embed && !liveAllowed && index === activeIndex ? (
-                    <a
-                      className="absolute inset-0 z-10 flex items-end justify-center p-4 no-underline max-sm:bg-[linear-gradient(to_top,color-mix(in_oklab,var(--background)_88%,transparent),transparent_30%)]"
-                      data-homepage-stage-open-live=""
-                      href={liveSrcFor(tab)}
-                      rel="noreferrer noopener"
-                      target="_blank"
-                    >
-                      <span className="glass-surface inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-foreground shadow-md">
-                        {liveCopy.prompt}
-
-                        <ArrowUpRight aria-hidden className="size-4" />
-                      </span>
-                    </a>
+                    <LiveDemoLink className="lg:hidden" href={liveSrcFor(tab)} label={liveCopy.prompt} />
                   ) : null}
                 </div>
               ))}
