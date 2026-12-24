@@ -12,7 +12,7 @@ function ChapterLink({ current, href, label }: { current: boolean; href: string;
     <IntlLink
       aria-current={current ? "page" : undefined}
       className={cn(
-        "marketing-transition rounded-full border px-3 py-1.5 text-sm",
+        "rounded-full border px-3 py-1.5 text-sm transition-colors duration-150 motion-reduce:transition-none",
         current
           ? "border-border-strong bg-card font-medium"
           : "border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground",
@@ -31,7 +31,7 @@ function ChapterSwitcher({ currentChapter }: { currentChapter: StyleguideChapter
     <div className="sticky top-16 z-20 w-full border-b border-border bg-background xl:top-14">
       <MarketingContainer className="py-2.5">
         <nav aria-label="Style guide chapters" className="hidden items-center gap-1 nav:flex">
-          <span className="text-meta mr-3 font-mono">Style guide</span>
+          <span className="mk-caption mr-3 font-mono">Style guide</span>
 
           {STYLEGUIDE_CHAPTERS.map((chapter) => (
             <ChapterLink
@@ -63,7 +63,7 @@ function ChapterSwitcher({ currentChapter }: { currentChapter: StyleguideChapter
 
           <nav
             aria-label="Style guide chapters"
-            className="absolute top-[calc(100%+0.625rem)] left-0 flex w-full flex-col gap-1 rounded-card border border-border bg-card p-2"
+            className="mk-card-raised absolute top-[calc(100%+0.625rem)] left-0 flex w-full flex-col gap-1 p-2"
           >
             {STYLEGUIDE_CHAPTERS.map((chapter) => (
               <ChapterLink
@@ -86,11 +86,11 @@ function ChapterIntro({ chapterId }: { chapterId: StyleguideChapterId }) {
   return (
     <header className="w-full pt-14 pb-10 md:pt-20 md:pb-14">
       <MarketingContainer>
-        <p className="text-eyebrow">Internal reference, not indexed</p>
+        <p className="mk-eyebrow">Internal reference, not indexed</p>
 
-        <h1 className="text-display-sm m-0 mt-5 max-w-4xl">{chapter.title}</h1>
+        <h1 className="mk-display mt-4 max-w-4xl">{chapter.title}</h1>
 
-        <p className="text-lede mt-6 max-w-3xl">{chapter.description}</p>
+        <p className="mk-lede mt-6">{chapter.description}</p>
 
         <nav aria-label={`${chapter.label} subsections`} className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
           {chapter.sections.map((section) => (
