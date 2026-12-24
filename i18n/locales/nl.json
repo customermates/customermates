@@ -1,16 +1,16 @@
 {
   "AccessDeniedPage": {
-    "body": "Dit record bestaat, maar met jouw rol mag je het niet lezen. Vraag een beheerder van de werkruimte om toegang.",
+    "body": "Dit record bestaat, maar met jouw rol mag je het niet lezen. Vraag een beheerder om toegang.",
     "ctaLabel": "Terug naar home",
     "documentTitle": "Geen toegang | Customermates",
     "subtitle": "Jouw rol kan het niet openen",
     "title": "Je hebt geen toegang tot dit record"
   },
   "AccountAccessRevoked": {
-    "body": "Je hebt je zojuist zonder wachtwoord aangemeld, en daarmee is bevestigd dat dit e-mailadres van jou is. Tot nu toe was het nooit bevestigd, dus we konden niet zeker weten wie dit account heeft aangemaakt. Voor de veiligheid hebben we het oude wachtwoord verwijderd, samen met al het andere waarmee het account geopend kon worden, zoals gekoppelde apps of sleutels. Je gegevens zijn ongewijzigd en je kunt gewoon blijven inloggen zoals je zojuist deed.",
+    "body": "Je hebt zojuist zonder wachtwoord ingelogd, en daarmee is bevestigd dat dit e-mailadres van jou is. Tot nu toe was het nooit bevestigd, dus we konden niet zeker weten wie dit account heeft aangemaakt. Voor de veiligheid hebben we het oude wachtwoord verwijderd, samen met al het andere waarmee het account geopend kon worden, zoals gekoppelde apps of sleutels. Je gegevens zijn ongewijzigd en je kunt gewoon blijven inloggen zoals je zojuist deed.",
     "cta": "Nieuw wachtwoord instellen",
     "greeting": "Hoi,",
-    "signoff": "Je hebt de knop hierboven alleen nodig als je liever met een wachtwoord inlogt. Heb jij je zojuist niet aangemeld? Neem dan meteen contact met ons op.",
+    "signoff": "Je hebt de knop hierboven alleen nodig als je liever met een wachtwoord inlogt. Heb jij zojuist niet ingelogd? Neem dan meteen contact met ons op.",
     "subject": "Je e-mailadres is bevestigd en je oude wachtwoord is verwijderd",
     "title": "Je e-mailadres is bevestigd"
   },
@@ -25,7 +25,7 @@
     "body": "Je abonnement is gewijzigd naar {plan}, dus ik heb de volgende gekoppelde accounts verwijderd om binnen de limiet van je abonnement te blijven: {accounts}. Je berichten en contactpersonen staan er nog allemaal. Je kunt altijd opnieuw koppelen via de pagina met je gekoppelde accounts.",
     "cta": "Gekoppelde accounts bekijken",
     "greeting": "Hoi {firstName},",
-    "signoff": "Groeten,\nBen",
+    "signoff": "Met vriendelijke groet,\nBen",
     "subject": "Een aantal van je gekoppelde accounts is verwijderd",
     "title": "Gekoppelde accounts verwijderd"
   },
@@ -51,12 +51,12 @@
       "deletePermanently": "Definitief verwijderd",
       "disabledReason": "Reden van uitschakeling",
       "effectiveAt": "Geldig vanaf",
-      "isNewCompany": "Eerste gebruiker in de werkruimte",
+      "isNewCompany": "Eerste lid van de werkruimte",
       "leftAt": "Heeft de werkruimte verlaten",
       "markdown": "Markdown",
       "prompt": "Instructies",
       "publishSummary": "Gepubliceerde samenvatting",
-      "putAccessPreset": "Toegangssjabloon",
+      "putAccessPreset": "Toegangsvoorinstelling",
       "putCapability": "Mogelijkheid",
       "putField": "Veld",
       "putRelationship": "Relatie",
@@ -97,8 +97,8 @@
           "delete": "Klaar om de automatisering en de bijbehorende geschiedenis naar de prullenbak te verplaatsen"
         },
         "rules": {
-          "create": "Klaar om de automatiseringsregel aan te maken",
-          "manage": "Klaar om een automatiseringsregel te wijzigen"
+          "create": "Klaar om de automatisering aan te maken",
+          "manage": "Klaar om een automatisering te wijzigen"
         },
         "support": {
           "escalate": "Klaar om je verzoek per e-mail naar de support te sturen"
@@ -111,7 +111,7 @@
           "delete": "Klaar om de opgeslagen weergave naar de prullenbak te verplaatsen"
         },
         "webhooks": {
-          "manage": "Klaar om de webhook-levering te wijzigen"
+          "manage": "Klaar om de webhookbezorging te wijzigen"
         },
         "widgets": {
           "configure": "Klaar om dashboardwidgets te wijzigen",
@@ -138,13 +138,13 @@
         "routineDelete": "De geselecteerde automatisering en de bijbehorende uitvoeringsgeschiedenis naar de prullenbak verplaatsen, waar je deze 30 dagen kunt herstellen",
         "routinePause": "De geselecteerde automatisering pauzeren",
         "routineRun": "De geselecteerde automatisering nu uitvoeren",
-        "ruleDelete": "De geselecteerde regel en de uitvoeringsgeschiedenis definitief verwijderen",
-        "ruleDisable": "De geselecteerde regel uitschakelen",
+        "ruleDelete": "De geselecteerde automatisering en de uitvoeringsgeschiedenis definitief verwijderen",
+        "ruleDisable": "De geselecteerde automatisering uitschakelen",
         "ruleDraft": "Opgeslagen als concept, niet actief",
-        "ruleEnable": "De geselecteerde regel inschakelen",
+        "ruleEnable": "De geselecteerde automatisering inschakelen",
         "ruleLive": "Gaat meteen live",
         "ruleSummary": "Wanneer {when}, dan {then}",
-        "ruleUpdate": "De geselecteerde regel wijzigen",
+        "ruleUpdate": "De geselecteerde automatisering wijzigen",
         "salesListSave": "De geselecteerde prospect toevoegen aan een Sales Navigator-lijst",
         "salesListSaveTarget": "{target} toevoegen aan Sales Navigator-lijst {list}",
         "socialAccept": "Het geselecteerde verbindingsverzoek accepteren",
@@ -166,8 +166,8 @@
         "webhookCreate": "Een webhook aanmaken",
         "webhookDelete": "De geselecteerde webhook definitief verwijderen",
         "webhookEvents": "{count} gebeurtenissen",
-        "webhookInspect": "Webhook-informatie of leveringen bekijken",
-        "webhookResend": "De geselecteerde webhook-levering opnieuw versturen",
+        "webhookInspect": "Webhookinformatie of bezorgingen bekijken",
+        "webhookResend": "De geselecteerde webhookbezorging opnieuw versturen",
         "webhookUpdate": "De geselecteerde webhook wijzigen"
       },
       "contextMore": "{labels} (+{count})",
@@ -386,14 +386,14 @@
         },
         "rules": {
           "create": {
-            "done": "De automatiseringsregel aangemaakt",
-            "error": "Kon de automatiseringsregel niet aanmaken",
-            "running": "De automatiseringsregel aanmaken"
+            "done": "De automatisering aangemaakt",
+            "error": "Kon de automatisering niet aanmaken",
+            "running": "De automatisering aanmaken"
           },
           "manage": {
-            "done": "De automatiseringsregel gewijzigd",
-            "error": "Kon de automatiseringsregel niet wijzigen",
-            "running": "De automatiseringsregel wijzigen"
+            "done": "De automatisering gewijzigd",
+            "error": "Kon de automatisering niet wijzigen",
+            "running": "De automatisering wijzigen"
           }
         },
         "support": {
@@ -445,7 +445,7 @@
           "manage": {
             "done": "De webhook-actie voltooid",
             "error": "Kon de webhook-actie niet voltooien",
-            "running": "De webhook-levering wijzigen"
+            "running": "De webhookbezorging wijzigen"
           }
         },
         "widgets": {
@@ -535,10 +535,10 @@
     },
     "credits": {
       "blocked": {
-        "configuration_unavailable": "De gehoste assistent is tijdelijk niet beschikbaar. Je geschiedenis blijft toegankelijk.",
+        "configuration_unavailable": "Mate is tijdelijk niet beschikbaar. Je geschiedenis blijft toegankelijk.",
         "credits_exhausted": "Je hebt het Mate-gebruik van deze maand opgebruikt. Nieuwe verzoeken worden hervat op {resetAt}; je geschiedenis blijft toegankelijk.",
-        "self_hosted": "De gehoste assistent is alleen beschikbaar in de cloud. Zelf gehoste werkruimtes kunnen externe MCP-clients blijven gebruiken met hun eigen AI-provider.",
-        "subscription_unavailable": "Voor nieuwe verzoeken aan de gehoste assistent is een actief cloudabonnement vereist. Je geschiedenis blijft toegankelijk."
+        "self_hosted": "Mate is alleen beschikbaar in de cloud. Zelf gehoste werkruimtes kunnen externe MCP-clients blijven gebruiken met hun eigen AI-aanbieder.",
+        "subscription_unavailable": "Voor nieuwe verzoeken aan Mate is een actief cloudabonnement vereist. Je geschiedenis blijft toegankelijk."
       },
       "contact": "Neem contact met ons op",
       "plan": "{plan}-abonnement",
@@ -572,15 +572,15 @@
     "reviewProposal": "Weergave controleren en opslaan",
     "runner": {
       "cancelled": "Dit antwoord is gestopt.",
-      "contentFilter": "De AI-provider heeft een deel van dit antwoord geblokkeerd. Er is verder niets gewijzigd. Probeer het verzoek anders te formuleren.",
+      "contentFilter": "De AI-aanbieder heeft een deel van dit antwoord geblokkeerd. Er is verder niets gewijzigd. Probeer het verzoek anders te formuleren.",
       "contextLimit": "Ik moest stoppen omdat dit verzoek meer werkgeheugen nodig had dan ik voor één antwoord heb. Er is verder geen actie ondernomen; bekijk de activiteit hierboven en vraag dan om een kleinere stap of start een nieuwe chat.",
-      "creditLimit": "Ik heb een deel van dit verzoek afgerond, maar ben gestopt omdat je assistent-credits op zijn. Afgerond werk blijft staan; de credits worden aan het begin van je volgende periode gereset.",
-      "creditLimitNoWrite": "Ik ben gestopt voordat ik wijzigingen aanbracht, omdat je assistent-credits op zijn. Er is niets aangemaakt, bijgewerkt of verstuurd. De credits worden aan het begin van je volgende periode gereset.",
+      "creditLimit": "Ik heb een deel van dit verzoek afgerond, maar ben gestopt omdat je AI-credits op zijn. Afgerond werk blijft staan; de credits worden aan het begin van je volgende periode gereset.",
+      "creditLimitNoWrite": "Ik ben gestopt voordat ik wijzigingen aanbracht, omdat je AI-credits op zijn. Er is niets aangemaakt, bijgewerkt of verstuurd. De credits worden aan het begin van je volgende periode gereset.",
       "emptyReply": "Ik kon geen antwoord opstellen. Probeer het opnieuw.",
       "hostedAiUnavailable": "Gehoste AI is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
       "interruptedTurn": "Deze beurt is gestopt voordat ik de uitkomst kon bevestigen. Bekijk de activiteit hierboven en de huidige records voordat je het opnieuw probeert.",
-      "policyBreach": "De AI-provider heeft het gereserveerde creditbudget overschreden, daarom is de uitvoering gestopt. Er is geen verder werk bij de provider gestart.",
-      "providerError": "De AI-provider gaf een fout terug voordat ik klaar was. Er is verder niets gewijzigd. Probeer het opnieuw.",
+      "policyBreach": "De AI-aanbieder heeft het gereserveerde creditbudget overschreden, daarom is de uitvoering gestopt. Er is geen verder werk bij de aanbieder gestart.",
+      "providerError": "De AI-aanbieder gaf een fout terug voordat ik klaar was. Er is verder niets gewijzigd. Probeer het opnieuw.",
       "runCreditLimit": "Ik heb een deel van deze uitvoering van de automatisering afgerond, maar ben gestopt bij de limiet per uitvoering van {share, number, percent} van een Starter-tegoed. Afgerond werk blijft staan.",
       "runCreditLimitNoWrite": "Ik ben gestopt voordat ik wijzigingen aanbracht, omdat deze uitvoering van de automatisering de limiet per uitvoering van {share, number, percent} van een Starter-tegoed bereikte. Er is niets aangemaakt, bijgewerkt of verstuurd.",
       "sourcesHeading": "Bronnen",
@@ -812,7 +812,7 @@
       "copyLink": "Link kopiëren",
       "copyTable": "Tabel kopiëren",
       "deleteChat": "Chat verwijderen",
-      "deleteChatBody": "Hiermee worden de berichten, goedkeuringen en assistentacties van de chat definitief verwijderd. Gegevens over AI-gebruik en facturering en CRM-records die via de chat zijn aangemaakt, blijven bestaan. Support-e-mails die al zijn verstuurd, worden niet teruggehaald.",
+      "deleteChatBody": "Hiermee worden de berichten, de goedkeuringen en de acties van Mate in deze chat definitief verwijderd. Gegevens over AI-gebruik en facturering en CRM-records die via de chat zijn aangemaakt, blijven bestaan. Support-e-mails die al zijn verstuurd, worden niet teruggehaald.",
       "deleteChatTitle": "Deze chat definitief verwijderen?",
       "deletePermanently": "Definitief verwijderen",
       "downloadFile": "Bestand downloaden",
@@ -872,10 +872,10 @@
       "ownerApiAccess": "De rol van de eigenaar van de automatisering staat geen API-toegang toe",
       "ownerInactive": "De eigenaar van de automatisering is niet meer actief",
       "planApiAccess": "Het abonnement van de werkruimte bevat geen API-toegang",
-      "planRequired": "Agents op je eigen sleutel draaien zit niet in het huidige pakket",
+      "planRequired": "Agents op je eigen sleutel draaien zit niet in het huidige abonnement",
       "provider": "De aanbieder gaf een fout terug ({code})",
       "queueExpired": "Geen runner of agent heeft de uitvoering binnen 15 minuten opgepakt",
-      "ruleInactive": "De automatisering is uitgezet of verwijderd voordat de uitvoering begon",
+      "ruleInactive": "De automatisering is uitgeschakeld of verwijderd voordat de uitvoering begon",
       "runnerFailed": "De CLI op de runner is mislukt",
       "runnerFailedDetail": "De CLI op de runner is mislukt: {detail}",
       "runnerRevoked": "De runner is ingetrokken",
@@ -932,7 +932,7 @@
     "keysEmpty": "Nog geen sleutel van een aanbieder.",
     "keysTitle": "Sleutels van aanbieders",
     "modalTitle": "Sleutel van een aanbieder toevoegen",
-    "planRequired": "Agents uitvoeren op je eigen sleutel zit in de betaalde pakketten.",
+    "planRequired": "Agents uitvoeren op je eigen sleutel zit in de betaalde abonnementen.",
     "providers": {
       "anthropic": "Anthropic",
       "google": "Google",
@@ -947,14 +947,14 @@
     "available": "Beschikbaar",
     "names": {
       "mate": "Mate",
-      "ownKey": "Je eigen AI-sleutel",
+      "ownKey": "Je sleutel van een aanbieder",
       "runner": "Je eigen computer"
     },
     "reasons": {
       "noKey": "Voeg een sleutel van een aanbieder toe",
       "noRunner": "Geen runner online",
       "notConfigured": "Niet beschikbaar",
-      "plan": "Niet in je pakket",
+      "plan": "Niet in je abonnement",
       "selfHosted": "Heeft de cloud nodig"
     },
     "summary": {
@@ -1025,8 +1025,8 @@
   "AuthMethods": {
     "magicLink": {
       "hint": "We mailen je een link waarmee je inlogt. Die werkt één keer en verloopt na 15 minuten.",
-      "resend": "Link opnieuw sturen",
-      "resendIn": "Opnieuw sturen over {seconds} s",
+      "resend": "Link opnieuw versturen",
+      "resendIn": "Opnieuw versturen over {seconds} s",
       "sentBody": "We hebben een link gestuurd naar {email}. Open hem op dit apparaat om verder te gaan.",
       "sentTitle": "Check je inbox",
       "signInCta": "Stuur me een inloglink",
@@ -1036,25 +1036,25 @@
     "tabs": {
       "magicLink": "Magic link",
       "password": "Wachtwoord",
-      "sso": "SSO-aanmelding",
+      "sso": "Inloggen met SSO",
       "ssoShort": "SSO"
     },
     "tabsLabel": "Inlogmethode"
   },
   "AuthSocialErrors": {
-    "accessDenied": "De aanmelding is bij de aanbieder geannuleerd.",
+    "accessDenied": "Het inloggen is bij de aanbieder geannuleerd.",
     "accountAlreadyLinkedToDifferentUser": "Dit socialemedia-account is al gekoppeld aan een andere gebruiker.",
-    "accountNotLinked": "Je aanbieder heeft dit e-mailadres niet bevestigd, dus we konden het niet koppelen aan je bestaande account. Meld je in plaats daarvan aan met je wachtwoord.",
+    "accountNotLinked": "Je aanbieder heeft dit e-mailadres niet bevestigd, dus we konden het niet koppelen aan je bestaande account. Log in plaats daarvan in met je wachtwoord.",
     "accountNotLinkedAction": "Wachtwoord opnieuw instellen",
-    "addressNotConfirmed": "Je aanbieder heeft dit e-mailadres niet bevestigd, en het hoort al bij een workspace. Meld je in plaats daarvan aan met een magic link naar dit adres.",
+    "addressNotConfirmed": "Je aanbieder heeft dit e-mailadres niet bevestigd, en het hoort al bij een werkruimte. Log in plaats daarvan in met een magic link naar dit adres.",
     "emailDoesNotMatch": "Het e-mailadres van de aanbieder komt niet overeen met het e-mailadres van je account.",
     "emailIsMissing": "De aanbieder heeft geen e-mailadres teruggegeven.",
     "emailNotFound": "Voor dit socialemedia-account is geen e-mailadres gevonden.",
-    "generic": "Aanmelden via een socialemedia-account is niet voltooid. Probeer het opnieuw.",
+    "generic": "Inloggen via een socialemedia-account is niet voltooid. Probeer het opnieuw.",
     "idIsMissing": "Het antwoord van de aanbieder was onvolledig. Probeer het opnieuw.",
     "internalServerError": "Er is iets misgegaan aan onze kant. Probeer het opnieuw.",
-    "invalidCallbackRequest": "Het aanmeldverzoek was ongeldig. Probeer het opnieuw.",
-    "invalidCode": "De aanmelding kon niet worden geverifieerd. Probeer het opnieuw.",
+    "invalidCallbackRequest": "Het inlogverzoek was ongeldig. Probeer het opnieuw.",
+    "invalidCode": "Het inloggen kon niet worden geverifieerd. Probeer het opnieuw.",
     "invalidPayload": "Het antwoord van de aanbieder was ongeldig. Probeer het opnieuw.",
     "invalidProfile": "Het profiel van de aanbieder was ongeldig. Probeer het opnieuw.",
     "issuerMismatch": "Het antwoord van de aanbieder kon niet worden vertrouwd. Probeer het opnieuw.",
@@ -1062,13 +1062,13 @@
     "magicLinkInvalid": "Deze inloglink is verlopen of al gebruikt. Vraag een nieuwe aan.",
     "missingProfile": "De aanbieder heeft geen profielgegevens teruggegeven. Probeer het opnieuw.",
     "nameIsMissing": "De aanbieder heeft geen naam teruggegeven. Probeer het opnieuw.",
-    "noCallbackUrl": "Het aanmeldverzoek was onvolledig. Probeer het opnieuw.",
-    "noCode": "De aanbieder heeft de aanmelding niet voltooid. Probeer het opnieuw.",
-    "oauthCodeVerificationFailed": "De aanmelding kon niet worden geverifieerd. Probeer het opnieuw.",
-    "oauthProviderNotFound": "Deze aanmeldaanbieder is niet beschikbaar.",
-    "payloadExpired": "Het aanmelden duurde te lang. Probeer het opnieuw.",
+    "noCallbackUrl": "Het inlogverzoek was onvolledig. Probeer het opnieuw.",
+    "noCode": "De aanbieder heeft het inloggen niet voltooid. Probeer het opnieuw.",
+    "oauthCodeVerificationFailed": "Het inloggen kon niet worden geverifieerd. Probeer het opnieuw.",
+    "oauthProviderNotFound": "Inloggen via deze aanbieder is niet beschikbaar.",
+    "payloadExpired": "Het inloggen duurde te lang. Probeer het opnieuw.",
     "signupDisabled": "Registreren via deze aanbieder is uitgeschakeld.",
-    "stateMismatch": "De aanmeldsessie kwam niet overeen. Probeer het opnieuw.",
+    "stateMismatch": "De inlogsessie kwam niet overeen. Probeer het opnieuw.",
     "unableToCreateSession": "Je sessie kon niet worden aangemaakt. Probeer het opnieuw.",
     "unableToCreateUser": "Je account kon niet worden aangemaakt. Probeer het opnieuw.",
     "unableToGetUserInfo": "Je profiel kon niet worden geladen van de aanbieder. Probeer het opnieuw.",
@@ -1077,7 +1077,7 @@
     "userInfoIsMissing": "De aanbieder heeft je profiel niet teruggegeven. Probeer het opnieuw."
   },
   "AutomationRules": {
-    "active": "{name} aan- of uitzetten",
+    "active": "{name} in- of uitschakelen",
     "automate": "Deze lijst automatiseren",
     "builder": {
       "after": "na",
@@ -1104,16 +1104,16 @@
       "days": "Dagen",
       "daysFromToday": "Dagen vanaf vandaag",
       "direction": "Voor of na",
-      "dueDays": "Verloopt over dagen",
+      "dueDays": "Deadline in dagen",
       "dueField": "Veld voor de deadline",
       "event": "Gebeurtenis",
       "field": "Veld",
-      "fixConditions": "Vul elke voorwaarde in of verwijder haar.",
+      "fixConditions": "Vul elke voorwaarde in of verwijder die.",
       "fixEffect": "Vul deze actie in.",
       "fixTrigger": "Vul de trigger in: kies een veld en een geldige waarde.",
       "incomplete": "Deze automatisering is nog niet compleet.",
-      "keptCondition": "Deze voorwaarde is buiten de editor ingesteld. Ze kan hier niet worden bewerkt en blijft zoals ze is.",
-      "keptEffect": "Deze actie ({kind}) is buiten de editor ingesteld. Ze kan hier niet worden bewerkt en blijft zoals ze is.",
+      "keptCondition": "Deze voorwaarde is buiten de editor ingesteld, kan hier niet worden bewerkt en blijft ongewijzigd.",
+      "keptEffect": "Deze actie ({kind}) is buiten de editor ingesteld, kan hier niet worden bewerkt en blijft ongewijzigd.",
       "keptTrigger": "Deze trigger is buiten de editor ingesteld. Hij kan hier niet worden bewerkt en blijft zoals hij is.",
       "keptTriggerReplace": "Een andere trigger kiezen",
       "linkTo": "Koppelen aan het startende record als",
@@ -1127,28 +1127,28 @@
       "placeholders": "In titels en details wordt {recordName} vervangen door de naam van het record en {ruleName} door de naam van deze automatisering.",
       "schedule": "Schema",
       "scheduleCustom": "Aangepast (cron)",
-      "scheduleSummary": "{schedule} ({timezone}). Elke run start zonder record.",
+      "scheduleSummary": "{schedule} ({timezone}). Elke uitvoering start zonder record.",
       "timezone": "Tijdzone",
       "title": "Titel",
       "titleEdit": "Automatisering bewerken",
       "titleField": "Titelveld",
       "titleNew": "Nieuwe automatisering",
-      "toAssignees": "De toegewezen personen op de hoogte stellen",
-      "toOwner": "Mij op de hoogte stellen",
+      "toAssignees": "De toegewezen personen een melding sturen",
+      "toOwner": "Mij een melding sturen",
       "toValue": "Naar waarde (optioneel)",
       "value": "Waarde"
     },
-    "deleteMessage": "“{name}” en de geschiedenis verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "deleteMessage": "“{name}” en de uitvoeringsgeschiedenis verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "deleteTitle": "Automatisering verwijderen",
     "detail": {
       "agentJobRefused": "De agent kon niet worden gestart.",
       "agentModelUnavailable": "Het gekozen model is niet meer beschikbaar.",
       "agentNoRunner": "De eigenaar van de automatisering had geen runner die klaar was.",
       "agentRunnerUnavailable": "De gekozen runner is niet meer beschikbaar.",
-      "noRecipients": "Er was niemand om te informeren.",
+      "noRecipients": "Er was niemand om een melding naar te sturen.",
       "previousEffectFailed": "Een eerdere stap is mislukt, dus deze is niet uitgevoerd.",
       "recordMissing": "Het record is weg of niet leesbaar voor de eigenaar.",
-      "ruleInvalid": "De automatisering is niet meer geldig. Open haar, controleer de stappen en sla haar opnieuw op.",
+      "ruleInvalid": "De automatisering is niet meer geldig. Open de automatisering, controleer de stappen en sla die opnieuw op.",
       "runAbandoned": "De uitvoering kon niet binnen 30 minuten worden gestart en is opgegeven.",
       "unexpectedError": "Er ging iets mis aan onze kant.",
       "webhookDisabled": "De webhook is uitgeschakeld.",
@@ -1156,16 +1156,16 @@
       "webhookNotSubscribed": "De webhook heeft de gebeurtenis voor automatiseringen niet geselecteerd."
     },
     "disabledReason": {
-      "disabledByUser": "Uitgezet.",
-      "ownerInactive": "Uitgezet omdat de eigenaar geen actief lid meer is.",
-      "ownerMissing": "Uitgezet omdat ze geen eigenaar heeft.",
-      "planPaused": "Uitgezet omdat het abonnement minder actieve regels toestaat. Ze gaat weer aan zodra het abonnement dat toelaat."
+      "disabledByUser": "Uitgeschakeld.",
+      "ownerInactive": "Uitgeschakeld omdat de eigenaar geen actief lid meer is.",
+      "ownerMissing": "Uitgeschakeld omdat de automatisering geen eigenaar heeft.",
+      "planPaused": "Uitgeschakeld omdat het abonnement minder actieve automatiseringen toestaat. De automatisering wordt weer ingeschakeld zodra het abonnement dat toelaat."
     },
     "effect": {
       "agent": "Een agent vragen",
       "callWebhook": "Een webhook aanroepen",
       "createRecord": "Een record aanmaken",
-      "notify": "Melden",
+      "notify": "Melding sturen",
       "setField": "Een veld instellen"
     },
     "emptyBody": "Herinner jezelf voordat een deal sluit, maak een opvolgtaak als een record verandert of laat je team weten dat er een formulier binnenkomt.",
@@ -1210,7 +1210,7 @@
       "ownerMissing": "De automatisering heeft geen eigenaar.",
       "ownerNotPermitted": "De eigenaar heeft geen toegang meer tot automatiseringen.",
       "recordUnavailable": "Het record bestaat niet meer of is niet leesbaar voor de eigenaar.",
-      "ruleChanged": "De automatisering is gewijzigd nadat deze gebeurtenis haar had gestart.",
+      "ruleChanged": "De automatisering is gewijzigd nadat deze gebeurtenis ermee overeenkwam.",
       "ruleDisabled": "De automatisering stond uit."
     },
     "remindBefore": "Herinner me aan {field}",
@@ -1246,13 +1246,13 @@
   "Automations": {
     "agent": {
       "anyRunner": "Een willekeurige online runner",
-      "askAdmin": "Een beheerder kan dit instellen onder Instellingen, Agents.",
+      "askAdmin": "Een beheerder kan dit instellen onder Instellingen › Agents.",
       "defaultModel": "Standaardmodel van de sleutel",
       "model": "Model",
-      "openSettings": "Instellingen, Agents openen",
+      "openSettings": "Instellingen › Agents openen",
       "ownerRunner": "Draait op een runner van de eigenaar van de automatisering. Runners zijn persoonlijk, dus die van jou staan hier niet.",
       "prompt": "Wat moet de agent doen?",
-      "promptPlaceholder": "Bijvoorbeeld: schrijf een korte, vriendelijke reactie en bewaar die ter controle.",
+      "promptPlaceholder": "Bijvoorbeeld: schrijf een korte, vriendelijke reactie en sla die op ter controle.",
       "reason": {
         "noKey": "Voor deze werkruimte is nog geen sleutel van een aanbieder opgeslagen.",
         "noRunner": "Je hebt nog geen runner die klaar is. Runners zijn persoonlijk: elk lid voegt een eigen runner toe.",
@@ -1261,14 +1261,14 @@
         "selfHosted": "Mate is een Cloud-functie en niet beschikbaar als je Customermates zelf host."
       },
       "runner": "Runner",
-      "runnerOffline": "{name} (niet verbonden)",
+      "runnerOffline": "{name} (offline)",
       "runtime": {
         "mate": "Mate",
-        "ownKey": "Je eigen sleutel",
+        "ownKey": "Je sleutel van een aanbieder",
         "runner": "Je eigen runner"
       },
       "runtimeHint": {
-        "mate": "Draait bij Customermates en gebruikt AI-tegoed.",
+        "mate": "Draait bij Customermates en gebruikt AI-credits.",
         "ownKey": "Draait met je eigen sleutel van de aanbieder.",
         "runner": "Draait op een machine die jij beheert."
       },
@@ -1283,8 +1283,8 @@
       "needsStep": "Voeg minstens één stap toe die iets doet.",
       "panesLabel": "Uitvoeringen en instellingen",
       "paused": "Gepauzeerd",
-      "readOnlyAdminPause": "Als beheerder kun je haar nog wel pauzeren met de schakelaar.",
-      "readOnlyNoOwner": "Deze automatisering heeft geen eigenaar meer, dus niemand kan haar wijzigen.",
+      "readOnlyAdminPause": "Als beheerder kun je de automatisering nog wel pauzeren met de schakelaar.",
+      "readOnlyNoOwner": "Deze automatisering heeft geen eigenaar meer, dus niemand kan die wijzigen.",
       "readOnlyOwner": "Alleen de eigenaar, {owner}, kan deze automatisering wijzigen.",
       "readOnlyRole": "Met je rol kun je deze automatisering en de uitvoeringen bekijken, maar niet wijzigen.",
       "removeStep": "Stap verwijderen",
@@ -1300,7 +1300,7 @@
       "addStep": "Stap toevoegen",
       "agentPlaceholder": "Schrijf wat de agent moet doen",
       "agentStep": "Vraag de agent",
-      "chooseEvents": "Kies de gebeurtenissen die hem starten",
+      "chooseEvents": "Kies de gebeurtenissen die de automatisering starten",
       "closeStep": "Stap sluiten",
       "copyName": "{name} (kopie)",
       "duplicate": "Stap dupliceren",
@@ -1321,8 +1321,8 @@
       "runsOn": "Draait op",
       "runtime": {
         "free": "Gratis · vaste stappen",
-        "mate": "Mate · AI-agent",
-        "ownKey": "Eigen AI-sleutel · agent",
+        "mate": "Mate · agent",
+        "ownKey": "Sleutel van een aanbieder · agent",
         "runner": "Eigen runner · agent"
       },
       "settingsTab": "Instellingen",
@@ -1375,7 +1375,7 @@
       },
       "notify": {
         "hint": "Bel en e-mail, zoals die persoon het heeft ingesteld",
-        "title": "Iemand waarschuwen"
+        "title": "Iemand een melding sturen"
       },
       "search": "Stappen zoeken",
       "setField": {
@@ -1396,7 +1396,7 @@
     },
     "recipes": {
       "answerEnquiries": {
-        "description": "Laat je agent bij een verstuurd formulier een antwoord in jouw toon opstellen en je waarschuwen om het te controleren.",
+        "description": "Laat je agent bij een verstuurd formulier een antwoord in jouw toon opstellen en je een melding sturen om het te controleren.",
         "effects": {
           "agent": "Stel een antwoord aan {record} op in mijn toon. Beantwoord de gestelde vraag, hou het kort en vriendelijk en bewaar het als concept ter controle. Verstuur niets.",
           "notify": "Het antwoord aan {record} controleren"
@@ -1404,14 +1404,14 @@
         "title": "Nieuwe aanvragen beantwoorden"
       },
       "bookingCancelled": {
-        "description": "Als een boeking wordt geannuleerd, jou waarschuwen zodat je kunt opvolgen of de tijd kunt vrijgeven.",
+        "description": "Als een boeking wordt geannuleerd, jou een melding sturen zodat je kunt opvolgen of de tijd kunt vrijgeven.",
         "effects": {
           "notify": "Boeking geannuleerd: {record}"
         },
-        "title": "Mij waarschuwen als een boeking wordt geannuleerd"
+        "title": "Mij een melding sturen als een boeking wordt geannuleerd"
       },
       "chaseDocuments": {
-        "description": "7 dagen na een aanvraagdatum een taak aanmaken om de documenten na te vragen en de verantwoordelijke waarschuwen.",
+        "description": "7 dagen na een aanvraagdatum een taak aanmaken om de documenten op te vragen en de eigenaar een melding sturen.",
         "effects": {
           "action": "De documenten van {record} nabellen",
           "notify": "Documenten ontbreken nog: {record}"
@@ -1419,7 +1419,7 @@
         "title": "Ontbrekende documenten nabellen"
       },
       "followUpAfterOffer": {
-        "description": "Als de fase verandert, een opvolgtaak over 3 dagen aanmaken en de verantwoordelijke waarschuwen.",
+        "description": "Als de fase verandert, een opvolgtaak met een deadline over 3 dagen aanmaken en de eigenaar een melding sturen.",
         "effects": {
           "action": "Opvolgen bij {record}",
           "notify": "Offerte verstuurd: {record}"
@@ -1427,7 +1427,7 @@
         "title": "Opvolgen na een offerte"
       },
       "remindBeforeRenewal": {
-        "description": "30 dagen voor het einde van een contract een verlengingstaak aanmaken en de verantwoordelijke waarschuwen.",
+        "description": "30 dagen voor het einde van een contract een verlengingstaak aanmaken en de eigenaar een melding sturen.",
         "effects": {
           "action": "Verlenging: {record}",
           "notify": "Verlenging komt eraan: {record}"
@@ -1435,14 +1435,14 @@
         "title": "Herinneren voor een verlenging"
       },
       "weeklyReview": {
-        "description": "Elke maandag om 8:00 Mate vragen klanten zonder gedateerde volgende stap op te sommen en jou waarschuwen.",
+        "description": "Elke maandag om 8:00 Mate vragen om klanten zonder volgende stap met een datum op te sommen en jou een melding te sturen.",
         "effects": {
-          "agent": "Som de klanten op die geen gedateerde volgende stap hebben. Noem bij elke klant de klant, het laatste contact en een voorgestelde volgende stap. Waarschuw me met de lijst."
+          "agent": "Som de klanten op die geen volgende stap met een datum hebben. Noem van elke klant de naam, het laatste contact en een voorgestelde volgende stap. Stuur me een melding met de lijst."
         },
         "title": "Wekelijkse terugblik"
       },
       "welcomeSubmission": {
-        "description": "Bij een verstuurd formulier een welkomsttaak voor morgen aanmaken en de verantwoordelijke waarschuwen.",
+        "description": "Bij een verstuurd formulier een welkomsttaak voor morgen aanmaken en de eigenaar een melding sturen.",
         "effects": {
           "action": "{record} welkom heten",
           "notify": "Nieuwe inzending: {record}"
@@ -1450,7 +1450,7 @@
         "title": "Een formulierinzending welkom heten"
       },
       "wonOrLostReason": {
-        "description": "Als de fase zonder reden wordt ingesteld, de verantwoordelijke waarschuwen om er een toe te voegen.",
+        "description": "Als de fase zonder reden wordt ingesteld, de eigenaar een melding sturen om er een toe te voegen.",
         "effects": {
           "notify": "Een reden toevoegen aan {record}"
         },
@@ -1477,28 +1477,28 @@
       "aField": "een veld",
       "aList": "een lijst",
       "effect": {
-        "agent": "je agent vragen om {prompt}",
+        "agent": "je agent vragen: “{prompt}”",
         "callWebhook": "een webhook aanroepen",
-        "createRecord": "een item aanmaken in {list}",
-        "notifyAssignees": "de toegewezen mensen waarschuwen",
-        "notifyBoth": "de verantwoordelijke en de toegewezen mensen waarschuwen",
-        "notifyMembers": "de gekozen leden melden",
-        "notifyOwner": "de verantwoordelijke waarschuwen",
+        "createRecord": "een record aanmaken in {list}",
+        "notifyAssignees": "de toegewezen personen een melding sturen",
+        "notifyBoth": "de eigenaar en de toegewezen personen een melding sturen",
+        "notifyMembers": "de gekozen leden een melding sturen",
+        "notifyOwner": "de eigenaar een melding sturen",
         "setField": "{field} instellen"
       },
       "if": "als {condition}",
       "otherTrigger": "Wanneer er iets anders gebeurt",
-      "routineEvent": "Wanneer {event}, Mate vragen om {prompt}",
-      "routineSchedule": "{schedule}, Mate vragen om {prompt}",
-      "somethingForYou": "iets voor je te doen"
+      "routineEvent": "Bij “{event}” Mate vragen: “{prompt}”",
+      "routineSchedule": "{schedule}, Mate vragen: “{prompt}”",
+      "somethingForYou": "…"
     },
     "start": {
       "refusal": {
-        "credits": "Je Mate-credits zijn voor deze periode op. Kies een recept of begin helemaal opnieuw.",
+        "credits": "Je AI-credits zijn voor deze periode op. Kies een recept of begin helemaal opnieuw.",
         "invalid": "Het concept paste niet bij je werkruimte. Probeer de lijst of het veld te noemen.",
-        "rateLimited": "Je hebt het afgelopen uur veel samengesteld. Probeer het straks opnieuw of kies een recept.",
+        "rateLimited": "Er zijn het afgelopen uur al veel van zulke concepten gemaakt. Probeer het straks opnieuw of kies een recept.",
         "unavailable": "Mate is nu niet beschikbaar. Kies een recept of begin helemaal opnieuw.",
-        "unclear": "Mate begreep niet wat er moet gebeuren. Zeg wat het in gang zet en wat het moet doen.",
+        "unclear": "Mate begreep niet wat er moet gebeuren. Zeg wat de automatisering start en wat er dan moet gebeuren.",
         "unsupported": "Dat kan een automatisering nog niet. Beschrijf het als een trigger en exacte stappen."
       }
     },
@@ -1623,7 +1623,7 @@
     "minutes": "{minutes} min",
     "new": "Nieuwe boekingspagina",
     "newTitle": "Nieuwe boekingspagina",
-    "noCalendar": "De agenda van deze pagina is er niet meer, bijvoorbeeld omdat het account is losgekoppeld. Bezoekers zien de pagina als niet beschikbaar totdat er een agenda is gekozen. Boekingen die al zijn gemaakt, blijven staan.",
+    "noCalendar": "De agenda van deze pagina is er niet meer, bijvoorbeeld omdat het account is ontkoppeld. Bezoekers zien de pagina als niet beschikbaar totdat er een agenda is gekozen. Boekingen die al zijn gemaakt, blijven staan.",
     "notice": "{hours, plural, =0 {Geen minimale aanlooptijd} one {# uur vooraf} other {# uur vooraf}}",
     "open": "Pagina openen",
     "pageActions": "Acties voor {title}",
@@ -1642,7 +1642,7 @@
     "roundRobin": "Deze pagina delen met collega's (round robin)",
     "roundRobinHint": "Er wordt een tijd aangeboden als minstens één host vrij is. Elke boeking gaat naar de vrije host met de minste aankomende boekingen, in de gekoppelde agenda van die host. Jij bent altijd ook host.",
     "saved": "Boekingspagina opgeslagen",
-    "selfHostedNote": "Boekingspagina's gebruiken de gehoste agendaverbinding en zijn niet beschikbaar bij zelf hosten.",
+    "selfHostedNote": "Boekingspagina's gebruiken de gehoste agendakoppeling en zijn niet beschikbaar bij zelf hosten.",
     "title": "Boekingspagina",
     "today": "Vandaag",
     "tomorrow": "Morgen",
@@ -1738,7 +1738,7 @@
       "deleteNamed": "{name} verwijderen"
     },
     "resolve": "Ga naar “{query}”",
-    "resolveNoCredits": "Je hebt geen AI-tegoed meer, dus deze opdracht kan niet worden uitgevoerd.",
+    "resolveNoCredits": "Je hebt geen AI-credits meer, dus deze opdracht kan niet worden uitgevoerd.",
     "resolveUnavailable": "Opdrachten uitvoeren is op dit moment niet beschikbaar. Kies een resultaat of probeer het later opnieuw.",
     "resolving": "Beste resultaat zoeken…",
     "synonyms": {
@@ -1814,7 +1814,7 @@
         "members": "team, gebruikers, personen, collega's, uitnodigen, licenties",
         "profile": "account, voorkeuren, persoonlijk, naam",
         "roles": "rechten, toegang, machtigingen, beheerder, rechtensets",
-        "webhook-deliveries": "webhook-leveringen, webhooklogboek, verzonden gebeurtenissen, leveringen, webhooklogboek, mislukte webhooks, opnieuw verzenden",
+        "webhook-deliveries": "webhookbezorgingen, webhooklog, verstuurde gebeurtenissen, bezorgingen, leveringen, webhooklogboek, mislukte webhooks, opnieuw versturen",
         "webhooks": "integraties, callbacks, gebeurtenissen, HTTP, Zapier, Make, n8n",
         "workspaces": "mijn werkruimtes, lidmaatschappen, bedrijven, van werkruimte wisselen, werkruimte verlaten"
       }
@@ -1957,14 +1957,14 @@
       "addressLookupUnavailable": "Adres zoeken is momenteel niet beschikbaar. Voer het adres zelf in of probeer het later opnieuw.",
       "agentApprovalUnavailable": "Dit goedkeuringsverzoek is niet beschikbaar of verlopen.",
       "agentConversationNotFound": "Dit gesprek is niet gevonden of niet meer toegankelijk.",
-      "agentJobClosed": "Deze taak is al afgerond, verlopen of geannuleerd.",
+      "agentJobClosed": "Deze uitvoering is al afgerond, verlopen of geannuleerd.",
       "agentJobCursorInvalid": "Die paginalink voor de agentuitvoeringen is niet meer geldig. Laad de uitvoeringen opnieuw en probeer het nogmaals.",
       "agentJobNotFound": "De ID van deze agentuitvoering is niet gevonden of niet toegankelijk.",
       "agentLimitReached": "Er zijn niet genoeg AI-credits over om nog een verzoek te starten.",
-      "agentModelUnavailable": "Dat model van de Assistent is niet beschikbaar.",
-      "agentOwnKeyPlanRequired": "Agents uitvoeren met je eigen AI-sleutel zit in de betaalde pakketten. Upgrade je pakket om een sleutel toe te voegen.",
+      "agentModelUnavailable": "Dat model van Mate is niet beschikbaar.",
+      "agentOwnKeyPlanRequired": "Agents uitvoeren met je eigen sleutel van een aanbieder zit in de betaalde abonnementen. Upgrade je abonnement om een sleutel toe te voegen.",
       "agentProviderKeyInvalid": "De aanbieder heeft deze sleutel niet geaccepteerd. Controleer of je de hele sleutel hebt gekopieerd en of hij actief is.",
-      "agentProviderKeyNotFound": "Deze AI-sleutel is niet gevonden in deze werkruimte.",
+      "agentProviderKeyNotFound": "Deze sleutel van een aanbieder is niet gevonden in deze werkruimte.",
       "agentProviderKeyUnreachable": "De aanbieder kon niet worden bereikt om deze sleutel te controleren. Probeer het zo meteen opnieuw.",
       "agentProviderKeyUnreadable": "Deze sleutel kan niet worden gelezen met het geheim van deze server. Sla hem opnieuw op.",
       "agentProviderKeyUnverified": "De aanbieder laat deze sleutel zijn modellen niet opvragen, dus hij kan hier niet worden gecontroleerd. Een agentuitvoering laat zien of hij werkt.",
@@ -1972,16 +1972,16 @@
       "agentRunnerNotFound": "Deze runner is niet gevonden in deze werkruimte.",
       "agentRuntimeUnavailable": "Deze manier om agents uit te voeren is nu niet beschikbaar voor deze werkruimte.",
       "agentServiceUnavailable": "Gehoste AI is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
-      "agentTurnAlreadyRunning": "Er loopt al een ander verzoek van de Assistent.",
+      "agentTurnAlreadyRunning": "Er loopt al een ander verzoek aan Mate.",
       "apiKeyMaxExpiration": "De verlooptermijn van een API-sleutel mag niet meer dan 365 dagen zijn.",
       "apiKeyMinExpiration": "De verlooptermijn van een API-sleutel moet minstens 1 dag zijn.",
       "apiKeyNameLength": "Namen van API-sleutels moeten tussen 1 en 255 tekens lang zijn.",
       "apiKeyNotFound": "Deze API-sleutel is niet gevonden in deze werkruimte.",
-      "apiRateLimitReached": "Deze werkruimte heeft de limiet voor API- en MCP-verzoeken van het Free-pakket bereikt. Wacht en probeer het opnieuw, of upgrade naar Starter om de limiet op te heffen.",
-      "automationRuleAdminRequired": "Alleen de eigenaar van een automatisering of een beheerder kan deze uitzetten of verwijderen.",
-      "automationRuleEditNotOwner": "Alleen de eigenaar van een automatisering kan deze wijzigen of aanzetten.",
-      "automationRuleInvalid": "Deze automatisering past niet bij de werkruimte: een lijst, veld of relatie die ze gebruikt ontbreekt of past niet bij de trigger of de acties.",
-      "automationRuleLimitReached": "Je pakket bevat {limit} actieve automatiseringen. Upgrade je pakket (vanaf {price} per gebruiker per maand) of zet een andere automatisering uit.",
+      "apiRateLimitReached": "Deze werkruimte heeft de limiet voor API- en MCP-verzoeken van het Free-abonnement bereikt. Wacht en probeer het opnieuw, of upgrade naar Starter om de limiet op te heffen.",
+      "automationRuleAdminRequired": "Alleen de eigenaar van een automatisering of een beheerder kan deze uitschakelen of verwijderen.",
+      "automationRuleEditNotOwner": "Alleen de eigenaar van een automatisering kan deze wijzigen of inschakelen.",
+      "automationRuleInvalid": "Deze automatisering past niet bij de werkruimte: een lijst, veld of relatie uit de automatisering ontbreekt of past niet bij de trigger of de acties.",
+      "automationRuleLimitReached": "Je abonnement bevat {limit} actieve automatiseringen. Upgrade je abonnement (vanaf {price} per gebruiker per maand) of schakel een andere automatisering uit.",
       "automationRuleNotFound": "Automatiserings-ID niet gevonden of niet toegankelijk.",
       "automationRuleOwnerIneligible": "De eigenaar van een automatisering moet een actief lid van deze werkruimte zijn.",
       "automationRuleRunCursorInvalid": "Die paginalink voor de uitvoeringsgeschiedenis is niet meer geldig. Laad de geschiedenis opnieuw en probeer het nogmaals.",
@@ -2044,14 +2044,14 @@
       "emailNotVerified": "E-mailadres niet geverifieerd.",
       "emailRecipientsRequired": "Voeg minstens één ontvanger toe bij Aan, Cc of Bcc.",
       "emailVerificationRequired": "Verifieer je e-mailadres om dit account te blijven gebruiken. Log in op de app en vraag een nieuwe verificatielink aan.",
-      "enterpriseCheckoutUnavailable": "Enterprise-werkruimtes worden handmatig gefactureerd en kunnen geen zelfbediende checkout starten.",
+      "enterpriseCheckoutUnavailable": "Enterprise-werkruimtes worden handmatig gefactureerd en kunnen niet zelf online afrekenen.",
       "filterBetweenInvalidArrayLength": "De operator “between” vereist een array met precies 2 elementen.",
       "generic": "Er is een fout opgetreden.",
       "incomingWebhookMappingInvalid": "Controleer de veldtoewijzing: elk toegewezen veld moet een veld van deze lijst zijn dat een webhook kan vullen, en upsert heeft een toegewezen koppelveld nodig.",
       "incomingWebhookNotFound": "Deze inkomende webhook is niet gevonden.",
       "inmailSignatureRequired": "Voeg een handtekening toe voor de Recruiter-InMail.",
       "inmailSubjectRequired": "Voeg een onderwerp toe voor de InMail.",
-      "insufficientPermissions": "Voor het gebruik van API-sleutels of MCP-verbindingen heeft je rol leestoegang Alles op API en webhooks nodig. Vraag een werkruimtebeheerder om dit toe te kennen.",
+      "insufficientPermissions": "Voor het gebruik van API-sleutels of MCP-verbindingen heeft je rol leestoegang “Alles” bij API & webhooks nodig. Vraag een beheerder om dit toe te kennen.",
       "invalidCallbackUrl": "De inloglink is ongeldig. Probeer het opnieuw.",
       "invalidChannelValue": "Dit is geen geldig e-mailadres, telefoonnummer of handle.",
       "invalidCredentials": "Ongeldig e-mailadres of wachtwoord.",
@@ -2064,9 +2064,9 @@
       "invalidSortField": "Sorteerveld niet gevonden of niet toegankelijk. Beschikbare velden: {validValues}.",
       "invalidUrl": "Voer een geldige URL in.",
       "legalNoticeNotDelivered": "De huidige juridische update is nog niet aan deze werkruimte afgeleverd.",
-      "linkedinInboxUnavailable": "Dit LinkedIn-account heeft geen {product}-inbox. Verbind het account met gekoppeld {product} om deze te gebruiken.",
+      "linkedinInboxUnavailable": "Dit LinkedIn-account heeft geen {product}-inbox. Koppel het account samen met {product} om die te gebruiken.",
       "linkedinProductRequiresLinkedin": "InMail en LinkedIn-productopties vereisen een LinkedIn-account.",
-      "linkedinProductUnavailable": "Bij dit LinkedIn-account is dat product niet verbonden.",
+      "linkedinProductUnavailable": "Bij dit LinkedIn-account is dat product niet gekoppeld.",
       "magicLinkRateLimited": "Er zijn te veel inloglinks aangevraagd voor dit e-mailadres. Wacht een uur of log op een andere manier in.",
       "mcpRedirectUriUnusable": "De app wil terugkeren naar een adres dat Customermates niet accepteert, daarom is de verbinding geannuleerd. Verbind de app opnieuw; gebeurt dit weer, neem dan contact op met de ontwikkelaar van de app.",
       "memberReferenceRequired": "Noem het lid met userId of e-mailadres.",
@@ -2081,7 +2081,7 @@
       "notificationPauseDateInvalid": "De pauze moet eindigen op een dag na vandaag en binnen een jaar.",
       "operatorAllowanceMissing": "Deze werkruimte heeft nog geen contractueel Enterprise-contingent, dus credits kunnen niet worden gecorrigeerd. Stel eerst het contingent in op de lijst Werkruimtes.",
       "operatorConflict": "Die wijziging is geweigerd. Mogelijk is het record gewijzigd sinds het laden van de lijst, of staat de werkruimte het nu niet toe. Laad opnieuw en controleer de huidige status.",
-      "operatorConnectedAccountsActive": "Deze werkruimte heeft nog verbonden berichtenaccounts. Ontkoppel ze eerst zodat de provideraccounts worden vrijgegeven, en verwijder daarna de werkruimte.",
+      "operatorConnectedAccountsActive": "Deze werkruimte heeft nog gekoppelde berichtenaccounts. Ontkoppel ze eerst, zodat de accounts bij de aanbieder worden vrijgegeven, en verwijder daarna de werkruimte.",
       "operatorCreditNonzero": "Voer een creditcorrectie in die groter of kleiner is dan nul.",
       "operatorCreditPeriodInvalid": "De correctieperiode moet eindigen na het begin ervan.",
       "operatorCreditPrecision": "Gebruik maximaal één decimaal voor de creditcorrectie.",
@@ -2091,12 +2091,12 @@
       "passwordInvalid": "Het wachtwoord moet tussen 8 en 128 tekens lang zijn en minstens één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten.",
       "passwordMismatch": "Wachtwoorden moeten overeenkomen.",
       "permissionDenied": "Deze actie is niet beschikbaar met je huidige rechten.",
-      "planMemberLimitReached": "Het Free-pakket bevat {limit, plural, one {één persoon} other {# personen}} per werkruimte, inclusief openstaande verzoeken om lid te worden. Teams beginnen bij Starter ({price} per gebruiker per maand).",
-      "planRecordLimitReached": "Het Free-pakket bevat maximaal {limit} records per werkruimte. Upgrade naar Starter ({price} per gebruiker per maand) om er meer toe te voegen, of verplaats records die je niet meer nodig hebt naar de prullenbak.",
+      "planMemberLimitReached": "Het Free-abonnement bevat {limit, plural, one {één persoon} other {# personen}} per werkruimte, inclusief openstaande verzoeken om lid te worden. Teams beginnen bij Starter ({price} per gebruiker per maand).",
+      "planRecordLimitReached": "Het Free-abonnement bevat maximaal {limit} records per werkruimte. Upgrade naar Starter ({price} per gebruiker per maand) om er meer toe te voegen, of verplaats records die je niet meer nodig hebt naar de prullenbak.",
       "planSeatSwapRequiresAdmin": "Alleen een beheerder kan kiezen wie de actieve plek houdt.",
       "planSeatSwapTargetNotAdmin": "Op Free kan alleen een beheerder de actieve plek hebben. Geef deze persoon eerst de beheerdersrol.",
-      "planSeatSwapUnavailable": "De actieve plek kan alleen worden overgedragen zolang deze werkruimte op Free staat en de persoon door het pakket is gepauzeerd.",
-      "planWebhooksNotIncluded": "Webhooks en n8n zijn niet inbegrepen in het Free-pakket. Upgrade naar Starter ({price} per gebruiker per maand) om webhooks aan te maken.",
+      "planSeatSwapUnavailable": "De actieve plek kan alleen worden overgedragen zolang deze werkruimte op Free staat en de persoon door het abonnement is gepauzeerd.",
+      "planWebhooksNotIncluded": "Webhooks en n8n zijn niet inbegrepen in het Free-abonnement. Upgrade naar Starter ({price} per gebruiker per maand) om webhooks aan te maken.",
       "privacyAcknowledgementRequired": "Bevestig dat je het privacybeleid hebt gelezen.",
       "publicFormConfigurationInvalid": "Controleer het formulier: elke vraag moet een veld van deze lijst zijn, en een gekoppelde persoon heeft een lijst met contactgegevens en een relatie met deze lijst nodig.",
       "publicFormExists": "Deze lijst heeft al een formulier. Werk het in plaats daarvan bij.",
@@ -2142,25 +2142,25 @@
       "recordSchemaChanged": "Het datamodel is gewijzigd. Vernieuw en probeer het opnieuw.",
       "recordSublistNested": "Een sublijst kan geen eigen sublijsten hebben. Koppel de lijst in plaats daarvan aan de bovenliggende lijst van de sublijst.",
       "recordTransactionEnded": "De wijziging duurde te lang en is niet opgeslagen. Probeer een kleinere wijziging of neem contact op met support.",
-      "recordTypeNotFound": "Dit recordtype is niet beschikbaar.",
+      "recordTypeNotFound": "Deze lijst is niet beschikbaar.",
       "recordValueInvalid": "Controleer de gemarkeerde recordwaarden.",
       "recordValueRequired": "{field} heeft een waarde nodig.",
       "recordValueTypeMismatch": "Deze waarde komt niet overeen met het type van het veld.",
       "recordVersionChanged": "Dit record is gewijzigd. Vernieuw voordat je opnieuw opslaat.",
       "recordWritePaused": "De werkruimte werkt zijn datamodel bij. Je concept blijft bewaard; probeer het opnieuw zodra de update klaar is.",
       "roleAccessPresetInUse": "Deze rol wordt gebruikt door een toegangsvoorinstelling. Werk de voorinstelling bij voordat je de rol verwijdert.",
-      "roleAssignedCannotDelete": "Een rol die aan gebruikers is toegewezen, kan niet worden verwijderd.",
+      "roleAssignedCannotDelete": "Een rol die aan leden is toegewezen, kan niet worden verwijderd.",
       "roleExceedsOwnPermissions": "Je kunt alleen rechten en recordtoegang verlenen, toewijzen of beheren die je eigen rol heeft. Alleen een beheerder kan de beheerdersrol toewijzen.",
       "roleNameTaken": "Er bestaat al een rol met deze naam.",
       "roleNotFound": "Rol-ID niet gevonden of niet toegankelijk.",
       "roleSelfEditForbidden": "Je kunt de rechten van de rol die aan jou is toegewezen niet wijzigen.",
       "roleSystemImmutable": "Systeemrollen kunnen niet worden bewerkt.",
-      "roleSystemRequired": "Minstens één gebruiker moet systeembeheerder zijn.",
-      "routineAdminRequired": "Alleen een bedrijfsbeheerder kan geplande automatiseringen pauzeren of verwijderen.",
-      "routineAiWorkPaused": "AI-werk is gepauzeerd door Customermates. Werkruimtebeheerders kunnen het niet hervatten; probeer het opnieuw nadat Customermates de dienst hervat.",
+      "roleSystemRequired": "Minstens één lid moet beheerder zijn.",
+      "routineAdminRequired": "Alleen een beheerder kan geplande automatiseringen pauzeren of verwijderen.",
+      "routineAiWorkPaused": "AI-werk is gepauzeerd door Customermates. Beheerders kunnen het niet hervatten; probeer het opnieuw nadat Customermates de dienst hervat.",
       "routineDeleteHasRunningRun": "Wacht tot de actieve uitvoering klaar is voordat je deze automatisering verwijdert.",
       "routineEditNotOwner": "Alleen de eigenaar van de automatisering kan de instelling of activering wijzigen.",
-      "routineLimitReached": "Je pakket bevat {limit} geplande automatiseringen per gebruiker. Upgrade je pakket voor een hoger contingent.",
+      "routineLimitReached": "Je abonnement bevat {limit} geplande automatiseringen per gebruiker. Upgrade je abonnement voor een hogere limiet.",
       "routineNotFound": "ID van de automatisering niet gevonden of niet toegankelijk.",
       "routineOwnerIneligible": "De eigenaar van de automatisering moet een actief lid van dit bedrijf zijn.",
       "routineRunCursorInvalid": "Die paginalink voor de uitvoeringsgeschiedenis is niet meer geldig. Laad de geschiedenis opnieuw en probeer het nogmaals.",
@@ -2171,50 +2171,50 @@
       "routineScheduleTooFrequent": "Dit schema wordt te vaak uitgevoerd. Geplande automatiseringen kunnen maximaal eenmaal per 15 minuten draaien.",
       "routinesCloudOnly": "Routines zijn alleen beschikbaar in Customermates Cloud. Gebruik op een zelf gehoste instantie automatiseringen of verbind een AI-client via de MCP-server.",
       "routinesRequireCloud": "Geplande automatiseringen draaien op Customermates Cloud. Een zelf gehoste instantie kan ze niet uitvoeren.",
-      "routinesRequirePlan": "Geplande automatiseringen zijn niet inbegrepen in het Free-pakket. Upgrade naar Starter ({price} per gebruiker per maand) om ze te gebruiken.",
-      "routineTestRequiresEnabled": "Activeer de automatisering voordat je deze test.",
+      "routinesRequirePlan": "Geplande automatiseringen zijn niet inbegrepen in het Free-abonnement. Upgrade naar Starter ({price} per gebruiker per maand) om ze te gebruiken.",
+      "routineTestRequiresEnabled": "Schakel de automatisering in voordat je die test.",
       "routineTimeZoneInvalid": "Die tijdzone wordt niet ondersteund.",
       "routineTriggerEventsRequired": "Selecteer minstens één gebeurtenis voor deze automatisering.",
-      "salesNavigatorNotAvailable": "Bij dit LinkedIn-account is Sales Navigator niet verbonden.",
-      "salesNavigatorRequiresLinkedin": "Sales Navigator vereist een verbonden LinkedIn-account, maar dit account is {provider}.",
+      "salesNavigatorNotAvailable": "Bij dit LinkedIn-account is Sales Navigator niet gekoppeld.",
+      "salesNavigatorRequiresLinkedin": "Sales Navigator vereist een gekoppeld LinkedIn-account, maar dit account is {provider}.",
       "sendEmailTargetRequired": "Selecteer een gesprek of een account om vanuit te verzenden.",
       "serviceBusy": "De werkruimte is bezig met een andere wijziging, zoals een import. Probeer het zo meteen opnieuw.",
       "signInRateLimited": "Te veel mislukte inlogpogingen voor dit e-mailadres. Wacht 15 minuten of log op een andere manier in.",
-      "socialActionRequiresSocialAccount": "Deze actie vereist een verbonden LinkedIn- of Instagram-account, maar dit account is {provider}.",
-      "socialCompanyPageNotManaged": "Het verbonden LinkedIn-account beheert deze bedrijfspagina niet.",
-      "socialPostsRequireSocialAccount": "Socialmediaberichten vereisen een verbonden LinkedIn- of Instagram-account, maar dit account is {provider}.",
-      "storageQuotaExceeded": "Je werkruimte gebruikt {used} van de {limit} aan bestandsopslag. {plan} bevat {size} per gebruiker: kies dit pakket om meer te uploaden, of verwijder bestanden.",
-      "storageQuotaExceededTopPlan": "Je werkruimte gebruikt {used} van de {limit} aan bestandsopslag, het maximum dat dit pakket bevat. Neem contact op met support om meer toe te voegen, of verwijder bestanden.",
+      "socialActionRequiresSocialAccount": "Deze actie vereist een gekoppeld LinkedIn- of Instagram-account, maar dit account is {provider}.",
+      "socialCompanyPageNotManaged": "Het gekoppelde LinkedIn-account beheert deze bedrijfspagina niet.",
+      "socialPostsRequireSocialAccount": "Posts op sociale media vereisen een gekoppeld LinkedIn- of Instagram-account, maar dit account is {provider}.",
+      "storageQuotaExceeded": "Je werkruimte gebruikt {used} van de {limit} aan bestandsopslag. {plan} bevat {size} per gebruiker: kies dit abonnement om meer te uploaden, of verwijder bestanden.",
+      "storageQuotaExceededTopPlan": "Je werkruimte gebruikt {used} van de {limit} aan bestandsopslag, het maximum van dit abonnement. Neem contact op met support om meer toe te voegen, of verwijder bestanden.",
       "subjectRequired": "Voeg een onderwerp toe.",
       "termsNotAgreed": "Je moet akkoord gaan met de algemene voorwaarden.",
       "threadNotFound": "Gesprek-ID niet gevonden of niet toegankelijk.",
       "tooManyRequests": "Te veel verzoeken. Probeer het over een paar minuten opnieuw.",
       "trashChanged": "De prullenbak is intussen gewijzigd. Bekijk wat er wordt verwijderd en probeer het opnieuw.",
       "trashItemNotFound": "Dit item staat niet meer in de prullenbak.",
-      "unipileAccountRestricted": "De provider heeft dit kanaal beperkt. Opnieuw verbinden lost dat niet op; los de beperking eerst op bij de provider.",
-      "unipileDisconnectedAccount": "Het kanaal is losgekoppeld. De eigenaar moet het opnieuw verbinden onder Kanalen & agenda's voordat het weer kan worden gebruikt.",
-      "unipileFeatureUnavailable": "Dit is niet beschikbaar op dit kanaal. Opnieuw proberen helpt niet; het team is op de hoogte gebracht.",
-      "unipileInvalidRequest": "De provider heeft het verzoek als ongeldig afgewezen. Controleer de identifiers en parameters.",
-      "unipileMessagingUnavailable": "E-mail is niet beschikbaar voor dit account. Kies een verbonden e-mailkanaal; toegang tot de agenda staat hier los van.",
-      "unipileProviderError": "De provider heeft op dit moment problemen. Probeer het zo meteen opnieuw.",
-      "unipileProviderRejected": "De provider heeft dit verzoek afgewezen. Ongewijzigd herhalen helpt niet; controleer eerst de ontvangers, de inhoud of het doel.",
+      "unipileAccountRestricted": "De aanbieder heeft dit kanaal beperkt. Opnieuw koppelen lost dat niet op; los de beperking eerst op bij de aanbieder.",
+      "unipileDisconnectedAccount": "Het kanaal is ontkoppeld. De eigenaar moet het opnieuw koppelen onder Instellingen › Koppelingen voordat het weer kan worden gebruikt.",
+      "unipileFeatureUnavailable": "Dit is niet beschikbaar op dit kanaal. Opnieuw proberen helpt niet; het team heeft een melding gekregen.",
+      "unipileInvalidRequest": "De aanbieder heeft het verzoek als ongeldig afgewezen. Controleer de ID's en parameters.",
+      "unipileMessagingUnavailable": "E-mail is niet beschikbaar voor dit account. Kies een gekoppeld e-mailkanaal; toegang tot de agenda staat hier los van.",
+      "unipileProviderError": "De aanbieder heeft op dit moment problemen. Probeer het zo meteen opnieuw.",
+      "unipileProviderRejected": "De aanbieder heeft dit verzoek afgewezen. Ongewijzigd herhalen helpt niet; controleer eerst de ontvangers, de inhoud of het doel.",
       "unipileRateLimit": "Dit kanaal heeft voorlopig zijn limiet bereikt. Je kunt het {retryAfter} opnieuw proberen. Meer informatie op https://customermates.com/docs/messaging-rate-limits.",
-      "unipileReadTimeout": "De provider antwoordde niet op tijd. Er is niets gewijzigd; probeer het zo opnieuw.",
+      "unipileReadTimeout": "De aanbieder antwoordde niet op tijd. Er is niets gewijzigd; probeer het zo opnieuw.",
       "unipileRequestTimeout": "Het verzoek is verlopen. De actie is mogelijk toch voltooid, controleer dit voordat je het opnieuw probeert.",
       "unipileResourceNotFound": "De ontvanger of het gesprek is niet gevonden op dit kanaal.",
-      "unipileSendOutcomeUnknown": "De provider meldde een fout, maar het bericht kan toch zijn verzonden. Controleer het gesprek voordat je het opnieuw verzendt.",
-      "unipileSendUnconfirmed": "De provider heeft het bericht geaccepteerd, maar Customermates kon het niet vastleggen. Controleer het gesprek voordat je het opnieuw verzendt.",
+      "unipileSendOutcomeUnknown": "De aanbieder meldde een fout, maar het bericht kan toch zijn verstuurd. Controleer het gesprek voordat je het opnieuw verstuurt.",
+      "unipileSendUnconfirmed": "De aanbieder heeft het bericht geaccepteerd, maar Customermates kon het niet vastleggen. Controleer het gesprek voordat je het opnieuw verstuurt.",
       "unipileServiceUnavailable": "De berichtendienst is tijdelijk niet beschikbaar. Probeer het zo meteen opnieuw.",
-      "unipileUnknown": "Er ging iets mis tussen Customermates en de provider. Ongewijzigd opnieuw proberen helpt waarschijnlijk niet; neem contact op met support als het blijft gebeuren.",
+      "unipileUnknown": "Er ging iets mis tussen Customermates en de aanbieder. Ongewijzigd opnieuw proberen helpt waarschijnlijk niet; neem contact op met support als het blijft gebeuren.",
       "untrustedMarkerInInput": "Deze waarde bevat een markering voor niet-vertrouwde inhoud die uit een toolresultaat is gekopieerd. Stuur de waarde zonder de markeringen.",
-      "userInactive": "Je gebruikersaccount is inactief. Neem contact op met een werkruimtebeheerder.",
-      "userNotFound": "Gebruikers-ID niet gevonden of niet toegankelijk.",
+      "userInactive": "Je account is inactief in deze werkruimte. Vraag een beheerder om het opnieuw te activeren.",
+      "userNotFound": "Lid-ID niet gevonden of niet toegankelijk.",
       "userPlatformOperatorStatusForbidden": "Dit is het enige actieve account van de laatste Customermates-platformoperator en kan hier daarom niet worden gedeactiveerd. Neem contact op met Customermates-support.",
       "userRoleRequired": "Dit lid heeft nog geen rol. Kies een rol samen met de wijziging.",
       "userSelfAdminUpdateForbidden": "Je kunt je eigen account niet bijwerken via teambeheer.",
       "userStatusRequired": "Dit lid wacht op goedkeuring. Kies actief of inactief samen met de wijziging.",
       "webhookBodyTemplateInvalid": "De bodysjabloon moet een geldig JSON-object opleveren.",
-      "webhookDeliveryInProgress": "Deze levering wordt nog verzonden. Verzend opnieuw zodra deze is geslaagd of mislukt.",
+      "webhookDeliveryInProgress": "Deze bezorging wordt nog verstuurd. Verstuur opnieuw zodra deze is geslaagd of mislukt.",
       "webhookDeliveryNotFound": "Webhooklevering-ID niet gevonden of niet toegankelijk.",
       "webhookDestinationNotAllowed": "Deze bestemming is niet toegestaan. Gebruik een openbaar adres.",
       "webhookDisabled": "Deze webhook is uitgeschakeld of is niet meer geabonneerd op deze gebeurtenis. Schakel hem in of abonneer je op de gebeurtenis en verzend daarna opnieuw.",
@@ -2236,32 +2236,32 @@
       "widgetLayoutTooSmall": "Deze widget is te klein: grafieken en getallen hebben minstens 2 rijen nodig, activiteitentijdlijnen 2 kolommen en 6 rijen.",
       "widgetNotFound": "Widget-ID niet gevonden of niet toegankelijk.",
       "wikiEditInvalid": "Deze wijziging is niet geldig. Stuur find met replace, anchor met markdown of alleen markdown, en markdown of edits, niet allebei.",
-      "wikiEditSectionNotFound": "De pagina heeft geen sectie met dit anker. De opbouw van de pagina noemt de ankers van haar secties.",
+      "wikiEditSectionNotFound": "De pagina heeft geen sectie met dit anker. De opbouw van de pagina noemt de ankers van alle secties.",
       "wikiEditTextAmbiguous": "De te vervangen tekst komt meer dan één keer voor. Neem meer omliggende tekst mee zodat hij op één plek past.",
       "wikiEditTextNotFound": "De te vervangen tekst staat niet op de pagina. Kopieer hem precies uit een verse lezing van de pagina.",
-      "wikiGuideExists": "Deze kennisbank heeft al een werkhandleiding. Werk in plaats daarvan de bestaande handleiding bij.",
-      "wikiMarkedText": "De tekst van een kennisbankpagina mag de markeringsregels voor onbetrouwbare inhoud niet bevatten die toolresultaten rond tekst plaatsen. Verwijder die markeringsregels en stuur alleen de paginatekst.",
-      "wikiNotEmpty": "Deze actie vereist een lege kennisbank.",
-      "wikiPageConflict": "Deze kennisbankpagina is gewijzigd nadat je deze opende. Laad de pagina opnieuw en probeer het nogmaals.",
+      "wikiGuideExists": "Deze Kennisbank heeft al een Werkhandleiding. Werk in plaats daarvan de bestaande handleiding bij.",
+      "wikiMarkedText": "De tekst van een Kennisbankpagina mag de markeringsregels voor onbetrouwbare inhoud niet bevatten die toolresultaten rond tekst plaatsen. Verwijder die markeringsregels en stuur alleen de paginatekst.",
+      "wikiNotEmpty": "Deze actie vereist een lege Kennisbank.",
+      "wikiPageConflict": "Deze Kennisbankpagina is gewijzigd nadat je die opende. Laad de pagina opnieuw en probeer het nogmaals.",
       "wikiPageNotFound": "Kennisbankpagina niet gevonden of niet toegankelijk.",
-      "wikiPagePinned": "De werkhandleiding blijft bovenaan. Verplaats in plaats daarvan een andere pagina.",
+      "wikiPagePinned": "De Werkhandleiding blijft bovenaan. Verplaats in plaats daarvan een andere pagina.",
       "wikiPageUpdateEmpty": "Geef minstens één veld op om de pagina bij te werken.",
       "wikiProcedureNeedsSteps": "Een procedure heeft genummerde stappen nodig.",
       "wikiProposalNotFound": "Dit voorstel bestaat niet meer.",
       "wikiProposalReviewed": "Iemand heeft dit voorstel al beoordeeld.",
       "wikiProposalStale": "De pagina is gewijzigd nadat Mate dit voorstel deed. Wijs het voorstel af, of vraag Mate de wijziging opnieuw voor te stellen.",
       "wikiWhenToUseRequired": "Een procedure heeft een korte beschrijving nodig van wanneer je die gebruikt.",
-      "workspaceChanged": "Deze werkruimte is niet meer beschikbaar. Ze is verwijderd, de URL is gewijzigd of je toegang is ingetrokken.",
+      "workspaceChanged": "Deze werkruimte is niet meer beschikbaar: de werkruimte is verwijderd, de URL is gewijzigd of je toegang is ingetrokken.",
       "workspaceCreationUnavailable": "Hier kunnen geen nieuwe werkruimtes worden aangemaakt.",
       "workspaceDailyLimitReached": "Je kunt binnen 24 uur maximaal {limit} werkruimtes aanmaken. Probeer het morgen opnieuw of gebruik een van je bestaande werkruimtes.",
       "workspaceDeleteAdminRequired": "Alleen een beheerder kan deze werkruimte verwijderen.",
       "workspaceDeleteBillingActive": "Deze werkruimte heeft nog een abonnement dat kan worden gefactureerd of hervat. Zeg het op en wacht tot het afloopt, of neem contact op met support.",
       "workspaceDeleteBillingUnverified": "We konden de facturering van deze werkruimte niet verifiëren bij Lemon Squeezy, dus er is niets verwijderd. Probeer het over een paar minuten opnieuw.",
-      "workspaceDeleteChannelsFailed": "De verbonden accounts van de werkruimte konden niet worden ontkoppeld, dus er is niets verwijderd. Probeer het zo meteen opnieuw.",
-      "workspaceDeleteCheckoutPending": "Er loopt een checkout voor deze werkruimte. Annuleer die of wacht tot die klaar is, en verwijder daarna de werkruimte.",
-      "workspaceDeleteInvoiced": "Werkruimtes met een pakket op factuur worden via support gesloten. Neem contact op met support om deze werkruimte te verwijderen.",
-      "workspaceDeleteNotCreator": "Alleen de beheerder die deze werkruimte heeft aangemaakt, kan deze verwijderen.",
-      "workspaceDeletePlatformOperator": "Als je deze werkruimte verwijdert, blijft er geen Customermates-platformoperator met een actief account over, dus ze kan hier niet worden verwijderd. Neem contact op met Customermates-support.",
+      "workspaceDeleteChannelsFailed": "De gekoppelde accounts van de werkruimte konden niet worden ontkoppeld, dus er is niets verwijderd. Probeer het zo meteen opnieuw.",
+      "workspaceDeleteCheckoutPending": "Er loopt een betaling voor deze werkruimte. Annuleer die of wacht tot die klaar is, en verwijder daarna de werkruimte.",
+      "workspaceDeleteInvoiced": "Werkruimtes met een abonnement op factuur worden via support gesloten. Neem contact op met support om deze werkruimte te verwijderen.",
+      "workspaceDeleteNotCreator": "Alleen de beheerder die deze werkruimte heeft aangemaakt, kan die verwijderen.",
+      "workspaceDeletePlatformOperator": "Als deze werkruimte wordt verwijderd, blijft er geen Customermates-platformoperator met een actief account over. Verwijderen is hier dus niet mogelijk. Neem contact op met Customermates-support.",
       "workspaceInvitationInvalid": "Deze uitnodigingslink is ongeldig of verlopen. Vraag om een nieuwe link.",
       "workspaceLastAdmin": "Je bent de enige beheerder van deze werkruimte. Maak een ander actief lid beheerder voordat je vertrekt.",
       "workspaceLimitReached": "Je kunt maximaal {limit} werkruimtes aanmaken. Neem contact op met support als je er meer nodig hebt.",
@@ -2270,7 +2270,7 @@
       "workspaceMemberPlatformOperator": "Dit is het enige actieve account van de laatste Customermates-platformoperator, dus het kan hier niet vertrekken of worden verwijderd. Neem contact op met Customermates-support.",
       "workspaceMemberRemoveSelf": "Je kunt jezelf niet uit een werkruimte verwijderen. Verlaat de werkruimte in plaats daarvan.",
       "workspaceNotFound": "Deze werkruimte is niet gevonden of je bent er geen lid van.",
-      "workspacePlanRequired": "API-sleutels en MCP-verbindingen hebben een actief pakket voor deze werkruimte nodig. Kies een pakket om ze te gebruiken.",
+      "workspacePlanRequired": "Voor API-sleutels en MCP-verbindingen heeft deze werkruimte een actief abonnement nodig. Kies een abonnement om ze te gebruiken.",
       "workspaceSetupAnswerInvalid": "Dit antwoord past niet bij de vraag. Controleer het en probeer het opnieuw.",
       "workspaceSetupConflict": "De werkruimte-instelling is bezig met een andere stap. Laad opnieuw en probeer het nogmaals.",
       "workspaceSetupNotFound": "Er is geen werkruimte-instelling gevonden voor deze werkruimte.",
@@ -2281,16 +2281,16 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Automatiseringsregel geactiveerd"
+          "fired": "Automatisering gestart"
         }
       },
       "booking": {
         "changed": "Boeking gewijzigd"
       },
       "connected_account": {
-        "created": "Account verbonden",
-        "deleted": "Account losgekoppeld",
-        "reconnected": "Account opnieuw verbonden",
+        "created": "Account gekoppeld",
+        "deleted": "Account ontkoppeld",
+        "reconnected": "Account opnieuw gekoppeld",
         "resynced": "Account opnieuw gesynchroniseerd",
         "updated": "Zichtbaarheid van account gewijzigd"
       },
@@ -2373,8 +2373,8 @@
         "updated": "Geplande automatisering bijgewerkt"
       },
       "user": {
-        "registered": "Gebruiker geregistreerd",
-        "updated": "Gebruiker bijgewerkt"
+        "registered": "Lid geregistreerd",
+        "updated": "Lid bijgewerkt"
       },
       "webhook": {
         "created": "Webhook aangemaakt",
@@ -2541,7 +2541,7 @@
       "scheduleMinute": "Minuut",
       "schedulePreset": "Herhaalt",
       "scheduleWeekday": "Weekdag",
-      "secret": "Secret",
+      "secret": "Ondertekeningsgeheim",
       "status": "Status",
       "theme": "Thema",
       "time": "Tijd",
@@ -2660,7 +2660,7 @@
         "email": "E-mail",
         "emailAddress": "E-mailadres",
         "enabled": "Ingeschakeld",
-        "entity": "Element",
+        "entity": "Record",
         "event": "Gebeurtenis",
         "events": "Gebeurtenissen",
         "expiresAt": "Verloopt op",
@@ -2682,7 +2682,7 @@
         "provider": "Aanbieder",
         "reason": "Reden",
         "role": "Rol",
-        "signupSource": "Aanmelding",
+        "signupSource": "Registratie",
         "source": "Bron",
         "status": "Status",
         "statusCode": "Statuscode",
@@ -2739,7 +2739,7 @@
     "subjectNamed": "Word lid van {workspace} op Customermates"
   },
   "CompanyInviteModal": {
-    "description": "Deel deze link met gebruikers die je wilt uitnodigen voor je bedrijf.",
+    "description": "Deel deze link met de mensen die je wilt uitnodigen voor deze werkruimte.",
     "expiresAt": "Verloopt op {date}.",
     "generating": "Link wordt aangemaakt…",
     "label": "Uitnodigingslink"
@@ -2752,9 +2752,9 @@
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Je hebt de limiet voor gekoppelde accounts van dit abonnement bereikt. Neem contact met ons op over Enterprise voor onbeperkte accounts.",
-    "agentChatDisabled": "De Assistent is tijdelijk niet beschikbaar.",
-    "agentChatRequiresCloud": "De Assistent is beschikbaar in Customermates Cloud.",
-    "agentChatRequiresPlan": "De Assistent is niet beschikbaar in je huidige abonnement.",
+    "agentChatDisabled": "Mate is tijdelijk niet beschikbaar.",
+    "agentChatRequiresCloud": "Mate is beschikbaar in Customermates Cloud.",
+    "agentChatRequiresPlan": "Mate is niet beschikbaar in je huidige abonnement.",
     "agentChatRequiresSubscription": "Mate heeft een actief abonnement nodig of een proefperiode die nog niet is verlopen.",
     "alreadyExistsToastDescription": "Dit account is al gekoppeld door een lid van je werkruimte. Vraag die persoon om het met de werkruimte te delen, zodat de inbox geen dubbele berichten toont.",
     "alreadyExistsToastTitle": "Account al gekoppeld",
@@ -2773,7 +2773,7 @@
     "connectedToastDescription": "Je geschiedenis wordt op de achtergrond geïmporteerd. Dit kan een paar minuten duren, je kunt gewoon doorwerken.",
     "connectedToastTitle": "Kanaal gekoppeld",
     "disconnect": "Ontkoppelen",
-    "disconnectedToastDescription": "Dit account is bij de provider niet meer gekoppeld. Koppel het opnieuw met je huidige inloggegevens.",
+    "disconnectedToastDescription": "Dit account is bij de aanbieder niet meer gekoppeld. Koppel het opnieuw met je huidige inloggegevens.",
     "disconnectedToastTitle": "Account ontkoppeld",
     "emailAppearanceDescription": "Geldt voor elke e-mail die vanuit dit account wordt opgesteld.",
     "emailAppearanceTitle": "Weergave",
@@ -2842,9 +2842,9 @@
     "ownerLabel": "Eigenaar",
     "paidSubscriptionRequired": "Voor het koppelen van kanalen is een actief abonnement nodig of een proefperiode die nog niet is verlopen.",
     "productUnavailable": "Niet beschikbaar",
-    "provider": "Provider",
-    "providerReason": "Reden van de provider",
-    "providerReasonUnavailable": "De provider heeft geen reden opgegeven.",
+    "provider": "Aanbieder",
+    "providerReason": "Reden van de aanbieder",
+    "providerReasonUnavailable": "De aanbieder heeft geen reden opgegeven.",
     "reactivate": "Opnieuw activeren",
     "resync": "Opnieuw synchroniseren",
     "resyncFailedDescription": "Opnieuw synchroniseren kon niet worden gestart. Probeer het opnieuw of neem contact op met support.",
@@ -2947,7 +2947,7 @@
         "lastUsed": "Laatst gebruikt",
         "name": "Naam"
       },
-      "created": "Gemaakt op {date}",
+      "created": "Aangemaakt op {date}",
       "createHint": "Voor Zapier, n8n, Make of je eigen scripts",
       "description": "Voor je eigen scripts en tools zoals Zapier.",
       "empty": "Nog geen API-sleutel.",
@@ -2959,7 +2959,7 @@
     "calendarAllDay": "Hele dag",
     "calendarAttendees": "Deelnemers",
     "calendarCancelled": "Geannuleerd",
-    "calendarJoinMeeting": "Deelnemen aan vergadering",
+    "calendarJoinMeeting": "Deelnemen aan afspraak",
     "calendarMeeting": "Vergadering",
     "calendarNoTitle": "Afspraak zonder titel",
     "calendarResponseMaybe": "Misschien",
@@ -3398,12 +3398,12 @@
         "auditEntries": "Alle vermeldingen",
         "automations": "Alle automatiseringen",
         "conversations": "Alle gesprekken",
-        "deliveries": "Alle leveringen",
+        "deliveries": "Alle bezorgingen",
         "incomingWebhooks": "Alle inkomende webhooks",
         "members": "Alle leden",
         "records": "Alle {list}",
         "roles": "Alle rollen",
-        "users": "Alle gebruikers",
+        "users": "Alle leden",
         "webhooks": "Alle webhooks",
         "workspaces": "Alle werkruimtes"
       },
@@ -3412,11 +3412,11 @@
       "conversationCount": "{count, plural, one {# gesprek} other {# gesprekken}}",
       "copyLink": "Link kopiëren",
       "createTitle": "Nieuwe weergave",
-      "createWithAi": "Maken met AI",
-      "createWithAiDescription": "Open de AI-chat met deze weergave als context en beschrijf wat je wilt zien.",
+      "createWithAi": "Aanmaken met AI",
+      "createWithAiDescription": "Open een chat met Mate met deze weergave als context en beschrijf wat je wilt zien.",
       "delete": "Weergave verwijderen",
       "duplicate": "Dupliceren als nieuwe weergave",
-      "duplicateName": "{name} kopie",
+      "duplicateName": "{name} (kopie)",
       "editTitle": "Weergave bewerken",
       "linkCopied": "Link gekopieerd",
       "menu": "Weergaveacties",
@@ -3437,7 +3437,7 @@
     }
   },
   "DemoSignup": {
-    "cta": "Start je eigen workspace"
+    "cta": "Start je eigen werkruimte"
   },
   "Diagrams": {
     "noData": "Geen gegevens beschikbaar",
@@ -3445,10 +3445,10 @@
     "total": "Totaal"
   },
   "DocsPage": {
-    "connectToChatGPT": "Verbinden met ChatGPT",
-    "connectToClaude": "Verbinden met Claude",
-    "connectToCursor": "Verbinden met Cursor",
-    "connectToVsCode": "Verbinden met VS Code",
+    "connectToChatGPT": "Koppelen met ChatGPT",
+    "connectToClaude": "Koppelen met Claude",
+    "connectToCursor": "Koppelen met Cursor",
+    "connectToVsCode": "Koppelen met VS Code",
     "copyFailed": "Kopiëren mislukt.",
     "copyMcpCommand": "MCP-opdracht kopiëren",
     "copyMcpConfig": "MCP-configuratie kopiëren",
@@ -3472,7 +3472,7 @@
   "DocsSidebar": {
     "apiKeys": "API-sleutels",
     "appAgents": "Agents",
-    "appAssistant": "Assistent",
+    "appAssistant": "Mate",
     "appAutomations": "Automatiseringen",
     "appCalendar": "Agenda",
     "appCompany": "Bedrijf",
@@ -3482,7 +3482,7 @@
     "appOnboarding": "Onboardingwizard",
     "appProfile": "Profiel",
     "appRecords": "Records",
-    "appRoutines": "Routines",
+    "appRoutines": "Geplande automatiseringen",
     "appRunners": "Runners",
     "appSearch": "Globaal zoeken",
     "appTrash": "Prullenbak",
@@ -3493,7 +3493,7 @@
     "concepts": "Kernconcepten",
     "connectCli": "CLI en editors",
     "connectConnector": "Eigen connector",
-    "connectYourAi": "Verbind je AI",
+    "connectYourAi": "Koppel je AI",
     "filterSyntax": "Filtersyntaxis",
     "getStarted": "Aan de slag",
     "gettingStarted": "Aan de slag",
@@ -3586,9 +3586,9 @@
       "trigger": "Telefoon, e-mailadres of profiel toevoegen"
     },
     "ariaStartThread": "{provider}-bericht opstellen",
-    "ariaUnlink": "{provider} ontkoppelen",
+    "ariaUnlink": "Koppeling met {provider} verwijderen",
     "compose": {
-      "noAccount": "Er is geen bruikbaar {provider}-account verbonden. Verbind er een onder Instellingen › Kanalen & agenda's."
+      "noAccount": "Er is geen bruikbaar {provider}-account gekoppeld. Koppel er een onder Instellingen › Koppelingen."
     },
     "emptyHint": "Nog geen contactgegevens. Telefoonnummers, e-mailadressen en social-mediaprofielen waarmee berichten aan dit record worden gekoppeld.",
     "groups": {
@@ -3598,7 +3598,7 @@
     },
     "tooltipOpenInbox": "Naar de inbox",
     "tooltipStartNewThread": "Nieuw bericht",
-    "tooltipUnlinkChannel": "Ontkoppelen",
+    "tooltipUnlinkChannel": "Koppeling verwijderen",
     "tooltipUnverified": "Dit profiel is nog niet bevestigd. Het wordt automatisch gecontroleerd zodra je je eerste bericht verstuurt.",
     "unverified": "Niet geverifieerd"
   },
@@ -3659,7 +3659,7 @@
   },
   "feedback": {
     "general": {
-      "description": "Jouw feedback helpt ons beter te worden. Deel ideeën, meld problemen of vertel ons wat goed werkt, zodat we een beter product voor je kunnen bouwen",
+      "description": "Jouw feedback helpt ons beter te worden. Deel ideeën, meld problemen of vertel ons wat goed werkt, zodat we een beter product voor je kunnen bouwen.",
       "title": "Deel je feedback"
     },
     "success": "Feedback ontvangen. Je bent officieel onderdeel van het bouwteam."
@@ -3743,10 +3743,10 @@
     "sendTo": "Verzenden naar"
   },
   "InactiveCard": {
-    "body": "Zodra je toegang weer actief is, ververs je deze pagina om verder te gaan.",
+    "body": "Zodra je toegang weer actief is, laad je deze pagina opnieuw om verder te gaan.",
     "otherWorkspaces": "Je andere werkruimtes blijven zoals ze zijn. Wissel in het werkruimtemenu naar een van die werkruimtes.",
     "subtitle": "Een beheerder van deze werkruimte kan de toegang opnieuw activeren",
-    "supportBody": "De toegang van alle leden van deze werkruimte is gedeactiveerd, ook die van alle beheerders, bijvoorbeeld omdat het abonnement is beëindigd. Niemand kan vanuit de werkruimte het abonnement verlengen of leden opnieuw activeren. Neem contact op met ons supportteam om de toegang te herstellen en ververs daarna deze pagina.",
+    "supportBody": "De toegang van alle leden van deze werkruimte is gedeactiveerd, ook die van alle beheerders, bijvoorbeeld omdat het abonnement is beëindigd. Niemand kan vanuit de werkruimte het abonnement verlengen of leden opnieuw activeren. Neem contact op met ons supportteam om de toegang te herstellen en laad deze pagina daarna opnieuw.",
     "supportSubtitle": "Alleen ons supportteam kan de toegang herstellen",
     "title": "Je toegang tot {workspace} is niet actief"
   },
@@ -3789,7 +3789,7 @@
       "saveDraft": "Opslaan als concept",
       "send": "Versturen",
       "sendAs": "Versturen als",
-      "sendInBackground": "Je kunt gewoon verder werken. We laten het je weten zodra het is verzonden.",
+      "sendInBackground": "Je kunt gewoon verder werken. Je krijgt een melding zodra het is verstuurd.",
       "sendMyDraft": "Mijn versie versturen",
       "sendOutcomeUnknown": "Het is mogelijk verzonden. Controleer het gesprek voordat je het opnieuw verstuurt.",
       "sendStarted": "Bericht wordt verzonden",
@@ -3836,7 +3836,7 @@
       "moveMessage": "Deze e-mail verplaatsen naar…",
       "moveNothing": "Niets te verplaatsen naar {folder}.",
       "movePartial": "Een deel van dit gesprek is verplaatst naar {folder}. Berichten die niet konden worden verplaatst: {failed}.",
-      "moveRateLimited": "Het ordenen in {folder} is gestopt omdat de provider het aantal verzoeken beperkt. Probeer de rest {retryAfter, select, later {later} other {{retryAfter}}} opnieuw.",
+      "moveRateLimited": "Het verplaatsen naar {folder} is gestopt omdat de aanbieder het aantal verzoeken beperkt. Probeer de rest {retryAfter, select, later {later} other {{retryAfter}}} opnieuw.",
       "moveStopped": "E-mails verplaatst naar {folder}: {moved}. Daarna gestopt: {reason}"
     },
     "groupThread": "Groep ({count, plural, one {# lid} other {# leden}})",
@@ -3859,7 +3859,7 @@
       "linkUpdateFailed": "De recordkoppeling kon niet worden bijgewerkt",
       "noRecords": "Geen gekoppelde records",
       "openRecordNamed": "Record openen: {name}",
-      "unlinkRecordNamed": "Record ontkoppelen: {name}"
+      "unlinkRecordNamed": "Koppeling met record verwijderen: {name}"
     },
     "previewAudio": "🎵 Audio",
     "previewFile": "📄 Bijlage",
@@ -3919,8 +3919,8 @@
     "addRow": "Veld toevoegen",
     "clearSecret": "Ondertekeningsgeheim verwijderen",
     "deleted": "Inkomende webhook verwijderd",
-    "deliveries": "Leveringen",
-    "deliveriesTitle": "Leveringen van {name}",
+    "deliveries": "Bezorgingen",
+    "deliveriesTitle": "Bezorgingen van {name}",
     "emptyBody": "Maak een eindpunt voor een lijst, wijs de velden van de JSON-body toe en plak het adres in het andere systeem.",
     "emptyTitle": "Nog geen inkomende webhooks",
     "enabled": "Accepteert verzoeken",
@@ -3971,10 +3971,10 @@
   "InvitationCard": {
     "inviter": "Uitnodiging van {inviterName}",
     "joinAction": "Doorgaan",
-    "joinBody": "Ga verder om je profiel in te stellen en toegang aan te vragen. Een werkruimtebeheerder moet je goedkeuren voordat je kunt deelnemen.",
+    "joinBody": "Ga verder om je profiel in te stellen en toegang aan te vragen. Een beheerder moet je goedkeuren voordat je lid kunt worden.",
     "joinSubtitle": "Je bent ingelogd als {email}",
     "joinTitle": "Accepteer je uitnodiging",
-    "joinTitleNamed": "Deelnemen aan {workspace}"
+    "joinTitleNamed": "Lid worden van {workspace}"
   },
   "JoinWorkspace": {
     "backAction": "Terug naar keuzes",
@@ -3983,7 +3983,7 @@
     "safeTitle": "Er is geen werkruimte aangemaakt",
     "steps": {
       "complete": {
-        "body": "Wacht daarna tot een werkruimtebeheerder je toegang goedkeurt.",
+        "body": "Wacht daarna tot een beheerder je toegang goedkeurt.",
         "title": "Vul je profiel aan"
       },
       "open": {
@@ -3991,13 +3991,13 @@
         "title": "Open de uitnodigingslink"
       },
       "request": {
-        "body": "Stuur dit e-mailadres naar een werkruimtebeheerder.",
+        "body": "Stuur dit e-mailadres naar een beheerder.",
         "title": "Vraag een uitnodiging aan"
       }
     },
     "stepsTitle": "Zo neem je deel",
-    "subtitle": "Een werkruimtebeheerder moet {email} uitnodigen.",
-    "title": "Deelnemen aan een bestaande werkruimte"
+    "subtitle": "Een beheerder van de werkruimte moet {email} uitnodigen.",
+    "title": "Lid worden van een bestaande werkruimte"
   },
   "KeyboardShortcuts": {
     "actions": {
@@ -4033,7 +4033,7 @@
     "searchLabel": "Sneltoetsen zoeken",
     "searchPlaceholder": "Sneltoetsen zoeken…",
     "singleKey": {
-      "description": "C, /, V, ? en de G-reeksen. Zet ze uit als je spraakinvoer gebruikt of per ongeluk op toetsen drukt.",
+      "description": "C, /, V, ? en de G-reeksen. Schakel ze uit als je spraakinvoer gebruikt of per ongeluk op toetsen drukt.",
       "label": "Sneltoetsen met één toets"
     },
     "then": "dan",
@@ -4149,12 +4149,12 @@
     "accountHint": "{client} kiest per verzoek de werkruimte. Als je een werkruimte verlaat of eruit wordt verwijderd, verliest {client} de toegang ertoe.",
     "accountTitle": "{client} toegang geven tot je Customermates-account",
     "fixed": {
-      "hint": "Deze oudere verbindings-URL heeft alleen toegang tot {workspace}. Verbindingen die je toevoegt via Instellingen → API-sleutels & connectors hebben toegang tot al je werkruimtes.",
-      "notMember": "Deze MCP-URL hoort bij een werkruimte waarvan je geen lid bent. Log in met het account dat je daar gebruikt, of maak opnieuw verbinding met de URL uit Instellingen → API-sleutels & connectors.",
+      "hint": "Deze oudere verbindings-URL heeft alleen toegang tot {workspace}. Verbindingen die je toevoegt onder Instellingen › Koppelingen hebben toegang tot al je werkruimtes.",
+      "notMember": "Deze MCP-URL hoort bij een werkruimte waarvan je geen lid bent. Log in met het account dat je daar gebruikt, of maak opnieuw verbinding met de URL onder Instellingen › Koppelingen.",
       "unavailable": {
-        "inactive": "Je toegang tot {workspace} is gedeactiveerd. Vraag een werkruimtebeheerder om die opnieuw te activeren.",
-        "pending": "Je verzoek om deel te nemen aan {workspace} wacht nog op goedkeuring. Maak opnieuw verbinding zodra een beheerder het heeft goedgekeurd.",
-        "permission": "Je rol in {workspace} staat geen MCP-verbindingen toe. Verbinden via MCP vereist Leestoegang Alles bij API & webhooks. Vraag een werkruimtebeheerder om deze toe te kennen.",
+        "inactive": "Je toegang tot {workspace} is gedeactiveerd. Vraag een beheerder om die opnieuw te activeren.",
+        "pending": "Je verzoek om lid te worden van {workspace} wacht nog op goedkeuring. Maak opnieuw verbinding zodra een beheerder het heeft goedgekeurd.",
+        "permission": "Je rol in {workspace} staat geen MCP-verbindingen toe. Verbinden via MCP vereist leestoegang “Alles” bij API & webhooks. Vraag een beheerder om die toe te kennen.",
         "plan": "{workspace} heeft geen actief abonnement. Maak opnieuw verbinding zodra er een abonnement is.",
         "terms": "Bijgewerkte voorwaarden moeten worden geaccepteerd voordat je {workspace} kunt koppelen. Open Customermates, accepteer ze en maak daarna opnieuw verbinding."
       }
@@ -4181,13 +4181,13 @@
     "confirmDescription": "{name} verliest op elk apparaat de toegang tot deze werkruimte.",
     "confirmTitle": "{name} verwijderen uit {workspace}?",
     "consequences": {
-      "channels": "Mailboxen en LinkedIn-accounts die ze hier hebben gekoppeld, worden losgekoppeld.",
-      "credentials": "Hun API-sleutels en MCP-verbindingen voor deze werkruimte werken niet meer.",
-      "notified": "Ze ontvangen een e-mail over de verwijdering.",
-      "records": "Records die ze bezitten en hun geschiedenis blijven bestaan.",
-      "rejoin": "Om terug te komen kunnen ze opnieuw vragen om deel te nemen via een uitnodigingslink. Een beheerder moet het verzoek goedkeuren."
+      "channels": "Mailboxen en LinkedIn-accounts die deze persoon hier heeft gekoppeld, worden ontkoppeld.",
+      "credentials": "De API-sleutels en MCP-verbindingen van deze persoon voor deze werkruimte werken niet meer.",
+      "notified": "Deze persoon ontvangt een e-mail over de verwijdering.",
+      "records": "Records waarvan deze persoon eigenaar is, blijven met hun geschiedenis bestaan.",
+      "rejoin": "Om terug te komen kan deze persoon met een uitnodigingslink opnieuw vragen om lid te worden. Een beheerder moet het verzoek goedkeuren."
     },
-    "ownHint": "Gebruik Werkruimte verlaten in <generalLink>Algemeen</generalLink> om deze werkruimte te verlaten.",
+    "ownHint": "Gebruik “Werkruimte verlaten” onder <generalLink>Algemeen</generalLink> om deze werkruimte te verlaten.",
     "pendingDescription": "{name} wacht op goedkeuring. Als je deze persoon verwijdert, wordt het verzoek afgewezen.",
     "removed": "Lid is uit de werkruimte verwijderd"
   },
@@ -4276,7 +4276,7 @@
       "templates": "Sjablonen",
       "whatsappCrm": "WhatsApp CRM"
     },
-    "routines": "Routines",
+    "routines": "Geplande automatiseringen",
     "search": "Zoeken",
     "settings": "Instellingen",
     "trash": "Prullenbak",
@@ -4299,8 +4299,8 @@
     "instantIntro": "In Customermates heeft iets je aandacht nodig:",
     "manageNotifications": "Meldingen beheren",
     "title": "Nieuws uit je werkruimte",
-    "turnOffKind": "Deze soort uitzetten",
-    "turnOffNamedKind": "{kind} uitzetten"
+    "turnOffKind": "Deze soort uitschakelen",
+    "turnOffNamedKind": "{kind} uitschakelen"
   },
   "Notifications": {
     "bellLabelUnread": "Meldingen, {count} ongelezen",
@@ -4343,7 +4343,7 @@
       "description": "De pagina Meldingen toont altijd alles. Kies hier hoe vaak elke soort uit deze werkruimte je ook per e-mail bereikt.",
       "emailNotConfigured": "Op deze server is geen e-mailverzending ingesteld, dus meldingen bereiken je alleen op de pagina Meldingen. Wie de server beheert, kan e-mailverzending instellen.",
       "kind": "Soort",
-      "kindOffNotice": "E-mails over “{kind}” staan uit.",
+      "kindOffNotice": "E-mails over “{kind}” zijn uitgeschakeld.",
       "modeLabel": "E-mail voor {kind}",
       "pause": "E-mails uit deze werkruimte pauzeren tot",
       "pauseDate": "Datum tot wanneer e-mails gepauzeerd zijn",
@@ -4355,16 +4355,16 @@
     "seeAll": "Alle meldingen bekijken",
     "settings": "Instellingen voor meldingen",
     "turnOff": {
-      "body": "{email} krijgt dan geen e-mails meer over “{kind}” uit {workspace}. Onder Profiel & voorkeuren zijn ze weer aan te zetten.",
-      "confirm": "E-mails uitzetten",
-      "doneBody": "{email} krijgt geen e-mails meer over “{kind}” uit {workspace}. Meld je aan om ze onder Profiel & voorkeuren weer aan te zetten.",
-      "doneTitle": "Deze e-mails staan uit",
-      "expiredBody": "Links in meldingsmails werken 30 dagen. Open de link uit een nieuwere e-mail, of meld je aan en pas je e-mails aan onder Profiel & voorkeuren.",
+      "body": "{email} krijgt dan geen e-mails meer over “{kind}” uit {workspace}. Onder Profiel & voorkeuren zijn ze weer in te schakelen.",
+      "confirm": "E-mails uitschakelen",
+      "doneBody": "{email} krijgt geen e-mails meer over “{kind}” uit {workspace}. Log in om ze onder Profiel & voorkeuren weer in te schakelen.",
+      "doneTitle": "Deze e-mails zijn uitgeschakeld",
+      "expiredBody": "Links in meldingsmails werken 30 dagen. Open de link uit een nieuwere e-mail, of log in en pas je e-mails aan onder Profiel & voorkeuren.",
       "expiredTitle": "Deze link is verlopen",
-      "invalidBody": "Open de link uit de meldingsmail opnieuw, of meld je aan en pas je e-mails aan onder Profiel & voorkeuren.",
+      "invalidBody": "Open de link uit de meldingsmail opnieuw, of log in en pas je e-mails aan onder Profiel & voorkeuren.",
       "invalidTitle": "Deze link is niet geldig",
       "openSettings": "Profiel & voorkeuren openen",
-      "title": "Deze e-mails uitzetten?"
+      "title": "Deze e-mails uitschakelen?"
     },
     "unread": "Ongelezen"
   },
@@ -4376,12 +4376,12 @@
     },
     "footnote": "Er wordt pas een werkruimte aangemaakt als je Aanmaken kiest en je profiel hebt ingevuld.",
     "join": {
-      "description": "Sluit je aan bij een team dat al Customermates gebruikt. Je hebt een uitnodiging van een werkruimtebeheerder nodig.",
+      "description": "Word lid van een team dat al Customermates gebruikt. Je hebt een uitnodiging van een beheerder nodig.",
       "note": "Er wordt geen werkruimte aangemaakt",
-      "title": "Deelnemen aan een bestaande werkruimte"
+      "title": "Lid worden van een bestaande werkruimte"
     },
     "optionsLabel": "Keuzes voor het instellen van een werkruimte",
-    "subtitle": "Maak een werkruimte aan voor je bedrijf, een project of je eigen werk, of sluit je aan bij een team dat al Customermates gebruikt.",
+    "subtitle": "Maak een werkruimte aan voor je bedrijf, een project of je eigen werk, of word lid van een team dat al Customermates gebruikt.",
     "title": "Kies hoe je wilt beginnen"
   },
   "OnboardingForm": {
@@ -4434,23 +4434,23 @@
       "app": {
         "grok": {
           "botSteps": "Grok Bot: kies onder Connect apps de optie Add a custom connector, daarna Remote HTTPS, en plak de URL als Server URL. Voeg de HTTP-header x-api-key toe met een standaard API-sleutel van de pagina API-sleutels.",
-          "description": "Grok-chat meldt zich met OAuth aan bij Customermates, dus een API-sleutel is niet nodig.",
-          "steps": "Open grok.com/connectors, klik op New Connector, kies Custom en plak de URL. Meld je aan bij Customermates en keur de toegang goed. Bij Grok Business of Enterprise voegt eerst een teambeheerder de connector toe in de xAI-console.",
+          "description": "Grok-chat logt met OAuth in bij Customermates, dus een API-sleutel is niet nodig.",
+          "steps": "Open grok.com/connectors, klik op New Connector, kies Custom en plak de URL. Log in bij Customermates en keur de toegang goed. Bij Grok Business of Enterprise voegt eerst een teambeheerder de connector toe in de xAI-console.",
           "title": "Customermates als aangepaste connector toevoegen in Grok"
         },
         "langdock": {
-          "description": "Langdock meldt zich met OAuth aan bij Customermates, dus een API-sleutel is niet nodig.",
-          "steps": "Voeg in Langdock een MCP-integratie toe en plak de URL. Kies als authenticatiemethode OAuth 2.0 (Dynamic Client Registration), sla op, verbind daarna, meld je aan bij Customermates en keur de toegang goed.",
+          "description": "Langdock logt met OAuth in bij Customermates, dus een API-sleutel is niet nodig.",
+          "steps": "Voeg in Langdock een MCP-integratie toe en plak de URL. Kies als authenticatiemethode OAuth 2.0 (Dynamic Client Registration), sla op, maak daarna verbinding, log in bij Customermates en keur de toegang goed.",
           "title": "Customermates als MCP-integratie toevoegen in Langdock"
         },
-        "subtitle": "Voeg Customermates met de URL van deze workspace toe aan {provider} en meld je aan."
+        "subtitle": "Voeg Customermates met de URL van deze werkruimte toe aan {provider} en log in."
       },
       "captions": {
         "claude": "Claude-app, web of Claude Code",
         "cursor": "Cursor-editor",
         "gemini": "Gemini CLI",
         "grok": "Grok-chat of Grok Bot",
-        "langdock": "Langdock-workspace",
+        "langdock": "Langdock-werkruimte",
         "openai": "ChatGPT-app of Codex",
         "other": "Elke app die MCP ondersteunt"
       },
@@ -4589,7 +4589,7 @@
       "body": "Voer de 6-cijferige code in die we naar <strong>{email}</strong> hebben gestuurd.",
       "open": "{inbox} openen",
       "title": "Bevestig je e-mailadres om te beginnen",
-      "wrongEmail": "Verkeerd adres? <signOut>Log uit</signOut> en meld je opnieuw aan."
+      "wrongEmail": "Verkeerd adres? <signOut>Log uit</signOut> en registreer je opnieuw."
     },
     "continue": "Doorgaan",
     "finish": "Werkruimte openen",
@@ -4675,7 +4675,7 @@
         "title": "Koppel het kanaal waarop je klanten je schrijven"
       },
       "finish": {
-        "title": "Je workspace wordt geopend"
+        "title": "Je werkruimte wordt geopend"
       },
       "invite": {
         "subtitle": "Deel de link of nodig uit per e-mail. Dat kan ook later.",
@@ -4738,7 +4738,7 @@
       "tags": "De tags voor {name} instellen op {value}? Dit geldt voor de hele werkruimte.",
       "tagsCleared": "Alle tags van {name} verwijderen? Dit geldt voor de hele werkruimte.",
       "terms": "De abonnementsvoorwaarden voor {name} bijwerken? Dit geldt voor de hele werkruimte.",
-      "termsClearingBilling": "De abonnementsvoorwaarden voor {name} bijwerken en het betaalabonnement loskoppelen? De provider blijft afschrijven totdat je het daar opzegt.",
+      "termsClearingBilling": "De abonnementsvoorwaarden voor {name} bijwerken en het betaalabonnement ontkoppelen? De aanbieder blijft afschrijven totdat je het daar opzegt.",
       "title": "Wijziging door operator bevestigen"
     }
   },
@@ -4752,7 +4752,7 @@
       "label": "Actief in de afgelopen 7 dagen"
     },
     "adConversions": {
-      "description": "Advertentieklikken die tot een aanmelding of een betaald abonnement hebben geleid, gefilterd op klikken die nog binnen de rapportagetermijn van elk platform vallen. Er wordt niets meegestuurd behalve de eigen klik-ID van het platform: geen naam, e-mailadres, gehasht e-mailadres, telefoonnummer, IP-adres of user agent. Die ID is zelf een persoonsgegeven, omdat het platform die kan koppelen aan de advertentie die het heeft getoond.",
+      "description": "Advertentieklikken die tot een registratie of een betaald abonnement hebben geleid, gefilterd op klikken die nog binnen de rapportagetermijn van elk platform vallen. Er wordt niets meegestuurd behalve de eigen klik-ID van het platform: geen naam, e-mailadres, gehasht e-mailadres, telefoonnummer, IP-adres of user agent. Die ID is zelf een persoonsgegeven, omdat het platform die kan koppelen aan de advertentie die het heeft getoond.",
       "generate": "Conversie-export genereren",
       "googleAds": "Google Ads-CSV",
       "label": "Advertentieconversies",
@@ -4965,7 +4965,7 @@
     "terms": {
       "billingId": "ID van betaalabonnement",
       "billingIdPlaceholder": "Laat leeg om los te koppelen",
-      "billingWarning": "Als je dit leegmaakt, wordt de werkruimte losgekoppeld van het betaalabonnement. De provider blijft afschrijven totdat je het daar opzegt.",
+      "billingWarning": "Als je dit leegmaakt, wordt de werkruimte ontkoppeld van het betaalabonnement. De aanbieder blijft afschrijven totdat je het daar opzegt.",
       "noTrial": "Geen proefperiode",
       "trialEnd": "Proefperiode eindigt"
     },
@@ -4993,7 +4993,7 @@
     "addSource": "Datumbron toevoegen",
     "calendarSync": "Exporteren en abonneren",
     "connectCalendar": "Een agenda koppelen",
-    "createSubscription": "Abonnements-URL maken",
+    "createSubscription": "Abonnements-URL aanmaken",
     "download": ".ics downloaden",
     "emptyBody": "Een datumbron is een datumveld van een lijst, zoals de deadline van je taken: elk record met die datum verschijnt hier.",
     "emptyTitle": "Je agenda is nog leeg",
@@ -5003,7 +5003,7 @@
     "eventMoved": "Afspraak verplaatst",
     "eventMovedMicrosoft": "Microsoft stuurt de deelnemers de nieuwe tijd.",
     "eventMovedNotified": "Google stuurt de deelnemers de nieuwe tijd.",
-    "eventMovedQuiet": "De deelnemers zijn niet op de hoogte gebracht.",
+    "eventMovedQuiet": "De deelnemers hebben geen melding gekregen.",
     "filterCount": "{count, plural, one {# filter} other {# filters}}",
     "filters": "Filters",
     "includePersonal": "Neem ook geselecteerde gekoppelde afspraken op (kan een bestaande agenda dupliceren).",
@@ -5015,9 +5015,9 @@
     "moveDialog": {
       "justMove": "Alleen verplaatsen",
       "move": "Verplaatsen",
-      "notify": "Deelnemers informeren",
+      "notify": "Melding sturen",
       "notifyDescription": "Google kan de deelnemers de nieuwe tijd mailen.",
-      "notifyTitle": "Deelnemers op de hoogte brengen?",
+      "notifyTitle": "Deelnemers een melding sturen?",
       "scopeDescription": "Kies of alleen dit exemplaar of alle exemplaren worden verplaatst.",
       "scopeTitle": "Terugkerende afspraak verplaatsen"
     },
@@ -5046,7 +5046,7 @@
     "sourceUnavailable": "Een datumbron is niet beschikbaar. Controleer de velden, filters of rechten.",
     "startDate": "Start of datumbereik",
     "subscription": "Abonneren op updates",
-    "subscriptionCreated": "Gemaakt op {date}",
+    "subscriptionCreated": "Aangemaakt op {date}",
     "subscriptionDescription": "Maak een privé-URL voor de ingeschakelde bronnen en filters. Die omvat de afgelopen 30 dagen en de komende 335 dagen. Je agenda-app bepaalt hoe vaak hij vernieuwt. Latere wijzigingen aan deze agenda vereisen een nieuwe abonnements-URL.",
     "syncDescription": "Gebruik deze agenda in Apple Agenda, Outlook, Google Agenda of een andere agenda-app. Updates gaan van Customermates naar je app; bewerk records in Customermates.",
     "timeZone": "Tijdzone",
@@ -5160,15 +5160,15 @@
   "PublicForm": {
     "afterSubmit": {
       "add": "Automatisering toevoegen",
-      "createRecord": "Een record maken in {list}",
+      "createRecord": "Een record aanmaken in {list}",
       "noRules": "Nog geen automatisering reageert op dit formulier.",
-      "notify": "{who} op de hoogte brengen",
+      "notify": "{who} een melding sturen",
       "paused": "Gepauzeerd",
       "person": "De persoon in {list} zoeken of aanmaken",
       "recipientAssignees": "de toegewezen personen",
       "recipientMembers": "{count, plural, one {# lid} other {# leden}}",
       "rules": "{count, plural, one {# automatisering reageert op dit formulier:} other {# automatiseringen reageren op dit formulier:}}",
-      "title": "Zodra het formulier is verzonden"
+      "title": "Na het versturen"
     },
     "badge": "Gemaakt met Customermates",
     "blockedBody": "Je bericht kon niet worden verzonden. Probeer het later opnieuw.",
@@ -5186,7 +5186,7 @@
       "copyLink": "Link kopiëren",
       "defaultEmailLabel": "E-mail",
       "defaultNameLabel": "Naam",
-      "defaultSubmit": "Verzenden",
+      "defaultSubmit": "Versturen",
       "defaultSuccess": "Bedankt. We hebben je bericht ontvangen.",
       "duplicateOpenRecord": "Bestaand record openen",
       "duplicatesIntro": "In de laatste 30 dagen {count, plural, one {kwam # inzending} other {kwamen # inzendingen}} van een e-mailadres dat al een record in deze lijst heeft. Er is geen tweede record aangemaakt. De nieuwste antwoorden staan hier.",
@@ -5215,7 +5215,7 @@
       "pageTitle": "Titel",
       "permissionDenied": "Je rol mag geen formulieren voor deze lijst publiceren.",
       "personEnabled": "Een persoon zoeken of aanmaken via e-mail",
-      "personList": "Lijst met personen",
+      "personList": "Personenlijst",
       "personNameField": "Veld voor de naam",
       "personOff": "Uit · antwoorden worden niet aan een persoon gekoppeld",
       "personRelationship": "Relatie",
@@ -5232,7 +5232,7 @@
       "repairsAdded": "De lijst vereist nu {fields}, dus het formulier vraagt erom.",
       "repairsDropped": "Niet meer in de lijst en uit het formulier verwijderd: {fields}.",
       "repairsPersonAdjusted": "De koppeling met de personenlijst is veranderd. Controleer het onderdeel Persoon.",
-      "repairsPersonDropped": "De personenlijst van dit formulier voldoet niet meer, dus het zoeken of aanmaken van een persoon staat uit.",
+      "repairsPersonDropped": "De personenlijst van dit formulier voldoet niet meer, dus het zoeken of aanmaken van een persoon is uitgeschakeld.",
       "repairsSave": "Sla op om dit toe te passen. Tot die tijd zien bezoekers het formulier als niet beschikbaar.",
       "required": "Verplicht",
       "requiredByList": "Verplicht volgens de lijst",
@@ -5288,7 +5288,7 @@
     "sending": "Verzenden…",
     "sentTitle": "Bedankt",
     "toHome": "Naar customermates.com",
-    "unavailableBody": "Het formulier is mogelijk uitgezet of de link is verkeerd getypt. Vraag degene die hem deelde om een nieuwe.",
+    "unavailableBody": "Het formulier is mogelijk uitgeschakeld of de link is verkeerd getypt. Vraag degene die de link deelde om een nieuwe.",
     "unavailableSubtitle": "Deze pagina kan niet worden geopend",
     "unavailableTitle": "Formulier niet beschikbaar"
   },
@@ -5320,7 +5320,7 @@
     "readOnly": "Alleen lezen",
     "searchLabel": "Tekst in de zichtbare kolommen",
     "toHome": "Naar customermates.com",
-    "unavailableBody": "De link is mogelijk uitgezet, verlopen of verkeerd getypt. Vraag degene die hem deelde om een nieuwe.",
+    "unavailableBody": "De link is mogelijk uitgeschakeld, verlopen of verkeerd getypt. Vraag degene die de link deelde om een nieuwe.",
     "unavailableSubtitle": "Deze pagina kan niet worden geopend",
     "unavailableTitle": "Link niet beschikbaar",
     "upsell": {
@@ -5330,15 +5330,15 @@
   },
   "RecordActivityWidgets": {
     "after": "Vanaf",
-    "allRecords": "Laat records leeg om elk toegankelijk record van dit type op te nemen.",
+    "allRecords": "Laat records leeg om elk toegankelijk record van deze lijst op te nemen.",
     "before": "Tot",
     "filterKinds": {
-      "provider": "Provider"
+      "provider": "Aanbieder"
     },
     "records": "Records",
     "savedFilters": "Opgeslagen bereikfilters",
-    "scopeHelp": "Laat het bereik leeg voor alle toegankelijke activiteit. Geselecteerde types en records worden gecombineerd; extra filters moeten allemaal overeenkomen.",
-    "types": "Recordtypes"
+    "scopeHelp": "Laat het bereik leeg voor alle toegankelijke activiteit. Geselecteerde lijsten en records worden gecombineerd; extra filters moeten allemaal overeenkomen.",
+    "types": "Lijsten"
   },
   "RecordCalendarWidgets": {
     "amountColumn": "Bedragkolom",
@@ -5393,7 +5393,7 @@
   },
   "RecordModel": {
     "access": "Toegang",
-    "accessDescription": "Alleen beheerders hebben toegang tot deze lijst, tenzij je een goedgekeurd toegangsprofiel kiest.",
+    "accessDescription": "Alleen beheerders hebben toegang tot deze lijst, tenzij je een goedgekeurde toegangsvoorinstelling kiest.",
     "addAttribute": "Attribuut toevoegen",
     "addEmbedded": "{type} toevoegen",
     "addField": "Veld toevoegen",
@@ -5651,7 +5651,7 @@
         "parentAccess": "{source} krijgt toegang via {target}.",
         "requiresRestore": "Herstel eerst {target}, {source} hoort erbij.",
         "routine": "De automatisering {source} reageert op {target}.",
-        "rule": "De automatiseringsregel {source} reageert op {target}.",
+        "rule": "De automatisering {source} reageert op {target}.",
         "snapshotTrigger": "{source} slaat zijn waarde op wanneer {target} verandert.",
         "webhook": "De webhook {source} verstuurt wijzigingen van {target}.",
         "widget": "De widget {source} meet {target}."
@@ -5670,7 +5670,7 @@
         "widgetCount": "{count, plural, one {De widget {consumers} telt records in plaats van {target} te meten.} other {# widgets tellen records in plaats van {target} te meten: {consumers}.}}",
         "widgetTrashed": "{count, plural, one {De widget {consumers} gaat samen met {target} naar de prullenbak.} other {# widgets gaan samen met {target} naar de prullenbak: {consumers}.}}"
       },
-      "configureActions": "Acties configureren",
+      "configureActions": "Acties voor het datamodel",
       "deleteColumn": "Kolom verwijderen",
       "deleteColumnMessage": "De kolom met gerelateerde records {name} wordt verwijderd uit {list}.",
       "deleteColumnTitle": "Kolom {name} verwijderen?",
@@ -5784,19 +5784,19 @@
     "general": "Algemeen",
     "graph": {
       "accountEdge": "Synchroniseert gesprekken naar {list}",
-      "accounts": "Verbonden accounts",
+      "accounts": "Gekoppelde accounts",
       "accountUnit": "{count, plural, one {account} other {accounts}}",
       "addTo": "Toevoegen aan {list}",
       "calculatedFrom": "uit {sources}",
       "calculationEdge": "Berekend op basis van deze lijst: {fields}",
-      "connectDescription": "Verbind Gmail, Outlook of een ander kanaal om gesprekken in je lijsten te halen.",
-      "connectTitle": "E-mail en agenda verbinden",
+      "connectDescription": "Koppel Gmail, Outlook of een ander kanaal om gesprekken in je lijsten te halen.",
+      "connectTitle": "E-mail en agenda koppelen",
       "controls": "Grafiekbediening",
       "fitView": "Passend weergeven",
       "handle": "Verbindingspunt",
       "help": "Selecteer een lijst of veld om het te bewerken, selecteer de chip op een lijn om een relatie te bewerken, of sleep van het stipje van de ene lijst naar een andere om ze te verbinden.",
       "helpReadOnly": "Selecteer een lijst om die te openen. Lijnen laten zien hoe lijsten met elkaar samenhangen en waar berekende waarden vandaan komen.",
-      "label": "Grafiek van lijsten, velden en verbonden accounts",
+      "label": "Grafiek van lijsten, velden en gekoppelde accounts",
       "moreAccounts": "{count, plural, one {# account meer} other {# accounts meer}}",
       "moreFields": "{count, plural, one {# veld meer} other {# velden meer}}",
       "recordsRestricted": "Aantal records niet beschikbaar",
@@ -5824,7 +5824,7 @@
       "briefcase": "Aktetas",
       "bug": "Bug",
       "building": "Gebouw",
-      "calendar": "Kalender",
+      "calendar": "Agenda",
       "calendarCheck": "Afspraak",
       "camera": "Foto",
       "car": "Voertuig",
@@ -5915,7 +5915,7 @@
     "iconSearch": "Pictogrammen zoeken",
     "identityChannels": "Contactgegevens",
     "inlineEditHint": "Enter slaat op · Shift+Enter voegt een regel toe",
-    "invalidConfiguration": "Deze wijziging heeft aandacht nodig voordat ze kan worden doorgevoerd.",
+    "invalidConfiguration": "Deze wijziging heeft aandacht nodig voordat die kan worden doorgevoerd.",
     "lineFields": {
       "amount": "Bedrag",
       "effectivePrice": "Eenheidsprijs",
@@ -6202,7 +6202,7 @@
     "signedChart": "Negatieve waarden worden als lijst getoond. Kies een staafdiagram om ze weer te geven.",
     "source": "Records uit",
     "unavailable": "Deze maatstaf is niet beschikbaar. Controleer de configuratie of de toegang.",
-    "unavailableMember": "Niet-beschikbare gebruiker",
+    "unavailableMember": "Niet-beschikbaar lid",
     "unplacedGroups": "Sommige records zijn beperkt of konden niet worden berekend en worden niet getoond.",
     "value": "Waardeveld",
     "viewData": "Gegevens bekijken",
@@ -6228,7 +6228,7 @@
   "RoleModal": {
     "automationsResource": "Automatiseringen",
     "create": "Aanmaken",
-    "dataModelNote": "Maak en wijzig lijsten, velden en relaties in het Gegevensmodel.",
+    "dataModelNote": "Lijsten, velden en relaties maak en wijzig je in Datamodel.",
     "edit": "Bewerken",
     "manageAccess": "Beheren",
     "newTitle": "Nieuwe rol",
@@ -6237,18 +6237,18 @@
     "readAll": "Alle",
     "readNone": "Geen",
     "readOwn": "Toegewezen",
-    "recordTypes": "Recordtypen",
-    "recordTypesHint": "Nieuwe typen starten zonder toegang. Ingesloten items erven de toegang van hun bovenliggende record.",
+    "recordTypes": "Lijsten",
+    "recordTypesHint": "Nieuwe lijsten starten zonder toegang. Ingesloten items erven de toegang van hun bovenliggende record.",
     "resourceHeader": "Bron",
     "resources": {
-      "activityLog": "Activiteitenlog",
+      "activityLog": "Auditlog",
       "api": "API en webhooks",
       "company": "Bedrijf",
-      "dataModel": "Gegevensmodel",
+      "dataModel": "Datamodel",
       "inboxMessages": "Inboxberichten",
       "publicLinks": "Openbare links",
       "routines": "Automatiseringen",
-      "users": "Gebruikers & rollen",
+      "users": "Leden & rollen",
       "wiki": "Kennisbank"
     },
     "systemAlert": "Dit is een systeemrol en kan niet worden bewerkt of verwijderd.",
@@ -6262,7 +6262,7 @@
     "system": "Systeem"
   },
   "RoutineAdministration": {
-    "help": "Als bedrijfsbeheerder kun je deze automatisering pauzeren of verwijderen, maar niet bewerken, testen of uitvoeren.",
+    "help": "Als beheerder kun je deze automatisering pauzeren of verwijderen, maar niet bewerken, testen of uitvoeren.",
     "pause": "Automatisering pauzeren",
     "pauseConfirmation": "“{name}” pauzeren? Uitvoeringen in de wachtrij worden overgeslagen.",
     "pauseTitle": "Automatisering pauzeren",
@@ -6272,25 +6272,25 @@
     "empty": {
       "event": {
         "actions": {
-          "calendarChanged": "Maak in de externe agendadienst die met Customermates is verbonden een agenda aan, bewerk of verwijder een agenda.",
-          "calendarEventChanged": "Maak in de externe agendadienst die met Customermates is verbonden een agenda-afspraak aan, bewerk of verwijder een agenda-afspraak.",
-          "chatUpdated": "Wijzig de naam, beschrijving of het type van een verbonden gesprek.",
-          "emailReceived": "Ontvang een nieuwe, niet-dubbele e-mail in een verbonden mailbox.",
-          "messageDeleted": "Verwijder een bericht bij de verbonden berichtenprovider.",
-          "messageReaction": "Voeg een reactie toe aan een bericht in een verbonden gesprek.",
-          "messageReceived": "Ontvang via een verbonden account een nieuw, niet-dubbel inkomend bericht.",
-          "messageUpdated": "Bewerk een bericht bij de verbonden berichtenprovider.",
+          "calendarChanged": "Maak in de externe agendadienst die aan Customermates is gekoppeld een agenda aan, of bewerk of verwijder er een.",
+          "calendarEventChanged": "Maak in de externe agendadienst die aan Customermates is gekoppeld een afspraak aan, of bewerk of verwijder er een.",
+          "chatUpdated": "Wijzig de naam, de beschrijving of het type van een gesprek in een gekoppeld account.",
+          "emailReceived": "Ontvang een nieuwe, niet-dubbele e-mail in een gekoppelde mailbox.",
+          "messageDeleted": "Verwijder een bericht in de gekoppelde berichtendienst.",
+          "messageReaction": "Voeg een reactie toe aan een bericht in een gekoppeld account.",
+          "messageReceived": "Ontvang via een gekoppeld account een nieuw, niet-dubbel inkomend bericht.",
+          "messageUpdated": "Bewerk een bericht in de gekoppelde berichtendienst.",
           "recordCreated": "Maak een record aan in Customermates: {entity}.",
           "recordDeleted": "Verplaats een record naar de prullenbak in Customermates: {entity}.",
           "recordRestored": "Herstel een record uit de prullenbak in Customermates: {entity}.",
           "recordUpdated": "Breng een echte wijziging aan in een record in Customermates: {entity}.",
-          "relationCreated": "Laat een LinkedIn-verbindingsverzoek accepteren via een verbonden account."
+          "relationCreated": "Laat een LinkedIn-verbindingsverzoek accepteren via een gekoppeld account."
         },
         "conditions": {
           "filters": "Het record moet ook aan elk ingesteld filter voldoen.",
           "filtersWithDeletion": "Ingestelde filters gelden voor aangemaakte en bijgewerkte records. Verwijderde records gebruiken hun momentopname van de verwijdering en omzeilen deze filters.",
-          "ownerAccess": "De eigenaar van de automatisering moet nog actief zijn en toegang hebben tot het verbonden account of record.",
-          "paused": "Activeer en sla deze automatisering op voordat je een gebeurtenis uitlokt.",
+          "ownerAccess": "De eigenaar van de automatisering moet nog actief zijn en toegang hebben tot het gekoppelde account of het record.",
+          "paused": "Schakel deze automatisering in en sla die op voordat je een gebeurtenis uitlokt.",
           "suppression": "Gebeurtenissen die door een geplande automatisering worden veroorzaakt, activeren geen geplande automatiseringen.",
           "unsaved": "Sla deze wijzigingen eerst op. Tot die tijd gebruiken gebeurtenissen de laatst opgeslagen configuratie.",
           "watchedFields": "Bij update-gebeurtenissen moet minstens één gevolgd veld echt wijzigen: {fields}."
@@ -6299,7 +6299,7 @@
         "instructionsLabel": "Manieren om deze automatisering te activeren"
       },
       "schedule": {
-        "activateFirst": "Activeer en sla de automatisering op voordat je Trigger testen gebruikt.",
+        "activateFirst": "Schakel de automatisering in en sla die op voordat je “Trigger testen” gebruikt.",
         "description": "De automatisering wordt volgens dit schema uitgevoerd:",
         "ownerOnly": "Alleen de eigenaar van de automatisering kan Trigger testen gebruiken. Het schema wordt nog steeds automatisch uitgevoerd zolang de automatisering actief is.",
         "saveFirst": "Sla deze wijzigingen op voordat je Trigger testen gebruikt.",
@@ -6309,26 +6309,26 @@
     },
     "never": "Nooit",
     "owner": "Eigenaar",
-    "ownerOnlyEdit": "Deze automatisering is voor jou alleen-lezen. Ze wordt alleen uitgevoerd als {owner}, die de automatisering kan bewerken of pauzeren. Bedrijfsbeheerders kunnen de automatisering alleen pauzeren of verwijderen.",
+    "ownerOnlyEdit": "Deze automatisering is voor jou alleen-lezen en wordt alleen uitgevoerd als {owner}. Die persoon kan de automatisering bewerken of pauzeren. Beheerders kunnen de automatisering alleen pauzeren of verwijderen.",
     "ownerPermissionReadOnly": "Met je rol kun je deze automatisering en de uitvoeringen bekijken, maar niet wijzigen of testen.",
     "ownerUnavailable": "Eigenaar niet beschikbaar",
-    "ownerUnavailableReadOnly": "Deze automatisering heeft geen beschikbare eigenaar en blijft daarom gepauzeerd en alleen-lezen. Een bedrijfsbeheerder kan de automatisering verwijderen.",
+    "ownerUnavailableReadOnly": "Deze automatisering heeft geen beschikbare eigenaar en blijft daarom gepauzeerd en alleen-lezen. Een beheerder kan de automatisering verwijderen.",
     "ranAs": "Uitgevoerd als {owner}",
     "readOnlyTitle": "Alleen-lezentoegang",
     "reviewWikiProposals": "Beoordelen",
     "runDetails": "Details van de uitvoering",
     "runNoTranscript": "Voor deze uitvoering is geen transcript beschikbaar.",
-    "runQueued": "Deze uitvoering staat in de wachtrij. Het transcript verschijnt zodra de assistent start.",
+    "runQueued": "Deze uitvoering staat in de wachtrij. Het transcript verschijnt zodra Mate start.",
     "runs": "Uitvoeringen",
     "runsLoadErrorDescription": "De uitvoeringsgeschiedenis kon niet worden geladen. Probeer het opnieuw.",
     "runsLoadErrorTitle": "Uitvoeringen konden niet worden geladen",
     "runStarting": "Deze uitvoering wordt gestart. Het transcript verschijnt zo meteen.",
     "testTrigger": "Trigger testen",
-    "testTriggerEnableFirst": "Activeer deze automatisering voordat je deze test.",
+    "testTriggerEnableFirst": "Schakel deze automatisering in voordat je die test.",
     "testTriggerEventUnavailable": "Gebeurtenistriggers hebben echte gebeurtenisgegevens nodig. Laat in je werkruimte een passende gebeurtenis plaatsvinden om deze automatisering te testen.",
     "testTriggerSaveFirst": "Sla je wijzigingen op voordat je deze automatisering test.",
     "testTriggerStarted": "Testuitvoering gestart.",
-    "testTriggerWarning": "Voer deze automatisering nu uit. Dit gebruikt je AI-tegoed en kan de acties uit de instructies uitvoeren.",
+    "testTriggerWarning": "Voer deze automatisering nu uit. Dit gebruikt je AI-credits en kan de acties uit de instructies uitvoeren.",
     "transcriptOwnerOnly": "Alleen {owner}, die deze automatisering heeft uitgevoerd, kan het volledige transcript openen.",
     "trigger": "Trigger",
     "triggerChangedFields": "Gewijzigde velden",
@@ -6355,19 +6355,19 @@
     "useSchedulePreset": "Overschakelen naar een voorinstelling"
   },
   "RoutineRunReason": {
-    "adminPaused": "Een werkruimtebeheerder heeft deze automatisering gepauzeerd",
+    "adminPaused": "Een beheerder heeft deze automatisering gepauzeerd",
     "agentAlreadyCompleted": "Deze uitvoering was al afgerond",
-    "agentAlreadyRunning": "De assistent was al bezig met een andere uitvoering",
-    "agentTurnConflict": "Een andere uitvoering had de assistent als eerste in beslag genomen",
-    "agentTurnFailed": "De assistent kon de uitvoering niet starten",
-    "agentTurnUncertain": "De assistent kon niet bevestigen dat de uitvoering was gestart",
+    "agentAlreadyRunning": "Mate was al bezig met een andere uitvoering",
+    "agentTurnConflict": "Een andere uitvoering had Mate als eerste in beslag genomen",
+    "agentTurnFailed": "Mate kon de uitvoering niet starten",
+    "agentTurnUncertain": "Mate kon niet bevestigen dat de uitvoering was gestart",
     "filtersNotMatched": "Het record voldeed niet aan de filters",
     "hourlyRunLimit": "De uurlimiet voor uitvoeringen is bereikt",
     "ownerInactive": "Het account van de eigenaar van de automatisering is niet meer actief",
     "ownerPaused": "De eigenaar heeft de automatisering gepauzeerd",
     "ownerUnavailable": "De eigenaar van de automatisering is niet meer beschikbaar",
     "planPaused": "De werkruimte is overgezet naar het Free-abonnement",
-    "platformPaused": "Customermates heeft AI-werk gepauzeerd; werkruimtebeheerders kunnen dit niet hervatten",
+    "platformPaused": "Customermates heeft AI-werk gepauzeerd; beheerders kunnen dit niet hervatten",
     "routineDisabled": "De automatisering was gepauzeerd",
     "startAbandoned": "De uitvoering is onderbroken voordat die startte",
     "startFailed": "De uitvoering kon niet worden gestart",
@@ -6377,21 +6377,21 @@
     "blocked": "Geblokkeerd",
     "failed": "Mislukt",
     "partial": "Gedeeltelijk",
-    "queued": "In wachtrij",
+    "queued": "In de wachtrij",
     "running": "Bezig",
     "skipped": "Overgeslagen",
     "succeeded": "Geslaagd"
   },
   "RoutineRunStopReason": {
     "cancelled": "De uitvoering is geannuleerd.",
-    "contentFilter": "De AI-provider heeft een deel van deze uitvoering geblokkeerd, dus er zijn geen verdere wijzigingen aangebracht.",
-    "contextLimit": "De uitvoering is gestopt omdat de context ook na compactie niet binnen de limiet van de modelprovider paste.",
-    "creditLimit": "De uitvoering is gestopt omdat het beschikbare Assistent-tegoed op was.",
+    "contentFilter": "De AI-aanbieder heeft een deel van deze uitvoering geblokkeerd, dus er zijn geen verdere wijzigingen aangebracht.",
+    "contextLimit": "De uitvoering is gestopt omdat de context ook na compactie niet binnen de limiet van de modelaanbieder paste.",
+    "creditLimit": "De uitvoering is gestopt omdat de beschikbare AI-credits op waren.",
     "hostedAiUnavailable": "Gehoste AI werd niet beschikbaar voordat de uitvoering kon worden afgerond.",
-    "policyBreach": "De AI-provider overschreed het gereserveerde tegoedbudget, dus de uitvoering is gestopt.",
-    "providerError": "De AI-provider gaf een fout terug voordat de uitvoering kon worden afgerond.",
+    "policyBreach": "De AI-aanbieder overschreed het gereserveerde creditbudget, dus de uitvoering is gestopt.",
+    "providerError": "De AI-aanbieder gaf een fout terug voordat de uitvoering kon worden afgerond.",
     "runCreditLimit": "De uitvoering is gestopt bij de limiet per uitvoering van {share, number, percent} van een Starter-tegoed.",
-    "turnError": "De assistent kon deze uitvoering niet voltooien."
+    "turnError": "Mate kon deze uitvoering niet voltooien."
   },
   "RoutinesCard": {
     "emptyBody": "Mate kan werken terwijl jij weg bent. Bijvoorbeeld: elke werkdagochtend de deals samenvatten die zijn verschoven, of een bedankmail opstellen wanneer er een is gewonnen.",
@@ -6432,7 +6432,7 @@
   "Runners": {
     "actions": "Opties voor {name}",
     "add": "Runner toevoegen",
-    "addDescription": "Geef de machine op waarop de runner draait. Je krijgt het token één keer; de runner gebruikt het om jouw agenttaken in deze werkruimte op te halen.",
+    "addDescription": "Geef de machine op waarop de runner draait. Je krijgt het token één keer; de runner gebruikt het om jouw agentuitvoeringen in deze werkruimte op te halen.",
     "addTitle": "Een runner toevoegen",
     "clientNames": {
       "claude": "Claude Code",
@@ -6440,30 +6440,30 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Je computers",
-    "description": "Met een runner draaien jouw agentstappen met je eigen Claude Code, Codex of Gemini CLI op je machine. Hij haalt de taken op van de automatiseringen waarvan jij de eigenaar bent, voert de CLI uit waarin je bent ingelogd en meldt het resultaat terug. Customermates ontvangt nooit je CLI-login.",
+    "description": "Met een runner draaien jouw agentstappen met je eigen Claude Code, Codex of Gemini CLI op je machine. De runner haalt de uitvoeringen op van de automatiseringen waarvan jij de eigenaar bent, start de CLI waarin je bent ingelogd en meldt het resultaat terug. Customermates ontvangt nooit je CLI-login.",
     "dockerDescription": "Draait dezelfde runner in een container. Koppel de loginmap van je CLI zodat die ingelogd blijft. Op macOS bewaart Claude Code de login in de Sleutelhanger: geef daar de API-sleutel of het token als variabele mee.",
     "dockerTitle": "Draaien met Docker",
     "empty": "Je hebt nog geen runner. Voeg er een toe om agentstappen met je eigen CLI uit te voeren.",
     "installDescription": "Vereist Node 24 en Claude Code, Codex of Gemini CLI, ingelogd op die machine.",
     "installTitle": "Draaien met Node",
-    "jobMinutes": "Tijdslimiet per taak",
-    "jobMinutesDescription": "Hoe lang één taak mag draaien voordat de runner hem stopt, van 10 tot 120 minuten. Taken die achter een lange taak wachten, wachten ook langer voordat ze met een time-out eindigen.",
-    "jobMinutesFor": "Tijdslimiet per taak op {name}",
-    "jobMinutesMeta": "tot {minutes} min per taak",
+    "jobMinutes": "Tijdslimiet per uitvoering",
+    "jobMinutesDescription": "Hoe lang één uitvoering mag duren voordat de runner die stopt, van 10 tot 120 minuten. Uitvoeringen die achter een lange uitvoering wachten, wachten ook langer voordat ze met een time-out eindigen.",
+    "jobMinutesFor": "Tijdslimiet per uitvoering op {name}",
+    "jobMinutesMeta": "tot {minutes} min per uitvoering",
     "jobMinutesValue": "{minutes} min",
     "noClients": "Geen CLI gevonden",
     "offline": {
-      "body": "Jouw agenttaken wachten, en de afgelopen 10 minuten heeft zich geen runner van jou verbonden die ze kan oppakken. Start je runner of controleer de machine waarop hij draait. Een taak die langer dan 15 minuten wacht, eindigt met een time-out.",
+      "body": "Jouw agentuitvoeringen wachten, en de afgelopen 10 minuten heeft geen runner van jou die ze kan oppakken verbinding gemaakt. Start je runner of controleer de machine waarop hij draait. Een uitvoering die langer dan 15 minuten wacht, eindigt met een time-out.",
       "title": "Je runner is offline"
     },
     "offlineSince": "Offline sinds {date}",
     "owner": "Toegevoegd door",
     "revoke": "Intrekken",
-    "revokeDescription": "{name} kan geen taken meer ophalen, en de taken die hij uitvoert of die op hem wachten eindigen als geannuleerd. Dit kan niet ongedaan worden gemaakt. Voeg een nieuwe runner toe om de machine opnieuw te verbinden.",
+    "revokeDescription": "{name} kan geen uitvoeringen meer ophalen. Uitvoeringen die nu op deze runner lopen of erop wachten, eindigen als geannuleerd. Dit kan niet ongedaan worden gemaakt. Voeg een nieuwe runner toe om de machine opnieuw te koppelen.",
     "revokeTitle": "Deze runner intrekken?",
-    "sending": "Verzenden toestaan",
-    "sendingFor": "Verzenden toestaan op {name}",
-    "sendingOffMeta": "verzenden uit",
+    "sending": "Versturen toestaan",
+    "sendingFor": "Versturen toestaan op {name}",
+    "sendingOffMeta": "versturen uit",
     "startCommand": "Startopdracht",
     "startCommandCopied": "Startopdracht gekopieerd. Die leest het runner-token uit CUSTOMERMATES_RUNNER_TOKEN.",
     "status": {
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner ingetrokken",
     "tokenCreated": "Runner toegevoegd. Kopieer het token nu, het wordt maar één keer getoond.",
     "tokenLabel": "Runner-token",
-    "tokenWarning": "Iedereen met dit token kan jouw runnertaken in deze werkruimte ophalen. Trek de runner in als het token uitlekt.",
+    "tokenWarning": "Iedereen met dit token kan jouw uitvoeringen voor de runner in deze werkruimte ophalen. Trek de runner in als het token uitlekt.",
     "withheld": "Je rol mag runners niet zien, dus hier staan er geen."
   },
   "ScheduleMeeting": {
@@ -6487,7 +6487,7 @@
       "noCalendar": "Koppel een Google- of Microsoft-agenda onder Kanalen & agenda's om afspraken te plannen."
     },
     "cancelAction": "Afspraak annuleren",
-    "cancelConfirmDescription": "Google of Outlook annuleert de afspraak voor alle deelnemers en brengt hen op de hoogte. Dit kan niet ongedaan worden gemaakt.",
+    "cancelConfirmDescription": "Google of Outlook annuleert de afspraak voor alle deelnemers en stuurt hun een melding. Dit kan niet ongedaan worden gemaakt.",
     "cancelConfirmTitle": "Deze afspraak annuleren?",
     "cancelDone": "Afspraak geannuleerd",
     "created": "Afspraak gepland",
@@ -6607,8 +6607,8 @@
     "alt": "{area} in de voorbeeldwerkruimte, met demogegevens",
     "captions": {
       "agents": "Waar agentstappen draaien: Mate, je eigen sleutel of je eigen computer",
-      "automations": "Automatiseringen en routines die vanzelf lopen",
-      "calendar": "Data uit je records in één agenda",
+      "automations": "Automatiseringen die vanzelf lopen",
+      "calendar": "Datums uit je records in één agenda",
       "clientOverview": "Elke klant met status en eigenaar in één oogopslag",
       "clients": "Elke klant met het werk dat je voor die klant doet",
       "dashboard": "Widgets op basis van de eigen lijsten en velden van de werkruimte",
@@ -6749,7 +6749,7 @@
     "trialEnds": "Proefperiode eindigt"
   },
   "SubscriptionExpiredView": {
-    "administratorRequiredDescription": "Een bedrijfsbeheerder moet het abonnement herstellen. Probeer het opnieuw nadat die dat heeft gedaan, of neem contact op met ons supportteam voor hulp.",
+    "administratorRequiredDescription": "Een beheerder moet het abonnement herstellen. Probeer het opnieuw nadat die dat heeft gedaan, of neem contact op met ons supportteam voor hulp.",
     "contactSupportCta": "Contact opnemen met support",
     "manualEnterpriseBillingDescription": "Je Enterprise-werkruimte wordt handmatig gefactureerd. Neem contact op met ons supportteam om de toegang te herstellen en probeer het daarna opnieuw.",
     "retry": "Opnieuw proberen",
@@ -6768,7 +6768,7 @@
     "signoff": "Met vriendelijke groet,\nBen",
     "subject": "Je account is inactief: we helpen je graag de toegang te herstellen",
     "subjectNamed": "Je toegang tot “{workspace}” is inactief: we helpen je graag die te herstellen",
-    "title": "Abonnement geïnactiveerd"
+    "title": "Abonnement gedeactiveerd"
   },
   "TemplatePages": {
     "breadcrumbHome": "Home",
@@ -6838,7 +6838,7 @@
     "ruleAgent": "Draait via je agent",
     "ruleDueAfter": "{days, plural, one {Vervalt na # dag} other {Vervalt na # dagen}}",
     "ruleDueSame": "Vervalt dezelfde dag",
-    "ruleEngine": "Automatiseringsregel",
+    "ruleEngine": "Automatisering",
     "rulesTitle": "Opvolgregels",
     "searchLabel": "Zoek sjablonen",
     "searchPlaceholder": "Zoek op taak of beroep",
@@ -6992,7 +6992,7 @@
     "dismiss": "Heb je vragen of wil je een persoonlijke rondleiding? Beantwoord dan gewoon deze e-mail. Je antwoord komt direct in mijn inbox terecht.",
     "greeting": "Hoi {firstName},",
     "planNote": "Je proefperiode bevat alles uit het Pro-abonnement, dus je kunt meteen de volledige berichtenervaring uitproberen.",
-    "signoff": "Groeten,\nBen",
+    "signoff": "Met vriendelijke groet,\nBen",
     "subject": "Welkom bij Customermates",
     "title": "Welkom bij je proefperiode"
   },
@@ -7103,7 +7103,7 @@
     "formattingLocaleHint": "Bepaalt hoe getallen, datums en valuta worden opgemaakt."
   },
   "VerifyEmail": {
-    "expiry": "De code is {minutes} minuten geldig. Voer hem in de browser in waarin je je hebt aangemeld.",
+    "expiry": "De code is {minutes} minuten geldig. Voer hem in de browser in waarin je je hebt geregistreerd.",
     "intro": "Voer deze code in Customermates in om je e-mailadres te bevestigen:",
     "securityNotice": "Als je dit verzoek niet zelf hebt gedaan, kun je dit bericht gerust negeren en verwijderen.",
     "subject": "{code} is je bevestigingscode voor Customermates",
@@ -7131,7 +7131,7 @@
       "processing": "Wordt verzonden",
       "success": "Bezorgd"
     },
-    "entity": "Element",
+    "entity": "Record",
     "event": "Gebeurtenis",
     "eventPayload": "Payload van gebeurtenis",
     "resend": "Opnieuw versturen",
@@ -7141,18 +7141,18 @@
     "url": "URL"
   },
   "WebhookModal": {
-    "allAccessibleTypes": "Alle toegankelijke typen",
+    "allAccessibleTypes": "Alle toegankelijke lijsten",
     "bodyTemplateDescription": "Optionele JSON-sjabloon voor de body van het verzoek, voor ontvangers die een vaste structuur verwachten. Laat leeg om de standaardenvelop van de gebeurtenis te versturen.",
     "currentUser": "Huidige gebruiker",
     "disabled": "Uitgeschakeld",
     "enabled": "Ingeschakeld",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
     "newTitle": "Nieuwe webhook",
-    "ownerHelp": "Elke webhook heeft een eigenaar, eerst het lid dat hem heeft gemaakt. Elke levering volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de workspace verlaat of de toegang verliest.",
+    "ownerHelp": "Elke webhook heeft een eigenaar, in het begin het lid dat hem heeft aangemaakt. Elke bezorging volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de werkruimte verlaat of de toegang verliest.",
     "paused": "Gepauzeerd",
-    "pausedOwnerAccessLost": "Deze webhook is gepauzeerd omdat de eigenaar de gegevens van een van zijn gebeurtenissen niet meer kan lezen. Zet hem weer aan om hem over te nemen: leveringen volgen dan jouw toegang.",
-    "pausedOwnerInactive": "Deze webhook is gepauzeerd omdat de eigenaar geen actief lid van deze workspace meer is. Zet hem weer aan om hem over te nemen: leveringen volgen dan jouw toegang.",
-    "pausedTriggerFieldDeleted": "Deze webhook is gepauzeerd omdat het veld dat hem activeerde is verwijderd. Kies een nieuwe trigger en zet hem daarna weer aan.",
+    "pausedOwnerAccessLost": "Deze webhook is gepauzeerd omdat de eigenaar de gegevens van een van de gebeurtenissen niet meer kan lezen. Schakel hem weer in om hem over te nemen: bezorgingen volgen dan jouw toegang.",
+    "pausedOwnerInactive": "Deze webhook is gepauzeerd omdat de eigenaar geen actief lid van deze werkruimte meer is. Schakel hem weer in om hem over te nemen: bezorgingen volgen dan jouw toegang.",
+    "pausedTriggerFieldDeleted": "Deze webhook is gepauzeerd omdat het veld dat hem activeerde is verwijderd. Kies een nieuwe trigger en schakel hem daarna weer in.",
     "recordOwner": "Eigenaar van recordtoegang",
     "recordOwnerHelp": "Bezorgingen van records gebruiken de huidige rechten van dit lid. Alleen een beheerder kan een andere eigenaar kiezen. Filters gelden op het moment dat een record wijzigt; verwijderde records passen geen filters toe.",
     "secretDescription": "Optioneel geheim waarmee een HMAC-SHA256-handtekening wordt gegenereerd die in de X-Webhook-Signature-header wordt meegestuurd. Controleer door de body van het verzoek met dit geheim te hashen met HMAC-SHA256 en het resultaat te vergelijken met de waarde in de header.",
@@ -7174,7 +7174,7 @@
     "emptyBodyReadOnly": "Er zijn nog geen Kennisbank-pagina's aangemaakt.",
     "emptyTitle": "Je Kennisbank is leeg",
     "graph": {
-      "canvasLabel": "Kaart van de Kennisbank-pagina's en hun koppelingen",
+      "canvasLabel": "Kaart van de Kennisbankpagina's en hun koppelingen",
       "filter": {
         "all": "Alle pagina's",
         "knowledge": "Kennis",
@@ -7183,8 +7183,8 @@
       },
       "fit": "Kaart in het venster passen",
       "label": "Kaart van de Kennisbank",
-      "legend": "Grotere cirkels zijn pagina's waarnaar meer pagina's verwijzen. Klik op een pagina om haar te openen.",
-      "legendEdit": "Grotere cirkels zijn pagina's waarnaar meer pagina's verwijzen. Klik op een pagina om haar te openen, sleep haar om haar op haar plek vast te zetten.",
+      "legend": "Grotere cirkels zijn pagina's waarnaar meer pagina's verwijzen. Klik op een pagina om die te openen.",
+      "legendEdit": "Grotere cirkels zijn pagina's waarnaar meer pagina's verwijzen. Klik op een pagina om die te openen, of sleep een pagina naar een plek om die daar vast te zetten.",
       "linkedPages": "Gekoppelde pagina's",
       "linksFailed": "De koppelingen van deze pagina konden niet worden geladen.",
       "listsUsed": "Gebruikte lijsten",
@@ -7194,7 +7194,7 @@
       "noMatches": "Geen pagina past bij het filter.",
       "pin": "Vastzetten op de kaart",
       "search": "Pagina zoeken",
-      "syncing": "Links worden nog ingelezen. Laad de pagina opnieuw om ze allemaal te zien.",
+      "syncing": "Koppelingen worden nog ingelezen. Laad de pagina opnieuw om ze allemaal te zien.",
       "truncated": "De eerste {count} pagina's worden getoond. Zoek en druk op Enter om een andere pagina te openen.",
       "unpin": "Losmaken"
     },
@@ -7376,10 +7376,10 @@
       "title": "Je toegang is gedeactiveerd"
     },
     "join": {
-      "action": "Deelnemen aan werkruimte",
+      "action": "Lid worden van werkruimte",
       "body": "Een beheerder keurt je verzoek goed voordat je toegang krijgt. Je andere werkruimtes blijven zoals ze zijn.",
-      "title": "Deelnemen aan deze werkruimte",
-      "titleNamed": "Deelnemen aan {workspace}"
+      "title": "Lid worden van deze werkruimte",
+      "titleNamed": "Lid worden van {workspace}"
     },
     "member": {
       "action": "Werkruimte openen",
@@ -7397,7 +7397,7 @@
   },
   "WorkspaceMembership": {
     "left": "Vertrokken",
-    "leftNotice": "{name} heeft deze werkruimte verlaten. Deze persoon kan met een uitnodigingslink opnieuw vragen om deel te nemen, en een beheerder moet het verzoek goedkeuren."
+    "leftNotice": "{name} heeft deze werkruimte verlaten. Deze persoon kan met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet het verzoek goedkeuren."
   },
   "WorkspaceMenu": {
     "inviteMembers": "Leden uitnodigen",
@@ -7412,7 +7412,7 @@
     "cta": "Inloggen",
     "greeting": "Hoi {firstName},",
     "otherWorkspaces": "Je account en je andere werkruimtes blijven zoals ze zijn, dus je kunt gewoon blijven inloggen zoals altijd.",
-    "rejoin": "Heb je weer toegang nodig? Dan kun je met een uitnodigingslink opnieuw vragen om deel te nemen aan “{workspace}”. Een beheerder moet je verzoek goedkeuren.",
+    "rejoin": "Heb je weer toegang nodig? Dan kun je met een uitnodigingslink opnieuw vragen om lid te worden van “{workspace}”. Een beheerder moet je verzoek goedkeuren.",
     "subject": "Je bent verwijderd uit “{workspace}”",
     "title": "Toegang tot werkruimte beëindigd"
   },
@@ -7434,14 +7434,14 @@
       "title": "Huisstijl"
     },
     "create": "Werkruimte aanmaken",
-    "createDescription": "Een nieuwe werkruimte begint leeg, met eigen records, Kennisbank, leden en verbindingen.",
+    "createDescription": "Een nieuwe werkruimte begint leeg, met eigen records, Kennisbank, leden en koppelingen.",
     "current": "Huidig",
     "dangerZone": "Gevarenzone",
     "delete": "Werkruimte verwijderen",
     "deleteBlocked": {
       "billingActive": "Deze werkruimte heeft nog een abonnement dat kan worden gefactureerd of hervat. Zeg het op en wacht tot het afloopt, of neem contact op met support.",
-      "checkoutPending": "Voor deze werkruimte loopt een afrekening. Annuleer die of wacht tot ze klaar is, en verwijder daarna de werkruimte.",
-      "invoiced": "Werkruimtes met een abonnement op factuur worden via support afgesloten. Neem contact op met support om deze werkruimte te verwijderen.",
+      "checkoutPending": "Er loopt een betaling voor deze werkruimte. Annuleer die of wacht tot die klaar is, en verwijder daarna de werkruimte.",
+      "invoiced": "Werkruimtes met een abonnement op factuur worden via support gesloten. Neem contact op met support om deze werkruimte te verwijderen.",
       "notAdmin": "Alleen een beheerder kan deze werkruimte verwijderen.",
       "notCreator": "Alleen de beheerder die deze werkruimte heeft aangemaakt, kan die verwijderen.",
       "platformOperator": "Als deze werkruimte wordt verwijderd, blijft er geen Customermates-platformoperator met een actief account over. Verwijderen is hier dus niet mogelijk. Neem contact op met Customermates-support."
@@ -7456,15 +7456,15 @@
       "title": "Kies een abonnement voor {name}"
     },
     "leave": "Werkruimte verlaten",
-    "leaveConfirmDescription": "Je verliest de toegang tot de records, Kennisbank en verbindingen, en je API-sleutels en MCP-verbindingen ervoor werken niet meer. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om deel te nemen, en een beheerder moet je verzoek goedkeuren.",
+    "leaveConfirmDescription": "Je verliest de toegang tot de records, de Kennisbank en de koppelingen, en je API-sleutels en MCP-verbindingen voor deze werkruimte werken niet meer. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveConfirmTitle": "{name} verlaten?",
     "leaveDescription": "Verwijder jezelf uit deze werkruimte. Je andere werkruimtes blijven zoals ze zijn.",
-    "leaveInactiveConfirmDescription": "Je toegang tot deze werkruimte is gedeactiveerd, en een beheerder van deze werkruimte kan die opnieuw activeren. Verlaten is definitief: een latere heractivering brengt je niet terug. Je API-sleutels en MCP-verbindingen ervoor worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om deel te nemen, en een beheerder moet je verzoek goedkeuren.",
+    "leaveInactiveConfirmDescription": "Je toegang tot deze werkruimte is gedeactiveerd, en een beheerder van deze werkruimte kan die opnieuw activeren. Verlaten is definitief: een latere heractivering brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveNamed": "{name} verlaten",
-    "leaveNoAdminConfirmDescription": "Het abonnement van deze werkruimte is beëindigd en de toegang van alle leden is gedeactiveerd. Alleen ons supportteam kan die herstellen. Verlaten is definitief: herstelde toegang brengt je niet terug. Je API-sleutels en MCP-verbindingen ervoor worden verwijderd. Om terug te komen heb je een uitnodigingslink nodig en een beheerder die je verzoek goedkeurt, en deze werkruimte heeft op dit moment geen actieve beheerder.",
-    "leavePausedConfirmDescription": "Je toegang is alleen gepauzeerd en komt terug zodra deze werkruimte een betaald abonnement kiest. Verlaten is definitief: een latere upgrade brengt je niet terug. Je API-sleutels en MCP-verbindingen ervoor worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om deel te nemen, en een beheerder moet je verzoek goedkeuren.",
+    "leaveNoAdminConfirmDescription": "Het abonnement van deze werkruimte is beëindigd en de toegang van alle leden is gedeactiveerd. Alleen ons supportteam kan die herstellen. Verlaten is definitief: herstelde toegang brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen heb je een uitnodigingslink nodig en een beheerder die je verzoek goedkeurt, en deze werkruimte heeft op dit moment geen actieve beheerder.",
+    "leavePausedConfirmDescription": "Je toegang is alleen gepauzeerd en komt terug zodra deze werkruimte een betaald abonnement kiest. Verlaten is definitief: een latere upgrade brengt je niet terug. Je API-sleutels en MCP-verbindingen voor deze werkruimte worden verwijderd. Om terug te komen kun je met een uitnodigingslink opnieuw vragen om lid te worden, en een beheerder moet je verzoek goedkeuren.",
     "leaveShort": "Verlaten",
-    "listDescription": "Elke werkruimte waar je bij hoort. Elk heeft eigen records, leden, API-sleutels en verbindingen.",
+    "listDescription": "Elke werkruimte waar je lid van bent. Elke werkruimte heeft eigen records, leden, API-sleutels en koppelingen.",
     "memberCount": "{count, plural, one {# lid} other {# leden}}",
     "nameDescription": "Iedereen in deze werkruimte ziet deze naam in het werkruimtemenu.",
     "nameLabel": "Naam van werkruimte",
@@ -7473,8 +7473,8 @@
     "publicLinks": {
       "activeCount": "{count, plural, =0 {Geen openbare link actief} one {# openbare link is actief} other {# openbare links zijn actief}}",
       "allowed": "Openbare links toegestaan",
-      "blocked": "Openbare links uitgezet",
-      "description": "Leden wier rol mag publiceren, kunnen een dashboard of lijstweergave delen via een link die iedereen zonder in te loggen kan openen. Als je dit uitzet, stoppen alle openbare links in één keer.",
+      "blocked": "Openbare links uitgeschakeld",
+      "description": "Leden wier rol mag publiceren, kunnen een dashboard of lijstweergave delen via een link die iedereen zonder in te loggen kan openen. Als je dit uitschakelt, stoppen alle openbare links in één keer.",
       "offCount": "{count, plural, =0 {Geen openbare links} one {# link staat op pauze tot je openbare links weer toestaat} other {# links staan op pauze tot je openbare links weer toestaat}}",
       "title": "Openbare links toestaan"
     },
@@ -7527,7 +7527,7 @@
         "records": "{count, plural, =0 {Geen records toegevoegd} one {# record toegevoegd} other {# records toegevoegd}}",
         "views": "{count, plural, =0 {Geen weergaven ingericht} one {# weergave ingericht} other {# weergaven ingericht}}"
       },
-      "title": "Je workspace wordt gebouwd"
+      "title": "Je werkruimte wordt gebouwd"
     },
     "empty": {
       "action": "Beginnen met een lege werkruimte",
@@ -7621,7 +7621,7 @@
         "yes": "Ja"
       },
       "subtitle": "Er wordt niets gebouwd voordat je bevestigt.",
-      "title": "Je workspace, klaar om te bouwen",
+      "title": "Je werkruimte, klaar om te bouwen",
       "tryAgain": "Opnieuw proberen"
     },
     "questions": {
