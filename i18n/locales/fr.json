@@ -812,7 +812,7 @@
       "copyLink": "Copier le lien",
       "copyTable": "Copier le tableau",
       "deleteChat": "Supprimer le chat",
-      "deleteChatBody": "Cette action supprime définitivement les messages, les approbations et les actions de Mate dans ce chat. Les données d’utilisation et de facturation de l’IA ainsi que les enregistrements créés via le chat sont conservés. Les e-mails d’assistance déjà envoyés ne sont pas rappelés.",
+      "deleteChatBody": "Cette action supprime définitivement les messages, les approbations et le journal des actions de Mate de ce chat. Les données d’utilisation et de facturation de l’IA ainsi que les enregistrements créés via le chat sont conservés. Les e-mails d’assistance déjà envoyés ne sont pas rappelés.",
       "deleteChatTitle": "Supprimer définitivement ce chat ?",
       "deletePermanently": "Supprimer définitivement",
       "downloadFile": "Télécharger le fichier",
@@ -1322,8 +1322,8 @@
       "runtime": {
         "free": "Gratuit · étapes fixes",
         "mate": "Mate · agent IA",
-        "ownKey": "Clé de fournisseur · agent",
-        "runner": "Runner personnel · agent"
+        "ownKey": "Votre clé · agent",
+        "runner": "Votre runner · agent"
       },
       "settingsTab": "Paramètres",
       "stepActions": "Actions de l’étape",
@@ -1764,7 +1764,7 @@
         "inbox": "messages, e-mail, courriel, conversations, discussions, boîte de réception unifiée, messages privés, messages LinkedIn, WhatsApp",
         "knowledgeBase": "wiki, notes, fiches, articles, documentation, playbook, manuel, procédures, infos entreprise",
         "notifications": "alertes, cloche, rappels, non lues, marquer comme lu, nouveautés",
-        "routines": "automatisations, planifications, tâches récurrentes, workflows, déclencheurs, règles d’automatisation",
+        "routines": "routines, automatisations, planifications, tâches récurrentes, workflows, déclencheurs, règles d’automatisation",
         "settings": "préférences, options, compte, espace de travail",
         "trash": "éléments supprimés, corbeille, restaurer, annuler la suppression"
       },
@@ -1961,7 +1961,7 @@
       "agentJobCursorInvalid": "Ce lien de page des exécutions d’agent n’est plus valide. Rechargez les exécutions et réessayez.",
       "agentJobNotFound": "L’ID de cette exécution d’agent est introuvable ou inaccessible.",
       "agentLimitReached": "Il ne reste pas assez de crédits IA pour lancer une autre demande.",
-      "agentModelUnavailable": "Ce modèle n’est pas disponible pour Mate.",
+      "agentModelUnavailable": "Ce modèle n’est pas disponible. Choisissez-en un autre.",
       "agentOwnKeyPlanRequired": "L’exécution d’agents avec votre propre clé de fournisseur est incluse dans les formules payantes. Changez de formule pour ajouter une clé.",
       "agentProviderKeyInvalid": "Le fournisseur n’a pas accepté cette clé. Vérifiez que vous avez copié la clé en entier et qu’elle est active.",
       "agentProviderKeyNotFound": "Cette clé de fournisseur est introuvable dans cet espace de travail.",
@@ -1972,7 +1972,7 @@
       "agentRunnerNotFound": "Ce runner est introuvable dans cet espace de travail.",
       "agentRuntimeUnavailable": "Cette façon d’exécuter des agents n’est pas disponible pour cet espace de travail pour le moment.",
       "agentServiceUnavailable": "L’IA hébergée est temporairement indisponible. Veuillez réessayer plus tard.",
-      "agentTurnAlreadyRunning": "Une autre demande à Mate est déjà en cours.",
+      "agentTurnAlreadyRunning": "Mate travaille encore sur une autre demande. Attendez qu’il ait terminé.",
       "apiKeyMaxExpiration": "L’expiration d’une clé API ne peut pas dépasser 365 jours.",
       "apiKeyMinExpiration": "L’expiration d’une clé API doit être d’au moins 1 jour.",
       "apiKeyNameLength": "Le nom d’une clé API doit comporter entre 1 et 255 caractères.",
@@ -2164,7 +2164,7 @@
       "routineNotFound": "ID d’automatisation introuvable ou inaccessible.",
       "routineOwnerIneligible": "Le propriétaire de l’automatisation doit être un membre actif de cet espace de travail.",
       "routineRunCursorInvalid": "Ce lien de page de l’historique des exécutions n’est plus valide. Rechargez l’historique et réessayez.",
-      "routineRunNotOwner": "Seule la personne qui possède cette automatisation peut l’exécuter, car elle consomme ses crédits IA.",
+      "routineRunNotOwner": "Seul le propriétaire de cette automatisation peut l’exécuter, car elle consomme ses crédits IA.",
       "routineRunNowRequiresSchedule": "Seules les automatisations planifiées peuvent être testées manuellement.",
       "routineScheduleInvalid": "Cette planification n’est pas une expression cron valide.",
       "routineScheduleRequired": "Choisissez une planification ou une date unique pour cette automatisation.",
@@ -2207,7 +2207,7 @@
       "unipileServiceUnavailable": "Le service de messagerie est temporairement indisponible. Réessayez dans un instant.",
       "unipileUnknown": "Un problème est survenu entre Customermates et le fournisseur. Réessayer tel quel ne devrait pas aider ; contactez l’assistance si cela se reproduit.",
       "untrustedMarkerInInput": "Cette valeur contient un marqueur de contenu non fiable copié depuis un résultat d’outil. Envoyez la valeur sans les marqueurs.",
-      "userInactive": "Votre compte est inactif. Contactez un administrateur de l’espace de travail.",
+      "userInactive": "Votre compte est inactif dans cet espace de travail. Demandez à un administrateur de le réactiver.",
       "userNotFound": "ID de membre introuvable ou inaccessible.",
       "userPlatformOperatorStatusForbidden": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas être désactivé ici. Contactez l’assistance Customermates.",
       "userRoleRequired": "Ce membre n’a pas encore de rôle. Choisissez un rôle avec la modification.",
@@ -2453,10 +2453,10 @@
         "isNull": "est vide",
         "lt": "<",
         "lte": "≤",
-        "notEquals": "Est différent de",
+        "notEquals": "est différent de",
         "notIn": "hors de",
         "notInLastDays": "plus ancien que",
-        "startsWith": "Commence par"
+        "startsWith": "commence par"
       },
       "palette": {
         "activeGroup": "Filtres actifs",
@@ -3472,7 +3472,7 @@
   "DocsSidebar": {
     "apiKeys": "Clés API",
     "appAgents": "Agents",
-    "appAssistant": "Assistant",
+    "appAssistant": "Mate",
     "appAutomations": "Automatisations",
     "appCalendar": "Calendrier",
     "appCompany": "Entreprise",
@@ -3639,9 +3639,9 @@
     "contactSupport": "Veuillez réessayer. Si le problème persiste, contactez l’assistance.",
     "ctaLabel": "Retour à l’accueil",
     "demoModeError": "L’enregistrement, la suppression et la modification de données ne sont pas disponibles en mode démo. <link>Commencez gratuitement</link> pour accéder à toutes les fonctionnalités.",
-    "invalidInviteLink": "Le lien d’invitation utilisé n’est pas valide ou a peut-être été modifié. Contactez votre administrateur pour obtenir un nouveau lien valide et poursuivre votre inscription.",
+    "invalidInviteLink": "Le lien d’invitation utilisé n’est pas valide ou a peut-être été modifié. Demandez un nouveau lien d’invitation à un administrateur de l’espace de travail pour poursuivre votre inscription.",
     "invalidOnboardingIntent": "Ce lien d’intégration n’est pas valide. Revenez à l’intégration ou rouvrez le lien d’invitation d’origine.",
-    "inviteLinkExpired": "Le lien d’invitation que vous avez utilisé a expiré et ne peut plus servir. Contactez votre administrateur pour qu’il vous génère un nouveau lien et terminez la configuration de votre compte.",
+    "inviteLinkExpired": "Le lien d’invitation que vous avez utilisé a expiré et ne peut plus servir. Demandez un nouveau lien d’invitation à un administrateur de l’espace de travail pour terminer la configuration de votre compte.",
     "newVersion": "Une nouvelle version de Customermates est disponible. Rechargez la page, puis réessayez.",
     "onboardingSessionExpired": "Cette session d’intégration a expiré. Rouvrez le lien d’invitation d’origine ou choisissez à nouveau comment commencer.",
     "reload": "Recharger",
@@ -3743,10 +3743,10 @@
     "sendTo": "Envoyer à"
   },
   "InactiveCard": {
-    "body": "Une fois votre accès réactivé, actualisez cette page pour continuer.",
+    "body": "Une fois votre accès réactivé, rechargez cette page pour continuer.",
     "otherWorkspaces": "Vos autres espaces de travail restent inchangés. Passez à l’un d’eux depuis le menu de l’espace de travail.",
     "subtitle": "Un administrateur de cet espace de travail peut le réactiver",
-    "supportBody": "L’accès de tous les membres de cet espace de travail est désactivé, y compris celui de tous les administrateurs, par exemple parce que son abonnement a pris fin. Personne ne peut renouveler l’abonnement ni réactiver des membres depuis l’espace de travail. Contactez notre assistance pour rétablir l’accès, puis actualisez cette page.",
+    "supportBody": "L’accès de tous les membres de cet espace de travail est désactivé, y compris celui de tous les administrateurs, par exemple parce que son abonnement a pris fin. Personne ne peut renouveler l’abonnement ni réactiver des membres depuis l’espace de travail. Contactez notre assistance pour rétablir l’accès, puis rechargez cette page.",
     "supportSubtitle": "Seule notre assistance peut le rétablir",
     "title": "Votre accès à {workspace} est inactif"
   },
@@ -3886,15 +3886,15 @@
       "people": "Personnes",
       "title": "Paramètres de la conversation",
       "tooltip": "Gérer la visibilité et les personnes",
-      "visibilityHint": "Les conversations privées ne sont visibles que par vous. Le partage vers le CRM rend uniquement cette conversation visible par toute votre équipe.",
+      "visibilityHint": "Les conversations privées ne sont visibles que par vous. Le partage avec l’équipe rend uniquement cette conversation visible par toute votre équipe.",
       "visibilityTitle": "Partager avec l’équipe"
     },
-    "shareToCrmActive": "Partagée vers le CRM, visible par toute votre équipe",
+    "shareToCrmActive": "Partagée, visible par toute votre équipe",
     "shareToCrmPermissionDenied": "Votre autorisation pour la boîte de réception a changé. Vous ne pouvez plus modifier la visibilité de cette conversation.",
     "shareToCrmPrivate": "Conversation privée",
     "shareToCrmPrivateToast": "La conversation est désormais privée",
     "shareToCrmShared": "Conversation partagée",
-    "shareToCrmSharedToast": "Partagée vers le CRM",
+    "shareToCrmSharedToast": "La conversation est désormais partagée avec votre équipe",
     "shareToCrmUpdateFailed": "Impossible de mettre à jour la visibilité",
     "shareToCrmViaAccount": "Ce compte est partagé avec votre équipe, toutes ses conversations sont donc visibles",
     "showQuotedText": "Afficher le texte cité",
@@ -5306,7 +5306,7 @@
         "share": "Les partager par lien, comme celle-ci"
       },
       "body": "Créez un espace de travail Customermates pour télécharger {count, plural, =0 {des listes comme celle-ci} one {cet enregistrement} other {ces # enregistrements}} en Excel ou JSON.",
-      "cta": "Commencer l’essai",
+      "cta": "Essai gratuit",
       "label": "Exporter",
       "title": "Télécharger cette liste"
     },
@@ -5670,7 +5670,7 @@
         "widgetCount": "{count, plural, one {Le widget {consumers} compte les enregistrements au lieu de mesurer {target}.} other {# widgets comptent les enregistrements au lieu de mesurer {target} : {consumers}.}}",
         "widgetTrashed": "{count, plural, one {Le widget {consumers} est déplacé dans la Corbeille avec {target}.} other {# widgets sont déplacés dans la Corbeille avec {target} : {consumers}.}}"
       },
-      "configureActions": "Actions de Configurer",
+      "configureActions": "Actions du modèle de données",
       "deleteColumn": "Supprimer la colonne",
       "deleteColumnMessage": "La colonne d’enregistrements liés {name} est retirée de {list}.",
       "deleteColumnTitle": "Supprimer la colonne {name} ?",
