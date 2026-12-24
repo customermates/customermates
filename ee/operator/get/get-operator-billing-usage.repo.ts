@@ -16,4 +16,8 @@ export abstract class GetOperatorBillingUsageRepo {
   abstract readWorkspaceMeasurementsUnscoped(
     workspaces: ReadonlyArray<{ companyId: string; createdAt: Date }>,
   ): Promise<Map<string, WorkspaceMeasurementRow>>;
+  abstract countAccountsWithoutWorkspaceUnscoped(args: {
+    from: Date;
+    before: Date;
+  }): Promise<{ total: number; confirmed: number }>;
 }

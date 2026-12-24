@@ -19,6 +19,7 @@ const { workspaceActivation } = await import("../workspace-measurement");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companyIds: string[] = [];
+const loginIds: string[] = [];
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 async function workspace(createdAt: Date) {
@@ -69,6 +70,7 @@ function read(companyId: string, createdAt: Date) {
 
 afterAll(async () => {
   await runWithoutTenant(() => prisma.company.deleteMany({ where: { id: { in: companyIds } } }));
+  await runWithoutTenant(() => prisma.authUser.deleteMany({ where: { id: { in: loginIds } } }));
   await prisma.$disconnect();
 });
 
@@ -149,6 +151,72 @@ describeDatabase("operator workspace measurement read", { timeout: 120_000 }, ()
     const row = (await read(companyId, createdAt)).get(companyId);
 
     expect(row?.changeInSecondWeekAt).toBeNull();
+  });
+
+  it("reads where the owner's onboarding stands and tells the setup's example records from later ones", async () => {
+    const createdAt = new Date(Date.now() - 3 * DAY_MS);
+    const { companyId, userId } = await workspace(createdAt);
+    const at = (days: number) => new Date(createdAt.getTime() + days * DAY_MS);
+    const interview = { reachedQuestion: "charge", followUps: "completed", plan: "completed" };
+    await runWithoutTenant(async () => {
+      await prisma.workspaceSetup.create({
+        data: { companyId, userId, status: "completed", interview, finishedAt: at(0.1) },
+      });
+      await prisma.user.update({
+        where: { id: userId },
+        data: {
+          onboardingWikiStepCompletedAt: at(0.2),
+          onboardingWizardProgress: { step: "channel", inviteTab: "link" },
+        },
+      });
+    });
+    await record(companyId, userId, "record.created", at(0.05));
+
+    const built = (await read(companyId, createdAt)).get(companyId);
+    if (!built) throw new Error("expected the workspace measurement");
+
+    expect(built).toMatchObject({
+      setupStepCompletedAt: at(0.2),
+      savedWizardStep: "channel",
+      setup: { status: "completed", interview, finishedAt: at(0.1) },
+      lastRecordCreatedAt: at(0.05),
+    });
+    expect(workspaceActivation({ row: built, createdAt, now: new Date() })).toMatchObject({
+      onboardingStep: "channel",
+      ownRecordCreated: false,
+    });
+
+    await record(companyId, userId, "record.created", at(1));
+    const used = (await read(companyId, createdAt)).get(companyId);
+
+    expect(used).toMatchObject({ firstRecordCreatedAt: at(0.05), lastRecordCreatedAt: at(1) });
+  });
+
+  it("counts the logins of a month that never had a workspace and how many of them are confirmed", async () => {
+    const createdAt = new Date("2001-03-10T12:00:00.000Z");
+    const { companyId } = await workspace(createdAt);
+    const login = (overrides: { emailVerified?: boolean; companyId?: string; trialConsumedAt?: Date } = {}) => {
+      const id = randomUUID();
+      loginIds.push(id);
+      return { id, name: "Measure Probe", email: `login-${id}@measure.example.invalid`, createdAt, ...overrides };
+    };
+    const data = [
+      login(),
+      login({ emailVerified: true }),
+      login({ emailVerified: true, companyId }),
+      login({ emailVerified: true, trialConsumedAt: createdAt }),
+      { ...login(), createdAt: new Date("2001-04-01T00:00:00.000Z") },
+    ];
+    await runWithoutTenant(() => prisma.authUser.createMany({ data }));
+
+    const count = await runWithoutTenant(() =>
+      new PrismaOperatorBillingUsageRepo().countAccountsWithoutWorkspaceUnscoped({
+        from: new Date("2001-03-01T00:00:00.000Z"),
+        before: new Date("2001-04-01T00:00:00.000Z"),
+      }),
+    );
+
+    expect(count).toEqual({ total: 2, confirmed: 1 });
   });
 
   it("returns nothing for an empty list", async () => {

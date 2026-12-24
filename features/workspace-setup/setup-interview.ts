@@ -36,8 +36,11 @@ export type SetupQuestionPart = SetupPartBase &
     | { format: "shortText"; maxLength: number; placeholderKey?: string }
   );
 
+export const SETUP_QUESTION_IDS = ["workWith", "purpose", "mainSteps", "charge"] as const;
+export type SetupQuestionId = (typeof SETUP_QUESTION_IDS)[number];
+
 export type SetupQuestion = {
-  id: string;
+  id: SetupQuestionId;
   number: number;
   visibleWhen?: SetupVisibility;
   parts: SetupQuestionPart[];

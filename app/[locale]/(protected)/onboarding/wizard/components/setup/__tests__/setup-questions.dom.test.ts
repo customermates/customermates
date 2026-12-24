@@ -9,6 +9,8 @@ const harness = vi.hoisted(() => ({
   back: vi.fn(),
   save: vi.fn(),
   plan: vi.fn(),
+  recordQuestion: vi.fn(),
+  captureError: vi.fn(),
 }));
 
 vi.mock("next-intl", () => {
@@ -20,10 +22,11 @@ vi.mock("next-intl", () => {
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (action: () => unknown) => void action(),
-  reportApplicationError: vi.fn(),
+  captureApplicationError: harness.captureError,
 }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 vi.mock("../../../workspace-setup-actions", () => ({
+  recordWorkspaceSetupQuestionAction: harness.recordQuestion,
   saveWorkspaceSetupAnswersAction: harness.save,
   planWorkspaceSetupAction: harness.plan,
   getWorkspaceSetupStatusAction: vi.fn().mockResolvedValue({ ok: false, failure: { kind: "conflict", issues: [] } }),
@@ -31,7 +34,7 @@ vi.mock("../../../workspace-setup-actions", () => ({
 
 import { WorkspaceSetupStore } from "../workspace-setup.store";
 import { SetupQuestions, SetupQuestionsFooter } from "../setup-questions";
-import { setupView } from "./setup-view-fixture";
+import { PLAN_PROGRESS, SETUP_ID, setupPlan, setupView } from "./setup-view-fixture";
 
 let container: HTMLDivElement;
 let root: Root;
@@ -69,6 +72,7 @@ beforeEach(() => {
   };
   harness.save.mockResolvedValue({ ok: true, data: { answers: {} } });
   harness.plan.mockResolvedValue({ ok: true, data: { planRevision: 1 } });
+  harness.recordQuestion.mockResolvedValue({ ok: true, data: { recorded: true } });
 });
 
 afterEach(() => {
@@ -85,6 +89,42 @@ describe("SetupQuestions", () => {
     act(() => container.querySelector<HTMLButtonElement>("#setup-workWith-clients")?.click());
 
     expect(store.answers.workWith?.value).toEqual({ format: "singleChoice", value: "clients" });
+    expect(store.currentQuestion.id).toBe("purpose");
+  });
+
+  it("records which page the owner reached, without the answers", () => {
+    render();
+    expect(harness.recordQuestion).toHaveBeenCalledExactlyOnceWith({ setupId: SETUP_ID, question: "workWith" });
+
+    act(() => container.querySelector<HTMLButtonElement>("#setup-workWith-clients")?.click());
+    act(() => container.querySelector<HTMLButtonElement>("#setup-purpose-deals")?.click());
+
+    expect(harness.recordQuestion).toHaveBeenCalledTimes(2);
+    expect(harness.recordQuestion).toHaveBeenLastCalledWith({ setupId: SETUP_ID, question: "purpose" });
+  });
+
+  it("records no page while the answers behind a plan are changed", () => {
+    store.hydrate({
+      available: true,
+      setup: setupView({
+        status: "planned",
+        plan: { status: "completed", error: null, revision: 1, plan: setupPlan(), ...PLAN_PROGRESS },
+      }),
+    });
+    store.changeAnswer("purpose");
+    render();
+
+    expect(container.querySelector("#setup-question-purpose")).not.toBeNull();
+    expect(harness.recordQuestion).not.toHaveBeenCalled();
+  });
+
+  it("goes on quietly when the page could not be recorded", async () => {
+    harness.recordQuestion.mockRejectedValue(new Error("offline"));
+    render();
+    await act(() => Promise.resolve());
+
+    expect(harness.captureError).toHaveBeenCalledOnce();
+    act(() => container.querySelector<HTMLButtonElement>("#setup-workWith-clients")?.click());
     expect(store.currentQuestion.id).toBe("purpose");
   });
 
