@@ -16,7 +16,7 @@ export function TextWithMailLink({ children: text }: { children: string }) {
       {parts.map((part, index) => (
         <Fragment key={index}>
           <a
-            className={cn("inline-link inline-block", HIT_HEIGHT_CLASS, "max-sm:before:h-11")}
+            className={cn("inline-link inline-block hyphens-none", HIT_HEIGHT_CLASS, "max-sm:before:h-11")}
             href={`mailto:${SUPPORT_EMAIL}`}
           >
             {`${MAILBOX}@`}
