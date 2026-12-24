@@ -91,6 +91,18 @@ describe("public acquisition UI contract", () => {
     expect(tableFrame).not.toContain("shadow-");
   });
 
+  it("leaves only a small space between the head of a page and the section right below it", () => {
+    for (const path of [
+      "components/marketing/hub-grid.tsx",
+      "components/marketing/post-grid-shell.tsx",
+      "components/marketing/templates/template-hub.tsx",
+    ])
+      expect(source(path), path).toMatch(/<MarketingSection [^>]*spaceTop="small"/u);
+
+    expect(source("components/marketing/faq-section.tsx")).toContain('spaceTop={showHeader ? undefined : "none"}');
+    expect(source("app/[locale]/(static)/contact/page.tsx")).toMatch(/<MarketingSection [^>]*spaceTop="none"/u);
+  });
+
   it("keeps the contact form personal without adding another contact card", () => {
     const form = source("app/[locale]/(static)/contact/contact-form.tsx");
 
