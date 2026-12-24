@@ -1,17 +1,17 @@
 import type { TemplateIndexEntry } from "./template-index.types";
 import type { TemplateDeployment } from "./template-publication";
 import type { TemplateBundle, TemplateLocale, TemplateSpec } from "./template-spec.schema";
-import type { TemplateSlug } from "./template-slugs";
+import type { TemplateSlug } from "@/core/templates/template-slugs";
 
+import { TEMPLATE_SLUGS } from "@/core/templates/template-slugs";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
 import { loadTemplateBundle } from "./template-bundle-loader";
 import { getTemplateIndexEntry } from "./template-index";
 import { isTemplateOffered } from "./template-publication";
-import { TEMPLATE_SLUGS } from "./template-slugs";
 
-export { TEMPLATE_SLUGS, isTemplateSlug } from "./template-slugs";
-export type { TemplateSlug } from "./template-slugs";
+export { TEMPLATE_SLUGS, isTemplateSlug } from "@/core/templates/template-slugs";
+export type { TemplateSlug } from "@/core/templates/template-slugs";
 
 async function bundleOf(slug: TemplateSlug): Promise<TemplateBundle> {
   const bundle = await loadTemplateBundle(slug);

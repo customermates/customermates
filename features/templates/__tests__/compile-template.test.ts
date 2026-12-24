@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { compileTemplate } from "@/core/templates/compile-template";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
+import { compileTemplate } from "@/features/templates/compile-template";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
 import { SetupFieldKeySchema, SetupPlanSchema } from "@/features/workspace-setup/setup-plan.schema";
 
 import { cloneSpec, cloneText } from "./template-fixtures";

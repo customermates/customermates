@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { MARKETING_LOCALES } from "@/i18n/locale-registry";
-import { getTemplateIndex } from "@/core/templates/template-index";
-import { hubVisibility, pageTemplates, templateVisibility } from "@/core/templates/template-publication";
+import { getTemplateIndex } from "@/features/templates/template-index";
+import { hubVisibility, pageTemplates, templateVisibility } from "@/features/templates/template-publication";
 
 const INDEX = getTemplateIndex();
 const DASH = /[–—]/u;

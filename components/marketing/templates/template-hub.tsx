@@ -8,10 +8,10 @@ import { MarketingSection } from "@/components/marketing/marketing-section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { resolveCommercialTokens } from "@/core/commercial/commercial-tokens";
 import { breadcrumbListSchema, itemListSchema } from "@/core/seo/schemas";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
 import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
-import { hubVisibility, pageTemplates } from "@/core/templates/template-publication";
-import { TEMPLATES_HUB_PATH, templatePagePath } from "@/core/templates/templates-source";
+import { hubVisibility, pageTemplates } from "@/features/templates/template-publication";
+import { TEMPLATES_HUB_PATH, templatePagePath } from "@/features/templates/templates-source";
 
 import { TemplateGallery } from "./template-gallery";
 

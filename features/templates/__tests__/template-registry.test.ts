@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { isTemplateOffered } from "@/core/templates/template-publication";
-import { TEMPLATE_SLUGS, isTemplateSlug, listOfferedTemplates, loadTemplate } from "@/core/templates/template-registry";
+import { isTemplateOffered } from "@/features/templates/template-publication";
+import {
+  TEMPLATE_SLUGS,
+  isTemplateSlug,
+  listOfferedTemplates,
+  loadTemplate,
+} from "@/features/templates/template-registry";
 
 import { hasTemplateText } from "./template-fixtures";
 

@@ -53,8 +53,8 @@ import { adLandingMetadata } from "@/core/marketing/ad-landing-metadata";
 import { buildHomepageMetadata } from "@/core/seo/homepage-metadata";
 import { ogImagePath } from "@/core/seo/og-image-url";
 import { articleSchema } from "@/core/seo/schemas";
-import { getTemplateIndex } from "@/core/templates/template-index";
-import { generateTemplatePageMetadata, generateTemplatesHubMetadata } from "@/core/templates/template-metadata";
+import { getTemplateIndex } from "@/features/templates/template-index";
+import { generateTemplatePageMetadata, generateTemplatesHubMetadata } from "@/features/templates/template-metadata";
 import { MARKETING_LOCALES } from "@/i18n/locale-registry";
 
 import { REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
@@ -182,7 +182,7 @@ describe("preview pictures of our own pages", () => {
         "core/seo/og-image-url.ts",
         "core/seo/page-metadata.ts",
         "core/seo/schemas.ts",
-        "core/templates/template-metadata.ts",
+        "features/templates/template-metadata.ts",
       ]);
     },
     REPO_SCAN_TIMEOUT_MS,

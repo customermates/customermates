@@ -402,15 +402,7 @@
         "core/base/query-params-precheck.interactor.ts",
         "core/content/derived-tokens.ts",
         "core/data-view/column-presentation.schema.ts",
-        "core/fumadocs/mcp-install-snippet.tsx",
-        "core/templates/compile-template-support.ts",
-        "core/templates/compile-template.ts",
-        "core/templates/template-fields.ts",
-        "core/templates/template-prompt.ts",
-        "core/templates/template-rule-inputs.ts",
-        "core/templates/template-setup-plan.ts",
-        "core/templates/template-spec.schema.ts",
-        "core/templates/template-validation.ts"
+        "core/fumadocs/mcp-install-snippet.tsx"
       ],
       "rules": {
         "import/no-restricted-paths": [

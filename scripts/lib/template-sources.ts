@@ -1,11 +1,11 @@
-import type { TemplateBundle, TemplateModule } from "@/core/templates/template-spec.schema";
+import type { TemplateBundle, TemplateModule } from "@/features/templates/template-spec.schema";
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { z } from "zod";
 
-import { compileTemplate } from "@/core/templates/compile-template";
+import { compileTemplate } from "@/features/templates/compile-template";
 import {
   TemplateBundleSchema,
   TemplateLocaleSchema,
@@ -13,11 +13,11 @@ import {
   TemplateModuleTextSchema,
   TemplateSpecObjectSchema,
   TemplateSpecSchema,
-} from "@/core/templates/template-spec.schema";
-import { templateTextIssues } from "@/core/templates/template-text-validation";
+} from "@/features/templates/template-spec.schema";
+import { templateTextIssues } from "@/features/templates/template-text-validation";
 
 export const TEMPLATES_ROOT = join(process.cwd(), "templates");
-export const BUNDLES_ROOT = join(process.cwd(), "core", "templates", "bundles");
+export const BUNDLES_ROOT = join(process.cwd(), "features", "templates", "bundles");
 
 const NON_TEMPLATE_DIRECTORIES = new Set(["_modules", "schema"]);
 const MODULE_ARRAYS = [

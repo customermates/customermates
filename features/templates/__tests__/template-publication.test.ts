@@ -11,7 +11,7 @@ import {
   templateVisibility,
   templateVisibilityBySlug,
   templatesPairedWith,
-} from "@/core/templates/template-publication";
+} from "@/features/templates/template-publication";
 
 import { entryOf, indexOf, localeOf } from "./template-publication-fixtures";
 

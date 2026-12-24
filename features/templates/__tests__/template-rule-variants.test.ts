@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { compileTemplate } from "@/core/templates/compile-template";
-import { renderTemplatePrompt } from "@/core/templates/template-prompt";
-import { resolveTemplateRule, templateCountry } from "@/core/templates/template-rule-variants";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
-import { TemplateLocaleSchema, TemplateSpecSchema } from "@/core/templates/template-spec.schema";
-import { templateTextIssues } from "@/core/templates/template-text-validation";
+import { compileTemplate } from "@/features/templates/compile-template";
+import { renderTemplatePrompt } from "@/features/templates/template-prompt";
+import { resolveTemplateRule, templateCountry } from "@/features/templates/template-rule-variants";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
+import { TemplateLocaleSchema, TemplateSpecSchema } from "@/features/templates/template-spec.schema";
+import { templateTextIssues } from "@/features/templates/template-text-validation";
 
 import { cloneSpec, cloneText, specIssuesAfter } from "./template-fixtures";
 

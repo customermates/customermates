@@ -1,4 +1,4 @@
-import type { TemplateVisibility } from "@/core/templates/template-publication";
+import type { TemplateVisibility } from "@/features/templates/template-publication";
 
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -16,11 +16,11 @@ import { featurePagesSource, forPagesSource } from "@/core/fumadocs/source";
 import { resolveCommercialTokens } from "@/core/commercial/commercial-tokens";
 import { breadcrumbListSchema, webPageSchema } from "@/core/seo/schemas";
 import { findSolutionByLandingPath } from "@/core/solutions/solution-catalog";
-import { loadTemplateBundle } from "@/core/templates/template-bundle-loader";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { templatePagePrompt, templateSignupPath } from "@/core/templates/template-page-model";
-import { pageTemplates } from "@/core/templates/template-publication";
-import { templatePagePath } from "@/core/templates/templates-source";
+import { loadTemplateBundle } from "@/features/templates/template-bundle-loader";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { templatePagePrompt, templateSignupPath } from "@/features/templates/template-page-model";
+import { pageTemplates } from "@/features/templates/template-publication";
+import { templatePagePath } from "@/features/templates/templates-source";
 import { isMarketingPathPublished } from "@/i18n/locale-registry";
 
 import { SwitchKitSection } from "./switch-kit";

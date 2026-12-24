@@ -4,7 +4,7 @@ import { join, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { TEMPLATE_BUNDLES_DIRECTORY } from "@/core/templates/template-bundle-loader";
+import { TEMPLATE_BUNDLES_DIRECTORY } from "@/features/templates/template-bundle-loader";
 import { TEMPLATE_SLUGS } from "@/core/templates/template-slugs";
 import { RAW_DOCS_MANIFEST_PATH } from "@/features/mcp-tools/raw-docs-manifest";
 

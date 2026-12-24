@@ -2,11 +2,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { AppLink } from "@/components/shared/app-link";
 import { resolveCommercialTokens } from "@/core/commercial/commercial-tokens";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { templateSignupPath } from "@/core/templates/template-page-model";
-import { templateVisibilityBySlug } from "@/core/templates/template-publication";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { templateSignupPath } from "@/features/templates/template-page-model";
+import { templateVisibilityBySlug } from "@/features/templates/template-publication";
 import { isTemplateSlug } from "@/core/templates/template-slugs";
-import { templatePagePath } from "@/core/templates/templates-source";
+import { templatePagePath } from "@/features/templates/templates-source";
 import { SIGNUP_PATH } from "@/core/acquisition/signup-link";
 import { formattingTagFor, marketingLocaleOrDefault } from "@/i18n/locale-registry";
 

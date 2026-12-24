@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { TEMPLATE_BUNDLES_DIRECTORY, loadTemplateBundle } from "@/core/templates/template-bundle-loader";
+import { TEMPLATE_BUNDLES_DIRECTORY, loadTemplateBundle } from "@/features/templates/template-bundle-loader";
 import { TEMPLATE_SLUGS } from "@/core/templates/template-slugs";
 
 describe("template bundle loader", () => {
   it("loads the bundle of each slug from the bundles directory", async () => {
-    expect(TEMPLATE_BUNDLES_DIRECTORY).toBe("core/templates/bundles");
+    expect(TEMPLATE_BUNDLES_DIRECTORY).toBe("features/templates/bundles");
     for (const slug of TEMPLATE_SLUGS) {
       const bundle = await loadTemplateBundle(slug);
       expect(bundle?.spec.slug, slug).toBe(slug);

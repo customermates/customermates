@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { templateLlmsLines } from "@/core/templates/template-llms";
+import { templateLlmsLines } from "@/features/templates/template-llms";
 
 import { entryOf, indexOf, localeOf } from "./template-publication-fixtures";
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { CLOUD_TRIAL, PLAN_CATALOG } from "@/core/commercial/plan-catalog";
-import { ruleIsRoutine } from "@/core/templates/compile-template-automation";
-import { renderTemplatePrompt } from "@/core/templates/template-prompt";
-import { fillPrompt, templatePromptText } from "@/core/templates/template-prompt-text";
-import { templateCountry, templateRuleText } from "@/core/templates/template-rule-variants";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
+import { ruleIsRoutine } from "@/features/templates/compile-template-automation";
+import { renderTemplatePrompt } from "@/features/templates/template-prompt";
+import { fillPrompt, templatePromptText } from "@/features/templates/template-prompt-text";
+import { templateCountry, templateRuleText } from "@/features/templates/template-rule-variants";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
 
 import { cloneSpec, cloneText, getTemplate } from "./template-fixtures";
 

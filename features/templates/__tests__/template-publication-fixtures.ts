@@ -1,4 +1,4 @@
-import type { TemplateIndex, TemplateIndexEntry, TemplateIndexLocale } from "@/core/templates/template-index.types";
+import type { TemplateIndex, TemplateIndexEntry, TemplateIndexLocale } from "@/features/templates/template-index.types";
 
 const PAGE = {
   metaDescription: "A description that is long enough to read as a real search snippet for the fixture page.",

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
-import { TemplateSpecSchema } from "@/core/templates/template-spec.schema";
-import { templateTextIssues } from "@/core/templates/template-text-validation";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
+import { TemplateSpecSchema } from "@/features/templates/template-spec.schema";
+import { templateTextIssues } from "@/features/templates/template-text-validation";
 
 import { cloneSpec, cloneText, schemaMessagesAfter, specIssuesAfter } from "./template-fixtures";
 

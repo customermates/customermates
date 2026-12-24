@@ -16,7 +16,7 @@ Customermates is a Next.js application with one domain layer shared by the UI, R
 | Path | Responsibility |
 | --- | --- |
 | `core/` | Framework primitives: dependency injection (`core/di.ts`), decorators, validation, errors, API helpers, storage drivers, retrieval, commercial plan catalog, base classes |
-| `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, record history and the server side of the activity timeline in `features/activities/`, its UI in `components/activities/`, workspaces in `features/workspace/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
+| `features/` | Domain slices under the Sustainable Use License (the record engine in `features/records/`, record history and the server side of the activity timeline in `features/activities/`, its UI in `components/activities/`, workspaces in `features/workspace/`, the workspace templates in `features/templates/`) and the centralized MCP tool layer (`features/mcp-tools/`) |
 | `ee/` | Code under the Customermates Enterprise License, a licence boundary (see below): subscription, messaging, calendar, hosted assistant (`agent-chat`), AI workspace setup (`workspace-setup`), routines, Knowledge Base crawl and retrieval, operator console, lifecycle, scripts |
 | `app/` | Next.js pages, server actions, REST, MCP, webhooks, cron, messaging adapters, the client root store (`app/stores/`) |
 | `components/` | Shared UI, forms, data views, editor, design-system composition |

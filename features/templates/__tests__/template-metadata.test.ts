@@ -6,7 +6,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-import { generateTemplatePageMetadata, generateTemplatesHubMetadata } from "@/core/templates/template-metadata";
+import { generateTemplatePageMetadata, generateTemplatesHubMetadata } from "@/features/templates/template-metadata";
 
 import { entryOf, indexOf, localeOf } from "./template-publication-fixtures";
 

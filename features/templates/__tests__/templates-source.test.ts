@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { assembleSitemap } from "@/core/seo/sitemap";
 import { MARKETING_LOCALES } from "@/i18n/locale-registry";
-import { createTemplatesSources } from "@/core/templates/templates-source";
+import { createTemplatesSources } from "@/features/templates/templates-source";
 
 import { entryOf, indexOf, localeOf } from "./template-publication-fixtures";
 

@@ -1,4 +1,4 @@
-import type { TemplateLocale, TemplatePageText, TemplateSpec } from "@/core/templates/template-spec.schema";
+import type { TemplateLocale, TemplatePageText, TemplateSpec } from "@/features/templates/template-spec.schema";
 
 import { getTranslations } from "next-intl/server";
 
@@ -7,7 +7,7 @@ import { AppLink } from "@/components/shared/app-link";
 import { MarketingCardGrid } from "@/components/marketing/marketing-card-grid";
 import { MarketingSection } from "@/components/marketing/marketing-section";
 import { Step, Steps } from "@/components/marketing/process-steps";
-import { resolveTemplateRule, templateCountry, templateRuleText } from "@/core/templates/template-rule-variants";
+import { resolveTemplateRule, templateCountry, templateRuleText } from "@/features/templates/template-rule-variants";
 import { formattingTagFor, marketingLocaleOrDefault } from "@/i18n/locale-registry";
 
 import { TemplateCopyPrompt } from "./template-copy-prompt";

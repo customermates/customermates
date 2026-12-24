@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { TemplateHub } from "@/components/marketing/templates/template-hub";
-import { generateTemplatesHubMetadata } from "@/core/templates/template-metadata";
+import { generateTemplatesHubMetadata } from "@/features/templates/template-metadata";
 import { enableMarketingLocale, type StaticLocaleProps } from "@/i18n/static-locale";
 
 export async function generateMetadata({ params }: StaticLocaleProps): Promise<Metadata> {

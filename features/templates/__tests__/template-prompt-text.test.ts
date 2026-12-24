@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import { APP_LOCALES } from "@/i18n/locale-registry";
-import { renderTemplatePrompt } from "@/core/templates/template-prompt";
+import { renderTemplatePrompt } from "@/features/templates/template-prompt";
 import {
   PROMPT_FIELD_TYPES,
   fillPrompt,
   pluralPrompt,
   promptLocale,
   templatePromptText,
-} from "@/core/templates/template-prompt-text";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
+} from "@/features/templates/template-prompt-text";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
 
-import type { TemplatePromptText } from "@/core/templates/template-prompt-text";
+import type { TemplatePromptText } from "@/features/templates/template-prompt-text";
 
 import { cloneSpec, cloneText } from "./template-fixtures";
 

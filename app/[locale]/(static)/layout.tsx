@@ -5,8 +5,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { env } from "@/env";
 import { MarketingShell } from "@/app/components/navigation/marketing-shell";
 import { getGithubStarCount } from "@/components/marketing/github-stars";
-import { pagePublicationOptions } from "@/core/templates/template-deployment";
-import { hubVisibility } from "@/core/templates/template-publication";
+import { pagePublicationOptions } from "@/features/templates/template-deployment";
+import { hubVisibility } from "@/features/templates/template-publication";
 import { enableMarketingShellLocale } from "@/i18n/static-locale";
 
 type Props = {

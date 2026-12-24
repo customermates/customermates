@@ -5,8 +5,8 @@ import { join, relative } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 import { RECORD_TYPE_ICON_KEYS } from "@/components/records/record-type-icon";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
-import { TemplateBundleSchema, TemplateLocaleSchema } from "@/core/templates/template-spec.schema";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
+import { TemplateBundleSchema, TemplateLocaleSchema } from "@/features/templates/template-spec.schema";
 import {
   GENERATED_COMMAND,
   driftedOutputs,

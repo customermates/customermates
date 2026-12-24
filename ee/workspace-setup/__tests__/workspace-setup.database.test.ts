@@ -411,7 +411,7 @@ describeDatabase("AI workspace setup against the record engine", { timeout: 120_
   });
 
   it("plans from the chosen template without the model and builds its record model", async () => {
-    const { loadTemplate } = await import("@/core/templates/template-registry");
+    const { loadTemplate } = await import("@/features/templates/template-registry");
     const ws = await workspace();
     const started = await ws.run(() =>
       di.getStartWorkspaceSetupInteractor().invoke({ templateSlug: "sales-pipeline" }),

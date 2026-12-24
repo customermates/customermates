@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { DATA_VIEW_VISIBILITIES } from "@/core/data-view/data-view-state.schema";
-import { renderTemplatePrompt } from "@/core/templates/template-prompt";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
+import { renderTemplatePrompt } from "@/features/templates/template-prompt";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
 import { APP_LOCALES } from "@/i18n/locale-registry";
 
 import { cloneSpec, cloneText, getTemplate } from "./template-fixtures";

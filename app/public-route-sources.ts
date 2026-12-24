@@ -1,7 +1,7 @@
 import type { PUBLIC_ROUTES_SEO } from "@/i18n/routing";
 
 import { ROUTE_SOURCE_MAP } from "@/core/fumadocs/route-source-map";
-import { templatePagesSource, templatesHubSource } from "@/core/templates/templates-source";
+import { templatePagesSource, templatesHubSource } from "@/features/templates/templates-source";
 
 export const PUBLIC_ROUTE_SOURCES = {
   ...ROUTE_SOURCE_MAP,

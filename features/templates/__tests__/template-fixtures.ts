@@ -1,11 +1,11 @@
-import type { TemplateBundle, TemplateLocale, TemplateSpec } from "@/core/templates/template-spec.schema";
-import type { TemplateSlug } from "@/core/templates/template-registry";
+import type { TemplateBundle, TemplateLocale, TemplateSpec } from "@/features/templates/template-spec.schema";
+import type { TemplateSlug } from "@/features/templates/template-registry";
 
-import { loadTemplateBundle } from "@/core/templates/template-bundle-loader";
-import { getTemplateIndexEntry } from "@/core/templates/template-index";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
-import { TemplateSpecSchema } from "@/core/templates/template-spec.schema";
-import { templateSpecIssues } from "@/core/templates/template-validation";
+import { loadTemplateBundle } from "@/features/templates/template-bundle-loader";
+import { getTemplateIndexEntry } from "@/features/templates/template-index";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
+import { TemplateSpecSchema } from "@/features/templates/template-spec.schema";
+import { templateSpecIssues } from "@/features/templates/template-validation";
 import { DEFAULT_LOCALE } from "@/i18n/locale-registry";
 
 const BUNDLES = new Map<TemplateSlug, TemplateBundle>(

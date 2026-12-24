@@ -7,8 +7,8 @@ import type { WorkspaceSetupRecord } from "@/ee/workspace-setup/workspace-setup.
 
 import { describe, expect, it, vi } from "vitest";
 
-import { compileTemplate } from "@/core/templates/compile-template";
-import { getTemplate, getTemplateText } from "@/core/templates/__tests__/template-fixtures";
+import { compileTemplate } from "@/features/templates/compile-template";
+import { getTemplate, getTemplateText } from "@/features/templates/__tests__/template-fixtures";
 import { agentActivityCopy, describeAgentTool } from "@/ee/agent-chat/agent-activity";
 import { isApprovalFreeActionCall } from "@/ee/agent-chat/gated-tools";
 import {

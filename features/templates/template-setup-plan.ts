@@ -1,10 +1,10 @@
 import type { SetupPlan } from "@/features/workspace-setup/setup-plan.schema";
 
+import { isTemplateSlug } from "@/core/templates/template-slugs";
 import { SetupPlanSchema } from "@/features/workspace-setup/setup-plan.schema";
 
 import { compileTemplate } from "./compile-template";
 import { loadTemplate } from "./template-registry";
-import { isTemplateSlug } from "./template-slugs";
 
 export type TemplateSetupPlanOptions = { language: string; currency: string };
 

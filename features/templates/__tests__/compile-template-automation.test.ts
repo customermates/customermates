@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { compileTemplate } from "@/core/templates/compile-template";
-import { compileTemplateAutomation } from "@/core/templates/compile-template-automation";
-import { TEMPLATE_SLUGS } from "@/core/templates/template-registry";
+import { compileTemplate } from "@/features/templates/compile-template";
+import { compileTemplateAutomation } from "@/features/templates/compile-template-automation";
+import { TEMPLATE_SLUGS } from "@/features/templates/template-registry";
 
 import { cloneSpec, cloneText } from "./template-fixtures";
 
