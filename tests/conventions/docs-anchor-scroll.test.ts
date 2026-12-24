@@ -41,4 +41,12 @@ describe("docs anchor scrolling", () => {
       for (const className of pageContainerClasses(read(path))) expect(className).toMatch(/\[--toc-anchor-offset:\S+\]/);
     },
   );
+
+  it.each(DOCS_PAGES.filter((path) => /<Toc|<aside/.test(read(path))))(
+    "ends the list beside the text inside the window in %s",
+    (path) => {
+      // Top bar (4rem), margin of the page frame (1rem) and its line, padding of the page (3rem).
+      expect(read(path)).toMatch(/\[--toc-viewport-offset:8\.125rem\]|md:h-\[calc\(100dvh-8\.125rem\)\]/);
+    },
+  );
 });
