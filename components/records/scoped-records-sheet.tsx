@@ -28,7 +28,6 @@ import { actionData } from "@/core/utils/action-data";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { recordDisplayName } from "@/features/records/record-display-name";
 import { recordListHref } from "@/features/records/record-list-href";
-import { getRecordPresentationAction } from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
 import { RecordExplorationStore } from "@/app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-exploration.store";
 import {
   useRecordCardRenderer,
@@ -142,7 +141,7 @@ export const ScopedRecordsSheet = observer(function ScopedRecordsSheet({
     setError(!filter);
     if (!filter) return;
     actionData(
-      getRecordPresentationAction(typeId, {
+      root.recordActions.getRecordPresentationAction(typeId, {
         filters: [filter],
         searchTerm: "",
         viewMode: ViewMode.table,

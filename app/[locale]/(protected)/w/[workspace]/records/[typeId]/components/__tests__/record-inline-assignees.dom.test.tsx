@@ -13,7 +13,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({}) }
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: vi.fn(),
 }));
-vi.mock("../../../actions", () => ({ getRecordChoicesAction: vi.fn() }));
+vi.mock("../../../actions", () => ({ checkAddressAction: vi.fn() }));
 vi.mock("@/components/modal/responsive-overlay", () => ({
   ResponsiveOverlay: ({ children, onOpenChange }: { children: ReactNode; onOpenChange: (open: boolean) => void }) =>
     createElement(

@@ -13,7 +13,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({}) }
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({
   getActiveUsersAction: vi.fn(),
 }));
-vi.mock("../../../actions", () => ({ getRecordChoicesAction: vi.fn() }));
+vi.mock("../../../actions", () => ({ checkAddressAction: vi.fn() }));
 
 import { RecordInlineField } from "../record-inline-field";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";

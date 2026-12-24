@@ -4,21 +4,18 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const harness = vi.hoisted(() => ({
-  getRecordOperationAction: vi.fn(),
-  cancelRecordOperationAction: vi.fn(),
-  resumeRecordOperationAction: vi.fn(),
-  reportApplicationError: vi.fn(),
-  notify: vi.fn(),
-}));
+const harness = vi.hoisted(() => {
+  const recordActions = {
+    getRecordOperationAction: vi.fn(),
+    cancelRecordOperationAction: vi.fn(),
+    resumeRecordOperationAction: vi.fn(),
+  };
+  return { ...recordActions, rootStore: { recordActions }, reportApplicationError: vi.fn(), notify: vi.fn() };
+});
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({
-  getRecordOperationAction: harness.getRecordOperationAction,
-  cancelRecordOperationAction: harness.cancelRecordOperationAction,
-  resumeRecordOperationAction: harness.resumeRecordOperationAction,
-}));
+vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 
 vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: harness.reportApplicationError,
