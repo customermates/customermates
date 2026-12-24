@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { isWorkspaceChangedCode, markWorkspaceChanged } from "@/core/errors/workspace-changed";
 
-import { nonBlankText, refuseNulCharacter } from "./field-schemas";
+import { acceptedCheckbox, nonBlankText, refuseNulCharacter, singleLine, singleLineText } from "./field-schemas";
 import { CustomErrorCode } from "./validation.types";
 import { passwordProblem } from "./password-policy";
 
@@ -73,8 +73,11 @@ function passwordSchema() {
 }
 
 export const zx = {
+  acceptedCheckbox,
   nonBlankText,
   nulFreeText,
-  secureUrl: secureUrlSchema,
   password: passwordSchema,
+  secureUrl: secureUrlSchema,
+  singleLine,
+  singleLineText,
 };

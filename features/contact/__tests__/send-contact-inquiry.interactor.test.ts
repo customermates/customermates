@@ -99,6 +99,20 @@ describe("public contact inquiry", () => {
     },
   );
 
+  it("takes a tab in a name or company copied out of a table for a space", () => {
+    const result = SendContactInquirySchema.safeParse({
+      ...inquiry,
+      name: "\tAda\tLovelace\t",
+      company: "Example\tLtd",
+    });
+
+    expect(result.data).toMatchObject({ name: "Ada Lovelace", company: "Example Ltd" });
+  });
+
+  it("takes an empty company for none", () => {
+    expect(SendContactInquirySchema.safeParse({ ...inquiry, company: "" }).success).toBe(true);
+  });
+
   it("keeps line breaks allowed in the message body", () => {
     expect(SendContactInquirySchema.safeParse({ ...inquiry, message: "First line\nSecond line" }).success).toBe(true);
   });
