@@ -1,5 +1,6 @@
 import type { Root } from "react-dom/client";
 import type { AppLocale } from "@/i18n/locale-registry";
+import type { XlsxWizardPorts } from "../xlsx-import-wizard.store";
 
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
@@ -28,17 +29,22 @@ import { XlsxImportWizardStore } from "../xlsx-import-wizard.store";
 let container: HTMLDivElement;
 let root: Root;
 
-async function preview(locale: AppLocale, rows: string[]) {
+const keyOf = new Map(Object.values(fields).map(({ id, label }) => [label, `field:${id}`]));
+
+async function preview(
+  locale: AppLocale,
+  rows: string[],
+  header = "Name;Budget;Start date;Active;Notes",
+  ports: Partial<XlsxWizardPorts> = {},
+) {
   const intlStore = new IntlStore({ userStore: { user: null }, localeStore: { locale } } as never);
   intlStore.markClientHydrated();
   harness.intlStore = intlStore;
-  const store = new XlsxImportWizardStore(model, PROJECT, labels, {} as never, locale);
-  const csv = ["Name;Budget;Start date;Active;Notes", ...rows].join("\n");
+  const store = new XlsxImportWizardStore(model, PROJECT, labels, ports as XlsxWizardPorts, locale);
+  const csv = [header, ...rows].join("\n");
   await store.load("projects.csv", Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
   await store.advance(String);
-  expect(store.mapping).toEqual(
-    [fields.name, fields.budget, fields.start, fields.active, fields.notes].map(({ id }) => `field:${id}`),
-  );
+  expect(store.mapping).toEqual(header.split(";").map((label) => keyOf.get(label)));
   await store.advance(String);
   act(() => root.render(createElement(XlsxImportWizard, { store })));
   return [...container.querySelectorAll("tbody tr")].map((row) =>
@@ -76,6 +82,19 @@ describe("spreadsheet import preview", () => {
   it("keeps the original text next to the problem of a cell that cannot be read", async () => {
     const [first] = await preview("de", ["Atlas;1.234,50;;;", "Borealis;1,234.50;;;"]);
     expect(first[1]).toBe("1.234,50DataTransfer.xlsxImport.issues.invalidNumber:1.234,50");
+  });
+
+  it("says that an option or a member does not exist instead of taking a similar one", async () => {
+    const members = [{ id: "30000000-0000-4000-8000-000000000001", email: "ada@example.test", name: "Ada Lovelace" }];
+    const listMembers = () => Promise.resolve({ members, totalPages: 1 });
+    const rows = ["Atlas;in bearbeitung;ada lovelace", "Borealis;In-Bearbeitung;Ada-Lovelace"];
+    const [first, second] = await preview("en", rows, "Name;Status;Lead", { listMembers });
+    expect(first.join(" ")).not.toContain("DataTransfer.xlsxImport.issues");
+    expect(second).toEqual([
+      "Borealis",
+      "In-BearbeitungDataTransfer.xlsxImport.issues.unknownOption:In-Bearbeitung",
+      "Ada-LovelaceDataTransfer.xlsxImport.issues.unknownMember:Ada-Lovelace",
+    ]);
   });
 });
 

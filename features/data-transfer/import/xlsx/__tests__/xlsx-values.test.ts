@@ -244,11 +244,15 @@ describe("xlsx value parsing", () => {
     ]);
   });
 
-  it("reads multiple choice by label regardless of case and accents", () => {
-    expect(parseXlsxFieldCell("in bearbeitung", fields.status, null)).toEqual({
+  it("reads multiple choice only by the label as it is written, upper and lower case aside", () => {
+    expect(parseXlsxFieldCell(" in bearbeitung ", fields.status, null)).toEqual({
       ok: true,
       value: { kind: "select", value: "in-progress" },
     });
+    const languages = { ...fields.status, options: [{ id: "c", label: "C", color: null, attributes: [] }] };
+    expect(parseXlsxFieldCell("c", languages, null)).toEqual({ ok: true, value: { kind: "select", value: "c" } });
+    for (const text of ["C++", "C#", "Ç"])
+      expect(parseXlsxFieldCell(text, languages, null)).toEqual({ ok: false, code: "unknownOption", value: text });
     expect(parseXlsxFieldCell("Alpha; beta, ALPHA", fields.tags, null)).toEqual({
       ok: true,
       value: { kind: "selectList", value: ["a", "b"] },
@@ -318,7 +322,8 @@ describe("xlsx value parsing", () => {
     });
     expect(parseXlsxFieldCell("ada lovelace", fields.lead, members)).toMatchObject({ ok: true });
     expect(parseXlsxFieldCell("Bob Stone", fields.lead, members)).toMatchObject({ ok: false, code: "ambiguousMember" });
-    expect(parseXlsxFieldCell("Eve", fields.lead, members)).toMatchObject({ ok: false, code: "unknownMember" });
+    for (const text of ["Eve", "Ada-Lovelace", "Adá Lovelace"])
+      expect(parseXlsxFieldCell(text, fields.lead, members)).toMatchObject({ ok: false, code: "unknownMember" });
     expect(parseXlsxFieldCell("Eve", fields.lead, null)).toMatchObject({ ok: false, code: "lookupUnavailable" });
     expect(parseXlsxMembersCell("ada@example.test, bob2@example.test", members)).toEqual({
       ok: true,

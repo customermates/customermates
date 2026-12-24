@@ -176,10 +176,10 @@ function textScalar(text: string, field: RecordFieldView): XlsxParsed<string> {
 }
 
 function optionId(text: string, field: RecordFieldView): string | null {
-  const normalized = normalizeXlsxHeader(text);
+  const key = matchOptionKey(text);
   const match =
     field.options.find((option) => option.label === text || option.id === text) ??
-    field.options.find((option) => normalizeXlsxHeader(option.label) === normalized);
+    field.options.find((option) => matchOptionKey(option.label) === key);
   return match?.id ?? null;
 }
 
@@ -223,8 +223,8 @@ function parseXlsxMember(text: string, members: XlsxMember[]): XlsxParsed<string
   const lower = text.trim().toLocaleLowerCase("en");
   const byEmail = members.filter((member) => member.email.toLocaleLowerCase("en") === lower);
   if (byEmail.length === 1) return ok(byEmail[0].id);
-  const normalized = normalizeXlsxHeader(text);
-  const byName = members.filter((member) => normalizeXlsxHeader(member.name) === normalized || member.id === text);
+  const key = matchOptionKey(text);
+  const byName = members.filter((member) => matchOptionKey(member.name) === key || member.id === text);
   if (byName.length === 1) return ok(byName[0].id);
   return issue(byName.length > 1 ? "ambiguousMember" : "unknownMember", text);
 }
