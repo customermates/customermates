@@ -21,9 +21,21 @@ I nomi seguono la tua attività, quindi la lista delle trattative può chiamarsi
 
 ## Come si calcola il valore totale di una trattativa? [#how-is-a-deals-total-value-calculated]
 
-Quando vendi prodotti o servizi, la configurazione dello spazio di lavoro con IA dà alla lista delle trattative **Voci**, un sottoelenco: ogni voce appartiene a una trattativa, si modifica al suo interno, ne condivide l’accesso e viene eliminata con essa. Ogni voce ha un articolo, una quantità, una modalità di prezzo e un prezzo unitario effettivo. **Importo della voce = quantità × prezzo unitario effettivo**. Il valore della trattativa è la somma degli importi delle voci; senza voci è un semplice importo. Lo stesso articolo può comparire su più voci. Il prezzo attuale segue le modifiche successive del prezzo dell’articolo; il prezzo salvato mantiene il prezzo acquisito. Ogni campo Importo ha la propria valuta, e importi in valute diverse non vengono mai sommati in silenzio.
+Quando vendi prodotti o servizi, la configurazione dello spazio di lavoro con IA dà alla lista delle trattative **Voci**, un sottoelenco: ogni voce appartiene a una trattativa, si modifica al suo interno, ne condivide l’accesso e viene eliminata con essa. Ogni voce ha un articolo, una quantità, un prezzo unitario e un importo. **Importo della voce = quantità × prezzo unitario**. Il valore della trattativa è la somma degli importi delle voci; senza voci è un semplice importo. Lo stesso articolo può comparire su più voci. Il prezzo unitario è sempre il prezzo attuale dell’articolo e non si può sovrascrivere: quando il prezzo dell’articolo cambia, cambiano anche tutte le voci con quell’articolo, anche nelle trattative vinte, vedi [Prima di aumentare un prezzo](#keep-the-prices-of-won-deals). Negli spazi di lavoro creati prima della configurazione con IA le voci possono avere un campo **Prezzo**: **Prezzo attuale** segue l’articolo, **Prezzo salvato** mantiene il prezzo acquisito al momento della scelta. Ogni campo Importo ha la propria valuta, e importi in valute diverse non vengono mai sommati in silenzio.
 
 Il totale è un calcolo configurato, quindi chi gestisce lo schema può modificarlo o trasformarlo in un valore manuale dopo aver visto l’anteprima dei record e dei widget interessati. Un input mancante, un valore che non si può vedere, lo zero e un errore di calcolo sono stati diversi. Vedi [pipeline ponderata](#how-does-a-weighted-pipeline-work).
+
+## Prima di aumentare un prezzo: mantenere i prezzi delle trattative vinte [#keep-the-prices-of-won-deals]
+
+Quando cambi il prezzo di un articolo, cambiano anche le voci di tutte le trattative con quell’articolo, anche nelle trattative già vinte. Per aumentare un prezzo senza modificare le trattative esistenti, lascia il vecchio articolo com’è e aggiungine un secondo:
+
+1. Nella lista degli articoli aggiungi un record con il nuovo prezzo, per esempio **Consulenza 2027**.
+2. Nelle nuove trattative scegli il nuovo articolo nelle voci. Le voci con il vecchio articolo mantengono il prezzo unitario, e le loro trattative mantengono il valore.
+3. Se una trattativa aperta deve ricevere il nuovo prezzo, apri la sua voce, scegli il nuovo articolo e fai clic su **Salva**.
+
+In seguito non cambiare il prezzo del vecchio articolo e non eliminarlo: le sue voci prendono ancora il prezzo da lì.
+
+Se preferisci tenere un solo articolo, puoi salvare il prezzo su ogni voce. In **Modello dati** apri **Voci**, poi il campo **Prezzo unitario**; in **Altre opzioni** imposta **Aggiornamento** su **Salvato su richiesta** e attiva **Consenti di sovrascriverlo**. Le voci esistenti mantengono il prezzo che hanno in quel momento. Da allora ogni nuova voce richiede un passaggio in più: aprila, scegli l’articolo, fai clic su **Acquisisci valore** accanto al prezzo unitario e poi su **Salva**. Una voce senza prezzo acquisito o digitato non ha un prezzo unitario e manca nel valore della trattativa.
 
 ## Come collegano i record le relazioni, per esempio un contatto a più organizzazioni? [#how-do-relationships-link-records]
 
