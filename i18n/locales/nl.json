@@ -2041,9 +2041,9 @@
       "emailFolderNotMovable": "Deze map kan geen verplaatste e-mail ontvangen.",
       "emailLinkColourInvalid": "Voer # in, gevolgd door 6 hexadecimale tekens (0–9, A–F), bijvoorbeeld #1A2B3C.",
       "emailMismatch": "E-mailadressen moeten overeenkomen.",
-      "emailNotVerified": "Je e-mailadres is nog niet bevestigd. Open de link in de e-mail die we je hebben gestuurd. Je kunt die opnieuw laten versturen onder Instellingen › Profiel & voorkeuren.",
+      "emailNotVerified": "Je e-mailadres is nog niet bevestigd. Bevestig het onder Instellingen › Profiel & voorkeuren. We sturen je daarvoor een code per e-mail.",
       "emailRecipientsRequired": "Voeg minstens één ontvanger toe bij Aan, Cc of Bcc.",
-      "emailVerificationRequired": "Verifieer je e-mailadres om dit account te blijven gebruiken. Log in op de app en vraag een nieuwe verificatielink aan.",
+      "emailVerificationRequired": "Bevestig je e-mailadres om dit account te blijven gebruiken. Log in op de app en vraag een nieuwe bevestigingscode aan.",
       "enterpriseCheckoutUnavailable": "Enterprise-werkruimtes worden handmatig gefactureerd en kunnen niet zelf online afrekenen.",
       "filterBetweenInvalidArrayLength": "De operator “between” vereist een array met precies 2 elementen.",
       "generic": "Er is iets misgegaan. Probeer het opnieuw.",
@@ -2215,7 +2215,7 @@
       "userStatusRequired": "Dit lid wacht op goedkeuring. Kies actief of inactief samen met de wijziging.",
       "webhookBodyTemplateInvalid": "De bodysjabloon moet een geldig JSON-object opleveren.",
       "webhookDeliveryInProgress": "Deze bezorging wordt nog verstuurd. Verstuur opnieuw zodra deze is geslaagd of mislukt.",
-      "webhookDeliveryNotFound": "Webhooklevering-ID niet gevonden of niet toegankelijk.",
+      "webhookDeliveryNotFound": "ID van de webhookbezorging niet gevonden of niet toegankelijk.",
       "webhookDestinationNotAllowed": "Deze bestemming is niet toegestaan. Gebruik een openbaar adres.",
       "webhookDisabled": "Deze webhook is uitgeschakeld of is niet meer geabonneerd op deze gebeurtenis. Schakel hem in of abonneer je op de gebeurtenis en verstuur daarna opnieuw.",
       "webhookEndpointInvalid": "Voer een HTTP- of HTTPS-webhook-URL in met een geldige host en zonder gebruikersnaam of wachtwoord.",
@@ -3570,8 +3570,8 @@
   "EmailVerification": {
     "dialogBody": "We sturen een 6-cijferige code naar {email}. Voer hem hieronder in.",
     "dialogTitle": "Bevestig je e-mailadres",
-    "notVerified": "E-mailadres niet geverifieerd",
-    "verified": "E-mailadres geverifieerd",
+    "notVerified": "E-mailadres niet bevestigd",
+    "verified": "E-mailadres bevestigd",
     "verify": "E-mailadres bevestigen"
   },
   "EntityChannels": {
@@ -5306,7 +5306,7 @@
         "share": "Deel ze met een link zoals deze"
       },
       "body": "Maak een Customermates-werkruimte aan om {count, plural, =0 {lijsten zoals deze} one {dit record} other {deze # records}} als Excel of JSON te downloaden.",
-      "cta": "Proefperiode starten",
+      "cta": "Gratis proefperiode starten",
       "label": "Exporteren",
       "title": "Deze lijst downloaden"
     },
@@ -7117,7 +7117,7 @@
     "retiredLinkSignedOut": "E-mailadressen worden nu bevestigd met een code in plaats van een link. Log in en voer daarna de code in die we je sturen.",
     "signedOutBody": "Log in op je account om een nieuwe bevestigingscode te ontvangen.",
     "subtitle": "Bevestig je e-mailadres om verder te gaan.",
-    "title": "E-mailverificatie"
+    "title": "E-mailadres bevestigen"
   },
   "WebhookDeliveriesCard": {
     "emptyBody": "Bezorgpogingen verschijnen hier zodra een webhook wordt geactiveerd.",
@@ -7315,7 +7315,7 @@
         "formal": "Spreek klanten formeel aan: gebruik hun achternaam en een beleefde, professionele toon.",
         "heading": "Aanspreekvorm",
         "informal": "Spreek klanten informeel aan: gebruik hun voornaam en een vriendelijke, directe toon.",
-        "source": "De eigenaar heeft dit ingesteld tijdens het inrichten van de werkruimte."
+        "source": "Ingesteld tijdens het inrichten van de werkruimte."
       },
       "answersSource": "Antwoorden uit het inrichten van de werkruimte ({date})",
       "competitor": {

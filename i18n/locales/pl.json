@@ -2041,9 +2041,9 @@
       "emailFolderNotMovable": "Do tego folderu nie można przenosić e-maili.",
       "emailLinkColourInvalid": "Wpisz # i 6 znaków szesnastkowych (0–9, A–F), na przykład #1A2B3C.",
       "emailMismatch": "Adresy e-mail muszą być takie same.",
-      "emailNotVerified": "Twój adres e-mail nie jest jeszcze potwierdzony. Otwórz link w e-mailu, który Ci wysłaliśmy. Możesz go wysłać ponownie w sekcji Ustawienia › Profil i preferencje.",
+      "emailNotVerified": "Twój adres e-mail nie jest jeszcze potwierdzony. Potwierdź go w sekcji Ustawienia › Profil i preferencje. Wyślemy Ci e-mailem potrzebny kod.",
       "emailRecipientsRequired": "Dodaj co najmniej jednego odbiorcę w polu Do, DW lub UDW.",
-      "emailVerificationRequired": "Potwierdź swój adres e-mail, aby dalej korzystać z tego konta. Zaloguj się w aplikacji i poproś o nowy link potwierdzający.",
+      "emailVerificationRequired": "Potwierdź swój adres e-mail, aby dalej korzystać z tego konta. Zaloguj się w aplikacji i poproś o nowy kod potwierdzający.",
       "enterpriseCheckoutUnavailable": "Przestrzenie robocze Enterprise są rozliczane ręcznie i nie mogą rozpocząć samodzielnej płatności.",
       "filterBetweenInvalidArrayLength": "Operator „between” wymaga tablicy z dokładnie 2 elementami.",
       "generic": "Coś poszło nie tak. Spróbuj ponownie.",
@@ -5306,7 +5306,7 @@
         "share": "Udostępniaj je linkiem takim jak ten"
       },
       "body": "Utwórz przestrzeń roboczą Customermates, aby pobrać {count, plural, =0 {listy takie jak ta} one {ten rekord} few {te # rekordy} many {te # rekordów} other {te # rekordu}} jako Excel lub JSON.",
-      "cta": "Rozpocznij okres próbny",
+      "cta": "Rozpocznij bezpłatny okres próbny",
       "label": "Eksport",
       "title": "Pobierz tę listę"
     },
@@ -7315,7 +7315,7 @@
         "formal": "Zwracaj się do klientów formalnie: używaj nazwiska i uprzejmego, profesjonalnego tonu.",
         "heading": "Forma zwracania się",
         "informal": "Zwracaj się do klientów nieformalnie: używaj imienia oraz przyjaznego, bezpośredniego tonu.",
-        "source": "Właściciel ustawił to podczas konfiguracji przestrzeni roboczej."
+        "source": "Ustawiono podczas konfiguracji przestrzeni roboczej."
       },
       "answersSource": "Odpowiedzi udzielone podczas konfiguracji przestrzeni roboczej ({date})",
       "competitor": {
