@@ -4,6 +4,7 @@ import type {
   RecordFieldView,
   RecordModelView,
   RecordRef,
+  RecordRelationshipSummary,
   RecordScalar,
 } from "@/features/records/record-model.schema";
 import type {
@@ -61,7 +62,10 @@ export type XlsxIssue = {
   columnIndex?: number;
   code: XlsxIssueCode;
   value?: string;
+  reason?: string;
 };
+
+export type XlsxNote = XlsxIssue & { newRecordTypeId?: string };
 
 export type XlsxLookups = {
   members: XlsxMember[] | null;
@@ -70,11 +74,12 @@ export type XlsxLookups = {
 
 export type XlsxExisting = { records: RecordDto[]; complete?: boolean };
 
-type XlsxPlannedRow = {
+export type XlsxPlannedRow = {
   sheetRow: number;
-  record: RecordDto | null;
+  record: ImportRecordsInput["document"]["records"][number] | null;
   links: RecordExportLink[];
   issues: XlsxIssue[];
+  notes: XlsxNote[];
   skipped: XlsxIssueCode | null;
 };
 
@@ -101,16 +106,19 @@ export type XlsxImportSummary = {
   skipped: number;
   failed: XlsxRowFailure[];
   warned: XlsxRowFailure[];
+  stopped?: string;
 };
 
 export type XlsxImportPort = (
   input: ImportRecordsInput,
 ) => Promise<{ ok: true; data: ImportRecordsResult } | { ok: false; message: string; fatal: boolean }>;
 
-type ParsedRow = {
+type ParsedLink = { relationId: string; targets: RecordRef[]; notes: XlsxNote[]; ifLinked: XlsxNote | null };
+
+export type ParsedRow = {
   sheetRow: number;
   values: Map<string, RecordScalar | null>;
-  links: Array<{ relationId: string; targets: RecordRef[] }>;
+  links: ParsedLink[];
   assignedUserIds: string[] | null;
   recordId: string | null;
   identities: RecordIdentityInput[];
@@ -188,11 +196,12 @@ function fieldNotations(input: XlsxPlanInput): (field: RecordFieldView, key: str
   };
 }
 
-export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows): ParsedRow[] {
+export function parseXlsxRows(input: XlsxPlanInput): ParsedRow[] {
   const options = new Map(input.options.map((option) => [option.key, option]));
   const fields = new Map(input.model.fields.map((field) => [field.id, field]));
+  const relations = new Map(input.model.relationships.map((relation) => [relation.id, relation]));
   const notationOf = fieldNotations(input);
-  return rows.map((row) => {
+  return input.rows.map((row) => {
     const parsed: ParsedRow = {
       sheetRow: row.sheetRow,
       values: new Map(),
@@ -211,15 +220,14 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
       const target = options.get(key)?.target;
       if (!target) return;
       const cell = row.cells[column] ?? null;
-      const header = input.headers[column] ?? null;
-      const report = (code: XlsxIssueCode, value?: string) =>
-        parsed.issues.push({
-          sheetRow: row.sheetRow,
-          column: header,
-          columnIndex: column,
-          code,
-          ...(value === undefined ? {} : { value }),
-        });
+      const cellIssue = (code: XlsxIssueCode, value?: string): XlsxIssue => ({
+        sheetRow: row.sheetRow,
+        column: input.headers[column] ?? null,
+        columnIndex: column,
+        code,
+        ...(value === undefined ? {} : { value }),
+      });
+      const report = (code: XlsxIssueCode, value?: string) => parsed.issues.push(cellIssue(code, value));
       if (target.kind === "field") {
         const field = fields.get(target.fieldId);
         if (!field) return;
@@ -262,10 +270,25 @@ export function parseXlsxRows(input: XlsxPlanInput, rows: XlsxRow[] = input.rows
           else report(result.code, result.value);
         }
       } else if (target.kind === "relationship") {
-        const result = parseXlsxRelationshipCell(cell, input.lookups.relations.get(target.relationId) ?? null);
-        if (result.ok) {
-          if (result.value.length) parsed.links.push({ relationId: target.relationId, targets: result.value });
-        } else report(result.code, result.value);
+        const relation = relations.get(target.relationId);
+        const result = parseXlsxRelationshipCell(
+          cell,
+          input.lookups.relations.get(target.relationId) ?? null,
+          relation?.sourceCardinality === "one",
+        );
+        if (!result.ok) {
+          report(result.code, result.value);
+          return;
+        }
+        const { targets, leftOut } = result.value;
+        const notes = leftOut.map(({ newName, ...link }) => ({
+          ...cellIssue(link.code),
+          ...link,
+          ...(newName && relation?.targetCardinality === "many" ? { newRecordTypeId: target.targetTypeId } : {}),
+        }));
+        const ifLinked = relation?.sourceCardinality === "one" ? cellIssue("alreadyLinked", xlsxCellText(cell)) : null;
+        if (targets.length || notes.length)
+          parsed.links.push({ relationId: target.relationId, targets, notes, ifLinked });
       } else if (target.kind === "assignedTo") {
         const result = parseXlsxMembersCell(cell, input.lookups.members);
         if (result.ok) parsed.assignedUserIds = result.value.length ? result.value : null;
@@ -388,8 +411,22 @@ function scalarOf(result: CalculatedValue | undefined): RecordScalar | null {
   return result?.state === "value" ? result.value : null;
 }
 
-function linksOf(row: ParsedRow, ref: RecordRef): RecordExportLink[] {
-  return row.links.flatMap(({ relationId, targets }) => targets.map((target) => ({ relationId, source: ref, target })));
+export function xlsxLinkNotes(links: ParsedLink[]): XlsxNote[] {
+  return links.flatMap(({ notes }) => notes);
+}
+
+function linksOf(links: ParsedLink[], ref: RecordRef): RecordExportLink[] {
+  return links.flatMap(({ relationId, targets }) => targets.map((target) => ({ relationId, source: ref, target })));
+}
+
+function withoutReplacedLinks(links: ParsedLink[], stored: RecordRelationshipSummary[]): ParsedLink[] {
+  return links.map((link) => {
+    const linked = stored.find(
+      ({ relationId, direction }) => relationId === link.relationId && direction === "outgoing",
+    )?.records;
+    const repeated = link.targets.some(({ recordId }) => linked?.some(({ ref }) => ref.recordId === recordId));
+    return link.ifLinked && linked?.length && !repeated ? { ...link, targets: [], notes: [link.ifLinked] } : link;
+  });
 }
 
 export function planXlsxImport(
@@ -423,6 +460,15 @@ export function planXlsxImport(
       record: null,
       links: [],
       issues,
+      notes: [],
+      skipped: null,
+    });
+    const planned = (record: RecordDto, links: ParsedLink[]): XlsxPlannedRow => ({
+      sheetRow: row.sheetRow,
+      record,
+      links: linksOf(links, record.ref),
+      issues: [],
+      notes: xlsxLinkNotes(links),
       skipped: null,
     });
     const rowIssue = (code: XlsxIssueCode, column: string | null): XlsxIssue => ({
@@ -450,7 +496,7 @@ export function planXlsxImport(
         relationships: [],
         ...(row.identities.length ? { identities: withIdentities([], row.identities, newId, now) } : {}),
       };
-      return { sheetRow: row.sheetRow, record, links: linksOf(row, ref), issues: [], skipped: null };
+      return planned(record, row.links);
     }
     let match: RecordDto | undefined;
     if (matchKey === XLSX_RECORD_ID_KEY) {
@@ -467,7 +513,7 @@ export function planXlsxImport(
       const value = xlsxCellText(input.rows[index].cells[matchColumn] ?? null);
       return failed([{ ...rowIssue("lookupUnavailable", matchHeader), value }]);
     }
-    if (!match) return { sheetRow: row.sheetRow, record: null, links: [], issues: [], skipped: "noMatch" };
+    if (!match) return { ...failed([]), skipped: "noMatch" };
     if (claimed.has(match.ref.recordId)) return failed([rowIssue("duplicateMatch", matchHeader)]);
     claimed.add(match.ref.recordId);
     if (match.fields.some((field) => field.result.state === "restricted"))
@@ -488,11 +534,12 @@ export function planXlsxImport(
           : field;
       }),
       assignedUserIds: row.assignedUserIds ?? match.assignedUserIds,
+      relationships: [],
       ...(row.identities.length
         ? { identities: withIdentities(match.identities ?? [], row.identities, newId, now) }
         : {}),
     };
-    return { sheetRow: row.sheetRow, record, links: linksOf(row, match.ref), issues: [], skipped: null };
+    return planned(record, withoutReplacedLinks(row.links, match.relationships));
   });
 }
 
@@ -542,9 +589,11 @@ export async function runXlsxImport(options: {
   describeIssue: (issue: XlsxIssue) => string;
   describeWarning?: (warning: RecordWriteWarning) => string;
   onProgress?: (processed: number, total: number) => void;
+  stopped?: string;
 }): Promise<XlsxImportSummary> {
   const summary: XlsxImportSummary = { created: 0, updated: 0, skipped: 0, failed: [], warned: [] };
   const warned = new Map<number, string[]>();
+  const warn = (sheetRow: number, reason: string) => warned.set(sheetRow, [...(warned.get(sheetRow) ?? []), reason]);
   for (const row of options.rows) {
     if (row.skipped) summary.skipped += 1;
     else if (!row.record)
@@ -553,7 +602,7 @@ export async function runXlsxImport(options: {
   const batches = xlsxImportBatches(options.rows);
   const total = batches.reduce((sum, batch) => sum + batch.length, 0);
   let processed = 0;
-  let fatal: string | null = null;
+  let fatal = options.stopped ?? null;
   let systemic = false;
   const apply = async (rows: XlsxPlannedRow[], key: string) => {
     const result = await options.importRecords({
@@ -565,14 +614,12 @@ export async function runXlsxImport(options: {
       summary.created += result.data.created;
       summary.updated += result.data.updated;
       summary.skipped += options.mode === "update" ? rows.length - result.data.updated : 0;
+      for (const row of rows) for (const note of row.notes) warn(row.sheetRow, options.describeIssue(note));
       const sheetRows = new Map(rows.flatMap((row) => (row.record ? [[row.record.ref.recordId, row.sheetRow]] : [])));
       for (const warning of result.data.warnings ?? []) {
         for (const recordId of warning.recordIds) {
           const sheetRow = sheetRows.get(recordId);
-          if (sheetRow === undefined) continue;
-          const reasons = warned.get(sheetRow) ?? [];
-          reasons.push(options.describeWarning?.(warning) ?? warning.message);
-          warned.set(sheetRow, reasons);
+          if (sheetRow !== undefined) warn(sheetRow, options.describeWarning?.(warning) ?? warning.message);
         }
       }
     }
@@ -618,5 +665,5 @@ export async function runXlsxImport(options: {
   summary.warned = [...warned.entries()]
     .sort(([left], [right]) => left - right)
     .map(([sheetRow, reasons]) => ({ sheetRow, reasons }));
-  return summary;
+  return fatal === null ? summary : { ...summary, stopped: fatal };
 }

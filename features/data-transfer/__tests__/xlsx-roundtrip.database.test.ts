@@ -262,6 +262,7 @@ describeRoundTrip("XLSX export and import round trip", () => {
           ? { ok: true, data: { records: result.data.records, total: result.data.total } }
           : { ok: false };
       },
+      readList: () => Promise.resolve(null),
       listMembers: () =>
         Promise.resolve({
           members: [seed.owner, seed.other].map((user) => ({

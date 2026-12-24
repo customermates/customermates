@@ -10,7 +10,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IntlStore } from "@/core/stores/intl.store";
 import {
   COMPANY,
+  companyName,
   CONTACT,
+  CONTACT_COMPANY,
   contactFields,
   contactModel,
   fields,
@@ -28,10 +30,10 @@ vi.mock("next-intl", () => ({
     () =>
     (
       key: string,
-      { value, fields, columns, name, count, timeZone }: Record<string, string | number | undefined> = {},
+      { value, fields, columns, names, name, count, list, timeZone }: Record<string, string | number | undefined> = {},
     ) => {
-      const shown = value ?? fields ?? columns ?? name ?? count;
-      return [key, shown, timeZone].filter((part) => part !== undefined).join(":");
+      const shown = value ?? fields ?? columns ?? names ?? name ?? count;
+      return [key, shown, list, timeZone].filter((part) => part !== undefined).join(":");
     },
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ intlStore: harness.intlStore }) }));
@@ -350,22 +352,192 @@ describe("spreadsheet import into existing records", () => {
 });
 
 describe("spreadsheet import links", () => {
-  it("links a row only to the record whose title is written the same", async () => {
-    const records = ["Phase 11", "C GmbH", "C++ GmbH"].map((value, index) => ({
+  function companyPorts(names: string[], nameFieldId: string | null = companyName.id) {
+    const records = names.map((value, index) => ({
       ref: { typeId: COMPANY, recordId: `40000000-0000-4000-8000-00000000000${index + 1}` },
       title: { state: "value", value: { kind: "text", value } },
     }));
-    const listChoices = () => Promise.resolve({ ok: true, data: { records, total: records.length } });
-    const store = new XlsxImportWizardStore(model, PROJECT, labels, { listChoices } as never, "en");
+    return {
+      listChoices: () => Promise.resolve({ ok: true, data: { records, total: records.length } }),
+      readList: () => Promise.resolve({ label: "Companies", nameFieldId }),
+      importRecords: vi.fn(({ document, mode }: ImportRecordsInput) => {
+        const count = document.records.length;
+        const data = { linked: 0, schemaRevision: model.revision };
+        return Promise.resolve({
+          ok: true,
+          data: mode === "create" ? { created: count, updated: 0, ...data } : { created: 0, updated: count, ...data },
+        });
+      }),
+    };
+  }
+
+  const checkbox = () => container.querySelector<HTMLButtonElement>("#xlsx-import-create-companies");
+  const shownNames = () => container.querySelector("#xlsx-import-create-companies-names")?.textContent;
+  const describeNote = ({ code, value }: { code: string; value?: string }) => `${code}: ${value}`;
+  const unknown = "Initech and Umbrella:Companies";
+  const rows = "Ada;Initech\nBob; INITECH\nCleo;acme\nDan;Umbrella\nEve;";
+
+  async function previewCompanies(ports: ReturnType<typeof companyPorts>) {
+    const store = await mapColumns("Name;Company", rows, ports as never);
+    expect(store.mapping).toEqual([nameKey, `relationship:${CONTACT_COMPANY}`]);
+    render(store);
+    await advance(store);
+    return store;
+  }
+
+  async function finish(store: XlsxImportWizardStore) {
+    await advance(store);
+    await act(() => store.advance(describeNote));
+  }
+
+  it("links a row only to the record whose title is written the same", async () => {
+    const ports = companyPorts(["Phase 11", "C GmbH", "C++ GmbH"]);
+    const store = new XlsxImportWizardStore(model, PROJECT, labels, ports as never, "en");
     const csv = "Name;Companies\nAtlas;Phase 1.1\nBorealis;c++ gmbh";
     await store.load("projects.csv", Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
     await store.advance(String);
     expect(store.mapping).toEqual([`field:${fields.name.id}`, `relationship:${PROJECT_COMPANY}`]);
     await store.advance(String);
 
-    expect(store.previewRows.map(({ issues }) => issues.map(({ code, value }) => ({ code, value })))).toEqual([
-      [{ code: "unknownRecord", value: "Phase 1.1" }],
-      [],
+    expect(
+      store.previewRows.map(({ issues, notes }) => [issues, notes.map(({ code, value }) => ({ code, value }))]),
+    ).toEqual([
+      [[], [{ code: "unknownRecord", value: "Phase 1.1" }]],
+      [[], []],
     ]);
+  });
+
+  it("brings in rows with an unknown company and names the links that stay empty", async () => {
+    const ports = companyPorts(["Acme"]);
+    const store = await previewCompanies(ports);
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.previewHint:0");
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.createIn:2:Companies");
+    expect(checkbox()?.getAttribute("aria-checked")).toBe("false");
+    expect(shownNames()).toBe(`DataTransfer.xlsxImport.notInList:${unknown} DataTransfer.xlsxImport.linksStayEmpty`);
+    const note = "DataTransfer.xlsxImport.issues.unknownRecord";
+    expect(tableCells()).toEqual([
+      ["Ada", `Initech${note}:Initech`],
+      ["Bob", `INITECH${note}:INITECH`],
+      ["Cleo", "acme"],
+      ["Dan", `Umbrella${note}:Umbrella`],
+      ["Eve", ""],
+    ]);
+
+    await finish(store);
+    expect(ports.importRecords).toHaveBeenCalledOnce();
+    expect(store.summary).toEqual({
+      created: 5,
+      updated: 0,
+      skipped: 0,
+      failed: [],
+      warned: [
+        { sheetRow: 2, reasons: ["unknownRecord: Initech"] },
+        { sheetRow: 3, reasons: ["unknownRecord: INITECH"] },
+        { sheetRow: 5, reasons: ["unknownRecord: Umbrella"] },
+      ],
+    });
+    expect(container.textContent).not.toContain("DataTransfer.xlsxImport.createdIn");
+    expect(container.querySelector('[data-testid="xlsx-import-warnings"]')?.textContent).toContain("Umbrella");
+  });
+
+  it("creates each unknown company once when the person asks for it and links the rows to it", async () => {
+    const ports = companyPorts(["Acme"]);
+    const store = await previewCompanies(ports);
+    act(() => checkbox()?.click());
+    expect(checkbox()?.getAttribute("aria-checked")).toBe("true");
+    expect(shownNames()).toBe(`DataTransfer.xlsxImport.notInList:${unknown}`);
+    expect(tableCells().map(([, company]) => company)).toEqual(["Initech", "INITECH", "acme", "Umbrella", ""]);
+
+    await finish(store);
+    const [companies, contacts] = ports.importRecords.mock.calls.map(([{ document }]) => document);
+    expect(ports.importRecords).toHaveBeenCalledTimes(2);
+    expect([companies.typeId, contacts.typeId]).toEqual([COMPANY, CONTACT]);
+    expect(companies.records.map(({ fields: [name] }) => name)).toEqual(
+      ["Initech", "Umbrella"].map((value) => ({
+        fieldId: companyName.id,
+        result: { state: "value", value: { kind: "text", value } },
+      })),
+    );
+    const [initech, umbrella] = companies.records.map(({ ref }) => ref.recordId);
+    const acme = "40000000-0000-4000-8000-000000000001";
+    const [ada, bob, cleo, dan] = contacts.records.map(({ ref }) => ref.recordId);
+    expect(contacts.links.map(({ source, target }) => [source.recordId, target.recordId])).toEqual([
+      [ada, initech],
+      [bob, initech],
+      [cleo, acme],
+      [dan, umbrella],
+    ]);
+    expect(store.summary).toEqual({ created: 5, updated: 0, skipped: 0, failed: [], warned: [] });
+    expect([store.processed, store.total]).toEqual([7, 7]);
+    const lines = [...container.querySelectorAll('[data-testid="xlsx-import-summary"] li')];
+    expect(lines.slice(0, 2).map((line) => line.textContent)).toEqual([
+      "DataTransfer.xlsxImport.created:5",
+      "DataTransfer.xlsxImport.createdIn:2:Companies",
+    ]);
+  });
+
+  it("does not offer to create companies when their list does not allow it", async () => {
+    const ports = companyPorts(["Acme"], null);
+    const store = await previewCompanies(ports);
+    expect(checkbox()).toBeNull();
+    expect(container.textContent).not.toContain("DataTransfer.xlsxImport.createIn");
+    expect(shownNames()).toBe(`DataTransfer.xlsxImport.notInList:${unknown} DataTransfer.xlsxImport.linksStayEmpty`);
+    store.setCreatesIn(COMPANY, true);
+    await finish(store);
+    expect(ports.importRecords).toHaveBeenCalledOnce();
+    expect(store.summary?.warned).toHaveLength(3);
+  });
+
+  it("imports nothing more when the companies could not be created because the lists changed", async () => {
+    const importRecords = vi.fn(() => Promise.resolve({ ok: false, message: "Lists changed.", fatal: true }));
+    const store = await previewCompanies({ ...companyPorts(["Acme"]), importRecords } as never);
+    act(() => checkbox()?.click());
+    await finish(store);
+    expect(importRecords).toHaveBeenCalledOnce();
+    expect(store.summary?.created).toBe(0);
+    expect(store.summary?.failed.map(({ reasons }) => reasons)).toEqual(Array(5).fill(["Lists changed."]));
+  });
+
+  it("reads the companies of existing records and keeps them", async () => {
+    const recordId = "50000000-0000-4000-8000-000000000001";
+    const relationship = {
+      relationId: CONTACT_COMPANY,
+      direction: "outgoing",
+      records: [{ ref: { typeId: COMPANY, recordId: "40000000-0000-4000-8000-000000000001" } }],
+    };
+    const queryRecords = vi.fn((_: unknown) =>
+      Promise.resolve({
+        ok: true,
+        data: {
+          records: [
+            {
+              ref: { typeId: CONTACT, recordId },
+              version: 1,
+              fields: [
+                { fieldId: contactFields.name.id, result: { state: "value", value: { kind: "text", value: "Ada" } } },
+              ],
+              assignedUserIds: [],
+              relationships: [relationship],
+            },
+          ],
+          total: 1,
+        },
+      }),
+    );
+    const ports = companyPorts(["Acme", "Globex"]);
+    const store = await mapColumns("Name;Company", "Ada;Globex", { ...ports, queryRecords } as never);
+    await store.advance(String);
+    await store.advance(String);
+    await store.setMode("update");
+    await store.advance(describeNote);
+    expect(queryRecords.mock.calls).toEqual([
+      [
+        expect.objectContaining({
+          includeRelationships: [{ relationId: CONTACT_COMPANY, direction: "outgoing", limit: 1 }],
+        }),
+      ],
+    ]);
+    expect(ports.importRecords.mock.calls.map(([{ document }]) => document.links)).toEqual([[]]);
+    expect(store.summary?.warned).toEqual([{ sheetRow: 2, reasons: ["alreadyLinked: Globex"] }]);
   });
 });

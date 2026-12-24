@@ -11,7 +11,7 @@ export function useXlsxImportText() {
   const t = useTranslations();
 
   const issue = (entry: XlsxIssue): string => {
-    const values = { value: entry.value ?? "" };
+    const values = { value: entry.value ?? "", reason: entry.reason ?? "" };
     switch (entry.code) {
       case "required":
         return t("DataTransfer.xlsxImport.issues.required", values);
@@ -39,6 +39,12 @@ export function useXlsxImportText() {
         return t("DataTransfer.xlsxImport.issues.unknownRecord", values);
       case "ambiguousRecord":
         return t("DataTransfer.xlsxImport.issues.ambiguousRecord", values);
+      case "singleRecord":
+        return t("DataTransfer.xlsxImport.issues.singleRecord", values);
+      case "alreadyLinked":
+        return t("DataTransfer.xlsxImport.issues.alreadyLinked", values);
+      case "recordNotCreated":
+        return t("DataTransfer.xlsxImport.issues.recordNotCreated", values);
       case "tooManyValues":
         return t("DataTransfer.xlsxImport.issues.tooManyValues");
       case "invalidRecordId":

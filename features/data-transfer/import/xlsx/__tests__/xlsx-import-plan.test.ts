@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { RecordDto, RecordField, RecordModelView } from "@/features/records/record-model.schema";
 import type { ImportRecordsInput } from "@/features/data-transfer/record-transfer.schema";
@@ -18,6 +18,7 @@ import {
   addressField,
   COMPANY,
   CONTACT,
+  CONTACT_COMPANY,
   contactFields,
   contactModel,
   fields,
@@ -194,9 +195,21 @@ describe("xlsx import planning", () => {
     expect(plan[0].links).toEqual([{ relationId: PROJECT_COMPANY, source: record?.ref, target: acme }]);
     expect(plan[1].record).toBeNull();
     expect(plan[1].issues.map((issue) => issue.code)).toEqual(["invalidNumber"]);
-    expect(plan[2].issues).toEqual([
-      { sheetRow: 4, column: "Companies", columnIndex: 2, code: "unknownRecord", value: "Initech" },
-    ]);
+    expect(plan[2]).toMatchObject({
+      record: { fields: expect.arrayContaining([expect.objectContaining({ fieldId: fields.name.id })]) },
+      links: [],
+      issues: [],
+      notes: [
+        {
+          sheetRow: 4,
+          column: "Companies",
+          columnIndex: 2,
+          code: "unknownRecord",
+          value: "Initech",
+          newRecordTypeId: COMPANY,
+        },
+      ],
+    });
     const document = {
       format: "customermates-records",
       version: 1,
@@ -218,7 +231,7 @@ describe("xlsx import planning", () => {
         { sheetRow: 3, cells: ["1.234,50", "", "30/04/2026"] },
       ],
     );
-    const [first] = parseXlsxRows(planned, planned.rows.slice(0, 1));
+    const [first] = parseXlsxRows(planned);
     expect(first.issues).toEqual([]);
     expect(first.values.get(fields.hours.id)).toEqual({ kind: "decimal", value: "1500", currency: null });
     expect(first.values.get(fields.period.id)).toEqual({ kind: "range", start: "2026-04-03", end: "2026-04-05" });
@@ -540,6 +553,7 @@ describe("xlsx import planning", () => {
           ? Array.from({ length: 300 }, () => ({ relationId: PROJECT_COMPANY, source: acme, target: acme }))
           : [],
       issues: [],
+      notes: [],
       skipped: null,
     }));
     expect(xlsxImportBatches(rows).map((batch) => batch.length)).toEqual([1, 100, 100, 49]);
@@ -551,6 +565,7 @@ describe("xlsx import planning", () => {
       record: { ref: { typeId: PROJECT, recordId: newId() } } as RecordDto,
       links: [],
       issues: [],
+      notes: [],
       skipped: null,
     }));
     const calls: ImportRecordsInput[] = [];
@@ -571,6 +586,7 @@ describe("xlsx import planning", () => {
           record: null,
           links: [],
           issues: [{ sheetRow: 9, column: "Name", code: "required" }],
+          notes: [],
           skipped: null,
         },
       ],
@@ -614,6 +630,22 @@ describe("xlsx import planning", () => {
       ["No permission"],
       ["No permission"],
     ]);
+    expect(fatal.stopped).toBe("No permission");
+
+    const importRecords = vi.fn<XlsxImportPort>();
+    const stopped = await runXlsxImport({
+      rows,
+      mode: "create",
+      typeId: PROJECT,
+      schemaRevision: 7,
+      sessionKey: "stopped",
+      now,
+      importRecords,
+      describeIssue,
+      stopped: "No permission",
+    });
+    expect(stopped).toEqual(fatal);
+    expect(importRecords).not.toHaveBeenCalled();
   });
 
   it("joins address part columns into one address value and refuses an unknown country", () => {
@@ -663,6 +695,117 @@ describe("xlsx import planning", () => {
     expect(plan[2]).toMatchObject({
       record: null,
       issues: [{ sheetRow: 4, column: "Country", code: "unknownCountry", value: "Atlantis" }],
+    });
+  });
+
+  it("keeps the company of a record when the file names another one", () => {
+    const contacts = contactModel();
+    const globex = { typeId: COMPANY, recordId: "40000000-0000-4000-8000-000000000002" };
+    const title = { state: "value" as const, value: { kind: "text" as const, value: "Acme" } };
+    const linkedTo = (records: Array<{ ref: typeof acme; title: typeof title }>, index: number): RecordDto => ({
+      ref: { typeId: CONTACT, recordId: `60000000-0000-4000-8000-00000000000${index}` },
+      version: 1,
+      schemaRevision: contacts.revision,
+      createdAt: now,
+      updatedAt: now,
+      fields: [],
+      assignedUserIds: [],
+      assignedUsers: [],
+      memberUsers: [],
+      relationships: [
+        {
+          relationId: CONTACT_COMPANY,
+          direction: "outgoing",
+          records,
+          readableCount: records.length,
+          hasMore: false,
+        },
+      ],
+    });
+    const stored = [linkedTo([{ ref: acme, title }], 1), linkedTo([{ ref: acme, title }], 2), linkedTo([], 3)];
+    const companies = ["Globex", "ACME", "Globex", "Initech"];
+    const plan = planXlsxImport(
+      {
+        model: contacts,
+        typeId: CONTACT,
+        headers: ["Record ID", "Company"],
+        rows: companies.map((company, index) => ({
+          sheetRow: index + 2,
+          cells: [(stored[index] ?? stored[0]).ref.recordId, company],
+        })),
+        mapping: ["recordId", `relationship:${CONTACT_COMPANY}`],
+        options: xlsxTargetOptions(contacts, CONTACT, labels),
+        lookups: {
+          members: [],
+          relations: new Map([
+            [
+              CONTACT_COMPANY,
+              {
+                byTitle: new Map([
+                  ["acme", [acme]],
+                  ["globex", [globex]],
+                ]),
+                byId: new Map(),
+                complete: true,
+              },
+            ],
+          ]),
+        },
+        locale: "en",
+        timeZone: "UTC",
+      },
+      "update",
+      "recordId",
+      { records: stored },
+      newId,
+      now,
+    );
+    const linked = plan.map(({ links, notes }) => [
+      links.map(({ target }) => target.recordId),
+      notes.map(({ code, value, newRecordTypeId }) => [code, value, newRecordTypeId]),
+    ]);
+    expect(linked.slice(0, 3)).toEqual([
+      [[], [["alreadyLinked", "Globex", undefined]]],
+      [[acme.recordId], []],
+      [[globex.recordId], []],
+    ]);
+    expect(plan.map((row) => row.record?.relationships)).toEqual([[], [], [], undefined]);
+  });
+
+  it("names the links an imported row had to leave out in the result", async () => {
+    const plan = planXlsxImport(
+      input(
+        ["Name", "Companies"],
+        [`field:${fields.name.id}`, `relationship:${PROJECT_COMPANY}`],
+        [
+          { sheetRow: 2, cells: ["Atlas", "Acme"] },
+          { sheetRow: 3, cells: ["Borealis", "Initech; Umbrella"] },
+          { sheetRow: 4, cells: ["", "Hooli"] },
+        ],
+      ),
+      "create",
+      null,
+      null,
+      newId,
+      now,
+    );
+    const summary = await runXlsxImport({
+      rows: plan,
+      mode: "create",
+      typeId: PROJECT,
+      schemaRevision: 7,
+      sessionKey: "links",
+      now,
+      importRecords: () =>
+        Promise.resolve({ ok: true, data: { created: 2, updated: 0, linked: 1, unlinked: 0, schemaRevision: 7 } }),
+      describeIssue: ({ code, value }) => `${code}:${value}`,
+    });
+    expect(summary).toEqual({
+      created: 2,
+      updated: 0,
+      skipped: 0,
+      failed: [{ sheetRow: 4, reasons: ["required:Name"] }],
+      warned: [{ sheetRow: 3, reasons: ["unknownRecord:Initech", "unknownRecord:Umbrella"] }],
     });
   });
 

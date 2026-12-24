@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import type { RecordFieldView } from "@/features/records/record-model.schema";
+import type { RecordFieldView, RecordRef } from "@/features/records/record-model.schema";
 import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
-import type { XlsxMember, XlsxRecordIndex } from "../xlsx-values";
+import type { XlsxLeftOutLink, XlsxMember, XlsxRecordIndex } from "../xlsx-values";
 import type { XlsxCell } from "../xlsx-workbook";
 
 import {
@@ -368,16 +368,31 @@ describe("xlsx value parsing", () => {
     });
   });
 
-  it("resolves linked records by name or ID and reports missing or ambiguous names", () => {
-    expect(parseXlsxRelationshipCell("ACME GmbH", index)).toEqual({ ok: true, value: [acme] });
-    expect(parseXlsxRelationshipCell(`acme gmbh; ${globex.recordId}`, index)).toEqual({
+  it.each<[string, boolean, RecordRef[], XlsxLeftOutLink[]]>([
+    ["", false, [], []],
+    ["ACME GmbH", false, [acme], []],
+    [`acme gmbh; ${globex.recordId}`, false, [acme, globex], []],
+    ["Globex", false, [], [{ code: "ambiguousRecord", value: "Globex" }]],
+    ["Initech", false, [], [{ code: "unknownRecord", value: "Initech", newName: true }]],
+    ["Acme-GmbH", false, [], [{ code: "unknownRecord", value: "Acme-GmbH", newName: true }]],
+    ["Ac.me GmbH", false, [], [{ code: "unknownRecord", value: "Ac.me GmbH", newName: true }]],
+    ["Initech, Inc.", false, [], [{ code: "unknownRecord", value: "Initech, Inc.", newName: true }]],
+    ["Acme GmbH, Initech", false, [acme], [{ code: "unknownRecord", value: "Initech" }]],
+    ["Initech; INITECH", false, [], [{ code: "unknownRecord", value: "Initech", newName: true }]],
+    [members[0].id, false, [], [{ code: "unknownRecord", value: members[0].id }]],
+    ["Acme GmbH; ACME GmbH", true, [acme], []],
+    ["Initech, Inc.", true, [], [{ code: "unknownRecord", value: "Initech, Inc.", newName: true }]],
+    ["Acme GmbH; Initech", true, [acme], [{ code: "singleRecord", value: "Initech" }]],
+  ])("reads the linked records of %j (only one of them: %s)", (text, single, targets, leftOut) => {
+    expect(parseXlsxRelationshipCell(text, index, single)).toEqual({ ok: true, value: { targets, leftOut } });
+  });
+
+  it("does not call a linked record new when it could not see all of them", () => {
+    expect(parseXlsxRelationshipCell("Initech", { ...index, complete: false }, false)).toEqual({
       ok: true,
-      value: [acme, globex],
+      value: { targets: [], leftOut: [{ code: "lookupUnavailable", value: "Initech" }] },
     });
-    expect(parseXlsxRelationshipCell("Globex", index)).toEqual({ ok: false, code: "ambiguousRecord", value: "Globex" });
-    for (const text of ["Initech", "Acme-GmbH", "Ac.me GmbH"])
-      expect(parseXlsxRelationshipCell(text, index)).toEqual({ ok: false, code: "unknownRecord", value: text });
-    expect(parseXlsxRelationshipCell("", index)).toEqual({ ok: true, value: [] });
+    expect(parseXlsxRelationshipCell("Initech", null, false)).toMatchObject({ ok: false, code: "lookupUnavailable" });
   });
 
   it("accepts only record IDs in the record ID column", () => {

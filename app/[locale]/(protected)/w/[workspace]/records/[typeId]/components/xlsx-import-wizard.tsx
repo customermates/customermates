@@ -8,6 +8,8 @@ import { useTranslations } from "next-intl";
 
 import { RecordValue, useRecordValueFormat } from "@/components/records/record-value";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   Select,
@@ -31,6 +33,8 @@ const FAILURE_DISPLAY_LIMIT = 200;
 
 const LEFT_OUT_DISPLAY_LIMIT = 20;
 
+const NAME_DISPLAY_LIMIT = 10;
+
 function columnName(index: number): string {
   let remaining = index + 1;
   let name = "";
@@ -46,6 +50,15 @@ function useColumnTitle(store: XlsxImportWizardStore) {
   const t = useTranslations();
   return (column: number) =>
     store.sheet?.headers[column] || t("DataTransfer.xlsxImport.column", { name: columnName(column) });
+}
+
+function useShortList() {
+  const t = useTranslations();
+  const intlStore = useHydratedIntlStore();
+  return (entries: string[], limit: number) =>
+    entries.length > limit
+      ? `${entries.slice(0, limit).join(", ")} ${t("DataTransfer.xlsxImport.more", { count: entries.length - limit })}`
+      : intlStore.formatList(entries);
 }
 
 const XlsxPreviewText = observer(function XlsxPreviewText({
@@ -87,20 +100,57 @@ const XlsxMissingFields = observer(function XlsxMissingFields({ store }: { store
 
 const XlsxLeftOutColumns = observer(function XlsxLeftOutColumns({ store }: { store: XlsxImportWizardStore }) {
   const t = useTranslations();
-  const intlStore = useHydratedIntlStore();
+  const shortList = useShortList();
   const columnTitle = useColumnTitle(store);
-  const count = store.leftOutColumns.length;
-  if (!count) return null;
-  const shown = store.leftOutColumns.slice(0, LEFT_OUT_DISPLAY_LIMIT).map(columnTitle);
-  const columns =
-    count > shown.length
-      ? `${shown.join(", ")} ${t("DataTransfer.xlsxImport.more", { count: count - shown.length })}`
-      : intlStore.formatList(shown);
+  const columns = store.leftOutColumns.map(columnTitle);
+  if (!columns.length) return null;
   return (
     <p className="text-sm text-muted-foreground" data-testid="xlsx-import-left-out">
-      {t("DataTransfer.xlsxImport.leftOut", { count, columns })}
+      {t("DataTransfer.xlsxImport.leftOut", {
+        count: columns.length,
+        columns: shortList(columns, LEFT_OUT_DISPLAY_LIMIT),
+      })}
     </p>
   );
+});
+
+const XlsxUnknownRecords = observer(function XlsxUnknownRecords({ store }: { store: XlsxImportWizardStore }) {
+  const t = useTranslations();
+  const shortList = useShortList();
+  return store.unknownRecords.map(({ typeId, label, names, creatable, create }, index) => {
+    const id = index ? `xlsx-import-create-companies-${index}` : "xlsx-import-create-companies";
+    const count = names.length;
+    return (
+      <div key={typeId} className="flex items-start gap-2">
+        {creatable && (
+          <Checkbox
+            aria-describedby={`${id}-names`}
+            checked={create}
+            id={id}
+            onCheckedChange={(checked) => store.setCreatesIn(typeId, checked === true)}
+          />
+        )}
+
+        <div className="min-w-0 space-y-1">
+          {creatable && (
+            <Label className="leading-snug" htmlFor={id}>
+              {t("DataTransfer.xlsxImport.createIn", { count, list: label })}
+            </Label>
+          )}
+
+          <p className="text-sm break-words text-muted-foreground" id={`${id}-names`}>
+            {t("DataTransfer.xlsxImport.notInList", {
+              count,
+              list: label,
+              names: shortList(names, NAME_DISPLAY_LIMIT),
+            })}
+
+            {!create && ` ${t("DataTransfer.xlsxImport.linksStayEmpty")}`}
+          </p>
+        </div>
+      </div>
+    );
+  });
 });
 
 const XlsxTimeZones = observer(function XlsxTimeZones({ store }: { store: XlsxImportWizardStore }) {
@@ -120,7 +170,8 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
   const text = useXlsxImportText();
   const describe = text.issue;
   const sheet = store.sheet;
-  const problems = store.previewRows.filter((row) => row.issues.length > 0).length;
+  const previewRows = store.step === "preview" ? store.previewRows : [];
+  const problems = previewRows.filter((row) => row.issues.length > 0).length;
   const stepTitle = text.step(store.step);
 
   return (
@@ -196,9 +247,11 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
         <div className="space-y-3">
           <XlsxMissingFields store={store} />
 
+          <XlsxUnknownRecords store={store} />
+
           {(problems > 0 || !store.missingFields.length) && (
             <p className="text-sm text-muted-foreground">
-              {t("DataTransfer.xlsxImport.previewHint", { count: problems, rows: store.previewRows.length })}
+              {t("DataTransfer.xlsxImport.previewHint", { count: problems, rows: previewRows.length })}
             </p>
           )}
 
@@ -222,7 +275,7 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
             </TableHeader>
 
             <TableBody>
-              {store.previewRows.map(({ row, issues, values }) => (
+              {previewRows.map(({ row, issues, notes, values }) => (
                 <TableRow key={row.sheetRow} data-invalid={issues.length > 0 ? "true" : undefined}>
                   <TableCell className="text-muted-foreground">{row.sheetRow}</TableCell>
 
@@ -236,6 +289,14 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
                         </span>
 
                         {issue && <span className="block text-xs text-destructive">{describe(issue)}</span>}
+
+                        {notes
+                          .filter((note) => note.columnIndex === column)
+                          .map((note) => (
+                            <span key={note.value} className="block text-xs text-warning-soft-foreground">
+                              {describe(note)}
+                            </span>
+                          ))}
                       </TableCell>
                     );
                   })}
@@ -467,6 +528,10 @@ const XlsxResultStep = observer(function XlsxResultStep({ store }: { store: Xlsx
     <div aria-live="polite" className="space-y-3">
       <ul className="space-y-1 text-sm" data-testid="xlsx-import-summary">
         <li>{t("DataTransfer.xlsxImport.created", { count: summary.created })}</li>
+
+        {store.createdInLists.map(({ label, count }) => (
+          <li key={label}>{t("DataTransfer.xlsxImport.createdIn", { count, list: label })}</li>
+        ))}
 
         <li>{t("DataTransfer.xlsxImport.updated", { count: summary.updated })}</li>
 

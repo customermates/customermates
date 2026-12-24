@@ -65,6 +65,7 @@ function plannedRows(count: number): Parameters<typeof runXlsxImport>[0]["rows"]
     } as RecordDto,
     links: [],
     issues: [],
+    notes: [],
     skipped: null,
   }));
 }

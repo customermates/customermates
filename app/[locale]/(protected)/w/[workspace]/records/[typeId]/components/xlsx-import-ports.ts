@@ -3,8 +3,9 @@ import type { XlsxWizardPorts } from "./xlsx-import-wizard.store";
 import { getUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { isClientTransportError } from "@/core/errors/client-transport-error";
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
-import { getRecordChoicesAction, importRecordsAction, queryRecordsAction } from "../../actions";
+import { getRecordChoicesAction, getRecordEditorAction, importRecordsAction, queryRecordsAction } from "../../actions";
 import { actionData } from "@/core/utils/action-data";
+import { xlsxNameOnlyField } from "@/features/data-transfer/import/xlsx/xlsx-linked-records";
 
 const FATAL_CODES = new Set([
   "recordSchemaChanged",
@@ -55,6 +56,19 @@ export function xlsxImportPorts(fallbackMessage: string, interruptedMessage: str
       if (result.ok) return { ok: true, data: { records: result.data.records, total: result.data.total } };
       notifyIfWorkspaceChanged(result);
       return { ok: false };
+    },
+    readList: async (typeId) => {
+      const result = await getRecordEditorAction({ typeId });
+      if (!result.ok) {
+        notifyIfWorkspaceChanged(result);
+        return null;
+      }
+      const { model, permittedActions } = result.data;
+      const type = model.types.find((candidate) => candidate.id === typeId);
+      return {
+        label: type?.pluralLabel ?? "",
+        nameFieldId: permittedActions.includes("create") ? xlsxNameOnlyField(model, typeId) : null,
+      };
     },
     importRecords: async (input) => {
       let interrupted = false;

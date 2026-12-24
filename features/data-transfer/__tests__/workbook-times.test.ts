@@ -91,6 +91,7 @@ async function imported(file: ArrayBuffer, timeZone: string, stored: RecordDto[]
     importRecords,
     queryRecords: () => Promise.resolve({ ok: true, data: { records: stored, total: stored.length } }),
     listChoices: () => Promise.resolve({ ok: true, data: { records: [], total: 0 } }),
+    readList: () => Promise.resolve(null),
     listMembers: () => Promise.resolve({ members: [], totalPages: 1 }),
   };
   const store = new XlsxImportWizardStore(projects, PROJECT, labels, ports as never, "en", null, timeZone);

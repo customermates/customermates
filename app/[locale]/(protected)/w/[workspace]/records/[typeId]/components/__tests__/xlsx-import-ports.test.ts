@@ -2,15 +2,18 @@ import type { ImportRecordsInput } from "@/features/data-transfer/record-transfe
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const actions = vi.hoisted(() => ({ importRecordsAction: vi.fn() }));
+const actions = vi.hoisted(() => ({ getRecordEditorAction: vi.fn(), importRecordsAction: vi.fn() }));
 
 vi.mock("../../../actions", () => ({
   getRecordChoicesAction: vi.fn(),
+  getRecordEditorAction: actions.getRecordEditorAction,
   importRecordsAction: actions.importRecordsAction,
   queryRecordsAction: vi.fn(),
 }));
 
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions", () => ({ getUsersAction: vi.fn() }));
+
+import { COMPANY, companyName, model } from "@/features/data-transfer/import/xlsx/__tests__/xlsx-fixture";
 
 import { xlsxImportPorts } from "../xlsx-import-ports";
 
@@ -29,6 +32,24 @@ beforeEach(() => {
 });
 
 afterEach(() => vi.useRealTimers());
+
+describe("linked list of a spreadsheet import", () => {
+  const readList = () => xlsxImportPorts("Import failed", "Interrupted").readList(COMPANY);
+
+  it.each([
+    [["readAll", "create"], companyName.id],
+    [["readAll", "update"], null],
+  ])("takes new names only from a person who may create records there: %s", async (permittedActions, nameFieldId) => {
+    actions.getRecordEditorAction.mockResolvedValue({ ok: true, data: { model, permittedActions } });
+    expect(await readList()).toEqual({ label: "Companies", nameFieldId });
+    expect(actions.getRecordEditorAction).toHaveBeenLastCalledWith({ typeId: COMPANY });
+  });
+
+  it("is unknown to a person who may not see it", async () => {
+    actions.getRecordEditorAction.mockResolvedValue({ ok: false, code: "recordTypeNotFound" });
+    expect(await readList()).toBeNull();
+  });
+});
 
 describe("spreadsheet import over an unsteady connection", () => {
   it("asks for the same batch again and takes the result the server has kept", async () => {

@@ -40,6 +40,9 @@ export type XlsxIssueCode =
   | "ambiguousMember"
   | "unknownRecord"
   | "ambiguousRecord"
+  | "singleRecord"
+  | "alreadyLinked"
+  | "recordNotCreated"
   | "tooManyValues"
   | "invalidRecordId"
   | "noMatch"
@@ -65,6 +68,7 @@ export type XlsxRecordIndex = {
   byTitle: Map<string, RecordRef[]>;
   byId: Map<string, RecordRef>;
   complete: boolean;
+  notCreated?: Map<string, string>;
 };
 
 const DAY_MS = 86_400_000;
@@ -339,21 +343,49 @@ export function parseXlsxChannelsCell(cell: XlsxCell, region: string | null): Xl
   return identities.length > 100 ? issue("tooManyValues", text) : ok(identities);
 }
 
-export function parseXlsxRelationshipCell(cell: XlsxCell, index: XlsxRecordIndex | null): XlsxParsed<RecordRef[]> {
-  const text = xlsxCellText(cell);
-  if (!text) return ok([]);
-  if (!index) return issue("lookupUnavailable", text);
-  const refs: RecordRef[] = [];
-  for (const part of splitXlsxList(text, /[\n;]/).flatMap((value) =>
-    index.byTitle.has(matchOptionKey(value)) ? [value] : splitXlsxList(value, /,/),
-  )) {
-    const byId = UUID.test(part) ? index.byId.get(part.toLowerCase()) : undefined;
-    const matches = byId ? [byId] : (index.byTitle.get(matchOptionKey(part)) ?? []);
-    if (matches.length === 0) return issue("unknownRecord", part);
-    if (matches.length > 1) return issue("ambiguousRecord", part);
-    if (!refs.some((ref) => ref.recordId === matches[0].recordId)) refs.push(matches[0]);
+export type XlsxLeftOutLink = { code: XlsxIssueCode; value: string; reason?: string; newName?: true };
+
+export function distinctXlsxNames(names: string[]): string[] {
+  const distinct = new Map<string, string>();
+  for (const name of names) {
+    const key = matchOptionKey(name);
+    if (!distinct.has(key)) distinct.set(key, name);
   }
-  return ok(refs);
+  return [...distinct.values()];
+}
+
+export function parseXlsxRelationshipCell(
+  cell: XlsxCell,
+  index: XlsxRecordIndex | null,
+  single: boolean,
+): XlsxParsed<{ targets: RecordRef[]; leftOut: XlsxLeftOutLink[] }> {
+  const text = xlsxCellText(cell);
+  if (!text) return ok({ targets: [], leftOut: [] });
+  if (!index) return issue("lookupUnavailable", text);
+  const targets: RecordRef[] = [];
+  const leftOut: XlsxLeftOutLink[] = [];
+  const recordsOf = (name: string): RecordRef[] => {
+    const byId = UUID.test(name) ? index.byId.get(name.toLowerCase()) : undefined;
+    return byId ? [byId] : (index.byTitle.get(matchOptionKey(name)) ?? []);
+  };
+  const link = (name: string, newName: boolean) => {
+    const records = recordsOf(name);
+    const reason = index.notCreated?.get(matchOptionKey(name));
+    if (records.length === 1) {
+      if (!targets.some((target) => target.recordId === records[0].recordId)) targets.push(records[0]);
+    } else if (records.length > 1) leftOut.push({ code: "ambiguousRecord", value: name });
+    else if (reason !== undefined) leftOut.push({ code: "recordNotCreated", value: name, reason });
+    else if (!index.complete) leftOut.push({ code: "lookupUnavailable", value: name });
+    else leftOut.push({ code: "unknownRecord", value: name, ...(newName && !UUID.test(name) ? { newName } : {}) });
+  };
+  const names = distinctXlsxNames(splitXlsxList(text, /[\n;]/));
+  for (const name of single ? names.slice(0, 1) : names) {
+    const parts = single || recordsOf(name).length ? [] : distinctXlsxNames(splitXlsxList(name, /,/));
+    if (parts.some((part) => recordsOf(part).length)) for (const part of parts) link(part, false);
+    else link(name, true);
+  }
+  if (single) leftOut.push(...names.slice(1).map((value) => ({ code: "singleRecord" as const, value })));
+  return ok({ targets, leftOut });
 }
 
 export function parseXlsxMembersCell(cell: XlsxCell, members: XlsxMember[] | null): XlsxParsed<string[]> {
