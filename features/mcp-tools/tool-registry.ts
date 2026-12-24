@@ -162,6 +162,10 @@ const CLOUD_ONLY_MCP_TOOLS: ReadonlySet<McpTool> = new Set([
 
 export const MCP_ADDRESS_LOOKUP_TOOLS: McpTool[] = [lookupAddressTool];
 
+export function cloudMcpTools(tools: readonly McpTool[]): McpTool[] {
+  return tools.filter((tool) => !MCP_ADDRESS_LOOKUP_TOOLS.includes(tool));
+}
+
 function isMcpToolOffered(tool: McpTool, appMode: AppMode): boolean {
   if (appMode === "self-hosted" && CLOUD_ONLY_MCP_TOOLS.has(tool)) return false;
   return !MCP_ADDRESS_LOOKUP_TOOLS.includes(tool) || Boolean(env.ADDRESS_LOOKUP_URL);

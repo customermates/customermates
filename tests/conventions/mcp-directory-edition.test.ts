@@ -15,7 +15,7 @@ import {
   MCP_CLIENT_CONFIRMATION_INSTRUCTION,
   TOOL_APPROVAL_INSTRUCTION,
 } from "@/features/mcp-tools/server-instructions";
-import { ALL_MCP_TOOLS } from "@/features/mcp-tools/tool-registry";
+import { ALL_MCP_TOOLS, cloudMcpTools } from "@/features/mcp-tools/tool-registry";
 
 import { REPO_ROOT } from "./walk";
 
@@ -48,8 +48,9 @@ describe("MCP directory edition", () => {
   it("keeps the checked-in edition card current with the edition's tools and listing sentence", async () => {
     const stored = JSON.parse(readFileSync(join(REPO_ROOT, "public/.well-known/mcp/directory/server-card.json"), "utf8"));
 
+    expect(stored.tools.map(({ name }: McpTool) => name)).not.toContain("lookup_address");
     expect(stored, "Edition card drifted; run yarn mcp:generate-card").toEqual(
-      buildMcpServerCard(await directoryTools(), { description: MCP_DIRECTORY_LISTING_DESCRIPTION }),
+      buildMcpServerCard(cloudMcpTools(await directoryTools()), { description: MCP_DIRECTORY_LISTING_DESCRIPTION }),
     );
   }, 120_000);
 

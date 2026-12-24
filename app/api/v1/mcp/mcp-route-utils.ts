@@ -416,7 +416,7 @@ function isRpcCall(message: unknown): message is McpRpcCall {
   return typeof message === "object" && message !== null;
 }
 
-const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
+export const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
   "initialize",
   "notifications/initialized",
   "ping",
