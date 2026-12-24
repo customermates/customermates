@@ -23,7 +23,7 @@ vi.mock("@/components/shared/unexpected-error-toaster", () => ({ UnexpectedError
 vi.mock("@/components/ui/sonner", () => ({ Toaster: () => null }));
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => "/auth/signin",
-  useRouter: () => ({ prefetch: vi.fn(), push: vi.fn() }),
+  useRouter: () => ({ push: vi.fn() }),
   IntlLink: ({ children }: { children: ReactNode }) => children,
 }));
 vi.mock("next-intl", () => {

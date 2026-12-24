@@ -145,24 +145,6 @@ test("the sign-in page loads first, and then the sign-up page behind its link", 
   }
 });
 
-test("the sign-up page loads first, and then the page for the code that follows it", async ({ browser }, testInfo) => {
-  test.skip(e2eAppMode() === "demo", "Demo mode has no sign-up");
-  const visitor = await anonymous(browser, testInfo);
-  try {
-    const { page } = visitor;
-    const finishLoading = await holdLoadEvent(page);
-    await page.goto(publicPath("/auth/signup"), { waitUntil: "commit" });
-    await expectHydrated(page.locator("#email"));
-    expect(await page.evaluate(() => document.readyState)).not.toBe("complete");
-    finishLoading();
-
-    await expectFetchedAfterLoading(page, "/auth/verify-email");
-    expect(visitor.errors).toEqual([]);
-  } finally {
-    await visitor.close();
-  }
-});
-
 test("a signed-in visitor who opens the sign-in page is sent on to the app", async ({ page }) => {
   await page.goto(publicPath("/auth/signin"));
   await expect(page).toHaveURL(/\/dashboard/);

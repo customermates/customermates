@@ -184,6 +184,39 @@ test.describe("email confirmation code", () => {
   });
 });
 
+test("going back from the page for the code shows the sign-up form as it was typed, and a corrected address gets a code", async ({
+  browser,
+}, testInfo) => {
+  test.skip(e2eAppMode() === "demo", "Demo mode has no sign-up");
+  test.setTimeout(120_000);
+  const visitor = await signUpWithPassword(browser, testInfo, "mistyped");
+  try {
+    const { page, email } = visitor;
+    const { signUpCta } = englishMessages.SignUpForm;
+    const typed = { email, confirmEmail: email, password: PASSWORD, confirmPassword: PASSWORD };
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/auth\/signup$/);
+    for (const [id, value] of Object.entries(typed)) await expect(page.locator(`#${id}`)).toHaveValue(value);
+    await expect(page.getByRole("button", { name: signUpCta, exact: true })).toBeEnabled();
+
+    await page.goForward();
+    await expect(page).toHaveURL(/\/en\/auth\/verify-email$/);
+    await expect(page.locator("#verify-email-code")).toBeVisible();
+    await expect(page.getByText(email, { exact: true })).toBeVisible();
+
+    await page.goBack();
+    const corrected = `corrected-${randomUUID()}@onboarding.test`;
+    await submitSignUpForm(page, { email: corrected, password: PASSWORD, cta: signUpCta });
+    await expect(page).toHaveURL(/\/en\/auth\/verify-email$/, { timeout: 30_000 });
+    await expect(page.locator("#verify-email-code")).toBeVisible();
+    await expect(page.getByText(corrected, { exact: true })).toBeVisible();
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
 test("an old confirmation link lands on the email verification page, which asks for a code instead", async ({
   browser,
 }, testInfo) => {

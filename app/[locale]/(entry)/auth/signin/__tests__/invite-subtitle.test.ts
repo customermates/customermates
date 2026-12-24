@@ -50,7 +50,6 @@ vi.mock("@/components/shared/alert", () => ({ Alert: passthrough }));
 vi.mock("@/components/shared/reveal", () => ({ Reveal: passthrough }));
 vi.mock("@/components/ui/separator", () => ({ Separator: () => null }));
 vi.mock("@/app/[locale]/(public)/auth/social-error-toast", () => ({ SocialErrorToast: () => null }));
-vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({}) }));
 vi.mock("../../../use-move-on-when-signed-in", () => ({ useMoveOnWhenSignedIn: () => undefined }));
 
 import { SignInForm } from "../sign-in-form";

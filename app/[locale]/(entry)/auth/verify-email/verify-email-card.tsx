@@ -3,6 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 
+import { usePageRests } from "../signin/use-page-rests";
+
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
@@ -14,6 +16,7 @@ import { useRouter } from "@/i18n/navigation";
 import { serverRenderedClient } from "@/core/utils/server-rendered-client";
 import { pathWithOnboardingIntent } from "@/features/company/onboarding-intent-url";
 import { EmailCodeForm } from "@/app/components/auth/email-code-form";
+import { useRefreshOnTabReturn } from "@/hooks/use-refresh-on-tab-return";
 
 type Props = {
   email?: string;
@@ -26,7 +29,10 @@ type Props = {
 function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredLink, pendingSignup }: Props) {
   const t = useTranslations();
   const router = useRouter();
+  const linksWait = !usePageRests();
   const signInHref = onboardingIntent ? pathWithOnboardingIntent("/auth/signin", onboardingIntent) : "/auth/signin";
+
+  useRefreshOnTabReturn();
 
   return (
     <AppCard className="max-w-md">
@@ -52,7 +58,9 @@ function VerifyEmailCardContent({ email, inviterName, onboardingIntent, retiredL
             <p className="text-x-sm text-center">{t("VerifyEmailCard.signedOutBody")}</p>
 
             <div className="flex w-full justify-center">
-              <AppLink href="/auth/forgot-password">{t("SignInForm.forgotPassword")}</AppLink>
+              <AppLink href="/auth/forgot-password" prefetchOnIntent={linksWait}>
+                {t("SignInForm.forgotPassword")}
+              </AppLink>
             </div>
           </>
         ) : (

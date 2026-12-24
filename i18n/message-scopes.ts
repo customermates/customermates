@@ -33,9 +33,11 @@ export const ENTRY_PAGE_MESSAGES = [
   "Common.inputs",
   "Common.language",
   "Common.locales",
+  "Common.notifications",
   "Common.sidebar",
   "Common.themes",
   "DocsSidebar",
+  "EmailCode",
   "ErrorCard",
   "KeyboardShortcuts.then",
   "Loading",
@@ -46,6 +48,7 @@ export const ENTRY_PAGE_MESSAGES = [
   "SignUpForm",
   "UserAvatar.home",
   "UserAvatar.signOut",
+  "VerifyEmailCard",
 ] as const;
 
 export const CONNECT_AGENT_PAGE_MESSAGES = ["AgentStart", "Common.actions"] as const;

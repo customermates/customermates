@@ -6,9 +6,10 @@ import { describe, expect, it } from "vitest";
 import { clientGraph, reachedBy, routeSources } from "./client-graph";
 import { parseSource, readSourceText, REPO_ROOT, REPO_SCAN_TIMEOUT_MS } from "./walk";
 
-// The sign-in and the sign-up page show one form each and are often the first page of a visit, so they share a small
-// store. The store of the signed-in app would bring every dialog, list and chart store with it, and shared code is
-// typed against that store: a read of something only the big one has compiles and fails in the browser.
+// The sign-in page, the sign-up page and the page for the code show one form each, and the first two are often the first
+// page of a visit, so they share a small store. The store of the signed-in app would bring every dialog, list and chart
+// store with it, and shared code is typed against that store: a read of something only the big one has compiles and
+// fails in the browser.
 const ENTRY_STORE = join("app", "stores", "entry.store.ts");
 
 const FORBIDDEN = [
@@ -20,7 +21,7 @@ const FORBIDDEN = [
 // Asked only by a form that belongs to a resource with permissions; a signed-out form has none.
 const NOT_READ_WHEN_SIGNED_OUT = [`${join("core", "base", "base-form.store.ts")}: userStore`];
 
-// What `prefetchOnIntent` may say on a link that waits: itself, or what the sign-in form knows about its page.
+// What `prefetchOnIntent` may say on a link that waits: itself, or what a form knows about its page.
 const WAITING = [undefined, "{true}", "{linksWait}"];
 
 const entries = [...routeSources("app", { deep: false }), ...routeSources("app/[locale]/(entry)")];
@@ -102,7 +103,8 @@ function authPagesFetchedInView(source: ts.SourceFile): string[] {
   const found = new Set<string>();
   const followed = new Set<string>();
   const read = (node: ts.Node) => {
-    if (ts.isStringLiteralLike(node) && /^\/auth\/(?!sign(?:in|up)\b)/u.test(node.text)) found.add(node.text);
+    if (ts.isStringLiteralLike(node) && /^\/auth\/(?!(?:signin|signup|verify-email)\b)/u.test(node.text))
+      found.add(node.text);
     if (ts.isIdentifier(node) && !followed.has(node.text)) {
       followed.add(node.text);
       values.get(node.text)?.forEach(read);
@@ -113,11 +115,12 @@ function authPagesFetchedInView(source: ts.SourceFile): string[] {
   return [...found];
 }
 
-describe("client graph of the sign-in and the sign-up page", () => {
-  it("walks both pages and their store", () => {
+describe("client graph of the sign-in page, the sign-up page and the page for the code", () => {
+  it("walks the three pages and their store", () => {
     expect(graph.files).toContain(ENTRY_STORE);
     expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "signin", "sign-in-form.tsx"));
     expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "signup", "sign-up-form.tsx"));
+    expect(graph.files).toContain(join("app", "[locale]", "(entry)", "auth", "verify-email", "verify-email-card.tsx"));
   });
 
   it.each(FORBIDDEN)("keeps $id out of the browser bundle", ({ id, reason }) => {
@@ -185,6 +188,7 @@ describe("client graph of the sign-in and the sign-up page", () => {
     ['<a href="/auth/reset" />', false],
     ['<AppLink href="/auth/signin" />', false],
     ['<AppLink href="/auth/signup" />', false],
+    ['<AppLink href="/auth/verify-email" />', false],
     ['pathname !== "/auth/reset";', false],
   ])("judges %s", (text, fetched) => {
     expect(authPagesFetchedInView(probe(text))).toEqual(fetched ? ["/auth/reset"] : []);
