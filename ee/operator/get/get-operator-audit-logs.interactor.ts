@@ -1,6 +1,8 @@
 import type { GetOperatorAuditLogsRepo } from "./get-operator-audit-logs.repo";
 import type { DataViewStateRepo } from "@/core/data-view/data-view-state.repo";
+import type { GetResult } from "@/core/base/base-get.interactor";
 import type { GetQueryParams } from "@/core/base/base-get.schema";
+import type { Validated } from "@/core/validation/validation.utils";
 import type { OperatorAuditRowDto } from "../operator-lists.schema";
 import type { OperatorReadAuditRepo } from "../operator-read-audit.repo";
 
@@ -28,7 +30,7 @@ export class GetOperatorAuditLogsInteractor extends BaseGetInteractor<OperatorAu
 
   @Validate(GetQueryParamsSchema)
   @ValidateOutput(createGetResultSchema(OperatorAuditRowDtoSchema))
-  async invoke(params: GetQueryParams = {}) {
+  async invoke(params: GetQueryParams = {}): Validated<GetResult<OperatorAuditRowDto>> {
     const result = await super.invoke(params);
     if (result.ok) await this.audit.recordReadUnscoped({ action: OPERATOR_AUDIT_ACTION.auditRead });
 
