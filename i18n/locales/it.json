@@ -93,12 +93,12 @@
           "manage": "Approva questa modifica del ruolo"
         },
         "routines": {
-          "configure": "Pronto a mettere in pausa o eseguire l’automazione",
-          "delete": "Pronto a spostare l’automazione e la sua cronologia nel Cestino"
+          "configure": "Pronto a mettere in pausa o eseguire l’automazione pianificata",
+          "delete": "Pronto a spostare l’automazione pianificata e la sua cronologia nel Cestino"
         },
         "rules": {
-          "create": "Pronto a creare la regola di automazione",
-          "manage": "Pronto a modificare una regola di automazione"
+          "create": "Pronto a creare l’automazione",
+          "manage": "Pronto a modificare un’automazione"
         },
         "support": {
           "escalate": "Pronto a inviare la tua richiesta all’assistenza via e-mail"
@@ -135,16 +135,16 @@
         "recordsDeletePermanent": "Questa azione è irreversibile.",
         "roleDelete": "Elimina il ruolo selezionato",
         "roleSave": "Salva il ruolo e il suo accesso ai record",
-        "routineDelete": "Spostare l’automazione selezionata e la sua cronologia nel Cestino, da cui puoi ripristinarla per 30 giorni",
-        "routinePause": "Mettere in pausa l’automazione selezionata",
-        "routineRun": "Eseguire ora l’automazione selezionata",
-        "ruleDelete": "Eliminare definitivamente la regola selezionata e la sua cronologia di esecuzione",
-        "ruleDisable": "Disattivare la regola selezionata",
+        "routineDelete": "Spostare l’automazione pianificata selezionata e la sua cronologia nel Cestino, da cui puoi ripristinarla per 30 giorni",
+        "routinePause": "Mettere in pausa l’automazione pianificata selezionata",
+        "routineRun": "Eseguire ora l’automazione pianificata selezionata",
+        "ruleDelete": "Eliminare definitivamente l’automazione selezionata e la sua cronologia delle esecuzioni",
+        "ruleDisable": "Disattivare l’automazione selezionata",
         "ruleDraft": "Salvata come bozza, non attiva",
-        "ruleEnable": "Attivare la regola selezionata",
+        "ruleEnable": "Attivare l’automazione selezionata",
         "ruleLive": "Diventa attiva subito",
         "ruleSummary": "Quando {when}, allora {then}",
-        "ruleUpdate": "Modificare la regola selezionata",
+        "ruleUpdate": "Modificare l’automazione selezionata",
         "salesListSave": "Aggiungere il potenziale cliente selezionato a un elenco Sales Navigator",
         "salesListSaveTarget": "Aggiungere {target} all’elenco Sales Navigator {list}",
         "socialAccept": "Accettare la richiesta di collegamento selezionata",
@@ -364,36 +364,36 @@
             "running": "Modifica della pianificazione dell’automazione"
           },
           "create": {
-            "done": "Automazione creata",
-            "error": "Impossibile creare l’automazione",
-            "running": "Creazione di un’automazione"
+            "done": "Automazione pianificata creata",
+            "error": "Impossibile creare l’automazione pianificata",
+            "running": "Creazione di un’automazione pianificata"
           },
           "delete": {
-            "done": "Automazione rimossa",
-            "error": "Impossibile rimuovere l’automazione",
-            "running": "Rimozione dell’automazione"
+            "done": "Automazione pianificata eliminata",
+            "error": "Impossibile eliminare l’automazione pianificata",
+            "running": "Eliminazione dell’automazione pianificata"
           },
           "read": {
-            "done": "Automazioni lette",
-            "error": "Impossibile leggere le automazioni",
-            "running": "Lettura delle automazioni"
+            "done": "Automazioni pianificate lette",
+            "error": "Impossibile leggere le automazioni pianificate",
+            "running": "Lettura delle automazioni pianificate"
           },
           "update": {
-            "done": "Automazione aggiornata",
-            "error": "Impossibile aggiornare l’automazione",
-            "running": "Aggiornamento dell’automazione"
+            "done": "Automazione pianificata aggiornata",
+            "error": "Impossibile aggiornare l’automazione pianificata",
+            "running": "Aggiornamento dell’automazione pianificata"
           }
         },
         "rules": {
           "create": {
-            "done": "Regola di automazione creata",
-            "error": "Impossibile creare la regola di automazione",
-            "running": "Creazione della regola di automazione"
+            "done": "Automazione creata",
+            "error": "Impossibile creare l’automazione",
+            "running": "Creazione dell’automazione"
           },
           "manage": {
-            "done": "Regola di automazione modificata",
-            "error": "Impossibile modificare la regola di automazione",
-            "running": "Modifica della regola di automazione"
+            "done": "Automazione modificata",
+            "error": "Impossibile modificare l’automazione",
+            "running": "Modifica dell’automazione"
           }
         },
         "support": {
@@ -715,29 +715,29 @@
         "routines": {
           "data": {
             "create-routine": {
-              "label": "Crea un’automazione",
-              "prompt": "Usa la mia base di conoscenza e le automazioni esistenti per capire cosa automatizzare. Chiedimi chiarimenti solo se il trigger o l’azione non sono chiari, poi creala."
+              "label": "Crea un’automazione pianificata",
+              "prompt": "Usa la mia base di conoscenza e le automazioni pianificate esistenti per capire cosa automatizzare. Chiedimi chiarimenti solo se il trigger o l’azione non sono chiari, poi creala."
             },
             "routine-health": {
-              "label": "Controlla le mie automazioni",
-              "prompt": "Controlla le mie automazioni e segnala sovrapposizioni, lacune, automazioni in pausa ed esecuzioni recenti non riuscite. Non apportare modifiche."
+              "label": "Controlla le mie automazioni pianificate",
+              "prompt": "Controlla le mie automazioni pianificate e segnala sovrapposizioni, lacune, quelle in pausa ed esecuzioni recenti non riuscite. Non apportare modifiche."
             },
             "routines-tour-data": {
-              "label": "Spiega le mie automazioni",
-              "prompt": "Spiega che cosa fa ciascuna delle mie automazioni, quando viene eseguita e quali record o messaggi può influenzare."
+              "label": "Spiega le mie automazioni pianificate",
+              "prompt": "Spiega che cosa fa ciascuna delle mie automazioni pianificate, quando viene eseguita e quali record o messaggi può influenzare."
             }
           },
           "empty": {
             "first-routine": {
-              "label": "Crea la mia prima automazione",
-              "prompt": "Usa la mia base di conoscenza e lo spazio di lavoro per proporre una prima automazione utile. Chiedimi chiarimenti solo se il trigger o l’azione non sono chiari, poi creala."
+              "label": "Crea la mia prima automazione pianificata",
+              "prompt": "Usa la mia base di conoscenza e lo spazio di lavoro per proporre una prima automazione pianificata utile. Chiedimi chiarimenti solo se il trigger o l’azione non sono chiari, poi creala."
             },
             "routine-ideas": {
-              "label": "Suggerisci automazioni utili",
-              "prompt": "Esamina il mio spazio di lavoro e suggerisci tre automazioni utili per attività ricorrenti. Non creare ancora nulla."
+              "label": "Suggerisci automazioni pianificate utili",
+              "prompt": "Esamina il mio spazio di lavoro e suggerisci tre automazioni pianificate utili per attività ricorrenti. Non creare ancora nulla."
             },
             "routines-tour": {
-              "label": "Scopri come funzionano",
+              "label": "Scopri come funzionano le automazioni pianificate",
               "prompt": "Guidami nella pagina Automazioni e spiega pianificazioni, trigger basati su eventi, test, crediti e cronologia delle esecuzioni. Non apportare modifiche."
             }
           }
@@ -1159,7 +1159,7 @@
       "disabledByUser": "Disattivata.",
       "ownerInactive": "Disattivata perché il proprietario non è più un membro attivo.",
       "ownerMissing": "Disattivata perché non ha un proprietario.",
-      "planPaused": "Disattivata perché il piano consente meno regole attive. Si riattiva quando il piano lo permette."
+      "planPaused": "Disattivata perché il piano consente meno automazioni attive. Si riattiva quando il piano lo permette."
     },
     "effect": {
       "agent": "Chiedere a un agente",
@@ -2169,7 +2169,7 @@
       "routineScheduleInvalid": "Questa pianificazione non è un’espressione cron valida.",
       "routineScheduleRequired": "Scegli una pianificazione o una data singola per questa automazione.",
       "routineScheduleTooFrequent": "Questa pianificazione viene eseguita troppo spesso. Le automazioni pianificate possono essere eseguite al massimo ogni 15 minuti.",
-      "routinesCloudOnly": "Le routine sono disponibili solo su Customermates Cloud. Su un’istanza self-hosted usa le automazioni o collega un client IA tramite il server MCP.",
+      "routinesCloudOnly": "Le automazioni pianificate sono disponibili solo su Customermates Cloud. Su un’istanza self-hosted usa le altre automazioni o collega un client IA tramite il server MCP.",
       "routinesRequireCloud": "Le automazioni pianificate vengono eseguite su Customermates Cloud. Un’istanza self-hosted non può eseguirle.",
       "routinesRequirePlan": "Le automazioni pianificate non sono incluse nel piano Free. Passa a Starter ({price} per utente al mese) per usarle.",
       "routineTestRequiresEnabled": "Attiva l’automazione prima di testarla.",
@@ -2281,7 +2281,7 @@
     "events": {
       "automation": {
         "rule": {
-          "fired": "Regola di automazione attivata"
+          "fired": "Automazione avviata"
         }
       },
       "booking": {
@@ -3482,7 +3482,7 @@
     "appOnboarding": "Procedura di configurazione",
     "appProfile": "Profilo",
     "appRecords": "Record",
-    "appRoutines": "Routine",
+    "appRoutines": "Automazioni pianificate",
     "appRunners": "Runner",
     "appSearch": "Ricerca globale",
     "appTrash": "Cestino",
@@ -4009,7 +4009,7 @@
       "goInbox": "Posta in arrivo",
       "goKnowledgeBase": "Base di conoscenza",
       "goList": "Liste in base alla posizione nella barra laterale",
-      "goRoutines": "Routine",
+      "goRoutines": "Automazioni",
       "goSettings": "Impostazioni",
       "goWorkspaces": "Cambia spazio di lavoro",
       "openFilters": "Apri i filtri di una lista",
@@ -4276,7 +4276,7 @@
       "templates": "Modelli",
       "whatsappCrm": "CRM per WhatsApp"
     },
-    "routines": "Routine",
+    "routines": "Automazioni pianificate",
     "search": "Cerca",
     "settings": "Impostazioni",
     "trash": "Cestino",
@@ -5651,7 +5651,7 @@
         "parentAccess": "{source} ottiene l’accesso tramite {target}.",
         "requiresRestore": "Ripristina prima {target}, {source} ne fa parte.",
         "routine": "L’automazione {source} reagisce a {target}.",
-        "rule": "La regola di automazione {source} reagisce a {target}.",
+        "rule": "L’automazione {source} reagisce a {target}.",
         "snapshotTrigger": "{source} salva il suo valore quando {target} cambia.",
         "webhook": "Il webhook {source} invia le modifiche di {target}.",
         "widget": "Il widget {source} misura {target}."
@@ -6607,7 +6607,7 @@
     "alt": "{area} nello spazio di lavoro di esempio, con dati dimostrativi",
     "captions": {
       "agents": "Dove girano i passaggi degli agenti: Mate, la tua chiave o il tuo computer",
-      "automations": "Automazioni e routine che girano da sole",
+      "automations": "Automazioni che girano da sole",
       "calendar": "Le date dei tuoi record in un unico calendario",
       "clientOverview": "Ogni cliente con stato e responsabile a colpo d’occhio",
       "clients": "Ogni cliente con il lavoro che svolgi per lui",
@@ -6838,7 +6838,7 @@
     "ruleAgent": "Funziona tramite il tuo agente",
     "ruleDueAfter": "{days, plural, one {Scade dopo # giorno} other {Scade dopo # giorni}}",
     "ruleDueSame": "Scade lo stesso giorno",
-    "ruleEngine": "Regola di automazione",
+    "ruleEngine": "Automazione",
     "rulesTitle": "Regole di follow-up",
     "searchLabel": "Cerca modelli",
     "searchPlaceholder": "Cerca per lavoro o professione",
