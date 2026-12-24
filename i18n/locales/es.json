@@ -565,7 +565,7 @@
     "greeting": {
       "headline": "Hola, soy Mate",
       "subtitle": "Pregúntame lo que quieras sobre tu espacio de trabajo o dime qué hacer y me encargo.",
-      "support": "Si algo no sale bien, puedo enviar por correo electrónico a nuestro equipo la conversación reciente, y le responderán por correo electrónico."
+      "support": "Si algo no sale bien, puedo enviar por correo a nuestro equipo la conversación reciente, y te responderán por correo."
     },
     "openSavedView": "Abrir vista guardada",
     "placeholder": "Pregunta a tu CRM…",
@@ -960,7 +960,7 @@
     "summary": {
       "mate": "El agente alojado de Customermates, pagado con tus créditos de IA.",
       "ownKey": "Un agente en nuestra nube que usa tu clave de proveedor. El proveedor te factura.",
-      "runner": "Claude Code o Codex en tu propio equipo, con tu propio acceso."
+      "runner": "Claude Code o Codex en tu propio ordenador, con tu propia sesión."
     }
   },
   "AgentsPage": {
@@ -2011,7 +2011,7 @@
       "calendarSubscriptionNotFound": "Esta suscripción de calendario ya no existe.",
       "calendarWriteUnavailable": "No se puede modificar ningún calendario de Google o Microsoft conectado. Conecta primero un calendario en Ajustes › Conexiones.",
       "channelAlreadyLinked": "Este número de teléfono, dirección de correo o perfil ya está vinculado a otro registro.",
-      "chatThreadRequired": "Este es un hilo de correo. Responde con un correo en lugar de un mensaje de chat.",
+      "chatThreadRequired": "Esta es una conversación por correo. Responde con un correo en lugar de un mensaje de chat.",
       "connectedAccountEmailChangeRequired": "Indica una firma, los ajustes de correo o ambas cosas.",
       "connectedAccountNotFound": "ID de canal no encontrado o no accesible.",
       "contactInquiryNotDelivered": "No se ha podido enviar el mensaje. Inténtalo de nuevo en unos minutos.",
@@ -2051,7 +2051,7 @@
       "incomingWebhookNotFound": "No se encontró este webhook entrante.",
       "inmailSignatureRequired": "Añade una firma para el InMail de Recruiter.",
       "inmailSubjectRequired": "Añade un asunto para el InMail.",
-      "insufficientPermissions": "Para usar claves de API o conexiones MCP, tu rol necesita acceso de lectura Todo en API y Webhooks. Pídeselo a un administrador del espacio de trabajo.",
+      "insufficientPermissions": "Para usar claves de API o conexiones MCP, tu rol necesita el acceso de lectura «Todos» en «API y webhooks». Pídeselo a un administrador del espacio de trabajo.",
       "invalidCallbackUrl": "El enlace de inicio de sesión no es válido. Inténtalo de nuevo.",
       "invalidChannelValue": "Esto no es una dirección de correo, un número de teléfono ni un identificador válido.",
       "invalidCredentials": "Correo o contraseña no válidos.",
@@ -2139,14 +2139,14 @@
       "recordReadOnlyField": "Este campo se calcula. Cambia su definición para introducir valores manualmente.",
       "recordRelationConflict": "Este vínculo no cumple las reglas de la relación.",
       "recordSavedViewIncompatible": "La vista guardada «{viewName}» ({viewId}) todavía usa «{columnLabel}» ({columnId}). Actualiza o elimina esa vista e inténtalo de nuevo.",
-      "recordSchemaChanged": "El modelo de datos ha cambiado. Actualiza la página e inténtalo de nuevo.",
+      "recordSchemaChanged": "El modelo de datos ha cambiado. Recarga la página e inténtalo de nuevo.",
       "recordSublistNested": "Una sublista no puede tener sublistas propias. Vincula la lista con la lista principal de la sublista.",
       "recordTransactionEnded": "El cambio tardó demasiado y no se guardó. Prueba con un cambio más pequeño o contacta con soporte.",
       "recordTypeNotFound": "Esta lista no está disponible.",
       "recordValueInvalid": "Revisa los valores resaltados del registro.",
       "recordValueRequired": "{field} necesita un valor.",
       "recordValueTypeMismatch": "Este valor no coincide con el tipo del campo.",
-      "recordVersionChanged": "Este registro ha cambiado. Actualízalo antes de guardar.",
+      "recordVersionChanged": "Este registro ha cambiado. Recarga la página antes de guardar de nuevo.",
       "recordWritePaused": "El modelo de datos se está actualizando. Tu borrador se conserva; inténtalo cuando termine.",
       "roleAccessPresetInUse": "Una plantilla de acceso utiliza este rol. Actualiza la plantilla antes de eliminar el rol.",
       "roleAssignedCannotDelete": "No se puede eliminar un rol asignado a miembros.",
@@ -2207,7 +2207,7 @@
       "unipileServiceUnavailable": "El servicio de mensajería no está disponible temporalmente. Inténtalo de nuevo en breve.",
       "unipileUnknown": "Algo falló entre Customermates y el proveedor. Reintentarlo sin cambios probablemente no ayudará; contacta con soporte si vuelve a ocurrir.",
       "untrustedMarkerInInput": "Este valor contiene un marcador de contenido no fiable copiado de un resultado de herramienta. Envía el valor sin los marcadores.",
-      "userInactive": "Tu cuenta está inactiva. Contacta con un administrador del espacio de trabajo.",
+      "userInactive": "Tu cuenta está inactiva en este espacio de trabajo. Pide a un administrador que la reactive.",
       "userNotFound": "ID de miembro no encontrado o no accesible.",
       "userPlatformOperatorStatusForbidden": "Esta es la única cuenta activa del último operador de plataforma de Customermates, así que no se puede desactivar aquí. Contacta con el soporte de Customermates.",
       "userRoleRequired": "Este miembro aún no tiene un rol. Elige un rol junto con el cambio.",
@@ -2236,7 +2236,7 @@
       "widgetLayoutTooSmall": "Este widget es demasiado pequeño: los gráficos y las cifras necesitan al menos 2 filas, las cronologías de actividad 2 columnas y 6 filas.",
       "widgetNotFound": "ID de widget no encontrado o no accesible.",
       "wikiEditInvalid": "Esta edición no es válida. Envía find con replace, anchor con markdown o solo markdown, y markdown o edits, no ambos.",
-      "wikiEditSectionNotFound": "La página no tiene ninguna sección con este ancla. El esquema de la página indica las anclas de sus secciones.",
+      "wikiEditSectionNotFound": "La página no tiene ninguna sección con esta ancla. El esquema de la página indica las anclas de sus secciones.",
       "wikiEditTextAmbiguous": "El texto a reemplazar aparece más de una vez. Incluye más texto de alrededor para que coincida con un solo lugar.",
       "wikiEditTextNotFound": "El texto a reemplazar no está en la página. Cópialo exactamente de una lectura reciente de la página.",
       "wikiGuideExists": "Esta base de conocimientos ya tiene una guía operativa. Actualiza la guía existente.",
@@ -2267,7 +2267,7 @@
       "workspaceLimitReached": "Puedes crear hasta {limit} espacios de trabajo. Contacta con soporte si necesitas más.",
       "workspaceMemberLastAdmin": "Este miembro es el único administrador activo de este espacio de trabajo. Nombra administrador a otro miembro activo antes de quitarlo.",
       "workspaceMemberLeft": "Este miembro salió del espacio de trabajo. Puede pedir unirse de nuevo con un enlace de invitación y un administrador tiene que aprobar la solicitud.",
-      "workspaceMemberPlatformOperator": "Esta es la única cuenta activa del último operador de plataforma de Customermates, así que no puede salir ni ser quitada aquí. Contacta con el soporte de Customermates.",
+      "workspaceMemberPlatformOperator": "Esta es la única cuenta activa del último operador de plataforma de Customermates, así que no puede salir ni se puede quitar aquí. Contacta con el soporte de Customermates.",
       "workspaceMemberRemoveSelf": "No puedes quitarte a ti mismo de un espacio de trabajo. Sal de él en su lugar.",
       "workspaceNotFound": "No se encontró este espacio de trabajo o no eres miembro.",
       "workspacePlanRequired": "Las claves de API y las conexiones MCP necesitan un plan activo para este espacio de trabajo. Elige un plan para usarlas.",
@@ -2966,7 +2966,7 @@
     "calendarResponseNo": "Rechazado",
     "calendarResponseNoreply": "Sin respuesta",
     "calendarResponseYes": "Aceptado",
-    "linkedinConnectionAccepted": "Invitación de LinkedIn aceptada",
+    "linkedinConnectionAccepted": "Conexión de LinkedIn aceptada",
     "linkedinOpenProfile": "Abrir el perfil de LinkedIn"
   },
   "ContactPage": {
@@ -3639,9 +3639,9 @@
     "contactSupport": "Inténtalo de nuevo. Si el problema continúa, contacta con soporte.",
     "ctaLabel": "Volver al inicio",
     "demoModeError": "En el modo de demostración no se pueden guardar, eliminar ni cambiar datos. <link>Empieza gratis ahora</link> para acceder a todas las funciones.",
-    "invalidInviteLink": "El enlace de invitación que has usado no es válido o puede haber sido alterado. Contacta con tu administrador para solicitar un enlace nuevo y válido y continuar con tu registro.",
+    "invalidInviteLink": "El enlace de invitación que has usado no es válido o puede haber sido alterado. Pide a un administrador del espacio de trabajo un enlace de invitación nuevo para continuar con tu registro.",
     "invalidOnboardingIntent": "Este enlace de incorporación no es válido. Vuelve a la incorporación o abre de nuevo el enlace de invitación original.",
-    "inviteLinkExpired": "El enlace de invitación que has intentado usar ha caducado y ya no se puede utilizar. Contacta con tu administrador y pídele que genere uno nuevo para completar la configuración de tu cuenta.",
+    "inviteLinkExpired": "El enlace de invitación que has intentado usar ha caducado y ya no se puede utilizar. Pide a un administrador del espacio de trabajo un enlace de invitación nuevo para completar la configuración de tu cuenta.",
     "newVersion": "Hay una nueva versión de Customermates disponible. Recarga la página e inténtalo de nuevo.",
     "onboardingSessionExpired": "Esta sesión de incorporación ha caducado. Abre de nuevo el enlace de invitación original o vuelve a elegir cómo quieres empezar.",
     "reload": "Recargar",
@@ -3743,10 +3743,10 @@
     "sendTo": "Enviar a"
   },
   "InactiveCard": {
-    "body": "Cuando tu acceso vuelva a estar activo, actualiza esta página para continuar.",
+    "body": "Cuando tu acceso vuelva a estar activo, recarga esta página para continuar.",
     "otherWorkspaces": "Tus otros espacios de trabajo no cambian. Cambia a uno de ellos desde el menú del espacio de trabajo.",
     "subtitle": "Un administrador de este espacio de trabajo puede reactivarlo",
-    "supportBody": "El acceso de todos los miembros de este espacio de trabajo está desactivado, incluido el de todos los administradores, por ejemplo porque su suscripción terminó. Nadie puede renovar la suscripción ni reactivar miembros desde dentro del espacio de trabajo. Contacta con nuestro equipo de soporte para recuperar el acceso y después actualiza esta página.",
+    "supportBody": "El acceso de todos los miembros de este espacio de trabajo está desactivado, incluido el de todos los administradores, por ejemplo porque su suscripción terminó. Nadie puede renovar la suscripción ni reactivar miembros desde dentro del espacio de trabajo. Contacta con nuestro equipo de soporte para recuperar el acceso y después recarga esta página.",
     "supportSubtitle": "Solo nuestro equipo de soporte puede restablecerlo",
     "title": "Tu acceso a {workspace} está inactivo"
   },
@@ -3791,7 +3791,7 @@
       "sendAs": "Enviar como",
       "sendInBackground": "Puedes seguir trabajando. Te avisaremos cuando se haya enviado el mensaje.",
       "sendMyDraft": "Enviar la mía",
-      "sendOutcomeUnknown": "Puede que se haya enviado. Revisa la conversación antes de volver a enviarlo.",
+      "sendOutcomeUnknown": "Puede que el mensaje se haya enviado. Revisa la conversación antes de volver a enviarlo.",
       "sendStarted": "Enviando mensaje",
       "subjectPlaceholder": "Asunto",
       "toLabel": "Para",
@@ -3836,7 +3836,7 @@
       "moveMessage": "Mover este correo a…",
       "moveNothing": "No hay nada que mover a {folder}.",
       "movePartial": "Se movió parte de esta conversación a {folder}. Mensajes que no se pudieron mover: {failed}.",
-      "moveRateLimited": "Se detuvo el archivado en {folder} porque el proveedor limita la tasa. Intenta el resto de nuevo {retryAfter, select, later {más tarde} other {{retryAfter}}}.",
+      "moveRateLimited": "Se detuvo el traslado a {folder} porque el proveedor limita la frecuencia. Inténtalo de nuevo con el resto {retryAfter, select, later {más tarde} other {{retryAfter}}}.",
       "moveStopped": "Correos movidos a {folder}: {moved}. Después se detuvo: {reason}"
     },
     "groupThread": "Grupo ({count, plural, one {# miembro} other {# miembros}})",
@@ -4001,7 +4001,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Crear un registro o una lista",
+      "add": "Nuevo registro o nueva lista",
       "askMate": "Preguntar a Mate",
       "close": "Cerrar el diálogo o panel superior",
       "goConfigure": "Modelo de datos",
@@ -4176,7 +4176,7 @@
     "action": "Quitar del espacio de trabajo",
     "blocked": {
       "lastAdmin": "{name} es el único administrador activo de este espacio de trabajo. Nombra primero administrador a otro miembro activo.",
-      "platformOperator": "Esta es la única cuenta activa del último operador de plataforma de Customermates, así que no puede salir ni ser quitada aquí. Contacta con el soporte de Customermates."
+      "platformOperator": "Esta es la única cuenta activa del último operador de plataforma de Customermates, así que no puede salir ni se puede quitar aquí. Contacta con el soporte de Customermates."
     },
     "confirmDescription": "{name} pierde el acceso a este espacio de trabajo en todos sus dispositivos.",
     "confirmTitle": "¿Quitar a {name} de {workspace}?",
@@ -4188,7 +4188,7 @@
       "rejoin": "Para volver, puede pedir unirse de nuevo con un enlace de invitación. Un administrador tiene que aprobar la solicitud."
     },
     "ownHint": "Para salir de este espacio de trabajo, usa «Salir del espacio de trabajo» en <generalLink>General</generalLink>.",
-    "pendingDescription": "{name} está esperando aprobación. Quitarlo rechaza la solicitud.",
+    "pendingDescription": "{name} está esperando aprobación. Si quitas a esta persona, se rechaza la solicitud.",
     "removed": "Miembro quitado del espacio de trabajo"
   },
   "MessagingUpsell": {
@@ -4708,13 +4708,13 @@
         "creditBalanceReset": "Saldo de créditos restablecido",
         "enterpriseAllowanceUpdate": "Asignación Enterprise actualizada",
         "enterpriseFileStorageUpdate": "Almacenamiento de archivos Enterprise actualizado",
-        "overviewRead": "Resumen de Hosted-AI leído",
+        "overviewRead": "Resumen de la IA alojada leído",
         "riskSummaryRead": "Resumen de riesgos leído",
         "subscriptionSnapshotCorrect": "Suscripción del espacio de trabajo corregida",
         "subscriptionTermsUpdate": "Condiciones de suscripción actualizadas",
         "userDetailRead": "Detalle de usuario leído",
         "userListRead": "Lista de usuarios leída",
-        "userPlatformAccessUpdate": "Acceso de plataforma actualizado",
+        "userPlatformAccessUpdate": "Acceso a la plataforma actualizado",
         "userStatusUpdate": "Estado de la cuenta actualizado",
         "userSummaryRead": "Resumen de usuarios leído",
         "workspaceDelete": "Espacio de trabajo eliminado",
@@ -4752,7 +4752,7 @@
       "label": "Activos en 7 días"
     },
     "adConversions": {
-      "description": "Clics en anuncios que produjeron un registro o una suscripción de pago, filtrados a los que siguen dentro del plazo de notificación de cada plataforma. No se incluye nada más allá del identificador de clic de la propia plataforma: ni nombre, ni correo electrónico, ni correo electrónico con hash, ni teléfono, ni dirección IP, ni agente de usuario. Ese identificador es en sí mismo un dato personal, porque la plataforma puede vincularlo al anuncio que te mostró.",
+      "description": "Clics en anuncios que produjeron un registro o una suscripción de pago, filtrados a los que siguen dentro del plazo de notificación de cada plataforma. No se incluye nada más allá del identificador de clic de la propia plataforma: ni nombre, ni correo electrónico, ni correo electrónico con hash, ni teléfono, ni dirección IP, ni agente de usuario. Ese identificador es en sí mismo un dato personal, porque la plataforma puede vincularlo al anuncio que mostró.",
       "generate": "Generar exportación de conversiones",
       "googleAds": "CSV de Google Ads",
       "label": "Conversiones publicitarias",
@@ -4792,7 +4792,7 @@
       "ofCap": "{percent}% del límite mensual de {cap}"
     },
     "users": {
-      "description": "{active} activos, {pending} pendientes de autorización",
+      "description": "{active} activos, {pending} esperando aprobación",
       "label": "Usuarios"
     },
     "workspaces": {
@@ -5487,7 +5487,7 @@
     "calculationFlow": {
       "addStep": "Añadir paso",
       "aggregates": {
-        "average": "Promedio",
+        "average": "Media",
         "count": "Número",
         "max": "Máximo",
         "min": "Mínimo",
@@ -5549,7 +5549,7 @@
       "removeInputNamed": "Quitar {input}",
       "removeStep": "Quitar paso",
       "sentence": {
-        "average": "{field} es el promedio de {value} de todos los {list} vinculados.",
+        "average": "{field} es la media de {value} de todos los {list} vinculados.",
         "count": "{field} cuenta los {list} vinculados.",
         "formula": "{field} se calcula como {formula}.",
         "lookup": "{field} muestra {value} del registro vinculado ({list}).",
@@ -5582,7 +5582,7 @@
       },
       "take": "Tomar",
       "text": {
-        "average": "promedio de {value} de los {list} vinculados",
+        "average": "media de {value} de los {list} vinculados",
         "count": "número de {list} vinculados",
         "daysBetween": "días de {from} a {to}",
         "if": "si {condition} entonces {then}, si no {otherwise}",
@@ -6046,7 +6046,7 @@
     "removePathStep": "Quitar {label} y los pasos siguientes",
     "renameAttribute": "Cambiar nombre",
     "renewPublishedSummaries": "Renovar los resúmenes publicados",
-    "renewPublishedSummariesHelp": "Aprobar los datos modificados de estos resúmenes. Sus valores seguirán visibles para quienes no puedan acceder a los datos vinculados.",
+    "renewPublishedSummariesHelp": "Aprueba los datos modificados de estos resúmenes. Sus valores seguirán visibles para quienes no puedan acceder a los datos vinculados.",
     "required": "Obligatorio",
     "resetDetailLayout": "Restablecer valores predeterminados",
     "resetLayout": "Restablecer diseño",
@@ -6230,7 +6230,7 @@
     "create": "Crear",
     "dataModelNote": "Crear y cambiar listas, campos y relaciones en Modelo de datos.",
     "edit": "Editar",
-    "manageAccess": "Gestión",
+    "manageAccess": "Gestionar",
     "newTitle": "Nuevo rol",
     "ownRoleAlert": "Este rol está asignado a ti y no se puede editar. Pide a otro administrador que lo cambie.",
     "readAccess": "Acceso de lectura",
@@ -6281,8 +6281,8 @@
           "messageReceived": "Recibe un mensaje entrante nuevo que no sea un duplicado mediante una cuenta conectada.",
           "messageUpdated": "Edita un mensaje en el proveedor de mensajería conectado.",
           "recordCreated": "Crea un registro en Customermates: {entity}.",
-          "recordDeleted": "Mover un registro a la papelera en Customermates: {entity}.",
-          "recordRestored": "Restaurar un registro de la papelera en Customermates: {entity}.",
+          "recordDeleted": "Mueve un registro a la papelera en Customermates: {entity}.",
+          "recordRestored": "Restaura un registro de la papelera en Customermates: {entity}.",
           "recordUpdated": "Realiza un cambio efectivo en un registro de Customermates: {entity}.",
           "relationCreated": "Haz que se acepte una solicitud de conexión de LinkedIn mediante una cuenta conectada."
         },
@@ -6291,7 +6291,7 @@
           "filtersWithDeletion": "Los filtros configurados se aplican a los registros creados y actualizados. Los registros eliminados usan su instantánea de eliminación y omiten estos filtros.",
           "ownerAccess": "El propietario de la automatización debe seguir activo y poder acceder a la cuenta conectada o al registro.",
           "paused": "Activa y guarda esta automatización antes de generar un evento.",
-          "suppression": "Los eventos causados por una automatización programada no activan otras.",
+          "suppression": "Los eventos causados por automatizaciones programadas no activan otras.",
           "unsaved": "Guarda primero estos cambios. Hasta entonces, los eventos usarán la última configuración guardada.",
           "watchedFields": "En los eventos de actualización debe cambiar realmente al menos uno de los campos observados: {fields}."
         },
@@ -6355,7 +6355,7 @@
     "useSchedulePreset": "Cambiar a una frecuencia predefinida"
   },
   "RoutineRunReason": {
-    "adminPaused": "Un administrador del espacio de trabajo pausó esta automatización",
+    "adminPaused": "Un administrador pausó esta automatización",
     "agentAlreadyCompleted": "Esta ejecución ya había terminado",
     "agentAlreadyRunning": "Mate ya estaba ocupado con otra ejecución",
     "agentTurnConflict": "Otra ejecución ocupó a Mate primero",
@@ -6399,14 +6399,14 @@
   },
   "RoutineSchedule": {
     "daily": "Todos los días a las {time}",
-    "days": "Cada {weekdays} a las {time}",
+    "days": "Cada semana: {weekdays} a las {time}",
     "everyHours": "{count, plural, one {Cada hora} other {Cada # horas}} a los :{minute}",
     "everyMinutes": "{count, plural, one {Cada minuto} other {Cada # minutos}}",
     "hourly": "Cada hora a los :{minute}",
     "monthly": "El día {day} de cada mes a las {time}",
     "weekdays": "Días laborables a las {time}",
     "weekends": "Fines de semana a las {time}",
-    "weekly": "Cada {weekday} a las {time}"
+    "weekly": "Cada semana: {weekday} a las {time}"
   },
   "RoutineSchedulePreset": {
     "daily": "Cada día",
@@ -7522,7 +7522,7 @@
       "retry": "Reintentar",
       "summaries": {
         "dashboard": "{count, plural, =0 {Ningún widget añadido} one {# widget añadido} other {# widgets añadidos}}",
-        "dataModel": "{count, plural, =0 {No se crearon listas} one {# lista lista} other {# listas listas}}",
+        "dataModel": "{count, plural, =0 {No se crearon listas} one {# lista creada} other {# listas creadas}}",
         "knowledgeBase": "{count, plural, =0 {Ninguna página escrita} one {# página escrita} other {# páginas escritas}}",
         "records": "{count, plural, =0 {Ningún registro añadido} one {# registro añadido} other {# registros añadidos}}",
         "views": "{count, plural, =0 {No se organizaron vistas} one {# vista organizada} other {# vistas organizadas}}"
@@ -7651,7 +7651,7 @@
       },
       "purpose": {
         "hint": "Los contactos y las tareas siempre están incluidos.",
-        "label": "¿Qué quieres seguir?"
+        "label": "¿De qué quieres llevar un seguimiento?"
       },
       "teamSize": {
         "label": "¿Solo tú o un equipo?"

@@ -2051,7 +2051,7 @@
       "incomingWebhookNotFound": "Este webhook de entrada não foi encontrado.",
       "inmailSignatureRequired": "Adicione uma assinatura para o InMail do Recruiter.",
       "inmailSubjectRequired": "Adicione um assunto para o InMail.",
-      "insufficientPermissions": "Usar chaves de API ou conexões MCP exige acesso de leitura Todos em API e webhooks na sua função. Peça a um administrador do espaço de trabalho para conceder esse acesso.",
+      "insufficientPermissions": "Usar chaves de API ou conexões MCP exige o acesso de leitura “Todos” em “API e webhooks” na sua função. Peça a um administrador do espaço de trabalho para conceder esse acesso.",
       "invalidCallbackUrl": "O link de login é inválido. Tente novamente.",
       "invalidChannelValue": "Isto não é um endereço de e-mail, número de telefone ou identificador válido.",
       "invalidCredentials": "E-mail ou senha inválidos.",
@@ -2139,14 +2139,14 @@
       "recordReadOnlyField": "Este campo é calculado. Altere a definição dele para inserir valores manualmente.",
       "recordRelationConflict": "Este vínculo não corresponde às regras do relacionamento.",
       "recordSavedViewIncompatible": "A visualização salva “{viewName}” ({viewId}) ainda usa “{columnLabel}” ({columnId}). Atualize ou exclua essa visualização e tente novamente.",
-      "recordSchemaChanged": "O modelo de dados mudou. Atualize e tente novamente.",
+      "recordSchemaChanged": "O modelo de dados mudou. Recarregue a página e tente novamente.",
       "recordSublistNested": "Uma sublista não pode ter sublistas próprias. Vincule a lista à lista principal da sublista.",
       "recordTransactionEnded": "A alteração demorou demais e não foi salva. Tente uma alteração menor ou entre em contato com o suporte.",
       "recordTypeNotFound": "Esta lista não está disponível.",
       "recordValueInvalid": "Revise os valores destacados do registro.",
       "recordValueRequired": "{field} precisa de um valor.",
       "recordValueTypeMismatch": "Este valor não corresponde ao tipo do campo.",
-      "recordVersionChanged": "Este registro mudou. Atualize antes de salvar novamente.",
+      "recordVersionChanged": "Este registro mudou. Recarregue a página antes de salvar novamente.",
       "recordWritePaused": "O espaço de trabalho está atualizando seu modelo de dados. Seu rascunho foi preservado; tente novamente quando a atualização terminar.",
       "roleAccessPresetInUse": "Esta função é usada por uma predefinição de acesso. Atualize a predefinição antes de excluir a função.",
       "roleAssignedCannotDelete": "Uma função atribuída a membros não pode ser excluída.",
@@ -2207,7 +2207,7 @@
       "unipileServiceUnavailable": "O serviço de mensagens está temporariamente indisponível. Tente novamente em instantes.",
       "unipileUnknown": "Algo deu errado entre o Customermates e o provedor. Tentar novamente sem alterações provavelmente não vai ajudar; entre em contato com o suporte se continuar acontecendo.",
       "untrustedMarkerInInput": "Este valor contém um marcador de conteúdo não confiável copiado de um resultado de ferramenta. Envie o valor sem os marcadores.",
-      "userInactive": "Sua conta está inativa. Entre em contato com um administrador do espaço de trabalho.",
+      "userInactive": "Sua conta está inativa neste espaço de trabalho. Peça a um administrador para reativá-la.",
       "userNotFound": "ID do membro não encontrado ou inacessível.",
       "userPlatformOperatorStatusForbidden": "Esta é a única conta ativa do último operador de plataforma da Customermates, então ela não pode ser desativada aqui. Entre em contato com o suporte da Customermates.",
       "userRoleRequired": "Este membro ainda não tem função. Escolha uma função junto com a alteração.",
@@ -2249,7 +2249,7 @@
       "wikiProcedureNeedsSteps": "Um procedimento precisa de etapas numeradas.",
       "wikiProposalNotFound": "Esta proposta não existe mais.",
       "wikiProposalReviewed": "Alguém já revisou esta proposta.",
-      "wikiProposalStale": "A página mudou depois que Mate fez esta proposta. Rejeite a proposta ou peça para Mate propor a alteração novamente.",
+      "wikiProposalStale": "A página mudou depois que o Mate fez esta proposta. Rejeite a proposta ou peça ao Mate para propor a alteração novamente.",
       "wikiWhenToUseRequired": "Um procedimento precisa de uma breve descrição de quando usá-lo.",
       "workspaceChanged": "Este espaço de trabalho não está mais disponível. Ele foi excluído, a URL dele mudou ou seu acesso foi removido.",
       "workspaceCreationUnavailable": "Novos espaços de trabalho não podem ser criados aqui.",
@@ -2341,7 +2341,7 @@
         "allowed": "Links públicos permitidos",
         "blocked": "Links públicos desativados",
         "created": "Link público criado",
-        "revoked": "Link público revogado"
+        "revoked": "Link público desativado"
       },
       "record": {
         "created": "Registro criado",
@@ -3639,9 +3639,9 @@
     "contactSupport": "Tente novamente. Se o problema continuar, entre em contato com o suporte.",
     "ctaLabel": "Voltar ao início",
     "demoModeError": "No modo de demonstração, não é possível salvar, excluir nem alterar dados. <link>Comece grátis agora</link> para acessar todas as funcionalidades.",
-    "invalidInviteLink": "O link de convite que você usou não é válido ou pode ter sido alterado. Entre em contato com seu administrador para solicitar um novo link de convite válido e continuar com o seu cadastro.",
+    "invalidInviteLink": "O link de convite que você usou não é válido ou pode ter sido alterado. Peça a um administrador do espaço de trabalho um novo link de convite para continuar com o seu cadastro.",
     "invalidOnboardingIntent": "Este link de onboarding não é válido. Volte ao onboarding ou abra novamente o link de convite original.",
-    "inviteLinkExpired": "O link de convite que você tentou usar expirou e não pode mais ser utilizado. Entre em contato com seu administrador e peça que ele gere um novo link de convite para você concluir a configuração da sua conta.",
+    "inviteLinkExpired": "O link de convite que você tentou usar expirou e não pode mais ser utilizado. Peça a um administrador do espaço de trabalho um novo link de convite para concluir a configuração da sua conta.",
     "newVersion": "Há uma nova versão do Customermates disponível. Recarregue a página e tente novamente.",
     "onboardingSessionExpired": "Esta sessão de onboarding expirou. Abra novamente o link de convite original ou escolha de novo como quer começar.",
     "reload": "Recarregar",
@@ -3707,7 +3707,7 @@
     "resetLinkInvalid": "O link de redefinição expirou. Solicite um novo link.",
     "sendCta": "Enviar link de redefinição",
     "sentBody": "Enviamos um link para redefinir sua senha para {email}. Abra-o para escolher uma nova.",
-    "title": "Esqueceu a senha"
+    "title": "Esqueceu a senha?"
   },
   "ForHub": {
     "allGuides": "Todos os guias por setor",
@@ -3743,10 +3743,10 @@
     "sendTo": "Enviar para"
   },
   "InactiveCard": {
-    "body": "Quando seu acesso voltar a ficar ativo, atualize esta página para continuar.",
+    "body": "Quando seu acesso voltar a ficar ativo, recarregue esta página para continuar.",
     "otherWorkspaces": "Seus outros espaços de trabalho continuam como estão. Mude para um deles no menu de espaços de trabalho.",
     "subtitle": "Um administrador deste espaço de trabalho pode reativá-lo",
-    "supportBody": "O acesso de todos os membros deste espaço de trabalho está desativado, inclusive o de todos os administradores, por exemplo porque a assinatura dele terminou. Ninguém consegue renovar a assinatura nem reativar membros de dentro do espaço de trabalho. Entre em contato com nossa equipe de suporte para restabelecer o acesso e depois atualize esta página.",
+    "supportBody": "O acesso de todos os membros deste espaço de trabalho está desativado, inclusive o de todos os administradores, por exemplo porque a assinatura dele terminou. Ninguém consegue renovar a assinatura nem reativar membros de dentro do espaço de trabalho. Entre em contato com nossa equipe de suporte para restabelecer o acesso e depois recarregue esta página.",
     "supportSubtitle": "Só nossa equipe de suporte pode restabelecê-lo",
     "title": "Seu acesso a {workspace} está inativo"
   },
@@ -3791,7 +3791,7 @@
       "sendAs": "Enviar como",
       "sendInBackground": "Você pode continuar trabalhando. Avisaremos quando a mensagem for enviada.",
       "sendMyDraft": "Enviar o meu",
-      "sendOutcomeUnknown": "Pode ter sido enviado. Confira a conversa antes de enviar de novo.",
+      "sendOutcomeUnknown": "A mensagem pode ter sido enviada. Confira a conversa antes de enviá-la novamente.",
       "sendStarted": "Enviando mensagem",
       "subjectPlaceholder": "Assunto",
       "toLabel": "Para",
@@ -3836,7 +3836,7 @@
       "moveMessage": "Mover este e-mail para…",
       "moveNothing": "Nada para mover para {folder}.",
       "movePartial": "Parte desta conversa foi movida para {folder}. Mensagens que não puderam ser movidas: {failed}.",
-      "moveRateLimited": "O arquivamento em {folder} foi interrompido porque o provedor está limitando as requisições. Tente o restante de novo {retryAfter, select, later {mais tarde} other {{retryAfter}}}.",
+      "moveRateLimited": "A movimentação para {folder} foi interrompida porque o provedor está limitando as solicitações. Tente novamente com o restante {retryAfter, select, later {mais tarde} other {{retryAfter}}}.",
       "moveStopped": "E-mails movidos para {folder}: {moved}. Depois o processo parou: {reason}"
     },
     "groupThread": "Grupo ({count, plural, one {# membro} other {# membros}})",
@@ -4052,7 +4052,7 @@
       "connectDescription": "A partir do Pro, conecte LinkedIn, Gmail, Outlook ou WhatsApp em Configurações › Conexões. Cada conversa aparece no contato vinculado.",
       "connectTitle": "Conecte LinkedIn e e-mail",
       "eyebrow": "Fazendo a troca",
-      "importDescription": "Exporte contatos e negócios do seu CRM atual em Excel ou CSV e use Adicionar de arquivo, uma lista por vez.",
+      "importDescription": "Exporte contatos e negócios do seu CRM atual em Excel ou CSV e use Adicionar de um arquivo, uma lista por vez.",
       "importTitle": "Importe sua planilha",
       "mateDescription": "No Customermates Cloud, peça rascunhos ao Mate. Ele escreve a resposta e o próximo passo, e você revisa e envia. Seu próprio agente de IA também pode redigir por MCP.",
       "mateTitle": "Deixe o Mate redigir",
@@ -4188,7 +4188,7 @@
       "rejoin": "Para voltar, a pessoa pode pedir para entrar de novo com um link de convite. Um administrador precisa aprovar a solicitação."
     },
     "ownHint": "Para sair deste espaço de trabalho, use Sair do espaço de trabalho em <generalLink>Geral</generalLink>.",
-    "pendingDescription": "{name} está aguardando aprovação. Remover a pessoa recusa a solicitação.",
+    "pendingDescription": "{name} está aguardando aprovação. Se você remover esta pessoa, a solicitação será rejeitada.",
     "removed": "Membro removido do espaço de trabalho"
   },
   "MessagingUpsell": {
@@ -4625,7 +4625,7 @@
       "loadingLink": "Gerando link…",
       "send": "Enviar convites",
       "sendFailed": "{failed, plural, one {Não foi possível enviar o convite.} other {Não foi possível enviar os # convites.}}",
-      "sendFailedDescription": "O serviço de e-mail não os aceitou. Compartilhe o link de convite no lugar.",
+      "sendFailedDescription": "O serviço de e-mail não os aceitou. Em vez disso, compartilhe o link de convite.",
       "sendPartlyFailed": "{sent, plural, one {# convite enviado} other {# convites enviados}}, {failed, plural, one {# não pôde ser enviado.} other {# não puderam ser enviados.}}",
       "sentSuccess": "{count, plural, one {# convite enviado.} other {# convites enviados.}}",
       "tabs": {
@@ -4792,7 +4792,7 @@
       "ofCap": "{percent}% do limite mensal de {cap}"
     },
     "users": {
-      "description": "{active} ativos, {pending} aguardando autorização",
+      "description": "{active} ativos, {pending} aguardando aprovação",
       "label": "Usuários"
     },
     "workspaces": {
@@ -6159,7 +6159,7 @@
   },
   "RecordWidgets": {
     "attribution": "Um registro pode aparecer em vários grupos. Os totais dos grupos podem exceder o total geral.",
-    "contributingCount": "{count, plural, one {# registro contribuinte} other {# registros contribuintes}}",
+    "contributingCount": "{count, plural, one {# registro incluído} other {# registros incluídos}}",
     "contributingRecords": "Seleção do gráfico",
     "dataTitle": "Dados de {name}",
     "funnelClosedStage": "{label}: {value}, uma etapa perdida exibida fora do funil.",
@@ -6291,7 +6291,7 @@
           "filtersWithDeletion": "Os filtros configurados se aplicam a registros criados e atualizados. Registros excluídos usam o instantâneo de exclusão e ignoram esses filtros.",
           "ownerAccess": "O proprietário da automação precisa continuar ativo e conseguir acessar a conta conectada ou o registro.",
           "paused": "Ative e salve esta automação antes de disparar um evento.",
-          "suppression": "Eventos causados por uma automação agendada não acionam automações agendadas.",
+          "suppression": "Eventos causados por automações agendadas não acionam automações agendadas.",
           "unsaved": "Salve estas alterações primeiro. Até lá, os eventos usam a última configuração salva.",
           "watchedFields": "Em eventos de atualização, pelo menos um campo monitorado precisa mudar de fato: {fields}."
         },
@@ -6355,7 +6355,7 @@
     "useSchedulePreset": "Mudar para uma predefinição"
   },
   "RoutineRunReason": {
-    "adminPaused": "Um administrador do espaço de trabalho pausou esta automação",
+    "adminPaused": "Um administrador pausou esta automação",
     "agentAlreadyCompleted": "Esta execução já havia terminado",
     "agentAlreadyRunning": "O Mate já estava ocupado com outra execução",
     "agentTurnConflict": "Outra execução ocupou o Mate primeiro",
@@ -7479,9 +7479,9 @@
       "title": "Permitir links públicos"
     },
     "renameReadOnly": "Somente membros que podem gerenciar o espaço de trabalho podem alterar o nome dele.",
-    "slugDescription": "Os links para este espaço de trabalho usam {path}. Use letras minúsculas, números e hifens. Os links antigos deixam de funcionar quando você o altera.",
+    "slugDescription": "Os links para este espaço de trabalho usam {path}. Use letras minúsculas, números e hifens. Os links antigos deixam de funcionar quando você a altera.",
     "slugLabel": "URL do espaço de trabalho",
-    "slugReadOnly": "Os links para este espaço de trabalho usam {path}. Somente membros que podem gerenciar o espaço de trabalho podem alterá-lo.",
+    "slugReadOnly": "Os links para este espaço de trabalho usam {path}. Somente membros que podem gerenciar o espaço de trabalho podem alterá-la.",
     "switch": "Trocar",
     "switchTo": "Trocar para {name}",
     "unavailable": {
