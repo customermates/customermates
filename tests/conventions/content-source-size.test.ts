@@ -1,92 +1,88 @@
-import { readFileSync } from "node:fs";
-import { join, relative, sep } from "node:path";
-
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, walkFiles } from "./walk";
+import { fixtureGraph, referencesTo, repositoryGraph, targetOf } from "./module-graph";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
 
 import { COLLECTION_LOADERS } from "@/core/fumadocs/collections";
 
-const SOURCE_FILE = /\.(?:ts|tsx|mjs)$/u;
-const IMPORT_SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)["']([^"']+)["']/gu;
-const SCANNED_ROOTS = ["app", "components", "core", "features", "i18n", "ee", "hooks", "scripts"];
+const BODY_SOURCES = "core/fumadocs/body-sources/";
+const COMPILED_COLLECTIONS = /^(?:@\/\.source|fumadocs-mdx:collections)\/(?:bodies\/|server$)/u;
 
 const BODY_SOURCE_CONSUMERS: Record<string, string[]> = {
-  "core/fumadocs/body-sources/about": ["app/[locale]/(static)/about/page.tsx"],
-  "core/fumadocs/body-sources/api-docs": ["app/[locale]/(static)/docs/openapi/[slug]/page.tsx"],
-  "core/fumadocs/body-sources/blog-posts": ["app/[locale]/(static)/blog/[slug]/page.tsx"],
-  "core/fumadocs/body-sources/compare-pages": ["app/[locale]/(static)/compare/[competitor]/page.tsx"],
-  "core/fumadocs/body-sources/docs": [
+  "core/fumadocs/body-sources/about.ts": ["app/[locale]/(static)/about/page.tsx"],
+  "core/fumadocs/body-sources/api-docs.ts": ["app/[locale]/(static)/docs/openapi/[slug]/page.tsx"],
+  "core/fumadocs/body-sources/blog-posts.ts": ["app/[locale]/(static)/blog/[slug]/page.tsx"],
+  "core/fumadocs/body-sources/compare-pages.ts": ["app/[locale]/(static)/compare/[competitor]/page.tsx"],
+  "core/fumadocs/body-sources/docs.ts": [
     "app/[locale]/(static)/docs/[slug]/page.tsx",
     "app/[locale]/(static)/docs/page.tsx",
   ],
-  "core/fumadocs/body-sources/feature-pages": ["app/[locale]/(static)/features/[slug]/page.tsx"],
-  "core/fumadocs/body-sources/for-pages": ["app/[locale]/(static)/for/[industry]/page.tsx"],
-  "core/fumadocs/body-sources/legal": ["app/[locale]/(static)/components/legal-mdx-page.tsx"],
+  "core/fumadocs/body-sources/feature-pages.ts": ["app/[locale]/(static)/features/[slug]/page.tsx"],
+  "core/fumadocs/body-sources/for-pages.ts": ["app/[locale]/(static)/for/[industry]/page.tsx"],
+  "core/fumadocs/body-sources/legal.ts": ["app/[locale]/(static)/components/legal-mdx-page.tsx"],
 };
 
-function repoPath(path: string): string {
-  return relative(REPO_ROOT, path).split(sep).join("/");
+const files = repoFiles([...UI_DIRECTORIES, "core", "i18n", "hooks", "scripts"], /\.(?:ts|tsx|mjs)$/u).filter(
+  (file) => !isTestPath(file) && !file.startsWith(BODY_SOURCES),
+);
+
+function bodySourceConsumers(sources: readonly string[], graph = repositoryGraph()): Record<string, string[]> {
+  const consumers: Record<string, string[]> = {};
+  for (const { file, specifier } of referencesTo(/\bbody-sources\//u, sources, graph)) {
+    const target = targetOf(graph, file, specifier);
+    if (target?.startsWith(BODY_SOURCES)) consumers[target] = [...(consumers[target] ?? []), file].sort();
+  }
+  return consumers;
 }
 
-function importsOf(path: string): string[] {
-  return [...readFileSync(path, "utf8").matchAll(IMPORT_SPECIFIER)].map((match) => match[1]);
-}
-
-function scannedFiles(): string[] {
-  return SCANNED_ROOTS.flatMap((root) =>
-    walkFiles(join(REPO_ROOT, root), (path) => SOURCE_FILE.test(path) && !repoPath(path).includes("/__tests__/")),
+function compiledCollectionImports(sources: readonly string[], graph = repositoryGraph()): string[] {
+  return referencesTo(COMPILED_COLLECTIONS, sources, graph).map(
+    ({ file, specifier }) => `${file} imports ${specifier}`,
   );
 }
 
-describe("content source function size", () => {
-  const files = scannedFiles();
-
+describe("content source function size", { timeout: REPO_SCAN_TIMEOUT_MS }, () => {
   it("keeps compiled MDX out of every module except the page that renders that collection's body", () => {
-    const consumers = new Map<string, string[]>();
-
-    for (const file of files) {
-      const path = repoPath(file);
-      if (path.startsWith("core/fumadocs/body-sources/")) continue;
-
-      for (const specifier of importsOf(file)) {
-        const module = specifier.replace(/^@\//u, "");
-        if (!module.startsWith("core/fumadocs/body-sources/")) continue;
-        consumers.set(module, [...(consumers.get(module) ?? []), path].sort());
-      }
-    }
-
-    expect(Object.fromEntries([...consumers].sort(([a], [b]) => a.localeCompare(b)))).toEqual(BODY_SOURCE_CONSUMERS);
+    expect(bodySourceConsumers(files)).toEqual(BODY_SOURCE_CONSUMERS);
   });
 
   it("imports the generated compiled collections only from their body source module", () => {
-    const offenders = files.flatMap((file) => {
-      const path = repoPath(file);
-      if (path.startsWith("core/fumadocs/body-sources/")) return [];
+    expect(compiledCollectionImports(files)).toEqual([]);
+  });
 
-      return importsOf(file)
-        .filter((specifier) => specifier.startsWith("@/.source/bodies/") || specifier === "@/.source/server")
-        .map((specifier) => `${path} imports ${specifier}`);
+  it("sees an import by a relative address and one that is only for a type", () => {
+    const sources = {
+      "core/fumadocs/body-sources/about.ts": "export const aboutBodySource = 1;\n",
+      "core/fumadocs/routes.ts": 'import { aboutBodySource } from "./body-sources/about";\n',
+      "core/fumadocs/types.ts": 'import type { about } from "@/.source/bodies/about";\n',
+      "app/later.ts": 'const { server } = await import("fumadocs-mdx:collections/server");\n',
+    };
+    const graph = fixtureGraph(sources);
+
+    expect(bodySourceConsumers(Object.keys(sources), graph)).toEqual({
+      "core/fumadocs/body-sources/about.ts": ["core/fumadocs/routes.ts"],
     });
-
-    expect(offenders).toEqual([]);
+    expect(compiledCollectionImports(Object.keys(sources), graph)).toEqual([
+      "core/fumadocs/types.ts imports @/.source/bodies/about",
+      "app/later.ts imports fumadocs-mdx:collections/server",
+    ]);
   });
 
   it("gives every body source module exactly the generated collection of its name", () => {
-    for (const module of Object.keys(BODY_SOURCE_CONSUMERS)) {
-      const text = readFileSync(join(REPO_ROOT, `${module}.ts`), "utf8");
-      const imported = [...text.matchAll(/from "@\/\.source\/bodies\/(\w+)"/gu)].map((match) => match[1]);
+    for (const file of Object.keys(BODY_SOURCE_CONSUMERS)) {
+      const imported = referencesTo(COMPILED_COLLECTIONS, [file]).map(({ specifier }) => specifier.split("/").at(-1));
 
-      expect(imported).toHaveLength(1);
+      expect(imported, file).toHaveLength(1);
       expect(Object.keys(COLLECTION_LOADERS)).toContain(imported[0]);
-      expect(text).toContain(`export const ${imported[0]}BodySource`);
+      expect(readSourceText(file)).toContain(`export const ${imported[0]}BodySource`);
     }
   });
 
   it("defines one loader per collection of the content config, and a head source for each", () => {
-    const config = readFileSync(join(REPO_ROOT, "core/fumadocs/source.config.ts"), "utf8");
+    const config = readSourceText("core/fumadocs/source.config.ts");
     const collections = [...config.matchAll(/^export const (\w+) = defineCollections\(/gmu)].map((match) => match[1]);
-    const sourceModule = readFileSync(join(REPO_ROOT, "core/fumadocs/source.ts"), "utf8");
+    const sourceModule = readSourceText("core/fumadocs/source.ts");
 
     expect(Object.keys(COLLECTION_LOADERS).sort()).toEqual([...collections].sort());
     for (const name of collections) expect(sourceModule).toContain(`headLoader("${name}", ${name})`);

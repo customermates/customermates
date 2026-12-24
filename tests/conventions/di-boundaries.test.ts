@@ -1,13 +1,11 @@
-import { readFileSync } from "node:fs";
-import { join,relative } from "node:path";
+import { describe, expect, it } from "vitest";
 
-import ts from "typescript";
-import { describe,expect,it } from "vitest";
+import { reachedBy, serverGraph } from "./client-graph";
+import { fixtureGraph, referencesTo, repositoryGraph, runtimeTargets } from "./module-graph";
+import { UI_DIRECTORIES } from "./scan-directories";
+import { REPO_SCAN_TIMEOUT_MS, isTestPath, readSourceText, repoFiles } from "./walk";
 
-import { reachedBy,serverGraph } from "./client-graph";
-import { REPO_ROOT,walkFiles } from "./walk";
-
-const PRISMA_REPOSITORY_SPECIFIER = /prisma-[^"']*\.repository/;
+const PRISMA_REPOSITORY = /prisma-[^"']*\.repository/;
 const REPOSITORY_GETTER_CALL = /\bget\w+Repo\(/;
 const STEP_DIRECTORIES = ["workflows", "app/api/cron"];
 
@@ -18,81 +16,43 @@ const STEP_REPOSITORY_ALLOWLIST = new Map([
 const DI_FILE = "core/di.ts";
 const OPENAPI_SPEC_FILE = "core/openapi/openapi-spec.ts";
 
-function isTestPath(path: string) {
-  return path.includes("__tests__") || path.startsWith("tests/");
+function sourceFilesUnder(directories: readonly string[]): string[] {
+  return repoFiles(directories, /\.tsx?$/).filter((file) => !isTestPath(file));
 }
 
-function sourceFilesUnder(dirs: string[]) {
-  return dirs.flatMap((dir) => walkFiles(join(REPO_ROOT, dir), (path) => /\.(ts|tsx)$/.test(path)));
+function repositoryImports(files: readonly string[], graph = repositoryGraph()): string[] {
+  return referencesTo(PRISMA_REPOSITORY, files, graph)
+    .filter(({ file, typeOnly }) => file !== DI_FILE && !typeOnly)
+    .map(({ file, line, specifier }) => `${file}:${line} value-imports "${specifier}" outside ${DI_FILE}`);
 }
 
-function parse(path: string, text: string) {
-  const kind = path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-  return ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true, kind);
-}
-
-function isTypeOnlyImport(statement: ts.ImportDeclaration) {
-  const clause = statement.importClause;
-  if (!clause) return false;
-  if (clause.isTypeOnly) return true;
-  if (clause.name) return false;
-  if (!clause.namedBindings || !ts.isNamedImports(clause.namedBindings)) return false;
-
-  return clause.namedBindings.elements.every((element) => element.isTypeOnly);
-}
-
-function importSpecifiers(path: string) {
-  const source = parse(path, readFileSync(path, "utf8"));
-  const specifiers: { specifier: string; typeOnly: boolean; line: number }[] = [];
-  for (const statement of source.statements) {
-    const isImport = ts.isImportDeclaration(statement);
-    const isExport = ts.isExportDeclaration(statement);
-    if (!isImport && !isExport) continue;
-    const moduleSpecifier = statement.moduleSpecifier;
-    if (!moduleSpecifier || !ts.isStringLiteral(moduleSpecifier)) continue;
-    specifiers.push({
-      specifier: moduleSpecifier.text,
-      typeOnly: isImport ? isTypeOnlyImport(statement) : statement.isTypeOnly,
-      line: ts.getLineAndCharacterOfPosition(source, moduleSpecifier.getStart(source)).line + 1,
-    });
-  }
-  return specifiers;
-}
-
-function specifiersImportedBy(registryFile: string) {
-  return new Set(importSpecifiers(join(REPO_ROOT, registryFile)).map((entry) => entry.specifier));
-}
-
-function unregistered(pattern: RegExp, registryFile: string) {
-  const registered = specifiersImportedBy(registryFile);
-
+function unregistered(pattern: RegExp, registryFile: string): string[] {
+  const registered = new Set(runtimeTargets(repositoryGraph(), registryFile));
   return sourceFilesUnder(["features", "ee"])
-    .map((path) => relative(REPO_ROOT, path))
-    .filter((file) => pattern.test(file) && !isTestPath(file))
-    .filter((file) => !registered.has(`@/${file.replace(/\.ts$/, "")}`))
+    .filter((file) => pattern.test(file) && !registered.has(file))
     .map((file) => `${file} is not imported by ${registryFile}`);
 }
 
-describe("dependency injection boundaries", () => {
-  it(
-    "only core/di.ts value-imports prisma-*.repository files",
-    () => {
-      const violations: string[] = [];
-      for (const path of sourceFilesUnder(["app", "components", "features", "ee", "core", "workflows"])) {
-        const file = relative(REPO_ROOT, path);
-        if (file === DI_FILE || isTestPath(file)) continue;
-        const text = readFileSync(path, "utf8");
-        if (!PRISMA_REPOSITORY_SPECIFIER.test(text)) continue;
-        for (const entry of importSpecifiers(path)) {
-          if (!PRISMA_REPOSITORY_SPECIFIER.test(entry.specifier)) continue;
-          if (entry.typeOnly) continue;
-          violations.push(`${file}:${entry.line} value-imports "${entry.specifier}" outside ${DI_FILE}`);
-        }
-      }
+describe("dependency injection boundaries", { timeout: REPO_SCAN_TIMEOUT_MS }, () => {
+  it("only core/di.ts value-imports prisma-*.repository files", () => {
+    const violations = repositoryImports(sourceFilesUnder([...UI_DIRECTORIES, "core", "workflows"]));
 
-      expect(violations, violations.join("\n")).toEqual([]);
-    },
-  );
+    expect(violations, violations.join("\n")).toEqual([]);
+  });
+
+  it("reports a repository that a file imports with itself or later, and lets a type and the container pass", () => {
+    const files = {
+      [DI_FILE]: 'import { PrismaTaskRepo } from "@/features/tasks/prisma-task.repository";\n',
+      "app/later.ts": 'const { PrismaTaskRepo } = await import("@/features/tasks/prisma-task.repository");\n',
+      "app/page.ts": '\nimport { PrismaTaskRepo } from "@/features/tasks/prisma-task.repository";\n',
+      "app/type.ts": 'import { type PrismaTaskRepo } from "@/features/tasks/prisma-task.repository";\n',
+    };
+
+    expect(repositoryImports(Object.keys(files), fixtureGraph(files))).toEqual([
+      'app/later.ts:1 value-imports "@/features/tasks/prisma-task.repository" outside core/di.ts',
+      'app/page.ts:2 value-imports "@/features/tasks/prisma-task.repository" outside core/di.ts',
+    ]);
+  });
 
   it("every interactor is registered in core/di.ts", () => {
     const violations = unregistered(/\.interactor\.ts$/, DI_FILE);
@@ -100,20 +60,16 @@ describe("dependency injection boundaries", () => {
     expect(violations, violations.join("\n")).toEqual([]);
   });
 
-  it(
-    "every openapi operation file is registered in the openapi spec",
-    () => {
-      const violations = unregistered(/\.openapi\.ts$/, OPENAPI_SPEC_FILE);
+  it("every openapi operation file is registered in the openapi spec", () => {
+    const violations = unregistered(/\.openapi\.ts$/, OPENAPI_SPEC_FILE);
 
-      expect(violations, violations.join("\n")).toEqual([]);
-    },
-  );
+    expect(violations, violations.join("\n")).toEqual([]);
+  });
 
   it("lets workflow steps and cron routes reach repositories only through system interactors", () => {
-    const callers = sourceFilesUnder(STEP_DIRECTORIES)
-      .map((path) => ({ file: relative(REPO_ROOT, path), text: readFileSync(path, "utf8") }))
-      .filter(({ file, text }) => !isTestPath(file) && REPOSITORY_GETTER_CALL.test(text))
-      .map(({ file }) => file);
+    const callers = sourceFilesUnder(STEP_DIRECTORIES).filter((file) =>
+      REPOSITORY_GETTER_CALL.test(readSourceText(file)),
+    );
     const violations = callers
       .filter((file) => !STEP_REPOSITORY_ALLOWLIST.has(file))
       .map((file) => `${file} calls a repository getter; enter through a @SystemInteractor instead`);
@@ -133,12 +89,12 @@ describe("dependency injection boundaries", () => {
   });
 
   it("sees the expected wiring surface", () => {
-    const diImports = specifiersImportedBy(DI_FILE);
-    const prismaImports = [...diImports].filter((specifier) => PRISMA_REPOSITORY_SPECIFIER.test(specifier));
-    expect([...diImports].filter((specifier) => specifier.endsWith(".interactor")).length).toBeGreaterThan(100);
-    expect(prismaImports.length).toBeGreaterThan(10);
-    const specImports = specifiersImportedBy(OPENAPI_SPEC_FILE);
-    expect([...specImports].filter((specifier) => specifier.endsWith(".openapi")).length).toBeGreaterThan(20);
-    expect(specImports.has("@/features/records/records.openapi")).toBe(true);
+    const container = runtimeTargets(repositoryGraph(), DI_FILE);
+    const spec = runtimeTargets(repositoryGraph(), OPENAPI_SPEC_FILE);
+
+    expect(container.filter((file) => file.endsWith(".interactor.ts")).length).toBeGreaterThan(100);
+    expect(container.filter((file) => PRISMA_REPOSITORY.test(file)).length).toBeGreaterThan(10);
+    expect(spec.filter((file) => file.endsWith(".openapi.ts")).length).toBeGreaterThan(20);
+    expect(spec).toContain("features/records/records.openapi.ts");
   });
 });

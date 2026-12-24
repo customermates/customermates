@@ -4,14 +4,7 @@ import { join, posix, relative, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import {
-  type ModuleGraph,
-  fixtureGraph,
-  isModuleSource,
-  isTestFile,
-  moduleReferences,
-  repositoryGraph,
-} from "./module-graph";
+import { type ModuleGraph, fixtureGraph, isModuleSource, isTestFile, repositoryGraph, targetOf } from "./module-graph";
 import { hasDirective, REPO_ROOT, REPO_SCAN_TIMEOUT_MS, walkFiles } from "./walk";
 
 const RULE = "import/no-restricted-paths";
@@ -71,14 +64,6 @@ function layerFiles(layer: string): string[] {
   return layerModules(layer).filter(isLayerSource);
 }
 
-function targetOf(graph: ModuleGraph, file: string, specifier: string): string | undefined {
-  const resolved = graph.resolve(file, specifier);
-  if (resolved) return resolved;
-  if (specifier.startsWith("@/")) return specifier.slice(2);
-  if (specifier.startsWith(".")) return posix.join(posix.dirname(file), specifier);
-  return graph.exists(specifier) ? specifier : undefined;
-}
-
 function isReadable(layer: string, target: string): boolean {
   const source = layerOf(target);
   return (READABLE_FOLDERS[layer]?.[source] ?? []).some((folder) =>
@@ -90,7 +75,7 @@ function layerEdges(graph: ModuleGraph, filesOf: (layer: string) => readonly str
   const edges = new Set<string>();
   for (const [layer, forbidden] of Object.entries(FORBIDDEN_SOURCES))
     for (const file of filesOf(layer))
-      for (const { specifier } of moduleReferences(graph.source(file))) {
+      for (const { specifier } of graph.references(file)) {
         const target = targetOf(graph, file, specifier);
         if (!target || !forbidden.includes(layerOf(target)) || isReadable(layer, target)) continue;
         if (!COMPOSITION_ROOTS[file]?.includes(layerOf(target))) edges.add(edge(file, layerOf(target)));
