@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Retour au blog
   by: par Benjamin Wagner
   date: 2026-05-07
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - ChatGPT pour la vente
     - IA commerciale
@@ -36,8 +36,8 @@ Ce guide présente des prompts par étape d’affaire, un flux de travail pour l
   <SummaryItem label="Réponse courte">Utilisez ChatGPT pour la recherche, les brouillons et les résumés. Gardez la décision, le bouton d’envoi et la source de vérité entre les mains des personnes et du CRM.</SummaryItem>
   <SummaryItem label="Configuration">Mettez une fois votre offre, votre client idéal et votre ton dans un Projet ou un GPT personnalisé, pour que chaque prompt parte de ce contexte. OpenAI indique que les Projets sont disponibles sur toutes les formules individuelles, y compris Free.</SummaryItem>
   <SummaryItem label="Données clients">Sur les formules individuelles, désactivez « Improve the model for everyone ». Avec Business et Enterprise, OpenAI n’entraîne pas ses modèles sur les données d’entreprise par défaut et propose un DPA.</SummaryItem>
-  <SummaryItem label="Écritures dans le CRM">Les applications MCP complètes avec actions d’écriture sont en bêta pour ChatGPT Business, Enterprise et Edu, sur le web uniquement. Pro peut connecter des serveurs MCP en lecture.</SummaryItem>
-  <SummaryItem label="Transparence">Customermates publie ce guide. Les informations sur OpenAI ont été vérifiées le 8 octobre 2026 sur les pages d’OpenAI.</SummaryItem>
+  <SummaryItem label="Écritures dans le CRM">Les applications MCP avec actions d’écriture demandent ChatGPT Business, Enterprise ou Edu, sur le web uniquement. La page d’aide d’OpenAI ne cite aucune formule individuelle, donc pas Pro non plus.</SummaryItem>
+  <SummaryItem label="Transparence">Customermates publie ce guide. Les informations sur OpenAI ont été vérifiées le 8 octobre 2026 sur les pages d’OpenAI, les règles MCP le 24 décembre 2026.</SummaryItem>
 </ArticleSummary>
 
 ## Ce que ChatGPT apporte à la vente, et ses limites
@@ -189,12 +189,12 @@ Il existe trois façons, de la plus simple à la plus directe.
 2. **Un outil d’automatisation.** n8n, Zapier ou Make envoient une transcription ou une nouvelle fiche à l’API d’OpenAI et réécrivent le résultat. Vous payez séparément l’outil d’automatisation et l’API, et vous maintenez le workflow. Le [guide n8n pour débutants](/blog/n8n-for-beginners-build-your-first-workflow) en montre les bases.
 3. **Une application MCP.** ChatGPT appelle directement les outils du CRM : rechercher des contacts, mettre à jour une affaire, ajouter une note.
 
-Pour la troisième voie, le centre d’aide d’OpenAI (consulté le 8 octobre 2026) indique :
+Pour la troisième voie, le centre d’aide d’OpenAI (consulté le 24 décembre 2026) indique :
 
-- La prise en charge complète de MCP, y compris les actions d’écriture, est déployée en bêta pour ChatGPT Business, Enterprise et Edu.
+- Les serveurs MCP personnalisés et la prise en charge complète de MCP, y compris les actions d’écriture, sont disponibles dans ChatGPT Business, Enterprise et Edu. La page ne cite aucune formule individuelle, donc pas Pro non plus.
 - Elle fonctionne uniquement sur ChatGPT web, pas sur mobile.
-- Avec Business, seuls les administrateurs et les propriétaires peuvent activer le mode développeur et créer une application, sous **Workspace settings › Apps › Create**. Les administrateurs Enterprise peuvent l’accorder à certains membres.
-- Les utilisateurs Pro peuvent connecter des serveurs MCP avec des droits de lecture et de récupération en mode développeur, sans actions d’écriture.
+- Avec Business, seuls les administrateurs et les propriétaires peuvent créer et publier la connexion. Avec Enterprise et Edu, les administrateurs peuvent autoriser certains membres à en créer une, mais la publication reste réservée aux administrateurs et aux propriétaires.
+- Vous ajoutez le serveur dans ChatGPT sous **Plugins**, avec le bouton plus puis **Add custom MCP server**. Il n’est plus nécessaire d’activer d’abord le mode développeur.
 - ChatGPT peut demander une confirmation avant les actions d’écriture, selon les droits de l’application et l’action.
 
 Une petite équipe qui veut que ChatGPT mette à jour le CRM a donc besoin de ChatGPT Business, et d’un administrateur qui ajoute l’application une fois. Les règles de connecteur de Claude diffèrent ; le [guide Claude et CRM](/blog/claude-crm) les présente.
@@ -257,4 +257,4 @@ Cela dépend de la tâche. Un assistant généraliste comme ChatGPT ou Claude co
 </FaqItem>
 </Faq>
 
-Informations sur OpenAI vérifiées le 8 octobre 2026 sur [Developer mode and MCP apps in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/) et les [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/).
+Informations sur OpenAI vérifiées le 8 octobre 2026 sur [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) (relue le 24 décembre 2026), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/) et les [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/).

@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Back to blog
   by: by Benjamin Wagner
   date: 2026-05-07
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - ChatGPT for Sales
     - AI Sales
@@ -36,8 +36,8 @@ This guide covers prompts by deal stage, a call-note workflow, the data rules pe
   <SummaryItem label="Short answer">Use ChatGPT for research, drafts and summaries. Keep the decision, the send button and the record of truth with people and the CRM.</SummaryItem>
   <SummaryItem label="Setup">Put your offer, ideal client and tone into a Project or custom GPT once, so every prompt starts with that context. OpenAI lists Projects on every personal plan, Free included.</SummaryItem>
   <SummaryItem label="Customer data">On personal plans, turn off "Improve the model for everyone". On Business and Enterprise, OpenAI does not train on business data by default and offers a DPA.</SummaryItem>
-  <SummaryItem label="CRM writes">Full MCP apps with write actions are a beta for ChatGPT Business, Enterprise and Edu, on the web only. Pro can connect MCP servers for reading.</SummaryItem>
-  <SummaryItem label="Disclosure">Customermates publishes this guide. OpenAI details were checked on 8 October 2026 against OpenAI's own pages.</SummaryItem>
+  <SummaryItem label="CRM writes">MCP apps with write actions need ChatGPT Business, Enterprise or Edu, on the web only. OpenAI's help page names no personal plan, so not Pro either.</SummaryItem>
+  <SummaryItem label="Disclosure">Customermates publishes this guide. OpenAI details were checked on 8 October 2026 against OpenAI's own pages, the MCP rules on 24 December 2026.</SummaryItem>
 </ArticleSummary>
 
 ## Where ChatGPT helps in sales, and where it does not
@@ -189,12 +189,12 @@ There are three ways, from simplest to most direct.
 2. **An automation tool.** n8n, Zapier or Make send a transcript or a new record to OpenAI's API and write the result back. You pay for the automation tool and the API separately, and you maintain the workflow. The [n8n beginner guide](/blog/n8n-for-beginners-build-your-first-workflow) shows the basics.
 3. **An MCP app.** ChatGPT calls the CRM's tools directly: search contacts, update a deal, add a note.
 
-For the third route, OpenAI's help center (checked 8 October 2026) says:
+For the third route, OpenAI's help center (checked 24 December 2026) says:
 
-- Full MCP support, including write actions, is rolling out in beta to ChatGPT Business, Enterprise and Edu.
+- Custom MCP servers and full MCP support, including write actions, are available on ChatGPT Business, Enterprise and Edu. The page names no personal plan, so not Pro either.
 - It runs on ChatGPT web only, not on mobile.
-- On Business, only admins and owners can turn on developer mode and create an app, under **Workspace settings › Apps › Create**. Enterprise admins can grant it to selected members.
-- Pro users can connect MCP servers with read and fetch permissions in developer mode, without write actions.
+- On Business, only admins and owners can create and publish the connection. Enterprise and Edu admins can let selected members create one; publishing stays with admins and owners.
+- You add the server in ChatGPT under **Plugins**, with the plus button and **Add custom MCP server**. Developer mode no longer has to be turned on first.
 - ChatGPT may ask for confirmation before write actions, depending on the app's permissions and the action.
 
 So a small team that wants ChatGPT to update the CRM needs ChatGPT Business, and an admin who adds the app once. Claude's connector rules differ; the [Claude CRM guide](/blog/claude-crm) covers them.
@@ -257,4 +257,4 @@ It depends on the job. A general assistant such as ChatGPT or Claude fits resear
 </FaqItem>
 </Faq>
 
-OpenAI details checked on 8 October 2026 against [Developer mode and MCP apps in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/) and the [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/).
+OpenAI details checked on 8 October 2026 against [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) (read again on 24 December 2026), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/) and the [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/).

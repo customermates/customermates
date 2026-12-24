@@ -17,7 +17,7 @@ blogPost:
   backToBlog: Terug naar blog
   by: door Benjamin Wagner
   date: 2026-05-07
-  updated: 2026-10-08
+  updated: 2026-12-24
   tags:
     - ChatGPT voor sales
     - AI in sales
@@ -36,8 +36,8 @@ Deze gids behandelt prompts per dealfase, een werkwijze voor gespreksnotities, d
   <SummaryItem label="Kort antwoord">Gebruik ChatGPT voor onderzoek, concepten en samenvattingen. Laat de beslissing, de verstuurknop en het leidende record bij mensen en het CRM.</SummaryItem>
   <SummaryItem label="Opzet">Zet je aanbod, ideale klant en toon één keer in een Project of custom GPT, zodat elke prompt met die context begint. OpenAI noemt Projects bij elk persoonlijk abonnement, Free inbegrepen.</SummaryItem>
   <SummaryItem label="Klantgegevens">Zet bij persoonlijke abonnementen "Improve the model for everyone" uit. Bij Business en Enterprise traint OpenAI standaard niet op zakelijke gegevens en biedt het een verwerkersovereenkomst (DPA).</SummaryItem>
-  <SummaryItem label="Schrijven naar het CRM">Volledige MCP-apps met schrijfacties zijn een bèta voor ChatGPT Business, Enterprise en Edu, alleen op het web. Pro kan MCP-servers koppelen om te lezen.</SummaryItem>
-  <SummaryItem label="Transparantie">Customermates publiceert deze gids. De gegevens van OpenAI zijn op 8 oktober 2026 gecontroleerd op de eigen pagina's van OpenAI.</SummaryItem>
+  <SummaryItem label="Schrijven naar het CRM">MCP-apps met schrijfacties vragen ChatGPT Business, Enterprise of Edu, alleen op het web. De helppagina van OpenAI noemt geen persoonlijk abonnement, dus ook Pro niet.</SummaryItem>
+  <SummaryItem label="Transparantie">Customermates publiceert deze gids. De gegevens van OpenAI zijn op 8 oktober 2026 gecontroleerd op de eigen pagina's van OpenAI, de MCP-regels op 24 december 2026.</SummaryItem>
 </ArticleSummary>
 
 ## Waar ChatGPT helpt bij sales en waar niet
@@ -189,12 +189,12 @@ Er zijn drie manieren, van de eenvoudigste tot de meest directe.
 2. **Een automatiseringstool.** n8n, Zapier of Make sturen een transcript of een nieuw record naar de API van OpenAI en schrijven het resultaat terug. Je betaalt de automatiseringstool en de API apart en onderhoudt de workflow zelf. De [n8n-gids voor beginners](/blog/n8n-for-beginners-build-your-first-workflow) laat de basis zien.
 3. **Een MCP-app.** ChatGPT roept de tools van het CRM rechtstreeks aan: contactpersonen zoeken, een deal bijwerken, een notitie toevoegen.
 
-Voor de derde route zegt het helpcentrum van OpenAI (gecontroleerd op 8 oktober 2026):
+Voor de derde route zegt het helpcentrum van OpenAI (gecontroleerd op 24 december 2026):
 
-- Volledige MCP-ondersteuning, inclusief schrijfacties, wordt als bèta uitgerold voor ChatGPT Business, Enterprise en Edu.
+- Eigen MCP-servers en volledige MCP-ondersteuning, inclusief schrijfacties, zijn beschikbaar in ChatGPT Business, Enterprise en Edu. De pagina noemt geen persoonlijk abonnement, dus ook Pro niet.
 - Het draait alleen op ChatGPT web, niet op mobiel.
-- Bij Business kunnen alleen beheerders en eigenaren de ontwikkelaarsmodus inschakelen en een app maken, onder **Workspace settings › Apps › Create**. Enterprise-beheerders kunnen dat aan geselecteerde leden geven.
-- Pro-gebruikers kunnen in de ontwikkelaarsmodus MCP-servers koppelen met lees- en ophaalrechten, zonder schrijfacties.
+- Bij Business kunnen alleen beheerders en eigenaren de koppeling maken en publiceren. Bij Enterprise en Edu kunnen beheerders geselecteerde leden er een laten maken; publiceren blijft voorbehouden aan beheerders en eigenaren.
+- Je voegt de server in ChatGPT toe onder **Plugins**, met de plusknop en **Add custom MCP server**. De ontwikkelaarsmodus hoeft daarvoor niet meer eerst aan.
 - ChatGPT kan om bevestiging vragen vóór schrijfacties, afhankelijk van de rechten van de app en de actie.
 
 Een klein team dat wil dat ChatGPT het CRM bijwerkt, heeft dus ChatGPT Business nodig en een beheerder die de app één keer toevoegt. De regels voor connectors van Claude verschillen; de [gids over Claude CRM](/blog/claude-crm) behandelt ze.
@@ -258,4 +258,4 @@ Dat hangt af van de taak. Een algemene assistent zoals ChatGPT of Claude past bi
 </FaqItem>
 </Faq>
 
-Verificatie van de gegevens van OpenAI op 8 oktober 2026 bij [Developer mode and MCP apps in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/) en de [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/).
+Verificatie van de gegevens van OpenAI op 8 oktober 2026 bij [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) (opnieuw gelezen op 24 december 2026), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Enterprise privacy](https://openai.com/enterprise-privacy/), [ChatGPT pricing](https://chatgpt.com/pricing/) en de [EU Terms of Use](https://openai.com/policies/eu-terms-of-use/).
