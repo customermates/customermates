@@ -18,7 +18,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | The ending says what is inside: `.schema.ts`, `.service.ts`, `.store.ts`, `.listener.ts`, `.openapi.ts`, `.mcp-tools.ts`. | `features/webhook/webhook-owner-access.listener.ts` | `openapi-colocation` |
 | A page folder holds `page.tsx`, `actions.ts` and `components/` with the view, its skeleton, its column hook and its store. Only what a second area uses moves up to `components/<area>/`. | `app/[locale]/(protected)/w/[workspace]/records/[typeId]/page.tsx` | review |
 | `components/ui` holds the primitives, `components/forms` the fields that bind to a store, `components/shared` small parts without a business word. A primitive is never rebuilt elsewhere. | `components/ui/button.tsx` | `design-system`, `design-unification` |
-| A hook used in more than one area lives in `hooks/`, a hook of one area beside its component. | `hooks/use-client-ready.ts` | review |
+| A hook used in more than one area lives in `hooks/`, a hook of one area beside its component. Only one that `core` itself needs lives in `core`. | `hooks/use-media-query.ts` | review |
 | Named exports, and only what another file imports. `default` is left to files Next.js reads. | `features/webhook/webhook-headers.ts` | review |
 | A new file stays below 500 lines and a function below 150. A longer one gives its reason in the pull request. | `features/webhook/prisma-webhook.repository.ts` | review |
 | No comments in application code. The reason belongs into the commit, the pull request or `docs/engineering/`. | `features/webhook/get-webhooks.interactor.ts` | `no-comments` |
@@ -121,7 +121,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Does an interactor name the port or the class? | The port, so a test can pass a plain object | The concrete `Prisma…Repo` |
 | Where is a store made? | The view makes it with `useState(() => new XStore(…))`; the root store keeps what two areas use or what must survive leaving a page | A getter in `app/stores/root.store.ts` for a store of one area |
 | How is the number of a request called? | `generation` | `request`, `sequence` |
-| Is the browser ready? | `useClientReady` from `hooks/use-client-ready.ts` | A copy of it |
+| Is the browser ready? | `useClientReady` from `core/utils/use-client-ready.ts` | A copy of it |
 
 ## Design
 

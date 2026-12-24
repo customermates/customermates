@@ -62,7 +62,7 @@ import { ViewMode } from "@/core/base/base-query-builder";
 import { ALL_VIEW_KEY } from "@/core/data-view/data-view-keys";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
-import { useClientReady } from "@/hooks/use-client-ready";
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 import { IntlLink } from "@/i18n/navigation";
 import { PLANNER_MODES, PLANNER_SOURCE_LIMIT } from "@/features/planner/planner.schema";

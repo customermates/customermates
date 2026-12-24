@@ -12,7 +12,7 @@ import dynamic from "next/dynamic";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
-import { useClientReady } from "@/hooks/use-client-ready";
+import { useClientReady } from "@/core/utils/use-client-ready";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { RecordAiAction } from "@/app/components/agent-chat/record-ai-action";
 import { useRouter } from "@/i18n/navigation";
