@@ -246,7 +246,7 @@ export function CreatePalette<T extends CreatePaletteTemplate>({
         ) : null}
       </CommandList>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[11px] text-muted-foreground">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-micro text-muted-foreground">
         <PaletteHint label={t("GlobalSearch.hintNavigate")} symbol="↑↓" />
 
         <PaletteHint label={t("GlobalSearch.hintOpen")} symbol={<CornerDownLeft className="size-3" />} />

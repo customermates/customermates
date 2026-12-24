@@ -115,7 +115,7 @@ export function useOperatorUserColumns(): ColumnDef<OperatorUserRowDto>[] {
             <span className="flex max-w-40 flex-col">
               <span className="truncate text-sm">{adProviderDisplayName(provider)}</span>
 
-              <span className="text-[11px] uppercase text-muted-foreground">{row.original.adIdentifierKind}</span>
+              <span className="text-micro uppercase text-muted-foreground">{row.original.adIdentifierKind}</span>
             </span>
           );
         },

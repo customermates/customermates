@@ -36,7 +36,7 @@ export function UpsellInboxPreview({ className }: Props) {
           <span className="flex items-baseline justify-between gap-2">
             <span className="truncate text-xs font-medium text-foreground">{t("Upsell.preview.firstName")}</span>
 
-            <span className="shrink-0 text-[11px] text-muted-foreground">{t("Upsell.preview.firstTime")}</span>
+            <span className="shrink-0 text-micro text-muted-foreground">{t("Upsell.preview.firstTime")}</span>
           </span>
 
           <span className="block truncate text-xs text-muted-foreground">{t("Upsell.preview.firstMessage")}</span>
@@ -50,7 +50,7 @@ export function UpsellInboxPreview({ className }: Props) {
           <span className="flex items-baseline justify-between gap-2">
             <span className="truncate text-xs font-medium text-foreground">{t("Upsell.preview.secondName")}</span>
 
-            <span className="shrink-0 text-[11px] text-muted-foreground">{t("Upsell.preview.secondTime")}</span>
+            <span className="shrink-0 text-micro text-muted-foreground">{t("Upsell.preview.secondTime")}</span>
           </span>
 
           <span className="block truncate text-xs text-muted-foreground">{t("Upsell.preview.secondMessage")}</span>
@@ -58,7 +58,7 @@ export function UpsellInboxPreview({ className }: Props) {
       </div>
 
       <div aria-hidden className="mx-1 mb-1 rounded-lg bg-card p-2.5 ring-1 ring-border-strong ring-inset">
-        <span className="flex items-center gap-1.5 text-[11px] font-medium text-foreground">
+        <span className="flex items-center gap-1.5 text-micro font-medium text-foreground">
           <ThemedImage
             alt=""
             className="size-3.5 shrink-0 rounded-[3px]"
@@ -75,18 +75,18 @@ export function UpsellInboxPreview({ className }: Props) {
         </span>
 
         <span className="mt-2 flex items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
+          <span className="flex min-w-0 items-center gap-1 text-micro text-muted-foreground">
             <CheckCircle2 className="size-3 shrink-0 text-muted-foreground" />
 
             <span className="truncate">{t("Upsell.preview.nextStep")}</span>
           </span>
 
           <span className="flex shrink-0 items-center gap-1.5">
-            <span className="rounded-md border border-border bg-card px-2 py-0.5 text-[11px] text-foreground">
+            <span className="rounded-md border border-border bg-card px-2 py-0.5 text-micro text-foreground">
               {t("Inbox.compose.draftEdit")}
             </span>
 
-            <span className="inline-flex items-center gap-1 rounded-md bg-foreground px-2 py-0.5 text-[11px] text-background">
+            <span className="inline-flex items-center gap-1 rounded-md bg-foreground px-2 py-0.5 text-micro text-background">
               <CornerDownRight className="size-3" />
 
               {t("Inbox.compose.draftSendNow")}

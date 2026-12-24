@@ -25,7 +25,7 @@ function FounderIdentity({ subtitle }: { subtitle: string }) {
       <div className="min-w-0">
         <p className="truncate text-sm font-medium">Benjamin Wagner</p>
 
-        <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{subtitle}</p>
+        <p className="mt-0.5 text-micro leading-4 text-muted-foreground">{subtitle}</p>
       </div>
     </div>
   );

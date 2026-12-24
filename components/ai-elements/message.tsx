@@ -80,7 +80,7 @@ function MessageTable({ children, className, ...props }: MarkdownElementProps<"t
       <div className="overflow-x-auto border-y border-border" data-slot="message-table-frame">
         <table
           ref={tableRef}
-          className={cn("w-max min-w-full border-collapse caption-bottom text-[13px]", className)}
+          className={cn("w-max min-w-full border-collapse caption-bottom text-table", className)}
           data-slot="table"
           {...withoutNode(props)}
         >

@@ -303,7 +303,7 @@ const MoreEntries = observer(function MoreEntries({
               date: formats.fullDate(date),
             })}
             className={cn(
-              "h-5 rounded-sm px-1 text-[11px] font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
+              "h-5 rounded-sm px-1 text-micro font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
               HIT_HEIGHT_CLASS,
               FOCUS_EDGE_CLASS,
             )}
@@ -459,7 +459,7 @@ function WeekdayHeader({
         <div
           key={date}
           className={cn(
-            "flex items-center gap-1.5 px-2 py-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground",
+            "flex items-center gap-1.5 px-2 py-1.5 text-micro font-medium uppercase tracking-wide text-muted-foreground",
             withDates && date === today && "text-primary",
           )}
         >
@@ -507,7 +507,7 @@ const CalendarAgenda = observer(function CalendarAgenda({
           <div className={cn("w-12 shrink-0 text-center", date === today ? "text-primary" : "text-muted-foreground")}>
             <div className="text-lg font-semibold leading-none tabular-nums">{formats.dayNumber(date)}</div>
 
-            <div className="text-[11px] uppercase tracking-wide">{formats.weekday(date)}</div>
+            <div className="text-micro uppercase tracking-wide">{formats.weekday(date)}</div>
           </div>
 
           <ul aria-label={formats.fullDate(date)} className="flex min-w-0 flex-1 flex-col gap-1">

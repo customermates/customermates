@@ -137,7 +137,7 @@ export const PlanPicker = observer(function PlanPicker({
           >
             {recommended ? (
               <span
-                className="absolute -top-2.5 left-4 inline-flex h-5 items-center rounded-full bg-foreground px-2 text-[11px] font-medium text-background"
+                className="absolute -top-2.5 left-4 inline-flex h-5 items-center rounded-full bg-foreground px-2 text-micro font-medium text-background"
                 data-recommended-badge=""
               >
                 {t("Subscription.picker.recommendedForYou")}

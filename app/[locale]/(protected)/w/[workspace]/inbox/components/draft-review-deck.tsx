@@ -117,7 +117,7 @@ function SendingLine({ item }: { item: ReviewDraft }) {
 
   return (
     <p
-      className="text-muted-foreground truncate pe-1 text-end text-[11px] max-md:hidden"
+      className="text-muted-foreground truncate pe-1 text-end text-micro max-md:hidden"
       data-draft-review-sending-line=""
     >
       {sendingLine}
@@ -159,7 +159,7 @@ const HistoryBubble = observer(function HistoryBubble({
         <p className="flex items-center gap-1.5 px-1">
           <span className="text-foreground/80 max-w-48 truncate text-xs font-medium">{sender}</span>
 
-          <time suppressHydrationWarning className="text-muted-foreground text-[11px] whitespace-nowrap">
+          <time suppressHydrationWarning className="text-muted-foreground text-micro whitespace-nowrap">
             {intlStore.formatRelativeTime(message.sentAt)}
           </time>
         </p>

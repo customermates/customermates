@@ -433,7 +433,7 @@ const InPlaceFieldInput = observer(function InPlaceFieldInput({
         />
 
         {showHint && (
-          <p aria-hidden className="mt-1 px-2 text-[11px] text-muted-foreground" data-inline-edit-hint="">
+          <p aria-hidden className="mt-1 px-2 text-micro text-muted-foreground" data-inline-edit-hint="">
             {t("RecordModel.inlineEditHint")}
           </p>
         )}

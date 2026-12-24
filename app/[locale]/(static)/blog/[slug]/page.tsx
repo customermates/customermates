@@ -192,7 +192,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                   {tags.length > 0 ? (
                     <div className="mt-5 flex flex-wrap gap-2">
                       {tags.map((tag: string) => (
-                        <Badge key={tag} className="h-[22px] rounded-md px-1.5 py-0.5 text-[11px]" variant="secondary">
+                        <Badge key={tag} className="h-[22px] rounded-md px-1.5 py-0.5 text-micro" variant="secondary">
                           {tag}
                         </Badge>
                       ))}

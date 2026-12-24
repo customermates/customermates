@@ -157,9 +157,9 @@ function PlanSidebarCard({
 
       {details}
 
-      {description ? <span className="text-[11px] leading-4 text-muted-foreground">{description}</span> : null}
+      {description ? <span className="text-micro leading-4 text-muted-foreground">{description}</span> : null}
 
-      {price ? <span className="text-[11px] leading-4 text-muted-foreground">{price}</span> : null}
+      {price ? <span className="text-micro leading-4 text-muted-foreground">{price}</span> : null}
 
       <Button asChild className="mt-1 w-full" size="sm" variant="ink">
         <IntlLink href={href} onClick={onNavigate}>
@@ -205,13 +205,13 @@ export function TrialSidebarCard({ daysLeft, planName, workspaceKey, onNavigate,
         dataAttribute="data-trial-card"
         details={
           <div className="flex flex-col gap-1" data-trial-end-losses="">
-            <span className="text-[11px] leading-4 text-muted-foreground">{t("Upsell.trialEnd.lead")}</span>
+            <span className="text-micro leading-4 text-muted-foreground">{t("Upsell.trialEnd.lead")}</span>
 
             <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
               {losses.map((loss) => (
                 <li
                   key={loss.kind}
-                  className="flex items-baseline gap-1.5 text-[11px] leading-4 text-foreground"
+                  className="flex items-baseline gap-1.5 text-micro leading-4 text-foreground"
                   data-trial-end-loss={loss.kind}
                 >
                   <span aria-hidden className="mt-1.5 block size-1 shrink-0 self-start rounded-full bg-foreground/50" />

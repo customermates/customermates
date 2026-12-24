@@ -125,7 +125,7 @@ function PriceStrip({ locale, order }: { locale: string; order?: readonly AdLand
 
             <dd className="mt-0.5 text-xl font-semibold tracking-tight text-foreground tabular-nums">{plan.price}</dd>
 
-            <dd className="mt-1 text-[0.6875rem] leading-4 text-muted-foreground">{plan.note}</dd>
+            <dd className="mt-1 text-micro leading-4 text-muted-foreground">{plan.note}</dd>
           </div>
         ))}
       </dl>

@@ -211,7 +211,7 @@ export const RecordChannels = observer(
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-muted-foreground text-[11px] font-medium">{providerLabel}</span>
+                          <span className="text-muted-foreground text-micro font-medium">{providerLabel}</span>
                         </div>
 
                         <ContactValue

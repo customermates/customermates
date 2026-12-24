@@ -67,7 +67,7 @@ export function MapMarkerLayer({ markers, camera, size, selectedId, labels, regi
               aria-label={labels.cluster(marker.count)}
               className={cn(
                 MARKER_CLASS,
-                "flex items-center justify-center text-[11px] font-bold tabular-nums shadow-md select-none",
+                "flex items-center justify-center text-micro font-bold tabular-nums shadow-md select-none",
                 marker.color === null && "border-muted-foreground bg-card text-foreground",
               )}
               data-map-marker="cluster"

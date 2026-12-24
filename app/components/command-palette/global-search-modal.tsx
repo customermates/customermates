@@ -594,7 +594,7 @@ export const GlobalSearchModal = observer(() => {
         )}
       </CommandList>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[11px] text-muted-foreground">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-micro text-muted-foreground">
         <PaletteHint label={t("GlobalSearch.hintNavigate")} symbol="↑↓" />
 
         <PaletteHint label={t("GlobalSearch.hintOpen")} symbol={<CornerDownLeft className="size-3" />} />
@@ -640,7 +640,7 @@ function PaletteRow({ row }: { row: PaletteRowData }) {
       <span className="min-w-0 flex-1 truncate">{row.label}</span>
 
       {(row.subtitle ?? hit?.typeLabel) && (
-        <span className="shrink-0 text-[11px] text-muted-foreground">{row.subtitle ?? hit?.typeLabel}</span>
+        <span className="shrink-0 text-micro text-muted-foreground">{row.subtitle ?? hit?.typeLabel}</span>
       )}
 
       {entry?.shortcut && <ShortcutKeys id={entry.shortcut} />}

@@ -106,7 +106,7 @@ export function VoiceMessage({ src, durationSeconds }: Props) {
         ))}
       </button>
 
-      <span className="text-muted-foreground shrink-0 text-[11px] tabular-nums">
+      <span className="text-muted-foreground shrink-0 text-micro tabular-nums">
         {formatClock(playing || current > 0 ? current : effectiveDuration)}
       </span>
 

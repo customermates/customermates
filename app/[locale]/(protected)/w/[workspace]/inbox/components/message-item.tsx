@@ -63,7 +63,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
   if (message.isEvent) {
     return (
       <div className="flex justify-center px-4 py-2">
-        <div className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-[11px] italic">
+        <div className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-micro italic">
           {message.bodyText?.trim() || t("Inbox.systemEvent")}
 
           <span className="text-muted-foreground/70 ml-2">
@@ -298,7 +298,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
             )}
 
             {!providerIsEmail && (
-              <span className="text-muted-foreground text-[11px] whitespace-nowrap">
+              <span className="text-muted-foreground text-micro whitespace-nowrap">
                 {intlStore.formatTime(message.sentAt)}
               </span>
             )}

@@ -6,7 +6,7 @@ import { cn } from "@/core/utils/cn";
 import { FOCUS_EDGE_CLASS } from "./focus-line";
 
 const badgeVariants = cva(
-  `inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-md border border-transparent px-2 py-0.5 h-5 text-[11px] font-medium whitespace-nowrap transition-[color,box-shadow] outline-none aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3 ${FOCUS_EDGE_CLASS}`,
+  `inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-md border border-transparent px-2 py-0.5 h-5 text-micro font-medium whitespace-nowrap transition-[color,box-shadow] outline-none aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3 ${FOCUS_EDGE_CLASS}`,
   {
     variants: {
       variant: {

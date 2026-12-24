@@ -146,7 +146,7 @@ export const RoleModal = observer(({ store }: Props) => {
   }
 
   const header = (title: string) => (
-    <div className="hidden py-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground sm:col-span-5 sm:grid sm:grid-cols-subgrid">
+    <div className="hidden py-2 text-micro font-medium uppercase tracking-wide text-muted-foreground sm:col-span-5 sm:grid sm:grid-cols-subgrid">
       <span>{title}</span>
 
       {MANAGE_ACTIONS.map((action) => (

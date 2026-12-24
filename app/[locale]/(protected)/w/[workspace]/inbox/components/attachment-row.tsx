@@ -50,7 +50,7 @@ export function AttachmentRow({
           {name}
         </span>
 
-        {subtitle ? <span className="text-muted-foreground truncate text-[11px]">{subtitle}</span> : null}
+        {subtitle ? <span className="text-muted-foreground truncate text-micro">{subtitle}</span> : null}
       </span>
     </>
   );

@@ -51,7 +51,7 @@ export function ChoiceCard({
           {note}
         </span>
       ) : note ? (
-        <span className="mt-auto pt-2 text-[11px] font-normal leading-relaxed text-muted-foreground">{note}</span>
+        <span className="mt-auto pt-2 text-micro font-normal leading-relaxed text-muted-foreground">{note}</span>
       ) : null}
     </Button>
   );

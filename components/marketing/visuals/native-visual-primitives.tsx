@@ -250,7 +250,7 @@ export function NativeStatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex h-5 w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-transparent px-2 py-0.5 text-[11px] font-medium",
+        "inline-flex h-5 w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-transparent px-2 py-0.5 text-micro font-medium",
         STATUS_CLASSES[status],
         className,
       )}

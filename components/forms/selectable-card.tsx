@@ -35,7 +35,7 @@ type RadioCardProps = BaseProps & {
 type Props = CheckboxCardProps | RadioCardProps;
 
 const DESCRIPTION_CLASS = "text-xs font-normal leading-relaxed text-muted-foreground";
-const EYEBROW_CLASS = "text-[11px] font-medium tracking-wide text-muted-foreground uppercase";
+const EYEBROW_CLASS = "text-micro font-medium tracking-wide text-muted-foreground uppercase";
 
 export function SelectableCard(props: Props) {
   const {

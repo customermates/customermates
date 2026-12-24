@@ -63,7 +63,7 @@ export const AiConnectionClaudeSetup = observer(function AiConnectionClaudeSetup
           {t(`OnboardingWizard.ai.methods.${candidate}.description`)}
         </span>
 
-        <span className="mt-auto pt-2 text-[11px] font-normal leading-relaxed text-muted-foreground">
+        <span className="mt-auto pt-2 text-micro font-normal leading-relaxed text-muted-foreground">
           {t(`OnboardingWizard.ai.methods.${candidate}.note`)}
         </span>
       </Button>
