@@ -4,27 +4,16 @@ import { join, relative } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-import { REPO_ROOT, walkFiles } from "./walk";
+import { problemsOf } from "./rules/finding";
+import { orThrowNameFindings } from "./rules/or-throw-names";
+import { REPO_ROOT, parseSource, repoFiles, walkFiles } from "./walk";
 
 const BYPASS_DECORATOR = "BypassTenantGuard";
 const SCOPE_SUFFIX = /Unscoped|CompanyWide/;
-const OR_THROW_NAME = /OrThrow(Unscoped|CompanyWide)?$/;
-const NOT_FOUND_MESSAGE = /not found/i;
 
-type RepoMethod = {
-  file: string;
-  line: number;
-  name: string;
-  hasBypassDecorator: boolean;
-  hasOrThrowBody: boolean;
-  isPrivate: boolean;
-};
+type RepoMethod = { file: string; line: number; name: string; hasBypassDecorator: boolean };
 
-function repoFiles() {
-  return ["features", "ee", "core"].flatMap((dir) =>
-    walkFiles(join(REPO_ROOT, dir), (path) => /(\.repo\.ts|\.repository\.ts|-repository\.ts)$/.test(path)),
-  );
-}
+const repositories = repoFiles(["features", "ee", "core"], /(\.repo|[.-]repository)\.ts$/);
 
 function hasBypassDecorator(node: ts.MethodDeclaration) {
   return (node.modifiers ?? []).some(
@@ -33,35 +22,17 @@ function hasBypassDecorator(node: ts.MethodDeclaration) {
   );
 }
 
-function throwsNotFound(body: ts.Block, source: ts.SourceFile) {
-  let found = false;
-  const visit = (node: ts.Node) => {
-    if (ts.isThrowStatement(node) && node.expression && ts.isNewExpression(node.expression)) {
-      const message = node.expression.arguments?.[0];
-      if (message && NOT_FOUND_MESSAGE.test(message.getText(source))) found = true;
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(body);
-  return found;
-}
-
 function collectRepoMethods() {
   const methods: RepoMethod[] = [];
-  for (const path of repoFiles()) {
-    const file = relative(REPO_ROOT, path);
-    const text = readFileSync(path, "utf8");
-    const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
+  for (const file of repositories) {
+    const source = parseSource(file);
     const visit = (node: ts.Node) => {
       if (ts.isMethodDeclaration(node) && node.body && ts.isIdentifier(node.name)) {
-        const bodyText = node.body.getText(source);
         methods.push({
           file,
           line: ts.getLineAndCharacterOfPosition(source, node.name.getStart(source)).line + 1,
           name: node.name.text,
           hasBypassDecorator: hasBypassDecorator(node),
-          hasOrThrowBody: /\bfind(First|Unique)OrThrow\b/.test(bodyText) || throwsNotFound(node.body, source),
-          isPrivate: (node.modifiers ?? []).some((modifier) => modifier.kind === ts.SyntaxKind.PrivateKeyword),
         });
       }
       ts.forEachChild(node, visit);
@@ -123,19 +94,9 @@ describe("repository naming conventions", () => {
     },
   );
 
-  it(
-    "every public method with an OrThrow body is named *OrThrow",
-    () => {
-      const violations = methods
-        .filter((method) => method.hasOrThrowBody && !method.isPrivate && !OR_THROW_NAME.test(method.name))
-        .map(
-          (method) =>
-            `${method.file}:${method.line} ${method.name} throws on missing rows but is not named *OrThrow`,
-        );
-
-      expect(violations, violations.join("\n")).toEqual([]);
-    },
-  );
+  it("says OrThrow in the name of a method that throws on a missing row, and only there", () => {
+    expect(problemsOf(repositories.flatMap((file) => orThrowNameFindings(file)))).toEqual([]);
+  });
 
   it(
     "@BypassTenantGuard is used only inside *.repository.ts files",
@@ -149,6 +110,6 @@ describe("repository naming conventions", () => {
   it("sees the expected repository surface", () => {
     expect(methods.length).toBeGreaterThan(100);
     expect(methods.some((method) => method.hasBypassDecorator)).toBe(true);
-    expect(methods.some((method) => OR_THROW_NAME.test(method.name))).toBe(true);
+    expect(methods.some((method) => method.name.endsWith("OrThrow"))).toBe(true);
   });
 });
