@@ -37,7 +37,8 @@ function open(entry: string, pathname: string) {
 }
 
 function scroll(selector: string, top: number) {
-  const box = container.querySelector(selector)!;
+  const box = container.querySelector(selector);
+  if (!box) throw new Error(`The page has no ${selector}`);
   box.scrollTop = top;
   act(() => {
     box.dispatchEvent(new Event("scroll"));
