@@ -5,7 +5,7 @@ import type { z } from "zod";
 import { DomainEvent, type DomainEventMap } from "@/features/event/domain-events";
 import { WebhookEventSchema } from "../webhook.schema";
 import { generateOpenApiSpec } from "@/core/openapi/openapi-spec";
-import type { WebhookMessagingMessageReceivedSchema } from "@/ee/messaging/webhooks/message/message-received.openapi";
+import type { WebhookMessagingMessageReceivedSchema } from "@/ee/messaging/webhooks/messaging-webhooks.openapi";
 import type { WebhookMessagingMessageUpdatedSchema } from "@/ee/messaging/webhooks/message/message-updated.openapi";
 import type { WebhookMessagingMessageDeletedSchema } from "@/ee/messaging/webhooks/message/message-deleted.openapi";
 import type { WebhookMessagingMessageReactionSchema } from "@/ee/messaging/webhooks/message/message-reaction.openapi";
