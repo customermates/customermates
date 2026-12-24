@@ -26,10 +26,12 @@ vi.mock("framer-motion", () => {
 
   return { motion: { circle: strip("circle"), p: strip("p"), span: strip("span") } };
 });
+vi.mock("next-intl", () => ({ useLocale: () => "en", useTranslations: () => (key: string) => key }));
 import {
   HomepageProductStage,
   PRODUCT_STAGE_INTERVAL_MS,
 } from "@/app/[locale]/(static)/components/homepage-product-stage";
+import { LIVE_DEMO_PATIENCE_MS } from "@/components/marketing/live-demo-frame";
 import { DEMO_RECORD_LIST_PATHS, DEMO_RECORD_TYPE_IDS } from "@/components/marketing/product-demo";
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
@@ -284,6 +286,22 @@ it("scrolls only the tab strip to bring the advanced tab into view", () => {
 
 function stubWideViewport(matches: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({ matches, media: query }));
+  stubStageInView();
+}
+
+function stubStageInView() {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(private readonly callback: IntersectionObserverCallback) {}
+
+      disconnect() {}
+
+      observe() {
+        this.callback([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
+      }
+    },
+  );
 }
 
 function activeIframe(host: HTMLElement) {
@@ -348,6 +366,48 @@ it("opens the demo in place of the picture a visitor clicks", () => {
   announceReady(inbox);
   expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
   expect(demoButton(host)).toBeNull();
+});
+
+it("keeps the picture when the demo stays silent, and offers it in a new tab until it answers", () => {
+  vi.useFakeTimers();
+  stubWideViewport(true);
+  const host = render();
+  const offer = () => host.querySelector<HTMLAnchorElement>('[role="status"] a');
+  startDemo(host);
+
+  advance(LIVE_DEMO_PATIENCE_MS - 1);
+  expect(offer()).toBeNull();
+  advance(1);
+  expect(offer()?.href).toBe("https://demo.example/en/w/small-business/inbox?threadId=latest&agentChat=closed");
+  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("silent");
+  expect(demoButton(host)).toBeNull();
+  expect(activeIframe(host)?.classList).toContain("opacity-0");
+
+  act(() => tabButtons(host)[2].click());
+  expect(offer()?.href).toBe(
+    `https://demo.example/en/w/small-business${DEMO_RECORD_LIST_PATHS.deals}?agentChat=closed`,
+  );
+
+  announceReady(activeIframe(host));
+  expect(offer()).toBeNull();
+  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("ready");
+
+  act(() => tabButtons(host)[1].click());
+  expect(frame(host).getAttribute("data-homepage-stage-live")).toBe("loading");
+});
+
+it("hands the keyboard from the button to the offer of a silent demo, and from there to the demo", () => {
+  vi.useFakeTimers();
+  stubWideViewport(true);
+  const host = render();
+
+  act(() => demoButton(host)?.focus());
+  startDemo(host);
+  advance(LIVE_DEMO_PATIENCE_MS);
+  expect(document.activeElement).toBe(host.querySelector('[role="status"] a'));
+
+  announceReady(activeIframe(host));
+  expect(document.activeElement).toBe(activeIframe(host));
 });
 
 it("hands the keyboard from the button to the demo it opened", () => {
@@ -501,6 +561,7 @@ it("returns to the pictures when the window gets narrow, and starts over when it
     addEventListener: (_type: string, listener: () => void) => listeners.add(listener),
     removeEventListener: (_type: string, listener: () => void) => listeners.delete(listener),
   }));
+  stubStageInView();
   const resize = (wide: boolean) => {
     matches = wide;
     act(() => {

@@ -17,6 +17,7 @@ vi.mock("next-intl", () => ({
 
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
+import { LIVE_DEMO_PATIENCE_MS } from "../live-demo-frame";
 import { DEMO_RECORD_LIST_PATHS, LiveDemo, ProductDemo } from "../product-demo";
 import { localProductDemoSrc } from "../product-demo-src";
 
@@ -208,18 +209,42 @@ describe("BrowserFrame", () => {
   it("offers a new tab when the demo takes too long, and takes the offer back once it is there", () => {
     const { host } = mount(<LiveDemo src={DASHBOARD} title="Demo" />);
     setIntersection(true);
+    setIntersection(true);
+    act(() => {
+      vi.advanceTimersByTime(LIVE_DEMO_PATIENCE_MS - 1);
+    });
     expect(host.querySelector('[role="status"]')).toBeNull();
 
     act(() => {
-      vi.advanceTimersByTime(12_000);
+      vi.advanceTimersByTime(1);
     });
     const offer = host.querySelector('[role="status"]');
-    expect(offer?.textContent).toContain("The embedded demo is taking longer than expected.");
+    expect(offer?.textContent).toContain("slow");
     expect(offer?.querySelector("a")?.href).toBe(DASHBOARD);
     expect(offer?.querySelector("a")?.rel).toBe("nofollow noopener noreferrer");
+    expect(host.querySelector("iframe")?.classList).toContain("opacity-0");
+    expect(picture(host).getAttribute("aria-hidden")).toBeNull();
 
     announceReady(host.querySelector("iframe"));
     expect(host.querySelector('[role="status"]')).toBeNull();
+    expect(host.querySelector("iframe")?.classList).toContain("opacity-100");
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("describes the link of the offer by its sentence and hands the keyboard from there to a late demo", () => {
+    const { host } = mount(<LiveDemo src={DASHBOARD} title="Demo" />);
+    setIntersection(true);
+    setIntersection(true);
+    act(() => {
+      vi.advanceTimersByTime(LIVE_DEMO_PATIENCE_MS);
+    });
+    const link = host.querySelector<HTMLAnchorElement>('[role="status"] a');
+    const description = link?.getAttribute("aria-describedby");
+    expect(description && document.getElementById(description)?.textContent).toContain("slow");
+
+    act(() => link?.focus());
+    announceReady(host.querySelector("iframe"));
+    expect(document.activeElement).toBe(host.querySelector("iframe"));
   });
 
   it("returns to the picture when the window gets narrow, and starts over when it gets wide again", () => {

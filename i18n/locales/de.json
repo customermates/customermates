@@ -1688,7 +1688,8 @@
     "rescheduledTitle": "Buchung verschoben"
   },
   "BrowserFrame": {
-    "open": "In neuem Tab öffnen"
+    "open": "In neuem Tab öffnen",
+    "slow": "Die eingebettete Demo braucht länger als erwartet. In einem neuen Tab geht es weiter."
   },
   "CheckoutPending": {
     "abandon": "Ich habe die Zahlung nicht abgeschlossen",

@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 
 import { ArrowUpRight, MousePointerClick } from "lucide-react";
 
@@ -50,14 +50,12 @@ export function LiveDemoLink({ embed, href, label }: LinkProps) {
 type ButtonProps = {
   isLoading: boolean;
   label: string;
-  ref: Ref<HTMLButtonElement>;
   onClick: () => void;
 };
 
-export function LiveDemoButton({ isLoading, label, ref, onClick }: ButtonProps) {
+export function LiveDemoButton({ isLoading, label, onClick }: ButtonProps) {
   return (
     <button
-      ref={ref}
       data-live-demo-button
       aria-busy={isLoading || undefined}
       className={cn(AREA_CLASS, "cursor-pointer max-lg:hidden noscript:hidden")}
