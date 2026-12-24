@@ -7,7 +7,7 @@ import { FooterPrivacyChoices } from "./footer-privacy-choices";
 
 import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository";
 import { MarketingContainer } from "@/components/marketing/marketing-container";
-import { AppImage } from "@/components/shared/themed-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { AppLink } from "@/components/shared/app-link";
 import { cn } from "@/core/utils/cn";
 import { isContentLocale } from "@/i18n/locale-registry";
@@ -46,7 +46,7 @@ export function FooterContent({
         <div className="flex flex-col gap-8 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-5">
             <AppLink aria-label={`${t("Common.imageAlt.logo")} ${t("UserAvatar.home")}`} href="/">
-              <AppImage
+              <ThemedImage
                 alt={t("Common.imageAlt.logo")}
                 className="h-[18px] w-auto"
                 height={23}

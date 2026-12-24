@@ -2,7 +2,7 @@ import { CheckCircle2, CornerDownRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Google, Linkedin, Whatsapp } from "@/components/icons/channel-icon";
-import { AppImage } from "@/components/shared/themed-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 
 import { UpsellPreviewFrame, UpsellPreviewTitle } from "./upsell-preview-frame";
 
@@ -59,7 +59,7 @@ export function UpsellInboxPreview({ className }: Props) {
 
       <div aria-hidden className="mx-1 mb-1 rounded-lg bg-card p-2.5 ring-1 ring-border-strong ring-inset">
         <span className="flex items-center gap-1.5 text-[11px] font-medium text-foreground">
-          <AppImage
+          <ThemedImage
             alt=""
             className="size-3.5 shrink-0 rounded-[3px]"
             height={14}

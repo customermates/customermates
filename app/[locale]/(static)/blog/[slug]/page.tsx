@@ -26,7 +26,7 @@ import { markdownBaseComponents } from "@/core/fumadocs/markdown-base-components
 import { generateMetadataFromMeta } from "@/core/fumadocs/metadata";
 import { getMDXComponents } from "@/core/fumadocs/mdx-components";
 import { ringOrder, selectRelatedSlugs } from "@/core/seo/related-selection";
-import { AppImage } from "@/components/shared/themed-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { articleSchema, breadcrumbListSchema } from "@/core/seo/schemas";
 import { formattingTagFor } from "@/i18n/locale-registry";
 import { enableStaticLocale } from "@/i18n/static-locale";
@@ -176,7 +176,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     </span>
 
                     <span className="flex items-center gap-2">
-                      <AppImage
+                      <ThemedImage
                         alt={t("ContactPage.form.founderName")}
                         className="size-4.5 min-h-4.5 min-w-4.5 shrink-0 rounded-full"
                         height={800}

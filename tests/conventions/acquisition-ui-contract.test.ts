@@ -94,7 +94,7 @@ describe("public acquisition UI contract", () => {
   it("keeps the contact form personal without adding another contact card", () => {
     const form = source("app/[locale]/(static)/contact/contact-form.tsx");
 
-    expect(form).toContain("<AppImage");
+    expect(form).toContain("<ThemedImage");
     expect(form).toContain('src="benjamin-wagner.png"');
     expect(form).toContain('sizes="48px"');
     expect(form).toContain("ContactPage.form.founderName");
@@ -271,7 +271,7 @@ describe("public acquisition UI contract", () => {
 
     const postCard = source("components/marketing/post-card.tsx");
     expect(postCard).toContain("mk-card mk-card-interactive");
-    expect(postCard).not.toContain("AppImage");
+    expect(postCard).not.toContain("ThemedImage");
     expect(postCard).not.toContain("placeholderLabel");
     expect(postCard).not.toContain("from-primary/25 via-primary/10");
   });

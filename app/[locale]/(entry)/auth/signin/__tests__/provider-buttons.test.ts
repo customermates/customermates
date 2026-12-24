@@ -34,7 +34,7 @@ vi.mock("@/app/stores/entry-store.provider", () => ({
   useEntryStore: () => ({ appMode: "self-hosted", signInStore: authStore, signUpStore: authStore }),
 }));
 vi.mock("@/components/shared/themed-image", () => ({
-  AppImage: ({ alt }: { alt: string }) => createElement("img", { alt, "data-provider-icon": "" }),
+  ThemedImage: ({ alt }: { alt: string }) => createElement("img", { alt, "data-provider-icon": "" }),
 }));
 vi.mock("@/components/forms/form-context", () => ({ AppForm: passthrough }));
 vi.mock("@/components/forms/form-input", () => ({ FormInput: () => null }));

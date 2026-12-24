@@ -19,7 +19,7 @@ vi.mock("@/components/ui/button", () => ({
   Button: ({ children, onClick: _onClick, ...props }: { children: ReactNode; onClick?: () => void }) =>
     createElement("button", props, children),
 }));
-vi.mock("@/components/shared/themed-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 vi.mock("@/core/errors/report-application-error", () => ({ runUserAction: vi.fn() }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({

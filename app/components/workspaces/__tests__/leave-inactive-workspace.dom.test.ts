@@ -23,7 +23,7 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/workspaces/actions", () => actions);
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
-vi.mock("@/components/shared/themed-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/plan-selection", () => ({
   PlanSelection: () => null,
 }));

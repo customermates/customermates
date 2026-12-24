@@ -29,7 +29,7 @@ vi.mock("next-intl", () => ({
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => harness.rootStore }));
 vi.mock("@/components/modal/use-navigation-guard", () => ({ useNavigationGuard: vi.fn() }));
-vi.mock("@/components/shared/themed-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 vi.mock("@/components/shared/app-link", () => ({
   AppLink: ({ href, children }: { href: string; children?: ReactNode }) => createElement("a", { href }, children),
 }));

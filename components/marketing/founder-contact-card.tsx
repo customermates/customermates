@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { AppImage } from "@/components/shared/themed-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { AppLink } from "@/components/shared/app-link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/core/utils/cn";
@@ -13,7 +13,7 @@ type Props = {
 function FounderIdentity({ subtitle }: { subtitle: string }) {
   return (
     <div className="flex items-center gap-3">
-      <AppImage
+      <ThemedImage
         aria-hidden
         alt=""
         className="size-9 shrink-0 rounded-lg"

@@ -6,7 +6,7 @@ import { cn } from "@/core/utils/cn";
 
 type Props = ComponentProps<typeof Image>;
 
-export function AppImage({ className, src, ...props }: Props) {
+export function ThemedImage({ className, src, ...props }: Props) {
   return (
     <>
       <Image

@@ -1,6 +1,6 @@
 import type { ComparisonColumn } from "@/components/marketing/responsive-comparison-table";
 
-import { AppImage } from "@/components/shared/themed-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { BRAND_NAME } from "@/core/config/brand";
 import { ResponsiveComparisonTable } from "@/components/marketing/responsive-comparison-table";
 import { MarketingSection } from "@/components/marketing/marketing-section";
@@ -33,7 +33,7 @@ export function ComparisonTable({ competitor2Name, competitorName, eyebrow, sect
       key: "source",
       label: BRAND_NAME,
       header: (
-        <AppImage
+        <ThemedImage
           alt={BRAND_NAME}
           className="mx-auto h-auto w-full max-w-[130px]"
           height={27}

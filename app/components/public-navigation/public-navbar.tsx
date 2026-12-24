@@ -9,7 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { usePathname } from "@/i18n/navigation";
 import { AppLink } from "@/components/shared/app-link";
-import { AppImage } from "@/components/shared/themed-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/shared/icon";
@@ -84,7 +84,7 @@ export function PublicNavbar({
   function renderHomeButton() {
     return (
       <AppLink aria-label={`${logoAlt} ${homeLabel}`} href="/" onNavigate={closeMenu}>
-        <AppImage
+        <ThemedImage
           alt=""
           className="h-[18px] w-auto object-contain select-none"
           height={23}

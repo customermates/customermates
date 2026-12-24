@@ -26,7 +26,7 @@ vi.mock("next-intl", () => ({
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({ workspacesStore: { current: harness.current, others: harness.others } }),
 }));
-vi.mock("@/components/shared/themed-image", () => ({ AppImage: () => null }));
+vi.mock("@/components/shared/themed-image", () => ({ ThemedImage: () => null }));
 
 import { InactiveCard } from "../inactive-card";
 

@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/core/utils/cn";
 
-import { AppImage } from "@/components/shared/themed-image";
+import { ThemedImage } from "@/components/shared/themed-image";
 
 type Props = {
   className?: string;
@@ -22,7 +22,7 @@ export default function SignInProviderButton({ className, providerId, label, isL
       variant="secondary"
       onClick={onClick}
     >
-      <AppImage
+      <ThemedImage
         alt=""
         className="mr-1 shrink-0 brightness-0 dark:invert"
         height={18}
