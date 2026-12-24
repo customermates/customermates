@@ -22,18 +22,17 @@ describe("public acquisition UI contract", () => {
   });
 
   it("uses the current marketing system for shared heroes and closing panels", () => {
-    const hero = source("components/marketing/page-hero.tsx");
+    const hero = source("components/marketing/marketing-hero.tsx");
     expect(hero).not.toContain("<GridPattern");
-    expect(hero).toContain('<div aria-hidden className="mk-hero-light" />');
+    expect(hero).toContain('<div aria-hidden className="mk-hero-light"');
     expect(hero).toContain("<MarketingContainer");
-    expect(hero).toContain('visual ? "mk-display" : "mk-hero max-w-[60rem]"');
+    expect(hero).toContain('visual ? "mk-display" : "mk-hero"');
     expect(hero).toContain("visual?: ReactNode");
+    expect(hero).toContain("{...CONSENT_KEEP_CLEAR}");
     expect(hero).not.toContain("WaveDecoration");
     expect(hero).not.toContain("var(--font-serif)");
-    expect(hero).toContain("type HeroWithoutActions");
-    expect(hero).toContain("function hasHeroActions");
-    expect(hero).toContain("<MarketingButton arrow href={actions.buttonLeftHref} size=\"lg\">");
-    expect(hero).toContain("{actions ? (");
+    expect(hero).toContain('<MarketingButton arrow href={primary.href} size="lg">');
+    expect(hero).toContain("{primary || secondary ? (");
 
     const button = source("components/marketing/marketing-button.tsx");
     expect(button).toContain('return href.startsWith("https://") || href.startsWith("http://");');
@@ -53,11 +52,13 @@ describe("public acquisition UI contract", () => {
 
   it("keeps retired public decoration code and assets out of every marketing shell", () => {
     for (const route of [
-      "app/[locale]/(static)/contact/page.tsx",
+      "app/[locale]/(static)/about/page.tsx",
       "app/[locale]/(static)/affiliate/page.tsx",
+      "app/[locale]/(static)/contact/page.tsx",
       "app/[locale]/(static)/help-and-feedback/page.tsx",
+      "app/[locale]/(static)/pricing/page.tsx",
     ]) {
-      expect(source(route), route).toContain("<PageHero");
+      expect(source(route), route).toMatch(/<(?:LandingHero|MarketingHero)\b/u);
     }
 
     const runtimeFiles = ["app", "components", "styles"].flatMap((directory) =>
@@ -73,9 +74,11 @@ describe("public acquisition UI contract", () => {
     expect(runtimeSource).not.toContain("wave-decoration");
     expect(runtimeSource).not.toContain("/decorations/");
     expect(runtimeSource).not.toContain("text-x-4xl");
+    expect(runtimeSource).not.toContain("data-page-hero");
 
     for (const retiredPath of [
       "app/[locale]/(static)/affiliate/components/affiliate-hero.tsx",
+      "components/marketing/page-hero.tsx",
       "components/marketing/wave-decoration.tsx",
       "public/decorations/elements.svg",
       "public/decorations/wave-1.svg",
