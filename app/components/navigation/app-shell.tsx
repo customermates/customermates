@@ -59,6 +59,11 @@ async function unlessForbidden<T>(load: () => Promise<T>, otherwise: T): Promise
   }
 }
 
+function reportSetupProgress(error: unknown): null {
+  ErrorReporter.captureException(error, { tags: { kind: "setup-progress" } });
+  return null;
+}
+
 async function loadSetupProgress(role: PermissionRole | null): Promise<SetupProgress | null> {
   const isConnected = (resource: Resource, load: () => Promise<unknown[]>) =>
     rolePermits(role, resource, Action.create)
@@ -67,14 +72,13 @@ async function loadSetupProgress(role: PermissionRole | null): Promise<SetupProg
 
   try {
     const [contacts, agentConnected, inboxConnected] = await Promise.all([
-      unwrapValidated(getGetContactsStepInteractor().invoke()),
+      unwrapValidated(getGetContactsStepInteractor().invoke()).catch(reportSetupProgress),
       isConnected(Resource.api, async () => (await getGetConnectedAppsInteractor().invoke()).data),
       isConnected(Resource.inboxMessages, () => unwrapValidated(getGetMyConnectedAccountsInteractor().invoke())),
     ]);
     return { contacts, agentConnected, inboxConnected };
   } catch (error) {
-    ErrorReporter.captureException(error, { tags: { kind: "setup-progress" } });
-    return null;
+    return reportSetupProgress(error);
   }
 }
 
