@@ -126,7 +126,7 @@ export function MessagesScrollContainer({
           setIsAwayFromLatest(!isNearBottom);
           topReachInFlight.current = false;
           setIsLoadingOlder(false);
-          if (restoreRegionFocus && !loadOlderButtonRef.current && focusLost()) el.focus({ preventScroll: true });
+          if (restoreRegionFocus && !loadOlderButtonRef.current && focusLost(el)) el.focus({ preventScroll: true });
         });
       })
       .catch(reportApplicationError);

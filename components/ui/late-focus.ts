@@ -1,13 +1,15 @@
-export function focusLost() {
+export function focusLost(target?: Element | null) {
   const active = document.activeElement;
-  return !active || active === document.body || !active.isConnected;
+  if (!active?.isConnected || active === document.body) return true;
+  return active.matches("[data-overlay-surface]") && active.contains(target ?? null);
 }
 
 export function lateFocus() {
   const before = document.activeElement;
   return (target: () => HTMLElement | null | undefined, options?: FocusOptions) => {
     requestAnimationFrame(() => {
-      if (focusLost() || document.activeElement === before) target()?.focus(options);
+      const next = target();
+      if (focusLost(next) || document.activeElement === before) next?.focus(options);
     });
   };
 }

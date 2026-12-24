@@ -25,6 +25,7 @@ export const domTestFiles = [
   "components/ui/__tests__/segmented-control.dom.test.tsx",
   "components/ui/__tests__/dropdown-menu.dom.test.tsx",
   "components/ui/__tests__/late-focus.dom.test.ts",
+  "components/ui/__tests__/overlay-focus-move.dom.test.tsx",
   "components/forms/__tests__/focus-first-invalid-field.dom.test.ts",
   "components/forms/__tests__/form-footer-actions.dom.test.ts",
   "components/forms/__tests__/form-textarea.dom.test.ts",

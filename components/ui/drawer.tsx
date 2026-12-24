@@ -16,6 +16,7 @@ import {
   OVERLAY_HEADER_ALIGNMENT_CLASS,
   OVERLAY_SCROLL_REGION,
 } from "./overlay-contract";
+import { letFocusMoveOn } from "./overlay-focus-move";
 
 function Drawer({ ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />;
@@ -59,6 +60,7 @@ function DrawerContent({
       <DrawerOverlay className={overlayClassName} />
 
       <DrawerPrimitive.Content
+        ref={letFocusMoveOn}
         className={cn(
           "group/drawer-content fixed z-50 flex h-auto flex-col overflow-hidden bg-background outline-none motion-reduce:animate-none!",
           "data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:max-h-(--sheet-block-budget) data-[vaul-drawer-direction=top]:rounded-b-lg data-[vaul-drawer-direction=top]:border-b",

@@ -197,7 +197,7 @@ function nextEditTarget(from: HTMLElement | null, backwards: boolean) {
   const selector = `:is([data-row-id="${CSS.escape(rowId)}"], [data-item-id="${CSS.escape(rowId)}"]) [data-inline-edit="${CSS.escape(id)}"]`;
   return () => {
     const target = scope.querySelector<HTMLElement>(selector);
-    if (!target) return;
+    if (!target || !focusLost(target)) return;
     if (target.hasAttribute("data-edit-in-place")) target.click();
     else target.focus();
   };
@@ -603,11 +603,7 @@ const InPlaceField = observer(function InPlaceField({
             restoreFocus.current =
               !activateNext && (focus === document.body || Boolean(focus && anchor.current?.contains(focus)));
             setEditing(false);
-            if (activateNext) {
-              requestAnimationFrame(() => {
-                if (focusLost()) activateNext();
-              });
-            }
+            if (activateNext) requestAnimationFrame(activateNext);
           }}
         />
       </span>

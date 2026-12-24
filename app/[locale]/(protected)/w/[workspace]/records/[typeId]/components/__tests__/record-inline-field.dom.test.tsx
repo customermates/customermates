@@ -16,8 +16,10 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions",
 vi.mock("../../../actions", () => ({ getRecordChoicesAction: vi.fn() }));
 
 import { RecordInlineField } from "../record-inline-field";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 const RECORD = "10000000-0000-4000-8000-000000000001";
+const NEXT_RECORD = "10000000-0000-4000-8000-000000000005";
 const TYPE = "10000000-0000-4000-8000-000000000002";
 const REMARKS = "10000000-0000-4000-8000-000000000003";
 const REFERENCE = "10000000-0000-4000-8000-000000000004";
@@ -42,6 +44,45 @@ let elsewhere: HTMLInputElement;
 let answerSave: (outcome: RecordFieldSaveOutcome) => void;
 const updateRecordField = vi.fn();
 
+function List({ fields, rows }: { fields: RecordFieldView[]; rows: string[] }) {
+  const items = rows.map(
+    (id) =>
+      ({
+        id,
+        ref: { typeId: TYPE, recordId: id },
+        version: 1,
+        fields: [],
+        files: [],
+        memberUsers: [],
+      }) as unknown as RecordRow,
+  );
+  const records = {
+    items,
+    selectedIds: new Set<string>(),
+    isItemSelectable: () => true,
+    type: { primaryFieldId: TYPE },
+    rootStore: { localeStore: { getTranslation: (key: string) => key } },
+    updateRecordField,
+  } as unknown as RecordsStore;
+  return (
+    <table data-slot="table">
+      <tbody>
+        {items.map((record) => (
+          <tr key={record.id} data-row-id={record.id}>
+            {fields.map((field) => (
+              <td key={field.id}>
+                <RecordInlineField field={field} record={record} records={records}>
+                  {field.label}
+                </RecordInlineField>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 const cell = (id: string) => document.querySelector<HTMLTextAreaElement>(`[data-in-place-editor="${id}"] textarea`);
 const edit = (id: string) => document.querySelector<HTMLButtonElement>(`[data-inline-edit="${id}"]`);
 const nextFrame = () => act(async () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
@@ -49,6 +90,11 @@ const nextFrame = () => act(async () => new Promise<void>((resolve) => requestAn
 function type(input: HTMLTextAreaElement | null, value: string) {
   Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(input, value);
   input?.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function writeRemarks() {
+  act(() => edit(REMARKS)?.click());
+  act(() => type(cell(REMARKS), "Call back on Monday"));
 }
 
 function press(key: string) {
@@ -74,45 +120,14 @@ beforeEach(() => {
         answerSave = resolve;
       }),
   );
-  const record = {
-    id: RECORD,
-    ref: { typeId: TYPE, recordId: RECORD },
-    version: 1,
-    fields: [],
-    files: [],
-    memberUsers: [],
-  } as unknown as RecordRow;
-  const records = {
-    items: [record],
-    selectedIds: new Set<string>(),
-    isItemSelectable: () => true,
-    type: { primaryFieldId: TYPE },
-    rootStore: { localeStore: { getTranslation: (key: string) => key } },
-    updateRecordField,
-  } as unknown as RecordsStore;
   const host = document.createElement("div");
   elsewhere = document.createElement("input");
   document.body.append(host, elsewhere);
   root = createRoot(host);
   act(() =>
-    root.render(
-      <table data-slot="table">
-        <tbody>
-          <tr data-row-id={RECORD}>
-            {[textField(REMARKS, "Remarks"), textField(REFERENCE, "Reference")].map((field) => (
-              <td key={field.id}>
-                <RecordInlineField field={field} record={record} records={records}>
-                  {field.label}
-                </RecordInlineField>
-              </td>
-            ))}
-          </tr>
-        </tbody>
-      </table>,
-    ),
+    root.render(<List fields={[textField(REMARKS, "Remarks"), textField(REFERENCE, "Reference")]} rows={[RECORD]} />),
   );
-  act(() => edit(REMARKS)?.click());
-  act(() => type(cell(REMARKS), "Call back on Monday"));
+  writeRemarks();
 });
 
 afterEach(() => {
@@ -136,6 +151,31 @@ describe("a list cell that is being edited", () => {
     expect(cell(REFERENCE)).not.toBeNull();
   });
 
+  it("goes on to the next row of a list in a sheet when the saved value takes its own row out of the list", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    const showInSheet = (...rows: string[]) =>
+      act(() =>
+        root.render(
+          <Sheet open>
+            <SheetContent aria-describedby={undefined}>
+              <SheetTitle>Without remarks</SheetTitle>
+
+              <List fields={[textField(REMARKS, "Remarks")]} rows={rows} />
+            </SheetContent>
+          </Sheet>,
+        ),
+      );
+    showInSheet(RECORD, NEXT_RECORD);
+    writeRemarks();
+    press("Tab");
+
+    showInSheet(NEXT_RECORD);
+    await finishSaving();
+
+    expect(cell(REMARKS)).not.toBeNull();
+    expect(document.activeElement).toBe(cell(REMARKS));
+  });
+
   it("leaves the focus in a field somebody has gone on to while the value is saved", async () => {
     press("Tab");
     act(() => elsewhere.focus());
@@ -145,6 +185,21 @@ describe("a list cell that is being edited", () => {
     expect(cell(REMARKS)).toBeNull();
     expect(cell(REFERENCE)).toBeNull();
     expect(document.activeElement).toBe(elsewhere);
+  });
+
+  it("leaves the focus in a record somebody opens while the value is saved", async () => {
+    press("Tab");
+    const drawer = document.createElement("div");
+    drawer.dataset.overlaySurface = "drawer";
+    drawer.tabIndex = -1;
+    document.body.append(drawer);
+    act(() => drawer.focus());
+
+    await finishSaving();
+
+    expect(cell(REMARKS)).toBeNull();
+    expect(cell(REFERENCE)).toBeNull();
+    expect(document.activeElement).toBe(drawer);
   });
 
   it("keeps the cursor while the value is saved with Enter and then stays on the cell", async () => {

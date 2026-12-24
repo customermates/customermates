@@ -583,6 +583,47 @@ async function writeNewName(files: Locator, name: string, next: string) {
   await files.page().keyboard.type(next);
 }
 
+test("goes on to the next field of the record drawer while a long text folds up and while a file gets its new name", async ({
+  page,
+  companyId,
+}) => {
+  const errors = collectPageErrors(page);
+  const typeId = await addDocumentsAndTexts(page, companyId, ["Remarks", "Place"]);
+  await page.goto(companyPath(companyId, `/records/${typeId}`));
+  await openRecordDetails(page, "Example organization");
+  const drawer = page.getByRole("dialog", { name: "Organization", exact: true });
+  const files = drawer.getByRole("group", { name: "Documents", exact: true });
+  const remarks = drawer.getByRole("textbox", { name: "Remarks", exact: true });
+  const place = drawer.getByRole("textbox", { name: "Place", exact: true });
+  const folded = drawer.getByRole("button", { name: "Edit Remarks", exact: true });
+
+  await remarks.click();
+  await page.keyboard.type(LONG_TEXT);
+  await place.click();
+  await page.keyboard.type("Berlin", { delay: 30 });
+  await expect(folded).toBeVisible();
+  await expect(place).toHaveValue("Berlin");
+
+  await folded.click();
+  await expect(remarks).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(folded).toBeVisible();
+  await expect(place).toBeFocused();
+
+  await uploadNotes(files);
+  await writeNewName(files, "notes.txt", "minutes");
+  await place.click();
+  await page.keyboard.type(" Mitte", { delay: 30 });
+  await expect(files.locator("[data-record-file-name]")).toHaveText("minutes.txt");
+  await expect(place).toHaveValue("Berlin Mitte");
+
+  await writeNewName(files, "minutes.txt", "agreement");
+  await page.keyboard.press("Enter");
+  await expect(files.locator("[data-record-file-name]")).toHaveText("agreement.txt");
+  await expect(files.locator("[data-record-file-name]")).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 test("keeps the cursor in a text field while a file gets its new name and while the record is being saved", async ({
   page,
   database,

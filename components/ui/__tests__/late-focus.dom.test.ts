@@ -51,6 +51,22 @@ describe("late focus", () => {
     expect(document.activeElement).toBe(elsewhere);
   });
 
+  it("leaves somebody alone who has opened an overlay meanwhile", async () => {
+    const [start, target] = [field(), field()];
+    start.focus();
+    const moveFocus = lateFocus();
+    const overlay = document.createElement("div");
+    overlay.dataset.overlaySurface = "sheet";
+    overlay.tabIndex = -1;
+    document.body.append(overlay);
+    overlay.focus();
+
+    moveFocus(() => target);
+    await nextFrame();
+
+    expect(document.activeElement).toBe(overlay);
+  });
+
   it("does nothing when there is no place to move to", async () => {
     const start = field();
     start.focus();
