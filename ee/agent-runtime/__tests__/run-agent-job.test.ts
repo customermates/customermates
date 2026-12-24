@@ -157,6 +157,26 @@ describe("running an agent job on the workspace's own key", () => {
     expect([...keys.rows.values()][0].lastUsedAt).toEqual(NOW);
   });
 
+  it("tells the model the day it is in the automation's time zone", async () => {
+    const { jobs, loop, rules, run } = await world();
+    rules.findRunUnscoped.mockResolvedValue({
+      rule: {
+        name: "Monthly report",
+        trigger: { kind: "schedule", cronExpression: "0 0 1 * *", timezone: "Europe/Berlin" },
+      },
+    });
+    const job = jobs.add({ runtime: "ownKey", sourceId: "00000000-0000-4000-8000-0000000000a1" });
+
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-31T23:00:00.000Z") });
+    try {
+      await run(job.id);
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(loop.mock.calls[0][0].system).toContain("Today is 2027-01-01.");
+  });
+
   it("leaves a job queued while five hosted jobs of the workspace run, and runs it once one of them is done", async () => {
     const { jobs, loop, run } = await world();
     const busy = Array.from({ length: AGENT_JOB_MAX_HOSTED_RUNNING_PER_WORKSPACE }, (_, index) =>

@@ -431,6 +431,7 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
       systemPrompt: agentSystemPromptParts({
         userName,
         locale,
+        timeZone: data.timeZone,
         surface,
         triggerEvent: routineTriggerEventOf(data.text),
         schemaDigest,
@@ -627,6 +628,7 @@ export class SendAgentMessageInteractor extends AuthenticatedInteractor<SendAgen
         userId: user.id,
         userName,
         locale,
+        ...(data.timeZone ? { timeZone: data.timeZone } : {}),
         appBaseUrl,
         workspaceSlug: user.company?.slug ?? null,
         pageRoute,

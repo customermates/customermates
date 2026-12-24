@@ -144,6 +144,7 @@ export type AgentTurnWorkflowPayload = {
   userId: string;
   userName: string;
   locale: string;
+  timeZone?: string;
   appBaseUrl: string;
   workspaceSlug?: string | null;
   pageRoute: string | null;
@@ -1063,6 +1064,7 @@ export async function runAgentTurn(payload: AgentTurnWorkflowPayload): Promise<v
       agentSystemPromptParts({
         userName: payload.userName,
         locale: payload.locale,
+        timeZone: payload.timeZone,
         surface,
         loadedToolsets: [...toolsets],
         schemaDigest: payload.schemaDigest ?? null,

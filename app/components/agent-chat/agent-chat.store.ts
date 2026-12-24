@@ -66,6 +66,7 @@ import { DataViewProposalSchema } from "@/core/data-view/data-view-proposal.sche
 import { rememberViewProposal } from "@/core/data-view/view-query-drafts";
 import { actionData, actionDataOrNull } from "@/core/utils/action-data";
 import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
+import { browserTimeZone } from "@/core/utils/time-zone";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
 import { BREAKPOINT_QUERY } from "@/hooks/use-media-query";
 
@@ -1613,6 +1614,7 @@ export class AgentChatStore extends BaseStore {
             contexts,
             pageContext: { route: pageRoute },
             locale: appLocaleOrDefault(this.rootStore.localeStore.locale),
+            timeZone: browserTimeZone(),
             retry: Boolean(options.retry),
           }),
         },

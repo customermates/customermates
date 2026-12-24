@@ -27,6 +27,10 @@ const reportApplicationErrorMock = vi.hoisted(() => vi.fn());
 const notifyWorkspaceChangedMock = vi.hoisted(() => vi.fn());
 
 vi.mock("../actions", () => actionsMock);
+vi.mock(import("@/core/utils/time-zone"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  browserTimeZone: () => "Pacific/Auckland",
+}));
 vi.mock("sonner", () => ({ toast: toastMock }));
 vi.mock("@/core/errors/report-application-error", () => ({
   isDemoEnvironment: () =>
@@ -735,6 +739,7 @@ describe("AgentChatStore", () => {
       text: "Update this view",
       contexts: [CONTACTS_VIEW_CONTEXT],
       pageContext: { route },
+      timeZone: "Pacific/Auckland",
     });
     expect(store.items).toContainEqual(
       expect.objectContaining({ kind: "user", text: "Update this view", contexts: [CONTACTS_VIEW_CONTEXT] }),
