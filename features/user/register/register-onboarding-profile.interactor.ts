@@ -1,11 +1,10 @@
 import type { AuthService } from "@/features/auth/auth.service";
-import type { Redirect } from "@/core/auth/auth-outcome";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { RegistrationAdAttribution } from "@/features/acquisition/ad-attribution.schema";
 import type { RegistrationSignupSource } from "@/features/acquisition/signup-source";
 import type { TemplateSlug } from "@/core/templates/template-slugs";
 import type { InviteTokenCookieRepo } from "@/features/company/invite-token-cookie.repo";
 import type { OnboardingIntentService } from "@/features/company/onboarding-intent.service";
-import type { Validated } from "@/core/validation/validation.utils";
 
 import { isRedirect, redirectTo } from "@/core/auth/auth-outcome";
 import { SystemInteractor } from "@/core/decorators/system-interactor.decorator";
@@ -37,7 +36,7 @@ export class RegisterOnboardingProfileInteractor {
   async invoke(
     data: RegisterOnboardingProfileData,
     context: RegistrationContext = {},
-  ): Promise<Awaited<Validated<RegisterUserResult>> | Redirect> {
+  ): ActionOutcome<RegisterUserResult> {
     const legacyToken = data.onboardingIntent === undefined ? await this.inviteTokenCookieRepo.read() : undefined;
     const onboardingIntent = await this.onboardingIntentService.resolve(data.onboardingIntent, legacyToken);
     if (onboardingIntent.status === "invalid") {

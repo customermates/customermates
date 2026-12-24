@@ -50,8 +50,8 @@ import {
 import { serializeResult, serializeTypedResult, settleActionResult } from "@/core/utils/action-result";
 import { redirect } from "next/navigation";
 import { appRedirectHref } from "@/features/auth/next/app-redirect";
-import { isRedirect, type Redirect } from "@/core/auth/auth-outcome";
-import { serializeInteractorFailure, type Validated } from "@/core/validation/validation.utils";
+import { isRedirect, type ActionOutcome } from "@/core/auth/auth-outcome";
+import { serializeInteractorFailure } from "@/core/validation/validation.utils";
 
 export async function checkRecordIdentityAction(input: CheckRecordIdentityInput) {
   return serializeResult(getCheckRecordIdentityInteractor().invoke(input));
@@ -105,7 +105,7 @@ export async function getRecordPresentationAction(typeId: string, params: GetQue
 export async function getRecordModelAction(typeIds?: string[]) {
   return serializeTypedResult(getGetRecordModelInteractor().invoke({ typeIds }));
 }
-async function serializeResultWithFailure<T>(result: Validated<T> | Promise<Awaited<Validated<T>> | Redirect>) {
+async function serializeResultWithFailure<T>(result: ActionOutcome<T>) {
   const resolved = await settleActionResult(result);
   if (isRedirect(resolved)) redirect(await appRedirectHref(resolved.redirect));
   if (resolved.ok) return resolved;

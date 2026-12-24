@@ -1,6 +1,5 @@
-import type { Redirect } from "@/core/auth/auth-outcome";
+import type { ActionOutcome } from "@/core/auth/auth-outcome";
 import type { RouteGuardService } from "@/features/auth/route-guard.service";
-import type { Validated } from "@/core/validation/validation.utils";
 import type { DiscoveryAnswerRepo } from "./discovery-answer.repo";
 
 import { z } from "zod";
@@ -27,7 +26,7 @@ export class RecordDiscoveryAnswerInteractor {
   ) {}
 
   @Validate(Schema)
-  async invoke(data: RecordDiscoveryAnswerData): Promise<Awaited<Validated<{ recorded: boolean }>> | Redirect> {
+  async invoke(data: RecordDiscoveryAnswerData): ActionOutcome<{ recorded: boolean }> {
     if (env.APP_MODE !== "cloud") return { ok: true as const, data: { recorded: false } };
     const resolution = await this.routeGuardService.resolveAccountState();
     if (resolution.state !== "onboarding") return redirectTo(accountStateRedirect(resolution.state) ?? "/");
