@@ -6834,7 +6834,7 @@
     "ruleEngine": "Automatización",
     "rulesTitle": "Reglas de seguimiento",
     "searchLabel": "Buscar plantillas",
-    "searchPlaceholder": "Buscar por tarea o profesión",
+    "searchPlaceholder": "Tarea o profesión",
     "sourceChecked": "Comprobado el {date}",
     "sourcesLead": "La práctica en la que se basa esta plantilla procede de estas páginas.",
     "sourcesTitle": "Fuentes",

@@ -6834,7 +6834,7 @@
     "ruleEngine": "Automatisation",
     "rulesTitle": "Règles de relance",
     "searchLabel": "Rechercher un modèle",
-    "searchPlaceholder": "Rechercher par métier ou profession",
+    "searchPlaceholder": "Métier ou profession",
     "sourceChecked": "Vérifié le {date}",
     "sourcesLead": "La pratique derrière ce modèle vient de ces pages.",
     "sourcesTitle": "Sources",
