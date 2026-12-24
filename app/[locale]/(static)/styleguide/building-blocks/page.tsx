@@ -144,7 +144,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
       </MarketingSection>
 
       <MarketingSection
-        description="SectionHeader opens every section: optional eyebrow, a two-tone title split at the first full stop, and a lede. MarketingSection renders it when given a title."
+        description="SectionHeader opens every section: optional eyebrow, a two-tone title split at the first full stop, and a lede. MarketingSection renders it when given a title. Right below the head of a page the space above a section goes: spaceTop is small before cards and none before a list."
         eyebrow="components/marketing/section-header.tsx"
         id="section-header"
         title="Section header. Ink, then grey."

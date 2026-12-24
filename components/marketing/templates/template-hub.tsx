@@ -66,7 +66,7 @@ export async function TemplatesHub({ locale }: { locale: string }) {
         title={t("hubTitle")}
       />
 
-      <MarketingSection className="mk-section-tight" id="templates">
+      <MarketingSection className="mk-section-tight" id="templates" spaceTop="small">
         <TemplateGallery
           families={familyIds.map((id) => ({ id, label: families[id] ?? id }))}
           items={items}

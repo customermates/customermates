@@ -15,7 +15,7 @@ export function PostGridShell({ children, hero }: Props) {
     <div className="flex w-full flex-col items-center">
       <LandingHero hero={hero} />
 
-      <MarketingSection className="mk-section-tight">
+      <MarketingSection className="mk-section-tight" spaceTop="small">
         <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-hub-results="">
           {children}
         </div>
