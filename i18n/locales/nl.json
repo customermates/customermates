@@ -1019,7 +1019,7 @@
     "unnamed": "Naamloos"
   },
   "AuditLog": {
-    "emptyBody": "Elke wijziging in records, instellingen en datamodel verschijnt hier, met wie die heeft gedaan en wanneer.",
+    "emptyBody": "Elke wijziging in records, instellingen en datamodel verschijnt hier, met wie die heeft aangebracht en wanneer.",
     "emptyTitle": "Nog geen wijzigingen"
   },
   "AuthMethods": {
