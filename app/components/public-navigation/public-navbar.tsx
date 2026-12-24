@@ -23,6 +23,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeSwitcher } from "@/components/shared/theme-switcher";
 import { cn } from "@/core/utils/cn";
 import { HeaderTrialLink } from "./header-trial-link";
@@ -275,10 +276,7 @@ export function PublicNavbar({
             renderAccountMenu()
           ) : (
             <>
-              <span
-                aria-hidden
-                className="hidden size-8 animate-pulse rounded-lg bg-muted [[data-session-hint]_&]:block"
-              />
+              <Skeleton aria-hidden className="hidden size-8 rounded-lg [[data-session-hint]_&]:block" />
 
               {hasDesktopActions ? (
                 <div className="flex items-center gap-1 [[data-session-hint]_&]:hidden" data-public-nav-actions="">
