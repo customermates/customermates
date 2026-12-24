@@ -113,8 +113,9 @@
                 "target": "./features"
               },
               {
+                "except": ["./emails"],
                 "from": "./components",
-                "message": "features/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "message": "features/ must not import from components/, except the mail templates in components/emails. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
                 "target": "./features"
               }
             ]
@@ -136,8 +137,9 @@
                 "target": "./ee"
               },
               {
+                "except": ["./emails"],
                 "from": "./components",
-                "message": "ee/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "message": "ee/ must not import from components/, except the mail templates in components/emails. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
                 "target": "./ee"
               }
             ]
@@ -229,23 +231,17 @@
     },
     {
       "files": [
-        "features/auth/auth.service.ts",
         "features/command-palette/search-catalog-corpus.ts",
         "features/command-palette/search-command-catalog.interactor.ts",
-        "features/company/invite-users-by-email.interactor.ts",
-        "features/contact/send-contact-inquiry.interactor.ts",
         "features/data-transfer/spreadsheet/spreadsheet-conversion.ts",
         "features/docs/app-links.ts",
-        "features/feedback/feedback.creator.ts",
         "features/mcp-tools/untrusted-record-content.ts",
         "features/messaging/message-body.tsx",
-        "features/notifications/email-notification-mailer.ts",
         "features/records/record-write.service.ts",
         "features/wiki/wiki-content.ts",
         "features/wiki/wiki-link-targets.ts",
         "features/wiki/wiki-markdown-links.ts",
-        "features/wiki/wiki.schema.ts",
-        "features/workspace/remove-workspace-member.interactor.ts"
+        "features/wiki/wiki.schema.ts"
       ],
       "rules": {
         "import/no-restricted-paths": [
@@ -270,8 +266,9 @@
           {
             "zones": [
               {
+                "except": ["./emails"],
                 "from": "./components",
-                "message": "ee/ must not import from components/. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
+                "message": "ee/ must not import from components/, except the mail templates in components/emails. Dependencies point from app to components to features and ee to core (docs/engineering/architecture.md, Dependency direction).",
                 "target": "./ee"
               }
             ]
@@ -281,17 +278,8 @@
     },
     {
       "files": [
-        "ee/calendar/booking-mailer.ts",
         "ee/command-resolver/resolve-command.interactor.ts",
-        "ee/lifecycle/deactivate-users-after-subscription-grace-period.interactor.ts",
-        "ee/lifecycle/send-legal-document-notices.interactor.ts",
-        "ee/lifecycle/send-trial-extension-offer.interactor.ts",
-        "ee/lifecycle/send-welcome-and-demo.interactor.ts",
-        "ee/messaging/connect/delete-accounts-for-plan.interactor.ts",
         "ee/messaging/provider-icon.ts",
-        "ee/subscription/process-lemon-squeezy-webhook.interactor.ts",
-        "ee/subscription/sync-free-plan-pauses.interactor.ts",
-        "ee/subscription/unrecorded-subscription-check.ts",
         "ee/workspace-setup/workspace-setup-wire.ts"
       ],
       "rules": {
