@@ -73,7 +73,7 @@ function LandingCaptureWindow({ alt, capture, locale }: { alt: string; capture: 
         mobileName && "max-sm:max-w-[19rem]",
       )}
     >
-      <ProductWindow className={mobileName ? "max-sm:rounded-[1.6rem]" : undefined}>
+      <ProductWindow phoneShaped={Boolean(mobileName)}>
         <HomepageCaptureImage
           alt={alt}
           locale={contentLocaleOrDefault(locale)}

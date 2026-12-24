@@ -7,12 +7,13 @@ type FrameProps = {
   className?: string;
 };
 
-export function ProductWindow({ children, className }: FrameProps) {
+export function ProductWindow({ children, className, phoneShaped }: FrameProps & { phoneShaped?: boolean }) {
   return (
     <div
       data-homepage-window
       className={cn(
         "relative overflow-hidden rounded-xl bg-sidebar shadow-[0_2px_8px_-2px_rgb(0_0_0/0.08),0_32px_80px_-32px_rgb(0_0_0/0.35)] ring-1 ring-foreground/10 dark:shadow-[0_2px_8px_-2px_rgb(0_0_0/0.5),0_40px_110px_-36px_rgb(0_0_0/0.9)]",
+        phoneShaped && "max-sm:rounded-[1.6rem]",
         className,
       )}
     >
