@@ -2510,6 +2510,22 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   justify-content: flex-start;
 }
 
+/* phones: every fact has a line of its own, so no line starts with a dot */
+@media (max-width: 39.99rem) {
+  .homepage-hero-assurances {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .homepage-hero-assurances[data-align="start"] {
+    align-items: flex-start;
+  }
+
+  .homepage-hero-assurances > li + li::before {
+    content: none;
+  }
+}
+
 .mk-hero-footnotes p,
 .mk-hero-footnotes ul,
 .mk-hero-footnotes div {

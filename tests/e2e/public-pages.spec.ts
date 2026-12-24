@@ -252,6 +252,34 @@ function isFormerThirdPartyHost(url: string) {
   return FORMER_THIRD_PARTY_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`));
 }
 
+test.describe("short facts under the buttons of a page", () => {
+  test("start no line with a separator on a phone", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 390, height: 844 });
+      for (const path of ["/", "/pricing"]) {
+        await page.goto(publicPath(path));
+        const facts = page.locator(".homepage-hero-assurances > li");
+        await expect(facts).toHaveCount(3);
+        const dotted = await facts.evaluateAll((items) =>
+          items
+            .filter((item, index) => {
+              const previous = items[index - 1]?.getBoundingClientRect();
+              const startsLine = item.getBoundingClientRect().top !== previous?.top;
+              return startsLine && getComputedStyle(item, "::before").content !== "none";
+            })
+            .map((item) => item.textContent),
+        );
+        expect(dotted, path).toEqual([]);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("public page third parties", () => {
   test("a plain homepage visit requests no affiliate script and no outside badge or flag image", async ({
     browser,
