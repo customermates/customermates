@@ -1,5 +1,6 @@
 import type { AppMode } from "@/core/config/environment";
 import type { BaseModalStore } from "@/core/base/base-modal.store";
+import type { PublicFormTabActions } from "@/components/public-form/public-form-tab.store";
 
 import { CompanyInviteModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/company-invite/company-invite-modal.store";
 import { InviteByEmailStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/company-invite/invite-by-email.store";
@@ -93,12 +94,55 @@ import {
   getIncomingWebhooksAction,
   manageIncomingWebhookAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/incoming-webhook-actions";
-import { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction } from "@/app/actions";
 import {
+  deleteDataViewAction,
+  getDataViewShareOptionsAction,
+  getFormAutomationRulesAction,
+  getPublicFormEditorAction,
+  hideSharedDataViewAction,
+  managePublicLinkAction,
+  saveDataViewStateAction,
+  selectDataViewAction,
+  shareDataViewAction,
+  upsertDataViewAction,
+  upsertP13nAction,
+  upsertPublicFormAction,
+} from "@/app/actions";
+import {
+  getCalendarsAction,
+  getConnectedAccountsAction,
+  getMessagingFilterOptionsAction,
+  resolveCalendarOptionsAction,
+} from "@/app/[locale]/(protected)/actions";
+import {
+  getOperatorWorkspacesAction,
+  getOperatorWorkspaceTagsAction,
+} from "@/app/[locale]/(protected)/operator/actions";
+import {
+  getIdentityRecordChoicesAction,
+  getMessagingThreadAction,
+  getMessagingThreadsAction,
+} from "@/app/[locale]/(protected)/w/[workspace]/inbox/actions";
+import {
+  cancelRecordOperationAction,
   getRecordActivityPresentationAction,
   getRecordActivitiesAction,
+  getRecordChoicesAction,
+  getRecordNavigationAction,
+  getRecordOperationAction,
+  getRecordPresentationAction,
   getTrashedRecordActivitiesAction,
+  resumeRecordOperationAction,
 } from "@/app/[locale]/(protected)/w/[workspace]/records/actions";
+import { createApiKeyAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/actions";
+import {
+  getUsersAction,
+  getWebhooksAction,
+  resolveUserOptionsAction,
+  resolveWebhookOptionsAction,
+} from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
+import { getWikiHomepageSetupStateAction } from "@/app/[locale]/(protected)/w/[workspace]/wiki/actions";
+import { resolveSearchReferencesAction } from "@/app/components/global-search/actions";
 
 type ComposedRootStore = RootStore;
 
@@ -110,7 +154,47 @@ declare module "@/core/stores/root.store" {
 export class RootStore {
   private readonly modalStores = new Set<BaseModalStore<any>>();
   public readonly navigationGuard = new NavigationGuardController();
-  public readonly dataViewActions = { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction };
+  public readonly apiKeyActions = { createApiKeyAction };
+  public readonly dataViewActions = {
+    deleteDataViewAction,
+    getDataViewShareOptionsAction,
+    hideSharedDataViewAction,
+    managePublicLinkAction,
+    saveDataViewStateAction,
+    selectDataViewAction,
+    shareDataViewAction,
+    upsertDataViewAction,
+  };
+  public readonly filterOptionActions = {
+    getCalendarsAction,
+    getConnectedAccountsAction,
+    getIdentityRecordChoicesAction,
+    getMessagingFilterOptionsAction,
+    getMessagingThreadAction,
+    getMessagingThreadsAction,
+    getOperatorWorkspacesAction,
+    getOperatorWorkspaceTagsAction,
+    getRecordNavigationAction,
+    getUsersAction,
+    getWebhooksAction,
+    resolveCalendarOptionsAction,
+    resolveSearchReferencesAction,
+    resolveUserOptionsAction,
+    resolveWebhookOptionsAction,
+  };
+  public readonly p13nActions = { upsertP13nAction };
+  public readonly publicFormActions: PublicFormTabActions = {
+    loadEditor: (typeId) => getPublicFormEditorAction({ typeId }),
+    save: (input) => upsertPublicFormAction(input),
+    loadRules: () => getFormAutomationRulesAction(),
+  };
+  public readonly recordActions = {
+    cancelRecordOperationAction,
+    getRecordChoicesAction,
+    getRecordOperationAction,
+    getRecordPresentationAction,
+    resumeRecordOperationAction,
+  };
   public readonly recordActivityActions = {
     getRecordActivitiesAction,
     getRecordActivityPresentationAction,
@@ -130,6 +214,7 @@ export class RootStore {
     updateAgentRunnerAction,
   };
   public readonly incomingWebhookActions = { getIncomingWebhooksAction, manageIncomingWebhookAction };
+  public readonly wikiActions = { getWikiHomepageSetupStateAction };
 
   private _apiKeysStore?: ApiKeysStore;
   private _connectedAppsStore?: ConnectedAppsStore;

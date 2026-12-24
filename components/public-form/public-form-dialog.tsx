@@ -8,8 +8,8 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { DiscardChangesDialog } from "@/components/modal/confirm-dialog";
+import { useRootStore } from "@/core/stores/root-store.provider";
 
-import { publicFormTabActions } from "./public-form-actions-adapter";
 import { PublicFormTab } from "./public-form-tab";
 import { PublicFormTabStore } from "./public-form-tab.store";
 
@@ -21,7 +21,8 @@ type Props = {
 
 export const PublicFormDialog = observer(function PublicFormDialog({ typeId, listLabel, onClose }: Props) {
   const t = useTranslations();
-  const store = useMemo(() => new PublicFormTabStore(typeId, publicFormTabActions), [typeId]);
+  const { publicFormActions } = useRootStore();
+  const store = useMemo(() => new PublicFormTabStore(typeId, publicFormActions), [publicFormActions, typeId]);
   const [confirming, setConfirming] = useState(false);
   const title = t("PublicForm.dialog.title", { list: listLabel });
 

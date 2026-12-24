@@ -64,16 +64,6 @@ vi.mock("@/core/stores/root-store.provider", () => ({
   }),
 }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
-vi.mock("@/app/actions", () => ({
-  deleteDataViewAction: (...args: unknown[]) => {
-    harness.calls.push("deleteDataViewAction");
-    return harness.deleteDataViewAction(...args);
-  },
-  upsertDataViewAction: (...args: unknown[]) => {
-    harness.calls.push("upsertDataViewAction");
-    return harness.upsertDataViewAction(...args);
-  },
-}));
 vi.mock("@/components/modal/hooks/use-delete-confirmation", () => ({
   useDeleteConfirmation: () => ({
     showConfirmation: (notice: { message: string; details: string[] }) => harness.notices.push(notice),
@@ -180,6 +170,17 @@ const OPEN = view({ id: "v-b", name: "Open deals", position: 1 });
 const CLOSING = view({ id: "v-c", name: "Closing", position: 2, state: { hiddenColumns: ["email"] } });
 const VIEWS = [ADA, OPEN, CLOSING];
 
+const dataViewActions = {
+  deleteDataViewAction: (...args: unknown[]) => {
+    harness.calls.push("deleteDataViewAction");
+    return harness.deleteDataViewAction(...args);
+  },
+  upsertDataViewAction: (...args: unknown[]) => {
+    harness.calls.push("upsertDataViewAction");
+    return harness.upsertDataViewAction(...args);
+  },
+};
+
 function store(overrides: Partial<BaseDataViewStore<Item>> = {}): BaseDataViewStore<Item> {
   const fake: Record<string, any> = {
     activeViewKey: ALL_VIEW_KEY,
@@ -201,6 +202,7 @@ function store(overrides: Partial<BaseDataViewStore<Item>> = {}): BaseDataViewSt
       harness.calls.push("refresh");
       return Promise.resolve();
     }),
+    rootStore: { dataViewActions },
     searchTerm: "",
     sortDescriptor: undefined,
     viewMode: "table",

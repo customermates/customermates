@@ -21,7 +21,9 @@ vi.mock("next-intl", () => ({
     values ? `${key}:${JSON.stringify(values)}` : key,
 }));
 vi.mock("@/hooks/use-media-query", () => ({ useIsWiderThan: () => harness.wide }));
-vi.mock("@/components/public-form/public-form-actions-adapter", () => ({ publicFormTabActions: harness.actions }));
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ publicFormActions: harness.actions }),
+}));
 vi.mock("@/components/public-form/public-form-tab", () => ({
   PublicFormTab: ({ store, onClose }: { store: unknown; onClose: () => void }) => {
     harness.store = store;

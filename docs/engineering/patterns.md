@@ -36,7 +36,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | A REST route reads the body with `mapRequestJsonError`, invokes, answers a failure with `interactorFailureResponse` and everything unexpected with `handleError`. | `app/api/v1/webhooks/route.ts` | `rest-openapi-coverage`, `request-interactor-validation` |
 | All REST operations of a feature are described in one `<feature>.openapi.ts`, because they are read together. Only a description that would grow beyond 500 lines is split, by resource, as in `features/records/`. | `features/webhook/webhook.openapi.ts` | `openapi-colocation` |
 | An MCP tool calls the same interactor as the page and the route. | `features/mcp-tools/webhook.mcp-tools.ts` | `mcp-docs-fidelity`, `mcp-tool-descriptions` |
-| Exactly one decorator on the class says who may call it: `@TenantInteractor`, `@SystemInteractor`, `@OperatorInteractor` or `@OperatorReadInteractor`. | `features/webhook/get-webhooks.interactor.ts` | `interactor-error-contract`, `operator-access-boundary` |
+| Exactly one decorator on the class says who may call it: `@TenantInteractor`, `@SystemInteractor`, `@OperatorInteractor` or `@OperatorReadInteractor`. The checks in `core` that run inside another interactor carry none. | `features/webhook/get-webhooks.interactor.ts` | `interactor-error-contract`, `operator-access-boundary` |
 | Input from outside passes a Zod schema on the method: `@Validate` for a read, `@Write` for a change. | `features/webhook/upsert-webhook.interactor.ts` | `request-interactor-validation` |
 | A check that needs the database is a `precheck` and answers with the path of the field, so the form shows it there. | `features/webhook/upsert-webhook.interactor.ts` | review |
 | The answer passes an output schema: `@ValidateOutput`, or `output` in `@Write`. | `features/webhook/get-webhooks.interactor.ts` | `interactor-error-contract` |
@@ -127,7 +127,9 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 Fill says which plane, a border says where it ends, a thin wash says state. Colour is the brand or a status, never decoration. Tokens, variants and the marketing visual system are described in [Frontend engineering](./frontend.md#design-system).
 
 - Three planes: canvas, page, raised. Nothing one can press is darker at rest than the surface under it; darker means disabled.
+- Under the pointer: the hover wash. A control with a ground of its own keeps it and takes the wash on top (`bg-secondary-hover`, `bg-background-hover`, `bg-input-background-hover`, `bg-card-hover`); one without takes `bg-hover`. Never the wash in place of the ground.
 - Text in a status colour uses the text colour of that status. `text-destructive` does so by itself; the others are `text-success-soft-foreground`, `text-warning-soft-foreground` and `text-info-soft-foreground`. The signal colours are for icons and fills.
+- Sizes, corners, shadows and layers are a step of the scale (`w-88`, `text-micro`) or a token. A number in square brackets needs a reason in the pull request.
 - One main button per view (`default`), neutral ones `secondary`, in bars `ghost`, in text `link`. Red is for the final delete, as an outline on the button that asks first, never for the way back from an error page.
 - On a phone at most two buttons stand beside the title of the page, the others in the menu "More actions", in the same order. `components/shared/top-bar-action-buttons.tsx` sees to that when a page hands its actions over as data.
 - New code never builds a button, field, table, dialog or menu by hand where a shared part exists.

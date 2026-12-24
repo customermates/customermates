@@ -7,11 +7,10 @@ import { createRoot } from "react-dom/client";
 import { Share2 } from "lucide-react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const harness = vi.hoisted(() => ({
-  loadEditor: vi.fn(),
-  copy: vi.fn(),
-  refresh: vi.fn(),
-}));
+const harness = vi.hoisted(() => {
+  const loadEditor = vi.fn();
+  return { loadEditor, publicFormActions: { loadEditor }, copy: vi.fn(), refresh: vi.fn() };
+});
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, unknown>) =>
@@ -25,8 +24,8 @@ vi.mock("@/core/errors/report-application-error", () => ({
   reportApplicationError: vi.fn(),
   runUserAction: (action: () => unknown) => action(),
 }));
-vi.mock("@/components/public-form/public-form-actions-adapter", () => ({
-  publicFormTabActions: { loadEditor: harness.loadEditor },
+vi.mock("@/core/stores/root-store.provider", () => ({
+  useRootStore: () => ({ publicFormActions: harness.publicFormActions }),
 }));
 vi.mock("@/components/public-form/public-form-dialog", () => ({
   PublicFormDialog: ({ typeId, listLabel, onClose }: { typeId: string; listLabel: string; onClose: () => void }) =>
@@ -36,7 +35,6 @@ vi.mock("@/components/public-form/public-form-dialog", () => ({
       listLabel,
     ),
 }));
-vi.mock("@/app/actions", () => ({}));
 vi.mock("../share-view-dialog", () => ({
   ShareViewDialog: ({
     view,
