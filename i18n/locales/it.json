@@ -460,9 +460,9 @@
             "running": "Creazione di un widget della dashboard"
           },
           "delete": {
-            "done": "Widget della dashboard rimosso",
-            "error": "Impossibile rimuovere il widget della dashboard",
-            "running": "Rimozione del widget della dashboard"
+            "done": "Widget della dashboard eliminato",
+            "error": "Impossibile eliminare il widget della dashboard",
+            "running": "Eliminazione del widget della dashboard"
           },
           "read": {
             "done": "Widget della dashboard controllati",
