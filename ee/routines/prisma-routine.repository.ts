@@ -15,7 +15,6 @@ import type { PauseRoutineRepo } from "./pause-routine.repo";
 import type { ReconcileRoutineRunsRepo } from "./reconcile-routine-runs.repo";
 import type { ReleaseOwnerRoutinesRepo } from "./release-owner-routines.repo";
 import type { RoutineRunPage } from "./routine-history";
-import { encodeRoutineRunCursor, type RoutineRunCursor } from "./routine-run-cursor";
 import type { RoutineDto, RoutineRunDto } from "./routine.schema";
 import type { RunRoutineNowRepo } from "./run-routine-now.repo";
 import type { StartRoutineRunRepo } from "./start-routine-run.repo";
@@ -49,6 +48,7 @@ import { FilterFieldKey } from "@/core/types/filter-field-key";
 import { FILTER_FIELD_DEFAULT_OPERATORS } from "@/core/types/filter-field-operators";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 import { HOUR_MS } from "@/core/utils/date";
+import { encodeDateIdCursor, type DateIdCursor } from "@/core/utils/date-id-cursor";
 import { isAgentTurnStopReason } from "@/ee/agent-chat/agent-turn-request";
 import type { RecordEventSubscriptionRepo } from "@/features/records/record-event-subscription.repo";
 import { userAccessWhere } from "@/features/user/user-access";
@@ -493,7 +493,7 @@ export class PrismaRoutineRepo
     return new Map(rows.map((row) => [row.routineId, row._count._all]));
   }
 
-  async getRoutineRuns(routineId: string, limit: number, decoded: RoutineRunCursor | null): Promise<RoutineRunPage> {
+  async getRoutineRuns(routineId: string, limit: number, decoded: DateIdCursor | null): Promise<RoutineRunPage> {
     const rows = await this.prisma.routineRun.findMany({
       where: {
         routineId,
@@ -558,8 +558,7 @@ export class PrismaRoutineRepo
 
     return {
       runs,
-      nextCursor:
-        rows.length > limit && last ? encodeRoutineRunCursor({ createdAt: last.createdAt, id: last.id }) : null,
+      nextCursor: rows.length > limit && last ? encodeDateIdCursor({ createdAt: last.createdAt, id: last.id }) : null,
     };
   }
 

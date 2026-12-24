@@ -1,11 +1,9 @@
-export type AgentJobCursor = { createdAt: Date; id: string };
+export type DateIdCursor = { createdAt: Date; id: string };
 
-export type AgentJobCursorOutcome = { valid: true; cursor: AgentJobCursor | null } | { valid: false };
+type DateIdCursorOutcome = { valid: true; cursor: DateIdCursor | null } | { valid: false };
 
-export function encodeAgentJobCursor(cursor: AgentJobCursor) {
-  return Buffer.from(JSON.stringify({ createdAt: cursor.createdAt.toISOString(), id: cursor.id }), "utf8").toString(
-    "base64url",
-  );
+export function encodeDateIdCursor({ createdAt, id }: DateIdCursor): string {
+  return Buffer.from(JSON.stringify({ createdAt: createdAt.toISOString(), id }), "utf8").toString("base64url");
 }
 
 function parseCursorJson(cursor: string): unknown {
@@ -16,7 +14,7 @@ function parseCursorJson(cursor: string): unknown {
   }
 }
 
-export function decodeAgentJobCursor(cursor: string | null | undefined): AgentJobCursorOutcome {
+export function decodeDateIdCursor(cursor: string | null | undefined): DateIdCursorOutcome {
   if (!cursor) return { valid: true, cursor: null };
 
   const value = parseCursorJson(cursor);

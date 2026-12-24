@@ -11,7 +11,7 @@ import type {
   StoredAutomationRuleRun,
 } from "../automation-rule.repo";
 import type { RuleRecordTrigger } from "../automation-record-trigger";
-import type { AutomationRunCursor } from "../automation-run-cursor";
+import type { DateIdCursor } from "@/core/utils/date-id-cursor";
 
 import { AutomationRuleRepo } from "../automation-rule.repo";
 
@@ -99,7 +99,7 @@ export class FakeAutomationRuleRepo extends AutomationRuleRepo {
     return Promise.resolve([...this.rules.values()].filter((rule) => rule.enabled && rule.id !== excludeId).length);
   }
 
-  findRuns(args: { ruleId: string; cursor: AutomationRunCursor | null; limit: number }) {
+  findRuns(args: { ruleId: string; cursor: DateIdCursor | null; limit: number }) {
     const { cursor } = args;
     return Promise.resolve(
       [...this.runs.values()]

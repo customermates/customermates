@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { PlanRulePauseRepo } from "@/ee/subscription/plan-rule-pause.repo";
 import type { RecordEventSubscriptionRepo } from "@/features/records/record-event-subscription.repo";
 import type { RuleRecordTrigger } from "./automation-record-trigger";
-import type { AutomationRunCursor } from "./automation-run-cursor";
+import type { DateIdCursor } from "@/core/utils/date-id-cursor";
 import type {
   AutomationDateCandidate,
   AutomationOutboundWebhook,
@@ -195,7 +195,7 @@ export class PrismaAutomationRuleRepo
     });
   }
 
-  findRuns(args: { ruleId: string; cursor: AutomationRunCursor | null; limit: number }) {
+  findRuns(args: { ruleId: string; cursor: DateIdCursor | null; limit: number }) {
     const { cursor } = args;
     return this.prisma.automationRuleRun.findMany({
       where: {

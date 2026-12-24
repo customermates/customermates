@@ -1,6 +1,6 @@
 import type { AgentJobStatus, AgentRuntime, Prisma } from "@/generated/prisma";
 import type { AgentJobFinishedStatus } from "./agent-job.schema";
-import type { AgentJobCursor } from "./agent-job-cursor";
+import type { DateIdCursor } from "@/core/utils/date-id-cursor";
 
 export type StoredAgentJob = {
   id: string;
@@ -54,7 +54,7 @@ export type AgentJobFilter = {
   status?: AgentJobStatus[];
   sourceKind?: string;
   sourceId?: string;
-  cursor: AgentJobCursor | null;
+  cursor: DateIdCursor | null;
   limit: number;
 };
 
