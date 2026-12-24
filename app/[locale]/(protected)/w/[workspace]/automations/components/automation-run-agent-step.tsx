@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { agentJobErrorLabel, agentJobStatusLabel } from "@/components/agent-jobs/agent-job-labels";
 import { AGENT_JOB_STATUS_CHIP_COLOR } from "@/components/agent-jobs/agent-job-status-color";
 import { AgentJobTranscript } from "@/components/agent-jobs/agent-job-transcript";
-import { getAgentJobAction } from "@/components/agent-keys/agent-key-actions";
+import { getAgentJobAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-key-actions";
 import { AppChip } from "@/components/chip/app-chip";
 import { Spinner } from "@/components/ui/spinner";
 import { reportApplicationError } from "@/core/errors/report-application-error";

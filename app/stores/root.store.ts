@@ -80,17 +80,17 @@ import {
   refreshAgentProviderKeysAction,
   saveAgentProviderKeyAction,
   testAgentProviderKeyAction,
-} from "@/components/agent-keys/agent-key-actions";
+} from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-key-actions";
 import {
   createAgentRunnerAction,
   refreshAgentRunnersAction,
   revokeAgentRunnerAction,
   updateAgentRunnerAction,
-} from "@/components/agent-runners/actions";
+} from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/agent-runner-actions";
 import {
   getIncomingWebhooksAction,
   manageIncomingWebhookAction,
-} from "@/components/incoming-webhook/incoming-webhook-actions";
+} from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/incoming-webhook-actions";
 import { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction } from "@/app/actions";
 import {
   getRecordActivityPresentationAction,
