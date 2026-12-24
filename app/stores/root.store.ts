@@ -59,7 +59,7 @@ import { DeleteConfirmationModalStore } from "@/components/modal/delete-confirma
 import { LoadingOverlayStore } from "@/components/shared/loading-overlay.store";
 import { IntlStore } from "@/core/stores/intl.store";
 import { LocaleStore } from "@/core/stores/locale.store";
-import { TimelineDetailModalStore } from "@/components/activities/activities-detail-modal.store";
+import { TimelineDetailModalStore } from "@/components/activities/timeline-detail-modal.store";
 import { RecordWorkspaceStore } from "./record-workspace.store";
 import { WikiPageStore } from "@/app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-page.store";
 import { CreateWorkspaceModalStore } from "@/app/components/workspaces/create-workspace-modal.store";

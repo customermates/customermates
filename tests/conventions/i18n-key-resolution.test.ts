@@ -978,8 +978,8 @@ export const DYNAMIC_KEY_SITES = [
   "ee/subscription/entitlement.service.ts :: t :: ConnectedAccountsCard.${code}",
   "features/auth/sign-in-with-email.interactor.ts :: t :: Common.errors.${res.error}",
   "features/auth/sign-up-with-email.interactor.ts :: t :: Common.errors.${res.error}",
-  "components/activities/activities-detail-modal.tsx :: t :: Common.providers.${event.provider}",
-  "components/activities/activities-detail-modal.tsx :: t :: Common.providers.${message.provider}",
+  "components/activities/timeline-detail-modal.tsx :: t :: Common.providers.${event.provider}",
+  "components/activities/timeline-detail-modal.tsx :: t :: Common.providers.${message.provider}",
   "components/activities/activities-list.tsx :: t :: Common.providers.${ev.provider}",
   "components/activities/activities-list.tsx :: t :: Common.providers.${message.provider}",
   "components/activities/change-value.tsx :: t :: AccountRemovalReason.${code}",
@@ -1086,7 +1086,7 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["ee/workspace-setup/workspace-setup-prompts.ts :: t :: key as never", 1],
   ["features/mcp-tools/mcp-tool.ts :: t.raw :: customCode", 1],
   ["features/mcp-tools/utils.ts :: t.raw :: code", 1],
-  ["components/activities/activities-detail-modal.tsx :: t :: responseKey as never", 1],
+  ["components/activities/timeline-detail-modal.tsx :: t :: responseKey as never", 1],
   [
     "components/activities/activities-list.tsx :: t :: PREVIEW_KIND_LABEL[classifyAttachment(firstAttachment)]",
     1,
@@ -1249,7 +1249,7 @@ const INDIRECT_KEY_CONSUMERS: readonly IndirectKeyConsumer[] = [
     ),
   },
   {
-    file: "components/activities/activities-detail-modal.tsx",
+    file: "components/activities/timeline-detail-modal.tsx",
     keys: [
       "ContactHistory.calendarResponseMaybe",
       "ContactHistory.calendarResponseNo",

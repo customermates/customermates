@@ -95,7 +95,7 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/inbox/components/message-attac
 
 import { MessageItem } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/message-item";
 import { EmailMessageHeader } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/email-message-header";
-import { MessageDetail, TimelineDetailModal } from "@/components/activities/activities-detail-modal";
+import { MessageDetail, TimelineDetailModal } from "@/components/activities/timeline-detail-modal";
 import { hasLoadableRemoteImages, MessageBody } from "../message-body";
 import { MessageSurface } from "../message-surface";
 import { defaultEmailSettings } from "@/ee/messaging/email-settings";
