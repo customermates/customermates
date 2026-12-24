@@ -227,6 +227,19 @@ describe("PublicFormView answers", () => {
     expect(document.activeElement?.id).toBe(`public-form-field-${NAME_FIELD}`);
   });
 
+  it("keeps the answers and puts the cursor into the one that was not accepted after sending", async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    const onSubmit = vi.fn().mockResolvedValue({ status: "invalid", errors: { email: "email" } });
+    await renderView({ onSubmit });
+    fill();
+    await submit();
+
+    const email = container.querySelector<HTMLInputElement>("#public-form-email");
+    expect(container.querySelector("#public-form-email-error")?.textContent).toBe("PublicForm.errors.email");
+    expect(email?.value).toBe("ada@example.com");
+    await vi.waitFor(() => expect(document.activeElement).toBe(email));
+  });
+
   it.each([
     ["de", "1.234,50", "1234.50"],
     ["de", "12.500", "12500"],
