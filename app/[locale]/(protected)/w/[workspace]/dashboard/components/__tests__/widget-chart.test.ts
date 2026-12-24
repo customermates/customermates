@@ -1,5 +1,5 @@
 import type { Root } from "react-dom/client";
-import type { ReactElement } from "react";
+import type { ComponentType, ReactElement } from "react";
 
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
@@ -10,10 +10,12 @@ import { ChartColor, DisplayType } from "@/features/widget/widget.schema";
 const chartMocks = vi.hoisted(() => ({
   calls: [] as Array<{ chart: string; props: Record<string, unknown> }>,
   nextDynamicIndex: 0,
+  placeholders: [] as ComponentType[],
 }));
 
 vi.mock("next/dynamic", () => ({
-  default: () => {
+  default: (_load: unknown, { loading = () => null }: { loading?: ComponentType }) => {
+    chartMocks.placeholders.push(loading);
     const chart = [
       "vertical",
       "horizontal",
@@ -112,6 +114,13 @@ afterEach(() => {
 });
 
 describe("WidgetChart", () => {
+  it("fills the card with a placeholder while the code of a chart loads", () => {
+    expect(chartMocks.placeholders).toHaveLength(8);
+    for (const placeholder of chartMocks.placeholders) mount(createElement(placeholder));
+
+    expect(document.querySelectorAll('[data-slot="skeleton"].size-full')).toHaveLength(8);
+  });
+
   it.each([
     [DisplayType.verticalBarChart, "vertical"],
     [DisplayType.horizontalBarChart, "horizontal"],
