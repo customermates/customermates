@@ -22,7 +22,7 @@
     "workspaceDeleted": "Espaço de trabalho excluído"
   },
   "AccountsRemovedNotice": {
-    "body": "Seu plano mudou para {plan}, então removi as seguintes contas conectadas para respeitar o limite do seu plano: {accounts}. Suas mensagens e seus contatos continuam todos aqui. Você pode reconectá-las quando quiser na página de contas conectadas.",
+    "body": "Seu plano mudou para {plan}, então removi contas conectadas para respeitar o limite do seu plano: {accounts}. Suas mensagens e seus contatos continuam todos aqui. Você pode reconectá-las quando quiser em Configurações › Conexões.",
     "cta": "Ver contas conectadas",
     "greeting": "Olá, {firstName},",
     "signoff": "Atenciosamente,\nBen",
@@ -86,7 +86,7 @@
           "triage": "Pronto para alterar o status da conversa"
         },
         "records": {
-          "delete": "{count, plural, one {Pronto para mover {target} para a Lixeira} other {Pronto para mover {target} para a Lixeira}}",
+          "delete": "{count, plural, one {Pronto para mover {target} para a lixeira} other {Pronto para mover {target} para a lixeira}}",
           "deletePermanent": "{count, plural, one {Pronto para excluir {target} permanentemente} other {Pronto para excluir {target} permanentemente}}"
         },
         "roles": {
@@ -108,14 +108,14 @@
         },
         "views": {
           "configure": "Pronto para alterar a visualização salva",
-          "delete": "Pronto para mover a visualização salva para a Lixeira"
+          "delete": "Pronto para mover a visualização salva para a lixeira"
         },
         "webhooks": {
           "manage": "Pronto para alterar a entrega de webhooks"
         },
         "widgets": {
           "configure": "Pronto para alterar os widgets do painel",
-          "delete": "Pronto para mover um widget do painel para a Lixeira"
+          "delete": "Pronto para mover um widget do painel para a lixeira"
         },
         "workspace": {
           "configure": "Pronto para alterar o modelo de dados do espaço de trabalho"
@@ -131,7 +131,7 @@
         "draftSave": "Salvar um rascunho na conversa selecionada",
         "emailSend": "Enviar um e-mail para os destinatários selecionados",
         "externalManage": "Alterar dados na conta externa conectada",
-        "recordsDelete": "{count, plural, one {Você pode restaurá-lo da Lixeira por 30 dias.} other {Você pode restaurá-los da Lixeira por 30 dias.}}",
+        "recordsDelete": "{count, plural, one {Você pode restaurá-lo da lixeira por 30 dias.} other {Você pode restaurá-los da lixeira por 30 dias.}}",
         "recordsDeletePermanent": "Esta ação não pode ser desfeita.",
         "roleDelete": "Excluir a função selecionada",
         "roleSave": "Salvar a função e o acesso dela aos registros",
@@ -176,7 +176,7 @@
         "messages": "{count, plural, one {# conversa} other {# conversas}}",
         "records": "{count, plural, one {# registro} other {# registros}}",
         "widgets": "{count, plural, one {# widget do painel} other {# widgets do painel}}",
-        "wiki": "{count, plural, one {# página da Base de conhecimento} other {# páginas da Base de conhecimento}}"
+        "wiki": "{count, plural, one {# página da base de conhecimento} other {# páginas da base de conhecimento}}"
       },
       "defaultRecords": "registros",
       "label": {
@@ -187,7 +187,7 @@
       "resource": {
         "messages": "conversas",
         "widgets": "widgets do painel",
-        "wiki": "páginas da Base de conhecimento"
+        "wiki": "páginas da base de conhecimento"
       },
       "rule": {
         "effect": {
@@ -325,9 +325,9 @@
             "running": "{count, plural, one {Criando {target}} other {Criando {target}}}"
           },
           "delete": {
-            "done": "{count, plural, one {Movimentação de {target} para a Lixeira concluída} other {Movimentação de {target} para a Lixeira concluída}}",
-            "error": "{count, plural, one {Não foi possível mover {target} para a Lixeira} other {Não foi possível mover {target} para a Lixeira}}",
-            "running": "{count, plural, one {Movendo {target} para a Lixeira} other {Movendo {target} para a Lixeira}}"
+            "done": "{count, plural, one {Movimentação de {target} para a lixeira concluída} other {Movimentação de {target} para a lixeira concluída}}",
+            "error": "{count, plural, one {Não foi possível mover {target} para a lixeira} other {Não foi possível mover {target} para a lixeira}}",
+            "running": "{count, plural, one {Movendo {target} para a lixeira} other {Movendo {target} para a lixeira}}"
           },
           "deletePermanent": {
             "done": "{count, plural, one {Exclusão permanente de {target} concluída} other {Exclusão permanente de {target} concluída}}",
@@ -644,7 +644,7 @@
             },
             "setup": {
               "label": "Configurar meu espaço de trabalho",
-              "prompt": "Configure meu espaço de trabalho a partir da minha Base de conhecimento e dos fatos já existentes no CRM. Configure campos, visualizações e ajustes úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
+              "prompt": "Configure meu espaço de trabalho a partir da minha base de conhecimento e dos fatos já existentes no CRM. Configure campos, visualizações e ajustes úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
             },
             "tour": {
               "label": "Mostrar o app",
@@ -678,7 +678,7 @@
             },
             "default-setup": {
               "label": "Ajudar a configurar meu CRM",
-              "prompt": "Configure meu CRM a partir da minha Base de conhecimento e dos fatos já existentes no espaço de trabalho. Configure campos, visualizações e ajustes úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
+              "prompt": "Configure meu CRM a partir da minha base de conhecimento e dos fatos já existentes no espaço de trabalho. Configure campos, visualizações e ajustes úteis sem adicionar registros de exemplo. Não transforme estudos de caso ou depoimentos públicos em contatos, organizações ou negócios, nem invente preços, orçamentos ou etapas atuais de negócios. Pergunte apenas as decisões que estiverem faltando."
             }
           }
         },
@@ -745,30 +745,30 @@
         "wiki": {
           "data": {
             "create-wiki-page": {
-              "label": "Criar uma página da Base de conhecimento",
-              "prompt": "Crie uma página útil da Base de conhecimento a partir de conhecimento verificado do espaço de trabalho ou de uma lacuna evidente. Evite duplicatas e pergunte apenas os fatos que estiverem faltando."
+              "label": "Criar uma página da base de conhecimento",
+              "prompt": "Crie uma página útil da base de conhecimento a partir de conhecimento verificado do espaço de trabalho ou de uma lacuna evidente. Evite duplicatas e pergunte apenas os fatos que estiverem faltando."
             },
             "wiki-gaps": {
               "label": "Encontrar lacunas de conhecimento",
-              "prompt": "Revise nossa Base de conhecimento e identifique o conhecimento mais importante que está faltando, desatualizado ou em conflito. Não faça alterações."
+              "prompt": "Revise nossa base de conhecimento e identifique o conhecimento mais importante que está faltando, desatualizado ou em conflito. Não faça alterações."
             },
             "wiki-summary": {
-              "label": "Resumir a Base de conhecimento",
-              "prompt": "Resuma nossa Base de conhecimento, incluindo os principais processos da empresa, o conhecimento sobre o produto, as orientações de suporte e as orientações de tom de voz que ela contém."
+              "label": "Resumir a base de conhecimento",
+              "prompt": "Resuma nossa base de conhecimento, incluindo os principais processos da empresa, o conhecimento sobre o produto, as orientações de suporte e as orientações de tom de voz que ela contém."
             }
           },
           "empty": {
             "first-wiki-page": {
               "label": "Criar a partir do meu site",
-              "prompt": "Crie minha Base de conhecimento a partir do nosso site."
+              "prompt": "Crie minha base de conhecimento a partir do nosso site."
             },
             "wiki-structure": {
-              "label": "Sugerir uma estrutura para a Base de conhecimento",
-              "prompt": "Revise minha Base de conhecimento e meu espaço de trabalho, identifique o conhecimento da empresa que está faltando e crie páginas úteis sem duplicar as existentes. Peça um site apenas se precisar de um."
+              "label": "Sugerir uma estrutura para a base de conhecimento",
+              "prompt": "Revise minha base de conhecimento e meu espaço de trabalho, identifique o conhecimento da empresa que está faltando e crie páginas úteis sem duplicar as existentes. Peça um site apenas se precisar de um."
             },
             "wiki-tour": {
-              "label": "Aprender como a Base de conhecimento funciona",
-              "prompt": "Explique como a Base de conhecimento é usada pelo Mate, pelas automações e pelas ferramentas de IA conectadas, incluindo links e permissões. Não faça alterações."
+              "label": "Aprender como a base de conhecimento funciona",
+              "prompt": "Explique como a base de conhecimento é usada pelo Mate, pelas automações e pelas ferramentas de IA conectadas, incluindo links e permissões. Não faça alterações."
             }
           }
         }
@@ -1246,10 +1246,10 @@
   "Automations": {
     "agent": {
       "anyRunner": "Qualquer runner online",
-      "askAdmin": "Um administrador pode configurar isso em Configurações, Agentes.",
+      "askAdmin": "Um administrador pode configurar isso em Configurações › Agentes.",
       "defaultModel": "Modelo padrão da chave",
       "model": "Modelo",
-      "openSettings": "Abrir Configurações, Agentes",
+      "openSettings": "Abrir Configurações › Agentes",
       "ownerRunner": "É executado em um runner do proprietário da automação. Os runners são pessoais, então os seus não aparecem aqui.",
       "prompt": "O que o agente deve fazer?",
       "promptPlaceholder": "Por exemplo: escreva uma resposta curta e simpática e salve-a para revisão.",
@@ -1531,7 +1531,7 @@
       "image": {
         "hostPhoto": "Foto do anfitrião",
         "initials": "Iniciais",
-        "none": "Nenhuma",
+        "none": "Sem imagem",
         "uploaded": "Imagem enviada",
         "workspaceLogo": "Logotipo do espaço de trabalho"
       },
@@ -1540,7 +1540,7 @@
         "custom": "Texto próprio",
         "host": "Anfitrião",
         "hostAndWorkspace": "Anfitrião · espaço de trabalho",
-        "none": "Nenhum",
+        "none": "Sem nome",
         "workspace": "Espaço de trabalho"
       },
       "nameShown": "Nome exibido",
@@ -1725,7 +1725,7 @@
         "telegram": "Conectar Telegram",
         "whatsapp": "Conectar WhatsApp"
       },
-      "connectChannel": "Conectar um canal",
+      "connectChannel": "Conectar conta",
       "switchWorkspace": "Trocar de espaço de trabalho…",
       "themeDark": "Mudar para o tema escuro",
       "themeLight": "Mudar para o tema claro",
@@ -1777,7 +1777,7 @@
           "openai": "ChatGPT, Codex, OpenAI, MCP, conector, IA"
         },
         "channels": {
-          "connect": "conectar e-mail, adicionar conta, LinkedIn, WhatsApp",
+          "connect": "conectar canal, conectar e-mail, adicionar conta, LinkedIn, WhatsApp",
           "facebook": "Messenger, chat do Facebook, páginas do Facebook, Meta, redes sociais",
           "google": "Google Agenda, Google Calendar, Gmail, Google Workspace, e-mail, calendário",
           "imap": "e-mail, servidor de e-mail, domínio próprio, caixa de e-mail",
@@ -2005,11 +2005,11 @@
       "calendarEventChangeUnsupported": "Esta alteração não combina com o evento. Eventos de dia inteiro usam datas, eventos com horário usam horários, e só uma ocorrência de um evento recorrente pode ser alterada para todas as ocorrências.",
       "calendarEventNotFound": "ID do evento de calendário não encontrado ou inacessível.",
       "calendarExportIncomplete": "Este período tem mais entradas do que uma exportação consegue incluir. Escolha um período menor ou filtros de origem mais restritos.",
-      "calendarNeedsReconnect": "Reconecte sua conta Google ou Microsoft em Canais e calendários para permitir alterações no calendário e tente novamente.",
+      "calendarNeedsReconnect": "Reconecte sua conta Google ou Microsoft em Configurações › Conexões para permitir alterações no calendário e tente novamente.",
       "calendarNotFound": "ID do calendário não encontrado ou inacessível.",
       "calendarSubscriptionLimitReached": "Você pode ter até {limit} assinaturas de calendário. Revogue uma para criar outra.",
       "calendarSubscriptionNotFound": "Esta assinatura de calendário não existe mais.",
-      "calendarWriteUnavailable": "Nenhum calendário Google ou Microsoft conectado pode ser alterado. Conecte primeiro um calendário em Canais e calendários.",
+      "calendarWriteUnavailable": "Nenhum calendário Google ou Microsoft conectado pode ser alterado. Conecte primeiro um calendário em Configurações › Conexões.",
       "channelAlreadyLinked": "Este número de telefone, endereço de e-mail ou perfil já está vinculado a outro registro.",
       "chatThreadRequired": "Esta é uma conversa por e-mail. Envie um e-mail para respondê-la, em vez de uma mensagem de chat.",
       "connectedAccountEmailChangeRequired": "Informe uma assinatura, configurações de e-mail ou ambas.",
@@ -2112,7 +2112,7 @@
       "recordDateRangeInvalid": "Digite um intervalo válido em que o fim não seja anterior ao início.",
       "recordDependencies": "Atualize primeiro os campos, visualizações, widgets ou vínculos dependentes.",
       "recordExportTooLarge": "Uma exportação pode conter no máximo {records} registros e {links} vínculos. Filtre a lista ou exporte-a página por página.",
-      "recordFieldRequiredMissingValues": "{count, plural, one {Um registro existente não tem} other {# registros existentes não têm}} valor em {field}. Preencha esses registros primeiro ou mantenha o campo opcional.",
+      "recordFieldRequiredMissingValues": "{count, plural, one {Um registro existente não tem} other {# registros existentes não têm}} valor em {field}. Preencha primeiro os valores que faltam ou mantenha o campo opcional.",
       "recordFileAlreadyUploaded": "Este arquivo já foi enviado. Inicie um novo envio para alterar o conteúdo.",
       "recordFileContentInvalid": "Envie o conteúdo do arquivo em base64.",
       "recordFileLinkInvalid": "Este link de arquivo é inválido ou expirou. Abra o arquivo novamente para obter um novo link.",
@@ -2192,7 +2192,7 @@
       "trashChanged": "A lixeira mudou nesse meio-tempo. Revise o que será excluído e tente novamente.",
       "trashItemNotFound": "Este item não está mais na lixeira.",
       "unipileAccountRestricted": "O provedor restringiu este canal. Reconectar não resolve; resolva primeiro a restrição com o provedor.",
-      "unipileDisconnectedAccount": "O canal está desconectado. O proprietário dele precisa reconectá-lo em Canais e calendários antes de poder usá-lo novamente.",
+      "unipileDisconnectedAccount": "O canal está desconectado. O proprietário dele precisa reconectá-lo em Configurações › Conexões antes de poder usá-lo novamente.",
       "unipileFeatureUnavailable": "Isto não está disponível neste canal. Tentar novamente não vai ajudar; a equipe foi notificada.",
       "unipileInvalidRequest": "O provedor rejeitou a solicitação por ser inválida. Verifique os identificadores e os parâmetros.",
       "unipileMessagingUnavailable": "O e-mail não está disponível para esta conta. Escolha um canal de e-mail conectado; o acesso ao calendário é independente.",
@@ -2239,11 +2239,11 @@
       "wikiEditSectionNotFound": "A página não tem uma seção com esta âncora. O sumário da página indica as âncoras das seções.",
       "wikiEditTextAmbiguous": "O texto a substituir aparece mais de uma vez. Inclua mais do texto ao redor para que corresponda a um só lugar.",
       "wikiEditTextNotFound": "O texto a substituir não está na página. Copie-o exatamente de uma leitura recente da página.",
-      "wikiGuideExists": "Esta Base de conhecimento já tem um Guia de operação. Atualize o guia existente.",
-      "wikiMarkedText": "O texto de uma página da Base de conhecimento não pode conter as linhas de marcação de conteúdo não confiável que os resultados de ferramentas colocam em volta do texto. Remova essas linhas de marcação e envie apenas o texto da página.",
-      "wikiNotEmpty": "Esta ação exige uma Base de conhecimento vazia.",
-      "wikiPageConflict": "Esta página da Base de conhecimento mudou depois que você a abriu. Recarregue-a e tente novamente.",
-      "wikiPageNotFound": "Página da Base de conhecimento não encontrada ou inacessível.",
+      "wikiGuideExists": "Esta base de conhecimento já tem um Guia de operação. Atualize o guia existente.",
+      "wikiMarkedText": "O texto de uma página da base de conhecimento não pode conter as linhas de marcação de conteúdo não confiável que os resultados de ferramentas colocam em volta do texto. Remova essas linhas de marcação e envie apenas o texto da página.",
+      "wikiNotEmpty": "Esta ação exige uma base de conhecimento vazia.",
+      "wikiPageConflict": "Esta página da base de conhecimento mudou depois que você a abriu. Recarregue-a e tente novamente.",
+      "wikiPageNotFound": "Página da base de conhecimento não encontrada ou inacessível.",
       "wikiPagePinned": "O Guia de operação permanece em primeiro lugar. Mova outra página.",
       "wikiPageUpdateEmpty": "Informe pelo menos um campo para atualizar a página.",
       "wikiProcedureNeedsSteps": "Um procedimento precisa de etapas numeradas.",
@@ -2383,11 +2383,11 @@
         "updated": "Webhook atualizado"
       },
       "wiki_page": {
-        "created": "Página da Base de conhecimento criada",
-        "deleted": "Página da Base de conhecimento movida para a lixeira",
-        "deletedPermanently": "Página da Base de conhecimento excluída permanentemente",
-        "restored": "Página da Base de conhecimento restaurada",
-        "updated": "Página da Base de conhecimento atualizada"
+        "created": "Página da base de conhecimento criada",
+        "deleted": "Página da base de conhecimento movida para a lixeira",
+        "deletedPermanently": "Página da base de conhecimento excluída permanentemente",
+        "restored": "Página da base de conhecimento restaurada",
+        "updated": "Página da base de conhecimento atualizada"
       }
     },
     "filters": {
@@ -2453,10 +2453,10 @@
         "isNull": "está vazio",
         "lt": "<",
         "lte": "≤",
-        "notEquals": "Não é igual a",
+        "notEquals": "não é igual a",
         "notIn": "não é um de",
         "notInLastDays": "mais antigo que",
-        "startsWith": "Começa com"
+        "startsWith": "começa com"
       },
       "palette": {
         "activeGroup": "Filtros ativos",
@@ -2767,7 +2767,7 @@
     },
     "checkpointToastDescription": "Não foi possível concluir a verificação de segurança. Inicie a conexão novamente e fale com o suporte se o problema continuar.",
     "checkpointToastTitle": "Falha na verificação",
-    "connectAccount": "Conectar canal",
+    "connectAccount": "Conectar conta",
     "connectedAt": "Conectada",
     "connectedNote": "Conectado",
     "connectedToastDescription": "Estamos importando seu histórico em segundo plano. Isso pode levar alguns minutos, e você pode continuar trabalhando.",
@@ -2883,7 +2883,7 @@
       "foldersCount": "Pastas {shown}/{total}",
       "label": "Seções da conta"
     },
-    "title": "Canais",
+    "title": "Conexões",
     "upgradeToBusinessForMoreAccounts": "Você atingiu o número de contas conectadas incluído no plano Pro. Faça upgrade para o Business para conectar mais.",
     "upsellDialogTitle": "Faça upgrade para conectar mais contas",
     "visibility": "Visibilidade",
@@ -2925,19 +2925,19 @@
     "inbox": {
       "actions": "Opções de {name}",
       "capabilities": {
-        "calendar": "Agenda",
+        "calendar": "Calendário",
         "email": "E-mail",
         "messages": "Mensagens",
         "posts": "Publicações"
       },
       "connect": "Conectar conta",
-      "connectHint": "E-mail, agenda, WhatsApp, LinkedIn, Telegram e mais",
-      "description": "E-mails, mensageiros e agendas de onde sua caixa de entrada e sua agenda leem. Privados até você compartilhar.",
-      "empty": "Nenhuma conta conectada ainda. Conecte seu e-mail, sua agenda ou um mensageiro para preencher sua caixa de entrada.",
+      "connectHint": "E-mail, calendário, WhatsApp, LinkedIn, Telegram e mais",
+      "description": "E-mails, apps de mensagens e calendários de onde sua caixa de entrada e seu calendário leem. Privados até você compartilhar.",
+      "empty": "Nenhuma conta conectada ainda. Conecte seu e-mail, seu calendário ou um app de mensagens para preencher sua caixa de entrada.",
       "privacyNote": "Ao conectar uma conta, você nos autoriza a processar as mensagens, os contatos e a agenda dela em seu nome. Veja nossa <dataPrivacyLink>Política de Privacidade</dataPrivacyLink>, os <subprocessorsLink>Subprocessadores</subprocessorsLink> e os <termsOfServiceLink>Termos</termsOfServiceLink>.",
       "sharedBy": "compartilhada por {name}",
       "synced": "sincronizada {time}",
-      "title": "Caixa de entrada e agenda"
+      "title": "Caixa de entrada e calendário"
     },
     "keys": {
       "actions": "Opções de {name}",
@@ -3370,7 +3370,7 @@
         "published": "Link público criado",
         "revoked": "Link público desativado",
         "saveToCreate": "Salve para criar o link.",
-        "workspaceDisabled": "Os links públicos estão desativados para este espaço de trabalho em Configurações, Geral."
+        "workspaceDisabled": "Os links públicos estão desativados para este espaço de trabalho em Configurações › Geral."
       },
       "readOnly": "Compartilhada por {name} · somente leitura",
       "roles": "Funções selecionadas",
@@ -3588,7 +3588,7 @@
     "ariaStartThread": "Escrever mensagem de {provider}",
     "ariaUnlink": "Desvincular {provider}",
     "compose": {
-      "noAccount": "Nenhuma conta de {provider} utilizável está conectada. Conecte uma em Configurações › Canais e calendários."
+      "noAccount": "Nenhuma conta de {provider} utilizável está conectada. Conecte uma em Configurações › Conexões."
     },
     "emptyHint": "Ainda não há dados de contato. Números de telefone, endereços de e-mail e perfis sociais que associam mensagens a este registro.",
     "groups": {
@@ -3659,7 +3659,7 @@
   },
   "feedback": {
     "general": {
-      "description": "Seu feedback nos ajuda a melhorar. Compartilhe ideias, relate problemas ou conte o que está funcionando bem para construirmos um produto melhor para você",
+      "description": "Seu feedback nos ajuda a melhorar. Compartilhe ideias, relate problemas ou conte o que está funcionando bem para construirmos um produto melhor para você.",
       "title": "Compartilhe seu feedback"
     },
     "success": "Feedback recebido. Você agora faz parte oficialmente da turma que constrói o produto."
@@ -3826,7 +3826,7 @@
     },
     "edited": "(editado)",
     "emailActions": "Ações do e-mail",
-    "emptyState": "Ainda não há mensagens. Conecte um canal no seu perfil para começar a receber mensagens.",
+    "emptyState": "Ainda não há mensagens. Conecte uma conta em Configurações › Conexões para começar a receber mensagens.",
     "folders": {
       "messageLocations": "Pastas e marcadores do e-mail",
       "messageOptions": "Opções de pasta: {folders}",
@@ -3872,7 +3872,7 @@
     "previewVoice": "🎙️ Mensagem de voz",
     "rateLimited": "Este canal atingiu o limite de requisições. Você pode tentar novamente {retryAfter, select, later {mais tarde} other {{retryAfter}}}.",
     "refreshDone": "Caixa de entrada atualizada.",
-    "refreshNeedsReconnect": "{count, plural, one {# canal precisa ser reconectado} other {# canais precisam ser reconectados}} antes de sincronizar. Abra Canais e calendários para reconectar.",
+    "refreshNeedsReconnect": "{count, plural, one {# canal precisa ser reconectado} other {# canais precisam ser reconectados}} antes de sincronizar. Você pode fazer isso em Configurações › Conexões.",
     "refreshPartial": "{count, plural, one {Não foi possível atualizar # canal} other {Não foi possível atualizar # canais}}. A caixa de entrada mostra o que foi sincronizado antes.",
     "refreshRateLimited": "Alguns canais atingiram o limite de requisições. Tente novamente em alguns minutos.",
     "resyncThread": "Ressincronizar conversa",
@@ -3890,7 +3890,7 @@
       "visibilityTitle": "Compartilhar com a equipe"
     },
     "shareToCrmActive": "Compartilhada com o CRM, visível para toda a sua equipe",
-    "shareToCrmPermissionDenied": "Sua permissão da Caixa de entrada mudou. Você não pode mais alterar a visibilidade desta conversa.",
+    "shareToCrmPermissionDenied": "Sua permissão da caixa de entrada mudou. Você não pode mais alterar a visibilidade desta conversa.",
     "shareToCrmPrivate": "Conversa privada",
     "shareToCrmPrivateToast": "A conversa agora é privada",
     "shareToCrmShared": "Conversa compartilhada",
@@ -4049,7 +4049,7 @@
     "stepsEyebrow": "Como funciona",
     "stepsTitle": "{name} em {count} passos.",
     "switch": {
-      "connectDescription": "A partir do Pro, conecte LinkedIn, Gmail, Outlook ou WhatsApp em Configurações, Canais e calendários. Cada conversa aparece no contato vinculado.",
+      "connectDescription": "A partir do Pro, conecte LinkedIn, Gmail, Outlook ou WhatsApp em Configurações › Conexões. Cada conversa aparece no contato vinculado.",
       "connectTitle": "Conecte LinkedIn e e-mail",
       "eyebrow": "Fazendo a troca",
       "importDescription": "Exporte contatos e negócios do seu CRM atual em Excel ou CSV e use Adicionar de arquivo, uma lista por vez.",
@@ -4149,8 +4149,8 @@
     "accountHint": "{client} escolhe o espaço de trabalho em cada solicitação. Se você sair de um espaço de trabalho ou for removido dele, {client} perde o acesso a ele.",
     "accountTitle": "Permitir que {client} use sua conta Customermates",
     "fixed": {
-      "hint": "Esta URL de conexão antiga só acessa {workspace}. Conexões adicionadas em Configurações → Chaves de API e conectores acessam todos os seus espaços de trabalho.",
-      "notMember": "Esta URL de MCP pertence a um espaço de trabalho do qual você não é membro. Entre com a conta que você usa lá ou conecte novamente com a URL de Configurações → Chaves de API e conectores.",
+      "hint": "Esta URL de conexão antiga só acessa {workspace}. Conexões adicionadas em Configurações › Conexões acessam todos os seus espaços de trabalho.",
+      "notMember": "Esta URL de MCP pertence a um espaço de trabalho do qual você não é membro. Entre com a conta que você usa lá ou conecte novamente com a URL de Configurações › Conexões.",
       "unavailable": {
         "inactive": "Seu acesso a {workspace} está desativado. Peça a um administrador do espaço de trabalho que o reative.",
         "pending": "Sua solicitação para entrar em {workspace} ainda aguarda aprovação. Conecte novamente depois que um administrador aprová-la.",
@@ -4433,7 +4433,7 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: em Connect apps, escolha Add a custom connector, depois Remote HTTPS, e cole a URL como Server URL. Adicione o cabeçalho HTTP x-api-key com uma chave de API padrão da página Chaves de API.",
+          "botSteps": "Grok Bot: em Connect apps, escolha Add a custom connector, depois Remote HTTPS, e cole a URL como Server URL. Adicione o cabeçalho HTTP x-api-key com uma chave de API padrão de Configurações › Conexões.",
           "description": "O chat do Grok entra no Customermates com OAuth, então não é preciso uma chave de API.",
           "steps": "Abra grok.com/connectors, clique em New Connector, escolha Custom e cole a URL. Entre no Customermates e aprove o acesso. No Grok Business ou Enterprise, um administrador da equipe adiciona primeiro o conector no console da xAI.",
           "title": "Adicione o Customermates como conector personalizado no Grok"
@@ -4491,7 +4491,7 @@
           "cursor": "No Cursor, abra Configurações → Ferramentas e MCP → Adicionar novo servidor MCP e cole:",
           "gemini": "Adicione isto a ~/.gemini/settings.json (mescle em mcpServers se já existir):"
         },
-        "keyNote": "Copie esta configuração agora. A chave de API é exibida uma única vez e pode ser revogada depois no seu perfil. <guide>Leia o guia de configuração completo</guide>.",
+        "keyNote": "Copie esta configuração agora. A chave de API é exibida uma única vez. Você pode excluí-la depois em Configurações › Conexões. <guide>Leia o guia de configuração completo</guide>.",
         "label": "Conecte o Customermates ao {tool}"
       },
       "local": {
@@ -4695,7 +4695,7 @@
   "OperatorAudit": {
     "emptyBody": "Ajuste a busca ou os filtros para ampliar o registro.",
     "emptyTitle": "Nenhum evento de auditoria corresponde a estes filtros",
-    "navigation": "Log de auditoria",
+    "navigation": "Registro de auditoria",
     "values": {
       "action": {
         "adConversionExportRead": "Conversões de anúncios exportadas",
@@ -5048,7 +5048,7 @@
     "subscription": "Assinar atualizações",
     "subscriptionCreated": "Criada em {date}",
     "subscriptionDescription": "Crie uma URL privada para as fontes e os filtros ativados. Ela cobre os últimos 30 dias e os próximos 335 dias. Seu app de calendário decide com que frequência atualiza. Alterações posteriores neste calendário exigem uma nova URL de assinatura.",
-    "syncDescription": "Use este calendário no Apple Calendar, no Outlook, no Google Calendar ou em outro app de calendário. As atualizações vão do Customermates para o seu app; edite os registros no Customermates.",
+    "syncDescription": "Use este calendário no Apple Calendar, no Outlook, no Google Agenda ou em outro app de calendário. As atualizações vão do Customermates para o seu app; edite os registros no Customermates.",
     "timeZone": "Fuso horário",
     "title": "Calendário",
     "truncated": "Alguns eventos estão fora do limite de exibição. Escolha um período mais curto ou filtre uma fonte de datas. As exportações exigem um resultado completo.",
@@ -5668,29 +5668,29 @@
         "webhookTrigger": "{count, plural, one {{target} é removido do gatilho do webhook {consumers}.} other {{target} é removido do gatilho de # webhooks: {consumers}.}}",
         "widget": "{count, plural, one {{target} é removido dos filtros ou do agrupamento do widget {consumers}.} other {{target} é removido dos filtros ou do agrupamento de # widgets: {consumers}.}}",
         "widgetCount": "{count, plural, one {O widget {consumers} passa a contar registros em vez de medir {target}.} other {# widgets passam a contar registros em vez de medir {target}: {consumers}.}}",
-        "widgetTrashed": "{count, plural, one {O widget {consumers} vai para a Lixeira com {target}.} other {# widgets vão para a Lixeira com {target}: {consumers}.}}"
+        "widgetTrashed": "{count, plural, one {O widget {consumers} vai para a lixeira com {target}.} other {# widgets vão para a lixeira com {target}: {consumers}.}}"
       },
-      "configureActions": "Configurar ações",
+      "configureActions": "Ações do modelo de dados",
       "deleteColumn": "Excluir coluna",
       "deleteColumnMessage": "A coluna de registros relacionados {name} é removida de {list}.",
       "deleteColumnTitle": "Excluir a coluna {name}?",
       "deleteField": "Excluir campo",
       "deleteList": "Excluir lista",
-      "deleteMessage": "{name} vai para a Lixeira. Você pode restaurá-lo por lá por 30 dias.",
+      "deleteMessage": "{name} vai para a lixeira. Você pode restaurá-lo lá durante 30 dias.",
       "deleteRelationship": "Excluir relacionamento",
       "deleteTitle": "Excluir {name}?",
       "issues": {
         "dependency": "{subject} depende desta alteração. Atualize-o primeiro.",
         "detailLayout": "Layouts pessoais de registro ainda usam {subject}.",
         "existingValues": "Alguns valores existentes de {subject} não são compatíveis com a alteração.",
-        "existingValuesDetail": "{count, plural, one {# registro tem um valor} other {# registros têm valores}} em {subject} que não são compatíveis com a alteração, por exemplo {examples}. Corrija ou limpe esses valores primeiro.",
+        "existingValuesDetail": "Os valores de {subject} não são compatíveis com a alteração em {count, plural, one {# registro} other {# registros}}, por exemplo {examples}. Corrija ou limpe esses valores primeiro.",
         "readAll": "{subject} ainda contém registros que você não pode ver. Somente quem pode ler todos os registros dele, ou um administrador, pode excluí-lo permanentemente.",
         "recordNameField": "{subject} é o nome do registro, então precisa continuar sendo um campo de texto de valor único. Escolha primeiro outro Nome do registro em Geral.",
         "savedView": "Visualizações salvas ou layouts pessoais ainda usam {subject}.",
         "savedViewColumn": "A visualização salva {view} ainda usa {column}.",
         "summaryApproval": "{subject} precisa de uma nova aprovação do resumo."
       },
-      "moved": "Movido para a Lixeira"
+      "moved": "Movido para a lixeira"
     },
     "configure": "Modelo de dados",
     "configureList": "Configurar {list}",
@@ -5726,7 +5726,7 @@
     "detailLayoutSaveFailed": "Não foi possível salvar as alterações do layout.",
     "directRelationship": "Relacionamento direto",
     "disabled": "Desativado",
-    "duplicateFieldName": "Outro campo desta lista já usa este nome, incluindo campos na Lixeira. Escolha um nome diferente.",
+    "duplicateFieldName": "Outro campo desta lista já usa este nome, incluindo campos na lixeira. Escolha um nome diferente.",
     "duplicateListName": "Outra lista já usa este nome. Os nomes das listas devem ser únicos, sem diferenciar maiúsculas de minúsculas, acentos e espaços extras.",
     "duplicateOptionLabel": "Duas opções deste campo têm o mesmo rótulo. Os rótulos das opções devem ser únicos.",
     "duplicateRelationshipLabel": "Outro relacionamento desta lista já usa este rótulo. Escolha um rótulo diferente.",
@@ -6101,7 +6101,7 @@
       "messaging": "Sincronização de mensagens",
       "operator": "Equipe Customermates",
       "other": "Sistema",
-      "trash": "Limpeza da Lixeira"
+      "trash": "Limpeza da lixeira"
     },
     "triggerField": "Quando este campo mudar",
     "triggerValue": "Para este valor",
@@ -6241,7 +6241,7 @@
     "recordTypesHint": "Novos tipos começam sem acesso. Itens incorporados herdam o acesso do registro pai.",
     "resourceHeader": "Recurso",
     "resources": {
-      "activityLog": "Registro de atividades",
+      "activityLog": "Registro de auditoria",
       "api": "API e webhooks",
       "company": "Empresa",
       "dataModel": "Modelo de dados",
@@ -6483,8 +6483,8 @@
     "action": "Agendar reunião",
     "attendeesPlaceholder": "Adicione um endereço de e-mail e pressione Enter",
     "blocked": {
-      "needsReconnect": "Sua conta Google ou Microsoft precisa ser reconectada em Canais e calendários antes de criar reuniões.",
-      "noCalendar": "Conecte um calendário Google ou Microsoft em Canais e calendários para agendar reuniões."
+      "needsReconnect": "Sua conta Google ou Microsoft precisa ser reconectada em Configurações › Conexões antes de criar reuniões.",
+      "noCalendar": "Conecte um calendário Google ou Microsoft em Configurações › Conexões para agendar reuniões."
     },
     "cancelAction": "Cancelar reunião",
     "cancelConfirmDescription": "O Google ou o Outlook cancela a reunião para todos os participantes e os avisa. Esta ação não pode ser desfeita.",
@@ -6640,10 +6640,10 @@
   },
   "StructuredData": {
     "breadcrumb": {
-      "allFeatures": "Todos os recursos",
+      "allFeatures": "Todas as funcionalidades",
       "blog": "Blog",
-      "compare": "Comparar",
-      "features": "Recursos",
+      "compare": "Comparações",
+      "features": "Funcionalidades",
       "home": "Início",
       "industries": "Setores"
     }
@@ -6963,7 +6963,7 @@
       "listDeleted": "{count, plural, one {# item permanece na lixeira porque a lista dele} other {# itens permanecem na lixeira porque a lista deles}} está na lixeira. Restaure a lista primeiro.",
       "nameTaken": "{count, plural, one {# item permanece na lixeira porque outro item agora usa o nome ou a posição dele} other {# itens permanecem na lixeira porque outro item agora usa o nome ou a posição deles}}.",
       "notFound": "{count, plural, one {# item não existe mais e saiu} other {# itens não existem mais e saíram}} da lixeira.",
-      "operationPending": "{count, plural, one {# item permanece} other {# itens permanecem}} na lixeira enquanto a restauração é concluída em segundo plano. Quando ela terminar, restaure novamente.",
+      "operationPending": "{count, plural, one {# item permanece} other {# itens permanecem}} na lixeira enquanto a restauração é concluída em segundo plano. Tente novamente quando ela terminar.",
       "parentDeleted": "{count, plural, one {# item permanece na lixeira porque aquilo a que pertence} other {# itens permanecem na lixeira porque aquilo a que pertencem}} está na lixeira. Restaure isso primeiro.",
       "requiresRestore": "{count, plural, one {# item permanece na lixeira porque algo de que precisa} other {# itens permanecem na lixeira porque algo de que precisam}} está na lixeira. Restaure isso primeiro.",
       "routineLimitReached": "{count, plural, one {# automação agendada permanece} other {# automações agendadas permanecem}} na lixeira porque o proprietário já tem todas as automações agendadas incluídas no plano dele."
