@@ -41,4 +41,13 @@ describe("LocaleMenu", () => {
     }
     route.pathname = "/pricing";
   });
+
+  it("offers only the languages a page exists in, and shows no menu on a page in one language", () => {
+    route.pathname = "/blog/crm-with-linkedin-and-email";
+    expect([...markup("cloud").matchAll(/hrefLang="([a-z]+)"/g)].map(([, locale]) => locale)).toEqual(["en", "de"]);
+
+    route.pathname = "/lp/crm-system";
+    expect(markup("cloud")).toBe("");
+    route.pathname = "/pricing";
+  });
 });
