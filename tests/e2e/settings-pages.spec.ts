@@ -5,11 +5,12 @@ import {
   signNotificationUnsubscribe,
 } from "../../features/notifications/notification-unsubscribe-token";
 import { openAgentRuntime } from "./agents-page";
-import { companyPath, companyUrlPattern } from "./app-paths";
+import { appPath, companyPath, companyUrlPattern } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { cutControls } from "./layout-checks";
 import { secondUser } from "./second-user";
 import { openSidebar } from "./sidebar";
-import { e2eAppMode } from "./workspace-switching";
+import { e2eAppMode, expectHydrated } from "./workspace-switching";
 
 type Kind = "dueToday" | "replyReceived" | "ruleAlert";
 
@@ -196,6 +197,44 @@ test("a turn-off link from a notification email asks first, then switches that k
     expect(await modeOf("ruleAlert")).toBe("off");
   });
 
+  expect(errors).toEqual([]);
+});
+
+test("every choice for notification emails is in view without scrolling sideways and takes a tap on a phone", async ({
+  page,
+  database,
+  workspace,
+}) => {
+  const errors = collectPageErrors(page);
+  const emails = page.locator("#notification-preferences");
+  const kinds = emails.locator("[data-notification-kind]");
+  const atEveryWidth = expect.configure({ soft: true, timeout: 2_000 });
+
+  // The three choices need the most room in German.
+  for (const language of ["de", "en"]) {
+    await database.query('UPDATE "User" SET "displayLanguage"=$1::"Locale" WHERE id=$2', [language, workspace.userId]);
+    await page.goto(appPath(workspace.slug, "/settings/profile", language));
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await expect(kinds).toHaveCount(3);
+    await expectHydrated(kinds.first().getByRole("tab").first());
+    for (const width of [320, 390, 640, 768, 900, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await atEveryWidth
+        .poll(() => cutControls(emails, { mayScroll: false }), { message: `${language}, ${width} px` })
+        .toEqual([]);
+    }
+  }
+
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const kind of await kinds.all()) {
+      for (const mode of ["No email", "Email right away", "Daily digest"]) {
+        const choice = kind.getByRole("tab", { name: mode, exact: true });
+        await choice.click();
+        await expect(choice).toHaveAttribute("data-state", "active");
+      }
+    }
+  }
   expect(errors).toEqual([]);
 });
 

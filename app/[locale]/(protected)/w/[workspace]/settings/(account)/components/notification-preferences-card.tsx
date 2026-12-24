@@ -16,6 +16,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { cn } from "@/core/utils/cn";
 import { browserTimeZone } from "@/core/utils/time-zone";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 import { NOTIFICATION_EMAIL_MODES } from "@/features/notifications/notification.schema";
@@ -28,6 +29,7 @@ type Props = { initial: NotificationPreferencesDto };
 type Mode = (typeof NOTIFICATION_EMAIL_MODES)[number];
 
 const PAUSE_DEFAULT_DAYS = 7;
+const STACKED_CLASS = "@max-[40rem]/emails:block";
 
 export function NotificationPreferencesCard({ initial }: Props) {
   const t = useTranslations();
@@ -101,9 +103,9 @@ export function NotificationPreferencesCard({ initial }: Props) {
         <p className="text-sm text-muted-foreground">{t("Notifications.preferences.description")}</p>
       </AppCardHeader>
 
-      <AppCardBody>
-        <Table>
-          <TableHeader>
+      <AppCardBody className="@container/emails">
+        <Table className={cn("w-full", STACKED_CLASS)}>
+          <TableHeader className="@max-[40rem]/emails:hidden">
             <TableRow>
               <TableHead>{t("Notifications.preferences.kind")}</TableHead>
 
@@ -111,13 +113,13 @@ export function NotificationPreferencesCard({ initial }: Props) {
             </TableRow>
           </TableHeader>
 
-          <TableBody>
+          <TableBody className={STACKED_CLASS}>
             {preferences.map((preference) => {
               const kindLabel = t(`Notifications.kinds.${preference.kind}`);
 
               return (
-                <TableRow key={preference.kind} data-notification-kind={preference.kind}>
-                  <TableCell className="align-middle whitespace-normal">
+                <TableRow key={preference.kind} className={STACKED_CLASS} data-notification-kind={preference.kind}>
+                  <TableCell className={cn("align-middle whitespace-normal", STACKED_CLASS)}>
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <span className="text-sm font-medium">{kindLabel}</span>
 
@@ -125,7 +127,12 @@ export function NotificationPreferencesCard({ initial }: Props) {
                     </div>
                   </TableCell>
 
-                  <TableCell className="w-px align-middle">
+                  <TableCell
+                    className={cn(
+                      "w-px align-middle @max-[40rem]/emails:w-full @max-[40rem]/emails:pt-0 @max-[40rem]/emails:pb-3",
+                      STACKED_CLASS,
+                    )}
+                  >
                     <SegmentedControl
                       idPrefix={`notification-${preference.kind}`}
                       items={NOTIFICATION_EMAIL_MODES.map((mode) => ({
@@ -134,7 +141,7 @@ export function NotificationPreferencesCard({ initial }: Props) {
                         disabled: pending || pausedUntil !== null,
                       }))}
                       label={t("Notifications.preferences.modeLabel", { kind: kindLabel })}
-                      listClassName="w-max auto-cols-max"
+                      listClassName="@max-lg/emails:h-auto @max-lg/emails:grid-flow-row @max-lg/emails:[&>*]:h-8 @lg/emails:w-max @lg/emails:auto-cols-max"
                       value={preference.emailMode}
                       onValueChange={(value) => change(preference.kind, value)}
                     />

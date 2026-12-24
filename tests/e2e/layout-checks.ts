@@ -56,15 +56,18 @@ export async function canBeScrolledTo(target: Locator): Promise<boolean> {
   });
 }
 
-/** Every control of the scope that a frame around it, or the window, cuts at the side with no way to scroll there. */
-export async function cutControls(scope: Locator): Promise<string[]> {
-  return scope.evaluate((root) => {
+/**
+ * Every control of the scope that a frame around it, or the window, cuts at the side. A frame that scrolls sideways is
+ * a way to get there, unless the controls have to be in view without it.
+ */
+export async function cutControls(scope: Locator, { mayScroll = true } = {}): Promise<string[]> {
+  return scope.evaluate((root, mayScroll) => {
     const isCut = (control: Element) => {
       const { left, right, width, height } = control.getBoundingClientRect();
       if (width <= 1 || height <= 1) return false;
       for (let frame = control.parentElement; frame; frame = frame.parentElement) {
         const { overflowX } = getComputedStyle(frame);
-        if (/(auto|scroll)/u.test(overflowX)) return false;
+        if (mayScroll && /(auto|scroll)/u.test(overflowX)) return false;
         const edge = frame.getBoundingClientRect();
         if (overflowX !== "visible" && (left < edge.left - 1 || right > edge.right + 1)) return true;
       }
@@ -76,7 +79,7 @@ export async function cutControls(scope: Locator): Promise<string[]> {
         (control) =>
           control.getAttribute("aria-label") || control.textContent || control.id || control.outerHTML.slice(0, 160),
       );
-  });
+  }, mayScroll);
 }
 
 /**
