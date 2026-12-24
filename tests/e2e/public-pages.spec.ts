@@ -650,6 +650,34 @@ test.describe("long text", () => {
   });
 });
 
+test.describe("long addresses and code names", () => {
+  test("stay inside the column of a long text on a phone", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        for (const path of ["/privacy", "/docs/webhooks", "/docs/mcp"]) {
+          await page.goto(publicPath(path));
+          const cut = await page
+            .locator("main .prose")
+            .first()
+            .evaluate((text) =>
+              [...text.querySelectorAll("a, code")]
+                .filter((part) => !part.closest("pre, table"))
+                .filter((part) => part.getBoundingClientRect().right > text.getBoundingClientRect().right + 1)
+                .map((part) => part.textContent),
+            );
+          expect(cut, `${path} at ${width}`).toEqual([]);
+        }
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("pricing comparison table", () => {
   test("keeps the featured header cell square and opaque so pinned rows never show past its rounded frame", async ({
     browser,
