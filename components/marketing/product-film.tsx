@@ -45,7 +45,7 @@ export async function ProductFilm() {
         </div>
       </div>
 
-      <p className="mk-caption mx-auto mt-5 max-w-[40rem] text-center">{t("caption")}</p>
+      <p className="mk-caption mx-auto mt-5 max-w-(--mk-measure) text-center">{t("caption")}</p>
     </section>
   );
 }

@@ -201,7 +201,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
       </MarketingSection>
 
       <MarketingSection className="mk-section" title={page.proofTitle}>
-        <ul className="mx-auto mt-10 grid max-w-[60rem] gap-3 sm:grid-cols-2 sm:gap-4" data-ad-landing-proof="">
+        <ul className="mx-auto mt-10 grid max-w-(--mk-panel) gap-3 sm:grid-cols-2 sm:gap-4" data-ad-landing-proof="">
           {page.proof.map((item) => (
             <li key={item.title} className="mk-card flex gap-3 p-5">
               <Check aria-hidden className="mt-1 size-4 shrink-0 text-foreground" />
@@ -209,7 +209,7 @@ export function AdLandingPageView({ locale, slug }: Props) {
               <div className="min-w-0">
                 <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
 
-                <p className="mt-1.5 text-[0.9375rem] leading-6 text-muted-foreground">{item.text}</p>
+                <p className="mk-body mt-1.5">{item.text}</p>
               </div>
             </li>
           ))}

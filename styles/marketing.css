@@ -53,6 +53,7 @@
   --mk-section-space: clamp(5rem, 3.6rem + 5.6vw, 8.5rem);
   --mk-header-gap: clamp(2.5rem, 2rem + 2vw, 4rem);
   --mk-measure: 40rem;
+  --mk-panel: 60rem;
 }
 
 .dark {

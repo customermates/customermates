@@ -48,7 +48,10 @@ export function MarketingHero({
       <HeroParticleField />
 
       <MarketingContainer className="relative pt-8 pb-10 sm:pt-20 sm:pb-12 lg:pt-24">
-        <div className="mk-enter mx-auto flex max-w-[60rem] flex-col items-center text-center" {...CONSENT_KEEP_CLEAR}>
+        <div
+          className="mk-enter mx-auto flex max-w-(--mk-panel) flex-col items-center text-center"
+          {...CONSENT_KEEP_CLEAR}
+        >
           {sourceBadge ? (
             <SourceBadge className="mk-hero-chip" />
           ) : eyebrow ? (

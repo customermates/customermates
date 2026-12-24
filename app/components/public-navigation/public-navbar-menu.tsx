@@ -392,7 +392,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
         <div className="grid gap-0.5 px-1.5">
           <p className="truncate text-[13px] leading-5 font-medium text-foreground">{link.title}</p>
 
-          <p className="truncate text-[13px] leading-5 text-muted-foreground" title={preview.description}>
+          <p className="mk-caption truncate" title={preview.description}>
             {preview.description}
           </p>
         </div>

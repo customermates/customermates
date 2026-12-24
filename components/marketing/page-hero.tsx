@@ -60,12 +60,12 @@ export function PageHero(props: Props) {
             className={cn(
               "min-w-0",
               "mk-enter",
-              visual ? "col-span-12 lg:col-span-6 lg:pr-8" : "flex max-w-[60rem] flex-col items-center",
+              visual ? "col-span-12 lg:col-span-6 lg:pr-8" : "flex max-w-(--mk-panel) flex-col items-center",
             )}
           >
             {showOpenSourceBadge ? <AiBadge className="mk-hero-chip mb-6" /> : null}
 
-            <div className={cn("m-0", visual ? "mk-display" : "mk-hero max-w-[60rem]")}>
+            <div className={cn("m-0", visual ? "mk-display" : "mk-hero max-w-(--mk-panel)")}>
               <h1 className="inline">
                 <HeadingText text={title} />
               </h1>

@@ -26,7 +26,7 @@ describe("public acquisition UI contract", () => {
     expect(hero).not.toContain("<GridPattern");
     expect(hero).toContain('<div aria-hidden className="mk-hero-light" />');
     expect(hero).toContain("<MarketingContainer");
-    expect(hero).toContain('visual ? "mk-display" : "mk-hero max-w-[60rem]"');
+    expect(hero).toContain('visual ? "mk-display" : "mk-hero max-w-(--mk-panel)"');
     expect(hero).toContain("visual?: ReactNode");
     expect(hero).not.toContain("WaveDecoration");
     expect(hero).not.toContain("var(--font-serif)");

@@ -69,13 +69,13 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
       <MarketingSection className="mk-section w-full" id="before-after">
         <SectionHeader description={beforeAfter.description} eyebrow={beforeAfter.eyebrow} title={beforeAfter.title} />
 
-        <div className="mx-auto mt-12 grid max-w-[60rem] gap-4 md:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-(--mk-panel) gap-4 md:grid-cols-2">
           <div className="mk-card p-6 sm:p-7">
             <p className="text-sm font-semibold text-muted-foreground">{beforeAfter.before.label}</p>
 
             <ul className="mt-5 space-y-3.5">
               {beforeAfter.before.points.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-[0.9375rem] leading-6 text-muted-foreground">
+                <li key={point} className="mk-body flex items-start gap-3">
                   <Minus aria-hidden className="mt-1 size-4 shrink-0" />
 
                   {point}
@@ -117,7 +117,7 @@ export function SolutionLanding({ landing, locale, solutionId, useCases }: Props
           </div>
         </div>
 
-        <p className="mx-auto mt-6 max-w-[40rem] text-center text-sm text-muted-foreground">{plan.limits}</p>
+        <p className="mx-auto mt-6 max-w-(--mk-measure) text-center text-sm text-muted-foreground">{plan.limits}</p>
       </MarketingSection>
     </>
   );

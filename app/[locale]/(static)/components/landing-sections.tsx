@@ -123,7 +123,7 @@ export async function LandingVisual({
           />
 
           {visual.caption ? (
-            <p className="mk-caption mx-auto mt-5 max-w-[40rem] text-center">{visual.caption}</p>
+            <p className="mk-caption mx-auto mt-5 max-w-(--mk-measure) text-center">{visual.caption}</p>
           ) : null}
         </MarketingSection>
       );
