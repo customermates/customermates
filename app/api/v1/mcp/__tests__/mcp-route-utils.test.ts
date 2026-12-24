@@ -761,7 +761,10 @@ describe("anonymous MCP discovery", () => {
 
   it.each([
     ["a tool call", { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "discoverable", arguments: {} } }],
-    ["a resource list", requestBody("resources/list", 4)],
+    [
+      "a resource read",
+      { jsonrpc: "2.0", id: 4, method: "resources/read", params: { uri: "customermates://wiki/catalog?page=1" } },
+    ],
     ["a prompt read", { jsonrpc: "2.0", id: 5, method: "prompts/get", params: { name: "get-started" } }],
     ["a batch that hides a tool call behind tools/list", [requestBody("tools/list", 6), requestBody("tools/call", 7)]],
   ])("still challenges %s without a credential", async (_label, body) => {
@@ -814,7 +817,7 @@ describe("anonymous MCP discovery", () => {
 
   it("limits discovery per address and leaves other addresses and signed-in clients alone", async () => {
     const handler = createMcpRoute({ test: [discoverableTool] });
-    const ping = (address: string, credential: Record<string, string> = {}) =>
+    const ping = (address: string, credential: Record<string, string> = {}, method = "ping") =>
       handler(
         new Request("http://localhost:4105/api/v1/mcp?toolsets=test", {
           method: "POST",
@@ -824,7 +827,7 @@ describe("anonymous MCP discovery", () => {
             "x-forwarded-for": address,
             ...credential,
           },
-          body: JSON.stringify(requestBody("ping", 1)),
+          body: JSON.stringify(requestBody(method, 1)),
         }),
       );
 
@@ -835,6 +838,8 @@ describe("anonymous MCP discovery", () => {
     expect(limited.status).toBe(429);
     expect(Number(limited.headers.get("retry-after"))).toBeGreaterThan(0);
     expect(await limited.json()).toMatchObject({ error: "rate_limited" });
+    for (const method of ["prompts/list", "resources/list", "resources/templates/list"])
+      expect((await ping("203.0.113.7", {}, method)).status, method).toBe(429);
 
     expect((await ping("203.0.113.8")).status).toBe(200);
     expect((await ping("203.0.113.7", { "x-api-key": "valid" })).status).toBe(200);

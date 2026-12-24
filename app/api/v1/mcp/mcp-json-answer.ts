@@ -1,10 +1,10 @@
 const JSON_ANSWER_METHODS: ReadonlySet<unknown> = new Set(["initialize", "ping", "tools/list"]);
 
-async function isSingleQuickCall(request: Request): Promise<boolean> {
+async function isSingleCallOf(methods: ReadonlySet<unknown>, request: Request): Promise<boolean> {
   if (request.method !== "POST") return false;
   try {
     const body: unknown = await request.clone().json();
-    return typeof body === "object" && body !== null && "method" in body && JSON_ANSWER_METHODS.has(body.method);
+    return typeof body === "object" && body !== null && "method" in body && methods.has(body.method);
   } catch {
     return false;
   }
@@ -25,8 +25,9 @@ function onlyResult(stream: string): string | null {
 export async function withJsonAnswer(
   request: Request,
   handle: (request: Request) => Promise<Response>,
+  methods: ReadonlySet<unknown> = JSON_ANSWER_METHODS,
 ): Promise<Response> {
-  const quick = await isSingleQuickCall(request);
+  const quick = await isSingleCallOf(methods, request);
   const response = await handle(request);
   if (!quick || response.status !== 200 || !response.headers.get("content-type")?.startsWith("text/event-stream"))
     return response;

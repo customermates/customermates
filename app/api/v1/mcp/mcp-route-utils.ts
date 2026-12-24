@@ -417,6 +417,9 @@ const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
   "ping",
   "server/discover",
   "tools/list",
+  "prompts/list",
+  "resources/list",
+  "resources/templates/list",
 ]);
 
 async function isPublicDiscoveryRequest(request: Request): Promise<boolean> {
@@ -612,7 +615,7 @@ export function createMcpRoute(
   toolGroups: Record<string, McpTool[]>,
   alwaysOn: McpTool[] = [],
   endpoint = MCP_ENDPOINT_PATH,
-  registerFeatures?: (server: McpServer, tools: McpTool[]) => void,
+  registerFeatures?: (server: McpServer, tools: McpTool[], signedIn: boolean) => void,
   operatorTools: McpTool[] = [],
   options: McpRouteOptions = {},
 ) {
@@ -645,13 +648,13 @@ export function createMcpRoute(
     return toolset;
   }
 
-  function handlerFor(toolsetKey: string, operator: boolean) {
-    const { tools, instructions } = toolsetFor(toolsetKey, operator);
+  function handlerFor(toolsetKey: string, caller: "anonymous" | "member" | "operator") {
+    const { tools, instructions } = toolsetFor(toolsetKey, caller === "operator");
     return createMcpHandler(
       (server) => {
         registerAllTools(server, tools, directory);
         registerPrompts(server, tools, offeredToolNames);
-        registerFeatures?.(server, tools);
+        registerFeatures?.(server, tools, caller !== "anonymous");
       },
       { serverInfo: MCP_SERVER_INFO, instructions },
       { streamableHttpEndpoint: endpoint },
@@ -667,7 +670,7 @@ export function createMcpRoute(
     if (admission && !admission.allowed) return discoveryRateLimited(admission.retryAfterSeconds);
     const toolsets = resolveToolsetKey(request, knownKeys);
     if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
-    return withJsonAnswer(request, handlerFor(toolsets.key, false));
+    return withJsonAnswer(request, handlerFor(toolsets.key, "anonymous"), PUBLIC_DISCOVERY_METHODS);
   }
 
   const accountToolNames = new Set(
@@ -768,7 +771,7 @@ export function createMcpRoute(
       const toolsets = resolveToolsetKey(request, knownKeys);
       if ("unknown" in toolsets) return unknownToolsets(toolsets.unknown, knownKeys);
       const operator = await isOperatorRequest(operatorTools);
-      const handler = handlerFor(toolsets.key, operator);
+      const handler = handlerFor(toolsets.key, operator ? "operator" : "member");
       const target = workspaceId ? await atEndpoint(request, endpoint) : request;
       return toolCall.toolCall ? handler(target) : withJsonAnswer(target, handler);
     };
@@ -781,8 +784,8 @@ export function createMcpRoute(
       : mcpProtectedResourceMetadataUrl(env.BASE_URL, workspaceId);
     if (!workspaceId) {
       if (!(await isMcpRequestAuthorized(request))) {
-        const { apiKey, bearer } = credentialHeaders(request);
-        if (!apiKey && !bearer && (await isPublicDiscoveryRequest(request))) return anonymousDiscovery(request);
+        const unsigned = !request.headers.has("x-api-key") && !request.headers.has("authorization");
+        if (unsigned && (await isPublicDiscoveryRequest(request))) return anonymousDiscovery(request);
         return unauthorizedChallenge(resourceMetadataUrl);
       }
       const toolCall = await readMcpToolCall(request);
