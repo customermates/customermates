@@ -332,7 +332,6 @@
     {
       "files": [
         "core/fumadocs/docs-code-block.tsx",
-        "core/fumadocs/docs-demo.tsx",
         "core/fumadocs/markdown-base-components.tsx",
         "core/fumadocs/schemas/common.ts",
         "core/fumadocs/status-icon.tsx",
