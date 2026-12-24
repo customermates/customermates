@@ -218,7 +218,7 @@ export function recordValueDescriptor(
 }
 
 function namedMember(member: ActivityMemberDto, formerMember: string): ActivityMemberDto {
-  return `${member.firstName}${member.lastName}`.trim() ? member : { ...member, firstName: formerMember, lastName: "" };
+  return memberName(member) ? member : { ...member, firstName: formerMember, lastName: "" };
 }
 
 export function subjectDescriptor(subject: ActivitySubjectDto, formerMember: string): ChangeValueDescriptor {
