@@ -23,7 +23,7 @@ import { downloadRecordFile, recordFileContentUrl } from "./record-file-links";
 import { RecordFileDocumentPreview } from "./record-file-document-preview";
 import { RecordFileVideoPreview } from "./record-file-video-preview";
 import { RecordFileNameInput } from "./record-file-name-input";
-import { type RecordFileRename } from "./record-file-rename";
+import { type RecordFileRename } from "./use-record-file-rename";
 import { useRecordFileMeta } from "./record-file-meta";
 
 export type PreviewFile = Pick<RecordFileSummary, "id" | "name" | "mimeType"> &

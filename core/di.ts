@@ -45,17 +45,17 @@ import { SweepRecordDeliveriesInteractor } from "@/features/records/sweep-record
 import { WebhookAdmission } from "@/features/webhook/webhook-admission";
 import { WebhookTransportService } from "@/features/webhook/webhook-transport.service";
 import { GetRecordWidgetInteractor } from "@/features/widget/get-record-widget.interactor";
-import { UpsertRecordActivityWidgetInteractor } from "@/features/widget/record-activity-widget.interactor";
+import { UpsertRecordActivityWidgetInteractor } from "@/features/widget/upsert-record-activity-widget.interactor";
 import { RecordActivityWidgetReader } from "@/features/widget/record-activity-widget-reader";
-import { UpsertRecordWidgetInteractor } from "@/features/widget/record-widget.interactor";
+import { UpsertRecordWidgetInteractor } from "@/features/widget/upsert-record-widget.interactor";
 import { SaveWidgetInteractor } from "@/features/widget/save-widget.interactor";
 import { RecordWidgetReader } from "@/features/widget/record-widget-reader";
 import { WidgetDtoReader } from "@/features/widget/widget-dto-reader";
 import { PreviewRecordWidgetInteractor } from "@/features/widget/preview-record-widget.interactor";
 import { RecordCalendarWidgetReader } from "@/features/widget/record-calendar-widget-reader";
 import { RecordMapWidgetReader } from "@/features/widget/record-map-widget-reader";
-import { UpsertRecordCalendarWidgetInteractor } from "@/features/widget/record-calendar-widget.interactor";
-import { UpsertRecordMapWidgetInteractor } from "@/features/widget/record-map-widget.interactor";
+import { UpsertRecordCalendarWidgetInteractor } from "@/features/widget/upsert-record-calendar-widget.interactor";
+import { UpsertRecordMapWidgetInteractor } from "@/features/widget/upsert-record-map-widget.interactor";
 import { PreviewRecordCalendarWidgetInteractor } from "@/features/widget/preview-record-calendar-widget.interactor";
 import { PreviewRecordMapWidgetInteractor } from "@/features/widget/preview-record-map-widget.interactor";
 import { wikiWebsiteNetwork } from "@/ee/wiki-crawl/wiki-website-network";
@@ -127,7 +127,7 @@ import { PrismaEventLogRepo } from "@/features/event/prisma-event-log.repository
 import { PrismaCompanyRepo } from "@/features/company/prisma-company.repository";
 import { PrismaDataViewRepo } from "@/features/data-view/prisma-data-view.repository";
 import { PrismaP13nRepo } from "@/features/p13n/prisma-p13n.repository";
-import { RecordConfigurationService } from "@/features/records/configuration.service";
+import { RecordConfigurationService } from "@/features/records/record-configuration.service";
 import { ConfigureRecordsProviderInteractor } from "@/features/records/configure-records-provider.interactor";
 import { ApplyRecordConfigurationInteractor } from "@/features/records/apply-record-configuration.interactor";
 import { RecordConfigurationWriter } from "@/features/records/record-configuration-writer";
@@ -209,7 +209,7 @@ import { DownloadRecordFileByGrantInteractor } from "@/features/record-files/dow
 import { UploadRecordFileInteractor } from "@/features/record-files/upload-record-file.interactor";
 import { AttachRecordFileInteractor } from "@/features/record-files/attach-record-file.interactor";
 import { RenameRecordFileInteractor } from "@/features/record-files/rename-record-file.interactor";
-import { AgentChatFileService } from "@/ee/agent-chat/agent-chat-files.service";
+import { AgentChatFileService } from "@/ee/agent-chat/agent-chat-file.service";
 import { AgentNativeFileLoader } from "@/ee/agent-chat/agent-native-file-loader";
 import { CompleteAgentChatFileUploadInteractor } from "@/ee/agent-chat/complete-agent-chat-file-upload.interactor";
 import { CreateAgentChatFileUploadInteractor } from "@/ee/agent-chat/create-agent-chat-file-upload.interactor";
@@ -545,7 +545,7 @@ import { PrismaAdConversionExportRepo } from "@/ee/operator/prisma-ad-conversion
 import { PrismaAdConversionUploadRepo } from "@/ee/operator/prisma-ad-conversion-upload.repository";
 import { UploadAdConversionsInteractor } from "@/ee/operator/upload-ad-conversions.interactor";
 import { AdConversionUploader } from "@/ee/operator/ad-conversion-uploader";
-import { UploadAdConversionsSystemInteractor } from "@/ee/lifecycle/upload-ad-conversions.interactor";
+import { UploadAdConversionsSystemInteractor } from "@/ee/lifecycle/upload-ad-conversions-system.interactor";
 import { GoogleDataManagerTransport } from "@/ee/operator/data-manager/google-data-manager-transport";
 import { PrismaOperatorAccessRepo } from "@/ee/operator/prisma-operator-access.repository";
 import { PrismaOperatorAuditRepo } from "@/ee/operator/prisma-operator-audit.repository";
@@ -2875,7 +2875,7 @@ export const getManageDataViewsInteractor = () =>
     getShareDataViewInteractor(),
     getManagePublicLinkInteractor(),
   );
-import { MutateThreadRecordsInteractor } from "@/ee/messaging/thread-records/thread-records.interactor";
+import { MutateThreadRecordsInteractor } from "@/ee/messaging/thread-records/mutate-thread-records.interactor";
 import { ReadThreadRecordsInteractor } from "@/ee/messaging/thread-records/read-thread-records.interactor";
 import { PrismaThreadRecordsRepo } from "@/ee/messaging/thread-records/prisma-thread-records.repository";
 import { AddressLookupCache } from "@/features/addresses/address-lookup-cache";

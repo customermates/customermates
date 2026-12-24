@@ -10,7 +10,7 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/records/actions", () => ({
   getRecordNavigationAction: vi.fn(),
 }));
 
-import { AgentUiControlStore } from "@/app/components/agent-chat/ui-control.store";
+import { AgentUiControlStore } from "@/app/components/agent-chat/agent-ui-control.store";
 
 const DESKTOP_PANEL_RECT = new DOMRect(1024, 324, 400, 560);
 const TABLET_PANEL_RECT = new DOMRect(384, 448, 400, 560);

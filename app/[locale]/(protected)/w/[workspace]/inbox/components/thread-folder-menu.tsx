@@ -15,7 +15,7 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { emailMoveTargets } from "@/ee/messaging/email-folders";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 
 export const ThreadFolderMenu = observer(({ actions }: { actions: readonly AppModalActionProps[] }) => {
   const t = useTranslations();

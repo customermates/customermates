@@ -6,7 +6,7 @@ import { DashboardPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/
 import { InboxPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/inbox/components/inbox-page-skeleton";
 import { SubscriptionPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-page-skeleton";
 import { OnboardingPageSkeleton } from "@/app/[locale]/(protected)/onboarding/wizard/components/onboarding-page-skeleton";
-import { ConnectedAccountsPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-resource-page-skeleton";
+import { ConnectedAccountsPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-page-skeleton";
 import { ProfileSettingsPageSkeleton } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings-page-skeleton";
 import { EntityDetailPageSkeleton } from "@/components/entity-detail/entity-detail-page-skeleton";
 import { CenteredCardPageSkeleton } from "@/components/shared/centered-card-page-skeleton";

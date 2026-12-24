@@ -16,7 +16,7 @@ import { DataViewContent } from "@/components/data-view/data-view-content";
 import { FilterPopover } from "@/components/data-view/header/filter-popover";
 import { DataViewDisplayOptions } from "@/components/data-view/header/display-options";
 import { AppCardHeader } from "@/components/card/app-card-header";
-import { DataViewPagination } from "@/components/data-view/header/pagination";
+import { DataViewPagination } from "@/components/data-view/header/data-view-pagination";
 import { PageState } from "@/components/page-state/page-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";

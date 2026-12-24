@@ -49,7 +49,7 @@ import {
   joinedConnectorPaintViolations,
   type NormalizedBox,
   type NormalizedPoint,
-} from "@/components/marketing/visuals/story-visual-layout";
+} from "@/components/marketing/visuals/golden-story-visual-layout";
 import { GoldenBenchmarkReviewSheet } from "@/components/marketing/visuals/visual-review-sheet";
 import {
   inlineApprovedVisualAssets,
@@ -1037,7 +1037,7 @@ describe("golden benchmark connector geometry", () => {
   });
 
   it("keeps connector geometry deterministic and free of DOM measurement", () => {
-    const sources = ["story-visual.tsx", "story-visual-layout.ts"].map((file) =>
+    const sources = ["story-visual.tsx", "golden-story-visual-layout.ts"].map((file) =>
       readFileSync(
         join(REPO_ROOT, "components", "marketing", "visuals", file),
         "utf8",

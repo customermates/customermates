@@ -41,7 +41,7 @@ const { RecordTrashService } = await import("@/features/records/record-trash.ser
 const { QueryRecordMeasureInteractor } = await import("@/features/records/query-record-measure.interactor");
 const { QueryRecordsInteractor } = await import("@/features/records/query-records.interactor");
 const { GetRecordPresentationInteractor } = await import("@/features/records/get-record-presentation.interactor");
-const { RecordConfigurationService } = await import("@/features/records/configuration.service");
+const { RecordConfigurationService } = await import("@/features/records/record-configuration.service");
 const { PreviewRecordConfigurationInteractor } = await import(
   "@/features/records/preview-record-configuration.interactor"
 );
@@ -50,8 +50,8 @@ const { createTestDataViewRepo, createTestRecordRepo } = await import("@/tests/h
 const { PrismaWidgetRepo } = await import("../prisma-widget.repository");
 const { RecordCalendarWidgetReader } = await import("../record-calendar-widget-reader");
 const { RecordMapWidgetReader } = await import("../record-map-widget-reader");
-const { UpsertRecordCalendarWidgetInteractor } = await import("../record-calendar-widget.interactor");
-const { UpsertRecordMapWidgetInteractor } = await import("../record-map-widget.interactor");
+const { UpsertRecordCalendarWidgetInteractor } = await import("../upsert-record-calendar-widget.interactor");
+const { UpsertRecordMapWidgetInteractor } = await import("../upsert-record-map-widget.interactor");
 const { GetRecordWidgetInteractor } = await import("../get-record-widget.interactor");
 const { RecordWidgetReader } = await import("../record-widget-reader");
 const { RecordActivityWidgetReader } = await import("../record-activity-widget-reader");

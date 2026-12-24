@@ -2,7 +2,7 @@ import type { BackgroundTaskService } from "@/core/utils/background-task.service
 import type { AppLocale } from "@/i18n/locale-registry";
 import type { RecordRepo, RecordRepoOwners } from "@/features/records/record.repo";
 import { RecordAccessPolicy } from "@/features/records/record-access";
-import type { RecordConfigurationService } from "@/features/records/configuration.service";
+import type { RecordConfigurationService } from "@/features/records/record-configuration.service";
 import type { RecordFileAttachmentService } from "@/features/records/record-file-attachment.service";
 import type { WebhookPauseNotifier } from "@/features/webhook/webhook-pause-notifier";
 import type { RecordWidgetConfigurationRepo } from "@/features/widget/record-widget-configuration.repo";

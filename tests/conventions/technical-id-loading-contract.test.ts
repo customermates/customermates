@@ -95,7 +95,7 @@ describe("technical-id loading contract", () => {
   it("reuses shared option skeletons for record relationships and inbox participants", () => {
     for (const path of [
       "app/[locale]/(protected)/w/[workspace]/records/[typeId]/components/record-relationship-editor.tsx",
-      "app/[locale]/(protected)/w/[workspace]/inbox/components/thread-participants-contacts.tsx",
+      "app/[locale]/(protected)/w/[workspace]/inbox/components/thread-participants.tsx",
     ]) {
       const source = read(path);
       expect(source, path).toContain("SelectionOptionsSkeleton");

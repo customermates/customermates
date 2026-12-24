@@ -68,7 +68,7 @@ const pureSkeletons = [
 ] as const;
 
 const featureSkeletons = [
-  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-resource-page-skeleton.tsx",
+  "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/profile-settings-page-skeleton.tsx",
   "app/[locale]/(protected)/w/[workspace]/settings/(workspace)/components/subscription/subscription-page-skeleton.tsx",
   "app/[locale]/(protected)/onboarding/wizard/components/onboarding-page-skeleton.tsx",

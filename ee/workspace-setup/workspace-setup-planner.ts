@@ -1,5 +1,5 @@
 import type { RecordAccessPolicy } from "@/features/records/record-access";
-import type { RecordConfigurationService } from "@/features/records/configuration.service";
+import type { RecordConfigurationService } from "@/features/records/record-configuration.service";
 import type { RecordRepo } from "@/features/records/record.repo";
 import type { PreviewRecordConfigurationInteractor } from "@/features/records/preview-record-configuration.interactor";
 import type { SetupAnswers } from "@/features/workspace-setup/setup-answers.schema";

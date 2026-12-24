@@ -4,7 +4,7 @@ import type { RecordRepo } from "@/features/records/record.repo";
 import type { SetupModelLabels } from "../setup-model-compiler";
 
 import { runWithTenant } from "@/core/decorators/tenant-context";
-import { RecordConfigurationService } from "@/features/records/configuration.service";
+import { RecordConfigurationService } from "@/features/records/record-configuration.service";
 import { createMockUser } from "@/tests/helpers/mock-user";
 
 export const SETUP_COMPANY_ID = "6d2b8e0e-3f43-4c1c-9a3c-5c1f0b8f2a11";

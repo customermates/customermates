@@ -101,7 +101,7 @@ const { GetRecordChoicesInteractor, RecordChoicesSchema } = await import("../get
 const { RecordMeasureSchema } = await import("../record-measure.schema");
 const { RecordQuerySchema } = await import("../record-query.schema");
 const { RecordScalarSchema } = await import("../record-model.schema");
-const { RecordConfigurationService } = await import("../configuration.service");
+const { RecordConfigurationService } = await import("../record-configuration.service");
 const { calculationDependencyHash } = await import("../calculation-dependency-hash");
 const { ConfigureRecordsProviderInteractor } = await import("../configure-records-provider.interactor");
 const { ApplyRecordConfigurationInteractor } = await import("../apply-record-configuration.interactor");
@@ -182,10 +182,12 @@ const { manageRecordDetailLayoutTool } = await import("@/features/mcp-tools/reco
 const { createTestRecordOperationService, createTestRecordRepo, createTestDataViewRepo } = await import(
   "@/tests/helpers/record-repository"
 );
-const { UpsertRecordWidgetInteractor } = await import("@/features/widget/record-widget.interactor");
+const { UpsertRecordWidgetInteractor } = await import("@/features/widget/upsert-record-widget.interactor");
 const { RecordWidgetReader } = await import("@/features/widget/record-widget-reader");
 
-const { UpsertRecordActivityWidgetInteractor } = await import("@/features/widget/record-activity-widget.interactor");
+const { UpsertRecordActivityWidgetInteractor } = await import(
+  "@/features/widget/upsert-record-activity-widget.interactor"
+);
 const { RecordActivityWidgetReader } = await import("@/features/widget/record-activity-widget-reader");
 const { RecordActivityQuerySchema } = await import("@/features/activities/record-activities.schema");
 const { createTestWorkspaceRegistration } = await import("@/tests/helpers/workspace-registration");

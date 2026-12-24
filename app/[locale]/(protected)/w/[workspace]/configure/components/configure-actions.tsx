@@ -16,7 +16,7 @@ import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdow
 
 import { recordChannelsField } from "@/features/records/record-channels";
 import { useConfigurationDeletion } from "./use-configuration-deletion";
-import { ConfigureListAddItems, type ConfigureListAddKind } from "./configure-add-menu";
+import { ConfigureListAddItems, type ConfigureListAddKind } from "./configure-list-add-items";
 
 export type ConfigureAddKind = "list" | ConfigureListAddKind;
 

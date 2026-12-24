@@ -40,7 +40,7 @@ import {
   planAgentAttachments,
   type AgentAttachmentPlan,
 } from "./agent-attachments";
-import type { AgentChatFileService } from "./agent-chat-files.service";
+import type { AgentChatFileService } from "./agent-chat-file.service";
 import type { AgentTurnFile } from "./agent-native-files";
 import type { AgentRunContext } from "./agent-run-context";
 import type { AgentUsageService } from "./agent-usage.service";

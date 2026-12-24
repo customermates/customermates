@@ -1,7 +1,7 @@
 import type { MessagingService } from "../../messaging.service";
 import type { ConnectedAccount } from "@/generated/prisma";
 import type { CalendarWriteRepo } from "@/ee/calendar/calendar-write.repo";
-import type { BackfillConnectedAccountRepo } from "./backfill.repo";
+import type { BackfillConnectedAccountRepo } from "./backfill-connected-account.repo";
 
 import { z } from "zod";
 

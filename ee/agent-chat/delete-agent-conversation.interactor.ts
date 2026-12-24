@@ -7,7 +7,7 @@ import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 
 import type { PrismaAgentChatRepo } from "./prisma-agent-chat.repository";
-import type { AgentChatFileService } from "./agent-chat-files.service";
+import type { AgentChatFileService } from "./agent-chat-file.service";
 import { failNotFound } from "@/core/validation/interactor-failure-server";
 import { CustomErrorCode } from "@/core/validation/validation.types";
 

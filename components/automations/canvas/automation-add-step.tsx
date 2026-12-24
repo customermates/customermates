@@ -16,7 +16,7 @@ import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { focusOverlaySearch } from "@/components/ui/overlay-focus-target";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 
 export const AUTOMATION_QUICK_STEP_KINDS: readonly AutomationPaletteKind[] = [
   "agent",

@@ -22,7 +22,7 @@ vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => testCo
 vi.mock("@/components/ai-elements/message", () => ({
   MessageResponse: ({ children }: { children: ReactNode }) => createElement("span", null, children),
 }));
-vi.mock("@/app/components/agent-chat/ui-control.store", () => ({
+vi.mock("@/app/components/agent-chat/agent-ui-control.store", () => ({
   findAgentTargetElement: (targetId: string) => document.getElementById(targetId),
   findAgentTargetMenu: () => null,
 }));

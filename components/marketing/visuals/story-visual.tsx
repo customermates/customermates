@@ -32,7 +32,7 @@ import {
   type AuthoredConnector,
   type NormalizedBox,
   type NormalizedPoint,
-} from "./story-visual-layout";
+} from "./golden-story-visual-layout";
 import { VisualArtboard } from "./visual-artboard";
 
 export type GoldenStoryVisualTheme = "light" | "dark";

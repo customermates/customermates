@@ -28,7 +28,7 @@ const { PrismaUserRepo } = await import("@/features/user/prisma-user.repository"
 const { PrismaBillingUsageRepo } = await import("@/features/billing-usage/prisma-billing-usage.repository");
 const { RecordAccessPolicy } = await import("@/features/records/record-access");
 const { RecordCalculationService } = await import("@/features/records/record-calculation.service");
-const { RecordConfigurationService } = await import("@/features/records/configuration.service");
+const { RecordConfigurationService } = await import("@/features/records/record-configuration.service");
 const { RecordConfigurationWriter } = await import("@/features/records/record-configuration-writer");
 const { PreviewRecordConfigurationInteractor } = await import(
   "@/features/records/preview-record-configuration.interactor"
@@ -38,7 +38,7 @@ const { recordViewStateIsValid } = await import("@/features/records/record-view-
 const { QueryRecordMeasureInteractor } = await import("@/features/records/query-record-measure.interactor");
 const { PrismaWidgetRepo } = await import("@/features/widget/prisma-widget.repository");
 const { RecordWidgetReader } = await import("@/features/widget/record-widget-reader");
-const { UpsertRecordWidgetInteractor } = await import("@/features/widget/record-widget.interactor");
+const { UpsertRecordWidgetInteractor } = await import("@/features/widget/upsert-record-widget.interactor");
 const { getWebhookPauseNotifier } = await import("@/core/di");
 const { SetupPlanSchema } = await import("../setup-plan.schema");
 const { compileSetupRecordModel } = await import("../setup-model-compiler");

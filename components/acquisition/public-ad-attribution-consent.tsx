@@ -26,7 +26,7 @@ import {
 } from "@/features/acquisition/ad-click-url";
 import { stripLocalePrefix } from "@/i18n/locale-paths";
 import { isAdLandingPathname, isContentPathname } from "@/i18n/routing";
-import { useConsentBarKeepClear } from "./consent-bar-keep-clear";
+import { useConsentBarKeepClear } from "./use-consent-bar-keep-clear";
 import { OPEN_PRIVACY_CHOICES_EVENT } from "./privacy-choices-event";
 
 type AdAttributionVisit = { pendingAt: string; search: string; provider: AdProvider };

@@ -2,7 +2,11 @@ import type { MessagingService } from "../../messaging.service";
 import type { MessagingIngestRepo } from "../messaging-ingest.repo";
 import type { MoveThreadRecordLinksRepo } from "../../thread-records/move-thread-record-links.repo";
 import type { ConnectedAccount } from "@/generated/prisma";
-import type { BackfillConnectedAccountRepo, EmailPresenceAccount, EmailSighting } from "./backfill.repo";
+import type {
+  BackfillConnectedAccountRepo,
+  EmailPresenceAccount,
+  EmailSighting,
+} from "./backfill-connected-account.repo";
 import type { PageResult } from "./paginate";
 
 import { z } from "zod";

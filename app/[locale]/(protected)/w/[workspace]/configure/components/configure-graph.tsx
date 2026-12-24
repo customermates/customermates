@@ -18,7 +18,7 @@ import type {
 } from "./configure-graph-model";
 import type { ConfigureGraphPosition, ConfigureGraphRoute } from "./configure-graph-layout";
 import type { ConfigureGraphLayout } from "@/features/p13n/p13n-settings.schema";
-import type { ConfigureListAddKind } from "./configure-add-menu";
+import type { ConfigureListAddKind } from "./configure-list-add-items";
 
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -76,7 +76,7 @@ import { ACCOUNTS_NODE_ID, configureGraphData } from "./configure-graph-model";
 import { billingHref, settingsHref } from "@/core/navigation/settings-routes";
 import { MESSAGING_UPSELL_PLAN } from "@/app/components/upsell/plan-upsell-highlights";
 import { recordFieldTypeKey } from "@/features/records/record-input-value";
-import { ConfigureListAddItems } from "./configure-add-menu";
+import { ConfigureListAddItems } from "./configure-list-add-items";
 import { SublistSentence } from "./sublist-sentence";
 import {
   ConfigureNode,

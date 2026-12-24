@@ -12,7 +12,7 @@ import { failureUnwindCause, unwindFailure } from "@/core/validation/failure-unw
 import { isBusyDatabaseError, isTransactionEndedError } from "@/core/errors/prisma-client-error";
 import { RecordModelSchema, RecordRefSchema } from "./record-model.schema";
 import { ConfigurationChangeSchema } from "./configuration.schema";
-import type { RecordConfigurationService } from "./configuration.service";
+import type { RecordConfigurationService } from "./record-configuration.service";
 import type { RecordConfigurationWriter } from "./record-configuration-writer";
 import { purgeTrashOfDeletedLists } from "./record-trash-purge";
 import { MutateRecordSchema } from "./record-query.schema";

@@ -45,7 +45,7 @@ vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/
 vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/signature-layout-options", () => ({
   SignatureLayoutOptions: () => null,
 }));
-vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/signature-color-field", () => ({
+vi.mock("@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/email-link-color-field", () => ({
   EmailLinkColorField: () => null,
 }));
 vi.mock("@/components/forms/form-select", () => ({ FormSelect: () => null }));

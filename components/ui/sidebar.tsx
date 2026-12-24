@@ -6,7 +6,7 @@ import { PanelLeftIcon } from "lucide-react";
 import { Slot } from "radix-ui";
 import { useTranslations } from "next-intl";
 
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 import { cn } from "@/core/utils/cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

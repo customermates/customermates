@@ -34,7 +34,7 @@ import { MANUAL_ORDER_SORT_KEY } from "@/features/records/record-column.schema";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useIsWiderThan } from "@/hooks/use-media-query";
 
-import { CalendarDisplayOptions } from "./calendar-options";
+import { CalendarDisplayOptions } from "./calendar-display-options";
 import { ColumnVisibilityList } from "./column-visibility-list";
 import { GroupSummaryOptions } from "./group-summary-options";
 import { NONE_SELECT_VALUE } from "./none-select-value";

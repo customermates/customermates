@@ -19,7 +19,7 @@ import { downloadRecordFile, recordFileContentUrl } from "@/components/records/r
 import { uploaderNameOf, useRecordFileMeta } from "@/components/records/record-file-meta";
 import { RecordFileNameInput } from "@/components/records/record-file-name-input";
 import { useRecordFilePreview } from "@/components/records/record-file-preview";
-import { useRecordFileRename } from "@/components/records/record-file-rename";
+import { useRecordFileRename } from "@/components/records/use-record-file-rename";
 import { startRecordFileUpload } from "@/components/records/record-file-upload";
 import { type RecordFileUpload, RecordFileUploadQueue } from "@/components/records/record-file-upload-queue";
 import { useFileDrop } from "@/components/shared/use-file-drop";

@@ -26,7 +26,7 @@ vi.mock("@/components/ai-elements/message", () => ({
 }));
 
 import { AgentTourOverlay } from "@/app/components/agent-chat/agent-tour-overlay";
-import { AgentUiControlStore } from "@/app/components/agent-chat/ui-control.store";
+import { AgentUiControlStore } from "@/app/components/agent-chat/agent-ui-control.store";
 
 let container: HTMLDivElement;
 let reactRoot: Root;

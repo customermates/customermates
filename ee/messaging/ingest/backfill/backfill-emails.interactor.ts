@@ -1,7 +1,7 @@
 import type { MessagingService } from "../../messaging.service";
 import type { MessagingIngestRepo } from "../messaging-ingest.repo";
 import type { ConnectedAccount } from "@/generated/prisma";
-import type { BackfillConnectedAccountRepo } from "./backfill.repo";
+import type { BackfillConnectedAccountRepo } from "./backfill-connected-account.repo";
 import type { PageResult } from "./paginate";
 
 import { z } from "zod";

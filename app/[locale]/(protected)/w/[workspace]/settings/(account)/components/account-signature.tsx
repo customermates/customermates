@@ -21,7 +21,7 @@ import { EmailFrame } from "@/features/messaging/email-frame";
 import { composeEmailBodies } from "@/ee/messaging/outbound/email-signature";
 import { EmailFontFamily, EmailLinkStyle, EmailSettingsSchema, SignatureTemplate } from "@/ee/messaging/email-settings";
 
-import { EmailLinkColorField } from "./signature-color-field";
+import { EmailLinkColorField } from "./email-link-color-field";
 import { SignatureTemplatePicker } from "./signature-template-picker";
 import { SignatureLayoutOptions } from "./signature-layout-options";
 

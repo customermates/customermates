@@ -22,7 +22,7 @@ import type { EmailSettings } from "../email-settings";
 import { resolveStoredEmailSettings } from "../email-settings";
 
 import { EmailFolderSchema } from "../email-folders";
-import type { BackfillConnectedAccountRepo } from "../ingest/backfill/backfill.repo";
+import type { BackfillConnectedAccountRepo } from "../ingest/backfill/backfill-connected-account.repo";
 import type { UnusableProviderItemRepo } from "../ingest/unusable-provider-item.repo";
 import type { ClaimBackfillRepo } from "../ingest/claim-backfill.repo";
 import type { DispatchEmailPresenceSweepsRepo } from "../ingest/dispatch-email-presence-sweeps.repo";

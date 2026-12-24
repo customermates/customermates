@@ -2,7 +2,7 @@ import { act, createElement, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useConsentBarKeepClear } from "../consent-bar-keep-clear";
+import { useConsentBarKeepClear } from "../use-consent-bar-keep-clear";
 import { CONSENT_KEEP_CLEAR } from "../consent-keep-clear";
 
 const BAR_BOTTOM = 800;

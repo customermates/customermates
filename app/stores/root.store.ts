@@ -71,7 +71,7 @@ import { AgentKeyModalStore } from "@/components/agent-keys/agent-key-modal.stor
 import { AgentKeysStore } from "@/components/agent-keys/agent-keys.store";
 import { AgentRunsStore } from "@/components/agent-jobs/agent-runs.store";
 import { AgentChatStore } from "@/app/components/agent-chat/agent-chat.store";
-import { AgentUiControlStore } from "@/app/components/agent-chat/ui-control.store";
+import { AgentUiControlStore } from "@/app/components/agent-chat/agent-ui-control.store";
 import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
 import { saveDataViewStateAction, selectDataViewAction, upsertDataViewAction } from "@/app/actions";
 import {

@@ -14,7 +14,7 @@ import {
   PersonIdentity,
   ProviderMark,
 } from "@/components/marketing/visuals/native-visual-primitives";
-import { COMPOUND_CONNECTOR_STROKE } from "@/components/marketing/visuals/story-visual-layout";
+import { COMPOUND_CONNECTOR_STROKE } from "@/components/marketing/visuals/golden-story-visual-layout";
 import { VisualArtboard } from "@/components/marketing/visuals/visual-artboard";
 import type { VisualLocale, VisualPathway, VisualPlacement } from "@/components/marketing/visuals/visual-contract";
 

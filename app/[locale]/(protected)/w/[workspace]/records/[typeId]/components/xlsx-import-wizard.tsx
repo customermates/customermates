@@ -23,7 +23,7 @@ import { WizardProgress } from "@/components/shared/wizard-progress";
 import { XLSX_SKIP_KEY } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
 import { xlsxCellText } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 import { XLSX_WIZARD_STEPS } from "./xlsx-import-wizard.store";
-import { useXlsxImportText } from "./xlsx-import-text";
+import { useXlsxImportText } from "./use-xlsx-import-text";
 
 const FAILURE_DISPLAY_LIMIT = 200;
 

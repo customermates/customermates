@@ -29,7 +29,7 @@ import { AppCard } from "@/components/card/app-card";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { XlsxImportWizard } from "./xlsx-import-wizard";
-import { useXlsxImportText } from "./xlsx-import-text";
+import { useXlsxImportText } from "./use-xlsx-import-text";
 import { XlsxImportWizardStore } from "./xlsx-import-wizard.store";
 import { xlsxImportPorts } from "./xlsx-import-ports";
 

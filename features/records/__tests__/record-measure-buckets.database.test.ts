@@ -48,7 +48,7 @@ const { PrismaWidgetRepo } = await import("@/features/widget/prisma-widget.repos
 const { GetWidgetsInteractor } = await import("@/features/widget/get-widgets.interactor");
 const { getWidgetDtoReader } = await import("@/core/di");
 const { RecordWidgetReader } = await import("@/features/widget/record-widget-reader");
-const { UpsertRecordWidgetInteractor } = await import("@/features/widget/record-widget.interactor");
+const { UpsertRecordWidgetInteractor } = await import("@/features/widget/upsert-record-widget.interactor");
 
 const describeDatabase = getLocalDatabaseTestUrl() ? describe : describe.skip;
 const companies: string[] = [];

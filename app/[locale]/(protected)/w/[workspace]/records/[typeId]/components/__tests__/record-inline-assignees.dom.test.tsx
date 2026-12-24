@@ -123,7 +123,7 @@ import type { BaseFormStore } from "@/core/base/base-form.store";
 
 import { RecordInlineAssignees, canEditAssignees, canEditInline } from "../record-inline-field";
 import { createCrmPreset, presetId } from "@/features/records/crm-preset";
-import { RecordCardContent } from "../record-chip-row";
+import { RecordCardContent } from "../record-card-content";
 
 let root: Root | undefined;
 let host: HTMLDivElement | undefined;

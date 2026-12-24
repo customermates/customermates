@@ -11,7 +11,7 @@ import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 
 import { DataViewContent } from "@/components/data-view/data-view-content";
-import { DataViewPagination } from "@/components/data-view/header/pagination";
+import { DataViewPagination } from "@/components/data-view/header/data-view-pagination";
 import { ItemCount } from "@/components/data-view/item-count";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
