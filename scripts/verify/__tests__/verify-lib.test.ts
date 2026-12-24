@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
   baselineInput,
@@ -304,17 +304,19 @@ afterAll(() => TEST_ACCOUNT_IDS.delete(FIXTURE_ACCOUNT));
 
 describe("live-check fixture accounts", () => {
   const inbox = "fixture-inbox@example.test";
+  const receiverInbox = "fixture-receiver@example.test";
   const account = (id: string, overrides: Record<string, unknown> = {}) => ({
     id,
     name: inbox,
     provider: "imap",
     status: "running",
     created_at: "2026-12-20T10:00:00.000Z",
+    initial_sync: { status: "completed", started_at: "2026-12-20T10:00:01.000Z" },
     ...overrides,
   });
 
-  beforeAll(() => TEST_INBOX_HASHES.add(inboxHash(inbox)));
-  afterAll(() => TEST_INBOX_HASHES.delete(inboxHash(inbox)));
+  beforeAll(() => [inbox, receiverInbox].forEach((address) => TEST_INBOX_HASHES.add(inboxHash(address))));
+  afterAll(() => [inbox, receiverInbox].forEach((address) => TEST_INBOX_HASHES.delete(inboxHash(address))));
 
   it("trusts no account id unless the run passed one in", () => {
     expect(TEST_ACCOUNT_IDS.has("")).toBe(false);
@@ -339,9 +341,13 @@ describe("live-check fixture accounts", () => {
     const password = "fixture-password-value";
     const apiKey = "fixture-api-key-value";
     type Call = { method: string; path: string; body: Record<string, unknown> | null };
+    /** What an account shows as its initial sync, after the settings posted for it in this run (true for on). */
+    type SyncAnswer = (id: string, posted: unknown[]) => { status: string; started_at?: string } | null;
 
-    function provider(accounts: Record<string, unknown>[], answers: { intent?: Record<string, unknown> } = {}) {
+    function provider(accounts: Record<string, unknown>[], answers: { intent?: Record<string, unknown>; sync?: SyncAnswer } = {}) {
       const calls: Call[] = [];
+      const postedFor = (id: string) =>
+        calls.filter((call) => call.body?.account_id === id).map((call) => (call.body?.config as { initial_sync_enable: unknown }).initial_sync_enable);
       const fetchImpl = async (url: string, init: RequestInit = {}) => {
         const { pathname } = new URL(url);
         const body = typeof init.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : null;
@@ -350,9 +356,10 @@ describe("live-check fixture accounts", () => {
         if (pathname === "/v2/accounts") return json({ object: "Accounts", data: accounts, has_more: false });
         if (pathname === "/v2/auth/intent")
           return json(answers.intent ?? { object: "Account", ...account(String(body?.account_id ?? "acc_connected")) });
-        const id = pathname.split("/").pop();
+        const id = String(pathname.split("/").pop());
         const found = accounts.find((entry) => entry.id === id) ?? (id === "acc_connected" ? account("acc_connected") : null);
-        return found ? json({ ...found, status: "running", initial_sync: { status: "completed" } }) : json({ type: "api/resource_not_found" }, 404);
+        const initialSync = answers.sync ? answers.sync(id, postedFor(id)) : { status: "completed" };
+        return found ? json({ ...found, status: "running", initial_sync: initialSync }) : json({ type: "api/resource_not_found" }, 404);
       };
       return { calls, fetchImpl };
     }
@@ -406,6 +413,81 @@ describe("live-check fixture accounts", () => {
       if (!(error instanceof Error)) throw new Error("Expected the checkpoint to stop the run");
       expect(error.message).toMatch(/OTP checkpoint; a maintainer has to connect it/);
       for (const secret of [inbox, password, apiKey]) expect(error.message).not.toContain(secret);
+    });
+
+    describe("with an initial sync that has not finished", () => {
+      const accounts = [account("acc_sender"), account("acc_receiver", { name: receiverInbox })];
+      const both = { sender: "acc_sender", receiver: "acc_receiver" };
+      const startedMinutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+      const finished = { status: "completed", started_at: "2026-12-20T10:00:01.000Z" };
+      const resolveBoth = (fetchImpl: (url: string, init?: RequestInit) => Promise<Response>, log?: (message: string) => void) =>
+        resolve(fetchImpl, { receiverAddress: receiverInbox, log });
+      const settingsPosted = (calls: Call[]) => calls.filter((call) => call.method !== "GET").map(({ method, path, body }) => ({ method, path, account: body?.account_id, config: body?.config }));
+
+      afterEach(() => void vi.useRealTimers());
+
+      it("takes a sender whose sync still runs, because only the receiver's history is read", async () => {
+        const running = { status: "running", started_at: startedMinutesAgo(900) };
+        const { calls, fetchImpl } = provider(accounts, { sync: (id) => (id === "acc_sender" ? running : finished) });
+        expect(await resolveBoth(fetchImpl)).toEqual({ ...both, reconnected: [] });
+        expect(settingsPosted(calls)).toEqual([]);
+      });
+
+      it("waits for the receiver's sync and leaves it alone for 30 minutes", async () => {
+        const running = { status: "running", started_at: startedMinutesAgo(29) };
+        let reads = 0;
+        const { calls, fetchImpl } = provider(accounts, { sync: (id) => (id === "acc_receiver" && ++reads < 3 ? running : finished) });
+        expect(await resolveBoth(fetchImpl)).toEqual({ ...both, reconnected: [] });
+        expect(reads).toBe(3);
+        expect(settingsPosted(calls)).toEqual([]);
+      });
+
+      it("switches a sync that hangs off and on once, on the same account, and waits for the fresh one", async () => {
+        const hanging = { status: "running", started_at: startedMinutesAgo(31) };
+        const fresh = startedMinutesAgo(0);
+        // Right after the switch the provider may still show the sync that was stopped, in whatever state it ended.
+        const afterwards = [{ ...hanging, status: "failed" }, { ...hanging, status: "completed" }, null, { status: "running", started_at: fresh }, { status: "completed", started_at: fresh }];
+        const { calls, fetchImpl } = provider(accounts, {
+          sync: (id, posted) => (id === "acc_sender" ? finished : posted.includes(true) ? (afterwards.shift() ?? null) : hanging),
+        });
+        const logged: string[] = [];
+        expect(await resolveBoth(fetchImpl, (message) => logged.push(message))).toEqual({ ...both, reconnected: [] });
+        expect(afterwards).toEqual([]);
+        expect(settingsPosted(calls)).toEqual(
+          [false, true].map((enabled) => ({ method: "POST", path: "/v2/auth/intent", account: "acc_receiver", config: { initial_sync_enable: enabled } })),
+        );
+        expect(logged.join("\n")).toMatch(/receiver test inbox has been running for 31 min/);
+        for (const secret of [inbox, receiverInbox, password, apiKey]) expect(logged.join("\n")).not.toContain(secret);
+      });
+
+      it("ends with a clear message when the fresh sync hangs too", async () => {
+        vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-24T01:00:00.000Z") });
+        const hanging = { status: "running", started_at: startedMinutesAgo(31) };
+        const { calls, fetchImpl } = provider(accounts, {
+          sync: (id) => {
+            vi.setSystemTime(Date.now() + 5 * 60_000);
+            return id === "acc_sender" ? finished : hanging;
+          },
+        });
+        await expect(resolveBoth(fetchImpl)).rejects.toThrow(/receiver test inbox was not ready after 20 min .*, although its initial sync was switched off and on once; a maintainer has to look/);
+        expect(settingsPosted(calls)).toHaveLength(2);
+      });
+
+      it("never goes on with another account than the one that hangs", async () => {
+        const { calls, fetchImpl } = provider(accounts, {
+          intent: { object: "Account", ...account("acc_duplicate", { name: receiverInbox }) },
+          sync: (id) => (id === "acc_sender" ? finished : { status: "running", started_at: startedMinutesAgo(31) }),
+        });
+        await expect(resolveBoth(fetchImpl)).rejects.toThrow(/created a different account/);
+        expect(settingsPosted(calls)).toHaveLength(1);
+      });
+
+      it("switches the receiver's sync on when an earlier run stopped while it was off", async () => {
+        const withoutSync = [accounts[0], { ...accounts[1], initial_sync: undefined }];
+        const { calls, fetchImpl } = provider(withoutSync, { sync: (id, posted) => (id === "acc_sender" || posted.includes(true) ? finished : null) });
+        expect(await resolveBoth(fetchImpl)).toEqual({ ...both, reconnected: ["receiver"] });
+        expect(settingsPosted(calls)).toEqual([{ method: "POST", path: "/v2/auth/intent", account: "acc_receiver", config: { initial_sync_enable: true } }]);
+      });
     });
   });
 
