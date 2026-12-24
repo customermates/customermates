@@ -8,7 +8,7 @@ import { Download, X } from "lucide-react";
 
 import { Icon } from "@/components/shared/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useIsTruncated } from "@/core/utils/use-is-truncated";
+import { useIsTruncated } from "@/hooks/use-is-truncated";
 import { cn } from "@/core/utils/cn";
 
 import { attachmentRowClass } from "./attachment-classify";

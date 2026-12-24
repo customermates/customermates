@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/core/utils/use-is-truncated", () => ({ useIsTruncated: () => false }));
+vi.mock("@/hooks/use-is-truncated", () => ({ useIsTruncated: () => false }));
 
 import { AppChip } from "@/components/chip/app-chip";
 import { ClickableChip } from "@/components/chip/clickable-chip";

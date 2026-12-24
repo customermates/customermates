@@ -61,7 +61,7 @@ vi.mock("@/components/data-view/filter-palette/inputs/use-filter-select-items", 
   }),
 }));
 
-vi.mock("@/core/utils/use-debounced-value", () => ({
+vi.mock("@/hooks/use-debounced-value", () => ({
   useDebouncedValue: (value: string) => value,
 }));
 

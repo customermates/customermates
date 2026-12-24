@@ -33,7 +33,7 @@ import { reportApplicationError, runUserAction } from "@/core/errors/report-appl
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { actionData } from "@/core/utils/action-data";
 import { cn } from "@/core/utils/cn";
-import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { wikiPageUrl } from "@/features/wiki/wiki-links";
 import { Action } from "@/generated/prisma";
 import { useTouchInput } from "@/hooks/use-touch-input";

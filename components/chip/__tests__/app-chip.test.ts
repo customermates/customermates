@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => ({ isTruncated: false }));
 
-vi.mock("@/core/utils/use-is-truncated", () => ({
+vi.mock("@/hooks/use-is-truncated", () => ({
   useIsTruncated: () => harness.isTruncated,
 }));
 vi.mock("@/components/ui/tooltip", () => ({

@@ -144,7 +144,7 @@ vi.mock("@/core/errors/report-application-error", () => ({
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ formatDescriptiveShortDate: (date: Date) => date.toISOString().slice(0, 10) }),
 }));
-vi.mock("@/core/utils/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => harness.copy }));
+vi.mock("@/hooks/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => harness.copy }));
 vi.mock("@/i18n/navigation", () => ({
   IntlLink: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) =>
     createElement("a", props, children),

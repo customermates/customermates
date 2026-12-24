@@ -36,7 +36,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, values?: Record<string, string>) =>
     values ? `${key}:${Object.values(values).join(",")}` : key,
 }));
-vi.mock("@/core/utils/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => harness.clipboard }));
+vi.mock("@/hooks/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => harness.clipboard }));
 vi.mock("@/core/stores/root-store.provider", () => ({
   useRootStore: () => ({
     messagingThreadDetailStore: {

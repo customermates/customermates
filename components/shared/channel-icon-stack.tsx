@@ -14,7 +14,7 @@ import { StackDropdownItem } from "@/components/shared/stack-dropdown-item";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { contactHref } from "@/core/utils/contact-href";
-import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { byChannelGroup, channelLabelKey } from "@/features/records/record-identity-provider";
 import { getChannelIcon } from "@/ee/messaging/provider-icon";
 import { channelContact } from "@/ee/messaging/thread-display";

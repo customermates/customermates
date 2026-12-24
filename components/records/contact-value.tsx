@@ -10,7 +10,7 @@ import { CopyableText } from "@/components/shared/copyable-text";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
 import { contactHref } from "@/core/utils/contact-href";
-import { useCopyToClipboard } from "@/core/utils/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 export type ContactClickAction = "open" | "copy";
 

@@ -52,7 +52,7 @@ import { runUserAction } from "@/core/errors/report-application-error";
 import { actionData } from "@/core/utils/action-data";
 import { getActiveUsersAction } from "@/app/[locale]/(protected)/w/[workspace]/settings/(workspace)/actions";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
-import { useDebouncedValue } from "@/core/utils/use-debounced-value";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { isRecordFieldWritable, recordDraftValue } from "@/features/records/record-input-value";
 import type { SentenceValueFormat } from "@/features/records/calculation-sentence";

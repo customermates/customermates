@@ -21,7 +21,7 @@ vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
     formatNumber: (value: number) => String(value),
   }),
 }));
-vi.mock("@/core/utils/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => clipboard }));
+vi.mock("@/hooks/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => clipboard }));
 vi.mock("@/components/ui/tooltip", () => ({
   TooltipProvider: ({ children }: { children: ReactNode }) => children,
   Tooltip: ({ children }: { children: ReactNode }) => children,

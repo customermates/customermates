@@ -23,7 +23,7 @@ import { reportApplicationError, runUserAction } from "@/core/errors/report-appl
 import { notifyIfWorkspaceChanged } from "@/core/errors/workspace-changed-notice";
 import { actorScope } from "@/core/utils/browser-storage";
 import { cn } from "@/core/utils/cn";
-import { useDebouncedValue } from "@/core/utils/use-debounced-value";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import {
   AGENT_CONTEXT_ATTACHMENT_LIMIT,
   agentContextAttachmentKey,
