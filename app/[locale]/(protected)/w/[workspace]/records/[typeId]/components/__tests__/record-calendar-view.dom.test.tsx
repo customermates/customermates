@@ -184,16 +184,17 @@ function grabAt(host: HTMLElement, day: string) {
 
 const move = (days: number) => ({ edge: "move", days, minutes: 0 });
 
+const reached = (day: string, reportedBefore = day) => ({
+  collisions: [{ id: day }],
+  over: { id: reportedBefore, data: { current: { date: reportedBefore } } },
+});
+
 async function drag(activatorEvent: Event, day: string, drop: string, edge = "move") {
   const active = { id: `r:${day}:${edge}`, data: { current: { recordId: "r", edge, day } } };
   await act(async () => {
     spy.onDragStart?.({ active, activatorEvent } as unknown as DragStartEvent);
     await Promise.resolve();
-    spy.onDragEnd?.({
-      active,
-      activatorEvent,
-      over: { id: drop, data: { current: { date: drop } } },
-    } as unknown as DragEndEvent);
+    spy.onDragEnd?.({ active, activatorEvent, ...reached(drop) } as unknown as DragEndEvent);
   });
 }
 
@@ -241,7 +242,7 @@ describe("record calendar view", () => {
       await Promise.resolve();
       spy.onDragEnd?.({
         active: { id: "a:2026-10-16:move", data: { current: { recordId: "a", edge: "move", day: "2026-10-16" } } },
-        over: { id: "2026-10-22", data: { current: { date: "2026-10-22" } } },
+        ...reached("2026-10-22"),
       } as unknown as DragEndEvent);
     });
     expect(store.moveCalendarRecord).toHaveBeenCalledWith(expect.objectContaining({ id: "a" }), move(6));
@@ -254,7 +255,7 @@ describe("record calendar view", () => {
       await Promise.resolve();
       spy.onDragEnd?.({
         active: { id: "a:2026-10-16:move", data: { current: { recordId: "a", edge: "move", day: "2026-10-16" } } },
-        over: { id: "2026-10-16", data: { current: { date: "2026-10-16" } } },
+        ...reached("2026-10-16"),
       } as unknown as DragEndEvent);
     });
     expect(store.moveCalendarRecord).not.toHaveBeenCalled();
@@ -274,6 +275,54 @@ describe("record calendar view", () => {
     expect(store.moveCalendarRecord).toHaveBeenLastCalledWith(expect.objectContaining({ id: "r" }), move(1));
     await drag(grabAt(host, "2026-10-08"), "2026-10-05", "2026-10-01");
     expect(store.moveCalendarRecord).toHaveBeenLastCalledWith(expect.objectContaining({ id: "r" }), move(-7));
+  });
+
+  it.each([
+    { name: "has left the page", data: {} },
+    { name: "is still on the page", data: { recordId: "r", edge: "move", day: "2026-10-05" } },
+  ])("ignores a last movement reported after the drop when the dragged segment $name", async ({ data }) => {
+    const store = rangeStore("2026-10-05", "2026-10-09");
+    const { host } = render(store);
+    const activatorEvent = grabAt(host, "2026-10-09");
+    await drag(activatorEvent, "2026-10-05", "2026-10-09");
+
+    act(() =>
+      spy.onDragMove?.({
+        active: { id: "r:2026-10-05:move", data: { current: data } },
+        activatorEvent,
+        delta: { x: 0, y: 0 },
+        ...reached("2026-10-09"),
+      } as never),
+    );
+
+    expect(host.querySelector('[data-calendar-entry="r"]')?.getAttribute("data-calendar-entry-start")).toBe(
+      "2026-10-05",
+    );
+  });
+
+  it("shows and saves the day that was reached last, which the library names in over one report later", async () => {
+    const store = rangeStore("2026-10-05", "2026-10-06");
+    const { host } = render(store);
+    const last = {
+      active: { id: "r:2026-10-05:move", data: { current: { recordId: "r", edge: "move", day: "2026-10-05" } } },
+      activatorEvent: grabAt(host, "2026-10-05"),
+      delta: { x: 0, y: 0 },
+      ...reached("2026-10-09", "2026-10-07"),
+    };
+
+    act(() => {
+      spy.onDragStart?.(last as never);
+      spy.onDragMove?.(last as never);
+    });
+    expect(host.querySelector('[data-calendar-entry="r"]')?.getAttribute("data-calendar-entry-start")).toBe(
+      "2026-10-09",
+    );
+
+    await act(async () => {
+      spy.onDragEnd?.(last as never);
+      await Promise.resolve();
+    });
+    expect(store.moveCalendarRecord).toHaveBeenCalledWith(expect.objectContaining({ id: "r" }), move(4));
   });
 
   it("moves a range that continues from an earlier week by the grabbed day of its later segment", async () => {
@@ -333,7 +382,7 @@ describe("record calendar view", () => {
     const active = { id: "r:2026-10-07:end", data: { current: { recordId: "r", edge: "end", day: "2026-10-07" } } };
     await act(async () => {
       spy.onDragStart?.({ active, activatorEvent } as unknown as DragStartEvent);
-      spy.onDragMove?.({ active, activatorEvent, delta: { x: 0, y: 0 }, over: { id: "2026-10-09" } } as never);
+      spy.onDragMove?.({ active, activatorEvent, delta: { x: 0, y: 0 }, ...reached("2026-10-09") } as never);
       await Promise.resolve();
     });
     expect(host.querySelector('[data-calendar-entry="r"]')?.getAttribute("data-calendar-entry-end")).toBe("2026-10-09");
@@ -342,7 +391,7 @@ describe("record calendar view", () => {
         active: { id: active.id, data: { current: undefined } },
         activatorEvent,
         delta: { x: 0, y: 0 },
-        over: { id: "2026-10-09" },
+        ...reached("2026-10-09"),
       } as never);
       await Promise.resolve();
     });
