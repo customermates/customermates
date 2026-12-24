@@ -4556,10 +4556,10 @@
     "channel": {
       "addAnother": "Voeg nog een kanaal toe als je klanten je ook ergens anders schrijven.",
       "captions": {
-        "google": "Je Google-mailbox",
-        "imap": "Elke andere mailbox",
+        "google": "Je Google-mailbox, standaard alleen voor jou",
+        "imap": "Elke andere mailbox, standaard alleen voor jou",
         "linkedin": "Berichten en contacten, standaard alleen voor jou",
-        "outlook": "Microsoft 365 of Outlook.com"
+        "outlook": "Microsoft 365 of Outlook.com, standaard alleen voor jou"
       },
       "connect": "Koppelen",
       "connected": "Gekoppeld",

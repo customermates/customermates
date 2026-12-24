@@ -4556,10 +4556,10 @@
     "channel": {
       "addAnother": "Aggiungi un altro canale se i clienti ti scrivono anche altrove.",
       "captions": {
-        "google": "La tua casella Google",
-        "imap": "Qualsiasi altra casella",
+        "google": "La tua casella Google, privata per impostazione predefinita",
+        "imap": "Qualsiasi altra casella, privata per impostazione predefinita",
         "linkedin": "Messaggi e contatti, privati per impostazione predefinita",
-        "outlook": "Microsoft 365 o Outlook.com"
+        "outlook": "Microsoft 365 o Outlook.com, privato per impostazione predefinita"
       },
       "connect": "Collega",
       "connected": "Collegato",

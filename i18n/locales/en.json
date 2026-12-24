@@ -4556,10 +4556,10 @@
     "channel": {
       "addAnother": "Add another channel if your clients also write to you elsewhere.",
       "captions": {
-        "google": "Your Google mailbox",
-        "imap": "Any other mailbox",
+        "google": "Your Google mailbox, private to you by default",
+        "imap": "Any other mailbox, private to you by default",
         "linkedin": "Messages and contacts, private to you by default",
-        "outlook": "Microsoft 365 or Outlook.com"
+        "outlook": "Microsoft 365 or Outlook.com, private to you by default"
       },
       "connect": "Connect",
       "connected": "Connected",

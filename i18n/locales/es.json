@@ -4556,10 +4556,10 @@
     "channel": {
       "addAnother": "Añade otro canal si tus clientes también te escriben por otro medio.",
       "captions": {
-        "google": "Tu buzón de Google",
-        "imap": "Cualquier otro buzón",
+        "google": "Tu buzón de Google, privado para ti por defecto",
+        "imap": "Cualquier otro buzón, privado para ti por defecto",
         "linkedin": "Mensajes y contactos, privados para ti por defecto",
-        "outlook": "Microsoft 365 u Outlook.com"
+        "outlook": "Microsoft 365 u Outlook.com, privado para ti por defecto"
       },
       "connect": "Conectar",
       "connected": "Conectado",
