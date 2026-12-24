@@ -191,6 +191,15 @@ describe("Docker runner stage", () => {
     expect(command.indexOf("self-hosted-scheduler.mjs &")).toBeLessThan(command.indexOf("exec yarn start"));
   });
 
+  // A pull request builds and probes the image only when it changes one of the listed paths.
+  it("builds the image on a pull request that changes a script the image runs", () => {
+    const [triggers] = source(".github/workflows/docker-publish.yml").split("\njobs:\n");
+    const scripts = [...stage.matchAll(/^COPY\s+--from=builder\s+\/app\/(scripts\/\S+)/gmu)].map(([, path]) => path);
+
+    expect(scripts).not.toHaveLength(0);
+    for (const script of scripts) expect(triggers).toContain(`\n      - ${script}\n`);
+  });
+
   it("reports its health from the public OpenAPI route without extra packages", () => {
     const healthcheck = /^HEALTHCHECK\s[\s\S]*?CMD\s+\[(.+)\]\s*$/mu.exec(stage);
 
