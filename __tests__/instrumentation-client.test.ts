@@ -38,8 +38,11 @@ describe("native client instrumentation", () => {
       frames: [{ file: "https://app.test/_next/static/chunk.js", line: 2, column: 9 }],
     });
   });
-  it("registers no handlers when reporting is off", async () => {
+  it("registers no error handlers when reporting is off, but still notices that the page is being left", async () => {
     vi.stubEnv("NEXT_PUBLIC_ERROR_REPORTING_PROVIDER", "off");
-    expect(await instrumentation()).toHaveLength(0);
+    const handled = [...(await instrumentation()).keys()];
+    expect(handled).toContain("beforeunload");
+    expect(handled).not.toContain("error");
+    expect(handled).not.toContain("unhandledrejection");
   });
 });

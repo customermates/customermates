@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
+import { useNextPage } from "@/core/browser/leaving-page";
 import { captureError } from "@/core/errors/client-reporter";
 import { ErrorPageView } from "@/components/shared/error-page-view";
 import { isDeploymentSkewError } from "@/core/errors/deployment-skew";
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export default function ErrorPage({ error, reset }: Props) {
+  useNextPage();
   const t = useTranslations();
 
   useEffect(() => {
