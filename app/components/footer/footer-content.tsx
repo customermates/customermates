@@ -9,6 +9,7 @@ import { GITHUB_REPOSITORY_URL } from "@/components/marketing/github-repository"
 import { MarketingContainer } from "@/components/marketing/marketing-container";
 import { AppImage } from "@/components/shared/app-image";
 import { AppLink } from "@/components/shared/app-link";
+import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { cn } from "@/core/utils/cn";
 import { isContentLocale } from "@/i18n/locale-registry";
 
@@ -26,7 +27,10 @@ type FooterProps = {
   industries?: LinkItem[];
 };
 
-const FOOTER_LINK_CLASS = "text-subdued transition-colors hover:text-foreground focus-visible:text-foreground";
+const FOOTER_LINK_CLASS = cn(
+  HIT_HEIGHT_CLASS,
+  "text-subdued transition-colors hover:text-foreground focus-visible:text-foreground",
+);
 
 export function FooterContent({
   appMode,
@@ -277,7 +281,10 @@ export function FooterContent({
 
               {appMode === "cloud" && isContentLocale(locale) ? (
                 <li>
-                  <FooterPrivacyChoices className={FOOTER_LINK_CLASS} label={t("Footer.privacyChoices")} />
+                  <FooterPrivacyChoices
+                    className={cn(FOOTER_LINK_CLASS, "max-w-full text-left")}
+                    label={t("Footer.privacyChoices")}
+                  />
                 </li>
               ) : null}
 
