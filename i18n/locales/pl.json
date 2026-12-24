@@ -4276,11 +4276,10 @@
     "wiki": "Baza wiedzy"
   },
   "NotFoundPage": {
-    "body": "Dostaliśmy automatyczne powiadomienie, że ta strona wyjechała na wakacje. Znajdziemy ją i wkrótce przywrócimy!",
+    "body": "Ta strona nie istnieje lub została przeniesiona.",
     "ctaLabel": "Wróć na stronę główną",
     "documentTitle": "Nie znaleziono strony | Customermates",
-    "subtitle": "Ta strona wyjechała na wakacje, nic nam nie mówiąc",
-    "title": "Ups! Trafiasz w pustkę"
+    "title": "Nie znaleziono strony"
   },
   "NotificationEmail": {
     "cta": "Otwórz Customermates",
@@ -7369,9 +7368,6 @@
     "ErrorCard": {
       "contactSupport": "Spróbuj ponownie. Jeśli problem się powtarza, skontaktuj się z osobą, która zarządza tą instancją Customermates.",
       "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
-    },
-    "NotFoundPage": {
-      "body": "Ta strona nie istnieje lub została przeniesiona. Sprawdź adres albo wróć na stronę startową."
     }
   },
   "WorkspaceInvitation": {
