@@ -2149,13 +2149,13 @@
       "recordVersionChanged": "Cet enregistrement a changé. Actualisez-le avant de l’enregistrer.",
       "recordWritePaused": "Le modèle de données est en cours de mise à jour. Votre brouillon est conservé ; réessayez une fois la mise à jour terminée.",
       "roleAccessPresetInUse": "Ce rôle est utilisé par un modèle d’accès. Modifiez le modèle avant de supprimer le rôle.",
-      "roleAssignedCannotDelete": "Un rôle attribué à des utilisateurs ne peut pas être supprimé.",
+      "roleAssignedCannotDelete": "Un rôle attribué à des membres ne peut pas être supprimé.",
       "roleExceedsOwnPermissions": "Vous ne pouvez accorder, attribuer ou gérer que les autorisations et accès aux enregistrements de votre propre rôle. Seul un administrateur peut attribuer le rôle d’administrateur.",
       "roleNameTaken": "Un rôle portant ce nom existe déjà.",
       "roleNotFound": "ID de rôle introuvable ou inaccessible.",
       "roleSelfEditForbidden": "Vous ne pouvez pas modifier les autorisations de votre propre rôle.",
       "roleSystemImmutable": "Les rôles système ne peuvent pas être modifiés.",
-      "roleSystemRequired": "Au moins un utilisateur doit être administrateur système.",
+      "roleSystemRequired": "Au moins un membre doit être administrateur.",
       "routineAdminRequired": "Seul un administrateur de l’espace de travail peut mettre en pause ou supprimer des automatisations planifiées.",
       "routineAiWorkPaused": "Customermates a suspendu le travail de l’IA. Les administrateurs de l’espace de travail ne peuvent pas le reprendre. Réessayez après sa reprise par Customermates.",
       "routineDeleteHasRunningRun": "Attendez la fin de l’exécution active avant de supprimer cette automatisation.",
@@ -2207,8 +2207,8 @@
       "unipileServiceUnavailable": "Le service de messagerie est temporairement indisponible. Réessayez dans un instant.",
       "unipileUnknown": "Un problème est survenu entre Customermates et le fournisseur. Réessayer tel quel ne devrait pas aider ; contactez le support si cela se reproduit.",
       "untrustedMarkerInInput": "Cette valeur contient un marqueur de contenu non fiable copié depuis un résultat d’outil. Envoyez la valeur sans les marqueurs.",
-      "userInactive": "Votre compte utilisateur est inactif. Contactez un administrateur de l’espace de travail.",
-      "userNotFound": "ID d’utilisateur introuvable ou inaccessible.",
+      "userInactive": "Votre compte est inactif. Contactez un administrateur de l’espace de travail.",
+      "userNotFound": "ID de membre introuvable ou inaccessible.",
       "userPlatformOperatorStatusForbidden": "C’est le seul compte actif du dernier opérateur de la plateforme Customermates : il ne peut donc pas être désactivé ici. Contactez le support Customermates.",
       "userRoleRequired": "Ce membre n’a pas encore de rôle. Choisissez un rôle avec la modification.",
       "userSelfAdminUpdateForbidden": "Vous ne pouvez pas mettre à jour votre propre compte depuis l’administration de l’équipe.",
@@ -2373,8 +2373,8 @@
         "updated": "Automatisation planifiée mise à jour"
       },
       "user": {
-        "registered": "Utilisateur inscrit",
-        "updated": "Utilisateur mis à jour"
+        "registered": "Membre inscrit",
+        "updated": "Membre mis à jour"
       },
       "webhook": {
         "created": "Webhook créé",
@@ -3403,7 +3403,7 @@
         "members": "Tous les membres",
         "records": "Tous : {list}",
         "roles": "Tous les rôles",
-        "users": "Tous les utilisateurs",
+        "users": "Tous les membres",
         "webhooks": "Tous les webhooks",
         "workspaces": "Tous les espaces de travail"
       },
@@ -6202,7 +6202,7 @@
     "signedChart": "Les valeurs négatives sont affichées dans une liste. Choisissez un graphique à barres pour les tracer.",
     "source": "Enregistrements de",
     "unavailable": "Cette mesure est indisponible. Vérifiez sa configuration ou vos accès.",
-    "unavailableMember": "Utilisateur indisponible",
+    "unavailableMember": "Membre indisponible",
     "unplacedGroups": "Certains enregistrements sont restreints ou n’ont pas pu être calculés et ne sont pas affichés.",
     "value": "Champ de valeur",
     "viewData": "Voir les données",
@@ -6248,7 +6248,7 @@
       "inboxMessages": "Messages de la boîte de réception",
       "publicLinks": "Liens publics",
       "routines": "Automatisations",
-      "users": "Utilisateurs et rôles",
+      "users": "Membres et rôles",
       "wiki": "Base de connaissances de l’espace de travail"
     },
     "systemAlert": "Il s’agit d’un rôle système qui ne peut être ni modifié ni supprimé.",
@@ -7143,7 +7143,7 @@
   "WebhookModal": {
     "allAccessibleTypes": "Toutes les listes accessibles",
     "bodyTemplateDescription": "Modèle JSON facultatif pour le corps de la requête, pour les destinataires attendant une forme fixe. Laissez vide pour envoyer l’enveloppe d’évènement standard.",
-    "currentUser": "Utilisateur actuel",
+    "currentUser": "Vous",
     "disabled": "Désactivé",
     "enabled": "Activé",
     "headersDescription": "En-têtes facultatifs envoyés à chaque livraison, un par ligne sous la forme Nom : valeur. Utilisez-les pour les destinataires exigeant leur propre authentification. Content-Type et l’en-tête de signature ne peuvent pas être remplacés.",
