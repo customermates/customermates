@@ -16,6 +16,7 @@ import { Action, Resource } from "@/generated/prisma";
 
 const harness = vi.hoisted(() => ({
   rootStore: {} as Record<string, unknown>,
+  store: null as unknown,
   push: vi.fn(),
   replace: vi.fn(),
   saveLayout: vi.fn(),
@@ -128,6 +129,7 @@ vi.mock("../wiki-page-sheet", () => ({
   },
 }));
 vi.mock("../wiki-page-skeleton", () => ({ WikiPageSkeleton: () => null }));
+vi.mock("../wiki-route-scope", () => ({ useWikiPageStore: () => harness.store }));
 vi.mock("../wiki-proposals", () => ({
   WikiProposals: () => createElement("div", { "data-proposals": "" }),
 }));
@@ -306,8 +308,8 @@ beforeEach(() => {
     navigate();
     return true;
   });
+  harness.store = store;
   harness.rootStore = {
-    wikiPageStore: store,
     appMode: "app",
     navigationGuard: { tryNavigate },
     userStore: {

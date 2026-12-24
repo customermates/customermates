@@ -57,7 +57,6 @@ import { IntlStore } from "@/core/stores/intl.store";
 import { LocaleStore } from "@/core/stores/locale.store";
 import { TimelineDetailModalStore } from "@/components/activities/timeline-detail-modal.store";
 import { RecordWorkspaceStore } from "./record-workspace.store";
-import { WikiPageStore } from "@/app/[locale]/(protected)/w/[workspace]/wiki/components/wiki-page.store";
 import { CreateWorkspaceModalStore } from "@/app/components/workspaces/create-workspace-modal.store";
 import { ScheduleMeetingModalStore } from "@/app/components/schedule-meeting/schedule-meeting-modal.store";
 import { BookingLinkModalStore } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/booking-link-modal.store";
@@ -252,7 +251,6 @@ export class RootStore {
   private _onboardingWizardStore?: OnboardingWizardStore;
   private _workspaceSetupStore?: WorkspaceSetupStore;
   private _resetPasswordStore?: ResetPasswordStore;
-  private _wikiPageStore?: WikiPageStore;
   private _subscriptionStore?: SubscriptionStore;
   private _subscriptionExpiredStore?: SubscriptionExpiredStore;
   private _legalUpdateStore?: LegalUpdateStore;
@@ -291,10 +289,6 @@ export class RootStore {
 
   get layoutStore() {
     return (this._layoutStore ??= new LayoutStore());
-  }
-
-  get wikiPageStore() {
-    return (this._wikiPageStore ??= new WikiPageStore(this, null));
   }
 
   get userStore() {
