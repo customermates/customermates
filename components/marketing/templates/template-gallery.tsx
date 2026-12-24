@@ -13,9 +13,9 @@ import { TemplateCard } from "./template-card";
 
 export type TemplateGalleryLabels = {
   all: string;
-  copyPrompt: string;
   filterLabel: string;
   noResults: string;
+  open: string;
   searchLabel: string;
   searchPlaceholder: string;
   worksWith: string;
@@ -84,7 +84,7 @@ export function TemplateGallery({ families, items, labels }: Props) {
       {shown.length > 0 ? (
         <MarketingCardGrid data-template-results="">
           {shown.map((item) => (
-            <TemplateCard key={item.slug} copyLabel={labels.copyPrompt} data={item} worksWith={labels.worksWith} />
+            <TemplateCard key={item.slug} data={item} openLabel={labels.open} worksWith={labels.worksWith} />
           ))}
         </MarketingCardGrid>
       ) : (

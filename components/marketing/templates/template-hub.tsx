@@ -72,9 +72,9 @@ export async function TemplatesHub({ locale }: { locale: string }) {
           items={items}
           labels={{
             all: t("filterAll"),
-            copyPrompt: t("copyPrompt"),
             filterLabel: t("filterLabel"),
             noResults: t("noResults"),
+            open: t("proofOpen"),
             searchLabel: t("searchLabel"),
             searchPlaceholder: t("searchPlaceholder"),
             worksWith: t("worksWith"),
