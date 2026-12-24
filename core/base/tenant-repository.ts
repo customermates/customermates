@@ -1,14 +1,12 @@
 import { afterCommit } from "../decorators/after-commit";
-import { getTransactionClient } from "../decorators/transaction-context";
+import { currentDatabase } from "../decorators/transaction-core";
 import { runInTransaction } from "../decorators/transaction-runner";
 
 import { UserAccessor } from "./user-accessor";
 
-import { prisma } from "@/prisma/db";
-
 export abstract class TenantRepository extends UserAccessor {
   public get prisma() {
-    return getTransactionClient<typeof prisma>() ?? prisma;
+    return currentDatabase();
   }
 
   protected runAfterCommit(fn: () => Promise<void>): Promise<void> {

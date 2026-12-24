@@ -3,7 +3,7 @@ import type { PostalCodeCountryState, PostalCodeDataStatus } from "./postal-code
 
 import { Prisma } from "@/generated/prisma";
 
-import { getTransactionClient } from "@/core/decorators/transaction-context";
+import { currentDatabase } from "@/core/decorators/transaction-core";
 import { runWithoutTenant } from "@/core/decorators/tenant-context";
 import { prisma } from "@/prisma/db";
 import { PostalCodeRepo } from "./postal-code.repo";
@@ -22,10 +22,6 @@ type CountryRow = {
   failure: string | null;
 };
 
-function reader() {
-  return getTransactionClient() ?? prisma;
-}
-
 function rowColumns(rows: readonly PostalCodeRow[]) {
   return Prisma.sql`unnest(
     ${rows.map((row) => row.postalKey)}::text[],
@@ -41,7 +37,7 @@ function rowColumns(rows: readonly PostalCodeRow[]) {
 export class PrismaPostalCodeRepo extends PostalCodeRepo {
   async country(countryCode: string): Promise<PostalCodeCountryState | null> {
     const rows = await runWithoutTenant(() =>
-      reader().$queryRaw<CountryRow[]>(Prisma.sql`
+      currentDatabase().$queryRaw<CountryRow[]>(Prisma.sql`
         SELECT "countryCode", "status", "version", "rowCount", "loadedAt", "attemptedAt", "attempts", "failure"
         FROM "PostalCodeCountry"
         WHERE "countryCode" = ${countryCode}
@@ -122,7 +118,7 @@ export class PrismaPostalCodeRepo extends PostalCodeRepo {
   async places(countryCode: string, keys: readonly string[]): Promise<PostalCodeRow[]> {
     if (!keys.length) return [];
     return runWithoutTenant(() =>
-      reader().$queryRaw<PostalCodeRow[]>(Prisma.sql`
+      currentDatabase().$queryRaw<PostalCodeRow[]>(Prisma.sql`
         SELECT "postalKey", "postalCode", "ordinal", "city", "region", "latitude", "longitude"
         FROM "PostalCode"
         WHERE "countryCode" = ${countryCode} AND "postalKey" = ANY(${[...keys]}::text[])

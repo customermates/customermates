@@ -38,7 +38,7 @@ Wiki mutation server actions return `{ ok: true, data }` or `{ ok: false, failur
 
 ## Transactions
 
-`@Transaction` and `@Write` run their method through `runInTransaction` (`core/decorators/transaction-runner.ts`).
+`@Transaction` and `@Write` run their method through `runInTransaction` (`core/decorators/transaction-runner.ts`). It adds what is special to this app, the lock per workspace and read-only snapshots, to `runClientTransaction` (`core/decorators/transaction-core.ts`), which opens the transaction, rolls a returned failure back and runs the work that waits for the commit. A repository reads its client from `currentDatabase()` in the same file: the open transaction, or the plain client outside one.
 
 - A write transaction with a workspace takes a per-workspace advisory lock (`pg_advisory_xact_lock` on the company id), so the transactional writes of one workspace run one at a time. Read-only transactions (`readOnly`, repeatable read) and callers that pass `lockCompany: false` take no lock, nor does a call without a workspace in its context.
 - The lock wait and the lock timeout default to 5 seconds. A wait that runs out raises PostgreSQL `55P03`, which `prismaClientError` (`core/errors/prisma-client-error.ts`) maps to 429 "The service is busy".

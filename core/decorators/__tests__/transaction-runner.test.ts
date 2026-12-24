@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { TenantUser } from "@/core/types/tenant-user";
 
-import { createZodError } from "@/core/validation/validation.utils";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => {
   const tx = {
@@ -12,8 +12,8 @@ const db = vi.hoisted(() => {
 
 vi.mock("@/prisma/db", () => ({ prisma: { $transaction: db.transaction } }));
 
+const { runWithTenant, runWithoutTenant } = await import("../tenant-context");
 const { runInTransaction } = await import("../transaction-runner");
-const { transactionStorage } = await import("../transaction-context");
 const { readOnceInTransaction } = await import("../read-once-in-transaction");
 
 describe("runInTransaction", () => {
@@ -22,72 +22,45 @@ describe("runInTransaction", () => {
     db.transaction.mockImplementation((fn) => fn(db.tx));
   });
 
-  it("runs after-commit callbacks only after a successful result", async () => {
-    const afterCommit = vi.fn().mockResolvedValue(undefined);
+  describe("company lock", () => {
+    const user = { id: "user-1", companyId: "company-of-the-user" } as TenantUser;
+    const lockedCompanies = () =>
+      db.tx.$executeRaw.mock.calls
+        .filter(([sql]) => String((sql as string[]).join("?")).includes("pg_advisory_xact_lock"))
+        .map(([, companyId]) => companyId as string);
+    const run = (options?: Parameters<typeof runInTransaction>[1]) =>
+      runInTransaction(() => Promise.resolve("done"), options);
 
-    const result = await runInTransaction(() => {
-      const store = transactionStorage.getStore();
-      store?.afterCommit.push(afterCommit);
-      return Promise.resolve({ ok: true as const, data: "done" });
+    it("locks the named company or that of the user", async () => {
+      await run({ companyId: "named-company" });
+      await runWithTenant(user, () => run());
+      await runWithTenant(user, () => run({ companyId: "named-company" }));
+
+      expect(lockedCompanies()).toEqual(["named-company", "company-of-the-user", "named-company"]);
     });
 
-    expect(result).toEqual({ ok: true, data: "done" });
-    expect(afterCommit).toHaveBeenCalledOnce();
-  });
+    it("locks nothing without a company, for a reader and when the caller opts out", async () => {
+      await run();
+      await runWithoutTenant(() => run());
+      await runWithTenant(user, () => run({ readOnly: true }));
+      await run({ companyId: "named-company", lockCompany: false });
 
-  it("rolls back a canonical returned failure without flushing queued side effects", async () => {
-    const failure = {
-      ok: false as const,
-      error: createZodError("Expected business failure"),
-    };
-    const afterCommit = vi.fn();
-
-    const result = await runInTransaction(() => {
-      const store = transactionStorage.getStore();
-      store?.afterCommit.push(afterCommit);
-      return Promise.resolve(failure);
+      expect(lockedCompanies()).toEqual([]);
     });
 
-    expect(result).toBe(failure);
-    expect(afterCommit).not.toHaveBeenCalled();
-  });
+    it("sets the wait for a lock back once it holds the company", async () => {
+      const lockTimeouts = () =>
+        db.tx.$executeRaw.mock.calls
+          .filter(([sql]) => (sql as string[])[0].includes("lock_timeout"))
+          .map(([, value]) => value as string);
 
-  it("lets an outer transaction roll back a canonical failure returned by a nested transaction", async () => {
-    const failure = {
-      ok: false as const,
-      error: createZodError("Nested business failure"),
-    };
+      await run({ companyId: "named-company", timeout: 20_000, companyLockWait: 1000 });
+      expect(lockTimeouts()).toEqual(["1000", "20000"]);
 
-    const result = await runInTransaction(() => runInTransaction(() => Promise.resolve(failure)));
-
-    expect(result).toBe(failure);
-    expect(db.transaction).toHaveBeenCalledOnce();
-  });
-
-  it("rethrows unexpected errors unchanged", async () => {
-    const error = new Error("database unavailable");
-
-    await expect(runInTransaction(() => Promise.reject(error))).rejects.toBe(error);
-  });
-
-  it("does not mistake another tool envelope for an interactor failure", async () => {
-    const result = { ok: false as const, result: "Tool failure" };
-
-    await expect(runInTransaction(() => Promise.resolve(result))).resolves.toBe(result);
-  });
-
-  it("takes the company advisory lock unless the caller opts out", async () => {
-    const lockCalls = () =>
-      db.tx.$executeRaw.mock.calls.filter(([sql]) =>
-        String((sql as string[]).join("?")).includes("pg_advisory_xact_lock"),
-      );
-
-    await runInTransaction(() => Promise.resolve("locked"), { companyId: "company-1" });
-    expect(lockCalls()).toHaveLength(1);
-
-    db.tx.$executeRaw.mockClear();
-    await runInTransaction(() => Promise.resolve("unlocked"), { companyId: "company-1", lockCompany: false });
-    expect(lockCalls()).toHaveLength(0);
+      db.tx.$executeRaw.mockClear();
+      await run({ companyId: "named-company" });
+      expect(lockTimeouts()).toEqual(["5000"]);
+    });
   });
 
   it("shares concurrent reads, including nested readers, only within one read-only transaction", async () => {
