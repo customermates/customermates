@@ -12,7 +12,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { z } from "zod";
 
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
-import { appPath, publicUrlPattern } from "./app-paths";
+import { appPath, publicPath, publicUrlPattern } from "./app-paths";
 import { mintApiKey } from "./api-key";
 import { collectPageErrors, expect, test } from "./fixtures";
 import { localE2eEnvironment } from "./local-environment";
@@ -161,6 +161,27 @@ test("the Claude quick connection shows the one account-wide MCP URL", async ({ 
   const connectorLink = new URL(href ?? "");
   expect(connectorLink.searchParams.get("connectorUrl")).toBe(mcpUrl);
   expect(connectorLink.searchParams.get("connectorName")).toBe("Customermates");
+  expect(errors).toEqual([]);
+});
+
+test("the page that connects an agent hands out the prompt in words", async ({ page }) => {
+  const errors = collectPageErrors(page);
+  const { baseUrl } = localE2eEnvironment();
+  const prompt = englishMessages.AgentStart.prompt
+    .replace("{url}", `${baseUrl}/start.md`)
+    .replace("{mcp}", `${baseUrl}/api/v1/mcp`);
+
+  await page.goto(publicPath("/connect-agent"));
+  await expect(
+    page.getByRole("heading", { name: englishMessages.AgentStart.connect.title, exact: true }),
+  ).toBeVisible();
+  const card = page.locator("[data-connect-agent]");
+  await expect(card.locator("[data-agent-start-copy]")).toContainText(prompt);
+  await expect(card).not.toContainText("AgentStart.");
+  for (const app of ["claude", "chatgpt"]) {
+    const href = await card.locator(`[data-connect-agent-open="${app}"]`).getAttribute("href");
+    expect(new URL(href ?? "").searchParams.get("q")).toBe(prompt);
+  }
   expect(errors).toEqual([]);
 });
 

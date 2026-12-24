@@ -209,8 +209,7 @@ describe("homepage visual-system adoption", () => {
     expect(picker).toContain("aria-pressed");
     expect(picker).toContain("homepageHeroCtaLabel(cta, selected.label)");
     expect(particles).toContain('import("./homepage-hero-particles-engine")');
-    expect(particles).toContain('window.addEventListener("load", begin, { once: true })');
-    expect(particles).toContain("requestIdleCallback");
+    expect(particles).toContain("whenPageRests(");
     expect(particles).not.toMatch(/from "\.\/homepage-hero-particles-engine"/u);
     expect(engine).toContain("IntersectionObserver");
     expect(engine).toContain("REDUCED_MOTION_QUERY");

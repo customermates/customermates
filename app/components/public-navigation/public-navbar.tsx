@@ -135,6 +135,7 @@ export function PublicNavbar({
 
     return (
       <AppLink
+        prefetchOnIntent
         appearance="unstyled"
         className={marketingButtonClassName({ className, size: "sm" })}
         data-public-nav-trial=""

@@ -13,6 +13,9 @@ vi.mock("next/og", () => ({
 vi.mock("../../generate-og-image", () => ({
   generateOgImage: (props: { title: string; description?: string }) => ({ props }),
 }));
+vi.mock("../../page-image-paths", () => ({
+  isPageImagePath: (path: string) => Promise.resolve(!path.includes("Someone")),
+}));
 vi.mock("node:fs/promises", () => ({ readFile: () => Promise.resolve("") }));
 vi.mock("@/core/network/request-address", () => ({
   requestAddress: (request: Request) => request.headers.get("x-test-address"),
@@ -68,6 +71,16 @@ describe("Open Graph image route", () => {
     }
     expect(rendered.images).toEqual([]);
     expect((await get("/og/image.png?title=Customermates", "203.0.113.12")).status).toBe(200);
+  });
+
+  it("answers a text of no own page with the ordinary picture and draws nothing", async () => {
+    const response = await get(ogImagePath("Someone else's text", "Plans and pricing"), "203.0.113.13");
+
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toBe("/og/image.png?title=Customermates");
+    expect(response.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=86400");
+    expect(rendered.images).toEqual([]);
+    expect((await get("/og/image.png?title=Customermates", "203.0.113.13")).status).toBe(200);
   });
 
   it("limits renders per visitor and leaves other visitors alone", async () => {

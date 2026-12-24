@@ -13,7 +13,9 @@ vi.mock("../homepage-hero-particles-engine", () => ({
   },
 }));
 
-import { HomepageHeroParticles, PARTICLES_IDLE_FALLBACK_MS } from "../homepage-hero-particles";
+import { IDLE_FALLBACK_MS } from "@/core/utils/when-page-rests";
+
+import { HomepageHeroParticles } from "../homepage-hero-particles";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -23,7 +25,7 @@ let readyState: DocumentReadyState;
 
 async function flush() {
   await act(async () => {
-    await vi.advanceTimersByTimeAsync(PARTICLES_IDLE_FALLBACK_MS);
+    await vi.advanceTimersByTimeAsync(IDLE_FALLBACK_MS);
     await vi.dynamicImportSettled();
   });
 }

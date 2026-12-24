@@ -8,6 +8,7 @@ import { buildLocalePath } from "@/i18n/locale-registry";
 
 export type PageMetadataInput = {
   description: string;
+  imageText?: { description: string; title: string };
   languages?: Record<string, string>;
   locale: string;
   noindex?: boolean;
@@ -24,12 +25,13 @@ export function buildPageMetadata({
   publicPath,
   title,
   type = "website",
+  imageText = { description, title },
 }: PageMetadataInput): Metadata {
   const canonical = `${env.BASE_URL}${buildLocalePath(locale, publicPath)}`;
   const image = {
-    alt: title,
+    alt: imageText.title,
     height: 630,
-    url: ogImagePath(title, description),
+    url: ogImagePath(imageText.title, imageText.description),
     width: 1200,
   };
 

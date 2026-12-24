@@ -62,4 +62,19 @@ describe("the campaign of a visit", () => {
 
     expect(document.body.textContent).toBe("/auth/signin?invite=abc&utm_source=google");
   });
+
+  it("goes along with a path that changes, which is never followed by the path before it", async () => {
+    const { usePathWithVisitCampaign } = await freshVisit("/de/auth/signin?utm_source=google");
+    const rendered: string[] = [];
+    function SignUpPath({ path }: { path: string }) {
+      rendered.push(usePathWithVisitCampaign(path));
+      return null;
+    }
+    act(() => root.render(createElement(SignUpPath, { path: "/auth/signup" })));
+    rendered.length = 0;
+
+    act(() => root.render(createElement(SignUpPath, { path: "/auth/signup?intent=abc" })));
+
+    expect(rendered).toEqual(["/auth/signup?intent=abc&utm_source=google"]);
+  });
 });

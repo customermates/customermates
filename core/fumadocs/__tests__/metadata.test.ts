@@ -96,10 +96,12 @@ describe("generateMetadataFromMeta", () => {
     expect(metadata.title).toBe("Contact Customermates");
   });
 
-  it("brands a paginated title after its page suffix", () => {
+  it("brands a paginated title after its page suffix and keeps the picture of the first page", () => {
+    const first = generateMetadataFromMeta({ locale: "en", route: "/pricing" });
     const metadata = generateMetadataFromMeta({ locale: "en", route: "/pricing", titleSuffix: "Page 2" });
 
     expect(metadata.title).toBe("Pricing - Page 2 | Customermates");
+    expect(metadata.openGraph?.images).toEqual(first.openGraph?.images);
   });
 
   it("keeps the canonical on the requested locale", () => {

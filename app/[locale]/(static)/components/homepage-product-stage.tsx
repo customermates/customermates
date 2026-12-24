@@ -1,5 +1,6 @@
 "use client";
 
+import type { Target } from "framer-motion";
 import type { HomepageStageTab } from "@/core/fumadocs/schemas/homepage";
 import type { SolutionStageTabId } from "@/core/solutions/solution-catalog";
 import type { AppLocale, ContentLocale } from "@/i18n/locale-registry";
@@ -150,17 +151,22 @@ type Props = {
   tabs: ProductStageTab[];
 };
 
+function drawnRing(pathLength: number): Target {
+  const target: object = { pathLength };
+  return target as Target;
+}
+
 function StageProgressRing() {
   return (
     <svg aria-hidden className="size-4 shrink-0 -rotate-90" data-homepage-stage-progress="running" viewBox="0 0 16 16">
       <circle cx="8" cy="8" fill="none" r="6" stroke="currentColor" strokeOpacity={0.2} strokeWidth="2" />
 
       <motion.circle
-        animate={{ pathLength: 1 }}
+        animate={drawnRing(1)}
         cx="8"
         cy="8"
         fill="none"
-        initial={{ pathLength: 0 }}
+        initial={drawnRing(0)}
         r="6"
         stroke="currentColor"
         strokeLinecap="round"

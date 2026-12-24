@@ -4,15 +4,16 @@ import { observer } from "mobx-react-lite";
 import { Suspense, useEffect, useState } from "react";
 
 import { AuthMethodActions, AuthMethodTabs } from "./auth-method-tabs";
+import { usePageRests } from "./use-page-rests";
 
 import { SocialErrorToast } from "@/app/[locale]/(public)/auth/social-error-toast";
+import { useEntryStore } from "@/app/stores/entry-store.provider";
 
 import { usePathWithVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { AppLink } from "@/components/shared/app-link";
 import { LEGAL_DOCUMENT_LINKS } from "@/components/shared/legal-document-links";
 import { FormInput } from "@/components/forms/form-input";
 import { PasswordInput } from "@/components/forms/password-input";
-import { useRootStore } from "@/core/stores/root-store.provider";
 import { AppForm } from "@/components/forms/form-context";
 import { FormCheckbox } from "@/components/forms/form-checkbox";
 import { AppCard } from "@/components/card/app-card";
@@ -36,12 +37,14 @@ const SignInFormContent = observer((props: Props) => {
 
   const t = useTranslations();
 
-  const { signInStore, appMode } = useRootStore();
+  const { signInStore, appMode } = useEntryStore();
+  const pageRests = usePageRests();
   useState(() => {
     signInStore.onInitOrRefresh({ callbackURL });
     signInStore.setWithUnsavedChangesGuard(false);
   });
-  const { isLoading } = signInStore;
+  const { entrySettled, isLoading } = signInStore;
+  const linksWait = !pageRests || !entrySettled;
   const isInvited = Boolean(onboardingIntent && inviterName);
   const workspace = workspaceName?.trim() ?? "";
   const signUpPath = usePathWithVisitCampaign(
@@ -58,7 +61,7 @@ const SignInFormContent = observer((props: Props) => {
         <CardHeroHeader
           subtitle={t.rich("SignInForm.switchToSignUp", {
             registerLink: (chunks) => (
-              <AppLink inheritSize appearance="inline" href={signUpPath}>
+              <AppLink inheritSize appearance="inline" href={signUpPath} prefetchOnIntent={linksWait}>
                 {chunks}
               </AppLink>
             ),
@@ -103,6 +106,7 @@ const SignInFormContent = observer((props: Props) => {
                         ? pathWithOnboardingIntent("/auth/forgot-password", onboardingIntent)
                         : "/auth/forgot-password"
                     }
+                    prefetchOnIntent={linksWait}
                   >
                     {t("SignInForm.forgotPassword")}
                   </AppLink>

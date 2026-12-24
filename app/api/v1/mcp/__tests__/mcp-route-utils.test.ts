@@ -1,3 +1,4 @@
+import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/sdk/types.js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
@@ -751,6 +752,20 @@ describe("anonymous MCP discovery", () => {
     expect(challenged.response.headers.get("www-authenticate")).toBe(
       'Bearer resource_metadata="http://localhost:4105/.well-known/oauth-protected-resource/api/v1/mcp"',
     );
+    expect(executed).not.toHaveBeenCalled();
+  });
+
+  it("names the versions it speaks to a client of a newer revision, signed in or not, so the client falls back", async () => {
+    const handler = createMcpRoute({ test: [discoverableTool] });
+    const newer = { "mcp-protocol-version": "2026-07-28" };
+
+    for (const credential of [newer, { ...newer, "x-api-key": "test" }]) {
+      const { response, data } = await rpc(handler, requestBody("server/discover", 1), undefined, { credential });
+
+      expect(response.status).toBe(400);
+      expect(data).not.toHaveProperty("result");
+      expect(data?.error).toMatchObject({ code: -32000, message: expect.stringContaining(LATEST_PROTOCOL_VERSION) });
+    }
     expect(executed).not.toHaveBeenCalled();
   });
 

@@ -94,8 +94,8 @@ export function ResizablePanelGroup({
 }: Props) {
   const t = useTranslations();
   const groupRef = useRef<HTMLDivElement>(null);
-  const activeResizeRef = useRef<ActiveResize>();
-  const lastTouchTapRef = useRef<{ dividerIndex: number; at: number }>();
+  const activeResizeRef = useRef<ActiveResize>(undefined);
+  const lastTouchTapRef = useRef<{ dividerIndex: number; at: number }>(undefined);
   const minimums = useMemo(() => panels.map((panel) => panel.minimumSize), [panels]);
   const maximums = useMemo(() => panels.map((panel) => panel.maximumSize), [panels]);
   const defaults = useMemo(() => panels.map((panel) => panel.defaultSize), [panels]);

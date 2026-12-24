@@ -67,7 +67,16 @@ export function generateMetadataFromMeta({
   );
   const alternates = buildAlternateLanguages(publicPath, translatedLocales, env.BASE_URL);
 
-  return buildPageMetadata({ description, languages: alternates, locale, noindex, publicPath, title, type });
+  return buildPageMetadata({
+    description,
+    imageText: { description: baseDescription, title: baseTitle },
+    languages: alternates,
+    locale,
+    noindex,
+    publicPath,
+    title,
+    type,
+  });
 }
 
 function buildRoutePath(route: string, params: Record<string, string>): string {

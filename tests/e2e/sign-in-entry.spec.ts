@@ -92,6 +92,54 @@ test("the sign-in page is served prerendered, with the form already in the docum
   }
 });
 
+// The next page keeps loading until the returned function lets an image through that its load event waits for.
+async function holdLoadEvent(page: Page) {
+  const image = "/held-back-by-the-test.svg";
+  let release: () => void = () => undefined;
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(`**${image}`, async (route) => {
+    await released;
+    await route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg"/>' });
+  });
+  await page.addInitScript((src) => {
+    Object.assign(window, { heldBack: Object.assign(new Image(), { src }) });
+  }, image);
+  return release;
+}
+
+test("the sign-in page loads first, and then the sign-up page behind its link", async ({ browser }, testInfo) => {
+  test.skip(e2eAppMode() === "demo", "Demo mode has no sign-up");
+  const visitor = await anonymous(browser, testInfo);
+  try {
+    const { page } = visitor;
+    const finishLoading = await holdLoadEvent(page);
+    await page.goto(publicPath("/auth/signin"), { waitUntil: "commit" });
+    await expect(page.locator('[data-sign-in-entry="ready"]')).toBeAttached();
+    expect(await page.evaluate(() => document.readyState)).not.toBe("complete");
+    finishLoading();
+
+    const signUpFetches = () =>
+      page.evaluate(() => {
+        const [{ loadEventStart }] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+        return performance
+          .getEntriesByType("resource")
+          .filter(({ name }) => new URL(name).pathname.endsWith("/auth/signup"))
+          .map(({ startTime }) => (loadEventStart > 0 && startTime >= loadEventStart ? "afterwards" : "too early"));
+      });
+    await expect.poll(signUpFetches).toContain("afterwards");
+    expect(await signUpFetches()).not.toContain("too early");
+
+    await page.locator('form a[href$="/auth/signup"]').click();
+    await expect(page).toHaveURL(publicUrlPattern("/auth/signup$"));
+    await expect(page.locator("#email")).toBeVisible();
+    expect(visitor.errors).toEqual([]);
+  } finally {
+    await visitor.close();
+  }
+});
+
 test("a signed-in visitor who opens the sign-in page is sent on to the app", async ({ page }) => {
   await page.goto(publicPath("/auth/signin"));
   await expect(page).toHaveURL(/\/dashboard/);

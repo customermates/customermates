@@ -6,6 +6,7 @@ The code on `main` is the authority. When a page and the code disagree, fix the 
 
 | Page | Covers |
 | --- | --- |
+| [Patterns](./patterns.md) | Start here before writing code: one rule and one file to copy for each recurring question about files, requests, screens, tests and design |
 | [Product architecture and platform map](./architecture.md) | Stack, module map, request path, workspaces, the record model, background jobs, cron routes, platform systems |
 | [Backend engineering](./backend.md) | Interactors, decorators, tenancy, the error model, REST and MCP adapters, authentication, AI-managed saved views |
 | [Frontend engineering and marketing pages](./frontend.md) | App Router layout, static marketing pages, stores and forms, loading states, design system, data views, internationalization, the marketing visual system |

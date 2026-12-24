@@ -413,6 +413,7 @@ const PUBLIC_DISCOVERY_METHODS: ReadonlySet<unknown> = new Set([
   "initialize",
   "notifications/initialized",
   "ping",
+  "server/discover",
   "tools/list",
 ]);
 

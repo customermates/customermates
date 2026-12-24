@@ -42,9 +42,9 @@ export function ColumnResizeHandle({
   onReset,
 }: Props) {
   const t = useTranslations();
-  const activeRef = useRef<{ handle: HTMLButtonElement; session: ColumnResizeSession }>();
-  const lastTouchTapRef = useRef<number>();
-  const detachRef = useRef<() => void>();
+  const activeRef = useRef<{ handle: HTMLButtonElement; session: ColumnResizeSession }>(undefined);
+  const lastTouchTapRef = useRef<number>(undefined);
+  const detachRef = useRef<() => void>(undefined);
 
   const cancel = useCallback(() => {
     const active = activeRef.current;

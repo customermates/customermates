@@ -4,12 +4,14 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { generateOgImage } from "../generate-og-image";
+import { isPageImagePath } from "../page-image-paths";
 
 import { requestAddress } from "@/core/network/request-address";
 import { TokenBucketRateLimiter } from "@/core/network/token-bucket-rate-limiter";
 import { OG_IMAGE_PATH, ogImagePath, ogImageText } from "@/core/seo/og-image-url";
 
 const OG_IMAGE_CACHE_CONTROL = "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800";
+const ORDINARY_IMAGE_CACHE_CONTROL = "public, max-age=3600, s-maxage=86400";
 const OG_RENDERS_PER_VISITOR_PER_MINUTE = 60;
 
 const renderLimiter = new TokenBucketRateLimiter(OG_RENDERS_PER_VISITOR_PER_MINUTE, 60_000);
@@ -44,6 +46,13 @@ export async function GET(req: Request) {
     return new Response(null, {
       status: 308,
       headers: { Location: ogImagePath(text.title, text.description), "Cache-Control": OG_IMAGE_CACHE_CONTROL },
+    });
+  }
+
+  if (!(await isPageImagePath(ogImagePath(text.title, text.description)))) {
+    return new Response(null, {
+      status: 307,
+      headers: { Location: ogImagePath(""), "Cache-Control": ORDINARY_IMAGE_CACHE_CONTROL },
     });
   }
 
