@@ -142,8 +142,8 @@ export function ResponsiveContract() {
         </div>
 
         <p className="mk-caption mx-auto mt-8 max-w-3xl text-center">
-          The target marketing boundary is 56rem and drives this guide switcher. The existing public navbar remains on
-          its current 48rem boundary until a future rollout explicitly adopts the target contract.
+          The last column is the chapter bar of this guide. The navigation of the website holds more: it is a drawer
+          below 80rem and a bar from there on.
         </p>
       </MarketingSection>
 
