@@ -4,7 +4,7 @@ heading: "Créer des workflows Customermates dans n8n"
 description: "Créez des workflows visuels à partir des évènements génériques d’enregistrements du CRM et de l’API des enregistrements."
 ---
 
-Connectez n8n avec un nœud Webhook pour les modifications du CRM et des nœuds HTTP Request pour l’API REST de Customermates ; le point d’accès MCP est là pour les clients JSON-RPC. Le [nœud communautaire Customermates](https://github.com/customermates/n8n-nodes-crm) (`@customermates/n8n-nodes-crm`) prend en charge l’API des enregistrements configurables à partir de la version 2.0.0 ; mettez à jour les anciennes installations avant d’utiliser ses opérations CRM.
+Connectez n8n avec un nœud Webhook pour les modifications du CRM et des nœuds HTTP Request pour l’API REST de Customermates ; le point d’accès MCP est là pour les clients JSON-RPC. Le [nœud communautaire Customermates](https://github.com/customermates/n8n-nodes-crm) (`@customermates/n8n-nodes-crm`) prend en charge l’API des enregistrements configurables à partir de la version 2.0.0 ; mettez à jour les anciennes installations avant d’utiliser ses opérations CRM. Il fonctionne sur n8n 2 et n8n 3 si vous hébergez n8n vous-même (testé le 24 décembre 2026 avec 2.0.0, 2.50.20 et 3.7.6). n8n 3 refuse les nœuds que n8n n’a pas vérifiés, sauf si vous définissez `N8N_UNVERIFIED_PACKAGES_ENABLED=true`. Il ne peut pas être installé sur n8n Cloud.
 
 ## Quand n8n est-il adapté ? [#when-does-n8n-fit]
 

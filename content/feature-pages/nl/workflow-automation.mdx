@@ -179,7 +179,7 @@ Leveringen worden bij time-outs en serverfouten automatisch opnieuw geprobeerd, 
 
 ## Hoe kan een AI-client CRM-records bijwerken via MCP?
 
-De MCP-server geeft AI-clients zoals Claude of ChatGPT [[derived.mcp.tools.total]] tools op dezelfde data, in elk abonnement en bij zelf hosten. Je eigen AI-aanbieder factureert het modelgebruik. Dit is de route voor updates waar je in gewone taal om vraagt, zoals het uitwerken van een gesprek.
+De MCP-server geeft AI-clients zoals Claude of ChatGPT maximaal [[derived.mcp.tools.total]] tools op dezelfde data, in elk abonnement en bij zelf hosten. Je eigen AI-aanbieder factureert het modelgebruik. Dit is de route voor updates waar je in gewone taal om vraagt, zoals het uitwerken van een gesprek.
 
 <Steps>
   <Step title="Koppel de client">Claude en ChatGPT koppelen via een eigen connector met OAuth, dus er is geen sleutel om te beheren. CLI- en editorclients gebruiken een API-sleutel uit **Instellingen › API-sleutels & connectoren**. De installatie per client staat in de [MCP-referentie](/docs/mcp).</Step>
@@ -200,7 +200,7 @@ Externe MCP-aanroepen werken anders. De server controleert autorisatie en valida
 
 Customermates is source-available (fair-code), geen open source, en de automatiseringen in het CRM volgen één keten zonder vertakkingen of wachttijden. Voor grotere flows vervult [n8n](https://n8n.io/) die rol. De kenmerken die hier tellen zijn een visuele builder, JavaScript of Python in elke stap en kant-en-klare nodes voor apps zoals Slack, en het koppelt aan Customermates via webhooks en de REST API. Je kunt de Community Edition zelf hosten onder de [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), die gebruik alleen toestaat voor je eigen interne zakelijke doeleinden of voor niet-commercieel of persoonlijk gebruik, of je abonneert je op n8n Cloud, [geprijsd op maandelijkse workflowuitvoeringen](https://n8n.io/pricing/). Customermates bevat geen n8n-runtime of -abonnement.
 
-De communitynode [customermates/n8n-nodes-crm](https://github.com/customermates/n8n-nodes-crm) biedt eigen CRM-nodes als je die liever gebruikt dan HTTP Request-nodes. Gebruik versie 2 of hoger: versie 1.x richt zich op endpoints die de API niet meer heeft, dus de workflows daarvan falen totdat je bijwerkt.
+De communitynode [customermates/n8n-nodes-crm](https://github.com/customermates/n8n-nodes-crm) biedt eigen CRM-nodes als je die liever gebruikt dan HTTP Request-nodes. Gebruik versie 2 of hoger: versie 1.x richt zich op endpoints die de API niet meer heeft, dus de workflows daarvan falen totdat je bijwerkt. De node werkt met n8n 2 en n8n 3, niet met n8n 1.x, op een n8n die je zelf host; n8n 3 installeert hem alleen met `N8N_UNVERIFIED_PACKAGES_ENABLED=true`.
 
 <AcquisitionCallout title="Als je de builder in het CRM zelf wilt" variant="fit">
   Wil je team vertakte workflows in het CRM bouwen zonder n8n te draaien, kijk dan naar CRM's met een native workflow-editor. HubSpot Sales Hub noemt tot 50 workflows met beperkte triggers en acties op Starter, en tot 300 volledig aanpasbare workflows op Professional. Pipedrive bevat workflowautomatisering in Growth en hogere abonnementen, met if/else-voorwaarden. Customermates publiceert deze pagina. Verificatie van de gegevens over leveranciers op 8 november 2026, aan de hand van [de prijspagina van HubSpot Sales Hub](https://www.hubspot.com/pricing/sales) en [het helpcentrum van Pipedrive](https://support.pipedrive.com/en/article/workflow-automation).
