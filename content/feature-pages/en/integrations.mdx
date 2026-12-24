@@ -17,7 +17,7 @@ sections:
       - title: "Create the Slack incoming webhook"
         description: "In Slack, create an app, turn on incoming webhooks, add a webhook to your workspace and pick the channel. Copy the URL and keep it secret."
       - title: "Add the Customermates webhook"
-        description: "Under Settings → Webhooks → Add, paste the Slack URL, select Record created and choose Deals under Records from."
+        description: "Under Settings → Webhooks → New webhook, paste the Slack URL, select Record created and choose Deals under Records from."
       - title: "Write the body template"
         description: "Enter {\"text\": \"New deal: {{data.record.ref.recordId}}\"}. Any path under {{data}} works as a placeholder."
       - title: "Test and check the log"
@@ -73,7 +73,7 @@ Webhooks, REST and MCP come with Starter at [[commercial.price.starter.monthly]]
 
 ## Webhooks
 
-Create a webhook under **Settings → Webhooks → Add**, paste the receiving URL, pick events and choose the list under **Records from**. You can choose from [[derived.webhooks.events.total]] events: [[derived.webhooks.events.records]] record events (created, updated, moved to Trash, restored and deleted permanently, for any list you choose, your own included) and [[derived.webhooks.events.messaging]] messaging events, such as a received message or email and a changed calendar event.
+Create a webhook under **Settings → Webhooks → New webhook**, paste the receiving URL, pick events and choose the list under **Records from**. You can choose from [[derived.webhooks.events.total]] events: [[derived.webhooks.events.records]] record events (created, updated, moved to Trash, restored and deleted permanently, for any list you choose, your own included) and [[derived.webhooks.events.messaging]] messaging events, such as a received message or email and a changed calendar event.
 
 The details that matter when you build on them:
 

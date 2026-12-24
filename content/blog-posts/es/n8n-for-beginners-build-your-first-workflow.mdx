@@ -149,7 +149,7 @@ La versión útil del primer workflow guarda la consulta donde trabaja tu equipo
 
 <Steps>
   <Step title="Crea una clave de API">
-    En Customermates, abre **Ajustes → Claves de API y conectores**, haz clic en **Añadir** y elige **Clave de API estándar**. La clave actúa con los permisos del usuario que la creó, así que créala con un usuario que pueda crear contactos. Los detalles están en [Claves de API](/docs/api-keys).
+    En Customermates, abre **Ajustes → Claves de API y conectores**, haz clic en **Nueva clave de API** y elige **Clave de API estándar**. La clave actúa con los permisos del usuario que la creó, así que créala con un usuario que pueda crear contactos. Los detalles están en [Claves de API](/docs/api-keys).
   </Step>
   <Step title="Guárdala como credencial de n8n">
     En n8n, crea una credencial **Header Auth** con el nombre de encabezado `x-api-key` y la clave como valor. Todos los nodos que hablan con el CRM la reutilizan, de modo que una clave rotada se cambia en un solo lugar.
@@ -180,7 +180,7 @@ La versión útil del primer workflow guarda la consulta donde trabaja tu equipo
   </Step>
 </Steps>
 
-También funciona en sentido contrario. En **Ajustes → Webhooks → Añadir**, Customermates envía un POST a un nodo Webhook de n8n cuando ocurre un evento suscrito, por ejemplo `record.created` para la lista Contactos o `record.updated` para la lista Oportunidades. Define un secreto para que n8n pueda verificar la firma. La [referencia de webhooks](/docs/webhooks) muestra el payload. Un detalle práctico: Customermates Cloud no puede llegar a una instancia de n8n en `localhost`, así que esta dirección necesita n8n Cloud o un n8n autoalojado con una dirección HTTPS pública.
+También funciona en sentido contrario. En **Ajustes → Webhooks → Nuevo webhook**, Customermates envía un POST a un nodo Webhook de n8n cuando ocurre un evento suscrito, por ejemplo `record.created` para la lista Contactos o `record.updated` para la lista Oportunidades. Define un secreto para que n8n pueda verificar la firma. La [referencia de webhooks](/docs/webhooks) muestra el payload. Un detalle práctico: Customermates Cloud no puede llegar a una instancia de n8n en `localhost`, así que esta dirección necesita n8n Cloud o un n8n autoalojado con una dirección HTTPS pública.
 
 Algunos detalles de la [documentación de integración con n8n](/docs/n8n) te ahorran tiempo de depuración:
 

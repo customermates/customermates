@@ -17,7 +17,7 @@ sections:
       - title: "Utwórz przychodzący webhook Slacka"
         description: "W Slacku utwórz aplikację, włącz przychodzące webhooki, dodaj webhook do swojej przestrzeni roboczej i wybierz kanał. Skopiuj adres URL i zachowaj go w tajemnicy."
       - title: "Dodaj webhook Customermates"
-        description: "W sekcji Ustawienia → Webhooki → Dodaj wklej adres URL Slacka, wybierz Rekord utworzony i wskaż Szanse sprzedaży w polu Rekordy z."
+        description: "W sekcji Ustawienia → Webhooki → Nowy webhook wklej adres URL Slacka, wybierz Rekord utworzony i wskaż Szanse sprzedaży w polu Rekordy z."
       - title: "Napisz szablon treści"
         description: "Wpisz {\"text\": \"Nowa szansa sprzedaży: {{data.record.ref.recordId}}\"}. Każda ścieżka pod {{data}} działa jako symbol zastępczy."
       - title: "Przetestuj i sprawdź dziennik"
@@ -94,7 +94,7 @@ Gotowych konektorów do polskich programów do fakturowania i ERP, takich jak Fa
 
 ## Webhooki
 
-Utwórz webhook w sekcji **Ustawienia → Webhooki → Dodaj**, wklej adres URL odbiorcy, wybierz zdarzenia i wskaż listę w polu **Rekordy z**. Możesz wybierać spośród [[derived.webhooks.events.total]] zdarzeń: [[derived.webhooks.events.records]] zdarzeń rekordów (utworzony, zaktualizowany, przeniesiony do Kosza, przywrócony i trwale usunięty, dla dowolnej wybranej listy, także Twojej własnej) oraz [[derived.webhooks.events.messaging]] zdarzeń komunikatorów, takich jak odebrana wiadomość lub e-mail i zmienione wydarzenie w kalendarzu.
+Utwórz webhook w sekcji **Ustawienia → Webhooki → Nowy webhook**, wklej adres URL odbiorcy, wybierz zdarzenia i wskaż listę w polu **Rekordy z**. Możesz wybierać spośród [[derived.webhooks.events.total]] zdarzeń: [[derived.webhooks.events.records]] zdarzeń rekordów (utworzony, zaktualizowany, przeniesiony do Kosza, przywrócony i trwale usunięty, dla dowolnej wybranej listy, także Twojej własnej) oraz [[derived.webhooks.events.messaging]] zdarzeń komunikatorów, takich jak odebrana wiadomość lub e-mail i zmienione wydarzenie w kalendarzu.
 
 Szczegóły, które mają znaczenie, gdy budujesz na webhookach:
 

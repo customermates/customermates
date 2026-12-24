@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Dodaj rutynę"
-        description: "Otwórz Rutyny, kliknij Dodaj i nazwij ją „Poniedziałkowy przegląd pipeline'u”."
+        description: "Otwórz Rutyny, kliknij Nowa automatyzacja i nazwij ją „Poniedziałkowy przegląd pipeline'u”."
       - title: "Ustaw wyzwalacz"
         description: "Wybierz Według harmonogramu, a potem Powtarza się: Co tydzień, poniedziałek, 08:00."
       - title: "Wklej instrukcję"
@@ -125,7 +125,7 @@ Zadania nie mają wbudowanego terminu. Automatyzacja na polu daty może już pow
 
 <Steps>
   <Step title="Dodaj pole daty">W sekcji **Model danych** dodaj do **Szans sprzedaży** pole typu **Data** o nazwie „Następny kontakt” i ustaw je na szansach, do których chcesz wrócić.</Step>
-  <Step title="Dodaj rutynę">Otwórz **Rutyny**, kliknij **Dodaj** i nazwij ją „Przypomnienia o follow-upach”.</Step>
+  <Step title="Dodaj rutynę">Otwórz **Rutyny**, kliknij **Nowa automatyzacja** i nazwij ją „Przypomnienia o follow-upach”.</Step>
   <Step title="Ustaw wyzwalacz">Wybierz **Według harmonogramu**, a potem **Powtarza się**: **Codziennie**, 08:00. Jeśli chcesz tylko dni robocze, poproś Mate o ustawienie własnego harmonogramu.</Step>
   <Step title="Wklej instrukcję">Użyj tekstu poniżej z własnymi nazwami etapów i zapisz.</Step>
   <Step title="Przetestuj raz">Kliknij **Testuj wyzwalacz**. To prawdziwe uruchomienie i tworzy prawdziwe zadania, więc potem sprawdź listę zadań. **Szczegóły uruchomienia** pokazują, jako kto działało uruchomienie i jaką część miesięcznego limitu zużyło; właściciel może też otworzyć pełny zapis rozmowy.</Step>
@@ -162,7 +162,7 @@ Customermates wysyła JSON POST dla każdego z [[derived.webhooks.events.total]]
 
 <Steps>
   <Step title="Dodaj wyzwalacz w n8n">Dodaj węzeł Webhook i skopiuj jego adres URL. Z węzłem społeczności w wersji 2 lub nowszej węzeł Customermates Trigger tworzy subskrypcję za Ciebie po aktywacji przepływu, więc możesz pominąć następny krok.</Step>
-  <Step title="Zasubskrybuj w Customermates">W **Ustawienia › Webhooki** kliknij **Dodaj**, wklej adres URL, wybierz **Rekord utworzony**, wskaż **Szanse sprzedaży** w polu **Rekordy z** i ustaw **Tajny klucz**.</Step>
+  <Step title="Zasubskrybuj w Customermates">W **Ustawienia › Webhooki** kliknij **Nowy webhook**, wklej adres URL, wybierz **Rekord utworzony**, wskaż **Szanse sprzedaży** w polu **Rekordy z** i ustaw **Tajny klucz**.</Step>
   <Step title="Zweryfikuj i usuń duplikaty">Sprawdź nagłówek `X-Webhook-Signature`, czyli HMAC-SHA256 surowej treści. Dostarczenia mogą przychodzić w innej kolejności lub dwa razy, więc deduplikuj po `id` zdarzenia.</Step>
   <Step title="Odczytaj szansę sprzedaży">Utwórz klucz API w **Ustawienia › Klucze API i konektory** i zapisz go w n8n jako poświadczenie Header Auth o nazwie `x-api-key`. Węzeł HTTP Request wywołuje potem `POST /api/v1/records/read` z `typeId` i `recordId` z `data.record.ref`.</Step>
   <Step title="Opublikuj na kanale">Użyj węzła Slack w n8n albo węzła HTTP Request do adresu URL przychodzącego webhooka kanału, z nazwą, wartością i właścicielem szansy sprzedaży. Customermates nie ma natywnej integracji ze Slackiem, więc drogą jest n8n.</Step>

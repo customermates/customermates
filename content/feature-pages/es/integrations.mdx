@@ -17,7 +17,7 @@ sections:
       - title: "Crea el webhook entrante de Slack"
         description: "En Slack, crea una app, activa los webhooks entrantes, añade un webhook a tu espacio de trabajo y elige el canal. Copia la URL y mantenla en secreto."
       - title: "Añade el webhook de Customermates"
-        description: "En Ajustes → Webhooks → Añadir, pega la URL de Slack, selecciona Registro creado y elige Oportunidades en Registros de."
+        description: "En Ajustes → Webhooks → Nuevo webhook, pega la URL de Slack, selecciona Registro creado y elige Oportunidades en Registros de."
       - title: "Escribe la plantilla del cuerpo"
         description: "Escribe {\"text\": \"Nueva oportunidad: {{data.record.ref.recordId}}\"}. Cualquier ruta bajo {{data}} sirve como marcador."
       - title: "Prueba y revisa el registro"
@@ -84,7 +84,7 @@ Webhooks, REST y MCP vienen con Starter, a [[commercial.price.starter.monthly]] 
 
 ## Webhooks
 
-Crea un webhook en **Ajustes → Webhooks → Añadir**, pega la URL receptora, elige los eventos y elige la lista en **Registros de**. Puedes elegir entre [[derived.webhooks.events.total]] eventos: [[derived.webhooks.events.records]] eventos de registro (creado, actualizado, movido a la papelera, restaurado y eliminado definitivamente, para cualquier lista que elijas, también las tuyas) y [[derived.webhooks.events.messaging]] eventos de mensajería, como un mensaje o un correo recibido y un evento de calendario modificado.
+Crea un webhook en **Ajustes → Webhooks → Nuevo webhook**, pega la URL receptora, elige los eventos y elige la lista en **Registros de**. Puedes elegir entre [[derived.webhooks.events.total]] eventos: [[derived.webhooks.events.records]] eventos de registro (creado, actualizado, movido a la papelera, restaurado y eliminado definitivamente, para cualquier lista que elijas, también las tuyas) y [[derived.webhooks.events.messaging]] eventos de mensajería, como un mensaje o un correo recibido y un evento de calendario modificado.
 
 Los detalles que importan cuando construyes sobre ellos:
 

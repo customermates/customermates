@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Añade la rutina"
-        description: "Abre Rutinas, haz clic en Añadir y llámala «Revisión del pipeline del lunes»."
+        description: "Abre Rutinas, haz clic en Nueva automatización y llámala «Revisión del pipeline del lunes»."
       - title: "Define el disparador"
         description: "Elige Según un horario y después Se repite: Cada semana, lunes, 08:00."
       - title: "Pega la instrucción"
@@ -129,7 +129,7 @@ Las tareas no tienen fecha de vencimiento integrada. Una automatización sobre u
 
 <Steps>
   <Step title="Añade el campo de fecha">En **Modelo de datos**, añade a **Oportunidades** un campo de tipo **Fecha** llamado «Próximo contacto» y fíjalo en las oportunidades a las que quieras hacer seguimiento.</Step>
-  <Step title="Añade la rutina">Abre **Rutinas**, haz clic en **Añadir** y llámala «Recordatorios de seguimiento».</Step>
+  <Step title="Añade la rutina">Abre **Rutinas**, haz clic en **Nueva automatización** y llámala «Recordatorios de seguimiento».</Step>
   <Step title="Define el disparador">Elige **Según un horario** y después **Se repite**: **Cada día**, 08:00. Para solo los días laborables, pide a Mate que fije un horario personalizado.</Step>
   <Step title="Pega la instrucción">Usa el texto de abajo con los nombres de tus propias etapas y guarda.</Step>
   <Step title="Pruébala una vez">Haz clic en **Probar disparador**. Es una ejecución real y crea tareas reales, así que revisa después la lista de tareas. **Detalles de la ejecución** muestra en nombre de quién actuó la ejecución y la parte de la asignación mensual que usó; el propietario también puede abrir la transcripción completa.</Step>
@@ -166,7 +166,7 @@ Customermates envía un POST JSON por cada uno de los [[derived.webhooks.events.
 
 <Steps>
   <Step title="Añade el disparador en n8n">Añade un nodo Webhook y copia su URL. Con el nodo de la comunidad, versión 2 o posterior, un nodo Customermates Trigger crea la suscripción por ti al activar el flujo de trabajo, y puedes saltarte el paso siguiente.</Step>
-  <Step title="Suscríbete en Customermates">En **Ajustes › Webhooks**, haz clic en **Añadir**, pega la URL, elige **Registro creado**, selecciona **Oportunidades** en **Registros de** y define un **Secreto**.</Step>
+  <Step title="Suscríbete en Customermates">En **Ajustes › Webhooks**, haz clic en **Nuevo webhook**, pega la URL, elige **Registro creado**, selecciona **Oportunidades** en **Registros de** y define un **Secreto**.</Step>
   <Step title="Verifica y deduplica">Comprueba la cabecera `X-Webhook-Signature`, un HMAC-SHA256 del cuerpo sin procesar. Las entregas pueden llegar desordenadas o duplicadas, así que deduplica por el `id` del evento.</Step>
   <Step title="Lee la oportunidad">Crea una clave de API en **Ajustes › Claves de API y conectores** y guárdala en n8n como una credencial Header Auth llamada `x-api-key`. Un nodo HTTP Request llama después a `POST /api/v1/records/read` con el `typeId` y el `recordId` de `data.record.ref`.</Step>
   <Step title="Publica en el canal">Usa el nodo Slack de n8n, o un nodo HTTP Request hacia la URL del webhook entrante del canal, con el nombre, el valor y el responsable de la oportunidad. Customermates no tiene una integración nativa con Slack, así que el camino es n8n.</Step>

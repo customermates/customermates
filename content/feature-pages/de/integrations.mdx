@@ -17,7 +17,7 @@ sections:
       - title: "Slack-Incoming-Webhook anlegen"
         description: "Legen Sie in Slack eine App an, aktivieren Sie Incoming Webhooks, fügen Sie einen Webhook zum Workspace hinzu und wählen Sie den Channel. Kopieren Sie die URL und behandeln Sie sie wie ein Passwort."
       - title: "Webhook in Customermates anlegen"
-        description: "Fügen Sie unter Einstellungen → Webhooks → Hinzufügen die Slack-URL ein, wählen Sie Datensatz erstellt und unter Datensätze aus die Liste Deals."
+        description: "Fügen Sie unter Einstellungen → Webhooks → Neuer Webhook die Slack-URL ein, wählen Sie Datensatz erstellt und unter Datensätze aus die Liste Deals."
       - title: "Body-Vorlage schreiben"
         description: "Tragen Sie {\"text\": \"Neuer Deal: {{data.record.ref.recordId}}\"} ein. Jeder Pfad unter {{data}} funktioniert als Platzhalter."
       - title: "Testen und Protokoll prüfen"
@@ -73,7 +73,7 @@ Webhooks, REST und MCP sind ab Starter für [[commercial.price.starter.monthly]]
 
 ## Webhooks
 
-Einen Webhook legen Sie unter **Einstellungen → Webhooks → Hinzufügen** an: Ziel-URL einfügen, Ereignisse wählen, unter **Datensätze aus** die Liste wählen, speichern. Zur Auswahl stehen [[derived.webhooks.events.total]] Ereignisse: [[derived.webhooks.events.records]] Datensatz-Ereignisse (angelegt, geändert, in den Papierkorb verschoben, wiederhergestellt und endgültig gelöscht, für jede gewählte Liste, auch Ihre eigenen) und [[derived.webhooks.events.messaging]] Messaging-Ereignisse, etwa eine eingegangene Nachricht oder E-Mail und eine Änderung in einem verbundenen Kalender.
+Einen Webhook legen Sie unter **Einstellungen → Webhooks → Neuer Webhook** an: Ziel-URL einfügen, Ereignisse wählen, unter **Datensätze aus** die Liste wählen, speichern. Zur Auswahl stehen [[derived.webhooks.events.total]] Ereignisse: [[derived.webhooks.events.records]] Datensatz-Ereignisse (angelegt, geändert, in den Papierkorb verschoben, wiederhergestellt und endgültig gelöscht, für jede gewählte Liste, auch Ihre eigenen) und [[derived.webhooks.events.messaging]] Messaging-Ereignisse, etwa eine eingegangene Nachricht oder E-Mail und eine Änderung in einem verbundenen Kalender.
 
 Worauf es beim Aufbau ankommt:
 

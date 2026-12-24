@@ -126,7 +126,7 @@ Kroki są takie same dla każdego CRM ze zdalnym serwerem MCP; uszeregowana tabe
 
 ### Claude Code, w tym Pipedrive
 
-Claude Code dodaje zdalne serwery MCP z terminala; dodawanie serwera Claude MCP odbywa się jednym poleceniem. Dla Customermates utwórz klucz w **Ustawienia › Klucze API i konektory** (**Dodaj**, potem **Standardowy klucz API**; klucz jest pokazywany raz) i uruchom:
+Claude Code dodaje zdalne serwery MCP z terminala; dodawanie serwera Claude MCP odbywa się jednym poleceniem. Dla Customermates utwórz klucz w **Ustawienia › Klucze API i konektory** (**Nowy klucz API**, potem **Standardowy klucz API**; klucz jest pokazywany raz) i uruchom:
 
 ```bash
 claude mcp add --transport http customermates https://<your-customermates-address>/api/v1/mcp \
@@ -147,7 +147,7 @@ Customermates łączy się jako własny konektor, co działa w każdym planie Cl
 
 <Steps>
   <Step title="Skopiuj adres URL">
-    W Customermates otwórz **Ustawienia › Klucze API i konektory**, kliknij **Dodaj**, wybierz **Claude** w sekcji **Szybkie połączenia**, a potem **Konto Claude**. Okno pokazuje adres URL z przyciskiem kopiowania. Połączenie wymaga ustawienia **Dostęp do odczytu** na **Wszystkie** w wierszu **API i webhooki** Twojej roli, tak jak strona o [kluczach API](/docs/api-keys); wbudowana rola Administrator ma to ustawienie.
+    W Customermates otwórz **Ustawienia › Klucze API i konektory**, kliknij **Nowy klucz API**, wybierz **Claude** w sekcji **Szybkie połączenia**, a potem **Konto Claude**. Okno pokazuje adres URL z przyciskiem kopiowania. Połączenie wymaga ustawienia **Dostęp do odczytu** na **Wszystkie** w wierszu **API i webhooki** Twojej roli, tak jak strona o [kluczach API](/docs/api-keys); wbudowana rola Administrator ma to ustawienie.
   </Step>
   <Step title="Dodaj konektor w Claude">
     Otwórz **Customize › Connectors**, kliknij **+**, wybierz **Add custom connector**, nazwij go i wklej adres URL. Zostaw uwierzytelnianie na OAuth: nie ma klucza do skopiowania. Przycisk **Dodaj do Claude** w tym samym oknie otwiera formularz Claude z wypełnionym adresem URL (tylko Claude web i Team).

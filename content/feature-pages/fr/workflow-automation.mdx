@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Ajoutez la routine"
-        description: "Ouvrez Routines, cliquez sur Ajouter et nommez-la « Contrôle du pipeline du lundi »."
+        description: "Ouvrez Routines, cliquez sur Nouvelle automatisation et nommez-la « Contrôle du pipeline du lundi »."
       - title: "Définissez le déclencheur"
         description: "Choisissez Selon un planning, puis Répétition : Chaque semaine, lundi, 08:00."
       - title: "Collez la consigne"
@@ -116,7 +116,7 @@ Les tâches n’ont pas d’échéance intégrée. Une automatisation sur un cha
 
 <Steps>
   <Step title="Ajoutez le champ date">Dans **Modèle de données**, ajoutez à **Affaires** un champ de type **Date** nommé « Prochain contact » et renseignez-le sur les affaires que vous voulez relancer.</Step>
-  <Step title="Ajoutez la routine">Ouvrez **Routines**, cliquez sur **Ajouter** et nommez-la « Relances ».</Step>
+  <Step title="Ajoutez la routine">Ouvrez **Routines**, cliquez sur **Nouvelle automatisation** et nommez-la « Relances ».</Step>
   <Step title="Définissez le déclencheur">Choisissez **Selon un planning**, puis **Répétition** : **Chaque jour**, 08:00. Seulement en semaine ? Demandez à Mate de définir un planning personnalisé.</Step>
   <Step title="Collez la consigne">Utilisez le texte ci-dessous avec les noms de vos propres étapes, et enregistrez.</Step>
   <Step title="Testez une fois">Cliquez sur **Tester le déclencheur**. C’est une vraie exécution, qui crée de vraies tâches : vérifiez ensuite la liste des tâches. **Détails de l’exécution** indique en tant que qui l’exécution a tourné et la part de l’allocation Mate mensuelle du propriétaire utilisée ; le propriétaire peut en plus ouvrir la transcription complète.</Step>
@@ -153,7 +153,7 @@ Customermates envoie un POST JSON pour chacun des [[derived.webhooks.events.tota
 
 <Steps>
   <Step title="Ajoutez le déclencheur dans n8n">Ajoutez un nœud Webhook et copiez son URL. Avec le nœud communautaire, en version 2 ou ultérieure, un nœud Customermates Trigger crée l’abonnement pour vous à l’activation du workflow ; vous pouvez alors sauter l’étape suivante.</Step>
-  <Step title="Abonnez-vous dans Customermates">Sous **Paramètres › Webhooks**, cliquez sur **Ajouter**, collez l’URL, choisissez **Enregistrement créé**, la liste **Affaires** sous **Enregistrements de** et définissez un **Secret**.</Step>
+  <Step title="Abonnez-vous dans Customermates">Sous **Paramètres › Webhooks**, cliquez sur **Nouveau webhook**, collez l’URL, choisissez **Enregistrement créé**, la liste **Affaires** sous **Enregistrements de** et définissez un **Secret**.</Step>
   <Step title="Vérifiez et dédupliquez">Contrôlez l’en-tête `X-Webhook-Signature`, une signature HMAC-SHA256 du corps brut de la requête. Les livraisons peuvent arriver dans le désordre ou en double : dédupliquez donc sur l’`id` de l’évènement.</Step>
   <Step title="Lisez l’affaire">Créez une clé API sous **Paramètres › Clés API et connecteurs** et stockez-la dans n8n comme identifiant Header Auth nommé `x-api-key`. Un nœud HTTP Request appelle ensuite `POST /api/v1/records/read` avec le `typeId` et le `recordId` de `data.record.ref`.</Step>
   <Step title="Publiez dans le canal">Utilisez le nœud Slack de n8n, ou un nœud HTTP Request vers l’URL du webhook entrant du canal, avec le nom, la valeur et le propriétaire de l’affaire. Customermates n’a pas d’intégration Slack native ; pour publier dans Slack, passez par n8n.</Step>

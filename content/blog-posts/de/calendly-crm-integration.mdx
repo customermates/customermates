@@ -100,7 +100,7 @@ Das funktioniert in jedem Customermates-Tarif und auch bei Self-Hosting. Sie bra
 
 <Steps>
 <Step title="API-Key anlegen">
-Öffnen Sie in Customermates **Einstellungen › API-Schlüssel & Konnektoren**, klicken Sie auf **Hinzufügen** und wählen Sie **Standard-API-Key**. Der Key arbeitet mit Ihren Berechtigungen. Hinterlegen Sie ihn in n8n als Header-Auth-Credential mit dem Header-Namen `x-api-key`. Details unter [API-Keys](/docs/api-keys).
+Öffnen Sie in Customermates **Einstellungen › API-Schlüssel & Konnektoren**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Key**. Der Key arbeitet mit Ihren Berechtigungen. Hinterlegen Sie ihn in n8n als Header-Auth-Credential mit dem Header-Namen `x-api-key`. Details unter [API-Keys](/docs/api-keys).
 </Step>
 <Step title="Deal-Felder vorbereiten">
 Öffnen Sie Deals im **Datenmodell** und ergänzen Sie im Feld **Phase**, einem Feld vom Typ **Einzelauswahl**, die Optionen „Termin gebucht“ und „Storniert“. Legen Sie ein Feld vom Typ **Datum und Uhrzeit** namens „Termin“ an, ein **Einzelauswahl**-Feld „Lead-Quelle“ mit einer Option je Ereignistyp und ein **Text**-Feld „Calendly-Buchung“. `POST /api/v1/model/discover` findet die Typ-IDs von Kontakten und Deals, und `POST /api/v1/model/read` liefert die Schema-Revision sowie die Feld-, Options- und Beziehungs-IDs, die die API erwartet. Diese IDs bleiben gültig, wenn jemand eine Liste oder ein Feld umbenennt.

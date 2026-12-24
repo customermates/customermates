@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Crie uma chave"
-        description: "Abra Configurações → Chaves de API e conectores, clique em Adicionar, escolha Chave de API padrão, dê um nome como ERP sync, produção e copie a chave. Ela é exibida uma única vez."
+        description: "Abra Configurações → Chaves de API e conectores, clique em Nova chave de API, escolha Chave de API padrão, dê um nome como ERP sync, produção e copie a chave. Ela é exibida uma única vez."
       - title: "Leia o esquema"
         description: "Busque /api/v1/openapi no endereço do seu espaço de trabalho e importe no Postman, no Insomnia ou em um gerador de clientes."
       - title: "Consulte"
@@ -114,7 +114,7 @@ As entregas não têm ordem estrita. Duas atualizações no mesmo contato com po
 ## Como fazer a sua primeira chamada de API
 
 <Steps>
-  <Step title="Crie uma chave">Abra **Configurações → Chaves de API e conectores**, clique em **Adicionar**, escolha **Chave de API padrão**, dê um nome como `ERP sync, produção` e copie a chave. Ela é exibida uma única vez. O [guia de chaves de API](/docs/api-keys) cobre expiração e rotação.</Step>
+  <Step title="Crie uma chave">Abra **Configurações → Chaves de API e conectores**, clique em **Nova chave de API**, escolha **Chave de API padrão**, dê um nome como `ERP sync, produção` e copie a chave. Ela é exibida uma única vez. O [guia de chaves de API](/docs/api-keys) cobre expiração e rotação.</Step>
   <Step title="Leia o esquema">Busque `/api/v1/openapi` no endereço do seu espaço de trabalho e importe no Postman, no Insomnia ou em um gerador de clientes. Depois envie `POST /api/v1/model/discover` com `{"search":"deal"}` para obter o `typeId` dos seus negócios, e `POST /api/v1/model/read` com `{"typeIds":["<deal-type-id>"]}` para ver os campos, as opções de etapa e a `revision` do esquema.</Step>
   <Step title="Consulte">Envie `POST /api/v1/records/query` com o cabeçalho `x-api-key` e um corpo como `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}` para listar os negócios alterados na última semana.</Step>
   <Step title="Escreva">Mova um negócio para outra etapa com `POST /api/v1/records/mutate` e `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Se o seu usuário consegue fazer isso no aplicativo, a chave consegue pela API.</Step>
@@ -184,7 +184,7 @@ O acesso à API não tem sobretaxa. Uma equipe de três pessoas no Starter paga 
 É a forma programática de acessar os dados do CRM. Outro programa envia requisições HTTP para ler, criar, atualizar ou excluir contatos, negócios e outros registros, em vez de uma pessoa clicar pelas telas. Os webhooks são o sentido contrário: o CRM chama o seu programa quando os dados mudam.
 </FaqItem>
 <FaqItem question="Como gerar uma chave de API no CRM?">
-No Customermates, abra **Configurações → Chaves de API e conectores**, clique em **Adicionar**, escolha **Chave de API padrão**, dê um nome e copie a chave: ela é exibida uma única vez. Envie a chave no cabeçalho `x-api-key`. Quem pode criar chaves depende da função, como descrito em chaves de API e permissões, acima.
+No Customermates, abra **Configurações → Chaves de API e conectores**, clique em **Nova chave de API**, escolha **Chave de API padrão**, dê um nome e copie a chave: ela é exibida uma única vez. Envie a chave no cabeçalho `x-api-key`. Quem pode criar chaves depende da função, como descrito em chaves de API e permissões, acima.
 </FaqItem>
 <FaqItem question="Quais são os tipos de API?">
 Depende de como você classifica. Por estilo, as mais comuns em CRMs são REST (requisições HTTP com JSON), GraphQL e SOAP. Por acesso, há APIs públicas, de parceiros e internas. Na prática, para quem integra um CRM, vale separar também a API que você chama (REST), os webhooks, em que o CRM chama você, e o MCP, para clientes de IA. O Customermates oferece REST, webhooks e MCP.
