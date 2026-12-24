@@ -27,6 +27,7 @@ import { marketingTabTarget, useMarketingTabs } from "@/components/marketing/use
 import { cn } from "@/core/utils/cn";
 
 import { HomepageCaptureImage } from "./homepage-capture-image";
+import { LiveDemoFrame } from "@/components/marketing/live-demo-frame";
 import { LiveDemoLink } from "@/components/marketing/live-demo-link";
 import {
   DEMO_RECORD_LIST_PATHS,
@@ -113,8 +114,6 @@ function mediaQueryStore(query: string) {
 const liveStageMedia = mediaQueryStore(LIVE_STAGE_MEDIA);
 
 const phoneMedia = mediaQueryStore(PHONE_MEDIA);
-
-export const LIVE_REVEAL_DELAY_MS = 500;
 
 const LIVE_VIEWPORT = { maxWidth: 1440, minScale: 0.8, minWidth: 1120, ratio: 1.6 } as const;
 
@@ -207,7 +206,6 @@ export function HomepageProductStage({
   const live = liveRequested && liveAllowed;
   const [liveMounted, setLiveMounted] = useState<ReadonlySet<number>>(() => new Set());
   const [liveShown, setLiveShown] = useState<ReadonlySet<number>>(() => new Set());
-  const revealTimers = useRef(new Map<number, number>());
   const liveBoxRef = useRef<HTMLDivElement>(null);
   const [liveWidth, setLiveWidth] = useState<number>(LIVE_VIEWPORT.maxWidth);
   const [liveScale, setLiveScale] = useState(1);
@@ -331,12 +329,6 @@ export function HomepageProductStage({
   }, [tabs]);
 
   useEffect(() => {
-    const timers = revealTimers.current;
-
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, []);
-
-  useEffect(() => {
     const box = liveBoxRef.current;
     if (!box || !live || typeof ResizeObserver === "undefined") return;
 
@@ -364,14 +356,7 @@ export function HomepageProductStage({
   }
 
   function revealLive(index: number) {
-    window.clearTimeout(revealTimers.current.get(index));
-    revealTimers.current.set(
-      index,
-      window.setTimeout(
-        () => setLiveShown((current) => (current.has(index) ? current : new Set([...current, index]))),
-        LIVE_REVEAL_DELAY_MS,
-      ),
-    );
+    setLiveShown((current) => (current.has(index) ? current : new Set([...current, index])));
   }
 
   function stopOnVisitorFocus(event: FocusEvent<HTMLDivElement>) {
@@ -461,16 +446,13 @@ export function HomepageProductStage({
 
               {tabs.map((tab, index) =>
                 live && liveMounted.has(index) ? (
-                  <iframe
+                  <LiveDemoFrame
                     key={tabKey(tab)}
-                    className={cn(
-                      "absolute top-0 left-0 z-10 origin-top-left border-0 bg-sidebar transition-opacity duration-500 ease-out motion-reduce:transition-none",
-                      index === activeIndex && liveShown.has(index) ? "opacity-100" : "pointer-events-none opacity-0",
-                    )}
+                    className="z-10"
                     data-homepage-stage-iframe={index === activeIndex ? "active" : "standby"}
                     inert={index !== activeIndex}
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                    ready={liveShown.has(index)}
+                    shown={index === activeIndex && liveShown.has(index)}
                     src={liveSrcFor(tab)}
                     style={{
                       height: Math.round(liveWidth / LIVE_VIEWPORT.ratio),
@@ -479,7 +461,7 @@ export function HomepageProductStage({
                     }}
                     tabIndex={index === activeIndex ? 0 : -1}
                     title={`${liveCopy.prompt}: ${tab.label}`}
-                    onLoad={() => revealLive(index)}
+                    onReady={() => revealLive(index)}
                   />
                 ) : null,
               )}

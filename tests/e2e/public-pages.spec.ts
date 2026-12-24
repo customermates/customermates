@@ -1,5 +1,7 @@
 import type { Page } from "@playwright/test";
 
+import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
+
 import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
 import { anonymous } from "./view-sharing-helpers";
@@ -447,19 +449,15 @@ test.describe("live demo in the docs", () => {
     try {
       const { page } = visitor;
       const requested: string[] = [];
-      let finishDemo = () => {};
-      const demoIsReady = new Promise<void>((resolve) => {
-        finishDemo = resolve;
-      });
-      await page.route("https://demo.customermates.com/**", async (route) => {
+      await page.route("https://demo.customermates.com/**", (route) => {
         requested.push(route.request().url());
-        await demoIsReady;
-        await route.fulfill({ body: "<!doctype html><title>Demo</title>", contentType: "text/html" });
+        return route.fulfill({ body: "<!doctype html><title>Demo</title><main>Demo</main>", contentType: "text/html" });
       });
       const preview = page.locator("[data-live-preview]");
       const picture = preview.locator("img").filter({ visible: true });
       const link = preview.locator("[data-live-demo-link]");
       const frame = preview.locator("iframe");
+      const demo = frame.contentFrame().getByRole("main");
       const openDocs = async (width: number) => {
         await page.setViewportSize({ width, height: 844 });
         await page.goto(publicPath("/docs"));
@@ -479,9 +477,10 @@ test.describe("live demo in the docs", () => {
 
       await openDocs(1440);
       await expect(link).toBeHidden();
+      await expect(demo).toHaveText("Demo");
+      expect(requested).toHaveLength(1);
       await expect(frame).toHaveCSS("opacity", "0");
-      await expect.poll(() => requested.length).toBe(1);
-      finishDemo();
+      await demo.evaluate((_, message) => window.parent.postMessage(message, "*"), DEMO_READY_MESSAGE);
       await expect(frame).toHaveCSS("opacity", "1");
       expect(visitor.errors).toEqual([]);
     } finally {

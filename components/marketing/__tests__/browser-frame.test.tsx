@@ -15,7 +15,8 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-import { BROWSER_FRAME_REVEAL_DELAY_MS } from "../browser-frame";
+import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
+
 import { DEMO_RECORD_LIST_PATHS, LiveDemo, ProductDemo } from "../product-demo";
 import { localProductDemoSrc } from "../product-demo-src";
 
@@ -45,10 +46,9 @@ function setIntersection(isIntersecting: boolean): void {
   });
 }
 
-function finishLoading(frame: HTMLIFrameElement | null): void {
+function announceReady(frame: HTMLIFrameElement | null): void {
   act(() => {
-    frame?.dispatchEvent(new Event("load"));
-    vi.advanceTimersByTime(BROWSER_FRAME_REVEAL_DELAY_MS);
+    window.dispatchEvent(new MessageEvent("message", { data: DEMO_READY_MESSAGE, source: frame?.contentWindow }));
   });
 }
 
@@ -175,7 +175,7 @@ describe("BrowserFrame", () => {
     expect(observer.disconnect).toHaveBeenCalledOnce();
   });
 
-  it("covers the picture only once the demo has loaded, and lets the pointer through until then", () => {
+  it("covers the picture only once the demo is ready, not when it has merely loaded", () => {
     const { host } = mount(<ProductDemo path="/dashboard" solutionId="agencies" />);
     setIntersection(true);
     const frame = host.querySelector("iframe");
@@ -183,11 +183,15 @@ describe("BrowserFrame", () => {
     expect(host.querySelector('[data-product-demo-solution="agencies"]')).not.toBeNull();
     expect(frame?.getAttribute("src")).toBe("https://demo.customermates.com/en/w/agencies/dashboard?agentChat=closed");
     expect(picture(host).innerHTML).toContain("agencies-en.webp");
-    expect([...(frame?.classList ?? [])]).toEqual(expect.arrayContaining(["opacity-0", "pointer-events-none"]));
 
-    finishLoading(frame);
+    act(() => {
+      frame?.dispatchEvent(new Event("load"));
+    });
+    expect(frame?.classList).toContain("opacity-0");
+    expect(picture(host).getAttribute("aria-hidden")).toBeNull();
+
+    announceReady(frame);
     expect(frame?.classList).toContain("opacity-100");
-    expect(frame?.classList).not.toContain("pointer-events-none");
     expect(picture(host).getAttribute("aria-hidden")).toBe("true");
   });
 
@@ -203,14 +207,14 @@ describe("BrowserFrame", () => {
     expect(offer?.textContent).toContain("The embedded demo is taking longer than expected.");
     expect(offer?.querySelector("a")?.href).toBe(DASHBOARD);
 
-    finishLoading(host.querySelector("iframe"));
+    announceReady(host.querySelector("iframe"));
     expect(host.querySelector('[role="status"]')).toBeNull();
   });
 
   it("returns to the picture when the window gets narrow, and starts over when it gets wide again", () => {
     const { host, root } = mount(<LiveDemo src={DASHBOARD} title="Demo" />);
     setIntersection(true);
-    finishLoading(host.querySelector("iframe"));
+    announceReady(host.querySelector("iframe"));
     expect(picture(host).getAttribute("aria-hidden")).toBe("true");
 
     screen.wide = false;
