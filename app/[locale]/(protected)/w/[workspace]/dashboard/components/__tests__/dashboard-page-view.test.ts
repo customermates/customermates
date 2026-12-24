@@ -155,8 +155,15 @@ describe("DashboardPageView", () => {
     expect(latestTopBar()).toBeNull();
   });
 
-  it("keeps the placeholders until the code of the grid has loaded", () => {
-    expect(renderToStaticMarkup(createElement(harness.gridLoading))).toContain('data-dashboard-page-skeleton="true"');
+  it("keeps the placeholders until the code of the grid has loaded, and does not build them up again", () => {
+    const html = renderToStaticMarkup(createElement(harness.gridLoading));
+
+    expect(html).toContain('data-page-state="loading"');
+    expect(html).toContain('role="status"');
+    expect(html).toContain('data-dashboard-page-skeleton="true"');
+    expect(html).toContain("data-loading-shape");
+    expect(html).not.toContain("data-page-skeleton-loading");
+    expect(html).not.toContain("data-page-skeleton-empty");
   });
 
   it("renders an actionable error branch and keeps the modal mounted", () => {
