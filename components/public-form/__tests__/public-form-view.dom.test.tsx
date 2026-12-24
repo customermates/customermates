@@ -17,6 +17,7 @@ vi.mock("@/core/utils/public-signup", () => ({ publicSignupHref: () => "/signup?
 vi.mock("@/core/errors/report-application-error", () => ({
   runUserAction: (action: () => unknown) => void action(),
   reportApplicationError: vi.fn(),
+  captureApplicationError: vi.fn(),
 }));
 
 import { type AnswerField, coerceAnswers } from "@/features/records/record-value-coercion";
@@ -290,6 +291,31 @@ describe("PublicFormView answers", () => {
 
     expect(container.querySelector<HTMLInputElement>(`#public-form-field-${NAME_FIELD}`)?.value).toBe("");
     expect(container.querySelector("#public-form-submit")).not.toBeNull();
+  });
+
+  it.each([
+    ["is refused", () => Promise.resolve({ status: "blocked" as const })],
+    ["does not arrive", () => Promise.reject(new TypeError("Failed to fetch"))],
+  ])("leads back to the answers when the form %s, and sends them again", async (_title, answer) => {
+    const onSubmit = vi
+      .fn()
+      .mockImplementationOnce(answer)
+      .mockResolvedValue({ status: "submitted", message: "Thanks", redirectUrl: null });
+    await renderView({ onSubmit });
+    fill();
+    await submit();
+    expect(card()?.querySelector("#public-form-sent-message")?.textContent).toBe("PublicForm.blockedBody");
+
+    act(() => container.querySelector<HTMLButtonElement>("#public-form-back")?.click());
+
+    expect(container.querySelector<HTMLInputElement>("#public-form-email")?.value).toBe("ada@example.com");
+    expect(container.querySelector<HTMLInputElement>(`#public-form-field-${NAME_FIELD}`)?.value).toBe("Ada");
+    expect(container.querySelector("#public-form-consent")?.getAttribute("aria-checked")).toBe("true");
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe("public-form-submit"));
+
+    await submit();
+    expect(onSubmit.mock.calls[1]).toEqual(onSubmit.mock.calls[0]);
+    expect(card()?.querySelector("#public-form-sent-message")?.textContent).toBe("Thanks");
   });
 
   it("checks the answers in the demo but sends nothing and says so", async () => {

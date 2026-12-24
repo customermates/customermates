@@ -5163,6 +5163,7 @@
       "rules": "{count, plural, one {# automatisering reageert op dit formulier:} other {# automatiseringen reageren op dit formulier:}}",
       "title": "Zodra het formulier is verzonden"
     },
+    "backToAnswers": "Terug naar je antwoorden",
     "badge": "Gemaakt met Customermates",
     "blockedBody": "Je bericht kon niet worden verzonden. Probeer het later opnieuw.",
     "builder": {

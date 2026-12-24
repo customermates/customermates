@@ -5163,6 +5163,7 @@
       "rules": "{count, plural, one {# automação reage a este formulário:} other {# automações reagem a este formulário:}}",
       "title": "Quando o formulário é enviado"
     },
+    "backToAnswers": "Voltar às suas respostas",
     "badge": "Feito com Customermates",
     "blockedBody": "Não foi possível enviar sua mensagem. Tente novamente mais tarde.",
     "builder": {

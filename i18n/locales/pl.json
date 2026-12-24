@@ -5163,6 +5163,7 @@
       "rules": "{count, plural, one {# automatyzacja reaguje na ten formularz:} few {# automatyzacje reagują na ten formularz:} many {# automatyzacji reaguje na ten formularz:} other {# automatyzacji reaguje na ten formularz:}}",
       "title": "Po przesłaniu formularza"
     },
+    "backToAnswers": "Wróć do swoich odpowiedzi",
     "badge": "Stworzone w Customermates",
     "blockedBody": "Nie udało się wysłać wiadomości. Spróbuj ponownie później.",
     "builder": {
