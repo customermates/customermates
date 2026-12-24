@@ -114,7 +114,7 @@ export function FooterContent({
           </nav>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="mk-long-words grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 xl:grid-cols-6">
           <div className="space-y-4">
             <h2 className="font-semibold text-foreground">{t("Footer.product")}</h2>
 

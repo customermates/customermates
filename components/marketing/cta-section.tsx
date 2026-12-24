@@ -34,7 +34,7 @@ export function CTASection({
     <MarketingSection className="relative isolate overflow-hidden border-b-0" id={id}>
       <div
         data-reveal
-        className="mk-card-raised relative mx-auto max-w-[60rem] overflow-hidden px-6 py-14 text-center sm:px-12 sm:py-20"
+        className="mk-card-raised relative mx-auto max-w-[60rem] overflow-hidden px-6 py-14 text-center max-[22.5rem]:px-4 max-[22.5rem]:py-10 sm:px-12 sm:py-20"
         data-cta-section=""
       >
         <div

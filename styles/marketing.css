@@ -144,6 +144,14 @@
   }
 }
 
+/* The closing card is narrower than the page. On the narrowest phones its heading steps down too, so that a long word
+   fits. */
+@media (width < 22.5rem) {
+  [data-cta-section] .mk-display {
+    font-size: 1.75rem;
+  }
+}
+
 .mk-body {
   font-size: 0.9375rem;
   line-height: 1.6;
@@ -165,6 +173,18 @@
 
 .mk-quiet {
   color: var(--mk-muted);
+}
+
+/* Long words in the narrow columns of phones and tablets. Only a word of 14 letters or more goes on in the next line
+   with a hyphen, a shorter one moves there whole. Safari has names of its own for the two inner limits. */
+@media (width < 64rem) {
+  .mk-long-words {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 5;
+    -webkit-hyphenate-limit-before: 6;
+    -webkit-hyphenate-limit-after: 5;
+  }
 }
 
 /* Buttons. Ink is the only filled colour; Apple-size touch targets on phones. A long label takes a second line

@@ -1,11 +1,11 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { SUPPORT_EMAIL } from "@/core/config/brand";
 import { DEMO_READY_MESSAGE } from "@/core/marketing/demo-ready-message";
 
 import { publicPath, publicUrlPattern } from "./app-paths";
 import { expect, test } from "./fixtures";
-import { unclearKeyboardMarks } from "./layout-checks";
+import { brokenWords, unclearKeyboardMarks } from "./layout-checks";
 import { anonymous } from "./view-sharing-helpers";
 import { clickHydrated, e2eAppMode, expectHydrated } from "./workspace-switching";
 
@@ -373,6 +373,44 @@ test.describe("public pages on a narrow phone", () => {
         });
         expect(shown, path).toEqual({ lines: [1, 1], takesTap: true });
       }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("split only long words at the end of a line and cut none", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    const shortWords = async (parts: Locator) => (await brokenWords(parts)).filter((word) => word.length < 14);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const [path, locale] of [
+        ["/blog", "de"],
+        ["/compare/attio-alternative", "de"],
+        ["/compare/attio-alternative", "nl"],
+      ]) {
+        await page.goto(publicPath(path, locale));
+        const heading = page.locator("[data-cta-section] h2");
+        await expect(heading, `${locale} ${path}`).toHaveCount(1);
+        expect(await brokenWords(heading), `${locale} ${path}, closing card`).toEqual([]);
+        const cut = await page
+          .locator("footer li")
+          .evaluateAll((items) =>
+            items.filter((item) => item.scrollWidth > item.clientWidth).map((item) => item.textContent),
+          );
+        expect(cut, `${locale} ${path}, footer`).toEqual([]);
+      }
+
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(publicPath("/compare/hubspot-vs-salesforce"));
+        expect(await shortWords(page.locator("[data-comparison-mobile]")), `comparison at ${width} px`).toEqual([]);
+      }
+
+      await page.setViewportSize({ width: 844, height: 390 });
+      await page.goto(publicPath("/pricing"));
+      expect(await shortWords(page.locator("main table")), "pricing on a phone held sideways").toEqual([]);
       expect(visitor.errors).toEqual([]);
     } finally {
       await visitor.close();
