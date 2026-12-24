@@ -204,7 +204,7 @@
           "messageReceived": "arriva un messaggio",
           "recordCreated": "viene creato un record",
           "recordUpdated": "viene aggiornato un record",
-          "schedule": "arriva l’ora programmata",
+          "schedule": "arriva l’ora pianificata",
           "webhookReceived": "viene ricevuto un webhook"
         }
       },
@@ -1125,7 +1125,7 @@
       "notificationKind": "Appare nella campanella come",
       "operator": "Condizione",
       "placeholders": "Nei titoli e nei dettagli {recordName} viene sostituito dal nome del record e {ruleName} dal nome di questa automazione.",
-      "schedule": "Programma",
+      "schedule": "Pianificazione",
       "scheduleCustom": "Personalizzato (cron)",
       "scheduleSummary": "{schedule} ({timezone}). Ogni esecuzione parte senza record.",
       "timezone": "Fuso orario",
@@ -1506,7 +1506,7 @@
       "event": "A un evento",
       "label": "Come parte",
       "replacesEventVersion": "Salvando, questa versione sostituisce l’automazione avviata da un evento. Annulla la lascia com’era.",
-      "schedule": "Con un programma"
+      "schedule": "Secondo una pianificazione"
     },
     "truncated": "Questo elenco contiene al massimo {rules} automazioni e {routines} automazioni pianificate, e il tuo spazio di lavoro ne ha di più. Quelle non elencate continuano a funzionare.",
     "unavailable": {
@@ -1544,7 +1544,7 @@
         "workspace": "Spazio di lavoro"
       },
       "nameShown": "Nome mostrato",
-      "showDuration": "Durata dell’incontro",
+      "showDuration": "Durata della riunione",
       "showOnPage": "Mostra sulla pagina",
       "showVideo": "Servizio video",
       "showVideoOff": "(solo con un link per la videochiamata)",
@@ -1627,7 +1627,7 @@
     "notice": "{hours, plural, =0 {Nessun preavviso minimo} one {# ora di anticipo} other {# ore di anticipo}}",
     "open": "Apri pagina",
     "pageActions": "Azioni per {title}",
-    "pagePreviewHint": "Così i visitatori vedono questa pagina. Gli orari seguono il tuo orario di lavoro; gli impegni del tuo calendario valgono solo sulla pagina pubblicata.",
+    "pagePreviewHint": "Così i visitatori vedono questa pagina. Gli orari proposti seguono i tuoi orari di lavoro; gli impegni del tuo calendario valgono solo sulla pagina pubblicata.",
     "pagePreviewLabel": "Anteprima",
     "pagePreviewTitle": "La tua pagina di prenotazione",
     "panelLocked": "Le pagine di prenotazione richiedono un piano con messaggistica e accesso alla posta in arrivo.",
@@ -1679,7 +1679,7 @@
     "manage": "Annulla o riprogramma",
     "reminderIntro": "Un promemoria della tua prenotazione per {page} con {host}.",
     "reminderSubject": "Promemoria: {page} il {date}",
-    "reminderTitle": "Il tuo appuntamento si avvicina",
+    "reminderTitle": "La tua prenotazione si avvicina",
     "rescheduledIntroHost": "{host} ha spostato la tua prenotazione per {page} a un nuovo orario.",
     "rescheduledIntroInvitee": "La tua prenotazione per {page} con {host} è spostata al nuovo orario che hai scelto.",
     "rescheduledSubject": "Riprogrammato: {page} il {date}",

@@ -1125,7 +1125,7 @@
       "notificationKind": "Apparaît dans la cloche comme",
       "operator": "Condition",
       "placeholders": "Dans les titres et les détails, {recordName} est remplacé par le nom de l’enregistrement et {ruleName} par le nom de cette automatisation.",
-      "schedule": "Planning",
+      "schedule": "Planification",
       "scheduleCustom": "Personnalisé (cron)",
       "scheduleSummary": "{schedule} ({timezone}). Chaque exécution démarre sans enregistrement.",
       "timezone": "Fuseau horaire",
@@ -1506,7 +1506,7 @@
       "event": "Sur un évènement",
       "label": "Comment elle démarre",
       "replacesEventVersion": "Enregistrer remplace la version déclenchée par un évènement. Annuler la laisse inchangée.",
-      "schedule": "Selon un planning"
+      "schedule": "Selon une planification"
     },
     "truncated": "Cette liste contient au plus {rules} automatisations et {routines} automatisations planifiées, et votre espace de travail en compte davantage. Celles qui ne sont pas affichées continuent de s’exécuter.",
     "unavailable": {
@@ -1544,7 +1544,7 @@
         "workspace": "Espace de travail"
       },
       "nameShown": "Nom affiché",
-      "showDuration": "Durée du rendez-vous",
+      "showDuration": "Durée de la réunion",
       "showOnPage": "Afficher sur la page",
       "showVideo": "Service de visioconférence",
       "showVideoOff": "(uniquement avec un lien de visioconférence)",
@@ -1602,7 +1602,7 @@
       "cancelConfirm": "Annuler la réservation",
       "cancelled": "Réservation annulée. {name} reçoit un e-mail.",
       "cancelReason": "Motif pour {name} (facultatif)",
-      "cancelText": "La réunion est retirée du calendrier et {name} reçoit un e-mail.",
+      "cancelText": "La réunion est retirée de l’agenda et {name} reçoit un e-mail.",
       "cancelTitle": "Annuler la réservation avec {name} ?",
       "keep": "Garder la réservation",
       "loadFailed": "Impossible de charger les créneaux libres.",
@@ -1627,7 +1627,7 @@
     "notice": "{hours, plural, =0 {Aucun préavis minimum} one {# heure à l’avance} other {# heures à l’avance}}",
     "open": "Ouvrir la page",
     "pageActions": "Actions pour {title}",
-    "pagePreviewHint": "Voici comment les visiteurs voient cette page. Les horaires suivent vos heures de travail ; les créneaux occupés de votre agenda ne comptent que sur la page publiée.",
+    "pagePreviewHint": "Voici comment les visiteurs voient cette page. Les créneaux suivent vos horaires de travail ; les créneaux occupés de votre agenda ne comptent que sur la page publiée.",
     "pagePreviewLabel": "Aperçu",
     "pagePreviewTitle": "Votre page de réservation",
     "panelLocked": "Les pages de réservation nécessitent une formule avec messagerie et l’accès à la boîte de réception.",
@@ -1679,7 +1679,7 @@
     "manage": "Annuler ou reprogrammer",
     "reminderIntro": "Un rappel de votre réservation pour {page} avec {host}.",
     "reminderSubject": "Rappel : {page} le {date}",
-    "reminderTitle": "Votre rendez-vous approche",
+    "reminderTitle": "Votre réservation approche",
     "rescheduledIntroHost": "{host} a déplacé votre réservation pour {page} à un nouvel horaire.",
     "rescheduledIntroInvitee": "Votre réservation pour {page} avec {host} est déplacée au nouvel horaire que vous avez choisi.",
     "rescheduledSubject": "Reprogrammé : {page} le {date}",
@@ -2007,8 +2007,8 @@
       "calendarExportIncomplete": "Cette période contient plus d’entrées qu’un export ne peut en inclure. Choisissez une période plus courte ou des filtres de source plus précis.",
       "calendarNeedsReconnect": "Reconnectez votre compte Google ou Microsoft dans Paramètres › Connexions pour autoriser les modifications d’agenda, puis réessayez.",
       "calendarNotFound": "ID d’agenda introuvable ou inaccessible.",
-      "calendarSubscriptionLimitReached": "Vous pouvez avoir jusqu’à {limit} abonnements d’agenda. Révoquez-en un pour en créer un autre.",
-      "calendarSubscriptionNotFound": "Cet abonnement d’agenda n’existe plus.",
+      "calendarSubscriptionLimitReached": "Vous pouvez avoir jusqu’à {limit} abonnements au calendrier. Révoquez-en un pour en créer un autre.",
+      "calendarSubscriptionNotFound": "Cet abonnement au calendrier n’existe plus.",
       "calendarWriteUnavailable": "Aucun agenda Google ou Microsoft connecté ne peut être modifié. Connectez d’abord un agenda dans Paramètres › Connexions.",
       "channelAlreadyLinked": "Ce numéro de téléphone, cette adresse e-mail ou ce profil est déjà lié à un autre enregistrement.",
       "chatThreadRequired": "Cette conversation se fait par e-mail. Répondez par e-mail plutôt que par un message de chat.",
@@ -2195,7 +2195,7 @@
       "unipileDisconnectedAccount": "Le canal est déconnecté. Son propriétaire doit le reconnecter dans Paramètres › Connexions avant qu’il soit à nouveau utilisable.",
       "unipileFeatureUnavailable": "Ce n’est pas disponible sur ce canal. Réessayer n’aidera pas ; l’équipe a été prévenue.",
       "unipileInvalidRequest": "Le fournisseur a rejeté la requête comme invalide. Vérifiez les identifiants et les paramètres.",
-      "unipileMessagingUnavailable": "La messagerie n’est pas disponible pour ce compte. Choisissez un canal de messagerie connecté ; l’accès au calendrier est indépendant.",
+      "unipileMessagingUnavailable": "L’e-mail n’est pas disponible pour ce compte. Choisissez un canal e-mail connecté ; l’accès à l’agenda est indépendant.",
       "unipileProviderError": "Le fournisseur rencontre actuellement des problèmes. Réessayez dans un instant.",
       "unipileProviderRejected": "Le fournisseur a refusé cette demande. La répéter telle quelle n’aidera pas ; vérifiez d’abord les destinataires, le contenu ou la cible.",
       "unipileRateLimit": "Ce canal a atteint sa limite pour le moment. Vous pouvez réessayer {retryAfter}. Plus d’informations sur https://customermates.com/docs/messaging-rate-limits.",
@@ -2401,7 +2401,7 @@
         "automationKind": "Type",
         "automationRunsOn": "S’exécute sur",
         "automationStatus": "Statut",
-        "calendarId": "Calendrier",
+        "calendarId": "Agenda",
         "connectedAccountId": "Canal",
         "createdAt": "Créé le",
         "draft": "Brouillon",
@@ -4992,7 +4992,7 @@
   "Planner": {
     "addSource": "Ajouter une source de dates",
     "calendarSync": "Exporter et s’abonner",
-    "connectCalendar": "Connecter un calendrier",
+    "connectCalendar": "Connecter un agenda",
     "createSubscription": "Créer l’URL d’abonnement",
     "download": "Télécharger .ics",
     "emptyBody": "Une source de dates est un champ de date d’une liste, par exemple l’échéance de vos tâches, et chaque enregistrement qui porte cette date apparaît ici.",
@@ -5027,13 +5027,13 @@
     "noEndDate": "Date unique",
     "noSources": "Choisissez des dates dans vos listes pour créer votre calendrier.",
     "openList": "Ouvrir dans la liste",
-    "openProvider": "Ouvrir le calendrier connecté",
-    "personalCalendars": "Mes calendriers connectés",
+    "openProvider": "Ouvrir l’agenda connecté",
+    "personalCalendars": "Mes agendas connectés",
     "previous": "Période précédente",
     "privateUrl": "URL privée d’abonnement",
     "privateUrlDescription": "Toute personne disposant du lien peut lire ces évènements tant que vous y avez accès. Copiez-le maintenant ; il n’est affiché qu’une fois. Révoquez-le pour arrêter les actualisations.",
     "quarterLabel": "{number}e trimestre · {year}",
-    "readOnlyEvent": "Cet évènement provient d’un calendrier connecté. Modifiez-le dans son calendrier d’origine.",
+    "readOnlyEvent": "Cet évènement provient d’un agenda connecté. Modifiez-le dans son agenda d’origine.",
     "readOnlySeries": "Cet évènement récurrent a été synchronisé comme série sans ses occurrences individuelles. Il ne peut donc être modifié que dans Google Agenda ou Outlook.",
     "removeSource": "Retirer la source",
     "revokeSubscription": "Révoquer l’abonnement",
@@ -6272,8 +6272,8 @@
     "empty": {
       "event": {
         "actions": {
-          "calendarChanged": "Dans le service de calendrier externe connecté à Customermates, créez, modifiez ou supprimez un calendrier.",
-          "calendarEventChanged": "Dans le service de calendrier externe connecté à Customermates, créez, modifiez ou supprimez un évènement du calendrier.",
+          "calendarChanged": "Dans le service d’agenda externe connecté à Customermates, créez, modifiez ou supprimez un agenda.",
+          "calendarEventChanged": "Dans le service d’agenda externe connecté à Customermates, créez, modifiez ou supprimez un évènement d’agenda.",
           "chatUpdated": "Modifiez le nom, la description ou le type d’une conversation connectée.",
           "emailReceived": "Recevez un nouvel e-mail non dupliqué dans une boîte aux lettres connectée.",
           "messageDeleted": "Supprimez un message chez le fournisseur de messagerie connecté.",
@@ -6418,7 +6418,7 @@
   },
   "RoutineTriggerKind": {
     "event": "Quand quelque chose change",
-    "schedule": "Selon un planning"
+    "schedule": "Selon une planification"
   },
   "RoutineWeekday": {
     "friday": "Vendredi",
