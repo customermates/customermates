@@ -157,7 +157,7 @@
         "socialPublish": "Publier un post depuis le compte connecté",
         "socialRepost": "Republier un post depuis le compte connecté",
         "teamInvite": "Envoyer des e-mails d’invitation aux personnes sélectionnées",
-        "teamInviteTarget": "Envoyer {count} e-mail(s) d’invitation à : {target}",
+        "teamInviteTarget": "Envoyer des invitations par e-mail ({count}) à : {target}",
         "teamRemove": "Retirer le membre de l’équipe sélectionné de cet espace de travail",
         "teamUpdate": "Modifier le rôle ou le statut du membre de l’équipe sélectionné",
         "threadMove": "Déplacer la conversation vers un autre dossier de la boîte mail",
@@ -982,7 +982,7 @@
   },
   "AgentStart": {
     "connect": {
-      "account": "Connecté en tant que {email} · {count, plural, =0 {pas encore d'espace de travail} one {# espace de travail} other {# espaces de travail}}",
+      "account": "Connecté en tant que {email} · {count, plural, =0 {pas encore d’espace de travail} one {# espace de travail} other {# espaces de travail}}",
       "subtitle": "Fonctionne avec Claude, ChatGPT et tout autre client MCP. Une seule connexion donne accès à tous vos espaces de travail.",
       "title": "Connectez votre agent IA"
     },
@@ -995,7 +995,7 @@
     "label": "Configurez votre agent",
     "openIn": "Ouvrir dans {app}",
     "progress": "{done} sur {total} faits",
-    "prompt": "Lis {url}, connecte Customermates à l'adresse {mcp} et configure-le pour mon entreprise. Utilise mon espace de travail existant si j'en ai déjà un.",
+    "prompt": "Lis {url}, connecte Customermates à l’adresse {mcp} et configure-le pour mon entreprise. Utilise mon espace de travail existant si j'en ai déjà un.",
     "sidebarDismiss": "Masquer",
     "stepAgent": "Connectez votre agent IA",
     "stepInbox": "Connectez votre boîte de réception",
@@ -1505,7 +1505,7 @@
     "startsOn": {
       "event": "Sur un événement",
       "label": "Comment elle démarre",
-      "replacesEventVersion": "L'enregistrement remplace la version déclenchée par un événement. Annuler la laisse inchangée.",
+      "replacesEventVersion": "L’enregistrement remplace la version déclenchée par un événement. Annuler la laisse inchangée.",
       "schedule": "Selon un planning"
     },
     "truncated": "Cette liste contient au plus {rules} automatisations et {routines} automatisations planifiées, et votre espace de travail en compte davantage. Celles qui ne sont pas affichées continuent de s’exécuter.",
@@ -1607,7 +1607,7 @@
       "keep": "Garder la réservation",
       "loadFailed": "Impossible de charger les créneaux libres.",
       "menu": "Actions pour la réservation avec {name}",
-      "noSlots": "Cette page n'a pas d'autre créneau libre.",
+      "noSlots": "Cette page n’a pas d’autre créneau libre.",
       "reschedule": "Reprogrammer",
       "rescheduleConfirm": "Déplacer la réservation",
       "rescheduled": "Réservation déplacée. {name} reçoit un e-mail.",
@@ -1662,10 +1662,10 @@
   },
   "BookingEmail": {
     "cancelledIntroHost": "{host} a annulé votre réservation pour {page}.",
-    "cancelledIntroInvitee": "Votre réservation pour {page} avec {host} est annulée, comme vous l'avez demandé.",
+    "cancelledIntroInvitee": "Votre réservation pour {page} avec {host} est annulée, comme vous l’avez demandé.",
     "cancelledSubject": "Annulé : {page} le {date}",
     "cancelledTitle": "Réservation annulée",
-    "confirmedIntro": "Votre réservation pour {page} avec {host} est confirmée. L'invitation de calendrier arrive dans un e-mail séparé.",
+    "confirmedIntro": "Votre réservation pour {page} avec {host} est confirmée. L’invitation de calendrier arrive dans un e-mail séparé.",
     "confirmedSubject": "Confirmé : {page} le {date}",
     "confirmedTitle": "Réservation confirmée",
     "footer": "Vous recevez cet e-mail car cette adresse a servi à réserver un créneau auprès de {workspace}.",
@@ -2024,7 +2024,7 @@
       "disposableEmail": "Les adresses e-mail temporaires ne permettent pas de démarrer un essai. Veuillez utiliser votre adresse professionnelle ou personnelle.",
       "draftAlreadySent": "Ce brouillon a déjà été envoyé.",
       "draftChanged": "Ce brouillon a été modifié après son ouverture.",
-      "draftFilesEmailOnly": "Seuls les brouillons d'e-mail peuvent contenir des pièces jointes.",
+      "draftFilesEmailOnly": "Seuls les brouillons d’e-mail peuvent contenir des pièces jointes.",
       "draftMessageNotFound": "Ce brouillon est introuvable. Il a peut-être déjà été envoyé ou supprimé.",
       "draftRecipientsChanged": "Ces destinataires ne correspondent pas au brouillon enregistré. Un nouveau message conserve ses destinataires À, et les destinataires Cci ne peuvent pas passer en À ou Cc.",
       "draftSendInProgress": "Ce brouillon est déjà en cours d’envoi. Vérifiez la conversation dans un instant.",
@@ -2045,9 +2045,9 @@
       "emailRecipientsRequired": "Ajoutez au moins un destinataire dans À, Cc ou Cci.",
       "emailVerificationRequired": "Vérifiez votre adresse e-mail pour continuer à utiliser ce compte. Connectez-vous à l’application et demandez un nouveau lien de vérification.",
       "enterpriseCheckoutUnavailable": "Les espaces de travail Enterprise sont facturés manuellement et ne peuvent pas lancer le paiement en libre-service.",
-      "filterBetweenInvalidArrayLength": "L’opérateur 'between' requiert un tableau contenant exactement 2 éléments.",
+      "filterBetweenInvalidArrayLength": "L’opérateur between requiert un tableau contenant exactement 2 éléments.",
       "generic": "Une erreur est survenue.",
-      "incomingWebhookMappingInvalid": "Vérifiez la correspondance des champs : chaque champ associé doit être un champ de cette liste qu'un webhook peut remplir, et l'upsert exige un champ de rapprochement associé.",
+      "incomingWebhookMappingInvalid": "Vérifiez la correspondance des champs : chaque champ associé doit être un champ de cette liste qu’un webhook peut remplir, et l’upsert exige un champ de rapprochement associé.",
       "incomingWebhookNotFound": "Ce webhook entrant est introuvable.",
       "inmailSignatureRequired": "Ajoutez une signature pour l’InMail Recruiter.",
       "inmailSubjectRequired": "Ajoutez un objet pour l’InMail.",
@@ -2101,7 +2101,7 @@
       "publicFormConfigurationInvalid": "Vérifiez le formulaire : chaque question doit être un champ de cette liste, et une personne liée exige une liste avec des coordonnées et une relation avec cette liste.",
       "publicFormExists": "Cette liste a déjà un formulaire. Mettez-le à jour à la place.",
       "publicFormNotFound": "Ce formulaire est introuvable.",
-      "publicLinkExpiryInPast": "La date de fin doit être aujourd'hui ou plus tard.",
+      "publicLinkExpiryInPast": "La date de fin doit être aujourd’hui ou plus tard.",
       "recordAddressCandidateInvalid": "Cette suggestion d’adresse n’est plus valide. Recherchez à nouveau l’adresse.",
       "recordAddressCountryInvalid": "Dans {field}, {country} n’est pas un code de pays.",
       "recordAddressPostalCodeInvalid": "Dans {field}, {postalCode} n’est pas un code postal du pays choisi. Les codes postaux y ressemblent à {example}.",
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} sur {total}",
       "previousPage": "Page précédente",
       "rowsPerPage": "Lignes par page",
-      "search": "Rechercher..."
+      "search": "Rechercher…"
     },
     "themes": {
       "dark": "Sombre",
@@ -2741,7 +2741,7 @@
   "CompanyInviteModal": {
     "description": "Partagez ce lien avec les utilisateurs que vous souhaitez inviter dans votre entreprise.",
     "expiresAt": "Expire le {date}.",
-    "generating": "Génération du lien...",
+    "generating": "Génération du lien…",
     "label": "Lien d’invitation"
   },
   "CompanyUserModal": {
@@ -3533,7 +3533,7 @@
     "noResults": "Aucun résultat",
     "normalText": "Texte normal",
     "numberedList": "Liste numérotée",
-    "placeholder": "Tapez '/' pour les commandes...",
+    "placeholder": "Tapez / pour les commandes…",
     "removeLink": "Supprimer le lien",
     "strikethrough": "Barré",
     "table": "Tableau",
@@ -3544,7 +3544,7 @@
     "tableDeleteRow": "Supprimer la ligne",
     "taskList": "Liste de tâches",
     "underline": "Souligné",
-    "urlPlaceholder": "Saisissez une URL..."
+    "urlPlaceholder": "Saisissez une URL…"
   },
   "EditorTabs": {
     "invalid": "Contient des erreurs"
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Demander à Mate",
     "hintNavigate": "Naviguer",
     "hintOpen": "Ouvrir",
-    "loading": "Recherche...",
+    "loading": "Recherche…",
     "noResults": "Aucun résultat",
-    "placeholder": "Rechercher...",
+    "placeholder": "Rechercher…",
     "staleItem": "Cet élément n’existe plus et a été retiré de vos éléments récents."
   },
   "HomepageIntegrations": {
@@ -3795,10 +3795,10 @@
       "sendStarted": "Envoi du message",
       "subjectPlaceholder": "Objet",
       "toLabel": "À",
-      "typeMessage": "Écrivez un message...",
+      "typeMessage": "Écrivez un message…",
       "unnamed": "Sans nom",
       "updateDraft": "Mettre à jour le brouillon",
-      "writeReply": "Écrivez une réponse..."
+      "writeReply": "Écrivez une réponse…"
     },
     "conversationRegion": "Fil de conversation",
     "copyAddress": "Copier {address}",
@@ -3812,12 +3812,12 @@
       "draftBadge": "Brouillon",
       "earlier": "Plus tôt dans cette conversation",
       "editLabel": "Texte du brouillon",
-      "emptyBody": "Les brouillons enregistrés par vous, Mate ou votre propre agent IA attendent ici jusqu'à leur envoi.",
+      "emptyBody": "Les brouillons enregistrés par vous, Mate ou votre propre agent IA attendent ici jusqu’à leur envoi.",
       "emptyTitle": "Aucun brouillon en attente",
       "from": "depuis {account}",
       "hint": "Glissez à droite ou appuyez sur → pour envoyer. Glissez à gauche ou appuyez sur ← pour le garder pour plus tard. Appuyez sur E pour modifier.",
       "keep": "Garder",
-      "loadFailed": "Vos brouillons n'ont pas pu être chargés.",
+      "loadFailed": "Vos brouillons n’ont pas pu être chargés.",
       "newConversation": "Nouvelle conversation",
       "progress": "{count, plural, one {# brouillon restant} other {# brouillons restants}}",
       "queue": "Brouillons en attente de revue",
@@ -3835,9 +3835,9 @@
       "movedHidden": "Déplacé vers {folder}. La conversation n’apparaît plus dans votre boîte de réception.",
       "moveMessage": "Déplacer cet e-mail vers…",
       "moveNothing": "Rien à déplacer vers {folder}.",
-      "movePartial": "Une partie de cette conversation a été déplacée vers {folder}. {failed} message(s) n’ont pas pu être déplacés.",
+      "movePartial": "Une partie de cette conversation a été déplacée vers {folder}. Certains messages ({failed}) n’ont pas pu être déplacés.",
       "moveRateLimited": "Classement dans {folder} interrompu car le fournisseur limite le débit. Réessayez le reste {retryAfter, select, later {plus tard} other {{retryAfter}}}.",
-      "moveStopped": "{moved} e-mail(s) déplacé(s) vers {folder}, puis arrêt : {reason}"
+      "moveStopped": "E-mails déplacés vers {folder} ({moved}), puis arrêt : {reason}"
     },
     "groupThread": "Groupe ({count, plural, one {# membre} other {# membres}})",
     "hideQuotedText": "Masquer le texte cité",
@@ -3872,8 +3872,8 @@
     "previewVoice": "🎙️ Message vocal",
     "rateLimited": "Ce canal a atteint sa limite de débit. Vous pouvez réessayer {retryAfter, select, later {plus tard} other {{retryAfter}}}.",
     "refreshDone": "Boîte de réception actualisée.",
-    "refreshNeedsReconnect": "{count, plural, one {# canal doit} other {# canaux doivent}} être reconnecté(s) avant de pouvoir se synchroniser. Ouvrez Canaux et agendas pour les reconnecter.",
-    "refreshPartial": "{count, plural, one {# canal n’a pas pu} other {# canaux n’ont pas pu}} être actualisé(s). La boîte de réception affiche la dernière synchronisation.",
+    "refreshNeedsReconnect": "{count, plural, one {# canal doit être reconnecté} other {# canaux doivent être reconnectés}} avant de pouvoir se synchroniser. Ouvrez Connexions pour rétablir la connexion.",
+    "refreshPartial": "{count, plural, one {# canal n’a pas pu être actualisé} other {# canaux n’ont pas pu être actualisés}}. La boîte de réception affiche la dernière synchronisation.",
     "refreshRateLimited": "Certains canaux ont atteint leur limite de débit. Réessayez dans quelques minutes.",
     "resyncThread": "Resynchroniser la conversation",
     "resyncThreadDone": "Conversation actualisée",
@@ -3921,28 +3921,28 @@
     "deleted": "Webhook entrant supprimé",
     "deliveries": "Livraisons",
     "deliveriesTitle": "Livraisons de {name}",
-    "emptyBody": "Créez un point d'accès pour une liste, associez les champs du corps JSON et collez l'adresse dans l'autre système.",
-    "emptyTitle": "Aucun webhook entrant pour l'instant",
+    "emptyBody": "Créez un point d’accès pour une liste, associez les champs du corps JSON et collez l’adresse dans l’autre système.",
+    "emptyTitle": "Aucun webhook entrant pour l’instant",
     "enabled": "Accepte les requêtes",
     "field": "Champ",
     "list": "Liste",
     "loading": "Chargement",
     "mapping": "Correspondance des champs",
     "matchField": "Retrouver la fiche existante par",
-    "mode": "À l'arrivée d'une requête",
+    "mode": "À l’arrivée d’une requête",
     "modeCreate": "Toujours créer une fiche",
     "modeUpsert": "Mettre à jour la fiche correspondante, sinon en créer une",
     "name": "Nom",
-    "neverReceived": "Aucune requête pour l'instant",
+    "neverReceived": "Aucune requête pour l’instant",
     "newTitle": "Nouveau webhook entrant",
-    "noDeliveries": "Aucune requête reçue pour l'instant.",
-    "noLists": "Créez d'abord une liste. Chaque point d'accès alimente une liste.",
+    "noDeliveries": "Aucune requête reçue pour l’instant.",
+    "noLists": "Créez d’abord une liste. Chaque point d’accès alimente une liste.",
     "outcomes": {
       "created": "Fiche créée",
       "failed": "Échec",
       "rejected_limit": "Refusée : trop volumineuse",
       "rejected_payload": "Refusée : corps non valide",
-      "rejected_plan": "Refusée : non incluse dans l'offre",
+      "rejected_plan": "Refusée : non incluse dans l’offre",
       "rejected_signature": "Refusée : signature incorrecte",
       "updated": "Fiche mise à jour"
     },
@@ -3953,20 +3953,20 @@
     "previewRefused": "Serait refusée",
     "previewUpdate": "Mettrait à jour la fiche correspondante",
     "removeRow": "Supprimer le champ",
-    "rotate": "Remplacer l'adresse secrète",
-    "rotated": "Adresse remplacée. Mettez-la à jour dans l'autre système.",
+    "rotate": "Remplacer l’adresse secrète",
+    "rotated": "Adresse remplacée. Mettez-la à jour dans l’autre système.",
     "sample": "Exemple de corps (JSON)",
-    "sampleInvalid": "L'exemple n'est pas un objet JSON valide.",
+    "sampleInvalid": "L’exemple n’est pas un objet JSON valide.",
     "saved": "Webhook entrant enregistré",
     "security": "Vérification de la signature",
     "signatureHeader": "En-tête de signature",
     "signatureHelp": "Avec un secret de signature, chaque requête doit envoyer dans cet en-tête t=…,v1=… : l’heure Unix en secondes et le HMAC-SHA256 hexadécimal de cette heure, d’un point et du corps brut. Les requêtes signées plus de 5 minutes avant ou après l’heure du serveur sont refusées, de même que les corps de plus de 256 Ko.",
     "signingSecret": "Secret de signature (facultatif)",
-    "test": "Enregistrer et tester avec l'exemple",
+    "test": "Enregistrer et tester avec l’exemple",
     "title": "Webhook entrant",
     "trial": "Essayer avec un exemple",
     "url": "Adresse secrète",
-    "urlAfterSave": "L'adresse secrète apparaît après l'enregistrement."
+    "urlAfterSave": "L’adresse secrète apparaît après l’enregistrement."
   },
   "InvitationCard": {
     "inviter": "Invitation de {inviterName}",
@@ -4105,7 +4105,7 @@
     "title": "Documents juridiques mis à jour"
   },
   "Loading": {
-    "text": "Chargement..."
+    "text": "Chargement…"
   },
   "MagicLinkEmail": {
     "cta": "Se connecter à Customermates",
@@ -4433,17 +4433,17 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot : dans Connect apps, choisissez Add a custom connector, puis Remote HTTPS, et collez l'URL comme Server URL. Ajoutez l'en-tête HTTP x-api-key avec une clé API standard de la page Clés API.",
-          "description": "Le chat Grok se connecte à Customermates avec OAuth, aucune clé API n'est donc nécessaire.",
-          "steps": "Ouvrez grok.com/connectors, cliquez sur New Connector, choisissez Custom et collez l'URL. Connectez-vous à Customermates et approuvez l'accès. Sur Grok Business ou Enterprise, un administrateur de l'équipe ajoute d'abord le connecteur dans la console xAI.",
+          "botSteps": "Grok Bot : dans Connect apps, choisissez Add a custom connector, puis Remote HTTPS, et collez l’URL comme Server URL. Ajoutez l’en-tête HTTP x-api-key avec une clé API standard de la page Clés API.",
+          "description": "Le chat Grok se connecte à Customermates avec OAuth, aucune clé API n’est donc nécessaire.",
+          "steps": "Ouvrez grok.com/connectors, cliquez sur New Connector, choisissez Custom et collez l’URL. Connectez-vous à Customermates et approuvez l’accès. Sur Grok Business ou Enterprise, un administrateur de l’équipe ajoute d’abord le connecteur dans la console xAI.",
           "title": "Ajouter Customermates comme connecteur personnalisé dans Grok"
         },
         "langdock": {
-          "description": "Langdock se connecte à Customermates avec OAuth, aucune clé API n'est donc nécessaire.",
-          "steps": "Dans Langdock, ajoutez une intégration MCP et collez l'URL. Comme méthode d'authentification, choisissez OAuth 2.0 (Dynamic Client Registration), enregistrez, puis connectez-vous à Customermates et approuvez l'accès.",
+          "description": "Langdock se connecte à Customermates avec OAuth, aucune clé API n’est donc nécessaire.",
+          "steps": "Dans Langdock, ajoutez une intégration MCP et collez l’URL. Comme méthode d’authentification, choisissez OAuth 2.0 (Dynamic Client Registration), enregistrez, puis connectez-vous à Customermates et approuvez l’accès.",
           "title": "Ajouter Customermates comme intégration MCP dans Langdock"
         },
-        "subtitle": "Ajoutez Customermates à {provider} avec l'URL de cet espace de travail et connectez-vous."
+        "subtitle": "Ajoutez Customermates à {provider} avec l’URL de cet espace de travail et connectez-vous."
       },
       "captions": {
         "claude": "App Claude, web ou Claude Code",
@@ -5171,15 +5171,15 @@
       "title": "Une fois le formulaire soumis"
     },
     "badge": "Créé avec Customermates",
-    "blockedBody": "Votre message n'a pas pu être envoyé. Réessayez plus tard.",
+    "blockedBody": "Votre message n’a pas pu être envoyé. Réessayez plus tard.",
     "builder": {
       "addQuestion": "Ajouter une question",
       "automationCount": "{count, plural, one {# automatisation} other {# automatisations}}",
-      "badgeNote": "Les formulaires de l'offre Free affichent « Créé avec Customermates ».",
-      "blockingFields": "La liste exige {fields}, qu'un formulaire ne peut pas demander. Donnez-lui une valeur par défaut ou rendez-le facultatif. D'ici là, les visiteurs voient le formulaire comme indisponible et il ne peut pas être enregistré.",
+      "badgeNote": "Les formulaires de l’offre Free affichent « Créé avec Customermates ».",
+      "blockingFields": "La liste exige {fields}, qu’un formulaire ne peut pas demander. Donnez-lui une valeur par défaut ou rendez-le facultatif. D’ici là, les visiteurs voient le formulaire comme indisponible et il ne peut pas être enregistré.",
       "consentDefault": "J'accepte que mes données soient enregistrées pour répondre à ma demande.",
       "consentEnabled": "Demander le consentement",
-      "consentEvidence": "Chaque envoi enregistre comme preuve le texte du consentement, sa version, l'heure et une adresse IP hachée.",
+      "consentEvidence": "Chaque envoi enregistre comme preuve le texte du consentement, sa version, l’heure et une adresse IP hachée.",
       "consentOff": "Désactivé",
       "consentOn": "Activé · renvoie à votre politique de confidentialité",
       "consentText": "Texte du consentement",
@@ -5189,14 +5189,14 @@
       "defaultSubmit": "Envoyer",
       "defaultSuccess": "Merci. Nous avons bien reçu votre message.",
       "duplicateOpenRecord": "Ouvrir la fiche existante",
-      "duplicatesIntro": "Au cours des 30 derniers jours, {count, plural, one {# envoi est venu} other {# envois sont venus}} d'une adresse e-mail qui a déjà une fiche dans cette liste. Aucune deuxième fiche n'a été créée. Les réponses les plus récentes sont affichées ici.",
+      "duplicatesIntro": "Au cours des 30 derniers jours, {count, plural, one {# envoi est venu} other {# envois sont venus}} d’une adresse e-mail qui a déjà une fiche dans cette liste. Aucune deuxième fiche n’a été créée. Les réponses les plus récentes sont affichées ici.",
       "duplicatesTitle": "Envois de personnes déjà présentes dans la liste",
-      "emailLabel": "Libellé de l'e-mail",
+      "emailLabel": "Libellé de l’e-mail",
       "embed": "Intégrer sur votre site",
       "embedShort": "Intégrer",
       "enabled": "Accepter les envois",
-      "failedSubmissions": "Au cours des 30 derniers jours, {count, plural, one {# envoi n'a pas pu être enregistré comme fiche, le {date}} other {# envois n'ont pas pu être enregistrés comme fiches, le dernier le {date}}}.",
-      "helpText": "Texte d'aide",
+      "failedSubmissions": "Au cours des 30 derniers jours, {count, plural, one {# envoi n’a pas pu être enregistré comme fiche, le {date}} other {# envois n’ont pas pu être enregistrés comme fiches, le dernier le {date}}}.",
+      "helpText": "Texte d’aide",
       "incomplete": "Pour enregistrer, ajoutez un titre, un libellé de bouton, un libellé pour chaque question et un message de confirmation. Avec le consentement, ajoutez aussi le texte du consentement et un lien vers votre politique de confidentialité.",
       "language": "Langue",
       "languageAuto": "Le navigateur du visiteur",
@@ -5204,9 +5204,9 @@
       "moveDown": "Descendre",
       "moveUp": "Monter",
       "nameLabel": "Libellé du nom",
-      "noAutomations": "Aucune automatisation pour l'instant",
-      "noFields": "Cette liste n'a aucun champ qu'un formulaire puisse utiliser.",
-      "noQuestions": "Aucune question pour l'instant. Ajoutez les champs que les visiteurs doivent remplir.",
+      "noAutomations": "Aucune automatisation pour l’instant",
+      "noFields": "Cette liste n’a aucun champ qu’un formulaire puisse utiliser.",
+      "noQuestions": "Aucune question pour l’instant. Ajoutez les champs que les visiteurs doivent remplir.",
       "notLiveBody": "Choisissez les questions et les textes, puis publiez. Le lien apparaît ici dès que le formulaire est en ligne.",
       "notLiveTitle": "Pas encore en ligne",
       "openLink": "Ouvrir",
@@ -5230,10 +5230,10 @@
       "questionLabel": "Question",
       "redirectUrl": "Rediriger plutôt vers cette adresse (facultatif)",
       "repairsAdded": "La liste exige désormais {fields} ; le formulaire le demande donc.",
-      "repairsDropped": "N'existe plus dans la liste et a été retiré du formulaire : {fields}.",
+      "repairsDropped": "N’existe plus dans la liste et a été retiré du formulaire : {fields}.",
       "repairsPersonAdjusted": "Le lien vers la liste de personnes a changé. Vérifiez la section Personne.",
-      "repairsPersonDropped": "La liste de personnes de ce formulaire ne convient plus ; la recherche ou la création d'une personne est donc désactivée.",
-      "repairsSave": "Enregistrez pour appliquer ce changement. D'ici là, les visiteurs voient le formulaire comme indisponible.",
+      "repairsPersonDropped": "La liste de personnes de ce formulaire ne convient plus ; la recherche ou la création d’une personne est donc désactivée.",
+      "repairsSave": "Enregistrez pour appliquer ce changement. D’ici là, les visiteurs voient le formulaire comme indisponible.",
       "required": "Obligatoire",
       "requiredByList": "Exigé par la liste",
       "saved": "Formulaire enregistré",
@@ -5258,13 +5258,13 @@
       "workspaceDisabled": "Les liens publics et les formulaires sont désactivés dans les paramètres de cet espace de travail."
     },
     "byline": "Envoyé à {workspace}",
-    "demoBody": "Ceci est la démo, rien n'a donc été envoyé. Commencez gratuitement pour recueillir de vraies réponses.",
+    "demoBody": "Ceci est la démo, rien n’a donc été envoyé. Commencez gratuitement pour recueillir de vraies réponses.",
     "demoTitle": "Formulaire de démonstration",
     "dialog": {
       "copyLink": "Copier le lien du formulaire",
       "description": "Les gens le remplissent depuis un lien ou sur votre site, et chaque réponse devient une fiche de cette liste.",
       "linkCopied": "Lien du formulaire copié",
-      "loading": "Vérification du formulaire …",
+      "loading": "Vérification du formulaire…",
       "menu": "Formulaire public",
       "none": "Recueillez des réponses depuis un lien ou votre site",
       "status": "{state, select, on {Activé} other {Désactivé}} · {count, plural, one {# envoi} other {# envois}}",
@@ -5288,7 +5288,7 @@
     "sending": "Envoi…",
     "sentTitle": "Merci",
     "toHome": "Aller sur customermates.com",
-    "unavailableBody": "Le formulaire a peut-être été désactivé ou le lien mal saisi. Demandez-en un nouveau à la personne qui l'a partagé.",
+    "unavailableBody": "Le formulaire a peut-être été désactivé ou le lien mal saisi. Demandez-en un nouveau à la personne qui l’a partagé.",
     "unavailableSubtitle": "Cette page ne peut pas être ouverte",
     "unavailableTitle": "Formulaire indisponible"
   },
@@ -5296,7 +5296,7 @@
     "byline": "Partagé par {workspace}",
     "bylineListWithoutWorkspace": "Liste partagée",
     "bylineWithoutWorkspace": "Tableau de bord partagé",
-    "empty": "Ce tableau de bord n'a pas encore de graphiques.",
+    "empty": "Ce tableau de bord n’a pas encore de graphiques.",
     "emptyList": "Aucun enregistrement ne correspond à cette vue.",
     "expires": "Le lien fonctionne jusqu’à la fin du {date} (UTC)",
     "export": {
@@ -5310,7 +5310,7 @@
       "label": "Exporter",
       "title": "Télécharger cette liste"
     },
-    "hiddenWidgets": "{count, plural, one {# widget n'est pas affiché sur les liens publics} other {# widgets ne sont pas affichés sur les liens publics}}",
+    "hiddenWidgets": "{count, plural, one {# widget n’est pas affiché sur les liens publics} other {# widgets ne sont pas affichés sur les liens publics}}",
     "listCount": "{count, plural, =0 {Aucun enregistrement} one {# enregistrement} other {# enregistrements}}",
     "live": "Mis à jour en direct",
     "pageTitle": "Page publique",
@@ -5320,7 +5320,7 @@
     "readOnly": "Lecture seule",
     "searchLabel": "Texte des colonnes visibles",
     "toHome": "Aller sur customermates.com",
-    "unavailableBody": "Le lien a peut-être été désactivé, a expiré ou est mal saisi. Demandez-en un nouveau à la personne qui l'a partagé.",
+    "unavailableBody": "Le lien a peut-être été désactivé, a expiré ou est mal saisi. Demandez-en un nouveau à la personne qui l’a partagé.",
     "unavailableSubtitle": "Cette page ne peut pas être ouverte",
     "unavailableTitle": "Lien indisponible",
     "upsell": {
@@ -6561,7 +6561,7 @@
     "dragSection": "Déplacer la section {section}",
     "emptySection": "Glissez des éléments ici ou utilisez Déplacer vers la section",
     "hide": "Masquer de la barre latérale",
-    "hint": "Faites glisser les poignées pour réorganiser les éléments et les sections, ou utilisez les menus …. Les éléments peuvent se trouver au niveau supérieur ou dans une section. Cliquez sur le nom d’une section pour la renommer.",
+    "hint": "Faites glisser les poignées pour réorganiser les éléments et les sections, ou utilisez les menus à trois points. Les éléments peuvent se trouver au niveau supérieur ou dans une section. Cliquez sur le nom d’une section pour la renommer.",
     "itemActions": "Options pour {item}",
     "moveDown": "Descendre",
     "moveToSection": "Déplacer vers la section",
@@ -6606,10 +6606,10 @@
   "SolutionStage": {
     "alt": "{area} dans l’espace de travail d’exemple, avec des données de démonstration",
     "captions": {
-      "agents": "Où s'exécutent les étapes d'agent : Mate, votre propre clé ou votre propre ordinateur",
+      "agents": "Où s’exécutent les étapes d’agent : Mate, votre propre clé ou votre propre ordinateur",
       "automations": "Des automatisations et des routines qui tournent toutes seules",
       "calendar": "Les dates de vos fiches dans un seul calendrier",
-      "clientOverview": "Chaque client avec son statut et son responsable en un coup d'œil",
+      "clientOverview": "Chaque client avec son statut et son responsable en un coup d’œil",
       "clients": "Chaque client avec le travail en cours pour lui",
       "dashboard": "Des widgets construits à partir des listes et champs de l’espace",
       "engagements": "Chaque mission en cours sur un seul tableau",
@@ -6970,7 +6970,7 @@
     },
     "restored": "{count, plural, one {# élément restauré} other {# éléments restaurés}}",
     "restoredInBackground": "Restauré",
-    "restoredWithDroppedLinks": "Restauré. {count, plural, one {# lien n’a pas pu} other {# liens n’ont pas pu}} être restauré(s) car l’enregistrement lié a été supprimé définitivement.",
+    "restoredWithDroppedLinks": "Restauré. {count, plural, one {# lien n’a pas pu être restauré} other {# liens n’ont pas pu être restaurés}} car l’enregistrement lié a été supprimé définitivement.",
     "restoredWithDroppedViewReferences": "Restauré avec des modifications : {filters} filtres, {columns} colonnes, {sorts} tris et {groupings} regroupements supprimés car les champs référencés sont dans la corbeille.",
     "restoreFailed": "La restauration a échoué. L’élément est toujours dans la corbeille.",
     "restoring": "Restauration…",
@@ -7475,7 +7475,7 @@
       "allowed": "Liens publics autorisés",
       "blocked": "Liens publics désactivés",
       "description": "Les membres dont le rôle permet de publier peuvent partager une vue de tableau de bord ou de liste par un lien que chacun peut ouvrir sans se connecter. Désactiver cette option arrête immédiatement tous les liens publics.",
-      "offCount": "{count, plural, =0 {Aucun lien public} one {# lien est en pause jusqu'à ce que vous autorisiez de nouveau les liens publics} other {# liens sont en pause jusqu'à ce que vous autorisiez de nouveau les liens publics}}",
+      "offCount": "{count, plural, =0 {Aucun lien public} one {# lien est en pause jusqu’à ce que vous autorisiez de nouveau les liens publics} other {# liens sont en pause jusqu’à ce que vous autorisiez de nouveau les liens publics}}",
       "title": "Autoriser les liens publics"
     },
     "renameReadOnly": "Seuls les membres autorisés à gérer l’espace de travail peuvent modifier son nom.",
@@ -7510,7 +7510,7 @@
       "eyebrow": "Mate construit",
       "failedBody": "Tout ce qui est terminé est conservé. Relancez la partie inachevée pour terminer votre espace.",
       "failedTitle": "Une partie de la configuration n’a pas abouti",
-      "keepsRunning": "Vous pouvez continuer pendant que la construction s'achève.",
+      "keepsRunning": "Vous pouvez continuer pendant que la construction s’achève.",
       "phases": {
         "dashboard": "Tableau de bord",
         "dataModel": "Listes et champs",

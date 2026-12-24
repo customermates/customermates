@@ -1,13 +1,13 @@
 {
   "AccessDeniedPage": {
-    "body": "Questo record esiste, ma il tuo ruolo non ti consente di leggerlo. Chiedi l'accesso a un amministratore dello spazio di lavoro.",
+    "body": "Questo record esiste, ma il tuo ruolo non ti consente di leggerlo. Chiedi l’accesso a un amministratore dello spazio di lavoro.",
     "ctaLabel": "Torna alla home",
     "documentTitle": "Accesso negato | Customermates",
     "subtitle": "Il tuo ruolo non può aprirlo",
     "title": "Non hai accesso a questo record"
   },
   "AccountAccessRevoked": {
-    "body": "Hai appena effettuato l'accesso senza password, e questo conferma che questo indirizzo e-mail è tuo. Fino a ora non era mai stato confermato, quindi non potevamo sapere con certezza chi avesse creato questo account. Per sicurezza abbiamo rimosso la vecchia password e tutto il resto che poteva aprire l'account, come app collegate o chiavi. I tuoi dati non sono cambiati e puoi continuare ad accedere esattamente come hai appena fatto.",
+    "body": "Hai appena effettuato l’accesso senza password, e questo conferma che questo indirizzo e-mail è tuo. Fino a ora non era mai stato confermato, quindi non potevamo sapere con certezza chi avesse creato questo account. Per sicurezza abbiamo rimosso la vecchia password e tutto il resto che poteva aprire l’account, come app collegate o chiavi. I tuoi dati non sono cambiati e puoi continuare ad accedere esattamente come hai appena fatto.",
     "cta": "Imposta una nuova password",
     "greeting": "Ciao,",
     "signoff": "Il pulsante qui sopra ti serve solo se preferisci accedere con una password. Se non sei stato tu ad accedere, contattaci subito.",
@@ -130,9 +130,9 @@
         "draftDiscard": "Eliminare definitivamente la bozza salvata selezionata",
         "draftSave": "Salvare una bozza nella conversazione selezionata",
         "emailSend": "Inviare un’email ai destinatari selezionati",
-        "externalManage": "Modificare i dati nell'account esterno collegato",
+        "externalManage": "Modificare i dati nell’account esterno collegato",
         "recordsDelete": "{count, plural, one {Puoi ripristinarlo dal Cestino per 30 giorni.} other {Puoi ripristinarli dal Cestino per 30 giorni.}}",
-        "recordsDeletePermanent": "Questa azione non può essere annullata.",
+        "recordsDeletePermanent": "Questa azione è irreversibile.",
         "roleDelete": "Elimina il ruolo selezionato",
         "roleSave": "Salva il ruolo e il suo accesso ai record",
         "routineDelete": "Spostare l’automazione selezionata e la sua cronologia nel Cestino, da cui puoi ripristinarla per 30 giorni",
@@ -146,21 +146,21 @@
         "ruleSummary": "Quando {when}, allora {then}",
         "ruleUpdate": "Modificare la regola selezionata",
         "salesListSave": "Aggiungere il potenziale cliente selezionato a un elenco Sales Navigator",
-        "salesListSaveTarget": "Aggiungere {target} all'elenco Sales Navigator {list}",
+        "salesListSaveTarget": "Aggiungere {target} all’elenco Sales Navigator {list}",
         "socialAccept": "Accettare la richiesta di collegamento selezionata",
         "socialAcceptTarget": "Accettare la richiesta di collegamento di {target}",
         "socialCancel": "Ritirare o rifiutare la richiesta di collegamento selezionata",
         "socialCancelTarget": "Ritirare o rifiutare la richiesta di collegamento relativa a {target}",
-        "socialComment": "Commentare un post dall'account collegato",
-        "socialInvite": "Inviare una richiesta di collegamento dall'account connesso",
+        "socialComment": "Commentare un post dall’account collegato",
+        "socialInvite": "Inviare una richiesta di collegamento dall’account connesso",
         "socialInviteTarget": "Inviare una richiesta di collegamento a {target}",
-        "socialPublish": "Pubblicare un post dall'account collegato",
-        "socialRepost": "Ricondividere un post dall'account collegato",
+        "socialPublish": "Pubblicare un post dall’account collegato",
+        "socialRepost": "Ricondividere un post dall’account collegato",
         "teamInvite": "Inviare email di invito alle persone selezionate",
-        "teamInviteTarget": "Inviare {count} email di invito a: {target}",
+        "teamInviteTarget": "Inviare inviti per e-mail ({count}) a: {target}",
         "teamRemove": "Rimuovere il membro del team selezionato da questo spazio di lavoro",
         "teamUpdate": "Modificare il ruolo o lo stato del membro del team selezionato",
-        "threadMove": "Sposta la conversazione in un'altra cartella della casella",
+        "threadMove": "Sposta la conversazione in un’altra cartella della casella",
         "threadUpdate": "Modificare lo stato della conversazione selezionata",
         "threadUpdateState": "Impostare lo stato della conversazione su «{state}»",
         "webhookCreate": "Creare un webhook",
@@ -192,8 +192,8 @@
       "rule": {
         "effect": {
           "callWebhook": "chiamare un webhook",
-          "createRecord": "creare il record “{title}”",
-          "notify": "inviare l’avviso “{title}”",
+          "createRecord": "creare il record «{title}»",
+          "notify": "inviare l’avviso «{title}»",
           "setField": "impostare il valore di un campo"
         },
         "trigger": {
@@ -522,7 +522,7 @@
       "starter": {
         "appearance": "Modifica layout, raggruppamento o ordinamento di questa vista come segue: ",
         "create": "Crea una nuova vista con queste specifiche: ",
-        "createNamed": "Crea la nuova vista “{name}” con queste specifiche: ",
+        "createNamed": "Crea la nuova vista «{name}» con queste specifiche: ",
         "filters": "Modifica i filtri e la ricerca di questa vista come segue: ",
         "timeline": "Modifica i filtri delle attività o l’ordinamento di questa vista come segue: ",
         "update": "Aggiorna questa vista come segue: "
@@ -536,7 +536,7 @@
     "credits": {
       "blocked": {
         "configuration_unavailable": "L’Assistente ospitato non è al momento disponibile. La cronologia resta accessibile.",
-        "credits_exhausted": "L'utilizzo di Mate di questo mese è esaurito. Le nuove richieste riprenderanno il {resetAt}; la cronologia resta accessibile.",
+        "credits_exhausted": "L’utilizzo di Mate di questo mese è esaurito. Le nuove richieste riprenderanno il {resetAt}; la cronologia resta accessibile.",
         "self_hosted": "L’Assistente ospitato è disponibile solo nel cloud. Le aree di lavoro self-hosted possono continuare a usare client MCP esterni con il proprio provider di IA.",
         "subscription_unavailable": "Per nuove richieste all’Assistente in hosting è necessario un abbonamento cloud attivo. La cronologia resta accessibile."
       },
@@ -544,13 +544,13 @@
       "plan": "Piano {plan}",
       "planWithMultiplier": "Piano {plan} · utilizzo di Mate {multiplier}x",
       "recentTurn": "Ultima richiesta: {used}",
-      "usage": "Utilizzato il {used} dell'utilizzo mensile di Mate",
-      "usedOfMonthly": "Utilizzato il {used} dell'utilizzo mensile di Mate · azzeramento {resetAt}",
+      "usage": "Utilizzato il {used} dell’utilizzo mensile di Mate",
+      "usedOfMonthly": "Utilizzato il {used} dell’utilizzo mensile di Mate · azzeramento {resetAt}",
       "viewPlans": "Vedi i piani"
     },
     "errors": {
       "approvalFailed": "Non è stato possibile inviare l’approvazione.",
-      "limitReached": "Non restano abbastanza crediti IA per avviare un'altra richiesta.",
+      "limitReached": "Non restano abbastanza crediti IA per avviare un’altra richiesta.",
       "sendFailed": "Mate non è riuscito a elaborare il messaggio.",
       "stopFailed": "Non è stato possibile fermare Mate. La connessione viene ripristinata per consentirti di riprovare.",
       "turnFailed": "Mate ha riscontrato un errore."
@@ -574,11 +574,11 @@
       "cancelled": "Questa risposta è stata interrotta.",
       "contentFilter": "Il fornitore di IA ha bloccato parte di questa risposta. Non è stato modificato altro. Prova a riformulare la richiesta.",
       "contextLimit": "Ho dovuto fermarmi perché questa richiesta richiedeva più spazio di lavoro di quello che ho per una risposta. Non sono state eseguite altre azioni; controlla le attività qui sopra, poi chiedi un passaggio più piccolo o avvia una nuova chat.",
-      "creditLimit": "Ho completato una parte di questa richiesta, ma mi sono fermato perché i tuoi crediti Assistant sono esauriti. Il lavoro completato resta valido; i crediti si azzerano all'inizio del prossimo periodo.",
-      "creditLimitNoWrite": "Mi sono fermato prima di apportare modifiche perché i tuoi crediti Assistant sono esauriti. Non è stato creato, aggiornato o inviato nulla. I crediti si azzerano all'inizio del tuo prossimo periodo.",
+      "creditLimit": "Ho completato una parte di questa richiesta, ma mi sono fermato perché i tuoi crediti Assistant sono esauriti. Il lavoro completato resta valido; i crediti si azzerano all’inizio del prossimo periodo.",
+      "creditLimitNoWrite": "Mi sono fermato prima di apportare modifiche perché i tuoi crediti Assistant sono esauriti. Non è stato creato, aggiornato o inviato nulla. I crediti si azzerano all’inizio del tuo prossimo periodo.",
       "emptyReply": "Non sono riuscito a generare una risposta. Riprova.",
       "hostedAiUnavailable": "L’IA ospitata è temporaneamente non disponibile. Riprova più tardi.",
-      "interruptedTurn": "Il turno si è fermato prima che potessi confermarne l'esito. Controlla le attività qui sopra e i dati attuali prima di riprovare.",
+      "interruptedTurn": "Il turno si è fermato prima che potessi confermarne l’esito. Controlla le attività qui sopra e i dati attuali prima di riprovare.",
       "policyBreach": "Il fornitore di IA ha superato il budget di crediti riservato, quindi l’esecuzione è stata interrotta. Non è stato avviato altro lavoro del provider.",
       "providerError": "Il fornitore di IA ha restituito un errore prima che potessi finire. Non è stato modificato altro. Riprova.",
       "runCreditLimit": "Ho completato una parte di questa esecuzione dell’automazione, ma mi sono fermato al suo limite di {share, number, percent} di una dotazione Starter per esecuzione. Il lavoro completato resta valido.",
@@ -586,7 +586,7 @@
       "sourcesHeading": "Fonti",
       "streamInterrupted": "Ho dovuto fermarmi perché la risposta del modello si è interrotta. Non sono state eseguite altre azioni; controlla le attività qui sopra prima di riprovare.",
       "turnError": "Non sono riuscito a completare la richiesta. Riprova.",
-      "turnErrorWithTool": "Non sono riuscito a completare la richiesta. L'ultima azione non è riuscita: {reason}"
+      "turnErrorWithTool": "Non sono riuscito a completare la richiesta. L’ultima azione non è riuscita: {reason}"
     },
     "send": "Invia",
     "stop": "Interrompi",
@@ -596,7 +596,7 @@
           "data": {
             "accounts-add-channel": {
               "label": "Aggiungi un altro canale",
-              "prompt": "Guidami nell'aggiunta di un altro canale di messaggistica a Customermates."
+              "prompt": "Guidami nell’aggiunta di un altro canale di messaggistica a Customermates."
             },
             "accounts-list": {
               "label": "Quali account sono collegati?",
@@ -659,11 +659,11 @@
               "prompt": "Riepiloga i record aperti che richiedono la mia attenzione in questo momento e a che punto si trova ciascuno."
             },
             "default-record-overview": {
-              "label": "Che cosa c'è nel mio spazio di lavoro?",
+              "label": "Che cosa c’è nel mio spazio di lavoro?",
               "prompt": "Dimmi quali liste ha il mio spazio di lavoro, quanti record contiene ciascuna e come è cambiato questo numero nel tempo."
             },
             "default-tour": {
-              "label": "Fammi fare un giro dell'app",
+              "label": "Fammi fare un giro dell’app",
               "prompt": "Fammi un tour guidato approfondito di Customermates e spiegami come le aree principali lavorano insieme."
             }
           },
@@ -674,7 +674,7 @@
             },
             "default-import": {
               "label": "Come importo i miei dati?",
-              "prompt": "Guidami nell'importazione in Customermates dei record che ho già, per esempio da un foglio di calcolo."
+              "prompt": "Guidami nell’importazione in Customermates dei record che ho già, per esempio da un foglio di calcolo."
             },
             "default-setup": {
               "label": "Aiutami a configurare il mio CRM",
@@ -795,7 +795,7 @@
       "skip": "Salta"
     },
     "tourUi": {
-      "openMenuFirst": "Apri prima il menu “{menu}”.",
+      "openMenuFirst": "Apri prima il menu «{menu}».",
       "title": "Tour guidato"
     },
     "ui": {
@@ -995,7 +995,7 @@
     "label": "Configura il tuo agente",
     "openIn": "Apri in {app}",
     "progress": "{done} di {total} completati",
-    "prompt": "Leggi {url}, collega Customermates all'indirizzo {mcp} e configuralo per la mia attività. Usa il mio spazio di lavoro esistente, se ne ho già uno.",
+    "prompt": "Leggi {url}, collega Customermates all’indirizzo {mcp} e configuralo per la mia attività. Usa il mio spazio di lavoro esistente, se ne ho già uno.",
     "sidebarDismiss": "Nascondi",
     "stepAgent": "Collega il tuo agente IA",
     "stepInbox": "Collega la tua casella di posta",
@@ -1042,19 +1042,19 @@
     "tabsLabel": "Metodo di accesso"
   },
   "AuthSocialErrors": {
-    "accessDenied": "L'accesso è stato annullato presso il provider.",
+    "accessDenied": "L’accesso è stato annullato presso il provider.",
     "accountAlreadyLinkedToDifferentUser": "Questo account social è già collegato a un altro utente.",
     "accountNotLinked": "Il tuo provider non ha confermato questo indirizzo e-mail, quindi non abbiamo potuto collegarlo al tuo account esistente. Accedi invece con la password.",
     "accountNotLinkedAction": "Reimposta password",
     "addressNotConfirmed": "Il tuo provider non ha confermato questo indirizzo e-mail, che appartiene già a uno spazio di lavoro. Accedi invece con un magic link inviato a questo indirizzo.",
-    "emailDoesNotMatch": "L'e-mail restituita dal provider non corrisponde a quella del tuo account.",
+    "emailDoesNotMatch": "L’e-mail restituita dal provider non corrisponde a quella del tuo account.",
     "emailIsMissing": "Il provider non ha restituito alcun indirizzo e-mail.",
     "emailNotFound": "Non è stato trovato alcun indirizzo e-mail per questo account social.",
-    "generic": "L'accesso social non è andato a buon fine. Riprova.",
+    "generic": "L’accesso social non è andato a buon fine. Riprova.",
     "idIsMissing": "La risposta del provider era incompleta. Riprova.",
     "internalServerError": "Si è verificato un errore da parte nostra. Riprova.",
     "invalidCallbackRequest": "La richiesta di accesso non era valida. Riprova.",
-    "invalidCode": "Non è stato possibile verificare l'accesso. Riprova.",
+    "invalidCode": "Non è stato possibile verificare l’accesso. Riprova.",
     "invalidPayload": "La risposta del provider non era valida. Riprova.",
     "invalidProfile": "Il profilo restituito dal provider non era valido. Riprova.",
     "issuerMismatch": "Non è stato possibile considerare attendibile la risposta del provider. Riprova.",
@@ -1063,16 +1063,16 @@
     "missingProfile": "Il provider non ha restituito alcun dato di profilo. Riprova.",
     "nameIsMissing": "Il provider non ha restituito alcun nome. Riprova.",
     "noCallbackUrl": "La richiesta di accesso era incompleta. Riprova.",
-    "noCode": "Il provider non ha completato l'accesso. Riprova.",
-    "oauthCodeVerificationFailed": "Non è stato possibile verificare l'accesso. Riprova.",
+    "noCode": "Il provider non ha completato l’accesso. Riprova.",
+    "oauthCodeVerificationFailed": "Non è stato possibile verificare l’accesso. Riprova.",
     "oauthProviderNotFound": "Questo provider di accesso non è disponibile.",
-    "payloadExpired": "L'accesso ha richiesto troppo tempo. Riprova.",
+    "payloadExpired": "L’accesso ha richiesto troppo tempo. Riprova.",
     "signupDisabled": "La registrazione con questo provider è disattivata.",
     "stateMismatch": "La sessione di accesso non corrispondeva. Riprova.",
     "unableToCreateSession": "Non è stato possibile creare la tua sessione. Riprova.",
     "unableToCreateUser": "Non è stato possibile creare il tuo account. Riprova.",
     "unableToGetUserInfo": "Non è stato possibile caricare il tuo profilo dal provider. Riprova.",
-    "unableToLinkAccount": "Non è stato possibile collegare l'account social al tuo account.",
+    "unableToLinkAccount": "Non è stato possibile collegare l’account social al tuo account.",
     "userCreationFailed": "Non è stato possibile creare il tuo account. Riprova.",
     "userInfoIsMissing": "Il provider non ha restituito il tuo profilo. Riprova."
   },
@@ -1138,7 +1138,7 @@
       "toValue": "Al valore (facoltativo)",
       "value": "Valore"
     },
-    "deleteMessage": "Eliminare «{name}» e la sua cronologia? L’operazione non si può annullare.",
+    "deleteMessage": "Eliminare «{name}» e la sua cronologia? Questa azione è irreversibile.",
     "deleteTitle": "Elimina automazione",
     "detail": {
       "agentJobRefused": "Non è stato possibile avviare l’agente.",
@@ -1505,7 +1505,7 @@
     "startsOn": {
       "event": "A un evento",
       "label": "Come parte",
-      "replacesEventVersion": "Salvando, questa versione sostituisce l'automazione avviata da un evento. Annulla la lascia com'era.",
+      "replacesEventVersion": "Salvando, questa versione sostituisce l’automazione avviata da un evento. Annulla la lascia com’era.",
       "schedule": "Con un programma"
     },
     "truncated": "Questo elenco contiene al massimo {rules} automazioni e {routines} automazioni pianificate, e il tuo spazio di lavoro ne ha di più. Quelle non elencate continuano a funzionare.",
@@ -1600,9 +1600,9 @@
     },
     "hostActions": {
       "cancelConfirm": "Annulla prenotazione",
-      "cancelled": "Prenotazione annullata. {name} riceve un'e-mail.",
+      "cancelled": "Prenotazione annullata. {name} riceve un’e-mail.",
       "cancelReason": "Motivo per {name} (facoltativo)",
-      "cancelText": "La riunione viene rimossa dal calendario e {name} riceve un'e-mail.",
+      "cancelText": "La riunione viene rimossa dal calendario e {name} riceve un’e-mail.",
       "cancelTitle": "Annullare la prenotazione con {name}?",
       "keep": "Mantieni prenotazione",
       "loadFailed": "Impossibile caricare gli orari liberi.",
@@ -1610,7 +1610,7 @@
       "noSlots": "Questa pagina non ha altri orari liberi.",
       "reschedule": "Riprogramma",
       "rescheduleConfirm": "Sposta prenotazione",
-      "rescheduled": "Prenotazione spostata. {name} riceve un'e-mail.",
+      "rescheduled": "Prenotazione spostata. {name} riceve un’e-mail.",
       "rescheduleTitle": "Nuovo orario per {name}"
     },
     "hostNotice": {
@@ -1665,7 +1665,7 @@
     "cancelledIntroInvitee": "La tua prenotazione per {page} con {host} è annullata, come hai chiesto.",
     "cancelledSubject": "Annullato: {page} il {date}",
     "cancelledTitle": "Prenotazione annullata",
-    "confirmedIntro": "La tua prenotazione per {page} con {host} è confermata. L'invito del calendario arriva in un'e-mail separata.",
+    "confirmedIntro": "La tua prenotazione per {page} con {host} è confermata. L’invito del calendario arriva in un’e-mail separata.",
     "confirmedSubject": "Confermato: {page} il {date}",
     "confirmedTitle": "Prenotazione confermata",
     "footer": "Ricevi questa e-mail perché questo indirizzo è stato usato per prenotare un orario con {workspace}.",
@@ -1691,7 +1691,7 @@
   "CheckoutPending": {
     "abandon": "Non ho finito di pagare",
     "checking": "Verifica del pagamento",
-    "contactSupport": "Contatta l'assistenza",
+    "contactSupport": "Contatta l’assistenza",
     "description": "Lemon Squeezy sta confermando il pagamento di questo spazio di lavoro. Questa pagina prosegue da sola appena arriva.",
     "overdue": "Pagamento non ancora ricevuto?",
     "supportEmailSubject": "Pagamento non ricevuto",
@@ -1791,7 +1791,7 @@
         },
         "profile": {
           "avatarUrl": "immagine del profilo, foto, immagine",
-          "displayLanguage": "lingua, lingua dell'interfaccia, traduzione",
+          "displayLanguage": "lingua, lingua dell’interfaccia, traduzione",
           "firstName": "nome di battesimo",
           "formattingLocale": "formato data, formato numeri, regione",
           "lastName": "cognome, nome di famiglia",
@@ -1839,7 +1839,7 @@
       "loadMore": "Carica altro",
       "moreActions": "Altre azioni",
       "open": "Apri",
-      "openApp": "Apri l'applicazione",
+      "openApp": "Apri l’applicazione",
       "openInNewTab": "Apri in una nuova scheda",
       "refresh": "Aggiorna",
       "remove": "Rimuovi",
@@ -1855,7 +1855,7 @@
       "breadcrumb": "Percorso di navigazione",
       "explainField": "Informazioni su {field}",
       "hidePassword": "Nascondi password",
-      "selectOption": "Seleziona un'opzione",
+      "selectOption": "Seleziona un’opzione",
       "showPassword": "Mostra password",
       "switchToBoardViewDisabled": "Questo elenco non ha alcun campo per cui raggruppare",
       "switchToCalendarViewDisabled": "Questo elenco non ha alcun campo data per un calendario",
@@ -1863,7 +1863,7 @@
       "tooltipFields": "Aspetto",
       "tooltipFilters": "Filtri"
     },
-    "avatarUrlDescription": "Puoi indicare il link di un'immagine da usare come avatar. L'immagine deve essere accessibile pubblicamente.",
+    "avatarUrlDescription": "Puoi indicare il link di un’immagine da usare come avatar. L’immagine deve essere accessibile pubblicamente.",
     "colors": {
       "default": "Blu",
       "destructive": "Rosso",
@@ -1930,10 +1930,10 @@
     },
     "deleteConfirmation": {
       "blocked": "Risolvi prima questi punti:",
-      "message": "Vuoi davvero eliminare questo elemento? L'azione non può essere annullata.",
-      "messageWithName": "Vuoi davvero eliminare \"{name}\"? L'azione non può essere annullata.",
-      "title": "Conferma l'eliminazione",
-      "trashMessageWithName": "Vuoi davvero eliminare \"{name}\"? Viene spostato nel cestino, dove puoi ripristinarlo per 30 giorni.",
+      "message": "Vuoi davvero eliminare questo elemento? Questa azione è irreversibile.",
+      "messageWithName": "Vuoi davvero eliminare «{name}»? Questa azione è irreversibile.",
+      "title": "Conferma l’eliminazione",
+      "trashMessageWithName": "Vuoi davvero eliminare «{name}»? Viene spostato nel cestino, dove puoi ripristinarlo per 30 giorni.",
       "typeToConfirm": "Digita {name} per confermare"
     },
     "details": "Dettagli",
@@ -1954,14 +1954,14 @@
     },
     "errors": {
       "addressLookupRateLimited": "Troppe ricerche di indirizzi in poco tempo. Attendi qualche secondo e riprova.",
-      "addressLookupUnavailable": "La ricerca degli indirizzi non è disponibile al momento. Inserisci l'indirizzo manualmente o riprova più tardi.",
+      "addressLookupUnavailable": "La ricerca degli indirizzi non è disponibile al momento. Inserisci l’indirizzo manualmente o riprova più tardi.",
       "agentApprovalUnavailable": "Questa richiesta di approvazione non è disponibile o è scaduta.",
       "agentConversationNotFound": "Questa conversazione non è stata trovata o non è più accessibile.",
       "agentJobClosed": "Questa attività è già conclusa, scaduta o annullata.",
       "agentJobCursorInvalid": "Questo link di pagina delle esecuzioni dell’agente non è più valido. Ricarica le esecuzioni e riprova.",
       "agentJobNotFound": "ID dell’esecuzione dell’agente non trovato o non accessibile.",
-      "agentLimitReached": "Non restano abbastanza crediti IA per avviare un'altra richiesta.",
-      "agentModelUnavailable": "Questo modello dell'Assistant non è disponibile.",
+      "agentLimitReached": "Non restano abbastanza crediti IA per avviare un’altra richiesta.",
+      "agentModelUnavailable": "Questo modello dell’Assistant non è disponibile.",
       "agentOwnKeyPlanRequired": "L’esecuzione di agenti con la tua chiave IA è inclusa nei piani a pagamento. Passa a un altro piano per aggiungere una chiave.",
       "agentProviderKeyInvalid": "Il fornitore non ha accettato questa chiave. Controlla di aver copiato la chiave per intero e che sia attiva.",
       "agentProviderKeyNotFound": "Questa chiave IA non è stata trovata in questo spazio di lavoro.",
@@ -2004,14 +2004,14 @@
       "botDetected": "Non siamo riusciti a verificare questa richiesta. Ricarica la pagina e riprova.",
       "calendarEventChangeUnsupported": "Questa modifica non è adatta all’evento. Gli eventi di tutto il giorno usano date, quelli con orario usano orari, e solo un’occorrenza di un evento ricorrente può essere modificata per tutte le occorrenze.",
       "calendarEventNotFound": "ID evento del calendario non trovato o non accessibile.",
-      "calendarExportIncomplete": "Questo periodo contiene più voci di quante un'esportazione possa includerne. Scegli un periodo più breve o filtri delle origini più restrittivi.",
+      "calendarExportIncomplete": "Questo periodo contiene più voci di quante un’esportazione possa includerne. Scegli un periodo più breve o filtri delle origini più restrittivi.",
       "calendarNeedsReconnect": "Ricollega il tuo account Google o Microsoft in Canali e calendari per consentire le modifiche al calendario, poi riprova.",
       "calendarNotFound": "ID del calendario non trovato o non accessibile.",
       "calendarSubscriptionLimitReached": "Puoi avere fino a {limit} abbonamenti al calendario. Revocane uno per crearne un altro.",
       "calendarSubscriptionNotFound": "Questo abbonamento al calendario non esiste più.",
       "calendarWriteUnavailable": "Nessun calendario Google o Microsoft collegato può essere modificato. Collega prima un calendario in Canali e calendari.",
       "channelAlreadyLinked": "Questo numero di telefono, indirizzo e-mail o profilo è già collegato a un altro record.",
-      "chatThreadRequired": "Questo è un thread email. Rispondi con un'email invece che con un messaggio di chat.",
+      "chatThreadRequired": "Questo è un thread email. Rispondi con un’email invece che con un messaggio di chat.",
       "connectedAccountEmailChangeRequired": "Indica una firma, le impostazioni email o entrambe.",
       "connectedAccountNotFound": "ID canale non trovato o non accessibile.",
       "contactInquiryNotDelivered": "Non è stato possibile inviare il messaggio. Riprova tra qualche minuto.",
@@ -2019,17 +2019,17 @@
       "dataViewAllNameImmutable": "La vista Tutte non può essere rinominata. Ometti name e aggiorna solo le impostazioni richieste in state. Consulta config per le impostazioni supportate e list per lo stato attuale prima di riprovare.",
       "dataViewNameMismatch": "Il nome non corrisponde a questa vista salvata. Leggi la vista e conferma il nome esatto prima di eliminarla.",
       "dataViewNotFound": "Questa vista salvata non è stata trovata.",
-      "dataViewUpdateEmpty": "Indica un nome o almeno un'impostazione della vista da aggiornare.",
+      "dataViewUpdateEmpty": "Indica un nome o almeno un’impostazione della vista da aggiornare.",
       "demoMode": "Questa azione non è disponibile in modalità demo. Accedi per usare tutte le funzionalità.",
       "disposableEmail": "Gli indirizzi e-mail temporanei non possono avviare una prova. Usa la tua e-mail di lavoro o personale.",
       "draftAlreadySent": "Questa bozza è già stata inviata.",
-      "draftChanged": "Questa bozza è cambiata dopo che l'hai aperta.",
+      "draftChanged": "Questa bozza è cambiata dopo che l’hai aperta.",
       "draftFilesEmailOnly": "Solo le bozze email possono contenere allegati.",
       "draftMessageNotFound": "Questa bozza non è stata trovata. Potrebbe essere già stata inviata o scartata.",
       "draftRecipientsChanged": "Questi destinatari non corrispondono alla bozza salvata. Un nuovo messaggio mantiene i destinatari in A e i destinatari in Ccn non possono passare in A o Cc.",
       "draftSendInProgress": "Questa bozza è già in fase di invio. Controlla la conversazione tra un momento.",
       "draftSendOutcomeUnknown": "Questa bozza potrebbe essere già stata inviata, ma non è stato possibile confermarlo. Controlla la conversazione e la cartella Posta inviata. Per inviarla comunque, modifica e aggiorna prima la bozza.",
-      "draftTargetMismatch": "Questa bozza appartiene a un'altra conversazione o a un altro canale.",
+      "draftTargetMismatch": "Questa bozza appartiene a un’altra conversazione o a un altro canale.",
       "draftThreadNotSent": "Questa conversazione esiste solo come bozza salvata. Inviala con il suo draftMessageId e il suo draftRevision.",
       "draftToRecipientsLocked": "Un nuovo messaggio salvato mantiene i destinatari in A. Elimina la bozza e inizia un nuovo messaggio per scrivere a qualcun altro.",
       "duplicateOutboundSuppressed": "Un messaggio identico è stato inviato in questa conversazione poco fa. Modifica il testo o attendi un minuto prima di riprovare.",
@@ -2043,28 +2043,28 @@
       "emailMismatch": "Gli indirizzi e-mail devono coincidere.",
       "emailNotVerified": "E-mail non verificata.",
       "emailRecipientsRequired": "Aggiungi almeno un destinatario in A, Cc o Ccn.",
-      "emailVerificationRequired": "Verifica il tuo indirizzo e-mail per continuare a usare questo account. Accedi all'app e richiedi un nuovo link di verifica.",
+      "emailVerificationRequired": "Verifica il tuo indirizzo e-mail per continuare a usare questo account. Accedi all’app e richiedi un nuovo link di verifica.",
       "enterpriseCheckoutUnavailable": "Gli spazi di lavoro Enterprise vengono fatturati manualmente e non possono avviare il pagamento self-service.",
-      "filterBetweenInvalidArrayLength": "L'operatore 'between' richiede un array con esattamente 2 elementi.",
+      "filterBetweenInvalidArrayLength": "L’operatore «between» richiede un array con esattamente 2 elementi.",
       "generic": "Si è verificato un errore.",
-      "incomingWebhookMappingInvalid": "Controlla la mappatura dei campi: ogni campo mappato deve essere un campo di questa lista che un webhook può compilare e l'upsert richiede un campo di corrispondenza mappato.",
+      "incomingWebhookMappingInvalid": "Controlla la mappatura dei campi: ogni campo mappato deve essere un campo di questa lista che un webhook può compilare e l’upsert richiede un campo di corrispondenza mappato.",
       "incomingWebhookNotFound": "Questo webhook in entrata non è stato trovato.",
-      "inmailSignatureRequired": "Aggiungi una firma per l'InMail di Recruiter.",
-      "inmailSubjectRequired": "Aggiungi un oggetto per l'InMail.",
+      "inmailSignatureRequired": "Aggiungi una firma per l’InMail di Recruiter.",
+      "inmailSubjectRequired": "Aggiungi un oggetto per l’InMail.",
       "insufficientPermissions": "Per usare le chiavi API o le connessioni MCP il tuo ruolo richiede l’accesso in lettura Tutto su API e Webhook. Chiedilo a un amministratore dello spazio di lavoro.",
       "invalidCallbackUrl": "Il link di accesso non è valido. Riprova.",
       "invalidChannelValue": "Questo non è un indirizzo e-mail, un numero di telefono o un identificativo valido.",
       "invalidCredentials": "E-mail o password non validi.",
       "invalidEmail": "Inserisci un indirizzo e-mail valido.",
       "invalidFilterField": "Campo del filtro non trovato o non accessibile. Campi disponibili: {validValues}.",
-      "invalidFilterOperator": "L'operatore «{operator}» non è consentito sul campo «{field}». Operatori consentiti: {validValues}.",
-      "invalidFilterValue": "Valore del filtro non valido. Il valore deve corrispondere al tipo del campo e all'operatore (ad esempio un numero per gt/lt, una data ISO per i campi data, o un id per in/notIn).",
+      "invalidFilterOperator": "L’operatore «{operator}» non è consentito sul campo «{field}». Operatori consentiti: {validValues}.",
+      "invalidFilterValue": "Valore del filtro non valido. Il valore deve corrispondere al tipo del campo e all’operatore (ad esempio un numero per gt/lt, una data ISO per i campi data, o un id per in/notIn).",
       "invalidGroupingField": "Questo campo non può raggruppare la vista. I campi a scelta multipla e i campi senza valori fissi non possono raggruppare un elenco. Campi raggruppabili: {validValues}.",
       "invalidJsonBody": "Il corpo della richiesta non è un JSON valido.",
       "invalidSortField": "Campo di ordinamento non trovato o non accessibile. Campi disponibili: {validValues}.",
       "invalidUrl": "Inserisci un URL valido.",
       "legalNoticeNotDelivered": "L’aggiornamento legale corrente non è ancora stato consegnato a questo spazio di lavoro.",
-      "linkedinInboxUnavailable": "Questo account LinkedIn non ha una posta in arrivo {product}. Collega l'account con {product} associato per usarla.",
+      "linkedinInboxUnavailable": "Questo account LinkedIn non ha una posta in arrivo {product}. Collega l’account con {product} associato per usarla.",
       "linkedinProductRequiresLinkedin": "Le opzioni InMail e prodotto LinkedIn richiedono un account LinkedIn.",
       "linkedinProductUnavailable": "Questo account LinkedIn non ha quel prodotto collegato.",
       "magicLinkRateLimited": "Sono stati richiesti troppi link di accesso per questa e-mail. Attendi un’ora o accedi in un altro modo.",
@@ -2079,13 +2079,13 @@
       "notesExceedsMaxLength": "Il contenuto delle note supera la lunghezza massima.",
       "notesInvalidFormat": "Formato delle note non valido. Deve essere JSON Tiptap valido o testo markdown.",
       "notificationPauseDateInvalid": "La sospensione deve terminare in un giorno successivo a oggi ed entro un anno.",
-      "operatorAllowanceMissing": "Questo spazio di lavoro non ha ancora un contingente Enterprise contrattuale, quindi i crediti non possono essere corretti. Imposta prima il contingente nell'elenco degli spazi di lavoro.",
+      "operatorAllowanceMissing": "Questo spazio di lavoro non ha ancora un contingente Enterprise contrattuale, quindi i crediti non possono essere corretti. Imposta prima il contingente nell’elenco degli spazi di lavoro.",
       "operatorConflict": "La modifica è stata rifiutata. Il record potrebbe essere cambiato dal caricamento dell’elenco, oppure lo spazio di lavoro al momento non la consente. Ricarica e verifica lo stato attuale.",
       "operatorConnectedAccountsActive": "Questo spazio di lavoro ha ancora account di messaggistica collegati. Scollegali prima per liberare gli account del fornitore, poi elimina lo spazio di lavoro.",
       "operatorCreditNonzero": "Inserisci una rettifica dei crediti maggiore o minore di zero.",
       "operatorCreditPeriodInvalid": "Il periodo della rettifica deve terminare dopo il suo inizio.",
       "operatorCreditPrecision": "Usa al massimo una cifra decimale per la rettifica dei crediti.",
-      "operatorTrialEndRequired": "La data di fine prova non può essere rimossa, solo spostata. Cancellarla lascerebbe l'area di lavoro su una prova che non scade mai.",
+      "operatorTrialEndRequired": "La data di fine prova non può essere rimossa, solo spostata. Cancellarla lascerebbe l’area di lavoro su una prova che non scade mai.",
       "operatorUnavailable": "La correzione richiesta non è disponibile per la configurazione corrente dell’account.",
       "passwordGuessable": "Questa password è facile da indovinare. Scegline una che non sia una password comune e che non contenga il tuo indirizzo email.",
       "passwordInvalid": "La password deve contenere tra 8 e 128 caratteri e includere almeno una lettera maiuscola, una minuscola, un numero e un carattere speciale.",
@@ -2102,7 +2102,7 @@
       "publicFormExists": "Questa lista ha già un modulo. Aggiornalo invece.",
       "publicFormNotFound": "Questo modulo non è stato trovato.",
       "publicLinkExpiryInPast": "La data di fine deve essere oggi o successiva.",
-      "recordAddressCandidateInvalid": "Questo suggerimento di indirizzo non è più valido. Cerca di nuovo l'indirizzo.",
+      "recordAddressCandidateInvalid": "Questo suggerimento di indirizzo non è più valido. Cerca di nuovo l’indirizzo.",
       "recordAddressCountryInvalid": "In {field}, {country} non è un codice paese.",
       "recordAddressPostalCodeInvalid": "In {field}, {postalCode} non è un codice postale del paese scelto. Lì i codici postali sono così: {example}.",
       "recordAddressRegionInvalid": "In {field}, {region} non è una regione del paese scelto.",
@@ -2111,7 +2111,7 @@
       "recordDateInvalid": "Inserisci una data valida.",
       "recordDateRangeInvalid": "Inserisci un intervallo valido la cui fine non preceda l’inizio.",
       "recordDependencies": "Aggiorna prima i campi, le viste, i widget o le associazioni dipendenti.",
-      "recordExportTooLarge": "Un'esportazione può contenere al massimo {records} record e {links} collegamenti. Filtra l'elenco o esportalo una pagina alla volta.",
+      "recordExportTooLarge": "Un’esportazione può contenere al massimo {records} record e {links} collegamenti. Filtra l’elenco o esportalo una pagina alla volta.",
       "recordFieldRequiredMissingValues": "{count, plural, one {Un record esistente non ha} other {# record esistenti non hanno}} un valore in {field}. Compila prima quei record o lascia il campo facoltativo.",
       "recordFileAlreadyUploaded": "Questo file è già stato caricato. Avvia un nuovo caricamento per cambiarne il contenuto.",
       "recordFileContentInvalid": "Invia il contenuto del file in base64.",
@@ -2124,24 +2124,24 @@
       "recordFileUploadTargetRequired": "Invia questo file all’URL di caricamento ricevuto all’avvio del caricamento.",
       "recordIdempotencyConflict": "Questa chiave di richiesta è stata usata per un’altra modifica. Crea una nuova richiesta.",
       "recordIdUnavailable": "Questo ID apparteneva già a un record precedente. Importa il record con un nuovo ID.",
-      "recordImportTooLarge": "Un'importazione può contenere al massimo {records} record e {links} collegamenti. Dividi il documento in più importazioni.",
+      "recordImportTooLarge": "Un’importazione può contenere al massimo {records} record e {links} collegamenti. Dividi il documento in più importazioni.",
       "recordMarkedTextChanged": "Un valore contrassegnato può essere importato solo invariato dal record salvato; invia un valore nuovo o modificato senza i marcatori, e il testo formattato come valore richText con documentJson.",
       "recordMeasureDateIntervalInvalid": "Gli intervalli di tempo richiedono un raggruppamento per un campo data, data e ora, creazione o modifica, e un fuso orario richiede un intervallo di tempo.",
       "recordMemberInactive": "Questo membro è inattivo o non fa parte di questo spazio di lavoro. Scegli un membro attivo.",
       "recordNotFound": "Questo record non è disponibile.",
       "recordNumberInvalid": "Inserisci un numero valido.",
-      "recordOperationFailed": "L'operazione in background non è riuscita. Riprova.",
+      "recordOperationFailed": "L’operazione in background non è riuscita. Riprova.",
       "recordOperationNotFound": "Questa operazione in background non è disponibile.",
       "recordOperationSettled": "Questa operazione in background è già terminata.",
-      "recordOptionInvalid": "\"{value}\" non è un'opzione di {field} ({fieldId}). Usa uno di questi ID opzione: {validValues}.",
+      "recordOptionInvalid": "«{value}» non è un’opzione di {field} ({fieldId}). Usa uno di questi ID opzione: {validValues}.",
       "recordProtected": "Questo record è gestito da un processo di sistema.",
       "recordQueryFieldUnknown": "Il campo {fieldId} è sconosciuto o non ancora pubblicato per questo elenco. Passa fields come elenco di ID dei campi attivi del modello corrente.",
       "recordReadOnlyField": "Questo campo è calcolato. Modifica la definizione per inserire valori manualmente.",
       "recordRelationConflict": "Questo collegamento non rispetta le regole della relazione.",
-      "recordSavedViewIncompatible": "La vista salvata \"{viewName}\" ({viewId}) usa ancora \"{columnLabel}\" ({columnId}). Aggiorna o elimina quella vista, poi riprova.",
+      "recordSavedViewIncompatible": "La vista salvata «{viewName}» ({viewId}) usa ancora «{columnLabel}» ({columnId}). Aggiorna o elimina quella vista, poi riprova.",
       "recordSchemaChanged": "Il modello dati è cambiato. Aggiorna la pagina e riprova.",
-      "recordSublistNested": "Un sottoelenco non può avere sottoelenchi propri. Collega invece l'elenco all'elenco principale del sottoelenco.",
-      "recordTransactionEnded": "La modifica ha richiesto troppo tempo e non è stata salvata. Prova una modifica più piccola o contatta l'assistenza.",
+      "recordSublistNested": "Un sottoelenco non può avere sottoelenchi propri. Collega invece l’elenco all’elenco principale del sottoelenco.",
+      "recordTransactionEnded": "La modifica ha richiesto troppo tempo e non è stata salvata. Prova una modifica più piccola o contatta l’assistenza.",
       "recordTypeNotFound": "Questo tipo di record non è disponibile.",
       "recordValueInvalid": "Controlla i valori evidenziati del record.",
       "recordValueRequired": "{field} richiede un valore.",
@@ -2166,11 +2166,11 @@
       "routineRunCursorInvalid": "Questo link di pagina della cronologia delle esecuzioni non è più valido. Ricarica la cronologia e riprova.",
       "routineRunNotOwner": "Solo chi possiede questa automazione può eseguirla, perché consuma i suoi crediti IA.",
       "routineRunNowRequiresSchedule": "Solo le automazioni pianificate possono essere testate manualmente.",
-      "routineScheduleInvalid": "Questa pianificazione non è un'espressione cron valida.",
+      "routineScheduleInvalid": "Questa pianificazione non è un’espressione cron valida.",
       "routineScheduleRequired": "Scegli una pianificazione o una data singola per questa automazione.",
       "routineScheduleTooFrequent": "Questa pianificazione viene eseguita troppo spesso. Le automazioni pianificate possono essere eseguite al massimo ogni 15 minuti.",
       "routinesCloudOnly": "Le routine sono disponibili solo su Customermates Cloud. Su un’istanza self-hosted usa le automazioni o collega un client IA tramite il server MCP.",
-      "routinesRequireCloud": "Le automazioni pianificate vengono eseguite su Customermates Cloud. Un'istanza self-hosted non può eseguirle.",
+      "routinesRequireCloud": "Le automazioni pianificate vengono eseguite su Customermates Cloud. Un’istanza self-hosted non può eseguirle.",
       "routinesRequirePlan": "Le automazioni pianificate non sono incluse nel piano Free. Passa a Starter ({price} per utente al mese) per usarle.",
       "routineTestRequiresEnabled": "Attiva l’automazione prima di testarla.",
       "routineTimeZoneInvalid": "Questo fuso orario non è supportato.",
@@ -2178,10 +2178,10 @@
       "salesNavigatorNotAvailable": "Questo account LinkedIn non ha Sales Navigator collegato.",
       "salesNavigatorRequiresLinkedin": "Sales Navigator richiede un account LinkedIn collegato, ma questo account è {provider}.",
       "sendEmailTargetRequired": "Seleziona una conversazione o un account da cui inviare.",
-      "serviceBusy": "L'area di lavoro è occupata da un'altra modifica, ad esempio un'importazione. Riprova tra un momento.",
+      "serviceBusy": "L’area di lavoro è occupata da un’altra modifica, ad esempio un’importazione. Riprova tra un momento.",
       "signInRateLimited": "Troppi tentativi di accesso non riusciti per questa e-mail. Attendi 15 minuti o accedi in un altro modo.",
       "socialActionRequiresSocialAccount": "Questa azione richiede un account LinkedIn o Instagram collegato, ma questo account è {provider}.",
-      "socialCompanyPageNotManaged": "L'account LinkedIn collegato non amministra questa pagina aziendale.",
+      "socialCompanyPageNotManaged": "L’account LinkedIn collegato non amministra questa pagina aziendale.",
       "socialPostsRequireSocialAccount": "I post social richiedono un account LinkedIn o Instagram collegato, ma questo account è {provider}.",
       "storageQuotaExceeded": "Il tuo spazio di lavoro usa {used} di {limit} di archiviazione per i file. {plan} include {size} per utente: sceglilo per caricarne altri, oppure rimuovi dei file.",
       "storageQuotaExceededTopPlan": "Il tuo spazio di lavoro usa {used} di {limit} di archiviazione per i file, il massimo di questo piano. Contatta il supporto per aggiungerne, oppure rimuovi dei file.",
@@ -2200,7 +2200,7 @@
       "unipileProviderRejected": "Il provider ha rifiutato questa richiesta. Ripeterla senza modifiche non servirà; controlla prima destinatari, contenuto o destinazione.",
       "unipileRateLimit": "Questo canale ha raggiunto il suo limite per ora. Puoi riprovare {retryAfter}. Maggiori informazioni su https://customermates.com/docs/messaging-rate-limits.",
       "unipileReadTimeout": "Il fornitore non ha risposto in tempo. Non è stato modificato nulla; riprova tra poco.",
-      "unipileRequestTimeout": "La richiesta è scaduta. L'azione potrebbe essere comunque andata a buon fine, verifica prima di riprovare.",
+      "unipileRequestTimeout": "La richiesta è scaduta. L’azione potrebbe essere comunque andata a buon fine, verifica prima di riprovare.",
       "unipileResourceNotFound": "Impossibile trovare il destinatario o la conversazione su questo canale.",
       "unipileSendOutcomeUnknown": "Il provider ha segnalato un errore, ma il messaggio potrebbe essere stato inviato. Controlla la conversazione prima di inviarlo di nuovo.",
       "unipileSendUnconfirmed": "Il provider ha accettato il messaggio, ma Customermates non è riuscito a registrarlo. Controlla la conversazione prima di inviarlo di nuovo.",
@@ -2217,7 +2217,7 @@
       "webhookDeliveryInProgress": "Questa consegna è ancora in fase di invio. Inviala di nuovo quando è riuscita o non è riuscita.",
       "webhookDeliveryNotFound": "ID consegna del webhook non trovato o non accessibile.",
       "webhookDestinationNotAllowed": "Questa destinazione non è consentita. Usa un indirizzo pubblico.",
-      "webhookDisabled": "Questo webhook è disattivato o non è più iscritto a questo evento. Attivalo o iscrivilo all'evento, poi invia di nuovo.",
+      "webhookDisabled": "Questo webhook è disattivato o non è più iscritto a questo evento. Attivalo o iscrivilo all’evento, poi invia di nuovo.",
       "webhookEndpointInvalid": "Inserisci un URL webhook HTTP o HTTPS con un host valido, senza nome utente o password.",
       "webhookEventsRequired": "Seleziona almeno un evento.",
       "webhookHeaderNameInvalid": "I nomi delle intestazioni possono contenere solo lettere, cifre e caratteri token HTTP.",
@@ -2255,17 +2255,17 @@
       "workspaceCreationUnavailable": "Qui non è possibile creare nuovi spazi di lavoro.",
       "workspaceDailyLimitReached": "Puoi creare fino a {limit} spazi di lavoro in 24 ore. Riprova domani o usa uno dei tuoi spazi di lavoro esistenti.",
       "workspaceDeleteAdminRequired": "Solo un amministratore può eliminare questo spazio di lavoro.",
-      "workspaceDeleteBillingActive": "Questo spazio di lavoro ha ancora un abbonamento che può essere addebitato o ripreso. Annullalo e attendi che termini, oppure contatta l'assistenza.",
+      "workspaceDeleteBillingActive": "Questo spazio di lavoro ha ancora un abbonamento che può essere addebitato o ripreso. Annullalo e attendi che termini, oppure contatta l’assistenza.",
       "workspaceDeleteBillingUnverified": "Non è stato possibile verificare la fatturazione di questo spazio di lavoro con Lemon Squeezy, quindi non è stato eliminato nulla. Riprova tra qualche minuto.",
       "workspaceDeleteChannelsFailed": "Non è stato possibile scollegare gli account collegati dello spazio di lavoro, quindi non è stato eliminato nulla. Riprova tra un momento.",
       "workspaceDeleteCheckoutPending": "È in corso un pagamento per questo spazio di lavoro. Annullalo o attendi che finisca, poi elimina lo spazio di lavoro.",
-      "workspaceDeleteInvoiced": "Gli spazi di lavoro con un piano fatturato vengono chiusi dall'assistenza. Contatta l'assistenza per eliminare questo spazio di lavoro.",
-      "workspaceDeleteNotCreator": "Solo l'amministratore che ha creato questo spazio di lavoro può eliminarlo.",
+      "workspaceDeleteInvoiced": "Gli spazi di lavoro con un piano fatturato vengono chiusi dall’assistenza. Contatta l’assistenza per eliminare questo spazio di lavoro.",
+      "workspaceDeleteNotCreator": "Solo l’amministratore che ha creato questo spazio di lavoro può eliminarlo.",
       "workspaceDeletePlatformOperator": "Eliminando questo spazio di lavoro nessun operatore della piattaforma Customermates avrebbe più un account attivo, quindi non può essere eliminato qui. Contatta il supporto Customermates.",
       "workspaceInvitationInvalid": "Questo link di invito non è valido o è scaduto. Chiedi un nuovo link.",
-      "workspaceLastAdmin": "Sei l'unico amministratore di questo spazio di lavoro. Rendi amministratore un altro membro attivo prima di uscire.",
-      "workspaceLimitReached": "Puoi creare fino a {limit} spazi di lavoro. Contatta l'assistenza se te ne servono di più.",
-      "workspaceMemberLastAdmin": "Questo membro è l'unico amministratore attivo di questo spazio di lavoro. Rendi amministratore un altro membro attivo prima di rimuoverlo.",
+      "workspaceLastAdmin": "Sei l’unico amministratore di questo spazio di lavoro. Rendi amministratore un altro membro attivo prima di uscire.",
+      "workspaceLimitReached": "Puoi creare fino a {limit} spazi di lavoro. Contatta l’assistenza se te ne servono di più.",
+      "workspaceMemberLastAdmin": "Questo membro è l’unico amministratore attivo di questo spazio di lavoro. Rendi amministratore un altro membro attivo prima di rimuoverlo.",
       "workspaceMemberLeft": "Questo membro ha lasciato lo spazio di lavoro. Può chiedere di nuovo di unirsi con un link di invito e un amministratore deve approvare la richiesta.",
       "workspaceMemberPlatformOperator": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può uscire né essere rimosso qui. Contatta il supporto Customermates.",
       "workspaceMemberRemoveSelf": "Non puoi rimuovere te stesso da uno spazio di lavoro. Esci invece dallo spazio di lavoro.",
@@ -2274,9 +2274,9 @@
       "workspaceSetupAnswerInvalid": "Questa risposta non corrisponde alla domanda. Controllala e riprova.",
       "workspaceSetupConflict": "La configurazione dello spazio di lavoro è occupata con un altro passaggio. Ricaricala e riprova.",
       "workspaceSetupNotFound": "Nessuna configurazione trovata per questo spazio di lavoro.",
-      "workspaceSetupUnavailable": "La configurazione dello spazio di lavoro con l'IA non è disponibile qui.",
+      "workspaceSetupUnavailable": "La configurazione dello spazio di lavoro con l’IA non è disponibile qui.",
       "workspaceSlugTaken": "Un altro spazio di lavoro usa già questo URL. Scegline un altro.",
-      "workspaceTermsNotAccepted": "I nuovi spazi di lavoro richiedono l'accettazione delle condizioni. Ricollegati e accetta le condizioni nella schermata di consenso, oppure crea lo spazio di lavoro in Customermates."
+      "workspaceTermsNotAccepted": "I nuovi spazi di lavoro richiedono l’accettazione delle condizioni. Ricollegati e accetta le condizioni nella schermata di consenso, oppure crea lo spazio di lavoro in Customermates."
     },
     "events": {
       "automation": {
@@ -2292,7 +2292,7 @@
         "deleted": "Account scollegato",
         "reconnected": "Account ricollegato",
         "resynced": "Account risincronizzato",
-        "updated": "Visibilità dell'account modificata"
+        "updated": "Visibilità dell’account modificata"
       },
       "form": {
         "submitted": "Modulo inviato"
@@ -2501,23 +2501,23 @@
       "logo": "Logo Customermates"
     },
     "inputs": {
-      "addOption": "Aggiungi \"{value}\"",
-      "avatarUrl": "URL dell'avatar",
+      "addOption": "Aggiungi «{value}»",
+      "avatarUrl": "URL dell’avatar",
       "bodyTemplate": "Modello del corpo",
       "changedFields": "Campi modificati",
       "company": "Azienda",
-      "confirmEmail": "Conferma l'e-mail",
+      "confirmEmail": "Conferma l’e-mail",
       "confirmPassword": "Conferma la password",
       "country": "Paese",
       "datePlaceholder": "Seleziona una data",
       "dateRangePlaceholder": "Seleziona un intervallo",
       "description": "Descrizione",
-      "displayLanguage": "Lingua dell'interfaccia",
+      "displayLanguage": "Lingua dell’interfaccia",
       "displayOptions": {
-        "reverseXAxis": "Inverti l'asse X",
-        "reverseYAxis": "Inverti l'asse Y",
+        "reverseXAxis": "Inverti l’asse X",
+        "reverseYAxis": "Inverti l’asse Y",
         "showLegend": "Mostra la legenda",
-        "showWholePeriod": "Mostra l'intero periodo",
+        "showWholePeriod": "Mostra l’intero periodo",
         "smoothLine": "Linea smussata",
         "useGroupColors": "Usa i colori delle opzioni"
       },
@@ -2712,7 +2712,7 @@
       "paginationRange": "{from}-{to} di {total}",
       "previousPage": "Pagina precedente",
       "rowsPerPage": "Righe per pagina",
-      "search": "Cerca..."
+      "search": "Cerca…"
     },
     "themes": {
       "dark": "Scuro",
@@ -2729,10 +2729,10 @@
     }
   },
   "CompanyInvite": {
-    "cta": "Accetta l'invito",
+    "cta": "Accetta l’invito",
     "fallback": "Se il pulsante non funziona, copia e incolla questo link nel tuo browser: ",
-    "intro": "{inviterName} ti ha invitato a entrare nel suo team su Customermates. Fai clic sul pulsante qui sotto per accettare l'invito e creare il tuo account.",
-    "introNamed": "{inviterName} ti ha invitato a entrare in {workspace} su Customermates. Fai clic sul pulsante qui sotto per accettare l'invito e accedere o creare il tuo account.",
+    "intro": "{inviterName} ti ha invitato a entrare nel suo team su Customermates. Fai clic sul pulsante qui sotto per accettare l’invito e creare il tuo account.",
+    "introNamed": "{inviterName} ti ha invitato a entrare in {workspace} su Customermates. Fai clic sul pulsante qui sotto per accettare l’invito e accedere o creare il tuo account.",
     "preview": "{inviterName} ti ha invitato nel suo team su Customermates",
     "previewNamed": "{inviterName} ti ha invitato in {workspace} su Customermates",
     "subject": "Entra nel tuo team su Customermates",
@@ -2741,7 +2741,7 @@
   "CompanyInviteModal": {
     "description": "Condividi questo link con gli utenti che vuoi invitare nella tua azienda.",
     "expiresAt": "Scade il {date}.",
-    "generating": "Generazione del link...",
+    "generating": "Generazione del link…",
     "label": "Link di invito"
   },
   "CompanyUserModal": {
@@ -2752,9 +2752,9 @@
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Hai raggiunto il limite di account collegati per questo piano. Contattaci per il piano Enterprise con account illimitati.",
-    "agentChatDisabled": "L'assistente è temporaneamente non disponibile.",
-    "agentChatRequiresCloud": "L'assistente è disponibile su Customermates Cloud.",
-    "agentChatRequiresPlan": "L'assistente non è disponibile con il tuo piano attuale.",
+    "agentChatDisabled": "L’assistente è temporaneamente non disponibile.",
+    "agentChatRequiresCloud": "L’assistente è disponibile su Customermates Cloud.",
+    "agentChatRequiresPlan": "L’assistente non è disponibile con il tuo piano attuale.",
     "agentChatRequiresSubscription": "Mate richiede un abbonamento attivo o una prova non scaduta.",
     "alreadyExistsToastDescription": "Questo account è già collegato da un membro del tuo spazio di lavoro. Chiedigli di condividerlo con lo spazio di lavoro per evitare messaggi duplicati nella posta in arrivo.",
     "alreadyExistsToastTitle": "Account già collegato",
@@ -2765,7 +2765,7 @@
       "linkedinRecruiter": "LinkedIn (Classic e Recruiter)",
       "linkedinSalesNavigator": "LinkedIn (Classic e Sales Navigator)"
     },
-    "checkpointToastDescription": "Non è stato possibile completare la verifica di sicurezza. Riavvia il collegamento e contatta l'assistenza se il problema persiste.",
+    "checkpointToastDescription": "Non è stato possibile completare la verifica di sicurezza. Riavvia il collegamento e contatta l’assistenza se il problema persiste.",
     "checkpointToastTitle": "Verifica non riuscita",
     "connectAccount": "Collega un canale",
     "connectedAt": "Collegato",
@@ -2799,7 +2799,7 @@
       "plain": "Senza sottolineatura",
       "underlined": "Sottolineato"
     },
-    "emailLogoHint": "Usa l'URL HTTPS pubblico di un'immagine accessibile ai destinatari.",
+    "emailLogoHint": "Usa l’URL HTTPS pubblico di un’immagine accessibile ai destinatari.",
     "emailLogoPlaceholder": "https://example.com/logo.png",
     "emailLogoSize": "Dimensione del logo",
     "emailLogoSizes": {
@@ -2808,7 +2808,7 @@
       "small": "Piccolo"
     },
     "emailLogoUrl": "URL del logo",
-    "emailPreviewDescription": "L'aspetto si applica a tutta l'e-mail; la firma viene aggiunta sotto.",
+    "emailPreviewDescription": "L’aspetto si applica a tutta l’e-mail; la firma viene aggiunta sotto.",
     "emailPreviewLink": "Link di esempio",
     "emailPreviewSample": "Ecco come apparirà il testo della tua e-mail.",
     "emailPreviewTitle": "Anteprima",
@@ -2826,7 +2826,7 @@
     },
     "expiredLinkToastDescription": "Questo link di collegamento è scaduto. Generane uno nuovo da questa pagina e riprova.",
     "expiredLinkToastTitle": "Link scaduto",
-    "failedToastDescription": "Si è verificato un errore. Riprova o contatta l'assistenza se il problema persiste.",
+    "failedToastDescription": "Si è verificato un errore. Riprova o contatta l’assistenza se il problema persiste.",
     "failedToastTitle": "Collegamento del canale non riuscito",
     "folderHidden": "Nascosta",
     "folders": "Cartelle",
@@ -2847,13 +2847,13 @@
     "providerReasonUnavailable": "Il fornitore non ha indicato un motivo.",
     "reactivate": "Riattiva",
     "resync": "Risincronizza",
-    "resyncFailedDescription": "Non è stato possibile avviare la risincronizzazione. Riprova o contatta l'assistenza.",
+    "resyncFailedDescription": "Non è stato possibile avviare la risincronizzazione. Riprova o contatta l’assistenza.",
     "resyncFailedTitle": "Risincronizzazione non riuscita",
     "resyncStartedDescription": "Reimportazione della cronologia in background. Di solito richiede da 1 a 3 minuti.",
     "resyncStartedTitle": "Risincronizzazione avviata",
     "sharedAccountsRequiresBusiness": "Gli account condivisi richiedono il piano Business o superiore.",
     "sharedAccountsRequiresCloud": "Gli account condivisi sono disponibili su Customermates Cloud (piano Business o superiore).",
-    "sharedOffToast": "L'account è ora privato",
+    "sharedOffToast": "L’account è ora privato",
     "sharedOnToast": "Account condiviso con il tuo spazio di lavoro",
     "signatureTemplate": "Layout",
     "signatureTemplates": {
@@ -2876,12 +2876,12 @@
     "subTypeCalendar": "Calendario",
     "subTypeEmail": "E-mail",
     "syncing": "Sincronizzazione in background",
-    "syncingTooltip": "I messaggi, le e-mail e gli eventi del calendario di questo account vengono importati in background. Di solito richiede qualche minuto, fino a un'ora per gli account di grandi dimensioni. Puoi continuare a lavorare nel frattempo; le nuove attività compaiono non appena arrivano.",
+    "syncingTooltip": "I messaggi, le e-mail e gli eventi del calendario di questo account vengono importati in background. Di solito richiede qualche minuto, fino a un’ora per gli account di grandi dimensioni. Puoi continuare a lavorare nel frattempo; le nuove attività compaiono non appena arrivano.",
     "tabs": {
       "details": "Dettagli",
       "email": "E-mail",
       "foldersCount": "Cartelle {shown}/{total}",
-      "label": "Sezioni dell'account"
+      "label": "Sezioni dell’account"
     },
     "title": "Canali",
     "upgradeToBusinessForMoreAccounts": "Hai raggiunto il numero di account collegati incluso nel piano Pro. Passa a Business per collegarne altri.",
@@ -2892,10 +2892,10 @@
     "visibilityUpdateFailed": "Impossibile aggiornare la visibilità. Riprova."
   },
   "ConnectedApps": {
-    "disconnectAccountDescription": "{name} perde subito l'accesso a tutto il tuo account, in ogni spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l'accesso.",
-    "disconnectDescription": "{name} perde subito l'accesso a questo spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l'accesso.",
+    "disconnectAccountDescription": "{name} perde subito l’accesso a tutto il tuo account, in ogni spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l’accesso.",
+    "disconnectDescription": "{name} perde subito l’accesso a questo spazio di lavoro. Per usarla di nuovo, collegala ancora e approva l’accesso.",
     "disconnectTitle": "Scollegare questa app?",
-    "empty": "Nessuna app di IA è ancora collegata. Collega Claude, ChatGPT o un'altra app di IA per lavorare da lì con questo spazio di lavoro.",
+    "empty": "Nessuna app di IA è ancora collegata. Collega Claude, ChatGPT o un’altra app di IA per lavorare da lì con questo spazio di lavoro.",
     "toastDisconnected": "App scollegata"
   },
   "Connections": {
@@ -2987,14 +2987,14 @@
       "privacyAcknowledgement": "Ho letto l’<dataPrivacyLink>Informativa sulla privacy</dataPrivacyLink>.",
       "privacyAcknowledgementRequired": "Conferma di aver letto l’Informativa sulla privacy.",
       "submit": "Invia il messaggio",
-      "successBody": "Ti rispondo all'indirizzo che hai indicato, di solito entro 24 ore.",
+      "successBody": "Ti rispondo all’indirizzo che hai indicato, di solito entro 24 ore.",
       "successCta": "Invia un altro messaggio",
       "successTitle": "Grazie, messaggio ricevuto.",
       "successToast": "Grazie, messaggio ricevuto. Ti rispondo a breve."
     },
     "highlights": {
       "direct": {
-        "body": "Preferisci l'e-mail? Scrivi direttamente. La tua richiesta arriva nello stesso posto.",
+        "body": "Preferisci l’e-mail? Scrivi direttamente. La tua richiesta arriva nello stesso posto.",
         "title": "E-mail: mail@customermates.com"
       },
       "fast": {
@@ -3002,7 +3002,7 @@
         "title": "Risposta rapida"
       },
       "personal": {
-        "body": "Mandami la configurazione che usi oggi. Ti dirò cosa funziona direttamente e quando serve davvero un'integrazione separata.",
+        "body": "Mandami la configurazione che usi oggi. Ti dirò cosa funziona direttamente e quando serve davvero un’integrazione separata.",
         "title": "Parliamo del tuo workflow"
       }
     },
@@ -3078,7 +3078,7 @@
         "colors": "Colori",
         "showFilters": "Mostra il numero di attività e i filtri",
         "showOverall": "Mostra il totale",
-        "showSourceAndFilters": "Mostra l'origine e i filtri"
+        "showSourceAndFilters": "Mostra l’origine e i filtri"
       },
       "danger": {
         "deleteLabel": "Elimina il widget {name}"
@@ -3188,10 +3188,10 @@
     "recordImport": {
       "create": "Crea con gli ID esportati",
       "failed": "Impossibile importare i record. Controlla il file e le autorizzazioni.",
-      "fileHint": "Scegli un'esportazione JSON di Customermates per questo elenco.",
+      "fileHint": "Scegli un’esportazione JSON di Customermates per questo elenco.",
       "mode": "Modalità di importazione",
-      "ready": "{count, plural, one {# record} other {# record}} e {links, plural, one {# collegamento} other {# collegamenti}} sono pronti per l'importazione.",
-      "schemaMismatch": "La struttura dell'elenco è cambiata dopo l'esportazione.",
+      "ready": "{count, plural, one {# record} other {# record}} e {links, plural, one {# collegamento} other {# collegamenti}} sono pronti per l’importazione.",
+      "schemaMismatch": "La struttura dell’elenco è cambiata dopo l’esportazione.",
       "submit": "Importa record",
       "success": "{count, plural, one {# record importato} other {# record importati}}.",
       "title": "Importa record",
@@ -3212,10 +3212,10 @@
       "create": "Nuovi record",
       "created": "{count, plural, one {# record creato} other {# record creati}}",
       "createHint": "Ogni riga valida diventa un nuovo record.",
-      "duplicate": "Un'altra colonna compila già questo campo.",
+      "duplicate": "Un’altra colonna compila già questo campo.",
       "failed": "{count, plural, one {# riga non riuscita} other {# righe non riuscite}}",
       "fields": "Campi",
-      "fileHint": "Scegli una cartella di lavoro Excel (.xlsx), un file CSV o un'esportazione JSON di Customermates per questo elenco.",
+      "fileHint": "Scegli una cartella di lavoro Excel (.xlsx), un file CSV o un’esportazione JSON di Customermates per questo elenco.",
       "importing": "{processed} di {total} righe elaborate",
       "importProgress": "Righe elaborate",
       "issues": {
@@ -3223,7 +3223,7 @@
         "ambiguousMember": "Più membri corrispondono a «{value}».",
         "ambiguousRecord": "Più record si chiamano «{value}».",
         "currencyMismatch": "«{value}» usa una valuta diversa da quella del campo.",
-        "duplicateMatch": "Un'altra riga aggiorna già lo stesso record.",
+        "duplicateMatch": "Un’altra riga aggiorna già lo stesso record.",
         "fileNotImportable": "I file non si possono importare da un foglio di calcolo. Caricali invece nel record.",
         "invalidBoolean": "«{value}» non è né sì né no.",
         "invalidChannel": "«{value}» non è un indirizzo email, un numero di telefono né un link a un profilo.",
@@ -3233,14 +3233,14 @@
         "invalidUrl": "«{value}» non è un indirizzo web che inizia con http:// o https://.",
         "invalidValue": "«{value}» non è un valore valido.",
         "lookupUnavailable": "Impossibile verificare «{value}» perché la ricerca non è riuscita.",
-        "missingMatchValue": "La colonna usata per l'abbinamento è vuota.",
+        "missingMatchValue": "La colonna usata per l’abbinamento è vuota.",
         "noMatch": "Nessun record esistente corrisponde a questa riga.",
         "required": "{value} è obbligatorio.",
         "restricted": "Non puoi leggere tutti i campi del record corrispondente.",
         "tooManyValues": "Una cella può contenere al massimo 100 valori.",
         "unknownCountry": "«{value}» non è un paese.",
         "unknownMember": "Nessun membro corrisponde a «{value}».",
-        "unknownOption": "«{value}» non è un'opzione di questo campo.",
+        "unknownOption": "«{value}» non è un’opzione di questo campo.",
         "unknownRecord": "Nessun record collegato si chiama «{value}»."
       },
       "lookupFailed": "Impossibile caricare i record esistenti. Chiudi la finestra e riprova.",
@@ -3250,7 +3250,7 @@
       "moreFailures": "{count, plural, one {# altra riga non riuscita non è mostrata} other {Altre # righe non riuscite non sono mostrate}}.",
       "moreWarnings": "{count, plural, one {# altra riga con un avviso sull’indirizzo non è mostrata} other {Altre # righe con avvisi sull’indirizzo non sono mostrate}}.",
       "next": "Avanti",
-      "noMatchColumn": "Abbina l'ID record o un campo di testo, URL o numero per trovare i record esistenti.",
+      "noMatchColumn": "Abbina l’ID record o un campo di testo, URL o numero per trovare i record esistenti.",
       "other": "Altro",
       "previewHint": "{count, plural, =0 {Le prime {rows} righe non hanno problemi.} one {# delle prime {rows} righe ha un problema.} other {# delle prime {rows} righe hanno problemi.}} Le righe con problemi non vengono importate.",
       "problems": {
@@ -3272,10 +3272,10 @@
         "file": "Scegli il foglio",
         "mapping": "Abbina le colonne",
         "mode": "Crea o aggiorna",
-        "preview": "Controlla l'anteprima",
+        "preview": "Controlla l’anteprima",
         "result": "Importa le righe"
       },
-      "stepsLabel": "Passaggi dell'importazione",
+      "stepsLabel": "Passaggi dell’importazione",
       "update": "Record esistenti",
       "updated": "{count, plural, one {# record aggiornato} other {# record aggiornati}}",
       "warned": "{count, plural, one {# riga importata con un avviso sull’indirizzo} other {# righe importate con avvisi sull’indirizzo}}"
@@ -3453,8 +3453,8 @@
     "copyMcpCommand": "Copia il comando MCP",
     "copyMcpConfig": "Copia la configurazione MCP",
     "copyPage": "Copia la pagina",
-    "englishOnlyAlert": "La documentazione tecnica degli endpoint dell'API è disponibile solo in inglese, perché richiede una terminologia tecnica precisa e coerenza con gli standard del settore.",
-    "liveDataAlert": "Le operazioni eseguite nell'area di prova dell'API modificano i tuoi dati reali.",
+    "englishOnlyAlert": "La documentazione tecnica degli endpoint dell’API è disponibile solo in inglese, perché richiede una terminologia tecnica precisa e coerenza con gli standard del settore.",
+    "liveDataAlert": "Le operazioni eseguite nell’area di prova dell’API modificano i tuoi dati reali.",
     "markdownCopied": "Pagina copiata negli appunti.",
     "mcpCommandCopied": "Comando MCP copiato negli appunti.",
     "mcpConfigCopied": "Configurazione MCP copiata negli appunti.",
@@ -3477,7 +3477,7 @@
     "appCalendar": "Calendario",
     "appCompany": "Azienda",
     "appDashboard": "Dashboard",
-    "appGuide": "Guida all'applicazione",
+    "appGuide": "Guida all’applicazione",
     "appInbox": "Posta in arrivo",
     "appOnboarding": "Procedura di configurazione",
     "appProfile": "Profilo",
@@ -3526,14 +3526,14 @@
     "heading2": "Titolo 2",
     "heading3": "Titolo 3",
     "image": "Immagine",
-    "imageUrlPrompt": "Inserisci l'URL dell'immagine",
+    "imageUrlPrompt": "Inserisci l’URL dell’immagine",
     "italic": "Corsivo",
     "link": "Link",
     "loadRemoteImage": "Carica immagine da {host}",
     "noResults": "Nessun risultato",
     "normalText": "Testo normale",
     "numberedList": "Elenco numerato",
-    "placeholder": "Digita '/' per i comandi...",
+    "placeholder": "Digita / per i comandi…",
     "removeLink": "Rimuovi il link",
     "strikethrough": "Barrato",
     "table": "Tabella",
@@ -3544,7 +3544,7 @@
     "tableDeleteRow": "Elimina riga",
     "taskList": "Elenco di attività",
     "underline": "Sottolineato",
-    "urlPlaceholder": "Inserisci un URL..."
+    "urlPlaceholder": "Inserisci un URL…"
   },
   "EditorTabs": {
     "invalid": "Contiene errori"
@@ -3552,13 +3552,13 @@
   "EmailCode": {
     "errors": {
       "expired": "Il codice è scaduto. Richiedine uno nuovo.",
-      "invalid": "Il codice non è corretto. Controlla l'e-mail più recente e riprova.",
+      "invalid": "Il codice non è corretto. Controlla l’e-mail più recente e riprova.",
       "signedOut": "La tua sessione è terminata. Accedi di nuovo per confermare il tuo indirizzo e-mail.",
       "tooManyAttempts": "Troppi tentativi errati. Richiedi un nuovo codice."
     },
     "hint": "6 cifre, valido per {minutes} minuti.",
     "label": "Codice di conferma",
-    "rateLimited": "Sono stati richiesti troppi codici per questo indirizzo. Attendi un'ora e riprova.",
+    "rateLimited": "Sono stati richiesti troppi codici per questo indirizzo. Attendi un’ora e riprova.",
     "resend": "Invia un nuovo codice",
     "resendIn": "Nuovo codice tra {seconds} s",
     "sent": "Abbiamo inviato un nuovo codice a {email}.",
@@ -3576,11 +3576,11 @@
   },
   "EntityChannels": {
     "addChannel": {
-      "addAs": "Aggiungi \"{value}\" come {provider}",
+      "addAs": "Aggiungi «{value}» come {provider}",
       "addAsLabel": "Aggiungi come",
       "noResults": "Nessuna corrispondenza.",
       "searching": "Ricerca…",
-      "searchPlaceholder": "Cerca o incolla un'e-mail, un numero di telefono o un account social…",
+      "searchPlaceholder": "Cerca o incolla un’e-mail, un numero di telefono o un account social…",
       "sourceConversations": "Dalle tue conversazioni",
       "sourceLookup": "Trovato tramite ricerca",
       "trigger": "Aggiungi telefono, e-mail o profilo"
@@ -3621,7 +3621,7 @@
     "unpinField": "Togli {field} dalla panoramica"
   },
   "EntityTimeline": {
-    "detailDescription": "Dettagli dell'attività e contesto dei record collegati.",
+    "detailDescription": "Dettagli dell’attività e contesto dei record collegati.",
     "error": "Non è stato possibile caricare le attività.",
     "loadOlder": "Carica elementi precedenti",
     "moreRecords": "+{count} altri",
@@ -3638,7 +3638,7 @@
   "ErrorCard": {
     "contactSupport": "Riprova. Se il problema persiste, contatta l’assistenza.",
     "ctaLabel": "Torna alla home",
-    "demoModeError": "Il salvataggio, l'eliminazione e la modifica dei dati non sono disponibili in modalità demo. <link>Inizia gratuitamente</link> per accedere a tutte le funzionalità.",
+    "demoModeError": "Il salvataggio, l’eliminazione e la modifica dei dati non sono disponibili in modalità demo. <link>Inizia gratuitamente</link> per accedere a tutte le funzionalità.",
     "invalidInviteLink": "Il link di invito che hai usato non è valido o potrebbe essere stato alterato. Contatta il tuo amministratore per richiedere un nuovo link valido e proseguire con la registrazione.",
     "invalidOnboardingIntent": "Questo link di configurazione non è valido. Torna alla configurazione o riapri il link di invito originale.",
     "inviteLinkExpired": "Il link di invito che hai provato a usare è scaduto e non può più essere utilizzato. Contatta il tuo amministratore e chiedigli di generarne uno nuovo per completare la configurazione del tuo account.",
@@ -3722,9 +3722,9 @@
     "hintAskMate": "Chiedi a Mate",
     "hintNavigate": "Naviga",
     "hintOpen": "Apri",
-    "loading": "Ricerca...",
+    "loading": "Ricerca…",
     "noResults": "Nessun risultato",
-    "placeholder": "Cerca...",
+    "placeholder": "Cerca…",
     "staleItem": "Questo elemento non esiste più ed è stato rimosso dagli elementi recenti."
   },
   "HomepageIntegrations": {
@@ -3758,27 +3758,27 @@
     "attachmentSticker": "Adesivo",
     "attachmentUnavailable": "Allegato non disponibile",
     "attachmentUnknown": "Non supportato",
-    "attachmentUnsupported": "Questo tipo di messaggio non è supportato qui. Aprilo nell'app nativa.",
+    "attachmentUnsupported": "Questo tipo di messaggio non è supportato qui. Aprilo nell’app nativa.",
     "compose": {
       "attachFiles": "Allega file",
-      "attachRemove": "Rimuovi l'allegato",
+      "attachRemove": "Rimuovi l’allegato",
       "attachTooLarge": "Gli allegati superano il limite di {max}",
       "bccLabel": "Ccn",
       "ccBccToggle": "Cc/Ccn",
       "ccLabel": "Cc",
-      "createContact": "Crea \"{query}\"",
+      "createContact": "Crea «{query}»",
       "draftAttachmentsUnsupported": "Rimuovi gli allegati prima di salvare questa bozza.",
-      "draftChangedNotice": "Questa bozza è cambiata dopo che l'hai aperta. Il tuo testo è ancora qui: carica la versione più recente o invia la tua.",
+      "draftChangedNotice": "Questa bozza è cambiata dopo che l’hai aperta. Il tuo testo è ancora qui: carica la versione più recente o invia la tua.",
       "draftDiscardFailed": "Impossibile scartare la bozza",
       "draftEdit": "Modifica",
       "draftSaved": "Bozza salvata. La trovi nella posta in arrivo.",
       "draftSendNow": "Invia la bozza",
       "draftSentEarlier": "Questa bozza è già stata inviata. Non è stato reinviato nulla.",
-      "emailContent": "Contenuto dell'e-mail",
+      "emailContent": "Contenuto dell’e-mail",
       "emojiPicker": "Inserisci un’emoji",
       "from": "Da",
       "inmailSignaturePlaceholder": "Firma",
-      "inmailSubjectPlaceholder": "Oggetto dell'InMail",
+      "inmailSubjectPlaceholder": "Oggetto dell’InMail",
       "loadLatestDraft": "Carica la versione più recente",
       "loadRemoteImages": "Carica le immagini remote",
       "messageSent": "Messaggio inviato.",
@@ -3795,10 +3795,10 @@
       "sendStarted": "Invio del messaggio",
       "subjectPlaceholder": "Oggetto",
       "toLabel": "A",
-      "typeMessage": "Scrivi un messaggio...",
+      "typeMessage": "Scrivi un messaggio…",
       "unnamed": "Senza nome",
       "updateDraft": "Aggiorna la bozza",
-      "writeReply": "Scrivi una risposta..."
+      "writeReply": "Scrivi una risposta…"
     },
     "conversationRegion": "Conversazione",
     "copyAddress": "Copia {address}",
@@ -3835,9 +3835,9 @@
       "movedHidden": "Spostato in {folder}. Non appare più nella tua posta in arrivo.",
       "moveMessage": "Sposta questa e-mail in…",
       "moveNothing": "Niente da spostare in {folder}.",
-      "movePartial": "Parte di questa conversazione è stata spostata in {folder}. {failed} messaggio/i non è stato possibile spostarli.",
+      "movePartial": "Parte di questa conversazione è stata spostata in {folder}. Messaggi che non è stato possibile spostare: {failed}.",
       "moveRateLimited": "Archiviazione in {folder} interrotta perché il provider limita le richieste. Riprova il resto {retryAfter, select, later {più tardi} other {{retryAfter}}}.",
-      "moveStopped": "{moved} email spostate in {folder}, poi interrotto: {reason}"
+      "moveStopped": "E-mail spostate in {folder}: {moved}. Poi l’operazione si è interrotta: {reason}"
     },
     "groupThread": "Gruppo ({count, plural, one {# membro} other {# membri}})",
     "hideQuotedText": "Nascondi il testo citato",
@@ -3872,7 +3872,7 @@
     "previewVoice": "🎙️ Messaggio vocale",
     "rateLimited": "Questo canale ha raggiunto il limite di frequenza. Puoi riprovare {retryAfter, select, later {più tardi} other {{retryAfter}}}.",
     "refreshDone": "Posta in arrivo aggiornata.",
-    "refreshNeedsReconnect": "{count, plural, one {# canale deve} other {# canali devono}} essere ricollegati prima di potersi sincronizzare. Apri Canali e calendari per ricollegarli.",
+    "refreshNeedsReconnect": "{count, plural, one {# canale deve essere ricollegato} other {# canali devono essere ricollegati}} prima di potersi sincronizzare. Apri Connessioni per ripristinare il collegamento.",
     "refreshPartial": "{count, plural, one {Non è stato possibile aggiornare # canale} other {Non è stato possibile aggiornare # canali}}. La posta in arrivo mostra l’ultima sincronizzazione.",
     "refreshRateLimited": "Alcuni canali hanno raggiunto il limite di frequenza. Riprova tra qualche minuto.",
     "resyncThread": "Risincronizza la conversazione",
@@ -3921,7 +3921,7 @@
     "deleted": "Webhook in entrata eliminato",
     "deliveries": "Consegne",
     "deliveriesTitle": "Consegne di {name}",
-    "emptyBody": "Crea un endpoint per una lista, mappa i campi del corpo JSON e incolla l'indirizzo nell'altro sistema.",
+    "emptyBody": "Crea un endpoint per una lista, mappa i campi del corpo JSON e incolla l’indirizzo nell’altro sistema.",
     "emptyTitle": "Ancora nessun webhook in entrata",
     "enabled": "Accetta richieste",
     "field": "Campo",
@@ -3953,27 +3953,27 @@
     "previewRefused": "Verrebbe rifiutata",
     "previewUpdate": "Aggiornerebbe il record corrispondente",
     "removeRow": "Rimuovi campo",
-    "rotate": "Sostituisci l'indirizzo segreto",
-    "rotated": "Indirizzo sostituito. Aggiornalo nell'altro sistema.",
+    "rotate": "Sostituisci l’indirizzo segreto",
+    "rotated": "Indirizzo sostituito. Aggiornalo nell’altro sistema.",
     "sample": "Corpo di esempio (JSON)",
-    "sampleInvalid": "L'esempio non è un oggetto JSON valido.",
+    "sampleInvalid": "L’esempio non è un oggetto JSON valido.",
     "saved": "Webhook in entrata salvato",
     "security": "Verifica della firma",
     "signatureHeader": "Header della firma",
-    "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questo header t=…,v1=…: l'ora Unix in secondi e l'HMAC-SHA256 esadecimale di quell'ora, un punto e il corpo grezzo. Le richieste firmate più di 5 minuti prima o dopo l'ora del server vengono rifiutate, così come i corpi oltre 256 KB.",
+    "signatureHelp": "Con un segreto di firma, ogni richiesta deve inviare in questo header t=…,v1=…: l’ora Unix in secondi e l’HMAC-SHA256 esadecimale di quell’ora, un punto e il corpo grezzo. Le richieste firmate più di 5 minuti prima o dopo l’ora del server vengono rifiutate, così come i corpi oltre 256 KB.",
     "signingSecret": "Segreto di firma (facoltativo)",
-    "test": "Salva e prova con l'esempio",
+    "test": "Salva e prova con l’esempio",
     "title": "Webhook in entrata",
     "trial": "Prova con un esempio",
     "url": "Indirizzo segreto",
-    "urlAfterSave": "L'indirizzo segreto compare dopo il salvataggio."
+    "urlAfterSave": "L’indirizzo segreto compare dopo il salvataggio."
   },
   "InvitationCard": {
     "inviter": "Invito da {inviterName}",
     "joinAction": "Continua",
-    "joinBody": "Completa il tuo profilo e richiedi l'accesso. Un amministratore deve approvarti prima che tu possa entrare nello spazio di lavoro.",
-    "joinSubtitle": "Hai effettuato l'accesso come {email}",
-    "joinTitle": "Accetta l'invito",
+    "joinBody": "Completa il tuo profilo e richiedi l’accesso. Un amministratore deve approvarti prima che tu possa entrare nello spazio di lavoro.",
+    "joinSubtitle": "Hai effettuato l’accesso come {email}",
+    "joinTitle": "Accetta l’invito",
     "joinTitleNamed": "Unisciti a {workspace}"
   },
   "JoinWorkspace": {
@@ -3987,7 +3987,7 @@
         "title": "Completa il tuo profilo"
       },
       "open": {
-        "body": "Usa in questo browser il link ricevuto nell'e-mail di invito o un link di invito condiviso direttamente.",
+        "body": "Usa in questo browser il link ricevuto nell’e-mail di invito o un link di invito condiviso direttamente.",
         "title": "Apri il link di invito"
       },
       "request": {
@@ -4033,7 +4033,7 @@
     "searchLabel": "Cerca scorciatoie",
     "searchPlaceholder": "Cerca scorciatoie…",
     "singleKey": {
-      "description": "C, /, V, ? e le sequenze G. Disattivale se usi l'input vocale o premi tasti per errore.",
+      "description": "C, /, V, ? e le sequenze G. Disattivale se usi l’input vocale o premi tasti per errore.",
       "label": "Scorciatoie a tasto singolo"
     },
     "then": "poi",
@@ -4105,7 +4105,7 @@
     "title": "Documenti legali aggiornati"
   },
   "Loading": {
-    "text": "Caricamento..."
+    "text": "Caricamento…"
   },
   "MagicLinkEmail": {
     "cta": "Accedi a Customermates",
@@ -4133,7 +4133,7 @@
       "messaging": "Inviare messaggi ed email tramite i tuoi account collegati"
     },
     "approve": "Approva",
-    "body": "{client} sta chiedendo l'accesso al tuo account Customermates. Approva solo se hai avviato tu questo collegamento.",
+    "body": "{client} sta chiedendo l’accesso al tuo account Customermates. Approva solo se hai avviato tu questo collegamento.",
     "deny": "Rifiuta",
     "destination": "Destinazione del collegamento: {host}",
     "error": "Qualcosa è andato storto. Riprova oppure riavvia il collegamento dal tuo client.",
@@ -4146,15 +4146,15 @@
     "subtitle": "{client} vuole collegarsi al tuo account."
   },
   "McpConsentWorkspace": {
-    "accountHint": "{client} sceglie lo spazio di lavoro per ogni richiesta. Se lasci uno spazio di lavoro o ne vieni rimosso, {client} perde l'accesso a quello spazio.",
+    "accountHint": "{client} sceglie lo spazio di lavoro per ogni richiesta. Se lasci uno spazio di lavoro o ne vieni rimosso, {client} perde l’accesso a quello spazio.",
     "accountTitle": "Consenti a {client} di usare il tuo account Customermates",
     "fixed": {
       "hint": "Questo vecchio URL di connessione accede solo a {workspace}. Le connessioni aggiunte da Impostazioni → Chiavi API e connettori accedono a tutti i tuoi spazi di lavoro.",
-      "notMember": "Questo URL MCP appartiene a uno spazio di lavoro di cui non fai parte. Accedi con l'account che usi lì oppure ricollegati con l'URL di Impostazioni → Chiavi API e connettori.",
+      "notMember": "Questo URL MCP appartiene a uno spazio di lavoro di cui non fai parte. Accedi con l’account che usi lì oppure ricollegati con l’URL di Impostazioni → Chiavi API e connettori.",
       "unavailable": {
         "inactive": "Il tuo accesso a {workspace} è disattivato. Chiedi a un amministratore dello spazio di lavoro di riattivarlo.",
-        "pending": "La tua richiesta di unirti a {workspace} è ancora in attesa di approvazione. Collegati di nuovo quando un amministratore l'avrà approvata.",
-        "permission": "Il tuo ruolo in {workspace} non consente connessioni MCP. La connessione tramite MCP richiede l'accesso in lettura Tutti su API e webhook. Chiedilo a un amministratore dello spazio di lavoro.",
+        "pending": "La tua richiesta di unirti a {workspace} è ancora in attesa di approvazione. Collegati di nuovo quando un amministratore l’avrà approvata.",
+        "permission": "Il tuo ruolo in {workspace} non consente connessioni MCP. La connessione tramite MCP richiede l’accesso in lettura Tutti su API e webhook. Chiedilo a un amministratore dello spazio di lavoro.",
         "plan": "{workspace} non ha un abbonamento attivo. Collegati di nuovo quando avrà un piano.",
         "terms": "Prima di collegare {workspace} devi accettare le nuove condizioni. Apri Customermates, accettale e poi collegati di nuovo."
       }
@@ -4166,7 +4166,7 @@
     "titleNamed": "Collega {client} a {workspace}",
     "unavailable": {
       "inactive": "Il tuo accesso è disattivato",
-      "permission": "Il tuo ruolo non ha accesso all'API",
+      "permission": "Il tuo ruolo non ha accesso all’API",
       "plan": "Nessun abbonamento attivo",
       "terms": "Le nuove condizioni devono essere accettate"
     },
@@ -4175,10 +4175,10 @@
   "MemberRemoval": {
     "action": "Rimuovi dallo spazio di lavoro",
     "blocked": {
-      "lastAdmin": "{name} è l'unico amministratore attivo di questo spazio di lavoro. Rendi prima amministratore un altro membro attivo.",
+      "lastAdmin": "{name} è l’unico amministratore attivo di questo spazio di lavoro. Rendi prima amministratore un altro membro attivo.",
       "platformOperator": "Questo è l’unico account attivo dell’ultimo operatore della piattaforma Customermates, quindi non può uscire né essere rimosso qui. Contatta il supporto Customermates."
     },
-    "confirmDescription": "{name} perde l'accesso a questo spazio di lavoro su tutti i dispositivi.",
+    "confirmDescription": "{name} perde l’accesso a questo spazio di lavoro su tutti i dispositivi.",
     "confirmTitle": "Rimuovere {name} da {workspace}?",
     "consequences": {
       "channels": "Le caselle email e gli account LinkedIn collegati qui vengono scollegati.",
@@ -4376,7 +4376,7 @@
     },
     "footnote": "Non viene creato alcuno spazio di lavoro finché non scegli Crea e completi il tuo profilo.",
     "join": {
-      "description": "Entra in un team che usa già Customermates. Avrai bisogno dell'invito di un amministratore.",
+      "description": "Entra in un team che usa già Customermates. Avrai bisogno dell’invito di un amministratore.",
       "note": "Non verrà creato alcuno spazio di lavoro",
       "title": "Entra in uno spazio di lavoro esistente"
     },
@@ -4433,17 +4433,17 @@
     "ai": {
       "app": {
         "grok": {
-          "botSteps": "Grok Bot: in Connect apps scegli Add a custom connector, poi Remote HTTPS, e incolla l'URL come Server URL. Aggiungi l'header HTTP x-api-key con una chiave API standard dalla pagina Chiavi API.",
+          "botSteps": "Grok Bot: in Connect apps scegli Add a custom connector, poi Remote HTTPS, e incolla l’URL come Server URL. Aggiungi l’header HTTP x-api-key con una chiave API standard dalla pagina Chiavi API.",
           "description": "La chat di Grok accede a Customermates con OAuth, quindi non serve una chiave API.",
-          "steps": "Apri grok.com/connectors, fai clic su New Connector, scegli Custom e incolla l'URL. Accedi a Customermates e approva l'accesso. Su Grok Business o Enterprise, prima un amministratore del team aggiunge il connettore nella console xAI.",
+          "steps": "Apri grok.com/connectors, fai clic su New Connector, scegli Custom e incolla l’URL. Accedi a Customermates e approva l’accesso. Su Grok Business o Enterprise, prima un amministratore del team aggiunge il connettore nella console xAI.",
           "title": "Aggiungi Customermates come connettore personalizzato in Grok"
         },
         "langdock": {
           "description": "Langdock accede a Customermates con OAuth, quindi non serve una chiave API.",
-          "steps": "In Langdock aggiungi un'integrazione MCP e incolla l'URL. Come metodo di autenticazione scegli OAuth 2.0 (Dynamic Client Registration), salva, poi connetti, accedi a Customermates e approva l'accesso.",
+          "steps": "In Langdock aggiungi un’integrazione MCP e incolla l’URL. Come metodo di autenticazione scegli OAuth 2.0 (Dynamic Client Registration), salva, poi connetti, accedi a Customermates e approva l’accesso.",
           "title": "Aggiungi Customermates come integrazione MCP in Langdock"
         },
-        "subtitle": "Aggiungi Customermates a {provider} con l'URL di questo spazio di lavoro e accedi."
+        "subtitle": "Aggiungi Customermates a {provider} con l’URL di questo spazio di lavoro e accedi."
       },
       "captions": {
         "claude": "App Claude, web o Claude Code",
@@ -4624,7 +4624,7 @@
       "linkFailed": "Impossibile creare il link di invito.",
       "loadingLink": "Generazione del link…",
       "send": "Invia gli inviti",
-      "sendFailed": "{failed, plural, one {Non è stato possibile inviare l'invito.} other {Non è stato possibile inviare i # inviti.}}",
+      "sendFailed": "{failed, plural, one {Non è stato possibile inviare l’invito.} other {Non è stato possibile inviare i # inviti.}}",
       "sendFailedDescription": "Il servizio e-mail non li ha accettati. Condividi invece il link di invito.",
       "sendPartlyFailed": "{sent, plural, one {# invito inviato} other {# inviti inviati}}, {failed, plural, one {# non è stato inviato.} other {# non sono stati inviati.}}",
       "sentSuccess": "{count, plural, one {# invito inviato.} other {# inviti inviati.}}",
@@ -4720,7 +4720,7 @@
         "workspaceDelete": "Spazio di lavoro eliminato",
         "workspaceListRead": "Elenco degli spazi di lavoro letto",
         "workspaceRead": "Dettagli dello spazio di lavoro letti",
-        "workspaceTagsUpdate": "Etichette dell'area di lavoro aggiornate"
+        "workspaceTagsUpdate": "Etichette dell’area di lavoro aggiornate"
       },
       "source": {
         "operator": "Operatore",
@@ -4730,14 +4730,14 @@
   },
   "OperatorConsole": {
     "confirm": {
-      "allowance": "Impostare l'allocazione Enterprise di {name} su {value} crediti per utente? Si applica all'intero spazio di lavoro.",
-      "changes": "Salvare queste modifiche per {name}? Si applicano all'intera area di lavoro.",
-      "fileStorage": "Impostare lo spazio file Enterprise di {name} su {value} GB per utente? Si applica all'intero spazio di lavoro.",
+      "allowance": "Impostare l’allocazione Enterprise di {name} su {value} crediti per utente? Si applica all’intero spazio di lavoro.",
+      "changes": "Salvare queste modifiche per {name}? Si applicano all’intera area di lavoro.",
+      "fileStorage": "Impostare lo spazio file Enterprise di {name} su {value} GB per utente? Si applica all’intero spazio di lavoro.",
       "plan": "Impostare il piano di {name} su {value}? Si applica all’intero spazio di lavoro.",
       "subscription": "Impostare lo stato dell’abbonamento di {name} su {value}? Si applica all’intero spazio di lavoro e non contatta alcun fornitore di fatturazione.",
-      "tags": "Impostare le etichette di {name} su {value}? Si applica all'intera area di lavoro.",
-      "tagsCleared": "Rimuovere tutte le etichette da {name}? Si applica all'intera area di lavoro.",
-      "terms": "Aggiornare le condizioni di abbonamento di {name}? Si applica all'intero spazio di lavoro.",
+      "tags": "Impostare le etichette di {name} su {value}? Si applica all’intera area di lavoro.",
+      "tagsCleared": "Rimuovere tutte le etichette da {name}? Si applica all’intera area di lavoro.",
+      "terms": "Aggiornare le condizioni di abbonamento di {name}? Si applica all’intero spazio di lavoro.",
       "termsClearingBilling": "Aggiornare le condizioni di {name} e scollegare il suo abbonamento di fatturazione? Il fornitore continua ad addebitare finché non lo annulli lì.",
       "title": "Conferma la modifica operatore"
     }
@@ -4752,7 +4752,7 @@
       "label": "Attivi in 7 giorni"
     },
     "adConversions": {
-      "description": "Clic sugli annunci che hanno prodotto una registrazione o un abbonamento a pagamento, filtrati su quelli ancora entro la scadenza di comunicazione di ciascuna piattaforma. Non è incluso nulla oltre all'identificatore di clic della piattaforma stessa: nessun nome, nessuna email, nessuna email con hash, nessun numero di telefono, nessun indirizzo IP e nessun user agent. Quell'identificatore è esso stesso un dato personale, perché la piattaforma può collegarlo all'annuncio che ti ha mostrato.",
+      "description": "Clic sugli annunci che hanno prodotto una registrazione o un abbonamento a pagamento, filtrati su quelli ancora entro la scadenza di comunicazione di ciascuna piattaforma. Non è incluso nulla oltre all’identificatore di clic della piattaforma stessa: nessun nome, nessuna email, nessuna email con hash, nessun numero di telefono, nessun indirizzo IP e nessun user agent. Quell’identificatore è esso stesso un dato personale, perché la piattaforma può collegarlo all’annuncio che ti ha mostrato.",
       "generate": "Genera esportazione conversioni",
       "googleAds": "CSV Google Ads",
       "label": "Conversioni pubblicitarie",
@@ -4764,7 +4764,7 @@
       "uploadIncomplete": "Al caricamento su Google Ads manca la configurazione: {names}. Non è stato inviato nulla.",
       "uploadNothing": "Nessuna conversione è in attesa di invio. Già inviate: {count}",
       "uploadRejected": "Google ha rifiutato {count} conversioni. Possono essere inviate di nuovo una volta corretta la causa.",
-      "uploadSubmitted": "Google ha ricevuto {count} conversioni da elaborare. Controlla l'importazione più tardi in Google Ads.",
+      "uploadSubmitted": "Google ha ricevuto {count} conversioni da elaborare. Controlla l’importazione più tardi in Google Ads.",
       "uploadUnavailable": "Non è stato possibile raggiungere Google per il caricamento. Non è stato inviato nulla; riprova più tardi.",
       "uploadValidated": "Solo verifica: Google ha controllato {count} conversioni e non ne ha importata nessuna.",
       "withoutColumnCount": "Conversioni Google escluse da questo file: {count}. Il loro clic portava un identificatore gbraid o wbraid, per cui il modello di caricamento di Google non ha una colonna. «Invia a Google Ads» le trasmette."
@@ -4832,7 +4832,7 @@
     },
     "deleted": "Eliminato il {date}",
     "deletedBeforeRecording": "Gli spazi di lavoro eliminati prima del {date} non sono inclusi; la loro cronologia non è stata registrata.",
-    "description": "Per mese di calendario in UTC. Ogni utente attivo in qualsiasi momento del mese conta come una postazione per l'intero mese. I canali sono conteggiati in base al numero massimo collegato contemporaneamente.",
+    "description": "Per mese di calendario in UTC. Ogni utente attivo in qualsiasi momento del mese conta come una postazione per l’intero mese. I canali sono conteggiati in base al numero massimo collegato contemporaneamente.",
     "empty": "In questo mese non esisteva alcuno spazio di lavoro.",
     "estimated": "Stimato",
     "export": "File CSV",
@@ -4911,7 +4911,7 @@
       "action": "Elimina spazio di lavoro",
       "confirmTitle": "Elimina definitivamente questo spazio di lavoro",
       "reasonLabel": "Motivo",
-      "warningDescription": "L'eliminazione di {name} rimuove definitivamente lo spazio di lavoro e {members, plural, =1 {il suo unico account membro} other {tutti i suoi # account membri}}, insieme a contatti, trattative, messaggi, credenziali di accesso e dati di fatturazione. I dati di utilizzo mensili restano conservati per la fatturazione, senza nomi, indirizzi email o identificativi degli account. L'operazione non è reversibile."
+      "warningDescription": "L’eliminazione di {name} rimuove definitivamente lo spazio di lavoro e {members, plural, =1 {il suo unico account membro} other {tutti i suoi # account membri}}, insieme a contatti, trattative, messaggi, credenziali di accesso e dati di fatturazione. I dati di utilizzo mensili restano conservati per la fatturazione, senza nomi, indirizzi email o identificativi degli account. Questa azione è irreversibile."
     },
     "emptyBody": "Modifica la ricerca o i filtri per ampliare l’elenco.",
     "emptyTitle": "Nessuna area corrisponde a questi filtri",
@@ -4943,7 +4943,7 @@
       }
     },
     "stats": {
-      "assistantConversations": "Chat dell'assistente",
+      "assistantConversations": "Chat dell’assistente",
       "connectedAccounts": "Account collegati",
       "lastActive": "Ultimo accesso",
       "lastActivity": "Ultima modifica registrata",
@@ -4955,10 +4955,10 @@
       "title": "Statistiche dello spazio"
     },
     "tags": {
-      "description": "Raggruppa le aree di lavoro per rivenditore o referente. Le etichette compaiono nell'elenco utenti e sono filtrabili in entrambi gli elenchi.",
+      "description": "Raggruppa le aree di lavoro per rivenditore o referente. Le etichette compaiono nell’elenco utenti e sono filtrabili in entrambi gli elenchi.",
       "label": "Etichette assegnate",
       "more": "+{count} altre",
-      "placeholder": "Digita un'etichetta e premi Invio",
+      "placeholder": "Digita un’etichetta e premi Invio",
       "suggestions": "Usate di recente",
       "title": "Etichette"
     },
@@ -5073,7 +5073,7 @@
   },
   "PlanPauseNotice": {
     "body": "Il tuo spazio di lavoro è passato al piano Free, che non include i team, quindi il tuo accesso è in pausa. Chiedi a {owner} di scegliere Starter per farti tornare.",
-    "bodyNamed": "Lo spazio di lavoro “{workspace}” è passato al piano Free, che non include i team, quindi il tuo accesso è in pausa. Chiedi a {owner} di scegliere Starter per farti tornare.",
+    "bodyNamed": "Lo spazio di lavoro «{workspace}» è passato al piano Free, che non include i team, quindi il tuo accesso è in pausa. Chiedi a {owner} di scegliere Starter per farti tornare.",
     "cta": "Apri Customermates",
     "greeting": "Ciao {firstName},",
     "kept": "Non viene eliminato nulla. I tuoi record e la tua cronologia restano nello spazio di lavoro e gli altri tuoi spazi di lavoro non cambiano.",
@@ -5081,7 +5081,7 @@
     "scheduleFallback": "Se il pulsante non funziona, copia e incolla questo link nel tuo browser: ",
     "signoff": "Cordiali saluti,\nBen",
     "subject": "Il tuo accesso è in pausa finché lo spazio di lavoro è sul piano Free",
-    "subjectNamed": "Il tuo accesso a “{workspace}” è in pausa",
+    "subjectNamed": "Il tuo accesso a «{workspace}» è in pausa",
     "title": "Accesso in pausa"
   },
   "PlanUsage": {
@@ -5159,7 +5159,7 @@
   },
   "PublicForm": {
     "afterSubmit": {
-      "add": "Aggiungi un'automazione",
+      "add": "Aggiungi un’automazione",
       "createRecord": "Crea un record in {list}",
       "noRules": "Nessuna automazione reagisce ancora a questo modulo.",
       "notify": "Avvisa {who}",
@@ -5179,7 +5179,7 @@
       "blockingFields": "La lista richiede {fields}, che un modulo non può chiedere. Assegnagli un valore predefinito o rendilo facoltativo. Fino ad allora i visitatori vedono il modulo come non disponibile e non può essere salvato.",
       "consentDefault": "Acconsento alla conservazione dei miei dati per rispondere alla mia richiesta.",
       "consentEnabled": "Chiedi il consenso",
-      "consentEvidence": "Ogni invio conserva come prova il testo del consenso, la sua versione, l'ora e un indirizzo IP sottoposto a hash.",
+      "consentEvidence": "Ogni invio conserva come prova il testo del consenso, la sua versione, l’ora e un indirizzo IP sottoposto a hash.",
       "consentOff": "Disattivato",
       "consentOn": "Attivo · rimanda alla tua informativa sulla privacy",
       "consentText": "Testo del consenso",
@@ -5191,13 +5191,13 @@
       "duplicateOpenRecord": "Apri il record esistente",
       "duplicatesIntro": "Negli ultimi 30 giorni {count, plural, one {# invio è arrivato} other {# invii sono arrivati}} da un indirizzo e-mail che ha già un record in questa lista. Non è stato creato un secondo record. Le risposte più recenti sono mostrate qui.",
       "duplicatesTitle": "Invii di persone già presenti nella lista",
-      "emailLabel": "Etichetta dell'e-mail",
+      "emailLabel": "Etichetta dell’e-mail",
       "embed": "Incorpora nel tuo sito",
       "embedShort": "Incorpora",
       "enabled": "Accetta invii",
-      "failedSubmissions": "Negli ultimi 30 giorni {count, plural, one {# invio non è stato salvato come record, il {date}} other {# invii non sono stati salvati come record, l'ultimo il {date}}}.",
+      "failedSubmissions": "Negli ultimi 30 giorni {count, plural, one {# invio non è stato salvato come record, il {date}} other {# invii non sono stati salvati come record, l’ultimo il {date}}}.",
       "helpText": "Testo di aiuto",
-      "incomplete": "Per salvare servono un titolo, l'etichetta del pulsante, un'etichetta per ogni domanda e un messaggio di conferma. Con il consenso attivo servono anche il testo del consenso e un link alla tua informativa sulla privacy.",
+      "incomplete": "Per salvare servono un titolo, l’etichetta del pulsante, un’etichetta per ogni domanda e un messaggio di conferma. Con il consenso attivo servono anche il testo del consenso e un link alla tua informativa sulla privacy.",
       "language": "Lingua",
       "languageAuto": "Il browser del visitatore",
       "loading": "Caricamento del modulo",
@@ -5264,7 +5264,7 @@
       "copyLink": "Copia il link del modulo",
       "description": "Le persone lo compilano da un link o sul tuo sito, e ogni risposta diventa un record di questo elenco.",
       "linkCopied": "Link del modulo copiato",
-      "loading": "Controllo del modulo …",
+      "loading": "Controllo del modulo…",
       "menu": "Modulo pubblico",
       "none": "Raccogli risposte da un link o dal tuo sito",
       "status": "{state, select, on {Attivo} other {Disattivo}} · {count, plural, one {# invio} other {# invii}}",
@@ -5284,11 +5284,11 @@
     "rateLimitedSubtitle": "Attendi un momento",
     "rateLimitedTitle": "Troppe richieste",
     "requiredLegend": "Obbligatorio",
-    "sendAnother": "Invia un'altra risposta",
+    "sendAnother": "Invia un’altra risposta",
     "sending": "Invio in corso…",
     "sentTitle": "Grazie",
     "toHome": "Vai a customermates.com",
-    "unavailableBody": "Il modulo potrebbe essere stato disattivato o il link contenere un errore. Chiedine uno nuovo a chi l'ha condiviso.",
+    "unavailableBody": "Il modulo potrebbe essere stato disattivato o il link contenere un errore. Chiedine uno nuovo a chi l’ha condiviso.",
     "unavailableSubtitle": "Questa pagina non può essere aperta",
     "unavailableTitle": "Modulo non disponibile"
   },
@@ -5305,7 +5305,7 @@
         "export": "Esporta qualsiasi lista in Excel o JSON",
         "share": "Condividile con un link come questo"
       },
-      "body": "Crea un'area di lavoro Customermates per scaricare {count, plural, =0 {liste come questa} one {questo record} other {questi # record}} in Excel o JSON.",
+      "body": "Crea un’area di lavoro Customermates per scaricare {count, plural, =0 {liste come questa} one {questo record} other {questi # record}} in Excel o JSON.",
       "cta": "Inizia la prova",
       "label": "Esporta",
       "title": "Scarica questa lista"
@@ -5320,7 +5320,7 @@
     "readOnly": "Sola lettura",
     "searchLabel": "Testo nelle colonne visibili",
     "toHome": "Vai a customermates.com",
-    "unavailableBody": "Il link potrebbe essere stato disattivato, essere scaduto o contenere un errore. Chiedine uno nuovo a chi l'ha condiviso.",
+    "unavailableBody": "Il link potrebbe essere stato disattivato, essere scaduto o contenere un errore. Chiedine uno nuovo a chi l’ha condiviso.",
     "unavailableSubtitle": "Questa pagina non può essere aperta",
     "unavailableTitle": "Link non disponibile",
     "upsell": {
@@ -5341,7 +5341,7 @@
     "types": "Tipi di record"
   },
   "RecordCalendarWidgets": {
-    "amountColumn": "Colonna dell'importo",
+    "amountColumn": "Colonna dell’importo",
     "countPerDay": "Record al giorno",
     "dayLabel": "{date}: {count, plural, =0 {nessun record} one {# record} other {# record}}",
     "dayLabelWithSum": "{date}: {count, plural, one {# record} other {# record}}, {sum}",
@@ -5413,10 +5413,10 @@
     "addRelationship": "Aggiungi relazione",
     "addressCheck": {
       "action": "Verifica indirizzo",
-      "checking": "Verifica dell'indirizzo in corso",
+      "checking": "Verifica dell’indirizzo in corso",
       "keep": "Mantieni come inserito",
       "suggestion": "Indirizzo suggerito",
-      "use": "Usa l'indirizzo suggerito"
+      "use": "Usa l’indirizzo suggerito"
     },
     "addressIssues": {
       "cityMismatch": "Questa città non corrisponde al codice postale {postalCode}.",
@@ -5505,7 +5505,7 @@
       "example": {
         "next": "Mostra un altro esempio",
         "none": "Aggiungi un record a questa lista per vedere un esempio.",
-        "restricted": "Non puoi vedere tutti i record usati, quindi non c'è un esempio.",
+        "restricted": "Non puoi vedere tutti i record usati, quindi non c’è un esempio.",
         "title": "Esempio",
         "unavailable": "Troppi record collegati per mostrare un esempio."
       },
@@ -5727,9 +5727,9 @@
     "directRelationship": "Relazione diretta",
     "disabled": "Disattivo",
     "duplicateFieldName": "Un altro campo di questa lista usa già questo nome, compresi i campi nel Cestino. Scegli un altro nome.",
-    "duplicateListName": "Un'altra lista usa già questo nome. I nomi delle liste devono essere univoci, senza distinzione tra maiuscole, accenti e spazi in eccesso.",
+    "duplicateListName": "Un’altra lista usa già questo nome. I nomi delle liste devono essere univoci, senza distinzione tra maiuscole, accenti e spazi in eccesso.",
     "duplicateOptionLabel": "Due opzioni di questo campo hanno la stessa etichetta. Le etichette delle opzioni devono essere univoche.",
-    "duplicateRelationshipLabel": "Un'altra relazione di questa lista usa già questa etichetta. Scegli un'altra etichetta.",
+    "duplicateRelationshipLabel": "Un’altra relazione di questa lista usa già questa etichetta. Scegli un’altra etichetta.",
     "edit": "Modifica",
     "editField": "Modifica campo",
     "editValue": "Modifica {field}",
@@ -6027,7 +6027,7 @@
       "labelRequired": "Inserisci un’etichetta.",
       "listRequired": "Scegli una lista da collegare.",
       "messagesHelp": "I messaggi provengono da record collegati con recapiti o da conversazioni collegate. I permessi su record e messaggi restano validi.",
-      "onDelete": "All'eliminazione",
+      "onDelete": "All’eliminazione",
       "otherList": "la lista collegata",
       "pathRequired": "Aggiungi almeno un passaggio di relazione.",
       "showMessagesOn": "Mostra i loro messaggi in {list}",
@@ -6061,9 +6061,9 @@
     "showInNavigation": "Mostra nella navigazione",
     "showLinkedRecords": "Mostra {field} in una tabella",
     "stagedValidation": "I dati esistenti verranno convalidati in background. Lo stato completo precedente rimane attivo finché la convalida e il ricalcolo non riescono.",
-    "staleControlConflict": "Un'impostazione è stata modificata altrove. Scegli quale versione usare prima di ripetere l'anteprima.",
+    "staleControlConflict": "Un’impostazione è stata modificata altrove. Scegli quale versione usare prima di ripetere l’anteprima.",
     "staleKeepDraft": "Mantieni la mia bozza",
-    "staleLoadLatest": "Carica l'ultima versione",
+    "staleLoadLatest": "Carica l’ultima versione",
     "staleRefresh": "Aggiorna il modello dati",
     "staleRefreshFailed": "Impossibile aggiornare il modello dati. La bozza è ancora disponibile; riprova.",
     "staleRefreshRequired": "Il modello dati è cambiato. Aggiornalo per continuare a modificare questa bozza.",
@@ -6136,9 +6136,9 @@
     "updatedAt": "Aggiornato il",
     "useChannelAvatar": "Usa la foto di un profilo social",
     "usedBy": {
-      "blocking": "Bloccherebbe l'eliminazione",
-      "blockingCount": "{count, plural, one {# bloccherebbe l'eliminazione} other {# bloccherebbero l'eliminazione}}",
-      "cleaned": "Ripulito all'eliminazione",
+      "blocking": "Bloccherebbe l’eliminazione",
+      "blockingCount": "{count, plural, one {# bloccherebbe l’eliminazione} other {# bloccherebbero l’eliminazione}}",
+      "cleaned": "Ripulito all’eliminazione",
       "cleanedCount": "{count, plural, one {# ripulito} other {# ripuliti}}",
       "layouts": "Rimosso anche da {count, plural, one {# layout} other {# layout}}.",
       "title": "Usato da"
@@ -6264,7 +6264,7 @@
   "RoutineAdministration": {
     "help": "Come amministratore aziendale, puoi sospendere o eliminare questa automazione, ma non puoi modificarla, testarla né eseguirla.",
     "pause": "Sospendi automazione",
-    "pauseConfirmation": "Sospendere “{name}”? Le esecuzioni in coda verranno ignorate.",
+    "pauseConfirmation": "Sospendere «{name}»? Le esecuzioni in coda verranno ignorate.",
     "pauseTitle": "Sospendi automazione",
     "title": "Controlli di amministrazione"
   },
@@ -6288,22 +6288,22 @@
         },
         "conditions": {
           "filters": "Il record deve inoltre corrispondere a tutti i filtri configurati.",
-          "filtersWithDeletion": "I filtri configurati si applicano ai record creati e modificati. I record eliminati usano l'istantanea di eliminazione e ignorano questi filtri.",
-          "ownerAccess": "Il proprietario dell’automazione deve essere ancora attivo e poter accedere all'account collegato o al record.",
+          "filtersWithDeletion": "I filtri configurati si applicano ai record creati e modificati. I record eliminati usano l’istantanea di eliminazione e ignorano questi filtri.",
+          "ownerAccess": "Il proprietario dell’automazione deve essere ancora attivo e poter accedere all’account collegato o al record.",
           "paused": "Attiva e salva questa automazione prima di generare un evento.",
           "suppression": "Gli eventi causati da un’automazione pianificata non attivano altre automazioni pianificate.",
-          "unsaved": "Salva prima queste modifiche. Fino ad allora, gli eventi usano l'ultima configurazione salvata.",
+          "unsaved": "Salva prima queste modifiche. Fino ad allora, gli eventi usano l’ultima configurazione salvata.",
           "watchedFields": "Per gli eventi di modifica, deve cambiare realmente almeno un campo monitorato: {fields}."
         },
         "description": "Le automazioni basate su eventi non possono essere avviate manualmente. Esegui una delle azioni reali seguenti per creare i dati evento necessari all’automazione.",
         "instructionsLabel": "Modi per attivare questa automazione"
       },
       "schedule": {
-        "activateFirst": "Attiva e salva l’automazione prima di usare Testa l'attivazione.",
+        "activateFirst": "Attiva e salva l’automazione prima di usare Testa l’attivazione.",
         "description": "Verrà eseguita con questa pianificazione:",
-        "ownerOnly": "Solo il proprietario dell’automazione può usare Testa l'attivazione. La pianificazione viene comunque eseguita automaticamente mentre l’automazione è attiva.",
-        "saveFirst": "Salva queste modifiche prima di usare Testa l'attivazione.",
-        "testNow": "Usa Testa l'attivazione per avviare subito un'esecuzione oppure attendi il prossimo orario pianificato."
+        "ownerOnly": "Solo il proprietario dell’automazione può usare Testa l’attivazione. La pianificazione viene comunque eseguita automaticamente mentre l’automazione è attiva.",
+        "saveFirst": "Salva queste modifiche prima di usare Testa l’attivazione.",
+        "testNow": "Usa Testa l’attivazione per avviare subito un’esecuzione oppure attendi il prossimo orario pianificato."
       },
       "title": "Nessuna esecuzione"
     },
@@ -6316,16 +6316,16 @@
     "ranAs": "Eseguita come {owner}",
     "readOnlyTitle": "Accesso in sola lettura",
     "reviewWikiProposals": "Rivedi",
-    "runDetails": "Dettagli dell'esecuzione",
+    "runDetails": "Dettagli dell’esecuzione",
     "runNoTranscript": "Non è disponibile alcuna trascrizione per questa esecuzione.",
-    "runQueued": "Questa esecuzione è in coda. La trascrizione apparirà quando l'assistente inizierà.",
+    "runQueued": "Questa esecuzione è in coda. La trascrizione apparirà quando l’assistente inizierà.",
     "runs": "Esecuzioni",
     "runsLoadErrorDescription": "Non è stato possibile caricare la cronologia delle esecuzioni. Riprova.",
     "runsLoadErrorTitle": "Impossibile caricare le esecuzioni",
     "runStarting": "Questa esecuzione sta iniziando. La trascrizione apparirà a breve.",
-    "testTrigger": "Testa l'attivazione",
+    "testTrigger": "Testa l’attivazione",
     "testTriggerEnableFirst": "Attiva questa automazione prima di testarla.",
-    "testTriggerEventUnavailable": "Le attivazioni basate su eventi richiedono dati reali. Genera un evento corrispondente nell'area di lavoro per testare questa automazione.",
+    "testTriggerEventUnavailable": "Le attivazioni basate su eventi richiedono dati reali. Genera un evento corrispondente nell’area di lavoro per testare questa automazione.",
     "testTriggerSaveFirst": "Salva le modifiche prima di testare questa automazione.",
     "testTriggerStarted": "Esecuzione di prova avviata.",
     "testTriggerWarning": "Esegui subito questa automazione. Utilizza i tuoi crediti IA e può svolgere le azioni indicate nelle istruzioni.",
@@ -6335,7 +6335,7 @@
     "triggerChangedFieldsMore": "e altri",
     "triggerRecord": "Record",
     "triggerThread": "Conversazione",
-    "usageShare": "{used} dell'utilizzo mensile di Mate",
+    "usageShare": "{used} dell’utilizzo mensile di Mate",
     "wikiProposals": "{count, plural, one {Proposta # modifica alla base di conoscenza da rivedere} other {Proposte # modifiche alla base di conoscenza da rivedere}}"
   },
   "RoutineModal": {
@@ -6371,7 +6371,7 @@
     "routineDisabled": "L’automazione era in pausa",
     "startAbandoned": "L’esecuzione è stata interrotta prima di iniziare",
     "startFailed": "Non è stato possibile avviare l’esecuzione",
-    "unknownFailure": "Non è stato possibile completare l'esecuzione"
+    "unknownFailure": "Non è stato possibile completare l’esecuzione"
   },
   "RoutineRunStatus": {
     "blocked": "Bloccata",
@@ -6383,15 +6383,15 @@
     "succeeded": "Riuscita"
   },
   "RoutineRunStopReason": {
-    "cancelled": "L'esecuzione è stata annullata.",
+    "cancelled": "L’esecuzione è stata annullata.",
     "contentFilter": "Il provider IA ha bloccato parte di questa esecuzione, quindi non sono state apportate ulteriori modifiche.",
-    "contextLimit": "L'esecuzione si è fermata perché il contesto superava il limite del provider del modello anche dopo la compattazione.",
-    "creditLimit": "L'esecuzione si è fermata perché i crediti Assistente disponibili sono terminati.",
-    "hostedAiUnavailable": "L'IA ospitata non era più disponibile prima che l'esecuzione potesse terminare.",
-    "policyBreach": "Il provider IA ha superato il budget di crediti riservato, quindi l'esecuzione è stata interrotta.",
-    "providerError": "Il provider IA ha restituito un errore prima che l'esecuzione potesse terminare.",
-    "runCreditLimit": "L'esecuzione si è fermata al suo limite di {share, number, percent} di una dotazione Starter per esecuzione.",
-    "turnError": "L'assistente non è riuscito a completare questa esecuzione."
+    "contextLimit": "L’esecuzione si è fermata perché il contesto superava il limite del provider del modello anche dopo la compattazione.",
+    "creditLimit": "L’esecuzione si è fermata perché i crediti Assistente disponibili sono terminati.",
+    "hostedAiUnavailable": "L’IA ospitata non era più disponibile prima che l’esecuzione potesse terminare.",
+    "policyBreach": "Il provider IA ha superato il budget di crediti riservato, quindi l’esecuzione è stata interrotta.",
+    "providerError": "Il provider IA ha restituito un errore prima che l’esecuzione potesse terminare.",
+    "runCreditLimit": "L’esecuzione si è fermata al suo limite di {share, number, percent} di una dotazione Starter per esecuzione.",
+    "turnError": "L’assistente non è riuscito a completare questa esecuzione."
   },
   "RoutinesCard": {
     "emptyBody": "Mate può lavorare mentre non ci sei. Per esempio: riassumere ogni mattina feriale ciò che è cambiato, oppure scrivere una email di ringraziamento quando qualcosa viene vinto.",
@@ -6459,7 +6459,7 @@
     "offlineSince": "Offline dal {date}",
     "owner": "Aggiunto da",
     "revoke": "Revoca",
-    "revokeDescription": "{name} non può più ritirare lavori, e i lavori che sta eseguendo o che lo attendono terminano come annullati. L’azione non si può annullare. Aggiungi un nuovo runner per collegare di nuovo la macchina.",
+    "revokeDescription": "{name} non può più ritirare lavori, e i lavori che sta eseguendo o che lo attendono terminano come annullati. Questa azione è irreversibile. Aggiungi un nuovo runner per collegare di nuovo la macchina.",
     "revokeTitle": "Revocare questo runner?",
     "sending": "Consenti invio",
     "sendingFor": "Consenti invio su {name}",
@@ -6487,7 +6487,7 @@
       "noCalendar": "Collega un calendario Google o Microsoft in Canali e calendari per pianificare riunioni."
     },
     "cancelAction": "Annulla riunione",
-    "cancelConfirmDescription": "Google o Outlook annulla la riunione per tutti i partecipanti e li avvisa. L’operazione non può essere annullata.",
+    "cancelConfirmDescription": "Google o Outlook annulla la riunione per tutti i partecipanti e li avvisa. Questa azione è irreversibile.",
     "cancelConfirmTitle": "Annullare questa riunione?",
     "cancelDone": "Riunione annullata",
     "created": "Riunione pianificata",
@@ -6561,7 +6561,7 @@
     "dragSection": "Sposta la sezione {section}",
     "emptySection": "Trascina qui gli elementi o usa Sposta nella sezione",
     "hide": "Nascondi dalla barra laterale",
-    "hint": "Trascina le maniglie per riordinare elementi e sezioni, oppure usa i menu …. Gli elementi possono stare al livello superiore o in una sezione. Fai clic sul nome di una sezione per rinominarla.",
+    "hint": "Trascina le maniglie per riordinare elementi e sezioni, oppure usa i menu con i tre puntini. Gli elementi possono stare al livello superiore o in una sezione. Fai clic sul nome di una sezione per rinominarla.",
     "itemActions": "Opzioni per {item}",
     "moveDown": "Sposta giù",
     "moveToSection": "Sposta nella sezione",
@@ -6571,7 +6571,7 @@
     "rename": "Rinomina",
     "reset": "Ripristina predefinito",
     "resetDone": "Barra laterale ripristinata",
-    "resetMessage": "Le tue sezioni personali, l'ordine e gli elementi nascosti tornano a quelli predefiniti. Le barre laterali delle altre persone non cambiano.",
+    "resetMessage": "Le tue sezioni personali, l’ordine e gli elementi nascosti tornano a quelli predefiniti. Le barre laterali delle altre persone non cambiano.",
     "resetTitle": "Ripristinare la barra laterale?",
     "sectionActions": "Opzioni per {section}",
     "sectionDeleted": "Sezione eliminata",
@@ -6584,8 +6584,8 @@
     "agreeToTerms": "Continuando, accetti i nostri <termsOfServiceLink>Termini</termsOfServiceLink> e dichiari di aver letto la nostra <dataPrivacyLink>Informativa sulla privacy</dataPrivacyLink>. Consulta il nostro <dpaLink>DPA</dpaLink>.",
     "buttonLabel": "Continua con {provider}",
     "forgotPassword": "Password dimenticata?",
-    "inviteSubtitle": "{inviterName} ti ha invitato a entrare in uno spazio di lavoro. Accedi per controllare l'invito.",
-    "inviteSubtitleNamed": "{inviterName} ti ha invitato a entrare in {workspace}. Accedi per controllare l'invito.",
+    "inviteSubtitle": "{inviterName} ti ha invitato a entrare in uno spazio di lavoro. Accedi per controllare l’invito.",
+    "inviteSubtitleNamed": "{inviterName} ti ha invitato a entrare in {workspace}. Accedi per controllare l’invito.",
     "rememberMe": "Ricordami",
     "signInCta": "Accedi",
     "signInTitle": "Accedi al tuo account",
@@ -6598,7 +6598,7 @@
     "buttonLabel": "Registrati con {provider}",
     "inviteSubtitle": "{inviterName} ti ha invitato a entrare in uno spazio di lavoro su Customermates. Scegli come creare il tuo account.",
     "inviteSubtitleNamed": "{inviterName} ti ha invitato a entrare in {workspace} su Customermates. Scegli come creare il tuo account.",
-    "inviteTitle": "Accetta l'invito aziendale",
+    "inviteTitle": "Accetta l’invito aziendale",
     "signUpCta": "Crea un account",
     "switchToSignIn": "Hai già un account? <signInLink>Accedi →</signInLink>",
     "title": "Crea un account Customermates"
@@ -6609,10 +6609,10 @@
       "agents": "Dove girano i passaggi degli agenti: Mate, la tua chiave o il tuo computer",
       "automations": "Automazioni e routine che girano da sole",
       "calendar": "Le date dei tuoi record in un unico calendario",
-      "clientOverview": "Ogni cliente con stato e responsabile a colpo d'occhio",
+      "clientOverview": "Ogni cliente con stato e responsabile a colpo d’occhio",
       "clients": "Ogni cliente con il lavoro che svolgi per lui",
       "dashboard": "Widget creati dalle liste e dai campi dello spazio",
-      "engagements": "Ogni incarico attivo su un'unica bacheca",
+      "engagements": "Ogni incarico attivo su un’unica bacheca",
       "inbox": "Le conversazioni accanto ai record a cui appartengono, su Cloud da Pro",
       "knowledge": "Playbook e modo di lavorare, come mappa di pagine collegate",
       "pipeline": "Valore e fase della trattativa su ogni scheda",
@@ -6750,24 +6750,24 @@
   },
   "SubscriptionExpiredView": {
     "administratorRequiredDescription": "Un amministratore dell’azienda deve ripristinare l’abbonamento. Riprova dopo che lo avrà fatto oppure contatta il nostro team di assistenza.",
-    "contactSupportCta": "Contatta l'assistenza",
+    "contactSupportCta": "Contatta l’assistenza",
     "manualEnterpriseBillingDescription": "Il tuo spazio di lavoro Enterprise viene fatturato manualmente. Contatta il nostro team di assistenza per ripristinare l’accesso, quindi riprova.",
     "retry": "Riprova",
     "selfServiceCheckoutDescription": "Il tuo spazio di lavoro non ha più un abbonamento attivo. Scegli un piano per continuare a usare Customermates oppure contatta il nostro team di assistenza per qualsiasi domanda.",
     "subtitle": "L’accesso allo spazio di lavoro è sospeso",
-    "supportEmailSubject": "Richiesta di informazioni sull'abbonamento",
+    "supportEmailSubject": "Richiesta di informazioni sull’abbonamento",
     "title": "Abbonamento necessario"
   },
   "SubscriptionInactivationNotice": {
-    "body": "Il tuo account è ora inattivo perché il tuo abbonamento è rimasto non pagato o scaduto per più di 3 giorni. Se vuoi continuare, posso aiutarti a ripristinare rapidamente l'accesso.",
-    "bodyNamed": "Il tuo accesso allo spazio di lavoro “{workspace}” è ora inattivo perché il suo abbonamento è rimasto non pagato o scaduto per più di 3 giorni. Se vuoi continuare, posso aiutarti a ripristinare rapidamente l'accesso.",
+    "body": "Il tuo account è ora inattivo perché il tuo abbonamento è rimasto non pagato o scaduto per più di 3 giorni. Se vuoi continuare, posso aiutarti a ripristinare rapidamente l’accesso.",
+    "bodyNamed": "Il tuo accesso allo spazio di lavoro «{workspace}» è ora inattivo perché il suo abbonamento è rimasto non pagato o scaduto per più di 3 giorni. Se vuoi continuare, posso aiutarti a ripristinare rapidamente l’accesso.",
     "cta": "Mettiti in contatto",
     "dismiss": "Se questa e-mail ti ha raggiunto in un momento impegnativo, rispondi pure quando ti fa comodo e ti aiuterò con i passaggi successivi.",
     "greeting": "Ciao {firstName},",
     "scheduleFallback": "Se il pulsante non funziona, copia e incolla questo link nel tuo browser: ",
     "signoff": "Cordiali saluti,\nBen",
-    "subject": "Il tuo account è inattivo: possiamo aiutarti a ripristinare l'accesso",
-    "subjectNamed": "Il tuo accesso a “{workspace}” è inattivo: possiamo aiutarti a ripristinarlo",
+    "subject": "Il tuo account è inattivo: possiamo aiutarti a ripristinare l’accesso",
+    "subjectNamed": "Il tuo accesso a «{workspace}» è inattivo: possiamo aiutarti a ripristinarlo",
     "title": "Abbonamento disattivato"
   },
   "TemplatePages": {
@@ -6783,7 +6783,7 @@
     "countViews": "{count, plural, one {# vista} other {# viste}}",
     "countWidgets": "{count, plural, one {# widget della dashboard} other {# widget della dashboard}}",
     "createsLead": "Elenchi, campi, fasi, viste e widget della dashboard, nella forma del piano che il tuo agente propone. Puoi rinominare o togliere ogni parte.",
-    "createsTitle": "Cosa crea l'agente",
+    "createsTitle": "Cosa crea l’agente",
     "ctaAction": "Inizia oggi con {name}",
     "ctaDescription": "Avvia una prova gratuita, incolla il prompt e approva il piano.",
     "ctaPricing": "Vedi i prezzi",
@@ -6852,7 +6852,7 @@
     "step1Title": "Inizia gratis",
     "step2Body": "Copia il prompt qui sotto in Claude, ChatGPT o Codex, collegato al tuo spazio di lavoro. Legge prima il tuo spazio e la posta e LinkedIn collegati, poi propone la configurazione in parole semplici.",
     "step2Title": "Incolla il prompt nel tuo agente IA",
-    "step3Body": "Non viene scritto nulla finché non dici di sì. L'agente ti mostra i contatti trovati prima di aggiungerli, non crea record di esempio, non invia nulla e alla fine ti dice cosa esiste.",
+    "step3Body": "Non viene scritto nulla finché non dici di sì. L’agente ti mostra i contatti trovati prima di aggiungerli, non crea record di esempio, non invia nulla e alla fine ti dice cosa esiste.",
     "step3Title": "Approva il piano",
     "stepsTitle": "Come funziona",
     "switchKit": {
@@ -6860,9 +6860,9 @@
       "cta": "Prova gratuita",
       "exportLabel": "Come esportare",
       "movesLabel": "Cosa viene trasferito",
-      "note": "Il tuo agente non modifica mai lo strumento che lasci. Legge la tua esportazione, mostra come si abbinano le colonne, aspetta la tua conferma e importa un elenco alla volta. L'importazione legge file .xlsx e CSV fino a 10 MB e cinquemila righe per foglio, e il piano Free contiene [[commercial.limit.free.maxRecords]] record.",
+      "note": "Il tuo agente non modifica mai lo strumento che lasci. Legge la tua esportazione, mostra come si abbinano le colonne, aspetta la tua conferma e importa un elenco alla volta. L’importazione legge file .xlsx e CSV fino a 10 MB e cinquemila righe per foglio, e il piano Free contiene [[commercial.limit.free.maxRecords]] record.",
       "replacesLabel": "Sostituisce",
-      "sectionLead": "Il tuo agente legge un'esportazione dello strumento che usi oggi e costruisce gli stessi dati nel tuo spazio di lavoro. Ogni kit dice cosa viene trasferito, come esportare e cosa resta indietro.",
+      "sectionLead": "Il tuo agente legge un’esportazione dello strumento che usi oggi e costruisce gli stessi dati nel tuo spazio di lavoro. Ogni kit dice cosa viene trasferito, come esportare e cosa resta indietro.",
       "sectionTitle": "Porta i tuoi dati: kit di passaggio",
       "staysLabel": "Cosa non viene trasferito",
       "templateLabel": "Modello",
@@ -6870,27 +6870,27 @@
       "tools": {
         "airtable": {
           "export": "Apri il menu della vista e scegli Download CSV. Ogni tabella si scarica separatamente e i filtri della vista limitano le righe. I campi allegato vengono esportati come link che scadono dopo circa due ore, quindi scarica subito i file.",
-          "moves": "Un CSV per tabella diventa un elenco. La selezione singola diventa un campo a scelta, i collaboratori diventano membri del team e le colonne di record collegati diventano relazioni che l'agente crea dopo l'importazione. Le colonne di formula e rollup arrivano come valori.",
+          "moves": "Un CSV per tabella diventa un elenco. La selezione singola diventa un campo a scelta, i collaboratori diventano membri del team e le colonne di record collegati diventano relazioni che l’agente crea dopo l’importazione. Le colonne di formula e rollup arrivano come valori.",
           "name": "Airtable",
           "replaces": "Una base come un CRM di vendita con account, contatti, interazioni e opportunità.",
           "stays": "Viste, interfacce, automazioni, moduli, formule come logica e i file allegati stessi non vengono trasferiti."
         },
         "clickup": {
-          "export": "Usa Export Items nelle impostazioni dello spazio di lavoro per un CSV di tutte le attività, oppure esporta una vista elenco o tabella in CSV o Excel. I nomi dei menu cambiano, quindi controllali nell'app attuale.",
-          "moves": "I nomi delle attività diventano nomi di trattative o di aziende, in base al tipo di elemento CRM, che l'agente usa per dividere un'esportazione in più elenchi. I tanti stati si riducono alle quattro-sei fasi emerse dalla tua intervista.",
+          "export": "Usa Export Items nelle impostazioni dello spazio di lavoro per un CSV di tutte le attività, oppure esporta una vista elenco o tabella in CSV o Excel. I nomi dei menu cambiano, quindi controllali nell’app attuale.",
+          "moves": "I nomi delle attività diventano nomi di trattative o di aziende, in base al tipo di elemento CRM, che l’agente usa per dividere un’esportazione in più elenchi. I tanti stati si riducono alle quattro-sei fasi emerse dalla tua intervista.",
           "name": "ClickUp",
           "replaces": "Un elenco CRM con molti stati e campi personalizzati per nome del contatto, e-mail, fase di vendita e servizio.",
           "stays": "Viste, dashboard, automazioni, documenti, tracciamento del tempo, dipendenze e diagrammi di Gantt non vengono trasferiti."
         },
         "notion": {
-          "export": "Apri il database, scegli il menu con i tre puntini, poi Esporta, poi Markdown e CSV. Ottieni uno ZIP con il CSV e un file Markdown per pagina. Le relazioni vengono esportate come testo semplice, quindi l'agente ricostruisce i collegamenti abbinando i titoli e ti indica cosa non è riuscito ad abbinare.",
+          "export": "Apri il database, scegli il menu con i tre puntini, poi Esporta, poi Markdown e CSV. Ottieni uno ZIP con il CSV e un file Markdown per pagina. Le relazioni vengono esportate come testo semplice, quindi l’agente ricostruisce i collegamenti abbinando i titoli e ti indica cosa non è riuscito ad abbinare.",
           "moves": "I titoli diventano nomi, lo stato diventa opzioni di fase, selezione e selezione multipla diventano campi a scelta, le persone diventano membri del team, numeri e date diventano campi. I contenuti delle pagine passano solo se lo chiedi.",
           "name": "Notion",
           "replaces": "Un CRM in uno o più database, con proprietà di stato, selezione, persona, numero e relazione.",
-          "stays": "Viste, relazioni come collegamenti, rollup e formule come logica, modelli e automazioni non vengono trasferiti. Notion non dice se i file caricati sono inclusi nell'esportazione."
+          "stays": "Viste, relazioni come collegamenti, rollup e formule come logica, modelli e automazioni non vengono trasferiti. Notion non dice se i file caricati sono inclusi nell’esportazione."
         },
         "sheets": {
-          "export": "In Google Sheets apri il menu File e salva la cartella di lavoro come Microsoft Excel (.xlsx). In Excel tieni il file .xlsx oppure salva come CSV UTF-8. Customermates legge direttamente il .xlsx, quindi una cartella di lavoro con un foglio per elenco è l'origine più pulita.",
+          "export": "In Google Sheets apri il menu File e salva la cartella di lavoro come Microsoft Excel (.xlsx). In Excel tieni il file .xlsx oppure salva come CSV UTF-8. Customermates legge direttamente il .xlsx, quindi una cartella di lavoro con un foglio per elenco è l’origine più pulita.",
           "moves": "Un foglio per elenco: organizzazioni, contatti e trattative diventano elenchi, il testo delle fasi diventa opzioni di fase, valori e date diventano campi. Le righe delle interazioni diventano attività con data o note, come preferisci.",
           "name": "Google Sheets ed Excel",
           "replaces": "Un CRM tenuto in una cartella di lavoro, con fogli per organizzazioni, contatti, trattative e interazioni, oppure un unico elenco piatto.",
@@ -6898,14 +6898,14 @@
         },
         "smartsheet": {
           "export": "Salva il foglio come cartella di lavoro Excel dal menu File. Proprietari, amministratori e editor possono farlo nei piani a pagamento. I commenti e il riepilogo del foglio arrivano in schede separate.",
-          "moves": "Il foglio esportato diventa un elenco, il testo dei menu a tendina diventa opzioni a scelta e le colonne dei contatti diventano membri del team o nomi di contatti. Le righe padre e figlio raggruppate vengono appiattite, e l'agente te lo chiede.",
+          "moves": "Il foglio esportato diventa un elenco, il testo dei menu a tendina diventa opzioni a scelta e le colonne dei contatti diventano membri del team o nomi di contatti. Le righe padre e figlio raggruppate vengono appiattite, e l’agente te lo chiede.",
           "name": "Smartsheet",
           "replaces": "Un foglio di anagrafica clienti o CRM con un menu a tendina per la fase di vendita.",
           "stays": "Formule, raggruppamenti, righe di riepilogo, allegati, dashboard e flussi di lavoro non vengono trasferiti."
         },
         "trello": {
           "export": "Ogni membro di una bacheca può esportarla in JSON, che contiene anche i commenti più recenti. Il CSV richiede uno spazio di lavoro Premium e lascia fuori i commenti. Nessuno dei due formati si può reimportare in Trello.",
-          "moves": "I nomi delle liste diventano opzioni di fase, i nomi delle schede nomi di trattative, le etichette scelte, le scadenze date del prossimo passo, le descrizioni note e i membri membri del team. Il tuo agente chiede prima cosa è una scheda: una persona, un'azienda o una trattativa.",
+          "moves": "I nomi delle liste diventano opzioni di fase, i nomi delle schede nomi di trattative, le etichette scelte, le scadenze date del prossimo passo, le descrizioni note e i membri membri del team. Il tuo agente chiede prima cosa è una scheda: una persona, un’azienda o una trattativa.",
           "name": "Trello",
           "replaces": "Una bacheca in cui le liste sono fasi e le schede sono contatti o trattative.",
           "stays": "Automazioni Butler, power-up, immagini di copertina e schede modello non vengono trasferiti."
@@ -6953,7 +6953,7 @@
     "movedToTrash": "Spostato nel cestino",
     "movesToTrash": "Viene spostato nel cestino, dove puoi ripristinarlo per 30 giorni.",
     "moving": "{count, plural, one {Spostamento di # elemento nel cestino…} other {Spostamento di # elementi nel cestino…}}",
-    "permanentIrreversible": "Questa operazione non può essere annullata.",
+    "permanentIrreversible": "Questa azione è irreversibile.",
     "permanentMessage": "{count, plural, one {Questo elemento viene eliminato} other {Questi # elementi vengono eliminati}} definitivamente.",
     "permanentRecords": "{list}: {count, plural, one {# record} other {# record}}",
     "permanentViewWidgets": "Per una vista dashboard, anche i suoi widget vengono eliminati definitivamente.",
@@ -6972,26 +6972,26 @@
     "restoredInBackground": "Ripristinato",
     "restoredWithDroppedLinks": "Ripristinato. {count, plural, one {# collegamento non è stato ripristinato} other {# collegamenti non sono stati ripristinati}} perché il record collegato è stato eliminato definitivamente.",
     "restoredWithDroppedViewReferences": "Ripristinato con modifiche: rimossi {filters} filtri, {columns} colonne, {sorts} ordinamenti e {groupings} raggruppamenti perché i campi sono nel Cestino.",
-    "restoreFailed": "Ripristino non riuscito. L'elemento è ancora nel cestino.",
+    "restoreFailed": "Ripristino non riuscito. L’elemento è ancora nel cestino.",
     "restoring": "Ripristino…",
     "undo": "Annulla"
   },
   "TrialExpiredOffer": {
     "body": "La tua prova è terminata da poco e il tuo spazio di lavoro è passato al piano Free, quindi tutti i tuoi dati sono ancora lì. Se altre persone ci lavoravano con te, sono in pausa finché non scegli un piano. Mi farebbe piacere aiutarti a ottenere un valore concreto da Customermates. Se vuoi, posso prolungare la tua prova e rivedere insieme a te la configurazione.",
-    "bodyNamed": "La prova del tuo spazio di lavoro “{workspace}” è terminata da poco e lo spazio di lavoro è passato al piano Free, quindi tutti i tuoi dati sono ancora lì. Se altre persone ci lavoravano con te, sono in pausa finché non scegli un piano. Mi farebbe piacere aiutarti a ottenere un valore concreto da Customermates. Se vuoi, posso prolungare la prova e rivedere insieme a te la configurazione.",
+    "bodyNamed": "La prova del tuo spazio di lavoro «{workspace}» è terminata da poco e lo spazio di lavoro è passato al piano Free, quindi tutti i tuoi dati sono ancora lì. Se altre persone ci lavoravano con te, sono in pausa finché non scegli un piano. Mi farebbe piacere aiutarti a ottenere un valore concreto da Customermates. Se vuoi, posso prolungare la prova e rivedere insieme a te la configurazione.",
     "cta": "Mettiti in contatto",
     "greeting": "Ciao {firstName},",
     "scheduleFallback": "Se il pulsante non funziona, copia e incolla questo link nel tuo browser: ",
     "signoff": "Cordiali saluti,\nBen",
     "subject": "Ti serve più tempo? Continuiamo insieme",
-    "subjectNamed": "Ti serve più tempo per “{workspace}”? Continuiamo insieme",
+    "subjectNamed": "Ti serve più tempo per «{workspace}»? Continuiamo insieme",
     "title": "Offerta di prolungamento della prova"
   },
   "TrialWelcome": {
     "body": "È bello averti qui. Sono Ben, fondatore di Customermates, e mi farebbe piacere aiutarti a iniziare in fretta e rendere semplici i tuoi primi passi di configurazione.",
     "dismiss": "Se hai domande o vuoi una presentazione personalizzata, rispondi pure a questa e-mail. Arriva direttamente nella mia posta in arrivo.",
     "greeting": "Ciao {firstName},",
-    "planNote": "La tua prova include tutto ciò che c'è nel piano Pro, così puoi provare subito l'esperienza di messaggistica completa.",
+    "planNote": "La tua prova include tutto ciò che c’è nel piano Pro, così puoi provare subito l’esperienza di messaggistica completa.",
     "signoff": "Cordiali saluti,\nBen",
     "subject": "Ti diamo il benvenuto in Customermates",
     "title": "La tua prova inizia qui"
@@ -7053,7 +7053,7 @@
     },
     "pro": {
       "drafts": "Mate scrive le bozze delle risposte, tu le rivedi",
-      "inbox": "Un'unica casella per i tuoi account LinkedIn, email, WhatsApp, Instagram e Telegram",
+      "inbox": "Un’unica casella per i tuoi account LinkedIn, email, WhatsApp, Instagram e Telegram",
       "nextSteps": "Condividi le singole conversazioni con il tuo team"
     },
     "routines": {
@@ -7099,7 +7099,7 @@
     "theme": "Tema"
   },
   "UserSettingsForm": {
-    "displayLanguageHint": "Definisce la lingua dell'interfaccia: etichette, pulsanti e così via.",
+    "displayLanguageHint": "Definisce la lingua dell’interfaccia: etichette, pulsanti e così via.",
     "formattingLocaleHint": "Definisce il formato di numeri, date e valute."
   },
   "VerifyEmail": {
@@ -7117,7 +7117,7 @@
     "retiredLinkSignedOut": "Ora gli indirizzi e-mail si confermano con un codice invece che con un link. Accedi e poi inserisci il codice che ti inviamo.",
     "signedOutBody": "Accedi al tuo account per ricevere un nuovo codice di conferma.",
     "subtitle": "Verifica il tuo indirizzo e-mail per continuare.",
-    "title": "Verifica dell'e-mail"
+    "title": "Verifica dell’e-mail"
   },
   "WebhookDeliveriesCard": {
     "emptyBody": "I tentativi di consegna appariranno qui quando viene attivato un webhook.",
@@ -7133,11 +7133,11 @@
     },
     "entity": "Elemento",
     "event": "Evento",
-    "eventPayload": "Payload dell'evento",
+    "eventPayload": "Payload dell’evento",
     "resend": "Invia di nuovo",
     "responseMessage": "Messaggio di risposta",
     "statusCode": "Codice di stato",
-    "title": "Dettagli dell'evento",
+    "title": "Dettagli dell’evento",
     "url": "URL"
   },
   "WebhookModal": {
@@ -7146,7 +7146,7 @@
     "currentUser": "Utente attuale",
     "disabled": "Disattivato",
     "enabled": "Attivato",
-    "headersDescription": "Intestazioni facoltative inviate a ogni consegna, una per riga come Nome: valore. Usale per destinatari che richiedono la propria autenticazione. Content-Type e l'intestazione della firma non possono essere sovrascritti.",
+    "headersDescription": "Intestazioni facoltative inviate a ogni consegna, una per riga come Nome: valore. Usale per destinatari che richiedono la propria autenticazione. Content-Type e l’intestazione della firma non possono essere sovrascritti.",
     "newTitle": "Nuovo webhook",
     "ownerHelp": "Ogni webhook ha un proprietario, all’inizio il membro che lo ha creato. Ogni consegna segue l’accesso attuale del proprietario, e il webhook va in pausa quando il proprietario lascia lo spazio di lavoro o perde l’accesso.",
     "paused": "In pausa",
@@ -7155,9 +7155,9 @@
     "pausedTriggerFieldDeleted": "Questo webhook è stato messo in pausa perché il campo che lo attivava è stato eliminato. Scegli un nuovo trigger e riattivalo.",
     "recordOwner": "Membro di cui usare i permessi",
     "recordOwnerHelp": "Gli invii usano i permessi attuali di questo membro. Solo un amministratore può scegliere un altro membro. I filtri si applicano alla modifica, non all’eliminazione.",
-    "secretDescription": "Chiave segreta facoltativa usata per generare una firma HMAC-SHA256 inviata nell'intestazione X-Webhook-Signature. Per verificarla, calcola l'hash del corpo della richiesta con questa chiave usando HMAC-SHA256 e confrontalo con il valore dell'intestazione.",
+    "secretDescription": "Chiave segreta facoltativa usata per generare una firma HMAC-SHA256 inviata nell’intestazione X-Webhook-Signature. Per verificarla, calcola l’hash del corpo della richiesta con questa chiave usando HMAC-SHA256 e confrontalo con il valore dell’intestazione.",
     "title": "Webhook",
-    "urlDescription": "L'URL dell'endpoint a cui verranno inviati gli eventi webhook tramite richieste POST."
+    "urlDescription": "L’URL dell’endpoint a cui verranno inviati gli eventi webhook tramite richieste POST."
   },
   "WebhooksCard": {
     "emptyBody": "Aggiungi un webhook per inviare gli eventi dello spazio di lavoro ai tuoi sistemi.",
@@ -7353,7 +7353,7 @@
       "failedBody": "La configurazione si è interrotta prima che tutte le pagine fossero pronte. Le pagine già create restano disponibili. Puoi continuare e rivederle nella base di conoscenza.",
       "failedBodyBlocked": "{domain} non consente la lettura automatica nel suo robots.txt, quindi non è stato importato nulla. Puoi creare le pagine tu stesso.",
       "failedBodySynthesis": "Il sito web è stato letto, ma Mate non è riuscito a scrivere le pagine. Riprova. Le pagine già create restano disponibili.",
-      "failedBodyUnavailable": "Mate non è riuscito a leggere {domain}. Controlla l'indirizzo oppure continua e aggiungi le pagine più tardi.",
+      "failedBodyUnavailable": "Mate non è riuscito a leggere {domain}. Controlla l’indirizzo oppure continua e aggiungi le pagine più tardi.",
       "failedTitle": "Configurazione non completata",
       "workingBodyAnswers": "Mate sta scrivendo le pagine della tua base di conoscenza a partire dalle risposte della configurazione. Ogni pagina compare qui appena è pronta.",
       "workingBodyWiki": "Mate sta leggendo {domain} e creando la base di conoscenza. Puoi tornare più tardi per vedere le pagine completate.",
@@ -7366,7 +7366,7 @@
       "unexpectedError": "Si è verificato un errore imprevisto. Riprova."
     },
     "NotFoundPage": {
-      "body": "Questa pagina non esiste o è stata spostata. Controlla l'indirizzo o torna alla pagina iniziale."
+      "body": "Questa pagina non esiste o è stata spostata. Controlla l’indirizzo o torna alla pagina iniziale."
     }
   },
   "WorkspaceInvitation": {
@@ -7377,7 +7377,7 @@
     },
     "join": {
       "action": "Unisciti allo spazio di lavoro",
-      "body": "Un amministratore approva la tua richiesta prima che tu ottenga l'accesso. Gli altri tuoi spazi di lavoro restano invariati.",
+      "body": "Un amministratore approva la tua richiesta prima che tu ottenga l’accesso. Gli altri tuoi spazi di lavoro restano invariati.",
       "title": "Unisciti a questo spazio di lavoro",
       "titleNamed": "Unisciti a {workspace}"
     },
@@ -7408,12 +7408,12 @@
     "workspaceNamePlaceholder": "ad es. Acme Vendite"
   },
   "WorkspaceRemovalNotice": {
-    "body": "Non fai più parte dello spazio di lavoro “{workspace}” su Customermates. Il tuo accesso è terminato e le tue chiavi API e connessioni MCP per questo spazio di lavoro non funzionano più.",
+    "body": "Non fai più parte dello spazio di lavoro «{workspace}» su Customermates. Il tuo accesso è terminato e le tue chiavi API e connessioni MCP per questo spazio di lavoro non funzionano più.",
     "cta": "Accedi",
     "greeting": "Ciao {firstName},",
     "otherWorkspaces": "Il tuo account e gli altri tuoi spazi di lavoro restano invariati, quindi puoi continuare ad accedere come sempre.",
-    "rejoin": "Se ti serve di nuovo l’accesso, puoi chiedere di nuovo di unirti a “{workspace}” con un link di invito. Un amministratore deve approvare la tua richiesta.",
-    "subject": "Non fai più parte di “{workspace}”",
+    "rejoin": "Se ti serve di nuovo l’accesso, puoi chiedere di nuovo di unirti a «{workspace}» con un link di invito. Un amministratore deve approvare la tua richiesta.",
+    "subject": "Non fai più parte di «{workspace}»",
     "title": "Accesso allo spazio di lavoro terminato"
   },
   "Workspaces": {
@@ -7439,14 +7439,14 @@
     "dangerZone": "Zona pericolosa",
     "delete": "Elimina spazio di lavoro",
     "deleteBlocked": {
-      "billingActive": "Questo spazio di lavoro ha ancora un abbonamento che può essere addebitato o ripreso. Annullalo e attendi che termini, oppure contatta l'assistenza.",
+      "billingActive": "Questo spazio di lavoro ha ancora un abbonamento che può essere addebitato o ripreso. Annullalo e attendi che termini, oppure contatta l’assistenza.",
       "checkoutPending": "È in corso un pagamento per questo spazio di lavoro. Annullalo o attendi che finisca, poi elimina lo spazio di lavoro.",
-      "invoiced": "Gli spazi di lavoro con un piano fatturato vengono chiusi dall'assistenza. Contatta l'assistenza per eliminare questo spazio di lavoro.",
+      "invoiced": "Gli spazi di lavoro con un piano fatturato vengono chiusi dall’assistenza. Contatta l’assistenza per eliminare questo spazio di lavoro.",
       "notAdmin": "Solo un amministratore può eliminare questo spazio di lavoro.",
-      "notCreator": "Solo l'amministratore che ha creato questo spazio di lavoro può eliminarlo.",
+      "notCreator": "Solo l’amministratore che ha creato questo spazio di lavoro può eliminarlo.",
       "platformOperator": "Eliminando questo spazio di lavoro nessun operatore della piattaforma Customermates avrebbe più un account attivo, quindi non può essere eliminato qui. Contatta il supporto Customermates."
     },
-    "deleteConfirmDescription": "Vengono eliminati definitivamente i suoi record, la base di conoscenza, le automazioni, i webhook e gli account collegati. Tutti i membri perdono l'accesso e le loro chiavi API e connessioni MCP associate smettono di funzionare. L'operazione non si può annullare.",
+    "deleteConfirmDescription": "Vengono eliminati definitivamente i suoi record, la base di conoscenza, le automazioni, i webhook e gli account collegati. Tutti i membri perdono l’accesso e le loro chiavi API e connessioni MCP associate smettono di funzionare. Questa azione è irreversibile.",
     "deleteConfirmTitle": "Eliminare {name}?",
     "deleteDescription": "Elimina definitivamente questo spazio di lavoro e tutto il suo contenuto per tutti i membri.",
     "fallbackName": "Spazio di lavoro",
@@ -7456,7 +7456,7 @@
       "title": "Scegli un piano per {name}"
     },
     "leave": "Esci dallo spazio di lavoro",
-    "leaveConfirmDescription": "Perdi l'accesso ai suoi record, alla base di conoscenza e alle connessioni, e le tue chiavi API e connessioni MCP associate smettono di funzionare. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
+    "leaveConfirmDescription": "Perdi l’accesso ai suoi record, alla base di conoscenza e alle connessioni, e le tue chiavi API e connessioni MCP associate smettono di funzionare. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
     "leaveConfirmTitle": "Uscire da {name}?",
     "leaveDescription": "Rimuoviti da questo spazio di lavoro. Gli altri tuoi spazi di lavoro restano invariati.",
     "leaveInactiveConfirmDescription": "Il tuo accesso a questo spazio di lavoro è disattivato e un amministratore di questo spazio di lavoro può riattivarlo. Uscire è definitivo: una riattivazione successiva non ti fa tornare. Le tue chiavi API e connessioni MCP associate vengono rimosse. Per tornare, puoi chiedere di nuovo di unirti con un link di invito e un amministratore dovrà approvare la tua richiesta.",
