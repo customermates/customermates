@@ -683,6 +683,143 @@ test.describe("public pages with the keyboard", () => {
   });
 });
 
+test.describe("the cards of the home page that lie on top of each other", () => {
+  test.skip(e2eAppMode() === "self-hosted", "A self-hosted root opens the sign-in page instead of the home page");
+
+  const LOWEST_WINDOW = 640;
+
+  const cards = (page: Page) => page.locator("#pillars li[data-pillar]");
+
+  const positions = (page: Page) =>
+    cards(page).evaluateAll((elements) => elements.map((element) => getComputedStyle(element).position));
+
+  const widthsAtTheEnd = (page: Page) =>
+    cards(page).evaluateAll((elements) => {
+      const { height, top } = elements[0].parentElement!.getBoundingClientRect();
+      elements[0].closest("[data-public-scrollport]")!.scrollBy({ behavior: "instant", top: top + 0.8 * height });
+      const widths = elements.map((element) => element.getBoundingClientRect().width);
+      return widths.map((width) => Number((width / widths.at(-1)!).toFixed(2)));
+    });
+
+  test("narrow step by step behind the front card while the page scrolls, for whoever wants motion", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      for (const [width, height] of [
+        [1440, 900],
+        [1280, 720],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        await page.goto(publicPath("/"));
+        const narrows = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
+
+        await expect.poll(() => widthsAtTheEnd(page)).toEqual(narrows ? [0.88, 0.92, 0.96, 1] : [1, 1, 1, 1]);
+        expect(await positions(page)).toEqual(["sticky", "sticky", "sticky", "sticky"]);
+
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await expect.poll(() => widthsAtTheEnd(page)).toEqual([1, 1, 1, 1]);
+        expect(await positions(page)).toEqual(["sticky", "sticky", "sticky", "sticky"]);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("can each be read to the end before the next one covers it whole, in every language", async ({
+    browser,
+  }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      const overhangs = () =>
+        cards(page).evaluateAll((elements) => {
+          const ends = elements.map(
+            (element) => Number.parseFloat(getComputedStyle(element).top) + element.clientHeight,
+          );
+          const over = (end: number, limit: number) => Math.max(0, Math.round(end - limit));
+          const covered = ends.slice(0, -1);
+          return {
+            belowTheNextCard: covered.map((end, index) => over(end, ends[index + 1])),
+            belowTheWindow: covered.map((end) => over(end, window.innerHeight)),
+          };
+        });
+      for (const width of [1024, 1280]) {
+        await page.setViewportSize({ width, height: LOWEST_WINDOW });
+        for (const locale of marketingLocalesForPath("/")) {
+          await page.goto(publicPath("/", locale));
+          await page.evaluate(() => document.fonts.ready.then(() => undefined));
+          expect(await positions(page), `${locale} at ${width}`).toEqual(["sticky", "sticky", "sticky", "sticky"]);
+          expect(await overhangs(), `${locale} at ${width}`).toEqual({
+            belowTheNextCard: [0, 0, 0],
+            belowTheWindow: [0, 0, 0],
+          });
+        }
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("lie one below the other in a low window, on a phone and on paper", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      for (const [width, height, media] of [
+        [1280, LOWEST_WINDOW - 1, "screen"],
+        [390, 844, "screen"],
+        [1440, 900, "print"],
+      ] as const) {
+        await page.setViewportSize({ width, height });
+        await page.emulateMedia({ media });
+        await page.goto(publicPath("/"));
+
+        const where = `${width} × ${height}, ${media}`;
+        await expect.poll(() => widthsAtTheEnd(page), where).toEqual([1, 1, 1, 1]);
+        expect(await positions(page), where).toEqual(["static", "static", "static", "static"]);
+      }
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+
+  test("bring a covered card forward once the keyboard reaches something in it", async ({ browser }, testInfo) => {
+    const visitor = await anonymous(browser, testInfo);
+    try {
+      const { page } = visitor;
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(publicPath("/"));
+      const covered = cards(page).first().getByRole("heading");
+      await expectHydrated(covered);
+      await covered.evaluate((heading) => {
+        heading.tabIndex = 0;
+      });
+      const inFront = () =>
+        covered.evaluate((heading) => {
+          const { height, left, top, width } = heading.getBoundingClientRect();
+          return document.elementFromPoint(left + width / 2, top + height / 2) === heading;
+        });
+      await cards(page)
+        .last()
+        .evaluate((card) => card.scrollIntoView({ behavior: "instant", block: "center" }));
+      await expect.poll(inFront).toBe(false);
+
+      await page.keyboard.press("Shift");
+      await covered.focus();
+      await expect.poll(inFront).toBe(true);
+      expect(visitor.errors).toEqual([]);
+    } finally {
+      await visitor.close();
+    }
+  });
+});
+
 test.describe("public page third parties", () => {
   test("a plain homepage visit requests no affiliate script and no outside badge or flag image", async ({
     browser,

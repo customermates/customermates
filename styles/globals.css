@@ -2444,49 +2444,23 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   color: var(--mk-muted);
 }
 
-.homepage-stack {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: var(--mk-header-gap);
+.mk-fan-card[data-pillar="agents"] {
+  --fan-tint: var(--mk-tint-cool);
 }
 
-.homepage-stack-card {
-  display: grid;
-  /* minmax(0, 1fr): a scene's unbreakable rows must never widen the card past the screen */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.75rem;
-  padding: 1.25rem;
-  border-radius: var(--mk-radius-xl);
-  background: var(--stack-tint, var(--card));
-  box-shadow: var(--mk-shadow-sm);
+.mk-fan-card[data-pillar="inbox"] {
+  --fan-tint: var(--mk-tint-mint);
 }
 
-.homepage-stack-card[data-pillar="agents"] {
-  --stack-tint: var(--mk-tint-cool);
+.mk-fan-card[data-pillar="data"] {
+  --fan-tint: var(--mk-tint-warm);
 }
 
-.homepage-stack-card[data-pillar="inbox"] {
-  --stack-tint: var(--mk-tint-mint);
+.mk-fan-card[data-pillar="knowledge"] {
+  --fan-tint: var(--mk-tint-sand);
 }
 
-.homepage-stack-card[data-pillar="data"] {
-  --stack-tint: var(--mk-tint-warm);
-}
-
-.homepage-stack-card[data-pillar="knowledge"] {
-  --stack-tint: var(--mk-tint-sand);
-}
-
-.homepage-stack-shot {
-  position: relative;
-  min-width: 0;
-  padding: 1rem 0.875rem 0.875rem;
-  border-radius: var(--mk-radius-lg);
-  background: color-mix(in oklab, var(--card) 72%, transparent);
-  box-shadow: var(--mk-shadow-ring);
-}
-
-.homepage-stack-tile {
+.homepage-pillar-tile {
   display: grid;
   place-items: center;
   height: 2.5rem;
@@ -2495,37 +2469,10 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   box-shadow: var(--mk-shadow-sm);
 }
 
-.homepage-stack-tile[data-active] {
+.homepage-pillar-tile[data-active] {
   box-shadow:
     0 0 0 1.5px var(--foreground),
     var(--mk-shadow-sm);
-}
-
-@media (min-width: 40rem) {
-  .homepage-stack-card {
-    padding: 1.5rem;
-  }
-
-  .homepage-stack-shot {
-    padding: 1.25rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  .homepage-stack {
-    gap: 2rem;
-  }
-
-  .homepage-stack-card {
-    position: sticky;
-    top: calc(var(--toc-sticky-top, 3.5rem) + 1.5rem + var(--stack-index, 0) * 1rem);
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 3.5rem;
-    min-height: 26rem;
-    padding: 3rem 3.5rem;
-    box-shadow: var(--mk-shadow-md);
-  }
 }
 
 .homepage-agent-chip,

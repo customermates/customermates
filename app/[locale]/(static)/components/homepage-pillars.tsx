@@ -32,7 +32,7 @@ type StackCardProps = {
 
 function StackCard({ bubble, children, description, icon, id, index, plan, title }: StackCardProps) {
   return (
-    <li className="homepage-stack-card" data-pillar={id} id={id} style={{ "--stack-index": index } as CSSProperties}>
+    <li className="mk-fan-card" data-pillar={id} id={id} style={{ "--fan-index": index } as CSSProperties}>
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2.5">
           <span aria-hidden className="mk-icon-tile">
@@ -42,12 +42,16 @@ function StackCard({ bubble, children, description, icon, id, index, plan, title
           <span className="mk-badge mk-badge-strong">{plan}</span>
         </div>
 
-        <h3 className="mt-5 text-2xl font-semibold tracking-tight text-foreground lg:text-3xl">{title}</h3>
+        <h3 className="mk-fan-title mt-5">{title}</h3>
 
         <p className="mk-body mt-3 max-w-[30rem]">{description}</p>
       </div>
 
-      <div aria-hidden className="homepage-stack-shot">
+      <div
+        aria-hidden
+        className="mk-fan-visual relative max-lg:mt-3 max-sm:px-3.5 max-sm:pt-4 max-sm:pb-3.5"
+        data-kind="panel"
+      >
         <HomepageMateBubble className="homepage-mate-bubble-inline">{bubble}</HomepageMateBubble>
 
         <InView amount={0.3}>{children}</InView>
@@ -63,7 +67,7 @@ export function HomepagePillars({ pillars }: { pillars: HomepagePillarsContent }
     <MarketingSection className="mk-section" id="pillars">
       <SectionHeader description={pillars.description} eyebrow={pillars.eyebrow} title={pillars.title} />
 
-      <ol className="homepage-stack" data-homepage-stack="">
+      <ol className="mk-fan">
         <StackCard
           bubble={agents.bubble}
           description={agents.description}
@@ -74,12 +78,12 @@ export function HomepagePillars({ pillars }: { pillars: HomepagePillarsContent }
           title={agents.title}
         >
           <div className="grid grid-cols-4 gap-2">
-            <span data-active className="homepage-stack-tile">
+            <span data-active className="homepage-pillar-tile">
               <MateOrb className="size-6" />
             </span>
 
             {AGENT_LOGOS.map((provider) => (
-              <span key={provider} className="homepage-stack-tile">
+              <span key={provider} className="homepage-pillar-tile">
                 <AiClientLogo className="size-5" provider={provider} />
               </span>
             ))}
@@ -99,7 +103,7 @@ export function HomepagePillars({ pillars }: { pillars: HomepagePillarsContent }
         >
           <div className="grid grid-cols-6 gap-2">
             {CHANNEL_ICONS.map((Icon, index) => (
-              <span key={Icon.displayName} className="homepage-stack-tile" data-active={index === 0 || undefined}>
+              <span key={Icon.displayName} className="homepage-pillar-tile" data-active={index === 0 || undefined}>
                 <Icon className="size-4" size={16} />
               </span>
             ))}

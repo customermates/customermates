@@ -349,6 +349,115 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
 }
 
+/* Cards that lie on top of each other. While the page scrolls each one stops below the header, one step lower than the
+   card before it, and the cards behind narrow into the depth, so every one keeps a coloured edge in view. All are as
+   high as the highest, or a higher one would look out below the card in front of it. A window in which a card would not
+   fit below the header, a phone and paper show them one below the other: nothing is covered before it could be read.
+   A browser without scroll-driven animations keeps all cards equally wide. */
+
+.mk-fan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  isolation: isolate;
+}
+
+.mk-fan-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  border-radius: var(--mk-radius-xl);
+  padding: 1.25rem;
+  background: var(--fan-tint, var(--card));
+  box-shadow: var(--mk-shadow-sm);
+}
+
+.mk-fan-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--mk-ink);
+}
+
+.mk-fan-visual {
+  min-width: 0;
+  border-radius: var(--mk-radius-lg);
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  box-shadow: var(--mk-shadow-ring);
+}
+
+.mk-fan-visual[data-kind="panel"] {
+  padding: 1.25rem;
+}
+
+@media (width >= 40rem) {
+  .mk-fan-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .mk-fan {
+    grid-auto-rows: 1fr;
+    gap: 2rem;
+  }
+
+  .mk-fan-card {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 3.5rem;
+    min-height: 26rem;
+    padding: 2.5rem 2.5rem 2.5rem 3.5rem;
+    box-shadow:
+      var(--mk-shadow-ring),
+      0 24px 48px -32px rgb(0 0 0 / 0.35);
+  }
+}
+
+@media screen and (width >= 64rem) and (height >= 40rem) {
+  .mk-fan-card {
+    position: sticky;
+    top: calc(var(--toc-sticky-top, 3.5rem) + 1.5rem + var(--fan-index, 0) * 1rem);
+  }
+
+  .mk-fan-card:has(:focus-visible) {
+    z-index: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-fan-card {
+    border: 1px solid CanvasText;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) {
+    .mk-fan {
+      view-timeline: --mk-fan block;
+    }
+
+    .mk-fan-card {
+      transform-origin: 50% 0;
+      animation: mk-fan-recede linear both;
+      animation-timeline: --mk-fan;
+      animation-range: exit-crossing calc(var(--fan-index, 0) * 26% + 4%) exit-crossing 78%;
+    }
+
+    .mk-fan-card:last-child {
+      animation: none;
+    }
+  }
+}
+
+@keyframes mk-fan-recede {
+  to {
+    transform: scale(calc(0.88 + var(--fan-index, 0) * 0.04));
+  }
+}
+
 .mk-badge {
   display: inline-flex;
   align-items: center;

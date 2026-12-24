@@ -91,6 +91,7 @@ const RULES = {
     "mk-card for static content, mk-card-raised for a panel that should float (closing panel, popovers).",
     "Add mk-card-interactive only when the whole card is a link; it lifts 2 px and strengthens its ring.",
     "mk-card-featured marks the one card we want chosen, such as the Pro plan, with an ink ring, not a tint.",
+    "mk-fan with mk-fan-card for a few large cards that lie on top of each other while the page scrolls, each on a light tint; no card is higher than 32rem, so it fits below the header.",
     "Padding 24 px (p-6), 28 px from sm up for content-heavy cards; radius always from the token.",
   ],
 } as const;
@@ -407,7 +408,7 @@ export default async function BuildingBlocksPage({ params }: StaticLocaleProps) 
             [
               "Stacked benefit cards",
               "homepage-pillars.tsx",
-              "Four cards on light tints (Agents, Inbox, Data, Knowledge) that stack while you scroll on desktop, each with a small product shot and a Mate speech bubble.",
+              "Four cards on light tints (Agents, Inbox, Data, Knowledge) that stack while you scroll on desktop, the ones behind narrower step by step, each with a small product shot and a Mate speech bubble.",
             ],
           ].map(([name, file, body]) => (
             <li key={name} data-reveal className="mk-card p-6">
