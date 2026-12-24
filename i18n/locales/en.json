@@ -4007,7 +4007,7 @@
       "goSettings": "Settings",
       "goWorkspaces": "Switch workspace",
       "openFilters": "Open filters on a list",
-      "save": "Save the open form",
+      "save": "Save the open form or send the message",
       "search": "Search",
       "searchAlias": "Search",
       "shortcuts": "Show keyboard shortcuts",
@@ -6241,7 +6241,7 @@
       "inboxMessages": "Inbox messages",
       "publicLinks": "Public links",
       "routines": "Automations",
-      "users": "Users & Roles",
+      "users": "Members & Roles",
       "wiki": "Knowledge Base"
     },
     "systemAlert": "This is a system role and cannot be edited or deleted.",

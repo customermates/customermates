@@ -94,7 +94,7 @@ export const manageRulesTool = {
     "action list returns compact summaries whose effects are only the kinds of the steps (for example [\"agent\"]), without their settings or instructions; get returns one rule in full, with every condition and effect; runs returns one rule's history, newest first, each with its status, the affected record and the outcome of every effect; a run whose record the caller may not read has recordId null, and a date rule's run then also scheduledFor null. " +
     "action create needs name, trigger and effects; omitting enabled produces a LIVE rule and enabled false creates a draft. Plans limit the number of active rules; the refusal says when that limit is reached. " +
     "action update changes only the keys supplied; trigger, conditions and effects REPLACE their previous value. Only the owner may change or enable a rule. " +
-    "action enable and disable switch a rule on and off; its history is kept; an administrator may also disable. " +
+    "action enable and disable switch a rule on and off; its history is kept; an admin may also disable. " +
     "action delete removes the rule and its history permanently and is IRREVERSIBLE. " +
     "action preview lists which records a date-reached rule would hit on its upcoming sweep (at most 200 are checked), without running anything.",
   annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },

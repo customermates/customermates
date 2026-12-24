@@ -17,8 +17,8 @@ const OPERATIONS = [
   ["/v1/wiki/update", "post", "Knowledge Base Edit"],
   ["/v1/wiki/move", "post", "Knowledge Base Edit"],
   ["/v1/wiki/delete", "post", "Knowledge Base Delete"],
-  ["/v1/members/invite", "post", "Users & Roles Create"],
-  ["/v1/members/update", "post", "Users & Roles Edit"],
+  ["/v1/members/invite", "post", "Members & Roles Create"],
+  ["/v1/members/update", "post", "Members & Roles Edit"],
   ["/v1/users/me", "patch", "an active workspace membership"],
 ] as const;
 

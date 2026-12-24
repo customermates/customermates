@@ -237,7 +237,7 @@ export const createWorkspaceTool = {
   name: "create_workspace",
   title: "Create workspace",
   description:
-    "Creates a new workspace for the signed-in account, with the account as its administrator, and returns { companyId, slug, trial, choosePlanUrl, setup }. The slug is the value of the workspace argument for work in the new workspace; trial is true when it starts with the free trial (only the first workspace a login creates does). Without a trial the workspace cannot be used until a plan is chosen, and choosePlanUrl is the link where the user chooses it (null with a trial). " +
+    "Creates a new workspace for the signed-in account, with the account as its admin, and returns { companyId, slug, trial, choosePlanUrl, setup }. The slug is the value of the workspace argument for work in the new workspace; trial is true when it starts with the free trial (only the first workspace a login creates does). Without a trial the workspace cannot be used until a plan is chosen, and choosePlanUrl is the link where the user chooses it (null with a trial). " +
     CREATE_WORKSPACE_SETUP_DESCRIPTION,
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   scope: "account" as const,
@@ -249,7 +249,7 @@ export const createWorkspaceTool = {
 export const directoryCreateWorkspaceTool = {
   ...createWorkspaceTool,
   description:
-    "Creates a new workspace for the signed-in account, with the account as its administrator, and returns { companyId, slug, trial, pricingUrl, setup }. The slug is the value of the workspace argument for work in the new workspace; trial is true when it starts with the free trial (only the first workspace a login creates does). Without a trial the workspace cannot be used until it has a plan, and pricingUrl is the public page listing what each plan includes (null with a trial). " +
+    "Creates a new workspace for the signed-in account, with the account as its admin, and returns { companyId, slug, trial, pricingUrl, setup }. The slug is the value of the workspace argument for work in the new workspace; trial is true when it starts with the free trial (only the first workspace a login creates does). Without a trial the workspace cannot be used until it has a plan, and pricingUrl is the public page listing what each plan includes (null with a trial). " +
     CREATE_WORKSPACE_SETUP_DESCRIPTION,
   outputSchema: CreateWorkspaceOutputSchema.omit({ choosePlanUrl: true }).extend({ pricingUrl: z.string().nullable() }),
   execute: (params: CreateWorkspaceParams) => createWorkspace(params, "neutral"),

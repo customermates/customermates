@@ -234,8 +234,8 @@ export const routineApiPaths = {
       operationId: "pauseRoutine",
       summary: "Pause a routine",
       description:
-        "Disables a routine and settles its queued runs as skipped. Resuming restores the schedule but never those runs. Only an active system administrator may pause.",
-      permission: "delete permission on routines and the system administrator role",
+        "Disables a routine and settles its queued runs as skipped. Resuming restores the schedule but never those runs. Only an active admin may pause.",
+      permission: "delete permission on routines and the Admin role",
       input: PauseRoutineSchema,
       inputExample: { id: ROUTINE_ID },
       output: RoutineDtoSchema,
@@ -277,8 +277,8 @@ export const routineApiPaths = {
       operationId: "deleteRoutine",
       summary: "Delete a routine",
       description:
-        "Moves a routine to Trash, where it stops running. Restore it through the trash API with the returned trashBatchId; only permanent deletion removes its history. A routine with a running run answers 409. Only an active system administrator may delete.",
-      permission: "delete permission on routines and the system administrator role",
+        "Moves a routine to Trash, where it stops running. Restore it through the trash API with the returned trashBatchId; only permanent deletion removes its history. A routine with a running run answers 409. Only an active admin may delete.",
+      permission: "delete permission on routines and the Admin role",
       input: DeleteRoutineSchema,
       inputExample: { id: ROUTINE_ID },
       output: DeleteRoutineResultSchema,

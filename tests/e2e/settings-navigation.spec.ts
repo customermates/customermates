@@ -216,7 +216,7 @@ test("profile settings show the unsaved-changes bar only while edits are pending
   expect(errors).toEqual([]);
 });
 
-test("a member whose role has no Users & Roles access opens and saves Profile & preferences", async ({
+test("a member whose role has no Members & Roles access opens and saves Profile & preferences", async ({
   page,
   browser,
   database,
@@ -226,8 +226,8 @@ test("a member whose role has no Users & Roles access opens and saves Profile & 
   const { revision } = (await model.json()) as { revision: number };
   const saved = await page.request.post("/api/v1/roles/save", {
     data: {
-      name: `No Users & Roles ${randomUUID().slice(0, 6)}`,
-      description: "Users & Roles read access None",
+      name: `No Members & Roles ${randomUUID().slice(0, 6)}`,
+      description: "Members & Roles read access None",
       permissions: [{ resource: "users", actions: [] }],
       recordGrants: [],
       expectedRevision: revision,

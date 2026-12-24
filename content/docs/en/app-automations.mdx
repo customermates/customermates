@@ -37,7 +37,7 @@ A date rule fires once per record its owner can read, when the date shifted by y
 
 ## How do automations run, and what does the history show? [#how-do-automations-run]
 
-An automation runs as its owner, with the owner's permissions: it can never do more than its owner could. The creator is the owner. Only the owner can change or switch on an automation; an administrator can also switch one off or delete it. If the owner stops being an active member, the automation switches itself off and says so.
+An automation runs as its owner, with the owner's permissions: it can never do more than its owner could. The creator is the owner. Only the owner can change or switch on an automation; an admin can also switch one off or delete it. If the owner stops being an active member, the automation switches itself off and says so.
 
 A run happens once per record and trigger. What an automation changes never starts the same automation again, and a chain stops after two rules, so two automations cannot start each other forever. A change made by a routine can start an automation, but what that automation then changes does not start a routine again. If an action fails, the actions after it do not run.
 

@@ -4007,7 +4007,7 @@
       "goSettings": "Einstellungen",
       "goWorkspaces": "Workspace wechseln",
       "openFilters": "Filter einer Liste öffnen",
-      "save": "Offenes Formular speichern",
+      "save": "Offenes Formular speichern oder Nachricht senden",
       "search": "Suchen",
       "searchAlias": "Suchen",
       "shortcuts": "Tastenkürzel anzeigen",
@@ -6241,7 +6241,7 @@
       "inboxMessages": "Nachrichten im Posteingang",
       "publicLinks": "Öffentliche Links",
       "routines": "Automatisierungen",
-      "users": "Benutzer & Rollen",
+      "users": "Mitglieder & Rollen",
       "wiki": "Wissensdatenbank"
     },
     "systemAlert": "Dies ist eine Systemrolle und kann nicht bearbeitet oder gelöscht werden.",

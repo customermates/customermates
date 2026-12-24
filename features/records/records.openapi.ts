@@ -272,7 +272,7 @@ export const recordApiExamples = {
 };
 
 const TRASH_ACCESS =
-  "delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, an administrator role for routines, and ownership for personal views and widgets.";
+  "delete access to each item: to its list for records, data-model management for lists, fields and relationships, Knowledge Base delete access for pages, the Admin role for routines, and ownership for personal views and widgets.";
 
 export const recordApiPaths = {
   "/v1/records/identities/resolve": {
@@ -542,9 +542,9 @@ export const recordApiPaths = {
     ),
   },
   "/v1/trash/empty": {
-    post: operation("emptyTrash", "Empty Trash (administrators)", EmptyTrashSchema, TrashDeletionResultSchema, {
+    post: operation("emptyTrash", "Empty Trash (admins)", EmptyTrashSchema, TrashDeletionResultSchema, {
       tag: "trash",
-      requires: "an administrator.",
+      requires: "an admin.",
     }),
   },
   "/v1/reports/query": {
@@ -568,7 +568,7 @@ export const recordApiPaths = {
       {
         tag: "operations",
         read: true,
-        requires: "the user who started the operation, or an administrator.",
+        requires: "the user who started the operation, or an admin.",
       },
     ),
   },
@@ -580,7 +580,7 @@ export const recordApiPaths = {
       z.object({ cancelled: z.boolean() }),
       {
         tag: "operations",
-        requires: "the user who started the operation, or an administrator.",
+        requires: "the user who started the operation, or an admin.",
       },
     ),
   },
@@ -593,7 +593,7 @@ export const recordApiPaths = {
       {
         tag: "operations",
         requires:
-          "the user who started the operation, or an administrator when the operation saves profile pictures from a connected provider.",
+          "the user who started the operation, or an admin when the operation saves profile pictures from a connected provider.",
       },
     ),
   },
