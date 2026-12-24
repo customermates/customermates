@@ -50,9 +50,14 @@ const NAME_PARTICLES = new Set([
 ]);
 const NAME_TITLES = new Set(["dr", "prof", "mr", "mrs", "ms", "herr", "frau"]);
 const NAME_SUFFIXES = new Set(["jr", "sr", "ii", "iii", "iv"]);
+const GUARDED_FORMULA_START = /^'[=+\-@\t\r]/u;
 
 type PersonName = { first: string; last: string };
 type PersonNamePart = keyof PersonName;
+
+export function withoutFormulaGuard(text: string): string {
+  return GUARDED_FORMULA_START.test(text) ? text.slice(1) : text;
+}
 
 export function cellIsEmpty(cell: SpreadsheetCell): boolean {
   return cell === null || (typeof cell === "string" && cell.trim() === "");

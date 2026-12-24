@@ -1,5 +1,6 @@
 import { readCsvRows } from "@/features/data-transfer/spreadsheet/spreadsheet-csv";
 import { isLegacyWorkbook, isZipArchive } from "@/features/data-transfer/spreadsheet/spreadsheet-signature";
+import { withoutFormulaGuard } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 
 export type XlsxCell = string | number | boolean | Date | null;
 
@@ -23,21 +24,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-function plainCellText(value: string): string {
-  return value.startsWith("'=") ? value.slice(1) : value;
-}
-
 export function xlsxCellValue(raw: unknown): XlsxCell {
   if (raw === undefined || raw === null) return null;
   if (raw instanceof Date) return Number.isNaN(raw.getTime()) ? null : raw;
   if (typeof raw === "number") return Number.isFinite(raw) ? raw : null;
   if (typeof raw === "boolean") return raw;
-  if (typeof raw === "string") return plainCellText(raw);
+  if (typeof raw === "string") return withoutFormulaGuard(raw);
   if (!isRecord(raw) || "error" in raw) return null;
   if ("result" in raw) return xlsxCellValue(raw.result);
   if ("text" in raw && "hyperlink" in raw) return xlsxCellValue(raw.text);
   if ("richText" in raw && Array.isArray(raw.richText)) {
-    return plainCellText(
+    return withoutFormulaGuard(
       (raw.richText as RichTextRun[]).map((run) => (typeof run?.text === "string" ? run.text : "")).join(""),
     );
   }

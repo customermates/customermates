@@ -4,6 +4,7 @@ import ExcelJS from "exceljs";
 import * as XLSX from "xlsx";
 import { describe, expect, it } from "vitest";
 
+import { neutralizeFormula } from "@/features/data-transfer/export/record-workbook";
 import macFixtures from "@/tests/fixtures/spreadsheet-import/mac-2026-11-02/manifest.json";
 
 import { readSpreadsheet } from "../read-spreadsheet";
@@ -102,6 +103,18 @@ describe("readSpreadsheet CSV", () => {
         { rowNumber: 3, cells: ["Bob", null, "3"] },
       ],
     });
+  });
+
+  it("reads every text back as the Excel export was given it", async () => {
+    const texts = ["=1+1", "+49 621 123456", "- called\n- wants an offer", "@ada", "'quoted'", "plain"];
+    const { table } = await readOk(
+      await workbookBytes((workbook) => {
+        const list = workbook.addWorksheet("List");
+        list.addRow(["Note"]);
+        for (const text of texts) list.addRow([neutralizeFormula(text)]);
+      }),
+    );
+    expect(table.rows.map((row) => row.cells[0])).toEqual(texts);
   });
 
   it("sniffs semicolons behind a UTF-8 byte order mark", async () => {

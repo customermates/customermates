@@ -6,13 +6,13 @@ import {
   SPREADSHEET_MAX_HEADER_LENGTH,
   SPREADSHEET_MAX_ROWS,
 } from "./spreadsheet.schema";
-import { cellIsEmpty, cellText } from "./spreadsheet-values";
+import { cellIsEmpty, cellText, withoutFormulaGuard } from "./spreadsheet-values";
 
 export type RawSpreadsheetRow = { rowNumber: number; cells: SpreadsheetCell[] };
 
 function normalizeCell(cell: SpreadsheetCell): SpreadsheetCell {
   if (typeof cell === "string") {
-    const text = cell.trim();
+    const text = withoutFormulaGuard(cell.trim());
     return text === "" ? null : text;
   }
   if (typeof cell === "number" && !Number.isFinite(cell)) return null;
