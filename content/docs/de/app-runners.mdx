@@ -3,7 +3,7 @@ title: "Runner: Agenten mit Ihrem eigenen Claude Code oder Codex"
 description: "Ein Runner führt Ihre Agent-Schritte mit Ihrem eigenen Claude Code, Codex oder Gemini CLI auf Ihrem Rechner aus: Start, Reichweite, Timeouts, Widerruf."
 ---
 
-Mit einem Runner laufen Ihre Agent-Schritte mit Ihrem eigenen Claude Code, Codex oder Gemini CLI auf Ihrem eigenen Rechner. Er ist ein kleines Programm, `customermates-runner`, das Ihren Workspace nach Ihren Agent-Aufträgen fragt, die CLI startet, bei der Sie angemeldet sind, alles, was die CLI tut, als Transkript zurückschickt und das Ergebnis meldet. Ihre CLI-Anmeldung bleibt auf Ihrem Rechner: Customermates erhält sie nie. Runner funktionieren in Customermates Cloud und auf selbst gehosteten Instanzen.
+Mit einem Runner laufen Ihre Agent-Schritte mit Ihrem eigenen Claude Code, Codex oder Gemini CLI auf Ihrem eigenen Rechner. Er ist ein kleines Programm, `customermates-runner`, das Ihren Workspace nach Ihren Agentenläufen fragt, auf dieser Seite Aufträge genannt, die CLI startet, bei der Sie angemeldet sind, alles, was die CLI tut, als Transkript zurückschickt und das Ergebnis meldet. Ihre CLI-Anmeldung bleibt auf Ihrem Rechner: Customermates erhält sie nie. Runner funktionieren in Customermates Cloud und auf selbst gehosteten Instanzen.
 
 Runner verwalten Sie unter **Einstellungen**, **Agenten**, in der Karte **Runner**. Zum Hinzufügen und Widerrufen eines Runners brauchen Sie dieselben Rollenrechte wie für [API-Schlüssel](/docs/api-keys).
 
@@ -74,7 +74,7 @@ In einem Workspace können mehrere Runner arbeiten. Die Aufträge eines Mitglied
 
 ### Wie gebe ich einem Runner mehr Zeit? [#time-limit]
 
-Wählen Sie **Zeitlimit pro Auftrag**, wenn Sie den Runner hinzufügen, oder ändern Sie es beim Runner auf der Karte **Runner**: von 10 Minuten, dem Standard, bis zu 120 Minuten. Das neue Limit gilt für Aufträge, die der Runner ab dann bestätigt, und der Schlüssel des Auftrags bleibt so lange gültig. Nur das Mitglied, das einen Runner hinzugefügt hat, kann sein Limit ändern. Ein Runner bearbeitet jeweils einen Auftrag, ein langer Auftrag verzögert also die Aufträge dahinter. Das Limit von 25 Werkzeugaufrufen pro Auftrag bleibt gleich.
+Wählen Sie **Zeitlimit pro Lauf**, wenn Sie den Runner hinzufügen, oder ändern Sie es beim Runner auf der Karte **Runner**: von 10 Minuten, dem Standard, bis zu 120 Minuten. Das neue Limit gilt für Aufträge, die der Runner ab dann bestätigt, und der Schlüssel des Auftrags bleibt so lange gültig. Nur das Mitglied, das einen Runner hinzugefügt hat, kann sein Limit ändern. Ein Runner bearbeitet jeweils einen Auftrag, ein langer Auftrag verzögert also die Aufträge dahinter. Das Limit von 25 Werkzeugaufrufen pro Auftrag bleibt gleich.
 
 ### Wie verhindere ich, dass ein Runner sendet? [#sending-off]
 

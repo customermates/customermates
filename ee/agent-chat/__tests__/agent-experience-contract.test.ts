@@ -298,7 +298,7 @@ describe("agent experience contract", () => {
   it("summarizes mixed activity groups with the truthful localized result counts", () => {
     const statuses = ["done", "done", "done", "done", "done", "done", "error"] as const;
     const expected = {
-      de: "6 Arbeitsschritte abgeschlossen · 1 Arbeitsschritt benötigt Aufmerksamkeit",
+      de: "6 Schritte abgeschlossen · 1 Schritt benötigt Aufmerksamkeit",
       en: "6 steps completed · 1 step needs attention",
       es: "6 pasos completados · 1 paso requiere atención",
       fr: "6 étapes terminées · 1 étape nécessite votre attention",

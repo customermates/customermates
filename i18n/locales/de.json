@@ -720,7 +720,7 @@
             },
             "routine-health": {
               "label": "Meine geplanten Automatisierungen prüfen",
-              "prompt": "Prüfe meine geplanten Automatisierungen und weise auf Überschneidungen, Lücken, pausierte Automatisierungen und kürzlich fehlgeschlagene Ausführungen hin. Nimm keine Änderungen vor."
+              "prompt": "Prüfe meine geplanten Automatisierungen und weise auf Überschneidungen, Lücken, pausierte Automatisierungen und kürzlich fehlgeschlagene Läufe hin. Nimm keine Änderungen vor."
             },
             "routines-tour-data": {
               "label": "Meine geplanten Automatisierungen erklären",
@@ -738,7 +738,7 @@
             },
             "routines-tour": {
               "label": "Geplante Automatisierungen kennenlernen",
-              "prompt": "Führe mich durch die Seite Automatisierungen und erkläre Zeitpläne, Ereignisauslöser, Tests, Credits und den Ausführungsverlauf. Nimm keine Änderungen vor."
+              "prompt": "Führe mich durch die Seite Automatisierungen und erkläre Zeitpläne, Ereignisauslöser, Tests, Credits und den Laufverlauf. Nimm keine Änderungen vor."
             }
           }
         },
@@ -799,9 +799,9 @@
       "title": "Geführte Tour"
     },
     "ui": {
-      "activityCancelled": "{count} {count, plural, one {Arbeitsschritt} other {Arbeitsschritte}} gestoppt",
-      "activityComplete": "{count} {count, plural, one {Arbeitsschritt} other {Arbeitsschritte}} abgeschlossen",
-      "activityError": "{count} {count, plural, one {Arbeitsschritt benötigt} other {Arbeitsschritte benötigen}} Aufmerksamkeit",
+      "activityCancelled": "{count} {count, plural, one {Schritt} other {Schritte}} gestoppt",
+      "activityComplete": "{count} {count, plural, one {Schritt} other {Schritte}} abgeschlossen",
+      "activityError": "{count} {count, plural, one {Schritt benötigt} other {Schritte benötigen}} Aufmerksamkeit",
       "archive": "Chat archivieren",
       "archived": "Archiviert",
       "archivedChats": "Archivierte Chats",
@@ -1957,7 +1957,7 @@
       "addressLookupUnavailable": "Die Adresssuche ist gerade nicht verfügbar. Gib die Adresse selbst ein oder versuche es später erneut.",
       "agentApprovalUnavailable": "Diese Freigabeanfrage ist nicht verfügbar oder abgelaufen.",
       "agentConversationNotFound": "Dieser Chat wurde nicht gefunden oder ist nicht mehr zugänglich.",
-      "agentJobClosed": "Dieser Auftrag ist bereits beendet, abgelaufen oder abgebrochen.",
+      "agentJobClosed": "Dieser Lauf ist bereits beendet, abgelaufen oder abgebrochen.",
       "agentJobCursorInvalid": "Dieser Link zur Seite der Agentenläufe ist nicht mehr gültig. Lade die Läufe neu und versuche es noch einmal.",
       "agentJobNotFound": "Die ID dieses Agentenlaufs wurde nicht gefunden oder ist nicht zugänglich.",
       "agentLimitReached": "Es sind nicht genügend KI-Credits übrig, um eine weitere Anfrage zu starten.",
@@ -1984,7 +1984,7 @@
       "automationRuleLimitReached": "Dein Tarif enthält {limit} aktive Automatisierungen. Wechsle deinen Tarif (ab {price} pro Nutzer und Monat) oder schalte eine andere Automatisierung aus.",
       "automationRuleNotFound": "Automatisierungs-ID nicht gefunden oder nicht zugänglich.",
       "automationRuleOwnerIneligible": "Die Eigentümerin oder der Eigentümer einer Automatisierung muss ein aktives Mitglied dieses Workspaces sein.",
-      "automationRuleRunCursorInvalid": "Dieser Link zur Seite des Ausführungsverlaufs ist nicht mehr gültig. Lade den Verlauf neu und versuche es noch einmal.",
+      "automationRuleRunCursorInvalid": "Dieser Link zur Seite des Laufverlaufs ist nicht mehr gültig. Lade den Verlauf neu und versuche es noch einmal.",
       "billingPortalUnavailable": "Das Abrechnungsportal ist für diesen Workspace nicht verfügbar. Wende dich für Änderungen an den Support.",
       "bookingAnswerInvalid": "Eine Antwort fehlt oder ist ungültig.",
       "bookingCalendarNotHosted": "Dieser Kalender gehört keinem Gastgeber dieser Buchungsseite. Nimm die IDs aus conflictCalendars.",
@@ -2163,7 +2163,7 @@
       "routineLimitReached": "Dein Tarif enthält {limit} geplante Automatisierungen pro Nutzer. Wechsle deinen Tarif für ein höheres Kontingent.",
       "routineNotFound": "Automatisierungs-ID nicht gefunden oder nicht zugänglich.",
       "routineOwnerIneligible": "Die Eigentümerin oder der Eigentümer der Automatisierung muss ein aktives Mitglied dieses Unternehmens sein.",
-      "routineRunCursorInvalid": "Dieser Link zur Seite des Ausführungsverlaufs ist nicht mehr gültig. Lade den Verlauf neu und versuche es noch einmal.",
+      "routineRunCursorInvalid": "Dieser Link zur Seite des Laufverlaufs ist nicht mehr gültig. Lade den Verlauf neu und versuche es noch einmal.",
       "routineRunNotOwner": "Nur der Eigentümer dieser Automatisierung kann sie ausführen, weil sie seine KI-Credits verbraucht.",
       "routineRunNowRequiresSchedule": "Nur Automatisierungen mit Zeitplan können manuell getestet werden.",
       "routineScheduleInvalid": "Dieser Zeitplan ist kein gültiger Cron-Ausdruck.",
@@ -6310,7 +6310,7 @@
     "never": "Nie",
     "owner": "Eigentümer",
     "ownerOnlyEdit": "Diese Automatisierung ist für dich schreibgeschützt. Sie wird nur als {owner} ausgeführt und kann von dieser Person bearbeitet oder pausiert werden. Admins können sie nur pausieren oder löschen.",
-    "ownerPermissionReadOnly": "Deine Rolle erlaubt dir, diese Automatisierung und ihre Ausführungen anzusehen, aber nicht, sie zu ändern oder zu testen.",
+    "ownerPermissionReadOnly": "Deine Rolle erlaubt dir, diese Automatisierung und ihre Läufe anzusehen, aber nicht, sie zu ändern oder zu testen.",
     "ownerUnavailable": "Eigentümer nicht verfügbar",
     "ownerUnavailableReadOnly": "Für diese Automatisierung ist keine Eigentümerin und kein Eigentümer mehr verfügbar. Sie bleibt pausiert und schreibgeschützt; ein Admin kann sie löschen.",
     "ranAs": "Ausgeführt als {owner}",
@@ -6432,7 +6432,7 @@
   "Runners": {
     "actions": "Optionen für {name}",
     "add": "Runner hinzufügen",
-    "addDescription": "Gib den Rechner an, auf dem der Runner läuft. Du erhältst einmalig einen Token, mit dem der Runner deine Agent-Aufträge in diesem Workspace abholt.",
+    "addDescription": "Gib den Rechner an, auf dem der Runner läuft. Du erhältst einmalig einen Token, mit dem der Runner deine Agentenläufe in diesem Workspace abholt.",
     "addTitle": "Runner hinzufügen",
     "clientNames": {
       "claude": "Claude Code",
@@ -6440,26 +6440,26 @@
       "gemini": "Gemini CLI"
     },
     "computersTitle": "Deine Computer",
-    "description": "Mit einem Runner laufen deine Agent-Schritte mit deinem eigenen Claude Code, Codex oder Gemini CLI auf deinem Rechner. Er holt die Aufträge der Automatisierungen ab, die dir gehören, führt die CLI aus, bei der du angemeldet bist, und meldet das Ergebnis zurück. Customermates erhält nie deine CLI-Anmeldung.",
+    "description": "Mit einem Runner laufen deine Agent-Schritte mit deinem eigenen Claude Code, Codex oder Gemini CLI auf deinem Rechner. Er holt die Agentenläufe der Automatisierungen ab, die dir gehören, startet die CLI, bei der du angemeldet bist, und meldet das Ergebnis zurück. Customermates erhält nie deine CLI-Anmeldung.",
     "dockerDescription": "Startet denselben Runner in einem Container. Binde den Anmeldeordner deiner CLI ein, damit sie angemeldet bleibt. Unter macOS liegt die Anmeldung von Claude Code im Schlüsselbund: Übergib dort den API-Schlüssel oder Token als Variable.",
     "dockerTitle": "Mit Docker starten",
-    "empty": "Du hast noch keinen Runner. Füge einen hinzu, um Agentenschritte mit deiner eigenen CLI auszuführen.",
+    "empty": "Du hast noch keinen Runner. Füge einen hinzu, um Agent-Schritte mit deiner eigenen CLI auszuführen.",
     "installDescription": "Benötigt Node 24 und Claude Code, Codex oder Gemini CLI, auf diesem Rechner angemeldet.",
     "installTitle": "Mit Node starten",
-    "jobMinutes": "Zeitlimit pro Auftrag",
-    "jobMinutesDescription": "Wie lange ein Auftrag laufen darf, bevor der Runner ihn stoppt, von 10 bis 120 Minuten. Aufträge, die hinter einem langen Auftrag warten, warten auch länger, bevor sie mit Zeitüberschreitung enden.",
-    "jobMinutesFor": "Zeitlimit pro Auftrag auf {name}",
-    "jobMinutesMeta": "bis zu {minutes} Min. pro Auftrag",
+    "jobMinutes": "Zeitlimit pro Lauf",
+    "jobMinutesDescription": "Wie lange ein Lauf dauern darf, bevor der Runner ihn stoppt, von 10 bis 120 Minuten. Läufe, die hinter einem langen Lauf warten, warten auch länger, bevor sie mit Zeitüberschreitung enden.",
+    "jobMinutesFor": "Zeitlimit pro Lauf auf {name}",
+    "jobMinutesMeta": "bis zu {minutes} Min. pro Lauf",
     "jobMinutesValue": "{minutes} Min.",
     "noClients": "Keine CLI gefunden",
     "offline": {
-      "body": "Deine Agent-Aufträge warten, und seit 10 Minuten hat sich kein Runner von dir verbunden, der sie übernehmen könnte. Starte deinen Runner oder prüfe den Rechner, auf dem er läuft. Ein Auftrag, der länger als 15 Minuten wartet, endet mit Zeitüberschreitung.",
+      "body": "Deine Agentenläufe warten, und seit 10 Minuten hat sich kein Runner von dir verbunden, der sie übernehmen könnte. Starte deinen Runner oder prüfe den Rechner, auf dem er läuft. Ein Lauf, der länger als 15 Minuten wartet, endet mit Zeitüberschreitung.",
       "title": "Dein Runner ist offline"
     },
     "offlineSince": "Offline seit {date}",
     "owner": "Hinzugefügt von",
     "revoke": "Widerrufen",
-    "revokeDescription": "{name} kann keine Aufträge mehr abholen, und die Aufträge, die er gerade ausführt oder die auf ihn warten, enden als abgebrochen. Das lässt sich nicht rückgängig machen. Füge einen neuen Runner hinzu, um den Rechner erneut zu verbinden.",
+    "revokeDescription": "{name} kann keine Läufe mehr abholen, und die Läufe, die er gerade ausführt oder die auf ihn warten, enden als abgebrochen. Das lässt sich nicht rückgängig machen. Füge einen neuen Runner hinzu, um den Rechner erneut zu verbinden.",
     "revokeTitle": "Diesen Runner widerrufen?",
     "sending": "Senden erlauben",
     "sendingFor": "Senden erlauben auf {name}",
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner widerrufen",
     "tokenCreated": "Runner hinzugefügt. Kopiere den Token jetzt, er wird nur einmal angezeigt.",
     "tokenLabel": "Runner-Token",
-    "tokenWarning": "Jeder mit diesem Token kann deine Runner-Aufträge in diesem Workspace abholen. Widerrufe den Runner, falls der Token bekannt wird.",
+    "tokenWarning": "Jeder mit diesem Token kann deine Agentenläufe in diesem Workspace abholen. Widerrufe den Runner, falls der Token bekannt wird.",
     "withheld": "Deine Rolle darf Runner nicht sehen, deshalb werden hier keine aufgeführt."
   },
   "ScheduleMeeting": {
@@ -6606,7 +6606,7 @@
   "SolutionStage": {
     "alt": "{area} im Beispiel-Workspace, mit Beispieldaten",
     "captions": {
-      "agents": "Wo Agentenschritte laufen: Mate, eigener Schlüssel oder eigener Rechner",
+      "agents": "Wo Agent-Schritte laufen: Mate, eigener Schlüssel oder eigener Rechner",
       "automations": "Automatisierungen, die von selbst laufen",
       "calendar": "Termine aus Ihren Datensätzen in einem Kalender",
       "clientOverview": "Alle Kunden mit Status und Verantwortlichen auf einen Blick",
