@@ -812,7 +812,7 @@
       "copyLink": "Link kopiëren",
       "copyTable": "Tabel kopiëren",
       "deleteChat": "Chat verwijderen",
-      "deleteChatBody": "Hiermee worden de berichten, de goedkeuringen en de acties van Mate in deze chat definitief verwijderd. Gegevens over AI-gebruik en facturering en CRM-records die via de chat zijn aangemaakt, blijven bestaan. Support-e-mails die al zijn verstuurd, worden niet teruggehaald.",
+      "deleteChatBody": "Hiermee worden de berichten, de goedkeuringen en het overzicht van de acties van Mate in deze chat definitief verwijderd. Gegevens over AI-gebruik en facturering en CRM-records die via de chat zijn aangemaakt, blijven bestaan. Support-e-mails die al zijn verstuurd, worden niet teruggehaald.",
       "deleteChatTitle": "Deze chat definitief verwijderen?",
       "deletePermanently": "Definitief verwijderen",
       "downloadFile": "Bestand downloaden",
@@ -1494,10 +1494,10 @@
     },
     "start": {
       "refusal": {
-        "credits": "Je AI-credits zijn voor deze periode op. Kies een recept of begin helemaal opnieuw.",
+        "credits": "Je AI-credits zijn voor deze periode op. Kies een recept of begin leeg.",
         "invalid": "Het concept paste niet bij je werkruimte. Probeer de lijst of het veld te noemen.",
         "rateLimited": "Er zijn het afgelopen uur al veel van zulke concepten gemaakt. Probeer het straks opnieuw of kies een recept.",
-        "unavailable": "Mate is nu niet beschikbaar. Kies een recept of begin helemaal opnieuw.",
+        "unavailable": "Mate is nu niet beschikbaar. Kies een recept of begin leeg.",
         "unclear": "Mate begreep niet wat er moet gebeuren. Zeg wat de automatisering start en wat er dan moet gebeuren.",
         "unsupported": "Dat kan een automatisering nog niet. Beschrijf het als een trigger en exacte stappen."
       }
@@ -1764,7 +1764,7 @@
         "inbox": "berichten, e-mail, mail, gesprekken, chats, gezamenlijke inbox, DM's, LinkedIn-berichten, WhatsApp",
         "knowledgeBase": "wiki, notities, pagina's, artikelen, docs, playbook, handboek, werkinstructies, bedrijfsinformatie",
         "notifications": "meldingen, bel, herinneringen, ongelezen, als gelezen markeren, nieuws",
-        "routines": "automatiseringen, schema's, terugkerende taken, workflows, triggers, automatiseringsregels",
+        "routines": "routines, automatiseringen, schema's, terugkerende taken, workflows, triggers, automatiseringsregels",
         "settings": "voorkeuren, opties, account, werkruimte",
         "trash": "verwijderde items, prullenbak, herstellen, verwijderen ongedaan maken"
       },
@@ -1961,7 +1961,7 @@
       "agentJobCursorInvalid": "Die paginalink voor de agentuitvoeringen is niet meer geldig. Laad de uitvoeringen opnieuw en probeer het nogmaals.",
       "agentJobNotFound": "De ID van deze agentuitvoering is niet gevonden of niet toegankelijk.",
       "agentLimitReached": "Er zijn te weinig AI-credits over om nog een verzoek te starten.",
-      "agentModelUnavailable": "Dat model van Mate is niet beschikbaar.",
+      "agentModelUnavailable": "Dat model is niet beschikbaar. Kies een ander model.",
       "agentOwnKeyPlanRequired": "Agents uitvoeren met je eigen sleutel van een aanbieder zit in de betaalde abonnementen. Upgrade je abonnement om een sleutel toe te voegen.",
       "agentProviderKeyInvalid": "De aanbieder heeft deze sleutel niet geaccepteerd. Controleer of je de hele sleutel hebt gekopieerd en of hij actief is.",
       "agentProviderKeyNotFound": "Deze sleutel van een aanbieder is niet gevonden in deze werkruimte.",
@@ -2041,12 +2041,12 @@
       "emailFolderNotMovable": "Deze map kan geen verplaatste e-mail ontvangen.",
       "emailLinkColourInvalid": "Voer # in, gevolgd door 6 hexadecimale tekens (0–9, A–F), bijvoorbeeld #1A2B3C.",
       "emailMismatch": "E-mailadressen moeten overeenkomen.",
-      "emailNotVerified": "E-mailadres niet geverifieerd.",
+      "emailNotVerified": "Je e-mailadres is nog niet bevestigd. Open de link in de e-mail die we je hebben gestuurd. Je kunt die opnieuw laten versturen onder Instellingen › Profiel & voorkeuren.",
       "emailRecipientsRequired": "Voeg minstens één ontvanger toe bij Aan, Cc of Bcc.",
       "emailVerificationRequired": "Verifieer je e-mailadres om dit account te blijven gebruiken. Log in op de app en vraag een nieuwe verificatielink aan.",
       "enterpriseCheckoutUnavailable": "Enterprise-werkruimtes worden handmatig gefactureerd en kunnen niet zelf online afrekenen.",
       "filterBetweenInvalidArrayLength": "De operator “between” vereist een array met precies 2 elementen.",
-      "generic": "Er is een fout opgetreden.",
+      "generic": "Er is iets misgegaan. Probeer het opnieuw.",
       "incomingWebhookMappingInvalid": "Controleer de veldtoewijzing: elk toegewezen veld moet een veld van deze lijst zijn dat een webhook kan vullen, en upsert heeft een toegewezen koppelveld nodig.",
       "incomingWebhookNotFound": "Deze inkomende webhook is niet gevonden.",
       "inmailSignatureRequired": "Voeg een handtekening toe voor de Recruiter-InMail.",
@@ -2164,7 +2164,7 @@
       "routineNotFound": "Automatiserings-ID niet gevonden of niet toegankelijk.",
       "routineOwnerIneligible": "De eigenaar van de automatisering moet een actief lid van dit bedrijf zijn.",
       "routineRunCursorInvalid": "Die paginalink voor de uitvoeringsgeschiedenis is niet meer geldig. Laad de geschiedenis opnieuw en probeer het nogmaals.",
-      "routineRunNotOwner": "Alleen de persoon die eigenaar van deze automatisering is, kan deze uitvoeren, omdat daarvoor de AI-credits van die persoon worden gebruikt.",
+      "routineRunNotOwner": "Alleen de eigenaar van deze automatisering kan die uitvoeren, omdat daarvoor de AI-credits van de eigenaar worden gebruikt.",
       "routineRunNowRequiresSchedule": "Alleen geplande automatiseringen kunnen handmatig worden getest.",
       "routineScheduleInvalid": "Dat schema is geen geldige cron-expressie.",
       "routineScheduleRequired": "Kies een schema of een eenmalige datum voor deze automatisering.",
@@ -2211,7 +2211,7 @@
       "userNotFound": "Lid-ID niet gevonden of niet toegankelijk.",
       "userPlatformOperatorStatusForbidden": "Dit is het enige actieve account van de laatste Customermates-platformoperator en kan hier daarom niet worden gedeactiveerd. Neem contact op met Customermates-support.",
       "userRoleRequired": "Dit lid heeft nog geen rol. Kies een rol samen met de wijziging.",
-      "userSelfAdminUpdateForbidden": "Je kunt je eigen account niet bijwerken via teambeheer.",
+      "userSelfAdminUpdateForbidden": "Je kunt je eigen rol of status niet wijzigen. Vraag een andere beheerder. Je naam wijzig je onder Instellingen › Profiel & voorkeuren.",
       "userStatusRequired": "Dit lid wacht op goedkeuring. Kies actief of inactief samen met de wijziging.",
       "webhookBodyTemplateInvalid": "De bodysjabloon moet een geldig JSON-object opleveren.",
       "webhookDeliveryInProgress": "Deze bezorging wordt nog verstuurd. Verstuur opnieuw zodra deze is geslaagd of mislukt.",
@@ -4792,7 +4792,7 @@
       "ofCap": "{percent}% van het maandelijkse plafond van {cap}"
     },
     "users": {
-      "description": "{active} actief, {pending} wachten op autorisatie",
+      "description": "{active} actief, {pending} wachten op goedkeuring",
       "label": "Gebruikers"
     },
     "workspaces": {
@@ -4943,7 +4943,7 @@
       }
     },
     "stats": {
-      "assistantConversations": "Assistent-chats",
+      "assistantConversations": "Chats met Mate",
       "connectedAccounts": "Gekoppelde accounts",
       "lastActive": "Laatste login",
       "lastActivity": "Laatst vastgelegde wijziging",
@@ -5957,7 +5957,7 @@
     "openRecord": "{name} openen",
     "operation": "Berekening",
     "operationCancelled": "De wijziging is geannuleerd.",
-    "operationFailed": "De wijziging is mislukt. De vorige volledige staat is nog actief.",
+    "operationFailed": "De wijziging is mislukt. Alles is nog zoals het was. Probeer het opnieuw.",
     "operationNamed": "Berekening: {operation}",
     "operationPending": "Wijzigingen worden voorbereid. Bestaande gegevens blijven beschikbaar.",
     "operationProgress": "{processed} van {total} voorbereid",
@@ -6476,7 +6476,7 @@
     "toastRevoked": "Runner ingetrokken",
     "tokenCreated": "Runner toegevoegd. Kopieer het token nu, het wordt maar één keer getoond.",
     "tokenLabel": "Runner-token",
-    "tokenWarning": "Iedereen met dit token kan jouw uitvoeringen voor de runner in deze werkruimte ophalen. Trek de runner in als het token uitlekt.",
+    "tokenWarning": "Iedereen met dit token kan jouw agentuitvoeringen in deze werkruimte ophalen. Trek de runner in als het token uitlekt.",
     "withheld": "Je rol mag runners niet zien, dus hier staan er geen."
   },
   "ScheduleMeeting": {
@@ -7371,8 +7371,8 @@
   },
   "WorkspaceInvitation": {
     "inactive": {
-      "body": "Een beheerder heeft je toegang tot deze werkruimte gedeactiveerd. Vraag een beheerder om die weer te activeren.",
-      "bodyNamed": "Een beheerder heeft je toegang tot {workspace} gedeactiveerd. Vraag een beheerder om die weer te activeren.",
+      "body": "Een beheerder heeft je toegang tot deze werkruimte gedeactiveerd. Vraag een beheerder om die opnieuw te activeren.",
+      "bodyNamed": "Een beheerder heeft je toegang tot {workspace} gedeactiveerd. Vraag een beheerder om die opnieuw te activeren.",
       "title": "Je toegang is gedeactiveerd"
     },
     "join": {
