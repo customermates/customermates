@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+import { focusLost } from "@/components/ui/late-focus";
+
 export function useHeadingFocus({ title, arrivesByItself = false }: { title: string; arrivesByItself?: boolean }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousTitle = useRef(title);
@@ -7,8 +9,7 @@ export function useHeadingFocus({ title, arrivesByItself = false }: { title: str
   useEffect(() => {
     if (previousTitle.current === title) return;
     previousTitle.current = title;
-    const focusLost = !document.activeElement || document.activeElement === document.body;
-    if (arrivesByItself && !focusLost) return;
+    if (arrivesByItself && !focusLost()) return;
     headingRef.current?.focus();
   }, [arrivesByItself, title]);
 
