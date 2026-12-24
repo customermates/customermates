@@ -125,7 +125,7 @@
       "consequence": {
         "accountConnect": "Collegare un canale di messaggistica",
         "accountConnectTarget": "Collegare {target}",
-        "calendarSubscriptionRevoke": "Revoca l’URL di abbonamento al calendario selezionato; le app di calendario abbonate smettono di aggiornarsi",
+        "calendarSubscriptionRevoke": "Revocare l’URL di abbonamento al calendario selezionato; le app di calendario abbonate smettono di aggiornarsi",
         "chatSend": "Inviare alla conversazione selezionata",
         "draftDiscard": "Eliminare definitivamente la bozza salvata selezionata",
         "draftSave": "Salvare una bozza nella conversazione selezionata",
@@ -133,8 +133,8 @@
         "externalManage": "Modificare i dati nell’account esterno collegato",
         "recordsDelete": "{count, plural, one {Puoi ripristinarlo dal Cestino per 30 giorni.} other {Puoi ripristinarli dal Cestino per 30 giorni.}}",
         "recordsDeletePermanent": "Questa azione è irreversibile.",
-        "roleDelete": "Elimina il ruolo selezionato",
-        "roleSave": "Salva il ruolo e il suo accesso ai record",
+        "roleDelete": "Eliminare il ruolo selezionato",
+        "roleSave": "Salvare il ruolo e il suo accesso ai record",
         "routineDelete": "Spostare l’automazione pianificata selezionata e la sua cronologia nel Cestino, da cui puoi ripristinarla per 30 giorni",
         "routinePause": "Mettere in pausa l’automazione pianificata selezionata",
         "routineRun": "Eseguire ora l’automazione pianificata selezionata",
@@ -160,7 +160,7 @@
         "teamInviteTarget": "Inviare inviti per e-mail ({count}) a: {target}",
         "teamRemove": "Rimuovere il membro del team selezionato da questo spazio di lavoro",
         "teamUpdate": "Modificare il ruolo o lo stato del membro del team selezionato",
-        "threadMove": "Sposta la conversazione in un’altra cartella della casella",
+        "threadMove": "Spostare la conversazione in un’altra cartella della casella",
         "threadUpdate": "Modificare lo stato della conversazione selezionata",
         "threadUpdateState": "Impostare lo stato della conversazione su «{state}»",
         "webhookCreate": "Creare un webhook",
@@ -247,9 +247,9 @@
             "running": "Controllo dei comandi disponibili"
           },
           "interact": {
-            "done": "Controllo attivato",
-            "error": "Impossibile attivare il controllo",
-            "running": "Attivazione del controllo"
+            "done": "Comando attivato",
+            "error": "Impossibile attivare il comando",
+            "running": "Attivazione del comando"
           },
           "navigate": {
             "done": "Aperta la vista corretta",
@@ -820,12 +820,12 @@
       "downloadTable": "Scarica tabella",
       "editQueued": "Modifica il messaggio in coda",
       "externalLinkTitle": "Aprire il link esterno?",
-      "externalLinkWarning": "Questo link porta a un sito esterno a Customermates. Controllare l’indirizzo prima di aprirlo.",
+      "externalLinkWarning": "Questo link porta a un sito esterno a Customermates. Controlla l’indirizzo prima di aprirlo.",
       "finalizing": "Completamento e salvataggio delle modifiche…",
       "history": "Cronologia chat",
       "imageNotAvailable": "Immagine non disponibile",
       "linkCopied": "Link copiato",
-      "loadChatFailed": "Non è stato possibile caricare la chat. Selezionarla di nuovo per riprovare.",
+      "loadChatFailed": "Non è stato possibile caricare la chat. Selezionala di nuovo per riprovare.",
       "loadingChat": "Caricamento della chat…",
       "loadingOlderMessages": "Caricamento dei messaggi precedenti",
       "loadMoreChats": "Carica altre chat",
@@ -1104,7 +1104,7 @@
       "days": "Giorni",
       "daysFromToday": "Giorni da oggi",
       "direction": "Prima o dopo",
-      "dueDays": "Scadenza tra giorni",
+      "dueDays": "Scadenza in giorni",
       "dueField": "Campo scadenza",
       "event": "Evento",
       "field": "Campo",
@@ -1147,7 +1147,7 @@
       "agentRunnerUnavailable": "Il runner scelto non è più disponibile.",
       "noRecipients": "Non c’era nessuno da avvisare.",
       "previousEffectFailed": "Un passaggio precedente non è riuscito, quindi questo non è stato eseguito.",
-      "recordMissing": "Il record non esiste più o non è leggibile per il proprietario.",
+      "recordMissing": "Il record non esiste più o il proprietario non può leggerlo.",
       "ruleInvalid": "L’automazione non è più valida. Aprila, controlla i passaggi e salvala di nuovo.",
       "runAbandoned": "L’esecuzione non è potuta partire entro 30 minuti ed è stata abbandonata.",
       "unexpectedError": "Qualcosa è andato storto da parte nostra.",
@@ -1162,7 +1162,7 @@
       "planPaused": "Disattivata perché il piano consente meno automazioni attive. Si riattiva quando il piano lo permette."
     },
     "effect": {
-      "agent": "Chiedere a un agente",
+      "agent": "Chiedi a un agente",
       "callWebhook": "Chiama un webhook",
       "createRecord": "Crea un record",
       "notify": "Avvisa",
@@ -1411,7 +1411,7 @@
         "title": "Avvisarmi quando una prenotazione viene annullata"
       },
       "chaseDocuments": {
-        "description": "7 giorni dopo una data di richiesta, creare un’attività per sollecitare i documenti e avvisare la persona responsabile.",
+        "description": "7 giorni dopo una data di richiesta, creare un’attività per sollecitare i documenti e avvisare il proprietario.",
         "effects": {
           "action": "Sollecita i documenti di {record}",
           "notify": "Documenti ancora mancanti: {record}"
@@ -1419,7 +1419,7 @@
         "title": "Sollecitare i documenti mancanti"
       },
       "followUpAfterOffer": {
-        "description": "Quando cambia la fase, creare un’attività di follow-up tra 3 giorni e avvisare la persona responsabile.",
+        "description": "Quando cambia la fase, creare un’attività di follow-up tra 3 giorni e avvisare il proprietario.",
         "effects": {
           "action": "Follow-up su {record}",
           "notify": "Offerta inviata: {record}"
@@ -1427,7 +1427,7 @@
         "title": "Follow-up dopo un’offerta"
       },
       "remindBeforeRenewal": {
-        "description": "30 giorni prima della fine di un contratto, creare un’attività di rinnovo e avvisare la persona responsabile.",
+        "description": "30 giorni prima della fine di un contratto, creare un’attività di rinnovo e avvisare il proprietario.",
         "effects": {
           "action": "Rinnovo: {record}",
           "notify": "Rinnovo in arrivo: {record}"
@@ -1442,15 +1442,15 @@
         "title": "Revisione settimanale"
       },
       "welcomeSubmission": {
-        "description": "Quando viene inviato un modulo, creare un’attività di benvenuto per domani e avvisare la persona responsabile.",
+        "description": "Quando viene inviato un modulo, creare un’attività di benvenuto per domani e avvisare il proprietario.",
         "effects": {
           "action": "Dai il benvenuto a {record}",
           "notify": "Nuovo invio: {record}"
         },
-        "title": "Dare il benvenuto a un invio di modulo"
+        "title": "Dare il benvenuto a chi invia un modulo"
       },
       "wonOrLostReason": {
-        "description": "Quando la fase viene impostata senza un motivo, avvisare la persona responsabile di aggiungerne uno.",
+        "description": "Quando la fase viene impostata senza un motivo, avvisare il proprietario di aggiungerne uno.",
         "effects": {
           "notify": "Aggiungi un motivo a {record}"
         },
@@ -1481,9 +1481,9 @@
         "callWebhook": "chiamare un webhook",
         "createRecord": "creare un elemento in {list}",
         "notifyAssignees": "avvisare le persone assegnate",
-        "notifyBoth": "avvisare la persona responsabile e le persone assegnate",
+        "notifyBoth": "avvisare il proprietario e le persone assegnate",
         "notifyMembers": "avvisare i membri scelti",
-        "notifyOwner": "avvisare la persona responsabile",
+        "notifyOwner": "avvisare il proprietario",
         "setField": "impostare {field}"
       },
       "if": "se {condition}",
@@ -1496,9 +1496,9 @@
       "refusal": {
         "credits": "I tuoi crediti IA sono esauriti per questo periodo. Scegli una ricetta o parti da zero.",
         "invalid": "La bozza non si adattava al tuo spazio di lavoro. Prova a indicare la lista o il campo.",
-        "rateLimited": "Hai composto molto nell’ultima ora. Riprova tra un po’ oppure scegli una ricetta.",
+        "rateLimited": "Hai fatto molte richieste nell’ultima ora. Riprova tra un po’ oppure scegli una ricetta.",
         "unavailable": "Mate non è disponibile al momento. Scegli una ricetta o parti da zero.",
-        "unclear": "Mate non ha capito che cosa deve succedere. Di’ che cosa la fa partire e che cosa deve fare.",
+        "unclear": "Mate non ha capito che cosa deve succedere. Di’ che cosa fa partire l’automazione e che cosa deve fare.",
         "unsupported": "Un’automazione non può ancora farlo. Descrivila come un trigger e passaggi esatti."
       }
     },
@@ -1526,7 +1526,7 @@
     "appearance": {
       "accent": "Colore di accento",
       "accentOwn": "Questa pagina usa un proprio colore per i pulsanti e il giorno scelto.",
-      "accentWorkspace": "Se vuoto usa il colore dello spazio di lavoro dell’Identità visiva.",
+      "accentWorkspace": "Se il campo è vuoto, vale il colore dello spazio di lavoro definito in Identità visiva.",
       "customName": "Nome da mostrare",
       "image": {
         "hostPhoto": "Foto dell’organizzatore",
@@ -2099,7 +2099,7 @@
       "planWebhooksNotIncluded": "I webhook e n8n non sono inclusi nel piano Free. Passa a Starter ({price} per utente al mese) per creare webhook.",
       "privacyAcknowledgementRequired": "Conferma di aver letto l’Informativa sulla privacy.",
       "publicFormConfigurationInvalid": "Controlla il modulo: ogni domanda deve essere un campo di questa lista e una persona collegata richiede una lista con recapiti e una relazione con questa lista.",
-      "publicFormExists": "Questa lista ha già un modulo. Aggiornalo invece.",
+      "publicFormExists": "Questa lista ha già un modulo. Modifica quello.",
       "publicFormNotFound": "Questo modulo non è stato trovato.",
       "publicLinkExpiryInPast": "La data di fine deve essere oggi o successiva.",
       "recordAddressCandidateInvalid": "Questo suggerimento di indirizzo non è più valido. Cerca di nuovo l’indirizzo.",

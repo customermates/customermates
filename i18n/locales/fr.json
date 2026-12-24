@@ -247,9 +247,9 @@
             "running": "Vérification des éléments d’interface disponibles"
           },
           "interact": {
-            "done": "Commande activée",
-            "error": "Impossible d’activer cette commande",
-            "running": "Activation de la commande"
+            "done": "Élément d’interface activé",
+            "error": "Impossible d’activer cet élément d’interface",
+            "running": "Activation de l’élément d’interface"
           },
           "navigate": {
             "done": "Vue correspondante ouverte",
@@ -275,7 +275,7 @@
           },
           "read": {
             "done": "Conversations vérifiées",
-            "error": "Impossible de consulter les conversations",
+            "error": "Impossible de vérifier les conversations",
             "running": "Vérification des conversations"
           },
           "send": {
@@ -536,7 +536,7 @@
     "credits": {
       "blocked": {
         "configuration_unavailable": "Mate est temporairement indisponible. Votre historique reste accessible.",
-        "credits_exhausted": "Vous avez utilisé l’usage Mate de ce mois. Les nouvelles demandes reprendront le {resetAt} ; votre historique reste accessible.",
+        "credits_exhausted": "Votre usage Mate de ce mois est épuisé. Les nouvelles demandes reprendront le {resetAt} ; votre historique reste accessible.",
         "self_hosted": "Mate est disponible uniquement dans le cloud. Les espaces de travail auto-hébergés peuvent continuer à utiliser des clients MCP externes avec leur propre fournisseur d’IA.",
         "subscription_unavailable": "Un abonnement cloud actif est nécessaire pour envoyer de nouvelles demandes à Mate. Votre historique reste accessible."
       },
@@ -565,7 +565,7 @@
     "greeting": {
       "headline": "Bonjour, je suis Mate",
       "subtitle": "Posez-moi toutes vos questions sur votre espace de travail, ou dites-moi quoi faire et je m’en occupe.",
-      "support": "Si quelque chose ne fonctionne pas, je peux envoyer la conversation récente à notre équipe par e-mail, qui vous répondra par e-mail."
+      "support": "Si quelque chose ne fonctionne pas, je peux envoyer la conversation récente par e-mail à notre équipe, qui vous répondra aussi par e-mail."
     },
     "openSavedView": "Ouvrir la vue enregistrée",
     "placeholder": "Interrogez votre CRM…",
@@ -859,7 +859,7 @@
     }
   },
   "AgentJobs": {
-    "empty": "Aucun agent n’a encore tourné.",
+    "empty": "Aucun agent n’a encore été exécuté.",
     "errors": {
       "contextLimit": "La tâche demandait plus de contexte qu’une exécution ne peut en contenir",
       "creditLimit": "Arrêtée quand les crédits de cette exécution ont été épuisés",
@@ -1147,7 +1147,7 @@
       "agentRunnerUnavailable": "Le runner choisi n’est plus disponible.",
       "noRecipients": "Il n’y avait personne à prévenir.",
       "previousEffectFailed": "Une étape précédente a échoué, celle-ci n’a donc pas été exécutée.",
-      "recordMissing": "L’enregistrement a disparu ou n’est pas lisible pour le propriétaire.",
+      "recordMissing": "L’enregistrement n’existe plus ou le propriétaire ne peut pas le lire.",
       "ruleInvalid": "L’automatisation n’est plus valide. Ouvrez-la, vérifiez ses étapes et enregistrez-la de nouveau.",
       "runAbandoned": "L’exécution n’a pas pu démarrer dans les 30 minutes et a été abandonnée.",
       "unexpectedError": "Une erreur s’est produite de notre côté.",
@@ -1411,15 +1411,15 @@
         "title": "Me prévenir quand une réservation est annulée"
       },
       "chaseDocuments": {
-        "description": "7 jours après une date de demande, créer une tâche pour relancer les documents et prévenir la personne responsable.",
+        "description": "7 jours après une date de demande, créer une tâche pour réclamer les documents et prévenir le propriétaire.",
         "effects": {
-          "action": "Relancer les documents de {record}",
+          "action": "Réclamer les documents de {record}",
           "notify": "Documents toujours manquants : {record}"
         },
-        "title": "Relancer les documents manquants"
+        "title": "Réclamer les documents manquants"
       },
       "followUpAfterOffer": {
-        "description": "Quand l’étape change, créer une tâche de relance dans 3 jours et prévenir la personne responsable.",
+        "description": "Quand l’étape change, créer une tâche de relance dans 3 jours et prévenir le propriétaire.",
         "effects": {
           "action": "Relancer {record}",
           "notify": "Offre envoyée : {record}"
@@ -1427,7 +1427,7 @@
         "title": "Relancer après une offre"
       },
       "remindBeforeRenewal": {
-        "description": "30 jours avant la fin d’un contrat, créer une tâche de renouvellement et prévenir la personne responsable.",
+        "description": "30 jours avant la fin d’un contrat, créer une tâche de renouvellement et prévenir le propriétaire.",
         "effects": {
           "action": "Renouvellement : {record}",
           "notify": "Renouvellement à venir : {record}"
@@ -1442,15 +1442,15 @@
         "title": "Bilan hebdomadaire"
       },
       "welcomeSubmission": {
-        "description": "Quand un formulaire est envoyé, créer une tâche d’accueil pour demain et prévenir la personne responsable.",
+        "description": "Quand un formulaire est envoyé, créer une tâche d’accueil pour demain et prévenir le propriétaire.",
         "effects": {
           "action": "Accueillir {record}",
           "notify": "Nouvel envoi : {record}"
         },
-        "title": "Accueillir un envoi de formulaire"
+        "title": "Accueillir la personne qui envoie un formulaire"
       },
       "wonOrLostReason": {
-        "description": "Quand l’étape est définie sans motif, demander à la personne responsable d’en ajouter un.",
+        "description": "Quand l’étape est définie sans motif, demander au propriétaire d’en ajouter un.",
         "effects": {
           "notify": "Ajouter un motif à {record}"
         },
@@ -1481,9 +1481,9 @@
         "callWebhook": "appeler un webhook",
         "createRecord": "créer un élément dans {list}",
         "notifyAssignees": "prévenir les personnes assignées",
-        "notifyBoth": "prévenir la personne responsable et les personnes assignées",
+        "notifyBoth": "prévenir le propriétaire et les personnes assignées",
         "notifyMembers": "prévenir les membres choisis",
-        "notifyOwner": "prévenir la personne responsable",
+        "notifyOwner": "prévenir le propriétaire",
         "setField": "définir {field}"
       },
       "if": "si {condition}",
@@ -1496,9 +1496,9 @@
       "refusal": {
         "credits": "Vos crédits IA sont épuisés pour cette période. Choisissez une recette ou partez de zéro.",
         "invalid": "Le brouillon ne correspondait pas à votre espace de travail. Essayez de nommer la liste ou le champ.",
-        "rateLimited": "Vous avez beaucoup composé cette dernière heure. Réessayez dans un moment ou choisissez une recette.",
+        "rateLimited": "Vous avez fait beaucoup de demandes au cours de la dernière heure. Réessayez dans un moment ou choisissez une recette.",
         "unavailable": "Mate n’est pas disponible pour le moment. Choisissez une recette ou partez de zéro.",
-        "unclear": "Mate n’a pas compris ce qui doit se passer. Dites ce qui la déclenche et ce qu’elle doit faire.",
+        "unclear": "Mate n’a pas compris ce qui doit se passer. Dites ce qui déclenche l’automatisation et ce qu’elle doit faire.",
         "unsupported": "Une automatisation ne peut pas encore faire cela. Décrivez-la comme un déclencheur et des étapes exactes."
       }
     },
@@ -1526,7 +1526,7 @@
     "appearance": {
       "accent": "Couleur d’accent",
       "accentOwn": "Cette page utilise sa propre couleur pour les boutons et le jour choisi.",
-      "accentWorkspace": "Vide utilise la couleur de l’espace de travail définie dans l’image de marque.",
+      "accentWorkspace": "Si le champ est vide, la couleur de l’espace de travail définie dans Image de marque s’applique.",
       "customName": "Nom à afficher",
       "image": {
         "hostPhoto": "Photo de l’hôte",
@@ -2099,7 +2099,7 @@
       "planWebhooksNotIncluded": "Les webhooks et n8n ne sont pas inclus dans la formule Free. Passez à Starter ({price} par utilisateur et par mois) pour créer des webhooks.",
       "privacyAcknowledgementRequired": "Veuillez confirmer que vous avez lu la politique de confidentialité.",
       "publicFormConfigurationInvalid": "Vérifiez le formulaire : chaque question doit être un champ de cette liste, et une personne liée exige une liste avec des coordonnées et une relation avec cette liste.",
-      "publicFormExists": "Cette liste a déjà un formulaire. Mettez-le à jour à la place.",
+      "publicFormExists": "Cette liste a déjà un formulaire. Modifiez plutôt ce formulaire.",
       "publicFormNotFound": "Ce formulaire est introuvable.",
       "publicLinkExpiryInPast": "La date de fin doit être aujourd’hui ou plus tard.",
       "recordAddressCandidateInvalid": "Cette suggestion d’adresse n’est plus valide. Recherchez à nouveau l’adresse.",
