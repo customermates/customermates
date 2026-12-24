@@ -1411,7 +1411,7 @@
         "title": "Mich benachrichtigen, wenn eine Buchung storniert wird"
       },
       "chaseDocuments": {
-        "description": "7 Tage nach einem Anfragedatum eine Aufgabe zum Nachfordern der Unterlagen anlegen und die Besitzerin oder den Besitzer benachrichtigen.",
+        "description": "7 Tage nach einem Anfragedatum eine Aufgabe zum Nachfordern der Unterlagen anlegen und die Eigentümerin oder den Eigentümer benachrichtigen.",
         "effects": {
           "action": "Unterlagen von {record} nachfordern",
           "notify": "Unterlagen fehlen noch: {record}"
@@ -1419,7 +1419,7 @@
         "title": "Fehlende Unterlagen nachfordern"
       },
       "followUpAfterOffer": {
-        "description": "Wenn sich die Phase ändert, eine Nachfass-Aufgabe in 3 Tagen anlegen und die Besitzerin oder den Besitzer benachrichtigen.",
+        "description": "Wenn sich die Phase ändert, eine Nachfass-Aufgabe in 3 Tagen anlegen und die Eigentümerin oder den Eigentümer benachrichtigen.",
         "effects": {
           "action": "Bei {record} nachfassen",
           "notify": "Angebot gesendet: {record}"
@@ -1427,7 +1427,7 @@
         "title": "Nach einem Angebot nachfassen"
       },
       "remindBeforeRenewal": {
-        "description": "30 Tage vor Vertragsende eine Aufgabe zur Verlängerung anlegen und die Besitzerin oder den Besitzer benachrichtigen.",
+        "description": "30 Tage vor Vertragsende eine Aufgabe zur Verlängerung anlegen und die Eigentümerin oder den Eigentümer benachrichtigen.",
         "effects": {
           "action": "Verlängerung: {record}",
           "notify": "Verlängerung steht an: {record}"
@@ -1442,7 +1442,7 @@
         "title": "Wochenrückblick"
       },
       "welcomeSubmission": {
-        "description": "Wenn ein Formular abgeschickt wird, eine Willkommensaufgabe für morgen anlegen und die Besitzerin oder den Besitzer benachrichtigen.",
+        "description": "Wenn ein Formular abgeschickt wird, eine Willkommensaufgabe für morgen anlegen und die Eigentümerin oder den Eigentümer benachrichtigen.",
         "effects": {
           "action": "{record} willkommen heißen",
           "notify": "Neue Einsendung: {record}"
@@ -1450,7 +1450,7 @@
         "title": "Eine Formulareinsendung begrüßen"
       },
       "wonOrLostReason": {
-        "description": "Wenn die Phase ohne Grund gesetzt wird, die Besitzerin oder den Besitzer bitten, einen Grund zu ergänzen.",
+        "description": "Wenn die Phase ohne Grund gesetzt wird, die Eigentümerin oder den Eigentümer bitten, einen Grund zu ergänzen.",
         "effects": {
           "notify": "Grund bei {record} ergänzen"
         },
@@ -1481,9 +1481,9 @@
         "callWebhook": "einen Webhook aufrufen",
         "createRecord": "ein Element in {list} anlegen",
         "notifyAssignees": "die Zugewiesenen benachrichtigen",
-        "notifyBoth": "die Besitzerin oder den Besitzer und die Zugewiesenen benachrichtigen",
+        "notifyBoth": "die Eigentümerin oder den Eigentümer und die Zugewiesenen benachrichtigen",
         "notifyMembers": "die ausgewählten Mitglieder benachrichtigen",
-        "notifyOwner": "die Besitzerin oder den Besitzer benachrichtigen",
+        "notifyOwner": "die Eigentümerin oder den Eigentümer benachrichtigen",
         "setField": "{field} setzen"
       },
       "if": "wenn {condition}",
@@ -7315,7 +7315,7 @@
         "formal": "Kundinnen und Kunden werden gesiezt: Anrede mit „Sie“ und Nachnamen, höflich und professionell.",
         "heading": "Anrede",
         "informal": "Kundinnen und Kunden werden geduzt: Anrede mit „du“ und Vornamen, freundlich und direkt.",
-        "source": "Festgelegt von der Inhaberin oder dem Inhaber bei der Einrichtung des Workspace."
+        "source": "Bei der Einrichtung des Workspace festgelegt."
       },
       "answersSource": "Antworten aus der Einrichtung des Workspace ({date})",
       "competitor": {
