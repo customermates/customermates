@@ -48,7 +48,7 @@ function leaveGallery() {
 }
 
 const chosenArea = () => container.querySelector('button[aria-pressed="true"]')?.textContent;
-const field = () => container.querySelector("input")!;
+const field = () => container.querySelector<HTMLInputElement>('input[type="search"]') as HTMLInputElement;
 const shown = () =>
   [...container.querySelectorAll<HTMLElement>("[data-template-card]")].map((card) => card.dataset.templateCard);
 
