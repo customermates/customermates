@@ -256,7 +256,7 @@ test("puts a chat message that was not sent back into its field and says why", a
   await page.keyboard.type(text);
   await send(page);
 
-  const notice = page.locator("[data-sonner-toast]").filter({ hasText: "Your text is back in the message field." });
+  const notice = page.locator("[data-sonner-toast]").filter({ hasText: "Your message is back in the message field." });
   await expect(notice).toContainText("The provider rejected this request.");
   await expect(field).toHaveValue(text);
   await expect(field).toBeFocused();

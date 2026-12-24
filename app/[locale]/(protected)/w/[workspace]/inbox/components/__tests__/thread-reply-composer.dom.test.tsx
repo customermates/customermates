@@ -377,7 +377,8 @@ describe("the message field of a chat", () => {
       notice: { action: expect.objectContaining({ label: "Inbox.compose.retry" }) },
     },
     { label: "stays empty when the connection came back before sending failed", reconnects: true, left: "" },
-  ])("$label", async ({ typed, reconnects, left, notice }) => {
+    { label: "stays empty when the failure is an answer of the server", answered: { digest: "synthetic" }, left: "" },
+  ])("$label", async ({ typed, reconnects, answered, left, notice }) => {
     vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     let fail!: (error: Error) => void;
     actions.sendChatMessageAction.mockReturnValueOnce(
@@ -393,13 +394,36 @@ describe("the message field of a chat", () => {
     if (reconnects) window.dispatchEvent(new Event("online"));
 
     await act(async () => {
-      fail(new TypeError("Failed to fetch"));
+      fail(Object.assign(new TypeError("Failed to fetch"), answered));
       await Promise.resolve();
     });
 
     expect(field().value).toBe(left);
     if (notice) expect(toast.error).toHaveBeenCalledWith("Inbox.compose.sendOffline", expect.objectContaining(notice));
     else expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it("leaves a text that came back with its conversation when the page of another one opens", async () => {
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    actions.sendChatMessageAction.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    open(MessagingProvider.linkedin);
+    click(replyButton());
+    type(field(), "One message");
+    await act(async () => {
+      pressSendShortcut(field());
+      await Promise.resolve();
+    });
+    expect(field().value).toBe("One message");
+
+    open(MessagingProvider.linkedin, true);
+
+    expect(replyButton().getAttribute("aria-expanded")).toBe("false");
+    expect(store.form.body).toBe("");
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([expect.objectContaining({ bodyText: "One message" })]);
+    expect(toast.error).toHaveBeenLastCalledWith(
+      "Inbox.compose.sendOffline",
+      expect.objectContaining({ description: "Inbox.compose.textKept" }),
+    );
   });
 
   it("opens a saved draft with the cursor behind its text", () => {

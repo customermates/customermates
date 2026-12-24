@@ -23,6 +23,7 @@ import { BaseFormStore } from "@/core/base/base-form.store";
 import { isDraftThreadId } from "@/ee/messaging/provider";
 import { isEmailProvider } from "@/features/records/record-identity-provider";
 import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
+import { errorDigest } from "@/core/errors/error-digest";
 import { defaultEmailSettings } from "@/ee/messaging/email-settings";
 import { composeEmailBodies } from "@/ee/messaging/outbound/email-signature";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
@@ -58,8 +59,11 @@ function sameValues(left: readonly string[], right: readonly string[]): boolean 
 
 type DeliveryResult = Awaited<ReturnType<typeof sendEmailAction>>;
 
+type Announce = (options: ExternalToast) => void;
+
 type PendingDelivery = {
   message: MessagingMessageDto;
+  composed?: ComposedMessage;
   files: File[];
   status: "sending" | "failed";
   retryable?: boolean;
@@ -69,6 +73,8 @@ type PendingDelivery = {
   restore?: () => boolean;
   refused?: boolean;
 };
+
+type ReturnedText = { delivery: PendingDelivery; announce: Announce };
 
 type NewChat = { threadId: string | null; sending?: Promise<void> };
 
@@ -87,13 +93,14 @@ type ComposedSnapshot = {
 
 type ComposedMessage = {
   generation: number;
+  authorId: string | null;
   threadId: string;
   target: NewThreadTarget | null;
   snapshot: ComposedSnapshot;
   files: File[];
   editing: { id: string; revision: string } | null;
-  reopen?: (() => boolean) | null;
-  source?: { contextKey: string | null; actorId: string | null };
+  reopen: (() => boolean) | null;
+  sourceContextKey: string | null;
 };
 
 function draftFilesOf(message: MessagingMessageDto): DraftFile[] {
@@ -139,8 +146,10 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
   cursorVersion = 0;
   private sourceActorId: string | null = null;
   private pendingDeliveries = new Map<string, PendingDelivery>();
+  private lostThreadIds = new Set<string>();
   private sendToastIds = new Map<string, string>();
   private refusalToastId: string | null = null;
+  private returnedText: ReturnedText | null = null;
 
   private onNewThreadDone: (() => void) | null = null;
   private onNewThreadSent: ((threadId: string | null) => boolean) | null = null;
@@ -219,6 +228,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     return () => generation === this.composeGeneration;
   };
   captureNavigationDiscard = () => {
+    this.forgetReturnedText();
     if (!this.sourceContextKey || !this.isNewThread) return undefined;
     const isCurrent = this.captureContext();
     return () => {
@@ -249,6 +259,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   discardNewThread = () => {
     if (!this.isNewThread || this.isLoading) return;
+    this.onNewThreadDone?.();
     this.composeGeneration += 1;
     this.newThreadTarget = null;
     this.sourceContextKey = null;
@@ -263,7 +274,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.editingDraftId = null;
     this.editingDraftRevision = null;
     this.draftConflict = false;
-    this.dismissRefusal();
+    this.forgetReturnedText();
     this.attachments = [];
     this.draftFiles = [];
     this.showCcBcc = false;
@@ -420,11 +431,11 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     const subject = init.defaultSubject?.startsWith("Re:")
       ? init.defaultSubject
       : `Re: ${init.defaultSubject ?? ""}`.trim();
+    if (!continued) this.leaveReturnedText();
     this.showCcBcc = (init.defaultCc?.length ?? 0) > 0;
     this.editingDraftId = null;
     this.editingDraftRevision = null;
     this.draftConflict = false;
-    this.dismissRefusal();
     this.attachments = typed.attachments;
     this.draftFiles = [];
     this.newThreadTarget = null;
@@ -436,7 +447,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.onNewThreadRestore = null;
     this.replyThreadId = init.threadId;
     this.continuedThreadId = null;
-    this.isExpanded = continued;
+    this.isExpanded &&= continued;
     this.onInitOrRefresh({
       provider: init.provider,
       threadId: init.threadId,
@@ -472,11 +483,11 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     onRestore?: () => boolean;
   }) => {
     this.composeGeneration += 1;
+    this.leaveReturnedText();
     this.showCcBcc = false;
     this.editingDraftId = null;
     this.editingDraftRevision = null;
     this.draftConflict = false;
-    this.dismissRefusal();
     this.attachments = [];
     this.draftFiles = [];
     this.detachedNewThread = false;
@@ -580,13 +591,26 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
   getDeliveryStatus = (messageId: string): "sending" | "failed" | undefined =>
     this.pendingDeliveries.get(messageId)?.status;
 
+  private isShown = (id: string): boolean =>
+    this.rootStore.messagingThreadDetailStore.messages.some((message) => message.id === id);
+
   private displayDelivery = (delivery: PendingDelivery) => {
+    const { id, messagingThreadId } = delivery.message;
     const detail = this.rootStore.messagingThreadDetailStore;
-    if (detail.thread?.id !== delivery.message.messagingThreadId) return;
-    if (detail.messages.some((message) => message.id === delivery.message.id))
-      detail.replaceMessageById(delivery.message.id, delivery.message);
-    else detail.appendMessage(delivery.message);
-    detail.setMessageStatus(delivery.message.id, delivery.status);
+    if (this.isShown(id)) detail.replaceMessageById(id, delivery.message);
+    else if (detail.thread?.id === messagingThreadId) detail.appendMessage(delivery.message);
+    else return;
+    detail.setMessageStatus(id, delivery.status);
+  };
+
+  private displaySent = (delivery: PendingDelivery, sent: MessagingMessageDto | null | undefined) => {
+    const { id } = delivery.message;
+    const detail = this.rootStore.messagingThreadDetailStore;
+    if (!detail.thread || !this.isShown(id)) return;
+    const movesOn = isDraftThreadId(detail.thread.unipileThreadId);
+    if (sent && (movesOn || sent.messagingThreadId === detail.thread.id)) detail.replaceMessageById(id, sent);
+    else if (!movesOn || delivery.files.length) detail.removeMessageById(id);
+    detail.clearMessageStatus(id);
   };
 
   private deliver = async (delivery: PendingDelivery): Promise<void> => {
@@ -633,26 +657,41 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       const result = await delivery.send(attachments);
       if (!result.ok) {
         const code = "code" in result ? result.code : undefined;
+        const retryable = "retryable" in result && result.retryable === true;
+        const announce: Announce = (options) => this.showRefusal(result.error, options);
         if (isDraftRefusal(code) && delivery.onRefused) {
           this.withdraw(delivery);
-          const onRefused = delivery.onRefused;
+          const { composed, onRefused } = delivery;
           let restored = false;
           runUserAction(() =>
             runInAction(() => {
               restored = onRefused(code);
-              if (restored) this.clearPending(id);
-              else this.keepRefusedText(delivery);
+              this.clearPending(id);
             }),
           );
-          if (!restored || !this.draftConflict)
-            this.showRefusal(result.error, restored && delivery.restore ? textRestored : undefined);
+          if (!restored) {
+            if (!composed) return;
+            const isChanged = code === CustomErrorCode.draftChanged;
+            const kept = isChanged ? { ...composed, editing: null } : this.withoutLostDraft(composed, code);
+            this.keepRefusedText(delivery, kept, announce);
+            return;
+          }
+          const isBack = Boolean(delivery.restore);
+          if (isBack) this.returnedText = { delivery, announce };
+          if (!this.draftConflict) announce(this.nextRefusalOptions(isBack ? textRestored : undefined));
           return;
         }
-        if (wasNotSent(code) && this.takeBack(delivery)) {
-          this.showRefusal(result.error, textRestored);
-          return;
+        if (wasNotSent(code)) {
+          if (this.takeBack(delivery, announce)) {
+            announce(this.nextRefusalOptions(textRestored));
+            return;
+          }
+          if (delivery.composed && !retryable) {
+            this.withdraw(delivery);
+            this.keepRefusedText(delivery, delivery.composed, announce);
+            return;
+          }
         }
-        const retryable = "retryable" in result && result.retryable === true;
         const { options, finalOptions } = resultToast();
         const toastOptions = retryable ? options : finalOptions;
         failed(retryable);
@@ -667,12 +706,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       runInAction(() => {
         this.pendingDeliveries.delete(id);
         this.clearPending(id);
-        const detail = this.rootStore.messagingThreadDetailStore;
-        if (detail.thread?.id === delivery.message.messagingThreadId) {
-          if (sent && sent.messagingThreadId === detail.thread.id) detail.replaceMessageById(id, sent);
-          else detail.removeMessageById(id);
-          detail.clearMessageStatus(id);
-        }
+        this.displaySent(delivery, sent);
       });
       delivered = true;
       this.rootStore.messagingThreadsStore.refreshInBackground();
@@ -694,13 +728,15 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         reportApplicationError(error);
         return;
       }
-      const offline = dispatched && Boolean(delivery.restore) && isStillOffline();
+      const offline = dispatched && Boolean(delivery.restore) && !errorDigest(error) && isStillOffline();
       const notSent = !dispatched || offline;
-      const report = (options: ExternalToast) => {
-        if (offline) toast.error(this.t("Inbox.compose.sendOffline"), options);
+      const show: Announce = (options) =>
+        toast.error(offline ? this.t("Inbox.compose.sendOffline") : this.t("ErrorCard.unexpectedError"), options);
+      const report: Announce = (options) => {
+        if (offline) show(options);
         else reportApplicationError(error, options);
       };
-      if (notSent && this.takeBack(delivery)) {
+      if (notSent && this.takeBack(delivery, show)) {
         report(this.nextRefusalOptions(textRestored));
         return;
       }
@@ -711,22 +747,39 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
   };
 
   private withdraw = (delivery: PendingDelivery) => {
-    const { id, messagingThreadId } = delivery.message;
-    const detail = this.rootStore.messagingThreadDetailStore;
+    const { id } = delivery.message;
     runInAction(() => {
       this.pendingDeliveries.delete(id);
-      if (detail.thread?.id === messagingThreadId) detail.removeMessageById(id);
+      if (this.isShown(id)) this.rootStore.messagingThreadDetailStore.removeMessageById(id);
     });
     this.dismissSendToast(id);
   };
 
-  private takeBack = (delivery: PendingDelivery): boolean =>
+  private takeBack = (delivery: PendingDelivery, announce: Announce): boolean =>
     runInAction(() => {
       if (!delivery.restore?.()) return false;
       this.withdraw(delivery);
       this.clearPending(delivery.message.id);
+      this.returnedText = { delivery, announce };
       return true;
     });
+
+  private forgetReturnedText = () => {
+    this.returnedText = null;
+    this.dismissRefusal();
+  };
+
+  private leaveReturnedText = () => {
+    const returned = this.returnedText;
+    this.forgetReturnedText();
+    if (!returned || !this.hasComposedContent) return;
+    const composed = { ...this.compose(), authorId: returned.delivery.composed?.authorId ?? null };
+    this.keepRefusedText(
+      returned.delivery,
+      this.draftConflict ? { ...composed, editing: null } : composed,
+      returned.announce,
+    );
+  };
 
   private nextSendToastId = (messageId: string): string => {
     this.dismissSendToast(messageId);
@@ -747,8 +800,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     return { id: this.refusalToastId, duration: Infinity, description, action: undefined };
   };
 
-  private showRefusal = (error: unknown, description?: string) => {
-    const options = this.nextRefusalOptions(description);
+  private showRefusal = (error: unknown, options: ExternalToast) => {
     if (!toastZodErrorTree(error, options)) toast.error(this.t("ErrorCard.unexpectedError"), options);
   };
 
@@ -757,36 +809,92 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.refusalToastId = null;
   };
 
-  private keepRefusedText = (delivery: PendingDelivery) => {
-    const id = `temp:${crypto.randomUUID()}`;
-    const kept = {
+  private keepRefusedText = (delivery: PendingDelivery, composed: ComposedMessage, announce: Announce) => {
+    const { editing, files, snapshot } = composed;
+    const id = editing?.id ?? `temp:${crypto.randomUUID()}`;
+    const isLost = this.lostThreadIds.has(delivery.message.messagingThreadId);
+    const messagingThreadId = isLost ? "" : delivery.message.messagingThreadId;
+    const kept: PendingDelivery = {
       ...delivery,
-      message: { ...delivery.message, id },
-      status: "failed" as const,
+      message: {
+        ...delivery.message,
+        id,
+        messagingThreadId,
+        bodyText: snapshot.body,
+        attachmentsMeta: editing ? snapshot.draftFiles : [],
+      },
+      composed,
+      files,
+      status: "failed",
       retryable: false,
       onRefused: undefined,
       refused: true,
     };
-    this.pendingDeliveries.set(id, kept);
-    this.clearPending(delivery.message.id);
-    if (delivery.files.length) this.pendingAttachments = { ...this.pendingAttachments, [id]: delivery.files };
-    this.displayDelivery(kept);
+    runInAction(() => {
+      this.clearPending(delivery.message.id);
+      this.pendingDeliveries.set(id, kept);
+      if (files.length) this.pendingAttachments = { ...this.pendingAttachments, [id]: files };
+      this.displayDelivery(kept);
+    });
+    announce({
+      id: this.nextSendToastId(id),
+      duration: Infinity,
+      description: messagingThreadId ? this.t("Inbox.compose.textKept") : this.t("Inbox.compose.textKeptHere"),
+      action: messagingThreadId ? undefined : this.editAction(id),
+    });
   };
 
-  private restore = (composed: ComposedMessage, keepBinding = true): boolean => {
-    const { target, source, snapshot, reopen } = composed;
+  private editAction = (messageId: string): ExternalToast["action"] => ({
+    label: this.t("Inbox.compose.draftEdit"),
+    onClick: (event) => {
+      event.preventDefault();
+      if (!this.canEditRefused(messageId)) return;
+      const edit = () => this.editRefused(messageId);
+      if (this.hasUnsavedChanges) this.rootStore.navigationGuard.tryNavigate(edit);
+      else edit();
+    },
+  });
+
+  private compose = (): ComposedMessage => ({
+    generation: this.composeGeneration,
+    authorId: this.rootStore.userStore?.user?.id ?? null,
+    threadId: this.form.threadId,
+    target: this.newThreadTarget,
+    sourceContextKey: this.sourceContextKey,
+    reopen: this.onNewThreadRestore,
+    editing:
+      this.editingDraftId && this.editingDraftRevision
+        ? { id: this.editingDraftId, revision: this.editingDraftRevision }
+        : null,
+    files: [...this.attachments],
+    snapshot: {
+      body: this.form.body,
+      subject: this.form.subject,
+      cc: [...this.form.cc],
+      bcc: [...this.form.bcc],
+      recipients: [...this.form.recipients],
+      linkedinProduct: this.form.linkedinProduct,
+      inmailSignature: this.form.inmailSignature,
+      draftFiles: [...this.draftFiles],
+    },
+  });
+
+  private restore = (composed: ComposedMessage): boolean => {
+    const { target, reopen } = composed;
     const sameTarget = target
       ? !this.form.threadId && this.newThreadTarget?.connectedAccountId === target.connectedAccountId
       : this.form.threadId === composed.threadId;
     if (composed.generation !== this.composeGeneration || !sameTarget) return false;
     if (this.hasComposedContent || this.editingDraftId) return false;
     if (!(reopen ? reopen() : this.isEmail || this.isExpanded)) return false;
-    const editing = keepBinding ? composed.editing : null;
-    if (target) this.newThreadTarget = keepBinding ? target : { ...target, draftThreadId: undefined };
-    if (source) {
-      this.sourceContextKey = source.contextKey;
-      this.sourceActorId = source.actorId;
-    }
+    this.fill(composed);
+    this.sourceContextKey = composed.sourceContextKey;
+    this.sourceActorId = composed.authorId;
+    return true;
+  };
+
+  private fill = ({ editing, files, snapshot, target }: ComposedMessage) => {
+    if (target && this.isNewThread) this.newThreadTarget = target;
     this.form.body = snapshot.body;
     this.form.subject = snapshot.subject;
     this.form.recipients = snapshot.recipients;
@@ -794,17 +902,27 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     this.form.bcc = snapshot.bcc;
     this.form.linkedinProduct = snapshot.linkedinProduct;
     this.form.inmailSignature = snapshot.inmailSignature;
-    this.attachments = composed.files;
-    this.draftFiles = keepBinding ? snapshot.draftFiles : [];
+    this.attachments = files;
+    this.draftFiles = editing ? snapshot.draftFiles : [];
     this.editingDraftId = editing?.id ?? null;
     this.editingDraftRevision = editing?.revision ?? null;
     this.showCcBcc = this.isEmail && (this.form.cc.length > 0 || this.form.bcc.length > 0);
     this.cursorVersion += 1;
-    return true;
+  };
+
+  private withoutLostThread = (target: NewThreadTarget | null): NewThreadTarget | null => {
+    if (!target?.draftThreadId) return target;
+    this.lostThreadIds.add(target.draftThreadId);
+    return { ...target, draftThreadId: undefined };
+  };
+
+  private withoutLostDraft = (composed: ComposedMessage, code: CustomErrorCode): ComposedMessage => {
+    if (!DRAFT_BINDING_LOST.has(code)) return composed;
+    return { ...composed, editing: null, target: this.withoutLostThread(composed.target) };
   };
 
   private restoreRefused = (code: CustomErrorCode, composed: ComposedMessage): boolean => {
-    if (!this.restore(composed, !DRAFT_BINDING_LOST.has(code))) {
+    if (!this.restore(this.withoutLostDraft(composed, code))) {
       void this.rootStore.messagingThreadDetailStore.refresh();
       return false;
     }
@@ -827,8 +945,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.editingDraftId = null;
       this.editingDraftRevision = null;
       this.draftFiles = [];
-      if (this.newThreadTarget?.draftThreadId)
-        this.newThreadTarget = { ...this.newThreadTarget, draftThreadId: undefined };
+      this.newThreadTarget = this.withoutLostThread(this.newThreadTarget);
       this.cursorVersion += 1;
     });
     this.toastError("Common.errors.draftMessageNotFound");
@@ -847,7 +964,10 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     }
     if (generation !== this.composeGeneration || latest === undefined) return;
     if (!latest?.draftRevision) return this.forgetLostDraft();
-    if (choice === "latest") return this.loadDraft(latest);
+    if (choice === "latest") {
+      this.forgetReturnedText();
+      return this.loadDraft(latest);
+    }
     const draftRevision = latest.draftRevision;
     runInAction(() => {
       this.draftConflict = false;
@@ -858,22 +978,34 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   canRetry = (messageId: string): boolean => this.pendingDeliveries.get(messageId)?.retryable !== false;
 
-  canEditRefused = (messageId: string): boolean => this.pendingDeliveries.get(messageId)?.refused === true;
+  canEditRefused = (messageId: string): boolean => {
+    const kept = this.pendingDeliveries.get(messageId);
+    return kept?.refused === true && kept.composed?.authorId === this.rootStore.userStore?.user?.id;
+  };
 
   editRefused = (messageId: string) => {
     const kept = this.pendingDeliveries.get(messageId);
-    if (this.isLoading || !kept?.refused) return;
-    this.dismissRefusal();
-    this.fillFromMessage(kept.message);
-    this.attachments = [...kept.files];
-    this.editingDraftId = null;
-    this.editingDraftRevision = null;
-    this.draftFiles = [];
+    if (this.isLoading || !kept?.composed || !this.canEditRefused(messageId)) return;
+    this.dismissSendToast(messageId);
+    this.leaveReturnedText();
+    if (!kept.message.messagingThreadId) this.openInSheet(kept.message, kept.composed);
+    this.fill(kept.composed);
     this.draftConflict = false;
-    this.cursorVersion += 1;
     this.pendingDeliveries.delete(messageId);
     this.clearPending(messageId);
     this.rootStore.messagingThreadDetailStore.removeMessageById(messageId);
+  };
+
+  private openInSheet = ({ id, provider }: MessagingMessageDto, { sourceContextKey, target }: ComposedMessage) => {
+    if (!target) return;
+    this.onNewThreadDone?.();
+    this.initializeNewThread({
+      sourceContextKey: sourceContextKey ?? id,
+      provider,
+      ...target,
+      onRestore: () => false,
+    });
+    this.detachedNewThread = true;
   };
 
   send = async (): Promise<void> => {
@@ -881,29 +1013,13 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     if (this.isNewThread) return this.sendNewThread();
     if (!this.form.threadId || (!this.form.body.trim() && this.attachments.length === 0)) return;
     if (!this.validateSend()) return;
-    this.dismissRefusal();
+    this.forgetReturnedText();
 
     const isEmail = this.isEmail;
-    const threadId = this.form.threadId;
-    const generation = this.composeGeneration;
-    const editing =
-      this.editingDraftId && this.editingDraftRevision
-        ? { id: this.editingDraftId, revision: this.editingDraftRevision }
-        : null;
+    const composed = this.compose();
+    const { editing, files, snapshot, threadId } = composed;
     const draftBinding = editing ? { draftMessageId: editing.id, draftRevision: editing.revision } : {};
     const message = this.buildOptimisticMessage({ isDraft: false, id: this.editingDraftId ?? undefined });
-    const files = [...this.attachments];
-    const snapshot: ComposedSnapshot = {
-      body: this.form.body,
-      cc: [...this.form.cc],
-      bcc: [...this.form.bcc],
-      subject: this.form.subject,
-      recipients: [...this.form.recipients],
-      linkedinProduct: this.form.linkedinProduct,
-      inmailSignature: this.form.inmailSignature,
-      draftFiles: [...this.draftFiles],
-    };
-    const composed: ComposedMessage = { generation, threadId, target: null, snapshot, files, editing };
     if (isEmail && snapshot.draftFiles.length) message.attachmentsMeta = [...snapshot.draftFiles];
     runInAction(() => {
       this.form.body = "";
@@ -920,6 +1036,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     });
     return this.deliver({
       message,
+      composed,
       files,
       status: "sending",
       onRefused: editing ? (code) => this.restoreRefused(code, composed) : undefined,
@@ -935,7 +1052,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
               body: snapshot.body,
               bodyFormat: "markdown",
               attachments,
-              ...(editing ? { fileIds: fileIdsOf(snapshot.draftFiles ?? []) } : {}),
+              ...(editing ? { fileIds: fileIdsOf(snapshot.draftFiles) } : {}),
               ...draftBinding,
             })
           : sendChatMessageAction({ threadId, text: snapshot.body, attachments, ...draftBinding }),
@@ -946,43 +1063,18 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
     const target = this.newThreadTarget;
     if (!target || !this.validateSend()) return;
     if (!this.form.body.trim() && this.attachments.length === 0) return;
-    this.dismissRefusal();
-    const generation = this.composeGeneration;
+    this.forgetReturnedText();
+    const { isEmail, isLinkedin } = this;
     const onDone = this.onNewThreadDone;
     const onSent = this.onNewThreadSent;
     const chat = this.newChat;
     const earlier = chat.sending;
-    const editing =
-      this.editingDraftId && this.editingDraftRevision
-        ? { id: this.editingDraftId, revision: this.editingDraftRevision }
-        : null;
+    const composed = this.compose();
+    const { editing, files, generation, snapshot } = composed;
     const draftBinding = editing ? { draftMessageId: editing.id, draftRevision: editing.revision } : {};
-    const snapshot = {
-      isEmail: this.isEmail,
-      isLinkedin: this.isLinkedin,
-      recipients: [...this.form.recipients],
-      body: this.form.body,
-      subject: this.form.subject,
-      cc: [...this.form.cc],
-      bcc: [...this.form.bcc],
-      linkedinProduct: this.form.linkedinProduct,
-      inmailSignature: this.form.inmailSignature,
-      files: [...this.attachments],
-      draftFiles: [...this.draftFiles],
-    };
-    const composed: ComposedMessage = {
-      generation,
-      threadId: "",
-      target,
-      snapshot,
-      files: snapshot.files,
-      editing,
-      reopen: this.onNewThreadRestore,
-      source: { contextKey: this.sourceContextKey, actorId: this.sourceActorId },
-    };
     const message = this.buildOptimisticMessage({ isDraft: false, id: this.editingDraftId ?? undefined });
-    message.messagingThreadId = target.draftThreadId ?? "";
-    if (snapshot.isEmail && snapshot.draftFiles.length) message.attachmentsMeta = [...snapshot.draftFiles];
+    message.messagingThreadId = target.draftThreadId ?? this.replyThreadId ?? "";
+    if (isEmail && snapshot.draftFiles.length) message.attachmentsMeta = [...snapshot.draftFiles];
     runInAction(() => {
       this.form.body = "";
       this.form.subject = "";
@@ -995,19 +1087,20 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.editingDraftId = null;
       this.editingDraftRevision = null;
       this.draftConflict = false;
-      this.isExpanded = !snapshot.isEmail;
+      this.isExpanded = !isEmail;
       this.cursorVersion += 1;
       if (target.draftThreadId) this.newThreadTarget = { ...target, draftThreadId: undefined };
       this.onInitOrRefresh(this.form);
     });
     const sending = this.deliver({
       message,
-      files: snapshot.files,
+      composed,
+      files,
       status: "sending",
       onRefused: editing ? (code) => this.restoreRefused(code, composed) : undefined,
-      restore: snapshot.isEmail ? undefined : () => this.restore(composed),
+      restore: isEmail ? undefined : () => this.restore(composed),
       send: async (attachments) => {
-        if (snapshot.isEmail) {
+        if (isEmail) {
           return sendEmailAction({
             connectedAccountId: target.connectedAccountId,
             to: snapshot.recipients.map((identifier) => ({
@@ -1036,7 +1129,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
           text: snapshot.body,
           attachments,
           ...draftBinding,
-          ...(snapshot.isLinkedin && snapshot.linkedinProduct !== "classic"
+          ...(isLinkedin && snapshot.linkedinProduct !== "classic"
             ? {
                 linkedinProduct: snapshot.linkedinProduct,
                 inmailSubject: snapshot.subject.trim() || undefined,
@@ -1050,7 +1143,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
         chat.threadId = threadId ?? chat.threadId;
         if (generation !== this.composeGeneration || this.hasUnsavedChanges || this.hasComposedContent) return;
         if (this.newThreadTarget?.connectedAccountId !== target.connectedAccountId) return;
-        if (onSent?.(threadId) && !snapshot.isEmail) this.continuedThreadId = threadId;
+        if (onSent?.(threadId) && !isEmail) this.continuedThreadId = threadId;
       },
     });
     chat.sending = sending;
@@ -1065,7 +1158,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       this.toastError("Common.errors.subjectRequired");
       return;
     }
-    this.dismissRefusal();
+    if (!this.returnedText) this.dismissRefusal();
     const detail = this.rootStore.messagingThreadDetailStore;
     const newThread = detail.thread?.id === draft.messagingThreadId && isDraftThreadId(detail.thread.unipileThreadId);
     const generation = this.composeGeneration;
@@ -1097,7 +1190,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
             chat.threadId = threadId ?? chat.threadId;
             if (generation !== this.composeGeneration || this.hasUnsavedChanges || this.hasComposedContent) return;
             if (this.newThreadTarget?.connectedAccountId !== draft.connectedAccountId) return;
-            onSent?.(threadId);
+            if (onSent?.(threadId) && !email) this.continuedThreadId = threadId;
           }
         : undefined,
     });
@@ -1177,9 +1270,10 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
           return;
         }
         if (draftThreadId) {
-          if (detail.messages.some((message) => message.id === draft.id)) detail.replaceMessageById(draft.id, draft);
+          if (this.isShown(draft.id)) detail.replaceMessageById(draft.id, draft);
           else detail.appendMessage(draft);
         }
+        this.forgetReturnedText();
         this.form.body = "";
         if (!threadId) this.form.subject = "";
         this.form.cc = [];
@@ -1217,7 +1311,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
 
   loadDraft = (draft: MessagingMessageDto) => {
     if (this.isLoading || this.pendingDeliveries.get(draft.id)?.status === "sending") return;
-    this.dismissRefusal();
+    this.leaveReturnedText();
     runInAction(() => {
       this.fillFromMessage(draft);
       this.attachments = [];
@@ -1240,6 +1334,7 @@ export class ThreadComposeStore extends BaseFormStore<ThreadComposeForm> {
       detail.removeMessageById(messageId);
       this.draftFiles = [];
       if (this.editingDraftId === messageId) {
+        this.forgetReturnedText();
         this.editingDraftId = null;
         this.editingDraftRevision = null;
         this.form.body = "";

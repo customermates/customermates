@@ -79,6 +79,7 @@ export const RecordChannels = observer(
       setComposeKey(null);
       return () => {
         composeRequest.current += 1;
+        composeOwner.current = null;
         threadComposeStore.detachNewThread(recordChannels.contextKey);
       };
     }, [recordChannels.contextKey, threadComposeStore]);
@@ -128,8 +129,8 @@ export const RecordChannels = observer(
             if (ownsInitializedCompose() && isCurrentRecord() && actorId === userStore.user?.id) setComposeKey(null);
           },
           onRestore: () => {
-            if (!ownsInitializedCompose() || !isCurrentRecord() || actorId !== userStore.user?.id) return false;
-            if (writesElsewhere()) return false;
+            if (composeOwner.current !== ownsInitializedCompose || !ownsInitializedCompose()) return false;
+            if (!isCurrentRecord() || actorId !== userStore.user?.id || writesElsewhere()) return false;
             setComposeKey(key);
             return true;
           },
