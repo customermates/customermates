@@ -1,9 +1,6 @@
 "use server";
 
 import type { GetQueryParams } from "@/core/base/base-get.schema";
-import type { InteractorOutcome } from "@/core/validation/validation.utils";
-
-import { z } from "zod";
 
 import {
   getGetCalendarsInteractor,
@@ -11,7 +8,8 @@ import {
   getGetMessagingFilterOptionsInteractor,
   getGetMyConnectedAccountsInteractor,
 } from "@/core/di";
-import { serializeTypedData, serializeTypedResult } from "@/core/utils/action-result";
+import { serializeTypedResult } from "@/core/utils/action-result";
+import { resolveOptions } from "@/core/utils/resolve-options";
 
 export async function getConnectedAccountsAction() {
   return serializeTypedResult(getGetMyConnectedAccountsInteractor().invoke());
@@ -26,24 +24,9 @@ export async function getCalendarsAction(params?: GetQueryParams) {
 }
 
 export async function resolveCalendarOptionsAction(ids: string[]) {
-  const selected = z
-    .array(z.uuid())
-    .max(100)
-    .parse([...new Set(ids)]);
-  const results = Promise.all(selected.map((id) => getGetCalendarByIdInteractor().invoke({ id })));
-  return serializeTypedData(
-    results.then((data): InteractorOutcome<typeof data> => ({ ok: true, data })),
-    (settled) =>
-      settled.flatMap((result) =>
-        result.ok
-          ? [
-              {
-                id: result.data.id,
-                name: result.data.name,
-                provider: result.data.provider,
-              },
-            ]
-          : [],
-      ),
+  return resolveOptions(
+    ids,
+    (id) => getGetCalendarByIdInteractor().invoke({ id }),
+    ({ id, name, provider }) => ({ id, name, provider }),
   );
 }
