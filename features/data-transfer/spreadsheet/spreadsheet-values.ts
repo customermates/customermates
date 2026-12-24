@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import type { RecordField } from "@/features/records/record-model.schema";
 
+import { calendarDateOrNull, isCalendarDate } from "@/features/record-calendar/calendar-date";
 import { derivedFractionDigits } from "@/features/records/derived-value-format";
 import { DEFAULT_LOCALE, FORMATTING_LOCALES, formattingTagFor } from "@/i18n/locale-registry";
 import { MINUTE_MS } from "@/core/utils/date";
@@ -26,7 +27,7 @@ const CURRENCY_CODE = /(?<![A-Za-z])[A-Z]{3}(?![A-Za-z])/;
 const TRUE_WORDS = new Set(["true", "yes", "y", "1", "x", "ja", "j", "wahr", "✓", "✔", "on"]);
 const FALSE_WORDS = new Set(["false", "no", "n", "0", "nein", "falsch", "off"]);
 const DATE_PATTERN = /^(\d{1,4})([./-])(\d{1,2})\2(\d{1,4})\.?$/;
-const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_PATTERN = /^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?\s*([ap]\.?m\.?)?$/i;
 const OFFSET_PATTERN = /(?:Z|[+-]\d{2}:?\d{2})$/i;
 const NAME_PARTICLES = new Set([
@@ -202,14 +203,6 @@ export function parseSpreadsheetBoolean(cell: SpreadsheetCell): boolean | null {
   return null;
 }
 
-function validDate(year: number, month: number, day: number): string | null {
-  if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1) return null;
-  const date = new Date(Date.UTC(2000, month - 1, day));
-  date.setUTCFullYear(year);
-  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-}
-
 function fullYear(text: string): number | null {
   if (text.length === 4) return Number(text);
   if (text.length !== 2) return null;
@@ -249,22 +242,21 @@ export function columnDateOrder(
 
 export function parseDateText(input: string, locale: SpreadsheetLocale, order?: SpreadsheetDateOrder): string | null {
   const text = input.trim();
-  const iso = ISO_DATE_PATTERN.exec(text);
-  if (iso) return validDate(Number(iso[1]), Number(iso[2]), Number(iso[3]));
+  if (ISO_DATE_PATTERN.test(text)) return isCalendarDate(text) ? text : null;
   const match = DATE_PATTERN.exec(text);
   if (!match) return null;
   const [, first, , second, third] = match;
   const effective = first.length === 4 ? "ymd" : (order ?? defaultDateOrder(locale));
   if (effective === "ymd") {
     const year = fullYear(first);
-    return year === null || third.length > 2 ? null : validDate(year, Number(second), Number(third));
+    return year === null || third.length > 2 ? null : calendarDateOrNull(year, Number(second), Number(third));
   }
   if (first.length > 2) return null;
   const year = fullYear(third);
   if (year === null) return null;
   return effective === "dmy"
-    ? validDate(year, Number(second), Number(first))
-    : validDate(year, Number(first), Number(second));
+    ? calendarDateOrNull(year, Number(second), Number(first))
+    : calendarDateOrNull(year, Number(first), Number(second));
 }
 
 function splitDateTime(text: string): { date: string; time: string | null } {

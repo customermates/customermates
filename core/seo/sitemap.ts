@@ -13,7 +13,7 @@ export type LocalizedRoute = {
 
 type SitemapPageData = { blogPost?: { date?: Date | string; updated?: Date | string }; lastModified?: Date };
 
-function validDate(value: Date | string | undefined): Date | undefined {
+function parsedDate(value: Date | string | undefined): Date | undefined {
   if (!value) return undefined;
   const date = value instanceof Date ? value : new Date(value);
 
@@ -23,12 +23,12 @@ function validDate(value: Date | string | undefined): Date | undefined {
 export function resolvePageLastModified(data: object): Date | undefined {
   const { blogPost, lastModified } = data as SitemapPageData;
 
-  if (!blogPost) return validDate(lastModified);
+  if (!blogPost) return parsedDate(lastModified);
 
-  const published = validDate(blogPost.date);
+  const published = parsedDate(blogPost.date);
   if (!published) return undefined;
 
-  return latestDate([published, validDate(blogPost.updated), validDate(lastModified)]);
+  return latestDate([published, parsedDate(blogPost.updated), parsedDate(lastModified)]);
 }
 
 function utcDay(date: Date): string {
@@ -36,7 +36,7 @@ function utcDay(date: Date): string {
 }
 
 export function resolvePostUpdate(data: object): Date | undefined {
-  const published = validDate((data as SitemapPageData).blogPost?.date);
+  const published = parsedDate((data as SitemapPageData).blogPost?.date);
   const lastModified = resolvePageLastModified(data);
 
   return published && lastModified && utcDay(lastModified) > utcDay(published) ? lastModified : undefined;
