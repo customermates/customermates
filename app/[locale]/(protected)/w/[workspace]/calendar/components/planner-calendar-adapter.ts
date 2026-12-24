@@ -8,7 +8,7 @@ import type { RecordCalendarViewStore } from "../../records/[typeId]/components/
 import type { RecordExplorationStore } from "../../records/[typeId]/components/record-exploration.store";
 
 import type { CalendarEdit } from "@/features/record-calendar/calendar-entries";
-import type { RecordFieldSaveOutcome } from "../../records/[typeId]/components/record-field-value-editor";
+import type { RecordFieldSaveOutcome } from "../../records/[typeId]/components/record-field-value.store";
 
 import { calendarEntryColor } from "../../records/[typeId]/components/record-calendar-layout";
 import { editCalendarEntry } from "@/features/record-calendar/calendar-entries";

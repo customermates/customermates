@@ -7,7 +7,7 @@ const toast = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
 
 vi.mock("sonner", () => ({ toast }));
 
-import { RecordFieldValueStore } from "../record-field-value-editor";
+import { RecordFieldValueStore } from "../record-field-value.store";
 
 const rootStore = {
   localeStore: { getTranslation: (key: string) => key },

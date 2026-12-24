@@ -16,7 +16,6 @@ import type { RecordsStore } from "./records.store";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { observer } from "mobx-react-lite";
-import { toJS } from "mobx";
 import { useTranslations } from "next-intl";
 import { Check, ChevronsUpDown, Pencil } from "lucide-react";
 
@@ -38,7 +37,6 @@ import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/compon
 import { Switch } from "@/components/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { AppForm, AppFormProvider } from "@/components/forms/form-context";
-import { BaseFormStore } from "@/core/base/base-form.store";
 import { FormAutocompleteAvatar } from "@/components/forms/form-autocomplete-avatar";
 import { FormFooterActions } from "@/components/forms/form-footer-actions";
 import { SelectionOptionsSkeleton } from "@/components/forms/selection-loading";
@@ -61,7 +59,9 @@ import type { SentenceValueFormat } from "@/features/records/calculation-sentenc
 import type { SentenceModel } from "@/features/records/formula-references";
 
 import { expressionResolves, expressionSegments, sentenceText } from "@/features/records/calculation-sentence";
-import { RecordFieldValueEditor, RecordFieldValueStore, editsFlush } from "./record-field-value-editor";
+import { InlineAssigneesStore } from "./inline-assignees.store";
+import { RecordFieldValueEditor, editsFlush } from "./record-field-value-editor";
+import { RecordFieldValueStore } from "./record-field-value.store";
 import { RecordInputField } from "./record-input-field";
 import { useRecordChoices } from "@/components/records/use-record-choices";
 import { isEmptyResult } from "./record-chip-row-model";
@@ -271,29 +271,6 @@ const InlineFieldForm = observer(function InlineFieldForm({
     />
   );
 });
-
-class InlineAssigneesStore extends BaseFormStore<{ assignedUserIds: string[] }> {
-  constructor(
-    private readonly records: RecordsStore,
-    private readonly record: RecordRow,
-    private readonly onDone: () => void,
-  ) {
-    super(records.rootStore, { assignedUserIds: [...record.assignedUserIds] });
-  }
-  onSubmit = async () => {
-    if (this.isReadOnly || this.isLoading) return;
-    this.setIsLoading(true);
-    try {
-      const outcome = await this.records.updateRecordAssignees(this.record, [...this.form.assignedUserIds]);
-      if (outcome.saved) {
-        this.onInitOrRefresh(toJS(this.form));
-        this.onDone();
-      } else if (outcome.invalid?.length) this.setError({ errors: outcome.invalid });
-    } finally {
-      this.setIsLoading(false);
-    }
-  };
-}
 
 const InlineAssigneesForm = observer(function InlineAssigneesForm({
   records,

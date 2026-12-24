@@ -1,7 +1,7 @@
 import type { RecordFieldView } from "@/features/records/record-model.schema";
 import type { RecordRow } from "@/features/records/record-presentation";
-import type { RecordFieldSaveOutcome } from "../record-field-value-editor";
 import type { RecordsStore } from "../records.store";
+import type { RecordFieldSaveOutcome } from "../record-field-value.store";
 
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";

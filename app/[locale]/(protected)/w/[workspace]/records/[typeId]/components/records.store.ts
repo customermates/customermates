@@ -8,7 +8,7 @@ import type { RecordPresentationResult } from "@/features/records/get-record-pre
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { MutateRecordInput, RecordLinkChange } from "@/features/records/record-query.schema";
 import type { RecordFieldView, RecordScalarInput } from "@/features/records/record-model.schema";
-import type { RecordFieldSaveOutcome } from "./record-field-value-editor";
+import type { RecordFieldSaveOutcome } from "./record-field-value.store";
 
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { recordSurfaceKey } from "@/core/data-view/data-view-keys";

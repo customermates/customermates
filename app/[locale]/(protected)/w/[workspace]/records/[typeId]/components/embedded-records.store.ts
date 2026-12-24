@@ -7,7 +7,7 @@ import type { RecordGroupSummaryResult } from "@/features/records/record-groupin
 import type { RecordQueryResult } from "@/features/records/record-query-result.schema";
 import type { RecordRow } from "@/features/records/record-presentation";
 import type { EmbeddedSublistPage } from "@/features/records/embedded-sublist";
-import type { RecordFieldSaveOutcome } from "./record-field-value-editor";
+import type { RecordFieldSaveOutcome } from "./record-field-value.store";
 
 import { action, makeObservable, observable } from "mobx";
 
