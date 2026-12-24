@@ -768,7 +768,7 @@
             },
             "wiki-tour": {
               "label": "Scopri come funziona la base di conoscenza",
-              "prompt": "Spiega come Mate, le automazioni e gli strumenti di IA connessi utilizzano la base di conoscenza dello spazio di lavoro, inclusi link e autorizzazioni. Non apportare modifiche."
+              "prompt": "Spiega come Mate, le automazioni e gli strumenti di IA collegati utilizzano la base di conoscenza, inclusi collegamenti e permessi. Non apportare modifiche."
             }
           }
         }
@@ -1948,7 +1948,7 @@
       "filteredTitle": "Nessuna corrispondenza",
       "genericFilteredBody": "Nessun risultato corrisponde ai tuoi filtri.",
       "genericTitle": "Ancora niente qui",
-      "readOnlyBody": "Non hai l’autorizzazione per aggiungere voci «{plural}».",
+      "readOnlyBody": "Non hai il permesso di aggiungere voci «{plural}».",
       "readOnlyTitle": "Ancora nessuna voce «{plural}»",
       "title": "Ancora nessuna voce «{plural}»"
     },
@@ -2090,7 +2090,7 @@
       "passwordGuessable": "Questa password è facile da indovinare. Scegline una che non sia una password comune e che non contenga il tuo indirizzo e-mail.",
       "passwordInvalid": "La password deve contenere tra 8 e 128 caratteri e includere almeno una lettera maiuscola, una minuscola, un numero e un carattere speciale.",
       "passwordMismatch": "Le password devono coincidere.",
-      "permissionDenied": "Questa azione non è disponibile con le tue autorizzazioni attuali.",
+      "permissionDenied": "Questa azione non è disponibile con i tuoi permessi attuali.",
       "planMemberLimitReached": "Il piano Free include {limit, plural, one {una persona} other {# persone}} per spazio di lavoro, contando le richieste di accesso in sospeso. I team iniziano con Starter ({price} per utente al mese).",
       "planRecordLimitReached": "Il piano Free include fino a {limit} record per spazio di lavoro. Passa a Starter ({price} per utente al mese) per aggiungerne altri, oppure sposta nel Cestino i record che non ti servono più.",
       "planSeatSwapRequiresAdmin": "Solo un amministratore può scegliere chi mantiene il posto attivo.",
@@ -2677,7 +2677,7 @@
         "notes": "Note",
         "operator": "Operatore",
         "owner": "Proprietario",
-        "permissions": "Autorizzazioni",
+        "permissions": "Permessi",
         "plan": "Piano",
         "provider": "Fornitore",
         "reason": "Motivo",
@@ -2869,7 +2869,7 @@
       "deleted": "Eliminato",
       "error": "Errore",
       "ok": "Collegato",
-      "permissions": "Problema di autorizzazioni",
+      "permissions": "Problema di permessi",
       "stopped": "Interrotto"
     },
     "subTypeBoth": "E-mail e calendario",
@@ -3176,7 +3176,7 @@
   "DataTransfer": {
     "export": {
       "action": "Esporta come JSON",
-      "failed": "Non è stato possibile esportare i record. Controlla i filtri e le autorizzazioni.",
+      "failed": "Non è stato possibile esportare i record. Controlla i filtri e i permessi.",
       "success": "{count, plural, one {# record esportato} other {# record esportati}}.",
       "xlsxAction": "Esporta come Excel (.xlsx)"
     },
@@ -3187,7 +3187,7 @@
     },
     "recordImport": {
       "create": "Crea con gli ID esportati",
-      "failed": "Impossibile importare i record. Controlla il file e le autorizzazioni.",
+      "failed": "Impossibile importare i record. Controlla il file e i permessi.",
       "fileHint": "Scegli un’esportazione JSON di Customermates per questa lista.",
       "mode": "Modalità di importazione",
       "ready": "{count, plural, one {# record} other {# record}} e {links, plural, one {# collegamento} other {# collegamenti}} sono pronti per l’importazione.",
@@ -3890,7 +3890,7 @@
       "visibilityTitle": "Condividi con il team"
     },
     "shareToCrmActive": "Condivisa con il CRM, visibile a tutto il team",
-    "shareToCrmPermissionDenied": "La tua autorizzazione per la Posta in arrivo è cambiata. Non puoi più modificare la visibilità di questa conversazione.",
+    "shareToCrmPermissionDenied": "I tuoi permessi per la Posta in arrivo sono cambiati. Non puoi più modificare la visibilità di questa conversazione.",
     "shareToCrmPrivate": "Conversazione privata",
     "shareToCrmPrivateToast": "La conversazione è ora privata",
     "shareToCrmShared": "Conversazione condivisa",
@@ -5043,7 +5043,7 @@
     "sourceColor": "Colore della fonte",
     "sources": "Fonti delle date",
     "sourceSettings": "Configura fonte",
-    "sourceUnavailable": "Una fonte non è disponibile. Controlla campi, filtri e autorizzazioni.",
+    "sourceUnavailable": "Una fonte non è disponibile. Controlla campi, filtri e permessi.",
     "startDate": "Inizio o intervallo",
     "subscription": "Abbonati agli aggiornamenti",
     "subscriptionCreated": "Creato il {date}",

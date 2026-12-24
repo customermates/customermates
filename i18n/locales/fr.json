@@ -352,9 +352,9 @@
         },
         "roles": {
           "manage": {
-            "done": "Droits du rôle modifiés",
+            "done": "Autorisations du rôle modifiées",
             "error": "Impossible de modifier le rôle",
-            "running": "Modification des droits du rôle"
+            "running": "Modification des autorisations du rôle"
           }
         },
         "routines": {
@@ -7153,8 +7153,8 @@
     "pausedOwnerAccessLost": "Ce webhook a été mis en pause, car son propriétaire ne peut plus lire les données de l’un de ses événements. Réactivez-le pour le reprendre : les envois suivront alors votre accès.",
     "pausedOwnerInactive": "Ce webhook a été mis en pause, car son propriétaire n’est plus un membre actif de cet espace de travail. Réactivez-le pour le reprendre : les envois suivront alors votre accès.",
     "pausedTriggerFieldDeleted": "Ce webhook a été mis en pause, car le champ qui le déclenchait a été supprimé. Choisissez un nouveau déclencheur, puis réactivez-le.",
-    "recordOwner": "Membre dont les droits sont utilisés",
-    "recordOwnerHelp": "Les envois utilisent les droits actuels de ce membre. Seul un administrateur peut choisir un autre membre. Les filtres sont évalués à la modification, pas à la suppression.",
+    "recordOwner": "Membre dont les autorisations sont utilisées",
+    "recordOwnerHelp": "Les livraisons utilisent les autorisations actuelles de ce membre. Seul un administrateur peut choisir un autre membre. Les filtres sont évalués à la modification, pas à la suppression.",
     "secretDescription": "Secret facultatif utilisé pour générer une signature HMAC-SHA256 envoyée dans l’en-tête X-Webhook-Signature. Pour la vérifier, hachez le corps de la requête avec ce secret en HMAC-SHA256 et comparez le résultat à la valeur de l’en-tête.",
     "title": "Webhook",
     "urlDescription": "L’URL du point de terminaison vers lequel les évènements de webhook sont envoyés par requêtes POST."
