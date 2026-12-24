@@ -754,7 +754,7 @@ export const RecordCalendarView = observer(function RecordCalendarView({
           />
         )}
 
-        <div className={cn("flex min-h-0 flex-1 flex-col overflow-auto", refreshing && "opacity-70")}>
+        <div className={cn("flex min-h-0 flex-1 scroll-pt-10 flex-col overflow-auto", refreshing && "opacity-70")}>
           <CalendarBody
             formats={formats}
             items={items}

@@ -8,7 +8,7 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
-import { canBeScrolledTo, smallTargets } from "./layout-checks";
+import { canBeScrolledTo, smallTargets, unclearKeyboardMarks } from "./layout-checks";
 
 test.use({ timezoneId: "UTC" });
 
@@ -289,5 +289,15 @@ test("a list as a calendar leads to every entry of a full day, also in a low win
   await expect(entries).toHaveCount(FULL_DAY);
   await wholeInReach(entries.last());
   await expect(calendar.locator("[data-calendar-weekdays]")).toBeInViewport({ ratio: 1 });
+  expect((await unclearKeyboardMarks(calendar)).unclear, "an entry with the focus under the weekdays").toEqual([]);
+
+  await page.goto(companyPath(companyId, "/calendar"));
+  await page.getByRole("tab", { name: "Timeline", exact: true }).click();
+  const timeline = page.locator("[data-planner-timeline]");
+  await expect(timeline.locator("[data-calendar-entry]")).toHaveCount(FULL_DAY);
+  await timeline.evaluate((element) => element.scrollTo(element.scrollWidth, element.scrollHeight));
+  const { reached, unclear } = await unclearKeyboardMarks(timeline);
+  expect(reached).toBeGreaterThanOrEqual(FULL_DAY);
+  expect(unclear, "an entry with the focus under the months or the names").toEqual([]);
   expect(errors).toEqual([]);
 });

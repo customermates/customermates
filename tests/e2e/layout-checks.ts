@@ -122,7 +122,8 @@ const REACHED_OTHERWISE = '[data-slot="column-resize-handle"], a[data-row-open]'
 
 /**
  * Counts the links, buttons and boxes in view and names those that take a click in less than 24 by 24 px, the invisible
- * area counted in. What stands on the edge of a list and comes into view by scrolling on is left out.
+ * area counted in. What stands on the edge of a list, or under the head that stays in place there, and comes into view by
+ * scrolling on is left out.
  */
 export async function smallTargets(scope: Locator): Promise<{ measured: number; small: string[] }> {
   return scope.evaluate(
@@ -134,13 +135,19 @@ export async function smallTargets(scope: Locator): Promise<{ measured: number; 
       };
       const takes = (control: Element, x: number, y: number) =>
         Boolean(control.contains(document.elementFromPoint(x, y)));
+      const isUnderHead = (control: Element, x: number, y: number) => {
+        let head = document.elementFromPoint(x, y);
+        while (head && getComputedStyle(head).position !== "sticky") head = head.parentElement;
+        return Boolean(head && !head.contains(control));
+      };
       const isScrolledOut = (control: Element) => {
-        const { y } = sizeOf(control);
+        const { x, y } = sizeOf(control);
         for (let frame = control.parentElement; frame; frame = frame.parentElement) {
           if (!/(auto|scroll)/u.test(getComputedStyle(frame).overflowY)) continue;
           const { top, bottom } = frame.getBoundingClientRect();
+          const isCutAtTop = y - reach < top || isUnderHead(control, x, y - reach);
           const isAtEnd = frame.scrollTop + frame.clientHeight >= frame.scrollHeight - 1;
-          if ((y - reach < top && frame.scrollTop > 0) || (y + reach > bottom && !isAtEnd)) return true;
+          if ((isCutAtTop && frame.scrollTop > 0) || (y + reach > bottom && !isAtEnd)) return true;
         }
         return false;
       };
@@ -178,7 +185,9 @@ const TAKES_THE_KEYBOARD =
  * stands for. It is not whole when a box around it cuts it, unless the control is larger than that box, or when something
  * else lies on an edge that is in view. A line around an inline element that holds a box counts as none: browsers report
  * it, but do not paint it. The control, or the surface of an invisible one, is scrolled into view first, because browsers
- * leave alone what is partly in view sideways. Parts of a chart or a graph are left out, they draw a stroke of their own.
+ * leave alone what is partly in view sideways. A tab that its list has handed the focus to is reached once more, because
+ * after a click with the mouse that does not count as the keyboard. Parts of a chart or a graph are left out, they draw a
+ * stroke of their own.
  */
 export async function unclearKeyboardMarks(scope: Locator): Promise<{ reached: number; unclear: string[] }> {
   return scope.evaluate((root, takesTheKeyboard) => {
@@ -257,6 +266,7 @@ export async function unclearKeyboardMarks(scope: Locator): Promise<{ reached: n
     const reached = new Set<Element>();
     const unclear = new Set<string>();
     for (const control of [...controls, ...controls.toReversed()]) {
+      if (document.activeElement === control) control.blur();
       control.focus({ focusVisible: true } as FocusOptions);
       if (document.activeElement !== control) continue;
       reached.add(control);

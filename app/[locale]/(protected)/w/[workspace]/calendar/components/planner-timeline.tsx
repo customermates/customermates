@@ -389,10 +389,11 @@ export const PlannerTimeline = observer(function PlannerTimeline(props: Timeline
     <div
       ref={scroll}
       aria-label={scale === "day" ? t("Planner.modes.timeline") : t("Planner.modes.quarter")}
-      className={cn("relative min-h-0 flex-1 overflow-auto", refreshing && "opacity-70")}
+      className={cn("relative min-h-0 flex-1 scroll-pt-13 overflow-auto", refreshing && "opacity-70")}
       data-planner-scale={scale}
       data-planner-timeline=""
       role="region"
+      style={{ scrollPaddingLeft: GROUP_WIDTH }}
     >
       {(scale === "day" || width > 0) && (
         <CalendarDrag items={store.normalizedCalendarItems?.() ?? []} store={store} timeZone={window.timeZone}>
