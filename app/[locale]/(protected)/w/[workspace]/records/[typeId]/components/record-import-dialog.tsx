@@ -299,8 +299,7 @@ export const RecordImportDialog = observer(function RecordImportDialog({
                   : t("DataTransfer.xlsxImport.next")
             }
             saving={wizard.loading || wizard.running}
-            onCancel={wizard.summary ? undefined : () => close(false)}
-            onRevert={wizard.summary ? () => close(false) : undefined}
+            onCancel={wizard.summary ? null : () => close(false)}
             onSave={advanceWizard}
           />
         ) : (
