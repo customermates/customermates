@@ -98,7 +98,7 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 
 | Rule | Copy | Checked by |
 | --- | --- | --- |
-| A unit test lies beside the code: `__tests__/<file>.test.ts`. | `features/webhook/__tests__/webhook-interactors.test.ts` | `test-runner-coverage` |
+| A unit test lies beside the code: `__tests__/<file>.test.ts`. Below `tests/` lie only conventions, browser tests and helpers. | `features/webhook/__tests__/webhook-interactors.test.ts` | `tests-beside-code`, `test-runner-coverage` |
 | A test that needs the database ends in `.database.test.ts` and starts with `describeDatabase`, which refuses every address that is not local. | `tests/helpers/database-test.ts` | `database-test-suffix` |
 | A test that needs a browser document ends in `.dom.test.ts` or `.dom.test.tsx`. The ending alone puts it into the jsdom project. | `components/ui/__tests__/segmented-control.dom.test.tsx` | `dom-test-suffix` |
 | An interactor test runs the real decorators. Only the user, the environment and the ports are replaced, ports by plain objects. | `tests/helpers/interactor-test-setup.ts` | review |
@@ -114,7 +114,6 @@ The rules hold for new code and for code a change touches anyway. Older code ans
 | Question | Copy | Not for new code |
 | --- | --- | --- |
 | One OpenAPI file per operation or per feature? | One `<feature>.openapi.ts` per feature | One file per operation |
-| Where do tests live? | Beside the code; `tests/` holds conventions, browser tests and helpers | `tests/<area>/__tests__/` |
 | How is a change decorated? | `@Write` | `@Validate`, `@Transaction` and `@ValidateOutput` by hand, because their order can be wrong |
 | What does a read return? | `Validated<T>` | `Promise<{ ok: true; data }>` or no type |
 | Which check stands behind a server action? | `@Validate`: a wrong input is an answer | `@Enforce`, which throws and is for calls from our own server code |
