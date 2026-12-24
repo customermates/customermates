@@ -5508,6 +5508,7 @@
       "missing": {
         "average": "Wybierz wartość do uśrednienia.",
         "input": "Wybierz wartość początkową.",
+        "linked": "Użyj wartości z powiązanego rekordu albo wybierz inny sposób aktualizacji.",
         "max": "Wybierz wartość, z której ma zostać wybrana największa.",
         "min": "Wybierz wartość, z której ma zostać wybrana najmniejsza.",
         "mismatch": "Te wartości do siebie nie pasują.",
@@ -5552,6 +5553,7 @@
         "savedOnRequest": "Wartość jest zapisywana, gdy ktoś o to poprosi.",
         "savedWhenChanged": "Wartość jest zapisywana, gdy zmieni się pole {field}.",
         "savedWhenChangedTo": "Wartość jest zapisywana, gdy pole {field} zmieni się na {value}.",
+        "savedWhenLinked": "Wartość jest zapisywana po wybraniu powiązanego rekordu i pozostaje do wybrania innego.",
         "sum": "Pole {field} sumuje wartości pola {value} we wszystkich rekordach powiązanej listy {list}.",
         "throughList": "{list} przez {via}",
         "typeOver": "Wartość można nadpisać ręcznie."
@@ -5595,7 +5597,8 @@
         "create": "Zapisywane przy tworzeniu rekordu",
         "explicit": "Zapisywane na żądanie",
         "live": "Zawsze aktualne",
-        "whenChanged": "Zapisywane przy zmianie pola"
+        "whenChanged": "Zapisywane przy zmianie pola",
+        "whenLinked": "Zapisywane po wybraniu powiązanego rekordu"
       },
       "updates": "Aktualizacje"
     },
@@ -6141,7 +6144,8 @@
       "savedOnCreate": "Zapisywane przy tworzeniu rekordu ({list})",
       "savedOnRequest": "Zapisywane na żądanie",
       "savedWhenChanged": "Zapisywane, gdy zmieni się pole {field}",
-      "savedWhenChangedTo": "Zapisywane, gdy pole {field} zmieni się na {value}"
+      "savedWhenChangedTo": "Zapisywane, gdy pole {field} zmieni się na {value}",
+      "savedWhenLinked": "Zapisywane po wybraniu powiązanego rekordu"
     },
     "valueType": "Typ wartości",
     "yes": "Tak"

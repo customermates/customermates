@@ -5508,6 +5508,7 @@
       "missing": {
         "average": "Scegli di quale valore fare la media.",
         "input": "Scegli un valore di partenza.",
+        "linked": "Usa un valore di un record collegato o scegli un altro modo di aggiornamento.",
         "max": "Scegli di quale valore prendere il massimo.",
         "min": "Scegli di quale valore prendere il minimo.",
         "mismatch": "Questi valori non si combinano.",
@@ -5552,6 +5553,7 @@
         "savedOnRequest": "Viene salvato su richiesta.",
         "savedWhenChanged": "Viene salvato quando cambia {field}.",
         "savedWhenChangedTo": "Viene salvato quando {field} diventa {value}.",
+        "savedWhenLinked": "Viene salvato quando si sceglie un record collegato e resta fino alla scelta di un altro.",
         "sum": "{field} somma {value} di tutti i {list} collegati.",
         "throughList": "{list} di {via}",
         "typeOver": "Si può sovrascrivere."
@@ -5595,7 +5597,8 @@
         "create": "Salvato alla creazione del record",
         "explicit": "Salvato su richiesta",
         "live": "Sempre aggiornato",
-        "whenChanged": "Salvato quando cambia un campo"
+        "whenChanged": "Salvato quando cambia un campo",
+        "whenLinked": "Salvato quando si sceglie un record collegato"
       },
       "updates": "Aggiornamento"
     },
@@ -6141,7 +6144,8 @@
       "savedOnCreate": "Salvato alla creazione di {list}",
       "savedOnRequest": "Salvato su richiesta",
       "savedWhenChanged": "Salvato quando {field} cambia",
-      "savedWhenChangedTo": "Salvato quando {field} diventa {value}"
+      "savedWhenChangedTo": "Salvato quando {field} diventa {value}",
+      "savedWhenLinked": "Salvato quando si sceglie un record collegato"
     },
     "valueType": "Tipo di valore",
     "yes": "Sì"

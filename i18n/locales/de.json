@@ -5508,6 +5508,7 @@
       "missing": {
         "average": "Wähle, aus welchem Wert der Durchschnitt gebildet wird.",
         "input": "Wähle einen Startwert.",
+        "linked": "Verwende einen Wert aus einem verknüpften Datensatz oder wähle eine andere Art der Aktualisierung.",
         "max": "Wähle, von welchem Wert der größte genommen wird.",
         "min": "Wähle, von welchem Wert der kleinste genommen wird.",
         "mismatch": "Diese Werte passen nicht zusammen.",
@@ -5552,6 +5553,7 @@
         "savedOnRequest": "Der Wert wird auf Anfrage gespeichert.",
         "savedWhenChanged": "Der Wert wird gespeichert, wenn sich {field} ändert.",
         "savedWhenChangedTo": "Der Wert wird gespeichert, wenn sich {field} zu {value} ändert.",
+        "savedWhenLinked": "Der Wert wird gespeichert, wenn ein verknüpfter Datensatz gewählt wird, und bleibt, bis ein anderer gewählt wird.",
         "sum": "{field} summiert {value} aller verknüpften {list}.",
         "throughList": "{list} von {via}",
         "typeOver": "Er kann überschrieben werden."
@@ -5595,7 +5597,8 @@
         "create": "Beim Anlegen des Datensatzes gespeichert",
         "explicit": "Auf Anfrage gespeichert",
         "live": "Immer aktuell",
-        "whenChanged": "Gespeichert, wenn sich ein Feld ändert"
+        "whenChanged": "Gespeichert, wenn sich ein Feld ändert",
+        "whenLinked": "Gespeichert, wenn ein verknüpfter Datensatz gewählt wird"
       },
       "updates": "Aktualisierung"
     },
@@ -6141,7 +6144,8 @@
       "savedOnCreate": "Gespeichert, wenn {list} angelegt wird",
       "savedOnRequest": "Auf Anfrage gespeichert",
       "savedWhenChanged": "Gespeichert, wenn sich {field} ändert",
-      "savedWhenChangedTo": "Gespeichert, wenn sich {field} zu {value} ändert"
+      "savedWhenChangedTo": "Gespeichert, wenn sich {field} zu {value} ändert",
+      "savedWhenLinked": "Gespeichert, wenn ein verknüpfter Datensatz gewählt wird"
     },
     "valueType": "Werttyp",
     "yes": "Ja"

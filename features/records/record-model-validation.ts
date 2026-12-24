@@ -213,6 +213,14 @@ export function expressionRelationshipDependencies(expression: CalculationExpres
   return new Set();
 }
 
+export function expressionOwnLinks(
+  expression: CalculationExpression,
+): Array<{ relationId: string; direction: "outgoing" | "incoming" }> {
+  if (expression.kind === "related") return [{ relationId: expression.relationId, direction: expression.direction }];
+  if (expression.kind === "operation") return expression.arguments.flatMap(expressionOwnLinks);
+  return [];
+}
+
 function primitiveType(value: RecordScalar | null): RecordValueType | null {
   if (!value) return null;
   if (value.kind === "decimal") return value.currency ? "currency" : "number";
@@ -541,6 +549,12 @@ export function validateRecordModel(model: RecordModel): {
       )
         issues.push({ code: "invalid_snapshot_trigger", fieldId: field.id });
     }
+    if (
+      field.behavior.kind === "snapshot" &&
+      field.behavior.capture === "whenLinked" &&
+      !expressionOwnLinks(field.behavior.expression).length
+    )
+      issues.push({ code: "snapshot_reads_no_link", fieldId: field.id });
     const inferred = expressionType(field.behavior.expression, field.typeId, field);
     if (inferred && inferred !== normalizeType(field.valueType)) {
       issues.push({

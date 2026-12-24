@@ -5508,6 +5508,7 @@
       "missing": {
         "average": "Escolha qual valor usar na média.",
         "input": "Escolha um valor para começar.",
+        "linked": "Use um valor de um registro vinculado ou escolha outra forma de atualizar.",
         "max": "Escolha de qual valor encontrar o maior.",
         "min": "Escolha de qual valor encontrar o menor.",
         "mismatch": "Estes valores não são compatíveis entre si.",
@@ -5552,6 +5553,7 @@
         "savedOnRequest": "É salvo quando alguém solicita.",
         "savedWhenChanged": "É salvo quando {field} muda.",
         "savedWhenChangedTo": "É salvo quando {field} muda para {value}.",
+        "savedWhenLinked": "É salvo quando um registro vinculado é escolhido e permanece até que outro seja escolhido.",
         "sum": "{field} soma {value} de todos os {list} vinculados.",
         "throughList": "{list} de {via}",
         "typeOver": "As pessoas podem sobrescrevê-lo."
@@ -5595,7 +5597,8 @@
         "create": "Salvo quando o registro é criado",
         "explicit": "Salvo sob solicitação",
         "live": "Sempre atualizado",
-        "whenChanged": "Salvo quando um campo muda"
+        "whenChanged": "Salvo quando um campo muda",
+        "whenLinked": "Salvo quando um registro vinculado é escolhido"
       },
       "updates": "Atualizações"
     },
@@ -6141,7 +6144,8 @@
       "savedOnCreate": "Salvo quando {list} é criado",
       "savedOnRequest": "Salvo sob solicitação",
       "savedWhenChanged": "Salvo quando {field} muda",
-      "savedWhenChangedTo": "Salvo quando {field} muda para {value}"
+      "savedWhenChangedTo": "Salvo quando {field} muda para {value}",
+      "savedWhenLinked": "Salvo quando um registro vinculado é escolhido"
     },
     "valueType": "Tipo de valor",
     "yes": "Sim"

@@ -65,7 +65,7 @@ describe("value source and updates mapping", () => {
     }
     const withoutOverride = { kind: "snapshot" as const, expression: amountTotal, capture: "create" as const };
     expect(calculationBehavior(calculationDraft(withoutOverride))).toEqual(withoutOverride);
-    for (const capture of ["create", "explicit"] as const) {
+    for (const capture of ["create", "explicit", "whenLinked"] as const) {
       const behavior = { kind: "snapshot" as const, expression: amountTotal, capture, allowManualOverride: false };
       expect(calculationBehavior(calculationDraft(behavior))).toEqual(behavior);
     }
