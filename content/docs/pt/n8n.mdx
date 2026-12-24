@@ -4,7 +4,7 @@ heading: "Crie fluxos de trabalho do Customermates no n8n"
 description: "Crie fluxos visuais no n8n a partir dos eventos de registros do CRM e da API de registros: nó Webhook, requisições HTTP, MCP e tarefas agendadas."
 ---
 
-Conecte o n8n com um nó Webhook para as mudanças do CRM e com nós HTTP Request para a API REST do Customermates; o endpoint MCP serve para clientes JSON-RPC. O [nó da comunidade do Customermates](https://github.com/customermates/n8n-nodes-crm) (`@customermates/n8n-nodes-crm`) oferece suporte à API de registros configurável a partir da versão 2.0.0; atualize as instalações mais antigas antes de usar as operações de CRM dele.
+Conecte o n8n com um nó Webhook para as mudanças do CRM e com nós HTTP Request para a API REST do Customermates; o endpoint MCP serve para clientes JSON-RPC. O [nó da comunidade do Customermates](https://github.com/customermates/n8n-nodes-crm) (`@customermates/n8n-nodes-crm`) oferece suporte à API de registros configurável a partir da versão 2.0.0; atualize as instalações mais antigas antes de usar as operações de CRM dele. Ele funciona no n8n 2 e no n8n 3 se você mesmo hospeda o n8n (testado em 24 de dezembro de 2026 com 2.0.0, 2.50.20 e 3.7.6). O n8n 3 recusa nós que o n8n não verificou, a menos que você defina `N8N_UNVERIFIED_PACKAGES_ENABLED=true`; no n8n Cloud não é possível instalá-lo.
 
 ## Quando o n8n é uma boa escolha? [#when-does-n8n-fit]
 

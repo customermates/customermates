@@ -149,7 +149,7 @@ Credit use: every run that starts uses credits, including runs where Mate decide
 
 ## n8n and your CRM: what connects and what stays in n8n
 
-Customermates connects to an n8n instance you run or subscribe to, through REST, webhooks, MCP or the community node; it does not bundle n8n. The community node works with n8n version 2, not 1.x, and its Customermates Trigger node needs a webhook subscription, which is not available on the Free plan. Free keeps REST and MCP. Workflow execution, credentials, schedules, retries and every provider you call stay in n8n, and Customermates keeps the records and the webhook delivery log. The [n8n guide](/docs/n8n) has the setup, and [pricing](/pricing) shows which plan includes webhooks.
+Customermates connects to an n8n instance you run or subscribe to, through REST, webhooks, MCP or the community node; it does not bundle n8n. The community node works with n8n 2 and n8n 3, not 1.x, on an n8n you host yourself; n8n 3 installs it only with `N8N_UNVERIFIED_PACKAGES_ENABLED=true`. Its Customermates Trigger node needs a webhook subscription, which is not available on the Free plan. Free keeps REST and MCP. Workflow execution, credentials, schedules, retries and every provider you call stay in n8n, and Customermates keeps the records and the webhook delivery log. The [n8n guide](/docs/n8n) has the setup, and [pricing](/pricing) shows which plan includes webhooks.
 
 ## How do I send a new deal to n8n, Slack or another tool?
 

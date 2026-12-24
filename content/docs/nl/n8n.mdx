@@ -4,7 +4,7 @@ heading: "Bouw Customermates-workflows in n8n"
 description: "Bouw visuele workflows in n8n op basis van CRM-recordgebeurtenissen en de record-API: Webhook-node, HTTP-verzoeken, MCP-aanroepen en geplande taken."
 ---
 
-Koppel n8n met een Webhook-node voor CRM-wijzigingen en HTTP Request-nodes voor de Customermates REST API; het MCP-endpoint is bedoeld voor JSON-RPC-clients. De [Customermates-communitynode](https://github.com/customermates/n8n-nodes-crm) (`@customermates/n8n-nodes-crm`) ondersteunt de configureerbare record-API vanaf versie 2.0.0; werk oudere installaties bij voordat je de CRM-bewerkingen ervan gebruikt.
+Koppel n8n met een Webhook-node voor CRM-wijzigingen en HTTP Request-nodes voor de Customermates REST API; het MCP-endpoint is bedoeld voor JSON-RPC-clients. De [Customermates-communitynode](https://github.com/customermates/n8n-nodes-crm) (`@customermates/n8n-nodes-crm`) ondersteunt de configureerbare record-API vanaf versie 2.0.0; werk oudere installaties bij voordat je de CRM-bewerkingen ervan gebruikt. De node draait op n8n 2 en n8n 3 als je n8n zelf host (getest op 24 december 2026 met 2.0.0, 2.50.20 en 3.7.6). n8n 3 weigert nodes die n8n niet heeft geverifieerd, tenzij je `N8N_UNVERIFIED_PACKAGES_ENABLED=true` instelt; op n8n Cloud kun je de node niet installeren.
 
 ## Wanneer past n8n? [#when-does-n8n-fit]
 
