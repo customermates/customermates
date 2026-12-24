@@ -1,15 +1,10 @@
 import type { Root } from "react-dom/client";
 import type { ReactNode } from "react";
-import type * as ReactDOM from "react-dom";
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const resourceHints = vi.hoisted(() => ({
-  preconnect: vi.fn(),
-  prefetchDNS: vi.fn(),
-}));
 const appEnv = vi.hoisted(() => ({ APP_MODE: "cloud" as "cloud" | "self-hosted" }));
 
 vi.mock("@/env", () => ({ env: appEnv }));
@@ -18,13 +13,7 @@ vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () => (key: string) => key,
 }));
-vi.mock("react-dom", async (importOriginal) => ({
-  ...(await importOriginal<typeof ReactDOM>()),
-  preconnect: resourceHints.preconnect,
-  prefetchDNS: resourceHints.prefetchDNS,
-}));
 
-import { BrowserFrame } from "../browser-frame";
 import { DEMO_RECORD_LIST_PATHS, ProductDemo } from "../product-demo";
 import { DocsDemo } from "@/core/fumadocs/docs-demo";
 import { localProductDemoSrc } from "../product-demo-src";
@@ -33,7 +22,6 @@ const observer = {
   callback: undefined as IntersectionObserverCallback | undefined,
   disconnect: vi.fn(),
   observe: vi.fn(),
-  options: undefined as IntersectionObserverInit | undefined,
 };
 const roots = new Set<Root>();
 
@@ -60,15 +48,11 @@ beforeEach(() => {
   observer.callback = undefined;
   observer.disconnect.mockReset();
   observer.observe.mockReset();
-  observer.options = undefined;
-  resourceHints.preconnect.mockReset();
-  resourceHints.prefetchDNS.mockReset();
   vi.stubGlobal(
     "IntersectionObserver",
     class {
-      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+      constructor(callback: IntersectionObserverCallback) {
         observer.callback = callback;
-        observer.options = options;
       }
 
       disconnect = observer.disconnect;
@@ -100,16 +84,6 @@ describe("BrowserFrame", () => {
   });
 
   it.each([
-    [
-      "load-ahead",
-      <BrowserFrame
-        key="load-ahead"
-        loadAhead
-        embed={false}
-        src="https://demo.customermates.com/en/dashboard?agentChat=open"
-        title="Demo"
-      />,
-    ],
     ["article", <ProductDemo key="article" path={DEMO_RECORD_LIST_PATHS.contacts} />],
     ["standalone", <ProductDemo key="standalone" path={DEMO_RECORD_LIST_PATHS.contacts} presentation="standalone" />],
     ["docs", <DocsDemo key="docs" src="https://demo.customermates.com/en/dashboard" title="Demo" />],
@@ -119,8 +93,6 @@ describe("BrowserFrame", () => {
     setIntersection(true);
 
     expect(host.querySelector("iframe")).toBeNull();
-    expect(resourceHints.prefetchDNS).not.toHaveBeenCalled();
-    expect(resourceHints.preconnect).not.toHaveBeenCalled();
     expect(
       Array.from(host.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')).filter(
         (link) =>
@@ -142,10 +114,7 @@ describe("BrowserFrame", () => {
   it("keeps shared frames lazy until they intersect", () => {
     const host = mount(<ProductDemo path="/dashboard" />);
 
-    expect(observer.options).toBeUndefined();
     expect(host.querySelector("iframe")).toBeNull();
-    expect(resourceHints.preconnect).not.toHaveBeenCalled();
-    expect(resourceHints.prefetchDNS).not.toHaveBeenCalled();
 
     setIntersection(false);
     expect(host.querySelector("iframe")).toBeNull();
@@ -157,20 +126,6 @@ describe("BrowserFrame", () => {
       "https://demo.customermates.com/en/w/small-business/dashboard?agentChat=closed",
     );
     expect(observer.disconnect).toHaveBeenCalledOnce();
-  });
-
-  it("warms the origin and eagerly mounts a load-ahead frame at the observer boundary", () => {
-    const host = mount(
-      <BrowserFrame loadAhead src="https://demo.customermates.com/en/dashboard?agentChat=open" title="Demo" />,
-    );
-
-    expect(observer.options).toStrictEqual({ rootMargin: "400px 0px" });
-    expect(resourceHints.prefetchDNS).toHaveBeenCalledWith("https://demo.customermates.com");
-    expect(resourceHints.preconnect).toHaveBeenCalledWith("https://demo.customermates.com");
-    expect(host.querySelector("iframe")).toBeNull();
-
-    setIntersection(true);
-    expect(host.querySelector("iframe")?.getAttribute("loading")).toBe("eager");
   });
 
   it("shows the solution capture first, then cross-fades into the solution workspace once the frame loads", () => {

@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
-import { preconnect, prefetchDNS } from "react-dom";
 
 import { cn } from "@/core/utils/cn";
 
@@ -26,7 +25,6 @@ export type BrowserFramePoster = {
 type Props = {
   embed?: boolean;
   fallbackMessage?: string;
-  loadAhead?: boolean;
   poster?: BrowserFramePoster;
   src: string;
   title: string;
@@ -35,12 +33,10 @@ type Props = {
 const POSTER_SIZES = "(min-width: 80rem) 72rem, 100vw";
 
 function BrowserFramePosterImages({
-  eager,
   hidden,
   poster,
   title,
 }: {
-  eager: boolean;
   hidden: boolean;
   poster: BrowserFramePoster;
   title: string;
@@ -73,16 +69,13 @@ function BrowserFramePosterImages({
             className={cn("block size-full object-cover object-left-top", className)}
             data-browser-frame-poster-theme={theme}
             decoding="async"
-            fetchPriority={eager ? "high" : undefined}
-            loading={eager ? "eager" : "lazy"}
+            loading="lazy"
           />
         );
       })}
     </div>
   );
 }
-
-const LOAD_AHEAD_MARGIN = "400px 0px";
 
 const DESKTOP_VIEWPORT = { height: 900, width: 1440 } as const;
 
@@ -92,15 +85,7 @@ const PHONE_FRAME_MAX_WIDTH = 640;
 
 export const BROWSER_FRAME_REVEAL_DELAY_MS = 500;
 
-function getOrigin(src: string): string | null {
-  try {
-    return new URL(src).origin;
-  } catch {
-    return null;
-  }
-}
-
-export function BrowserFrame({ embed = true, fallbackMessage, loadAhead = false, poster, src, title }: Props) {
+export function BrowserFrame({ embed = true, fallbackMessage, poster, src, title }: Props) {
   const t = useTranslations();
   const frameRef = useRef<HTMLDivElement | null>(null);
   const revealTimer = useRef(0);
@@ -108,15 +93,9 @@ export function BrowserFrame({ embed = true, fallbackMessage, loadAhead = false,
   const [shouldMount, setShouldMount] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [frameWidth, setFrameWidth] = useState<number | null>(null);
-  const origin = getOrigin(src);
   const phone = frameWidth !== null && frameWidth < PHONE_FRAME_MAX_WIDTH;
   const viewport = phone ? PHONE_VIEWPORT : DESKTOP_VIEWPORT;
   const scale = frameWidth === null ? 1 : frameWidth / viewport.width;
-
-  if (embed && loadAhead && origin) {
-    prefetchDNS(origin);
-    preconnect(origin);
-  }
 
   useEffect(() => {
     const el = frameRef.current;
@@ -125,18 +104,15 @@ export function BrowserFrame({ embed = true, fallbackMessage, loadAhead = false,
       setShouldMount(true);
       return;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldMount(true);
-          observer.disconnect();
-        }
-      },
-      loadAhead ? { rootMargin: LOAD_AHEAD_MARGIN } : undefined,
-    );
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setShouldMount(true);
+        observer.disconnect();
+      }
+    });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [embed, loadAhead]);
+  }, [embed]);
 
   useEffect(() => {
     const el = frameRef.current;
@@ -171,7 +147,7 @@ export function BrowserFrame({ embed = true, fallbackMessage, loadAhead = false,
       <ProductWindow className={cn(phone && "mx-auto max-w-sm")}>
         <div ref={frameRef} className={cn("relative w-full", phone ? "aspect-[1/2]" : "aspect-[16/10]")}>
           {poster ? (
-            <BrowserFramePosterImages eager={loadAhead} hidden={embed && loaded} poster={poster} title={title} />
+            <BrowserFramePosterImages hidden={embed && loaded} poster={poster} title={title} />
           ) : null}
 
           {!embed ? (
@@ -226,7 +202,7 @@ export function BrowserFrame({ embed = true, fallbackMessage, loadAhead = false,
                 "absolute top-0 left-0 origin-top-left border-0 bg-sidebar transition-opacity duration-500 ease-out motion-reduce:transition-none",
                 loaded ? "opacity-100" : "opacity-0",
               )}
-              loading={loadAhead ? "eager" : "lazy"}
+              loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               src={src}
