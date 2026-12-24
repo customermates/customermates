@@ -50,7 +50,7 @@ export default async function PricingPage({ params }: StaticLocaleProps) {
         titleAccent={page.data.titleAccent}
       />
 
-      <MarketingSection className="pt-2 pb-16 sm:pb-20 lg:pb-24">
+      <MarketingSection>
         <PricingSection {...page.data.pricing} />
       </MarketingSection>
 

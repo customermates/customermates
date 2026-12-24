@@ -50,7 +50,7 @@ export function HubGrid({ groups = [], hero, items, resultsTitle }: Props) {
     <div className="flex w-full flex-col items-center">
       <LandingHero hero={hero} />
 
-      <MarketingSection className="mk-section-tight pt-6 sm:pt-8">
+      <MarketingSection className="mk-section-tight">
         {visibleGroups.map((group) => (
           <section key={group.id} aria-labelledby={`hub-group-${group.id}`} className="mb-14" data-hub-group={group.id}>
             <h2 className="mk-eyebrow mb-4" id={`hub-group-${group.id}`}>

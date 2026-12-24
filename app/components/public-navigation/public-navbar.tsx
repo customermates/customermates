@@ -256,7 +256,7 @@ export function PublicNavbar({
 
   return (
     <div className="border-b border-border">
-      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:max-w-[75rem] xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
+      <MarketingContainer className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:h-14 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
         <div className="hidden justify-self-start xl:flex">{renderHomeButton()}</div>
 
         <PublicNavbarMenu

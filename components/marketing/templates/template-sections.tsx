@@ -18,7 +18,7 @@ export async function TemplateStepsSection({ signupHref }: { signupHref: string 
 
   return (
     <MarketingSection className="mk-section-tight" headerAlign="start" id="steps" title={t("stepsTitle")}>
-      <Steps className="max-w-2xl">
+      <Steps className="mt-(--mk-header-gap) max-w-2xl">
         <Step title={t("step1Title")}>
           <p>{t("step1Body")}</p>
 

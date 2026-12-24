@@ -14,6 +14,7 @@ import { EMPTY_CONTACT_FORM, hasFieldError, isContactFormDirty, toContactInquiry
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardFooter } from "@/components/card/app-card-footer";
+import { marketingButtonClassName } from "@/components/marketing/marketing-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -290,9 +291,15 @@ export function ContactForm() {
             </AppCardBody>
 
             <AppCardFooter>
-              <Button className="mk-button mk-button-primary ml-auto" disabled={isLoading} type="submit">
+              <button
+                className={marketingButtonClassName({
+                  className: "ml-auto disabled:pointer-events-none disabled:opacity-50",
+                })}
+                disabled={isLoading}
+                type="submit"
+              >
                 {t("ContactPage.form.submit")}
-              </Button>
+              </button>
             </AppCardFooter>
           </AppCard>
         </form>

@@ -56,7 +56,7 @@ export function MarketingHero({
               {eyebrow}
             </p>
           ) : showOpenSourceBadge ? (
-            <AiBadge className="mk-hero-chip mb-[24px]" />
+            <AiBadge className="mk-hero-chip" />
           ) : null}
 
           <h1 className={eyebrow && !sourceBadge ? "mk-hero mt-3 sm:mt-6" : "mk-hero mt-3 sm:mt-4"}>
