@@ -10,7 +10,7 @@ export default async function Loading() {
     <PageContainer padded={false}>
       <PageState
         background={<IncomingWebhooksPageSkeleton />}
-        className="h-[calc(100svh-6.75rem)] md:h-[calc(100svh-7.75rem)]"
+        className="h-(--app-body-block)"
         label={t("loading")}
         state="loading"
       />

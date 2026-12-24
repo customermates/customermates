@@ -283,7 +283,7 @@ const ConfigurePageViewContent = observer(function ConfigurePageView({
 
   return (
     <div
-      className="flex h-[calc(100svh-4rem)] min-h-0 flex-col md:h-[calc(100svh-5rem)]"
+      className="flex h-(--app-body-block) min-h-0 flex-col"
       data-configure-page=""
       data-configure-revision={model.revision}
     >

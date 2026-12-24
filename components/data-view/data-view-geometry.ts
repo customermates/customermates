@@ -1,5 +1,4 @@
-export const DATA_VIEW_PAGE_HEIGHT_CLASS_NAME = "h-[calc(100svh-4rem)] md:h-[calc(100svh-5rem)]";
-export const DATA_VIEW_PAGE_CLASS_NAME = "flex h-[calc(100svh-4rem)] min-h-0 flex-col md:h-[calc(100svh-5rem)]";
+export const DATA_VIEW_PAGE_CLASS_NAME = "flex h-(--app-body-block) min-h-0 flex-col";
 
 export const DATA_KANBAN_ROOT_CLASS_NAME =
   "flex min-h-0 snap-x snap-mandatory flex-col overflow-auto data-dragging:snap-none sm:snap-none";

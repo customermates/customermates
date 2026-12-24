@@ -11,7 +11,7 @@ export default async function Loading() {
     <PageContainer padded={false}>
       <PageState
         background={<ConfigureGraphSkeleton />}
-        className="h-[calc(100svh-4rem)] md:h-[calc(100svh-5rem)]"
+        className="h-(--app-body-block)"
         label={t("PageState.loading")}
         state="loading"
       />

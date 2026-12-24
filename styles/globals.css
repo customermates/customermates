@@ -417,6 +417,19 @@
   }
 }
 
+/* The page body of the app: the window without the top bar and, from the width on where the page lies on the
+   canvas as a panel, without the gap of 0.5rem above and below that panel. In svh, so that the tool bars of a
+   phone's browser do not move the page when they come and go. */
+:root {
+  --app-body-block: calc(100svh - 4rem);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --app-body-block: calc(100svh - 5rem);
+  }
+}
+
 /* Surface system (CUS-246).
    Three mechanisms, because fill alone cannot express the whole interface. White is a
    hard ceiling in light and near-black a hard floor in dark, so an opaque ladder runs
