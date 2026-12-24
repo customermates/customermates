@@ -54,6 +54,9 @@ vi.mock("@/components/editor/email-markdown-editor", async () => {
   };
 });
 
+import { NavigationGuardController } from "@/core/stores/navigation-guard.controller";
+
+import { MessageItem } from "../message-item";
 import { ThreadComposeStore } from "../thread-compose.store";
 import { ThreadReplyComposer } from "../thread-reply-composer";
 
@@ -502,6 +505,61 @@ describe("the message field of a chat", () => {
     expect(field().selectionStart).toBe(text.length);
     expect(document.activeElement).toBe(field());
     expect(store.form.threadId).toBe(THREAD_ID);
+  });
+});
+
+describe("the button that edits a saved draft", () => {
+  let guard: NavigationGuardController;
+
+  function edit() {
+    act(() =>
+      host.querySelector<HTMLButtonElement>('[data-message-actions] [aria-label="Inbox.compose.draftEdit"]')?.click(),
+    );
+  }
+
+  beforeEach(() => {
+    guard = new NavigationGuardController();
+    Object.assign(harness.rootStore, { navigationGuard: guard, threadParticipantsStore: { setOpen: vi.fn() } });
+    Object.assign(harness.rootStore.messagingThreadDetailStore as object, {
+      thread: { id: THREAD_ID, connectedAccountId: ACCOUNT_ID, isOwner: true, accountShared: false },
+      messageStatus: {},
+    });
+    const message = {
+      ...savedDraft(MessagingProvider.linkedin),
+      direction: "outbound",
+      sender: { identifier: RECIPIENT, displayName: "Sender" },
+      reactions: [],
+    } as unknown as MessagingMessageDto;
+    act(() =>
+      root.render(
+        <>
+          <MessageItem isMine accountOwner={null} message={message} />
+
+          {conversation(MessagingProvider.linkedin)}
+        </>,
+      ),
+    );
+  });
+
+  it("asks before the draft takes the place of what is being typed", () => {
+    click(replyButton());
+    type(field(), "Half a sentence");
+
+    edit();
+    expect(guard.isPending).toBe(true);
+    act(() => guard.cancel());
+    expect(field().value).toBe("Half a sentence");
+
+    edit();
+    act(() => guard.confirm());
+    expect(field().value).toBe("Prepared reply");
+  });
+
+  it("opens the draft at once when nothing is typed", () => {
+    edit();
+
+    expect(guard.isPending).toBe(false);
+    expect(field().value).toBe("Prepared reply");
   });
 });
 
