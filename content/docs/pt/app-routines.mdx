@@ -5,7 +5,7 @@ description: "As rotinas executam o Mate em um horário ou quando um registro mu
 
 Uma rotina é uma instrução salva mais um gatilho. Quando o gatilho dispara, o Customermates abre uma nova conversa com o assistente, envia a sua instrução e deixa o Mate trabalhar sozinho. As rotinas existem apenas no Customermates Cloud, porque usam a cota mensal do Mate do proprietário. Para executar uma instrução agendada com a sua própria chave de provedor ou o seu próprio runner, use em vez disso uma [automação com agendamento](/docs/app-automations#on-a-schedule) com um passo **Pedir a um agente**.
 
-Quem vê as rotinas depende da linha **Rotinas e automações** da própria função em [Funções](app:settings/roles): **Acesso de leitura** **Todos** mostra todas as rotinas do espaço de trabalho, **Atribuídos** só as da própria pessoa, e **Nenhum** oculta [Rotinas](app:automations). Criar exige **Criar**, e editar a própria rotina exige **Editar**. Todos que podem ver uma rotina veem os resumos das execuções dela; a transcrição completa fica com a pessoa como a qual a execução rodou.
+Quem vê as rotinas depende da linha **Automações** da própria função em [Funções](app:settings/roles): **Acesso de leitura** **Todos** mostra todas as rotinas do espaço de trabalho, **Atribuídos** só as da própria pessoa, e **Nenhum** oculta [Automações](app:automations). Criar exige **Criar**, e editar a própria rotina exige **Editar**. Todos que podem ver uma rotina veem os resumos das execuções dela; a transcrição completa fica com a pessoa como a qual a execução rodou.
 
 ## Como crio uma rotina ou automação? [#how-do-i-create-a-routine]
 
@@ -44,7 +44,7 @@ Toda execução de rotina começa com as ferramentas principais do CRM e carrega
 
 ## Programações: como executo uma rotina toda manhã ou toda segunda-feira? [#how-do-schedules-work]
 
-Em [Rotinas](app:automations), abra uma rotina ou clique em [Nova automação](app:automations?focus=add) e, em **Repetição**, escolha **A cada 15 minutos**, **A cada 30 minutos**, **A cada hora**, **Todos os dias**, **Toda semana** ou **Todo mês**, além do dia da semana, do dia do mês (1 a 28) ou do horário em intervalos de cinco minutos, quando necessário. O padrão é todos os dias às 09:00. Para as predefinições por hora e mais longas, a programação aparece por extenso abaixo, seguida de **Os horários são exibidos em** e o fuso horário, que vem do navegador em que a rotina foi criada (UTC se for desconhecido).
+Em [Automações](app:automations), abra uma rotina ou clique em [Nova automação](app:automations?focus=add) e, em **Repetição**, escolha **A cada 15 minutos**, **A cada 30 minutos**, **A cada hora**, **Todos os dias**, **Toda semana** ou **Todo mês**, além do dia da semana, do dia do mês (1 a 28) ou do horário em intervalos de cinco minutos, quando necessário. O padrão é todos os dias às 09:00. Para as predefinições por hora e mais longas, a programação aparece por extenso abaixo, seguida de **Os horários são exibidos em** e o fuso horário, que vem do navegador em que a rotina foi criada (UTC se for desconhecido).
 
 Uma programação que não se encaixa em nenhuma predefinição, por exemplo só em dias úteis, e um fuso horário diferente só podem ser definidos pelo Mate, por um cliente MCP ou pela API REST; a caixa de diálogo então mostra **Esta rotina usa uma programação personalizada** com **Mudar para uma predefinição**. O agendador verifica a cada cinco minutos, então uma execução pode começar com alguns minutos de atraso, e uma execução ainda na fila depois de dois minutos é despachada de novo.
 
@@ -68,10 +68,10 @@ Abra uma rotina para ver as **Execuções** dela, da mais recente para a mais an
 | Status | Significado |
 | --- | --- |
 | **Na fila** | Esperando o agendador |
-| **Em execução** | O Mate está trabalhando |
+| **Em andamento** | O Mate está trabalhando |
 | **Bem-sucedida** | A execução cumpriu a instrução |
 | **Parcial** | Parou antes da hora, por exemplo no limite por execução ou quando uma política recusou uma ação |
-| **Com falha** | Terminou com um erro ou sem um resultado utilizável |
+| **Falhou** | Terminou com um erro ou sem um resultado utilizável |
 | **Ignorada** | Estava na fila mas não começou: a rotina foi pausada, o limite por hora foi atingido, o registro deixou de corresponder aos filtros ou ao acesso do proprietário, o gatilho mudou, a execução foi interrompida ou o assistente estava ocupado com outra execução |
 | **Bloqueada** | O Mate não pôde começar porque o Customermates pausou o trabalho de IA, a cota do proprietário acabou ou o proprietário estava inativo, ou outra verificação de admissão falhou. A execução inclui um motivo em `error`, como `platformPaused` ou `agentLimitReached`. Administradores do espaço de trabalho não podem retomar uma pausa do Customermates. Um administrador do espaço de trabalho pode pausar uma rotina separadamente; esse motivo é `adminPaused`. |
 

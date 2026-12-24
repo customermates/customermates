@@ -5,7 +5,7 @@ description: "Las rutinas ejecutan Mate según un horario o cuando cambia un reg
 
 Una rutina es una instrucción guardada más un disparador. Cuando se activa el disparador, Customermates abre una conversación nueva con el asistente, envía tu instrucción y deja que Mate trabaje por su cuenta. Las rutinas existen solo en Customermates Cloud, porque usan el cupo mensual de Mate del propietario. Para ejecutar una instrucción programada con tu propia clave de proveedor o tu propio runner, usa en su lugar una [automatización con un horario](/docs/app-automations#on-a-schedule) con un paso **Pedírselo a un agente**.
 
-Quién ve las rutinas depende de la fila **Rutinas y automatizaciones** de su rol en [Roles](app:settings/roles): **Acceso de lectura** **Todos** muestra todas las rutinas del espacio de trabajo, **Asignados** solo las propias y **Ninguno** oculta [Rutinas](app:automations). Para crear se necesita **Crear**, y para editar las propias, **Editar**. Quien puede ver una rutina ve los resúmenes de sus ejecuciones; la transcripción completa queda solo con la persona con cuya identidad se ejecutó.
+Quién ve las rutinas depende de la fila **Automatizaciones** de su rol en [Roles](app:settings/roles): **Acceso de lectura** **Todos** muestra todas las rutinas del espacio de trabajo, **Asignados** solo las propias y **Ninguno** oculta [Automatizaciones](app:automations). Para crear se necesita **Crear**, y para editar las propias, **Editar**. Quien puede ver una rutina ve los resúmenes de sus ejecuciones; la transcripción completa queda solo con la persona con cuya identidad se ejecutó.
 
 ## ¿Cómo creo una rutina o una automatización? [#how-do-i-create-a-routine]
 
@@ -15,7 +15,7 @@ Las rutinas ahora están en la lista [Automatizaciones](app:automations), junto 
 
 - **Nombre**: obligatorio, hasta 120 caracteres.
 - **Instrucciones**: lo que Mate recibe en cada ejecución, hasta 5000 caracteres. Escríbelas como se lo pedirías en el chat.
-- **Disparador**: **Según un horario**, o **Cuando algo cambia** para uno o varios eventos, como la actualización de una oportunidad.
+- **Disparador**: **Según una programación**, o **Cuando algo cambia** para uno o varios eventos, como la actualización de una oportunidad.
 
 Quien crea la rutina pasa a ser su propietario. Solo el propietario puede cambiar las instrucciones o el disparador, alternar la rutina entre **Activa** y **En pausa**, o usar **Probar disparador**, porque cada ejecución usa la identidad, el acceso y el cupo de Mate del propietario. Los demás ven la rutina en solo lectura.
 
@@ -44,7 +44,7 @@ Cada ejecución de una rutina empieza con las herramientas básicas del CRM y ca
 
 ## Horarios: ¿cómo ejecuto una rutina cada mañana o cada lunes? [#how-do-schedules-work]
 
-En [Rutinas](app:automations), abre una rutina o haz clic en [Nueva automatización](app:automations?focus=add) y, en **Se repite**, elige **Cada 15 minutos**, **Cada 30 minutos**, **Cada hora**, **Cada día**, **Cada semana** o **Cada mes**, además del día de la semana, el día del mes (de 1 a 28) o la hora en pasos de cinco minutos cuando haga falta. El valor predeterminado es cada día a las 09:00. Para las frecuencias por hora y más largas, el horario se detalla debajo, seguido de **Las horas se muestran en** y la zona horaria, que procede del navegador en el que se creó la rutina (UTC si se desconoce).
+En [Automatizaciones](app:automations), abre una rutina o haz clic en [Nueva automatización](app:automations?focus=add) y, en **Se repite**, elige **Cada 15 minutos**, **Cada 30 minutos**, **Cada hora**, **Cada día**, **Cada semana** o **Cada mes**, además del día de la semana, el día del mes (de 1 a 28) o la hora en pasos de cinco minutos cuando haga falta. El valor predeterminado es cada día a las 09:00. Para las frecuencias por hora y más largas, el horario se detalla debajo, seguido de **Las horas se muestran en** y la zona horaria, que procede del navegador en el que se creó la rutina (UTC si se desconoce).
 
 Un horario que no encaja con ninguna frecuencia predefinida, por ejemplo solo los días laborables, y una zona horaria distinta solo se pueden definir mediante Mate, un cliente MCP o la API REST; el cuadro de diálogo muestra entonces **Esta rutina usa una programación personalizada** con **Cambiar a una frecuencia predefinida**. El planificador comprueba cada cinco minutos, así que una ejecución puede empezar con unos minutos de retraso, y una ejecución que sigue en cola pasados dos minutos se vuelve a despachar.
 
@@ -68,7 +68,7 @@ Abre una rutina para ver sus **Ejecuciones**, de la más reciente a la más anti
 | Estado | Significado |
 | --- | --- |
 | **En cola** | Esperando al planificador |
-| **En ejecución** | Mate está trabajando |
+| **En curso** | Mate está trabajando |
 | **Correcta** | La ejecución completó su instrucción |
 | **Parcial** | Se detuvo antes de tiempo, por ejemplo en el límite por ejecución o cuando una política rechazó una acción |
 | **Fallida** | Terminó con un error o sin un resultado utilizable |
