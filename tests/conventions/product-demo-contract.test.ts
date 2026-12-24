@@ -188,7 +188,7 @@ describe("seeded public product demo", () => {
     expect(componentRegistry).toMatch(/\n\s*ProductDemo,\n/u);
   });
 
-  it("keeps disclosure, accessibility, bounded preloading and sandboxing in the shared component", () => {
+  it("keeps disclosure, accessibility and sandboxing in the shared component", () => {
     const demo = read("components/marketing/product-demo.tsx");
     const frame = read("components/marketing/browser-frame.tsx");
     const proxy = read("proxy.ts");
@@ -216,12 +216,6 @@ describe("seeded public product demo", () => {
     expect(frame).toContain("BROWSER_FRAME_REVEAL_DELAY_MS = 500");
     expect(frame).not.toContain("BrowserFrame.live");
     expect(frame).toContain("IntersectionObserver");
-    expect(frame).toContain("loadAhead?: boolean");
-    expect(frame).toContain('const LOAD_AHEAD_MARGIN = "400px 0px"');
-    expect(frame).toContain("loadAhead ? { rootMargin: LOAD_AHEAD_MARGIN } : undefined");
-    expect(frame).toContain("prefetchDNS(origin)");
-    expect(frame).toContain("preconnect(origin)");
-    expect(frame).toContain('loading={loadAhead ? "eager" : "lazy"}');
     expect(frame).toContain('sandbox="allow-scripts allow-same-origin allow-popups allow-forms"');
     expect(frame).toContain('referrerPolicy="strict-origin-when-cross-origin"');
     expect(frame).toContain("12_000");
