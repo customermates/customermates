@@ -48,7 +48,8 @@ function view(overrides: Partial<WorkspaceSetupView>) {
 }
 
 function Heading() {
-  return createElement("h1", null, useSetupHeading().title);
+  const { title, arrivesByItself = false } = useSetupHeading();
+  return createElement("h1", { "data-arrives-by-itself": arrivesByItself }, title);
 }
 
 function render(setup: WorkspaceSetupView) {
@@ -76,6 +77,10 @@ function headingText() {
   return container.querySelector("h1")?.textContent;
 }
 
+function headingArrivesByItself() {
+  return container.querySelector("h1")?.dataset.arrivesByItself === "true";
+}
+
 function rowValue(key: string) {
   return container.querySelector(`#setup-plan-change-${key}`)?.parentElement?.textContent;
 }
@@ -93,6 +98,32 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+});
+
+describe("the heading of a screen that Mate's work brings", () => {
+  const followUp = { id: "followUp1" as const, label: "Which?", format: "shortText" as const, maxLength: 80 };
+  const asked = { ...setupView().interview, answers: ANSWERS, followUps: "completed" as const };
+
+  it.each([
+    ["the plan", { status: "planned" }, "WorkspaceSetup.plan.title"],
+    ["the failed plan", { plan: { ...setupView().plan, status: "failed" } }, "WorkspaceSetup.plan.failedTitle"],
+    [
+      "the follow-up questions",
+      { interview: { ...asked, followUpQuestions: [followUp] } },
+      "WorkspaceSetup.interview.followUpsTitle",
+    ],
+  ] satisfies [string, Partial<WorkspaceSetupView>, string][])("says that %s arrives by itself", (_, setup, title) => {
+    render(view(setup));
+
+    expect(headingText()).toBe(title);
+    expect(headingArrivesByItself()).toBe(true);
+  });
+
+  it("does not say so of the draft, which follows a click", () => {
+    render(view({ status: "planning" }));
+
+    expect(headingArrivesByItself()).toBe(false);
+  });
 });
 
 describe("SetupPlanReview", () => {

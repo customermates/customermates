@@ -46,6 +46,7 @@ export function useSetupHeading(): SetupHeading {
         title: t("WorkspaceSetup.interview.followUpsTitle"),
         subtitle: t("WorkspaceSetup.interview.followUpsSubtitle"),
         question: null,
+        arrivesByItself: true,
       };
     case "build":
       return { title: t("WorkspaceSetup.build.title"), subtitle: null, question: null };
