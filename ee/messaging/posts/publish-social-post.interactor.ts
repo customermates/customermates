@@ -2,12 +2,11 @@ import { CustomErrorCode } from "@/core/validation/validation.types";
 import { fail } from "@/core/validation/interactor-failure-server";
 import type { Data, Validated } from "@/core/validation/validation.utils";
 import type { FileStorageDrivers } from "@/core/storage/file-storage-driver";
-import type { EntitlementService } from "@/ee/subscription/entitlement.service";
 import type { RecordRepo } from "@/features/records/record.repo";
 import type { RecordFileAccessService } from "@/features/record-files/record-file-access.service";
 
 import type { MessagingService } from "../messaging.service";
-import type { FindUsableAccountRepo } from "../persistence/find-usable-account.repo";
+import type { SocialAccountService } from "./social-account.service";
 
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
@@ -21,7 +20,6 @@ import { readCappedStream } from "@/core/storage/read-capped-stream";
 import { fileSizeLabel } from "@/core/utils/format-bytes";
 import { recordRequestHash } from "@/features/records/record-request-hash";
 import { accountNeedsReconnect } from "../account-health";
-import { isSocialProvider } from "../provider";
 import { retryAfterPhrase } from "../retry-after.server";
 import { requireManagedCompanyPage } from "./list-managed-company-pages.interactor";
 
@@ -65,9 +63,8 @@ export class PublishSocialPostInteractor extends AuthenticatedInteractor<
   PublishSocialPostResult
 > {
   constructor(
-    private accountRepo: FindUsableAccountRepo,
+    private accounts: Pick<SocialAccountService, "usableAccount">,
     private messagingService: MessagingService,
-    private entitlements: EntitlementService,
     private records: Pick<RecordRepo, "receipt" | "saveReceipt">,
     private files: Pick<RecordFileAccessService, "readableFile">,
     private drivers: FileStorageDrivers,
@@ -77,13 +74,13 @@ export class PublishSocialPostInteractor extends AuthenticatedInteractor<
 
   @Write({ input: PublishSocialPostSchema, output: PublishSocialPostResultSchema, tx: false })
   async invoke(data: PublishSocialPostData): Validated<PublishSocialPostResult> {
-    const denied = await this.entitlements.require("messaging");
-    if (denied) return denied;
+    const usable = await this.accounts.usableAccount(
+      data.connectedAccountId,
+      CustomErrorCode.socialActionRequiresSocialAccount,
+    );
+    if (!usable.ok) return usable;
+    const account = usable.data;
 
-    const account = await this.accountRepo.findUsableAccountByIdOrThrow(data.connectedAccountId);
-
-    if (!isSocialProvider(account.provider))
-      return fail(CustomErrorCode.socialActionRequiresSocialAccount, [], { provider: account.provider });
     if (accountNeedsReconnect(account)) return fail(CustomErrorCode.unipileDisconnectedAccount, []);
     if (data.visibility && account.provider !== MessagingProvider.linkedin)
       return fail(CustomErrorCode.linkedinProductRequiresLinkedin, ["visibility"]);
