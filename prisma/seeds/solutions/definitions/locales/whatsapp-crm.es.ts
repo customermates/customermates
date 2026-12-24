@@ -217,10 +217,10 @@ export const es: Strings = {
         "- Un chat pertenece a un proyecto o a un cliente solo cuando alguien lo vincula. Nada se vincula automáticamente: el chat nuevo con José de Sal y Pino sigue sin vincular.",
         "- Los correos de Max, los mensajes de Instagram y las conversaciones de LinkedIn funcionan igual.",
         "",
-        "## Rutinas",
+        "## Automatizaciones",
         "- **Marcar mensajes de contactos desconocidos** crea una tarea cuando llega un mensaje de un número sin contacto.",
-        "- **Resumen matinal de chats** enumera los chats que esperan respuesta y guarda borradores. Max lee cada borrador y lo envía él mismo; las rutinas nunca envían.",
-        "- Otras dos rutinas redactan seguimientos de proyectos que vencen hoy y crean la tarea de instalación al ganar un proyecto.",
+        "- **Resumen matinal de chats** enumera los chats que esperan respuesta y guarda borradores. Max lee cada borrador y lo envía él mismo; las automatizaciones nunca envían.",
+        "- Otras dos automatizaciones redactan seguimientos de proyectos que vencen hoy y crean la tarea de instalación al ganar un proyecto.",
         "",
         "## Reglas de trabajo",
         "- Todo proyecto abierto tiene un siguiente paso y una fecha.",
@@ -506,7 +506,7 @@ export const es: Strings = {
     codex:
       "Codex limpia listas de clientes con scripts, por ejemplo fusionando contactos duplicados, y escribe una nota con lo que ha cambiado.",
     followUp:
-      "Cada mañana de lunes a viernes a las 8:00, la rutina “Borradores diarios para proyectos que vencen hoy” lee los proyectos cuyo siguiente paso vence, mira el último chat o correo y guarda un borrador de seguimiento breve por proyecto. Los borradores esperan en la bandeja de entrada hasta que Max los ha leído, modificado y enviado él mismo; la rutina nunca envía un mensaje ni cambia un proyecto.",
+      "Cada mañana de lunes a viernes a las 8:00, la automatización “Borradores diarios para proyectos que vencen hoy” lee los proyectos cuyo siguiente paso vence, mira el último chat o correo y guarda un borrador de seguimiento breve por proyecto. Los borradores esperan en la bandeja de entrada hasta que Max los ha leído, modificado y enviado él mismo; la automatización nunca envía un mensaje ni cambia un proyecto.",
   },
   countryCode: "es",
   addresses: {

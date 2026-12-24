@@ -397,7 +397,7 @@ export const pt: Strings = {
       title: "Fechamento da semana na sexta-feira",
       whenToUse: "Quando é sexta-feira à tarde e os negócios e tarefas da semana precisam de uma última olhada.",
       markdown: [
-        "Quinze minutos na sexta-feira mantêm o pipeline honesto. A rotina de fechamento de sexta-feira redige as notas; esta página diz o que uma pessoa confere antes de encerrar a semana.",
+        "Quinze minutos na sexta-feira mantêm o pipeline honesto. A automação de fechamento de sexta-feira redige as notas; esta página diz o que uma pessoa confere antes de encerrar a semana.",
         "",
         "## Passos",
         "1. Abra o pipeline e leia o fechamento da semana do Mate nas notas dos negócios. Corrija o que estiver errado.",
@@ -453,7 +453,7 @@ export const pt: Strings = {
         "## Regras de trabalho",
         "- Todo negócio em aberto tem um próximo passo e uma data para ele.",
         "- Os preços vêm da lista de Serviços. Fale com o Max antes de dar desconto; as regras estão na página Tabela de preços e descontos.",
-        "- Cinco rotinas ajudam o Mate a preparar o dia: um briefing matinal do pipeline, uma verificação de negócios parados, rascunhos de resposta para novos e-mails, rascunhos de follow-up para negócios com prazo hoje e um fechamento de sexta-feira nas notas dos negócios. Elas preparam rascunhos, tarefas e notas e nunca enviam nada.",
+        "- Cinco automações ajudam o Mate a preparar o dia: um briefing matinal do pipeline, uma verificação de negócios parados, rascunhos de resposta para novos e-mails, rascunhos de follow-up para negócios com prazo hoje e um fechamento de sexta-feira nas notas dos negócios. Elas preparam rascunhos, tarefas e notas e nunca enviam nada.",
         "- Contabilidade, agendamento e compra de equipamentos ficam em ferramentas próprias.",
       ],
     },
@@ -812,7 +812,7 @@ export const pt: Strings = {
     codex:
       "O Codex executa scripts em exportações dos nossos sistemas antigos, por exemplo para mesclar contatos duplicados, e registra nas notas o que alterou.",
     followUp:
-      "A rotina “Rascunhos diários para negócios com prazo hoje” roda todos os dias úteis às 8h e pertence ao Max. Para cada negócio em aberto cuja data do próximo passo é hoje ou anterior, ela salva um rascunho de resposta ao último e-mail do cliente ou, quando a conversa acontece no WhatsApp, no Instagram ou no Telegram, uma tarefa de follow-up. Os rascunhos ficam na Caixa de entrada até uma pessoa lê-los; a rotina nunca envia nada.",
+      "A automação “Rascunhos diários para negócios com prazo hoje” roda todos os dias úteis às 8h e pertence ao Max. Para cada negócio em aberto cuja data do próximo passo é hoje ou anterior, ela salva um rascunho de resposta ao último e-mail do cliente ou, quando a conversa acontece no WhatsApp, no Instagram ou no Telegram, uma tarefa de follow-up. Os rascunhos ficam na Caixa de entrada até uma pessoa lê-los; a automação nunca envia nada.",
   },
   mateChatWalkthrough: {
     title: "Visita ao Hotel Vista do Porto",

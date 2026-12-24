@@ -376,7 +376,7 @@ export const pl: Strings = {
       whenToUse:
         "Gdy jest piątkowe popołudnie i szanse oraz zadania z całego tygodnia trzeba przejrzeć po raz ostatni.",
       markdown: [
-        "Piętnaście minut w piątek utrzymuje pipeline w zgodzie z prawdą. Rutyna piątkowego podsumowania przygotowuje notatki; ta strona mówi, co człowiek sprawdza, zanim tydzień się zamknie.",
+        "Piętnaście minut w piątek utrzymuje pipeline w zgodzie z prawdą. Automatyzacja piątkowego podsumowania przygotowuje notatki; ta strona mówi, co człowiek sprawdza, zanim tydzień się zamknie.",
         "",
         "## Kroki",
         "1. Otwórz pipeline i przeczytaj piątkowe podsumowanie Mate w notatkach szans. Popraw to, co jest błędne.",
@@ -432,7 +432,7 @@ export const pl: Strings = {
         "## Zasady pracy",
         "- Każda otwarta szansa sprzedaży ma następny krok i jego datę.",
         "- Ceny pochodzą z listy Usługi. Zanim zaproponujesz rabat, zapytaj Maxa; zasady opisuje strona „Cennik i rabaty”.",
-        "- Pięć rutyn pomaga Mate przygotować dzień: poranny przegląd pipeline’u, kontrola zalegających szans, szkice odpowiedzi na nowe e-maile, szkice follow-upów dla szans z dzisiejszym terminem i piątkowe podsumowanie w notatkach szans. Przygotowują szkice, zadania i notatki i niczego nie wysyłają.",
+        "- Pięć automatyzacji pomaga Mate przygotować dzień: poranny przegląd pipeline’u, kontrola zalegających szans, szkice odpowiedzi na nowe e-maile, szkice follow-upów dla szans z dzisiejszym terminem i piątkowe podsumowanie w notatkach szans. Przygotowują szkice, zadania i notatki i niczego nie wysyłają.",
         "- Księgowość, rezerwacje terminów i zamawianie sprzętu zostają w swoich własnych programach.",
       ],
     },
@@ -791,7 +791,7 @@ export const pl: Strings = {
     codex:
       "Uruchamia skrypty na eksportach z naszych starych systemów, na przykład żeby scalić zduplikowane kontakty, i zapisuje w notatkach, co zmienił.",
     followUp:
-      "Rutyna „Codzienne szkice dla szans z terminem na dziś” działa w dni robocze o 8:00 i należy do Maxa. Dla każdej otwartej szansy sprzedaży, której data następnego kroku to dziś lub wcześniej, zapisuje szkic odpowiedzi na ostatniego e-maila klienta albo, gdy rozmowa toczy się przez WhatsApp, Instagram lub Telegram, zadanie follow-up. Szkice czekają w skrzynce odbiorczej, aż przeczyta je człowiek; rutyna niczego nie wysyła.",
+      "Automatyzacja „Codzienne szkice dla szans z terminem na dziś” działa w dni robocze o 8:00 i należy do Maxa. Dla każdej otwartej szansy sprzedaży, której data następnego kroku to dziś lub wcześniej, zapisuje szkic odpowiedzi na ostatniego e-maila klienta albo, gdy rozmowa toczy się przez WhatsApp, Instagram lub Telegram, zadanie follow-up. Szkice czekają w skrzynce odbiorczej, aż przeczyta je człowiek; automatyzacja niczego nie wysyła.",
   },
   mateChatWalkthrough: {
     title: "Wizyta w Hotelu Przystań",

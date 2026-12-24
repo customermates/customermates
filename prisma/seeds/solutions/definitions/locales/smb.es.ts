@@ -407,7 +407,7 @@ export const es: Strings = {
       whenToUse:
         "Cuando es viernes por la tarde y hay que echar un último vistazo a las oportunidades y tareas de la semana.",
       markdown: [
-        "Quince minutos el viernes mantienen el pipeline honesto. La rutina del cierre de semana redacta las notas; esta página dice qué comprueba una persona antes de cerrar la semana.",
+        "Quince minutos el viernes mantienen el pipeline honesto. La automatización del cierre de semana redacta las notas; esta página dice qué comprueba una persona antes de cerrar la semana.",
         "",
         "## Pasos",
         "1. Abre el pipeline y lee el cierre de semana de Mate en las notas de las oportunidades. Corrige lo que esté mal.",
@@ -463,7 +463,7 @@ export const es: Strings = {
         "## Reglas de trabajo",
         "- Toda oportunidad abierta tiene un próximo paso con su fecha.",
         "- Los precios salen de la lista de Servicios. Consulta con Max antes de ofrecer un descuento; las reglas están en la página Lista de precios y descuentos.",
-        "- Cinco rutinas ayudan a Mate a preparar el día: un resumen matinal del pipeline, una revisión de oportunidades estancadas, borradores de respuesta para los correos nuevos, borradores de seguimiento para las oportunidades que vencen hoy y un cierre de semana el viernes en las notas de las oportunidades. Preparan borradores, tareas y notas y nunca envían nada.",
+        "- Cinco automatizaciones ayudan a Mate a preparar el día: un resumen matinal del pipeline, una revisión de oportunidades estancadas, borradores de respuesta para los correos nuevos, borradores de seguimiento para las oportunidades que vencen hoy y un cierre de semana el viernes en las notas de las oportunidades. Preparan borradores, tareas y notas y nunca envían nada.",
         "- La contabilidad, las reservas y los pedidos de hardware se quedan en sus propias herramientas.",
       ],
     },
@@ -822,7 +822,7 @@ export const es: Strings = {
     codex:
       "Ejecuta scripts sobre exportaciones de nuestros sistemas antiguos, por ejemplo para fusionar contactos duplicados, y anota en las notas lo que cambió.",
     followUp:
-      "La rutina «Borradores diarios para oportunidades que vencen hoy» se ejecuta de lunes a viernes a las 8:00 y pertenece a Max. Para cada oportunidad abierta cuya fecha del próximo paso es hoy o anterior, guarda un borrador de respuesta al último correo del cliente o, cuando la conversación transcurre por WhatsApp, Instagram o Telegram, una tarea de seguimiento. Los borradores esperan en la Bandeja de entrada hasta que una persona los lee; la rutina nunca envía nada.",
+      "La automatización «Borradores diarios para oportunidades que vencen hoy» se ejecuta de lunes a viernes a las 8:00 y pertenece a Max. Para cada oportunidad abierta cuya fecha del próximo paso es hoy o anterior, guarda un borrador de respuesta al último correo del cliente o, cuando la conversación transcurre por WhatsApp, Instagram o Telegram, una tarea de seguimiento. Los borradores esperan en la Bandeja de entrada hasta que una persona los lee; la automatización nunca envía nada.",
   },
   mateChatWalkthrough: {
     title: "Visita al Hotel Mirador Sierra",

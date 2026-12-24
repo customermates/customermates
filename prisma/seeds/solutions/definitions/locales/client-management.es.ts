@@ -630,7 +630,7 @@ export const es: Strings = {
     codex:
       "Limpia exportaciones e importaciones con un script, por ejemplo fusionando contactos duplicados como Tomás Beltrán, y escribe una nota con lo que ha cambiado.",
     followUp:
-      "De lunes a viernes a las 8:00, la rutina «Borradores diarios para oportunidades con fecha de hoy» mira las oportunidades cuya fecha del próximo paso es hoy o anterior y guarda un borrador de seguimiento breve por oportunidad en la Bandeja de entrada. Max lee cada borrador, lo edita y lo envía él mismo. La rutina nunca envía un mensaje ni borra nada.",
+      "De lunes a viernes a las 8:00, la automatización «Borradores diarios para oportunidades con fecha de hoy» mira las oportunidades cuya fecha del próximo paso es hoy o anterior y guarda un borrador de seguimiento breve por oportunidad en la Bandeja de entrada. Max lee cada borrador, lo edita y lo envía él mismo. La automatización nunca envía un mensaje ni borra nada.",
   },
   notes: {
     halversonRenewal:

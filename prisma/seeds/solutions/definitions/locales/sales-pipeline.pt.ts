@@ -766,7 +766,7 @@ export const pt: Strings = {
     codex:
       "Com ele, o Rodrigo roda scripts, por exemplo para limpar a lista de visitantes da feira antes de ela ser importada.",
     followUp:
-      'A rotina "Rascunhos diários para oportunidades com prazo hoje" roda nas manhãs de dias úteis, às 8h. Ela encontra as oportunidades em aberto cuja data do próximo passo é hoje ou anterior, lê a conversa vinculada e salva um rascunho curto de follow-up por oportunidade. Os rascunhos aguardam na Caixa de entrada: o Max ou o proprietário da oportunidade lê, ajusta e envia. A rotina nunca envia nada e nunca altera a etapa, o valor nem uma data.',
+      'A automação "Rascunhos diários para oportunidades com prazo hoje" roda nas manhãs de dias úteis, às 8h. Ela encontra as oportunidades em aberto cuja data do próximo passo é hoje ou anterior, lê a conversa vinculada e salva um rascunho curto de follow-up por oportunidade. Os rascunhos aguardam na Caixa de entrada: o Max ou o proprietário da oportunidade lê, ajusta e envia. A automação nunca envia nada e nunca altera a etapa, o valor nem uma data.',
   },
   mateChatLog: {
     title: "Registrar a ligação com a Portal Norte e atualizar a oportunidade",

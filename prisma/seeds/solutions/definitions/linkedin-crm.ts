@@ -518,10 +518,10 @@ const en = {
         "- A conversation belongs to an opportunity or company only when someone links it. Nothing is linked automatically; Kate Morrison's conversation is not linked yet.",
         "- Every message is written by a person, one conversation at a time. We do not import contact lists or send messages to many people at once.",
         "",
-        "## Routines",
+        "## Automations",
         "- **Research new LinkedIn connections:** when a connection request is accepted, Mate looks up the person, fills empty fields it can verify and creates a follow-up task if one is needed.",
         "- **Find similar prospects on LinkedIn:** every Monday, Mate searches Sales Navigator for companies like the ones we won and lists them in a review task.",
-        "- Routines only write notes, tasks and drafts and never send; that stays with Max. More on the page How our agents work with this CRM.",
+        "- Automations only write notes, tasks and drafts and never send; that stays with Max. More on the page How our agents work with this CRM.",
       ],
     },
     stages: {
@@ -852,7 +852,7 @@ const en = {
     codex:
       "It runs scripts on exports, for example checking the results file of a phishing exercise against the department totals on the company record.",
     followUp:
-      'The routine "Every morning, draft follow-ups for opportunities due today" runs on weekday mornings. It reads the opportunities whose next step date is today or earlier, looks at the conversation linked to each and saves a short reply draft when the prospect wrote last. The drafts wait in the Inbox until Max has read and sent them. The routine never sends a message and never links a conversation.',
+      'The automation "Every morning, draft follow-ups for opportunities due today" runs on weekday mornings. It reads the opportunities whose next step date is today or earlier, looks at the conversation linked to each and saves a short reply draft when the prospect wrote last. The drafts wait in the Inbox until Max has read and sent them. The automation never sends a message and never links a conversation.',
   } satisfies AgentsPageText,
   events: [
     "Call with Claire Whitaker and Joe Harper (Marlow Insurance)",
@@ -1205,10 +1205,10 @@ const de: Strings = {
         "- Ein Gespräch gehört nur dann zu einer Verkaufschance oder Firma, wenn jemand es verknüpft. Nichts wird automatisch verknüpft; das Gespräch mit Katrin Morawe ist noch nicht verknüpft.",
         "- Jede Nachricht schreibt ein Mensch, ein Gespräch nach dem anderen. Wir importieren keine Kontaktlisten und schreiben nicht viele Menschen auf einmal an.",
         "",
-        "## Routinen",
+        "## Automatisierungen",
         "- **Neue LinkedIn-Kontakte recherchieren:** Wenn eine Kontaktanfrage angenommen wird, schlägt Mate die Person nach, füllt leere Felder, die sich belegen lassen, und legt bei Bedarf eine Aufgabe an.",
         "- **Ähnliche Interessenten auf LinkedIn finden:** Jeden Montag sucht Mate im Sales Navigator nach Firmen wie denen, die wir gewonnen haben, und listet sie in einer Aufgabe zur Prüfung.",
-        "- Routinen schreiben nur Notizen, Aufgaben und Entwürfe und senden nie; das bleibt bei Max. Mehr auf der Seite „So arbeiten unsere Agenten mit diesem CRM“.",
+        "- Automatisierungen schreiben nur Notizen, Aufgaben und Entwürfe und senden nie; das bleibt bei Max. Mehr auf der Seite „So arbeiten unsere Agenten mit diesem CRM“.",
       ],
     },
     stages: {
@@ -1540,7 +1540,7 @@ const de: Strings = {
     codex:
       "Es lässt Skripte auf Exporten laufen, zum Beispiel um die Ergebnisdatei einer Phishing-Übung mit den Abteilungssummen am Firmendatensatz abzugleichen.",
     followUp:
-      "Die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ läuft an Werktagen am Morgen. Sie liest die Verkaufschancen, deren Datum nächster Schritt heute oder früher liegt, schaut sich das jeweils verknüpfte Gespräch an und speichert einen kurzen Antwortentwurf, wenn zuletzt der Interessent geschrieben hat. Die Entwürfe warten im Posteingang, bis Max sie gelesen und gesendet hat. Die Routine sendet nie eine Nachricht und verknüpft nie ein Gespräch.",
+      "Die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ läuft an Werktagen am Morgen. Sie liest die Verkaufschancen, deren Datum nächster Schritt heute oder früher liegt, schaut sich das jeweils verknüpfte Gespräch an und speichert einen kurzen Antwortentwurf, wenn zuletzt der Interessent geschrieben hat. Die Entwürfe warten im Posteingang, bis Max sie gelesen und gesendet hat. Die Automatisierung sendet nie eine Nachricht und verknüpft nie ein Gespräch.",
   },
   events: [
     "Telefonat mit Claudia Wittmann und Jonas Harms (Mahrenholz)",

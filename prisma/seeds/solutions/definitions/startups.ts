@@ -908,7 +908,7 @@ const en = {
     codex:
       "Codex handles the scripted jobs: importing trade fair lead lists, merging duplicates and exporting the monthly usage numbers for customers.",
     followUp:
-      'Every weekday at 08:00 the routine "Every morning, draft follow-ups for opportunities due today" reads the opportunities whose next step date is today or earlier and saves one short follow-up draft per opportunity in its linked conversation; where no conversation is linked, it creates a task. The drafts wait in the Inbox, Max reads, edits and sends them himself, and the routine never sends anything.',
+      'Every weekday at 08:00 the automation "Every morning, draft follow-ups for opportunities due today" reads the opportunities whose next step date is today or earlier and saves one short follow-up draft per opportunity in its linked conversation; where no conversation is linked, it creates a task. The drafts wait in the Inbox, Max reads, edits and sends them himself, and the automation never sends anything.',
   } satisfies AgentsPageText,
   mateChatPlant: {
     title: "Create the second Brennan plant",
@@ -1725,7 +1725,7 @@ const de: Strings = {
     codex:
       "Codex übernimmt die Skriptarbeit: Messe-Leadlisten importieren, Dubletten zusammenführen und die monatlichen Nutzungszahlen für Kunden exportieren.",
     followUp:
-      "Jeden Werktag um 8 Uhr liest die Routine „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ die Verkaufschancen, deren Datum für den nächsten Schritt heute oder früher liegt, und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf im verknüpften Gespräch; wo keines verknüpft ist, legt sie eine Aufgabe an. Die Entwürfe warten im Posteingang, Max liest, ändert und sendet sie selbst, und die Routine sendet nie etwas.",
+      "Jeden Werktag um 8 Uhr liest die Automatisierung „Jeden Morgen Nachfass-Entwürfe für fällige Verkaufschancen“ die Verkaufschancen, deren Datum für den nächsten Schritt heute oder früher liegt, und speichert pro Verkaufschance einen kurzen Nachfass-Entwurf im verknüpften Gespräch; wo keines verknüpft ist, legt sie eine Aufgabe an. Die Entwürfe warten im Posteingang, Max liest, ändert und sendet sie selbst, und die Automatisierung sendet nie etwas.",
   },
   mateChatPlant: {
     title: "Zweites Werk bei Brenner anlegen",

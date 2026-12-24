@@ -803,7 +803,7 @@ export const pt: Strings = {
   agents: {
     company: "Samambaia Criativa",
     records: "pitches, clientes, projetos e retainers",
-    mate: "Perguntamos pelo estado de um pitch, pedimos que crie tarefas e salve rascunhos de resposta, e nossas rotinas rodam por meio do Mate.",
+    mate: "Perguntamos pelo estado de um pitch, pedimos que crie tarefas e salve rascunhos de resposta, e nossas automações rodam por meio do Mate.",
     claude:
       "Depois de uma ligação, o Claude lê o pitch, o cliente e os e-mails vinculados e escreve o resumo nas notas do pitch.",
     chatgpt:
@@ -811,7 +811,7 @@ export const pt: Strings = {
     codex:
       "O Codex roda scripts no CRM: limpa contatos importados, mescla duplicados e exporta os números do relatório mensal.",
     followUp:
-      "A rotina “Rascunhos diários para pitches que vencem hoje” roda todo dia útil pela manhã. Ela lê os pitches cuja data do próximo passo é hoje ou anterior, encontra a conversa de e-mail mais recente com os contatos e salva um rascunho curto de resposta se ainda não houver um. Os rascunhos aguardam na Caixa de entrada para que o Max ou a Helena os revisem e enviem; a rotina nunca envia e nunca altera um pitch.",
+      "A automação “Rascunhos diários para pitches que vencem hoje” roda todo dia útil pela manhã. Ela lê os pitches cuja data do próximo passo é hoje ou anterior, encontra a conversa de e-mail mais recente com os contatos e salva um rascunho curto de resposta se ainda não houver um. Os rascunhos aguardam na Caixa de entrada para que o Max ou a Helena os revisem e enviem; a automação nunca envia e nunca altera um pitch.",
   },
   mateOrchard: {
     title: "Tarefa da conversa inicial com a Clínica Pomar",

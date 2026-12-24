@@ -363,7 +363,7 @@ export const pl: Strings = {
         "Mate przygotowuje szkice, żeby odpowiedzi wychodziły szybko, a Max decyduje, co zostanie wysłane. Ta strona wymienia, co sprawdzić w szkicu i co zawsze należy do decyzji Maxa.",
         "",
         "## Kroki",
-        "1. Otwórz szkic w jego rozmowie i przeczytaj go na tle całego wątku. Rutyna wybiera zlecenia z terminem na dziś i rozmowy, w których jako ostatni pisał klient, jak opisuje strona [Jak nasi agenci pracują z tym CRM](wiki:agents).",
+        "1. Otwórz szkic w jego rozmowie i przeczytaj go na tle całego wątku. Automatyzacja wybiera zlecenia z terminem na dziś i rozmowy, w których jako ostatni pisał klient, jak opisuje strona [Jak nasi agenci pracują z tym CRM](wiki:agents).",
         "2. Sprawdź imiona, daty i liczby ze zleceniem: honorarium musi odpowiadać wariantowi w zleceniu, a dni stronie [Stawki dzienne i warianty honorarium](wiki:rates).",
         "3. Dopasuj sformułowania do naszego [tonu](wiki:voice) i skreśl wszystko, czego nie obiecaliśmy.",
         "4. Wyślij go sam. Niewysłany szkic nie jest odpowiedzią; jeśli potrzebujesz więcej czasu, ustaw datę następnego kroku na jutro.",
@@ -724,7 +724,7 @@ export const pl: Strings = {
     codex:
       "Porządkuje eksporty i importy z poziomu terminala, na przykład arkusz z marżami przysłany przez klienta, a wynik zapisuje jako notatkę.",
     followUp:
-      "Rutyna „Co rano szkice odpowiedzi dla zleceń z terminem na dziś” działa w każdy dzień roboczy rano. Szuka zleceń, których data następnego kroku to dziś lub wcześniej, oraz rozmów e-mail, w których ostatni napisał klient, i zapisuje w nich najwyżej trzy szkice odpowiedzi. Szkice czekają w skrzynce odbiorczej, aż Max je przeczyta, poprawi i wyśle; rutyna niczego nie wysyła i pomija rozmowy, które już kończą się szkicem.",
+      "Automatyzacja „Co rano szkice odpowiedzi dla zleceń z terminem na dziś” działa w każdy dzień roboczy rano. Szuka zleceń, których data następnego kroku to dziś lub wcześniej, oraz rozmów e-mail, w których ostatni napisał klient, i zapisuje w nich najwyżej trzy szkice odpowiedzi. Szkice czekają w skrzynce odbiorczej, aż Max je przeczyta, poprawi i wyśle; automatyzacja niczego nie wysyła i pomija rozmowy, które już kończą się szkicem.",
   },
   mateReferences: {
     title: "Referencje po fuzjach dla Marwik",

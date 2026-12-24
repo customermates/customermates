@@ -767,7 +767,7 @@ export const es: Strings = {
     codex:
       "Marcos ejecuta scripts con él, por ejemplo para depurar la lista de visitantes de la feria antes de importarla.",
     followUp:
-      "La rutina «Borradores diarios para oportunidades que vencen hoy» se ejecuta de lunes a viernes por la mañana, a las 8. Busca las oportunidades abiertas cuya fecha del siguiente paso es hoy o anterior, lee la conversación vinculada y guarda un borrador breve de seguimiento por oportunidad. Los borradores esperan en la bandeja de entrada: Max o el responsable de la cuenta los lee, los modifica y los envía. La rutina nunca envía nada y nunca cambia la etapa, el valor ni una fecha.",
+      "La automatización «Borradores diarios para oportunidades que vencen hoy» se ejecuta de lunes a viernes por la mañana, a las 8. Busca las oportunidades abiertas cuya fecha del siguiente paso es hoy o anterior, lee la conversación vinculada y guarda un borrador breve de seguimiento por oportunidad. Los borradores esperan en la bandeja de entrada: Max o el responsable de la cuenta los lee, los modifica y los envía. La automatización nunca envía nada y nunca cambia la etapa, el valor ni una fecha.",
   },
   mateChatLog: {
     title: "Registrar la llamada con Embotelladora del Jalón y actualizar la oportunidad",

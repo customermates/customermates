@@ -337,10 +337,10 @@ export const nl: Strings = {
         "- Een gesprek hoort pas bij een verkoopkans of bedrijf als iemand het koppelt. Er wordt niets automatisch gekoppeld; het gesprek met Karin Mulder is nog niet gekoppeld.",
         "- Elk bericht wordt door een mens geschreven, één gesprek tegelijk. We importeren geen contactlijsten en sturen geen berichten naar veel mensen tegelijk.",
         "",
-        "## Routines",
+        "## Automatiseringen",
         "- **Nieuwe LinkedIn-connecties onderzoeken:** zodra een connectieverzoek is geaccepteerd, zoekt Mate de persoon op, vult lege velden in die het kan verifiëren en maakt zo nodig een opvolgtaak aan.",
         "- **Vergelijkbare prospects op LinkedIn vinden:** elke maandag zoekt Mate in Sales Navigator naar bedrijven zoals die we hebben gewonnen en zet ze in een taak ter beoordeling.",
-        "- Routines schrijven alleen notities, taken en concepten en versturen nooit iets; dat blijft bij Max. Meer op de pagina Zo werken onze agents met deze CRM.",
+        "- Automatiseringen schrijven alleen notities, taken en concepten en versturen nooit iets; dat blijft bij Max. Meer op de pagina Zo werken onze agents met deze CRM.",
       ],
     },
     stages: {
@@ -672,7 +672,7 @@ export const nl: Strings = {
     codex:
       "Het draait scripts op exports, bijvoorbeeld om het resultatenbestand van een phishingoefening te vergelijken met de afdelingstotalen op het bedrijfsrecord.",
     followUp:
-      "De routine “Dagelijkse opvolgconcepten voor verkoopkansen van vandaag” draait op werkdagochtenden. Ze leest de verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is, bekijkt het gesprek dat aan elke verkoopkans is gekoppeld en slaat een kort antwoordconcept op als de prospect als laatste schreef. De concepten wachten in de Inbox tot Max ze heeft gelezen en verstuurd. De routine verstuurt nooit een bericht en koppelt nooit een gesprek.",
+      "De automatisering “Dagelijkse opvolgconcepten voor verkoopkansen van vandaag” draait op werkdagochtenden. Ze leest de verkoopkansen waarvan de datum van de volgende stap vandaag of eerder is, bekijkt het gesprek dat aan elke verkoopkans is gekoppeld en slaat een kort antwoordconcept op als de prospect als laatste schreef. De concepten wachten in de Inbox tot Max ze heeft gelezen en verstuurd. De automatisering verstuurt nooit een bericht en koppelt nooit een gesprek.",
   },
   events: [
     "Gesprek met Claudia van Vliet en Joost Hoekstra (Meerhoff Assurantiën)",
