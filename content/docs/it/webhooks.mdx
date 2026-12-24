@@ -19,7 +19,7 @@ Apri [Webhook](app:settings/webhooks), fai clic su [Nuovo webhook](app:settings/
 | **URL** | Obbligatorio. Un endpoint HTTP o HTTPS con un host valido e senza nome utente né password riceve un `POST` per ogni evento sottoscritto. Un URL senza schema viene salvato con `https://` davanti. Nomi host e percorsi internazionali vengono salvati nella loro forma URL ASCII. Altri schemi di URL, come `mailto:` e `tel:`, vengono rifiutati. |
 | **Descrizione** | Facoltativa, fino a 500 caratteri. Mostrata nella lista. |
 | **Eventi** | Obbligatori. Uno o più eventi del [catalogo](#which-events-exist). |
-| **Segreto** | Facoltativo, da 1 a 256 caratteri. Firma ogni consegna (vedi [Come verifico la firma?](#how-do-i-verify-the-signature)). |
+| **Segreto di firma** | Facoltativo, da 1 a 256 caratteri. Firma ogni consegna (vedi [Come verifico la firma?](#how-do-i-verify-the-signature)). |
 | **Intestazioni personalizzate** | Facoltative. Una riga `Nome: valore` per intestazione (vedi [Intestazioni personalizzate e modelli del corpo](#custom-headers-and-body-templates)). |
 | **Modello del corpo** | Documento JSON facoltativo che sostituisce l’envelope standard. |
 | **Attivato** | Attivo per impostazione predefinita. Un webhook disattivato non riceve nulla e mantiene la propria configurazione, quindi puoi metterlo in pausa senza eliminarlo. |
@@ -34,7 +34,7 @@ Tramite MCP, usa `manage_webhooks` con `action: "create"`, più `url`, `events[]
 
 ## Quali record attivano un webhook e di quale accesso si serve una consegna? [#record-event-sources]
 
-Quando scegli un evento sui record, la finestra mostra l’origine dei record: scegli la lista in **Record da** (oppure **Tutti i tipi accessibili**), poi facoltativamente **Campi modificati**, **Cerca record** e **Filtri sui record** su campi e relazioni. Le consegne usano l’accesso ai record del **Membro di cui usare i permessi**, per impostazione predefinita il membro che crea il webhook; solo un amministratore può scegliere un altro proprietario. I webhook migrati più vecchi possono mantenere più origini, mostrate come chip.
+Quando scegli un evento sui record, la finestra mostra l’origine dei record: scegli la lista in **Record da** (oppure **Tutte le liste accessibili**), poi facoltativamente **Campi modificati**, **Cerca record** e **Filtri sui record** su campi e relazioni. Le consegne usano l’accesso ai record del **Membro di cui usare i permessi**, per impostazione predefinita il membro che crea il webhook; solo un amministratore può scegliere un altro proprietario. I webhook migrati più vecchi possono mantenere più origini, mostrate come chip.
 
 Tramite MCP, le sottoscrizioni ai record in `manage_webhooks` richiedono anche `expectedSchemaRevision` ottenuto da `get_record_model`. `recordTrigger` contiene una query con ID stabili di tipo e di campo e `changedFieldIds` facoltativi; `null` seleziona tutti i tipi accessibili. `recordOwnerUserId` imposta facoltativamente il proprietario della consegna. In un aggiornamento, omettile per mantenerle; cambiare il trigger o il proprietario richiede la revisione corrente dello schema. Un webhook che segue più liste usa `recordSources` al posto di `recordTrigger`: fino a 50 origini, ciascuna con i propri `query`, `changedFieldIds` ed `events`; i due non si possono combinare, e `null` azzera le origini. L’API REST accetta le stesse impostazioni.
 
@@ -67,12 +67,12 @@ L’accesso dipende dalla riga **API e webhook** di un ruolo in [Ruoli](app:sett
 | Impostazione del ruolo su **API e webhook** | Che cosa possono fare i membri con quel ruolo |
 | --- | --- |
 | **Accesso in lettura** **Nessuno** (impostazione predefinita di un nuovo ruolo) | I webhook sono nascosti; aprire direttamente la pagina porta alla Dashboard. |
-| **Accesso in lettura** **Tutti**, nessuna casella selezionata | Aprire Webhook e le sue consegne, aprire ogni webhook in sola lettura e aprire **Dettagli dell'evento** per ogni consegna. Un **Segreto** salvato e ogni valore delle **Intestazioni personalizzate** compaiono come `********`; i nomi delle intestazioni restano visibili. |
+| **Accesso in lettura** **Tutti**, nessuna casella selezionata | Aprire Webhook e le sue consegne, aprire ogni webhook in sola lettura e aprire **Dettagli dell'evento** per ogni consegna. Un **Segreto di firma** salvato e ogni valore delle **Intestazioni personalizzate** compaiono come `********`; i nomi delle intestazioni restano visibili. |
 | **Accesso in lettura** **Tutti** più **Crea** | Aggiungere webhook e reinviare consegne. |
-| **Accesso in lettura** **Tutti** più **Modifica** | Modificare i webhook e vedere i valori salvati di **Segreto** e **Intestazioni personalizzate**. |
+| **Accesso in lettura** **Tutti** più **Modifica** | Modificare i webhook e vedere i valori salvati di **Segreto di firma** e **Intestazioni personalizzate**. |
 | **Accesso in lettura** **Tutti** più **Elimina** | Eliminare i webhook. |
 
-La stessa riga controlla anche [Chiavi API e connettori](app:settings/api-keys), quindi un ruolo che può creare o eliminare le proprie chiavi API può anche creare o eliminare ogni webhook dello spazio di lavoro. Il ruolo **Amministratore** può fare tutto. I webhook funzionano su ogni piano Cloud a pagamento, durante la prova e in self-hosting, ma non sul piano Free ([dettagli](#webhooks-on-the-free-plan)). Gli stessi permessi valgono per `manage_webhooks` tramite MCP e in Mate, dove eliminare un webhook o reinviare una consegna richiede prima la tua approvazione. Ogni evento richiede anche l'accesso in lettura ai dati che invia: gli eventi dei record, gli invii dei moduli e le chiamate dei webhook in entrata richiedono l'accesso in lettura ad almeno una lista, gli eventi di messaggistica e di prenotazione l'**Accesso in lettura** su **Messaggi della posta in arrivo** e gli eventi delle regole su **Automazioni**, sia per creare un webhook sia per modificarlo, e la finestra offre solo questi eventi.
+La stessa riga controlla anche le [chiavi API](app:settings/api-keys), quindi un ruolo che può creare o eliminare le proprie chiavi API può anche creare o eliminare ogni webhook dello spazio di lavoro. Il ruolo **Amministratore** può fare tutto. I webhook funzionano su ogni piano Cloud a pagamento, durante la prova e in self-hosting, ma non sul piano Free ([dettagli](#webhooks-on-the-free-plan)). Gli stessi permessi valgono per `manage_webhooks` tramite MCP e in Mate, dove eliminare un webhook o reinviare una consegna richiede prima la tua approvazione. Ogni evento richiede anche l'accesso in lettura ai dati che invia: gli eventi dei record, gli invii dei moduli e le chiamate dei webhook in entrata richiedono l'accesso in lettura ad almeno una lista, gli eventi di messaggistica e di prenotazione l'**Accesso in lettura** su **Messaggi della posta in arrivo** e gli eventi delle automazioni su **Automazioni**, sia per creare un webhook sia per modificarlo, e la finestra offre solo questi eventi.
 
 ## Che aspetto ha il payload? [#what-does-the-payload-look-like]
 
@@ -150,7 +150,7 @@ I segnaposto sono `{{event}}`, `{{id}}`, `{{timestamp}}`, `{{companyId}}`, `{{ac
 
 Il modello può arrivare a 8.192 caratteri, deve produrre un oggetto JSON e viene controllato al salvataggio. Una consegna il cui modello non riesce a essere elaborato, o il cui corpo elaborato supera i 131.072 caratteri, viene registrata come non riuscita senza essere inviata e non viene ritentata. La firma è calcolata sul corpo effettivamente inviato, quindi verificarla rispetto al corpo elaborato.
 
-**Rimuovere un segreto o un modello.** La finestra rifiuta di salvare **Segreto** o **Modello del corpo** vuoti una volta impostati. Aggiorna il webhook tramite `manage_webhooks` o `PATCH /api/v1/webhooks/{id}` con `secret: null` o `bodyTemplate: null`, oppure eliminalo e ricrealo.
+**Rimuovere un segreto o un modello.** La finestra rifiuta di salvare **Segreto di firma** o **Modello del corpo** vuoti una volta impostati. Aggiorna il webhook tramite `manage_webhooks` o `PATCH /api/v1/webhooks/{id}` con `secret: null` o `bodyTemplate: null`, oppure eliminalo e ricrealo.
 
 Le consegne vengono registrate con il payload dell’evento, non con il corpo elaborato, quindi **Dettagli dell'evento** mostra l’evento scattato e non i byte esatti inviati.
 
@@ -221,7 +221,7 @@ Un ricevitore che non ha bisogno né di un’autenticazione propria né di un co
 
 ## Come verifico la firma? [#how-do-i-verify-the-signature]
 
-Se il webhook ha un **Segreto**, ogni richiesta include:
+Se il webhook ha un **Segreto di firma**, ogni richiesta include:
 
 ```
 X-Webhook-Signature: <hex>
@@ -281,7 +281,7 @@ Il valore di un campo Testo formattato nei payload è un valore `richText` il cu
 
 ## Quali eventi esistono? [#which-events-exist]
 
-Un webhook può sottoscrivere [[derived.webhooks.events.total]] eventi: [[derived.webhooks.events.records]] eventi sui record, [[derived.webhooks.events.messaging]] eventi di messaggistica e [[derived.webhooks.events.other]] eventi di moduli, pagine di prenotazione, webhook in entrata e regole di automazione. Per un webhook del CRM, seleziona **Record creato**, **Record aggiornato**, **Record spostato nel cestino**, **Record ripristinato** o **Record eliminato definitivamente** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) e imposta l’[origine dei record](#record-event-sources); questo vale anche per le liste che hai creato tu. Tutti usano l’[envelope standard](#what-does-the-payload-look-like). Le routine possono essere attivate dagli stessi eventi, tranne **Record eliminato definitivamente** (`record.deletedPermanently`), **E-mail eliminata** (`messaging.email.deleted`) e **Chat eliminata** (`messaging.chat.deleted`); **Messaggio eliminato** (`messaging.message.deleted`) attiva invece le routine. Vedi [Routine](/docs/app-routines#how-do-event-triggers-work).
+Un webhook può sottoscrivere [[derived.webhooks.events.total]] eventi: [[derived.webhooks.events.records]] eventi sui record, [[derived.webhooks.events.messaging]] eventi di messaggistica e [[derived.webhooks.events.other]] eventi di moduli, pagine di prenotazione, webhook in entrata e automazioni. Per un webhook del CRM, seleziona **Record creato**, **Record aggiornato**, **Record spostato nel Cestino**, **Record ripristinato** o **Record eliminato definitivamente** (`record.created`, `record.updated`, `record.deleted`, `record.restored`, `record.deletedPermanently`) e imposta l’[origine dei record](#record-event-sources); questo vale anche per le liste che hai creato tu. Tutti usano l’[envelope standard](#what-does-the-payload-look-like). Le routine possono essere attivate dagli stessi eventi, tranne **Record eliminato definitivamente** (`record.deletedPermanently`), **E-mail eliminata** (`messaging.email.deleted`) e **Chat eliminata** (`messaging.chat.deleted`); **Messaggio eliminato** (`messaging.message.deleted`) attiva invece le routine. Vedi [Routine](/docs/app-routines#how-do-event-triggers-work).
 
 ### Eventi sui record [#record-events]
 
@@ -315,7 +315,7 @@ Quindici identificatori specifici per tipo sono dismessi. Restano solo perché i
 
 ### Eventi di messaggistica [#messaging-events]
 
-Gli eventi di messaggistica scattano sull’attività in ingresso del provider sugli account collegati. **Eventi** li offre in ogni spazio di lavoro, ma scattano solo dove sono collegati [Canali e calendari](app:settings/channels), il che richiede Cloud e un piano che includa la messaggistica. `actorId` è `null`. `data` fa riferimento ai record del provider tramite ID (`entityId` per il messaggio, la conversazione, il calendario, l’evento del calendario o la relazione interessati, più `connectedAccountId`, `provider`, `providerMessageId`, `threadId` e simili) invece di incorporare record del CRM. Un evento di messaggistica viene conservato solo finché un webhook o una routine a eventi lo sottoscrive.
+Gli eventi di messaggistica scattano sull’attività in ingresso del fornitore sugli account collegati. **Eventi** li offre in ogni spazio di lavoro, ma scattano solo dove sono collegati degli [account](app:settings/channels), il che richiede Cloud e un piano che includa la messaggistica. `actorId` è `null`. `data` fa riferimento ai record del fornitore tramite ID (`entityId` per il messaggio, la conversazione, il calendario, l’evento del calendario o la relazione interessati, più `connectedAccountId`, `provider`, `providerMessageId`, `threadId` e simili) invece di incorporare record del CRM. Un evento di messaggistica viene conservato solo finché un webhook o una routine a eventi lo sottoscrive.
 
 | Evento | Quando scatta |
 | --- | --- |
@@ -329,30 +329,30 @@ Gli eventi di messaggistica scattano sull’attività in ingresso del provider s
 | `messaging.chat.deleted` | Una conversazione di chat viene eliminata |
 | `messaging.calendar.changed` | Un calendario collegato cambia |
 | `messaging.calendar_event.changed` | Un evento del calendario cambia |
-| `messaging.relation.created` | Viene creata una nuova relazione del provider |
+| `messaging.relation.created` | Viene creata una nuova relazione del fornitore |
 
-### Eventi di moduli, pagine di prenotazione, webhook in entrata e regole di automazione [#other-events]
+### Eventi di moduli, pagine di prenotazione, webhook in entrata e automazioni [#other-events]
 
-Questi eventi usano l’[envelope standard](#what-does-the-payload-look-like). Customermates ne conserva uno solo finché un webhook lo sottoscrive o una regola di automazione lo usa, e le routine non possono essere attivate da essi.
+Questi eventi usano l’[envelope standard](#what-does-the-payload-look-like). Customermates ne conserva uno solo finché un webhook lo sottoscrive o un’automazione lo usa, e le routine non possono essere attivate da essi.
 
 | Evento | Quando scatta | `data` |
 | --- | --- | --- |
 | `form.submitted` | Un modulo pubblico o una pagina di prenotazione riceve un invio | `source`, `formId`, `formName`, `typeId`, `submissionId`, `outcome`, `recordId`, `personRecordId` e le `answers` per etichetta del campo |
 | `webhook.received` | Un [webhook in entrata](#incoming-webhooks) crea o aggiorna un record | `webhookId`, `webhookName`, `typeId`, `deliveryId`, `outcome` e `recordId` |
 | `booking.changed` | Una prenotazione effettuata tramite una pagina di prenotazione viene annullata o riprogrammata | `bookingId`, `bookingLinkId`, `bookingLinkName`, `change` (`cancelled` o `rescheduled`), `by` (`invitee` o `host`), `typeId`, `recordId`, `personRecordId`, `hostUserId` e le `answers`: il `name` e l’`email` del visitatore, `startsAt`, `endsAt` e `timeZone` (dopo una riprogrammazione, il nuovo orario), `previousStartsAt` dopo una riprogrammazione, un `reason` se è stato indicato e le risposte del visitatore per etichetta del campo |
-| `automation.rule.fired` | Scatta una regola di automazione con l’effetto **Chiama un webhook** | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` e il `record` che ha avviato la regola |
+| `automation.rule.fired` | Parte un’automazione con il passaggio **Chiama un webhook** | `ruleId`, `ruleName`, `runId`, `trigger`, `firedAt` e il `record` che ha avviato l’automazione |
 
-Per tutti tranne `automation.rule.fired`, `actorId` è `null`. `automation.rule.fired` raggiunge solo il webhook che la regola indica, e solo se quel webhook ha selezionato l’evento; `actorId` è il proprietario della regola. La sua consegna viene registrata come tutte le altre, con nuovi tentativi e reinvio.
+Per tutti tranne `automation.rule.fired`, `actorId` è `null`. `automation.rule.fired` raggiunge solo il webhook che l’automazione indica, e solo se quel webhook ha selezionato l’evento; `actorId` è il proprietario dell’automazione. La sua consegna compare in **Log dei webhook** come tutte le altre, con nuovi tentativi e reinvio.
 
 ## Come ricevo dati da altri strumenti con un webhook in entrata? [#incoming-webhooks]
 
 Un webhook in entrata permette a un altro sistema di creare o aggiornare record inviando JSON a un indirizzo segreto, per esempio uno strumento di moduli, un fornitore di pagamenti o un workflow n8n. Apri [Webhook in entrata](app:settings/incoming-webhooks) nelle impostazioni, tra Webhook e Log dei webhook, e fai clic su **Nuovo webhook in entrata**. Scegli la **Lista** i cui record vengono riempiti dall’endpoint, inserisci un **Nome** e incolla un **Corpo di esempio (JSON)**. In **Mappatura dei campi** fai clic su **Aggiungi campo** per ogni valore: il **Percorso JSON** in cui si trova nel corpo, per esempio `data.email` o `items[0].name`, e il **Campo** della lista che lo riceve. **Quando arriva una richiesta** è **Crea sempre un record** oppure **Aggiorna il record corrispondente, altrimenti creane uno**; nel secondo caso scegli in **Trova il record esistente tramite** uno dei campi mappati. **Salva e prova con l'esempio** mostra cosa farebbe una richiesta, creare, aggiornare o rifiutare, senza scrivere nulla. L’**Indirizzo segreto** compare dopo il salvataggio. Termina con `/api/hooks/…` e contiene il proprio segreto: chiunque lo abbia può inviare richieste, e **Sostituisci l'indirizzo segreto** fa smettere di funzionare quello vecchio. Le richieste vengono eseguite con l’accesso del membro che ha creato l’endpoint, e la cronologia delle modifiche di un record indica il webhook in entrata come origine.
 
-Invia un `POST` con un corpo JSON. La risposta è `201` per un record creato e `200` per un record aggiornato, con il suo `recordId`. Per un controllo della firma imposta un **Segreto di firma (facoltativo)** e un **Header della firma** (di default `x-signature`): ogni richiesta deve allora portare in quell’header una [firma con marca temporale](#incoming-webhook-signature), e una firma errata, mancante o scaduta viene rifiutata con `401`. Un header `Idempotency-Key` di almeno 8 caratteri fa contare una sola volta una richiesta ripetuta. Un corpo oltre 256 KB viene rifiutato con `413`, un corpo che non è JSON valido o non corrisponde ai tipi di campo con `400` o `422`, più di 120 richieste al minuto per un endpoint con `429` e un header `Retry-After`, e una richiesta mentre lo spazio di lavoro è su un piano senza webhook con `403`. **Consegne** elenca ogni richiesta degli ultimi 30 giorni con il suo esito, il record creato o aggiornato e il corpo, così vedi perché una è stata rifiutata. I webhook in entrata seguono la regola dei piani di quelli in uscita, più sotto: su Customermates Cloud partono da Starter, e le installazioni self-hosted non hanno limiti. Gli agenti li gestiscono con lo strumento MCP `manage_incoming_webhooks`, e REST offre gli endpoint sotto `/api/v1/incoming-webhooks/`.
+Invia un `POST` con un corpo JSON. La risposta è `201` per un record creato e `200` per un record aggiornato, con il suo `recordId`. Per un controllo della firma imposta un **Segreto di firma** e un’**Intestazione della firma** (di default `x-signature`): ogni richiesta deve allora portare in quell’intestazione una [firma con marca temporale](#incoming-webhook-signature), e una firma errata, mancante o scaduta viene rifiutata con `401`. Un header `Idempotency-Key` di almeno 8 caratteri fa contare una sola volta una richiesta ripetuta. Un corpo oltre 256 KB viene rifiutato con `413`, un corpo che non è JSON valido o non corrisponde ai tipi di campo con `400` o `422`, più di 120 richieste al minuto per un endpoint con `429` e un header `Retry-After`, e una richiesta mentre lo spazio di lavoro è su un piano senza webhook con `403`. **Consegne** elenca ogni richiesta degli ultimi 30 giorni con il suo esito, il record creato o aggiornato e il corpo, così vedi perché una è stata rifiutata. I webhook in entrata seguono la regola dei piani di quelli in uscita, più sotto: su Customermates Cloud partono da Starter, e le installazioni self-hosted non hanno limiti. Gli agenti li gestiscono con lo strumento MCP `manage_incoming_webhooks`, e REST offre gli endpoint sotto `/api/v1/incoming-webhooks/`.
 
 ### Come controlla la firma un webhook in entrata? [#incoming-webhook-signature]
 
-Con un **Segreto di firma**, ogni richiesta deve portare questo valore nell’**Header della firma**:
+Con un **Segreto di firma**, ogni richiesta deve portare questo valore nell’**Intestazione della firma**:
 
 ```
 x-signature: t=1765706400,v1=<hex>
