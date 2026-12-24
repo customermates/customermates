@@ -126,7 +126,7 @@ Os passos são os mesmos para qualquer CRM com um servidor MCP remoto; a tabela 
 
 ### Claude Code, inclusive com o Pipedrive
 
-O Claude Code adiciona servidores MCP remotos pelo terminal. Para o Customermates, crie uma chave em **Configurações › Chaves de API e conectores** (**Nova chave de API** e depois **Chave de API padrão**; a chave é exibida uma única vez) e execute:
+O Claude Code adiciona servidores MCP remotos pelo terminal. Para o Customermates, crie uma chave em **Configurações › Conexões** (**Nova chave de API** e depois **Chave de API padrão**; a chave é exibida uma única vez) e execute:
 
 ```bash
 claude mcp add --transport http customermates https://<your-customermates-address>/api/v1/mcp \
@@ -147,7 +147,7 @@ O Customermates se conecta como conector personalizado, o que funciona em todos 
 
 <Steps>
   <Step title="Copie a URL">
-    No Customermates, abra **Configurações › Chaves de API e conectores**, clique em **Nova chave de API**, escolha **Claude** em **Conexões rápidas** e depois **Conta do Claude**. A janela mostra a URL com um botão para copiar. Para conectar é preciso ter **Acesso de leitura Todos** na linha **API e webhooks** da sua função, como a página de [chaves de API](/docs/api-keys) também exige; a função Administrador integrada tem esse acesso.
+    No Customermates, abra **Configurações › Conexões**, clique em **Nova chave de API**, escolha **Claude** em **Conexões rápidas** e depois **Conta do Claude**. A janela mostra a URL com um botão para copiar. Para conectar é preciso ter **Acesso de leitura Todos** na linha **API e webhooks** da sua função, como a página de [chaves de API](/docs/api-keys) também exige; a função Administrador integrada tem esse acesso.
   </Step>
   <Step title="Adicione o conector no Claude">
     Abra **Customize › Connectors**, clique em **+**, escolha **Add custom connector**, dê um nome e cole a URL. Deixe a autenticação em OAuth: não há chave para copiar. O botão **Adicionar ao Claude**, na mesma janela, abre o formulário do Claude com a URL já preenchida (somente Claude na web e Team).
