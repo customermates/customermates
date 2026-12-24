@@ -19,10 +19,17 @@ describe("our addresses in an error report", () => {
   ])("shortens %s", (path, shown) => {
     expect(safeErrorPath(path)).toBe(shown);
     expect(scrubErrorText(`failed at https://app.test${path}`)).toBe(`failed at https://app.test${shown}`);
+    expect(scrubErrorText(`Failed to load ${path}`)).toBe(`Failed to load ${shown}`);
   });
 
-  it("leaves the folder names in the address of a script alone", () => {
-    const script = "https://app.test/_next/static/chunks/app/[locale]/(public)/f/[token]/page-1a2b.js";
-    expect(errorFrames(`Error: failed\n    at run (${script}:1:9)`)[0].file).toContain("/f/[token]/page-1a2b.js");
+  it.each([
+    "https://app.test/_next/static/chunks/app/[locale]/(public)/f/[token]/page-1a2b.js",
+    "https://app.test/_next/static/chunks/app/[locale]/(public)/auth/reset-password/page-1a2b.js",
+    "/var/task/.next/server/app/[locale]/(public)/auth/reset-password/page.js",
+    "webpack-internal:///(ssr)/./app/hooks/use-mobile.ts",
+  ])("keep the address of the script %s", (script) => {
+    expect(errorFrames(`Error: failed\n    at run (${script}:1:9)`)).toEqual([
+      { file: script, function: "run", line: 1, column: 9 },
+    ]);
   });
 });

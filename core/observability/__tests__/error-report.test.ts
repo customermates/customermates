@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../shortened-paths", () => ({ SHORTENED_PATH_SEGMENTS: new Set(["open"]) }));
+vi.mock("../shortened-paths", () => ({ SHORTENED_PATHS: ["open"], PATHS_BEFORE_A_NAME: [] }));
 
 import { errorFrames, errorReport } from "../error-report";
 import { errorReportingEnabled } from "@/core/errors/reporting-provider";

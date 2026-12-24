@@ -120,7 +120,7 @@ The app reports its own errors as structured lines in the runtime logs. Never su
 
 - Server: `core/observability/server.ts`, called from `instrumentation.ts` (`onRequestError`), `core/observability/process-errors.ts` (uncaught exceptions) and `workflows/capture-failure.ts` (workflow steps). Server code is not minified, so frames show the real function names.
 - Browser: `instrumentation-client.ts` posts to `/api/observability/errors`, which adds the signed-in user and workspace from the session. Errors with a render `digest` are left to the server report; the digest joins the two. Browser frames are minified.
-- Identity is an opaque user id and the `companyId` (from `runWithTenant`, the request session or the workflow payload), never an email. Messages and URLs are scrubbed of emails, query strings, tokens and secrets; cookies, bodies and headers are never included. A new route whose path ends in a link token gets its last fixed part named in `core/observability/shortened-paths.ts` (`error-report-paths.test.ts`).
+- Identity is an opaque user id and the `companyId` (from `runWithTenant`, the request session or the workflow payload), never an email. Messages and URLs are scrubbed of emails, query strings, tokens and secrets; cookies, bodies and headers are never included. A new route whose path ends in a link token gets the path before it named in `core/observability/shortened-paths.ts` (`error-report-paths.test.ts`); one part is enough when no other page has it.
 
 ### Image source reports
 
