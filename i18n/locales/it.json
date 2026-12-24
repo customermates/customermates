@@ -1956,7 +1956,7 @@
       "addressLookupRateLimited": "Troppe ricerche di indirizzi in poco tempo. Attendi qualche secondo e riprova.",
       "addressLookupUnavailable": "La ricerca degli indirizzi non è disponibile al momento. Inserisci l’indirizzo manualmente o riprova più tardi.",
       "agentApprovalUnavailable": "Questa richiesta di approvazione non è disponibile o è scaduta.",
-      "agentConversationNotFound": "Questa conversazione non è stata trovata o non è più accessibile.",
+      "agentConversationNotFound": "Questa chat non è stata trovata o non è più accessibile.",
       "agentJobClosed": "Questa esecuzione è già conclusa, scaduta o annullata.",
       "agentJobCursorInvalid": "Questo link di pagina delle esecuzioni dell’agente non è più valido. Ricarica le esecuzioni e riprova.",
       "agentJobNotFound": "ID dell’esecuzione dell’agente non trovato o non accessibile.",
@@ -5618,7 +5618,7 @@
       "oneToOne": "Uno a uno"
     },
     "changeBlocked": "Questa modifica non può ancora essere applicata",
-    "channelsHelp": "Numeri di telefono, indirizzi e-mail e profili social che associano i messaggi a questo record. Un numero di telefono associa anche le chat WhatsApp dello stesso numero. Ogni recapito può essere collegato a più record.",
+    "channelsHelp": "Numeri di telefono, indirizzi e-mail e profili social che associano i messaggi a questo record. Un numero di telefono associa anche le conversazioni WhatsApp dello stesso numero. Ogni recapito può essere collegato a più record.",
     "chooseOption": "Scegli una delle opzioni del campo.",
     "clickAction": "Al clic",
     "clickActions": {
