@@ -2041,9 +2041,9 @@
       "emailFolderNotMovable": "This folder cannot receive moved email.",
       "emailLinkColourInvalid": "Enter # followed by 6 hexadecimal characters (0–9, A–F), for example #1A2B3C.",
       "emailMismatch": "Email addresses must match.",
-      "emailNotVerified": "Your email address is not confirmed yet. Open the link in the email we sent you. You can have it sent again under Settings › Profile & preferences.",
+      "emailNotVerified": "Your email address is not confirmed yet. Confirm it under Settings › Profile & preferences. We email you a code for it.",
       "emailRecipientsRequired": "Add at least one recipient in To, Cc or Bcc.",
-      "emailVerificationRequired": "Verify your email address to keep using this account. Sign in to the app and request a new verification link.",
+      "emailVerificationRequired": "Confirm your email address to keep using this account. Sign in to the app and request a new confirmation code.",
       "enterpriseCheckoutUnavailable": "Enterprise workspaces are billed manually and cannot start self-service checkout.",
       "filterBetweenInvalidArrayLength": "The 'between' operator requires an array with exactly 2 elements.",
       "generic": "Something went wrong. Please try again.",
@@ -3570,9 +3570,9 @@
   "EmailVerification": {
     "dialogBody": "We are emailing a 6-digit code to {email}. Enter it below.",
     "dialogTitle": "Confirm your email address",
-    "notVerified": "Email not verified",
-    "verified": "Email verified",
-    "verify": "Verify email address"
+    "notVerified": "Email not confirmed",
+    "verified": "Email confirmed",
+    "verify": "Confirm email address"
   },
   "EntityChannels": {
     "addChannel": {
@@ -7116,8 +7116,8 @@
     "retiredLink": "Email addresses are now confirmed with a code instead of a link. Send a new code and enter it here.",
     "retiredLinkSignedOut": "Email addresses are now confirmed with a code instead of a link. Sign in, then enter the code we email you.",
     "signedOutBody": "Sign in to your account to get a new confirmation code.",
-    "subtitle": "Verify your email address to continue.",
-    "title": "Email Verification"
+    "subtitle": "Confirm your email address to continue.",
+    "title": "Email confirmation"
   },
   "WebhookDeliveriesCard": {
     "emptyBody": "Delivery attempts appear here once a webhook fires.",
