@@ -1071,14 +1071,14 @@ describe("ThreadComposeStore background delivery", () => {
       const { detail, store } = makeHarness();
       store.initialize({ provider, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
       store.onChange("body", "First message");
-      const submissionVersion = store.submissionVersion;
+      const cursorVersion = store.cursorVersion;
 
       const sending = store.send();
       await store.send();
       expect(sendAction).toHaveBeenCalledOnce();
       expect(store.isLoading).toBe(false);
       expect(store.hasUnsavedChanges).toBe(false);
-      expect(store.submissionVersion).toBe(submissionVersion + 1);
+      expect(store.cursorVersion).toBe(cursorVersion + 1);
       expect(toast.info).toHaveBeenCalledWith(
         "Inbox.compose.sendStarted",
         expect.objectContaining({
@@ -1296,6 +1296,201 @@ describe("ThreadComposeStore background delivery", () => {
       description: undefined,
     });
   });
+});
+
+describe("ThreadComposeStore message field", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  function openReply(provider: MessagingProvider = MessagingProvider.linkedin) {
+    const harness = makeHarness();
+    harness.store.initialize({ provider, threadId: THREAD_ID, defaultRecipients: [RECIPIENT] });
+    harness.store.expand();
+    return harness;
+  }
+
+  function openDraftConversation(provider: MessagingProvider, leads = true) {
+    const harness = makeHarness();
+    const onSent = vi.fn(() => leads);
+    harness.store.initializeNewThread({
+      provider,
+      connectedAccountId: ACCOUNT_ID,
+      recipients: [{ identifier: RECIPIENT, displayName: null }],
+      draftThreadId: DRAFT_THREAD_ID,
+      onSent,
+    });
+    return { ...harness, onSent };
+  }
+
+  it("stays open and empty after a chat message and closes after an email", async () => {
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    actions.sendEmailAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const chat = openReply().store;
+    const email = openReply(MessagingProvider.google).store;
+    chat.onChange("body", "Chat message");
+    email.onChange("body", "Email reply");
+
+    const sending = [chat.send(), email.send()];
+
+    expect(chat.isOpen).toBe(true);
+    expect(chat.form.body).toBe("");
+    expect(email.isOpen).toBe(false);
+    await Promise.all(sending);
+    expect(chat.isOpen).toBe(true);
+    expect(email.isOpen).toBe(false);
+  });
+
+  it("stays open after the first message of a chat and closes after the first email", async () => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(null) });
+    actions.sendEmailAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const chat = openDraftConversation(MessagingProvider.linkedin).store;
+    const email = openDraftConversation(MessagingProvider.google).store;
+    chat.onChange("body", "First chat message");
+    email.onChange("subject", "First subject");
+    email.onChange("body", "First email");
+
+    await Promise.all([chat.send(), email.send()]);
+
+    expect(chat.isOpen).toBe(true);
+    expect(email.isOpen).toBe(false);
+  });
+
+  it("is open for whatever it still holds and closes with its composer", () => {
+    const draft = message({ provider: MessagingProvider.linkedin });
+    const { store } = openReply();
+    store.collapse();
+    expect(store.isOpen).toBe(false);
+
+    store.onChange("body", "Typed");
+    expect(store.isOpen).toBe(true);
+    store.onChange("body", "");
+    store.addAttachments([{ name: "proof.txt", size: 5 } as File]);
+    expect(store.isOpen).toBe(true);
+    store.removeAttachment(0);
+    expect(store.isOpen).toBe(false);
+    store.setIsLoading(true);
+    expect(store.isOpen).toBe(true);
+    store.setIsLoading(false);
+    store.loadDraft(draft);
+    store.onChange("body", "");
+    expect(store.isOpen).toBe(true);
+  });
+
+  it("starts closed in every conversation that is opened", () => {
+    const { store } = openReply();
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+    expect(store.isOpen).toBe(false);
+    store.expand();
+    store.initializeNewThread({
+      provider: MessagingProvider.linkedin,
+      connectedAccountId: ACCOUNT_ID,
+      recipients: [{ identifier: RECIPIENT, displayName: null }],
+    });
+    expect(store.isOpen).toBe(false);
+    store.expand();
+    store.discardNewThread();
+    expect(store.isOpen).toBe(false);
+  });
+
+  it("sends a message that is only a file once when sending is asked for twice", async () => {
+    attachmentInputs.toAttachmentInput.mockResolvedValue({});
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const { store } = openReply();
+    store.addAttachments([{ name: "proof.txt", size: 5 } as File]);
+
+    await Promise.all([store.send(), store.send()]);
+
+    expect(actions.sendChatMessageAction).toHaveBeenCalledOnce();
+  });
+
+  it("holds nothing unsaved and saves no draft while it is open and empty", async () => {
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    const { store } = openReply();
+    expect(store.hasUnsavedChanges).toBe(false);
+    store.onChange("body", "Chat message");
+    await store.send();
+
+    await store.saveDraft();
+
+    expect(store.isOpen).toBe(true);
+    expect(store.hasUnsavedChanges).toBe(false);
+    expect(actions.saveDraftAction).not.toHaveBeenCalled();
+    expect(store.getPendingMessages(THREAD_ID)).toEqual([]);
+  });
+
+  it("asks for the cursor when a draft is opened and when saving one has unlocked the field", async () => {
+    const draft = message({ provider: MessagingProvider.linkedin });
+    actions.saveDraftAction.mockResolvedValue({ ok: true, data: draft });
+    const { store } = openReply();
+    const asked = store.cursorVersion;
+
+    store.loadDraft(draft);
+    expect(store.cursorVersion).toBe(asked + 1);
+
+    await store.saveDraft();
+    expect(store.cursorVersion).toBe(asked + 2);
+  });
+
+  it("keeps what was typed on the way to the conversation the first chat message started", async () => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    const { onSent, store } = openDraftConversation(MessagingProvider.linkedin);
+    store.onChange("body", "First message");
+    await store.send();
+    expect(onSent).toHaveBeenCalledExactlyOnceWith(OTHER_THREAD_ID);
+    const file = { name: "proof.txt", size: 5 } as File;
+    store.onChange("body", "Second message");
+    store.addAttachments([file]);
+    store.collapse();
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+
+    expect(store.form).toMatchObject({ threadId: OTHER_THREAD_ID, body: "Second message" });
+    expect(store.attachments).toEqual([file]);
+    expect(store.hasUnsavedChanges).toBe(true);
+    actions.sendChatMessageAction.mockResolvedValue({ ok: true, data: sentResult(null) });
+    await store.send();
+    expect(actions.sendChatMessageAction).toHaveBeenCalledWith(
+      expect.objectContaining({ threadId: OTHER_THREAD_ID, text: "Second message" }),
+    );
+  });
+
+  it("opens the empty field of the conversation the first chat message started", async () => {
+    actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+    const { store } = openDraftConversation(MessagingProvider.linkedin);
+    store.onChange("body", "First message");
+    await store.send();
+    store.collapse();
+
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+
+    expect(store.isOpen).toBe(true);
+    expect(store.hasUnsavedChanges).toBe(false);
+    store.initialize({ provider: MessagingProvider.linkedin, threadId: OTHER_THREAD_ID });
+    expect(store.isOpen).toBe(false);
+  });
+
+  it.each([
+    { label: "another conversation is opened", threadId: THREAD_ID },
+    { label: "nobody is led to the new conversation", leads: false },
+    { label: "the first message was an email", provider: MessagingProvider.google },
+  ])(
+    "starts closed and empty when $label",
+    async ({ leads = true, provider = MessagingProvider.linkedin, threadId = OTHER_THREAD_ID }) => {
+      actions.startChatAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      actions.sendEmailAction.mockResolvedValue({ ok: true, data: chatStarted(OTHER_THREAD_ID) });
+      const { onSent, store } = openDraftConversation(provider, leads);
+      store.onChange("subject", "First subject");
+      store.onChange("body", "First message");
+      await store.send();
+      expect(onSent).toHaveBeenCalledOnce();
+      store.onChange("body", "Typed on the way");
+
+      store.initialize({ provider, threadId });
+
+      expect(store.form.body).toBe("");
+      expect(store.isOpen).toBe(false);
+    },
+  );
 });
 
 describe("ThreadComposeStore sent notices", () => {

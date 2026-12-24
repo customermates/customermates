@@ -37,9 +37,11 @@ import {
   FOCUS_IN_FRAME_CLASS,
   FOCUS_OPENER_CLASS,
 } from "@/components/ui/focus-line";
+import { focusLost } from "@/components/ui/late-focus";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
 import { useRootStore } from "@/core/stores/root-store.provider";
+import { useTouchInput } from "@/hooks/use-touch-input";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
 import { ComposerSignature } from "./composer-signature";
@@ -122,24 +124,25 @@ export const ThreadReplyComposer = observer(
     const router = useRouter();
     const pathname = usePathname();
     const { userStore, threadComposeStore, connectedAccountsStore } = rootStore;
+    const touchInput = useTouchInput();
+    const composerRef = useRef<HTMLDivElement>(null);
+    const replyButtonRef = useRef<HTMLButtonElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const emailEditorRef = useRef<EmailMarkdownEditorHandle>(null);
     const initializedThreadId = useRef<string | null>(null);
     const mounted = useRef(false);
     const [emojiOpen, setEmojiOpen] = useState(false);
-    const [expanded, setExpanded] = useState(false);
+    const { cursorVersion, isEmail, isOpen } = threadComposeStore;
+    const shown = useRef({ isOpen: isOpen && threadComposeStore.form.threadId === threadId, cursorVersion });
     const detachedNewThread = threadComposeStore.isDetachedNewThread;
 
     useEffect(() => {
       mounted.current = true;
       return () => {
         mounted.current = false;
+        threadComposeStore.collapse();
       };
-    }, []);
-
-    useEffect(() => {
-      setExpanded(false);
-    }, [threadId, threadComposeStore.submissionVersion]);
+    }, [threadComposeStore]);
 
     function insertEmoji(emoji: string) {
       if (threadComposeStore.isEmail) {
@@ -183,13 +186,14 @@ export const ThreadReplyComposer = observer(
           provider,
           ...newThreadTarget,
           onSent: (sentThreadId) => {
-            if (!mounted.current || window.location.pathname !== sourcePathname) return;
+            if (!mounted.current || window.location.pathname !== sourcePathname) return false;
             const params = new URLSearchParams(window.location.search);
-            if (params.get("threadId") !== threadId) return;
+            if (params.get("threadId") !== threadId) return false;
             if (sentThreadId) params.set("threadId", sentThreadId);
             else params.delete("threadId");
             const query = params.toString();
             router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+            return true;
           },
         });
         return;
@@ -214,6 +218,27 @@ export const ThreadReplyComposer = observer(
       router,
     ]);
 
+    useEffect(() => {
+      const opened = isOpen && !shown.current.isOpen;
+      const asked = cursorVersion !== shown.current.cursorVersion;
+      shown.current = { isOpen, cursorVersion };
+      if (bare || (!opened && !asked)) return;
+      const composer = composerRef.current;
+      if (!focusLost(composer) && !composer?.contains(document.activeElement)) return;
+      if (!isOpen) {
+        replyButtonRef.current?.focus();
+        return;
+      }
+      if (touchInput && (isEmail || !opened)) return;
+      if (isEmail) {
+        emailEditorRef.current?.focus();
+        return;
+      }
+      const field = composer?.querySelector("textarea");
+      field?.focus();
+      if (opened) field?.setSelectionRange(field.value.length, field.value.length);
+    }, [bare, isOpen, cursorVersion, touchInput, isEmail]);
+
     function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
       if (isShortcutPress(event.nativeEvent, "save")) {
         event.preventDefault();
@@ -230,17 +255,8 @@ export const ThreadReplyComposer = observer(
     )
       return null;
 
-    const {
-      isLoading,
-      isEmail,
-      isLinkedin,
-      isNewThread,
-      showCcBcc,
-      editingDraftId,
-      draftConflict,
-      attachments,
-      draftFiles,
-    } = threadComposeStore;
+    const { isLoading, isLinkedin, isNewThread, showCcBcc, editingDraftId, draftConflict, attachments, draftFiles } =
+      threadComposeStore;
     const signatureAccountId = isNewThread
       ? (threadComposeStore.newThreadTarget?.connectedAccountId ?? null)
       : (rootStore.messagingThreadDetailStore.thread?.connectedAccountId ?? null);
@@ -265,14 +281,6 @@ export const ThreadReplyComposer = observer(
       if (name && account.emailAddress && name !== account.emailAddress) return `${name} · ${account.emailAddress}`;
       return account.emailAddress ?? name ?? t("Common.unnamed");
     };
-
-    const hasWorkInProgress =
-      Boolean(threadComposeStore.form.body?.trim()) ||
-      attachments.length > 0 ||
-      Boolean(editingDraftId) ||
-      (isNewThread && !threadId) ||
-      isLoading;
-    const isOpen = expanded || hasWorkInProgress;
 
     const form = (
       <AppForm
@@ -595,6 +603,7 @@ export const ThreadReplyComposer = observer(
               id="inbox-reply-send"
               size="sm"
               type="submit"
+              onMouseDown={isEmail ? undefined : (event) => event.preventDefault()}
             >
               {isLoading ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
 
@@ -635,7 +644,7 @@ export const ThreadReplyComposer = observer(
     if (bare) return form;
 
     return (
-      <div className="bg-background shrink-0 px-4 pt-2 pb-4">
+      <div ref={composerRef} className="bg-background shrink-0 px-4 pt-2 pb-4">
         <div
           className={cn(
             "bg-input-background flex flex-col rounded-xl border border-input shadow-xs transition-[color,box-shadow]",
@@ -647,12 +656,18 @@ export const ThreadReplyComposer = observer(
             form
           ) : (
             <button
+              ref={replyButtonRef}
               data-opener
               aria-expanded={false}
               className="group text-muted-foreground hover:text-foreground/90 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm outline-none transition-colors motion-reduce:transition-none"
               id="inbox-reply-expand"
               type="button"
-              onClick={() => setExpanded(true)}
+              onClick={(event) => {
+                if (event.detail < 2) threadComposeStore.expand();
+              }}
+              onKeyDown={(event) => {
+                if (isShortcutPress(event.nativeEvent, "save")) event.preventDefault();
+              }}
             >
               <span className="truncate">
                 {isEmail ? t("Inbox.compose.writeReply") : t("Inbox.compose.typeMessage")}

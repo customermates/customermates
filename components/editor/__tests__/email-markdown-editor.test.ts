@@ -1,6 +1,7 @@
 import type { Root } from "react-dom/client";
+import type { EmailMarkdownEditorHandle } from "../email-markdown-editor";
 
-import { act, createElement } from "react";
+import { act, createElement, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -138,6 +139,46 @@ describe("EmailMarkdownEditor", () => {
     });
     expect(mousedown.defaultPrevented).toBe(true);
     expect(bold.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it.each([
+    { label: "takes the cursor behind its text", focused: null },
+    { label: "takes the cursor from the sheet it stands in", focused: "sheet" },
+    { label: "leaves somebody alone who has gone on", focused: "field" },
+  ])("$label when it was asked for the cursor before it was ready", async ({ focused }) => {
+    const container = document.createElement("div");
+    const sheet = document.createElement("div");
+    sheet.dataset.overlaySurface = "sheet";
+    sheet.tabIndex = -1;
+    sheet.append(container);
+    const elsewhere = document.createElement("input");
+    document.body.append(sheet, elsewhere);
+    const root = createRoot(container);
+    roots.add(root);
+    const goesOn = focused === "field";
+    function OpenedReply() {
+      const editor = useRef<EmailMarkdownEditorHandle>(null);
+      useEffect(() => {
+        editor.current?.focus();
+        if (focused) (goesOn ? elsewhere : sheet).focus();
+      }, []);
+      return createElement(EmailMarkdownEditor, {
+        ref: editor,
+        appearance: defaultEmailSettings().appearance,
+        ariaLabel: "Email body",
+        placeholder: "Write",
+        value: "Prepared reply",
+        onChange: vi.fn(),
+      });
+    }
+
+    act(() => root.render(createElement(OpenedReply)));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+
+    const editor = container.querySelector(".ProseMirror");
+    expect(editor?.textContent).toBe("Prepared reply");
+    expect(document.activeElement).toBe(goesOn ? elsewhere : editor);
+    if (!goesOn) expect(window.getSelection()?.focusOffset).toBe("Prepared reply".length);
   });
 
   it("clears its document when the controlled Markdown value is cleared", async () => {

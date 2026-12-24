@@ -203,6 +203,7 @@ export const domTestFiles = [
   "app/[locale]/(protected)/operator/components/workspaces/__tests__/operator-workspace-modal.render.test.tsx",
   "features/messaging/__tests__/email-frame.test.ts",
   "features/messaging/__tests__/email-frame-theme.test.ts",
+  "app/[locale]/(protected)/w/[workspace]/inbox/components/__tests__/thread-reply-composer.dom.test.tsx",
   "app/[locale]/(protected)/w/[workspace]/inbox/components/__tests__/thread-reply-composer-navigation.test.ts",
   "app/[locale]/(protected)/w/[workspace]/inbox/components/__tests__/email-message-header.test.ts",
   "app/[locale]/(protected)/w/[workspace]/inbox/components/__tests__/thread-compose-send-toast.dom.test.ts",
