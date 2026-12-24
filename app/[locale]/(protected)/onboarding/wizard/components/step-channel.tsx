@@ -11,6 +11,7 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 
 import { AppCardFooter } from "@/components/card/app-card-footer";
 import { SelectableCard } from "@/components/forms/selectable-card";
+import { Alert } from "@/components/shared/alert";
 import { LogoStack } from "@/components/shared/logo-stack";
 import { SettingsPanelLogo } from "@/components/shared/settings-panel";
 import { RadioGroup } from "@/components/ui/radio-group";
@@ -22,6 +23,8 @@ import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
 import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { CONNECT_CHANNEL_KEYS, ONBOARDING_CHANNEL_RETURN_PARAM } from "@/ee/messaging/connect/connect-channels";
+import { CONNECT_FAILED, connectFailure } from "@/ee/messaging/connect/connect-failure";
+import { SYNC_POLL_GRACE_MS } from "@/app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts.store";
 
 import { orderedEmailChannels } from "./channel-suggestions";
 import { WIZARD_FOOTER_CLASS, WIZARD_FOOTER_GROUP_CLASS } from "./wizard-footer";
@@ -170,18 +173,28 @@ export const StepChannel = observer(({ email }: { email: string }) => {
   const emailChannels: ChannelRow[] = orderedEmailChannels(email).map((key) => labels[key]);
   const connect = (channel: ConnectChannel) => runUserAction(() => store.connectChannel(channel));
 
-  const returnedFrom = parseConnectReturn(useSearchParams().get(ONBOARDING_CHANNEL_RETURN_PARAM));
-  const finishing = returnedFrom !== null && connected.length === 0;
+  const searchParams = useSearchParams();
+  const [timedOut, setTimedOut] = useState(false);
+  const returnedFrom = parseConnectReturn(searchParams.get(ONBOARDING_CHANNEL_RETURN_PARAM));
+  const refused = connectFailure(searchParams);
+  const awaitsAccount = returnedFrom !== null && refused === null && connected.length === 0;
+  const failure = refused ?? (awaitsAccount && timedOut ? CONNECT_FAILED : null);
 
   useEffect(() => {
     void connectedAccountsStore.ensureLoaded().catch(reportApplicationError);
   }, [connectedAccountsStore]);
 
   useEffect(() => {
-    if (!returnedFrom) return;
+    if (!returnedFrom || refused) return;
     connectedAccountsStore.startSyncPolling();
     return () => connectedAccountsStore.stopSyncPolling();
-  }, [connectedAccountsStore, returnedFrom]);
+  }, [connectedAccountsStore, refused, returnedFrom]);
+
+  useEffect(() => {
+    if (!awaitsAccount) return;
+    const timeout = window.setTimeout(() => setTimedOut(true), SYNC_POLL_GRACE_MS);
+    return () => window.clearTimeout(timeout);
+  }, [awaitsAccount]);
 
   const rows: ChannelRow[] = [...emailChannels];
   const linkedinRow: ChannelRow = {
@@ -194,7 +207,7 @@ export const StepChannel = observer(({ email }: { email: string }) => {
 
   return (
     <div className="flex flex-col gap-3">
-      {finishing ? (
+      {awaitsAccount && !timedOut ? (
         <p
           className="flex items-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 p-3 text-sm text-muted-foreground"
           id="onboarding-channel-finishing"
@@ -204,6 +217,27 @@ export const StepChannel = observer(({ email }: { email: string }) => {
 
           {t("OnboardingWizard.channel.finishing")}
         </p>
+      ) : null}
+
+      {failure && returnedFrom ? (
+        <Alert
+          action={
+            <Button
+              disabled={disabled}
+              id="onboarding-channel-retry"
+              size="sm"
+              type="button"
+              variant="secondary"
+              onClick={() => connect(returnedFrom)}
+            >
+              {t("ErrorCard.retry")}
+            </Button>
+          }
+          description={t(failure.descriptionKey)}
+          id="onboarding-channel-failed"
+          title={t(failure.titleKey)}
+          variant="destructive"
+        />
       ) : null}
 
       {connected.length > 0 ? (

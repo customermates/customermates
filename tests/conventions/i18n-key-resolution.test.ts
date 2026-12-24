@@ -1052,13 +1052,15 @@ const NONLITERAL_T_CALL_SITES = new Map<string, number>([
   ["app/[locale]/(protected)/operator/components/operator-value-labels.tsx :: t :: key", 1],
   ["components/channels/connect-channel-menu.tsx :: t :: option.labelKey", 1],
   [
-    "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-status-toast.tsx :: t :: keys.descriptionKey",
+    "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-status-toast.tsx :: t :: failure.descriptionKey",
     1,
   ],
   [
-    "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-status-toast.tsx :: t :: keys.titleKey",
+    "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-status-toast.tsx :: t :: failure.titleKey",
     1,
   ],
+  ["app/[locale]/(protected)/onboarding/wizard/components/step-channel.tsx :: t :: failure.descriptionKey", 1],
+  ["app/[locale]/(protected)/onboarding/wizard/components/step-channel.tsx :: t :: failure.titleKey", 1],
   ["app/[locale]/(static)/docs/[slug]/page.tsx :: t :: navKey", 1],
   ["app/[locale]/(static)/docs/components/docs-sidebar.tsx :: t :: group.i18nKey", 1],
   ["app/[locale]/(static)/docs/components/docs-sidebar.tsx :: t :: item.i18nKey", 1],
@@ -1301,7 +1303,7 @@ const INDIRECT_KEY_CONSUMERS: readonly IndirectKeyConsumer[] = [
     keys: ["ConnectedAccountsCard.accountLimitReached", "ConnectedAccountsCard.upgradeToBusinessForMoreAccounts"],
   },
   {
-    file: "app/[locale]/(protected)/w/[workspace]/settings/(account)/components/connected-accounts-status-toast.tsx",
+    file: "ee/messaging/connect/connect-failure.ts",
     keys: [
       "ConnectedAccountsCard.alreadyExistsToastDescription",
       "ConnectedAccountsCard.alreadyExistsToastTitle",

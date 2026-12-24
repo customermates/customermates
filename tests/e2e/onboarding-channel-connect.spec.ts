@@ -88,6 +88,19 @@ test("a mailbox connected in the onboarding channel step returns to that step an
   await expect(page.locator("#onboarding-channel-finishing")).toBeVisible();
   await expect(page.locator("#onboarding-channel-continue")).toBeDisabled();
 
+  // The provider returns a refused sign-in to the same address with the reason attached.
+  await page.goto(publicPath("/onboarding/wizard?channelConnected=imap&error_type=errors/invalid_credentials"));
+  await expect(page.locator("#onboarding-channel-failed")).toContainText(
+    englishMessages.ConnectedAccountsCard.invalidCredentialsToastTitle,
+  );
+  await expect(page.locator("#onboarding-channel-finishing")).toHaveCount(0);
+  await clickHydrated(page.locator("#onboarding-channel-retry"));
+  await page.waitForURL(/\/onboarding\/wizard\?channelConnected=imap$/u, {
+    timeout: 30_000,
+  });
+  await expect(page.locator("#onboarding-channel-failed")).toHaveCount(0);
+  await expect(page.locator("#onboarding-channel-finishing")).toBeVisible();
+
   const appUser = await database.query<{ id: string }>('SELECT id FROM "User" WHERE email = $1', [email]);
   const appUserId = appUser.rows[0]?.id;
   if (!appUserId) throw new Error("The onboarding profile step should have created the workspace user");
