@@ -865,7 +865,7 @@
       "creditLimit": "Arrêtée quand les crédits de cette exécution ont été épuisés",
       "creditsExhausted": "Pas assez de crédits IA",
       "hostedAiUnavailable": "L’IA hébergée n’était pas disponible",
-      "keyUnreadable": "La clé du fournisseur ne peut pas être lue avec le secret de ce serveur : enregistrez-la de nouveau",
+      "keyUnreadable": "La clé de fournisseur ne peut pas être lue avec le secret de ce serveur : enregistrez-la de nouveau",
       "modelRequired": "Choisissez un modèle pour cette étape : l’espace de travail a plus d’une clé de fournisseur",
       "modelUnavailable": "Aucune clé de fournisseur ne propose ce modèle",
       "noKey": "Aucune clé de fournisseur pour cette exécution",
@@ -947,7 +947,7 @@
     "available": "Disponible",
     "names": {
       "mate": "Mate",
-      "ownKey": "Votre propre clé d’IA",
+      "ownKey": "Votre clé de fournisseur",
       "runner": "Votre propre ordinateur"
     },
     "reasons": {
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Gratuit · étapes fixes",
         "mate": "Mate · agent IA",
-        "ownKey": "Clé d’IA personnelle · agent",
+        "ownKey": "Clé de fournisseur · agent",
         "runner": "Runner personnel · agent"
       },
       "settingsTab": "Réglages",
@@ -1470,8 +1470,8 @@
     "runsOn": {
       "free": "Gratuit",
       "mate": "Mate",
-      "ownKey": "Clé propre",
-      "runner": "Runner propre"
+      "ownKey": "Votre clé",
+      "runner": "Votre runner"
     },
     "sentence": {
       "aField": "un champ",
@@ -1962,9 +1962,9 @@
       "agentJobNotFound": "L’ID de cette exécution d’agent est introuvable ou inaccessible.",
       "agentLimitReached": "Il ne reste pas assez de crédits IA pour lancer une autre demande.",
       "agentModelUnavailable": "Ce modèle n’est pas disponible pour Mate.",
-      "agentOwnKeyPlanRequired": "L’exécution d’agents avec votre propre clé d’IA est incluse dans les formules payantes. Changez de formule pour ajouter une clé.",
+      "agentOwnKeyPlanRequired": "L’exécution d’agents avec votre propre clé de fournisseur est incluse dans les formules payantes. Changez de formule pour ajouter une clé.",
       "agentProviderKeyInvalid": "Le fournisseur n’a pas accepté cette clé. Vérifiez que vous avez copié la clé en entier et qu’elle est active.",
-      "agentProviderKeyNotFound": "Cette clé d’IA est introuvable dans cet espace de travail.",
+      "agentProviderKeyNotFound": "Cette clé de fournisseur est introuvable dans cet espace de travail.",
       "agentProviderKeyUnreachable": "Le fournisseur n’a pas pu être joint pour vérifier cette clé. Réessayez dans un instant.",
       "agentProviderKeyUnreadable": "Cette clé ne peut pas être lue avec le secret de ce serveur. Enregistrez-la de nouveau.",
       "agentProviderKeyUnverified": "Le fournisseur n’autorise pas cette clé à lister ses modèles : elle ne peut donc pas être vérifiée ici. Une exécution d’agent montre si elle fonctionne.",
@@ -2081,7 +2081,7 @@
       "notificationPauseDateInvalid": "La suspension doit se terminer un jour après aujourd’hui et dans un délai d’un an.",
       "operatorAllowanceMissing": "Cet espace de travail n’a pas encore d’allocation Enterprise contractuelle, les crédits ne peuvent donc pas être corrigés. Définissez d’abord l’allocation dans la liste des espaces de travail.",
       "operatorConflict": "La modification a été refusée. L’enregistrement a peut-être changé depuis le chargement de la liste, ou l’espace de travail ne l’autorise pas actuellement. Rechargez et vérifiez l’état actuel.",
-      "operatorConnectedAccountsActive": "Cet espace de travail a encore des comptes de messagerie connectés. Déconnectez-les d’abord pour libérer les comptes chez le prestataire, puis supprimez l’espace de travail.",
+      "operatorConnectedAccountsActive": "Cet espace de travail a encore des comptes de messagerie connectés. Déconnectez-les d’abord pour libérer les comptes chez le fournisseur, puis supprimez l’espace de travail.",
       "operatorCreditNonzero": "Saisissez un ajustement des crédits supérieur ou inférieur à zéro.",
       "operatorCreditPeriodInvalid": "La période de l’ajustement doit se terminer après son début.",
       "operatorCreditPrecision": "Utilisez au maximum une décimale pour l’ajustement des crédits.",
@@ -2189,7 +2189,7 @@
       "termsNotAgreed": "Vous devez accepter les conditions générales.",
       "threadNotFound": "ID de conversation introuvable ou inaccessible.",
       "tooManyRequests": "Trop de requêtes. Réessayez dans quelques minutes.",
-      "trashChanged": "La Corbeillea changé entre-temps. Vérifiez ce qui sera supprimé et réessayez.",
+      "trashChanged": "La Corbeille a changé entre-temps. Vérifiez ce qui sera supprimé et réessayez.",
       "trashItemNotFound": "Cet élément n’est plus dans la Corbeille.",
       "unipileAccountRestricted": "Le fournisseur a restreint ce canal. Le reconnecter ne résoudra rien ; réglez d’abord la restriction auprès du fournisseur.",
       "unipileDisconnectedAccount": "Le canal est déconnecté. Son propriétaire doit le reconnecter dans Canaux et agendas avant qu’il soit à nouveau utilisable.",
@@ -4734,11 +4734,11 @@
       "changes": "Enregistrer ces modifications pour {name} ? Elles s’appliquent à tout l’espace de travail.",
       "fileStorage": "Définir le stockage de fichiers Enterprise de {name} à {value} Go par utilisateur ? Cela s’applique à tout l’espace de travail.",
       "plan": "Définir la formule de {name} sur {value} ? Cela s’applique à tout l’espace de travail.",
-      "subscription": "Définir le statut d’abonnement de {name} sur {value} ? Cela s’applique à tout l’espace de travail et ne contacte aucun prestataire de facturation.",
+      "subscription": "Définir le statut d’abonnement de {name} sur {value} ? Cela s’applique à tout l’espace de travail et ne contacte aucun fournisseur de facturation.",
       "tags": "Définir les étiquettes de {name} sur {value} ? Cela s’applique à tout l’espace de travail.",
       "tagsCleared": "Supprimer toutes les étiquettes de {name} ? Cela s’applique à tout l’espace de travail.",
       "terms": "Mettre à jour les conditions d’abonnement de {name} ? S’applique à tout l’espace de travail.",
-      "termsClearingBilling": "Mettre à jour les conditions de {name} et détacher son abonnement de facturation ? Le prestataire continue de facturer jusqu’à annulation chez lui.",
+      "termsClearingBilling": "Mettre à jour les conditions de {name} et détacher son abonnement de facturation ? Le fournisseur continue de facturer jusqu’à annulation chez lui.",
       "title": "Confirmer la modification opérateur"
     }
   },
@@ -4965,7 +4965,7 @@
     "terms": {
       "billingId": "ID d’abonnement de facturation",
       "billingIdPlaceholder": "Laisser vide pour détacher",
-      "billingWarning": "Vider ce champ détache l’espace de travail de son abonnement de facturation. Le prestataire continue de facturer jusqu’à ce que vous l’annuliez chez lui.",
+      "billingWarning": "Vider ce champ détache l’espace de travail de son abonnement de facturation. Le fournisseur continue de facturer jusqu’à ce que vous l’annuliez chez lui.",
       "noTrial": "Pas d’essai",
       "trialEnd": "Fin de l’essai"
     },
@@ -6441,7 +6441,7 @@
     },
     "computersTitle": "Vos ordinateurs",
     "description": "Un runner exécute vos étapes d’agent avec votre propre Claude Code, Codex ou Gemini CLI sur votre machine. Il récupère les tâches des automatisations dont vous êtes propriétaire, lance la CLI dont vous avez ouvert la session et renvoie le résultat. Customermates ne reçoit jamais votre connexion à la CLI.",
-    "dockerDescription": "Lance le même runner dans un conteneur. Montez le dossier de connexion de votre CLI pour qu’elle reste connectée. Sous macOS, Claude Code garde sa connexion dans le Trousseau : passez-y sa clé d’API ou son jeton dans une variable.",
+    "dockerDescription": "Lance le même runner dans un conteneur. Montez le dossier de connexion de votre CLI pour qu’elle reste connectée. Sous macOS, Claude Code garde sa connexion dans le Trousseau : passez-y sa clé API ou son jeton dans une variable.",
     "dockerTitle": "Lancer avec Docker",
     "empty": "Vous n’avez pas encore de runner. Ajoutez-en un pour exécuter les étapes d’agent avec votre propre CLI.",
     "installDescription": "Nécessite Node 24 et Claude Code, Codex ou Gemini CLI, connecté sur cette machine.",
@@ -6936,7 +6936,7 @@
     "emptyBody": "Les éléments supprimés restent ici 30 jours, puis sont supprimés définitivement.",
     "emptyConfirmation": "vider la corbeille",
     "emptyTitle": "Vider la Corbeille ?",
-    "emptyTitleState": "La Corbeilleest vide",
+    "emptyTitleState": "La Corbeille est vide",
     "inTrash": "Dans la Corbeille",
     "kindInList": "{kind} dans {list}",
     "kinds": {
