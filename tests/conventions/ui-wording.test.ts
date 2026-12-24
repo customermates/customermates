@@ -160,6 +160,7 @@ const RETIRED_TERMS: Readonly<Record<string, RegExp>> = {
   approve: /genehmig/i,
   conversation:
     /\bKonversation|\b(?:Private|Shared|Resync|Select a) thread\b|\bthread settings\b|\bShared? to CRM\b|\bim CRM (?:ge)?teil/i,
+  "ai-credits": /\b(?:Assistant|Mate)[ -]credits?\b|\b(?:KI|Assistenten)-Guthaben\b/i,
 };
 
 type TextUnit = { file: string; text: string };
@@ -204,6 +205,8 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
       { file: "f", text: "Eine Person mit Admin-Rechten muss die Anfrage genehmigen." },
       { file: "g", text: "Open Thread settings and choose Shared to CRM." },
       { file: "h", text: "Diese Konversation ist privat." },
+      { file: "i", text: "Your Assistant credits ran out." },
+      { file: "j", text: "Mate verbraucht dein KI-Guthaben." },
     ];
     expect(retiredTermViolations(units)).toEqual([
       "a#archive-configuration",
@@ -217,6 +220,8 @@ describe("rules 30, 33, 43, 50 and 51: retired UI names leave messages and docs"
       "f#approve",
       "g#conversation",
       "h#conversation",
+      "i#ai-credits",
+      "j#ai-credits",
     ]);
   });
 });

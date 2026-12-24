@@ -76,7 +76,7 @@ describe("agent message admission route", () => {
   it("maps a canonical admission conflict to 409 without starting the provider", async () => {
     invoke.mockResolvedValue({
       ok: false,
-      error: createZodError("Another Assistant turn is already running.", [], {
+      error: createZodError("Mate is still working on another request. Wait until it is done.", [], {
         error: CustomErrorCode.agentTurnAlreadyRunning,
         kind: "conflict",
       }),
@@ -85,7 +85,7 @@ describe("agent message admission route", () => {
     const response = await POST(request());
 
     expect(response.status).toBe(409);
-    expect(await response.json()).toContain("Another Assistant turn is already running.");
+    expect(await response.json()).toContain("Mate is still working on another request. Wait until it is done.");
     expect(agentTurnSseStream).not.toHaveBeenCalled();
   });
 

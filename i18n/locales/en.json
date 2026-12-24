@@ -535,10 +535,10 @@
     },
     "credits": {
       "blocked": {
-        "configuration_unavailable": "The hosted Assistant is temporarily unavailable. Your history remains accessible.",
+        "configuration_unavailable": "Mate is temporarily unavailable. Your history remains accessible.",
         "credits_exhausted": "You have used this month's Mate usage. New requests resume on {resetAt}; your history remains accessible.",
-        "self_hosted": "The hosted Assistant is cloud-only. Self-hosted workspaces can continue to use external MCP clients with their own AI provider.",
-        "subscription_unavailable": "A current cloud subscription is required for new hosted Assistant requests. Your history remains accessible."
+        "self_hosted": "Mate is cloud-only. Self-hosted workspaces can continue to use external MCP clients with their own AI provider.",
+        "subscription_unavailable": "Mate needs an active cloud subscription for new requests. Your history remains accessible."
       },
       "contact": "Contact us",
       "plan": "{plan} plan",
@@ -574,8 +574,8 @@
       "cancelled": "This response was stopped.",
       "contentFilter": "The AI provider blocked part of this response. Nothing further was changed. Try rephrasing the request.",
       "contextLimit": "I had to stop because this request needed more working space than I have for one answer. No further action was taken; check the activity above, then ask for a smaller step or start a new chat.",
-      "creditLimit": "I completed part of this request, but stopped because your Assistant credits ran out. Completed work remains in place; credits reset at the start of your next period.",
-      "creditLimitNoWrite": "I stopped before making any changes because your Assistant credits ran out. Nothing was created, updated, or sent. Credits reset at the start of your next period.",
+      "creditLimit": "I completed part of this request, but stopped because your AI credits ran out. Completed work remains in place; credits reset at the start of your next period.",
+      "creditLimitNoWrite": "I stopped before making any changes because your AI credits ran out. Nothing was created, updated, or sent. Credits reset at the start of your next period.",
       "emptyReply": "I couldn't produce a response. Please try again.",
       "hostedAiUnavailable": "Hosted AI is temporarily unavailable. Please try again later.",
       "interruptedTurn": "This turn stopped before I could confirm its outcome. Check the activity above and the current records before trying again.",
@@ -812,7 +812,7 @@
       "copyLink": "Copy link",
       "copyTable": "Copy table",
       "deleteChat": "Delete chat",
-      "deleteChatBody": "This permanently deletes the chat’s messages, approvals, and assistant actions. AI usage and billing records and CRM records created through the chat remain. Support emails already sent are not recalled.",
+      "deleteChatBody": "This permanently deletes the chat’s messages, approvals, and the log of Mate’s actions. AI usage and billing records and CRM records created through the chat remain. Support emails already sent are not recalled.",
       "deleteChatTitle": "Permanently delete this chat?",
       "deletePermanently": "Delete permanently",
       "downloadFile": "Download file",
@@ -947,7 +947,7 @@
     "available": "Available",
     "names": {
       "mate": "Mate",
-      "ownKey": "Your own AI key",
+      "ownKey": "Your own key",
       "runner": "Your own computer"
     },
     "reasons": {
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Free · exact steps",
         "mate": "Mate · agent",
-        "ownKey": "Own AI key · agent",
+        "ownKey": "Own key · agent",
         "runner": "Own runner · agent"
       },
       "settingsTab": "Settings",
@@ -1494,7 +1494,7 @@
     },
     "start": {
       "refusal": {
-        "credits": "Your Mate credits are used up for this period. Pick a recipe or start from scratch.",
+        "credits": "Your AI credits are used up for this period. Pick a recipe or start from scratch.",
         "invalid": "The draft did not fit your workspace. Try naming the list or the field.",
         "rateLimited": "You have composed a lot in the last hour. Try again in a while, or pick a recipe.",
         "unavailable": "Mate is not available right now. Pick a recipe or start from scratch.",
@@ -1961,10 +1961,10 @@
       "agentJobCursorInvalid": "That page link for the agent runs is no longer valid. Reload the runs and try again.",
       "agentJobNotFound": "Agent run ID not found or not accessible.",
       "agentLimitReached": "Not enough AI credits remain to start another request.",
-      "agentModelUnavailable": "That Assistant model is not available.",
-      "agentOwnKeyPlanRequired": "Running agents on your own AI key is included in the paid plans. Upgrade your plan to add a key.",
+      "agentModelUnavailable": "That model is not available. Choose another one.",
+      "agentOwnKeyPlanRequired": "Running agents on your own key is included in the paid plans. Upgrade your plan to add a key.",
       "agentProviderKeyInvalid": "The provider did not accept this key. Check that you copied the whole key and that it is active.",
-      "agentProviderKeyNotFound": "This AI key was not found in this workspace.",
+      "agentProviderKeyNotFound": "This provider key was not found in this workspace.",
       "agentProviderKeyUnreachable": "The provider could not be reached to check this key. Try again in a moment.",
       "agentProviderKeyUnreadable": "This key cannot be read with this server's secret. Save the key again.",
       "agentProviderKeyUnverified": "The provider does not let this key list its models, so it cannot be checked here. An agent run shows whether it works.",
@@ -1972,7 +1972,7 @@
       "agentRunnerNotFound": "This runner was not found in this workspace.",
       "agentRuntimeUnavailable": "This way of running agents is not available for this workspace right now.",
       "agentServiceUnavailable": "Hosted AI is temporarily unavailable. Please try again later.",
-      "agentTurnAlreadyRunning": "Another Assistant turn is already running.",
+      "agentTurnAlreadyRunning": "Mate is still working on another request. Wait until it is done.",
       "apiKeyMaxExpiration": "API key expiration cannot exceed 365 days.",
       "apiKeyMinExpiration": "API key expiration must be at least 1 day.",
       "apiKeyNameLength": "API key names must be between 1 and 255 characters long.",
@@ -2164,7 +2164,7 @@
       "routineNotFound": "Automation ID not found or not accessible.",
       "routineOwnerIneligible": "The automation owner must be an active member of this company.",
       "routineRunCursorInvalid": "That page link for the run history is no longer valid. Reload the history and try again.",
-      "routineRunNotOwner": "Only the person who owns this automation can run it, because it spends their AI credits.",
+      "routineRunNotOwner": "Only the owner of this automation can run it, because it spends their AI credits.",
       "routineRunNowRequiresSchedule": "Only automations on a schedule can be tested manually.",
       "routineScheduleInvalid": "That schedule is not a valid cron expression.",
       "routineScheduleRequired": "Choose a schedule or a one-off date for this automation.",
@@ -2752,9 +2752,9 @@
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "You reached the connected-account limit for this plan. Contact us about Enterprise for unlimited accounts.",
-    "agentChatDisabled": "The Assistant is temporarily unavailable.",
-    "agentChatRequiresCloud": "The Assistant is available on Customermates Cloud.",
-    "agentChatRequiresPlan": "The Assistant is not available on your current plan.",
+    "agentChatDisabled": "Mate is temporarily unavailable.",
+    "agentChatRequiresCloud": "Mate is available on Customermates Cloud.",
+    "agentChatRequiresPlan": "Mate is not available on your current plan.",
     "agentChatRequiresSubscription": "Mate needs an active subscription or a trial that hasn't expired.",
     "alreadyExistsToastDescription": "This account is already connected by a member of your workspace. Ask them to share it with the workspace so the inbox does not show duplicate messages.",
     "alreadyExistsToastTitle": "Account already connected",
@@ -3413,7 +3413,7 @@
       "copyLink": "Copy link",
       "createTitle": "New view",
       "createWithAi": "Create with AI",
-      "createWithAiDescription": "Open AI chat with this view attached, then describe what you want to see.",
+      "createWithAiDescription": "Open Mate with this view attached, then describe what you want to see.",
       "delete": "Delete view",
       "duplicate": "Duplicate as new view",
       "duplicateName": "{name} copy",
@@ -3472,7 +3472,7 @@
   "DocsSidebar": {
     "apiKeys": "API keys",
     "appAgents": "Agents",
-    "appAssistant": "Assistant",
+    "appAssistant": "Mate",
     "appAutomations": "Automations",
     "appCalendar": "Calendar",
     "appCompany": "Company",
@@ -4943,7 +4943,7 @@
       }
     },
     "stats": {
-      "assistantConversations": "Assistant chats",
+      "assistantConversations": "Mate chats",
       "connectedAccounts": "Connected accounts",
       "lastActive": "Last sign-in",
       "lastActivity": "Last recorded change",
@@ -6318,7 +6318,7 @@
     "reviewWikiProposals": "Review",
     "runDetails": "Run details",
     "runNoTranscript": "No transcript is available for this run.",
-    "runQueued": "This run is queued. Its transcript will appear when the assistant starts.",
+    "runQueued": "This run is queued. Its transcript will appear when Mate starts.",
     "runs": "Runs",
     "runsLoadErrorDescription": "The run history could not be loaded. Try again.",
     "runsLoadErrorTitle": "Could not load runs",
@@ -6357,10 +6357,10 @@
   "RoutineRunReason": {
     "adminPaused": "An admin paused this automation",
     "agentAlreadyCompleted": "This run had already finished",
-    "agentAlreadyRunning": "The assistant was already busy with another run",
-    "agentTurnConflict": "Another run claimed the assistant first",
-    "agentTurnFailed": "The assistant could not start the run",
-    "agentTurnUncertain": "The assistant could not confirm the run had started",
+    "agentAlreadyRunning": "Mate was already busy with another run",
+    "agentTurnConflict": "Another run claimed Mate first",
+    "agentTurnFailed": "Mate could not start the run",
+    "agentTurnUncertain": "Mate could not confirm the run had started",
     "filtersNotMatched": "The record did not match the filters",
     "hourlyRunLimit": "The hourly run limit was reached",
     "ownerInactive": "The automation owner's account is no longer active",
@@ -6386,12 +6386,12 @@
     "cancelled": "The run was cancelled.",
     "contentFilter": "The AI provider blocked part of this run, so no further changes were made.",
     "contextLimit": "The run stopped because its context could not fit within the model provider's limit, even after compaction.",
-    "creditLimit": "The run stopped because its available Assistant credits ran out.",
+    "creditLimit": "The run stopped because its available AI credits ran out.",
     "hostedAiUnavailable": "Hosted AI became unavailable before the run could finish.",
     "policyBreach": "The AI provider exceeded the reserved credit budget, so the run was stopped.",
     "providerError": "The AI provider returned an error before the run could finish.",
     "runCreditLimit": "The run stopped at its per-run limit of {share, number, percent} of a Starter allowance.",
-    "turnError": "The assistant could not complete this run."
+    "turnError": "Mate could not complete this run."
   },
   "RoutinesCard": {
     "emptyBody": "Mate can work while you are away. For example: summarize the deals that moved every weekday morning, or draft a thank-you email when one is won.",

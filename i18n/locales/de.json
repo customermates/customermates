@@ -535,10 +535,10 @@
     },
     "credits": {
       "blocked": {
-        "configuration_unavailable": "Der gehostete Assistent ist vorübergehend nicht verfügbar. Dein Verlauf bleibt zugänglich.",
+        "configuration_unavailable": "Mate ist vorübergehend nicht verfügbar. Dein Verlauf bleibt zugänglich.",
         "credits_exhausted": "Du hast die Mate-Nutzung dieses Monats aufgebraucht. Neue Anfragen sind ab {resetAt} wieder möglich; dein Verlauf bleibt zugänglich.",
-        "self_hosted": "Der gehostete Assistent ist nur in der Cloud verfügbar. Self-Hosted-Workspaces können externe MCP-Clients mit dem eigenen KI-Anbieter verwenden.",
-        "subscription_unavailable": "Für neue Anfragen an den gehosteten Assistenten ist ein aktives Cloud-Abonnement erforderlich. Dein Verlauf bleibt zugänglich."
+        "self_hosted": "Mate ist nur in der Cloud verfügbar. Self-Hosted-Workspaces können externe MCP-Clients mit dem eigenen KI-Anbieter verwenden.",
+        "subscription_unavailable": "Mate braucht für neue Anfragen ein aktives Cloud-Abonnement. Dein Verlauf bleibt zugänglich."
       },
       "contact": "Kontakt aufnehmen",
       "plan": "{plan}-Tarif",
@@ -574,8 +574,8 @@
       "cancelled": "Diese Antwort wurde gestoppt.",
       "contentFilter": "Der KI-Anbieter hat einen Teil dieser Antwort blockiert. Es wurde nichts weiter geändert. Formuliere die Anfrage anders.",
       "contextLimit": "Ich musste stoppen, weil diese Anfrage mehr Arbeitsspeicher brauchte, als mir für eine Antwort zur Verfügung steht. Es wurde nichts Weiteres geändert; prüfe die Aktivitäten oben und bitte dann um einen kleineren Schritt oder starte einen neuen Chat.",
-      "creditLimit": "Ich habe einen Teil dieser Anfrage erledigt, dann aber gestoppt, weil deine Assistant-Credits aufgebraucht sind. Erledigte Arbeit bleibt bestehen; die Credits werden zu Beginn deiner nächsten Periode zurückgesetzt.",
-      "creditLimitNoWrite": "Ich habe gestoppt, bevor etwas geändert wurde, weil deine Assistant-Credits aufgebraucht sind. Es wurde nichts erstellt, geändert oder gesendet. Die Credits werden zu Beginn deiner nächsten Periode zurückgesetzt.",
+      "creditLimit": "Ich habe einen Teil dieser Anfrage erledigt, dann aber gestoppt, weil deine KI-Credits aufgebraucht sind. Erledigte Arbeit bleibt bestehen; die Credits werden zu Beginn deiner nächsten Periode zurückgesetzt.",
+      "creditLimitNoWrite": "Ich habe gestoppt, bevor etwas geändert wurde, weil deine KI-Credits aufgebraucht sind. Es wurde nichts erstellt, geändert oder gesendet. Die Credits werden zu Beginn deiner nächsten Periode zurückgesetzt.",
       "emptyReply": "Ich konnte keine Antwort erstellen. Bitte versuche es erneut.",
       "hostedAiUnavailable": "Die gehostete KI ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
       "interruptedTurn": "Dieser Durchlauf wurde beendet, bevor ich das Ergebnis bestätigen konnte. Prüfe die Aktivitäten oben und die aktuellen Datensätze, bevor du es erneut versuchst.",
@@ -812,7 +812,7 @@
       "copyLink": "Link kopieren",
       "copyTable": "Tabelle kopieren",
       "deleteChat": "Chat löschen",
-      "deleteChatBody": "Nachrichten, Freigaben und Assistentenaktionen dieses Chats werden endgültig gelöscht. KI-Nutzungs- und Abrechnungsdaten sowie über den Chat erstellte CRM-Einträge bleiben erhalten. Bereits gesendete Support-E-Mails werden nicht zurückgerufen.",
+      "deleteChatBody": "Nachrichten, Freigaben und das Protokoll der Aktionen von Mate in diesem Chat werden endgültig gelöscht. KI-Nutzungs- und Abrechnungsdaten sowie über den Chat angelegte Datensätze bleiben erhalten. Bereits gesendete Support-E-Mails werden nicht zurückgerufen.",
       "deleteChatTitle": "Chat endgültig löschen?",
       "deletePermanently": "Endgültig löschen",
       "downloadFile": "Datei herunterladen",
@@ -947,7 +947,7 @@
     "available": "Verfügbar",
     "names": {
       "mate": "Mate",
-      "ownKey": "Dein eigener KI-Schlüssel",
+      "ownKey": "Dein eigener Schlüssel",
       "runner": "Dein eigener Computer"
     },
     "reasons": {
@@ -1268,7 +1268,7 @@
         "runner": "Dein eigener Runner"
       },
       "runtimeHint": {
-        "mate": "Läuft bei Customermates und verbraucht KI-Guthaben.",
+        "mate": "Läuft bei Customermates und verbraucht KI-Credits.",
         "ownKey": "Läuft mit deinem eigenen Anbieter-Schlüssel.",
         "runner": "Läuft auf einem Rechner, den du kontrollierst."
       },
@@ -1322,7 +1322,7 @@
       "runtime": {
         "free": "Kostenlos · feste Schritte",
         "mate": "Mate · Agent",
-        "ownKey": "Eigener KI-Schlüssel · Agent",
+        "ownKey": "Eigener Schlüssel · Agent",
         "runner": "Eigener Runner · Agent"
       },
       "settingsTab": "Einstellungen",
@@ -1494,7 +1494,7 @@
     },
     "start": {
       "refusal": {
-        "credits": "Deine Mate-Credits sind für diesen Zeitraum aufgebraucht. Wähle ein Rezept oder starte von null.",
+        "credits": "Deine KI-Credits sind für diesen Zeitraum aufgebraucht. Wähle ein Rezept oder starte von null.",
         "invalid": "Der Entwurf passte nicht zu deinem Arbeitsbereich. Nenne am besten die Liste oder das Feld.",
         "rateLimited": "Du hast in der letzten Stunde viel verfasst. Versuche es später noch einmal oder wähle ein Rezept.",
         "unavailable": "Mate ist gerade nicht verfügbar. Wähle ein Rezept oder starte von null.",
@@ -1738,7 +1738,7 @@
       "deleteNamed": "{name} löschen"
     },
     "resolve": "Zu „{query}“ springen",
-    "resolveNoCredits": "Du hast keine KI-Guthaben mehr, deshalb kann diese Anfrage nicht aufgelöst werden.",
+    "resolveNoCredits": "Du hast keine KI-Credits mehr, deshalb kann diese Anfrage nicht aufgelöst werden.",
     "resolveUnavailable": "Anfragen aufzulösen ist gerade nicht möglich. Wähle ein Ergebnis oder versuche es später erneut.",
     "resolving": "Passendes Ziel wird gesucht…",
     "synonyms": {
@@ -1961,10 +1961,10 @@
       "agentJobCursorInvalid": "Dieser Link zur Seite der Agentenläufe ist nicht mehr gültig. Lade die Läufe neu und versuche es noch einmal.",
       "agentJobNotFound": "Die ID dieses Agentenlaufs wurde nicht gefunden oder ist nicht zugänglich.",
       "agentLimitReached": "Es sind nicht genügend KI-Credits übrig, um eine weitere Anfrage zu starten.",
-      "agentModelUnavailable": "Dieses Assistant-Modell ist nicht verfügbar.",
-      "agentOwnKeyPlanRequired": "Agenten mit deinem eigenen KI-Schlüssel auszuführen ist in den kostenpflichtigen Tarifen enthalten. Wechsle deinen Tarif, um einen Schlüssel hinzuzufügen.",
+      "agentModelUnavailable": "Dieses Modell ist nicht verfügbar. Wähle ein anderes.",
+      "agentOwnKeyPlanRequired": "Agenten mit deinem eigenen Schlüssel auszuführen ist in den kostenpflichtigen Tarifen enthalten. Wechsle deinen Tarif, um einen Schlüssel hinzuzufügen.",
       "agentProviderKeyInvalid": "Der Anbieter hat diesen Schlüssel nicht akzeptiert. Prüfe, ob du den ganzen Schlüssel kopiert hast und ob er aktiv ist.",
-      "agentProviderKeyNotFound": "Dieser KI-Schlüssel wurde in diesem Workspace nicht gefunden.",
+      "agentProviderKeyNotFound": "Dieser Anbieter-Schlüssel wurde in diesem Workspace nicht gefunden.",
       "agentProviderKeyUnreachable": "Der Anbieter war nicht erreichbar, um diesen Schlüssel zu prüfen. Versuche es gleich noch einmal.",
       "agentProviderKeyUnreadable": "Dieser Schlüssel kann mit dem Geheimnis dieses Servers nicht gelesen werden. Speichere den Schlüssel erneut.",
       "agentProviderKeyUnverified": "Der Anbieter erlaubt diesem Schlüssel nicht, seine Modelle aufzulisten, deshalb lässt er sich hier nicht prüfen. Ein Agentenlauf zeigt, ob er funktioniert.",
@@ -1972,7 +1972,7 @@
       "agentRunnerNotFound": "Dieser Runner wurde in diesem Workspace nicht gefunden.",
       "agentRuntimeUnavailable": "Diese Art, Agenten auszuführen, ist für diesen Workspace gerade nicht verfügbar.",
       "agentServiceUnavailable": "Die gehostete KI ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
-      "agentTurnAlreadyRunning": "Eine andere Assistenten-Anfrage wird bereits ausgeführt.",
+      "agentTurnAlreadyRunning": "Mate arbeitet noch an einer anderen Anfrage. Warte, bis sie fertig ist.",
       "apiKeyMaxExpiration": "Die Ablaufzeit des API-Schlüssels darf 365 Tage nicht überschreiten.",
       "apiKeyMinExpiration": "Die Ablaufzeit des API-Schlüssels muss mindestens 1 Tag betragen.",
       "apiKeyNameLength": "Der Name eines API-Schlüssels muss zwischen 1 und 255 Zeichen lang sein.",
@@ -2164,7 +2164,7 @@
       "routineNotFound": "Automatisierungs-ID nicht gefunden oder nicht zugänglich.",
       "routineOwnerIneligible": "Die Eigentümerin oder der Eigentümer der Automatisierung muss ein aktives Mitglied dieses Unternehmens sein.",
       "routineRunCursorInvalid": "Dieser Link zur Seite des Ausführungsverlaufs ist nicht mehr gültig. Lade den Verlauf neu und versuche es noch einmal.",
-      "routineRunNotOwner": "Nur wer diese Automatisierung besitzt, kann sie ausführen, da sie dessen KI-Guthaben verbraucht.",
+      "routineRunNotOwner": "Nur der Eigentümer dieser Automatisierung kann sie ausführen, weil sie seine KI-Credits verbraucht.",
       "routineRunNowRequiresSchedule": "Nur Automatisierungen mit Zeitplan können manuell getestet werden.",
       "routineScheduleInvalid": "Dieser Zeitplan ist kein gültiger Cron-Ausdruck.",
       "routineScheduleRequired": "Wähle einen Zeitplan oder ein einmaliges Datum für diese Automatisierung.",
@@ -2654,7 +2654,7 @@
         "avatarUrl": "Avatar",
         "channels": "Kontaktdaten",
         "createdAt": "Erstellt am",
-        "credits": "Guthaben",
+        "credits": "Credits",
         "description": "Beschreibung",
         "displayName": "Anzeigename",
         "email": "E-Mail",
@@ -2752,9 +2752,9 @@
   },
   "ConnectedAccountsCard": {
     "accountLimitReached": "Du hast das Limit für verbundene Konten in diesem Tarif erreicht. Kontaktiere uns für unbegrenzte Konten im Enterprise-Tarif.",
-    "agentChatDisabled": "Der Assistent ist vorübergehend nicht verfügbar.",
-    "agentChatRequiresCloud": "Der Assistent ist in Customermates Cloud verfügbar.",
-    "agentChatRequiresPlan": "Der Assistent ist in deinem aktuellen Tarif nicht verfügbar.",
+    "agentChatDisabled": "Mate ist vorübergehend nicht verfügbar.",
+    "agentChatRequiresCloud": "Mate ist in Customermates Cloud verfügbar.",
+    "agentChatRequiresPlan": "Mate ist in deinem aktuellen Tarif nicht verfügbar.",
     "agentChatRequiresSubscription": "Mate braucht ein aktives Abonnement oder eine noch nicht abgelaufene Testphase.",
     "alreadyExistsToastDescription": "Dieses Konto wurde bereits von einem Mitglied deines Workspace verbunden. Bitte sie oder ihn, es mit dem Workspace zu teilen, damit im Posteingang keine doppelten Nachrichten erscheinen.",
     "alreadyExistsToastTitle": "Konto bereits verbunden",
@@ -3413,7 +3413,7 @@
       "copyLink": "Link kopieren",
       "createTitle": "Neue Ansicht",
       "createWithAi": "Mit KI erstellen",
-      "createWithAiDescription": "Öffne den KI-Chat mit dieser Ansicht als Kontext und beschreibe dort, was du sehen möchtest.",
+      "createWithAiDescription": "Öffne Mate mit dieser Ansicht als Kontext und beschreibe dort, was du sehen möchtest.",
       "delete": "Ansicht löschen",
       "duplicate": "Als neue Ansicht duplizieren",
       "duplicateName": "{name} Kopie",
@@ -3472,7 +3472,7 @@
   "DocsSidebar": {
     "apiKeys": "API-Schlüssel",
     "appAgents": "Agenten",
-    "appAssistant": "Assistent",
+    "appAssistant": "Mate",
     "appAutomations": "Automatisierungen",
     "appCalendar": "Kalender",
     "appCompany": "Unternehmen",
@@ -4704,8 +4704,8 @@
         "billingUsageRead": "Abrechnungsnutzung gelesen",
         "candidateRead": "Operator-Kandidat gelesen",
         "companyRead": "Workspace gelesen",
-        "creditAdjustmentCreate": "Guthabenkorrektur erfasst",
-        "creditBalanceReset": "Guthaben zurückgesetzt",
+        "creditAdjustmentCreate": "Credit-Korrektur erfasst",
+        "creditBalanceReset": "Credits zurückgesetzt",
         "enterpriseAllowanceUpdate": "Enterprise-Kontingent aktualisiert",
         "enterpriseFileStorageUpdate": "Enterprise-Dateispeicher aktualisiert",
         "overviewRead": "Hosted-AI-Übersicht gelesen",
@@ -4858,7 +4858,7 @@
     },
     "confirm": {
       "operator": "Den Plattform-Operator-Zugriff für {name} auf {value} setzen? Das gilt für diesen Login in jedem Workspace.",
-      "reset": "Das Guthaben von {name} zurücksetzen: {value}?",
+      "reset": "Die Credits von {name} zurücksetzen: {value}?",
       "status": "Den Kontostatus von {name} auf {value} setzen?"
     },
     "credits": {
@@ -4888,7 +4888,7 @@
     "reset": {
       "baseAllowance": "Manuelle Korrekturen auf das Grundkontingent zurückführen",
       "title": "Credits zurücksetzen",
-      "zeroBalance": "Verbleibendes Guthaben auf null setzen"
+      "zeroBalance": "Verbleibende Credits auf null setzen"
     },
     "values": {
       "noSubscription": "Kein Abonnement",
@@ -4943,7 +4943,7 @@
       }
     },
     "stats": {
-      "assistantConversations": "Assistent-Chats",
+      "assistantConversations": "Mate-Chats",
       "connectedAccounts": "Verbundene Konten",
       "lastActive": "Letzte Anmeldung",
       "lastActivity": "Letzte erfasste Änderung",
@@ -6318,7 +6318,7 @@
     "reviewWikiProposals": "Prüfen",
     "runDetails": "Details zum Lauf",
     "runNoTranscript": "Für diesen Lauf ist kein Protokoll verfügbar.",
-    "runQueued": "Dieser Lauf wartet in der Warteschlange. Das Protokoll erscheint, sobald der Assistent beginnt.",
+    "runQueued": "Dieser Lauf wartet in der Warteschlange. Das Protokoll erscheint, sobald Mate beginnt.",
     "runs": "Läufe",
     "runsLoadErrorDescription": "Der Verlauf der Läufe konnte nicht geladen werden. Versuche es erneut.",
     "runsLoadErrorTitle": "Läufe konnten nicht geladen werden",
@@ -6328,7 +6328,7 @@
     "testTriggerEventUnavailable": "Ereignis-Auslöser benötigen echte Ereignisdaten. Löse zum Testen dieser Automatisierung ein passendes Ereignis im Workspace aus.",
     "testTriggerSaveFirst": "Speichere deine Änderungen, bevor du diese Automatisierung testest.",
     "testTriggerStarted": "Testlauf gestartet.",
-    "testTriggerWarning": "Führe diese Automatisierung jetzt aus. Das verbraucht deine KI-Guthaben und kann die in den Anweisungen genannten Aktionen ausführen.",
+    "testTriggerWarning": "Führe diese Automatisierung jetzt aus. Das verbraucht deine KI-Credits und kann die in den Anweisungen genannten Aktionen ausführen.",
     "transcriptOwnerOnly": "Nur {owner}, unter dessen Identität die Automatisierung lief, kann das vollständige Protokoll öffnen.",
     "trigger": "Auslöser",
     "triggerChangedFields": "Geänderte Felder",
@@ -6357,10 +6357,10 @@
   "RoutineRunReason": {
     "adminPaused": "Ein Admin hat diese Automatisierung pausiert",
     "agentAlreadyCompleted": "Dieser Lauf war bereits abgeschlossen",
-    "agentAlreadyRunning": "Der Assistent war bereits mit einem anderen Lauf beschäftigt",
-    "agentTurnConflict": "Ein anderer Lauf hat den Assistenten zuerst belegt",
-    "agentTurnFailed": "Der Assistent konnte den Lauf nicht starten",
-    "agentTurnUncertain": "Der Assistent konnte den Start des Laufs nicht bestätigen",
+    "agentAlreadyRunning": "Mate war bereits mit einem anderen Lauf beschäftigt",
+    "agentTurnConflict": "Ein anderer Lauf hat Mate zuerst belegt",
+    "agentTurnFailed": "Mate konnte den Lauf nicht starten",
+    "agentTurnUncertain": "Mate konnte den Start des Laufs nicht bestätigen",
     "filtersNotMatched": "Der Datensatz passte nicht zu den Filtern",
     "hourlyRunLimit": "Das Stundenlimit für Läufe war erreicht",
     "ownerInactive": "Das Konto der Eigentümerin oder des Eigentümers der Automatisierung ist nicht mehr aktiv",
@@ -6386,12 +6386,12 @@
     "cancelled": "Der Lauf wurde abgebrochen.",
     "contentFilter": "Der KI-Anbieter hat einen Teil dieses Laufs blockiert. Es wurden keine weiteren Änderungen vorgenommen.",
     "contextLimit": "Der Lauf wurde beendet, weil sein Kontext auch nach der Komprimierung nicht in die Grenze des Modellanbieters passte.",
-    "creditLimit": "Der Lauf wurde beendet, weil das verfügbare Assistenten-Guthaben aufgebraucht war.",
+    "creditLimit": "Der Lauf wurde beendet, weil die verfügbaren KI-Credits aufgebraucht waren.",
     "hostedAiUnavailable": "Die gehostete KI war nicht mehr verfügbar, bevor der Lauf abgeschlossen werden konnte.",
-    "policyBreach": "Der KI-Anbieter hat das reservierte Guthabenbudget überschritten; deshalb wurde der Lauf beendet.",
+    "policyBreach": "Der KI-Anbieter hat das reservierte Credit-Budget überschritten; deshalb wurde der Lauf beendet.",
     "providerError": "Der KI-Anbieter hat vor Abschluss des Laufs einen Fehler zurückgegeben.",
     "runCreditLimit": "Der Lauf wurde an seiner Obergrenze von {share, number, percent} eines Starter-Kontingents pro Lauf beendet.",
-    "turnError": "Der Assistent konnte diesen Lauf nicht abschließen."
+    "turnError": "Mate konnte diesen Lauf nicht abschließen."
   },
   "RoutinesCard": {
     "emptyBody": "Mate kann arbeiten, während du weg bist. Zum Beispiel: jeden Werktagmorgen zusammenfassen, welche Deals sich bewegt haben, oder eine Dankesmail entwerfen, sobald einer gewonnen ist.",
