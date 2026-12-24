@@ -3391,7 +3391,7 @@
     "summaries": "Podsumowania",
     "views": {
       "activityCount": "{count, plural, one {# aktywność} few {# aktywności} many {# aktywności} other {# aktywności}}",
-      "aiLabel": "Zapytaj Mate: {name}",
+      "aiLabel": "Zapytaj Mate o: {name}",
       "all": "Wszystkie",
       "allTab": {
         "activity": "Cała aktywność",

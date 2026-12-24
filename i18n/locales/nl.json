@@ -3580,7 +3580,7 @@
       "addAsLabel": "Toevoegen als",
       "noResults": "Geen resultaten gevonden.",
       "searching": "Zoeken…",
-      "searchPlaceholder": "Zoek of plak een e-mailadres, telefoonnummer of socialmedia-account…",
+      "searchPlaceholder": "Zoek of plak een e-mailadres, telefoonnummer of socialemedia-account…",
       "sourceConversations": "Uit je gesprekken",
       "sourceLookup": "Gevonden via opzoeken",
       "trigger": "Telefoon, e-mailadres of profiel toevoegen"
@@ -3590,7 +3590,7 @@
     "compose": {
       "noAccount": "Er is geen bruikbaar {provider}-account gekoppeld. Koppel er een onder Instellingen › Koppelingen."
     },
-    "emptyHint": "Nog geen contactgegevens. Telefoonnummers, e-mailadressen en socialmediaprofielen waarmee berichten aan dit record worden gekoppeld.",
+    "emptyHint": "Nog geen contactgegevens. Telefoonnummers, e-mailadressen en socialemediaprofielen waarmee berichten aan dit record worden gekoppeld.",
     "groups": {
       "email": "E-mail",
       "phone": "Telefoon",
