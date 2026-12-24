@@ -63,7 +63,7 @@ export function ActivityTimeline({
         {hasDetails ? (
           <CollapsibleTrigger asChild>
             <button
-              className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md text-xs text-muted-foreground transition-colors outline-none select-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md text-xs text-muted-foreground transition-colors select-none hover:text-foreground"
               type="button"
             >
               {statusIcon}

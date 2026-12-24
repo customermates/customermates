@@ -8,8 +8,8 @@ import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segment
 import { FormLabel } from "@/components/forms/form-label";
 import { CopyableCode } from "@/components/shared/copyable-code";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { AppCard } from "@/components/card/app-card";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { AppCardBody } from "@/components/card/app-card-body";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -25,6 +25,7 @@ export const CompanyInviteModal = observer(() => {
   const intlStore = useHydratedIntlStore();
 
   const { form, isLoading } = companyInviteModalStore;
+  const title = t("WorkspaceMenu.inviteMembers");
 
   function getDescription() {
     const baseDescription = t("CompanyInviteModal.description");
@@ -37,11 +38,9 @@ export const CompanyInviteModal = observer(() => {
   }
 
   return (
-    <AppModal store={companyInviteModalStore} title={t("CompanyInviteModal.title")}>
+    <AppModal titleInContent store={companyInviteModalStore} title={title}>
       <AppCard>
-        <AppCardHeader>
-          <h2 className="text-x-lg grow">{t("CompanyInviteModal.title")}</h2>
-        </AppCardHeader>
+        <AppModalHeading title={title} />
 
         <AppCardBody>
           {companyInviteModalStore.teamsNeedPlan ? (
@@ -53,7 +52,7 @@ export const CompanyInviteModal = observer(() => {
                 { value: "link", label: t("OnboardingWizard.invite.tabs.link") },
                 { value: "email", label: t("OnboardingWizard.invite.tabs.email") },
               ]}
-              label={t("CompanyInviteModal.title")}
+              label={title}
               value={method}
               onValueChange={setMethod}
             >

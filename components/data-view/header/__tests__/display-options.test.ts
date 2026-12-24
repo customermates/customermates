@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { BaseDataViewStore } from "@/core/base/base-data-view.store";
+import type { PhoneRowLayout } from "@/components/data-view/data-column-phone-rows";
 import type * as SegmentedControlModule from "@/components/ui/segmented-control";
 
 import { createElement } from "react";
@@ -12,6 +13,25 @@ import { ViewMode } from "@/core/base/base-query-builder";
 const harness = vi.hoisted(() => ({
   onLayoutChange: undefined as ((value: string) => void) | undefined,
   onGroupingChange: undefined as ((value: string) => void) | undefined,
+  onReorder: undefined as ((uids: string[]) => void) | undefined,
+  wide: true,
+}));
+
+vi.mock("@/hooks/use-media-query", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useIsWiderThan: () => harness.wide,
+}));
+vi.mock("../column-visibility-list", () => ({
+  ColumnVisibilityList: ({
+    items,
+    onReorder,
+  }: {
+    items: { uid: string; label: string }[];
+    onReorder: (uids: string[]) => void;
+  }) => {
+    harness.onReorder = onReorder;
+    return items.map(({ uid, label }) => createElement("div", { key: uid, "data-field": uid }, label));
+  },
 }));
 
 vi.mock("@/components/ui/segmented-control", async (importOriginal) => {
@@ -90,14 +110,17 @@ function store(overrides: Partial<BaseDataViewStore<Item>> = {}): BaseDataViewSt
   } as unknown as BaseDataViewStore<Item>;
 }
 
-function render(value: BaseDataViewStore<Item>, anchorScope?: string): string {
+function render(value: BaseDataViewStore<Item>, anchorScope?: string, phoneRow?: PhoneRowLayout): string {
   return renderToStaticMarkup(
-    createElement(DataViewDisplayOptions<Item>, { anchorScope, store: value } as {
+    createElement(DataViewDisplayOptions<Item>, { anchorScope, phoneRow, store: value } as {
       anchorScope?: string;
+      phoneRow?: PhoneRowLayout;
       store: BaseDataViewStore<Item>;
     }) as ReactNode,
   );
 }
+
+const offeredFields = (html: string) => [...html.matchAll(/data-field="([^"]+)"/g)].map((match) => match[1]);
 
 const STAGE = {
   id: "stage",
@@ -215,6 +238,28 @@ describe("display options", () => {
       "Common.table.fields",
     ]);
     expect(sectionLabels).not.toContain(title);
+  });
+
+  it("offers on a phone only the fields its rows show, and moves them without moving the others", () => {
+    const setViewOptions = vi.fn();
+    const phoneRow = { details: ["starts", "lastRun"], status: "enabled" };
+    const fields = ["name", "starts", "steps", "lastRun", "owner", "enabled"];
+    const list = store({ orderedColumns: fields.map((uid) => ({ uid })), setViewOptions });
+
+    expect(offeredFields(render(list, undefined, phoneRow))).toEqual(fields);
+
+    harness.wide = false;
+    const onPhone = offeredFields(render(list, undefined, phoneRow));
+    const withoutRows = offeredFields(render(list));
+    render(list, undefined, phoneRow);
+    harness.wide = true;
+    expect(onPhone).toEqual(["name", "starts", "lastRun", "enabled"]);
+    expect(withoutRows).toEqual(fields);
+
+    harness.onReorder?.(["name", "lastRun", "starts", "enabled"]);
+    expect(setViewOptions).toHaveBeenCalledExactlyOnceWith({
+      columnOrder: ["name", "lastRun", "steps", "starts", "owner", "enabled"],
+    });
   });
 
   it("hides the group-by control on a surface that declares no groupable field", () => {

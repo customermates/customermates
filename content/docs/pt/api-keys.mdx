@@ -7,7 +7,7 @@ As chaves de API autenticam clientes do Model Context Protocol (MCP) e clientes 
 
 ## Como crio uma chave de API? [#how-do-i-create-an-api-key]
 
-Abra [Chaves de API e conectores](app:settings/api-keys) em Configurações e clique em [Adicionar](app:settings/api-keys?focus=generate). A caixa **Adicionar uma chave de API** oferece dois caminhos:
+Abra [Chaves de API e conectores](app:settings/api-keys) em Configurações e clique em [Nova chave de API](app:settings/api-keys?focus=generate). A caixa oferece dois caminhos:
 
 - **Chave de API padrão**: digite um **Nome** que diga onde a chave é usada, por exemplo `Claude Desktop, personal laptop` (até 255 caracteres), se quiser escolha uma data em **Expira em** e clique em **Salvar**. A chave aparece uma única vez em **Chave de API criada com sucesso**; copie-a antes de fechar a caixa.
 - **Conexões rápidas**: escolha **Claude**, **ChatGPT & Codex**, **Cursor** ou **Gemini** e, depois, a configuração que corresponde ao lugar onde você vai usá-la. Para uma configuração local (**Claude Code ou Desktop** e depois **Claude Code** ou **Claude Desktop**; **Codex CLI ou IDE**; Cursor ou Gemini), clique em **Criar chave de API**: a caixa cria a chave e mostra o trecho de configuração desse cliente já com a chave preenchida. **Conta do Claude** e **App do ChatGPT** se conectam por OAuth e não criam nenhuma chave. Clique em **Concluir** quando terminar.
@@ -21,7 +21,7 @@ As chaves pertencem ao usuário que as criou e herdam as permissões dele. Além
 A página Chaves de API e conectores segue a linha **API e webhooks** da sua função, que um membro com **Editar** em **Usuários e funções** define em [Funções](app:settings/roles):
 
 - **Acesso de leitura** **Todos** mostra as chaves de API em Configurações e lista as suas próprias chaves. Com **Nenhum**, o item fica oculto e a página não pode ser aberta.
-- **Criar** adiciona o botão **Adicionar**, e **Excluir** permite excluir chaves. Sem essas opções, você vê as chaves que já tem, mas não pode criar nem excluir nenhuma.
+- **Criar** adiciona o botão **Nova chave de API**, e **Excluir** permite excluir chaves. Sem essas opções, você vê as chaves que já tem, mas não pode criar nem excluir nenhuma.
 
 Uma função nova começa sem nenhuma caixa marcada e com **Acesso de leitura** **Nenhum**; por isso, de saída, só os membros com a função integrada **Administrador** podem criar chaves de API. A mesma linha também abre os [Webhooks](app:settings/webhooks) e as entregas deles, então conceder essa linha para chaves de API também permite que o membro veja todos os webhooks do espaço de trabalho e, com **Criar**, **Editar** ou **Excluir**, os altere.
 

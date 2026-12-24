@@ -150,7 +150,8 @@ function stubBrowser(
     hostname = "localhost",
     search = "",
     values = new Map<string, string>(),
-  }: { hostname?: string; search?: string; values?: Map<string, string> } = {},
+    width = 1440,
+  }: { hostname?: string; search?: string; values?: Map<string, string>; width?: number } = {},
 ) {
   vi.stubGlobal("window", {
     location: { hostname, pathname, search },
@@ -158,6 +159,7 @@ function stubBrowser(
       getItem: (key: string) => values.get(key) ?? null,
       setItem: (key: string, value: string) => values.set(key, value),
     },
+    matchMedia: (query: string) => ({ matches: width >= 16 * Number(/^\(min-width: (\d+)rem\)$/.exec(query)?.[1]) }),
   });
   return values;
 }
@@ -826,6 +828,24 @@ describe("AgentChatStore", () => {
       expect([...values.values()]).toEqual(["true"]);
     },
   );
+
+  it("starts closed in the demo where the panel would cover the page, and stays open once a visitor opened it", async () => {
+    const hostname = "demo.customermates.test";
+    const values = stubBrowser("/en/dashboard", { hostname, width: 1023 });
+    const store = new AgentChatStore(root() as never);
+
+    await store.loadConfig();
+    expect(store.isOpen).toBe(false);
+    expect(values.size).toBe(0);
+
+    stubBrowser("/en/dashboard", { hostname, values, width: 1366 });
+    await store.loadConfig();
+    expect(store.isOpen).toBe(false);
+
+    stubBrowser("/en/dashboard", { hostname, values, width: 390 });
+    store.open();
+    expect(new AgentChatStore(root() as never).isOpen).toBe(true);
+  });
 
   it("retries transient and validation failures but latches off for an explicit denial code", async () => {
     actionsMock.getAgentConfigAction

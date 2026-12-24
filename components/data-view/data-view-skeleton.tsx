@@ -15,9 +15,10 @@ export type DataViewSkeletonSpec =
   | {
       view: "table";
       tableVariant: "contact" | "entity" | "member" | "plain";
+      phoneRows?: boolean;
     }
   | { identity: "avatar" | "text"; view: "board" }
-  | { view: "calendar" };
+  | { toolbar?: boolean; view: "calendar" };
 
 type Props = ComponentProps<"div"> & {
   animated?: boolean;
@@ -27,6 +28,7 @@ type Props = ComponentProps<"div"> & {
 const TABLE_ROWS = Array.from({ length: 18 }, (_, index) => index);
 const TABLE_HEADERS = Array.from({ length: 4 }, (_, index) => index);
 const TABLE_COLUMNS = Array.from({ length: 3 }, (_, index) => index);
+const PHONE_ROWS = Array.from({ length: 12 }, (_, index) => index);
 const CARD_ROWS = Array.from({ length: 4 }, (_, index) => index);
 const BOARD_COLUMNS = Array.from({ length: 3 }, (_, index) => index);
 const BOARD_CARDS = Array.from({ length: 3 }, (_, index) => index);
@@ -64,11 +66,46 @@ function CardBodySkeleton({
   );
 }
 
+function PhoneRowsSkeleton({ animated, member }: { animated: boolean; member: boolean }) {
+  return (
+    <div
+      className="h-full min-h-0 divide-y divide-border overflow-auto border-b border-border sm:hidden"
+      data-skeleton-scroll-owner="rows"
+    >
+      {PHONE_ROWS.map((row) => (
+        <div key={row} className="space-y-1 px-4 py-3" data-skeleton-group={row % 4}>
+          <div className={cn("flex items-center justify-between gap-3", member ? "h-9" : "h-5")}>
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              {member && <Shape animated={animated} className="size-6 shrink-0 rounded-md" motionPhase={1} />}
+
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <Shape breathe animated={animated} className="h-3 w-3/5" motionPhase={1} />
+
+                {member && <Shape animated={animated} className="h-2.5 w-4/5" motionPhase={2} />}
+              </div>
+            </div>
+
+            <Shape animated={animated} className="h-5 w-14 shrink-0 rounded-full" motionPhase={2} />
+          </div>
+
+          <div className="flex h-4 items-center gap-3">
+            <Shape animated={animated} className="h-2.5 w-24" motionPhase={2} />
+
+            <Shape animated={animated} className="h-2.5 w-20" motionPhase={3} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function TableSkeleton({
   animated,
+  className,
   variant,
 }: {
   animated: boolean;
+  className?: string;
   variant: "contact" | "entity" | "member" | "plain";
 }) {
   const hasSelection = variant === "contact" || variant === "entity";
@@ -79,7 +116,7 @@ function TableSkeleton({
     : "grid-cols-[minmax(12rem,2fr)_repeat(3,minmax(7rem,1fr))]";
 
   return (
-    <div className="h-full min-h-0 overflow-auto" data-skeleton-scroll-owner="table">
+    <div className={cn("h-full min-h-0 overflow-auto", className)} data-skeleton-scroll-owner="table">
       <div className="min-w-[48rem]">
         <div className={cn("grid h-8 items-center border-b", columns)}>
           {hasSelection && (
@@ -163,20 +200,22 @@ function BoardSkeleton({ animated, identity }: { animated: boolean; identity: "a
   );
 }
 
-function CalendarSkeleton({ animated }: { animated: boolean }) {
+function CalendarSkeleton({ animated, toolbar }: { animated: boolean; toolbar: boolean }) {
   return (
     <div className="flex h-full min-h-0 flex-col" data-skeleton-scroll-owner="calendar">
-      <div className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-        <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
+      {toolbar && (
+        <div data-skeleton-toolbar className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
+          <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
 
-        <Shape animated={animated} className="h-8 w-16 rounded-md" motionPhase={1} />
+          <Shape animated={animated} className="h-8 w-16 rounded-md" motionPhase={1} />
 
-        <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
+          <Shape animated={animated} className="size-8 rounded-md" motionPhase={1} />
 
-        <Shape breathe animated={animated} className="ml-2 h-3.5 w-32" motionPhase={2} />
+          <Shape breathe animated={animated} className="ml-2 h-3.5 w-32" motionPhase={2} />
 
-        <Shape animated={animated} className="ml-auto hidden h-8 w-56 rounded-lg sm:block" motionPhase={3} />
-      </div>
+          <Shape animated={animated} className="ml-auto hidden h-8 w-56 rounded-lg sm:block" motionPhase={3} />
+        </div>
+      )}
 
       <div className="grid shrink-0 grid-cols-7 border-b">
         {CALENDAR_WEEKDAYS.map((day) => (
@@ -239,11 +278,19 @@ export function DataViewSkeleton({ animated = true, className, spec, ...props }:
     >
       <div className="min-h-0 flex-1">
         {spec.view === "table" ? (
-          <TableSkeleton animated={animated} variant={spec.tableVariant} />
+          <>
+            {spec.phoneRows && <PhoneRowsSkeleton animated={animated} member={spec.tableVariant === "member"} />}
+
+            <TableSkeleton
+              animated={animated}
+              className={spec.phoneRows ? "max-sm:hidden" : undefined}
+              variant={spec.tableVariant}
+            />
+          </>
         ) : spec.view === "board" ? (
           <BoardSkeleton animated={animated} identity={spec.identity} />
         ) : (
-          <CalendarSkeleton animated={animated} />
+          <CalendarSkeleton animated={animated} toolbar={spec.toolbar ?? true} />
         )}
       </div>
 

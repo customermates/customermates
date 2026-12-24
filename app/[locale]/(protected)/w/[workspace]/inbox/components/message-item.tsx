@@ -119,7 +119,7 @@ export const MessageItem = observer(({ message, accountOwner, senderAvatarUrl, i
     <div className={cn("flex gap-2 px-4 py-2", isOutbound ? "flex-row-reverse" : "flex-row")}>
       <button
         aria-label={t("Inbox.settings.title")}
-        className="focus-visible:ring-ring/50 shrink-0 self-end rounded-lg outline-none focus-visible:ring-[3px]"
+        className="shrink-0 self-end rounded-lg"
         type="button"
         onClick={() => threadParticipantsStore.setOpen(true)}
       >

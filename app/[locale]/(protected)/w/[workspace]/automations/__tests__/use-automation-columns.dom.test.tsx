@@ -1,23 +1,28 @@
+import type { CellContext } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 import type { AutomationListItemDto } from "@/features/automation-rules/automations-list.schema";
+import type { AutomationsStore } from "../components/automations.store";
 
+import { flexRender } from "@tanstack/react-table";
+import { observable, runInAction } from "mobx";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string, values?: { count?: number; name?: string }) =>
+const intl = vi.hoisted(() => ({
+  t: (key: string, values?: { count?: number; name?: string }) =>
     values?.count !== undefined ? `${key}:${values.count}` : values?.name ? `${key}:${values.name}` : key,
-}));
-vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
-  useHydratedIntlStore: () => ({
+  store: {
     formatRelativeTime: () => "just now",
     formatNumericalShortDateTime: () => "16 Nov",
     formatTime: () => "08:00",
     resolvedFormattingLanguageTag: "en",
-  }),
+  },
 }));
+
+vi.mock("next-intl", () => ({ useTranslations: () => intl.t }));
+vi.mock("@/core/stores/use-hydrated-intl-store", () => ({ useHydratedIntlStore: () => intl.store }));
 vi.mock("@/components/chip/app-chip", () => ({
   AppChip: ({ children, variant }: { children: ReactNode; variant?: string }) => (
     <span data-chip={variant}>{children}</span>
@@ -71,30 +76,27 @@ function item(overrides: Partial<AutomationListItemDto> = {}): AutomationListIte
 let container: HTMLDivElement;
 let root: Root;
 
+const MODEL = { lists: [], relationships: [] };
+const allowed = () => true;
+const refused = () => false;
+
+const listStore = () => ({ pending: observable.set<string>(), toggle: vi.fn(() => Promise.resolve()) });
+
 function Row({
   entry,
-  onToggle,
-  canToggle = true,
-  pendingId = null,
+  store = listStore(),
+  canToggle = allowed,
 }: {
   entry: AutomationListItemDto;
-  onToggle: (item: AutomationListItemDto, enabled: boolean) => void;
-  canToggle?: boolean;
-  pendingId?: string | null;
+  store?: ReturnType<typeof listStore>;
+  canToggle?: () => boolean;
 }) {
-  const columns = useAutomationColumns({
-    model: { lists: [], relationships: [] },
-    pendingId,
-    canToggle: () => canToggle,
-    onToggle,
-  });
+  const columns = useAutomationColumns({ model: MODEL, store: store as unknown as AutomationsStore, canToggle });
   return (
     <div>
       {columns.map((column) => (
         <div key={String(column.id)} data-column={column.id}>
-          {typeof column.cell === "function"
-            ? (column.cell as (context: unknown) => ReactNode)({ row: { original: entry } })
-            : null}
+          {flexRender(column.cell, { row: { original: entry } } as CellContext<AutomationListItemDto, unknown>)}
         </div>
       ))}
     </div>
@@ -106,6 +108,12 @@ function render(props: Parameters<typeof Row>[0]) {
 }
 
 const cell = (id: string) => container.querySelector(`[data-column="${id}"]`);
+
+function switchOf(): HTMLButtonElement {
+  const control = container.querySelector<HTMLButtonElement>("[data-automation-switch]");
+  if (!control) throw new Error("The row has no switch");
+  return control;
+}
 
 beforeEach(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -121,7 +129,7 @@ afterEach(() => {
 
 describe("automation list columns", () => {
   it("shows how it starts, its steps, what it runs on, the last run, the runs of 30 days and the owner", () => {
-    render({ entry: item(), onToggle: vi.fn() });
+    render({ entry: item() });
 
     expect(cell("name")?.textContent).toBe("Follow up");
     expect(cell("starts")?.textContent).toBe("A deal is updated");
@@ -138,10 +146,7 @@ describe("automation list columns", () => {
   });
 
   it("shows a scheduled Mate automation like any other, starting on a schedule", () => {
-    render({
-      entry: item({ kind: "routine", runsOn: "mate", lastRunAt: null, lastRunStatus: null }),
-      onToggle: vi.fn(),
-    });
+    render({ entry: item({ kind: "routine", runsOn: "mate", lastRunAt: null, lastRunStatus: null }) });
 
     expect(container.textContent).not.toContain("Automations.kind.routine");
     expect(cell("starts")?.textContent).toBe("Weekdays at 08:30");
@@ -155,36 +160,52 @@ describe("automation list columns", () => {
   });
 
   it("says a rule has not run yet", () => {
-    render({ entry: item({ lastRunAt: null, lastRunStatus: null }), onToggle: vi.fn() });
+    render({ entry: item({ lastRunAt: null, lastRunStatus: null }) });
 
     expect(cell("lastRunAt")?.textContent).toBe("Automations.neverRun");
   });
 
   it("switches a row off and on from the list without opening it", () => {
-    const onToggle = vi.fn();
+    const store = listStore();
     const entry = item();
-    render({ entry, onToggle });
-    const rowClick = vi.fn();
-    container.addEventListener("click", rowClick);
-    const control = container.querySelector<HTMLButtonElement>(`[data-automation-switch="${entry.id}"]`);
+    render({ entry, store });
 
-    expect(control?.getAttribute("aria-checked")).toBe("true");
-    act(() => control?.click());
+    expect(switchOf().getAttribute("aria-checked")).toBe("true");
+    act(() => switchOf().click());
 
-    expect(onToggle).toHaveBeenCalledWith(entry, false);
+    expect(store.toggle).toHaveBeenCalledWith(entry, false);
     expect(cell("enabled")?.textContent).toContain("Automations.builder.active");
   });
 
-  it("shows a paused row with its plan note and disables the switch while it saves or when not allowed", () => {
-    const paused = item({ enabled: false, disabledReason: "planPaused" });
-    render({ entry: paused, onToggle: vi.fn(), canToggle: false });
+  it("shows a paused row with its plan note and disables the switch when not allowed", () => {
+    render({ entry: item({ enabled: false, disabledReason: "planPaused" }), canToggle: refused });
 
     expect(cell("enabled")?.textContent).toContain("Automations.builder.paused");
     expect(cell("enabled")?.textContent).toContain("RoutineModal.planPaused");
-    expect(container.querySelector<HTMLButtonElement>("[data-automation-switch]")?.disabled).toBe(true);
+    expect(switchOf().disabled).toBe(true);
+  });
 
-    render({ entry: item(), onToggle: vi.fn(), pendingId: "20000000-0000-4000-8000-000000000001" });
-    expect(container.querySelector<HTMLButtonElement>("[data-automation-switch]")?.disabled).toBe(true);
+  it("keeps the same switch with its focus while a change is saved, and ignores a press meanwhile", () => {
+    const store = listStore();
+    const entry = item();
+    render({ entry, store });
+    const control = switchOf();
+    act(() => control.focus());
+
+    act(() => void runInAction(() => store.pending.add(entry.id)));
+    expect(control.disabled).toBe(false);
+    expect(control.getAttribute("aria-disabled")).toBe("true");
+    act(() => control.click());
+    expect(store.toggle).not.toHaveBeenCalled();
+
+    const paused = item({ enabled: false });
+    render({ entry: paused, store });
+    act(() => runInAction(() => store.pending.clear()));
+    expect(switchOf()).toBe(control);
+    expect(document.activeElement).toBe(control);
+    expect(control.getAttribute("aria-disabled")).toBeNull();
+    act(() => control.click());
+    expect(store.toggle).toHaveBeenCalledWith(paused, true);
   });
 });
 

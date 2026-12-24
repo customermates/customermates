@@ -17,11 +17,13 @@ export function AddressValue({
   action,
   locale,
   wrap,
+  inChip,
 }: {
   address: RecordAddress;
   action: ContactClickAction;
   locale: string;
   wrap: boolean;
+  inChip: boolean;
 }) {
   const t = useTranslations();
   const lines = useRecordAddressLines(address, wrap);
@@ -36,6 +38,7 @@ export function AddressValue({
     >
       <ContactValue
         action={action}
+        inChip={inChip}
         kind="address"
         label={lines ? [...lines, ...(country ? [country] : [])].join("\n") : text}
         value={text}

@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 
 import { orderAppModalActions, type AppModalActionProps } from "@/components/modal/app-modal-action";
 import { menuAnchors } from "@/components/shared/top-bar-anchor";
+import { TOP_BAR_LABEL_CLASS } from "@/components/shared/top-bar-label";
 import {
   TopBarCount,
   TopBarMark,
@@ -20,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { cn } from "@/core/utils/cn";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { IntlLink } from "@/i18n/navigation";
 
@@ -101,7 +103,7 @@ export function TopBarActionButton({ action }: { action: AppModalActionProps }) 
     <Tooltip key={disabled ? "disabled" : "enabled"}>
       <TooltipTrigger asChild>
         {disabled ? (
-          <span aria-disabled="true" aria-label={label} className="inline-flex" role="button" tabIndex={0}>
+          <span aria-disabled="true" aria-label={label} className="inline-flex rounded-md" role="button" tabIndex={0}>
             {control}
           </span>
         ) : (
@@ -114,21 +116,41 @@ export function TopBarActionButton({ action }: { action: AppModalActionProps }) 
   );
 }
 
+function TopBarMainButton({ action }: { action: AppModalActionProps }) {
+  const { anchorId, icon, label } = action;
+  if (action.href !== undefined)
+    return <TopBarPrimaryButton anchorId={anchorId} href={action.href} icon={icon} label={label} />;
+  const { busy, disabled, onClick } = action;
+  return (
+    <TopBarPrimaryButton
+      anchorId={anchorId}
+      disabled={disabled || busy}
+      icon={icon}
+      label={label}
+      onClick={() => runUserAction(onClick)}
+    />
+  );
+}
+
 export function TopBarActionButtons({ actions, main }: { actions: readonly AppModalActionProps[]; main?: string }) {
   const isMobile = useIsMobile();
   const ordered = orderAppModalActions(actions);
-  if (!isMobile || ordered.length <= 2)
-    return ordered.map((action) => <TopBarActionButton key={action.id} action={action} />);
+  const button = (action: AppModalActionProps) =>
+    action.id === main ? (
+      <TopBarMainButton key={action.id} action={action} />
+    ) : (
+      <TopBarActionButton key={action.id} action={action} />
+    );
+  if (!isMobile || ordered.length <= 2) return ordered.map(button);
 
   const shown = ordered.find((action) => action.id === main) ?? ordered[0];
   const rows = ordered.filter((action) => action !== shown);
-  const button = <TopBarActionButton key={shown.id} action={shown} />;
   const more = (
     <TopBarMoreButton key="more" rows={rows}>
       <TopBarMenuRows actions={rows} />
     </TopBarMoreButton>
   );
-  return shown === ordered[0] ? [button, more] : [more, button];
+  return shown === ordered[0] ? [button(shown), more] : [more, button(shown)];
 }
 
 export function TopBarPrimaryButton({
@@ -153,7 +175,7 @@ export function TopBarPrimaryButton({
     <>
       {leading ?? <Icon aria-hidden className="size-3.5" />}
 
-      <span className="hidden sm:inline">{label}</span>
+      <span className={cn("max-w-64 truncate", TOP_BAR_LABEL_CLASS)}>{label}</span>
 
       {count ? <TopBarCount count={count} /> : null}
     </>
@@ -241,7 +263,7 @@ export function TopBarMenuButton({
         >
           <ActiveIcon aria-hidden className={busy ? "size-4 animate-spin" : primary ? "size-3.5" : "size-4"} />
 
-          {primary && <span className="hidden sm:inline">{label}</span>}
+          {primary && <span className={TOP_BAR_LABEL_CLASS}>{label}</span>}
 
           {marked && <TopBarMark className="absolute -right-0.5 -top-0.5" />}
         </Button>

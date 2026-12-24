@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AiClientLogo } from "@/components/ai-connection/ai-client-logo";
 import { AppLink } from "@/components/shared/app-link";
 import { ProviderMark } from "@/components/marketing/visuals/native-visual-primitives";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
 
@@ -259,9 +260,10 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
         appearance="unstyled"
         aria-current={linkActive ? "page" : undefined}
         className={cn(
-          "group/link flex gap-2 rounded-md px-2 text-[13px] leading-none outline-none transition-colors duration-150 hover:bg-foreground/[0.05] hover:text-foreground focus-visible:bg-foreground/[0.05] focus-visible:text-foreground motion-reduce:transition-none",
+          "group/link flex gap-2 rounded-md px-2 text-[13px] leading-none transition-colors duration-150 hover:bg-foreground/[0.05] hover:text-foreground focus-visible:bg-foreground/[0.05] focus-visible:text-foreground motion-reduce:transition-none",
           tall ? "h-9 items-center" : "h-[30px] items-center",
           linkActive ? "bg-foreground/[0.05] text-foreground" : "text-subdued",
+          FOCUS_EDGE_CLASS,
         )}
         data-public-nav-link={link.href}
         href={link.href}
@@ -287,8 +289,9 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
         appearance="unstyled"
         aria-current={linkActive ? "page" : undefined}
         className={cn(
-          "group/link flex items-start gap-3 rounded-lg p-2.5 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.04] motion-reduce:transition-none",
+          "group/link flex items-start gap-3 rounded-lg p-2.5 transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.04] motion-reduce:transition-none",
           linkActive && "bg-foreground/[0.04]",
+          FOCUS_EDGE_CLASS,
         )}
         data-public-nav-link={link.href}
         href={link.href}
@@ -400,7 +403,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
         <AppLink
           external
           appearance="unstyled"
-          className="mx-1.5 inline-flex w-fit items-center gap-1 rounded-sm text-[13px] leading-5 font-medium text-subdued outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
+          className="mx-1.5 inline-flex w-fit items-center gap-1 rounded-sm text-[13px] leading-5 font-medium text-subdued transition-colors duration-150 hover:text-foreground focus-visible:text-foreground motion-reduce:transition-none"
           data-public-nav-example={preview.exampleHref}
           href={preview.exampleHref}
           prefetch={false}
@@ -494,8 +497,9 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
                     aria-controls="public-nav-popover"
                     aria-expanded={expanded}
                     className={cn(
-                      "group flex h-8 items-center gap-1 rounded-full px-3 text-[13px] font-medium outline-none transition-[background-color,color,box-shadow] duration-200 hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+                      "group flex h-8 items-center gap-1 rounded-full px-3 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 hover:bg-foreground/[0.06] hover:text-foreground motion-reduce:transition-none",
                       active || expanded ? "bg-foreground/[0.07] text-foreground" : "text-subdued",
+                      FOCUS_EDGE_CLASS,
                     )}
                     data-public-nav-active={active ? "true" : undefined}
                     data-public-nav-trigger={group.id}
@@ -560,6 +564,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
                   className={cn(
                     "flex h-8 items-center rounded-full px-3 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 hover:bg-foreground/[0.06] hover:text-foreground focus-visible:bg-foreground/[0.06] motion-reduce:transition-none",
                     isPathActive(pathname, "/templates") ? "bg-foreground/[0.07] text-foreground" : "text-subdued",
+                    FOCUS_EDGE_CLASS,
                   )}
                   href="/templates"
                   onNavigate={navigate}
@@ -576,6 +581,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
                 className={cn(
                   "flex h-8 items-center rounded-full px-3 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 hover:bg-foreground/[0.06] hover:text-foreground focus-visible:bg-foreground/[0.06] motion-reduce:transition-none",
                   isCurrentPage(pathname, "/pricing") ? "bg-foreground/[0.07] text-foreground" : "text-subdued",
+                  FOCUS_EDGE_CLASS,
                 )}
                 href="/pricing"
                 onNavigate={navigate}
@@ -612,6 +618,7 @@ export function PublicNavbarMenu({ ariaLabel, groups, onNavigate, pathname, pric
             }}
             onMouseEnter={cancelScheduledClose}
             onMouseLeave={scheduleClose}
+            onOpenAutoFocus={(event) => event.preventDefault()}
             onPointerDown={() => {
               keyboardNavigationRef.current = false;
             }}

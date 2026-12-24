@@ -1003,20 +1003,24 @@
   },
   "ApiKeyModal": {
     "addDescription": "Create a key for your own integration, or choose an AI client for guided setup.",
-    "addTitle": "Add an API key",
     "backToOptions": "All API key options",
     "expiresIn": "Expires in",
     "expiresInPlaceholder": "Never expires",
     "keyCreated": "API key created successfully",
     "keyWarning": "Make sure to copy this key now. You won't be able to see it again. The key should only be used with caution because others could impersonate you if the key gets lost.",
+    "newTitle": "New API key",
     "quickDescription": "Pick the AI you use and we'll show only the setup it needs.",
     "quickTitle": "Quick connections",
     "standardDescription": "Choose a name and an optional expiration date.",
     "standardTitle": "Standard API key",
-    "title": "Create API Key"
+    "title": "API key"
   },
   "ApiKeysCard": {
     "unnamed": "Unnamed"
+  },
+  "AuditLog": {
+    "emptyBody": "Every change to records, settings and the data model appears here, with who made it and when.",
+    "emptyTitle": "No changes yet"
   },
   "AuthMethods": {
     "magicLink": {
@@ -1228,7 +1232,6 @@
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "When an incoming webhook delivers data"
     },
-    "title": "Automations",
     "trigger": {
       "bookingChanged": "A booking is cancelled or rescheduled",
       "dateReached": "A date is reached",
@@ -1569,7 +1572,6 @@
     "demoNote": "This is the demo workspace: you can look at booking pages, but changes are not saved.",
     "description": "A booking page lets anyone book a meeting in your connected calendar without an account. Visitors see your free times, and each booking creates the calendar event, the person and a record in your CRM.",
     "edit": "Edit",
-    "editTitle": "Edit booking page",
     "empty": "No booking pages yet",
     "fields": {
       "buffer": "Buffer between meetings",
@@ -1641,6 +1643,7 @@
     "roundRobinHint": "A time is offered when at least one host is free. Each booking goes to the free host with the fewest upcoming bookings, into that host's connected calendar. You always host as well.",
     "saved": "Booking page saved",
     "selfHostedNote": "Booking pages use the hosted calendar connection and are not available when self-hosting.",
+    "title": "Booking page",
     "today": "Today",
     "tomorrow": "Tomorrow",
     "unavailableField": "Field no longer available",
@@ -1706,8 +1709,6 @@
       "suggestions": "Suggestions"
     },
     "labels": {
-      "addRole": "Add role",
-      "addWebhook": "Add webhook",
       "connect": {
         "claude": "Connect Claude",
         "cursor": "Connect Cursor",
@@ -1725,7 +1726,6 @@
         "whatsapp": "Connect WhatsApp"
       },
       "connectChannel": "Connect a channel",
-      "createApiKey": "Create API key",
       "switchWorkspace": "Switch workspace…",
       "themeDark": "Switch to dark theme",
       "themeLight": "Switch to light theme",
@@ -1743,8 +1743,8 @@
     "resolving": "Finding the best match…",
     "synonyms": {
       "action": {
-        "add": "new, create, new record",
-        "createWorkspace": "new workspace, add workspace, new company, start a workspace",
+        "add": "add, create, add a record",
+        "createWorkspace": "create workspace, add workspace, new company, start a workspace",
         "inviteMembers": "add user, invite colleague, team",
         "sendFeedback": "report a problem, suggestion, contact support",
         "shortcuts": "hotkeys, keys, keyboard",
@@ -1771,7 +1771,7 @@
       "setting": {
         "apiKeys": {
           "claude": "Claude, Anthropic, Claude Code, Claude Desktop, MCP, connector, AI",
-          "create": "new API key, generate token",
+          "create": "create API key, generate token",
           "cursor": "Cursor, MCP, connector, AI, editor",
           "gemini": "Gemini, Google Gemini, Gemini CLI, MCP, connector, AI",
           "openai": "ChatGPT, Codex, OpenAI, MCP, connector, AI"
@@ -1798,10 +1798,10 @@
           "theme": "appearance, dark mode, light mode, colors"
         },
         "roles": {
-          "create": "new role, permission set"
+          "create": "add role, permission set"
         },
         "webhooks": {
-          "create": "new webhook"
+          "create": "add webhook"
         }
       },
       "settings": {
@@ -1941,7 +1941,6 @@
     "emptyState": {
       "body": "Get started by adding your first {singular}.",
       "clearFilters": "Clear filters",
-      "cta": "Add your first {singular}",
       "dashboardBody": "Widgets appear here as you add data.",
       "dashboardNoListsBody": "Your workspace has no lists yet. Create a list to start adding records and widgets.",
       "dashboardTitle": "Nothing to show yet",
@@ -2743,12 +2742,10 @@
     "description": "Share this link with users you want to invite to your company.",
     "expiresAt": "Expires on {date}.",
     "generating": "Generating link...",
-    "label": "Invitation link",
-    "title": "Invite User"
+    "label": "Invitation link"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "You can edit your own user account in your <settingsLink>settings</settingsLink>.",
-    "title": "User"
+    "activeUserWarning": "You can edit your own user account in your <settingsLink>settings</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "{competitor} alternative"
@@ -2950,7 +2947,6 @@
         "lastUsed": "Last used",
         "name": "Name"
       },
-      "create": "Create key",
       "created": "Created {date}",
       "createHint": "For Zapier, n8n, Make or your own scripts",
       "description": "For your own scripts and tools like Zapier.",
@@ -3015,7 +3011,7 @@
   "CreatePalette": {
     "add": {
       "createListDescription": "Start blank or from a template",
-      "placeholder": "Search what to add"
+      "placeholder": "Search what to create"
     },
     "automation": {
       "agent": "Agent",
@@ -3093,7 +3089,7 @@
         "change": "Choose another widget",
         "description": "Pick a format and choose the data yourself.",
         "scratchTitle": "Start from scratch",
-        "title": "Choose a Widget"
+        "title": "Choose a widget"
       },
       "preview": {
         "incomplete": "Complete the data settings to see a preview.",
@@ -3920,13 +3916,11 @@
     "youPrefix": "You:"
   },
   "IncomingWebhooks": {
-    "add": "Add incoming webhook",
     "addRow": "Add field",
     "clearSecret": "Remove the signing secret",
     "deleted": "Incoming webhook deleted",
     "deliveries": "Deliveries",
     "deliveriesTitle": "Deliveries of {name}",
-    "editTitle": "Edit incoming webhook",
     "emptyBody": "Create an endpoint for a list, map the fields of the JSON body and paste the address into the other system.",
     "emptyTitle": "No incoming webhooks yet",
     "enabled": "Accepting requests",
@@ -3969,6 +3963,7 @@
     "signatureHelp": "With a signing secret, every request must send t=…,v1=… in this header: the Unix time in seconds and the hex HMAC-SHA256 of that time, a dot and the raw body. Requests signed more than 5 minutes before or after the server time are refused, and so are bodies larger than 256 KB.",
     "signingSecret": "Signing secret (optional)",
     "test": "Save and test with the sample",
+    "title": "Incoming webhook",
     "trial": "Try it with a sample",
     "url": "Secret address",
     "urlAfterSave": "The secret address appears after you save."
@@ -4006,7 +4001,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Add a record or list",
+      "add": "New record or list",
       "askMate": "Ask Mate",
       "close": "Close the topmost dialog or drawer",
       "goConfigure": "Data model",
@@ -4202,7 +4197,6 @@
     "title": "Follow up from LinkedIn and email"
   },
   "NavigationBar": {
-    "addEntity": "Add {entity}",
     "addPickerTitle": "Create new…",
     "affiliate": "Affiliate Program",
     "automations": "Automations",
@@ -4211,6 +4205,7 @@
     "docs": "Documentation",
     "features": "Features",
     "inbox": "Inbox",
+    "new": "New",
     "notifications": "Notifications",
     "operator": "Operator Console",
     "overview": "Overview",
@@ -5000,6 +4995,8 @@
     "connectCalendar": "Connect a calendar",
     "createSubscription": "Create subscription URL",
     "download": "Download .ics",
+    "emptyBody": "A date source is a date field of a list, such as the due date of your tasks: every record with that date appears here.",
+    "emptyTitle": "Your calendar is still empty",
     "endDate": "End date",
     "entryCount": "{count, plural, one {# entry} other {# entries}}",
     "event": "Event",
@@ -5701,7 +5698,7 @@
     "constant": "Fixed value",
     "contactFullName": "Name",
     "createdAt": "Created at",
-    "createList": "Create list",
+    "createList": "New list",
     "createSublist": "New sub-list of {list}",
     "currency": "Currency",
     "decimalPlaces": "Decimal places",
@@ -5945,7 +5942,7 @@
     "multipleValues": "Allow several values",
     "name": "Name",
     "nameRequired": "Enter a name.",
-    "newRecord": "New record",
+    "newRecord": "New {type}",
     "no": "No",
     "noGrouping": "No grouping",
     "noLinkedRecords": "No linked records",
@@ -6234,6 +6231,7 @@
     "dataModelNote": "Create and change lists, fields and relationships in Data model.",
     "edit": "Edit",
     "manageAccess": "Manage",
+    "newTitle": "New role",
     "ownRoleAlert": "This role is assigned to you and cannot be edited. Ask another administrator to change it.",
     "readAccess": "Read access",
     "readAll": "All",
@@ -7139,7 +7137,7 @@
     "resend": "Resend",
     "responseMessage": "Response Message",
     "statusCode": "Status Code",
-    "title": "Event Details",
+    "title": "Event details",
     "url": "URL"
   },
   "WebhookModal": {
@@ -7149,6 +7147,7 @@
     "disabled": "Disabled",
     "enabled": "Enabled",
     "headersDescription": "Optional headers sent with every delivery, one per line as Name: value. Use them for receivers that require their own authentication. Content-Type and the signature header cannot be overridden.",
+    "newTitle": "New webhook",
     "ownerHelp": "Every webhook has an owner, at first the member who created it. Every delivery follows the owner’s current access, and the webhook pauses when the owner leaves the workspace or loses access.",
     "paused": "Paused",
     "pausedOwnerAccessLost": "This webhook was paused because its owner can no longer read the data of one of its events. Turn it back on to take it over: deliveries then follow your access.",
@@ -7469,6 +7468,7 @@
     "memberCount": "{count, plural, one {# member} other {# members}}",
     "nameDescription": "Everyone in this workspace sees this name in the workspace menu.",
     "nameLabel": "Workspace name",
+    "newTitle": "New workspace",
     "noPlan": "No plan",
     "publicLinks": {
       "activeCount": "{count, plural, =0 {No public link is active} one {# public link is active} other {# public links are active}}",

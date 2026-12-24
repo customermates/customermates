@@ -56,7 +56,7 @@ export const WorkspaceSwitcherItems = observer(({ onSwitch, onCreate }: Props) =
         <DropdownMenuItem id="workspace-menu-create" onSelect={onCreate}>
           <Plus />
 
-          <span>{t("Workspaces.create")}</span>
+          <span>{t("Workspaces.newTitle")}</span>
         </DropdownMenuItem>
       ) : null}
     </>

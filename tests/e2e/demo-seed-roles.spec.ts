@@ -50,7 +50,7 @@ async function expectSidebarLists(page: Page, visible: string[]) {
 async function expectReadOnlyConfigure(page: Page) {
   await page.goto(appPath(DEMO_SLUG, "/configure"));
   await expect(page.getByRole("button", { name: "Zoom in", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Add", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "New list", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Add to / })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Configure actions", exact: true })).toHaveCount(0);
 }

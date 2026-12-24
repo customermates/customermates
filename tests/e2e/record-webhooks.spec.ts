@@ -1,7 +1,7 @@
 import { setPaletteText, expectPaletteText } from "./filter-palette";
 import { addFromConfigure, openConfigure } from "./configure";
 import { test, expect, collectPageErrors } from "./fixtures";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, recordRows } from "./record-rows";
 import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
 import { companyPath, companyUrlPattern } from "./app-paths";
@@ -30,6 +30,7 @@ test("keeps migrated multi-type webhook sources when editing delivery settings",
   await page.goto(companyPath(companyId, "/settings/webhooks"));
   await page.getByRole("button", { name: url, exact: true }).click();
   const modal = page.getByRole("dialog");
+  await expect(modal).toHaveAccessibleName(url);
   await expect(modal.getByText(/Services · Record updated/)).toBeVisible();
   await expect(modal.getByText(/Deals · Record updated/)).toBeVisible();
   await modal.locator("#webhook-modal-description").fill("Retained migration sources");
@@ -127,9 +128,9 @@ test("labels migrated legacy webhook deliveries without missing translations", a
     [randomUUID(), url, companyId, randomUUID()],
   );
   await page.goto(companyPath(companyId, "/settings/webhook-deliveries"));
-  const legacyRow = page.getByRole("row").filter({ hasText: "Contact created (legacy)" });
+  const legacyRow = recordRows(page).filter({ hasText: "Contact created (legacy)" });
   await expect(legacyRow).toHaveCount(1);
-  await expect(page.getByRole("row").filter({ hasText: "acme.widget.synced" })).toHaveCount(1);
+  await expect(recordRows(page).filter({ hasText: "acme.widget.synced" })).toHaveCount(1);
   await expect(page.getByText(/Common\.events\./)).toHaveCount(0);
   await legacyRow.getByRole("button", { name: url, exact: true }).click();
   const modal = page.getByRole("dialog");

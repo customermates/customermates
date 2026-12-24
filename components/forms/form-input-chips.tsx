@@ -9,6 +9,7 @@ import { XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { FOCUS_EDGE_CLASS, FOCUS_FRAME_CLASS } from "@/components/ui/focus-line";
 import { FormLabel } from "./form-label";
 import { cn } from "@/core/utils/cn";
 import { fieldDescribedBy } from "./field-ids";
@@ -160,12 +161,12 @@ export const FormInputChips = observer(
           aria-readonly={isReadOnly && !hasInteractiveChips ? true : undefined}
           className={cn(
             "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-input bg-input-background px-2 py-1 text-sm shadow-xs",
-            "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+            FOCUS_EDGE_CLASS,
+            FOCUS_FRAME_CLASS,
             className,
             isReadOnly && "cursor-[inherit]",
             isDisabled && "cursor-not-allowed",
-            hasError &&
-              "border-destructive focus-within:border-destructive ring-destructive/20 focus-within:ring-destructive/20",
+            hasError && "border-destructive",
           )}
           id={isReadOnly ? domId : undefined}
           role={isReadOnly ? (hasInteractiveChips ? "group" : "textbox") : undefined}
@@ -201,7 +202,7 @@ export const FormInputChips = observer(
               return (
                 <span
                   key={`${item}-${index}`}
-                  className="cursor-pointer rounded-md outline-none focus-visible:ring-[2px] focus-visible:ring-ring/70 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+                  className={cn("cursor-pointer rounded-md", FOCUS_EDGE_CLASS)}
                   role="button"
                   tabIndex={0}
                   onClick={(e) => {

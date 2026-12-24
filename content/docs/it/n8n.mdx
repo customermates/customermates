@@ -17,7 +17,7 @@ n8n è adatto quando il team preferisce i flussi visuali al codice, quando gli e
 Copia l’URL che genera.
 </Step>
 <Step title="Iscriviti in Customermates">
-Apri [Webhook](app:settings/webhooks), fai clic su [Aggiungi](app:settings/webhooks?focus=add) e incolla l’URL. In **Eventi** seleziona **Record creato**, **Record aggiornato** o **Record spostato nel cestino**, poi scegli la lista e gli eventuali filtri da osservare. Aggiungi un **Segreto** e fai clic su **Salva**. Per creare un webhook serve **Crea** su **API e webhook**.
+Apri [Webhook](app:settings/webhooks), fai clic su [Nuovo webhook](app:settings/webhooks?focus=add) e incolla l’URL. In **Eventi** seleziona **Record creato**, **Record aggiornato** o **Record spostato nel cestino**, poi scegli la lista e gli eventuali filtri da osservare. Aggiungi un **Segreto** e fai clic su **Salva**. Per creare un webhook serve **Crea** su **API e webhook**.
 </Step>
 <Step title="Gestisci il payload">
 Verifica la firma, poi usa l’ID dell’evento e il riferimento stabile `typeId`/`recordId` del payload dell’evento sul record nei passaggi successivi.
@@ -72,7 +72,7 @@ Il trigger di pianificazione di n8n, insieme all’API dei record, può trovare 
 
 ## Come funziona l’autenticazione? [#how-does-authentication-work]
 
-Apri [Chiavi API e connettori](app:settings/api-keys) e crea una chiave con [Aggiungi](app:settings/api-keys?focus=generate). Salvala come credenziale **Header Auth** di n8n con il nome `x-api-key` e riutilizza quella credenziale in tutti i nodi. La chiave agisce con i permessi del suo proprietario. Una chiave errata, scaduta o eliminata genera un errore di autenticazione, e una chiave il cui proprietario è inattivo non può agire. Vedi [Chiavi API](/docs/api-keys).
+Apri [Chiavi API e connettori](app:settings/api-keys) e crea una chiave con [Nuova chiave API](app:settings/api-keys?focus=generate). Salvala come credenziale **Header Auth** di n8n con il nome `x-api-key` e riutilizza quella credenziale in tutti i nodi. La chiave agisce con i permessi del suo proprietario. Una chiave errata, scaduta o eliminata genera un errore di autenticazione, e una chiave il cui proprietario è inattivo non può agire. Vedi [Chiavi API](/docs/api-keys).
 
 ## Quali sono i problemi più comuni? [#what-are-the-common-gotchas]
 

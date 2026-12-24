@@ -30,7 +30,7 @@ export const HorizontalBarChartWithLabels = observer(({ currency, chartData, rev
   return (
     <div
       aria-hidden={rows.some((row) => row.onSelect) ? undefined : true}
-      className="h-full min-h-0 overflow-y-auto pr-1"
+      className="-m-1 h-[calc(100%+0.5rem)] min-h-0 overflow-y-auto p-1 pr-2"
       data-slot="widget-bar-list"
     >
       <ul className="flex flex-col gap-3">
@@ -38,16 +38,12 @@ export const HorizontalBarChartWithLabels = observer(({ currency, chartData, rev
           const value = row.formattedValue ?? formatValue(row.value);
           const width = (Math.abs(row.value) / range) * 100;
           const start = row.value < 0 ? zero - width : zero;
-          const action = chartPointAction(row);
           return (
             <Tooltip key={`${index}:${row.label}`}>
               <TooltipTrigger asChild>
                 <li
-                  {...action}
-                  className={cn(
-                    "min-w-0 space-y-1 rounded-sm focus-visible:ring-2 focus-visible:ring-ring/50",
-                    action.className,
-                  )}
+                  {...chartPointAction(row)}
+                  className={cn("min-w-0 space-y-1 rounded-sm", row.onSelect && "cursor-pointer")}
                   data-slot="widget-bar-row"
                 >
                   <div className="flex min-w-0 items-baseline justify-between gap-3 text-xs">

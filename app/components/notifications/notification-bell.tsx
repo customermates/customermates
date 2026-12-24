@@ -76,7 +76,13 @@ export const NotificationBell = observer(function NotificationBell() {
         <TooltipContent>{label}</TooltipContent>
       </Tooltip>
 
-      <PopoverContent align="start" className="w-[380px] overflow-hidden p-0" side="bottom" sideOffset={6}>
+      <PopoverContent
+        align="start"
+        aria-label={t("NavigationBar.notifications")}
+        className="w-[380px] overflow-hidden p-0"
+        side="bottom"
+        sideOffset={6}
+      >
         <NotificationsPanel
           settingsHref={NOTIFICATION_PREFERENCES_HREF}
           store={store}

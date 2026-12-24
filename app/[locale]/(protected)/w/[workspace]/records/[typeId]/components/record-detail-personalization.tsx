@@ -14,6 +14,7 @@ import {
   EntityDetailPersonalizationContext,
   useEntityDetailPersonalization,
 } from "@/components/entity-detail/entity-detail-personalization";
+import { TOP_BAR_LABEL_CLASS } from "@/components/shared/top-bar-label";
 import { Button } from "@/components/ui/button";
 import { recordChannelsField } from "@/features/records/record-channels";
 import { cn } from "@/core/utils/cn";
@@ -167,7 +168,7 @@ export const RecordDetailLayoutStatus = observer(function RecordDetailLayoutStat
         >
           <RotateCcw className="size-4" />
 
-          <span className="hidden sm:inline">{t("RecordModel.resetDetailLayout")}</span>
+          <span className={cn("hidden sm:inline", TOP_BAR_LABEL_CLASS)}>{t("RecordModel.resetDetailLayout")}</span>
         </Button>
       )}
 

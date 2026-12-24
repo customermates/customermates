@@ -1,7 +1,19 @@
+import { isTouchInput } from "@/hooks/use-touch-input";
+
 export type OverlayFocusTarget = {
   elementRef: WeakRef<HTMLElement>;
   id: string | null;
 };
+
+export function focusOverlayContent(event: Event) {
+  if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true });
+}
+
+export function focusOverlaySearch(event: Event) {
+  const search = event.currentTarget instanceof HTMLElement ? event.currentTarget.querySelector("input") : null;
+  if (search && !isTouchInput()) search.focus({ preventScroll: true });
+  else focusOverlayContent(event);
+}
 
 function focusCandidate(element: Element | null) {
   return typeof HTMLElement !== "undefined" &&

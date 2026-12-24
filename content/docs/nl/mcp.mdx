@@ -53,7 +53,7 @@ Om een client met een API-sleutel te koppelen, begin je bij [API-sleutels & conn
 
 <Steps>
 <Step title="Maak een API-sleutel aan">
-Open [API-sleutels & connectoren](app:settings/api-keys) in Instellingen en klik op [Toevoegen](app:settings/api-keys?focus=generate). Kies **Snelle koppelingen** voor begeleide installatie van Claude, ChatGPT & Codex, Cursor of Gemini, of **Standaard API-sleutel** (**Naam**, optioneel **Verloopt over**) voor je eigen integratie. De sleutel wordt één keer getoond, dus kopieer hem voordat je het dialoogvenster sluit. Een sleutel aanmaken vraagt **Aanmaken** op de rij **API en webhooks** van je rol, en de pagina vraagt **Leestoegang** **Alle** op die rij; de ingebouwde rol **Beheerder** heeft beide. Zie [API-sleutels](/docs/api-keys).
+Open [API-sleutels & connectoren](app:settings/api-keys) in Instellingen en klik op [Nieuwe API-sleutel](app:settings/api-keys?focus=generate). Kies **Snelle koppelingen** voor begeleide installatie van Claude, ChatGPT & Codex, Cursor of Gemini, of **Standaard API-sleutel** (**Naam**, optioneel **Verloopt over**) voor je eigen integratie. De sleutel wordt één keer getoond, dus kopieer hem voordat je het dialoogvenster sluit. Een sleutel aanmaken vraagt **Aanmaken** op de rij **API en webhooks** van je rol, en de pagina vraagt **Leestoegang** **Alle** op die rij; de ingebouwde rol **Beheerder** heeft beide. Zie [API-sleutels](/docs/api-keys).
 </Step>
 <Step title="Wijs de client naar het endpoint">
 Geef de client `POST <BASE_URL>/api/v1/mcp` met de header `x-api-key`, of koppel via OAuth als de client dat ondersteunt. De gidsen in de onderstaande tabel bevatten de exacte configuratie.
@@ -870,7 +870,7 @@ Abonnementen weigeren op dezelfde manier. Een zelf gehoste server toont de tools
 
 <Faq>
 <FaqItem question="Hoe authenticeer ik me bij het MCP-endpoint?">
-Stuur je API-sleutel van 64 tekens in de header `x-api-key`, of koppel via OAuth als de client dat ondersteunt. Maak sleutels aan onder [API-sleutels & connectoren](app:settings/api-keys) met [Toevoegen](app:settings/api-keys?focus=generate). Elke sleutel heeft jouw eigen rechten, dus een client kan nooit meer dan jij. Sleutels en OAuth-tokens vragen **Leestoegang** **Alle** op **API en webhooks**; zonder dat antwoorden MCP en de REST API met `403`, ook voor een vernieuwd token.
+Stuur je API-sleutel van 64 tekens in de header `x-api-key`, of koppel via OAuth als de client dat ondersteunt. Maak sleutels aan onder [API-sleutels & connectoren](app:settings/api-keys) met [Nieuwe API-sleutel](app:settings/api-keys?focus=generate). Elke sleutel heeft jouw eigen rechten, dus een client kan nooit meer dan jij. Sleutels en OAuth-tokens vragen **Leestoegang** **Alle** op **API en webhooks**; zonder dat antwoorden MCP en de REST API met `403`, ook voor een vernieuwd token.
 </FaqItem>
 <FaqItem question="Welke AI-clients kunnen koppelen?">
 Claude op web, mobiel en desktop, ChatGPT, Claude Code, Codex, Cursor en de Gemini CLI hebben gedocumenteerde koppelroutes onder [Een client koppelen](#connect-a-client). Een andere client werkt mogelijk als hij MCP over streamable HTTP en de vereiste authenticatie ondersteunt; controleer de compatibiliteit en de omgang met instructies voordat je hem gebruikt.

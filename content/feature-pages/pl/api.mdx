@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Utwórz klucz"
-        description: "Otwórz Ustawienia → Klucze API i konektory, kliknij Dodaj, wybierz Standardowy klucz API, nadaj mu nazwę, na przykład ERP sync, production, i skopiuj klucz. Pokazuje się tylko raz."
+        description: "Otwórz Ustawienia → Klucze API i konektory, kliknij Nowy klucz API, wybierz Standardowy klucz API, nadaj mu nazwę, na przykład ERP sync, production, i skopiuj klucz. Pokazuje się tylko raz."
       - title: "Przeczytaj schemat"
         description: "Pobierz /api/v1/openapi z adresu swojej przestrzeni roboczej i zaimportuj go do Postmana, Insomnii lub generatora klientów."
       - title: "Zapytaj"
@@ -105,7 +105,7 @@ Dostarczenia nie mają ścisłej kolejności. Dwie aktualizacje tego samego kont
 ## Jak wykonać pierwsze wywołanie API
 
 <Steps>
-  <Step title="Utwórz klucz">Otwórz **Ustawienia → Klucze API i konektory**, kliknij **Dodaj**, wybierz **Standardowy klucz API**, nadaj mu nazwę, na przykład `ERP sync, production`, i skopiuj klucz. Pokazuje się tylko raz. [Przewodnik po kluczach API](/docs/api-keys) opisuje wygasanie i rotację.</Step>
+  <Step title="Utwórz klucz">Otwórz **Ustawienia → Klucze API i konektory**, kliknij **Nowy klucz API**, wybierz **Standardowy klucz API**, nadaj mu nazwę, na przykład `ERP sync, production`, i skopiuj klucz. Pokazuje się tylko raz. [Przewodnik po kluczach API](/docs/api-keys) opisuje wygasanie i rotację.</Step>
   <Step title="Przeczytaj schemat">Pobierz `/api/v1/openapi` z adresu swojej przestrzeni roboczej i zaimportuj go do Postmana, Insomnii lub generatora klientów. Potem wyślij `POST /api/v1/model/discover` z `{"search":"deal"}`, żeby dostać `typeId` swoich szans sprzedaży, oraz `POST /api/v1/model/read` z `{"typeIds":["<deal-type-id>"]}`, żeby zobaczyć jej pola, opcje etapów i `revision` schematu.</Step>
   <Step title="Zapytaj">Wyślij `POST /api/v1/records/query` z nagłówkiem `x-api-key` i treścią w rodzaju `{"typeId":"<deal-type-id>","filters":[{"fieldId":"system:updatedAt","operator":"inLastDays","value":{"kind":"decimal","value":"7","currency":null}}],"page":1,"pageSize":25}`, żeby wyświetlić szanse sprzedaży zmienione w ostatnim tygodniu.</Step>
   <Step title="Zapisz">Przenieś jedną szansę sprzedaży na inny etap przez `POST /api/v1/records/mutate` i `{"expectedRevision":<revision>,"idempotencyKey":"move-acme-to-demo","mutation":{"action":"update","ref":{"typeId":"<deal-type-id>","recordId":"<deal-id>"},"expectedVersion":<version>,"fields":[{"fieldId":"<stage-field-id>","value":{"kind":"select","value":"<option-id>"}}]}}`. Jeśli Twój użytkownik może to zrobić w aplikacji, klucz może to zrobić przez API.</Step>

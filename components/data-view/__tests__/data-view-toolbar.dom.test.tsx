@@ -58,6 +58,7 @@ const RECORD_LIST: Props = {
   automateHref: "/automations?new=1",
   menuActions: [{ id: "configure", icon: Settings2, label: "Configure", href: "/configure" }],
   shareMenu: <DropdownMenuItem>Share this view</DropdownMenuItem>,
+  addLabel: "New contact",
   onAdd: add,
   onExport: exportList,
   onExportWorkbook: exportList,
@@ -108,7 +109,7 @@ async function choose(name: string) {
 }
 
 const MORE = "Common.actions.moreActions";
-const ADD = "Common.actions.add";
+const ADD = "New contact";
 const ASK = "DataView.views.askAi";
 const APPEARANCE = "Common.ariaLabels.tooltipFields";
 
@@ -226,7 +227,7 @@ describe("DataViewToolbar on a phone", () => {
 
   it("keeps a single action as it is, a menu would save no room", () => {
     harness.mate = false;
-    render({ store, onAdd: add });
+    render({ store, addLabel: ADD, onAdd: add });
     expect(names()).toEqual(["Filter", "Appearance", ADD]);
 
     render({ store, menuActions: RECORD_LIST.menuActions, showDisplayOptions: false });

@@ -5,6 +5,8 @@ import { observer } from "mobx-react-lite";
 
 import { FormInput } from "@/components/forms/form-input";
 import { useAppForm } from "@/components/forms/form-context";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { cn } from "@/core/utils/cn";
 import { DEFAULT_LINK_HEX, emailLinkContrast, isEmailLinkHex } from "@/ee/messaging/email-settings";
 
 export const EmailLinkColorField = observer(() => {
@@ -35,7 +37,10 @@ export const EmailLinkColorField = observer(() => {
       endContent={
         <input
           aria-label={t("ConnectedAccountsCard.emailLinkColourPicker")}
-          className="border-input bg-input-background focus-visible:ring-ring/50 size-9 shrink-0 cursor-pointer rounded-md border p-1 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50"
+          className={cn(
+            "border-input bg-input-background size-9 shrink-0 cursor-pointer rounded-md border p-1 disabled:cursor-not-allowed disabled:opacity-50",
+            FOCUS_EDGE_CLASS,
+          )}
           disabled={disabled}
           type="color"
           value={valid ? normalized : DEFAULT_LINK_HEX}

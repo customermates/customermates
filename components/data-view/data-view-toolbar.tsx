@@ -14,6 +14,8 @@ import { TopBarActionButton, TopBarMoreButton, TopBarPrimaryButton } from "@/com
 import { TopBarMenuRows, type TopBarMenuAction } from "@/components/shared/top-bar-menu";
 import { useIsMobile } from "@/hooks/use-mobile";
 
+import type { PhoneRowLayout } from "./data-column-phone-rows";
+import type { DataViewAdd } from "./data-view-add";
 import { DataViewDisplayOptions, displayOptionsInUse } from "./header/display-options";
 import { FilterPopover } from "./header/filter-popover";
 import { useViewAi } from "./views/use-view-ai";
@@ -22,20 +24,18 @@ const SHARE_MENU_CLASS = "w-80 max-w-[calc(100dvw-2rem)]";
 
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
-  onAdd?: () => void;
   onExport?: () => Promise<void> | void;
   onExportWorkbook?: () => Promise<void> | void;
   onImport?: () => void;
   searchLabel?: string;
   showDisplayOptions?: boolean;
+  phoneRow?: PhoneRowLayout;
   anchorScope?: string;
-  addLabel?: string;
   actions?: readonly TopBarMenuAction[];
   menuActions?: readonly TopBarMenuAction[];
-  addMenu?: ReactNode;
   automateHref?: string;
   shareMenu?: ReactNode;
-};
+} & DataViewAdd;
 
 type ToolbarIds = Partial<
   Record<"askAi" | "automate" | "filter" | "displayOptions" | "more" | "share" | "add", string>
@@ -62,11 +62,11 @@ export const DataViewToolbar = observer(function DataViewToolbar<E extends HasId
   onImport,
   searchLabel,
   showDisplayOptions = true,
+  phoneRow,
   anchorScope,
   addLabel,
   actions = [],
   menuActions = [],
-  addMenu,
   automateHref,
   shareMenu,
 }: Props<E>) {
@@ -143,6 +143,7 @@ export const DataViewToolbar = observer(function DataViewToolbar<E extends HasId
           folded={folded}
           id={ids.displayOptions}
           open={displayOptionsOpen}
+          phoneRow={phoneRow}
           store={store}
           onOpenChange={setDisplayOptionsOpen}
         />
@@ -190,13 +191,7 @@ export const DataViewToolbar = observer(function DataViewToolbar<E extends HasId
         </>
       )}
 
-      {onAdd && store.canCreate && !addMenu && (
-        <TopBarPrimaryButton anchorId={ids.add} label={addLabel ?? t("Common.actions.add")} onClick={onAdd} />
-      )}
-
-      {addMenu && store.canCreate && (
-        <TopBarPrimaryButton anchorId={ids.add} label={addLabel ?? t("Common.actions.add")} menu={addMenu} />
-      )}
+      {onAdd && store.canCreate && <TopBarPrimaryButton anchorId={ids.add} label={addLabel} onClick={onAdd} />}
     </div>
   );
 });

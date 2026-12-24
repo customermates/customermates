@@ -5,6 +5,7 @@ import type { ReactNode, Ref } from "react";
 import { Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { cn } from "@/core/utils/cn";
@@ -20,11 +21,11 @@ type Props = {
   link?: { href: string | null; external?: boolean };
   wrap?: boolean;
   multiline?: boolean;
+  inChip?: boolean;
 };
 
 const containerClass = "group/copyable-text relative inline-flex min-w-0 max-w-full items-center align-baseline";
-const controlClass =
-  "cursor-pointer rounded-xs p-0 text-left outline-none hover:bg-accent active:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50";
+const controlClass = "cursor-pointer rounded-xs p-0 text-left hover:bg-accent active:bg-accent";
 const labelClass =
   "min-w-0 max-w-full group-hover/copyable-text:max-w-[calc(100%_-_1.25em)] group-focus-within/copyable-text:max-w-[calc(100%_-_1.25em)]";
 const actionClass =
@@ -40,12 +41,14 @@ export function CopyableText({
   link,
   wrap = false,
   multiline = false,
+  inChip = false,
 }: Props) {
   const t = useTranslations();
   const copy = useCopyToClipboard();
   if (!value) return null;
   const actionLabel = copyLabel ?? t("Common.actions.copy");
   const textClass = wrap ? (multiline ? "whitespace-pre-line break-words" : "break-all whitespace-normal") : "truncate";
+  const markedByChipClass = inChip && "outline-none";
 
   const copyButton = (
     <Tooltip>
@@ -56,9 +59,14 @@ export function CopyableText({
           className={cn(
             controlClass,
             link
-              ? cn(actionClass, "inline-flex size-[1.25em] items-center justify-center touch-input:opacity-60")
-              : cn(containerClass, className),
+              ? cn(
+                  actionClass,
+                  FOCUS_EDGE_CLASS,
+                  "inline-flex size-[1.25em] items-center justify-center touch-input:opacity-60",
+                )
+              : cn(containerClass, markedByChipClass, className),
           )}
+          data-opener={(inChip && !link) || undefined}
           data-slot={link ? "copyable-text-action" : "copyable-text"}
           type="button"
           onClick={(event) => {
@@ -90,7 +98,8 @@ export function CopyableText({
         <TooltipTrigger asChild>
           {link.href ? (
             <a
-              className={cn(controlClass, linkedTextClass, "underline-offset-2 hover:underline")}
+              className={cn(controlClass, linkedTextClass, markedByChipClass, "underline-offset-2 hover:underline")}
+              data-opener={inChip || undefined}
               href={link.href}
               rel={link.external ? "noopener noreferrer" : undefined}
               target={link.external ? "_blank" : undefined}

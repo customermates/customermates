@@ -282,6 +282,7 @@ export const RecordChannels = observer(
 
                   <PopoverContent
                     align="start"
+                    aria-label={t("EntityChannels.ariaStartThread", { provider: composeLabel })}
                     className="w-(--radix-popover-trigger-width) overflow-hidden p-0"
                     onInteractOutside={(event) => {
                       if (threadComposeStore.hasUnsavedChanges || threadComposeStore.isLoading) event.preventDefault();

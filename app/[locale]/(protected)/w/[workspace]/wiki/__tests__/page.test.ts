@@ -30,9 +30,6 @@ vi.mock("@/features/auth/next/require", () => ({
 vi.mock("@/features/p13n/next/get-optional-p13n", () => ({
   getOptionalP13n: mocks.getLayout,
 }));
-vi.mock("next-intl/server", () => ({
-  getTranslations: () => Promise.resolve((key: string) => `translated:${key}`),
-}));
 vi.mock("@/components/shared/page-container", () => ({
   PageContainer: "page-container",
 }));
@@ -103,7 +100,7 @@ describe("WikiPage", () => {
 
     expect(mocks.getGraph).toHaveBeenCalledExactlyOnceWith({});
     expect(mocks.getPage).not.toHaveBeenCalled();
-    expect(result.props).toMatchObject({ heading: "translated:NavigationBar.wiki", padded: false });
+    expect(result.props).toMatchObject({ padded: false });
     expect(viewProps(result)).toMatchObject({
       graph,
       initialPage: null,

@@ -38,6 +38,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Where the keyboard marks of components/ui/focus-line.ts lie when it is not simply the control that has the focus.
+   An entry of an open menu or list: the arrow keys mark it, the pointer only shades it. */
+@custom-variant focus-entry (&:focus:not(:hover));
+
+/* A frame around a field, not for the buttons and links beside the field, which show their own mark. */
+@custom-variant focus-frame (&:has(:focus-visible:not(:where(button:not([data-frame-field]), a, [role="button"]))));
+
+/* A surface that opens as a whole, for the control inside it that does so. A chip shows the mark of its own link, so
+   the surface around the chip does not show it a second time. */
+@custom-variant focus-opener (&:has([data-opener]:focus-visible):not(:where(:has([data-slot="badge"] [data-opener]:focus-visible))));
+
 @theme inline {
   --color-scrim: var(--scrim);
   --color-background: var(--background);
@@ -485,10 +496,11 @@
   --primary-foreground: #ffffff;
   --primary-soft-foreground: #0a0a0b;
   /* Labels on a status tint (status/8 to status/12 over the page or a card): every pair reads
-     at 5.2:1 or more in light and 8:1 or more in dark. The raw status colors stay for fills,
-     icons on neutral ground and meters. Red is the one status that is also plain text, so
-     text-destructive takes this value too, for words and for the icons beside them
-     (--text-color-destructive above). */
+     at 5.2:1 or more in light and 8:1 or more in dark. The raw status colors stay for fills
+     without a word, icons on neutral ground and meters. Red is the one status that is also plain
+     text and the fill behind a word: text-destructive takes this value too, for words and for the
+     icons beside them (--text-color-destructive above), and so does the delete button of the light
+     theme, because white on the raw red reads at 3.6:1 only. */
   --destructive-soft-foreground: #b4151b;
   --success-soft-foreground: #17692f;
   --warning-soft-foreground: #8a4600;
@@ -664,7 +676,7 @@
   --accent: rgb(255 255 255 / 2.7%);
   --accent-foreground: #fafafa;
   --destructive: #f87171;
-  --destructive-foreground: #ffffff;
+  --destructive-foreground: var(--background);
   --success: #34d399;
   --success-foreground: #042f2e;
   --warning: #fbbf24;
@@ -793,6 +805,15 @@
   --sidebar-ring: #fafafa;
 }
 
+/* The contrast mode of Windows replaces every colour that is not one of the system's own. This one keeps the keyboard
+   mark apart from the borders, also where the line lies around a surface that does not have the focus itself. */
+@media (forced-colors: active) {
+  :root,
+  .dark {
+    --ring: Highlight;
+  }
+}
+
 @layer base {
   :root {
     --fd-layout-width: 1600px;
@@ -838,6 +859,19 @@
   html.dark {
     --scrollbar-thumb: #27272a;
     --scrollbar-track: #12121400;
+  }
+
+  /* What takes the keyboard shows this line unless a class says otherwise (components/ui/focus-line.ts). The margin
+     makes a scrolling box show the line too, not only the control; the surface around an opener reaches further. An
+     entry of an open list has no margin: its line lies inside, and a select would jump back to it at every scroll. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    scroll-margin: 12px;
+  }
+
+  [data-opener]:focus-visible {
+    scroll-margin: 32px;
   }
 
   [tabindex="-1"]:focus,
@@ -942,8 +976,6 @@ path:focus {
       :where([class~="not-prose"], [class~="not-prose"] *)
     ) {
     border-radius: 0.125rem;
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
   }
 
   .text-x-3xl {
@@ -2479,6 +2511,22 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   justify-content: flex-start;
 }
 
+/* phones: every fact has a line of its own, so no line starts with a dot */
+@media (max-width: 39.99rem) {
+  .homepage-hero-assurances {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .homepage-hero-assurances[data-align="start"] {
+    align-items: flex-start;
+  }
+
+  .homepage-hero-assurances > li + li::before {
+    content: none;
+  }
+}
+
 .mk-hero-footnotes p,
 .mk-hero-footnotes ul,
 .mk-hero-footnotes div {
@@ -2863,11 +2911,6 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   border-color: color-mix(in oklab, var(--foreground) 25%, transparent);
 }
 
-.agent-start-chip-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
-}
-
 .agent-start-chip-prompt {
   flex: 1 1 auto;
   min-width: 0;
@@ -2923,11 +2966,6 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   border-color: color-mix(in oklab, var(--foreground) 25%, transparent);
 }
 
-.agent-start-pill:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
-}
-
 .agent-start-pill-row {
   display: flex;
   align-items: center;
@@ -2981,11 +3019,6 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
   background: var(--muted);
 }
 
-.get-started-step:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 50%, transparent);
-}
-
 .get-started-trial {
   display: flex;
   align-items: center;
@@ -3002,11 +3035,6 @@ button.homepage-hero-chip[aria-pressed="true"]:hover {
 
 .get-started-trial:hover {
   background: var(--muted);
-}
-
-.get-started-trial:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 50%, transparent);
 }
 
 .get-started-trial-cta {

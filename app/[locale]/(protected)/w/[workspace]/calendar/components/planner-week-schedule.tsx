@@ -77,7 +77,7 @@ const ScheduleEntry = observer(function ScheduleEntry({
         ref={setNodeRef}
         {...props}
         className={cn(
-          "group/entry absolute cursor-pointer select-none overflow-hidden rounded-md border border-background px-1.5 py-1 text-left text-xs outline-none hover:brightness-95 focus-visible:z-20 focus-visible:ring-2 focus-visible:ring-ring",
+          "group/entry absolute cursor-pointer select-none overflow-hidden rounded-md border border-background px-1.5 py-1 text-left text-xs hover:brightness-95 focus-visible:z-20",
           movable && "touch-manipulation",
           pending && "z-20 shadow-md ring-1 ring-ring/40",
         )}
@@ -133,6 +133,7 @@ function ScheduleDay({
         backgroundImage: "linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
         backgroundSize: `100% ${HOUR_HEIGHT}px`,
       }}
+      tabIndex={-1}
       onDoubleClick={(event) => {
         if (!onCreate || event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();

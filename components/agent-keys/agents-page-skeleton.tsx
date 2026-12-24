@@ -5,7 +5,7 @@ const CARDS = [0, 1, 2];
 
 export function AgentsPageSkeleton({ animated = true }: { animated?: boolean }) {
   return (
-    <SettingsFormSkeleton data-agents-page-skeleton animated={animated} className="gap-4">
+    <SettingsFormSkeleton data-agents-page-skeleton animated={animated}>
       {CARDS.map((card) => (
         <div key={card} className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-xs">
           <Shape breathe animated={animated} className="h-3 w-32" />

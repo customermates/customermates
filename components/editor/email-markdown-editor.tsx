@@ -11,6 +11,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 
 import type { EmailSettings } from "@/ee/messaging/email-settings";
 
+import { FOCUS_FRAME_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 import { EMAIL_FONT_STACK, EmailLinkStyle, normalizeEmailLinkUrl } from "@/ee/messaging/email-settings";
 import { EMAIL_STYLES } from "@/ee/messaging/email-styles";
@@ -84,7 +85,7 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
         "aria-label": ariaLabel,
         "aria-invalid": String(invalid),
         "aria-multiline": "true",
-        class: "tiptap max-w-none min-h-24 px-3 py-2.5 focus:outline-none",
+        class: "tiptap max-w-none min-h-24 px-3 py-2.5 outline-none",
         role: "textbox",
       },
       handleKeyDown: (_view, event) => {
@@ -151,7 +152,7 @@ export const EmailMarkdownEditor = forwardRef<EmailMarkdownEditorHandle, Props>(
       aria-invalid={invalid}
       className={cn(
         "email-markdown-editor bg-card overflow-hidden rounded-md border border-input",
-        "focus-within:ring-ring/50 focus-within:ring-[3px]",
+        FOCUS_FRAME_CLASS,
         invalid && "border-destructive",
         disabled && "pointer-events-none opacity-50",
         className,

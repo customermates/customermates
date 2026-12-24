@@ -242,6 +242,7 @@ test("picks a verified address from the suggestions while typing", async ({ page
   const address = await openAddress(page, drawer);
   await address.locator("[data-address-search]").click();
   const search = page.getByPlaceholder("Street and number, postal code or city", { exact: true });
+  await expect(search).toBeFocused();
   await search.fill("Ha");
   await expect(page.getByText("Type at least 3 characters to search.", { exact: true })).toBeVisible();
   const query = `Hauptstr 5 ${test.info().project.name}`;

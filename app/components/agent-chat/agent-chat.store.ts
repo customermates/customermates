@@ -67,6 +67,7 @@ import { rememberViewProposal } from "@/core/data-view/view-query-drafts";
 import { actionData, actionDataOrNull } from "@/core/utils/action-data";
 import { actorScope, readStoredJson, writeStoredJson } from "@/core/utils/browser-storage";
 import { workspaceApiUrl } from "@/core/navigation/workspace-api-url";
+import { BREAKPOINT_QUERY } from "@/hooks/use-media-query";
 
 type AgentConversationSnapshot = Extract<Awaited<ReturnType<typeof getAgentConversationAction>>, { ok: true }>["data"];
 
@@ -344,7 +345,7 @@ export class AgentChatStore extends BaseStore {
   private activeTurnDetachedLoadVersion: number | null = null;
   private retryingApprovalRequestIds = new Set<string>();
   private uiCommandQueue: Promise<void> = Promise.resolve();
-  private demoAutoOpened = false;
+  private demoOpeningDecided = false;
   private readonly openOverride: boolean | null;
   private openStorageKey: string | null;
   private openPreference: boolean | null;
@@ -604,7 +605,7 @@ export class AgentChatStore extends BaseStore {
     this.openStorageKey = storageKey;
     this.openPreference = readAgentChatOpenPreference(storageKey);
     this.isOpen = this.openOverride ?? this.openPreference === true;
-    this.demoAutoOpened = false;
+    this.demoOpeningDecided = false;
   }
 
   setComposerDraft = (value: string) => {
@@ -1339,12 +1340,10 @@ export class AgentChatStore extends BaseStore {
         isDemoEnvironment() &&
         !this.isOpen &&
         this.openPreference !== false &&
-        !this.demoAutoOpened
+        !this.demoOpeningDecided
       ) {
-        this.demoAutoOpened = true;
-        runInAction(() => {
-          this.setOpenState(true);
-        });
+        this.demoOpeningDecided = true;
+        if (window.matchMedia(BREAKPOINT_QUERY.lg).matches) runInAction(() => this.setOpenState(true));
       }
       return "ready";
     } catch (error) {

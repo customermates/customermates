@@ -65,6 +65,7 @@ export const RecordValue = observer(function RecordValue({
   wrap = false,
   overflowMenu = true,
   compact = false,
+  inChip = false,
 }: {
   result?: CalculatedValue;
   field: Pick<RecordFieldView, "valueType" | "format" | "multiple"> & {
@@ -77,6 +78,7 @@ export const RecordValue = observer(function RecordValue({
   wrap?: boolean;
   overflowMenu?: boolean;
   compact?: boolean;
+  inChip?: boolean;
 }) {
   const valueFormat = useRecordValueFormat();
   const t = useTranslations();
@@ -131,6 +133,7 @@ export const RecordValue = observer(function RecordValue({
       <AddressValue
         action={field.format?.onClick ?? "open"}
         address={value.value}
+        inChip={inChip}
         locale={valueFormat.locale}
         wrap={wrap}
       />
@@ -145,6 +148,7 @@ export const RecordValue = observer(function RecordValue({
           <ContactValue
             key={`${entry}-${index}`}
             action={field.format?.onClick ?? "open"}
+            inChip={inChip}
             kind="url"
             value={entry}
             wrap={wrap}

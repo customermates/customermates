@@ -7,6 +7,7 @@ import { Tabs as TabsPrimitive } from "radix-ui";
 
 import { cn } from "@/core/utils/cn";
 import { useIsWiderThan } from "@/hooks/use-media-query";
+import { FOCUS_EDGE_CLASS } from "./focus-line";
 
 type SegmentedControlItem<Value extends string> = {
   value: Value;
@@ -78,7 +79,8 @@ function Segments<Value extends string>({
               key={item.value}
               className={cn(
                 "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium whitespace-nowrap transition-colors outline-none",
-                "hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50",
+                "hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
+                FOCUS_EDGE_CLASS,
                 sidebar
                   ? "h-8 justify-start px-2.5 data-[state=active]:bg-accent data-[state=active]:text-foreground"
                   : "data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm dark:data-[state=active]:bg-accent",
@@ -130,7 +132,12 @@ export function SegmentedControlPanel({
   return (
     <TabsPrimitive.Content
       {...(idPrefix ? { "aria-labelledby": segmentId(idPrefix, value) } : {})}
-      className={cn("min-h-0 flex-1 outline-none", forceMount && "data-[state=inactive]:hidden", className)}
+      className={cn(
+        "min-h-0 flex-1 outline-none",
+        FOCUS_EDGE_CLASS,
+        forceMount && "data-[state=inactive]:hidden",
+        className,
+      )}
       data-slot="segmented-control-panel"
       forceMount={forceMount || undefined}
       value={value}

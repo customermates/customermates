@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Input } from "@/components/ui/input";
 import { toggleVariants } from "@/components/ui/toggle";
 import { cn } from "@/core/utils/cn";
@@ -21,8 +22,10 @@ const SETUP_CHOICE_CLASS = cn(
   "px-3 aria-checked:border-primary/25 aria-checked:bg-primary/10 aria-checked:text-primary-soft-foreground aria-checked:hover:bg-primary/15 aria-checked:hover:text-primary-soft-foreground",
 );
 
-const SETUP_SEGMENT_CLASS =
-  "inline-flex min-h-7 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-0.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50 aria-checked:bg-background aria-checked:text-foreground aria-checked:shadow-sm dark:aria-checked:bg-accent aria-invalid:text-destructive [&_svg]:size-4 [&_svg]:shrink-0";
+const SETUP_SEGMENT_CLASS = cn(
+  "inline-flex min-h-7 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-0.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-checked:bg-background aria-checked:text-foreground aria-checked:shadow-sm dark:aria-checked:bg-accent aria-invalid:text-destructive [&_svg]:size-4 [&_svg]:shrink-0",
+  FOCUS_EDGE_CLASS,
+);
 
 type ChoiceGroupProps = {
   label: string;

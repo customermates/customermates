@@ -38,7 +38,7 @@ export function PublicNavbarAccountMenu({ cta, onboardingIntent, onSignedOut, pr
         <button
           data-public-account-menu
           aria-label={displayName}
-          className="flex size-8 items-center justify-center rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex size-8 items-center justify-center rounded-lg"
           type="button"
         >
           <Avatar className="rounded-lg" name={profile.name || profile.email} size="lg" src={profile.avatarUrl} />

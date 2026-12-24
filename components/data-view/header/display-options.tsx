@@ -3,6 +3,7 @@
 import type { Prisma } from "@/generated/prisma";
 import type { BaseDataViewStore, HasId } from "@/core/base/base-data-view.store";
 import type { DataViewGroup } from "@/core/base/grouping/grouping.schema";
+import type { PhoneRowLayout } from "@/components/data-view/data-column-phone-rows";
 
 import { ArrowDownAZ, ArrowUpAZ, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { observer } from "mobx-react-lite";
@@ -31,6 +32,7 @@ import { AppModalActionRail } from "@/components/modal/app-modal-action";
 import { useAskAiAction } from "@/components/mate/ask-ai-action";
 import { MANUAL_ORDER_SORT_KEY } from "@/features/records/record-column.schema";
 import { runUserAction } from "@/core/errors/report-application-error";
+import { useIsWiderThan } from "@/hooks/use-media-query";
 
 import { CalendarDisplayOptions } from "./calendar-options";
 import { ColumnVisibilityList } from "./column-visibility-list";
@@ -40,6 +42,7 @@ import { PopoverSection as Section } from "./popover-section";
 
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
+  phoneRow?: PhoneRowLayout;
   id?: string;
   anchorScope?: string;
   compact?: boolean;
@@ -89,6 +92,7 @@ function HiddenBoardColumns<E extends HasId>({
 
 export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E extends HasId>({
   store,
+  phoneRow,
   id,
   anchorScope,
   compact = false,
@@ -114,7 +118,10 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
   });
   const columnLabel = useColumnLabel();
   const groupableLabel = useGroupableFieldLabel();
+  const wide = useIsWiderThan("sm");
   const orderedColumns = store.orderedColumns;
+  const rowFields = phoneRow && !wide && [store.primaryColumnId, phoneRow.status, ...phoneRow.details];
+  const offeredColumns = rowFields ? orderedColumns.filter((col) => rowFields.includes(col.uid)) : orderedColumns;
   const hiddenSet = new Set(store.hiddenColumns);
   const canBoard = store.canBoard;
 
@@ -185,6 +192,13 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
     if (visible) next.delete(uid);
     else next.add(uid);
     store.setViewOptions({ hiddenColumns: Array.from(next) });
+  }
+
+  function handleReorder(uids: string[]) {
+    const moved = [...uids];
+    store.setViewOptions({
+      columnOrder: orderedColumns.map(({ uid }) => (uids.includes(uid) ? (moved.shift() ?? uid) : uid)),
+    });
   }
 
   const trigger = folded ? undefined : (
@@ -383,16 +397,16 @@ export const DataViewDisplayOptions = observer(function DataViewDisplayOptions<E
           </Section>
         )}
 
-        {currentLayout !== "calendar" && orderedColumns.length > 0 && (
+        {currentLayout !== "calendar" && offeredColumns.length > 0 && (
           <Section label={t("Common.table.fields")}>
             <ColumnVisibilityList
-              items={orderedColumns.map((col) => ({
+              items={offeredColumns.map((col) => ({
                 uid: col.uid,
                 label: col.label || columnLabel(col.uid),
                 isVisible: !hiddenSet.has(col.uid),
                 isPinned: col.uid === store.primaryColumnId,
               }))}
-              onReorder={(columnOrder) => store.setViewOptions({ columnOrder })}
+              onReorder={handleReorder}
               onToggle={handleToggle}
             />
           </Section>

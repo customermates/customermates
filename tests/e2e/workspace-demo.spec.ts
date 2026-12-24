@@ -47,11 +47,11 @@ test("the demo switches between the seeded workspaces but cannot create, rename 
     await expect(page.locator(`li[data-workspace-id="${team.companyId}"]`)).toContainText("Current");
     // The settings list reads every membership; only the switcher filters by the data locale.
     await expect(page.locator("li[data-workspace-id]")).toHaveCount(memberships.rows.length);
-    await expect(page.getByRole("button", { name: "Create workspace", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "New workspace", exact: true })).toHaveCount(0);
     await expect(page.locator("#settings-workspaces-leave")).toHaveCount(0);
     const menu = await openWorkspaceSwitcher(page);
     await expect(switcherWorkspaces(menu)).toHaveText(english.map(({ name }) => new RegExp(escapeRegExp(name))));
-    await expect(menu.getByRole("menuitem", { name: "Create workspace", exact: true })).toHaveCount(0);
+    await expect(menu.getByRole("menuitem", { name: "New workspace", exact: true })).toHaveCount(0);
     await page.screenshot({ path: testInfo.outputPath("ws-demo-switcher.png") });
     await menu.locator(`[data-workspace-id="${other.companyId}"]`).click();
 

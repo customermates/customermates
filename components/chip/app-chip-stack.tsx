@@ -5,6 +5,8 @@ import type { ComponentProps, ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { StackDropdownItem } from "@/components/shared/stack-dropdown-item";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
@@ -67,6 +69,8 @@ type Props<T extends ChipStackItem> = {
     "id" | "aria-label" | "aria-controls" | "aria-expanded" | "aria-haspopup"
   >;
 };
+
+const CHIP_CONTROL_CLASS = cn(HIT_HEIGHT_CLASS, "inline-flex rounded-md", FOCUS_EDGE_CLASS);
 
 const defaultMoreLabel = (count: number) => `+${count}`;
 
@@ -260,10 +264,11 @@ export function AppChipStack<T extends ChipStackItem>({
     <div
       ref={containerRef}
       className={cn(
-        "relative flex min-w-0 overflow-hidden whitespace-nowrap",
+        "relative -my-px flex min-w-0 overflow-hidden py-px whitespace-nowrap",
         maxRows > 1 ? "flex-wrap" : "flex-nowrap",
         fill && "w-full",
       )}
+      data-slot="chip-stack"
       style={{ gap: GAP_PX, maxWidth }}
     >
       {needsOverflowHandling && (
@@ -344,7 +349,7 @@ export function AppChipStack<T extends ChipStackItem>({
               {href ? (
                 <a
                   aria-label={chipLabel?.(item)}
-                  className="relative inline-flex min-w-0 shrink"
+                  className={cn(CHIP_CONTROL_CLASS, "min-w-0 shrink")}
                   data-chip-id={item.id}
                   href={href}
                   onClick={(e) => {
@@ -364,7 +369,7 @@ export function AppChipStack<T extends ChipStackItem>({
               ) : (
                 <button
                   aria-label={chipLabel?.(item)}
-                  className="relative inline-flex min-w-0 shrink"
+                  className={cn(CHIP_CONTROL_CLASS, "min-w-0 shrink")}
                   data-chip-id={item.id}
                   type="button"
                   onClick={(e) => {
@@ -385,7 +390,7 @@ export function AppChipStack<T extends ChipStackItem>({
       {hiddenCount > 0 && handlesMoreClick && (
         <button
           {...moreButtonProps}
-          className="relative inline-flex flex-none"
+          className={cn(CHIP_CONTROL_CLASS, "flex-none")}
           type="button"
           onClick={(event) => {
             event.stopPropagation();
@@ -412,7 +417,7 @@ export function AppChipStack<T extends ChipStackItem>({
       {hiddenCount > 0 && !handlesMoreClick && overflowMenu && ensuredHiddenItems.length > 0 && (
         <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
           <DropdownMenuTrigger asChild>
-            <button ref={moreTriggerRef} className="flex-none inline-flex" type="button">
+            <button ref={moreTriggerRef} className={cn(CHIP_CONTROL_CLASS, "flex-none")} type="button">
               <AppChip interactive className="max-w-full cursor-pointer" size={size} variant={variant}>
                 <span className="truncate whitespace-nowrap">{moreLabel(hiddenCount)}</span>
               </AppChip>

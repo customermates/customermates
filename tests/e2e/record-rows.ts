@@ -49,6 +49,13 @@ export function recordRows(scope: Locator | Page) {
   return scope.locator("tbody tr, [data-phone-rows] [data-row-id]");
 }
 
+/** What opens the row with that text in a list, in its table and in the rows of a phone. */
+export function rowOpener(scope: Locator | Page, text: string) {
+  return recordRows(scope)
+    .filter({ hasText: text })
+    .locator('[data-slot="data-row-open"], :scope > a[aria-label], :scope > button[aria-label]');
+}
+
 export async function recordRowName(row: Locator) {
   const open = row.locator('[data-slot="data-row-open"]');
   if (await open.count()) return (await open.first().innerText()).trim();

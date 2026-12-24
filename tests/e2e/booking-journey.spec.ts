@@ -10,6 +10,7 @@ import { addBooking, addCalendar, connectCalendarAccount, addBookingPage as seed
 import { collectPageErrors, expect, test } from "./fixtures";
 import { openItemMenu } from "./item-actions";
 import { trackPageRefreshes } from "./page-refreshes";
+import { walkPopover } from "./popover-keyboard";
 import { serverActionIds } from "./server-actions";
 import { seedLocalCalendarEvent } from "./local-calendar-provider.mjs";
 import { localE2eEnvironment } from "./local-environment";
@@ -560,7 +561,12 @@ async function addCalendarEvent(
   );
 }
 
-test("a visitor shows the times in another time zone and books in it", async ({ page, database, workspace }) => {
+test("a visitor shows the times in another time zone and books in it", async ({
+  page,
+  database,
+  workspace,
+  isMobile,
+}) => {
   const errors = collectPageErrors(page);
   await asOwnVisitor(page);
   const calendarId = await connectCalendar(database, workspace, "owner@synthetic.test");
@@ -569,8 +575,13 @@ test("a visitor shows the times in another time zone and books in it", async ({ 
   await page.goto(publicPath(`/book/${link.token}`));
   const [firstStart] = await slotStarts(page);
   const picker = page.locator("[data-booking-time-zone]");
+  const search = page.getByPlaceholder(englishMessages.PublicBooking.timeZoneSearch);
+  await walkPopover(page, picker, async () => {
+    if (isMobile) await expect(search).not.toBeFocused();
+    else await expect(search).toBeFocused();
+  });
   await clickHydrated(picker);
-  await page.getByPlaceholder(englishMessages.PublicBooking.timeZoneSearch).fill("Kolkata");
+  await search.fill("Kolkata");
   await expect(page.locator("[data-time-zone]")).toHaveCount(1);
   await page.locator('[data-time-zone="Asia/Kolkata"]').click();
   await expect(picker).toHaveAttribute("data-booking-time-zone", "Asia/Kolkata");

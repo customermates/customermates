@@ -5,6 +5,7 @@ import type { KeyboardEvent, PointerEvent } from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { isResizeDoubleTap } from "@/components/shared/resize-interaction";
 import { cn } from "@/core/utils/cn";
@@ -157,7 +158,8 @@ export function ColumnResizeHandle({
           aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter Space"
           aria-label={label}
           className={cn(
-            "group/resize-handle absolute inset-y-0 right-0 z-10 flex w-3 translate-x-1/2 cursor-col-resize touch-none select-none justify-center border-0 bg-transparent p-0 opacity-0 outline-none group-hover/resize-header:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-foreground/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background data-[state=resizing]:opacity-100 any-pointer-coarse:w-6 any-pointer-coarse:opacity-100",
+            "group/resize-handle absolute inset-y-0 right-0 z-10 flex w-3 translate-x-1/2 cursor-col-resize touch-none select-none justify-center border-0 bg-transparent p-0 opacity-0 group-hover/resize-header:opacity-100 focus-visible:opacity-100 data-[state=resizing]:opacity-100 any-pointer-coarse:w-6 any-pointer-coarse:opacity-100",
+            FOCUS_EDGE_CLASS,
             className,
           )}
           data-slot="column-resize-handle"

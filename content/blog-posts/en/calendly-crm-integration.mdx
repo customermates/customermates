@@ -100,7 +100,7 @@ This works on every Customermates plan and on a self-hosted installation. You ne
 
 <Steps>
 <Step title="Create an API key">
-In Customermates, open **Settings › API keys & connectors**, click **Add** and choose **Standard API key**. The key acts with your permissions. In n8n, store it as a Header Auth credential with the header name `x-api-key`. See [API keys](/docs/api-keys).
+In Customermates, open **Settings › API keys & connectors**, click **New API key** and choose **Standard API key**. The key acts with your permissions. In n8n, store it as a Header Auth credential with the header name `x-api-key`. See [API keys](/docs/api-keys).
 </Step>
 <Step title="Prepare the deal fields">
 Open Deals in **Data model** and add a "Call booked" and a "Cancelled" option to the **Stage** field, which is a **Single choice** field. Add a **Date and time** field "Meeting", a **Single choice** field "Lead source" with one option per event type, and a **Text** field "Calendly booking". `POST /api/v1/model/discover` finds the type IDs of Contacts and Deals, and `POST /api/v1/model/read` returns the schema revision and the field, option and relationship IDs the API expects. These IDs stay valid when someone renames a list or field.

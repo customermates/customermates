@@ -189,6 +189,7 @@ function ChipPopover({
 
             <PopoverTrigger asChild>
               <button
+                data-opener
                 aria-label={t("RecordModel.editValue", { field: label })}
                 className={EDIT_SPACE_BUTTON_CLASS}
                 data-edit-target=""

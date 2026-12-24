@@ -56,7 +56,7 @@ async function trashedList(typeId: string): Promise<TrashedListInfo | null> {
 function TrashedList({ typeId, trashed }: { typeId: string; trashed: TrashedListInfo }) {
   return (
     <PageContainer padded={false}>
-      <RecordListTrashView key={typeId} label={trashed.label} trash={trashed.trash} />
+      <RecordListTrashView key={typeId} label={trashed.label} trash={trashed.trash} typeId={typeId} />
     </PageContainer>
   );
 }

@@ -59,6 +59,8 @@ describe("SubscribeManageButton", () => {
     const markup = renderToStaticMarkup(createElement(SubscribeManageButton));
 
     expect(markup).toContain('aria-label="Subscription.manageWithLemonSqueezy"');
-    expect(markup).toContain('<span class="hidden sm:inline">Subscription.manageWithLemonSqueezy</span>');
+    expect(markup).toMatch(
+      /<span class="[^"]*@max-\[40rem\]\/topbar:hidden">Subscription\.manageWithLemonSqueezy<\/span>/,
+    );
   });
 });

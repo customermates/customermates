@@ -144,7 +144,7 @@ export const FormSelect = observer(
                     <>
                       {selectedItem.startContent}
 
-                      <span>{selectedItem.label}</span>
+                      <span className="truncate">{selectedItem.label}</span>
                     </>
                   )
                 ) : hasUnresolvedValue ? (

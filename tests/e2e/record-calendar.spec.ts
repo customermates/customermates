@@ -9,6 +9,7 @@ import { findSolution } from "../../core/solutions/solution-catalog";
 import { appPath } from "./app-paths";
 import { expect, test } from "./demo-seed";
 import { desktopOnly } from "./fixtures";
+import { smallTargets } from "./layout-checks";
 
 const SALES = findSolution("sales-pipeline");
 const SALES_COMPANY_ID = SALES.companyIds.en;
@@ -144,7 +145,7 @@ test("a calendar view switches between month, week and agenda and opens a record
   page,
   errors,
 }, testInfo) => {
-  await openCalendar(page);
+  const calendar = await openCalendar(page);
   if (testInfo.project.name === "mobile") {
     await expect(page.locator('[data-calendar-mode="agenda"]')).toBeVisible();
     await expect(page.locator("[data-calendar-agenda-day]").first()).toBeVisible();
@@ -158,6 +159,10 @@ test("a calendar view switches between month, week and agenda and opens a record
     await expect(page.locator('[data-calendar-mode="month"]')).toBeVisible();
     await page.getByRole("button", { name: "Next month" }).click();
     await page.getByRole("button", { name: "Today", exact: true }).click();
+    await expect(page.locator("[data-calendar-entry]").first()).toBeVisible();
+    const { measured, small } = await smallTargets(calendar);
+    expect(measured, "the arrows, Today and at least one entry").toBeGreaterThan(3);
+    expect(small).toEqual([]);
   }
   const entry = page.locator("[data-calendar-entry]").first();
   await expect(entry).toBeVisible();

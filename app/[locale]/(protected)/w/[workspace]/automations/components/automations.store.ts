@@ -7,13 +7,15 @@ import type {
   AutomationListNotShown,
 } from "@/features/automation-rules/automations-list.schema";
 
-import { makeObservable, observable } from "mobx";
+import { makeObservable, observable, runInAction } from "mobx";
 
 import { Resource } from "@/generated/prisma";
 import { BaseDataViewStore } from "@/core/base/base-data-view.store";
 import { actionData } from "@/core/utils/action-data";
+import { toastZodErrorTree } from "@/core/utils/toast-zod-error-tree";
 
 import { getAutomationsListAction } from "../actions";
+import { toggleAutomation } from "./automation-row-actions";
 
 export type AutomationsListResult = GetResult<AutomationListItemDto> & {
   truncated?: boolean;
@@ -22,11 +24,12 @@ export type AutomationsListResult = GetResult<AutomationListItemDto> & {
 
 export class AutomationsStore extends BaseDataViewStore<AutomationListItemDto> {
   truncated = false;
+  pending = new Set<string>();
 
   constructor(rootStore: RootStore) {
     super(rootStore, Resource.routines);
 
-    makeObservable(this, { truncated: observable });
+    makeObservable(this, { truncated: observable, pending: observable });
   }
 
   get columnsDefinition(): TableColumn[] {
@@ -49,6 +52,20 @@ export class AutomationsStore extends BaseDataViewStore<AutomationListItemDto> {
     const notShown = (args.notShown?.rules ?? 0) + (args.notShown?.routines ?? 0);
     this.truncated = args.truncated === true || notShown > 0;
   }
+
+  toggle = async (item: AutomationListItemDto, enabled: boolean): Promise<void> => {
+    if (this.pending.has(item.id)) return;
+    runInAction(() => this.pending.add(item.id));
+    try {
+      const result = await toggleAutomation(item, enabled, { userId: this.rootStore.userStore.user?.id });
+      const row = this.items.find(({ id }) => id === item.id);
+      if (!result.ok) toastZodErrorTree(result.error);
+      else if (row) this.upsertItemLocal({ ...row, enabled });
+      await this.refresh();
+    } finally {
+      runInAction(() => this.pending.delete(item.id));
+    }
+  };
 
   protected async refreshAction(params?: GetQueryParams) {
     return actionData(getAutomationsListAction(params));

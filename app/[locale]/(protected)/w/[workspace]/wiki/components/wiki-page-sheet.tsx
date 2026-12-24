@@ -27,6 +27,7 @@ import { recordTypeIcon } from "@/components/records/record-type-icon";
 import { Alert } from "@/components/shared/alert";
 import { Button } from "@/components/ui/button";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ItemActionsTrigger } from "@/components/ui/item-actions";
 import { reportApplicationError, runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -139,11 +140,7 @@ function RecordLinks({ items }: { items: Array<WikiGraphRecordType & { count: nu
         {items.map((item) => {
           const Icon = recordTypeIcon(item.icon);
           return (
-            <IntlLink
-              key={item.id}
-              className="rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-              href={`/records/${item.id}`}
-            >
+            <IntlLink key={item.id} className={cn("rounded-md", FOCUS_EDGE_CLASS)} href={`/records/${item.id}`}>
               <AppChip interactive startContent={<Icon aria-hidden="true" />} variant={item.color ?? "secondary"}>
                 {item.count > 0 ? `${item.pluralLabel} · ${item.count}` : item.pluralLabel}
               </AppChip>
@@ -423,7 +420,7 @@ const WikiPageSurface = observer(function WikiPageSurface({
       ? [
           <button
             key="links"
-            className="underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="rounded-sm underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground"
             data-wiki-links-here=""
             type="button"
             onClick={() => linksSection.current?.scrollIntoView({ block: "start", behavior: "smooth" })}

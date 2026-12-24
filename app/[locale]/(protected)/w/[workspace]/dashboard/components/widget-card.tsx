@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { Pencil, Table2 } from "lucide-react";
 
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { ITEM_REVEAL_CLASS, ITEM_REVEAL_GROUP_CLASS, ItemActions } from "@/components/ui/item-actions";
 import { runUserAction } from "@/core/errors/report-application-error";
@@ -109,7 +110,10 @@ export const WidgetCard = observer(({ widget, onInspect, onInspectDay, readOnly 
                 ? t("RecordWidgets.dataTitle", { name: widget.name })
                 : t("Dashboard.widgetEditor.editTitle", { name: widget.name })
             }
-            className="pointer-events-none absolute inset-0 z-20 rounded-xl opacity-0 outline-none focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+            className={cn(
+              "pointer-events-none absolute inset-0 z-20 rounded-xl opacity-0 focus-visible:opacity-100",
+              FOCUS_EDGE_CLASS,
+            )}
             data-slot="widget-card-open"
             type="button"
             onClick={() => (onInspect ? onInspect(null, null) : edit())}

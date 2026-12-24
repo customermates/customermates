@@ -14,7 +14,7 @@ export default async function NotificationsPage() {
   );
 
   return (
-    <PageContainer padded={false}>
+    <PageContainer className="scroll-pt-9" padded={false}>
       <NotificationsPageView initialInbox={inbox} />
     </PageContainer>
   );

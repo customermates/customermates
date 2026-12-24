@@ -5,6 +5,7 @@ import { hashPassword } from "better-auth/crypto";
 import englishMessages from "../../i18n/locales/en.json" with { type: "json" };
 import { appPath, appUrlPattern, publicPath, publicUrlPattern } from "./app-paths";
 import { collectPageErrors, expect, test } from "./fixtures";
+import { rowOpener } from "./record-rows";
 import { addBrowserWorkspace, createBrowserWorkspace, removeBrowserWorkspace } from "./workspace";
 import { inviteToken, joinFromInvitation } from "./workspace-membership";
 import {
@@ -77,8 +78,8 @@ test("an existing login joins another workspace by invitation, waits for approva
     const admin = await signInLogin(browser, database, inviter, testInfo);
     try {
       await admin.page.goto(appPath(inviter.slug, "/settings/members"));
-      await clickHydrated(admin.page.locator('[data-slot="data-row-open"]').filter({ hasText: "Jonas Keller" }));
-      const member = admin.page.getByRole("dialog", { name: "User", exact: true });
+      await clickHydrated(rowOpener(admin.page, "Jonas Keller"));
+      const member = admin.page.getByRole("dialog", { name: "Jonas Keller", exact: true });
       await expect(member.locator("#member-modal-role")).toContainText("Admin");
       await member.locator("#member-modal-status").click();
       await admin.page.getByRole("option", { name: "Active", exact: true }).click();

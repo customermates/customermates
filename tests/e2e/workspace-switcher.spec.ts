@@ -56,7 +56,7 @@ test("the switcher lists the login's workspaces and a switch shows only the chos
   await expect(switcherWorkspaces(menu)).toHaveText([/Browser workspace/, /Bergmann Steuern/]);
   await expect(menu.locator(`[data-workspace-id="${workspace.companyId}"]`)).toHaveAttribute("aria-current", "true");
   await expect(menu.locator(`[data-workspace-id="${second.companyId}"]`)).not.toHaveAttribute("aria-current");
-  await expect(menu.getByRole("menuitem", { name: "Create workspace", exact: true })).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "New workspace", exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("ws-switcher-open.png") });
   await menu.locator(`[data-workspace-id="${second.companyId}"]`).click();
 

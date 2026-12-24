@@ -5,6 +5,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/core/utils/cn";
 import { isBrandColor } from "@/features/workspace-brand/brand-color";
@@ -76,7 +77,10 @@ export const FormAccentColor = observer(function FormAccentColor({
 
           <input
             aria-label={t("Workspaces.branding.accentPicker")}
-            className="absolute top-1/2 right-1.5 size-9 -translate-y-1/2 cursor-pointer rounded-md border border-input bg-input-background p-1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+            className={cn(
+              "absolute top-1/2 right-1.5 size-9 -translate-y-1/2 cursor-pointer rounded-md border border-input bg-input-background p-1 disabled:cursor-not-allowed disabled:opacity-50",
+              FOCUS_EDGE_CLASS,
+            )}
             disabled={!editable || isLoading}
             id={`${idPrefix}-picker`}
             type="color"

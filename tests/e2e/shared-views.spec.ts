@@ -378,8 +378,8 @@ test("offers adding and importing on an empty list only to members who may creat
   try {
     await creator.page.goto(listPath);
     await expect(creator.page.getByText(englishMessages.RecordModel.emptyDescription, { exact: true })).toBeVisible();
-    await expect(creator.page.getByRole("button", { name: /^Add your first /i })).toBeVisible();
-    await expect(creator.page.locator("#records-add")).toBeVisible();
+    await expect(creator.page.locator("[data-page-state-action]")).toHaveText("New Field trial");
+    await expect(creator.page.locator("#records-add")).toHaveAccessibleName("New Field trial");
     expect(await importOffered(creator.page)).toBe(true);
 
     for (const member of [editor, reader]) {
@@ -388,7 +388,7 @@ test("offers adding and importing on an empty list only to members who may creat
         member.page.getByText("You do not have permission to add Field trials.", { exact: true }),
       ).toBeVisible();
       await expect(member.page.getByText(englishMessages.RecordModel.emptyDescription, { exact: true })).toHaveCount(0);
-      await expect(member.page.getByRole("button", { name: /^Add your first /i })).toHaveCount(0);
+      await expect(member.page.locator("[data-page-state-action]")).toHaveCount(0);
       await expect(member.page.locator("#records-add")).toHaveCount(0);
       await expect(member.page.locator("#records-filter")).toBeEnabled();
       expect(await importOffered(member.page)).toBe(false);

@@ -300,7 +300,7 @@ test("starting empty as a solo owner skips the invitations and finishes after th
   await clickHydrated(page.locator("#onboarding-channel-skip"));
 
   await expect(page).toHaveURL(appUrlPattern(await workspaceSlugOf(database, companyId), "/dashboard$"));
-  await expect(page.getByRole("button", { name: "Create list" }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "New list" }).first()).toBeVisible();
   const lists = await database.query('SELECT 1 FROM "RecordTypeDefinition" WHERE "companyId"=$1', [companyId]);
   expect(lists.rowCount).toBe(0);
   expect(await onboardingState(database, companyId)).toEqual([{ wizard: expect.any(Date), setup: expect.any(Date) }]);

@@ -11,6 +11,7 @@ import {
 } from "@/core/di";
 import { requireAccess } from "@/features/auth/next/require";
 import { PageContainer } from "@/components/shared/page-container";
+import { SettingsPage } from "@/components/shared/settings-page";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 
 export default async function WorkspaceGeneralPage() {
@@ -28,13 +29,15 @@ export default async function WorkspaceGeneralPage() {
 
   return (
     <PageContainer>
-      <WorkspaceGeneralView
-        brand={brand}
-        deleteRefusal={deletion.refusal}
-        leaveRefusal={leave.refusal}
-        publicLinks={publicLinks}
-        workspace={workspace}
-      />
+      <SettingsPage>
+        <WorkspaceGeneralView
+          brand={brand}
+          deleteRefusal={deletion.refusal}
+          leaveRefusal={leave.refusal}
+          publicLinks={publicLinks}
+          workspace={workspace}
+        />
+      </SettingsPage>
     </PageContainer>
   );
 }

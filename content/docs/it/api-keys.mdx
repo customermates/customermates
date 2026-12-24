@@ -7,10 +7,10 @@ Le chiavi API autenticano i client Model Context Protocol (MCP) e REST sul CRM C
 
 ## Come si crea una chiave API? [#how-do-i-create-an-api-key]
 
-Apri [Chiavi API e connettori](app:settings/api-keys) nelle Impostazioni e clicca su [Aggiungi](app:settings/api-keys?focus=generate). La finestra **Aggiungi una chiave API** offre due strade:
+Apri [Chiavi API e connettori](app:settings/api-keys) nelle Impostazioni e clicca su [Nuova chiave API](app:settings/api-keys?focus=generate). La finestra offre due strade:
 
 - **Chiave API standard**: inserisci un **Nome** che indichi dove viene usata la chiave, per esempio `Claude Desktop, personal laptop` (fino a 255 caratteri), scegli se vuoi una data sotto **Scade tra** e clicca su **Salva**. La chiave compare una sola volta sotto **Chiave API creata**: copiala prima di chiudere la finestra.
-- **Connessioni rapide**: scegli **Claude**, **ChatGPT & Codex**, **Cursor** o **Gemini**, poi la configurazione adatta a dove la usa. Per una configurazione locale (**Claude Code o Desktop**, poi **Claude Code** o **Claude Desktop**; **Codex CLI o IDE**; Cursor o Gemini) clicca su **Crea chiave API**: la finestra crea la chiave e mostra lo snippet di configurazione di quel client con la chiave già inserita. **Account Claude** e **App ChatGPT** si collegano invece tramite OAuth e non creano alcuna chiave. Al termine clicca su **Fine**.
+- **Connessioni rapide**: scegli **Claude**, **ChatGPT & Codex**, **Cursor** o **Gemini**, poi la configurazione adatta a dove la usi. Per una configurazione locale (**Claude Code o Desktop**, poi **Claude Code** o **Claude Desktop**; **Codex CLI o IDE**; Cursor o Gemini) clicca su **Crea una chiave API**: la finestra crea la chiave e mostra lo snippet di configurazione di quel client con la chiave già inserita. **Account Claude** e **App ChatGPT** si collegano invece tramite OAuth e non creano alcuna chiave. Al termine clicca su **Fine**.
 
 Una chiave creata con **Connessioni rapide** prende il nome del suo client (`Claude Code`, `Claude Desktop`, `Codex`, `Cursor` o `Gemini`) e scade 365 giorni dopo la creazione; lì non è possibile scegliere un altro nome né un’altra data. La finestra mostra la scadenza sotto lo snippet di configurazione. Il passaggio IA della procedura guidata di benvenuto crea le sue chiavi allo stesso modo. Nome e scadenza di una chiave non si possono modificare dopo la creazione.
 
@@ -21,7 +21,7 @@ Le chiavi appartengono all’utente che le ha create e ne ereditano i permessi. 
 La pagina Chiavi API e connettori segue la riga **API e webhook** del ruolo, che un membro con **Modifica** su **Utenti e ruoli** imposta sotto [Ruoli](app:settings/roles):
 
 - **Accesso in lettura** **Tutti** mostra le chiavi API nelle Impostazioni ed elenca le proprie chiavi. Con **Nessuno** la voce è nascosta e la pagina non si può aprire.
-- **Crea** aggiunge il pulsante **Aggiungi**, ed **Elimina** consente di eliminare le chiavi. Senza queste opzioni si vedono le chiavi già esistenti, ma non se ne possono creare né eliminare.
+- **Crea** aggiunge il pulsante **Nuova chiave API**, ed **Elimina** consente di eliminare le chiavi. Senza queste opzioni si vedono le chiavi già esistenti, ma non se ne possono creare né eliminare.
 
 Un nuovo ruolo parte senza alcuna casella selezionata e con **Accesso in lettura** **Nessuno**: di default solo i membri con il ruolo integrato **Amministratore** possono quindi creare chiavi API. La stessa riga apre anche i [Webhook](app:settings/webhooks) e le relative consegne, quindi concederla per le chiavi API permette al membro di vedere tutti i webhook dello spazio di lavoro e, con **Crea**, **Modifica** o **Elimina**, di cambiarli.
 

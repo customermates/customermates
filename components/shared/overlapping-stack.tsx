@@ -76,10 +76,7 @@ export function OverlappingStack<TBadge, TRow = never>({
         <DropdownMenuTrigger asChild>
           <button
             aria-label={triggerLabel}
-            className={cn(
-              stackClassName,
-              "cursor-pointer rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-            )}
+            className={cn(stackClassName, "cursor-pointer rounded-full")}
             disabled={!ready}
             type="button"
           >

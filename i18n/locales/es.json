@@ -1003,20 +1003,24 @@
   },
   "ApiKeyModal": {
     "addDescription": "Crea una clave para tu propia integración o elige un cliente de IA para recibir una configuración guiada.",
-    "addTitle": "Añadir una clave de API",
     "backToOptions": "Todas las opciones de claves de API",
     "expiresIn": "Caduca en",
     "expiresInPlaceholder": "Nunca caduca",
     "keyCreated": "Clave de API creada",
     "keyWarning": "Copia esta clave ahora. No podrás volver a verla. Úsala con cuidado, porque si se pierde alguien podría hacerse pasar por ti.",
+    "newTitle": "Nueva clave de API",
     "quickDescription": "Elige la IA que usas y te mostraremos solo la configuración que necesita.",
     "quickTitle": "Conexiones rápidas",
     "standardDescription": "Elige un nombre y, si quieres, una fecha de caducidad.",
     "standardTitle": "Clave de API estándar",
-    "title": "Crear una clave de API"
+    "title": "Clave de API"
   },
   "ApiKeysCard": {
     "unnamed": "Sin nombre"
+  },
+  "AuditLog": {
+    "emptyBody": "Aquí aparece cada cambio en los registros, los ajustes y el modelo de datos, con quién lo hizo y cuándo.",
+    "emptyTitle": "Aún no hay cambios"
   },
   "AuthMethods": {
     "magicLink": {
@@ -1228,7 +1232,6 @@
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Cuando un webhook entrante entrega datos"
     },
-    "title": "Automatizaciones",
     "trigger": {
       "bookingChanged": "Se cancela o se reprograma una reserva",
       "dateReached": "Se alcanza una fecha",
@@ -1569,7 +1572,6 @@
     "demoNote": "Este es el espacio de trabajo de demostración: puedes ver las páginas de reservas, pero los cambios no se guardan.",
     "description": "Una página de reservas permite que cualquiera reserve una reunión en tu calendario conectado sin necesidad de cuenta. Los visitantes ven tus horarios libres, y cada reserva crea el evento en el calendario, la persona y un registro en tu CRM.",
     "edit": "Editar",
-    "editTitle": "Editar página de reservas",
     "empty": "Aún no hay páginas de reservas",
     "fields": {
       "buffer": "Margen entre reuniones",
@@ -1641,6 +1643,7 @@
     "roundRobinHint": "Se ofrece un horario cuando al menos un anfitrión está libre. Cada reserva va al anfitrión libre con menos reservas próximas, a su calendario conectado. Tú también eres siempre anfitrión.",
     "saved": "Página de reservas guardada",
     "selfHostedNote": "Las páginas de reservas usan la conexión de calendario alojada y no están disponibles con el autoalojamiento.",
+    "title": "Página de reservas",
     "today": "Hoy",
     "tomorrow": "Mañana",
     "unavailableField": "Campo ya no disponible",
@@ -1706,8 +1709,6 @@
       "suggestions": "Sugerencias"
     },
     "labels": {
-      "addRole": "Añadir rol",
-      "addWebhook": "Añadir webhook",
       "connect": {
         "claude": "Conectar Claude",
         "cursor": "Conectar Cursor",
@@ -1725,7 +1726,6 @@
         "whatsapp": "Conectar WhatsApp"
       },
       "connectChannel": "Conectar un canal",
-      "createApiKey": "Crear clave de API",
       "switchWorkspace": "Cambiar de espacio de trabajo…",
       "themeDark": "Cambiar al tema oscuro",
       "themeLight": "Cambiar al tema claro",
@@ -1743,8 +1743,8 @@
     "resolving": "Buscando el mejor resultado…",
     "synonyms": {
       "action": {
-        "add": "nuevo, crear, nuevo registro",
-        "createWorkspace": "nuevo espacio de trabajo, añadir espacio de trabajo, nueva empresa",
+        "add": "nuevo, añadir, nuevo registro",
+        "createWorkspace": "crear espacio de trabajo, añadir espacio de trabajo, nueva empresa",
         "inviteMembers": "añadir usuario, invitar compañero, equipo",
         "sendFeedback": "informar de un problema, sugerencia, soporte",
         "shortcuts": "teclas rápidas, teclas, teclado",
@@ -1771,7 +1771,7 @@
       "setting": {
         "apiKeys": {
           "claude": "Claude, Anthropic, Claude Code, Claude Desktop, MCP, conector, IA",
-          "create": "nueva clave de API, generar token",
+          "create": "crear clave de API, generar token",
           "cursor": "Cursor, MCP, conector, IA, editor",
           "gemini": "Gemini, Google Gemini, Gemini CLI, MCP, conector, IA",
           "openai": "ChatGPT, Codex, OpenAI, MCP, conector, IA"
@@ -1798,10 +1798,10 @@
           "theme": "apariencia, modo oscuro, modo claro, colores"
         },
         "roles": {
-          "create": "nuevo rol, permisos"
+          "create": "añadir rol, permisos"
         },
         "webhooks": {
-          "create": "nuevo webhook"
+          "create": "añadir webhook"
         }
       },
       "settings": {
@@ -1941,7 +1941,6 @@
     "emptyState": {
       "body": "Empieza añadiendo tu primer elemento «{singular}».",
       "clearFilters": "Borrar filtros",
-      "cta": "Añade tu primer elemento «{singular}»",
       "dashboardBody": "Los widgets aparecerán aquí a medida que añadas datos.",
       "dashboardNoListsBody": "Tu espacio de trabajo aún no tiene listas. Crea una lista para empezar a añadir registros y widgets.",
       "dashboardTitle": "Aún no hay nada que mostrar",
@@ -2743,12 +2742,10 @@
     "description": "Comparte este enlace con los usuarios que quieras invitar a tu empresa.",
     "expiresAt": "Caduca el {date}.",
     "generating": "Generando el enlace...",
-    "label": "Enlace de invitación",
-    "title": "Invitar a un usuario"
+    "label": "Enlace de invitación"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Puedes editar tu propia cuenta en tus <settingsLink>ajustes</settingsLink>.",
-    "title": "Usuario"
+    "activeUserWarning": "Puedes editar tu propia cuenta en tus <settingsLink>ajustes</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternativa a {competitor}"
@@ -2950,7 +2947,6 @@
         "lastUsed": "Último uso",
         "name": "Nombre"
       },
-      "create": "Crear clave",
       "created": "Creada el {date}",
       "createHint": "Para Zapier, n8n, Make o tus propios scripts",
       "description": "Para tus propios scripts y herramientas como Zapier.",
@@ -3015,7 +3011,7 @@
   "CreatePalette": {
     "add": {
       "createListDescription": "Empieza en blanco o con una plantilla",
-      "placeholder": "Busca qué quieres añadir"
+      "placeholder": "Busca qué quieres crear"
     },
     "automation": {
       "agent": "Agente",
@@ -3920,13 +3916,11 @@
     "youPrefix": "Tú:"
   },
   "IncomingWebhooks": {
-    "add": "Añadir webhook entrante",
     "addRow": "Añadir campo",
     "clearSecret": "Quitar el secreto de firma",
     "deleted": "Webhook entrante eliminado",
     "deliveries": "Entregas",
     "deliveriesTitle": "Entregas de {name}",
-    "editTitle": "Editar webhook entrante",
     "emptyBody": "Crea un endpoint para una lista, asigna los campos del cuerpo JSON y pega la dirección en el otro sistema.",
     "emptyTitle": "Aún no hay webhooks entrantes",
     "enabled": "Acepta solicitudes",
@@ -3969,6 +3963,7 @@
     "signatureHelp": "Con un secreto de firma, cada solicitud debe enviar en esta cabecera t=…,v1=…: la hora Unix en segundos y el HMAC-SHA256 hexadecimal de esa hora, un punto y el cuerpo sin procesar. Se rechazan las solicitudes firmadas más de 5 minutos antes o después de la hora del servidor, y también los cuerpos de más de 256 KB.",
     "signingSecret": "Secreto de firma (opcional)",
     "test": "Guardar y probar con el ejemplo",
+    "title": "Webhook entrante",
     "trial": "Probar con un ejemplo",
     "url": "Dirección secreta",
     "urlAfterSave": "La dirección secreta aparece al guardar."
@@ -4006,7 +4001,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Añadir un registro o una lista",
+      "add": "Crear un registro o una lista",
       "askMate": "Preguntar a Mate",
       "close": "Cerrar el diálogo o panel superior",
       "goConfigure": "Modelo de datos",
@@ -4202,7 +4197,6 @@
     "title": "Haz seguimiento desde LinkedIn y el correo"
   },
   "NavigationBar": {
-    "addEntity": "Añadir {entity}",
     "addPickerTitle": "Crear nuevo…",
     "affiliate": "Programa de afiliados",
     "automations": "Automatizaciones",
@@ -4211,6 +4205,7 @@
     "docs": "Documentación",
     "features": "Funciones",
     "inbox": "Bandeja de entrada",
+    "new": "Nuevo",
     "notifications": "Notificaciones",
     "operator": "Consola del operador",
     "overview": "Resumen",
@@ -5000,6 +4995,8 @@
     "connectCalendar": "Conectar calendario",
     "createSubscription": "Crear URL de suscripción",
     "download": "Descargar .ics",
+    "emptyBody": "Una fuente de fechas es un campo de fecha de una lista, como el vencimiento de tus tareas: aquí aparece cada registro con esa fecha.",
+    "emptyTitle": "Tu calendario aún está vacío",
     "endDate": "Fecha de fin",
     "entryCount": "{count, plural, one {# entrada} other {# entradas}}",
     "event": "Evento",
@@ -5701,7 +5698,7 @@
     "constant": "Valor fijo",
     "contactFullName": "Nombre completo",
     "createdAt": "Creado el",
-    "createList": "Crear lista",
+    "createList": "Nueva lista",
     "createSublist": "Nueva sublista de {list}",
     "currency": "Moneda",
     "decimalPlaces": "Decimales",
@@ -5945,7 +5942,7 @@
     "multipleValues": "Permitir varios valores",
     "name": "Nombre",
     "nameRequired": "Introduce un nombre.",
-    "newRecord": "Nuevo registro",
+    "newRecord": "Crear {type}",
     "no": "No",
     "noGrouping": "Sin agrupación",
     "noLinkedRecords": "No hay registros vinculados",
@@ -6234,6 +6231,7 @@
     "dataModelNote": "Crear y cambiar listas, campos y relaciones en Modelo de datos.",
     "edit": "Editar",
     "manageAccess": "Gestión",
+    "newTitle": "Nuevo rol",
     "ownRoleAlert": "Este rol está asignado a ti y no se puede editar. Pide a otro administrador que lo cambie.",
     "readAccess": "Acceso de lectura",
     "readAll": "Todos",
@@ -7149,6 +7147,7 @@
     "disabled": "Desactivado",
     "enabled": "Activado",
     "headersDescription": "Cabeceras opcionales enviadas en cada entrega, una por línea como Nombre: valor. Úsalas para receptores que exigen su propia autenticación. Content-Type y la cabecera de firma no se pueden sobrescribir.",
+    "newTitle": "Nuevo webhook",
     "ownerHelp": "Cada webhook tiene un propietario, al principio el miembro que lo creó. Cada entrega sigue el acceso actual del propietario, y el webhook se pausa cuando el propietario deja el espacio de trabajo o pierde el acceso.",
     "paused": "En pausa",
     "pausedOwnerAccessLost": "Este webhook se pausó porque su propietario ya no puede leer los datos de uno de sus eventos. Vuelve a activarlo para hacerte cargo: las entregas seguirán entonces tu acceso.",
@@ -7469,6 +7468,7 @@
     "memberCount": "{count, plural, one {# miembro} other {# miembros}}",
     "nameDescription": "Todos los miembros ven este nombre en el menú del espacio de trabajo.",
     "nameLabel": "Nombre del espacio de trabajo",
+    "newTitle": "Nuevo espacio de trabajo",
     "noPlan": "Sin plan",
     "publicLinks": {
       "activeCount": "{count, plural, =0 {Ningún enlace público activo} one {# enlace público activo} other {# enlaces públicos activos}}",

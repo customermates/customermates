@@ -11,7 +11,7 @@ test("opens a docs page link and highlights its control", async ({ page, slug })
   await expect(page).toHaveURL(appPath(slug, "/settings/roles"));
 });
 
-test("rendered Add links on Roles in every content language open the page and highlight Add", async ({ page, slug }) => {
+test("the docs link to a new role highlights its button in every content language", async ({ page, slug }) => {
   for (const locale of CONTENT_LOCALES) {
     await page.goto(`/${locale}/docs/app-company`);
     const link = page.locator(`a[href$="${workspaceEntryHref(ADD_ROLE)}"]`).first();

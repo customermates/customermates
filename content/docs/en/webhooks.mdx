@@ -12,7 +12,7 @@ Webhooks let other systems react to CRM changes without polling, for example to 
 
 ## How do I create a webhook? [#how-do-i-create-a-webhook]
 
-Open [Webhooks](app:settings/webhooks), click [Add](app:settings/webhooks?focus=add), fill in the **Webhook** dialog, enter the **URL** and click **Save**.
+Open [Webhooks](app:settings/webhooks), click [New webhook](app:settings/webhooks?focus=add), fill in the dialog, enter the **URL** and click **Save**.
 
 | Field | What it does |
 | --- | --- |
@@ -67,7 +67,7 @@ Access comes from the **API & Webhooks** row of a role in [Roles](app:settings/r
 | Role setting on **API & Webhooks** | What members with that role can do |
 | --- | --- |
 | **Read access** **None** (the default for a new role) | Webhooks are hidden; opening the page directly leads to the Dashboard. |
-| **Read access** **All**, no checkbox ticked | Open Webhooks and its deliveries, open every webhook read-only and open **Event Details** for every delivery. A saved **Secret** and each **Custom headers** value appear as `********`; header names stay visible. |
+| **Read access** **All**, no checkbox ticked | Open Webhooks and its deliveries, open every webhook read-only and open **Event details** for every delivery. A saved **Secret** and each **Custom headers** value appear as `********`; header names stay visible. |
 | **Read access** **All** plus **Create** | Add webhooks and resend deliveries. |
 | **Read access** **All** plus **Edit** | Edit webhooks and see saved **Secret** and **Custom headers** values. |
 | **Read access** **All** plus **Delete** | Delete webhooks. |
@@ -152,11 +152,11 @@ The template may be up to 8,192 characters, must produce a JSON object and is ch
 
 **Removing a secret or a template.** The dialog rejects saving **Secret** or **Body template** empty once set. Update the webhook through `manage_webhooks` or `PATCH /api/v1/webhooks/{id}` with `secret: null` or `bodyTemplate: null`, or delete and recreate it.
 
-Deliveries are recorded with the event payload, not the rendered body, so **Event Details** shows the event that fired rather than the exact bytes sent.
+Deliveries are recorded with the event payload, not the rendered body, so **Event details** shows the event that fired rather than the exact bytes sent.
 
 ## How do I send to Slack, Discord or n8n? [#how-do-i-send-to-slack-discord-or-n8n]
 
-Each recipe gives the URL, custom headers and body template to enter after [Add](app:settings/webhooks?focus=add) in Webhooks. Set a secret in every case; a receiver that cannot verify it ignores the header.
+Each recipe gives the URL, custom headers and body template to enter after [New webhook](app:settings/webhooks?focus=add) in Webhooks. Set a secret in every case; a receiver that cannot verify it ignores the header.
 
 ### Claude Code routines [#claude-code-routines]
 
@@ -252,11 +252,11 @@ Retries run inside the same delivery, so they add no records: each record shows 
 
 Every delivery is recorded on the [Webhook log](app:settings/webhook-deliveries) page, newest first, with **URL**, **Event**, **Element** (the affected record), **Status**, **Status Code** and **Created at**. In [Filter](app:settings/webhook-deliveries?focus=filter), searching matches the event and the URL, and filters cover the event, the URL and the creation date. Through MCP, use `manage_webhooks` with `action: "list_deliveries"`; over REST, `GET /api/v1/webhooks/deliveries` lists the deliveries of every webhook and `GET /api/v1/webhooks/{id}/deliveries` those of one webhook, newest first. Delivery records are kept as long as the workspace exists.
 
-Click a row to open **Event Details**: the status (**Pending**, **Sending**, **Delivered** or **Failed**), **URL**, **Event**, **Element**, **Created At**, **Status Code**, **Response Message** and the **Event payload**. A messaging event's payload is shown as it was sent. A record event's payload is read again with your current access: values you cannot read appear as restricted, and the payload stays empty when you cannot read the record.
+Click a row to open **Event details**: the status (**Pending**, **Sending**, **Delivered** or **Failed**), **URL**, **Event**, **Element**, **Created At**, **Status Code**, **Response Message** and the **Event payload**. A messaging event's payload is shown as it was sent. A record event's payload is read again with your current access: values you cannot read appear as restricted, and the payload stays empty when you cannot read the record.
 
 ## How do I resend a delivery? [#how-do-i-resend-a-delivery]
 
-To resend, click **Resend** at the top of **Event Details**. It appears once the delivery is **Delivered** or **Failed**, for roles with **Create** on **API & Webhooks**; through MCP, use `manage_webhooks` with `action: "resend_delivery"` and the delivery id, and over REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. A resend creates a new delivery record with the webhook's current URL, secret, headers and template; the original stays unchanged. A messaging event is resent from its stored event. A record event is read again with the webhook owner's current access, only that owner or an administrator can resend it, and the resend is refused when the webhook's record sources changed since the original delivery. The webhook must still exist, be enabled and subscribe to the event; deliveries of retired type-specific events cannot be resent. The Webhooks and Webhook log pages show such an event with **(legacy)**, for example **Contact created (legacy)**.
+To resend, click **Resend** at the top of **Event details**. It appears once the delivery is **Delivered** or **Failed**, for roles with **Create** on **API & Webhooks**; through MCP, use `manage_webhooks` with `action: "resend_delivery"` and the delivery id, and over REST `POST /api/v1/webhooks/{id}/deliveries/{deliveryId}/resend`. A resend creates a new delivery record with the webhook's current URL, secret, headers and template; the original stays unchanged. A messaging event is resent from its stored event. A record event is read again with the webhook owner's current access, only that owner or an administrator can resend it, and the resend is refused when the webhook's record sources changed since the original delivery. The webhook must still exist, be enabled and subscribe to the event; deliveries of retired type-specific events cannot be resent. The Webhooks and Webhook log pages show such an event with **(legacy)**, for example **Contact created (legacy)**.
 
 ## Are deliveries ordered, and do they arrive in the right order? [#are-deliveries-ordered]
 
@@ -274,10 +274,10 @@ The value of a Formatted text field in payloads is a `richText` value whose `doc
 
 ## How do I debug a delivery? [#how-do-i-debug-a-delivery]
 
-- Find the delivery under [Webhook log](app:settings/webhook-deliveries) and open it to see **Event Details**.
+- Find the delivery under [Webhook log](app:settings/webhook-deliveries) and open it to see **Event details**.
 - Use [webhook.site](https://webhook.site) as a throwaway receiver while testing.
 - `manage_webhooks` with `action: "list_deliveries"`, `GET /api/v1/webhooks/deliveries` and `GET /api/v1/webhooks/{id}/deliveries` support `searchTerm` on URL and event name.
-- Customermates stores only the HTTP status code and status text your receiver returned (for example `404` and `Not Found`), shown as **Status Code** and **Response Message** in **Event Details**. The response body is not stored, so log it on the receiving side. Without a response, **Status Code** shows a dash (the list column stays empty) and **Response Message** names the cause, such as the timeout.
+- Customermates stores only the HTTP status code and status text your receiver returned (for example `404` and `Not Found`), shown as **Status Code** and **Response Message** in **Event details**. The response body is not stored, so log it on the receiving side. Without a response, **Status Code** shows a dash (the list column stays empty) and **Response Message** names the cause, such as the timeout.
 
 ## Which events exist? [#which-events-exist]
 
@@ -346,7 +346,7 @@ For all of them except `automation.rule.fired`, `actorId` is `null`. `automation
 
 ## How do I receive data from other tools with an incoming webhook? [#incoming-webhooks]
 
-An incoming webhook lets another system create or update records by posting JSON to a secret address, for example a form tool, a payment provider or an n8n workflow. Open [Incoming webhooks](app:settings/incoming-webhooks) in Settings, between Webhooks and Webhook log, and click **Add incoming webhook**. Choose the **List** whose records the endpoint fills, enter a **Name**, and paste a **Sample body (JSON)**. Under **Field mapping**, **Add field** for each value: the **JSON path** where it sits in the body, such as `data.email` or `items[0].name`, and the **Field** of the list that receives it. **When a request arrives** is either **Always create a record** or **Update the matching record, or create one**; for the second, choose **Find the existing record by**, one of the mapped fields. **Save and test with the sample** shows what a request would do, create, update or refuse, without writing anything. The **Secret address** appears after you save. It ends in `/api/hooks/…` and carries its own secret, so anyone who has it can post to it, and **Replace the secret address** makes the old one stop working. Requests run with the access of the member who created the endpoint, and the change history of a record names the incoming webhook as its source.
+An incoming webhook lets another system create or update records by posting JSON to a secret address, for example a form tool, a payment provider or an n8n workflow. Open [Incoming webhooks](app:settings/incoming-webhooks) in Settings, between Webhooks and Webhook log, and click **New incoming webhook**. Choose the **List** whose records the endpoint fills, enter a **Name**, and paste a **Sample body (JSON)**. Under **Field mapping**, **Add field** for each value: the **JSON path** where it sits in the body, such as `data.email` or `items[0].name`, and the **Field** of the list that receives it. **When a request arrives** is either **Always create a record** or **Update the matching record, or create one**; for the second, choose **Find the existing record by**, one of the mapped fields. **Save and test with the sample** shows what a request would do, create, update or refuse, without writing anything. The **Secret address** appears after you save. It ends in `/api/hooks/…` and carries its own secret, so anyone who has it can post to it, and **Replace the secret address** makes the old one stop working. Requests run with the access of the member who created the endpoint, and the change history of a record names the incoming webhook as its source.
 
 Send a `POST` with a JSON body. The answer is `201` for a created and `200` for an updated record, with its `recordId`. For a signature check, set a **Signing secret** and a **Signature header** (the default is `x-signature`): every request must then carry a [timestamped signature](#incoming-webhook-signature) in that header, and a wrong, missing or outdated signature is refused with `401`. An `Idempotency-Key` header of at least 8 characters makes a repeated request count once. A body over 256 KB is refused with `413`, a body that is not valid JSON or does not fit the field types with `400` or `422`, more than 120 requests per minute for one endpoint with `429` and a `Retry-After` header, and a request while the workspace is on a plan without webhooks with `403`. **Deliveries** lists every request of the last 30 days with its outcome, the record it created or updated and the body, so you can see why one was refused. Incoming webhooks follow the plan rule of outgoing ones below: on Customermates Cloud they start on Starter, and self-hosted installs have no limit. Agents manage them with the MCP tool `manage_incoming_webhooks`, and REST has the endpoints under `/api/v1/incoming-webhooks/`.
 

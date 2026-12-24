@@ -102,7 +102,7 @@ describe("WorkspaceSwitcherItems", () => {
     expect(item("company-b")?.textContent).toContain("Workspaces.fallbackName");
     expect(item("company-b")?.getAttribute("aria-current")).toBeNull();
     expect(item("company-c")?.textContent).toContain("Common.userStatuses.pendingAuthorization");
-    expect(document.getElementById("workspace-menu-create")?.textContent).toContain("Workspaces.create");
+    expect(document.getElementById("workspace-menu-create")?.textContent).toContain("Workspaces.newTitle");
   });
 
   it("tells several unnamed workspaces apart by the day they were created", () => {

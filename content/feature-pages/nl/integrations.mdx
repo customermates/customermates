@@ -17,7 +17,7 @@ sections:
       - title: "Maak de inkomende webhook in Slack"
         description: "Maak in Slack een app, zet inkomende webhooks aan, voeg een webhook toe aan je werkruimte en kies het kanaal. Kopieer de URL en houd die geheim."
       - title: "Voeg de webhook van Customermates toe"
-        description: "Plak onder Instellingen → Webhooks → Toevoegen de Slack-URL, selecteer Record aangemaakt en kies Deals onder Records uit."
+        description: "Plak onder Instellingen → Webhooks → Nieuwe webhook de Slack-URL, selecteer Record aangemaakt en kies Deals onder Records uit."
       - title: "Schrijf het bodysjabloon"
         description: "Voer {\"text\": \"Nieuwe deal: {{data.record.ref.recordId}}\"} in. Elk pad onder {{data}} werkt als plaatsaanduiding."
       - title: "Test en controleer het log"
@@ -107,7 +107,7 @@ Webhooks, REST en MCP horen bij Starter voor [[commercial.price.starter.monthly]
 
 ## Webhooks
 
-Maak een webhook aan onder **Instellingen → Webhooks → Toevoegen**, plak de URL van de ontvanger, kies gebeurtenissen en kies de lijst onder **Records uit**. Je kunt kiezen uit [[derived.webhooks.events.total]] gebeurtenissen: [[derived.webhooks.events.records]] recordgebeurtenissen (aangemaakt, bijgewerkt, naar de prullenbak verplaatst, hersteld en definitief verwijderd, voor elke lijst die je kiest, ook je eigen) en [[derived.webhooks.events.messaging]] berichtgebeurtenissen, zoals een ontvangen bericht of e-mail en een gewijzigde agenda-afspraak.
+Maak een webhook aan onder **Instellingen → Webhooks → Nieuwe webhook**, plak de URL van de ontvanger, kies gebeurtenissen en kies de lijst onder **Records uit**. Je kunt kiezen uit [[derived.webhooks.events.total]] gebeurtenissen: [[derived.webhooks.events.records]] recordgebeurtenissen (aangemaakt, bijgewerkt, naar de prullenbak verplaatst, hersteld en definitief verwijderd, voor elke lijst die je kiest, ook je eigen) en [[derived.webhooks.events.messaging]] berichtgebeurtenissen, zoals een ontvangen bericht of e-mail en een gewijzigde agenda-afspraak.
 
 Dit zijn de details die ertoe doen als je erop bouwt:
 

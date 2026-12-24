@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { Alert } from "@/components/shared/alert";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
@@ -25,7 +26,6 @@ import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { AppChip } from "@/components/chip/app-chip";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { Action } from "@/generated/prisma";
 import { eventLabel } from "@/features/event/event-label";
 import { actionData } from "@/core/utils/action-data";
@@ -36,8 +36,9 @@ const BODY_TEMPLATE_PLACEHOLDER = '{"text": "{{event}} ({{id}})"}';
 export const WebhookModal = observer(() => {
   const t = useTranslations();
   const { webhookModalStore, userStore } = useRootStore();
-  const { form, isDisabled } = webhookModalStore;
+  const { form, savedState, isDisabled } = webhookModalStore;
   const { showDeleteConfirmation } = useDeleteConfirmation();
+  const title = savedState.url || t("WebhookModal.newTitle");
   const pausedMessages = {
     triggerFieldDeleted: t("WebhookModal.pausedTriggerFieldDeleted"),
     ownerInactive: t("WebhookModal.pausedOwnerInactive"),
@@ -53,6 +54,7 @@ export const WebhookModal = observer(() => {
 
   return (
     <AppModal
+      titleInContent
       actions={
         form?.id && webhookModalStore.ownsRecordAccess && webhookModalStore.allows(Action.delete)
           ? [
@@ -69,13 +71,11 @@ export const WebhookModal = observer(() => {
           : []
       }
       store={webhookModalStore}
-      title={t("WebhookModal.title")}
+      title={title}
     >
       <AppForm store={webhookModalStore}>
         <AppCard className="relative">
-          <AppCardHeader>
-            <h2 className="truncate text-x-lg">{t("WebhookModal.title")}</h2>
-          </AppCardHeader>
+          <AppModalHeading kind={form.id && t("WebhookModal.title")} title={title} />
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             {pausedMessage && <Alert data-webhook-paused="" description={pausedMessage} variant="warning" />}

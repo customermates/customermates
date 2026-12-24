@@ -44,7 +44,7 @@ async function addEarlierAdministrator(database: Client, workspace: BrowserWorks
 }
 
 async function fillCreateWorkspace(page: Page, name: string) {
-  const dialog = page.getByRole("dialog", { name: "Create workspace" });
+  const dialog = page.getByRole("dialog", { name: "New workspace" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText(englishMessages.Workspaces.createDescription);
   await dialog.locator("#create-workspace-name").fill(name);
@@ -61,7 +61,7 @@ test("an extra cloud workspace asks for a plan before its onboarding and the pla
   const errors = collectPageErrors(page);
   await page.goto(appPath(workspace.slug, "/dashboard"));
   const menu = await openWorkspaceSwitcher(page);
-  await menu.getByRole("menuitem", { name: "Create workspace", exact: true }).click();
+  await menu.getByRole("menuitem", { name: "New workspace", exact: true }).click();
   const dialog = await fillCreateWorkspace(page, name);
   await expect(dialog).toContainText(englishMessages.Workspaces.billingNote);
   await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();
@@ -109,7 +109,7 @@ test("a legacy workspace another administrator set up leaves the login its trial
   await database.query('UPDATE "Company" SET "createdByAuthUserId"=NULL WHERE id=$1', [workspace.companyId]);
   await addEarlierAdministrator(database, workspace);
   await page.goto(appPath(workspace.slug, "/settings/workspaces"));
-  await clickHydrated(page.getByRole("button", { name: "Create workspace", exact: true }));
+  await clickHydrated(page.getByRole("button", { name: "New workspace", exact: true }));
   const dialog = await fillCreateWorkspace(page, name);
   await dialog.locator("#create-workspace-terms").click();
   await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();
@@ -141,7 +141,7 @@ test("a legacy workspace the login set up as its first administrator counts as i
   const errors = collectPageErrors(page);
   await database.query('UPDATE "Company" SET "createdByAuthUserId"=NULL WHERE id=$1', [workspace.companyId]);
   await page.goto(appPath(workspace.slug, "/settings/workspaces"));
-  await clickHydrated(page.getByRole("button", { name: "Create workspace", exact: true }));
+  await clickHydrated(page.getByRole("button", { name: "New workspace", exact: true }));
   const dialog = await fillCreateWorkspace(page, name);
   await expect(dialog).toContainText(englishMessages.Workspaces.billingNote);
   await dialog.locator("#create-workspace-terms").click();
@@ -174,7 +174,7 @@ test("a self-hosted workspace is ready to use at once and its onboarding opens t
   await page.goto(appPath(workspace.slug, "/settings/workspaces"));
   await expect(page.locator(`li[data-workspace-id="${workspace.companyId}"]`)).toContainText("Current");
   await expect(page.getByText(englishMessages.Workspaces.noPlan)).toHaveCount(0);
-  await clickHydrated(page.getByRole("button", { name: "Create workspace", exact: true }));
+  await clickHydrated(page.getByRole("button", { name: "New workspace", exact: true }));
   const dialog = await fillCreateWorkspace(page, name);
   await expect(dialog.locator("#create-workspace-terms")).toHaveCount(0);
   await expect(dialog).not.toContainText(englishMessages.Workspaces.billingNote);

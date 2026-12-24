@@ -35,6 +35,8 @@ type Props = {
   initialUsers: GetResult<MemberDto>;
 };
 
+const phoneRow = { details: ["role"], status: "status" };
+
 const MembersPageViewContent = observer(function MembersPageView({ initialRoles, initialUsers }: Props) {
   const { companyInviteModalStore, rolesStore, subscriptionStore, userModalStore, usersStore, userStore } =
     useRootStore();
@@ -62,17 +64,19 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
     companyInviteModalStore.open();
   }, [companyInviteModalStore]);
   const allowedAdd = usersStore.canManage ? handleAdd : undefined;
+  const addLabel = t("WorkspaceMenu.inviteMembers");
   const topBarNode = useMemo(
     () => (
       <DataViewToolbar
-        addLabel={pageState === "true-empty" ? t("Common.actions.add") : undefined}
+        addLabel={addLabel}
         anchorScope="settings-members"
+        phoneRow={phoneRow}
         searchLabel={t("Common.filters.searchFields.members")}
         store={usersStore}
         onAdd={allowedAdd}
       />
     ),
-    [allowedAdd, pageState, t, usersStore],
+    [addLabel, allowedAdd, t, usersStore],
   );
   useSetTopBarActions(topBarNode);
 
@@ -103,7 +107,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
     case "true-empty":
       body = (
         <DataViewEmpty
-          actionLabel={t("Common.actions.add")}
+          addLabel={addLabel}
           background={<MembersPageSkeleton animated={false} view={view} />}
           reason="true-empty"
           store={usersStore}
@@ -115,6 +119,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={(user) => (
             <RowActions
               contextAction={
@@ -144,6 +149,7 @@ const MembersPageViewContent = observer(function MembersPageView({ initialRoles,
               onOpen={() => runUserAction(() => userModalStore.loadById(user.id))}
             />
           )}
+          rowLabel={memberName}
           store={usersStore}
           view={view}
           onRowClick={(user) => runUserAction(() => userModalStore.loadById(user.id))}

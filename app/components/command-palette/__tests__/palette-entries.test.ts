@@ -125,6 +125,10 @@ describe("workspace palette entries", () => {
     expect(entries.filter((entry) => entry.key.startsWith("create:")).map((entry) => entry.key)).toEqual([
       `create:${DEALS}`,
     ]);
+    expect(entries.find((entry) => entry.key === `create:${DEALS}`)).toMatchObject({
+      label: "RecordModel.newRecord:Deal",
+      keywords: ["Deals", "one", "two"],
+    });
   });
 });
 

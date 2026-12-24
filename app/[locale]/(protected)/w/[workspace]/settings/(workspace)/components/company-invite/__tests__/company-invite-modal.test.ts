@@ -27,6 +27,7 @@ vi.mock("@/core/utils/use-copy-to-clipboard", () => ({
 
 vi.mock("@/components/modal/app-modal", () => ({
   AppModal: ({ children }: { children: ReactNode }) => createElement("div", null, children),
+  AppModalTitle: ({ children }: { children: ReactNode }) => createElement("h2", null, children),
 }));
 
 vi.mock("../invite-by-email-form", () => ({

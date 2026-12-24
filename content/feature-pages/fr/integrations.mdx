@@ -17,7 +17,7 @@ sections:
       - title: "Créez le webhook entrant Slack"
         description: "Dans Slack, créez une application, activez les webhooks entrants, ajoutez un webhook à votre espace de travail et choisissez le canal. Copiez l’URL et gardez-la secrète."
       - title: "Ajoutez le webhook Customermates"
-        description: "Sous Paramètres → Webhooks → Ajouter, collez l’URL Slack, sélectionnez Enregistrement créé et choisissez Affaires sous Enregistrements de."
+        description: "Sous Paramètres → Webhooks → Nouveau webhook, collez l’URL Slack, sélectionnez Enregistrement créé et choisissez Affaires sous Enregistrements de."
       - title: "Rédigez le modèle de corps"
         description: "Saisissez {\"text\" : \"New deal : {{data.record.ref.recordId}}\"}. Tout chemin sous {{data}} fonctionne comme variable."
       - title: "Testez et vérifiez le journal"
@@ -73,7 +73,7 @@ Webhooks, REST et MCP sont inclus dès Starter à [[commercial.price.starter.mon
 
 ## Webhooks
 
-Créez un webhook sous **Paramètres → Webhooks → Ajouter**, collez l’URL de réception, choisissez des évènements et la liste sous **Enregistrements de**. Vous pouvez choisir parmi [[derived.webhooks.events.total]] évènements : [[derived.webhooks.events.records]] évènements d’enregistrement (créé, mis à jour, placé dans la corbeille, restauré et supprimé définitivement, pour n’importe quelle liste de votre choix, y compris les vôtres) et [[derived.webhooks.events.messaging]] évènements de messagerie, comme un message ou un e-mail reçu et un évènement d’agenda modifié.
+Créez un webhook sous **Paramètres → Webhooks → Nouveau webhook**, collez l’URL de réception, choisissez des évènements et la liste sous **Enregistrements de**. Vous pouvez choisir parmi [[derived.webhooks.events.total]] évènements : [[derived.webhooks.events.records]] évènements d’enregistrement (créé, mis à jour, placé dans la corbeille, restauré et supprimé définitivement, pour n’importe quelle liste de votre choix, y compris les vôtres) et [[derived.webhooks.events.messaging]] évènements de messagerie, comme un message ou un e-mail reçu et un évènement d’agenda modifié.
 
 Les détails qui comptent quand vous construisez dessus :
 

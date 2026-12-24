@@ -25,7 +25,7 @@ export function MarkdownImage({ src, alt }: ComponentProps<"img"> & ExtraProps) 
   return (
     <button
       data-remote-image
-      className="not-prose inline rounded-md border border-dashed border-border px-3 py-1 text-sm break-all text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="not-prose inline rounded-md border border-dashed border-border px-3 py-1 text-sm break-all text-muted-foreground hover:bg-muted hover:text-foreground"
       type="button"
       onClick={() => {
         rememberLoadedRemoteImage(source);

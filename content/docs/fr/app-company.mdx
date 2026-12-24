@@ -9,9 +9,9 @@ Les paramètres de l’espace de travail couvrent tout ce qui concerne l’ensem
 
 Cliquez sur le nom de l’espace de travail en haut de la barre latérale pour ouvrir le menu de l’espace de travail et choisissez **Paramètres**, ou appuyez sur G puis S. Les paramètres s’ouvrent sur [Profil et préférences](app:settings/profile), et la barre latérale passe à la navigation des paramètres : vos propres pages sous **Compte**, les pages de l’espace de travail sous **Espace de travail** : [Général](app:settings/general), [Membres](app:settings/members), [Rôles](app:settings/roles), [Facturation](app:settings/billing) (Cloud uniquement), [Journal d’audit](app:settings/activity), [Agents](app:settings/agents), [Webhooks](app:settings/webhooks), [Webhooks entrants](app:settings/incoming-webhooks) et [Journal des webhooks](app:settings/webhook-deliveries). **Retour**, en haut de la navigation, ramène à la page d’où vous venez.
 
-Le menu de l’espace de travail liste les espaces de travail dont vous faites partie, pour passer de l’un à l’autre, et propose **Créer un espace de travail** ([Espaces de travail](/docs/app-workspaces)). Il contient aussi **Inviter des membres** (exige **Créer** sur **Utilisateurs et rôles**), **Membres**, **Paramètres**, **Facturation** avec la pastille de la formule (Cloud uniquement) et, pour les opérateurs de Customermates uniquement, **Console opérateur**.
+Le menu de l’espace de travail liste les espaces de travail dont vous faites partie, pour passer de l’un à l’autre, et propose **Nouvel espace de travail** ([Espaces de travail](/docs/app-workspaces)). Il contient aussi **Inviter des membres** (exige **Créer** sur **Utilisateurs et rôles**), **Membres**, **Paramètres**, **Facturation** avec la pastille de la formule (Cloud uniquement) et, pour les opérateurs de Customermates uniquement, **Console opérateur**.
 
-Votre rôle détermine ce que vous voyez. Une page que votre rôle ne peut pas lire n’apparaît pas dans la navigation, et l’ouvrir directement mène au [Tableau de bord](app:dashboard). Sur une page que vous pouvez lire sans la modifier, **Ajouter**, **Enregistrer** et **Supprimer** sont absents et les boîtes de dialogue s’ouvrent en lecture seule. Les changements de rôle s’appliquent au prochain chargement de page ou au prochain appel API du membre. Le rôle intégré **Administrateur** voit et modifie tout.
+Votre rôle détermine ce que vous voyez. Une page que votre rôle ne peut pas lire n’apparaît pas dans la navigation, et l’ouvrir directement mène au [Tableau de bord](app:dashboard). Sur une page que vous pouvez lire sans la modifier, le bouton de création, **Enregistrer** et **Supprimer** sont absents et les boîtes de dialogue s’ouvrent en lecture seule. Les changements de rôle s’appliquent au prochain chargement de page ou au prochain appel API du membre. Le rôle intégré **Administrateur** voit et modifie tout.
 
 | Page | Requis pour l’ouvrir |
 |---|---|
@@ -24,11 +24,11 @@ Sur Cloud, quand les conditions générales ou le DPA changent, les membres voie
 
 ## Membres [#members-tab]
 
-[Membres](app:settings/members) liste toutes les personnes de l’espace de travail avec **Nom**, **E-mail**, **Rôle**, **Statut**, **Mis à jour le** et **Créé le**. Recherchez et filtrez par statut et par dates dans [Filtrer](app:settings/members?focus=filter). Inviter exige **Créer** sur **Utilisateurs et rôles** ; approuver et modifier d’autres membres exige **Modifier** sur **Utilisateurs et rôles** avec l’accès en lecture **Tous**.
+[Membres](app:settings/members) liste toutes les personnes de l’espace de travail avec **Nom**, **E-mail**, **Rôle**, **Statut**, **Mis à jour le** et **Créé le**. Recherchez et filtrez par statut et par dates dans [Filtres](app:settings/members?focus=filter). Inviter exige **Créer** sur **Utilisateurs et rôles** ; approuver et modifier d’autres membres exige **Modifier** sur **Utilisateurs et rôles** avec l’accès en lecture **Tous**.
 
 ### Comment inviter des personnes, et quand le lien d’invitation expire-t-il ? [#how-do-invitations-work]
 
-Cliquez sur [Ajouter](app:settings/members?focus=add) dans Membres (ou sur **Inviter des membres** dans le menu de l’espace de travail). La boîte de dialogue **Inviter un utilisateur** comporte deux onglets :
+Cliquez sur [Inviter des membres](app:settings/members?focus=add) dans Membres ou dans le menu de l’espace de travail. La boîte de dialogue comporte deux onglets :
 
 - **Partager un lien** affiche un **Lien d’invitation** pour tout l’espace de travail, avec un bouton de copie. Il est valable 7 jours (« Expire le » avec la date) et réutilisé jusque-là ; la première fois que la boîte de dialogue s’ouvre après son expiration, un nouveau lien est créé. Toute personne disposant du lien peut s’inscrire, et il ne peut pas être révoqué avant l’échéance.
 - **Envoyer des e-mails** accepte 1 à 20 adresses, séparées par une virgule ou par Entrée. **Envoyer les invitations** envoie une fois à chaque adresse le lien de l’espace de travail et confirme par « 3 invitations envoyées. » (avec le nombre réel). Sur la formule Free, la boîte de dialogue affiche à la place **Les équipes commencent avec Starter** avec le prix, car Free a de la place pour une personne active.
@@ -37,7 +37,7 @@ Les personnes qui s’inscrivent rejoignent l’espace de travail avec le statut
 
 ### Comment approuver, modifier, désactiver ou retirer un membre ? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-Dans [Membres](app:settings/members), cliquez sur la ligne du membre pour ouvrir la boîte de dialogue **Utilisateur** : **E-mail** (lecture seule), **Prénom**, **Nom** et **Rôle** (obligatoire), **URL de l’avatar** (facultative, une image accessible publiquement) et **Statut**.
+Dans [Membres](app:settings/members), cliquez sur la ligne du membre pour ouvrir la boîte de dialogue qui porte son nom : **E-mail** (lecture seule), **Prénom**, **Nom** et **Rôle** (obligatoire), **URL de l’avatar** (facultative, une image accessible publiquement) et **Statut**.
 
 - **Approuver :** choisissez un **Rôle**, définissez **Statut** sur **Actif** et cliquez sur **Enregistrer**. Le membre peut se connecter immédiatement et compte comme un siège facturé.
 - **Désactiver :** définissez **Statut** sur **Inactif**. Cela bloque son accès à cet espace de travail (il voit **Votre accès à … est inactif** avec le nom de l’espace de travail, tandis que ses autres espaces de travail restent accessibles depuis le menu de l’espace de travail), ses clés API et ses connexions MCP pour celui-ci, retire son siège de la facturation, met ses routines en pause, et la tâche quotidienne supprime ses comptes de messagerie connectés. Définir de nouveau **Actif** le réactive. **En attente d’approbation** ne peut pas être choisi ; seule une invitation le définit.
@@ -56,7 +56,7 @@ Un rôle est un ensemble d’autorisations que reçoit chaque membre ayant ce r�
 
 ### Comment créer un rôle personnalisé, par exemple pour limiter un membre aux enregistrements qui lui sont assignés ? [#how-does-the-role-editor-work]
 
-Cliquez sur [Ajouter](app:settings/roles?focus=add), ou cliquez sur une ligne pour la modifier. L’éditeur de **Rôle** comporte trois onglets ; un onglet contenant un champ invalide affiche un point rouge :
+Cliquez sur [Nouveau rôle](app:settings/roles?focus=add), ou cliquez sur une ligne pour la modifier. La boîte de dialogue comporte trois onglets ; un onglet contenant un champ invalide affiche un point rouge :
 
 - **Général** : **Nom** (obligatoire, 255 caractères au maximum) et **Description** (obligatoire, 500 caractères au maximum).
 - **Espace de travail** : une ligne par autorisation de l’espace de travail dans la colonne **Ressource**.
@@ -188,7 +188,7 @@ La lire exige l’accès en lecture **Tous** sur **Journal d’activité**. Les 
 
 [Webhooks](app:settings/webhooks) envoie les évènements de l’espace de travail à vos systèmes ; les charges utiles, les signatures et les nouvelles tentatives sont décrites dans [Webhooks](/docs/webhooks). L’ouvrir exige l’accès en lecture **Tous** sur **API et webhooks** ; ajouter exige **Créer**, modifier **Modifier**, supprimer **Supprimer**. Disponible avec toutes les formules payantes et en auto-hébergement, pas sur Free.
 
-Cliquez sur [Ajouter](app:settings/webhooks?focus=add), ou sur une ligne pour la modifier. La boîte de dialogue **Webhook** comporte **URL**, **Description**, **Évènements**, **Secret**, **En-têtes personnalisés**, **Modèle de corps** et **Activé**. Pour les évènements d’enregistrement, vous choisissez aussi les listes et les filtres, ainsi que **Membre dont les droits sont utilisés** : les livraisons utilisent les autorisations actuelles de ce membre, et seul un administrateur peut choisir quelqu’un d’autre. Décocher **Activé** met les livraisons en pause sans supprimer le webhook. Sans **Modifier**, le secret et les valeurs des en-têtes s’affichent sous la forme `********`. **Supprimer** demande une confirmation ; les livraisons passées sont conservées. La recherche dans [Filtrer](app:settings/webhooks?focus=filter) porte sur l’URL.
+Cliquez sur [Nouveau webhook](app:settings/webhooks?focus=add), ou sur une ligne pour la modifier. La boîte de dialogue comporte **URL**, **Description**, **Évènements**, **Secret**, **En-têtes personnalisés**, **Modèle de corps** et **Activé**. Pour les évènements d’enregistrement, vous choisissez aussi les listes et les filtres, ainsi que **Membre dont les droits sont utilisés** : les livraisons utilisent les autorisations actuelles de ce membre, et seul un administrateur peut choisir quelqu’un d’autre. Décocher **Activé** met les livraisons en pause sans supprimer le webhook. Sans **Modifier**, le secret et les valeurs des en-têtes s’affichent sous la forme `********`. **Supprimer** demande une confirmation ; les livraisons passées sont conservées. La recherche dans [Filtres](app:settings/webhooks?focus=filter) porte sur l’URL.
 
 ### Où voir les livraisons de webhooks ? [#deliveries-tab]
 

@@ -11,6 +11,7 @@ import { agentRuntimeName } from "@/components/agent-keys/agent-labels";
 import { AppChip } from "@/components/chip/app-chip";
 import { SettingsPanel, SettingsPanelMessage } from "@/components/shared/settings-panel";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Spinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -42,7 +43,10 @@ const AgentRunRow = observer(({ job }: { job: AgentJobSummary }) => {
       <button
         aria-controls={panelId}
         aria-expanded={open}
-        className="flex w-full min-w-0 items-center gap-3 px-4 py-2.5 text-left outline-none hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
+        className={cn(
+          "flex w-full min-w-0 items-center gap-3 px-4 py-2.5 text-left hover:bg-accent/40",
+          FOCUS_EDGE_CLASS,
+        )}
         id={`${panelId}-trigger`}
         type="button"
         onClick={() => runUserAction(() => agentRunsStore.toggle(job.id))}

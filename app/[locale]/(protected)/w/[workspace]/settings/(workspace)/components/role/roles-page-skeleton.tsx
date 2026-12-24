@@ -6,6 +6,7 @@ import { DataViewSkeleton } from "@/components/data-view/data-view-skeleton";
 type Props = { animated?: boolean; view?: DataViewView };
 
 export function RolesPageSkeleton({ animated = true, view = "table" }: Props) {
-  const spec: DataViewSkeletonSpec = view === "table" ? { tableVariant: "plain", view } : { identity: "text", view };
+  const spec: DataViewSkeletonSpec =
+    view === "table" ? { phoneRows: true, tableVariant: "plain", view } : { identity: "text", view };
   return <DataViewSkeleton data-roles-page-skeleton animated={animated} spec={spec} />;
 }

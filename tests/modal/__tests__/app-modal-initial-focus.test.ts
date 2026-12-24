@@ -39,6 +39,11 @@ function renderModal(actions: AppModalActions | undefined, body: ReactNode) {
   });
 }
 
+async function focusUntilTooltip(control: HTMLElement) {
+  act(() => control.focus());
+  await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+}
+
 function dialog() {
   const found = document.querySelector<HTMLElement>('[role="dialog"]');
   if (!found) throw new Error("Expected an open dialog");
@@ -121,7 +126,7 @@ describe("AppModal initial focus with a header action rail", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("closes with the first Escape after the focused disabled action is enabled by a finished load", () => {
+  it("closes with the first Escape after the focused disabled action is enabled by a finished load", async () => {
     const onClose = vi.fn();
     const renderWidgetEditor = (loading: boolean) =>
       act(() => {
@@ -137,7 +142,7 @@ describe("AppModal initial focus with a header action rail", () => {
     renderWidgetEditor(true);
     const disabledTrigger = document.querySelector<HTMLElement>('[data-slot="app-modal-action-disabled-trigger"]');
     if (!disabledTrigger) throw new Error("Expected the disabled action trigger");
-    act(() => disabledTrigger.focus());
+    await focusUntilTooltip(disabledTrigger);
     const tooltipOpenedOnFocus = document.querySelector('[role="tooltip"]') !== null;
 
     renderWidgetEditor(false);
@@ -169,12 +174,12 @@ describe("AppModalAction tooltip", () => {
     });
   }
 
-  it("closes the tooltip when a focused disabled action becomes enabled, so Escape reaches the dialog", () => {
+  it("closes the tooltip when a focused disabled action becomes enabled, so Escape reaches the dialog", async () => {
     renderAction(true);
     const disabledTrigger = document.querySelector<HTMLElement>('[data-slot="app-modal-action-disabled-trigger"]');
     if (!disabledTrigger) throw new Error("Expected the disabled action trigger");
 
-    act(() => disabledTrigger.focus());
+    await focusUntilTooltip(disabledTrigger);
     const openedOnFocus = document.querySelector('[role="tooltip"]') !== null;
 
     renderAction(false);

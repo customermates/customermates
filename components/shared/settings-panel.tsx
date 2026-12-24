@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { Plus } from "lucide-react";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 type PanelProps = {
@@ -70,7 +71,8 @@ export function SettingsPanelAddButton({ label, hint, className, ...props }: Add
   return (
     <button
       className={cn(
-        "group/add -m-1 flex min-w-0 flex-1 basis-56 items-center gap-3 rounded-lg p-1 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group/add -m-1 flex min-w-0 flex-1 basis-56 items-center gap-3 rounded-lg p-1 text-start",
+        FOCUS_EDGE_CLASS,
         className,
       )}
       type="button"

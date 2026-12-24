@@ -7,6 +7,7 @@ import { getGetNotificationPreferencesInteractor, getGetUserDetailsInteractor } 
 import { requireAccess } from "@/features/auth/next/require";
 import { resolveRequestAccountState } from "@/features/auth/next/resolve-account-state";
 import { PageContainer } from "@/components/shared/page-container";
+import { SettingsPage } from "@/components/shared/settings-page";
 import { unwrapPage } from "@/core/validation/next/unwrap-page";
 
 export default async function ProfileSettingsPage() {
@@ -22,11 +23,13 @@ export default async function ProfileSettingsPage() {
 
   return (
     <PageContainer>
-      <NotificationNoticeToast preferences={notificationPreferences.preferences} />
+      <SettingsPage>
+        <NotificationNoticeToast preferences={notificationPreferences.preferences} />
 
-      <ProfileSettingsForm emailVerified={emailVerified} userDetails={userDetails} />
+        <ProfileSettingsForm emailVerified={emailVerified} userDetails={userDetails} />
 
-      <NotificationPreferencesCard initial={notificationPreferences} />
+        <NotificationPreferencesCard initial={notificationPreferences} />
+      </SettingsPage>
     </PageContainer>
   );
 }

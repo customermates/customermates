@@ -135,7 +135,7 @@ export const AddCreatePalette = observer(function AddCreatePalette() {
     .map((type) => ({
       id: type.id,
       typeId: type.id,
-      title: t("NavigationBar.addEntity", { entity: type.label }),
+      title: t("RecordModel.newRecord", { type: type.label }),
       keywords: [type.label],
       icon: recordTypeIcon(type.icon),
     }));

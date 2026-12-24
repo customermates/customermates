@@ -34,10 +34,12 @@ async function createView(
 }
 
 async function expectNotFoundPage(page: Page) {
-  await expect(
-    page.getByRole("heading", { name: englishMessages.NotFoundPage.title, exact: true }),
-  ).toBeVisible();
+  const { title } = englishMessages.NotFoundPage;
+  await expect(page.locator("h1")).toHaveText([title]);
   await expect(page.getByText(englishMessages.ErrorCard.title)).toHaveCount(0);
+  const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
+  await expect(breadcrumb.getByText(title, { exact: true })).toBeVisible();
+  await expect(breadcrumb.locator("[data-entity-crumb-loading]")).toHaveCount(0);
 }
 
 test("shows the not-found page for an unknown or foreign list instead of the error page", async ({
@@ -52,9 +54,6 @@ test("shows the not-found page for an unknown or foreign list instead of the err
 
     await page.goto(companyPath(companyId, `/records/${typeId}/${randomUUID()}`));
     await expectNotFoundPage(page);
-    const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
-    await expect(breadcrumb.getByText(englishMessages.NotFoundPage.title, { exact: true })).toBeVisible();
-    await expect(breadcrumb.locator("[data-entity-crumb-loading]")).toHaveCount(0);
   }
 
   expect(errors).toEqual([]);

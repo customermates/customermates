@@ -15,6 +15,7 @@ import { AppChip } from "@/components/chip/app-chip";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { ITEM_REVEAL_GROUP_CLASS, ItemActions } from "@/components/ui/item-actions";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -27,6 +28,7 @@ import { DataViewItemLayout } from "./data-view-item-layout";
 import { useGroupLabel, visibleGroups } from "./group-label";
 import { GroupSummaries } from "./group-summaries";
 import { isInteractiveClick } from "./is-interactive-click";
+import { SelectAllCheckbox, SelectRowCheckbox } from "./selection-checkbox";
 
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
@@ -102,33 +104,10 @@ export const DataTable = observer(function DataTable<E extends HasId>({
     () => ({
       id: "__select",
       size: 40,
-      header: () => {
-        const selectable = store.items.filter((item) => store.isItemSelectable(item));
-        const allSelected = selectable.length > 0 && selectable.every((item) => store.selectedIds.has(item.id));
-        const someSelected = !allSelected && selectable.some((item) => store.selectedIds.has(item.id));
-        return (
-          <Checkbox
-            aria-label={t("DataView.selectAllRows")}
-            checked={allSelected ? true : someSelected ? "indeterminate" : false}
-            onCheckedChange={(checked) => store.setPageSelection(checked === true)}
-          />
-        );
-      },
-      cell: ({ row }) => {
-        if (!store.isItemSelectable(row.original)) return null;
-
-        const id = row.original.id;
-        return (
-          <Checkbox
-            aria-label={t("DataView.selectRow", { id: row.index + 1 })}
-            checked={store.selectedIds.has(id)}
-            onCheckedChange={() => store.toggleItemSelection(id)}
-            onClick={(e) => e.stopPropagation()}
-          />
-        );
-      },
+      header: () => <SelectAllCheckbox store={store} />,
+      cell: ({ row }) => <SelectRowCheckbox item={row.original} position={row.index + 1} store={store} />,
     }),
-    [store, t],
+    [store],
   );
 
   const canBulkAct = store.supportsSelection;
@@ -200,7 +179,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
             const wrapped =
               isNameCell && rowHref ? (
                 <a
-                  className="block truncate text-inherit [&:hover_span:not([data-slot])]:underline"
+                  className="block truncate rounded-sm text-inherit [&:hover_span:not([data-slot])]:underline"
                   data-slot="data-row-open"
                   href={rowHref}
                   onClick={(e) => {
@@ -220,7 +199,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                 </a>
               ) : isNameCell && onRowClick ? (
                 <button
-                  className="block w-full truncate rounded-sm text-left text-inherit outline-none [&:hover_span:not([data-slot])]:underline focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+                  className="block w-full truncate rounded-sm text-left text-inherit [&:hover_span:not([data-slot])]:underline"
                   data-slot="data-row-open"
                   type="button"
                   onClick={(e) => {
@@ -258,7 +237,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                 style={liveWidth != null && !isSelectionCell ? fixedWidthStyle(liveWidth) : undefined}
               >
                 {liveWidth != null && !isSelectionCell ? (
-                  <div className="-mx-3 truncate px-3" data-column-sized="" style={{ width: liveWidth }}>
+                  <div className="-mx-3 -my-1 truncate px-3 py-1" data-column-sized="" style={{ width: liveWidth }}>
                     {wrapped}
                   </div>
                 ) : (
@@ -323,7 +302,9 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                   }
                 >
                   {header.isPlaceholder ? null : (
-                    <div className="-ml-2 flex min-w-0 items-center gap-1 overflow-hidden pl-2">
+                    <div
+                      className={cn("-ml-2 flex min-w-0 items-center gap-1 pl-2", !isSelectionCol && "overflow-hidden")}
+                    >
                       {canSort ? (
                         <Button
                           className="-ml-2 h-8 min-w-0 shrink justify-start !px-2 font-medium uppercase tracking-wide text-muted-foreground"
@@ -355,7 +336,7 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                           )}
                         </Button>
                       ) : (
-                        <span className="min-w-0 truncate">
+                        <span className={cn("min-w-0", !isSelectionCol && "truncate")}>
                           {flexRender(header.column.columnDef.header, header.getContext())}
                         </span>
                       )}
@@ -420,7 +401,10 @@ export const DataTable = observer(function DataTable<E extends HasId>({
                               ? t("DataView.expandGroup", { group: label })
                               : t("DataView.collapseGroup", { group: label })
                           }
-                          className="flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className={cn(
+                            "flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                            FOCUS_EDGE_CLASS,
+                          )}
                           data-slot="group-disclosure"
                           type="button"
                           onClick={() => store.toggleGroupCollapsed(group.key)}

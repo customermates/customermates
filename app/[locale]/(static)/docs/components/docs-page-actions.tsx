@@ -117,7 +117,7 @@ export function DocsPageActions({ markdownUrl, mcpUrl }: DocsPageActionsProps) {
           </Button>
         </PopoverTrigger>
 
-        <PopoverContent align="start" className="p-1">
+        <PopoverContent align="start" aria-label={t("DocsPage.open")} className="p-1">
           <div className="flex min-w-60 flex-col">
             <a className={rowClassName} href={links.chatgpt} rel="noreferrer noopener" target="_blank">
               <Icon className="shrink-0 text-subdued" icon={Bot} size="sm" />

@@ -11,6 +11,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 
 import { LabeledSelect } from "@/components/forms/labeled-select";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -313,7 +314,7 @@ const SettingRow = observer(function SettingRow({
       <button
         aria-controls={`${id}-body`}
         aria-expanded={open}
-        className="flex w-full items-center gap-3 px-3 py-2.5 text-start hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+        className={cn("flex w-full items-center gap-3 px-3 py-2.5 text-start hover:bg-accent", FOCUS_EDGE_CLASS)}
         id={id}
         type="button"
         onClick={() => store.toggleSetting(setting)}

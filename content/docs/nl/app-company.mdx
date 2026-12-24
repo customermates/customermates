@@ -9,9 +9,9 @@ Werkruimte-instellingen bevatten alles wat de hele werkruimte raakt en niet éé
 
 Klik bovenaan in de zijbalk op de naam van de werkruimte om het werkruimtemenu te openen en kies **Instellingen**, of druk op G en dan op S. Instellingen opent op [Profiel & voorkeuren](app:settings/profile) en de zijbalk schakelt over naar de instellingennavigatie: je eigen pagina's onder **Account**, de werkruimtepagina's onder **Werkruimte**: [Algemeen](app:settings/general), [Leden](app:settings/members), [Rollen](app:settings/roles), [Facturering](app:settings/billing) (alleen Cloud), [Auditlog](app:settings/activity), [Agents](app:settings/agents), [Webhooks](app:settings/webhooks), [Inkomende webhooks](app:settings/incoming-webhooks) en [Webhooklog](app:settings/webhook-deliveries). Met **Terug** bovenaan de navigatie ga je terug naar de pagina waar je vandaan kwam.
 
-Het werkruimtemenu toont de werkruimtes waartoe je behoort, zodat je ertussen kunt wisselen, en biedt **Werkruimte aanmaken** ([Werkruimtes](/docs/app-workspaces)). Het bevat ook **Leden uitnodigen** (vraagt **Gebruikers & rollen** **Aanmaken**), **Leden**, **Instellingen**, **Facturering** met de abonnementschip (alleen Cloud) en, alleen voor Customermates-operators, **Operatorconsole**.
+Het werkruimtemenu toont de werkruimtes waartoe je behoort, zodat je ertussen kunt wisselen, en biedt **Nieuwe werkruimte** ([Werkruimtes](/docs/app-workspaces)). Het bevat ook **Leden uitnodigen** (vraagt **Gebruikers & rollen** **Aanmaken**), **Leden**, **Instellingen**, **Facturering** met de abonnementschip (alleen Cloud) en, alleen voor Customermates-operators, **Operatorconsole**.
 
-Je rol bepaalt wat je ziet. Een pagina die je rol niet mag lezen, ontbreekt in de navigatie en wie hem rechtstreeks opent, belandt op het [Dashboard](app:dashboard). Op een pagina die je wel mag lezen maar niet mag wijzigen, ontbreken **Toevoegen**, **Opslaan** en **Verwijderen** en openen dialogen alleen-lezen. Rolwijzigingen gelden bij het volgende laden van een pagina of de volgende API-aanroep van het lid. De ingebouwde rol **Beheerder** ziet en wijzigt alles.
+Je rol bepaalt wat je ziet. Een pagina die je rol niet mag lezen, ontbreekt in de navigatie en wie hem rechtstreeks opent, belandt op het [Dashboard](app:dashboard). Op een pagina die je wel mag lezen maar niet mag wijzigen, ontbreken de knop om iets nieuws aan te maken, **Opslaan** en **Verwijderen** en openen dialogen alleen-lezen. Rolwijzigingen gelden bij het volgende laden van een pagina of de volgende API-aanroep van het lid. De ingebouwde rol **Beheerder** ziet en wijzigt alles.
 
 | Pagina | Nodig om te openen |
 |---|---|
@@ -28,7 +28,7 @@ Als in Cloud de Voorwaarden of de DPA veranderen, zien leden **Juridische docume
 
 ### Hoe nodig ik mensen uit en wanneer verloopt de uitnodigingslink? [#how-do-invitations-work]
 
-Klik op [Toevoegen](app:settings/members?focus=add) bij Leden (of op **Leden uitnodigen** in het werkruimtemenu). Het dialoogvenster **Gebruiker uitnodigen** heeft twee tabs:
+Klik op [Leden uitnodigen](app:settings/members?focus=add) bij Leden of in het werkruimtemenu. Het dialoogvenster heeft twee tabs:
 
 - **Link delen** toont één **Uitnodigingslink** voor de hele werkruimte met een kopieerknop. Hij is 7 dagen geldig ("Verloopt op" met de datum) en wordt tot die tijd hergebruikt; de eerste keer dat het venster opent nadat hij is verlopen, wordt een nieuwe link gemaakt. Iedereen met de link kan zich registreren en hij kan niet eerder worden ingetrokken.
 - **E-mails versturen** neemt 1 tot 20 adressen, gescheiden door een komma of Enter. **Uitnodigingen versturen** mailt elk adres één keer de werkruimtelink en bevestigt met "3 uitnodigingen verzonden." (met het werkelijke aantal). Op het Free-abonnement toont het venster in plaats daarvan **Teams beginnen bij Starter** met de prijs, omdat Free ruimte heeft voor één actieve persoon.
@@ -37,7 +37,7 @@ Mensen die zich registreren, komen binnen met de status **Wacht op goedkeuring**
 
 ### Hoe keur ik een lid goed, bewerk, deactiveer of verwijder ik het? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-Klik bij [Leden](app:settings/members) op de rij van het lid om het dialoogvenster **Gebruiker** te openen: **E-mail** (alleen-lezen), **Voornaam**, **Achternaam** en **Rol** (verplicht), **Avatar-URL** (optioneel, een openbaar toegankelijke afbeelding) en **Status**.
+Klik bij [Leden](app:settings/members) op de rij van het lid om het dialoogvenster met de naam van het lid te openen: **E-mail** (alleen-lezen), **Voornaam**, **Achternaam** en **Rol** (verplicht), **Avatar-URL** (optioneel, een openbaar toegankelijke afbeelding) en **Status**.
 
 - **Goedkeuren:** kies een **Rol**, zet **Status** op **Actief** en klik op **Opslaan**. Het lid kan direct inloggen en telt als gefactureerde seat.
 - **Deactiveren:** zet **Status** op **Inactief**. Dat blokkeert hun toegang tot deze werkruimte (ze zien **Je toegang tot … is niet actief** met de naam van de werkruimte, terwijl hun andere werkruimtes bereikbaar blijven via het werkruimtemenu) en hun API-sleutels en MCP-verbindingen ervoor, haalt hun seat uit de facturering, pauzeert hun routines en de dagelijkse taak verwijdert hun gekoppelde berichtenaccounts. Weer op **Actief** zetten activeert ze opnieuw. **Wacht op goedkeuring** kun je niet kiezen; alleen een uitnodiging zet die status.
@@ -56,7 +56,7 @@ Een rol is een set rechten die elk lid met die rol krijgt. [Rollen](app:settings
 
 ### Hoe maak ik een aangepaste rol aan, bijvoorbeeld om een lid te beperken tot toegewezen records? [#how-does-the-role-editor-work]
 
-Klik op [Toevoegen](app:settings/roles?focus=add), of klik op een rij om te bewerken. De **Rol**-editor heeft drie tabs; een tab met een ongeldig veld toont een rode stip:
+Klik op [Nieuwe rol](app:settings/roles?focus=add), of klik op een rij om te bewerken. Het dialoogvenster heeft drie tabs; een tab met een ongeldig veld toont een rode stip:
 
 - **Algemeen**: **Naam** (verplicht, maximaal 255 tekens) en **Beschrijving** (verplicht, maximaal 500 tekens).
 - **Werkruimte**: één rij per werkruimterecht in de kolom **Bron**.
@@ -188,7 +188,7 @@ Het lezen vraagt **Activiteitenlog** leestoegang **Alle**. Recordwijzigingen vol
 
 [Webhooks](app:settings/webhooks) stuurt werkruimtegebeurtenissen naar je systemen; payloads, handtekeningen en nieuwe pogingen staan bij [Webhooks](/docs/webhooks). Openen vraagt **API en webhooks** leestoegang **Alle**; toevoegen vraagt **Aanmaken**, bewerken **Bewerken**, verwijderen **Verwijderen**. Beschikbaar in elk betaald abonnement en bij zelf hosten, niet op Free.
 
-Klik op [Toevoegen](app:settings/webhooks?focus=add), of op een rij om te bewerken. Het dialoogvenster **Webhook** heeft **URL**, **Beschrijving**, **Gebeurtenissen**, **Secret**, **Aangepaste headers**, **Bodysjabloon** en **Ingeschakeld**. Bij recordgebeurtenissen kies je ook de lijsten en filters, en de **Eigenaar van recordtoegang**: leveringen gebruiken de actuele rechten van dat lid en alleen een beheerder kan iemand anders kiezen. Als je **Ingeschakeld** uitvinkt, pauzeren de leveringen zonder de webhook te verwijderen. Zonder **Bewerken** worden het secret en de headerwaarden getoond als `********`. **Verwijderen** vraagt om bevestiging; eerdere leveringen blijven staan. Zoeken in [Filter](app:settings/webhooks?focus=filter) vergelijkt met de URL.
+Klik op [Nieuwe webhook](app:settings/webhooks?focus=add), of op een rij om te bewerken. Het dialoogvenster heeft **URL**, **Beschrijving**, **Gebeurtenissen**, **Secret**, **Aangepaste headers**, **Bodysjabloon** en **Ingeschakeld**. Bij recordgebeurtenissen kies je ook de lijsten en filters, en de **Eigenaar van recordtoegang**: leveringen gebruiken de actuele rechten van dat lid en alleen een beheerder kan iemand anders kiezen. Als je **Ingeschakeld** uitvinkt, pauzeren de leveringen zonder de webhook te verwijderen. Zonder **Bewerken** worden het secret en de headerwaarden getoond als `********`. **Verwijderen** vraagt om bevestiging; eerdere leveringen blijven staan. Zoeken in [Filter](app:settings/webhooks?focus=filter) vergelijkt met de URL.
 
 ### Waar zie ik webhookleveringen? [#deliveries-tab]
 

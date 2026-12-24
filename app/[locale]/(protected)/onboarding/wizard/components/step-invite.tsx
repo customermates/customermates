@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { Link2, Loader2, Send } from "lucide-react";
 
+import { FOCUS_CARD_CLASS } from "@/components/ui/focus-line";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/core/utils/cn";
@@ -60,7 +61,7 @@ export const StepInvite = observer(() => {
   return (
     <div className="flex flex-col gap-4">
       <RadioGroup
-        aria-label={t("CompanyInviteModal.title")}
+        aria-label={t("WorkspaceMenu.inviteMembers")}
         className="grid grid-cols-2 gap-3"
         disabled={store.isSaving}
         value={store.inviteTab}
@@ -76,7 +77,8 @@ export const StepInvite = observer(() => {
                 className={cn(
                   "interactive-surface flex h-full min-w-0 cursor-pointer flex-col items-center gap-2 rounded-xl border border-input bg-input-background px-3 py-4 text-center shadow-xs",
                   "peer-data-[state=checked]:border-primary peer-data-[state=checked]:ring-1 peer-data-[state=checked]:ring-primary",
-                  "peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50 peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
+                  "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
+                  FOCUS_CARD_CLASS,
                 )}
                 htmlFor={id}
               >

@@ -79,10 +79,10 @@ test("board columns add a record with the column value, open the option, and col
   await open.click();
   await expect(open).toContainText("Column seed");
 
-  const add = open.getByRole("button", { name: "Add Deal", exact: true });
+  const add = open.getByRole("button", { name: "New Deal", exact: true });
   await open.hover();
   await add.hover();
-  await expect(page.getByRole("tooltip")).toHaveText("Add Deal");
+  await expect(page.getByRole("tooltip")).toHaveText("New Deal");
   await page.screenshot({ path: testInfo.outputPath("board-column-add.png"), animations: "disabled" });
   await add.click();
   const dialog = page.getByRole("dialog");

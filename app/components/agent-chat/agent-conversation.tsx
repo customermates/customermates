@@ -14,8 +14,10 @@ import {
 import { MessagesScrollContainer } from "@/components/scroll/messages-scroll-container";
 
 import { Button } from "@/components/ui/button";
+import { FOCUS_FRAME_CLASS } from "@/components/ui/focus-line";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { cn } from "@/core/utils/cn";
 
 import { ActionTooltip, chatUiCopy } from "./chat-ui";
 import { AgentActivity, AgentChatItemView, consecutiveActivityItems, isWorkingActivityGroup } from "./agent-chat-items";
@@ -134,7 +136,12 @@ export const AgentComposer = observer(function AgentComposer() {
 
   return (
     <div className="px-3 pt-2 pb-3">
-      <div className="rounded-xl border border-input bg-input-background p-2 shadow-xs transition-[color,box-shadow] focus-within:ring-[3px] focus-within:ring-ring/50 focus-within:ring-inset">
+      <div
+        className={cn(
+          "rounded-xl border border-input bg-input-background p-2 shadow-xs transition-[color,box-shadow]",
+          FOCUS_FRAME_CLASS,
+        )}
+      >
         {store.queuedPrompt && <QueuedPrompt />}
 
         {blocked && usage ? (

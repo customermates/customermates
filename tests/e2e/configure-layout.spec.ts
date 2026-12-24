@@ -132,7 +132,7 @@ test("adds and edits definitions in a side drawer and reorders fields with drag 
   for (const [item, title] of [
     ["Field", "Add field"],
     ["Relationship", "Relationship"],
-    ["List", "Create list"],
+    ["List", "New list"],
   ] as const) {
     await addFromConfigure(page, item);
     await expect(dialog.getByText(title, { exact: true }).first()).toBeVisible();
@@ -375,8 +375,8 @@ test("shows the data model graph and edits lists, fields and relationships from 
     await expect(dialog.getByText("Add field", { exact: true })).toBeVisible();
     await dialog.getByRole("button", { name: "Cancel", exact: true }).first().click();
     await expect(dialog).not.toBeVisible();
-    await configureTopBar(page).getByRole("button", { name: "Add", exact: true }).click();
-    await expect(dialog.getByText("Create list", { exact: true }).first()).toBeVisible();
+    await configureTopBar(page).getByRole("button", { name: "New list", exact: true }).click();
+    await expect(dialog.getByText("New list", { exact: true }).first()).toBeVisible();
     await dialog.getByRole("button", { name: "Cancel", exact: true }).first().click();
     await expect(dialog).not.toBeVisible();
   });

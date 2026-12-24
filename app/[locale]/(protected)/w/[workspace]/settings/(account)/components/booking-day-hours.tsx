@@ -29,7 +29,7 @@ export const BookingDayHours = observer(({ day, label }: Props) => {
 
   return (
     <div className="space-y-1.5">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
         <Switch
           aria-label={label}
           checked={Boolean(hours)}
@@ -41,12 +41,11 @@ export const BookingDayHours = observer(({ day, label }: Props) => {
         <span className="w-24 text-sm">{label}</span>
 
         {hours ? (
-          <>
+          <div className="flex min-w-0 flex-1 basis-72 items-center gap-2">
             <Input
               aria-describedby={describedBy}
               aria-invalid={start.hasError}
               aria-label={t("Booking.fields.from")}
-              className="w-28"
               readOnly={store.isReadOnly}
               type="time"
               value={hours.start}
@@ -59,13 +58,12 @@ export const BookingDayHours = observer(({ day, label }: Props) => {
               aria-describedby={describedBy}
               aria-invalid={end.hasError}
               aria-label={t("Booking.fields.to")}
-              className="w-28"
               readOnly={store.isReadOnly}
               type="time"
               value={hours.end}
               onChange={(event) => store.setDay(day, { end: event.target.value })}
             />
-          </>
+          </div>
         ) : (
           <span className="text-sm text-muted-foreground">{t("Booking.closed")}</span>
         )}

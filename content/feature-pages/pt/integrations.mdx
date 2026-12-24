@@ -17,7 +17,7 @@ sections:
       - title: "Crie o webhook de entrada do Slack"
         description: "No Slack, crie um aplicativo, ative os webhooks de entrada, adicione um webhook ao seu espaço de trabalho e escolha o canal. Copie a URL e mantenha-a em segredo."
       - title: "Adicione o webhook do Customermates"
-        description: "Em Configurações → Webhooks → Adicionar, cole a URL do Slack, selecione Registro criado e escolha Negócios em Registros de."
+        description: "Em Configurações → Webhooks → Novo webhook, cole a URL do Slack, selecione Registro criado e escolha Negócios em Registros de."
       - title: "Escreva o modelo de corpo"
         description: "Digite {\"text\": \"Novo negócio: {{data.record.ref.recordId}}\"}. Qualquer caminho dentro de {{data}} funciona como placeholder."
       - title: "Teste e confira o registro"
@@ -102,7 +102,7 @@ Webhooks, REST e MCP vêm com o Starter, a [[commercial.price.starter.monthly]] 
 
 ## Webhooks
 
-Crie um webhook em **Configurações → Webhooks → Adicionar**, cole a URL de destino, escolha os eventos e selecione a lista em **Registros de**. Você pode escolher entre [[derived.webhooks.events.total]] eventos: [[derived.webhooks.events.records]] eventos de registro (criado, atualizado, movido para a lixeira, restaurado e excluído permanentemente, para qualquer lista que você escolher, inclusive as suas) e [[derived.webhooks.events.messaging]] eventos de mensagens, como uma mensagem ou um e-mail recebido e um evento de agenda alterado.
+Crie um webhook em **Configurações → Webhooks → Novo webhook**, cole a URL de destino, escolha os eventos e selecione a lista em **Registros de**. Você pode escolher entre [[derived.webhooks.events.total]] eventos: [[derived.webhooks.events.records]] eventos de registro (criado, atualizado, movido para a lixeira, restaurado e excluído permanentemente, para qualquer lista que você escolher, inclusive as suas) e [[derived.webhooks.events.messaging]] eventos de mensagens, como uma mensagem ou um e-mail recebido e um evento de agenda alterado.
 
 Os detalhes que importam quando você constrói em cima deles:
 

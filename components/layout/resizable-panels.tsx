@@ -7,6 +7,7 @@ import type { CSSProperties, HTMLAttributes, KeyboardEvent, PointerEvent, ReactE
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/core/utils/cn";
 import { isResizeDoubleTap } from "@/components/shared/resize-interaction";
@@ -362,7 +363,10 @@ export function ResizablePanelGroup({
               aria-valuemax={Math.round(valueMaximum)}
               aria-valuemin={Math.round(valueMinimum)}
               aria-valuenow={Math.round(Math.min(valueMaximum, Math.max(valueMinimum, leftSize)))}
-              className="group/resize-handle absolute inset-y-0 left-1/2 flex w-3 -translate-x-1/2 cursor-col-resize touch-none select-none justify-center border-0 bg-transparent p-0 outline-none any-pointer-coarse:w-6"
+              className={cn(
+                "group/resize-handle absolute inset-y-0 left-1/2 flex w-3 -translate-x-1/2 cursor-col-resize touch-none select-none justify-center border-0 bg-transparent p-0 any-pointer-coarse:w-6",
+                FOCUS_EDGE_CLASS,
+              )}
               data-panel-resize-handle={`${panel.id}-${nextPanel.id}`}
               data-state={activeDivider === index ? "resizing" : undefined}
               role="separator"

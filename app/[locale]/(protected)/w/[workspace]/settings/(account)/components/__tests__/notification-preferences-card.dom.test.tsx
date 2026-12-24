@@ -8,6 +8,7 @@ const harness = vi.hoisted(() => ({
   save: vi.fn(),
   pause: vi.fn(),
   success: vi.fn(),
+  report: vi.fn(),
 }));
 
 const translate = vi.hoisted(
@@ -25,6 +26,7 @@ vi.mock("../../actions", () => ({
   setNotificationPreferencesAction: harness.save,
   setNotificationPauseAction: harness.pause,
 }));
+vi.mock("@/core/errors/report-application-error", () => ({ reportApplicationError: harness.report }));
 vi.mock("@/core/utils/toast-zod-error-tree", () => ({ toastZodErrorTree: vi.fn() }));
 vi.mock("@/core/stores/use-hydrated-intl-store", () => ({
   useHydratedIntlStore: () => ({ formatDescriptiveLongDate: localIsoDate }),
@@ -87,11 +89,9 @@ function choiceOf(kind: string, label: string) {
 
 async function choose(kind: string, label: string) {
   const choice = choiceOf(kind, label);
-  await act(async () => {
-    choice.focus();
-    choice.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
-    await Promise.resolve();
-  });
+  act(() => void choice.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 })));
+  act(() => choice.focus());
+  await act(() => Promise.resolve());
 }
 
 function pauseSwitch() {
@@ -105,6 +105,22 @@ async function clickPause() {
     pauseSwitch().click();
     await Promise.resolve();
   });
+}
+
+function answersLater(action: typeof harness.save) {
+  const answers: ((answer: unknown) => Promise<void>)[] = [];
+  action.mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        answers.push((answer) =>
+          act(async () => {
+            resolve(answer);
+            await Promise.resolve();
+          }),
+        );
+      }),
+  );
+  return answers;
 }
 
 beforeEach(() => {
@@ -176,6 +192,85 @@ describe("NotificationPreferencesCard", () => {
     await choose("dueToday", "Notifications.emailMode.off");
 
     expect(choiceOf("dueToday", "Notifications.emailMode.digest").dataset.state).toBe("active");
+  });
+
+  it("takes a second choice while the first is being saved, and the focus stays on it", async () => {
+    const answers = answersLater(harness.save);
+    await render();
+
+    await choose("dueToday", "Notifications.emailMode.off");
+    await choose("replyReceived", "Notifications.emailMode.off");
+
+    const first = choiceOf("dueToday", "Notifications.emailMode.off");
+    const second = choiceOf("replyReceived", "Notifications.emailMode.off");
+    expect(harness.save).toHaveBeenCalledTimes(2);
+    expect(document.activeElement).toBe(second);
+    expect(second.disabled).toBe(false);
+
+    await answers[0](result({ ...MODES, dueToday: "off" }));
+    expect([first, second].map((choice) => choice.dataset.state)).toEqual(["active", "active"]);
+
+    await answers[1](result({ ...MODES, dueToday: "off", replyReceived: "off" }));
+    expect([first, second].map((choice) => choice.dataset.state)).toEqual(["active", "active"]);
+  });
+
+  it("puts back only the choice that could not be saved", async () => {
+    const answers = answersLater(harness.save);
+    await render();
+
+    await choose("dueToday", "Notifications.emailMode.off");
+    await choose("replyReceived", "Notifications.emailMode.off");
+    await answers[0]({ ok: false, error: {} });
+    await answers[1](result({ ...MODES, replyReceived: "off" }));
+
+    expect(choiceOf("dueToday", "Notifications.emailMode.digest").dataset.state).toBe("active");
+    expect(choiceOf("replyReceived", "Notifications.emailMode.off").dataset.state).toBe("active");
+  });
+
+  it("stays as it was and says so when the server cannot be reached", async () => {
+    const offline = new Error("offline");
+    harness.save.mockRejectedValue(offline);
+    harness.pause.mockRejectedValue(offline);
+    await render();
+
+    await choose("dueToday", "Notifications.emailMode.off");
+    await clickPause();
+
+    expect(harness.report.mock.calls).toEqual([[offline], [offline]]);
+    expect(choiceOf("dueToday", "Notifications.emailMode.digest").dataset.state).toBe("active");
+    expect(pauseSwitch().getAttribute("aria-checked")).toBe("false");
+    expect(harness.success).not.toHaveBeenCalled();
+  });
+
+  it("takes a press on the pause while a choice is being saved", async () => {
+    const choices = answersLater(harness.save);
+    const pauses = answersLater(harness.pause);
+    await render();
+
+    await choose("dueToday", "Notifications.emailMode.off");
+    await clickPause();
+    expect(harness.pause).toHaveBeenCalledTimes(1);
+
+    await choices[0](result({ ...MODES, dueToday: "off" }));
+    await pauses[0](result({ ...MODES, dueToday: "off" }, "2999-01-01"));
+    expect(choiceOf("dueToday", "Notifications.emailMode.off").dataset.state).toBe("active");
+    expect(pauseSwitch().getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("ignores a second press on the pause while it is being saved, without leaving the reach of the keyboard", async () => {
+    const answers = answersLater(harness.pause);
+    await render();
+
+    await clickPause();
+    await clickPause();
+
+    expect(harness.pause).toHaveBeenCalledTimes(1);
+    expect(pauseSwitch().disabled).toBe(false);
+    expect(pauseSwitch().getAttribute("aria-disabled")).toBe("true");
+
+    await answers[0](result(MODES, "2999-01-01"));
+    expect(pauseSwitch().getAttribute("aria-checked")).toBe("true");
+    expect(pauseSwitch().getAttribute("aria-disabled")).toBeNull();
   });
 
   it("pauses all emails on the server for a week and keeps the kinds as they are", async () => {

@@ -22,6 +22,7 @@ import {
 } from "./lemonsqueezy";
 import { localE2eEnvironment } from "./local-environment";
 import { localLemonSqueezyStoreId, localLemonSqueezyVariants } from "./local-lemonsqueezy-provider.mjs";
+import { rowOpener } from "./record-rows";
 import { secondUser } from "./second-user";
 import { addBrowserWorkspace } from "./workspace";
 import { mcpWorkspaceName } from "./workspace-credentials";
@@ -143,8 +144,8 @@ async function mcpInitialize(request: APIRequestContext, key: string) {
 
 async function approveMember(page: Page, slug: string, name: string, status: "Active" | "Inactive") {
   await page.goto(appPath(slug, "/settings/members"));
-  await clickHydrated(page.locator('[data-slot="data-row-open"]').filter({ hasText: name }));
-  const member = page.getByRole("dialog", { name: "User", exact: true });
+  await clickHydrated(rowOpener(page, name));
+  const member = page.getByRole("dialog", { name, exact: true });
   if (status === "Active") {
     await member.locator("#member-modal-role").click();
     await page.getByRole("option", { name: "Admin", exact: true }).click();

@@ -13,14 +13,21 @@ export type RuntimeIdentity = {
 
 export class LayoutStore {
   runtimeIdentity: RuntimeIdentity | null = null;
+  headedByPage = false;
 
   constructor() {
     makeObservable(this, {
       runtimeIdentity: observable,
+      headedByPage: observable,
       setRuntimeIdentity: action,
       clearRuntimeIdentity: action,
+      setHeadedByPage: action,
     });
   }
+
+  setHeadedByPage = (headedByPage: boolean) => {
+    this.headedByPage = headedByPage;
+  };
 
   setRuntimeIdentity = (runtimeIdentity: RuntimeIdentity) => {
     this.runtimeIdentity = runtimeIdentity;

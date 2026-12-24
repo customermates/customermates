@@ -32,6 +32,7 @@ import { RecordOperationProgress } from "@/components/records/record-operation-p
 import { recordTypeIcon } from "@/components/records/record-type-icon";
 import { Button } from "@/components/ui/button";
 import { DragHandle } from "@/components/shared/drag-handle";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ITEM_REVEAL_GROUP_CLASS } from "@/components/ui/item-actions";
 import { cn } from "@/core/utils/cn";
 import { SegmentedControl, SegmentedControlPanel } from "@/components/ui/segmented-control";
@@ -124,7 +125,10 @@ function ConfigureRow({
   }
   return (
     <button
-      className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition-colors outline-none hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-60"
+      className={cn(
+        "flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-accent/60 disabled:pointer-events-none disabled:opacity-60",
+        FOCUS_EDGE_CLASS,
+      )}
       disabled={!interactive}
       type="button"
       onClick={onOpen}
@@ -413,7 +417,7 @@ export const ConfigureListPane = observer(function ConfigureListPane({
           <Icon aria-hidden="true" className="size-5 shrink-0" />
 
           <div className="min-w-0">
-            <h1 className="truncate text-lg font-semibold">{selected.pluralLabel}</h1>
+            <h2 className="truncate text-lg font-semibold">{selected.pluralLabel}</h2>
 
             {parent && (
               <p className="text-sm text-muted-foreground" data-configure-sublist-explanation="">

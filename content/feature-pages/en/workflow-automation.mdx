@@ -15,7 +15,7 @@ sections:
   steps:
     items:
       - title: "Add the routine"
-        description: "Open Routines, click Add and name it \"Monday pipeline check\"."
+        description: "Open Routines, click New automation and name it \"Monday pipeline check\"."
       - title: "Set the trigger"
         description: "Choose On a schedule, then Repeats: Every week, Monday, 08:00."
       - title: "Paste the instruction"
@@ -116,7 +116,7 @@ Tasks have no built-in due date. An automation on a date field can already notif
 
 <Steps>
   <Step title="Add the date field">In **Data model**, add a field of type **Date** called "Next contact" to **Deals**, and set it on the deals you want to follow up.</Step>
-  <Step title="Add the routine">Open **Routines**, click **Add** and name it "Follow-up reminders".</Step>
+  <Step title="Add the routine">Open **Routines**, click **New automation** and name it "Follow-up reminders".</Step>
   <Step title="Set the trigger">Choose **On a schedule**, then **Repeats**: **Every day**, 08:00. For weekdays only, ask Mate to set a custom schedule.</Step>
   <Step title="Paste the instruction">Use the text below with your own stage names, and save.</Step>
   <Step title="Test it once">Click **Test trigger**. It is a real run and creates real tasks, so check the task list afterwards. **Run details** shows who the run acted as and the share of the monthly allowance it used; the owner can also open the full transcript.</Step>
@@ -157,7 +157,7 @@ Customermates sends a JSON POST for each of [[derived.webhooks.events.total]] ev
 
 <Steps>
   <Step title="Add the trigger in n8n">Add a Webhook node and copy its URL. With the community node, version 2 or later, a Customermates Trigger node creates the subscription for you when the workflow is activated, and you can skip the next step.</Step>
-  <Step title="Subscribe in Customermates">Under **Settings › Webhooks**, click **Add**, paste the URL, pick **Record created**, choose **Deals** under **Records from** and set a **Secret**.</Step>
+  <Step title="Subscribe in Customermates">Under **Settings › Webhooks**, click **New webhook**, paste the URL, pick **Record created**, choose **Deals** under **Records from** and set a **Secret**.</Step>
   <Step title="Verify and deduplicate">Check the `X-Webhook-Signature` header, an HMAC-SHA256 of the raw body. Deliveries can arrive out of order or twice, so deduplicate on the event `id`.</Step>
   <Step title="Read the deal">Create an API key under **Settings › API keys & connectors** and store it in n8n as a Header Auth credential named `x-api-key`. An HTTP Request node then calls `POST /api/v1/records/read` with the `typeId` and `recordId` from `data.record.ref`.</Step>
   <Step title="Post to the channel">Use n8n's Slack node, or an HTTP Request node to the channel's incoming webhook URL, with the deal's name, value and owner. Customermates has no native Slack integration, so n8n is the route.</Step>

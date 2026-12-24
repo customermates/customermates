@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { CalendarEntryTooltip, useCalendarEntryDateLabel } from "@/components/records/calendar-entry-tooltip";
 import { RecordValue, useRecordValueFormat } from "@/components/records/record-value";
 import { TruncatedText } from "@/components/shared/truncated-text";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { SectionRows } from "@/components/ui/section-rows";
 import { useRootStore } from "@/core/stores/root-store.provider";
 import { cn } from "@/core/utils/cn";
@@ -68,10 +69,7 @@ export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
     return (
       <li
         key={`${overdue ? "overdue" : "upcoming"}:${item.record.recordId}:${item.date}`}
-        className={cn(
-          "relative flex items-center gap-3 py-2",
-          href && "transition-colors hover:bg-accent has-[>a:focus-visible]:bg-accent",
-        )}
+        className={cn("relative flex items-center gap-3 py-2", href && "transition-colors hover:bg-accent")}
         data-calendar-item={item.record.recordId}
         data-overdue={overdue || undefined}
       >
@@ -83,7 +81,7 @@ export const CalendarWidgetUpcoming = observer(function CalendarWidgetUpcoming({
           >
             <IntlLink
               aria-label={t("RecordCalendarWidgets.itemLabel", { name, date: fullDate })}
-              className="absolute inset-0 outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+              className={cn("absolute inset-0", FOCUS_EDGE_CLASS)}
               href={href}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;

@@ -19,8 +19,9 @@ test("configures a role for a new type, preserves granular rights after rename a
   const typeId = new URL(page.url()).pathname.split("/").at(-1);
   expect(typeId).toBeTruthy();
   await page.goto(companyPath(companyId, "/settings/roles"));
-  const role = page.getByRole("dialog", { name: "Role", exact: true });
+  const role = page.getByRole("dialog");
   await page.getByRole("button", { name: "Admin", exact: true }).click();
+  await expect(role).toHaveAccessibleName("Admin");
   await expect(role.getByText("This is a system role and cannot be edited or deleted.", { exact: true })).toBeVisible();
   const locked = role.locator('[role="checkbox"], [role="radio"]');
   await expect(role.locator(`[data-record-permission="${typeId}"]`).getByRole("radio").first()).toBeVisible();
@@ -29,6 +30,7 @@ test("configures a role for a new type, preserves granular rights after rename a
   await page.keyboard.press("Escape");
   await expect(role).not.toBeVisible();
   await page.locator("#settings-roles-add").click();
+  await expect(role).toHaveAccessibleName("New role");
   await role.getByRole("textbox", { name: "Name", exact: false }).fill("Project coordinators");
   await role.getByRole("textbox", { name: "Description", exact: false }).fill("Create and read assigned projects");
   const projectGrant = role.locator(`[data-record-permission="${typeId}"]`);
@@ -96,7 +98,9 @@ test("configures a role for a new type, preserves granular rights after rename a
   expect((await grants()).rows).toEqual([{ typeId, actions: ["create", "readOwn"] }]);
   await page.goto(companyPath(companyId, "/settings/roles"));
   await page.getByRole("button", { name: "Project coordinators", exact: true }).click();
-  await expect(role).toBeVisible();
+  await expect(role).toHaveAccessibleName("Project coordinators");
+  await expect(role.getByRole("heading", { level: 2, name: "Project coordinators", exact: true })).toBeVisible();
+  await expect(role.getByText("Role", { exact: true })).toBeVisible();
   await projectGrant.scrollIntoViewIfNeeded();
   await expect(projectGrant.getByText("Initiatives", { exact: true })).toBeVisible();
   if (testInfo.project.name === "mobile")

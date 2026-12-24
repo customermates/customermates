@@ -1,3 +1,4 @@
+import { SettingsFormSkeleton } from "@/components/forms/settings-form-skeleton";
 import { SkeletonShape as Shape, type SkeletonMotionPhase } from "@/components/page-state/skeleton-shape";
 
 import { PROFILE_RESOURCE_CARD_GRID_CLASS_NAME } from "./profile-resource-page-geometry";
@@ -11,13 +12,9 @@ const ROWS = Array.from({ length: 5 }, (_, index) => index);
 function ProfileResourcePageSkeleton({ animated = true, resource }: Props & { resource: Resource }) {
   const rowCount = resource === "connected-accounts" ? 5 : 3;
   return (
-    <div
-      aria-hidden="true"
-      className="flex size-full min-h-[32rem] max-w-3xl flex-col gap-4"
-      data-page-skeleton-empty={!animated || undefined}
-      data-page-skeleton-loading={animated || undefined}
+    <SettingsFormSkeleton
+      animated={animated}
       data-profile-resource-page-skeleton={resource}
-      data-skeleton-kind="settings"
       data-skeleton-variant={resource}
       data-skeleton-view="cards"
     >
@@ -58,7 +55,7 @@ function ProfileResourcePageSkeleton({ animated = true, resource }: Props & { re
           </div>
         ))}
       </div>
-    </div>
+    </SettingsFormSkeleton>
   );
 }
 

@@ -199,7 +199,7 @@ test("suggests the plural list name until it is edited", async ({ page }) => {
   const errors = collectPageErrors(page);
   await openConfigure(page);
   await configureTopBar(page)
-    .getByRole("button", { name: "Add", exact: true })
+    .getByRole("button", { name: "New list", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
   await expect(

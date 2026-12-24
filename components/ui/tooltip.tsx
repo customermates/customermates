@@ -58,30 +58,45 @@ function TooltipProvider({ delayDuration = 0, ...props }: React.ComponentProps<t
   );
 }
 
-const TooltipHasContentContext = React.createContext(false);
+const TooltipRootContext = React.createContext({
+  hasContent: false,
+  isScrollingToFocus: false,
+  waitForFocusScroll: () => {},
+});
 
 function Tooltip({ children, ...props }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
   const hasContent = React.Children.toArray(children).some(
     (child) => React.isValidElement(child) && child.type === TooltipContent,
   );
+  const [isScrollingToFocus, setIsScrollingToFocus] = React.useState(false);
+  React.useEffect(() => {
+    if (!isScrollingToFocus) return;
+    const frame = requestAnimationFrame(() => setIsScrollingToFocus(false));
+    return () => cancelAnimationFrame(frame);
+  }, [isScrollingToFocus]);
+  const context = React.useMemo(
+    () => ({ hasContent, isScrollingToFocus, waitForFocusScroll: () => setIsScrollingToFocus(true) }),
+    [hasContent, isScrollingToFocus],
+  );
   const root = (
-    <TooltipHasContentContext.Provider value={hasContent}>
+    <TooltipRootContext.Provider value={context}>
       <TooltipPrimitive.Root data-slot="tooltip" {...props}>
         {children}
       </TooltipPrimitive.Root>
-    </TooltipHasContentContext.Provider>
+    </TooltipRootContext.Provider>
   );
   return React.useContext(TooltipProviderContext) ? root : <TooltipProvider>{root}</TooltipProvider>;
 }
 
 function TooltipTrigger({ onFocus, onPointerMove, ...props }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  const hasContent = React.useContext(TooltipHasContentContext);
+  const { hasContent, waitForFocusScroll } = React.useContext(TooltipRootContext);
   return (
     <TooltipPrimitive.Trigger
       data-slot="tooltip-trigger"
       onFocus={(event) => {
         if (!event.target.matches(":focus-visible") || eventsClaimedByTooltip.has(event.nativeEvent))
           event.preventDefault();
+        else if (hasContent) waitForFocusScroll();
         if (hasContent) eventsClaimedByTooltip.add(event.nativeEvent);
         onFocus?.(event);
       }}
@@ -102,11 +117,13 @@ function TooltipContent({
   children,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+  const { isScrollingToFocus } = React.useContext(TooltipRootContext);
   const contentRef = React.useRef<HTMLDivElement>(null);
   const textRef = React.useRef<HTMLSpanElement>(null);
   React.useLayoutEffect(() => {
     if (contentRef.current && textRef.current) fitWrappedTooltip(contentRef.current, textRef.current);
   }, [children]);
+  if (isScrollingToFocus) return null;
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content

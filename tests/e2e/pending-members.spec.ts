@@ -39,7 +39,7 @@ test("counts a member waiting for approval on the workspace menu and Members, an
   const row = memberItem(page, "Invited Member");
   await expect(row).toContainText("Waiting for approval");
   await runRowAction(page, row, "Invited Member", "Open details");
-  const member = page.getByRole("dialog", { name: "User", exact: true });
+  const member = page.getByRole("dialog", { name: "Invited Member", exact: true });
   await member.locator("#member-modal-status").click();
   await page.getByRole("option", { name: "Active", exact: true }).click();
   await member.getByRole("button", { name: "Save", exact: true }).click();

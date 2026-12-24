@@ -13,6 +13,7 @@ import { getProviderIcon } from "@/ee/messaging/provider-icon";
 import { deriveThreadDisplay, isUnipileUnsupportedBody } from "@/ee/messaging/thread-display";
 import { THREAD_STATE_DOT } from "./thread-state-visuals";
 import { Avatar } from "@/components/ui/avatar";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/core/utils/cn";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -59,6 +60,7 @@ export const ThreadRow = observer(({ thread, selected, onClick }: Props) => {
       className={cn(
         "flex w-full items-center gap-3 border-b border-border p-3 text-left transition last:border-b-0",
         "hover:bg-accent active:scale-[0.97] motion-reduce:transition-none",
+        FOCUS_EDGE_CLASS,
         selected && "bg-selected",
       )}
       data-thread-id={thread.id}

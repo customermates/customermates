@@ -8,7 +8,9 @@ import { useTranslations } from "next-intl";
 
 import { MateIcon } from "@/components/mate/mate-icon";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/core/utils/cn";
 
 export const AUTOMATION_PALETTE_KINDS = [
   "condition",
@@ -120,7 +122,6 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
         <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
 
         <Input
-          autoFocus
           aria-label={t("Automations.palette.search")}
           placeholder={t("Automations.palette.search")}
           value={query}
@@ -153,7 +154,10 @@ export function AutomationPalette({ disabled, reasons, onPick, onClose }: Props)
               return (
                 <button
                   key={kind}
-                  className="flex items-start gap-2 rounded-md p-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+                  className={cn(
+                    "flex items-start gap-2 rounded-md p-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
+                    FOCUS_EDGE_CLASS,
+                  )}
                   data-automation-palette-item={kind}
                   disabled={disabled.has(kind)}
                   type="button"

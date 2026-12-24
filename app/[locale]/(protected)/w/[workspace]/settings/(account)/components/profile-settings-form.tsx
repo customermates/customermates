@@ -118,7 +118,7 @@ const ProfileSettingsFormContent = observer(({ userDetails, emailVerified }: Pro
         });
       }}
     >
-      <div className="animate-page-result-in flex w-full max-w-3xl flex-col gap-6 motion-reduce:animate-none">
+      <div className="flex flex-col gap-6">
         <UserDetailsAvatar
           avatarUrl={savedState.avatarUrl ?? userDetails.avatarUrl ?? undefined}
           email={userStore.user?.email ?? userDetails.email}

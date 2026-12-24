@@ -9,6 +9,7 @@ import { observer } from "mobx-react-lite";
 import { Action, Resource } from "@/generated/prisma";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { TOP_BAR_LABEL_CLASS } from "@/components/shared/top-bar-label";
 import { badgeVariants } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { useRootStore } from "@/core/stores/root-store.provider";
@@ -30,7 +31,7 @@ export const ThreadStatePicker = observer(({ state }: Props) => {
   if (!userStore.can(Resource.inboxMessages, Action.update)) {
     return (
       <AppChip startContent={<ThreadStateDot state={state} />} variant={THREAD_STATE_CHIP_COLOR[state]}>
-        <span className="hidden sm:inline">{t(`Inbox.threadStates.${state}`)}</span>
+        <span className="@max-[40rem]/topbar:sr-only">{t(`Inbox.threadStates.${state}`)}</span>
       </AppChip>
     );
   }
@@ -53,7 +54,7 @@ export const ThreadStatePicker = observer(({ state }: Props) => {
       >
         <ThreadStateDot state={state} />
 
-        <span className="hidden truncate sm:inline">{t(`Inbox.threadStates.${state}`)}</span>
+        <span className={cn("truncate", TOP_BAR_LABEL_CLASS)}>{t(`Inbox.threadStates.${state}`)}</span>
       </SelectTrigger>
 
       <SelectContent>

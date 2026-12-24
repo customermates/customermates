@@ -3,7 +3,7 @@ import type { Locator, Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
 import { test, expect, collectPageErrors } from "./fixtures";
-import { openRecordDetails } from "./record-rows";
+import { openRecordDetails, rowOpener } from "./record-rows";
 import { companyPath } from "./app-paths";
 
 function chip(scope: Locator, label: string) {
@@ -42,8 +42,8 @@ test("renders change values with the shared value renderers on every activity su
   );
 
   await page.goto(companyPath(companyId, "/settings/members"));
-  await page.locator('[data-slot="data-row-open"]').filter({ hasText: "Invited Member" }).click();
-  const member = page.getByRole("dialog", { name: "User", exact: true });
+  await rowOpener(page, "Invited Member").click();
+  const member = page.getByRole("dialog", { name: "Invited Member", exact: true });
   await member.locator("#member-modal-status").click();
   await page.getByRole("option", { name: "Active", exact: true }).click();
   await member.getByRole("button", { name: "Save", exact: true }).click();
@@ -53,6 +53,7 @@ test("renders change values with the shared value renderers on every activity su
   await page.goto(companyPath(companyId, "/settings/webhooks"));
   await page.locator("#settings-webhooks-add").click();
   const webhook = page.getByRole("dialog");
+  await expect(webhook).toHaveAccessibleName("New webhook");
   await webhook.locator("#webhook-modal-url").fill(receiverUrl);
   await webhook.locator("#webhook-modal-events").click();
   await page.getByRole("option", { name: "Record created", exact: true }).click();
@@ -60,13 +61,15 @@ test("renders change values with the shared value renderers on every activity su
   await webhook.getByRole("button", { name: "Save", exact: true }).click();
   await expect(webhook).not.toBeVisible();
   await page.getByRole("button", { name: receiverUrl, exact: true }).click();
+  await expect(webhook).toHaveAccessibleName(receiverUrl);
+  await expect(webhook.getByText("Webhook", { exact: true })).toBeVisible();
   await webhook.locator("#webhook-modal-enabled").uncheck();
   await webhook.getByRole("button", { name: "Save", exact: true }).click();
   await expect(webhook).not.toBeVisible();
 
   await page.goto(companyPath(companyId, "/settings/roles"));
   await page.locator("#settings-roles-add").click();
-  const role = page.getByRole("dialog", { name: "Role", exact: true });
+  const role = page.getByRole("dialog", { name: "New role", exact: true });
   await role.getByRole("textbox", { name: "Name", exact: false }).fill("Value readers");
   await role.getByRole("textbox", { name: "Description", exact: false }).fill("Reads tasks");
   await role

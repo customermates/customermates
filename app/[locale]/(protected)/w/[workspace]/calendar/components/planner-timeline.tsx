@@ -129,7 +129,7 @@ const TimelineBarView = observer(function TimelineBarView({
         ref={setNodeRef}
         {...props}
         className={cn(
-          "group/entry absolute flex cursor-pointer select-none items-center rounded-md text-xs font-medium outline-none transition-[filter,box-shadow] hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+          "group/entry absolute flex cursor-pointer select-none items-center rounded-md text-xs font-medium transition-[filter,box-shadow] hover:brightness-95 focus-visible:z-10 motion-reduce:transition-none",
           span.continuesBefore && "rounded-l-none",
           span.continuesAfter && "rounded-r-none",
           movable && "touch-manipulation",
@@ -389,10 +389,11 @@ export const PlannerTimeline = observer(function PlannerTimeline(props: Timeline
     <div
       ref={scroll}
       aria-label={scale === "day" ? t("Planner.modes.timeline") : t("Planner.modes.quarter")}
-      className={cn("relative min-h-0 flex-1 overflow-auto", refreshing && "opacity-70")}
+      className={cn("relative min-h-0 flex-1 scroll-pt-13 overflow-auto", refreshing && "opacity-70")}
       data-planner-scale={scale}
       data-planner-timeline=""
       role="region"
+      style={{ scrollPaddingLeft: GROUP_WIDTH }}
     >
       {(scale === "day" || width > 0) && (
         <CalendarDrag items={store.normalizedCalendarItems?.() ?? []} store={store} timeZone={window.timeZone}>

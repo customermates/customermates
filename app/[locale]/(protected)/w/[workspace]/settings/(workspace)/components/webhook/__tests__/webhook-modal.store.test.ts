@@ -239,11 +239,103 @@ describe("WebhookModalStore record triggers", () => {
     });
   });
 
-  it("retains a draft on schema load failure, blocks submission and permits a retry", async () => {
+  it("saves as soon as the lists are there when Save is pressed while they load", async () => {
+    const store = makeStore();
+    const lists = Promise.withResolvers<unknown>();
+    companyActions.getRecordModelAction.mockReturnValueOnce(lists.promise);
+    store.openWith({ ...SAVED_WEBHOOK, events: ["record.created"], recordTrigger: null });
+    const loading = store.loadRecordModel();
+    store.onChange("description", "Pressed early");
+    const saving = store.onSubmit();
+    expect(store.isLoading).toBe(true);
+    expect(companyActions.upsertWebhookAction).not.toHaveBeenCalled();
+    lists.resolve({ ok: true, data: model });
+    await Promise.all([loading, saving]);
+    expect(submittedPayload()).toMatchObject({
+      description: "Pressed early",
+      expectedSchemaRevision: model.revision,
+    });
+    expect(store.isOpen).toBe(false);
+    expect(store.isLoading).toBe(false);
+  });
+
+  it("saves nothing when the dialog is closed before the lists are there", async () => {
+    const store = makeStore();
+    companyActions.getRecordModelAction.mockReturnValueOnce(Promise.withResolvers<unknown>().promise);
+    store.openWith({ ...SAVED_WEBHOOK, events: ["record.created"], recordTrigger: null });
+    void store.loadRecordModel();
+    store.onChange("description", "Not wanted any more");
+    const saving = store.onSubmit();
+    store.close();
+    store.cancelModelLoad();
+    await saving;
+    expect(companyActions.upsertWebhookAction).not.toHaveBeenCalled();
+    expect(store.isLoading).toBe(false);
+  });
+
+  it("follows the first list when a record event is picked before the lists are there", async () => {
+    const store = makeStore();
+    const lists = Promise.withResolvers<unknown>();
+    companyActions.getRecordModelAction.mockReturnValueOnce(lists.promise);
+    store.add();
+    const loading = store.loadRecordModel();
+    store.onChange("url", "https://hooks.example.com/new");
+    store.onChange("events", ["record.created"]);
+    const saving = store.onSubmit();
+    lists.resolve({ ok: true, data: model });
+    await Promise.all([loading, saving]);
+    expect(submittedPayload()).toMatchObject({
+      recordTrigger: {
+        query: { typeId: model.types.find((type) => !type.archived)?.id, filters: [], relationships: [] },
+        changedFieldIds: [],
+      },
+    });
+  });
+
+  it("keeps all lists when they were chosen, and carries no pending choice into the next webhook", async () => {
+    const store = makeStore();
+    companyActions.getRecordModelAction.mockRejectedValueOnce(new Error("offline"));
+    store.add();
+    await store.loadRecordModel();
+    store.onChange("events", ["record.created"]);
+    store.close();
+    store.cancelModelLoad();
+
+    companyActions.getRecordModelAction.mockResolvedValue({ ok: true, data: model });
+    store.openWith({ ...SAVED_WEBHOOK, events: ["record.created"], recordTrigger: null });
+    await store.loadRecordModel();
+    expect(store.form.recordTrigger).toBeNull();
+    store.close();
+    store.cancelModelLoad();
+
+    store.add();
+    await store.loadRecordModel();
+    store.onChange("events", ["record.created"]);
+    expect(store.form.recordTrigger).not.toBeNull();
+    store.onChange("recordTrigger", null);
+    await store.loadRecordModel();
+    expect(store.form.recordTrigger).toBeNull();
+  });
+
+  it("loads the lists again when Save is pressed after they could not be loaded", async () => {
+    const store = makeStore();
+    store.openWith({ ...SAVED_WEBHOOK, events: ["record.updated"], recordTrigger: null });
+    companyActions.getRecordModelAction.mockRejectedValueOnce(new Error("offline"));
+    await store.loadRecordModel();
+    expect(store.modelLoadFailed).toBe(true);
+    companyActions.getRecordModelAction.mockResolvedValueOnce({ ok: true, data: model });
+    await store.onSubmit();
+    expect(submittedPayload()).toMatchObject({ id: SAVED_WEBHOOK.id, expectedSchemaRevision: model.revision });
+    expect(store.isOpen).toBe(false);
+  });
+
+  it("retains a draft while the schema cannot be loaded, blocks submission and permits a retry", async () => {
     const store = makeStore();
     store.openWith({ ...SAVED_WEBHOOK, events: ["record.updated"], recordTrigger: null });
     store.onChange("description", "Keep this draft");
-    companyActions.getRecordModelAction.mockRejectedValueOnce(new Error("offline"));
+    companyActions.getRecordModelAction
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error("offline"));
     await store.loadRecordModel();
     await store.onSubmit();
     expect(companyActions.upsertWebhookAction).not.toHaveBeenCalled();

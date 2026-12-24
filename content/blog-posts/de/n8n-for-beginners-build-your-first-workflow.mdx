@@ -145,7 +145,7 @@ Sinnvoll wird der erste Workflow, wenn die Anfrage dort landet, wo Ihr Team mit 
 
 <Steps>
   <Step title="API-Key anlegen">
-    Öffnen Sie in Customermates **Einstellungen → API-Schlüssel & Konnektoren**, klicken Sie auf **Hinzufügen** und wählen Sie **Standard-API-Key**. Der Key hat dieselben Berechtigungen wie der Nutzer, der ihn angelegt hat. Legen Sie ihn also mit einem Nutzer an, der Kontakte erstellen darf. Details stehen unter [API-Keys](/docs/api-keys).
+    Öffnen Sie in Customermates **Einstellungen → API-Schlüssel & Konnektoren**, klicken Sie auf **Neuer API-Schlüssel** und wählen Sie **Standard-API-Key**. Der Key hat dieselben Berechtigungen wie der Nutzer, der ihn angelegt hat. Legen Sie ihn also mit einem Nutzer an, der Kontakte erstellen darf. Details stehen unter [API-Keys](/docs/api-keys).
   </Step>
   <Step title="Als n8n-Credential speichern">
     Legen Sie in n8n ein **Header Auth**-Credential mit dem Header-Namen `x-api-key` und dem Key als Wert an. Alle Nodes, die mit dem CRM kommunizieren, nutzen es, sodass Sie einen neuen Key nur an einer Stelle eintragen.
@@ -176,7 +176,7 @@ Sinnvoll wird der erste Workflow, wenn die Anfrage dort landet, wo Ihr Team mit 
   </Step>
 </Steps>
 
-Die Gegenrichtung funktioniert ebenfalls. Unter **Einstellungen → Webhooks → Hinzufügen** schickt Customermates einen POST an einen n8n-Webhook-Node, sobald ein abonniertes Ereignis eintritt, etwa `record.created` für die Liste Kontakte oder `record.updated` für die Liste Deals. Setzen Sie ein Secret, damit n8n die Signatur prüfen kann. Den Aufbau der Daten zeigt die [Webhook-Referenz](/docs/webhooks). Ein praktischer Haken: Customermates Cloud erreicht keine n8n-Instanz auf `localhost`. Für diese Richtung brauchen Sie n8n Cloud oder ein selbst gehostetes n8n mit öffentlicher HTTPS-Adresse.
+Die Gegenrichtung funktioniert ebenfalls. Unter **Einstellungen → Webhooks → Neuer Webhook** schickt Customermates einen POST an einen n8n-Webhook-Node, sobald ein abonniertes Ereignis eintritt, etwa `record.created` für die Liste Kontakte oder `record.updated` für die Liste Deals. Setzen Sie ein Secret, damit n8n die Signatur prüfen kann. Den Aufbau der Daten zeigt die [Webhook-Referenz](/docs/webhooks). Ein praktischer Haken: Customermates Cloud erreicht keine n8n-Instanz auf `localhost`. Für diese Richtung brauchen Sie n8n Cloud oder ein selbst gehostetes n8n mit öffentlicher HTTPS-Adresse.
 
 Einige Details aus der [n8n-Anleitung von Customermates](/docs/n8n) sparen Fehlersuche:
 

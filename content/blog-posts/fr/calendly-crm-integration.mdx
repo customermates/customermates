@@ -100,7 +100,7 @@ Elle fonctionne sur toutes les formules Customermates et sur une installation au
 
 <Steps>
 <Step title="Créer une clé API">
-Dans Customermates, ouvrez **Paramètres › Clés API et connecteurs**, cliquez sur **Ajouter** et choisissez **Clé API standard**. La clé agit avec vos droits. Dans n8n, enregistrez-la comme identifiant Header Auth avec le nom d’en-tête `x-api-key`. Voir [Clés API](/docs/api-keys).
+Dans Customermates, ouvrez **Paramètres › Clés API et connecteurs**, cliquez sur **Nouvelle clé API** et choisissez **Clé API standard**. La clé agit avec vos droits. Dans n8n, enregistrez-la comme identifiant Header Auth avec le nom d’en-tête `x-api-key`. Voir [Clés API](/docs/api-keys).
 </Step>
 <Step title="Préparer les champs de l’affaire">
 Ouvrez Affaires dans **Modèle de données** et ajoutez une option « Appel réservé » et une option « Annulée » au champ **Étape**, qui est un champ **Choix unique**. Ajoutez un champ **Date et heure** « Réunion », un champ **Choix unique** « Source du lead » avec une option par type d’évènement, et un champ **Texte** « Réservation Calendly ». `POST /api/v1/model/discover` retrouve les identifiants de type des Contacts et des Affaires, et `POST /api/v1/model/read` renvoie la révision du schéma ainsi que les identifiants de champs, d’options et de relations que l’API attend. Ces identifiants restent valables quand quelqu’un renomme une liste ou un champ.

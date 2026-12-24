@@ -55,6 +55,7 @@ test("creates a booking page from the calendar, sees the preview follow the titl
 
   await panel.getByRole("button", { name: booking.new, exact: true }).first().click();
   const dialog = page.getByRole("dialog").filter({ hasNot: page.locator("[data-booking-panel]") });
+  await expect(dialog).toHaveAccessibleName(booking.new);
   await expect(dialog.locator("[data-booking-layout]")).toHaveAttribute("data-booking-layout", "wide");
   const preview = dialog.locator("[data-booking-preview-pane]");
   await expect(preview).toBeVisible();
@@ -86,10 +87,11 @@ test("creates a booking page from the calendar, sees the preview follow the titl
   const switched = refreshes.afterAction(
     serverActionIds("app/[locale]/(protected)/w/[workspace]/calendar/booking-actions.ts", "saveBookingLinkAction"),
   );
-  await row.getByRole("switch").click();
+  await row.getByRole("switch").press("Space");
   await expect(row.getByRole("switch")).not.toBeChecked();
   await expect(row).toContainText(booking.paused);
   await switched.settled();
+  await expect(row.getByRole("switch")).toBeFocused();
   await expect
     .poll(
       async () =>
@@ -176,6 +178,7 @@ test("keeps a booking page whose calendar is gone, shows it as unavailable and l
 
   await orphan.getByRole("button", { name: booking.chooseCalendar, exact: true }).click();
   const dialog = page.getByRole("dialog").filter({ hasNot: page.locator("[data-booking-panel]") });
+  await expect(dialog).toHaveAccessibleName("Intro call");
   await expect(dialog.locator("#title")).toHaveValue("Intro call");
   await dialog.locator("#calendarId").click();
   await page.getByRole("option").filter({ hasText: "Second calendar" }).click();

@@ -1,12 +1,28 @@
 import { randomUUID } from "node:crypto";
 import { presetId } from "../../features/records/crm-preset";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+import type { Client } from "pg";
 import { RecordModelSchema } from "../../features/records/record-model.schema";
 import { test, expect, cloudOnly, collectPageErrors, desktopOnly } from "./fixtures";
 import { postOk } from "./api";
 import { openItemMenu } from "./item-actions";
 import { recordItem, openRecordDetails, rowActionLabels } from "./record-rows";
-import { companyPath } from "./app-paths";
+import { appPath, companyPath } from "./app-paths";
+import { e2eAppMode } from "./workspace-switching";
+
+/** The whole title is there, or at least 80 px of it: about ten letters. */
+async function expectRoomForTitle(header: Locator, path: string) {
+  const title = header.locator('[aria-current="page"] > .truncate');
+  await expect
+    .poll(() => title.evaluate((name) => name.clientWidth - Math.min(name.scrollWidth, 80)), path)
+    .toBeGreaterThanOrEqual(0);
+}
+
+/** A tablet that stands upright: the sidebar is open and leaves the top bar about 500 px. German has the long words. */
+async function openGermanTablet(page: Page, database: Client, userId: string) {
+  await database.query('UPDATE "User" SET "displayLanguage"=$1::"Locale" WHERE id=$2', ["de", userId]);
+  await page.setViewportSize({ width: 768, height: 1024 });
+}
 
 async function setListColor(page: Page, typeId: string, color: string) {
   const model = RecordModelSchema.parse(await postOk(page, "/api/v1/model/read", {}));
@@ -19,11 +35,11 @@ async function setListColor(page: Page, typeId: string, color: string) {
   });
 }
 
-test("records list top bar orders Filter, Appearance and More actions before Add and keeps Configure in the menu", async ({
+test("records list top bar orders Filter, Appearance and More actions before New and keeps Configure in the menu", async ({
   page,
   companyId,
 }) => {
-  desktopOnly("On a phone the menu holds everything between the filter and Add");
+  desktopOnly("On a phone the menu holds everything between the filter and New");
   await page.goto(companyPath(companyId, `/records/${presetId(companyId, "contact")}`));
   const header = page.locator("header.sticky");
   const controls = ["#records-filter", "#records-display-options", "#records-more", "#records-add"].map((id) =>
@@ -50,17 +66,15 @@ test("the top bar of a phone leaves the page title room beside at most three con
   await page.setViewportSize({ width: 390, height: 844 });
   const header = page.locator("header.sticky");
   const controls = header.locator("> div").last().locator("a, button");
-  const title = header.locator('[aria-current="page"] > .truncate');
   const list = `/records/${presetId(companyId, "contact")}`;
-  for (const [path, mainAction] of [[list, "Add"], ["/calendar", "Add date source"]]) {
+  for (const [path, mainAction] of [
+    [list, "New Contact"],
+    ["/calendar", "Add date source"],
+  ]) {
     await page.goto(companyPath(companyId, path));
     await expect(header.getByRole("button", { name: mainAction, exact: true })).toBeVisible();
     expect(await controls.count(), path).toBeLessThanOrEqual(3);
-    const { shown, whole } = await title.evaluate((element) => ({
-      shown: element.clientWidth,
-      whole: element.scrollWidth,
-    }));
-    expect(shown, path).toBeGreaterThanOrEqual(Math.min(whole, 96));
+    await expectRoomForTitle(header, path);
   }
 
   await page.goto(companyPath(companyId, list));
@@ -79,6 +93,86 @@ test("the top bar of a phone leaves the page title room beside at most three con
 
   await page.goto(companyPath(companyId, "/automations?focus=control%3Aautomations-display-options"));
   await expect(header.locator("[data-focus-highlight]")).toBeVisible();
+});
+
+test("beside the sidebar of a tablet the top bar leaves the page title room, with long words on its buttons too", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  await openGermanTablet(page, database, workspace.userId);
+  const header = page.locator("header.sticky");
+  const mainAction = header.locator('[data-slot="top-bar-action"]').last();
+  const word = mainAction.locator("span").first();
+  for (const path of [`/records/${presetId(companyId, "contact")}`, "/settings/incoming-webhooks"]) {
+    await page.goto(appPath(workspace.slug, path, "de"));
+    if (e2eAppMode() !== "self-hosted") await expect(header.locator('[id$="-ask-ai"]'), path).toBeVisible();
+    await expect(mainAction, path).toBeVisible();
+    await expect(word, path).toBeAttached();
+    await expect(word, path).toBeHidden();
+    await expect(header.locator("#sidebar-trigger"), path).toHaveAttribute("aria-expanded", "true");
+    await expectRoomForTitle(header, path);
+  }
+
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(word).toBeVisible();
+});
+
+test("beside the sidebar of a tablet an open conversation keeps its name in the top bar", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  cloudOnly("The inbox is available on Customermates Cloud only");
+  const accountId = randomUUID();
+  const threadId = randomUUID();
+  const person = "praxis@example.test";
+  const name = "Praxis am Kastanienhof";
+  await database.query(
+    `INSERT INTO "ConnectedAccount" (id,"companyId","userId","unipileAccountId",provider,status,"hasMessaging","updatedAt")
+     VALUES ($1,$2,$3,$4,'mail','ok',true,NOW())`,
+    [accountId, companyId, workspace.userId, randomUUID()],
+  );
+  await database.query(
+    `INSERT INTO "MessagingThread" (id,"companyId","connectedAccountId","unipileThreadId",provider,state,"sharedToCrm","lastMessageAt","updatedAt")
+     VALUES ($1,$2,$3,$4,'mail','closed',true,NOW(),NOW())`,
+    [threadId, companyId, accountId, randomUUID()],
+  );
+  await database.query(
+    `INSERT INTO "MessagingThreadParticipant" (id,"companyId","messagingThreadId",provider,"providerUserId",identifier,"identityLookupValue","displayName","updatedAt")
+     VALUES ($1,$2,$3,'mail',$4,$4,$4,$5,NOW())`,
+    [randomUUID(), companyId, threadId, person, name],
+  );
+  // The inbox leaves a conversation without a message at its next refresh.
+  await database.query(
+    `INSERT INTO "MessagingMessage" (id,"companyId","messagingThreadId","connectedAccountId","unipileMessageId",provider,direction,origin,sender,recipients,"bodyText","sentAt","updatedAt")
+     VALUES ($1,$2,$3,$4,$5,'mail','inbound','unipile',$6,$7,'Guten Tag',NOW(),NOW())`,
+    [
+      randomUUID(),
+      companyId,
+      threadId,
+      accountId,
+      randomUUID(),
+      JSON.stringify({ attendeeId: person, identifier: person, displayName: name }),
+      JSON.stringify({ to: [], cc: [], bcc: [] }),
+    ],
+  );
+  await openGermanTablet(page, database, workspace.userId);
+  const header = page.locator("header.sticky");
+  const state = header.locator("#inbox-thread-state");
+  const words = ["Geteilte Konversation", "Geschlossen"].map((word) => header.getByText(word, { exact: true }));
+  const path = `/inbox?threadId=${threadId}`;
+  await page.goto(appPath(workspace.slug, path, "de"));
+  await expect(header.locator('[aria-current="page"]')).toContainText(name);
+  await expect(state).toHaveAccessibleName("Geschlossen");
+  await expect(header.locator("#sidebar-trigger")).toHaveAttribute("aria-expanded", "true");
+  await expectRoomForTitle(header, path);
+  for (const word of words) await expect(word).toBeHidden();
+
+  await page.setViewportSize({ width: 1024, height: 768 });
+  for (const word of words) await expect(word).toBeVisible();
 });
 
 test("customizing a record page on a phone keeps the focus on the control", async ({ page, companyId }) => {

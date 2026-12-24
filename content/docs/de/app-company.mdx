@@ -9,9 +9,9 @@ Die Workspace-Einstellungen umfassen alles, was den ganzen Workspace betrifft un
 
 Klicken Sie oben in der Seitenleiste auf den Namen des Workspace, um das Workspace-Menü zu öffnen, und wählen Sie **Einstellungen**, oder drücken Sie G, dann S. Die Einstellungen öffnen sich auf [Profil & Einstellungen](app:settings/profile), und die Seitenleiste wechselt zur Einstellungsnavigation: Ihre eigenen Seiten unter **Konto**, die Workspace-Seiten unter **Workspace**: [Allgemein](app:settings/general), [Mitglieder](app:settings/members), [Rollen](app:settings/roles), [Abrechnung](app:settings/billing) (nur Cloud), [Audit-Log](app:settings/activity), [Agenten](app:settings/agents), [Webhooks](app:settings/webhooks), [Eingehende Webhooks](app:settings/incoming-webhooks) und [Webhook-Protokoll](app:settings/webhook-deliveries). **Zurück** oben in der Navigation führt zur Seite zurück, von der Sie kamen.
 
-Das Workspace-Menü listet die Workspaces, zu denen Sie gehören, um zwischen ihnen zu wechseln, und bietet **Workspace erstellen** ([Workspaces](/docs/app-workspaces)). Außerdem enthält es **Mitglieder einladen** (erfordert **Benutzer & Rollen** **Erstellen**), **Mitglieder**, **Einstellungen**, **Abrechnung** mit dem Tarif-Chip (nur Cloud) und, nur für Customermates-Operatoren, **Operator-Konsole**.
+Das Workspace-Menü listet die Workspaces, zu denen Sie gehören, um zwischen ihnen zu wechseln, und bietet **Neuer Workspace** ([Workspaces](/docs/app-workspaces)). Außerdem enthält es **Mitglieder einladen** (erfordert **Benutzer & Rollen** **Erstellen**), **Mitglieder**, **Einstellungen**, **Abrechnung** mit dem Tarif-Chip (nur Cloud) und, nur für Customermates-Operatoren, **Operator-Konsole**.
 
-Ihre Rolle bestimmt, was Sie sehen. Eine Seite, die Ihre Rolle nicht lesen darf, fehlt in der Navigation, und ein direkter Aufruf landet auf dem [Dashboard](app:dashboard). Auf einer Seite, die Sie lesen, aber nicht ändern dürfen, fehlen **Hinzufügen**, **Speichern** und **Löschen**, und Dialoge öffnen schreibgeschützt. Rollenänderungen gelten beim nächsten Seitenaufruf oder API-Aufruf des Mitglieds. Die eingebaute Rolle **Admin** sieht und ändert alles.
+Ihre Rolle bestimmt, was Sie sehen. Eine Seite, die Ihre Rolle nicht lesen darf, fehlt in der Navigation, und ein direkter Aufruf landet auf dem [Dashboard](app:dashboard). Auf einer Seite, die Sie lesen, aber nicht ändern dürfen, fehlen die Schaltfläche zum Anlegen, **Speichern** und **Löschen**, und Dialoge öffnen schreibgeschützt. Rollenänderungen gelten beim nächsten Seitenaufruf oder API-Aufruf des Mitglieds. Die eingebaute Rolle **Admin** sieht und ändert alles.
 
 | Seite | Zum Öffnen nötig |
 |---|---|
@@ -28,7 +28,7 @@ Ihre Rolle bestimmt, was Sie sehen. Eine Seite, die Ihre Rolle nicht lesen darf,
 
 ### Wie lade ich Personen ein, und wie lange gilt der Einladungslink? [#how-do-invitations-work]
 
-Klicken Sie auf Mitglieder auf [Hinzufügen](app:settings/members?focus=add) (oder **Mitglieder einladen** im Workspace-Menü). Der Dialog **Benutzer einladen** hat zwei Tabs:
+Klicken Sie unter Mitglieder oder im Workspace-Menü auf [Mitglieder einladen](app:settings/members?focus=add). Der Dialog hat zwei Tabs:
 
 - **Link teilen** zeigt einen **Einladungslink** für den ganzen Workspace mit Kopier-Button. Er gilt 7 Tage ("Läuft am" mit Datum ab) und wird bis dahin wiederverwendet; öffnet sich der Dialog nach Ablauf zum ersten Mal, entsteht ein neuer Link. Jeder mit dem Link kann sich registrieren, und er lässt sich nicht vorzeitig widerrufen.
 - **E-Mails senden** nimmt 1 bis 20 Adressen an, getrennt durch Komma oder Enter. **Einladungen senden** schickt jeder Adresse den Workspace-Link einmal und bestätigt mit der Anzahl der gesendeten Einladungen. Im Free-Tarif zeigt der Dialog stattdessen **Teams starten mit Starter** mit dem Preis, weil Free Platz für eine aktive Person hat.
@@ -37,7 +37,7 @@ Wer sich registriert, tritt mit dem Status **Wartet auf Genehmigung** und ohne R
 
 ### Wie genehmige, bearbeite, deaktiviere oder entferne ich ein Mitglied? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-Klicken Sie in [Mitglieder](app:settings/members) auf die Zeile des Mitglieds, um den Dialog **Benutzer** zu öffnen: **E-Mail** (schreibgeschützt), **Vorname**, **Nachname** und **Rolle** (Pflicht), **Avatar-URL** (optional, ein öffentlich erreichbares Bild) und **Status**.
+Klicken Sie in [Mitglieder](app:settings/members) auf die Zeile des Mitglieds, um den Dialog mit dessen Namen zu öffnen: **E-Mail** (schreibgeschützt), **Vorname**, **Nachname** und **Rolle** (Pflicht), **Avatar-URL** (optional, ein öffentlich erreichbares Bild) und **Status**.
 
 - **Genehmigen:** Wählen Sie eine **Rolle**, setzen Sie **Status** auf **Aktiv** und klicken Sie **Speichern**. Das Mitglied kann sich sofort anmelden und zählt als abgerechneter Nutzerplatz.
 - **Deaktivieren:** Setzen Sie **Status** auf **Inaktiv**. Das sperrt den Zugang des Mitglieds zu diesem Workspace (es sieht **Dein Zugriff auf … ist inaktiv** mit dem Namen des Workspace, seine anderen Workspaces bleiben über das Workspace-Menü erreichbar), seine API-Keys und MCP-Verbindungen dafür, entfernt den Nutzerplatz aus der Abrechnung, pausiert seine Routinen, und der tägliche Job löscht seine verbundenen Messaging-Konten. Mit **Aktiv** reaktivieren Sie es wieder. **Wartet auf Genehmigung** lässt sich nicht wählen; nur eine Einladung setzt diesen Status.
@@ -56,7 +56,7 @@ Eine Rolle ist ein Satz von Berechtigungen, den jedes Mitglied mit dieser Rolle 
 
 ### Wie lege ich eine eigene Rolle an, etwa um ein Mitglied auf zugewiesene Datensätze zu beschränken? [#how-does-the-role-editor-work]
 
-Klicken Sie auf [Hinzufügen](app:settings/roles?focus=add) oder zum Bearbeiten auf eine Zeile. Der Editor **Rolle** hat drei Tabs; ein Tab mit einem ungültigen Feld zeigt einen roten Punkt:
+Klicken Sie auf [Neue Rolle](app:settings/roles?focus=add) oder zum Bearbeiten auf eine Zeile. Der Dialog hat drei Tabs; ein Tab mit einem ungültigen Feld zeigt einen roten Punkt:
 
 - **Allgemein**: **Name** (Pflicht, bis 255 Zeichen) und **Beschreibung** (Pflicht, bis 500 Zeichen).
 - **Workspace**: eine Zeile je Workspace-Berechtigung in der Spalte **Ressource**.
@@ -188,7 +188,7 @@ Lesen erfordert **Aktivitätsprotokoll** mit Leserecht **Alle**. Datensatzänder
 
 [Webhooks](app:settings/webhooks) sendet Workspace-Ereignisse an Ihre Systeme; Payloads, Signaturen und Wiederholungen stehen unter [Webhooks](/docs/webhooks). Öffnen erfordert **API & Webhooks** mit Leserecht **Alle**; Anlegen **Erstellen**, Bearbeiten **Bearbeiten**, Löschen **Löschen**. Verfügbar in jedem bezahlten Tarif und selbst gehostet, nicht im Free-Tarif.
 
-Klicken Sie auf [Hinzufügen](app:settings/webhooks?focus=add) oder zum Bearbeiten auf eine Zeile. Der Dialog **Webhook** hat **URL**, **Beschreibung**, **Ereignisse**, **Secret**, **Eigene Header**, **Body-Vorlage** und **Aktiviert**. Für Datensatzereignisse wählen Sie zusätzlich Listen und Filter sowie das **Zugriffsberechtigte Mitglied**: Zustellungen nutzen dessen aktuelle Berechtigungen, und nur Administratoren können ein anderes Mitglied wählen. Ohne Haken bei **Aktiviert** pausieren Zustellungen, ohne dass der Webhook gelöscht wird. Ohne **Bearbeiten** erscheinen Secret und Header-Werte als `********`. **Löschen** fragt nach einer Bestätigung; vergangene Zustellungen bleiben erhalten. Die Suche unter [Filter](app:settings/webhooks?focus=filter) durchsucht die URL.
+Klicken Sie auf [Neuer Webhook](app:settings/webhooks?focus=add) oder zum Bearbeiten auf eine Zeile. Der Dialog hat **URL**, **Beschreibung**, **Ereignisse**, **Secret**, **Eigene Header**, **Body-Vorlage** und **Aktiviert**. Für Datensatzereignisse wählen Sie zusätzlich Listen und Filter sowie das **Zugriffsberechtigte Mitglied**: Zustellungen nutzen dessen aktuelle Berechtigungen, und nur Administratoren können ein anderes Mitglied wählen. Ohne Haken bei **Aktiviert** pausieren Zustellungen, ohne dass der Webhook gelöscht wird. Ohne **Bearbeiten** erscheinen Secret und Header-Werte als `********`. **Löschen** fragt nach einer Bestätigung; vergangene Zustellungen bleiben erhalten. Die Suche unter [Filter](app:settings/webhooks?focus=filter) durchsucht die URL.
 
 ### Wo sehe ich die Zustellungen der Webhooks? [#deliveries-tab]
 

@@ -53,7 +53,7 @@ To connect a client with an API key, start at [API keys & connectors](app:settin
 
 <Steps>
 <Step title="Create an API key">
-Open [API keys & connectors](app:settings/api-keys) in Settings and click [Add](app:settings/api-keys?focus=generate). Choose **Quick connections** for guided setup of Claude, ChatGPT & Codex, Cursor or Gemini, or **Standard API key** (**Name**, optional **Expires in**) for your own integration. The key is shown once, so copy it before closing the dialog. Creating a key needs **Create** on the **API & Webhooks** row of your role, and the page needs **Read access** **All** on that row; the built-in **Admin** role has both. See [API keys](/docs/api-keys).
+Open [API keys & connectors](app:settings/api-keys) in Settings and click [New API key](app:settings/api-keys?focus=generate). Choose **Quick connections** for guided setup of Claude, ChatGPT & Codex, Cursor or Gemini, or **Standard API key** (**Name**, optional **Expires in**) for your own integration. The key is shown once, so copy it before closing the dialog. Creating a key needs **Create** on the **API & Webhooks** row of your role, and the page needs **Read access** **All** on that row; the built-in **Admin** role has both. See [API keys](/docs/api-keys).
 </Step>
 <Step title="Point the client at the endpoint">
 Give the client `POST <BASE_URL>/api/v1/mcp` with the `x-api-key` header, or connect through OAuth where the client supports it. The guides in the table below carry the exact configuration.
@@ -870,7 +870,7 @@ Plans refuse the same way. A self-hosted server does not list the cloud-only too
 
 <Faq>
 <FaqItem question="How do I authenticate against the MCP endpoint?">
-Send your 64-character API key in the `x-api-key` header, or connect through OAuth where the client supports it. Create keys under [API keys & connectors](app:settings/api-keys) with [Add](app:settings/api-keys?focus=generate). Every key carries your own permissions, so a client can never do more than you can. Keys and OAuth tokens need **Read access** **All** on **API & Webhooks**; without it, MCP and the REST API answer `403`, also for a refreshed token.
+Send your 64-character API key in the `x-api-key` header, or connect through OAuth where the client supports it. Create keys under [API keys & connectors](app:settings/api-keys) with [New API key](app:settings/api-keys?focus=generate). Every key carries your own permissions, so a client can never do more than you can. Keys and OAuth tokens need **Read access** **All** on **API & Webhooks**; without it, MCP and the REST API answer `403`, also for a refreshed token.
 </FaqItem>
 <FaqItem question="Which AI clients can connect?">
 Claude on web, mobile and desktop, ChatGPT, Claude Code, Codex, Cursor and the Gemini CLI have documented connection paths under [Connect a client](#connect-a-client). Another client may work if it supports MCP over streamable HTTP and the required authentication; verify its compatibility and instruction handling before use.

@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ITEM_REVEAL_GROUP_CLASS, ItemActions } from "@/components/ui/item-actions";
 import { useNavigateToHref } from "@/components/shared/use-navigate-to-href";
 import { cn } from "@/core/utils/cn";
@@ -20,8 +21,10 @@ import { isInteractiveClick } from "./is-interactive-click";
 type Props<E extends HasId> = {
   store: BaseDataViewStore<E>;
   renderCard: (item: E) => ReactNode;
+  header?: ReactNode;
   className?: string;
   onRowClick?: (item: E) => void;
+  onRowSelect?: (item: E) => void;
   rowActions?: (item: E) => ReactNode;
   onRowHref?: (item: E) => string | undefined;
   rowFocusKey?: (item: E) => string | undefined;
@@ -31,8 +34,10 @@ type Props<E extends HasId> = {
 export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
   store,
   renderCard,
+  header,
   className,
   onRowClick,
+  onRowSelect,
   rowActions,
   onRowHref,
   rowFocusKey,
@@ -47,7 +52,8 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
     const href = onRowHref?.(item);
     const label = rowLabel?.(item) ?? t("Common.actions.open");
     const open = () => {
-      if (onRowClick) onRowClick(item);
+      if (onRowSelect) onRowSelect(item);
+      else if (onRowClick) onRowClick(item);
       else if (href) navigateToHref(href);
     };
     return (
@@ -55,19 +61,27 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
         <li
           className={cn(
             ITEM_REVEAL_GROUP_CLASS,
-            "group/row relative px-4 py-3 transition-colors hover:bg-accent has-[>a:focus-visible]:bg-accent has-[>button:focus-visible]:bg-accent",
+            "group/row relative px-4 py-3 transition-colors hover:bg-accent data-[state=selected]:bg-selected",
           )}
           data-focus-target={rowFocusKey?.(item)}
           data-row-id={item.id}
+          data-state={store.selectedIds.has(item.id) ? "selected" : undefined}
         >
-          {!href && onRowClick && (
-            <button aria-label={label} className="absolute inset-0 outline-none" type="button" onClick={open} />
+          {onRowSelect && <div className="absolute inset-0" role="presentation" onClick={open} />}
+
+          {!onRowSelect && !href && onRowClick && (
+            <button
+              aria-label={label}
+              className={cn("absolute inset-0", FOCUS_EDGE_CLASS)}
+              type="button"
+              onClick={open}
+            />
           )}
 
-          {href && (
+          {!onRowSelect && href && (
             <a
               aria-label={label}
-              className="absolute inset-0 outline-none"
+              className={cn("absolute inset-0", FOCUS_EDGE_CLASS)}
               href={href}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
@@ -103,6 +117,8 @@ export const DataPhoneRows = observer(function DataPhoneRows<E extends HasId>({
   };
   return (
     <ul className={cn("divide-y divide-border border-b border-border", className)} data-phone-rows="" data-slot="table">
+      {header && <li className="px-4 py-2 text-xs text-muted-foreground">{header}</li>}
+
       {!store.isGrouped
         ? store.items.map(renderPhoneRow)
         : groups.map((group) => (

@@ -16,9 +16,9 @@ import { Alert } from "@/components/shared/alert";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { UnsavedChangesBar } from "@/components/forms/unsaved-changes-bar";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import { SectionRows } from "@/components/ui/section-rows";
@@ -36,6 +36,7 @@ import {
   type ReadAccess,
 } from "@/core/base/resource-access";
 import { useDeleteConfirmation } from "@/components/modal/hooks/use-delete-confirmation";
+import { roleDisplayName } from "@/features/role/role-display-name";
 
 import { isAutomationsOnlyRow, visibleSystemResources } from "./role-resources";
 
@@ -45,8 +46,11 @@ type Props = {
 
 export const RoleModal = observer(({ store }: Props) => {
   const t = useTranslations();
-  const { form, isLoading, canDeleteRole, isSystemRole, isOwnRole, canManage } = store;
+  const { form, savedState, isLoading, canDeleteRole, isSystemRole, isOwnRole, canManage } = store;
   const { showDeleteConfirmation } = useDeleteConfirmation();
+  const title = form.id
+    ? roleDisplayName({ isSystemRole, name: savedState.name }, t("RoleModal.systemName"))
+    : t("RoleModal.newTitle");
 
   const manageLabels = {
     create: t("RoleModal.create"),
@@ -156,6 +160,7 @@ export const RoleModal = observer(({ store }: Props) => {
 
   return (
     <AppModal
+      titleInContent
       actions={
         canDeleteRole
           ? [
@@ -173,13 +178,11 @@ export const RoleModal = observer(({ store }: Props) => {
       }
       size="xl"
       store={store}
-      title={t("RoleModal.title")}
+      title={title}
     >
       <AppForm store={store}>
         <AppCard className="relative">
-          <AppCardHeader className="items-start">
-            <h2 className="grow truncate text-base font-semibold">{t("RoleModal.title")}</h2>
-          </AppCardHeader>
+          <AppModalHeading kind={form.id && t("RoleModal.title")} title={title} />
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             {store.loadFailed && (

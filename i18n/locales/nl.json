@@ -1003,20 +1003,24 @@
   },
   "ApiKeyModal": {
     "addDescription": "Maak een sleutel voor je eigen integratie of kies een AI-client voor begeleide installatie.",
-    "addTitle": "Een API-sleutel toevoegen",
     "backToOptions": "Alle opties voor API-sleutels",
     "expiresIn": "Verloopt over",
     "expiresInPlaceholder": "Verloopt nooit",
     "keyCreated": "API-sleutel succesvol aangemaakt",
     "keyWarning": "Kopieer deze sleutel nu. Je kunt hem daarna niet meer zien. Gebruik de sleutel met zorg, want anderen kunnen zich als jou voordoen als de sleutel verloren raakt.",
+    "newTitle": "Nieuwe API-sleutel",
     "quickDescription": "Kies de AI die je gebruikt en we tonen alleen de installatie die daarvoor nodig is.",
     "quickTitle": "Snelle koppelingen",
     "standardDescription": "Kies een naam en een optionele vervaldatum.",
     "standardTitle": "Standaard API-sleutel",
-    "title": "API-sleutel aanmaken"
+    "title": "API-sleutel"
   },
   "ApiKeysCard": {
     "unnamed": "Naamloos"
+  },
+  "AuditLog": {
+    "emptyBody": "Elke wijziging in records, instellingen en datamodel verschijnt hier, met wie die heeft aangebracht en wanneer.",
+    "emptyTitle": "Nog geen wijzigingen"
   },
   "AuthMethods": {
     "magicLink": {
@@ -1228,7 +1232,6 @@
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Wanneer een inkomende webhook gegevens aanlevert"
     },
-    "title": "Automatiseringen",
     "trigger": {
       "bookingChanged": "Een boeking wordt geannuleerd of verplaatst",
       "dateReached": "Een datum is bereikt",
@@ -1569,7 +1572,6 @@
     "demoNote": "Dit is de demowerkruimte: je kunt boekingspagina's bekijken, maar wijzigingen worden niet opgeslagen.",
     "description": "Met een boekingspagina kan iedereen zonder account een afspraak boeken in je gekoppelde agenda. Bezoekers zien je vrije tijden, en elke boeking maakt de afspraak in de agenda, de persoon en een record in je CRM aan.",
     "edit": "Bewerken",
-    "editTitle": "Boekingspagina bewerken",
     "empty": "Nog geen boekingspagina's",
     "fields": {
       "buffer": "Buffer tussen afspraken",
@@ -1641,6 +1643,7 @@
     "roundRobinHint": "Er wordt een tijd aangeboden als minstens één host vrij is. Elke boeking gaat naar de vrije host met de minste aankomende boekingen, in de gekoppelde agenda van die host. Jij bent altijd ook host.",
     "saved": "Boekingspagina opgeslagen",
     "selfHostedNote": "Boekingspagina's gebruiken de gehoste agendaverbinding en zijn niet beschikbaar bij zelf hosten.",
+    "title": "Boekingspagina",
     "today": "Vandaag",
     "tomorrow": "Morgen",
     "unavailableField": "Veld niet meer beschikbaar",
@@ -1706,8 +1709,6 @@
       "suggestions": "Suggesties"
     },
     "labels": {
-      "addRole": "Rol toevoegen",
-      "addWebhook": "Webhook toevoegen",
       "connect": {
         "claude": "Claude koppelen",
         "cursor": "Cursor koppelen",
@@ -1725,7 +1726,6 @@
         "whatsapp": "WhatsApp koppelen"
       },
       "connectChannel": "Kanaal koppelen",
-      "createApiKey": "API-sleutel aanmaken",
       "switchWorkspace": "Van werkruimte wisselen…",
       "themeDark": "Overschakelen naar donker thema",
       "themeLight": "Overschakelen naar licht thema",
@@ -1744,7 +1744,7 @@
     "synonyms": {
       "action": {
         "add": "nieuw, aanmaken, toevoegen, nieuw record",
-        "createWorkspace": "nieuwe werkruimte, werkruimte toevoegen, nieuw bedrijf, werkruimte starten",
+        "createWorkspace": "werkruimte aanmaken, werkruimte toevoegen, nieuw bedrijf, werkruimte starten",
         "inviteMembers": "gebruiker toevoegen, collega uitnodigen, team",
         "sendFeedback": "probleem melden, suggestie, contact opnemen met support",
         "shortcuts": "sneltoetsen, toetsen, toetsenbord",
@@ -1771,7 +1771,7 @@
       "setting": {
         "apiKeys": {
           "claude": "Claude, Anthropic, Claude Code, Claude Desktop, MCP, connector, koppeling, AI",
-          "create": "nieuwe API-sleutel, token genereren",
+          "create": "API-sleutel aanmaken, token genereren",
           "cursor": "Cursor, MCP, connector, koppeling, AI, editor",
           "gemini": "Gemini, Google Gemini, Gemini CLI, MCP, connector, koppeling, AI",
           "openai": "ChatGPT, Codex, OpenAI, MCP, connector, koppeling, AI"
@@ -1798,10 +1798,10 @@
           "theme": "uiterlijk, donkere modus, lichte modus, kleuren"
         },
         "roles": {
-          "create": "nieuwe rol, rechtenset"
+          "create": "rol toevoegen, rechtenset"
         },
         "webhooks": {
-          "create": "nieuwe webhook"
+          "create": "webhook toevoegen"
         }
       },
       "settings": {
@@ -1941,7 +1941,6 @@
     "emptyState": {
       "body": "Voeg je eerste {singular} toe om te beginnen.",
       "clearFilters": "Filters wissen",
-      "cta": "Voeg je eerste {singular} toe",
       "dashboardBody": "Widgets verschijnen hier zodra je gegevens toevoegt.",
       "dashboardNoListsBody": "Je werkruimte heeft nog geen lijsten. Maak een lijst aan om records en widgets toe te voegen.",
       "dashboardTitle": "Nog niets te tonen",
@@ -2743,12 +2742,10 @@
     "description": "Deel deze link met gebruikers die je wilt uitnodigen voor je bedrijf.",
     "expiresAt": "Verloopt op {date}.",
     "generating": "Link wordt gemaakt...",
-    "label": "Uitnodigingslink",
-    "title": "Gebruiker uitnodigen"
+    "label": "Uitnodigingslink"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Je kunt je eigen gebruikersaccount bewerken in je <settingsLink>instellingen</settingsLink>.",
-    "title": "Gebruiker"
+    "activeUserWarning": "Je kunt je eigen gebruikersaccount bewerken in je <settingsLink>instellingen</settingsLink>."
   },
   "ComparePage": {
     "alternativeTitle": "Alternatief voor {competitor}"
@@ -2950,7 +2947,6 @@
         "lastUsed": "Laatst gebruikt",
         "name": "Naam"
       },
-      "create": "Sleutel maken",
       "created": "Gemaakt op {date}",
       "createHint": "Voor Zapier, n8n, Make of je eigen scripts",
       "description": "Voor je eigen scripts en tools zoals Zapier.",
@@ -3015,7 +3011,7 @@
   "CreatePalette": {
     "add": {
       "createListDescription": "Leeg beginnen of met een sjabloon",
-      "placeholder": "Zoek wat je wilt toevoegen"
+      "placeholder": "Zoek wat je wilt aanmaken"
     },
     "automation": {
       "agent": "Agent",
@@ -3920,13 +3916,11 @@
     "youPrefix": "Jij:"
   },
   "IncomingWebhooks": {
-    "add": "Inkomende webhook toevoegen",
     "addRow": "Veld toevoegen",
     "clearSecret": "Ondertekeningsgeheim verwijderen",
     "deleted": "Inkomende webhook verwijderd",
     "deliveries": "Leveringen",
     "deliveriesTitle": "Leveringen van {name}",
-    "editTitle": "Inkomende webhook bewerken",
     "emptyBody": "Maak een eindpunt voor een lijst, wijs de velden van de JSON-body toe en plak het adres in het andere systeem.",
     "emptyTitle": "Nog geen inkomende webhooks",
     "enabled": "Accepteert verzoeken",
@@ -3969,6 +3963,7 @@
     "signatureHelp": "Met een ondertekeningsgeheim moet elk verzoek in deze header t=…,v1=… meesturen: de Unix-tijd in seconden en de hex-HMAC-SHA256 van die tijd, een punt en de ruwe body. Verzoeken die meer dan 5 minuten voor of na de servertijd zijn ondertekend, worden geweigerd, net als bodies groter dan 256 KB.",
     "signingSecret": "Ondertekeningsgeheim (optioneel)",
     "test": "Opslaan en testen met het voorbeeld",
+    "title": "Inkomende webhook",
     "trial": "Uitproberen met een voorbeeld",
     "url": "Geheim adres",
     "urlAfterSave": "Het geheime adres verschijnt na het opslaan."
@@ -4006,7 +4001,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Een record of lijst toevoegen",
+      "add": "Een record of lijst aanmaken",
       "askMate": "Mate iets vragen",
       "close": "Bovenste dialoogvenster of paneel sluiten",
       "goConfigure": "Datamodel",
@@ -4202,7 +4197,6 @@
     "title": "Volg op vanuit LinkedIn en e-mail"
   },
   "NavigationBar": {
-    "addEntity": "{entity} toevoegen",
     "addPickerTitle": "Nieuw aanmaken…",
     "affiliate": "Affiliateprogramma",
     "automations": "Automatiseringen",
@@ -4211,6 +4205,7 @@
     "docs": "Documentatie",
     "features": "Functies",
     "inbox": "Inbox",
+    "new": "Nieuw",
     "notifications": "Meldingen",
     "operator": "Operatorconsole",
     "overview": "Overzicht",
@@ -5000,6 +4995,8 @@
     "connectCalendar": "Een agenda koppelen",
     "createSubscription": "Abonnements-URL maken",
     "download": ".ics downloaden",
+    "emptyBody": "Een datumbron is een datumveld van een lijst, zoals de deadline van je taken: elk record met die datum verschijnt hier.",
+    "emptyTitle": "Je agenda is nog leeg",
     "endDate": "Einddatum",
     "entryCount": "{count, plural, one {# item} other {# items}}",
     "event": "Afspraak",
@@ -5701,7 +5698,7 @@
     "constant": "Vaste waarde",
     "contactFullName": "Naam",
     "createdAt": "Aangemaakt op",
-    "createList": "Lijst maken",
+    "createList": "Nieuwe lijst",
     "createSublist": "Nieuwe sublijst van {list}",
     "currency": "Valuta",
     "decimalPlaces": "Decimalen",
@@ -5945,7 +5942,7 @@
     "multipleValues": "Meerdere waarden toestaan",
     "name": "Naam",
     "nameRequired": "Voer een naam in.",
-    "newRecord": "Nieuw record",
+    "newRecord": "{type} aanmaken",
     "no": "Nee",
     "noGrouping": "Geen groepering",
     "noLinkedRecords": "Geen gekoppelde records",
@@ -6234,6 +6231,7 @@
     "dataModelNote": "Maak en wijzig lijsten, velden en relaties in het Gegevensmodel.",
     "edit": "Bewerken",
     "manageAccess": "Beheren",
+    "newTitle": "Nieuwe rol",
     "ownRoleAlert": "Deze rol is aan jou toegewezen en kan niet worden bewerkt. Vraag een andere beheerder om de rol te wijzigen.",
     "readAccess": "Leestoegang",
     "readAll": "Alle",
@@ -7149,6 +7147,7 @@
     "disabled": "Uitgeschakeld",
     "enabled": "Ingeschakeld",
     "headersDescription": "Optionele headers die met elke bezorging worden meegestuurd, één per regel als Naam: waarde. Gebruik ze voor ontvangers die hun eigen authenticatie vereisen. Content-Type en de handtekeningheader kunnen niet worden overschreven.",
+    "newTitle": "Nieuwe webhook",
     "ownerHelp": "Elke webhook heeft een eigenaar, eerst het lid dat hem heeft gemaakt. Elke levering volgt de huidige toegang van de eigenaar, en de webhook pauzeert wanneer de eigenaar de workspace verlaat of de toegang verliest.",
     "paused": "Gepauzeerd",
     "pausedOwnerAccessLost": "Deze webhook is gepauzeerd omdat de eigenaar de gegevens van een van zijn gebeurtenissen niet meer kan lezen. Zet hem weer aan om hem over te nemen: leveringen volgen dan jouw toegang.",
@@ -7469,6 +7468,7 @@
     "memberCount": "{count, plural, one {# lid} other {# leden}}",
     "nameDescription": "Iedereen in deze werkruimte ziet deze naam in het werkruimtemenu.",
     "nameLabel": "Naam van werkruimte",
+    "newTitle": "Nieuwe werkruimte",
     "noPlan": "Geen abonnement",
     "publicLinks": {
       "activeCount": "{count, plural, =0 {Geen openbare link actief} one {# openbare link is actief} other {# openbare links zijn actief}}",

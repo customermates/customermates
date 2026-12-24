@@ -67,7 +67,7 @@ export function WikiPageList({ nodes, visible, truncated, currentId = null, onSe
                         className={cn("size-2.5 shrink-0 rounded-full", WIKI_GRAPH_KIND_DOT[page.kind])}
                       />
 
-                      <span className="min-w-0 break-words">{page.title}</span>
+                      <span className="truncate">{page.title}</span>
                     </IntlLink>
                   </Button>
                 </li>

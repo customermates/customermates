@@ -8,11 +8,14 @@ import { presetId } from "../../features/records/crm-preset";
 import { postOk, readModel } from "./api";
 import { companyPath } from "./app-paths";
 import { collectPageErrors, desktopOnly, expect, test } from "./fixtures";
+import { canBeScrolledTo, smallTargets, unclearKeyboardMarks } from "./layout-checks";
 
 test.use({ timezoneId: "UTC" });
 
 const DAY_WIDTH = 36;
 const HOUR_HEIGHT = 48;
+const FULL_DAY = 14;
+const LOW_WINDOW = { width: 1280, height: 480 };
 
 async function plannerWith(
   page: Page,
@@ -238,5 +241,63 @@ test("double-clicking an hour creates a record with that time in the date-time p
     })
     .toEqual({ start: `${today}T14:15`, end: `${today}T16:30` });
   await expect(calendar.locator("[data-planner-schedule-entry]").filter({ hasText: "Picked visit" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("a list as a calendar leads to every entry of a full day, also in a low window", async ({
+  page,
+  database,
+  companyId,
+  workspace,
+}) => {
+  desktopOnly("Phones show the agenda, which is one long list");
+  const errors = collectPageErrors(page);
+  const today = new Date().toISOString().slice(0, 10);
+  const planner = await plannerWith(page, database, companyId, workspace.userId, [
+    { label: "Project dates", valueType: "dateRange" },
+  ]);
+  const [dateFieldId] = planner.ids;
+  for (let index = 1; index <= FULL_DAY; index++) await planner.create(`Project ${index}`, dateFieldId, today, today);
+  const list = presetId(companyId, "organization");
+  const view = randomUUID();
+  await database.query(
+    `INSERT INTO "DataView" (id, "companyId", "userId", "surfaceKey", name, "viewMode", calendar, "updatedAt")
+     VALUES ($1, $2, $3, $4, 'Project calendar', 'calendar', $5, NOW())`,
+    [view, companyId, workspace.userId, `records:${list}`, JSON.stringify({ dateFieldId, mode: "month" })],
+  );
+
+  await page.setViewportSize(LOW_WINDOW);
+  await page.goto(companyPath(companyId, `/records/${list}?view=${view}`));
+  const calendar = page.locator('[data-slot="calendar-root"]');
+  const wholeInReach = async (target: Locator) => {
+    expect(await canBeScrolledTo(target)).toBe(true);
+    await target.scrollIntoViewIfNeeded();
+    await expect(target).toBeInViewport({ ratio: 1 });
+    expect((await smallTargets(calendar)).small).toEqual([]);
+  };
+  const more = calendar.locator("[data-calendar-more]");
+  await expect(more).toBeVisible();
+  await wholeInReach(more);
+  await more.click();
+  const wholeDay = page.locator("[data-calendar-more-list]");
+  await expect(wholeDay.locator("[data-calendar-entry]")).toHaveCount(FULL_DAY);
+  expect((await smallTargets(wholeDay)).small).toEqual([]);
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("tab", { name: "Week", exact: true }).click();
+  const entries = calendar.locator("[data-calendar-entry]");
+  await expect(entries).toHaveCount(FULL_DAY);
+  await wholeInReach(entries.last());
+  await expect(calendar.locator("[data-calendar-weekdays]")).toBeInViewport({ ratio: 1 });
+  expect((await unclearKeyboardMarks(calendar)).unclear, "an entry with the focus under the weekdays").toEqual([]);
+
+  await page.goto(companyPath(companyId, "/calendar"));
+  await page.getByRole("tab", { name: "Timeline", exact: true }).click();
+  const timeline = page.locator("[data-planner-timeline]");
+  await expect(timeline.locator("[data-calendar-entry]")).toHaveCount(FULL_DAY);
+  await timeline.evaluate((element) => element.scrollTo(element.scrollWidth, element.scrollHeight));
+  const { reached, unclear } = await unclearKeyboardMarks(timeline);
+  expect(reached).toBeGreaterThanOrEqual(FULL_DAY);
+  expect(unclear, "an entry with the focus under the months or the names").toEqual([]);
   expect(errors).toEqual([]);
 });

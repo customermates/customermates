@@ -9,9 +9,9 @@ Ustawienia przestrzeni roboczej obejmują wszystko, co dotyczy całej przestrzen
 
 Kliknij nazwę przestrzeni roboczej u góry paska bocznego, aby otworzyć jej menu, i wybierz **Ustawienia** albo naciśnij G, a potem S. Ustawienia otwierają się na stronie [Profil i preferencje](app:settings/profile), a pasek boczny przełącza się na nawigację ustawień: Twoje własne strony w sekcji **Konto**, strony przestrzeni roboczej w sekcji **Przestrzeń robocza**: [Ogólne](app:settings/general), [Członkowie](app:settings/members), [Role](app:settings/roles), [Rozliczenia](app:settings/billing) (tylko w chmurze), [Dziennik audytu](app:settings/activity), [Agenty](app:settings/agents), [Webhooki](app:settings/webhooks), [Przychodzące webhooki](app:settings/incoming-webhooks) i [Dziennik webhooków](app:settings/webhook-deliveries). **Wstecz** u góry nawigacji wraca do strony otwartej wcześniej.
 
-Menu przestrzeni roboczej wyświetla przestrzenie, do których należysz, i pozwala między nimi przełączać; oferuje też **Utwórz przestrzeń roboczą** ([Przestrzenie robocze](/docs/app-workspaces)). Zawiera również **Zaproś członków** (wymaga **Użytkownicy i role** **Tworzenie**), **Członkowie**, **Ustawienia**, **Rozliczenia** z plakietką planu (tylko w chmurze) oraz, wyłącznie dla operatorów Customermates, **Konsola operatora**.
+Menu przestrzeni roboczej wyświetla przestrzenie, do których należysz, i pozwala między nimi przełączać; oferuje też pozycję **Nowa przestrzeń robocza** ([Przestrzenie robocze](/docs/app-workspaces)). Zawiera również **Zaproś członków** (wymaga **Użytkownicy i role** **Tworzenie**), **Członkowie**, **Ustawienia**, **Rozliczenia** z plakietką planu (tylko w chmurze) oraz, wyłącznie dla operatorów Customermates, **Konsola operatora**.
 
-To, co widzisz, zależy od Twojej roli. Strona, której Twoja rola nie może odczytać, nie pojawia się w nawigacji, a bezpośrednie jej otwarcie prowadzi na [Pulpit](app:dashboard). Na stronie, którą możesz odczytać, ale nie zmieniać, nie ma przycisków **Dodaj**, **Zapisz** i **Usuń**, a okna otwierają się w trybie tylko do odczytu. Zmiany ról obowiązują od następnego załadowania strony lub wywołania API przez członka. Wbudowana rola **Administrator** widzi i zmienia wszystko.
+To, co widzisz, zależy od Twojej roli. Strona, której Twoja rola nie może odczytać, nie pojawia się w nawigacji, a bezpośrednie jej otwarcie prowadzi na [Pulpit](app:dashboard). Na stronie, którą możesz odczytać, ale nie zmieniać, nie ma przycisku tworzenia nowego elementu ani przycisków **Zapisz** i **Usuń**, a okna otwierają się w trybie tylko do odczytu. Zmiany ról obowiązują od następnego załadowania strony lub wywołania API przez członka. Wbudowana rola **Administrator** widzi i zmienia wszystko.
 
 | Strona | Co jest potrzebne, aby ją otworzyć |
 |---|---|
@@ -28,7 +28,7 @@ W chmurze, gdy zmieni się Regulamin lub DPA, członkowie widzą **Zaktualizowan
 
 ### Jak zapraszać ludzi i kiedy wygasa link zaproszenia? [#how-do-invitations-work]
 
-Kliknij [Dodaj](app:settings/members?focus=add) na stronie Członkowie (albo **Zaproś członków** w menu przestrzeni roboczej). Okno **Zaproś użytkownika** ma dwie karty:
+Kliknij [Zaproś członków](app:settings/members?focus=add) na stronie Członkowie albo w menu przestrzeni roboczej. Okno ma dwie karty:
 
 - **Udostępnij link** pokazuje jeden **Link zaproszenia** dla całej przestrzeni roboczej z przyciskiem kopiowania. Jest ważny 7 dni („Wygasa” z datą) i do tego czasu używany ponownie; przy pierwszym otwarciu okna po wygaśnięciu powstaje nowy link. Każdy, kto ma link, może się zarejestrować, a wcześniejsze unieważnienie linku nie jest możliwe.
 - **Wyślij e-maile** przyjmuje od 1 do 20 adresów, oddzielonych przecinkiem lub Enterem. **Wyślij zaproszenia** wysyła na każdy adres link do przestrzeni roboczej jednorazowo i potwierdza komunikatem „Wysłano 3 zaproszenia.” (z faktyczną liczbą). W planie Free okno zamiast tego pokazuje **Zespoły są dostępne od planu Starter** wraz z ceną, ponieważ Free ma miejsce na jedną aktywną osobę.
@@ -37,7 +37,7 @@ Osoby, które się zarejestrują, dołączają ze statusem **Czeka na zatwierdze
 
 ### Jak zatwierdzić, edytować, dezaktywować lub usunąć członka? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-W [Członkowie](app:settings/members) kliknij wiersz członka, aby otworzyć okno **Użytkownik**: **E-mail** (tylko do odczytu), **Imię**, **Nazwisko** i **Rola** (wymagana), **URL awatara** (opcjonalnie, publicznie dostępny obraz) oraz **Status**.
+W [Członkowie](app:settings/members) kliknij wiersz członka, aby otworzyć okno zatytułowane jego imieniem i nazwiskiem: **E-mail** (tylko do odczytu), **Imię**, **Nazwisko** i **Rola** (wymagana), **URL awatara** (opcjonalnie, publicznie dostępny obraz) oraz **Status**.
 
 - **Zatwierdzenie:** wybierz **Rola**, ustaw **Status** na **Aktywny** i kliknij **Zapisz**. Członek może od razu się zalogować i liczy się jako rozliczana licencja.
 - **Dezaktywacja:** ustaw **Status** na **Nieaktywny**. To blokuje jego dostęp do tej przestrzeni roboczej (widzi **Twój dostęp do … jest nieaktywny** z nazwą przestrzeni, a jego pozostałe przestrzenie robocze nadal są dostępne z menu przestrzeni roboczej), jego klucze API i połączenia MCP dla niej, usuwa jego licencję z rozliczeń, wstrzymuje jego rutyny, a codzienne zadanie usuwa jego połączone konta komunikacyjne. Ponowne ustawienie **Aktywny** go reaktywuje. **Czeka na zatwierdzenie** nie można wybrać; ustawia je tylko zaproszenie.
@@ -56,7 +56,7 @@ Rola to zestaw uprawnień, który dostaje każdy członek z tą rolą. [Role](ap
 
 ### Jak utworzyć rolę niestandardową, na przykład aby ograniczyć członka do przypisanych rekordów? [#how-does-the-role-editor-work]
 
-Kliknij [Dodaj](app:settings/roles?focus=add) albo kliknij wiersz, aby edytować. Edytor **Rola** ma trzy karty; karta z nieprawidłowym polem ma czerwoną kropkę:
+Kliknij [Nowa rola](app:settings/roles?focus=add) albo kliknij wiersz, aby edytować. Okno ma trzy karty; karta z nieprawidłowym polem ma czerwoną kropkę:
 
 - **Ogólne**: **Nazwa** (wymagana, do 255 znaków) i **Opis** (wymagany, do 500 znaków).
 - **Przestrzeń robocza**: jeden wiersz na każde uprawnienie przestrzeni roboczej w kolumnie **Zasób**.
@@ -188,7 +188,7 @@ Odczyt wymaga **Dziennik aktywności** dostępu do odczytu **Wszystkie**. Zmiany
 
 [Webhooki](app:settings/webhooks) wysyłają zdarzenia przestrzeni roboczej do Twoich systemów; dane, podpisy i ponowienia opisuje strona [Webhooki](/docs/webhooks). Otwarcie wymaga **API i webhooki** dostępu do odczytu **Wszystkie**; dodawanie wymaga **Tworzenie**, edycja **Edycja**, usuwanie **Usuń**. Dostępne w każdym planie płatnym i w instalacjach samodzielnie hostowanych, nie w planie Free.
 
-Kliknij [Dodaj](app:settings/webhooks?focus=add) albo wiersz, aby edytować. Okno **Webhook** zawiera **URL**, **Opis**, **Zdarzenia**, **Tajny klucz**, **Niestandardowe nagłówki**, **Szablon treści** i **Włączony**. Dla zdarzeń rekordów wybierasz też listy i filtry oraz **Właściciel dostępu do rekordów**: dostarczenia używają bieżących uprawnień tego członka, a kogoś innego może wybrać tylko administrator. Wyczyszczenie **Włączony** wstrzymuje dostarczanie bez usuwania webhooka. Bez **Edycja** tajny klucz i wartości nagłówków pokazują się jako `********`. **Usuń** prosi o potwierdzenie; wcześniejsze dostarczenia zostają. Wyszukiwanie w [Filtry](app:settings/webhooks?focus=filter) dopasowuje URL.
+Kliknij [Nowy webhook](app:settings/webhooks?focus=add) albo wiersz, aby edytować. Okno zawiera **URL**, **Opis**, **Zdarzenia**, **Tajny klucz**, **Niestandardowe nagłówki**, **Szablon treści** i **Włączony**. Dla zdarzeń rekordów wybierasz też listy i filtry oraz **Właściciel dostępu do rekordów**: dostarczenia używają bieżących uprawnień tego członka, a kogoś innego może wybrać tylko administrator. Wyczyszczenie **Włączony** wstrzymuje dostarczanie bez usuwania webhooka. Bez **Edycja** tajny klucz i wartości nagłówków pokazują się jako `********`. **Usuń** prosi o potwierdzenie; wcześniejsze dostarczenia zostają. Wyszukiwanie w [Filtry](app:settings/webhooks?focus=filter) dopasowuje URL.
 
 ### Gdzie zobaczę dostarczenia webhooków? [#deliveries-tab]
 

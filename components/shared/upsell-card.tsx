@@ -7,12 +7,9 @@ type HeaderProps = {
   title: string;
   eyebrow?: ReactNode;
   preview?: ReactNode;
-  headingLevel?: "h1" | "h2";
 };
 
-export function UpsellCardHeader({ title, eyebrow, preview, headingLevel = "h2" }: HeaderProps) {
-  const Heading = headingLevel;
-
+export function UpsellCardHeader({ title, eyebrow, preview }: HeaderProps) {
   return (
     <AppCardHeader className="flex-col items-stretch gap-5" data-upsell-card-header="">
       {preview}
@@ -20,7 +17,7 @@ export function UpsellCardHeader({ title, eyebrow, preview, headingLevel = "h2" 
       <span className="flex flex-col gap-1.5">
         {eyebrow ? <span className="text-xs font-medium text-muted-foreground">{eyebrow}</span> : null}
 
-        <Heading className="text-x-xl text-balance">{title}</Heading>
+        <h2 className="text-x-xl text-balance">{title}</h2>
       </span>
     </AppCardHeader>
   );

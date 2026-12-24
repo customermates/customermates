@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { rememberVisitCampaign } from "@/components/acquisition/visit-campaign";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { useNavigationGuard } from "@/core/stores/navigation-guard.context";
 import { cn } from "@/core/utils/cn";
 import { emojiFlag } from "@/core/utils/emoji-flag";
@@ -158,8 +159,9 @@ export function LocaleMenu({ align = "start", appMode, className, side = "bottom
               key={locale}
               aria-current={isSelected ? "true" : undefined}
               className={cn(
-                "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm no-underline transition-colors hover:bg-accent focus-visible:bg-accent",
+                "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm no-underline transition-colors hover:bg-accent",
                 isSelected && "bg-accent",
+                FOCUS_EDGE_CLASS,
               )}
               data-selected={isSelected}
               href={buildLocalePath(locale, pathname)}

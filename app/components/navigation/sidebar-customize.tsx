@@ -35,6 +35,7 @@ import { AppCardBody } from "@/components/card/app-card-body";
 import { AppCardHeader } from "@/components/card/app-card-header";
 import { Button } from "@/components/ui/button";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ItemActions, ItemActionsTrigger } from "@/components/ui/item-actions";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -393,7 +394,10 @@ function EditorSection({
             <SectionNameInput initial={label} onDone={onRename} />
           ) : (
             <button
-              className="min-w-0 flex-1 truncate rounded px-1 py-0.5 text-left text-sm font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className={cn(
+                "min-w-0 flex-1 truncate rounded px-1 py-0.5 text-left text-sm font-medium hover:bg-accent",
+                FOCUS_EDGE_CLASS,
+              )}
               type="button"
               onClick={onStartRename}
             >

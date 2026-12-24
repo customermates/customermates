@@ -63,7 +63,7 @@ test("the member dialog never offers removing yourself and explains why the last
     }).toPass();
     expect(await rowActionLabels(page, memberItem(page, "Mara Lenz"), "Mara Lenz")).toEqual(["Open details", REMOVE]);
     await runRowAction(page, own, "Browser Administrator", "Open details");
-    const ownDialog = page.getByRole("dialog", { name: "User", exact: true });
+    const ownDialog = page.getByRole("dialog", { name: "Browser Administrator", exact: true });
     await expect(ownDialog.locator("#member-modal-email")).toHaveValue(/@example\.test$/);
     await expect(
       ownDialog.getByText("To leave this workspace, use Leave workspace in General.", { exact: true }),
@@ -83,7 +83,7 @@ test("the member dialog never offers removing yourself and explains why the last
         "Browser Administrator",
         "Open details",
       );
-      const member = lead.page.getByRole("dialog", { name: "User", exact: true });
+      const member = lead.page.getByRole("dialog", { name: "Browser Administrator", exact: true });
       await expect(member.locator("#member-modal-email")).toHaveValue(/@example\.test$/);
       const remove = member.getByRole("button", { name: REMOVE, exact: true });
       await expect(remove).toHaveAttribute("aria-disabled", "true");
@@ -182,7 +182,7 @@ test("a removed member's API key for the workspace stops working while the key o
 
     await page.goto(appPath(workspace.slug, "/settings/members"));
     await runRowAction(page, memberItem(page, "Rita Vogel"), "Rita Vogel", "Open details");
-    const member = page.getByRole("dialog", { name: "User", exact: true });
+    const member = page.getByRole("dialog", { name: "Rita Vogel", exact: true });
     await expect(member.locator("#member-modal-email")).toHaveValue(/@example\.test$/);
     await clickHydrated(member.getByRole("button", { name: REMOVE, exact: true }));
     const confirm = page.getByRole("alertdialog", { name: "Remove Rita Vogel from Browser workspace?" });

@@ -9,9 +9,9 @@ Workspace settings cover everything that affects the whole workspace rather than
 
 Click the workspace name at the top of the sidebar to open the workspace menu and choose **Settings**, or press G then S. Settings opens on [Profile & preferences](app:settings/profile), and the sidebar switches to the settings nav: your own pages under **Account**, the workspace pages under **Workspace**: [General](app:settings/general), [Members](app:settings/members), [Roles](app:settings/roles), [Billing](app:settings/billing) (Cloud only), [Audit log](app:settings/activity), [Agents](app:settings/agents), [Webhooks](app:settings/webhooks), [Incoming webhooks](app:settings/incoming-webhooks) and [Webhook log](app:settings/webhook-deliveries). **Back** at the top of the nav returns to the page you came from.
 
-The workspace menu lists the workspaces you belong to, to switch between them, and offers **Create workspace** ([Workspaces](/docs/app-workspaces)). It also holds **Invite members** (needs **Users & Roles** **Create**), **Members**, **Settings**, **Billing** with the plan chip (Cloud only) and, for Customermates operators only, **Operator Console**.
+The workspace menu lists the workspaces you belong to, to switch between them, and offers **New workspace** ([Workspaces](/docs/app-workspaces)). It also holds **Invite members** (needs **Users & Roles** **Create**), **Members**, **Settings**, **Billing** with the plan chip (Cloud only) and, for Customermates operators only, **Operator Console**.
 
-Your role decides what you see. A page your role cannot read is missing from the nav, and opening it directly lands on the [Dashboard](app:dashboard). On a page you can read but not change, **Add**, **Save** and **Delete** are missing and dialogs open read-only. Role changes apply on the member's next page load or API call. The built-in **Admin** role sees and changes everything.
+Your role decides what you see. A page your role cannot read is missing from the nav, and opening it directly lands on the [Dashboard](app:dashboard). On a page you can read but not change, the button for something new, **Save** and **Delete** are missing and dialogs open read-only. Role changes apply on the member's next page load or API call. The built-in **Admin** role sees and changes everything.
 
 | Page | Needed to open it |
 |---|---|
@@ -28,7 +28,7 @@ On Cloud, when the Terms or the DPA change, members see **Legal documents update
 
 ### How do I invite people, and when does the invitation link expire? [#how-do-invitations-work]
 
-Click [Add](app:settings/members?focus=add) on Members (or **Invite members** in the workspace menu). The **Invite User** dialog has two tabs:
+Click [Invite members](app:settings/members?focus=add) on Members or in the workspace menu. The dialog has two tabs:
 
 - **Share link** shows one **Invitation link** for the whole workspace with a copy button. It is valid for 7 days ("Expires on" with the date) and reused until then; the first time the dialog opens after it expired, a new link is created. Anyone with the link can register, and it cannot be revoked early.
 - **Send emails** takes 1 to 20 addresses, separated by a comma or Enter. **Send invitations** emails each address the workspace link once and confirms with "Sent 3 invitations." (with the actual count). On the Free plan the dialog shows **Teams start on Starter** with the price instead, because Free has room for one active person.
@@ -37,7 +37,7 @@ People who register join with status **Waiting for approval** and no role, and s
 
 ### How do I approve, edit, deactivate or remove a member? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-In [Members](app:settings/members), click the member's row to open the **User** dialog: **Email** (read-only), **First Name**, **Last Name** and **Role** (required), **Avatar URL** (optional, a publicly accessible image) and **Status**.
+In [Members](app:settings/members), click the member's row to open the dialog with the member's name: **Email** (read-only), **First Name**, **Last Name** and **Role** (required), **Avatar URL** (optional, a publicly accessible image) and **Status**.
 
 - **Approve:** choose a **Role**, set **Status** to **Active** and click **Save**. The member can sign in right away and counts as a billed seat.
 - **Deactivate:** set **Status** to **Inactive**. That blocks their access to this workspace (they see **Your access to … is inactive** with the workspace name, while their other workspaces stay reachable from the workspace menu), their API keys and MCP connections for it, removes their seat from billing, pauses their routines, and the daily job deletes their connected messaging accounts. Setting **Active** again reactivates them. **Waiting for approval** cannot be chosen; only an invitation sets it.
@@ -56,7 +56,7 @@ A role is a set of permissions every member with that role gets. [Roles](app:set
 
 ### How do I create a custom role, for example to restrict a member to assigned records? [#how-does-the-role-editor-work]
 
-Click [Add](app:settings/roles?focus=add), or click a row to edit. The **Role** editor has three tabs; a tab with an invalid field shows a red dot:
+Click [New role](app:settings/roles?focus=add), or click a row to edit. The dialog has three tabs; a tab with an invalid field shows a red dot:
 
 - **General**: **Name** (required, up to 255 characters) and **Description** (required, up to 500 characters).
 - **Workspace**: one row per workspace permission in the **Resource** column.
@@ -188,11 +188,11 @@ Reading it needs **Activity log** read access **All**. Record changes follow you
 
 [Webhooks](app:settings/webhooks) sends workspace events to your systems; payloads, signatures and retries are on [Webhooks](/docs/webhooks). Opening it needs **API & Webhooks** read access **All**; adding needs **Create**, editing **Edit**, deleting **Delete**. Available on every paid plan and self-hosted, not on Free.
 
-Click [Add](app:settings/webhooks?focus=add), or a row to edit. The **Webhook** dialog has **URL**, **Description**, **Events**, **Secret**, **Custom headers**, **Body template** and **Enabled**. For record events you also choose the lists and filters, and **Record access owner**: deliveries use that member's current permissions, and only an administrator can choose someone else. Clearing **Enabled** pauses deliveries without deleting the webhook. Without **Edit**, the secret and header values show as `********`. **Delete** asks for confirmation; past deliveries stay. Searching in [Filter](app:settings/webhooks?focus=filter) matches the URL.
+Click [New webhook](app:settings/webhooks?focus=add), or a row to edit. The dialog has **URL**, **Description**, **Events**, **Secret**, **Custom headers**, **Body template** and **Enabled**. For record events you also choose the lists and filters, and **Record access owner**: deliveries use that member's current permissions, and only an administrator can choose someone else. Clearing **Enabled** pauses deliveries without deleting the webhook. Without **Edit**, the secret and header values show as `********`. **Delete** asks for confirmation; past deliveries stay. Searching in [Filter](app:settings/webhooks?focus=filter) matches the URL.
 
 ### Where do I see webhook deliveries? [#deliveries-tab]
 
-[Webhook log](app:settings/webhook-deliveries), below **Webhooks** and **Incoming webhooks** in the settings navigation, lists one row per delivery, newest first, with **URL**, **Event**, **Element**, **Status**, **Status Code** and **Created at**. Click a row for **Event Details**: status (**Pending**, **Sending**, **Delivered** or **Failed**), status code, response message and payload. A record event's payload is read again with your current access: values you cannot read appear as restricted, and the payload stays empty when you cannot read the record. **Resend** (delivered or failed deliveries, **API & Webhooks** **Create**) creates a new delivery with the webhook's current URL, secret, headers and body template. A record event is read again with the webhook owner's current access, and only that owner or an administrator can resend it; details are on [Webhooks](/docs/webhooks#how-do-i-resend-a-delivery).
+[Webhook log](app:settings/webhook-deliveries), below **Webhooks** and **Incoming webhooks** in the settings navigation, lists one row per delivery, newest first, with **URL**, **Event**, **Element**, **Status**, **Status Code** and **Created at**. Click a row for **Event details**: status (**Pending**, **Sending**, **Delivered** or **Failed**), status code, response message and payload. A record event's payload is read again with your current access: values you cannot read appear as restricted, and the payload stays empty when you cannot read the record. **Resend** (delivered or failed deliveries, **API & Webhooks** **Create**) creates a new delivery with the webhook's current URL, secret, headers and body template. A record event is read again with the webhook owner's current access, and only that owner or an administrator can resend it; details are on [Webhooks](/docs/webhooks#how-do-i-resend-a-delivery).
 
 ## Where is the currency set? [#where-is-the-currency-set]
 

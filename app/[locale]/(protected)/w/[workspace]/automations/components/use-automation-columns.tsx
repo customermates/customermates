@@ -3,6 +3,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { AutomationListItemDto } from "@/features/automation-rules/automations-list.schema";
 import type { AutomationBuilderModel } from "./automation-builder-model";
+import type { AutomationsStore } from "./automations.store";
 
 import { ChevronRight } from "lucide-react";
 import { useMemo } from "react";
@@ -11,7 +12,6 @@ import { useTranslations } from "next-intl";
 import { AppChip } from "@/components/chip/app-chip";
 import { EmptyValue } from "@/components/shared/empty-value";
 import { Avatar } from "@/components/ui/avatar";
-import { Switch } from "@/components/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { USER_STATUS_COLORS_MAP } from "@/constants/user-statuses";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
@@ -19,20 +19,15 @@ import { ROUTINE_RUN_STATUS_CHIP_COLOR } from "@/ee/routines/routine-run-chip-co
 
 import { automationItemSentence } from "./automation-item-sentence";
 import { automationItemShape } from "./automation-item-shape";
+import { AutomationSwitch } from "./automation-switch";
 
 type Options = {
   model: AutomationBuilderModel;
-  pendingId: string | null;
+  store: AutomationsStore;
   canToggle: (item: AutomationListItemDto) => boolean;
-  onToggle: (item: AutomationListItemDto, enabled: boolean) => void;
 };
 
-export function useAutomationColumns({
-  model,
-  pendingId,
-  canToggle,
-  onToggle,
-}: Options): ColumnDef<AutomationListItemDto>[] {
+export function useAutomationColumns({ model, store, canToggle }: Options): ColumnDef<AutomationListItemDto>[] {
   const intlStore = useHydratedIntlStore();
   const t = useTranslations();
 
@@ -144,18 +139,13 @@ export function useAutomationColumns({
           return (
             <span
               className="flex flex-col gap-0.5"
+              data-row-control=""
               role="presentation"
               onClick={(event) => event.stopPropagation()}
               onKeyDown={(event) => event.stopPropagation()}
             >
               <span className="flex items-center gap-2">
-                <Switch
-                  aria-label={t("AutomationRules.active", { name: item.name })}
-                  checked={item.enabled}
-                  data-automation-switch={item.id}
-                  disabled={pendingId === item.id || !canToggle(item)}
-                  onCheckedChange={(enabled) => onToggle(item, enabled)}
-                />
+                <AutomationSwitch allowed={canToggle(item)} item={item} store={store} />
 
                 <span className="text-xs text-muted-foreground">
                   {item.enabled ? t("Automations.builder.active") : t("Automations.builder.paused")}
@@ -199,6 +189,6 @@ export function useAutomationColumns({
         ),
       },
     ],
-    [canToggle, intlStore, model, onToggle, pendingId, t],
+    [canToggle, intlStore, model, store, t],
   );
 }

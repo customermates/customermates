@@ -82,7 +82,7 @@ const OnboardingChannelsHintContent = observer(() => {
   const connectedChannel = parseConnectChannel(searchParams.get(ONBOARDING_CONNECTED_QUERY_PARAM));
 
   return (
-    <Card aria-labelledby="onboarding-channels-title" className="mb-4 w-full max-w-3xl gap-0 py-0" role="region">
+    <Card aria-labelledby="onboarding-channels-title" className="gap-0 py-0" role="region">
       <CardContent className="flex flex-col gap-5 p-5 sm:p-6">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-semibold" id="onboarding-channels-title">

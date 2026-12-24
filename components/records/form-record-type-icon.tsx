@@ -13,6 +13,7 @@ import { useFormFieldErrors } from "@/components/forms/use-form-field";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
+import { focusOverlaySearch } from "@/components/ui/overlay-focus-target";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/core/utils/cn";
 
@@ -85,9 +86,13 @@ export const FormRecordTypeIcon = observer(({ id, inputId, label }: Props) => {
           </Button>
         </PopoverTrigger>
 
-        <PopoverContent align="start" aria-label={t("RecordModel.iconChoose")} className="w-80 p-2">
+        <PopoverContent
+          align="start"
+          aria-label={t("RecordModel.iconChoose")}
+          className="w-80 p-2"
+          onOpenAutoFocus={focusOverlaySearch}
+        >
           <Input
-            autoFocus
             aria-label={t("RecordModel.iconSearch")}
             className="mb-2 h-8"
             placeholder={t("RecordModel.iconSearch")}

@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/core/utils/cn";
 
 const TINTED_ACTIONS =
-  "[&_[data-slot=button][data-variant=secondary]]:border-current/30 [&_[data-slot=button][data-variant=secondary]]:bg-transparent [&_[data-slot=button][data-variant=secondary]]:text-inherit [&_[data-slot=button][data-variant=secondary]]:hover:bg-current/10 [&_[data-slot=button][data-variant=secondary]]:focus-visible:ring-current/30";
+  "[&_[data-slot=button][data-variant=secondary]]:border-current/30 [&_[data-slot=button][data-variant=secondary]]:bg-transparent [&_[data-slot=button][data-variant=secondary]]:text-inherit [&_[data-slot=button][data-variant=secondary]]:hover:bg-current/10";
 
 const alertVariants = cva("relative flex w-full items-start gap-3 border text-sm", {
   variants: {

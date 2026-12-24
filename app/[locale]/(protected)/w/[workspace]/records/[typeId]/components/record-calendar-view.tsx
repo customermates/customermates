@@ -18,6 +18,8 @@ import { Alert } from "@/components/shared/alert";
 import { useRecordValueFormat } from "@/components/records/record-value";
 import { CalendarEntryTooltip, useCalendarEntryDateLabel } from "@/components/records/calendar-entry-tooltip";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+import { HIT_HEIGHT_CLASS } from "@/components/ui/hit-area";
 import { IconButton } from "@/components/ui/icon-button";
 import { ITEM_REVEAL_CLASS } from "@/components/ui/item-actions";
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
@@ -153,8 +155,8 @@ const CalendarEntry = observer(function CalendarEntry({
         aria-label={t("DataView.calendar.entryLabel", { name, date: dateLabel })}
         aria-roledescription={movable ? t("DataView.calendar.movableEntry") : undefined}
         className={cn(
-          "group/entry relative flex min-w-0 cursor-pointer select-none items-center gap-1 rounded-sm px-1.5 text-left text-xs font-medium outline-none transition-[filter] hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
-          compact ? "h-5" : "min-h-8 py-1",
+          "group/entry relative flex min-w-0 cursor-pointer select-none items-center gap-1 rounded-sm px-1.5 text-left text-xs font-medium transition-[filter] hover:brightness-95 focus-visible:z-10 motion-reduce:transition-none",
+          compact ? cn("h-5 shrink-0", HIT_HEIGHT_CLASS) : "min-h-8 py-1",
           segment?.continuesBefore && "rounded-l-none",
           segment?.continuesAfter && "rounded-r-none",
           movable && "touch-manipulation",
@@ -234,6 +236,7 @@ const CalendarDayCell = observer(function CalendarDayCell({
       data-calendar-day={date}
       data-today={today || undefined}
       style={{ gridColumn: column + 1, gridRow: "1 / -1" }}
+      tabIndex={-1}
       onDoubleClick={(event) => {
         if (onCreate && event.target === event.currentTarget) onCreate(date, event.currentTarget);
       }}
@@ -299,7 +302,11 @@ const MoreEntries = observer(function MoreEntries({
               count,
               date: formats.fullDate(date),
             })}
-            className="h-5 rounded-sm px-1 text-[11px] font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className={cn(
+              "h-5 rounded-sm px-1 text-[11px] font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
+              HIT_HEIGHT_CLASS,
+              FOCUS_EDGE_CLASS,
+            )}
             data-calendar-more={date}
             type="button"
           >
@@ -307,12 +314,15 @@ const MoreEntries = observer(function MoreEntries({
           </button>
         </PopoverTrigger>
 
-        <PopoverContent align="start" className="w-72 p-0">
+        <PopoverContent align="start" aria-label={formats.fullDate(date)} className="w-72 p-0">
           <PopoverHeader className="px-3 pb-1 pt-3">
             <PopoverTitle>{formats.fullDate(date)}</PopoverTitle>
           </PopoverHeader>
 
-          <div className="flex max-h-80 flex-col gap-1 overflow-y-auto px-3 pb-3" data-calendar-more-list={date}>
+          <div
+            className="-mt-1 flex max-h-81 flex-col gap-1 overflow-y-auto px-3 pt-1 pb-3"
+            data-calendar-more-list={date}
+          >
             {items.map((item) => (
               <CalendarEntry
                 key={item.record.id}
@@ -361,10 +371,10 @@ const CalendarWeekRow = observer(function CalendarWeekRow({
 }) {
   const lanes = Math.min(layout.lanes, visibleLanes);
   const overflowing = layout.lanes > visibleLanes;
-  const headRow = showDayNumbers ? "1.75rem " : "0.25rem ";
+  const headRow = showDayNumbers ? "1.75rem " : "0.125rem ";
   return (
     <div
-      className="relative grid min-h-0 flex-1 grid-cols-7 gap-y-0.5 overflow-hidden"
+      className="relative grid shrink-0 grow grid-cols-7 gap-y-1 overflow-hidden"
       data-calendar-week={layout.days[0]}
       style={{
         gridTemplateRows: `${headRow}${lanes ? `repeat(${lanes}, 1.25rem) ` : ""}${overflowing ? "1.25rem " : ""}1fr`,
@@ -440,7 +450,11 @@ function WeekdayHeader({
   today: CalendarDate;
 }) {
   return (
-    <div aria-hidden className="grid shrink-0 grid-cols-7 border-b">
+    <div
+      aria-hidden
+      className="sticky top-0 z-30 grid shrink-0 grid-cols-7 border-b bg-background"
+      data-calendar-weekdays=""
+    >
       {days.map((date) => (
         <div
           key={date}
@@ -556,7 +570,7 @@ const CalendarBody = observer(function CalendarBody({
   if (mode === "week") {
     const days = calendarDatesBetween(calendarWindow.from, calendarWindow.to);
     return (
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex flex-1 flex-col">
         <WeekdayHeader withDates days={days} formats={formats} today={today} />
 
         <CalendarWeekRow
@@ -576,7 +590,7 @@ const CalendarBody = observer(function CalendarBody({
     );
   }
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <WeekdayHeader
         days={calendarDatesBetween(startOfCalendarWeek(anchor), addCalendarDays(startOfCalendarWeek(anchor), 6))}
         formats={formats}
@@ -584,7 +598,7 @@ const CalendarBody = observer(function CalendarBody({
         withDates={false}
       />
 
-      <div className="flex min-h-0 flex-1 flex-col *:min-h-24">
+      <div className="grid min-h-0 flex-1 auto-rows-[minmax(min-content,1fr)] *:min-h-24">
         {calendarMonthWeeks(anchor).map((week) => (
           <CalendarWeekRow
             key={week[0]}
@@ -679,7 +693,7 @@ export const RecordCalendarView = observer(function RecordCalendarView({
           </h2>
         ) : (
           <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
-            <div className="flex items-center">
+            <div className="flex items-center gap-2">
               <IconButton
                 icon={ChevronLeft}
                 label={stepLabels.previous}
@@ -740,7 +754,7 @@ export const RecordCalendarView = observer(function RecordCalendarView({
           />
         )}
 
-        <div className={cn("flex min-h-0 flex-1 flex-col overflow-auto", refreshing && "opacity-70")}>
+        <div className={cn("flex min-h-0 flex-1 scroll-pt-10 flex-col overflow-auto", refreshing && "opacity-70")}>
           <CalendarBody
             formats={formats}
             items={items}

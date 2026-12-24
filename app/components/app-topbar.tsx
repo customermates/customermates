@@ -48,6 +48,31 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
         <BreadcrumbList className="flex-nowrap sm:gap-2">
           {crumbs.map((c, i) => {
             const isLeaf = i === crumbs.length - 1;
+            const page = (
+              <BreadcrumbPage
+                aria-busy={c.isLoading || undefined}
+                className="flex min-w-0 items-center gap-1.5 truncate"
+                data-entity-crumb-loading={c.isLoading || undefined}
+              >
+                {c.isLoading ? (
+                  <>
+                    {c.showAvatarPlaceholder && <Skeleton aria-hidden="true" className="size-4 shrink-0 rounded-sm" />}
+
+                    <Skeleton aria-hidden="true" className="h-4 w-24 max-w-[30vw] rounded-sm" />
+
+                    <span className="sr-only">{c.label}</span>
+                  </>
+                ) : (
+                  <>
+                    {isLeaf && c.isEntity && (
+                      <Avatar aria-hidden="true" name={c.label} size="sm" src={c.pictureUrl ?? null} />
+                    )}
+
+                    <span className="truncate">{c.label}</span>
+                  </>
+                )}
+              </BreadcrumbPage>
+            );
             return (
               <Fragment key={i}>
                 {i > 0 && <BreadcrumbSeparator className="shrink-0" />}
@@ -57,30 +82,10 @@ export const AppTopBar = observer(({ operatorConsoleVisible }: { operatorConsole
                     <BreadcrumbLink asChild>
                       <IntlLink href={c.href}>{c.label}</IntlLink>
                     </BreadcrumbLink>
+                  ) : isLeaf && !c.isLoading && !layoutStore.headedByPage ? (
+                    <h1 className="min-w-0">{page}</h1>
                   ) : (
-                    <BreadcrumbPage
-                      aria-busy={c.isLoading || undefined}
-                      className="flex min-w-0 items-center gap-1.5 truncate"
-                      data-entity-crumb-loading={c.isLoading || undefined}
-                    >
-                      {c.isLoading ? (
-                        <>
-                          {c.showAvatarPlaceholder && (
-                            <Skeleton aria-hidden="true" className="size-4 shrink-0 rounded-sm" />
-                          )}
-
-                          <Skeleton aria-hidden="true" className="h-4 w-24 max-w-[30vw] rounded-sm" />
-
-                          <span className="sr-only">{c.label}</span>
-                        </>
-                      ) : (
-                        <>
-                          {isLeaf && c.isEntity && <Avatar name={c.label} size="sm" src={c.pictureUrl ?? null} />}
-
-                          <span className="truncate">{c.label}</span>
-                        </>
-                      )}
-                    </BreadcrumbPage>
+                    page
                   )}
                 </BreadcrumbItem>
               </Fragment>

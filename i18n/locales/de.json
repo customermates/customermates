@@ -1003,20 +1003,24 @@
   },
   "ApiKeyModal": {
     "addDescription": "Erstelle einen Key für deine eigene Integration oder wähle eine KI für eine geführte Einrichtung.",
-    "addTitle": "API-Key hinzufügen",
     "backToOptions": "Alle API-Key-Optionen",
     "expiresIn": "Läuft ab",
     "expiresInPlaceholder": "Läuft nie ab",
     "keyCreated": "API-Schlüssel erfolgreich erstellt",
     "keyWarning": "Kopiere diesen Schlüssel jetzt. Später kannst du ihn nicht mehr sehen. Verwende den Schlüssel nur mit Vorsicht, denn wer ihn besitzt, kann sich als du ausgeben.",
+    "newTitle": "Neuer API-Schlüssel",
     "quickDescription": "Wähle deine KI. Wir zeigen dir nur die Einrichtung, die sie benötigt.",
     "quickTitle": "Schnellverbindungen",
     "standardDescription": "Wähle einen Namen und optional ein Ablaufdatum.",
     "standardTitle": "Standard-API-Key",
-    "title": "API-Schlüssel erstellen"
+    "title": "API-Schlüssel"
   },
   "ApiKeysCard": {
     "unnamed": "Unbenannt"
+  },
+  "AuditLog": {
+    "emptyBody": "Jede Änderung an Datensätzen, Einstellungen und Datenmodell erscheint hier, mit Person und Zeitpunkt.",
+    "emptyTitle": "Noch keine Änderungen"
   },
   "AuthMethods": {
     "magicLink": {
@@ -1228,7 +1232,6 @@
       "schedule": "{schedule} ({timezone})",
       "webhookReceived": "Wenn ein eingehender Webhook Daten liefert"
     },
-    "title": "Automatisierungen",
     "trigger": {
       "bookingChanged": "Eine Buchung wird storniert oder verschoben",
       "dateReached": "Ein Datum ist erreicht",
@@ -1569,7 +1572,6 @@
     "demoNote": "Das ist der Demo-Workspace: Du kannst dir Buchungsseiten ansehen, aber Änderungen werden nicht gespeichert.",
     "description": "Auf einer Buchungsseite kann jeder ohne Konto einen Termin in deinem verbundenen Kalender buchen. Besucher sehen deine freien Zeiten, und jede Buchung legt den Termin im Kalender, die Person und einen Datensatz in deinem CRM an.",
     "edit": "Bearbeiten",
-    "editTitle": "Buchungsseite bearbeiten",
     "empty": "Noch keine Buchungsseiten",
     "fields": {
       "buffer": "Puffer zwischen Terminen",
@@ -1641,6 +1643,7 @@
     "roundRobinHint": "Eine Zeit wird angeboten, wenn mindestens ein Gastgeber frei ist. Jede Buchung geht an den freien Gastgeber mit den wenigsten anstehenden Buchungen, in dessen verbundenen Kalender. Du bist immer auch Gastgeber.",
     "saved": "Buchungsseite gespeichert",
     "selfHostedNote": "Buchungsseiten nutzen die gehostete Kalenderverbindung und sind beim Self-Hosting nicht verfügbar.",
+    "title": "Buchungsseite",
     "today": "Heute",
     "tomorrow": "Morgen",
     "unavailableField": "Feld nicht mehr verfügbar",
@@ -1706,8 +1709,6 @@
       "suggestions": "Vorschläge"
     },
     "labels": {
-      "addRole": "Rolle hinzufügen",
-      "addWebhook": "Webhook hinzufügen",
       "connect": {
         "claude": "Claude verbinden",
         "cursor": "Cursor verbinden",
@@ -1725,7 +1726,6 @@
         "whatsapp": "WhatsApp verbinden"
       },
       "connectChannel": "Kanal verbinden",
-      "createApiKey": "API-Key erstellen",
       "switchWorkspace": "Workspace wechseln…",
       "themeDark": "Dunkle Darstellung verwenden",
       "themeLight": "Helle Darstellung verwenden",
@@ -1743,8 +1743,8 @@
     "resolving": "Passendes Ziel wird gesucht…",
     "synonyms": {
       "action": {
-        "add": "neu, erstellen, anlegen, neuer Datensatz",
-        "createWorkspace": "neuer Workspace, Workspace hinzufügen, neue Firma, Workspace anlegen",
+        "add": "neu, hinzufügen, erstellen, neuer Datensatz",
+        "createWorkspace": "Workspace erstellen, Workspace hinzufügen, neue Firma, Workspace anlegen",
         "inviteMembers": "Benutzer hinzufügen, Kollegen einladen, Team",
         "sendFeedback": "Problem melden, Vorschlag, Support kontaktieren",
         "shortcuts": "Hotkeys, Tasten, Tastatur",
@@ -1771,7 +1771,7 @@
       "setting": {
         "apiKeys": {
           "claude": "Claude, Anthropic, Claude Code, Claude Desktop, MCP, Konnektor, KI",
-          "create": "neuer API-Schlüssel, Token erzeugen",
+          "create": "API-Key erstellen, Token erzeugen",
           "cursor": "Cursor, MCP, Konnektor, KI, Editor",
           "gemini": "Gemini, Google Gemini, Gemini CLI, MCP, Konnektor, KI",
           "openai": "ChatGPT, Codex, OpenAI, MCP, Konnektor, KI"
@@ -1798,10 +1798,10 @@
           "theme": "Aussehen, dunkel, hell, dunkler Modus, heller Modus, Farben, Theme"
         },
         "roles": {
-          "create": "neue Rolle, Berechtigungen"
+          "create": "Rolle hinzufügen, Berechtigungen"
         },
         "webhooks": {
-          "create": "neuer Webhook"
+          "create": "Webhook hinzufügen"
         }
       },
       "settings": {
@@ -1941,7 +1941,6 @@
     "emptyState": {
       "body": "Füge deinen ersten Datensatz vom Typ „{singular}“ hinzu, um loszulegen.",
       "clearFilters": "Filter zurücksetzen",
-      "cta": "Ersten Datensatz vom Typ „{singular}“ hinzufügen",
       "dashboardBody": "Widgets erscheinen hier, sobald du Daten hinzufügst.",
       "dashboardNoListsBody": "Dein Workspace hat noch keine Listen. Lege eine Liste an, um Datensätze und Widgets hinzuzufügen.",
       "dashboardTitle": "Noch nichts zu sehen",
@@ -2743,12 +2742,10 @@
     "description": "Teile diesen Link mit Benutzern, die du zu deinem Unternehmen einladen möchtest.",
     "expiresAt": "Läuft am {date} ab.",
     "generating": "Link wird generiert…",
-    "label": "Einladungslink",
-    "title": "Benutzer einladen"
+    "label": "Einladungslink"
   },
   "CompanyUserModal": {
-    "activeUserWarning": "Du kannst dein eigenes Benutzerkonto in deinen <settingsLink>Einstellungen</settingsLink> bearbeiten.",
-    "title": "Benutzer"
+    "activeUserWarning": "Du kannst dein eigenes Benutzerkonto in deinen <settingsLink>Einstellungen</settingsLink> bearbeiten."
   },
   "ComparePage": {
     "alternativeTitle": "Alternative zu {competitor}"
@@ -2950,7 +2947,6 @@
         "lastUsed": "Zuletzt verwendet",
         "name": "Name"
       },
-      "create": "Schlüssel erstellen",
       "created": "Erstellt am {date}",
       "createHint": "Für Zapier, n8n, Make oder eigene Skripte",
       "description": "Für deine eigenen Skripte und Tools wie Zapier.",
@@ -3015,7 +3011,7 @@
   "CreatePalette": {
     "add": {
       "createListDescription": "Leer starten oder mit einer Vorlage",
-      "placeholder": "Suchen, was du hinzufügen willst"
+      "placeholder": "Suchen, was du anlegen willst"
     },
     "automation": {
       "agent": "Agent",
@@ -3920,13 +3916,11 @@
     "youPrefix": "Du:"
   },
   "IncomingWebhooks": {
-    "add": "Eingehenden Webhook hinzufügen",
     "addRow": "Feld hinzufügen",
     "clearSecret": "Signaturgeheimnis entfernen",
     "deleted": "Eingehender Webhook gelöscht",
     "deliveries": "Zustellungen",
     "deliveriesTitle": "Zustellungen von {name}",
-    "editTitle": "Eingehenden Webhook bearbeiten",
     "emptyBody": "Lege einen Endpunkt für eine Liste an, ordne die Felder des JSON-Bodys zu und füge die Adresse im anderen System ein.",
     "emptyTitle": "Noch keine eingehenden Webhooks",
     "enabled": "Nimmt Anfragen an",
@@ -3969,6 +3963,7 @@
     "signatureHelp": "Mit einem Signaturgeheimnis muss jede Anfrage t=…,v1=… in diesem Header senden: die Unix-Zeit in Sekunden und den Hex-HMAC-SHA256 aus dieser Zeit, einem Punkt und dem rohen Body. Anfragen, die mehr als 5 Minuten vor oder nach der Serverzeit signiert wurden, werden abgelehnt, ebenso Bodys über 256 KB.",
     "signingSecret": "Signaturgeheimnis (optional)",
     "test": "Speichern und mit dem Beispiel testen",
+    "title": "Eingehender Webhook",
     "trial": "Mit einem Beispiel ausprobieren",
     "url": "Geheime Adresse",
     "urlAfterSave": "Die geheime Adresse erscheint nach dem Speichern."
@@ -4006,7 +4001,7 @@
   },
   "KeyboardShortcuts": {
     "actions": {
-      "add": "Datensatz oder Liste hinzufügen",
+      "add": "Datensatz oder Liste anlegen",
       "askMate": "Mate fragen",
       "close": "Obersten Dialog oder Drawer schließen",
       "goConfigure": "Datenmodell",
@@ -4202,7 +4197,6 @@
     "title": "Nachfassen über LinkedIn und E-Mail"
   },
   "NavigationBar": {
-    "addEntity": "{entity} hinzufügen",
     "addPickerTitle": "Neu anlegen…",
     "affiliate": "Affiliate-Programm",
     "automations": "Automatisierungen",
@@ -4211,6 +4205,7 @@
     "docs": "Dokumentation",
     "features": "Features",
     "inbox": "Posteingang",
+    "new": "Neu",
     "notifications": "Benachrichtigungen",
     "operator": "Operator-Konsole",
     "overview": "Übersicht",
@@ -5000,6 +4995,8 @@
     "connectCalendar": "Kalender verbinden",
     "createSubscription": "Abonnement-URL erstellen",
     "download": ".ics herunterladen",
+    "emptyBody": "Eine Datumsquelle ist ein Datumsfeld einer Liste, zum Beispiel das Fälligkeitsdatum deiner Aufgaben: Jeder Datensatz mit diesem Datum erscheint hier.",
+    "emptyTitle": "Dein Kalender ist noch leer",
     "endDate": "Enddatum",
     "entryCount": "{count, plural, one {# Eintrag} other {# Einträge}}",
     "event": "Ereignis",
@@ -5701,7 +5698,7 @@
     "constant": "Fester Wert",
     "contactFullName": "Name",
     "createdAt": "Erstellt am",
-    "createList": "Liste erstellen",
+    "createList": "Neue Liste",
     "createSublist": "Neue Unterliste von {list}",
     "currency": "Währung",
     "decimalPlaces": "Dezimalstellen",
@@ -5945,7 +5942,7 @@
     "multipleValues": "Mehrere Werte erlauben",
     "name": "Name",
     "nameRequired": "Gib einen Namen ein.",
-    "newRecord": "Neuer Datensatz",
+    "newRecord": "{type} anlegen",
     "no": "Nein",
     "noGrouping": "Keine Gruppierung",
     "noLinkedRecords": "Keine verknüpften Datensätze",
@@ -6234,6 +6231,7 @@
     "dataModelNote": "Listen, Felder und Beziehungen im Datenmodell anlegen und ändern.",
     "edit": "Bearbeiten",
     "manageAccess": "Verwalten",
+    "newTitle": "Neue Rolle",
     "ownRoleAlert": "Diese Rolle ist dir zugewiesen und kann nicht bearbeitet werden. Bitte einen anderen Administrator, sie zu ändern.",
     "readAccess": "Lesen",
     "readAll": "Alle",
@@ -7149,6 +7147,7 @@
     "disabled": "Deaktiviert",
     "enabled": "Aktiviert",
     "headersDescription": "Optionale Header, die bei jeder Zustellung mitgesendet werden, einer pro Zeile als Name: Wert. Nutze sie für Empfänger, die eine eigene Authentifizierung verlangen. Content-Type und der Signatur-Header lassen sich nicht überschreiben.",
+    "newTitle": "Neuer Webhook",
     "ownerHelp": "Jeder Webhook hat eine Eigentümerin oder einen Eigentümer, zunächst das Mitglied, das ihn erstellt hat. Jede Zustellung folgt deren aktuellem Zugriff, und der Webhook pausiert, wenn die Eigentümerin oder der Eigentümer den Workspace verlässt oder den Zugriff verliert.",
     "paused": "Pausiert",
     "pausedOwnerAccessLost": "Dieser Webhook wurde pausiert, weil seine Eigentümerin oder sein Eigentümer die Daten eines seiner Ereignisse nicht mehr lesen kann. Schalte ihn wieder ein, um ihn zu übernehmen: Zustellungen folgen dann deinem Zugriff.",
@@ -7469,6 +7468,7 @@
     "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
     "nameDescription": "Alle Mitglieder sehen diesen Namen im Workspace-Menü.",
     "nameLabel": "Workspace-Name",
+    "newTitle": "Neuer Workspace",
     "noPlan": "Kein Tarif",
     "publicLinks": {
       "activeCount": "{count, plural, =0 {Kein öffentlicher Link aktiv} one {# öffentlicher Link aktiv} other {# öffentliche Links aktiv}}",

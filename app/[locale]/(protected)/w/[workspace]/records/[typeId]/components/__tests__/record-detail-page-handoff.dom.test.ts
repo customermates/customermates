@@ -106,8 +106,8 @@ function harness() {
     });
   const queued = () => root.recordWorkspaceStore.peekDraftHandoff(page.record?.ref).queued;
   const editorValue = () => container.querySelector("output")?.textContent ?? null;
-  const heading = () => container.querySelector("h1")?.textContent ?? null;
-  return { root, userStore, page, initial, handOffFromDrawer, container, render, queued, editorValue, heading };
+  const pageTitle = () => vi.mocked(root.layoutStore.setRuntimeIdentity).mock.lastCall?.[0].record?.title ?? null;
+  return { root, userStore, page, initial, handOffFromDrawer, container, render, queued, editorValue, pageTitle };
 }
 
 function Pending({ promise }: { promise: Promise<null> }) {
@@ -168,7 +168,7 @@ describe("record page draft handoff", () => {
     const page = createElement(RecordDetailPage, { initial: h.page });
     await h.render(strict ? createElement(StrictMode, null, page) : page);
     expect(h.editorValue()).toBe("Drawer draft");
-    expect(h.heading()).toBe("Saved name");
+    expect(h.pageTitle()).toBe("Saved name");
     expect(h.queued()).toBeNull();
     await h.render(null);
     await h.render(createElement(RecordDetailPage, { initial: h.page }));

@@ -10,6 +10,7 @@ import {
   formatFindings,
   outsideAllowlist,
   patternFindings,
+  sourceFromText,
   staleAllowlistEntries,
   tagNameOf,
   visit,
@@ -26,14 +27,6 @@ function enforce(findings: Finding[], allowlist: Allowlist) {
 
 function expectNoFindings(findings: Finding[]) {
   expect(formatFindings(findings)).toEqual([]);
-}
-
-function sourceFromText(file: string, text: string): SourceFile {
-  return {
-    file,
-    text,
-    ast: ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX),
-  };
 }
 
 const LIST_ICON_FACTORY = "recordTypeIcon";

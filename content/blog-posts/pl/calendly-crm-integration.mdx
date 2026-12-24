@@ -100,7 +100,7 @@ Działa to w każdym planie Customermates i w instalacji z samodzielnym hostingi
 
 <Steps>
 <Step title="Utwórz klucz API">
-W Customermates otwórz **Ustawienia › Klucze API i konektory**, kliknij **Dodaj** i wybierz **Standardowy klucz API**. Klucz działa z Twoimi uprawnieniami. W n8n zapisz go jako dane uwierzytelniające Header Auth z nazwą nagłówka `x-api-key`. Zobacz [klucze API](/docs/api-keys).
+W Customermates otwórz **Ustawienia › Klucze API i konektory**, kliknij **Nowy klucz API** i wybierz **Standardowy klucz API**. Klucz działa z Twoimi uprawnieniami. W n8n zapisz go jako dane uwierzytelniające Header Auth z nazwą nagłówka `x-api-key`. Zobacz [klucze API](/docs/api-keys).
 </Step>
 <Step title="Przygotuj pola szansy sprzedaży">
 Otwórz Szanse sprzedaży w **Model danych** i dodaj opcje „Rozmowa umówiona” oraz „Anulowana” do pola **Etap**, które jest polem typu **Pojedynczy wybór**. Dodaj pole **Data i godzina** „Spotkanie”, pole **Pojedynczy wybór** „Źródło leada” z jedną opcją na każdy typ wydarzenia oraz pole **Tekst** „Rezerwacja Calendly”. `POST /api/v1/model/discover` znajduje identyfikatory typów Kontaktów i Szans sprzedaży, a `POST /api/v1/model/read` zwraca wersję schematu oraz identyfikatory pól, opcji i relacji, których oczekuje API. Te identyfikatory pozostają ważne, gdy ktoś zmieni nazwę listy lub pola.

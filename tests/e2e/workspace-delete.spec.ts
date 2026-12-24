@@ -102,8 +102,8 @@ test("the creator deletes an unpaid extra workspace from its plan page, lands in
   const redirects = recordRedirects(page);
 
   await page.goto(appPath(workspace.slug, "/settings/workspaces"));
-  await clickHydrated(page.getByRole("button", { name: "Create workspace", exact: true }));
-  const dialog = page.getByRole("dialog", { name: "Create workspace" });
+  await clickHydrated(page.getByRole("button", { name: "New workspace", exact: true }));
+  const dialog = page.getByRole("dialog", { name: "New workspace" });
   await dialog.locator("#create-workspace-name").fill(trialName);
   await dialog.locator("#create-workspace-terms").click();
   await dialog.getByRole("button", { name: "Create workspace", exact: true }).click();

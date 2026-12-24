@@ -5,6 +5,8 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
+
 import { OverflowRail } from "../overflow-rail";
 
 const observed: Element[] = [];
@@ -133,8 +135,7 @@ describe("OverflowRail", () => {
     expect(region.getAttribute("data-rail-owner")).toBe("views");
     expect(region.className).toContain("min-w-0");
     expect(region.className).toContain("flex-1");
-    expect(region.className).toContain("focus-visible:ring-[3px]");
-    expect(region.className).toContain("focus-visible:ring-inset");
+    expect(region.className).toContain(FOCUS_EDGE_CLASS);
     expect(rail).not.toBeNull();
     expect(rail?.getAttribute("role")).toBe("toolbar");
     expect(rail?.getAttribute("aria-orientation")).toBe("horizontal");

@@ -190,7 +190,6 @@ export const PaletteRootList = observer(function PaletteRootList({
           <CommandGroup forceMount>
             <CommandItem
               forceMount
-              className="data-[selected=true]:bg-selected"
               data-palette-search=""
               disabled={disabled}
               value="palette-search"
@@ -211,7 +210,6 @@ export const PaletteRootList = observer(function PaletteRootList({
             return (
               <CommandItem
                 key={field.field}
-                className="data-[selected=true]:bg-selected"
                 data-palette-field={field.field}
                 disabled={
                   disabled ||

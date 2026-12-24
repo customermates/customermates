@@ -15,9 +15,11 @@ import { AppChip } from "@/components/chip/app-chip";
 import { Alert } from "@/components/shared/alert";
 import { AppModal, AppModalTitle } from "@/components/modal/app-modal";
 import { Button } from "@/components/ui/button";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { Spinner } from "@/components/ui/spinner";
 import { runUserAction } from "@/core/errors/report-application-error";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
+import { cn } from "@/core/utils/cn";
 
 const ACTION_CHIP_COLOR: Record<WikiPageProposalAction, ChipColor> = {
   create: "success",
@@ -175,7 +177,10 @@ const ProposalList = observer(({ store }: { store: WikiProposalsStore }) => {
       {store.items.map((proposal) => (
         <li key={proposal.id}>
           <button
-            className="flex w-full min-w-0 items-center gap-3 rounded-md border border-border p-3 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(
+              "flex w-full min-w-0 items-center gap-3 rounded-md border border-border p-3 text-left hover:bg-accent",
+              FOCUS_EDGE_CLASS,
+            )}
             type="button"
             onClick={() => store.select(proposal.id)}
           >

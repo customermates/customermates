@@ -39,6 +39,8 @@ type Props = { initialWebhooks: GetResult<WebhookDto> };
 
 const WEBHOOK_FOCUS_KINDS: FocusKind[] = ["webhook"];
 
+const phoneRow = { details: ["description", "events"], status: "status" };
+
 const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebhooks }: Props) {
   const { webhookModalStore, webhooksStore } = useRootStore();
 
@@ -110,17 +112,19 @@ const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebh
     },
     pageState !== "loading",
   );
+  const addLabel = t("WebhookModal.newTitle");
   const topBarNode = useMemo(
     () => (
       <DataViewToolbar
-        addLabel={pageState === "true-empty" ? t("Common.actions.add") : undefined}
+        addLabel={addLabel}
         anchorScope="settings-webhooks"
+        phoneRow={phoneRow}
         searchLabel={t("Common.filters.searchFields.webhooks")}
         store={webhooksStore}
         onAdd={handleAdd}
       />
     ),
-    [handleAdd, pageState, t, webhooksStore],
+    [addLabel, handleAdd, t, webhooksStore],
   );
   useSetTopBarActions(topBarNode);
   let body: ReactNode;
@@ -150,7 +154,7 @@ const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebh
     case "true-empty":
       body = (
         <DataViewEmpty
-          actionLabel={t("Common.actions.add")}
+          addLabel={addLabel}
           background={<WebhooksPageSkeleton animated={false} view={view} />}
           descriptor={descriptor}
           reason="true-empty"
@@ -163,7 +167,9 @@ const WebhooksPageViewContent = observer(function WebhooksPageView({ initialWebh
       body = (
         <DataViewContent
           columns={columns}
+          phoneRow={phoneRow}
           rowActions={rowActions}
+          rowLabel={(item) => item.url}
           store={webhooksStore}
           view={view}
           onRowClick={openWebhook}

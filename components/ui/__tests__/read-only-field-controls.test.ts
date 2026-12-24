@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { Button } from "../button";
 import { Checkbox } from "../checkbox";
+import { FOCUS_EDGE_CLASS } from "../focus-line";
 import { Input } from "../input";
 import { RadioGroup, RadioGroupItem } from "../radio-group";
 import { Switch } from "../switch";
@@ -22,8 +23,7 @@ function expectUniformSurface(markup: string) {
 function expectNativeReadOnlyTreatment(markup: string) {
   expect(markup.toLowerCase()).toContain('readonly=""');
   expect(markup).toContain("read-only:cursor-[inherit]");
-  expect(markup).toContain("read-only:focus-visible:ring-[2px]");
-  expect(markup).toContain("read-only:focus-visible:ring-ring/30");
+  expect(markup).toContain(FOCUS_EDGE_CLASS);
   expectUniformSurface(markup);
 }
 

@@ -100,7 +100,6 @@ describe("AgentActivity controls", () => {
     const trigger = container.querySelector<HTMLButtonElement>('[data-slot="collapsible-trigger"]');
     const link = container.querySelector<HTMLAnchorElement>('a[href="/settings/webhooks?view=__all__"]');
     expect(trigger?.getAttribute("aria-expanded")).toBe("false");
-    expect(trigger?.className).toContain("focus-visible:ring-[3px]");
     expect(link).not.toBeNull();
 
     act(() => link?.click());

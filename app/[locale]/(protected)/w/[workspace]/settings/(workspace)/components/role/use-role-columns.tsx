@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 
 import { AppChip } from "@/components/chip/app-chip";
+import { EmptyValue } from "@/components/shared/empty-value";
 
 export function useRoleColumns(): ColumnDef<RoleDto>[] {
   const t = useTranslations();
@@ -31,11 +32,10 @@ export function useRoleColumns(): ColumnDef<RoleDto>[] {
       {
         id: "description",
         header: t("Common.table.columns.description"),
-        cell: ({ row }) => (
-          <span className="truncate text-sm">
-            {row.original.isSystemRole ? t("RoleModal.systemDescription") : (row.original.description ?? "")}
-          </span>
-        ),
+        cell: ({ row }) => {
+          const description = row.original.isSystemRole ? t("RoleModal.systemDescription") : row.original.description;
+          return description ? <span className="truncate text-sm">{description}</span> : <EmptyValue />;
+        },
       },
     ],
     [t],

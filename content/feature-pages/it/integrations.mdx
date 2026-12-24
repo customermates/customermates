@@ -17,7 +17,7 @@ sections:
       - title: "Crea il webhook in entrata di Slack"
         description: "In Slack crea un’app, attiva i webhook in entrata, aggiungi un webhook al tuo spazio di lavoro e scegli il canale. Copia l’URL e tienilo segreto."
       - title: "Aggiungi il webhook di Customermates"
-        description: "In Impostazioni → Webhook → Aggiungi incolla l’URL di Slack, seleziona Record creato e scegli Trattative sotto Record da."
+        description: "In Impostazioni → Webhook → Nuovo webhook incolla l’URL di Slack, seleziona Record creato e scegli Trattative sotto Record da."
       - title: "Scrivi il modello del corpo"
         description: "Inserisci {\"text\": \"Nuova trattativa: {{data.record.ref.recordId}}\"}. Qualsiasi percorso sotto {{data}} funziona come segnaposto."
       - title: "Prova e controlla il log"
@@ -73,7 +73,7 @@ Webhook, REST e MCP sono inclusi in Starter a [[commercial.price.starter.monthly
 
 ## Webhook
 
-Crea un webhook in **Impostazioni → Webhook → Aggiungi**, incolla l’URL ricevente, scegli gli eventi e seleziona la lista sotto **Record da**. Puoi scegliere tra [[derived.webhooks.events.total]] eventi: [[derived.webhooks.events.records]] eventi sui record (creato, aggiornato, spostato nel Cestino, ripristinato ed eliminato definitivamente, per qualsiasi lista tu scelga, comprese le tue) e [[derived.webhooks.events.messaging]] eventi di messaggistica, come un messaggio o un’e-mail ricevuti e un evento di calendario modificato.
+Crea un webhook in **Impostazioni → Webhook → Nuovo webhook**, incolla l’URL ricevente, scegli gli eventi e seleziona la lista sotto **Record da**. Puoi scegliere tra [[derived.webhooks.events.total]] eventi: [[derived.webhooks.events.records]] eventi sui record (creato, aggiornato, spostato nel Cestino, ripristinato ed eliminato definitivamente, per qualsiasi lista tu scelga, comprese le tue) e [[derived.webhooks.events.messaging]] eventi di messaggistica, come un messaggio o un’e-mail ricevuti e un evento di calendario modificato.
 
 I dettagli che contano quando ci costruisci sopra:
 

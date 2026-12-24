@@ -12,6 +12,7 @@ import {
   outsideAllowlist,
   patternFindings,
   resolvedSpecifier,
+  sourceFromText,
   staleAllowlistEntries,
   tagNameOf,
   visit,
@@ -413,6 +414,7 @@ const TITLE_PROP_COMPONENTS = new Set([
   "AiConnectionSubstepHeader",
   "Alert",
   "AppModal",
+  "AppModalHeading",
   "AutomationDrawerShell",
   "Avatar",
   "CardHeroHeader",
@@ -476,6 +478,243 @@ describe("rule 4: tooltips through the app Tooltip, never title attributes", () 
   });
 });
 
+function writtenProps(source: SourceFile, node: ts.JsxElement | ts.JsxSelfClosingElement) {
+  return new Map(
+    attributesOf(node)
+      .properties.filter(ts.isJsxAttribute)
+      .map((attribute) => [attribute.name.getText(source.ast), attribute.initializer?.getText(source.ast)]),
+  );
+}
+
+const linesOf = (findings: Finding[]) => findings.map(({ line }) => line);
+
+const OPERATOR_AREA = "app/[locale]/(protected)/operator/";
+const PHONE_ROW_PROPS = ["phoneRow", "renderCard"];
+
+function listsWithoutPhoneRows(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "DataViewContent")
+        return;
+      const props = writtenProps(source, node);
+      if (!PHONE_ROW_PROPS.some((name) => props.has(name)))
+        findings.push(finding(source, node.getStart(source.ast), node.getText(source.ast)));
+    });
+
+  return findings;
+}
+
+function toolbarsWithoutPhoneRows(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources) {
+    const rowsOfLists = new Set<string | undefined>();
+    const toolbars: { node: ts.Node; phoneRow: string | undefined }[] = [];
+    visit(source.ast, (node) => {
+      if (!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) return;
+      const props = writtenProps(source, node);
+      if (tagNameOf(node) === "DataViewContent" && props.has("phoneRow")) rowsOfLists.add(props.get("phoneRow"));
+      if (tagNameOf(node) === "DataViewToolbar" && props.get("showDisplayOptions") !== "{false}")
+        toolbars.push({ node, phoneRow: props.get("phoneRow") });
+    });
+    for (const { node, phoneRow } of toolbars)
+      if (rowsOfLists.size > 0 && !rowsOfLists.has(phoneRow))
+        findings.push(finding(source, node.getStart(source.ast), "DataViewToolbar without the phoneRow of its list"));
+  }
+
+  return findings;
+}
+
+describe("a list is made of rows on a phone, never of a table that is cut off", () => {
+  it("says for every list of a workspace what its rows show", () => {
+    expectNoFindings(listsWithoutPhoneRows(PRODUCT_SOURCES.filter(({ file }) => !file.startsWith(OPERATOR_AREA))));
+  });
+
+  it("tells the switches for fields the same, so that a phone offers only those that change something", () => {
+    expectNoFindings(toolbarsWithoutPhoneRows(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a list without rows and switches that do not know them", () => {
+    const source = sourceFromText(
+      "list.tsx",
+      [
+        "const table = <DataViewContent columns={columns} store={store} />;",
+        "const list = <DataViewContent columns={columns} phoneRow={phoneRow} store={store} />;",
+        "const bar = <DataViewToolbar store={store} />;",
+        "const barOfTheList = <DataViewToolbar phoneRow={phoneRow} store={store} />;",
+        "const barWithoutSwitches = <DataViewToolbar showDisplayOptions={false} store={store} />;",
+      ].join("\n"),
+    );
+    expect(linesOf(listsWithoutPhoneRows([source]))).toEqual([1]);
+    expect(linesOf(toolbarsWithoutPhoneRows([source]))).toEqual([3]);
+  });
+});
+
+const COLUMN_HOOK = /^use[A-Z]\w*Columns$/;
+
+function columnsGivenNewFunctions(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if (!ts.isCallExpression(node) || !COLUMN_HOOK.test(node.expression.getText(source.ast))) return;
+      for (const argument of node.arguments)
+        visit(argument, (part) => {
+          if (ts.isArrowFunction(part) || ts.isFunctionExpression(part))
+            findings.push(finding(source, part.getStart(source.ast), part.getText(source.ast)));
+        });
+    });
+
+  return findings;
+}
+
+describe("a cell of a list stays the same component while the list is open", () => {
+  it("hands a column hook no function that is new on every render", () => {
+    expectNoFindings(columnsGivenNewFunctions(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a function written into the call", () => {
+    const source = sourceFromText(
+      "list.tsx",
+      [
+        "const fresh = useRuleColumns({ model, onToggle: (item) => toggle(item) });",
+        "const stable = useRuleColumns({ model, store, canToggle });",
+        "const rows = useRuleRows(() => []);",
+      ].join("\n"),
+    );
+    expect(linesOf(columnsGivenNewFunctions([source]))).toEqual([1]);
+  });
+});
+
+// `isBusy` and `isLoading` of a store lock a whole form, and the press that sends it is not the switch.
+const OWN_SAVING = /pending|saving|\bbusy\b/i;
+
+function switchesDisabledByTheirSaving(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "Switch") return;
+      const disabled = writtenProps(source, node).get("disabled");
+      if (disabled && OWN_SAVING.test(disabled))
+        findings.push(finding(source, node.getStart(source.ast), `Switch disabled=${disabled}`));
+    });
+
+  return findings;
+}
+
+describe("a switch keeps the focus while it saves", () => {
+  it("is not disabled by its own saving", () => {
+    expectNoFindings(switchesDisabledByTheirSaving(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a switch that is", () => {
+    const source = sourceFromText(
+      "row.tsx",
+      [
+        "const lost = <Switch checked={on} disabled={!allowed || store.pending.has(id)} />;",
+        "const lostInRow = <Switch checked={on} disabled={!allowed || pendingId === item.id} />;",
+        "const lostInCard = <Switch checked={on} disabled={isSaving} />;",
+        "const kept = <Switch checked={on} disabled={!allowed} pending={store.pending.has(id)} />;",
+        "const inForm = <Switch checked={on} disabled={store.isLoading || store.isBusy} />;",
+        "const button = <Button disabled={saving} />;",
+      ].join("\n"),
+    );
+    expect(linesOf(switchesDisabledByTheirSaving([source]))).toEqual([1, 2, 3]);
+  });
+});
+
+const EMPTY_PAGE_PROPS = ["icon", "description", "background"];
+
+function bareEmptyPages(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources)
+    visit(source.ast, (node) => {
+      if ((!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) || tagNameOf(node) !== "PageState") return;
+      const values = writtenProps(source, node);
+      const missing = EMPTY_PAGE_PROPS.filter((name) => !values.has(name));
+      if (values.get("state") === '"empty"' && missing.length > 0)
+        findings.push(finding(source, node.getStart(source.ast), `empty PageState without ${missing.join(", ")}`));
+    });
+
+  return findings;
+}
+
+describe("an empty page says what belongs there", () => {
+  it("shows an icon, a sentence and the shape of the page behind", () => {
+    expectNoFindings(bareEmptyPages(PRODUCT_SOURCES.filter(({ file }) => file.endsWith("-page-view.tsx"))));
+  });
+
+  it("recognizes an empty page that shows a title alone", () => {
+    const source = sourceFromText(
+      "calendar-page-view.tsx",
+      [
+        'const bare = <PageState state="empty" title={title} />;',
+        'const whole = <PageState background={shape} description={text} icon={Icon} state="empty" title={title} />;',
+        'const failed = <PageState state="error" title={title} />;',
+      ].join("\n"),
+    );
+    expect(formatFindings(bareEmptyPages([source]))).toEqual([
+      "calendar-page-view.tsx:1: empty PageState without icon, description, background",
+    ]);
+  });
+});
+
+const ONE_NAME = /^\{\w+\}$/;
+
+function pagesWithTwoWordsForNew(sources: SourceFile[]) {
+  const findings: Finding[] = [];
+
+  for (const source of sources) {
+    const names = new Set<string>();
+    const emptyPages: ts.Node[] = [];
+    visit(source.ast, (node) => {
+      if (!ts.isJsxElement(node) && !ts.isJsxSelfClosingElement(node)) return;
+      const props = writtenProps(source, node);
+      if (tagNameOf(node) === "DataViewEmpty" && props.get("reason") !== '"filtered"') emptyPages.push(node);
+      if (tagNameOf(node) !== "DataViewToolbar" || !props.has("onAdd")) return;
+      const name = props.get("addLabel") ?? "no word";
+      if (ONE_NAME.test(name)) names.add(name);
+      else findings.push(finding(source, node.getStart(source.ast), `button at the top: ${name}`));
+    });
+    for (const name of names)
+      for (const node of emptyPages)
+        if (!node.getText(source.ast).includes(name))
+          findings.push(finding(source, node.getStart(source.ast), `empty page without ${name}`));
+  }
+
+  return findings;
+}
+
+describe("a page has one word for the thing that starts there", () => {
+  it("names the button at the top and the button of the empty page once, for both", () => {
+    expectNoFindings(pagesWithTwoWordsForNew(PRODUCT_SOURCES));
+  });
+
+  it("recognizes a second word on the empty page and a name that is written only at the top", () => {
+    const twoWords = sourceFromText(
+      "roles-page-view.tsx",
+      [
+        "const bar = <DataViewToolbar addLabel={newLabel} onAdd={add} store={store} />;",
+        "const same = <DataViewEmpty action={<Button>{newLabel}</Button>} store={store} />;",
+        'const other = <DataViewEmpty action={<Button>{t("Common.actions.add")}</Button>} store={store} />;',
+        'const filtered = <DataViewEmpty reason="filtered" store={store} />;',
+      ].join("\n"),
+    );
+    const onlyAtTheTop = sourceFromText(
+      "webhooks-page-view.tsx",
+      'const bar = <DataViewToolbar addLabel={t("Webhooks.new")} onAdd={add} store={store} />;',
+    );
+    expect(formatFindings(pagesWithTwoWordsForNew([twoWords, onlyAtTheTop]))).toEqual([
+      "roles-page-view.tsx:3: empty page without {newLabel}",
+      'webhooks-page-view.tsx:1: button at the top: {t("Webhooks.new")}',
+    ]);
+  });
+});
+
 const ROW_CONTAINER_TAGS = new Set(["CollapsibleSection", "AppCardBody"]);
 const INSET_ROW_DIVIDER = /(?:^|\s)(?:divide-y|border-y)(?:\s|$)/;
 const OWN_FRAME = /(?=.*(?:^|\s)rounded-\w+(?:\s|$))(?=.*(?:^|\s)border(?:\s|$))/;
@@ -520,6 +759,25 @@ function insetRowDividerFindings(sources: SourceFile[]) {
 describe("rule 68: rows inside cards and sections through SectionRows", () => {
   it("draws no inset row dividers inside a card body or collapsible section", () => {
     expect(formatFindings(insetRowDividerFindings(PRODUCT_SOURCES))).toEqual([]);
+  });
+});
+
+const WIDE_FIELDSET = /<fieldset\b(?![^>]*\bmin-w-0\b)[^>]*>/;
+
+describe("a group of fields is never wider than the room it has", () => {
+  it("lets every fieldset shrink, which a browser does not do by itself", () => {
+    expectNoFindings(patternFindings(PRODUCT_SOURCES, WIDE_FIELDSET));
+  });
+
+  it("recognizes a fieldset that keeps the width of its longest line", () => {
+    const source = sourceFromText(
+      "times.tsx",
+      [
+        'const wide = <fieldset className="flex flex-col gap-2">{times}</fieldset>;',
+        'const shrinking = <fieldset className="flex min-w-0 flex-col gap-2">{times}</fieldset>;',
+      ].join("\n"),
+    );
+    expect(linesOf(patternFindings([source], WIDE_FIELDSET))).toEqual([1]);
   });
 });
 

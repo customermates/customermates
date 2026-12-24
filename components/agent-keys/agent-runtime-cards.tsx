@@ -8,6 +8,7 @@ import { KeyRound, Laptop } from "lucide-react";
 
 import { AppChip } from "@/components/chip/app-chip";
 import { MateOrb } from "@/components/mate/mate-orb";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { AGENT_RUNTIMES } from "@/features/automation-rules/automation-rule.schema";
 import { cn } from "@/core/utils/cn";
 
@@ -67,8 +68,9 @@ export function AgentRuntimeCards({ selected, statuses, onSelect }: Props) {
               key={runtime}
               aria-pressed={active}
               className={cn(
-                "flex flex-col gap-3 rounded-xl border bg-card p-4 text-left shadow-xs transition-colors outline-none hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                "flex flex-col gap-3 rounded-xl border bg-card p-4 text-left shadow-xs transition-colors hover:bg-accent/50",
                 active && "border-ring/60 ring-[3px] ring-ring/10",
+                FOCUS_EDGE_CLASS,
               )}
               data-agent-runtime={runtime}
               data-status={status.kind}

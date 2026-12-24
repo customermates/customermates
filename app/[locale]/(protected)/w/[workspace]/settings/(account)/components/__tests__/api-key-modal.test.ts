@@ -29,6 +29,7 @@ vi.mock("next-intl", () => ({
 }));
 
 vi.mock("@/components/modal/app-modal", () => ({
+  AppModalTitle: ({ children }: { children: ReactNode }) => createElement("h2", null, children),
   AppModal: ({ actions, children }: { actions?: Array<Record<string, unknown>>; children: ReactNode }) =>
     createElement(
       "div",
@@ -245,6 +246,14 @@ describe("ApiKeyModal add wizard", () => {
     expect(actionRail).toContain('data-variant="destructive"');
     expect(contentHeader).toContain("Gemini");
     expect(contentHeader).not.toContain("Common.actions.delete");
+  });
+
+  it("says what happens while a key is made, and shows the name and the kind of a saved one", () => {
+    const heading = (html: string) => html.match(/<h2[^>]*>[^<]*<\/h2>(?:<p[^>]*>[^<]*<\/p>)?/)?.[0];
+
+    for (const html of [renderModal(), renderModal("plain")])
+      expect(heading(html)).toMatch(/^<h2[^>]*>ApiKeyModal\.newTitle<\/h2>$/);
+    expect(heading(renderViewModal())).toMatch(/^<h2[^>]*>Gemini<\/h2><p[^>]*>ApiKeyModal\.title<\/p>$/);
   });
 
   it("offers no Delete action to a role that can read keys but not manage them", () => {

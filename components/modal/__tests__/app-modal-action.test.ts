@@ -78,7 +78,7 @@ describe("AppModalAction", () => {
     expect(html).toContain('data-variant="destructive"');
     expect(html).toContain("size-8");
     expect(html).toContain("text-destructive");
-    expect(html).not.toContain("bg-destructive text-destructive-foreground");
+    expect(html).not.toContain("text-destructive-foreground");
   });
 
   it("makes busy mutations disabled, announced, and visibly active", () => {

@@ -7,7 +7,7 @@ API-Keys authentifizieren Clients für das Model Context Protocol (MCP) und die 
 
 ## API-Key anlegen: Wie lege ich einen API-Key an? [#how-do-i-create-an-api-key]
 
-Öffnen Sie in den Einstellungen [API-Schlüssel & Konnektoren](app:settings/api-keys) und klicken Sie auf [Hinzufügen](app:settings/api-keys?focus=generate). Der Dialog **API-Key hinzufügen** bietet zwei Wege:
+Öffnen Sie in den Einstellungen [API-Schlüssel & Konnektoren](app:settings/api-keys) und klicken Sie auf [Neuer API-Schlüssel](app:settings/api-keys?focus=generate). Der Dialog bietet zwei Wege:
 
 - **Standard-API-Key**: Geben Sie unter **Name** an, wo der Key eingesetzt wird, zum Beispiel `Claude Desktop, privater Laptop` (bis zu 255 Zeichen), wählen Sie optional unter **Läuft ab** ein Datum und klicken Sie auf **Speichern**. Der Key wird einmal unter **API-Schlüssel erfolgreich erstellt** angezeigt; kopieren Sie ihn, bevor Sie den Dialog schließen.
 - **Schnellverbindungen**: Wählen Sie **Claude**, **ChatGPT & Codex**, **Cursor** oder **Gemini** und dann die Einrichtung, die zu Ihrer Nutzung passt. Bei einer lokalen Einrichtung (**Claude Code oder Desktop**, dann **Claude Code** oder **Claude Desktop**; **Codex CLI oder IDE**; Cursor oder Gemini) klicken Sie auf **API-Key erstellen**: Der Dialog legt den Key an und zeigt das Setup-Snippet dieses Clients mit bereits eingesetztem Key. **Claude-Konto** und **ChatGPT-App** verbinden sich stattdessen per OAuth und legen keinen Key an. Schließen Sie den Dialog, wenn Sie fertig sind.
@@ -21,7 +21,7 @@ Keys gehören dem Nutzer, der sie angelegt hat, und erben dessen Berechtigungen.
 Die Seite API-Schlüssel & Konnektoren richtet sich nach der Zeile **API & Webhooks** Ihrer Rolle. Diese Zeile setzt ein Mitglied mit **Bearbeiten** auf **Benutzer & Rollen** unter [Rollen](app:settings/roles):
 
 - **Lesen** **Alle** zeigt API-Keys in den Einstellungen und listet Ihre eigenen Keys. Mit **Keine** ist der Eintrag ausgeblendet und die Seite lässt sich nicht öffnen.
-- **Erstellen** blendet **Hinzufügen** ein, und **Löschen** erlaubt das Löschen von Keys. Ohne beide sehen Sie vorhandene Keys, können aber keine anlegen oder löschen.
+- **Erstellen** blendet **Neuer API-Schlüssel** ein, und **Löschen** erlaubt das Löschen von Keys. Ohne beide sehen Sie vorhandene Keys, können aber keine anlegen oder löschen.
 
 Eine neue Rolle startet ohne angehakte Checkbox und mit **Lesen** **Keine**; ohne Anpassung können also nur Mitglieder mit der eingebauten Rolle **Admin** API-Keys anlegen. Dieselbe Zeile öffnet auch [Webhooks](app:settings/webhooks) und deren Zustellungen. Wer sie für API-Keys vergibt, lässt das Mitglied also auch jeden Webhook des Workspace sehen und mit **Erstellen**, **Bearbeiten** oder **Löschen** ändern.
 

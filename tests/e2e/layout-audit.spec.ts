@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 
-import type { Page, TestInfo } from "@playwright/test";
+import type { Locator, Page, TestInfo } from "@playwright/test";
 import type { Client } from "pg";
 
 import { signedIdToken } from "../../core/utils/signed-id";
 import { appPath, publicPath } from "./app-paths";
-import { addBooking, addBookingPage, connectCalendarAccount } from "./booking-pages";
+import { addBooking, addBookingPage, addCalendar, connectCalendarAccount } from "./booking-pages";
 import { expectNotFoundDocuments } from "./browser-diagnostics";
 import { expect, test } from "./fixtures";
-import { LAYOUT_VIEWPORTS as VIEWPORTS, sidewaysOverflow } from "./layout-checks";
+import { cutControls, LAYOUT_VIEWPORTS as VIEWPORTS, sidewaysOverflow } from "./layout-checks";
 import { anonymous } from "./view-sharing-helpers";
 import { e2eAppMode } from "./workspace-switching";
 
@@ -98,6 +98,35 @@ async function bookingManageToken(database: Client, owner: { companyId: string; 
   });
 }
 
+/**
+ * What nobody can read in full in a form: controls that a frame cuts, groups wider than their place, times without room
+ * for their button and chosen values that end in the middle of a letter.
+ */
+async function unreadableFields(form: Locator): Promise<string[]> {
+  const unreadable = await form.evaluate((root) => {
+    const widthOf = (element: Element) => Math.round(element.getBoundingClientRect().width);
+    const groups = [...root.querySelectorAll("fieldset")].filter(
+      (group) => widthOf(group) > widthOf(group.parentElement!),
+    );
+    const times = [...root.querySelectorAll('input[type="time"]')].filter((field) => {
+      const room = widthOf(field);
+      field.setAttribute("style", "position: absolute; width: max-content");
+      const needed = widthOf(field);
+      field.removeAttribute("style");
+      return room < needed;
+    });
+    const values = [...root.querySelectorAll('[data-slot="select-value"]')].filter((value) => {
+      const { display, textOverflow } = getComputedStyle(value);
+      const endsInEllipsis = display === "block" && textOverflow === "ellipsis";
+      return value.scrollWidth > value.clientWidth && !endsInEllipsis;
+    });
+    return [...groups, ...times, ...values].map(
+      (element) => element.getAttribute("aria-label") || (element.textContent ?? "").slice(0, 60),
+    );
+  });
+  return [...(await cutControls(form)), ...unreadable];
+}
+
 test.describe("layout audit", () => {
   test.skip(
     ({ browserName, isMobile }) => browserName !== "chromium" || isMobile,
@@ -142,7 +171,12 @@ test.describe("layout audit", () => {
   }, testInfo) => {
     test.setTimeout(900_000);
     const problems: string[] = [];
-    if (e2eAppMode() === "cloud") await bookingManageToken(database, workspace);
+    if (e2eAppMode() === "cloud") {
+      await bookingManageToken(database, workspace);
+      const address = "anna.bergmann-hoffmeister@bergmann-wirtschaftsberatung.test";
+      const { accountId } = await connectCalendarAccount(database, workspace, address);
+      await addCalendar(database, workspace, accountId, "Feiertage und Kalenderwochen in Deutschland");
+    }
     for (const [name, path] of [
       ["app-shell", appPath(workspace.slug, "/dashboard")],
       ["onboarding", publicPath("/onboarding")],
@@ -204,6 +238,9 @@ test.describe("layout audit", () => {
         const availabilityOutput = testInfo.outputPath(availability);
         await page.screenshot({ path: availabilityOutput });
         await testInfo.attach(availability, { path: availabilityOutput, contentType: "image/png" });
+        const unreadable = await unreadableFields(dialog.locator("[data-booking-layout]"));
+        if (unreadable.length)
+          problems.push(`booking-editor ${viewport.width} ${colorScheme}, cut: ${unreadable.join(", ")}`);
       }
     }
 

@@ -77,7 +77,7 @@ const PropertyChip = observer(function PropertyChip({
   const chip =
     first && (column.kind === "relationship" || column.kind === "relationshipPath") ? (
       <button
-        className="flex min-w-0 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+        className={cn(CHIP_TRIGGER_CLASS, "flex")}
         type="button"
         onClick={(event) => {
           event.stopPropagation();

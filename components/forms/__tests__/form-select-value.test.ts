@@ -46,7 +46,11 @@ describe("FormSelect value", () => {
   it("shows the item for a controlled value that maps a null store value to a sentinel item", () => {
     const markup = render({ value: NONE });
 
-    expect(markup).toContain("<span>Not configured</span>");
+    expect(markup).toContain(">Not configured</span>");
     expect(markup).not.toContain("Select a field");
+  });
+
+  it("ends a chosen value that is too long with an ellipsis, not in the middle of a letter", () => {
+    expect(render({ value: "stage-column" })).toMatch(/<span class="[^"]*\btruncate\b[^"]*">Stage<\/span>/);
   });
 });

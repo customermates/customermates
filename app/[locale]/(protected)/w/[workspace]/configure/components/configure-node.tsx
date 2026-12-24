@@ -4,18 +4,21 @@ import type { ComponentProps, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
 import { AppLink } from "@/components/shared/app-link";
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { ItemActions } from "@/components/ui/item-actions";
 import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { cn } from "@/core/utils/cn";
 
-const HEADER_TRIGGER =
-  "flex min-w-0 flex-1 items-center gap-2.5 px-3.5 pt-3 pb-2.5 text-left outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none";
+const HEADER_TRIGGER = cn(
+  "flex min-w-0 flex-1 items-center gap-2.5 px-3.5 pt-3 pb-2.5 text-left hover:bg-accent/50 disabled:pointer-events-none",
+  FOCUS_EDGE_CLASS,
+);
 
 const ROW_LAYOUT = "flex h-9 w-full items-center gap-2.5 px-3.5 text-left text-sm";
 
 const NAME_INSET = "ps-10";
 
-const ROW_BUTTON = "nodrag outline-none hover:bg-accent/50 focus-visible:bg-accent/60 disabled:pointer-events-none";
+const ROW_BUTTON = cn("nodrag hover:bg-accent/50 disabled:pointer-events-none", FOCUS_EDGE_CLASS);
 
 export function ConfigureNode({ dashed = false, className, ...props }: ComponentProps<"div"> & { dashed?: boolean }) {
   return (
@@ -163,8 +166,9 @@ export function ConfigureNodeMore({
       <button
         aria-expanded={expanded}
         className={cn(
-          "nodrag flex h-9 w-full items-center px-3.5 text-left text-sm text-muted-foreground outline-none hover:bg-accent/50 hover:text-foreground focus-visible:bg-accent/60",
+          "nodrag flex h-9 w-full items-center px-3.5 text-left text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground",
           NAME_INSET,
+          FOCUS_EDGE_CLASS,
         )}
         type="button"
         onClick={onToggle}

@@ -9,6 +9,7 @@ import type { MapViewProps } from "./map-types";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { FOCUS_EDGE_CLASS } from "@/components/ui/focus-line";
 import { cn } from "@/core/utils/cn";
 
 import { MapControls } from "./map-controls";
@@ -402,7 +403,10 @@ export default function MapView({
         ref={viewportRef}
         data-map-viewport
         aria-label={label}
-        className="absolute inset-0 cursor-grab touch-pan-y outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset active:cursor-grabbing"
+        className={cn(
+          "absolute inset-0 cursor-grab touch-pan-y rounded-[inherit] select-none active:cursor-grabbing",
+          FOCUS_EDGE_CLASS,
+        )}
         data-zoom={settled ? String(Math.round(settled.zoom * 1000) / 1000) : undefined}
         role="application"
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the map viewport takes keyboard pan and zoom

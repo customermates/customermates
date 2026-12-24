@@ -153,13 +153,15 @@ test("the setup checklist arrives with the page and stays away once it was hidde
   expect(errors).toEqual([]);
 });
 
-test("the list icon picker offers a searchable grid", async ({ page, database, companyId }) => {
+test("the list icon picker offers a searchable grid", async ({ page, database, companyId, isMobile }) => {
   const errors = collectPageErrors(page);
   const taskId = presetId(companyId, "task");
   await openConfigure(page, taskId);
   await page.locator("#configure-general-icon").click();
   const search = page.getByRole("textbox", { name: "Search icons" });
-  await expect(search).toBeFocused();
+  // On a phone the keyboard of the screen would cover the icons, so it opens only at a tap.
+  if (isMobile) await expect(search).toBeVisible();
+  else await expect(search).toBeFocused();
   await expect(page.getByRole("toolbar", { name: "Choose icon" }).getByRole("button")).toHaveCount(99);
   await search.fill("invoice");
   await expect(page.getByRole("toolbar", { name: "Choose icon" }).getByRole("button")).toHaveCount(1);

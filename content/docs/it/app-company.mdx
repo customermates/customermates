@@ -9,9 +9,9 @@ Le impostazioni dello spazio di lavoro riguardano tutto ciò che interessa l’i
 
 Clicca sul nome dello spazio di lavoro in alto nella barra laterale per aprire il menu dello spazio di lavoro e scegli **Impostazioni**, oppure premi G poi S. Le Impostazioni si aprono su [Profilo e preferenze](app:settings/profile) e la barra laterale passa alla navigazione delle impostazioni: le pagine personali sotto **Account**, quelle dello spazio di lavoro sotto **Spazio di lavoro**: [Generale](app:settings/general), [Membri](app:settings/members), [Ruoli](app:settings/roles), [Fatturazione](app:settings/billing) (solo Cloud), [Registro attività](app:settings/activity), [Agenti](app:settings/agents), [Webhook](app:settings/webhooks), [Webhook in entrata](app:settings/incoming-webhooks) e [Log dei webhook](app:settings/webhook-deliveries). **Indietro** in alto nella navigazione riporta alla pagina da cui si proviene.
 
-Il menu dello spazio di lavoro elenca gli spazi di lavoro a cui si appartiene, per passare dall’uno all’altro, e offre **Crea spazio di lavoro** ([Spazi di lavoro](/docs/app-workspaces)). Contiene inoltre **Invita membri** (serve **Crea** su **Utenti e ruoli**), **Membri**, **Impostazioni**, **Fatturazione** con il chip del piano (solo Cloud) e, solo per gli operatori di Customermates, **Console operatore**.
+Il menu dello spazio di lavoro elenca gli spazi di lavoro a cui si appartiene, per passare dall’uno all’altro, e offre **Nuovo spazio di lavoro** ([Spazi di lavoro](/docs/app-workspaces)). Contiene inoltre **Invita membri** (serve **Crea** su **Utenti e ruoli**), **Membri**, **Impostazioni**, **Fatturazione** con il chip del piano (solo Cloud) e, solo per gli operatori di Customermates, **Console operatore**.
 
-Il ruolo decide che cosa vedi. Una pagina che il ruolo non può leggere manca dalla navigazione, e aprirla direttamente porta alla [Dashboard](app:dashboard). In una pagina che si può leggere ma non modificare mancano **Aggiungi**, **Salva** ed **Elimina** e le finestre si aprono in sola lettura. Le modifiche di ruolo si applicano al successivo caricamento di pagina o alla successiva chiamata API del membro. Il ruolo integrato **Amministratore** vede e modifica tutto.
+Il ruolo decide che cosa vedi. Una pagina che il ruolo non può leggere manca dalla navigazione, e aprirla direttamente porta alla [Dashboard](app:dashboard). In una pagina che si può leggere ma non modificare mancano il pulsante per creare un nuovo elemento, **Salva** ed **Elimina** e le finestre si aprono in sola lettura. Le modifiche di ruolo si applicano al successivo caricamento di pagina o alla successiva chiamata API del membro. Il ruolo integrato **Amministratore** vede e modifica tutto.
 
 | Pagina | Necessario per aprirla |
 |---|---|
@@ -28,7 +28,7 @@ Su Cloud, quando cambiano i Termini o il DPA, i membri vedono **Documenti legali
 
 ### Come si invitano le persone e quando scade il link di invito? [#how-do-invitations-work]
 
-Clicca su [Aggiungi](app:settings/members?focus=add) in Membri (oppure su **Invita membri** nel menu dello spazio di lavoro). La finestra **Invita un utente** ha due schede:
+Clicca su [Invita membri](app:settings/members?focus=add) in Membri o nel menu dello spazio di lavoro. La finestra ha due schede:
 
 - **Condividi il link** mostra un solo **Link di invito** per l’intero spazio di lavoro con un pulsante di copia. È valido 7 giorni («Scade il» con la data) e viene riutilizzato fino ad allora; la prima volta che la finestra si apre dopo la scadenza viene creato un nuovo link. Chiunque abbia il link può registrarsi, e non si può revocare in anticipo.
 - **Invia e-mail** accetta da 1 a 20 indirizzi, separati da una virgola o da Invio. **Invia gli inviti** invia a ogni indirizzo una sola volta il link dello spazio di lavoro e conferma con «3 inviti inviati.» (con il numero effettivo). Sul piano Free la finestra mostra **I team iniziano con Starter** con il prezzo, perché Free ha spazio per una sola persona attiva.
@@ -37,7 +37,7 @@ Le persone che si registrano entrano con stato **In attesa di approvazione** e s
 
 ### Come si approva, si modifica, si disattiva o si rimuove un membro? [#how-do-i-approve-deactivate-or-edit-a-member]
 
-In [Membri](app:settings/members) clicca sulla riga del membro per aprire la finestra **Utente**: **E-mail** (sola lettura), **Nome**, **Cognome** e **Ruolo** (obbligatorio), **URL dell'avatar** (facoltativo, un’immagine accessibile pubblicamente) e **Stato**.
+In [Membri](app:settings/members) clicca sulla riga del membro per aprire la finestra che porta il suo nome: **E-mail** (sola lettura), **Nome**, **Cognome** e **Ruolo** (obbligatorio), **URL dell'avatar** (facoltativo, un’immagine accessibile pubblicamente) e **Stato**.
 
 - **Approvare:** scegli un **Ruolo**, imposta **Stato** su **Attivo** e clicca su **Salva**. Il membro può accedere subito e conta come postazione fatturata.
 - **Disattivare:** imposta **Stato** su **Inattivo**. Questo blocca il suo accesso a questo spazio di lavoro (vede **Il tuo accesso a … è inattivo** con il nome dello spazio di lavoro, mentre gli altri suoi spazi di lavoro restano raggiungibili dal menu dello spazio di lavoro), le sue chiavi API e connessioni MCP per esso, toglie la sua postazione dalla fatturazione, sospende le sue routine, e il processo giornaliero elimina i suoi account di messaggistica collegati. Impostando di nuovo **Attivo** lo si riattiva. **In attesa di approvazione** non si può scegliere; lo imposta solo un invito.
@@ -56,7 +56,7 @@ Un ruolo è un insieme di permessi che ottiene ogni membro con quel ruolo. [Ruol
 
 ### Come creo un ruolo personalizzato, per esempio per limitare un membro ai record assegnati? [#how-does-the-role-editor-work]
 
-Clicca su [Aggiungi](app:settings/roles?focus=add), oppure su una riga per modificare. L’editor **Ruolo** ha tre schede; una scheda con un campo non valido mostra un punto rosso:
+Clicca su [Nuovo ruolo](app:settings/roles?focus=add), oppure su una riga per modificare. La finestra ha tre schede; una scheda con un campo non valido mostra un punto rosso:
 
 - **Generale**: **Nome** (obbligatorio, fino a 255 caratteri) e **Descrizione** (obbligatoria, fino a 500 caratteri).
 - **Spazio di lavoro**: una riga per ogni permesso dello spazio di lavoro nella colonna **Risorsa**.
@@ -188,7 +188,7 @@ Per leggerlo serve accesso in lettura **Tutti** su **Registro attività**. Le mo
 
 [Webhook](app:settings/webhooks) invia gli eventi dello spazio di lavoro ai propri sistemi; payload, firme e nuovi tentativi sono in [Webhook](/docs/webhooks). Per aprirlo serve accesso in lettura **Tutti** su **API e webhook**; per aggiungere serve **Crea**, per modificare **Modifica**, per eliminare **Elimina**. Disponibile su ogni piano a pagamento e in self-hosting, non su Free.
 
-Clicca su [Aggiungi](app:settings/webhooks?focus=add), oppure su una riga per modificare. La finestra **Webhook** ha **URL**, **Descrizione**, **Eventi**, **Segreto**, **Intestazioni personalizzate**, **Modello del corpo** e **Attivato**. Per gli eventi sui record si scelgono anche le liste e i filtri, e **Membro di cui usare i permessi**: le consegne usano i permessi attuali di quel membro, e solo un amministratore può scegliere un altro. Deselezionare **Attivato** mette in pausa le consegne senza eliminare il webhook. Senza **Modifica**, il segreto e i valori delle intestazioni compaiono come `********`. **Elimina** chiede conferma; le consegne passate restano. La ricerca in [Filtri](app:settings/webhooks?focus=filter) trova l’URL.
+Clicca su [Nuovo webhook](app:settings/webhooks?focus=add), oppure su una riga per modificare. La finestra ha **URL**, **Descrizione**, **Eventi**, **Segreto**, **Intestazioni personalizzate**, **Modello del corpo** e **Attivato**. Per gli eventi sui record si scelgono anche le liste e i filtri, e **Membro di cui usare i permessi**: le consegne usano i permessi attuali di quel membro, e solo un amministratore può scegliere un altro. Deselezionare **Attivato** mette in pausa le consegne senza eliminare il webhook. Senza **Modifica**, il segreto e i valori delle intestazioni compaiono come `********`. **Elimina** chiede conferma; le consegne passate restano. La ricerca in [Filtri](app:settings/webhooks?focus=filter) trova l’URL.
 
 ### Dove vedo le consegne dei webhook? [#deliveries-tab]
 

@@ -8,9 +8,9 @@ import { ArrowRight, CalendarIcon, ChevronLeft, KeyRound, Trash2 } from "lucide-
 import { AiConnectionFlow } from "@/components/ai-connection/ai-connection-flow";
 import { Button } from "@/components/ui/button";
 import { AppModal } from "@/components/modal/app-modal";
+import { AppModalHeading } from "@/components/modal/app-modal-heading";
 import { AppCard } from "@/components/card/app-card";
 import { AppCardBody } from "@/components/card/app-card-body";
-import { AppCardHeader } from "@/components/card/app-card-header";
 import { fieldDescribedBy } from "@/components/forms/field-ids";
 import { AppForm } from "@/components/forms/form-context";
 import { FormFieldNotes } from "@/components/forms/form-field-notes";
@@ -123,7 +123,7 @@ export const ApiKeyModal = observer(() => {
 
   const wizardTitle =
     aiConnectionStore.route.screen === "providers"
-      ? t("ApiKeyModal.addTitle")
+      ? t("ApiKeyModal.newTitle")
       : aiConnectionStore.route.screen === "claude"
         ? t("OnboardingWizard.ai.screen.claude.title")
         : aiConnectionStore.route.screen === "openai"
@@ -137,7 +137,7 @@ export const ApiKeyModal = observer(() => {
   const title = isView
     ? viewingKey?.name?.trim() || t("ApiKeysCard.unnamed")
     : isPlain || createdKey
-      ? t("ApiKeyModal.title")
+      ? t("ApiKeyModal.newTitle")
       : wizardTitle;
 
   const providerIntro = (
@@ -179,6 +179,7 @@ export const ApiKeyModal = observer(() => {
 
   return (
     <AppModal
+      titleInContent
       actions={
         isView && viewingKey && apiKeyModalStore.allows(Action.delete)
           ? [
@@ -225,9 +226,7 @@ export const ApiKeyModal = observer(() => {
     >
       <AppForm store={apiKeyModalStore}>
         <AppCard className="relative">
-          <AppCardHeader>
-            <h2 className="truncate text-x-lg">{title}</h2>
-          </AppCardHeader>
+          <AppModalHeading kind={isView ? t("ApiKeyModal.title") : undefined} title={title} />
 
           <AppCardBody className="pb-[calc(1.5rem+var(--unsaved-changes-bar-space,var(--safe-bottom)))]">
             {isView && viewingKey ? (
