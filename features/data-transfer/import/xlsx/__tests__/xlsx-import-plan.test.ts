@@ -1,12 +1,18 @@
 import { describe, expect, it } from "vitest";
 
-import type { RecordDto } from "@/features/records/record-model.schema";
+import type { RecordDto, RecordField, RecordModelView } from "@/features/records/record-model.schema";
 import type { ImportRecordsInput } from "@/features/data-transfer/record-transfer.schema";
 import type { XlsxImportPort, XlsxPlanInput } from "../xlsx-import-plan";
 
 import { RecordExportSchema } from "@/features/data-transfer/record-transfer.schema";
 
-import { parseXlsxRows, planXlsxImport, runXlsxImport, xlsxImportBatches } from "../xlsx-import-plan";
+import {
+  parseXlsxRows,
+  planXlsxImport,
+  runXlsxImport,
+  xlsxImportBatches,
+  xlsxMissingFields,
+} from "../xlsx-import-plan";
 import { xlsxTargetOptions, XLSX_CHANNELS_KEY } from "../xlsx-mapping";
 import {
   addressField,
@@ -103,7 +109,7 @@ describe("xlsx names in two columns", () => {
     ).toEqual([
       text("Ada Lovelace"),
       text("Cher"),
-      [{ sheetRow: 4, column: "First name", code: "required", value: "Contact" }],
+      [{ sheetRow: 4, column: "First name", columnIndex: 1, code: "required", value: "Contact" }],
     ]);
   });
 
@@ -302,6 +308,54 @@ describe("xlsx import planning", () => {
       now,
     );
     expect(plan[0].issues).toEqual([{ sheetRow: 2, column: null, code: "required", value: "Name" }]);
+  });
+
+  it("names every required field that no column fills", () => {
+    const missing = (source: RecordModelView, typeId: string, mapping: string[], required: RecordField[] = []) =>
+      xlsxMissingFields({
+        model: {
+          ...source,
+          fields: source.fields.map((field) => (required.includes(field) ? { ...field, required: true } : field)),
+        },
+        typeId,
+        mapping,
+        options: xlsxTargetOptions(source, typeId, labels),
+      }).map((field) => field.label);
+    const contract = { ...fields.notes, id: "contract", label: "Contract", valueType: "file" as const };
+    const withContract = { ...model, fields: [...model.fields, contract] };
+    const required = [fields.status, fields.priority, fields.score, fields.period, contract];
+    expect(missing(withContract, PROJECT, [`field:${fields.hours.id}`], required)).toEqual([
+      "Name",
+      "Contract",
+      "Period",
+      "Status",
+    ]);
+    const period = `field:${fields.period.id}`;
+    expect(
+      missing(
+        withContract,
+        PROJECT,
+        [`field:${fields.name.id}`, `${period}:start`, `field:${fields.status.id}`],
+        [fields.status, fields.period],
+      ),
+    ).toEqual([]);
+
+    const contacts = contactModel();
+    expect(missing(contacts, CONTACT, [XLSX_CHANNELS_KEY])).toEqual(["Contact"]);
+    expect(missing(contacts, CONTACT, [`field:${contactFields.name.id}:last`])).toEqual([]);
+
+    const typedName = { ...personFields.name, behavior: { kind: "input" as const } };
+    const people = {
+      ...personModel,
+      fields: personModel.fields.map((field) => (field === personFields.name ? typedName : field)),
+    };
+    expect(missing(people, PERSON, [`field:${personFields.email.id}`], [typedName, personFields.last])).toEqual([
+      "Name",
+      "Last name",
+    ]);
+    expect(missing(people, PERSON, [`field:${personFields.first.id}`], [typedName])).toEqual([]);
+    const fullName = `nameParts:${personFields.first.id}:${personFields.last.id}`;
+    expect(missing(people, PERSON, [fullName], [typedName, personFields.last])).toEqual([]);
   });
 
   it("updates matched records, keeps values of empty cells and skips rows without a match", () => {

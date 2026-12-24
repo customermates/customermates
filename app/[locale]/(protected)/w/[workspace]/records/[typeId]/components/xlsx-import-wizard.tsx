@@ -20,12 +20,15 @@ import {
 } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { WizardProgress } from "@/components/shared/wizard-progress";
+import { useHydratedIntlStore } from "@/core/stores/use-hydrated-intl-store";
 import { XLSX_SKIP_KEY } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
 import { xlsxCellText } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 import { XLSX_WIZARD_STEPS } from "./xlsx-import-wizard.store";
 import { useXlsxImportText } from "./xlsx-import-text";
 
 const FAILURE_DISPLAY_LIMIT = 200;
+
+const LEFT_OUT_DISPLAY_LIMIT = 20;
 
 function columnName(index: number): string {
   let remaining = index + 1;
@@ -36,6 +39,12 @@ function columnName(index: number): string {
     remaining = Math.floor((remaining - modulo) / 26);
   }
   return name;
+}
+
+function useColumnTitle(store: XlsxImportWizardStore) {
+  const t = useTranslations();
+  return (column: number) =>
+    store.sheet?.headers[column] || t("DataTransfer.xlsxImport.column", { name: columnName(column) });
 }
 
 const XlsxPreviewText = observer(function XlsxPreviewText({
@@ -63,11 +72,42 @@ const XlsxPreviewText = observer(function XlsxPreviewText({
   }
 });
 
+const XlsxMissingFields = observer(function XlsxMissingFields({ store }: { store: XlsxImportWizardStore }) {
+  const t = useTranslations();
+  const intlStore = useHydratedIntlStore();
+  const fields = store.missingFields;
+  if (!fields.length) return null;
+  return (
+    <p className="text-sm text-destructive" role="alert">
+      {t("DataTransfer.xlsxImport.missingFields", { count: fields.length, fields: intlStore.formatList(fields) })}
+    </p>
+  );
+});
+
+const XlsxLeftOutColumns = observer(function XlsxLeftOutColumns({ store }: { store: XlsxImportWizardStore }) {
+  const t = useTranslations();
+  const intlStore = useHydratedIntlStore();
+  const columnTitle = useColumnTitle(store);
+  const count = store.leftOutColumns.length;
+  if (!count) return null;
+  const shown = store.leftOutColumns.slice(0, LEFT_OUT_DISPLAY_LIMIT).map(columnTitle);
+  const columns =
+    count > shown.length
+      ? `${shown.join(", ")} ${t("DataTransfer.xlsxImport.more", { count: count - shown.length })}`
+      : intlStore.formatList(shown);
+  return (
+    <p className="text-sm text-muted-foreground" data-testid="xlsx-import-left-out">
+      {t("DataTransfer.xlsxImport.leftOut", { count, columns })}
+    </p>
+  );
+});
+
 export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { store: XlsxImportWizardStore }) {
   const t = useTranslations();
   const text = useXlsxImportText();
   const describe = text.issue;
   const sheet = store.sheet;
+  const problems = store.previewRows.filter((row) => row.issues.length > 0).length;
   const stepTitle = text.step(store.step);
 
   return (
@@ -141,12 +181,15 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
 
       {store.step === "preview" && sheet && (
         <div className="space-y-3">
-          <p className="text-sm text-muted-foreground">
-            {t("DataTransfer.xlsxImport.previewHint", {
-              count: store.previewRows.filter((row) => row.issues.length > 0).length,
-              rows: store.previewRows.length,
-            })}
-          </p>
+          <XlsxMissingFields store={store} />
+
+          {(problems > 0 || !store.missingFields.length) && (
+            <p className="text-sm text-muted-foreground">
+              {t("DataTransfer.xlsxImport.previewHint", { count: problems, rows: store.previewRows.length })}
+            </p>
+          )}
+
+          <XlsxLeftOutColumns store={store} />
 
           <Table>
             <TableHeader>
@@ -229,7 +272,9 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
               </p>
             ))}
 
-          {store.mode === "create" && (
+          <XlsxMissingFields store={store} />
+
+          {store.mode === "create" && !store.missingFields.length && (
             <p className="text-sm text-muted-foreground">{t("DataTransfer.xlsxImport.createHint")}</p>
           )}
         </div>
@@ -242,6 +287,7 @@ export const XlsxImportWizard = observer(function XlsxImportWizard({ store }: { 
 
 const XlsxMappingStep = observer(function XlsxMappingStep({ store }: { store: XlsxImportWizardStore }) {
   const t = useTranslations();
+  const columnTitle = useColumnTitle(store);
   const sheet = store.sheet;
   if (!sheet) return null;
   const fields = store.options.filter((option) =>
@@ -254,10 +300,14 @@ const XlsxMappingStep = observer(function XlsxMappingStep({ store }: { store: Xl
 
   return (
     <div className="space-y-3">
+      <XlsxMissingFields store={store} />
+
       <p className="text-sm text-muted-foreground">{t("DataTransfer.xlsxImport.mappingHint")}</p>
 
+      <XlsxLeftOutColumns store={store} />
+
       <ul className="space-y-3">
-        {sheet.headers.map((header, column) => {
+        {sheet.headers.map((_, column) => {
           const key = store.mapping[column] ?? XLSX_SKIP_KEY;
           const samples = sheet.rows
             .map((row) => xlsxCellText(row.cells[column] ?? null))
@@ -269,7 +319,7 @@ const XlsxMappingStep = observer(function XlsxMappingStep({ store }: { store: Xl
             <li key={column} className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium" id={labelId}>
-                  {header || t("DataTransfer.xlsxImport.column", { name: columnName(column) })}
+                  {columnTitle(column)}
                 </p>
 
                 {samples.length > 0 && <p className="truncate text-xs text-muted-foreground">{samples.join(", ")}</p>}

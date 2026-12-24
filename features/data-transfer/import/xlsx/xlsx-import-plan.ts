@@ -33,7 +33,13 @@ import {
   splitPersonName,
 } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 
-import { xlsxImportFields, xlsxTargetColumn, XLSX_CHANNELS_KEY, XLSX_SKIP_KEY } from "./xlsx-mapping";
+import {
+  xlsxImportFields,
+  xlsxTargetColumn,
+  XLSX_CHANNELS_KEY,
+  XLSX_RECORD_ID_KEY,
+  XLSX_SKIP_KEY,
+} from "./xlsx-mapping";
 import {
   parseRecordAddressPart,
   parseXlsxChannelsCell,
@@ -82,6 +88,8 @@ export type XlsxPlanInput = {
   locale: SpreadsheetLocale;
   region?: string | null;
 };
+
+type XlsxColumns = Pick<XlsxPlanInput, "model" | "typeId" | "mapping" | "options">;
 
 type XlsxRowFailure = { sheetRow: number; reasons: string[] };
 
@@ -150,14 +158,21 @@ function withIdentities(
   ];
 }
 
-function fieldNotations(input: XlsxPlanInput): (field: RecordFieldView) => XlsxNotation {
-  const columns = new Map<string, number[]>();
+function fieldColumns(input: XlsxColumns): Map<string, number[]> {
   const options = new Map(input.options.map((option) => [option.key, option.target]));
+  const columns = new Map<string, number[]>();
   input.mapping.forEach((key, column) => {
     const target = options.get(key);
-    if (target?.kind === "field" || target?.kind === "rangePart")
-      columns.set(target.fieldId, [...(columns.get(target.fieldId) ?? []), column]);
+    if (!target) return;
+    const names = target.kind === "nameParts" ? [target.firstFieldId, target.lastFieldId] : [];
+    for (const fieldId of "fieldId" in target ? [target.fieldId] : names)
+      columns.set(fieldId, [...(columns.get(fieldId) ?? []), column]);
   });
+  return columns;
+}
+
+function fieldNotations(input: XlsxPlanInput): (field: RecordFieldView) => XlsxNotation {
+  const columns = fieldColumns(input);
   const notations = new Map<string, XlsxNotation>();
   return (field) => {
     const known = notations.get(field.id);
@@ -297,7 +312,9 @@ function xlsxMatchKey(value: RecordScalar | null | undefined): string | null {
   }
 }
 
-function separateNameFields(input: XlsxPlanInput): { nameFieldId: string; partFieldIds: string[] } | null {
+type XlsxNameFields = { nameFieldId: string; partFieldIds: string[] };
+
+function separateNameFields(input: XlsxColumns): XlsxNameFields | null {
   const nameFieldId = input.model.types.find((type) => type.id === input.typeId)?.primaryFieldId;
   const target = input.options.find((option) => option.target.kind === "nameParts")?.target;
   if (!nameFieldId || target?.kind !== "nameParts") return null;
@@ -313,6 +330,54 @@ function joinedName(row: ParsedRow, partFieldIds: string[]): RecordScalar | null
     })
     .join(" ");
   return value ? { kind: "text", value } : null;
+}
+
+function newRecordValue(row: ParsedRow, field: RecordFieldView, names: XlsxNameFields | null): RecordScalar | null {
+  return (
+    row.values.get(field.id) ??
+    (field.behavior.kind === "input" ? field.behavior.defaultValue : null) ??
+    (field.id === names?.nameFieldId ? joinedName(row, names.partFieldIds) : null)
+  );
+}
+
+function requiredColumns(input: XlsxColumns): Array<{ field: RecordFieldView; columns: number[] }> {
+  const columns = fieldColumns(input);
+  const names = separateNameFields(input);
+  return input.model.fields
+    .filter(
+      (field) =>
+        field.typeId === input.typeId &&
+        !field.archived &&
+        field.required &&
+        field.behavior.kind === "input" &&
+        !field.behavior.defaultValue,
+    )
+    .sort((left, right) => left.position - right.position)
+    .map((field) => ({
+      field,
+      columns: [field.id, ...(field.id === names?.nameFieldId ? names.partFieldIds : [])].flatMap(
+        (fieldId) => columns.get(fieldId) ?? [],
+      ),
+    }));
+}
+
+export function xlsxMissingFields(input: XlsxColumns): RecordFieldView[] {
+  return requiredColumns(input).flatMap(({ field, columns }) => (columns.length ? [] : [field]));
+}
+
+export function xlsxRequiredIssues(input: XlsxPlanInput): (row: ParsedRow) => XlsxIssue[] {
+  const required = requiredColumns(input);
+  const names = separateNameFields(input);
+  return (row) =>
+    required
+      .filter(({ field }) => !newRecordValue(row, field, names))
+      .map(({ field, columns: [columnIndex] }) => ({
+        sheetRow: row.sheetRow,
+        column: columnIndex === undefined ? null : input.headers[columnIndex],
+        ...(columnIndex === undefined ? {} : { columnIndex }),
+        code: "required",
+        value: field.label,
+      }));
 }
 
 function scalarOf(result: CalculatedValue | undefined): RecordScalar | null {
@@ -334,6 +399,7 @@ export function planXlsxImport(
   const parsed = parseXlsxRows(input);
   const fields = xlsxImportFields(input.model, input.typeId);
   const nameFields = separateNameFields(input);
+  const missingValues = xlsxRequiredIssues(input);
   const matchFieldId = matchKey?.startsWith("field:") ? matchKey.slice("field:".length) : null;
   const matchColumn = matchKey ? xlsxTargetColumn(input.mapping, matchKey) : -1;
   const matchHeader = matchColumn >= 0 ? input.headers[matchColumn] : null;
@@ -361,18 +427,8 @@ export function planXlsxImport(
     });
     if (row.issues.length) return failed(row.issues);
     if (mode === "create") {
-      const valueOf = (field: (typeof fields)[number]) =>
-        row.values.get(field.id) ??
-        (field.behavior.kind === "input" ? field.behavior.defaultValue : null) ??
-        (field.id === nameFields?.nameFieldId ? joinedName(row, nameFields.partFieldIds) : null);
-      const missing = fields.filter((field) => field.required && !valueOf(field));
-      if (missing.length) {
-        const columnOf = (fieldId: string) => {
-          const index = xlsxTargetColumn(input.mapping, `field:${fieldId}`);
-          return index >= 0 ? input.headers[index] : null;
-        };
-        return failed(missing.map((field) => ({ ...rowIssue("required", columnOf(field.id)), value: field.label })));
-      }
+      const missing = missingValues(row);
+      if (missing.length) return failed(missing);
       const ref = { typeId: input.typeId, recordId: newId() };
       const record: RecordDto = {
         ref,
@@ -382,7 +438,7 @@ export function planXlsxImport(
         updatedAt: now,
         fields: fields
           .filter((field) => field.behavior.kind === "input" || row.values.has(field.id))
-          .map((field) => ({ fieldId: field.id, result: valueResult(valueOf(field)) })),
+          .map((field) => ({ fieldId: field.id, result: valueResult(newRecordValue(row, field, nameFields)) })),
         assignedUserIds: row.assignedUserIds ?? [],
         assignedUsers: [],
         memberUsers: [],
@@ -392,7 +448,7 @@ export function planXlsxImport(
       return { sheetRow: row.sheetRow, record, links: linksOf(row, ref), issues: [], skipped: null };
     }
     let match: RecordDto | undefined;
-    if (matchKey === "recordId") {
+    if (matchKey === XLSX_RECORD_ID_KEY) {
       if (!row.recordId) return failed([rowIssue("missingMatchValue", matchHeader)]);
       match = byId.get(row.recordId);
     } else if (matchFieldId) {

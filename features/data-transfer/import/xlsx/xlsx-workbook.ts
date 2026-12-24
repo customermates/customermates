@@ -6,7 +6,7 @@ export type XlsxCell = string | number | boolean | Date | null;
 
 export type XlsxRow = { sheetRow: number; cells: XlsxCell[] };
 
-type XlsxSheet = { name: string; headers: string[]; rows: XlsxRow[] };
+export type XlsxSheet = { name: string; headers: string[]; rows: XlsxRow[] };
 
 export type XlsxWorkbook = { sheets: XlsxSheet[] };
 

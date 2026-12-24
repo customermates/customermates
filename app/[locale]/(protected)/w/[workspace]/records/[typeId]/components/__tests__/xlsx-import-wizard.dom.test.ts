@@ -23,7 +23,12 @@ import { XLSX_SKIP_KEY } from "@/features/data-transfer/import/xlsx/xlsx-mapping
 const harness = vi.hoisted(() => ({ intlStore: null as unknown }));
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string, values?: { value?: string }) => (values?.value ? `${key}:${values.value}` : key),
+  useTranslations:
+    () =>
+    (key: string, { value, fields, columns, name, count }: Record<string, string | number | undefined> = {}) => {
+      const shown = value ?? fields ?? columns ?? name ?? count;
+      return shown === undefined ? key : `${key}:${shown}`;
+    },
 }));
 vi.mock("@/core/stores/root-store.provider", () => ({ useRootStore: () => ({ intlStore: harness.intlStore }) }));
 
@@ -35,22 +40,30 @@ let root: Root;
 
 const keyOf = new Map(Object.values(fields).map(({ id, label }) => [label, `field:${id}`]));
 
+function render(store: XlsxImportWizardStore, locale: AppLocale = "en") {
+  const intlStore = new IntlStore({ userStore: { user: null }, localeStore: { locale } } as never);
+  intlStore.markClientHydrated();
+  harness.intlStore = intlStore;
+  act(() => root.render(createElement(XlsxImportWizard, { store })));
+}
+
 async function preview(
   locale: AppLocale,
   rows: string[],
   header = "Name;Budget;Start date;Active;Notes",
   ports: Partial<XlsxWizardPorts> = {},
 ) {
-  const intlStore = new IntlStore({ userStore: { user: null }, localeStore: { locale } } as never);
-  intlStore.markClientHydrated();
-  harness.intlStore = intlStore;
   const store = new XlsxImportWizardStore(model, PROJECT, labels, ports as XlsxWizardPorts, locale);
   const csv = [header, ...rows].join("\n");
   await store.load("projects.csv", Promise.resolve(new TextEncoder().encode(csv).buffer as ArrayBuffer));
   await store.advance(String);
   expect(store.mapping).toEqual(header.split(";").map((label) => keyOf.get(label)));
   await store.advance(String);
-  act(() => root.render(createElement(XlsxImportWizard, { store })));
+  render(store, locale);
+  return tableCells();
+}
+
+function tableCells() {
   return [...container.querySelectorAll("tbody tr")].map((row) =>
     [...row.querySelectorAll("td")].slice(1).map((cell) => cell.textContent?.replace(/\s/gu, " ")),
   );
@@ -125,6 +138,74 @@ describe("spreadsheet import columns", () => {
     store.setTarget(0, name);
     store.setTarget(2, name);
     expect(store.duplicates).toEqual([name]);
+  });
+
+  const nameKey = `field:${contactFields.name.id}`;
+  const missing = "DataTransfer.xlsxImport.missingFields:Contact";
+  const alert = () => container.querySelector('[role="alert"]')?.textContent;
+  const advance = (store: XlsxImportWizardStore) => act(() => store.advance(String));
+
+  it("names a required field that no column fills in every step and does not start without it", async () => {
+    const store = await mapColumns("Person;Email", "Ada Lovelace;ada@example.test");
+    act(() => store.setTarget(0, XLSX_SKIP_KEY));
+    render(store);
+    expect(alert()).toBe(missing);
+    await advance(store);
+    expect(alert()).toBe(missing);
+    expect(container.textContent).not.toContain("DataTransfer.xlsxImport.previewHint");
+    await advance(store);
+    expect(alert()).toBe(missing);
+    expect(store.canAdvance).toBe(false);
+
+    act(() => {
+      store.back();
+      store.back();
+      store.setTarget(0, nameKey);
+    });
+    expect(alert()).toBeUndefined();
+    await advance(store);
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.previewHint:0");
+    await advance(store);
+    expect(alert()).toBeUndefined();
+    expect(store.canAdvance).toBe(true);
+  });
+
+  it("asks for required fields only when the rows become new records", async () => {
+    const recordId = "50000000-0000-4000-8000-000000000001";
+    const store = await mapColumns("Record ID;Email", `${recordId};ada@example.test`);
+    render(store);
+    await advance(store);
+    expect(alert()).toBeUndefined();
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.previewHint:0");
+    await advance(store);
+    expect([alert(), store.canAdvance]).toEqual([missing, false]);
+    act(() => store.setMode("update"));
+    expect([alert(), store.canAdvance]).toEqual([undefined, true]);
+  });
+
+  it("shows an empty required cell as a problem of its row before the import", async () => {
+    const store = await mapColumns("Name;Email", "Ada Lovelace;ada@example.test\n;bob@example.test");
+    render(store);
+    await advance(store);
+    expect(container.textContent).toContain("DataTransfer.xlsxImport.previewHint:1");
+    expect(tableCells()).toEqual([
+      ["Ada Lovelace", "ada@example.test"],
+      ["DataTransfer.xlsxImport.issues.required:Contact", "bob@example.test"],
+    ]);
+  });
+
+  it("names the columns that are left out", async () => {
+    const leftOut = () => container.querySelector('[data-testid="xlsx-import-left-out"]')?.textContent;
+    const store = await mapColumns("Name;City;;Last contact;", "Ada Lovelace;London;VIP;2026-11-03;");
+    render(store);
+    const columns = "DataTransfer.xlsxImport.leftOut:City, DataTransfer.xlsxImport.column:C, and Last contact";
+    expect(leftOut()).toBe(columns);
+    await advance(store);
+    expect(leftOut()).toBe(columns);
+
+    const headers = Array.from({ length: 23 }, (_, index) => `Extra ${index + 1}`);
+    render(await mapColumns(["Name", ...headers].join(";"), "Ada Lovelace"));
+    expect(leftOut()).toMatch(/:Extra 1, .*, Extra 20 DataTransfer\.xlsxImport\.more:3$/u);
   });
 });
 

@@ -49,6 +49,8 @@ export const XLSX_SKIP_KEY = "skip";
 
 export const XLSX_CHANNELS_KEY = "channels";
 
+export const XLSX_RECORD_ID_KEY = "recordId";
+
 export type XlsxTargetLabels = {
   recordId: string;
   assignedTo: string;
@@ -181,7 +183,7 @@ export function xlsxTargetOptions(
     ...nameParts,
     ...relationshipOptions(model, typeId),
     { key: "assignedTo", label: labels.assignedTo, target: { kind: "assignedTo" } },
-    { key: "recordId", label: labels.recordId, target: { kind: "recordId" } },
+    { key: XLSX_RECORD_ID_KEY, label: labels.recordId, target: { kind: "recordId" } },
   ];
 }
 

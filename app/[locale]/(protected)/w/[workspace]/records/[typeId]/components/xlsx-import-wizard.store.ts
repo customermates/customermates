@@ -15,9 +15,10 @@ import type {
   XlsxImportSummary,
   XlsxIssue,
   XlsxLookups,
+  XlsxPlanInput,
 } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
 import type { XlsxMember, XlsxRecordIndex } from "@/features/data-transfer/import/xlsx/xlsx-values";
-import type { XlsxFileProblem, XlsxWorkbook } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
+import type { XlsxFileProblem, XlsxSheet, XlsxWorkbook } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 import type { SpreadsheetLocale } from "@/features/data-transfer/spreadsheet/spreadsheet.schema";
 
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
@@ -31,10 +32,17 @@ import {
   xlsxTargetColumn,
   xlsxTargetOptions,
   XLSX_CHANNELS_KEY,
+  XLSX_RECORD_ID_KEY,
   XLSX_SKIP_KEY,
 } from "@/features/data-transfer/import/xlsx/xlsx-mapping";
-import { parseXlsxRows, planXlsxImport, runXlsxImport } from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
-import { readSpreadsheetWorkbook } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
+import {
+  parseXlsxRows,
+  planXlsxImport,
+  runXlsxImport,
+  xlsxMissingFields,
+  xlsxRequiredIssues,
+} from "@/features/data-transfer/import/xlsx/xlsx-import-plan";
+import { readSpreadsheetWorkbook, xlsxCellText } from "@/features/data-transfer/import/xlsx/xlsx-workbook";
 import { matchOptionKey } from "@/features/data-transfer/spreadsheet/spreadsheet-values";
 
 export type XlsxWizardStep = "file" | "mapping" | "preview" | "mode" | "result";
@@ -123,6 +131,8 @@ export class XlsxImportWizardStore {
       options: computed,
       duplicates: computed,
       previewRows: computed,
+      missingFields: computed,
+      leftOutColumns: computed,
       matchChoices: computed,
       stepNumber: computed,
       canAdvance: computed,
@@ -156,26 +166,49 @@ export class XlsxImportWizardStore {
     const sheet = this.sheet;
     if (!sheet || !this.lookups) return [];
     const rows = sheet.rows.slice(0, XLSX_PREVIEW_ROWS);
-    const parsed = parseXlsxRows(
-      {
-        model: this.model,
-        typeId: this.typeId,
-        headers: sheet.headers,
-        rows: sheet.rows,
-        mapping: this.mapping,
-        options: this.options,
-        lookups: this.lookups,
-        locale: this.locale,
-        region: this.region,
-      },
-      rows,
-    );
+    const input = this.planInput(sheet, this.lookups);
+    const missingValues = xlsxRequiredIssues(input);
     const columns = this.mapping.map((key) => this.previewTarget(key));
-    return rows.map((row, index) => ({
-      row,
-      issues: parsed[index]?.issues ?? [],
-      values: columns.map((read) => (read && parsed[index] ? read(parsed[index].values) : null)),
+    return parseXlsxRows(input, rows).map((parsed, index) => ({
+      row: rows[index],
+      issues: [
+        ...parsed.issues,
+        ...(this.updatesRecords ? [] : missingValues(parsed).filter((issue) => issue.columnIndex !== undefined)),
+      ],
+      values: columns.map((read) => (read ? read(parsed.values) : null)),
     }));
+  }
+
+  private planInput(sheet: XlsxSheet, lookups: XlsxLookups): XlsxPlanInput {
+    return {
+      model: this.model,
+      typeId: this.typeId,
+      headers: sheet.headers,
+      rows: sheet.rows,
+      mapping: this.mapping,
+      options: this.options,
+      lookups,
+      locale: this.locale,
+      region: this.region,
+    };
+  }
+
+  private get updatesRecords(): boolean {
+    return this.mode === "update" || (this.step !== "mode" && this.mapping.includes(XLSX_RECORD_ID_KEY));
+  }
+
+  get missingFields(): string[] {
+    if (this.updatesRecords) return [];
+    const { model, typeId, mapping, options } = this;
+    return xlsxMissingFields({ model, typeId, mapping, options }).map((field) => field.label);
+  }
+
+  get leftOutColumns(): number[] {
+    const sheet = this.sheet;
+    if (!sheet) return [];
+    const holdsText = (column: number) =>
+      sheet.headers[column] || sheet.rows.some((row) => xlsxCellText(row.cells[column] ?? null));
+    return this.mapping.flatMap((key, column) => (key === XLSX_SKIP_KEY && holdsText(column) ? [column] : []));
   }
 
   private previewTarget(key: string) {
@@ -213,10 +246,9 @@ export class XlsxImportWizardStore {
       case "preview":
         return Boolean(this.lookups);
       case "mode":
-        return (
-          this.mode === "create" ||
-          Boolean(this.matchKey && this.matchChoices.some((choice) => choice.key === this.matchKey))
-        );
+        return this.mode === "create"
+          ? this.missingFields.length === 0
+          : this.matchChoices.some((choice) => choice.key === this.matchKey);
       case "result":
         return this.summary !== null;
     }
@@ -438,17 +470,7 @@ export class XlsxImportWizardStore {
       }
       const now = new Date().toISOString();
       const rows = planXlsxImport(
-        {
-          model: this.model,
-          typeId: this.typeId,
-          headers: sheet.headers,
-          rows: sheet.rows,
-          mapping: this.mapping,
-          options: this.options,
-          lookups,
-          locale: this.locale,
-          region: this.region,
-        },
+        this.planInput(sheet, lookups),
         this.mode,
         this.mode === "update" ? this.matchKey : null,
         existing,
