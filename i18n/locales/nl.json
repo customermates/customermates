@@ -101,7 +101,7 @@
           "manage": "Klaar om een automatisering te wijzigen"
         },
         "support": {
-          "escalate": "Klaar om je verzoek per e-mail naar de support te sturen"
+          "escalate": "Klaar om je verzoek per e-mail naar support te sturen"
         },
         "team": {
           "manage": "Klaar om de teamtoegang te wijzigen"
@@ -176,7 +176,7 @@
         "messages": "{count, plural, one {# gesprek} other {# gesprekken}}",
         "records": "{count, plural, one {# record} other {# records}}",
         "widgets": "{count, plural, one {# dashboardwidget} other {# dashboardwidgets}}",
-        "wiki": "{count, plural, one {# Kennisbankpagina} other {# Kennisbankpagina’s}}"
+        "wiki": "{count, plural, one {# Kennisbankpagina} other {# Kennisbankpagina's}}"
       },
       "defaultRecords": "records",
       "label": {
@@ -298,9 +298,9 @@
         },
         "proposals": {
           "create": {
-            "done": "{count, plural, one {Een nieuwe pagina voorgesteld} other {# nieuwe pagina’s voorgesteld}}",
-            "error": "{count, plural, one {Kon geen nieuwe pagina voorstellen} other {Kon geen # nieuwe pagina’s voorstellen}}",
-            "running": "{count, plural, one {Een nieuwe pagina voorstellen} other {# nieuwe pagina’s voorstellen}}"
+            "done": "{count, plural, one {Een nieuwe pagina voorgesteld} other {# nieuwe pagina's voorgesteld}}",
+            "error": "{count, plural, one {Kon geen nieuwe pagina voorstellen} other {Kon geen # nieuwe pagina's voorstellen}}",
+            "running": "{count, plural, one {Een nieuwe pagina voorstellen} other {# nieuwe pagina's voorstellen}}"
           },
           "delete": {
             "done": "Het verwijderen van een pagina voorgesteld",
@@ -644,7 +644,7 @@
             },
             "setup": {
               "label": "Mijn werkruimte inrichten",
-              "prompt": "Configureer mijn werkruimte op basis van mijn Kennisbank en bestaande CRM-gegevens. Richt nuttige velden, weergaven en instellingen in zonder voorbeeldrecords toe te voegen. Maak van publieke casestudy’s of testimonials geen contactpersonen, organisaties of deals en verzin geen prijzen, budgetten of huidige dealfases. Vraag alleen naar ontbrekende beslissingen."
+              "prompt": "Configureer mijn werkruimte op basis van mijn Kennisbank en bestaande CRM-gegevens. Richt nuttige velden, weergaven en instellingen in zonder voorbeeldrecords toe te voegen. Maak van publieke casestudy's of testimonials geen contactpersonen, organisaties of deals en verzin geen prijzen, budgetten of huidige dealfases. Vraag alleen naar ontbrekende beslissingen."
             },
             "tour": {
               "label": "Laat me rondkijken",
@@ -678,7 +678,7 @@
             },
             "default-setup": {
               "label": "Help me mijn CRM in te richten",
-              "prompt": "Configureer mijn CRM op basis van mijn Kennisbank en bestaande werkruimtegegevens. Richt nuttige velden, weergaven en instellingen in zonder voorbeeldrecords toe te voegen. Maak van publieke casestudy’s of testimonials geen contactpersonen, organisaties of deals en verzin geen prijzen, budgetten of huidige dealfases. Vraag alleen naar ontbrekende beslissingen."
+              "prompt": "Configureer mijn CRM op basis van mijn Kennisbank en bestaande werkruimtegegevens. Richt nuttige velden, weergaven en instellingen in zonder voorbeeldrecords toe te voegen. Maak van publieke casestudy's of testimonials geen contactpersonen, organisaties of deals en verzin geen prijzen, budgetten of huidige dealfases. Vraag alleen naar ontbrekende beslissingen."
             }
           }
         },
@@ -738,7 +738,7 @@
             },
             "routines-tour": {
               "label": "Leren hoe automatiseringen werken",
-              "prompt": "Laat me de pagina Automatiseringen zien en leg schema’s, gebeurtenistriggers, testen, credits en uitvoeringsgeschiedenis uit. Breng geen wijzigingen aan."
+              "prompt": "Laat me de pagina Automatiseringen zien en leg schema's, gebeurtenistriggers, testen, credits en uitvoeringsgeschiedenis uit. Breng geen wijzigingen aan."
             }
           }
         },
@@ -746,7 +746,7 @@
           "data": {
             "create-wiki-page": {
               "label": "Een Kennisbankpagina aanmaken",
-              "prompt": "Maak een nuttige Kennisbankpagina op basis van geverifieerde kennis uit de werkruimte of een duidelijke kennislacune. Voorkom dubbele pagina’s en vraag alleen naar ontbrekende feiten."
+              "prompt": "Maak een nuttige Kennisbankpagina op basis van geverifieerde kennis uit de werkruimte of een duidelijke kennislacune. Voorkom dubbele pagina's en vraag alleen naar ontbrekende feiten."
             },
             "wiki-gaps": {
               "label": "Kennislacunes vinden",
@@ -764,7 +764,7 @@
             },
             "wiki-structure": {
               "label": "Een Kennisbankstructuur voorstellen",
-              "prompt": "Bekijk mijn Kennisbank en werkruimte, bepaal welke bedrijfskennis ontbreekt en maak nuttige pagina’s aan zonder bestaande pagina’s te dupliceren. Vraag alleen om een website als je er een nodig hebt."
+              "prompt": "Bekijk mijn Kennisbank en werkruimte, bepaal welke bedrijfskennis ontbreekt en maak nuttige pagina's aan zonder bestaande pagina's te dupliceren. Vraag alleen om een website als je er een nodig hebt."
             },
             "wiki-tour": {
               "label": "Leren hoe de Kennisbank werkt",
@@ -1558,14 +1558,14 @@
       "blockedAdd": "Datum toevoegen",
       "blockedHint": "Losse dagen zonder tijden, bijvoorbeeld feestdagen.",
       "blockedRemove": "{date} verwijderen",
-      "calendars": "Deze agenda’s controleren op conflicten",
+      "calendars": "Deze agenda's controleren op conflicten",
       "calendarsHint": "Bezette tijd in een aangevinkte agenda verbergt tijden op deze pagina. Een later gesynchroniseerde agenda wordt ook gecontroleerd.",
       "from": "Boekbaar vanaf",
       "fromUntilHint": "Optioneel, in de tijdzone van de pagina. “Vooruit boekbaar” telt vanaf de eerste datum.",
       "title": "Beschikbaarheid",
       "until": "Boekbaar tot en met"
     },
-    "busyTimeIncomplete": "Je agenda kon niet volledig worden gelezen: er staan te veel items in, of een terugkerend item dat niet kan worden berekend. Je boekingspagina’s bieden op de betrokken dagen geen tijden aan.",
+    "busyTimeIncomplete": "Je agenda kon niet volledig worden gelezen: er staan te veel items in, of een terugkerend item dat niet kan worden berekend. Je boekingspagina's bieden op de betrokken dagen geen tijden aan.",
     "chooseCalendar": "Agenda kiezen",
     "closed": "Gesloten",
     "days": "{days, plural, one {# dag} other {# dagen}}",
@@ -1885,9 +1885,9 @@
       "inAMonth": "Over een maand",
       "inAWeek": "Over een week",
       "inAYear": "Over een jaar",
-      "next7Days": "Volgende 7 dagen",
-      "next30Days": "Volgende 30 dagen",
-      "nextMonth": "Komende maand",
+      "next7Days": "Komende 7 dagen",
+      "next30Days": "Komende 30 dagen",
+      "nextMonth": "Volgende maand",
       "startTime": "Starttijd",
       "thisMonth": "Deze maand",
       "today": "Vandaag"
@@ -1987,7 +1987,7 @@
       "automationRuleRunCursorInvalid": "Die paginalink voor de uitvoeringsgeschiedenis is niet meer geldig. Laad de geschiedenis opnieuw en probeer het nogmaals.",
       "billingPortalUnavailable": "Het factureringsportaal is niet beschikbaar voor deze werkruimte. Neem contact op met support om wijzigingen aan te brengen.",
       "bookingAnswerInvalid": "Een antwoord ontbreekt of is ongeldig.",
-      "bookingCalendarNotHosted": "Deze agenda hoort niet bij een host van deze boekingspagina. Neem de id’s uit conflictCalendars.",
+      "bookingCalendarNotHosted": "Deze agenda hoort niet bij een host van deze boekingspagina. Neem de ID's uit conflictCalendars.",
       "bookingCustomNameRequired": "Vul de naam in die wordt getoond, of kies een andere optie bij “Getoonde naam”.",
       "bookingDatesInvalid": "“Boekbaar tot en met” moet op of na “Boekbaar vanaf” liggen.",
       "bookingHostsNotAllowed": "Alleen een beheerder kan andere leden als hosts toevoegen.",
@@ -2421,7 +2421,7 @@
         "plan": "Abonnement",
         "provider": "Aanbieder",
         "startsAt": "Begint op",
-        "state": "Toestand",
+        "state": "Status",
         "status": "Status",
         "subscriptionStatus": "Abonnementsstatus",
         "timelineKind": "Type",
@@ -3580,7 +3580,7 @@
       "addAsLabel": "Toevoegen als",
       "noResults": "Geen resultaten gevonden.",
       "searching": "Zoeken…",
-      "searchPlaceholder": "Zoek of plak een e-mailadres, telefoonnummer of social-media-account…",
+      "searchPlaceholder": "Zoek of plak een e-mailadres, telefoonnummer of socialmedia-account…",
       "sourceConversations": "Uit je gesprekken",
       "sourceLookup": "Gevonden via opzoeken",
       "trigger": "Telefoon, e-mailadres of profiel toevoegen"
@@ -3590,7 +3590,7 @@
     "compose": {
       "noAccount": "Er is geen bruikbaar {provider}-account gekoppeld. Koppel er een onder Instellingen › Koppelingen."
     },
-    "emptyHint": "Nog geen contactgegevens. Telefoonnummers, e-mailadressen en social-mediaprofielen waarmee berichten aan dit record worden gekoppeld.",
+    "emptyHint": "Nog geen contactgegevens. Telefoonnummers, e-mailadressen en socialmediaprofielen waarmee berichten aan dit record worden gekoppeld.",
     "groups": {
       "email": "E-mail",
       "phone": "Telefoon",
@@ -5694,7 +5694,7 @@
     },
     "configure": "Datamodel",
     "configureList": "{list} configureren",
-    "connectionType": "Verbinding",
+    "connectionType": "Koppeling",
     "constant": "Vaste waarde",
     "contactFullName": "Naam",
     "createdAt": "Aangemaakt op",
